@@ -1,0 +1,14 @@
+{
+  "id": "shared-sort-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "shared-sort-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [{"item": "shared-sort", "outcome": "accept", "reason": null, "cone": [], "committed": true}],
+    "head_after": "5b9bd08820aa3b71cb7bea45502c1208edf5040e01719a1cadc1b40c46c1ac06",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b-first-run",
+  "kind": "run",
+  "case": "D07",
+  "frame": "b-first-frame",
+  "store": ["examples-frame", "cycle-base-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "b-via-a",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["a-zero", "a-zero"], ["nat", "nat"]]
+      }
+    ],
+    "head_after": "6b84ead3df09ef3dc93e93fa6a675f399d61b7fd313361b3914d04cb077a152d"
+  },
+  "head_before": {
+    "chain": ["examples-frame", "cycle-base-frame"],
+    "digest_hex": "33b57b143a8109583a5463442cee12a089747d6f2e665f56d2c58c330a8e454e"
+  }
+}

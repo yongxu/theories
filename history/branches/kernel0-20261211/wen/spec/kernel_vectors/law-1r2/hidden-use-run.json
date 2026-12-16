@@ -1,0 +1,23 @@
+{
+  "id": "hidden-use-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "hidden-use-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "hidden-use",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs-refl", "obs-refl"], ["eq", "eq"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": "5583797f6912dbf186f3107b80bad0c5526a8c1d9d1eb63cd611e80b7c2df594"
+  }
+}

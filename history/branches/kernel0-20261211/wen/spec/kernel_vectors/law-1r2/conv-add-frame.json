@@ -1,0 +1,29 @@
+{
+  "id": "conv-add-frame",
+  "kind": "frame",
+  "case": "P03",
+  "op": "conv_closed",
+  "probe": {
+    "terms": [
+      {
+        "app": [
+          {
+            "app": [
+              {"ref": {"to": "add", "sel": "item", "levels": []}},
+              {"ref": {"to": "one", "sel": "item", "levels": []}}
+            ]
+          },
+          {"ref": {"to": "one", "sel": "item", "levels": []}}
+        ]
+      },
+      {
+        "app": [
+          {"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}},
+          {"ref": {"to": "one", "sel": "item", "levels": []}}
+        ]
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "02c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffffa10000000600000002c80880358910556cba8ba0b3a7d29b9063cc12dd426da105849b947146be0235000000000002b8a8c3bf7eed1cc74ed4239708759233853dd371fa2ce408f09fd8f6ff9fe7360000000000050000000001000000050200000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010100000000000000050400000001000000020000000300000005000000"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "public-hidden-slot-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "public-hidden-slot-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "f820491129d7e8b1ace96e5acb4e73d6121d240eb96082cd39e675f5fcb5b295"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "public-hidden-slot",
+        "outcome": "malformed",
+        "reason": "malformed.noncanonical",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

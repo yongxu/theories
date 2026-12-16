@@ -1,0 +1,25 @@
+{
+  "id": "heard",
+  "kind": "item",
+  "case": "C20",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "闻",
+    "identifier": {"text": "example/w"},
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "posits_declared": []
+  },
+  "posit_set": [],
+  "support": ["heard"],
+  "public_hex": "0200000000038061e2965691f08e081833cdb65d037224d814387b3d194df1aa8c992aea653a0000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20200000000038061e2965691f08e081833cdb65d037224d814387b3d194df1aa8c992aea653a0000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000000000000",
+    "digest_hex": "48ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e107"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f740048ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e10700000000",
+    "digest_hex": "5ee780822cb7c6517f9838b40962c21463e90159efefc3b086f5a622293865a6"
+  }
+}

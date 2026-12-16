@@ -1,0 +1,41 @@
+{
+  "id": "depth-limit-frame",
+  "kind": "frame",
+  "case": "P05",
+  "op": "infer_closed",
+  "probe": {
+    "terms": [
+      {
+        "sort": {
+          "succ": {
+            "succ": {
+              "succ": {
+                "succ": {
+                  "succ": {
+                    "succ": {
+                      "succ": {
+                        "succ": {
+                          "succ": {
+                            "succ": {
+                              "succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": "zero"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "01f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff0d0100000100000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101000100000000000000",
+  "frame_digest": {
+    "preimage_hex": "57454e2d4b302f6672616d650001f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff0d0100000100000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101000100000000000000",
+    "digest_hex": "cfb92a68ec5e3c5138d35bf5f45a93592f348c503c72fbdc438af849745a1784"
+  }
+}

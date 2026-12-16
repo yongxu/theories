@@ -1,0 +1,27 @@
+{
+  "id": "examples-run",
+  "kind": "run",
+  "case": "C01",
+  "frame": "examples-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "nat", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "nat-structural", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "one", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true},
+      {"item": "obs", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true},
+      {"item": "eq", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {
+        "item": "obs-refl",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+    "reason": null,
+    "status": "committed"
+  }
+}

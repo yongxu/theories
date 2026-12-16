@@ -1,0 +1,28 @@
+{
+  "id": "not",
+  "kind": "item",
+  "case": "C02c",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"pi": [{"sort": "zero"}, {"sort": "zero"}]},
+    "body": {"lam": [{"sort": "zero"}, {"pi": [{"var": 0}, {"ref": {"to": "empty", "sel": "item", "levels": []}}]}]}
+  },
+  "name": "非",
+  "edges": ["empty"],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0000000000000000000000060000000000030000000000000000010000000002bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d00000000000302000000030000000400000000040000000100000005000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf40000000000000000000000060000000000030000000000000000010000000002bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d00000000000302000000030000000400000000040000000100000005000000",
+    "digest_hex": "b346b21f6541b0aecf9ccfbc1b775c049c4d248ae01a8b04be837346dcfd34a5"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400b346b21f6541b0aecf9ccfbc1b775c049c4d248ae01a8b04be837346dcfd34a500000000",
+    "digest_hex": "fae5af0c2e015f6d610042aa3e751140e1dd5e28203e513482051cf1fa62cf7d"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "level-u",
+  "kind": "item",
+  "case": "R07",
+  "description": {
+    "kind": "family",
+    "universes": 1,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"param": 0},
+    "constructors": []
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0101000000000000000000000000000000000000000000040000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf40101000000000000000000000000000000000000000000040000000000000000",
+    "digest_hex": "3a31503cedbddf6a2e36d36d46f059d6d631caa5778867793cf6770b328f5341"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74003a31503cedbddf6a2e36d36d46f059d6d631caa5778867793cf6770b328f534100000000",
+    "digest_hex": "825ae6d576ad03bc5c74a3213faa5a933c99f31121189fb7c7157c8cce145d00"
+  }
+}

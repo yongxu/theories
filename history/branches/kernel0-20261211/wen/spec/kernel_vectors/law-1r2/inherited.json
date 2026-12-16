@@ -1,0 +1,26 @@
+{
+  "id": "inherited",
+  "kind": "item",
+  "case": "C11b",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": ["obs"],
+    "signature": {"ref": {"to": "obs-statement", "sel": "item", "levels": []}},
+    "body": {"ref": {"to": "obs-refl", "sel": "item", "levels": []}}
+  },
+  "posit_set": ["obs"],
+  "support": ["obs"],
+  "public_hex": "0000000000010001000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af979201000000021d7b1a42543ca2e3237de2c24eefb0aa5903e408c26a2c0446e2367831f4f04b000000000000000000",
+  "hidden_hex": "0100000002777c4bc2abb69fa33ce417cd498ebf8ca9e3e7db2374c3beb9178d05e64d9147000000000001000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20000000000010001000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af979201000000021d7b1a42543ca2e3237de2c24eefb0aa5903e408c26a2c0446e2367831f4f04b000000000000000000",
+    "digest_hex": "3000cb9875b1c910e607efb4051dbbc3532163c579d36d622d98f9596457e9f5"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74003000cb9875b1c910e607efb4051dbbc3532163c579d36d622d98f9596457e9f50100000002777c4bc2abb69fa33ce417cd498ebf8ca9e3e7db2374c3beb9178d05e64d9147000000000001000000",
+    "digest_hex": "82f931e371f554b6a4f234bd0713de661f792a2e45a9dc1b1579a7444a05c4b9"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "closed-cert-corpus",
+  "kind": "run",
+  "case": "C02c",
+  "frame": "manifest",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "empty", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "not", "outcome": "accept", "reason": null, "cone": [["empty", "empty"]], "committed": true},
+      {"item": "and", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "and-left", "outcome": "accept", "reason": null, "cone": [["and", "and"]], "committed": true},
+      {"item": "and-right", "outcome": "accept", "reason": null, "cone": [["and", "and"]], "committed": true},
+      {"item": "box", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "closed", "outcome": "accept", "reason": null, "cone": [["box", "box"]], "committed": true},
+      {
+        "item": "closed-cert",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [
+          ["and", "and"],
+          ["closed", "closed"],
+          ["and-left", "and-left"],
+          ["box", "box"],
+          ["and-right", "and-right"],
+          ["not", "not"],
+          ["empty", "empty"]
+        ],
+        "committed": true
+      }
+    ],
+    "head_after": "3a0cf6a156aea1b8be633f92b722981b07db042546dd50616b113cefca055a41",
+    "reason": null,
+    "status": "committed"
+  }
+}

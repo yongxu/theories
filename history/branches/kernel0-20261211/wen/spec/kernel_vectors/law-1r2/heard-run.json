@@ -1,0 +1,16 @@
+{
+  "id": "heard-run",
+  "kind": "run",
+  "case": "C20",
+  "frame": "heard-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [{"item": "heard", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]}],
+    "head_after": "29760d4c4009e69af8dc6e48b9d5f97da418e131072d7f35d7f934783d0d3767"
+  }
+}

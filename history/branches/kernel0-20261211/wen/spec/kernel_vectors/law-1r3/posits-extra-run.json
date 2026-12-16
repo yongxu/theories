@@ -1,0 +1,25 @@
+{
+  "id": "posits-extra-run",
+  "kind": "run",
+  "case": "C10",
+  "frame": "posits-extra-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "f820491129d7e8b1ace96e5acb4e73d6121d240eb96082cd39e675f5fcb5b295"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "posits-extra",
+        "outcome": "rejected",
+        "reason": "refused.posit-set",
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+# Written in a clean room from SPEC-0 (law 1, revision 3), the vector README, AMBIGUITIES.md and the
+# vectors only, by substitution and weak-head normal forms; history: refs/salvage/kernel0-cleanroom-kernel-b.
+name = "daoli-wen-kernel-b"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+
+[lib]
+name = "wen_kernel_b"
+
+[[bin]]
+name = "wen-kernel-b"
+path = "src/main.rs"

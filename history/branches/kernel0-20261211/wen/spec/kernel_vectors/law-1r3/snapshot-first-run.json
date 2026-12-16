@@ -1,0 +1,33 @@
+{
+  "id": "snapshot-first-run",
+  "kind": "run",
+  "case": "D07",
+  "frame": "snapshot-first-frame",
+  "store": ["examples-frame", "intentional-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "third-root",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["nat", "nat"], ["one", "one"]]
+      },
+      {
+        "item": "hidden-user",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["nat", "nat"], ["same-data-a", "same-data-a"]]
+      }
+    ],
+    "head_after": "d96239889780b180ac957c77ea7a6ff04047ab1a693cbb5242f17b8e0636b54e"
+  },
+  "compare": [{"with_id": "snapshot-explicit-run", "equal": ["expected.head_after"], "different": ["expected.items"]}],
+  "head_before": {
+    "chain": ["examples-frame", "intentional-frame"],
+    "digest_hex": "e0587420ca1828da7bf131b4ac0715bc7f65eb9058b3c5bc8549787e9a3965bd"
+  }
+}

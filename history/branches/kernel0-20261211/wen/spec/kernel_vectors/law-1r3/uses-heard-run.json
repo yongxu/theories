@@ -1,0 +1,25 @@
+{
+  "id": "uses-heard-run",
+  "kind": "run",
+  "case": "C20",
+  "frame": "uses-heard-frame",
+  "store": ["examples-frame", "heard-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "heard-frame"],
+    "digest_hex": "0db93d8bc2d6409638bf53d95536ba495430546151ee5dcf4a33c9baae449c21"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "uses-heard",
+        "outcome": "rejected",
+        "reason": "refused.wen",
+        "cone": [["heard", "heard"], ["nat", "nat"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

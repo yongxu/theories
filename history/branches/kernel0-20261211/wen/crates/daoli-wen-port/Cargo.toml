@@ -1,0 +1,18 @@
+[package]
+name = "daoli-wen-port"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Measuring instrument: the .wen4 elaborator's daoli-kernel-v2 declarations translated into native daoli-wen-li units, admitted, refereed back and said in the classical skin."
+publish = false
+
+[dependencies]
+daoli-wen-kernel = { path = "../daoli-wen-kernel" }
+daoli-wen-kernel-b = { path = "../daoli-wen-kernel-b" }
+daoli-wen-dong = { path = "../daoli-wen-dong" }
+daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-referee = { path = "../daoli-wen-referee" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }
+daoli-wen4-elab = { path = "../daoli-wen4-elab" }

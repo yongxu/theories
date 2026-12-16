@@ -1,0 +1,25 @@
+{
+  "id": "one-edge-missing-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "one-edge-missing-frame",
+  "store": ["examples-frame", "hidden-use-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "hidden-use-frame"],
+    "digest_hex": "27cfacf42921dfc4f1d3963c51846300cea5667ea0135e24ccbdf609fc6fbcd8"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "one-edge-missing",
+        "outcome": "rejected",
+        "reason": "refused.posit-set",
+        "cone": [["obs-refl", "obs-refl"], ["nat", "nat"], ["hidden-use", "hidden-use"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

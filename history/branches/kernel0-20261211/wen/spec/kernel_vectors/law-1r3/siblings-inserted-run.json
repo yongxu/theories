@@ -1,0 +1,18 @@
+{
+  "id": "siblings-inserted-run",
+  "kind": "run",
+  "case": "C04",
+  "frame": "siblings-inserted-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "nat", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "two", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true},
+      {"item": "one", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true}
+    ],
+    "head_after": "1b54fce01ff138ba3e22cb37b49e95320c99476b003175e366587f8ed2b5aa2c",
+    "reason": null,
+    "status": "committed"
+  }
+}

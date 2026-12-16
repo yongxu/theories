@@ -1,0 +1,22 @@
+{
+  "id": "loose-bound-run",
+  "kind": "run",
+  "case": "R12",
+  "frame": "loose-bound-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {
+        "item": "loose-bound",
+        "outcome": "malformed",
+        "reason": "malformed.scope",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

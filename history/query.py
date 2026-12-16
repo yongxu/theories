@@ -6,9 +6,11 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 
 Queries:
   - ``history/archaeology/data/atlas.json`` (curated 238-item full-history atlas & DE-01..DE-33)
-  - ``history/pieces/MANIFEST.json`` (567 curated, sanitized unpacked source pieces)
+  - ``history/pieces/MANIFEST.json`` (637 curated, sanitized unpacked source pieces)
   - ``history/explorations/INVENTORY.json`` (4,058 frozen exploration payloads, opt-in via
     ``--include-explorations``)
+  - ``history/branches/MANIFEST.json`` (1,353 unpacked unmerged branch files, opt-in via
+    ``--branches``)
   - ``history/SALVAGE-INDEX.json`` (1,355 ``refs/salvage/*`` Git snapshots, opt-in via
     ``--salvage``)
 
@@ -18,6 +20,8 @@ Examples:
   python3 -B -O history/query.py --pieces --grade A --limit 10
   python3 -B -O history/query.py --lens dynamics --limit 5
   python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
+  python3 -B -O history/query.py --branches kernel0 --limit 5
+  python3 -B -O history/query.py --branches organizing-action --limit 5
   python3 -B -O history/query.py --salvage 大同
   python3 -B -O history/query.py --salvage --unique-only --limit 10
   python3 -B -O history/query.py --json UmegakiDPI
@@ -40,6 +44,7 @@ HISTORY_DIR: Path = Path(__file__).resolve().parent
 ATLAS_PATH: Path = HISTORY_DIR / "archaeology" / "data" / "atlas.json"
 MANIFEST_PATH: Path = HISTORY_DIR / "pieces" / "MANIFEST.json"
 INVENTORY_PATH: Path = HISTORY_DIR / "explorations" / "INVENTORY.json"
+BRANCHES_MANIFEST_PATH: Path = HISTORY_DIR / "branches" / "MANIFEST.json"
 SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
 
 
@@ -285,6 +290,41 @@ def _query_exploration_files(
     return matches
 
 
+def _query_branch_files(
+    branches_manifest: dict[str, Any],
+    *,
+    query: str,
+) -> list[dict[str, Any]]:
+    query_lower = query.strip().lower()
+    entries = branches_manifest.get("files") or []
+    matches: list[dict[str, Any]] = []
+    for raw in entries:
+        if not isinstance(raw, dict):
+            continue
+        path = str(raw.get("path") or "")
+        snap = str(raw.get("branch_snapshot") or "")
+        src_path = str(raw.get("source_path") or "")
+        src_ref = str(raw.get("source_ref") or "")
+        if (
+            not query_lower
+            or query_lower in snap.lower()
+            or query_lower in path.lower()
+            or query_lower in src_path.lower()
+            or query_lower in src_ref.lower()
+        ):
+            matches.append(
+                {
+                    "path": path,
+                    "branch_snapshot": snap,
+                    "source_ref": src_ref,
+                    "source_path": src_path,
+                    "size_bytes": int(raw.get("size_bytes") or 0),
+                    "sanitized": bool(raw.get("sanitized", False)),
+                }
+            )
+    return matches
+
+
 def _salvage_match_rank(entry: dict[str, Any], query_lower: str) -> int | None:
     if not query_lower:
         return 0
@@ -346,6 +386,9 @@ def _format_human_output(
     include_explorations: bool,
     exploration_total: int,
     exploration_files: list[str],
+    include_branches: bool,
+    branch_total: int,
+    branch_files: list[dict[str, Any]],
     include_salvage: bool,
     salvage_total: int,
     salvage_refs: list[dict[str, Any]],
@@ -423,6 +466,14 @@ def _format_human_output(
             lines.append(f"  - {ep}")
         lines.append("")
 
+    if include_branches:
+        lines.append(
+            f"Branch snapshot files (history/branches/MANIFEST.json): {branch_total} matched (showing {len(branch_files)}, limit {limit})"
+        )
+        for bf in branch_files:
+            lines.append(f"  - {bf['path']}  [{bf['branch_snapshot']}]")
+        lines.append("")
+
     if include_salvage:
         lines.append(
             f"Salvage refs (SALVAGE-INDEX.json): {salvage_total} matched (showing {len(salvage_refs)}, limit {limit})"
@@ -443,6 +494,7 @@ def _format_human_output(
         atlas_total == 0
         and piece_total == 0
         and (not include_explorations or exploration_total == 0)
+        and (not include_branches or branch_total == 0)
         and (not include_salvage or salvage_total == 0)
     ):
         lines.append("No matches found.")
@@ -520,6 +572,14 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--branches",
+        action="store_true",
+        help=(
+            "Also search unpacked unmerged branch snapshot files in history/branches/MANIFEST.json "
+            "(matching branch_snapshot, path, source_path, and source_ref; capped by --limit)."
+        ),
+    )
+    parser.add_argument(
         "--salvage",
         action="store_true",
         help=(
@@ -582,6 +642,7 @@ def main(argv: list[str] | None = None) -> int:
         atlas = _load_json(ATLAS_PATH)
         manifest = _load_json(MANIFEST_PATH)
         inventory = _load_json(INVENTORY_PATH) if args.include_explorations else {}
+        branches_manifest = _load_json(BRANCHES_MANIFEST_PATH) if args.branches else {}
         salvage_index = _load_json(SALVAGE_INDEX_PATH) if args.salvage else {}
     except (FileNotFoundError, OSError, ValueError) as exc:
         sys.stderr.write(f"error: {exc}\n")
@@ -618,6 +679,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.include_explorations
         else []
     )
+    matched_branches = (
+        _query_branch_files(branches_manifest, query=args.query)
+        if args.branches
+        else []
+    )
     matched_salvage = (
         _query_salvage_refs(
             salvage_index,
@@ -632,6 +698,7 @@ def main(argv: list[str] | None = None) -> int:
     shown_items = matched_items[:limit]
     shown_pieces = matched_pieces[:limit]
     shown_explorations = matched_explorations[:limit]
+    shown_branches = matched_branches[:limit]
     shown_salvage = matched_salvage[:limit]
 
     filters_summary: dict[str, Any] = {
@@ -644,6 +711,7 @@ def main(argv: list[str] | None = None) -> int:
         "red_cards": bool(args.red_cards),
         "pieces": bool(args.pieces),
         "include_explorations": bool(args.include_explorations),
+        "branches": bool(args.branches),
         "salvage": bool(args.salvage),
         "unique_only": bool(args.unique_only),
     }
@@ -662,6 +730,9 @@ def main(argv: list[str] | None = None) -> int:
             "exploration_files_total_matched": len(matched_explorations),
             "exploration_files_returned": len(shown_explorations),
             "exploration_files": shown_explorations,
+            "branch_files_total_matched": len(matched_branches),
+            "branch_files_returned": len(shown_branches),
+            "branch_files": shown_branches,
             "salvage_total_matched": len(matched_salvage),
             "salvage_returned": len(shown_salvage),
             "salvage_refs": shown_salvage,
@@ -680,6 +751,9 @@ def main(argv: list[str] | None = None) -> int:
         include_explorations=bool(args.include_explorations),
         exploration_total=len(matched_explorations),
         exploration_files=shown_explorations,
+        include_branches=bool(args.branches),
+        branch_total=len(matched_branches),
+        branch_files=shown_branches,
         include_salvage=bool(args.salvage),
         salvage_total=len(matched_salvage),
         salvage_refs=shown_salvage,

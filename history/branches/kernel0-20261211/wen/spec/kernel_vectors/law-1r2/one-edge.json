@@ -1,0 +1,32 @@
+{
+  "id": "one-edge",
+  "kind": "item",
+  "case": "C11b",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": ["obs"],
+    "signature": {
+      "let": [
+        {"sort": {"succ": "zero"}},
+        {"sort": "zero"},
+        {"pi": [{"sort": "zero"}, {"pi": [{"var": 0}, {"var": 1}]}]}
+      ]
+    },
+    "body": {"ref": {"to": "hidden-use", "sel": "item", "levels": []}}
+  },
+  "posit_set": ["obs"],
+  "support": ["obs"],
+  "public_hex": "0000000000010001000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af9792070000000001000000010000000001010000000302000000030000000301000000040000000600000000010000000500000006000000",
+  "hidden_hex": "0100000002dbd45bf77c29029930e2c40a601e5b51d0b07d9ee0fc36cca2efdca200bf63b8000000000007000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20000000000010001000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af9792070000000001000000010000000001010000000302000000030000000301000000040000000600000000010000000500000006000000",
+    "digest_hex": "10fc5010c40ced683983c5b7c8d21ecaf8da7096cbad124d62a88876715eeed4"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f740010fc5010c40ced683983c5b7c8d21ecaf8da7096cbad124d62a88876715eeed40100000002dbd45bf77c29029930e2c40a601e5b51d0b07d9ee0fc36cca2efdca200bf63b8000000000007000000",
+    "digest_hex": "2869cf0665b6d4fe21b58c2fe95c65a1b2986a8ee52c33a8d554b560433e4b07"
+  }
+}

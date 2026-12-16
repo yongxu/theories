@@ -1,0 +1,17 @@
+{
+  "id": "outer-complete-run",
+  "kind": "run",
+  "case": "R13",
+  "frame": "outer-complete-frame",
+  "store": ["examples-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [{"item": "one", "outcome": "accept", "reason": null, "committed": true, "cone": [["nat", "nat"]]}],
+    "head_after": "2ab8c31451fff3908f68a1ff941a214d7889b5588e4e51c5390b2c9554262a44"
+  },
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  }
+}

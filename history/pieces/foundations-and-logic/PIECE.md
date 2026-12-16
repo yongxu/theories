@@ -8,18 +8,21 @@
 
 ## `what_is_here`
 
-63 text files (4.00 MB, 1 sanitized for local machine paths; see [`../MANIFEST.json`](../MANIFEST.json)):
+133 text files (10.67 MB, 16 sanitized for local machine paths; see [`../MANIFEST.json`](../MANIFEST.json)):
 
 - **Archived Lean 4 packages (`lean/`)**:
   - `lean/Becoming/Kernel/` — Zero-axiom (`Init`-only, zero `propext`/`Classical.choice`/`Quot.sound`) pure relational kernel.
   - `lean/daoli-ucic-metatheory/` — `DaoliUCIC` metatheory formalization.
   - `lean/krw-composition/` — Karchmer–Wigderson / composition lower-bound formalization.
   - `lean/operational-space/` — Operational space calculus and count studies.
-- **Foundational prose & lineage (`theories/`, `sources/`)**:
+- **Foundational prose, classical lineage & 15 thematic essay trees (`theories/`, `sources/`, `manuscripts/`)**:
   - `theories/becoming/chapters/` — Full pre-cutover *Theory of Becoming* chapter sequence.
-  - `theories/LINEAGE.md` — Intellectual lineage across early works.
+  - `theories/becoming/history/` — *《中华变化论》(THE-THEORY-OF-BECOMING-ZHONGHUA)*, *Civilization Thought & Becoming*, and *Chinese Sources & Becoming*.
+  - `theories/{relational-self-and-datong,zhishan-intelligence-must-be-good,architecture-for-a-living-earth,keep-the-possibility-space-open,jian-and-wenyan-as-formal-language,meta-attractor,wamotopia-and-the-wamo-protocol,spirit-space-token-and-yi-substrate,the-fork-and-cooperative-infrastructure,context-as-existence-runtimes,alignment-selection-on-cognition,drives-narrative-attractors-and-mind,evolving-community-swarms,human-solutions-museum,selfishness-spiral-and-narrative-value-frames}/` — All 15 public-safe thematic directories (`theories/memories-and-working-style/` remains explicitly excluded as personal memory).
+  - `theories/LINEAGE.md` & `theories/LINEAGE.zh.md` — Bilingual intellectual lineage across early works.
   - `theories/becoming/topics/PROVENANCE.md` & `PROVENANCE.zh.md` — Bilingual provenance documentation.
   - `sources/2022-04-07_World-of-Possibilities.txt` — Recovered 2022 seed text (where the self-reference limit first appeared).
+  - `manuscripts/datong-future-2026-11-18.md` & `yi-handoff-2026-12-13-before-panel.md` — Unpacked sanitized copies of `refs/salvage/coord/datong-future-1120` (*《大同未来》*) and `refs/salvage/yi-handoff/2026-12-13-before-panel`.
 
 ## `premises_and_limits`
 

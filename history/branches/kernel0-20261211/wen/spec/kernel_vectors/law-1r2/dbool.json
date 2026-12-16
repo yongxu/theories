@@ -1,0 +1,30 @@
+{
+  "id": "dbool",
+  "kind": "item",
+  "case": "C02b",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "elab/DBool"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [{"fields": [], "indices": []}, {"fields": [], "indices": []}]
+  },
+  "constructor_names": ["假", "真"],
+  "compare": [{"with_id": "bool", "equal": [], "different": ["face.digest_hex"]}],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010000000000019c36bd820f98f3b86e0328d3376d3205a950a5999ac07792e696338a907921a1000000000000000000000000000000000100020000000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000000000019c36bd820f98f3b86e0328d3376d3205a950a5999ac07792e696338a907921a1000000000000000000000000000000000100020000000000000000000000",
+    "digest_hex": "d13477e8a5c29f1417f239edc202de3a834dde994c5673e30be01d228cfa4542"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400d13477e8a5c29f1417f239edc202de3a834dde994c5673e30be01d228cfa454200000000",
+    "digest_hex": "375f22c8de81527aaccce326cc012d80b7dfb31b9ccced2d1a020b92d692b7a0"
+  }
+}

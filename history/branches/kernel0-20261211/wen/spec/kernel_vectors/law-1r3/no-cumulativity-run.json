@@ -1,0 +1,22 @@
+{
+  "id": "no-cumulativity-run",
+  "kind": "run",
+  "case": "D04",
+  "frame": "no-cumulativity-frame",
+  "store": [],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "no-cumulativity",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "committed": false,
+        "cone": []
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"}
+}

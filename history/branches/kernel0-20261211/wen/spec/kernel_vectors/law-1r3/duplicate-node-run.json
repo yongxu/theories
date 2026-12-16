@@ -1,0 +1,25 @@
+{
+  "id": "duplicate-node-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "duplicate-node-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "f820491129d7e8b1ace96e5acb4e73d6121d240eb96082cd39e675f5fcb5b295"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "duplicate-node",
+        "outcome": "malformed",
+        "reason": "malformed.noncanonical",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

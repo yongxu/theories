@@ -1,0 +1,25 @@
+{
+  "id": "hidden-use-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "hidden-use-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "hidden-use",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["obs-refl", "obs-refl"], ["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "27cfacf42921dfc4f1d3963c51846300cea5667ea0135e24ccbdf609fc6fbcd8",
+    "reason": null,
+    "status": "committed"
+  }
+}

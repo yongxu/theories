@@ -1,0 +1,14 @@
+{
+  "id": "universe-count-frame",
+  "kind": "frame",
+  "case": "R12",
+  "op": "admit",
+  "items": ["universe-count"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff010000001d00000001ffffffff000000000000000000000000000000000000010000000000040000000000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc201000000c31a4c666d57aebdb76d717840aeaf16541dfcc8e05006f7f1de8a0095a7b2da2805b15f1e54e3e0e575b9abb55bc42e4c2024177f4b0d2095c990a8d5ff9335",
+    "digest_hex": "e8f3350fee04c1ef9aaea53c659db320f7cc5b2212d4b23615d75d9cd08e9c0a"
+  }
+}

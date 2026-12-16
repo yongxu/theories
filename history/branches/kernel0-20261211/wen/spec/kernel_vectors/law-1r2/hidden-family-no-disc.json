@@ -1,0 +1,29 @@
+{
+  "id": "hidden-family-no-disc",
+  "kind": "item",
+  "case": "C12",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {"fields": [], "indices": []},
+      {"fields": [{"recursive": {"binders": [], "indices": []}}], "indices": []}
+    ]
+  },
+  "public_hex": "01000000000100000000000000000000000000000000000100",
+  "hidden_hex": "000000000200000000000000010000000100000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc201000000000100000000000000000000000000000000000100",
+    "digest_hex": "f0f3ef5803fb45c7fe0c0da72af13101089eaaa0d67dd20bcb1091b8e88bd744"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400f0f3ef5803fb45c7fe0c0da72af13101089eaaa0d67dd20bcb1091b8e88bd744000000000200000000000000010000000100000000",
+    "digest_hex": "d34b5b2cdd365d0b806d98b63e98a32dcb55514fbe58f1e776b804f4fa415596"
+  }
+}

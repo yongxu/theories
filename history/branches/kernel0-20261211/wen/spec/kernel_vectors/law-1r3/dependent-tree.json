@@ -1,0 +1,129 @@
+{
+  "id": "dependent-tree",
+  "kind": "item",
+  "case": "D02",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "vector/dependent-tree"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [
+      {"ref": {"to": "nat", "sel": "item", "levels": []}},
+      {
+        "app": [
+          {
+            "app": [
+              {"ref": {"to": "vec", "sel": "item", "levels": []}},
+              {"ref": {"to": "nat", "sel": "item", "levels": []}}
+            ]
+          },
+          {"var": 0}
+        ]
+      }
+    ],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {
+        "fields": [
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {
+            "ordinary": {
+              "app": [
+                {
+                  "app": [
+                    {"ref": {"to": "vec", "sel": "item", "levels": []}},
+                    {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                  ]
+                },
+                {"var": 0}
+              ]
+            }
+          }
+        ],
+        "indices": [{"var": 1}, {"var": 0}]
+      },
+      {
+        "fields": [
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {
+            "ordinary": {
+              "app": [
+                {
+                  "app": [
+                    {"ref": {"to": "vec", "sel": "item", "levels": []}},
+                    {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                  ]
+                },
+                {"var": 0}
+              ]
+            }
+          },
+          {
+            "ordinary": {
+              "app": [
+                {
+                  "app": [
+                    {"ref": {"to": "vec", "sel": "item", "levels": []}},
+                    {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                  ]
+                },
+                {"var": 1}
+              ]
+            }
+          },
+          {
+            "recursive": {
+              "binders": [
+                {
+                  "app": [
+                    {
+                      "app": [
+                        {"ref": {"to": "vec", "sel": "item", "levels": []}},
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                      ]
+                    },
+                    {"var": 2}
+                  ]
+                }
+              ],
+              "indices": [{"var": 3}, {"var": 2}]
+            }
+          },
+          {
+            "recursive": {
+              "binders": [
+                {
+                  "app": [
+                    {
+                      "app": [
+                        {"ref": {"to": "vec", "sel": "item", "levels": []}},
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                      ]
+                    },
+                    {"var": 3}
+                  ]
+                }
+              ],
+              "indices": [{"var": 4}, {"var": 0}]
+            }
+          }
+        ],
+        "indices": [{"var": 4}, {"var": 2}]
+      }
+    ]
+  },
+  "public_hex": "010000000000013687c056d2ef16deaa55cf94b77de3b179afc0b6f44daac64063ae6f0acee728000000000c00000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f36600000000000220bba1c309c763ba75049e80c9388d2e8ddd77e125906e92b4a28ba53df494c4000000000005010000000000000001000000000502000000030000000101000000050200000005000000010200000005020000000700000001030000000502000000090000000104000000000000000200000000000000040000000100020000000200000000000000000004000000050000000300000005000000000000000000040000000006000000010100000008000000090000000700000001010000000a0000000b000000030000000b00000007000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4010000000000013687c056d2ef16deaa55cf94b77de3b179afc0b6f44daac64063ae6f0acee728000000000c00000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f36600000000000220bba1c309c763ba75049e80c9388d2e8ddd77e125906e92b4a28ba53df494c4000000000005010000000000000001000000000502000000030000000101000000050200000005000000010200000005020000000700000001030000000502000000090000000104000000000000000200000000000000040000000100020000000200000000000000000004000000050000000300000005000000000000000000040000000006000000010100000008000000090000000700000001010000000a0000000b000000030000000b00000007000000",
+    "digest_hex": "9173d146813e2272fe4c8493ecbe0fb1b1ff82d3dc16cc08913914ef01d4a1b4"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74009173d146813e2272fe4c8493ecbe0fb1b1ff82d3dc16cc08913914ef01d4a1b400000000",
+    "digest_hex": "2536e27c1d35798a64ed3942556b17acc77c368dc8b287cb3342d18939e7ed29"
+  },
+  "posit_set": [],
+  "support": []
+}

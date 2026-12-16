@@ -1,0 +1,22 @@
+{
+  "id": "field-tag-run",
+  "kind": "run",
+  "case": "R04",
+  "frame": "field-tag-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {
+        "item": "field-tag",
+        "outcome": "malformed",
+        "reason": "malformed.tag",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "select-a-run",
+  "kind": "run",
+  "case": "C07",
+  "frame": "select-a-frame",
+  "store": ["examples-frame", "obs-refl-beta-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-refl-beta-frame"],
+    "digest_hex": "b0bd6231aff7bbaf78adc1eccdb6d90da30ad298922f290858e3786b95702430"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "proof-x",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["obs-refl", "obs-refl"], ["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "c68fc80993a5c8a402174bb08965d1e8d336084a1c341da220006a891bd33253",
+    "reason": null,
+    "status": "committed"
+  },
+  "compare": [{"with_id": "select-b-run", "equal": ["expected.head_after"], "different": []}]
+}

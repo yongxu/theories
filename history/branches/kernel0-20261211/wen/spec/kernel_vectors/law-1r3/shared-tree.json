@@ -1,0 +1,26 @@
+{
+  "id": "shared-tree",
+  "kind": "item",
+  "case": "C03",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"pi": [{"sort": "zero"}, {"pi": [{"var": 0}, {"var": 1}]}]},
+    "body": {"lam": [{"sort": "zero"}, {"lam": [{"var": 0}, {"var": 0}]}]}
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0000000000000000000000070000000000010000000001010000000301000000020000000300000000030000000401000000010000000400000000050000000400000006000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf40000000000000000000000070000000000010000000001010000000301000000020000000300000000030000000401000000010000000400000000050000000400000006000000",
+    "digest_hex": "5977cbb367995b4307b861e2d27749c91383fc1bccc94b7d571b056755a47128"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74005977cbb367995b4307b861e2d27749c91383fc1bccc94b7d571b056755a4712800000000",
+    "digest_hex": "c2555c484329aa0a3dab5cf06dea194df2f4be2ea689e5c267e3a15de7a8b4ea"
+  }
+}

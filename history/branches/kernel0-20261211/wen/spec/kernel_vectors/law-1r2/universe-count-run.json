@@ -1,0 +1,13 @@
+{
+  "id": "universe-count-run",
+  "kind": "run",
+  "case": "R12",
+  "frame": "universe-count-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {
+    "operation": "stop",
+    "items": [{"item": "universe-count", "outcome": "malformed", "reason": "malformed.bound", "cone": []}],
+    "head_after": null
+  }
+}

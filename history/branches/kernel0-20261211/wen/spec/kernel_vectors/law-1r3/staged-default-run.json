@@ -1,0 +1,39 @@
+{
+  "id": "staged-default-run",
+  "kind": "run",
+  "case": "C07",
+  "frame": "staged-default-frame",
+  "store": ["before-proof-frame"],
+  "head_before": {
+    "chain": ["before-proof-frame"],
+    "digest_hex": "b2ab882a0f51dad5d8d5da955762bf03cd3c5c948adb1d2f82a37cf75dd5cc55"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "obs-refl",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      },
+      {
+        "item": "obs-refl-beta",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      },
+      {
+        "item": "proof-x",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["obs-refl", "obs-refl"], ["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "b30e884cec5e05b27445d30b953820143d0a1fef669dd912c311593e9aea3c84",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "b-last-run",
+  "kind": "run",
+  "case": "D07",
+  "frame": "b-last-frame",
+  "store": ["examples-frame", "cycle-base-frame", "a-first-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "b-via-a",
+        "outcome": "rejected",
+        "reason": "refused.cycle",
+        "ordinal": 0,
+        "committed": false,
+        "cone": [["a-zero", "a-zero"], ["nat", "nat"]]
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["examples-frame", "cycle-base-frame", "a-first-frame"],
+    "digest_hex": "54e7caa9478a60398bbb259eabfac875f4ac8b2257f10189d712c84751bd9e7e"
+  }
+}

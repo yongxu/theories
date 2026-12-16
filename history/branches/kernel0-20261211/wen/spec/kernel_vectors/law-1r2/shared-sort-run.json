@@ -1,0 +1,13 @@
+{
+  "id": "shared-sort-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "shared-sort-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {
+    "operation": "commit",
+    "items": [{"item": "shared-sort", "outcome": "accepted", "reason": null, "cone": []}],
+    "head_after": "9d6d4aca57220590d419c0e0fe5256ff67aa62b5ea68a32138e85601833c3254"
+  }
+}

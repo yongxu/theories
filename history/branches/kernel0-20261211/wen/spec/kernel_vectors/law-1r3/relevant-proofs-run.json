@@ -1,0 +1,9 @@
+{
+  "id": "relevant-proofs-run",
+  "kind": "run",
+  "case": "D05",
+  "frame": "relevant-proofs-frame",
+  "store": [],
+  "expected": {"status": "probe-answered", "outcome": "accept", "reason": null, "payload": "not-convertible"},
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"}
+}

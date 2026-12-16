@@ -1,0 +1,81 @@
+{
+  "id": "box-levels",
+  "kind": "item",
+  "case": "C18",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {
+      "pi": [
+        {"ref": {"to": "empty", "sel": "item", "levels": []}},
+        {"ref": {"to": "empty", "sel": "item", "levels": []}}
+      ]
+    },
+    "body": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {
+                  "app": [
+                    {"ref": {"to": "poly-box", "sel": "rec", "levels": ["zero", {"succ": "zero"}]}},
+                    {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                  ]
+                },
+                {
+                  "lam": [
+                    {
+                      "app": [
+                        {"ref": {"to": "poly-box", "sel": "item", "levels": [{"succ": "zero"}]}},
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                      ]
+                    },
+                    {
+                      "pi": [
+                        {"ref": {"to": "empty", "sel": "item", "levels": []}},
+                        {"ref": {"to": "empty", "sel": "item", "levels": []}}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "lam": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {"lam": [{"ref": {"to": "empty", "sel": "item", "levels": []}}, {"var": 0}]}
+              ]
+            }
+          ]
+        },
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "poly-box", "sel": {"ctor": 0}, "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+          ]
+        }
+      ]
+    }
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "000000000000000000000012000000029296c24f6482eb71ae74364a83dcadc467b8905f0f03c969bc7edbc727ca526f000000000003000000000000000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a0202000000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005020000000300000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a00010000000100050500000003000000040600000001000000050400000007000000010000000004000000000900000004030000000a00000005080000000b00000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a0100000000010000000100050d00000003000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010000000000000000050e0000000f000000050c000000100000000100000011000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000012000000029296c24f6482eb71ae74364a83dcadc467b8905f0f03c969bc7edbc727ca526f000000000003000000000000000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a0202000000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005020000000300000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a00010000000100050500000003000000040600000001000000050400000007000000010000000004000000000900000004030000000a00000005080000000b00000002a0372007dcc6dbbf6874441c5cebaf55f06a8c0bb5c3f2c78383ad8311d5518a0100000000010000000100050d00000003000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010000000000000000050e0000000f000000050c000000100000000100000011000000",
+    "digest_hex": "854cfb5786edecd76e08fd57becc01dc8ff85f526ed86ed026544f9be9714f17"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400854cfb5786edecd76e08fd57becc01dc8ff85f526ed86ed026544f9be9714f1700000000",
+    "digest_hex": "0aeb03129c41c0785d81957dbd9a2ab47567b0ddd8738a5507cea2ca4dbf01c2"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "lean-flipped",
+  "kind": "lean",
+  "case": "D10",
+  "fields": {
+    "law_id": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4",
+    "face": "nat",
+    "root": "nat",
+    "cone": [],
+    "exporter": "vector",
+    "version": "0",
+    "toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "export_text": "inductive K0Nat : Type where\n  | zero : K0Nat\n  | succ : K0Nat → K0Nat\n",
+    "export_digest_hex": "50c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b7",
+    "opaque": false,
+    "result": 0
+  },
+  "replay_equal": false,
+  "compare": [
+    {
+      "with_id": "lean-completed",
+      "equal": ["fields.result", "fields.export_digest_hex"],
+      "different": ["fields.opaque", "digest_hex"]
+    }
+  ],
+  "body_hex": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366a852398e7896938b8870031d2ae684d5522cb458da0596e3c4b5307ceb2fa1210000000006000000766563746f7201000000301c0000006c65616e70726f7665722f6c65616e343a76342e33302e302d72633250c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b70000",
+  "preimage_hex": "57454e2d4b302f6c65616e00f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366a852398e7896938b8870031d2ae684d5522cb458da0596e3c4b5307ceb2fa1210000000006000000766563746f7201000000301c0000006c65616e70726f7665722f6c65616e343a76342e33302e302d72633250c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b70000",
+  "digest_hex": "c0eba303a9cde4add852e2d149668985b4a91ca7f07e196c5756edd5a6c6b994"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "j-template-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "j-template-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [{"item": "j-template", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true}],
+    "head_after": "14239588cb41c356b82dc1f9770daaa6e7b84a0b44e3557e38cba7fd16ffbd83",
+    "reason": null,
+    "status": "committed"
+  }
+}

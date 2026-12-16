@@ -1,0 +1,29 @@
+{
+  "id": "bool-struct",
+  "kind": "item",
+  "case": "C02b",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [{"fields": [], "indices": []}, {"fields": [], "indices": []}]
+  },
+  "constructor_names": ["真", "假"],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "01000000000000000000000000000000000000000000000100020000000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc201000000000000000000000000000000000000000000000100020000000000000000000000",
+    "digest_hex": "d9cf78258bd43b0e57d4843feed77401173faa38d4dedf98416d9c2ac23017e3"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400d9cf78258bd43b0e57d4843feed77401173faa38d4dedf98416d9c2ac23017e300000000",
+    "digest_hex": "3118baf4e19c442ddc91092b0f56c367233814624323d50f6e28f7109ffd4100"
+  }
+}

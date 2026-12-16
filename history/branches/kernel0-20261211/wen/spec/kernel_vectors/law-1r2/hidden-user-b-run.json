@@ -1,0 +1,23 @@
+{
+  "id": "hidden-user-b-run",
+  "kind": "run",
+  "case": "C13",
+  "frame": "hidden-user-b-frame",
+  "store": ["examples-frame", "intentional-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "intentional-frame"],
+    "digest_hex": "276ea5c0b9cc2d78e0f694c08329df83c97bfed42e0fe809911a41020fc55b45"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "hidden-user",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["same-data-b", "same-data-b"]]
+      }
+    ],
+    "head_after": "3fd72e23c9bce2d2339d6839845858af0165d3c9ea61349a9d9db12b1e00d976"
+  }
+}

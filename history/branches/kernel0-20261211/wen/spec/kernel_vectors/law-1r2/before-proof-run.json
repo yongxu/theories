@@ -1,0 +1,17 @@
+{
+  "id": "before-proof-run",
+  "kind": "run",
+  "case": "C01",
+  "frame": "before-proof-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "nat", "outcome": "accepted", "reason": null, "cone": []},
+      {"item": "obs", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {"item": "eq", "outcome": "accepted", "reason": null, "cone": []}
+    ],
+    "head_after": "607a7a5aff54b64d21966a41d721ce48795f299deb6e5f623e008241928c16a9"
+  }
+}

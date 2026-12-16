@@ -1,6 +1,8 @@
 # Raw Historical Archive (`archive/v1-final` & `refs/salvage/*`)
 
-While [`history/pieces/`](pieces/MANIFEST.json) unpacks ~23 MB of curated, sanitized A/B source code, papers, and empirical reports directly onto `HEAD`, the full **~3.5 GB** raw process archive remains safely untouched in local Git read-only refs — preserving complete historical provenance without bloating the working tree or leaking private transcripts, raw logs, or binaries.
+While [`history/pieces/`](pieces/MANIFEST.json) unpacks 29.61 MB (`637` curated, sanitized public-safe foundational works, A/B packages, papers, and manuscripts) and [`history/branches/`](branches/README.md) preserves `16.10 MB` (`1,353` pure-text files across all 4 unmerged branches) directly onto `main` HEAD, the full **~3.5 GB** raw private/binary archive remains safely isolated in local Git read-only refs — preserving complete historical provenance without bloating the working tree or leaking private transcripts, personal memories, raw logs, or binaries.
+
+> **Integrated Public-Safe Completeness (`main` HEAD)**: All remaining public-safe foundational essays (`theories/` 15 topic dirs + *《中华变化论》* / *Civilization Thought* classics), standalone manuscripts (*《大同未来》*, `yi-handoff`), and unmerged branch code (`KERNEL-0`, `wen4-syntax-metaphor-ops`, `meos1`, `organizing-action` point-in-time snapshot) now live directly on `main` HEAD inside [`history/pieces/`](pieces/MANIFEST.json) and [`history/branches/`](branches/README.md). Only private conversations/memories (`sources/12,13,18`, `theories/memories-and-working-style/`), `_process/` raw logs, and binary assets remain exclusive to the local Git cold archive (`archive/v1-final`).
 
 ---
 
@@ -43,7 +45,7 @@ To keep `history/` lightweight, clean, zero-binary, and privacy-safe, the follow
 2. **Raw LLM & experiment execution logs**: All 46 raw transcript logs under `experiments/cgg-empirical-falsification/logs/`, plus `_process/` workboards, session transcripts, and `-checks/` build logs.
 3. **Binaries, PDFs, images, and `.pages` bundles**:
    - Specifically excluded from `papers/multilevel-optimal-codes`: `paper6-universal-grammar-of-multilevel-codes.pdf` (6,205 B), plus all `.pdf`, `.jpg`, `.png`, `.pages`, `.wasm`, `.olean`, and model-weight artifacts in `archive/v1-final`.
-4. **C/D-grade archived packages & superseded prototypes**: Peripheral packages and synthetic suites graded `C` or `D` in [`archaeology/data/atlas.json`](archaeology/data/atlas.json) (e.g. `LoopUnificationAndNucleation`, `GoalFormationRevision`, `living-mind-map`, `scale-irreducibility-lab`).
+4. **Private personal memories & superseded C/D prototypes**: `theories/memories-and-working-style/` (`personal-memory-excluded` in `MANIFEST.json`), `experiments/guardian-anarchy/`, plus peripheral packages and synthetic suites graded `C` or `D` in [`archaeology/data/atlas.json`](archaeology/data/atlas.json) (e.g. `LoopUnificationAndNucleation`, `GoalFormationRevision`, `living-mind-map`, `scale-irreducibility-lab`).
 
 ---
 

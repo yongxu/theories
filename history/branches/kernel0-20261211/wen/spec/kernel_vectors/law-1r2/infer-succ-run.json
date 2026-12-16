@@ -1,0 +1,16 @@
+{
+  "id": "infer-succ-run",
+  "kind": "run",
+  "case": "P02",
+  "frame": "infer-succ-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "outcome": "accepted",
+    "reason": null,
+    "payload": {"type": {"ref": {"to": "nat", "sel": "item", "levels": []}}}
+  }
+}

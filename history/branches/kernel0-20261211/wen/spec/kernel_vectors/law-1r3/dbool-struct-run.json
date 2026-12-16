@@ -1,0 +1,17 @@
+{
+  "id": "dbool-struct-run",
+  "kind": "run",
+  "case": "C02b",
+  "frame": "dbool-struct-frame",
+  "store": ["booleans-frame"],
+  "head_before": {
+    "chain": ["booleans-frame"],
+    "digest_hex": "74f358cea86721b3aa2f9fbca6fb356c54908886d4f042fb56d062e56894ee43"
+  },
+  "expected": {
+    "items": [{"item": "dbool-struct", "outcome": "accept", "reason": null, "cone": [], "committed": true}],
+    "head_after": "a1243ea9aeb365e8b55358eac2037d964858d79d8354ac4e6072388651669044",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "outer-b-run",
+  "kind": "run",
+  "case": "C21",
+  "frame": "outer-b-frame",
+  "store": ["examples-frame", "obs-refl-beta-frame", "select-b-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-refl-beta-frame", "select-b-frame"],
+    "digest_hex": "ae2e22e3cf561b386e9079170b3d2520cc6d5f6851baebb6e073afed4dcf11f6"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "proof-y",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [
+          ["proof-x", "proof-x"],
+          ["nat", "nat"],
+          ["obs-refl-beta", "obs-refl-beta"],
+          ["eq", "eq"],
+          ["obs", "obs"]
+        ]
+      }
+    ],
+    "head_after": "785ff368047c533d1e6c0e1dbc7132a3cb0e04387f758621502642d9ef234982"
+  }
+}

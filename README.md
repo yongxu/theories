@@ -40,9 +40,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O empirical/llm/real-llm-gpu-followup/replay_ex9.py --check
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/scripts/cutover_verify.py --static-only
 
-# 5. Query the full-history atlas, red cards (DE-01..DE-33), and unpacked historical pieces
+# 5. Query the full-history atlas, red cards (DE-01..DE-33), pieces, branches, and salvage snapshots
 python3 -B -O history/query.py UmegakiDPI
 python3 -B -O history/query.py --red-cards --limit 10
+python3 -B -O history/query.py --branches kernel0 --limit 5
 
 # 6. Launch the offline Living Wen WASM browser workbench (optional, requires Node.js)
 node --no-maglev wen/web/serve_local.mjs
@@ -105,4 +106,4 @@ Which sites now carry information we cannot afford to lose? Allow independent er
 | **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Substrate-stratified GPU runs, agent trajectories, ecological defeats, and `EX9` offline replay |
 | **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI, `127.0.0.1` UI, action gate, Dual-WASM bridge, and MCP server |
 | **Self-Hosting WASM Workbench** | [`wen/`](wen/web/README.md) · [`daoli-wen-core`](wen/crates/daoli-wen-core) | Bit-exact self-hosting compiler, 26 Lean bridges, honest ledgers, and zero-prelude compression tree |
-| **Living History & Raw Archive** | [`history/README.md`](history/README.md) · [`Offline Atlas`](history/archaeology/index.html) · [`Raw Archive`](history/RAW-ARCHIVE.md) | Inspectable sanitized A/B pieces (`history/pieces/`, `.ignore`-silent), full-history archaeology, frozen explorations (`4,058` payloads), plus untouched local git archives (`archive/v1-final`, `refs/salvage/*`) |
+| **Living History & Raw Archive** | [`history/README.md`](history/README.md) · [`Offline Atlas`](history/archaeology/index.html) · [`Branches`](history/branches/README.md) | Inspectable sanitized historical works (`history/pieces/` `637` files, `.ignore`-silent), unpacked unmerged branches (`history/branches/` `1,353` files), full-history archaeology, frozen explorations (`4,058` payloads), plus untouched local git private/binary cold archives (`archive/v1-final`, `refs/salvage/*`) |

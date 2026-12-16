@@ -1,0 +1,22 @@
+{
+  "id": "lean-nat",
+  "kind": "lean",
+  "case": "P10",
+  "note": "Encoding fixture, toolchain not invoked.",
+  "fields": {
+    "law_id": "c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2",
+    "face": "nat",
+    "root": "nat",
+    "cone": [],
+    "exporter": "vector",
+    "version": "0",
+    "toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "export_text": "inductive K0Nat : Type where\n  | zero : K0Nat\n  | succ : K0Nat → K0Nat\n",
+    "export_digest_hex": "50c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b7",
+    "opaque": true,
+    "result": 2
+  },
+  "body_hex": "c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc23cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af051643fde763698e289b7bb72f4951c9176e28af51b417c96c6cb03e4527ed0d0000000006000000766563746f7201000000301c0000006c65616e70726f7665722f6c65616e343a76342e33302e302d72633250c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b70102",
+  "preimage_hex": "57454e2d4b302f6c65616e00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc23cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af051643fde763698e289b7bb72f4951c9176e28af51b417c96c6cb03e4527ed0d0000000006000000766563746f7201000000301c0000006c65616e70726f7665722f6c65616e343a76342e33302e302d72633250c2aa0e95486431ebcce58f89031c69cbb61e86a25cb14e3e162063023596b70102",
+  "digest_hex": "92725f47b2c10c18b0859234a5fe71743bf454547bc1ad370216c3344b9fc60c"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "eq",
+  "kind": "item",
+  "case": "C01",
+  "description": {
+    "kind": "family",
+    "universes": 1,
+    "visibility": "shown",
+    "discriminator": {"text": "C1-LOGIC/Eq"},
+    "posits_declared": [],
+    "params": [{"sort": {"param": 0}}, {"var": 0}],
+    "indices": [{"var": 1}],
+    "sort": "zero",
+    "constructors": [{"fields": [], "indices": [{"var": 0}]}]
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010100000000015fc46fcf389f23a28d92d211380d80432c4d3b91fc6dc7e81ed00ee757f50b91000000000300000000040000000001000000000101000000020000000000000001000000010000000200000000010000000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010100000000015fc46fcf389f23a28d92d211380d80432c4d3b91fc6dc7e81ed00ee757f50b91000000000300000000040000000001000000000101000000020000000000000001000000010000000200000000010000000000000001000000",
+    "digest_hex": "ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00000000",
+    "digest_hex": "7bdb09eab28960f42cb7775ed4a7b314a55a63cb78882efa41e4e24538a24c61"
+  }
+}

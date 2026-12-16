@@ -1,0 +1,24 @@
+{
+  "id": "ctor-two",
+  "kind": "item",
+  "case": "R03",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "body": {"ref": {"to": "nat", "sel": {"ctor": 2}, "levels": []}}
+  },
+  "public_hex": "00000000000000000000000200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660102000000000000000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf400000000000000000000000200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660102000000000000000000000001000000",
+    "digest_hex": "9d5525a332da3c0a7ab899f015f4b4644b4f9d702704527a5f11d8c022c6d812"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74009d5525a332da3c0a7ab899f015f4b4644b4f9d702704527a5f11d8c022c6d81200000000",
+    "digest_hex": "a2e2fec74fa397670035b3e16757deb8fb57e9394f94dfe4ce0a43894bac28ba"
+  }
+}

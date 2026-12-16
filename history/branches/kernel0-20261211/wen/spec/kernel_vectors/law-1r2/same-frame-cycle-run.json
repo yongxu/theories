@@ -1,0 +1,29 @@
+{
+  "id": "same-frame-cycle-run",
+  "kind": "run",
+  "case": "C14d",
+  "frame": "same-frame-cycle-frame",
+  "store": ["before-proof-frame"],
+  "head_before": {
+    "chain": ["before-proof-frame"],
+    "digest_hex": "607a7a5aff54b64d21966a41d721ce48795f299deb6e5f623e008241928c16a9"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "obs-refl",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      },
+      {
+        "item": "self-proof",
+        "outcome": "rejected",
+        "reason": "refused.cycle",
+        "cone": [["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": null
+  }
+}

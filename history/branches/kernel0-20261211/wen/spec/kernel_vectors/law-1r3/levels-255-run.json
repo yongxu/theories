@@ -1,0 +1,14 @@
+{
+  "id": "levels-255-run",
+  "kind": "run",
+  "case": "R12",
+  "frame": "levels-255-frame",
+  "store": [],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [{"item": "levels-255", "outcome": "accept", "reason": null, "committed": true, "cone": []}],
+    "head_after": "8f1845e5409d781bbfd46a54740895612ee7c3e9270abfdbf79f5d851a9d11d4"
+  },
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"}
+}

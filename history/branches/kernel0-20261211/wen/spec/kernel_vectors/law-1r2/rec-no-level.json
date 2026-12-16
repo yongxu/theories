@@ -1,0 +1,54 @@
+{
+  "id": "rec-no-level",
+  "kind": "item",
+  "case": "R09",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "body": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {
+                  "app": [
+                    {"ref": {"to": "nat", "sel": "rec", "levels": []}},
+                    {
+                      "lam": [
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                      ]
+                    }
+                  ]
+                },
+                {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+              ]
+            },
+            {
+              "lam": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"var": 0}]}
+              ]
+            }
+          ]
+        },
+        {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+      ]
+    }
+  },
+  "public_hex": "00000000000000000000000b000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0200000000040000000000000000050100000002000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0100000000000000000503000000040000000100000000040000000006000000040000000007000000050500000008000000050900000004000000000000000a000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000000000000000000b000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0200000000040000000000000000050100000002000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0100000000000000000503000000040000000100000000040000000006000000040000000007000000050500000008000000050900000004000000000000000a000000",
+    "digest_hex": "29e1094d8140a816e698f374bab5fdad0955a9178492fc6ad90e53782df66884"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f740029e1094d8140a816e698f374bab5fdad0955a9178492fc6ad90e53782df6688400000000",
+    "digest_hex": "dad72a06d86a2b8f7d4b09a8996d093e6d05c6cb50dca661502ef77d0ce7c42a"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dependent-iota-run",
+  "kind": "run",
+  "case": "D02",
+  "frame": "dependent-iota-frame",
+  "store": ["examples-frame", "indexed-families-frame", "dependent-tree-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "dependent-iota",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["vec", "vec"], ["nat", "nat"], ["dependent-tree", "dependent-tree"], ["eq", "eq"]]
+      }
+    ],
+    "head_after": "a0ed62bb4a02f90cc35c239f69e2f9e36f46dbce5583d3d4a28922350ac1c1d6"
+  },
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame", "dependent-tree-frame"],
+    "digest_hex": "06b6365923329ee552baf170e8f913ecf2f9bf81fe1c22fc882366311eafe56f"
+  }
+}

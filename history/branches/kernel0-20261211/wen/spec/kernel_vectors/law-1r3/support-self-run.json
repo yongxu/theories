@@ -1,0 +1,23 @@
+{
+  "id": "support-self-run",
+  "kind": "run",
+  "case": "C19",
+  "frame": "support-self-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "empty", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {
+        "item": "empty-obs",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["empty", "empty"]],
+        "committed": true
+      }
+    ],
+    "head_after": "8aab24516e165fdc4160fcf7530c0846912cb0f4412f01587f6322a172383523",
+    "reason": null,
+    "status": "committed"
+  }
+}

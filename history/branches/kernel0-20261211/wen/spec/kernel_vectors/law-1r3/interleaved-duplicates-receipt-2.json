@@ -1,0 +1,29 @@
+{
+  "id": "interleaved-duplicates-receipt-2",
+  "kind": "receipt",
+  "case": "R13",
+  "run": "interleaved-duplicates-run",
+  "fields": {
+    "face": "one",
+    "root": "one",
+    "checker": "vector",
+    "version": "0",
+    "ordinal": 2,
+    "given": 18446744073709551615,
+    "used": 0,
+    "law_id": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4",
+    "outcome": "malformed",
+    "reason": "malformed.manifest-duplicate",
+    "cone": "unlisted",
+    "committed": false,
+    "chain": ["examples-frame"],
+    "manifest": "interleaved-duplicates-frame",
+    "frame": "interleaved-duplicates-frame",
+    "frame_digest": "1a779de9b6d3ae6591b3fee8107fd49bf4b00111efb2bf28fc89efd573746d24",
+    "manifest_digest": "ca66734a16af11e78d696aa721b0fc4cc0b8b92ac2d9ee2c466e3220d3513f23",
+    "snapshot_head": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "body_hex": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf47ae8324f871f005d47ef50bbfbdae72c118a19123c7d065317a36f19d7b9ad07793d06a5dbda41abd4b869ebf47e7a54d0b257c81aa16a071e132758395cd51affffffff06000000766563746f720100000030011c0000006d616c666f726d65642e6d616e69666573742d6475706c6963617465ffffffffffffffff0000000000000000c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854ca66734a16af11e78d696aa721b0fc4cc0b8b92ac2d9ee2c466e3220d3513f231a779de9b6d3ae6591b3fee8107fd49bf4b00111efb2bf28fc89efd573746d240200000000",
+  "preimage_hex": "57454e2d4b302f7265636569707400f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf47ae8324f871f005d47ef50bbfbdae72c118a19123c7d065317a36f19d7b9ad07793d06a5dbda41abd4b869ebf47e7a54d0b257c81aa16a071e132758395cd51affffffff06000000766563746f720100000030011c0000006d616c666f726d65642e6d616e69666573742d6475706c6963617465ffffffffffffffff0000000000000000c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854ca66734a16af11e78d696aa721b0fc4cc0b8b92ac2d9ee2c466e3220d3513f231a779de9b6d3ae6591b3fee8107fd49bf4b00111efb2bf28fc89efd573746d240200000000",
+  "digest_hex": "25a082492e9718908a1eaf3af06cd1f8435b32236bc303b7fa7e889e96af64cf"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cross-family-run",
+  "kind": "run",
+  "case": "C12b",
+  "frame": "cross-family-frame",
+  "store": ["booleans-frame"],
+  "head_before": {
+    "chain": ["booleans-frame"],
+    "digest_hex": "74f358cea86721b3aa2f9fbca6fb356c54908886d4f042fb56d062e56894ee43"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "cross-family",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "cone": [["bool", "bool"], ["dbool", "dbool"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

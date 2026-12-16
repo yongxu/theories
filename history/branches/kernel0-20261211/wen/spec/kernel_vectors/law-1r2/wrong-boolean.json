@@ -1,0 +1,24 @@
+{
+  "id": "wrong-boolean",
+  "kind": "item",
+  "case": "C02b",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"ref": {"to": "bool", "sel": "item", "levels": []}},
+    "body": {"ref": {"to": "dbool", "sel": {"ctor": 0}, "levels": []}}
+  },
+  "public_hex": "000000000000000000000002000000026dc47bc76170cb254a3b7ffe69681008a987335c0276dc12999975409eba7e92000000000002d13477e8a5c29f1417f239edc202de3a834dde994c5673e30be01d228cfa45420100000000000000000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000002000000026dc47bc76170cb254a3b7ffe69681008a987335c0276dc12999975409eba7e92000000000002d13477e8a5c29f1417f239edc202de3a834dde994c5673e30be01d228cfa45420100000000000000000000000001000000",
+    "digest_hex": "dbe4dec2cb168aa2dfb9474f5f471e4b2fab8c967383f8261635901264af3ffc"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400dbe4dec2cb168aa2dfb9474f5f471e4b2fab8c967383f8261635901264af3ffc00000000",
+    "digest_hex": "2a8267afd15efd75d12cb4520bb64532522930ed9dd8bb8e3f9862eb8296fa20"
+  }
+}

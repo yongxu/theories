@@ -1,0 +1,9 @@
+{
+  "id": "depth-limit-run",
+  "kind": "run",
+  "case": "P05",
+  "frame": "depth-limit-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {"outcome": "accept", "reason": null, "payload": {"unrepresentable": true}, "status": "probe-answered"}
+}

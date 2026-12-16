@@ -1,0 +1,25 @@
+{
+  "id": "box-levels-run",
+  "kind": "run",
+  "case": "C18",
+  "frame": "box-levels-frame",
+  "store": ["box-deps-frame"],
+  "head_before": {
+    "chain": ["box-deps-frame"],
+    "digest_hex": "eb3ccc040fe19c7d112da82737f43bede7a6758fcfe43be70ef51979d355055c"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "box-levels",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["empty", "empty"], ["poly-box", "poly-box"]],
+        "committed": true
+      }
+    ],
+    "head_after": "db217651e810e9d286674aca4586f106155034b9cdb6dbbfdd0cec912255954d",
+    "reason": null,
+    "status": "committed"
+  }
+}

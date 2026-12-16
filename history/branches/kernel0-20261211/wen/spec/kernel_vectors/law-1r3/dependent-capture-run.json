@@ -1,0 +1,25 @@
+{
+  "id": "dependent-capture-run",
+  "kind": "run",
+  "case": "D02",
+  "frame": "dependent-capture-frame",
+  "store": ["examples-frame", "indexed-families-frame", "dependent-tree-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "dependent-capture",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "committed": false,
+        "cone": [["vec", "vec"], ["nat", "nat"], ["dependent-tree", "dependent-tree"], ["eq", "eq"]]
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame", "dependent-tree-frame"],
+    "digest_hex": "06b6365923329ee552baf170e8f913ecf2f9bf81fe1c22fc882366311eafe56f"
+  }
+}

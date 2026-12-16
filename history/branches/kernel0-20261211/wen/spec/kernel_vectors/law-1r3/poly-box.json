@@ -1,0 +1,28 @@
+{
+  "id": "poly-box",
+  "kind": "item",
+  "case": "C18",
+  "description": {
+    "kind": "family",
+    "universes": 1,
+    "visibility": "shown",
+    "discriminator": {"text": "example/Box"},
+    "posits_declared": [],
+    "params": [{"sort": {"param": 0}}],
+    "indices": [],
+    "sort": {"max": [{"succ": "zero"}, {"param": 0}]},
+    "constructors": [{"fields": [{"ordinary": {"var": 0}}], "indices": []}]
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "01010000000001c774568493b60208f12f8f43ed81446902fbe46b76c3fc0eefd4b70f32edf2d900000000020000000004000000000100000000010000000000000000000000020100040000000001000000010000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401010000000001c774568493b60208f12f8f43ed81446902fbe46b76c3fc0eefd4b70f32edf2d900000000020000000004000000000100000000010000000000000000000000020100040000000001000000010000000001000000",
+    "digest_hex": "c02370bf4bde52daa4315c2d25f9c4688fe501b8300982865dd54ec700a83a95"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400c02370bf4bde52daa4315c2d25f9c4688fe501b8300982865dd54ec700a83a9500000000",
+    "digest_hex": "26d29bd21fddb061d6192406e0d71bae95a8f0381674e7b5cf451fd8989a4b63"
+  }
+}

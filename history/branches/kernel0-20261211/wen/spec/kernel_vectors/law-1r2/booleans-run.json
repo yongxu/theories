@@ -1,0 +1,17 @@
+{
+  "id": "booleans-run",
+  "kind": "run",
+  "case": "C02b",
+  "frame": "booleans-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "bool", "outcome": "accepted", "reason": null, "cone": []},
+      {"item": "dbool", "outcome": "accepted", "reason": null, "cone": []},
+      {"item": "bool-struct", "outcome": "accepted", "reason": null, "cone": []}
+    ],
+    "head_after": "086485282d042d6ac3da85228e6a9eb1e600a37ffc71968e3b013d778ff052be"
+  }
+}

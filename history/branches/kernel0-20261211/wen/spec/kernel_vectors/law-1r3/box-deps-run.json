@@ -1,0 +1,18 @@
+{
+  "id": "box-deps-run",
+  "kind": "run",
+  "case": "C18",
+  "frame": "box-deps-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "poly-box", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "empty", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "nat", "outcome": "accept", "reason": null, "cone": [], "committed": true}
+    ],
+    "head_after": "eb3ccc040fe19c7d112da82737f43bede7a6758fcfe43be70ef51979d355055c",
+    "reason": null,
+    "status": "committed"
+  }
+}

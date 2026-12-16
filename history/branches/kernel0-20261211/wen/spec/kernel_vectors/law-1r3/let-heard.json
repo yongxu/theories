@@ -1,0 +1,42 @@
+{
+  "id": "let-heard",
+  "kind": "item",
+  "case": "D06",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": {"text": "vector/D06"},
+    "posits_declared": ["heard"],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {
+        "fields": [
+          {
+            "ordinary": {
+              "let": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {"ref": {"to": "heard", "sel": "item", "levels": []}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            }
+          }
+        ],
+        "indices": []
+      }
+    ]
+  },
+  "computed_posits": ["heard"],
+  "public_hex": "01000000000101d1f7de469c3066af392a13c2bf828f170960e4d6523380627512da2661f101dc010000003b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d18994010000000000000000000000000100",
+  "hidden_hex": "0300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000023b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d189940100000000000600000000010000000000000001000000010000000002000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401000000000101d1f7de469c3066af392a13c2bf828f170960e4d6523380627512da2661f101dc010000003b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d18994010000000000000000000000000100",
+    "digest_hex": "258167bde3857838528fd644573c21f9deb6c9489e510cb1b21b5f86641c353a"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400258167bde3857838528fd644573c21f9deb6c9489e510cb1b21b5f86641c353a0300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000023b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d189940100000000000600000000010000000000000001000000010000000002000000",
+    "digest_hex": "20dbbdeeab86254a575b1a9d35a0e4aeeba82b5a318ec6e7663f05266be7640a"
+  }
+}

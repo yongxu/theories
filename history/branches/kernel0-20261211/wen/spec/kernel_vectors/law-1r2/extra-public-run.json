@@ -1,0 +1,16 @@
+{
+  "id": "extra-public-run",
+  "kind": "run",
+  "case": "R02",
+  "frame": "extra-public-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [{"item": "extra-public", "outcome": "malformed", "reason": "malformed.trailing", "cone": []}],
+    "head_after": null
+  }
+}

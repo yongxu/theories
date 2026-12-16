@@ -1,0 +1,30 @@
+{
+  "id": "and",
+  "kind": "item",
+  "case": "C02c",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "C1-LOGIC/And"},
+    "posits_declared": [],
+    "params": [{"sort": "zero"}, {"sort": "zero"}],
+    "indices": [],
+    "sort": "zero",
+    "constructors": [{"fields": [{"ordinary": {"var": 1}}, {"ordinary": {"var": 1}}], "indices": []}]
+  },
+  "name": "合",
+  "edges": [],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "01000000000001a776cf089f3b5c2d9aa815d1d9786f2493d8be43626de596f2e7e267d49106310000000002000000000001010000000200000000000000000000000000000000010000000200000000010000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401000000000001a776cf089f3b5c2d9aa815d1d9786f2493d8be43626de596f2e7e267d49106310000000002000000000001010000000200000000000000000000000000000000010000000200000000010000000001000000",
+    "digest_hex": "22a80a071c9382c335f130bdb4f64337c55a147e343e7c10f332787e99dd3025"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f740022a80a071c9382c335f130bdb4f64337c55a147e343e7c10f332787e99dd302500000000",
+    "digest_hex": "c01ed7b0878e88149d94f4e66bf965a576ad624fa8be7cac4bcae26f5c1308cb"
+  }
+}

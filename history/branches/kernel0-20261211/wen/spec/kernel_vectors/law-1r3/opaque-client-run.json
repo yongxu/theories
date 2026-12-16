@@ -1,0 +1,25 @@
+{
+  "id": "opaque-client-run",
+  "kind": "run",
+  "case": "D03",
+  "frame": "opaque-client-frame",
+  "store": ["opaque-empty-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "opaque-client",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["opaque-empty", "opaque-empty"]]
+      }
+    ],
+    "head_after": "221b855f9395d98e4ac8916525961fd235e085dc82dae194921c4cfaa260579b"
+  },
+  "head_before": {
+    "chain": ["opaque-empty-frame"],
+    "digest_hex": "73db405667ece2e097f68170e467a561725d802a5ece93c0ab8a530c4087f731"
+  }
+}

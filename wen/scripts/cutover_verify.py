@@ -30,7 +30,8 @@ FROZEN_KERNEL_SHA256: str = (
     "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 )
 
-EXPECTED_HISTORY_PIECES_COUNT: int = 567
+EXPECTED_HISTORY_PIECES_COUNT: int = 637
+EXPECTED_HISTORY_BRANCHES_COUNT: int = 1353
 EXPECTED_FROZEN_EXPLORATION_COUNT: int = 4058
 EXPECTED_EXPLORATION_INVENTORY_SHA256: str = (
     "6c6ea22c85ea4350edd735e62f6fd8af3d485745aa56e8eecf614df67258f00b"
@@ -662,6 +663,7 @@ def check_relative_links(root: Path) -> dict[str, Any]:
         "empirical/TESTS.zh.md",
         "history/README.md",
         "history/RAW-ARCHIVE.md",
+        "history/branches/README.md",
     ):
         p = root / name
         if p.is_file():
@@ -886,6 +888,21 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
     else:
         errors.append("missing history/pieces/MANIFEST.json")
 
+    branch_manifest_path = root / "history" / "branches" / "MANIFEST.json"
+    branch_manifest_lean_paths: set[str] = set()
+    if branch_manifest_path.is_file():
+        try:
+            bmdata = json.loads(branch_manifest_path.read_text(encoding="utf-8"))
+            for entry in bmdata.get("files", []):
+                if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+                    ep = entry["path"]
+                    if ep.endswith(".lean"):
+                        branch_manifest_lean_paths.add(ep)
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/branches/MANIFEST.json: {exc}")
+    else:
+        errors.append("missing history/branches/MANIFEST.json")
+
     inv_path = root / "history" / "explorations" / "INVENTORY.json"
     frozen_expl_paths: set[str] = set()
     frozen_root_prefix = "history/explorations/direction-review-20261216/"
@@ -908,6 +925,7 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
     lean_total = 0
     grandfathered_present = 0
     manifest_present = 0
+    branch_manifest_present = 0
     frozen_lean_present = 0
 
     for dirpath, dirnames, filenames in os.walk(root):
@@ -929,6 +947,9 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
             if rel in manifest_lean_paths:
                 manifest_present += 1
                 continue
+            if rel in branch_manifest_lean_paths:
+                branch_manifest_present += 1
+                continue
             if rel in frozen_expl_paths and rel.startswith(frozen_root_prefix):
                 frozen_lean_present += 1
                 continue
@@ -941,6 +962,7 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
         "grandfathered_present": grandfathered_present,
         "grandfathered_allowlist_size": len(GRANDFATHERED_LEAN_PATHS),
         "history_pieces_manifest_lean": manifest_present,
+        "history_branches_manifest_lean": branch_manifest_present,
         "frozen_explorations_lean": frozen_lean_present,
         "disallowed_lean_count": len(disallowed_lean),
         "disallowed_lean": disallowed_lean[:30],
@@ -1824,6 +1846,121 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/SALVAGE-INDEX.json: {exc}")
 
+    # 8. Verify history/branches/README.md and history/branches/MANIFEST.json pinned count (1,353) + bidirectional SHA-256
+    branches_dir = hist_dir / "branches"
+    branches_readme = branches_dir / "README.md"
+    branches_manifest_path = branches_dir / "MANIFEST.json"
+    branches_map: dict[str, str] = {}
+    fs_branches: set[str] = set()
+    branches_missing: list[str] = []
+    branches_extra: list[str] = []
+    branches_sha256_mismatches: list[dict[str, str]] = []
+    branches_sha256_verified = 0
+    branches_ok = False
+
+    if not branches_readme.is_file() or branches_readme.is_symlink():
+        errors.append("missing or symlinked history/branches/README.md")
+    if not branches_manifest_path.is_file() or branches_manifest_path.is_symlink():
+        errors.append("missing or symlinked history/branches/MANIFEST.json")
+    else:
+        try:
+            bmdata = json.loads(branches_manifest_path.read_text(encoding="utf-8"))
+            b_files = bmdata.get("files") if isinstance(bmdata, dict) else None
+            if not isinstance(b_files, list):
+                errors.append("history/branches/MANIFEST.json missing 'files' list")
+            else:
+                for entry in b_files:
+                    if not isinstance(entry, dict):
+                        errors.append("history/branches/MANIFEST.json has non-object file entry")
+                        continue
+                    ep = entry.get("path")
+                    es = entry.get("sanitized_sha256")
+                    if not isinstance(ep, str) or not ep:
+                        errors.append("history/branches/MANIFEST.json entry missing 'path'")
+                        continue
+                    if not isinstance(es, str) or len(es) != 64:
+                        errors.append(f"history/branches/MANIFEST.json invalid sanitized_sha256 for {ep}")
+                        continue
+                    if ep in branches_map:
+                        errors.append(f"history/branches/MANIFEST.json duplicate path: {ep}")
+                        continue
+                    branches_map[ep] = es
+
+                summary_total = ((bmdata.get("summary") or {}).get("total_files")) if isinstance(bmdata, dict) else None
+                if (
+                    not isinstance(summary_total, int)
+                    or isinstance(summary_total, bool)
+                    or summary_total != EXPECTED_HISTORY_BRANCHES_COUNT
+                ):
+                    errors.append(
+                        f"history/branches/MANIFEST.json summary.total_files={summary_total!r} "
+                        f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
+                    )
+                if len(branches_map) != EXPECTED_HISTORY_BRANCHES_COUNT:
+                    errors.append(
+                        f"history/branches/MANIFEST.json entries={len(branches_map)} "
+                        f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
+                    )
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/branches/MANIFEST.json: {exc}")
+
+    if branches_dir.is_dir() and not branches_dir.is_symlink():
+        for dirpath, dirnames, filenames in os.walk(branches_dir, followlinks=False):
+            dirnames[:] = sorted(
+                d for d in dirnames if d not in junk_dir_names and not (Path(dirpath) / d).is_symlink()
+            )
+            for fn in sorted(filenames):
+                fp = Path(dirpath) / fn
+                if fp.is_symlink():
+                    continue
+                if fn == ".DS_Store" or fn.endswith(".pyc"):
+                    continue
+                rel = fp.relative_to(root).as_posix()
+                if rel in ("history/branches/MANIFEST.json", "history/branches/README.md"):
+                    continue
+                fs_branches.add(rel)
+
+    branches_missing = sorted(set(branches_map) - fs_branches)
+    branches_extra = sorted(fs_branches - set(branches_map))
+    if branches_missing:
+        errors.append(f"history/branches missing {len(branches_missing)} manifest file(s)")
+    if branches_extra:
+        errors.append(f"history/branches has {len(branches_extra)} unlisted file(s)")
+
+    for rel, expected_sha in sorted(branches_map.items()):
+        p = root / rel
+        if p.is_symlink():
+            errors.append(f"history/branches manifest entry is a symlink: {rel}")
+            continue
+        if not p.is_file():
+            continue
+        actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual_sha != expected_sha:
+            branches_sha256_mismatches.append(
+                {"path": rel, "expected_sha256": expected_sha, "actual_sha256": actual_sha}
+            )
+        else:
+            branches_sha256_verified += 1
+
+    if branches_sha256_mismatches:
+        errors.append(f"history/branches SHA-256 mismatch on {len(branches_sha256_mismatches)} file(s)")
+    if branches_sha256_verified != EXPECTED_HISTORY_BRANCHES_COUNT:
+        errors.append(
+            f"history/branches SHA-256 verified count={branches_sha256_verified} "
+            f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
+        )
+
+    branches_ok = (
+        branches_readme.is_file()
+        and not branches_readme.is_symlink()
+        and len(branches_map) == EXPECTED_HISTORY_BRANCHES_COUNT
+        and len(fs_branches) == EXPECTED_HISTORY_BRANCHES_COUNT
+        and len(branches_missing) == 0
+        and len(branches_extra) == 0
+        and len(branches_sha256_mismatches) == 0
+        and branches_sha256_verified == EXPECTED_HISTORY_BRANCHES_COUNT
+    )
+
     ok = (
         len(errors) == 0
         and ignore_ok
@@ -1831,6 +1968,7 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         and query_py_ok
         and atlas_ok
         and salvage_index_ok
+        and branches_ok
         and inv_sha256_ok
         and len(junk_entries) == 0
         and len(history_symlinks) == 0
@@ -1856,6 +1994,13 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         "atlas_items_count": atlas_items_count,
         "salvage_index_ok": salvage_index_ok,
         "salvage_refs_count": salvage_refs_count,
+        "branches_ok": branches_ok,
+        "branches_manifest_count": len(branches_map),
+        "branches_fs_count": len(fs_branches),
+        "branches_sha256_verified": branches_sha256_verified,
+        "branches_missing_count": len(branches_missing),
+        "branches_extra_count": len(branches_extra),
+        "branches_sha256_mismatches_count": len(branches_sha256_mismatches),
         "pieces_manifest_count": len(manifest_map),
         "pieces_fs_count": len(fs_pieces),
         "pieces_sha256_verified": pieces_sha256_verified,

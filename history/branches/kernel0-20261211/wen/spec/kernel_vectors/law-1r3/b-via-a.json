@@ -1,0 +1,26 @@
+{
+  "id": "b-via-a",
+  "kind": "item",
+  "case": "D07",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": {"text": "vector/D07/B"},
+    "posits_declared": [],
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "body": {"ref": {"to": "a-zero", "sel": "item", "levels": []}}
+  },
+  "public_hex": "000000000001010fad112d0fcf538a5f48d4780f52077a76ce62ee6036a7b4575f6a34d93f58bc000000000100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000000000000",
+  "hidden_hex": "0100000002380f3d879a838ee82a6d5c845688697873139102adb92033d053095018f4634f000000000001000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4000000000001010fad112d0fcf538a5f48d4780f52077a76ce62ee6036a7b4575f6a34d93f58bc000000000100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000000000000",
+    "digest_hex": "3a95618baaa37ee2ba3e0cb3eda7b92f2f6546846eaadbfcc3cde042c77b1eb8"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74003a95618baaa37ee2ba3e0cb3eda7b92f2f6546846eaadbfcc3cde042c77b1eb80100000002380f3d879a838ee82a6d5c845688697873139102adb92033d053095018f4634f000000000001000000",
+    "digest_hex": "eb966ddbda161c1f0879c8d9a61a639ceccdcaf2fca46827199652b242f7ae24"
+  },
+  "posit_set": [],
+  "support": []
+}

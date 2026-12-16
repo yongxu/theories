@@ -1,0 +1,24 @@
+{
+  "id": "duplicate-pair-run",
+  "kind": "run",
+  "case": "R13",
+  "frame": "duplicate-pair-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "one",
+        "outcome": "malformed",
+        "reason": "malformed.manifest-duplicate",
+        "cone": [],
+        "ordinal": 1
+      }
+    ],
+    "head_after": null
+  }
+}

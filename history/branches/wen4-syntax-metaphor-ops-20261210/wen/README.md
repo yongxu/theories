@@ -1,0 +1,120 @@
+# `wen/` — Seeing the Way (见道) Wen 4.0 (`05-wen4-first-principles`) Native Micro-Kernel, Live Holographic Engine & Bracketless Classical「文」Stack
+
+> **Status**: **Wen 4.0 (`05-wen4-first-principles` / `wen4_grammar_v1`)** full stack landed alongside the historical Phase 4A/4B (`PRC4`) + `WEN1–WEN9` + `WFB2` + `WENLI1–WENLI5` + `04c` convergence stack:
+> - **Native `daoli-kernel-v2` & `daoli_kernel_v2_wasm.wasm`** (`0` imports, `0` floats): `"DCERT\x02"` / `"DGOAL\x02"` lossless binary certificates, 4-dimensional orthogonal `WallTaint` (`理/验/愿/闻/运`), unbounded `PrecondHeader` antitone refinement & root-frame anti-tampering, `ExecDecl` (`运`) isolation + kernel-checked `RankProof` promotion to `用`, `HostAnalysisBridge` (`归图`) provenance gating (`E-EXPORT-HOST-AXIOMS`), `AnalogyBridge` (`DECL-09 立喻曰`) dual-ledger fidelity (`保/舍` + `E-YU-OUT-OF-FIDELITY`), rollback `FocusStack` (`I × 临`), Wall-4 stratified `Quote` (`述`, $v < n$), and native `0`-axiom `Init`-only Lean 4 export (`export_v2_to_lean4`).
+> - **Bracketless Classical「文 4.0」Goal Decoder, Elaborator & Turing Compiler**: `daoli-wen4-goal` (`#![no_std]`, zero elab/seed/smt dependency, native `"DGOAL\x02"`), `daoli-wen4-elab` (`"DCERT\x02"` covering all 25 corpus files & all 15 M3 modules / `155` theorems, incl. 6 classical syntax combinators `所/者/使·令/以/于/其·零省`, `DECL-09 立喻曰`, `导/F7/归图`), and `daoli-wen4-exec` (Turing-complete `立运曰` → zero-import, zero-float `wasm32`, producing `wen4_kernel.wasm` & `wen4_compiler_stage1.wasm`).
+> - **Live Holographic Information-Flow Engine (`daoli-seed` & `daoli_seed_wasm.wasm`, `0` imports, `0` floats)**: `05` canon upgrade with compiler-enforced Delta-IS-Execution (`mod sealed_slab`), unbounded open `PrecondNode` DAG, lossless four-account `FullGlyphDelta` (`ΔΦ · Δ信 · Δ变 · Δ子` + recursive `ZoomSpan`), cross-scale `ZiRippleEngine`, exact `BigRat` `F5` (`混/并`) & `F7` interval calculus (`导/夹/逼/指/取对`), `FocusStack` syntax combinators (`所/者/使·令/以/于/其·零省`), `AnalogyBridge` (`立喻曰` + `保交舍并`), and offline four-pane [`web/wen4_workbench.html`](web/wen4_workbench.html) with read-only 79-glyph Kangxi radical lens ([`spec/kangxi_214_operators.json`](spec/kangxi_214_operators.json)).
+> - **27 Pure Bracketless Classical「文 4.0」Modules + 25 Micro-Corpus Benchmarks (`52` Active `.wen4`)**: `tests/wen4_corpus/` (`25`: `01–23` + `13b` + `22b`) · `wen4-li/` (6) · `wen4-meta/` (6 Wall-4 `理二 > 理一`) · `wen4-seed-spec/` (3) · `wen4-kernel/` (6) · `wen4-compiler/` (6) — `0` Western brackets/ASCII, `0` retired tokens, `0` fixed-bit compression.
+> - **M6 Legacy Retirement & Salvage Anchor**: All 8 bracketed Wen 3.0 directories (`wen-li`, `wen-meta`, `wen-kernel`, `wen-compiler`, `wen-becoming`, `wen-ideal`, `wen-equivalence`, `wen-sitop`) are cleanly archived under [`history/wen3-archive/`](history/wen3-archive/README.md) (pre-retirement git snapshot at `refs/salvage/wen3-pre-retirement-20261210`), verified by [`tests/verify_m6_zero_western_gate.py`](tests/verify_m6_zero_western_gate.py) (`52/52` active `.wen4` files, `0` Western skeleton, `0` new root entries) and unified runner [`tests/run_wen4_all.mjs`](tests/run_wen4_all.mjs).
+> - **Canonical Specs & Anchors**: [`spec/wen4_canon_05.json`](spec/wen4_canon_05.json) · [`spec/wen4_grammar_v1.json`](spec/wen4_grammar_v1.json) · [`proofs/Wen4TraceSoundness.lean`](proofs/Wen4TraceSoundness.lean) (`import Init`, `0`-ax) · [`../formal/Dao/Core/SyntaxAndAnalogy.lean`](../formal/Dao/Core/SyntaxAndAnalogy.lean) (`0`-ax) · [`../formal/Dao/Core/DifferentialRing.lean`](../formal/Dao/Core/DifferentialRing.lean) (`0`-ax) · [`../formal/Dao/Core/CoproductAndCovering.lean`](../formal/Dao/Core/CoproductAndCovering.lean) · [`../formal/Dao/Analysis/RationalStochasticSlice.lean`](../formal/Dao/Analysis/RationalStochasticSlice.lean) · [`DESIGN.md`](DESIGN.md) · [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [`history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md`](history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md).
+
+---
+
+## Wen 4.0 (`05-wen4-first-principles`) Full-Stack Architecture
+
+1. **`crates/daoli-kernel-v2`** (`#![no_std]`, `#![forbid(unsafe_code)]`, zero external crates) & **`crates/daoli-kernel-v2-wasm`** (`web/dist/daoli_kernel_v2_wasm.wasm`, `155,344 B`, `0` imports, `0` floats):
+   - Native Wen 4.0 μCIC micro-kernel with `"DCERT\x02"` and independent `"DGOAL\x02"` lossless envelopes (SHA-256 trailer, strict trailing-byte rejection).
+   - Native 4-channel orthogonal `WallTaint` (`has_s2 / has_s3 / has_u / has_eff`), unbounded recursive `PrecondExpr` / `PrecondHeader` antitone refinement checking and goal-frame exact-match verification, native `ExecDecl` (`运`) totality isolation + pure `理 [S1]` `RankProof` promotion to `用`, native Wall-4 `Term::Quote` ($v < n$), strict positivity & subsingleton large-elimination for inductives (including first-class coproduct `分` and `Nat`), and direct zero-rewrite `0`-axiom Lean 4 export (`export_v2_to_lean4`).
+2. **`crates/daoli-wen4-goal`** (`#![no_std]`, `#![forbid(unsafe_code)]`, depends strictly on `daoli-kernel-v2` only) & **`crates/daoli-wen4-elab`**:
+   - Pure bracketless `wen4_grammar_v1` goal decoder (`daoli-wen4-goal`): enforces zero Western skeleton/retired tokens, explicit `曰/具/入/凡/有/令` symbol registration, mandatory `之` field projection, unique `其` binding (`E-WEN4-PRONOUN-AMBIG`), single-counter $O(n)$ `SkipProofBody` / `SkipExecDecl`, shared stateless `universe_head`, and direct `"DGOAL\x02"` emission.
+   - Elaborator (`daoli-wen4-elab`): produces kernel-verified `"DCERT\x02"` bundles cross-checked against independent `"DGOAL\x02"` frames across all 25 [`tests/wen4_corpus/`](tests/wen4_corpus/verify_wen4_corpus.py) benchmarks and all 15 M3 modules (`155` main theorems), with native `export_v2_to_lean4` compiling cleanly under Lean 4 (`import Init`, `0` axioms, `0` `sorry`) and anchored `export_v2_with_analysis_imports` for `归图`.
+3. **`crates/daoli-seed`** (`#![no_std]`, `#![forbid(unsafe_code)]`) & **`crates/daoli-seed-wasm`** (`web/dist/daoli_seed_wasm.wasm`, `0` imports, `0` floats):
+   - Upgraded to `05-wen4-first-principles` (`16` pure `L0` atoms + `2` `L0+` `混/并` + `5` `导/夹/逼/指/取对` calculus atoms + 6 classical syntax combinators `所/者/使·令/以/于/其·零省` + `DECL-09` analogy operator `喻` + 4-channel `WallTaint`).
+   - Compiler-enforced Delta-IS-Execution (`mod sealed_slab`: private `SessionSlab`, `&ReadOnlyStateView<'_>` evaluators, sole `commit_delta` mutator with pre-commit `WriteFootprint` gate and post-commit bitwise Frame Assertion).
+   - Unbounded open `PrecondNode` DAG (`定 / 缺 / 逾 / 悖 / 物理定∧愿警`, zero hardcoded domain nouns, α-renaming invariant), lossless four-account `FullGlyphDelta` (`ΔΦ · Δ信 · Δ变 · Δ子` + recursive `ZoomSpan` + `FocusStack` + `AnalogyBridge` `保交舍并`), cross-scale `ZiRippleEngine` (5-criteria health, horizontal light-cone vs side-channel tear, vertical green-shield early stop vs red-chain penetration), `F5` exact `BigRat` stochastic & `F7` interval calculus engine, and first-class `分` / `覆` (`环贯/环阻/环戾`).
+4. **`crates/daoli-wen4-exec`** (`#![forbid(unsafe_code)]`, zero external crates, zero floats):
+   - Pure bracketless `wen4_grammar_v1` Turing-complete execution track (`立运曰…乃止。`) compiler with relevance erasure and deterministic zero-import, zero-float `wasm32` codegen.
+   - Compiles `08_turing_gcd_subtractive.wen4` and the self-hosted [`wen4-kernel/`](wen4-kernel/verify_wen4_kernel_src.py) & [`wen4-compiler/`](wen4-compiler/verify_wen4_compiler_src.py) sources into validated zero-import, zero-float WASM artifacts ([`web/dist/wen4_kernel.wasm`](web/dist/wen4_kernel.wasm), [`web/dist/wen4_compiler_stage1.wasm`](web/dist/wen4_compiler_stage1.wasm)).
+5. **Offline Four-Pane Wen 4.0 Live Workbench ([`web/wen4_workbench.html`](web/wen4_workbench.html))**:
+   - Zero `innerHTML`, zero external URLs/CDN, strict CSP (`default-src 'self'`), IME-friendly Chinese editor, live 7-polarity & Four-Wall highlighting, cursor time-travel across lossless `FullGlyphDelta` (`ΔΦ · Δ信 · Δ变 · Δ子`) + `ZoomSpan` drilldown, `I × 临 FocusStack` & `喻` dual-ledger cards, `F7 / 归图` panels, `daoli_seed_wasm.wasm` / `daoli_kernel_v2_wasm.wasm` verification panels, and read-only 79-glyph Kangxi radical lens served via [`web/serve_local.mjs`](web/serve_local.mjs) (`/spec/kangxi_214_operators.json`, strictly isolated from logical evaluation).
+6. **Lean 4 Mathematical Anchors (Zero-Axiom Core & Exact Rational Slice)**:
+   - [`proofs/Wen4TraceSoundness.lean`](proofs/Wen4TraceSoundness.lean): standalone `import Init` zero-axiom proof of `deltaIsExecutionDeterministic`, `commitListPreservesAllOutside`, `ZoomClosure`, `linRollbackRestoresSnapshot`, `retireWitnessNoFalseContradiction`, and `quoteStratumStrictLtEnforced`.
+   - [`../formal/Dao/Core/SyntaxAndAnalogy.lean`](../formal/Dao/Core/SyntaxAndAnalogy.lean): `0`-axiom `Init`-only formalization of `FocusStack` fail-closed ambiguity, `所` left-adjoint universal property (`suoImageUniversal`), `者` closed sub-carrier (`zheSubtypeClosed`), `使/令` surgical isolation, `以` mediator restoration, `于` horizon anchoring, and `AnalogyBridge` (`喻`) dual-ledger fidelity transfer vs `Bool`-pair `FiberSplit` overreach (`analogyOutOfFidelityRefutes`) & α-invariance (`analogyLabelSwapEquiv`).
+   - [`../formal/Dao/Core/DifferentialRing.lean`](../formal/Dao/Core/DifferentialRing.lean) & [`../formal/Dao/Analysis/RationalIntervalSlice.lean`](../formal/Dao/Analysis/RationalIntervalSlice.lean): `0`-ax differential ring `导` & `F7` rational interval calculus.
+   - [`../formal/Dao/Core/CoproductAndCovering.lean`](../formal/Dao/Core/CoproductAndCovering.lean): `HeytingFive` independence of `分`, `CoverSite` gluing universal property (`覆`), `WallTaint`, `StepMachine` / `rankedExecPromotesToTotal`, and `PrecondFiber` antitone refinement.
+   - [`../formal/Dao/Analysis/RationalStochasticSlice.lean`](../formal/Dao/Analysis/RationalStochasticSlice.lean): exact rational `混/并`, `corrJointTvToProductEqHalf` (`TV = 1/2`), `ratBayesRecoverSound`, and `ratSupermartingaleVilleBound`.
+   - [`proofs/SeedMachineSoundness.lean`](proofs/SeedMachineSoundness.lean): standalone `import Init` zero-axiom proof covering `daoli-seed` `meta1`–`meta5` and `CursorLin` scoped hygiene & overflow absorption.
+
+---
+
+## Wen Stack Directory Guide (Wen 4.0 + Legacy Reference Generations)
+
+| Directory | Generation | Role & Entry Point | Verified Scope |
+|---|---|---|---|
+| **`crates/daoli-kernel-v2*`** | **Wen 4.0 (`05`)** | Native `"DCERT\x02"`/`"DGOAL\x02"` micro-kernel & WASM ([`daoli-kernel-v2/Cargo.toml`](crates/daoli-kernel-v2/Cargo.toml), [`daoli_kernel_v2_wasm.wasm`](web/dist/daoli_kernel_v2_wasm.wasm)) | Rust tests, `0` imports / `0` floats, native `export_v2_to_lean4` & `AnalogyBridge` |
+| **`crates/daoli-wen4-goal` & `daoli-wen4-elab`** | **Wen 4.0 (`05`)** | Independent bracketless goal decoder & elaborator ([`daoli-wen4-goal/Cargo.toml`](crates/daoli-wen4-goal/Cargo.toml), [`daoli-wen4-elab/Cargo.toml`](crates/daoli-wen4-elab/Cargo.toml)) | `25/25` [`wen4_corpus/`](tests/wen4_corpus/verify_wen4_corpus.py), `G-ATK-1..7`, `15/15` M3 modules (`155` thms) cross-verified & Lean-compiled |
+| **`crates/daoli-wen4-exec`** | **Wen 4.0 (`05`)** | Bracketless Turing `立运曰` → zero-import `wasm32` compiler ([`daoli-wen4-exec/Cargo.toml`](crates/daoli-wen4-exec/Cargo.toml)) | `gcd` real Node 23 WASM runs + `wen4_kernel.wasm` / `wen4_compiler_stage1.wasm` (`0` imports, `0` floats) |
+| **`crates/daoli-seed*` + `web/wen4_workbench.*`** | **Wen 4.0 (`05`)** | Live holographic engine (`mod sealed_slab`, `FullGlyphDelta`, `PrecondNode`, `ZiRipple`, `F5/F7`, `FocusStack`, `喻`) + offline 4-pane [`wen4_workbench.html`](web/wen4_workbench.html) | `daoli-seed` unit/integration/`compile_fail` suites, `daoli_seed_wasm.wasm` (`0` imports/floats), [`test_wen4_workbench.mjs`](tests/test_wen4_workbench.mjs) + Gates `1–7` |
+| **`wen4-li/` & `wen4-meta/` & `wen4-seed-spec/`** | **Wen 4.0 (`05` M3)** | Pure bracketless 4-law core (`6`), Wall-4 `理二 > 理一` self-proofs (`6`), & Seed specs (`3`) ([`verify_wen4_port.py`](wen4-li/verify_wen4_port.py)) | `15` modules (`1,658` lines, `155` main theorems / `134` sublemmas), `0` Western/ASCII/retired tokens, `6/6` Wall-4 strict stratification |
+| **`wen4-kernel/` & `wen4-compiler/`** | **Wen 4.0 (`05` M5)** | Pure bracketless self-hosted kernel (`6`, [`verify_wen4_kernel_src.py`](wen4-kernel/verify_wen4_kernel_src.py)) & 6-stage compiler (`6`, [`verify_wen4_compiler_src.py`](wen4-compiler/verify_wen4_compiler_src.py)) | `12` modules (`1,579` lines, `121` `立运曰` routines, `66/66` kernel-v2 + `43/43` compiler pipeline coverage) |
+| **`crates/daoli-kernel` (v1 frozen) & `daoli-goal/elab/core/stage0/smt`** | Phase 4A/4B + `WEN1–9` | Frozen v1 dual-referee anchor (`daoli_kernel_wasm.wasm`, `0` imports) + historical three-surface Wen 3.0 stack ([`STEP4.md`](STEP4.md), [`STEP6A.md`](STEP6A.md), [`STEP6B.md`](STEP6B.md)) | Permanent frozen v1 dual-referee & backward-compatible regression anchor |
+| **`history/wen3-archive/`** | Wen 3.0 Archive (M6) | Retired bracketed Wen 3.0 stack (`8` directories) ([`history/wen3-archive/README.md`](history/wen3-archive/README.md), [`WENLI-SELF-VERIFICATION-REPORT.md`](history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md), [`M4-SELF-PROOF-REPORT.md`](history/wen3-archive/wen-meta/M4-SELF-PROOF-REPORT.md)) | Preserved intact for provenance (`refs/salvage/wen3-pre-retirement-20261210`); zero active `.wen` leakage |
+
+---
+
+## Verify the Wen 4.0 (`05-wen4-first-principles`) Full Stack
+
+Run from the repository root:
+
+```sh
+# 0. One-command unified Wen 4.0 M0–M6 full-stack acceptance suite
+node --no-maglev wen/tests/run_wen4_all.mjs
+# (Or run without the stage2==stage3 bootstrap step via: --skip-stage23)
+
+# 1. Architecture, M6 zero-Western retirement, spec, corpus, M3 port & M5 self-hosted source gates
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O formal/scripts/check_architecture.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/tests/verify_m6_zero_western_gate.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/spec/verify_wen4_spec.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/tests/wen4_corpus/verify_wen4_corpus.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen4-li/verify_wen4_port.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen4-kernel/verify_wen4_kernel_src.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen4-compiler/verify_wen4_compiler_src.py
+
+# 2. Native Wen 4.0 Rust crates (daoli-kernel-v2 + daoli-wen4-goal + daoli-wen4-elab + daoli-seed)
+RUSTFLAGS="-D warnings" cargo test --manifest-path wen/Cargo.toml \
+  -p daoli-kernel-v2 -p daoli-wen4-goal -p daoli-wen4-elab -p daoli-seed
+
+# 3. Standalone Turing execution compiler (daoli-wen4-exec) & v2 WASM kernel
+RUSTFLAGS="-D warnings" cargo test --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml
+cargo build --manifest-path wen/crates/daoli-kernel-v2-wasm/Cargo.toml --release --target wasm32-unknown-unknown
+
+# 4. Offline Wen 4.0 workbench, Seed 7-gate & holdout, Python bridge & exact-Fraction replayer
+node --no-maglev wen/tests/test_wen4_workbench.mjs
+node --no-maglev wen/tests/test_seed_engine_7gates.mjs --require-wasm
+node --no-maglev wen/tests/test_gate7_holdout.mjs
+node --no-maglev wen/tests/test_seed_workbench.mjs
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s wen/referee-py -p test_referee_py.py
+
+# 5. Launch the offline Wen 4.0 four-pane workbench locally (strict CSP + 79-glyph Kangxi lens)
+node wen/web/serve_local.mjs
+# Then open http://127.0.0.1:8787/wen4_workbench.html
+
+# 6. Standalone Init-only zero-axiom Lean 4 soundness proofs
+LEAN_NUM_THREADS=1 lean -DwarningAsError=true wen/proofs/Wen4TraceSoundness.lean
+LEAN_NUM_THREADS=1 lean -DwarningAsError=true wen/proofs/SeedMachineSoundness.lean
+```
+
+---
+
+## Historical Wen 3.0 Release & Python WASM Backend
+
+For legacy Wen 3.0 (`WEN5–WEN9`, `WFB2`, `WENLI1–5`) regression suites (`EXACT_LEAN=0` offline or full `--tier all`):
+
+```sh
+EXACT_LEAN=0 node --no-maglev wen/tests/run_all.mjs --only 24
+EXACT_LEAN=0 node --no-maglev wen/tests/run_all.mjs --tier inner
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/history/wen3-archive/wen-li/verify_wen_li_self.py
+```
+
+*(See [`tests/run_all.mjs`](tests/run_all.mjs), [`bridge/wasm_backend.py`](bridge/wasm_backend.py), [`bridge/seed_bridge.py`](bridge/seed_bridge.py), and [`referee-py/wen_witness_replay.py`](referee-py/wen_witness_replay.py) for Python integration entry points.)*
+
+| Python call (`bridge/wasm_backend.py`) | Result |
+|---|---|
+| `check_tri_surface(case_dict)` | PRC2 elaboration report. Supply the resolved scope object. |
+| `run_prc1_envelope(envelope_dict)` | Lossless envelope and query result. |
+| `run_prc3_audit(case_dict)` | Projection-audit report. |
+| `run_fb4_monitor(request_dict)` | Pointwise or exact-rational Ville monitor report. |
+| `verify_dcert(cert_bytes, goal_bytes)` | Independent kernel verdict with `ok` and verification evidence or rejection code. |
+| `export_dcert_lean4(cert_bytes)` | Checked Lean source as a string. |
+| `compile_wen(source, compiler="stage0", profile="mvp")` | Executable WASM bytes (`mvp` or `tail-call`). |

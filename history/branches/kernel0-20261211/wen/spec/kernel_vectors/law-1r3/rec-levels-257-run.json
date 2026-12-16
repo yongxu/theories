@@ -1,0 +1,25 @@
+{
+  "id": "rec-levels-257-run",
+  "kind": "run",
+  "case": "R12",
+  "frame": "rec-levels-257-frame",
+  "store": ["levels-255-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "rec-levels-257",
+        "outcome": "malformed",
+        "reason": "malformed.bound",
+        "committed": false,
+        "cone": "unlisted"
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["levels-255-frame"],
+    "digest_hex": "8f1845e5409d781bbfd46a54740895612ee7c3e9270abfdbf79f5d851a9d11d4"
+  }
+}

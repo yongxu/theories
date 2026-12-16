@@ -1,0 +1,24 @@
+{
+  "id": "oversize-run",
+  "kind": "run",
+  "case": "R14",
+  "frame": "oversize-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {
+        "item": "oversize",
+        "outcome": "unsupported",
+        "reason": "unsupported.size",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  },
+  "checker": "vector/0 (one fuel per beta contraction; lengths in limits)",
+  "limits": {"public": 65536, "hidden": 65536, "probe": 2097152, "frame": 1048576}
+}

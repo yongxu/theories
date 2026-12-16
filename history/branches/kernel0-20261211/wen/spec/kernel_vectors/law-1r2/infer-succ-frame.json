@@ -1,0 +1,18 @@
+{
+  "id": "infer-succ-frame",
+  "kind": "frame",
+  "case": "P02",
+  "op": "infer_closed",
+  "probe": {
+    "terms": [
+      {
+        "app": [
+          {"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}},
+          {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+        ]
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "01c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff6900000003000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010100000000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0100000000000000000500000000010000000100000002000000"
+}

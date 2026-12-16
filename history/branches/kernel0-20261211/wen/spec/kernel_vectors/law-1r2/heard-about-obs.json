@@ -1,0 +1,40 @@
+{
+  "id": "heard-about-obs",
+  "kind": "item",
+  "case": "C20",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "闻",
+    "identifier": {"text": "example/heard-o"},
+    "signature": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "obs", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs", "sel": "item", "levels": []}}
+      ]
+    },
+    "posits_declared": ["obs"]
+  },
+  "posit_set": ["obs"],
+  "support": ["obs", "heard-about-obs"],
+  "public_hex": "02000000000322d15a24495a8b31f3017b0eafb34a8329172341cf0267cb44f3a4e1a568190501000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920600000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005000000000100000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af9792000000000005020000000300000005040000000300000005000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc202000000000322d15a24495a8b31f3017b0eafb34a8329172341cf0267cb44f3a4e1a568190501000000ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920600000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005000000000100000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af9792000000000005020000000300000005040000000300000005000000",
+    "digest_hex": "c53cf8327546902e1d4559b607a69b1ed88a997b13f7fb7ef4324a6b385b652f"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400c53cf8327546902e1d4559b607a69b1ed88a997b13f7fb7ef4324a6b385b652f00000000",
+    "digest_hex": "559480cc4d5f6546e0794326ea63bf2689e3d5af15bac83853675cbbd8170d11"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "loose-bound",
+  "kind": "item",
+  "case": "R12",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"var": 4294967295},
+    "body": {"sort": "zero"}
+  },
+  "public_hex": "00000000000000000000000200000001ffffffff00000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000000000000000000200000001ffffffff00000000000001000000",
+    "digest_hex": "ff8d0eba743ef2deb2e46a76d8d6ab29690e9e382bcc763bdf478c6e0b5b6850"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ff8d0eba743ef2deb2e46a76d8d6ab29690e9e382bcc763bdf478c6e0b5b685000000000",
+    "digest_hex": "b9ee366e1f3eb84a65fa23c7c396d7b35dda12120d62d675f4f5da2e9eced9ff"
+  }
+}

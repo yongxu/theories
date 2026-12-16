@@ -1,0 +1,26 @@
+{
+  "id": "shared-sort",
+  "kind": "item",
+  "case": "R06",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"sort": {"succ": "zero"}},
+    "body": {"sort": "zero"}
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "00000000000000000000000200000000010000000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000000000000000000200000000010000000000000001000000",
+    "digest_hex": "f01e76e6b82c752671c354252cd837086912c15ce83889fe3d79803f3e23ecf6"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400f01e76e6b82c752671c354252cd837086912c15ce83889fe3d79803f3e23ecf600000000",
+    "digest_hex": "f7327367b4618a810553eddb78f6fdd37a917538527e66097931898b661017eb"
+  }
+}

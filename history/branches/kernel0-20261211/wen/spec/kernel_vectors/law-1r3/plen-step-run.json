@@ -1,0 +1,25 @@
+{
+  "id": "plen-step-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "plen-step-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "plen-step",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["path", "path"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "44d4ed618acb2d80f7e1671855b08da40137b98e7aa1bfe8c8aa67e5d728b067",
+    "reason": null,
+    "status": "committed"
+  }
+}

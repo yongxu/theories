@@ -1,0 +1,14 @@
+{
+  "id": "eta-functions-reply",
+  "kind": "reply",
+  "case": "D05",
+  "run": "eta-functions-run",
+  "frame": "eta-functions-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000001",
+  "body_hex": "05000000009dfebbb48c234841646b6b4324e05faed038b0e0a86b8ca385a076e1b3bbca02c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a28540000000000000000000000000001",
+  "wire_hex": "530000000000000005000000009dfebbb48c234841646b6b4324e05faed038b0e0a86b8ca385a076e1b3bbca02c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a28540000000000000000000000000001"
+}

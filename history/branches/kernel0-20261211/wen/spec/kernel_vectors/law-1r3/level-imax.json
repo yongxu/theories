@@ -1,0 +1,28 @@
+{
+  "id": "level-imax",
+  "kind": "item",
+  "case": "R07",
+  "description": {
+    "kind": "family",
+    "universes": 1,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"imax": [{"param": 0}, {"param": 0}]},
+    "constructors": []
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0101000000000000000000000000000000000000000000030400000000040000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf40101000000000000000000000000000000000000000000030400000000040000000000000000",
+    "digest_hex": "b55402f3a138ea26ee0af7fe7f9b223158ea96d2882b341e6c1df5812838b4e7"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400b55402f3a138ea26ee0af7fe7f9b223158ea96d2882b341e6c1df5812838b4e700000000",
+    "digest_hex": "2e32aeeb95edade3e3ab931df62137590a072b7dfd5f1615b17612a4452bb165"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shared-tree-run",
+  "kind": "run",
+  "case": "C03",
+  "frame": "shared-tree-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [{"item": "shared-tree", "outcome": "accept", "reason": null, "cone": [], "committed": true}],
+    "head_after": "55d1d5e6bf7e1fbca3c05d5500210418ac17bf0cbb31cd5006c372422dd15226",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "free-param-run",
+  "kind": "run",
+  "case": "R05",
+  "frame": "free-param-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [{"item": "free-param", "outcome": "malformed", "reason": "malformed.scope", "cone": []}],
+    "head_after": null
+  }
+}

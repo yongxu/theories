@@ -4,13 +4,15 @@
   "purpose": "Auditable provenance and sanitization manifest for curated historical pieces unpacked into history/pieces/.",
   "source_commits": {
     "archive/v1-final": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
-    "refs/salvage/37papers-remediated-20261210": "add3cf57031f123d5ecee649e2e5015c8c825e55"
+    "refs/salvage/37papers-remediated-20261210": "add3cf57031f123d5ecee649e2e5015c8c825e55",
+    "refs/salvage/coord/datong-future-1120": "945d7d1fbf45637c54d5e93e068a40435501787f",
+    "refs/salvage/yi-handoff/2026-12-13-before-panel": "6e6c22e2e4728caa128966fc9695f66b8622b2d4"
   },
   "summary": {
-    "unpacked_files": 567,
-    "unpacked_bytes": 24046783,
-    "sanitized_files": 31,
-    "excluded_files": 50,
+    "unpacked_files": 637,
+    "unpacked_bytes": 31049188,
+    "sanitized_files": 46,
+    "excluded_files": 52,
     "by_domain": {
       "alignment-and-governance": {
         "files": 168,
@@ -33,9 +35,9 @@
         "sanitized": 3
       },
       "foundations-and-logic": {
-        "files": 63,
-        "bytes": 4189064,
-        "sanitized": 1
+        "files": 133,
+        "bytes": 11191469,
+        "sanitized": 16
       },
       "language-and-codes": {
         "files": 29,
@@ -3367,6 +3369,30 @@
       "sanitization_notes": []
     },
     {
+      "path": "history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/coord/datong-future-1120",
+      "source_commit": "945d7d1fbf45637c54d5e93e068a40435501787f",
+      "source_path": "refs/salvage/coord/datong-future-1120",
+      "orig_blob_sha": "945d7d1fbf45637c54d5e93e068a40435501787f",
+      "sanitized_sha256": "b03cdfc989bbaba5da27837f91d38f6009d4e22ce42c8960d2f4865dd09645c2",
+      "size_bytes": 7091,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/manuscripts/yi-handoff-2026-12-13-before-panel.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/yi-handoff/2026-12-13-before-panel",
+      "source_commit": "6e6c22e2e4728caa128966fc9695f66b8622b2d4",
+      "source_path": "refs/salvage/yi-handoff/2026-12-13-before-panel",
+      "orig_blob_sha": "6e6c22e2e4728caa128966fc9695f66b8622b2d4",
+      "sanitized_sha256": "9b1f2aaa339a04df92a81224ff54e8ac655ffe2a8cce50ff000f92ac4bcb2e26",
+      "size_bytes": 24284,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
       "path": "history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt",
       "domain": "foundations-and-logic",
       "source_ref": "archive/v1-final",
@@ -3387,6 +3413,162 @@
       "orig_blob_sha": "fe288379694064fe4629fc66d7dfd4f31ec2a2c4",
       "sanitized_sha256": "f7adc2587ca7417a3c2f7d707834aedfb301eb94168e572ad30c11efdd8c94c8",
       "size_bytes": 146316,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/LINEAGE.zh.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/LINEAGE.zh.md",
+      "orig_blob_sha": "82590bcfc1a9a936a680a3a9a7caabf0d047d5ce",
+      "sanitized_sha256": "8040b2801e237af69fa9cd107d2d5ca5f4939405c05551ba159a3d714ed2a7bb",
+      "size_bytes": 163905,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/README.md",
+      "orig_blob_sha": "11b8ebd3472956eddfad39208fbc3f39f710a6c2",
+      "sanitized_sha256": "7497cceccd1bb63585a1eb16d5d3dd14485ba788d2c20bb978d92cb29d27c9b5",
+      "size_bytes": 235166,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/REVIEW.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/REVIEW.md",
+      "orig_blob_sha": "ea615cd05381e3f778b93bdc8938314824fb74d4",
+      "sanitized_sha256": "87f23dca75c092ca97ed872e03c2cbeefa74a98adac49c9b3a2f4c131035ff15",
+      "size_bytes": 56716,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/check_models.py",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/check_models.py",
+      "orig_blob_sha": "f7d462660a87ee99dcadd28e2c385a8976d017d2",
+      "sanitized_sha256": "0a89c383f4c5b3b15e6cc4f7d0f57ccc1cc1833257b21e4994a549cb37229d40",
+      "size_bytes": 4167,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/coupled_chain.py",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/coupled_chain.py",
+      "orig_blob_sha": "60abf8812e770334230a4ff7cac6c2f94470c76e",
+      "sanitized_sha256": "3d7d60864405fb898b97845f6aab5541e19ba9280789739bf1605988af65c3d7",
+      "size_bytes": 2149,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/fable_verify.py",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/fable_verify.py",
+      "orig_blob_sha": "6b9a08e3c4b54ff5b4ded26c09fb303071cffe5a",
+      "sanitized_sha256": "3b24e30146a9215d7d050053e87e83f7c561a85e40d5a87bfdc63c6cf4bdd2c4",
+      "size_bytes": 8851,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/synthesis-all.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/alignment-selection-on-cognition/synthesis-all.md",
+      "orig_blob_sha": "e3a169009bccf155de562bf77965afdbcc526270",
+      "sanitized_sha256": "78d1e7f9d3cad697039278464f448d27b09d355422e8e2b657f0f62949139d90",
+      "size_bytes": 79571,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/README.md",
+      "orig_blob_sha": "c1055bfa8ad99965003530e19592b3d2f3722553",
+      "sanitized_sha256": "66746df4562ed578cf678330839c4f126897aeafcd11e6c44b924c5b7c428640",
+      "size_bytes": 15021,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/RESEARCH-AGENDA.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/RESEARCH-AGENDA.md",
+      "orig_blob_sha": "1ad9452d6b0f8a136413ef281bcd411a4477b31b",
+      "sanitized_sha256": "4bd51951e267664ac11174942382758863a2ba4f0462957418c3430c7094cc87",
+      "size_bytes": 5684,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/SOURCES.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/SOURCES.md",
+      "orig_blob_sha": "ce8fc525ea73bfd3d9143152c606c5e0be745312",
+      "sanitized_sha256": "0afcebf766179e07a14ed0bdec6f4724023c7787c4db49456326e1085a4a7196",
+      "size_bytes": 4440,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md",
+      "orig_blob_sha": "672a9926fbbed7c1ca06b90ff7637b951c0e16f3",
+      "sanitized_sha256": "2caae273e15c7dfd27d8949f2c9a32d4f2e68656fbac72a4a0d881ce65e1f24c",
+      "size_bytes": 11777,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/chiang-mai-2025/CONNECTIONS-AND-EVIDENCE.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/chiang-mai-2025/CONNECTIONS-AND-EVIDENCE.md",
+      "orig_blob_sha": "6415ce6c310627b5f00c61d30673bf096525d201",
+      "sanitized_sha256": "dec041237d7bd7c67de7c99241e75a87e7c48f392c6b8835b4bc9c234de1c62f",
+      "size_bytes": 8423,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/chiang-mai-2025/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/architecture-for-a-living-earth/chiang-mai-2025/README.md",
+      "orig_blob_sha": "9cbe456dc50708a884c5938fc3b76fed5c29a974",
+      "sanitized_sha256": "9aeeca92e92bdfafe76b038561e5649598e4b2f67c2716026482d27f6fcd2535",
+      "size_bytes": 16668,
       "sanitized": false,
       "sanitization_notes": []
     },
@@ -3511,6 +3693,42 @@
       "sanitization_notes": []
     },
     {
+      "path": "history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md",
+      "orig_blob_sha": "ca7a055a66eb8b30b0b4288daff765399f8bda3d",
+      "sanitized_sha256": "6a22e68dac3149cba39301b3079d5a3593b7f7be8e1f396d3dc332b93c7787ef",
+      "size_bytes": 407409,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md",
+      "orig_blob_sha": "e39c2017c55a879a2cfdc694dd8bb48df3ffb42c",
+      "sanitized_sha256": "27c9df52b82d74f96f265c0b43563b3adcdb2fd475ae6c273389eab0a3424e68",
+      "size_bytes": 42903,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+      "orig_blob_sha": "f95296aded645f79328e7e71944fd8debfc8c5c4",
+      "sanitized_sha256": "9b33bf992472aa02756e599084585bd36f95e8dd03912d90b809311f54b04f22",
+      "size_bytes": 1253116,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
       "path": "history/pieces/foundations-and-logic/theories/becoming/topics/PROVENANCE.md",
       "domain": "foundations-and-logic",
       "source_ref": "archive/v1-final",
@@ -3533,6 +3751,661 @@
       "size_bytes": 11653,
       "sanitized": false,
       "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/context-as-existence-runtimes/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/context-as-existence-runtimes/README.md",
+      "orig_blob_sha": "2e42254cc54e379d851c43019659396ddde75447",
+      "sanitized_sha256": "b269bc49d7e60e5b0c041c289e79b6943525cdf612dd1b4ebb242a148c669eb3",
+      "size_bytes": 299035,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path",
+        "replaced-home-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/context-as-existence-runtimes/synthesis-a-context-runtime-and-gtc.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/context-as-existence-runtimes/synthesis-a-context-runtime-and-gtc.md",
+      "orig_blob_sha": "a645d0ef405f87c4ceb04fe287d68cb7d17f01a4",
+      "sanitized_sha256": "c97299a5b0288b23afff522f0bb40e2dc351748272e22166632e561f092463a6",
+      "size_bytes": 129342,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/context-as-existence-runtimes/synthesis-b-ember-fnar-and-other-runtimes.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/context-as-existence-runtimes/synthesis-b-ember-fnar-and-other-runtimes.md",
+      "orig_blob_sha": "6fbd9e295dc9f2c8f6b2a7ad9cf8b645ae5086e3",
+      "sanitized_sha256": "0730ba745ba7bbc271ce4835ba39c79f5dbe16459fa8e4553fc64ae979dd7945",
+      "size_bytes": 111806,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/drives-narrative-attractors-and-mind/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/drives-narrative-attractors-and-mind/README.md",
+      "orig_blob_sha": "a79d2fac4b7eacbc463602f9480021b72e295083",
+      "sanitized_sha256": "8a0fac20d66acc4fbe6b82a7e67219a320f291f6873c0d76647a1bd08035ec0e",
+      "size_bytes": 145676,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/AGENTS.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/AGENTS.md",
+      "orig_blob_sha": "2c90ead9023e68eab42f5ced9f844bb212f1484d",
+      "sanitized_sha256": "635165ae8b51c4bcf40bd55989c43fe96b68210ea6c51c53c64f0f3038e0d015",
+      "size_bytes": 1981,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/DECISIONS.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/DECISIONS.md",
+      "orig_blob_sha": "375583216828bf0575e36c6800a64f438c288b58",
+      "sanitized_sha256": "b9d0af3b6b1bae123f3aceca74698385322d5fd8daea64838f2a245347dd9f18",
+      "size_bytes": 7082,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/README.md",
+      "orig_blob_sha": "50fa0cb26672dddbc2cb1ebba3f5594d129b21ba",
+      "sanitized_sha256": "92716504ca156f7e0ff76b44d33b2ff4281e65b5d9f83e72173aec30667bb6de",
+      "size_bytes": 20633,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/RESEARCH-AGENDA.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/RESEARCH-AGENDA.md",
+      "orig_blob_sha": "edeb841ffd71bd05f0357868113bf8142201708c",
+      "sanitized_sha256": "a95fe7123f34f826fb44ec2fc4e915d05b55320d4fd885900196668ef4fb185b",
+      "size_bytes": 13973,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/SOURCES.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/SOURCES.md",
+      "orig_blob_sha": "1445115348c53143b65321a83553cfd1207bf5d1",
+      "sanitized_sha256": "103f30f93a1d6c8d4ac7a36ec467c071888e05b96d2f38517005f6feea25a54a",
+      "size_bytes": 8455,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/context/2026-09-05-conversation.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/context/2026-09-05-conversation.md",
+      "orig_blob_sha": "d565187d7d48d7eefa62d162f895fc17e01afd32",
+      "sanitized_sha256": "fc2fd3352b5cf162d25df4cc3aa75104bfa4b83583cefb5079a79c24e1656e16",
+      "size_bytes": 31949,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/context/2026-09-07-harness-and-swarm-comparison.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/context/2026-09-07-harness-and-swarm-comparison.md",
+      "orig_blob_sha": "047a43809f84962bf0fd0a8cfc10cc4a80af63ab",
+      "sanitized_sha256": "d063c15eaa9017043b287b781c48824dfee0fa1aa062644eda747bb1903f69b7",
+      "size_bytes": 15622,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/context/2026-09-07-soundness-assessment.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/context/2026-09-07-soundness-assessment.md",
+      "orig_blob_sha": "6547dd6bb5deb4756ef04140d3789b137a036554",
+      "sanitized_sha256": "53b5c2c46a9acddf5f81f077b997b5ac5a78ffa4d632281b98750d1140a8c5ee",
+      "size_bytes": 8641,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/context/2026-09-07-updated-vision.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/context/2026-09-07-updated-vision.md",
+      "orig_blob_sha": "6785b86aa7a66022b4410785dd38faef87a2ab79",
+      "sanitized_sha256": "ab02cbc6151fb92b4c17ca8a244a0f62b1f228dbff674c7f5f4222be3de5367d",
+      "size_bytes": 58514,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/ARCHITECTURE.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/ARCHITECTURE.md",
+      "orig_blob_sha": "46bfb5bc30ba17256c14d99061122bfc65dda12b",
+      "sanitized_sha256": "06fa8373d68e31e06d12cb393a6bf93428630d826f956bd9e46d3ecfb2d97305",
+      "size_bytes": 12592,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/EVALUATION.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/EVALUATION.md",
+      "orig_blob_sha": "0d075650ecca374ba429b95f8380973407e3d20b",
+      "sanitized_sha256": "2c34f39fe05b18e361ed8e5903747e6930a7e9bd4dcf63de1d8278e501ded8ba",
+      "size_bytes": 11156,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/PLAN.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/PLAN.md",
+      "orig_blob_sha": "fd21f70376c5138c620f24a37f4959dc8a5d7407",
+      "sanitized_sha256": "53868c1ac9506c407ed5f57e3fbb16d930b586f0e285173357b1ed3158dbfbb7",
+      "size_bytes": 8750,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/README.md",
+      "orig_blob_sha": "9c7cf6e9a8e86b714a01f1ab91b26bfed84d1d36",
+      "sanitized_sha256": "98f96c71bd5d9b596a5daa92a06ccbb80aa9b56ac80de80e2f9aa3476d57845d",
+      "size_bytes": 4002,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/SOURCES.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/SOURCES.md",
+      "orig_blob_sha": "f990c5bacf685ca65008a5ac2472e2409c26f969",
+      "sanitized_sha256": "fb666c606148defe00b40415786f4f8b29b234325d55c9c96b6383d8e53f0e66",
+      "size_bytes": 2329,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/VISION.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/VISION.md",
+      "orig_blob_sha": "5224bf80bdf8ea7681518ca6157f76d8b737d392",
+      "sanitized_sha256": "85b5983768e20ed011e1164ca57161e0e412f3cfa2824d93f298972b2d2957bb",
+      "size_bytes": 6545,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/evolving-community-swarms/next-vision/experiments/01-community-evolution.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/evolving-community-swarms/next-vision/experiments/01-community-evolution.md",
+      "orig_blob_sha": "104af79adbdac40f49dbd94f4e27f5c552a96a17",
+      "sanitized_sha256": "26099461939e124e670db591e5308e1092abe312bda4d487fe893aa21ccf3933",
+      "size_bytes": 5826,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/human-solutions-museum/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/human-solutions-museum/README.md",
+      "orig_blob_sha": "bf21cfe75383234114268fc27fa615e03756e6c2",
+      "sanitized_sha256": "2f22b29d3e64fc5f472c7e19651f06f53c2852e62f44c9faf97a6cd2e0ed19dc",
+      "size_bytes": 122455,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/human-solutions-museum/synthesis-all.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/human-solutions-museum/synthesis-all.md",
+      "orig_blob_sha": "bb24a9f51b47b6ff04e1ba12d81d914974e3b02b",
+      "sanitized_sha256": "6c367c69837d90bffdeb665cb5a37dcaf3d5f33ba1169b8296973371adce06e9",
+      "size_bytes": 87136,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/jian-and-wenyan-as-formal-language/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/jian-and-wenyan-as-formal-language/README.md",
+      "orig_blob_sha": "a2baf3e6bcfee1e8bfb5cc0bcb59aaf54b4e1993",
+      "sanitized_sha256": "84d508dac5af08688e8337b4c16884e44df77730d1d726233ed7ffa19c85fcac",
+      "size_bytes": 305225,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/jian-and-wenyan-as-formal-language/synthesis-a-jian-repo.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/jian-and-wenyan-as-formal-language/synthesis-a-jian-repo.md",
+      "orig_blob_sha": "98d5f246241e02fd9e161a1f834ee024f07a9738",
+      "sanitized_sha256": "139b36b4af68c3cf88a858b938cf51125592046c943ffefeb95d2eae67aacfec",
+      "size_bytes": 119840,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/jian-and-wenyan-as-formal-language/synthesis-b-jian-ontology-and-wen-language-downloads.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/jian-and-wenyan-as-formal-language/synthesis-b-jian-ontology-and-wen-language-downloads.md",
+      "orig_blob_sha": "f5330ef74328f62cba85707bab184c7f9d5e15ef",
+      "sanitized_sha256": "ee1c16b261d1c8fda0f91e19e0f3ae7bb79e975c191d1afb299a7a3d9a4f0a80",
+      "size_bytes": 127190,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/keep-the-possibility-space-open/README.md",
+      "orig_blob_sha": "efee2938fd14d886581d2e75e843d36f80340767",
+      "sanitized_sha256": "c7164b8fa4c940766a42f033636b20d8d25554ae3af4dace9d83d3a49a11bc73",
+      "size_bytes": 238121,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/synthesis-all.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/keep-the-possibility-space-open/synthesis-all.md",
+      "orig_blob_sha": "bc734579d858ee7d70519ddfef80d33bf21ecdcd",
+      "sanitized_sha256": "eb75dc27f9005ded121fa7b94e776ccb7cb15602a2588bb4d5a64dfbe45f5c93",
+      "size_bytes": 117455,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md",
+      "orig_blob_sha": "bc835aaefc5ad614579c1b1d1a377fc3a0928f74",
+      "sanitized_sha256": "1b06e1ea52e194f5eb8c8110c848759ec1c46d0a4a821b3b82a4f0be792a3d2f",
+      "size_bytes": 91305,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.zh.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.zh.md",
+      "orig_blob_sha": "2575e5b1f15e4d45f08115aea5eefdb260f75780",
+      "sanitized_sha256": "33fbee9f0b4c5d9cccf14348c79cd383e299c1f61e1af116ff3a8a8f19cd812e",
+      "size_bytes": 21391,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/COMMON-ORGANIZATION.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/COMMON-ORGANIZATION.md",
+      "orig_blob_sha": "aadff495bae897b06c3429cb279d2cfff666e95b",
+      "sanitized_sha256": "5b6e24935a66a61e37ddcf0ba371716bf8c1584aaccc3b209f2ddcc09a61b9b5",
+      "size_bytes": 26063,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/COMMON-ORGANIZATION.zh.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/COMMON-ORGANIZATION.zh.md",
+      "orig_blob_sha": "9be8dccc29c5d83c5ce5d756af5f0e5aa5274cec",
+      "sanitized_sha256": "f554b4985a6f8bd57e50b61e0e0897adc71f61cb76b4f4c753c7d9f22f8e2136",
+      "size_bytes": 10155,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/GENERATIVE-REGIMES.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/GENERATIVE-REGIMES.md",
+      "orig_blob_sha": "73178adfa3010f782777fb7c302ad6f1d6682a82",
+      "sanitized_sha256": "9856fe60455c91528b7b8ff2ddc6afb9e00d98c82e8a03b94e06bd1d401472b3",
+      "size_bytes": 25987,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/GENERATIVE-REGIMES.zh.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/GENERATIVE-REGIMES.zh.md",
+      "orig_blob_sha": "c75e586279b3b39d7a17564950bb67fc776501f5",
+      "sanitized_sha256": "aa540d3cfc86a84a9f3a23ce009995be864a53c515244cb693dd70c53bb052a5",
+      "size_bytes": 5891,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/README.md",
+      "orig_blob_sha": "755ff733895c6c88ac85aeaf8caebfee30a6e3e6",
+      "sanitized_sha256": "263d2105764d4fdfdd89d8caa43bb0fba06bd3b7f9ac0c692abf66d4c5c5a6f0",
+      "size_bytes": 382241,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/synthesis-a-drafts-2024-2025-05.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/synthesis-a-drafts-2024-2025-05.md",
+      "orig_blob_sha": "7036614edeae71f9258144892ec2aa2f7f0fe0e4",
+      "sanitized_sha256": "038b598d0e6c1439e114225bf400bb0c84a8a9ee85149ca0d2fe78953eba4156",
+      "size_bytes": 77659,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/meta-attractor/synthesis-b-formal-and-essays-2025-08-10.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/meta-attractor/synthesis-b-formal-and-essays-2025-08-10.md",
+      "orig_blob_sha": "c3123eb052ae83ce53990c93a8c34008c3bebc28",
+      "sanitized_sha256": "40edeb39243f5e9df5003c8023febc3dc9992210152782da5a7d42bef242518f",
+      "size_bytes": 119887,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/relational-self-and-datong/README.md",
+      "orig_blob_sha": "ef5794a72539f170d791f2738dd161661133a50e",
+      "sanitized_sha256": "b4259bf526ba57f81cdc717720e5e7742be4e7431783a817371170b9eabd28e6",
+      "size_bytes": 136669,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/selfishness-spiral-and-narrative-value-frames/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/selfishness-spiral-and-narrative-value-frames/README.md",
+      "orig_blob_sha": "e8d166309582b342188b4aa9edb7b75a358b504f",
+      "sanitized_sha256": "cad44cbd18f2f0880fe2c2e0f8a85f4a76467df1bbdb69c21118d9f45f0ba8cd",
+      "size_bytes": 183256,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/selfishness-spiral-and-narrative-value-frames/synthesis-all.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/selfishness-spiral-and-narrative-value-frames/synthesis-all.md",
+      "orig_blob_sha": "2ecaf2236876cfefde9b51b401f4f0b74fd54a1f",
+      "sanitized_sha256": "6fcf4c2ec1781aad2da9ba56825276fd439c54e2386156bcfc46e44d92ac526e",
+      "size_bytes": 87362,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/spirit-space-token-and-yi-substrate/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/spirit-space-token-and-yi-substrate/README.md",
+      "orig_blob_sha": "8f84f6f5c6841b8b7627d54fadcc3e572bb10b6e",
+      "sanitized_sha256": "5293c56abb10a08a7a57a75b97ea811787b61716f1e3093c8f96f03c7fe41b29",
+      "size_bytes": 217382,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/spirit-space-token-and-yi-substrate/synthesis-a-sts-papers-and-proposals.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/spirit-space-token-and-yi-substrate/synthesis-a-sts-papers-and-proposals.md",
+      "orig_blob_sha": "67d4844a8d1eb93c03f4a060824d48276bf19c99",
+      "sanitized_sha256": "cf7023c9257f274da5a7918a8ede5b6a37a46049a581cfd178af348441eac6ad",
+      "size_bytes": 87102,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/spirit-space-token-and-yi-substrate/synthesis-b-yi-direction-frame-concepts.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/spirit-space-token-and-yi-substrate/synthesis-b-yi-direction-frame-concepts.md",
+      "orig_blob_sha": "d492195acb311bfe3f2eb80c7ba651e6253bc390",
+      "sanitized_sha256": "3acf0230662028a0224663bfab3a8ec41a419f77330e1bfc288be69786c63641",
+      "size_bytes": 102266,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/the-fork-and-cooperative-infrastructure/README.md",
+      "orig_blob_sha": "77f1e5b63b51ebcb4d833a360e8db3a85c056426",
+      "sanitized_sha256": "84206ce7e96c9a96f4e9ca307c7696ef8ad7f8a717e6a2b7eed32584a3a94892",
+      "size_bytes": 105316,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/history/2026-09-07-before-productive-foundation.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/the-fork-and-cooperative-infrastructure/history/2026-09-07-before-productive-foundation.md",
+      "orig_blob_sha": "86e861160c248ceb848ac3f5fde76e92570fbf6f",
+      "sanitized_sha256": "f32c078819d0045344dfb7178e3baab83524a42c49c8c53bad02cec4eacfc688",
+      "size_bytes": 87572,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/history/INDEX.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/the-fork-and-cooperative-infrastructure/history/INDEX.md",
+      "orig_blob_sha": "1a8cb7aaf527eb8f767c3b89c0888d1cb6b2ea23",
+      "sanitized_sha256": "2d489e41a1caf7fedede7e80cb8c6f93226aed38450cc0fd081e5927fcdc2b4e",
+      "size_bytes": 673,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/history/MANIFEST.json",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/the-fork-and-cooperative-infrastructure/history/MANIFEST.json",
+      "orig_blob_sha": "1567388190e5a5e24d4db0e48598a259932bded4",
+      "sanitized_sha256": "96a84c1b2b2e5b0f7c4b172e2fe16aa704328bbb21b12dcca4a8fe88daa27770",
+      "size_bytes": 1411,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/the-fork-and-cooperative-infrastructure/history/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/the-fork-and-cooperative-infrastructure/history/README.md",
+      "orig_blob_sha": "d36f00b36733f703995b6025cd0271e828716393",
+      "sanitized_sha256": "6409a20351779899fe71cc3dd6269a3aabcc5a2c1f84263e5606cc2d130121b9",
+      "size_bytes": 715,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/wamotopia-and-the-wamo-protocol/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/wamotopia-and-the-wamo-protocol/README.md",
+      "orig_blob_sha": "a2c9ac67a0ca0ea0bea11fcd2eaa2e17d8aed28f",
+      "sanitized_sha256": "1d98969c3eaab5f851ed90d7fdfcf1a0d9ae0d61aca613d7bd6d3494aaa34ff0",
+      "size_bytes": 151853,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/wamotopia-and-the-wamo-protocol/synthesis-all.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/wamotopia-and-the-wamo-protocol/synthesis-all.md",
+      "orig_blob_sha": "335c1433d0f80dae5b3c05dc0468bd1f45ce4d97",
+      "sanitized_sha256": "c0fc51bf8afe6bbf09ac23d0b62f700ec0f9bae2eedd08ccf42ed0d24df56a3a",
+      "size_bytes": 78225,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/README.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/zhishan-intelligence-must-be-good/README.md",
+      "orig_blob_sha": "4a210c0d59ec593ab0eb73fa26b072927701b925",
+      "sanitized_sha256": "455fc5c35db5d9bfaf30c1e78b4b0dbd523a63a6c357ed62490e80195f56ded5",
+      "size_bytes": 329753,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/synthesis-a-texts.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/zhishan-intelligence-must-be-good/synthesis-a-texts.md",
+      "orig_blob_sha": "709e083021f0f3619b01b50c55d59af7e90a2c42",
+      "sanitized_sha256": "161373cfdecb651d5616cb08e33867cc2f4be30562725c54edaed695ab27ffcb",
+      "size_bytes": 149153,
+      "sanitized": false,
+      "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/synthesis-b-research-and-writing-program.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/zhishan-intelligence-must-be-good/synthesis-b-research-and-writing-program.md",
+      "orig_blob_sha": "97eeadca448085d818ad81d2264c1539f7386d63",
+      "sanitized_sha256": "f1c9441d331a84597c89b3bb624bcf33f9fa007d3c7a63cd0077a0460b7360de",
+      "size_bytes": 154446,
+      "sanitized": true,
+      "sanitization_notes": [
+        "replaced-repo-root-path"
+      ]
     },
     {
       "path": "history/pieces/language-and-codes/empirical/cgg-empirical-falsification/FREEZE-SPEC.json",
@@ -7317,6 +8190,22 @@
       "source_path": "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.pdf",
       "orig_blob_sha": "c1ba7038a209bedc7bc1af5a1d1135f03108263a",
       "reason": "pdf-binary-excluded"
+    },
+    {
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/memories-and-working-style/README.md",
+      "orig_blob_sha": "6a19f5e55a0d6a7f5d11fd6f078699b4902aeb1c",
+      "reason": "personal-memory-excluded"
+    },
+    {
+      "domain": "foundations-and-logic",
+      "source_ref": "archive/v1-final",
+      "source_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+      "source_path": "theories/memories-and-working-style/synthesis-all.md",
+      "orig_blob_sha": "185454e71ac143ac18b8c3800df90d4454c2184c",
+      "reason": "personal-memory-excluded"
     }
   ]
 }

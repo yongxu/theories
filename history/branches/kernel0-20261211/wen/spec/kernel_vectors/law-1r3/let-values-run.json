@@ -1,0 +1,12 @@
+{
+  "id": "let-values-run",
+  "kind": "run",
+  "case": "P08",
+  "frame": "let-values-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {"outcome": "accept", "reason": null, "payload": "convertible", "status": "probe-answered"}
+}

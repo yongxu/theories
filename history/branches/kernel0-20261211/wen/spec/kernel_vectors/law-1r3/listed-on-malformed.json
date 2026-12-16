@@ -1,0 +1,46 @@
+{
+  "id": "listed-on-malformed",
+  "kind": "receipt",
+  "case": "R16",
+  "run": "cut-last-run",
+  "fields": {
+    "face": "cut-last",
+    "root": "cut-last",
+    "cone": "unlisted",
+    "checker": "vector",
+    "version": "0",
+    "outcome": "malformed",
+    "reason": "malformed.truncated",
+    "given": 18446744073709551615,
+    "used": 0,
+    "chain": [
+      "examples-frame"
+    ],
+    "manifest": "cut-last-frame",
+    "ordinal": 0,
+    "committed": false,
+    "law_id": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4",
+    "snapshot_head": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+    "manifest_digest": "cc7e23346df489f975e1be3090710291e3dd7efe46edbd9a4c97699d6fdbc524",
+    "frame": "cut-last-frame",
+    "frame_digest": "27bfe907cc1fff459f9288e738b62f188d1d790b675c8bf864307bc1f1638f44"
+  },
+  "raw": {
+    "splices": [
+      [
+        96,
+        4,
+        "00000000"
+      ]
+    ],
+    "mutation": "A malformed receipt whose cone field lists an empty cone instead of the marker.",
+    "body_hex": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf48bbe226afe2f827f4b46e6141aa7d779dba3092fe3d1df84e3e706bde67d6f349ddbc0a4765956e20df1567772ac6ff9eea5becde8aaa8a42baa47d3cd5c110d0000000006000000766563746f72010000003001130000006d616c666f726d65642e7472756e6361746564ffffffffffffffff0000000000000000c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854cc7e23346df489f975e1be3090710291e3dd7efe46edbd9a4c97699d6fdbc52427bfe907cc1fff459f9288e738b62f188d1d790b675c8bf864307bc1f1638f440000000000"
+  },
+  "decode_expected": {
+    "outcome": "malformed",
+    "reason": "malformed.bound"
+  },
+  "body_hex": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf48bbe226afe2f827f4b46e6141aa7d779dba3092fe3d1df84e3e706bde67d6f349ddbc0a4765956e20df1567772ac6ff9eea5becde8aaa8a42baa47d3cd5c110d0000000006000000766563746f72010000003001130000006d616c666f726d65642e7472756e6361746564ffffffffffffffff0000000000000000c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854cc7e23346df489f975e1be3090710291e3dd7efe46edbd9a4c97699d6fdbc52427bfe907cc1fff459f9288e738b62f188d1d790b675c8bf864307bc1f1638f440000000000",
+  "preimage_hex": "57454e2d4b302f7265636569707400f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf48bbe226afe2f827f4b46e6141aa7d779dba3092fe3d1df84e3e706bde67d6f349ddbc0a4765956e20df1567772ac6ff9eea5becde8aaa8a42baa47d3cd5c110d0000000006000000766563746f72010000003001130000006d616c666f726d65642e7472756e6361746564ffffffffffffffff0000000000000000c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854cc7e23346df489f975e1be3090710291e3dd7efe46edbd9a4c97699d6fdbc52427bfe907cc1fff459f9288e738b62f188d1d790b675c8bf864307bc1f1638f440000000000",
+  "digest_hex": "4ac11b4bc5de1ee7fa5b6aef354dfcc3bf414f763ed72b1391ef0b2c36198247"
+}

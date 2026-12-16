@@ -1,0 +1,23 @@
+{
+  "id": "ctor-of-def-run",
+  "kind": "run",
+  "case": "R03",
+  "frame": "ctor-of-def-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "ctor-of-def",
+        "outcome": "rejected",
+        "reason": "refused.selector",
+        "cone": [["nat", "nat"], ["one", "one"]]
+      }
+    ],
+    "head_after": null
+  }
+}

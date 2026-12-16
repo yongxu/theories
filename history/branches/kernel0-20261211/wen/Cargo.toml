@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/daoli-spec",
+    "crates/daoli-kernel",
+    "crates/daoli-kernel-v2",
+    "crates/daoli-kernel-wasm",
+    "crates/daoli-core",
+    "crates/daoli-core-wasm",
+    "crates/daoli-stage0",
+    "crates/daoli-stage0-wasm",
+    "crates/daoli-smt",
+    "crates/daoli-smt-wasm",
+    "crates/daoli-elab",
+    "crates/daoli-elab-wasm",
+    "crates/daoli-goal",
+    "crates/daoli-wen4-goal",
+    "crates/daoli-wen4-elab",
+    "crates/daoli-wen-core",
+    "crates/daoli-wen-ti",
+    "crates/daoli-wen-li",
+    "crates/daoli-wen-kernel",
+    "crates/daoli-wen-kernel-b",
+    "crates/daoli-wen-lean",
+    "crates/daoli-wen-skin",
+    "crates/daoli-wen-referee",
+    "crates/daoli-wen-dong",
+    "crates/daoli-wen-port",
+    "crates/daoli-seed",
+    "crates/daoli-seed-wasm",
+    "cgg/daoli-cgg",
+    "cgg/daoli-cgg-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The two trusted checkers of law v1 are compiled with optimisation in the dev and test
+# profiles: daoli-wen-port's two-keys comparison (KERNEL-0 step 2.3) runs both on the whole
+# migrated library and on 20,000 mutated frames, several times faster than unoptimised.
+# Debug assertions and overflow checks stay as the dev profile has them.
+[profile.dev.package.daoli-wen-kernel]
+opt-level = 3
+
+[profile.dev.package.daoli-wen-kernel-b]
+opt-level = 3

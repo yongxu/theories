@@ -1,0 +1,25 @@
+{
+  "id": "free-param-run",
+  "kind": "run",
+  "case": "R05",
+  "frame": "free-param-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "free-param",
+        "outcome": "malformed",
+        "reason": "malformed.scope",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

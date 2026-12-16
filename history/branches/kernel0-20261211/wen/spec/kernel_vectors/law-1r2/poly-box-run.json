@@ -1,0 +1,13 @@
+{
+  "id": "poly-box-run",
+  "kind": "run",
+  "case": "C18",
+  "frame": "poly-box-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {
+    "operation": "commit",
+    "items": [{"item": "poly-box", "outcome": "accepted", "reason": null, "cone": []}],
+    "head_after": "78e76ec2cfdd834adb9517c314186db589e8ad73c300a9389c0fb1ad741088d4"
+  }
+}

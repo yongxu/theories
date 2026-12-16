@@ -1,0 +1,14 @@
+{
+  "id": "zero-items-frame",
+  "kind": "frame",
+  "case": "R13",
+  "op": "admit",
+  "items": [],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff0000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000",
+    "digest_hex": "59231b492a4f0b3cf41fc4b1e9004d6105888e563b7f808d04b70dca883cf006"
+  }
+}

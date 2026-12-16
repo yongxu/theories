@@ -1,0 +1,23 @@
+{
+  "id": "map-cons-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "map-cons-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "899c191ca7017ff9139394e552e818ffdb1cbc5fcf3cbbc8bec14eae6d31b423"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "map-cons",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["vec", "vec"], ["eq", "eq"]]
+      }
+    ],
+    "head_after": "8ad3cec81cbe1f80f5e87c6d5cf96590fd8007883ec6354053cdae76d2624302"
+  }
+}

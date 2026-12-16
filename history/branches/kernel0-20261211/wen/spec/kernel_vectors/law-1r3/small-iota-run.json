@@ -1,0 +1,25 @@
+{
+  "id": "small-iota-run",
+  "kind": "run",
+  "case": "D01",
+  "frame": "small-iota-frame",
+  "store": ["examples-frame", "small-p-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "small-iota",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["small-p", "small-p"], ["eq", "eq"]]
+      }
+    ],
+    "head_after": "407a12c1759c7445df996b40a2d109cb87a91ea2635c0d05a955efa44a37b81e"
+  },
+  "head_before": {
+    "chain": ["examples-frame", "small-p-frame"],
+    "digest_hex": "fe4c23fbf95a0f1fa87e886a93e3028a5ae692c42f70228204cf0bc5ed3fa2f1"
+  }
+}

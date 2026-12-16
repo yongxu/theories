@@ -1,0 +1,31 @@
+{
+  "id": "replay-budget",
+  "kind": "receipt",
+  "case": "D10",
+  "fields": {
+    "face": "nat",
+    "root": "nat",
+    "cone": [],
+    "checker": "vector",
+    "version": "0",
+    "outcome": "accept",
+    "reason": null,
+    "given": 18446744073709551614,
+    "used": 0,
+    "chain": [],
+    "manifest": "examples-frame",
+    "ordinal": 0,
+    "committed": true,
+    "law_id": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4",
+    "snapshot_head": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+    "manifest_digest": "89eabea697a5171cbd969fd050df8283a168808d829f8e09128cdbc3d8126dcb",
+    "frame": "examples-frame",
+    "frame_digest": "6dfd9613d1bc3c511bdcfa920105d059d049c678ba47020a8c0a0728c58c046f"
+  },
+  "run": "examples-run",
+  "replay_equal": true,
+  "compare": [{"with_id": "receipt-nat", "equal": [], "different": ["fields.given", "fields.used", "digest_hex"]}],
+  "body_hex": "f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366a852398e7896938b8870031d2ae684d5522cb458da0596e3c4b5307ceb2fa1210000000006000000766563746f7201000000300000000000feffffffffffffff0000000000000000ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f2954989eabea697a5171cbd969fd050df8283a168808d829f8e09128cdbc3d8126dcb6dfd9613d1bc3c511bdcfa920105d059d049c678ba47020a8c0a0728c58c046f0000000001",
+  "preimage_hex": "57454e2d4b302f7265636569707400f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366a852398e7896938b8870031d2ae684d5522cb458da0596e3c4b5307ceb2fa1210000000006000000766563746f7201000000300000000000feffffffffffffff0000000000000000ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f2954989eabea697a5171cbd969fd050df8283a168808d829f8e09128cdbc3d8126dcb6dfd9613d1bc3c511bdcfa920105d059d049c678ba47020a8c0a0728c58c046f0000000001",
+  "digest_hex": "a7aba8a5dee753dee5346b024b2a3979c7a61eb8e5f9c1644fd58b4289180c6c"
+}

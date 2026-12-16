@@ -1,0 +1,37 @@
+{
+  "id": "depth-limit-frame",
+  "kind": "frame",
+  "case": "P05",
+  "op": "infer_closed",
+  "probe": {
+    "terms": [
+      {
+        "sort": {
+          "succ": {
+            "succ": {
+              "succ": {
+                "succ": {
+                  "succ": {
+                    "succ": {
+                      "succ": {
+                        "succ": {
+                          "succ": {
+                            "succ": {
+                              "succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": {"succ": "zero"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "01c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff0d0100000100000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101000100000000000000"
+}

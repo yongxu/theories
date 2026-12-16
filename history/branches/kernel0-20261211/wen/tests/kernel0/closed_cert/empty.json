@@ -1,0 +1,30 @@
+{
+  "id": "empty",
+  "kind": "item",
+  "case": "C02c",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "C1-LOGIC/False"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": "zero",
+    "constructors": []
+  },
+  "name": "空",
+  "edges": [],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "01000000000001d10c35274aff8afd07141a2a554026dc4cc00fe30a70b5c5d2f6e3b7b0ff0f50000000000000000000000000000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401000000000001d10c35274aff8afd07141a2a554026dc4cc00fe30a70b5c5d2f6e3b7b0ff0f50000000000000000000000000000000000000000000",
+    "digest_hex": "bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d00000000",
+    "digest_hex": "09ac9c3bd4747b5237c7c45e3c44af0c81c4fbfc2bd1169e6a308115fea207c2"
+  }
+}

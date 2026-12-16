@@ -1,0 +1,38 @@
+{
+  "id": "hidden-vec",
+  "kind": "item",
+  "case": "C17",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": {"text": "example/Vec"},
+    "posits_declared": [],
+    "params": [{"sort": {"succ": "zero"}}],
+    "indices": [{"ref": {"to": "nat", "sel": "item", "levels": []}}],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {"fields": [], "indices": [{"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}]},
+      {
+        "fields": [
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {"ordinary": {"var": 1}},
+          {"recursive": {"binders": [], "indices": [{"var": 1}]}}
+        ],
+        "indices": [{"app": [{"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}}, {"var": 2}]}]
+      }
+    ]
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010000000001016252d3464e5fa1cf2b0ab0385ccca54485e86cd0e30a071f10079403d420207e000000000200000000010002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000010000000000000001000000010000000100",
+  "hidden_hex": "0500000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366010000000000000000010100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660101000000000000000102000000050400000005000000020000000000000002000000030000000001000000000300000001000000000300000006000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4010000000001016252d3464e5fa1cf2b0ab0385ccca54485e86cd0e30a071f10079403d420207e000000000200000000010002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000010000000000000001000000010000000100",
+    "digest_hex": "3419c1ee2885bd84ffe95cf42129893ff6fb2c0b11ef3402342e80e978efd6ac"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74003419c1ee2885bd84ffe95cf42129893ff6fb2c0b11ef3402342e80e978efd6ac0500000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366010000000000000000010100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660101000000000000000102000000050400000005000000020000000000000002000000030000000001000000000300000001000000000300000006000000",
+    "digest_hex": "3c81ad904fde8c7da44d8c3ae2f781811dee68bbd541d2cdad7d3fae0b5adb70"
+  }
+}

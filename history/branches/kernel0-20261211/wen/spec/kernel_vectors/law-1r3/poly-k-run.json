@@ -1,0 +1,14 @@
+{
+  "id": "poly-k-run",
+  "kind": "run",
+  "case": "D04",
+  "frame": "poly-k-frame",
+  "store": [],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [{"item": "poly-k", "outcome": "accept", "reason": null, "committed": true, "cone": []}],
+    "head_after": "096d5cf8b2db8be73214d0d643653c9b1f3363e0426654858ed941511ef80027"
+  },
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hidden-rec-run",
+  "kind": "run",
+  "case": "C17",
+  "frame": "hidden-rec-frame",
+  "store": ["examples-frame", "hidden-vec-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "hidden-vec-frame"],
+    "digest_hex": "d2822c47179bef72ffc6e76016c164cdb11d6b80d20ef6378dc4bcfdf12f9836"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "hidden-rec",
+        "outcome": "rejected",
+        "reason": "refused.selector",
+        "cone": [["hidden-vec", "hidden-vec"], ["nat", "nat"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

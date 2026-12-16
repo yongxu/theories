@@ -1,0 +1,25 @@
+{
+  "id": "obs",
+  "kind": "item",
+  "case": "C01",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "验",
+    "identifier": {"text": "example/观-1"},
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "posits_declared": []
+  },
+  "posit_set": [],
+  "support": ["obs"],
+  "public_hex": "020000000001774b07862115eebd6154082a2295478631a4bdc85cc9f9db0b927ad60f1c19860000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2020000000001774b07862115eebd6154082a2295478631a4bdc85cc9f9db0b927ad60f1c19860000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000000000000",
+    "digest_hex": "ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af9792"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af979200000000",
+    "digest_hex": "ad11d2d0a286d643be09e1b12c017051e5f4139ae3c62fc5e69d9d496a2edd9b"
+  }
+}

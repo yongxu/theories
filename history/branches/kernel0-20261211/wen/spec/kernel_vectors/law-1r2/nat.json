@@ -1,0 +1,31 @@
+{
+  "id": "nat",
+  "kind": "item",
+  "case": "C01",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "C1-NAT/Nat"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {"fields": [], "indices": []},
+      {"fields": [{"recursive": {"binders": [], "indices": []}}], "indices": []}
+    ]
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010000000000011ce4602e5cca647c5dd4262990046d27e7b053201c48c0af12fa0a483efdc82d0000000000000000000000000000000001000200000000000000010000000100000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000000000011ce4602e5cca647c5dd4262990046d27e7b053201c48c0af12fa0a483efdc82d0000000000000000000000000000000001000200000000000000010000000100000000",
+    "digest_hex": "3cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74003cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af00000000",
+    "digest_hex": "051643fde763698e289b7bb72f4951c9176e28af51b417c96c6cb03e4527ed0d"
+  }
+}

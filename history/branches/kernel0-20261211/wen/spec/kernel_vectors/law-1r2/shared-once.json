@@ -1,0 +1,43 @@
+{
+  "id": "shared-once",
+  "kind": "item",
+  "case": "C03",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"pi": [{"sort": "zero"}, {"pi": [{"var": 0}, {"var": 1}]}]},
+    "body": {"lam": [{"sort": "zero"}, {"lam": [{"var": 0}, {"var": 0}]}]}
+  },
+  "shared": {"prop": {"sort": "zero"}},
+  "shared_description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"pi": [{"use": "prop"}, {"pi": [{"var": 0}, {"var": 1}]}]},
+    "body": {"lam": [{"use": "prop"}, {"lam": [{"var": 0}, {"var": 0}]}]}
+  },
+  "compare": [
+    {
+      "with_id": "shared-tree",
+      "equal": ["public_hex", "hidden_hex", "face.digest_hex", "root.digest_hex"],
+      "different": []
+    }
+  ],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0000000000000000000000070000000000010000000001010000000301000000020000000300000000030000000401000000010000000400000000050000000400000006000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20000000000000000000000070000000000010000000001010000000301000000020000000300000000030000000401000000010000000400000000050000000400000006000000",
+    "digest_hex": "973564b7b535209a56be30d4ee02173aa8dcb9d1edf79cc42df2d34435bc35ba"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400973564b7b535209a56be30d4ee02173aa8dcb9d1edf79cc42df2d34435bc35ba00000000",
+    "digest_hex": "0ae9e47ebed03f5db5050e055ddf3039cd780702917e2807f8d5a7e194abbefe"
+  }
+}

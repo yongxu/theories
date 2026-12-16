@@ -1,0 +1,13 @@
+{
+  "id": "selection-short-root-run",
+  "kind": "run",
+  "case": "R13",
+  "note": "The ruling of the two keys' comparison on rule 8.24 item 5: the face is compared before the root is read.",
+  "frame": "selection-short-root-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {"items": [], "head_after": null, "reason": "malformed.frame-selection", "status": "frame-malformed"}
+}

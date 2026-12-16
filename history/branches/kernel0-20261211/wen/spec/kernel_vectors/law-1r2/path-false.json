@@ -1,0 +1,125 @@
+{
+  "id": "path-false",
+  "kind": "item",
+  "case": "C02",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {
+      "pi": [
+        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+        {
+          "pi": [
+            {"ref": {"to": "nat", "sel": "item", "levels": []}},
+            {
+              "pi": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {
+                  "pi": [
+                    {
+                      "app": [
+                        {
+                          "app": [
+                            {
+                              "app": [{"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]
+                            },
+                            {"var": 2}
+                          ]
+                        },
+                        {"var": 1}
+                      ]
+                    },
+                    {
+                      "pi": [
+                        {
+                          "app": [
+                            {"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 2}]},
+                            {"var": 1}
+                          ]
+                        },
+                        {
+                          "app": [
+                            {
+                              "app": [{"app": [{"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]}, {"app": [{"app": [{"app": [{"app": [{"app": [{"app": [{"ref": {"to": "path", "sel": "rec", "levels": [{"succ": "zero"}]}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"app": [{"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 1}]}, {"var": 0}]}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]}]}]}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}]}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"app": [{"app": [{"app": [{"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]}, {"var": 2}]}, {"var": 1}]}, {"lam": [{"app": [{"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 2}]}, {"var": 1}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"app": [{"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}}, {"var": 0}]}]}]}]}]}]}]}]}, {"var": 4}]}, {"var": 2}]}, {"app": [{"app": [{"app": [{"app": [{"app": [{"ref": {"to": "path", "sel": {"ctor": 1}, "levels": []}}, {"var": 4}]}, {"var": 3}]}, {"var": 2}]}, {"var": 1}]}, {"var": 0}]}]}]
+                            },
+                            {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "body": {
+      "lam": [
+        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+        {
+          "lam": [
+            {"ref": {"to": "nat", "sel": "item", "levels": []}},
+            {
+              "lam": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {
+                  "lam": [
+                    {
+                      "app": [
+                        {
+                          "app": [
+                            {
+                              "app": [{"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]
+                            },
+                            {"var": 2}
+                          ]
+                        },
+                        {"var": 1}
+                      ]
+                    },
+                    {
+                      "lam": [
+                        {
+                          "app": [
+                            {"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 2}]},
+                            {"var": 1}
+                          ]
+                        },
+                        {
+                          "app": [
+                            {
+                              "app": [{"ref": {"to": "eq", "sel": {"ctor": 0}, "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]
+                            },
+                            {
+                              "app": [{"app": [{"app": [{"app": [{"app": [{"app": [{"ref": {"to": "path", "sel": "rec", "levels": [{"succ": "zero"}]}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"app": [{"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 1}]}, {"var": 0}]}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]}]}]}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}]}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"lam": [{"app": [{"app": [{"app": [{"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]}, {"var": 2}]}, {"var": 1}]}, {"lam": [{"app": [{"app": [{"ref": {"to": "path", "sel": "item", "levels": []}}, {"var": 2}]}, {"var": 1}]}, {"lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"app": [{"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}}, {"var": 0}]}]}]}]}]}]}]}]}, {"var": 4}]}, {"var": 2}]}, {"app": [{"app": [{"app": [{"app": [{"app": [{"ref": {"to": "path", "sel": {"ctor": 1}, "levels": []}}, {"var": 4}]}, {"var": 3}]}, {"var": 2}]}, {"var": 1}]}, {"var": 0}]}]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "spec_test": "x_false_equations_rejected",
+  "public_hex": "000000000001000000000030000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a0001000000010005010000000000000001020000000502000000030000000101000000050400000005000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f0000000000050700000003000000050800000005000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f020100000001000507000000050000000100000000050b0000000c000000040d0000000000000004000000000e00000004000000000f000000050a00000010000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010000000000000000040000000012000000051100000013000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000005150000000c00000004000000001600000004090000001700000004060000001800000004000000001900000004000000001a00000004000000001b00000005140000001c0000000104000000051d0000001e000000051f00000003000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f01010000000000000005210000001e000000010300000005220000002300000005240000000300000005250000000500000005260000000c00000005200000002700000005020000002800000005290000001200000003090000002a00000003060000002b00000003000000002c00000003000000002d00000003000000002e0000002f000000",
+  "hidden_hex": "0800000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a010000000001000000010005300000000000000005310000002800000004090000003200000004060000003300000004000000003400000004000000003500000004000000003600000037000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000001000000000030000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a0001000000010005010000000000000001020000000502000000030000000101000000050400000005000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f0000000000050700000003000000050800000005000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f020100000001000507000000050000000100000000050b0000000c000000040d0000000000000004000000000e00000004000000000f000000050a00000010000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af010000000000000000040000000012000000051100000013000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000005150000000c00000004000000001600000004090000001700000004060000001800000004000000001900000004000000001a00000004000000001b00000005140000001c0000000104000000051d0000001e000000051f00000003000000027f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f01010000000000000005210000001e000000010300000005220000002300000005240000000300000005250000000500000005260000000c00000005200000002700000005020000002800000005290000001200000003090000002a00000003060000002b00000003000000002c00000003000000002d00000003000000002e0000002f000000",
+    "digest_hex": "c76393a248be0e1c5af04fb7e1ceace59d95e2bc3ce05fddcaceab15b55ff24f"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400c76393a248be0e1c5af04fb7e1ceace59d95e2bc3ce05fddcaceab15b55ff24f0800000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a010000000001000000010005300000000000000005310000002800000004090000003200000004060000003300000004000000003400000004000000003500000004000000003600000037000000",
+    "digest_hex": "c7e3611a3161cc0ee6bb07e855f8df34eb92c3eec889b9fe5a9aac58f1b1c09d"
+  }
+}

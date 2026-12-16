@@ -1,0 +1,25 @@
+{
+  "id": "len-cons-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "len-cons-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "len-cons",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["nat", "nat"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "ff2ee744ab1693611874ea01ba6adf856d60081a39e064fb796d2d3ccee46e96",
+    "reason": null,
+    "status": "committed"
+  }
+}

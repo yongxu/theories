@@ -1,0 +1,31 @@
+{
+  "id": "visibility-run",
+  "kind": "run",
+  "case": "C08",
+  "frame": "visibility-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "one", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {"item": "one-hidden", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {
+        "item": "refl-shown",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      },
+      {
+        "item": "obs-refl",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": "7948e26d67c38efd7516f2d0b33952153e1bf88cd9260c50f8d78b3ca5d6eb32"
+  }
+}

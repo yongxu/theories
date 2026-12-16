@@ -1,0 +1,7 @@
+{
+  "id": "law-id",
+  "kind": "law",
+  "case": "C00",
+  "preimage_hex": "57454e2d4b302f6c617700010000000200000000",
+  "digest_hex": "c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2"
+}

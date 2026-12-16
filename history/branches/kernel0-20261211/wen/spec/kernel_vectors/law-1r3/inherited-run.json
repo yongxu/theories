@@ -1,0 +1,31 @@
+{
+  "id": "inherited-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "inherited-frame",
+  "store": ["examples-frame", "obs-statement-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-statement-frame"],
+    "digest_hex": "863eb0d7c446ea6b16e9dd2fbbd7e1f99fbc88c6b3b439695422183861a1b8c5"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "inherited",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [
+          ["obs-statement", "obs-statement"],
+          ["obs-refl", "obs-refl"],
+          ["nat", "nat"],
+          ["obs", "obs"],
+          ["eq", "eq"]
+        ],
+        "committed": true
+      }
+    ],
+    "head_after": "aebc001f6c6e76cb5ba40e890424d64902e2dc21d863026435e8ff2a1c848a4c",
+    "reason": null,
+    "status": "committed"
+  }
+}

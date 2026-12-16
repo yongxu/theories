@@ -1,0 +1,13 @@
+{
+  "id": "zero-items-reply",
+  "kind": "reply",
+  "case": "R13",
+  "run": "zero-items-run",
+  "frame": "zero-items-frame",
+  "status": "frame-malformed",
+  "reason": "malformed.frame-empty",
+  "snapshot_head": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+  "receipts": [],
+  "body_hex": "02150000006d616c666f726d65642e6672616d652d656d70747948474ee0679e5e351dcda9ff24bdd29a5946cae115c4da2673174c34fa688e73ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+  "wire_hex": "5a0000000000000002150000006d616c666f726d65642e6672616d652d656d70747948474ee0679e5e351dcda9ff24bdd29a5946cae115c4da2673174c34fa688e73ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"
+}

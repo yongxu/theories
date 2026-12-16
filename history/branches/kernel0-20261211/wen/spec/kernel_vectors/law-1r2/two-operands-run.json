@@ -1,0 +1,12 @@
+{
+  "id": "two-operands-run",
+  "kind": "run",
+  "case": "P07",
+  "frame": "two-operands-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {"outcome": "malformed", "reason": "malformed.probe-arity", "payload": null}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "free-signature-frame",
+  "kind": "frame",
+  "case": "R05",
+  "op": "admit",
+  "items": ["free-signature"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff010000001e000000000000000000000000000002000000010000000000000000000001000000040000000000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000008f0041cfc73c15e57acdfdd163d1f82b5aa6ee8e2baa86b3232bf946ae8ac3458b580860065daf930c436d9597010cfc146e4aa199a24ab3e5c3696771186bb3",
+    "digest_hex": "c0ba4ce2c2c9c3188821862a2ba50581c11b6627f79e3d537b2bb367811ac438"
+  }
+}

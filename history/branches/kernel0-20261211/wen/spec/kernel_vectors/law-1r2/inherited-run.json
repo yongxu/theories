@@ -1,0 +1,29 @@
+{
+  "id": "inherited-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "inherited-frame",
+  "store": ["examples-frame", "obs-statement-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-statement-frame"],
+    "digest_hex": "e8028b6139a6ed0f607509dfb9d53210f3e4291f1a127ea713ef092c01be8db2"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "inherited",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [
+          ["obs-statement", "obs-statement"],
+          ["nat", "nat"],
+          ["obs-refl", "obs-refl"],
+          ["eq", "eq"],
+          ["obs", "obs"]
+        ]
+      }
+    ],
+    "head_after": "35646568a9bac4160f4e269ca1bb9605d6f09d61b9d4b4e639ec129123b16e86"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "level-syntax-run",
+  "kind": "run",
+  "case": "R07",
+  "frame": "level-syntax-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "level-u", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "level-max", "outcome": "accept", "reason": null, "cone": [], "committed": true}
+    ],
+    "head_after": "9f38ea630c12b313cedbc903332fe85279d1c27a17c37c45cca31c0f9039927a",
+    "reason": null,
+    "status": "committed"
+  }
+}

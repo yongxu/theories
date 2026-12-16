@@ -1,0 +1,14 @@
+{
+  "id": "relevant-proofs-reply",
+  "kind": "reply",
+  "case": "D05",
+  "run": "relevant-proofs-run",
+  "frame": "relevant-proofs-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000000",
+  "body_hex": "0500000000dfab1fc823ca33f29f22554ce809ea77dfc17890ff0be080c92416d8af18bbeaed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000000",
+  "wire_hex": "53000000000000000500000000dfab1fc823ca33f29f22554ce809ea77dfc17890ff0be080c92416d8af18bbeaed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000000"
+}

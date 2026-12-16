@@ -1,0 +1,26 @@
+{
+  "id": "obs-two",
+  "kind": "item",
+  "case": "C09",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "验",
+    "identifier": {"text": "example/观-2"},
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "posits_declared": []
+  },
+  "compare": [{"with_id": "obs", "equal": [], "different": ["face.digest_hex"]}],
+  "posit_set": [],
+  "support": ["obs-two"],
+  "public_hex": "020000000001e7272d1342088b8b88b6b44687817ab9723954e960b3bec1f5375e3979851d38000000000100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4020000000001e7272d1342088b8b88b6b44687817ab9723954e960b3bec1f5375e3979851d38000000000100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000000000000",
+    "digest_hex": "9f582b1d39d52a8f89b3d8eb45d27b8bf43adcc8d9e2b65c165c3aa34ead9df9"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74009f582b1d39d52a8f89b3d8eb45d27b8bf43adcc8d9e2b65c165c3aa34ead9df900000000",
+    "digest_hex": "2889956e5fba35116285568cacf799df80d28ee053683c6c3801323a94058e8a"
+  }
+}

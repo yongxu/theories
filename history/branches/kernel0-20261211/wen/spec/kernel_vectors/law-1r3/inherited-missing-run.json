@@ -1,0 +1,31 @@
+{
+  "id": "inherited-missing-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "inherited-missing-frame",
+  "store": ["examples-frame", "obs-statement-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-statement-frame"],
+    "digest_hex": "863eb0d7c446ea6b16e9dd2fbbd7e1f99fbc88c6b3b439695422183861a1b8c5"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "inherited-missing",
+        "outcome": "rejected",
+        "reason": "refused.posit-set",
+        "cone": [
+          ["obs-statement", "obs-statement"],
+          ["obs-refl", "obs-refl"],
+          ["nat", "nat"],
+          ["obs", "obs"],
+          ["eq", "eq"]
+        ],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

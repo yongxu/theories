@@ -1,0 +1,18 @@
+{
+  "id": "unknown-law-run",
+  "kind": "run",
+  "case": "R13",
+  "frame": "unknown-law-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [],
+    "head_after": null,
+    "outcome": "unsupported",
+    "reason": "unsupported.law"
+  }
+}

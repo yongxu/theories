@@ -1,0 +1,18 @@
+[package]
+name = "daoli-wen-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Wen trusted kernel for law v1 (KERNEL-0 step 2.1): items of law v1, their canonical bytes and identity, typing, conversion and families. Standard library only; does not link the old store."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+
+[dev-dependencies]
+# Test-only, for the differential check against the live checker
+# (tests/differential_wen_li.rs). The library links none of them.
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }

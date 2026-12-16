@@ -1,0 +1,42 @@
+{
+  "id": "first-self-shown",
+  "kind": "item",
+  "case": "C16",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": "zero",
+    "constructors": [
+      {
+        "fields": [
+          {
+            "ordinary": {
+              "ref": {
+                "face_hex": "3881ee4795ed1538fd861607fe5b54d9c41c371bb98f67d1ce238dd035665644",
+                "sel": "item",
+                "levels": []
+              }
+            }
+          }
+        ],
+        "indices": []
+      }
+    ]
+  },
+  "note": "Transparent near miss. The literal names the absent hidden family; it is not this transparent item's face.",
+  "public_hex": "010000000000000000000001000000023881ee4795ed1538fd861607fe5b54d9c41c371bb98f67d1ce238dd035665644000000000000000000000000000001000000010000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4010000000000000000000001000000023881ee4795ed1538fd861607fe5b54d9c41c371bb98f67d1ce238dd035665644000000000000000000000000000001000000010000000000000000",
+    "digest_hex": "1c07a967dc8a309eb61867af1091003ec6565dece315353c759db627fb28d384"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74001c07a967dc8a309eb61867af1091003ec6565dece315353c759db627fb28d38400000000",
+    "digest_hex": "113938f39aed231699be4617c671bc842f952ab5b5ce1f94b6fe7bc666d1117f"
+  }
+}

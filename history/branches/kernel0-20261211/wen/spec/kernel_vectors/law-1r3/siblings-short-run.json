@@ -1,0 +1,18 @@
+{
+  "id": "siblings-short-run",
+  "kind": "run",
+  "case": "C04",
+  "frame": "siblings-short-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "nat", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "one", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true}
+    ],
+    "head_after": "9ae35495d0b6d227dc7d012a4892d00b75773b90cf11bcaf182b64e426dfb7ab",
+    "reason": null,
+    "status": "committed"
+  },
+  "compare": [{"with_id": "siblings-inserted-run", "equal": [], "different": ["expected.head_after"]}]
+}

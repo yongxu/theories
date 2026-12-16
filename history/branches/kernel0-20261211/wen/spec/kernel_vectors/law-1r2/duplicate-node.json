@@ -1,0 +1,22 @@
+{
+  "id": "duplicate-node",
+  "kind": "item",
+  "case": "R06",
+  "raw": {
+    "public_hex": "000000000000000000000004000000000100000000000301000000020000000000000003000000",
+    "hidden_hex": "00000000",
+    "derived_from": "prop-arrow",
+    "mutation": "Insert a second Sort 0, point Pi's two children at different copies.",
+    "splices": {"public": [[11, 4, "04000000"], [20, 0, "0000"], [25, 4, "02000000"], [33, 4, "03000000"]]}
+  },
+  "public_hex": "000000000000000000000004000000000100000000000301000000020000000000000003000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000004000000000100000000000301000000020000000000000003000000",
+    "digest_hex": "450d1f3bed9a79bf9fff479318d167c56cb902dde53e4ec658569a1a59a76e26"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400450d1f3bed9a79bf9fff479318d167c56cb902dde53e4ec658569a1a59a76e2600000000",
+    "digest_hex": "a9ed98857da9687f24507adbdff9c582888ea63b695d8a264f54e3081cd29f6f"
+  }
+}

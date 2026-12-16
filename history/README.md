@@ -18,6 +18,8 @@ python3 -B -O history/query.py --red-cards --limit 10
 python3 -B -O history/query.py --pieces --grade A --limit 10
 python3 -B -O history/query.py --lens dynamics --limit 5
 python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
+python3 -B -O history/query.py --branches kernel0 --limit 5
+python3 -B -O history/query.py --branches organizing-action --limit 5
 python3 -B -O history/query.py --salvage 大同
 python3 -B -O history/query.py --salvage --unique-only --limit 10
 python3 -B -O history/query.py --json UmegakiDPI
@@ -50,7 +52,7 @@ Start here to understand **when** an idea arose, **what** falsified or narrowed 
 
 ### View B · Missing-Piece Domain Pull (`history/pieces/`)
 
-Start here to inspect **curated, sanitized historical source pieces** (primarily A/B packages plus atlas-referenced C/D anchors) directly in the repository without hunting through Git tags (567 text files, 22.93 MB; full provenance & SHA-256 mapping in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)):
+Start here to inspect **curated, sanitized historical source pieces** (primarily A/B packages plus atlas-referenced C/D anchors) directly in the repository without hunting through Git tags (637 text files, 29.61 MB; full provenance & SHA-256 mapping in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)):
 
 | Domain Package | Descriptor (`PIECE.md`) | Unpacked Contents | Source & Status |
 |---|---|---|---|
@@ -58,13 +60,17 @@ Start here to inspect **curated, sanitized historical source pieces** (primarily
 | **Learning & ML** | [`pieces/learning-and-ml/PIECE.md`](pieces/learning-and-ml/PIECE.md) | `statistical-learning-bounds` (CMI/HRS/Attention-SVM/VC), grokking/superposition/robotics/spillover empirical reports | `historical-unbuilt` |
 | **Physics & Quantum** | [`pieces/physics-and-quantum/PIECE.md`](pieces/physics-and-quantum/PIECE.md) | 7 archived Lean packages (`quantum-operator-layer`, `umegaki-dpi`, `quantum-uniqueness`, `causal-space-projection`, `cfp9-analytic-quantum-frontiers`, `typeiii-qnec`, `lorentzian-spacetime-gravity`) + 10 physics papers | `historical-unbuilt` |
 | **Life & Ecology** | [`pieces/life-and-ecology/PIECE.md`](pieces/life-and-ecology/PIECE.md) | `free-energy` Lean bridge, 4 real ecological/behavioral reports (`margin-measured`, `state-named-in-advance`, `ev18-obligate-mutualism`, `self-rewarding-lock`), 4 life papers | `historical-unbuilt` |
-| **Foundations & Logic** | [`pieces/foundations-and-logic/PIECE.md`](pieces/foundations-and-logic/PIECE.md) | `Becoming/Kernel`, `daoli-ucic-metatheory`, `krw-composition`, `operational-space`, `theories/becoming/chapters/`, `LINEAGE.md`, `PROVENANCE{.zh}.md`, 2022 `World-of-Possibilities.txt` | `historical-unbuilt` |
+| **Foundations & Logic** | [`pieces/foundations-and-logic/PIECE.md`](pieces/foundations-and-logic/PIECE.md) | `Becoming/Kernel`, `daoli-ucic-metatheory`, `krw-composition`, `operational-space`, `theories/` (chapters, Zhonghua/Civilization classics, 15 thematic essay dirs), `LINEAGE{.zh}.md`, `PROVENANCE{.zh}.md`, 2022 `World-of-Possibilities.txt`, *《大同未来》* & `yi-handoff` manuscripts | `historical-unbuilt` |
 | **Language & Codes** | [`pieces/language-and-codes/PIECE.md`](pieces/language-and-codes/PIECE.md) | Remediated `multilevel-optimal-codes` (`P06`, PDF excluded) & sanitized `cgg-empirical-falsification` protocol/diagnosis/BF2/BF3 (private BF1 corpus & raw logs excluded) | `historical-unbuilt` |
 | **Cognition & Aesthetics** | [`pieces/cognition-and-aesthetics/PIECE.md`](pieces/cognition-and-aesthetics/PIECE.md) | 8 remediated E6 working-note papers (affective/cognitive attractors, harmony, aesthetics, living-mind map) | **`historical-working-notes / see DE-21, DE-22`** |
 
 ### View C · Frozen Explorations (`history/explorations/`)
 
 - [**Frozen Direction-Review Exploration (`explorations/direction-review-20261216/README.md`)**](explorations/direction-review-20261216/README.md) — The complete `2026-12-12 → 2026-12-16` exploration tree (**`4,058` payload files**: `4,048` previously tracked files + `10` sanitized `readers/` blind-review notes; `3,278` standalone `.lean` files; indexed in [`explorations/INVENTORY.json`](explorations/INVENTORY.json)), moved intact from `docs/design/direction-review/` with zero live build dependencies (`wen/` and `empirical/` fixtures extracted prior to move). Raw bytes (`4,048/4,048` tracked files) and intra-directory Markdown links are preserved verbatim; ~58 external relative links pointing out into `docs/`/`COMMONS.md` are intentionally left un-rebased inside this frozen snapshot. **Strictly frozen**: zero new files (across all extensions) may be added inside `history/explorations/direction-review-20261216/`.
+
+### View D · Preserved Unmerged Branch Snapshots (`history/branches/`)
+
+- [**Unmerged Branch Snapshots (`branches/README.md`)**](branches/README.md) — Public-safe pure-text diffs extracted onto `main` HEAD (**`1,353` files, `16.10 MB`**, SHA-256 verified in [`branches/MANIFEST.json`](branches/MANIFEST.json)) from all 4 historically distinct unmerged branches: `kernel0-20261211/` (`two-keys` + `k0-lean-overlay`), `organizing-action-20261216/` (read-only snapshot alongside the active live branch), `wen4-syntax-metaphor-ops-20261210/`, and `meos1-multi-eig-eos-tube-20261210/`. Query via `python3 -B -O history/query.py --branches <keyword>`.
 
 ### Deep Raw Archive (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 

@@ -1,0 +1,23 @@
+{
+  "id": "late-lemma-run",
+  "kind": "run",
+  "case": "C15",
+  "frame": "late-lemma-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "late-lemma",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": "fa03018df45000fe5c4760867a35d2efa1d37509c68eec433200de7fee332960"
+  }
+}

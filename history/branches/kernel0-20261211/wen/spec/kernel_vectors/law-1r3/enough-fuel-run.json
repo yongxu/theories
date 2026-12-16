@@ -1,0 +1,19 @@
+{
+  "id": "enough-fuel-run",
+  "kind": "run",
+  "case": "R11",
+  "frame": "enough-fuel-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [{"item": "fuel-chain", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true}],
+    "head_after": "23c5d0614c3a88c95f3a4b95c4c8e0f9c84996fd1f1ff264ba16846bd471e892",
+    "reason": null,
+    "status": "committed"
+  },
+  "checker": "vector/0 (one fuel per beta contraction; lengths in limits)",
+  "limits": {"public": 65536, "hidden": 65536, "probe": 2097152, "frame": 1048576}
+}

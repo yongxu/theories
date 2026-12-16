@@ -1,0 +1,29 @@
+{
+  "id": "atomic-good",
+  "kind": "item",
+  "case": "R15",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "body": {
+      "app": [
+        {"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}},
+        {"ref": {"to": "one", "sel": "item", "levels": []}}
+      ]
+    }
+  },
+  "public_hex": "000000000000000000000004000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000002b8a8c3bf7eed1cc74ed4239708759233853dd371fa2ce408f09fd8f6ff9fe73600000000000501000000020000000000000003000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000004000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000002b8a8c3bf7eed1cc74ed4239708759233853dd371fa2ce408f09fd8f6ff9fe73600000000000501000000020000000000000003000000",
+    "digest_hex": "d778fc87d65a64e9ef62ff22ee20d45b0c419903b30bfc0fade04514d2b4b787"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400d778fc87d65a64e9ef62ff22ee20d45b0c419903b30bfc0fade04514d2b4b78700000000",
+    "digest_hex": "45ee0adbd279525cceb728a4058f3b8aaafcc48d2d03d40e3231e4554f550ebd"
+  }
+}

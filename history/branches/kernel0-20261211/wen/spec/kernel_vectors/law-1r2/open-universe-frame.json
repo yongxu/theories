@@ -1,0 +1,9 @@
+{
+  "id": "open-universe-frame",
+  "kind": "frame",
+  "case": "P04",
+  "op": "infer_closed",
+  "probe": {"terms": [{"sort": {"param": 0}}]},
+  "budget": null,
+  "frame_hex": "01c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff12000000010000000004000000000100000000000000"
+}

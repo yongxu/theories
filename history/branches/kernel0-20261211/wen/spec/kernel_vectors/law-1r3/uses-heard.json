@@ -1,0 +1,24 @@
+{
+  "id": "uses-heard",
+  "kind": "item",
+  "case": "C20",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": ["heard"],
+    "signature": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+    "body": {"ref": {"to": "heard", "sel": "item", "levels": []}}
+  },
+  "public_hex": "00000000000000010000003b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d18994010200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000023b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d189940100000000000000000001000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf400000000000000010000003b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d18994010200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660000000000023b0c360bc8ea0a7b5d69d78fb77f8643905b652b9e27cf3a57ed6400d189940100000000000000000001000000",
+    "digest_hex": "ccc39ce8ddec93e3007d2ca427bab2c7e364446aa773cd244fee803c6e298c24"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ccc39ce8ddec93e3007d2ca427bab2c7e364446aa773cd244fee803c6e298c2400000000",
+    "digest_hex": "d6938d684d368b3c374d7270587fe192fa5be8102369fb6383d40eb4d519bd70"
+  }
+}

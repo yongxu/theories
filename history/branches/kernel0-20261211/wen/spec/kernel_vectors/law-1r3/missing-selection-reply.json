@@ -1,0 +1,13 @@
+{
+  "id": "missing-selection-reply",
+  "kind": "reply",
+  "case": "R13",
+  "run": "missing-selection-run",
+  "frame": "missing-selection-frame",
+  "status": "frame-refused",
+  "reason": "refused.selection",
+  "snapshot_head": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+  "receipts": [],
+  "body_hex": "0411000000726566757365642e73656c656374696f6e4d17eb61c917f4c508ea9ed6e59acc1c7e7a9e4b154cc4f564d8cf810cc8ea4fc7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+  "wire_hex": "56000000000000000411000000726566757365642e73656c656374696f6e4d17eb61c917f4c508ea9ed6e59acc1c7e7a9e4b154cc4f564d8cf810cc8ea4fc7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+}

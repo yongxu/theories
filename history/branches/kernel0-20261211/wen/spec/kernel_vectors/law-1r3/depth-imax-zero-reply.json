@@ -1,0 +1,14 @@
+{
+  "id": "depth-imax-zero-reply",
+  "kind": "reply",
+  "case": "P05",
+  "run": "depth-imax-zero-run",
+  "frame": "depth-imax-zero-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000001",
+  "body_hex": "05000000009e87e93ad3977c031b7f8a4789d0e86a84f5bc01053004bf06334865dcf7376ded9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000001",
+  "wire_hex": "530000000000000005000000009e87e93ad3977c031b7f8a4789d0e86a84f5bc01053004bf06334865dcf7376ded9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000001"
+}

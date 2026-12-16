@@ -1,0 +1,23 @@
+{
+  "id": "wrong-boolean-run",
+  "kind": "run",
+  "case": "C02b",
+  "frame": "wrong-boolean-frame",
+  "store": ["booleans-frame"],
+  "head_before": {
+    "chain": ["booleans-frame"],
+    "digest_hex": "086485282d042d6ac3da85228e6a9eb1e600a37ffc71968e3b013d778ff052be"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "wrong-boolean",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "cone": [["bool", "bool"], ["dbool", "dbool"]]
+      }
+    ],
+    "head_after": null
+  }
+}

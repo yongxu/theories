@@ -1,0 +1,17 @@
+{
+  "id": "order-ba-run",
+  "kind": "run",
+  "case": "C05",
+  "frame": "order-ba-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "nat", "outcome": "accept", "reason": null, "cone": [], "committed": true},
+      {"item": "eq", "outcome": "accept", "reason": null, "cone": [], "committed": true}
+    ],
+    "head_after": "c161dc29cdfe216834e6bdc7dc381ca837a02d7d533229279d3fd0079506c9e7",
+    "reason": null,
+    "status": "committed"
+  }
+}

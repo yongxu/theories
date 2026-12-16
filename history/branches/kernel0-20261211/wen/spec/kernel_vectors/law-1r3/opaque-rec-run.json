@@ -1,0 +1,25 @@
+{
+  "id": "opaque-rec-run",
+  "kind": "run",
+  "case": "D03",
+  "frame": "opaque-rec-frame",
+  "store": ["opaque-empty-frame", "opaque-client-frame", "opaque-single-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "opaque-rec",
+        "outcome": "rejected",
+        "reason": "refused.selector",
+        "committed": false,
+        "cone": [["opaque-single", "opaque-single"]]
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["opaque-empty-frame", "opaque-client-frame", "opaque-single-frame"],
+    "digest_hex": "d6ce92a0fa42f31ae0562d1ccb12977e39e53e46873abbd49b945a208c22ee87"
+  }
+}

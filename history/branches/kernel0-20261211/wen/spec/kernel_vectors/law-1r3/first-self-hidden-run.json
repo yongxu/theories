@@ -1,0 +1,22 @@
+{
+  "id": "first-self-hidden-run",
+  "kind": "run",
+  "case": "C16",
+  "frame": "first-self-hidden-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {
+        "item": "first-self-hidden",
+        "outcome": "rejected",
+        "reason": "refused.unresolved",
+        "cone": [],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "staged-vec-run",
+  "kind": "run",
+  "case": "C16b",
+  "frame": "staged-vec-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "vec", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {"item": "nil-length", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"], ["vec", "vec"]]}
+    ],
+    "head_after": "8b28bfda2d8aca92db6e7848723bd179c496216d0fc94258f4a435dcde206839"
+  }
+}

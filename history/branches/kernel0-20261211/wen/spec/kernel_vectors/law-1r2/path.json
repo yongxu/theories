@@ -1,0 +1,60 @@
+{
+  "id": "path",
+  "kind": "item",
+  "case": "C02",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "example/Path"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {
+        "fields": [{"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}}],
+        "indices": [{"var": 0}, {"var": 0}]
+      },
+      {
+        "fields": [
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {"ordinary": {"ref": {"to": "nat", "sel": "item", "levels": []}}},
+          {
+            "ordinary": {
+              "app": [
+                {
+                  "app": [
+                    {
+                      "app": [
+                        {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}}
+                      ]
+                    },
+                    {"var": 2}
+                  ]
+                },
+                {"var": 1}
+              ]
+            }
+          },
+          {"recursive": {"binders": [], "indices": [{"var": 2}, {"var": 1}]}}
+        ],
+        "indices": [{"var": 4}, {"var": 2}]
+      }
+    ]
+  },
+  "posit_set": [],
+  "support": [],
+  "public_hex": "0100000000000104071ec01a2db96d6f07414b241995ad51f7a4617be000812f4e8b3832954ed20000000009000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000010000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100050200000000000000010200000005030000000400000001010000000505000000060000000104000000000000000200000000000000000000000100020000000100000000000000000100000001000000050000000000000000000000000000000000000007000000010000000004000000060000000800000004000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20100000000000104071ec01a2db96d6f07414b241995ad51f7a4617be000812f4e8b3832954ed20000000009000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000010000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100050200000000000000010200000005030000000400000001010000000505000000060000000104000000000000000200000000000000000000000100020000000100000000000000000100000001000000050000000000000000000000000000000000000007000000010000000004000000060000000800000004000000",
+    "digest_hex": "7f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74007f6ce213f17a39722963072e92dfaa08724b755ebdaa142dbd039c0e462a3c9f00000000",
+    "digest_hex": "55e568e56d2f70479d9212e9ebb6ebfcb0e946f8fbcc8b4571fb88ee6f8bae3b"
+  }
+}

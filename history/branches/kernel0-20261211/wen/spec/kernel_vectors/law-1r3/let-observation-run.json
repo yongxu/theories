@@ -1,0 +1,25 @@
+{
+  "id": "let-observation-run",
+  "kind": "run",
+  "case": "D06",
+  "frame": "let-observation-frame",
+  "store": ["examples-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "let-observation",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["nat", "nat"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": "2ebc8ee0cae7818be1b3bfca87059874684404653bb374f06b15896f35a2686a"
+  },
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "empty-obs",
+  "kind": "item",
+  "case": "C19",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "验",
+    "identifier": {"text": "example/e"},
+    "signature": {"ref": {"to": "empty", "sel": "item", "levels": []}},
+    "posits_declared": []
+  },
+  "posit_set": [],
+  "support": ["empty-obs"],
+  "public_hex": "020000000001c2d7a9ea3c3356c4f4c8ad4d73f47fa544e90161150701ecd0f0b526883ac95c000000000100000002bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4020000000001c2d7a9ea3c3356c4f4c8ad4d73f47fa544e90161150701ecd0f0b526883ac95c000000000100000002bceea2925d962cbd45ec06c455d6316c0f2c2c4f320229ecafdbfa698241fb1d000000000000000000",
+    "digest_hex": "ad0473d6318654219ebbffd989db4958e1da3624439b4d27aa4df644e9a9c837"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ad0473d6318654219ebbffd989db4958e1da3624439b4d27aa4df644e9a9c83700000000",
+    "digest_hex": "eb6609724e02c7a73e70979faf08a161dba1319084c64fe1c276919a9bbaacb8"
+  }
+}

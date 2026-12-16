@@ -1,0 +1,25 @@
+{
+  "id": "vec-ih-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "vec-ih-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "vec-ih",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["nat", "nat"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "60eaf1d63dbec9cc0b6c92686e7e1470e60c08342c4f46c0479be39eeb12dd97",
+    "reason": null,
+    "status": "committed"
+  }
+}

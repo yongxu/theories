@@ -1,0 +1,13 @@
+{
+  "id": "different-types-frame",
+  "kind": "frame",
+  "case": "P06",
+  "op": "conv_closed",
+  "probe": {"terms": [{"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}, {"sort": "zero"}]},
+  "budget": null,
+  "frame_hex": "02f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff3c0000000200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660100000000000000000000020000000000000001000000",
+  "frame_digest": {
+    "preimage_hex": "57454e2d4b302f6672616d650002f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff3c0000000200000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660100000000000000000000020000000000000001000000",
+    "digest_hex": "512a613229c49dfa4b47d8240e42dbafc1d94e91611d2cc5d662f658c648bd42"
+  }
+}

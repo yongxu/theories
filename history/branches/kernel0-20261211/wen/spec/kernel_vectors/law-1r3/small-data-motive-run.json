@@ -1,0 +1,25 @@
+{
+  "id": "small-data-motive-run",
+  "kind": "run",
+  "case": "D01",
+  "frame": "small-data-motive-frame",
+  "store": ["examples-frame", "small-p-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "small-data-motive",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "committed": false,
+        "cone": [["small-p", "small-p"], ["nat", "nat"]]
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["examples-frame", "small-p-frame"],
+    "digest_hex": "fe4c23fbf95a0f1fa87e886a93e3028a5ae692c42f70228204cf0bc5ed3fa2f1"
+  }
+}

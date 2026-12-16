@@ -1,0 +1,23 @@
+{
+  "id": "vec-false-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "vec-false-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "899c191ca7017ff9139394e552e818ffdb1cbc5fcf3cbbc8bec14eae6d31b423"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "vec-false",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "cone": [["nat", "nat"], ["vec", "vec"], ["eq", "eq"]]
+      }
+    ],
+    "head_after": null
+  }
+}

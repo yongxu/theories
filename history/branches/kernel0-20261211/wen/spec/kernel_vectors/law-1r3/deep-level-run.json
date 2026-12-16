@@ -1,0 +1,22 @@
+{
+  "id": "deep-level-run",
+  "kind": "run",
+  "case": "R07",
+  "frame": "deep-level-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {
+        "item": "deep-level",
+        "outcome": "malformed",
+        "reason": "malformed.level-depth",
+        "cone": "unlisted",
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

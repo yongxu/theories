@@ -1,0 +1,25 @@
+{
+  "id": "tree-size-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "tree-size-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "tree-size",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["tree", "tree"], ["nat", "nat"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "3afa66948484309212009ec7b27c515d82ca6b115d84fc0b6c93cc3f1b20430e",
+    "reason": null,
+    "status": "committed"
+  }
+}

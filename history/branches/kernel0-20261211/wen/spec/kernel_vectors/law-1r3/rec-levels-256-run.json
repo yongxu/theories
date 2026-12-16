@@ -1,0 +1,25 @@
+{
+  "id": "rec-levels-256-run",
+  "kind": "run",
+  "case": "R12",
+  "frame": "rec-levels-256-frame",
+  "store": ["levels-255-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "rec-levels-256",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["levels-255", "levels-255"]]
+      }
+    ],
+    "head_after": "0ed4cc139b0bb63fb128544094d1a82c629997e66246694414828d0e5634b0cf"
+  },
+  "head_before": {
+    "chain": ["levels-255-frame"],
+    "digest_hex": "8f1845e5409d781bbfd46a54740895612ee7c3e9270abfdbf79f5d851a9d11d4"
+  }
+}

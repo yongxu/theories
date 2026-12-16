@@ -1,0 +1,38 @@
+{
+  "id": "about-heard",
+  "kind": "item",
+  "case": "C20",
+  "description": {
+    "kind": "posit",
+    "universes": 0,
+    "label": "愿",
+    "identifier": {"text": "example/about-w"},
+    "signature": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "heard", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "heard", "sel": "item", "levels": []}}
+      ]
+    },
+    "posits_declared": ["heard"]
+  },
+  "public_hex": "02000000000217a4be9e04f261665f6dd72eaf5d96b9219a2312d75535cbdc99137c6e4466340100000048ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e1070600000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af00000000000500000000010000000248ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e107000000000005020000000300000005040000000300000005000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc202000000000217a4be9e04f261665f6dd72eaf5d96b9219a2312d75535cbdc99137c6e4466340100000048ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e1070600000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af00000000000500000000010000000248ceceafd61c4b977a7dd3fc9291beac1c77e4a6a6ba744c8c828b6212b5e107000000000005020000000300000005040000000300000005000000",
+    "digest_hex": "f2fe290cc8c94647a6dd70eb86d92716bbd3e1161bc5ab0411b38bfa7c976b8b"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400f2fe290cc8c94647a6dd70eb86d92716bbd3e1161bc5ab0411b38bfa7c976b8b00000000",
+    "digest_hex": "8cd1290cb21a903ac8c450992b5ac9632709bf24d22ba2e1df5d3dfa90fb2fd0"
+  }
+}

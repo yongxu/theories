@@ -1,0 +1,14 @@
+{
+  "id": "different-types-reply",
+  "kind": "reply",
+  "case": "P06",
+  "run": "different-types-run",
+  "frame": "different-types-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000002",
+  "body_hex": "0500000000512a613229c49dfa4b47d8240e42dbafc1d94e91611d2cc5d662f658c648bd42c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a28540000000000000000000000000002",
+  "wire_hex": "53000000000000000500000000512a613229c49dfa4b47d8240e42dbafc1d94e91611d2cc5d662f658c648bd42c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a28540000000000000000000000000002"
+}

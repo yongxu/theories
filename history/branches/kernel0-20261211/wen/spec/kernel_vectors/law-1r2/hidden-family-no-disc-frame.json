@@ -1,0 +1,14 @@
+{
+  "id": "hidden-family-no-disc-frame",
+  "kind": "frame",
+  "case": "C12",
+  "op": "admit",
+  "items": ["hidden-family-no-disc"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff0100000019000000010000000001000000000000000000000000000000000001001500000000000000020000000000000001000000010000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc201000000f0f3ef5803fb45c7fe0c0da72af13101089eaaa0d67dd20bcb1091b8e88bd744d34b5b2cdd365d0b806d98b63e98a32dcb55514fbe58f1e776b804f4fa415596",
+    "digest_hex": "91ab6e600b62dbcc5ccb0f55a955dca0b08161c6f02b4075fcb85679698e0a11"
+  }
+}

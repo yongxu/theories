@@ -1,0 +1,26 @@
+{
+  "id": "levels-256",
+  "kind": "item",
+  "case": "R12",
+  "description": {
+    "kind": "family",
+    "universes": 256,
+    "visibility": "shown",
+    "discriminator": {"text": "vector/levels-256"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": []
+  },
+  "public_hex": "010001000000014f13f12c536f0e2431314eea5ebd1c5a027a71fd642692d056c35f08a583d1cf00000000000000000000000000000000010000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4010001000000014f13f12c536f0e2431314eea5ebd1c5a027a71fd642692d056c35f08a583d1cf00000000000000000000000000000000010000000000",
+    "digest_hex": "c0515a269c79e71693c36f339e50aef0aee045ee2bf5d78e421e103f294b9e9a"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400c0515a269c79e71693c36f339e50aef0aee045ee2bf5d78e421e103f294b9e9a00000000",
+    "digest_hex": "dddaa0b523028b1019f8d4c0bff043c2191555eb9e1f675edb100fbb4ceb08b7"
+  }
+}

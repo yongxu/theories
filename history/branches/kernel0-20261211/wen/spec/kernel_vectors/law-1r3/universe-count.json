@@ -1,0 +1,26 @@
+{
+  "id": "universe-count",
+  "kind": "item",
+  "case": "R12",
+  "description": {
+    "kind": "family",
+    "universes": 4294967295,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": []
+  },
+  "public_hex": "01ffffffff000000000000000000000000000000000000010000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401ffffffff000000000000000000000000000000000000010000000000",
+    "digest_hex": "06557f19321f87a1d3c87d37ff946a6a8b34aa851b535e29fd4402afa829a161"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f740006557f19321f87a1d3c87d37ff946a6a8b34aa851b535e29fd4402afa829a16100000000",
+    "digest_hex": "737b28729a715988b2c8b9c6c68cbb9de20ba20c8f67d0f94491e994c32eef9b"
+  }
+}

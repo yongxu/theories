@@ -1,0 +1,23 @@
+{
+  "id": "late-proof-run",
+  "kind": "run",
+  "case": "C15",
+  "frame": "late-proof-frame",
+  "store": ["examples-frame", "late-lemma-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "late-lemma-frame"],
+    "digest_hex": "fa03018df45000fe5c4760867a35d2efa1d37509c68eec433200de7fee332960"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {
+        "item": "late-proof",
+        "outcome": "accepted",
+        "reason": null,
+        "cone": [["late-lemma", "late-lemma"], ["nat", "nat"], ["eq", "eq"], ["obs", "obs"]]
+      }
+    ],
+    "head_after": "098cb6ba586b6ff1045f1c934cda5ab61feb4f85ae0e4160df7359353d0f3847"
+  }
+}

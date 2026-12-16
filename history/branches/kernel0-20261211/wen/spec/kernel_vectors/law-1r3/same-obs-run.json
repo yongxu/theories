@@ -1,0 +1,25 @@
+{
+  "id": "same-obs-run",
+  "kind": "run",
+  "case": "C09",
+  "frame": "same-obs-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "f820491129d7e8b1ace96e5acb4e73d6121d240eb96082cd39e675f5fcb5b295"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "same-obs",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "d5629fee1c4bcb89e4629aa0667ec1faadab77190d09512bff107a268909075f",
+    "reason": null,
+    "status": "committed"
+  }
+}

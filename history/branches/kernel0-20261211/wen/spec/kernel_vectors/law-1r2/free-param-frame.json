@@ -1,0 +1,14 @@
+{
+  "id": "free-param-frame",
+  "kind": "frame",
+  "case": "R05",
+  "op": "admit",
+  "items": ["free-param"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff01000000260000000100000000000000000000010000000100000000010000000000000000000000010000000000040000000000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc20100000027a3dfae8c14fe5afabc7c848a6fcf64904642cd6e2ec6f61a70115887afc3c9cadb6acb92145cfce08d95c76de2d37578bb701b73d3886bf8ab93cbe6b4401e",
+    "digest_hex": "1ebded95f407337982af92940bb10748494efcfcff58eb3c73eb340ec1e2aac2"
+  }
+}

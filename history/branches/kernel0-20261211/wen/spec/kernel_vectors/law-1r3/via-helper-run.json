@@ -1,0 +1,25 @@
+{
+  "id": "via-helper-run",
+  "kind": "run",
+  "case": "C14b",
+  "frame": "via-helper-frame",
+  "store": ["examples-frame", "helper-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "helper-frame"],
+    "digest_hex": "b8ff4e4ac8a97470d8999c21375a11b48990c2b363fdc22da7989c513a27a782"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "via-helper",
+        "outcome": "rejected",
+        "reason": "refused.cycle",
+        "cone": [["nat", "nat"], ["proof-x", "proof-x"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

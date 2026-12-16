@@ -1,0 +1,9 @@
+[package]
+name = "daoli-wen-lean"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lean 4 export of a shared graph of admitted Wen items"
+
+[dependencies]
+daoli-wen-kernel = { path = "../daoli-wen-kernel" }

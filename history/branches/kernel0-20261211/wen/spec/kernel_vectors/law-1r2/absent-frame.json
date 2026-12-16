@@ -1,0 +1,14 @@
+{
+  "id": "absent-frame",
+  "kind": "frame",
+  "case": "R08",
+  "op": "admit",
+  "items": ["absent"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff0100000063000000000000000000000000000002000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000002abababababababababababababababababababababababababababababababab00000000000000000001000000040000000000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000002a47cce5be602da99f7264f2e0a30e2b69b6d3593e6b8ed7b5c8460679a7a7db5684e9fa7ea45cf7f3c26049f26b4335c23214608299dfd48a705cc9f52a11e3",
+    "digest_hex": "7bf15d846a5a0d922bf3c371fda6816070d8b28fe735fd187ea0ae00dd84bd08"
+  }
+}

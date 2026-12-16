@@ -1,0 +1,40 @@
+{
+  "id": "indexed-families-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "indexed-families-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {"item": "vec", "outcome": "accept", "reason": null, "cone": [["nat", "nat"]], "committed": true},
+      {
+        "item": "path",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["eq", "eq"]],
+        "committed": true
+      },
+      {
+        "item": "tree",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["nat", "nat"]],
+        "committed": true
+      },
+      {
+        "item": "q",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["nat", "nat"]],
+        "committed": true
+      }
+    ],
+    "head_after": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221",
+    "reason": null,
+    "status": "committed"
+  }
+}

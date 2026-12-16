@@ -1,0 +1,25 @@
+{
+  "id": "obs-statement-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "obs-statement-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "obs-statement",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "863eb0d7c446ea6b16e9dd2fbbd7e1f99fbc88c6b3b439695422183861a1b8c5",
+    "reason": null,
+    "status": "committed"
+  }
+}

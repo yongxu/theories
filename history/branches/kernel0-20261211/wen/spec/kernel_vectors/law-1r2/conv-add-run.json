@@ -1,0 +1,12 @@
+{
+  "id": "conv-add-run",
+  "kind": "run",
+  "case": "P03",
+  "frame": "conv-add-frame",
+  "store": ["examples-frame", "add-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "add-frame"],
+    "digest_hex": "553dfc4c899044b573be813b09aa1a8929f8c83c456d7b750e621bb084e4379c"
+  },
+  "expected": {"outcome": "accepted", "reason": null, "payload": "convertible"}
+}

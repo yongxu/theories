@@ -1,0 +1,14 @@
+{
+  "id": "conv-add-reply",
+  "kind": "reply",
+  "case": "P03",
+  "run": "conv-add-run",
+  "frame": "conv-add-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "8094569c125c2913af42eb48ad6613d7b41c7eaf18b9da2dfcfb58a60a1b32bc",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000001",
+  "body_hex": "050000000000f16b4ef83ca17f216fb0ea019d9ded2ca33b7d5b0434eba4fd16cccbf1e91f8094569c125c2913af42eb48ad6613d7b41c7eaf18b9da2dfcfb58a60a1b32bc0000000000000000000000000001",
+  "wire_hex": "5300000000000000050000000000f16b4ef83ca17f216fb0ea019d9ded2ca33b7d5b0434eba4fd16cccbf1e91f8094569c125c2913af42eb48ad6613d7b41c7eaf18b9da2dfcfb58a60a1b32bc0000000000000000000000000001"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "opaque-empty",
+  "kind": "item",
+  "case": "D03",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": {"text": "vector/D03"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": []
+  },
+  "public_hex": "010000000001017144dee9f7405d3f415579355936a99d9d0de728dcef0e5dd9631d9c5d18339b000000000000000000000000000000000100",
+  "hidden_hex": "0000000000000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4010000000001017144dee9f7405d3f415579355936a99d9d0de728dcef0e5dd9631d9c5d18339b000000000000000000000000000000000100",
+    "digest_hex": "eaf821d324ab16267d8859a07e4fd1af18c0477c0a61c9d85c0d306c693759db"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400eaf821d324ab16267d8859a07e4fd1af18c0477c0a61c9d85c0d306c693759db0000000000000000",
+    "digest_hex": "97b562da64cf372fbe8199340a657e0ed57f2f7f65153eadc05410681579da79"
+  },
+  "posit_set": [],
+  "support": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ctor-two-run",
+  "kind": "run",
+  "case": "R03",
+  "frame": "ctor-two-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "ctor-two",
+        "outcome": "rejected",
+        "reason": "refused.selector",
+        "cone": [["nat", "nat"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

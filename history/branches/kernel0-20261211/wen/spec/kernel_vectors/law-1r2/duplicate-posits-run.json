@@ -1,0 +1,16 @@
+{
+  "id": "duplicate-posits-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "duplicate-posits-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "aac58f7517682afe7a59dda03d80bf2648b4c83f1fba0740315c8920ed533bc2"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [{"item": "duplicate-posits", "outcome": "malformed", "reason": "malformed.posit-order", "cone": []}],
+    "head_after": null
+  }
+}

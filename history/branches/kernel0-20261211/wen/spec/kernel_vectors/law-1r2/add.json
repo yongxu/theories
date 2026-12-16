@@ -1,0 +1,79 @@
+{
+  "id": "add",
+  "kind": "item",
+  "case": "P03",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {
+      "pi": [
+        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+        {
+          "pi": [
+            {"ref": {"to": "nat", "sel": "item", "levels": []}},
+            {"ref": {"to": "nat", "sel": "item", "levels": []}}
+          ]
+        }
+      ]
+    },
+    "body": {
+      "lam": [
+        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+        {
+          "lam": [
+            {"ref": {"to": "nat", "sel": "item", "levels": []}},
+            {
+              "app": [
+                {
+                  "app": [
+                    {
+                      "app": [
+                        {
+                          "app": [
+                            {"ref": {"to": "nat", "sel": "rec", "levels": [{"succ": "zero"}]}},
+                            {
+                              "lam": [{"ref": {"to": "nat", "sel": "item", "levels": []}}, {"ref": {"to": "nat", "sel": "item", "levels": []}}]
+                            }
+                          ]
+                        },
+                        {"var": 0}
+                      ]
+                    },
+                    {
+                      "lam": [
+                        {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                        {
+                          "lam": [
+                            {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                            {"app": [{"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}}, {"var": 0}]}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"var": 1}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "name": "数加",
+  "posit_set": [],
+  "support": [],
+  "public_hex": "000000000000000000000011000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000030000000000000000030000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af020100000001000400000000000000000503000000040000000100000000050500000006000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000005080000000600000004000000000900000004000000000a00000005070000000b0000000101000000050c0000000d00000004000000000e00000004000000000f0000000200000010000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000011000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000030000000000000000030000000001000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af020100000001000400000000000000000503000000040000000100000000050500000006000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01010000000000000005080000000600000004000000000900000004000000000a00000005070000000b0000000101000000050c0000000d00000004000000000e00000004000000000f0000000200000010000000",
+    "digest_hex": "c80880358910556cba8ba0b3a7d29b9063cc12dd426da105849b947146be0235"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400c80880358910556cba8ba0b3a7d29b9063cc12dd426da105849b947146be023500000000",
+    "digest_hex": "c3910393b3a4a02920cf6cf6063680dbaf4bca8c93499ae8911b50802972ac57"
+  }
+}

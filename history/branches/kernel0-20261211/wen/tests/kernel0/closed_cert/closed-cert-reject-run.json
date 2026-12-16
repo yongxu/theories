@@ -1,0 +1,29 @@
+{
+  "id": "closed-cert-reject-run",
+  "kind": "run",
+  "case": "C02c",
+  "frame": "closed-cert-reject-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [
+      {"item": "empty", "outcome": "accept", "reason": null, "cone": [], "committed": false},
+      {"item": "not", "outcome": "accept", "reason": null, "cone": [["empty", "empty"]], "committed": false},
+      {"item": "and", "outcome": "accept", "reason": null, "cone": [], "committed": false},
+      {"item": "and-left", "outcome": "accept", "reason": null, "cone": [["and", "and"]], "committed": false},
+      {"item": "and-right", "outcome": "accept", "reason": null, "cone": [["and", "and"]], "committed": false},
+      {"item": "box", "outcome": "accept", "reason": null, "cone": [], "committed": false},
+      {"item": "closed", "outcome": "accept", "reason": null, "cone": [["box", "box"]], "committed": false},
+      {
+        "item": "wrong-proof",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "cone": [["and", "and"], ["closed", "closed"], ["box", "box"], ["not", "not"], ["empty", "empty"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

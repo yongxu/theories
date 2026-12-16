@@ -1,0 +1,31 @@
+{
+  "id": "small-p",
+  "kind": "item",
+  "case": "D01",
+  "description": {
+    "kind": "family",
+    "universes": 1,
+    "visibility": "shown",
+    "discriminator": {"text": "vector/small-p"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": "zero",
+    "constructors": [
+      {"fields": [], "indices": []},
+      {"fields": [{"recursive": {"binders": [{"sort": {"param": 0}}], "indices": []}}], "indices": []}
+    ]
+  },
+  "public_hex": "0101000000000193d5ba0af93dce079fc5d9795205e04b2e2d524a6e6e173167d457c42697c84f0000000001000000000400000000000000000000000000020000000000000001000000010100000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf40101000000000193d5ba0af93dce079fc5d9795205e04b2e2d524a6e6e173167d457c42697c84f0000000001000000000400000000000000000000000000020000000000000001000000010100000000000000",
+    "digest_hex": "0b870f276dd125aed6d2b92553804ff484bb0f507ee4c33baeffcff6460843d2"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74000b870f276dd125aed6d2b92553804ff484bb0f507ee4c33baeffcff6460843d200000000",
+    "digest_hex": "561904ba622ba93b7d74652a91a08d588950968ebe66f2ee72b388f957cf82fa"
+  },
+  "posit_set": [],
+  "support": []
+}

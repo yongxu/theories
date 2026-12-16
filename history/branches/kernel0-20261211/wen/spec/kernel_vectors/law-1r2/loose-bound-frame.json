@@ -1,0 +1,14 @@
+{
+  "id": "loose-bound-frame",
+  "kind": "frame",
+  "case": "R12",
+  "op": "admit",
+  "items": ["loose-bound"],
+  "selection": [],
+  "budget": null,
+  "frame_hex": "00c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff010000001e00000000000000000000000000000200000001ffffffff00000000000001000000040000000000000000000000",
+  "manifest": {
+    "preimage_hex": "57454e2d4b302f6d616e696665737400c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc201000000ff8d0eba743ef2deb2e46a76d8d6ab29690e9e382bcc763bdf478c6e0b5b6850b9ee366e1f3eb84a65fa23c7c396d7b35dda12120d62d675f4f5da2e9eced9ff",
+    "digest_hex": "0cdc65ac287fa20d40da0cde3ffaaa6a4e889535aad1a87654c69386e3d643d2"
+  }
+}

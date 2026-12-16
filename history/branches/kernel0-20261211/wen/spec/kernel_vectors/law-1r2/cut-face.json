@@ -1,0 +1,22 @@
+{
+  "id": "cut-face",
+  "kind": "item",
+  "case": "R01",
+  "raw": {
+    "public_hex": "000000000000000000000004000000023cb8f2296b8575b4c1da5d7d4a77ebda",
+    "hidden_hex": "00000000",
+    "derived_from": "one",
+    "mutation": "End the public part halfway through the signature Ref face.",
+    "splices": {"public": [[32, 122, ""]]}
+  },
+  "public_hex": "000000000000000000000004000000023cb8f2296b8575b4c1da5d7d4a77ebda",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2000000000000000000000004000000023cb8f2296b8575b4c1da5d7d4a77ebda",
+    "digest_hex": "f8c895bbd5d817605fae69ef0df79e69414ad1e038b05876f6f5a440fe2f9ad7"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400f8c895bbd5d817605fae69ef0df79e69414ad1e038b05876f6f5a440fe2f9ad700000000",
+    "digest_hex": "d97d9515ac4ec36c4200e74aac1131baea5f9a5a2a918192ca27ecbdbe59a73f"
+  }
+}

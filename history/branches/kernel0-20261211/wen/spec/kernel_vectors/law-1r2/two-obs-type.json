@@ -1,0 +1,41 @@
+{
+  "id": "two-obs-type",
+  "kind": "item",
+  "case": "R06",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": ["obs", "obs-two"],
+    "signature": {"sort": "zero"},
+    "body": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "obs", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs-two", "sel": "item", "levels": []}}
+      ]
+    }
+  },
+  "posit_set": ["obs", "obs-two"],
+  "support": ["obs", "obs-two"],
+  "public_hex": "00000000000000020000002f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010faffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af979208000000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005010000000200000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920000000000050300000004000000022f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010fa00000000000505000000060000000000000007000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000000000020000002f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010faffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af979208000000000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005010000000200000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920000000000050300000004000000022f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010fa00000000000505000000060000000000000007000000",
+    "digest_hex": "6ead8f8e8dc22240fb2aa885a52567aaabd2cba9baf893b1c05c1691bc2f4a89"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74006ead8f8e8dc22240fb2aa885a52567aaabd2cba9baf893b1c05c1691bc2f4a8900000000",
+    "digest_hex": "4d5655df8a28ff3354d5327038c0781c8d6d5ea9ef51c7c4f69c240b07c34faf"
+  }
+}

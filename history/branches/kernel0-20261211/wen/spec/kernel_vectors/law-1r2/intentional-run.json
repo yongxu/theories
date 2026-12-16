@@ -1,0 +1,19 @@
+{
+  "id": "intentional-run",
+  "kind": "run",
+  "case": "C13",
+  "frame": "intentional-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "same-data-a", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {"item": "same-data-b", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]}
+    ],
+    "head_after": "276ea5c0b9cc2d78e0f694c08329df83c97bfed42e0fe809911a41020fc55b45"
+  }
+}

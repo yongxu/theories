@@ -1,0 +1,12 @@
+{
+  "id": "eta-functions-run",
+  "kind": "run",
+  "case": "D05",
+  "frame": "eta-functions-frame",
+  "store": ["examples-frame"],
+  "expected": {"status": "probe-answered", "outcome": "accept", "reason": null, "payload": "convertible"},
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  }
+}

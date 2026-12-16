@@ -1,0 +1,25 @@
+{
+  "id": "poly-k-swap-run",
+  "kind": "run",
+  "case": "D04",
+  "frame": "poly-k-swap-frame",
+  "store": ["poly-k-frame"],
+  "expected": {
+    "status": "committed",
+    "reason": null,
+    "items": [
+      {
+        "item": "poly-k-swap",
+        "outcome": "accept",
+        "reason": null,
+        "committed": true,
+        "cone": [["poly-k", "poly-k"]]
+      }
+    ],
+    "head_after": "aacaf80e2a6c2d4b2ba8aaa56ba358ec460d4483ed8a754196b9ed76b6fd9967"
+  },
+  "head_before": {
+    "chain": ["poly-k-frame"],
+    "digest_hex": "096d5cf8b2db8be73214d0d643653c9b1f3363e0426654858ed941511ef80027"
+  }
+}

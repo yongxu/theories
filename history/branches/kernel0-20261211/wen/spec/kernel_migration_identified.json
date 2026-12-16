@@ -1,0 +1,27 @@
+{
+  "old_law": "30f756cd8d3d21a049cb14d948301ce2b4c4ca67b1e0bf5de632480182156617",
+  "reviewed_law": "c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2",
+  "reviewed_revision": 2,
+  "pairs": [
+    {
+      "unit": "C2-OPEN",
+      "old_unit_face": "712dd436562bdaedbea7653d16a9647f8c0f081f120c327a72bbb679fc66e6d7",
+      "old_unit_root": "614913c11445095897e998e7ce14c7fb1fd6694a6026ac6c23f8498209edd2c7",
+      "carrier": {"item_index": 1, "name": "展隙"},
+      "alias": {"item_index": 2, "name": "四壁分层证"},
+      "shared_face": "d187d204717d564ba12d4d52434858c550c2c97cd3c105c2f09b336a624d8281",
+      "reason": "After the native port dropped the quotation wrapper and stratum, 四壁分层证 restates 展隙 and its proof only forwards its arguments to 展隙.",
+      "ruling_date": "2026-12-11"
+    },
+    {
+      "unit": "F03-S7",
+      "old_unit_face": "69b85b974e6b2e8679111742ca730dbd7a2847c7eda980f5fe5fa4ddec374e81",
+      "old_unit_root": "b56faf9e837c65e5a175b88db3d823799d72e487599626bf4b7053e88d9b7a4c",
+      "carrier": {"item_index": 7, "name": "柱展隙"},
+      "alias": {"item_index": 8, "name": "柱四壁分层证"},
+      "shared_face": "2238a08f7de6ade2da151ebfc42655850863d8b2319cbb396080e45821e861b4",
+      "reason": "柱四壁分层证 and 柱展隙 are byte-identical shown definitions of the same native proposition.",
+      "ruling_date": "2026-12-11"
+    }
+  ]
+}

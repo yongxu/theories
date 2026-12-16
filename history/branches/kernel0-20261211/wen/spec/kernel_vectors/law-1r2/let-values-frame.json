@@ -1,0 +1,26 @@
+{
+  "id": "let-values-frame",
+  "kind": "frame",
+  "case": "P08",
+  "op": "conv_closed",
+  "probe": {
+    "terms": [
+      {
+        "let": [
+          {"ref": {"to": "nat", "sel": "item", "levels": []}},
+          {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}},
+          {"var": 0}
+        ]
+      },
+      {
+        "let": [
+          {"ref": {"to": "nat", "sel": "item", "levels": []}},
+          {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}},
+          {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+        ]
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "02c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2ffffffffffffffff7f00000005000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af0000000000023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af01000000000000000001000000000600000000010000000200000006000000000100000001000000020000000300000004000000"
+}

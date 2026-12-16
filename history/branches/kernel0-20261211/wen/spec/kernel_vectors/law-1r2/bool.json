@@ -1,0 +1,29 @@
+{
+  "id": "bool",
+  "kind": "item",
+  "case": "C02b",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": {"text": "C1-LOGIC/Bool"},
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [{"fields": [], "indices": []}, {"fields": [], "indices": []}]
+  },
+  "constructor_names": ["真", "假"],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010000000000012ec1b6cb2394f74a24000c586c6459ccfff8b0a3f9d7b1e72c7fdec62c3eb3f9000000000000000000000000000000000100020000000000000000000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000000000012ec1b6cb2394f74a24000c586c6459ccfff8b0a3f9d7b1e72c7fdec62c3eb3f9000000000000000000000000000000000100020000000000000000000000",
+    "digest_hex": "6dc47bc76170cb254a3b7ffe69681008a987335c0276dc12999975409eba7e92"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74006dc47bc76170cb254a3b7ffe69681008a987335c0276dc12999975409eba7e9200000000",
+    "digest_hex": "f96243fded8d4d0eb56c57bb5bf5443bd7540df835762e45b7edfc2e7ceebe1a"
+  }
+}

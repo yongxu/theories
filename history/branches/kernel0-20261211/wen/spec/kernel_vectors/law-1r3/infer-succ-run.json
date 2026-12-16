@@ -1,0 +1,20 @@
+{
+  "id": "infer-succ-run",
+  "kind": "run",
+  "case": "P02",
+  "frame": "infer-succ-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "outcome": "accept",
+    "reason": null,
+    "payload": {
+      "type": {"ref": {"to": "nat", "sel": "item", "levels": []}},
+      "record_hex": "0100000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f36600000000000100000000000000"
+    },
+    "status": "probe-answered"
+  }
+}

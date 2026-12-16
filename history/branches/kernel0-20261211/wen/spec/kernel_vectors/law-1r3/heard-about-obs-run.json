@@ -1,0 +1,25 @@
+{
+  "id": "heard-about-obs-run",
+  "kind": "run",
+  "case": "C20",
+  "frame": "heard-about-obs-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "heard-about-obs",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "f4a65d7f86c8d0634946af3a818abf639c2ec1638ac720fe77d41566fda1e043",
+    "reason": null,
+    "status": "committed"
+  }
+}

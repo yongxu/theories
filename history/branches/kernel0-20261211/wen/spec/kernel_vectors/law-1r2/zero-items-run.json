@@ -1,0 +1,9 @@
+{
+  "id": "zero-items-run",
+  "kind": "run",
+  "case": "R13",
+  "frame": "zero-items-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "43d39641afe7539ecc36d80f15e378e92f8715364a70c619241fd13e5a987142"},
+  "expected": {"operation": "stop", "items": [], "head_after": null, "outcome": "malformed", "reason": "malformed.frame"}
+}

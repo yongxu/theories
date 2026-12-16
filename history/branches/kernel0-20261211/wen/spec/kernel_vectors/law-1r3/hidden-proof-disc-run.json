@@ -1,0 +1,25 @@
+{
+  "id": "hidden-proof-disc-run",
+  "kind": "run",
+  "case": "C12",
+  "frame": "hidden-proof-disc-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "hidden-proof-disc",
+        "outcome": "rejected",
+        "reason": "refused.discriminator",
+        "cone": [["nat", "nat"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

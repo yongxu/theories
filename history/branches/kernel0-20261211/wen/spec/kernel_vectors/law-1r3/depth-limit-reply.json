@@ -1,0 +1,14 @@
+{
+  "id": "depth-limit-reply",
+  "kind": "reply",
+  "case": "P05",
+  "run": "depth-limit-run",
+  "frame": "depth-limit-frame",
+  "status": "probe-answered",
+  "reason": null,
+  "snapshot_head": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549",
+  "used": 0,
+  "probe_answer_hex": "0000000000000000000000000001",
+  "body_hex": "0500000000cfb92a68ec5e3c5138d35bf5f45a93592f348c503c72fbdc438af849745a1784ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000001",
+  "wire_hex": "53000000000000000500000000cfb92a68ec5e3c5138d35bf5f45a93592f348c503c72fbdc438af849745a1784ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f295490000000000000000000000000001"
+}

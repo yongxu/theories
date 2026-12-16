@@ -1,0 +1,21 @@
+{
+  "id": "indexed-families-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "indexed-families-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [
+      {"item": "vec", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]},
+      {"item": "path", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"], ["eq", "eq"]]},
+      {"item": "tree", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"], ["vec", "vec"]]},
+      {"item": "q", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"], ["vec", "vec"]]}
+    ],
+    "head_after": "899c191ca7017ff9139394e552e818ffdb1cbc5fcf3cbbc8bec14eae6d31b423"
+  }
+}

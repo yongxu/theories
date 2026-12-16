@@ -1,0 +1,23 @@
+{
+  "id": "box-swapped-run",
+  "kind": "run",
+  "case": "C18",
+  "frame": "box-swapped-frame",
+  "store": ["box-deps-frame"],
+  "head_before": {
+    "chain": ["box-deps-frame"],
+    "digest_hex": "a089b7828f320683445516d456e1354bba51f89f776750d0d1b5da14006162ab"
+  },
+  "expected": {
+    "operation": "stop",
+    "items": [
+      {
+        "item": "box-swapped",
+        "outcome": "rejected",
+        "reason": "refused.type",
+        "cone": [["nat", "nat"], ["empty", "empty"], ["poly-box", "poly-box"]]
+      }
+    ],
+    "head_after": null
+  }
+}

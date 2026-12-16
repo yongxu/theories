@@ -1,0 +1,49 @@
+{
+  "id": "different-obs",
+  "kind": "item",
+  "case": "C09",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": ["obs", "obs-two"],
+    "signature": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "obs", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs-two", "sel": "item", "levels": []}}
+      ]
+    },
+    "body": {
+      "app": [
+        {
+          "app": [
+            {"ref": {"to": "eq", "sel": {"ctor": 0}, "levels": [{"succ": "zero"}]}},
+            {"ref": {"to": "nat", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs", "sel": "item", "levels": []}}
+      ]
+    }
+  },
+  "public_hex": "00000000000100020000002f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010faffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920700000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005000000000100000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920000000000050200000003000000022f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010fa000000000005040000000500000006000000",
+  "hidden_hex": "0300000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a010000000001000000010005070000000100000005080000000300000009000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc200000000000100020000002f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010faffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920700000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a00010000000100023cb8f2296b8575b4c1da5d7d4a77ebda06b5b3768e4cf8bfc9f273b5006f88af000000000005000000000100000002ffbff14e846c54d121d8923188e4359f745083dd20806c797e35ce6226af97920000000000050200000003000000022f3f34ee5e8cc5c1a4436186f0ab4ab7ba29e30d0f105ae41d9c9e8b34a010fa000000000005040000000500000006000000",
+    "digest_hex": "8fdec59e0c42257135e72eb98ff6cfc6667b03551cf5f089ac84b60a5e4a4a9f"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f74008fdec59e0c42257135e72eb98ff6cfc6667b03551cf5f089ac84b60a5e4a4a9f0300000002ee8e31f1db6fe9d703cbcfe9b90096301a34702d894a4ddd4b295d5d61c1d36a010000000001000000010005070000000100000005080000000300000009000000",
+    "digest_hex": "1bd4483d90d6b0af1739c33104f050e2beeba5cf405ffc1383eb18ca03600a15"
+  }
+}

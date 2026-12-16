@@ -1,0 +1,26 @@
+{
+  "id": "decode-before-duplicate-run",
+  "kind": "run",
+  "case": "D08",
+  "frame": "decode-before-duplicate-frame",
+  "store": ["examples-frame"],
+  "expected": {
+    "status": "item-stop",
+    "reason": null,
+    "items": [
+      {
+        "item": "cut-last",
+        "outcome": "malformed",
+        "reason": "malformed.truncated",
+        "ordinal": 2,
+        "committed": false,
+        "cone": "unlisted"
+      }
+    ],
+    "head_after": null
+  },
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "c7f510a0478a37b9409c11e61a0ae08b5de5577b11559cb471cfe1540f3a2854"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "nat-structural",
+  "kind": "item",
+  "case": "C01",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "shown",
+    "discriminator": null,
+    "posits_declared": [],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {"fields": [], "indices": []},
+      {"fields": [{"recursive": {"binders": [], "indices": []}}], "indices": []}
+    ]
+  },
+  "compare": [{"with_id": "nat", "equal": [], "different": ["face.digest_hex"]}],
+  "posit_set": [],
+  "support": [],
+  "public_hex": "010000000000000000000000000000000000000000000001000200000000000000010000000100000000",
+  "hidden_hex": "00000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500c49f363a890e57ec558e1f10ca2b75de65e1bee07c5c85aa12c35a33eb9fafc2010000000000000000000000000000000000000000000001000200000000000000010000000100000000",
+    "digest_hex": "964ea1fff26255750b3aff12ca2f72b0cb4df17896798f9e380763244d2dfa13"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400964ea1fff26255750b3aff12ca2f72b0cb4df17896798f9e380763244d2dfa1300000000",
+    "digest_hex": "36d677d6731aa395faab79a4f41bdb9aba99197425d5b3849dd9e9325affed4f"
+  }
+}

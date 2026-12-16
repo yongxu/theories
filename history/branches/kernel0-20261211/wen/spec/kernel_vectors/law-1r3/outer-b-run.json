@@ -1,0 +1,31 @@
+{
+  "id": "outer-b-run",
+  "kind": "run",
+  "case": "C21",
+  "frame": "outer-b-frame",
+  "store": ["examples-frame", "obs-refl-beta-frame", "select-b-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "obs-refl-beta-frame", "select-b-frame"],
+    "digest_hex": "c68fc80993a5c8a402174bb08965d1e8d336084a1c341da220006a891bd33253"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "proof-y",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [
+          ["obs-refl-beta", "obs-refl-beta"],
+          ["nat", "nat"],
+          ["proof-x", "proof-x"],
+          ["obs", "obs"],
+          ["eq", "eq"]
+        ],
+        "committed": true
+      }
+    ],
+    "head_after": "fe8a2eba545eb7e4a87f6efc06d146f9169f95da4c13de60ba6358bdb1c43f55",
+    "reason": null,
+    "status": "committed"
+  }
+}

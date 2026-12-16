@@ -1,0 +1,22 @@
+{
+  "id": "infer-succ-frame",
+  "kind": "frame",
+  "case": "P02",
+  "op": "infer_closed",
+  "probe": {
+    "terms": [
+      {
+        "app": [
+          {"ref": {"to": "nat", "sel": {"ctor": 1}, "levels": []}},
+          {"ref": {"to": "nat", "sel": {"ctor": 0}, "levels": []}}
+        ]
+      }
+    ]
+  },
+  "budget": null,
+  "frame_hex": "01f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff690000000300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f36601010000000000000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660100000000000000000500000000010000000100000002000000",
+  "frame_digest": {
+    "preimage_hex": "57454e2d4b302f6672616d650001f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf4ffffffffffffffff690000000300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f36601010000000000000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f3660100000000000000000500000000010000000100000002000000",
+    "digest_hex": "5ec3ce2e92557e72ca50fe32abdb2ac8fc8a0940a6f71066e271b7ecf32e6445"
+  }
+}

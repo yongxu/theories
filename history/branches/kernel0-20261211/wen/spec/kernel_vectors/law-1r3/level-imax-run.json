@@ -1,0 +1,14 @@
+{
+  "id": "level-imax-run",
+  "kind": "run",
+  "case": "R07",
+  "frame": "level-imax-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {
+    "items": [{"item": "level-imax", "outcome": "accept", "reason": null, "cone": [], "committed": true}],
+    "head_after": "85794a2eb48af8f41add8f4bfc2b5fb405a900bf888346506a492f9cd34a38ad",
+    "reason": null,
+    "status": "committed"
+  }
+}

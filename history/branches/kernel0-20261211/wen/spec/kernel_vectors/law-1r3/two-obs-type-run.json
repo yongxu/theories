@@ -1,0 +1,25 @@
+{
+  "id": "two-obs-type-run",
+  "kind": "run",
+  "case": "R06",
+  "frame": "two-obs-type-frame",
+  "store": ["examples-frame", "observations-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "observations-frame"],
+    "digest_hex": "f820491129d7e8b1ace96e5acb4e73d6121d240eb96082cd39e675f5fcb5b295"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "two-obs-type",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["nat", "nat"], ["obs-two", "obs-two"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "dafc00919096bad9226f552191df199790a805c6ab1933a52be7c595bc8bbf55",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "open-universe-run",
+  "kind": "run",
+  "case": "P04",
+  "frame": "open-universe-frame",
+  "store": [],
+  "head_before": {"chain": [], "digest_hex": "ed9c8aa66d1df28ddb9f99630128155acb1b0b10ed412df272648151c3f29549"},
+  "expected": {"outcome": "malformed", "reason": "malformed.level-param", "payload": null, "status": "probe-answered"}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "q-ih-run",
+  "kind": "run",
+  "case": "C02",
+  "frame": "q-ih-frame",
+  "store": ["examples-frame", "indexed-families-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "indexed-families-frame"],
+    "digest_hex": "9a7ef56d2f6b45a0c4a89257c1a6c15567259e441d4b3fbda58b5ad846493221"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "q-ih",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["vec", "vec"], ["q", "q"], ["nat", "nat"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "0bf20aff95e8a4a9182fd61e27c91b46086670943b471d9dc42ed679821f2ce8",
+    "reason": null,
+    "status": "committed"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "posits-missing",
+  "kind": "item",
+  "case": "C11",
+  "description": {
+    "kind": "definition",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": null,
+    "posits_declared": [],
+    "signature": {
+      "app": [
+        {
+          "app": [
+            {
+              "app": [
+                {"ref": {"to": "eq", "sel": "item", "levels": [{"succ": "zero"}]}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            },
+            {"ref": {"to": "obs", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs", "sel": "item", "levels": []}}
+      ]
+    },
+    "body": {
+      "app": [
+        {
+          "app": [
+            {"ref": {"to": "eq", "sel": {"ctor": 0}, "levels": [{"succ": "zero"}]}},
+            {"ref": {"to": "nat", "sel": "item", "levels": []}}
+          ]
+        },
+        {"ref": {"to": "obs", "sel": "item", "levels": []}}
+      ]
+    }
+  },
+  "computed_posits": ["obs"],
+  "public_hex": "00000000000100000000000600000002eda07c28330b3ff7f938f5214aa113b3e9b9a011be0e5f4f47015cc8c3047c5d0001000000010002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000005000000000100000002d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de3000000000005020000000300000005040000000300000005000000",
+  "hidden_hex": "0300000002eda07c28330b3ff7f938f5214aa113b3e9b9a011be0e5f4f47015cc8c3047c5d010000000001000000010005060000000100000005070000000300000008000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf400000000000100000000000600000002eda07c28330b3ff7f938f5214aa113b3e9b9a011be0e5f4f47015cc8c3047c5d0001000000010002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000005000000000100000002d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de3000000000005020000000300000005040000000300000005000000",
+    "digest_hex": "a543caa13f04af637945728461b08bb33a77301610ba16a6071c0830ef14cc1b"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400a543caa13f04af637945728461b08bb33a77301610ba16a6071c0830ef14cc1b0300000002eda07c28330b3ff7f938f5214aa113b3e9b9a011be0e5f4f47015cc8c3047c5d010000000001000000010005060000000100000005070000000300000008000000",
+    "digest_hex": "9452a088d2fad2f744243ca4d3ef5cffbb8c8ebda6cb9d749177a61e6329ff59"
+  }
+}

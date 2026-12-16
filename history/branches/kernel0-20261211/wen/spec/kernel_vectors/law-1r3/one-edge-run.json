@@ -1,0 +1,25 @@
+{
+  "id": "one-edge-run",
+  "kind": "run",
+  "case": "C11b",
+  "frame": "one-edge-frame",
+  "store": ["examples-frame", "hidden-use-frame"],
+  "head_before": {
+    "chain": ["examples-frame", "hidden-use-frame"],
+    "digest_hex": "27cfacf42921dfc4f1d3963c51846300cea5667ea0135e24ccbdf609fc6fbcd8"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "one-edge",
+        "outcome": "accept",
+        "reason": null,
+        "cone": [["obs-refl", "obs-refl"], ["nat", "nat"], ["hidden-use", "hidden-use"], ["obs", "obs"], ["eq", "eq"]],
+        "committed": true
+      }
+    ],
+    "head_after": "83a4c15638584a7e10d804de870c3bf3099225ae847dd64a9522f3e8c4489ee9",
+    "reason": null,
+    "status": "committed"
+  }
+}

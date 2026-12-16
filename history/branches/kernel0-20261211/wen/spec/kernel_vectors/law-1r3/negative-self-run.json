@@ -1,0 +1,25 @@
+{
+  "id": "negative-self-run",
+  "kind": "run",
+  "case": "C14c",
+  "frame": "negative-self-frame",
+  "store": ["before-negative-frame"],
+  "head_before": {
+    "chain": ["before-negative-frame"],
+    "digest_hex": "7846a0730ea647429789dfca4c76ab8e511d8a1fc1970bf965ea642f0e827e0b"
+  },
+  "expected": {
+    "items": [
+      {
+        "item": "negative-self",
+        "outcome": "rejected",
+        "reason": "refused.cycle",
+        "cone": [["empty", "empty"]],
+        "committed": false
+      }
+    ],
+    "head_after": null,
+    "reason": null,
+    "status": "item-stop"
+  }
+}

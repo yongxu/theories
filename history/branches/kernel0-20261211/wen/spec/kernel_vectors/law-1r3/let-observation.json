@@ -1,0 +1,43 @@
+{
+  "id": "let-observation",
+  "kind": "item",
+  "case": "D06",
+  "description": {
+    "kind": "family",
+    "universes": 0,
+    "visibility": "hidden",
+    "discriminator": {"text": "vector/D06"},
+    "posits_declared": ["obs"],
+    "params": [],
+    "indices": [],
+    "sort": {"succ": "zero"},
+    "constructors": [
+      {
+        "fields": [
+          {
+            "ordinary": {
+              "let": [
+                {"ref": {"to": "nat", "sel": "item", "levels": []}},
+                {"ref": {"to": "obs", "sel": "item", "levels": []}},
+                {"ref": {"to": "nat", "sel": "item", "levels": []}}
+              ]
+            }
+          }
+        ],
+        "indices": []
+      }
+    ]
+  },
+  "public_hex": "01000000000101d1f7de469c3066af392a13c2bf828f170960e4d6523380627512da2661f101dc01000000d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de30000000000000000000000000100",
+  "hidden_hex": "0300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000002d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de300000000000600000000010000000000000001000000010000000002000000",
+  "face": {
+    "preimage_hex": "57454e2d4b302f6661636500f7edf141eabc81e38b674d1d0739d552ea93fd897102759ba4ae5897ba486bf401000000000101d1f7de469c3066af392a13c2bf828f170960e4d6523380627512da2661f101dc01000000d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de30000000000000000000000000100",
+    "digest_hex": "ef1432a3e3d8d0ea8dbb377210489e38300d72c32e0721a99a1e0fe8157334e1"
+  },
+  "root": {
+    "preimage_hex": "57454e2d4b302f726f6f7400ef1432a3e3d8d0ea8dbb377210489e38300d72c32e0721a99a1e0fe8157334e10300000002680f520d212301a294c7b77ef7127e486c20e047d917d8c562230db5ab99f366000000000002d023be4b63338911c1e8d9dbd637c7afd86fbd9174f8ec8963fda4f315d78de300000000000600000000010000000000000001000000010000000002000000",
+    "digest_hex": "4a12e96836d758e04c503863cf954ef3ea5804c610582bd837c5f4d379994f2a"
+  },
+  "posit_set": ["obs"],
+  "support": ["obs"]
+}

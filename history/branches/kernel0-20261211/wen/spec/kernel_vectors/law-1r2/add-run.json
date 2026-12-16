@@ -1,0 +1,16 @@
+{
+  "id": "add-run",
+  "kind": "run",
+  "case": "P03",
+  "frame": "add-frame",
+  "store": ["examples-frame"],
+  "head_before": {
+    "chain": ["examples-frame"],
+    "digest_hex": "64000eee21b192e54a6420c01334dc114a974ca290bc89141bf0dae275b8cb91"
+  },
+  "expected": {
+    "operation": "commit",
+    "items": [{"item": "add", "outcome": "accepted", "reason": null, "cone": [["nat", "nat"]]}],
+    "head_after": "553dfc4c899044b573be813b09aa1a8929f8c83c456d7b750e621bb084e4379c"
+  }
+}
