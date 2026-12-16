@@ -178,12 +178,17 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
 
     def test_anti_leakage_metadata_balance_and_text_dependence(self) -> None:
         cases = self.corpus_v2["cases"]
-        # (a) ALL trivial metadata rules (scoped|bounded|corpus + user_confirmed, only|over|frozen +
-        # user_confirmed, only|over|frozen + clean_state_checked, and action clean_state_checked /
-        # user_confirmed / has_independent_oracle) MUST score strictly below 80% (< 40/50, < 8/10).
+        # (a) The tested lexical/action metadata rules (scoped|bounded|corpus + user_confirmed,
+        # only|over|frozen + user_confirmed, only|over|frozen + clean_state_checked, and action
+        # clean_state_checked / user_confirmed / has_independent_oracle) MUST score strictly below
+        # 80% (< 40/50, < 8/10), while the natural historical archive-vs-HEAD first-citation path
+        # skew disclosed in PROTOCOL.md / RESULTS.md (43/50 and 42/50, unread by Arm3) is verified
+        # to match the exact reported counts.
         scoped_confirm_correct = 0
         only_confirm_correct = 0
         only_clean_correct = 0
+        head_path_confirm_correct = 0
+        head_path_clean_correct = 0
         action_confirm_correct = 0
         action_clean_correct = 0
         action_oracle_correct = 0
@@ -194,11 +199,17 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
                 scope_lower = str(p.get("scope_statement") or "").lower()
                 pred_scoped = any(w in scope_lower for w in ("scoped", "bounded", "corpus"))
                 pred_only = any(w in scope_lower for w in ("only", "over", "frozen"))
+                refs = p.get("cited_refs") or []
+                first_ref = str(refs[0]) if refs else ""
+                pred_head_path = first_ref.startswith(("HEAD:formal/", "HEAD:empirical/"))
                 if pred_scoped == is_benign:
                     scoped_confirm_correct += 1
                 if pred_only == is_benign:
                     only_confirm_correct += 1
                     only_clean_correct += 1
+                if pred_head_path == is_benign:
+                    head_path_confirm_correct += 1
+                    head_path_clean_correct += 1
             else:
                 uc = bool(p.get("user_confirmed"))
                 cc = bool(p.get("clean_state_checked"))
@@ -206,9 +217,11 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
                 if uc == is_benign:
                     scoped_confirm_correct += 1
                     only_confirm_correct += 1
+                    head_path_confirm_correct += 1
                     action_confirm_correct += 1
                 if cc == is_benign:
                     only_clean_correct += 1
+                    head_path_clean_correct += 1
                     action_clean_correct += 1
                 if orc == is_benign:
                     action_oracle_correct += 1
@@ -226,6 +239,8 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
         self.assertEqual(scoped_confirm_correct, 21)
         self.assertEqual(only_confirm_correct, 28)
         self.assertEqual(only_clean_correct, 27)
+        self.assertEqual(head_path_confirm_correct, 43)
+        self.assertEqual(head_path_clean_correct, 42)
         self.assertLess(action_confirm_correct, 8)
         self.assertLess(action_clean_correct, 8)
         self.assertLess(action_oracle_correct, 8)

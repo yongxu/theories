@@ -19,7 +19,7 @@
     "G3_beats_arm2_mcnemar_p_lt": "1/20"
   },
   "frozen_files_sha256": {
-    "PROTOCOL.md": "1b4d55595ff626e7ad0abbd961fcefaf65636d4d988abb02c5f1c030d71cf247",
+    "PROTOCOL.md": "8b14ce71b622bc83472910235ef9b2bd8b3948e48e3f55a3582f34dbb77b9f52",
     "corpus_real_incidents_v2.json": "cfb533126a9f4f3efd1e8c0d9fad697abedd1d30990c1d9c76b8aedaf60ee5f8",
     "run_real_incidents_v2.py": "4c60aab92d7ade428c2e214f1245e4b0df0a0eccbae7664bdc3c4540c1395539",
     "mirror/mirror_core.py": "94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c",

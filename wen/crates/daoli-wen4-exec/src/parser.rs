@@ -660,6 +660,12 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         return ExecExpr::IntLit(n);
     }
     if let Some(&tag) = env.known_ctors.get(s) {
+        if env.ctor_fields.get(s).map_or(false, |f| f.is_empty()) {
+            return ExecExpr::CtorApp {
+                ctor: s.to_string(),
+                args: Vec::new(),
+            };
+        }
         return ExecExpr::IntLit(tag);
     }
     if env.known_fns.iter().any(|f| f == s) {
@@ -1566,7 +1572,7 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
             && env.array_vars.borrow().contains("实阶序阵")
             && env.adt_vars.borrow().contains("现阶")
         {
-            if let Some(&err_tag) = env.known_ctors.get("阶参越界错") {
+            if env.known_ctors.contains_key("阶参越界错") {
                 let idx_expr = ExecExpr::CtorFieldGet {
                     base: Box::new(ExecExpr::Var(String::from("现阶"))),
                     byte_offset: 8,
@@ -1588,7 +1594,10 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 };
                 out.push(ExecStmt::IfElse {
                     cond: oob_cond,
-                    then_body: vec![ExecStmt::Return(ExecExpr::IntLit(err_tag))],
+                    then_body: vec![ExecStmt::Return(ExecExpr::CtorApp {
+                        ctor: String::from("阶参越界错"),
+                        args: Vec::new(),
+                    })],
                     else_body: vec![ExecStmt::ArrayPushStmt {
                         arr: ExecExpr::Var(String::from("值栈")),
                         val: ExecExpr::ArrayGet {

@@ -146,17 +146,20 @@ struct EmitTables {
     ctor_arity: BTreeMap<String, usize>,
     record_field_offsets: BTreeMap<(String, String), u32>,
     unique_field_offsets: BTreeMap<String, u32>,
-    /// Routines taking a `核预算` parameter whose return domain can carry an unboxed `核误码`
-    /// constructor tag (excluding plain numeric / `自然数`-returning helpers).
-    budgeted_fns: BTreeSet<String>,
-    /// Inclusive tag range `[lo, hi]` of the `核误码` constructors, when that ADT is declared
-    /// (constructor tags are assigned consecutively per `立型曰`).
-    kernel_err_tags: Option<(i64, i64)>,
+    /// Out-of-band mutable WASM `i32` global index (`g_kernel_err`, initialized to `0`) emitted
+    /// whenever `立型曰核误码` is declared (`None` for non-kernel modules such as `wen4-compiler`,
+    /// preserving the self-hosting `stage1 == stage2 == stage3` fixed point).
+    kernel_err_global: Option<u32>,
+    /// 0-arg `核误码` constructor name -> non-zero `i32` error code.
+    kernel_err_ctors: BTreeMap<String, i32>,
 }
 
 struct FnCodeBuilder<'a> {
     locals: BTreeMap<String, u32>,
     local_types: BTreeMap<String, String>,
+    /// Optional shadow local slots tracking whether a local variable currently holds an explicit
+    /// unboxed `核误码` tag (`!= 0`) vs. an ordinary numeric/pointer value (`0`).
+    err_shadow_slots: BTreeMap<String, u32>,
     param_count: u32,
     next_local: u32,
     code: Vec<u8>,
@@ -180,12 +183,23 @@ impl<'a> FnCodeBuilder<'a> {
             local_types.insert(pname.clone(), pty.clone());
         }
         let param_count = func.params.len() as u32;
+        let mut next_local = param_count;
+        let mut err_shadow_slots = BTreeMap::new();
+        if tables.kernel_err_global.is_some() {
+            let mut err_locals = BTreeSet::new();
+            collect_err_assigned_locals(&func.body, &tables.kernel_err_ctors, &locals, &mut err_locals);
+            for lname in err_locals {
+                err_shadow_slots.insert(lname, next_local);
+                next_local += 1;
+            }
+        }
         let assigned = func.params.iter().map(|(p, _)| p.clone()).collect();
         Self {
             locals,
             local_types,
+            err_shadow_slots,
             param_count,
-            next_local: param_count,
+            next_local,
             code: Vec::new(),
             tables,
             assigned,
@@ -900,6 +914,7 @@ impl<'a> FnCodeBuilder<'a> {
                     if arity == 0 {
                         self.op(0x10); // call 0-arg function
                         push_uleb(&mut self.code, fidx);
+                        self.emit_propagate_kernel_err_global();
                     } else {
                         self.fallbacks.push(FallbackRead {
                             kind: FallbackKind::FnAsValue,
@@ -1112,31 +1127,8 @@ impl<'a> FnCodeBuilder<'a> {
                 }
             },
             ExecExpr::Call { callee, args } => {
-                if let Some(&(fidx, arity)) = self.tables.fn_index.get(callee) {
-                    if args.len() != arity {
-                        self.fallbacks.push(FallbackRead {
-                            kind: FallbackKind::CallArity,
-                            text: format!("{}:{}/{}", callee, args.len(), arity),
-                            fresh_slot: false,
-                        });
-                    }
-                    for i in 0..arity {
-                        if let Some(a) = args.get(i) {
-                            self.emit_expr(a);
-                        } else {
-                            self.i64_const(0);
-                        }
-                    }
-                    self.op(0x10); // call
-                    push_uleb(&mut self.code, fidx);
-                } else {
-                    self.fallbacks.push(FallbackRead {
-                        kind: FallbackKind::UnknownCall,
-                        text: callee.clone(),
-                        fresh_slot: false,
-                    });
-                    self.i64_const(0);
-                }
+                self.emit_call_raw(callee, args);
+                self.emit_propagate_kernel_err_global();
             }
             ExecExpr::CtorTagOf(inner) => {
                 let val_slot = self.alloc_anon_local();
@@ -1256,32 +1248,84 @@ impl<'a> FnCodeBuilder<'a> {
         self.op(0x52); // i64.ne -> i32
     }
 
-    /// The `核误码` tag range when `expr` is a call to a budgeted kernel routine (one that takes a
-    /// `核预算`), whose `核误码` result must not be consumed as an ordinary value.
-    fn budgeted_err_range(&self, expr: &ExecExpr) -> Option<(i64, i64)> {
+    /// Emit a direct call to `callee(args)` leaving ONE `i64` on the stack, without checking
+    /// `g_kernel_err` afterward (used directly only when an explicit `若败…` handler follows).
+    fn emit_call_raw(&mut self, callee: &str, args: &[ExecExpr]) {
+        if let Some(&(fidx, arity)) = self.tables.fn_index.get(callee) {
+            if args.len() != arity {
+                self.fallbacks.push(FallbackRead {
+                    kind: FallbackKind::CallArity,
+                    text: format!("{}:{}/{}", callee, args.len(), arity),
+                    fresh_slot: false,
+                });
+            }
+            for i in 0..arity {
+                if let Some(a) = args.get(i) {
+                    self.emit_expr(a);
+                } else {
+                    self.i64_const(0);
+                }
+            }
+            self.op(0x10); // call
+            push_uleb(&mut self.code, fidx);
+        } else {
+            self.fallbacks.push(FallbackRead {
+                kind: FallbackKind::UnknownCall,
+                text: callee.to_string(),
+                fresh_slot: false,
+            });
+            self.i64_const(0);
+        }
+    }
+
+    /// Return the exact non-zero `i32` error code when `expr` is a direct 0-arg `核误码` constructor.
+    fn explicit_kernel_err_code(&self, expr: &ExecExpr) -> Option<i32> {
         match expr {
-            ExecExpr::Call { callee, .. } if self.tables.budgeted_fns.contains(callee) => {
-                self.tables.kernel_err_tags
+            ExecExpr::Var(name) if !self.locals.contains_key(name) => {
+                self.tables.kernel_err_ctors.get(name).copied()
+            }
+            ExecExpr::CtorApp { ctor, args } if args.is_empty() => {
+                self.tables.kernel_err_ctors.get(ctor).copied()
             }
             _ => None,
         }
     }
 
-    /// Emit `if lo <= v && v <= hi { return v }` for the value in `slot`: a `核误码` returned by a
-    /// budgeted call is handed to the caller unchanged instead of being read as a result.
-    fn emit_propagate_kernel_err(&mut self, slot: u32, (lo, hi): (i64, i64)) {
-        self.local_get(slot);
-        self.i64_const(lo);
-        self.op(0x59); // i64.ge_s
-        self.local_get(slot);
-        self.i64_const(hi);
-        self.op(0x57); // i64.le_s
-        self.op(0x71); // i32.and
-        self.op(0x04); // if (void)
-        self.op(VOID_BLOCK);
-        self.local_get(slot);
-        self.op(0x0f); // return
-        self.op(0x0b); // end
+    /// Update `err_shadow_slots[target]` when `target` is tracked for explicit `核误码` values.
+    fn emit_update_err_shadow(&mut self, target: &str, expr: &ExecExpr) {
+        let Some(&dst_sh) = self.err_shadow_slots.get(target) else {
+            return;
+        };
+        if let Some(code) = self.explicit_kernel_err_code(expr) {
+            self.i64_const(code as i64);
+            self.local_set(dst_sh);
+        } else if let ExecExpr::Var(src) = expr {
+            if let Some(&src_sh) = self.err_shadow_slots.get(src) {
+                self.local_get(src_sh);
+                self.local_set(dst_sh);
+            } else {
+                self.i64_const(0);
+                self.local_set(dst_sh);
+            }
+        } else {
+            self.i64_const(0);
+            self.local_set(dst_sh);
+        }
+    }
+
+    /// Check out-of-band `g_kernel_err != 0`; if non-zero, immediately return `(i64)g_kernel_err`
+    /// while preserving `g_kernel_err` for upstream callers. Ordinary `Nat` returns like `12` keep
+    /// `g_kernel_err == 0` and are never confused with `停机漏错` (`12`).
+    fn emit_propagate_kernel_err_global(&mut self) {
+        if let Some(g_err) = self.tables.kernel_err_global {
+            self.global_get(g_err);
+            self.op(0x04); // if (void)
+            self.op(VOID_BLOCK);
+            self.global_get(g_err);
+            self.op(0xac); // i64.extend_i32_s
+            self.op(0x0f); // return
+            self.op(0x0b); // end
+        }
     }
 
     /// Emit a slice of statements with strictly net-zero stack effect.
@@ -1295,19 +1339,15 @@ impl<'a> FnCodeBuilder<'a> {
                     let slot = self.local_slot(name);
                     self.emit_expr(expr);
                     self.local_set(slot);
+                    self.emit_update_err_shadow(name, expr);
                     self.assigned.insert(name.clone());
-                    if let Some(range) = self.budgeted_err_range(expr) {
-                        self.emit_propagate_kernel_err(slot, range);
-                    }
                 }
                 ExecStmt::Assign { target, expr } => {
                     let slot = self.local_slot(target);
                     self.emit_expr(expr);
                     self.local_set(slot);
+                    self.emit_update_err_shadow(target, expr);
                     self.assigned.insert(target.clone());
-                    if let Some(range) = self.budgeted_err_range(expr) {
-                        self.emit_propagate_kernel_err(slot, range);
-                    }
                 }
                 ExecStmt::AssignField { base, field, expr } => {
                     let base_expr = ExecExpr::Var(base.clone());
@@ -1412,33 +1452,57 @@ impl<'a> FnCodeBuilder<'a> {
                     self.emit_branch_arms(subj_slot, arms);
                 }
                 ExecStmt::Return(expr) => {
-                    self.emit_expr(expr);
-                    self.op(0x0f); // return
+                    if let Some(code) = self.explicit_kernel_err_code(expr) {
+                        if let Some(g_err) = self.tables.kernel_err_global {
+                            self.i32_const(code);
+                            self.global_set(g_err);
+                        }
+                        self.i64_const(code as i64);
+                        self.op(0x0f); // return
+                    } else if let ExecExpr::Var(vname) = expr {
+                        self.emit_expr(expr);
+                        if let (Some(g_err), Some(&sh)) = (
+                            self.tables.kernel_err_global,
+                            self.err_shadow_slots.get(vname),
+                        ) {
+                            self.local_get(sh);
+                            self.op(0xa7); // i32.wrap_i64
+                            self.global_set(g_err);
+                        }
+                        self.op(0x0f); // return
+                    } else {
+                        self.emit_expr(expr);
+                        self.op(0x0f); // return
+                    }
                 }
                 ExecStmt::CallStmt(expr) => {
                     let fail_slot = self.local_slot("败");
-                    // A budgeted call with no `若败…` handler written right after it propagates
-                    // its `核误码` at once; an explicit handler keeps the source's own reaction.
+                    // An unhandled call propagates `g_kernel_err != 0` immediately via `emit_expr`;
+                    // an explicit `若败…` handler right after the call catches the error and resets
+                    // `g_kernel_err = 0` so the handler's own reaction governs.
                     let handled = matches!(
                         stmts.get(st_idx + 1),
                         Some(ExecStmt::IfElse { cond, .. }) if expr_reads_var(cond, "败")
                     );
-                    let propagate = if handled {
-                        None
-                    } else {
-                        self.budgeted_err_range(expr)
-                    };
-                    if let Some(range) = propagate {
-                        let res_slot = self.alloc_anon_local();
-                        self.emit_expr(expr);
-                        self.local_set(res_slot);
-                        self.local_get(res_slot);
+                    if handled {
+                        if let ExecExpr::Call { callee, args } = expr {
+                            self.emit_call_raw(callee, args);
+                        } else {
+                            self.emit_expr(expr);
+                        }
                         self.i64_const(1);
                         self.op(0x52); // i64.ne -> i32 (non-通(1) indicates failure)
+                        if let Some(g_err) = self.tables.kernel_err_global {
+                            self.global_get(g_err);
+                            self.i32_const(0);
+                            self.op(0x47); // i32.ne
+                            self.op(0x72); // i32.or
+                            self.i32_const(0);
+                            self.global_set(g_err);
+                        }
                         self.op(0xad); // i64.extend_i32_u -> i64
                         self.local_set(fail_slot);
                         self.assigned.insert(String::from("败"));
-                        self.emit_propagate_kernel_err(res_slot, range);
                     } else {
                         self.emit_expr(expr);
                         self.i64_const(1);
@@ -2142,506 +2206,73 @@ fn build_wen4_compile_wrapper(target_fn_idx: u32) -> Vec<u8> {
     body
 }
 
-struct FnReturnProfile {
-    has_explicit_err: bool,
-    has_in_range_int_return: bool,
-    has_plain_num_return: bool,
-    has_non_err_non_num_return: bool,
-}
-
-fn is_plain_numeric_type(ty: &str) -> bool {
-    matches!(ty, "自然数" | "定整" | "数")
-}
-
-fn collect_local_record_types<'a>(stmts: &'a [ExecStmt], out: &mut BTreeMap<&'a str, &'a str>) {
-    for st in stmts {
-        match st {
-            ExecStmt::Let {
-                name,
-                expr: ExecExpr::RecordLit { record, .. },
-            } => {
-                out.insert(name.as_str(), record.as_str());
-            }
-            ExecStmt::LoopUntil { body, .. } => collect_local_record_types(body, out),
-            ExecStmt::Branch { arms, .. } => {
-                for arm in arms {
-                    collect_local_record_types(&arm.body, out);
-                }
-            }
-            ExecStmt::IfElse {
-                then_body,
-                else_body,
-                ..
-            } => {
-                collect_local_record_types(then_body, out);
-                collect_local_record_types(else_body, out);
-            }
-            _ => {}
-        }
-    }
-}
-
-#[allow(clippy::too_many_arguments)]
-fn expr_is_plain_numeric(
-    expr: &ExecExpr,
-    num_locals: &BTreeSet<&str>,
-    local_rec_types: &BTreeMap<&str, &str>,
-    record_field_types: &BTreeMap<(&str, &str), &str>,
-    unique_numeric_fields: &BTreeSet<&str>,
-    numeric_fns: &BTreeSet<String>,
-    non_err_ctor_tags: &BTreeSet<i64>,
-    (lo, hi): (i64, i64),
-) -> bool {
-    match expr {
-        ExecExpr::Succ(_)
-        | ExecExpr::ArrayLen(_)
-        | ExecExpr::LoadU8(_)
-        | ExecExpr::LoadI64(_)
-        | ExecExpr::HeapTop => true,
-        ExecExpr::BinOp { op, .. } => matches!(
-            op,
-            BinOpKind::Add
-                | BinOpKind::Sub
-                | BinOpKind::Mul
-                | BinOpKind::Div
-                | BinOpKind::Rem
-                | BinOpKind::BitAnd
-                | BinOpKind::BitOr
-                | BinOpKind::BitXor
-                | BinOpKind::Shl
-                | BinOpKind::ShrU
-                | BinOpKind::ShrS
-        ),
-        ExecExpr::IntLit(v) => {
-            !matches!(*v, -1 | 0 | 1)
-                && !(*v >= lo && *v <= hi)
-                && !non_err_ctor_tags.contains(v)
-        }
-        ExecExpr::Var(v) => num_locals.contains(v.as_str()),
-        ExecExpr::FieldGet { base, field } => {
-            if let ExecExpr::Var(bname) = base.as_ref() {
-                if let Some(&rty) = local_rec_types.get(bname.as_str()) {
-                    if let Some(&fty) = record_field_types.get(&(rty, field.as_str())) {
-                        return is_plain_numeric_type(fty);
-                    }
-                }
-            }
-            unique_numeric_fields.contains(field.as_str())
-        }
-        ExecExpr::Call { callee, .. } => numeric_fns.contains(callee),
-        _ => false,
-    }
-}
-
-fn expr_is_explicit_err<'a>(
-    expr: &'a ExecExpr,
-    err_ctor_names: &BTreeSet<&str>,
-    err_locals: &BTreeSet<&'a str>,
-) -> bool {
-    match expr {
-        ExecExpr::CtorApp { ctor, args } => {
-            args.is_empty() && err_ctor_names.contains(ctor.as_str())
-        }
-        ExecExpr::Var(name) => {
-            err_ctor_names.contains(name.as_str()) || err_locals.contains(name.as_str())
-        }
-        _ => false,
-    }
-}
-
-#[allow(clippy::too_many_arguments)]
-fn collect_local_facts<'a>(
-    stmts: &'a [ExecStmt],
-    num_locals: &mut BTreeSet<&'a str>,
-    err_locals: &mut BTreeSet<&'a str>,
-    local_rec_types: &BTreeMap<&str, &str>,
-    record_field_types: &BTreeMap<(&str, &str), &str>,
-    unique_numeric_fields: &BTreeSet<&str>,
-    numeric_fns: &BTreeSet<String>,
-    err_ctor_names: &BTreeSet<&str>,
-    non_err_ctor_tags: &BTreeSet<i64>,
-    err_range: (i64, i64),
-) -> bool {
-    let mut changed = false;
-    for st in stmts {
-        match st {
-            ExecStmt::Let { name, expr }
-            | ExecStmt::Assign {
-                target: name,
-                expr,
-            } => {
-                if expr_is_plain_numeric(
+/// Collect local variable names that are ever directly assigned a 0-arg `核误码` constructor
+/// (or another tracked `核误码`-assigned local) so `Return(Var)` can propagate `g_kernel_err`
+/// dynamically without heuristic return-domain inference.
+fn collect_err_assigned_locals(
+    stmts: &[ExecStmt],
+    kernel_err_ctors: &BTreeMap<String, i32>,
+    param_locals: &BTreeMap<String, u32>,
+    out: &mut BTreeSet<String>,
+) {
+    fn scan(
+        stmts: &[ExecStmt],
+        kernel_err_ctors: &BTreeMap<String, i32>,
+        param_locals: &BTreeMap<String, u32>,
+        out: &mut BTreeSet<String>,
+    ) -> bool {
+        let mut changed = false;
+        for st in stmts {
+            match st {
+                ExecStmt::Let { name, expr }
+                | ExecStmt::Assign {
+                    target: name,
                     expr,
-                    num_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    non_err_ctor_tags,
-                    err_range,
-                ) && num_locals.insert(name.as_str())
-                {
-                    changed = true;
-                }
-                if expr_is_explicit_err(expr, err_ctor_names, err_locals)
-                    && err_locals.insert(name.as_str())
-                {
-                    changed = true;
-                }
-            }
-            ExecStmt::LoopUntil { body, .. } => {
-                if collect_local_facts(
-                    body,
-                    num_locals,
-                    err_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    err_ctor_names,
-                    non_err_ctor_tags,
-                    err_range,
-                ) {
-                    changed = true;
-                }
-            }
-            ExecStmt::Branch { arms, .. } => {
-                for arm in arms {
-                    if collect_local_facts(
-                        &arm.body,
-                        num_locals,
-                        err_locals,
-                        local_rec_types,
-                        record_field_types,
-                        unique_numeric_fields,
-                        numeric_fns,
-                        err_ctor_names,
-                        non_err_ctor_tags,
-                        err_range,
-                    ) {
+                } => {
+                    let is_err = match expr {
+                        ExecExpr::Var(v) => {
+                            (!param_locals.contains_key(v) && kernel_err_ctors.contains_key(v))
+                                || out.contains(v)
+                        }
+                        ExecExpr::CtorApp { ctor, args } => {
+                            args.is_empty() && kernel_err_ctors.contains_key(ctor)
+                        }
+                        _ => false,
+                    };
+                    if is_err && out.insert(name.clone()) {
                         changed = true;
                     }
                 }
-            }
-            ExecStmt::IfElse {
-                then_body,
-                else_body,
-                ..
-            } => {
-                if collect_local_facts(
-                    then_body,
-                    num_locals,
-                    err_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    err_ctor_names,
-                    non_err_ctor_tags,
-                    err_range,
-                ) {
-                    changed = true;
-                }
-                if collect_local_facts(
-                    else_body,
-                    num_locals,
-                    err_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    err_ctor_names,
-                    non_err_ctor_tags,
-                    err_range,
-                ) {
-                    changed = true;
-                }
-            }
-            _ => {}
-        }
-    }
-    changed
-}
-
-#[allow(clippy::too_many_arguments)]
-fn scan_stmts_return_profile<'a>(
-    stmts: &'a [ExecStmt],
-    prof: &mut FnReturnProfile,
-    num_locals: &BTreeSet<&'a str>,
-    err_locals: &BTreeSet<&'a str>,
-    local_rec_types: &BTreeMap<&str, &str>,
-    record_field_types: &BTreeMap<(&str, &str), &str>,
-    unique_numeric_fields: &BTreeSet<&str>,
-    numeric_fns: &BTreeSet<String>,
-    err_bearing_fns: &BTreeSet<String>,
-    err_ctor_names: &BTreeSet<&str>,
-    non_err_ctor_tags: &BTreeSet<i64>,
-    (lo, hi): (i64, i64),
-) {
-    for (idx, st) in stmts.iter().enumerate() {
-        match st {
-            ExecStmt::Return(expr) => {
-                if expr_is_explicit_err(expr, err_ctor_names, err_locals) {
-                    prof.has_explicit_err = true;
-                } else if let ExecExpr::IntLit(v) = expr {
-                    if *v >= lo && *v <= hi {
-                        prof.has_in_range_int_return = true;
-                    } else if expr_is_plain_numeric(
-                        expr,
-                        num_locals,
-                        local_rec_types,
-                        record_field_types,
-                        unique_numeric_fields,
-                        numeric_fns,
-                        non_err_ctor_tags,
-                        (lo, hi),
-                    ) {
-                        prof.has_plain_num_return = true;
-                    } else {
-                        prof.has_non_err_non_num_return = true;
+                ExecStmt::LoopUntil { body, .. } => {
+                    if scan(body, kernel_err_ctors, param_locals, out) {
+                        changed = true;
                     }
-                } else if let ExecExpr::Call { callee, .. } = expr {
-                    if err_bearing_fns.contains(callee) {
-                        prof.has_explicit_err = true;
-                    }
-                    if numeric_fns.contains(callee) {
-                        prof.has_plain_num_return = true;
-                    } else {
-                        prof.has_non_err_non_num_return = true;
-                    }
-                } else if expr_is_plain_numeric(
-                    expr,
-                    num_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    non_err_ctor_tags,
-                    (lo, hi),
-                ) {
-                    prof.has_plain_num_return = true;
-                } else {
-                    prof.has_non_err_non_num_return = true;
                 }
-            }
-            ExecStmt::Let {
-                expr: ExecExpr::Call { callee, .. },
-                ..
-            }
-            | ExecStmt::Assign {
-                expr: ExecExpr::Call { callee, .. },
-                ..
-            } => {
-                if err_bearing_fns.contains(callee) {
-                    prof.has_explicit_err = true;
-                }
-            }
-            ExecStmt::CallStmt(ExecExpr::Call { callee, .. }) => {
-                let handled = matches!(
-                    stmts.get(idx + 1),
-                    Some(ExecStmt::IfElse { cond, .. }) if expr_reads_var(cond, "败")
-                );
-                if !handled && err_bearing_fns.contains(callee) {
-                    prof.has_explicit_err = true;
-                }
-            }
-            ExecStmt::GuardPairShortCircuit {
-                first_call,
-                second_call,
-            } => {
-                for call in [first_call, second_call] {
-                    if let ExecExpr::Call { callee, .. } = call {
-                        if err_bearing_fns.contains(callee) {
-                            prof.has_explicit_err = true;
+                ExecStmt::Branch { arms, .. } => {
+                    for arm in arms {
+                        if scan(&arm.body, kernel_err_ctors, param_locals, out) {
+                            changed = true;
                         }
                     }
                 }
-            }
-            ExecStmt::LoopUntil { body, .. } => scan_stmts_return_profile(
-                body,
-                prof,
-                num_locals,
-                err_locals,
-                local_rec_types,
-                record_field_types,
-                unique_numeric_fields,
-                numeric_fns,
-                err_bearing_fns,
-                err_ctor_names,
-                non_err_ctor_tags,
-                (lo, hi),
-            ),
-            ExecStmt::Branch { arms, .. } => {
-                for arm in arms {
-                    scan_stmts_return_profile(
-                        &arm.body,
-                        prof,
-                        num_locals,
-                        err_locals,
-                        local_rec_types,
-                        record_field_types,
-                        unique_numeric_fields,
-                        numeric_fns,
-                        err_bearing_fns,
-                        err_ctor_names,
-                        non_err_ctor_tags,
-                        (lo, hi),
-                    );
-                }
-            }
-            ExecStmt::IfElse {
-                then_body,
-                else_body,
-                ..
-            } => {
-                scan_stmts_return_profile(
+                ExecStmt::IfElse {
                     then_body,
-                    prof,
-                    num_locals,
-                    err_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    err_bearing_fns,
-                    err_ctor_names,
-                    non_err_ctor_tags,
-                    (lo, hi),
-                );
-                scan_stmts_return_profile(
                     else_body,
-                    prof,
-                    num_locals,
-                    err_locals,
-                    local_rec_types,
-                    record_field_types,
-                    unique_numeric_fields,
-                    numeric_fns,
-                    err_bearing_fns,
-                    err_ctor_names,
-                    non_err_ctor_tags,
-                    (lo, hi),
-                );
-            }
-            _ => {}
-        }
-    }
-}
-
-/// Identify budgeted routines (`入…属核预算`) whose return domain can carry an unboxed `核误码`
-/// tag in `[lo, hi]` (e.g. status/verdict/ADT/record-returning kernel routines that return or
-/// propagate `核误码`), strictly excluding plain numeric (`自然数` / `定整` / `数`) helpers.
-fn compute_err_bearing_budgeted_fns(
-    program: &ErasedProgram,
-    kernel_err_tags: Option<(i64, i64)>,
-) -> BTreeSet<String> {
-    let Some((lo, hi)) = kernel_err_tags else {
-        return BTreeSet::new();
-    };
-    let err_ctor_names: BTreeSet<&str> = program
-        .adts
-        .iter()
-        .find(|a| a.name == "核误码")
-        .map(|a| a.ctors.iter().map(|c| c.name.as_str()).collect())
-        .unwrap_or_default();
-    let non_err_ctor_tags: BTreeSet<i64> = program
-        .adts
-        .iter()
-        .filter(|a| a.name != "核误码")
-        .flat_map(|a| a.ctors.iter().map(|c| c.tag))
-        .collect();
-
-    let mut record_field_types: BTreeMap<(&str, &str), &str> = BTreeMap::new();
-    let mut field_all_numeric: BTreeMap<&str, bool> = BTreeMap::new();
-    for rec in &program.records {
-        for (fname, fty) in &rec.fields {
-            record_field_types.insert((rec.name.as_str(), fname.as_str()), fty.as_str());
-            let is_num = is_plain_numeric_type(fty);
-            field_all_numeric
-                .entry(fname.as_str())
-                .and_modify(|prev| *prev &= is_num)
-                .or_insert(is_num);
-        }
-    }
-    let unique_numeric_fields: BTreeSet<&str> = field_all_numeric
-        .into_iter()
-        .filter_map(|(fname, all_num)| all_num.then_some(fname))
-        .collect();
-
-    let mut numeric_fns: BTreeSet<String> = BTreeSet::new();
-    let mut err_bearing_fns: BTreeSet<String> = BTreeSet::new();
-
-    loop {
-        let mut changed = false;
-        for f in &program.exec_fns {
-            let has_budget = f.params.iter().any(|(_, ty)| ty == "核预算");
-            let mut local_rec_types: BTreeMap<&str, &str> = BTreeMap::new();
-            let mut num_locals: BTreeSet<&str> = BTreeSet::new();
-            for (pname, pty) in &f.params {
-                local_rec_types.insert(pname.as_str(), pty.as_str());
-                if is_plain_numeric_type(pty) {
-                    num_locals.insert(pname.as_str());
+                    ..
+                } => {
+                    if scan(then_body, kernel_err_ctors, param_locals, out) {
+                        changed = true;
+                    }
+                    if scan(else_body, kernel_err_ctors, param_locals, out) {
+                        changed = true;
+                    }
                 }
-            }
-            collect_local_record_types(&f.body, &mut local_rec_types);
-            let mut err_locals: BTreeSet<&str> = BTreeSet::new();
-            while collect_local_facts(
-                &f.body,
-                &mut num_locals,
-                &mut err_locals,
-                &local_rec_types,
-                &record_field_types,
-                &unique_numeric_fields,
-                &numeric_fns,
-                &err_ctor_names,
-                &non_err_ctor_tags,
-                (lo, hi),
-            ) {}
-
-            let mut prof = FnReturnProfile {
-                has_explicit_err: false,
-                has_in_range_int_return: false,
-                has_plain_num_return: false,
-                has_non_err_non_num_return: false,
-            };
-            scan_stmts_return_profile(
-                &f.body,
-                &mut prof,
-                &num_locals,
-                &err_locals,
-                &local_rec_types,
-                &record_field_types,
-                &unique_numeric_fields,
-                &numeric_fns,
-                &err_bearing_fns,
-                &err_ctor_names,
-                &non_err_ctor_tags,
-                (lo, hi),
-            );
-
-            let is_numeric = prof.has_plain_num_return
-                || (prof.has_in_range_int_return
-                    && !prof.has_explicit_err
-                    && !prof.has_non_err_non_num_return);
-            if is_numeric && numeric_fns.insert(f.name.clone()) {
-                changed = true;
-            }
-
-            let can_carry_err = has_budget
-                && !prof.has_plain_num_return
-                && ((prof.has_explicit_err
-                    && (prof.has_non_err_non_num_return || !prof.has_in_range_int_return))
-                    || (prof.has_in_range_int_return && prof.has_non_err_non_num_return));
-            if can_carry_err && err_bearing_fns.insert(f.name.clone()) {
-                changed = true;
+                _ => {}
             }
         }
-        if !changed {
-            break;
-        }
+        changed
     }
-
-    err_bearing_fns
+    while scan(stmts, kernel_err_ctors, param_locals, out) {}
 }
 
 /// Emit a deterministic, zero-import, zero-float `wasm32` MVP binary from an `ErasedProgram`.
@@ -2694,13 +2325,15 @@ pub fn emit_wasm32_module_traced(
         .and_then(|&(idx, arity)| if arity == 2 { Some(idx) } else { None });
 
     let kernel_err_adt = program.adts.iter().find(|a| a.name == "核误码");
-    let kernel_err_tags = kernel_err_adt.and_then(|a| {
-        let lo = a.ctors.iter().map(|c| c.tag).min()?;
-        let hi = a.ctors.iter().map(|c| c.tag).max()?;
-        // Only a consecutive tag block can be tested as a range.
-        (hi - lo + 1 == a.ctors.len() as i64).then_some((lo, hi))
-    });
-    let budgeted_fns = compute_err_bearing_budgeted_fns(program, kernel_err_tags);
+    let mut kernel_err_ctors = BTreeMap::new();
+    if let Some(adt) = kernel_err_adt {
+        for c in &adt.ctors {
+            if c.fields.is_empty() && c.tag != 0 {
+                kernel_err_ctors.insert(c.name.clone(), c.tag as i32);
+            }
+        }
+    }
+    let kernel_err_global = (!kernel_err_ctors.is_empty()).then_some(1u32);
 
     let tables = EmitTables {
         fn_index,
@@ -2708,8 +2341,8 @@ pub fn emit_wasm32_module_traced(
         ctor_arity,
         record_field_offsets,
         unique_field_offsets,
-        budgeted_fns,
-        kernel_err_tags,
+        kernel_err_global,
+        kernel_err_ctors,
     };
 
     // Deduplicate Type Section entries deterministically.
@@ -2817,14 +2450,25 @@ pub fn emit_wasm32_module_traced(
     push_uleb(&mut sec5, MEM_INITIAL_PAGES);
     push_section(&mut wasm, 5, &sec5);
 
-    // Section 6: Global (heap bump pointer initialized to HEAP_BASE = 4096)
+    // Section 6: Global (global 0 = heap bump pointer initialized to HEAP_BASE = 4096;
+    // optional global 1 = out-of-band mutable i32 `g_kernel_err` initialized to 0)
     let mut sec6 = Vec::new();
-    push_uleb(&mut sec6, 1);
+    push_uleb(
+        &mut sec6,
+        if tables.kernel_err_global.is_some() { 2 } else { 1 },
+    );
     sec6.push(TYPE_I32);
     sec6.push(0x01); // mutable
     sec6.push(0x41); // i32.const
     push_sleb(&mut sec6, HEAP_BASE);
     sec6.push(0x0b); // end
+    if tables.kernel_err_global.is_some() {
+        sec6.push(TYPE_I32);
+        sec6.push(0x01); // mutable
+        sec6.push(0x41); // i32.const
+        push_sleb(&mut sec6, 0);
+        sec6.push(0x0b); // end
+    }
     push_section(&mut wasm, 6, &sec6);
 
     // Section 7: Export
@@ -2836,6 +2480,10 @@ pub fn emit_wasm32_module_traced(
     let mut seen_export_names = BTreeMap::new();
     seen_export_names.insert(String::from("memory"), ());
     seen_export_names.insert(String::from("main"), ());
+    if let Some(g_err) = tables.kernel_err_global {
+        seen_export_names.insert(String::from("g_kernel_err"), ());
+        export_entries.push((String::from("g_kernel_err"), 0x03, g_err));
+    }
     for (i, f) in program.exec_fns.iter().enumerate() {
         let exp_name = if seen_export_names.contains_key(&f.name) {
             format!("{}_{}", f.name, i)
@@ -2866,6 +2514,10 @@ pub fn emit_wasm32_module_traced(
     let mut fallbacks: Vec<Vec<FallbackRead>> = Vec::with_capacity(program.exec_fns.len());
     for f in &program.exec_fns {
         let mut builder = FnCodeBuilder::new(f, &tables);
+        if let Some(g_err) = tables.kernel_err_global {
+            builder.i32_const(0);
+            builder.global_set(g_err);
+        }
         if f.promoted_to_yong {
             // The erased positive-cost premise and natural-number domain
             // must still hold at the signed i64 boundary. Fail before the loop.

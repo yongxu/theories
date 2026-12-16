@@ -502,12 +502,20 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
             f"{rec['elapsed_seconds']} (timed_out must equal elapsed_seconds > {PER_ITEM_DEADLINE_S})"
         )
     t_first = rec.get("time_to_first_decisive_check_s")
-    if t_first is not None and (isinstance(t_first, bool) or not isinstance(t_first, int) or t_first < 0):
-        raise ValueError("time_to_first_decisive_check_s must be non-negative int or None")
-    if t_first is not None and t_first > rec["elapsed_seconds"]:
+    if rec["opened_decisive_artifact"]:
+        if isinstance(t_first, bool) or not isinstance(t_first, int) or t_first < 0:
+            raise ValueError(
+                "Stage-1 opened_decisive_artifact=True requires non-null non-negative int "
+                "time_to_first_decisive_check_s"
+            )
+        if t_first > rec["elapsed_seconds"]:
+            raise ValueError(
+                f"Stage-1 time_to_first_decisive_check_s={t_first} exceeds elapsed_seconds={rec['elapsed_seconds']} "
+                "(post-submission decisive checks are invalid)"
+            )
+    elif t_first is not None:
         raise ValueError(
-            f"Stage-1 time_to_first_decisive_check_s={t_first} exceeds elapsed_seconds={rec['elapsed_seconds']} "
-            "(post-submission decisive checks are invalid)"
+            "Stage-1 opened_decisive_artifact=False requires time_to_first_decisive_check_s=None"
         )
     if "decisive_check_seconds" in rec and rec["decisive_check_seconds"] is not None:
         d_sec = rec["decisive_check_seconds"]
@@ -678,9 +686,15 @@ def evaluate_study(
     def _m1_hit(cell: dict[str, Any]) -> bool:
         s1 = cell["s1"]
         t_first = s1["time_to_first_decisive_check_s"]
-        if t_first is not None and t_first > s1["elapsed_seconds"]:
+        if (
+            not s1["opened_decisive_artifact"]
+            or isinstance(t_first, bool)
+            or not isinstance(t_first, int)
+            or t_first < 0
+            or t_first > s1["elapsed_seconds"]
+        ):
             return False
-        return bool(s1["opened_decisive_artifact"])
+        return True
 
     def _m2a_hit(cell: dict[str, Any]) -> bool:
         s1 = cell["s1"]

@@ -893,10 +893,10 @@ fn kernel_fiber_byte_equality_is_representation_independent() {
     );
 }
 
-/// Budgeted helpers whose return domain is plain numeric (`自然数`, e.g. returning `十二` = `12`,
-/// which numerically coincides with `停机漏错` tag `12`) must NEVER have their numeric return
-/// hijacked by automatic `核误码` propagation (`emit_propagate_kernel_err`), whereas error-bearing
-/// budgeted kernel routines (`判阶不逾`, etc.) continue propagating `核误码` tags `[12..47]`.
+/// Out-of-band `g_kernel_err` WASM global (initialized to `0`, set non-zero only on explicit
+/// `核误码` / budget-exhaustion failure paths) cleanly separates genuine kernel errors (`[12..47]`)
+/// from ordinary `自然数` returns such as `十二` (`12`, same raw integer as `停机漏错`), without
+/// heuristic return-domain inference.
 #[test]
 fn budgeted_numeric_helper_returning_twelve_does_not_misfire_as_kernel_err() {
     let mut loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
@@ -977,6 +977,92 @@ fn budgeted_numeric_helper_returning_twelve_does_not_misfire_as_kernel_err() {
         assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxVisit: 0 })), 45n);
         assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxBranch: 0 })), 47n);
         assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxDepth: 0 })), 46n);
+        "#,
+    );
+}
+
+/// Regression tests for both Astra Round-2 re-audit counterexamples against heuristic
+/// return-domain inference, verified live via out-of-band mutable WASM `i32` global `g_kernel_err`:
+///   (a) `计步读十二` (`扣预算步以算；返十二。`) with `maxStep = 0`: `调计步加一` MUST propagate
+///       `步数逾限错` (`44`, NEVER `44 + 1 = 45`!), while with ample `maxStep` it returns `13`
+///       with `g_kernel_err == 0`.
+///   (b) A purely numeric `核预算`-taking helper with two branches returning `十二` (`12`) and `零`
+///       (`0`): caller `令值为…以算；返继值` MUST return `13` (when branch returns `12`, NEVER
+///       `12`!) and `1` (when branch returns `0`), while `判阶不逾(阶继(阶零), 阶零)` under
+///       `maxVisit = 0` / `maxBranch = 0` / `maxDepth = 0` still returns `45` / `47` / `46`.
+#[test]
+fn out_of_band_g_kernel_err_global_closes_both_numeric_vs_error_counterexamples() {
+    let mut loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let probe_src = r#"
+立运曰计步读十二，入算属核预算：
+  扣预算步以算；
+  返十二。乃止。
+
+立运曰调计步加一，入算属核预算：
+  令值为计步读十二以算；
+  返继值。乃止。
+
+立运曰择枝读十二或零，入择属然否、算属核预算：
+  分择为枝：
+    或属然，返十二；
+    或属否，返零；
+    合归。乃止。
+
+立运曰调择枝加一，入择属然否、算属核预算：
+  令值为择枝读十二或零以择与算；
+  返继值。乃止。
+"#;
+    loaded.push((String::from("二反例探针.wen4"), String::from(probe_src)));
+    let (art, diags) = compile_wen4_to_wasm_with_diagnostics(&load_kernel_refs(&loaded))
+        .expect("compile wen4-kernel + out-of-band g_kernel_err counterexample probes");
+    for name in ["计步读十二", "调计步加一", "择枝读十二或零", "调择枝加一", "判阶不逾"] {
+        let r = diags.routines.iter().find(|r| r.name == name).expect(name);
+        assert!(r.is_clean(), "{name} must compile with 0 drops & 0 fallbacks, got {r:?}");
+    }
+
+    run_kernel_js(
+        "wen4_out_of_band_g_kernel_err",
+        &art.wasm_bytes,
+        r#"
+        assert.ok(ex.g_kernel_err instanceof WebAssembly.Global, 'g_kernel_err WASM global must be exported');
+
+        // Counterexample (a): `计步读十二` with `maxStep = 0` vs ample `maxStep`:
+        // Exhausted `maxStep = 0` MUST set `g_kernel_err = 44` (`步数逾限错`) and `调计步加一` MUST
+        // short-circuit immediately with `44n` (NEVER executing `返继值` to produce `45n`!).
+        const errStep = ex['扣预算步'](probeB());
+        assert.equal(errStep, 44n);
+        const bStepZero = freshBudget({ maxStep: 0 });
+        assert.equal(ex['调计步加一'](bStepZero), 44n, '调计步加一 at maxStep=0 must return 44 (步数逾限错), never 45');
+        assert.equal(ex.g_kernel_err.value, 44, 'g_kernel_err must record 44 on maxStep exhaustion');
+        assert.equal(mem64()[Number(bStepZero) / 8 + 1], 0n, 'exhausted 扣预算步 must not advance 已用步数');
+
+        // Immediately following call with ample `maxStep` resets `g_kernel_err = 0` and returns `13n`!
+        const bStepAmple = freshBudget({ maxStep: 5 });
+        assert.equal(ex['调计步加一'](bStepAmple), 13n, '调计步加一 with ample maxStep must return 13');
+        assert.equal(ex.g_kernel_err.value, 0, 'g_kernel_err must be 0 on normal numeric return 12 -> 13');
+        assert.equal(mem64()[Number(bStepAmple) / 8 + 1], 1n);
+
+        // Counterexample (b): Purely numeric `核预算`-taking helper with two branches returning `12` and `0`:
+        assert.equal(ex['择枝读十二或零'](1n, freshBudget()), 12n);
+        assert.equal(ex.g_kernel_err.value, 0);
+        assert.equal(ex['调择枝加一'](1n, freshBudget()), 13n, 'branch returning 12 must yield 13 after 返继值, never 12');
+        assert.equal(ex.g_kernel_err.value, 0);
+        assert.equal(ex['择枝读十二或零'](0n, freshBudget()), 0n);
+        assert.equal(ex['调择枝加一'](0n, freshBudget()), 1n, 'branch returning 0 must yield 1 after 返继值');
+        assert.equal(ex.g_kernel_err.value, 0);
+
+        // Kernel budget-exhaustion errors on `判阶不逾(阶继(阶零), 阶零)` still propagate `45 / 47 / 46`:
+        const one = USucc(U0());
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxVisit: 0 })), 45n);
+        assert.equal(ex.g_kernel_err.value, 45);
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxBranch: 0 })), 47n);
+        assert.equal(ex.g_kernel_err.value, 47);
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxDepth: 0 })), 46n);
+        assert.equal(ex.g_kernel_err.value, 46);
+
+        // Subsequent numeric helper call still resets `g_kernel_err = 0` cleanly:
+        assert.equal(ex['调择枝加一'](1n, freshBudget()), 13n);
+        assert.equal(ex.g_kernel_err.value, 0);
         "#,
     );
 }

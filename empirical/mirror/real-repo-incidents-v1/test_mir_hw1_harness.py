@@ -447,6 +447,23 @@ class TestMirHw1Harness(unittest.TestCase):
             else:
                 with self.assertRaises(ValueError):
                     hw._validate_stage1_record(rec)
+        for opened, t_first, ok in (
+            (True, 0, True),
+            (True, 100, True),
+            (True, None, False),
+            (True, True, False),
+            (True, -1, False),
+            (False, None, True),
+            (False, 10, False),
+        ):
+            rec = _clean_s1()
+            rec["opened_decisive_artifact"] = opened
+            rec["time_to_first_decisive_check_s"] = t_first
+            if ok:
+                hw._validate_stage1_record(rec)
+            else:
+                with self.assertRaises(ValueError, msg=f"opened={opened}, t_first={t_first!r}"):
+                    hw._validate_stage1_record(rec)
 
     # ------------------------------------------------------------------ defect 3: schedule-bound evaluation
     def test_evaluate_requires_schedule_and_rejects_off_schedule_logs(self) -> None:
@@ -532,6 +549,28 @@ class TestMirHw1Harness(unittest.TestCase):
         ]
         with self.assertRaises(ValueError):
             hw.evaluate_study(pool, sched, post_sub_flag, s2_go)
+
+        # (c'') Null decisive-check timestamp bypass guard: setting all 44 W4
+        # `time_to_first_decisive_check_s = None` while keeping `opened_decisive_artifact = True`
+        # MUST raise ValueError (never counting unverified null timestamps toward M1 or GO).
+        null_t_first_w4 = [
+            dict(r, time_to_first_decisive_check_s=None)
+            if (arm_by_trial[r["trial_id"]] == W4 and r["opened_decisive_artifact"])
+            else r
+            for r in s1_go
+        ]
+        self.assertEqual(
+            sum(
+                1
+                for r in null_t_first_w4
+                if arm_by_trial[r["trial_id"]] == W4
+                and r["opened_decisive_artifact"]
+                and r["time_to_first_decisive_check_s"] is None
+            ),
+            44,
+        )
+        with self.assertRaises(ValueError):
+            hw.evaluate_study(pool, sched, null_t_first_w4, s2_go)
 
         # (d) missing / duplicate / extra / mismatched records
         with self.assertRaises(ValueError):
