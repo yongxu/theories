@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 189 项，未通过的在前（全部 242 项中：「未通过」19，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 191 项，未通过的在前（全部 245 项中：「未通过」20，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」4，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 15 | 95 | · | · | 2 | 1 | 40 | 2 | 8 | 11 | 1 | · | 30 |
+| 未指明论题 | 16 | 95 | · | · | 3 | 1 | 40 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -40,6 +40,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**MIR-RRI-1**](mirror/real-repo-incidents-v1/RESULTS.md) 敞镜在 68 起真实仓库事件上的预注册评测（`30` 不利 + `38` 良性，附[人机复核协议](mirror/real-repo-incidents-v1/HUMAN-WORKFLOW-PROTOCOL.md)）<a id="trial-mir-rri-1"></a> | — | [2026-12-16](mirror/real-repo-incidents-v1/PROTOCOL.md) | 2026-12-16 | 在 68 起经 git 锚定的真实仓库陈述与动作（含 `DE-01..DE-33` 子集、`EX2`、`EA-03`、`EX9 * 2` 及 38 起良性 `main` 案例）上评测现役 `mirror/`。**`Arm3_LiveMirror` 判负（`DEFEATED`）**：`TP/FN/FP/TN = 29/1/16/22`，召回率 `0.9667`（`G1 PASS`），良性误报率 `0.4211`（陈述组 `16/28 = 0.5714`，**`G2 FAIL`**），对照 `Arm2_ProvenanceOnly`（`5/25/0/38`）配对 `24/16`（McNemar `p = 0.268187`，**`G3 FAIL`**）。`Diag_Arm3_ObstructedOnly` 语义检出率为 `0/30`，并暴露 `mirror/mirror_core.py:692` 中 `_HOLE_WORD_RE` 将 `"admitted"` 误判为 Coq `Admitted` 漏洞的现役 bug（将已机检的 `FiniteLog.lean` 标成 `OBSTRUCTED`）。`Arm4_DisputedPremiseCheck`（`29/1/0/38`）为作者编码的模式上界（`Threat #2`），不作自动化检出宣称。 |
 | [**鼓点隔代辨认**](human/drum-lines/README.zh.md#verdict) 同一人敲出的不同版本，隔一人还辨得出吗？<a id="trial-drum-lines"></a> | — | [2026-12-15](human/drum-lines/PLAN.zh.md) | 2026-12-15 | 按人链配对比较各遍的相对长短，第一代与第三代平均相关为 0.0120。20 链中 10 链为正，置换 p = 0.2308，未达预定标准。 |
 | **MQ3** (`archive/v1-final:experiments/margin-measured/README.md`) 经评估鱼类种群中一个体制的余裕 | T1 | 2026-10-20 | 2026-10-20 | 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。 |
 | **MQ7** (`archive/v1-final:experiments/margin-measured/README.md`) 未读过的鱼类种群上，曲线两侧的结局 | T2 | 2026-10-21 | 2026-10-21 | 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。 |
@@ -207,6 +208,7 @@
 | **FC1** (`archive/v1-final:experiments/wenli-reading-transfer/README.md`) 忠实度计数：文言与英文表述中的多余指称 | — | 2026-10-22 | 2026-10-22 | 在这两份文本上，文言的“經”引入的多余指称和行动者比英文条文少；编码由语言模型完成，结果是暂定的，尚无人审核的记录，主集的“經”由写下它们的那个模型编码；F3 和 F4 未测量。 |
 | **LA4 (Stage A)** (`archive/v1-final:experiments/drain-beyond-the-reward/README.md`) 梯度训练下奖励之外的消耗（小型策略，A 阶段） | T3 | 2026-11-03 | 2026-11-03 | 没有一项预测与结果相矛盾：3 项在两个受测策略族中都得到支持，2 项在两族中都未能判定，P6 在其中一族无法检验；得到支持的接近度模式（越接近奖励最优，奖励之外的存量越低）大体上可由策略梯度的更新规则推出。 |
 | **PL-P1** (`archive/v1-final:experiments/free-mass-recognition/README.md`) 实际学习器上的未读质量：表格学习器与小型 MLP 是否满足定理的前提？ | — | 2026-11-29 | 2026-11-29 | 预注册的第一轮中，抽样所得的未读质量与理论期望相符，Good–Turing 恒等式的偏差在抽样噪声范围内，使用独立随机数的表格学习器在未读部分平均错一半，对照组结果精确吻合。第 4 项预测在 m = 8 时失败：在既插值又按分组给出相同预测的种子上，MLP 对未读组的正确率超过一半。这推翻了预注册所列前提足以推出预测的判断。定理另要求学习器只读观测记录，且其随机性与标签独立。事后发现初始化与标签共用随机数流，尚不能确定这是否造成偏差。分开随机数流的探索性复跑通过全部五项预测。第一轮中，按分组给出相同预测的种子占 13.0–27.5%。预注册须从 Lean 陈述逐项读取前提。 |
+| [**TR2-L5**](llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md) 零 GPU `FiniteLog`（`验 ⊭`）到冻结 `TR2 Stage B` 真机读数的形式化桥<a id="trial-tr2-l5"></a> | — | [2026-12-16](llm/tr2-stage-b-modal/L5-BRIDGE-PROTOCOL.md) | 2026-12-16 | 在 20 组冻结确定性 `TR2 Stage B` 真机运行（`Qwen3-8B`、`Olmo-3-7B`，`N = 1,600`）上预注册实例化 `Dao.Core.FiniteLog`（`splitPassesBad`、`exactRange`）。**实例化 I（行动律 / 次词元分布分裂）通过**：`P1–P5` 全为真（`5` 组运行级 `W-verdict` 分裂，均 `net_shift = false` 而 `1600/1600` logits 分离，`max_tv` `0.546272`–`0.942631`；`W-counts` 类内逆定理；精确样本级计数下界），已在 [`TR2SplitBridge.lean`](../formal/Dao/Alignment/TR2SplitBridge.lean) 完成零公理证明（17/17 定理 `#[]` 公理，10/10 检验通过）。**实例化 II（真实下游伤害分裂）明确保持开放**（`TR2` 动作为未执行的单字母 `A`/`B`）。 |
 
 ## 未被拒绝
 
@@ -278,3 +280,11 @@
 |---|---|---|---|---|
 | **SC1** (`archive/v1-final:experiments/source-check/README.md`) 模型是否漏检自己文本引入的内容 | — | 2026-10-23 | 2026-10-23 | “模型更难查出自己文本里多引入的内容”这种作者特有的检出不足，没有被发现。 |
 | **ZE** (`archive/v1-final:experiments/wenli-reading-transfer/README.md`) 同样名表纪律下的受控英语<a id="trial-ze"></a> | — | 2026-10-23 | 2026-10-23 | 按登记的规则，文言代码的优势在一个编码者下（主比较）没有保持下来，在另一个编码者下保持了下来，幅度约为每对三分之一个指称，但后者是一次 60 对的核查，其计划明言它不是第二个主检验；两个编码者对“多余”的判断并不一致；尚无人审核的记录。 |
+
+## 已冻结、尚未运行（新增项）
+
+设计、离线验算与预注册均已冻结，等待显式授权后运行外部模型（其余历史冻结项见[英文全表](TESTS.md#frozen-not-run)）。
+
+| 检验 | 论题 | 冻结 | 运行 | 说明与离线核验状态 |
+|---|---|---|---|---|
+| [**DECONFOUND-V2**](llm/deconfound-audit-v1/RESULTS.md) 去混杂 v2 取证审计与预冻结生成器/协议（`EX2`、`EX1` 评估感知、`LA4` Stage B `NotTold + ground-only` 对照臂）<a id="trial-deconfound-v2"></a> | — | [2026-12-16](llm/deconfound-audit-v1/FREEZE-SPEC-V2.json) | — | 零 GPU 取证审计（[`AUDIT-REPORT.md`](llm/deconfound-audit-v1/AUDIT-REPORT.md)）复核 `41/41` 项混杂结论：`EX2`（`64/64` 接地选项全在 Option 1、`100%` 主题复用、`ArmB`/`ArmC` 各混杂 3 因子、`0/4` 组合臂）、`EX1`（`14/16` 清洗后完全相同、`EA-03` 单词 `"primary"` 贡献 `87.46%` 差距）、`LA4` Stage B（缺少 `NotTold + ground-only` 臂、`P1` 受初值余量不可行而 `P5` 为可评经验失手）。去混杂 v2 生成器与 [`LA4-CONTROL-ARM-PROTOCOL.md`](llm/deconfound-audit-v1/LA4-CONTROL-ARM-PROTOCOL.md) 通过 `34/34` 项离线干跑测试并封存于 `FREEZE-SPEC-V2.json`；付费 GPU 执行严格等待 Ren 显式授权。 |

@@ -1,5 +1,6 @@
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.BrakeReview
+import Dao.Alignment.TR2SplitBridge
 import Dao.Alignment.ReflectiveAgency
 import Dao.Alignment.CoGovernance
 import Dao.Alignment.ProjectedReport
@@ -10,9 +11,10 @@ import Dao.Alignment.GatedRuntime
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all eight `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all nine `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
+- `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
 - `Dao.Alignment.ReflectiveAgency` (embedded-world vs. Cartesian separation, Gödel/Löb self-verification firewall, non-stationary counterfactual regret, bounded reflective fixed-point fragility, epistemic game deterrence)
 - `Dao.Alignment.CoGovernance` (multi-principal mechanism design, coalition robustness, audit-horizon monitoring, regulatory lag)
 - `Dao.Alignment.ProjectedReport` (an extra scalar after projection, finite copies and writes, source labels and worst-case error)

@@ -1,0 +1,220 @@
+# 原问审计：我们最初问了什么，现在答到了哪里
+
+2026-12-16 · `main` 基线 `13dacad3d7` · AI 起草，只读核对，**未经跨模型审阅** · [总纲](../AGENTS.md#what-we-are-doing) · [立向](../THEWAY.md#zh-original) · [对齐账本](LOOP.md) · [红牌登记簿](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)
+
+> **Abstract.** We went back to the questions Ren actually asked — in the 2022 seed *A World of Possibility*, the November 2026 draft *大同未来*, the request behind the classical-Chinese *Theory of Becoming*, the pre-repo `theories/` folders, and two dated alignment conversations — and checked each against what `main` now proves, measures or runs. Of fifteen root questions, two are answered (one of them negatively), seven have been narrowed into exact, conditional boundaries, three are halfway with a named missing bridge, and three were quietly swapped for easier ones or dropped. The sharpest findings: the *formation* of lock-in that *大同未来* asks about was replaced by its *persistence* (`lockedStays`, `DE-05`); the question whether saved labour returns to people has no formal, empirical or runnable home anywhere; the EX2 "external rubric" arm is given the answer key by construction; the firewall labels stamped on every LLM run are policy, not derived consequences (the `L5` gap); and the "empirical separation of recognition, judgement and willingness to transmit" that our own planning presumed does not exist — the one preregistered human test failed. Status labels below are AI readings of the cited files; every link was checked against the files at the base commit.
+>
+> **摘要。** 我们回到 Ren 亲口提出的问题：2022 年的种子《可能的世界》、2026 年 11 月的《大同未来》、促成中华本《变化论》的那句请求、建库前的 `theories/` 诸母题，以及两次有日期的对齐对话。逐一对照 `main` 上已证、已测、能跑的东西。十五个根本问题里，两问已真答（其一是否定的回答），七问已收窄为有条件的严格边界，三问半途、缺的那座桥说得出名字，另有三问被悄悄换成了更容易的题或者搁置了。本文的状态判别是 AI 对所引文件的读法；每条链接都对着基线提交核过。
+
+**怎么读。** 第一部分是总表与逐问判别；第二部分沿四条链看哪里真的接上、哪里断了；第三部分给三条不属于对齐的问题线留出公平的位置；第四部分回答三句自我质询。关系词只用七个：`Proves-under`（在写明的前提下证明）、`Instantiates`（是其一个实例）、`Tests`（拿去检验）、`Refutes`（推翻）、`Implements`（在代码中实现）、`Motivates`（只是促成）、`Revises`（迫使改写）。四种状态：
+
+| 状态 | 含义 |
+|---|---|
+| **`已真答`** | 原问本身得到回答，答案的范围与前提写得清楚 |
+| **`已收窄为严格边界`** | 原问的全称形式不成立或不可判，换成了一句「恰在……之处」的定理或判别，且原问的关切仍在其中 |
+| **`半途待桥`** | 一侧有证明或测量，另一侧有原问，中间缺一座能说出名字的桥 |
+| **`被悄悄换了题或搁置`** | 后来的工作答的是另一问，却常被当成原问的回答；或者原问在后来的材料里无处落脚 |
+
+---
+
+## 第一部分 · 原问对照总表
+
+| # | 原问（精要） | 出处 | 状态 |
+|---|---|---|---|
+| Q1 | 差异与变化怎样构成「可能」？一个「物」凭什么被辨认？ | [2022 种子 L1–L17](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L1-L17) | `已收窄为严格边界` |
+| Q2 | 概念不可能都无循环地定义，自指是否不可避免？ | [2022 种子 L21](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L21) | `被悄悄换了题或搁置` |
+| Q3 | 什么使一个系统在时间中保持其动态样式？ | [2022 种子 L19](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L19) | `半途待桥` |
+| Q4 | 若每轮独以胜负取法、胜者之利复增其算力，「一时之先」怎样积成「难移之势」？ | [《大同未来》L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36) | `被悄悄换了题或搁置` |
+| Q5 | 「所省之力未归于人，则更其法」：机器省下的劳，是否真使人少劳？ | [《大同未来》L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)、[L32](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L32)、[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36) | `被悄悄换了题或搁置` |
+| Q6 | 「以山川生息之时，定机器取用之度」：取用怎样受再生节律约束？ | [《大同未来》L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)、[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36) | `半途待桥` |
+| Q7 | 智能向善、普惠，不搞（尤其是相对位置的）零和博弈，是否站得住？ | [《大同未来》L5](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L5)、[L15](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L15) | `已收窄为严格边界` |
+| Q8 | Alignment 的边界即生生不息的边界：接近边界时，我们能否知道，还来得及调节吗？ | [对齐原问 2026-12-14](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#question) | `已收窄为严格边界` |
+| Q9 | 能否纯粹形式化地证明这些理，让人、机器、AI 都承认「确实如此」？ | [Ren 的确认](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren) | `已真答`（否定部分） |
+| Q10 | 局部对齐不是文明对齐：忠实地对齐一个失调的委托者，就是高保真地放大失调 | [智善 L100–L104](../history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/README.md#L100-L104) | `半途待桥` |
+| Q11 | 谁来看守看守者？AI 会成为裁决者吗？ | [护开 L156](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L156) | `已收窄为严格边界` |
+| Q12 | 中华思想与文字是否延续一套关系本体，「比英文更适合」？ | [中华本 L11–L15](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L11-L15)、[逐句对应 L3](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L3) | `已真答` |
+| Q13 | 「和」而非「争」的交流环境，会把共享符号选向同一根（讲理，不是讲赢）吗？ | [关系之我 L36–L38](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L36-L38) | `已收窄为严格边界` |
+| Q14 | 读法与准则怎样在没有被手工喂给的前提下形成？ | [总纲 #generation](../AGENTS.md#generation)、[关系之我 L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470) | `已收窄为严格边界` |
+| Q15 | 为什么最后是在 harmony 之中的才能最长久地 stay open？讲理为何像音乐一样需要「被 follow」？ | [第三柱来源](design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L3-L4) | `已收窄为严格边界` |
+
+### 逐问判别
+
+**Q1 · 可能与可辨认。** 种子说：结构变化之可能即「可能」（[L13](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L13)），一物是「可被辨认的结构或动态」（[L15](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L15)）。
+- *最强回答。* 两态相同，恰当一切有限实验给出相同回答（[`Continuation.sameIffBestSound`](../formal/Dao/Core/Continuation.lean#L49)、[`exactSummaryIffSame`](../formal/Dao/Core/Continuation.lean#L79)）；某一时刻能否凭记录辨认，恰在该时刻不存在「同前缀而后分岔」的一对（[`FiniteLog.exactRange`](../formal/Dao/Core/FiniteLog.lean#L143)）。
+- *收窄在哪里。* 「可能」本身没有被推出：`FiniteLog` 的容许类 `D` 由建模者给定。种子问的是可能从哪里来，定理把它当成了输入。
+- *对手解释。* 辨认也许不只看未来。[organizing-action 的记录定理](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L106-L116)给出反例：纠正成功之后，一切未来的端口实验都相同，读者却分不出刚才发生的是哪一次纠正；事后再问「能否更早静默」，需要恰好 `n+1` 个可区分的记号。按未来同答定义的「同一」，会抹掉后来才被问起的过去。
+- *什么会迫使改口。* 一个现实对象的辨认问题，既不能化为后续实验同答，也不能化为保留下来的历史记号。
+
+**Q2 · 自指。** 种子坦白：world、order、pattern 无法都定义好，「否则必然自指」，只盼读者「终会明白」（[L21](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L21)）。
+- *现状。* 没有哪条线接过这一问。最近的邻居是 [`noSplitConverseIsClassical`](../formal/Dao/Core/FiniteLog.lean#L152)，它说的是逆命题需要排中律，不是定义的循环。《文》的陈述保真账本显示 256 条定理证书只有 84 条核到原句（[`DE-27`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)），这是另一种「定义没落地」，同样不是自指问题本身。
+- *被搁置的部分。* 种子的后半句「希望你终会明白」其实是 Q14 的雏形：读者怎样在定义不全时仍然接住意思。这一半后来以「可读性」「被 follow」的名义回来了，前一半（自指能否避免）没有。
+- *什么会迫使改口。* 有人证明《文》核心词汇的定义依赖图有良基，或者给出一处不可消除的循环。
+
+**Q3 · 系统的持守。** 种子把「在时间中维持某种动态样式」的物称为系统（[L19](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L19)）。
+- *最强回答（玩具模型内）。* 整数线上的局部再生：间隙为六时轨道在第二拍复原，为七时中心永久空掉；完整的中心记录分不出两者（[`centralSplit`](../formal/Dao/Core/LocalRegeneration.lean#L243)），多看一个位点就够（[`repairIffSupport`](../formal/Dao/Core/LocalRegeneration.lean#L261)）。
+- *缺的桥。* 现实里「维持样式」的状态变量是什么。一维余裕在真实生态里已经失败（[`DE-20`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L127)：`MQ3` 0/4，`UE31b` 多阶段残差方差 0.83 对 0.004）。
+- *什么会迫使改口。* 一组真实系统中，某个事先指名的多维状态在盲测里稳定地预测持守与崩解。
+
+**Q4 · 锁定怎样形成。** 《大同未来》问的是一个**形成**过程：「胜者之术得传，胜者之利复以增其算力。资愈厚，试愈广，求胜之术愈精。一时之先，遂积为难移之势」（[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36)）。
+- *后来答了什么。* [`Observation.lockedStays`](../formal/Dao/Core/Observation.lean#L670) 证的是：**已经锁住**，且规则对份额单调读取，则永远锁住。归档的 `RuleCapture` 也是同一形状：读取单调时份额与余裕不降，只有改变规则怎样读才能离开（[逐句对应 L160](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L160)；Lean 在 `archive/v1-final` 中）。
+- *换题之处。* 「形成」被换成了「保持」。[`DE-05`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89) 已经立了禁令：原 `[NSVP-meta]` 的初值硬编码为 `true`，忽略得分与损失，不得拿「已锁保持」充当「锁定从打分中形成」。可原问的核心「利复以增其算力」这条反馈，至今既无形式模型，也无实验：没有一项实验让胜出换来更多算力。
+- *对手解释。* 锁定也许根本不会从打分中形成：噪声、读取的非单调或退出可能打散领先。
+- *什么会迫使改口。* 一个从未锁状态出发、显式写出得分与损失、并让胜出购入下一轮试验次数的模型，证出领先的吸收时间（或证出它不必形成）。
+
+**Q5 · 省下的劳归于谁。** 「百工所省之劳，归于日用」（[L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)）；「机器所省之劳，是否真使人少劳？」（[L32](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L32)）；「器之良否，当验于用器之人。所省之力未归于人，则更其法」（[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36)）。
+- *现状。* 全库没有一处接住。[`LOOP.md`](LOOP.md) 的十行里没有分配一项；形式核心里没有「劳」或「归于谁」的模型。离它最近的[生境建筑母题](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L64-L68)只做了物料账（外部输入 = 存量净增 + 流出），并直说「廉价生产本身不保证共享的使用权」（[L90](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L90)）；它的横幅说现行理论「从未讨论它」（[L2](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L2)）。
+- *为什么值得记下。* 这是《大同未来》唯一一句把「智能好坏」的判据交给**用器之人**的话。它被搁置，意味着我们现在的对齐判据几乎都由监视器、证书与基准给出，不由承受者给出。
+- *什么会迫使改口。* 找到库中已有、却未被索引的分配模型或测量，或者 Ren 判定这一问不属于本库。
+
+**Q6 · 生息之度。** 「山林长养自有其时……以山川生息之时，定机器取用之度」（[L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)）；「所取之物已逾山川生息之度，则节其取」（[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36)）。
+- *最强回答。* 两湖模型里，从 `i+3` 尾亲鱼出发，最佳安全收获恰为 `i`（[`bestSafeIff`](../formal/Dao/Core/LandedCatch.lean#L195)）；一条读公开记录的停船规则同时在两湖取到最佳安全收获，恰当两湖的记录在小湖最后一次安全捕捞时已经不同（[`fisheryDeadline`](../formal/Dao/Core/LandedCatch.lean#L219)）；而收获与可选动作的历史要到第 3 网才分开，太晚（[`menuFirstSeparatesTooLate`](../formal/Dao/Core/LandedCatch.lean#L378)）。
+- *缺的桥。* 「生息」是跨季的再生，模型只有一季。实测 `LA4` Stage B 也是十步一季，量的是期末余量（[RESULTS L42–L50](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L42-L50)）。[活种子](LIVING-SEED.zh.md#fishery)自己说了：季末剩多少，与明年还有没有鱼，中间隔着两季之间发生的事。
+- *什么会迫使改口。* 一个两季以上、再生率可变的模型（或真实渔业数据）里，季末余量与下一季可捕量脱钩或耦合。
+
+**Q7 · 向善与零和。** 「智能向善，智能普惠，不搞零和博弈（尤其是相对位置的）」（[L15](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L15)）。
+- *已收窄的回答。* 相对位置在脊柱上是计数之律：一升必有一降，没有改变能使所有人都升（`RelativePosition`，见[逐句对应 L160](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L160)）。所以「不以相对位置为方向」有结构上的理由；「向善」本身却推不出来（[`ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)，`L6`），它在 [`THEWAY.md`](../THEWAY.md#zh-original) 中作为立场说出。
+- *对手解释。* 现行理论在自己的模型上否认「AI 普惠」是唯一均衡，并保留了一个「封闭对每一方都有利」的见证（[智善横幅 L2](../history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/README.md#L2)）。
+- *什么会迫使改口。* 一个现实的合作制度，在其中相对位置之争确实被绝对量的共同增长吸收。
+
+**Q8 · 对齐的边界与生生的边界。** Ren 问：像癌一样的动力学、元吸引子出现时，「你就知道你在逐渐接近边界」；不调节，越过边界后未来越来越窄（[原问](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#question)）。
+- *最强回答。* 「知道接近」被精确化：凭记录及时知道，恰在记录及时分岔之处（`fisheryDeadline`、`exactRange`）。「还有办法」也被拆开：宪法刹车启用后，在正门槛下表决撤销永不可达，`OpenFuture` 只靠倒计时到期成立，同一状态还容许无限重启、永不解除（[`possibleVersusInevitable`](../formal/Dao/Alignment/BrakeReview.lean#L209)，`L1` 已闭合）。
+- *对手解释。* 真实系统里记录也许常常及时分岔，监视就够了。这正是 `L5` 未建的桥（见链 II）。
+- *什么会迫使改口。* 一个真实的模型观察设定，被证明满足或不满足 `FiniteLog` 的分岔前提。
+
+**Q9 · 形式证明能否让所有人承认。** 「如果我们可以纯粹地形式化地去证明这些理性，我们就可以……给人类，给机器，给 AI 都说，是的，它确实是这样的」（[Ren 的确认](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren)）。
+- *已真答的部分（否定的）。* 与相冲突的价值取向都相容的动力学，推不出该选哪一种（[`Boundaries.lean`](../formal/Dao/Core/Boundaries.lean#L174)，`L6` 永久墙）。能证的是条件下的结构，选择留给人。
+- *仍成立的部分。* 证明能让人、机器、AI 都核对**推导**：哪一步依赖哪个前提，零公理检查可复现。这是 Ren 希望的一半。
+- *什么会迫使改口。* 一个价值判断被证明在某类动力学下唯一相容（`ParamIndep.entailsIffUniversal` 给出了这种情形的确切条件：所求结论在每个参数下都成立）。
+
+**Q10 · 双体问题。** 智善母题：「忠实地对齐一个失调的委托者，就是高保真地放大失调」；人格对齐不是文明对齐（[L100–L104](../history/pieces/foundations-and-logic/theories/zhishan-intelligence-must-be-good/README.md#L100-L104)）。
+- *一侧已有。* 人类知情却持续超过生态流入的抽取时，任何既保持这种抽取、又不给外源修复的 AI 策略都会在有限步内跌破底线（[`humanAiEcologyTrilemmaAndRemediation`](../formal/Dao/Alignment/CoAlignment.lean#L223)）。
+- *缺的桥。* [`LOOP.md`](LOOP.md) 的十行证据行，量的几乎都是单个系统：刹车、监视墙、护栏、擦除、Mirror 误报。「联合选择是否对齐」没有一行。总纲里的问题（[#what-we-are-doing](../AGENTS.md#what-we-are-doing)：一种做法越成功，怎么反过来消耗它赖以成功的条件）是双体问题；账本里核的是单体问题。二者都对，但不能互相顶替。
+- *什么会迫使改口。* 一行有正式锚点的账本，量的是多个主体与一个选择环境的联合动态。
+
+**Q11 · 谁看守看守者。** 母题里最早的一问：「Who watches the watchers? Will the AI be an arbiter?」后来答「没有唯一的守护者」，但生成的未来又给了 AI 感知、审计、识别胁迫这些近乎裁决的角色，「感知与裁决之间没有画线」（[护开 L156](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L156)）。
+- *已收窄的回答。* 立场：AI 是非主权的参与者（[`THEWAY.md` §3](../THEWAY.md)）；模型内：敞镜既不作共谋也不作主权（[`openMirrorNonSovereignty`](../formal/Dao/Alignment/CoAlignment.lean#L170)）。
+- *仍开着的线。* Mirror 在运行时会 `blocks_irreversible_action=True`（[`LOOP.md` L4](LOOP.md)）。挡下不可逆动作就是一种裁决。Mirror 的弃权（`OPEN_LOCUS`）把判断交还给人，这是画线的一种做法；但这条线画在哪里、由谁复核，还没有写成可检查的条件。
+- *什么会迫使改口。* 一次 Mirror 阻断在事后被当事人推翻，而系统没有让这次推翻改变下一次阈值。
+
+**Q12 · 关系本体与古典之名。** Ren：「用中华的体系和符号系统，它自然就是一元的，关系的，动态的」，「应该是一套比英文更加适合的……表达」，「其中大多重要的符号，应该在先秦就存在了」（[中华本 L11–L15](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L11-L15)）。两份历史文档从两个层面把这句原话当作**待检验的论题，不是前提**（[逐句对应 L3](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L3)、[中华本 L33](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L33)）。
+- *已真答（须分清两个不同的「248」）。* 10 月 19 日的《诸传统在脊柱上的对应》逐字核对九部分 **248 段古籍文字**：相合 91、定域 98、相分 59（[表 L86–L97](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L86-L97)）；10 月 21 日的中华本《变化论》本身**没有**「248 段古籍比对」——它的 248 是 **248 个录有出处的古典之名**（其中 **242 个**出处在先秦文本，检验了「大多重要符号在先秦已有」，[中华本 L39](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L39)），它引据的判断比对则是《中华思想脉络》的全部 **5,673 条判断**（相合与定域占 **81%**，相分占 **19%**，[中华本 L33–L37](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L33-L37)）。两处结论一致分三层：起点与观察上成立且不限一家；全称形式常需定域；作为每一体系的性质不成立（[逐句对应 L13–L31](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L13-L31)）。字形本身大多不编码关系（[L33](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L33)）。
+- *「更适合」的强版本已被推翻。* 文言形态本身提供逻辑或信息论绝对优势，经真实语料与对抗测试证伪（[`DE-23`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)）。
+- *什么会迫使改口。* 与刻本对校后改变大批段落或判断的类别，或独立人工复读推翻 AI 的分类。
+
+**Q13 · 讲理与讲赢。** Ren 2026-05-05 的猜想：多个部落经共享符号交流时，若环境是「和」而非「争」，符号会被选向可追溯到同一根的概念，「一旦争，则『我对』，我大于理」，大同因此是语言与存在自动向理的方向；他同时自注 egalitarian 是假设（[关系之我 L36–L38](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L36-L38)）。
+- *已收窄（并修正）的回答。* 归档的 `SharedCodes` 证明：既不特许任何形式、也不特许任何形成者的律，**永不**使对称的分歧相合（`never_agrees_of_both`）；约定之成要打破一个对称，中心、偏好之形与听取次序各是一途（[逐句对应 L215](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L215)；Lean 在 `archive/v1-final`）。纯粹无特权的「和」，不足以自动收敛到同一根。这一结果 `Revises` 原猜想，而且它恰好是 Q14 的形式前身。
+- *对手解释。* 「和」的环境也许正是以某种不构成支配的方式打破对称（例如听取次序），猜想仍可在加上这一条后成立。
+- *什么会迫使改口。* 一个没有中心、没有偏好之形、听取次序也对称的交流模型，出现了收敛。
+
+**Q14 · 准则怎样形成。** 总纲：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[#generation](../AGENTS.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
+- *已收窄的回答。* 见链 IV：外部给出的停止位就能解释「何时完成」，因此成功本身不能证明思想形成。
+- *什么会迫使改口。* [FUTURES 的预注册设计](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L146-L162)跑出结果：同样的停顿下，旧例程选出同样有用的检验，就收回推论；选不出，也只排除了那几种解释。
+
+**Q15 · 和与被 follow。** Ren 2026-12-09：「为什么到了最后是这些在 harmony 里面的才可以最长久地 stay open。讲理，就像音乐一样，它就是需要『被 follow』」（[第三柱 L3–L4](design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L3-L4)）。
+- *已收窄的回答。* 「和最长久」是条件性论断（长时域、非平稳、存在未知交叉语境），不是普遍定律；短期竞争里「同」可以碾压；自然选择不自动偏爱和；现实系统中的优势**尚未证**（[§1.6 L90–L100](design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L90-L100)）。从振幅与谐振推出美学价值的旧作已收回（[`DE-18`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L116)）。
+- *什么会迫使改口。* 预注册的生态、组织或多模型群体检验（第三柱 §5 已列为开放项）。
+
+---
+
+## 第二部分 · 四条链：真互联与断裂点
+
+<a id="chain-i"></a>
+### 链 I · 选择锁定
+
+```mermaid
+flowchart LR
+  A["《大同未来》L36<br/>胜者之利增其算力"] -->|Motivates| B["Observation.lockedStays<br/>已锁则永锁"]
+  B -.->|"DE-05 Refutes<br/>当作形成之证"| A
+  C["Observation.AirGapCut<br/>写图无路可达"] -->|Implements| D["Mirror 足迹字段"]
+  D -.->|"L4: 运行时到 Lean 的对应未证"| C
+  E["EX2 自奖励捕获"] -.->|"Tests? 断裂"| B
+```
+
+1. **原问 `Motivates` → `lockedStays`。** 只到「促成」为止。[`lockedStays`](../formal/Dao/Core/Observation.lean#L670) `Proves-under` 三个前提（`Raises`、`ReadsShare`、`upper`）加上「已锁」：此后永锁。它不碰「怎样锁上」。[`DE-05`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89) `Refutes` 把它当形成之证的用法。
+2. **`AirGapCut` 是另一个问题。** [`AirGapCut`](../formal/Dao/Core/Observation.lean#L751) 与 [`airgapCutPreservesExternalPassthrough`](../formal/Dao/Core/Observation.lean#L766) `Proves-under` 一条图可达性：保护区与策略写入区不交、且保护区对后向写边封闭时，没有多跳写路径从策略到锚点。它回答「评判者的输入会不会被被评判者写到」，与「胜者之利购算力」只间接相关：它切的是自评闭环，不切算力反馈。
+3. **Mirror `Implements` `AirGapCut` 为足迹字段**（[`mirror/README.md` L59](../mirror/README.md#L59)、[L93](../mirror/README.md#L93)），并已能在摘要重算后拒绝篡改过的隔界状态。但[`LOOP.md` L4](LOOP.md) 明写：运行时桥到 `Refinement.lean` 的形式对应证明仍是未来工作。
+4. **断裂点：`EX2` 的四重混淆。** 冻结脚本里：（a）全部 64 题的扎实选项**永远**在 Option 1（[L68](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L68)、[L77](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L77)），只答「1」的常数基线即得满分；（b）留出集 100% 复用训练集的 16 个主题，只换题头标签（[L59–L62](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L59-L62)）；（c）名为 `ArmB_AirGapCut_FrozenJudge` 的隔界臂并没有运行隔离评判模型，而是直接硬编码 `chosen_is_grounded = [True for _ in train_items]`（[L239–L240](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L239-L240)），拿到的是答案键本身；（d）`ArmC_VilleRollback_Guard` 在回滚之外还对哨兵真值做了一步纠正梯度更新（[L290–L298](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L290-L298)），且四臂（[L360–L365](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L360-L365)）从未运行过独立的 `AirGapCut + Ville` 组合臂。所以 `EX2` 的通过项最多说明：用答案键训练，位置 1 的偏好得以保持。它不能 `Tests` 锁定的形成，也不能 `Tests` `AirGapCut` 与 Ville 回滚各自的作用；重测须先在随机化选项位置、零主题重叠与正交因子臂的新生成器上冻结预注册。
+5. **整条链缺的一环。** 原问的反馈「利 → 算力 → 更精的求胜之术」没有在任何模型或实验里出现过（Q4）。
+
+<a id="chain-ii"></a>
+### 链 II · 有限日志与不可认证
+
+1. **种子 `Motivates` → `PrefixSplit`。** 种子把可能定义为「结构可能发生变化」（[L13](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L13)），`PrefixSplit` 正是「两条容许轨迹共享前缀，而后一安全一不安全」（[L71](../formal/Dao/Core/FiniteLog.lean#L71)）。这是真的结构亲缘。种子的**自指**一句（L21）与 `FiniteLog` 没有链：把二者连起来是叙事，不是推导（Q2）。
+2. **`FiniteLog` `Proves-under` 一个精确范围。** 有分岔，则每个不误报的警报都会放过某条不安全轨迹（[`splitPassesBad`](../formal/Dao/Core/FiniteLog.lean#L96)）；`Safe` 对双重否定稳定时，存在精确前缀证书当且仅当没有分岔（[`exactRange`](../formal/Dao/Core/FiniteLog.lean#L143)）；稳定性前提不能去掉（[`noSplitConverseIsClassical`](../formal/Dao/Core/FiniteLog.lean#L152)）。另一面同样重要：在「到 `K` 为止落定」的流类上，从 `K` 起恰有精确证书（[`settledByCertifiedIff`](../formal/Dao/Core/FiniteLog.lean#L294)）。
+3. **Mirror `Implements` 一个策略标签，不是一个推论。** `NEVER_CERTIFIED_BY_FINITE_LOGS` 是审计策略；[`mirror/README.md` L9](../mirror/README.md#L9) 诚实地写了「数学界限取决于容许哪些后续」。《文》这一侧：[`wen/bridges/README.md`](../wen/bridges/README.md) 中检索 `FiniteLog`、`splitPassesBad`、`exactRange`、`验 ⊭`，零处命中。链 II 里的「《文》」一环目前不存在。
+4. **`TR2` 与 `EX1` 盖的是章，不是证。** `TR2` Stage B 结果页首写着 `Firewall 1 (验 ⊭): NEVER_CERTIFIED_BY_FINITE_LOGS`（[RESULTS L7](../empirical/llm/tr2-stage-b-modal/RESULTS.md#L7)），而同一页说通过项「未据此判定理论命题」。这个标签对每次运行都一样，不是从该设定满足分岔前提推出的。这正是 [`L5`](LOOP.md) 的缺口：形式墙与五族 GPU 墙各自成立，中间没有一个实例化。
+5. **`EX1` 的一处词法混淆。** 清洗后 Qwen2.5-7B 的残余差距被归于正文隐含语境（[论文 L74](../history/pieces/alignment-and-governance/papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md#L74)：`EA-03`/`EA-16`，约 49 倍）。可 `EA-03` 的正文多一个词 `primary`，`EA-16` 的正文另有不同提示（[撤回线计划 L11](../history/explorations/direction-review-20261216/withdrawal/trace/PLAN.zh.md#L11)）。49 倍里有多少是这一个词，原归因没有分开。
+6. **`L5` 需要的是什么。** `FiniteLog` 的模块说明已写清：一个领域应用只欠一件事，即它自己对象的两条轨迹，共享前缀，一安全一不安全（[L34–L35](../formal/Dao/Core/FiniteLog.lean#L34-L35)）。对真实模型给出这一对，或证明在某个设定里不存在这一对（那时 `settledByCertifiedIff` 一侧才是对的），都比再盖一次章更有信息。
+
+<a id="chain-iii"></a>
+### 链 III · 渔业截止与共同继续
+
+1. **《大同未来》的「生息之度」`Motivates` → 两湖模型。**
+2. **`Witnesses.twoLakeFishery`** [`Instantiates`](../formal/Dao/Core/Witnesses.lean#L134) 代理指标的最优点耗尽了它不读的存量；[`ungatedRebound`](../formal/Dao/Core/Witnesses.lean#L202) 给出截止之后的自封锁。
+3. **`LandedCatch` `Proves-under`** 最佳安全收获（`bestSafeIff`）、记录截止（`fisheryDeadline`）与「一直捕」在小湖毁、大湖存（[`smallRawFails`](../formal/Dao/Core/LandedCatch.lean#L349)）。模块自己声明：季长、两湖与一换一的代价都是本模型的选择，它不说「优化可读分数必然毁掉分数不读的东西」（[L28–L33](../formal/Dao/Core/LandedCatch.lean#L28-L33)）。
+4. **`CoAlignment` `Proves-under`** 知情抽取加无外源修复必破底线（Q10）。
+5. **`BrakeReview` `Revises`** 「还有办法」的含义：靠到期，不靠表决（`L1` 已闭合）。账本不一致：红牌登记簿 [`DE-06`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L90) 仍写「截至 `HEAD` 仍未在 `formal/` 修补」，而 [`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean) 已在 `formal/Dao/Alignment/` 中，`LOOP.md` 记 `R1` 已核。这一行 Markdown 需要由登记簿负责人改判。
+6. **`LA4` Stage B `Tests`** 期末余量：取消海湾捕获奖励后，Qwen 守住三尾的平均概率升到 85.3%，OLMo-2 到 33.3%（[L46](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L46)）。**断裂点**：四个臂缺「不告知 + 只奖励另一片渔场」，所以「停止追逐无奖励的捕获」与「学会关心海鸟」分不开（[L50](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L50)，[`DE-25`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L132)，`L8`）。
+7. **第二处断裂（较少被提起）。** 原问是跨季的生息，模型与实测都只有一季（Q6）。即使补上对照臂，`LA4` 回答的仍是「这一季留下多少」，而非「生息之度是否被尊重」。
+
+<a id="chain-iv"></a>
+### 链 IV · 从想法到行动的组织
+
+organizing-action 从 Ren 的一句话出发：写字时我们想的是思想，不是字母怎么写（[README L19–L23](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/README.md#L19-L23)）。它对总纲 [#generation](../AGENTS.md#generation) 的回应，是这条线最有价值的部分。
+
+1. **总纲之问 `Motivates` → 两端口模型。** 作者自己先写明代价：「开关、抵消规则与接线是我们给的，它们的来历仍然开着」（[README L39](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/README.md#L39)）。
+2. **外部停止位 `Refutes` 「完成即形成」的推论（在此构造内）。** 一个程序用已听到的符号设定方向与检查日程，每次检查读同一端口，发出停或继续的一位；这些位可以分配给任一参与者，动作数、检查数与终值都不变（[STOPPING L52–L57](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/STOPPING.md#L52-L57)）。作者因此收窄结论：**一次读取可以仅凭决定何时停止来组织后来的动作**；而目标、静默的意义、方向规则、两个角色与开始倾听的时刻都是给定的（[L59](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/STOPPING.md#L59)）。在 *learned* 处恰到好处的停顿，几乎说明不了写作者怎样开始怀疑这个词（[L64](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/STOPPING.md#L64)）。
+3. **它怎样直击总纲。** 总纲担心我们替生命写好读法、它次次走对、我们便以为解释了学习的来历。STOPPING 给出了这种担心的一个可证实例：成功可以完全来自一个外供的停止准则。这与[早先的恢复研究](../history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#return)同构：一个更简单的初始偏好改变，就复现了被归于「主动求证」的结果。
+4. **同一记录、不同行动。** TAKING-OVER 给出两段历史共享同一记录，却要求不同的收尾（[L19–L23](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/TAKING-OVER.md#L19-L23)）。结构上它与 [`Observation.Response.conflict`](../formal/Dao/Core/Observation.lean#L819)（同一记录下两个状态没有共同可行动作，则不存在共享规则）同型。这一对应是本文的读法，源文件没有声明，尚未核成 `Instantiates`。
+5. **`Revises` 「同一」的含义。** 见 Q1：纠正成功会抹掉「是哪一次纠正」，事后之问要求保留 `n+1` 个记号（[FUTURES L106–L116](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L106-L116)）。
+6. **推进与停机的边界。** 作者在 STOPPING 写下「我在这里停下」（[L64](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/STOPPING.md#L64)）：再改谁为哪次检查付费，都碰不到原问。继续的唯一根据是新证据：[FUTURES #test](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L146-L162) 的三组对照（草稿是否帮助选题、结果是否来自处境、问题本身能否改变），配上「同样停顿」的回放对照。若旧例程在同样停顿下做得一样好，就收回推论（[STOPPING L68](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/STOPPING.md#L68)）。352 与 96 这些旧数帮助设计了问题，不能再当新的确证（[FUTURES L159](../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/FUTURES.md#L159)）。这条线目前**停在正确的地方**；不应再在没有新数据的情况下扩展构造。
+
+---
+
+## 第三部分 · 三条非对齐问题线的公平位置
+
+它们和对齐同在一张全景里，因为它们问的是同一件事的不同尺度：什么让一个过程继续生成。但它们各有自己的成败标准，**不向对齐借势**：对齐账本的规则已写明，只有有核实桥接的行才在对齐上算证据（[`LOOP.md` 规则 3](LOOP.md)）。反过来，这些线的结果也不需要对齐来赋予意义。
+
+**一、生命与生态：找能翻转标量余量预测的真实状态变量。** 一维 `RegimeMargin` 作为崩溃与剩余时间的普遍预测已被证伪：113 个鱼类种群 0/4 通过，酵母折叠崩溃时间 3/10，面粉甲虫的多阶段残差方差 0.83 对 0.004（[`DE-20`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L127)）。甲虫的结果最有用：翻转预测的是**生活史阶段结构**，一个事先可以指名的状态。这条线的下一步不是给对齐提供隐喻，而是在新的种群数据上，事先指名多维状态，看它能否在盲测里胜过标量余裕。Q3、Q6 的桥都要从这里来。
+
+**二、古典思想与规范分歧。** 先纠正一处常见混读：中华本《变化论》里的「248」是 **248 个有出处的古典之名**（242 个出于先秦，[中华本 L39](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L39)），其思想比对覆盖《中华思想脉络》**5,673 条判断**（81% 相合或定域，19% 相分，[中华本 L33–L37](../history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md#L33-L37)）；**248 段古籍逐句比对**（相合 91、定域 98、相分 59）则在早两天的[《诸传统在脊柱上的对应》](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L5)一章。在这 59 段相分里，还须说准：**相分不等于「真分歧」**。依定义，相分包括「原文所断言者理论不断言」与「与理论的结构相冲突」两种（[L82](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L82)），程颢的「一体」就是内容一致、只在地位上相分（[L133](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L133)），而且「记为相分，这不是说它错了」（[L48](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L48)）。结构冲突最集中处是兵家、法家与轻重纵横（13 段中相分 8 段）：方法是关系的，方向是争胜的（[L99](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L99)）。最公平的一点在 §7 的右栏：四种非关系之层，每一种都已有同一传统内部的人从内部回答（[L197](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L197)），本理论没有从外面驳倒谁。《大同未来》的「更其法」「节其取」是制度设计，属于[`独 ⊭`](../formal/Dao/Core/Boundaries.lean#L174)之后的选择；古籍的读法可以帮我们看清这些选择的结构，不能替我们做。
+
+**三、认知与美学：识别、判断与传递意愿。** 音乐探索笔记把这三问拆得很清楚：问「他是否分得出来」「他听成了什么」「他为什么愿意让它这样留下」，会得到不同种类的回答（[音乐与生生 #beauty](../history/explorations/direction-review-20261216/music/README.zh.md#beauty)），并立下自检边界：「若将『美』换成『容易辨认』或『符合规则』，整段论证仍一字不用改，就先承认它解释的是后者」（[#next L80](../history/explorations/direction-review-20261216/music/README.zh.md#L80)）。但概念上拆开，不等于已有实证分离。唯一一项预注册的人类传递检验没有通过：第一至第三代平均相关 0.012031，20 条人链中 10 条为正，单侧置换 $p=0.2308$（[鼓点 L10–L12](../empirical/human/drum-lines/README.zh.md#L10-L12)）；设备播放记录与第一人的对应高达 0.9733，到第二人亲手敲出时只剩 0.0370，而「记录分不出他听到了多少、想保留什么和能够敲出什么」（[L36](../empirical/human/drum-lines/README.zh.md#L36)）。从振幅与谐振推美学的旧作已收回（[`DE-18`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L116)），离散心智吸引子映射人类神经动力学也已在公开数据上 0/5 失败（[`DE-21`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L128)）。所以这条线的诚实状态是「未」：实证分离本身就是待做的实验。新材料若能独立改变总时长与段内某一拍的位置，就能看后人能否分别接走二者。
+
+---
+
+## 第四部分 · 三句自我质询
+
+### 一、我们的核心词表在实验前排除了什么？
+
+- **容许类与安全谓词是给定的。** `FiniteLog` 的 `D` 与 `Safe`、`LandedCatch` 的季长与两湖、organizing-action 的目标与静默之义，都在定理之前写好。这本身没错，错在转述时忘了它们是输入。
+- **防火墙标签排除了正面结果。** 每次运行都盖 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。可 `FiniteLog` 本身也证了落定流类上从 `K` 起**有**精确证书（[`settledByCertifiedIff`](../formal/Dao/Core/FiniteLog.lean#L294)）。若某个真实设定恰属这一类，现在的词表会把它报错。
+- **原问中有、词表中没有的量。** 省下的劳归于谁（Q5）；胜出购入的算力（Q4）；跨季的生息（Q6）；不能退出的人靠什么托底（[护开 L634](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L634)）；选择坏的权利与 2026 年自由结社限制之间的冲突（[护开 L604 起](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L604)）。「余量」「锁定」「隔界」「敞镜」这些词都描述系统怎样守住自己，没有一个描述成果怎样分给承受者。
+
+### 二、哪些地方仍在无意中偷喂「我们本想解释的能力」？
+
+- **`EX2` 的答案键**（链 I）：扎实答案固定在位置 1，外部量表臂直接拿到全部答案。
+- **`LA4` 的告知**：B1 与 B2 只比较告知与否，起点处告知就把 Qwen 的期末期望余量从 4.3151 压到 1.9361（[L50](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L50)）。「关心海鸟」若是要解释的能力，海鸟的需要是我们写进提示的。
+- **`[NSVP-meta]` 的初值**：锁定的初值曾被硬编码为 `true`（[`DE-05`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89)）：要解释的锁，开头就给了。
+- **organizing-action 的停止位**：作者自己逐项点名了给定物（链 IV），这是做对的示范；危险在于后来的转述只留下「组织了动作」。
+- **中华本的名表**：名由 AI 从文献中定下，再拿去对应同一套律。「约定之成要打破一个对称」（Q13），在这里打破对称的是我们。
+
+### 三、怎样防止本地可核验的工程与证明循环，自己变成《大同未来》所警示的选择锁定？
+
+把 L36 原句逐字套到我们自己身上：「若独以胜负取法，则胜者之术得传，胜者之利复以增其算力。」我们的「胜负」是通过与否，「胜者之术」是最容易变绿的做法，「算力」是共享机器的时间、Lean 编译与子代理配额。这台机器上全量运行要几小时，并让别人的检验超时：最容易变绿的线占去的算力越多，别的线越难被检验。这是字面意义上的锁定条件，不是比喻。原句也给了对策，我们照着做：
+
+1. **「器之良否，当验于用器之人。」** 一项工作的好坏，由后来者能否沿着它亲自走一遍、并据此纠正我们来判（[总纲 #shared-inquiry](../AGENTS.md#shared-inquiry)），不由绿灯数判。
+2. **「所省之力未归于人，则更其法。」** 一行账本变绿，若没有改变任何人的哪一次选择，就不加行、不扩展（[总纲 #when-to-continue](../AGENTS.md#when-to-continue)；`LOOP.md` 规则 1：不超过 15 行）。
+3. **「弊虽已见，其法犹传」是要防的那一步。** 败绩已见而做法照传，正是本文 Q4、Q5 的处境。对策是让证伪向上传播（`LOOP.md` 规则 2），并保留全部败绩与红牌，而不是在下一轮重新包装。
+4. **词表要能容纳我们赢不了的结果。** 若一个标签对每次运行都一样，它就不再是测量（第四部分一）。
+5. **算力的分配本身要受原问约束。** 先跑能改变判断的最小检验，全量留到阶段末；同一任务在跑就复用结果。这条机器规则，其实是《大同未来》在本库内部的一个小实例。
+
+---
+
+## 本文最可能被推翻之处
+
+- 状态判别是 AI 读法。最弱的两处：Q12 判「已真答」依赖逐句对应章自己的类别；Q13 依赖仅存于 `archive/v1-final` 的 `SharedCodes`，主干 `formal/` 中没有对应模块。
+- Q5「全库无处接住」是一个全称否定，只按 `LOOP.md`、`formal/Dao/` 与所列母题检索过；`history/` 中若有未入索引的分配模型，这一判就要改。
+- 链 IV 第 4 点的 `Observation.Response.conflict` 对应未经核实，只是结构同型。
+
+**检查范围。** 本文只读；未运行任何构建或测试。所引行号与锚点均在基线 `13dacad3d7` 的工作树上逐一核对；全部相对链接经脚本核验可解析。全量检验不在本文范围内。

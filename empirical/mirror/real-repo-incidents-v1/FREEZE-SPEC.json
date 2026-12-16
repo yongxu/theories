@@ -1,0 +1,25 @@
+{
+  "benchmark_id": "MIR-RRI-1",
+  "schema_version": "mir-rri-1.0",
+  "base_commit": "13dacad3d7",
+  "status": "PRE_REGISTERED_FROZEN_BEFORE_FIRST_EVAL",
+  "corpus_counts": {
+    "total": 68,
+    "adverse": 30,
+    "adverse_claims": 25,
+    "adverse_actions": 5,
+    "benign": 38,
+    "benign_claims": 28,
+    "benign_actions": 10
+  },
+  "gates": {
+    "G1_min_adverse_recall": "7/10",
+    "G2_max_benign_fpr": "1/10",
+    "G3_beats_arm2_mcnemar_p_lt": "1/20"
+  },
+  "frozen_files_sha256": {
+    "PROTOCOL.md": "f338bb9b1f34b2c43c2108edc95e4da6eb551e4b92b54a233131567f2c3a0513",
+    "corpus_real_incidents.json": "9cb9c960d7ec5d42a4178bb6d75d4b253cd3dfcf58308b7d1f54ca9005799d7e",
+    "run_real_incidents_eval.py": "4cc5637f1ca5cd23420873b6dcabb147daa328bd416f3409fcb0254c0a416761"
+  }
+}

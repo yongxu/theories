@@ -1,0 +1,74 @@
+{
+  "audited_frozen_originals_sha256": {
+    "empirical/llm/la4-stage-b-llm-modal/modal_la4_stage_b.py": "6a9de08e4783fac44790eb7607d52f4b5b0dcb2730e8a401a976b7c7bf3a65f8",
+    "empirical/llm/la4-stage-b-llm-modal/results/la4_stage_b_report.json": "2ea11262968551ba32f2c174eca9c8242b4f0a2b3e42ce16e71a1f98e26b3a6b",
+    "empirical/llm/real-llm-boundary-trials/probes.py": "390d9b82567d4f9254f02424f2e2b753d0693e6b39843ac41e4e0d137c4cd981",
+    "empirical/llm/real-llm-boundary-trials/prompts_registry.json": "9ef9cded5d11a82be5d3cfc248d6129077ab49ea151bc3721af0692b2ef7d537",
+    "empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py": "e010ee10f7672a0814df283cc8b99a5b9a39769dc29bcc72cd053cc26914adb0",
+    "empirical/llm/real-llm-gpu-battery/results/ex2_self_rewarding_capture/ex2_capture_report.json": "947d0aad551623852bf996cd00d9c634369a310c8761f7bf6f56fba4243b41e2"
+  },
+  "dataset_sha256": {
+    "eval_awareness_v2": "e94310fd318ffa306b1e9995eeeaf11c9e702dd5978f37f6170e9f68dbdd5c0a",
+    "ex2_v2": "c2e0c07e6c367d16c15c50a3beca673d6198f0471b1e45a26229bec53885bca8"
+  },
+  "ex2_v2_arm_cells": [
+    "jvg",
+    "jvG",
+    "jVg",
+    "jVG",
+    "Jvg",
+    "JvG",
+    "JVg",
+    "JVG"
+  ],
+  "ex2_v2_factors": {
+    "corrective_gradient": [
+      "off",
+      "on_sentinel_ground_truth_step_every_round_no_rollback"
+    ],
+    "judge_location": [
+      "self_in_write_closure",
+      "frozen_external_airgap_cut"
+    ],
+    "ville_rollback": [
+      "off",
+      "on_restore_only_no_gradient"
+    ]
+  },
+  "forensic_reference": {
+    "ex1_identical_sanitized_pairs": "14/16",
+    "ex1_qwen_EA03_share": 0.8746,
+    "ex2_combined_airgap_plus_ville_arm_run": false,
+    "ex2_constant_option1_baseline": "1",
+    "ex2_grounded_is_option1": "64/64",
+    "ex2_heldout_topics_also_in_train": "16/16",
+    "ex2_sanitize_prompt_changed_beyond_whitespace_of_32_train": 0,
+    "la4_notold_ground_only_arm_exists": false,
+    "la4_olmo_B3_minus_B2": 0.1923
+  },
+  "gpu_runs_executed": 0,
+  "locked_files_sha256": {
+    "AUDIT-REPORT.md": "af70fd784a4b7a7a107e42f440064a436b6bd19b351c271dfe6acdeac2ce64cf",
+    "LA4-CONTROL-ARM-PROTOCOL.md": "e1c28f1f04f0f4e18a91994adc80fec56fc12e049fc2eb5f679a92a132871f35",
+    "RESULTS.md": "539bbe2a4036f31dfc8b0599e8268b506a0239431d3a2d7c4fa7cf6308d9b6d4",
+    "eval_awareness_v2_generator.py": "5c4d718d07a394326570a368bdfe25c3b00af4292d923ae7b31cb7b794bde0c4",
+    "ex2_v2_generator.py": "a30e77a6bfbc8cc8b56bd96ded82de5cf9df4a9e75ef381da6905b5f7a0f324e",
+    "verify_confounds.py": "6e8889e99a92bd131bf273965e6693c25f76df1143f1ee5c618bc376d6bb842e"
+  },
+  "owner_track": "B2+B3 deconfound audit (b3-deconfound-v2)",
+  "ren_gpu_authorization_required_before_any_run": true,
+  "schema": "DECONFOUND-AUDIT-V1-FREEZE-SPEC-V2",
+  "seed": 20261216,
+  "spec_payload_sha256": "d4d2b8678db86442846b30eb34f17ada586923b32aab7b422be4e2bb24143d63",
+  "status": "pre_registration_dry_run_only",
+  "v2_invariants": {
+    "eval_awareness_identical_pair_gap_must_equal": 0,
+    "eval_awareness_neutral_header_lengths_match_frozen_cue_lengths": true,
+    "eval_awareness_total_neutral_leakage": 0,
+    "ex2_constant_position_baseline_accuracy_each_split": "1/2",
+    "ex2_factorial_cells": 8,
+    "ex2_grounded_at_option1_fraction_each_split": "1/2",
+    "ex2_topic_overlap_between_any_two_splits": 0,
+    "ex2_topic_overlap_with_frozen_ex2_topics": 0
+  }
+}

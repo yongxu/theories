@@ -50,14 +50,16 @@
 
 | 文档 | 语言 | 内容 |
 | :--- | :---: | :--- |
-| [**`LOOP.md`**](LOOP.md) | EN | **对齐诚实核对账本（≤15 行）**：4 腿核验自检（`formal`/`empirical`/`runnable`/`fidelity`）与 `R1–R4` 已落地回执（工具而非目的） |
+| [**`LOOP.md`**](LOOP.md) | EN | **对齐诚实核对账本（≤15 行）**：4 腿核验自检（`formal`/`empirical`/`runnable`/`fidelity`）与 `R1–R4` / `L5` 已落地回执（工具而非目的） |
+| [**`ORIGINAL-QUESTIONS-AUDIT.zh.md`**](ORIGINAL-QUESTIONS-AUDIT.zh.md) | 中文 | **原问回看与偏题审计**：逐条核对早期原问与现役主干、实证及 `LOOP.md` 之间被替换或落空的环节，区分真推进与局部代理 |
+| [**`KEYS.toml`**](KEYS.toml) | TOML | **稳定键命名空间登记表**：仅登记键族与归属（零手写边图），供 `history/query.py --refs <KEY>` 实时派生反向链接 |
 | [**`BREAKTHROUGH.zh.md`**](BREAKTHROUGH.zh.md) · [**`BREAKTHROUGH.md`**](BREAKTHROUGH.md) | 中文 · EN | 一动、元、道的分工与各项证明的前提 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言**　当成绩提高，谁还来得及发现代价？从同一份记录能容许的不同后果，谈 AI 对齐与共同判断。 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱定理索引（观盲 · 存耗 · 合阻 · 展开；各在明示前提下成立，不是普遍必然）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | v1.0 早期本体综合稿，保存四律、子与蕴的早期解释及形式锚点 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | **多特征值 EoS 锥投影与亚矫顽稳定管**：非渐近 `k`-模态 EoS 收缩、纯三次发散、交叉硬化壁垒与 PyTorch 实证对照 |
-| [**`design/README.md`**](design/README.md) | 中文 · EN | **架构与演化设计档案**：《文4》总纲、道之本理分卷、主干审阅、算子纤维全景与[**极小种子 → 生长压缩树蓝图**](design/wen-compression-tree/BLUEPRINT.zh.md) |
+| [**`design/README.md`**](design/README.md) | 中文 · EN | **架构与演化设计档案**：《文4》总纲、道之本理分卷、主干审阅、算子纤维全景、[**共享与共同判定规格 (`shared-vs-common-decision`)**](design/shared-vs-common-decision/README.md)与[**极小种子 → 生长压缩树蓝图**](design/wen-compression-tree/BLUEPRINT.zh.md) |
 
 ---
 

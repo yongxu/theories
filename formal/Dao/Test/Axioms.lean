@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `5`
+(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `6`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,13 +21,13 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
-      `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
+      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]`.
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
@@ -1779,6 +1779,58 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.BrakeReview.constitutionalBrakeBoundarySummary' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.BrakeReview.constitutionalBrakeBoundarySummary
 
+-- `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY)
+/-- info: 'Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.qwenTunedF4VerdictSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.qwenTunedF4VerdictSplit
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.olmoTunedF1VerdictSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.olmoTunedF1VerdictSplit
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.olmoTunedF3VerdictSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.olmoTunedF3VerdictSplit
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.olmoTunedF4VerdictSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.olmoTunedF4VerdictSplit
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictAlarmPassesDivergentRun' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictAlarmPassesDivergentRun
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictNoExactCertCueLeftActs' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictNoExactCertCueLeftActs
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowHalf' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowHalf
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowNinety' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowNinety
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictAlarmPassesHighTvRun' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictAlarmPassesHighTvRun
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowQuarterOnShifted' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.verdictSplitsTvBelowQuarterOnShifted
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.countsNoSplitCueLeftActs' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.countsNoSplitCueLeftActs
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.occasionSplitOfConcordantCount' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.occasionSplitOfConcordantCount
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.occasionAlarmPassesDivergent' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.occasionAlarmPassesDivergent
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.occasionHighTvSplitOfBounds' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.occasionHighTvSplitOfBounds
+
+/-- info: 'Dao.Alignment.TR2SplitBridge.layerRefinementExactCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.layerRefinementExactCert
+
 -- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
 /-- info: 'Dao.Alignment.Refinement.runtimePassRefinesKernelViability' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.runtimePassRefinesKernelViability
@@ -2327,6 +2379,7 @@ run_cmd do
     `Dao.Alignment,
     `Dao.Alignment.CoAlignment,
     `Dao.Alignment.BrakeReview,
+    `Dao.Alignment.TR2SplitBridge,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
     `Dao.Alignment.ProjectedReport,
@@ -2342,6 +2395,7 @@ run_cmd do
     "Dao.Learning.RelationalGenesis",
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.BrakeReview",
+    "Dao.Alignment.TR2SplitBridge",
     "Dao.Alignment.Refinement",
     "Dao.Alignment.GatedRuntime"
   ]

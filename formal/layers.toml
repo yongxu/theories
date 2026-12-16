@@ -2,7 +2,7 @@
 height = 4
 phase = 3
 one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
-zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime"]
+zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime"]
 
 [[ranks]]
 rank = 0
