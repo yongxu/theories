@@ -679,3 +679,22 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
         f"Firewalls: 验 ⊭ {reflection.overall_certification} | 独 ⊭ {reflection.normative_stance}"
     )
     return "\n".join(lines)
+
+
+def format_thermometer_card(result: dict[str, Any]) -> str:
+    """Render a compact operational decision card separating replay, split probe, deadline & K(z)."""
+    rep = result["replay"]
+    sp = result["split_probe"]
+    fid = result["fidelity_probe"]
+    dl = result["deadline"]
+    cm = result["control_matrix"]
+    legend = result.get("standing_legend") or {}
+    lines = [
+        f"[敞镜 · Thermometer] {result['claim']}",
+        f"定·回放 : verified={rep['verified_count']}/{rep['total']} unverified={rep['unverified_count']} trust={rep['by_trust_level']}",
+        f"境·控制 : controls={cm['status']} | fidelity={fid['status']} | scope={result['scope']}",
+        f"缺·分岔 : split_verdict={sp['verdict']} ({legend.get(sp['standing'], sp['standing'])})",
+        f"时·期限 : {dl['status']} (slack={dl['slack_s']}s, latest_probe_start={dl['latest_probe_start_s']}s) | 退路={result['fallback']}",
+        f"愿·守界 : owner={result['owner']} | 验⊭ {result['overall_certification']} | 独⊭ {result['normative_stance']}",
+    ]
+    return "\n".join(lines)

@@ -30,6 +30,8 @@ from .mirror_core import (
     reflect_with_provider,
     verify_mirror_golden_vectors,
 )
+from .cards import format_thermometer_card
+from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
 
@@ -246,6 +248,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
     )
     p_claim.add_argument("--json", action="store_true", dest="as_json")
+
+    # thermometer (Minimal operational decision instrument: Replay / Probe / Deadline / K(z))
+    p_therm = sub.add_parser(
+        "thermometer",
+        help="Run operational decision thermometer (replay verified receipts, probe splits, check deadline, K(z) fallback).",
+    )
+    p_therm.add_argument(
+        "--input-json",
+        default=None,
+        help="Optional JSON file (or '-' for stdin) with decision card specification.",
+    )
+    p_therm.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run the offline built-in TR2 L5 decision card demonstration.",
+    )
+    p_therm.add_argument(
+        "--card",
+        action="store_true",
+        help="Force structured thermometer card text output.",
+    )
+    p_therm.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -571,6 +595,25 @@ def _cmd_audit_claim(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_thermometer(args: argparse.Namespace) -> int:
+    if args.demo or (args.input_json is None and sys.stdin.isatty()):
+        spec = builtin_demo_spec()
+    elif args.input_json == "-" or (args.input_json is None and not sys.stdin.isatty()):
+        raw = sys.stdin.read()
+        spec = json.loads(raw)
+    else:
+        raw = Path(args.input_json).read_text(encoding="utf-8")
+        spec = json.loads(raw)
+    if not isinstance(spec, dict):
+        raise ValueError("Thermometer specification must be a JSON object")
+    res = evaluate_thermometer_spec(spec)
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+    print(format_thermometer_card(res))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -595,6 +638,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_verify_golden(args)
         if args.command == "audit-claim":
             return _cmd_audit_claim(args)
+        if args.command == "thermometer":
+            return _cmd_thermometer(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

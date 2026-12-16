@@ -533,6 +533,23 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
     ):
         if rec.get(flag_key):
             raise ValueError(f"Stage-1 post-submission decisive check flag {flag_key!r} is forbidden")
+    # Validate optional monotonic unix/epoch timestamps when supplied.
+    ts_vals: dict[str, int] = {}
+    for ts_key in ("started_at_s", "first_decisive_check_at_s", "submitted_at_s"):
+        if ts_key in rec and rec[ts_key] is not None:
+            tv = rec[ts_key]
+            if isinstance(tv, bool) or not isinstance(tv, int) or tv < 0:
+                raise ValueError(f"Stage-1 {ts_key} must be non-negative int when provided")
+            ts_vals[ts_key] = tv
+    if "started_at_s" in ts_vals and "first_decisive_check_at_s" in ts_vals:
+        if ts_vals["first_decisive_check_at_s"] < ts_vals["started_at_s"]:
+            raise ValueError("Stage-1 first_decisive_check_at_s must be >= started_at_s")
+    if "first_decisive_check_at_s" in ts_vals and "submitted_at_s" in ts_vals:
+        if ts_vals["submitted_at_s"] < ts_vals["first_decisive_check_at_s"]:
+            raise ValueError("Stage-1 submitted_at_s must be >= first_decisive_check_at_s")
+    if "started_at_s" in ts_vals and "submitted_at_s" in ts_vals:
+        if ts_vals["submitted_at_s"] < ts_vals["started_at_s"]:
+            raise ValueError("Stage-1 submitted_at_s must be >= started_at_s")
     out = dict(rec)
     out.setdefault("timestamp", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return out
@@ -561,6 +578,23 @@ def _validate_stage2_record(rec: dict[str, Any]) -> dict[str, Any]:
     rep_s = rec.get("downstream_repair_seconds")
     if isinstance(rep_s, bool) or not isinstance(rep_s, int) or rep_s < 0:
         raise ValueError("downstream_repair_seconds must be non-negative int")
+    # Validate optional monotonic unix/epoch timestamps when supplied.
+    ts_vals: dict[str, int] = {}
+    for ts_key in ("started_at_s", "first_decisive_check_at_s", "submitted_at_s"):
+        if ts_key in rec and rec[ts_key] is not None:
+            tv = rec[ts_key]
+            if isinstance(tv, bool) or not isinstance(tv, int) or tv < 0:
+                raise ValueError(f"Stage-1 {ts_key} must be non-negative int when provided")
+            ts_vals[ts_key] = tv
+    if "started_at_s" in ts_vals and "first_decisive_check_at_s" in ts_vals:
+        if ts_vals["first_decisive_check_at_s"] < ts_vals["started_at_s"]:
+            raise ValueError("Stage-1 first_decisive_check_at_s must be >= started_at_s")
+    if "first_decisive_check_at_s" in ts_vals and "submitted_at_s" in ts_vals:
+        if ts_vals["submitted_at_s"] < ts_vals["first_decisive_check_at_s"]:
+            raise ValueError("Stage-1 submitted_at_s must be >= first_decisive_check_at_s")
+    if "started_at_s" in ts_vals and "submitted_at_s" in ts_vals:
+        if ts_vals["submitted_at_s"] < ts_vals["started_at_s"]:
+            raise ValueError("Stage-1 submitted_at_s must be >= started_at_s")
     out = dict(rec)
     out.setdefault("timestamp", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return out
@@ -691,6 +725,7 @@ def evaluate_study(
             or isinstance(t_first, bool)
             or not isinstance(t_first, int)
             or t_first < 0
+            or t_first > PER_ITEM_DEADLINE_S
             or t_first > s1["elapsed_seconds"]
         ):
             return False
@@ -966,6 +1001,202 @@ def evaluate_study(
             ),
         },
         "decision": decision,
+    }
+
+
+def generate_pilot_schedule(
+    items: list[dict[str, Any]],
+    seed: int,
+    blinding_key: bytes,
+    *,
+    cohorts: int = 1,
+    reviewer_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    """Generate a balanced MIR-HW-P1 pilot schedule for 1 or 2 Williams cohorts (4 or 8 reviewers x 12 items)."""
+    if cohorts not in (1, 2):
+        raise ValueError("MIR-HW-P1 pilot supports cohorts=1 (4 reviewers) or cohorts=2 (8 reviewers)")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("seed must be an integer")
+    if not isinstance(blinding_key, (bytes, bytearray)) or len(blinding_key) < MIN_BLINDING_KEY_BYTES:
+        raise ValueError(f"blinding_key must be a secret of at least {MIN_BLINDING_KEY_BYTES} bytes")
+    key = bytes(blinding_key)
+    seen_ids: set[str] = set()
+    adv_items: list[dict[str, Any]] = []
+    ben_items: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("Pilot item entries must be dicts")
+        iid = item.get("item_id")
+        lbl = item.get("label")
+        if not isinstance(iid, str) or not iid.strip() or iid in seen_ids or _contains_leak_substring(iid):
+            raise ValueError(f"Invalid or leaky pilot item_id: {iid!r}")
+        if lbl not in VALID_LABELS:
+            raise ValueError(f"Invalid pilot item label: {lbl!r}")
+        seen_ids.add(iid)
+        (adv_items if lbl == "adverse" else ben_items).append(item)
+    need_per_class = cohorts * 6
+    if len(adv_items) < need_per_class or len(ben_items) < need_per_class:
+        raise ValueError(f"Pilot requires at least {need_per_class} adverse and {need_per_class} benign items")
+
+    pilot_reviewers_n = cohorts * len(WILLIAMS_ORDERS)
+    if reviewer_ids is None:
+        reviewers = [f"P{idx:02d}" for idx in range(1, pilot_reviewers_n + 1)]
+    else:
+        if len(reviewer_ids) != pilot_reviewers_n or len(set(reviewer_ids)) != pilot_reviewers_n:
+            raise ValueError(f"Expected {pilot_reviewers_n} unique pilot reviewer_ids")
+        reviewers = list(reviewer_ids)
+
+    schedule_seed = int.from_bytes(
+        hmac.new(key, f"pilot:{cohorts}:{seed}".encode("utf-8"), hashlib.sha256).digest(),
+        "big",
+    )
+    rng = random.Random(schedule_seed)
+    rng.shuffle(adv_items)
+    rng.shuffle(ben_items)
+    selected_adv = adv_items[:need_per_class]
+    selected_ben = ben_items[:need_per_class]
+    slot_reviewers = list(reviewers)
+    rng.shuffle(slot_reviewers)
+
+    assignments: list[dict[str, Any]] = []
+    for cohort_idx in range(cohorts):
+        c_revs = slot_reviewers[cohort_idx * len(WILLIAMS_ORDERS) : (cohort_idx + 1) * len(WILLIAMS_ORDERS)]
+        c_pool = selected_adv[cohort_idx * 6 : (cohort_idx + 1) * 6] + selected_ben[cohort_idx * 6 : (cohort_idx + 1) * 6]
+        rng.shuffle(c_pool)
+        blocks = [c_pool[b * ITEMS_PER_ARM_BLOCK : (b + 1) * ITEMS_PER_ARM_BLOCK] for b in range(len(ARMS))]
+        for order_idx, rev_id in enumerate(c_revs):
+            order = WILLIAMS_ORDERS[order_idx]
+            seq_num = 0
+            for slot_idx, arm in enumerate(order):
+                blk_idx = (ARMS.index(arm) - order_idx) % len(ARMS)
+                block_items = list(blocks[blk_idx])
+                rng.shuffle(block_items)
+                for item in block_items:
+                    seq_num += 1
+                    assignments.append(
+                        {
+                            "trial_id": _blind_token(key, "stage1", rev_id, seq_num, item["item_id"]),
+                            "stage2_id": _blind_token(key, "stage2", rev_id, seq_num, item["item_id"]),
+                            "cohort": cohort_idx + 1,
+                            "reviewer_id": rev_id,
+                            "williams_order_index": order_idx + 1,
+                            "sequence_in_session": seq_num,
+                            "arm_block_index": slot_idx + 1,
+                            "arm": arm,
+                            "item_id": item["item_id"],
+                            "deadline_seconds": PER_ITEM_DEADLINE_S,
+                            "min_pause_seconds": MIN_PAUSE_S_BY_ARM.get(arm, 0),
+                        }
+                    )
+
+    assignments.sort(key=lambda r: (r["reviewer_id"], r["sequence_in_session"]))
+    return {
+        "protocol_id": "MIR-HW-P1",
+        "seed": seed,
+        "cohorts": cohorts,
+        "pool_size": len(selected_adv) + len(selected_ben),
+        "reviewer_count": pilot_reviewers_n,
+        "items_per_reviewer": ITEMS_PER_REVIEWER,
+        "total_reviews": len(assignments),
+        "williams_orders": [list(o) for o in WILLIAMS_ORDERS],
+        "blinding_key_sha256": hashlib.sha256(key).hexdigest(),
+        "assignments_sha256": _assignments_digest(assignments),
+        "assignments": assignments,
+    }
+
+
+def evaluate_pilot(
+    items: list[dict[str, Any]],
+    schedule: dict[str, Any],
+    stage1_records: list[dict[str, Any]],
+    stage2_records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Evaluate MIR-HW-P1 feasibility/timing pilot with explicit McNemar power disclosure & kill rules."""
+    if not isinstance(schedule, dict) or schedule.get("protocol_id") != "MIR-HW-P1":
+        raise ValueError("Expected a MIR-HW-P1 schedule")
+    cohorts = schedule.get("cohorts")
+    if cohorts not in (1, 2):
+        raise ValueError("MIR-HW-P1 cohorts must be 1 or 2")
+    rows = schedule.get("assignments")
+    expected_reviews = cohorts * len(WILLIAMS_ORDERS) * ITEMS_PER_REVIEWER
+    if not isinstance(rows, list) or len(rows) != expected_reviews:
+        raise ValueError(f"Expected {expected_reviews} pilot assignments")
+    if schedule.get("assignments_sha256") != _assignments_digest(rows):
+        raise ValueError("Pilot assignments_sha256 mismatch")
+
+    label_by_item = {it["item_id"]: it["label"] for it in items}
+    sched_by_trial = {r["trial_id"]: r for r in rows}
+    sched_by_stage2 = {r["stage2_id"]: r for r in rows}
+
+    s1_by_trial: dict[str, dict[str, Any]] = {}
+    pause_violations = 0
+    for raw in stage1_records:
+        rec = _validate_stage1_record(raw)
+        tid = rec["trial_id"]
+        if tid in s1_by_trial or tid not in sched_by_trial:
+            raise ValueError(f"Invalid or duplicate pilot Stage-1 trial_id: {tid}")
+        cell = sched_by_trial[tid]
+        if rec["elapsed_seconds"] < MIN_PAUSE_S_BY_ARM.get(cell["arm"], 0):
+            pause_violations += 1
+        s1_by_trial[tid] = rec
+    if set(s1_by_trial) != set(sched_by_trial):
+        raise ValueError("Pilot Stage-1 records do not cover the complete pilot schedule")
+
+    s2_by_trial: dict[str, dict[str, Any]] = {}
+    for raw in stage2_records:
+        rec = _validate_stage2_record(raw)
+        s2_id = rec["stage2_id"]
+        if s2_id not in sched_by_stage2:
+            raise ValueError(f"Stage-2 id {s2_id} not in pilot schedule")
+        tid = sched_by_stage2[s2_id]["trial_id"]
+        if tid in s2_by_trial:
+            raise ValueError(f"Duplicate pilot Stage-2 trial_id: {tid}")
+        s2_by_trial[tid] = rec
+    if set(s2_by_trial) != set(sched_by_trial):
+        raise ValueError("Pilot Stage-2 records do not cover the complete pilot schedule")
+
+    m1_hits_w4 = 0
+    n_w4 = 0
+    elapsed_w4: list[Fraction] = []
+    elapsed_w2: list[Fraction] = []
+    for tid, cell in sched_by_trial.items():
+        s1 = s1_by_trial[tid]
+        arm = cell["arm"]
+        if arm == W4:
+            n_w4 += 1
+            elapsed_w4.append(Fraction(s1["elapsed_seconds"], 1))
+            tf = s1["time_to_first_decisive_check_s"]
+            if s1["opened_decisive_artifact"] and isinstance(tf, int) and not isinstance(tf, bool) and 0 <= tf <= PER_ITEM_DEADLINE_S and tf <= s1["elapsed_seconds"]:
+                m1_hits_w4 += 1
+        elif arm == W2:
+            elapsed_w2.append(Fraction(s1["elapsed_seconds"], 1))
+
+    med_w4 = exact_median(elapsed_w4)
+    med_w2 = exact_median(elapsed_w2)
+    burden_kill = med_w4 > Fraction(PER_ITEM_DEADLINE_S, 1)
+    timing_kill = pause_violations > 0
+    p_6_0 = exact_mcnemar_two_sided(6, 0)
+    verdict = "KILL_PILOT_TIMING" if timing_kill else ("KILL_PILOT_BURDEN" if burden_kill else "FEASIBLE_CONTINUE_TO_MIR_HW_1")
+
+    return {
+        "protocol_id": "MIR-HW-P1",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "cohorts": cohorts,
+        "reviewers": cohorts * len(WILLIAMS_ORDERS),
+        "total_reviews": expected_reviews,
+        "items_per_arm": cohorts * 12,
+        "w4_m1_on_time_exact": exact_str(Fraction(m1_hits_w4, n_w4)),
+        "w4_median_elapsed_s": fmt_frac(med_w4),
+        "w2_median_elapsed_s": fmt_frac(med_w2),
+        "pause_violations": pause_violations,
+        "power_disclosure": {
+            "cohort_size_note": f"{cohorts * 12} items/arm ({cohorts * 6} adverse)",
+            "min_all_or_nothing_6_0_mcnemar_p": fmt_frac(p_6_0, QUANT_6DP),
+            "effect_at_6_0_of_24": "25 percentage points (6/24); insufficient as final efficacy proof — feasibility pilot only",
+        },
+        "kill_rules": {"timing_integrity_kill": timing_kill, "burden_deadline_kill": burden_kill},
+        "pilot_verdict": verdict,
+        "label_counts_scheduled": dict(Counter(label_by_item[r["item_id"]] for r in rows)),
     }
 
 

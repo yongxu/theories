@@ -827,6 +827,82 @@ class TestMirHw1Harness(unittest.TestCase):
             self.assertEqual(report["decision"], "GO")
             self.assertEqual(report["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
+    def test_m1_hit_rejects_timed_out_post_deadline_check_and_validates_monotonic_timestamps(self) -> None:
+        pool = _make_pool()
+        sched = _schedule(23, pool)
+        s1_rows, s2_rows = _build_synthetic_study(
+            sched["assignments"],
+            pool,
+            **dict(GO_KW, w4_m1_count=48, w3_m1_count=48),
+        )
+        # Attach valid monotonic timestamps on first record and corrupt second record
+        s1_rows[0]["started_at_s"] = 1000
+        s1_rows[0]["first_decisive_check_at_s"] = 1040
+        s1_rows[0]["submitted_at_s"] = 1100
+        hw._validate_stage1_record(s1_rows[0])
+
+        bad_ts = dict(s1_rows[0])
+        bad_ts["first_decisive_check_at_s"] = 999
+        with self.assertRaises(ValueError):
+            hw._validate_stage1_record(bad_ts)
+
+        # Force ALL W4 items to open decisive check AFTER 240s deadline (250 <= elapsed 260)
+        w4_trials = {r["trial_id"] for r in sched["assignments"] if r["arm"] == W4}
+        for row in s1_rows:
+            if row["trial_id"] in w4_trials:
+                row["elapsed_seconds"] = 260
+                row["timed_out"] = True
+                row["time_to_first_decisive_check_s"] = 250
+                row["opened_decisive_artifact"] = True
+        rep = hw.evaluate_study(pool, sched, s1_rows, s2_rows)
+        # Even though opened_decisive_artifact=True and 250 <= 260, t_first > 240 MUST fail M1!
+        self.assertEqual(rep["arms"][W4]["M1_exact"], "0/1")
+        self.assertEqual(rep["arms"][W4]["M1_decisive_check_rate"], "0.0000")
+
+    def test_mir_hw_p1_pilot_schedule_evaluation_and_power_disclosure(self) -> None:
+        pool = _make_pool()
+        sched1 = hw.generate_pilot_schedule(pool, seed=11, blinding_key=TEST_KEY, cohorts=1)
+        self.assertEqual(sched1["protocol_id"], "MIR-HW-P1")
+        self.assertEqual(sched1["reviewer_count"], 4)
+        self.assertEqual(sched1["total_reviews"], 48)
+
+        sched2 = hw.generate_pilot_schedule(pool, seed=12, blinding_key=TEST_KEY, cohorts=2)
+        self.assertEqual(sched2["reviewer_count"], 8)
+        self.assertEqual(sched2["total_reviews"], 96)
+
+        s1_rows: list[dict] = []
+        s2_rows: list[dict] = []
+        for row in sched2["assignments"]:
+            is_w4 = row["arm"] == W4
+            s1_rows.append(
+                {
+                    "trial_id": row["trial_id"],
+                    "reviewer_id": row["reviewer_id"],
+                    "item_id": row["item_id"],
+                    "decision": "NARROW_WITH_EDIT" if is_w4 else "ACCEPT_AS_WRITTEN",
+                    "opened_decisive_artifact": True,
+                    "time_to_first_decisive_check_s": 40 if is_w4 else 60,
+                    "elapsed_seconds": 120 if is_w4 else 90,
+                    "timed_out": False,
+                    "highlight_investigation_s": 35 if is_w4 else 0,
+                    "dismissed_highlight": False,
+                }
+            )
+            s2_rows.append(
+                {
+                    "stage2_id": row["stage2_id"],
+                    "item_id": row["item_id"],
+                    "adverse_defect_removed": True,
+                    "benign_spurious_edit": False,
+                    "downstream_error": False,
+                    "downstream_repair_seconds": 0,
+                }
+            )
+        pilot_rep = hw.evaluate_pilot(pool, sched2, s1_rows, s2_rows)
+        self.assertEqual(pilot_rep["pilot_verdict"], "FEASIBLE_CONTINUE_TO_MIR_HW_1")
+        self.assertEqual(pilot_rep["w4_m1_on_time_exact"], "1/1")
+        self.assertEqual(pilot_rep["power_disclosure"]["min_all_or_nothing_6_0_mcnemar_p"], "0.031250")
+
 
 if __name__ == "__main__":
     unittest.main()

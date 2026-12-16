@@ -44,6 +44,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
 
 # 7. Interactive terminal reflection loop
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
+
+# 8. Operational decision thermometer (replay verified receipts, probe splits, check deadline, K(z) fallback)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo --json
 ```
 
 ---
