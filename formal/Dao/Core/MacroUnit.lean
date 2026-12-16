@@ -1,4 +1,5 @@
 import Dao.Core.Unit
+import Dao.Core.ScaleUnit
 
 /-!
 # The Macro Unit of a Coupled Web, with a Frame (`Dao.Core.MacroUnit`)

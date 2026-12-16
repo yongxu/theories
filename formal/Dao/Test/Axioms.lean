@@ -10,7 +10,7 @@ import Dao.Alignment
 Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
 (`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `8`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,13 +21,13 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
-      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`,
+      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
       `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]`.
@@ -1942,6 +1942,37 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.MultiSeasonRegen.greedyPolicyActualCatchTrace' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.greedyPolicyActualCatchTrace
 
+-- `Dao.Alignment.TimelyObservation` (`0`-axiom `Init` + `Dao.Core.{Observation,FiniteLog}` ONLY, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.TimelyObservation.commonOK_iff_responseCommon' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.commonOK_iff_responseCommon
+
+/-- info: 'Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed
+
+/-- info: 'Dao.Alignment.TimelyObservation.conflictWitnessesEmptyK' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.conflictWitnessesEmptyK
+
+/-- info: 'Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff
+
+/-- info: 'Dao.Alignment.TimelyObservation.timelyObservationPointwiseFiniteIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.timelyObservationPointwiseFiniteIff
+
+/-- info: 'Dao.Alignment.TimelyObservation.lateProbeRefutesCorrection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.lateProbeRefutesCorrection
+
+/-- info: 'Dao.Alignment.TimelyObservation.agencyShortfallRefutesCorrection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.agencyShortfallRefutesCorrection
+
+/-- info: 'Dao.Alignment.TimelyObservation.unsafeProbeRefutesCorrection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.unsafeProbeRefutesCorrection
+
+/-- info: 'Dao.Alignment.TimelyObservation.splitWithCommonFallback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.splitWithCommonFallback
+
+/-- info: 'Dao.Alignment.TimelyObservation.twoStateTimelyVsLateProbe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.TimelyObservation.twoStateTimelyVsLateProbe
+
 -- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
 /-- info: 'Dao.Alignment.Refinement.runtimePassRefinesKernelViability' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.runtimePassRefinesKernelViability
@@ -2493,6 +2524,7 @@ run_cmd do
     `Dao.Alignment.TR2SplitBridge,
     `Dao.Alignment.CompoundingLockIn,
     `Dao.Alignment.MultiSeasonRegen,
+    `Dao.Alignment.TimelyObservation,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
     `Dao.Alignment.ProjectedReport,
@@ -2511,6 +2543,7 @@ run_cmd do
     "Dao.Alignment.TR2SplitBridge",
     "Dao.Alignment.CompoundingLockIn",
     "Dao.Alignment.MultiSeasonRegen",
+    "Dao.Alignment.TimelyObservation",
     "Dao.Alignment.Refinement",
     "Dao.Alignment.GatedRuntime"
   ]
@@ -2614,6 +2647,28 @@ run_cmd do
     let allBad := String.intercalate "\n" allBadList
     throwError "Axiom audit failed ({metaBad.size} meta, {coreBad.size} core, {analysisBad.size} analysis, {learningZeroBad.size} learningZero, {learningMathlibBad.size} learningMathlib, {alignmentZeroBad.size} alignmentZero, {alignmentMathlibBad.size} alignmentMathlib):\n{allBad}"
   Lean.logInfo m!"Dao.Test.Axioms sweep passed: {coreChecked} core, {metaChecked} meta, {analysisChecked} analysis, {learningZeroChecked} learningZero, {learningMathlibChecked} learningMathlib, {alignmentZeroChecked} alignmentZero, {alignmentMathlibChecked} alignmentMathlib constants."
+
+run_cmd do
+  let env ← Lean.getEnv
+  let mut strictBad : Array String := #[]
+  let mut strictCount : Nat := 0
+  for (n, _) in env.constants do
+    let modName : Lean.Name :=
+      match env.getModuleIdxFor? n with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => env.mainModule
+    if modName == `Dao.Alignment.TimelyObservation then
+      strictCount := strictCount + 1
+      let axioms ← Lean.collectAxioms n
+      unless axioms.isEmpty do
+        let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+        strictBad := strictBad.push s!"{n}: [{axStr}]"
+  if strictCount == 0 then
+    throwError "Strict zero-axiom audit checked 0 declarations in Dao.Alignment.TimelyObservation"
+  unless strictBad.isEmpty do
+    let badStr := String.intercalate "\n" strictBad.toList
+    throwError "Strict zero-axiom audit (zero .injEq exemption) failed in Dao.Alignment.TimelyObservation:\n{badStr}"
+  Lean.logInfo m!"Strict zero-axiom sweep (zero .injEq exemption) passed on {strictCount} declarations of Dao.Alignment.TimelyObservation."
 
 /-! ## 6. `Dao.Core.Meta.formatPillarIndex` Coverage Verification -/
 

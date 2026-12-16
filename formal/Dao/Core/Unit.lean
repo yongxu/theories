@@ -1,5 +1,4 @@
 import Dao.Core.JointKernel
-import Dao.Core.ScaleUnit
 
 /-!
 # A Unit as a Triple with an Inhabited Body (`Dao.Core.Unit`)
@@ -15,10 +14,8 @@ kernel of the observed process (`Triple.bodyIffOuter`).
 These are definitions over the standard theory of knowledge and time on a transition system,
 formalised with strictly `#[]` axioms; no new mathematics is claimed. The body speaks only of
 persisting without a split under the window. It does not say that an exact process on readings
-exists (an inhabited body does not give `AsWhole`), and it says nothing about channels or
-ledgers: `ofZi` forgets nine of the twelve fields of `ScaleUnit.Zi`, and
-`Zi.ViableBasin` does not mention the window at all. The closing `example`s record which existing
-statements are instances of the two certificate lemmas; each is as short when proved directly.
+exists (an inhabited body does not give `AsWhole`), and it says nothing about channels or ledgers
+(see `ofZi` in `Dao.Core.ScaleUnit`).
 -/
 
 namespace Dao.Core.Unit
@@ -27,7 +24,6 @@ open Dao.Core.Unfolding
 open Dao.Core.Observation
 open Dao.Core.Persistence
 open Dao.Core.JointKernel
-open Dao.Core.ScaleUnit
 
 universe u v w x y z q
 
@@ -90,54 +86,6 @@ theorem Triple.bodyIffOuter (T : Triple S A O) (g : O → Prop)
     (jointLiveIffObservedLive T.proc T.window g (canStepClosedOfFiberLift hI) s)
 
 end Core
-
-/-! ## 2. The triple of a `ScaleUnit.Zi`, and existing statements as instances -/
-
-section OfZi
-
-variable {State : Type u} {Outer : Type y} {Act : Type w}
-variable {Chan : Type v} {ChanVal : Type x} {V : Type q}
-
-/-- The process, horizon and guard of a `Zi`; the other nine fields are forgotten. -/
-def ofZi (Z : Zi State Outer Act Chan ChanVal V) : Triple State Act Outer :=
-  ⟨Z.toProcess, Z.horizon, Z.guard⟩
-
-/-- `Zi.ViableBasin` is `BestSound` at the step relation, by definition; the horizon does not
-occur in it. -/
-example (Z : Zi State Outer Act Chan ChanVal V) (s : State) :
-    Z.ViableBasin s = BestSound Z.stepRel Z.guard s :=
-  rfl
-
-/-- `Zi.ViableBasin` is the invariance kernel of the guard of `ofZi Z`. -/
-example (Z : Zi State Outer Act Chan ChanVal V) (s : State) :
-    Z.ViableBasin s ↔ ViabilityKernel (ofZi Z).proc (ofZi Z).guard s :=
-  kernelIffGfp.symm
-
-/-- The last clause of `ScaleUnit.yunSplitBreaksMacroZi` (a sound certificate on readings rejects
-a reading shared with a state outside the basin) is `knowsAlwaysLargest` at that reading. -/
-example (Z : Zi State Outer Act Chan ChanVal V) {b : Outer} {sSafe sDrained : State}
-    (hSafeYun : YunPreimage Z.horizon b sSafe) (hDrainYun : YunPreimage Z.horizon b sDrained)
-    (hDrainDead : ¬ Z.ViableBasin sDrained) :
-    ∀ cert : Outer → Prop, (∀ s : State, cert (Z.horizon s) → Z.ViableBasin s) → ¬ cert b :=
-  fun cert hSound hb =>
-    hDrainDead (kernelIffGfp.mp
-      (knowsAlwaysLargest (P := Z.toProcess) (q := Z.horizon) (G := Z.guard)
-        (K := fun a => cert (Z.horizon a))
-        (fun _ ha _ e => Eq.subst (motive := cert) e ha)
-        (fun a ha => kernelIffGfp.mpr (hSound a ha))
-        sSafe (Eq.subst (motive := cert) hSafeYun.symm hb)
-        sDrained (hSafeYun.trans hDrainYun.symm)))
-
-/-- On `ScaleUnit.hiddenDrainDemoZi` the basin is inhabited (`hiddenDrainSplitsYunWitness`) and
-the joint kernel of the guard through the horizon is empty. -/
-example : ∀ s, ¬ JointKernel hiddenDrainDemoZi.toProcess hiddenDrainDemoZi.horizon
-    hiddenDrainDemoZi.guard s :=
-  fun s h =>
-    have j : (withJumps hiddenDrainDemoZi.toProcess hiddenDrainDemoZi.horizon).step
-        s none (s.1, 0) := rfl
-    Nat.not_succ_le_zero 0 (h (s.1, 0) (Reach.ofStep j))
-
-end OfZi
 
 /-- The second half of `Persistence.kernelLargest` is `jointKernelLargest` at the identity
 window. -/

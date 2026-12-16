@@ -7767,7 +7767,7 @@
       "dao": {
         "file": "formal/Dao/Core/Unit.lean",
         "name": "Dao.Core.Unit.Triple.bodyLargest",
-        "source_sha256": "6ad79201b1cfaaf388cbb5d13b9d1f86f1091514e37b120c76b2bd089406d667"
+        "source_sha256": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af"
       },
       "dao_entries": [
         {
@@ -8217,7 +8217,7 @@
       "dao": {
         "file": "formal/Dao/Core/ScaleUnit.lean",
         "name": "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection",
-        "source_sha256": "4460910e4e1c31ce7b8fb779e8c22c7162dd7fa740cf057e3a49ddf2270306b3"
+        "source_sha256": "278367044a34d792533f0a36a452f78d220ac176549c84a6c55bc8606e04bfa6"
       },
       "dao_entries": [
         {
@@ -8336,10 +8336,10 @@
     "formal/Dao/Core/Observation.lean": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476",
     "formal/Dao/Core/Openness.lean": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37",
     "formal/Dao/Core/Persistence.lean": "388c2729b10315c6e54b2fd434abafa12d6979f84c5bbdde845d4fcc5c59fc9b",
-    "formal/Dao/Core/ScaleUnit.lean": "4460910e4e1c31ce7b8fb779e8c22c7162dd7fa740cf057e3a49ddf2270306b3",
+    "formal/Dao/Core/ScaleUnit.lean": "278367044a34d792533f0a36a452f78d220ac176549c84a6c55bc8606e04bfa6",
     "formal/Dao/Core/SituationOperator.lean": "0deddef1184d1980c3124ba3415331d21615c30f1bfaa5b7095621e7f6fc9e16",
     "formal/Dao/Core/Unfolding.lean": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff",
-    "formal/Dao/Core/Unit.lean": "6ad79201b1cfaaf388cbb5d13b9d1f86f1091514e37b120c76b2bd089406d667"
+    "formal/Dao/Core/Unit.lean": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af"
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
