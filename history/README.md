@@ -14,7 +14,11 @@ To query the full-history atlas, red cards (`DE-01..DE-33`), and unpacked pieces
 
 ```bash
 python3 -B -O history/query.py UmegakiDPI
-python3 -B -O history/query.py --red-cards --limit 10
+python3 -B -O history/query.py --all 大同
+python3 -B -O history/query.py DE-06
+python3 -B -O history/query.py --red-cards --numbered --limit 40
+python3 -B -O history/query.py --refs splitPassesBad
+python3 -B -O history/query.py --branches 29d6783ebd
 python3 -B -O history/query.py --pieces --grade A --limit 10
 python3 -B -O history/query.py --lens dynamics --limit 5
 python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
@@ -24,6 +28,8 @@ python3 -B -O history/query.py --salvage 大同
 python3 -B -O history/query.py --salvage --unique-only --limit 10
 python3 -B -O history/query.py --json UmegakiDPI
 ```
+
+Every query prints the atlas `snapshot_commit` and the red-card status refresh point; cards carry a verdict `status` (`[RESOLVED by R1/L1: ...]`, `[NARROWED: 458→434 ...]`, `[STANDING]`) and, where the local unpacked copy came from a different revision than the card's `location`, a `Revision note:`. A default search also prints `Other views with matches: --branches (n), --salvage (n) ...` when unsearched views hit, so a zero atlas hit is never silent. Bilingual aliases (`大同`↔`datong`, `中华变化论`↔`zhonghua`, `kernel-0`↔`kernel0`) and unified `--domain` labels are built in. Backlinks (`--refs KEY`) are derived live from [`docs/KEYS.toml`](../docs/KEYS.toml) (namespaces only), `formal/Dao/**/*.lean` declarations and a literal scan; no hand-written graph. The indexes cover paths and card fields, not file bodies.
 
 To full-text grep inside `history/` intentionally:
 
@@ -36,9 +42,9 @@ Note that `.ignore` is honored by `ripgrep`/`fd`, whereas `git grep` and custom 
 
 ---
 
-## 2. Dual-View Navigation
+## 2. Five-View Navigation
 
-Choose the view that matches your question:
+Choose the view that matches your question (or search all five at once with `python3 -B -O history/query.py --all <term>`):
 
 ### View A · Era Timeline & Red-Card Archaeology (`history/archaeology/`)
 
@@ -70,9 +76,9 @@ Start here to inspect **curated, sanitized historical source pieces** (primarily
 
 ### View D · Preserved Unmerged Branch Snapshots (`history/branches/`)
 
-- [**Unmerged Branch Snapshots (`branches/README.md`)**](branches/README.md) — Public-safe pure-text diffs extracted onto `main` HEAD (**`1,353` files, `16.10 MB`**, SHA-256 verified in [`branches/MANIFEST.json`](branches/MANIFEST.json)) from all 4 historically distinct unmerged branches: `kernel0-20261211/` (`two-keys` + `k0-lean-overlay`), `organizing-action-20261216/` (read-only snapshot alongside the active live branch), `wen4-syntax-metaphor-ops-20261210/`, and `meos1-multi-eig-eos-tube-20261210/`. Query via `python3 -B -O history/query.py --branches <keyword>`.
+- [**Unmerged Branch Snapshots (`branches/README.md`)**](branches/README.md) — Public-safe pure-text **diff overlays relative to each branch's `merge-base`, not full repo copies**, extracted onto `main` HEAD (**`1,353` files, `16.10 MB`**, SHA-256 verified in [`branches/MANIFEST.json`](branches/MANIFEST.json)) from all 4 historically distinct unmerged branches: `kernel0-20261211/` (`two-keys` + `k0-lean-overlay`), `organizing-action-20261216/` (read-only snapshot alongside the active live branch), `wen4-syntax-metaphor-ops-20261210/`, and `meos1-multi-eig-eos-tube-20261210/`. Query via `python3 -B -O history/query.py --branches <keyword>`.
 
-### Deep Raw Archive (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
+### View E · Raw Archive & Salvage Index (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 
 For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,355` `refs/salvage/*` snapshots, **651** unique, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 

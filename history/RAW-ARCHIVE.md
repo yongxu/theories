@@ -12,7 +12,7 @@ While [`history/pieces/`](pieces/MANIFEST.json) unpacks 29.61 MB (`637` curated,
 |---|---|---|
 | `archive/v1-final` | `51a1415c6735e7d335ae750331a5ea5ef3d6c4eb` (tag `cfd56a1796`) | Complete pre-cutover repository snapshot (`49,176` files / `3.95 GB`, `2026-12-10 02:17 +07:00`): 139 peripheral Lean packages, 225 experiment directories, `_process/`, `sources/`, `theories/`, `papers/`, `palomar/`, `daoli/`, `daoli-wasm/`. |
 | `refs/salvage/37papers-remediated-20261210` | `add3cf57031f123d5ecee649e2e5015c8c825e55` | Post-FRZ1 remediated 37-paper collection + repaired `palomar/Challenge.lean` (`DE-01` fix; notably `P15` differs meaningfully from `archive/v1-final`). |
-| `refs/salvage/*` | **1,355** salvage refs (**651** unique not in `main` or `archive/v1-final`; **704** reachable; `4` bare blobs), indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) | Protected snapshots of pre-cutover worktrees, `KERNEL-0` M2 dual-kernel staging (`kernel0-20261211/*`, `20261212-ready-two-keys`), Dec 12–16 research handoffs (`20261213-join-*`, `20261216-organizing-action-head`), and milestone blobs (`coord/datong-future-1120`). Never run `git prune`, `git gc --prune`, or `git clean`. |
+| `refs/salvage/*` | **1,355** salvage refs (**651** unique not in `main` or `archive/v1-final`; **704** reachable; `4` bare blobs), indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) | Protected snapshots of pre-cutover worktrees, `KERNEL-0` M2 dual-kernel staging (`kernel0-20261211/*`, `20261212-ready-two-keys`), Dec 12–16 research handoffs (`20261213-join-*`, `20261216-organizing-action-head`), and milestone blobs (`coord/datong-future-1120`, whose text is also unpacked in `pieces/foundations-and-logic/manuscripts/`). Never run `git prune`, `git gc --prune`, or `git clean`. |
 
 ### Salvage Highlights & Query Quickstart
 
@@ -25,9 +25,9 @@ python3 -B -O history/query.py --salvage --unique-only --limit 10
 python3 -B -O history/query.py --json --salvage datong
 ```
 
-Key unique clusters preserved strictly in `refs/salvage/*`:
-- **`refs/salvage/coord/datong-future-1120`** (`blob`, `2026-11-18`): Ren's original prose and classical-Chinese draft *《大同未来》* on non-zero-sum AI cooperation for the common good; inspect via `git -c core.fsmonitor=false cat-file -p refs/salvage/coord/datong-future-1120`.
-- **`refs/salvage/yi-handoff/2026-12-13-before-panel`** (`blob`, `2026-12-13`): Pre-panel handoff note on bearable disagreement and falsification cost.
+Key unique clusters preserved in `refs/salvage/*` (a few are also unpacked into `history/pieces/` or `history/branches/`, noted per item; the git ref remains the authoritative original):
+- **`refs/salvage/coord/datong-future-1120`** (`blob`, `2026-11-18`): Ren's original 2026-11-18 words on *《大同未来》* (non-zero-sum AI cooperation for the common good; title and framing note by AI). An unpacked copy (`sanitized: false` in `pieces/MANIFEST.json`) is at [`pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md`](pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md) (atlas card `sub-datong-future-manuscript`); the original blob is still readable via `git -c core.fsmonitor=false cat-file -p refs/salvage/coord/datong-future-1120`.
+- **`refs/salvage/yi-handoff/2026-12-13-before-panel`** (`blob`, `2026-12-13`): Pre-panel handoff note on bearable disagreement and falsification cost (also unpacked under `pieces/foundations-and-logic/manuscripts/`).
 - **`refs/salvage/kernel0-20261211/{k0-lean,wf_6537e1fd-e15-1}` & `20261212-ready-two-keys`**: Dual-key `KERNEL-0` clean-room stack (`fork/k0-*`) paused on 2026-12-11 plus all 13 `two_keys` working files.
 - **`refs/salvage/20261216-organizing-action-head` & `organizing-action/*`**: Live `codex/organizing-action` research branch snapshots (`c95dc6406b`, 138 new files under `organizing-action/feedback/`).
 - **`refs/salvage/20261216-meos1-multi-eig-eos-tube`**: Unmerged Dec 10 `MEOS1` multi-eigenvalue EoS tube branch (`29d6783ebd`).

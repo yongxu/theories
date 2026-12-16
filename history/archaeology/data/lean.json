@@ -10,6 +10,12 @@
   "summary": {
     "total_items": 98,
     "in_history_pieces": 17,
+    "with_revision_note": 1,
+    "by_status": {
+      "standing": 0,
+      "narrowed": 0,
+      "resolved": 0
+    },
     "by_section": {
       "papers": 0,
       "lean_pre_v1": 36,
@@ -372,7 +378,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel",
       "head_rel_path": "",
-      "history_path": "history/pieces/foundations-and-logic/lean/Becoming/Kernel"
+      "history_path": "history/pieces/foundations-and-logic/lean/Becoming/Kernel",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-statistical-learning-bounds",
@@ -406,7 +414,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds",
       "head_rel_path": "",
-      "history_path": "history/pieces/learning-and-ml/lean/statistical-learning-bounds"
+      "history_path": "history/pieces/learning-and-ml/lean/statistical-learning-bounds",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-quantum-operator-umegaki",
@@ -418,7 +428,7 @@
       "grade": "A",
       "action": "harvest",
       "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/",
-      "metrics": "33 files, 23,433 LOC, 995 thms, 345 defs, 12 Mathlib, 0 axioms, 0 sorry",
+      "metrics": "33 files, 23,433 LOC, 995 thms, 345 defs, 12 Mathlib, 0 axioms, 0 sorry；UmegakiDPI 本体另见解包 history/pieces/physics-and-quantum/lean/umegaki-dpi",
       "what_it_did": "在复矩阵算子代数上从零证明有限维 Kraus 通道的 Kadison–Schwarz 不等式（kadison_schwarz，96L）、Umegaki 量子相对熵数据处理不等式（umegakiRelEntMat_dpi_kraus，L1020，经由谱分解与预解积分 antiderivG）、量子 Pinsker 不等式（97L）、谱分裂对易定理（commute_of_spectralSplit_family 541L / exists_spectralSplit 529L）、Petz 恢复映射、Bell 盲区、多体 Pauli 反交换与子代数交换子盲区，并通过 EvaluativeFirewallBridge（92 处 Becoming 引用）把独⊭抬升到非交换算子通道。",
       "value_verdict": "前 v1.0 第二大硬核数学高峰（QuantumOperatorLayer 含 4,072 处矩阵/厄米/正定算子操作，UmegakiDPI 获 Phase 2 独立复核确认非平凡）。前提边界在文件头诚实写明：限于有限维矩阵代数，不含无限维 Type II/III 或连续谱。v1.0 切仓时 100% 归档，formal/Dao/ 零量子算子模块留存。",
       "lenses": [
@@ -438,11 +448,15 @@
         "QuantumMultiBody",
         "UniversalKernel"
       ],
+      "related_paths": [
+        "history/pieces/physics-and-quantum/lean/umegaki-dpi"
+      ],
       "source_section": "lean_pre_v1",
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer",
       "head_rel_path": "",
-      "history_path": "history/pieces/physics-and-quantum/lean/quantum-operator-layer"
+      "history_path": "history/pieces/physics-and-quantum/lean/quantum-operator-layer",
+      "revision_note": ""
     },
     {
       "id": "lean-pre-quantum-foundations-renou-boxworld",
@@ -477,7 +491,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness",
       "head_rel_path": "",
-      "history_path": "history/pieces/physics-and-quantum/lean/quantum-uniqueness"
+      "history_path": "history/pieces/physics-and-quantum/lean/quantum-uniqueness",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-powers-typeiii-connes-qnec",
@@ -509,7 +525,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers",
       "head_rel_path": "",
-      "history_path": "history/pieces/physics-and-quantum/lean/cfp9-analytic-quantum-frontiers"
+      "history_path": "history/pieces/physics-and-quantum/lean/cfp9-analytic-quantum-frontiers",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-palatini-and-lorentzian-radar",
@@ -539,7 +557,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean",
       "head_rel_path": "",
-      "history_path": "history/pieces/physics-and-quantum/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean"
+      "history_path": "history/pieces/physics-and-quantum/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-infinite-dim-operational-perron-dynamics",
@@ -585,7 +605,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/operational-space",
       "head_rel_path": "",
-      "history_path": "history/pieces/foundations-and-logic/lean/operational-space"
+      "history_path": "history/pieces/foundations-and-logic/lean/operational-space",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-free-energy-and-fold-bifurcation",
@@ -619,7 +641,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/free-energy",
       "head_rel_path": "",
-      "history_path": "history/pieces/life-and-ecology/lean/free-energy"
+      "history_path": "history/pieces/life-and-ecology/lean/free-energy",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-krw-composition",
@@ -650,7 +674,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition",
       "head_rel_path": "",
-      "history_path": "history/pieces/foundations-and-logic/lean/krw-composition"
+      "history_path": "history/pieces/foundations-and-logic/lean/krw-composition",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-daoli-ucic-metatheory",
@@ -682,7 +708,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory",
       "head_rel_path": "",
-      "history_path": "history/pieces/foundations-and-logic/lean/daoli-ucic-metatheory"
+      "history_path": "history/pieces/foundations-and-logic/lean/daoli-ucic-metatheory",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-alignment-deep-frontiers",
@@ -717,7 +745,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers",
       "head_rel_path": "",
-      "history_path": "history/pieces/alignment-and-governance/lean/alignment-deep-frontiers"
+      "history_path": "history/pieces/alignment-and-governance/lean/alignment-deep-frontiers",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-constructive-synthesis",
@@ -750,7 +780,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis",
       "head_rel_path": "",
-      "history_path": "history/pieces/alignment-and-governance/lean/constructive-synthesis"
+      "history_path": "history/pieces/alignment-and-governance/lean/constructive-synthesis",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-compression-spillover",
@@ -783,7 +815,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover",
       "head_rel_path": "",
-      "history_path": "history/pieces/alignment-and-governance/lean/compression-spillover"
+      "history_path": "history/pieces/alignment-and-governance/lean/compression-spillover",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-daoli-wasm-wen-equivalence",
@@ -812,7 +846,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final daoli-wasm/wen-equivalence",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-formal-dao-frz1",
@@ -842,7 +878,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final formal/Dao",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-lorentzian-stylized-and-causal-sets",
@@ -880,7 +918,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-quantum-circuits-and-multi-observer",
@@ -914,7 +954,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-item12-scope-phase-boundary",
@@ -951,7 +993,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-coalignment-governance-and-legitimacy",
@@ -986,7 +1030,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-generative-viability-and-open-ontology",
@@ -1027,7 +1073,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-complexity-and-oversight-barriers",
@@ -1067,7 +1115,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-learning-extensions-and-internal-models",
@@ -1111,7 +1161,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-unification-and-meta-architecture",
@@ -1154,7 +1206,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers",
       "head_rel_path": "",
-      "history_path": "history/pieces/alignment-and-governance/lean/unification-frontiers"
+      "history_path": "history/pieces/alignment-and-governance/lean/unification-frontiers",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-wen-grammar-and-language-dynamics",
@@ -1198,7 +1252,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-becoming-midtier-developments",
@@ -1230,7 +1286,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
       "head_rel_path": "",
-      "history_path": "history/pieces/foundations-and-logic/lean/Becoming"
+      "history_path": "history/pieces/foundations-and-logic/lean/Becoming",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-palomar-facade",
@@ -1261,7 +1319,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final palomar",
       "head_rel_path": "",
-      "history_path": "history/pieces/alignment-and-governance/palomar"
+      "history_path": "history/pieces/alignment-and-governance/palomar",
+      "related_paths": [],
+      "revision_note": "Revision note: location 指向 archive/v1-final，但 history_path 的本地副本 8/8 个本地文件取自 refs/salvage/37papers-remediated-20261210 @ add3cf5703。两处是不同修订，不得混为一谈（对照：git diff archive/v1-final refs/salvage/37papers-remediated-20261210 -- <path>）。"
     },
     {
       "id": "lean-pre-salvage-wen-fib-taxonomy",
@@ -1286,7 +1346,9 @@
       "location_bucket": "refs/salvage",
       "git_command": "git ls-tree -r --name-only refs/salvage/20261210-pre-v1-0505 experiments/integrated-correction/general-framework/generative-basis/lean/wen-fib-taxonomy",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-inquiry-root-and-deeper",
@@ -1312,7 +1374,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-universal-ethics-corpus",
@@ -1337,7 +1401,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-shared-renewal-and-market",
@@ -1364,7 +1430,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/shared-renewal-capability",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-process-research-scratch",
@@ -1389,7 +1457,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final _process/research/2026-10-05-generative-foundation-review",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-external-sources-and-misc",
@@ -1415,7 +1485,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final sources/ai-formal-proofs-2026",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-deadend-jt-page-curve",
@@ -1439,7 +1511,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean",
       "head_rel_path": "",
-      "history_path": "history/pieces/physics-and-quantum/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean"
+      "history_path": "history/pieces/physics-and-quantum/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-deadend-sd6-sd9-reflexive-game",
@@ -1468,7 +1542,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-deadend-goal-formation-decide-toys",
@@ -1492,7 +1568,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lean-pre-deadend-affect-cognition-mind-toys",
@@ -1534,7 +1612,9 @@
       "location_bucket": "archive/v1-final",
       "git_command": "git ls-tree -r --name-only archive/v1-final experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map",
       "head_rel_path": "",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-v1-primitives",
@@ -1566,7 +1646,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-witnesses",
@@ -1590,7 +1672,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/Witnesses.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-barrels-and-axioms",
@@ -1618,7 +1702,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Test/Axioms.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave1-causal-compression",
@@ -1647,7 +1733,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/CausalCompression.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave1-scale-and-group",
@@ -1672,7 +1760,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/ScaleUnit.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave1-wen4-algebra",
@@ -1698,7 +1788,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/CoproductAndCovering.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave1-five-horizons",
@@ -1724,7 +1816,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/AdaptiveHorizons.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave2-unit-and-jointkernel",
@@ -1756,7 +1850,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/JointKernel.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave2-macrounit-repair",
@@ -1783,7 +1879,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/MacroUnit.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave2-finitelog-and-envelopes",
@@ -1813,7 +1911,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/FiniteLog.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave2-landedcatch",
@@ -1841,7 +1941,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/LandedCatch.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave3-continuation-and-handoff",
@@ -1874,7 +1976,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/Guarantee.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-core-wave3-ca-toy-seed",
@@ -1901,7 +2005,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Core/LocalRegeneration.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-analysis-v1-spine",
@@ -1927,7 +2033,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Analysis/Operational.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-analysis-wave1-quantitative-slices",
@@ -1954,7 +2062,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Analysis/QuantitativeLift.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-analysis-wave2-eps-bridges",
@@ -1983,7 +2093,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Analysis/SurgicalQuotient.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-analysis-wave3-blackwell-and-budget",
@@ -2012,7 +2124,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Analysis/Blackwell.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-analysis-wave3-probecontrol",
@@ -2036,7 +2150,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Analysis/ProbeControl.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-learning-v1-and-bridges",
@@ -2064,7 +2180,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Learning/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-learning-multi-eigenvalue-eos",
@@ -2091,7 +2209,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-alignment-coalignment-and-refinement",
@@ -2118,7 +2238,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Alignment/CoAlignment.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-alignment-gated-and-projected",
@@ -2147,7 +2269,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Alignment/ProjectedReport.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-alignment-cogovernance",
@@ -2175,7 +2299,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Alignment/CoGovernance.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-alignment-mechanistic-and-reflective",
@@ -2199,7 +2325,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Alignment/Mechanistic.lean",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-fsr-spine-review",
@@ -2227,7 +2355,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "docs/design/formal-spine-review/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-emp-synthetic-lean",
@@ -2253,7 +2383,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "empirical/synthetic/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-rework",
@@ -2280,7 +2412,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/rework/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-propagation",
@@ -2310,7 +2444,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/propagation/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-causal-order",
@@ -2340,7 +2476,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/causal-order/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-transfer-lean",
@@ -2367,7 +2505,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/transfer-lean/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-formation-of-concern",
@@ -2396,7 +2536,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/formation-of-concern/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-participation",
@@ -2424,7 +2566,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/participation/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-joint-redirection",
@@ -2451,7 +2595,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/joint-redirection/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-formed-dependence",
@@ -2476,7 +2622,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/formed-dependence/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-root-files",
@@ -2501,7 +2649,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-renewal-conditions",
@@ -2526,7 +2676,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/renewal-conditions/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-reading-in-time",
@@ -2549,7 +2701,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/reading-in-time/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-withdrawal",
@@ -2573,7 +2727,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/withdrawal/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-learning-seed",
@@ -2596,7 +2752,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/learning-seed/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-revisable-learning",
@@ -2620,7 +2778,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/revisable-learning/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-continuation",
@@ -2644,7 +2804,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/continuation/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-correction-dynamics",
@@ -2668,7 +2830,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/correction-dynamics/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-learning-renewal",
@@ -2692,7 +2856,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/learning-renewal/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-inquiry-inheritance",
@@ -2717,7 +2883,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/inquiry-inheritance/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-commensurability",
@@ -2742,7 +2910,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/commensurability/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-music",
@@ -2768,7 +2938,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/music/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-organizing-action",
@@ -2792,7 +2964,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/organizing-action/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-contact-readout",
@@ -2815,7 +2989,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/contact-readout/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-changing-effects",
@@ -2838,7 +3014,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/changing-effects/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-learned-review",
@@ -2862,7 +3040,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/learned-review/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-quantum-systems",
@@ -2886,7 +3066,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/quantum-systems/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-proof-recovery",
@@ -2912,7 +3094,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/proof-recovery/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-flourishing",
@@ -2936,7 +3120,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/flourishing/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-encounter-reference",
@@ -2960,7 +3146,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/encounter-reference/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-budget-evidence",
@@ -2983,7 +3171,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/budget-evidence/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-reading-horizon",
@@ -3006,7 +3196,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/reading-horizon/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-correction-handoff",
@@ -3029,7 +3221,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/correction-handoff/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-after-landing",
@@ -3052,7 +3246,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/after-landing/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-return-offer",
@@ -3075,7 +3271,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/return-offer/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-shared-reserve",
@@ -3098,7 +3296,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/shared-reserve/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-learning-history",
@@ -3121,7 +3321,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/learning-history/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     },
     {
       "id": "lpv1-dr-readers",
@@ -3144,7 +3346,9 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "history/explorations/direction-review-20261216/readers/",
-      "history_path": ""
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
     }
   ]
 }

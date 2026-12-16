@@ -25,6 +25,8 @@
 <a id="1-最小双核架构"></a>
 ## 1. 四组定理与构策方法
 
+四柱只作**定理索引**，并不断言任何动力学都必然恰好分成这四个正交部分。对这一分组最强的支持是归档的零公理 [`RelationalNecessity.lean`](../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81)（在其明示前提下*证得*）：在接口 `(step, obs, viable, stock, stance)` 上，*若*系统出现观测相同而存亡相反的分裂、严格亏损 `sup < dr`、不可逆的存续丧失、前缀相同而结局分岔的孪生轨迹，或不随立场变化的动力学，*则*相应结构随之成立；五个见证说明，在各自构造的模型里去掉该前提，相应的阻碍也就消失。这是前提在特定见证中的独立性，不是对一切动力学的完备性或正交性，而且合与阻（`P3`）不在这五条之内。现实系统是否满足某条前提，需要另行查验。
+
 下面按问题查找定理。每条各有前提。给定过程、读数和守线后如何分析存续与盲区，见 [JointKernel](../formal/Dao/Core/JointKernel.lean)。加入操作后旧区分是否够用，见 [Continuation](../formal/Dao/Core/Continuation.lean)。形式主干的完整索引见 [formal](../formal/README.md)。
 
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
@@ -65,7 +67,7 @@
 1. **只看报表分不出死活（两湖渔场，[`twoLakeFishery`](../formal/Dao/Core/Witnesses.lean#L134)）：** 在 `source + store = 3` 的定总额渔场上，只计 `store` 的代理最优化把无人监测的 `source` 抽到所需水平 2 之下；而当读者不知总额（全体配置 `FisheryPlace → Nat`）时，`fisheryKept = (2,1)` 与 `fisheryBad = (0,1)` 同 `store` 而一存一亡，故此处任何只读 `store` 的封闭证书都不可能精确——若总额固定为 3，`store ≤ 1` 恰与存续等价，报表本身即可判死活。60 吨叙事版（渔获报表相同，乙湖贻贝床在 `< 70` 吨处死去）由 v1.0 前命令行工具实跑（`archive/v1-final:tools/daoli.py`）。
 2. **份额过阈后的捕获闭锁（[`ungatedRebound`](../formal/Dao/Core/Witnesses.lean#L202)）：** 取份额阈值 3（`CutAt (· < 3) 3`），从 `(1, false)` 出发的轨迹起初未锁，且在从不读取的节奏下永远低于 `3`；从 `(3, true)` 出发则规则已 `Locked`，在任何读取节奏下此后每一步都保持闭锁、份额 `≥ 3`。*（证明 `DrawGate` 门控前提严格紧致的旧流量回弹见证 `WhatLasts.renewed_without_gating` 仅存于 v1.0 前旧树：`archive/v1-final`。）*
 3. **双钟赛跑 6 单位见证（[`sixUnitSeamLoopPlant`](../formal/Dao/Core/Witnesses.lean#L257)）：** 在初值 6、每步耗 2、底线 1 的系统上，读储备监视器第 1 步证伪并切换、此后永远安全，所有仅观表象的可靠监视器直到第 3 步都只能判“未定”、来不及切换，并在第 3 步归零崩塌。
-4. **真实神经网络与开源权重 LLM 失灵边界（`WE1-PNG` & `EX2–EX9`）：** 护轨化对齐可防捕获（`WE1-PNG` 中 `0/30` 对 `30/30` 崩塌；`EX2` 中 `AirGapCut` + Ville 保持 `1.0`，而自奖 LoRA 崩塌），但 `10` 步动作滞后和 `96%` 探针混叠各自 `30/30` 击穿护轨，且 `EX3`/`EX5` 实测撞上**非线性语义墙**（`EX5` 线性 gap 0.1292 无法隔离权重级 sandbagging）。全部败绩留存于 [`TESTS.zh.md`](../empirical/TESTS.zh.md)。
+4. **真实神经网络与开源权重 LLM 失灵边界（`WE1-PNG` & `EX2–EX9`）：** `WE1-PNG` 中护轨组防住了捕获（`0/30` 对 `30/30` 崩塌）。`EX2` 中自奖 LoRA 组把留出集的据实率从 `0.4583` 拉到 `0.0833`，`AirGapCut` 组与 Ville 回滚组得分 `1.0`；这些测量照旧保留，但我们**撤回**“`AirGapCut` + Ville 能防住自奖捕获”这一普遍说法。审查[生成脚本](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py)发现三处混杂：据实答案总在选项 1，只按位置作答也能得 `1.0`；留出题沿用训练题的主题；回滚组在回滚时还对哨兵题的标准答案多做一步纠正梯度，侦测与纠正混在一起。这一说法须待去混杂的 v2 再判。另一方面， `10` 步动作滞后和 `96%` 探针混叠各自 `30/30` 击穿护轨，且 `EX3`/`EX5` 实测撞上**非线性语义墙**（`EX5` 线性 gap 0.1292 无法隔离权重级 sandbagging）。全部败绩留存于 [`TESTS.zh.md`](../empirical/TESTS.zh.md)。
 
 ---
 

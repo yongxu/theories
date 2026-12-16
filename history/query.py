@@ -1,51 +1,114 @@
 #!/usr/bin/env python3
-"""Read-only structured query CLI for Seeing the Way `history/` library and atlas.
+"""Read-only structured query CLI for the Seeing the Way `history/` library, atlas and backlinks.
 
 Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
 
-Queries:
-  - ``history/archaeology/data/atlas.json`` (curated 238-item full-history atlas & DE-01..DE-33)
-  - ``history/pieces/MANIFEST.json`` (637 curated, sanitized unpacked source pieces)
-  - ``history/explorations/INVENTORY.json`` (4,058 frozen exploration payloads, opt-in via
-    ``--include-explorations``)
-  - ``history/branches/MANIFEST.json`` (1,353 unpacked unmerged branch files, opt-in via
-    ``--branches``)
-  - ``history/SALVAGE-INDEX.json`` (1,355 ``refs/salvage/*`` Git snapshots, opt-in via
-    ``--salvage``)
+Five views, one command (``--all`` searches all of them):
+  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-33`` red cards,
+                 per-card ``status`` / ``resolved_by`` verdict freshness)
+  2. Pieces      ``history/pieces/MANIFEST.json`` (unpacked, sanitized source files)
+  3. Branches    ``history/branches/MANIFEST.json`` (diff overlays of unmerged branches)
+  4. Explorations ``history/explorations/INVENTORY.json`` (frozen payload paths)
+  5. Salvage     ``history/SALVAGE-INDEX.json`` (``refs/salvage/*`` snapshot metadata)
+
+Backlinks (``--refs KEY``) are derived live from ``docs/KEYS.toml`` (namespace names only), from
+``formal/Dao/**/*.lean`` declarations, and from a literal scan: nothing is hand-maintained.
+
+Indexes cover paths and card/metadata fields, not file bodies; for body text use
+``rg --no-ignore -F '<text>' history/`` (``history/.ignore`` silences plain ``rg``).
 
 Examples:
   python3 -B -O history/query.py UmegakiDPI
-  python3 -B -O history/query.py --red-cards --limit 10
-  python3 -B -O history/query.py --pieces --grade A --limit 10
-  python3 -B -O history/query.py --lens dynamics --limit 5
-  python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
-  python3 -B -O history/query.py --branches kernel0 --limit 5
-  python3 -B -O history/query.py --branches organizing-action --limit 5
-  python3 -B -O history/query.py --salvage 大同
-  python3 -B -O history/query.py --salvage --unique-only --limit 10
-  python3 -B -O history/query.py --json UmegakiDPI
+  python3 -B -O history/query.py --all 大同
+  python3 -B -O history/query.py DE-06
+  python3 -B -O history/query.py --red-cards --numbered --limit 40
+  python3 -B -O history/query.py --refs splitPassesBad
+  python3 -B -O history/query.py --branches 29d6783ebd
+  python3 -B -O history/query.py --domain physics-quantum --grade A
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
+import re
+import shlex
 import sys
+
+sys.dont_write_bytecode = True
 from typing import Any
+
+try:
+    import tomllib
+except ImportError:  # pragma: no cover - Python < 3.11
+    tomllib = None  # type: ignore[assignment]
 
 VALID_GRADES: tuple[str, ...] = ("A", "B", "C", "D")
 VALID_ACTIONS: tuple[str, ...] = ("keep", "harvest", "archive_ref", "freeze_retire")
 VALID_LENSES: tuple[str, ...] = ("truth", "farthest", "connection", "wisdom", "dynamics")
+VALID_STATUSES: tuple[str, ...] = ("standing", "narrowed", "resolved")
 
 _GRADE_RANK: dict[str, int] = {"A": 0, "B": 1, "C": 2, "D": 3}
 
 HISTORY_DIR: Path = Path(__file__).resolve().parent
+REPO_ROOT: Path = HISTORY_DIR.parent
 ATLAS_PATH: Path = HISTORY_DIR / "archaeology" / "data" / "atlas.json"
 MANIFEST_PATH: Path = HISTORY_DIR / "pieces" / "MANIFEST.json"
 INVENTORY_PATH: Path = HISTORY_DIR / "explorations" / "INVENTORY.json"
 BRANCHES_MANIFEST_PATH: Path = HISTORY_DIR / "branches" / "MANIFEST.json"
 SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
+KEYS_PATH: Path = REPO_ROOT / "docs" / "KEYS.toml"
+
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+
+# Bilingual / spelling aliases: a query equal (case-insensitive) to any member searches all members.
+ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("大同", "大同未来", "datong"),
+    ("中华变化论", "变化论", "zhonghua"),
+    ("kernel-0", "kernel0"),
+    ("meos1", "meos-1"),
+)
+
+# Atlas domain labels vs. history/pieces domain directory names.
+DOMAIN_ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("physics-quantum", "physics-and-quantum"),
+    ("learning-ml", "learning-and-ml"),
+    ("biology-ecology", "life-and-ecology"),
+    ("foundation", "foundations-and-logic"),
+    ("language-wen", "language-and-codes"),
+    ("cognition-affect", "cognition-and-aesthetics"),
+    ("alignment", "alignment-and-governance"),
+)
+
+# Provenance facts about branch source commits that a reader must not lose.
+BRANCH_PROVENANCE: dict[str, str] = {
+    "137138470c": (
+        "commit message: 'Local recovery only ... (unreviewed working files, retain provenance, "
+        "do not publish)'"
+    ),
+}
+
+BRANCH_OVERLAY_NOTE: str = (
+    "diff overlays relative to each branch's merge-base, not full repo copies"
+)
+
+# --refs scanning
+_SCAN_SUFFIXES: frozenset[str] = frozenset(
+    {".md", ".lean", ".py", ".rs", ".json", ".toml", ".wen", ".wen4", ".mjs", ".js", ".txt", ".yml", ".yaml"}
+)
+_SCAN_SKIP_FILES: frozenset[str] = frozenset(
+    {"MANIFEST.json", "INVENTORY.json", "SALVAGE-INDEX.json", "atlas.json", "lean.json", "index.html"}
+)
+_SCAN_SKIP_PATHS: frozenset[str] = frozenset({"history/query.py", "history/test_query.py"})
+_SCAN_MAX_BYTES: int = 3_000_000
+_DEFAULT_SKIP_DIRS: tuple[str, ...] = (".git", ".lake", "target", "node_modules", "__pycache__", "dist")
+_DEFAULT_SCAN_ROOTS: tuple[str, ...] = ("docs", "formal", "empirical", "wen", "mirror", "history")
+_LEAN_DECL_RE: re.Pattern[str] = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe)\s+)*"
+    r"(theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque)\s+([^\s:({\[]+)"
+)
 
 
 def _parse_multi_choice(
@@ -86,6 +149,31 @@ def _load_json(path: Path) -> dict[str, Any]:
     return data
 
 
+def _expand_terms(query: str) -> tuple[str, ...]:
+    """Lower-cased search terms for a query, expanded through the bilingual alias map."""
+    q = query.strip().lower()
+    if not q:
+        return ()
+    for group in ALIAS_GROUPS:
+        if q in group:
+            return group
+    return (q,)
+
+
+def _domain_terms(domain: str) -> tuple[str, ...]:
+    d = domain.strip().lower()
+    if not d:
+        return ()
+    for group in DOMAIN_ALIAS_GROUPS:
+        if d in group:
+            return group
+    return (d,)
+
+
+def _has(text_lower: str, terms: tuple[str, ...]) -> bool:
+    return any(t in text_lower for t in terms)
+
+
 def _index_manifest_for_item(
     history_path: str,
     manifest_entries: list[dict[str, Any]],
@@ -103,51 +191,53 @@ def _index_manifest_for_item(
 
 def _item_match_rank(
     item: dict[str, Any],
-    query_lower: str,
+    terms: tuple[str, ...],
     linked_manifest_paths: list[str],
 ) -> int | None:
-    """Return a priority rank (lower is better) if item matches query_lower, else None."""
-    if not query_lower:
+    """Return a priority rank (lower is better) if item matches any term, else None."""
+    if not terms:
         return 0
 
     item_id = str(item.get("id") or "").lower()
-    if item_id == query_lower:
+    if item_id in terms:
         return 0
-    if query_lower in item_id:
+    if _has(item_id, terms):
         return 1
 
     title = str(item.get("title") or "").lower()
     member_pkgs = [str(p).lower() for p in (item.get("member_packages") or [])]
-    if query_lower in title or any(query_lower in pkg for pkg in member_pkgs):
+    if _has(title, terms) or any(_has(pkg, terms) for pkg in member_pkgs):
         return 2
 
     history_path = str(item.get("history_path") or "").lower()
     location = str(item.get("location") or "").lower()
     head_rel_path = str(item.get("head_rel_path") or "").lower()
+    related = [str(p).lower() for p in (item.get("related_paths") or [])]
     if (
-        query_lower in history_path
-        or query_lower in location
-        or query_lower in head_rel_path
-        or any(query_lower in mp.lower() for mp in linked_manifest_paths)
+        _has(history_path, terms)
+        or _has(location, terms)
+        or _has(head_rel_path, terms)
+        or any(_has(rp, terms) for rp in related)
+        or any(_has(mp.lower(), terms) for mp in linked_manifest_paths)
     ):
         return 3
 
-    domain = str(item.get("domain") or "").lower()
-    era = str(item.get("era") or "").lower()
-    metrics = str(item.get("metrics") or "").lower()
-    what_it_did = str(item.get("what_it_did") or "").lower()
-    value_verdict = str(item.get("value_verdict") or "").lower()
-    evidence_list = [str(e).lower() for e in (item.get("evidence") or [])]
-    if (
-        query_lower in domain
-        or query_lower in era
-        or query_lower in metrics
-        or query_lower in what_it_did
-        or query_lower in value_verdict
-        or any(query_lower in ev for ev in evidence_list)
-    ):
+    other_fields = (
+        "domain",
+        "era",
+        "metrics",
+        "what_it_did",
+        "value_verdict",
+        "status",
+        "status_detail",
+        "status_note",
+        "resolved_by",
+        "revision_note",
+    )
+    if any(_has(str(item.get(f) or "").lower(), terms) for f in other_fields):
         return 4
-
+    if any(_has(str(e).lower(), terms) for e in (item.get("evidence") or [])):
+        return 4
     return None
 
 
@@ -183,19 +273,23 @@ def _query_atlas_items(
     kind: str,
     actions: tuple[str, ...],
     lenses: tuple[str, ...],
+    statuses: tuple[str, ...],
     red_cards: bool,
+    numbered: bool,
     pieces_only: bool,
 ) -> list[dict[str, Any]]:
-    query_lower = query.strip().lower()
-    domain_lower = domain.strip().lower()
+    terms = _expand_terms(query)
+    domain_terms = _domain_terms(domain)
     era_lower = era.strip().lower()
     kind_lower = kind.strip().lower()
     grade_set = set(grades)
     action_set = set(actions)
     lens_set = set(lenses)
+    status_set = set(statuses)
 
     scored: list[tuple[tuple[int, int, int, str], dict[str, Any]]] = []
     for idx, item in enumerate(items):
+        item_id = str(item.get("id") or "")
         item_grade = str(item.get("grade") or "").upper()
         item_kind = str(item.get("kind") or "")
         item_domain = str(item.get("domain") or "")
@@ -206,11 +300,13 @@ def _query_atlas_items(
 
         if red_cards and not (item_kind == "dead-end" or item_grade == "D"):
             continue
+        if numbered and not RED_CARD_ID_RE.match(item_id):
+            continue
         if pieces_only and not history_path.startswith("history/pieces/"):
             continue
         if grade_set and item_grade not in grade_set:
             continue
-        if domain_lower and domain_lower not in item_domain.lower():
+        if domain_terms and not _has(item_domain.lower(), domain_terms):
             continue
         if era_lower and era_lower not in item_era.lower():
             continue
@@ -220,22 +316,19 @@ def _query_atlas_items(
             continue
         if lens_set and not (lens_set & set(item_lenses)):
             continue
+        if status_set and str(item.get("status") or "") not in status_set:
+            continue
 
         linked_paths = (
             _index_manifest_for_item(history_path, manifest_entries)
-            if (query_lower and history_path)
+            if (terms and history_path)
             else []
         )
-        rank = _item_match_rank(item, query_lower, linked_paths)
+        rank = _item_match_rank(item, terms, linked_paths)
         if rank is None:
             continue
 
-        key = _item_sort_key(
-            item,
-            rank,
-            red_cards_mode=red_cards,
-            original_index=idx,
-        )
+        key = _item_sort_key(item, rank, red_cards_mode=red_cards, original_index=idx)
         scored.append((key, item))
 
     scored.sort(key=lambda pair: pair[0])
@@ -249,9 +342,9 @@ def _query_manifest_files(
     domain: str,
     has_atlas_only_filters: bool,
 ) -> list[dict[str, Any]]:
-    query_lower = query.strip().lower()
-    domain_lower = domain.strip().lower()
-    if has_atlas_only_filters or not query_lower:
+    terms = _expand_terms(query)
+    domain_terms = _domain_terms(domain)
+    if has_atlas_only_filters or not terms:
         return []
 
     matches: list[dict[str, Any]] = []
@@ -259,9 +352,9 @@ def _query_manifest_files(
         path = str(entry.get("path") or "")
         source_path = str(entry.get("source_path") or "")
         entry_domain = str(entry.get("domain") or "")
-        if domain_lower and domain_lower not in entry_domain.lower():
+        if domain_terms and not _has(entry_domain.lower(), domain_terms):
             continue
-        if query_lower in path.lower() or query_lower in source_path.lower():
+        if _has(path.lower(), terms) or _has(source_path.lower(), terms):
             matches.append(
                 {
                     "path": path,
@@ -280,12 +373,12 @@ def _query_exploration_files(
     *,
     query: str,
 ) -> list[str]:
-    query_lower = query.strip().lower()
+    terms = _expand_terms(query)
     files = inventory.get("files") or []
     matches: list[str] = []
     for raw_path in files:
         p = str(raw_path)
-        if not query_lower or query_lower in p.lower():
+        if not terms or _has(p.lower(), terms):
             matches.append(p)
     return matches
 
@@ -295,7 +388,7 @@ def _query_branch_files(
     *,
     query: str,
 ) -> list[dict[str, Any]]:
-    query_lower = query.strip().lower()
+    terms = _expand_terms(query)
     entries = branches_manifest.get("files") or []
     matches: list[dict[str, Any]] = []
     for raw in entries:
@@ -305,18 +398,17 @@ def _query_branch_files(
         snap = str(raw.get("branch_snapshot") or "")
         src_path = str(raw.get("source_path") or "")
         src_ref = str(raw.get("source_ref") or "")
-        if (
-            not query_lower
-            or query_lower in snap.lower()
-            or query_lower in path.lower()
-            or query_lower in src_path.lower()
-            or query_lower in src_ref.lower()
-        ):
+        src_commit = str(raw.get("source_commit") or "")
+        blob = str(raw.get("orig_blob_sha") or "")
+        haystacks = (snap, path, src_path, src_ref, src_commit, blob)
+        if not terms or any(_has(h.lower(), terms) for h in haystacks):
             matches.append(
                 {
                     "path": path,
                     "branch_snapshot": snap,
                     "source_ref": src_ref,
+                    "source_commit": src_commit,
+                    "orig_blob_sha": blob,
                     "source_path": src_path,
                     "size_bytes": int(raw.get("size_bytes") or 0),
                     "sanitized": bool(raw.get("sanitized", False)),
@@ -325,24 +417,22 @@ def _query_branch_files(
     return matches
 
 
-def _salvage_match_rank(entry: dict[str, Any], query_lower: str) -> int | None:
-    if not query_lower:
+def _salvage_match_rank(entry: dict[str, Any], terms: tuple[str, ...]) -> int | None:
+    if not terms:
         return 0
     short_ref = str(entry.get("short_ref") or "").lower()
     ref_name = str(entry.get("ref") or "").lower()
-    if short_ref == query_lower or ref_name == query_lower:
+    if short_ref in terms or ref_name in terms:
         return 0
-    if query_lower in short_ref or query_lower in ref_name:
+    if _has(short_ref, terms) or _has(ref_name, terms):
         return 1
-    family = str(entry.get("family") or "").lower()
-    if query_lower in family:
+    if _has(str(entry.get("family") or "").lower(), terms):
         return 2
-    subject = str(entry.get("subject") or "").lower()
-    if query_lower in subject:
+    if _has(str(entry.get("subject") or "").lower(), terms):
         return 3
-    obj = str(entry.get("object") or "").lower()
-    dt = str(entry.get("date") or "").lower()
-    if query_lower in obj or query_lower in dt:
+    if _has(str(entry.get("object") or "").lower(), terms) or _has(
+        str(entry.get("date") or "").lower(), terms
+    ):
         return 4
     return None
 
@@ -353,7 +443,7 @@ def _query_salvage_refs(
     query: str,
     unique_only: bool,
 ) -> list[dict[str, Any]]:
-    query_lower = query.strip().lower()
+    terms = _expand_terms(query)
     entries = salvage_index.get("refs") or []
     scored: list[tuple[tuple[int, int, str, str], dict[str, Any]]] = []
     for raw in entries:
@@ -362,7 +452,7 @@ def _query_salvage_refs(
         reach = str(raw.get("reachability") or "")
         if unique_only and reach != "unique":
             continue
-        rank = _salvage_match_rank(raw, query_lower)
+        rank = _salvage_match_rank(raw, terms)
         if rank is None:
             continue
         unique_bucket = 0 if reach == "unique" else 1
@@ -374,8 +464,312 @@ def _query_salvage_refs(
     return [entry for _key, entry in scored]
 
 
+# ---------------------------------------------------------------------------
+# Key registry (docs/KEYS.toml) and live backlinks
+# ---------------------------------------------------------------------------
+
+
+def _load_key_registry() -> dict[str, Any]:
+    if tomllib is None or not KEYS_PATH.is_file():
+        return {}
+    try:
+        data = tomllib.loads(KEYS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _registry_matches(key: str, registry: dict[str, Any]) -> list[dict[str, str]]:
+    found: list[dict[str, str]] = []
+    for entry in registry.get("keys") or []:
+        if not isinstance(entry, dict):
+            continue
+        pattern = str(entry.get("pattern") or "")
+        if not pattern:
+            continue
+        try:
+            hit = re.fullmatch(pattern, key) is not None
+        except re.error:
+            hit = False
+        if hit:
+            found.append(
+                {
+                    "name": str(entry.get("name") or ""),
+                    "home": str(entry.get("home") or ""),
+                    "note": str(entry.get("note") or ""),
+                }
+            )
+    return found
+
+
+def _harvest_dirs(patterns: list[str], key: str) -> list[str]:
+    """Directories matching harvest globs whose own name equals `key` (paper slugs, packages)."""
+    hits: list[str] = []
+    for pat in patterns:
+        for p in sorted(REPO_ROOT.glob(pat)):
+            if p.is_dir() and p.name == key:
+                hits.append(p.relative_to(REPO_ROOT).as_posix())
+    return hits
+
+
+def _lean_declarations(root_rel: str, key: str) -> list[dict[str, Any]]:
+    root = REPO_ROOT / root_rel
+    found: list[dict[str, Any]] = []
+    if not root.is_dir():
+        return found
+    for path in sorted(root.rglob("*.lean")):
+        if ".lake" in path.parts or path.is_symlink():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if key not in text:
+            continue
+        for lineno, line in enumerate(text.splitlines(), 1):
+            m = _LEAN_DECL_RE.match(line)
+            if not m:
+                continue
+            name = m.group(2)
+            if name == key or name.endswith("." + key):
+                found.append(
+                    {
+                        "path": path.relative_to(REPO_ROOT).as_posix(),
+                        "line": lineno,
+                        "kind": m.group(1),
+                        "name": name,
+                    }
+                )
+    return found
+
+
+def _ref_category(rel: str) -> str:
+    if rel.startswith("history/archaeology/ledgers/") or rel.endswith("dead_ends.json"):
+        return "red-card"
+    if rel.startswith("history/"):
+        return "history"
+    if rel.startswith("docs/question"):
+        return "question"
+    if rel.startswith("docs/"):
+        return "docs"
+    if rel.startswith("formal/"):
+        return "formal"
+    if rel.startswith("empirical/"):
+        return "empirical"
+    if rel.startswith(("wen/", "mirror/")):
+        return "wen/mirror"
+    return "root"
+
+
+REF_CATEGORY_ORDER: tuple[str, ...] = (
+    "question",
+    "docs",
+    "formal",
+    "empirical",
+    "wen/mirror",
+    "root",
+    "red-card",
+    "history",
+)
+
+
+def _scan_literal_refs(
+    key: str,
+    *,
+    scan_roots: tuple[str, ...],
+    skip_dirs: frozenset[str],
+    limit: int,
+) -> dict[str, dict[str, Any]]:
+    """Literal whole-token scan; returns per-category file/line counts and first hits."""
+    alias_terms = _expand_terms(key)
+    ignore_case = len(alias_terms) > 1
+    terms = alias_terms if ignore_case else (key.strip(),)
+    alt = "|".join(re.escape(t) for t in sorted(set(terms), key=len, reverse=True))
+    pattern = re.compile(
+        r"(?<![A-Za-z0-9_])(?:" + alt + r")(?![A-Za-z0-9_])",
+        re.IGNORECASE if ignore_case else 0,
+    )
+    needles = [t.encode("utf-8").lower() if ignore_case else t.encode("utf-8") for t in terms]
+
+    result: dict[str, dict[str, Any]] = {}
+
+    def visit(path: Path) -> None:
+        if path.name in _SCAN_SKIP_FILES or path.suffix not in _SCAN_SUFFIXES or path.is_symlink():
+            return
+        try:
+            if path.stat().st_size > _SCAN_MAX_BYTES:
+                return
+            data = path.read_bytes()
+        except OSError:
+            return
+        haystack = data.lower() if ignore_case else data
+        if not any(n in haystack for n in needles):
+            return
+        text = data.decode("utf-8", errors="replace")
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if rel in _SCAN_SKIP_PATHS:
+            return
+        hit_lines: list[tuple[int, str]] = []
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if pattern.search(line):
+                hit_lines.append((lineno, line.strip()[:160]))
+        if not hit_lines:
+            return
+        bucket = result.setdefault(
+            _ref_category(rel), {"files": 0, "lines": 0, "hits": []}
+        )
+        bucket["files"] += 1
+        bucket["lines"] += len(hit_lines)
+        if len(bucket["hits"]) < limit:
+            first_no, first_line = hit_lines[0]
+            bucket["hits"].append(
+                {"path": rel, "line": first_no, "text": first_line, "extra_lines": len(hit_lines) - 1}
+            )
+
+    for child in sorted(REPO_ROOT.iterdir()):
+        if child.is_file() and child.suffix == ".md":
+            visit(child)
+    for root_name in scan_roots:
+        root = REPO_ROOT / root_name
+        if not root.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+            dirnames[:] = sorted(
+                d for d in dirnames if d not in skip_dirs and not (Path(dirpath) / d).is_symlink()
+            )
+            for fn in sorted(filenames):
+                visit(Path(dirpath) / fn)
+    return result
+
+
+def _build_refs_report(
+    key: str,
+    *,
+    limit: int,
+    atlas_items: list[dict[str, Any]],
+) -> dict[str, Any]:
+    registry = _load_key_registry()
+    harvest = registry.get("harvest") if isinstance(registry.get("harvest"), dict) else {}
+    scan_roots = tuple(str(x) for x in harvest.get("scan_roots") or _DEFAULT_SCAN_ROOTS)
+    skip_dirs = frozenset(str(x) for x in harvest.get("skip_dirs") or _DEFAULT_SKIP_DIRS)
+    lean_root = str(harvest.get("lean_root") or "formal/Dao/")
+    slug_globs = [str(x) for x in (harvest.get("paper_slugs") or [])] + [
+        str(x) for x in (harvest.get("piece_packages") or [])
+    ]
+    key_lower = key.strip().lower()
+    cards = [
+        {
+            "id": str(it.get("id") or ""),
+            "title": str(it.get("title") or ""),
+            "status": str(it.get("status") or ""),
+        }
+        for it in atlas_items
+        if str(it.get("id") or "").lower() == key_lower
+    ]
+    return {
+        "key": key,
+        "registry": _registry_matches(key, registry),
+        "atlas_cards": cards,
+        "lean_declarations": _lean_declarations(lean_root, key),
+        "harvested_dirs": _harvest_dirs(slug_globs, key),
+        "backlinks": _scan_literal_refs(
+            key, scan_roots=scan_roots, skip_dirs=skip_dirs, limit=limit
+        ),
+    }
+
+
+def _format_refs_report(report: dict[str, Any], atlas_meta: dict[str, Any], limit: int) -> str:
+    lines: list[str] = [_format_atlas_header(atlas_meta), f"Backlinks for key {report['key']!r} (derived live; no hand-written graph)"]
+    for reg in report["registry"]:
+        lines.append(f"Key namespace: {reg['name']} -> home {reg['home']}  ({reg['note']})")
+    for card in report["atlas_cards"]:
+        status = f" [{card['status'].upper()}]" if card["status"] else ""
+        lines.append(f"Atlas card: {card['id']}{status} {card['title']}")
+    for d in report["harvested_dirs"]:
+        lines.append(f"Harvested directory: {d}")
+    decls = report["lean_declarations"]
+    if decls:
+        lines.append(f"Lean declarations in formal/Dao: {len(decls)}")
+        for d in decls[:limit]:
+            lines.append(f"  {d['path']}:{d['line']}  {d['kind']} {d['name']}")
+    total_files = 0
+    backlinks = report["backlinks"]
+    for cat in REF_CATEGORY_ORDER:
+        bucket = backlinks.get(cat)
+        if not bucket:
+            continue
+        total_files += bucket["files"]
+        tag = "history" if cat in ("history", "red-card") else "live"
+        lines.append(f"[{cat}|{tag}] {bucket['files']} files, {bucket['lines']} lines (showing {len(bucket['hits'])}, limit {limit})")
+        for hit in bucket["hits"]:
+            more = f" (+{hit['extra_lines']} more)" if hit["extra_lines"] else ""
+            lines.append(f"  {hit['path']}:{hit['line']}: {hit['text']}{more}")
+    if not (report["registry"] or report["atlas_cards"] or report["harvested_dirs"] or decls or total_files):
+        lines.append(
+            "No references found (whole-token literal scan of docs, formal, empirical, wen, mirror, "
+            "history and root *.md; bodies under history/ included)."
+        )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+
+def _format_atlas_header(meta: dict[str, Any]) -> str:
+    refreshed = str(meta.get("status_as_of") or "")
+    tail = f" · red-card status refreshed @ {refreshed}" if refreshed else ""
+    return (
+        f"History atlas · snapshot_commit {meta.get('snapshot_commit') or 'unknown'}"
+        f" · generated {meta.get('generated_at') or 'unknown'}{tail}"
+        f" · {meta.get('total_items', 0)} cards"
+    )
+
+
+def _status_line(item: dict[str, Any]) -> str:
+    status = str(item.get("status") or "")
+    if not status:
+        return ""
+    by = str(item.get("resolved_by") or "")
+    detail = str(item.get("status_detail") or "")
+    if status == "resolved":
+        return f"[RESOLVED by {by}]" if by else "[RESOLVED]"
+    if status == "narrowed":
+        return f"[NARROWED: {detail}] (by {by})" if by else f"[NARROWED: {detail}]"
+    return f"[{status.upper()}]"
+
+
+def _strip_revision_prefix(note: str) -> str:
+    prefix = "Revision note:"
+    return note[len(prefix) :].strip() if note.startswith(prefix) else note.strip()
+
+
+def _branch_snapshot_summary(branch_files: list[dict[str, Any]]) -> list[str]:
+    order: list[str] = []
+    stats: dict[str, dict[str, Any]] = {}
+    for bf in branch_files:
+        snap = str(bf.get("branch_snapshot") or "")
+        if snap not in stats:
+            stats[snap] = {"files": 0, "commits": set()}
+            order.append(snap)
+        stats[snap]["files"] += 1
+        if bf.get("source_commit"):
+            stats[snap]["commits"].add(str(bf["source_commit"])[:10])
+    lines: list[str] = []
+    for snap in order:
+        commits = ", ".join(sorted(stats[snap]["commits"])) or "-"
+        lines.append(f"  Snapshot {snap}: {stats[snap]['files']} matched files from source commit(s) {commits}")
+        for commit in sorted(stats[snap]["commits"]):
+            note = BRANCH_PROVENANCE.get(commit)
+            if note:
+                lines.append(f"    Provenance {commit}: {note}")
+    return lines
+
+
 def _format_human_output(
     *,
+    atlas_meta: dict[str, Any],
     query: str,
     filters: dict[str, Any],
     limit: int,
@@ -389,11 +783,14 @@ def _format_human_output(
     include_branches: bool,
     branch_total: int,
     branch_files: list[dict[str, Any]],
+    branch_all_matches: list[dict[str, Any]],
     include_salvage: bool,
     salvage_total: int,
     salvage_refs: list[dict[str, Any]],
+    other_views: dict[str, int],
+    key_hits: list[dict[str, str]],
 ) -> str:
-    lines: list[str] = []
+    lines: list[str] = [_format_atlas_header(atlas_meta)]
     active_parts: list[str] = []
     if query:
         active_parts.append(f"query={query!r}")
@@ -402,6 +799,8 @@ def _format_human_output(
             active_parts.append(f"{key}={val}")
     scope_desc = ", ".join(active_parts) if active_parts else "all items"
 
+    for kh in key_hits:
+        lines.append(f"Key namespace: {kh['name']} -> home {kh['home']}  ({kh['note']})")
     lines.append(
         f"Atlas matches: {atlas_total} (showing {len(atlas_items)}, limit {limit}) [{scope_desc}]"
     )
@@ -417,9 +816,20 @@ def _format_human_output(
             title = str(item.get("title") or "")
             lines.append(f"[{item_id} | {grade} | {action} | {era} | {domain}] {title}")
 
+            status_text = _status_line(item)
+            if status_text:
+                lines.append(f"  Status:      {status_text}")
+                as_of = str(item.get("status_as_of") or "")
+                note = str(item.get("status_note") or "")
+                if note:
+                    suffix = f" (as of {as_of})" if as_of else ""
+                    lines.append(f"  Status note: {note}{suffix}")
+
             history_path = str(item.get("history_path") or "")
             if history_path.startswith("history/pieces/"):
                 lines.append(f"  Local piece: {history_path}")
+            for rp in item.get("related_paths") or []:
+                lines.append(f"  Also at:     {rp}")
 
             head_rel_path = str(item.get("head_rel_path") or "")
             if head_rel_path and head_rel_path != history_path:
@@ -432,6 +842,9 @@ def _format_human_output(
                 lines.append(f"  Archive ref: {location}")
             elif git_cmd:
                 lines.append(f"  Archive ref: {git_cmd}")
+            revision_note = str(item.get("revision_note") or "")
+            if revision_note:
+                lines.append(f"  Revision note: {_strip_revision_prefix(revision_note)}")
 
             item_lenses = item.get("lenses") or []
             if item_lenses:
@@ -455,7 +868,7 @@ def _format_human_output(
             f"Unpacked piece files (MANIFEST.json): {piece_total} matched (showing {len(piece_files)}, limit {limit})"
         )
         for pf in piece_files:
-            lines.append(f"  - {pf['path']}  [{pf['domain']}]")
+            lines.append(f"  - {pf['path']}  [{pf['domain']}]  <- {pf['source_ref']}")
         lines.append("")
 
     if include_explorations:
@@ -468,10 +881,11 @@ def _format_human_output(
 
     if include_branches:
         lines.append(
-            f"Branch snapshot files (history/branches/MANIFEST.json): {branch_total} matched (showing {len(branch_files)}, limit {limit})"
+            f"Branch snapshot files (history/branches/MANIFEST.json): {branch_total} matched (showing {len(branch_files)}, limit {limit}); {BRANCH_OVERLAY_NOTE}"
         )
+        lines.extend(_branch_snapshot_summary(branch_all_matches))
         for bf in branch_files:
-            lines.append(f"  - {bf['path']}  [{bf['branch_snapshot']}]")
+            lines.append(f"  - {bf['path']}  [{bf['branch_snapshot']} @ {str(bf['source_commit'])[:10]}]")
         lines.append("")
 
     if include_salvage:
@@ -490,14 +904,27 @@ def _format_human_output(
                 lines.append(f"    Inspect: {scmd}")
         lines.append("")
 
-    if (
+    if other_views:
+        parts = ", ".join(f"{flag} ({count})" for flag, count in other_views.items())
+        lines.append(
+            f"Other views with matches: {parts} — rerun with --all or rg --no-ignore -F {shlex.quote(query)} history/"
+        )
+
+    no_hits = (
         atlas_total == 0
         and piece_total == 0
         and (not include_explorations or exploration_total == 0)
         and (not include_branches or branch_total == 0)
         and (not include_salvage or salvage_total == 0)
-    ):
+        and not other_views
+    )
+    if no_hits:
         lines.append("No matches found.")
+        if query:
+            lines.append(
+                "Indexes cover paths and card/metadata fields only, not file bodies; for body text try: "
+                f"rg --no-ignore -F {shlex.quote(query)} history/"
+            )
 
     return "\n".join(lines).rstrip() + "\n"
 
@@ -506,9 +933,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="history/query.py",
         description=(
-            "Fast, zero-dependency read-only query CLI over history/archaeology/data/atlas.json, "
-            "history/pieces/MANIFEST.json, (opt-in) history/explorations/INVENTORY.json, "
-            "and (opt-in) history/SALVAGE-INDEX.json."
+            "Fast, zero-dependency read-only query CLI over five history views: atlas, pieces, "
+            "branches, explorations and salvage refs, plus derived backlinks (--refs)."
         ),
     )
     parser.add_argument(
@@ -516,10 +942,27 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="?",
         default="",
         help=(
-            "Optional case-insensitive substring matched against id, title, domain, era, "
-            "what_it_did, value_verdict, location, history_path, metrics, evidence, "
-            "unpacked MANIFEST.json file paths, plus INVENTORY.json (--include-explorations) "
-            "and SALVAGE-INDEX.json (--salvage)."
+            "Optional case-insensitive substring (bilingual aliases such as 大同 <-> datong apply) "
+            "matched against atlas card fields, unpacked piece paths, and, with --all or the "
+            "per-view flags, branch/exploration/salvage indexes."
+        ),
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        dest="search_all",
+        help="Search atlas + pieces + branches + explorations + salvage in one shot.",
+    )
+    parser.add_argument(
+        "--refs",
+        "--backlinks",
+        dest="refs_key",
+        metavar="KEY",
+        default="",
+        help=(
+            "Derive live and history backlinks for a stable key (L1, DE-06, EX9, a Lean declaration "
+            "such as splitPassesBad, a paper slug) from docs/KEYS.toml, formal/Dao declarations and "
+            "a literal scan of docs, formal, empirical, wen, mirror and history."
         ),
     )
     parser.add_argument(
@@ -530,7 +973,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--domain",
         default="",
-        help="Case-insensitive substring filter on domain.",
+        help=(
+            "Case-insensitive domain filter; atlas and pieces labels are unified "
+            "(physics-quantum = physics-and-quantum, learning-ml = learning-and-ml, "
+            "biology-ecology = life-and-ecology, foundation = foundations-and-logic, "
+            "language-wen = language-and-codes, cognition-affect = cognition-and-aesthetics, "
+            "alignment = alignment-and-governance)."
+        ),
     )
     parser.add_argument(
         "--era",
@@ -553,9 +1002,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Filter by historical lens (truth, farthest, connection, wisdom, dynamics); comma-separated or repeated.",
     )
     parser.add_argument(
+        "--status",
+        action="append",
+        help="Filter by red-card/verdict status (standing, narrowed, resolved); comma-separated or repeated.",
+    )
+    parser.add_argument(
         "--red-cards",
         action="store_true",
         help="Shortcut for red-card dead ends and grade-D retractions (kind == 'dead-end' or grade == 'D').",
+    )
+    parser.add_argument(
+        "--numbered",
+        action="store_true",
+        help="With --red-cards, keep only the numbered DE-01..DE-33 registry (default lists every grade-D entry).",
     )
     parser.add_argument(
         "--pieces",
@@ -567,30 +1026,26 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "Also search frozen exploration paths in history/explorations/INVENTORY.json "
-            "by query substring (capped by --limit; atlas filters such as --grade/--domain/"
-            "--era/--kind/--action/--lens/--red-cards/--pieces apply to atlas/pieces only)."
+            "(atlas filters such as --grade/--domain/--era/--kind/--action/--lens apply to atlas/pieces only)."
         ),
     )
     parser.add_argument(
         "--branches",
         action="store_true",
         help=(
-            "Also search unpacked unmerged branch snapshot files in history/branches/MANIFEST.json "
-            "(matching branch_snapshot, path, source_path, and source_ref; capped by --limit)."
+            "Also search unpacked branch-overlay files in history/branches/MANIFEST.json "
+            "(branch_snapshot, path, source_path, source_ref, source_commit and orig_blob_sha)."
         ),
     )
     parser.add_argument(
         "--salvage",
         action="store_true",
-        help=(
-            "Also search refs/salvage/* metadata in history/SALVAGE-INDEX.json "
-            "(matching short_ref, family, subject, object, and date; capped by --limit)."
-        ),
+        help="Also search refs/salvage/* metadata in history/SALVAGE-INDEX.json (short_ref, family, subject, object, date).",
     )
     parser.add_argument(
         "--unique-only",
         action="store_true",
-        help="With --salvage, restrict salvage results to unique refs (not reachable from main or archive/v1-final).",
+        help="With --salvage/--all, restrict salvage results to unique refs (not reachable from main or archive/v1-final).",
     )
     parser.add_argument(
         "--limit",
@@ -613,43 +1068,82 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.limit < 0:
         parser.error("--limit must be a non-negative integer")
-    if args.unique_only and not args.salvage:
-        parser.error("--unique-only requires --salvage")
+    if args.unique_only and not (args.salvage or args.search_all):
+        parser.error("--unique-only requires --salvage or --all")
+    if args.numbered and not args.red_cards:
+        parser.error("--numbered requires --red-cards")
 
     try:
         grades = _parse_multi_choice(
-            args.grade,
-            allowed=VALID_GRADES,
-            flag_name="--grade",
-            uppercase=True,
+            args.grade, allowed=VALID_GRADES, flag_name="--grade", uppercase=True
         )
         actions = _parse_multi_choice(
-            args.action,
-            allowed=VALID_ACTIONS,
-            flag_name="--action",
-            uppercase=False,
+            args.action, allowed=VALID_ACTIONS, flag_name="--action", uppercase=False
         )
         lenses = _parse_multi_choice(
-            args.lens,
-            allowed=VALID_LENSES,
-            flag_name="--lens",
-            uppercase=False,
+            args.lens, allowed=VALID_LENSES, flag_name="--lens", uppercase=False
+        )
+        statuses = _parse_multi_choice(
+            args.status, allowed=VALID_STATUSES, flag_name="--status", uppercase=False
         )
     except ValueError as exc:
         parser.error(str(exc))
 
+    include_explorations = bool(args.include_explorations or args.search_all)
+    include_branches = bool(args.branches or args.search_all)
+    include_salvage = bool(args.salvage or args.search_all)
+
     try:
         atlas = _load_json(ATLAS_PATH)
         manifest = _load_json(MANIFEST_PATH)
-        inventory = _load_json(INVENTORY_PATH) if args.include_explorations else {}
-        branches_manifest = _load_json(BRANCHES_MANIFEST_PATH) if args.branches else {}
-        salvage_index = _load_json(SALVAGE_INDEX_PATH) if args.salvage else {}
     except (FileNotFoundError, OSError, ValueError) as exc:
         sys.stderr.write(f"error: {exc}\n")
         return 2
 
     atlas_items_all = list(atlas.get("items") or [])
     manifest_entries = list(manifest.get("files") or [])
+    atlas_meta: dict[str, Any] = {
+        "snapshot_commit": str(atlas.get("snapshot_commit") or ""),
+        "generated_at": str(atlas.get("generated_at") or ""),
+        "status_as_of": str(atlas.get("status_as_of") or ""),
+        "total_items": len(atlas_items_all),
+    }
+    limit = int(args.limit)
+
+    if args.refs_key.strip():
+        report = _build_refs_report(args.refs_key.strip(), limit=limit, atlas_items=atlas_items_all)
+        if args.as_json:
+            payload_refs = {"atlas": atlas_meta, **report}
+            sys.stdout.write(json.dumps(payload_refs, ensure_ascii=False, indent=2) + "\n")
+        else:
+            sys.stdout.write(_format_refs_report(report, atlas_meta, limit))
+        return 0
+
+    has_atlas_only_filters = bool(
+        grades
+        or args.era.strip()
+        or args.kind.strip()
+        or actions
+        or lenses
+        or statuses
+        or args.red_cards
+    )
+    query_terms = _expand_terms(args.query)
+    want_hint = bool(query_terms) and not has_atlas_only_filters and not args.pieces
+
+    try:
+        inventory = (
+            _load_json(INVENTORY_PATH) if (include_explorations or want_hint) else {}
+        )
+        branches_manifest = (
+            _load_json(BRANCHES_MANIFEST_PATH) if (include_branches or want_hint) else {}
+        )
+        salvage_index = (
+            _load_json(SALVAGE_INDEX_PATH) if (include_salvage or want_hint) else {}
+        )
+    except (FileNotFoundError, OSError, ValueError) as exc:
+        sys.stderr.write(f"error: {exc}\n")
+        return 2
 
     matched_items = _query_atlas_items(
         atlas_items_all,
@@ -661,12 +1155,10 @@ def main(argv: list[str] | None = None) -> int:
         kind=args.kind,
         actions=actions,
         lenses=lenses,
+        statuses=statuses,
         red_cards=bool(args.red_cards),
+        numbered=bool(args.numbered),
         pieces_only=bool(args.pieces),
-    )
-
-    has_atlas_only_filters = bool(
-        grades or args.era.strip() or args.kind.strip() or actions or lenses or args.red_cards
     )
     matched_pieces = _query_manifest_files(
         manifest_entries,
@@ -674,27 +1166,34 @@ def main(argv: list[str] | None = None) -> int:
         domain=args.domain,
         has_atlas_only_filters=has_atlas_only_filters,
     )
+
     matched_explorations = (
-        _query_exploration_files(inventory, query=args.query)
-        if args.include_explorations
-        else []
+        _query_exploration_files(inventory, query=args.query) if inventory else []
     )
     matched_branches = (
-        _query_branch_files(branches_manifest, query=args.query)
-        if args.branches
-        else []
+        _query_branch_files(branches_manifest, query=args.query) if branches_manifest else []
     )
     matched_salvage = (
-        _query_salvage_refs(
-            salvage_index,
-            query=args.query,
-            unique_only=bool(args.unique_only),
-        )
-        if args.salvage
+        _query_salvage_refs(salvage_index, query=args.query, unique_only=bool(args.unique_only))
+        if salvage_index
         else []
     )
 
-    limit = int(args.limit)
+    other_views: dict[str, int] = {}
+    if want_hint:
+        if not include_branches and matched_branches:
+            other_views["--branches"] = len(matched_branches)
+        if not include_explorations and matched_explorations:
+            other_views["--include-explorations"] = len(matched_explorations)
+        if not include_salvage and matched_salvage:
+            other_views["--salvage"] = len(matched_salvage)
+    if not include_explorations:
+        matched_explorations = []
+    if not include_branches:
+        matched_branches = []
+    if not include_salvage:
+        matched_salvage = []
+
     shown_items = matched_items[:limit]
     shown_pieces = matched_pieces[:limit]
     shown_explorations = matched_explorations[:limit]
@@ -708,16 +1207,20 @@ def main(argv: list[str] | None = None) -> int:
         "kind": args.kind.strip(),
         "action": list(actions),
         "lens": list(lenses),
+        "status": list(statuses),
         "red_cards": bool(args.red_cards),
+        "numbered": bool(args.numbered),
         "pieces": bool(args.pieces),
-        "include_explorations": bool(args.include_explorations),
-        "branches": bool(args.branches),
-        "salvage": bool(args.salvage),
+        "all": bool(args.search_all),
+        "include_explorations": include_explorations,
+        "branches": include_branches,
+        "salvage": include_salvage,
         "unique_only": bool(args.unique_only),
     }
 
     if args.as_json:
         payload: dict[str, Any] = {
+            "atlas": atlas_meta,
             "query": args.query,
             "filters": filters_summary,
             "limit": limit,
@@ -736,11 +1239,18 @@ def main(argv: list[str] | None = None) -> int:
             "salvage_total_matched": len(matched_salvage),
             "salvage_returned": len(shown_salvage),
             "salvage_refs": shown_salvage,
+            "other_views_with_matches": other_views,
         }
         sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         return 0
 
+    registry = _load_key_registry()
+    key_hits = _registry_matches(args.query.strip(), registry) if args.query.strip() else []
+    if args.query.strip() and not key_hits:
+        key_hits = _registry_matches(args.query.strip().upper(), registry)
+
     output = _format_human_output(
+        atlas_meta=atlas_meta,
         query=args.query,
         filters=filters_summary,
         limit=limit,
@@ -748,15 +1258,18 @@ def main(argv: list[str] | None = None) -> int:
         atlas_items=shown_items,
         piece_total=len(matched_pieces),
         piece_files=shown_pieces,
-        include_explorations=bool(args.include_explorations),
+        include_explorations=include_explorations,
         exploration_total=len(matched_explorations),
         exploration_files=shown_explorations,
-        include_branches=bool(args.branches),
+        include_branches=include_branches,
         branch_total=len(matched_branches),
         branch_files=shown_branches,
-        include_salvage=bool(args.salvage),
+        branch_all_matches=matched_branches,
+        include_salvage=include_salvage,
         salvage_total=len(matched_salvage),
         salvage_refs=shown_salvage,
+        other_views=other_views,
+        key_hits=key_hits,
     )
     sys.stdout.write(output)
     return 0

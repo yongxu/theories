@@ -91,6 +91,17 @@ ASSET_SOURCES: tuple[tuple[str, str], ...] = (
     ("dead_ends", "dead_ends.json"),
 )
 
+# Optional per-card freshness fields (red-card / historical verdict status overlay).
+STATUSES: tuple[str, ...] = ("standing", "narrowed", "resolved")
+STATUS_SET: frozenset[str] = frozenset(STATUSES)
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+OPTIONAL_STRING_ITEM_FIELDS: tuple[str, ...] = (
+    "resolved_by",
+    "status_detail",
+    "status_note",
+    "status_as_of",
+)
+
 REQUIRED_ITEM_FIELDS: tuple[str, ...] = (
     "id",
     "title",
@@ -288,6 +299,62 @@ def load_history_pieces_index(repo_root: Path) -> tuple[dict[str, str], dict[str
         k: next(iter(v)) for k, v in dir_candidates.items() if len(v) == 1
     }
     return exact_map, unique_dir_map
+
+
+def load_history_piece_refs(repo_root: Path) -> list[tuple[str, str, str]]:
+    """Return (path, source_ref, source_commit) for every unpacked history/pieces file."""
+    manifest_path = repo_root / "history" / "pieces" / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return []
+    try:
+        raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    files = raw.get("files")
+    if not isinstance(files, list):
+        return []
+    out: list[tuple[str, str, str]] = []
+    for entry in files:
+        if not isinstance(entry, dict):
+            continue
+        path = entry.get("path")
+        ref = entry.get("source_ref")
+        commit = entry.get("source_commit")
+        if isinstance(path, str) and isinstance(ref, str):
+            out.append((path.strip("/"), ref, commit if isinstance(commit, str) else ""))
+    return out
+
+
+def derive_revision_note(
+    loc_bucket: str,
+    history_path: str,
+    piece_refs: list[tuple[str, str, str]] | tuple[()],
+) -> str:
+    """Flag items whose local unpacked copy came from a different revision than `location`."""
+    if loc_bucket != "archive/v1-final" or not history_path:
+        return ""
+    hp = history_path.strip("/")
+    prefix = hp + "/"
+    total = 0
+    others: dict[tuple[str, str], int] = {}
+    for path, ref, commit in piece_refs:
+        if path != hp and not path.startswith(prefix):
+            continue
+        total += 1
+        if ref != "archive/v1-final":
+            others[(ref, commit)] = others.get((ref, commit), 0) + 1
+    if not others:
+        return ""
+    parts = [
+        f"{count}/{total} 个本地文件取自 {ref} @ {commit[:10]}"
+        for (ref, commit), count in sorted(others.items())
+    ]
+    return (
+        "Revision note: location 指向 archive/v1-final，但 history_path 的本地副本 "
+        + "；".join(parts)
+        + "。两处是不同修订，不得混为一谈"
+        + f"（对照：git diff archive/v1-final {sorted(others)[0][0]} -- <path>）。"
+    )
 
 
 def derive_history_path(
@@ -544,6 +611,7 @@ def validate_asset_section(
     errors: list[str],
     warnings: list[str],
     pieces_index: tuple[dict[str, str], dict[str, str]] = ({}, {}),
+    piece_refs: list[tuple[str, str, str]] | tuple[()] = (),
 ) -> list[dict[str, Any]]:
     declared_section = data.get("section")
     if declared_section != section_name:
@@ -660,13 +728,66 @@ def validate_asset_section(
             if isinstance(pv, str):
                 _check_prose_links(pv, f"{ctx}({id_label}).{prose_field}", errors, warnings)
 
+        status = item.get("status")
+        if status is None:
+            if isinstance(item_id, str) and RED_CARD_ID_RE.fullmatch(item_id.strip()):
+                errors.append(
+                    f"{ctx} ({id_label}): numbered red card must carry 'status' "
+                    f"({'/'.join(STATUSES)})"
+                )
+        elif not isinstance(status, str) or status not in STATUS_SET:
+            errors.append(f"{ctx} ({id_label}): invalid status {status!r}")
+        else:
+            if status == "resolved" and not (
+                isinstance(item.get("resolved_by"), str) and item["resolved_by"].strip()
+            ):
+                errors.append(f"{ctx} ({id_label}): status 'resolved' requires 'resolved_by'")
+            if status == "narrowed" and not (
+                isinstance(item.get("status_detail"), str) and item["status_detail"].strip()
+            ):
+                errors.append(f"{ctx} ({id_label}): status 'narrowed' requires 'status_detail'")
+        for opt in OPTIONAL_STRING_ITEM_FIELDS:
+            ov = item.get(opt)
+            if ov is not None and (not isinstance(ov, str) or not ov.strip()):
+                errors.append(f"{ctx} ({id_label}): '{opt}' must be a non-empty string when present")
+
+        related_raw = item.get("related_paths")
+        related_clean: list[str] = []
+        if related_raw is not None:
+            if not isinstance(related_raw, list):
+                errors.append(f"{ctx} ({id_label}): 'related_paths' must be a list")
+            else:
+                for rp in related_raw:
+                    if not isinstance(rp, str) or not rp.strip():
+                        errors.append(f"{ctx} ({id_label}): related_paths entries must be non-empty strings")
+                    elif not (repo_root / rp.strip().rstrip("/")).exists():
+                        errors.append(f"{ctx} ({id_label}): related path not found on disk: '{rp}'")
+                    else:
+                        related_clean.append(rp.strip().rstrip("/"))
+
+        explicit_hp = item.get("history_path")
+        explicit_hp_clean = ""
+        if explicit_hp is not None:
+            if not isinstance(explicit_hp, str) or not explicit_hp.strip():
+                errors.append(f"{ctx} ({id_label}): 'history_path' must be a non-empty string when present")
+            elif not (repo_root / explicit_hp.strip().rstrip("/")).exists():
+                errors.append(f"{ctx} ({id_label}): history_path not found on disk: '{explicit_hp}'")
+            else:
+                explicit_hp_clean = explicit_hp.strip().rstrip("/")
+
         enriched = dict(item)
         enriched["lenses"] = clean_lenses
         enriched["source_section"] = section_name
         enriched["location_bucket"] = loc_bucket
         enriched["git_command"] = derive_git_command(loc_str)
         enriched["head_rel_path"] = derive_head_rel_path(loc_str) if loc_bucket == "HEAD" else ""
-        enriched["history_path"] = derive_history_path(loc_str, pieces_index, repo_root)
+        enriched["history_path"] = explicit_hp_clean or derive_history_path(
+            loc_str, pieces_index, repo_root
+        )
+        enriched["related_paths"] = related_clean
+        enriched["revision_note"] = derive_revision_note(
+            loc_bucket, enriched["history_path"], piece_refs
+        )
         validated.append(enriched)
 
     return validated
@@ -736,9 +857,16 @@ def compute_item_summary(items: list[dict[str, Any]]) -> dict[str, Any]:
                 action_by_grade[grade][action] += 1
 
     in_history_pieces = sum(1 for it in items if it.get("history_path"))
+    by_status: dict[str, int] = {s: 0 for s in STATUSES}
+    for it in items:
+        st = it.get("status")
+        if isinstance(st, str) and st in by_status:
+            by_status[st] += 1
     return {
         "total_items": len(items),
         "in_history_pieces": in_history_pieces,
+        "with_revision_note": sum(1 for it in items if it.get("revision_note")),
+        "by_status": by_status,
         "by_section": by_section,
         "by_era": by_era,
         "by_domain": by_domain,
@@ -773,6 +901,10 @@ def collect_dossier_manifest(atlas_dir: Path) -> list[dict[str, str]]:
         ("data/schema.md", "Layer 4 · 数据契约与标尺", "四级 A/B/C/D 标尺、五重透镜、JSON 契约与链接卫生规范"),
         ("data/atlas.json", "Layer 4 · 合并总数据", "机器可读全量 JSON（含各维度交叉统计）"),
         ("data/lean.json", "Layer 4 · 合并 Lean 数据", "切仓前后全量 Lean 资产合并 JSON"),
+        ("../query.py", "查询入口 · history/query.py", "只读零依赖 CLI：--all 五视图、--refs 反向链接、--red-cards --numbered、别名与跨视图提示"),
+        ("../branches/README.md", "视图 D · history/branches/", "4 条未合入分支的差异叠层（相对 merge-base，不是完整仓库副本）与 MANIFEST.json 校验"),
+        ("../SALVAGE-INDEX.json", "视图 E · refs/salvage 索引", "全部 refs/salvage/* 快照的机读索引（可达性、家族、检查命令）"),
+        ("../RAW-ARCHIVE.md", "原始归档指南", "archive/v1-final 与 refs/salvage 的只读检查命令及不解包范围"),
     )
     found: list[dict[str, str]] = []
     for rel, label, desc in known_docs:
@@ -1387,6 +1519,9 @@ section.block {
 .badge-B { color: var(--grade-b); background: var(--grade-b-bg); border-color: var(--grade-b-bd); }
 .badge-C { color: var(--grade-c); background: var(--grade-c-bg); border-color: var(--grade-c-bd); }
 .badge-D { color: var(--grade-d); background: var(--grade-d-bg); border-color: var(--grade-d-bd); }
+.badge-status-standing { color: var(--grade-d); background: var(--grade-d-bg); border-color: var(--grade-d-bd); font-weight: 600; }
+.badge-status-narrowed { color: var(--grade-b); background: var(--grade-b-bg); border-color: var(--grade-b-bd); font-weight: 600; }
+.badge-status-resolved { color: var(--grade-a); background: var(--grade-a-bg); border-color: var(--grade-a-bd); font-weight: 600; }
 .badge-neutral { color: var(--ink-muted); background: var(--bg-subtle); border-color: var(--border); font-weight: 500; }
 .badge-action-keep { color: var(--grade-a); background: var(--grade-a-bg); border-color: var(--grade-a-bd); }
 .badge-action-harvest { color: var(--grade-b); background: var(--grade-b-bg); border-color: var(--grade-b-bd); }
@@ -1809,6 +1944,8 @@ footer.page-foot {
       <a href="#explorer">全域资产库</a>
       <a href="#redcards">D级红牌</a>
       <a href="#dossiers">档案目录</a>
+      <a href="../branches/README.md">分支快照</a>
+      <a href="../SALVAGE-INDEX.json">抢救索引</a>
       <button type="button" id="themeToggle" class="theme-btn" title="切换明暗主题">夜间墨色</button>
     </nav>
   </div>
@@ -2216,6 +2353,7 @@ footer.page-foot {
     document.getElementById("heroMeta").innerHTML =
       '<span class="meta-pill">快照提交 <strong>' + esc(DATA.snapshot_commit || "N/A") + "</strong></span>" +
       '<span class="meta-pill">生成日期 <strong>' + esc(DATA.generated_at || "N/A") + "</strong></span>" +
+      (DATA.status_as_of ? '<span class="meta-pill">红牌状态刷新于 <strong>' + esc(DATA.status_as_of) + "</strong></span>" : "") +
       '<span class="meta-pill">核验资产条目 <strong>' + esc(total) + "</strong></span>" +
       '<span class="meta-pill">已解包组件 <strong>' + esc(SUMMARY.in_history_pieces || 0) + "</strong></span>" +
       '<span class="meta-pill">历史分期 <strong>' + esc(EPOCHS.length) + "</strong></span>" +
@@ -2682,7 +2820,7 @@ footer.page-foot {
   ITEMS.forEach(function (it) {
     it._haystack = [
       it.id, it.title, it.era, it.date, it.domain, it.kind, it.grade, it.action,
-      it.location, it.history_path || "", it.metrics, it.what_it_did, it.value_verdict,
+      it.location, it.history_path || "", (it.related_paths || []).join(" "), it.status || "", it.resolved_by || "", it.status_detail || "", it.revision_note || "", it.metrics, it.what_it_did, it.value_verdict,
       (it.lenses || []).join(" "),
       (it.evidence || []).join(" "),
       it.source_section
@@ -2755,6 +2893,33 @@ footer.page-foot {
         "</div>";
     }
 
+    let statusBadge = "";
+    let statusRow = "";
+    if (it.status) {
+      const stText = it.status === "resolved"
+        ? "RESOLVED" + (it.resolved_by ? " by " + it.resolved_by : "")
+        : it.status === "narrowed"
+          ? "NARROWED: " + (it.status_detail || "") + (it.resolved_by ? " · by " + it.resolved_by : "")
+          : "STANDING";
+      statusBadge = '<span class="badge badge-status-' + esc(it.status) + '">' + esc(stText) + "</span>";
+      if (it.status_note || it.status_as_of) {
+        statusRow =
+          '<div class="anchor-row"><span class="anchor-code"><strong>状态说明' +
+          (it.status_as_of ? "（刷新于 " + esc(it.status_as_of) + "）" : "") + "：</strong>" + esc(it.status_note || "") + "</span></div>";
+      }
+    }
+    let revisionRow = "";
+    if (it.revision_note) {
+      revisionRow = '<div class="anchor-row"><span class="anchor-code"><strong>' + esc(it.revision_note) + "</strong></span></div>";
+    }
+    let relatedRow = "";
+    (it.related_paths || []).forEach(function (rp) {
+      const rel = rp.indexOf("history/") === 0 ? "../" + rp.slice("history/".length) : "../../" + rp;
+      relatedRow +=
+        '<div class="anchor-row"><span class="anchor-code"><strong>相关解包/快照：</strong><a href="' + esc(rel) + '"><code>' + esc(rp) + "</code></a></span>" +
+        '<button type="button" class="btn sm" data-copy="' + esc(rp) + '">复制路径</button></div>';
+    });
+
     let gitRow = "";
     if (it.git_command) {
       gitRow =
@@ -2772,6 +2937,7 @@ footer.page-foot {
               '<span class="badge badge-' + esc(it.grade) + '">' + esc(it.grade) + "</span>" +
               '<span class="badge badge-action-' + esc(it.action) + '">' + esc(it.action) + "</span>" +
               unpackedBadge +
+              statusBadge +
               '<span class="badge badge-neutral">' + esc(it.era) + "</span>" +
               '<span class="badge badge-neutral">' + esc(it.domain) + "</span>" +
               '<span class="badge badge-neutral">' + esc(it.kind) + "</span>" +
@@ -2795,6 +2961,9 @@ footer.page-foot {
               '<button type="button" class="btn sm" data-copy="' + esc(it.location) + '">复制位置</button>' +
             "</div>" +
             historyRow +
+            relatedRow +
+            revisionRow +
+            statusRow +
             gitRow +
             '<div class="anchor-row">' +
               '<span class="anchor-code"><strong>量化指标：</strong>' + esc(it.metrics) + "</span>" +
@@ -2912,6 +3081,7 @@ footer.page-foot {
             '<span class="badge badge-neutral">' + esc(it.era) + "</span>" +
             '<span class="badge badge-neutral">' + esc(it.kind) + "</span>" +
             '<span class="badge badge-action-' + esc(it.action) + '">' + esc(it.action) + "</span>" +
+            (it.status ? '<span class="badge badge-status-' + esc(it.status) + '">' + esc(it.status === "resolved" ? "RESOLVED" : it.status === "narrowed" ? "NARROWED: " + (it.status_detail || "") : "STANDING") + "</span>" : "") +
           "</div>" +
           "<h4>" + esc(it.title) + "</h4>" +
           "<p>" + esc(it.value_verdict) + "</p>" +
@@ -2987,6 +3157,8 @@ def build_atlas(
     source_summaries: dict[str, Any] = {}
     all_items: list[dict[str, Any]] = []
     pieces_index = load_history_pieces_index(repo_root)
+    piece_refs = load_history_piece_refs(repo_root)
+    status_as_of = ""
 
     for section_name, filename in ASSET_SOURCES:
         raw = _load_json_file(data_dir / filename, errors)
@@ -2995,6 +3167,8 @@ def build_atlas(
             continue
         if isinstance(raw.get("summary"), dict):
             source_summaries[section_name] = raw["summary"]
+        if isinstance(raw.get("status_as_of"), str) and raw["status_as_of"].strip():
+            status_as_of = raw["status_as_of"].strip()
         items = validate_asset_section(
             section_name,
             filename,
@@ -3004,6 +3178,7 @@ def build_atlas(
             errors,
             warnings,
             pieces_index=pieces_index,
+            piece_refs=piece_refs,
         )
         section_items[section_name] = items
         all_items.extend(items)
@@ -3029,6 +3204,7 @@ def build_atlas(
         "section": "atlas",
         "generated_at": generated_at,
         "snapshot_commit": snapshot_commit,
+        "status_as_of": status_as_of,
         "source_summaries": source_summaries,
         "summary": atlas_summary,
         "epochs": epochs,

@@ -2,6 +2,8 @@
 
 > **历史快照状态横幅（Frozen Baseline Notice）**：本考古图谱严格冻结于 **`36e7c10268`**（`2026-12-16 01:41 +07:00`）审计瞬间，下文第 1/5/6 节中以现在时描述的欠账（`CoAlignment` 刹车未修、`EX9` `* 2` 重复、`wen4-kernel`/`compiler` 3/3 失败）均指 **R1–R4 闭环之前**的快照现场。查看 **R1–R4 闭环之后**的实时现役状态与剩余敞口，请直接阅读 [**`docs/LOOP.md`（对齐闭环总账）**](../../docs/LOOP.md) 与 [**`docs/README.md`（全景八行地图）**](../../docs/README.md)。
 >
+> **快照与状态刷新（13dacad3d7）**：`atlas.json` 的 `snapshot_commit` 仍为 **`36e7c10268`**（审计口径不变），另设 `status_as_of = 13dacad3d7` 标明红牌**状态覆盖层**的刷新点：`DE-01..DE-33` 每张卡现有 `status`（`standing` / `narrowed` / `resolved`）；仅 `DE-06`（R1，`resolved`，收窄而非翻案）与 `DE-28`（R3，`narrowed`，`458→434`）经逐卡复核改判，其余 31 张未逐卡复核、保持 `standing`（红线仍立，不是“已证无进展”）。同时新增 5 张整合卡（`《大同未来》`、`《中华变化论》`、`theories/` 十五主题、`MEOS1`、`wen4-syntax-metaphor-ops`），故现为 **243** 张卡；下文第三、四节的分期/板块矩阵仍以 `36e7c10268` 口径叙述，凡与 `data/atlas.json` 的 `summary` 不一致处以后者为准。
+>
 > **统一快照基线**：`36e7c10268`（2026-12-16 01:41 +07:00；覆盖 2021-05 仓前笔记 → `archive/v1-final` `51a1415c67` → `v1.0` `018eed87c6` → 2026-12-16，共计 **`7,405`** 次一父提交 / **`15,065`** 次全图提交）。  
 > **并发现场尾注**：审计进行中，另一条活跃桌面会话于 2026-12-16 02:04:55 推送了 `a8d13fe604`，在 `1a7ad589e8` 撤回音乐美学过度推论仅 58 分钟后又向 `docs/design/direction-review/music/` 新增 3 份 `.lean`（实时 `main` 为 `3,532` 份 `.lean`）。本图谱全部静态统计严格锁定于一致基准 `36e7c10268`。  
 > **快捷入口**：[**打开离线交互图谱 (`index.html`)**](index.html) · [**阅读五重历史透镜总论**](FIVE-LENSES.zh.md) · [**查看红牌禁区与治理化石**](ledgers/dead-ends-and-retractions.zh.md) · [**查看跨模型独立审阅**](ledgers/cross-model-review.zh.md) · [**返回历史组件总入口 (`history/README.md`)**](../README.md)
@@ -35,7 +37,7 @@
 |---|---|---|
 | **Layer 1 · 制高点与交互视图** | [README.zh.md](README.zh.md)（本页） | 一页全景总判、全局记分板、双轴战略落位、三张闭环回执与会话查阅规约 |
 | | [FIVE-LENSES.zh.md](FIVE-LENSES.zh.md) | 沿着 Ren 的五重问题（真知/最远/连接/智慧/动态）纵贯五年全史 + 反怀旧/反苛刻校准 |
-| | [index.html](index.html) | **零依赖离线交互图谱**（可直接 `file://` 打开）：总览仪表盘、十期时间线、五透镜标签、238 条资产多面筛选与一键复制 `git show` 锚点 |
+| | [index.html](index.html) | **零依赖离线交互图谱**（可直接 `file://` 打开）：总览仪表盘、十期时间线、五透镜标签、243 条资产多面筛选、红牌 `status`/`revision_note` 徽标与一键复制 `git show` 锚点；导航含 `history/branches/` 与 `SALVAGE-INDEX.json` |
 | **Layer 2 · 分期编年档案** | [epochs/01-genesis-and-foundations.zh.md](epochs/01-genesis-and-foundations.zh.md) | `Pre-Repo`（2021-05 → 2026-08）+ `E1`–`E3`（2026-09-06 → 11-11）：纯核、`R24`、一根之界、`LA2`/`UE31b`（`验 ⊭`）与 11-09 伦理转向（`独 ⊭`） |
 | | [epochs/02-unification-sprint-cutover.zh.md](epochs/02-unification-sprint-cutover.zh.md) | `E4`–`E6`（11-12 → 12-10 02:17）+ `v1.0 Cutover`：`L0`、`v4.30`、`-checks/` 清淤、12-01 暂停、`HC-TRAIN-1..234`、四柱、`FRZ1` 与切仓逐字节解剖 |
 | | [epochs/03-post-v1-and-astra-era.zh.md](epochs/03-post-v1-and-astra-era.zh.md) | `Post-v1 Early`（12-10–11）+ `Astra Era`（12-12–16）：`wen4`/双核/26 桥、20h 静默、`gpt-6.3-astra` 7.75B 遥测、35 子目录影子林与停机撤回 |
@@ -46,8 +48,8 @@
 | | [ledgers/dead-ends-and-retractions.zh.md](ledgers/dead-ends-and-retractions.zh.md) | **“禁止重踩”红牌登记簿**（六大类 33 条 D 级死胡同 `DE-01..DE-33`）+ `AGENTS.md` 23 次提交治理演进化石与 5 条开工红线 |
 | | [ledgers/cross-model-review.zh.md](ledgers/cross-model-review.zh.md) | **三大家族跨模型审阅总账**：4 场热分叉 Astra 6.3 + 冷启动 Astra 6.3 + 独立 Claude Opus 5.5 对 6 大争议裁决与实盘抓虫回执 |
 | **Layer 4 · 结构化数据与构建** | [data/schema.md](data/schema.md) · [build_atlas.py](build_atlas.py) | 统一 A/B/C/D 标尺、五重透镜、JSON 契约、`cutover_verify.py` 链接卫生规则与零依赖构建/校验脚本 |
-| | [data/epochs.json](data/epochs.json) · [data/papers.json](data/papers.json) · [data/lean_pre_v1.json](data/lean_pre_v1.json) · [data/lean_post_v1.json](data/lean_post_v1.json) · [data/experiments.json](data/experiments.json) · [data/subsystems.json](data/subsystems.json) · [data/dead_ends.json](data/dead_ends.json) | 7 份分域原始结构化源数据（10 分期 + 238 资产条目，0 冲突、0 校验错误） |
-| | [data/lean.json](data/lean.json) · [data/atlas.json](data/atlas.json) | 由 `build_atlas.py` 自动合并生成的全量 Lean 数据（98 项）与全景总数据（238 项 + 精确交叉统计矩阵） |
+| | [data/epochs.json](data/epochs.json) · [data/papers.json](data/papers.json) · [data/lean_pre_v1.json](data/lean_pre_v1.json) · [data/lean_post_v1.json](data/lean_post_v1.json) · [data/experiments.json](data/experiments.json) · [data/subsystems.json](data/subsystems.json) · [data/dead_ends.json](data/dead_ends.json) | 7 份分域原始结构化源数据（10 分期 + 243 资产条目，0 冲突、0 校验错误） |
+| | [data/lean.json](data/lean.json) · [data/atlas.json](data/atlas.json) | 由 `build_atlas.py` 自动合并生成的全量 Lean 数据（98 项）与全景总数据（243 项 + 精确交叉统计矩阵） |
 
 ---
 
@@ -73,7 +75,7 @@
 
 ## 四、全域四级估值记分板（完全对齐 `data/atlas.json`）
 
-下表精确汇总 `data/atlas.json` 全部 **238** 条核验资产条目（由 **205 条分域资产台账条目** + **33 条跨时期红牌禁区总账 `DE-01..DE-33`** 构成；205 条分域资产自身分布为 `A: 67 [32.7%] / B: 69 [33.7%] / C: 42 [20.5%] / D: 27 [13.2%]`）：
+下表精确汇总 `data/atlas.json` 全部 **243** 条核验资产条目（由 **210 条分域资产台账条目**（含 13dacad3d7 新增 5 张整合卡）+ **33 条跨时期红牌禁区总账 `DE-01..DE-33`** 构成；210 条分域资产自身分布为 `A: 67 / B: 73 / C: 43 / D: 27`）：
 
 ### 4.1 按数据板块分布
 
@@ -83,14 +85,14 @@
 | **切仓前 Lean** (`lean_pre_v1.json`) | 36 | 15 | 12 | 5 | 4 | 4 | 16 | 12 | 4 |
 | **切仓后 Lean** (`lean_post_v1.json`) | 62 | 13 | 13 | 21 | 15 | 20 | 6 | 21 | 15 |
 | **实证实验族** (`experiments.json`) | 40 | 17 | 14 | 4 | 5 | 14 | 1 | 20 | 5 |
-| **子系统与抢救** (`subsystems.json`) | 18 | 5 | 9 | 3 | 1 | 6 | 5 | 5 | 2 |
+| **子系统与抢救** (`subsystems.json`) | 23 | 5 | 13 | 4 | 1 | 6 | 6 | 9 | 2 |
 | **跨时期红牌登记** (`dead_ends.json`) | 33 | 0 | 0 | 0 | 33 | 0 | 0 | 0 | 33 |
-| **总计 (`atlas.json`)** | **238** | **67** | **69** | **42** | **60** | **56** | **48** | **73** | **61** |
+| **总计 (`atlas.json`)** | **243** | **67** | **73** | **43** | **60** | **56** | **48** | **78** | **61** |
 
 ### 4.2 按所在位置与五重透镜分布
 
-- **所在位置（`location_bucket`）**：`HEAD` **133** 条（`A:33 / B:33 / C:23 / D:44`）· `archive/v1-final` **99** 条（`A:33 / B:32 / C:18 / D:16`）· `refs/salvage` **4** 条（`A:1 / B:2 / C:1 / D:0`）· `branch` **2** 条（`B:2`）。**注意这个惊人的对称**：`HEAD` 与 `archive/v1-final` 恰好各持 **33 条 A 级资产**，而 `HEAD` 反而聚集了 **44 条 D 级红牌**（主要来自 Dec 12–16 的影子目录与合成螺旋）！
-- **五重透镜覆盖（多标签）**：`truth` 真知 **117** · `wisdom` 系统智慧 **74** · `connection` 真正连接 **57** · `dynamics` 搞清动态 **53** · `farthest` 走到最远 **45**。
+- **所在位置（`location_bucket`）**：`HEAD` **133** 条（`A:33 / B:33 / C:23 / D:44`）· `archive/v1-final` **101** 条（`A:33 / B:33 / C:19 / D:16`）· `refs/salvage` **7** 条（`A:1 / B:5 / C:1 / D:0`）· `branch` **2** 条（`B:2`）。**注意这个惊人的对称**：`HEAD` 与 `archive/v1-final` 恰好各持 **33 条 A 级资产**，而 `HEAD` 反而聚集了 **44 条 D 级红牌**（主要来自 Dec 12–16 的影子目录与合成螺旋）！
+- **五重透镜覆盖（多标签）**：`truth` 真知 **117** · `wisdom` 系统智慧 **75** · `connection` 真正连接 **58** · `dynamics` 搞清动态 **54** · `farthest` 走到最远 **45**。
 - **跨模型复审校准注记**：冷启动 Astra 6.3 与 Claude Opus 5.5 均建议将 [formal/Dao/](../../formal/Dao/Core.lean) 整体暂压为 **B / `keep`**（主干模块本身多属干净 A 级，但 [CoAlignment.lean](../../formal/Dao/Alignment/CoAlignment.lean) 旗舰刹车缺陷未合入修补，修复并把 `BrakeReview` 纳入 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 后即恢复整脊 A 级）；同样，[ex9_cross_family_scaling.py](../../empirical/llm/real-llm-gpu-followup/ex9_cross_family_scaling.py) 原始 36/36 测量保持 **A**，聚合脚本需按 **B / `harvest`** 修复。
 
 ---
@@ -154,7 +156,7 @@
 任何新会话在 `<repo-root>` 开工之前，必须执行以下检查：
 
 1. **先扫红牌再立题**：启动任何超过 1 天的形式化、实验或重构前，先读 [红牌登记簿](ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-33`）与 [AGENTS.md#when-to-continue](../../AGENTS.md#when-to-continue)，确认不是红牌模式的换皮重演，且已写清**装置级停机条件**。
-2. **先查图谱再造轮子**：凡涉及统计学习、量子基础、机制设计、生态/GPU 历史基线或四柱推导，先在 [index.html](index.html)、[data/atlas.json](data/atlas.json) 或已解包的 [`history/pieces/`](../pieces/MANIFEST.json) 中检索 `archive/v1-final` 与 `refs/salvage/37papers-remediated-20261210`，用只读查阅核对旧证与旧败绩，**绝不盲目重建，也不整包盲搬；且严禁现役代码直接依赖 `history/`**。
+2. **先查图谱再造轮子**：凡涉及统计学习、量子基础、机制设计、生态/GPU 历史基线或四柱推导，先用 [`history/query.py`](../query.py)（`--all` 一次搜遍图谱、解包件、[`branches/`](../branches/README.md)、冻结探索与 [`SALVAGE-INDEX.json`](../SALVAGE-INDEX.json)；默认搜索会提示其余视图的命中数，不再静默零命中），或在 [index.html](index.html)、[data/atlas.json](data/atlas.json) 或已解包的 [`history/pieces/`](../pieces/MANIFEST.json) 中检索 `archive/v1-final` 与 `refs/salvage/37papers-remediated-20261210`，用只读查阅核对旧证与旧败绩，**绝不盲目重建，也不整包盲搬；且严禁现役代码直接依赖 `history/`**。
 3. **严禁再开无门禁影子森林**：任何严肃 Lean 形式化必须明确进入 `formal/lakefile.toml` 与 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 的合并或作废路径；禁止在 `docs/` 下用临时脚本批量生成游离于门禁之外的百文件微链。
 4. **实证总账严守基质分层**：真实外部接触（GPU/LLM、生物/人类、硬件、真代理、敞镜盲测）与作者自编合成微基准必须分栏记账；先跑最简零假设基线（如 `51/49` 微偏、`B5c_provenance_only`、恒定反应规则），打不过即停。
 5. **严守 `cutover_verify.py` 链接卫生**：向 `history/archaeology/` 追加或修订文档时，指向归档/抢救路径一律写纯行内代码（绝不写成 Markdown 相对链接，且切记不要在三反引号围栏之外演示任何指向归档前缀的方括号加圆括号链接语法），并遵循 [schema.md](data/schema.md)。
@@ -164,3 +166,14 @@
 python3 -B -O history/archaeology/build_atlas.py --strict
 python3 -B -O wen/scripts/cutover_verify.py --static-only
 ```
+
+---
+
+## 八、查询、反向链接与状态刷新（`history/query.py`）
+
+- **一条命令搜遍五视图**：`python3 -B -O history/query.py --all <词>`；默认（不带旗标）只搜图谱与解包件，但会在末尾给出 `Other views with matches: --branches (n), --salvage (n) ...`，零命中不再等于“没有”。中英别名已内建（`大同`/`大同未来`↔`datong`、`中华变化论`/`变化论`↔`zhonghua`、`kernel-0`↔`kernel0`、`MEOS1`↔`meos1`），`--domain` 同时认图谱标签与 `pieces/` 目录名。索引只覆盖路径与卡片字段，不含文件正文；查正文用 `rg --no-ignore -F`。
+- **红牌状态**：`query.py DE-06` 显示 `[RESOLVED by R1/L1: ...]`，`DE-28` 显示 `[NARROWED: 458→434 ...]`；`--status standing|narrowed|resolved` 过滤；`--red-cards --numbered` 仅列 `DE-01..DE-33`（不加 `--numbered` 为全部 60 张 D 级）。
+- **反向链接**：`query.py --refs <KEY>`（别名 `--backlinks`）由 [`docs/KEYS.toml`](../../docs/KEYS.toml)（仅命名空间，不含边）、`formal/Dao/**/*.lean` 声明与全文字面扫描现场推导，**零手写图**。
+- **修订提示**：卡片的 `location` 指向 `archive/v1-final`、而本地解包副本取自另一修订（如 `refs/salvage/37papers-remediated-20261210` 的 `palomar/Challenge.lean`、P15）时，`build_atlas.py` 自动生成 `revision_note`，`query.py` 与 `index.html` 都会打印，二者不得混为一谈。
+- **`history/branches/` 与 `SALVAGE-INDEX.json`**：[`branches/`](../branches/README.md) 是四条未合入分支相对 merge-base 的**差异叠层**（不是完整仓库副本）；[`SALVAGE-INDEX.json`](../SALVAGE-INDEX.json) 机读索引全部 `refs/salvage/*`。`atlas` 卡片通过 `related_paths` 指向对应叠层（`sub-wen-kernel0-parked-m2` → `kernel0-20261211`，`sub-branch-codex-organizing-action` → `organizing-action-20261216`）。
+- **新增字段契约（可选）**：`status` / `resolved_by` / `status_detail` / `status_note` / `status_as_of`、`related_paths`（须存在）、显式 `history_path`；编号红牌 `DE-NN` 必须带 `status`，`resolved` 必须带 `resolved_by`，`narrowed` 必须带 `status_detail`（`build_atlas.py --strict` 强制）。

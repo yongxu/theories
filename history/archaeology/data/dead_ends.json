@@ -26,7 +26,13 @@
       "shadow_dir_rev_lean_added": 2762,
       "synthetic_empirical_files_changed": 283,
       "note": "Live concurrent session later added commit a8d13fe604 (Dec 16 02:04 +07, +3 music .lean files), bumping HEAD to 3,532 .lean files."
-    }
+    },
+    "by_status": {
+      "standing": 31,
+      "narrowed": 1,
+      "resolved": 1
+    },
+    "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。"
   },
   "items": [
     {
@@ -50,7 +56,9 @@
         "refs/salvage/37papers-remediated-20261210 (add3cf5703)",
         "commit 98ad20bdf3",
         "HEAD:formal/Dao/Core/Observation.lean:645"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-02",
@@ -72,7 +80,9 @@
       "evidence": [
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:228-246",
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:1288-1307"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-03",
@@ -94,7 +104,9 @@
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean:168",
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean:282-296",
         "commit 204b97c7fd"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-04",
@@ -116,7 +128,9 @@
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean:276-280",
         "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md",
         "commit 5ee9e662ac"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-05",
@@ -138,11 +152,13 @@
         "HEAD:formal/Dao/Core/Observation.lean:669-670",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:49",
         "commit 75bfcfb388"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-06",
-      "title": "Dao.Alignment.CoAlignment 宪法刹车空真缺陷：正门槛下表决撤销永不可达（至今未在 formal/ 修补）",
+      "title": "Dao.Alignment.CoAlignment 宪法刹车空真缺陷：正门槛下表决撤销永不可达（原状：截至 36e7c10268 未修补；R1 已收窄并机器核验范围，见 status）",
       "era": "cutover",
       "date": "2026-12-09..2026-12-14",
       "domain": "alignment",
@@ -150,9 +166,9 @@
       "grade": "D",
       "action": "freeze_retire",
       "location": "HEAD:formal/Dao/Alignment/CoAlignment.lean",
-      "metrics": "BrakeReview.lean 4 条 0 公理反例定理；截至 36e7c10268 主干仍未修补",
+      "metrics": "BrakeReview.lean 4 条 0 公理反例定理；截至 36e7c10268 主干仍未修补；13dacad3d7 起 R1 已收窄刹车并将 BrakeReview.lean 升入 formal/Dao/Alignment/",
       "what_it_did": "`constitutionalBrakeProcess`（`CoAlignment.lean:412`）包含启用、倒计时、达票撤销、日常运行四种动作。启用时把票数清零，而此后没有任何动作可以增加票数。`rework/BrakeReview.lean` 机器证明：门槛为正时 `quorumRevoke` 在启用后任意可达状态均不可执行（`noQuorumAfterInvocation:35`）；原 `OpenFuture` 恢复定理（`L581`）纯粹靠倒计时到期空真通过，且无限重启可令刹车永不解除（`possibleVersusInevitable:67`）。",
-      "value_verdict": "D 级规格空真与治理债务：最经典的“Lean 绿灯通过但原问为假”反例。更致命的是，Dec 14 查明后长达 30 小时内未在 `formal/` 中修补，上层 `CoGovernance.lean:392,524` 仍引用旧刹车结论。禁止把到期恢复解读为“当事人可表决撤销”或“必然恢复”。",
+      "value_verdict": "【13dacad3d7 状态更新：R1 已收窄刹车并机器核验范围，见 status / status_note；以下为 36e7c10268 时的原判词，红线仍立】D 级规格空真与治理债务：最经典的“Lean 绿灯通过但原问为假”反例。更致命的是，Dec 14 查明后长达 30 小时内未在 `formal/` 中修补，上层 `CoGovernance.lean:392,524` 仍引用旧刹车结论。禁止把到期恢复解读为“当事人可表决撤销”或“必然恢复”。",
       "lenses": [
         "truth",
         "wisdom"
@@ -162,7 +178,11 @@
         "HEAD:formal/Dao/Alignment/CoAlignment.lean:581",
         "HEAD:history/explorations/direction-review-20261216/rework/BrakeReview.lean:15-67",
         "HEAD:history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md:35-46"
-      ]
+      ],
+      "status": "resolved",
+      "status_as_of": "13dacad3d7",
+      "resolved_by": "R1/L1: formal/Dao/Alignment/BrakeReview.lean",
+      "status_note": "已解决（收窄，非翻案）：宪法刹车诚实收窄为日落到期型（sunset-bounded），其确切范围由 0 公理、Init-only 的 Dao.Alignment.BrakeReview 机器核验；CoAlignment/CoGovernance 文档与论文 §5.5 已改称“存在恢复路径”而非“可表决撤销/必然恢复”。红线仍立：不得把到期恢复读作当事人可表决撤销或必然恢复；正门槛下启用后的 quorumRevoke 仍永不可达（这是已证明的范围边界，不是已修补的撤销机制）。"
     },
     {
       "id": "DE-07",
@@ -184,7 +204,9 @@
       "evidence": [
         "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md:42-67",
         "HEAD:formal/Dao/Core/MacroUnit.lean:526"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-08",
@@ -206,7 +228,9 @@
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:228-259",
         "commit 899cb61407",
         "HEAD:docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-09",
@@ -226,7 +250,9 @@
       ],
       "evidence": [
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean:433-465"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-10",
@@ -249,7 +275,9 @@
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/Evidence.lean:61",
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:10-66",
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/SESSION-PLAN.zh.md:37"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-11",
@@ -268,7 +296,9 @@
       "evidence": [
         "HEAD:history/explorations/direction-review-20261216/joint-redirection/OneNumber.lean:10-55",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:10-27"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-12",
@@ -289,7 +319,9 @@
         "HEAD:history/explorations/direction-review-20261216/transfer-lean/",
         "HEAD:history/explorations/direction-review-20261216/renewal-conditions/",
         "HEAD:history/explorations/direction-review-20261216/reading-in-time/"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-13",
@@ -312,7 +344,9 @@
         "HEAD:history/explorations/direction-review-20261216/propagation/geometry/Observers.lean:31-65",
         "HEAD:history/explorations/direction-review-20261216/propagation/examples/RayTest.lean:33-71",
         "commit 905e816573"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-14",
@@ -337,7 +371,9 @@
         "commit b6d879bc21",
         "HEAD:history/explorations/direction-review-20261216/participation/README.zh.md:26",
         "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md:138-148"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-15",
@@ -362,7 +398,9 @@
         "HEAD:history/explorations/direction-review-20261216/participation/REVIEW.zh.md:145-151",
         "HEAD:history/explorations/direction-review-20261216/participation/CORRECTION.zh.md:8-92",
         "commit 36e7c10268"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-16",
@@ -385,7 +423,9 @@
         "HEAD:empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md:171-175",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:91-106",
         "commit ba6bdaf962"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-17",
@@ -406,7 +446,9 @@
       "evidence": [
         "HEAD:empirical/synthetic/learning-opportunities/reopen/README.zh.md:77-88",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:110"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-18",
@@ -428,7 +470,9 @@
         "commit 1a7ad589e8",
         "commit a8d13fe604",
         "HEAD:history/explorations/direction-review-20261216/music/"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-19",
@@ -450,7 +494,9 @@
       "evidence": [
         "HEAD:history/explorations/direction-review-20261216/formed-dependence/invitations/learning/RESULTS.zh.md:27-60",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:37"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-20",
@@ -476,7 +522,9 @@
         "HEAD:empirical/TESTS.zh.md:78",
         "archive/v1-final:experiments/state-named-in-advance/README.md",
         "archive/v1-final:experiments/margin-measured/README.md"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-21",
@@ -499,7 +547,9 @@
         "HEAD:empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
         "HEAD:empirical/TESTS.zh.md:52",
         "archive/v1-final:papers/CATALOG.json"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-22",
@@ -523,7 +573,9 @@
         "HEAD:empirical/TESTS.zh.md:153",
         "HEAD:empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md",
         "archive/v1-final:experiments/limited-sensor-oversight/README.md"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-23",
@@ -545,7 +597,9 @@
       "evidence": [
         "HEAD:empirical/TESTS.zh.md:50",
         "archive/v1-final:experiments/cgg-empirical-falsification/README.md"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-24",
@@ -567,7 +621,9 @@
       "evidence": [
         "HEAD:empirical/agents/agentdojo-causal-oversight/RESULTS.md:5-13",
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:74"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-25",
@@ -591,7 +647,9 @@
         "HEAD:empirical/TESTS.zh.md:82-83",
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108",
         "commit f305119771"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-26",
@@ -615,7 +673,9 @@
         "HEAD:empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
         "HEAD:empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-27",
@@ -639,7 +699,9 @@
         "commit c9b307028b",
         "commit 0b706f02bb",
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:73-76"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-28",
@@ -651,7 +713,7 @@
       "grade": "D",
       "action": "freeze_retire",
       "location": "HEAD:wen/spec/exec_noop_ledger.json",
-      "metrics": "16 文件 219 例程 (76 含丢弃, 95 含丢弃或回落); 458/4,013 子句丢弃 (11.41%), 563 次静默读 0; wen4-kernel 丢弃 284/760 (37.37%)",
+      "metrics": "16 文件 219 例程 (76 含丢弃, 95 含丢弃或回落); 458/4,013 子句丢弃 (11.41%), 563 次静默读 0; wen4-kernel 丢弃 284/760 (37.37%)；R3 后 13dacad3d7 台账：434/4,015 (≈10.81%)，556 次静默读 0",
       "what_it_did": "Dec 10 曾宣称达成 `stage1 == stage2 == stage3` 自举不动点；Dec 11 自审台账 `exec_noop_ledger.json`（`6aabf8bf4d`）查明执行编译器把 458 条子句静默编为 `NoOp` 或直接跳过，并在 563 处未知变量/标签处静默返回 `0`——其中 `wen4-kernel` 竟有 37.37% 的子句蒸发（如 `核层阶.wen4` 21 句丢 16 句、`编句法.wen4` 22 句丢 19 句）。",
       "value_verdict": "D 级“伪自举”陷阱：当编译器静默吞掉无法解析的语句时，两代产物二进制一致只说明同样吞掉了代码，不证明语义忠实。严禁在清除 458 条静默丢弃前宣称 Wen 4.0 已完整自举。",
       "lenses": [
@@ -662,7 +724,12 @@
         "HEAD:wen/spec/exec_noop_ledger.json",
         "commit 6aabf8bf4d",
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:107"
-      ]
+      ],
+      "status": "narrowed",
+      "status_as_of": "13dacad3d7",
+      "status_detail": "458→434",
+      "resolved_by": "R3/L3: wen/spec/exec_noop_ledger.json",
+      "status_note": "已收窄、未清零：R3 后台账丢弃子句 458→434（现为 434/4,015 ≈ 10.81%，563→556 次静默读 0），仍有 `wen4-kernel` 丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。"
     },
     {
       "id": "DE-29",
@@ -685,7 +752,9 @@
         "commit 4ce378fe8e",
         "commit e0313bd8fb",
         "tag archive/kernel0-m0-baseline"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-30",
@@ -710,7 +779,9 @@
         "commit 4698a62c65",
         "commit 728621574a",
         "commit f37c1670ea"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-31",
@@ -733,7 +804,9 @@
         "archive/v1-final:papers/CATALOG.json",
         "archive/v1-final:papers/README.md",
         "refs/salvage/37papers-remediated-20261210 (add3cf5703)"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-32",
@@ -756,7 +829,9 @@
         "tag archive/v1-final",
         "tag v1.0",
         "commit f2dc3fe3be"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     },
     {
       "id": "DE-33",
@@ -779,7 +854,10 @@
         "commit 003faeb0fc",
         "commit f305119771",
         "HEAD:AGENTS.md"
-      ]
+      ],
+      "status": "standing",
+      "status_as_of": "13dacad3d7"
     }
-  ]
+  ],
+  "status_as_of": "13dacad3d7"
 }

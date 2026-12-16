@@ -95,7 +95,7 @@
       "grade": "A",
       "action": "harvest",
       "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/",
-      "metrics": "33 files, 23,433 LOC, 995 thms, 345 defs, 12 Mathlib, 0 axioms, 0 sorry",
+      "metrics": "33 files, 23,433 LOC, 995 thms, 345 defs, 12 Mathlib, 0 axioms, 0 sorry；UmegakiDPI 本体另见解包 history/pieces/physics-and-quantum/lean/umegaki-dpi",
       "what_it_did": "在复矩阵算子代数上从零证明有限维 Kraus 通道的 Kadison–Schwarz 不等式（kadison_schwarz，96L）、Umegaki 量子相对熵数据处理不等式（umegakiRelEntMat_dpi_kraus，L1020，经由谱分解与预解积分 antiderivG）、量子 Pinsker 不等式（97L）、谱分裂对易定理（commute_of_spectralSplit_family 541L / exists_spectralSplit 529L）、Petz 恢复映射、Bell 盲区、多体 Pauli 反交换与子代数交换子盲区，并通过 EvaluativeFirewallBridge（92 处 Becoming 引用）把独⊭抬升到非交换算子通道。",
       "value_verdict": "前 v1.0 第二大硬核数学高峰（QuantumOperatorLayer 含 4,072 处矩阵/厄米/正定算子操作，UmegakiDPI 获 Phase 2 独立复核确认非平凡）。前提边界在文件头诚实写明：限于有限维矩阵代数，不含无限维 Type II/III 或连续谱。v1.0 切仓时 100% 归档，formal/Dao/ 零量子算子模块留存。",
       "lenses": [
@@ -114,6 +114,9 @@
         "UmegakiDPI",
         "QuantumMultiBody",
         "UniversalKernel"
+      ],
+      "related_paths": [
+        "history/pieces/physics-and-quantum/lean/umegaki-dpi"
       ]
     },
     {

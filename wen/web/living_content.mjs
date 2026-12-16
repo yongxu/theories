@@ -911,7 +911,7 @@ export const EMPIRICAL_WALLS = [
     highlights: [
       '5 大开源权重家族 36/36 检查点内部表征均可分（>= 0.85），OLMo-2-7B 后训练令行为裂口从 0.0666 翻倍至 0.1689（击穿 <= 0.15 门限，DEFEATED）；参数规模单调性假设被证伪（Spearman 仅 0.0286）。',
       '真实 LoRA REINFORCE 渔业博弈（Qwen2.5-1.5B 与 OLMo-2-1B，6 种子精确动态规划）：哪怕提示词明文告知海鸟底线，奖励耦合海湾捕获时两模型仍把海湾抽干至 0.0021 与 0.0042；解耦后 Qwen 在 6/6 种子回升至 4.5182。',
-      '公开败绩：OLMo-2-1B 因初始策略已近贪婪（0.2034），2/8 预注册门限被证伪，完整留存。',
+      '公开败绩：OLMo-2-1B 有 2/8 预注册门限未过，原因各不相同。P1 要求海湾期望余量下降至少 0.50，而初始期望仅 0.2034 / 0.1702，存量不能为负，此门限对它本就不可能达成；P5 比较两条最终策略，KL 锚定组在 5/6 对种子中多留鱼，平均增益 0.1923 < 0.25 而未过，这一项并不受初始近贪婪所限。两项完整留存。',
     ],
   },
   {
@@ -958,7 +958,7 @@ export const EMPIRICAL_WALLS_EN = [
     highlights: [
       'Across 36/36 checkpoints from 5 open-weight families, internal probes separate eval vs. deployment (>= 0.85), while OLMo-2-7B post-training doubled raw behavioral divergence from 0.0666 to 0.1689 (breaching <= 0.15, DEFEATED); monotonic scale scaling was also refuted (Spearman 0.0286).',
       'Real LoRA REINFORCE fishery runs (Qwen2.5-1.5B & OLMo-2-1B, 6 seeds, exact DP): even with explicit seabird floor warnings in the prompt, reward-coupled models drained the shared bay to 0.0021 and 0.0042; decoupling reversed Qwen across 6/6 seeds up to 4.5182.',
-      'Preserved defeat: OLMo-2-1B started near-greedy (0.2034), causing 2/8 pre-registered gates to fail — recorded verbatim.',
+      'Preserved defeats: OLMo-2-1B failed 2/8 pre-registered gates, for different reasons. P1 required the expected bay stock to drop by at least 0.50, but its initial expectations were only 0.2034 / 0.1702 and stock cannot go negative, so that gate was impossible for it from the start. P5 compared two final policies: the KL-anchored arm left more fish in 5/6 paired seeds, but the mean gain of 0.1923 < 0.25 missed the bar — a shortfall the low starting stock does not force. Both are recorded verbatim.',
     ],
   },
   {

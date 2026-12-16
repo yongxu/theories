@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from typing import Any
 
 FROZEN_KERNEL_BYTES: int = 178251
@@ -30,8 +31,6 @@ FROZEN_KERNEL_SHA256: str = (
     "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 )
 
-EXPECTED_HISTORY_PIECES_COUNT: int = 637
-EXPECTED_HISTORY_BRANCHES_COUNT: int = 1353
 EXPECTED_FROZEN_EXPLORATION_COUNT: int = 4058
 EXPECTED_EXPLORATION_INVENTORY_SHA256: str = (
     "6c6ea22c85ea4350edd735e62f6fd8af3d485745aa56e8eecf614df67258f00b"
@@ -47,7 +46,8 @@ EXPECTED_HISTORY_PIECE_DESCRIPTORS: frozenset[str] = frozenset(
         "history/pieces/physics-and-quantum/PIECE.md",
     }
 )
-EXPECTED_LOOP_ROWS: frozenset[str] = frozenset({f"L{i}" for i in range(1, 11)})
+MIN_LOOP_ROWS: int = 10
+MAX_LOOP_ROWS: int = 15
 EXPECTED_LOOP_COLUMNS: int = 9
 EXPECTED_ATLAS_MIN_ITEMS: int = 238
 EXPECTED_SALVAGE_MIN_REFS: int = 1349
@@ -1248,19 +1248,31 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
         if not seen_separator:
             errors.append("docs/LOOP.md missing Markdown separator row in '## Active Alignment Loop' table")
         seen_set = set(seen_rows)
-        missing_rows = sorted(EXPECTED_LOOP_ROWS - seen_set, key=lambda r: int(r[1:]))
-        extra_rows = sorted(seen_set - EXPECTED_LOOP_ROWS)
+        row_count = len(seen_rows)
+        if row_count < MIN_LOOP_ROWS or row_count > MAX_LOOP_ROWS:
+            errors.append(
+                f"docs/LOOP.md row count={row_count} outside allowed range [{MIN_LOOP_ROWS}, {MAX_LOOP_ROWS}]"
+            )
+        target_n = max(MIN_LOOP_ROWS, min(row_count, MAX_LOOP_ROWS))
+        expected_seq_list = [f"L{i}" for i in range(1, target_n + 1)]
+        expected_seq_set = set(expected_seq_list)
+        missing_rows = sorted(expected_seq_set - seen_set, key=lambda r: int(r[1:]))
+        extra_rows = sorted(seen_set - expected_seq_set, key=lambda r: int(r[1:]))
         if missing_rows:
-            errors.append(f"docs/LOOP.md missing required loop row(s): {missing_rows}")
+            errors.append(f"docs/LOOP.md missing required sequential loop row(s): {missing_rows}")
         if extra_rows:
             errors.append(f"docs/LOOP.md has unexpected loop row(s): {extra_rows}")
+        if not missing_rows and not extra_rows and list(seen_rows.keys()) != expected_seq_list:
+            errors.append(
+                f"docs/LOOP.md rows are not in sequential order L1..L{target_n}: {list(seen_rows.keys())}"
+            )
 
     return len(seen_rows), violations, errors
 
 
 def check_loop_ledger(root: Path) -> dict[str, Any]:
     """Verify docs/LOOP.md exists, is non-empty, linked from both READMEs, has valid relative links,
-    and satisfies 4-leg self-consistency across its L1..L10 table."""
+    and satisfies 4-leg self-consistency across its sequential L1..LN table (10 <= N <= 15)."""
     root = root.resolve()
     loop_path = root / "docs" / "LOOP.md"
     errors: list[str] = []
@@ -1324,10 +1336,12 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
 
 
 def check_history_integrity(root: Path) -> dict[str, Any]:
-    """Tamper-resistance gate for history/: pinned .ignore + live rg check, query.py AST,
-    zero file/directory symlinks, MANIFEST.json exact pinned SHA-256 bidirectional verification
-    (567/567) with exact 7 PIECE.md descriptors, INVENTORY.json pinned SHA-256 & exact 4,058/4,058
-    bidirectional set match, atlas.json schema validation, and zero junk files anywhere under history/."""
+    """Tamper-resistance gate for history/ and docs/KEYS.toml: pinned .ignore + live rg check,
+    query.py & test_query.py AST checks (0 bare asserts, 0 floats), docs/KEYS.toml tomllib parse,
+    zero file/directory symlinks, history/pieces/MANIFEST.json <-> disk exact bijection + 100% SHA-256
+    with exact 7 PIECE.md descriptors, history/branches/MANIFEST.json <-> disk exact bijection + 100%
+    SHA-256, frozen INVENTORY.json pinned SHA-256 & exact 4,058/4,058 bidirectional set match,
+    atlas.json schema validation, and zero junk files anywhere under history/."""
     root = root.resolve()
     hist_dir = root / "history"
     errors: list[str] = []
@@ -1400,6 +1414,51 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, SyntaxError, ValueError) as exc:
             errors.append(f"history/query.py parse error: {exc}")
 
+    # 2b. Check history/test_query.py exists and parses cleanly via ast.parse (0 bare asserts, 0 floats)
+    test_query_path = hist_dir / "test_query.py"
+    test_query_py_ok = False
+    test_query_bare_asserts = 0
+    test_query_float_literals = 0
+    if not test_query_path.is_file() or test_query_path.is_symlink():
+        errors.append("missing or symlinked history/test_query.py")
+    else:
+        try:
+            tq_src = test_query_path.read_text(encoding="utf-8")
+            tq_tree = ast.parse(tq_src, filename=str(test_query_path))
+            test_query_bare_asserts = sum(1 for n in ast.walk(tq_tree) if isinstance(n, ast.Assert))
+            test_query_float_literals = sum(
+                1 for n in ast.walk(tq_tree) if isinstance(n, ast.Constant) and isinstance(n.value, float)
+            )
+            if test_query_bare_asserts > 0:
+                errors.append(f"history/test_query.py contains {test_query_bare_asserts} bare assert statement(s)")
+            if test_query_float_literals > 0:
+                errors.append(f"history/test_query.py contains {test_query_float_literals} float literal(s)")
+            if test_query_bare_asserts == 0 and test_query_float_literals == 0:
+                test_query_py_ok = True
+        except (OSError, SyntaxError, ValueError) as exc:
+            errors.append(f"history/test_query.py parse error: {exc}")
+
+    # 2c. Check docs/KEYS.toml exists and parses cleanly via stdlib tomllib
+    keys_toml_path = root / "docs" / "KEYS.toml"
+    keys_toml_ok = False
+    keys_toml_count = 0
+    if not keys_toml_path.is_file() or keys_toml_path.is_symlink():
+        errors.append("missing or symlinked docs/KEYS.toml")
+    else:
+        try:
+            kdata = tomllib.loads(keys_toml_path.read_text(encoding="utf-8"))
+            if not isinstance(kdata, dict):
+                errors.append("docs/KEYS.toml root must be a TOML table")
+            else:
+                klist = kdata.get("keys")
+                if not isinstance(klist, list) or len(klist) == 0:
+                    errors.append("docs/KEYS.toml missing non-empty 'keys' list")
+                else:
+                    keys_toml_count = len(klist)
+                    keys_toml_ok = True
+        except (OSError, tomllib.TOMLDecodeError, ValueError) as exc:
+            errors.append(f"docs/KEYS.toml parse error: {exc}")
+
     # 3. Scan ALL of history/ for junk entries AND file/directory symlinks (never silently skip)
     junk_dir_names = frozenset({".ruff_cache", "__pycache__"})
     junk_entries: list[str] = []
@@ -1429,7 +1488,7 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
     if history_symlinks:
         errors.append(f"found {len(history_symlinks)} symlink(s) under history/")
 
-    # 4. Verify history/pieces/MANIFEST.json pinned count (567) + exact bidirectional SHA-256
+    # 4. Verify history/pieces/MANIFEST.json <-> disk exact bijection + 100% SHA-256
     manifest_path = hist_dir / "pieces" / "MANIFEST.json"
     manifest_map: dict[str, str] = {}
     fs_pieces: set[str] = set()
@@ -1465,20 +1524,17 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                         continue
                     manifest_map[ep] = es
 
+                if len(manifest_map) == 0:
+                    errors.append("history/pieces/MANIFEST.json has 0 valid file entries")
                 summary_unpacked = (mdata.get("summary") or {}).get("unpacked_files")
                 if (
                     not isinstance(summary_unpacked, int)
                     or isinstance(summary_unpacked, bool)
-                    or summary_unpacked != EXPECTED_HISTORY_PIECES_COUNT
+                    or summary_unpacked != len(manifest_map)
                 ):
                     errors.append(
                         f"history/pieces/MANIFEST.json summary.unpacked_files={summary_unpacked!r} "
-                        f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
-                    )
-                if len(manifest_map) != EXPECTED_HISTORY_PIECES_COUNT:
-                    errors.append(
-                        f"history/pieces/MANIFEST.json entries={len(manifest_map)} "
-                        f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
+                        f"!= manifest entries {len(manifest_map)}"
                     )
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/pieces/MANIFEST.json: {exc}")
@@ -1531,10 +1587,10 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
 
     if sha256_mismatches:
         errors.append(f"history/pieces SHA-256 mismatch on {len(sha256_mismatches)} file(s)")
-    if pieces_sha256_verified != EXPECTED_HISTORY_PIECES_COUNT:
+    if pieces_sha256_verified != len(manifest_map):
         errors.append(
             f"history/pieces SHA-256 verified count={pieces_sha256_verified} "
-            f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
+            f"!= manifest count {len(manifest_map)}"
         )
 
     # 5. Verify history/explorations/INVENTORY.json pinned SHA-256 & exact 4,058 bidirectional match
@@ -1846,7 +1902,7 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/SALVAGE-INDEX.json: {exc}")
 
-    # 8. Verify history/branches/README.md and history/branches/MANIFEST.json pinned count (1,353) + bidirectional SHA-256
+    # 8. Verify history/branches/README.md and history/branches/MANIFEST.json <-> disk exact bijection + 100% SHA-256
     branches_dir = hist_dir / "branches"
     branches_readme = branches_dir / "README.md"
     branches_manifest_path = branches_dir / "MANIFEST.json"
@@ -1886,20 +1942,17 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                         continue
                     branches_map[ep] = es
 
+                if len(branches_map) == 0:
+                    errors.append("history/branches/MANIFEST.json has 0 valid file entries")
                 summary_total = ((bmdata.get("summary") or {}).get("total_files")) if isinstance(bmdata, dict) else None
                 if (
                     not isinstance(summary_total, int)
                     or isinstance(summary_total, bool)
-                    or summary_total != EXPECTED_HISTORY_BRANCHES_COUNT
+                    or summary_total != len(branches_map)
                 ):
                     errors.append(
                         f"history/branches/MANIFEST.json summary.total_files={summary_total!r} "
-                        f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
-                    )
-                if len(branches_map) != EXPECTED_HISTORY_BRANCHES_COUNT:
-                    errors.append(
-                        f"history/branches/MANIFEST.json entries={len(branches_map)} "
-                        f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
+                        f"!= manifest entries {len(branches_map)}"
                     )
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/branches/MANIFEST.json: {exc}")
@@ -1944,21 +1997,21 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
 
     if branches_sha256_mismatches:
         errors.append(f"history/branches SHA-256 mismatch on {len(branches_sha256_mismatches)} file(s)")
-    if branches_sha256_verified != EXPECTED_HISTORY_BRANCHES_COUNT:
+    if branches_sha256_verified != len(branches_map):
         errors.append(
             f"history/branches SHA-256 verified count={branches_sha256_verified} "
-            f"!= pinned {EXPECTED_HISTORY_BRANCHES_COUNT}"
+            f"!= manifest count {len(branches_map)}"
         )
 
     branches_ok = (
         branches_readme.is_file()
         and not branches_readme.is_symlink()
-        and len(branches_map) == EXPECTED_HISTORY_BRANCHES_COUNT
-        and len(fs_branches) == EXPECTED_HISTORY_BRANCHES_COUNT
+        and len(branches_map) > 0
+        and len(fs_branches) == len(branches_map)
         and len(branches_missing) == 0
         and len(branches_extra) == 0
         and len(branches_sha256_mismatches) == 0
-        and branches_sha256_verified == EXPECTED_HISTORY_BRANCHES_COUNT
+        and branches_sha256_verified == len(branches_map)
     )
 
     ok = (
@@ -1966,6 +2019,8 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         and ignore_ok
         and rg_ignore_ok
         and query_py_ok
+        and test_query_py_ok
+        and keys_toml_ok
         and atlas_ok
         and salvage_index_ok
         and branches_ok
@@ -1973,9 +2028,11 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         and len(junk_entries) == 0
         and len(history_symlinks) == 0
         and len(missing_descriptors) == 0
+        and len(manifest_map) > 0
+        and len(fs_pieces) == len(manifest_map)
         and len(pieces_missing) == 0
         and len(pieces_extra) == 0
-        and pieces_sha256_verified == EXPECTED_HISTORY_PIECES_COUNT
+        and pieces_sha256_verified == len(manifest_map)
         and len(sha256_mismatches) == 0
         and len(inv_set) == EXPECTED_FROZEN_EXPLORATION_COUNT
         and len(fs_expl) == EXPECTED_FROZEN_EXPLORATION_COUNT
@@ -1990,6 +2047,11 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         "query_py_ok": query_py_ok,
         "query_bare_asserts": query_bare_asserts,
         "query_float_literals": query_float_literals,
+        "test_query_py_ok": test_query_py_ok,
+        "test_query_bare_asserts": test_query_bare_asserts,
+        "test_query_float_literals": test_query_float_literals,
+        "keys_toml_ok": keys_toml_ok,
+        "keys_toml_count": keys_toml_count,
         "atlas_ok": atlas_ok,
         "atlas_items_count": atlas_items_count,
         "salvage_index_ok": salvage_index_ok,

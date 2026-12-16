@@ -3,7 +3,7 @@
   "generated_at": "2026-12-16",
   "snapshot_commit": "36e7c10268",
   "summary": {
-    "total_subsystems": 18,
+    "total_subsystems": 23,
     "wen_member_crates_total": 28,
     "wen_crates_breakdown": {
       "wen/crates": 26,
@@ -75,16 +75,17 @@
     "parked_kernel0_branches": 8,
     "by_grade": {
       "A": 5,
-      "B": 9,
-      "C": 3,
+      "B": 13,
+      "C": 4,
       "D": 1
     },
     "by_action": {
-      "archive_ref": 4,
-      "freeze_retire": 2,
+      "keep": 6,
       "harvest": 6,
-      "keep": 6
-    }
+      "freeze_retire": 2,
+      "archive_ref": 9
+    },
+    "supplement_note": "13dacad3d7 新增 5 张整合卡（datong/zhonghua/theories-15/meos1/wen4-syntax）；其余字段仍为 36e7c10268 口径。"
   },
   "items": [
     {
@@ -288,7 +289,7 @@
       "grade": "B",
       "action": "archive_ref",
       "location": "branch:fork/k0-dual",
-      "metrics": "8条未合入分支（fork/contract-r3 16提交、k0-base 34、k0-keyb 35、k0-migrate 38、k0-lean 52、k0-dual 51、plan-26 2、plan-dynamics 8）+ 2条 salvage；610/597向量、1,095/1,097迁移、3,087常量4.9MB Lean导出",
+      "metrics": "8条未合入分支（fork/contract-r3 16提交、k0-base 34、k0-keyb 35、k0-migrate 38、k0-lean 52、k0-dual 51、plan-26 2、plan-dynamics 8）+ 2条 salvage；610/597向量、1,095/1,097迁移、3,087常量4.9MB Lean导出；history/branches/kernel0-20261211 内 1,139 文件（two-keys 137138470c 与 k0-lean 75e867d129 的差异叠层，含 wen/crates/daoli-wen-kernel、daoli-wen-kernel-b、daoli-wen-port、daoli-wen-lean 与 k0-lean-overlay；two-keys 137138470c 的提交说明自述“Local recovery only … unreviewed working files … do not publish”）",
       "what_it_did": "按 KERNEL-0-PLAN.zh.md 在独立 worktree 中完成法一版第 3 修订字节合同、Opus 第一把钥匙与 Codex Astra 净室第二把钥匙、全库字节迁移和单模块 Lean 导出，于 Dec 11 晚按 Ren 指示在双跑比对工具处安全停机。",
       "value_verdict": "B级（技术底座扎实但策略上正确叫停）：如 SITUATION-2026-12-11.zh.md#L172 派发线自述，M2 只加固了本就可靠的检查层，未触及「字是否说中外部系统」与「合/展」；是否合入应以「先通过能输的外部意义检验」为前提。",
       "lenses": [
@@ -299,6 +300,9 @@
         "HEAD:docs/design/wen-unification/KERNEL-0-PLAN.zh.md",
         "HEAD:docs/design/wen-unification/ROUTE.zh.md",
         "ref:refs/salvage/kernel0-two-keys-harness-wip"
+      ],
+      "related_paths": [
+        "history/branches/kernel0-20261211"
       ]
     },
     {
@@ -486,7 +490,7 @@
       "grade": "B",
       "action": "archive_ref",
       "location": "branch:codex/organizing-action",
-      "metrics": "领先 main 7次提交（c95dc6406b），141个新增文件，+14,726/-4 行，全部位于 docs/design/direction-review/organizing-action/",
+      "metrics": "领先 main 7次提交（c95dc6406b），141个新增文件，+14,726/-4 行，全部位于 docs/design/direction-review/organizing-action/；history/branches/organizing-action-20261216 为 c95dc6406b 的只读时点快照（141 文件）",
       "what_it_did": "在独立 worktree 中展开关于草稿修正、静默检查定价、收件人纠错教导下一位写手及安全提交最早时刻的组织行动微模型系列，尚未合入 main。",
       "value_verdict": "B级待甄别滞留分支：未合入反而避免了再向 direction-review 注入 141 个影子文件；应先按「能否改变原问与脱离玩具循环」原则只读审阅，仅定向采收有效反例而不整枝合入。",
       "lenses": [],
@@ -494,6 +498,131 @@
         "branch:codex/organizing-action",
         "commit:c95dc6406b",
         "git:diff(main...codex/organizing-action:+14726)"
+      ],
+      "related_paths": [
+        "history/branches/organizing-action-20261216"
+      ]
+    },
+    {
+      "id": "sub-datong-future-manuscript",
+      "title": "《大同未来》（Ren 2026-11-18 原话手稿，已解包）",
+      "era": "E4",
+      "date": "2026-11-18",
+      "domain": "foundation",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "refs/salvage/coord/datong-future-1120",
+      "metrics": "1 篇 7,091 B 纯文本；salvage 单 blob 945d7d1fbf（reachability unique）；history/pieces 内另有 theories/relational-self-and-datong 小目录",
+      "what_it_did": "保存 Ren 于 2026-11-18 在 Codex 中关于“大同未来”活动的原话（标题与说明由 AI 整理）：以 AI 的指数生产力把地球视为共同家园，超越零和博弈，让每个人免于被剥削而得自由与幸福。是后续“向善、普惠、共同体”方向的原始口述来源。",
+      "value_verdict": "B 级方向源头、不是论证：它是目的与价值取向的记录（呼应 `独 ⊭`——动力学本身不蕴含该选哪种价值），本身不含可检验命题或证明，不得被引作任何 Alignment 定理或实证的支撑；若要推进，须先把其中的断言改写成能输的具体主张。早先 RAW-ARCHIVE 称其“仅存于 refs/salvage”，现已另有解包副本（原 blob 仍是权威原件）。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "ref:refs/salvage/coord/datong-future-1120",
+        "HEAD:history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md",
+        "HEAD:history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md"
+      ],
+      "history_path": "history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md",
+      "related_paths": [
+        "history/pieces/foundations-and-logic/theories/relational-self-and-datong"
+      ]
+    },
+    {
+      "id": "sub-zhonghua-becoming-classics",
+      "title": "《中华变化论》与《中国思想的关系本体与生成之论》（变化论古典中文本 + 诸传统对应）",
+      "era": "E2",
+      "date": "2026-10-19..2026-10-21",
+      "domain": "foundation",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:theories/becoming/history/",
+      "metrics": "THE-THEORY-OF-BECOMING-ZHONGHUA.md 1.25 MB（录有出处的 248 个名中 242 个出自先秦，并汇总《中华思想脉络》 5,673 条判断）；CHINESE-SOURCES-AND-BECOMING.md 407 KB（九部分 248 段对应易传/老子等）；CIVILIZATION-THOUGHT-AND-BECOMING.md 43 KB；salvage 另存 zh-landing-327 / zh-rebase-trial 演进",
+      "what_it_did": "《中华变化论》用古典汉语重写变化论（与英文本、现代汉语版共用同一组 Lean 检查过的声明，但名、次序与说法按中文体系重定）；《中国思想的关系本体与生成之论》把易传、老子等 248 段文本逐段对应到脊柱。两书均自述为 AI 撰写，所有读法为 AI 读法。",
+      "value_verdict": "B 级阅读脉络与谱系材料，不是证据：书中明言“中国思想延续了关系本体”是待检验论题而非前提；中文形态/文言绝对优越论已被 CGG4 对抗实验证伪（见 DE-23）；Lean 声明的有效性只来自其各自零公理检查，不来自古典出处。可用于追溯名词与次序的来历，不得借古典权威为任何结论背书。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+        "archive/v1-final:theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md",
+        "HEAD:history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md"
+      ],
+      "history_path": "history/pieces/foundations-and-logic/theories/becoming/history",
+      "related_paths": [
+        "history/pieces/foundations-and-logic/theories/becoming/history/THE-THEORY-OF-BECOMING-ZHONGHUA.md",
+        "history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md"
+      ]
+    },
+    {
+      "id": "sub-theories-15-themes",
+      "title": "theories/ 十五个公开主题目录（对齐选择、活地球架构、元吸引子、简与文言、大同、智善……）",
+      "era": "E3",
+      "date": "2026-09-25..2026-11-11",
+      "domain": "foundation",
+      "kind": "subsystem",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:theories/",
+      "metrics": "15 个主题目录（另 becoming/ 与 LINEAGE{.zh}.md）；git 记录范围 2026-09-25..2026-11-11；history/pieces/foundations-and-logic/theories/ 已解包（memories-and-working-style 因个人记忆不收）",
+      "what_it_did": "切仓前的思想散文层：alignment-selection-on-cognition、architecture-for-a-living-earth、context-as-existence-runtimes、drives-narrative-attractors-and-mind、evolving-community-swarms、human-solutions-museum、jian-and-wenyan-as-formal-language、keep-the-possibility-space-open、meta-attractor、relational-self-and-datong、selfishness-spiral-and-narrative-value-frames、spirit-space-token-and-yi-substrate、the-fork-and-cooperative-infrastructure、wamotopia-and-the-wamo-protocol、zhishan-intelligence-must-be-good。",
+      "value_verdict": "C 级脉络留档（批量卡，未逐篇评级）：这些是概念来历与问题意识的记录，多数早于 E4 之后的形式化与实证，不具独立证据地位；单篇若要采收，须按各自前提逐篇另行评级。其中 `jian-and-wenyan-as-formal-language` 的强主张受 DE-23 约束，`drives-narrative-attractors-and-mind` 一线受 DE-21/DE-22 约束。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:theories/",
+        "HEAD:history/pieces/foundations-and-logic/PIECE.md"
+      ],
+      "history_path": "history/pieces/foundations-and-logic/theories",
+      "related_paths": []
+    },
+    {
+      "id": "sub-meos1-multi-eig-eos-tube",
+      "title": "MEOS1 多特征值稳定边缘锥投影与亚强制管（未合入分支 antigravity/meos1-multi-eig-eos-tube-20261210）",
+      "era": "cutover",
+      "date": "2026-12-10",
+      "domain": "learning-ml",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "refs/salvage/20261216-meos1-multi-eig-eos-tube",
+      "metrics": "1 提交 29d6783ebd（相对 merge-base 7795f5572a）；history/branches 内 19 文件；预注册 12 种子：6/7 VERIFIED、1/7 DEFEATED（A4 跨模式 1e-4 阈值仅 5/12 达成，已原样保留）",
+      "what_it_did": "在 StatisticalLearningBounds.MultiEigenvalueEoSTube 中形式化任意 (k,m) 多特征值 EoS 锥投影、离散反辛能量增长、亚强制 Bregman-二次收缩与 ISS 管，并配本地 PyTorch/纯 Python 预注册实验与双语 MULTI-EIGENVALUE-EOS-TUBE{.zh}.md；v1.0 切仓前夜按“hold”未合入。",
+      "value_verdict": "B 级有核有灶：Track A 精确恒等式与锥投影是真核，A4 的败绩被如实保留；但实验是本地合成动力学/小规模 PyTorch，不是外部世界实测，Lean 模块未在 formal/ 构建（本分支快照未重跑编译）。branch 快照是相对 merge-base 的差异叠层，不是完整仓库；不得把它的 EoS 结论借作 Alignment 主张的支撑。",
+      "lenses": [
+        "dynamics"
+      ],
+      "evidence": [
+        "ref:refs/salvage/20261216-meos1-multi-eig-eos-tube",
+        "commit:29d6783ebd",
+        "HEAD:history/branches/meos1-multi-eig-eos-tube-20261210/experiments/multi-eig-eos-tube-lab/RESULTS.md"
+      ],
+      "related_paths": [
+        "history/branches/meos1-multi-eig-eos-tube-20261210"
+      ]
+    },
+    {
+      "id": "sub-wen4-syntax-metaphor-ops",
+      "title": "Wen 4.0 句法—隐喻—算子线（未合入分支 antigravity/wen4-syntax-metaphor-ops-20261210）",
+      "era": "cutover",
+      "date": "2026-12-10",
+      "domain": "language-wen",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "refs/salvage/20261210-wen4-syntax-metaphor-ops",
+      "metrics": "tip 8ce46bac13（merge main 98ad20bdf3，语料重编号 19–23/22b，自述 18/18 gates）；history/branches 内 54 文件：Dao/Core/SyntaxAndAnalogy.lean、wen4 grammar/canon/kangxi_214 规范、workbench、goal/elab/seed crates",
+      "what_it_did": "为 Wen 4.0 增加句法与类比（SyntaxAndAnalogy）形式化、wen4_grammar_v1 / wen4_canon_05 / 康熙 214 部首算子规范、wen4 workbench 与 goal/elab/seed 语料测试，并对 M6 零西文门禁做了验证脚本；其后主干沿另一路径（wen4-elab/exec 双 WASM、陈述保真与 no-op 账本）演化。",
+      "value_verdict": "B 级待甄别分支：自述 18/18 gates 是该分支当日的自测，未在今日主干重跑；与主干已演化的 wen4 路线存在分叉，且 DE-27/DE-28 提醒“产物一致 ≠ 语义忠实”。branch 快照是差异叠层，需回到 salvage ref 才能复原完整树；采收前须先对照 statement_fidelity_ledger 与 exec_noop_ledger。",
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "ref:refs/salvage/20261210-wen4-syntax-metaphor-ops",
+        "commit:8ce46bac13",
+        "HEAD:history/branches/wen4-syntax-metaphor-ops-20261210/formal/Dao/Core/SyntaxAndAnalogy.lean"
+      ],
+      "related_paths": [
+        "history/branches/wen4-syntax-metaphor-ops-20261210"
       ]
     }
   ]
