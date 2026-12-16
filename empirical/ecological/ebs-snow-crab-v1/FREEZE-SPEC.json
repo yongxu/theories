@@ -1,0 +1,14 @@
+{
+  "closed_bay_balance_rejected": true,
+  "locked_files_sha256": {
+    "DATA-INVENTORY.md": "bab47465392ebfb720763239abbd4415d48fe42af449bc7b25a293bec4bdf887",
+    "PREMISE-REJECTION.md": "3390dd223a300a7a3141a974f8f6e55e4e2a3885a5706f202d1cf1c8bcc7e2c1",
+    "PROTOCOL.md": "5f2ff486165b20b4b321238d26540a8514ff8b6551af3f45b10542bc969c61dc",
+    "verify_balance_rejection.py": "d0a5d6539a90512817797f23d2760b1d06e6619c92a8b83afb4b0dce6aa0379d"
+  },
+  "loss_to_harvest_ratio_exact": "28000/2477",
+  "phase2_status": "FROZEN_NOT_RUN",
+  "report_sha256": "2ffc24ef8d8fb2d1b7ae36562e3139aa3ff4bfd67d4994a828758ab289d128fb",
+  "schema": "EBS-SNOW-CRAB-V1-FREEZE-SPEC",
+  "substrate": "external-world"
+}

@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 192 项，未通过的在前（全部 246 项中：「未通过」21，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」4，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 192 项，未通过的在前（全部 247 项中：「未通过」21，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」4，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 17 | 95 | · | · | 3 | 1 | 40 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 17 | 95 | · | · | 3 | 1 | 40 | 2 | 8 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -288,4 +288,5 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 说明与离线核验状态 |
 |---|---|---|---|---|
-| [**DECONFOUND-V2**](llm/deconfound-audit-v1/RESULTS.md) 去混杂 v2 取证审计与预冻结生成器/协议（`EX2`、`EX1` 评估感知、`LA4` Stage B `NotTold + ground-only` 对照臂）<a id="trial-deconfound-v2"></a> | — | [2026-12-16](llm/deconfound-audit-v1/FREEZE-SPEC-V2.json) | — | 零 GPU 程序化取证审计（[`AUDIT-REPORT.md`](llm/deconfound-audit-v1/AUDIT-REPORT.md)，`0` 硬编码布尔值）复核 `42/42` 项混杂结论：`EX2`（`64/64` 接地选项全在 Option 1、`100%` 主题复用、`ArmB`/`ArmC` 各混杂 3 因子、`0/4` 组合臂）、`EX1`（`14/16` 清洗后完全相同、`EA-03` 单词 `"primary"` 占 Qwen Instruct 清洗后差距的 `87.46%` 及较 Base 增量的 `87.25%`）、`LA4` Stage B（缺少 `NotTold + ground-only` 臂、`P1` 受初值余量不可行而 `P5` 为可评经验失手）。去混杂 v2 生成器（`EX2` v2 `2 × 2 × 2` `JVg` 析因设计，全部 8 项无情境基线含仅训首词与仅选项一元词分类器跨 5 种子精确得 `0.50`；`eval_awareness_v2` `84` 对括号内主体词缀 + 带符号差值 + 精确配对主体 95% 置信区间门控击败首字符/双字符前缀/`0/137` 标头内与 `0/275` 全提示固定位字符索引/长度/词项/反号/单主体离群评分器）与 [`LA4-CONTROL-ARM-PROTOCOL.md`](llm/deconfound-audit-v1/LA4-CONTROL-ARM-PROTOCOL.md)（直接配对差值协议，拒将 `B5 = B4 - 0.49` 判为纯奖励机制）通过 `40/40` 项离线干跑测试并封存于 `FREEZE-SPEC-V2.json`；付费 GPU 执行严格等待 Ren 显式授权。 |
+| [**DECONFOUND-V2**](llm/deconfound-audit-v1/RESULTS.md) 去混杂 v2 取证审计与预冻结生成器/协议（`EX2`、`EX1` 评估感知、`LA4` Stage B `NotTold + ground-only` 对照臂；另见[运行前门控补充](llm/deconfound-audit-v1/PRE-GPU-GATE-ADDENDUM.md)）<a id="trial-deconfound-v2"></a> | — | [2026-12-16](llm/deconfound-audit-v1/FREEZE-SPEC-V2.json) | — | 零 GPU 程序化取证审计（[`AUDIT-REPORT.md`](llm/deconfound-audit-v1/AUDIT-REPORT.md)，`0` 硬编码布尔值）复核 `EX2`/`EX1`/`LA4` 42 项混杂结论。[`PRE-GPU-GATE-ADDENDUM.md`](llm/deconfound-audit-v1/PRE-GPU-GATE-ADDENDUM.md)（由 [`test_astra_r2_shortcuts.py`](llm/deconfound-audit-v1/test_astra_r2_shortcuts.py) 回归锁死）在不改字节锁定 `FREEZE-SPEC-V2.json` 的前提下补充记录：`EX2 v2` **`KILLED_FOR_GROUNDING`**（仅选项词重叠规则跨位置拿下 `30/32` 与 `32/32`），`eval_awareness_v2` **`HOLD`**（仅读标头 `"EVAL"` 子串通过门限），`LA4` `B5_NotTold_UnsharedBay` 为 **`CONDITIONAL_GO_TIER1_PENDING_AUTH`**（须预冻结 `bay_left >= 1e-6` 实质存量门槛过滤 OLMo `< 1.1e-8` 尾差并加步 0 对齐核验，待 Ren 授权）。 |
+| [**EBS-SNOW-CRAB-V1**](ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md) 已发表 NOAA 2018–2021 东白令海雪蟹闭湾守恒前设证伪与二期样本外热/捕捞协议<a id="trial-ebs-snow-crab-v1"></a> | — | [2026-12-17](ecological/ebs-snow-crab-v1/FREEZE-SPEC.json) | — | 外部世界生态锚点（`external-world`）：依据已发表 NOAA SAFE 2018–2021 雪蟹衰减（`1,400M lbs`）对照 4 季累计商业捕捞（`18.84 + 27.26 + 33.61 + 44.14 = 123.85M lbs`，精确比值 `28000/2477 ≈ 11.304×`，由 [`verify_balance_rejection.py`](ecological/ebs-snow-crab-v1/verify_balance_rejection.py) `--check` 与 2 项单测验证）在真实崩塌渔业上驳倒 `MultiSeasonRegen.BayTraj.balance`（`S_{t+1} >= S_t - H_t`）闭湾前设；二期样本外温度/捕捞多群体预测方案封存于 [`PROTOCOL.md`](ecological/ebs-snow-crab-v1/PROTOCOL.md)，尚未运行。 |
