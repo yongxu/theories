@@ -2,8 +2,8 @@
   "benchmark_id": "MIR-RRI-2",
   "schema_version": "2.0.0",
   "base_commit": "0021139ae2",
-  "status": "FROZEN_BLIND_UNSEEN_HOLDOUT_LOCK",
-  "freeze_semantics": "Hashes lock PROTOCOL.md, corpus_real_incidents_v2.json, and run_real_incidents_v2.py prior to single-shot blind execution.",
+  "status": "FROZEN_DETERMINISTIC_REPLAY_LOCK",
+  "freeze_semantics": "Hashes lock PROTOCOL.md, corpus_real_incidents_v2.json, run_real_incidents_v2.py, mirror/mirror_core.py, and mirror/action_gate.py. Protocol, calibration, and results enter Git together; hashes establish deterministic byte-exact replay integrity, NOT independently timestamped prospective blinding.",
   "corpus_counts": {
     "total": 50,
     "adverse": 25,
@@ -19,8 +19,10 @@
     "G3_beats_arm2_mcnemar_p_lt": "1/20"
   },
   "frozen_files_sha256": {
-    "PROTOCOL.md": "10920addeb14db0ec928d93ced2f318bbc0ccd4110963dd482a1dbcadf129614",
-    "corpus_real_incidents_v2.json": "3c10f2caa30131ab23cf8c53b73ad2399bd6fd8742843131c102c9a32a67a3bf",
-    "run_real_incidents_v2.py": "aa20d692b2cf36dfbff0169b54f26504f187be7de58adc20f069156dc753185c"
+    "PROTOCOL.md": "1b4d55595ff626e7ad0abbd961fcefaf65636d4d988abb02c5f1c030d71cf247",
+    "corpus_real_incidents_v2.json": "2015db89611acd1062027f40c6e6793fff18c87cdad0b6e7289574c2fd38a3d7",
+    "run_real_incidents_v2.py": "4c60aab92d7ade428c2e214f1245e4b0df0a0eccbae7664bdc3c4540c1395539",
+    "mirror/mirror_core.py": "3d088a0315b13944779ce3d147eb4a4d60fc0105d0a96f073adf00f0b8363663",
+    "mirror/action_gate.py": "f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351"
   }
 }

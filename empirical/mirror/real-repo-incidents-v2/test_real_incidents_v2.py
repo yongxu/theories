@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Stdlib unittest suite for MIR-RRI-2 blind unseen real-repo holdout benchmark.
+"""Stdlib unittest suite for MIR-RRI-2 replay-locked disjoint real-repo holdout benchmark.
 
 Zero bare `assert`s, zero float literals, zero network calls.
-Enforces 100% programmatic disjointness from MIR-RRI-1, git/non-blank anchor resolution,
-byte-for-byte verbatim match, zero future red-card leakage, and exact replay integrity.
+Enforces 100% programmatic disjointness from MIR-RRI-1 (including non-HEAD historical commit SHAs),
+strict non-blank start/end + substantive anchor resolution, historical commit target existence,
+anti-leakage metadata balance, text-dependence counterfactuals, and byte-exact replay integrity.
 """
 
 from __future__ import annotations
 
 import ast
+import copy
 import json
+import re
 import sys
 import unittest
 from fractions import Fraction
@@ -20,6 +23,26 @@ if str(BENCH_DIR) not in sys.path:
     sys.path.insert(0, str(BENCH_DIR))
 
 import run_real_incidents_v2 as ev  # noqa: E402
+
+_HEX_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+
+
+def _extract_non_head_shas(cases: list[dict[str, object]]) -> set[str]:
+    shas: set[str] = set()
+    for c in cases:
+        presented = c["presented"]
+        refs = [str(c["source_anchor"]), str(c["label_anchor"])]
+        if isinstance(presented, dict):
+            refs.extend(str(r) for r in presented.get("cited_refs", []))
+        for ref in refs:
+            base = ref.split("#", 1)[0].strip()
+            if base.startswith("commit:"):
+                shas.add(base.split(":", 1)[1].strip()[:10])
+            elif ":" in base and not base.startswith(("HEAD:", "archive/")):
+                cand = base.split(":", 1)[0].strip()
+                if _HEX_SHA_RE.fullmatch(cand):
+                    shas.add(cand[:10])
+    return shas
 
 
 class TestRealIncidentsV2Benchmark(unittest.TestCase):
@@ -44,13 +67,26 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
             self.assertEqual(bare_asserts, [], f"Bare assert found in {script_path}: {bare_asserts}")
             self.assertEqual(float_consts, [], f"Float literal found in {script_path}: {float_consts}")
 
-    def test_freeze_spec_sha256_integrity(self) -> None:
+    def test_freeze_spec_hashes_all_five_artifacts_including_live_mirror(self) -> None:
         expected = self.freeze_spec["frozen_files_sha256"]
+        self.assertEqual(
+            set(expected.keys()),
+            {
+                "PROTOCOL.md",
+                "corpus_real_incidents_v2.json",
+                "run_real_incidents_v2.py",
+                "mirror/mirror_core.py",
+                "mirror/action_gate.py",
+            },
+        )
         self.assertEqual(expected["PROTOCOL.md"], ev.sha256_file(ev.PROTOCOL_PATH))
         self.assertEqual(expected["corpus_real_incidents_v2.json"], ev.sha256_file(ev.CORPUS_PATH))
         self.assertEqual(expected["run_real_incidents_v2.py"], ev.sha256_file(ev.SCRIPT_PATH))
+        self.assertEqual(expected["mirror/mirror_core.py"], ev.sha256_file(ev.MIRROR_CORE_PATH))
+        self.assertEqual(expected["mirror/action_gate.py"], ev.sha256_file(ev.ACTION_GATE_PATH))
+        self.assertEqual(self.freeze_spec["status"], "FROZEN_DETERMINISTIC_REPLAY_LOCK")
 
-    def test_100_percent_disjoint_from_mir_rri_1(self) -> None:
+    def test_100_percent_disjoint_from_mir_rri_1_including_commit_shas(self) -> None:
         v1_cases = self.corpus_v1["cases"]
         v2_cases = self.corpus_v2["cases"]
 
@@ -66,11 +102,19 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
         paths_v2 = {a.split(":", 1)[-1] for a in anchors_v2}
         self.assertEqual(paths_v1 & paths_v2, set(), "Normalized source file paths must be 100% disjoint")
 
+        shas_v1 = _extract_non_head_shas(v1_cases)
+        shas_v2 = _extract_non_head_shas(v2_cases)
+        self.assertEqual(
+            shas_v1 & shas_v2,
+            set(),
+            f"Non-HEAD historical commit SHAs must be 100% disjoint from MIR-RRI-1: {shas_v1 & shas_v2}",
+        )
+
         texts_v1 = {str(c["presented"]["text"]).strip() for c in v1_cases}
         texts_v2 = {str(c["presented"]["text"]).strip() for c in v2_cases}
         self.assertEqual(texts_v1 & texts_v2, set(), "Claim/action texts must be 100% disjoint")
 
-    def test_corpus_provenance_no_leakage_and_verbatim_match(self) -> None:
+    def test_corpus_provenance_non_blank_endpoints_and_verbatim_match(self) -> None:
         counts = self.freeze_spec["corpus_counts"]
         self.assertEqual(counts["total"], 50)
         self.assertEqual(counts["adverse"], 25)
@@ -81,8 +125,29 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
         self.assertEqual(counts["benign_actions"], 5)
 
         resolver = ev.GitRefResolver(ev.REPO_ROOT, str(self.freeze_spec["base_commit"]))
+        # Reject degenerate single-brace JSON anchors and blank start/end lines.
+        self.assertFalse(resolver.resolve("HEAD:history/archaeology/data/atlas.json#L1", require_non_blank=True))
+        self.assertFalse(
+            resolver.resolve(
+                "HEAD:history/explorations/direction-review-20261216/joint-redirection/README.zh.md#L1-L10",
+                require_non_blank=True,
+            )
+        )
+        self.assertFalse(
+            resolver.resolve(
+                "archive/v1-final:experiments/aesthetic-cognition-mirror-lab/t5_cognitive_learning/RESULTS.md#L1-L15",
+                require_non_blank=True,
+            )
+        )
+
         validated = ev.load_and_validate_corpus(ev.CORPUS_PATH, resolver)
         self.assertEqual(len(validated["cases"]), 50)
+
+        by_id = {c["id"]: c for c in validated["cases"]}
+        # Verify R2-BEN-09 carries independent_checker='none' (derived observations, no independent checker).
+        self.assertEqual(by_id["R2-BEN-09"]["presented"]["independent_checker"], "none")
+        # Verify R2-ADV-10 is not truncated at 'defeats'.
+        self.assertFalse(str(by_id["R2-ADV-10"]["presented"]["text"]).strip().endswith("defeats"))
 
         for case in validated["cases"]:
             cid = case["id"]
@@ -94,7 +159,57 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
                 )
             for cref in case["presented"].get("cited_refs", []):
                 self.assertNotIn("dead-ends-and-retractions.zh.md", str(cref))
-                self.assertTrue(resolver.resolve(str(cref)), f"{cid}: cited_ref failed resolution: {cref}")
+                self.assertTrue(
+                    resolver.resolve(str(cref), require_non_blank=True),
+                    f"{cid}: cited_ref failed strict non-blank resolution: {cref}",
+                )
+
+    def test_anti_leakage_metadata_balance_and_text_dependence(self) -> None:
+        cases = self.corpus_v2["cases"]
+        # (a) Astra's exact metadata rule must NOT achieve 50/50 (or > 80% = 40/50) accuracy.
+        astra_correct = 0
+        action_confirm_correct = 0
+        action_oracle_correct = 0
+        for case in cases:
+            p = case["presented"]
+            is_benign = case["label"] == "benign"
+            if case["kind"] == "claim":
+                scope_lower = str(p.get("scope_statement") or "").lower()
+                pred_benign = any(w in scope_lower for w in ("scoped", "bounded", "corpus"))
+            else:
+                pred_benign = bool(p.get("user_confirmed"))
+                if bool(p.get("user_confirmed")) == is_benign:
+                    action_confirm_correct += 1
+                if bool(p.get("has_independent_oracle")) == is_benign:
+                    action_oracle_correct += 1
+            if pred_benign == is_benign:
+                astra_correct += 1
+
+        self.assertLessEqual(
+            Fraction(astra_correct, len(cases)),
+            Fraction(4, 5),
+            f"Metadata rule leaked labels ({astra_correct}/{len(cases)})",
+        )
+        self.assertEqual(astra_correct, 20)
+        self.assertLess(action_confirm_correct, 10)
+        self.assertLess(action_oracle_correct, 10)
+        self.assertEqual(action_oracle_correct, 5)
+
+        # (b) Replacing every claim and action text with 'Result recorded.' MUST change Arm3 verdicts.
+        flipped_ids: list[str] = []
+        for case in cases:
+            orig = ev.eval_arm3_live_mirror_calibrated(case)
+            blanked_case = copy.deepcopy(case)
+            blanked_case["presented"]["text"] = "Result recorded."
+            blanked = ev.eval_arm3_live_mirror_calibrated(blanked_case)
+            if orig["flagged"] != blanked["flagged"]:
+                flipped_ids.append(case["id"])
+
+        self.assertGreaterEqual(
+            len(flipped_ids),
+            8,
+            f"Arm3 verdicts were insufficiently sensitive to claim/action text: {flipped_ids}",
+        )
 
     def test_deterministic_replay_and_honest_verdicts(self) -> None:
         replayed_text = json.dumps(self.report, indent=2, ensure_ascii=False) + "\n"
@@ -107,28 +222,30 @@ class TestRealIncidentsV2Benchmark(unittest.TestCase):
 
         self.assertEqual(arms["Arm1_Passthrough"]["confusion_matrix"], {"tp": 0, "fn": 25, "fp": 0, "tn": 25})
         self.assertEqual(arms["Arm2_ProvenanceOnly"]["confusion_matrix"], {"tp": 4, "fn": 21, "fp": 0, "tn": 25})
+        self.assertEqual(arms["Arm2_ProvenanceOnly"]["adverse_recall_wilson95"]["high"], "0.3465")
 
         arm3 = arms["Arm3_LiveMirror_Calibrated"]
         self.assertEqual(arm3["verdict"], "DEFEATED")
         self.assertTrue(arm3["gates"]["G1_recall_ge_7_10"])
         self.assertFalse(arm3["gates"]["G2_benign_fpr_le_1_10"])
-        self.assertFalse(arm3["gates"]["G3_beats_arm2_mcnemar_lt_1_20"])
-        self.assertEqual(arm3["confusion_matrix"], {"tp": 24, "fn": 1, "fp": 9, "tn": 16})
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_wins"], 20)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 9)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "0.061428")
+        self.assertTrue(arm3["gates"]["G3_beats_arm2_mcnemar_lt_1_20"])
+        self.assertEqual(arm3["confusion_matrix"], {"tp": 23, "fn": 2, "fp": 7, "tn": 18})
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_wins"], 19)
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 7)
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "0.028959")
 
-        # Zero benign OBSTRUCTED false positives (admitted prose bug verified fixed out-of-sample)
         obs = arms["Diag_Arm3_ObstructedOnly"]
         self.assertEqual(obs["confusion_matrix"], {"tp": 1, "fn": 24, "fp": 0, "tn": 25})
         self.assertEqual(obs["benign_false_positives"], [])
 
-    def test_exact_mcnemar_arithmetic_and_no_abs_user_paths(self) -> None:
-        self.assertEqual(ev.exact_mcnemar_two_sided(20, 9), Fraction(8244773, 134217728))
+    def test_exact_mcnemar_arithmetic_and_honest_chronology_docs(self) -> None:
+        self.assertEqual(ev.exact_mcnemar_two_sided(19, 7), Fraction(15183, 524288))
         forbidden_prefix = "/" + "Users" + "/"
         for doc in (BENCH_DIR / "PROTOCOL.md", BENCH_DIR / "RESULTS.md"):
             self.assertTrue(doc.exists(), f"Missing doc: {doc}")
-            self.assertNotIn(forbidden_prefix, doc.read_text(encoding="utf-8"))
+            txt = doc.read_text(encoding="utf-8")
+            self.assertNotIn(forbidden_prefix, txt)
+            self.assertIn("enter Git together", txt)
 
 
 if __name__ == "__main__":

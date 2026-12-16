@@ -26,8 +26,8 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.freeze_spec = ev.verify_freeze_spec()
-        cls.report = ev.run_evaluation()
-        cls.committed_text = ev.REPORT_PATH.read_text(encoding="utf-8")
+        cls.report = ev.build_v4_in_sample_report()
+        cls.committed_text = ev.V4_IN_SAMPLE_PATH.read_text(encoding="utf-8")
         cls.committed = json.loads(cls.committed_text)
 
     def test_zero_bare_asserts_and_zero_float_literals_in_scripts(self) -> None:
@@ -176,6 +176,24 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
         self.assertEqual(self.committed_text, replayed_text)
         self.assertEqual(self.report["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
+    def test_v3_registered_and_v4_in_sample_reports_are_distinct(self) -> None:
+        # PROTOCOL.md §6: the registered v3 scoreboard is never silently re-scored.
+        ev.verify_v3_snapshots()
+        self.assertEqual(ev.sha256_file(ev.REPORT_PATH), ev.V3_REPORT_SHA256)
+        self.assertEqual(ev.sha256_file(ev.V3_PRE_FIX_PATH), ev.V3_REPORT_SHA256)
+        v3 = json.loads(ev.V3_PRE_FIX_PATH.read_text(encoding="utf-8"))
+        self.assertNotIn("diagnostic_only_post_fix_in_sample", v3)
+        self.assertEqual(v3["arms"]["Arm3_LiveMirror"]["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 24, "tn": 14})
+        # v4 is explicitly marked as a post-fix in-sample diagnostic.
+        self.assertIs(self.committed["diagnostic_only_post_fix_in_sample"], True)
+        self.assertEqual(self.committed["report_version"], "v4_in_sample")
+        self.assertEqual(self.committed["registered_v3_report_sha256"], ev.V3_REPORT_SHA256)
+        self.assertIn("NOT out-of-sample evidence", self.committed["diagnostic_note"])
+        # RESULTS.md links its v3 scoreboard to the v3 snapshot and the v4 diagnostic separately.
+        results_md = (BENCH_DIR / "RESULTS.md").read_text(encoding="utf-8")
+        self.assertIn("results/real_incidents_report.v3_pre_fix.json", results_md)
+        self.assertIn("results/real_incidents_report.v4_in_sample.json", results_md)
+
     def test_exact_mcnemar_and_wilson_arithmetic(self) -> None:
         self.assertEqual(ev.exact_mcnemar_two_sided(0, 0), Fraction(1, 1))
         self.assertEqual(ev.exact_mcnemar_two_sided(0, 5), Fraction(1, 16))
@@ -200,10 +218,10 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
         self.assertTrue(arm3["gates"]["G1_recall_ge_7_10"])
         self.assertFalse(arm3["gates"]["G2_benign_fpr_le_1_10"])
         self.assertFalse(arm3["gates"]["G3_beats_arm2_mcnemar_lt_1_20"])
-        self.assertEqual(arm3["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 19, "tn": 19})
+        self.assertEqual(arm3["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 23, "tn": 15})
         self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_wins"], 24)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 19)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "0.542384")
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 23)
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "1.000000")
 
         # Diagnostic ObstructedOnly now has 0 benign FPs (BEN-01 admitted prose bug fixed) and 0/30 adverse recall
         obs = arms["Diag_Arm3_ObstructedOnly"]

@@ -10,13 +10,16 @@ strictly `#[]` axioms:
 
 1. **Registered grade-(c) instance bridge (`finite_log_split_passes_bad`)**:
    `验过坏` (`sound_prefix_monitor_passes_bad`) ← `Dao.Core.FiniteLog.splitPassesBad`, substituting
-   the two-point tagged carrier `ULift.{u} Bool` (`⟨true⟩ ↦ tGood`, `⟨false⟩ ↦ tBad`,
-   `D := fun _ => True`, `Safe ⟨b⟩ := if b then TailProp tGood else False`). Checked by
+   the two-point tagged carrier `ULift.{u} Bool` (`⟨true⟩`'s prefixes from `tGood`, `⟨false⟩`'s
+   prefixes from `tBad`, `D := fun _ => True`, `Safe ⟨b⟩ := if b then TailProp tGood else False` —
+   constructing the Boolean unsafe witness `⟨false⟩` directly rather than importing unsafety of the
+   original `tBad`, since `验过坏` has no `¬ TailProp tBad` premise). Checked by
    `WenBridges.Guard.run` and recorded in `wen/spec/bridges_ledger.json` (hash-locking
    `formal/Dao/Core/FiniteLog.lean`).
 2. **Constructive `FiniteLog` theorems transported directly from exported Wen cones** (checked by
    `WenBridges.Guard.checkTransport` and `Guard.reach` to depend on the exported Wen theorems,
-   zero `Dao.*` theorems, and `#[]` axioms):
+   exclude all `Dao.*` theorems while retaining `Dao.*` definitions in the target types, and use
+   `#[]` axioms):
    - `splitPassesBadFromWen : DaoStatement` (`Dao.Core.FiniteLog.splitPassesBad` from leaf `21` of
      `闭蕴破证` `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`);
    - `splitRefutesClosedCertFromWen : DaoSplitRefutesClosedCertStatement`
@@ -27,13 +30,13 @@ strictly `#[]` axioms:
 
 ## Honest Scope Note (`exactRange` converse)
 
-The constructive half of `Dao.Core.FiniteLog` (`splitPassesBad`, `splitRefutesClosedCert`,
-`exactCertIffFibers`, `splitRefutesExactCert`) is fully covered by the constructive Wen-native
-laws `闭蕴破证`, `验过坏`, and `读出判`. By contrast, the right-to-left converse of
-`Dao.Core.FiniteLog.exactRange` (`noSplitGivesExactPrefixCert`) requires an explicit double-negation
-stability premise `∀ x, D x → ¬ ¬ Safe x → Safe x` (which `Dao.Core.FiniteLog.noSplitConverseIsClassical`
-proves is equivalent to classical double-negation elimination when assumed unconditionally) and has
-no counterpart in the intuitionistic Wen-native corpus.
+The unconditional constructive theorems of `Dao.Core.FiniteLog` (`splitPassesBad`,
+`splitRefutesClosedCert`, `exactCertIffFibers`, `splitRefutesExactCert`) are covered by the
+Wen-native laws `闭蕴破证`, `验过坏`, and `读出判`. The right-to-left converse of
+`Dao.Core.FiniteLog.exactRange` (`noSplitGivesExactPrefixCert`) is also constructive (`#[]` axioms)
+*given* its explicit double-negation stability premise `∀ x, D x → ¬ ¬ Safe x → Safe x` (whereas the
+unrestricted converse without that stability premise implies classical double-negation elimination by
+`Dao.Core.FiniteLog.noSplitConverseIsClassical`), and has no counterpart in the Wen-native corpus.
 -/
 
 namespace WenBridges.FiniteLogSplitPassesBad

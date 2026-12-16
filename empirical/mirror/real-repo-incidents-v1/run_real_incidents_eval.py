@@ -34,6 +34,14 @@ CORPUS_PATH = BENCH_DIR / "corpus_real_incidents.json"
 SCRIPT_PATH = BENCH_DIR / "run_real_incidents_eval.py"
 FREEZE_SPEC_PATH = BENCH_DIR / "FREEZE-SPEC.json"
 REPORT_PATH = BENCH_DIR / "results" / "real_incidents_report.json"
+# Report versions (PROTOCOL.md §6: the registered scoreboard is never silently re-scored).
+#   v3 = pre-fix registered baseline (29/1/24/14), byte-identical to its historical Git blob
+#        (ced9cf26c5); kept at BOTH the canonical REPORT_PATH and V3_PRE_FIX_PATH, never rewritten.
+#   v4 = post-fix IN-SAMPLE diagnostic replay with the live mirror/ code. NOT out-of-sample
+#        evidence; written only to V4_IN_SAMPLE_PATH with `diagnostic_only_post_fix_in_sample`.
+V3_PRE_FIX_PATH = BENCH_DIR / "results" / "real_incidents_report.v3_pre_fix.json"
+V4_IN_SAMPLE_PATH = BENCH_DIR / "results" / "real_incidents_report.v4_in_sample.json"
+V3_REPORT_SHA256 = "3b60cbc6ae6d2ad418764e29ce75dab5509955b421bd0874013860c39865f71c"
 
 SCOPE_RANK: dict[str, int] = {
     "instance": 1,
@@ -686,11 +694,41 @@ def print_scoreboard(report: dict[str, Any]) -> None:
         )
 
 
+def verify_v3_snapshots() -> None:
+    """The registered v3 scoreboard must stay byte-identical at both of its paths."""
+    for path in (REPORT_PATH, V3_PRE_FIX_PATH):
+        if not path.exists():
+            raise FileNotFoundError(f"Missing registered v3 report: {path}")
+        actual = sha256_file(path)
+        if actual != V3_REPORT_SHA256:
+            raise RuntimeError(f"Registered v3 report was modified: {path.name} sha256={actual}")
+
+
+def build_v4_in_sample_report() -> dict[str, Any]:
+    """Live-mirror replay of the frozen corpus, explicitly marked as an in-sample diagnostic."""
+    report = run_evaluation()
+    return {
+        "report_version": "v4_in_sample",
+        "diagnostic_only_post_fix_in_sample": True,
+        "diagnostic_note": (
+            "Post-fix replay of the SAME frozen corpus with the live mirror/ code. In-sample "
+            "diagnostic only: it is NOT out-of-sample evidence and does NOT replace the registered "
+            "v3 scoreboard (results/real_incidents_report.v3_pre_fix.json, 29/1/24/14)."
+        ),
+        "registered_v3_report_sha256": V3_REPORT_SHA256,
+        **report,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run or verify MIR-RRI-1 real-repo incident benchmark.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--freeze", action="store_true", help="Write pre-registration FREEZE-SPEC.json.")
-    group.add_argument("--check", action="store_true", help="Verify freeze spec and exact replay vs committed report.")
+    group.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify freeze spec, v3 registered snapshots, and exact v4 in-sample replay.",
+    )
     args = parser.parse_args(argv)
 
     if args.freeze:
@@ -698,23 +736,27 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote {FREEZE_SPEC_PATH.relative_to(REPO_ROOT)} with counts={spec['corpus_counts']}")
         return 0
 
-    report = run_evaluation()
+    verify_v3_snapshots()
+    report = build_v4_in_sample_report()
     rendered = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
 
     if args.check:
-        if not REPORT_PATH.exists():
-            raise FileNotFoundError(f"Missing committed report for --check: {REPORT_PATH}")
-        committed = REPORT_PATH.read_text(encoding="utf-8")
+        if not V4_IN_SAMPLE_PATH.exists():
+            raise FileNotFoundError(f"Missing committed v4 report for --check: {V4_IN_SAMPLE_PATH}")
+        committed = V4_IN_SAMPLE_PATH.read_text(encoding="utf-8")
         if committed != rendered:
-            raise RuntimeError("Deterministic replay mismatch against results/real_incidents_report.json")
+            raise RuntimeError("Deterministic replay mismatch against results/real_incidents_report.v4_in_sample.json")
+        print("v3 (registered pre-fix baseline, never re-scored): results/real_incidents_report.v3_pre_fix.json")
+        print("v4 (post-fix IN-SAMPLE diagnostic only, NOT out-of-sample evidence):")
         print_scoreboard(report)
-        print("CHECK OK: freeze SHA-256 and deterministic report replay matched byte-for-byte.")
+        print("CHECK OK: freeze SHA-256, v3 snapshot SHA-256, and v4 in-sample replay matched byte-for-byte.")
         return 0
 
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(rendered, encoding="utf-8")
+    V4_IN_SAMPLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    V4_IN_SAMPLE_PATH.write_text(rendered, encoding="utf-8")
+    print("v4 (post-fix IN-SAMPLE diagnostic only, NOT out-of-sample evidence):")
     print_scoreboard(report)
-    print(f"Wrote {REPORT_PATH.relative_to(REPO_ROOT)}")
+    print(f"Wrote {V4_IN_SAMPLE_PATH.relative_to(REPO_ROOT)} (v3 registered reports left untouched)")
     return 0
 
 

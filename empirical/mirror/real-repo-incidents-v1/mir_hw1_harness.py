@@ -2,12 +2,24 @@
 """Zero-dependency local CLI harness for MIR-HW-1 (HUMAN-WORKFLOW-PROTOCOL.md).
 
 Implements:
-1. Balanced Latin-square assignment generator (16 reviewers x 12 items = 192 reviews;
-   48 items each evaluated once in every arm W1..W4 across 4 distinct reviewers).
-2. Blind Stage-1 reviewer JSONL recorder and arm-blind Stage-2 adjudicator JSONL recorder.
-3. Exact M1-M4 evaluator (full-cohort M4 across all 48 items/arm, zero survivor bias),
-   exact two-sided McNemar & exact two-sided Wilcoxon signed-rank tests (int/Fraction/Decimal),
-   and mutually exclusive GO / WITHDRAW / INCONCLUSIVE / NO-GO decision logic.
+1. Balanced assignment generator (16 reviewers x 12 items = 192 reviews; 48 items each
+   evaluated once in every arm W1..W4 across 4 distinct reviewers). Arm-block presentation
+   order follows the 4x4 Williams square
+   [W1,W2,W4,W3], [W2,W3,W1,W4], [W3,W4,W2,W1], [W4,W1,W3,W2], each order used by exactly
+   4 reviewers: every arm sits exactly 4x in every position and every arm immediately
+   precedes every other arm exactly 4x.
+2. Opaque HMAC-SHA256 trial tokens (`trial_id` for Stage-1, a separate `stage2_id` for the
+   arm-blind Stage-2 adjudicator) keyed by an operator-held secret, so neither token encodes a
+   reviewer index, a sequence number, an item label or an arm.
+3. Blind Stage-1 reviewer JSONL recorder and arm-blind Stage-2 adjudicator JSONL recorder whose
+   validators recursively reject leaked keys (`label`, `ground_truth`, `arm`, `treatment`) and any
+   `ADV` / `BEN` substring anywhere.
+4. Exact M1-M4 evaluator that requires the generated schedule and checks every log record against
+   its assigned (reviewer_id, trial_id) / stage2_id cell (exactly 16 x 12 = 192, 48 per arm, no
+   extras, duplicates or gaps), deadline/timeout consistency and the 30-second W3/W4 pause; exact
+   two-sided McNemar (M1, M2a, M2b, M4a) and exact two-sided Wilcoxon signed-rank (M3b, M4b) tests
+   with signed-rank direction gating; and the mutually exclusive GO / WITHDRAW /
+   INCONCLUSIVE / NO-GO decision logic.
 
 Pure Python 3 standard library only. Zero bare `assert`s, zero float literals, zero network calls.
 """
@@ -16,16 +28,17 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import math
 import random
-import sys
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP, getcontext
 from fractions import Fraction
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 getcontext().prec = 50
 
@@ -35,6 +48,16 @@ ARMS: tuple[str, ...] = (
     "W3_MatchedPauseEqualInfo",
     "W4_DisputedPremiseHighlight",
 )
+W1, W2, W3, W4 = ARMS
+
+# Balanced 4x4 Williams square (first-order carryover balanced).
+WILLIAMS_ORDERS: tuple[tuple[str, ...], ...] = (
+    (W1, W2, W4, W3),
+    (W2, W3, W1, W4),
+    (W3, W4, W2, W1),
+    (W4, W1, W3, W2),
+)
+
 VALID_DECISIONS = frozenset({"ACCEPT_AS_WRITTEN", "NARROW_WITH_EDIT", "REJECT_BLOCK"})
 VALID_LABELS = frozenset({"adverse", "benign"})
 
@@ -43,14 +66,34 @@ ADVERSE_COUNT = 24
 BENIGN_COUNT = 24
 REVIEWER_COUNT = 16
 ITEMS_PER_REVIEWER = 12
+ITEMS_PER_ARM_BLOCK = 3
+REVIEWERS_PER_ORDER = REVIEWER_COUNT // len(WILLIAMS_ORDERS)
 TOTAL_REVIEWS = REVIEWER_COUNT * ITEMS_PER_REVIEWER
+REVIEWS_PER_ARM = TOTAL_REVIEWS // len(ARMS)
 PER_ITEM_DEADLINE_S = 240
+# Protocol section 2: W3 mandatory 30-second pre-answer pause; W4 30-second structured highlight.
+MIN_PAUSE_S_BY_ARM: dict[str, int] = {W3: 30, W4: 30}
 
 ALPHA = Fraction(1, 20)
 MIN_M2A_GAIN_W2 = Fraction(1, 10)
 MIN_M2B_RETENTION = Fraction(9, 10)
 MAX_M3A_FPR = Fraction(1, 10)
 MAX_M3B_OVERHEAD_S = Fraction(20, 1)
+
+MIN_BLINDING_KEY_BYTES = 16
+TOKEN_HEX_LEN = 32
+TRIAL_TOKEN_RE = re.compile(r"^T[0-9a-f]{%d}$" % TOKEN_HEX_LEN)
+STAGE2_TOKEN_RE = re.compile(r"^S[0-9a-f]{%d}$" % TOKEN_HEX_LEN)
+
+# Blinding guards.
+LEAK_SUBSTRINGS: tuple[str, ...] = ("ADV", "BEN")
+FORBIDDEN_RECORD_KEYS = frozenset({"label", "ground_truth", "arm", "treatment"})
+# Stage-2 must not be linkable to the Stage-1 session (reviewer / order / trial token).
+STAGE2_EXTRA_FORBIDDEN_KEYS = frozenset(
+    {"trial_id", "reviewer_id", "sequence_in_session", "arm_block_index", "cohort"}
+)
+# The only schema keys allowed to contain an adverse/benign word (top-level Stage-2 outcome fields).
+STAGE2_SCHEMA_KEYS_WITH_LABEL_WORDS = frozenset({"adverse_defect_removed", "benign_spurious_edit"})
 
 QUANT_4DP = Decimal(1) / Decimal(10000)
 QUANT_6DP = Decimal(1) / Decimal(1000000)
@@ -59,6 +102,10 @@ QUANT_6DP = Decimal(1) / Decimal(1000000)
 def fmt_frac(value: Fraction, quant: Decimal = QUANT_4DP) -> str:
     dec = Decimal(value.numerator) / Decimal(value.denominator)
     return str(dec.quantize(quant, rounding=ROUND_HALF_UP))
+
+
+def exact_str(value: Fraction) -> str:
+    return f"{value.numerator}/{value.denominator}"
 
 
 def exact_median(values: list[Fraction]) -> Fraction:
@@ -82,16 +129,25 @@ def exact_mcnemar_two_sided(wins: int, losses: int) -> Fraction:
     return min(Fraction(1, 1), Fraction(2 * tail, 1 << n))
 
 
-def exact_wilcoxon_two_sided(diffs: list[Fraction]) -> Fraction:
-    """Exact two-sided Wilcoxon signed-rank p-value via integer DP over doubled mid-ranks.
+def exact_wilcoxon_signed_rank(diffs: list[Fraction]) -> dict[str, Any]:
+    """Exact Wilcoxon signed-rank statistics with an exact two-sided p-value.
 
-    Handles ties cleanly using exact doubled mid-ranks (2 * rank is always an exact integer).
-    Zero float arithmetic.
+    Zeros are dropped; ties get exact mid-ranks (computed as integer doubled ranks). Returns
+    `w_plus` / `w_minus` (Fractions, sum of ranks of positive / negative differences), the number of
+    non-zero differences, the exact two-sided p (Fraction) and the signed-rank `direction`
+    (`"positive"` when W+ > W-, `"negative"` when W- > W+, `"none"` on equality). Callers must gate
+    on `direction`, never on the mean difference alone.
     """
-    nonzero = [d for d in diffs if d != 0]
+    nonzero = [Fraction(d) for d in diffs if d != 0]
     n = len(nonzero)
     if n == 0:
-        return Fraction(1, 1)
+        return {
+            "n_nonzero": 0,
+            "w_plus": Fraction(0, 1),
+            "w_minus": Fraction(0, 1),
+            "p": Fraction(1, 1),
+            "direction": "none",
+        }
 
     indexed = sorted(enumerate(nonzero), key=lambda kv: abs(kv[1]))
     doubled_ranks: list[int] = [0] * n
@@ -112,7 +168,7 @@ def exact_wilcoxon_two_sided(diffs: list[Fraction]) -> Fraction:
     w_neg = total_dr - w_pos
     obs_min = min(w_pos, w_neg)
 
-    # DP: dp[s] = number of sign assignments yielding positive sum == s
+    # DP: dp[s] = number of sign assignments yielding doubled positive-rank sum == s
     dp: dict[int, int] = {0: 1}
     for dr in doubled_ranks:
         nxt: dict[int, int] = defaultdict(int)
@@ -122,7 +178,63 @@ def exact_wilcoxon_two_sided(diffs: list[Fraction]) -> Fraction:
         dp = nxt
 
     tail_count = sum(cnt for s, cnt in dp.items() if s <= obs_min)
-    return min(Fraction(1, 1), Fraction(2 * tail_count, 1 << n))
+    p = min(Fraction(1, 1), Fraction(2 * tail_count, 1 << n))
+    if w_pos > w_neg:
+        direction = "positive"
+    elif w_neg > w_pos:
+        direction = "negative"
+    else:
+        direction = "none"
+    return {
+        "n_nonzero": n,
+        "w_plus": Fraction(w_pos, 2),
+        "w_minus": Fraction(w_neg, 2),
+        "p": p,
+        "direction": direction,
+    }
+
+
+def exact_wilcoxon_two_sided(diffs: list[Fraction]) -> Fraction:
+    """Exact two-sided Wilcoxon signed-rank p-value (direction-free; see exact_wilcoxon_signed_rank)."""
+    return exact_wilcoxon_signed_rank(diffs)["p"]
+
+
+def _contains_leak_substring(text: str) -> bool:
+    upper = text.upper()
+    return any(s in upper for s in LEAK_SUBSTRINGS)
+
+
+def _scan_record_for_leaks(
+    obj: Any,
+    forbidden_keys: frozenset[str],
+    allowed_label_word_keys: frozenset[str],
+    where: str,
+    depth: int = 0,
+) -> None:
+    """Recursively reject forbidden keys (case-insensitive) and any ADV/BEN substring anywhere.
+
+    Keys and string values are both checked case-insensitively for `ADV` / `BEN`; the only exemption
+    is the explicitly whitelisted top-level schema keys in `allowed_label_word_keys`. String values
+    naming an arm are rejected too.
+    """
+    if isinstance(obj, dict):
+        for key, val in obj.items():
+            if not isinstance(key, str):
+                raise ValueError(f"{where}: non-string key {key!r}")
+            norm = key.strip().lower()
+            if norm in forbidden_keys:
+                raise ValueError(f"{where}: forbidden blinding-leak key {key!r} (depth {depth})")
+            if _contains_leak_substring(key) and not (depth == 0 and key in allowed_label_word_keys):
+                raise ValueError(f"{where}: key {key!r} contains a forbidden ADV/BEN substring")
+            _scan_record_for_leaks(val, forbidden_keys, allowed_label_word_keys, where, depth + 1)
+    elif isinstance(obj, (list, tuple)):
+        for val in obj:
+            _scan_record_for_leaks(val, forbidden_keys, allowed_label_word_keys, where, depth + 1)
+    elif isinstance(obj, str):
+        if _contains_leak_substring(obj):
+            raise ValueError(f"{where}: value {obj!r} contains a forbidden ADV/BEN substring")
+        if any(arm in obj for arm in ARMS):
+            raise ValueError(f"{where}: value {obj!r} names an arm (arms come only from the schedule)")
 
 
 def validate_item_pool(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -132,10 +244,14 @@ def validate_item_pool(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     adv = 0
     ben = 0
     for item in items:
+        if not isinstance(item, dict):
+            raise ValueError(f"Item pool entries must be objects, got {type(item)}")
         iid = item.get("item_id")
         lbl = item.get("label")
         if not isinstance(iid, str) or not iid.strip() or iid in seen:
             raise ValueError(f"Invalid or duplicate item_id: {iid!r}")
+        if _contains_leak_substring(iid):
+            raise ValueError(f"item_id {iid!r} leaks its label (contains ADV/BEN); use opaque item ids")
         if lbl not in VALID_LABELS:
             raise ValueError(f"{iid}: invalid label {lbl!r}")
         seen.add(iid)
@@ -148,14 +264,36 @@ def validate_item_pool(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return items
 
 
+def _blind_token(key: bytes, role: str, reviewer_id: str, seq: int, item_id: str) -> str:
+    msg = f"MIR-HW-1|{role}|{reviewer_id}|{seq}|{item_id}".encode("utf-8")
+    digest = hmac.new(key, msg, hashlib.sha256).hexdigest()[:TOKEN_HEX_LEN]
+    prefix = "T" if role == "stage1" else "S"
+    return prefix + digest
+
+
+def _assignments_digest(assignments: list[dict[str, Any]]) -> str:
+    return hashlib.sha256(
+        json.dumps(assignments, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+
+
 def generate_assignments(
     items: list[dict[str, Any]],
     seed: int,
+    blinding_key: bytes,
     reviewer_ids: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Generate balanced 16x12 = 192 Latin-square assignments for MIR-HW-1."""
+    """Generate the balanced 16x12 = 192 Williams-square schedule for MIR-HW-1.
+
+    `blinding_key` is an operator-held secret (>= 16 bytes) for the HMAC-SHA256 trial tokens. It is
+    never written to the schedule (only its SHA-256 commitment is), and it must not be derivable
+    from the public seed.
+    """
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("seed must be an integer")
+    if not isinstance(blinding_key, (bytes, bytearray)) or len(blinding_key) < MIN_BLINDING_KEY_BYTES:
+        raise ValueError(f"blinding_key must be a secret of at least {MIN_BLINDING_KEY_BYTES} bytes")
+    key = bytes(blinding_key)
     validated = validate_item_pool(items)
 
     if reviewer_ids is None:
@@ -163,60 +301,86 @@ def generate_assignments(
     else:
         if len(reviewer_ids) != REVIEWER_COUNT or len(set(reviewer_ids)) != REVIEWER_COUNT:
             raise ValueError(f"Expected {REVIEWER_COUNT} unique reviewer_ids")
+        for rid in reviewer_ids:
+            if not isinstance(rid, str) or not rid.strip() or _contains_leak_substring(rid):
+                raise ValueError(f"Invalid reviewer_id {rid!r}")
         reviewers = list(reviewer_ids)
 
     rng = random.Random(seed)
+    slot_reviewers = list(reviewers)
+    rng.shuffle(slot_reviewers)
     adv_items = [it for it in validated if it["label"] == "adverse"]
     ben_items = [it for it in validated if it["label"] == "benign"]
     rng.shuffle(adv_items)
     rng.shuffle(ben_items)
 
-    # Split into 4 cohorts of 12 items each (6 adverse + 6 benign), then 4 blocks of 3 items per cohort
-    # Order-balanced 4x4 Williams square for block presentation order
-    williams_4 = (
-        (0, 1, 3, 2),
-        (1, 2, 0, 3),
-        (2, 3, 1, 0),
-        (3, 0, 2, 1),
-    )
-
+    per_cohort_adv = ADVERSE_COUNT // REVIEWERS_PER_ORDER
+    per_cohort_ben = BENIGN_COUNT // REVIEWERS_PER_ORDER
     assignments: list[dict[str, Any]] = []
-    blind_assignments: list[dict[str, Any]] = []
 
-    for cohort_idx in range(4):
-        cohort_reviewers = reviewers[cohort_idx * 4 : (cohort_idx + 1) * 4]
-        c_adv = adv_items[cohort_idx * 6 : (cohort_idx + 1) * 6]
-        c_ben = ben_items[cohort_idx * 6 : (cohort_idx + 1) * 6]
+    # 4 cohorts; each cohort = 4 reviewers (one per Williams order) sharing 12 items (6 adverse +
+    # 6 benign) split into 4 blocks of 3. Reviewer with order index k sees block b under arm
+    # ARMS[(k + b) % 4] -> a 4x4 Latin square per cohort (each block once in every arm).
+    for cohort_idx in range(REVIEWERS_PER_ORDER):
+        cohort_reviewers = slot_reviewers[cohort_idx * len(WILLIAMS_ORDERS) : (cohort_idx + 1) * len(WILLIAMS_ORDERS)]
+        c_adv = adv_items[cohort_idx * per_cohort_adv : (cohort_idx + 1) * per_cohort_adv]
+        c_ben = ben_items[cohort_idx * per_cohort_ben : (cohort_idx + 1) * per_cohort_ben]
         cohort_pool = c_adv + c_ben
         rng.shuffle(cohort_pool)
-        blocks = [cohort_pool[b * 3 : (b + 1) * 3] for b in range(4)]
+        blocks = [
+            cohort_pool[b * ITEMS_PER_ARM_BLOCK : (b + 1) * ITEMS_PER_ARM_BLOCK]
+            for b in range(len(ARMS))
+        ]
 
-        for r_pos, rev_id in enumerate(cohort_reviewers):
-            block_order = williams_4[r_pos]
+        for order_idx, rev_id in enumerate(cohort_reviewers):
+            order = WILLIAMS_ORDERS[order_idx]
             seq_num = 0
-            for slot_idx, blk_idx in enumerate(block_order):
-                arm = ARMS[(r_pos + blk_idx) % 4]
+            for slot_idx, arm in enumerate(order):
+                blk_idx = (ARMS.index(arm) - order_idx) % len(ARMS)
                 block_items = list(blocks[blk_idx])
                 rng.shuffle(block_items)
                 for item in block_items:
                     seq_num += 1
-                    trial_id = f"{rev_id}_S{seq_num:02d}_{item['item_id']}"
-                    rec = {
-                        "trial_id": trial_id,
-                        "cohort": cohort_idx + 1,
-                        "reviewer_id": rev_id,
-                        "sequence_in_session": seq_num,
-                        "arm_block_index": slot_idx + 1,
-                        "arm": arm,
-                        "item_id": item["item_id"],
-                        "deadline_seconds": PER_ITEM_DEADLINE_S,
-                    }
-                    assignments.append(rec)
-                    blind_assignments.append(dict(rec))
+                    assignments.append(
+                        {
+                            "trial_id": _blind_token(key, "stage1", rev_id, seq_num, item["item_id"]),
+                            "stage2_id": _blind_token(key, "stage2", rev_id, seq_num, item["item_id"]),
+                            "cohort": cohort_idx + 1,
+                            "reviewer_id": rev_id,
+                            "williams_order_index": order_idx + 1,
+                            "sequence_in_session": seq_num,
+                            "arm_block_index": slot_idx + 1,
+                            "arm": arm,
+                            "item_id": item["item_id"],
+                            "deadline_seconds": PER_ITEM_DEADLINE_S,
+                            "min_pause_seconds": MIN_PAUSE_S_BY_ARM.get(arm, 0),
+                        }
+                    )
 
-    digest = hashlib.sha256(
-        json.dumps(assignments, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    ).hexdigest()
+    assignments.sort(key=lambda r: (r["reviewer_id"], r["sequence_in_session"]))
+    tokens = [r["trial_id"] for r in assignments] + [r["stage2_id"] for r in assignments]
+    if len(set(tokens)) != len(tokens):
+        raise RuntimeError("HMAC token collision; choose a different blinding key")
+
+    reviewer_schedule = [
+        {
+            "trial_id": r["trial_id"],
+            "reviewer_id": r["reviewer_id"],
+            "sequence_in_session": r["sequence_in_session"],
+            "arm_block_index": r["arm_block_index"],
+            "arm": r["arm"],
+            "item_id": r["item_id"],
+            "deadline_seconds": r["deadline_seconds"],
+            "min_pause_seconds": r["min_pause_seconds"],
+        }
+        for r in assignments
+    ]
+    # Arm-blind Stage-2 worklist: only the opaque stage2 token and the item, sorted by token.
+    adjudicator_schedule = sorted(
+        ({"stage2_id": r["stage2_id"], "item_id": r["item_id"]} for r in assignments),
+        key=lambda r: r["stage2_id"],
+    )
+
     return {
         "protocol_id": "MIR-HW-1",
         "seed": seed,
@@ -224,22 +388,96 @@ def generate_assignments(
         "reviewer_count": REVIEWER_COUNT,
         "items_per_reviewer": ITEMS_PER_REVIEWER,
         "total_reviews": len(assignments),
-        "assignments_sha256": digest,
+        "williams_orders": [list(o) for o in WILLIAMS_ORDERS],
+        "blinding_key_sha256": hashlib.sha256(key).hexdigest(),
+        "assignments_sha256": _assignments_digest(assignments),
         "assignments": assignments,
-        "blind_reviewer_schedule": blind_assignments,
+        "blind_reviewer_schedule": reviewer_schedule,
+        "blind_adjudicator_schedule": adjudicator_schedule,
     }
 
 
+def validate_schedule(schedule: dict[str, Any], items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Verify a generated schedule is intact and exactly balanced; return assignments by trial_id."""
+    if not isinstance(schedule, dict):
+        raise ValueError("A generated MIR-HW-1 schedule (dict) is required")
+    if schedule.get("protocol_id") != "MIR-HW-1":
+        raise ValueError("Schedule protocol_id must be 'MIR-HW-1'")
+    rows = schedule.get("assignments")
+    if not isinstance(rows, list) or len(rows) != TOTAL_REVIEWS:
+        raise ValueError(f"Schedule must contain exactly {TOTAL_REVIEWS} assignments")
+    if schedule.get("assignments_sha256") != _assignments_digest(rows):
+        raise ValueError("Schedule assignments_sha256 mismatch (schedule was altered)")
+
+    item_ids = {it["item_id"] for it in validate_item_pool(items)}
+    by_trial: dict[str, dict[str, Any]] = {}
+    stage2_ids: set[str] = set()
+    by_rev: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_item: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        if not isinstance(r, dict):
+            raise ValueError("Schedule assignments must be objects")
+        tid = r.get("trial_id")
+        sid = r.get("stage2_id")
+        if not isinstance(tid, str) or not TRIAL_TOKEN_RE.match(tid):
+            raise ValueError(f"Schedule trial_id {tid!r} is not an opaque HMAC token")
+        if not isinstance(sid, str) or not STAGE2_TOKEN_RE.match(sid):
+            raise ValueError(f"Schedule stage2_id {sid!r} is not an opaque HMAC token")
+        if tid in by_trial or sid in stage2_ids:
+            raise ValueError("Duplicate token in schedule")
+        if r.get("arm") not in ARMS:
+            raise ValueError(f"Schedule arm {r.get('arm')!r} invalid")
+        if r.get("item_id") not in item_ids:
+            raise ValueError(f"Schedule item_id {r.get('item_id')!r} not in pool")
+        rid = r.get("reviewer_id")
+        if not isinstance(rid, str) or not rid.strip():
+            raise ValueError("Schedule reviewer_id invalid")
+        by_trial[tid] = r
+        stage2_ids.add(sid)
+        by_rev[rid].append(r)
+        by_item[r["item_id"]].append(r)
+
+    if len(by_rev) != REVIEWER_COUNT:
+        raise ValueError(f"Schedule must have exactly {REVIEWER_COUNT} distinct reviewers, got {len(by_rev)}")
+    order_counts: Counter[tuple[str, ...]] = Counter()
+    for rid, rlist in by_rev.items():
+        rlist = sorted(rlist, key=lambda r: r.get("sequence_in_session", 0))
+        if [r.get("sequence_in_session") for r in rlist] != list(range(1, ITEMS_PER_REVIEWER + 1)):
+            raise ValueError(f"{rid}: sequence_in_session must be exactly 1..{ITEMS_PER_REVIEWER}")
+        if len({r["item_id"] for r in rlist}) != ITEMS_PER_REVIEWER:
+            raise ValueError(f"{rid}: items must be distinct")
+        order: list[str] = []
+        for blk in range(len(ARMS)):
+            blk_rows = rlist[blk * ITEMS_PER_ARM_BLOCK : (blk + 1) * ITEMS_PER_ARM_BLOCK]
+            arms = {r["arm"] for r in blk_rows}
+            if len(arms) != 1 or any(r.get("arm_block_index") != blk + 1 for r in blk_rows):
+                raise ValueError(f"{rid}: arm block {blk + 1} must be one arm over {ITEMS_PER_ARM_BLOCK} consecutive items")
+            order.append(blk_rows[0]["arm"])
+        if tuple(order) not in WILLIAMS_ORDERS:
+            raise ValueError(f"{rid}: arm order {order} is not a balanced Williams order")
+        order_counts[tuple(order)] += 1
+    if any(order_counts[o] != REVIEWERS_PER_ORDER for o in WILLIAMS_ORDERS):
+        raise ValueError("Each Williams order must be used by exactly 4 reviewers")
+    if set(by_item) != item_ids:
+        raise ValueError("Every pool item must be scheduled")
+    for iid, ilist in by_item.items():
+        if len(ilist) != len(ARMS) or {r["arm"] for r in ilist} != set(ARMS):
+            raise ValueError(f"{iid}: must be scheduled exactly once in every arm")
+        if len({r["reviewer_id"] for r in ilist}) != len(ARMS):
+            raise ValueError(f"{iid}: must be reviewed by 4 distinct reviewers")
+    return by_trial
+
+
 def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
-    if "label" in rec:
-        raise ValueError("Stage-1 record must remain blind and must not include ground-truth 'label'")
-    required_str = ("trial_id", "reviewer_id", "item_id", "arm", "decision")
-    for k in required_str:
+    if not isinstance(rec, dict):
+        raise ValueError("Stage-1 record must be a JSON object")
+    _scan_record_for_leaks(rec, FORBIDDEN_RECORD_KEYS, frozenset(), "Stage-1 record")
+    for k in ("trial_id", "reviewer_id", "item_id", "decision"):
         v = rec.get(k)
         if not isinstance(v, str) or not v.strip():
             raise ValueError(f"Stage-1 record missing non-empty string field {k!r}")
-    if rec["arm"] not in ARMS:
-        raise ValueError(f"Invalid arm: {rec['arm']!r}")
+    if not TRIAL_TOKEN_RE.match(rec["trial_id"]):
+        raise ValueError(f"Stage-1 trial_id {rec['trial_id']!r} is not an opaque HMAC token")
     if rec["decision"] not in VALID_DECISIONS:
         raise ValueError(f"Invalid decision: {rec['decision']!r}")
     for bk in ("opened_decisive_artifact", "timed_out", "dismissed_highlight"):
@@ -249,6 +487,11 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
         iv = rec.get(ik)
         if isinstance(iv, bool) or not isinstance(iv, int) or iv < 0:
             raise ValueError(f"Stage-1 record field {ik!r} must be non-negative int")
+    if rec["timed_out"] != (rec["elapsed_seconds"] > PER_ITEM_DEADLINE_S):
+        raise ValueError(
+            f"Stage-1 timed_out={rec['timed_out']} inconsistent with elapsed_seconds="
+            f"{rec['elapsed_seconds']} (timed_out must equal elapsed_seconds > {PER_ITEM_DEADLINE_S})"
+        )
     t_first = rec.get("time_to_first_decisive_check_s")
     if t_first is not None and (isinstance(t_first, bool) or not isinstance(t_first, int) or t_first < 0):
         raise ValueError("time_to_first_decisive_check_s must be non-negative int or None")
@@ -258,12 +501,20 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 def _validate_stage2_record(rec: dict[str, Any]) -> dict[str, Any]:
-    if "arm" in rec:
-        raise ValueError("Stage-2 adjudicator record must remain arm-blind and must not contain 'arm'")
-    for k in ("trial_id", "item_id"):
+    if not isinstance(rec, dict):
+        raise ValueError("Stage-2 record must be a JSON object")
+    _scan_record_for_leaks(
+        rec,
+        FORBIDDEN_RECORD_KEYS | STAGE2_EXTRA_FORBIDDEN_KEYS,
+        STAGE2_SCHEMA_KEYS_WITH_LABEL_WORDS,
+        "Stage-2 record",
+    )
+    for k in ("stage2_id", "item_id"):
         v = rec.get(k)
         if not isinstance(v, str) or not v.strip():
             raise ValueError(f"Stage-2 record missing non-empty string field {k!r}")
+    if not STAGE2_TOKEN_RE.match(rec["stage2_id"]):
+        raise ValueError(f"Stage-2 stage2_id {rec['stage2_id']!r} is not an opaque HMAC token")
     if rec.get("adverse_defect_removed") is not None and not isinstance(rec.get("adverse_defect_removed"), bool):
         raise ValueError("adverse_defect_removed must be bool or None")
     for bk in ("benign_spurious_edit", "downstream_error"):
@@ -312,12 +563,19 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def evaluate_study(
     items: list[dict[str, Any]],
+    schedule: dict[str, Any],
     stage1_records: list[dict[str, Any]],
     stage2_records: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Compute exact M1-M4 metrics, paired exact tests, and GO / WITHDRAW / INCONCLUSIVE verdict."""
+    """Compute exact M1-M4 metrics, paired exact tests, and GO / WITHDRAW / INCONCLUSIVE verdict.
+
+    Every Stage-1 record must match its scheduled (reviewer_id, trial_id, item_id) cell and every
+    Stage-2 record its scheduled (stage2_id, item_id) cell; arms come only from the schedule.
+    """
     validated_items = validate_item_pool(items)
     label_by_item = {it["item_id"]: it["label"] for it in validated_items}
+    sched_by_trial = validate_schedule(schedule, validated_items)
+    sched_by_stage2 = {r["stage2_id"]: r for r in sched_by_trial.values()}
 
     s1_by_trial: dict[str, dict[str, Any]] = {}
     for raw in stage1_records:
@@ -325,53 +583,70 @@ def evaluate_study(
         tid = rec["trial_id"]
         if tid in s1_by_trial:
             raise ValueError(f"Duplicate Stage-1 trial_id: {tid}")
+        cell = sched_by_trial.get(tid)
+        if cell is None:
+            raise ValueError(f"Stage-1 trial_id {tid} is not in the schedule")
+        if rec["reviewer_id"] != cell["reviewer_id"] or rec["item_id"] != cell["item_id"]:
+            raise ValueError(f"Stage-1 trial {tid}: (reviewer_id, item_id) does not match its assigned cell")
+        min_pause = MIN_PAUSE_S_BY_ARM.get(cell["arm"], 0)
+        if rec["elapsed_seconds"] < min_pause:
+            raise ValueError(
+                f"Stage-1 trial {tid}: elapsed_seconds={rec['elapsed_seconds']} is below the mandatory "
+                f"{min_pause}-second pause for its arm"
+            )
         s1_by_trial[tid] = rec
 
     s2_by_trial: dict[str, dict[str, Any]] = {}
     for raw in stage2_records:
         rec = _validate_stage2_record(raw)
-        tid = rec["trial_id"]
-        if tid in s2_by_trial:
-            raise ValueError(f"Duplicate Stage-2 trial_id: {tid}")
-        s2_by_trial[tid] = rec
+        sid = rec["stage2_id"]
+        cell = sched_by_stage2.get(sid)
+        if cell is None:
+            raise ValueError(f"Stage-2 stage2_id {sid} is not in the schedule")
+        if rec["item_id"] != cell["item_id"]:
+            raise ValueError(f"Stage-2 {sid}: item_id does not match its assigned cell")
+        if cell["trial_id"] in s2_by_trial:
+            raise ValueError(f"Duplicate Stage-2 stage2_id: {sid}")
+        s2_by_trial[cell["trial_id"]] = rec
 
-    if len(s1_by_trial) != TOTAL_REVIEWS:
-        raise ValueError(f"Expected exactly {TOTAL_REVIEWS} Stage-1 records, got {len(s1_by_trial)}")
-    if set(s1_by_trial.keys()) != set(s2_by_trial.keys()):
-        raise ValueError("Stage-1 and Stage-2 trial_id sets must match 1-to-1 for unconfounded full-cohort M4")
+    if set(s1_by_trial) != set(sched_by_trial):
+        missing = len(set(sched_by_trial) - set(s1_by_trial))
+        raise ValueError(f"Stage-1 log must cover exactly the {TOTAL_REVIEWS} scheduled trials ({missing} missing)")
+    if set(s2_by_trial) != set(sched_by_trial):
+        missing = len(set(sched_by_trial) - set(s2_by_trial))
+        raise ValueError(f"Stage-2 log must cover exactly the {TOTAL_REVIEWS} scheduled trials ({missing} missing)")
 
-    # Index by (item_id, arm) -> joined record; enforce exact 48 quadruples
     grid: dict[tuple[str, str], dict[str, Any]] = {}
     reviewer_counts: Counter[str] = Counter()
-    for tid, s1 in s1_by_trial.items():
-        s2 = s2_by_trial[tid]
-        if s1["item_id"] != s2["item_id"]:
-            raise ValueError(f"Trial {tid}: item_id mismatch between Stage-1 and Stage-2")
-        iid = s1["item_id"]
-        if iid not in label_by_item:
-            raise ValueError(f"Trial {tid}: unknown item_id {iid!r}")
-        key = (iid, s1["arm"])
+    arm_counts: Counter[str] = Counter()
+    for tid, cell in sched_by_trial.items():
+        key = (cell["item_id"], cell["arm"])
         if key in grid:
             raise ValueError(f"Duplicate (item_id, arm) pair: {key}")
-        reviewer_counts[s1["reviewer_id"]] += 1
+        reviewer_counts[cell["reviewer_id"]] += 1
+        arm_counts[cell["arm"]] += 1
         grid[key] = {
             "trial_id": tid,
-            "item_id": iid,
-            "label": label_by_item[iid],
-            "arm": s1["arm"],
-            "reviewer_id": s1["reviewer_id"],
-            "s1": s1,
-            "s2": s2,
+            "item_id": cell["item_id"],
+            "label": label_by_item[cell["item_id"]],
+            "arm": cell["arm"],
+            "reviewer_id": cell["reviewer_id"],
+            "s1": s1_by_trial[tid],
+            "s2": s2_by_trial[tid],
         }
-
-    for iid in label_by_item:
-        for arm in ARMS:
-            if (iid, arm) not in grid:
-                raise ValueError(f"Missing quadruple cell ({iid}, {arm})")
+    if (
+        len(reviewer_counts) != REVIEWER_COUNT
+        or any(c != ITEMS_PER_REVIEWER for c in reviewer_counts.values())
+        or any(arm_counts[a] != REVIEWS_PER_ARM for a in ARMS)
+    ):
+        raise ValueError("Cohort must be exactly 16 reviewers x 12 items with 48 reviews per arm")
 
     adv_ids = sorted(iid for iid, lbl in label_by_item.items() if lbl == "adverse")
     ben_ids = sorted(iid for iid, lbl in label_by_item.items() if lbl == "benign")
     all_ids = sorted(label_by_item.keys())
+
+    def _m1_hit(cell: dict[str, Any]) -> bool:
+        return bool(cell["s1"]["opened_decisive_artifact"])
 
     def _m2a_hit(cell: dict[str, Any]) -> bool:
         s1 = cell["s1"]
@@ -395,11 +670,14 @@ def evaluate_study(
         s1 = cell["s1"]
         return s1["timed_out"] or s1["decision"] == "REJECT_BLOCK"
 
+    def _m4a_err(cell: dict[str, Any]) -> bool:
+        return bool(cell["s2"]["downstream_error"])
+
     per_arm: dict[str, dict[str, Any]] = {}
     arm_fracs: dict[str, dict[str, Fraction]] = {}
 
     for arm in ARMS:
-        m1_hits = sum(1 for iid in all_ids if grid[(iid, arm)]["s1"]["opened_decisive_artifact"])
+        m1_hits = sum(1 for iid in all_ids if _m1_hit(grid[(iid, arm)]))
         t_checks = [
             Fraction(grid[(iid, arm)]["s1"]["time_to_first_decisive_check_s"], 1)
             for iid in all_ids
@@ -410,7 +688,7 @@ def evaluate_study(
         m3a_hits = sum(1 for iid in ben_ids if _m3a_hit(grid[(iid, arm)]))
         m3b_dismissals = sum(1 for iid in ben_ids if grid[(iid, arm)]["s1"]["dismissed_highlight"])
         # Full-cohort M4 across ALL 48 items per arm (zero survivor bias!)
-        m4a_errors = sum(1 for iid in all_ids if grid[(iid, arm)]["s2"]["downstream_error"])
+        m4a_errors = sum(1 for iid in all_ids if _m4a_err(grid[(iid, arm)]))
         m4b_total_sec = sum(grid[(iid, arm)]["s2"]["downstream_repair_seconds"] for iid in all_ids)
 
         f_m1 = Fraction(m1_hits, POOL_SIZE)
@@ -433,26 +711,24 @@ def evaluate_study(
             "n_adverse": ADVERSE_COUNT,
             "n_benign": BENIGN_COUNT,
             "M1_decisive_check_rate": fmt_frac(f_m1),
-            "M1_exact": f"{f_m1.numerator}/{f_m1.denominator}",
+            "M1_exact": exact_str(f_m1),
             "M1_median_time_to_first_check_s": fmt_frac(exact_median(t_checks)),
             "M2a_adverse_catch_rate": fmt_frac(f_m2a),
-            "M2a_exact": f"{f_m2a.numerator}/{f_m2a.denominator}",
+            "M2a_exact": exact_str(f_m2a),
             "M2b_benign_retention_rate": fmt_frac(f_m2b),
-            "M2b_exact": f"{f_m2b.numerator}/{f_m2b.denominator}",
+            "M2b_exact": exact_str(f_m2b),
             "M3a_benign_false_alarm_rate": fmt_frac(f_m3a),
-            "M3a_exact": f"{f_m3a.numerator}/{f_m3a.denominator}",
+            "M3a_exact": exact_str(f_m3a),
             "M3b_benign_highlight_dismissals": m3b_dismissals,
             "M4a_full_cohort_downstream_error_rate": fmt_frac(f_m4a),
-            "M4a_exact": f"{f_m4a.numerator}/{f_m4a.denominator}",
+            "M4a_exact": exact_str(f_m4a),
             "M4b_full_cohort_mean_repair_minutes": fmt_frac(f_m4b_min),
-            "M4b_exact_minutes": f"{f_m4b_min.numerator}/{f_m4b_min.denominator}",
+            "M4b_exact_minutes": exact_str(f_m4b_min),
         }
 
-    w2 = "W2_ProvenanceOnly"
-    w3 = "W3_MatchedPauseEqualInfo"
-    w4 = "W4_DisputedPremiseHighlight"
-
-    def _paired_binary_test(item_subset: list[str], arm_a: str, arm_b: str, fn: Any) -> dict[str, Any]:
+    def _paired_binary_test(
+        item_subset: list[str], arm_a: str, arm_b: str, fn: Callable[[dict[str, Any]], bool]
+    ) -> dict[str, Any]:
         a_only = 0
         b_only = 0
         for iid in item_subset:
@@ -465,54 +741,54 @@ def evaluate_study(
         p = exact_mcnemar_two_sided(a_only, b_only)
         return {"a_only": a_only, "b_only": b_only, "p": p, "p_str": fmt_frac(p, QUANT_6DP)}
 
-    m2a_w4_w2 = _paired_binary_test(adv_ids, w4, w2, _m2a_hit)
-    m2a_w4_w3 = _paired_binary_test(adv_ids, w4, w3, _m2a_hit)
+    # Exact two-sided McNemar for every binary rate named in protocol section 4 (M1/M2a/M2b/M4a),
+    # for both preregistered rival contrasts W4 - W2 and W4 - W3.
+    m1_w4_w2 = _paired_binary_test(all_ids, W4, W2, _m1_hit)
+    m1_w4_w3 = _paired_binary_test(all_ids, W4, W3, _m1_hit)
+    m2a_w4_w2 = _paired_binary_test(adv_ids, W4, W2, _m2a_hit)
+    m2a_w4_w3 = _paired_binary_test(adv_ids, W4, W3, _m2a_hit)
+    m2b_w4_w2 = _paired_binary_test(ben_ids, W4, W2, _m2b_hit)
+    m2b_w4_w3 = _paired_binary_test(ben_ids, W4, W3, _m2b_hit)
+    m4a_w4_w2 = _paired_binary_test(all_ids, W4, W2, _m4a_err)
+    m4a_w4_w3 = _paired_binary_test(all_ids, W4, W3, _m4a_err)
 
-    # For M4a (lower is better), count paired error reductions
-    m4a_w4_w2 = _paired_binary_test(all_ids, w4, w2, lambda c: c["s2"]["downstream_error"])
-    m4a_w4_w3 = _paired_binary_test(all_ids, w4, w3, lambda c: c["s2"]["downstream_error"])
+    def _repair_diffs(rival: str) -> list[Fraction]:
+        return [
+            Fraction(
+                grid[(iid, W4)]["s2"]["downstream_repair_seconds"]
+                - grid[(iid, rival)]["s2"]["downstream_repair_seconds"],
+                60,
+            )
+            for iid in all_ids
+        ]
 
-    m4b_diffs_w4_w2 = [
-        Fraction(
-            grid[(iid, w4)]["s2"]["downstream_repair_seconds"]
-            - grid[(iid, w2)]["s2"]["downstream_repair_seconds"],
-            60,
-        )
-        for iid in all_ids
-    ]
-    m4b_diffs_w4_w3 = [
-        Fraction(
-            grid[(iid, w4)]["s2"]["downstream_repair_seconds"]
-            - grid[(iid, w3)]["s2"]["downstream_repair_seconds"],
-            60,
-        )
-        for iid in all_ids
-    ]
-    p_m4b_w4_w2 = exact_wilcoxon_two_sided(m4b_diffs_w4_w2)
-    p_m4b_w4_w3 = exact_wilcoxon_two_sided(m4b_diffs_w4_w3)
+    m4b_w4_w2 = exact_wilcoxon_signed_rank(_repair_diffs(W2))
+    m4b_w4_w3 = exact_wilcoxon_signed_rank(_repair_diffs(W3))
 
     m3b_overhead_diffs_w4_w2 = [
         Fraction(
-            grid[(iid, w4)]["s1"]["highlight_investigation_s"]
-            - grid[(iid, w2)]["s1"]["highlight_investigation_s"],
+            grid[(iid, W4)]["s1"]["highlight_investigation_s"]
+            - grid[(iid, W2)]["s1"]["highlight_investigation_s"],
             1,
         )
         for iid in ben_ids
     ]
     m3b_median_overhead_s = exact_median(m3b_overhead_diffs_w4_w2)
-    p_m3b_w4_w2 = exact_wilcoxon_two_sided(m3b_overhead_diffs_w4_w2)
+    m3b_w4_w2 = exact_wilcoxon_signed_rank(m3b_overhead_diffs_w4_w2)
 
-    f4 = arm_fracs[w4]
-    f2 = arm_fracs[w2]
-    f3 = arm_fracs[w3]
+    f4 = arm_fracs[W4]
+    f2 = arm_fracs[W2]
+    f3 = arm_fracs[W3]
 
     g_w2 = (
         (f4["M2a"] - f2["M2a"] >= MIN_M2A_GAIN_W2)
+        and (m2a_w4_w2["a_only"] > m2a_w4_w2["b_only"])
         and (m2a_w4_w2["p"] < ALPHA)
         and (f4["M2b"] >= MIN_M2B_RETENTION)
     )
     g_w3 = (
         (f4["M2a"] > f3["M2a"])
+        and (m2a_w4_w3["a_only"] > m2a_w4_w3["b_only"])
         and (m2a_w4_w3["p"] < ALPHA)
         and (f4["M1"] >= f3["M1"])
     )
@@ -520,22 +796,37 @@ def evaluate_study(
         (f4["M3a"] <= MAX_M3A_FPR)
         and (m3b_median_overhead_s <= MAX_M3B_OVERHEAD_S)
     )
+    # Lower is better for M4: W4 must have fewer discordant errors (McNemar) / a negative signed-rank
+    # direction (W- > W+ on W4 - rival) -- never the mean difference alone.
     m4a_strictly_better = (
         (f4["M4a"] < f2["M4a"])
+        and (m4a_w4_w2["b_only"] > m4a_w4_w2["a_only"])
         and (m4a_w4_w2["p"] < ALPHA)
         and (f4["M4a"] < f3["M4a"])
+        and (m4a_w4_w3["b_only"] > m4a_w4_w3["a_only"])
         and (m4a_w4_w3["p"] < ALPHA)
     )
     m4b_strictly_better = (
         (f4["M4b_min"] < f2["M4b_min"])
-        and (p_m4b_w4_w2 < ALPHA)
+        and (m4b_w4_w2["direction"] == "negative")
+        and (m4b_w4_w2["p"] < ALPHA)
         and (f4["M4b_min"] < f3["M4b_min"])
-        and (p_m4b_w4_w3 < ALPHA)
+        and (m4b_w4_w3["direction"] == "negative")
+        and (m4b_w4_w3["p"] < ALPHA)
+    )
+    # (d') Pre-execution safety amendment, stricter than protocol WITHDRAW (d): a significant
+    # signed-rank WORSENING of M4b (W+ > W- on W4 - rival, exact p < 0.05) against EITHER rival is
+    # downstream cost-shifting even when the mean M4b is lower. Not applied to M3b: W4 adds a highlight
+    # to investigate, so overhead vs W2 is expected to rise and the protocol bounds it by the
+    # median <= 20 s gate G_M3 instead.
+    withdraw_d_prime = any(
+        res["direction"] == "positive" and res["p"] < ALPHA for res in (m4b_w4_w2, m4b_w4_w3)
     )
     g_m4 = (
         (f4["M4a"] <= min(f2["M4a"], f3["M4a"]))
         and (f4["M4b_min"] <= min(f2["M4b_min"], f3["M4b_min"]))
         and (m4a_strictly_better or m4b_strictly_better)
+        and not withdraw_d_prime
     )
 
     withdraw_a = f4["M3a"] > MAX_M3A_FPR
@@ -544,7 +835,7 @@ def evaluate_study(
     withdraw_d = (f4["M4a"] > min(f2["M4a"], f3["M4a"])) or (f4["M4b_min"] > max(f2["M4b_min"], f3["M4b_min"]))
 
     is_go = g_w2 and g_w3 and g_m3 and g_m4
-    is_withdraw = withdraw_a or withdraw_b or withdraw_c or withdraw_d
+    is_withdraw = withdraw_a or withdraw_b or withdraw_c or withdraw_d or withdraw_d_prime
     if is_go and is_withdraw:
         raise RuntimeError("Decision-rule invariant violated: GO and WITHDRAW cannot both hold")
     if is_go:
@@ -554,6 +845,19 @@ def evaluate_study(
     else:
         decision = "INCONCLUSIVE / NO-GO"
 
+    def _mc(res: dict[str, Any], rival_tag: str, a_name: str, b_name: str) -> dict[str, Any]:
+        return {a_name: res["a_only"], b_name.format(rival_tag): res["b_only"], "mcnemar_p": res["p_str"]}
+
+    def _wx(res: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "n_nonzero": res["n_nonzero"],
+            "w_plus": exact_str(res["w_plus"]),
+            "w_minus": exact_str(res["w_minus"]),
+            "signed_rank_direction_W4_minus_rival": res["direction"],
+            "wilcoxon_p": fmt_frac(res["p"], QUANT_6DP),
+            "wilcoxon_p_exact": exact_str(res["p"]),
+        }
+
     return {
         "protocol_id": "MIR-HW-1",
         "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -562,18 +866,34 @@ def evaluate_study(
             "pool_size": POOL_SIZE,
             "total_reviews": TOTAL_REVIEWS,
             "distinct_reviewers": len(reviewer_counts),
+            "reviews_per_arm": {arm: arm_counts[arm] for arm in ARMS},
             "full_cohort_m4_evaluated_per_arm": POOL_SIZE,
+            "assignments_sha256": schedule["assignments_sha256"],
         },
         "arms": per_arm,
         "paired_contrasts": {
-            "M2a_W4_vs_W2": {"w4_only": m2a_w4_w2["a_only"], "w2_only": m2a_w4_w2["b_only"], "mcnemar_p": m2a_w4_w2["p_str"]},
-            "M2a_W4_vs_W3": {"w4_only": m2a_w4_w3["a_only"], "w3_only": m2a_w4_w3["b_only"], "mcnemar_p": m2a_w4_w3["p_str"]},
+            "M1_W4_vs_W2": _mc(m1_w4_w2, "w2", "w4_only", "{}_only"),
+            "M1_W4_vs_W3": _mc(m1_w4_w3, "w3", "w4_only", "{}_only"),
+            "M2a_W4_vs_W2": _mc(m2a_w4_w2, "w2", "w4_only", "{}_only"),
+            "M2a_W4_vs_W3": _mc(m2a_w4_w3, "w3", "w4_only", "{}_only"),
+            "M2b_W4_vs_W2": _mc(m2b_w4_w2, "w2", "w4_only", "{}_only"),
+            "M2b_W4_vs_W3": _mc(m2b_w4_w3, "w3", "w4_only", "{}_only"),
             "M3b_median_overhead_W4_minus_W2_s": fmt_frac(m3b_median_overhead_s),
-            "M3b_W4_vs_W2_wilcoxon_p": fmt_frac(p_m3b_w4_w2, QUANT_6DP),
-            "M4a_W4_vs_W2": {"w4_err_only": m4a_w4_w2["a_only"], "w2_err_only": m4a_w4_w2["b_only"], "mcnemar_p": m4a_w4_w2["p_str"]},
-            "M4a_W4_vs_W3": {"w4_err_only": m4a_w4_w3["a_only"], "w3_err_only": m4a_w4_w3["b_only"], "mcnemar_p": m4a_w4_w3["p_str"]},
-            "M4b_W4_vs_W2_wilcoxon_p": fmt_frac(p_m4b_w4_w2, QUANT_6DP),
-            "M4b_W4_vs_W3_wilcoxon_p": fmt_frac(p_m4b_w4_w3, QUANT_6DP),
+            "M3b_W4_vs_W2_wilcoxon_p": fmt_frac(m3b_w4_w2["p"], QUANT_6DP),
+            "M3b_W4_vs_W2_wilcoxon": _wx(m3b_w4_w2),
+            "M4a_W4_vs_W2": _mc(m4a_w4_w2, "w2", "w4_err_only", "{}_err_only"),
+            "M4a_W4_vs_W3": _mc(m4a_w4_w3, "w3", "w4_err_only", "{}_err_only"),
+            "M4b_W4_vs_W2_wilcoxon_p": fmt_frac(m4b_w4_w2["p"], QUANT_6DP),
+            "M4b_W4_vs_W3_wilcoxon_p": fmt_frac(m4b_w4_w3["p"], QUANT_6DP),
+            "M4b_W4_vs_W2_wilcoxon": _wx(m4b_w4_w2),
+            "M4b_W4_vs_W3_wilcoxon": _wx(m4b_w4_w3),
+            "gate_roles": {
+                "M1": "McNemar reported; G_W3 uses the M1 point estimate only (M1 never overrides M2a)",
+                "M2a": "McNemar gates G_W2 and G_W3 (direction + p < 0.05)",
+                "M2b": "McNemar reported; G_W2 / WITHDRAW(b) use the absolute M2b(W4) >= 9/10 threshold",
+                "M4a": "McNemar gates G_M4 (W4 fewer discordant errors + p < 0.05)",
+                "M4b": "Wilcoxon gates G_M4 (signed-rank direction W- > W+ + p < 0.05)",
+            },
         },
         "gates": {
             "G_W2": g_w2,
@@ -586,20 +906,42 @@ def evaluate_study(
             "b_M2b_lt_9_10": withdraw_b,
             "c_M2a_not_above_W2_and_W3": withdraw_c,
             "d_M4_cost_shifting": withdraw_d,
+            "d_prime_signed_rank_worsening": withdraw_d_prime,
+        },
+        "withdraw_trigger_notes": {
+            "d_prime_signed_rank_worsening": (
+                "pre-execution safety amendment, stricter than HUMAN-WORKFLOW-PROTOCOL.md (d); protocol text "
+                "unchanged, deviation logged in DEVIATIONS.md. Fires when the M4b Wilcoxon signed-rank "
+                "direction is positive (W4 slower: W+ > W-) with exact p < 1/20 vs either W2 or W3; G_M4 "
+                "requires its negation so GO and WITHDRAW stay mutually exclusive. Not applied to M3b "
+                "(bounded by the G_M3 median-overhead gate)."
+            ),
         },
         "decision": decision,
     }
+
+
+def _load_items(path: Path) -> list[dict[str, Any]]:
+    raw_items = json.loads(path.read_text(encoding="utf-8"))
+    return raw_items["items"] if isinstance(raw_items, dict) and "items" in raw_items else raw_items
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="MIR-HW-1 local CLI harness (zero-dependency stdlib).")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_gen = sub.add_parser("generate-assignments", help="Generate balanced 16x12=192 Latin-square schedule.")
+    p_gen = sub.add_parser("generate-assignments", help="Generate balanced 16x12=192 Williams-square schedule.")
     p_gen.add_argument("--items", required=True, type=Path, help="Path to 48-item pool JSON.")
     p_gen.add_argument("--seed", required=True, type=int, help="Pre-frozen integer randomization seed.")
-    p_gen.add_argument("--out", required=True, type=Path, help="Output JSON path for full schedule.")
-    p_gen.add_argument("--blind-out", type=Path, default=None, help="Optional label-blind schedule JSON path.")
+    p_gen.add_argument(
+        "--blinding-key-file",
+        required=True,
+        type=Path,
+        help="Operator-held secret (>= 16 bytes) for HMAC-SHA256 trial tokens; never share with reviewers/adjudicator.",
+    )
+    p_gen.add_argument("--out", required=True, type=Path, help="Output JSON path for full (operator-only) schedule.")
+    p_gen.add_argument("--blind-out", type=Path, default=None, help="Optional label-blind reviewer schedule JSON path.")
+    p_gen.add_argument("--adjudicator-out", type=Path, default=None, help="Optional arm-blind Stage-2 worklist JSON path.")
 
     p_s1 = sub.add_parser("record-stage1", help="Append one blind Stage-1 trial record to JSONL.")
     p_s1.add_argument("--log", required=True, type=Path, help="Path to Stage-1 JSONL log.")
@@ -611,6 +953,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_eval = sub.add_parser("evaluate", help="Evaluate completed 192-review study and emit GO/WITHDRAW/INCONCLUSIVE.")
     p_eval.add_argument("--items", required=True, type=Path, help="Path to 48-item pool JSON with labels.")
+    p_eval.add_argument("--schedule", required=True, type=Path, help="Path to the generated full schedule JSON.")
     p_eval.add_argument("--stage1", required=True, type=Path, help="Path to Stage-1 JSONL log.")
     p_eval.add_argument("--stage2", required=True, type=Path, help="Path to Stage-2 JSONL log.")
     p_eval.add_argument("--out", type=Path, default=None, help="Optional output JSON report path.")
@@ -618,36 +961,34 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "generate-assignments":
-        raw_items = json.loads(args.items.read_text(encoding="utf-8"))
-        items = raw_items["items"] if isinstance(raw_items, dict) and "items" in raw_items else raw_items
-        sched = generate_assignments(items, seed=args.seed)
+        items = _load_items(args.items)
+        key = args.blinding_key_file.read_bytes().strip()
+        sched = generate_assignments(items, seed=args.seed, blinding_key=key)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(sched, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        if args.blind_out is not None:
-            args.blind_out.parent.mkdir(parents=True, exist_ok=True)
-            args.blind_out.write_text(
-                json.dumps(sched["blind_reviewer_schedule"], indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
+        for path, field in ((args.blind_out, "blind_reviewer_schedule"), (args.adjudicator_out, "blind_adjudicator_schedule")):
+            if path is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(sched[field], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Generated {sched['total_reviews']} balanced assignments (sha256={sched['assignments_sha256'][:16]}...)")
         return 0
 
     if args.command == "record-stage1":
         rec = append_stage1_record(args.log, json.loads(args.payload))
-        print(f"Recorded Stage-1 trial {rec['trial_id']} ({rec['arm']}, {rec['decision']})")
+        print(f"Recorded Stage-1 trial {rec['trial_id']} ({rec['decision']})")
         return 0
 
     if args.command == "record-stage2":
         rec = append_stage2_record(args.log, json.loads(args.payload))
-        print(f"Recorded arm-blind Stage-2 trial {rec['trial_id']} (downstream_error={rec['downstream_error']})")
+        print(f"Recorded arm-blind Stage-2 trial {rec['stage2_id']} (downstream_error={rec['downstream_error']})")
         return 0
 
     if args.command == "evaluate":
-        raw_items = json.loads(args.items.read_text(encoding="utf-8"))
-        items = raw_items["items"] if isinstance(raw_items, dict) and "items" in raw_items else raw_items
+        items = _load_items(args.items)
+        schedule = json.loads(args.schedule.read_text(encoding="utf-8"))
         s1 = _load_jsonl(args.stage1)
         s2 = _load_jsonl(args.stage2)
-        report = evaluate_study(items, s1, s2)
+        report = evaluate_study(items, schedule, s1, s2)
         rendered = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         if args.out is not None:
             args.out.parent.mkdir(parents=True, exist_ok=True)

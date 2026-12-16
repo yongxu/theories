@@ -190,6 +190,13 @@ pub enum ExecExpr {
         src: Box<ExecExpr>,
         val: Box<ExecExpr>,
     },
+    /// Byte-exact `字列` equality (`逐字列比对全等`): `1` when both operands denote the same bytes,
+    /// else `0`. Each operand is decoded on its own, so a heap `[len, data_ptr]` header and a
+    /// packed `(ptr << 32) | len` handle naming the same bytes compare equal.
+    StrEq {
+        lhs: Box<ExecExpr>,
+        rhs: Box<ExecExpr>,
+    },
     /// Allocate a 5-word linked work-stack frame `[prev, kind, a0, a1, a2]` on the heap.
     FrameNew {
         prev: Box<ExecExpr>,
@@ -247,6 +254,11 @@ pub enum ExecStmt {
     Return(ExecExpr),
     /// Statement-level call to a known routine (e.g. `扣遍访数以算`, `施采右阶极参以...`);
     /// executes the call for its side effects and records `败 := (result != 1)`.
+    ///
+    /// Budgeted kernel calls (callee takes a `核预算` parameter) signal failure by returning a
+    /// `核误码` constructor. When the source writes no `若败…` handler right after the call, the
+    /// emitter propagates that `核误码` to the caller immediately (fail closed), instead of
+    /// letting the caller go on with an error tag in place of a result.
     CallStmt(ExecExpr),
     /// Structured loop `continue` (`br` to innermost `LoopUntil` loop header).
     LoopContinue,
@@ -331,14 +343,6 @@ pub enum ExecStmt {
     GuardPairShortCircuit {
         first_call: ExecExpr,
         second_call: ExecExpr,
-    },
-    /// Structural comparison step for a popped `(left, right)` pair of `条件纤维式` nodes in `判纤式逐字相等`:
-    /// returns `0` (`判否`) on tag mismatch, leaf `字列` mismatch, or child-array length mismatch,
-    /// and pushes child pairs onto `stack` for `全合纤`/`任分纤`/`细化纤`.
-    FiberPairStep {
-        stack: String,
-        left: String,
-        right: String,
     },
     Comment(String),
     NoOp(String),

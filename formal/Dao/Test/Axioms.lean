@@ -1885,6 +1885,21 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 #guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.surplusDoesNotEntailDistribution
 
 -- `Dao.Alignment.MultiSeasonRegen` (`0`-axiom `Init` + `Dao.Core.*` ONLY)
+/-- info: 'Dao.Alignment.MultiSeasonRegen.actualCatchLeStock' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.actualCatchLeStock
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.actualCatchLeDemand' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.actualCatchLeDemand
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.stockAfterEqSubDemand' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.stockAfterEqSubDemand
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.stockAfterAddActualCatch' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.stockAfterAddActualCatch
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.bayStockConservation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.bayStockConservation
+
 /-- info: 'Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneLogEq' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneLogEq
 
@@ -1923,6 +1938,9 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesMultiSeason' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesMultiSeason
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.greedyPolicyActualCatchTrace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.greedyPolicyActualCatchTrace
 
 -- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
 /-- info: 'Dao.Alignment.Refinement.runtimePassRefinesKernelViability' does not depend on any axioms -/

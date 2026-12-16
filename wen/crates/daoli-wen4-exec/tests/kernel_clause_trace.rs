@@ -615,16 +615,260 @@ fn kernel_universe_algebra_and_fiber_tightening_execute_live_in_wasm() {
     );
 }
 
+fn load_kernel_refs(loaded: &[(String, String)]) -> Vec<(&str, &str)> {
+    loaded
+        .iter()
+        .map(|(n, s)| (n.as_str(), s.as_str()))
+        .collect()
+}
+
+/// Shared Node prelude for the live kernel tests below: fixture allocators in a high region
+/// (2 MiB ..) that the wasm bump heap (from `HEAP_BASE = 4096`) never reaches in these runs,
+/// budgets, and constructor tags probed from exported routines (no hard-coded tag numbers).
+const KERNEL_JS_PRELUDE: &str = r#"
+        const assert = require('node:assert/strict');
+        const fs = require('node:fs');
+        const mod = new WebAssembly.Module(fs.readFileSync(process.argv[1]));
+        const ex = new WebAssembly.Instance(mod, {}).exports;
+        const enc = new TextEncoder();
+        let cursor = 2097152;
+        function mem64() { return new BigInt64Array(ex.memory.buffer); }
+        function mem8() { return new Uint8Array(ex.memory.buffer); }
+        function allocWords(words) {
+          const ptr = cursor;
+          const m = mem64();
+          for (let i = 0; i < words.length; i++) m[ptr / 8 + i] = BigInt(words[i]);
+          cursor += words.length * 8;
+          return BigInt(ptr);
+        }
+        function allocArray(elems) {
+          const cap = Math.max(elems.length, 4);
+          const dataPtr = allocWords(elems.concat(Array(cap - elems.length).fill(0n)));
+          return allocWords([BigInt(elems.length), BigInt(cap), dataPtr]);
+        }
+        // Raw UTF-8 bytes; returns { ptr, len } (8-byte aligned, distinct buffer per call).
+        function allocBytes(s) {
+          const bytes = enc.encode(s);
+          const ptr = cursor;
+          mem8().set(bytes, ptr);
+          cursor += Math.ceil(Math.max(bytes.length, 1) / 8) * 8;
+          return { ptr: BigInt(ptr), len: BigInt(bytes.length) };
+        }
+        // `字列` as a heap `[len, data_ptr]` header.
+        function strHeader(s) { const b = allocBytes(s); return allocWords([b.len, b.ptr]); }
+        // `字列` as a packed `(ptr << 32) | len` handle.
+        function strPacked(s) { const b = allocBytes(s); return (b.ptr << 32n) | b.len; }
+        function freshBudget({ maxStep = 64, maxVisit = 256, maxBranch = 64, maxDepth = 32 } = {}) {
+          return allocWords([maxStep, 0, maxVisit, 0, maxBranch, 0, maxDepth]);
+        }
+        const probeB = () => freshBudget({ maxStep: 0, maxVisit: 0, maxBranch: 0, maxDepth: 0 });
+        const errDepth = ex['核深度界'](probeB(), 1n);
+        const errVisit = ex['扣遍访数'](probeB());
+        const errBranch = ex['扣阶枝数'](probeB());
+        assert.equal(new Set([errDepth, errVisit, errBranch, 1n, 0n]).size, 5);
+
+        const topHdr = ex['顶施域头']();
+        const tagDingQian = mem64()[Number(topHdr) / 8];
+        const tagBiYun = tagDingQian + 2n;
+        const tagYuanXu = tagDingQian + 6n;
+        const tagQuanHe = tagDingQian + 7n;
+        const tagXiHua = tagDingQian + 9n;
+        const tagJieLing = tagDingQian + 13n;
+        const tagJieJi = tagJieLing + 1n;
+        const tagJieDa = tagJieLing + 2n;
+        const tagJieJiMax = tagJieLing + 3n;
+        const tagJieCan = tagJieLing + 4n;
+        const U0 = () => tagJieLing;
+        const USucc = (x) => allocWords([tagJieJi, x]);
+        const UMax = (a, b) => allocWords([tagJieDa, a, b]);
+        const UIMax = (a, b) => allocWords([tagJieJiMax, a, b]);
+        const UParam = (id) => allocWords([tagJieCan, BigInt(id)]);
+"#;
+
+fn run_kernel_js(label: &str, wasm: &[u8], body: &str) {
+    run_node_with_wasm(label, wasm, &format!("{KERNEL_JS_PRELUDE}\n{body}"));
+}
+
+/// `核层阶.wen4:117-128` (`判阶不逾`) under an exhausted visit, branch or depth budget must hand
+/// the budget error back, never `然` (`1`). Before the fix, the `核误码` returned by
+/// `采右阶极参` / `扣阶枝数` / `枝上求规整阶` was ignored or read as a `规整阶形` pointer below
+/// `HEAP_BASE`, both shapes collapsed to the zero shape, and `阶继(阶零) <= 阶零` came back `1`.
+#[test]
+fn kernel_level_leq_budget_exhaustion_never_accepts_in_live_wasm() {
+    let loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let (art, diags) = compile_wen4_to_wasm_with_diagnostics(&load_kernel_refs(&loaded))
+        .expect("compile wen4-kernel with diagnostics");
+    for name in ["判阶不逾", "采右阶极参", "枝上求规整阶", "判阶相等", "判阶可零"] {
+        let r = diags.routines.iter().find(|r| r.name == name).expect(name);
+        assert!(r.is_clean(), "{name} must stay clean, got {r:?}");
+    }
+    run_kernel_js(
+        "wen4_kernel_level_budget",
+        &art.wasm_bytes,
+        r#"
+        const one = USucc(U0());
+        // (1) maxVisit = 0: the first `采右阶极参` fails at its first visit.
+        const vRes = ex['判阶不逾'](one, U0(), freshBudget({ maxVisit: 0 }));
+        assert.notEqual(vRes, 1n, '1 <= 0 must never be accepted under maxVisit = 0');
+        assert.equal(vRes, errVisit, 'maxVisit = 0 must propagate 遍访逾限错');
+        // The same budget error also blocks a TRUE inequality (0 <= 1): no verdict without budget.
+        assert.equal(ex['判阶不逾'](U0(), one, freshBudget({ maxVisit: 0 })), errVisit);
+
+        // (2) maxBranch = 0: collection succeeds, `扣阶枝数` at L125 fails.
+        const bRes = ex['判阶不逾'](one, U0(), freshBudget({ maxBranch: 0 }));
+        assert.notEqual(bRes, 1n, '1 <= 0 must never be accepted under an exhausted branch budget');
+        assert.equal(bRes, errBranch, 'exhausted branch budget must propagate 阶枝逾限错');
+        assert.equal(ex['判阶不逾'](U0(), one, freshBudget({ maxBranch: 0 })), errBranch,
+          'a true 0 <= 1 must not be accepted without a branch to check it on');
+
+        // (3) maxDepth = 0: `阶继(阶零)` has depth 1, so collection AND normalisation exceed it.
+        const dRes = ex['判阶不逾'](one, U0(), freshBudget({ maxDepth: 0 }));
+        assert.notEqual(dRes, 1n, '1 <= 0 must never be accepted under an exhausted depth budget');
+        assert.equal(dRes, errDepth, 'exhausted depth budget must propagate 深度逾限错');
+        // Only the right operand is deep enough to exceed maxDepth = 0 (its collection fails).
+        assert.equal(ex['判阶不逾'](U0(), one, freshBudget({ maxDepth: 0 })), errDepth);
+
+        // (4) Nested `施采阶参集` inside `采右阶极参`'s `阶极` arm (`核层阶.wen4:71`): with
+        //     maxVisit = 1 the nested collection exhausts the budget and its error propagates.
+        const imaxRes = ex['判阶不逾'](UIMax(one, UParam(0)), U0(), freshBudget({ maxVisit: 1 }));
+        assert.equal(imaxRes, errVisit);
+
+        // (5) Callers built on 判阶不逾 inherit the fail-closed result.
+        assert.notEqual(ex['判阶相等'](one, U0(), freshBudget({ maxVisit: 0 })), 1n);
+        assert.notEqual(ex['判阶常零'](one, freshBudget({ maxDepth: 0 })), 1n);
+        // `判阶可零` (`核层阶.wen4:138-143`): before the fix an error tag read as `终形` gave
+        // 常偏置 0 and an empty 参偏置序阵, so `阶继(阶零)` "could be zero".
+        assert.equal(ex['判阶可零'](one, freshBudget({ maxVisit: 0 })), errVisit);
+        assert.equal(ex['判阶可零'](one, freshBudget({ maxDepth: 0 })), errDepth);
+
+        // Sanity: ample budgets keep the verdicts.
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget()), 0n);
+        assert.equal(ex['判阶不逾'](U0(), one, freshBudget()), 1n);
+        assert.equal(ex['判阶可零'](one, freshBudget()), 0n);
+        "#,
+    );
+}
+
+/// `核施域.wen4:46-52` arms are lowered from their own text: mutating an arm body changes the
+/// live verdict. (The former lowering consumed every token through `合归` and emitted a fixed
+/// comparison, so these mutations produced the same AST and the same `0`.)
+#[test]
+fn kernel_fiber_equality_arm_mutation_flips_live_verdict() {
+    let loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let original = loaded
+        .iter()
+        .find(|(n, _)| n == "核施域.wen4")
+        .map(|(_, s)| s.clone())
+        .expect("核施域.wen4");
+    let mutate = |from: &str, to: &str| -> Vec<(String, String)> {
+        assert_eq!(original.matches(from).count(), 1, "mutation site {from:?} must be unique");
+        loaded
+            .iter()
+            .map(|(n, s)| {
+                if n == "核施域.wen4" {
+                    (n.clone(), s.replace(from, to))
+                } else {
+                    (n.clone(), s.clone())
+                }
+            })
+            .collect()
+    };
+    // L47 `或属异类，返判否` -> `返判然`; L49 leaf mismatch `异则返判否` -> `异则返判然`.
+    let cross = mutate("      或属异类，返判否；", "      或属异类，返判然；");
+    let leaf = mutate("逐字列比对全等，异则返判否；", "逐字列比对全等，异则返判然；");
+
+    let body_of = |srcs: &[(String, String)]| {
+        let m = daoli_wen4_exec::parse_wen4_sources(&load_kernel_refs(srcs)).expect("parse");
+        m.exec_fns
+            .into_iter()
+            .find(|f| f.name == "判纤式逐字相等")
+            .expect("判纤式逐字相等")
+            .body
+    };
+    let base_body = body_of(&loaded);
+    assert_ne!(base_body, body_of(&cross), "L47 mutation must change the parsed AST");
+    assert_ne!(base_body, body_of(&leaf), "L49 mutation must change the parsed AST");
+
+    let compile = |srcs: &[(String, String)]| {
+        let (art, diags) = compile_wen4_to_wasm_with_diagnostics(&load_kernel_refs(srcs))
+            .expect("compile wen4-kernel");
+        let r = diags
+            .routines
+            .iter()
+            .find(|r| r.name == "判纤式逐字相等")
+            .expect("判纤式逐字相等");
+        assert!(r.is_clean(), "判纤式逐字相等 must stay clean, got {r:?}");
+        art.wasm_bytes
+    };
+    let verdicts_js = |cross_type: u8, leaf_diff: u8| {
+        format!(
+            r#"
+        const fClosed = allocWords([tagBiYun, strHeader('商窗甲'), strHeader('命题甲')]);
+        const fWishA = allocWords([tagYuanXu, strHeader('立向仁')]);
+        const fWishA2 = allocWords([tagYuanXu, strHeader('立向仁')]);
+        const fWishB = allocWords([tagYuanXu, strHeader('立向义')]);
+        const eq = (a, b) => ex['判纤式逐字相等'](a, b, freshBudget());
+        assert.equal(eq(fClosed, fWishA), {cross_type}n, 'cross-type (异类) verdict');
+        assert.equal(eq(fWishA, fWishB), {leaf_diff}n, 'same-type leaf mismatch verdict');
+        // Unmutated arms keep their written behaviour in every variant.
+        assert.equal(eq(fWishA, fWishA2), 1n);
+        assert.equal(eq(allocWords([tagQuanHe, allocArray([fWishA])]), allocWords([tagQuanHe, allocArray([fWishA2, fWishB])])), 0n);
+        assert.equal(eq(allocWords([tagXiHua, fWishA, fClosed]), allocWords([tagXiHua, fWishA2, fClosed])), 1n);
+        "#
+        )
+    };
+    run_kernel_js("wen4_fiber_arm_base", &compile(&loaded), &verdicts_js(0, 0));
+    run_kernel_js("wen4_fiber_arm_cross", &compile(&cross), &verdicts_js(1, 0));
+    run_kernel_js("wen4_fiber_arm_leaf", &compile(&leaf), &verdicts_js(0, 1));
+}
+
+/// `逐字列比对全等` compares bytes, whatever representation each operand uses: a heap
+/// `[len, data_ptr]` header and a packed `(ptr << 32) | len` handle naming the same bytes are
+/// equal; different bytes are not. (The former check required both operands to share one
+/// representation, so a header vs. a packed handle of the same bytes compared unequal.)
+#[test]
+fn kernel_fiber_byte_equality_is_representation_independent() {
+    let loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let art = compile_wen4_to_wasm(&load_kernel_refs(&loaded)).expect("compile wen4-kernel");
+    run_kernel_js(
+        "wen4_fiber_byte_eq_repr",
+        &art.wasm_bytes,
+        r#"
+        const eq = (a, b) => ex['判纤式逐字相等'](a, b, freshBudget());
+        const wish = (s) => allocWords([tagYuanXu, s]);
+        const closed = (w, p) => allocWords([tagBiYun, w, p]);
+
+        // Same bytes, one header and one packed handle (each operand decoded on its own).
+        assert.equal(eq(wish(strHeader('立向仁')), wish(strPacked('立向仁'))), 1n);
+        assert.equal(eq(wish(strPacked('立向仁')), wish(strHeader('立向仁'))), 1n);
+        // The SAME buffer addressed both ways.
+        const b = allocBytes('x');
+        const hdr = allocWords([b.len, b.ptr]);
+        const packed = (b.ptr << 32n) | b.len;
+        assert.equal(eq(wish(hdr), wish(packed)), 1n);
+        // Mixed representations inside a 2-field leaf.
+        assert.equal(eq(closed(strHeader('商窗'), strPacked('命题')), closed(strPacked('商窗'), strHeader('命题'))), 1n);
+
+        // Different bytes (same length) and different lengths stay unequal across representations.
+        assert.equal(eq(wish(strHeader('立向仁')), wish(strPacked('立向义'))), 0n);
+        assert.equal(eq(wish(strPacked('ab')), wish(strHeader('abc'))), 0n);
+        assert.equal(eq(closed(strHeader('商窗'), strPacked('命题')), closed(strPacked('商窗'), strHeader('命乙'))), 0n);
+        // Same representation on both sides still works.
+        assert.equal(eq(wish(strPacked('同')), wish(strPacked('同'))), 1n);
+        assert.equal(eq(wish(strHeader('同')), wish(strHeader('异'))), 0n);
+        "#,
+    );
+}
+
 /// Controlled isolated micro-repro of the `求…为…` binding + `扣遍访数/若败即返` lowering
 /// pattern (A/B comparing repaired execution vs a dropped-clause baseline on synthetic
 /// `核常偏序` / `建阶形` routines).
 ///
-/// Attribution note: this is NOT live execution of real `核层阶.wen4:117-128` (`判阶不逾` L125).
-/// In the real 6-file `wen4-kernel/`, `判阶不逾` calls `采右阶极参` (`核层阶.wen4:62-73`) first,
-/// whose explicit-stack operations and loop condition remain dropped/fallback in
-/// `wen/spec/exec_noop_ledger.json`. The live 6-file `wen4-kernel/` witnesses are in
-/// `kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm` (`核层阶.wen4:22`
-/// `核阶参作用域`, `核施域.wen4::判纤式收紧内层`, and `核项归约.wen4`).
+/// Attribution note: this synthetic A/B isolates the two lowering patterns; it is not the live
+/// kernel. The real `核层阶.wen4:117-128` (`判阶不逾` L125), including its `采右阶极参`
+/// (`核层阶.wen4:62-73`) collection, now compiles clean and runs live in
+/// `kernel_universe_algebra_and_fiber_tightening_execute_live_in_wasm` and, under exhausted
+/// budgets, in `kernel_level_leq_budget_exhaustion_never_accepts_in_live_wasm`.
 #[test]
 fn isolated_micro_repro_qiu_binding_and_budget_guard_lowering_ab() {
     // Controlled isolated A/B micro-repro of two clause-lowering patterns:

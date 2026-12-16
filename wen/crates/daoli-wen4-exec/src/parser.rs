@@ -327,6 +327,10 @@ struct BodyClause {
 struct ParseEnv<'a> {
     known_ctors: &'a BTreeMap<String, i64>,
     ctor_fields: &'a BTreeMap<String, Vec<String>>,
+    /// Constructor -> declared field types (parallel to `ctor_fields`).
+    ctor_field_types: &'a BTreeMap<String, Vec<String>>,
+    /// Constructor -> the `立型曰` ADT that declares it.
+    ctor_adt: &'a BTreeMap<String, String>,
     known_records: &'a BTreeMap<String, Vec<String>>,
     known_fns: &'a [String],
     known_fn_arities: &'a BTreeMap<String, usize>,
@@ -544,11 +548,15 @@ fn split_body_clauses(body: &str) -> Vec<BodyClause> {
 /// Parse an exact integer/boolean/record/constructor/field/call expression (`i64`, zero float).
 pub fn parse_expr(raw: &str, known_ctors: &BTreeMap<String, i64>, known_fns: &[String]) -> ExecExpr {
     let empty_cfields = BTreeMap::new();
+    let empty_ctypes = BTreeMap::new();
+    let empty_cadt = BTreeMap::new();
     let empty_recs = BTreeMap::new();
     let empty_arities = BTreeMap::new();
     let env = ParseEnv {
         known_ctors,
         ctor_fields: &empty_cfields,
+        ctor_field_types: &empty_ctypes,
+        ctor_adt: &empty_cadt,
         known_records: &empty_recs,
         known_fns,
         known_fn_arities: &empty_arities,
@@ -1191,6 +1199,7 @@ fn expr_vars_resolved(expr: &ExecExpr, env: &ParseEnv<'_>) -> bool {
         | ExecExpr::ArrayPop(e) => expr_vars_resolved(e, env),
         ExecExpr::BinOp { lhs, rhs, .. }
         | ExecExpr::ArrayGet { arr: lhs, idx: rhs }
+        | ExecExpr::StrEq { lhs, rhs }
         | ExecExpr::ArrayMapConstVal { src: lhs, val: rhs } => {
             expr_vars_resolved(lhs, env) && expr_vars_resolved(rhs, env)
         }
@@ -2118,32 +2127,22 @@ fn parse_stmt_stream(
             stmts.push(br);
             continue;
         }
-        // `分左节与右节造子同类与否为枝：` (`核施域.wen4:46-52`)
-        if text == "分左节与右节造子同类与否为枝："
-            && env.stack_vars.borrow().iter().any(|v| v == "待比栈")
-            && env.defined_vars.borrow().contains("左节")
-            && env.defined_vars.borrow().contains("右节")
+        // `分<左>与<右>造子同类与否为枝：` (`核施域.wen4:46-52`): a branch over the constructor class
+        // of a popped pair. Every arm's guard and body is parsed from the source text.
+        if let Some((l_name, r_name)) = text
+            .strip_prefix('分')
+            .and_then(|r| r.strip_suffix("造子同类与否为枝："))
+            .and_then(|r| r.split_once('与'))
         {
-            let branch_indent = cl.indent;
-            *pos += 1;
-            while *pos < clauses.len() {
-                let inner = &clauses[*pos];
-                let it = inner.text.trim();
-                if it == "合归" {
-                    *pos += 1;
-                    break;
-                }
-                if inner.indent < branch_indent {
-                    break;
-                }
-                *pos += 1;
+            let (l_name, r_name) = (l_name.trim().to_string(), r_name.trim().to_string());
+            let resolved = {
+                let dv = env.defined_vars.borrow();
+                dv.contains(&l_name) && dv.contains(&r_name)
+            };
+            if resolved {
+                stmts.push(parse_pair_class_branch(clauses, pos, env, &l_name, &r_name));
+                continue;
             }
-            stmts.push(ExecStmt::FiberPairStep {
-                stack: String::from("待比栈"),
-                left: String::from("左节"),
-                right: String::from("右节"),
-            });
-            continue;
         }
         // `分<subject>：` block
         if text.starts_with('分') && text.ends_with('：') {
@@ -2195,6 +2194,358 @@ fn parse_inline_arm_loop_body(
         *pos += 1;
     }
     stmts
+}
+
+fn ctor_tag_of_var(name: &str) -> ExecExpr {
+    ExecExpr::CtorTagOf(Box::new(ExecExpr::Var(name.to_string())))
+}
+
+fn bin_expr(op: BinOpKind, lhs: ExecExpr, rhs: ExecExpr) -> ExecExpr {
+    ExecExpr::BinOp {
+        op,
+        lhs: Box::new(lhs),
+        rhs: Box::new(rhs),
+    }
+}
+
+fn ctor_field_of_var(name: &str, byte_offset: u32) -> ExecExpr {
+    ExecExpr::CtorFieldGet {
+        base: Box::new(ExecExpr::Var(name.to_string())),
+        byte_offset,
+    }
+}
+
+/// Byte offset of the field named `name` (exact name, else the unique field name starting with
+/// `name`, e.g. `子项` -> `子项序阵`) shared at the same position by every constructor in `ctors`.
+fn pair_field_offset(ctors: &[String], name: &str, env: &ParseEnv<'_>) -> Option<u32> {
+    let first = env.ctor_fields.get(ctors.first()?)?;
+    let idx = first.iter().position(|f| f == name).or_else(|| {
+        let mut hits = first.iter().enumerate().filter(|(_, f)| f.starts_with(name));
+        let hit = hits.next()?;
+        if hits.next().is_some() {
+            None
+        } else {
+            Some(hit.0)
+        }
+    })?;
+    let fname = &first[idx];
+    ctors[1..]
+        .iter()
+        .all(|c| env.ctor_fields.get(c).and_then(|fs| fs.get(idx)) == Some(fname))
+        .then_some(((idx + 1) * 8) as u32)
+}
+
+/// Guard of one `或属…` arm of a pair-class branch: `异类` (the two constructor tags differ) or
+/// `同为X[或同为Y…]` (both tags equal `X`, or `Y`, …), where `叶节点` names every constructor of
+/// the branch's ADT whose fields are all `字列`. Returns the guard and the constructors it admits;
+/// `None` when the guard text is not understood.
+fn pair_guard(
+    guard: &str,
+    left: &str,
+    right: &str,
+    adt: Option<&str>,
+    env: &ParseEnv<'_>,
+) -> Option<(ExecExpr, Vec<String>)> {
+    if guard == "异类" {
+        return Some((
+            bin_expr(BinOpKind::Neq, ctor_tag_of_var(left), ctor_tag_of_var(right)),
+            Vec::new(),
+        ));
+    }
+    let mut ctors: Vec<String> = Vec::new();
+    for part in guard.split('或') {
+        let c = part.trim().strip_prefix("同为")?.trim();
+        if c == "叶节点" {
+            let adt = adt?;
+            let mut leaves: Vec<(i64, String)> = env
+                .ctor_adt
+                .iter()
+                .filter(|(_, a)| a.as_str() == adt)
+                .filter_map(|(cn, _)| {
+                    let tys = env.ctor_field_types.get(cn)?;
+                    (!tys.is_empty() && tys.iter().all(|t| t == "字列"))
+                        .then(|| env.known_ctors.get(cn).map(|&t| (t, cn.clone())))
+                        .flatten()
+                })
+                .collect();
+            leaves.sort();
+            if leaves.is_empty() {
+                return None;
+            }
+            ctors.extend(leaves.into_iter().map(|(_, cn)| cn));
+        } else if env.known_ctors.contains_key(c) {
+            ctors.push(c.to_string());
+        } else {
+            return None;
+        }
+    }
+    let mut cond: Option<ExecExpr> = None;
+    for c in &ctors {
+        let t = *env.known_ctors.get(c)?;
+        let both = bin_expr(
+            BinOpKind::And,
+            bin_expr(BinOpKind::Eq, ctor_tag_of_var(left), ExecExpr::IntLit(t)),
+            bin_expr(BinOpKind::Eq, ctor_tag_of_var(right), ExecExpr::IntLit(t)),
+        );
+        cond = Some(match cond {
+            None => both,
+            Some(prev) => bin_expr(BinOpKind::Or, prev, both),
+        });
+    }
+    Some((cond?, ctors))
+}
+
+/// Push every element pair `(左数组[i], 右数组[i])` onto the linked work-stack `stack`, last
+/// index first, so index `0` is compared first.
+fn pair_push_children(stack: &str, l_arr: ExecExpr, r_arr: ExecExpr) -> Vec<ExecStmt> {
+    let idx = String::from("__对序");
+    vec![
+        ExecStmt::Let {
+            name: idx.clone(),
+            expr: ExecExpr::ArrayLen(Box::new(l_arr.clone())),
+        },
+        ExecStmt::LoopUntil {
+            stop_cond: bin_expr(BinOpKind::Eq, ExecExpr::Var(idx.clone()), ExecExpr::IntLit(0)),
+            body: vec![
+                ExecStmt::Assign {
+                    target: idx.clone(),
+                    expr: bin_expr(BinOpKind::Sub, ExecExpr::Var(idx.clone()), ExecExpr::IntLit(1)),
+                },
+                ExecStmt::FramePushBatch {
+                    stack: stack.to_string(),
+                    frames: vec![(
+                        0,
+                        ExecExpr::ArrayGet {
+                            arr: Box::new(l_arr),
+                            idx: Box::new(ExecExpr::Var(idx.clone())),
+                        },
+                        ExecExpr::ArrayGet {
+                            arr: Box::new(r_arr),
+                            idx: Box::new(ExecExpr::Var(idx)),
+                        },
+                        ExecExpr::IntLit(0),
+                    )],
+                },
+            ],
+        },
+    ]
+}
+
+/// Body of one pair-class arm admitted for `ctors`. The pair-specific phrases are lowered from
+/// their written parts; everything else goes through the ordinary statement parser (so a
+/// `返判否` / `返判然` / `继` is executed exactly as written).
+fn parse_pair_arm_body(
+    body: &str,
+    ctors: &[String],
+    left: &str,
+    right: &str,
+    env: &ParseEnv<'_>,
+) -> Vec<ExecStmt> {
+    let b = body.trim();
+    if b.is_empty() {
+        return Vec::new();
+    }
+    let is_stack = |s: &str| env.stack_vars.borrow().iter().any(|v| v == s);
+    // `逐字列比对全等，异则<X>`: compare every `字列` field byte-exactly; run `<X>` if any differs.
+    if let Some(on_diff_s) = b
+        .strip_prefix("逐字列比对全等")
+        .map(|r| r.trim_start_matches('，'))
+        .and_then(|r| r.strip_prefix("异则"))
+    {
+        let mut arms = Vec::new();
+        let mut ok = !ctors.is_empty();
+        let on_diff = parse_simple_stmts(on_diff_s, env);
+        for c in ctors {
+            let (Some(tys), Some(&tag)) = (env.ctor_field_types.get(c), env.known_ctors.get(c))
+            else {
+                ok = false;
+                break;
+            };
+            let mut eq: Option<ExecExpr> = None;
+            for (i, ty) in tys.iter().enumerate() {
+                if ty != "字列" {
+                    continue;
+                }
+                let off = ((i + 1) * 8) as u32;
+                let e = ExecExpr::StrEq {
+                    lhs: Box::new(ctor_field_of_var(left, off)),
+                    rhs: Box::new(ctor_field_of_var(right, off)),
+                };
+                eq = Some(match eq {
+                    None => e,
+                    Some(prev) => bin_expr(BinOpKind::And, prev, e),
+                });
+            }
+            let Some(eq) = eq else {
+                ok = false;
+                break;
+            };
+            arms.push(BranchArm {
+                cond: Some(bin_expr(BinOpKind::Eq, ctor_tag_of_var(left), ExecExpr::IntLit(tag))),
+                match_tag: None,
+                match_tags: Vec::new(),
+                body: vec![ExecStmt::IfElse {
+                    cond: ExecExpr::Not(Box::new(eq)),
+                    then_body: on_diff.clone(),
+                    else_body: Vec::new(),
+                }],
+            });
+        }
+        if ok {
+            return vec![ExecStmt::Branch {
+                subject: None,
+                arms,
+            }];
+        }
+        return vec![ExecStmt::NoOp(b.to_string())];
+    }
+    // `若<字段>长度异则<X>，否则逐对压入<栈>`
+    if let Some((fld_s, after)) = b
+        .strip_prefix('若')
+        .and_then(|r| split_once_unquoted(r, "长度异则"))
+    {
+        if let Some((then_s, else_s)) = split_once_unquoted(after, "，否则") {
+            let stack = else_s.trim().strip_prefix("逐对压入").map(trim_punct);
+            if let (Some(off), Some(stack)) = (pair_field_offset(ctors, fld_s.trim(), env), stack) {
+                if is_stack(stack) {
+                    let l_arr = ctor_field_of_var(left, off);
+                    let r_arr = ctor_field_of_var(right, off);
+                    return vec![ExecStmt::IfElse {
+                        cond: bin_expr(
+                            BinOpKind::Neq,
+                            ExecExpr::ArrayLen(Box::new(l_arr.clone())),
+                            ExecExpr::ArrayLen(Box::new(r_arr.clone())),
+                        ),
+                        then_body: parse_simple_stmts(then_s, env),
+                        else_body: pair_push_children(stack, l_arr, r_arr),
+                    }];
+                }
+            }
+        }
+    }
+    // `将<甲>对与<乙>对压入<栈>`: push the field pairs in the written order.
+    if let Some((fields_s, stack_s)) = b
+        .strip_prefix('将')
+        .and_then(|r| split_once_unquoted(r, "压入"))
+    {
+        let stack = trim_punct(stack_s);
+        let offsets: Option<Vec<u32>> = fields_s
+            .split('与')
+            .map(|f| {
+                f.trim()
+                    .strip_suffix('对')
+                    .and_then(|name| pair_field_offset(ctors, name.trim(), env))
+            })
+            .collect();
+        if let (Some(offsets), true) = (offsets, is_stack(stack)) {
+            if !offsets.is_empty() {
+                return vec![ExecStmt::FramePushBatch {
+                    stack: stack.to_string(),
+                    frames: offsets
+                        .into_iter()
+                        .map(|off| {
+                            (
+                                0,
+                                ctor_field_of_var(left, off),
+                                ctor_field_of_var(right, off),
+                                ExecExpr::IntLit(0),
+                            )
+                        })
+                        .collect(),
+                }];
+            }
+        }
+    }
+    parse_simple_stmts(b, env)
+}
+
+/// Parse `分<左>与<右>造子同类与否为枝：` … `合归` into a guarded `Branch` (first matching arm
+/// wins, as written). Each arm's guard and body come from its own text; an arm whose guard is
+/// not understood is recorded as skipped (never silently replaced by fixed behaviour).
+fn parse_pair_class_branch(
+    clauses: &[BodyClause],
+    pos: &mut usize,
+    env: &ParseEnv<'_>,
+    left: &str,
+    right: &str,
+) -> ExecStmt {
+    let branch_indent = clauses[*pos].indent;
+    *pos += 1;
+    // The ADT the arms range over: the declaring ADT of the first constructor an arm names.
+    let mut adt: Option<String> = None;
+    for cl in &clauses[*pos..] {
+        let t = cl.text.trim();
+        if t == "合归" || cl.indent < branch_indent {
+            break;
+        }
+        if let Some(after) = t.strip_prefix("或属") {
+            let guard = split_once_unquoted(after, "，").map(|(g, _)| g).unwrap_or(after);
+            for part in guard.split('或') {
+                if let Some(a) = part
+                    .trim()
+                    .strip_prefix("同为")
+                    .and_then(|c| env.ctor_adt.get(c.trim()))
+                {
+                    adt.get_or_insert_with(|| a.clone());
+                }
+            }
+        }
+    }
+
+    let mut arms = Vec::new();
+    while *pos < clauses.len() {
+        let cl = &clauses[*pos];
+        let text = cl.text.trim();
+        if text == "合归" {
+            *pos += 1;
+            break;
+        }
+        if cl.indent < branch_indent {
+            break;
+        }
+        let Some(after) = text.strip_prefix("或属") else {
+            env.skipped.borrow_mut().push(text.to_string());
+            *pos += 1;
+            continue;
+        };
+        let arm_indent = cl.indent;
+        *pos += 1;
+        let (guard_s, body_s) = split_once_unquoted(after, "，").unwrap_or((after, ""));
+        let mut extra: Vec<String> = Vec::new();
+        while *pos < clauses.len() {
+            let nx = &clauses[*pos];
+            let nt = nx.text.trim();
+            if nt == "合归"
+                || nx.indent < branch_indent
+                || (nx.indent <= arm_indent && nt.starts_with('或'))
+            {
+                break;
+            }
+            extra.push(nt.to_string());
+            *pos += 1;
+        }
+        let Some((cond, ctors)) = pair_guard(guard_s.trim(), left, right, adt.as_deref(), env)
+        else {
+            let mut sk = env.skipped.borrow_mut();
+            sk.push(text.to_string());
+            sk.extend(extra);
+            continue;
+        };
+        let mut body = parse_pair_arm_body(body_s, &ctors, left, right, env);
+        for e in &extra {
+            body.extend(parse_pair_arm_body(e, &ctors, left, right, env));
+        }
+        arms.push(BranchArm {
+            cond: Some(cond),
+            match_tag: None,
+            match_tags: Vec::new(),
+            body,
+        });
+    }
+    ExecStmt::Branch {
+        subject: None,
+        arms,
+    }
 }
 
 fn parse_branch_block(
@@ -2434,6 +2785,8 @@ pub(crate) fn parse_wen4_sources_traced(
     // Pass 1: collect records, ADTs (with deterministic constructor tags), and `立运曰` function names.
     let mut known_ctors: BTreeMap<String, i64> = BTreeMap::new();
     let mut ctor_fields: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let mut ctor_field_types: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let mut ctor_adt: BTreeMap<String, String> = BTreeMap::new();
     let mut known_records: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut known_fns: Vec<String> = Vec::new();
     let mut known_fn_arities: BTreeMap<String, usize> = BTreeMap::new();
@@ -2473,6 +2826,11 @@ pub(crate) fn parse_wen4_sources_traced(
                             cname.to_string(),
                             fields.iter().map(|(fname, _)| fname.clone()).collect(),
                         );
+                        ctor_field_types.insert(
+                            cname.to_string(),
+                            fields.iter().map(|(_, fty)| fty.clone()).collect(),
+                        );
+                        ctor_adt.insert(cname.to_string(), trim_punct(name_s).to_string());
                         ctors.push(CtorDecl {
                             name: cname.to_string(),
                             tag,
@@ -2505,6 +2863,8 @@ pub(crate) fn parse_wen4_sources_traced(
     let env = ParseEnv {
         known_ctors: &known_ctors,
         ctor_fields: &ctor_fields,
+        ctor_field_types: &ctor_field_types,
+        ctor_adt: &ctor_adt,
         known_records: &known_records,
         known_fns: &known_fns,
         known_fn_arities: &known_fn_arities,

@@ -146,6 +146,12 @@ struct EmitTables {
     ctor_arity: BTreeMap<String, usize>,
     record_field_offsets: BTreeMap<(String, String), u32>,
     unique_field_offsets: BTreeMap<String, u32>,
+    /// Routines taking a `核预算` parameter: budgeted kernel routines, which signal failure by
+    /// returning a `核误码` constructor tag.
+    budgeted_fns: BTreeSet<String>,
+    /// Inclusive tag range `[lo, hi]` of the `核误码` constructors, when that ADT is declared
+    /// (constructor tags are assigned consecutively per `立型曰`).
+    kernel_err_tags: Option<(i64, i64)>,
 }
 
 struct FnCodeBuilder<'a> {
@@ -665,9 +671,83 @@ impl<'a> FnCodeBuilder<'a> {
         self.op(0x0b); // end
     }
 
+    /// Decode ONE `字列` operand `s_slot` into `(p_slot, l_slot)` and set `valid_slot` (`i64` 0/1),
+    /// independently of how the other operand is represented:
+    /// - heap `[len, data_ptr]` header when `HEAP_BASE <= s < 2^32` (header must lie in memory);
+    /// - packed `(ptr << 32) | len` handle when `s >= HEAP_BASE << 32`;
+    /// - anything else is not a decodable slice (`valid = 0`).
+    /// A decoded slice is valid only when `len >= 0`, `ptr >= 0` and `ptr + len` fits in memory.
+    fn emit_str_decode(&mut self, s_slot: u32, p_slot: u32, l_slot: u32, valid_slot: u32) {
+        self.i64_const(0);
+        self.local_set(p_slot);
+        self.i64_const(0);
+        self.local_set(l_slot);
+        self.i64_const(0);
+        self.local_set(valid_slot);
+        // Representation A: heap `[len, data_ptr]` header.
+        self.local_get(s_slot);
+        self.i64_const(HEAP_BASE);
+        self.op(0x59); // i64.ge_s
+        self.local_get(s_slot);
+        self.i64_const(1i64 << 32);
+        self.op(0x53); // i64.lt_s
+        self.op(0x71); // i32.and
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.emit_addr_in_bounds(s_slot, HEAP_BASE, 16);
+        self.op(0x04); // if (void): header readable
+        self.op(VOID_BLOCK);
+        self.emit_checked_load(s_slot, 0);
+        self.local_set(l_slot);
+        self.emit_checked_load(s_slot, 8);
+        self.local_set(p_slot);
+        self.i64_const(1);
+        self.local_set(valid_slot);
+        self.op(0x0b); // end header readable
+        self.op(0x05); // else: Representation B: packed `(ptr << 32) | len`
+        self.local_get(s_slot);
+        self.i64_const(HEAP_BASE << 32);
+        self.op(0x59); // i64.ge_s
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.local_get(s_slot);
+        self.i64_const(32);
+        self.op(0x88); // i64.shr_u
+        self.local_set(p_slot);
+        self.local_get(s_slot);
+        self.i64_const(0xffff_ffff);
+        self.op(0x83); // i64.and
+        self.local_set(l_slot);
+        self.i64_const(1);
+        self.local_set(valid_slot);
+        self.op(0x0b); // end packed if
+        self.op(0x0b); // end header/packed if
+        // valid &= len >= 0 && ptr >= 0 && ptr + len <= memory byte limit
+        self.local_get(valid_slot);
+        self.i64_const(0);
+        self.op(0x52); // valid != 0
+        self.local_get(l_slot);
+        self.i64_const(0);
+        self.op(0x59); // len >= 0
+        self.op(0x71);
+        self.local_get(p_slot);
+        self.i64_const(0);
+        self.op(0x59); // ptr >= 0
+        self.op(0x71);
+        self.local_get(p_slot);
+        self.local_get(l_slot);
+        self.op(0x7c); // ptr + len
+        self.emit_mem_byte_limit();
+        self.op(0x57); // <= limit
+        self.op(0x71);
+        self.op(0xad); // i64.extend_i32_u
+        self.local_set(valid_slot);
+    }
+
     /// Byte-exact `字列` equality check (`逐字列比对全等`), leaving `1` (`i32`) on the stack if equal, `0` otherwise.
-    /// Supports direct handle equality, heap `[len, data_ptr]` slices (`HEAP_BASE <= s < 2^32`),
-    /// and packed `(ptr << 32) | len` slices (`s >= (HEAP_BASE << 32)`).
+    /// Identical handles are equal; otherwise EACH operand is decoded on its own (header or packed,
+    /// see [`Self::emit_str_decode`]) and the two decoded slices are compared by length and bytes,
+    /// so a header and a packed handle naming the same bytes compare equal.
     fn emit_str_eq_i32(&mut self, s1_slot: u32, s2_slot: u32) {
         let res_slot = self.alloc_anon_local();
         self.local_get(s1_slot);
@@ -683,81 +763,21 @@ impl<'a> FnCodeBuilder<'a> {
 
         let p1 = self.alloc_anon_local();
         let l1 = self.alloc_anon_local();
+        let v1 = self.alloc_anon_local();
         let p2 = self.alloc_anon_local();
         let l2 = self.alloc_anon_local();
-        let valid = self.alloc_anon_local();
-        self.i64_const(0);
-        self.local_set(valid);
+        let v2 = self.alloc_anon_local();
+        self.emit_str_decode(s1_slot, p1, l1, v1);
+        self.emit_str_decode(s2_slot, p2, l2, v2);
 
-        // Representation A: heap `[len, data_ptr]` header (`HEAP_BASE <= s1, s2 < (1 << 32)`)
-        self.local_get(s1_slot);
-        self.i64_const(HEAP_BASE);
-        self.op(0x59); // >= HEAP_BASE
-        self.local_get(s1_slot);
-        self.i64_const(1i64 << 32);
-        self.op(0x53); // < 2^32
-        self.op(0x71);
-        self.local_get(s2_slot);
-        self.i64_const(HEAP_BASE);
-        self.op(0x59);
-        self.local_get(s2_slot);
-        self.i64_const(1i64 << 32);
-        self.op(0x53);
-        self.op(0x71);
-        self.op(0x71);
-        self.op(0x04); // if (void)
-        self.op(VOID_BLOCK);
-        self.emit_checked_load(s1_slot, 0);
-        self.local_set(l1);
-        self.emit_checked_load(s1_slot, 8);
-        self.local_set(p1);
-        self.emit_checked_load(s2_slot, 0);
-        self.local_set(l2);
-        self.emit_checked_load(s2_slot, 8);
-        self.local_set(p2);
-        self.i64_const(1);
-        self.local_set(valid);
-        self.op(0x05); // else: Representation B: packed `(ptr << 32) | len`
-        self.local_get(s1_slot);
-        self.i64_const(HEAP_BASE << 32);
-        self.op(0x59);
-        self.local_get(s2_slot);
-        self.i64_const(HEAP_BASE << 32);
-        self.op(0x59);
-        self.op(0x71);
-        self.op(0x04); // if (void)
-        self.op(VOID_BLOCK);
-        self.local_get(s1_slot);
-        self.i64_const(32);
-        self.op(0x88); // i64.shr_u
-        self.local_set(p1);
-        self.local_get(s1_slot);
-        self.i64_const(0xffff_ffff);
+        self.local_get(v1);
+        self.local_get(v2);
         self.op(0x83); // i64.and
-        self.local_set(l1);
-        self.local_get(s2_slot);
-        self.i64_const(32);
-        self.op(0x88);
-        self.local_set(p2);
-        self.local_get(s2_slot);
-        self.i64_const(0xffff_ffff);
-        self.op(0x83);
-        self.local_set(l2);
-        self.i64_const(1);
-        self.local_set(valid);
-        self.op(0x0b); // end packed if
-        self.op(0x0b); // end header/packed if
-
-        self.local_get(valid);
         self.i64_const(0);
-        self.op(0x52); // valid != 0
+        self.op(0x52); // v1 && v2
         self.local_get(l1);
         self.local_get(l2);
         self.op(0x51); // l1 == l2
-        self.op(0x71);
-        self.local_get(l1);
-        self.i64_const(0);
-        self.op(0x59); // l1 >= 0
         self.op(0x71);
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
@@ -803,7 +823,7 @@ impl<'a> FnCodeBuilder<'a> {
         push_uleb(&mut self.code, 0);
         self.op(0x0b); // end loop
         self.op(0x0b); // end block
-        self.op(0x0b); // end valid && l1 == l2 if
+        self.op(0x0b); // end v1 && v2 && l1 == l2 if
 
         self.op(0x0b); // end outer s1 == s2 else
         self.local_get(res_slot);
@@ -1182,6 +1202,16 @@ impl<'a> FnCodeBuilder<'a> {
                 self.op(0x0b); // end block
                 self.local_get(out_slot);
             }
+            ExecExpr::StrEq { lhs, rhs } => {
+                let a_slot = self.alloc_anon_local();
+                let b_slot = self.alloc_anon_local();
+                self.emit_expr(lhs);
+                self.local_set(a_slot);
+                self.emit_expr(rhs);
+                self.local_set(b_slot);
+                self.emit_str_eq_i32(a_slot, b_slot);
+                self.op(0xad); // i64.extend_i32_u
+            }
             ExecExpr::FrameNew {
                 prev,
                 kind,
@@ -1215,9 +1245,37 @@ impl<'a> FnCodeBuilder<'a> {
         self.op(0x52); // i64.ne -> i32
     }
 
+    /// The `核误码` tag range when `expr` is a call to a budgeted kernel routine (one that takes a
+    /// `核预算`), whose `核误码` result must not be consumed as an ordinary value.
+    fn budgeted_err_range(&self, expr: &ExecExpr) -> Option<(i64, i64)> {
+        match expr {
+            ExecExpr::Call { callee, .. } if self.tables.budgeted_fns.contains(callee) => {
+                self.tables.kernel_err_tags
+            }
+            _ => None,
+        }
+    }
+
+    /// Emit `if lo <= v && v <= hi { return v }` for the value in `slot`: a `核误码` returned by a
+    /// budgeted call is handed to the caller unchanged instead of being read as a result.
+    fn emit_propagate_kernel_err(&mut self, slot: u32, (lo, hi): (i64, i64)) {
+        self.local_get(slot);
+        self.i64_const(lo);
+        self.op(0x59); // i64.ge_s
+        self.local_get(slot);
+        self.i64_const(hi);
+        self.op(0x57); // i64.le_s
+        self.op(0x71); // i32.and
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.local_get(slot);
+        self.op(0x0f); // return
+        self.op(0x0b); // end
+    }
+
     /// Emit a slice of statements with strictly net-zero stack effect.
     fn emit_stmts(&mut self, stmts: &[ExecStmt]) {
-        for st in stmts {
+        for (st_idx, st) in stmts.iter().enumerate() {
             match st {
                 ExecStmt::Let { name, expr } => {
                     if let ExecExpr::RecordLit { record, .. } = expr {
@@ -1227,12 +1285,18 @@ impl<'a> FnCodeBuilder<'a> {
                     self.emit_expr(expr);
                     self.local_set(slot);
                     self.assigned.insert(name.clone());
+                    if let Some(range) = self.budgeted_err_range(expr) {
+                        self.emit_propagate_kernel_err(slot, range);
+                    }
                 }
                 ExecStmt::Assign { target, expr } => {
                     let slot = self.local_slot(target);
                     self.emit_expr(expr);
                     self.local_set(slot);
                     self.assigned.insert(target.clone());
+                    if let Some(range) = self.budgeted_err_range(expr) {
+                        self.emit_propagate_kernel_err(slot, range);
+                    }
                 }
                 ExecStmt::AssignField { base, field, expr } => {
                     let base_expr = ExecExpr::Var(base.clone());
@@ -1342,12 +1406,36 @@ impl<'a> FnCodeBuilder<'a> {
                 }
                 ExecStmt::CallStmt(expr) => {
                     let fail_slot = self.local_slot("败");
-                    self.emit_expr(expr);
-                    self.i64_const(1);
-                    self.op(0x52); // i64.ne -> i32 (non-通(1) indicates failure)
-                    self.op(0xad); // i64.extend_i32_u -> i64
-                    self.local_set(fail_slot);
-                    self.assigned.insert(String::from("败"));
+                    // A budgeted call with no `若败…` handler written right after it propagates
+                    // its `核误码` at once; an explicit handler keeps the source's own reaction.
+                    let handled = matches!(
+                        stmts.get(st_idx + 1),
+                        Some(ExecStmt::IfElse { cond, .. }) if expr_reads_var(cond, "败")
+                    );
+                    let propagate = if handled {
+                        None
+                    } else {
+                        self.budgeted_err_range(expr)
+                    };
+                    if let Some(range) = propagate {
+                        let res_slot = self.alloc_anon_local();
+                        self.emit_expr(expr);
+                        self.local_set(res_slot);
+                        self.local_get(res_slot);
+                        self.i64_const(1);
+                        self.op(0x52); // i64.ne -> i32 (non-通(1) indicates failure)
+                        self.op(0xad); // i64.extend_i32_u -> i64
+                        self.local_set(fail_slot);
+                        self.assigned.insert(String::from("败"));
+                        self.emit_propagate_kernel_err(res_slot, range);
+                    } else {
+                        self.emit_expr(expr);
+                        self.i64_const(1);
+                        self.op(0x52); // i64.ne -> i32 (non-通(1) indicates failure)
+                        self.op(0xad); // i64.extend_i32_u -> i64
+                        self.local_set(fail_slot);
+                        self.assigned.insert(String::from("败"));
+                    }
                 }
                 ExecStmt::LoopContinue => {
                     if let Some(&(_, cont_d)) = self.loop_stack.last() {
@@ -1861,211 +1949,6 @@ impl<'a> FnCodeBuilder<'a> {
                     self.op(0x0f); // return r2
                     self.op(0x0b); // end if
                 }
-                ExecStmt::FiberPairStep { stack, left, right } => {
-                    self.note_local_read(FallbackKind::Var, stack);
-                    self.note_local_read(FallbackKind::Var, left);
-                    self.note_local_read(FallbackKind::Var, right);
-                    let stack_slot = self.local_slot(stack);
-                    let l_slot = self.local_slot(left);
-                    let r_slot = self.local_slot(right);
-                    let lt_slot = self.alloc_anon_local();
-                    let rt_slot = self.alloc_anon_local();
-                    let zero_slot = self.alloc_anon_local();
-                    self.i64_const(0);
-                    self.local_set(zero_slot);
-                    self.emit_load_tag(l_slot);
-                    self.local_set(lt_slot);
-                    self.emit_load_tag(r_slot);
-                    self.local_set(rt_slot);
-
-                    // 1. 异类: lt != rt -> return 0 (判否)
-                    self.local_get(lt_slot);
-                    self.local_get(rt_slot);
-                    self.op(0x52); // i64.ne
-                    self.op(0x04); // if (void)
-                    self.op(VOID_BLOCK);
-                    self.i64_const(0);
-                    self.op(0x0f); // return 0
-                    self.op(0x0b); // end if
-
-                    let tag_of = |name: &str| -> i64 {
-                        *self.tables.ctor_tags.get(name).unwrap_or(&-1)
-                    };
-                    let t_top = tag_of("顶纤");
-                    let t_cov = tag_of("覆粘纤");
-                    let t_wish = tag_of("愿许纤");
-                    let t_dom = tag_of("域属纤");
-                    let t_closed = tag_of("闭蕴纤");
-                    let t_quant = tag_of("量界纤");
-                    let t_write = tag_of("写隔纤");
-                    let t_all = tag_of("全合纤");
-                    let t_any = tag_of("任分纤");
-                    let t_ref = tag_of("细化纤");
-
-                    // 2. 同为顶纤 -> no-op (continues loop)
-                    self.local_get(lt_slot);
-                    self.i64_const(t_top);
-                    self.op(0x51);
-                    self.op(0x04); // if lt == 顶纤
-                    self.op(VOID_BLOCK);
-                    self.op(0x05); // else
-                    // 3. 1-field leaf (`覆粘纤` | `愿许纤`)
-                    self.local_get(lt_slot);
-                    self.i64_const(t_cov);
-                    self.op(0x51);
-                    self.local_get(lt_slot);
-                    self.i64_const(t_wish);
-                    self.op(0x51);
-                    self.op(0x72);
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    let f1_l = self.alloc_anon_local();
-                    let f1_r = self.alloc_anon_local();
-                    self.emit_checked_load(l_slot, 8);
-                    self.local_set(f1_l);
-                    self.emit_checked_load(r_slot, 8);
-                    self.local_set(f1_r);
-                    self.emit_str_eq_i32(f1_l, f1_r);
-                    self.op(0x45); // i32.eqz
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    self.i64_const(0);
-                    self.op(0x0f);
-                    self.op(0x0b);
-                    self.op(0x05); // else
-                    // 4. 2-field leaf (`域属纤` | `闭蕴纤` | `量界纤` | `写隔纤`)
-                    self.local_get(lt_slot);
-                    self.i64_const(t_dom);
-                    self.op(0x51);
-                    self.local_get(lt_slot);
-                    self.i64_const(t_closed);
-                    self.op(0x51);
-                    self.op(0x72);
-                    self.local_get(lt_slot);
-                    self.i64_const(t_quant);
-                    self.op(0x51);
-                    self.op(0x72);
-                    self.local_get(lt_slot);
-                    self.i64_const(t_write);
-                    self.op(0x51);
-                    self.op(0x72);
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    let s1_l = self.alloc_anon_local();
-                    let s1_r = self.alloc_anon_local();
-                    let s2_l = self.alloc_anon_local();
-                    let s2_r = self.alloc_anon_local();
-                    self.emit_checked_load(l_slot, 8);
-                    self.local_set(s1_l);
-                    self.emit_checked_load(r_slot, 8);
-                    self.local_set(s1_r);
-                    self.emit_checked_load(l_slot, 16);
-                    self.local_set(s2_l);
-                    self.emit_checked_load(r_slot, 16);
-                    self.local_set(s2_r);
-                    self.emit_str_eq_i32(s1_l, s1_r);
-                    self.emit_str_eq_i32(s2_l, s2_r);
-                    self.op(0x71); // i32.and
-                    self.op(0x45); // i32.eqz
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    self.i64_const(0);
-                    self.op(0x0f);
-                    self.op(0x0b);
-                    self.op(0x05); // else
-                    // 5. Array node (`全合纤` | `任分纤`)
-                    self.local_get(lt_slot);
-                    self.i64_const(t_all);
-                    self.op(0x51);
-                    self.local_get(lt_slot);
-                    self.i64_const(t_any);
-                    self.op(0x51);
-                    self.op(0x72);
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    let al = self.alloc_anon_local();
-                    let ar = self.alloc_anon_local();
-                    let ll = self.alloc_anon_local();
-                    let lr = self.alloc_anon_local();
-                    self.emit_checked_load(l_slot, 8);
-                    self.local_set(al);
-                    self.emit_checked_load(r_slot, 8);
-                    self.local_set(ar);
-                    self.emit_checked_load(al, 0);
-                    self.local_set(ll);
-                    self.emit_checked_load(ar, 0);
-                    self.local_set(lr);
-                    self.local_get(ll);
-                    self.local_get(lr);
-                    self.op(0x52); // ll != lr
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    self.i64_const(0);
-                    self.op(0x0f);
-                    self.op(0x0b);
-                    let k_idx = self.alloc_anon_local();
-                    let el_l = self.alloc_anon_local();
-                    let el_r = self.alloc_anon_local();
-                    self.local_get(ll);
-                    self.local_set(k_idx);
-                    self.op(0x02); // block
-                    self.op(VOID_BLOCK);
-                    self.op(0x03); // loop
-                    self.op(VOID_BLOCK);
-                    self.local_get(k_idx);
-                    self.i64_const(0);
-                    self.op(0x57); // <= 0
-                    self.op(0x0d);
-                    push_uleb(&mut self.code, 1);
-                    self.local_get(k_idx);
-                    self.i64_const(1);
-                    self.op(0x7d);
-                    self.local_set(k_idx);
-                    self.emit_array_get_slots(al, k_idx);
-                    self.local_set(el_l);
-                    self.emit_array_get_slots(ar, k_idx);
-                    self.local_set(el_r);
-                    let nf = self.emit_frame_new_slots(stack_slot, 0, el_l, el_r, zero_slot);
-                    self.local_get(nf);
-                    self.local_set(stack_slot);
-                    self.op(0x0c);
-                    push_uleb(&mut self.code, 0);
-                    self.op(0x0b); // end loop
-                    self.op(0x0b); // end block
-                    self.op(0x05); // else
-                    // 6. Refinement node (`细化纤`)
-                    self.local_get(lt_slot);
-                    self.i64_const(t_ref);
-                    self.op(0x51);
-                    self.op(0x04);
-                    self.op(VOID_BLOCK);
-                    let b_l = self.alloc_anon_local();
-                    let b_r = self.alloc_anon_local();
-                    let e_l = self.alloc_anon_local();
-                    let e_r = self.alloc_anon_local();
-                    self.emit_checked_load(l_slot, 8);
-                    self.local_set(b_l);
-                    self.emit_checked_load(r_slot, 8);
-                    self.local_set(b_r);
-                    self.emit_checked_load(l_slot, 16);
-                    self.local_set(e_l);
-                    self.emit_checked_load(r_slot, 16);
-                    self.local_set(e_r);
-                    let nf_e = self.emit_frame_new_slots(stack_slot, 0, e_l, e_r, zero_slot);
-                    self.local_get(nf_e);
-                    self.local_set(stack_slot);
-                    let nf_b = self.emit_frame_new_slots(stack_slot, 0, b_l, b_r, zero_slot);
-                    self.local_get(nf_b);
-                    self.local_set(stack_slot);
-                    self.op(0x05); // else: invalid constructor tag -> return 0 (判否)
-                    self.i64_const(0);
-                    self.op(0x0f);
-                    self.op(0x0b); // end 细化纤
-                    self.op(0x0b); // end 全合/任分
-                    self.op(0x0b); // end 2-field leaf
-                    self.op(0x0b); // end 1-field leaf
-                    self.op(0x0b); // end 顶纤
-                }
                 ExecStmt::Comment(_) | ExecStmt::NoOp(_) => {}
             }
         }
@@ -2179,6 +2062,36 @@ impl<'a> FnCodeBuilder<'a> {
     }
 }
 
+/// Whether `expr` reads the plain name `name` anywhere.
+fn expr_reads_var(expr: &ExecExpr, name: &str) -> bool {
+    match expr {
+        ExecExpr::Var(v) => v == name,
+        ExecExpr::IntLit(_) | ExecExpr::HeapTop | ExecExpr::ArrayNew(_) => false,
+        ExecExpr::FieldGet { base: e, .. }
+        | ExecExpr::Succ(e)
+        | ExecExpr::Not(e)
+        | ExecExpr::LoadU8(e)
+        | ExecExpr::LoadI64(e)
+        | ExecExpr::HeapAlloc(e)
+        | ExecExpr::CtorTagOf(e)
+        | ExecExpr::CtorFieldGet { base: e, .. }
+        | ExecExpr::ArrayLen(e)
+        | ExecExpr::ArrayPop(e) => expr_reads_var(e, name),
+        ExecExpr::BinOp { lhs, rhs, .. }
+        | ExecExpr::ArrayGet { arr: lhs, idx: rhs }
+        | ExecExpr::StrEq { lhs, rhs }
+        | ExecExpr::ArrayMapConstVal { src: lhs, val: rhs } => {
+            expr_reads_var(lhs, name) || expr_reads_var(rhs, name)
+        }
+        ExecExpr::Call { args, .. }
+        | ExecExpr::RecordLit { values: args, .. }
+        | ExecExpr::CtorApp { args, .. } => args.iter().any(|a| expr_reads_var(a, name)),
+        ExecExpr::FrameNew { prev, a0, a1, a2, .. } => {
+            [prev, a0, a1, a2].iter().any(|e| expr_reads_var(e, name))
+        }
+    }
+}
+
 fn build_const_i32_body(val: i32) -> Vec<u8> {
     let mut body = Vec::new();
     push_uleb(&mut body, 0);
@@ -2267,12 +2180,31 @@ pub fn emit_wasm32_module_traced(
         .get("文四编译")
         .and_then(|&(idx, arity)| if arity == 2 { Some(idx) } else { None });
 
+    let budgeted_fns: BTreeSet<String> = program
+        .exec_fns
+        .iter()
+        .filter(|f| f.params.iter().any(|(_, ty)| ty == "核预算"))
+        .map(|f| f.name.clone())
+        .collect();
+    let kernel_err_tags = program
+        .adts
+        .iter()
+        .find(|a| a.name == "核误码")
+        .and_then(|a| {
+            let lo = a.ctors.iter().map(|c| c.tag).min()?;
+            let hi = a.ctors.iter().map(|c| c.tag).max()?;
+            // Only a consecutive tag block can be tested as a range.
+            (hi - lo + 1 == a.ctors.len() as i64).then_some((lo, hi))
+        });
+
     let tables = EmitTables {
         fn_index,
         ctor_tags,
         ctor_arity,
         record_field_offsets,
         unique_field_offsets,
+        budgeted_fns,
+        kernel_err_tags,
     };
 
     // Deduplicate Type Section entries deterministically.

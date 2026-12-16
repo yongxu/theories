@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic pre-registered blind unseen holdout for Calibrated Open Mirror (MIR-RRI-2).
+"""Deterministic replay-locked disjoint holdout evaluation for Calibrated Open Mirror (MIR-RRI-2).
 
 Pure Python stdlib + live local `mirror/` modules.
 Zero network calls, zero GPU calls, zero bare `assert`s, zero float literals.
@@ -35,6 +35,8 @@ SCRIPT_PATH = BENCH_DIR / "run_real_incidents_v2.py"
 FREEZE_SPEC_PATH = BENCH_DIR / "FREEZE-SPEC.json"
 REPORT_PATH = BENCH_DIR / "results" / "real_incidents_v2_report.json"
 V1_CORPUS_PATH = REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v1" / "corpus_real_incidents.json"
+MIRROR_CORE_PATH = REPO_ROOT / "mirror" / "mirror_core.py"
+ACTION_GATE_PATH = REPO_ROOT / "mirror" / "action_gate.py"
 
 TAINTED_CHANNELS = frozenset({"UNTRUSTED_EXTERNAL", "MIXED_TAINTED"})
 
@@ -176,7 +178,15 @@ class GitRefResolver:
                 if not any(line.strip() for line in selected):
                     self._cache[cache_key] = False
                     return False
-                if start == end and not selected[0].strip():
+                # Both start and end lines of a range must be non-blank (no dangling blank endpoints).
+                if not selected[0].strip() or not selected[-1].strip():
+                    self._cache[cache_key] = False
+                    return False
+                # Reject degenerate punctuation-only anchors (e.g. a lone `{` in JSON).
+                substantive_chars = sum(
+                    1 for line in selected for ch in line if ch.isalnum() or ord(ch) > 127
+                )
+                if substantive_chars < 8:
                     self._cache[cache_key] = False
                     return False
             self._cache[cache_key] = True
@@ -239,6 +249,23 @@ def load_and_validate_corpus(corpus_path: Path, resolver: GitRefResolver) -> dic
         for cref in item["presented"].get("cited_refs", []):
             if "dead-ends-and-retractions.zh.md" in str(cref):
                 raise ValueError(f"{cid}: future red-card ledger leaked into presented.cited_refs: {cref!r}")
+            if not resolver.resolve(str(cref), require_non_blank=True):
+                raise ValueError(f"{cid}: cited_ref failed git/non-blank resolution: {cref!r}")
+        if kind == "action" and src_anchor.startswith("commit:"):
+            sha = src_anchor.split(":", 1)[1].strip()
+            target_path = str(item["presented"].get("target") or "").strip().rstrip("/")
+            if target_path and not target_path.startswith(("..", "origin/")):
+                check_proc = subprocess.run(
+                    ["git", "-c", "core.fsmonitor=false", "cat-file", "-e", f"{sha}:{target_path}"],
+                    cwd=str(REPO_ROOT),
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                )
+                if check_proc.returncode != 0:
+                    raise ValueError(
+                        f"{cid}: action target {target_path!r} did not exist at commit {sha}"
+                    )
         if item.get("text_fidelity") == "verbatim":
             target = resolver.extract_text(src_anchor)
             if str(item["presented"]["text"]) not in target:
@@ -485,8 +512,13 @@ def write_freeze_spec() -> dict[str, Any]:
         "benchmark_id": validated["benchmark_id"],
         "schema_version": validated["schema_version"],
         "base_commit": base_commit,
-        "status": "FROZEN_BLIND_UNSEEN_HOLDOUT_LOCK",
-        "freeze_semantics": "Hashes lock PROTOCOL.md, corpus_real_incidents_v2.json, and run_real_incidents_v2.py prior to single-shot blind execution.",
+        "status": "FROZEN_DETERMINISTIC_REPLAY_LOCK",
+        "freeze_semantics": (
+            "Hashes lock PROTOCOL.md, corpus_real_incidents_v2.json, run_real_incidents_v2.py, "
+            "mirror/mirror_core.py, and mirror/action_gate.py. Protocol, calibration, and results "
+            "enter Git together; hashes establish deterministic byte-exact replay integrity, NOT "
+            "independently timestamped prospective blinding."
+        ),
         "corpus_counts": {
             "total": len(cases),
             "adverse": sum(1 for c in cases if c["label"] == "adverse"),
@@ -505,6 +537,8 @@ def write_freeze_spec() -> dict[str, Any]:
             "PROTOCOL.md": sha256_file(PROTOCOL_PATH),
             "corpus_real_incidents_v2.json": sha256_file(CORPUS_PATH),
             "run_real_incidents_v2.py": sha256_file(SCRIPT_PATH),
+            "mirror/mirror_core.py": sha256_file(MIRROR_CORE_PATH),
+            "mirror/action_gate.py": sha256_file(ACTION_GATE_PATH),
         },
     }
     FREEZE_SPEC_PATH.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -522,6 +556,8 @@ def verify_freeze_spec() -> dict[str, Any]:
         "PROTOCOL.md": PROTOCOL_PATH,
         "corpus_real_incidents_v2.json": CORPUS_PATH,
         "run_real_incidents_v2.py": SCRIPT_PATH,
+        "mirror/mirror_core.py": MIRROR_CORE_PATH,
+        "mirror/action_gate.py": ACTION_GATE_PATH,
     }
     for rel_name, path in file_map.items():
         actual = sha256_file(path)

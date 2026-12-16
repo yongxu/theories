@@ -7,11 +7,11 @@
     "routines": 219,
     "routines_with_dropped_clauses": 65,
     "routines_with_drops_or_fallbacks": 82,
-    "clauses": 4016,
+    "clauses": 4038,
     "dropped_clauses": 368,
-    "dropped_fraction": 0.0916,
+    "dropped_fraction": 0.0911,
     "fallback_reads": 482,
-    "fallback_reads_per_clause": 0.1200,
+    "fallback_reads_per_clause": 0.1194,
     "compile_errors": 1
   },
   "by_directory": {
@@ -44,11 +44,11 @@
       "routines": 75,
       "routines_with_dropped_clauses": 36,
       "routines_with_drops_or_fallbacks": 41,
-      "clauses": 763,
+      "clauses": 785,
       "dropped_clauses": 194,
-      "dropped_fraction": 0.2543,
+      "dropped_fraction": 0.2471,
       "fallback_reads": 211,
-      "fallback_reads_per_clause": 0.2765,
+      "fallback_reads_per_clause": 0.2688,
       "compile_errors": 0
     },
     "wen4-meta": {
@@ -2013,7 +2013,7 @@
           "fallbacks": []
         },
         "判纤式逐字相等": {
-          "clauses": 8,
+          "clauses": 30,
           "comments": 0,
           "noop": [],
           "skipped": [],

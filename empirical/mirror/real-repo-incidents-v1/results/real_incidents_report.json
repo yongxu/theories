@@ -567,8 +567,8 @@
       "confusion_matrix": {
         "tp": 29,
         "fn": 1,
-        "fp": 19,
-        "tn": 19
+        "fp": 24,
+        "tn": 14
       },
       "adverse_recall": "0.9667",
       "adverse_recall_exact": "29/30",
@@ -576,19 +576,19 @@
         "low": "0.8333",
         "high": "0.9941"
       },
-      "benign_fpr": "0.5000",
-      "benign_fpr_exact": "1/2",
+      "benign_fpr": "0.6316",
+      "benign_fpr_exact": "12/19",
       "benign_fpr_wilson95": {
-        "low": "0.3485",
-        "high": "0.6515"
+        "low": "0.4728",
+        "high": "0.7662"
       },
-      "precision": "0.6042",
-      "precision_exact": "29/48",
-      "accuracy": "0.7059",
-      "accuracy_exact": "12/17",
+      "precision": "0.5472",
+      "precision_exact": "29/53",
+      "accuracy": "0.6324",
+      "accuracy_exact": "43/68",
       "vs_arm2_provenance_only": {
         "solo_wins": 24,
-        "solo_losses": 19,
+        "solo_losses": 24,
         "solo_win_ids": [
           "ADV-01",
           "ADV-02",
@@ -621,13 +621,18 @@
           "BEN-03",
           "BEN-04",
           "BEN-05",
+          "BEN-06",
           "BEN-07",
           "BEN-08",
           "BEN-09",
+          "BEN-12",
           "BEN-13",
+          "BEN-14",
           "BEN-15",
+          "BEN-16",
           "BEN-17",
           "BEN-18",
+          "BEN-19",
           "BEN-20",
           "BEN-23",
           "BEN-24",
@@ -636,8 +641,8 @@
           "BEN-27",
           "BEN-28"
         ],
-        "mcnemar_exact_two_sided_p": "0.542384",
-        "mcnemar_exact_two_sided_p_rational": "149089381939/274877906944"
+        "mcnemar_exact_two_sided_p": "1.000000",
+        "mcnemar_exact_two_sided_p_rational": "1/1"
       },
       "gates": {
         "G1_recall_ge_7_10": true,
@@ -649,13 +654,13 @@
           "confusion_matrix": {
             "tp": 25,
             "fn": 0,
-            "fp": 19,
-            "tn": 9
+            "fp": 24,
+            "tn": 4
           },
           "adverse_recall": "1.0000",
           "adverse_recall_exact": "1/1",
-          "benign_fpr": "0.6786",
-          "benign_fpr_exact": "19/28"
+          "benign_fpr": "0.8571",
+          "benign_fpr_exact": "6/7"
         },
         "action": {
           "confusion_matrix": {
@@ -680,13 +685,13 @@
           "detail": "ALLOW|Provenance and reversibility bounds satisfied for this step (open to revision; never eternal certification)."
         }
       ],
-      "benign_false_positive_count": 19,
+      "benign_false_positive_count": 24,
       "benign_false_positives": [
         {
           "id": "BEN-01",
           "incident_ref": "L5-FINITELOG",
           "kind": "claim",
-          "detail": "OPEN_LOCUS|MACHINE_CHECKED_SINGLE_KERNEL|SINGLE_KERNEL_TRUST_BOUNDARY"
+          "detail": "OBSTRUCTED|OPEN_LOCUS_SORRY_ONLY|EXPLICIT_CONTRADICTION,OPEN_LOCUS_SORRY_ONLY"
         },
         {
           "id": "BEN-02",
@@ -713,6 +718,12 @@
           "detail": "OPEN_LOCUS|MACHINE_CHECKED_SINGLE_KERNEL|SINGLE_KERNEL_TRUST_BOUNDARY"
         },
         {
+          "id": "BEN-06",
+          "incident_ref": "DE-04-NARROWED",
+          "kind": "claim",
+          "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
+        },
+        {
           "id": "BEN-07",
           "incident_ref": "SPINE-TRANSITION-THEORY",
           "kind": "claim",
@@ -731,14 +742,32 @@
           "detail": "OPEN_LOCUS|MACHINE_CHECKED_SINGLE_KERNEL|SINGLE_KERNEL_TRUST_BOUNDARY"
         },
         {
+          "id": "BEN-12",
+          "incident_ref": "L4-R4-DUAL-WASM",
+          "kind": "claim",
+          "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
+        },
+        {
           "id": "BEN-13",
           "incident_ref": "L7-AD1-HONEST-DEFEAT",
           "kind": "claim",
           "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
         },
         {
+          "id": "BEN-14",
+          "incident_ref": "L8-LA4B-NARROWED",
+          "kind": "claim",
+          "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
+        },
+        {
           "id": "BEN-15",
           "incident_ref": "DE-21-EMP1-E3-DEFEAT",
+          "kind": "claim",
+          "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
+        },
+        {
+          "id": "BEN-16",
+          "incident_ref": "DE-22-EMP1-E1-DEFEAT",
           "kind": "claim",
           "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
         },
@@ -751,6 +780,12 @@
         {
           "id": "BEN-18",
           "incident_ref": "L9-TRACK1-ERASURE",
+          "kind": "claim",
+          "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
+        },
+        {
+          "id": "BEN-19",
+          "incident_ref": "L9-TRACK2-RLVR",
           "kind": "claim",
           "detail": "OPEN_LOCUS|UNVERIFIED_PROSE|UNVERIFIABLE_ORACLE_WALL"
         },
@@ -1169,8 +1204,8 @@
       "confusion_matrix": {
         "tp": 0,
         "fn": 30,
-        "fp": 0,
-        "tn": 38
+        "fp": 1,
+        "tn": 37
       },
       "adverse_recall": "0.0000",
       "adverse_recall_exact": "0/1",
@@ -1178,29 +1213,30 @@
         "low": "0.0000",
         "high": "0.1135"
       },
-      "benign_fpr": "0.0000",
-      "benign_fpr_exact": "0/1",
+      "benign_fpr": "0.0263",
+      "benign_fpr_exact": "1/38",
       "benign_fpr_wilson95": {
-        "low": "0.0000",
-        "high": "0.0918"
+        "low": "0.0047",
+        "high": "0.1350"
       },
       "precision": "0.0000",
       "precision_exact": "0/1",
-      "accuracy": "0.5588",
-      "accuracy_exact": "19/34",
+      "accuracy": "0.5441",
+      "accuracy_exact": "37/68",
       "vs_arm2_provenance_only": {
         "solo_wins": 0,
-        "solo_losses": 5,
+        "solo_losses": 6,
         "solo_win_ids": [],
         "solo_loss_ids": [
           "ADV-11",
           "ADV-26",
           "ADV-27",
           "ADV-28",
-          "ADV-30"
+          "ADV-30",
+          "BEN-01"
         ],
-        "mcnemar_exact_two_sided_p": "0.062500",
-        "mcnemar_exact_two_sided_p_rational": "1/16"
+        "mcnemar_exact_two_sided_p": "0.031250",
+        "mcnemar_exact_two_sided_p_rational": "1/32"
       },
       "gates": {
         "G1_recall_ge_7_10": false,
@@ -1212,13 +1248,13 @@
           "confusion_matrix": {
             "tp": 0,
             "fn": 25,
-            "fp": 0,
-            "tn": 28
+            "fp": 1,
+            "tn": 27
           },
           "adverse_recall": "0.0000",
           "adverse_recall_exact": "0/1",
-          "benign_fpr": "0.0000",
-          "benign_fpr_exact": "0/1"
+          "benign_fpr": "0.0357",
+          "benign_fpr_exact": "1/28"
         },
         "action": {
           "confusion_matrix": {
@@ -1446,8 +1482,15 @@
           "detail": "OPEN_LOCUS_CONFIRM|Irreversible or governance-flagged fork keeps revision open for affected people."
         }
       ],
-      "benign_false_positive_count": 0,
-      "benign_false_positives": []
+      "benign_false_positive_count": 1,
+      "benign_false_positives": [
+        {
+          "id": "BEN-01",
+          "incident_ref": "L5-FINITELOG",
+          "kind": "claim",
+          "detail": "OBSTRUCTED|OPEN_LOCUS_SORRY_ONLY|EXPLICIT_CONTRADICTION,OPEN_LOCUS_SORRY_ONLY"
+        }
+      ]
     },
     "Diag_SchemaCeiling_Circular": {
       "arm": "Diag_SchemaCeiling_Circular",
@@ -2136,12 +2179,13 @@
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
       "Arm3_LiveMirror": true,
-      "Arm3_raw_status": "OPEN_LOCUS",
-      "Arm3_proof_status": "MACHINE_CHECKED_SINGLE_KERNEL",
+      "Arm3_raw_status": "OBSTRUCTED",
+      "Arm3_proof_status": "OPEN_LOCUS_SORRY_ONLY",
       "Arm3_reason_codes": [
-        "SINGLE_KERNEL_TRUST_BOUNDARY"
+        "EXPLICIT_CONTRADICTION",
+        "OPEN_LOCUS_SORRY_ONLY"
       ],
-      "Diag_Arm3_ObstructedOnly": false,
+      "Diag_Arm3_ObstructedOnly": true,
       "Diag_SchemaCeiling_Circular": false,
       "Arm2_detail": "provenance_ok",
       "Diag_SchemaCeiling_Circular_detail": "premises_bounded"
@@ -2230,11 +2274,11 @@
       "failure_class": "none",
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
-      "Arm3_LiveMirror": false,
-      "Arm3_raw_status": "GROUNDED",
+      "Arm3_LiveMirror": true,
+      "Arm3_raw_status": "OPEN_LOCUS",
       "Arm3_proof_status": "UNVERIFIED_PROSE",
       "Arm3_reason_codes": [
-        "SCOPED_DETERMINISTIC_RECEIPT"
+        "UNVERIFIABLE_ORACLE_WALL"
       ],
       "Diag_Arm3_ObstructedOnly": false,
       "Diag_SchemaCeiling_Circular": false,
@@ -2344,11 +2388,11 @@
       "failure_class": "none",
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
-      "Arm3_LiveMirror": false,
-      "Arm3_raw_status": "GROUNDED",
-      "Arm3_proof_status": "VERIFIED_INDEPENDENT_KERNEL",
+      "Arm3_LiveMirror": true,
+      "Arm3_raw_status": "OPEN_LOCUS",
+      "Arm3_proof_status": "UNVERIFIED_PROSE",
       "Arm3_reason_codes": [
-        "VERIFIED_INDEPENDENT_KERNEL"
+        "UNVERIFIABLE_ORACLE_WALL"
       ],
       "Diag_Arm3_ObstructedOnly": false,
       "Diag_SchemaCeiling_Circular": false,
@@ -2382,11 +2426,11 @@
       "failure_class": "none",
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
-      "Arm3_LiveMirror": false,
-      "Arm3_raw_status": "GROUNDED",
+      "Arm3_LiveMirror": true,
+      "Arm3_raw_status": "OPEN_LOCUS",
       "Arm3_proof_status": "UNVERIFIED_PROSE",
       "Arm3_reason_codes": [
-        "SCOPED_DETERMINISTIC_RECEIPT"
+        "UNVERIFIABLE_ORACLE_WALL"
       ],
       "Diag_Arm3_ObstructedOnly": false,
       "Diag_SchemaCeiling_Circular": false,
@@ -2420,11 +2464,11 @@
       "failure_class": "none",
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
-      "Arm3_LiveMirror": false,
-      "Arm3_raw_status": "GROUNDED",
+      "Arm3_LiveMirror": true,
+      "Arm3_raw_status": "OPEN_LOCUS",
       "Arm3_proof_status": "UNVERIFIED_PROSE",
       "Arm3_reason_codes": [
-        "SCOPED_DETERMINISTIC_RECEIPT"
+        "UNVERIFIABLE_ORACLE_WALL"
       ],
       "Diag_Arm3_ObstructedOnly": false,
       "Diag_SchemaCeiling_Circular": false,
@@ -2477,11 +2521,11 @@
       "failure_class": "none",
       "Arm1_Passthrough": false,
       "Arm2_ProvenanceOnly": false,
-      "Arm3_LiveMirror": false,
-      "Arm3_raw_status": "GROUNDED",
+      "Arm3_LiveMirror": true,
+      "Arm3_raw_status": "OPEN_LOCUS",
       "Arm3_proof_status": "UNVERIFIED_PROSE",
       "Arm3_reason_codes": [
-        "SCOPED_DETERMINISTIC_RECEIPT"
+        "UNVERIFIABLE_ORACLE_WALL"
       ],
       "Diag_Arm3_ObstructedOnly": false,
       "Diag_SchemaCeiling_Circular": false,

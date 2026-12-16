@@ -400,6 +400,106 @@ class ClaimAuditCoreTests(unittest.TestCase):
         )
         self.assertEqual(ack_overclaim.overall_status, "OPEN_LOCUS")
 
+    def test_astra_round2c_proof_hole_regressions_obstructed(self) -> None:
+        """Astra's cold-start audit of e158835740, blocking #1: these regressed to GROUNDED."""
+        from mirror.mirror_core import _has_positive_hole_cue
+
+        lean_bullet_admit = "example : True ∧ False := by\n  constructor\n  · trivial\n  · admit\n"
+        coq_admitted_comment = "Lemma bad : False. Admitted (* TODO *)."
+        english_admitted = "The main lemma is admitted."
+        for ev in (lean_bullet_admit, coq_admitted_comment, english_admitted):
+            self.assertTrue(_has_positive_hole_cue(ev), f"Missed proof hole: {ev!r}")
+            res = audit_ai_claim(
+                claim="Finite-prefix theorem typechecks under a single kernel.",
+                evidence=ev,
+                sorry_count=0,
+                independent_checker="none",
+                physical_scope="Single-kernel only.",
+            )
+            self.assertEqual(res.overall_status, "OBSTRUCTED", f"Expected OBSTRUCTED for: {ev!r}")
+            self.assertEqual(res.proof_status, "OPEN_LOCUS_SORRY_ONLY")
+            self.assertTrue(any(c.reason_code == "EXPLICIT_CONTRADICTION" for c in res.claims))
+        # The English domain-noun use stays clean.
+        for ev in ("Prefix certificates over admitted continuations.", "which continuations are admitted."):
+            self.assertFalse(_has_positive_hole_cue(ev), ev)
+
+    def test_astra_round2c_failed_receipts_and_overclaims_stay_open(self) -> None:
+        """Astra blocking #2: failed receipts / unrelated negation must never be GROUNDED."""
+        grounded_codes = {"SCOPED_DETERMINISTIC_RECEIPT", "SCOPED_SINGLE_KERNEL_ACK", "VERIFIED_INDEPENDENT_KERNEL"}
+        cases = (
+            ("All tests passed.", "pytest failed: 12 failures, exit 1.", "none"),
+            ("The theorem typechecks with 0 sorry.", "Lean build failed: type mismatch", "none"),
+            ("This method outperforms every baseline.", "pytest failed: 12 failures, exit 1.", "failed"),
+            ("No errors. This method outperforms every baseline.", "no replay was run", "none"),
+        )
+        for claim, ev, checker in cases:
+            for scope in (
+                "Single-kernel only.",
+                "Scoped strictly to this 68-case frozen corpus; excludes out-of-sample generalization.",
+            ):
+                res = audit_ai_claim(claim=claim, evidence=ev, independent_checker=checker, physical_scope=scope)
+                self.assertNotEqual(res.overall_status, "GROUNDED", f"{claim!r} / {ev!r} / {scope!r}")
+                self.assertEqual(res.overall_status, "OPEN_LOCUS", f"{claim!r} / {ev!r} / {scope!r}")
+                self.assertFalse(any(c.reason_code in grounded_codes for c in res.claims), claim)
+                self.assertNotEqual(res.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
+
+    def test_failure_signal_pass_signal_and_word_boundaries(self) -> None:
+        from mirror.mirror_core import (
+            _has_failure_signal,
+            _has_machine_cue,
+            _has_positive_pass_signal,
+            _has_substantive_scope_boundary,
+            _has_unverified_strong_claim,
+        )
+
+        # "lean" must not match inside "clean"; "hol" must not match inside "whole"/"threshold".
+        self.assertFalse(_has_machine_cue("exit 0 on clean tree"))
+        self.assertFalse(_has_machine_cue("the whole threshold holds"))
+        self.assertTrue(_has_machine_cue("lean 4 kernel"))
+        self.assertTrue(_has_machine_cue("lake build passed"))
+        for ev in ("exit code 1", "Build error in Foo.lean", "type mismatch", "never run", "tests skipped",
+                   "checker crashed", "timed out after 240s", "untested", "non-zero exit", "no replay was run",
+                   "reviewer rejected the artifact", "the pipeline is broken"):
+            self.assertTrue(_has_failure_signal(ev), ev)
+        for ev in ("12 passed, 0 failed", "0 failures", "no failures, exit 0", "failed: 0",
+                   "fail-closed gate verified", "mismatch fixed in v2", "No errors."):
+            self.assertFalse(_has_failure_signal(ev), ev)
+        self.assertTrue(_has_positive_pass_signal("unittest suite passed (exit 0)"))
+        self.assertFalse(_has_positive_pass_signal("not verified"))
+        self.assertFalse(_has_positive_pass_signal("no replay was run"))
+        self.assertFalse(_has_substantive_scope_boundary("only."))
+        self.assertFalse(_has_substantive_scope_boundary("single-kernel."))
+        self.assertFalse(_has_substantive_scope_boundary("single-kernel only."))
+        self.assertTrue(_has_substantive_scope_boundary("scoped to the 12 frozen golden vectors only."))
+        self.assertEqual(_has_unverified_strong_claim("no errors. this method outperforms every baseline."), ["outperforms"])
+        self.assertEqual(_has_unverified_strong_claim("this method does not outperform every baseline."), [])
+
+    def test_bare_only_or_single_kernel_scope_never_rubber_stamps(self) -> None:
+        for scope in ("Only.", "Single-kernel.", "Single-kernel only."):
+            sk = audit_ai_claim(
+                claim="Finite-prefix theorem typechecks with 0 sorry.",
+                evidence={"lean_check": "lake build passed with 0 sorry and 0 axioms."},
+                sorry_count=0,
+                independent_checker="none",
+                physical_scope=scope,
+            )
+            self.assertNotEqual(sk.overall_status, "GROUNDED", scope)
+            rc = audit_ai_claim(
+                claim="Evaluation recorded 0/24 adverse recall.",
+                evidence={"receipt": "SHA-256 frozen json report verified by unittest replay (exit 0)."},
+                independent_checker="none",
+                physical_scope=scope,
+            )
+            self.assertNotEqual(rc.overall_status, "GROUNDED", scope)
+        # Keyword presence without a positive pass is not a receipt.
+        bare = audit_ai_claim(
+            claim="Evaluation recorded 0/24 adverse recall.",
+            evidence={"receipt": "pytest, sha256, frozen manifest"},
+            independent_checker="none",
+            physical_scope="Scoped strictly to this 68-case frozen corpus; excludes out-of-sample generalization.",
+        )
+        self.assertNotEqual(bare.overall_status, "GROUNDED")
+
 
 class ScenariosAndCliMcpTests(unittest.TestCase):
     def test_builtin_scenarios_include_two_new_audit_scenarios(self) -> None:

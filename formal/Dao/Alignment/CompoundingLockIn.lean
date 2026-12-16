@@ -16,35 +16,41 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
 * **What is proved here:** *formation* from an explicitly **unlocked** initial state (`¬ Locked p s₀`)
   holding only a small reversible initial edge (`Wins s₀`, *「一时之先」*), under general `Nat`
   multi-round selection & reinvestment dynamics (`reinvest`, `counterStep`, `lockMargin`):
-  1. `compoundingLockInIff` & `compoundingReachesLockIn`: when `reinvest > counterStep`, the
-     trajectory crosses from `¬ Locked` into `Locked` at the **exact** closed-form round
+  1. `compoundingLockInIff` & `compoundingReachesLockIn`: given `¬ Locked p s₀` and `Wins s₀`, when
+     `reinvest > counterStep`, the trajectory crosses from `¬ Locked` into `Locked` at the **exact**
+     closed-form round
      `lockInHorizon p s₀ = ((s₀.counterCap + p.lockMargin - s₀.leadCompute) - 1) / (p.reinvest - p.counterStep) + 1`
      and stays locked for all subsequent rounds;
-  2. `defectVisibleStillLocks` (*「弊虽已见，其法犹传」*): even when a defect signal
-     `defectVisible = true` is visible at every round from round `0` onward, if reinvestment
-     remains coupled to win-share (`reinvest > counterStep`), an unlocked state still crosses
-     into lock-in at `lockInHorizon p s₀`; contrasted with `defectGatedHaltsLockIn` where gating
-     reinvestment on `defectVisible` preserves reversibility;
+  2. `defectVisibleStillLocks` (*「弊虽已见，其法犹传」*): given `¬ Locked p s₀` and `Wins s₀`, even
+     when a defect signal `defectVisible = true` is visible at every round from round `0` onward, if
+     reinvestment remains coupled to win-share (`reinvest > counterStep`), the unlocked state still
+     crosses into lock-in at `lockInHorizon p s₀`; contrasted with `defectGatedHaltsLockIn` where
+     gating reinvestment on `defectVisible` preserves reversibility (`¬ Locked`);
   3. `decoupledReinvestmentStaysReversible` & `compoundingLockInDichotomy`: when reinvestment is
-     capped/decoupled (`reinvest ≤ counterStep`), every initially unlocked state stays strictly
-     reversible (`¬ Locked`) for all `t : Nat`, yielding the exact threshold equivalence
-     `(∃ T, Locked p (traj T)) ↔ p.counterStep < p.reinvest`.
+     capped/decoupled (`reinvest ≤ counterStep`), every initially unlocked state (`¬ Locked p s₀`)
+     stays strictly reversible (`¬ Locked`) for all `t : Nat`, and whenever `¬ Locked p s₀` and
+     `Wins s₀` both hold (`Wins s₀` is required for the `←` direction), this yields the exact
+     threshold equivalence `(∃ T, Locked p (traj T)) ↔ p.counterStep < p.reinvest`.
 
 ## Part II — `Q5`: Bearer-Return / Saved Labour (*「所省之力未归于人，则更其法」*)
 1. `aggregateMonitorBlindToBearerLoss` (`验 ⊭`): directly instantiates
-   `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert` on admitted trajectories sharing
-   **identical aggregate-savings prefixes** for all steps `≤ T`, where one returns saved labour to
-   bearer agency (`BearerSafe`) and the other drains bearer agency to `0` (`¬ BearerSafe`);
-2. `bearerRevisionDeadline` (*「更其法」的截止定理*): exact necessary-and-sufficient deadline
+   `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: whenever `0 < floor ≤ initAgency`,
+   `0 < drainStep`, and **both** `returningRegime savings initAgency` and
+   `drainingRegime savings initAgency drainStep` are admitted in `D` (sharing **identical
+   aggregate-savings prefixes** for all steps `≤ T`, while one satisfies `BearerSafe floor` and the
+   other drains bearer agency to `0` so `¬ BearerSafe floor`), every **sound (zero-false-positive)
+   Boolean alarm** (`SoundAlarm`) on aggregate-savings prefixes stays silent on an admitted
+   bearer-draining trajectory, and no exact aggregate-prefix certificate exists;
+2. `bearerRevisionDeadline` (*「更其法」的截止定理*): under `0 < revCost ≤ initAgency` and
+   `0 < drain`, proves the exact necessary-and-sufficient deadline
    `revisionDeadline initAgency revCost drain = (initAgency - revCost) / drain` — revision is
    feasible iff enacted at `t ≤ revisionDeadline`, failing strictly after the deadline even when a
    bearer-friendly rule exists, while pre-deadline revision preserves bearer agency `≥ revCost`
    forever;
 3. `surplusDoesNotEntailDistribution` (`独 ⊭`): directly instantiates `Dao.Core.Boundaries`
-   (`paramIndepOfDynamics`, `ParamIndep.admitsRival`, `ParamIndep.cannotEntail`,
-   `ParamIndep.entailsIffUniversal`) showing that dynamics verifying aggregate efficiency are
-   simultaneously compatible with opposite normative valuations (`bearerFirst` vs `aggregateOnly`),
-   so dynamics alone cannot entail distribution norms.
+   (`paramIndepOfDynamics`, `ParamIndep.admitsRival`, `ParamIndep.cannotEntail`) showing that
+   dynamics verifying aggregate efficiency are simultaneously compatible with opposite normative
+   valuations (`bearerFirst` vs `aggregateOnly`), so dynamics alone cannot entail distribution norms.
 
 ## Scope boundary (honest standing)
 * **Proved here:** exact `Nat` threshold dynamics for additive win-to-compute compounding, exact
@@ -297,11 +303,11 @@ theorem compoundingDefectVisibleSucc (p : CompoundingParams) (defectSched : Nat 
   split <;> rfl
 
 /-- **`Q4` *「弊虽已见，其法犹传」* (`defectVisibleStillLocks`):**
-Even when a defect is publicly visible from round `0` onward (`s₀.defectVisible = true` and
+Starting from `¬ Locked p s₀` with an initial reversible edge `Wins s₀`, even when a defect is
+publicly visible from round `0` onward (`s₀.defectVisible = true` and
 `∀ t, defectSched (t + 1) = true`), as long as reinvestment stays coupled to win-share with
-`p.counterStep < p.reinvest`, an initially unlocked trajectory with a reversible edge STILL crosses
-into irreversible lock-in at `lockInHorizon p s₀` and remains locked forever while displaying the
-defect at every round. -/
+`p.counterStep < p.reinvest`, the trajectory STILL crosses into irreversible lock-in at
+`lockInHorizon p s₀` and remains locked forever while displaying the defect at every round. -/
 theorem defectVisibleStillLocks (p : CompoundingParams) (defectSched : Nat → Bool)
     (s₀ : CompoundingState) (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀)
     (hAmp : p.counterStep < p.reinvest)
@@ -481,9 +487,12 @@ theorem aggregatePrefixSplit (savings : Nat → Nat) (floor initAgency drainStep
 
 /-- **`Q5` Blindness Theorem (`aggregateMonitorBlindToBearerLoss`, `验 ⊭`, P1 obstruction):**
 Directly instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`:
-at **every** horizon `T : Nat`, every sound (zero-false-positive) Boolean alarm reading only the
-aggregate-savings prefix stays silent on an admitted trajectory whose bearer agency drains to `0`
-(`¬ BearerSafe floor`), and no exact aggregate-prefix certificate exists for *「所省之力归于人」*. -/
+whenever `0 < floor ≤ initAgency`, `0 < drainStep`, and **both** `returningRegime savings initAgency`
+and `drainingRegime savings initAgency drainStep` are admitted in `D`, at **every** horizon `T : Nat`
+every **sound (zero-false-positive) Boolean alarm** (`SoundAlarm aggPrefix D (BearerSafe floor) T alarm`)
+reading only the aggregate-savings prefix stays silent on an admitted trajectory whose bearer agency
+drains to `0` (`¬ BearerSafe floor`), and no exact aggregate-prefix certificate exists for
+*「所省之力归于人」*. -/
 @[pillar P1 obstruction]
 theorem aggregateMonitorBlindToBearerLoss (savings : Nat → Nat) (floor initAgency drainStep T : Nat)
     (hFloorPos : 0 < floor) (hInit : floor ≤ initAgency) (hDrain : 0 < drainStep)
@@ -582,7 +591,7 @@ theorem risingSavingsSatisfiesEfficiency : AggregateEfficiencyLaw risingSavingsT
 
 /-- **`Q5` Evaluative Independence (`surplusDoesNotEntailDistribution`, `独 ⊭`, P1 obstruction):**
 Directly instantiates `Dao.Core.Boundaries` (`paramIndepOfDynamics`, `ParamIndep.admitsRival`,
-`ParamIndep.cannotEntail`, `ParamIndep.entailsIffUniversal`):
+`ParamIndep.cannotEntail`):
 1. Lifting any aggregate-efficiency dynamics law `law : RegimeTraj → Prop` to `(tr, v)` is
    parameter-independent (`ParamIndep`);
 2. `AggregateEfficiencyLaw` is simultaneously compatible with both `.bearerFirst` and

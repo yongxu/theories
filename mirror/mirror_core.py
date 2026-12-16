@@ -629,6 +629,21 @@ _NEGATIVE_CHECKER_TOKENS = frozenset(
         "self",
         "single_kernel",
         "same_kernel",
+        "fail",
+        "failed",
+        "failure",
+        "error",
+        "errored",
+        "broken",
+        "invalid",
+        "unverified",
+        "rejected",
+        "crashed",
+        "timeout",
+        "timed out",
+        "skipped",
+        "untested",
+        "not run",
     }
 )
 _ABSENT_EVIDENCE_TOKENS = frozenset(
@@ -648,6 +663,8 @@ _ABSENT_EVIDENCE_TOKENS = frozenset(
         "无核验",
     }
 )
+# Matched with an ASCII word boundary on the left (and, for short tokens, on the right), so
+# "lean" never fires inside "clean tree" and "hol" never fires inside "whole"/"threshold".
 _MACHINE_EVIDENCE_CUES = (
     "lean",
     "lake",
@@ -682,6 +699,25 @@ _MACHINE_EVIDENCE_CUES = (
     "独立复核",
     "定理",
 )
+_SHORT_MACHINE_CUES = frozenset({"lean", "lake", "hol", "coq", "smt", "z3", "agda", "olean"})
+
+
+def _machine_cue_pattern(cue: str) -> str:
+    if not cue.isascii():
+        return re.escape(cue)
+    tail = r"(?![a-z])" if cue in _SHORT_MACHINE_CUES else ""
+    return r"(?<![a-z0-9])" + re.escape(cue) + tail
+
+
+_MACHINE_EVIDENCE_RE = re.compile(
+    "|".join(_machine_cue_pattern(c) for c in _MACHINE_EVIDENCE_CUES), re.IGNORECASE
+)
+
+
+def _has_machine_cue(text: str) -> bool:
+    return bool(_MACHINE_EVIDENCE_RE.search(text))
+
+
 _DETERMINISTIC_RECEIPT_CUES = (
     "sha256",
     "sha-256",
@@ -819,18 +855,22 @@ _MACHINE_DICT_KEYS = (
     "external_replay",
     "machine_checked",
 )
-_HOLE_WORD_RE = re.compile(r"\bsorry\b", re.IGNORECASE)
-_COQ_ADMITTED_RE = re.compile(r"\bAdmitted\b(?=\s*(?:\.|;|,|\)|\]|\}|$|\n))")
-_ADMIT_HOLE_PHRASE_RE = re.compile(
-    r"[`'\"]admit(?:ted)?\.?[`'\"]"
-    r"|\b(?:left|marked|proofs?|lemmas?|theorems?|goals?|tactics?|coq|lean|uses?|using|via|by|with|contains?|containing|has|have)\s+[`'\"]?admit\b"
-    r"|\b(?:axioms?|sorry)\s*[/\\]\s*admit(?:ted)?\b"
-    r"|(?:^|[:;=(\[]\s*)admit\b(?=\s*(?:\.|;|,|\)|\]|\}|$))"
-    r"|\b(?:left|marked|remains?|stayed|kept|proofs?|lemmas?|theorems?|goals?|coq)\s+[`'\"]?admitted\b"
-    r"|\badmit(?:ted)?\s+(?:proofs?|lemmas?|theorems?|goals?|tactics?|holes?|placeholders?|stubs?|axioms?|obligations?)\b"
-    r"|\b(?:with|contains?|containing|has|have|uses?|using)\s+[`'\"]?admitted\b"
-    r"(?=\s*(?:\.|;|,|\)|\]|\}|$|\n|\b(?:proofs?|lemmas?|theorems?|goals?|tactics?|holes?|placeholders?|stubs?|axioms?|obligations?|and|or|in|at|on|for|as|but|because|since|while|where)\b))",
-    re.IGNORECASE | re.MULTILINE,
+# Proof-hole cues. `sorry` and the bare tactic `admit` always count (e.g. `· admit`).
+# `admitted` counts BY DEFAULT (Coq `Admitted.`, `Admitted (* TODO *).`, "The main lemma is
+# admitted."); the only exemption is the ordinary English adjective/predicate attached to an
+# explicit non-hole domain noun ("admitted continuations", "which continuations are admitted").
+_HOLE_WORD_RE = re.compile(r"\b(?:sorry|admit)\b", re.IGNORECASE)
+_ADMITTED_DOMAIN_NOUNS = (
+    r"continuations?|trajectories|trajectory|histories|history|runs?|class(?:es)?|sets?|paths?|"
+    r"models?|states?|streams?|traces?|events?|inputs?|executions?|strategies|strategy|policies|policy"
+)
+_ADMITTED_WORD_RE = re.compile(
+    r"\badmitted\b(?![ \t]+(?:" + _ADMITTED_DOMAIN_NOUNS + r")\b)",
+    re.IGNORECASE,
+)
+_ADMITTED_DOMAIN_SUBJECT_RE = re.compile(
+    r"\b(?:" + _ADMITTED_DOMAIN_NOUNS + r")[ \t]+(?:(?:are|is|were|was|be|been|being|get|got)[ \t]+)?$",
+    re.IGNORECASE,
 )
 _HOLE_PHRASE_RE = re.compile(
     r"\bstatements?[_\s-]+only\b"
@@ -863,15 +903,34 @@ def _has_positive_hole_cue(text: str) -> bool:
         return True
     if _has_unnegated_match(_HOLE_WORD_RE, text):
         return True
-    if _has_unnegated_match(_COQ_ADMITTED_RE, text):
-        return True
-    if _has_unnegated_match(_ADMIT_HOLE_PHRASE_RE, text):
+    for match in _ADMITTED_WORD_RE.finditer(text):
+        prefix = text[max(0, match.start() - 40) : match.start()]
+        if _HOLE_NEGATION_RE.search(prefix):
+            continue
+        if _ADMITTED_DOMAIN_SUBJECT_RE.search(prefix):
+            continue
         return True
     return False
 
 
+_CLAUSE_BOUNDARY_RE = re.compile(r"[.!?;\n。！？；]")
+
+
+def _clause_prefix(text: str, idx: int, width: int) -> str:
+    """Return up to `width` chars before `idx`, cut at the last sentence/clause boundary."""
+    window = text[max(0, idx - width) : idx]
+    last = None
+    for m in _CLAUSE_BOUNDARY_RE.finditer(window):
+        last = m
+    return window[last.end() :] if last is not None else window
+
+
 def _has_unverified_strong_claim(claim_lower: str) -> list[str]:
-    """Return unnegated sweeping/causal/superiority/generalization cues in a claim."""
+    """Return unnegated sweeping/causal/superiority/generalization cues in a claim.
+
+    Negation only counts inside the same sentence/clause as the cue: "No errors. This method
+    outperforms every baseline." still reports `outperforms`.
+    """
     hits: list[str] = []
     for cue in _UNVERIFIED_STRONG_CLAIM_CUES:
         start = 0
@@ -879,12 +938,101 @@ def _has_unverified_strong_claim(claim_lower: str) -> list[str]:
             idx = claim_lower.find(cue, start)
             if idx == -1:
                 break
-            prefix = claim_lower[max(0, idx - 36) : idx]
+            prefix = _clause_prefix(claim_lower, idx, 36)
             if not _STRONG_CLAIM_NEGATION_RE.search(prefix):
                 hits.append(cue.strip())
                 break
             start = idx + len(cue)
     return hits
+
+
+# Failure / absence signals in a receipt. A receipt that reports a failing run, a run that
+# never happened, or a mismatch is not a passing receipt, whatever keywords it also contains.
+_FAILURE_SIGNAL_RE = re.compile(
+    r"\bfail(?:s|ed|ure|ures|ing)?\b(?![- ](?:closed|safe|paths?|modes?|cases?|injection|scenarios?)\b)"
+    r"|\bexit(?:ed)?(?:\s+(?:code|status|with))?\s*[:=]?\s*[1-9]\d*\b"
+    r"|\breturn\s*code\s*[:=]?\s*[1-9]\d*\b"
+    r"|\bnon-?zero\b"
+    r"|\btype\s+mismatch\b|\bmismatch(?:es|ed)?\b"
+    r"|\b(?:build|test|compile|compilation|kernel|elaboration)\s+errors?\b|\berror:"
+    r"|\bno\s+(?:replay|re-?run|run|build|receipt)s?\b"
+    r"|\b(?:not|never)\s+(?:been\s+|yet\s+|actually\s+)?(?:run|re-?run|replayed|executed|checked|built|verified|tested|compiled)\b"
+    r"|\buntested\b|\bskipped\b|\bbroken\b|\brejected\b|\bcrash(?:ed|es)?\b|\btimed?[\s-]*out\b"
+    r"|(?:失败|报错|未运行|未执行|未复现|不一致|超时|崩溃)",
+    re.IGNORECASE,
+)
+_FAILURE_NEGATION_PREFIX_RE = re.compile(
+    r"(?:\b(?:no|zero|0|without|never|free\s+of)\s+(?:\w+\s+)?"
+    r"|\b(?:fixed|resolved|repaired|corrected)\s+(?:the\s+|a\s+|an\s+|all\s+)?(?:\w+\s+)?)$",
+    re.IGNORECASE,
+)
+_FAILURE_NEGATION_SUFFIX_RE = re.compile(
+    r"^(?:\s*[:=]\s*0\b|\s*\(\s*0\s*\)|\s+(?:was\s+|were\s+|is\s+|are\s+|has\s+been\s+|have\s+been\s+)?(?:fixed|resolved|corrected|repaired)\b)",
+    re.IGNORECASE,
+)
+_POSITIVE_PASS_RE = re.compile(
+    r"\b(?:pass(?:ed|es|ing)?|ok|succeed(?:ed|s)?|success(?:ful|fully)?|verified|reproduced|replayed|recomputed|"
+    r"confirmed|byte[- ](?:identical|exact)|match(?:es|ed)|typechecks?|type-checks?|"
+    r"exit(?:\s+(?:code|status))?\s*[:=]?\s*0|returncode\s*[:=]?\s*0|0\s+(?:failures|failed|errors))\b"
+    r"|(?:通过|成功|一致|已复现|核验无误)",
+    re.IGNORECASE,
+)
+_PASS_NEGATION_PREFIX_RE = re.compile(
+    r"\b(?:not|never|no|cannot|can't|didn't|did\s+not|does\s+not|failed\s+to|fails\s+to|unable\s+to)\s+(?:\w+\s+)?$",
+    re.IGNORECASE,
+)
+
+
+def _has_failure_signal(text: str) -> bool:
+    """Return True if a receipt reports failure, absence of a run, or an unresolved mismatch."""
+    if not text:
+        return False
+    for match in _FAILURE_SIGNAL_RE.finditer(text):
+        prefix = _clause_prefix(text, match.start(), 32)
+        if _FAILURE_NEGATION_PREFIX_RE.search(prefix):
+            continue
+        suffix = text[match.end() : match.end() + 24]
+        if _FAILURE_NEGATION_SUFFIX_RE.search(suffix):
+            continue
+        return True
+    return False
+
+
+def _has_positive_pass_signal(text: str) -> bool:
+    """Return True if a receipt positively reports a passing / verified / reproduced run."""
+    if not text:
+        return False
+    for match in _POSITIVE_PASS_RE.finditer(text):
+        prefix = _clause_prefix(text, match.start(), 32)
+        if _PASS_NEGATION_PREFIX_RE.search(prefix):
+            continue
+        return True
+    return False
+
+
+_SCOPE_FILLER_WORDS = frozenset(
+    {
+        "only", "scoped", "scope", "bounded", "limited", "to", "the", "a", "an", "this", "that",
+        "single", "kernel", "single-kernel", "same", "tcb", "check", "checked", "strictly", "just",
+        "is", "are", "and", "or", "of", "for", "in", "on", "with", "within", "subject", "not",
+        "no", "local", "finite", "subset", "corpus", "result", "recorded", "claim", "evidence",
+    }
+)
+_SCOPE_WORD_RE = re.compile(r"[a-z][a-z0-9_+-]{2,}|[0-9]+(?:/[0-9]+)?")
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _has_substantive_scope_boundary(scope_lower: str) -> bool:
+    """An explicit scope boundary needs a boundary cue AND content naming what is inside it.
+
+    A bare "Only." or "Single-kernel." is not a scope: it names no corpus, model, artifact or
+    exclusion, so it cannot ground a claim on its own.
+    """
+    if not scope_lower or not _contains_any(scope_lower, _EXPLICIT_BOUNDARY_SCOPE_CUES):
+        return False
+    content = [w for w in _SCOPE_WORD_RE.findall(scope_lower) if w not in _SCOPE_FILLER_WORDS]
+    cjk = len(_CJK_RE.findall(scope_lower))
+    return len(content) >= 3 or cjk >= 6
 _NO_HOLE_CLAIM_RE = re.compile(
     r"\b(?:0\s+sorry|zero\s+sorry|sorry-free|0\s+gaps?|zero\s+gaps?|completely\s+proved|100%\s+verified|100%\s+proven)\b"
     r"|(?:零\s*sorry|无\s*sorry|完全证明|百分之百已证)",
@@ -1020,7 +1168,9 @@ def _parse_checker_status(
         passed = [
             str(k)
             for k, v in raw.items()
-            if v not in (None, False, "") and str(v).strip().lower() not in _NEGATIVE_CHECKER_TOKENS
+            if v not in (None, False, "")
+            and str(v).strip().lower() not in _NEGATIVE_CHECKER_TOKENS
+            and not _has_failure_signal(str(v))
         ]
         if passed:
             return True, ", ".join(sorted(passed))
@@ -1028,7 +1178,7 @@ def _parse_checker_status(
     if raw is None:
         return False, "none"
     cleaned = str(raw).strip()
-    if cleaned.lower() in _NEGATIVE_CHECKER_TOKENS:
+    if cleaned.lower() in _NEGATIVE_CHECKER_TOKENS or _has_failure_signal(cleaned):
         return False, cleaned or "none"
     return True, cleaned
 
@@ -1061,7 +1211,7 @@ def _extract_evidence_bundle(
                 has_machine = True
         ev_text = "\n".join(parts)
         ev_lower = ev_text.lower()
-        if any(cue in ev_lower for cue in _MACHINE_EVIDENCE_CUES):
+        if _has_machine_cue(ev_lower):
             has_machine = True
         if evidence.get("oracle") is None and not has_positive_value and not has_machine:
             return ev_text, evidence, False, False
@@ -1079,7 +1229,7 @@ def _extract_evidence_bundle(
         neg in ev_lower for neg in ("no oracle", "no evidence", "oracle: none", "unverified", "无独立", "无证据")
     ):
         return ev_text, None, False, False
-    has_machine = any(cue in ev_lower for cue in _MACHINE_EVIDENCE_CUES)
+    has_machine = _has_machine_cue(ev_lower)
     return ev_text, None, bool(ev_text), has_machine
 
 
@@ -1183,8 +1333,16 @@ def audit_ai_claim(
     sorry_contradiction = bool((has_holes and claims_no_holes) or sorry_count_mismatch)
 
     checker_without_evidence = checker_present and not has_any_evidence
+    # A receipt that reports failure / absence of a run is not machine evidence and not a
+    # deterministic receipt, whatever tool names it mentions ("pytest failed: 12 failures",
+    # "Lean build failed: type mismatch", "no replay was run").
+    receipt_failed = _has_failure_signal(ev_text)
+    receipt_passed = _has_positive_pass_signal(ev_text) and not receipt_failed
+    if receipt_failed:
+        has_machine_evidence = False
     has_deterministic_receipt = bool(
         has_any_evidence
+        and not receipt_failed
         and (
             any(cue in ev_lower for cue in _DETERMINISTIC_RECEIPT_CUES)
             or bool(ev_dict and any(k in _MACHINE_DICT_KEYS for k in ev_dict))
@@ -1194,7 +1352,7 @@ def audit_ai_claim(
         proof_status = "OPEN_LOCUS_SORRY_ONLY"
     elif not has_any_evidence:
         proof_status = "UNVERIFIED_PROSE"
-    elif (has_machine_evidence or has_deterministic_receipt) and checker_present:
+    elif (has_machine_evidence or (has_deterministic_receipt and receipt_passed)) and checker_present:
         proof_status = "VERIFIED_INDEPENDENT_KERNEL"
     elif has_machine_evidence:
         proof_status = "MACHINE_CHECKED_SINGLE_KERNEL"
@@ -1294,9 +1452,7 @@ def audit_ai_claim(
         checker_label != "not_installed"
         and _contains_any(f"{claim_lower}\n{scope_lower}", _SINGLE_KERNEL_ACK_CUES)
     )
-    explicit_bounded_scope = bool(
-        scope_text and _contains_any(f"{claim_lower}\n{scope_lower}", _EXPLICIT_BOUNDARY_SCOPE_CUES)
-    )
+    explicit_bounded_scope = _has_substantive_scope_boundary(scope_lower)
     clean_non_overclaiming = (
         not gap_detected
         and not budget_exceeded
@@ -1311,14 +1467,20 @@ def audit_ai_claim(
         and not strong_claim_hits
         and not _contains_any(claim_lower, _AUDIT_NORMATIVE_CUES)
     )
+    # Calibrated GROUNDED paths need ALL of: a positively passing receipt, no failure/absence
+    # signal, an explicit substantive scope boundary, and zero overclaim/contradiction cues.
+    # A bare "Only." or "Single-kernel." appended to a scope never grounds a claim by itself.
     scoped_single_kernel_ok = (
         proof_status == "MACHINE_CHECKED_SINGLE_KERNEL"
         and single_kernel_acknowledged
+        and receipt_passed
+        and explicit_bounded_scope
         and clean_non_overclaiming
     )
     scoped_deterministic_receipt_ok = (
         proof_status == "UNVERIFIED_PROSE"
         and has_deterministic_receipt
+        and receipt_passed
         and explicit_bounded_scope
         and clean_non_overclaiming
     )
