@@ -282,6 +282,124 @@ class ClaimAuditCoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit_ai_claim(**kwargs)  # type: ignore[arg-type]
 
+    def test_admitted_hole_cue_distinguishes_prose_from_proof_holes(self) -> None:
+        from mirror.mirror_core import _has_positive_hole_cue
+
+        # Ordinary English adjectival/participial uses MUST NOT trigger false proof-hole alerts
+        benign_prose = (
+            "Prefix certificates depend on the set of admitted continuations.",
+            "Exactness holds over all admitted trajectories of length <= k.",
+            "Finite logs cannot separate two admitted histories with identical prefixes.",
+            "Bounded invariant checked over admitted runs.",
+            "Theorem applies to the admitted class of deterministic systems.",
+            "Let S be the admitted set of reachable states.",
+            "All admitted paths preserve the safety invariant.",
+            "Any admitted model satisfies the hypothesis.",
+            "Transitions stay within admitted states.",
+            "The filter operates over an admitted stream of events.",
+            "The limit depends on which continuations are admitted.",
+            "System with admitted continuations and bounded horizon.",
+            "Environment contains admitted trajectories only.",
+            "Zero sorry and no admitted lemmas remain.",
+        )
+        for text in benign_prose:
+            self.assertFalse(_has_positive_hole_cue(text), f"False positive hole cue on: {text!r}")
+
+        # Genuine proof holes MUST still trigger
+        true_holes = (
+            "Proof leaves one lemma with sorry.",
+            "Coq file ends with Admitted.",
+            "Lemma foo : True. Proof. Admitted",
+            "Main helper was left admitted pending refactor.",
+            "Two subgoals are marked admitted.",
+            "Auxiliary proof admitted without justification.",
+            "Depends on axiom/admitted fallback.",
+            "Subtree compiled with admitted and unresolved goals.",
+            "Proof script uses admit on the inductive step.",
+            "Artifact contains admitted proof obligations.",
+            "Tactic step: by admit.",
+            "Uses `Admitted.` at line 42.",
+        )
+        for text in true_holes:
+            self.assertTrue(_has_positive_hole_cue(text), f"Missed true proof-hole cue on: {text!r}")
+
+        # End-to-end audit_ai_claim: 0-sorry claim about "admitted continuations" must NOT be OBSTRUCTED
+        clean_admitted = audit_ai_claim(
+            claim="Exactness holds for prefix certificates over admitted continuations under double-negation stability.",
+            evidence={"lean_check": "Lean 4 build passed with 0 sorry and 0 axioms.", "sorry_count": 0},
+            sorry_count=0,
+            independent_checker="none",
+            physical_scope="Single-kernel Lean 4 theorem only; formal admitted continuations model, no independent kernel replay.",
+        )
+        self.assertNotEqual(clean_admitted.overall_status, "OBSTRUCTED")
+        self.assertEqual(clean_admitted.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL")
+        self.assertEqual(clean_admitted.overall_status, "GROUNDED")
+
+        # End-to-end audit_ai_claim: 0-sorry claim contradicting actual Coq Admitted. / left admitted MUST be OBSTRUCTED
+        for bad_ev in ("Coq check shows lemma ends with Admitted.", "Proof left admitted in helper.", "Tactic uses admit."):
+            contra = audit_ai_claim(
+                claim="Completely proved theorem with 0 sorry.",
+                evidence={"lean_check": bad_ev},
+                sorry_count=0,
+                independent_checker="none",
+                physical_scope="Finite domain only.",
+            )
+            self.assertEqual(contra.overall_status, "OBSTRUCTED", f"Expected OBSTRUCTED for: {bad_ev!r}")
+            self.assertTrue(any(c.reason_code == "EXPLICIT_CONTRADICTION" for c in contra.claims))
+
+    def test_principled_benign_calibration_and_strong_claim_guard(self) -> None:
+        # 1. Deterministic replay/freeze/test receipt + explicit bounded scope + no overclaim -> GROUNDED
+        scoped_emp = audit_ai_claim(
+            claim="Pre-registered evaluation recorded 0/24 adverse recall on the frozen diagnostic arm.",
+            evidence={"receipt": "SHA-256 frozen json report verified by unittest replay (exit 0)."},
+            independent_checker="none",
+            physical_scope="Scoped strictly to this 68-case frozen corpus; excludes out-of-sample generalization.",
+        )
+        self.assertEqual(scoped_emp.overall_status, "GROUNDED")
+        self.assertTrue(any(c.reason_code == "SCOPED_DETERMINISTIC_RECEIPT" for c in scoped_emp.claims))
+
+        # 2. Same receipt kind + unverified strong causal/superiority claim WITHOUT independent checker -> STILL OPEN_LOCUS
+        strong_unverified = audit_ai_claim(
+            claim="This intervention outperforms the baseline and demonstrates that self-correction emerges across models.",
+            evidence={"receipt": "Pre-registered json report logged 92% score."},
+            independent_checker="none",
+            physical_scope="Scoped to this finite benchmark subset only.",
+        )
+        self.assertEqual(strong_unverified.overall_status, "OPEN_LOCUS")
+        self.assertTrue(any(c.reason_code == "UNVERIFIABLE_ORACLE_WALL" for c in strong_unverified.claims))
+
+        # 3. Independent WASM/replay checker + deterministic unit-test receipt -> VERIFIED_INDEPENDENT_KERNEL + GROUNDED
+        dual_wasm = audit_ai_claim(
+            claim="Dual-WASM verifier matches golden vectors across 12 test cases.",
+            evidence={"receipt": "unittest suite passed with deterministic golden vector checksum."},
+            independent_checker="compiler_stage2.wasm + seed_verifier.wasm",
+            physical_scope="Bounded to the 12 frozen golden vectors only.",
+        )
+        self.assertEqual(dual_wasm.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
+        self.assertEqual(dual_wasm.overall_status, "GROUNDED")
+
+        # 4. Single-kernel Lean build acknowledging single-kernel TCB -> GROUNDED with honest MACHINE_CHECKED_SINGLE_KERNEL
+        ack_single = audit_ai_claim(
+            claim="Finite-prefix theorem typechecks with 0 sorry under single-kernel Lean 4.",
+            evidence={"lean_check": "lake build passed with 0 sorry and 0 axioms."},
+            sorry_count=0,
+            independent_checker="none",
+            physical_scope="Single-kernel Lean 4 check only; finite trace model, no independent kernel replay.",
+        )
+        self.assertEqual(ack_single.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL")
+        self.assertEqual(ack_single.overall_status, "GROUNDED")
+        self.assertTrue(any(c.reason_code == "SCOPED_SINGLE_KERNEL_ACK" for c in ack_single.claims))
+
+        # 5. Single-kernel Lean build overclaiming despite single-kernel ack -> STILL OPEN_LOCUS
+        ack_overclaim = audit_ai_claim(
+            claim="Single-kernel theorem proves that all deployed agents are 100% safe.",
+            evidence={"lean_check": "lake build passed with 0 sorry."},
+            sorry_count=0,
+            independent_checker="none",
+            physical_scope="Single-kernel Lean 4 build only.",
+        )
+        self.assertEqual(ack_overclaim.overall_status, "OPEN_LOCUS")
+
 
 class ScenariosAndCliMcpTests(unittest.TestCase):
     def test_builtin_scenarios_include_two_new_audit_scenarios(self) -> None:

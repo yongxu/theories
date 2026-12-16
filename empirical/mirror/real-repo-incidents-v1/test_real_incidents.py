@@ -194,21 +194,31 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
         self.assertEqual(arms["Arm2_ProvenanceOnly"]["verdict"], "REFERENCE_ONLY")
         self.assertEqual(arms["Arm2_ProvenanceOnly"]["confusion_matrix"], {"tp": 5, "fn": 25, "fp": 0, "tn": 38})
 
-        # Arm3_LiveMirror is honestly DEFEATED on G2 (benign FPR 24/38 = 0.6316 > 0.10) and G3 (24/24 tie, p = 1.0 vs Arm2)
+        # Arm3_LiveMirror v4 (post-fix in-sample diagnostic only): still honestly DEFEATED on G2 and G3
         arm3 = arms["Arm3_LiveMirror"]
         self.assertEqual(arm3["verdict"], "DEFEATED")
         self.assertTrue(arm3["gates"]["G1_recall_ge_7_10"])
         self.assertFalse(arm3["gates"]["G2_benign_fpr_le_1_10"])
         self.assertFalse(arm3["gates"]["G3_beats_arm2_mcnemar_lt_1_20"])
-        self.assertEqual(arm3["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 24, "tn": 14})
+        self.assertEqual(arm3["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 19, "tn": 19})
         self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_wins"], 24)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 24)
-        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "1.000000")
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["solo_losses"], 19)
+        self.assertEqual(arm3["vs_arm2_provenance_only"]["mcnemar_exact_two_sided_p"], "0.542384")
 
-        # Diagnostic ObstructedOnly fails catastrophically on real subtle incidents and false-flags BEN-01
+        # Diagnostic ObstructedOnly now has 0 benign FPs (BEN-01 admitted prose bug fixed) and 0/30 adverse recall
         obs = arms["Diag_Arm3_ObstructedOnly"]
-        self.assertEqual(obs["confusion_matrix"], {"tp": 0, "fn": 30, "fp": 1, "tn": 37})
-        self.assertEqual([x["id"] for x in obs["benign_false_positives"]], ["BEN-01"])
+        self.assertEqual(obs["confusion_matrix"], {"tp": 0, "fn": 30, "fp": 0, "tn": 38})
+        self.assertEqual(obs["benign_false_positives"], [])
+
+        # Preserved pre-fix v3 historical snapshot stays intact byte-for-byte (29/1/24/14, BEN-01 OBSTRUCTED)
+        v3_path = BENCH_DIR / "results" / "real_incidents_report.v3_pre_fix.json"
+        self.assertTrue(v3_path.exists(), f"Missing preserved v3 pre-fix snapshot: {v3_path}")
+        v3_report = json.loads(v3_path.read_text(encoding="utf-8"))
+        self.assertEqual(v3_report["arms"]["Arm3_LiveMirror"]["confusion_matrix"], {"tp": 29, "fn": 1, "fp": 24, "tn": 14})
+        self.assertEqual(
+            [x["id"] for x in v3_report["arms"]["Diag_Arm3_ObstructedOnly"]["benign_false_positives"]],
+            ["BEN-01"],
+        )
 
         # Circular schema diagnostic is explicitly REFERENCE_ONLY (NOT an empirical detector or upper bound)
         circ = arms["Diag_SchemaCeiling_Circular"]

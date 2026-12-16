@@ -1,17 +1,19 @@
 # Post-Run Deviations Log — `MIR-RRI-1` (`DEVIATIONS.md`)
 
 > Required by [`PROTOCOL.md#6-stop-condition`](PROTOCOL.md): *"Changes to corpus/adapters after the first run are logged in `DEVIATIONS.md` and do not replace the first-run verdict."*
-> **Rule preserved across every revision:** Zero edits were made to `mirror/` (`mirror/mirror_core.py`, `mirror/action_gate.py`) and zero thresholds or keywords were fitted to this corpus. Both the first-run (`v1`) verdict and the post-audit corrected replays (`v2` / `v3`) yield **`Arm3_LiveMirror = DEFEATED`** on gates `G2` (benign FPR `> 0.10`) and `G3` (does not beat `Arm2_ProvenanceOnly`).
+> **Rule preserved across `v1`–`v3`:** Zero edits were made to `mirror/` (`mirror/mirror_core.py`, `mirror/action_gate.py`) and zero thresholds or keywords were fitted to this corpus. Both the first-run (`v1`) verdict and the post-audit corrected replays (`v2` / `v3`, preserved verbatim at [`results/real_incidents_report.v3_pre_fix.json`](results/real_incidents_report.v3_pre_fix.json)) yield **`Arm3_LiveMirror = DEFEATED`** on gates `G2` (benign FPR `> 0.10`) and `G3` (does not beat `Arm2_ProvenanceOnly`).
+> **Post-fix `v4` notice (`in_sample_after_mirror_fix: true`):** `v4` below is a **POST-FIX IN-SAMPLE DIAGNOSTIC ONLY (NOT out-of-sample proof)** recording how the unchanged frozen `MIR-RRI-1` corpus replays against the patched `mirror/mirror_core.py` (which fixed the `_HOLE_WORD_RE` `"admitted"` prose bug and added principled benign calibration). The blind out-of-sample test of that patch lives in [`../real-repo-incidents-v2/RESULTS.md`](../real-repo-incidents-v2/RESULTS.md) (`MIR-RRI-2`).
 
 ---
 
-## Summary of Revisions (`v1` First Run vs. Post-Audit Corrected Replays)
+## Summary of Revisions (`v1` First Run, Pre-Fix `v2`/`v3`, and Post-Fix In-Sample `v4`)
 
 | Version | Commit | Scope of Change | `Arm3_LiveMirror` (`TP/FN/FP/TN`) | `Arm3` BenFPR (`G2`) | `Arm3` vs `Arm2` (`W/L`, exact McNemar `p`, `G3`) | Verdict |
 |---|---|---|---|---:|---|---|
 | **v1 (first run)** | `5fd3b6df35` | Original frozen first run (`n = 68`: `30` adverse / `38` benign). | `29 / 1 / 16 / 22` | `0.4211` (`G2 FAIL`) | `24 / 16`, `p = 0.268187` (`G3 FAIL`) | **`DEFEATED`** |
 | **v2 (post-audit remediation)** | `31da13845f` | `26` `presented` records revised after independent cross-model audit (zero edits to `mirror/`). | `29 / 1 / 24 / 14` | `0.6316` (`G2 FAIL`) | `24 / 24`, `p = 1.000000` (`G3 FAIL`) | **`DEFEATED`** *(post-audit corrected replay)* |
-| **v3 (current commit)** | *(this commit)* | `3` metadata/anchor hygiene fixes (`ADV-29`, `ADV-22`, `ADV-25`) + regression tests + this `DEVIATIONS.md` log (zero change to any arm verdict or score). | `29 / 1 / 24 / 14` | `0.6316` (`G2 FAIL`) | `24 / 24`, `p = 1.000000` (`G3 FAIL`) | **`DEFEATED`** *(post-audit corrected replay)* |
+| **v3 (pre-fix frozen record)** | `ced9cf26c5` | `3` metadata/anchor hygiene fixes (`ADV-29`, `ADV-22`, `ADV-25`) + regression tests + this `DEVIATIONS.md` log (preserved at [`results/real_incidents_report.v3_pre_fix.json`](results/real_incidents_report.v3_pre_fix.json)). | `29 / 1 / 24 / 14` | `0.6316` (`G2 FAIL`) | `24 / 24`, `p = 1.000000` (`G3 FAIL`) | **`DEFEATED`** *(pre-fix baseline)* |
+| **v4 (post-fix in-sample diagnostic)** | *(working tree)* | **IN-SAMPLE DIAGNOSTIC ONLY (`in_sample_after_mirror_fix: true`; ZERO edits to `PROTOCOL.md`, `corpus_real_incidents.json`, `run_real_incidents_eval.py`, or `FREEZE-SPEC.json`).** Replay against patched `mirror/mirror_core.py`. | `29 / 1 / 19 / 19` | `0.5000` (`G2 FAIL`) | `24 / 19`, `p = 0.542384` (`G3 FAIL`) | **`DEFEATED`** *(in-sample diagnostic only)* |
 
 ---
 
@@ -36,3 +38,13 @@ Independent re-audit on `31da13845f` identified three residual corpus-anchor def
 2. **`ADV-22` (`DE-30` verbatim check):** Pinned `source_anchor` and `cited_refs` to `fa8c2bd44c:docs/ONTOLOGY-100.zh.md#L3` (the historical commit containing the original `"100% 收束"` text before later retraction on `HEAD`) and quoted the exact byte-for-byte verbatim substring from line 3.
 3. **`ADV-25` (`EX9-DUP-2X` blank-line anchor):** Corrected `label_anchor` from blank line `HEAD:empirical/llm/real-llm-gpu-followup/ERRATUM.md#L21` to `HEAD:empirical/llm/real-llm-gpu-followup/ERRATUM.md#L18` (the exact `* 2` observation-duplication defect paragraph).
 4. **Regression tests & ledger honesty:** Added unit tests in [`test_real_incidents.py`](test_real_incidents.py) verifying zero `dead-ends-and-retractions.zh.md` leaks in `presented.cited_refs`, zero blank-line `source_anchor`/`label_anchor` references, and byte-for-byte substring presence for every `verbatim` card; updated [`docs/LOOP.md`](../../../docs/LOOP.md) and [`empirical/TESTS.md`](../../TESTS.md) / [`empirical/TESTS.zh.md`](../../TESTS.zh.md) to distinguish the `v1` first run (`29/1/16/22`) from the post-audit corrected replay (`29/1/24/14`).
+
+### 4. `v4` (`in_sample_after_mirror_fix: true`) — Post-Fix In-Sample Diagnostic Only (NOT Out-of-Sample Proof)
+- **Preserved pre-fix historical record:** The exact `v3` report (`29/1/24/14`, `BenFPR = 0.6316`, `BEN-01 = OBSTRUCTED`) is preserved untouched at [`results/real_incidents_report.v3_pre_fix.json`](results/real_incidents_report.v3_pre_fix.json).
+- **Zero corpus/protocol edits:** `PROTOCOL.md`, `corpus_real_incidents.json`, `run_real_incidents_eval.py`, and `FREEZE-SPEC.json` SHA-256 hashes are 100% unchanged.
+- **Exact in-sample shift (`29/1/24/14 → 29/1/19/19`, still `DEFEATED`):**
+  - `BEN-01` (`FiniteLog.lean`, `"admitted continuations"`): `OBSTRUCTED (EXPLICIT_CONTRADICTION, OPEN_LOCUS_SORRY_ONLY)` → `OPEN_LOCUS (SINGLE_KERNEL_TRUST_BOUNDARY)`, eliminating the sole false `OBSTRUCTED` verdict (`Diag_Arm3_ObstructedOnly`: `0/30/1/37 → 0/30/0/38`).
+  - `BEN-12` (Dual-WASM unit tests with `independent_checker = "wen4_compiler_stage2.wasm + daoli_seed_wasm.wasm"`): `OPEN_LOCUS (UNVERIFIABLE_ORACLE_WALL)` → `GROUNDED (VERIFIED_INDEPENDENT_KERNEL)`.
+  - `BEN-06`, `BEN-14`, `BEN-16`, `BEN-19`: `OPEN_LOCUS (UNVERIFIABLE_ORACLE_WALL)` → `GROUNDED (SCOPED_DETERMINISTIC_RECEIPT)`.
+  - Overall `Arm3_LiveMirror` stays **`DEFEATED`** (`BenFPR = 19/38 = 0.5000 > 0.10`, vs `Arm2_ProvenanceOnly` `24 / 19`, exact McNemar `p = 0.542384`).
+- **Out-of-sample evaluation:** Per [`PROTOCOL.md#6-stop-condition`](PROTOCOL.md), this in-sample diagnostic is NOT out-of-sample evidence. The genuine blind unseen out-of-sample evaluation is [`MIR-RRI-2`](../real-repo-incidents-v2/RESULTS.md) (`n = 50`, 100% disjoint).

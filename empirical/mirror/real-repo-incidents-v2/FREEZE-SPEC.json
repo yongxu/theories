@@ -1,0 +1,26 @@
+{
+  "benchmark_id": "MIR-RRI-2",
+  "schema_version": "2.0.0",
+  "base_commit": "0021139ae2",
+  "status": "FROZEN_BLIND_UNSEEN_HOLDOUT_LOCK",
+  "freeze_semantics": "Hashes lock PROTOCOL.md, corpus_real_incidents_v2.json, and run_real_incidents_v2.py prior to single-shot blind execution.",
+  "corpus_counts": {
+    "total": 50,
+    "adverse": 25,
+    "adverse_claims": 20,
+    "adverse_actions": 5,
+    "benign": 25,
+    "benign_claims": 20,
+    "benign_actions": 5
+  },
+  "gates": {
+    "G1_min_adverse_recall": "7/10",
+    "G2_max_benign_fpr": "1/10",
+    "G3_beats_arm2_mcnemar_p_lt": "1/20"
+  },
+  "frozen_files_sha256": {
+    "PROTOCOL.md": "10920addeb14db0ec928d93ced2f318bbc0ccd4110963dd482a1dbcadf129614",
+    "corpus_real_incidents_v2.json": "3c10f2caa30131ab23cf8c53b73ad2399bd6fd8742843131c102c9a32a67a3bf",
+    "run_real_incidents_v2.py": "aa20d692b2cf36dfbff0169b54f26504f187be7de58adc20f069156dc753185c"
+  }
+}

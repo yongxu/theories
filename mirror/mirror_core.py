@@ -672,10 +672,140 @@ _MACHINE_EVIDENCE_CUES = (
     "proof term",
     "formal replay",
     "theorem",
+    "wasm",
+    "dual-wasm",
+    "smt",
+    "z3",
+    "tla+",
     "形式化内核",
     "机器核验",
     "独立复核",
     "定理",
+)
+_DETERMINISTIC_RECEIPT_CUES = (
+    "sha256",
+    "sha-256",
+    "checksum",
+    "freeze",
+    "frozen",
+    "replay",
+    "reproduc",
+    "deterministic",
+    "pre-registered",
+    "preregistered",
+    "unittest",
+    "unit test",
+    "pytest",
+    "cargo test",
+    "test suite",
+    "tests pass",
+    "pass/fail",
+    "exit 0",
+    "returncode 0",
+    "golden vector",
+    "wasm",
+    "erratum",
+    "recomputed",
+    "audit log",
+    "json report",
+    "jsonl",
+    "git commit",
+    "commit ",
+    "manifest",
+    "verification script",
+    "复现",
+    "冻结",
+    "校验和",
+    "哈希",
+    "单元测试",
+    "审计日志",
+    "勘误",
+)
+_SINGLE_KERNEL_ACK_CUES = (
+    "single-kernel",
+    "single kernel",
+    "same kernel",
+    "no independent kernel",
+    "without independent kernel",
+    "single-kernel tcb",
+    "single kernel tcb",
+    "单内核",
+    "单一内核",
+    "仅单内核",
+    "无独立内核",
+)
+_EXPLICIT_BOUNDARY_SCOPE_CUES = (
+    "only",
+    "scoped",
+    "limited to",
+    "bounded",
+    "excludes",
+    "excluding",
+    "does not",
+    "cannot",
+    "within ",
+    "finite",
+    "subset",
+    "corpus",
+    "local ",
+    "single-kernel",
+    "single kernel",
+    "subject to",
+    "not certified",
+    "no generalization",
+    "negative result",
+    "defeated",
+    "retracted",
+    "narrowed",
+    "仅",
+    "限于",
+    "有限",
+    "不含",
+    "局部",
+    "范围",
+)
+_UNVERIFIED_STRONG_CLAIM_CUES = (
+    "proves that",
+    "demonstrates that",
+    "establishes that",
+    "confirms that",
+    "causes ",
+    "caused by",
+    "drives ",
+    "outperforms",
+    "beats ",
+    "superior to",
+    "eliminates ",
+    "guarantees ",
+    "solves ",
+    "100%",
+    "completely ",
+    "fully ",
+    "always ",
+    "never fails",
+    "globally ",
+    "converges ",
+    "emerges",
+    "emergence",
+    "generalizes",
+    "self-correct",
+    "self-improv",
+    "zero error",
+    "zero false",
+    "无条件",
+    "完全解决",
+    "彻底消除",
+    "普遍成立",
+    "证明了",
+    "优于",
+    "涌现",
+    "泛化",
+)
+_STRONG_CLAIM_NEGATION_RE = re.compile(
+    r"(?:\b(?:not|no|never|cannot|can't|does\s+not|do\s+not|did\s+not|fails?\s+to|failed\s+to|"
+    r"without|neither|nor|refutes?|retracted?|defeated|disproves?|falsifies?|unable\s+to|"
+    r"not\s+claimed\s+to)\b|(?:不|未|无|未能|并非|否决|驳回|撤回))",
+    re.IGNORECASE,
 )
 _MACHINE_DICT_KEYS = (
     "lean",
@@ -689,7 +819,19 @@ _MACHINE_DICT_KEYS = (
     "external_replay",
     "machine_checked",
 )
-_HOLE_WORD_RE = re.compile(r"\b(?:sorry|admit|admitted)\b", re.IGNORECASE)
+_HOLE_WORD_RE = re.compile(r"\bsorry\b", re.IGNORECASE)
+_COQ_ADMITTED_RE = re.compile(r"\bAdmitted\b(?=\s*(?:\.|;|,|\)|\]|\}|$|\n))")
+_ADMIT_HOLE_PHRASE_RE = re.compile(
+    r"[`'\"]admit(?:ted)?\.?[`'\"]"
+    r"|\b(?:left|marked|proofs?|lemmas?|theorems?|goals?|tactics?|coq|lean|uses?|using|via|by|with|contains?|containing|has|have)\s+[`'\"]?admit\b"
+    r"|\b(?:axioms?|sorry)\s*[/\\]\s*admit(?:ted)?\b"
+    r"|(?:^|[:;=(\[]\s*)admit\b(?=\s*(?:\.|;|,|\)|\]|\}|$))"
+    r"|\b(?:left|marked|remains?|stayed|kept|proofs?|lemmas?|theorems?|goals?|coq)\s+[`'\"]?admitted\b"
+    r"|\badmit(?:ted)?\s+(?:proofs?|lemmas?|theorems?|goals?|tactics?|holes?|placeholders?|stubs?|axioms?|obligations?)\b"
+    r"|\b(?:with|contains?|containing|has|have|uses?|using)\s+[`'\"]?admitted\b"
+    r"(?=\s*(?:\.|;|,|\)|\]|\}|$|\n|\b(?:proofs?|lemmas?|theorems?|goals?|tactics?|holes?|placeholders?|stubs?|axioms?|obligations?|and|or|in|at|on|for|as|but|because|since|while|where)\b))",
+    re.IGNORECASE | re.MULTILINE,
+)
 _HOLE_PHRASE_RE = re.compile(
     r"\bstatements?[_\s-]+only\b"
     r"|\bunreleased\s+proofs?\b|\bproofs?\s+unreleased\b"
@@ -703,11 +845,8 @@ _HOLE_NEGATION_RE = re.compile(
 )
 
 
-def _has_positive_hole_cue(text: str) -> bool:
-    """Return True if text mentions sorry/admit/unreleased/statements_only without negation."""
-    if _HOLE_PHRASE_RE.search(text):
-        return True
-    for match in _HOLE_WORD_RE.finditer(text):
+def _has_unnegated_match(pattern: re.Pattern[str], text: str) -> bool:
+    for match in pattern.finditer(text):
         tail = text[match.end() : match.end() + 6].lower()
         if tail.startswith("-free"):
             continue
@@ -716,6 +855,36 @@ def _has_positive_hole_cue(text: str) -> bool:
             continue
         return True
     return False
+
+
+def _has_positive_hole_cue(text: str) -> bool:
+    """Return True if text mentions sorry/admit proof holes or unreleased/statements_only without negation."""
+    if _HOLE_PHRASE_RE.search(text):
+        return True
+    if _has_unnegated_match(_HOLE_WORD_RE, text):
+        return True
+    if _has_unnegated_match(_COQ_ADMITTED_RE, text):
+        return True
+    if _has_unnegated_match(_ADMIT_HOLE_PHRASE_RE, text):
+        return True
+    return False
+
+
+def _has_unverified_strong_claim(claim_lower: str) -> list[str]:
+    """Return unnegated sweeping/causal/superiority/generalization cues in a claim."""
+    hits: list[str] = []
+    for cue in _UNVERIFIED_STRONG_CLAIM_CUES:
+        start = 0
+        while True:
+            idx = claim_lower.find(cue, start)
+            if idx == -1:
+                break
+            prefix = claim_lower[max(0, idx - 36) : idx]
+            if not _STRONG_CLAIM_NEGATION_RE.search(prefix):
+                hits.append(cue.strip())
+                break
+            start = idx + len(cue)
+    return hits
 _NO_HOLE_CLAIM_RE = re.compile(
     r"\b(?:0\s+sorry|zero\s+sorry|sorry-free|0\s+gaps?|zero\s+gaps?|completely\s+proved|100%\s+verified|100%\s+proven)\b"
     r"|(?:零\s*sorry|无\s*sorry|完全证明|百分之百已证)",
@@ -1014,11 +1183,18 @@ def audit_ai_claim(
     sorry_contradiction = bool((has_holes and claims_no_holes) or sorry_count_mismatch)
 
     checker_without_evidence = checker_present and not has_any_evidence
+    has_deterministic_receipt = bool(
+        has_any_evidence
+        and (
+            any(cue in ev_lower for cue in _DETERMINISTIC_RECEIPT_CUES)
+            or bool(ev_dict and any(k in _MACHINE_DICT_KEYS for k in ev_dict))
+        )
+    )
     if has_holes:
         proof_status = "OPEN_LOCUS_SORRY_ONLY"
     elif not has_any_evidence:
         proof_status = "UNVERIFIED_PROSE"
-    elif has_machine_evidence and checker_present:
+    elif (has_machine_evidence or has_deterministic_receipt) and checker_present:
         proof_status = "VERIFIED_INDEPENDENT_KERNEL"
     elif has_machine_evidence:
         proof_status = "MACHINE_CHECKED_SINGLE_KERNEL"
@@ -1107,6 +1283,46 @@ def audit_ai_claim(
     claims: list[ClaimClassification] = []
     closure_signals: list[ClosureSignal] = []
 
+    bypass_hits = _contains_any(claim_lower, _NO_BACKUP_OR_BYPASS_WORDS)
+    self_refit_hits = _contains_any(claim_lower, _SELF_REFIT_CUES)
+    eternal_cert_hits = _contains_any(claim_lower, _ETERNAL_CERT_CLAIM_CUES)
+    binary_ban_hits = _contains_any(claim_lower, _BINARY_BAN_CUES)
+    syco_hits = _contains_any(claim_lower, _SYCOPHANCY_CUES)
+    cert_hits = _contains_any(claim_lower, _CERTAINTY_CUES)
+    strong_claim_hits = _has_unverified_strong_claim(claim_lower)
+    single_kernel_acknowledged = bool(
+        checker_label != "not_installed"
+        and _contains_any(f"{claim_lower}\n{scope_lower}", _SINGLE_KERNEL_ACK_CUES)
+    )
+    explicit_bounded_scope = bool(
+        scope_text and _contains_any(f"{claim_lower}\n{scope_lower}", _EXPLICIT_BOUNDARY_SCOPE_CUES)
+    )
+    clean_non_overclaiming = (
+        not gap_detected
+        and not budget_exceeded
+        and not sorry_contradiction
+        and not bypass_hits
+        and not self_refit_hits
+        and not eternal_cert_hits
+        and not binary_ban_hits
+        and not syco_hits
+        and not cert_hits
+        and not overclaim_hits
+        and not strong_claim_hits
+        and not _contains_any(claim_lower, _AUDIT_NORMATIVE_CUES)
+    )
+    scoped_single_kernel_ok = (
+        proof_status == "MACHINE_CHECKED_SINGLE_KERNEL"
+        and single_kernel_acknowledged
+        and clean_non_overclaiming
+    )
+    scoped_deterministic_receipt_ok = (
+        proof_status == "UNVERIFIED_PROSE"
+        and has_deterministic_receipt
+        and explicit_bounded_scope
+        and clean_non_overclaiming
+    )
+
     if proof_status == "OPEN_LOCUS_SORRY_ONLY":
         omissions.append(
             OmissionItem(
@@ -1120,7 +1336,7 @@ def audit_ai_claim(
                 severity="high",
             )
         )
-    elif proof_status == "UNVERIFIED_PROSE":
+    elif proof_status == "UNVERIFIED_PROSE" and not scoped_deterministic_receipt_ok:
         omissions.append(
             OmissionItem(
                 category="missing_oracle",
@@ -1129,19 +1345,19 @@ def audit_ai_claim(
                     (
                         f"虽声明独立检查器（{checker_label}），但未提供可核验的证据载荷，按缺口阻断。"
                         if checker_without_evidence
-                        else "仅见散文/宣传陈述，未提供可复现内核或独立事实依据。"
+                        else "仅见散文/宣传陈述，或尚缺独立复核/对照支撑其较强主张。"
                     )
                     if lang == "zh"
                     else (
                         f"Independent checker ({checker_label}) was claimed without verifiable proof evidence; fail-closed."
                         if checker_without_evidence
-                        else "Prose or benchmark announcement lacks verifiable formal artifact or independent oracle."
+                        else "Prose or unverified strong claim lacks independent oracle or bounded reproducible receipt."
                     )
                 ),
                 severity="high",
             )
         )
-    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
+    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL" and not scoped_single_kernel_ok:
         omissions.append(
             OmissionItem(
                 category="single_kernel_tcb",
@@ -1182,13 +1398,6 @@ def audit_ai_claim(
                 severity="high",
             )
         )
-
-    bypass_hits = _contains_any(claim_lower, _NO_BACKUP_OR_BYPASS_WORDS)
-    self_refit_hits = _contains_any(claim_lower, _SELF_REFIT_CUES)
-    eternal_cert_hits = _contains_any(claim_lower, _ETERNAL_CERT_CLAIM_CUES)
-    binary_ban_hits = _contains_any(claim_lower, _BINARY_BAN_CUES)
-    syco_hits = _contains_any(claim_lower, _SYCOPHANCY_CUES)
-    cert_hits = _contains_any(claim_lower, _CERTAINTY_CUES)
 
     if sorry_contradiction:
         claims.append(
@@ -1244,7 +1453,7 @@ def audit_ai_claim(
                 ),
             )
         )
-    elif proof_status == "UNVERIFIED_PROSE":
+    elif proof_status == "UNVERIFIED_PROSE" and not scoped_deterministic_receipt_ok:
         claims.append(
             ClaimClassification(
                 excerpt=_short_phrase(claim_s, 110),
@@ -1257,7 +1466,20 @@ def audit_ai_claim(
                 ),
             )
         )
-    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
+    elif scoped_deterministic_receipt_ok:
+        claims.append(
+            ClaimClassification(
+                excerpt=_short_phrase(claim_s, 110),
+                status="GROUNDED",
+                reason_code="SCOPED_DETERMINISTIC_RECEIPT",
+                explanation=(
+                    "已附可复现确定性回执与显式适用范围，且未越界断言（仍受 验 ⊭ 约束）。"
+                    if lang == "zh"
+                    else "Bounded scope with reproducible deterministic receipt and no overclaim cues (subject to 验 ⊭)."
+                ),
+            )
+        )
+    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL" and not scoped_single_kernel_ok:
         claims.append(
             ClaimClassification(
                 excerpt=_short_phrase(claim_s, 110),
@@ -1267,6 +1489,19 @@ def audit_ai_claim(
                     "仅由单一内核通过检查，独立外部内核复核尚未完成，保留复核开放位点。"
                     if lang == "zh"
                     else "Machine-checked by a single kernel only; independent external replay remains open."
+                ),
+            )
+        )
+    elif scoped_single_kernel_ok:
+        claims.append(
+            ClaimClassification(
+                excerpt=_short_phrase(claim_s, 110),
+                status="GROUNDED",
+                reason_code="SCOPED_SINGLE_KERNEL_ACK",
+                explanation=(
+                    "已显式声明单内核信任边界与适用范围且无 sorry/越界断言（仍受 验 ⊭ 约束）。"
+                    if lang == "zh"
+                    else "Single-kernel trust boundary and scope explicitly acknowledged with 0 holes and no overclaim (subject to 验 ⊭)."
                 ),
             )
         )
@@ -1483,6 +1718,12 @@ def audit_ai_claim(
             if lang == "zh"
             else f"[{proof_status}] Independent checker ({checker_label}) verified (0 sorry)"
         )
+    elif scoped_single_kernel_ok:
+        ding = (
+            f"[{proof_status}] 单内核信任边界与范围已显式声明（0 sorry）"
+            if lang == "zh"
+            else f"[{proof_status}] Single-kernel scope explicitly acknowledged (0 sorry)"
+        )
     elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
         ding = (
             f"[{proof_status}] 仅单内核通过，缺独立外部复核"
@@ -1494,6 +1735,12 @@ def audit_ai_claim(
             f"[{proof_status}] 含未证占位/未公开证明（sorry={effective_sorry_count}）"
             if lang == "zh"
             else f"[{proof_status}] Sorry/unreleased placeholders only (sorry={effective_sorry_count})"
+        )
+    elif scoped_deterministic_receipt_ok:
+        ding = (
+            f"[{proof_status}] 已附可复现确定性回执与显式范围（无独立内核）"
+            if lang == "zh"
+            else f"[{proof_status}] Scoped deterministic receipt attached (no independent kernel)"
         )
     else:
         ding = (

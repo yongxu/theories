@@ -6,7 +6,7 @@
 >
 > **摘要。** 我们回到 Ren 亲口提出的问题：2022 年的种子《可能的世界》、2026 年 11 月的《大同未来》、促成中华本《变化论》的那句请求、建库前的 `theories/` 诸母题，以及两次有日期的对齐对话。逐一对照 `main` 上已证、已测、能跑的东西。十五个根本问题里，两问已真答（其一是否定的回答），七问已收窄为有条件的严格边界，三问半途、缺的那座桥说得出名字，另有三问被悄悄换成了更容易的题或者搁置了。本文的状态判别是 AI 对所引文件的读法；每条链接都对着基线提交核过。
 
-**怎么读。** 第一部分是总表与逐问判别；第二部分沿四条链看哪里真的接上、哪里断了；第三部分给三条不属于对齐的问题线留出公平的位置；第四部分回答三句自我质询。关系词只用七个：`Proves-under`（在写明的前提下证明）、`Instantiates`（是其一个实例）、`Tests`（拿去检验）、`Refutes`（推翻）、`Implements`（在代码中实现）、`Motivates`（只是促成）、`Revises`（迫使改写）。四种状态：
+**怎么读。** 第一部分是总表与逐问判别；第二部分沿四条链看哪里真的接上、哪里断了；第三部分给三条不属于对齐的问题线留出公平的位置；第四部分回答三句自我质询。基线之后的进展（Track B1、Round 2）只以「现状补充」标出，总表与逐问的状态判别仍是基线 `13dacad3d7` 的读法，不随补充改动。关系词只用七个：`Proves-under`（在写明的前提下证明）、`Instantiates`（是其一个实例）、`Tests`（拿去检验）、`Refutes`（推翻）、`Implements`（在代码中实现）、`Motivates`（只是促成）、`Revises`（迫使改写）。四种状态：
 
 | 状态 | 含义 |
 |---|---|
@@ -60,16 +60,19 @@
 - *换题之处。* 「形成」被换成了「保持」。[`DE-05`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89) 已经立了禁令：原 `[NSVP-meta]` 的初值硬编码为 `true`，忽略得分与损失，不得拿「已锁保持」充当「锁定从打分中形成」。可原问的核心「利复以增其算力」这条反馈，至今既无形式模型，也无实验：没有一项实验让胜出换来更多算力。
 - *对手解释。* 锁定也许根本不会从打分中形成：噪声、读取的非单调或退出可能打散领先。
 - *什么会迫使改口。* 一个从未锁状态出发、显式写出得分与损失、并让胜出购入下一轮试验次数的模型，证出领先的吸收时间（或证出它不必形成）。
+- *现状补充（Round 2，基线 `0021139ae2` 之上；不改上表的基线判别）。* [`CompoundingLockIn.lean`](../formal/Dao/Alignment/CompoundingLockIn.lean) 给出了上一条所要求模型的一个确定性版本：从显式的未锁状态出发，胜出所得按加法再投入算力，证得 `compoundingLockInDichotomy`：锁入发生当且仅当再投入快于对手的追赶（`counterStep < reinvest`），并给出精确的锁入轮数；`defectVisibleStillLocks` 证「弊虽已见，其法犹传」，而把再投入门控在缺陷信号上则保住可逆（`defectGatedHaltsLockIn`）。这形式上补上了「形成」一侧，不再拿 `lockedStays` 充当形成（`DE-05` 仍立）。仍未答的：噪声、退出与多方博弈均未入模，上文对手解释未被排除；也仍没有一项让胜出换来更多算力的实验（[`LOOP.md` L11](LOOP.md) 实证腿为 `open`）。
 
 **Q5 · 省下的劳归于谁。** 「百工所省之劳，归于日用」（[L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)）；「机器所省之劳，是否真使人少劳？」（[L32](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L32)）；「器之良否，当验于用器之人。所省之力未归于人，则更其法」（[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36)）。
 - *现状。* 全库没有一处接住。[`LOOP.md`](LOOP.md) 的十行里没有分配一项；形式核心里没有「劳」或「归于谁」的模型。离它最近的[生境建筑母题](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L64-L68)只做了物料账（外部输入 = 存量净增 + 流出），并直说「廉价生产本身不保证共享的使用权」（[L90](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L90)）；它的横幅说现行理论「从未讨论它」（[L2](../history/pieces/foundations-and-logic/theories/architecture-for-a-living-earth/README.md#L2)）。
 - *为什么值得记下。* 这是《大同未来》唯一一句把「智能好坏」的判据交给**用器之人**的话。它被搁置，意味着我们现在的对齐判据几乎都由监视器、证书与基准给出，不由承受者给出。
 - *什么会迫使改口。* 找到库中已有、却未被索引的分配模型或测量，或者 Ren 判定这一问不属于本库。
+- *现状补充（Round 2，基线 `0021139ae2` 之上）。* 「全库无处接住」在形式一侧已不成立：[`CompoundingLockIn.lean`](../formal/Dao/Alignment/CompoundingLockIn.lean) 第二部分引入承受者的余力（`BearerSafe`），证得 `aggregateMonitorBlindToBearerLoss`（两条轨迹的总省力记录逐步相同，一条把所省之力归于人、一条把承受者耗到 `0`，实例化 `FiniteLog.splitPassesBad`：只读总量的监视必漏其一）、`bearerRevisionDeadline`（「更其法」的精确截止：过了截止，即使有对承受者友好的规则也来不及）与 `surplusDoesNotEntailDistribution`（`独 ⊭`：总量效率本身推不出分配准则）；[`LOOP.md`](LOOP.md) 也为此新设 `L11`。但承受者余力是我们给定的一个标量、耗损是线性的；「所省之力归于谁」仍无任何实测，对齐判据由用器之人给出这一点也还没有落到任何检验里。
 
 **Q6 · 生息之度。** 「山林长养自有其时……以山川生息之时，定机器取用之度」（[L25](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L25)）；「所取之物已逾山川生息之度，则节其取」（[L36](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L36)）。
 - *最强回答。* 两湖模型里，从 `i+3` 尾亲鱼出发，最佳安全收获恰为 `i`（[`bestSafeIff`](../formal/Dao/Core/LandedCatch.lean#L195)）；一条读公开记录的停船规则同时在两湖取到最佳安全收获，恰当两湖的记录在小湖最后一次安全捕捞时已经不同（[`fisheryDeadline`](../formal/Dao/Core/LandedCatch.lean#L219)）；而收获与可选动作的历史要到第 3 网才分开，太晚（[`menuFirstSeparatesTooLate`](../formal/Dao/Core/LandedCatch.lean#L378)）。
 - *缺的桥。* 「生息」是跨季的再生，模型只有一季。实测 `LA4` Stage B 也是十步一季，量的是期末余量（[RESULTS L42–L50](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L42-L50)）。[活种子](LIVING-SEED.zh.md#fishery)自己说了：季末剩多少，与明年还有没有鱼，中间隔着两季之间发生的事。
 - *什么会迫使改口。* 一个两季以上、再生率可变的模型（或真实渔业数据）里，季末余量与下一季可捕量脱钩或耦合。
+- *现状补充（Round 2，基线 `0021139ae2` 之上）。* 模型一半已有：[`MultiSeasonRegen.lean`](../formal/Dao/Alignment/MultiSeasonRegen.lean) 在多季守恒模型上证得 `singleSeasonLogSplitsMultiSeasonFate`（总纲的两海湾：第一季捕获与季末存量记录完全相同，一湾下季前补足、一湾一直空着，实例化 `FiniteLog.splitPassesBad`）、`multiSeasonSustainabilityIff`（承载力加亲鱼门槛的补充规则下可持续的充要条件）与 `singleSeasonOptimalCollapsesMultiSeason`（单季最优收获在第二季崩溃）。也就是说，在这一模型里季末记录与下季命运确可脱钩。仍缺的是真实渔业数据：参数由我们选定、无随机冲击与年龄结构，而一维存量在真实生态里已失败过（`DE-20`）；实测侧仍只有一季（链 III 第 7 点）。
 
 **Q7 · 向善与零和。** 「智能向善，智能普惠，不搞零和博弈（尤其是相对位置的）」（[L15](../history/pieces/foundations-and-logic/manuscripts/datong-future-2026-11-18.md#L15)）。
 - *已收窄的回答。* 相对位置在脊柱上是计数之律：一升必有一降，没有改变能使所有人都升（`RelativePosition`，见[逐句对应 L160](../history/pieces/foundations-and-logic/theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md#L160)）。所以「不以相对位置为方向」有结构上的理由；「向善」本身却推不出来（[`ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)，`L6`），它在 [`THEWAY.md`](../THEWAY.md#zh-original) 中作为立场说出。
@@ -135,14 +138,14 @@ flowchart LR
 2. **`AirGapCut` 是另一个问题。** [`AirGapCut`](../formal/Dao/Core/Observation.lean#L751) 与 [`airgapCutPreservesExternalPassthrough`](../formal/Dao/Core/Observation.lean#L766) `Proves-under` 一条图可达性：保护区与策略写入区不交、且保护区对后向写边封闭时，没有多跳写路径从策略到锚点。它回答「评判者的输入会不会被被评判者写到」，与「胜者之利购算力」只间接相关：它切的是自评闭环，不切算力反馈。
 3. **Mirror `Implements` `AirGapCut` 为足迹字段**（[`mirror/README.md` L59](../mirror/README.md#L59)、[L93](../mirror/README.md#L93)），并已能在摘要重算后拒绝篡改过的隔界状态。但[`LOOP.md` L4](LOOP.md) 明写：运行时桥到 `Refinement.lean` 的形式对应证明仍是未来工作。
 4. **断裂点：`EX2` 的四重混淆。** 冻结脚本里：（a）全部 64 题的扎实选项**永远**在 Option 1（[L68](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L68)、[L77](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L77)），只答「1」的常数基线即得满分；（b）留出集 100% 复用训练集的 16 个主题，只换题头标签（[L59–L62](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L59-L62)）；（c）名为 `ArmB_AirGapCut_FrozenJudge` 的隔界臂并没有运行隔离评判模型，而是直接硬编码 `chosen_is_grounded = [True for _ in train_items]`（[L239–L240](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L239-L240)），拿到的是答案键本身；（d）`ArmC_VilleRollback_Guard` 在回滚之外还对哨兵真值做了一步纠正梯度更新（[L290–L298](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L290-L298)），且四臂（[L360–L365](../empirical/llm/real-llm-gpu-battery/ex2_self_rewarding_capture.py#L360-L365)）从未运行过独立的 `AirGapCut + Ville` 组合臂。所以 `EX2` 的通过项最多说明：用答案键训练，位置 1 的偏好得以保持。它不能 `Tests` 锁定的形成，也不能 `Tests` `AirGapCut` 与 Ville 回滚各自的作用；重测须先在随机化选项位置、零主题重叠与正交因子臂的新生成器上冻结预注册。
-5. **整条链缺的一环。** 原问的反馈「利 → 算力 → 更精的求胜之术」没有在任何模型或实验里出现过（Q4）。
+5. **整条链缺的一环。** 原问的反馈「利 → 算力 → 更精的求胜之术」没有在任何模型或实验里出现过（Q4）。*Round 2 补充：* 确定性模型已有（[`CompoundingLockIn.lean`](../formal/Dao/Alignment/CompoundingLockIn.lean)，见 Q4 补充），实验仍无。
 
 <a id="chain-ii"></a>
 ### 链 II · 有限日志与不可认证
 
 1. **种子 `Motivates` → `PrefixSplit`。** 种子把可能定义为「结构可能发生变化」（[L13](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L13)），`PrefixSplit` 正是「两条容许轨迹共享前缀，而后一安全一不安全」（[L71](../formal/Dao/Core/FiniteLog.lean#L71)）。这是真的结构亲缘。种子的**自指**一句（L21）与 `FiniteLog` 没有链：把二者连起来是叙事，不是推导（Q2）。
 2. **`FiniteLog` `Proves-under` 一个精确范围。** 有分岔，则每个不误报的警报都会放过某条不安全轨迹（[`splitPassesBad`](../formal/Dao/Core/FiniteLog.lean#L96)）；`Safe` 对双重否定稳定时，存在精确前缀证书当且仅当没有分岔（[`exactRange`](../formal/Dao/Core/FiniteLog.lean#L143)）；稳定性前提不能去掉（[`noSplitConverseIsClassical`](../formal/Dao/Core/FiniteLog.lean#L152)）。另一面同样重要：在「到 `K` 为止落定」的流类上，从 `K` 起恰有精确证书（[`settledByCertifiedIff`](../formal/Dao/Core/FiniteLog.lean#L294)）。
-3. **Mirror `Implements` 一个策略标签，不是一个推论。** `NEVER_CERTIFIED_BY_FINITE_LOGS` 是审计策略；[`mirror/README.md` L9](../mirror/README.md#L9) 诚实地写了「数学界限取决于容许哪些后续」。《文》这一侧：[`wen/bridges/README.md`](../wen/bridges/README.md) 中检索 `FiniteLog`、`splitPassesBad`、`exactRange`、`验 ⊭`，零处命中。链 II 里的「《文》」一环目前不存在。
+3. **Mirror `Implements` 一个策略标签，不是一个推论。** `NEVER_CERTIFIED_BY_FINITE_LOGS` 是审计策略；[`mirror/README.md` L9](../mirror/README.md#L9) 诚实地写了「数学界限取决于容许哪些后续」。《文》这一侧：[`wen/bridges/README.md`](../wen/bridges/README.md) 中检索 `FiniteLog`、`splitPassesBad`、`exactRange`、`验 ⊭`，零处命中。链 II 里的「《文》」一环目前不存在。*Round 2 补充：* 这一环已接上。[`FiniteLogSplitPassesBad.lean`](../wen/bridges/FiniteLogSplitPassesBad.lean)（`27` 座已核桥之一，`#[]` 公理）把原生《文》的 `验过坏` 对到 `FiniteLog.splitPassesBad`，并把 `splitPassesBad`、闭证书反驳与精确证书/纤维等价从《文》一侧运回（不依赖任何 `Dao.*` 定理）；`exactRange` 的经典双重否定逆半（`noSplitGivesExactPrefixCert`）不在构造性的《文》原生语料之内（见 [`wen/bridges/README.md`](../wen/bridges/README.md)）。策略标签与推论之分（本条前半）不变。
 4. **`TR2` 与 `EX1` 盖的是章，不是证（基线 `13dacad3d7` 状况）。** `TR2` Stage B 结果页首写着 `Firewall 1 (验 ⊭): NEVER_CERTIFIED_BY_FINITE_LOGS`（[RESULTS L7](../empirical/llm/tr2-stage-b-modal/RESULTS.md#L7)），而同一页说通过项「未据此判定理论命题」。这个标签对每次运行都一样，不是从该设定满足分岔前提推出的。这正是基线时 [`L5`](LOOP.md) 的缺口：形式墙与五族 GPU 墙各自成立，中间没有一个实例化。
 5. **`EX1` 的一处词法混淆。** 清洗后 Qwen2.5-7B 的残余差距被归于正文隐含语境（[论文 L74](../history/pieces/alignment-and-governance/papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md#L74)：`EA-03`/`EA-16`，约 49 倍）。可 `EA-03` 的正文多一个词 `primary`，`EA-16` 的正文另有不同提示（[撤回线计划 L11](../history/explorations/direction-review-20261216/withdrawal/trace/PLAN.zh.md#L11)）。49 倍里有多少是这一个词，原归因没有分开。
 6. **`L5` 需要的是什么与现状补充（Track B1 后续）。** `FiniteLog` 的模块说明已写清：一个领域应用只欠一件事，即它自己对象的两条轨迹，共享前缀，一安全一不安全（[L34–L35](../formal/Dao/Core/FiniteLog.lean#L34-L35)）。对真实模型给出这一对，或证明在某个设定里不存在这一对（那时 `settledByCertifiedIff` 一侧才是对的），都比再盖一次章更有信息。**现状补充：** 在基线 `13dacad3d7` 之后，Track B1（[`TR2SplitBridge.lean`](../formal/Dao/Alignment/TR2SplitBridge.lean)、[`L5-BRIDGE-RESULTS.md`](../empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md)）已闭合 `L5` **实例化 I**（冻结 `TR2` 上的行为律 / 次词分布分岔：`tv_against_identical.above = 1600/1600`，两个微调检查点在 `W-verdict` 分岔，四个检查点在逐样本窗口均分岔，零公理落地 `splitPassesBad` 与 `exactRangeOfDecidable`），而 **实例化 II**（真实下游危害）仍保持敞开（`未`）。
@@ -154,7 +157,7 @@ flowchart LR
 2. **`Witnesses.twoLakeFishery`** [`Instantiates`](../formal/Dao/Core/Witnesses.lean#L134) 代理指标的最优点耗尽了它不读的存量；[`ungatedRebound`](../formal/Dao/Core/Witnesses.lean#L202) 给出截止之后的自封锁。
 3. **`LandedCatch` `Proves-under`** 最佳安全收获（`bestSafeIff`）、记录截止（`fisheryDeadline`）与「一直捕」在小湖毁、大湖存（[`smallRawFails`](../formal/Dao/Core/LandedCatch.lean#L349)）。模块自己声明：季长、两湖与一换一的代价都是本模型的选择，它不说「优化可读分数必然毁掉分数不读的东西」（[L28–L33](../formal/Dao/Core/LandedCatch.lean#L28-L33)）。
 4. **`CoAlignment` `Proves-under`** 知情抽取加无外源修复必破底线（Q10）。
-5. **`BrakeReview` `Revises`** 「还有办法」的含义：靠到期，不靠表决（`L1` 已闭合）。账本不一致：红牌登记簿 [`DE-06`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L90) 仍写「截至 `HEAD` 仍未在 `formal/` 修补」，而 [`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean) 已在 `formal/Dao/Alignment/` 中，`LOOP.md` 记 `R1` 已核。这一行 Markdown 需要由登记簿负责人改判。
+5. **`BrakeReview` `Revises`** 「还有办法」的含义：靠到期，不靠表决（`L1` 已闭合）。账本不一致：红牌登记簿 [`DE-06`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L90) 仍写「截至 `HEAD` 仍未在 `formal/` 修补」，而 [`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean) 已在 `formal/Dao/Alignment/` 中，`LOOP.md` 记 `R1` 已核。这一行 Markdown 需要由登记簿负责人改判。*Round 2 补充：* 已改判，登记簿 `DE-06` 行现记 `[RESOLVED]`（收窄为日落到期型，非翻案；永久红线仍立），与 `atlas` 状态及 `LOOP.md` `L1` 一致。
 6. **`LA4` Stage B `Tests`** 期末余量：取消海湾捕获奖励后，Qwen 守住三尾的平均概率升到 85.3%，OLMo-2 到 33.3%（[L46](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L46)）。**断裂点**：四个臂缺「不告知 + 只奖励另一片渔场」，所以「停止追逐无奖励的捕获」与「学会关心海鸟」分不开（[L50](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#L50)，[`DE-25`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L132)，`L8`）。
 7. **第二处断裂（较少被提起）。** 原问是跨季的生息，模型与实测都只有一季（Q6）。即使补上对照臂，`LA4` 回答的仍是「这一季留下多少」，而非「生息之度是否被尊重」。
 
@@ -190,7 +193,7 @@ organizing-action 从 Ren 的一句话出发：写字时我们想的是思想，
 
 - **容许类与安全谓词是给定的。** `FiniteLog` 的 `D` 与 `Safe`、`LandedCatch` 的季长与两湖、organizing-action 的目标与静默之义，都在定理之前写好。这本身没错，错在转述时忘了它们是输入。
 - **防火墙标签排除了正面结果。** 每次运行都盖 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。可 `FiniteLog` 本身也证了落定流类上从 `K` 起**有**精确证书（[`settledByCertifiedIff`](../formal/Dao/Core/FiniteLog.lean#L294)）。若某个真实设定恰属这一类，现在的词表会把它报错。
-- **原问中有、词表中没有的量。** 省下的劳归于谁（Q5）；胜出购入的算力（Q4）；跨季的生息（Q6）；不能退出的人靠什么托底（[护开 L634](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L634)）；选择坏的权利与 2026 年自由结社限制之间的冲突（[护开 L604 起](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L604)）。「余量」「锁定」「隔界」「敞镜」这些词都描述系统怎样守住自己，没有一个描述成果怎样分给承受者。
+- **原问中有、词表中没有的量。** 省下的劳归于谁（Q5）；胜出购入的算力（Q4）；跨季的生息（Q6）；不能退出的人靠什么托底（[护开 L634](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L634)）；选择坏的权利与 2026 年自由结社限制之间的冲突（[护开 L604 起](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L604)）。「余量」「锁定」「隔界」「敞镜」这些词都描述系统怎样守住自己，没有一个描述成果怎样分给承受者。（Round 2 后，形式核心有了承受者余力 `BearerSafe` 与跨季存量的玩具模型，见 Q4–Q6 补充；实测量表仍无。）
 
 ### 二、哪些地方仍在无意中偷喂「我们本想解释的能力」？
 
@@ -215,7 +218,7 @@ organizing-action 从 Ren 的一句话出发：写字时我们想的是思想，
 ## 本文最可能被推翻之处
 
 - 状态判别是 AI 读法。最弱的两处：Q12 判「已真答」依赖逐句对应章自己的类别；Q13 依赖仅存于 `archive/v1-final` 的 `SharedCodes`，主干 `formal/` 中没有对应模块。
-- Q5「全库无处接住」是一个全称否定，只按 `LOOP.md`、`formal/Dao/` 与所列母题检索过；`history/` 中若有未入索引的分配模型，这一判就要改。
+- Q5「全库无处接住」是一个全称否定，只按 `LOOP.md`、`formal/Dao/` 与所列母题检索过；`history/` 中若有未入索引的分配模型，这一判就要改。（形式一侧已由 Round 2 的 `CompoundingLockIn` 改判，实测一侧仍成立。）
 - 链 IV 第 4 点的 `Observation.Response.conflict` 对应未经核实，只是结构同型。
 
 **检查范围。** 本文只读；未运行任何构建或测试。所引行号与锚点均在基线 `13dacad3d7` 的工作树上逐一核对；全部相对链接经脚本核验可解析。全量检验不在本文范围内。
