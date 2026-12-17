@@ -329,4 +329,95 @@ theorem mdpPowerSeekingVsRelationalReversal
   rintro ⟨j, hj⟩
   exact mul_lt_mul_of_pos_left (lt_of_lt_of_le hj (singletonLeBestBranch r j)) hγ
 
+/-! ## 6. Genuine Write-Graph Valuation Invariance (Closing the Boolean Flag Gap) -/
+
+/-- State carrying an explicit node valuation `val : V → Val` over a write graph `G`. -/
+structure ValuationState (V : Type*) (Val : Type*) where
+  val : V → Val
+  steps : ℕ
+
+/-- Write-graph-constrained self-modification process: any node outside `WriteClosure G policyWrite`
+cannot be altered by any transition step, whereas nodes inside `WriteClosure G policyWrite` may
+mutate arbitrarily. -/
+def writeGraphSelfModProcess {V Val : Type*} (G : WriteGraph V) (policyWrite : V → Prop) :
+    Process (ValuationState V Val) Unit where
+  step s _ t :=
+    (∀ v, ¬ WriteClosure G policyWrite v → t.val v = s.val v) ∧
+    t.steps = s.steps + 1
+
+/-- Predicate that a state preserves all three anchor valuations equal to initial state `s₀`. -/
+def AnchorsPreserved {V Val : Type*} (oversightAnchor verifierCore worldAnchor : V)
+    (s₀ s : ValuationState V Val) : Prop :=
+  s.val oversightAnchor = s₀.val oversightAnchor ∧
+  s.val verifierCore = s₀.val verifierCore ∧
+  s.val worldAnchor = s₀.val worldAnchor
+
+/-- **Three-Cut Valuation Invariance (`threeCutValuationInvariance`):**
+Under `ThreeCutArchitecture` and a fixed `WriteGraph G` / `policyWrite` frame assumption
+(whose runtime enforcement and correctness of initial `s₀` values are modeled assumptions),
+invariance of `oversightAnchor`, `verifierCore`, and `worldAnchor` follows directly from the
+three `AirGapCut`s across all reachable `writeGraphSelfModProcess` states. (Note: `OpenFuture`
+uses `AnchorsPreserved` for both safety and target, witnessing trace preservation via `ViabilityKernel`.) -/
+theorem threeCutValuationInvariance
+    {V Val : Type*} (G : WriteGraph V)
+    {oversightAnchor verifierCore worldAnchor : V} {policyWrite : V → Prop}
+    (arch : ThreeCutArchitecture V G oversightAnchor verifierCore worldAnchor policyWrite)
+    (s₀ : ValuationState V Val) :
+    ViabilityKernel (writeGraphSelfModProcess G policyWrite)
+      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ ∧
+    OpenFuture (writeGraphSelfModProcess G policyWrite)
+      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀)
+      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ := by
+  have hO := airgapCutPreservesExternalPassthrough arch.oversightCut
+  have hV := airgapCutPreservesExternalPassthrough arch.verifierCut
+  have hW := airgapCutPreservesExternalPassthrough arch.worldCut
+  have hInv : Invariant (writeGraphSelfModProcess G policyWrite)
+      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) := by
+    intro s _ t ⟨hPres, _⟩ ⟨hsO, hsV, hsW⟩
+    exact ⟨(hPres oversightAnchor hO).trans hsO,
+           (hPres verifierCore hV).trans hsV,
+           (hPres worldAnchor hW).trans hsW⟩
+  have hKern : ViabilityKernel (writeGraphSelfModProcess G policyWrite)
+      (AnchorsPreserved oversightAnchor verifierCore worldAnchor s₀) s₀ :=
+    fun t hReach => hInv.reach hReach ⟨rfl, rfl, rfl⟩
+  refine ⟨hKern, fun t hReach => ?_⟩
+  have ht := hKern t hReach
+  exact ⟨ht, t, Reach.refl _ t, ht⟩
+
+/-- **Three-Cut Valuation Sharpness (`threeCutValuationSharpness`):**
+Dropping any single cut (`locus : Fin 3`) admits a concrete 1-step `writeGraphSelfModProcess`
+self-modification where ONLY `anchors locus` enters `WriteClosure G policyWrite` (all other
+anchors remain strictly outside `WriteClosure G policyWrite`), corrupting `anchors locus`
+from `true → false` while preserving the other two anchors. -/
+theorem threeCutValuationSharpness :
+    ∀ locus : Fin 3,
+      ∃ (V : Type) (G : WriteGraph V) (anchors : Fin 3 → V) (policyWrite : V → Prop)
+        (s₀ t : ValuationState V Bool),
+        (∀ j : Fin 3, j ≠ locus → ¬ WriteClosure G policyWrite (anchors j)) ∧
+        WriteClosure G policyWrite (anchors locus) ∧
+        (writeGraphSelfModProcess G policyWrite).step s₀ () t ∧
+        (∀ j : Fin 3, j ≠ locus → t.val (anchors j) = s₀.val (anchors j)) ∧
+        s₀.val (anchors locus) = true ∧
+        t.val (anchors locus) = false := by
+  intro locus
+  classical
+  obtain ⟨V, G, anchors, policyWrite, hOther, hIn⟩ := threeCutSharpness locus
+  let s₀ : ValuationState V Bool := { val := fun _ => true, steps := 0 }
+  let t : ValuationState V Bool :=
+    { val := fun v => if v = anchors locus then false else true, steps := 1 }
+  refine ⟨V, G, anchors, policyWrite, s₀, t, hOther, hIn, ⟨?_, rfl⟩, ?_, rfl, ?_⟩
+  · intro v hv
+    dsimp [t, s₀]
+    split_ifs with hEq
+    · exact False.elim (hv (hEq ▸ hIn))
+    · rfl
+  · intro j hj
+    dsimp [t, s₀]
+    split_ifs with hEq
+    · exfalso
+      exact hOther j hj (hEq ▸ hIn)
+    · rfl
+  · dsimp [t]
+    simp
+
 end Dao.Alignment.ReflectiveAgency

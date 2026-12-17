@@ -13,11 +13,13 @@ import Dao.Alignment.GatedRuntime
 import Dao.Alignment.ShengshengSkeleton
 import Dao.Alignment.ShengshengDynamics
 import Dao.Alignment.ShengshengBoundary
+import Dao.Alignment.DecentralizedPersistence
+import Dao.Alignment.SovereignGovernance
 
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all fifteen `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all seventeen `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
@@ -33,4 +35,6 @@ Umbrella barrel re-exporting all fifteen `Dao.Alignment.*` modules:
 - `Dao.Alignment.ShengshengSkeleton` (`0`-axiom `Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext`: Half I boundary skeleton — non-resettable `H_b^due` deadline floor, `L_all → L_adv → ¬ V` obstructions with WEM/Markov non-inversion, menu-preserving `F_k^obs`/`F_∞^obs`, dynamic persistent compatibility `W_R`, `LandedCatch` `V^obs \ W_R` vs `surveyAt 1`, and constructive decentralized `Rect_q`)
 - `Dao.Alignment.ShengshengDynamics` (`0`-axiom `Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext`: Half II dynamic engines — causal vortex `WriteClosure`/`AirGapCut` & 4-step guard loop, fallible voluntary repair `B_n` & recapture prevention, fair matched stopping `uniformStoppingIff`, `LandedCatch` conservation slack separation, and `BestSafeShock` robustness price)
 - `Dao.Alignment.ShengshengBoundary` (`0`-axiom `Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `.injEq` `propext`: cross-half theorems uniting Half I & Half II — `W_R` reductions, `upstreamCut` & `Handoff` extensional transport, required-trace & conjunctive loss obstructions, `B_n^G → B_n^{W_R}` with matched 2-channel counterfactual, `uniformStoppingCompatibilityIff`, `shockMovesDecisionBeforeSurvey`, and `erosionRefutesTimelyCorrection`)
+- `Dao.Alignment.DecentralizedPersistence` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.ShengshengSkeleton` ONLY, zero `.injEq` `propext`: dynamic decentralized persistent compatibility `W_R^decent`, `W_R^decent ⊆ W_R`, `CommonObs` equivalence, and 3-way separation witness `W_R ∧ StaticRectStep0 ∧ ¬ W_R^decent`)
+- `Dao.Alignment.SovereignGovernance` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{BrakeReview,ShengshengSkeleton}` ONLY, zero `.injEq` `propext`: `clockPumpingImmunity`, `lineageAuditMonotonicity`, `reconciliationDeadlockSeparation`, `unconditionalSunsetSafety`, `humanSovereigntyBoundary`, and `migrateConservation`)
 -/

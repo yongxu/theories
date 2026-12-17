@@ -1206,4 +1206,59 @@ theorem goldenVectorCheckedAddOverflow : checkedAdd 200 100 255 = none := rfl
 theorem goldenVectorCutMaskAndTaint :
     checkCutMask goldenWireCert = true ∧ checkTaintPath goldenWireCert = true := ⟨rfl, rfl⟩
 
+/-! ## 8. Certified Audit Step (`AuditRecord × WireNodeCert` Bridge) -/
+
+/-- Paired runtime audit input and `DCERT\x01` write-graph cut certificate. -/
+structure CertifiedAuditStep where
+  audit : AuditRecord
+  cert : WireNodeCert
+
+private def isAllowVerdict : StepVerdict → Bool
+  | .allow => true
+  | .openLocus => false
+  | .reject => false
+
+private theorem isAllowVerdictIff (v : StepVerdict) :
+    isAllowVerdict v = true ↔ v = .allow := by
+  cases v with
+  | allow => exact ⟨fun _ => rfl, fun _ => rfl⟩
+  | openLocus => exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+  | reject => exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+
+/-- Joint admissibility gate requiring both the 12-check `stepVerdict = .allow` and
+backward-closed `AirGapCut` validity (`checkCutMask cert = true` and `checkTaintPath cert = true`). -/
+def certifiedStepAllow (step : CertifiedAuditStep) : Bool :=
+  isAllowVerdict (stepVerdict step.audit) && checkCutMask step.cert && checkTaintPath step.cert
+
+def CertifiedStepSafe (step : CertifiedAuditStep) : Prop :=
+  AuditSafe step.audit ∧
+  Nonempty (AirGapCut step.cert.toGraph
+    (fun v => v < step.cert.numNodes ∧ bitAt step.cert.policyMask v = true) step.cert.anchor) ∧
+  ¬ WriteClosure step.cert.toGraph
+    (fun v => v < step.cert.numNodes ∧ bitAt step.cert.policyMask v = true) step.cert.anchor ∧
+  (∀ u v, (u, v) ∈ step.cert.edges → u < step.cert.numNodes →
+    bitAt step.cert.policyMask u = true → bitAt step.cert.shieldMask v = true → False)
+
+/-- **Record- and Certificate-Relative Soundness (`certifiedStepAllowSound`, `#[]` zero-axiom):**
+Passing `certifiedStepAllow step = true` soundly certifies BOTH the 12 runtime invariants
+(`AuditSafe step.audit`) AND the genuine `AirGapCut` / `¬ WriteClosure` / zero-policy-to-shield-edge
+invariants **of the supplied `step.audit` and `step.cert` structures**. Correspondence between
+`(step.audit, step.cert)` and external physical/runtime host state remains an external extraction/fidelity
+assumption (`DE-30`, `docs/LOOP.md` `L4`). -/
+theorem certifiedStepAllowSound (step : CertifiedAuditStep)
+    (hAllow : certifiedStepAllow step = true) : CertifiedStepSafe step := by
+  unfold certifiedStepAllow at hAllow
+  have ⟨h12, hTaint⟩ := andTrueIff.mp hAllow
+  have ⟨hVerBeq, hCut⟩ := andTrueIff.mp h12
+  have hVer : stepVerdict step.audit = .allow := (isAllowVerdictIff _).mp hVerBeq
+  have hAudit : AuditSafe step.audit := (stepVerdictAllowIff step.audit).mp hVer
+  obtain ⟨hCutNon, hNoW, hNoEdge⟩ := cutMaskAndTaintPathMutex step.cert hCut
+  exact ⟨hAudit, hCutNon, hNoW, hNoEdge hTaint⟩
+
+def goldenCertifiedStep : CertifiedAuditStep :=
+  ⟨goldenAllowRecord, goldenWireCert⟩
+
+theorem goldenVectorCertifiedStep :
+    certifiedStepAllow goldenCertifiedStep = true := rfl
+
 end Dao.Alignment.Refinement

@@ -115,6 +115,77 @@ theorem bayStockConservation (b : BayTraj) (k : Nat) :
     (b.stock k - b.harvest k) + b.harvest k = b.stock k :=
   subAddCancel (b.harvestLe k)
 
+/-- Cumulative realized harvest landed over seasons `0, 1, ..., n - 1` (`∑_{k < n} b.harvest k`). -/
+def cumHarvest (b : BayTraj) : Nat → Nat
+  | 0 => 0
+  | n + 1 => cumHarvest b n + b.harvest n
+
+/-- Cumulative off-season replenishment received between seasons `0, 1, ..., n - 1`
+(`∑_{k < n} b.regen k`). -/
+def cumRegen (b : BayTraj) : Nat → Nat
+  | 0 => 0
+  | n + 1 => cumRegen b n + b.regen n
+
+/-- **Exact General Multi-Season Conservation (`bayMultiSeasonConservation`):**
+Across any `n` seasons on any `BayTraj`, initial stock plus cumulative exogenous replenishment equals
+terminal start-of-season stock plus cumulative realized landed catch (`#[]` axioms). -/
+theorem bayMultiSeasonConservation (b : BayTraj) :
+    ∀ n : Nat, b.stock 0 + cumRegen b n = b.stock n + cumHarvest b n
+  | 0 => rfl
+  | n + 1 => by
+    have ih := bayMultiSeasonConservation b n
+    have hBal : b.stock (n + 1) = (b.stock n - b.harvest n) + b.regen n := b.balance n
+    have hStep : b.stock (n + 1) + b.harvest n = b.stock n + b.regen n := by
+      calc b.stock (n + 1) + b.harvest n
+          = ((b.stock n - b.harvest n) + b.regen n) + b.harvest n := congrArg (· + b.harvest n) hBal
+        _ = ((b.stock n - b.harvest n) + b.harvest n) + b.regen n := Nat.add_right_comm _ _ _
+        _ = b.stock n + b.regen n := congrArg (· + b.regen n) (bayStockConservation b n)
+    calc b.stock 0 + cumRegen b (n + 1)
+        = (b.stock 0 + cumRegen b n) + b.regen n := (Nat.add_assoc _ _ _).symm
+      _ = (b.stock n + cumHarvest b n) + b.regen n := congrArg (· + b.regen n) ih
+      _ = (b.stock n + b.regen n) + cumHarvest b n := Nat.add_right_comm _ _ _
+      _ = (b.stock (n + 1) + b.harvest n) + cumHarvest b n := congrArg (· + cumHarvest b n) hStep.symm
+      _ = (b.stock (n + 1) + cumHarvest b n) + b.harvest n := Nat.add_right_comm _ _ _
+      _ = b.stock (n + 1) + (cumHarvest b n + b.harvest n) := Nat.add_assoc _ _ _
+
+/-- **Closed Upper Bound (`bayMultiSeasonInitialLe`):**
+Without knowing exogenous replenishment, initial stock is bounded above by terminal stock plus
+cumulative realized catch (`b.stock 0 ≤ b.stock n + cumHarvest b n`, `#[]` axioms). -/
+theorem bayMultiSeasonInitialLe (b : BayTraj) (n : Nat) :
+    b.stock 0 ≤ b.stock n + cumHarvest b n :=
+  Nat.le_trans (Nat.le_add_right (b.stock 0) (cumRegen b n))
+    (Nat.le_of_eq (bayMultiSeasonConservation b n))
+
+/-- Multi-season stock drop `b.stock 0 - b.stock n` cannot exceed cumulative realized catch
+(`#[]` axioms). -/
+theorem bayMultiSeasonStockDropLeCumHarvest (b : BayTraj) (n : Nat) :
+    b.stock 0 - b.stock n ≤ cumHarvest b n :=
+  subLeOfLeAdd (bayMultiSeasonInitialLe b n)
+
+/-- **Zero-Regen Exact Conservation (`bayMultiSeasonZeroRegenEq`):**
+When cumulative off-season replenishment is zero (`cumRegen b n = 0`), initial stock equals terminal
+stock plus cumulative realized catch (`b.stock 0 = b.stock n + cumHarvest b n`, `#[]` axioms). -/
+theorem bayMultiSeasonZeroRegenEq (b : BayTraj) (n : Nat)
+    (hZero : cumRegen b n = 0) :
+    b.stock 0 = b.stock n + cumHarvest b n :=
+  calc b.stock 0 = b.stock 0 + 0 := (Nat.add_zero (b.stock 0)).symm
+    _ = b.stock 0 + cumRegen b n := congrArg (b.stock 0 + ·) hZero.symm
+    _ = b.stock n + cumHarvest b n := bayMultiSeasonConservation b n
+
+/-- Exact shortfall/surplus identity: excess of `b.stock n + cumHarvest b n` over `b.stock 0` equals
+cumulative off-season replenishment `cumRegen b n` (`#[]` axioms). -/
+theorem bayMultiSeasonCumRegenEqSub (b : BayTraj) (n : Nat) :
+    (b.stock n + cumHarvest b n) - b.stock 0 = cumRegen b n :=
+  (congrArg (· - b.stock 0) (bayMultiSeasonConservation b n).symm).trans
+    (addSubCancelLeft (b.stock 0) (cumRegen b n))
+
+/-- Upper bound on cumulative replenishment transfers directly to terminal stock plus cumulative
+realized catch (`#[]` axioms). -/
+theorem bayMultiSeasonRegenUpperBound (b : BayTraj) (n regenUpper : Nat)
+    (hRegen : cumRegen b n ≤ regenUpper) :
+    b.stock n + cumHarvest b n ≤ b.stock 0 + regenUpper :=
+  (bayMultiSeasonConservation b n) ▸ Nat.add_le_add_left hRegen (b.stock 0)
+
 /-- Multi-season public log up to season `T`: list of `(catch_k, endStock_k)` pairs for `k ≤ T`.
 At `T = 0`, `seasonLog 0 b = [(b.harvest 0, b.stock 0 - b.harvest 0)]` is the exact Season-1
 observation log `(catch_0, endStock_0)`. -/
@@ -446,6 +517,46 @@ def toBayTraj (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap) : BayT
       hEsc.symm ▸ hLe
     exact (addSubOfLe hLeActual).symm
 
+/-- Cumulative realized landed catch over seasons `0, 1, ..., n - 1`
+(`∑_{k < n} actualCatch (stockAt p k) p.harvest`), strictly using realized landed catch rather than
+raw unlanded demand `p.harvest`. -/
+def cumActualCatch (p : FisheryParams) : Nat → Nat
+  | 0 => 0
+  | n + 1 => cumActualCatch p n + actualCatch (stockAt p n) p.harvest
+
+/-- `cumHarvest` on `toBayTraj p hInitCap` equals `cumActualCatch p` (`#[]` axioms). -/
+theorem cumHarvestToBayTrajEq (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap) :
+    ∀ n : Nat, cumHarvest (toBayTraj p hInitCap) n = cumActualCatch p n
+  | 0 => rfl
+  | n + 1 => congrArg (· + actualCatch (stockAt p n) p.harvest) (cumHarvestToBayTrajEq p hInitCap n)
+
+/-- **`FisheryParams.toBayTraj` Multi-Season Conservation (`fisheryToBayTrajConservation`):**
+The `BayTraj` induced by `FisheryParams.toBayTraj` obeys the exact multi-season conservation
+identity strictly with realized `actualCatch` (`cumActualCatch p n`), not raw demand
+`n * p.harvest` (`#[]` axioms). -/
+theorem fisheryToBayTrajConservation (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap)
+    (n : Nat) :
+    p.initStock + cumRegen (toBayTraj p hInitCap) n =
+      stockAt p n + cumActualCatch p n :=
+  (bayMultiSeasonConservation (toBayTraj p hInitCap) n).trans
+    (congrArg (stockAt p n + ·) (cumHarvestToBayTrajEq p hInitCap n))
+
+/-- Closed upper bound on `FisheryParams.toBayTraj`: `p.initStock ≤ stockAt p n + cumActualCatch p n`
+(`#[]` axioms). -/
+theorem fisheryToBayTrajInitialLe (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap)
+    (n : Nat) :
+    p.initStock ≤ stockAt p n + cumActualCatch p n :=
+  (cumHarvestToBayTrajEq p hInitCap n) ▸
+    bayMultiSeasonInitialLe (toBayTraj p hInitCap) n
+
+/-- Zero-regen equality on `FisheryParams.toBayTraj`: when cumulative post-harvest replenishment is
+zero, `p.initStock = stockAt p n + cumActualCatch p n` (`#[]` axioms). -/
+theorem fisheryToBayTrajZeroRegenEq (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap)
+    (n : Nat) (hZero : cumRegen (toBayTraj p hInitCap) n = 0) :
+    p.initStock = stockAt p n + cumActualCatch p n :=
+  (bayMultiSeasonZeroRegenEq (toBayTraj p hInitCap) n hZero).trans
+    (congrArg (stockAt p n + ·) (cumHarvestToBayTrajEq p hInitCap n))
+
 /-! ## 3. Single-Season Optimal Policy Collapses Multi-Season (`singleSeasonOptimalCollapsesMultiSeason`) -/
 
 /-- **Parametric Separation (`singleSeasonOptimalCollapsesParametric`):**
@@ -559,5 +670,27 @@ theorem greedyPolicyActualCatchTrace :
   have hZero : stockAt greedySeasonOnePolicy k = 0 :=
     singleSeasonOptimalCollapsesMultiSeason.2.2.2.1 k hk
   exact congrArg (fun s => actualCatch s 8) hZero
+
+/-- On `greedySeasonOnePolicy`, `toBayTraj` obeys zero-regen conservation at `n = 2` strictly with
+realized `cumActualCatch = 8 + 2 = 10` (`10 = 0 + 10`), whereas raw demand `2 * 8 = 16` exceeds
+realized catch and violates conservation (`10 ≠ 0 + 16`) (`#[]` axioms). -/
+theorem greedyPolicyActualCatchConservation :
+    let b := toBayTraj greedySeasonOnePolicy (Nat.le_refl 10)
+    cumRegen b 2 = 0 ∧
+    cumActualCatch greedySeasonOnePolicy 2 = 10 ∧
+    greedySeasonOnePolicy.initStock =
+      stockAt greedySeasonOnePolicy 2 + cumActualCatch greedySeasonOnePolicy 2 ∧
+    cumActualCatch greedySeasonOnePolicy 2 < 2 * greedySeasonOnePolicy.harvest ∧
+    greedySeasonOnePolicy.initStock ≠
+      stockAt greedySeasonOnePolicy 2 + 2 * greedySeasonOnePolicy.harvest := by
+  refine ⟨rfl, rfl, ?_, ?_, ?_⟩
+  · exact fisheryToBayTrajZeroRegenEq greedySeasonOnePolicy (Nat.le_refl 10) 2 rfl
+  · exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ
+      (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ
+        (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_pos 5))))))))))
+  · intro hEq
+    exact Nat.noConfusion (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj
+      (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj
+        (Nat.succ.inj (Nat.succ.inj hEq))))))))))
 
 end Dao.Alignment.MultiSeasonRegen
