@@ -187,6 +187,20 @@ def main() -> int:
     print(f"  M_AUDIT / R_AUDIT: {tot['r_audit']} | R_comp={tot['r_comp']}")
 
     print("\n=== 5. Exp B2 Summary & STOP-2 Gate Verdict ===")
+    pos_cases = [r.case_id for r in results if r.ledger_passed and r.phi_passed]
+    orig_parity = [
+        r.case_id for r in results
+        if not r.ledger_passed and not r.phi_passed
+        and r.category in ("parity_both_catch", "lean_file_parity_both_catch")
+    ]
+    grp_b_abs = [
+        r.case_id for r in results
+        if not r.ledger_passed and not r.phi_passed and r.category == "lean_file_base4_absorbed"
+    ]
+    grp_c_abs = [
+        r.case_id for r in results
+        if not r.ledger_passed and not r.phi_passed and r.category == "base4_m34_absorbed"
+    ]
     dom_caps = [
         r.case_id for r in results
         if r.ledger_passed and not r.phi_passed and r.category == "phi_unique_domain"
@@ -195,19 +209,21 @@ def main() -> int:
         r.case_id for r in results
         if r.ledger_passed and not r.phi_passed and r.category == "phi_unique_contract"
     ]
-    file_caps = [
-        r.case_id for r in results
-        if r.ledger_passed and not r.phi_passed and r.category == "lean_file_phi_unique"
-    ]
-    s2a_ok = len(dom_caps) + len(file_caps) >= 1
+    s2a_ok = len(unique_captures) >= 1
     s2b_triggered = tot["stop2_s2b_triggered"]
     print(f"  Cases matched: {sum(1 for r in results if r.matched)}/{len(results)}")
     print(f"  Well-typed #[] elaboration policy ok: {elab_policy_ok}")
-    print(f"  Parity negatives caught by BOTH ({len(parity_catches)}): {parity_catches}")
-    print(f"  Unique captures D-Phi \\ D-Ledger total ({len(unique_captures)}):")
+    print(f"  Positives passed by BOTH ({len(pos_cases)}): {pos_cases}")
+    print(
+        f"  Base-4 symmetric catches by BOTH ({len(parity_catches)} = "
+        f"{len(orig_parity)} orig + {len(grp_b_abs)} Group B + {len(grp_c_abs)} Group C):"
+    )
+    print(f"    - Original parity ({len(orig_parity)}): {orig_parity}")
+    print(f"    - Group B absorbed into M1 ({len(grp_b_abs)}): {grp_b_abs}")
+    print(f"    - Group C.1-C.3 absorbed into M3/M4 ({len(grp_c_abs)}): {grp_c_abs}")
+    print(f"  Residual ΔΦ_min captures D-Phi \\ D-Ledger total ({len(unique_captures)}):")
     print(f"    - Shared-input domain rules ({len(dom_caps)}): {dom_caps}")
-    print(f"    - Kernel ΔΦ proof-cone --file ({len(file_caps)}): {file_caps}")
-    print(f"    - UseDecl/taint contract ({len(con_caps)}): {con_caps}")
+    print(f"    - Anchor-swap / TAINT_EFF discharge ({len(con_caps)}): {con_caps}")
     print(f"  STOP-2 S2-A (unique_captures >= 1): {'CLEARED' if s2a_ok else 'TRIGGERED'}")
     s2b_lbl = "TRIGGERED" if s2b_triggered else "NOT_TRIGGERED_YET (PENDING_R_AUDIT)"
     print(f"  STOP-2 S2-B (3x cost gate):         {s2b_lbl}")

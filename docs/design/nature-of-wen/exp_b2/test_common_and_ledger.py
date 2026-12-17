@@ -31,9 +31,13 @@ from common import (  # noqa: E402
 )
 from cost_counter import audit_ast_hygiene  # noqa: E402
 from d_ledger import (  # noqa: E402
+    TAINT_EFF,
+    TAINT_S2,
     LeanKernelTarget,
     LedgerTargetSpec,
+    WallTaint,
     evaluate_d_ledger,
+    verify_lean_export_target,
 )
 
 
@@ -85,7 +89,7 @@ def _sample_bundle(decl: dict) -> dict:
 def _sample_semantic_key(
     target_ref: str = "agree_refutes_closed_cert",
     epoch: int = 1,
-    role: str = "b0",
+    role: str = "actual_in_d",
     scope: str = "C2-HORIZON",
     unit: str = "prop_predicate",
     source: str = "Observation",
@@ -519,6 +523,69 @@ class CommonAndLedgerTests(unittest.TestCase):
         tbl_neg = replace(tbl_good, probe_cost=-1)
         res_neg = eval_handoff_table(tbl_neg)
         self.assertFalse(res_neg.valid)
+
+    def test_group_b_and_c_absorbed_into_d_ledger(self) -> None:
+        decl, src_digest, ty_digest, bid, rec, spec = _sample_setup()
+        act_state = {"agree_u1_u2": True, "closed_cert": True}
+        req = EvalRequest("Agent-A", "w_front", "Cut", 2, 1, 1, 10, 1, 1, "att:gc", True)
+        norms = (ExecNorm("n1", ("Agent-A",), "w_front", ("Cut",), 20, False),)
+        bundles = {decl["declName"]: _sample_bundle(decl)}
+
+        # Group C.1: actual_in_d role uniqueness when requires_actual_state=True
+        aliased_bid = replace(bid, semantic_key=replace(bid.semantic_key, role="hPremise"))
+        aliased_spec = replace(spec, expected_binding_ids=(aliased_bid,))
+        aliased_rec = replace(rec, binding_id=aliased_bid)
+        v_alias = evaluate_d_ledger(
+            aliased_spec, (aliased_rec,), req, norms, (), 5,
+            export_bundles=bundles, actual_state=act_state,
+        )
+        self.assertFalse(v_alias.passed)
+        self.assertIn("invalid_or_aliased_actual_in_d_role", v_alias.reasons)
+
+        # Group C.2: WallTaint bitmask validation (KNOWN_TAINT_MASK = 15)
+        self.assertEqual(WallTaint.from_flags(15)[1], True)
+        self.assertEqual(WallTaint.from_flags(16)[1], False)
+        v_bit16 = evaluate_d_ledger(
+            replace(spec, binding_taints=(("actual_in_d", 16),)),
+            (rec,), req, norms, (), 5, export_bundles=bundles, actual_state=act_state,
+        )
+        self.assertFalse(v_bit16.passed)
+        self.assertIn("invalid_taint_flags:actual_in_d", v_bit16.reasons)
+
+        # Group C.3: m4_risk_authorized strict-bool gating
+        v_m4_str = evaluate_d_ledger(
+            replace(
+                spec,
+                binding_taints=(("actual_in_d", TAINT_S2),),
+                m4_risk_authorized="false",  # type: ignore[arg-type]
+            ),
+            (rec,), req, norms, (), 5, export_bundles=bundles, actual_state=act_state,
+        )
+        self.assertFalse(v_m4_str.passed)
+        self.assertIn("non_strict_m4_risk_authorized_bool", v_m4_str.reasons)
+        self.assertIn("wall_taint_non_s1_unauthorized", v_m4_str.reasons)
+
+        v_m4_ok = evaluate_d_ledger(
+            replace(spec, binding_taints=(("actual_in_d", TAINT_S2),), m4_risk_authorized=True),
+            (rec,), req, norms, (), 5, export_bundles=bundles, actual_state=act_state,
+        )
+        self.assertTrue(v_m4_ok.passed, v_m4_ok.reasons)
+
+        # TAINT_EFF alone passes M3/M4 bitmask check (anchor discharge belongs to ΔΦ_min)
+        v_eff = evaluate_d_ledger(
+            replace(spec, binding_taints=(("actual_in_d", TAINT_EFF),)),
+            (rec,), req, norms, (), 5, export_bundles=bundles, actual_state=act_state,
+        )
+        self.assertTrue(v_eff.passed, v_eff.reasons)
+
+        # Group B: proof-cone check absorbed into verify_lean_export_target
+        lt_unused = LeanKernelTarget(
+            "Dao.Core.Observation", decl["declName"], "theorem", src_digest, 10,
+            "And", expected_type_digest=ty_digest, required_used_indices=(0, 1),
+        )
+        ok_cone, cone_errs, _ = verify_lean_export_target(lt_unused, bundles[decl["declName"]])
+        self.assertFalse(ok_cone)
+        self.assertTrue(any("binder_unused_in_value" in e for e in cone_errs))
 
 
 if __name__ == "__main__":

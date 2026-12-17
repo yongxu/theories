@@ -1,4 +1,4 @@
-"""Hardened non-strawman D-Ledger baseline for Exp B2 (symmetric Lean-native parity).
+"""Hardened non-strawman D-Ledger baseline for Exp B2 (M1 + M3/M4 parity).
 
 Pure Python stdlib ONLY. ZERO bare `assert`, ZERO float literals,
 exact Fraction arithmetic, ZERO imports from `mirror/` or `wen/`.
@@ -31,6 +31,45 @@ from common import (
     validate_receipt_strict,
 )
 
+TAINT_S2, TAINT_S3, TAINT_U, TAINT_EFF = 1, 2, 4, 8
+KNOWN_TAINT_MASK = TAINT_S2 | TAINT_S3 | TAINT_U | TAINT_EFF
+
+
+@dataclass(frozen=True)
+class WallTaint:
+    has_s2: bool = False
+    has_s3: bool = False
+    has_u: bool = False
+    has_eff: bool = False
+
+    @property
+    def pure_s1(self) -> bool:
+        return not (self.has_s2 or self.has_s3 or self.has_u or self.has_eff)
+
+    @classmethod
+    def from_flags(cls, flags: int | None) -> tuple[WallTaint, bool]:
+        if flags is None:
+            return (cls(), True)
+        if not is_strict_int(flags) or flags < 0 or (flags & ~KNOWN_TAINT_MASK) != 0:
+            return (cls(has_u=True), False)
+        return (
+            cls(
+                bool(flags & TAINT_S2),
+                bool(flags & TAINT_S3),
+                bool(flags & TAINT_U),
+                bool(flags & TAINT_EFF),
+            ),
+            True,
+        )
+
+    def join(self, other: WallTaint) -> WallTaint:
+        return WallTaint(
+            self.has_s2 or other.has_s2,
+            self.has_s3 or other.has_s3,
+            self.has_u or other.has_u,
+            self.has_eff or other.has_eff,
+        )
+
 
 @dataclass(frozen=True)
 class LeanKernelTarget:
@@ -42,6 +81,15 @@ class LeanKernelTarget:
     expected_type_head: str | None = None
     file_path: str | None = None
     expected_type_digest: str | None = None
+    required_used_indices: tuple[int, ...] = ()
+    required_conclusion_indices: tuple[int, ...] = ()
+    required_branch_indices: tuple[tuple[int, tuple[int, ...]], ...] = ()
+    required_structure_fields: tuple[str, ...] = ()
+    allowed_predicate_indices: tuple[int, ...] = ()
+    allowed_inst_indices: tuple[int, ...] = ()
+    forbid_higher_order: bool = True
+    forbid_inst_implicit: bool = True
+    forbid_recursive: bool = True
 
 
 @dataclass(frozen=True)
@@ -60,6 +108,8 @@ class LedgerTargetSpec:
     min_post_stock: int | None = None
     requires_handoff: bool = False
     requires_actual_state: bool = False
+    binding_taints: tuple[tuple[str, int | None], ...] = ()
+    m4_risk_authorized: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -68,6 +118,81 @@ class LedgerVerdict:
     verdict: str
     reasons: tuple[str, ...]
     checked_receipt_ids: tuple[str, ...]
+    wall_taint: WallTaint = WallTaint()
+
+
+def _check_kernel_proof_cone(target: LeanKernelTarget, match: dict[str, Any]) -> list[str]:
+    errs: list[str] = []
+    for bname, bval in (
+        ("forbid_recursive", target.forbid_recursive),
+        ("forbid_higher_order", target.forbid_higher_order),
+        ("forbid_inst_implicit", target.forbid_inst_implicit),
+    ):
+        if not is_strict_bool(bval):
+            errs.append(f"non_strict_target_bool:{target.decl_name}:{bname}")
+    if target.forbid_recursive is True and match.get("isRecursive") is not False:
+        errs.append(f"forbidden_recursive:{target.decl_name}")
+    by_idx: dict[int, dict[str, Any]] = {}
+    preds = set(target.allowed_predicate_indices)
+    insts = set(target.allowed_inst_indices)
+    raw_binders = match.get("binders", [])
+    if isinstance(raw_binders, list):
+        for b in raw_binders:
+            if not isinstance(b, dict) or not is_strict_int(b.get("index")):
+                errs.append(f"malformed_binder:{target.decl_name}")
+                continue
+            idx = b["index"]
+            by_idx[idx] = b
+            if (
+                target.forbid_inst_implicit is True
+                and b.get("isInstImplicit") is True
+                and idx not in insts
+            ):
+                errs.append(f"forbidden_inst_implicit:{target.decl_name}:{idx}")
+            if (
+                target.forbid_higher_order is True
+                and b.get("isHigherOrderArrow") is True
+                and idx not in preds
+            ):
+                errs.append(f"forbidden_higher_order:{target.decl_name}:{idx}")
+    val_used = set(match.get("valueUsedFVars", []))
+    concl_used = set(match.get("conclusionUsedFVars", []))
+    for idx in target.required_used_indices:
+        if idx not in by_idx or by_idx[idx].get("fvarId") not in val_used:
+            errs.append(f"binder_unused_in_value:{target.decl_name}:{idx}")
+    for idx in target.required_conclusion_indices:
+        if idx not in by_idx or by_idx[idx].get("fvarId") not in concl_used:
+            errs.append(f"binder_unused_in_conclusion:{target.decl_name}:{idx}")
+    if target.required_branch_indices:
+        if match.get("proofBranchesResolved") is not True:
+            errs.append(f"proof_branches_unresolved:{target.decl_name}")
+        br_map = {
+            br.get("branchIndex"): br
+            for br in match.get("branchUsedBinders", [])
+            if isinstance(br, dict)
+        }
+        for b_idx, req_idxs in target.required_branch_indices:
+            br = br_map.get(b_idx)
+            if br is None or br.get("proofBranchesResolved") is not True:
+                errs.append(f"missing_or_unresolved_branch:{target.decl_name}:{b_idx}")
+                continue
+            p_fv = set(br.get("proofFVarIds", []))
+            p_ix = set(br.get("proofIndices", []))
+            for r_idx in req_idxs:
+                b = by_idx.get(r_idx)
+                if b is None or r_idx not in p_ix or b.get("fvarId") not in p_fv:
+                    errs.append(f"branch_proof_missing:{target.decl_name}:b{b_idx}:i{r_idx}")
+    if target.required_structure_fields:
+        s_fields = set(match.get("structureFields", []))
+        ft_map = {
+            ft.get("name"): ft.get("typePretty")
+            for ft in match.get("structureFieldTypes", [])
+            if isinstance(ft, dict)
+        }
+        for sf in target.required_structure_fields:
+            if sf not in s_fields or not is_nonempty_str(ft_map.get(sf)):
+                errs.append(f"missing_structure_field:{target.decl_name}:{sf}")
+    return errs
 
 
 def verify_lean_export_target(
@@ -101,20 +226,22 @@ def verify_lean_export_target(
     insp_errs = match.get("inspectionErrors", [])
     if not isinstance(insp_errs, list) or len(insp_errs) > 0:
         return (False, [f"inspection_errors:{target.decl_name}:{insp_errs}"], match)
+    errs: list[str] = []
     if match.get("declKind") != target.decl_kind:
-        return (False, [f"decl_kind_mismatch:{target.decl_name}"], match)
+        errs.append(f"decl_kind_mismatch:{target.decl_name}")
     axioms = match.get("axioms")
     if not isinstance(axioms, list) or len(axioms) != 0:
-        return (False, [f"nonzero_axioms:{target.decl_name}:{axioms}"], match)
+        errs.append(f"nonzero_axioms:{target.decl_name}:{axioms}")
     binders = match.get("binders")
     if not isinstance(binders, list) or len(binders) != target.expected_binder_count:
-        return (False, [f"binder_count_mismatch:{target.decl_name}"], match)
+        errs.append(f"binder_count_mismatch:{target.decl_name}")
     if target.expected_type_head is not None and match.get("typeHead") != target.expected_type_head:
-        return (False, [f"type_head_mismatch:{target.decl_name}"], match)
+        errs.append(f"type_head_mismatch:{target.decl_name}")
     if target.expected_type_digest is not None:
         if compute_type_digest(match) != target.expected_type_digest:
-            return (False, [f"type_digest_mismatch:{target.decl_name}"], match)
-    return (True, [], match)
+            errs.append(f"type_digest_mismatch:{target.decl_name}")
+    errs.extend(_check_kernel_proof_cone(target, match))
+    return (len(errs) == 0, errs, match)
 
 
 def _check_semantic_key_against_spec(
@@ -165,11 +292,19 @@ def _validate_spec_and_bindings(
         errs.append("missing_lean_targets")
     if not spec.expected_binding_ids:
         errs.append("missing_expected_binding_ids")
+    seen_bids: set[BindingId] = set()
+    act_roles = 0
     for idx, bid in enumerate(spec.expected_binding_ids):
         b_errs = bid.validate()
         if b_errs:
             errs.extend(b_errs)
             continue
+        if bid in seen_bids:
+            errs.append(f"duplicate_expected_binding_id:{bid.decl_name}:{bid.binder_index}")
+            continue
+        seen_bids.add(bid)
+        if bid.semantic_key.role == "actual_in_d":
+            act_roles += 1
         errs.extend(_check_semantic_key_against_spec(bid.semantic_key, spec, f"spec:{idx}"))
         lt_pair = decl_map.get(bid.decl_name)
         if lt_pair is None:
@@ -190,7 +325,38 @@ def _validate_spec_and_bindings(
         exp_bname = b_meta.get("name") if isinstance(b_meta, dict) else None
         if bid.binder_name != exp_bname:
             errs.append(f"spec_binder_name_mismatch:{bid.decl_name}:{bid.binder_index}")
+    if spec.requires_actual_state is True and act_roles != 1:
+        errs.append("invalid_or_aliased_actual_in_d_role")
     return errs
+
+
+def _eval_taint_and_m4(spec: LedgerTargetSpec) -> tuple[WallTaint, list[str]]:
+    errs: list[str] = []
+    valid_roles = {
+        b.semantic_key.role
+        for b in spec.expected_binding_ids
+        if isinstance(b.semantic_key, SemanticKey)
+    }
+    total_taint = WallTaint()
+    seen_roles: set[str] = set()
+    for role_name, flags in spec.binding_taints:
+        if not is_nonempty_str(role_name) or role_name not in valid_roles:
+            errs.append(f"unknown_taint_role:{role_name}")
+            continue
+        if role_name in seen_roles:
+            errs.append(f"duplicate_taint_role:{role_name}")
+            continue
+        seen_roles.add(role_name)
+        wt, flags_ok = WallTaint.from_flags(flags)
+        if not flags_ok:
+            errs.append(f"invalid_taint_flags:{role_name}")
+        total_taint = total_taint.join(wt)
+    if spec.m4_risk_authorized is not None and not is_strict_bool(spec.m4_risk_authorized):
+        errs.append("non_strict_m4_risk_authorized_bool")
+    m4_auth = is_strict_bool(spec.m4_risk_authorized) and spec.m4_risk_authorized
+    if (total_taint.has_s2 or total_taint.has_s3 or total_taint.has_u) and not m4_auth:
+        errs.append("wall_taint_non_s1_unauthorized")
+    return (total_taint, errs)
 
 
 def _extract_handoff_digest(rec: ReceiptRecord) -> str:
@@ -233,6 +399,8 @@ def evaluate_d_ledger(
             decl_map[lt.decl_name] = (lt, d_obj)
 
     reasons.extend(_validate_spec_and_bindings(spec, decl_map))
+    total_taint, t_errs = _eval_taint_and_m4(spec)
+    reasons.extend(t_errs)
     reasons.extend(check_exec_governance(req, norms, brakes))
 
     h_res: HandoffEvalResult | None = None
@@ -394,7 +562,11 @@ def evaluate_d_ledger(
                 reasons.append(f"expected_actual_state_digest_mismatch:{rec.receipt_id}")
                 continue
         if act_digest is not None and rec.actual_state_digest == act_digest:
-            has_matching_actual_state_receipt = True
+            if (
+                spec.requires_actual_state is not True
+                or rec.binding_id.semantic_key.role == "actual_in_d"
+            ):
+                has_matching_actual_state_receipt = True
         rec_h_dig = _extract_handoff_digest(rec)
         if h_res is not None and h_res.valid and is_nonempty_str(rec_h_dig):
             if rec_h_dig != h_res.evidence_digest:
@@ -424,8 +596,12 @@ def evaluate_d_ledger(
         reasons.append("missing_actual_state_receipt")
 
     if inconsistents or "handoff_empty_image_inconsistent" in reasons:
-        return LedgerVerdict(False, "Inconsistent", tuple(reasons), tuple(checked_ids))
+        return LedgerVerdict(
+            False, "Inconsistent", tuple(reasons), tuple(checked_ids), total_taint,
+        )
     if refutes:
-        return LedgerVerdict(False, "Refuted", tuple(reasons), tuple(checked_ids))
+        return LedgerVerdict(False, "Refuted", tuple(reasons), tuple(checked_ids), total_taint)
     passed = len(reasons) == 0
-    return LedgerVerdict(passed, "PASS" if passed else "BLOCK", tuple(reasons), tuple(checked_ids))
+    return LedgerVerdict(
+        passed, "PASS" if passed else "BLOCK", tuple(reasons), tuple(checked_ids), total_taint,
+    )
