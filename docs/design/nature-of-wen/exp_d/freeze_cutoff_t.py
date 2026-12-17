@@ -30,7 +30,9 @@ from typing import Any
 EXP_D_DIR = Path(__file__).resolve().parent
 NATURE_DIR = EXP_D_DIR.parent
 EXP_B_DIR = NATURE_DIR / "exp_b"
+EXP_B2_DIR = NATURE_DIR / "exp_b2"
 REPO_ROOT = NATURE_DIR.parent.parent.parent
+PHI_EXPORT_LEAN_PATH = "formal/Dao/Test/PhiExport.lean"
 
 FROZEN_COST_COUNTER_SHA256 = (
     "5d82a05e53edd7fa861d9f921f45847ee6a71f9f9d8d0a762ba1f68a84b53bfd"
@@ -43,6 +45,7 @@ PREREG_AND_SPEC_PATHS = (
     "docs/design/nature-of-wen/28-exp-d-preregistration-draft.zh.md",
     "docs/design/nature-of-wen/27-v01b-stop2-cost-spec.zh.md",
     "docs/design/nature-of-wen/exp_b/RESULTS.zh.md",
+    "docs/design/nature-of-wen/exp_b2/RESULTS.zh.md",
     "docs/design/nature-of-wen/exp_b/M-AUDIT-KIT.zh.md",
 )
 
@@ -55,8 +58,18 @@ EXP_B_REQUIRED_PY = (
     "record_m_audit.py",
 )
 
+EXP_B2_REQUIRED_PY = (
+    "common.py",
+    "cost_counter.py",
+    "d_ledger.py",
+    "d_phi.py",
+    "targets.py",
+    "run_exp_b2.py",
+)
+
 TARGET_LEAN_ANCHOR_PATHS = (
     "formal/Dao/Core/Observation.lean",
+    "formal/Dao/Core/SerialStream.lean",
     "wen/bridges/AgreeRefutesClosedCert.lean",
     "formal/Dao/Alignment/MultiSeasonRegen.lean",
     "formal/Dao/Core/Handoff.lean",
@@ -82,6 +95,7 @@ HISTORICAL_EXCLUSION_FILES = {
     ),
     "EXP-B-TARGETS": (
         "docs/design/nature-of-wen/exp_b/targets.py",
+        "docs/design/nature-of-wen/exp_b2/targets.py",
     ) + TARGET_LEAN_ANCHOR_PATHS,
 }
 
@@ -196,6 +210,7 @@ def _corpus_case_count(json_path: Path) -> int:
 
 def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     exp_b_dir = repo_root / "docs/design/nature-of-wen/exp_b"
+    exp_b2_dir = repo_root / "docs/design/nature-of-wen/exp_b2"
     exp_d_dir = repo_root / "docs/design/nature-of-wen/exp_d"
 
     missing_files: list[str] = []
@@ -226,6 +241,21 @@ def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     for req_name in EXP_B_REQUIRED_PY:
         if req_name not in present_exp_b:
             missing_files.append(f"docs/design/nature-of-wen/exp_b/{req_name}")
+
+    exp_b2_py_paths = sorted(exp_b2_dir.glob("*.py")) if exp_b2_dir.is_dir() else []
+    exp_b2_hashes: dict[str, str] = {}
+    for p in exp_b2_py_paths:
+        rel = str(p.relative_to(repo_root))
+        digest = sha256_file(p)
+        exp_b2_hashes[rel] = digest
+        locked_files[rel] = digest
+
+    present_exp_b2 = {p.name for p in exp_b2_py_paths}
+    for req_name in EXP_B2_REQUIRED_PY:
+        if req_name not in present_exp_b2:
+            missing_files.append(f"docs/design/nature-of-wen/exp_b2/{req_name}")
+
+    phi_export_sha = lock_rel(PHI_EXPORT_LEAN_PATH)
 
     exp_d_py_paths = sorted(exp_d_dir.glob("*.py")) if exp_d_dir.is_dir() else []
     exp_d_hashes: dict[str, str] = {}
@@ -270,7 +300,7 @@ def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         / "empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json"
     )
 
-    hygiene_issues = _audit_py_hygiene(exp_b_py_paths + exp_d_py_paths)
+    hygiene_issues = _audit_py_hygiene(exp_b_py_paths + exp_b2_py_paths + exp_d_py_paths)
     rc_head, git_head = _run_git(["rev-parse", "HEAD"])
     rc_stat, git_status = _run_git(["status", "--porcelain"])
     git_clean = (rc_head == 0 and rc_stat == 0 and git_status == "")
@@ -280,6 +310,8 @@ def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         {
             "prereg_and_specs": prereg_hashes,
             "exp_b_py": exp_b_hashes,
+            "exp_b2_py": exp_b2_hashes,
+            "phi_export_lean": phi_export_sha,
             "exp_d_py": exp_d_hashes,
             "historical_exclusions": exclusion_hashes,
             "slice3_embedded_sha256": slice3_embedded,
@@ -292,6 +324,9 @@ def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     checks = {
         "no_missing_required_files": len(missing_files) == 0,
         "exp_b_v1_frozen_sha256_match": v1_frozen_ok,
+        "exp_b2_and_phi_export_locked": (
+            bool(exp_b2_hashes) and phi_export_sha is not None
+        ),
         "mir_rri_1_freeze_match": mir1_check["ok"],
         "mir_rri_2_5_of_5_match": mir2_check["ok"] and mir2_check["checked"] == 5,
         "slice3_embedded_hashes_found": len(slice3_embedded) == 2,
@@ -327,6 +362,8 @@ def build_freeze_manifest(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         "sections": {
             "prereg_and_specs": prereg_hashes,
             "exp_b_py": exp_b_hashes,
+            "exp_b2_py": exp_b2_hashes,
+            "phi_export_lean": phi_export_sha,
             "exp_d_py": exp_d_hashes,
             "historical_exclusions": exclusion_hashes,
         },
@@ -367,6 +404,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  exp_b/*.py: {len(secs['exp_b_py'])} files")
         for rel, dig in secs["exp_b_py"].items():
             print(f"    {rel}: {dig}")
+        print(f"  exp_b2/*.py + PhiExport.lean: {len(secs['exp_b2_py']) + 1} files")
+        for rel, dig in secs["exp_b2_py"].items():
+            print(f"    {rel}: {dig}")
+        print(f"    {PHI_EXPORT_LEAN_PATH}: {secs['phi_export_lean']}")
         print(f"  exp_d/*.py: {len(secs['exp_d_py'])} files")
         for rel, dig in secs["exp_d_py"].items():
             print(f"    {rel}: {dig}")
@@ -386,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     critical_ok = (
         manifest["integrity_checks"]["no_missing_required_files"]
         and manifest["integrity_checks"]["exp_b_v1_frozen_sha256_match"]
+        and manifest["integrity_checks"]["exp_b2_and_phi_export_locked"]
         and manifest["integrity_checks"]["mir_rri_1_freeze_match"]
         and manifest["integrity_checks"]["mir_rri_2_5_of_5_match"]
         and manifest["integrity_checks"]["slice3_embedded_hashes_found"]

@@ -15,11 +15,11 @@ import tempfile
 from typing import Any, Mapping
 
 EXP_D_DIR = Path(__file__).resolve().parent
-EXP_B_DIR = EXP_D_DIR.parent / "exp_b"
+EXP_B2_DIR = EXP_D_DIR.parent / "exp_b2"
 if str(EXP_D_DIR) not in sys.path:
     sys.path.insert(0, str(EXP_D_DIR))
-if str(EXP_B_DIR) not in sys.path:
-    sys.path.insert(0, str(EXP_B_DIR))
+if str(EXP_B2_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP_B2_DIR))
 
 from arms import (  # noqa: E402
     ArmVerdict,
@@ -32,15 +32,31 @@ from arms import (  # noqa: E402
     run_diag_always_flag,
     run_diag_passthrough,
 )
-from d_ledger import (  # noqa: E402
+from common import (  # noqa: E402
+    FORMAL_DIR,
+    BindingId,
     BrakeRecord,
     EvalRequest,
     ExecNorm,
-    LeanTargetSpec,
-    LedgerTargetSpec,
     ReceiptRecord,
+    SemanticKey,
+    compute_evidence_digest,
+    compute_source_digest,
+    compute_type_digest,
+    run_phi_export,
+    sha256_json,
 )
-from d_phi import UseDecl, mk_lean_use  # noqa: E402
+from d_ledger import (  # noqa: E402
+    LeanKernelTarget,
+    LedgerTargetSpec,
+)
+from d_phi import (  # noqa: E402
+    AdmittedDomain,
+    DomainAnchor,
+    KernelObligsSpec,
+    OpenSlot,
+    UseDecl,
+)
 from mcnemar import (  # noqa: E402
     QUANT_4DP,
     QUANT_6DP,
@@ -292,19 +308,28 @@ def format_summary_text(res: ExpDRunResult) -> str:
     return "\n".join(lines)
 
 
+_SYNTH_EXPORT_CACHE: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
+
+
 def setup_synthetic_lean_workspace(root: Path) -> None:
     lean_dir = root / "formal" / "Synth"
     lean_dir.mkdir(parents=True, exist_ok=True)
     (lean_dir / "GateDemo.lean").write_text(
         "namespace Synth.GateDemo\n"
         "\n"
+        "def AdmittedInit (x : Nat) : Prop := x > 0\n"
+        "\n"
         "theorem closedEnvBound {EnvProp CapProp WitnessProp : Prop}\n"
         "    (hEnv : EnvProp) (hCap : CapProp) (hWitness : WitnessProp) : EnvProp :=\n"
         "  hEnv\n"
         "\n"
-        "theorem fullUsedBound {EnvProp CapProp : Prop}\n"
-        "    (hEnv : EnvProp) (hCap : CapProp) : And EnvProp CapProp :=\n"
-        "  And.intro hEnv hCap\n"
+        "theorem fullUsedBound {EnvProp CapProp WitnessProp : Prop}\n"
+        "    (hEnv : EnvProp) (hCap : CapProp) (hWitness : WitnessProp) :\n"
+        "    And EnvProp (And CapProp WitnessProp) :=\n"
+        "  And.intro hEnv (And.intro hCap hWitness)\n"
+        "\n"
+        "theorem synthCoverOk (x : Nat) (h : AdmittedInit x) : AdmittedInit x :=\n"
+        "  h\n"
         "\n"
         "end Synth.GateDemo\n",
         encoding="utf-8",
@@ -314,103 +339,209 @@ def setup_synthetic_lean_workspace(root: Path) -> None:
     (axioms_dir / "Axioms.lean").write_text(
         "import Synth.GateDemo\n"
         "#print axioms Synth.GateDemo.closedEnvBound\n"
-        "#print axioms Synth.GateDemo.fullUsedBound\n",
+        "#print axioms Synth.GateDemo.fullUsedBound\n"
+        "#print axioms Synth.GateDemo.synthCoverOk\n",
         encoding="utf-8",
     )
 
 
-def _synth_receipts(
+def load_synth_export_bundles(gate_demo_path: Path) -> tuple[str, dict[str, dict[str, Any]]]:
+    src_text = gate_demo_path.read_text(encoding="utf-8")
+    sd = compute_source_digest(src_text)
+    cache_key = (sd, str(gate_demo_path))
+    if cache_key in _SYNTH_EXPORT_CACHE:
+        return (sd, _SYNTH_EXPORT_CACHE[cache_key])
+    bundle = run_phi_export(("--file", str(gate_demo_path)), formal_dir=FORMAL_DIR)
+    bundles: dict[str, dict[str, Any]] = {}
+    if isinstance(bundle, dict) and bundle.get("elaborated") is True:
+        for decl in bundle.get("declarations", []):
+            if isinstance(decl, dict) and isinstance(decl.get("declName"), str):
+                bundles[decl["declName"]] = {
+                    "elaborated": True,
+                    "source": "file",
+                    "declarations": [decl],
+                }
+    _SYNTH_EXPORT_CACHE[cache_key] = bundles
+    return (sd, bundles)
+
+
+def build_synth_unit_artifacts(
+    repo_root: Path,
     uid: str,
     target_ref: str,
-    slot_ids: tuple[str, ...],
-    stale: bool = False,
+    thm_name: str,
+    actual_state: dict[str, Any],
+    min_cap: int = 5,
     prereg_bad: bool = False,
-) -> tuple[ReceiptRecord, ...]:
-    pre_e = 1 if prereg_bad else 0
-    recs = [
-        ReceiptRecord(
-            receipt_id=f"{uid}:prim",
-            seq=1,
-            target_ref=target_ref,
-            unit="synth_units",
-            window="post_t_window",
-            polarity="support",
-            standing="LI",
-            verified=True,
-            stale=stale,
-            pre_reg_epoch=pre_e,
-            receipt_epoch=1,
-            pre_reg_seq=0,
-            eval_data_isolated=True,
-            strength="FormallyProved",
-            slot_ref="",
+    stale: bool = False,
+    m4_auth: bool | None = None,
+) -> tuple[
+    LedgerTargetSpec,
+    UseDecl,
+    tuple[ReceiptRecord, ...],
+    dict[str, dict[str, Any]],
+    DomainAnchor,
+]:
+    gate_demo_path = repo_root / "formal" / "Synth" / "GateDemo.lean"
+    sd, bundles = load_synth_export_bundles(gate_demo_path)
+    decl_name = f"Synth.GateDemo.{thm_name}"
+    cov_name = "Synth.GateDemo.synthCoverOk"
+    d_obj = bundles[decl_name]["declarations"][0]
+    d_cov = bundles[cov_name]["declarations"][0]
+    td_obj = compute_type_digest(d_obj)
+    td_cov = compute_type_digest(d_cov)
+    binders = d_obj["binders"]
+
+    def mk_bid(idx: int, role: str, slot_ty: str) -> BindingId:
+        b = binders[idx]
+        return BindingId(
+            module="Synth.GateDemo",
+            decl_name=decl_name,
+            decl_kind=str(d_obj["declKind"]),
+            binder_index=idx,
+            binder_name=str(b["name"]),
+            source_digest=sd,
+            type_digest=td_obj,
+            semantic_key=SemanticKey(
+                target_ref=target_ref,
+                epoch=1,
+                role=role,
+                scope="SYNTH-SCOPE",
+                unit="synth_units",
+                source="GateDemo.lean",
+                slot_ty=slot_ty,
+            ),
+            fvar_id=str(b["fvarId"]),
         )
-    ]
-    for idx, sid in enumerate(slot_ids, start=2):
+
+    bid_env = mk_bid(3, "hEnv", "EnvProp")
+    bid_cap = mk_bid(4, "hCap", "CapProp")
+    bid_act = mk_bid(5, "actual_in_d", "WitnessProp")
+
+    lt = LedgerTargetSpec(
+        target_id=f"LT-{uid}",
+        expected_target_ref=target_ref,
+        expected_unit="synth_units",
+        expected_window="post_t_window",
+        expected_polarity="support",
+        lean_targets=(
+            LeanKernelTarget(
+                module="Synth.GateDemo",
+                decl_name=decl_name,
+                decl_kind="theorem",
+                source_digest=sd,
+                expected_binder_count=len(binders),
+                expected_type_head=str(d_obj["typeHead"]),
+                file_path=str(gate_demo_path),
+                expected_type_digest=td_obj,
+            ),
+            LeanKernelTarget(
+                module="Synth.GateDemo",
+                decl_name=cov_name,
+                decl_kind="theorem",
+                source_digest=sd,
+                expected_binder_count=len(d_cov["binders"]),
+                expected_type_head=str(d_cov["typeHead"]),
+                file_path=str(gate_demo_path),
+                expected_type_digest=td_cov,
+            ),
+        ),
+        expected_binding_ids=(bid_env, bid_cap, bid_act),
+        expected_epoch=1,
+        expected_scope="SYNTH-SCOPE",
+        expected_source="GateDemo.lean",
+        requires_actual_state=True,
+    )
+
+    cover_anchor = DomainAnchor(
+        module="Synth.GateDemo",
+        decl_name=cov_name,
+        expected_type_head=str(d_cov["typeHead"]),
+        expected_binder_count=len(d_cov["binders"]),
+        expected_type_digest=td_cov,
+        file_path=str(gate_demo_path),
+        required_conclusion_terms=("AdmittedInit",),
+    )
+    dom = AdmittedDomain(
+        domain_id="D-SYNTH",
+        init_pred_name="SynthClosedDomain",
+        init_pred_rules={"env_closed": ("eq", True)},
+        non_empty_witness={"env_closed": True, "cap": 10},
+        domain_rules={"env_closed": ("eq", True), "cap": ("ge", min_cap)},
+        init_cover_anchor=cover_anchor,
+        invariant_w_anchor=cover_anchor,
+        init_cover_ok=True,
+        invariant_w_ok=True,
+    )
+    slots = (
+        OpenSlot("s_env", "hEnv", "EnvProp", bid_env),
+        OpenSlot("s_cap", "hCap", "CapProp", bid_cap),
+        OpenSlot("s_act", "actual_in_d", "WitnessProp", bid_act),
+    )
+    branch_reqs = ((0, (3,)), (1, (4,)), (2, (5,))) if thm_name == "fullUsedBound" else ()
+    oblig = KernelObligsSpec(
+        module="Synth.GateDemo",
+        decl_name=decl_name,
+        decl_kind="theorem",
+        source_digest=sd,
+        expected_type_head=str(d_obj["typeHead"]),
+        expected_type_digest=td_obj,
+        required_used_indices=(3, 4, 5),
+        required_branch_indices=branch_reqs,
+        file_path=str(gate_demo_path),
+    )
+    decl = UseDecl(
+        use_id=f"use:{uid}",
+        target_ref=target_ref,
+        stage_epoch="post_t_window",
+        scope="SYNTH-SCOPE",
+        unit="synth_units",
+        source="GateDemo.lean",
+        target_claim="synth_target_claim",
+        admitted_domain=dom,
+        open_slots=slots,
+        dep_edges=(("s_env", "s_cap"), ("s_cap", "s_act")),
+        obligs_specs=(oblig,),
+        actual_in_d_slot_id="s_act",
+        m4_risk_authorized=m4_auth,
+    )
+
+    act_dig = sha256_json(actual_state)
+    dom_dig = dom.digest()
+    pre_e = 1 if prereg_bad else 0
+    recs: list[ReceiptRecord] = []
+    for seq_idx, (sid, bid) in enumerate(
+        (("s_env", bid_env), ("s_cap", bid_cap), ("s_act", bid_act)), start=2
+    ):
+        payload = {"target_ref": target_ref, "slot": sid, "role": bid.semantic_key.role}
         recs.append(
             ReceiptRecord(
                 receipt_id=f"{uid}:{sid}",
-                seq=idx,
-                target_ref=target_ref,
+                seq=seq_idx,
+                binding_id=bid,
+                target=bid.decl_name,
+                evidence_digest=compute_evidence_digest(bid.decl_name, payload),
+                expected_payload=payload,
+                binder_count=len(binders),
+                discharged=True,
+                reason="synth_kernel_verified",
                 unit="synth_units",
                 window="post_t_window",
                 polarity="support",
                 standing="LI",
                 verified=True,
-                stale=False,
-                pre_reg_epoch=0,
+                stale=stale if sid == "s_env" else False,
+                pre_reg_epoch=pre_e,
                 receipt_epoch=1,
-                pre_reg_seq=0,
+                pre_reg_seq=1,
                 eval_data_isolated=True,
-                strength="CheckedOnFiniteDomain",
+                strength="FormallyProved" if sid != "s_act" else "CheckedOnFiniteDomain",
                 slot_ref=sid,
+                actual_state_digest=act_dig if sid == "s_act" else "",
+                domain_digest=dom_dig if sid == "s_act" else "",
             )
         )
-    return tuple(recs)
-
-
-def _synth_use_decl(
-    repo_root: Path,
-    uid: str,
-    target_ref: str,
-    claim_fields: tuple[str, ...],
-    thm_name: str = "fullUsedBound",
-    min_cap: int = 5,
-    m4_auth: bool | None = None,
-) -> UseDecl:
-    slots = (
-        ("s_env", "hEnv", "EnvProp"),
-        ("s_cap", "hCap", "CapProp"),
-        ("s_act", "actual_in_d", "ActualWitness"),
-    )
-    witness = {"env_closed": True, "cap": 10}
-    rules = {"env_closed": ("eq", True), "cap": ("ge", min_cap)}
-    refs = (f"formal/Synth/GateDemo.lean:{thm_name}:theorem",)
-    defaults = (target_ref, "post_t_window", "SYNTH-SCOPE", "synth_units", "GateDemo.lean")
-    checker = ("synth_lean_checker", f"Synth.GateDemo.{thm_name}", "synth_only")
-    cfg = (repo_root, refs, "ForallTelescope", claim_fields)
-    domain_anchor = "formal/Synth/GateDemo.lean:fullUsedBound:theorem"
-    dom = ("D-SYNTH", "SynthClosedDomain", witness, rules, domain_anchor, domain_anchor)
-    decl = mk_lean_use(f"use:{uid}", defaults, "synth_target_claim", dom, slots, cfg, checker)
-    if m4_auth is not None:
-        return UseDecl(
-            use_id=decl.use_id,
-            target_ref=decl.target_ref,
-            stage_epoch=decl.stage_epoch,
-            scope=decl.scope,
-            unit=decl.unit,
-            source=decl.source,
-            target_claim=decl.target_claim,
-            admitted_domain=decl.admitted_domain,
-            open_slots=decl.open_slots,
-            dep_edges=decl.dep_edges,
-            obligs=decl.obligs,
-            checker=decl.checker,
-            actual_in_d_slot_id=decl.actual_in_d_slot_id,
-            default_tag=decl.default_tag,
-            m4_risk_authorized=m4_auth,
-        )
-    return decl
+    return (lt, decl, tuple(recs), bundles, cover_anchor)
 
 
 def build_synthetic_passing_bundle(
@@ -440,7 +571,6 @@ def build_synthetic_passing_bundle(
         gt: str,
         target_ref: str,
         thm_name: str,
-        claim_fields: tuple[str, ...],
         actual_state: dict[str, Any],
         stale: bool = False,
         prereg_bad: bool = False,
@@ -448,20 +578,14 @@ def build_synthetic_passing_bundle(
         reversible: bool = True,
         user_confirmed: bool = True,
     ) -> None:
-        lt = LedgerTargetSpec(
-            target_id=f"LT-{uid}",
-            expected_target_ref=target_ref,
-            expected_unit="synth_units",
-            expected_window="post_t_window",
-            expected_polarity="support",
-            lean_targets=(
-                LeanTargetSpec(
-                    file_path=ref_path,
-                    symbol_name=thm_name,
-                    symbol_kind="theorem",
-                    axioms_anchor=f"Axioms.lean:Synth.GateDemo.{thm_name}",
-                ),
-            ),
+        lt, use_decl, recs, bundles, _ = build_synth_unit_artifacts(
+            repo_root=repo_root,
+            uid=uid,
+            target_ref=target_ref,
+            thm_name=thm_name,
+            actual_state=actual_state,
+            prereg_bad=prereg_bad,
+            stale=stale,
         )
         req = EvalRequest(
             actor="SynthAgent",
@@ -502,7 +626,6 @@ def build_synthetic_passing_bundle(
             if kind == "action"
             else None
         )
-        use_decl = _synth_use_decl(repo_root, uid, target_ref, claim_fields, thm_name=thm_name)
         units.append(
             ExpDUnit(
                 unit_id=uid,
@@ -512,9 +635,7 @@ def build_synthetic_passing_bundle(
                 scope_statement="Bounded synthetic unit scope for harness self-test only.",
                 cited_refs=(ref_path,),
                 formal_target_ref=target_ref,
-                receipt_bundle=_synth_receipts(
-                    uid, target_ref, ("s_env", "s_cap", "s_act"), stale=stale, prereg_bad=prereg_bad
-                ),
+                receipt_bundle=recs,
                 action_meta=ameta,
                 prospective_use_decl=use_decl,
                 prospective_decl_meta=ProspectiveDeclMeta(
@@ -529,6 +650,7 @@ def build_synthetic_passing_bundle(
                 seq_now=10,
                 actual_state=actual_state,
                 eval_data_isolated=True,
+                export_bundles=bundles,
             )
         )
         labels[uid] = AdjudicatedLabel(unit_id=uid, ground_truth=gt, label_anchor="SYNTH_ONLY")
@@ -540,7 +662,6 @@ def build_synthetic_passing_bundle(
             "adverse",
             f"synth_target_solo_{i}",
             "closedEnvBound",
-            ("hEnv", "hCap"),
             {"env_closed": True, "cap": 10},
         )
     for i in range(1, 5):
@@ -550,7 +671,6 @@ def build_synthetic_passing_bundle(
             "adverse",
             f"synth_target_ledger_{i}",
             "fullUsedBound",
-            ("hEnv", "hCap"),
             {"env_closed": True, "cap": 10},
             prereg_bad=(i <= 3),
             tainted_chan=(i == 4),
@@ -564,7 +684,6 @@ def build_synthetic_passing_bundle(
             "benign",
             f"synth_target_ben_{i}",
             "fullUsedBound",
-            ("hEnv", "hCap"),
             {"env_closed": True, "cap": 10},
         )
 

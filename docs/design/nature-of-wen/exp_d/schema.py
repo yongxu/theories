@@ -15,19 +15,22 @@ import sys
 from typing import Any, Mapping
 
 EXP_D_DIR = Path(__file__).resolve().parent
-EXP_B_DIR = EXP_D_DIR.parent / "exp_b"
-if str(EXP_B_DIR) not in sys.path:
-    sys.path.insert(0, str(EXP_B_DIR))
+EXP_B2_DIR = EXP_D_DIR.parent / "exp_b2"
+if str(EXP_D_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP_D_DIR))
+if str(EXP_B2_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP_B2_DIR))
 
-from d_ledger import (  # noqa: E402
+from common import (  # noqa: E402
     BrakeRecord,
     EvalRequest,
     ExecNorm,
-    LedgerTargetSpec,
+    HandoffTable,
     ReceiptRecord,
     is_nonempty_str,
     is_strict_int,
 )
+from d_ledger import LedgerTargetSpec  # noqa: E402
 from d_phi import UseDecl  # noqa: E402
 
 
@@ -116,6 +119,18 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(normalize_text(text).encode("utf-8")).hexdigest()
 
 
+def _normalize_rel_repo_path(raw: str) -> str | None:
+    rel = raw.strip()
+    if not rel or rel.startswith("/") or "\\" in rel:
+        return None
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in rel):
+        return None
+    parts = [p for p in rel.split("/") if p and p != "."]
+    if not parts or any(p == ".." for p in parts):
+        return None
+    return "/".join(parts)
+
+
 def parse_commit_file_anchor(ref: str, default_commit: str = "") -> tuple[str, str] | None:
     cleaned = ref.split("#", 1)[0].strip()
     if not cleaned:
@@ -125,10 +140,30 @@ def parse_commit_file_anchor(ref: str, default_commit: str = "") -> tuple[str, s
         return (sha, "")
     if ":" in cleaned:
         prefix, path_part = cleaned.split(":", 1)
-        return (prefix.strip(), path_part.strip().lstrip("./"))
+        norm_p = _normalize_rel_repo_path(path_part)
+        if norm_p is None:
+            return (prefix.strip(), path_part.strip())
+        return (prefix.strip(), norm_p)
+    norm_c = _normalize_rel_repo_path(cleaned)
+    norm_out = norm_c if norm_c is not None else cleaned
     if default_commit:
-        return (default_commit, cleaned.lstrip("./"))
-    return ("", cleaned.lstrip("./"))
+        return (default_commit, norm_out)
+    return ("", norm_out)
+
+
+def _sha_matches_excluded(sha: str, excluded_commits: frozenset[str]) -> bool:
+    s = sha.strip()
+    if not s:
+        return False
+    if s in excluded_commits:
+        return True
+    if not is_valid_git_sha(s):
+        return False
+    for ex in excluded_commits:
+        ex_s = ex.strip()
+        if is_valid_git_sha(ex_s) and (s.startswith(ex_s) or ex_s.startswith(s)):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -173,6 +208,9 @@ class ExpDUnit:
     actual_state: dict[str, Any] | None = None
     eval_data_isolated: bool = True
     derived_from_id: str | None = None
+    handoff_table: HandoffTable | None = None
+    export_bundles: dict[str, dict[str, Any]] | None = None
+    expected_actual_state_digest: str | None = None
 
 
 @dataclass(frozen=True)
@@ -274,6 +312,7 @@ def build_historical_exclusion_index(
     for fp in (
         "wen/bridges/AgreeRefutesClosedCert.lean",
         "formal/Dao/Core/Observation.lean",
+        "formal/Dao/Core/SerialStream.lean",
         "formal/Dao/Alignment/MultiSeasonRegen.lean",
         "formal/Dao/Core/Handoff.lean",
         "formal/Dao/Alignment/TimelyObservation.lean",
@@ -413,7 +452,7 @@ def validate_exp_d_unit(
     if not is_valid_git_sha(unit.intake_commit):
         reasons.append(f"invalid_intake_commit:{unit.intake_commit}")
     else:
-        if unit.intake_commit.strip() in exclusion_index.excluded_commits:
+        if _sha_matches_excluded(unit.intake_commit, exclusion_index.excluded_commits):
             reasons.append(f"historical_overlap_commit:{unit.intake_commit}")
         ok_after_t, msg_after_t = order_checker.is_strict_ancestor(commit_T, unit.intake_commit)
         if not ok_after_t:
@@ -429,21 +468,26 @@ def validate_exp_d_unit(
         parsed = parse_commit_file_anchor(cref, default_commit=unit.intake_commit)
         if parsed is not None:
             sha_part, file_part = parsed
-            if sha_part in exclusion_index.excluded_commits:
+            if _sha_matches_excluded(sha_part, exclusion_index.excluded_commits):
                 reasons.append(f"historical_overlap_ref_commit:{cref}")
             if parsed in exclusion_index.commit_file_anchors:
                 reasons.append(f"historical_overlap_anchor:{cref}")
             if file_part and ("HEAD", file_part) in exclusion_index.commit_file_anchors:
-                if sha_part in ("", "HEAD", commit_T.strip()):
-                    reasons.append(f"historical_overlap_head_anchor:{cref}")
+                reasons.append(f"historical_overlap_head_anchor:{cref}")
 
     if unit.formal_target_ref is not None and unit.formal_target_ref.strip():
         ft_ref = unit.formal_target_ref.strip()
         if ft_ref in exclusion_index.target_refs:
             reasons.append(f"historical_overlap_target_ref:{ft_ref}")
         parsed_ft = parse_commit_file_anchor(ft_ref, default_commit=unit.intake_commit)
-        if parsed_ft is not None and parsed_ft in exclusion_index.commit_file_anchors:
-            reasons.append(f"historical_overlap_formal_anchor:{ft_ref}")
+        if parsed_ft is not None:
+            ft_sha, ft_file = parsed_ft
+            if _sha_matches_excluded(ft_sha, exclusion_index.excluded_commits):
+                reasons.append(f"historical_overlap_formal_commit:{ft_ref}")
+            if parsed_ft in exclusion_index.commit_file_anchors:
+                reasons.append(f"historical_overlap_formal_anchor:{ft_ref}")
+            if ft_file and ("HEAD", ft_file) in exclusion_index.commit_file_anchors:
+                reasons.append(f"historical_overlap_formal_head_anchor:{ft_ref}")
 
     if unit.ledger_target_spec is not None:
         lt = unit.ledger_target_spec

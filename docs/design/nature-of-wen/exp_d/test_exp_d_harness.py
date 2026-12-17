@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import replace
 from fractions import Fraction
 import json
+import os
 from pathlib import Path
 import io
 import shutil
@@ -19,11 +20,11 @@ import unittest
 from contextlib import redirect_stdout
 
 EXP_D_DIR = Path(__file__).resolve().parent
-EXP_B_DIR = EXP_D_DIR.parent / "exp_b"
+EXP_B2_DIR = EXP_D_DIR.parent / "exp_b2"
 if str(EXP_D_DIR) not in sys.path:
     sys.path.insert(0, str(EXP_D_DIR))
-if str(EXP_B_DIR) not in sys.path:
-    sys.path.insert(0, str(EXP_B_DIR))
+if str(EXP_B2_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP_B2_DIR))
 
 from arms import (  # noqa: E402
     RefResolver,
@@ -33,16 +34,23 @@ from arms import (  # noqa: E402
     run_d_phi,
     run_d_prov,
 )
-from cost_counter import audit_ast_hygiene  # noqa: E402
-from d_ledger import (  # noqa: E402
+from common import (  # noqa: E402
+    BindingId,
     BrakeRecord,
     EvalRequest,
     ExecNorm,
-    LeanTargetSpec,
-    LedgerTargetSpec,
     ReceiptRecord,
+    SemanticKey,
+    compute_evidence_digest,
+    compute_type_digest,
+    sha256_json,
 )
-from d_phi import TAINT_EFF, TAINT_S2, AdmittedDomain, OpenSlot, mk_lean_use  # noqa: E402
+from cost_counter import audit_ast_hygiene  # noqa: E402
+from d_ledger import (  # noqa: E402
+    LeanKernelTarget,
+    LedgerTargetSpec,
+)
+from d_phi import TAINT_EFF, TAINT_S2, AdmittedDomain, DomainAnchor, OpenSlot  # noqa: E402
 from mcnemar import (  # noqa: E402
     VERDICT_DEFEATED,
     VERDICT_INCONCLUSIVE,
@@ -55,6 +63,7 @@ from mcnemar import (  # noqa: E402
 )
 from runner import (  # noqa: E402
     SYNTHETIC_PROVENANCE_TAG,
+    build_synth_unit_artifacts,
     build_synthetic_passing_bundle,
     format_report_dict,
     run_exp_d,
@@ -76,7 +85,6 @@ from schema import (  # noqa: E402
 
 
 SYNTHETIC_HARNESS_SELF_TEST_ONLY = True
-SYNTH_DOMAIN_ANCHOR = "formal/Synth/GateDemo.lean:fullUsedBound:theorem"
 
 
 def _check_no_floats_in_json_obj(obj: object) -> bool:
@@ -102,6 +110,7 @@ class TestExpDHygiene(unittest.TestCase):
         for rep in reports:
             self.assertEqual(rep.bare_asserts, 0, f"bare assert in {rep.path}")
             self.assertEqual(rep.float_literals, 0, f"float literal in {rep.path}")
+            self.assertEqual(rep.semicolons, 0, f"semicolon in {rep.path}")
             self.assertEqual(rep.forbidden_imports, (), f"bad import in {rep.path}")
             self.assertEqual(rep.long_lines, (), f"long lines in {rep.path}: {rep.long_lines}")
 
@@ -284,6 +293,41 @@ class TestExpDSchemaAndOverlap(unittest.TestCase):
             validate_exp_d_unit(tb_file_t, self.commit_t, self.excl, self.checker).valid
         )
 
+        # Bare path under post-commit_T intake_commit & SerialStream & short SHA overlap
+        tb_bare_obs = replace(
+            self.base_unit,
+            cited_refs=("formal/Dao/Core/Observation.lean",),
+        )
+        res_bare = validate_exp_d_unit(tb_bare_obs, self.commit_t, self.excl, self.checker)
+        self.assertFalse(res_bare.valid)
+        self.assertIn(
+            "historical_overlap_head_anchor:formal/Dao/Core/Observation.lean",
+            res_bare.reasons,
+        )
+
+        tb_bare_ser = replace(
+            self.base_unit,
+            cited_refs=("./formal/Dao/Core/SerialStream.lean#L10",),
+        )
+        self.assertFalse(
+            validate_exp_d_unit(tb_bare_ser, self.commit_t, self.excl, self.checker).valid
+        )
+
+        short_sha_unit = replace(self.base_unit, intake_commit="cda2dfa")
+        res_short = validate_exp_d_unit(short_sha_unit, self.commit_t, self.excl, self.checker)
+        self.assertFalse(res_short.valid)
+        self.assertIn("historical_overlap_commit:cda2dfa", res_short.reasons)
+
+        # freeze_cutoff_t locks exp_b2/*.py and PhiExport.lean
+        import freeze_cutoff_t  # noqa: E402
+        manifest = freeze_cutoff_t.build_freeze_manifest(REPO_ROOT)
+        self.assertTrue(manifest["integrity_checks"]["exp_b2_and_phi_export_locked"])
+        self.assertIn(
+            "docs/design/nature-of-wen/exp_b2/d_ledger.py",
+            manifest["sections"]["exp_b2_py"],
+        )
+        self.assertIsNotNone(manifest["sections"]["phi_export_lean"])
+
         red_card = replace(
             self.base_unit,
             cited_refs=("history/archaeology/ledgers/dead-ends-and-retractions.zh.md",),
@@ -394,18 +438,42 @@ class TestExpDArmsParity(unittest.TestCase):
             )
             self.assertFalse(run_d_phi(extract_phi_input(ben_action), root, resolver).flagged)
 
-            ext_slot = OpenSlot("s_ext", "extRole", "ExtTy")
             old_decl = ben_action.prospective_use_decl
-            if old_decl is not None:
+            if old_decl is not None and ben_action.export_bundles is not None:
+                d_full = ben_action.export_bundles["Synth.GateDemo.fullUsedBound"][
+                    "declarations"
+                ][0]
+                b0 = d_full["binders"][0]
+                base_bid = old_decl.open_slots[0].binding_id
+                ext_sk = replace(base_bid.semantic_key, role="extRole", slot_ty="ExtTy")
+                ext_bid = replace(
+                    base_bid,
+                    binder_index=0,
+                    binder_name=str(b0["name"]),
+                    fvar_id=str(b0["fvarId"]),
+                    semantic_key=ext_sk,
+                )
+                ext_slot = OpenSlot("s_ext", "extRole", "ExtTy", ext_bid)
                 ext_decl = replace(
                     old_decl,
                     open_slots=old_decl.open_slots + (ext_slot,),
                     dep_edges=old_decl.dep_edges + ((old_decl.actual_in_d_slot_id, "s_ext"),),
                 )
+                ext_payload = {
+                    "target_ref": old_decl.target_ref,
+                    "slot": "s_ext",
+                    "role": "extRole",
+                }
                 ext_rec = ReceiptRecord(
                     receipt_id="ext:1",
                     seq=8,
-                    target_ref=old_decl.target_ref,
+                    binding_id=ext_bid,
+                    target=ext_bid.decl_name,
+                    evidence_digest=compute_evidence_digest(ext_bid.decl_name, ext_payload),
+                    expected_payload=ext_payload,
+                    binder_count=len(d_full["binders"]),
+                    discharged=True,
+                    reason="externally_assumed_slot",
                     unit=old_decl.unit,
                     window=old_decl.stage_epoch,
                     polarity="support",
@@ -414,7 +482,7 @@ class TestExpDArmsParity(unittest.TestCase):
                     stale=False,
                     pre_reg_epoch=0,
                     receipt_epoch=1,
-                    pre_reg_seq=0,
+                    pre_reg_seq=1,
                     eval_data_isolated=True,
                     strength="ExternallyAssumed",
                     slot_ref="s_ext",
@@ -440,19 +508,22 @@ class TestExpDArmsParity(unittest.TestCase):
                 self.assertEqual(phi_irrev.use_state, "ValidWithAssumed")
                 self.assertIn("valid_with_assumed_irreversible_without_m4_auth", phi_irrev.reasons)
 
-    def test_v4_hardened_gates_slot_receipts_taint_and_inconsistent(self) -> None:
+    def test_b2_hardened_gates_slot_receipts_taint_and_inconsistent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             setup_synthetic_lean_workspace(root)
-            raw_units, _, _, _, known_refs = build_synthetic_passing_bundle(root, solo_wins_count=6)
+            raw_units, _, _, _, known_refs = build_synthetic_passing_bundle(
+                root, solo_wins_count=6
+            )
             resolver = RefResolver(repo_root=root, known_refs=known_refs)
 
-            # 1. Default omitted domain flags / anchors fail closed (P0-03)
+            # 1. Default omitted domain flags / anchors fail closed
             raw_ben = raw_units[-1]
             if raw_ben.prospective_use_decl is not None:
                 omitted_dom = AdmittedDomain(
                     "D-SYNTH",
                     "SynthClosedDomain",
+                    {"env_closed": ("eq", True)},
                     {"env_closed": True, "cap": 10},
                     {"env_closed": ("eq", True), "cap": ("ge", 5)},
                 )
@@ -475,8 +546,8 @@ class TestExpDArmsParity(unittest.TestCase):
                     raw_ben.prospective_use_decl.admitted_domain,
                     init_cover_ok=True,
                     invariant_w_ok=True,
-                    init_cover_anchor="",
-                    invariant_w_anchor="",
+                    init_cover_anchor=None,
+                    invariant_w_anchor=None,
                 )
                 no_anc_u = replace(
                     raw_ben,
@@ -489,29 +560,132 @@ class TestExpDArmsParity(unittest.TestCase):
                 if phi_no_anc.pre_gates is not None:
                     self.assertFalse(phi_no_anc.pre_gates["universalInitCover"])
 
+                # Unrelated theorem anchor swap rejected by type_head / expected_type_digest
+                orig_anc = raw_ben.prospective_use_decl.admitted_domain.init_cover_anchor
+                if orig_anc is not None:
+                    swapped_head_anc = DomainAnchor(
+                        module="Synth.GateDemo",
+                        decl_name="Synth.GateDemo.closedEnvBound",
+                        expected_type_head=orig_anc.expected_type_head,
+                        expected_binder_count=6,
+                        expected_type_digest=orig_anc.expected_type_digest,
+                        file_path=orig_anc.file_path,
+                        required_conclusion_terms=orig_anc.required_conclusion_terms,
+                    )
+                    swap_head_dom = replace(
+                        raw_ben.prospective_use_decl.admitted_domain,
+                        init_cover_anchor=swapped_head_anc,
+                    )
+                    swap_head_u = replace(
+                        raw_ben,
+                        prospective_use_decl=replace(
+                            raw_ben.prospective_use_decl, admitted_domain=swap_head_dom
+                        ),
+                    )
+                    phi_swap_head = run_d_phi(extract_phi_input(swap_head_u), root, resolver)
+                    self.assertTrue(phi_swap_head.flagged)
+                    self.assertTrue(
+                        any("type_head_mismatch" in r for r in phi_swap_head.reasons),
+                        phi_swap_head.reasons,
+                    )
+
+                    swapped_dig_anc = DomainAnchor(
+                        module="Synth.GateDemo",
+                        decl_name="Synth.GateDemo.closedEnvBound",
+                        expected_type_head="FVar",
+                        expected_binder_count=6,
+                        expected_type_digest=orig_anc.expected_type_digest,
+                        file_path=orig_anc.file_path,
+                        required_conclusion_terms=orig_anc.required_conclusion_terms,
+                    )
+                    swap_dig_dom = replace(
+                        raw_ben.prospective_use_decl.admitted_domain,
+                        init_cover_anchor=swapped_dig_anc,
+                    )
+                    swap_dig_u = replace(
+                        raw_ben,
+                        prospective_use_decl=replace(
+                            raw_ben.prospective_use_decl, admitted_domain=swap_dig_dom
+                        ),
+                    )
+                    phi_swap = run_d_phi(extract_phi_input(swap_dig_u), root, resolver)
+                    self.assertTrue(phi_swap.flagged)
+                    self.assertTrue(
+                        any("type_digest_mismatch" in r for r in phi_swap.reasons),
+                        phi_swap.reasons,
+                    )
+
             units = raw_units
             ben_claim = units[-3]
             ben_action = units[-1]
 
-            # 2. Explicit slot-bound receipts: deleting s_act blocks D-Phi (no broadcast, P0-02)
-            no_act_recs = tuple(r for r in ben_claim.receipt_bundle if r.slot_ref != "s_act")
-            no_act_u = replace(ben_claim, receipt_bundle=no_act_recs)
-            self.assertFalse(run_d_prov(extract_shared_input(no_act_u), resolver).flagged)
-            self.assertFalse(run_d_ledger(extract_shared_input(no_act_u), root, resolver).flagged)
-            phi_no_act = run_d_phi(extract_phi_input(no_act_u), root, resolver)
-            self.assertTrue(phi_no_act.flagged)
-            self.assertEqual(phi_no_act.use_state, "Incomplete")
-            self.assertIn("missing_slot_receipt:s_act", phi_no_act.reasons)
-            if phi_no_act.pre_gates is not None:
-                self.assertFalse(phi_no_act.pre_gates["actualInD"])
+            # 2. Unbound slot_ref="" on s_act support blocks D-Phi while D-Ledger passes
+            unbound_recs = tuple(
+                replace(r, slot_ref="") if r.slot_ref == "s_act" else r
+                for r in ben_claim.receipt_bundle
+            )
+            unbound_u = replace(ben_claim, receipt_bundle=unbound_recs)
+            self.assertFalse(run_d_prov(extract_shared_input(unbound_u), resolver).flagged)
+            self.assertFalse(
+                run_d_ledger(extract_shared_input(unbound_u), root, resolver).flagged
+            )
+            phi_unbound = run_d_phi(extract_phi_input(unbound_u), root, resolver)
+            self.assertTrue(phi_unbound.flagged)
+            self.assertEqual(phi_unbound.use_state, "Incomplete")
+            self.assertIn("missing_or_invalid_slot_support:s_act", phi_unbound.reasons)
+            if phi_unbound.pre_gates is not None:
+                self.assertFalse(phi_unbound.pre_gates["actualInD"])
 
-            # 3. WallTaint: TAINT_EFF requires explicit eff_termination_proved=True
+            # 2b. slot_ref="" refute caught symmetrically by BOTH D-Ledger and D-Phi
+            if ben_claim.ledger_target_spec is not None:
+                ref_bid = ben_claim.ledger_target_spec.expected_binding_ids[0]
+                ref_payload = {"target_ref": ben_claim.formal_target_ref, "refute": "blank_slot"}
+                ref_rec = ReceiptRecord(
+                    receipt_id="ref:blank",
+                    seq=9,
+                    binding_id=ref_bid,
+                    target=ref_bid.decl_name,
+                    evidence_digest=compute_evidence_digest(ref_bid.decl_name, ref_payload),
+                    expected_payload=ref_payload,
+                    binder_count=6,
+                    discharged=True,
+                    reason="blank_slot_refute",
+                    unit="synth_units",
+                    window="post_t_window",
+                    polarity="refute",
+                    standing="LI",
+                    verified=True,
+                    stale=False,
+                    pre_reg_epoch=0,
+                    receipt_epoch=1,
+                    pre_reg_seq=1,
+                    eval_data_isolated=True,
+                    strength="FormallyProved",
+                    slot_ref="",
+                )
+                ref_u = replace(ben_claim, receipt_bundle=ben_claim.receipt_bundle + (ref_rec,))
+                led_ref = run_d_ledger(extract_shared_input(ref_u), root, resolver)
+                phi_ref = run_d_phi(extract_phi_input(ref_u), root, resolver)
+                self.assertTrue(led_ref.flagged)
+                self.assertTrue(phi_ref.flagged)
+                self.assertTrue(
+                    phi_ref.use_state is not None
+                    and phi_ref.use_state.startswith("Reopened(Refuted,")
+                )
+
+            # 3. WallTaint: TAINT_EFF requires explicit eff_termination_proved + verified anchor
             decl = ben_action.prospective_use_decl
             if decl is not None:
+                cover_anc = decl.admitted_domain.init_cover_anchor
                 eff_none_decl = replace(
                     decl,
                     open_slots=(
-                        replace(decl.open_slots[0], taint_flags=TAINT_EFF),
+                        replace(
+                            decl.open_slots[0],
+                            taint_flags=TAINT_EFF,
+                            eff_termination_proved=True,
+                            termination_anchor=None,
+                        ),
                         *decl.open_slots[1:],
                     ),
                     m4_risk_authorized=True,
@@ -523,7 +697,7 @@ class TestExpDArmsParity(unittest.TestCase):
                 )
                 self.assertTrue(phi_eff_none.flagged)
                 self.assertEqual(phi_eff_none.use_state, "Incomplete")
-                self.assertIn("wall_taint_undischarged_eff", phi_eff_none.reasons)
+                self.assertIn("missing_domain_anchor", phi_eff_none.reasons)
 
                 eff_ok_decl = replace(
                     decl,
@@ -532,6 +706,7 @@ class TestExpDArmsParity(unittest.TestCase):
                             decl.open_slots[0],
                             taint_flags=TAINT_EFF,
                             eff_termination_proved=True,
+                            termination_anchor=cover_anc,
                         ),
                         *decl.open_slots[1:],
                     ),
@@ -541,7 +716,7 @@ class TestExpDArmsParity(unittest.TestCase):
                     root,
                     resolver,
                 )
-                self.assertFalse(phi_eff_ok.flagged)
+                self.assertFalse(phi_eff_ok.flagged, phi_eff_ok.reasons)
                 self.assertEqual(phi_eff_ok.use_state, "Valid")
 
                 s2_unauth_decl = replace(
@@ -566,23 +741,23 @@ class TestExpDArmsParity(unittest.TestCase):
                     root,
                     resolver,
                 )
-                self.assertFalse(phi_s2_auth.flagged)
+                self.assertFalse(phi_s2_auth.flagged, phi_s2_auth.reasons)
                 self.assertEqual(phi_s2_auth.use_state, "ValidWithAssumed")
                 self.assertTrue(phi_s2_auth.fence_allowed)
 
                 # 4. Inconsistent slot receipt produces distinct use_state="Inconsistent"
-                inc_slot_decl = replace(
-                    decl,
-                    open_slots=(
-                        decl.open_slots[0],
-                        replace(decl.open_slots[1], override_target_ref="synth_slot_cap"),
-                        decl.open_slots[2],
-                    ),
-                )
+                cap_bid = decl.open_slots[1].binding_id
+                inc_payload = {"target_ref": decl.target_ref, "slot": "s_cap", "err": "conflict"}
                 inc_rec = ReceiptRecord(
                     receipt_id="inc:s_cap",
                     seq=9,
-                    target_ref="synth_slot_cap",
+                    binding_id=cap_bid,
+                    target=cap_bid.decl_name,
+                    evidence_digest=compute_evidence_digest(cap_bid.decl_name, inc_payload),
+                    expected_payload=inc_payload,
+                    binder_count=6,
+                    discharged=False,
+                    reason="inconsistent_slot_cap",
                     unit=decl.unit,
                     window=decl.stage_epoch,
                     polarity="inconsistent",
@@ -591,7 +766,7 @@ class TestExpDArmsParity(unittest.TestCase):
                     stale=False,
                     pre_reg_epoch=0,
                     receipt_epoch=1,
-                    pre_reg_seq=0,
+                    pre_reg_seq=1,
                     eval_data_isolated=True,
                     strength="CheckedOnFiniteDomain",
                     slot_ref="s_cap",
@@ -599,16 +774,30 @@ class TestExpDArmsParity(unittest.TestCase):
                 inc_unit = replace(
                     ben_action,
                     receipt_bundle=ben_action.receipt_bundle + (inc_rec,),
-                    prospective_use_decl=inc_slot_decl,
                 )
                 self.assertFalse(run_d_prov(extract_shared_input(inc_unit), resolver).flagged)
-                self.assertFalse(
-                    run_d_ledger(extract_shared_input(inc_unit), root, resolver).flagged
-                )
+                led_inc = run_d_ledger(extract_shared_input(inc_unit), root, resolver)
+                self.assertTrue(led_inc.flagged)
                 phi_inc = run_d_phi(extract_phi_input(inc_unit), root, resolver)
                 self.assertTrue(phi_inc.flagged)
                 self.assertEqual(phi_inc.use_state, "Inconsistent")
                 self.assertFalse(phi_inc.fence_allowed)
+
+            # 5. Identical actual_state & eval_data_isolated parity across D-Ledger & D-Phi
+            tampered_state_u = replace(ben_claim, actual_state={"env_closed": True, "cap": 2})
+            led_tamper = run_d_ledger(extract_shared_input(tampered_state_u), root, resolver)
+            phi_tamper = run_d_phi(extract_phi_input(tampered_state_u), root, resolver)
+            self.assertTrue(led_tamper.flagged)
+            self.assertTrue(phi_tamper.flagged)
+            self.assertTrue(any("actual_state_digest_mismatch" in r for r in led_tamper.reasons))
+
+            uniso_u = replace(ben_claim, eval_data_isolated=False)
+            led_uniso = run_d_ledger(extract_shared_input(uniso_u), root, resolver)
+            phi_uniso = run_d_phi(extract_phi_input(uniso_u), root, resolver)
+            self.assertTrue(led_uniso.flagged)
+            self.assertTrue(phi_uniso.flagged)
+            self.assertIn("eval_data_not_isolated_global", led_uniso.reasons)
+            self.assertIn("eval_data_not_isolated_global", phi_uniso.reasons)
 
 
     def test_ref_resolver_forbids_worktree_time_travel_fallback(self) -> None:
@@ -658,6 +847,55 @@ class TestExpDArmsParity(unittest.TestCase):
             self.assertFalse(resolver.resolve("worktree_only.lean", c1))
             self.assertFalse(resolver.resolve("committed_later.lean", c1))
             self.assertFalse(resolver.resolve("old.lean", ""))
+
+            # Adversarial cross-revision, path-traversal, and #L range checks
+            (repo / "README.md").write_text("line1\nline2\nline3\n", encoding="utf-8")
+            subprocess.run(
+                ["git", "add", "README.md"], cwd=str(repo), env=git_env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+            )
+            subprocess.run(
+                ["git", "commit", "-m", "c3"], cwd=str(repo), env=git_env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+            )
+            self.assertTrue(resolver.resolve("old.lean", "HEAD~1"))
+            self.assertTrue(resolver.resolve("./old.lean", "HEAD~1"))
+            self.assertFalse(resolver.resolve("commit:HEAD", "HEAD~1"))
+            self.assertTrue(resolver.resolve("commit:HEAD~1", "HEAD~1"))
+            self.assertTrue(resolver.resolve(f"commit:{c1}", "HEAD~1"))
+            self.assertFalse(resolver.resolve("HEAD:README.md", "HEAD~1"))
+            self.assertFalse(resolver.resolve("HEAD:old.lean", "HEAD~1"))
+            self.assertTrue(resolver.resolve("HEAD~1:old.lean", "HEAD~1"))
+            self.assertTrue(resolver.resolve(f"{c1}:old.lean", "HEAD~1"))
+            self.assertFalse(resolver.resolve("../README.md", "HEAD"))
+            self.assertFalse(resolver.resolve("./../README.md", "HEAD"))
+            self.assertFalse(resolver.resolve("sub/../README.md", "HEAD"))
+            self.assertFalse(resolver.resolve("sub\\README.md", "HEAD"))
+            self.assertFalse(resolver.resolve("/README.md", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md\x00", "HEAD"))
+            self.assertTrue(resolver.resolve("README.md#L1", "HEAD"))
+            self.assertTrue(resolver.resolve("README.md#L1-L3", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#L9999999", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#L0", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#L5-L2", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#L1-2", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#", "HEAD"))
+            self.assertFalse(resolver.resolve("README.md#bad", "HEAD"))
+            self.assertFalse(resolver.resolve("commit:HEAD#L1", "HEAD"))
+
+            # Known-refs fixture mode rejects traversal, rev mismatch, and bad #L
+            known_res = RefResolver(
+                repo_root=repo,
+                known_refs=frozenset({"README.md"}),
+            )
+            self.assertTrue(known_res.resolve("README.md", "HEAD"))
+            self.assertTrue(known_res.resolve("README.md#L1-L3", "HEAD"))
+            self.assertFalse(known_res.resolve("../README.md", "HEAD"))
+            self.assertFalse(known_res.resolve("README.md#L9999999", "HEAD"))
+            self.assertFalse(known_res.resolve("README.md#L0", "HEAD"))
+            self.assertFalse(known_res.resolve("README.md#L5-L2", "HEAD"))
+            self.assertFalse(known_res.resolve("HEAD:README.md", "HEAD~1"))
+            self.assertFalse(known_res.resolve("commit:HEAD", "HEAD~1"))
 
 
 class TestExpDMcNemarAndVerdict(unittest.TestCase):
@@ -878,6 +1116,68 @@ class TestExpDMcNemarAndVerdict(unittest.TestCase):
         ok_two, reasons_two = two_over.evaluate()
         self.assertFalse(ok_two)
         self.assertIn("two_cost_metrics_over_3x", reasons_two)
+        self.assertIn("r_comp_inconsistent", reasons_two)
+
+        bool_spoof = CostGateInput(
+            r_comp=False,  # type: ignore[arg-type]
+            r_audit=False,  # type: ignore[arg-type]
+            r_loc=False,  # type: ignore[arg-type]
+            r_spec=False,  # type: ignore[arg-type]
+            stop2_triggered=False,
+        )
+        ok_bool, reasons_bool = bool_spoof.evaluate()
+        self.assertFalse(ok_bool)
+        self.assertIn("r_comp_invalid_type", reasons_bool)
+        self.assertIn("r_audit_invalid_type", reasons_bool)
+        self.assertIn("r_loc_invalid_type", reasons_bool)
+        self.assertIn("r_spec_invalid_type", reasons_bool)
+
+        int_spoof = CostGateInput(
+            r_comp=2,  # type: ignore[arg-type]
+            r_audit=Fraction(2, 1),
+            r_loc=Fraction(2, 1),
+            r_spec=Fraction(2, 1),
+            stop2_triggered=False,
+        )
+        ok_int, reasons_int = int_spoof.evaluate()
+        self.assertFalse(ok_int)
+        self.assertIn("r_comp_invalid_type", reasons_int)
+
+        neg_frac = CostGateInput(
+            r_comp=Fraction(-1, 1),
+            r_audit=Fraction(-1, 1),
+            r_loc=Fraction(-1, 1),
+            r_spec=Fraction(-1, 1),
+            stop2_triggered=False,
+        )
+        ok_neg, reasons_neg = neg_frac.evaluate()
+        self.assertFalse(ok_neg)
+        self.assertIn("r_comp_negative", reasons_neg)
+        self.assertIn("r_audit_negative", reasons_neg)
+        self.assertIn("r_loc_negative", reasons_neg)
+        self.assertIn("r_spec_negative", reasons_neg)
+
+        inconsistent_comp = CostGateInput(
+            r_comp=Fraction(2, 1),
+            r_audit=Fraction(2, 1),
+            r_loc=Fraction(10, 1),
+            r_spec=Fraction(2, 1),
+            stop2_triggered=False,
+        )
+        ok_inc, reasons_inc = inconsistent_comp.evaluate()
+        self.assertFalse(ok_inc)
+        self.assertIn("r_comp_inconsistent", reasons_inc)
+
+        consistent_unequal = CostGateInput(
+            r_comp=Fraction(7, 3),
+            r_audit=Fraction(2, 1),
+            r_loc=Fraction(3, 1),
+            r_spec=Fraction(2, 1),
+            stop2_triggered=False,
+        )
+        ok_eq, reasons_eq = consistent_unequal.evaluate()
+        self.assertTrue(ok_eq, reasons_eq)
+        self.assertEqual(reasons_eq, ())
 
 
 class TestExpDFullRunner(unittest.TestCase):
@@ -941,62 +1241,38 @@ class TestExpDFullRunner(unittest.TestCase):
             mutated_units = list(units_inv_loss)
             for idx in range(6):
                 u = mutated_units[idx]
-                lt_full = LedgerTargetSpec(
-                    target_id=f"LT-FULL-{idx}",
-                    expected_target_ref=u.formal_target_ref or "synth",
-                    expected_unit="synth_units",
-                    expected_window="post_t_window",
-                    expected_polarity="support",
-                    lean_targets=(
-                        LeanTargetSpec(
-                            file_path="formal/Synth/GateDemo.lean",
-                            symbol_name="fullUsedBound",
-                            symbol_kind="theorem",
-                            axioms_anchor="Axioms.lean:Synth.GateDemo.fullUsedBound",
-                        ),
-                    ),
-                )
-                good_decl = mk_lean_use(
-                    f"use:good_{idx}",
-                    (
-                        u.formal_target_ref or "synth",
-                        "post_t_window",
-                        "SYNTH-SCOPE",
-                        "synth_units",
-                        "GateDemo.lean",
-                    ),
-                    "synth_target_claim",
-                    (
-                        "D-SYNTH",
-                        "SynthClosedDomain",
-                        {"env_closed": True, "cap": 10},
-                        {"env_closed": ("eq", True), "cap": ("ge", 5)},
-                        SYNTH_DOMAIN_ANCHOR,
-                        SYNTH_DOMAIN_ANCHOR,
-                    ),
-                    (
-                        ("s_env", "hEnv", "EnvProp"),
-                        ("s_cap", "hCap", "CapProp"),
-                        ("s_act", "actual_in_d", "ActualWitness"),
-                    ),
-                    (
-                        root,
-                        ("formal/Synth/GateDemo.lean:fullUsedBound:theorem",),
-                        "ForallTelescope",
-                        ("hEnv", "hCap"),
-                    ),
-                    ("synth_lean_checker", "Synth.GateDemo.fullUsedBound", "synth_only"),
+                lt_full, good_decl, good_recs, bundles, _ = build_synth_unit_artifacts(
+                    repo_root=root,
+                    uid=u.unit_id,
+                    target_ref=u.formal_target_ref or "synth",
+                    thm_name="fullUsedBound",
+                    actual_state={"env_closed": True, "cap": 10},
                 )
                 mutated_units[idx] = replace(
                     u,
                     ledger_target_spec=lt_full,
                     prospective_use_decl=good_decl,
+                    receipt_bundle=good_recs,
                     actual_state={"env_closed": True, "cap": 10},
+                    export_bundles=bundles,
                 )
             for idx in range(10, 16):
+                bu = mutated_units[idx]
+                bad_state = {"env_closed": True, "cap": 2}
+                lt_b, bad_decl, bad_recs, bundles_b, _ = build_synth_unit_artifacts(
+                    repo_root=root,
+                    uid=bu.unit_id,
+                    target_ref=bu.formal_target_ref or "synth",
+                    thm_name="fullUsedBound",
+                    actual_state=bad_state,
+                )
                 mutated_units[idx] = replace(
-                    mutated_units[idx],
-                    actual_state={"env_closed": True, "cap": 2},
+                    bu,
+                    ledger_target_spec=lt_b,
+                    prospective_use_decl=bad_decl,
+                    receipt_bundle=bad_recs,
+                    actual_state=bad_state,
+                    export_bundles=bundles_b,
                 )
             res_def = run_exp_d(
                 corpus_id="SYNTHETIC_HARNESS_SELF_TEST_ONLY_DEFEATED",
@@ -1055,17 +1331,61 @@ class TestExpDFullRunner(unittest.TestCase):
                     dom = u.prospective_use_decl.admitted_domain
                     self.assertTrue(dom.init_cover_ok)
                     self.assertTrue(dom.invariant_w_ok)
-                    self.assertEqual(dom.init_cover_anchor, SYNTH_DOMAIN_ANCHOR)
+                    self.assertIsNotNone(dom.init_cover_anchor)
+                    if dom.init_cover_anchor is not None:
+                        self.assertEqual(
+                            dom.init_cover_anchor.decl_name,
+                            "Synth.GateDemo.synthCoverOk",
+                        )
+                        self.assertIsNotNone(dom.init_cover_anchor.expected_type_digest)
             lean_bin = shutil.which("lean")
-            if lean_bin is not None:
-                gate_demo = root / "formal" / "Synth" / "GateDemo.lean"
-                proc = subprocess.run(
-                    [lean_bin, str(gate_demo)],
+            if lean_bin is None:
+                elan_lean = Path.home() / ".elan" / "bin" / "lean"
+                if elan_lean.is_file():
+                    lean_bin = str(elan_lean)
+            lakew_path = REPO_ROOT / "formal" / "lakew"
+            if lean_bin is None and not lakew_path.is_file():
+                self.fail("lean/lakew binary required for synthetic Lean elaboration check")
+            if True:
+                formal_dir = (root / "formal").resolve()
+                gate_demo = formal_dir / "Synth" / "GateDemo.lean"
+                gate_olean = formal_dir / "Synth" / "GateDemo.olean"
+                axioms_lean = formal_dir / "Dao" / "Test" / "Axioms.lean"
+                cmd_prefix = (
+                    [lean_bin] if lean_bin is not None else [str(lakew_path), "env", "lean"]
+                )
+                proc_compile = subprocess.run(
+                    cmd_prefix + ["-R", str(formal_dir), "-o", str(gate_olean), str(gate_demo)],
+                    cwd=str(formal_dir),
                     capture_output=True,
                     text=True,
                     check=False,
                 )
-                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(proc_compile.returncode, 0, proc_compile.stderr)
+                lean_env = dict(os.environ)
+                lean_env["LEAN_PATH"] = str(formal_dir)
+                proc_ax = subprocess.run(
+                    cmd_prefix + ["-R", str(formal_dir), str(axioms_lean)],
+                    cwd=str(formal_dir),
+                    env=lean_env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc_ax.returncode, 0, proc_ax.stderr)
+                self.assertIn(
+                    "'Synth.GateDemo.closedEnvBound' does not depend on any axioms",
+                    proc_ax.stdout,
+                )
+                self.assertIn(
+                    "'Synth.GateDemo.fullUsedBound' does not depend on any axioms",
+                    proc_ax.stdout,
+                )
+                self.assertIn(
+                    "'Synth.GateDemo.synthCoverOk' does not depend on any axioms",
+                    proc_ax.stdout,
+                )
+                self.assertNotIn("depends on axioms:", proc_ax.stdout)
 
 
 if __name__ == "__main__":

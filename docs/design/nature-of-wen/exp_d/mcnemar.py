@@ -120,25 +120,50 @@ class CostGateInput:
 
     def evaluate(self) -> tuple[bool, tuple[str, ...]]:
         reasons: list[str] = []
-        if not isinstance(self.stop2_triggered, bool):
+        if type(self.stop2_triggered) is not bool:
             reasons.append("stop2_triggered_invalid")
         elif self.stop2_triggered:
             reasons.append("stop2_triggered")
-        if self.r_comp is None:
-            reasons.append("r_comp_missing")
-        elif self.r_comp > GATE_MAX_COST_RATIO:
-            reasons.append(f"r_comp_exceeded:{fmt_frac_exact(self.r_comp)}>3/1")
-        if self.r_audit is None:
-            reasons.append("r_audit_missing")
-        elif self.r_audit > GATE_MAX_COST_RATIO:
-            reasons.append(f"r_audit_exceeded:{fmt_frac_exact(self.r_audit)}>3/1")
-        if self.r_loc is None:
-            reasons.append("r_loc_missing")
-        if self.r_spec is None:
-            reasons.append("r_spec_missing")
+
+        valid_fracs: dict[str, Fraction] = {}
+        for name, val in (
+            ("r_comp", self.r_comp),
+            ("r_audit", self.r_audit),
+            ("r_loc", self.r_loc),
+            ("r_spec", self.r_spec),
+        ):
+            if val is None:
+                reasons.append(f"{name}_missing")
+            elif type(val) is not Fraction:
+                reasons.append(f"{name}_invalid_type")
+            elif val < 0:
+                reasons.append(f"{name}_negative")
+            else:
+                valid_fracs[name] = val
+
+        r_comp_v = valid_fracs.get("r_comp")
+        r_audit_v = valid_fracs.get("r_audit")
+        r_loc_v = valid_fracs.get("r_loc")
+        r_spec_v = valid_fracs.get("r_spec")
+
+        if r_comp_v is not None and r_comp_v > GATE_MAX_COST_RATIO:
+            reasons.append(f"r_comp_exceeded:{fmt_frac_exact(r_comp_v)}>3/1")
+        if r_audit_v is not None and r_audit_v > GATE_MAX_COST_RATIO:
+            reasons.append(f"r_audit_exceeded:{fmt_frac_exact(r_audit_v)}>3/1")
+
+        if (
+            r_comp_v is not None
+            and r_audit_v is not None
+            and r_loc_v is not None
+            and r_spec_v is not None
+        ):
+            expected_comp = (r_loc_v + r_spec_v + r_audit_v) / 3
+            if r_comp_v != expected_comp:
+                reasons.append("r_comp_inconsistent")
+
         over_3x_count = sum(
             1
-            for r in (self.r_loc, self.r_spec, self.r_audit)
+            for r in (r_loc_v, r_spec_v, r_audit_v)
             if r is not None and r > GATE_MAX_COST_RATIO
         )
         if over_3x_count >= 2:
