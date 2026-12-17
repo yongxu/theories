@@ -3432,6 +3432,291 @@ def _aggregate_standing(sub_standings: Sequence[str]) -> str:
     return "WEI"
 
 
+def _normalize_optional_binding_str(
+    container: dict[str, Any],
+    keys: Sequence[str],
+) -> tuple[str | None, list[str]]:
+    """Extract optional non-empty string binding across alias keys; flag bad types or conflicts."""
+    values: dict[str, str] = {}
+    errors: list[str] = []
+    for key in keys:
+        if key not in container or container[key] is None:
+            continue
+        raw = container[key]
+        if not isinstance(raw, str):
+            errors.append(f"{key}:not_str")
+            continue
+        norm = raw.strip()
+        if not norm or norm == "unspecified":
+            errors.append(f"{key}:empty_or_unspecified")
+            continue
+        values[key] = norm
+    if errors:
+        return None, errors
+    unique_vals = set(values.values())
+    if len(unique_vals) > 1:
+        return None, [f"conflicting:{','.join(sorted(values.keys()))}"]
+    if len(unique_vals) == 1:
+        return next(iter(unique_vals)), []
+    return None, []
+
+
+def _receipt_matches_binding(
+    rec: CheckedReceipt,
+    *,
+    expected_target: str | None = None,
+    expected_claim_id: str | None = None,
+) -> bool:
+    """Check whether a CheckedReceipt binds to optional expected_target and/or claim_id."""
+    if expected_target is not None:
+        r_target = (rec.target or "").strip()
+        if not r_target or r_target == "unspecified":
+            return False
+        if r_target != expected_target and not (
+            "." in r_target and expected_target.startswith(r_target + ".")
+        ):
+            return False
+    if expected_claim_id is not None:
+        r_claim = (rec.claim_id or "").strip()
+        if not r_claim or r_claim != expected_claim_id:
+            return False
+    return True
+
+
+def _receipt_blocks_irreversible(rec: CheckedReceipt) -> bool:
+    """Fail-closed check for blocks_irreversible_action metadata on receipts."""
+    if not isinstance(rec.details, dict):
+        return False
+    if "blocks_irreversible_action" not in rec.details:
+        return False
+    return rec.details["blocks_irreversible_action"] is not False
+
+
+def _evaluate_evidence_bundle(
+    spec: dict[str, Any],
+    root: Path,
+) -> tuple[list[CheckedReceipt], list[str], dict[str, Any]]:
+    """Load and validate evidence receipts with fail-closed integrity, blocking, and binding."""
+    spec_target, target_errs = _normalize_optional_binding_str(
+        spec, ("expected_target", "theorem_target")
+    )
+    spec_claim_id, claim_errs = _normalize_optional_binding_str(
+        spec, ("expected_claim_id", "claim_id")
+    )
+    binding_errors = target_errs + claim_errs
+    binding_requested = (
+        spec_target is not None or spec_claim_id is not None or bool(binding_errors)
+    )
+
+    has_evidence_key = "evidence" in spec and spec["evidence"] is not None
+    raw_evidence = spec.get("evidence")
+    malformed_evidence = False
+    paired_items: list[tuple[CheckedReceipt, Any]] = []
+    invalid_item_count = 0
+
+    if has_evidence_key:
+        if not isinstance(raw_evidence, (list, tuple)):
+            malformed_evidence = True
+        elif len(raw_evidence) > 0:
+            if all(isinstance(item, (str, dict)) for item in raw_evidence):
+                loaded = load_receipts_from_bundle(raw_evidence, root)
+                if len(loaded) == len(raw_evidence):
+                    paired_items = list(zip(loaded, raw_evidence))
+                else:
+                    paired_items = [(rec, None) for rec in loaded]
+            else:
+                bundle_inputs: list[str | dict[str, Any]] = []
+                bundle_indices: list[int] = []
+                slots: list[tuple[CheckedReceipt, Any] | None] = [None] * len(raw_evidence)
+                for idx, item in enumerate(raw_evidence):
+                    if isinstance(item, CheckedReceipt):
+                        slots[idx] = (item, None)
+                    elif isinstance(item, (str, dict)):
+                        bundle_indices.append(idx)
+                        bundle_inputs.append(item)
+                    else:
+                        invalid_item_count += 1
+                if bundle_inputs:
+                    loaded_sub = load_receipts_from_bundle(bundle_inputs, root)
+                    if len(loaded_sub) == len(bundle_indices):
+                        for idx, rec, raw_item in zip(bundle_indices, loaded_sub, bundle_inputs):
+                            slots[idx] = (rec, raw_item)
+                    else:
+                        for rec in loaded_sub:
+                            paired_items.append((rec, None))
+                for slot in slots:
+                    if slot is not None:
+                        paired_items.append(slot)
+
+    receipts = [rec for rec, _ in paired_items]
+    stale_ids: list[str] = []
+    mismatched_ids: list[str] = []
+    unverified_ids: list[str] = []
+    blocked_ids: list[str] = []
+    bound_ids: list[str] = []
+    unbound_ids: list[str] = []
+    receipt_outcomes: list[dict[str, Any]] = []
+    evidence_standings: list[str] = []
+
+    if malformed_evidence or invalid_item_count > 0:
+        evidence_standings.append("WEI")
+    if binding_errors:
+        evidence_standings.append("WEI")
+
+    named_adapters = frozenset({"tr2-l5-replay", "wen-bridges-ledger", "snow-crab-balance"})
+    for rec, raw_item in paired_items:
+        is_stale = bool(rec.stale)
+        is_mismatched = bool(rec.mismatched)
+        is_verified = bool(rec.verified)
+        blocks_irrev = _receipt_blocks_irreversible(rec)
+
+        if is_stale:
+            stale_ids.append(rec.receipt_id)
+        if is_mismatched:
+            mismatched_ids.append(rec.receipt_id)
+        if not is_verified:
+            unverified_ids.append(rec.receipt_id)
+        if blocks_irrev:
+            blocked_ids.append(rec.receipt_id)
+
+        item_bound = True
+        item_binding_errors: list[str] = []
+        if isinstance(raw_item, dict):
+            item_target, item_t_errs = _normalize_optional_binding_str(
+                raw_item, ("expected_target", "theorem_target")
+            )
+            if (
+                item_target is None
+                and not item_t_errs
+                and raw_item.get("adapter") in named_adapters
+                and "target" in raw_item
+                and raw_item["target"] is not None
+            ):
+                item_target, item_t_errs = _normalize_optional_binding_str(raw_item, ("target",))
+            item_claim_id, item_c_errs = _normalize_optional_binding_str(
+                raw_item, ("expected_claim_id", "claim_id")
+            )
+            item_binding_errors = item_t_errs + item_c_errs
+            if item_binding_errors:
+                item_bound = False
+            elif item_target is not None or item_claim_id is not None:
+                item_bound = _receipt_matches_binding(
+                    rec,
+                    expected_target=item_target,
+                    expected_claim_id=item_claim_id,
+                )
+
+        spec_bound = True
+        if binding_errors:
+            spec_bound = False
+        elif spec_target is not None or spec_claim_id is not None:
+            spec_bound = _receipt_matches_binding(
+                rec,
+                expected_target=spec_target,
+                expected_claim_id=spec_claim_id,
+            )
+
+        is_bound = item_bound and spec_bound
+        if is_bound:
+            bound_ids.append(rec.receipt_id)
+        else:
+            unbound_ids.append(rec.receipt_id)
+
+        # Fail-closed precedence:
+        # 1. Integrity / freshness / verification gate (stale/mismatched/unverified never masked by FEILI/LI)
+        # 2. Item-level binding failure
+        # 3. blocks_irreversible_action=True metadata (forces non-LI blocking)
+        # 4. Spec-level target/claim binding (unrelated valid receipts cannot certify/refute bound target)
+        # 5. Verified standing (FEILI > QUE > LI; anything else -> WEI)
+        eff_standing: str | None
+        reason: str
+        if is_stale or is_mismatched or not is_verified:
+            eff_standing = "WEI"
+            reasons: list[str] = []
+            if is_stale:
+                reasons.append("STALE")
+            if is_mismatched:
+                reasons.append("MISMATCHED")
+            if not is_verified:
+                reasons.append("NOT_VERIFIED")
+            reason = "+".join(reasons)
+        elif not item_bound:
+            eff_standing = "WEI"
+            reason = "ITEM_BINDING_MISMATCH"
+        elif blocks_irrev:
+            if rec.standing == "FEILI":
+                eff_standing = "FEILI"
+            elif rec.standing == "WEI":
+                eff_standing = "WEI"
+            else:
+                eff_standing = "QUE"
+            reason = "IRREVERSIBLE_ACTION_BLOCKED"
+        elif not spec_bound:
+            eff_standing = None
+            reason = "UNBOUND_TO_SPEC_TARGET_OR_CLAIM"
+        elif rec.standing == "FEILI":
+            eff_standing = "FEILI"
+            reason = "VERIFIED_FEILI"
+        elif rec.standing == "QUE":
+            eff_standing = "QUE"
+            reason = "VERIFIED_QUE"
+        elif rec.standing == "LI":
+            eff_standing = "LI"
+            reason = "VERIFIED_LI"
+        else:
+            eff_standing = "WEI"
+            reason = f"NON_GROUNDING_STANDING:{rec.standing}"
+
+        if eff_standing is not None:
+            evidence_standings.append(eff_standing)
+        receipt_outcomes.append(
+            {
+                "receipt_id": rec.receipt_id,
+                "claim_id": rec.claim_id,
+                "target": rec.target,
+                "raw_standing": rec.standing,
+                "effective_standing": eff_standing,
+                "reason": reason,
+                "verified": is_verified,
+                "stale": is_stale,
+                "mismatched": is_mismatched,
+                "blocks_irreversible_action": blocks_irrev,
+                "bound": is_bound,
+                "item_binding_errors": item_binding_errors,
+            }
+        )
+
+    missing_bound_evidence = False
+    if binding_requested and not bound_ids:
+        missing_bound_evidence = True
+        evidence_standings.append("WEI")
+    elif has_evidence_key and isinstance(raw_evidence, (list, tuple)) and len(raw_evidence) > 0 and not evidence_standings:
+        evidence_standings.append("WEI")
+
+    evidence_standing = _aggregate_standing(evidence_standings) if evidence_standings else None
+    diagnostics = {
+        "standing": evidence_standing,
+        "expected_target": spec_target,
+        "expected_claim_id": spec_claim_id,
+        "binding_errors": binding_errors,
+        "malformed_evidence": malformed_evidence,
+        "invalid_item_count": invalid_item_count,
+        "missing_bound_evidence": missing_bound_evidence,
+        "irreversible_action_blocked": bool(blocked_ids),
+        "has_stale_receipts": bool(stale_ids),
+        "has_mismatched_receipts": bool(mismatched_ids),
+        "has_unverified_receipts": bool(unverified_ids),
+        "stale_receipt_ids": stale_ids,
+        "mismatched_receipt_ids": mismatched_ids,
+        "unverified_receipt_ids": unverified_ids,
+        "blocked_receipt_ids": blocked_ids,
+        "bound_receipt_ids": bound_ids,
+        "unbound_receipt_ids": unbound_ids,
+        "receipt_outcomes": receipt_outcomes,
+    }
+    return receipts, evidence_standings, diagnostics
+
+
 def evaluate_shengsheng_boundary(
     spec: dict[str, Any],
     *,
@@ -3453,22 +3738,12 @@ def evaluate_shengsheng_boundary(
         raise ValueError("spec must be a dict")
 
     root = (repo_root or DEFAULT_REPO_ROOT).resolve()
-    receipts: list[CheckedReceipt] = []
-    sub_standings: list[str] = []
-
-    if spec.get("evidence"):
-        receipts = load_receipts_from_bundle(spec.get("evidence") or (), root)
-        for rec in receipts:
-            if rec.standing == "FEILI":
-                sub_standings.append("FEILI")
-            elif rec.stale or rec.mismatched or not rec.verified or rec.standing == "WEI":
-                sub_standings.append("WEI")
-            elif rec.standing == "QUE":
-                sub_standings.append("QUE")
-            elif rec.standing == "LI":
-                sub_standings.append("LI")
+    receipts, evidence_standings, evidence_diagnostics = _evaluate_evidence_bundle(spec, root)
+    sub_standings: list[str] = list(evidence_standings)
 
     malformed_sub_specs: list[str] = []
+    if evidence_diagnostics["malformed_evidence"]:
+        malformed_sub_specs.append("evidence")
     for key in ("compatibility_spec", "vortex_spec", "stopping_spec", "voluntary_repair_spec"):
         if key in spec and spec[key] is not None and not isinstance(spec[key], dict):
             malformed_sub_specs.append(key)
@@ -3536,6 +3811,7 @@ def evaluate_shengsheng_boundary(
             "uniform_stopping": stopping_res["standing"] if stopping_res else None,
             "voluntary_repair": repair_res["standing"] if repair_res else None,
             "mir_rri_2": mir_rri_2_res["standing"] if mir_rri_2_res else None,
+            "evidence": evidence_diagnostics["standing"],
         },
         "persistent_compatibility": compat_res,
         "write_closure_vortex": vortex_res,
@@ -3543,6 +3819,8 @@ def evaluate_shengsheng_boundary(
         "voluntary_repair": repair_res,
         "mir_rri_2": mir_rri_2_res,
         "receipts": [r.to_dict() for r in receipts],
+        "evidence_diagnostics": evidence_diagnostics,
+        "irreversible_action_blocked": evidence_diagnostics["irreversible_action_blocked"],
         "malformed_sub_specs": malformed_sub_specs,
         "cross_half_notes": cross_half_notes,
         "overall_certification": CERTIFICATION_FIREWALL,

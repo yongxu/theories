@@ -18,7 +18,7 @@
 | Assurance Dimension | `lake build` (`lean`) | `lake env leanchecker` | External Kernel (`nanoda`) + `comparator` |
 |---|---|---|---|
 | **Kernel implementation independence** | Same C++ Lean kernel | Replays exported env through Lean's kernel family (not an independent Rust/external reimplementation) | **Independent** second kernel + trusted export boundary |
-| **Axiom & elaborator soundness** | Runs `Lean.Elab` + `Axioms.lean` `#print axioms` gate | Re-checks compiled `.olean` environment against kernel rules | Verifies elaborated theorem declaration without trusting elab extensions |
+| **Axiom & elaborator soundness** | Runs `Lean.Elab` (axiom check runs separately via `formal/lakefile.toml` `test_driver` `./lakew test`, not ordinary `lake build`) | Re-checks compiled `.olean` environment against kernel rules | Verifies elaborated theorem declaration without trusting elab extensions |
 | **Human statement fidelity** | No (only proves whatever statement was written) | No | Partial via `comparator` diff, still requires human review (`验 ⊭`) |
 
 ## 3. Honest Trust Classification in Open Mirror

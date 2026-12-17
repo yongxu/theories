@@ -903,6 +903,39 @@ class TestMirHw1Harness(unittest.TestCase):
         self.assertEqual(pilot_rep["w4_m1_on_time_exact"], "1/1")
         self.assertEqual(pilot_rep["power_disclosure"]["min_all_or_nothing_6_0_mcnemar_p"], "0.031250")
 
+        # Reject mismatched Stage-1 reviewer_id / item_id and mismatched Stage-2 item_id in pilot
+        bad_s1 = [dict(r) for r in s1_rows]
+        bad_s1[0]["reviewer_id"] = "WRONG_REVIEWER"
+        with self.assertRaises(ValueError):
+            hw.evaluate_pilot(pool, sched2, bad_s1, s2_rows)
+
+        bad_s2 = [dict(r) for r in s2_rows]
+        bad_s2[0]["item_id"] = "HW-wrongitem0000"
+        with self.assertRaises(ValueError):
+            hw.evaluate_pilot(pool, sched2, s1_rows, bad_s2)
+
+        # Reject inconsistent Stage-1 record where submitted_at_s exceeds deadline with timed_out=False
+        late_ts_s1 = [dict(r) for r in s1_rows]
+        for row in late_ts_s1:
+            row["started_at_s"] = 1000
+            row["first_decisive_check_at_s"] = 1250
+            row["submitted_at_s"] = 1260
+        with self.assertRaises(ValueError):
+            hw.evaluate_pilot(pool, sched2, late_ts_s1, s2_rows)
+
+        # Reject M1 credit when timestamp delta (first_decisive_check_at_s - started_at_s) > 240s with timed_out=True
+        late_ts_s1_timed_out = [
+            dict(
+                r,
+                elapsed_seconds=260,
+                time_to_first_decisive_check_s=250,
+                timed_out=True,
+            )
+            for r in late_ts_s1
+        ]
+        late_rep = hw.evaluate_pilot(pool, sched2, late_ts_s1_timed_out, s2_rows)
+        self.assertEqual(late_rep["w4_m1_on_time_exact"], "0/1")
+
 
 if __name__ == "__main__":
     unittest.main()

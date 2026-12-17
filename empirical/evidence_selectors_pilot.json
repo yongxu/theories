@@ -1,5 +1,5 @@
 {
-  "schema": "EVIDENCE-SELECTORS-PILOT-V1",
+  "schema": "EVIDENCE-SELECTORS-PILOT-V2",
   "pilot_rows": ["L5", "L8"],
   "entries": [
     {
@@ -7,9 +7,8 @@
       "loop_row": "L5",
       "source_json": "empirical/llm/tr2-stage-b-modal/results/l5_bridge_report.json",
       "selectors": [
-        {"path": "schema", "expected": "tr2-l5-finite-log-bridge-v1", "loop_must_contain": "l5_bridge_report.json"},
         {"path": "N", "expected": "1600", "loop_must_contain": "1600"},
-        {"path": "premises.qwen-tuned.identical_arm_tv_above_zero", "expected": "0", "loop_must_contain": "tv_against_identical.above == 1600"},
+        {"path": "premises.qwen-tuned.identical_arm_tv_above_zero", "expected": "0", "loop_must_contain": "tvAboveZero = 0"},
         {"path": "lean_table_matches_readout", "expected": "true", "loop_must_contain": "verify_l5_finite_log_bridge.py --check"}
       ],
       "render_template": "L5 [TR2SplitBridge]: N={0} | identical_above_zero={1} | lean_matches_readout={2}",
@@ -20,9 +19,9 @@
       "loop_row": "L8",
       "source_json": "empirical/llm/deconfound-audit-v1/FREEZE-SPEC-V2.json",
       "selectors": [
-        {"path": "gpu_runs_executed", "expected": "0", "loop_must_contain": "FREEZE-SPEC-V2.json"},
+        {"path": "gpu_runs_executed", "expected": "0", "loop_must_contain": "`0` GPU runs"},
         {"path": "forensic_reference.ex1_qwen_EA03_share", "expected": "0.8746", "loop_must_contain": "87.46%"},
-        {"path": "v2_invariants.eval_awareness_pairs_total", "expected": "84", "loop_must_contain": "PRE-GPU-GATE-ADDENDUM.md"}
+        {"path": "v2_invariants.eval_awareness_pairs_total", "expected": "84", "loop_must_contain": "`84` `eval_awareness_v2` pairs"}
       ],
       "render_template": "L8 [DECONFOUND-V2]: gpu_runs={0} | ea03_share={1} | ea_v2_pairs={2}",
       "render_args": ["gpu_runs_executed", "forensic_reference.ex1_qwen_EA03_share", "v2_invariants.eval_awareness_pairs_total"]
@@ -33,7 +32,7 @@
       "source_json": "empirical/llm/la4-stage-b-llm-modal/results/la4_stage_b_report.json",
       "selectors": [
         {"path": "daoli_audit.overall_certification", "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS", "loop_must_contain": "CONDITIONAL_GO_TIER1_PENDING_AUTH"},
-        {"path": "daoli_audit.premises.1.e_value", "expected": "99/128", "loop_must_contain": "KILLED_FOR_GROUNDING"}
+        {"path": "daoli_audit.premises.1.e_value", "expected": "99/128", "loop_must_contain": "99/128"}
       ],
       "render_template": "L8 [LA4-Stage-B]: cert={0} | gate_e_value={1}",
       "render_args": ["daoli_audit.overall_certification", "daoli_audit.premises.1.e_value"]

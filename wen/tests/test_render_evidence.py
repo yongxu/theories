@@ -43,7 +43,12 @@ class TestRenderEvidence(unittest.TestCase):
             drifted_loop.write_text("| **L5** | placeholder row missing bridge tokens |\n", encoding="utf-8")
             res = re_mod.render_and_check(loop_path=drifted_loop)
             self.assertEqual(res["status"], "FAIL")
-            self.assertTrue(any("L8" in err or "missing synced token" in err for err in res["errors"]))
+            self.assertTrue(any("L8" in err or "missing bound token" in err for err in res["errors"]))
+
+            empty_selectors = Path(tmp) / "empty.json"
+            empty_selectors.write_text('{"entries": []}', encoding="utf-8")
+            res_empty = re_mod.render_and_check(selectors_path=empty_selectors)
+            self.assertEqual(res_empty["status"], "FAIL")
 
 
 if __name__ == "__main__":

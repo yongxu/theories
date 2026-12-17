@@ -688,13 +688,15 @@ def format_thermometer_card(result: dict[str, Any]) -> str:
     fid = result["fidelity_probe"]
     dl = result["deadline"]
     cm = result["control_matrix"]
+    cfb = result.get("common_fallback") or {}
+    cfb_overall = cfb.get("overall", "NOT_RUN")
     legend = result.get("standing_legend") or {}
     lines = [
         f"[敞镜 · Thermometer] {result['claim']}",
-        f"定·回放 : verified={rep['verified_count']}/{rep['total']} unverified={rep['unverified_count']} trust={rep['by_trust_level']}",
+        f"定·回放 : verified={rep['verified_count']}/{rep['total']} unverified={rep['unverified_count']} stale={rep['stale_count']} trust={rep['by_trust_level']}",
         f"境·控制 : controls={cm['status']} | fidelity={fid['status']} | scope={result['scope']}",
-        f"缺·分岔 : split_verdict={sp['verdict']} ({legend.get(sp['standing'], sp['standing'])})",
-        f"时·期限 : {dl['status']} (slack={dl['slack_s']}s, latest_probe_start={dl['latest_probe_start_s']}s) | 退路={result['fallback']}",
+        f"缺·分岔 : split_verdict={sp['verdict']} ({legend.get(sp['standing'], sp['standing'])}) | k_z={cfb_overall}",
+        f"时·期限 : {dl['status']} (slack={dl['slack_s']}s, latest_probe_start={dl['latest_probe_start_s']}s) | 退路候选={result['fallback']}",
         f"愿·守界 : owner={result['owner']} | 验⊭ {result['overall_certification']} | 独⊭ {result['normative_stance']}",
     ]
     return "\n".join(lines)

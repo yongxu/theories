@@ -1,14 +1,17 @@
 # Phase 2 Pre-Frozen Out-of-Time Protocol (`EBS-SNOW-CRAB-V1`)
 
-- **Current status:** `FROZEN_NOT_RUN` (Phase 1 closed-bay balance premise rejection verified on published 2018–2021 aggregates; Phase 2 out-of-time validation awaits external SAFE / survey ingestion).
-- **Target construct:** Distinguishing harvest-driven stock drawdown (`closed-bay balance` compatible) from coupled thermal/natural-mortality regime exhaustion (`exogenous shock` channel) **before** post-collapse fishery closure.
+- **Current status:** `FROZEN_NOT_RUN` (Phase 1 retrospective premise-rejection accounting verified on published 2018–2021 aggregates; Phase 2 out-of-time evaluation awaits external NOAA SAFE dataset ingestion).
+- **Target construct:** Testing whether adding an exogenous thermal-stress observable to harvest-only telemetry reduces false clearance of severe decline events out of time.
 
-## 1. Pre-Registered Phase 2 Hypotheses & Observables
+## 1. Pre-Registered Universe, Observables & Scoring Rules (Phase 2)
 
-1. **Primary empirical split (`H1` — Observation Split in the Wild):** On held-out NOAA SAFE Bering Sea crab & groundfish stock-years (`2022–2025` out-of-time split, strictly disjoint from 2018–2021 discovery years), harvest-only telemetry (`(S_t, H_t)`) cannot separate collapse years from stable years within the same harvest-to-biomass band, whereas adding a bottom-temperature / caloric-demand exogenous channel strictly reduces out-of-sample false clearance.
-2. **Boundary / kill rule (`K1`):** If adding pre-specified NOAA bottom-temperature anomaly observables yields `<= 0` out-of-time improvement over lagged `(S_t, H_t)` across the held-out Bering Sea stocks, or fails to reduce serious miss rates on pre-closure transitions (`p >= 0.05` two-sided paired exact test), reject the Phase 2 thermal-channel augmentation claim (`DEFEATED`) and keep it recorded verbatim.
+- **Stock universe:** All managed Eastern Bering Sea crab stocks in the NOAA NPFMC Crab SAFE reports with complete annual survey mature biomass (`B_t`), retained + discard fishing mortality (`F_t`), and bottom-temperature anomaly (`ΔT_t`) records across `2010–2026`.
+- **Train / discovery vs. held-out split:** Any rule calibration uses strictly `2010–2021` stock-years; primary out-of-time scoring runs once on strictly unseen `2022–2026` stock-years.
+- **Event definition (severe decline transition):** Year-over-year mature biomass decline exceeding `50%` (`B_{t+1} / B_t < 0.50`) where cumulative harvest ratio `F_t / B_t < 0.25`.
+- **Primary paired comparison (`H1`):** Compare Baseline `A0` (harvest-only balance score `B_t - F_t`) against Augmented `A1` (`(B_t - F_t)` + pre-specified `ΔT_t` exceedance flag) on paired event recall and false-alarm rate at fixed specificity using two-sided exact McNemar (`p < 0.05` required).
+- **Explicit kill rule (`K1`):** If `A1` fails to achieve strictly lower false-clearance rate on held-out `2022–2026` transitions at equal/lower benign false alarms (`McNemar p >= 0.05`), or if missingness breaks paired evaluation (`> 10%` missing `ΔT_t`), record **`DEFEATED` / `INCONCLUSIVE`** verbatim and withdraw thermal-channel improvement claims.
 
 ## 2. Safeguards
 
-- Phase 1 aggregate verification in [`verify_balance_rejection.py`](verify_balance_rejection.py) uses exact `Fraction` / `Decimal` arithmetic (`0` bare `assert`s, `0` floats) and is SHA-256 locked by [`FREEZE-SPEC.json`](FREEZE-SPEC.json).
-- Phase 2 out-of-time data files must be hashed before scoring and must not reuse 2018–2021 snow crab aggregates as held-out evaluation points.
+- Phase 1 aggregate check [`verify_balance_rejection.py`](verify_balance_rejection.py) uses exact `Fraction` / `Decimal` arithmetic (`0` bare `assert`s, `0` floats) and is SHA-256 locked by [`FREEZE-SPEC.json`](FREEZE-SPEC.json).
+- Held-out `2022–2026` SAFE files must be SHA-256 hashed prior to scoring.

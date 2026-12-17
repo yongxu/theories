@@ -27,13 +27,13 @@ FREEZE_PATH = HERE / "FREEZE-SPEC.json"
 
 QUANT_4DP = Decimal(1) / Decimal(10000)
 
-# Published 2018->2021 EBS snow crab drop (~1.4 billion lbs = 1,400M lbs) vs
-# 4-season cumulative retained fishery catch (million lbs, hundredths exact).
+# Published NOAA 2018-2021 EBS snow crab survey biomass drop (~1.4 billion lbs = 1,400M lbs)
+# vs. NOAA Crab Economic SAFE Table 1.1 calendar-year commercial landings (million lbs, hundredths exact).
 SEASON_HARVEST_MILLION_LBS_X100: tuple[tuple[str, int], ...] = (
-    ("2017/18", 1884),
-    ("2018/19", 2726),
-    ("2019/20", 3361),
-    ("2020/21", 4414),
+    ("2018", 1884),
+    ("2019", 2726),
+    ("2020", 3361),
+    ("2021", 4414),
 )
 TOTAL_STOCK_DROP_MILLION_LBS = 1400
 

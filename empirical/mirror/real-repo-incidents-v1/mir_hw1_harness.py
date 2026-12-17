@@ -550,6 +550,9 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
     if "started_at_s" in ts_vals and "submitted_at_s" in ts_vals:
         if ts_vals["submitted_at_s"] < ts_vals["started_at_s"]:
             raise ValueError("Stage-1 submitted_at_s must be >= started_at_s")
+        elapsed_from_ts = ts_vals["submitted_at_s"] - ts_vals["started_at_s"]
+        if elapsed_from_ts > PER_ITEM_DEADLINE_S and not rec["timed_out"]:
+            raise ValueError("Stage-1 submitted_at_s - started_at_s exceeds deadline while timed_out=False")
     out = dict(rec)
     out.setdefault("timestamp", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return out
@@ -595,6 +598,9 @@ def _validate_stage2_record(rec: dict[str, Any]) -> dict[str, Any]:
     if "started_at_s" in ts_vals and "submitted_at_s" in ts_vals:
         if ts_vals["submitted_at_s"] < ts_vals["started_at_s"]:
             raise ValueError("Stage-1 submitted_at_s must be >= started_at_s")
+        elapsed_from_ts = ts_vals["submitted_at_s"] - ts_vals["started_at_s"]
+        if elapsed_from_ts > PER_ITEM_DEADLINE_S and not rec["timed_out"]:
+            raise ValueError("Stage-1 submitted_at_s - started_at_s exceeds deadline while timed_out=False")
     out = dict(rec)
     out.setdefault("timestamp", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return out
@@ -729,6 +735,10 @@ def evaluate_study(
             or t_first > s1["elapsed_seconds"]
         ):
             return False
+        if s1.get("started_at_s") is not None and s1.get("first_decisive_check_at_s") is not None:
+            ts_delta = s1["first_decisive_check_at_s"] - s1["started_at_s"]
+            if ts_delta < 0 or ts_delta > PER_ITEM_DEADLINE_S:
+                return False
         return True
 
     def _m2a_hit(cell: dict[str, Any]) -> bool:
@@ -1125,8 +1135,35 @@ def evaluate_pilot(
         raise ValueError("Pilot assignments_sha256 mismatch")
 
     label_by_item = {it["item_id"]: it["label"] for it in items}
-    sched_by_trial = {r["trial_id"]: r for r in rows}
-    sched_by_stage2 = {r["stage2_id"]: r for r in rows}
+    sched_by_trial: dict[str, dict[str, Any]] = {}
+    sched_by_stage2: dict[str, dict[str, Any]] = {}
+    seen_item_arm: set[tuple[str, str]] = set()
+    reviewer_counts: Counter[str] = Counter()
+    arm_counts: Counter[str] = Counter()
+    for cell in rows:
+        tid = cell["trial_id"]
+        s2_id = cell["stage2_id"]
+        if tid in sched_by_trial:
+            raise ValueError(f"Duplicate trial_id in pilot schedule: {tid}")
+        if s2_id in sched_by_stage2:
+            raise ValueError(f"Duplicate stage2_id in pilot schedule: {s2_id}")
+        pair_key = (cell["item_id"], cell["arm"])
+        if pair_key in seen_item_arm:
+            raise ValueError(f"Duplicate (item_id, arm) pair in pilot schedule: {pair_key}")
+        seen_item_arm.add(pair_key)
+        reviewer_counts[cell["reviewer_id"]] += 1
+        arm_counts[cell["arm"]] += 1
+        sched_by_trial[tid] = cell
+        sched_by_stage2[s2_id] = cell
+
+    expected_reviewers = cohorts * len(WILLIAMS_ORDERS)
+    expected_per_arm = cohorts * ITEMS_PER_REVIEWER
+    if (
+        len(reviewer_counts) != expected_reviewers
+        or any(c != ITEMS_PER_REVIEWER for c in reviewer_counts.values())
+        or any(arm_counts[a] != expected_per_arm for a in ARMS)
+    ):
+        raise ValueError("Pilot schedule does not match balanced cohort x 12 item design")
 
     s1_by_trial: dict[str, dict[str, Any]] = {}
     pause_violations = 0
@@ -1136,6 +1173,8 @@ def evaluate_pilot(
         if tid in s1_by_trial or tid not in sched_by_trial:
             raise ValueError(f"Invalid or duplicate pilot Stage-1 trial_id: {tid}")
         cell = sched_by_trial[tid]
+        if rec["reviewer_id"] != cell["reviewer_id"] or rec["item_id"] != cell["item_id"]:
+            raise ValueError(f"Pilot Stage-1 trial {tid}: (reviewer_id, item_id) does not match schedule")
         if rec["elapsed_seconds"] < MIN_PAUSE_S_BY_ARM.get(cell["arm"], 0):
             pause_violations += 1
         s1_by_trial[tid] = rec
@@ -1148,7 +1187,10 @@ def evaluate_pilot(
         s2_id = rec["stage2_id"]
         if s2_id not in sched_by_stage2:
             raise ValueError(f"Stage-2 id {s2_id} not in pilot schedule")
-        tid = sched_by_stage2[s2_id]["trial_id"]
+        cell = sched_by_stage2[s2_id]
+        if rec["item_id"] != cell["item_id"]:
+            raise ValueError(f"Pilot Stage-2 {s2_id}: item_id {rec['item_id']!r} mismatches scheduled {cell['item_id']!r}")
+        tid = cell["trial_id"]
         if tid in s2_by_trial:
             raise ValueError(f"Duplicate pilot Stage-2 trial_id: {tid}")
         s2_by_trial[tid] = rec
@@ -1166,7 +1208,18 @@ def evaluate_pilot(
             n_w4 += 1
             elapsed_w4.append(Fraction(s1["elapsed_seconds"], 1))
             tf = s1["time_to_first_decisive_check_s"]
-            if s1["opened_decisive_artifact"] and isinstance(tf, int) and not isinstance(tf, bool) and 0 <= tf <= PER_ITEM_DEADLINE_S and tf <= s1["elapsed_seconds"]:
+            ts_ok = True
+            if s1.get("started_at_s") is not None and s1.get("first_decisive_check_at_s") is not None:
+                ts_delta = s1["first_decisive_check_at_s"] - s1["started_at_s"]
+                ts_ok = 0 <= ts_delta <= PER_ITEM_DEADLINE_S
+            if (
+                s1["opened_decisive_artifact"]
+                and isinstance(tf, int)
+                and not isinstance(tf, bool)
+                and 0 <= tf <= PER_ITEM_DEADLINE_S
+                and tf <= s1["elapsed_seconds"]
+                and ts_ok
+            ):
                 m1_hits_w4 += 1
         elif arm == W2:
             elapsed_w2.append(Fraction(s1["elapsed_seconds"], 1))

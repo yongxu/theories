@@ -15,10 +15,10 @@
   "phase2_status": "FROZEN_NOT_RUN",
   "schema": "EBS-SNOW-CRAB-V1-BALANCE-REJECTION",
   "season_harvest_million_lbs": {
-    "2017/18": "18.84",
-    "2018/19": "27.26",
-    "2019/20": "33.61",
-    "2020/21": "44.14"
+    "2018": "18.84",
+    "2019": "27.26",
+    "2020": "33.61",
+    "2021": "44.14"
   },
   "substrate": "external-world"
 }

@@ -88,6 +88,8 @@ def render_and_check(
     loop_rows = parse_loop_rows(loop_path.read_text(encoding="utf-8"))
     entries = selector_spec.get("entries") or []
     checked_selectors = 0
+    if not isinstance(entries, list) or not entries:
+        errors.append("Selector file must contain non-empty 'entries' list")
 
     for entry in entries:
         entry_id = str(entry.get("id") or "unknown")
@@ -103,7 +105,11 @@ def render_and_check(
         if row_line is None:
             errors.append(f"{entry_id}: missing row {row_id!r} in {loop_path.name}")
 
-        for sel in entry.get("selectors") or []:
+        selectors = entry.get("selectors") or []
+        if not selectors:
+            errors.append(f"{entry_id}: selectors list must be non-empty")
+
+        for sel in selectors:
             path = str(sel["path"])
             expected = str(sel["expected"])
             must_contain = sel.get("loop_must_contain")
@@ -115,8 +121,10 @@ def render_and_check(
             checked_selectors += 1
             if actual != expected:
                 errors.append(f"{entry_id}.{path}: expected {expected!r}, got {actual!r}")
-            if must_contain and row_line is not None and must_contain not in row_line:
-                errors.append(f"{entry_id}: {row_id} missing synced token {must_contain!r}")
+            if not must_contain:
+                errors.append(f"{entry_id}.{path}: missing 'loop_must_contain' binding")
+            elif row_line is not None and must_contain not in row_line:
+                errors.append(f"{entry_id}: {row_id} missing bound token {must_contain!r}")
 
         args = []
         ok_render = True
@@ -128,6 +136,9 @@ def render_and_check(
                 ok_render = False
         if ok_render and entry.get("render_template"):
             rendered_snippets.append(str(entry["render_template"]).format(*args))
+
+    if checked_selectors == 0:
+        errors.append("Zero selectors checked; pilot requires >= 1 verified selector")
 
     return {
         "status": "PASS" if not errors else "FAIL",

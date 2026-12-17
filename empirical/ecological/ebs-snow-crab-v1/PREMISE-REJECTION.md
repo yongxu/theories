@@ -1,20 +1,20 @@
-# Premise Rejection: Closed-Bay Harvest Accounting vs. EBS Snow Crab Collapse
+# Premise Rejection: Closed Nonnegative-Replenishment Balance vs. EBS Snow Crab Accounting
 
-- **Formal premise tested:** `MultiSeasonRegen.BayTraj.balance` in [`formal/Dao/Alignment/MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) (`S_{t+1} ≥ S_t − H_t` under zero exogenous depletion, or bounded-regeneration trajectory conservation within a closed bay).
-- **Epistemic boundary illustrated:** [`FiniteLog.exactRange`](../../../formal/Dao/Core/FiniteLog.lean#L143) / `验 ⊭` — identifying whether real reality belongs to the closed trajectory class `D` is an empirical question settled outside internal arithmetic.
+- **Formal premise tested:** `MultiSeasonRegen.BayTraj.balance` in [`formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110) defines `regen : Nat → Nat` (**nonnegative** off-season replenishment) with `stock (k + 1) = (stock k - harvest k) + regen k`, implying `stock (k + 1) ≥ stock k - harvest k`.
+- **Epistemic boundary illustrated:** [`FiniteLog.exactRange`](../../../formal/Dao/Core/FiniteLog.lean#L143) / `验 ⊭` — conditional formal theorems inside `MultiSeasonRegen` remain valid on every `BayTraj` satisfying their hypotheses; what fails here is **applying that closed nonnegative-replenishment premise** to a real stock whose trajectory violated `S_{t+1} ≥ S_t − H_t`.
 
-## 1. Why the Closed-Bay Premise Fails Here
+## 1. Retrospective Accounting Rejection
 
-Under a closed-bay accounting balance where next-season stock satisfies `S_{t+1} ≥ S_t − H_t` (i.e., cumulative non-positive regeneration cannot drop stock faster than cumulative harvest `Σ H_t`), the total biomass loss `ΔS_loss = S_2018 − S_2021` is strictly bounded above by `Σ_{t=1}^{4} H_t`:
+Under any nonnegative-replenishment balance (`regen k ≥ 0`, so `S_{k+1} ≥ S_k − H_k`), cumulative net decline across intervals is bounded above by cumulative harvest `Σ H_k`.
 
-$$\Delta S_{\mathrm{loss}} \le \sum_{t=1}^{4} H_t.$$
+Comparing [`DATA-INVENTORY.md`](DATA-INVENTORY.md) published NOAA aggregates (`2018–2021`):
+- 4-year calendar-year commercial landings (`2018–2021`): `18.84 + 27.26 + 33.61 + 44.14 = 123.85` million lbs (`Fraction(2477, 20)`).
+- Published 2018–2021 survey-to-survey decline: `1,400` million lbs (`~1.4B lbs`).
+- **Residual decline (`ΔS_loss − Σ L_y`):** `1,276.15` million lbs (`Fraction(25523, 20)`), ratio **`28000 / 2477` (`11.304×`)**.
 
-Using [`DATA-INVENTORY.md`](DATA-INVENTORY.md):
-- Cumulative 4-season fishery harvest: `18.84 + 27.26 + 33.61 + 44.14 = 123.85` million lbs (`Fraction(2477, 20)`).
-- Observed 2018–2021 decline: `1,400` million lbs.
-- **Deficit (`ΔS_loss − Σ H_t`):** `1,276.15` million lbs (`Fraction(25523, 20)`), ratio **`28000 / 2477` (`11.304×`)**.
-
-Because observed decline exceeded cumulative harvest by **`11.304×`**, any monitoring rule or formal theorem assuming `MultiSeasonRegen.BayTraj.balance` is **sound under its closed-bay premise yet empirically false (`非理 · premise rejected`) on this real ecosystem**: cutting or zeroing fishery harvest `H_t` inside the harvest ledger cannot recover a collapse driven `> 91%` (`25523 / 28000`) by exogenous marine-heatwave / natural-mortality shocks outside the fishery channel.
+Because `ΔS_loss` exceeds cumulative retained landings by **`11.304×`**, `MultiSeasonRegen.BayTraj.balance` (which omits unmodeled net mortality / negative net change by typing `regen : Nat → Nat`) **does not fit** this published real-world stock record (`非理 · premise rejected` as an empirical description of EBS 2018–2021). Note explicitly:
+- This does **not** falsify `MultiSeasonRegen.lean`'s conditional Lean theorems on trajectories that satisfy `BayTraj.balance`.
+- This accounting comparison alone makes **no** causal attribution claim (e.g., percentage caused by heatwaves) and **no** zero-harvest counterfactual prediction; those require external ecological models and out-of-time tests ([`PROTOCOL.md`](PROTOCOL.md)).
 
 ## 2. Reproducible Deterministic Check
 

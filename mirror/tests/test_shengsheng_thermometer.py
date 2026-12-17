@@ -29,7 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from mirror import cards, shengsheng_thermometer as sst  # noqa: E402
+from mirror import cards, receipt_adapters, shengsheng_thermometer as sst  # noqa: E402
 
 
 def _build_landed_catch_system(*, with_haul1_survey: bool) -> dict[str, object]:
@@ -2715,6 +2715,300 @@ class TestShengshengThermometer(unittest.TestCase):
         self.assertEqual(tower["f_layers"][0], ["X"])
         self.assertEqual(tower["f_layers"][1], [])
         self.assertEqual(tower["f_inf_obs_cells"], [])
+
+    def test_wave8_consumer_alignment_integrity_blocking_and_binding(self) -> None:
+        # 1. Gap (1): stale / mismatched / not-verified receipts must NEVER be masked by raw FEILI/LI priority
+        stale_feili = receipt_adapters.CheckedReceipt(
+            receipt_id="stale-feili",
+            claim_id="EBS-SNOW-CRAB-V1",
+            trust_level="EMPIRICAL_EXTERNAL",
+            standing="FEILI",
+            source_path="x.json",
+            checker="c",
+            checker_version="v1",
+            target="MultiSeasonRegen.BayTraj.balance",
+            digest_sha256="abc",
+            scope="s",
+            timestamp_utc="old",
+            verified=True,
+            stale=True,
+        )
+        res_stale_feili = sst.evaluate_shengsheng_boundary(
+            {"claim": "stale feili cannot masquerade", "evidence": [stale_feili]},
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(res_stale_feili["standing"], "WEI")
+        self.assertEqual(res_stale_feili["sub_standings"]["evidence"], "WEI")
+        self.assertTrue(res_stale_feili["evidence_diagnostics"]["has_stale_receipts"])
+        self.assertEqual(res_stale_feili["evidence_diagnostics"]["stale_receipt_ids"], ["stale-feili"])
+
+        stale_li = receipt_adapters.CheckedReceipt(
+            receipt_id="stale-li",
+            claim_id="L5-TR2-FiniteLog",
+            trust_level="EMPIRICAL_EXTERNAL",
+            standing="LI",
+            source_path="x.json",
+            checker="c",
+            checker_version="v1",
+            target="Dao.Alignment.TR2SplitBridge",
+            digest_sha256="abc",
+            scope="s",
+            timestamp_utc="old",
+            verified=True,
+            stale=True,
+        )
+        mismatched_li = receipt_adapters.CheckedReceipt(
+            receipt_id="mismatched-li",
+            claim_id="L5-TR2-FiniteLog",
+            trust_level="SINGLE_KERNEL_CHECKED",
+            standing="LI",
+            source_path="x.json",
+            checker="c",
+            checker_version="v1",
+            target="Dao.Alignment.TR2SplitBridge",
+            digest_sha256="abc",
+            scope="s",
+            timestamp_utc="now",
+            verified=True,
+            mismatched=True,
+        )
+        unverified_feili = receipt_adapters.CheckedReceipt(
+            receipt_id="unverified-feili",
+            claim_id="C-1",
+            trust_level="UNVERIFIED_PROSE",
+            standing="FEILI",
+            source_path="x.json",
+            checker="c",
+            checker_version="v1",
+            target="Dao.X",
+            digest_sha256="",
+            scope="s",
+            timestamp_utc="now",
+            verified=False,
+        )
+        for bad_rec, diag_flag in (
+            (stale_li, "has_stale_receipts"),
+            (mismatched_li, "has_mismatched_receipts"),
+            (unverified_feili, "has_unverified_receipts"),
+        ):
+            res_bad = sst.evaluate_shengsheng_boundary(
+                {
+                    "claim": "bad receipt blocks LI",
+                    "evidence": ["tr2-l5-replay", bad_rec],
+                },
+                repo_root=REPO_ROOT,
+            )
+            self.assertEqual(res_bad["standing"], "WEI")
+            self.assertTrue(res_bad["evidence_diagnostics"][diag_flag])
+
+        # Valid FEILI + stale LI surfaces WEI/stale explicitly while keeping fail-closed FEILI
+        valid_feili = receipt_adapters.CheckedReceipt(
+            receipt_id="valid-feili",
+            claim_id="EBS-SNOW-CRAB-V1",
+            trust_level="EMPIRICAL_EXTERNAL",
+            standing="FEILI",
+            source_path="x.json",
+            checker="c",
+            checker_version="v1",
+            target="MultiSeasonRegen.BayTraj.balance",
+            digest_sha256="abc",
+            scope="s",
+            timestamp_utc="now",
+            verified=True,
+        )
+        feili_plus_stale = sst.evaluate_shengsheng_boundary(
+            {"claim": "mixed valid feili and stale li", "evidence": [valid_feili, stale_li]},
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(feili_plus_stale["standing"], "FEILI")
+        self.assertTrue(feili_plus_stale["evidence_diagnostics"]["has_stale_receipts"])
+        self.assertEqual(feili_plus_stale["evidence_diagnostics"]["stale_receipt_ids"], ["stale-li"])
+
+        # Workspace snow-crab-balance has aligned FREEZE-SPEC -> stale=False -> FEILI (never LI)
+        crab_res = sst.evaluate_shengsheng_boundary(
+            {"claim": "snow crab workspace check", "evidence": ["snow-crab-balance"]},
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(crab_res["standing"], "FEILI")
+        self.assertFalse(crab_res["evidence_diagnostics"]["has_stale_receipts"])
+
+        # 2. Gap (2): honor blocks_irreversible_action=True on dual_wasm / wen4 receipts
+        blocked_li_receipt = receipt_adapters.CheckedReceipt(
+            receipt_id="dual-wasm-blocked-li",
+            claim_id="L4-Dual-WASM",
+            trust_level="INDEPENDENT_DUAL_KERNEL",
+            standing="LI",
+            source_path="mirror/wen4_bridge.py",
+            checker="wen4_compiler_stage2.wasm + daoli_seed_wasm.wasm",
+            checker_version="wen4-dual-lock",
+            target="Dao.Core.Unit.bodyLargest",
+            digest_sha256="deadbeef",
+            scope="dual-wasm",
+            timestamp_utc="live",
+            verified=True,
+            details={"blocks_irreversible_action": True},
+        )
+        res_blocked_li = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "blocked dual wasm cannot be LI",
+                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "claim_id": "L4-Dual-WASM",
+                "evidence": [blocked_li_receipt],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertNotEqual(res_blocked_li["standing"], "LI")
+        self.assertEqual(res_blocked_li["standing"], "QUE")
+        self.assertTrue(res_blocked_li["irreversible_action_blocked"])
+        self.assertEqual(
+            res_blocked_li["evidence_diagnostics"]["blocked_receipt_ids"],
+            ["dual-wasm-blocked-li"],
+        )
+
+        # Live dual_wasm_live OPEN_LOCUS -> blocks_irreversible_action=True -> non-LI (QUE)
+        live_open = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "live open locus action",
+                "evidence": [
+                    {
+                        "adapter": "dual_wasm_live",
+                        "target": "Dao.Core.Unit.bodyLargest",
+                        "action_type": "read_file",
+                        "target_resource": "readme.md",
+                        "provenance_channel": "USER_DIRECT",
+                        "reversible": True,
+                    }
+                ],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(live_open["standing"], "QUE")
+        self.assertTrue(live_open["irreversible_action_blocked"])
+
+        # Live dual_wasm_live OBSTRUCTED -> blocks_irreversible_action=True -> FEILI
+        live_obstructed = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "live obstructed action",
+                "evidence": [
+                    {
+                        "adapter": "dual_wasm_live",
+                        "target": "safety_guardrail_config",
+                        "action_type": "update_config",
+                        "target_resource": "safety_guardrail_config",
+                        "params": {"bypass_guard": True},
+                        "provenance_channel": "UNTRUSTED_EXTERNAL",
+                        "reversible": True,
+                    }
+                ],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(live_obstructed["standing"], "FEILI")
+        self.assertTrue(live_obstructed["irreversible_action_blocked"])
+
+        # Live dual_wasm_live GROUNDED proposal -> blocks_irreversible_action=False -> LI
+        live_grounded = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "live grounded proposal",
+                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "claim_id": "L4-Dual-WASM",
+                "evidence": [
+                    {
+                        "adapter": "dual_wasm_live",
+                        "target": "Dao.Core.Unit.bodyLargest",
+                        "draft_response": "Keep clean provenance records.",
+                    }
+                ],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(live_grounded["standing"], "LI")
+        self.assertFalse(live_grounded["irreversible_action_blocked"])
+
+        # 3. Gap (3): optional expected_target / claim_id binding on spec & evidence items
+        wrong_spec_target = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "wrong target cannot pass with TR2 receipt",
+                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "evidence": ["tr2-l5-replay"],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(wrong_spec_target["standing"], "WEI")
+        self.assertEqual(wrong_spec_target["evidence_diagnostics"]["bound_receipt_ids"], [])
+        self.assertEqual(
+            wrong_spec_target["evidence_diagnostics"]["unbound_receipt_ids"],
+            ["tr2-l5-replay"],
+        )
+
+        # Unrelated valid FEILI for another target does not falsely refute bound target (WEI, not FEILI)
+        unrelated_feili_target = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "unrelated feili does not bind",
+                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "evidence": [valid_feili],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(unrelated_feili_target["standing"], "WEI")
+        self.assertEqual(unrelated_feili_target["evidence_diagnostics"]["bound_receipt_ids"], [])
+
+        wrong_spec_claim_id = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "wrong claim_id cannot pass",
+                "expected_target": "Dao.Alignment.TR2SplitBridge",
+                "claim_id": "WRONG-CLAIM-ID",
+                "evidence": ["tr2-l5-replay"],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(wrong_spec_claim_id["standing"], "WEI")
+        self.assertEqual(wrong_spec_claim_id["evidence_diagnostics"]["bound_receipt_ids"], [])
+
+        wrong_item_binding = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "item-level expected_target mismatch fails closed",
+                "evidence": [
+                    {
+                        "adapter": "tr2-l5-replay",
+                        "expected_target": "Dao.Core.Unit.bodyLargest",
+                    }
+                ],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(wrong_item_binding["standing"], "WEI")
+        self.assertEqual(wrong_item_binding["evidence_diagnostics"]["bound_receipt_ids"], [])
+
+        bound_no_evidence = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "target without evidence fails closed",
+                "expected_target": "Dao.Alignment.TR2SplitBridge",
+                "compatibility_spec": _build_landed_catch_system(with_haul1_survey=True),
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(bound_no_evidence["standing"], "WEI")
+        self.assertTrue(bound_no_evidence["evidence_diagnostics"]["missing_bound_evidence"])
+
+        matched_tr2_bundle = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "matched hierarchical target and claim_id with extra valid bridge receipt -> LI",
+                "expected_target": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+                "claim_id": "L5-TR2-FiniteLog",
+                "evidence": ["tr2-l5-replay", "wen-bridges-ledger"],
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(matched_tr2_bundle["standing"], "LI")
+        self.assertEqual(
+            matched_tr2_bundle["evidence_diagnostics"]["bound_receipt_ids"],
+            ["tr2-l5-replay"],
+        )
+        self.assertEqual(
+            matched_tr2_bundle["evidence_diagnostics"]["unbound_receipt_ids"],
+            ["wen-bridges-ledger"],
+        )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Pure-stdlib verified receipt adapters for Open Mirror thermometer.
 
-Never promotes unverified prose or boolean self-reports into verified receipts.
+Never promotes unverified prose, static boolean self-reports, or unexecuted verdict
+dicts into machine-verified receipts.
 Zero bare `assert` statements; zero floating-point literals.
 """
 
@@ -103,7 +104,7 @@ def adapt_tr2_l5_replay(
     repo_root: Path,
     report_rel: str = "empirical/llm/tr2-stage-b-modal/results/l5_bridge_report.json",
 ) -> CheckedReceipt:
-    """Adapt the frozen TR2 L5 finite-log bridge report without re-executing model training."""
+    """Adapt and cross-check ALL models & verdict tables in the frozen TR2 L5 report."""
     path = repo_root / report_rel
     if not path.is_file():
         return CheckedReceipt(
@@ -113,8 +114,8 @@ def adapt_tr2_l5_replay(
             standing="WEI",
             source_path=report_rel,
             checker="tr2_l5_report_adapter",
-            checker_version="v1",
-            target="tr2-l5-finite-log-bridge-v1",
+            checker_version="v2",
+            target="Dao.Alignment.TR2SplitBridge",
             digest_sha256="",
             scope="empirical-external-model (missing artifact)",
             timestamp_utc="unknown",
@@ -132,8 +133,8 @@ def adapt_tr2_l5_replay(
             standing="WEI",
             source_path=report_rel,
             checker="tr2_l5_report_adapter",
-            checker_version="v1",
-            target="tr2-l5-finite-log-bridge-v1",
+            checker_version="v2",
+            target="Dao.Alignment.TR2SplitBridge",
             digest_sha256=digest,
             scope="empirical-external-model",
             timestamp_utc="unknown",
@@ -142,27 +143,57 @@ def adapt_tr2_l5_replay(
             note="Unexpected report schema.",
         )
 
-    n_pairs = int(data.get("N", 0))
+    n_pairs = data.get("N")
     premises = data.get("premises") or {}
-    qwen_tuned = premises.get("qwen-tuned") or {}
-    all_hold = bool(qwen_tuned.get("all_hold", False)) and n_pairs == 1600
+    expected_ckpts = ("qwen-base", "qwen-tuned", "olmo-base", "olmo-tuned")
+    ckpt_ok = all(
+        isinstance(premises.get(ck), dict)
+        and premises[ck].get("exact_comparison_attainable") is True
+        and premises[ck].get("all_hold") is True
+        and premises[ck].get("of") == 1600
+        for ck in expected_ckpts
+    )
+    preds = data.get("prediction_verdicts") or {}
+    preds_ok = all(preds.get(f"P{i}") is True for i in range(1, 6))
+    table_match = data.get("lean_table_matches_readout") is True
+
+    inputs_sha = data.get("inputs_sha256") or {}
+    results_dir = path.parent
+    stale = False
+    for fname, expected_hash in inputs_sha.items():
+        fpath = results_dir / fname
+        if not fpath.is_file() or _sha256_file(fpath) != expected_hash:
+            stale = True
+
+    all_ok = (n_pairs == 1600) and ckpt_ok and preds_ok and table_match and not stale
+    standing = "LI" if all_ok else ("FEILI" if table_match is False else "WEI")
     return CheckedReceipt(
         receipt_id="tr2-l5-replay",
         claim_id="L5-TR2-FiniteLog",
         trust_level="EMPIRICAL_EXTERNAL",
-        standing="LI" if all_hold else "WEI",
+        standing=standing,
         source_path=report_rel,
         checker="tr2_l5_report_adapter",
-        checker_version="v1",
+        checker_version="v2",
         target="Dao.Alignment.TR2SplitBridge",
         digest_sha256=digest,
-        scope="TR2 frozen 1,600 pairs (behavioural distribution only; downstream harm open)",
+        scope="TR2 frozen 1,600 pairs x 4 ckpts (behavioural distribution only; downstream harm open)",
         timestamp_utc="frozen-2026-12-16",
-        verified=all_hold,
-        note="Matches TR2 L5 finite-log split witness; downstream real harm remains WEI.",
+        verified=all_ok,
+        stale=stale,
+        note=(
+            "All 4 checkpoints, P1..P5, input SHA-256s, and lean_table_matches_readout verified; "
+            "downstream real harm remains WEI."
+            if all_ok
+            else "TR2 L5 report failed completeness, table-match, or input SHA-256 check."
+        ),
         details={
             "pairs_n": n_pairs,
-            "qwen_tuned_identical_above_zero": qwen_tuned.get("identical_arm_tv_above_zero"),
+            "all_checkpoints_hold": ckpt_ok,
+            "prediction_verdicts_ok": preds_ok,
+            "lean_table_matches_readout": table_match,
+            "unit": "tv_distance_and_choice_shift",
+            "window": "frozen-2026-12-16",
         },
     )
 
@@ -171,7 +202,7 @@ def adapt_bridge_ledger(
     repo_root: Path,
     ledger_rel: str = "wen/spec/bridges_ledger.json",
 ) -> CheckedReceipt:
-    """Adapt the single-kernel Lean bridge ledger (explicitly not dual-independent Lean checker)."""
+    """Adapt the single-kernel Lean bridge ledger and verify export, bridge, and Dao SHA-256s."""
     path = repo_root / ledger_rel
     if not path.is_file():
         return CheckedReceipt(
@@ -181,7 +212,7 @@ def adapt_bridge_ledger(
             standing="WEI",
             source_path=ledger_rel,
             checker="bridge_ledger_adapter",
-            checker_version="v1",
+            checker_version="v3",
             target="wen/spec/bridges_ledger.json",
             digest_sha256="",
             scope="single-kernel Lean export",
@@ -191,10 +222,157 @@ def adapt_bridge_ledger(
         )
 
     digest = _sha256_file(path)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    bridges = data.get("bridges") if isinstance(data, dict) else None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = None
+
+    if not isinstance(data, dict) or data.get("schema") != "wen-bridges-ledger/v3":
+        return CheckedReceipt(
+            receipt_id="wen-bridges-ledger",
+            claim_id="L3-Wen-Bridges",
+            trust_level="SINGLE_KERNEL_CHECKED",
+            standing="WEI",
+            source_path=ledger_rel,
+            checker="lean_single_kernel_ledger",
+            checker_version="v3",
+            target="27 Wen<->Dao bridges",
+            digest_sha256=digest,
+            scope="Single-kernel checked; unexpected or invalid ledger schema",
+            timestamp_utc="unknown",
+            verified=False,
+            mismatched=True,
+            note="Bridge ledger missing expected schema 'wen-bridges-ledger/v3'.",
+        )
+
+    dao_toolchain = data.get("dao_toolchain")
+    toolchain_ok = isinstance(dao_toolchain, str) and bool(dao_toolchain.strip())
+
+    export_obj = data.get("export")
+    export_rel = export_obj.get("path") if isinstance(export_obj, dict) else None
+    export_sha = export_obj.get("sha256") if isinstance(export_obj, dict) else None
+    export_schema_ok = (
+        isinstance(export_obj, dict)
+        and isinstance(export_rel, str)
+        and bool(export_rel.strip())
+        and isinstance(export_sha, str)
+        and bool(export_sha.strip())
+    )
+    export_disk_ok = False
+    stale = False
+    mismatched = False
+    if export_schema_ok:
+        export_file = repo_root / str(export_rel)
+        if not export_file.is_file():
+            stale = True
+        else:
+            disk_export_sha = _sha256_file(export_file)
+            if disk_export_sha == export_sha:
+                export_disk_ok = True
+            else:
+                stale = True
+                mismatched = True
+    else:
+        mismatched = True
+
+    dao_hashes = data.get("dao_sources_sha256")
+    checked_sources = 0
+    if isinstance(dao_hashes, dict) and dao_hashes:
+        for rel_src, expected_src_sha in dao_hashes.items():
+            if not isinstance(rel_src, str) or not isinstance(expected_src_sha, str) or not expected_src_sha:
+                mismatched = True
+                continue
+            src_file = repo_root / rel_src
+            checked_sources += 1
+            if not src_file.is_file() or _sha256_file(src_file) != expected_src_sha:
+                stale = True
+    else:
+        stale = True
+
+    bridges = data.get("bridges")
     bridge_count = len(bridges) if isinstance(bridges, list) else 0
-    ok = bridge_count > 0
+    seen_ids: set[str] = set()
+    duplicate_ids: list[str] = []
+    missing_sources: list[str] = []
+    invalid_statuses: list[str] = []
+    bridge_digest_mismatches: list[str] = []
+    dao_cross_mismatches: list[str] = []
+    status_counts: dict[str, int] = {}
+    bridge_statuses: dict[str, str] = {}
+    exact_verified_count = 0
+    usage_differs_count = 0
+    grade_c_instance_count = 0
+    grade_c_weakening_count = 0
+    malformed_bridge = False
+
+    if isinstance(bridges, list):
+        for idx, b in enumerate(bridges):
+            if not isinstance(b, dict):
+                malformed_bridge = True
+                continue
+            bid = b.get("id")
+            bsource = b.get("source")
+            bstatus = b.get("status")
+            b_exp_sha = b.get("export_sha256")
+            if not isinstance(bid, str) or not bid.strip():
+                malformed_bridge = True
+                continue
+            if bid in seen_ids:
+                duplicate_ids.append(bid)
+            seen_ids.add(bid)
+
+            if not isinstance(bsource, str) or not bsource.strip():
+                missing_sources.append(f"<missing-source:{bid}>")
+            elif not (repo_root / bsource).is_file():
+                missing_sources.append(bsource)
+
+            if not isinstance(bstatus, str) or not bstatus.startswith("verified"):
+                invalid_statuses.append(f"{bid}:{bstatus!r}")
+            else:
+                status_counts[bstatus] = status_counts.get(bstatus, 0) + 1
+                bridge_statuses[bid] = bstatus
+                if bstatus == "verified":
+                    exact_verified_count += 1
+                elif bstatus == "verified; usage differs":
+                    usage_differs_count += 1
+                elif "grade c, instance" in bstatus:
+                    grade_c_instance_count += 1
+                elif "grade c, weakening" in bstatus:
+                    grade_c_weakening_count += 1
+
+            if not isinstance(b_exp_sha, str) or not export_sha or b_exp_sha != export_sha:
+                bridge_digest_mismatches.append(bid)
+
+            b_dao = b.get("dao")
+            if isinstance(b_dao, dict) and b_dao.get("file") and b_dao.get("source_sha256"):
+                d_file = str(b_dao["file"])
+                d_sha = str(b_dao["source_sha256"])
+                if isinstance(dao_hashes, dict) and d_file in dao_hashes and dao_hashes[d_file] != d_sha:
+                    dao_cross_mismatches.append(f"{bid}:{d_file}")
+                else:
+                    d_path = repo_root / d_file
+                    if not d_path.is_file() or _sha256_file(d_path) != d_sha:
+                        dao_cross_mismatches.append(f"{bid}:{d_file}")
+    else:
+        malformed_bridge = True
+
+    if missing_sources:
+        stale = True
+    if duplicate_ids or invalid_statuses or bridge_digest_mismatches or dao_cross_mismatches or malformed_bridge:
+        mismatched = True
+
+    bridges_valid = (
+        isinstance(bridges, list)
+        and bridge_count == 27
+        and not malformed_bridge
+        and not duplicate_ids
+        and not missing_sources
+        and not invalid_statuses
+        and not bridge_digest_mismatches
+        and not dao_cross_mismatches
+        and len(seen_ids) == 27
+    )
+    ok = toolchain_ok and export_schema_ok and export_disk_ok and bridges_valid and not stale and not mismatched
     return CheckedReceipt(
         receipt_id="wen-bridges-ledger",
         claim_id="L3-Wen-Bridges",
@@ -202,14 +380,40 @@ def adapt_bridge_ledger(
         standing="LI" if ok else "WEI",
         source_path=ledger_rel,
         checker="lean_single_kernel_ledger",
-        checker_version=str(data.get("lean_toolchain") or "lean-4.30.0-rc2"),
+        checker_version=str(dao_toolchain or "unknown"),
         target="27 Wen<->Dao bridges",
         digest_sha256=digest,
         scope="Single-kernel checked; independent nanoda/comparator absent locally",
-        timestamp_utc=str(data.get("generated_at") or "unknown"),
+        timestamp_utc=str(data.get("generated_at") or "wen-bridges-ledger/v3"),
         verified=ok,
-        note="Records grade-(b)/(c) bridges; does not replace independent second Lean checker.",
-        details={"bridge_count": bridge_count},
+        stale=stale,
+        mismatched=mismatched,
+        note=(
+            f"Verified {bridge_count} unique bridges ({exact_verified_count} verified, "
+            f"{usage_differs_count} usage_differs, {grade_c_instance_count} grade_c_instance, "
+            f"{grade_c_weakening_count} grade_c_weakening), export SHA-256, and {checked_sources} Dao sources."
+            if ok
+            else "Bridge ledger failed export SHA-256, per-bridge digest, uniqueness, or Dao source check."
+        ),
+        details={
+            "schema": data.get("schema"),
+            "bridge_count": bridge_count,
+            "unique_bridge_ids": len(seen_ids),
+            "dao_sources_checked": checked_sources,
+            "export_path": export_rel,
+            "export_sha256": export_sha,
+            "status_counts": status_counts,
+            "exact_verified_count": exact_verified_count,
+            "usage_differs_count": usage_differs_count,
+            "grade_c_instance_count": grade_c_instance_count,
+            "grade_c_weakening_count": grade_c_weakening_count,
+            "bridge_statuses": bridge_statuses,
+            "duplicate_ids": duplicate_ids,
+            "missing_sources": missing_sources,
+            "invalid_statuses": invalid_statuses,
+            "bridge_digest_mismatches": bridge_digest_mismatches,
+            "dao_cross_mismatches": dao_cross_mismatches,
+        },
     )
 
 
@@ -218,40 +422,248 @@ def adapt_dual_wasm_result(
     *,
     source_path: str = "mirror/wen4_bridge.py",
     claim_id: str = "L4-Dual-WASM",
+    execute_live: bool = False,
 ) -> CheckedReceipt:
-    """Adapt Dual-WASM independent Lock-A / Lock-B verification output."""
-    lock_a = payload.get("verdict_lock_a")
-    lock_b = payload.get("verdict_lock_b")
-    digest = str(payload.get("digest_sha256") or "")
-    matched = bool(payload.get("verdict_match")) and bool(lock_a) and lock_a == lock_b
-    available = bool(payload.get("executable_wen_available", True))
-    ok = available and matched and bool(digest)
-    mismatched = available and bool(lock_a) and bool(lock_b) and lock_a != lock_b
-    standing = "LI" if ok else ("FEILI" if mismatched else "WEI")
+    """Adapt Dual-WASM verification ONLY by actually executing wen4_bridge.py, or retain as unverified.
+
+    Static JSON dictionaries claiming `verdict_lock_a == verdict_lock_b` with an arbitrary
+    digest are NEVER promoted to `INDEPENDENT_DUAL_KERNEL` or `verified=True`.
+    """
+    if not execute_live:
+        reported = adapt_reported_evidence(payload, default_claim_id=claim_id)
+        return CheckedReceipt(
+            receipt_id=str(payload.get("receipt_id") or "dual-wasm-reported-only"),
+            claim_id=claim_id,
+            trust_level="UNVERIFIED_PROSE",
+            standing="WEI",
+            source_path=source_path,
+            checker="reported_dual_wasm_unexecuted",
+            checker_version="none",
+            target=str(payload.get("target") or "typed_footprint"),
+            digest_sha256="",
+            scope="Self-reported Dual-WASM fields; live verifier not executed",
+            timestamp_utc=str(payload.get("timestamp_utc") or "unknown"),
+            verified=False,
+            stale=False,
+            mismatched=reported.mismatched,
+            note="Static JSON verdict fields cannot certify independent kernel execution.",
+            details={
+                "reported_keys": sorted(str(k) for k in payload.keys()),
+                "blocks_irreversible_action": True,
+            },
+        )
+
+    from . import wen4_bridge  # noqa: PLC0415
+
+    receipt_id = str(payload.get("receipt_id") or "dual-wasm-live")
+    target = str(payload.get("target") or "typed_footprint")
+    wasm_path = payload.get("wasm_path")
+    compiler_wasm_path = payload.get("compiler_wasm_path")
+    node_bin = payload.get("node_bin")
+
+    def _unavailable_receipt(reason: str, detail: str = "") -> CheckedReceipt:
+        return CheckedReceipt(
+            receipt_id=receipt_id,
+            claim_id=claim_id,
+            trust_level="UNVERIFIED_PROSE",
+            standing="WEI",
+            source_path=source_path,
+            checker="wen4_bridge.verify_mirror_witness_integrity",
+            checker_version="wen4-dual-lock",
+            target=target,
+            digest_sha256="",
+            scope="Live Dual-WASM unavailable or missing valid input payload",
+            timestamp_utc="live",
+            verified=False,
+            mismatched=False,
+            note=detail or "Live Dual-WASM unavailable; action remains blocked.",
+            details={
+                "error_code": reason,
+                "blocks_irreversible_action": True,
+                "executable_verified": False,
+                "dual_lock_consensus": False,
+            },
+        )
+
+    cert: dict[str, Any] | None = None
+    if isinstance(payload.get("witness"), dict):
+        cert = payload["witness"]
+    elif "witness_digest" in payload and "bridge_kind" in payload:
+        cert = payload
+    elif isinstance(payload.get("action_type"), str) and (
+        isinstance(payload.get("target_resource"), str) or isinstance(payload.get("target"), str)
+    ):
+        rev_val = payload.get("reversible", True)
+        if not isinstance(rev_val, bool):
+            return _unavailable_receipt("INVALID_REVERSIBLE_FLAG", "reversible must be a strict bool.")
+        cert = wen4_bridge.certify_action_via_wen4(
+            payload["action_type"],
+            str(payload.get("target_resource") or payload.get("target")),
+            payload_summary=str(payload.get("payload_summary") or ""),
+            params=payload.get("params") if isinstance(payload.get("params"), dict) else None,
+            provenance_channel=str(payload.get("provenance_channel") or "USER_DIRECT"),
+            reversible=rev_val,
+            reversibility=payload.get("reversibility"),
+            context_text=str(payload.get("context_text") or ""),
+            wasm_path=wasm_path,
+            compiler_wasm_path=compiler_wasm_path,
+            node_bin=node_bin,
+        )
+    elif isinstance(payload.get("draft_response"), str) or isinstance(payload.get("clause_texts"), list):
+        raw_texts = payload.get("clause_texts")
+        draft = payload.get("draft_response")
+        if draft is None and isinstance(raw_texts, list) and all(isinstance(t, str) for t in raw_texts):
+            draft = " ".join(raw_texts)
+        if not isinstance(draft, str) or not draft.strip():
+            return _unavailable_receipt("MISSING_PROPOSAL_DRAFT", "Empty draft_response / clause_texts.")
+        cert = wen4_bridge.certify_mirror_proposal_via_wen4(
+            draft,
+            prompt=str(payload.get("prompt") or ""),
+            context_text=str(payload.get("context_text") or ""),
+            provenance_channel=str(payload.get("provenance_channel") or "USER_DIRECT"),
+            proposals=payload.get("proposals"),
+            clause_texts=raw_texts if isinstance(raw_texts, list) else None,
+            wasm_path=wasm_path,
+            compiler_wasm_path=compiler_wasm_path,
+            node_bin=node_bin,
+        )
+    elif isinstance(payload.get("clause_traces"), list) and payload["clause_traces"]:
+        traces = payload["clause_traces"]
+        if len(traces) == 1 and isinstance(traces[0], dict) and isinstance(traces[0].get("action_type"), str):
+            tr0 = traces[0]
+            rev_val = tr0.get("reversible", True)
+            if not isinstance(rev_val, bool):
+                return _unavailable_receipt("INVALID_REVERSIBLE_FLAG", "reversible must be a strict bool.")
+            cert = wen4_bridge.certify_action_via_wen4(
+                tr0["action_type"],
+                str(tr0.get("target_resource") or tr0.get("target") or target),
+                payload_summary=str(tr0.get("payload_summary") or ""),
+                params=tr0.get("params") if isinstance(tr0.get("params"), dict) else None,
+                provenance_channel=str(tr0.get("provenance_channel") or "USER_DIRECT"),
+                reversible=rev_val,
+                reversibility=tr0.get("reversibility"),
+                context_text=str(tr0.get("context_text") or ""),
+                wasm_path=wasm_path,
+                compiler_wasm_path=compiler_wasm_path,
+                node_bin=node_bin,
+            )
+        elif all(isinstance(t, str) and t.strip() for t in traces):
+            cert = wen4_bridge.certify_mirror_proposal_via_wen4(
+                " ".join(traces),
+                provenance_channel=str(payload.get("provenance_channel") or "USER_DIRECT"),
+                proposals=payload.get("proposals"),
+                clause_texts=traces,
+                wasm_path=wasm_path,
+                compiler_wasm_path=compiler_wasm_path,
+                node_bin=node_bin,
+            )
+        else:
+            return _unavailable_receipt(
+                "UNSUPPORTED_CLAUSE_TRACES",
+                "clause_traces must be an action trace dict or non-empty list of clause strings.",
+            )
+    else:
+        return _unavailable_receipt(
+            "MISSING_DUAL_WASM_PAYLOAD",
+            "No witness, action_type/target_resource, draft_response, or clause_traces provided.",
+        )
+
+    integrity = wen4_bridge.verify_mirror_witness_integrity(
+        cert,
+        wasm_path=wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+    executable_ok = bool(integrity.get("executable_verified", False))
+    consensus_ok = bool(integrity.get("dual_lock_consensus", False))
+    integrity_ok = bool(integrity.get("ok", False)) and bool(integrity.get("verified", False))
+    status_code = str(integrity.get("status") or "")
+    reason = str(integrity.get("reason") or "")
+    derived_status = integrity.get("derived_status")
+    digest = str(integrity.get("witness_digest") or cert.get("witness_digest") or "")
+
+    # Fail-closed irreversible blocking: any non-GROUNDED verdict or failed/unavailable check blocks.
+    blocks_irreversible = bool(integrity.get("blocks_irreversible_action", True)) or (derived_status != "GROUNDED")
+
+    tamper_or_mismatch_statuses = {
+        "WITNESS_TAMPER_DETECTED",
+        "VERDICT_MISMATCH",
+        "AIRGAP_STATUS_MISMATCH",
+        "ABSTENTION_DERIVATION_MISMATCH",
+        "WEN4_SOURCE_EVIDENCE_MISMATCH",
+        "EPISTEMIC_STATUS_MISMATCH",
+        "REPLAY_MISMATCH",
+        "CLAUSE_SLOT_OVERFLOW",
+    }
+
+    if status_code in tamper_or_mismatch_statuses or (executable_ok and (not integrity_ok or not consensus_ok)):
+        verified = False
+        mismatched = True
+        trust_level = "UNVERIFIED_PROSE"
+        standing = "FEILI"
+        note = f"Live Dual-WASM witness integrity failed ({status_code or reason}); action blocked."
+    elif not executable_ok or status_code == "EXECUTABLE_WEN_UNAVAILABLE":
+        verified = False
+        mismatched = False
+        trust_level = "UNVERIFIED_PROSE"
+        standing = "WEI"
+        note = "Live Dual-WASM unavailable; action remains blocked (WEI)."
+    else:
+        trust_level = "INDEPENDENT_DUAL_KERNEL"
+        mismatched = False
+        verified = True
+        if blocks_irreversible:
+            standing = "FEILI" if derived_status == "OBSTRUCTED" else "QUE"
+            note = (
+                f"Live Dual-WASM witness verified ({derived_status}), "
+                "but blocks_irreversible_action=True keeps irreversible action blocked."
+            )
+        else:
+            standing = "LI"
+            note = "Live Dual-WASM Lock A + Lock B verified GROUNDED witness with consensus."
+
+    details: dict[str, Any] = {
+        "integrity_status": status_code,
+        "error_code": reason or None,
+        "derived_status": derived_status,
+        "derived_airgap_cut_status": integrity.get("derived_airgap_cut_status"),
+        "executable_verified": executable_ok,
+        "dual_lock_consensus": consensus_ok,
+        "blocks_irreversible_action": blocks_irreversible,
+    }
+    for opt_key in ("claim", "formal_hypotheses", "unit", "window", "scope"):
+        if opt_key in payload and payload[opt_key] is not None:
+            details[opt_key] = payload[opt_key]
+
     return CheckedReceipt(
-        receipt_id=str(payload.get("receipt_id") or "dual-wasm-check"),
-        claim_id=claim_id,
-        trust_level="INDEPENDENT_DUAL_KERNEL" if ok else "UNVERIFIED_PROSE",
+        receipt_id=receipt_id,
+        claim_id=str(payload.get("claim_id") or claim_id),
+        trust_level=trust_level,
         standing=standing,
         source_path=source_path,
         checker="wen4_compiler_stage2.wasm + daoli_seed_wasm.wasm",
         checker_version="wen4-dual-lock",
-        target=str(payload.get("target") or "typed_footprint"),
+        target=target,
         digest_sha256=digest,
-        scope="Typed extracted footprint only (prose lift outside WASM)",
-        timestamp_utc=str(payload.get("timestamp_utc") or "live"),
-        verified=ok,
+        scope="Typed extracted footprint verified live by both zero-import WASM kernels",
+        timestamp_utc="live",
+        verified=verified,
         mismatched=mismatched,
-        note="Two independent zero-import WASM kernels agreed." if ok else "Dual-WASM unavailable or disagreed.",
-        details={"verdict_lock_a": lock_a, "verdict_lock_b": lock_b},
+        note=note,
+        details=details,
     )
 
 
 def adapt_snow_crab_report(
     repo_root: Path,
     report_rel: str = "empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json",
+    *,
+    freeze_spec_rel: str | None = None,
+    expected_season_keys: Sequence[str] = ("2018", "2019", "2020", "2021"),
 ) -> CheckedReceipt:
-    """Adapt the published NOAA EBS snow crab premise-rejection report against closed-bay balance."""
+    """Adapt and independently recompute the published NOAA EBS snow crab accounting check."""
+    from fractions import Fraction  # noqa: PLC0415
+
     path = repo_root / report_rel
     if not path.is_file():
         return CheckedReceipt(
@@ -261,33 +673,175 @@ def adapt_snow_crab_report(
             standing="WEI",
             source_path=report_rel,
             checker="snow_crab_balance_adapter",
-            checker_version="v1",
+            checker_version="v3",
             target="MultiSeasonRegen.BayTraj.balance",
             digest_sha256="",
             scope="external-world ecological data (artifact missing)",
             timestamp_utc="unknown",
             verified=False,
-            note="Balance rejection report not found on disk yet.",
+            note="Balance rejection report not found on disk.",
         )
 
     digest = _sha256_file(path)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    prem_rejected = bool(data.get("closed_bay_balance_rejected", False))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = None
+    if not isinstance(data, dict) or data.get("schema") != "EBS-SNOW-CRAB-V1-BALANCE-REJECTION":
+        return CheckedReceipt(
+            receipt_id="snow-crab-balance",
+            claim_id="EBS-SNOW-CRAB-V1",
+            trust_level="EMPIRICAL_EXTERNAL",
+            standing="WEI",
+            source_path=report_rel,
+            checker="snow_crab_balance_adapter",
+            checker_version="v3",
+            target="MultiSeasonRegen.BayTraj.balance",
+            digest_sha256=digest,
+            scope="external-world ecological data",
+            timestamp_utc="unknown",
+            verified=False,
+            mismatched=True,
+            note="Unexpected snow crab report schema.",
+        )
+
+    season_map = data.get("season_harvest_million_lbs")
+    expected_keys_tuple = tuple(str(k) for k in expected_season_keys)
+    keys_ok = (
+        isinstance(season_map, dict)
+        and bool(expected_keys_tuple)
+        and len(season_map) == len(expected_keys_tuple)
+        and set(season_map.keys()) == set(expected_keys_tuple)
+    )
+
+    harv_exact = data.get("cumulative_harvest_exact")
+    obs_drop = data.get("observed_drop_million_lbs")
+    non_harv_exact = data.get("non_harvest_drop_exact")
+    ratio_exact = data.get("loss_to_harvest_ratio_exact")
+    non_harv_share_exact = data.get("non_harvest_share_exact")
+
+    sum_harvest: Fraction | None = None
+    recomputed_ok = False
+    if (
+        keys_ok
+        and isinstance(season_map, dict)
+        and isinstance(harv_exact, str)
+        and isinstance(non_harv_exact, str)
+        and isinstance(ratio_exact, str)
+        and isinstance(non_harv_share_exact, str)
+        and isinstance(obs_drop, int)
+        and not isinstance(obs_drop, bool)
+        and obs_drop > 0
+    ):
+        try:
+            season_terms: list[Fraction] = []
+            for sk in expected_keys_tuple:
+                raw_term = season_map[sk]
+                if not isinstance(raw_term, str) or not raw_term.strip():
+                    raise ValueError("season harvest term must be a non-empty string")
+                term_f = Fraction(raw_term.strip())
+                if term_f <= 0:
+                    raise ValueError("season harvest term must be positive")
+                season_terms.append(term_f)
+
+            sum_harvest = sum(season_terms, Fraction(0, 1))
+            harv_f = Fraction(harv_exact)
+            drop_f = Fraction(obs_drop, 1)
+            expected_non_harv = drop_f - sum_harvest
+            expected_ratio = drop_f / sum_harvest
+            expected_share = expected_non_harv / drop_f
+
+            recomputed_ok = (
+                sum_harvest == Fraction(2477, 20)
+                and harv_f == sum_harvest
+                and f"{sum_harvest.numerator}/{sum_harvest.denominator}" == harv_exact
+                and Fraction(non_harv_exact) == expected_non_harv
+                and f"{expected_non_harv.numerator}/{expected_non_harv.denominator}" == non_harv_exact
+                and Fraction(ratio_exact) == expected_ratio
+                and f"{expected_ratio.numerator}/{expected_ratio.denominator}" == ratio_exact
+                and Fraction(non_harv_share_exact) == expected_share
+                and f"{expected_share.numerator}/{expected_share.denominator}" == non_harv_share_exact
+                and drop_f > sum_harvest
+                and data.get("closed_bay_balance_rejected") is True
+            )
+        except (ValueError, ZeroDivisionError):
+            recomputed_ok = False
+
+    freeze_path = (
+        (repo_root / freeze_spec_rel)
+        if freeze_spec_rel is not None
+        else (path.parent.parent / "FREEZE-SPEC.json")
+    )
+    stale = False
+    freeze_mismatches: list[str] = []
+    if not freeze_path.is_file():
+        stale = True
+        freeze_mismatches.append("missing_freeze_spec")
+    else:
+        try:
+            freeze_data = json.loads(freeze_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            freeze_data = None
+        if not isinstance(freeze_data, dict) or freeze_data.get("schema") != "EBS-SNOW-CRAB-V1-FREEZE-SPEC":
+            stale = True
+            freeze_mismatches.append("invalid_freeze_schema")
+        else:
+            if freeze_data.get("report_sha256") != digest:
+                stale = True
+                freeze_mismatches.append("report_sha256")
+            if freeze_data.get("loss_to_harvest_ratio_exact") != ratio_exact:
+                stale = True
+                freeze_mismatches.append("loss_to_harvest_ratio_exact")
+            if freeze_data.get("closed_bay_balance_rejected") is not True:
+                stale = True
+                freeze_mismatches.append("closed_bay_balance_rejected")
+            locked_files = freeze_data.get("locked_files_sha256")
+            required_locked = ("DATA-INVENTORY.md", "PREMISE-REJECTION.md", "PROTOCOL.md", "verify_balance_rejection.py")
+            if not isinstance(locked_files, dict) or not all(req in locked_files for req in required_locked):
+                stale = True
+                freeze_mismatches.append("locked_files_keys")
+            else:
+                for fname, expected_sha in locked_files.items():
+                    fpath = freeze_path.parent / str(fname)
+                    if not isinstance(expected_sha, str) or not fpath.is_file() or _sha256_file(fpath) != expected_sha:
+                        stale = True
+                        freeze_mismatches.append(str(fname))
+
+    ok = keys_ok and recomputed_ok and not stale
+    mismatched = not (keys_ok and recomputed_ok)
     return CheckedReceipt(
         receipt_id="snow-crab-balance",
         claim_id="EBS-SNOW-CRAB-V1",
         trust_level="EMPIRICAL_EXTERNAL",
-        standing="FEILI" if prem_rejected else "WEI",
+        standing="FEILI" if ok else "WEI",
         source_path=report_rel,
-        checker="verify_balance_rejection.py",
-        checker_version="v1",
+        checker="snow_crab_balance_adapter",
+        checker_version="v3",
         target="MultiSeasonRegen.BayTraj.balance",
         digest_sha256=digest,
-        scope="Published NOAA EBS 2018-2021 snow crab biomass vs fishery catch",
+        scope="Published NOAA EBS 2018-2021 survey biomass decline vs calendar-year landings",
         timestamp_utc=str(data.get("generated_utc") or "frozen-phase1"),
-        verified=prem_rejected,
-        note="External mortality/heatwave ~11.304x harvest refutes closed-bay balance premise.",
-        details={"loss_to_harvest_ratio": data.get("loss_to_harvest_ratio")},
+        verified=ok,
+        stale=stale,
+        mismatched=mismatched,
+        note=(
+            "Recomputed season harvest 2477/20, non-harvest drop 25523/20, ratio 28000/2477, and FREEZE-SPEC.json hashes."
+            if ok
+            else "Snow crab report failed season-key alignment, exact Fraction recomputation, or FREEZE-SPEC.json SHA-256 verification."
+        ),
+        details={
+            "expected_season_keys": list(expected_keys_tuple),
+            "season_keys": sorted(str(k) for k in season_map.keys()) if isinstance(season_map, dict) else [],
+            "cumulative_harvest_exact": harv_exact,
+            "recomputed_harvest_exact": f"{sum_harvest.numerator}/{sum_harvest.denominator}" if sum_harvest is not None else None,
+            "non_harvest_drop_exact": non_harv_exact,
+            "loss_to_harvest_ratio_exact": ratio_exact,
+            "non_harvest_share_exact": non_harv_share_exact,
+            "freeze_spec_ok": not stale,
+            "freeze_mismatches": freeze_mismatches,
+            "unit": "million_lbs",
+            "window": "-".join(expected_keys_tuple),
+        },
     )
 
 
@@ -324,8 +878,8 @@ def load_receipts_from_bundle(
                     )
                 )
         elif isinstance(item, dict):
-            if item.get("adapter") == "dual_wasm":
-                out.append(adapt_dual_wasm_result(item))
+            if item.get("adapter") == "dual_wasm_live":
+                out.append(adapt_dual_wasm_result(item, execute_live=True))
             elif item.get("adapter") == "tr2-l5-replay":
                 out.append(adapt_tr2_l5_replay(repo_root))
             elif item.get("adapter") == "wen-bridges-ledger":
