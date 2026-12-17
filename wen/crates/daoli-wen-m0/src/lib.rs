@@ -44,7 +44,8 @@ pub use genesis::{
     TransitionEnv,
 };
 pub use reality::{
-    EmpiricalReceipt, GroundedStore, GroundedVerdict, RealityError, ReceiptFailure,
+    ActualState, DomainOp, DomainRule, DomainSpec, DomainVal, DomainWitness, EmpiricalReceipt,
+    GroundedStore, GroundedVerdict, RealityError, ReceiptFailure,
 };
 pub use receipt_io::{
     parse_alt_entries, parse_exact_rational, parse_hex_32, parse_quad_draft_json,

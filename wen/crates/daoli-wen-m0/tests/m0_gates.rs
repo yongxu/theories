@@ -6,9 +6,10 @@ use std::path::Path;
 
 use daoli_wen_m0::{
     check_bandwidth_capacity, discover_operator, earns_coalescence, prior_hash_of_items,
-    AlphabetSymmetry, CoordFocusAgent, CoverPatch, CoverSite, EmpiricalReceipt, FocusVerdict,
-    GenesisOutcome, GroundedStore, GroundedVerdict, GroundingGate, OperatorLibrary,
-    ReceiptFailure, ScopeError, SerialTurn, StreamVerdict, TransitionEnv, WorldCell,
+    ActualState, AlphabetSymmetry, CoordFocusAgent, CoverPatch, CoverSite, DomainOp, DomainRule,
+    DomainSpec, DomainVal, DomainWitness, EmpiricalReceipt, FocusVerdict, GenesisOutcome,
+    GroundedStore, GroundedVerdict, GroundingGate, OperatorLibrary, ReceiptFailure, ScopeError,
+    SerialTurn, StreamVerdict, TransitionEnv, WorldCell,
 };
 use daoli_wen_skin::Skin;
 use daoli_wen_ti::Fuel;
@@ -805,6 +806,236 @@ fn reality_missing_premise_returns_wei_with_obligations() {
         }
         other => panic!("expected Wei, got {:?}", other),
     }
+}
+
+fn stock_bay_state(floor: i64, open_bay: bool, init_stock: i64) -> ActualState {
+    let mut m = BTreeMap::new();
+    m.insert("floor".to_string(), DomainVal::Int(floor));
+    m.insert("open_bay".to_string(), DomainVal::Bool(open_bay));
+    m.insert("init_stock".to_string(), DomainVal::Int(init_stock));
+    ActualState(m)
+}
+
+fn stock_bay_domain(witness: ActualState) -> DomainSpec {
+    DomainSpec {
+        domain_id: "EBS-BAY-V1".to_string(),
+        rules: vec![
+            DomainRule {
+                field: "floor".to_string(),
+                op: DomainOp::Ge,
+                value: Some(DomainVal::Int(0)),
+            },
+            DomainRule {
+                field: "open_bay".to_string(),
+                op: DomainOp::Eq,
+                value: Some(DomainVal::Bool(true)),
+            },
+            DomainRule {
+                field: "init_stock".to_string(),
+                op: DomainOp::GeField("floor".to_string()),
+                value: None,
+            },
+        ],
+        non_empty_witness: witness,
+    }
+}
+
+fn load_verified_timing_store() -> (GroundedStore, Fuel) {
+    let (mut gs, fuel) = load_timing_store();
+    for pname in ["甲", "甲起", "甲规", "甲末"] {
+        gs.attach_receipt(pname, EmpiricalReceipt::Verified { digest: [7u8; 32] })
+            .unwrap();
+    }
+    (gs, fuel)
+}
+
+#[test]
+fn reality_domain_valid_state_and_verified_receipts_yields_grounded_ding() {
+    let (mut gs, mut fuel) = load_verified_timing_store();
+    let domain = stock_bay_domain(stock_bay_state(0, true, 10));
+    let actual = stock_bay_state(0, true, 5);
+    let witness = DomainWitness {
+        domain_digest: domain.digest(),
+        actual_state_digest: actual.digest(),
+    };
+    match gs
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &domain,
+            &actual,
+            &witness,
+            &mut fuel,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::GroundedDing { used_posits, .. } => assert_eq!(used_posits.len(), 4),
+        other => panic!("expected GroundedDing, got {:?}", other),
+    }
+}
+
+#[test]
+fn reality_domain_init_stock_below_floor_reopens_to_que_even_with_valid_receipts_and_digests() {
+    let (mut gs, mut fuel) = load_verified_timing_store();
+    let domain = stock_bay_domain(stock_bay_state(0, true, 10));
+    // `floor=0`, `open_bay=true`, `init_stock=-1 < floor` with valid digest + valid Wall::YAN receipts.
+    let actual = stock_bay_state(0, true, -1);
+    let witness = DomainWitness {
+        domain_digest: domain.digest(),
+        actual_state_digest: actual.digest(),
+    };
+    match gs
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &domain,
+            &actual,
+            &witness,
+            &mut fuel,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::ReopenedQue { failed_items, .. } => {
+            assert_eq!(failed_items.len(), 1);
+            assert!(matches!(
+                &failed_items[0].1,
+                ReceiptFailure::DomainViolation { reason } if reason.contains("init_stock")
+            ));
+        }
+        other => panic!("expected ReopenedQue(DomainViolation), got {:?}", other),
+    }
+}
+
+#[test]
+fn reality_domain_vacuous_or_invalid_witness_reopens_to_que() {
+    let (mut gs, mut fuel) = load_verified_timing_store();
+    let actual = stock_bay_state(0, true, 5);
+
+    // Empty `non_empty_witness` rejected as vacuous.
+    let empty_witness_domain = stock_bay_domain(ActualState::default());
+    let w1 = DomainWitness {
+        domain_digest: empty_witness_domain.digest(),
+        actual_state_digest: actual.digest(),
+    };
+    match gs
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &empty_witness_domain,
+            &actual,
+            &w1,
+            &mut fuel,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::ReopenedQue { failed_items, .. } => {
+            assert!(failed_items
+                .iter()
+                .any(|(_, f)| matches!(f, ReceiptFailure::DomainViolation { .. })));
+        }
+        other => panic!("expected ReopenedQue on empty witness, got {:?}", other),
+    }
+
+    // Unsatisfied `non_empty_witness` (`open_bay = false`) also rejected.
+    let bad_witness_domain = stock_bay_domain(stock_bay_state(0, false, 5));
+    let w2 = DomainWitness {
+        domain_digest: bad_witness_domain.digest(),
+        actual_state_digest: actual.digest(),
+    };
+    match gs
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &bad_witness_domain,
+            &actual,
+            &w2,
+            &mut fuel,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::ReopenedQue { failed_items, .. } => {
+            assert!(failed_items
+                .iter()
+                .any(|(_, f)| matches!(f, ReceiptFailure::DomainViolation { .. })));
+        }
+        other => panic!("expected ReopenedQue on invalid witness, got {:?}", other),
+    }
+}
+
+#[test]
+fn reality_domain_tampered_digest_reopens_to_que_and_preserves_receipt_failures() {
+    let (mut gs, mut fuel) = load_verified_timing_store();
+    let domain = stock_bay_domain(stock_bay_state(0, true, 10));
+    let actual = stock_bay_state(0, true, 5);
+    let tampered = DomainWitness {
+        domain_digest: [0xAA; 32],
+        actual_state_digest: [0xBB; 32],
+    };
+    match gs
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &domain,
+            &actual,
+            &tampered,
+            &mut fuel,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::ReopenedQue { failed_items, .. } => {
+            assert_eq!(failed_items.len(), 2);
+            assert!(failed_items
+                .iter()
+                .all(|(_, f)| matches!(f, ReceiptFailure::DomainViolation { .. })));
+        }
+        other => panic!("expected ReopenedQue on tampered digest, got {:?}", other),
+    }
+
+    // Also verify `ReopenedQue` from missing Wall::YAN receipt appends domain violation without dropping it.
+    let (mut gs_missing, mut fuel2) = load_timing_store();
+    match gs_missing
+        .ask_grounded_in_domain(
+            "判同",
+            4,
+            &["甲", "甲起", "甲规", "甲末"],
+            &domain,
+            &actual,
+            &tampered,
+            &mut fuel2,
+        )
+        .unwrap()
+    {
+        GroundedVerdict::ReopenedQue { failed_items, .. } => {
+            assert!(failed_items.iter().any(|(_, f)| *f == ReceiptFailure::MissingReceipt));
+            assert!(failed_items
+                .iter()
+                .any(|(_, f)| matches!(f, ReceiptFailure::DomainViolation { .. })));
+        }
+        other => panic!("expected ReopenedQue preserving both failures, got {:?}", other),
+    }
+}
+
+#[test]
+fn reality_unused_binders_audit_via_dong_usage() {
+    let extra_wenz = r#"
+(子 UNUSED-BINDER-AUDIT|"闲置束缚审查"|"UnusedBinderAudit"
+(出 用 透 闲境真|u_prop (理) ([x : 然否]) : 理境 := (然真 x))
+(出 律 藏 含闲律|with_unused (理) ([x : 然否] [idle : 然否] [u : (闲境真 x)]) : (闲境真 x) := u)
+)
+"#;
+    let mut gs = GroundedStore::new();
+    let mut fuel = Fuel::new(50_000_000);
+    gs.admit_wenz(BOOTSTRAP_LOGIC, Skin::Zh, &mut fuel).unwrap();
+    gs.admit_wenz(TIMING_FIXTURE, Skin::Zh, &mut fuel).unwrap();
+    gs.admit_wenz(extra_wenz, Skin::Zh, &mut fuel).unwrap();
+
+    assert!(gs.unused_binders("判同", 4, &mut fuel).unwrap().is_empty());
+    assert_eq!(gs.unused_binders("含闲律", 3, &mut fuel).unwrap(), vec![1]);
 }
 
 #[test]

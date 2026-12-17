@@ -11,16 +11,19 @@
 //! - Never discards alternative answers when `answers.len() > 1` (`P1-1` closed).
 
 use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use daoli_wen_dong::situation::{ask, support};
+use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{
     telescope, Checked, DongError, ItemAt, Limits, Pool, Refusal, Situation, Split, Verdict,
     WenStore,
 };
 use daoli_wen_li::WenLiLaw;
 use daoli_wen_skin::{admit_source, Skin, SkinError, SkinSideTable};
+use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{Fuel, Store, Wall};
 
 use crate::focusing::prior_hash_of_items;
@@ -89,6 +92,101 @@ pub enum ReceiptFailure {
     UngroundedNonYanWall {
         wall_bits: u8,
     },
+    DomainViolation { reason: String },
+}
+
+/// Exact integer/boolean value for `actual_state ∈ D` grounding (`no_std`, zero floats).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DomainVal { Int(i64), Bool(bool) }
+
+/// Field constraint operator in [`DomainRule`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum DomainOp { Eq, Gt, Ge, Le, GeField(String), LeField(String) }
+
+/// Single rule constraining a field in [`ActualState`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DomainRule { pub field: String, pub op: DomainOp, pub value: Option<DomainVal> }
+
+/// Observed state fields in canonical `BTreeMap` key order.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ActualState(pub BTreeMap<String, DomainVal>);
+
+/// Admitted domain `D` paired with a concrete non-empty witness state.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DomainSpec {
+    pub domain_id: String,
+    pub rules: Vec<DomainRule>,
+    pub non_empty_witness: ActualState,
+}
+
+/// Digest pair binding a [`DomainSpec`] and [`ActualState`] to a query.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DomainWitness { pub domain_digest: [u8; 32], pub actual_state_digest: [u8; 32] }
+
+fn hash_str(h: &mut Sha256, s: &str) { h.update(&(s.len() as u64).to_le_bytes()); h.update(s.as_bytes()); }
+
+fn hash_val(h: &mut Sha256, v: &DomainVal) {
+    match v {
+        DomainVal::Int(n) => { h.update(&[1]); h.update(&n.to_le_bytes()); }
+        DomainVal::Bool(b) => h.update(&[2, u8::from(*b)]),
+    }
+}
+
+impl ActualState {
+    pub fn digest(&self) -> [u8; 32] {
+        let mut h = Sha256::new();
+        h.update(b"M0_ACTUAL_STATE_V1");
+        h.update(&(self.0.len() as u64).to_le_bytes());
+        for (k, v) in &self.0 { hash_str(&mut h, k); hash_val(&mut h, v); }
+        h.finalize()
+    }
+}
+
+impl DomainSpec {
+    pub fn digest(&self) -> [u8; 32] {
+        let mut h = Sha256::new();
+        h.update(b"M0_DOMAIN_SPEC_V1");
+        hash_str(&mut h, &self.domain_id);
+        h.update(&(self.rules.len() as u64).to_le_bytes());
+        for r in &self.rules {
+            hash_str(&mut h, &r.field);
+            let (tag, rhs): (u8, Option<&str>) = match &r.op {
+                DomainOp::Eq => (0, None), DomainOp::Gt => (1, None), DomainOp::Ge => (2, None),
+                DomainOp::Le => (3, None), DomainOp::GeField(s) => (4, Some(s)), DomainOp::LeField(s) => (5, Some(s)),
+            };
+            h.update(&[tag]);
+            if let Some(s) = rhs { hash_str(&mut h, s); }
+            match &r.value { None => h.update(&[0]), Some(v) => { h.update(&[1]); hash_val(&mut h, v); } }
+        }
+        h.update(&self.non_empty_witness.digest());
+        h.finalize()
+    }
+
+    pub fn eval_state(&self, state: &ActualState) -> Result<(), String> {
+        if self.rules.is_empty() { return Err(format!("domain '{}' has no rules", self.domain_id)); }
+        for r in &self.rules {
+            let lhs = state.0.get(&r.field).ok_or_else(|| format!("missing field '{}'", r.field))?;
+            let ok = match (&r.op, lhs, r.value) {
+                (DomainOp::Eq, DomainVal::Int(a), Some(DomainVal::Int(b))) => *a == b,
+                (DomainOp::Eq, DomainVal::Bool(a), Some(DomainVal::Bool(b))) => *a == b,
+                (DomainOp::Gt, DomainVal::Int(a), Some(DomainVal::Int(b))) => *a > b,
+                (DomainOp::Ge, DomainVal::Int(a), Some(DomainVal::Int(b))) => *a >= b,
+                (DomainOp::Le, DomainVal::Int(a), Some(DomainVal::Int(b))) => *a <= b,
+                (DomainOp::GeField(rhs) | DomainOp::LeField(rhs), DomainVal::Int(a), None) => {
+                    let Some(DomainVal::Int(b)) = state.0.get(rhs) else { return Err(format!("missing int rhs '{}'", rhs)); };
+                    if matches!(r.op, DomainOp::GeField(_)) { *a >= *b } else { *a <= *b }
+                }
+                _ => return Err(format!("incompatible rule on '{}'", r.field)),
+            };
+            if !ok { return Err(format!("rule failed on '{}'", r.field)); }
+        }
+        Ok(())
+    }
+
+    pub fn check_witness_non_empty(&self) -> Result<(), String> {
+        if self.non_empty_witness.0.is_empty() { return Err(format!("domain '{}' empty witness", self.domain_id)); }
+        self.eval_state(&self.non_empty_witness)
+    }
 }
 
 /// Result of asking a law in a `GroundedStore` with full cone wall & empirical receipt auditing.
@@ -309,5 +407,43 @@ impl GroundedStore {
                 name: other.name().to_string(),
             }),
         }
+    }
+
+    /// Ask `law_name` while enforcing `actual_state ∈ domain` and digest-bound `witness`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn ask_grounded_in_domain(
+        &mut self, law_name: &str, split_at: usize, posit_names: &[&str],
+        domain: &DomainSpec, actual_state: &ActualState, witness: &DomainWitness, fuel: &mut Fuel,
+    ) -> Result<GroundedVerdict, RealityError> {
+        let law_at = self.resolve(law_name)?;
+        let mut reasons = Vec::new();
+        if let Err(e) = domain.check_witness_non_empty() { reasons.push(e); }
+        if witness.domain_digest != domain.digest() { reasons.push("domain_digest mismatch".to_string()); }
+        if witness.actual_state_digest != actual_state.digest() { reasons.push("actual_state_digest mismatch".to_string()); }
+        if let Err(e) = domain.eval_state(actual_state) { reasons.push(e); }
+        let verdict = self.ask_grounded(law_name, split_at, posit_names, fuel)?;
+        if reasons.is_empty() { return Ok(verdict); }
+        let mut extra: Vec<(ItemAt, ReceiptFailure)> =
+            reasons.into_iter().map(|reason| (law_at, ReceiptFailure::DomainViolation { reason })).collect();
+        match verdict {
+            GroundedVerdict::GroundedDing { checked, .. } =>
+                Ok(GroundedVerdict::ReopenedQue { inner_checked: checked, failed_items: extra }),
+            GroundedVerdict::ReopenedQue { inner_checked, mut failed_items } => {
+                failed_items.append(&mut extra);
+                Ok(GroundedVerdict::ReopenedQue { inner_checked, failed_items })
+            }
+            other => Ok(other),
+        }
+    }
+
+    /// Audit unused telescope binders via `daoli_wen_dong::usage`.
+    ///
+    /// Structural boundary: `daoli-wen-ti` (`Store`/`Zi`) is logic-blind (no syntax or binders),
+    /// whereas `daoli_wen_dong::{usage, Pool::shape}` reads `Zi::nodes` for `Shown`/`Hidden` items
+    /// (`Posited` or η-short suffixes `>= bound` have no body binders to inspect).
+    pub fn unused_binders(&mut self, item_name: &str, split_at: usize, fuel: &mut Fuel) -> Result<Vec<usize>, RealityError> {
+        let at = self.resolve(item_name)?;
+        let u = usage(self.store.view(), &mut self.pool, at, Split::At(split_at), fuel)?;
+        Ok(u.unused())
     }
 }
