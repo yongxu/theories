@@ -2839,7 +2839,7 @@ class TestShengshengThermometer(unittest.TestCase):
             trust_level="INDEPENDENT_DUAL_KERNEL",
             standing="LI",
             source_path="mirror/wen4_bridge.py",
-            checker="wen4_compiler_stage2.wasm + daoli_seed_wasm.wasm",
+            checker="daoli_verdict_wasm.wasm + daoli_seed_wasm.wasm",
             checker_version="wen4-dual-lock",
             target="Dao.Core.Unit.bodyLargest",
             digest_sha256="deadbeef",

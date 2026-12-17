@@ -57,14 +57,14 @@ jobs:
           echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
       - name: Verify Rust crates (default production + diff-ref parity)
         run: |
-          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab
+          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab -p daoli-verdict-wasm
           cargo test --manifest-path wen/Cargo.toml -p daoli-cgg
           cargo test --manifest-path wen/Cargo.toml -p daoli-cgg --features diff-ref
-      - name: Build 7 zero-import zero-float WASM crates from source (all that wen/web/copy_wasm.mjs requires)
+      - name: Build 8 zero-import zero-float WASM crates from source (all that wen/web/copy_wasm.mjs requires)
         run: |
           cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
             -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-            -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
+            -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
       - name: Verify fresh kernel K-ATK, 3-stage self-hosting & assemble wen/web/dist (preserving frozen kernel)
         run: |
           node --no-maglev wen/tests/test_kernel_wasm.mjs
@@ -122,10 +122,10 @@ jobs:
         with:
           name: wen-web-dist
           path: wen/web/dist
-      - name: Verify required dual-WASM artifacts present (daoli_seed + wen4_compiler_stage2)
+      - name: Verify required dual-WASM artifacts present (daoli_seed + daoli_verdict)
         run: |
           test -s wen/web/dist/daoli_seed_wasm.wasm
-          test -s wen/web/dist/wen4_compiler_stage2.wasm
+          test -s wen/web/dist/daoli_verdict_wasm.wasm
       - name: Run Open Mirror unit test suite
         run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
       - name: Run migrated empirical/mirror unit suites (SM1, Phase-2, EX8-PARA-v3, EX8-PARA-v4)

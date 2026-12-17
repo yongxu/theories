@@ -648,7 +648,7 @@ def adapt_dual_wasm_result(
         trust_level=trust_level,
         standing=standing,
         source_path=source_path,
-        checker="wen4_compiler_stage2.wasm + daoli_seed_wasm.wasm",
+        checker="daoli_verdict_wasm.wasm + daoli_seed_wasm.wasm",
         checker_version="wen4-dual-lock",
         target=target,
         digest_sha256=digest,
