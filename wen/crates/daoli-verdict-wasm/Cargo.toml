@@ -1,0 +1,11 @@
+[package]
+name = "daoli-verdict-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure zero-import, zero-float wasm32 Lock A verdict & WireNodeCert micro-kernel"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]

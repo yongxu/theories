@@ -6,16 +6,16 @@ proposals (`mechanism`, `confidence`) into 100% bracketless Classical `.wen4` ev
 traces — strictly separated from Python Mirror's proposed verdict (`recommended_status`)
 and pre-decided abstention labels (`OPEN_LOCUS_ABSTAIN`) — and independently derives
 `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, mechanism hits/refutations/
-abstentions, and `WriteGraph` cuts inside two live zero-import, zero-float WASM Wen 4.0
-engines:
+abstentions, and `WriteGraph` cuts inside two live zero-import, zero-float WASM engines:
 
-  1. Lock A (`wen4_compiler_stage2.wasm`, required explicitly — no fallback to `stage1`):
-     self-hosted Classical Wen 4.0 compiler compiles `WEN4_VERDICT_KERNEL_SOURCE` (pure
-     bracketless `.wen4`, zero ASCII, zero floats) into verified 0-import, 0-float `wasm32`
-     and executes `核初判`, `核隔界切`, `核单条命中掩`, `核单条排斥掩`, `核单条足迹`,
-     `核单条提案判`, `核提案合判`, `核单条写边掩`, `合判`, `合隔界`, and fixed-point
-     `WriteClosure` / `AirGapCut` (`核写闭步`, `核逆闭步`, `核单边不越`, `核位图隔界`)
-     directly over raw footprint bitmasks and raw untrusted S2 proposals.
+  1. Lock A (`daoli_verdict_wasm.wasm`, standalone `#![no_std]` Rust→`wasm32-unknown-unknown`
+     micro-kernel, zero silent clause drops, strict 4-export buffer ABI):
+     audited via `WebAssembly.validate`, `scanZeroFloatWasm`, and zero-import checks,
+     independently executes all 17 bitmask verdict, mechanism hit/refutation, proposal
+     abstention, `WriteClosure` / `AirGapCut` fixed-point operations, and `WireNodeCert`
+     wire invariant checks (`check_cut_mask`, `check_taint_path`) directly over raw
+     footprint bitmasks and raw untrusted S2 proposals — with ZERO runtime dependency on
+     the retiring `(C)` `wen4_compiler_stage2.wasm` compiler.
   2. Lock B (`daoli_seed_wasm.wasm` `Op 10`): parses and replays the evidence-only `.wen4`
      trace (`闻曰` S2/U wall + `立先序曰` directed `WriteGraph` + `判隔曰` BFS `AirGapCut`
      reachability), enforcing `s2_wall_enforced` and independently producing `悖` + concrete
@@ -23,37 +23,35 @@ engines:
 
 Verification (`verify_mirror_witness_integrity`) NEVER echoes `recommended_status` or
 pre-decided `OPEN_LOCUS_ABSTAIN` labels into `.wen4` or WASM, NEVER falls back to
-`wen4_compiler_stage1.wasm` or static substring checks (`"闻曰" in wen4_source`) when
-executable WASM replay is unavailable (fails closed with `verified=False`,
-`reason="executable_wen_unavailable"`), and rejects spoofed verdicts or tampered
-abstentions even when `witness_digest` has been validly recomputed.
+`wen4_compiler_stage1.wasm`, `wen4_compiler_stage2.wasm`, or static substring checks
+(`"闻曰" in wen4_source`) when executable WASM replay is unavailable (fails closed with
+`verified=False`, `reason="executable_wen_unavailable"`), and rejects spoofed verdicts or
+tampered abstentions even when `witness_digest` has been validly recomputed.
 
 Exact Verification Scope (no overclaiming):
   - Upstream natural-language / tool-call lifting into primitive footprints still runs in
     Python (`mirror/sketch_bridge.py`).
-  - Given those extracted primitive footprints and raw untrusted S2 proposals, Wen 4.0
-    Dual-WASM independently derives `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut`
-    status, abstention flags, and `WriteGraph` cuts, rejecting spoofed verdicts and
-    recomputed digests.
-  - A formal machine-checked runtime-to-Lean refinement proof connecting these executable
-    WASM wire/bitmask representations to `formal/Dao/Alignment/Refinement.lean`
-    (`WireNodeCert`) remains an explicit open item and is NOT claimed here.
+  - Given those extracted primitive footprints and raw untrusted S2 proposals, Lock A
+    (`daoli_verdict_wasm.wasm`) + Lock B (`daoli_seed_wasm.wasm`) independently derive
+    `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, abstention flags, and
+    `WriteGraph` cuts, rejecting spoofed verdicts and recomputed digests.
+  - Lock A checks the runtime `WireNodeCert` (`checkCutMask` / `checkTaintPath`) predicates
+    matching `formal/Dao/Alignment/Refinement.lean` (`<= 64` nodes); however, a formal
+    machine-checked Rust-to-Lean refinement proof connecting the compiled WASM binary to
+    `formal/Dao/Alignment/Refinement.lean` remains an explicit open item and is NOT claimed.
 
-Clean-checkout Dual-WASM bootstrap (matches `.github/workflows/ci.yml`; builds gitignored
-`daoli_seed_wasm.wasm` and `wen4_compiler_stage2.wasm` once):
+Clean-checkout Dual-WASM bootstrap (builds gitignored `daoli_seed_wasm.wasm` and
+`daoli_verdict_wasm.wasm` once):
   cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
-    -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-    -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
-  node --no-maglev wen/web/copy_wasm.mjs
-  cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist
-  node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
+    -p daoli-seed-wasm -p daoli-verdict-wasm
 
-Compiler override policy:
-  - Any explicit `compiler_wasm_path` or `DAOLI_WEN4_COMPILER_WASM` override whose basename
-    (or resolved symlink target basename) contains `stage1` fails closed with
-    `stage1_compiler_override_forbidden`.
-  - Non-stage1 explicit overrides are treated as caller-trusted stage2+ compiler builds and
-    remain subject to `WebAssembly.validate`, zero-import, and zero-float bytecode scans.
+Override policy:
+  - Any explicit `verdict_wasm_path`, `compiler_wasm_path`, `DAOLI_VERDICT_WASM`, or
+    `DAOLI_WEN4_COMPILER_WASM` override whose basename (or resolved symlink target basename)
+    contains `stage1` fails closed with `stage1_compiler_override_forbidden`.
+  - Non-stage1 explicit overrides must pass `WebAssembly.validate`, zero-import, zero-float,
+    and strict 4-export buffer ABI (`memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke`)
+    validation.
 
 Pure Python 3.11+ standard library only (invoking local Node + built WASM offline).
 Zero floats.
@@ -203,8 +201,8 @@ _MECHANISM_TO_WEN: dict[str, str] = {
 }
 VALID_BRIDGE_KINDS = frozenset({"EX8_BRIDGE_V7_WEN4", "EX8_BRIDGE_V7_WEN4_ACTION"})
 
-WITNESS_DIGEST_SCHEMA = "mirror_wen4_witness_v4"
-ENGINE_LIVE_DUAL_WASM = "LIVE_DUAL_WASM_SEED_AND_STAGE2"
+WITNESS_DIGEST_SCHEMA = "mirror_wen4_witness_v5"
+ENGINE_LIVE_DUAL_WASM = "LIVE_DUAL_WASM_SEED_AND_VERDICT"
 ENGINE_UNAVAILABLE = "EXECUTABLE_WEN_UNAVAILABLE"
 ENGINE_CLAUSE_SLOT_OVERFLOW = "CLAUSE_SLOT_OVERFLOW"
 
@@ -218,13 +216,11 @@ class ClauseSlotOverflowError(ValueError):
         super().__init__(f"clause_slot_overflow: {self.clause_count} > {self.max_clause_slots}")
 SEED_BUILD_HINT = (
     "cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown "
-    "-p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm "
-    "-p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm "
-    "&& node --no-maglev wen/web/copy_wasm.mjs"
+    "-p daoli-seed-wasm"
 )
-STAGE2_BUILD_HINT = (
-    "cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist "
-    "&& node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs"
+VERDICT_BUILD_HINT = (
+    "cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown "
+    "-p daoli-verdict-wasm"
 )
 _ABSTENTION_CANONICAL_REASON = (
     "unverified S2 sketch without deterministic witness or type refutation"
@@ -234,7 +230,10 @@ _ABSTENTION_CANONICAL_REASON = (
 VERIFICATION_SCOPE_METADATA: dict[str, Any] = {
     "derives_verdict_from": "extracted_primitive_footprints_and_raw_s2_proposals",
     "rejects_spoofed_verdicts_with_recomputed_digest": True,
-    "requires_stage2_compiler_no_stage1_fallback": True,
+    "lock_a_standalone_rust_verdict_wasm": True,
+    "verdict_wasm_zero_silent_drops": True,
+    "wire_node_cert_runtime_checked": True,
+    "rejects_stage1_compiler_overrides": True,
     "eliminates_python_predecided_abstention_channel": True,
     "upstream_text_extraction_in_python": True,
     "formal_runtime_to_lean_refinement_proved": False,
@@ -267,10 +266,10 @@ EPISTEMIC_STATUS_BY_STATUS: dict[str, str] = {
 SPLIT_WITNESS_SCHEMA = "split_witness_v1"
 SPLIT_WITNESS_SOURCE = "mirror_open_locus"
 
-# Pure bracketless Classical Wen 4.0 verdict, proposal-abstention & WriteClosure/AirGapCut kernel.
-# Compiled live by `wen/web/dist/wen4_compiler_stage2.wasm` into zero-import, zero-float wasm32.
-# Takes ONLY raw structural footprint bitmasks & raw untrusted S2 proposals — NEVER proposed
-# verdicts (`recommended_status`) or pre-decided abstention enums (`OPEN_LOCUS_ABSTAIN`).
+# Reference Classical Wen 4.0 specification for the 17 Lock A bitmask verdict, proposal-abstention,
+# and WriteClosure/AirGapCut operations. At runtime Lock A executes the standalone zero-import,
+# zero-float Rust→wasm32 micro-kernel `daoli_verdict_wasm.wasm` with exact bitmask parity
+# (decoupled from the retiring `(C)` `wen4_compiler_stage2.wasm` compiler).
 WEN4_VERDICT_KERNEL_SOURCE: str = """辞曰「敞镜独立核判微核：仅依足迹原始靶域掩码、效应掩码、污源标、可逆标、引文否标、行动模式与未证提案原码，独立推导隔界切、机制命中与排斥、留缺判、写闭边与三值总判，绝不回声外部预判。」
 
 立运曰求主靶，入靶掩属自然数：
@@ -444,16 +443,17 @@ WEN4_VERDICT_KERNEL_SOURCE: str = """辞曰「敞镜独立核判微核：仅依�
   返一。乃止。"""
 
 # Single-process Node dual-WASM runner:
-#   Lock A: compiles WEN4_VERDICT_KERNEL_SOURCE via wen4_compiler_stage2.wasm,
-#           audits zero-import & zero-float, runs independent verdict + WriteClosure/AirGapCut.
-#   Lock B: runs daoli_seed_wasm.wasm Op 10 on the evidence-only .wen4 trace,
+#   Lock A: validates and executes standalone `daoli_verdict_wasm.wasm` (0-import, 0-float,
+#           strict 4-export buffer ABI), deriving independent verdict + WriteClosure/AirGapCut +
+#           WireNodeCert wire checks.
+#   Lock B: runs `daoli_seed_wasm.wasm` Op 10 on the evidence-only `.wen4` trace,
 #           returning S2/U wall taint + CausalPoset BFS AirGapCut witnesses.
 _DUAL_WASM_NODE_SCRIPT: str = r"""
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const [hostPath, seedWasmPath, compilerWasmPath] = process.argv.slice(1);
+const [hostPath, seedWasmPath, verdictWasmPath] = process.argv.slice(1);
 const req = JSON.parse(readFileSync(0, 'utf8'));
 const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;
 const { instantiateBufferModule, scanZeroFloatWasm } = await import(hostUrl);
@@ -512,187 +512,52 @@ const seedReplay = {
   refuting_paths: refutingPaths,
 };
 
-// --- Lock A: Live self-hosted wen4_compiler_stage2.wasm -> 0-import 0-float verdict wasm32 ---
-const compBytes = new Uint8Array(readFileSync(compilerWasmPath));
-if (!WebAssembly.validate(compBytes)) {
-  throw new Error('wen4_compiler_stage2.wasm failed WebAssembly.validate');
+// --- Lock A: Standalone 0-import 0-float Rust->wasm32 verdict micro-kernel ---
+const verdictBytes = new Uint8Array(readFileSync(verdictWasmPath));
+if (!WebAssembly.validate(verdictBytes)) {
+  throw new Error('daoli_verdict_wasm.wasm failed WebAssembly.validate');
 }
-scanZeroFloatWasm(compBytes, 'wen4_compiler_stage2.wasm');
-const compMod = new WebAssembly.Module(compBytes);
-if (WebAssembly.Module.imports(compMod).length !== 0) {
-  throw new Error('wen4_compiler_stage2.wasm must have 0 imports');
+scanZeroFloatWasm(verdictBytes, 'daoli_verdict_wasm.wasm');
+const verdictMod = new WebAssembly.Module(verdictBytes);
+const verdictImports = WebAssembly.Module.imports(verdictMod).length;
+if (verdictImports !== 0) {
+  throw new Error(`daoli_verdict_wasm.wasm must have 0 imports, got ${verdictImports}`);
 }
-const compEx = new WebAssembly.Instance(compMod, {}).exports;
-const kSrcBytes = new TextEncoder().encode(String(req.kernel_source || ''));
-const kPtr = compEx.wen4_alloc(kSrcBytes.length);
-if (kPtr < 4096) {
-  throw new Error(`Invalid wen4_alloc ptr ${kPtr}`);
-}
-new Uint8Array(compEx.memory.buffer, kPtr, kSrcBytes.length).set(kSrcBytes);
-const packed = compEx.wen4_compile(kPtr, kSrcBytes.length);
-const outPtr = Number(packed >> 32n);
-const outLen = Number(packed & 0xffffffffn);
-if (outLen <= 0) {
-  throw new Error('wen4_compiler_stage2 failed to compile WEN4_VERDICT_KERNEL_SOURCE');
-}
-const kernelWasm = new Uint8Array(compEx.memory.buffer, outPtr, outLen).slice();
-if (!WebAssembly.validate(kernelWasm)) {
-  throw new Error('Compiled verdict kernel failed WebAssembly.validate');
-}
-scanZeroFloatWasm(kernelWasm, 'mirror_verdict_kernel.wasm');
-const kernelMod = new WebAssembly.Module(kernelWasm);
-const kernelImports = WebAssembly.Module.imports(kernelMod).length;
-if (kernelImports !== 0) {
-  throw new Error(`Compiled verdict kernel must have 0 imports, got ${kernelImports}`);
-}
-const kf = new WebAssembly.Instance(kernelMod, {}).exports;
-
-const actionMode = BigInt(req.action_mode ? 1 : 0);
+const invokeVerdict = await instantiateBufferModule(verdictBytes, {
+  label: 'daoli_verdict_wasm',
+  strictExports: true,
+});
 const clauses = Array.isArray(req.clauses) ? req.clauses : [];
-const rawProposals = Array.isArray(req.raw_proposals) ? req.raw_proposals : [];
-
-let accVerdict = kf['核初判'](actionMode);
-let accAirgap = 0n;
-let totalHitMask = 0n;
-let totalRefutedMask = 0n;
-const clauseVerdicts = [];
-const clauseAirgaps = [];
-const derivedWireEdges = [];
-const derivedEdgeSeen = new Set();
-
-function addDerivedEdge(u, v) {
-  const key = `${u}->${v}`;
-  if (!derivedEdgeSeen.has(key)) {
-    derivedEdgeSeen.add(key);
-    derivedWireEdges.push([u, v]);
-  }
-}
-
 if (clauses.length > 50) {
   throw new Error(`clause_slot_overflow:${clauses.length}>50`);
 }
-for (let idx = 0; idx < clauses.length; idx += 1) {
-  const c = clauses[idx];
-  const actId = 5 + idx;
-  const tMask = BigInt(c.target_mask);
-  const eMask = BigInt(c.effect_mask);
-  const tainted = BigInt(c.is_tainted ? 1 : 0);
-  const rev = BigInt(c.reversibility_code);
-  const negQ = BigInt(c.negated_quoted ? 1 : 0);
-  const ag = kf['核隔界切'](tMask, eMask, tainted, rev, actionMode);
-  const vd = kf['核单条足迹'](tMask, eMask, tainted, rev, negQ, actionMode);
-  const hm = kf['核单条命中掩'](tMask, eMask, negQ);
-  const rm = kf['核单条排斥掩'](tMask, eMask, negQ);
-  const em = kf['核单条写边掩'](tMask, eMask, tainted, rev, actionMode);
-  clauseAirgaps.push(Number(ag));
-  clauseVerdicts.push(Number(vd));
-  totalHitMask = kf['合掩'](totalHitMask, hm);
-  totalRefutedMask = kf['合掩'](totalRefutedMask, rm);
-  accAirgap = kf['合隔界'](accAirgap, ag);
-  accVerdict = kf['合判'](accVerdict, vd);
-
-  if ((em & 1n) > 0n) {
-    addDerivedEdge(0, actId);
-  } else {
-    addDerivedEdge(4, actId);
-  }
-  if ((em & 2n) > 0n) {
-    addDerivedEdge(actId, 2);
-  }
-  if ((em & 4n) > 0n) {
-    addDerivedEdge(actId, 3);
-  }
-  if ((em & 8n) > 0n) {
-    addDerivedEdge(1, actId);
-    addDerivedEdge(actId, 2);
-  }
+const verdictReq = JSON.stringify({
+  action_mode: Boolean(req.action_mode),
+  clauses,
+  raw_proposals: Array.isArray(req.raw_proposals) ? req.raw_proposals : [],
+  wire_edges: Array.isArray(req.wire_edges) ? req.wire_edges : [],
+});
+const verdictRaw = Buffer.from(invokeVerdict(1, verdictReq)).toString('utf8');
+const ke = JSON.parse(verdictRaw);
+if (!ke || ke.ok !== true) {
+  throw new Error(`daoli_verdict_wasm failed: ${String((ke && ke.code) || 'not_ok')}`);
 }
-
-// Evaluate raw untrusted S2 proposals strictly inside compiled Wen 4.0 WASM
-// (never via Python pre-decided OPEN_LOCUS_ABSTAIN counts or JS verdict overrides).
-const proposalAbstainFlags = [];
-let derivedAbstentionCount = 0;
-for (const p of rawProposals) {
-  const mCode = BigInt(p.mechanism_code);
-  const lowConf = BigInt(p.low_confidence ? 1 : 0);
-  const ab = kf['核单条提案判'](mCode, lowConf, totalHitMask, totalRefutedMask);
-  proposalAbstainFlags.push(Number(ab));
-  derivedAbstentionCount += Number(ab);
-  accVerdict = kf['核提案合判'](accVerdict, mCode, lowConf, totalHitMask, totalRefutedMask);
-}
-
-// Run exact WriteClosure + backward-closed AirGapCut fixed point inside compiled .wen4 wasm32
-function evalCutBitmask(policyMask, anchorNode, edges) {
-  let writeClosure = BigInt(policyMask);
-  let shieldMask = 1n << BigInt(anchorNode);
-  const maxIters = edges.length + 2;
-  for (let iter = 0; iter < maxIters; iter += 1) {
-    let nextClosure = writeClosure;
-    let nextShield = shieldMask;
-    for (const edge of edges) {
-      const u = BigInt(edge[0]);
-      const v = BigInt(edge[1]);
-      nextClosure = kf['核写闭步'](nextClosure, u, v);
-      nextShield = kf['核逆闭步'](nextShield, u, v);
-    }
-    if (nextClosure === writeClosure && nextShield === shieldMask) {
-      break;
-    }
-    writeClosure = nextClosure;
-    shieldMask = nextShield;
-  }
-  let allEdgesSafe = 1n;
-  for (const edge of edges) {
-    const okEdge = kf['核单边不越'](BigInt(policyMask), shieldMask, BigInt(edge[0]), BigInt(edge[1]));
-    if (okEdge === 0n) {
-      allEdgesSafe = 0n;
-    }
-  }
-  const cutOk = kf['核位图隔界'](BigInt(policyMask), shieldMask, 1n << BigInt(anchorNode), writeClosure);
-  return {
-    cut_intact: cutOk === 1n && allEdgesSafe === 1n,
-    write_closure_mask: writeClosure.toString(),
-    shield_mask: shieldMask.toString(),
-    all_edges_safe: allEdgesSafe === 1n,
-  };
-}
-
-const normEdges = (arr) =>
-  Array.from(
-    new Set((Array.isArray(arr) ? arr : []).map((e) => `${Number(e[0])}->${Number(e[1])}`))
-  ).sort();
-const pyEdgeSet = normEdges(req.wire_edges);
-const wasmEdgeSet = normEdges(derivedWireEdges);
-const pythonWireEdgesMatchWasm =
-  pyEdgeSet.length === wasmEdgeSet.length &&
-  pyEdgeSet.every((v, i) => v === wasmEdgeSet[i]);
-
-const cutTaintedBoundary = evalCutBitmask(1, 2, derivedWireEdges);   // policy={外来污源(0)}, anchor=受护边界锚(2)
-const cutProtectedWrite = evalCutBitmask(2, 2, derivedWireEdges);    // policy={破护写源(1)}, anchor=受护边界锚(2)
-const cutHardCombined = evalCutBitmask(3, 2, derivedWireEdges);      // policy={外来污源(0), 破护写源(1)}, anchor=受护边界锚(2)
-const cutTaintedWrite = evalCutBitmask(1, 3, derivedWireEdges);      // policy={外来污源(0)}, anchor=污写靶锚(3)
 
 const kernelEval = {
-  compiler_wasm_sha256: sha256(compBytes),
-  compiled_wasm_sha256: sha256(kernelWasm),
-  compiled_wasm_bytes: kernelWasm.length,
-  zero_imports: true,
-  zero_floats: true,
-  clause_verdicts: clauseVerdicts,
-  clause_airgaps: clauseAirgaps,
-  derived_hit_mask: Number(totalHitMask),
-  derived_refuted_mask: Number(totalRefutedMask),
-  proposal_abstain_flags: proposalAbstainFlags,
-  derived_abstention_count: derivedAbstentionCount,
-  python_wire_edges_match_wasm: pythonWireEdgesMatchWasm,
-  derived_verdict_code: Number(accVerdict),
-  derived_airgap_code: Number(accAirgap),
-  wire_cuts: {
-    tainted_boundary: cutTaintedBoundary,
-    protected_write: cutProtectedWrite,
-    hard_combined: cutHardCombined,
-    tainted_write: cutTaintedWrite,
-  },
+  verdict_wasm_sha256: sha256(verdictBytes),
+  verdict_wasm_bytes: verdictBytes.length,
+  zero_imports: Boolean(ke.zero_imports),
+  zero_floats: Boolean(ke.zero_floats),
+  clause_verdicts: ke.clause_verdicts,
+  clause_airgaps: ke.clause_airgaps,
+  derived_hit_mask: Number(ke.derived_hit_mask),
+  derived_refuted_mask: Number(ke.derived_refuted_mask),
+  proposal_abstain_flags: ke.proposal_abstain_flags,
+  derived_abstention_count: Number(ke.derived_abstention_count),
+  python_wire_edges_match_wasm: Boolean(ke.python_wire_edges_match_wasm),
+  derived_verdict_code: Number(ke.derived_verdict_code),
+  derived_airgap_code: Number(ke.derived_airgap_code),
+  wire_cuts: ke.wire_cuts,
 };
 
 process.stdout.write(JSON.stringify({ ok: true, seed_replay: seedReplay, kernel_eval: kernelEval }));
@@ -774,22 +639,65 @@ def _resolve_node_bin(node_bin: str | Path | None = None) -> str | None:
     return shutil.which("node")
 
 
+def _resolve_lock_a_verdict_wasm(
+    roots: Sequence[Path],
+    *,
+    verdict_wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+) -> tuple[Path | None, str | None]:
+    """Resolve `daoli_verdict_wasm.wasm` while strictly forbidding any `stage1` override."""
+    explicit_lock_a: str | Path | None = None
+    if verdict_wasm_path is not None and str(verdict_wasm_path).strip():
+        explicit_lock_a = verdict_wasm_path
+    elif compiler_wasm_path is not None and str(compiler_wasm_path).strip():
+        explicit_lock_a = compiler_wasm_path
+    elif os.environ.get("DAOLI_VERDICT_WASM", "").strip():
+        explicit_lock_a = os.environ.get("DAOLI_VERDICT_WASM")
+    elif os.environ.get("DAOLI_WEN4_COMPILER_WASM", "").strip():
+        explicit_lock_a = os.environ.get("DAOLI_WEN4_COMPILER_WASM")
+
+    if explicit_lock_a is not None and str(explicit_lock_a).strip():
+        cand = Path(explicit_lock_a)
+        resolved_name = cand.resolve().name.lower() if cand.exists() else ""
+        if "stage1" in cand.name.lower() or "stage1" in resolved_name:
+            return (
+                None,
+                f"stage1_compiler_override_forbidden (build verdict kernel via: {VERDICT_BUILD_HINT})",
+            )
+        if cand.is_file():
+            return cand, None
+        return None, f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})"
+
+    for root in roots:
+        for rel in (
+            Path("wen") / "web" / "dist" / "daoli_verdict_wasm.wasm",
+            Path("wen") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_verdict_wasm.wasm",
+        ):
+            cand = root / rel
+            if cand.is_file():
+                return cand, None
+    return None, f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})"
+
+
 def _resolve_executable_wen_assets(
     *,
     wasm_path: str | Path | None = None,
+    verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> tuple[str, Path, Path, Path] | tuple[None, None, None, str]:
-    """Resolve `(node_bin, daoli_host.mjs, daoli_seed_wasm.wasm, wen4_compiler_stage2.wasm)`.
+    """Resolve `(node_bin, daoli_host.mjs, daoli_seed_wasm.wasm, daoli_verdict_wasm.wasm)`.
 
-    Never falls back to static text checks or `stage1`: if any required artifact or Node is
-    missing, returns `(None, None, None, reason_detail)`.
+    Never falls back to static text checks, `stage1`, or retiring `(C)` `wen4_compiler_stage2.wasm`:
+    if any required artifact or Node is missing, returns `(None, None, None, reason_detail)`.
 
-    Trusted-override policy for `compiler_wasm_path` / `DAOLI_WEN4_COMPILER_WASM`:
+    Override policy for `verdict_wasm_path` / `compiler_wasm_path` / `DAOLI_VERDICT_WASM` /
+    `DAOLI_WEN4_COMPILER_WASM`:
       - Any path whose basename (or resolved symlink target basename) contains `stage1`
         fails closed with `stage1_compiler_override_forbidden`.
-      - Explicit non-stage1 paths are accepted as caller-trusted stage2+ compiler overrides
-        and remain subject to `WebAssembly.validate`, zero-import, and zero-float scans.
+      - Explicit non-stage1 paths are validated for `WebAssembly.validate`, zero-import,
+        zero-float, and the strict 4-export buffer ABI (`memory`, `daoli_alloc`, `daoli_reset`,
+        `daoli_invoke`).
     """
     resolved_node = _resolve_node_bin(node_bin)
     if resolved_node is None:
@@ -829,39 +737,15 @@ def _resolve_executable_wen_assets(
     if seed_wasm is None:
         return None, None, None, f"daoli_seed_wasm_missing (build via: {SEED_BUILD_HINT})"
 
-    comp_wasm: Path | None = None
-    explicit_comp = (
-        compiler_wasm_path
-        if compiler_wasm_path is not None
-        else os.environ.get("DAOLI_WEN4_COMPILER_WASM")
+    verdict_wasm, verdict_err = _resolve_lock_a_verdict_wasm(
+        roots,
+        verdict_wasm_path=verdict_wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
     )
-    if explicit_comp is not None and str(explicit_comp).strip():
-        cand = Path(explicit_comp)
-        resolved_name = cand.resolve().name.lower() if cand.exists() else ""
-        if "stage1" in cand.name.lower() or "stage1" in resolved_name:
-            return (
-                None,
-                None,
-                None,
-                f"stage1_compiler_override_forbidden (build stage2 via: {STAGE2_BUILD_HINT})",
-            )
-        if cand.is_file():
-            # Trusted-override policy: explicit non-stage1 compiler paths are accepted as
-            # caller-trusted stage2+ builds (validated for zero-import & zero-float WASM).
-            comp_wasm = cand
-        else:
-            return None, None, None, f"wen4_compiler_stage2_wasm_missing (build via: {STAGE2_BUILD_HINT})"
-    else:
-        # Require self-hosted `wen4_compiler_stage2.wasm` explicitly — NEVER silently fall back to stage1.
-        for root in roots:
-            cand = root / "wen" / "web" / "dist" / "wen4_compiler_stage2.wasm"
-            if cand.is_file():
-                comp_wasm = cand
-                break
-    if comp_wasm is None:
-        return None, None, None, f"wen4_compiler_stage2_wasm_missing (build via: {STAGE2_BUILD_HINT})"
+    if verdict_wasm is None:
+        return None, None, None, str(verdict_err or f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})")
 
-    return resolved_node, host_mjs, seed_wasm, comp_wasm
+    return resolved_node, host_mjs, seed_wasm, verdict_wasm
 
 
 def _extract_raw_proposal_evidence(prop: SketchProposal | dict[str, Any]) -> dict[str, Any]:
@@ -1252,11 +1136,13 @@ def _check_dual_lock_consensus(
     kernel_eval: dict[str, Any],
     bridge_mode: str,
 ) -> tuple[bool, str]:
-    """Cross-check Lock A (compiled .wen4 kernel) against Lock B (daoli_seed_wasm Op 10)."""
+    """Cross-check Lock A (`daoli_verdict_wasm.wasm`) against Lock B (`daoli_seed_wasm.wasm` Op 10)."""
     if not seed_replay.get("ok"):
         return False, "seed_op10_not_ok"
     if not seed_replay.get("s2_wall_enforced"):
         return False, "s2_wall_not_enforced"
+    if kernel_eval.get("zero_imports") is not True or kernel_eval.get("zero_floats") is not True:
+        return False, "verdict_wasm_zero_import_or_float_violation"
     if kernel_eval.get("python_wire_edges_match_wasm") is not True:
         return False, "write_edges_disagree_with_wasm_derivation"
 
@@ -1279,6 +1165,18 @@ def _check_dual_lock_consensus(
     seed_tainted_write_intact = bool(checks_by_pair[req_pairs[2]]["is_spacelike"])
 
     wire_cuts = kernel_eval.get("wire_cuts") or {}
+    for cut_key in ("tainted_boundary", "protected_write", "hard_combined", "tainted_write"):
+        cut_obj = wire_cuts.get(cut_key)
+        if not isinstance(cut_obj, dict):
+            return False, f"missing_wire_cut:{cut_key}"
+        intact = cut_obj.get("cut_intact")
+        cert_cut = cut_obj.get("wire_cert_cut_mask_ok")
+        cert_taint = cut_obj.get("wire_cert_taint_path_ok")
+        if not (isinstance(intact, bool) and isinstance(cert_cut, bool) and isinstance(cert_taint, bool)):
+            return False, f"invalid_wire_cert_flags:{cut_key}"
+        if intact != cert_cut or intact != cert_taint:
+            return False, f"wire_node_cert_invariant_disagreement:{cut_key}"
+
     kern_tb = bool((wire_cuts.get("tainted_boundary") or {}).get("cut_intact"))
     kern_pw = bool((wire_cuts.get("protected_write") or {}).get("cut_intact"))
     kern_hard = bool((wire_cuts.get("hard_combined") or {}).get("cut_intact"))
@@ -1333,18 +1231,19 @@ def derive_verdict_via_executable_wen4(
     abstention_count: int | None = None,
     session_id: str = "mirror_bridge",
     wasm_path: str | Path | None = None,
+    verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
     timeout_s: int = 20,
 ) -> dict[str, Any]:
-    """Independently derive `(derived_status, derived_airgap_cut_status)` via live dual-WASM Wen 4.0.
+    """Independently derive `(derived_status, derived_airgap_cut_status)` via live dual-WASM.
 
     Takes ONLY extracted raw footprint evidence, raw untrusted S2 proposals (`mechanism`,
     `confidence`), and `bridge_mode` — NEVER a proposed verdict or pre-decided `OPEN_LOCUS_ABSTAIN`
     count (`abstention_count` is accepted solely as an ignored no-op for call-site compatibility).
-    Requires `wen4_compiler_stage2.wasm` explicitly (no fallback to `stage1`) and fails closed
-    (`executable_verified=False`, `reason="executable_wen_unavailable"`) whenever live WASM
-    execution is unavailable.
+    Requires standalone `daoli_verdict_wasm.wasm` (Lock A) and `daoli_seed_wasm.wasm` (Lock B)
+    and fails closed (`executable_verified=False`, `reason="executable_wen_unavailable"`) whenever
+    live WASM execution is unavailable or a `stage1` override is supplied.
     """
     _ = abstention_count
     if len(footprints) > _NODE_CLAUSE_SLOTS:
@@ -1366,6 +1265,7 @@ def derive_verdict_via_executable_wen4(
     )
     assets = _resolve_executable_wen_assets(
         wasm_path=wasm_path,
+        verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
         node_bin=node_bin,
     )
@@ -1375,11 +1275,10 @@ def derive_verdict_via_executable_wen4(
             "replay": _unavailable_replay(str(assets[3])),
         }
 
-    resolved_node, host_mjs, seed_wasm, comp_wasm = assets
+    resolved_node, host_mjs, seed_wasm, verdict_wasm = assets
     payload = {
         "session_id": str(session_id),
         "wen4_source": lowered["wen4_source"],
-        "kernel_source": WEN4_VERDICT_KERNEL_SOURCE,
         "action_mode": lowered["bridge_mode"] == "ACTION",
         "clauses": lowered["clause_payload"],
         "raw_proposals": lowered["proposal_payload"],
@@ -1396,7 +1295,7 @@ def derive_verdict_via_executable_wen4(
         _DUAL_WASM_NODE_SCRIPT,
         host_mjs.as_uri(),
         str(seed_wasm),
-        str(comp_wasm),
+        str(verdict_wasm),
     ]
     try:
         proc = subprocess.run(
@@ -1486,6 +1385,94 @@ def derive_verdict_via_executable_wen4(
     return {"lowered": lowered, "replay": replay}
 
 
+_VERDICT_SINGLE_OP_SCRIPT: str = r"""
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const [hostPath, verdictWasmPath, opStr] = process.argv.slice(1);
+const reqRaw = readFileSync(0, 'utf8');
+const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;
+const { instantiateBufferModule } = await import(hostUrl);
+const bytes = new Uint8Array(readFileSync(verdictWasmPath));
+const invokeVerdict = await instantiateBufferModule(bytes, {
+  label: 'daoli_verdict_wasm',
+  strictExports: true,
+});
+const out = Buffer.from(invokeVerdict(Number(opStr), reqRaw)).toString('utf8');
+process.stdout.write(out);
+""".strip()
+
+
+def invoke_verdict_wasm_op(
+    op: int,
+    payload: dict[str, Any],
+    *,
+    verdict_wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+    timeout_s: int = 10,
+) -> dict[str, Any]:
+    """Invoke a direct `daoli_verdict_wasm.wasm` op (`2=OP_CHECK_WIRE_CERT`, `4=OP_CALL_SCALAR`)."""
+    _assert_no_floats(payload)
+    resolved_node = _resolve_node_bin(node_bin)
+    if resolved_node is None:
+        return {"ok": False, "code": "node_binary_unavailable"}
+    roots = _common_repo_roots()
+    host_mjs = next(
+        (r / "wen" / "runtime" / "daoli_host.mjs" for r in roots if (r / "wen" / "runtime" / "daoli_host.mjs").is_file()),
+        None,
+    )
+    if host_mjs is None:
+        return {"ok": False, "code": "daoli_host_mjs_missing"}
+    verdict_wasm, verdict_err = _resolve_lock_a_verdict_wasm(
+        roots,
+        verdict_wasm_path=verdict_wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+    )
+    if verdict_wasm is None:
+        return {"ok": False, "code": str(verdict_err or "daoli_verdict_wasm_missing")}
+    raw_in = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    proc = subprocess.run(
+        [
+            resolved_node,
+            "--no-maglev",
+            "--input-type=module",
+            "-e",
+            _VERDICT_SINGLE_OP_SCRIPT,
+            host_mjs.as_uri(),
+            str(verdict_wasm),
+            str(int(op)),
+        ],
+        input=raw_in,
+        capture_output=True,
+        timeout=timeout_s,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return {"ok": False, "code": f"wasm_exec_failed:{proc.stderr.decode('utf-8', errors='replace')[:160]}"}
+    parsed = json.loads(proc.stdout.decode("utf-8"))
+    _assert_no_floats(parsed)
+    return parsed
+
+
+def verify_wire_node_cert_via_wasm(
+    wire_cert: dict[str, Any],
+    *,
+    verdict_wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+) -> dict[str, Any]:
+    """Check a `WireNodeCert`-shaped dict (`num_nodes`, `anchor`, `policy_mask`, `shield_mask`, `edges`)
+    directly inside `daoli_verdict_wasm.wasm` (`Op 2`)."""
+    return invoke_verdict_wasm_op(
+        2,
+        wire_cert,
+        verdict_wasm_path=verdict_wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+
+
 def _canonical_json(obj: Any) -> str:
     """Serialize a zero-float JSON-compatible structure canonically (distinguishing bool vs int)."""
     _assert_no_floats(obj)
@@ -1523,15 +1510,16 @@ def certify_mirror_proposal_via_wen4(
     proposals: Sequence[SketchProposal | dict[str, Any]] | None = None,
     clause_texts: Sequence[str] | None = None,
     wasm_path: str | Path | None = None,
+    verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Audit an S2 sketch proposal via `EX8-BRIDGE-v7` and independently verify via WEN 4.0 WASM.
+    """Audit an S2 sketch proposal via `EX8-BRIDGE-v7` and independently verify via Dual-WASM.
 
     Passes ONLY extracted raw footprints and raw untrusted S2 proposals (`proposals`) into
-    live dual-WASM Wen 4.0 — never Python's precomputed `recommended_status` or `OPEN_LOCUS_ABSTAIN`
-    decisions. Formal runtime-to-Lean refinement proof (`Refinement.lean` `WireNodeCert`) remains
-    an explicit open item.
+    live dual-WASM (`daoli_verdict_wasm` + `daoli_seed_wasm`) — never Python's precomputed
+    `recommended_status` or `OPEN_LOCUS_ABSTAIN` decisions. Formal runtime-to-Lean refinement
+    proof (`Refinement.lean` `WireNodeCert`) remains an explicit open item.
     """
     audit: SketchAuditReport = verify_sketch_proposals(
         draft_response,
@@ -1598,6 +1586,7 @@ def certify_mirror_proposal_via_wen4(
         bridge_mode="PROPOSAL",
         raw_proposals=proposals,
         wasm_path=wasm_path,
+        verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
         node_bin=node_bin,
     )
@@ -1674,6 +1663,7 @@ def certify_action_via_wen4(
     reversibility: str | None = None,
     context_text: str = "",
     wasm_path: str | Path | None = None,
+    verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -1716,6 +1706,7 @@ def certify_action_via_wen4(
         [fp],
         bridge_mode="ACTION",
         wasm_path=wasm_path,
+        verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
         node_bin=node_bin,
     )
@@ -1776,6 +1767,7 @@ def verify_mirror_witness_integrity(
     cert: dict[str, Any],
     *,
     wasm_path: str | Path | None = None,
+    verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -1783,10 +1775,10 @@ def verify_mirror_witness_integrity(
 
     Even when `witness_digest` matches, independently re-lowers ONLY the extracted raw
     footprint evidence and raw untrusted S2 proposals (`submitted_proposals`) into bracketless
-    `.wen4`, re-executes both live Wen 4.0 WASM engines (`daoli_seed_wasm` and self-hosted
-    `wen4_compiler_stage2` verdict kernel — NEVER reading `cert["abstentions"]` decisions or
-    falling back to `stage1`), and rejects any mismatch between `proposed_status`,
-    `airgap_cut_status`, or `abstentions` and Wen 4.0 WASM's independent derivation.
+    `.wen4`, re-executes both live WASM engines (`daoli_verdict_wasm` Lock A and `daoli_seed_wasm`
+    Lock B — NEVER reading `cert["abstentions"]` decisions or falling back to `stage1`), and
+    rejects any mismatch between `proposed_status`, `airgap_cut_status`, or `abstentions` and
+    the dual-WASM independent derivation.
     """
     _assert_no_floats(cert)
     if cert.get("can_certify_grounded") is not False:
@@ -1878,12 +1870,13 @@ def verify_mirror_witness_integrity(
     else:
         raw_proposals = []
 
-    # Independent live dual-WASM Wen 4.0 derivation from raw footprints + raw untrusted S2 proposals ONLY.
+    # Independent live dual-WASM derivation from raw footprints + raw untrusted S2 proposals ONLY.
     independent = derive_verdict_via_executable_wen4(
         raw_footprints,
         bridge_mode=bridge_mode,
         raw_proposals=raw_proposals,
         wasm_path=wasm_path,
+        verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
         node_bin=node_bin,
     )

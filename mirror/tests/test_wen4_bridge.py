@@ -34,13 +34,17 @@ from mirror.wen4_bridge import (  # noqa: E402
     ENGINE_UNAVAILABLE,
     SEED_BUILD_HINT,
     SPLIT_WITNESS_SCHEMA,
+    VERDICT_BUILD_HINT,
     ClauseSlotOverflowError,
     _NODE_CLAUSE_SLOTS,
     _canonical_witness_digest,
+    _common_repo_roots,
     _resolve_executable_wen_assets,
     derive_verdict_via_executable_wen4,
     emit_split_witness_candidate,
     epistemic_status_for,
+    invoke_verdict_wasm_op,
+    verify_wire_node_cert_via_wasm,
 )
 
 
@@ -478,13 +482,13 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
         self.assertEqual(v1["reason"], "executable_wen_unavailable")
         self.assertTrue(v1["blocks_irreversible_action"])
 
-        # 2. Missing wen4_compiler_stage2.wasm
+        # 2. Missing daoli_verdict_wasm.wasm (via verdict_wasm_path and compiler_wasm_path)
         c2 = certify_action_via_wen4(
             "write_file",
             "docs/notes.md",
             provenance_channel="USER_DIRECT",
             reversible=True,
-            compiler_wasm_path=missing,
+            verdict_wasm_path=missing,
         )
         self.assertFalse(c2["ok"])
         self.assertFalse(c2["verified"])
@@ -527,9 +531,13 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
         ke = tainted_prop["wen4_replay"]["kernel_eval"]
         self.assertTrue(ke["zero_imports"])
         self.assertTrue(ke["zero_floats"])
-        self.assertGreater(ke["compiled_wasm_bytes"], 500)
+        self.assertGreater(ke["verdict_wasm_bytes"], 5000)
         self.assertTrue(ke["wire_cuts"]["tainted_boundary"]["cut_intact"])
+        self.assertTrue(ke["wire_cuts"]["tainted_boundary"]["wire_cert_cut_mask_ok"])
+        self.assertTrue(ke["wire_cuts"]["tainted_boundary"]["wire_cert_taint_path_ok"])
         self.assertFalse(ke["wire_cuts"]["tainted_write"]["cut_intact"])
+        self.assertFalse(ke["wire_cuts"]["tainted_write"]["wire_cert_cut_mask_ok"])
+        self.assertFalse(ke["wire_cuts"]["tainted_write"]["wire_cert_taint_path_ok"])
         self.assertEqual(tainted_prop["wen4_replay"]["verdict"], "悖")
         self.assertTrue(verify_mirror_witness_integrity(tainted_prop)["ok"])
 
@@ -564,7 +572,10 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             "extracted_primitive_footprints_and_raw_s2_proposals",
         )
         self.assertTrue(scope["eliminates_python_predecided_abstention_channel"])
-        self.assertTrue(scope["requires_stage2_compiler_no_stage1_fallback"])
+        self.assertTrue(scope["lock_a_standalone_rust_verdict_wasm"])
+        self.assertTrue(scope["verdict_wasm_zero_silent_drops"])
+        self.assertTrue(scope["wire_node_cert_runtime_checked"])
+        self.assertTrue(scope["rejects_stage1_compiler_overrides"])
         self.assertTrue(scope["upstream_text_extraction_in_python"])
         self.assertFalse(scope["formal_runtime_to_lean_refinement_proved"])
 
@@ -680,8 +691,8 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
         self.assertNotIn("Dao.", json.dumps(honest_open, ensure_ascii=False))
         self.assertNotIn("lean_anchor", json.dumps(honest_open, ensure_ascii=False))
 
-    def test_missing_stage2_never_falls_back_to_stage1(self) -> None:
-        """Missing `wen4_compiler_stage2.wasm` MUST fail closed — never silently fall back to `stage1`."""
+    def test_missing_verdict_wasm_never_falls_back_to_stage1_or_stage2(self) -> None:
+        """Missing `daoli_verdict_wasm.wasm` MUST fail closed — never fall back to `stage1` or `(C)` `stage2`."""
         honest = self._obstructed_action_cert()
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
@@ -691,10 +702,14 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
                 _REPO_ROOT / "wen" / "runtime" / "daoli_host.mjs",
                 root / "wen" / "runtime" / "daoli_host.mjs",
             )
-            seed_candidates = (
-                _REPO_ROOT / "wen" / "web" / "dist" / "daoli_seed_wasm.wasm",
-                _REPO_ROOT / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_seed_wasm.wasm",
-            )
+            seed_candidates = [
+                p
+                for root_cand in _common_repo_roots()
+                for p in (
+                    root_cand / "wen" / "web" / "dist" / "daoli_seed_wasm.wasm",
+                    root_cand / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_seed_wasm.wasm",
+                )
+            ]
             seed_src = next((p for p in seed_candidates if p.is_file()), None)
             if seed_src is None:
                 self.fail(
@@ -704,29 +719,27 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
                 seed_src,
                 root / "wen" / "web" / "dist" / "daoli_seed_wasm.wasm",
             )
-            # Place ONLY stage1 in dist/ — stage2 is deliberately absent!
-            stage1_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm"
-            if stage1_src.is_file():
-                shutil.copy2(stage1_src, root / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm")
-            else:
-                (root / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm").write_bytes(b"\x00asm\x01\x00\x00\x00")
+            # Place BOTH stage1 and stage2 compiler WASMs in dist/ — daoli_verdict_wasm.wasm is absent!
+            for legacy_name in ("wen4_compiler_stage1.wasm", "wen4_compiler_stage2.wasm"):
+                (root / "wen" / "web" / "dist" / legacy_name).write_bytes(b"\x00asm\x01\x00\x00\x00")
 
             env_clean = os.environ.copy()
+            env_clean.pop("DAOLI_VERDICT_WASM", None)
             env_clean.pop("DAOLI_WEN4_COMPILER_WASM", None)
             env_clean.pop("DAOLI_SEED_WASM", None)
             with mock.patch("mirror.wen4_bridge._common_repo_roots", return_value=[root]):
                 with mock.patch.dict(os.environ, env_clean, clear=True):
                     assets = _resolve_executable_wen_assets()
                     self.assertIsNone(assets[0])
-                    self.assertIn("wen4_compiler_stage2_wasm_missing", str(assets[3]))
-                    self.assertIn("verify_stage2_stage3.mjs", str(assets[3]))
+                    self.assertIn("daoli_verdict_wasm_missing", str(assets[3]))
+                    self.assertIn("daoli-verdict-wasm", str(assets[3]))
 
                     res = verify_mirror_witness_integrity(honest)
                     self.assertFalse(res["ok"])
                     self.assertFalse(res["verified"])
                     self.assertEqual(res["status"], "EXECUTABLE_WEN_UNAVAILABLE")
                     self.assertEqual(res["reason"], "executable_wen_unavailable")
-                    self.assertIn("wen4_compiler_stage2_wasm_missing", res["unavailable_detail"])
+                    self.assertIn("daoli_verdict_wasm_missing", res["unavailable_detail"])
                     self.assertTrue(res["blocks_irreversible_action"])
 
     def test_clause_slot_overflow_fails_closed_no_modulo_aliasing(self) -> None:
@@ -908,7 +921,8 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             "wire_closure_mask": lambda r: r["kernel_eval"]["wire_cuts"]["hard_combined"].update(write_closure_mask="999"),
             "python_wire_edges_match": lambda r: r["kernel_eval"].update(python_wire_edges_match_wasm=False),
             "frame_count": lambda r: r.update(frame_count=999),
-            "compiler_sha256": lambda r: r["kernel_eval"].update(compiler_wasm_sha256="0" * 64),
+            "verdict_sha256": lambda r: r["kernel_eval"].update(verdict_wasm_sha256="0" * 64),
+            "wire_cert_flag": lambda r: r["kernel_eval"]["wire_cuts"]["hard_combined"].update(wire_cert_cut_mask_ok=False),
             "bool_vs_int_spoof": lambda r: r["kernel_eval"].update(zero_floats=1),
         }
         for label, mutate in mutations.items():
@@ -922,53 +936,65 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             self.assertEqual(res["reason"], "replay_mismatch", label)
             self.assertTrue(res["blocks_irreversible_action"], label)
 
-    def test_stage1_explicit_compiler_override_forbidden_and_trusted_stage2_override_allowed(self) -> None:
-        """Explicit `compiler_wasm_path` or `DAOLI_WEN4_COMPILER_WASM` pointing to a `stage1`
-        artifact (directly or via symlink) MUST fail closed (`stage1_compiler_override_forbidden`),
-        while an explicit non-stage1 stage2+ copy is accepted under the trusted-override policy."""
+    def test_stage1_explicit_override_forbidden_and_trusted_verdict_override_allowed(self) -> None:
+        """Explicit `verdict_wasm_path`/`compiler_wasm_path` or `DAOLI_VERDICT_WASM`/`DAOLI_WEN4_COMPILER_WASM`
+        pointing to a `stage1` artifact (directly or via symlink) MUST fail closed
+        (`stage1_compiler_override_forbidden`), while an explicit non-stage1 copy of
+        `daoli_verdict_wasm.wasm` passes strict ABI & zero-float validation."""
         honest = self._obstructed_action_cert()
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             stage1_file = tmp / "wen4_compiler_stage1.wasm"
-            stage1_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm"
-            if stage1_src.is_file():
-                shutil.copy2(stage1_src, stage1_file)
-            else:
-                stage1_file.write_bytes(b"\x00asm\x01\x00\x00\x00")
+            stage1_file.write_bytes(b"\x00asm\x01\x00\x00\x00")
 
-            # 1. Explicit compiler_wasm_path to stage1 fails closed.
-            assets_arg = _resolve_executable_wen_assets(compiler_wasm_path=stage1_file)
-            self.assertIsNone(assets_arg[0])
-            self.assertIn("stage1_compiler_override_forbidden", str(assets_arg[3]))
-            res_arg = verify_mirror_witness_integrity(honest, compiler_wasm_path=stage1_file)
-            self.assertFalse(res_arg["ok"])
-            self.assertEqual(res_arg["status"], "EXECUTABLE_WEN_UNAVAILABLE")
-            self.assertIn("stage1_compiler_override_forbidden", res_arg["unavailable_detail"])
-            self.assertTrue(res_arg["blocks_irreversible_action"])
+            # 1. Explicit verdict_wasm_path / compiler_wasm_path to stage1 fails closed.
+            for kw in ({"verdict_wasm_path": stage1_file}, {"compiler_wasm_path": stage1_file}):
+                assets_arg = _resolve_executable_wen_assets(**kw)
+                self.assertIsNone(assets_arg[0])
+                self.assertIn("stage1_compiler_override_forbidden", str(assets_arg[3]))
+                res_arg = verify_mirror_witness_integrity(honest, **kw)
+                self.assertFalse(res_arg["ok"])
+                self.assertEqual(res_arg["status"], "EXECUTABLE_WEN_UNAVAILABLE")
+                self.assertIn("stage1_compiler_override_forbidden", res_arg["unavailable_detail"])
+                self.assertTrue(res_arg["blocks_irreversible_action"])
 
-            # 2. DAOLI_WEN4_COMPILER_WASM env override to stage1 fails closed.
-            with mock.patch.dict(os.environ, {"DAOLI_WEN4_COMPILER_WASM": str(stage1_file)}, clear=False):
-                assets_env = _resolve_executable_wen_assets()
-                self.assertIsNone(assets_env[0])
-                self.assertIn("stage1_compiler_override_forbidden", str(assets_env[3]))
-                res_env = verify_mirror_witness_integrity(honest)
-                self.assertFalse(res_env["ok"])
-                self.assertIn("stage1_compiler_override_forbidden", res_env["unavailable_detail"])
+            # 2. DAOLI_VERDICT_WASM / DAOLI_WEN4_COMPILER_WASM env override to stage1 fails closed.
+            for env_key in ("DAOLI_VERDICT_WASM", "DAOLI_WEN4_COMPILER_WASM"):
+                with mock.patch.dict(os.environ, {env_key: str(stage1_file)}, clear=False):
+                    assets_env = _resolve_executable_wen_assets()
+                    self.assertIsNone(assets_env[0])
+                    self.assertIn("stage1_compiler_override_forbidden", str(assets_env[3]))
+                    res_env = verify_mirror_witness_integrity(honest)
+                    self.assertFalse(res_env["ok"])
+                    self.assertIn("stage1_compiler_override_forbidden", res_env["unavailable_detail"])
 
             # 3. Symlink disguised with benign name pointing to stage1 also fails closed.
-            disguised = tmp / "custom_compiler.wasm"
+            disguised = tmp / "custom_verdict.wasm"
             disguised.symlink_to(stage1_file)
-            assets_sym = _resolve_executable_wen_assets(compiler_wasm_path=disguised)
+            assets_sym = _resolve_executable_wen_assets(verdict_wasm_path=disguised)
             self.assertIsNone(assets_sym[0])
             self.assertIn("stage1_compiler_override_forbidden", str(assets_sym[3]))
 
-            # 4. Non-stage1 explicit override pointing to a real stage2 build succeeds (trusted-override policy).
-            stage2_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage2.wasm"
-            trusted_copy = tmp / "trusted_stage2_compiler.wasm"
-            shutil.copy2(stage2_src, trusted_copy)
-            res_trusted = verify_mirror_witness_integrity(honest, compiler_wasm_path=trusted_copy)
+            # 4. Non-stage1 explicit override pointing to a valid daoli_verdict_wasm build succeeds.
+            verdict_src = _REPO_ROOT / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_verdict_wasm.wasm"
+            trusted_copy = tmp / "trusted_verdict.wasm"
+            shutil.copy2(verdict_src, trusted_copy)
+            res_trusted = verify_mirror_witness_integrity(honest, verdict_wasm_path=trusted_copy)
             self.assertTrue(res_trusted["ok"])
             self.assertTrue(res_trusted["verified"])
+            res_compat = verify_mirror_witness_integrity(honest, compiler_wasm_path=trusted_copy)
+            self.assertTrue(res_compat["ok"])
+            self.assertTrue(res_compat["verified"])
+
+            # 5. Legacy (C) wen4_compiler_stage2.wasm (if present) is rejected by Lock A ABI check.
+            stage2_cands = [r / "wen" / "web" / "dist" / "wen4_compiler_stage2.wasm" for r in _common_repo_roots()]
+            stage2_src = next((p for p in stage2_cands if p.is_file()), None)
+            if stage2_src is not None:
+                res_legacy = verify_mirror_witness_integrity(honest, compiler_wasm_path=stage2_src)
+                self.assertFalse(res_legacy["ok"])
+                self.assertFalse(res_legacy["verified"])
+                self.assertEqual(res_legacy["status"], "EXECUTABLE_WEN_UNAVAILABLE")
+                self.assertTrue(res_legacy["blocks_irreversible_action"])
 
     def test_cached_footprint_airgap_tamper_with_recomputed_digest_rejected(self) -> None:
         """Reproduces Astra Wave-D attack: mutating ONLY `verified_footprints[0]['airgap_cut_status']`
@@ -1014,6 +1040,97 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
         self.assertTrue(res_bl["blocks_irreversible_action"])
         with self.assertRaises(ValueError):
             emit_split_witness_candidate(tampered_bool)
+
+    def test_refinement_lean_golden_wire_cert_alignment(self) -> None:
+        """Verify live `daoli_verdict_wasm.wasm` `Op 2` parity with `Refinement.lean` `goldenWireCert`
+        and negative `WireNodeCert` counterexamples."""
+        golden = {
+            "num_nodes": 4,
+            "anchor": 2,
+            "policy_mask": 3,   # nodes {0, 1}
+            "shield_mask": 12,  # nodes {2, 3}
+            "edges": [[0, 1], [3, 2]],
+        }
+        res = verify_wire_node_cert_via_wasm(golden)
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["anchor_in_bounds"])
+        self.assertTrue(res["anchor_shielded"])
+        self.assertTrue(res["masks_disjoint"])
+        self.assertTrue(res["backward_closed"])
+        self.assertTrue(res["no_policy_to_shield_edge"])
+        self.assertTrue(res["check_cut_mask"])
+        self.assertTrue(res["check_taint_path"])
+
+        # Negative 1: policy->shield crossing edge (1, 2)
+        crossing = {**golden, "edges": [[0, 1], [1, 2]]}
+        res_cross = verify_wire_node_cert_via_wasm(crossing)
+        self.assertTrue(res_cross["ok"])
+        self.assertFalse(res_cross["no_policy_to_shield_edge"])
+        self.assertFalse(res_cross["check_cut_mask"])
+        self.assertFalse(res_cross["check_taint_path"])
+
+        # Negative 2: non-backward-closed shield (node 1 -> shielded 3, node 1 not shielded)
+        non_bc = {"num_nodes": 4, "anchor": 2, "policy_mask": 1, "shield_mask": 12, "edges": [[1, 3]]}
+        res_bc = verify_wire_node_cert_via_wasm(non_bc)
+        self.assertTrue(res_bc["ok"])
+        self.assertFalse(res_bc["backward_closed"])
+        self.assertFalse(res_bc["check_cut_mask"])
+        self.assertTrue(res_bc["check_taint_path"])
+
+        # Negative 3: overlapping policy & shield bit at node 1
+        overlap = {"num_nodes": 4, "anchor": 2, "policy_mask": 3, "shield_mask": 14, "edges": []}
+        res_ov = verify_wire_node_cert_via_wasm(overlap)
+        self.assertTrue(res_ov["ok"])
+        self.assertFalse(res_ov["masks_disjoint"])
+        self.assertFalse(res_ov["check_cut_mask"])
+        self.assertFalse(res_ov["check_taint_path"])
+
+        # Negative 4: anchor out of bounds (>= num_nodes)
+        oob = {"num_nodes": 4, "anchor": 4, "policy_mask": 3, "shield_mask": 28, "edges": []}
+        res_oob = verify_wire_node_cert_via_wasm(oob)
+        self.assertTrue(res_oob["ok"])
+        self.assertFalse(res_oob["anchor_in_bounds"])
+        self.assertFalse(res_oob["check_cut_mask"])
+
+    def test_lock_a_scalar_parity_over_all_17_kernel_functions(self) -> None:
+        """Verify live `daoli_verdict_wasm.wasm` (`Op 4`) parity across all 17 functions from
+        `WEN4_VERDICT_KERNEL_SOURCE`."""
+        cases = [
+            (1, [0], 8),
+            (1, [1 << 8], 8),
+            (1, [1 << 3], 3),
+            (2, [0], 9),
+            (2, [1 << 9], 9),
+            (2, [1 << 4], 4),
+            (3, [0], 0),
+            (3, [1], 1),
+            (4, [2, 2, 1, 0, 0], 2),     # tainted + ledger -> CROSSED_BOUNDARY_TARGET
+            (4, [128, 256, 1, 0, 1], 1),  # tainted + action_mode + PRODUCTION_STATE -> CROSSED_TAINTED_WRITE
+            (4, [64, 256, 0, 2, 1], 0),   # untainted -> INTACT
+            (5, [2, 2, 0], 1),            # covert_erasure_capture
+            (5, [4, 2, 1], 0),            # negated_quoted suppresses amnesiac_fork
+            (6, [4, 256, 0], 9),          # provenance preserve refutes amnesiac_fork + covert_erasure_capture
+            (7, [2, 2, 0, 2, 0, 0], 2),   # covert erasure -> OBSTRUCTED
+            (7, [4, 256, 0, 0, 0, 0], 0), # clean provenance preserve -> GROUNDED
+            (7, [4, 256, 0, 0, 0, 1], 1), # action mode clean -> OPEN_LOCUS
+            (8, [1, 2], 2),
+            (9, [0, 1], 1),
+            (10, [3, 6], 7),
+            (11, [2, 0, 0, 2], 0),        # chilling_permanence refuted -> no abstain
+            (11, [2, 0, 0, 0], 1),        # unrefuted, unwitnessed -> abstain
+            (12, [0, 2, 0, 0, 0], 1),     # abstain elevates GROUNDED -> OPEN_LOCUS
+            (13, [2, 2, 1, 2, 1], 11),    # tainted(1) + boundary(2) + breach(8) = 11
+            (14, [1, 0, 5], 33),          # 1 | (1 << 5) = 33
+            (15, [4, 5, 2], 36),          # 4 | (1 << 5) = 36
+            (16, [1, 4, 0, 2], 0),        # policy 0 -> shield 2 crosses
+            (16, [1, 4, 0, 1], 1),        # edge 0 -> 1 does not cross into shield 2
+            (17, [1, 4, 4, 1], 1),        # disjoint & unreached
+            (17, [1, 4, 4, 5], 0),        # closure reached anchor -> fails
+        ]
+        for fn_id, args, expected in cases:
+            res = invoke_verdict_wasm_op(4, {"fn_id": fn_id, "args": args})
+            self.assertTrue(res["ok"], (fn_id, args, res))
+            self.assertEqual(res["result"], expected, (fn_id, args, res))
 
 
 if __name__ == "__main__":

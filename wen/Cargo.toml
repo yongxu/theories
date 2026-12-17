@@ -25,6 +25,7 @@ members = [
     "crates/daoli-wen-port",
     "crates/daoli-seed",
     "crates/daoli-seed-wasm",
+    "crates/daoli-verdict-wasm",
     "cgg/daoli-cgg",
     "cgg/daoli-cgg-wasm",
 ]
