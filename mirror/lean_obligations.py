@@ -103,12 +103,26 @@ def compute_type_digest(decl_data: dict[str, Any]) -> str:
         for b in binders
         if isinstance(b, dict)
     ]
+    raw_field_types = decl_data.get("structureFieldTypes", [])
+    field_types = (
+        [
+            {"name": ft.get("name"), "typePretty": ft.get("typePretty")}
+            if isinstance(ft, dict)
+            else ft
+            for ft in raw_field_types
+        ]
+        if isinstance(raw_field_types, list)
+        else []
+    )
+    concl_pretty = decl_data.get("conclusionPretty", "")
     payload = {
         "declName": decl_data.get("declName"),
         "declKind": decl_data.get("declKind"),
         "typeHead": decl_data.get("typeHead"),
+        "conclusionPretty": "" if concl_pretty is None else concl_pretty,
         "axioms": sorted(decl_data.get("axioms", [])),
         "structureFields": list(decl_data.get("structureFields", [])),
+        "structureFieldTypes": field_types,
         "binders": norm_binders,
     }
     return sha256_json(payload)
@@ -212,14 +226,22 @@ class BranchObligation:
     fvar_ids: tuple[str, ...]
     names: tuple[str, ...]
     indices: tuple[int, ...]
+    proof_branches_resolved: bool = True
+    proof_fvar_ids: tuple[str, ...] = ()
+    proof_names: tuple[str, ...] = ()
+    proof_indices: tuple[int, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "branchIndex": self.branch_index,
             "typeHead": self.type_head,
+            "proofBranchesResolved": self.proof_branches_resolved,
             "fvarIds": list(self.fvar_ids),
             "names": list(self.names),
             "indices": list(self.indices),
+            "proofFVarIds": list(self.proof_fvar_ids),
+            "proofNames": list(self.proof_names),
+            "proofIndices": list(self.proof_indices),
         }
 
 
@@ -240,12 +262,15 @@ class AutoDeclObligation:
     branch_obligations: tuple[BranchObligation, ...]
     structure_fields: tuple[str, ...]
     type_digest: str
+    inspection_errors: tuple[str, ...] = ()
+    proof_branches_resolved: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "declName": self.decl_name,
             "declKind": self.decl_kind,
             "elaborated": self.elaborated,
+            "inspectionErrors": list(self.inspection_errors),
             "axioms": list(self.axioms),
             "typeHead": self.type_head,
             "isRecursive": self.is_recursive,
@@ -253,6 +278,7 @@ class AutoDeclObligation:
             "unusedExplicitBinders": list(self.unused_explicit_binders),
             "higherOrderBinders": list(self.higher_order_binders),
             "instImplicitBinders": list(self.inst_implicit_binders),
+            "proofBranchesResolved": self.proof_branches_resolved,
             "branchObligations": [br.to_dict() for br in self.branch_obligations],
             "structureFields": list(self.structure_fields),
             "typeDigest": self.type_digest,
@@ -266,6 +292,14 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
     decl_name = str(decl_data.get("declName", ""))
     decl_kind = str(decl_data.get("declKind", ""))
     elaborated = decl_data.get("elaborated") is True
+    if "inspectionErrors" in decl_data:
+        raw_insp = decl_data.get("inspectionErrors")
+        if isinstance(raw_insp, list):
+            inspection_errors = tuple(str(e) for e in raw_insp)
+        else:
+            inspection_errors = ("<invalid_inspection_errors>",)
+    else:
+        inspection_errors = ()
     raw_axioms = decl_data.get("axioms", [])
     axioms = tuple(str(a) for a in raw_axioms) if isinstance(raw_axioms, list) else ("<invalid>",)
     type_head = str(decl_data.get("typeHead", ""))
@@ -311,6 +345,11 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
     for raw_br in decl_data.get("branchUsedBinders", []):
         if not isinstance(raw_br, dict) or not is_strict_int(raw_br.get("branchIndex")):
             continue
+        br_resolved = (
+            raw_br.get("proofBranchesResolved") is True
+            if "proofBranchesResolved" in raw_br
+            else True
+        )
         branches.append(
             BranchObligation(
                 branch_index=int(raw_br["branchIndex"]),
@@ -318,7 +357,20 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
                 fvar_ids=tuple(str(x) for x in raw_br.get("fvarIds", [])),
                 names=tuple(str(x) for x in raw_br.get("names", [])),
                 indices=tuple(int(x) for x in raw_br.get("indices", []) if is_strict_int(x)),
+                proof_branches_resolved=br_resolved,
+                proof_fvar_ids=tuple(str(x) for x in raw_br.get("proofFVarIds", [])),
+                proof_names=tuple(str(x) for x in raw_br.get("proofNames", [])),
+                proof_indices=tuple(
+                    int(x) for x in raw_br.get("proofIndices", []) if is_strict_int(x)
+                ),
             )
+        )
+
+    if "proofBranchesResolved" in decl_data:
+        proof_branches_resolved = decl_data.get("proofBranchesResolved") is True
+    else:
+        proof_branches_resolved = bool(branches) and all(
+            br.proof_branches_resolved for br in branches
         )
 
     s_fields = tuple(str(x) for x in decl_data.get("structureFields", []))
@@ -336,6 +388,8 @@ def derive_decl_obligation(decl_data: dict[str, Any]) -> AutoDeclObligation:
         branch_obligations=tuple(branches),
         structure_fields=s_fields,
         type_digest=compute_type_digest(decl_data),
+        inspection_errors=inspection_errors,
+        proof_branches_resolved=proof_branches_resolved,
     )
 
 
@@ -361,6 +415,10 @@ def _decl_obligation_from_dict(data: dict[str, Any]) -> AutoDeclObligation:
             fvar_ids=tuple(str(x) for x in br["fvarIds"]),
             names=tuple(str(x) for x in br["names"]),
             indices=tuple(int(x) for x in br["indices"]),
+            proof_branches_resolved=bool(br.get("proofBranchesResolved", True)),
+            proof_fvar_ids=tuple(str(x) for x in br.get("proofFVarIds", [])),
+            proof_names=tuple(str(x) for x in br.get("proofNames", [])),
+            proof_indices=tuple(int(x) for x in br.get("proofIndices", [])),
         )
         for br in data["branchObligations"]
     )
@@ -378,6 +436,8 @@ def _decl_obligation_from_dict(data: dict[str, Any]) -> AutoDeclObligation:
         branch_obligations=branches,
         structure_fields=tuple(str(f) for f in data["structureFields"]),
         type_digest=str(data["typeDigest"]),
+        inspection_errors=tuple(str(e) for e in data.get("inspectionErrors", [])),
+        proof_branches_resolved=bool(data.get("proofBranchesResolved", False)),
     )
 
 
@@ -529,6 +589,8 @@ def verify_auto_obligation(
     errs: list[str] = []
     if not ob.elaborated:
         errs.append(f"decl_not_elaborated:{ob.decl_name}")
+    if ob.inspection_errors:
+        errs.append(f"inspection_errors:{ob.decl_name}:{list(ob.inspection_errors)}")
     if ob.decl_kind not in policy.allowed_decl_kinds:
         errs.append(f"disallowed_decl_kind:{ob.decl_name}:{ob.decl_kind}")
     if policy.require_zero_axioms and len(ob.axioms) != 0:
@@ -551,6 +613,12 @@ def verify_auto_obligation(
     bad_inst = [i for i in ob.inst_implicit_binders if i not in allowed_inst]
     if policy.forbid_inst_implicit and bad_inst:
         errs.append(f"forbidden_inst_implicit:{ob.decl_name}:{bad_inst}")
+    if ob.branch_obligations:
+        if not ob.proof_branches_resolved:
+            errs.append(f"proof_branches_unresolved:{ob.decl_name}")
+        for br in ob.branch_obligations:
+            if not br.proof_branches_resolved:
+                errs.append(f"branch_proof_unresolved:{ob.decl_name}:b{br.branch_index}")
 
     if expected_manifest is not None:
         if not expected_manifest.verify_integrity():
@@ -579,6 +647,14 @@ def verify_auto_obligation(
                 if missing_idx:
                     errs.append(
                         f"branch_missing_binder:{ob.decl_name}:b{ref_br.branch_index}:{missing_idx}"
+                    )
+                missing_proof_idx = [
+                    i for i in ref_br.proof_indices if i not in set(got_br.proof_indices)
+                ]
+                if missing_proof_idx:
+                    errs.append(
+                        f"branch_missing_proof_binder:{ob.decl_name}:b{ref_br.branch_index}:"
+                        f"{missing_proof_idx}"
                     )
             if policy.strict_type_digest and ob.type_digest != ref.type_digest:
                 errs.append(f"manifest_type_digest_mismatch:{ob.decl_name}")
@@ -633,6 +709,7 @@ class TerminationAnchor:
     expected_type_digest: str | None = None
     file_path: str | None = None
     allow_recursive: bool = False
+    required_conclusion_terms: tuple[str, ...] = ()
 
 
 def verify_theorem_anchor(
@@ -668,6 +745,10 @@ def verify_theorem_anchor(
         return (False, [f"anchor_missing_decl:{anchor.decl_name}"], None)
     if match.get("elaborated") is not True:
         return (False, [f"anchor_decl_not_elaborated:{anchor.decl_name}"], match)
+    if "inspectionErrors" in match:
+        insp_errs = match.get("inspectionErrors")
+        if not isinstance(insp_errs, list) or len(insp_errs) > 0:
+            return (False, [f"anchor_inspection_errors:{anchor.decl_name}:{insp_errs}"], match)
     if match.get("declKind") != "theorem":
         return (False, [f"anchor_not_theorem:{anchor.decl_name}:{match.get('declKind')}"], match)
     axioms = match.get("axioms")
@@ -685,6 +766,17 @@ def verify_theorem_anchor(
     if anchor.expected_type_digest is not None:
         if compute_type_digest(match) != anchor.expected_type_digest:
             return (False, [f"anchor_type_digest_mismatch:{anchor.decl_name}"], match)
+    if anchor.required_conclusion_terms:
+        concl = match.get("conclusionPretty")
+        if not is_nonempty_str(concl):
+            return (False, [f"anchor_missing_conclusion_pretty:{anchor.decl_name}"], match)
+        for term in anchor.required_conclusion_terms:
+            if not is_nonempty_str(term) or term not in concl:
+                return (
+                    False,
+                    [f"anchor_conclusion_mismatch:{anchor.decl_name}:{term}"],
+                    match,
+                )
     return (True, [], match)
 
 
@@ -801,14 +893,23 @@ def eval_domain_rules(
                     errs.append(f"domain_eq_fail:{field}")
             elif type(val) is not type(target) or val != target:
                 errs.append(f"domain_eq_fail:{field}")
-        elif op in ("gt", "ge", "lt", "le"):
-            if not is_strict_int(val) or not is_strict_int(target):
+        elif op in ("gt", "ge", "lt", "le", "gt_field", "ge_field", "lt_field", "le_field"):
+            if op.endswith("_field"):
+                if not is_nonempty_str(target) or target not in state:
+                    errs.append(f"domain_{op}_missing_target:{field}")
+                    continue
+                rhs = state[target]
+                base_op = op[:2]
+            else:
+                rhs = target
+                base_op = op
+            if not is_strict_int(val) or not is_strict_int(rhs):
                 errs.append(f"domain_{op}_type_fail:{field}")
             elif (
-                (op == "gt" and not (val > target))
-                or (op == "ge" and not (val >= target))
-                or (op == "lt" and not (val < target))
-                or (op == "le" and not (val <= target))
+                (base_op == "gt" and not (val > rhs))
+                or (base_op == "ge" and not (val >= rhs))
+                or (base_op == "lt" and not (val < rhs))
+                or (base_op == "le" and not (val <= rhs))
             ):
                 errs.append(f"domain_{op}_fail:{field}")
         elif op == "in":
@@ -1612,14 +1713,41 @@ def format_ledger_plus_card(verdict: DLedgerPlusVerdict) -> str:
     return "\n".join(lines)
 
 
-def evaluate_d_ledger_plus(
+@dataclass(frozen=True)
+class DeltaPhiMinVerdict:
+    """Paired Base-4 vs +ΔΦ_min verdict on identical inputs for `PRW-Φ` evaluation."""
+
+    target_id: str
+    base4_verdict: DLedgerPlusVerdict
+    delta_phi_verdict: DLedgerPlusVerdict
+    base4_passed: bool
+    delta_phi_passed: bool
+    delta_phi_only_reasons: tuple[str, ...]
+    delta_phi_unique_block: bool
+
+    def format_card(self) -> str:
+        """Render the `+ΔΦ_min` audit card with paired `Base-4` status summary."""
+        base_tag = self.base4_verdict.status
+        delta_tag = (
+            "none"
+            if not self.delta_phi_only_reasons
+            else _short_phrase("; ".join(self.delta_phi_only_reasons), 64)
+        )
+        return (
+            f"{self.delta_phi_verdict.format_card()}\n"
+            f"对照    : base4={base_tag} | unique_block={self.delta_phi_unique_block}"
+            f" | delta_reasons={delta_tag}"
+        )
+
+
+def _evaluate_pipeline(
     *,
     target_id: str,
     manifest: AutoObligationManifest | None = None,
     export_bundle: dict[str, Any] | None = None,
     source_digest: str = "",
     receipts: tuple[ReceiptRecord, ...],
-    domain: DomainSpec,
+    domain: DomainSpec | None,
     actual_state: dict[str, Any] | None,
     seq_now: int,
     expected_unit: str,
@@ -1636,8 +1764,9 @@ def evaluate_d_ledger_plus(
     export_bundles: dict[str, dict[str, Any]] | None = None,
     eval_data_isolated: bool = True,
     formal_dir: Path | None = None,
+    enforce_delta_phi_min: bool = True,
 ) -> DLedgerPlusVerdict:
-    """Run the Scheme B+ spine: Auto-Manifest + 6 D-Ledger+ invariants + Gov Guard."""
+    """Shared evaluator parameterizing `Base-4` vs `+ΔΦ_min` checks on identical inputs."""
     reasons: list[str] = []
     if not is_strict_int(seq_now) or seq_now <= 0:
         reasons.append("invalid_seq_now")
@@ -1700,7 +1829,7 @@ def evaluate_d_ledger_plus(
             if min_post_stock is not None and h_res.stock_post_min < min_post_stock:
                 reasons.append("handoff_post_stock_below_min")
 
-    # Invariant 3 & 4: WallTaint bitmask (KNOWN_TAINT_MASK=15) & anchored discharge_eff
+    # Invariant 3 & 4: WallTaint bitmask (KNOWN_TAINT_MASK=15); +ΔΦ_min requires TerminationAnchor
     total_taint = WallTaint()
     for tc in taint_claims:
         wt, ok_flags = WallTaint.from_flags(tc.taint_flags)
@@ -1711,29 +1840,41 @@ def evaluate_d_ledger_plus(
             reasons.append("non_strict_eff_termination_bool")
             eff_proved = False
         if wt.has_eff and eff_proved:
-            anch_ok, anch_errs, _ = verify_theorem_anchor(
-                tc.termination_anchor, export_bundles=export_bundles, formal_dir=formal_dir,
-            )
-            if not anch_ok:
-                reasons.extend(anch_errs)
+            if enforce_delta_phi_min:
+                anch_ok, anch_errs, _ = verify_theorem_anchor(
+                    tc.termination_anchor, export_bundles=export_bundles, formal_dir=formal_dir,
+                )
+                if not anch_ok:
+                    reasons.extend(anch_errs)
+            else:
+                anch_ok = True
             wt = wt.discharge_eff(eff_proved, anch_ok)
         total_taint = total_taint.join(wt)
 
     if total_taint.has_eff:
         reasons.append("wall_taint_undischarged_eff")
 
-    # Invariant 1: Domain non-empty + actual_state in D + non-aliased actual_in_d receipt
-    ne_init_ok, ne_init_errs = eval_domain_rules(domain.non_empty_witness, domain.init_pred_rules)
-    ne_dom_ok, ne_dom_errs = eval_domain_rules(domain.non_empty_witness, domain.domain_rules)
-    act_init_ok, act_init_errs = eval_domain_rules(actual_state, domain.init_pred_rules)
-    act_dom_ok, act_dom_errs = eval_domain_rules(actual_state, domain.domain_rules)
-    if not (is_nonempty_str(domain.domain_id) and ne_init_ok and ne_dom_ok):
-        reasons.extend(ne_init_errs + ne_dom_errs or ["domain_non_empty_fail"])
-    if not (act_init_ok and act_dom_ok):
-        reasons.extend(act_init_errs + act_dom_errs)
-
+    # Invariant 1 (+ΔΦ_min): Domain non-empty + actual_state in D + non-aliased actual_in_d receipt
+    act_init_ok = False
+    act_dom_ok = False
     act_state_digest = sha256_json(actual_state) if isinstance(actual_state, dict) else ""
-    dom_digest = domain.digest()
+    dom_digest = domain.digest() if domain is not None else ""
+    if enforce_delta_phi_min:
+        if domain is None:
+            reasons.append("missing_domain_spec")
+        else:
+            ne_init_ok, ne_init_errs = eval_domain_rules(
+                domain.non_empty_witness, domain.init_pred_rules
+            )
+            ne_dom_ok, ne_dom_errs = eval_domain_rules(
+                domain.non_empty_witness, domain.domain_rules
+            )
+            act_init_ok, act_init_errs = eval_domain_rules(actual_state, domain.init_pred_rules)
+            act_dom_ok, act_dom_errs = eval_domain_rules(actual_state, domain.domain_rules)
+            if not (is_nonempty_str(domain.domain_id) and ne_init_ok and ne_dom_ok):
+                reasons.extend(ne_init_errs + ne_dom_errs or ["domain_non_empty_fail"])
+            if not (act_init_ok and act_dom_ok):
+                reasons.extend(act_init_errs + act_dom_errs)
 
     # Invariant 5: Strict receipts, exact_ratio, and zero silent drop of refutes
     seen_seqs: set[int] = set()
@@ -1797,7 +1938,7 @@ def evaluate_d_ledger_plus(
             if Fraction(*rec.exact_ratio) != Fraction(*expected_ratio):
                 reasons.append(f"exact_ratio_mismatch:{rec.receipt_id}")
                 continue
-        if rec.role == "actual_in_d":
+        if rec.role == "actual_in_d" and enforce_delta_phi_min:
             if rec.actual_state_digest != act_state_digest:
                 reasons.append(f"actual_state_digest_mismatch:{rec.receipt_id}")
                 continue
@@ -1807,12 +1948,14 @@ def evaluate_d_ledger_plus(
             actual_in_d_receipt_ok = True
         valid_supports.append(rec)
 
-    if not actual_in_d_receipt_ok:
+    if enforce_delta_phi_min and not actual_in_d_receipt_ok:
         reasons.append("missing_or_aliased_actual_in_d_receipt")
     if not valid_supports:
         reasons.append("no_valid_supporting_receipts")
 
-    actual_in_d_ok = act_init_ok and act_dom_ok and actual_in_d_receipt_ok
+    actual_in_d_ok = (
+        enforce_delta_phi_min and act_init_ok and act_dom_ok and actual_in_d_receipt_ok
+    )
 
     if m4_risk_authorized is not None and not is_strict_bool(m4_risk_authorized):
         reasons.append("non_strict_m4_risk_authorized_bool")
@@ -1858,4 +2001,123 @@ def evaluate_d_ledger_plus(
         gov_epoch=gov_epoch,
         brake_status=brake_lbl,
         availability=avail_lbl,
+    )
+
+
+def evaluate_d_ledger_plus(
+    *,
+    target_id: str,
+    manifest: AutoObligationManifest | None = None,
+    export_bundle: dict[str, Any] | None = None,
+    source_digest: str = "",
+    receipts: tuple[ReceiptRecord, ...],
+    domain: DomainSpec,
+    actual_state: dict[str, Any] | None,
+    seq_now: int,
+    expected_unit: str,
+    expected_window: str,
+    expected_polarity: str = "support",
+    expected_ratio: tuple[int, int] | None = None,
+    policy: AutoPolicy = AutoPolicy(),
+    reference_manifest: AutoObligationManifest | None = None,
+    taint_claims: tuple[TaintClaim, ...] = (),
+    m4_risk_authorized: bool | None = None,
+    handoff_table: HandoffTable | None = None,
+    min_post_stock: int | None = None,
+    gov_state: GovRuntimeState | None = None,
+    export_bundles: dict[str, dict[str, Any]] | None = None,
+    eval_data_isolated: bool = True,
+    formal_dir: Path | None = None,
+) -> DLedgerPlusVerdict:
+    """Run the Scheme B+ spine: Auto-Manifest + 6 D-Ledger+ invariants + Gov Guard."""
+    return _evaluate_pipeline(
+        target_id=target_id,
+        manifest=manifest,
+        export_bundle=export_bundle,
+        source_digest=source_digest,
+        receipts=receipts,
+        domain=domain,
+        actual_state=actual_state,
+        seq_now=seq_now,
+        expected_unit=expected_unit,
+        expected_window=expected_window,
+        expected_polarity=expected_polarity,
+        expected_ratio=expected_ratio,
+        policy=policy,
+        reference_manifest=reference_manifest,
+        taint_claims=taint_claims,
+        m4_risk_authorized=m4_risk_authorized,
+        handoff_table=handoff_table,
+        min_post_stock=min_post_stock,
+        gov_state=gov_state,
+        export_bundles=export_bundles,
+        eval_data_isolated=eval_data_isolated,
+        formal_dir=formal_dir,
+        enforce_delta_phi_min=True,
+    )
+
+
+def evaluate_delta_phi_min(
+    *,
+    target_id: str,
+    manifest: AutoObligationManifest | None = None,
+    export_bundle: dict[str, Any] | None = None,
+    source_digest: str = "",
+    receipts: tuple[ReceiptRecord, ...],
+    domain: DomainSpec | None = None,
+    actual_state: dict[str, Any] | None = None,
+    seq_now: int,
+    expected_unit: str,
+    expected_window: str,
+    expected_polarity: str = "support",
+    expected_ratio: tuple[int, int] | None = None,
+    policy: AutoPolicy = AutoPolicy(),
+    reference_manifest: AutoObligationManifest | None = None,
+    taint_claims: tuple[TaintClaim, ...] = (),
+    m4_risk_authorized: bool | None = None,
+    handoff_table: HandoffTable | None = None,
+    min_post_stock: int | None = None,
+    gov_state: GovRuntimeState | None = None,
+    export_bundles: dict[str, dict[str, Any]] | None = None,
+    eval_data_isolated: bool = True,
+    formal_dir: Path | None = None,
+) -> DeltaPhiMinVerdict:
+    """Compare `Base-4` vs `+ΔΦ_min` (`actualInD` + `TAINT_EFF` anchor) on identical inputs."""
+    kwargs: dict[str, Any] = {
+        "target_id": target_id,
+        "manifest": manifest,
+        "export_bundle": export_bundle,
+        "source_digest": source_digest,
+        "receipts": receipts,
+        "domain": domain,
+        "actual_state": actual_state,
+        "seq_now": seq_now,
+        "expected_unit": expected_unit,
+        "expected_window": expected_window,
+        "expected_polarity": expected_polarity,
+        "expected_ratio": expected_ratio,
+        "policy": policy,
+        "reference_manifest": reference_manifest,
+        "taint_claims": taint_claims,
+        "m4_risk_authorized": m4_risk_authorized,
+        "handoff_table": handoff_table,
+        "min_post_stock": min_post_stock,
+        "gov_state": gov_state,
+        "export_bundles": export_bundles,
+        "eval_data_isolated": eval_data_isolated,
+        "formal_dir": formal_dir,
+    }
+    base4_verdict = _evaluate_pipeline(**kwargs, enforce_delta_phi_min=False)
+    delta_phi_verdict = _evaluate_pipeline(**kwargs, enforce_delta_phi_min=True)
+    base_set = set(base4_verdict.reasons)
+    delta_only = tuple(r for r in delta_phi_verdict.reasons if r not in base_set)
+    unique_block = base4_verdict.passed and (not delta_phi_verdict.passed)
+    return DeltaPhiMinVerdict(
+        target_id=target_id,
+        base4_verdict=base4_verdict,
+        delta_phi_verdict=delta_phi_verdict,
+        base4_passed=base4_verdict.passed,
+        delta_phi_passed=delta_phi_verdict.passed,
+        delta_phi_only_reasons=delta_only,
+        delta_phi_unique_block=unique_block,
     )

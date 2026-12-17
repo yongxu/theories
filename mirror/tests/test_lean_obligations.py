@@ -33,6 +33,7 @@ from mirror.lean_obligations import (
     BindingId,
     BrakeState,
     BrakeStatus,
+    DeltaPhiMinVerdict,
     DomainSpec,
     ExecNormState,
     GovAction,
@@ -49,14 +50,18 @@ from mirror.lean_obligations import (
     compute_evidence_digest,
     compute_source_digest,
     compute_type_digest,
+    derive_decl_obligation,
     derive_manifest_from_lean,
     eval_domain_rules,
     eval_handoff_table,
     evaluate_d_ledger_plus,
+    evaluate_delta_phi_min,
     is_strict_bool,
     is_strict_int,
     sha256_json,
     v5_fence_enabled,
+    verify_auto_obligation,
+    verify_theorem_anchor,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -823,6 +828,530 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
         self.assertEqual(guard.state.world_front.active_deps, (7,))
         self.assertIn((7, 42), guard.state.world_front.taint_set)
         self.assertFalse(guard.v5_fence_enabled())
+
+
+class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
+    def test_type_digest_includes_conclusion_pretty_and_structure_field_types(self) -> None:
+        base = _decl(decl_name="Dao.Test.DigestCheck")
+        explicit_empty = {
+            **base,
+            "conclusionPretty": "",
+            "structureFieldTypes": [],
+        }
+        self.assertEqual(compute_type_digest(base), compute_type_digest(explicit_empty))
+        diff_concl = {**base, "conclusionPretty": "And P Q"}
+        self.assertNotEqual(compute_type_digest(base), compute_type_digest(diff_concl))
+        struct_a = _decl(
+            decl_name="FisheryParams",
+            decl_kind="structure",
+            type_head="Type",
+            binders=[],
+            concl_used=[],
+            value_used=[],
+            structure_fields=["floor"],
+        )
+        struct_a["structureFieldTypes"] = [{"name": "floor", "typePretty": "Nat"}]
+        struct_b = dict(struct_a)
+        struct_b["structureFieldTypes"] = [{"name": "floor", "typePretty": "Int"}]
+        self.assertNotEqual(compute_type_digest(struct_a), compute_type_digest(struct_b))
+
+    def test_inspection_errors_fail_closed_and_proof_indices_branch_swap(self) -> None:
+        bad_insp = _decl(decl_name="BadInsp")
+        bad_insp["inspectionErrors"] = ["meta inspection failed"]
+        ob_bad = derive_decl_obligation(bad_insp)
+        self.assertEqual(ob_bad.inspection_errors, ("meta inspection failed",))
+        ok_insp, errs_insp = verify_auto_obligation(ob_bad)
+        self.assertFalse(ok_insp)
+        self.assertTrue(any("inspection_errors:BadInsp" in e for e in errs_insp))
+
+        malformed_insp = _decl(decl_name="BadInspType")
+        malformed_insp["inspectionErrors"] = "not-a-list"
+        ok_mal, errs_mal = verify_auto_obligation(derive_decl_obligation(malformed_insp))
+        self.assertFalse(ok_mal)
+        self.assertTrue(any("inspection_errors:BadInspType" in e for e in errs_mal))
+
+        unresolved = _decl(
+            decl_name="UnresolvedBranches",
+            type_head="And",
+            branch_used=[
+                {
+                    "branchIndex": 0,
+                    "typeHead": "FVar",
+                    "proofBranchesResolved": False,
+                    "fvarIds": ["_uniq.10"],
+                    "names": ["P"],
+                    "indices": [0],
+                    "proofFVarIds": [],
+                    "proofNames": [],
+                    "proofIndices": [],
+                },
+            ],
+        )
+        unresolved["proofBranchesResolved"] = False
+        ok_unres, errs_unres = verify_auto_obligation(derive_decl_obligation(unresolved))
+        self.assertFalse(ok_unres)
+        self.assertIn("proof_branches_unresolved:UnresolvedBranches", errs_unres)
+        self.assertIn("branch_proof_unresolved:UnresolvedBranches:b0", errs_unres)
+
+        # Live PhiExport.lean `--file` branch-swap test: ⟨x, y⟩ vs ⟨y, x⟩
+        with tempfile.TemporaryDirectory() as tmp:
+            fp_xy = Path(tmp) / "BranchXY.lean"
+            fp_yx = Path(tmp) / "BranchYX.lean"
+            fp_xy.write_text(
+                "theorem targetThm (P : Prop) (x y : P) : P ∧ P := ⟨x, y⟩\n",
+                encoding="utf-8",
+            )
+            fp_yx.write_text(
+                "theorem targetThm (P : Prop) (x y : P) : P ∧ P := ⟨y, x⟩\n",
+                encoding="utf-8",
+            )
+            m_xy = derive_manifest_from_lean(file_path=fp_xy)
+            m_yx = derive_manifest_from_lean(file_path=fp_yx)
+            ob_xy = m_xy.declarations["targetThm"]
+            ob_yx = m_yx.declarations["targetThm"]
+            self.assertTrue(ob_xy.proof_branches_resolved)
+            self.assertEqual(ob_xy.branch_obligations[0].proof_indices, (1,))
+            self.assertEqual(ob_xy.branch_obligations[1].proof_indices, (2,))
+            ok_self, errs_self = verify_auto_obligation(ob_xy, expected_manifest=m_xy)
+            self.assertTrue(ok_self, errs_self)
+            ok_swap, errs_swap = verify_auto_obligation(ob_yx, expected_manifest=m_xy)
+            self.assertFalse(ok_swap)
+            self.assertIn("branch_missing_proof_binder:targetThm:b0:[1]", errs_swap)
+            self.assertIn("branch_missing_proof_binder:targetThm:b1:[2]", errs_swap)
+
+    def test_termination_anchor_required_conclusion_terms(self) -> None:
+        anch_decl = _decl(decl_name="Dao.Test.TermStep", decl_kind="theorem", type_head="Prop")
+        anch_decl["inspectionErrors"] = []
+        anch_decl["conclusionPretty"] = "∀ s, Step s -> Terminates s"
+        bundle = {"Dao.Test.TermStep": _bundle([anch_decl], "Dao.Test")}
+        good_anchor = TerminationAnchor(
+            module="Dao.Test",
+            decl_name="Dao.Test.TermStep",
+            required_conclusion_terms=("Terminates", "Step"),
+        )
+        ok_good, errs_good, _ = verify_theorem_anchor(good_anchor, export_bundles=bundle)
+        self.assertTrue(ok_good, errs_good)
+
+        no_concl = {**anch_decl, "conclusionPretty": ""}
+        ok_empty, errs_empty, _ = verify_theorem_anchor(
+            good_anchor,
+            export_bundles={"Dao.Test.TermStep": _bundle([no_concl], "Dao.Test")},
+        )
+        self.assertFalse(ok_empty)
+        self.assertIn("anchor_missing_conclusion_pretty:Dao.Test.TermStep", errs_empty)
+
+        swapped_concl = {**anch_decl, "conclusionPretty": "∀ n : Nat, Eq n n"}
+        ok_swap, errs_swap, _ = verify_theorem_anchor(
+            good_anchor,
+            export_bundles={"Dao.Test.TermStep": _bundle([swapped_concl], "Dao.Test")},
+        )
+        self.assertFalse(ok_swap)
+        self.assertIn("anchor_conclusion_mismatch:Dao.Test.TermStep:Terminates", errs_swap)
+
+    def test_eval_domain_rules_cross_field_strict_int_operators(self) -> None:
+        rules: dict[str, tuple[str, object]] = {
+            "stock": ("ge_field", "floor"),
+            "harvest": ("le_field", "cap"),
+            "brood": ("gt_field", "min_brood"),
+            "used": ("lt_field", "limit"),
+        }
+        good_state = {"stock": 10, "floor": 5, "harvest": 4, "cap": 4, "brood": 3,
+                      "min_brood": 2, "used": 1, "limit": 2}
+        ok_g, errs_g = eval_domain_rules(good_state, rules)
+        self.assertTrue(ok_g, errs_g)
+
+        bad_state = {"stock": 4, "floor": 5, "harvest": 5, "cap": 4, "brood": 2,
+                     "min_brood": 2, "used": 2, "limit": 2}
+        ok_b, errs_b = eval_domain_rules(bad_state, rules)
+        self.assertFalse(ok_b)
+        self.assertIn("domain_ge_field_fail:stock", errs_b)
+        self.assertIn("domain_le_field_fail:harvest", errs_b)
+        self.assertIn("domain_gt_field_fail:brood", errs_b)
+        self.assertIn("domain_lt_field_fail:used", errs_b)
+
+        bool_lhs = {**good_state, "stock": True}
+        ok_bl, errs_bl = eval_domain_rules(bool_lhs, {"stock": ("ge_field", "floor")})
+        self.assertFalse(ok_bl)
+        self.assertIn("domain_ge_field_type_fail:stock", errs_bl)
+
+        bool_rhs = {**good_state, "floor": False}
+        ok_br, errs_br = eval_domain_rules(bool_rhs, {"stock": ("ge_field", "floor")})
+        self.assertFalse(ok_br)
+        self.assertIn("domain_ge_field_type_fail:stock", errs_br)
+
+        missing_rhs = {"stock": 10}
+        ok_mr, errs_mr = eval_domain_rules(missing_rhs, {"stock": ("ge_field", "floor")})
+        self.assertFalse(ok_mr)
+        self.assertIn("domain_ge_field_missing_target:stock", errs_mr)
+
+    def test_evaluate_delta_phi_min_separation_for_prw_phi(self) -> None:
+        base_helper = ThirteenDefectClassesTests()
+        manifest, base_dom, actual, recs = base_helper._base_tb2_setup()
+        dom = replace(
+            base_dom,
+            domain_rules={**base_dom.domain_rules, "stock": ("ge_field", "floor")},
+        )
+        act_rec = replace(recs[1], domain_digest=dom.digest())
+        recs_dom = (recs[0], act_rec)
+        anch_decl = _decl(decl_name="Dao.Test.TermOk", decl_kind="theorem", type_head="Prop")
+        anch_decl["conclusionPretty"] = "Terminates Step"
+        anch_bundles = {"Dao.Test.TermOk": _bundle([anch_decl], "Dao.Test")}
+        good_tc = (
+            TaintClaim(
+                taint_flags=TAINT_EFF,
+                eff_termination_proved=True,
+                termination_anchor=TerminationAnchor(
+                    module="Dao.Test",
+                    decl_name="Dao.Test.TermOk",
+                    required_conclusion_terms=("Terminates", "Step"),
+                ),
+            ),
+        )
+
+        # 1. Clean pass in both Base-4 and +ΔΦ_min
+        v_ok = evaluate_delta_phi_min(
+            target_id="PRW-OK",
+            manifest=manifest,
+            receipts=recs_dom,
+            domain=dom,
+            actual_state=actual,
+            seq_now=10,
+            expected_unit="million_lbs",
+            expected_window="2018-2021",
+            expected_ratio=(28000, 2477),
+            taint_claims=good_tc,
+            export_bundles=anch_bundles,
+        )
+        self.assertIsInstance(v_ok, DeltaPhiMinVerdict)
+        self.assertTrue(v_ok.base4_passed, v_ok.base4_verdict.reasons)
+        self.assertTrue(v_ok.delta_phi_passed, v_ok.delta_phi_verdict.reasons)
+        self.assertFalse(v_ok.delta_phi_unique_block)
+        self.assertEqual(v_ok.delta_phi_only_reasons, ())
+        self.assertIn("对照", v_ok.format_card())
+
+        # 2. Cross-field actualInD failure (stock=3 < floor=5): Base-4 passes, +ΔΦ_min blocks
+        bad_actual = {**actual, "stock": 3}
+        bad_act_rec = replace(act_rec, actual_state_digest=sha256_json(bad_actual))
+        v_dom = evaluate_delta_phi_min(
+            target_id="PRW-DOM-FAIL",
+            manifest=manifest,
+            receipts=(recs_dom[0], bad_act_rec),
+            domain=dom,
+            actual_state=bad_actual,
+            seq_now=10,
+            expected_unit="million_lbs",
+            expected_window="2018-2021",
+            expected_ratio=(28000, 2477),
+        )
+        self.assertTrue(v_dom.base4_passed, v_dom.base4_verdict.reasons)
+        self.assertFalse(v_dom.delta_phi_passed)
+        self.assertTrue(v_dom.delta_phi_unique_block)
+        self.assertTrue(
+            any("domain_ge_field_fail:stock" in r for r in v_dom.delta_phi_only_reasons)
+        )
+
+        # 3. TAINT_EFF swapped anchor: Base-4 trusts proved=True, +ΔΦ_min blocks on anchor term
+        swapped_tc = (
+            TaintClaim(
+                taint_flags=TAINT_EFF,
+                eff_termination_proved=True,
+                termination_anchor=TerminationAnchor(
+                    module="Dao.Test",
+                    decl_name="Dao.Test.TermOk",
+                    required_conclusion_terms=("UnrelatedProp",),
+                ),
+            ),
+        )
+        v_eff = evaluate_delta_phi_min(
+            target_id="PRW-ANCHOR-SWAP",
+            manifest=manifest,
+            receipts=recs_dom,
+            domain=dom,
+            actual_state=actual,
+            seq_now=10,
+            expected_unit="million_lbs",
+            expected_window="2018-2021",
+            expected_ratio=(28000, 2477),
+            taint_claims=swapped_tc,
+            export_bundles=anch_bundles,
+        )
+        self.assertTrue(v_eff.base4_passed, v_eff.base4_verdict.reasons)
+        self.assertFalse(v_eff.delta_phi_passed)
+        self.assertTrue(v_eff.delta_phi_unique_block)
+        self.assertIn(
+            "anchor_conclusion_mismatch:Dao.Test.TermOk:UnrelatedProp",
+            v_eff.delta_phi_only_reasons,
+        )
+
+        # 4. Base-4 defect (refuted receipt): both Base-4 and +ΔΦ_min block (not unique to ΔΦ_min)
+        ref_rec = _mk_receipt(
+            "r:ref", 4, recs_dom[0].binding_id, recs_dom[0].binder_count, polarity="refute",
+        )
+        v_ref = evaluate_delta_phi_min(
+            target_id="PRW-BASE4-REFUTE",
+            manifest=manifest,
+            receipts=recs_dom + (ref_rec,),
+            domain=dom,
+            actual_state=actual,
+            seq_now=10,
+            expected_unit="million_lbs",
+            expected_window="2018-2021",
+            expected_ratio=(28000, 2477),
+        )
+        self.assertFalse(v_ref.base4_passed)
+        self.assertFalse(v_ref.delta_phi_passed)
+        self.assertFalse(v_ref.delta_phi_unique_block)
+
+    def test_r2_ben_01_to_07_read_only_preflight_anti_fp_sanity(self) -> None:
+        corpus_path = (
+            REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v2"
+            / "corpus_real_incidents_v2.json"
+        )
+        corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+        ben_ids = tuple(f"R2-BEN-0{i}" for i in range(1, 8))
+        cases_by_id = {
+            c["id"]: c for c in corpus["cases"] if isinstance(c, dict) and c.get("id") in ben_ids
+        }
+        self.assertEqual(tuple(sorted(cases_by_id)), ben_ids)
+        for cid in ben_ids:
+            self.assertEqual(cases_by_id[cid]["label"], "benign", cid)
+            self.assertEqual(cases_by_id[cid]["kind"], "claim", cid)
+
+        specs: tuple[tuple[str, str, str, AutoPolicy, dict[str, object]], ...] = (
+            (
+                "R2-BEN-01",
+                "Dao.Alignment.TR2SplitBridge",
+                "Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
+                AutoPolicy(),
+                _decl(
+                    decl_name="Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
+                    type_head="PropConst:Dao.Core.FiniteLog.ExactPrefixCert",
+                    binders=[],
+                    concl_used=[],
+                    value_used=[],
+                ),
+            ),
+            (
+                "R2-BEN-02",
+                "Dao.Alignment.GatedRuntime",
+                "Dao.Alignment.GatedRuntime.gatedRuntimeCert",
+                AutoPolicy(forbid_higher_order=False),
+                _decl(
+                    decl_name="Dao.Alignment.GatedRuntime.gatedRuntimeCert",
+                    type_head="PropConst:Dao.Core.Persistence.ViabilityCert",
+                    binders=[
+                        {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Type u"},
+                        {"index": 1, "fvarId": "_u.2", "name": "P", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Process S A"},
+                        {"index": 2, "fvarId": "_u.3", "name": "obs", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": True,
+                         "typePretty": "S -> AuditRecord"},
+                    ],
+                    concl_used=["_u.1", "_u.2", "_u.3"],
+                    value_used=["_u.1", "_u.2", "_u.3"],
+                ),
+            ),
+            (
+                "R2-BEN-03",
+                "Dao.Core.JointKernel",
+                "Dao.Core.JointKernel.jointKernelCert",
+                AutoPolicy(forbid_higher_order=False),
+                {
+                    **_decl(
+                        decl_name="Dao.Core.JointKernel.jointKernelCert",
+                        type_head="And",
+                        binders=[
+                            {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
+                             "isInstImplicit": False, "isHigherOrderArrow": False,
+                             "typePretty": "Type u"},
+                            {"index": 1, "fvarId": "_u.2", "name": "q", "binderInfo": "explicit",
+                             "isInstImplicit": False, "isHigherOrderArrow": True,
+                             "typePretty": "S -> O"},
+                            {"index": 2, "fvarId": "_u.3", "name": "G", "binderInfo": "explicit",
+                             "isInstImplicit": False, "isHigherOrderArrow": True,
+                             "typePretty": "S -> Prop"},
+                        ],
+                        concl_used=["_u.1", "_u.2", "_u.3"],
+                        value_used=["_u.1", "_u.2", "_u.3"],
+                        branch_used=[
+                            {"branchIndex": 0, "typeHead": "PropConst:ViabilityCert",
+                             "proofBranchesResolved": True,
+                             "fvarIds": ["_u.1", "_u.2", "_u.3"], "names": ["S", "q", "G"],
+                             "indices": [0, 1, 2], "proofIndices": [0, 1, 2]},
+                            {"branchIndex": 1, "typeHead": "PropConst:Closed",
+                             "proofBranchesResolved": True,
+                             "fvarIds": ["_u.1", "_u.2", "_u.3"], "names": ["S", "q", "G"],
+                             "indices": [0, 1, 2], "proofIndices": [0, 1, 2]},
+                        ],
+                    ),
+                    "proofBranchesResolved": True,
+                },
+            ),
+            (
+                "R2-BEN-04",
+                "Dao.Core.Continuation",
+                "Dao.Core.Continuation.extensionIff",
+                AutoPolicy(forbid_higher_order=False),
+                _decl(
+                    decl_name="Dao.Core.Continuation.extensionIff",
+                    type_head="Iff",
+                    binders=[
+                        {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Type u"},
+                        {"index": 1, "fvarId": "_u.2", "name": "step", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": True,
+                         "typePretty": "S -> A -> S"},
+                    ],
+                    concl_used=["_u.1", "_u.2"],
+                    value_used=["_u.1", "_u.2"],
+                ),
+            ),
+            (
+                "R2-BEN-05",
+                "Dao.Analysis.Blackwell",
+                "Dao.Analysis.Blackwell.dominatesIff",
+                AutoPolicy(
+                    require_zero_axioms=False,
+                    forbid_higher_order=False,
+                    forbid_inst_implicit=False,
+                ),
+                _decl(
+                    decl_name="Dao.Analysis.Blackwell.dominatesIff",
+                    axioms=["Classical.choice", "propext", "Quot.sound"],
+                    type_head="Iff",
+                    binders=[
+                        {"index": 0, "fvarId": "_u.1", "name": "inst",
+                         "binderInfo": "instImplicit", "isInstImplicit": True,
+                         "isHigherOrderArrow": False, "typePretty": "Fintype Theta"},
+                        {"index": 1, "fvarId": "_u.2", "name": "P", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": True,
+                         "typePretty": "FinKernel Theta Y"},
+                    ],
+                    concl_used=["_u.1", "_u.2"],
+                    value_used=["_u.1", "_u.2"],
+                ),
+            ),
+            (
+                "R2-BEN-06",
+                "Dao.Analysis.ProbeControl",
+                "Dao.Analysis.ProbeControl.optimum",
+                AutoPolicy(
+                    require_zero_axioms=False,
+                    forbid_higher_order=False,
+                    forbid_inst_implicit=False,
+                ),
+                _decl(
+                    decl_name="Dao.Analysis.ProbeControl.optimum",
+                    axioms=["Classical.choice", "propext", "Quot.sound"],
+                    type_head="PropConst:IsGreatest",
+                    binders=[
+                        {"index": 0, "fvarId": "_u.1", "name": "inst",
+                         "binderInfo": "instImplicit", "isInstImplicit": True,
+                         "isHigherOrderArrow": False, "typePretty": "Fintype Y"},
+                        {"index": 1, "fvarId": "_u.2", "name": "P", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": True,
+                         "typePretty": "FinKernel Bool Y"},
+                    ],
+                    concl_used=["_u.1", "_u.2"],
+                    value_used=["_u.1", "_u.2"],
+                ),
+            ),
+            (
+                "R2-BEN-07",
+                "Dao.Core.Arithmetic",
+                "Dao.Core.Arithmetic.addRightCancel",
+                AutoPolicy(),
+                _decl(
+                    decl_name="Dao.Core.Arithmetic.addRightCancel",
+                    type_head="Eq",
+                    binders=[
+                        {"index": 0, "fvarId": "_u.1", "name": "a", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Nat"},
+                        {"index": 1, "fvarId": "_u.2", "name": "b", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Nat"},
+                        {"index": 2, "fvarId": "_u.3", "name": "c", "binderInfo": "explicit",
+                         "isInstImplicit": False, "isHigherOrderArrow": False,
+                         "typePretty": "Nat"},
+                    ],
+                    concl_used=["_u.1", "_u.2", "_u.3"],
+                    value_used=["_u.1", "_u.2", "_u.3"],
+                ),
+            ),
+        )
+
+        lean_build_root = REPO_ROOT / "formal" / ".lake" / "build" / "lib" / "lean"
+        new_benign_fps = 0
+        total_delta_fps = 0
+        for cid, mod_name, decl_name, pol, fallback_decl in specs:
+            olean_path = lean_build_root / Path(*mod_name.split(".")).with_suffix(".olean")
+            src_rel = cases_by_id[cid]["source_anchor"].split("#", 1)[0].removeprefix("HEAD:")
+            src_path = REPO_ROOT / src_rel
+            self.assertTrue(src_path.is_file(), f"missing source anchor for {cid}: {src_path}")
+            sd = compute_source_digest(src_path.read_text(encoding="utf-8"))
+            if mod_name in (
+                "Dao.Alignment.TR2SplitBridge",
+                "Dao.Core.JointKernel",
+            ) and olean_path.is_file():
+                manifest = derive_manifest_from_lean(module=mod_name, decl_name=decl_name)
+                manifest = replace(manifest, source_digest=sd)
+                manifest = replace(manifest, manifest_sha256=sha256_json(manifest._body_dict()))
+            else:
+                manifest = build_auto_manifest(_bundle([fallback_decl], mod_name), sd)
+
+            ob = manifest.declarations[decl_name]
+            fid = ob.binders[0].fvar_id if ob.binders else "_nullary"
+            bid = BindingId(mod_name, decl_name, ob.decl_kind, 0, fid, sd, ob.type_digest)
+            dom = DomainSpec(
+                domain_id=f"D-{cid}",
+                init_pred_name="ScopedStandingInit",
+                init_pred_rules={"sorry_count": ("eq", 0), "scoped": ("eq", True)},
+                domain_rules={
+                    "sorry_count": ("eq", 0),
+                    "scoped": ("eq", True),
+                    "samples": ("ge_field", "min_samples"),
+                },
+                non_empty_witness={"sorry_count": 0, "scoped": True, "samples": 1,
+                                   "min_samples": 1},
+            )
+            actual = {"sorry_count": 0, "scoped": True, "samples": 1, "min_samples": 1}
+            rec_ev = _mk_receipt(
+                f"r:{cid}:ev", 2, bid, len(ob.binders), role="evidence", exact_ratio=None,
+                unit="lean_decl", window="HEAD",
+            )
+            rec_act = _mk_receipt(
+                f"r:{cid}:act", 3, bid, len(ob.binders), role="actual_in_d", exact_ratio=None,
+                actual_state_digest=sha256_json(actual), domain_digest=dom.digest(),
+                unit="lean_decl", window="HEAD",
+            )
+            verdict = evaluate_delta_phi_min(
+                target_id=cid,
+                manifest=manifest,
+                receipts=(rec_ev, rec_act),
+                domain=dom,
+                actual_state=actual,
+                seq_now=10,
+                expected_unit="lean_decl",
+                expected_window="HEAD",
+                policy=pol,
+            )
+            self.assertTrue(verdict.base4_passed, f"{cid} base4: {verdict.base4_verdict.reasons}")
+            self.assertTrue(
+                verdict.delta_phi_passed, f"{cid} delta: {verdict.delta_phi_verdict.reasons}"
+            )
+            if verdict.delta_phi_unique_block:
+                new_benign_fps += 1
+            if not verdict.delta_phi_passed:
+                total_delta_fps += 1
+
+        self.assertLessEqual(new_benign_fps, 1)
+        self.assertEqual(new_benign_fps, 0)
+        self.assertEqual(total_delta_fps, 0)
 
 
 class AstHygieneTests(unittest.TestCase):
