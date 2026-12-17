@@ -1,0 +1,73 @@
+{
+  "schema": "EBS-SNOW-CRAB-V1-PHASE2-SOURCES",
+  "assembled_utc": "2026-12-17",
+  "universe_inclusion": {
+    "included_ebs_stocks": [
+      "EBS_SNOW_CRAB",
+      "BBRKC",
+      "EBS_TANNER_CRAB",
+      "SMBKC",
+      "PIRKC",
+      "PIBKC"
+    ],
+    "excluded_bsai_fmp_stocks": {
+      "PIGKC": "Tier 5 catch-only stock; no annual NMFS EBS shelf bottom trawl survey mature biomass series.",
+      "NSRKC": "Norton Sound (Northern Bering Sea) stock; not part of the annual EBS shelf bottom trawl survey grid.",
+      "AIGKC": "Aleutian Islands stock; outside Eastern Bering Sea survey and cold pool domain.",
+      "WAIRKC": "Western Aleutian Islands stock; outside Eastern Bering Sea survey and cold pool domain."
+    }
+  },
+  "missingness_notes": {
+    "2020_survey_and_coldpool": "The 2020 NMFS Eastern Bering Sea summer bottom trawl survey was cancelled due to COVID-19 restrictions; 2020 survey mature biomass and 2020 bottom temperature anomaly are missing (NA).",
+    "2026_fishing_year": "As of December 2026, the 2026 summer trawl survey mature biomass and 2026 cold pool bottom temperature are published, but the 2026/27 crab fishing season (July 1, 2026 - June 30, 2027) is incomplete and 2027 survey biomass does not yet exist; therefore 2026->2027 transitions are unavailable."
+  },
+  "primary_sources": {
+    "NOAA_AFSC_COLDPOOL_V3_6_1": {
+      "title": "coldpool R package v3.6-1 (September 3, 2026) \u2014 cold_pool_index.rda (MEAN_GEAR_TEMPERATURE, AREA_LTE2_KM2)",
+      "citation": "Rohan, S.K., Barnett, L.A.K., and Charriere, N. (2022), NOAA Tech. Memo. NMFS-AFSC-456",
+      "doi": "https://doi.org/10.25923/1wwh-q418",
+      "url": "https://github.com/afsc-gap-products/coldpool/blob/main/data/cold_pool_index.rda"
+    },
+    "TECHMEMO_2026_DRAFT": {
+      "title": "The 2026 eastern Bering Sea continental shelf bottom trawl survey: Results for commercial crab species (DRAFT, Sept 2026)",
+      "tables": "Tables 5 (BBRKC), 7 (PIRKC), 9 (PIBKC), 11 (SMBKC), 13/15/19/21 (Tanner)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=499f3d7e-daf1-40a4-b5b0-94e8d44d5f03.pdf&fileName=2026%20EBS%20Crab%20Tech%20Memo%20DRAFT.pdf"
+    },
+    "NPFMC_2026_SAFE_INTRO": {
+      "title": "BSAI Crab SAFE Introduction, September/October 2026 (2026 Final Crab SAFE)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=8eb361d7-bbd0-40f1-94f4-b4bf93416035.pdf&fileName=C2%20BSAI%20Crab%20SAFE%20Introduction.pdf"
+    },
+    "SNOW_2026_SAFE_V3": {
+      "title": "The 2026 assessment for eastern Bering Sea snow crab (Adams & Szuwalski, Sept 2026)",
+      "tables": "Table 7 (survey mature biomass with Sept 2026 net-mensuration correction), Table 22 (catch; 0.30 directed discard mortality per Section D/F)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=22fe7d03-2bb5-4af8-aa43-dc64ac9685dd.pdf&fileName=Snow%202026%20SAFE_v3.pdf"
+    },
+    "BBRKC_2026_SAFE": {
+      "title": "Bristol Bay Red King Crab Stock Assessment 2026 (Palof, Sept 2026)",
+      "tables": "Table 10 (retained & non-directed/female mortality), Table 12 (total directed pot males; 0.20 pot male discard mortality)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=77883258-6cc8-4193-a27c-936f1effadd2.pdf&fileName=BBRKC%202026%20SAFE.pdf"
+    },
+    "TANNER_2026_SAFE": {
+      "title": "2026 Stock Assessment and Fishery Evaluation Report for the Tanner Crab Fisheries of the BSAI Regions (Stockhausen, Sept 2026)",
+      "tables": "Table 5 (retained catch), Table 13 (all-fleet discard mortality), Table 18 (survey biomass)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=af86b97c-700d-452b-9b77-e75e4d69ca04.pdf&fileName=Tanner%20Crab%202026%20SAFE.pdf"
+    },
+    "SMBKC_2026_SAFE": {
+      "title": "Saint Matthew Island blue king crab stock assessment 2026 (Stern & Palof, Sept 2026)",
+      "tables": "Table 6 (retained lb converted via 0.453592 kg/lb), Table 8 (groundfish trawl 0.80 / fixed 0.50 DMR), GMACS pot discards (0.20 DMR)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=dcc5c3fd-4b79-4ec4-899d-c3e314a07d35.pdf&fileName=SMBKC%202026%20SAFE.pdf"
+    },
+    "PIRKC_2025_SAFE_AND_2026_UPDATE": {
+      "title": "2025 PIRKC SAFE & 2025/2026 Stock status determination for PIRKC (Szuwalski, Sept 2025 / Sept 2026)",
+      "urls": [
+        "https://meetings.npfmc.org/CommentReview/DownloadFile?p=1f2842c8-ed7b-4167-a8af-81096d7f6bba.pdf&fileName=PIRKC_2025SAFE_v2.pdf",
+        "https://meetings.npfmc.org/CommentReview/DownloadFile?p=72bd10dc-4208-41ec-8e68-2ab2f263beec.pdf&fileName=PIRKC%202026%20update.pdf"
+      ]
+    },
+    "PIBKC_2026_OFD": {
+      "title": "2026 SAFE Report for the Pribilof Islands Blue King Crab Fisheries \u2014 Overfishing Determination (Stockhausen, Sept 2026)",
+      "tables": "Tables 2 & 4 (crab & groundfish discard mortality), Tables 11 & 12 (NMFS survey biomass)",
+      "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=06ff19b0-0447-466f-94eb-a32513f520f8.pdf&fileName=PIBKC%202026_OverfishingDetermination.pdf"
+    }
+  }
+}

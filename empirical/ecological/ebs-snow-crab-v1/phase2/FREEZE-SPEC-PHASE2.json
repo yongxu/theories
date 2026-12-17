@@ -1,0 +1,21 @@
+{
+  "frozen_before_scoring_utc": "2026-12-17",
+  "locked_data_sha256": {
+    "data/ebs_coldpool_temp_1982_2026.csv": "67637c280c0a478f39cbf7581289daf30aed9a718a3721aa4d0de98014dbbf6d",
+    "data/ebs_crab_safe_2010_2026.csv": "8583101fd96b846646d2245aa443d1f76c9b09715a5b79dc411513deb857bc38",
+    "data/ebs_phase2_sources.json": "6a3cb067a52be031737cc05e19193672777a8d61a3250145bf9a34dfee736aba"
+  },
+  "protocol_rules": {
+    "calibration_years": "2010-2021",
+    "climatology_baseline_years": "1982-2021",
+    "decline_ratio_threshold_lt": "1/2",
+    "harvest_ratio_threshold_lt": "1/4",
+    "held_out_years": "2022-2026",
+    "max_missing_delta_t_ratio": "1/10",
+    "mcnemar_alpha_lt": "1/20",
+    "min_discordant_pairs_for_two_sided_mcnemar_lt_0_05": 6
+  },
+  "protocol_source": "../PROTOCOL.md",
+  "schema": "EBS-SNOW-CRAB-V1-PHASE2-FREEZE-SPEC",
+  "substrate": "external-world"
+}
