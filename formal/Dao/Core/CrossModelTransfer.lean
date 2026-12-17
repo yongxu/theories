@@ -1,4 +1,5 @@
 import Dao.Core.Guarantee
+import Dao.Core.Handoff
 
 set_option genInjectivity false
 
@@ -204,6 +205,75 @@ theorem dGuidedBackwardSimTransfersBoxSafe {W : Guarantee.System X ActW D C}
   intro x hReachW
   obtain ⟨s, hReachM, hRsx⟩ := domainBackwardSimReachRelated hInv hSim hReachW hDom0 hRel
   exact hSafe s x hRsx (hKernM s hReachM)
+
+/-- Domain grounding: every state in the handoff range `B` satisfies the domain invariant `Dom`. -/
+abbrev Grounds {X : Type u} (B : Handoff.Range X) (Dom : X → Prop) : Prop :=
+  ∀ x, B.mem x → Dom x
+
+/-- Certificate for `M₁`-level domain-guarded `□ Safe` transfer from `M` at `s₀` to `W`. -/
+def M1DomTransferCert
+    (W : Guarantee.System X ActW D C) (M : Guarantee.System S ActM D C)
+    (Dom : X → Prop) (R : S → X → Prop)
+    (SafeM : S → Prop) (SafeW : X → Prop) (s₀ : S) : Prop :=
+  Invariant (systemFlatProcess W) Dom ∧
+  DomainBackwardSim W M Dom R ∧
+  SafePullback R SafeM SafeW ∧
+  ViabilityKernel (systemFlatProcess M) SafeM s₀
+
+/-- Soundness of domain-grounded transfer: any `M1DomTransferCert` paired with `Grounds B Dom`
+transfers `ViabilityKernel` (`□ Safe`) from `M` to every `B`-admissible initial state `x₀` related
+to `s₀`. -/
+theorem groundedTransferSound {W : Guarantee.System X ActW D C}
+    {M : Guarantee.System S ActM D C} {Dom : X → Prop} {R : S → X → Prop}
+    {SafeM : S → Prop} {SafeW : X → Prop} {s₀ : S} {B : Handoff.Range X}
+    (hCert : M1DomTransferCert W M Dom R SafeM SafeW s₀)
+    (hGrounds : Grounds B Dom) :
+    ∀ x₀, B.mem x₀ → R s₀ x₀ → ViabilityKernel (systemFlatProcess W) SafeW x₀ := by
+  intro x₀ hx₀ hRel
+  exact dGuidedBackwardSimTransfersBoxSafe hCert.1 hCert.2.1 hCert.2.2.1
+    (hGrounds x₀ hx₀) hRel hCert.2.2.2
+
+/-- Exact `↔` characterization of `Grounds B Dom` (`ΔΦ_min` domain grounding):
+under non-triviality (`∀ x : X, ∃ y : X, y ≠ x`) and constructive double-negation stability
+(`∀ x, ¬ ¬ Dom x → Dom x`), `Grounds B Dom` holds if and only if every `M1DomTransferCert`
+universally transfers `ViabilityKernel` to every `B`-mem state `x₀` related to `s₀`. -/
+theorem groundingIffUniversalTransfer {X : Type u}
+    (B : Handoff.Range X) (Dom : X → Prop)
+    (hNonTriv : ∀ x : X, ∃ y : X, y ≠ x)
+    (hStable : ∀ x, ¬ ¬ Dom x → Dom x) :
+    Grounds B Dom ↔
+      ∀ {S ActM ActW D C : Type u}
+        (W : Guarantee.System X ActW D C) (M : Guarantee.System S ActM D C)
+        (R : S → X → Prop) (SafeM : S → Prop) (SafeW : X → Prop) (s₀ : S),
+        M1DomTransferCert W M Dom R SafeM SafeW s₀ →
+        ∀ x₀, B.mem x₀ → R s₀ x₀ → ViabilityKernel (systemFlatProcess W) SafeW x₀ := by
+  constructor
+  · intro hGrounds S ActM ActW D C W M R SafeM SafeW s₀ hCert
+    exact groundedTransferSound hCert hGrounds
+  · intro hUniv xAct hxAct
+    obtain ⟨xBad, hxBad⟩ := hNonTriv xAct
+    let W : Guarantee.System X PUnit.{u + 1} PUnit.{u + 1} PUnit.{u + 1} :=
+      ⟨fun _ => ⟨fun x _ y => ¬ Dom x ∧ x = xAct ∧ y = xBad⟩, fun _ _ => True⟩
+    let M : Guarantee.System PUnit.{u + 1} PUnit.{u + 1} PUnit.{u + 1} PUnit.{u + 1} :=
+      ⟨fun _ => ⟨fun _ _ _ => False⟩, fun _ _ => True⟩
+    let SafeM : PUnit.{u + 1} → Prop := fun _ => True
+    let SafeW : X → Prop := fun x => x = xAct
+    let R : PUnit.{u + 1} → X → Prop := fun _ x => x = xAct
+    have hInv : Invariant (systemFlatProcess W) Dom := by
+      intro x _ _ hStep hDom
+      exact False.elim (hStep.1 hDom)
+    have hSim : DomainBackwardSim W M Dom R := by
+      intro x _ _ _ hDom hStep _ _
+      exact False.elim (hStep.1 hDom)
+    have hSafe : SafePullback R SafeM SafeW := fun _ _ hR _ => hR
+    have hKernM : ViabilityKernel (systemFlatProcess M) SafeM PUnit.unit := fun _ _ => trivial
+    have hViab : ViabilityKernel (systemFlatProcess W) SafeW xAct :=
+      hUniv W M R SafeM SafeW PUnit.unit ⟨hInv, hSim, hSafe, hKernM⟩ xAct hxAct rfl
+    apply hStable xAct
+    intro hNotDom
+    have hStep : (systemFlatProcess W).step xAct (PUnit.unit, PUnit.unit) xBad :=
+      ⟨hNotDom, rfl, rfl⟩
+    exact hxBad (hViab xBad (Reach.ofStep hStep))
 
 end DomainSystemTransfer
 
