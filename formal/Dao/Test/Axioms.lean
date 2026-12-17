@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `8`
+(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `12`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,16 +21,19 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
       `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
-      `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
+      `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`,
+      `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`):
      - `sorryAx` rejected unconditionally.
-     - `*.injEq` constants permitted `axioms ⊆ [propext]`.
+     - `*.injEq` constants permitted `axioms ⊆ [propext]` (with zero `.injEq` exemption enforced
+       across all declarations of `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
+       and `ShengshengBoundary`).
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
        strictly `axioms == #[]`.
    - `Dao.Core.Meta*`:
@@ -2008,6 +2011,99 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd
 
+-- `Dao.Alignment.ShengshengSkeleton` (`0`-axiom `Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline
+
+/-- info: 'Dao.Alignment.ShengshengSkeleton.freeForeverIffAllDepths' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengSkeleton.freeForeverIffAllDepths
+
+/-- info: 'Dao.Alignment.ShengshengSkeleton.persistentCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengSkeleton.persistentCompatibilityIff
+
+/-- info: 'Dao.Alignment.ShengshengSkeleton.landedCatchSurveyRestoresPersistentCompat' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengSkeleton.landedCatchSurveyRestoresPersistentCompat
+
+/-- info: 'Dao.Alignment.ShengshengSkeleton.rectangularCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengSkeleton.rectangularCompatibilityIff
+
+-- `Dao.Alignment.ShengshengDynamics` (`0`-axiom `Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.ShengshengDynamics.eventualLossIffWriteClosure' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengDynamics.eventualLossIffWriteClosure
+
+/-- info: 'Dao.Alignment.ShengshengDynamics.durableSurvivalIffAirGapCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengDynamics.durableSurvivalIffAirGapCut
+
+/-- info: 'Dao.Alignment.ShengshengDynamics.voluntaryRepairReachesDurableGoal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengDynamics.voluntaryRepairReachesDurableGoal
+
+/-- info: 'Dao.Alignment.ShengshengDynamics.uniformStoppingIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengDynamics.uniformStoppingIff
+
+/-- info: 'Dao.Alignment.ShengshengDynamics.landedCatchRobustnessPriceSurvey1' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengDynamics.landedCatchRobustnessPriceSurvey1
+
+-- `Dao.Alignment.ShengshengBoundary` (`0`-axiom `Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.ShengshengBoundary.persistentCompatReductions' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.persistentCompatReductions
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.notWriteClosureIffNonemptyAirGapCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.notWriteClosureIffNonemptyAirGapCut
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.obsPreservesIffHandoff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.obsPreservesIffHandoff
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.requiredTraceRefutesCompatibility' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.requiredTraceRefutesCompatibility
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.voluntaryRepairRestoresCompatibility' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.voluntaryRepairRestoresCompatibility
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.twoChanCounterfactualSeparation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.twoChanCounterfactualSeparation
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.uniformStoppingCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.uniformStoppingCompatibilityIff
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.landedCatchStoppingCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.landedCatchStoppingCompatibilityIff
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.realizableStoppingVectorIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.realizableStoppingVectorIff
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.shockMovesDecisionBeforeSurvey' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.shockMovesDecisionBeforeSurvey
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.burdenRunAdapterPhysTrace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.burdenRunAdapterPhysTrace
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.requiredTraceToPhysTrace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.requiredTraceToPhysTrace
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.obsDeadlockedRefutesCompatibility' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.obsDeadlockedRefutesCompatibility
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.twoChanStepBudgetExact' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.twoChanStepBudgetExact
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.twoChanStepEdgeBridge' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.twoChanStepEdgeBridge
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.bestSafeShockOfMin' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.bestSafeShockOfMin
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.landedCatchSafePrefixStepSim' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.landedCatchSafePrefixStepSim
+
+/-- info: 'Dao.Alignment.ShengshengBoundary.landedCatchStoppingRunCorrespondence' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ShengshengBoundary.landedCatchStoppingRunCorrespondence
+
 /-! ## 4. Flagship `#guard_msgs in #print axioms` Checks Across Mathlib Domain Modules -/
 
 -- `Dao.Learning.ResidualAndNorm`
@@ -2530,7 +2626,10 @@ run_cmd do
     `Dao.Alignment.ProjectedReport,
     `Dao.Alignment.Mechanistic,
     `Dao.Alignment.Refinement,
-    `Dao.Alignment.GatedRuntime
+    `Dao.Alignment.GatedRuntime,
+    `Dao.Alignment.ShengshengSkeleton,
+    `Dao.Alignment.ShengshengDynamics,
+    `Dao.Alignment.ShengshengBoundary
   ]
   for m in expectedModules do
     unless env.header.moduleNames.contains m do
@@ -2545,7 +2644,10 @@ run_cmd do
     "Dao.Alignment.MultiSeasonRegen",
     "Dao.Alignment.TimelyObservation",
     "Dao.Alignment.Refinement",
-    "Dao.Alignment.GatedRuntime"
+    "Dao.Alignment.GatedRuntime",
+    "Dao.Alignment.ShengshengSkeleton",
+    "Dao.Alignment.ShengshengDynamics",
+    "Dao.Alignment.ShengshengBoundary"
   ]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
@@ -2650,25 +2752,32 @@ run_cmd do
 
 run_cmd do
   let env ← Lean.getEnv
-  let mut strictBad : Array String := #[]
-  let mut strictCount : Nat := 0
-  for (n, _) in env.constants do
-    let modName : Lean.Name :=
-      match env.getModuleIdxFor? n with
-      | some idx => env.header.moduleNames[idx.toNat]!
-      | none => env.mainModule
-    if modName == `Dao.Alignment.TimelyObservation then
-      strictCount := strictCount + 1
-      let axioms ← Lean.collectAxioms n
-      unless axioms.isEmpty do
-        let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
-        strictBad := strictBad.push s!"{n}: [{axStr}]"
-  if strictCount == 0 then
-    throwError "Strict zero-axiom audit checked 0 declarations in Dao.Alignment.TimelyObservation"
-  unless strictBad.isEmpty do
-    let badStr := String.intercalate "\n" strictBad.toList
-    throwError "Strict zero-axiom audit (zero .injEq exemption) failed in Dao.Alignment.TimelyObservation:\n{badStr}"
-  Lean.logInfo m!"Strict zero-axiom sweep (zero .injEq exemption) passed on {strictCount} declarations of Dao.Alignment.TimelyObservation."
+  let strictZeroModules : Array Lean.Name := #[
+    `Dao.Alignment.TimelyObservation,
+    `Dao.Alignment.ShengshengSkeleton,
+    `Dao.Alignment.ShengshengDynamics,
+    `Dao.Alignment.ShengshengBoundary
+  ]
+  for targetMod in strictZeroModules do
+    let mut strictBad : Array String := #[]
+    let mut strictCount : Nat := 0
+    for (n, _) in env.constants do
+      let modName : Lean.Name :=
+        match env.getModuleIdxFor? n with
+        | some idx => env.header.moduleNames[idx.toNat]!
+        | none => env.mainModule
+      if modName == targetMod then
+        strictCount := strictCount + 1
+        let axioms ← Lean.collectAxioms n
+        unless axioms.isEmpty do
+          let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+          strictBad := strictBad.push s!"{n}: [{axStr}]"
+    if strictCount == 0 then
+      throwError "Strict zero-axiom audit checked 0 declarations in {targetMod}"
+    unless strictBad.isEmpty do
+      let badStr := String.intercalate "\n" strictBad.toList
+      throwError "Strict zero-axiom audit (zero .injEq exemption) failed in {targetMod}:\n{badStr}"
+    Lean.logInfo m!"Strict zero-axiom sweep (zero .injEq exemption) passed on {strictCount} declarations of {targetMod}."
 
 /-! ## 6. `Dao.Core.Meta.formatPillarIndex` Coverage Verification -/
 

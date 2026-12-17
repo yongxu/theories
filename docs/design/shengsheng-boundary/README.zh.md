@@ -1,6 +1,6 @@
 # 生生不息之界：底线—自由—灯塔—迭代边界
 
-> **状态（2026-12-17）**：原话记录与初步构想；**完整平衡核心架构规格 v2.0**（五路并行探索 + 两轮独立 GPT-6.3-Astra `xhigh` 审阅与共思修订定稿，兼收静态持久兼容骨架与漩涡/灯塔/信息-储备三大动态引擎）已定稿于 [**`CORE-ARCHITECTURE.zh.md`**](CORE-ARCHITECTURE.zh.md)，待 Ren 审阅定夺后推进最小 Lean 形式化落地。  
+> **状态（2026-12-17）**：原话记录与初步构想；**完整平衡核心架构规格 v2.0** 定稿于 [**`CORE-ARCHITECTURE.zh.md`**](CORE-ARCHITECTURE.zh.md)，意识合一蓝图与 Phase 2 规格见 [**`UNIFICATION-ARCHITECTURE.zh.md`**](UNIFICATION-ARCHITECTURE.zh.md)，古典《文》映射见 [**`WEN-BRIDGE-MAP.zh.md`**](WEN-BRIDGE-MAP.zh.md)；零公理 Lean 形式化已落地于 [`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean)、[`ShengshengDynamics.lean`](../../../formal/Dao/Alignment/ShengshengDynamics.lean) 与 [`ShengshengBoundary.lean`](../../../formal/Dao/Alignment/ShengshengBoundary.lean)。
 > **相关锚点**：[`THEWAY.md`](../../../THEWAY.md) · [`docs/LOOP.md`](../../LOOP.md) · [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md) · [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean) · [`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean) · [`ALIGNMENT-2026-12-14.zh.md`](../../../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md)
 
 ---

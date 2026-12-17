@@ -10,4 +10,4 @@ globs = ["Dao.Core", "Dao.Core.+"]
 
 [[lean_lib]]
 name = "DaoZeroAxiomDomains"
-roots = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.CompoundingLockIn", "Dao.Alignment.MultiSeasonRegen", "Dao.Alignment.TimelyObservation", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime"]
+roots = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.CompoundingLockIn", "Dao.Alignment.MultiSeasonRegen", "Dao.Alignment.TimelyObservation", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime", "Dao.Alignment.ShengshengSkeleton", "Dao.Alignment.ShengshengDynamics", "Dao.Alignment.ShengshengBoundary"]
