@@ -10,9 +10,9 @@ set_option genInjectivity false
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.ShengshengSkeleton` ONLY,
 zero `.injEq` `propext` exemption, zero `Mathlib`, zero `funext`, zero `Classical`, zero `sorry`)
-formalization of deterministic local-history policy persistence, addressing the policy-coherence
-component of dynamic decentralized persistence from
-`docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md#L66`:
+formalization of dynamic decentralized persistence from
+`docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md#L66`, covering both single-policy
+coherence (`W_R^decent`) and general dynamic rectangular permission-family closure (`W_R^rect`):
 
 1. **Multi-agent product systems (`MultiAgentPlant`)** with per-agent private observation maps
    `obs : ∀ i, S → ObsI i`, public observation `pubObs : S → PubObs`, tracked observation histories
@@ -20,18 +20,25 @@ component of dynamic decentralized persistence from
 2. **Deterministic Local-Policy Dynamic Persistence (`DynamicDecentralizedCompat` / `W_R^decent`)**:
    requires a single coherent local-history policy `pi : LocalPolicy` supporting a post-fixed
    `Gfp` invariant across all reachable cross-agent successor fibers while checking required joint
-   rights `R` independently (general dynamic *rectangular permission-family* closure remains an open
-   formalization boundary beyond fixed single-policy `LocalPolicy`).
-3. **`dynamicDecentralizedImpliesCentralized` (`W_R^decent ⊆ W_R`)**:
-   every `UniformPublicCell` in `W_R^decent` lies in `ShengshengSkeleton.PersistentCompat` (`W_R`)
-   whenever `pubObs` refines each agent's observation.
-4. **`commonObsDynamicDecentralizedIffCentralizedStrategy` (plus `UniformPublicCell` corollary)**:
-   when every agent observes the exact same public reading `pubObs` and local histories match public
-   history (`∀ ts ∈ X₀, ∀ i, ts.hist i = ts.pubHist`), `DynamicDecentralizedCompat`
-   is constructively equivalent to public-history strategy `CentralizedStrategyCompat`; together with
-   `UniformPublicCell plant X₀`, it implies `ShengshengSkeleton.PersistentCompat` (`W_R`).
-5. **Sharp Three-Way Separation Counterexample (`centralizedAndStaticRectSeparateFromDynamicDecent`)**:
-   explicit 2-agent finite system proving `W_R(X₀) ∧ StaticRectStep0(X₀) ∧ ¬ W_R^decent(X₀)`.
+   rights `R` independently.
+3. **`dynamicDecentralizedImpliesCentralized` (`W_R^decent ⊆ W_R`) & `commonObs` Equivalence**:
+   when public observations refine every private observation (`hRefines`), every
+   `UniformPublicCell` in `W_R^decent` lies in `ShengshengSkeleton.PersistentCompat` (`W_R`);
+   under common observation and matching histories (`∀ ts ∈ X₀, ∀ i, ts.hist i = ts.pubHist`),
+   `DynamicDecentralizedCompat` is constructively equivalent to `CentralizedStrategyCompat`, and
+   with `UniformPublicCell plant X₀` implies `W_R`.
+4. **Dynamic General Rectangular Permission Closure (`DynamicStateRectCompat` & `DynamicRectCompat` / `W_R^rect`)**:
+   fixes a decentralized history-local permission family `Perm : ∀ i, List (ObsI i) → ActI i → Prop`
+   together with an explicit nonblocking witness policy `PolicyInPerm pi Perm` outside `Gfp`,
+   yields an exact constructive factorization iff over inductive invariants (`dynamicStateRectCompatibilityIff`),
+   proves unconditional `W_R^rect ⊆ W_R^decent` (`dynamicRectImpliesDynamicDecentralized`),
+   conditional `W_R^rect ⊆ W_R` under `hRefines` and `hUni₀` (`dynamicRectImpliesCentralized`),
+   and common-observation equivalence with `PublicRectCompat`.
+5. **Non-Vacuous Positive Witness & 4-Way Strict Separations**:
+   proves `dynamicRectNonTrivialWitness`, `decentAndCommonObsSeparateFromDynamicRect` (S4 cross-product
+   obstruction even under common observation), `innerRectSeparatesFromDynamicRect` (cross-branch
+   shared local history blocks outer `Perm` despite inner/cell-wise and centralized satisfaction),
+   and `staticRectStep0SeparatesFromDynamicRect`.
 -/
 
 namespace Dao.Alignment.DecentralizedPersistence
@@ -687,5 +694,1226 @@ theorem centralizedAndStaticRectSeparateFromDynamicDecent :
       dsimp [sepPlant, tsR2, stepTracked, nextR] at hFloorBad
       rw [hEvalA1] at hFloorBad
       cases hA0 : evalPolicy pi tsR1 .a0 <;> rw [hA0] at hFloorBad <;> exact hFloorBad
+
+/-! ## 4. Dynamic General Rectangular Permission-Family Closure (`W_R^rect`) -/
+
+section DynamicRect
+
+variable {S : Type u} {I : Type w} {ActI : I → Type v} {ObsI : I → Type y} {PubObs : Type z}
+
+/-- Decentralized observation-history-local permission family `Perm i (hist i) (a i)`. -/
+abbrev LocalPerm (I : Type w) (ObsI : I → Type y) (ActI : I → Type v) :=
+  ∀ i : I, List (ObsI i) → ActI i → Prop
+
+/-- Public-history permission family `PPerm i pubHist (a i)`. -/
+abbrev PubPerm (I : Type w) (PubObs : Type z) (ActI : I → Type v) :=
+  ∀ i : I, List PubObs → ActI i → Prop
+
+def ProdLocalPerm (Perm : LocalPerm I ObsI ActI)
+    (ts : TrackedState S I ObsI PubObs) (a : ∀ i, ActI i) : Prop :=
+  ∀ i : I, Perm i (ts.hist i) (a i)
+
+def ProdPubPerm (PPerm : PubPerm I PubObs ActI)
+    (ts : TrackedState S I ObsI PubObs) (a : ∀ i, ActI i) : Prop :=
+  ∀ i : I, PPerm i ts.pubHist (a i)
+
+/-- Constructive nonblocking witness inside `Perm` (avoids `Classical.choice` across `I`). -/
+def PolicyInPerm (pi : LocalPolicy I ObsI ActI) (Perm : LocalPerm I ObsI ActI) : Prop :=
+  ∀ i h, Perm i h (pi i h)
+
+def PubPolicyInPerm (sig : PublicPolicy I PubObs ActI) (PPerm : PubPerm I PubObs ActI) : Prop :=
+  ∀ pHist i, PPerm i pHist (sig pHist i)
+
+private theorem evalPolicyInProdPerm {pi : LocalPolicy I ObsI ActI}
+    {Perm : LocalPerm I ObsI ActI} (hIn : PolicyInPerm pi Perm)
+    (ts : TrackedState S I ObsI PubObs) :
+    ProdLocalPerm Perm ts (evalPolicy pi ts) :=
+  fun i => hIn i (ts.hist i)
+
+private theorem pubPolicyInProdPubPerm {sig : PublicPolicy I PubObs ActI}
+    {PPerm : PubPerm I PubObs ActI} (hIn : PubPolicyInPerm sig PPerm)
+    (ts : TrackedState S I ObsI PubObs) :
+    ProdPubPerm PPerm ts (sig ts.pubHist) :=
+  fun i => hIn ts.pubHist i
+
+/-- Observable local-history rectangular hull `RectOn U D` restricted to inductive invariant `U`
+containing `X₀`: every cross-agent combination matching `U × D` coordinatewise on `(ts.hist i, a i)`. -/
+def RectOn (U : TrackedState S I ObsI PubObs → Prop)
+    (D : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (ts : TrackedState S I ObsI PubObs) (a : ∀ i, ActI i) : Prop :=
+  ∀ i : I, ∃ ts' a', U ts' ∧ D ts' a' ∧ ts'.hist i = ts.hist i ∧ a' i = a i
+
+def rectStateOp (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (Perm : LocalPerm I ObsI ActI)
+    (Z : TrackedState S I ObsI PubObs → Prop)
+    (ts : TrackedState S I ObsI PubObs) : Prop :=
+  plant.floor ts.cur ∧
+  (∀ a, R_st ts a → ProdLocalPerm Perm ts a) ∧
+  (∀ a, ProdLocalPerm Perm ts a →
+    plant.on ts.cur a ∧ ∀ t, plant.step ts.cur a t → Z (stepTracked plant ts t))
+
+theorem rectStateOpMono (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (Perm : LocalPerm I ObsI ActI) :
+    MonotoneOp (rectStateOp plant R_st Perm) := by
+  intro P Q hSub ts ⟨hFl, hReq, hPerm⟩
+  refine ⟨hFl, hReq, fun a hProd => ?_⟩
+  obtain ⟨hOn, hStep⟩ := hPerm a hProd
+  exact ⟨hOn, fun t ht => hSub _ (hStep t ht)⟩
+
+/-- State-history-level dynamic rectangular permission compatibility (`#[]` constructive):
+fixes `(Perm, pi)` outside `Gfp`, ensuring nonblocking and full cross-product safety. -/
+def DynamicStateRectCompat (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (X₀ : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  ∃ (Perm : LocalPerm I ObsI ActI) (pi : LocalPolicy I ObsI ActI),
+    PolicyInPerm pi Perm ∧
+    ∀ ts, X₀.mem ts → Gfp (rectStateOp plant R_st Perm) ts
+
+/-- **Exact Constructive Dynamic Rectangular Factorization (`dynamicStateRectCompatibilityIff`, `#[]`):**
+`DynamicStateRectCompat plant R_st X₀` holds iff there exist an inductive invariant `U` containing `X₀`
+inside `floor`, a joint relation `D`, and a witness policy `pi` inside `D` covering `R_st` on `U`
+such that `U` is closed under the restricted dynamic rectangular hull `RectOn U D`. -/
+theorem dynamicStateRectCompatibilityIff
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (X₀ : Range (TrackedState S I ObsI PubObs)) :
+    DynamicStateRectCompat plant R_st X₀ ↔
+      ∃ (U : TrackedState S I ObsI PubObs → Prop)
+        (D : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+        (pi : LocalPolicy I ObsI ActI),
+        (∀ ts, X₀.mem ts → U ts) ∧
+        (∀ ts, U ts → plant.floor ts.cur) ∧
+        (∀ ts, U ts → D ts (evalPolicy pi ts)) ∧
+        (∀ ts a, U ts → R_st ts a → D ts a) ∧
+        (∀ ts a, U ts → RectOn U D ts a →
+          plant.on ts.cur a ∧ ∀ t, plant.step ts.cur a t → U (stepTracked plant ts t)) := by
+  constructor
+  · rintro ⟨Perm, pi, hInPerm, hStart⟩
+    let U : TrackedState S I ObsI PubObs → Prop := fun ts => Gfp (rectStateOp plant R_st Perm) ts
+    refine ⟨U, ProdLocalPerm Perm, pi, hStart, ?_, ?_, ?_, ?_⟩
+    · intro ts hU
+      exact (gfpPostfixed (rectStateOpMono plant R_st Perm) ts hU).1
+    · intro ts _
+      exact evalPolicyInProdPerm hInPerm ts
+    · intro ts a hU hRa
+      exact (gfpPostfixed (rectStateOpMono plant R_st Perm) ts hU).2.1 a hRa
+    · intro ts a hU hRect
+      have hProd : ProdLocalPerm Perm ts a := by
+        intro i
+        obtain ⟨ts', a', _, hD', hHist, hAct⟩ := hRect i
+        exact hHist ▸ hAct ▸ hD' i
+      exact (gfpPostfixed (rectStateOpMono plant R_st Perm) ts hU).2.2 a hProd
+  · rintro ⟨U, D, pi, hInit, hFl, hPiD, hRD, hClosed⟩
+    let Perm : LocalPerm I ObsI ActI :=
+      fun i h ai => (∃ ts' a', U ts' ∧ D ts' a' ∧ ts'.hist i = h ∧ a' i = ai) ∨ ai = pi i h
+    refine ⟨Perm, pi, fun _ _ => Or.inr rfl, fun ts hMem => ?_⟩
+    refine gfpGreatest (K := U) (fun u hu => ?_) ts (hInit ts hMem)
+    refine ⟨hFl u hu, fun a hRu => ?_, fun a hProd => ?_⟩
+    · intro i
+      exact Or.inl ⟨u, a, hu, hRD u a hu hRu, rfl, rfl⟩
+    · have hRect : RectOn U D u a := by
+        intro i
+        rcases hProd i with ⟨ts', a', hU', hD', hHist, hAct⟩ | hEq
+        · exact ⟨ts', a', hU', hD', hHist, hAct⟩
+        · exact ⟨u, evalPolicy pi u, hu, hPiD u hu, rfl, hEq.symm⟩
+      exact hClosed u a hu hRect
+
+/-! ## 5. Cell-Level Dynamic `W_R^rect` & Hierarchy Bridges -/
+
+def PermAfter (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (X : Range (TrackedState S I ObsI PubObs)) (Perm : LocalPerm I ObsI ActI)
+    (pHist : List PubObs) (ts' : TrackedState S I ObsI PubObs) : Prop :=
+  ∃ ts a, X.mem ts ∧
+    ProdLocalPerm Perm ts a ∧
+    plant.step ts.cur a ts'.cur ∧
+    ts' = stepTracked plant ts ts'.cur ∧
+    ts'.pubHist = pHist
+
+def PermNext (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (X : Range (TrackedState S I ObsI PubObs)) (Perm : LocalPerm I ObsI ActI)
+    (Y : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  (∀ ts a, X.mem ts → ProdLocalPerm Perm ts a → plant.on ts.cur a) ∧
+  ∃ pHist : List PubObs, ∀ ts', Y.mem ts' ↔ PermAfter plant X Perm pHist ts'
+
+def rectPermOp (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (Perm : LocalPerm I ObsI ActI)
+    (Z : Range (TrackedState S I ObsI PubObs) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  (∀ ts, X.mem ts → plant.floor ts.cur) ∧
+  (∀ ts a, X.mem ts → ProdLocalPerm Perm ts a → plant.on ts.cur a) ∧
+  (∀ a, R X a → ∀ ts, X.mem ts → ProdLocalPerm Perm ts a) ∧
+  (∀ Y, PermNext plant X Perm Y → Z Y) ∧
+  (∀ σ : LocalPolicy I ObsI ActI, PolicyInPerm σ Perm → decentPreserves plant Z X σ) ∧
+  (∀ a, (∀ ts, X.mem ts → ProdLocalPerm Perm ts a) →
+    obsPreserves (trackedCentralSystem plant) (trackedPubChannel plant) Z X a)
+
+theorem rectPermOpMono (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (Perm : LocalPerm I ObsI ActI) :
+    MonotoneOp (rectPermOp plant R Perm) := by
+  intro P Q hSub X ⟨hFl, hOn, hReq, hPN, hDec, hObs⟩
+  refine ⟨hFl, hOn, hReq, fun Y hP => hSub Y (hPN Y hP), fun σ hIn => ?_, fun a hAll => ?_⟩
+  · exact ⟨(hDec σ hIn).1, fun Y hDN => hSub Y ((hDec σ hIn).2 Y hDN)⟩
+  · exact obsPreservesMono (trackedCentralSystem plant) (trackedPubChannel plant) hSub X a (hObs a hAll)
+
+/-- **Cell-Level Dynamic Rectangular Compatibility (`DynamicRectCompat` / `W_R^rect`):**
+A single decentralized permission family `Perm` and witness policy `PolicyInPerm pi Perm` fixed
+outside `Gfp` sustain all admissible joint actions, all required cell rights `R`, all member
+policies `σ ∈ Perm`, and all full-cell admissible observations across arbitrary depths. -/
+def DynamicRectCompat (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  ∃ (Perm : LocalPerm I ObsI ActI) (pi : LocalPolicy I ObsI ActI),
+    PolicyInPerm pi Perm ∧ Gfp (rectPermOp plant R Perm) X
+
+def PubPermAfter (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (X : Range (TrackedState S I ObsI PubObs)) (PPerm : PubPerm I PubObs ActI)
+    (pHist : List PubObs) (ts' : TrackedState S I ObsI PubObs) : Prop :=
+  ∃ ts a, X.mem ts ∧
+    ProdPubPerm PPerm ts a ∧
+    plant.step ts.cur a ts'.cur ∧
+    ts' = stepTracked plant ts ts'.cur ∧
+    ts'.pubHist = pHist
+
+def PubPermNext (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (X : Range (TrackedState S I ObsI PubObs)) (PPerm : PubPerm I PubObs ActI)
+    (Y : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  (∀ ts a, X.mem ts → ProdPubPerm PPerm ts a → plant.on ts.cur a) ∧
+  ∃ pHist : List PubObs, ∀ ts', Y.mem ts' ↔ PubPermAfter plant X PPerm pHist ts'
+
+def pubRectPermOp (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (PPerm : PubPerm I PubObs ActI)
+    (Z : Range (TrackedState S I ObsI PubObs) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  (∀ ts, X.mem ts → plant.floor ts.cur) ∧
+  (∀ ts a, X.mem ts → ProdPubPerm PPerm ts a → plant.on ts.cur a) ∧
+  (∀ a, R X a → ∀ ts, X.mem ts → ProdPubPerm PPerm ts a) ∧
+  (∀ Y, PubPermNext plant X PPerm Y → Z Y) ∧
+  (∀ τ : PublicPolicy I PubObs ActI, PubPolicyInPerm τ PPerm → publicPreserves plant Z X τ) ∧
+  (∀ a, (∀ ts, X.mem ts → ProdPubPerm PPerm ts a) →
+    obsPreserves (trackedCentralSystem plant) (trackedPubChannel plant) Z X a)
+
+theorem pubRectPermOpMono (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (PPerm : PubPerm I PubObs ActI) :
+    MonotoneOp (pubRectPermOp plant R PPerm) := by
+  intro P Q hSub X ⟨hFl, hOn, hReq, hPN, hPub, hObs⟩
+  refine ⟨hFl, hOn, hReq, fun Y hP => hSub Y (hPN Y hP), fun τ hIn => ?_, fun a hAll => ?_⟩
+  · exact ⟨(hPub τ hIn).1, fun Y hPN => hSub Y ((hPub τ hIn).2 Y hPN)⟩
+  · exact obsPreservesMono (trackedCentralSystem plant) (trackedPubChannel plant) hSub X a (hObs a hAll)
+
+def PublicRectCompat (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  ∃ (PPerm : PubPerm I PubObs ActI) (sig : PublicPolicy I PubObs ActI),
+    PubPolicyInPerm sig PPerm ∧ Gfp (pubRectPermOp plant R PPerm) X
+
+/-- Lifts state-history rights `R_st` to cell-level rights unanimously across `X`. -/
+def liftUnivRights (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) (a : ∀ i, ActI i) : Prop :=
+  ∀ ts, X.mem ts → R_st ts a
+
+/-- **`W_R^rect ⊆ W_R^decent` (`dynamicRectImpliesDynamicDecentralized`, `#[]`):** -/
+theorem dynamicRectImpliesDynamicDecentralized
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    {X₀ : Range (TrackedState S I ObsI PubObs)}
+    (hRect : DynamicRectCompat plant R X₀) :
+    DynamicDecentralizedCompat plant R X₀ := by
+  obtain ⟨Perm, pi, hInPerm, hGR⟩ := hRect
+  refine ⟨pi, gfpGreatest (K := Gfp (rectPermOp plant R Perm)) (fun X hGX => ?_) X₀ hGR⟩
+  have hUnf := gfpPostfixed (rectPermOpMono plant R Perm) X hGX
+  exact ⟨hUnf.1, hUnf.2.2.2.2.1 pi hInPerm,
+    fun a hRa => hUnf.2.2.2.2.2 a (hUnf.2.2.1 a hRa)⟩
+
+/-- **Conditional `W_R^rect ⊆ W_R` (`dynamicRectImpliesCentralized`, `#[]`):** holds when public
+observations refine private observations (`hRefines`) and `X₀` satisfies `UniformPublicCell plant X₀`
+(`hUni₀`); without those hypotheses, private observations can reveal safety-critical bits hidden from `pubObs`. -/
+theorem dynamicRectImpliesCentralized
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (hRefines : ∀ s t i, plant.pubObs s = plant.pubObs t → plant.obs i s = plant.obs i t)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    {X₀ : Range (TrackedState S I ObsI PubObs)} (hUni₀ : UniformPublicCell plant X₀)
+    (hRect : DynamicRectCompat plant R X₀) :
+    CentralizedCompat plant R X₀ :=
+  dynamicDecentralizedImpliesCentralized plant hRefines R hUni₀
+    (dynamicRectImpliesDynamicDecentralized plant R hRect)
+
+/-- State-level dynamic rectangular compatibility unconditionally implies cell-level `DynamicRectCompat`
+under unanimous cell lifting `liftUnivRights`. -/
+theorem dynamicStateRectImpliesCellRectUniv
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    {X₀ : Range (TrackedState S I ObsI PubObs)}
+    (hState : DynamicStateRectCompat plant R_st X₀) :
+    DynamicRectCompat plant (liftUnivRights R_st) X₀ := by
+  obtain ⟨Perm, pi, hInPerm, hStart⟩ := hState
+  let K : Range (TrackedState S I ObsI PubObs) → Prop :=
+    fun X => ∀ ts, X.mem ts → Gfp (rectStateOp plant R_st Perm) ts
+  refine ⟨Perm, pi, hInPerm, gfpGreatest (K := K) (fun X hKX => ?_) X₀ hStart⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro ts hMem
+    exact (gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).1
+  · intro ts a hMem hProd
+    exact ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).2.2 a hProd).1
+  · intro a hRa ts hMem
+    exact (gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).2.1 a (hRa ts hMem)
+  · intro Y ⟨_, _, hYObs⟩ ts' hMem'
+    obtain ⟨ts, a, hMem, hProd, hStep, hEq, _⟩ := (hYObs ts').mp hMem'
+    rw [hEq]
+    exact ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).2.2 a hProd).2
+      ts'.cur hStep
+  · intro σ hSig
+    refine ⟨fun ts hMem => ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts
+        (hKX ts hMem)).2.2 _ (evalPolicyInProdPerm hSig ts)).1,
+      fun Y ⟨_, _, hYDN⟩ ts' hMem' => ?_⟩
+    obtain ⟨ts, hMem, hStep, hEq, _⟩ := (hYDN ts').mp hMem'
+    rw [hEq]
+    exact ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).2.2 _
+      (evalPolicyInProdPerm hSig ts)).2 ts'.cur hStep
+  · intro a hAllProd
+    refine ⟨fun ts hMem => ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts
+        (hKX ts hMem)).2.2 a (hAllProd ts hMem)).1,
+      fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_⟩
+    obtain ⟨ts, hMem, ⟨hStep, hEq⟩, _⟩ := (hYObs ts').mp hMem'
+    rw [hEq]
+    exact ((gfpPostfixed (rectStateOpMono plant R_st Perm) ts (hKX ts hMem)).2.2 a
+      (hAllProd ts hMem)).2 ts'.cur hStep
+
+/-- Under public-uniform `X₀` and public-history-measurable rights `R_st`, cell-level `DynamicRectCompat`
+and state-level `DynamicStateRectCompat` are constructively equivalent (`↔`). -/
+theorem dynamicCellRectIffStateRectOfPubMeasurable
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (hRPub : ∀ ts₁ ts₂ a, ts₁.pubHist = ts₂.pubHist → R_st ts₁ a → R_st ts₂ a)
+    {X₀ : Range (TrackedState S I ObsI PubObs)}
+    (hPub₀ : ∀ ts₁ ts₂, X₀.mem ts₁ → X₀.mem ts₂ → ts₁.pubHist = ts₂.pubHist) :
+    DynamicRectCompat plant (liftUnivRights R_st) X₀ ↔ DynamicStateRectCompat plant R_st X₀ := by
+  constructor
+  · rintro ⟨Perm, pi, hInPerm, hGR⟩
+    let U : TrackedState S I ObsI PubObs → Prop := fun ts =>
+      ∃ X, Gfp (rectPermOp plant (liftUnivRights R_st) Perm) X ∧ X.mem ts ∧
+        (∀ u₁ u₂, X.mem u₁ → X.mem u₂ → u₁.pubHist = u₂.pubHist)
+    refine ⟨Perm, pi, hInPerm, fun ts hMem => ?_⟩
+    refine gfpGreatest (K := U) (fun u ⟨X, hGX, hMemX, hPubX⟩ => ?_) ts ⟨X₀, hGR, hMem, hPub₀⟩
+    have hUnf := gfpPostfixed (rectPermOpMono plant (liftUnivRights R_st) Perm) X hGX
+    refine ⟨hUnf.1 u hMemX, fun a hRa => ?_, fun a hProd => ?_⟩
+    · have hUniv : liftUnivRights R_st X a :=
+        fun w hw => hRPub u w a (hPubX u w hMemX hw) hRa
+      exact hUnf.2.2.1 a hUniv u hMemX
+    · refine ⟨hUnf.2.1 u a hMemX hProd, fun t hStep => ?_⟩
+      let ts' := stepTracked plant u t
+      let Y : Range (TrackedState S I ObsI PubObs) :=
+        ⟨PermAfter plant X Perm ts'.pubHist, ⟨ts', u, a, hMemX, hProd, hStep, rfl, rfl⟩⟩
+      have hPN : PermNext plant X Perm Y := ⟨hUnf.2.1, ts'.pubHist, fun _ => Iff.rfl⟩
+      refine ⟨Y, hUnf.2.2.2.1 Y hPN, ⟨u, a, hMemX, hProd, hStep, rfl, rfl⟩, fun v₁ v₂ hv₁ hv₂ => ?_⟩
+      obtain ⟨_, _, _, _, _, _, hP1⟩ := hv₁
+      obtain ⟨_, _, _, _, _, _, hP2⟩ := hv₂
+      exact hP1.trans hP2.symm
+  · exact dynamicStateRectImpliesCellRectUniv plant R_st
+
+/-- Under shared common observation and matching initial histories, `DynamicRectCompat` (`W_R^rect`)
+is constructively equivalent to `PublicRectCompat` (note: still strictly stronger than `CentralizedCompat`
+`W_R` whenever independent cross-product menus block mixed actions!). -/
+theorem commonObsDynamicRectIffPublicRect
+    {Act : I → Type v} (plant : MultiAgentPlant S I Act (fun _ => PubObs) PubObs)
+    (hCommon : ∀ i s, plant.obs i s = plant.pubObs s)
+    (R : Range (TrackedState S I (fun _ => PubObs) PubObs) → (∀ i, Act i) → Prop)
+    {X₀ : Range (TrackedState S I (fun _ => PubObs) PubObs)}
+    (hMatch₀ : ∀ ts, X₀.mem ts → ∀ i, ts.hist i = ts.pubHist) :
+    DynamicRectCompat plant R X₀ ↔ PublicRectCompat plant R X₀ := by
+  constructor
+  · rintro ⟨Perm, pi, hInPerm, hGR⟩
+    let PPerm : PubPerm I PubObs Act := fun i pHist ai => Perm i pHist ai
+    let sig : PublicPolicy I PubObs Act := fun pHist i => pi i pHist
+    let K : Range (TrackedState S I (fun _ => PubObs) PubObs) → Prop := fun X =>
+      (∀ ts, X.mem ts → ∀ i, ts.hist i = ts.pubHist) ∧ Gfp (rectPermOp plant R Perm) X
+    refine ⟨PPerm, sig, fun pHist i => hInPerm i pHist,
+      gfpGreatest (K := K) (fun X ⟨hMatch, hGX⟩ => ?_) X₀ ⟨hMatch₀, hGR⟩⟩
+    have hUnf := gfpPostfixed (rectPermOpMono plant R Perm) X hGX
+    have hEquivProd : ∀ ts a, X.mem ts → (ProdPubPerm PPerm ts a ↔ ProdLocalPerm Perm ts a) := by
+      intro ts a hMem
+      constructor
+      · intro hP i
+        change Perm i (ts.hist i) (a i)
+        rw [hMatch ts hMem i]
+        exact hP i
+      · intro hL i
+        change PPerm i ts.pubHist (a i)
+        rw [← hMatch ts hMem i]
+        exact hL i
+    refine ⟨hUnf.1,
+      fun ts a hMem hP => hUnf.2.1 ts a hMem ((hEquivProd ts a hMem).mp hP),
+      fun a hRa ts hMem => (hEquivProd ts a hMem).mpr (hUnf.2.2.1 a hRa ts hMem),
+      fun Y hPN => ?_, fun τ hTau => ?_, fun a hAllP => ?_⟩
+    · obtain ⟨_, pHist, hYPN⟩ := hPN
+      have hPermN : PermNext plant X Perm Y := by
+        refine ⟨fun ts a hMem hL => hUnf.2.1 ts a hMem hL, pHist, fun ts' => ?_⟩
+        constructor
+        · intro hMem'
+          obtain ⟨ts, a, hMem, hPub, hSt, hEq, hP⟩ := (hYPN ts').mp hMem'
+          exact ⟨ts, a, hMem, (hEquivProd ts a hMem).mp hPub, hSt, hEq, hP⟩
+        · rintro ⟨ts, a, hMem, hLoc, hSt, hEq, hP⟩
+          exact (hYPN ts').mpr ⟨ts, a, hMem, (hEquivProd ts a hMem).mpr hLoc, hSt, hEq, hP⟩
+      refine ⟨?_, hUnf.2.2.2.1 Y hPermN⟩
+      intro ts' hMem' i
+      obtain ⟨ts, _, hMem, _, _, hEq, _⟩ := (hYPN ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+    · have hOn : ∀ ts, X.mem ts → plant.on ts.cur (τ ts.pubHist) :=
+        fun ts hMem => hUnf.2.1 ts _ hMem ((hEquivProd ts _ hMem).mp (pubPolicyInProdPubPerm hTau ts))
+      refine ⟨hOn, fun Y ⟨_, pHist, hYPub⟩ => ?_⟩
+      let σ : LocalPolicy I (fun _ => PubObs) Act := fun i h => τ h i
+      have hSigPerm : PolicyInPerm σ Perm := fun i h => hTau h i
+      have hDN : DecentNext plant X σ Y := by
+        refine ⟨(hUnf.2.2.2.2.1 σ hSigPerm).1, pHist, fun ts' => ?_⟩
+        have hPol : ∀ ts, X.mem ts → ∀ i, evalPolicy σ ts i = τ ts.pubHist i := by
+          intro ts hMem i
+          dsimp [evalPolicy, σ]
+          rw [hMatch ts hMem i]
+        constructor
+        · intro hMem'
+          obtain ⟨ts, hMem, hSt, hEq, hP⟩ := (hYPub ts').mp hMem'
+          exact ⟨ts, hMem, plant.stepExt ts.cur _ _ ts'.cur (fun i => (hPol ts hMem i).symm) hSt, hEq, hP⟩
+        · rintro ⟨ts, hMem, hSt, hEq, hP⟩
+          exact (hYPub ts').mpr ⟨ts, hMem, plant.stepExt ts.cur _ _ ts'.cur (hPol ts hMem) hSt, hEq, hP⟩
+      refine ⟨?_, (hUnf.2.2.2.2.1 σ hSigPerm).2 Y hDN⟩
+      intro ts' hMem' i
+      obtain ⟨ts, hMem, _, hEq, _⟩ := (hYPub ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+    · have hObsR := hUnf.2.2.2.2.2 a (fun ts hMem => (hEquivProd ts a hMem).mp (hAllP ts hMem))
+      refine ⟨hObsR.1, fun Y hObs => ?_⟩
+      have hGY := hObsR.2 Y hObs
+      obtain ⟨_, _, hYObs⟩ := hObs
+      refine ⟨?_, hGY⟩
+      intro ts' hMem' i
+      obtain ⟨ts, hMem, ⟨_, hEq⟩, _⟩ := (hYObs ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+  · rintro ⟨PPerm, sig, hInPPerm, hGP⟩
+    let Perm : LocalPerm I (fun _ => PubObs) Act := fun i h ai => PPerm i h ai
+    let pi : LocalPolicy I (fun _ => PubObs) Act := fun i h => sig h i
+    let K : Range (TrackedState S I (fun _ => PubObs) PubObs) → Prop := fun X =>
+      (∀ ts, X.mem ts → ∀ i, ts.hist i = ts.pubHist) ∧ Gfp (pubRectPermOp plant R PPerm) X
+    refine ⟨Perm, pi, fun i h => hInPPerm h i,
+      gfpGreatest (K := K) (fun X ⟨hMatch, hGX⟩ => ?_) X₀ ⟨hMatch₀, hGP⟩⟩
+    have hUnf := gfpPostfixed (pubRectPermOpMono plant R PPerm) X hGX
+    have hEquivProd : ∀ ts a, X.mem ts → (ProdLocalPerm Perm ts a ↔ ProdPubPerm PPerm ts a) := by
+      intro ts a hMem
+      constructor
+      · intro hL i
+        change PPerm i ts.pubHist (a i)
+        rw [← hMatch ts hMem i]
+        exact hL i
+      · intro hP i
+        change Perm i (ts.hist i) (a i)
+        rw [hMatch ts hMem i]
+        exact hP i
+    refine ⟨hUnf.1,
+      fun ts a hMem hL => hUnf.2.1 ts a hMem ((hEquivProd ts a hMem).mp hL),
+      fun a hRa ts hMem => (hEquivProd ts a hMem).mpr (hUnf.2.2.1 a hRa ts hMem),
+      fun Y hPN => ?_, fun σ hSig => ?_, fun a hAllL => ?_⟩
+    · obtain ⟨_, pHist, hYPN⟩ := hPN
+      have hPubN : PubPermNext plant X PPerm Y := by
+        refine ⟨fun ts a hMem hP => hUnf.2.1 ts a hMem hP, pHist, fun ts' => ?_⟩
+        constructor
+        · intro hMem'
+          obtain ⟨ts, a, hMem, hLoc, hSt, hEq, hP⟩ := (hYPN ts').mp hMem'
+          exact ⟨ts, a, hMem, (hEquivProd ts a hMem).mp hLoc, hSt, hEq, hP⟩
+        · rintro ⟨ts, a, hMem, hPub, hSt, hEq, hP⟩
+          exact (hYPN ts').mpr ⟨ts, a, hMem, (hEquivProd ts a hMem).mpr hPub, hSt, hEq, hP⟩
+      refine ⟨?_, hUnf.2.2.2.1 Y hPubN⟩
+      intro ts' hMem' i
+      obtain ⟨ts, _, hMem, _, _, hEq, _⟩ := (hYPN ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+    · have hOn : ∀ ts, X.mem ts → plant.on ts.cur (evalPolicy σ ts) :=
+        fun ts hMem => hUnf.2.1 ts _ hMem ((hEquivProd ts _ hMem).mp (evalPolicyInProdPerm hSig ts))
+      refine ⟨hOn, fun Y ⟨_, pHist, hYDN⟩ => ?_⟩
+      let τ : PublicPolicy I PubObs Act := fun pHist i => σ i pHist
+      have hTauPerm : PubPolicyInPerm τ PPerm := fun pHist i => hSig i pHist
+      have hPubN : PublicNext plant X τ Y := by
+        refine ⟨(hUnf.2.2.2.2.1 τ hTauPerm).1, pHist, fun ts' => ?_⟩
+        have hPol : ∀ ts, X.mem ts → ∀ i, τ ts.pubHist i = evalPolicy σ ts i := by
+          intro ts hMem i
+          dsimp [evalPolicy, τ]
+          rw [hMatch ts hMem i]
+        constructor
+        · intro hMem'
+          obtain ⟨ts, hMem, hSt, hEq, hP⟩ := (hYDN ts').mp hMem'
+          exact ⟨ts, hMem, plant.stepExt ts.cur _ _ ts'.cur (fun i => (hPol ts hMem i).symm) hSt, hEq, hP⟩
+        · rintro ⟨ts, hMem, hSt, hEq, hP⟩
+          exact (hYDN ts').mpr ⟨ts, hMem, plant.stepExt ts.cur _ _ ts'.cur (hPol ts hMem) hSt, hEq, hP⟩
+      refine ⟨?_, (hUnf.2.2.2.2.1 τ hTauPerm).2 Y hPubN⟩
+      intro ts' hMem' i
+      obtain ⟨ts, hMem, _, hEq, _⟩ := (hYDN ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+    · have hObsR := hUnf.2.2.2.2.2 a (fun ts hMem => (hEquivProd ts a hMem).mp (hAllL ts hMem))
+      refine ⟨hObsR.1, fun Y hObs => ?_⟩
+      have hGY := hObsR.2 Y hObs
+      obtain ⟨_, _, hYObs⟩ := hObs
+      refine ⟨?_, hGY⟩
+      intro ts' hMem' i
+      obtain ⟨ts, hMem, ⟨_, hEq⟩, _⟩ := (hYObs ts').mp hMem'
+      rw [hEq]
+      dsimp [stepTracked]
+      rw [hCommon i ts'.cur, hMatch ts hMem i]
+
+end DynamicRect
+
+/-! ## 6. Positive Multi-Valued Witness & 4-Way Strict Separations (`#[]`) -/
+
+inductive CoordState where
+  | ok | bad
+
+def coordStep (s : CoordState) (a : ∀ _ : SepAgent, Bool) (t : CoordState) : Prop :=
+  match s with
+  | .ok => t = if ((a .a0 && a .a1) || (!(a .a0) && !(a .a1))) then .ok else .bad
+  | .bad => t = .bad
+
+def coordPlant : MultiAgentPlant CoordState SepAgent (fun _ => Bool) (fun _ => Unit) Unit where
+  agentWitness := .a0
+  actWitness _ := false
+  floor s := match s with | .ok => True | .bad => False
+  on _ _ := True
+  step := coordStep
+  onSerial s a _ := by
+    cases s with
+    | ok => exact ⟨_, rfl⟩
+    | bad => exact ⟨.bad, rfl⟩
+  onExt _ _ _ _ h := h
+  stepExt s a b t hExt hSt := by
+    cases s with
+    | ok =>
+      dsimp [coordStep] at hSt ⊢
+      rw [← hExt .a0, ← hExt .a1]
+      exact hSt
+    | bad => exact hSt
+  obs _ _ := ()
+  pubObs _ := ()
+
+def coordStartCell : Range (TrackedState CoordState SepAgent (fun _ => Unit) Unit) where
+  mem ts := ts = initTracked coordPlant .ok
+  witness := ⟨initTracked coordPlant .ok, rfl⟩
+
+def coordRightsSt :
+    TrackedState CoordState SepAgent (fun _ => Unit) Unit → (∀ _ : SepAgent, Bool) → Prop :=
+  fun _ a => (a .a0 = false ∧ a .a1 = false) ∨ (a .a0 = true ∧ a .a1 = true)
+
+def menuStep (s : CoordState) (a : ∀ _ : SepAgent, Bool) (t : CoordState) : Prop :=
+  match s with
+  | .ok => t = if !(a .a1) then .ok else .bad
+  | .bad => t = .bad
+
+def menuPlant : MultiAgentPlant CoordState SepAgent (fun _ => Bool) (fun _ => Unit) Unit where
+  agentWitness := .a0
+  actWitness _ := false
+  floor s := match s with | .ok => True | .bad => False
+  on _ _ := True
+  step := menuStep
+  onSerial s a _ := by
+    cases s with
+    | ok => exact ⟨_, rfl⟩
+    | bad => exact ⟨.bad, rfl⟩
+  onExt _ _ _ _ h := h
+  stepExt s a b t hExt hSt := by
+    cases s with
+    | ok =>
+      dsimp [menuStep] at hSt ⊢
+      rw [← hExt .a1]
+      exact hSt
+    | bad => exact hSt
+  obs _ _ := ()
+  pubObs _ := ()
+
+def menuStartCell : Range (TrackedState CoordState SepAgent (fun _ => Unit) Unit) where
+  mem ts := ts = initTracked menuPlant .ok
+  witness := ⟨initTracked menuPlant .ok, rfl⟩
+
+def menuRightsSt :
+    TrackedState CoordState SepAgent (fun _ => Unit) Unit → (∀ _ : SepAgent, Bool) → Prop :=
+  fun _ a => a .a1 = false
+
+/-- **Positive Non-Degenerate Witness (`dynamicRectNonTrivialWitness`):**
+Agent `a0` genuinely admits a strictly multi-valued menu `{false, true}` across unbounded runs
+while `a1` holds `false`, satisfying `DynamicRectCompat`, `DynamicStateRectCompat`, and both
+menu rights `(false, false)` and `(true, false)` simultaneously (`#[]` zero-axiom). -/
+theorem dynamicRectNonTrivialWitness :
+    ∃ (Perm : LocalPerm SepAgent (fun _ => Unit) (fun _ => Bool))
+      (pi : LocalPolicy SepAgent (fun _ => Unit) (fun _ => Bool)),
+      PolicyInPerm pi Perm ∧
+      (∀ h ai, Perm .a0 h ai) ∧
+      (∀ h ai, Perm .a1 h ai → ai = false) ∧
+      Perm .a0 [()] false ∧ Perm .a0 [()] true ∧
+      Gfp (rectPermOp menuPlant (liftUnivRights menuRightsSt) Perm) menuStartCell ∧
+      DynamicRectCompat menuPlant (liftUnivRights menuRightsSt) menuStartCell ∧
+      DynamicStateRectCompat menuPlant menuRightsSt menuStartCell := by
+  let Perm : LocalPerm SepAgent (fun _ => Unit) (fun _ => Bool) :=
+    fun i _ ai => match i with | .a0 => True | .a1 => ai = false
+  let pi : LocalPolicy SepAgent (fun _ => Unit) (fun _ => Bool) := fun _ _ => false
+  have hIn : PolicyInPerm pi Perm := fun i _ => match i with | .a0 => trivial | .a1 => rfl
+  let K : Range (TrackedState CoordState SepAgent (fun _ => Unit) Unit) → Prop :=
+    fun X => ∀ ts, X.mem ts → ts.cur = .ok
+  have hGR : Gfp (rectPermOp menuPlant (liftUnivRights menuRightsSt) Perm) menuStartCell := by
+    refine gfpGreatest (K := K) (fun X hKX => ?_) menuStartCell (fun _ h => by rw [h]; rfl)
+    refine ⟨fun ts h => by rw [hKX ts h]; trivial, fun _ _ _ _ => trivial,
+      fun a hRa ts _ i => match i with | .a0 => trivial | .a1 => hRa ts (by assumption),
+      fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_,
+      fun σ hSig => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ ts' hMem' => ?_⟩,
+      fun a hAll => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_⟩⟩
+    · obtain ⟨ts, a, hMem, hProd, hSt, _⟩ := (hYObs ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      have ha1 : a .a1 = false := hProd .a1
+      dsimp [menuPlant, menuStep] at hSt
+      rw [ha1] at hSt
+      exact hSt
+    · obtain ⟨ts, hMem, hSt, _⟩ := (hYDN ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      have ha1 : evalPolicy σ ts .a1 = false := hSig .a1 (ts.hist .a1)
+      dsimp [menuPlant, menuStep] at hSt
+      rw [ha1] at hSt
+      exact hSt
+    · obtain ⟨ts, hMem, ⟨hSt, _⟩, _⟩ := (hYObs ts').mp hMem'
+      obtain ⟨ts₀, hTs0⟩ := X.witness
+      rw [hKX ts hMem] at hSt
+      have ha1 : a .a1 = false := hAll ts₀ hTs0 .a1
+      dsimp [trackedCentralSystem, menuPlant, menuStep] at hSt
+      rw [ha1] at hSt
+      exact hSt
+  have hGS : DynamicStateRectCompat menuPlant menuRightsSt menuStartCell := by
+    let KS : TrackedState CoordState SepAgent (fun _ => Unit) Unit → Prop := fun ts => ts.cur = .ok
+    refine ⟨Perm, pi, hIn, fun ts h => ?_⟩
+    refine gfpGreatest (K := KS) (fun u hu => ?_) ts (by rw [h]; rfl)
+    refine ⟨by rw [hu]; trivial, fun a hRa i => match i with | .a0 => trivial | .a1 => hRa,
+      fun a hProd => ⟨trivial, fun t hSt => ?_⟩⟩
+    rw [hu] at hSt
+    have ha1 : a .a1 = false := hProd .a1
+    dsimp [menuPlant, menuStep] at hSt
+    rw [ha1] at hSt
+    exact hSt
+  exact ⟨Perm, pi, hIn, fun _ _ => trivial, fun _ _ hEq => hEq, trivial, trivial, hGR, ⟨Perm, pi, hIn, hGR⟩, hGS⟩
+
+/-- **S4 Cross-Product Separation under 100% Common Observation (`decentAndCommonObsSeparateFromDynamicRect`):**
+On `coordPlant` (`00` and `11` preserve `ok`, `01` and `10` fall to `bad`, `R = {00, 11}`),
+every agent observes the exact same constant reading `()`: BOTH centralized `W_R` and dynamic
+`W_R^decent` hold constructively, YET BOTH `DynamicRectCompat` (`W_R^rect`) and
+`DynamicStateRectCompat` FAIL constructively because `{00, 11}` is not closed under cross-agent
+product menus (`#[]` zero-axiom). -/
+theorem decentAndCommonObsSeparateFromDynamicRect :
+    CentralizedCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell ∧
+    DynamicDecentralizedCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell ∧
+    ¬ DynamicRectCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell ∧
+    ¬ DynamicStateRectCompat coordPlant coordRightsSt coordStartCell := by
+  let K : Range (TrackedState CoordState SepAgent (fun _ => Unit) Unit) → Prop :=
+    fun X => ∀ ts, X.mem ts → ts.cur = .ok
+  have hCent : CentralizedCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell := by
+    refine gfpGreatest (K := K) (fun X hKX => ?_) coordStartCell (fun _ h => by rw [h]; rfl)
+    refine ⟨fun ts h => by dsimp [trackedCentralSystem, coordPlant]; rw [hKX ts h]; trivial,
+      ⟨fun _ => false, fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_⟩,
+      fun a hRa => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_⟩⟩
+    · obtain ⟨ts, hMem, ⟨hSt, _⟩, _⟩ := (hYObs ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      exact hSt
+    · obtain ⟨ts, hMem, ⟨hSt, _⟩, _⟩ := (hYObs ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      dsimp [trackedCentralSystem, coordPlant, coordStep] at hSt
+      rcases hRa ts hMem with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> rw [h0, h1] at hSt <;> exact hSt
+  have hDec : DynamicDecentralizedCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell := by
+    let pi : LocalPolicy SepAgent (fun _ => Unit) (fun _ => Bool) := fun _ _ => false
+    refine ⟨pi, gfpGreatest (K := K) (fun X hKX => ?_) coordStartCell (fun _ h => by rw [h]; rfl)⟩
+    refine ⟨fun ts h => by dsimp [trackedCentralSystem, coordPlant]; rw [hKX ts h]; trivial,
+      ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ ts' hMem' => ?_⟩,
+      fun a hRa => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ ts' hMem' => ?_⟩⟩
+    · obtain ⟨ts, hMem, hSt, _⟩ := (hYDN ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      exact hSt
+    · obtain ⟨ts, hMem, ⟨hSt, _⟩, _⟩ := (hYObs ts').mp hMem'
+      rw [hKX ts hMem] at hSt
+      dsimp [trackedCentralSystem, coordPlant, coordStep] at hSt
+      rcases hRa ts hMem with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> rw [h0, h1] at hSt <;> exact hSt
+  have hNotRect : ¬ DynamicRectCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell := by
+    rintro ⟨Perm, _, _, hGR⟩
+    have hUnf := gfpPostfixed (rectPermOpMono coordPlant (liftUnivRights coordRightsSt) Perm)
+      coordStartCell hGR
+    let ts0 := initTracked coordPlant .ok
+    have hMem0 : coordStartCell.mem ts0 := rfl
+    have h00 : Perm .a0 [()] false :=
+      hUnf.2.2.1 (fun _ => false) (fun _ _ => Or.inl ⟨rfl, rfl⟩) ts0 hMem0 .a0
+    have h11 : Perm .a1 [()] true :=
+      hUnf.2.2.1 (fun _ => true) (fun _ _ => Or.inr ⟨rfl, rfl⟩) ts0 hMem0 .a1
+    let a01 : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => false | .a1 => true
+    have hProd01 : ProdLocalPerm Perm ts0 a01 := fun i => match i with | .a0 => h00 | .a1 => h11
+    let tsBad := stepTracked coordPlant ts0 .bad
+    let YBad : Range (TrackedState CoordState SepAgent (fun _ => Unit) Unit) :=
+      ⟨PermAfter coordPlant coordStartCell Perm tsBad.pubHist,
+        ⟨tsBad, ts0, a01, hMem0, hProd01, rfl, rfl, rfl⟩⟩
+    have hPN : PermNext coordPlant coordStartCell Perm YBad :=
+      ⟨hUnf.2.1, tsBad.pubHist, fun _ => Iff.rfl⟩
+    have hFlBad := (gfpPostfixed (rectPermOpMono coordPlant (liftUnivRights coordRightsSt) Perm)
+      YBad (hUnf.2.2.2.1 YBad hPN)).1
+    exact hFlBad tsBad ⟨ts0, a01, hMem0, hProd01, rfl, rfl, rfl⟩
+  have hNotState : ¬ DynamicStateRectCompat coordPlant coordRightsSt coordStartCell := by
+    rintro ⟨Perm, _, _, hGS⟩
+    let ts0 := initTracked coordPlant .ok
+    have hUnf := gfpPostfixed (rectStateOpMono coordPlant coordRightsSt Perm) ts0 (hGS ts0 rfl)
+    have h00 : Perm .a0 [()] false := hUnf.2.1 (fun _ => false) (Or.inl ⟨rfl, rfl⟩) .a0
+    have h11 : Perm .a1 [()] true := hUnf.2.1 (fun _ => true) (Or.inr ⟨rfl, rfl⟩) .a1
+    let a01 : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => false | .a1 => true
+    have hProd01 : ProdLocalPerm Perm ts0 a01 := fun i => match i with | .a0 => h00 | .a1 => h11
+    have hZBad := (hUnf.2.2 a01 hProd01).2 .bad rfl
+    exact (gfpPostfixed (rectStateOpMono coordPlant coordRightsSt Perm) _ hZBad).1
+  exact ⟨hCent, hDec, hNotRect, hNotState⟩
+
+/-- **Common-Observation Public Strategy vs Public Rectangular Separation (`publicStrategySeparatesFromPublicRect`, `#[]`):**
+on `coordPlant` (where `obs i` equals `pubObs` on every agent and `coordStartCell` has matching
+singleton histories), `CentralizedStrategyCompat` holds constructively while BOTH `DynamicRectCompat`
+(`W_R^rect`) and `PublicRectCompat` FAIL constructively. -/
+theorem publicStrategySeparatesFromPublicRect :
+    CentralizedStrategyCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell ∧
+    ¬ DynamicRectCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell ∧
+    ¬ PublicRectCompat coordPlant (liftUnivRights coordRightsSt) coordStartCell := by
+  have hSep := decentAndCommonObsSeparateFromDynamicRect
+  have hEq : ∀ i s, coordPlant.obs i s = coordPlant.pubObs s := fun _ _ => rfl
+  have hInit : ∀ ts, coordStartCell.mem ts → ∀ i, ts.hist i = ts.pubHist := by
+    intro ts hMem _
+    rw [hMem]
+    rfl
+  refine ⟨(commonObsDynamicDecentralizedIffCentralizedStrategy coordPlant hEq
+    (liftUnivRights coordRightsSt) hInit).mp hSep.2.1, hSep.2.2.1, ?_⟩
+  intro hPub
+  exact hSep.2.2.1 ((commonObsDynamicRectIffPublicRect coordPlant hEq
+    (liftUnivRights coordRightsSt) hInit).mpr hPub)
+
+/-- Naive (broken) operator placing `∃ Perm pi` INSIDE `Gfp`, allowing public-fiber re-selection. -/
+def naiveInnerRectOp (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (Z : Range (TrackedState S I ObsI PubObs) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  ∃ (Perm : LocalPerm I ObsI ActI) (pi : LocalPolicy I ObsI ActI),
+    PolicyInPerm pi Perm ∧ rectPermOp plant R Perm Z X
+
+theorem naiveInnerRectOpMono (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop) :
+    MonotoneOp (naiveInnerRectOp plant R) := by
+  intro P Q hSub X ⟨Perm, pi, hIn, hOp⟩
+  exact ⟨Perm, pi, hIn, rectPermOpMono plant R Perm P Q hSub X hOp⟩
+
+def NaiveInnerRectCompat (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R : Range (TrackedState S I ObsI PubObs) → (∀ i, ActI i) → Prop)
+    (X : Range (TrackedState S I ObsI PubObs)) : Prop :=
+  Gfp (naiveInnerRectOp plant R) X
+
+inductive CoupleState where
+  | initL | initR | midL | midR | safe | bad
+
+def coupleObs0 : CoupleState → Bool
+  | .initL => false
+  | .initR => false
+  | .midL => true
+  | .midR => false
+  | .safe => true
+  | .bad => false
+
+def coupleObs1 (_ : CoupleState) : Bool := false
+
+def couplePub : CoupleState → Nat
+  | .initL => 0
+  | .initR => 0
+  | .midL => 1
+  | .midR => 2
+  | .safe => 3
+  | .bad => 4
+
+def coupleStep (s : CoupleState) (a : ∀ _ : SepAgent, Bool) (t : CoupleState) : Prop :=
+  match s with
+  | .initL => t = .midL
+  | .initR => t = .midR
+  | .midL => t = if !(a .a1) then .safe else .bad
+  | .midR => t = if (a .a1) then .safe else .bad
+  | .safe => t = .safe
+  | .bad => t = .bad
+
+def couplePlant : MultiAgentPlant CoupleState SepAgent (fun _ => Bool) (fun _ => Bool) Nat where
+  agentWitness := .a0
+  actWitness _ := false
+  floor s := match s with
+    | .initL => True | .initR => True | .midL => True | .midR => True | .safe => True | .bad => False
+  on _ _ := True
+  step := coupleStep
+  onSerial s a _ := by
+    cases s with
+    | initL => exact ⟨.midL, rfl⟩
+    | initR => exact ⟨.midR, rfl⟩
+    | midL => exact ⟨_, rfl⟩
+    | midR => exact ⟨_, rfl⟩
+    | safe => exact ⟨.safe, rfl⟩
+    | bad => exact ⟨.bad, rfl⟩
+  onExt _ _ _ _ h := h
+  stepExt s a b t hExt hSt := by
+    cases s with
+    | initL => exact hSt
+    | initR => exact hSt
+    | midL => dsimp [coupleStep] at hSt ⊢; rw [← hExt .a1]; exact hSt
+    | midR => dsimp [coupleStep] at hSt ⊢; rw [← hExt .a1]; exact hSt
+    | safe => exact hSt
+    | bad => exact hSt
+  obs
+    | .a0 => coupleObs0
+    | .a1 => coupleObs1
+  pubObs := couplePub
+
+def coupleStartCell : Range (TrackedState CoupleState SepAgent (fun _ => Bool) Nat) where
+  mem ts := ts = initTracked couplePlant .initL ∨ ts = initTracked couplePlant .initR
+  witness := ⟨initTracked couplePlant .initL, Or.inl rfl⟩
+
+def coupleRightsSt (ts : TrackedState CoupleState SepAgent (fun _ => Bool) Nat)
+    (a : ∀ _ : SepAgent, Bool) : Prop :=
+  match ts.cur with
+  | .initL => False
+  | .initR => False
+  | .midL => a .a0 = true ∧ a .a1 = false
+  | .midR => a .a0 = false ∧ a .a1 = true
+  | .safe => False
+  | .bad => False
+
+/-- **Quantifier-Order & Cross-Branch Local-History Coupling Separation (`innerRectSeparatesFromDynamicRect`):**
+On `couplePlant`, every cell admits its own local rectangular permission family (`NaiveInnerRectCompat`)
+and centralized `W_R` (`CentralizedCompat`) holds, YET placing `(Perm, pi)` honestly OUTSIDE `Gfp`
+(`DynamicRectCompat` and `DynamicStateRectCompat`) FAILS because agent `a1` receives identical local
+history `[false, false]` across branches `.midL` (`pub = [1, 0]`) and `.midR` (`pub = [2, 0]`),
+coupling `(true, false)` and `(false, true)` into the fatal cross-product `(true, true)` on `.midL` (`#[]`). -/
+theorem innerRectSeparatesFromDynamicRect :
+    CentralizedCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell ∧
+    NaiveInnerRectCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell ∧
+    ¬ DynamicRectCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell ∧
+    ¬ DynamicStateRectCompat couplePlant coupleRightsSt coupleStartCell := by
+  let KC : Range (TrackedState CoupleState SepAgent (fun _ => Bool) Nat) → Prop := fun X =>
+    (∀ ts, X.mem ts → ts.cur = .initL ∨ ts.cur = .initR) ∨
+    (∀ ts, X.mem ts → ts.cur = .midL) ∨
+    (∀ ts, X.mem ts → ts.cur = .midR) ∨
+    (∀ ts, X.mem ts → ts.cur = .safe)
+  have hCent : CentralizedCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell := by
+    refine gfpGreatest (K := KC) (fun X hKX => ?_) coupleStartCell
+      (Or.inl fun ts h => by rcases h with rfl | rfl <;> first | exact Or.inl rfl | exact Or.inr rfl)
+    rcases hKX with h0 | hL | hR | hS
+    · refine ⟨fun ts h => by dsimp [trackedCentralSystem, couplePlant]; cases h0 ts h with | inl h1 => rw [h1]; trivial | inr h2 => rw [h2]; trivial,
+        ⟨fun _ => false, fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ => ?_⟩,
+        fun a hRa => ?_⟩
+      · obtain ⟨ts0, hTs0⟩ := Y.witness
+        obtain ⟨p0, hp0, ⟨hSt0, hEq0⟩, hP0⟩ := (hYObs ts0).mp hTs0
+        cases h0 p0 hp0 with
+        | inl hpL =>
+          refine Or.inr (Or.inl fun u hu => ?_)
+          obtain ⟨u0, hu0, ⟨huSt, huEq⟩, huP⟩ := (hYObs u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          dsimp [stepTracked] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpL] at hSt0
+          dsimp [trackedCentralSystem, couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL => rw [huL] at huSt; exact huSt
+          | inr huR =>
+            rw [huR] at huSt
+            dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+        | inr hpR =>
+          refine Or.inr (Or.inr (Or.inl fun u hu => ?_))
+          obtain ⟨u0, hu0, ⟨huSt, huEq⟩, huP⟩ := (hYObs u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          dsimp [stepTracked] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpR] at hSt0
+          dsimp [trackedCentralSystem, couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL =>
+            rw [huL] at huSt
+            dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+          | inr huR => rw [huR] at huSt; exact huSt
+      · obtain ⟨ts0, hTs0⟩ := X.witness
+        rcases h0 ts0 hTs0 with hl | hr
+        · have hF := hRa ts0 hTs0; dsimp [liftUnivRights, coupleRightsSt] at hF; rw [hl] at hF; exact False.elim hF
+        · have hF := hRa ts0 hTs0; dsimp [liftUnivRights, coupleRightsSt] at hF; rw [hr] at hF; exact False.elim hF
+    · refine ⟨fun ts h => by dsimp [trackedCentralSystem, couplePlant]; rw [hL ts h]; trivial,
+        ⟨fun _ => false, fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a hRa => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩⟩
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hL u0 hu0] at huSt
+        exact huSt
+      · obtain ⟨ts0, hTs0⟩ := X.witness
+        have hF := hRa ts0 hTs0
+        dsimp [coupleRightsSt] at hF
+        rw [hL ts0 hTs0] at hF
+        obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hL u0 hu0] at huSt
+        dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+        rw [hF.2] at huSt
+        exact huSt
+    · refine ⟨fun ts h => by dsimp [trackedCentralSystem, couplePlant]; rw [hR ts h]; trivial,
+        ⟨fun _ => true, fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a hRa => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩⟩
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hR u0 hu0] at huSt
+        exact huSt
+      · obtain ⟨ts0, hTs0⟩ := X.witness
+        have hF := hRa ts0 hTs0
+        dsimp [coupleRightsSt] at hF
+        rw [hR ts0 hTs0] at hF
+        obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hR u0 hu0] at huSt
+        dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+        rw [hF.2] at huSt
+        exact huSt
+    · refine ⟨fun ts h => by dsimp [trackedCentralSystem, couplePlant]; rw [hS ts h]; trivial,
+        ⟨fun _ => false, fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a hRa => ?_⟩
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hS u0 hu0] at huSt
+        exact huSt
+      · obtain ⟨ts0, hTs0⟩ := X.witness
+        have hF := hRa ts0 hTs0
+        dsimp [liftUnivRights, coupleRightsSt] at hF
+        rw [hS ts0 hTs0] at hF
+        exact False.elim hF
+  have hInner : NaiveInnerRectCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell := by
+    refine gfpGreatest (K := KC) (fun X hKX => ?_) coupleStartCell
+      (Or.inl fun ts h => by rcases h with rfl | rfl <;> first | exact Or.inl rfl | exact Or.inr rfl)
+    rcases hKX with h0 | hL | hR | hS
+    · let Perm0 : LocalPerm SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ _ => True
+      let pi0 : LocalPolicy SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ => false
+      refine ⟨Perm0, pi0, fun _ _ => trivial,
+        fun ts h => by cases h0 ts h with | inl h1 => rw [h1]; trivial | inr h2 => rw [h2]; trivial,
+        fun _ _ _ _ => trivial, fun a hRa => ?_, fun Y ⟨_, _, hYPN⟩ => ?_,
+        fun σ _ => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ => ?_⟩,
+        fun a _ => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ => ?_⟩⟩
+      · obtain ⟨ts0, hTs0⟩ := X.witness
+        cases h0 ts0 hTs0 with
+        | inl hL0 => have hF := hRa ts0 hTs0; dsimp [liftUnivRights, coupleRightsSt] at hF; rw [hL0] at hF; exact False.elim hF
+        | inr hR0 => have hF := hRa ts0 hTs0; dsimp [liftUnivRights, coupleRightsSt] at hF; rw [hR0] at hF; exact False.elim hF
+      · obtain ⟨ts0, hTs0⟩ := Y.witness
+        obtain ⟨p0, a0, hp0, _, hSt0, hEq0, hP0⟩ := (hYPN ts0).mp hTs0
+        cases h0 p0 hp0 with
+        | inl hpL =>
+          refine Or.inr (Or.inl fun u hu => ?_)
+          obtain ⟨u0, au0, hu0, _, huSt, huEq, huP⟩ := (hYPN u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpL] at hSt0
+          dsimp [couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL => rw [huL] at huSt; exact huSt
+          | inr huR =>
+            rw [huR] at huSt
+            dsimp [couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+        | inr hpR =>
+          refine Or.inr (Or.inr (Or.inl fun u hu => ?_))
+          obtain ⟨u0, au0, hu0, _, huSt, huEq, huP⟩ := (hYPN u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpR] at hSt0
+          dsimp [couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL =>
+            rw [huL] at huSt
+            dsimp [couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+          | inr huR => rw [huR] at huSt; exact huSt
+      · obtain ⟨ts0, hTs0⟩ := Y.witness
+        obtain ⟨p0, hp0, hSt0, hEq0, hP0⟩ := (hYDN ts0).mp hTs0
+        cases h0 p0 hp0 with
+        | inl hpL =>
+          refine Or.inr (Or.inl fun u hu => ?_)
+          obtain ⟨u0, hu0, huSt, huEq, huP⟩ := (hYDN u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpL] at hSt0
+          dsimp [couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL => rw [huL] at huSt; exact huSt
+          | inr huR =>
+            rw [huR] at huSt
+            dsimp [couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+        | inr hpR =>
+          refine Or.inr (Or.inr (Or.inl fun u hu => ?_))
+          obtain ⟨u0, hu0, huSt, huEq, huP⟩ := (hYDN u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpR] at hSt0
+          dsimp [couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL =>
+            rw [huL] at huSt
+            dsimp [couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+          | inr huR => rw [huR] at huSt; exact huSt
+      · obtain ⟨ts0, hTs0⟩ := Y.witness
+        obtain ⟨p0, hp0, ⟨hSt0, hEq0⟩, hP0⟩ := (hYObs ts0).mp hTs0
+        cases h0 p0 hp0 with
+        | inl hpL =>
+          refine Or.inr (Or.inl fun u hu => ?_)
+          obtain ⟨u0, hu0, ⟨huSt, huEq⟩, huP⟩ := (hYObs u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpL] at hSt0
+          dsimp [trackedCentralSystem, couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL => rw [huL] at huSt; exact huSt
+          | inr huR =>
+            rw [huR] at huSt
+            dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+        | inr hpR =>
+          refine Or.inr (Or.inr (Or.inl fun u hu => ?_))
+          obtain ⟨u0, hu0, ⟨huSt, huEq⟩, huP⟩ := (hYObs u).mp hu
+          have hPub := huP.trans hP0.symm
+          rw [hEq0, huEq] at hPub
+          have hHead := (List.cons.inj hPub).1
+          rw [hpR] at hSt0
+          dsimp [trackedCentralSystem, couplePlant, coupleStep] at hSt0
+          rw [hSt0] at hHead
+          cases h0 u0 hu0 with
+          | inl huL =>
+            rw [huL] at huSt
+            dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+            rw [huSt] at hHead
+            exact False.elim (Nat.noConfusion (Nat.succ.inj hHead))
+          | inr huR => rw [huR] at huSt; exact huSt
+    · let PermL : LocalPerm SepAgent (fun _ => Bool) (fun _ => Bool) :=
+        fun i _ ai => match i with | .a0 => True | .a1 => ai = false
+      let piL : LocalPolicy SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ => false
+      refine ⟨PermL, piL, fun i _ => match i with | .a0 => trivial | .a1 => rfl,
+        fun ts h => by rw [hL ts h]; trivial, fun _ _ _ _ => trivial,
+        fun a hRa ts _ i => match i with
+          | .a0 => trivial
+          | .a1 => by
+            obtain ⟨ts0, hTs0⟩ := X.witness
+            have hF := hRa ts0 hTs0
+            dsimp [coupleRightsSt] at hF
+            rw [hL ts0 hTs0] at hF
+            exact hF.2,
+        fun Y ⟨_, _, hYPN⟩ => Or.inr (Or.inr (Or.inr fun u hu => ?_)),
+        fun σ hSig => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a hAll => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩⟩
+      · obtain ⟨u0, au0, hu0, hProd, huSt, _⟩ := (hYPN u).mp hu
+        rw [hL u0 hu0] at huSt
+        have ha1 : au0 .a1 = false := hProd .a1
+        dsimp [couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, huSt, _⟩ := (hYDN u).mp hu
+        rw [hL u0 hu0] at huSt
+        have ha1 : evalPolicy σ u0 .a1 = false := hSig .a1 (u0.hist .a1)
+        dsimp [couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        obtain ⟨ts0, hTs0⟩ := X.witness
+        rw [hL u0 hu0] at huSt
+        have ha1 : a .a1 = false := hAll ts0 hTs0 .a1
+        dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+    · let PermR : LocalPerm SepAgent (fun _ => Bool) (fun _ => Bool) :=
+        fun i _ ai => match i with | .a0 => True | .a1 => ai = true
+      let piR : LocalPolicy SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ => true
+      refine ⟨PermR, piR, fun i _ => match i with | .a0 => trivial | .a1 => rfl,
+        fun ts h => by rw [hR ts h]; trivial, fun _ _ _ _ => trivial,
+        fun a hRa ts _ i => match i with
+          | .a0 => trivial
+          | .a1 => by
+            obtain ⟨ts0, hTs0⟩ := X.witness
+            have hF := hRa ts0 hTs0
+            dsimp [coupleRightsSt] at hF
+            rw [hR ts0 hTs0] at hF
+            exact hF.2,
+        fun Y ⟨_, _, hYPN⟩ => Or.inr (Or.inr (Or.inr fun u hu => ?_)),
+        fun σ hSig => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a hAll => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩⟩
+      · obtain ⟨u0, au0, hu0, hProd, huSt, _⟩ := (hYPN u).mp hu
+        rw [hR u0 hu0] at huSt
+        have ha1 : au0 .a1 = true := hProd .a1
+        dsimp [couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, huSt, _⟩ := (hYDN u).mp hu
+        rw [hR u0 hu0] at huSt
+        have ha1 : evalPolicy σ u0 .a1 = true := hSig .a1 (u0.hist .a1)
+        dsimp [couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        obtain ⟨ts0, hTs0⟩ := X.witness
+        rw [hR u0 hu0] at huSt
+        have ha1 : a .a1 = true := hAll ts0 hTs0 .a1
+        dsimp [trackedCentralSystem, couplePlant, coupleStep] at huSt
+        rw [ha1] at huSt
+        exact huSt
+    · let PermS : LocalPerm SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ _ => True
+      let piS : LocalPolicy SepAgent (fun _ => Bool) (fun _ => Bool) := fun _ _ => false
+      refine ⟨PermS, piS, fun _ _ => trivial,
+        fun ts h => by rw [hS ts h]; trivial, fun _ _ _ _ => trivial,
+        fun _ _ _ _ _ => trivial,
+        fun Y ⟨_, _, hYPN⟩ => Or.inr (Or.inr (Or.inr fun u hu => ?_)),
+        fun σ _ => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYDN⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩,
+        fun a _ => ⟨fun _ _ => trivial, fun Y ⟨_, _, hYObs⟩ =>
+          Or.inr (Or.inr (Or.inr fun u hu => ?_))⟩⟩
+      · obtain ⟨u0, _, hu0, _, huSt, _⟩ := (hYPN u).mp hu
+        rw [hS u0 hu0] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, huSt, _⟩ := (hYDN u).mp hu
+        rw [hS u0 hu0] at huSt
+        exact huSt
+      · obtain ⟨u0, hu0, ⟨huSt, _⟩, _⟩ := (hYObs u).mp hu
+        rw [hS u0 hu0] at huSt
+        exact huSt
+  have hNotRect : ¬ DynamicRectCompat couplePlant (liftUnivRights coupleRightsSt) coupleStartCell := by
+    rintro ⟨Perm, pi, hInPerm, hGR⟩
+    have hUnf := gfpPostfixed (rectPermOpMono couplePlant (liftUnivRights coupleRightsSt) Perm)
+      coupleStartCell hGR
+    let tsL0 := initTracked couplePlant .initL
+    let tsR0 := initTracked couplePlant .initR
+    let tsL1 := stepTracked couplePlant tsL0 .midL
+    let tsR1 := stepTracked couplePlant tsR0 .midR
+    let YL : Range (TrackedState CoupleState SepAgent (fun _ => Bool) Nat) :=
+      ⟨PermAfter couplePlant coupleStartCell Perm tsL1.pubHist,
+        ⟨tsL1, tsL0, evalPolicy pi tsL0, Or.inl rfl, evalPolicyInProdPerm hInPerm tsL0, rfl, rfl, rfl⟩⟩
+    let YR : Range (TrackedState CoupleState SepAgent (fun _ => Bool) Nat) :=
+      ⟨PermAfter couplePlant coupleStartCell Perm tsR1.pubHist,
+        ⟨tsR1, tsR0, evalPolicy pi tsR0, Or.inr rfl, evalPolicyInProdPerm hInPerm tsR0, rfl, rfl, rfl⟩⟩
+    have hGYL := hUnf.2.2.2.1 YL ⟨hUnf.2.1, tsL1.pubHist, fun _ => Iff.rfl⟩
+    have hGYR := hUnf.2.2.2.1 YR ⟨hUnf.2.1, tsR1.pubHist, fun _ => Iff.rfl⟩
+    have hOnlyL : ∀ u, YL.mem u → u = tsL1 := by
+      rintro u ⟨u0, _, hu0, _, hSt, hEq, hPub⟩
+      rcases hu0 with rfl | rfl
+      · dsimp [couplePlant, coupleStep] at hSt
+        rw [hSt] at hEq
+        exact hEq
+      · dsimp [couplePlant, coupleStep] at hSt
+        rw [hSt] at hEq
+        rw [hEq] at hPub
+        have hHd := (List.cons.inj hPub).1
+        exact False.elim (Nat.noConfusion (Nat.succ.inj hHd))
+    have hOnlyR : ∀ u, YR.mem u → u = tsR1 := by
+      rintro u ⟨u0, _, hu0, _, hSt, hEq, hPub⟩
+      rcases hu0 with rfl | rfl
+      · dsimp [couplePlant, coupleStep] at hSt
+        rw [hSt] at hEq
+        rw [hEq] at hPub
+        have hHd := (List.cons.inj hPub).1
+        exact False.elim (Nat.noConfusion (Nat.succ.inj hHd))
+      · dsimp [couplePlant, coupleStep] at hSt
+        rw [hSt] at hEq
+        exact hEq
+    have hUnfL := gfpPostfixed (rectPermOpMono couplePlant (liftUnivRights coupleRightsSt) Perm) YL hGYL
+    have hUnfR := gfpPostfixed (rectPermOpMono couplePlant (liftUnivRights coupleRightsSt) Perm) YR hGYR
+    let aTF : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => true | .a1 => false
+    let aFT : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => false | .a1 => true
+    have hMemL1 : YL.mem tsL1 :=
+      ⟨tsL0, evalPolicy pi tsL0, Or.inl rfl, evalPolicyInProdPerm hInPerm tsL0, rfl, rfl, rfl⟩
+    have hMemR1 : YR.mem tsR1 :=
+      ⟨tsR0, evalPolicy pi tsR0, Or.inr rfl, evalPolicyInProdPerm hInPerm tsR0, rfl, rfl, rfl⟩
+    have hPa0 : Perm .a0 [true, false] true :=
+      hUnfL.2.2.1 aTF (fun u hu => by rw [hOnlyL u hu]; exact ⟨rfl, rfl⟩) tsL1 hMemL1 .a0
+    have hPa1 : Perm .a1 [false, false] true :=
+      hUnfR.2.2.1 aFT (fun u hu => by rw [hOnlyR u hu]; exact ⟨rfl, rfl⟩) tsR1 hMemR1 .a1
+    let aTT : ∀ _ : SepAgent, Bool := fun _ => true
+    have hProdTT : ProdLocalPerm Perm tsL1 aTT := fun i => match i with | .a0 => hPa0 | .a1 => hPa1
+    let tsBad := stepTracked couplePlant tsL1 .bad
+    let YBad : Range (TrackedState CoupleState SepAgent (fun _ => Bool) Nat) :=
+      ⟨PermAfter couplePlant YL Perm tsBad.pubHist,
+        ⟨tsBad, tsL1, aTT, hMemL1, hProdTT, rfl, rfl, rfl⟩⟩
+    have hGYBad := hUnfL.2.2.2.1 YBad ⟨hUnfL.2.1, tsBad.pubHist, fun _ => Iff.rfl⟩
+    have hFlBad := (gfpPostfixed (rectPermOpMono couplePlant (liftUnivRights coupleRightsSt) Perm)
+      YBad hGYBad).1
+    exact hFlBad tsBad ⟨tsL1, aTT, hMemL1, hProdTT, rfl, rfl, rfl⟩
+  have hNotState : ¬ DynamicStateRectCompat couplePlant coupleRightsSt coupleStartCell := by
+    rintro ⟨Perm, pi, hInPerm, hGS⟩
+    let tsL0 := initTracked couplePlant .initL
+    let tsR0 := initTracked couplePlant .initR
+    let tsL1 := stepTracked couplePlant tsL0 .midL
+    let tsR1 := stepTracked couplePlant tsR0 .midR
+    have hUnfL0 := gfpPostfixed (rectStateOpMono couplePlant coupleRightsSt Perm) tsL0 (hGS tsL0 (Or.inl rfl))
+    have hUnfR0 := gfpPostfixed (rectStateOpMono couplePlant coupleRightsSt Perm) tsR0 (hGS tsR0 (Or.inr rfl))
+    have hGSL1 := (hUnfL0.2.2 _ (evalPolicyInProdPerm hInPerm tsL0)).2 .midL rfl
+    have hGSR1 := (hUnfR0.2.2 _ (evalPolicyInProdPerm hInPerm tsR0)).2 .midR rfl
+    have hUnfL1 := gfpPostfixed (rectStateOpMono couplePlant coupleRightsSt Perm) tsL1 hGSL1
+    have hUnfR1 := gfpPostfixed (rectStateOpMono couplePlant coupleRightsSt Perm) tsR1 hGSR1
+    let aTF : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => true | .a1 => false
+    let aFT : ∀ _ : SepAgent, Bool := fun i => match i with | .a0 => false | .a1 => true
+    have hPa0 : Perm .a0 [true, false] true := hUnfL1.2.1 aTF ⟨rfl, rfl⟩ .a0
+    have hPa1 : Perm .a1 [false, false] true := hUnfR1.2.1 aFT ⟨rfl, rfl⟩ .a1
+    let aTT : ∀ _ : SepAgent, Bool := fun _ => true
+    have hProdTT : ProdLocalPerm Perm tsL1 aTT := fun i => match i with | .a0 => hPa0 | .a1 => hPa1
+    have hBad := (hUnfL1.2.2 aTT hProdTT).2 .bad rfl
+    exact (gfpPostfixed (rectStateOpMono couplePlant coupleRightsSt Perm) _ hBad).1
+  exact ⟨hCent, hInner, hNotRect, hNotState⟩
+
+/-- Explicit step-0 full Boolean cross-product certificate on `sepStartCell`:
+all `Bool × Bool` joint actions keep step-0 transitions enabled and inside `sepPlant.floor`. -/
+def StaticFullRectStep0 : Prop :=
+  ∃ Perm : LocalPerm SepAgent (fun _ => Bool) (fun _ => Bool),
+    (∀ i h ai, Perm i h ai) ∧
+    ∀ ts, sepStartCell.mem ts → ∀ a, ProdLocalPerm Perm ts a →
+      sepPlant.on ts.cur a ∧ ∀ t, sepPlant.step ts.cur a t → sepPlant.floor t
+
+/-- Static step-0 rectangular compatibility (including full Boolean cross-product `StaticFullRectStep0`)
+does NOT imply dynamic `W_R^rect` (`#[]`). -/
+theorem staticRectStep0SeparatesFromDynamicRect :
+    CentralizedCompat sepPlant (fun _ _ => False) sepStartCell ∧
+    StaticRectStep0 ∧
+    StaticFullRectStep0 ∧
+    ¬ DynamicRectCompat sepPlant (fun _ _ => False) sepStartCell := by
+  refine ⟨centralizedAndStaticRectSeparateFromDynamicDecent.1,
+    centralizedAndStaticRectSeparateFromDynamicDecent.2.1, ?_, fun hRect => ?_⟩
+  · refine ⟨fun _ _ _ => True, fun _ _ _ => trivial, fun ts hMem a _ => ⟨trivial, fun t hSt => ?_⟩⟩
+    rcases hMem with rfl | rfl
+    · dsimp [sepPlant, sepStep] at hSt; rw [hSt]; trivial
+    · dsimp [sepPlant, sepStep] at hSt; rw [hSt]; trivial
+  · exact centralizedAndStaticRectSeparateFromDynamicDecent.2.2
+      (dynamicRectImpliesDynamicDecentralized sepPlant (fun _ _ => False) hRect)
 
 end Dao.Alignment.DecentralizedPersistence
