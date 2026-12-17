@@ -1871,8 +1871,10 @@ Connects `GovRuntimeState` directly to `ShengshengSkeleton.ObligationSpec` / `du
 1. Full `govProcess` CANNOT satisfy `ShengshengSkeleton.ObligationProcessValid v govProcess` for
    ANY `v` with `v.clock = GovRuntimeState.clock` (internal/rejected steps stall `clock`, and
    `.amendObligation` mutates obligation `deadline`);
-2. On a locked, locally queued, clean-world witness `s₀` (every `.dispatchToHost 1` precondition
-   holds EXCEPT brake/suspension) with obligation `oblId = 1, deadline = 5`, `dueFloor govOblSpec`
+2. On a locked, locally queued witness `s₀` (`availability = .lockedBy 1`, `pending = [.locallyQueued]`,
+   empty taint/lineage/contestations, so every `.dispatchToHost 1` precondition holds EXCEPT active brake /
+   `suspendedByBrake = true`; note `isCleanWorld` is false while locked, so `.humanReauthorize` also requires
+   releasing the lock after sunset) with obligation `oblId = 1, deadline = 5`, `dueFloor govOblSpec`
    holds before timeout (`clock = 4`), fails semantically at overdue `clock = 10` (`¬ dueFloor`), yet
    `suspendedByBrake = true` blocks ALL `.dispatchToHost` across every `Reach nonHumanGovProcess s₀ s`;
 3. Explicitly witnesses the `.amendObligation` escape caveat: amending `deadline := 50` restores

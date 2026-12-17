@@ -109,7 +109,7 @@ $$k \le n + \bigl(P \cdot (u - \mathrm{clock}_n) + \Delta + 1\bigr) + \mathrm{bu
 
 - **`dueFloorVsBrakeSuspensionObstruction`**：
   1. 完整 `govProcess` 对任何满足 `v.clock = GovRuntimeState.clock` 的规范皆 **不能** 满足 `ShengshengSkeleton.ObligationProcessValid v govProcess`（内部/拒绝算子保持 `clock` 不变违背 `clockUnitStep`，且 `.amendObligation` 会改写 `deadline` 违背 `nonResettable`）；
-  2. 在已锁且已本地入队、世界干净、唯一只差人工解除挂起的见证状态 `s₀`（`availability = .lockedBy 1`、`pending = [.locallyQueued]`、`deadline = 5`）上，先验证未到期态 `{ s₀ with clock := 4 }` 满足 `ShengshengSkeleton.dueFloor govOblSpec 1`，而在逾期态 `clock = 10` 下 `¬ ShengshengSkeleton.dueFloor govOblSpec 1 s₀` 语义成立；即便如此，沿一切 `Reach nonHumanGovProcess s₀ s` 仍有 `suspendedByBrake = true` 严格阻断 `.dispatchToHost`；
+  2. 在已锁且已本地入队、无污点/系谱/异议的见证状态 `s₀`（`availability = .lockedBy 1`、`pending = [.locallyQueued]`、`deadline = 5`，除刹车与二层挂起外满足 `.dispatchToHost 1` 前提；注：持锁状态下 `isCleanWorld` 为假，即使 sunset 后 `.humanReauthorize` 仍需先释放锁）上，先验证未到期态 `{ s₀ with clock := 4 }` 满足 `ShengshengSkeleton.dueFloor govOblSpec 1`，而在逾期态 `clock = 10` 下 `¬ ShengshengSkeleton.dueFloor govOblSpec 1 s₀` 语义成立；即便如此，沿一切 `Reach nonHumanGovProcess s₀ s` 仍有 `suspendedByBrake = true` 严格阻断 `.dispatchToHost`；
   3. 同时诚实见证 `.amendObligation 1 10 50 true` 改写期限后可重新恢复语义谓词 `ShengshengSkeleton.dueFloor govOblSpec 1 sAm`，但安全挂起 `suspendedByBrake = true` 仍照常阻断 `.dispatchToHost`。
 - **`tickProjectedClockUnitStep`**：在受限子系统 `tickOnlyProcess`（`isClockTickAction a = true ∧ govStep s a t`）上，因为 `.clockTick` 推进 `clock + 1` 且保持 `obligations` 原封不动，直接证成完整的 **`ShengshengSkeleton.ObligationProcessValid govOblSpec tickOnlyProcess`**（同时涵盖 `clockUnitStep`、`nonResettable` 与 `dischargedStable` 三项字段）。*(注：该结果针对受限纯时钟子进程 `tickOnlyProcess` 本身，不构成任意混合 `govProcess` 轨迹到 `ObligationProcessValid` 的普遍投影定理。)*
 
