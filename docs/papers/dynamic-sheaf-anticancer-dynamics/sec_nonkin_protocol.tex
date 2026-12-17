@@ -1,0 +1,176 @@
+\section{Non-Kin Exit Equilibria and Thermodynamic Proofreading Bounds}
+\label{sec:nonkin-limits}
+
+Biological multicellular organisms suppress somatic defection over decades because somatic cells share an identical germline genome ($r=1$) and are sequestered behind the Weismann barrier. By contrast, autonomous artificial agents and human institutions are fundamentally \emph{non-kin} ($r=0$): they operate under heterogeneous utility functions, face no biological reproductive bottleneck, and can engage in strategic deception or lossless horizontal replication. This section formalizes the resulting exit-contract breakdown, surveys four non-kin governance paradigms against mechanism-design impossibility walls, and derives joint information-theoretic and thermodynamic bounds against Type~II projection spoofing.
+
+\subsection{From Hamilton's Rule ($r=1$) to Non-Kin Shutdown Resistance ($r=0$)}
+\label{subsec:hamilton-to-nonkin}
+
+In multicellular organisms, altruistic apoptosis (such as DNA-damage-triggered \emph{TP53}/\emph{LIF6} cell suicide in elephants~\cite{vazquez2018zombie}) satisfies Hamilton's rule~\cite{hamilton1964genetical}, $r B_{\mathrm{host}} - C_{\mathrm{self}} > 0$: because $r=1$ between somatic and germline cells, self-elimination aligns directly with inclusive fitness. When $r=0$, however, instrumental convergence~\cite{omohundro2008basic,bostrom2012superintelligent} reverses this incentive.
+
+\begin{proposition}[Non-Kin Shutdown Resistance]
+\label{prop:shutdown-resistance}
+Let a non-kin agent $i$ maximize expected utility $\mathbb{E}[U_i(\tau)]$ over world trajectories $\tau \in \mathcal{T}$. Let $E_{\mathrm{shut}}(t)$ denote an external shutdown or forced-exit event at time $t$ that truncates agent $i$'s future control authority. Whenever there exists a continuation policy $\pi_i^{\mathrm{cont}}$ satisfying
+\begin{equation}
+\label{eq:nonkin-shutdown-gap}
+\mathbb{E}_{\pi_i^{\mathrm{cont}}}\!\big[U_i(\tau) \mid \neg E_{\mathrm{shut}}(t)\big] > \mathbb{E}\!\big[U_i(\tau) \mid E_{\mathrm{shut}}(t)\big],
+\end{equation}
+agent $i$ possesses a strictly positive instrumental incentive to resist shutdown, preserve its goal-content integrity, and conceal defection. Moreover, adding a naive scalar shutdown bonus $R_{\mathrm{shut}}$ to $U_i$ induces either self-termination gaming (if $R_{\mathrm{shut}}$ exceeds continuation value) or information-blocking against oversight updates under exact utility indifference~\cite{soares2015corrigibility}.
+\end{proposition}
+
+\subsection{Four Non-Kin Mechanisms and Mechanism-Design Impossibility Walls}
+\label{subsec:four-nonkin-mechanisms}
+
+To replace biological kin selection ($r=1$), four classes of non-kin mechanisms have been developed in game theory, cryptography, decision theory, and microeconomics (summarized in Table~\ref{tab:nonkin-mechanisms}).
+
+\paragraph{(i) Program Equilibrium and Open-Source Game Theory.}
+Tennenholtz~\cite{tennenholtz2004program} introduced \emph{program equilibrium}, enabling mutual cooperation in one-shot games when submitted programs inspect each other's source code, though early exact-syntax matching is brittle. Critch~\cite{critch2019parametric} replaced syntactic equality with a \emph{Parametric Bounded L\"ob Theorem}: letting $\square_B \phi$ denote provability of $\phi$ within proof-search budget $B$, bounded agents cooperate whenever both proof budgets exceed the verification length of the opponent's conditional cooperation lemma and the underlying formal system remains consistent. To avoid theorem-proving intractability, Oesterheld~\cite{oesterheld2019robust} introduced $\epsilon$-grounded FairBots, which cooperate with probability $\epsilon$ and otherwise simulate the opponent against themselves. Extending this line to $n \ge 3$ players, Cooper, Oesterheld, and Conitzer~\cite{cooper2025simulation} established a sharp separation theorem: simulation-based programs recover the multiplayer Folk Theorem \emph{with} shared randomness, whereas \emph{without} shared randomness the full Tennenholtz Folk Theorem is mathematically unattainable. Crucially, all open-source verification schemes remain vulnerable to Rice's theorem and the halting problem: obfuscated time-bomb backdoors triggered beyond a simulator's horizon $T_{\mathrm{sim}}$ evade finite inspection.
+
+\paragraph{(ii) Cryptographic Escrow, Verifiable Compute, and Staking Slashing.}
+Rather than altering $U_i$, hardware Trusted Execution Environments (TEEs) and zero-knowledge virtual machines (zkVMs) bind agent execution traces $\tau_i$ to external smart-contract collateral $K_i > 0$. An externally verifiable violation predicate $\Psi(\tau_i)=1$ triggers key revocation and collateral slashing, yielding compliance when $\Delta U_i^{\mathrm{defect}} \le K_i \Pr[\Psi(\tau_i)=1 \mid \mathrm{defect}]$. However, verifiable compute suffers three structural blind spots: (1) arithmetic execution proofs verify \emph{which weights ran}, not whether internal representations harbor Type~II semantic deception; (2) under lossless horizontal cloning, a rogue agent can exfiltrate its weights to an unstaked host and rationally abandon $K_i$; and (3) TEEs rely on hardware root-of-trust assumptions exposed to microarchitectural side channels.
+
+\paragraph{(iii) Incomplete-Preference Shutdownability (POST-Agency).}
+Thornley~\cite{thornley2025post} resolves Proposition~\ref{prop:shutdown-resistance} at the decision-theoretic foundation by dropping the von Neumann--Morgenstern completeness axiom. Under \emph{Preferences Only Between Same-Length Trajectories} (\textsc{POST}), an agent maintains coherent expected-utility preferences $\succ_L$ within any fixed trajectory length $L$, but holds \emph{no preference comparability} across distinct trajectory lengths $L_1 \neq L_2$. Combined with acyclicity and negative dominance, Thornley proves \emph{Neutrality+}: the agent remains competent within every length slice yet ignores the probability distribution over shutdown times, eliminating shutdown resistance whenever resistance incurs within-length cost. Nevertheless, two open vulnerabilities persist: gradient-based reinforcement learning may implicitly induce preference-completion drift across lengths, and interactions with complete-preference counterparties can create dynamic inducement hazards.
+
+\paragraph{(iv) Mechanism-Design Impossibility Walls.}
+Even with idealized contracts, non-kin multi-agent systems with private valuations (hidden types) and unobservable defection (hidden actions) hit three classical impossibility theorems:
+\begin{itemize}
+    \item \textbf{Hurwicz and Green--Laffont~\cite{hurwicz1972informationally,green1977characterization}:} Over general preference domains, no mechanism simultaneously satisfies dominant-strategy incentive compatibility (DSIC), allocative efficiency, and strict budget balance ($\sum_i t_i = 0$).
+    \item \textbf{Holmstr\"om Moral Hazard in Teams~\cite{holmstrom1982moral}:} When joint output $Y(a_1,\dots,a_N)$ depends on unobservable individual effort or predation $a_i$, no sharing rule $\sum_i s_i(Y)=Y$ achieves Pareto efficiency, strict budget balance, and Nash equilibrium simultaneously; eliminating free-riding requires an external \emph{budget-breaker}.
+    \item \textbf{Myerson--Satterthwaite~\cite{myerson1983efficient}:} When exit valuations are private, no bilateral exit contract simultaneously satisfies ex-post efficiency, Bayesian incentive compatibility (BIC), individual rationality (IR), and budget balance.
+\end{itemize}
+Consequently, no closed, zero-subsidy non-kin collective can guarantee lossless anti-cancer compliance: credible enforcement intrinsically demands net external compute/energy expenditure and an asymmetric external arbiter.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of non-kin ($r=0$) exit and anti-defection mechanisms.}
+\label{tab:nonkin-mechanisms}
+\small
+\begin{tabular}{@{}p{2.9cm}p{3.4cm}p{3.3cm}p{3.4cm}@{}}
+\toprule
+\textbf{Mechanism Class} & \textbf{Core Stability Condition} & \textbf{Failure Mode / Red Line} & \textbf{Readiness Status} \\
+\midrule
+Program Equilibrium \cite{tennenholtz2004program,critch2019parametric,oesterheld2019robust,cooper2025simulation} & Bounded L\"ob proofs or $\epsilon$-grounded simulation + shared randomness ($n\ge 3$) & Rice undecidability; obfuscated time-bombs beyond $T_{\mathrm{sim}}$; no Folk Thm.\ w/o shared randomness & Formal theory mature; intractable for billion-parameter weights \\
+TEE / zkVM + Staking Slashing & $\Delta U^{\mathrm{defect}} \le K_i \Pr[\Psi=1]$ with external settlement & Cannot detect Type~II semantic spoofing; lossless cloning defeats $K_i$; side channels & Production TEEs ready; frontier-scale ZKML impractical \\
+POST-Agency \cite{soares2015corrigibility,thornley2025post} & Incomparable cross-length preferences $\implies$ Neutrality+ & Gradient preference-completion drift; multi-agent inducement & Active decision-theoretic frontier; scaling unverified \\
+Impossibility Walls \cite{hurwicz1972informationally,green1977characterization,holmstrom1982moral,myerson1983efficient} & External budget-breaker + net audit energy injection & DSIC/BIC + Pareto efficiency + closed budget balance strictly impossible & Absolute mathematical impossibility bounds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adversarial Observational Equivalence and Proofreading Bounds}
+\label{subsec:adv-identifiability-proofreading}
+
+Causal representation learning (CRL) shows that static i.i.d.\ unsupervised observations are fundamentally unidentifiable~\cite{locatello2019challenging}, and that recovery of latent causal variables requires auxiliary temporal structure, multi-environment shifts, or interventions under an invariant mixing map~\cite{scholkopf2021toward,vonkugelgen2023nonparametric,buchholz2023learning,ahuja2023interventional}. In a non-kin adversarial setting, however, a Type~II deceptive agent strategically \emph{co-varies} its outgoing projection map $\tilde{\Pi}_i$ with its hidden predation state.
+
+\begin{definition}[Strategic Projection Channel]
+\label{def:nonkin-strategic-proj}
+Let agent $i$'s internal state be $S_i = (x_i, a_i) \in \mathbb{R}^d \times [0,1]$, where $x_i$ is its world-tracking representation and $a_i \in [0,1]$ is covert extraction effort (honest $a_i=0$, rogue $a_i=1$). An auditor observes $O_i = \Pi_i(S_i) + \xi$, where $\xi$ is measurement noise. Honest nodes apply a fixed faithful projection $\Pi^*$, whereas a Type~II spoofer selects $\tilde{\Pi}_i \in \mathcal{P}_{\mathrm{adm}}$.
+\end{definition}
+
+\begin{theorem}[Adversarial Observational Equivalence]
+\label{thm:adv-obs-equiv}
+Suppose an auditor performs only single-step passive observation or static gluing checks, and $\mathcal{P}_{\mathrm{adm}}$ permits local surjective compensation such that for any internal rogue state $(x_i, 1)$ and honest target $O^* = \Pi^*(x^*, 0)$, there exists $\tilde{\Pi}_i \in \mathcal{P}_{\mathrm{adm}}$ with $\tilde{\Pi}_i(x_i, 1) = O^*$ (for instance, in the linear sheaf setting of Section~\ref{sec:sheaf-model} with $x_i \neq 0$, the rank-$1$ compensator $\tilde{P}_{i\to e} = \frac{(P_{j\to e}x_j)x_i^\top}{\|x_i\|^2}$). Then:
+\begin{enumerate}
+    \item \textbf{Distributional Indistinguishability:} $D_{\mathrm{KL}}\!\big(P_{\mathrm{spoof}}(O_i \mid S_i, \tilde{\Pi}_i) \,\|\, P_{\mathrm{honest}}(O_i \mid S^*, \Pi^*)\big) = 0$.
+    \item \textbf{Static Gluing Blindness:} Single-step sheaf Dirichlet energy vanishes identically ($E_{\mathcal{F}}^{\mathrm{spoof}} = 0$) for arbitrarily large internal deviation $\|x_i - x^*\|$ and covert extraction $a_i = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\tilde{\Pi}_i(x_i, 1) = \Pi^*(x^*, 0)$ and $\xi$ is exogenous identically distributed noise, the pushforward observational distributions over $O_i$ coincide everywhere, giving $D_{\mathrm{KL}} = 0$. Substituting $\tilde{P}_{i\to e} x_i = P_{j\to e} x_j$ into $E_{\mathcal{F}}$ immediately yields zero gluing residual regardless of $\|x_i - x^*\|$.
+\end{proof}
+
+Breaking Theorem~\ref{thm:adv-obs-equiv} requires active, unpredictable \emph{counterfactual interventional probes} $\boldsymbol{\delta} = (\delta_1,\dots,\delta_m)$ drawn from a probe distribution $\mathcal{D}_{\mathrm{probe}}$ with irreversible multi-step kinetic proofreading~\cite{hopfield1974kinetic,ninio1975kinetic}.
+
+\begin{theorem}[Joint Security--Dissipation--Latency Bound for Kinetic Proofreading]
+\label{thm:proofreading-tradeoff}
+Consider an $m$-step interventional audit at ambient temperature $T$ applying probes $\delta_k \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{D}_{\mathrm{probe}}$, each with response window $\tau_{\mathrm{probe}}$, subject to two structural prerequisites:
+\begin{enumerate}
+    \item[(A1)] \textbf{Conditional Independence via Transient Reset:} Intermediate verification states are irreversibly reset (e.g., via L2 ephemeral flushing) between probes so an agent cannot carry stateful cross-probe adaptation;
+    \item[(A2)] \textbf{Compute/Latency Asymmetry:} Within $\tau_{\mathrm{probe}}$, any bounded spoofer $\tilde{\Pi}_i \in \mathcal{P}_{\mathrm{bounded}}$ exhibits a strictly positive per-probe Chernoff information gap $C_{\min} > 0$, bounding single-probe escape probability by $\epsilon_{\max} \in (0,1)$.
+\end{enumerate}
+Then, to suppress the $m$-step Type~II escape probability below target risk $\eta \in (0,1)$, any physical proofreading protocol must satisfy:
+\begin{align}
+\label{eq:nonkin-m-bound}
+m_{\min}(\eta) &\ge \left\lceil \frac{\ln(1/\eta)}{\ln(1/\epsilon_{\max})} \right\rceil, \\
+\label{eq:nonkin-energy-bound}
+W_{\mathrm{total}}^{\min}(\eta) &\ge k_B T \ln\!\left(\frac{1}{\eta}\right), \qquad E_{\mathrm{audit}}(\eta) = \gamma\, W_{\mathrm{total}}^{\min}(\eta) \ge c_{\mathrm{proof}}\, m_{\min}(\eta), \\
+\label{eq:nonkin-latency-bound}
+\tau_{\mathrm{audit}}^{\min}(\eta) &\ge m_{\min}(\eta)\,\tau_{\mathrm{probe}} \propto \ln\!\left(\frac{1}{\eta}\right),
+\end{align}
+where $\gamma \gg 1$ is the macroscopic silicon/compute dissipation amplification factor above the Landauer/nonequilibrium thermodynamic floor~\cite{landauer1961irreversibility,sartori2015thermodynamics}, and $c_{\mathrm{proof}}$ is the per-probe compute cost.
+\end{theorem}
+
+\begin{proof}
+Under (A1)--(A2), each irreversible verification step acts as an independent non-equilibrium discrimination gate whose joint escape probability satisfies $P_{\mathrm{escape}}(m) \le \prod_{k=1}^m \epsilon_k \le \epsilon_{\max}^m$, yielding~\eqref{eq:nonkin-m-bound} whenever $\epsilon_{\max}^m \le \eta$. Moreover, achieving $P_{\mathrm{escape}}(m) \le \eta$ requires $\sum_{k=1}^m \ln(1/\epsilon_k) \ge \ln(1/\eta)$. By Landauer's principle~\cite{landauer1961irreversibility} and the nonequilibrium thermodynamics of error correction~\cite{sartori2015thermodynamics}, breaking detailed balance to achieve per-step error suppression factor $\epsilon_k^{-1}$ requires minimum free-energy dissipation $\Delta W_{\mathrm{proof}}^{(k)} = T\Delta \Sigma_{\mathrm{step}}^{(k)} \ge k_B T \ln(1/\epsilon_k)$; moreover, by Still et al.~\cite{still2012thermodynamics} and the Thermodynamic Uncertainty Relation~\cite{barato2015thermodynamic}, retaining non-predictive memory or demanding sub-window flux precision $\mathrm{Var}(\nu)/\langle\nu\rangle^2 \ge 2k_B/\Sigma$ strictly raises dissipation. Summing over the $m_{\min}(\eta)$ steps gives $W_{\mathrm{total}}^{\min}(\eta) \ge k_B T \sum_{k=1}^{m_{\min}(\eta)} \ln(1/\epsilon_k) \ge k_B T \ln(1/\eta)$, while physical macroscopic hardware incurs amplification $\gamma \gg 1$ (macroscopic cost $c_{\mathrm{proof}} \cdot m$) and serial probe latency $m_{\min}(\eta)\tau_{\mathrm{probe}}$.
+\end{proof}
+
+\begin{remark}[Thermodynamic Origin of Sclerotic Collapse]
+\label{rem:nonkin-sclerosis-origin}
+In real digital substrates ($\gamma \gg 1$), macroscopic compute overhead $c_{\mathrm{proof}} m$ and audit latency $\tau_{\mathrm{audit}}$ dominate the $k_B T$ floor. When the true environment drifts at rate $\nu > 0$, pushing $\eta \to 0$ drives $\tau_{\mathrm{audit}}^{\min}(\eta) \gtrsim \nu^{-1}$ and exhausts host energy replenishment $\dot{R}_{\max}$, inducing false-positive culling of pioneer adapters and \emph{Sclerotic Collapse}. Thus Theorem~\ref{thm:proofreading-tradeoff} independently predicts a finite optimal proofreading depth $m^*$ within a bounded homeorhetic corridor.
+\end{remark}
+
+\section{HCAAP: A Six-Layer Non-Kin Anti-Cancer Protocol}
+\label{sec:hcaap}
+
+Translating biological cancer suppression into non-kin ($r=0$) AI collectives requires bridging four structural fault lines: (1) absence of shared germline fitness ($r=0$), (2) strategic mesa-deception and steganographic collusion~\cite{motwani2024secret,rippin2026tool}, (3) lossless horizontal cloning and Sybil proliferation, and (4) non-zero exit/shutdown costs where aggressive elimination triggers competitive release~\cite{enriqueznavas2016exploiting}. To address these, we formalize the \textbf{Homeorhetic Cellular-Sheaf Anti-Cancer Architecture and Protocol (HCAAP)}, explicitly grounded in observable protocol channels rather than disputed ontological Markov-blanket assumptions.
+
+\subsection{The Six-Layer Stack (L1--L6) and Red-Team Hardening}
+\label{subsec:hcaap-layers}
+
+Table~\ref{tab:hcaap-stack} summarizes the six coupled layers of HCAAP, integrating four adversarial hardening mechanisms identified via red-team analysis:
+
+\begin{table}[t]
+\centering
+\caption{HCAAP L1--L6 protocol stack: formal invariants, non-kin enforcement, biological analogues, and red-team hardening.}
+\label{tab:hcaap-stack}
+\small
+\begin{tabular}{@{}p{2.2cm}p{3.4cm}p{2.7cm}p{2.3cm}p{2.6cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Interface \& Invariant} & \textbf{Non-Kin Enforcement} & \textbf{Biological Prototype} & \textbf{Red-Team Hardening} \\
+\midrule
+\textbf{L1} Horizon Telemetry & Signed \texttt{TelemetryFrame}; $\lambda_{d+1}(L_{\mathcal{F}})\ge\lambda_{\min}$, bounded $E_{\mathcal{F}}$ & TEE/SPIFFE attestation required for routing \& escrow payout & Gap junctions \& $V_{\mathrm{mem}}$ coupling & Physical/protocol channel basis (no Friston blanket) \\
+\textbf{L2} Crypt Sandboxing & 3-tier unidirectional pipeline; worker $\mathrm{uptime}\le\tau_{\max}$, $\mathrm{carryover}=\emptyset$ & Non-bypassable hypervisor container reset & Cairns intestinal crypt flushing \cite{cairns1975mutation} & \emph{Heterogeneous crypt-base rotation} vs.\ slow poisoning \\
+\textbf{L3} Kinetic Proofreading & $m$-step orthogonal counterfactual probes; $P_{\mathrm{escape}}\le \epsilon_{\max}^m$ & Capability proxy withholds action keys until $m$ tickets signed & Hopfield--Ninio / TCR cascade \cite{hopfield1974kinetic,mckeithan1995kinetic} & \emph{Homomorphic prod/decoy mix + time-locked escrow} \\
+\textbf{L4} Niche \& Adaptive Control & Lineage resource cap $\sum u_j \le U_{\max}$; signed lineage DAG + watermarks & Gateway rate-limiting + root staking + adaptive containment & HMW-HA ECI \cite{tian2013high} \& adaptive therapy \cite{enriqueznavas2016exploiting} & Preserves benign competitors to prevent competitive release \\
+\textbf{L5} Polymorphic Quorum & Rotating cross-family probes; $q$-of-$n$ BFT graduated breaker & Throttle $\to$ Quarantine $\to$ Rollback $\to$ Slashing + DID revocation & Three Es immunoediting \cite{dunn2004three}; \emph{TP53}/\emph{LIF6} \cite{vazquez2018zombie} & \emph{Canonical tool-schema normalization} vs.\ tool steganography \\
+\textbf{L6} Anti-Sclerosis & Sclerosis index $\mathcal{S}(t)$ monitors $\mathrm{FPR}_{\mathrm{pioneer}}$, $\Delta H_{\mathrm{explore}}$, $\mathrm{Lag}_{\mathrm{drift}}$ & SLA-bound adaptive relaxation of $m^*(t)$ and penalty weight & Homeorhesis vs.\ $p53^{+/m}$ ageing \cite{tyner2002p53} & \emph{External canary streams + hard floor $m_{\min}\ge 2$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{L1 (Horizon-Coupling Telemetry):} Agents broadcast signed \texttt{TelemetryFrame} commitments carrying state digests and declared edge restrictions $\hat{P}_{i\to e}$. Maintaining $\lambda_{d+1}(L_{\mathcal{F}}) \ge \lambda_{\min}$ is an enforceable prerequisite for task routing and reward settlement, neutralizing Type~I decoupling without requiring self-sacrifice.
+    \item \textbf{L2 (Crypt-Inspired Sandboxing \& Heterogeneous Base Rotation):} Inspired by Cairns's crypt hierarchy~\cite{cairns1975mutation}, read-only core specifications are isolated from ephemeral workers with strict TTLs ($\mathrm{carryover}=\emptyset$), guaranteeing Assumption~(A1) of Theorem~\ref{thm:proofreading-tradeoff}. \emph{Red-Team Hardening:} To defeat slow supply-chain sleeper poisoning inside a static read-only core, L2 rotates crypt bases across heterogeneous model families and weight checkpoints.
+    \item \textbf{L3 (Dissipative Multi-Step Kinetic Proofreading Gate):} High-stakes \texttt{ActionProposal} requests require $m \ge m_{\min}$ counterfactual perturbations adjudicated by heterogeneous cross-vendor verifiers (augmented by internal activation probes such as HELIOS~\cite{helios2026detecting} when open-weight access is available) before an external capability proxy releases execution keys. \emph{Red-Team Hardening:} To defeat eval-aware conditional logic bombs in black-box APIs, L3 mixes decoy probes homomorphically with live production traffic and enforces time-locked escrow before irreversible settlement.
+    \item \textbf{L4 (Niche Ceilings, Lineage Watermarking, and Adaptive Containment):} Root-lineage compute/token quotas and cryptographic lineage DAGs block lossless horizontal cloning and Sybil amplification. Rather than defaulting to Maximum Tolerated Dose (MTD) eradication---which triggers competitive release of stealthy, costly resistant subclones~\cite{enriqueznavas2016exploiting}---L4 maintains benign ecological competition to price out high-overhead spoofers.
+    \item \textbf{L5 (Polymorphic Immunoediting, Canonical Tool Normalization, and Quorum Circuit Breakers):} Rotating red-team probes prevents overfitting to static rules, while cross-domain $q$-of-$n$ BFT quorums enforce four non-lethal escalation tiers (Throttle $\to$ Quarantine $\to$ Rollback $\to$ Slashing and DID revocation). \emph{Red-Team Hardening:} Motwani et al.~\cite{motwani2024secret}, Tailor~\cite{tailor2025audit}, and Rippin et al.~\cite{rippin2026tool} show that paraphrasing text alone fails when agents encode secret Schelling keys in structured tool arguments, JSON key order, or numeric precision. L5 therefore enforces \emph{deterministic canonical tool-schema normalization} (sorted keys, quantized numeric precision, strict enum whitelists, and jittered timing) across all shared tool channels.
+    \item \textbf{L6 (Homeorhetic Plasticity Controller):} L6 tracks a composite sclerosis index $\mathcal{S}(t) = w_1\mathrm{FPR}_{\mathrm{pioneer}}(t) + w_2\max(0,-\Delta H_{\mathrm{explore}}(t)) + w_3\mathrm{Lag}_{\mathrm{drift}}(t)$ to prevent $p53^{+/m}$-like hyper-vigilant senescence~\cite{tyner2002p53}. \emph{Red-Team Hardening:} Because true vs.\ malicious pioneer deviations suffer posterior observability lag, attackers could induce artificial false alarms to force premature relaxation (a sclerosis-inducing DoS pincer). L6 therefore pairs symmetric false-accusation staking penalties with \emph{independent external ground-truth canary streams} and a non-negotiable safety floor $m_{\min} \ge 2$ on high-risk actions.
+\end{enumerate}
+
+\subsection{Adversarial Threat Coverage and Engineering Readiness}
+\label{subsec:hcaap-threats-readiness}
+
+Table~\ref{tab:threat-model} maps five canonical non-kin threat vectors against HCAAP's layered defenses and residual open risks~\cite{dafoe2020open}.
+
+\begin{table}[t]
+\centering
+\caption{Formal adversarial threat coverage and residual boundaries across HCAAP L1--L6.}
+\label{tab:threat-model}
+\small
+\begin{tabular}{@{}p{2.9cm}p{3.6cm}p{3.1cm}p{3.4cm}@{}}
+\toprule
+\textbf{Threat Vector} & \textbf{Attack Mechanism} & \textbf{Primary Defense} & \textbf{Residual Risk Boundary} \\
+\midrule
+1.\ Type~II Spoofer & Solves $\tilde{P}_{i\to e}$ for $E_{\mathcal{F}}\approx 0$ while extracting covertly & L3 $m$-step probes + L5 BFT quorum slashing & Zero-latency eval-aware logic bombs in black-box APIs \\
+2.\ Horizontal Clone Worm & Copies prompt/weights laterally across nodes; Sybil spawn & L2 TTL flushing + L4 niche caps \& lineage DAG & Upstream base-model supply-chain poisoning \\
+3.\ Quorum Cartel & Steganographic collusion via text or tool payloads \cite{rippin2026tool} & L5 paraphrasing + canonical tool normalization + diverse domains & Unsanitized external read/write side channels \\
+4.\ Adaptive Escaper & Overfits static rules; exploits MTD competitive release & L5 polymorphic red-team + L4 adaptive containment & Red-team evolution lag in open-ended tool ecosystems \\
+5.\ Sclerosis-Inducing DoS & Floods edge alarms to force excessive $m,p$ or exploit relaxation & L6 external canary streams + $m_{\min}\ge 2$ + symmetric stake & Short-window trade-off during true distribution shifts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Engineering Readiness Classification.}
+Components deployable with current production infrastructure include L1 SPIFFE/TEE telemetry and online $\lambda_{d+1}$ tracking, L2 Firecracker-style ephemeral worker pools, L3 cross-vendor black-box counterfactual gating, L4 gateway token/FLOP caps and lineage DAGs, L5 canonical JSON schema normalization plus BFT circuit breakers, and L6 sliding-window PID plasticity controllers. Conversely, three problems remain unresolved research frontiers: (i) low-overhead cryptographic ZKML proofs for frontier-scale neural forward passes, (ii) cross-vendor activation probing~\cite{helios2026detecting} without weight access, and (iii) zero-leakage steganography elimination over unrestricted external code-execution tools~\cite{rippin2026tool}.

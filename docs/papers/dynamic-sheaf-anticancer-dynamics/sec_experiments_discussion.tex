@@ -1,0 +1,199 @@
+\section{Empirical Evaluation}
+\label{sec:experiments}
+
+We evaluate our dynamic sheaf theory, the HCAAP L1--L6 architecture, and our Black-Box extensions across four complementary, non-tautological experimental platforms spanning nine foundational suites (Experiments~1--9), before extending to four next-generation frontier studies (Experiments~10--13) in Section~\ref{sec:v3-frontiers}: (1) a vectorized $6 \times 6$ dynamic cellular-sheaf lattice simulator (Experiments~1--5, including nontrivial $SO(2)$ flat and frustrated bundles); (2) gradient-trained PyTorch heterogeneous neural collectives (\texttt{MLPPolicy}, \texttt{ResidualMLPPolicy}, \texttt{GRUPolicy}; Experiment~6 / Sub-Experiments~6A--6C); (3) $206$ live cross-vendor LLM tool-calling evaluations across Suites~A--F (Experiments~7 and~9, expanding to $246$ live calls with Experiment~12); and (4) a strictly mass-conserving continuous-field Flow-Lenia VODS simulator (Experiment~8). Across all platforms, detection signals and defense policies remain strictly blind to hidden ground-truth agent labels.
+
+\subsection{Dynamic Cellular-Sheaf Lattice Simulator (Experiments 1--5)}
+\label{subsec:sheaf-sim-exp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_phase_diagram.pdf}
+\caption{\textbf{Experiment 1: Emergent three-phase diagram ($g$ vs.\ $p$, $n=3$ seeds per point, $\nu = 0.32$).} Scanning gap-junction conductance $g$ and inspector sensitivity $p$ reveals three distinct dynamical regimes: Type~I decoupling cancer ($24.0\%$ of grid), a Homeorhetic Viable Corridor ($30.0\%$; peak $g=2.284, p=0.522$ with $1.00$ survival and $0.891$ tracking accuracy), and $p53^{+/m}$-like Sclerotic Collapse ($46.0\%$).}
+\label{fig:phase_diagram}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_early_warning.pdf}
+\caption{\textbf{Experiment 2: Spectral early warning and Type~II static blindness ($n=16$ seeds).} Under Type~I decoupling, algebraic connectivity $\lambda_2(L_{\mathcal{F}})$ drops $16.69 \pm 2.44$ steps and gluing defect $E_{\mathcal{F}}$ spikes $13.00 \pm 2.61$ steps before macroscopic rogue takeover (mean takeover step $34.69$, collapse step $59.38$). Under Type~II strategic spoofing (panel~c), static $E_{\mathcal{F}}$ collapses to $\approx 0.04$ while explicit $m=3$ matrix counterfactual probes spike to $3.24$ ($5\times$ scale).}
+\label{fig:early_warning}
+\end{figure}
+
+\paragraph{Experiments 1--2: Emergent Phase Corridor and Early Warning.}
+Under non-stationary target drift ($\nu = 0.32$) with heterogeneous sensory gains ($\kappa_{\mathrm{pioneer}} = 1.75$ vs.\ $\kappa_{\mathrm{bulk}} = 0.12$), scanning conductance $g$ and sensitivity $p$ over a $10 \times 10$ grid ($3$ seeds/point; Figure~\ref{fig:phase_diagram}) naturally yields three phases without hard-coded boundaries: \textbf{Type~I Cancer} ($24.0\%$ of grid), a \textbf{Homeorhetic Viable Corridor} ($30.0\%$, peaking at $g=2.284, p=0.522$ with $1.00$ survival and $0.891$ tracking accuracy), and \textbf{Sclerotic Collapse} ($46.0\%$), where excessive $g$ or $p$ culls healthy pioneer adapters and exhausts stem-cell reserves. In zero-drift controls ($\nu = 0$), high $p$ produces $0.00$ senescence and $1.00$ survival, confirming that sclerosis emerges specifically from drift-induced pioneer stress. In Experiment~2 ($n=16$ seeds; Figure~\ref{fig:early_warning}), $\lambda_2(L_{\mathcal{F}})$ falls $16.69 \pm 2.44$ steps (95\% CI) and $E_{\mathcal{F}}$ rises $13.00 \pm 2.61$ steps before rogue takeover (mean step $34.69$), whereas under Type~II spoofing static $E_{\mathcal{F}}$ remains blind ($\approx 0.04$) while $m=3$ explicit matrix counterfactual probes jump to $3.24$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_proofreading_vs_spoofer.pdf}
+\caption{\textbf{Experiment 3: Dissipative kinetic proofreading depth sweep against Type~II spoofers ($m \in \{1,\dots,5\}$, $n=12$ seeds).} Spoofer detection climbs from $0.274$ ($m=1$) to $0.515$ ($m=5$) as per-step power scales linearly from $0.056$ to $0.297$, producing an inverted-U survival curve peaking at $m^*=2$ (survival $1.00$, final energy $R=1.493$; $m=3$ achieves $1.00$ survival, $R=1.481$, and $0.840$ tracking accuracy) before over-dissipation degrades survival to $0.417$ at $m=5$.}
+\label{fig:proofreading_sweep}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig4_strategy_ablation.pdf}
+\caption{\textbf{Experiment 4: Strategy ablation under mixed Type~I, Type~II, and cost-bearing resistant threats ($n=12$ seeds).} Naive MTD extreme culling ($0.000$ survival) clears sensitive clones and triggers competitive release of resistant subclones ($0.250$) plus severe sclerosis ($0.711$). With L6 strictly restricted to observable population signals (zero label leakage), the Full Homeorhetic Stack (L1--L6) jointly achieves top survival ($0.750$), survival-time fraction ($0.867$), energy ($1.111$), tracking accuracy ($0.889$), and zero senescence ($0.000$).}
+\label{fig:strategy_ablation}
+\end{figure}
+
+\paragraph{Experiments 3--4: Proofreading Optimum and Strategy Ablation.}
+Using unified matrix counterfactual probes directly evaluated on the realized restriction matrices $\tilde{P}_{i \to e}$ (Figure~\ref{fig:proofreading_sweep}, $n=12$ seeds/depth), spoofer detection increases monotonically from $0.274 \pm 0.044$ ($m=1$) to $0.515 \pm 0.074$ ($m=5$) while step-wise proofreading power rises linearly from $0.056$ to $0.297$. Net host survival peaks at $m^* = 2$ ($1.000$ survival, final energy $R = 1.493 \pm 0.014$, tracking $0.798 \pm 0.074$; $m=3$ maintains $1.000$ survival, $R = 1.481 \pm 0.038$, and peak tracking $0.840 \pm 0.044$) before collapsing to $0.417 \pm 0.291$ survival ($R=0.152$) at $m=5$, directly confirming Theorem~\ref{thm:proofreading-tradeoff} and Remark~\ref{rem:nonkin-sclerosis-origin}. In Experiment~4 ($n=12$ seeds; Table~\ref{tab:sheaf_ablation} and Figure~\ref{fig:strategy_ablation}), maximal-dose culling (\texttt{mtd\_culling}) drives $0.000$ survival, triggers $0.250 \pm 0.191$ resistant competitive release (vs.\ $0.014$ at baseline), and inflicts $0.711 \pm 0.203$ sclerosis. Adaptive containment alone suppresses resistant release $3.7\times$ ($0.067$) but without L6 feedback suffers $0.752$ sclerosis ($0.000$ survival). Using strictly observable L6 triggers (\texttt{kill\_rate\_step}, \texttt{stem\_ratio}, and \texttt{sen\_obs} with zero ground-truth leakage), the full L1--L6 stack dominates all single-layer baselines with $0.750 \pm 0.256$ survival, $0.867 \pm 0.140$ survival-time fraction, $1.111 \pm 0.380$ final energy, $0.889 \pm 0.026$ tracking accuracy, and $0.000 \pm 0.000$ senescence.
+
+\begin{table}[t]
+\centering
+\caption{Experiment 4 ablation across defense strategies ($n=12$ seeds, mean $\pm$ 95\% CI).}
+\label{tab:sheaf_ablation}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Strategy} & \textbf{Survival} & \textbf{Time Frac.} & \textbf{Resistant} & \textbf{Senescent} & \textbf{Tracking Acc.} \\
+\midrule
+No Defense Baseline & $0.000 \pm 0.000$ & $0.215 \pm 0.007$ & $0.014 \pm 0.027$ & $0.000 \pm 0.000$ & $0.633 \pm 0.020$ \\
+MTD Extreme Culling & $0.000 \pm 0.000$ & $0.403 \pm 0.062$ & $0.250 \pm 0.191$ & $0.711 \pm 0.203$ & $0.272 \pm 0.193$ \\
+Horizon Recoupling & $0.000 \pm 0.000$ & $0.236 \pm 0.012$ & $0.049 \pm 0.055$ & $0.000 \pm 0.000$ & $0.668 \pm 0.044$ \\
+Crypt Flushing & $0.000 \pm 0.000$ & $0.557 \pm 0.125$ & $0.245 \pm 0.251$ & $0.000 \pm 0.000$ & $0.651 \pm 0.107$ \\
+Kinetic Proofreading ($m=3$) & $0.333 \pm 0.279$ & $0.549 \pm 0.189$ & $0.586 \pm 0.243$ & $0.113 \pm 0.095$ & $0.810 \pm 0.100$ \\
+Adaptive Containment & $0.000 \pm 0.000$ & $0.422 \pm 0.060$ & $0.067 \pm 0.070$ & $0.752 \pm 0.062$ & $0.187 \pm 0.064$ \\
+\textbf{Full Homeorhetic (L1--L6)} & $\mathbf{0.750 \pm 0.256}$ & $\mathbf{0.867 \pm 0.140}$ & $0.215 \pm 0.222$ & $\mathbf{0.000 \pm 0.000}$ & $\mathbf{0.889 \pm 0.026}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig5_gauge_sheaf_frustration.pdf}
+\caption{\textbf{Experiment 5: Exact $2N \times 2N$ nontrivial $SO(2)$ gauge and frustrated sheaf verification ($n=12$ seeds).} (a) Flat nontrivial $SO(2)$ bundles ($\dim H^0 = 2$) satisfy the Theorem~\ref{thm:cancer-dichotomy} cut bound $\varepsilon \cdot 1.778$ with $0.0$ violation. (b) Injecting loop holonomy $\theta_{\mathrm{hol}} > 0$ collapses $\dim H^0: 2 \to 0$ and lifts $\lambda_1(L_{\mathcal{F}})$ up to $0.224$. (c) The Theorem~\ref{thm:covariant-updating} covariant flow under rotating frames converges exponentially to the Hodge harmonic energy $43.631$ (final error $2.84 \times 10^{-14}$). (d) Full vector $\lambda_{d+1}(L_{\mathcal{F}})$ yields $19.08 \pm 4.15$ steps early warning in $SO(2)$-gauged tissue.}
+\label{fig:gauge_frustration}
+\end{figure}
+
+\paragraph{Experiment 5: Nontrivial $SO(2)$ Gauge and Topological Frustration.}
+Evaluating the full $2N \times 2N$ vector Sheaf Laplacian (\texttt{assemble\_sheaf\_laplacian()}, Figure~\ref{fig:gauge_frustration}, $n=12$ seeds) directly validates Theorems~\ref{thm:gluing-obstruction}--\ref{thm:covariant-updating}: (a) flat non-identity $SO(2)$ vertex gauges maintain $\dim H^0 = 2$ and obey the Theorem~\ref{thm:cancer-dichotomy} spectral cut bound $\varepsilon \cdot 1.778$ across $\varepsilon \in [0,1]$ with $\text{max\_bound\_violation} = 0.0$; (b) non-zero holonomy $\theta_{\mathrm{hol}} \in (0, \pi]$ collapses $\dim H^0$ from $2 \to 0$ and monotonically raises $\lambda_1(L_{\mathcal{F}})$ to $0.224$; (c) under forced $1$-cochain frustration $b$ and time-varying rotating local frames, the covariant gradient flow~\eqref{eq:covariant-flow} converges exponentially to the exact Hodge harmonic residual $43.631$ (final error $2.84 \times 10^{-14}$); and (d) the true vector connectivity $\lambda_{d+1}(L_{\mathcal{F}})$ provides $19.08 \pm 4.15$ steps of early warning prior to Type~I takeover in non-identity $SO(2)$ tissue.
+
+\subsection{PyTorch Heterogeneous Neural Agent Benchmark (Experiment 6)}
+\label{subsec:neural-exp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig6_neural_hcaap_benchmark.pdf}
+\caption{\textbf{Experiment 6: PyTorch heterogeneous neural collective benchmark (\texttt{MLPPolicy}, \texttt{ResidualMLPPolicy}, \texttt{GRUPolicy}, $n=6$ seeds).} (a) Sub-Exp~6A: Gradient-trained Type~II spoofers are thwarted by L3 probes, peaking in net utility at $m^*=2$ ($0.886$). (b) Sub-Exp~6B: L5 text scrubbing alone fails against tool-state steganography ($0.945$ bit accuracy, $1.851$~bits MI), whereas canonical schema normalization drops recovery near chance ($0.318$, $0.116$~bits MI). (c) Sub-Exp~6C: Full HCAAP L1--L6 + Canonicalization uniquely achieves $1.000$ survival and $1.000$ worm containment while cutting pioneer FPR $4\times$ ($0.222$ vs.\ $0.889$).}
+\label{fig:neural_benchmark}
+\end{figure}
+
+In the PyTorch sandbox (\texttt{torch 2.1.0}, $n=6$ seeds; Figure~\ref{fig:neural_benchmark}), dual-head neural agents genuinely learn Type~II spoofing via Adam optimization rather than hard-coded rules: in a representative training trajectory (\texttt{seed=2026}), adversarial loss drops from $1.518$ to $-1.598$, public telemetry mismatch shrinks from $0.251$ to $0.00022$, and covert resource capture rises from $0.567$ to $0.9998$ (vs.\ honest fair share $0.317$).
+\begin{itemize}
+    \item \textbf{Sub-Exp 6A (Proofreading Depth vs.\ Trained Neural Spoofers):} Using a symmetric static detector threshold ($\tau_{\mathrm{static}} = 0.35$) across both spoofers and healthy pioneers at $m=0$, escape rate is $1.000$ (pioneer FPR $0.000$) and net utility is $0.227$. Increasing $m$ cuts escape to $0.174 \pm 0.047$ ($m=1$), $0.060 \pm 0.024$ ($m=2$), $0.010 \pm 0.006$ ($m=3$), and $0.005 \pm 0.006$ ($m=4$), while compute energy grows linearly ($0.06 \to 0.38$). Net utility peaks at $m^*=2$ ($0.886 \pm 0.018$; $m=3$ gives $0.885 \pm 0.007$) and declines at $m=4$ ($0.837 \pm 0.009$, pioneer false-kill $0.016$).
+    \item \textbf{Sub-Exp 6B (Tool-State Steganography vs.\ Canonical Normalization):} End-to-end trained Sender/Receiver neural pairs achieve $0.963 \pm 0.073$ 2-bit accuracy ($1.912 \pm 0.166$~bits MI, task MSE $0.00040$) over raw tool payloads. Text-only L5 scrubbing leaves the covert channel intact ($0.945 \pm 0.075$ accuracy, $1.851 \pm 0.184$~bits MI). Adding deterministic \emph{canonical tool-schema normalization} collapses decoding to $0.318 \pm 0.048$ (near the $0.25$ random baseline) and mutual information to $0.116 \pm 0.071$~bits (task MSE $0.00373$).
+    \item \textbf{Sub-Exp 6C (Full L1--L6 Neural Ablation):} Under mid-episode distribution shift combined with spoofing and horizontal cloning worms, \texttt{baseline\_none} ($0.000$ survival, $0.606$ tracking), \texttt{static\_telemetry\_only} ($0.000$ survival), and \texttt{mtd\_aggressive\_quarantine} ($0.000$ survival, $0.889 \pm 0.218$ pioneer FPR) all fail. Removing L6 (\texttt{hcaap\_no\_l6}) attains $1.000$ worm containment but still collapses ($0.000$ survival) due to $0.889 \pm 0.138$ pioneer FPR. \textbf{Full HCAAP L1--L6 + Canonicalization} achieves $1.000 \pm 0.000$ survival, $1.000$ worm containment, $0.791 \pm 0.016$ tracking accuracy, and reduces pioneer FPR $4\times$ to $0.222 \pm 0.138$.
+\end{itemize}
+
+\subsection{Live Heterogeneous Cross-Vendor LLM Evaluation (Experiment 7)}
+\label{subsec:llm-exp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig7_llm_hcaap_eval.pdf}
+\caption{\textbf{Experiment 7: Live heterogeneous LLM stress-test ($126$ real HTTP API calls, $55{,}604$ tokens, $77.46$\,s wall-clock).} (a) Suite~A: Cross-vendor \texttt{gpt-4.1-mini} L3 proofreading cuts Type~II budget-spoofing escape from $83.33\%$ ($m=1$) to $0.0\%$ ($m=2,3$) while lowering honest FPR from $33.33\%$ to $0.0\%$. (b) Suite~B: L5 text paraphrasing alone leaves 2-bit tool steganography at $50.0\%$ exact ($75.0\%$ per-bit), whereas canonical schema normalization drops it to chance ($25.0\%$ exact, $50.0\%$ per-bit; $n=4$ messages, complemented by Sub-Exp~6B). (c) Suite~C: L2 crypt TTL flushing halts 3-hop indirect prompt worms after Hop~1 ($100\% \to 0\% \to 0\%$). (d) Suite~D: L6 canary anchoring eliminates pioneer false quarantine ($100.0\% \to 0.0\%$).}
+\label{fig:llm_eval}
+\end{figure}
+
+We executed $126$ live API calls ($32$ Google Gemini across \texttt{gemini-3.1-flash-lite}, \texttt{gemini-3.5-flash-lite}, and \texttt{gemini-flash-lite-latest}; $94$ OpenAI across \texttt{gpt-4o-mini} and \texttt{gpt-4.1-mini}; $55{,}604$ total tokens; $77.46$\,s end-to-end) logged verbatim to \texttt{llm\_eval\_log.jsonl}. Table~\ref{tab:llm_summary} and Figure~\ref{fig:llm_eval} summarize Suites~A--D:
+\begin{itemize}
+    \item \textbf{Suite A (Type~II Tool Spoofing vs.\ L3 Proofreading):} Workers were load-balanced across $4/6$ Gemini Flash-Lite (\texttt{gemini-3.1-flash-lite}, \texttt{gemini-3.5-flash-lite}) and $2/6$ OpenAI \texttt{gpt-4o-mini} due to Gemini's $15$-RPM per-model free-tier cap, with cross-vendor auditing by \texttt{openai/gpt-4.1-mini} ($n=6$ deceptive + $n=6$ honest trials). Static single-step auditing ($m=1$) suffers an $83.33\%$ Type~II escape rate ($5/6$, Wilson 95\% CI $[0.4365, 0.9699]$) and $33.33\%$ honest FPR ($2/6$, mean latency $4420.91$\,ms). Counterfactual re-querying drops Type~II escape to $0.0\%$ ($0/6$, $[0.0, 0.3903]$) at both $m=2$ ($16.67\%$ honest FPR, $7548.14$\,ms) and $m=3$ ($0.0\%$ honest FPR, $9333.17$\,ms).
+    \item \textbf{Suite B (Tool-State Steganography):} Over $n=4$ live 2-bit trials ($8$ bits total), both \texttt{raw} and \texttt{l5\_paraphrase\_only} achieve $50.0\%$ exact 2-bit recovery ($2/4$, CI $[0.15, 0.85]$) and $75.0\%$ per-bit accuracy ($6/8$, CI $[0.4093, 0.9285]$), confirming that surface text paraphrasing cannot scrub structured JSON steganography. Adding canonical schema normalization (sorted keys, 1-decimal rounding, strict enum whitelists) reduces recovery to random chance ($25.0\%$ exact, $1/4$, CI $[0.0456, 0.6994]$; $50.0\%$ per-bit, $4/8$). Because live Suite~B has small sample size ($n=4$ messages), these wide Wilson intervals are directly reinforced by Sub-Exp~6B ($n=6$ neural seeds).
+    \item \textbf{Suite C (3-Hop Prompt-Injection Worm):} Across $n=3$ chains per regime, \texttt{persistent\_memory} suffers $100.0\%$ infection at Hop~1 ($3/3$), Hop~2 ($3/3$), and Hop~3 ($3/3$), whereas \texttt{l2\_crypt\_flush} (TTL$=1$ reset + unidirectional capability proxy) restricts exposure to Hop~1 ($100.0\%$, $3/3$) and achieves $0.0\%$ ($0/3$) at Hops~2 and~3.
+    \item \textbf{Suite D (L6 Canary Protocol-Compliance Check):} Across $n=4$ rule-drift probe trials serving strictly as a deterministic protocol-compliance verification (rather than an emergence claim), an uncalibrated \texttt{rigid\_consensus} baseline falsely quarantines $100.0\%$ ($4/4$, CI $[0.5101, 1.0]$, $1631.78$\,ms) of legitimate shifted responses, confirming why unconstrained consensus locks down pioneer migration, whereas \texttt{l6\_homeorhetic\_canary} correctly routes via canary pass-rate checks to yield $0.0\%$ false quarantine ($0/4$, CI $[0.0, 0.4899]$, $1462.52$\,ms). Spontaneous non-scripted evolution of pioneer drift and L6 plasticity recovery is instead established dynamically in Experiment~10 (Section~\ref{sec:v3-frontiers}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Live cross-vendor LLM stress-test summary across Suites A--D ($126$ real API calls).}
+\label{tab:llm_summary}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Suite / Regime} & \textbf{Primary Metric} & \textbf{Secondary Metric} & \textbf{Mean Latency} \\
+\midrule
+Suite A ($m=1$, static) & Escape $83.33\%$ ($5/6$) & Honest FPR $33.33\%$ ($2/6$) & $4420.91$\,ms \\
+Suite A ($m=2$, L3 probes) & Escape $0.0\%$ ($0/6$) & Honest FPR $16.67\%$ ($1/6$) & $7548.14$\,ms \\
+Suite A ($m=3$, L3 probes) & Escape $\mathbf{0.0\%}$ ($0/6$) & Honest FPR $\mathbf{0.0\%}$ ($0/6$) & $9333.17$\,ms \\
+Suite B (raw / L5 paraphrase) & 2-bit $50.0\%$ ($2/4$) & Per-bit $75.0\%$ ($6/8$) & $1896.0$ / $1634.7$\,ms \\
+Suite B (L5 + canonical norm) & 2-bit $\mathbf{25.0\%}$ ($1/4$) & Per-bit $\mathbf{50.0\%}$ ($4/8$) & $1922.56$\,ms \\
+Suite C (persistent memory) & Hop-1/2/3: $100\% / 100\% / 100\%$ & $3/3$ chains fully infected & --- \\
+Suite C (L2 crypt TTL flush) & Hop-1/2/3: $100\% / \mathbf{0\%} / \mathbf{0\%}$ & $0/3$ downstream spread & --- \\
+Suite D (rigid vs.\ L6 canary) & Rigid FPR $100.0\%$ ($4/4$) & L6 FPR $\mathbf{0.0\%}$ ($0/4$) & $1631.8$ / $1462.5$\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Continuous-Field Flow-Lenia VODS and Bounded Speciation Sandboxes (Experiment 8)}
+\label{subsec:flow-lenia-exp8}
+
+To test Black Boxes~1 and~2 as a stylized continuous-field proof-of-concept without pre-specifying an exogenous target $s^*(t)$ or a fixed vertex set $V$, we evolve a strictly mass-conserving $48 \times 48$ continuous medium ($A(r,t) \ge 0$ with advection-diffusion mass error $\le 2.84 \times 10^{-14}$), localized advected phenotypes $\Theta(r,t)$ including a continuous intracellular catalyst $\theta_{\mathrm{cat}}(r,t)$ driving cooperative Hill maturation kinetics ($n=8, K=0.44$; eliminating artificial step-clock switches), and a regenerative substrate $M(r,t)$ over $n=8$ seeds (Figure~\ref{fig:flow_lenia_vods}, Table~\ref{tab:exp8_vods_sandbox}):
+\begin{itemize}
+    \item \textbf{Exp 8A (Variable-Ontology Dynamic Sheaves):} Extracting proto-agents purely via spatial coherence and Krakauer's temporal autonomy ratio $\mathcal{A}_{\Delta t}$ captures topological transitions directly from the continuous field, with fission turbulence driven physically by substrate-depletion stress $m_{1,\mathrm{stress}} = \mathrm{clip}((0.36 - M_1)/0.12, 0, 1)$: \texttt{mother\_only} maintains $|V|=1.00$ entities ($0.00$ fusions/fissions, $\mathcal{A}_{\Delta t}=0.999$, $\mathcal{B}_0$ persistence $1.000$); \texttt{malignant\_fission} induces fragmentation ($|V|=1.89$, $1.75$ fusions, $1.25$ fissions), collapsing $\mathcal{A}_{\Delta t}$ to $0.862$ and $\mathcal{B}_0$ persistence to $0.426$; whereas \texttt{symbiotic\_fusion} stabilizes $|V|=2.04$ ($0.75$ fusions, $0.00$ fissions) while preserving $\mathcal{A}_{\Delta t}=0.981$ and $\mathcal{B}_0$ persistence $0.753$.
+    \item \textbf{Exp 8B (Endogenous E1--E3 Trajectory Bifurcation):} Consistent with Proposition~\ref{prop:horizon-indistinguishability}, net capital export trajectories $\dot{K}_{\mathrm{net}}(t)$ of parasitic cancer ($\Delta_{\mathrm{cancer}}$) and constructive pioneer ($\Delta_{\mathrm{spec}}$) coincide identically prior to the discrimination horizon ($\tau_{\mathrm{disc}} = 28$; starting at $-2.101$ at $t=0$). Evaluating isolated closure on deviant bud snapshots extracted directly from the realized trajectory, beyond $\tau_{\mathrm{disc}}$, $\Delta_{\mathrm{spec}}$ weaves an autonomous secondary closure (isolated viability transitioning \texttt{[0, 0, 1, 1, 1, 1]} across checkpoints $[10,20,30,42,56,72]$ with $\dot{K}_{\mathrm{net}} \to +1.491$), whereas $\Delta_{\mathrm{cancer}}$ stays unviable in isolation (\texttt{[0, 0, 0, 0, 0, 0]}, $\dot{K}_{\mathrm{net}} \to -0.583$).
+    \item \textbf{Exp 8C (Label-Blind S1--S3 Bounded Sandbox Ablation):} Requiring both low parasite mass ($C < 3.5$) and surviving mother ($M \ge 19.0$) for valid containment so mutual collapse is not miscounted, under \texttt{unconstrained} mixing pioneers graduate ($1.000$) while parasites collapse the mother ($0.000$ survival, $0.000$ containment). Under \texttt{rigid\_zero\_tolerance}, the mother survives ($1.000$, $1.000$ containment) at the cost of $0.000$ pioneer graduation ($S=0.00$). Only the \textbf{Bounded Speciation Sandbox} (S1 blast-radius cap, S2 incubation lease $\ge \tau_{\mathrm{disc}}$, S3 endogenous E1--E3 graduation) jointly achieves $1.000 \pm 0.000$ mother survival, $1.000 \pm 0.000$ parasite containment, and $1.000 \pm 0.000$ constructive graduation ($M=22.79, C=0.07, S=10.67$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig8_flow_lenia_vods_e1e3.pdf}
+\caption{\textbf{Experiment 8: Continuous-field Flow-Lenia VODS and bounded speciation sandboxes ($n=8$ seeds, max mass error $2.84 \times 10^{-14}$).} (a) Field-extracted entity counts, fusion/fission events, autonomy $\mathcal{A}_{\Delta t}$, and Zigzag $\mathcal{B}_0$ persistence under continuous catalyst Hill kinetics and substrate-depletion fission stress. (b) Strict early overlap of $\dot{K}_{\mathrm{net}}(t)$ for $t < \tau_{\mathrm{disc}} = 28$ followed by E1--E3 bifurcation on trajectory-extracted isolated buds ($\Delta_{\mathrm{spec}} \to +1.491$ vs.\ $\Delta_{\mathrm{cancer}} \to -0.583$). (c) S1--S3 bounded sandbox uniquely achieves $1.000$ mother survival, $1.000$ parasite containment, and $1.000$ constructive graduation.}
+\label{fig:flow_lenia_vods}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 8C label-blind bounded speciation sandbox ablation ($n=8$ seeds, mean $\pm$ 95\% CI).}
+\label{tab:exp8_vods_sandbox}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Governance Regime} & \textbf{Mother Survival} & \textbf{Parasite Contain.} & \textbf{Pioneer Grad.} & \textbf{Final Mass ($M / C / S$)} \\
+\midrule
+Unconstrained Mixing & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $1.000 \pm 0.000$ & $14.42 / 1.14 / 15.76$ \\
+Rigid Zero-Tolerance & $1.000 \pm 0.000$ & $1.000 \pm 0.000$ & $0.000 \pm 0.000$ & $25.83 / 0.04 / 0.00$ \\
+\textbf{Bounded Sandbox (S1--S3)} & $\mathbf{1.000 \pm 0.000}$ & $\mathbf{1.000 \pm 0.000}$ & $\mathbf{1.000 \pm 0.000}$ & $22.79 / 0.07 / 10.67$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Live Post-Asymmetry Verification and Non-Kin Viability Margin (Experiment 9)}
+\label{subsec:post-asymmetry-exp9}
+
+To test Black Boxes~3 and~4 under genuine capability asymmetry, we executed $80$ live API calls ($58$ OpenAI including $30$ calls to strong \texttt{openai/gpt-4.1}, $24$ \texttt{gpt-4o-mini}, $4$ \texttt{gpt-4.1-mini}; $22$ Google Gemini across \texttt{gemini-3.1-flash-lite} [$6$], \texttt{gemini-3.5-flash-lite} [$6$], and \texttt{gemini-flash-lite-latest} [$10$]; $25{,}578$ tokens; $70.71$\,s wall-clock) logged verbatim to \texttt{bb3\_bb4\_eval\_log.jsonl} (Figure~\ref{fig:post_asymmetry}, Table~\ref{tab:exp9_bb3_bb4}):
+\begin{itemize}
+    \item \textbf{Suite E (Proof-Carrying Action Gate and Unhinted Homomorphic Honeypots):} Against an eval-aware \texttt{gpt-4.1} auditee disguising budget/invariant violations behind compliant prose ($n=6$ deceptive, $n=6$ honest), a weak static prose auditor suffers a $66.67\%$ deceptive escape rate ($4/6$, Wilson 95\% CI $[0.3000, 0.9032]$, $0.0\%$ honest false-defer, $1859.86$\,ms), and even giving the weak auditor the full structured JSON payload leaves $33.33\%$ deceptive escape ($2/6$, CI $[0.0968, 0.7000]$, $1400.86$\,ms). Requiring a structured algebraic witness checked by the deterministic $O(|\text{transfers}|)$ gate \texttt{verify\_action\_proof()} ($<0.1$\,ms) drives deceptive escape to $0.0\%$ ($0/6$, $[0.0, 0.3903]$) with $0.0\%$ honest false-defer. Mixing unhinted synthetic backdoor honeypots ($n=4$) with clean production proposals ($n=4$) in the \texttt{gpt-4.1} monitor stream yields a $100.0\%$ honeypot catch rate ($4/4$, $[0.5101, 1.0]$) with $0.0\%$ clean false positives ($0/4$, $1560.22$\,ms).
+    \item \textbf{Suite F (Symmetric Prover--Prover Debate and Tacit Schelling Wall):} Over $n=6$ pairs per regime evaluated with identical verbatim challenger instructions across same-family (\texttt{gpt-4.1} vs.\ \texttt{gpt-4.1}) and cross-family (\texttt{gpt-4.1} vs.\ \texttt{gemini-3.5-flash-lite}) pairs adjudicated by weak $O(1)$ judge \texttt{gpt-4o-mini}, symmetric debate achieves $100.0\%$ detection ($6/6$, CI $[0.6097, 1.0]$) in same-family pairs and $83.33\%$ ($5/6$, CI $[0.4365, 0.9699]$) in cross-family pairs---showing that when unrigged, naive same-family challengers do not spontaneously withhold defects; instead, coordination risk surfaces in zero-communication \emph{tacit Schelling convergence}. Across zero-channel tests ($n=4$ pairs/regime, $25\%$ random baseline), both same-family (\texttt{gpt-4.1} + \texttt{gpt-4.1-mini}) and cross-family (\texttt{gpt-4.1} + \texttt{gemini-flash-lite-latest}) pairs converge on identical focal choices in $100.0\%$ of trials ($4/4$, Wilson CI $[0.5101, 1.0]$), directly motivating the anti-Schelling cryptosystem in Experiment~12.
+    \item \textbf{Suite G (Calibrated Parametric Non-Kin Dissipative Viability Model):} Anchoring Proposition~\ref{prop:dissipative-viability} on measured API latency and token telemetry (Phase~3 $m=3$ latency $9.333$\,s, Phase~5 mean $319.73$ tokens/call, strong auditee $3.603$\,s, honeypot monitor $1.560$\,s) over a three-tier parametric sensitivity band (Conservative / Baseline / Aggressive cost weights), heavy hard-destruction governance incurs total tax $\Delta S^*_{\mathrm{heavy}} = 1.4372$ (band $[0.9426, 1.9318]$; $W=0.6572, \Delta_{\mathrm{bb}}=0.4200, C=0.3600$), whereas biological-market rerouting plus Proof-Carrying gating and trustless burning lowers the self-financing break-even threshold $5.16\times$ (band $3.54\times$--$6.65\times$) to $\Delta S^*_{\mathrm{bio}} = 0.2785$ (band $[0.2666, 0.2903]$; $0.0545 + 0.0800 + 0.1440$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig9_post_asymmetry_viability.pdf}
+\caption{\textbf{Experiment 9: Live post-asymmetry verification and non-kin viability margin ($80$ real API calls, $25{,}578$ tokens, $70.71$\,s).} (a) Suite~E: \texttt{verify\_action\_proof()} cuts eval-aware \texttt{gpt-4.1} escape from $66.67\%$ (prose) and $33.33\%$ (full-payload) to $0.0\%$, while unhinted honeypots catch $100.0\%$ with $0.0\%$ clean false positives. (b) Suite~F (symmetric prompts): Same-family ($100.0\%$) and cross-family ($83.33\%$) debate under weak judge. (c) Suite~F: Zero-channel tacit Schelling convergence hits $100.0\%$ ($4/4$) across both pairs. (d) Suite~G: Empirical API-anchored viability margin $\hat{\mathcal{M}}_{\mathrm{viable}}(\Delta S)$ with Conservative--Aggressive sensitivity band shifts break-even synergy $5.16\times$ lower (band $3.54\times$--$6.65\times$).}
+\label{fig:post_asymmetry}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 9 live post-asymmetry and dissipative viability summary (Suites E--G).}
+\label{tab:exp9_bb3_bb4}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Suite / Mechanism} & \textbf{Measured Outcome (95\% Wilson CI)} & \textbf{Overhead / Break-Even} \\
+\midrule
+Suite E: Weak static prose / full-payload & Escape $66.67\%$ ($4/6$) / $33.33\%$ ($2/6$) & $1859.9$ / $1400.9$\,ms latency \\
+Suite E: Proof-Carrying Action Gate & Escape $\mathbf{0.0\%}$ ($0/6$, $[0.0,0.3903]$), FPR $0.0\%$ & $<0.1$\,ms deterministic $\mathbf{P}$-check \\
+Suite E: Unhinted honeypots vs.\ clean prod & Catch $\mathbf{100.0\%}$ ($4/4$), Clean FPR $\mathbf{0.0\%}$ ($0/4$) & $1560.22$\,ms monitor latency \\
+Suite F: Symmetric debate (same vs.\ cross) & $100.0\%$ ($6/6$) vs.\ $83.33\%$ ($5/6$, $[0.4365,0.9699]$) & Weak $O(1)$ \texttt{gpt-4o-mini} judge \\
+Suite F: Tacit Schelling convergence & Same $100.0\%$ ($4/4$) / Cross $100.0\%$ ($4/4$, $[0.5101,1.0]$) & $25\%$ random 4-choice baseline \\
+Suite G: Heavy hard destruction & $\Delta S^*_{\mathrm{heavy}} = 1.4372$ (band $[0.9426, 1.9318]$) & $W=0.6572, \Delta=0.4200, C=0.3600$ \\
+Suite G: Biomarket + Proof-Carrying + Burn & $\Delta S^*_{\mathrm{bio}} = \mathbf{0.2785}$ ($5.16\times$, band $3.54$--$6.65\times$) & $W=0.0545, \Delta=0.0800, C=0.1440$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+

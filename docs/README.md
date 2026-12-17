@@ -63,7 +63,7 @@
 
 ---
 
-## 主论文 · Primary Papers (12 Manuscripts)
+## 主论文 · Primary Papers (13 Manuscripts)
 
 - **Real-LLM Alignment Walls & Resident Guard (5 open-weight families, 36 checkpoints, honest defeats & offline `EX9` erratum included):**
   [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
@@ -90,6 +90,9 @@
   [`papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md`](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md) · [`EN`](papers/what-is-intelligence-and-why-neural-networks-work/paper-en.md) · [`README`](papers/what-is-intelligence-and-why-neural-networks-work/README.md)
 - **智能的三重开放前沿：可压缩宇宙、具身可塑性与感质边界、以及非凸标度律与外化思维链（The Three Open Horizons of Intelligence — `中文` / `EN`):**
   [`papers/three-open-horizons-of-intelligence/paper-zh.md`](papers/three-open-horizons-of-intelligence/paper-zh.md) · [`EN`](papers/three-open-horizons-of-intelligence/paper-en.md) · [`README`](papers/three-open-horizons-of-intelligence/README.md)
+- **动态层论认识论与开放多智能体非亲缘防癌协议（Dynamic Sheaf Epistemology and Non-Kin Anti-Cancer Protocol for Open Multi-Agent Dynamics — Preprint v3.0 · `LaTeX` / `MD`）:**
+  [`paper_full.md`](papers/dynamic-sheaf-anticancer-dynamics/paper_full.md) · [`README.md`](papers/dynamic-sheaf-anticancer-dynamics/README.md) · [`架构与审校档案`](design/unified-dynamics-foundation/README.md) · [`13 组实验沙盒`](../empirical/synthetic/unified-dynamics-lab/README.md)
+  *证据定位：合成动力学、PyTorch 神经探针与有界实时 LLM 沙盒（13 组实验及科学审校，不含 `.lean` 形式化；独立于 `formal/Dao` 零公理主干与开源权重 GPU 门禁）。*
 
 ---
 

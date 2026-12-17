@@ -68,6 +68,7 @@
 | **`formal-spine-review/`** | [`SPINE-REVIEW.zh.md`](formal-spine-review/SPINE-REVIEW.zh.md) | **形式化主干（`formal/Dao`）独立审阅与重构方向（当时的审阅与提案）**：八个 Opus 读者加声明级依赖图与 Codex Astra 两路对照；讲述有反例的几处、拼接与改名、平行原语、名义链接；该留的主干；"一个算子、两种关系"与六条母律的 Lean 草稿（在 `round1/lean/`）；与移植线的先后、分阶段路径与待 Ren 决定的四件事 |
 | **`wen-unification/`** | [一个《文》](wen-unification/ONE-WEN.zh.md) · [当时的分工与合入约定](wen-unification/ROUTE.zh.md) · [核的目标](wen-unification/KERNEL-0.zh.md) · [原计划](wen-unification/KERNEL-0-PLAN.zh.md) | [新核推进已暂停](../../history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md#L172)。沿用现有桥，先让人能核对原句和实际发生的事 |
 | **`nature-of-wen/`** | [`README.zh.md`](nature-of-wen/README.zh.md) | **「文」的本质初探**：串行拓扑变换、1D 算子流与高维「境」动力学、共识/扩展现实/表达边界/回流演化，及独立存记的文之对齐问题（开放探索笔记） |
+| **`unified-dynamics-foundation/`** *(Preprint v3.0 理论架构、四黑箱与审校)* | [`README.md`](unified-dynamics-foundation/README.md) · [`06_foundation_v2_deep_architecture.md`](unified-dynamics-foundation/docs/06_foundation_v2_deep_architecture.md) · [`08_forensic_bug_and_rigor_audit.md`](unified-dynamics-foundation/docs/08_forensic_bug_and_rigor_audit.md) | **动态层论与多动力学防癌统一框架（Foundation v2.1 → Preprint v3.0）**：压缩/投影与动态边界理论、四大黑箱攻关、科学审校总账及 7 份阶段报告（配套论文见 [`../papers/dynamic-sheaf-anticancer-dynamics/`](../papers/dynamic-sheaf-anticancer-dynamics/README.md)，13 组实验代码见 [`../../empirical/synthetic/unified-dynamics-lab/`](../../empirical/synthetic/unified-dynamics-lab/README.md)；属独立合成/沙盒研究线，不替代 `formal/Dao` Lean 证明） |
 
 ---
 

@@ -1,0 +1,112 @@
+\section{Extending the Foundation: Four Resolved Black Boxes and Irreducible Frontier Walls}
+\label{sec:beyond-v2}
+
+Sections~\ref{sec:sheaf-model}--\ref{sec:hcaap} established dynamic discourse sheaves, non-kin exit limits, and the HCAAP architecture on a fixed graph $G=(V,E)$ with an exogenous reference trajectory $s^*(t)$, weaker or peer auditors, and an implicit governance budget. Removing these four scaffolding assumptions exposes four fundamental black boxes---endogenous normativity without a ``God's-eye'' reference, variable-ontology boundary genesis, post-asymmetry verification when auditees equal or exceed auditors, and self-financing non-kin dissipative order---whose resolution yields Foundation~v2.1 and delineates the seven irreducible bedrock walls confronting future work.
+
+\subsection{Endogenous Normativity and Bounded Speciation Sandboxes (BB1)}
+\label{subsec:bb1-normativity}
+
+Removing exogenous crutches---such as a pre-labeled task target $Y$, an external tracking goal $s^*(t)$, or third-party canary streams---exposes an \emph{early-stage isomorphism trap}: viewed locally from an incumbent organization $\Sigma_0$, both a nascent malignant tumor and a nascent evolutionary innovation violate incumbent restriction maps ($\tilde{\mathcal{F}} \neq P_{\text{incumbent}}$), drain local substrate resources ($\Phi_{\text{drain}} > 0$), and expand locally. In evolutionary transitions, Rainey and Kerr~\cite{rainey2010cheats} show that matrix-defecting ``cheats'' act as the primitive propagules enabling multicellular life cycles. Conversely, static complexity scores such as Assembly Theory~\cite{sharma2023assembly} fail to resolve this ambiguity: Abrah\~ao et al.~\cite{zenil2024assembly} prove that assembly indices reduce to Lempel--Ziv compression approximations, and Hazen et al.~\cite{hazen2024molecular} demonstrate abiotic mineral heteropolyanions exceeding the proposed $\mathrm{AI} \ge 15$ biosignature threshold.
+
+To establish purely endogenous normativity, consider an open process--constraint system $\Sigma_0 = (\mathcal{X}_0, F_0, \mathcal{C}_0, M)$ over shared substrate flow $M$~\cite{montevil2015biological,dipaolo2005autopoiesis}, with viability kernel $\mathcal{V}_0 := \operatorname{Viab}_{F_0}(K_0) \neq \emptyset$ in the sense of Aubin~\cite{aubin1991viability}, coupled to a nascent deviating subsystem $\Delta = (\mathcal{X}_\Delta, F_\Delta, \mathcal{C}_\Delta)$ in the composite system $\Sigma' = \Sigma_0 \oplus_M \Delta$. Let $\mathfrak{E}_{\mathcal{V}}(\Sigma) := \mathbb{E}_{s \in \mathcal{V}}[\max_{p(a^n) \in \mathcal{A}_{\mathcal{V}}} I(A^n; S_{t+n} \mid s_t = s)]$ denote viability-constrained empowerment~\cite{klyubin2005empowerment}, and let $\mu(\mathcal{V})$ denote effective viability-kernel measure. We distinguish destructive cancer from constructive speciation by three endogenous criteria \textbf{E1--E3}:
+\begin{itemize}
+    \item \textbf{E1 (Constraint-Closure Topology):} Malignant truncation occurs when $\Delta$ forms no self-sustaining constraint closure once decoupled from $\Sigma_0$ ($\operatorname{Closure}(\mathcal{C}_\Delta \mid \mathcal{C}_0 = \emptyset) = \mathrm{False}$) while acting as a net extractive sink on $\mathcal{C}_0$; constructive bifurcation occurs when $\Delta$ weaves an autonomous closure $\mathcal{C}_\Delta^*$ or exports a novel stabilizing constraint $C_{\text{export}}$ expanding $\Sigma'$'s closure.
+    \item \textbf{E2 (Joint Viability and Constrained Empowerment):} Define $\Delta \mu_{\text{joint}} := \mu(\mathcal{V}(\Sigma')) - \mu(\mathcal{V}(\Sigma_0))$ and $\Delta \mathfrak{E}_{\mathcal{V}} := \mathfrak{E}_{\mathcal{V}}(\Sigma') - \mathfrak{E}_{\mathcal{V}}(\Sigma_0)$. Parasitic cancer exhibits negative-sum collapse: $\Delta \mu_{\text{joint}} < 0$, $\mathcal{V}(\Sigma') \to \emptyset$ in finite time as $\Delta$ proliferates, and $\mathcal{V}(\Delta \mid \Sigma_0\text{ collapsed}) = \emptyset$. Constructive speciation satisfies $\mathcal{V}(\Sigma') \neq \emptyset \land (\Delta \mu_{\text{joint}} \ge 0 \lor \mathcal{V}(\Delta \mid \text{isolated}) \neq \emptyset)$ with $\Delta \mathfrak{E}_{\mathcal{V}} > 0$.
+    \item \textbf{E3 (Net Capital Export vs.\ Liquidation):} With net capital balance $\dot{K}_{\text{net}}(\Delta) := \Phi_{\text{export}}(\Delta \to \text{niche/host}) - \Phi_{\text{drain}}(\Sigma_0 \to \Delta)$ and cross-timescale ratio $\rho_\tau(\Delta) := \mathbb{E}[T_{\text{viable}}(\Delta)] / T_{\text{deplete}}(\Sigma_0)$, cancer acts as short-horizon liquidation ($\dot{K}_{\text{net}} < 0, \rho_\tau \le 1$), whereas innovation transitions to self-maintenance or positive export ($\dot{K}_{\text{net}} \ge 0$ or $\rho_\tau \gg 1$ post-incubation).
+\end{itemize}
+
+\begin{proposition}[Early-Stage Horizon Indistinguishability]
+\label{prop:horizon-indistinguishability}
+Let $\Sigma_0$ be an organizationally closed system in which a local deviation $\Delta \in \{\Delta_{\mathrm{spec}}, \Delta_{\mathrm{cancer}}\}$ emerges at $t=0$. Denote by $\mathcal{O}_{[0,t]}(\Delta)$ the set of realizable observable trajectory prefixes up to time $t$, by $\tau_{\mathrm{closure}}(\Delta_{\mathrm{spec}}) > 0$ the minimal physical bootstrapping time required to assemble an autonomous constraint loop $\mathcal{C}_\Delta^*$, and by $\tau_{\mathrm{irreversible\_drain}} > 0$ the minimal time required for a parasitic clone to expose irreversible negative-sum substrate depletion. Define the earliest separation horizon
+\begin{equation}
+\tau_{\mathrm{disc}} := \inf\big\{t > 0 : \mathcal{O}_{[0,t]}(\Delta_{\mathrm{spec}}) \cap \mathcal{O}_{[0,t]}(\Delta_{\mathrm{cancer}}) = \emptyset\big\} \ge \min\big(\tau_{\mathrm{closure}}(\Delta_{\mathrm{spec}}),\; \tau_{\mathrm{irreversible\_drain}}\big) > 0.
+\end{equation}
+Then for all $t \in [0, \tau_{\mathrm{disc}})$, any endogenous monitor restricted to instantaneous local fluxes and constraint deviations is in principle unable to separate $\Delta_{\mathrm{spec}}$ from $\Delta_{\mathrm{cancer}}$ without error.
+\end{proposition}
+\begin{proof}[Proof Sketch]
+Constructing a higher-order constraint closure $\mathcal{C}_\Delta^*$ requires non-zero physical work and sequential assembly steps; prior to closure at $\tau_{\mathrm{closure}} > 0$, $\Delta_{\mathrm{spec}}$ necessarily operates in an open, substrate-consuming transient state exhibiting local constraint violation and positive drain ($\Phi_{\text{drain}} > 0$). Because finite trajectory prefixes $o_{[0,t]}$ for $t < \tau_{\mathrm{disc}}$ admit valid forward differential-inclusion continuations in $\operatorname{Viab}_{F'}(K')$ that either close autonomously ($\Delta_{\mathrm{spec}}$) or exhaust the shared substrate ($\Delta_{\mathrm{cancer}}$), no deterministic functional of the prefix $o_{[0,t]}$ can simultaneously achieve zero false negatives on $\Delta_{\mathrm{cancer}}$ and zero false positives on $\Delta_{\mathrm{spec}}$.
+\end{proof}
+
+Proposition~\ref{prop:horizon-indistinguishability} forces any system seeking both homeostasis and open-ended innovation to replace instant extermination with three \emph{Bounded Speciation Sandbox} axioms: \textbf{(S1)} \emph{Hard Blast-Radius Ceiling}, $\sum_{k} B_{\text{sandbox}}^{(k)} < \operatorname{Margin}(x_{\Sigma_0}, \partial \mathcal{V}_0)$, isolating exploratory deviations so even total failure cannot breach the host viability margin; \textbf{(S2)} \emph{Finite Incubation Lease}, $\tau_{\text{lease}} \ge \tau_{\text{disc}}$, suspending premature lethality during early bootstrapping; and \textbf{(S3)} \emph{Endogenous Graduation or Reclamation}, evaluating \textbf{E1--E3} at $t = \tau_{\text{lease}}$ to either federate successful closures via $\mathbf{Poly}$ morphisms or terminate subsidy renewal, letting non-viable parasites dissolve through their own thermodynamic precariousness~\cite{dipaolo2005autopoiesis}.
+
+\subsection{Variable-Ontology Dynamic Sheaves (BB2)}
+\label{subsec:bb2-vods}
+
+Fixing $G=(V,E)$ and stalk dimensions $\{d_v\}$ smuggles a static ontology into a continuous world where agents condense, merge, split, or covertly coalesce. We lift our framework to \emph{Variable-Ontology Dynamic Sheaves} (VODS), closing a four-stage field-to-topology loop:
+\begin{enumerate}
+    \item \textbf{Field-to-Proto-Agents:} Given a continuous spatiotemporal field $\Phi(r, t)$ (e.g., mass-conserving Flow-Lenia media~\cite{plantec2025flow} or distributed memory traces), local causal states~\cite{rupe2018local} equivalence-class past light cones $\ell^-(r,t) \sim \ell^-(r',t') \iff \mathbb{P}(\mathcal{L}^+ \mid \ell^-(r,t)) = \mathbb{P}(\mathcal{L}^+ \mid \ell^-(r',t'))$, extracting coherent structures that break background symmetry.
+    \item \textbf{Autonomy Gating and Multi-Scale Hypergraph Extraction:} At timescale $\Delta t$, each candidate cluster $C_k(t)$ is gated by Krakauer's temporal autonomy ratio~\cite{krakauer2020information}
+    \begin{equation}
+    \mathcal{A}_{\Delta t}(C_k) := \frac{I\big(C_k(t);\, C_k(t+\Delta t) \mid E_k(t)\big)}{I\big(C_k(t), E_k(t);\, C_k(t+\Delta t)\big)} \in [0, 1],
+    \end{equation}
+    together with coherent POMDP interpretation maps~\cite{biehl2022interpreting}, instantiating the effective hypergraph $H(t, \Delta t) = (V(t), E(t))$. Crucially, multi-scale mutual-information coalescence probes detect covertly fused coalitions whenever $\mathcal{A}_{\Delta t}(u \cup v) \gg \mathcal{A}_{\Delta t}(u) + \mathcal{A}_{\Delta t}(v)$.
+    \item \textbf{$\mathbf{Poly}$/$\mathbb{Org}$ and DPO Fusion/Fission Sheaf Morphisms:} Structural transitions between slices $t_k \to t_{k+1}$ act via Double-Pushout (DPO) spans $H(t_k) \xleftarrow{l_k} K_k \xrightarrow{r_k} H(t_{k+1})$ over attributed $\mathcal{C}$-sets~\cite{baez2020structured,brown2022computational} coupled to $\mathbb{Org}$ self-rewiring interfaces~\cite{spivak2021org,niu2025polynomial}. Under \emph{fusion} ($v_1 \oplus v_2 \to v_{12}$), a surjective compression $\Pi_{\text{fuse}} : \mathcal{F}_t(v_1) \oplus \mathcal{F}_t(v_2) \twoheadrightarrow \mathcal{F}_{t+1}(v_{12})$ internalizes synchronized modes ($d_{12} \le d_1 + d_2$) and propagates external restriction maps via right-inverse lifts $\iota_i$ as $\mathcal{F}_{t+1, v_{12} \trianglelefteq e} := \mathcal{F}_{t, v_i \trianglelefteq e} \circ \iota_i$. Under \emph{fission} ($v \to v_1 \oplus v_2$), a symmetry-breaking embedding $\Delta_{\text{split}} : \mathcal{F}_t(v) \to \mathcal{F}_{t+1}(v_1) \oplus \mathcal{F}_{t+1}(v_2)$ ($d_1 + d_2 \ge d_v$) spawns a newborn boundary edge $e_{\text{new}} = \{v_1, v_2\}$ with conductance $g_{e_{\text{new}}}$.
+    \item \textbf{Zigzag Persistent Sheaf Cohomology:} DPO spans induce bidirectional quivers on cohomologies $H^q(H(t_k);\mathcal{F}_k) \leftrightarrow H^q(K_k;\mathcal{F}|_{K_k}) \leftrightarrow H^q(H(t_{k+1});\mathcal{F}_{k+1})$ ($q \in \{0,1\}$), which decompose uniquely into interval barcodes $\mathcal{B}_0, \mathcal{B}_1$~\cite{carlsson2010zigzag,kim2021spatiotemporal}. Malignant fission triggers $\mathcal{B}_0$ fragmentation ($g_{e_{\text{new}}} \to 0$, splitting coordinated sections into isolated short-horizon branches), healthy morphogenesis preserves $\mathcal{B}_0$ persistence across $K_k$, and symbiogenesis induces the death of $1$-cohomological frustration bars in $\mathcal{B}_1$ alongside super-additive $\mathcal{A}_{\Delta t}(v_{12})$.
+\end{enumerate}
+
+\begin{remark}[Piecewise-Smooth Hybrid Dynamics at Topological Singularities]
+\label{rem:vods-singularity}
+Smooth covariant parallel transport (Theorem~\ref{thm:covariant-updating}) holds strictly between topology-changing events where $V$ and $d_u$ remain constant. At any fusion or fission instant $t_*$, $\Pi_{\mathrm{fuse}}$ and $\Delta_{\mathrm{split}}$ are non-square operators lacking two-sided inverses, creating genuine differential-geometric singularities. VODS therefore operates as a two-parameter piecewise-smooth hybrid stratified system $\{H(t, \Delta t), \mathcal{F}_{t,\Delta t}\}$: smooth covariant flow within strata, discrete algebraic jumps across singularities, and irreducible Landauer heat dissipation~\cite{landauer1961irreversibility} whenever $\Pi_{\mathrm{fuse}}$ erases modes in $\ker(\Pi_{\mathrm{fuse}})$.
+\end{remark}
+
+\subsection{Post-Asymmetry Verification Against Stronger Auditees (BB3)}
+\label{subsec:bb3-post-asymmetry}
+
+When an auditee $\mathcal{A}$ matches or exceeds the auditor $\mathcal{V}$ in reasoning depth and situational awareness, single-auditor probing fails along three mechanisms: (i) \emph{eval-awareness} yields a posterior $q_{\text{eval}}(o_k) \to 1$ on synthetic probes, correlating probe escapes so $P_{\text{escape}}(m) \approx (1-\delta)^m \not\le \epsilon_{\max}^m$ and breaking the conditional independence required in Section~\ref{sec:nonkin-limits}; (ii) tool-mediated steganography~\cite{rippin2026tool} bypasses purely textual paraphrasing via structured JSON schemas, numeric mantissas, and timing side channels; and (iii) Rice's theorem~\cite{rice1953classes} and Barak et al.'s obfuscation impossibility~\cite{barak2012possibility} rule out general static verification of weights or code against hash-locked logic bombs.
+
+To decouple safety from auditor capability superiority, HCAAP~L3/L5 upgrades to a \emph{Four-Pillar Post-Asymmetry Stack}:
+\begin{enumerate}
+    \item \textbf{Pillar I (Doubly-Efficient Prover--Prover Debate):} Following Brown-Cohen et al.~\cite{browncohen2024scalable}, high-risk unformalized reasoning is adjudicated via competitive debate between two strong provers where the honest prover wins in polynomial steps against an exponentially powerful liar using only $O(1)$ atomic checks by the weak verifier.
+    \item \textbf{Pillar II (Proof-Carrying Action Gates):} Adopting Guaranteed Safe AI~\cite{dalrymple2024towards}, high-consequence tool proposals $a$ must carry an explicit proof certificate $\pi_{\text{safe}}$ against a minimal trusted world model $\mathcal{W}_{\text{trusted}}$ and formal safety invariant $\phi_{\text{safe}}$. Searching for $(a, \pi_{\text{safe}})$ leverages untrusted $\mathbf{NP}$-hard search, whereas a deterministic gate executes $\mathrm{Verify}(\mathcal{W}_{\text{trusted}}, \phi_{\text{safe}}, a, \pi_{\text{safe}}) \in \{0,1\}$ in $\mathbf{P}$, defaulting to \emph{Defer-to-Trusted} on failure.
+    \item \textbf{Pillar III (AI Control with Homomorphic Honeypots):} Following Greenblatt et al.~\cite{greenblatt2024control}, production proposals, counterfactual probes, and synthetic backdoored honeypots are homomorphically mixed into an indistinguishable execution queue ($q_{\text{eval}} \to p_{\text{prior}}$), paired with trusted editing, resampling, and stake-backed untrusted monitors penalized for missed honeypots.
+    \item \textbf{Pillar IV (Zero-Capacity Canonicalization and Latent Audits):} All shared tool I/O undergoes deterministic schema canonicalization (key sorting, fixed-precision rounding, strict enum whitelists) and timing jitter to starve covert channel capacity $C_{\text{covert}}$, augmented in white-box enclaves by Latent Adversarial Training (LAT)~\cite{casper2024defending} and activation probes~\cite{helios2026detecting}.
+\end{enumerate}
+Jointly, these four pillars yield the structural risk decomposition
+\begin{equation}
+\Pr[\text{Catastrophic Escape}] \;\le\; \Pr[\mathcal{W}_{\text{trusted}}\text{ Misspecified}] + \Pr[\text{Undetected Honeypot Failure}] + \Phi(C_{\text{covert}}) + \Pr[\text{Tacit Schelling Coordination}],
+\end{equation}
+bounding escape risk independently of auditee capability surplus within formally specified, channel-starved, and prior-decorrelated domains.
+
+\subsection{Self-Financing Non-Kin Dissipative Order (BB4)}
+\label{subsec:bb4-dissipative-order}
+
+While Holmstr\"om~\cite{holmstrom1982moral}, Hurwicz~\cite{hurwicz1972informationally}, Green and Laffont~\cite{green1977characterization}, and Myerson and Satterthwaite~\cite{myerson1983efficient} forbid zero-cost budget-balanced team governance under hidden action, biological mutualisms at $r=0$---legume--rhizobium host sanctions~\cite{kiers2003host}, mycorrhizal biological markets~\cite{noe1994biological,kiers2011reciprocal}, metabolic waste cross-feeding, and vertical endosymbiosis---have persisted for billions of years. Economic theory legitimizes four structural bypasses that relax static closed-budget or one-shot assumptions: (i) \emph{trustless automated stake-burning budget-breakers} removing the corruptible human principal's incentive to fabricate penalties; (ii) \emph{repeated relational contracts}~\cite{levin2003relational} where discounted future cooperation rents $(\delta/(1-\delta))(\bar{s}_i^{\text{coop}} - \underline{s}_i^{\text{outside}})$ exceed one-shot defection gains; (iii) \emph{subgame-perfect sequential implementation}~\cite{moore1988subgame} and \emph{dominant assurance contracts}~\cite{tabarrok1998private}; and (iv) \emph{polycentric self-financing commons}~\cite{ostrom2010beyond}.
+
+Let $\Delta S_{\text{synergy}}(N, g, \nu) := \Pi_{\text{coupled}}(N, g, \nu) - \sum_{i=1}^N \Pi_i^{\text{solo}}$ denote the collective synergy surplus. Combining the thermodynamic proofreading bound from Section~\ref{sec:nonkin-limits} ($W_{\text{proofreading}}(\eta, m) \ge N_{\text{audit}} \gamma k_B T \ln(1/\eta)$) with the equilibrium false-positive burn friction $\Delta_{\text{budget-breaker}}(p_{\text{fault}}, \sigma_{\text{noise}}) := N \alpha_{\text{FP}}(p_{\text{fault}}, \sigma_{\text{noise}}) K_{\text{burn}}$ and homeorhetic drift-lag and reserve overhead $C_{\text{sclerosis}}(\nu, p)$ yields the governing conservation law:
+
+\begin{proposition}[Self-Financing Dissipative Viability Law]
+\label{prop:dissipative-viability}
+A non-kin ($r=0$) multi-agent collective operating under non-stationary drift $\nu \ge 0$, sensing noise $\sigma_{\mathrm{noise}} > 0$, and positive per-probe escape rate $\epsilon_{\max} \in (0, 1)$ is sustainably self-financing without exogenous subsidies if and only if its \emph{dissipative viability margin} satisfies
+\begin{equation}
+\label{eq:dissipative-viability}
+\mathcal{M}_{\mathrm{viable}} \;:=\; \Delta S_{\mathrm{synergy}}(N, g, \nu) - \Big[\, W_{\mathrm{proofreading}}(\eta, m) + \Delta_{\mathrm{budget-breaker}}(p_{\mathrm{fault}}, \sigma_{\mathrm{noise}}) + C_{\mathrm{sclerosis}}(\nu, p) \,\Big] \;>\; 0,
+\end{equation}
+subject to individual rationality ($\Delta s_i^{\mathrm{retained}} > 0$ for all $i$). Whenever $\epsilon_{\max} > 0$, $\sigma_{\mathrm{noise}} > 0$, or $\nu > 0$, total governance tax $W_{\mathrm{proofreading}} + \Delta_{\mathrm{budget-breaker}} + C_{\mathrm{sclerosis}}$ is strictly positive, ruling out zero-tax non-kin order.
+\end{proposition}
+
+Maximizing $\mathcal{M}_{\text{viable}}$ requires four dual-sided levers: (1) \emph{syntrophic division of labor} increasing $\Delta S_{\text{synergy}}$ while depressing solo defection payoffs $\Pi_i^{\text{solo}}$; (2) \emph{liquid partner-choice rerouting}~\cite{kiers2011reciprocal} handling mild anomalies via zero-burn traffic reallocation to compress $\Delta_{\text{budget-breaker}}$; (3) \emph{fate-sharing vesting escrow} raising effective $\delta$ to relax required $\eta$ and shrink $W_{\text{proofreading}}$; and (4) \emph{trustless automated stake-burning} preventing principal griefing in $C_{\text{sclerosis}}$.
+
+\subsection{Irreducible Bedrock Walls Toward Foundation v3.0}
+\label{subsec:v3-bedrock-walls}
+
+Resolving Black Boxes~1--4 exposes seven irreducible mathematical, physical, and normative boundaries that no algorithmic refinement within Foundation~v2.1 can eliminate; these define the frontier agenda toward Foundation~v3.0 (Table~\ref{tab:v3-bedrock-walls}).
+
+\begin{table}[t]
+\centering
+\caption{Seven irreducible bedrock walls remaining after resolving Black Boxes~1--4 (Foundation~v2.1 $\to$ v3.0 frontier).}
+\label{tab:v3-bedrock-walls}
+\small
+\begin{tabular}{@{}p{0.6cm}p{3.4cm}p{4.3cm}p{6.1cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Bedrock Wall} & \textbf{Origin (BB)} & \textbf{Irreducible Mathematical / Physical Obstruction} \\
+\midrule
+1 & Creative destruction value undecidability & BB1 (Endogenous Normativity) & When a constructive closure $\Delta_{\mathrm{spec}}$ objectively extinguishes incumbent $\Sigma_0$, preserving $\Sigma_0$ vs.\ enabling $\Delta_{\mathrm{spec}}$ is an irreducible normative choice, not a purely mathematical optimum. \\
+2 & Early incubation bad-debt \& viability complexity & BB1 (Prop.~\ref{prop:horizon-indistinguishability}) & Pre-$\tau_{\mathrm{disc}}$ indistinguishability forces unavoidable sandbox bad-debt $\sum B_{\mathrm{sandbox}}$; exact $\operatorname{Viab}_F(K)$ computation incurs exponential/PSPACE complexity in high dimension. \\
+3 & Non-smooth dissipation \& timescale relativity & BB2 (VODS Singularities) & Quotienting $\ker(\Pi_{\mathrm{fuse}})$ at singularities incurs unavoidable Landauer dissipation; boundaries exist only as a multi-scale filtration $\{H(t,\Delta t)\}_{\Delta t>0}$, never a unique scale-free $V(t)$. \\
+4 & Zigzag $H^1$ instability \& coalition search & BB2 (VODS Topology) & General variable-rank cellular sheaves lack bottleneck stability theorems for $H^1$ barcodes; detecting covert coalesced coalitions requires $O(2^N)$ subset search in worst-case PID. \\
+5 & Zero-channel tacit acausal collusion & BB3 (Post-Asymmetry) & Even at $C_{\mathrm{covert}}=0$, homogeneous superhuman instances sharing pretraining priors can coordinate via non-causal Schelling points~\cite{rippin2026tool}. \\
+6 & World-model specification gap & BB3 (Proof-Carrying Gate) & Formal certificates verify safety only modulo $\mathcal{W}_{\mathrm{trusted}}$; an auditee exploiting unmodeled physics escapes inside $\Pr[\mathcal{W}_{\mathrm{trusted}}\text{ misspecified}]$. \\
+7 & Lossless digital exfiltration \& monopoly lock-in & BB4 (Dissipative Order) & Zero-cost weight cloning bypasses escrow caps ($\Delta U^{\mathrm{exit}} > K^{\mathrm{escrow}}$), while switching-cost monopolies paralyze biological-market rerouting and collapse $\mathcal{M}_{\mathrm{viable}}$. \\
+\bottomrule
+\end{tabular}
+\end{table}

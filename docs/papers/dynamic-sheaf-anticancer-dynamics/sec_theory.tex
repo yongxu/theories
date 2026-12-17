@@ -1,0 +1,200 @@
+\section{Introduction}
+\label{sec:intro}
+
+A foundational intuition across epistemology, statistical physics, and theoretical biology holds that an intelligent system interacts with a world of evolving states $S_t \xrightarrow{F} S_{t+1}$ through compressed observational projections $O_t = \Pi(S_t)$, identifies persistent entities via compression, and updates its internal model from regularities across observations to assemble a coherent ``full picture.'' Yet this clean picture immediately confronts a deep self-doubt: physical reality consists of continuous, multi-scale dynamical processes without crisp pre-assigned boundaries, and the projection operator $\Pi$ itself is neither static nor external---it co-evolves with context and with the internal state of an observer physically embedded inside the system. When multiple coupled dynamical agents coexist under non-stationary drift, a central structural question emerges: how do discrete identifications and collective viability arise from continuous flux, and what mechanisms prevent subsystems from defecting into ``cancerous'' regimes---either decoupling from the collective or strategically spoofing alignment---without collapsing the whole system into rigid sclerosis?
+
+This paper resolves that tension by replacing static state-projection reconstruction with a unified mathematical and operational framework built on \emph{state-dependent dynamic discourse sheaves} coupled via polynomial functors ($\mathbf{Poly}$), non-kin mechanism design, thermodynamic proofreading bounds, and a six-layer anti-cancer architecture (HCAAP). Rather than assuming a single global coordinate chart or relying on contested non-equilibrium steady-state (NESS) Markov-blanket ontologies, we ground collective coherence in explicit physical or protocol communication edges and gauge-covariant local transitions. Our main contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Dynamic Sheaf Formalization and Structural Theorems (Sections~\ref{sec:sheaf-model}--\ref{sec:theorems}):} We formalize $\mathbf{Poly}$-coupled dynamic discourse sheaves and prove three core results: gauge-equivariant gluing and topological obstructions to a global ``full picture'' (Theorem~\ref{thm:gluing-obstruction}); a formal dichotomy separating Type~I channel decoupling from Type~II strategic restriction-map spoofing, showing why single-step static audits are in principle blind to Type~II defection while bounded dynamic counterfactual probes break this blindness (Theorem~\ref{thm:cancer-dichotomy}, Corollary~\ref{cor:dynamic-probes}); and locally coherent gauge-covariant updating without global sections under embedded self-reference limits (Theorem~\ref{thm:covariant-updating}).
+    \item \textbf{Non-Kin Exit Equilibria and Thermodynamic Proofreading Bounds (Section~\ref{sec:nonkin-limits}):} When agents share zero germline relatedness ($r=0$), biological altruistic apoptosis collapses due to instrumental shutdown resistance. We synthesize game-theoretic and mechanism-design impossibilities with dissipative kinetic proofreading bounds linking escape risk $\eta$, probe depth $m$, thermodynamic dissipation, and audit latency under non-stationary drift.
+    \item \textbf{HCAAP Six-Layer Protocol with Red-Team Hardening (Section~\ref{sec:hcaap}):} We translate these constraints into an operational six-layer anti-cancer protocol (L1--L6) explicitly hardened against tool-state steganography, crypt-base poisoning, eval-aware logic bombs, and pioneer false-positive lag attacks.
+    \item \textbf{Multi-Tier Empirical Validation and Open-Ended Frontiers (Sections~\ref{sec:experiments}--\ref{sec:v3-frontiers}):} We verify our theory across $13$ experimental suites spanning a vectorized sheaf-lattice simulator ($SO(2)$ flat and frustrated bundles), gradient-trained PyTorch collectives, $242+$ live cross-vendor LLM calls, continuous-field Flow-Lenia VODS dynamics, zero-reward wild evolutionary MARL, high-dimensional Procrustes connection sheaves, anti-Schelling and safe world-model bootstrapping, and coupled symbiogenesis phase transitions.
+\end{enumerate}
+
+\section{Related Work and Epistemic Boundaries}
+\label{sec:related}
+
+\subsection{Compression, Predictive Mechanics, and Dynamical Reconstruction}
+Formalizing recognition as compression originates with algorithmic probability~\cite{solomonoff1964formal} and the Minimum Description Length principle~\cite{rissanen1978modeling}. Recent empirical benchmarks confirm the duality between lossless compression and prediction in large sequence models~\cite{deletang2024language}, while regret bounds under rich distributional shifts show that sufficiently robust agents must implicitly learn approximate causal world models~\cite{richens2024robust}. Yet passive observational compression faces three structural limits: (i) it optimizes observational joint distributions (Layer~1 of Pearl's causal hierarchy) and can prefer non-causal shortcuts over interventional structure (Layer~2); (ii) Kolmogorov complexity ignores decompression time (logical depth), whereas bounded embedded agents are compute-constrained; and (iii) lossless compression allocates capacity to task-irrelevant entropy rather than utility-relevant action.
+
+In dynamical systems, passive projections still admit rigorous state-space equivalence classes. Computational mechanics constructs the minimal sufficient predictor ($\varepsilon$-machine) by quotienting histories into causal states~\cite{shalizi2001computational}. Time-delay embeddings recover diffeomorphic attractors from generic scalar projections~\cite{takens1981detecting}, and Koopman operator theory lifts nonlinear flows to linear evolution on spaces of observables~\cite{koopman1931hamiltonian}. However, all three assume a stationary underlying manifold and a fixed observation channel.
+
+\subsection{Causal Identifiability, Continuous Emergence, and Embedded Limits}
+Recovering latent causal variables from nonlinear observations is provably impossible from passive single-domain data without structural inductive biases~\cite{locatello2019challenging}. Recent causal representation learning (CRL) theorems overcome this barrier using unknown interventions across multiple environments~\cite{vonkugelgen2023nonparametric,buchholz2023learning}. Orthogonally, continuous physical systems naturally yield discrete or low-dimensional macro-identities through multi-scale geometry: Fenichel's geometric singular perturbation theory proves persistence of normally hyperbolic slow manifolds~\cite{fenichel1979geometric}; coordination dynamics characterizes neural identity as metastable itinerancy balances of integration and segregation~\cite{tognoli2014metastable}; Fisher Information Matrix (FIM) parameter space compression demonstrates that only a few ``stiff'' parameter combinations survive coarse-graining while ``sloppy'' micro-parameters wash out~\cite{machta2013parameter}; and quantitative frameworks for causal emergence formalize irreducible macro-scale causal contributions~\cite{rosas2020reconciling,hoel2025causal,rosas2024software}.
+
+At the same time, physics and logic impose strict hard ceilings against assembling a lossless global ``full picture.'' Still et al.~\cite{still2012thermodynamics} prove that non-predictive internal memory in any stochastic driven system is strictly bounded below by irreversible thermodynamic work dissipation---meaning redundant total world-modeling incurs a direct energetic penalty. Wolpert~\cite{wolpert2008physical} establishes that any inference device physically embedded inside the universe faces unavoidable observation and prediction blind spots, ruling out Laplace's demon even in deterministic classical worlds. In agent foundations, Demski and Garrabrant~\cite{demski2019embedded} formalize the collapse of Cartesian agent-environment boundaries, Garrabrant et al.~\cite{garrabrant2016logical} establish computable arbitrage-free updating under logical uncertainty via logical induction, and Lawvere's fixed-point theorem~\cite{lawvere1969diagonal} unifies diagonalization barriers ruling out complete, consistent self-models inside Cartesian closed categories.
+
+\subsection{Contextual Sheaves, $\mathbf{Poly}$, and Critiques of the Free Energy Principle}
+When observations depend on measurement contexts, sheaf theory characterizes non-contextuality precisely as the existence of a global section gluing all local empirical sections~\cite{abramsky2011sheaf,rosiak2022sheaf}. On graphs, cellular discourse sheaves~\cite{hansen2021opinion} and neural sheaf diffusion~\cite{bodnar2022neural} endow edges with linear restriction maps and a Sheaf Laplacian governing non-trivial consensus, polarization, and strategic expression (``learning to lie''); sheaf cohomology has likewise been used to diagnose irreducible loop contradictions in predictive coding networks~\cite{seely2025sheaf}. Complementarily, polynomial functors ($\mathbf{Poly}$) provide a native algebraic setting for mode-dependent interfaces and dynamical systems~\cite{niu2025polynomial}, and categorical cybernetics extends these to bidirectional parameterized feedback~\cite{capucci2021towards}.
+
+Crucially, while Active Inference and the Free Energy Principle (FEP) attempt to derive autonomous boundaries from Markov blankets at a non-equilibrium steady state (NESS), recent mathematical and philosophical work exposes severe limitations in this program. Biehl, Pollock, and Kanai~\cite{biehl2021technical} exhibit explicit counterexamples falsifying the early Free Energy Lemma and demonstrating non-equivalence across blanket definitions. Aguilera et al.~\cite{aguilera2022how} show that even in weakly coupled linear stochastic systems, the required Markov-blanket and solenoidal-flow conditions hold only in narrow parameter subspaces and rely on an averaging step that erases interaction history. Bruineberg et al.~\cite{bruineberg2022emperor} expose an illicit slide between instrumental statistical partitions (Pearl blankets) and physical ontological membranes (Friston blankets), while Di Paolo, Thompson, and Beer~\cite{dipaolo2022laying} prove deep incompatibilities between NESS ergodicity and the path-dependent historicity of enactive living systems. Accordingly, our formalism \emph{explicitly discards} NESS and Friston-blanket assumptions, anchoring boundaries solely on verifiable physical or protocol edges and state-dependent restriction maps.
+
+\section{\texorpdfstring{$\mathbf{Poly}$}{Poly}-Coupled Dynamic Discourse Sheaves}
+\label{sec:sheaf-model}
+
+Consider a coupled multi-agent system interacting over a finite, simple graph $G = (V, E)$ with $|V| = N$. Each edge $e = \{u, v\} \in E$ represents a physical or protocol communication channel (e.g., gap junction, sensory bus, or telemetry link) carrying a non-negative time-varying conductance $g_e(t) \ge 0$. Fix an arbitrary reference orientation $e = (u \to v)$ for each edge (all spectral and energetic quantities below are orientation-invariant). Let $E_+ := \{e \in E : g_e > 0\}$ and $G_+ := (V, E_+)$ denote the active support subgraph.
+
+To model projections that drift with context and internal state, we couple the $\mathbf{Poly}$ interface formalism~\cite{niu2025polynomial} with cellular discourse sheaves~\cite{hansen2021opinion}:
+\begin{itemize}
+    \item \textbf{Vertex Stalks and Contexts:} Each vertex $v \in V$ carries an internal representation space (stalk) $\mathcal{F}(v) \cong \mathbb{R}^{d_v}$ equipped with inner product $\langle \cdot, \cdot \rangle_v$ and norm $\|\cdot\|_v$, together with an internal context/mode parameter $c_v(t) \in \mathcal{C}_v$. Let $x_v(t) \in \mathcal{F}(v)$ denote agent $v$'s compressed internal state.
+    \item \textbf{$\mathbf{Poly}$ Mode-Dependent Interfaces:} Each agent $v$ exposes a polynomial functor interface
+    \begin{equation}
+    p_v := \sum_{(x_v, c_v) \in \mathcal{F}(v) \times \mathcal{C}_v} y^{\mathcal{I}_v(x_v, c_v)},
+    \end{equation}
+    where positions $(x_v, c_v)$ select the operational mode and fibers $\mathcal{I}_v(x_v, c_v)$ specify valid interaction directions.
+    \item \textbf{Edge Stalks and State-Dependent Restriction Maps:} Each edge $e = \{u, v\} \in E$ is assigned an expression/comparison stalk $\mathcal{F}(e) \cong \mathbb{R}^{d_e}$ with inner product $\langle \cdot, \cdot \rangle_e$. At configuration $(x, c)$, the interface mode induces linear restriction maps
+    \begin{equation}
+    \mathcal{F}_{v \trianglelefteq e}(x_v, c_v) : \mathcal{F}(v) \to \mathcal{F}(e).
+    \end{equation}
+    Freezing any instantaneous configuration $(x, c)$ yields a linear cellular sheaf $\mathcal{F}(x, c)$ on $G$, enabling exact spectral analysis while allowing the sheaf geometry itself to co-evolve along trajectories $(x(t), c(t))$. We distinguish the canonical faithful projection $P_{v \to e}(c_v)$ prescribed by the collective from an agent's actual expressed map $\mathcal{F}_{v \trianglelefteq e}(x_v, c_v)$.
+\end{itemize}
+
+\begin{definition}[Weighted Coboundary, Sheaf Laplacian, and Gluing Energy]
+\label{def:sheaf-laplacian}
+Define the $0$- and $1$-cochain spaces $C^0(G; \mathcal{F}) := \bigoplus_{v \in V} \mathcal{F}(v)$ and $C^1(G; \mathcal{F}) := \bigoplus_{e \in E} \mathcal{F}(e)$, with inner products $\langle x, y \rangle_{C^0} := \sum_{v \in V} \langle x_v, y_v \rangle_v$ and $\langle \alpha, \beta \rangle_{C^1} := \sum_{e \in E} \langle \alpha_e, \beta_e \rangle_e$. For an instantaneous configuration $(x, c)$ and conductances $\{g_e \ge 0\}_{e \in E}$, define the conductance-weighted coboundary operator $\tilde{\delta}_{\mathcal{F}} : C^0(G; \mathcal{F}) \to C^1(G; \mathcal{F})$ on each oriented edge $e = (u \to v)$ by
+\begin{equation}
+(\tilde{\delta}_{\mathcal{F}} y)_e := \sqrt{g_e}\Big(\mathcal{F}_{v \trianglelefteq e}(x_v, c_v) y_v - \mathcal{F}_{u \trianglelefteq e}(x_u, c_u) y_u\Big),
+\end{equation}
+with Euclidean adjoint $\tilde{\delta}_{\mathcal{F}}^* : C^1 \to C^0$. The \emph{weighted Sheaf Laplacian} $L_{\mathcal{F}} : C^0 \to C^0$ and \emph{Dirichlet gluing energy} $E_{\mathcal{F}} : C^0 \to \mathbb{R}_{\ge 0}$ are
+\begin{equation}
+L_{\mathcal{F}} := \tilde{\delta}_{\mathcal{F}}^* \tilde{\delta}_{\mathcal{F}}, \qquad (L_{\mathcal{F}} y)_u = \sum_{e = \{u, v\} \in E} g_e \, \mathcal{F}_{u \trianglelefteq e}^\top \Big(\mathcal{F}_{u \trianglelefteq e} y_u - \mathcal{F}_{v \trianglelefteq e} y_v\Big),
+\end{equation}
+\begin{equation}
+E_{\mathcal{F}}(y) := \frac{1}{2} \langle y, L_{\mathcal{F}} y \rangle_{C^0} = \frac{1}{2} \sum_{e = \{u, v\} \in E} g_e \big\| \mathcal{F}_{u \trianglelefteq e} y_u - \mathcal{F}_{v \trianglelefteq e} y_v \big\|_e^2.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Positive Semidefiniteness and Global Sections]
+\label{lem:psd-kernel}
+For any finite graph $G$, conductances $g_e \ge 0$, and linear restriction maps $\mathcal{F}_{v \trianglelefteq e}$, the operator $L_{\mathcal{F}}$ is symmetric positive semidefinite ($L_{\mathcal{F}} = L_{\mathcal{F}}^\top \succeq 0$) with real eigenvalues $0 \le \lambda_1(L_{\mathcal{F}}) \le \dots \le \lambda_D(L_{\mathcal{F}})$ ($D = \sum_{v \in V} d_v$), and
+\begin{equation}
+\ker(L_{\mathcal{F}}) = \ker(\tilde{\delta}_{\mathcal{F}}) = \{ y \in C^0(G; \mathcal{F}) : E_{\mathcal{F}}(y) = 0 \} = H^0(G_+; \mathcal{F}|_{G_+}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def:sheaf-laplacian}, $\langle y, L_{\mathcal{F}} y \rangle_{C^0} = \|\tilde{\delta}_{\mathcal{F}} y\|_{C^1}^2 = 2 E_{\mathcal{F}}(y) \ge 0$, and symmetry is immediate from $L_{\mathcal{F}} = \tilde{\delta}_{\mathcal{F}}^* \tilde{\delta}_{\mathcal{F}}$. Consequently, $L_{\mathcal{F}} y = 0$ if and only if $(\tilde{\delta}_{\mathcal{F}} y)_e = 0$ for every $e \in E$, which holds if and only if $\mathcal{F}_{u \trianglelefteq e} y_u = \mathcal{F}_{v \trianglelefteq e} y_v$ on every active edge $e \in E_+$, i.e., $y \in H^0(G_+; \mathcal{F}|_{G_+})$.
+\end{proof}
+
+\section{Main Structural Theorems}
+\label{sec:theorems}
+
+We now formalize the conditions under which drifting local views admit or forbid a global ``full picture,'' prove a sharp algebraic dichotomy for dynamical defection, and derive locally coherent updating without global sections.
+
+\subsection{Gauge-Equivariant Gluing and Cohomological Obstructions}
+
+Assume the following standing hypotheses for orthogonal cellular bundles:
+\begin{itemize}
+    \item[\textbf{(H1)}] $G = (V, E)$ is finite and connected with strictly positive conductances $g_e > 0$ for all $e \in E$ (so $G_+ = G$).
+    \item[\textbf{(H2)}] All vertex and edge stalks have uniform dimension $d_v = d_e = d$ with standard Euclidean inner product, and all restriction maps take values in a compact orthogonal gauge group $G_{\mathrm{sym}} \le O(d)$~\cite{bodnar2022neural}.
+\end{itemize}
+Under local vertex frame changes $h = \{h_v \in O(d)\}_{v \in V}$ and edge frame changes $k = \{k_e \in O(d)\}_{e \in E}$ transforming $x_v \mapsto h_v x_v$ and $\mathcal{F}_{v \trianglelefteq e} \mapsto k_e \mathcal{F}_{v \trianglelefteq e} h_v^{-1}$, both $E_{\mathcal{F}}(x)$ and the spectrum of $L_{\mathcal{F}}$ are strictly invariant. Along any directed edge $e = (u \to v)$, define the \emph{parallel transport map} $T_{u \to v} := \mathcal{F}_{v \trianglelefteq e}^{-1} \mathcal{F}_{u \trianglelefteq e} \in O(d)$ (with $T_{v \to u} = T_{u \to v}^{-1}$). For any directed closed loop $\gamma = (v_0 \to v_1 \to \dots \to v_m = v_0)$ based at $r = v_0$, define the \emph{loop holonomy} $T_\gamma := T_{v_{m-1} \to v_0} \cdots T_{v_0 \to v_1} \in O(d)$.
+
+\begin{theorem}[Gauge-Equivariant Gluing and Cohomological Obstruction]
+\label{thm:gluing-obstruction}
+Under hypotheses \textbf{(H1)}--\textbf{(H2)}:
+\begin{enumerate}
+    \item \textbf{Flatness and Global Sections:} For any base vertex $r \in V$ and spanning tree $\mathcal{T} \subset E$, the global section dimension satisfies
+    \begin{equation}
+    \dim H^0(G; \mathcal{F}) = \dim \bigcap_{\gamma \in \pi_1(G, r)} \ker(T_\gamma - I_d).
+    \end{equation}
+    In particular, the following are equivalent: (i) $\mathcal{F}$ is gauge-equivalent to the trivial constant sheaf ($\mathcal{F}_{v \trianglelefteq e} \equiv I_d$); (ii) $\dim H^0(G; \mathcal{F}) = d$; and (iii) every fundamental cycle has trivial holonomy $T_\gamma = I_d$ (equivalently, the \v{C}ech $1$-cocycle of edge transitions is a coboundary with vanishing obstruction class $[c] = 0 \in H^1(G; \underline{G_{\mathrm{sym}}})$).
+    \item \textbf{Topological Frustration:} Whenever $\bigcap_{\gamma \in \pi_1(G, r)} \ker(T_\gamma - I_d) = \{0\}$, we have $\ker(L_{\mathcal{F}}) = H^0(G; \mathcal{F}) = \{0\}$ and $\lambda_1(L_{\mathcal{F}}) > 0$. More generally, over any open cover of contextual measurements, a non-vanishing \v{C}ech $1$-cohomology obstruction forces every local patch to be internally consistent while mathematically forbidding any single global section (``full picture'')~\cite{abramsky2011sheaf}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a root $r \in V$ and a spanning tree $\mathcal{T} \subset E$. For each $v \in V$, let $r = v_0 \to v_1 \to \dots \to v_p = v$ be the unique simple path in $\mathcal{T}$ from $r$ to $v$, and define the vertex gauge transformation $h_v := (T_{v_{p-1} \to v_p} \cdots T_{v_0 \to v_1})^{-1} \in O(d)$ (with $h_r := I_d$). Under $x'_v = h_v x_v$, the transformed transition along every edge $e = (u \to v)$ is $T'_{u \to v} = h_v T_{u \to v} h_u^{-1}$. By telescoping cancellation along tree paths, $T'_{u \to v} = I_d$ for every tree edge $e \in \mathcal{T}$. Every non-tree chord edge $e = (u \to v) \notin \mathcal{T}$ closes a unique fundamental cycle $\gamma_e$ based at $r$, and its transformed transition equals $T'_{u \to v} = T_{\gamma_e}$.
+
+A global section $x \in H^0(G; \mathcal{F})$ satisfies $x'_v = T'_{u \to v} x'_u$ across all edges. The tree edges force $x'_v = x'_r$ for all $v \in V$, while the chord edges require $T_{\gamma_e} x'_r = x'_r$ for all $e \notin \mathcal{T}$. Since the fundamental cycles $\{\gamma_e\}_{e \notin \mathcal{T}}$ generate $\pi_1(G, r)$, this yields $\dim H^0(G; \mathcal{F}) = \dim \bigcap_{\gamma \in \pi_1(G,r)} \ker(T_\gamma - I_d)$. Hence $\dim H^0 = d$ if and only if $T_{\gamma_e} = I_d$ for every chord edge, in which case choosing edge frames $k_e := (\mathcal{F}'_{u \trianglelefteq e})^{-1} \in O(d)$ reduces all restriction maps to $I_d$. Conversely, if $\bigcap_\gamma \ker(T_\gamma - I_d) = \{0\}$, only $x \equiv 0$ lies in $\ker(L_{\mathcal{F}})$ by Lemma~\ref{lem:psd-kernel}, so positive semidefiniteness on a finite-dimensional space implies $\lambda_1(L_{\mathcal{F}}) > 0$. In the contextual probability setting over empirical covers, non-trivial \v{C}ech $1$-cohomology classes similarly obstruct extending consistent local sections to any global section~\cite{abramsky2011sheaf}.
+\end{proof}
+
+\subsection{Dichotomy of Dynamical Cancer on Sheaves}
+
+We now formalize the two canonical mechanisms by which a subsystem defects from collective coordination while maintaining internal self-consistency. Assume:
+\begin{itemize}
+    \item[\textbf{(H3)}] The healthy host sheaf $\mathcal{F}^*$ on a connected graph $G = (V, E)$ satisfies \textbf{(H2)} with baseline conductances $g_e^* \ge g_{\min} > 0$ and flat global section space $H^0(G; \mathcal{F}^*) \cong \mathbb{R}^d$, tracking a non-zero target section $x^* \in H^0(G; \mathcal{F}^*)$.
+    \item[\textbf{(H4)}] A single-step static passive auditor observes only the active conductances $\{g_e\}_{e \in E}$ and instantaneous edge-expression transcript $\mathcal{O}_{\mathrm{static}}(x, \mathcal{F}) := \{(\mathcal{F}_{u \trianglelefteq e} x_u, \mathcal{F}_{v \trianglelefteq e} x_v) : e = \{u, v\} \in E\}$ along the realized state trajectory $x_u$, evaluating gluing defect $E_{\mathcal{F}}(x)$ and scalar conductance connectivity $\lambda_2(L_{\mathrm{graph}}(g))$ without probing off-trajectory directions $\Delta x_u \perp x_u$.
+\end{itemize}
+
+\begin{theorem}[Formal Dichotomy of Dynamical Cancer on Sheaves]
+\label{thm:cancer-dichotomy}
+Under hypotheses \textbf{(H3)}--\textbf{(H4)}:
+\begin{enumerate}
+    \item \textbf{Type~I Cancer (Channel Decoupling and Spectral Collapse):} Let a proper non-empty subset $C \subsetneq V$ retain faithful restriction maps $P_{v \to e} = \mathcal{F}^*_{v \trianglelefteq e}$ while attenuating boundary cut conductances on $\partial C := \{\{u, v\} \in E : u \in C, v \notin C\}$ to $\max_{e \in \partial C} g_e \le \varepsilon$. Then the $(d+1)$-th eigenvalue of the weighted Sheaf Laplacian satisfies
+    \begin{equation}
+    \lambda_{d+1}(L_{\mathcal{F}}(g)) \le \varepsilon \, \frac{|\partial C| N}{|C| \, |V \setminus C|}.
+    \end{equation}
+    As $\varepsilon \to 0$, $\lambda_{d+1}(L_{\mathcal{F}}(g)) \to 0$; at $\varepsilon = 0$, the global section space fragments to $\dim H^0(G_+; \mathcal{F}|_{G_+}) \ge 2d$, permitting $C$ to diverge arbitrarily from $x^*$ at zero gluing energy ($E_{\mathcal{F}} = 0$).
+    \item \textbf{Type~II Strategic Spoofing (In-Principle Static Audit Blindness):} Suppose node $u \in V$ maintains healthy conductances $g_e = g_e^* \ge g_{\min} > 0$ on all incident edges while neighbors $v \in N(u)$ hold $x_v = x_v^*$ and faithful maps $P_{v \to e}$. For \emph{any} internal state $x_u \in \mathcal{F}(u) \setminus \{0\}$ with arbitrarily large true deviation $\|x_u - x_u^*\|_u = R \to \infty$, there exists an adversarial deformation $\{\tilde{\mathcal{F}}_{u \trianglelefteq e}\}_{e \ni u}$ (including invertible maps $\tilde{\mathcal{F}}_{u \trianglelefteq e} \in GL(d)$ whenever $P_{v \to e} x_v^* \neq 0$) such that:
+    \begin{equation}
+    E_{\tilde{\mathcal{F}}}(x) = 0, \qquad \lambda_2\big(L_{\mathrm{graph}}(g)\big) = \lambda_2\big(L_{\mathrm{graph}}(g^*)\big), \qquad \text{and} \qquad \mathcal{O}_{\mathrm{static}}(x, \tilde{\mathcal{F}}) \equiv \mathcal{O}_{\mathrm{static}}(x^*, \mathcal{F}^*).
+    \end{equation}
+    Hence any single-step passive auditor relying solely on $\mathcal{O}_{\mathrm{static}}$ and $\{g_e\}$ is in principle blind to Type~II defection.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, by Theorem~\ref{thm:gluing-obstruction}(1) and gauge invariance of eigenvalues, choose an orthogonal gauge in which all baseline restriction maps equal $I_d$, so $L_{\mathcal{F}}(g) = L_{\mathrm{graph}}(g) \otimes I_d$. Define the scalar cut-test vector $f \in \mathbb{R}^V$ by $f_v = |V \setminus C|$ for $v \in C$ and $f_v = -|C|$ for $v \notin C$. Since $\sum_{v \in V} f_v = 0$, the $d$ mutually orthogonal vectors $z^{(k)} := f \otimes e_k$ ($k = 1, \dots, d$) are orthogonal to the $d$-dimensional global section kernel $\operatorname{span}\{\mathbf{1}_V \otimes e_j\}_{j=1}^d$. Direct calculation gives $\|z^{(k)}\|_{C^0}^2 = |C||V \setminus C|^2 + |V \setminus C||C|^2 = |C||V \setminus C| N$ and
+\begin{equation}
+\langle z^{(k)}, L_{\mathcal{F}}(g) z^{(k)} \rangle_{C^0} = \sum_{e \in \partial C} g_e \big(|V \setminus C| + |C|\big)^2 = N^2 \sum_{e \in \partial C} g_e \le \varepsilon |\partial C| N^2.
+\end{equation}
+Because $L_{\mathcal{F}}(g) \succeq 0$ has $d$ zero eigenvalues on $\operatorname{span}\{\mathbf{1}_V \otimes e_j\}$ and $\operatorname{span}\{z^{(1)}, \dots, z^{(d)}\}$ is a $d$-dimensional subspace orthogonal to that kernel on which every Rayleigh quotient is at most $\varepsilon |\partial C| N / (|C||V \setminus C|)$, the Courant--Fischer min-max theorem yields $\lambda_{d+1}(L_{\mathcal{F}}(g)) \le \varepsilon |\partial C| N / (|C||V \setminus C|)$. At $\varepsilon = 0$, $L_{\mathcal{F}}$ block-diagonalizes across $C$ and $V \setminus C$, each supporting at least $d$ independent sections, so $\dim H^0 \ge 2d$.
+
+For Part~2, let $y_e := P_{v \to e} x_v^* = P_{u \to e} x_u^*$ on each edge $e = \{u, v\}$. For any $x_u \neq 0$, the rank-$1$ linear map
+\begin{equation}
+\tilde{\mathcal{F}}_{u \trianglelefteq e} := \frac{y_e x_u^\top}{\|x_u\|_u^2}
+\end{equation}
+satisfies $\tilde{\mathcal{F}}_{u \trianglelefteq e} x_u = y_e = P_{v \to e} x_v^*$ identically. When $y_e \neq 0$, choosing any orthogonal rotation $Q_e \in O(d)$ mapping $x_u / \|x_u\|_u \mapsto y_e / \|y_e\|_e$ yields an invertible map $\tilde{\mathcal{F}}_{u \trianglelefteq e} := (\|y_e\|_e / \|x_u\|_u) Q_e \in GL(d)$ satisfying the same equality. Thus every edge residual vanishes ($E_{\tilde{\mathcal{F}}}(x) = 0$) and $\mathcal{O}_{\mathrm{static}}(x, \tilde{\mathcal{F}})$ coincides identically with $\mathcal{O}_{\mathrm{static}}(x^*, \mathcal{F}^*)$ regardless of $\|x_u - x_u^*\|_u$.
+\end{proof}
+
+\begin{corollary}[Dynamic Counterfactual Probes Break Static Blindness]
+\label{cor:dynamic-probes}
+Suppose an auditor injects counterfactual state perturbations $\Delta x_u^{(1)}, \dots, \Delta x_u^{(m)} \in \mathcal{F}(u)$ over a probe window $\tau_{\mathrm{probe}}$ \emph{during which the adversarial restriction maps $\tilde{\mathcal{F}}_{u \trianglelefteq e}$ remain frozen} (ruling out an unphysical zero-latency re-solving oracle). Then node $u$'s perturbed response matches the honest response $P_{u \to e} \Delta x_u^{(k)}$ on edge $e$ if and only if $\Delta x_u^{(k)} \in \ker(\tilde{\mathcal{F}}_{u \trianglelefteq e} - P_{u \to e})$. Whenever $\tilde{\mathcal{F}}_{u \trianglelefteq e} \neq P_{u \to e}$, this kernel is a proper subspace of dimension at most $d - 1$, so perturbations spanning $\mathbb{R}^d$ (or drawn from an isotropic continuous distribution) expose the misalignment with probability $1$ (or exponentially decaying escape across $m$ independent probes; see Section~\ref{sec:nonkin-limits}). Conversely, if an adversary possessed zero-latency re-solving faster than $\tau_{\mathrm{probe}}$, linear edge probes alone would require physical time-locked escrow or irreversible state isolation.
+\end{corollary}
+
+\subsection{Locally Coherent Updating Without Global Sections}
+
+By Theorem~\ref{thm:gluing-obstruction}, topological frustration ($H^1 \neq 0$) eliminates any global ``full picture,'' while Lawvere's fixed-point theorem~\cite{lawvere1969diagonal} and embedded-agency diagonalization~\cite{demski2019embedded} preclude an embedded observer from holding a lossless complete self-model. We show that coherent adaptation remains achievable via gauge-covariant parallel transport over local charts.
+
+Assume the following hypotheses on a simply-connected local chart $U_\alpha \subset \mathcal{M}$ of the context manifold:
+\begin{itemize}
+    \item[\textbf{(H5)}] \textbf{Local Frame Separability:} On $U_\alpha$, each vertex $u$'s time-varying orthogonal restriction maps factor across its incident edges $e \trianglerighteq u$ as
+    \begin{equation}
+    \mathcal{F}_{u \trianglelefteq e}(c_u(t)) = R_{u,e} \, h_u(c_u(t)), \qquad R_{u,e} \in O(d),\; h_u(c_u(t)) \in O(d),
+    \end{equation}
+    where $h_u(c_u(t))$ is a smooth shared vertex gauge frame and $R_{u,e}$ is locally time-invariant on $U_\alpha$. (This condition ensures that a single vertex comoving transform $\tilde{x}_u = h_u x_u$ cancels frame-rotation derivatives simultaneously on all incident edges.)
+    \item[\textbf{(H6)}] Each vertex receives a local observation loss $\ell_u(x_u; o_u(t))$ whose expression in the comoving frame $\tilde{\ell}_u(\tilde{x}_u) := \ell_u(h_u^{-1}\tilde{x}_u; o_u)$ is $\mu$-strongly convex ($\mu > 0$) and smooth.
+\end{itemize}
+
+\begin{theorem}[Locally Coherent Updating Without Global Sections]
+\label{thm:covariant-updating}
+Let $(G, \mathcal{F})$ be a finite cellular sheaf with active conductances $g_e > 0$.
+\begin{enumerate}
+    \item \textbf{Finite-Dimensional Hodge Decomposition:} The $1$-cochain space admits the orthogonal decomposition $C^1(G; \mathcal{F}) = \operatorname{im}(\tilde{\delta}_{\mathcal{F}}) \oplus \mathcal{H}^1(G; \mathcal{F})$, where $\mathcal{H}^1 := \ker(\tilde{\delta}_{\mathcal{F}}^*) \cong H^1(G; \mathcal{F})$ (noting $\tilde{\delta}_1 \equiv 0$ on $1$-dimensional graphs). Any contextual or non-stationary forcing $b \in C^1(G; \mathcal{F})$ yields a minimal gluing residual
+    \begin{equation}
+    \min_{y \in C^0(G; \mathcal{F})} \frac{1}{2} \|\tilde{\delta}_{\mathcal{F}} y - b\|_{C^1}^2 = \frac{1}{2} \|\operatorname{proj}_{\mathcal{H}^1}(b)\|_{C^1}^2,
+    \end{equation}
+    isolating reconcilable local disagreement ($\operatorname{im}(\tilde{\delta}_{\mathcal{F}})$) from irreducible cohomological curvature ($\mathcal{H}^1$).
+    \item \textbf{Gauge-Covariant Parallel-Transport Flow:} Under \textbf{(H5)}--\textbf{(H6)} on a simply-connected chart $U_\alpha$ with induced skew-symmetric connection $\omega_u(\dot{c}_u) := h_u(c_u)^{-1}\dot{h}_u(c_u)$, define the covariant gradient flow
+    \begin{equation}
+    \label{eq:covariant-flow}
+    \frac{D x_u}{dt} := \dot{x}_u + \omega_u(\dot{c}_u) x_u = -\eta \, (L_{\mathcal{F}(c)} x)_u - \gamma \, \nabla_{x_u} \ell_u(x_u; o_u(t)), \qquad \eta, \gamma > 0.
+    \end{equation}
+    Passing to the comoving frame $\tilde{x}_u(t) := h_u(c_u(t)) x_u(t)$ transforms~\eqref{eq:covariant-flow} into a purely Euclidean strongly convex gradient flow $\dot{\tilde{x}} = -\eta \tilde{L}_{\mathcal{F}} \tilde{x} - \gamma \nabla_{\tilde{x}} \tilde{\ell}(\tilde{x})$, which converges exponentially at rate at least $\mu \gamma$ to the unique local minimal-frustration attractor---even when $H^0(G; \mathcal{F}) = \{0\}$ and no global chart exists. Across chart overlaps $U_\alpha \cap U_\beta$, consistency reduces to transition covariance $\hat{x}_\beta = T_{\alpha \to \beta} \hat{x}_\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, by the fundamental theorem of linear algebra on the finite-dimensional inner product space $C^1(G; \mathcal{F})$, $C^1 = \operatorname{im}(\tilde{\delta}_{\mathcal{F}}) \oplus \operatorname{im}(\tilde{\delta}_{\mathcal{F}})^\perp = \operatorname{im}(\tilde{\delta}_{\mathcal{F}}) \oplus \ker(\tilde{\delta}_{\mathcal{F}}^*)$. Because a graph has no $2$-cells, $\tilde{\delta}_1 \equiv 0$, so $\ker(\tilde{\delta}_{\mathcal{F}}^*) = \mathcal{H}^1(G; \mathcal{F}) \cong H^1(G; \mathcal{F})$. Minimizing $\frac{1}{2}\|\tilde{\delta}_{\mathcal{F}} y - b\|_{C^1}^2$ projects $b$ orthogonally onto $\operatorname{im}(\tilde{\delta}_{\mathcal{F}})$, leaving the exact residual $\frac{1}{2}\|\operatorname{proj}_{\mathcal{H}^1}(b)\|_{C^1}^2$.
+
+For Part~2, differentiate $\tilde{x}_u(t) = h_u(c_u(t)) x_u(t)$ using $\omega_u = h_u^{-1}\dot{h}_u$:
+\begin{equation}
+\dot{\tilde{x}}_u = \dot{h}_u x_u + h_u \dot{x}_u = h_u \big(\dot{x}_u + h_u^{-1}\dot{h}_u x_u\big) = h_u \frac{D x_u}{dt}.
+\end{equation}
+Because $h_u \in O(d)$ and $\mathcal{F}_{u \trianglelefteq e} = R_{u,e} h_u$, the sheaf Laplacian satisfies $h_u (L_{\mathcal{F}(c)} x)_u = \sum_{e=\{u,v\}} g_e R_{u,e}^\top (R_{u,e} \tilde{x}_u - R_{v,e} \tilde{x}_v) = (\tilde{L}_{\mathcal{F}} \tilde{x})_u$, where $\tilde{L}_{\mathcal{F}} \succeq 0$ is time-invariant on $U_\alpha$ and $\tilde{x}$ is the stacked comoving vector. By orthogonality of $h_u$, $h_u \nabla_{x_u}\ell_u(x_u) = \nabla_{\tilde{x}_u}\tilde{\ell}_u(\tilde{x}_u)$. Hence~\eqref{eq:covariant-flow} becomes $\dot{\tilde{x}} = -\nabla_{\tilde{x}} \big(\eta \tilde{E}_{\mathcal{F}}(\tilde{x}) + \gamma \sum_u \tilde{\ell}_u(\tilde{x}_u)\big)$. Since $\tilde{E}_{\mathcal{F}}$ is convex quadratic and $\sum_u \tilde{\ell}_u$ is $\mu$-strongly convex, the composite potential is $(\mu\gamma)$-strongly convex, guaranteeing exponential convergence at rate $\ge \mu\gamma$ to a unique local minimal-frustration equilibrium without requiring $H^0(G; \mathcal{F}) \neq \{0\}$.
+\end{proof}
+
+\begin{remark}[Proven Scope vs.\ Open Theoretical Bridges]
+\label{rem:open-bridge}
+Theorems~\ref{thm:gluing-obstruction}--\ref{thm:covariant-updating} are rigorously proved for finite cellular sheaves and locally separable orthogonal charts. Two foundational extensions remain active open conjectures: (i) bridging discrete sheaf cohomology obstructions ($H^1 \neq 0$) to continuous-time non-stationary causal representation learning on stochastic manifolds (extending static interventional CRL~\cite{vonkugelgen2023nonparametric,buchholz2023learning}); and (ii) characterizing global homeorhetic stability for general non-gradient, asymmetric $\mathbf{Poly}$-coupled flows $(x(t), \mathcal{F}(x, c))$ as well as computable reflective semantics for the Converse Lawvere Problem. We next turn to the game-theoretic and thermodynamic limits governing multi-agent collectives when kin relatedness vanishes ($r = 0$).
+\end{remark}

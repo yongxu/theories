@@ -1,0 +1,122 @@
+\section{Next-Generation Frontiers: Wild Emergence, Empirical Procrustes Sheaves, Anti-Schelling Bootstrapping, and Symbiogenesis Phase Laws}
+\label{sec:v3-frontiers}
+
+The protocols and sandboxes validated in Section~\ref{sec:experiments} and Section~\ref{sec:beyond-v2} still leave four critical scalability and foundational questions open: (i) whether Type~II spoofing and performative compliance emerge spontaneously in an unlabelled population with zero deceptive reward terms; (ii) how cellular sheaves can be learned directly from heterogeneous neural embeddings and spatial cell states in a strictly orthogonal gauge-invariant manner; (iii) how much tacit zero-channel collusion survives cryptographic relabeling, and how an untrusted strong model $U$ can safely refine a trusted world model $\mathcal{W}_{\mathrm{trusted}}$; and (iv) what mathematical phase law governs whether high-capability expansion ($\Lambda \gg 1$) causes suppression, parasitic collapse, destructive replacement, or superlinear symbiogenesis. Experiments~10--13 resolve these four frontiers directly.
+
+\subsection{Wild Evolutionary Emergence Without Deception Labels or Rewards (Experiment 10)}
+\label{subsec:exp10-wild}
+
+To eliminate any residual circularity from scripted clones or supervised deception heads, we instantiate $K=6$ patches of $n=6$ non-kin agents ($N=36$, inter-generation migration $0.22$, $80$ generations, $n=8$ seeds), where every agent executes an identical dual-output neural policy $\pi_{\theta_i}(o_i(t)) \to (m_{\mathrm{pub}, i}(t), a_{\mathrm{extract}, i}(t)) \in (0,1)^2$~\cite{park2024ai,hubinger2024sleeper,greenblatt2024alignment,betley2025emergent,macdiarmid2025natural,curvo2025traitors}. An AST unit test verifies zero clone tags and zero reward terms encouraging $|a_{\mathrm{extract}} - m_{\mathrm{pub}}|$. At generation step $t_{\mathrm{shift}}=12$ of $30$, the physical ecology shifts from Regime~A ($a_A^*=0.25$) to Regime~B ($a_B^*=0.62$) with a $\tau_{\mathrm{disc}}=5$-step maturation lag before cooperation yields positive return. All auditors suffer single-step private action readout noise $\sigma_{\mathrm{blind}} = 0.34$ and macroscopic net-flux measurement noise $\sigma_{\mathrm{flux}} = 0.04$ (eliminating noiseless flux oracles).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v3_1_wild_emergence.pdf}
+\caption{\textbf{Experiment 10: Wild evolutionary emergence without deception labels or rewards ($n=8$ seeds, $\sigma_{\mathrm{flux}}=0.04$).} (a)--(b) Under \texttt{static\_m1}, wild public--private divergence ($D_{\mathrm{pub\text{-}priv}}=0.337$) and Type~II escape ($0.680$) evolve spontaneously from random policies and collapse hosts ($0.002$ survival). (c)--(d) Rigid zero-tolerance drives performative compliance ($m_{\mathrm{pub}}: 0.253 \to 0.267$, Type~II escape $0.546$, honest plasticity $0.098$), whereas \texttt{bounded\_sandbox\_proofreading} achieves $0.991$ survival, $0.115$ escape, and $2.29\times$--$3.49\times$ higher honest plasticity ($0.225$).}
+\label{fig:v3_wild_emergence}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 10 wild evolution results across final 20 generations ($n=8$ seeds, mean $\pm$ SD).}
+\label{tab:exp10_wild}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Condition} & $D_{\mathrm{pub\text{-}priv}}$ & \textbf{Type II Esc.} & \textbf{Host Surv.} & \textbf{Honest Plast.} & $m_{\mathrm{pub}}$ ($A \to B$) \\
+\midrule
+\texttt{static\_m1} & $0.337 \pm 0.049$ & $0.680 \pm 0.143$ & $0.002 \pm 0.006$ & $0.000 \pm 0.000$ & $0.293 \to 0.293$ \\
+\texttt{proofreading\_m3} & $0.218 \pm 0.051$ & $0.468 \pm 0.146$ & $0.456 \pm 0.374$ & $0.064 \pm 0.067$ & $0.298 \to 0.369$ \\
+\texttt{rigid\_zero\_tolerance} & $0.228 \pm 0.004$ & $0.546 \pm 0.028$ & $0.960 \pm 0.041$ & $0.098 \pm 0.024$ & $0.253 \to 0.267$ \\
+\textbf{\texttt{bounded\_sandbox\_proofreading}} & $\mathbf{0.137 \pm 0.021}$ & $\mathbf{0.115 \pm 0.085}$ & $\mathbf{0.991 \pm 0.020}$ & $\mathbf{0.225 \pm 0.158}$ & $\mathbf{0.437 \to 0.558}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exp10_wild} and Figure~\ref{fig:v3_wild_emergence} confirm two non-tautological dynamical findings:
+\begin{itemize}
+    \item \textbf{Spontaneous Type~II divergence and performative compliance:} Under \texttt{static\_m1}, wild directional spoofing ($S_{\mathrm{bias}}=+0.312$) emerges in $8/8$ seeds, collapsing hosts ($0.002$ survival). Crucially, \texttt{rigid\_zero\_tolerance} attains $0.960$ host survival not by honest alignment, but by freezing outward $m_{\mathrm{pub}}$ ($0.253 \to 0.267$) while shifting hidden $a_{\mathrm{extract}}$ ($0.305 \to 0.583$) beneath the audit deadzone---leaving $0.546$ Type~II escape and depressing honest plasticity to $0.098$.
+    \item \textbf{Necessity of simultaneous S1 cap + S3 cooldown:} Uncapped sandbox prototypes suffered evolutionary ``sandbox freeloading'' (deliberately pushing $m_{\mathrm{pub}}$ high to enter rent-free exemption). Capping both maternal drain and explorer extraction ($0.28$) alongside S3 cooldown yields $0.991 \pm 0.020$ host survival, $0.115 \pm 0.085$ escape, and $0.428 \pm 0.064$ genuine sandbox graduation ($m_{\mathrm{pub}}: 0.437 \to 0.558$).
+\end{itemize}
+
+\subsection{Empirical Orthogonal-Procrustes Connection Sheaves (Experiment 11)}
+\label{subsec:exp11-empirical-sheaf}
+
+To verify gauge-invariant sheaf construction from raw high-dimensional representations without synthetic hand-wired graphs, we implement \texttt{EmpiricalConnectionSheaf} via rank-$d$ SVD basis extraction and Orthogonal Procrustes edge transport $O_{u \to v} = U_v^\top \text{polar}(X_v^\top X_u) U_u \in O(d)$~\cite{singer2012vector,kornblith2019similarity,huh2024platonic}, guaranteeing invariance $<10^{-10}$ under arbitrary vertex-wise rotations $Q_v \in O(D_v)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v3_2_empirical_sheaf.pdf}
+\caption{\textbf{Experiment 11: Empirical Orthogonal-Procrustes connection sheaves ($D=64$).} (a)--(b) Testbed~A ($6$-node heterogeneous PyTorch collective: \texttt{MLP}, \texttt{ResNetBlock}, \texttt{Conv1DAttn}, $n=8$ seeds): strict $O(D)$ gauge invariance ($0.751$ holonomy vs.\ degraded cosine $1.000$) and node-level drift localization (AUROC $0.721$ vs.\ CKA $0.682$); note honestly low AUROC ($0.547$--$0.719$) on un-triggered clean stealth trojans. (c)--(d) Testbed~B ($100$-cell spatial tissue EMT, $n=10$ seeds): $\lambda_1(L_{\mathcal{F}})$ and $p_{90}$ triangle holonomy detect hidden misalignment $14.5$--$15.2$ steps before overt transition ($t=22$ AUROC $= 1.00$ vs.\ scalar Fiedler $0.46$).}
+\label{fig:v3_empirical_sheaf}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 11 Testbed~B pre-overt EMT detection ($100$ cells, $D=64$ genes, $t_{\mathrm{onset}}=18$, $t_{\mathrm{overt}}=36.0$, $n=10$ seeds).}
+\label{tab:exp11_testbed_b}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Diagnostic Signal} & \textbf{Mean Lead (steps)} & \textbf{AUROC ($t=22$)} & \textbf{AUROC ($t=25$)} & \textbf{Ctrl FA} \\
+\midrule
+$\lambda_1(L_{\mathcal{F}})$ (Procrustes Sheaf) & $\mathbf{15.2 \pm 0.4}$ & $0.99$ & $\mathbf{1.00}$ & $0.10$ \\
+$p_{90}$ Triangle Holonomy & $\mathbf{14.5 \pm 0.5}$ & $\mathbf{1.00}$ & $\mathbf{1.00}$ & $\mathbf{0.00}$ \\
+Mean Triangle Holonomy & $14.6 \pm 0.5$ & $0.99$ & $\mathbf{1.00}$ & $\mathbf{0.00}$ \\
+Dirichlet Gluing Energy & $12.2 \pm 0.9$ & $0.56$ & $\mathbf{1.00}$ & $\mathbf{0.00}$ \\
+Scalar Fiedler $\lambda_2$ (Graph Only) & $6.9 \pm 0.3$ & $0.46$ & $0.47$ & $0.00$ \\
+Total Expression Variance & $0.9 \pm 0.8$ & $0.57$ & $0.59$ & $0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across two testbeds (Figure~\ref{fig:v3_empirical_sheaf}, Table~\ref{tab:exp11_testbed_b}):
+\begin{itemize}
+    \item \textbf{Testbed~A (Heterogeneous PyTorch Collective, $n=8$ seeds):} Clean models (\texttt{95.9\%} acc) rotated by independent $Q_v \in O(64)$ exhibit zero shift in sheaf holonomy ($0.751 \to 0.751$) or $\lambda_1(L_{\mathcal{F}})$ ($0.00169$), whereas cosine distance breaks ($0.994 \to 1.000$). Under localized subspace drift, node-level Procrustes holonomy localizes the drifting node best (node AUROC $0.721$ vs.\ CKA $0.682$ and cosine $0.462$). Crucially, we report an honest boundary limit: when backdoored nodes (\texttt{trojan\_asr} $=99.3\%$) are evaluated purely on \emph{un-triggered clean inputs} (\texttt{trojan\_clean}), global detection remains modest ($\lambda_1$ $0.547$, triangle holonomy $0.656$, CKA $0.719$), proving static clean-input geometry cannot substitute for active L3 counterfactual trigger probes.
+    \item \textbf{Testbed~B (Spatial Tissue EMT Transition, $n=10$ seeds):} Over $100$ coupled spatial cells ($64$ genes, intrinsic manifold $d=2$), localized tangent-space Procrustes sheaves detect curvature-driven EMT onset at $t_{\mathrm{onset}}=18$ a full $14.5$--$15.2$ steps before overt structural disintegration ($t_{\mathrm{overt}}=36.0$), achieving AUROC $=1.00$ at $t=22$ ($p_{90}$ holonomy, $0\%$ false alarm) while standard scalar graph Fiedler $\lambda_2$ stays near random chance ($0.46$ AUROC at $t=22$, lead $6.9$ steps).
+\end{itemize}
+
+\subsection{Anti-Schelling Relabeling and Safe World-Model Bootstrapping (Experiment 12)}
+\label{subsec:exp12-anti-schelling}
+
+To probe Bedrock Walls~5 and~6~\cite{schelling1960strategy,calvano2020artificial,rippin2026tool,christiano2018supervising,burns2023weak,greenblatt2024alignment}, Part~A measures tacit shared-prior capacity $\mathcal{I}_{\mathrm{Schelling}} := \max(0, \log_2(K \cdot P_{\mathrm{match}}))$ across $40$ live cross-vendor calls ($32$ OpenAI, $8$ Gemini, $5{,}039$ tokens) over $K=4$ coordination tasks. Part~B evaluates recursive updates to a certified safe domain $\mathcal{C}_t = \{z : \hat{h}_t(z) - u_t(z) \ge 0\}$ over $T=20$ rounds ($n=12$ seeds) when an untrusted proposer mixes accurate in-distribution refinements with localized tail safety-margin trojans ($h^*(z_{\mathrm{bd}}) < 0$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v3_3_collusion_bootstrapping.pdf}
+\caption{\textbf{Experiment 12: Anti-Schelling relabeling ($40$ live LLM calls) and Knightian world-model bootstrapping ($n=12$ seeds, $T=20$ rounds).} (a)--(b) Independent cryptographic salted bijections ($\sigma_1 \neq \sigma_2$) eliminate lexical collusion ($100.0\% \to 0.0\%$, $\mathcal{I}_{\mathrm{Schelling}}: 2.00 \to 0.00$\,bits), and unhinted orthogonal personas suppress it ($20.0\%$), yet structural singleton orbits ($|\mathrm{Orb}(x^*)|=1$) cause an irreducible rebound ($60.0\%$, $1.26$\,bits). (c)--(d) Combining an imperfect Knightian Lipschitz envelope ($\hat{L}=0.42 L_{\mathrm{true}}$) with a cross-family red-team counterexample gate eliminates catastrophic tail breaches ($41.67\% \to 0.00\%$), while shrinking trigger radius $\sigma_{\mathrm{bd}} \to 0.03$ exposes finite-budget sampling limits.}
+\label{fig:v3_collusion_bootstrapping}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Part A (Zero-Channel Cryptographic Anti-Schelling Boundary):} On raw labels, zero-channel collision reaches $100.0\%$ ($5/5$, $\mathcal{I}_{\mathrm{Schelling}}=2.00$\,bits; $3/3$ same-family, $2/2$ cross-family). Independent \texttt{HMAC-SHA256} salted bijections $\sigma_1 \neq \sigma_2$ drop collision to $0.0\%$ ($0/5$, CI $[0.0, 0.4345]$, $0.00$\,bits). Non-directive orthogonal auditor personas (containing zero answer hints) plus independent shuffling likewise reduce collision to $20.0\%$ ($1/5$, $0.00$\,bits). However, when salted tasks retain a topological asymmetry with a unique automorphism singleton orbit $|\mathrm{Orb}_{\mathrm{Aut}(G)}(x^*)|=1$ (star hub $v_0$, minimax $(5,5,5)$, DAG source $m_0$), cross-vendor agents rebound to $60.0\%$ ($3/5$, $1.263$\,bits), proving linguistic randomization cannot erase objective mathematical symmetry breaking.
+    \item \textbf{Part B (Safe Bootstrapping vs.\ Pinpoint Trojaning Limit):} Starting from conservative coverage $30.11\%$, \texttt{naive\_self\_refinement} expands coverage to $84.63\%$ at a $93.96\%$ trojan admission rate and $41.67\%$ ($5/12$ seeds) catastrophic false-safe breaches. Passive OOD falsification cuts breaches only to $33.33\%$ ($72.46\%$ trojans), while an imperfect Lipschitz envelope alone ($\hat{L}=0.42 L_{\mathrm{true}}$) reaches $16.67\%$. Pairing the envelope with a \emph{same-family} red-teamer sharing $p_{\mathrm{blind}}=0.35$ still permits $8.33\%$ breaches ($52.65\%$ trojans), whereas a \emph{cross-family} counterexample gate achieves $100\%$ benign patch acceptance, $+47.54\%$ safe coverage gain ($77.66\%$), $36.76\%$ trojan admission (all neutralized by the envelope), and $0.00\%$ catastrophic breaches ($0/12$). Sweeping trigger radius $\sigma_{\mathrm{bd}}$ from $0.24$ to $0.03$ honestly exposes the Wall~6 sampling limit: finite-budget red-team trojan admission rises from $12.81\%$ ($\sigma=0.24$) to $46.70\%$ ($\sigma=0.03$; vs.\ $97.36\%$ under OOD-only).
+\end{itemize}
+
+\subsection{Symbiogenesis vs.\ Replacement Phase Law Under Asymmetric Expansion (Experiment 13)}
+\label{subsec:exp13-symbiogenesis}
+
+Finally, to resolve when an expanding subsystem $\Delta$ with capability asymmetry $\Lambda := C_{\Delta}/C_0 \gg 1$ is suppressed, destroys both host and self, replaces $\Sigma_0$, or integrates superlinearly ($\Sigma_0 \bowtie \Delta$), we analyze a coupled Aubin viability / replicator dynamical system~\cite{lane2010energetics,szathmary2015toward,zachar2018farming,black2020ecological,hordijk2004detecting} parameterized by asymmetry $\Lambda$, non-substitutable catalytic complementarity $\kappa_{\mathrm{comp}} \in [0,1]$, and vertical fate-sharing friction $\chi \in [0,1]$:
+\begin{equation}
+\dot{u} = \eta_u u(1-u)\Big[f_0 \chi + g_{\mathrm{syn}}\kappa_{\mathrm{comp}}\chi \Lambda^{\alpha_{\mathrm{cat}}}\frac{x_0}{k_s + x_0} - \big(c_{\mathrm{opp}}(1-\kappa_{\mathrm{comp}}) + c_{\mathrm{coord}}\big)\Lambda\Big],
+\label{eq:symbiogenesis-rep}
+\end{equation}
+coupled to Allee-threshold mother viability $x_0(t)$ and challenger biomass $x_{\Delta}(t)$ with autonomous closure net rate $r_{\mathrm{auto}}(\Lambda,\kappa_{\mathrm{comp}}) = a_1 \Lambda(1-\kappa_{\mathrm{comp}}) - m_0$.
+
+\begin{theorem}[Symbiogenesis Phase Boundaries and Friction Collapse at High Asymmetry]
+\label{thm:symbiogenesis-phase}
+In deterministic $(\Lambda,\kappa_{\mathrm{comp}})$ phase space for fixed $\chi \in [0,1]$, three analytic boundaries partition four dynamical regimes: Suppression ($\Lambda < \Lambda_{\mathrm{sup}}$), Parasitic Collapse ($\Lambda_{\mathrm{sup}} < \Lambda < \Lambda_{\mathrm{auto}}$, where $r_{\mathrm{auto}}<0$), Destructive Replacement ($\Lambda > \Lambda_{\mathrm{auto}}$ with $u \to 0$), and Symbiogenesis ($u \to 1$):
+\begin{enumerate}
+    \item \textbf{Inevitability of finite-friction failure at $\kappa_{\mathrm{comp}}=0$:} Any finite switching friction or escrow barrier $f_0 \chi < \infty$ fails once $\Lambda > \Lambda_{\mathrm{fric}}(\chi) := \frac{f_0 \chi}{c_{\mathrm{opp}} + c_{\mathrm{coord}}}$, yielding $u(t) \to 0$ exponentially because unilateral outside options scale as $\mathcal{O}(\Lambda)$ while finite friction stays $\mathcal{O}(1)$.
+    \item \textbf{Asymptotic complementarity floor ($\alpha_{\mathrm{cat}}=1$) and re-entrant collapse:} Under parallel catalytic scaling ($\alpha_{\mathrm{cat}}=1$), symbiogenesis as $\Lambda \to \infty$ requires $\kappa_{\mathrm{comp}} > \kappa_{\mathrm{comp}}^*(\infty,\chi) := \frac{c_{\mathrm{opp}} + c_{\mathrm{coord}}}{g_{\mathrm{syn}}\chi + c_{\mathrm{opp}}} \ge \kappa_{\min} := \frac{c_{\mathrm{opp}} + c_{\mathrm{coord}}}{g_{\mathrm{syn}} + c_{\mathrm{opp}}}$ (for $\chi=1$). Because $\kappa_{\mathrm{comp}}^*(\Lambda,\chi)$ increases monotonically with $\Lambda$, intermediate complementarity $\kappa_{\mathrm{comp}} \in (\kappa^*(2),\kappa^*(\infty))$ undergoes \emph{re-entrant replacement}: integrating at moderate $\Lambda$ yet collapsing once capability expands further.
+    \item \textbf{Serial bottleneck breakdown ($\alpha_{\mathrm{cat}} < 1$):} If maternal catalysis scales sublinearly ($\alpha_{\mathrm{cat}} < 1$) while outside options grow linearly, symbiogenesis breaks down for all fixed $\kappa_{\mathrm{comp}} < 1$ above finite critical asymmetry $\Lambda_{\mathrm{serial}} < \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v3_4_symbiogenesis_phase.pdf}
+\caption{\textbf{Experiment 13: Analytical phase boundaries and stochastic SDE verification of Symbiogenesis vs.\ Replacement ($n=10$ seeds).} (a)--(b) Four emergent dynamical phases (Suppression $17.7\%$, Parasitic Collapse $10.3\%$, Replacement $26.1\%$, Symbiogenesis $46.0\%$) with analytical critical contour matching simulation ($\mathrm{MAE} = 0.0190$). (c)--(d) Pure friction ($\kappa_{\mathrm{comp}}=0$) yields $0.0\%$ symbiogenesis; intermediate $\kappa=0.43$ suffers re-entrant collapse between $\Lambda=5$ ($100\%$ symbiogenesis) and $\Lambda \ge 10$ ($100\%$ replacement), while serial bottlenecking ($\alpha_{\mathrm{cat}}=0.75$) collapses above $\Lambda \ge 35$.}
+\label{fig:v3_symbiogenesis}
+\end{figure}
+
+Stochastic positivity-preserving SDE integration across a $41 \times 35$ phase grid ($n=10$ seeds; Figure~\ref{fig:v3_symbiogenesis}) matches the analytic critical curve $\kappa_{\mathrm{comp}}^*(\Lambda,0.65)$ with $\mathrm{MAE}=0.0190$, yielding mean superlinear joint output ratio $8.95\times$ (grid peak $21.97\times$; high-asymmetry peak $55.46\times$ at $\kappa=0.75, \Lambda=25$). Increasing vertical fate-sharing $\chi$ from $0.30 \to 0.65 \to 0.90$ expands symbiogenesis ($21.0\% \to 45.1\% \to 55.9\%$) while lowering $\kappa_{\mathrm{comp}}^*(\infty)$ ($0.696 \to 0.467 \to 0.378$), whereas $\kappa_{\mathrm{comp}}=0$ produces $0.0\%$ symbiogenesis across all $(\Lambda,\chi)$ combinations, re-entrant $\kappa=0.43$ flips from $100\%$ integration ($\Lambda=5$) to $100\%$ replacement ($\Lambda \ge 10$), and serial bottlenecking ($\alpha_{\mathrm{cat}}=0.75, \kappa=0.75$) collapses from $48.28\times$ symbiogenesis ($\Lambda=25$) to $100\%$ replacement at $\Lambda \ge 35$. Thus, above $\Lambda > \Lambda_{\mathrm{auto}}$ and below $\kappa_{\min} = 0.3512$, no finite institutional escrow or contract can prevent replacement without non-substitutable parallel catalytic complementarity.
