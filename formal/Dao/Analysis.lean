@@ -17,6 +17,7 @@ import Dao.Analysis.QuotientLaw
 import Dao.Analysis.QuotientRollout
 import Dao.Analysis.SurgicalQuotient
 import Dao.Analysis.CommutantDrain
+import Dao.Analysis.AdaptiveQuotientRollout
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -68,4 +69,9 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   `surgicalQuotientExistsIff`, tight at `ε = 1/2` (`modularSurgicalQuotientOfTvLtHalf`).
 - `Dao.Analysis.CommutantDrain`: the environment reset as a fibre split of the local partial trace;
   no local certificate for the environment witness (`commutantDrainNoLocalCert`).
+- `Dao.Analysis.AdaptiveQuotientRollout`: time-varying open-loop action sequences, deterministic
+  and stochastic Markov feedback policies, history-dependent adaptive macro policies (`T * ε`
+  joint trajectory and terminal TV bounds), fiber-peeking counterexample
+  (`microAdaptivePolicyBreaksMacroBound`), and computable `F5` rational bridge
+  (`ratEpsQuotientAdaptiveCheckSound`).
 -/
