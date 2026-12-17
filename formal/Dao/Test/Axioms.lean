@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `43` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `42` core theory submodules, excluding `Dao.Core.Meta`) plus the `14`
+Enforces the `0`-axiom `Init`-only contract across all `45` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `44` core theory submodules, excluding `Dao.Core.Meta`) plus the `14`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
@@ -1556,6 +1556,55 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert
 
+-- `Dao.Core.OperatorGenesis` (zero-axiom `Init`-only `#print axioms #[]`)
+/-- info: 'Dao.Core.OperatorGenesis.sameIffAllWordObsEq' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.sameIffAllWordObsEq
+
+/-- info: 'Dao.Core.OperatorGenesis.sameRefutesAllWordProbes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.sameRefutesAllWordProbes
+
+/-- info: 'Dao.Core.OperatorGenesis.probeOfDistinguishingWord' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.probeOfDistinguishingWord
+
+/-- info: 'Dao.Core.OperatorGenesis.wordProbeSepRefutesSame' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.wordProbeSepRefutesSame
+
+/-- info: 'Dao.Core.OperatorGenesis.wordProbeDrivesEndogenousGenesis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.wordProbeDrivesEndogenousGenesis
+
+/-- info: 'Dao.Core.OperatorGenesis.macroRepeatExactReplay' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.macroRepeatExactReplay
+
+/-- info: 'Dao.Core.OperatorGenesis.macroRepeatStepSavings' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.macroRepeatStepSavings
+
+/-- info: 'Dao.Core.OperatorGenesis.unitLengthMacroFailsLeverage' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.unitLengthMacroFailsLeverage
+
+/-- info: 'Dao.Core.OperatorGenesis.destructiveProbeVsRecoveredProbeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.destructiveProbeVsRecoveredProbeWitness
+
+/-- info: 'Dao.Core.OperatorGenesis.recursiveHorizonLiftWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.recursiveHorizonLiftWitness
+
+/-- info: 'Dao.Core.OperatorGenesis.serialTranscriptPigeonholeSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.serialTranscriptPigeonholeSplit
+
+/-- info: 'Dao.Core.OperatorGenesis.anchorMentionForcesAxisAgreement' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.anchorMentionForcesAxisAgreement
+
+/-- info: 'Dao.Core.OperatorGenesis.fullAnchorWordSynchronizesAllAxes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.fullAnchorWordSynchronizesAllAxes
+
+/-- info: 'Dao.Core.OperatorGenesis.omittedAxisPreservesOrthogonalSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.omittedAxisPreservesOrthogonalSplit
+
+/-- info: 'Dao.Core.OperatorGenesis.ungroundedPermutationSymmetryWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.ungroundedPermutationSymmetryWall
+
+/-- info: 'Dao.Core.OperatorGenesis.externalJointClashBreaksPermutationSymmetry' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.OperatorGenesis.externalJointClashBreaksPermutationSymmetry
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -2994,6 +3043,7 @@ run_cmd do
     `Dao.Core.SerialStream,
     `Dao.Core.CrossModelTransfer,
     `Dao.Core.DynamicWriteGraph,
+    `Dao.Core.OperatorGenesis,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
