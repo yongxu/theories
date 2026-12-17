@@ -10,6 +10,7 @@ import Dao.Analysis.ActionValue
 import Dao.Analysis.Blackwell
 import Dao.Analysis.Synthesis
 import Dao.Alignment.CoAlignment
+import Dao.Alignment.DecentralizedPersistence
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 
@@ -36,6 +37,9 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
    (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
    `winnerTakeAllBootstrapBreak`). A later execution cost can change what
    a population report must preserve (`Punishment.allCostsIff`).
+7. Unbounded `Classical.choice` equivalence for dynamic rectangular permission closure
+   (`classicalPointwiseNonemptyIffDynamicStateRect`): bridges `PointwiseNonemptyDynamicRect`
+   and `DynamicStateRectCompat` for arbitrary action types without bundling `PolicyInPerm`.
 -/
 
 namespace Dao.Alignment.CoGovernance
@@ -986,5 +990,35 @@ theorem sampledInsideIff (p : WellMixedPunishParams) (d z x : X → ℝ)
     exact (sub_pos.mp gt).le
 
 end Punishment
+
+/-! ## 7. Unbounded `Classical.choice` Bridge for Pointwise-Nonempty Dynamic Rectangles -/
+
+section ClassicalDynamicRect
+
+open Dao.Core.Handoff (Range)
+open Dao.Alignment.DecentralizedPersistence
+
+/-- Explicit `Classical.choice` selector instantiating `DecentralizedPersistence.ChoiceSelector`
+for arbitrary index and action types (`[propext, Classical.choice, Quot.sound]`). -/
+noncomputable def classicalChoiceSelector.{w, v} (I : Type w) (ActI : I → Type v) :
+    ChoiceSelector I ActI where
+  choose _ _ hEx := Classical.choose hEx
+  chooseSpec _ _ hEx := Classical.choose_spec hEx
+
+/-- **Classical Equivalence for Pointwise-Nonempty Dynamic Rectangular Closure
+(`classicalPointwiseNonemptyIffDynamicStateRect`):**
+Under `Classical.choice` (`[propext, Classical.choice, Quot.sound]`), unbundled
+`PointwiseNonemptyDynamicRect` (`∀ i h, ∃ ai, Perm i h ai`) is equivalent to constructive
+`DynamicStateRectCompat` for arbitrary action types `ActI`. (For finite decidable action spaces
+such as `Bool` and `Fin`, `DecentralizedPersistence` already proves the equivalence in `#[]`.) -/
+theorem classicalPointwiseNonemptyIffDynamicStateRect.{u, w, v, y, z}
+    {S : Type u} {I : Type w} {ActI : I → Type v} {ObsI : I → Type y} {PubObs : Type z}
+    (plant : MultiAgentPlant S I ActI ObsI PubObs)
+    (R_st : TrackedState S I ObsI PubObs → (∀ i, ActI i) → Prop)
+    (X₀ : Range (TrackedState S I ObsI PubObs)) :
+    PointwiseNonemptyDynamicRect plant R_st X₀ ↔ DynamicStateRectCompat plant R_st X₀ :=
+  pointwiseNonemptyIffDynamicStateRectOfSelector plant R_st X₀ (classicalChoiceSelector I ActI)
+
+end ClassicalDynamicRect
 
 end Dao.Alignment.CoGovernance
