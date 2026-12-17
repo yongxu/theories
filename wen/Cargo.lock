@@ -159,6 +159,7 @@ version = "0.1.0"
 dependencies = [
  "daoli-wen-dong",
  "daoli-wen-li",
+ "daoli-wen-referee",
  "daoli-wen-skin",
  "daoli-wen-ti",
 ]

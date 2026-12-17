@@ -25,11 +25,16 @@
 
 extern crate alloc;
 
+pub mod evolve;
 pub mod focusing;
 pub mod genesis;
 pub mod reality;
+pub mod receipt_io;
 pub mod stream;
 
+pub use evolve::{
+    evolve_on_collision, EvolutionOutcome, EvolutionProposal, EvolutionRecord, EvolveError,
+};
 pub use focusing::{
     check_bandwidth_capacity, check_prior_handshake, prior_hash_of_items, AlphabetSymmetry,
     CoordFocusAgent, CutPermit, FocusVerdict, GroundingGate,
@@ -40,6 +45,11 @@ pub use genesis::{
 };
 pub use reality::{
     EmpiricalReceipt, GroundedStore, GroundedVerdict, RealityError, ReceiptFailure,
+};
+pub use receipt_io::{
+    parse_alt_entries, parse_exact_rational, parse_hex_32, parse_quad_draft_json,
+    parse_receipt_json, prior_hash_from_label, DraftIntakeError, ParsedReceipt, QuadDraft,
+    ReceiptParseError,
 };
 pub use stream::{
     CoverPatch, CoverSite, CutRecord, ScopeError, ScopedCharts, SerialTurn, StreamVerdict,
