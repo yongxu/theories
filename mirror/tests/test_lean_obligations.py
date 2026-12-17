@@ -1262,42 +1262,32 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-07",
-                "Dao.Core.Arithmetic",
-                "Dao.Core.Arithmetic.addRightCancel",
+                "Dao.Test.Axioms",
+                "Dao.Test.Axioms.auditSweep",
                 AutoPolicy(),
                 _decl(
-                    decl_name="Dao.Core.Arithmetic.addRightCancel",
-                    type_head="Eq",
-                    binders=[
-                        {"index": 0, "fvarId": "_u.1", "name": "a", "binderInfo": "explicit",
-                         "isInstImplicit": False, "isHigherOrderArrow": False,
-                         "typePretty": "Nat"},
-                        {"index": 1, "fvarId": "_u.2", "name": "b", "binderInfo": "explicit",
-                         "isInstImplicit": False, "isHigherOrderArrow": False,
-                         "typePretty": "Nat"},
-                        {"index": 2, "fvarId": "_u.3", "name": "c", "binderInfo": "explicit",
-                         "isInstImplicit": False, "isHigherOrderArrow": False,
-                         "typePretty": "Nat"},
-                    ],
-                    concl_used=["_u.1", "_u.2", "_u.3"],
-                    value_used=["_u.1", "_u.2", "_u.3"],
+                    decl_name="Dao.Test.Axioms.auditSweep",
+                    decl_kind="def",
+                    type_head="Prop",
+                    binders=[],
+                    concl_used=[],
+                    value_used=[],
                 ),
             ),
         )
 
         lean_build_root = REPO_ROOT / "formal" / ".lake" / "build" / "lib" / "lean"
-        new_benign_fps = 0
-        total_delta_fps = 0
+        uniform_new_benign_fps = 0
+        scoped_new_benign_fps = 0
+        scoped_total_delta_fps = 0
+        uniform_policy = AutoPolicy()
         for cid, mod_name, decl_name, pol, fallback_decl in specs:
             olean_path = lean_build_root / Path(*mod_name.split(".")).with_suffix(".olean")
             src_rel = cases_by_id[cid]["source_anchor"].split("#", 1)[0].removeprefix("HEAD:")
             src_path = REPO_ROOT / src_rel
             self.assertTrue(src_path.is_file(), f"missing source anchor for {cid}: {src_path}")
             sd = compute_source_digest(src_path.read_text(encoding="utf-8"))
-            if mod_name in (
-                "Dao.Alignment.TR2SplitBridge",
-                "Dao.Core.JointKernel",
-            ) and olean_path.is_file():
+            if mod_name != "Dao.Test.Axioms" and olean_path.is_file():
                 manifest = derive_manifest_from_lean(module=mod_name, decl_name=decl_name)
                 manifest = replace(manifest, source_digest=sd)
                 manifest = replace(manifest, manifest_sha256=sha256_json(manifest._body_dict()))
@@ -1329,6 +1319,27 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
                 actual_state_digest=sha256_json(actual), domain_digest=dom.digest(),
                 unit="lean_decl", window="HEAD",
             )
+
+            # 1. Single uniform AutoPolicy() across all 7 cases (no per-case tuning)
+            v_uniform = evaluate_delta_phi_min(
+                target_id=f"{cid}-uniform",
+                manifest=manifest,
+                receipts=(rec_ev, rec_act),
+                domain=dom,
+                actual_state=actual,
+                seq_now=10,
+                expected_unit="lean_decl",
+                expected_window="HEAD",
+                policy=uniform_policy,
+            )
+            self.assertFalse(
+                v_uniform.delta_phi_unique_block,
+                f"{cid} uniform new FP: {v_uniform.delta_phi_only_reasons}",
+            )
+            if v_uniform.delta_phi_unique_block:
+                uniform_new_benign_fps += 1
+
+            # 2. Scoped standing-theorem policy (polymorphic arrows / Mathlib axioms)
             verdict = evaluate_delta_phi_min(
                 target_id=cid,
                 manifest=manifest,
@@ -1345,13 +1356,14 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
                 verdict.delta_phi_passed, f"{cid} delta: {verdict.delta_phi_verdict.reasons}"
             )
             if verdict.delta_phi_unique_block:
-                new_benign_fps += 1
+                scoped_new_benign_fps += 1
             if not verdict.delta_phi_passed:
-                total_delta_fps += 1
+                scoped_total_delta_fps += 1
 
-        self.assertLessEqual(new_benign_fps, 1)
-        self.assertEqual(new_benign_fps, 0)
-        self.assertEqual(total_delta_fps, 0)
+        self.assertEqual(uniform_new_benign_fps, 0)
+        self.assertLessEqual(scoped_new_benign_fps, 1)
+        self.assertEqual(scoped_new_benign_fps, 0)
+        self.assertEqual(scoped_total_delta_fps, 0)
 
 
 class AstHygieneTests(unittest.TestCase):
