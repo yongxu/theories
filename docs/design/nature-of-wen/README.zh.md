@@ -113,12 +113,14 @@
 
 沿着当前的探究方向，接下来最值得直接追问的三个问题是：
 
-1. **最小数学结构与现有框架的对照：**  
-   若要把「境 + 1D 串行算子流 + 换行收口 + 商压缩/粘合」写成一个干净的最小数学模型，它与仓库中 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) 已提出的 `境 Γ ⊢ 路 p ：结论 C` 哪些部分已经重合，哪些动力学维度尚未被纳入（例如：动态聚焦过程、局部坐标卡压栈与收口、词表/算子随现实摩擦的反向改写）？
-2. **「演化回来」的微观机制：**  
-   一次现实撞墙（旧覆盖粘不上）究竟是如何**催生出一个真正的新字/新算子**，而不是只在旧词空间里做繁琐的补丁拼接？
-3. **收缩性同步的条件：**  
-   并非所有串行流都能把不同起点的读者拉到一起——一段文需要满足什么结构条件，才具有「把异构初始境压向公共交集」的**聚焦与同步能力**，而不至于越说越散？
+1. **最小数学结构与现有框架的对照（已收口）：**  
+   见 [`01`](01-minimal-math-model.zh.md)、[`10`](10-conclusions-and-native-wen.zh.md)、[`26`](26-blueprint-v5-final.zh.md) 与 [`35`](35-option-b-convergence.zh.md)，已完成原生六器官划分与 `Option B` 收敛。
+2. **「演化回来」的无神谕微观机制（已在 [`OperatorGenesis.lean`](../../../formal/Dao/Core/OperatorGenesis.lean) + [`37`](37-deep-theory-genesis-and-focusing.zh.md) 闭合）：**  
+   证毕动作词探针等价于 `Continuation.Same` 上限、驱动内生开维、`EarnsCoalescence` 拒绝零杠杆别名及 depth-4 宏升维，并于 [`exp_theory`](exp_theory/RESULTS.zh.md) E1 验证（`M_Genesis` `3/3` 分离、`prod_traps = 0`、`EnvC/D` 诚实退回）。
+3. **高维多主体 1D 聚焦条件与接地壁垒（已在 [`OperatorGenesis.lean`](../../../formal/Dao/Core/OperatorGenesis.lean) + [`37`](37-deep-theory-genesis-and-focusing.zh.md) 闭合）：**  
+   证毕串行容量下界 $B^T < |R|$ 鸽笼劈裂、$d$ 维 `CoordFocusAgent` 全轴聚焦 vs 缺轴正交残裂，及纯 `文 → 文` 置换对称墙破壁定理，并于 E2 验证（`R5` `180/180` vs `R1` `0/180`、`R2` `83/180`、`R3` `54/180`、`R4` `5/180`）。
+
+> **现状总判：** 主线理论骨架（`01..06` + `Dao.Core.OperatorGenesis` + `exp_theory` + [`37`](37-deep-theory-genesis-and-focusing.zh.md)）已闭合 §五 所列三大核心命题并附清晰边界（见 `37 §四`），已具备进入原生 `M0` 最小构造阶段的完整理论地基。
 
 ---
 
@@ -180,3 +182,5 @@
 | [`34-option-a-plus-astra-audit.zh.md`](34-option-a-plus-astra-audit.zh.md) | **Option A+ 独立红队审计（Astra High）** | `cx -m astra -e high --fresh`（`01a2843e`，`535s`）+ 全量聚焦实测裁定 **`HOLD`**（`5 FIXED / 8 PARTIAL / 4 OPEN`）：V5 `P0-05`/`P2-01` 与 `exp_d/runner.py` 合成 Lean 已修，`cutover_verify` `14/14 PASS`；`PhiExport` 分支证明/`abbrev`/`let rec`、`exp_b2` 正例错绑与 `slot_ref=""` 漏驳、`exp_d/arms.py` `RefResolver` 仍未闭合，`S2-A` 撤回为 `UNVERIFIED`，`S2-B: TRIGGERED`（`M_AUDIT` 待实测） |
 | [`35-option-b-convergence.zh.md`](35-option-b-convergence.zh.md) | **Option B 收敛架构与瘦身 `ΔΦ` 综合报告** | 确立 **Option B（`PhiExport.lean` + 硬化 `D-Ledger`）**为现行基准主干，瘦身 `ΔΦ`（`d_phi.py`，`450 M_LOC`）作待 `M_AUDIT` 终裁的可选插件；`exp_b2` 实测 `36/36` 全匹配 + `14/14` 单测 `OK`，View A（`48/35` / `322/163`）与 View B（`272/129` / `2576/1011`）均未触发 `S2-B`（`S2-A: CLEARED`，`M_AUDIT` 待实测 `PENDING_REAL_HUMAN_TIMING`） |
 | [`36-dual-track-astra-audit.zh.md`](36-dual-track-astra-audit.zh.md) | **双轨收敛独立红队终审（`ASTRA_SKIPPED_QUOTA_PAUSE` · `fresh-ro-auditor` + 实盘复核）** | **`ASTRA_SKIPPED_QUOTA_PAUSE`** + **`CLAUDE_CLI_BLOCKED_BILLING`**（均已按规避让）；全新只读节点 `fresh-ro-auditor`（默认型号，零改零跑）+ 8 项聚焦实测全 `0`（`cutover_verify` `14/14 PASS`、`exp_c` `59/59 PASS`、`exp_b2` `36/36` & `14/14`、`exp_d` `17/17`）：`34` 项收敛为 **`11 FIXED / 6 PARTIAL / 0 OPEN`**；裁决 **`exp_c` `PASS`**、**Option B `CONDITIONAL-PASS`**、**瘦身 `ΔΦ` `HOLD`**（待补未入表槽位 `999` 校验、`DomainAnchor` 语义、`PhiExport#L402` 结论归约与 `M_AUDIT`）、**`exp_d` 解冻 `HOLD`**（`freeze_cutoff_t.py` 仍锁 `exp_b` 且 `schema.py` 裸路径可绕过 `HEAD` 排除） |
+| [`exp_theory/RESULTS.zh.md`](exp_theory/RESULTS.zh.md) | **Exp E1/E2 · 无神谕生成与高维 1D 聚焦可证伪实证** | 纯 stdlib + `Fraction`（AST 强制零 `states`/`unsafe_states` 偷看、E2 独立随机初态、零 `float`/裸 `assert`）：E1 `M_Genesis` `3/3 (100.0%)` 分离（`disc=2`, `prod=0`, `1/2` 步数压缩, `EnvC/D` `REQUIRES_EXOGENOUS_SENSOR`）；E2 `R5` `180/180 (100.0%)` vs `R1` `0/180`、`R2` `83/180`、`R3` `54/180`（`9` 格 `B^(T*-1) < 2^d`）、`R4` `5/180`；`unittest 6/6 OK` |
+| [`37-deep-theory-genesis-and-focusing.zh.md`](37-deep-theory-genesis-and-focusing.zh.md) | **原问深水区阶段收口：无神谕算子生成与高维 1D 聚焦** | 对接 [`OperatorGenesis.lean`](../../../formal/Dao/Core/OperatorGenesis.lean)（`0` 公理 `Init`-only `16` 条 `#print axioms #[]` 定理）与 [`exp_theory/RESULTS.zh.md`](exp_theory/RESULTS.zh.md)，阶段闭合 §五 三问，确立 `M0` 最小三项硬契约、诚实边界与只读红队 `CONDITIONAL-PASS → P1 全修复` 回执 |
