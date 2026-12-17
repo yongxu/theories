@@ -7,7 +7,7 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在本地聚焦构建（`Dao.Core.OperatorGenesis` / `Dao.Core` / `Dao.Alignment.VerdictKernel` / `Dao.Alignment` / `Dao.Test.Axioms` `3450 jobs` 全通过；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `63 jobs` 全通过）直接核验全绿：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在本地聚焦构建（`Dao.Core.OperatorGenesis` / `Dao.Core` / `Dao.Alignment.VerdictKernel` / `Dao.Alignment` / `Dao.Test.Axioms` `3450 jobs` 全通过；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `64 jobs` 全通过）直接核验全绿：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
