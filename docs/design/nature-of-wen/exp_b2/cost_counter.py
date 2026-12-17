@@ -364,65 +364,78 @@ def compute_stop2_metrics(
     spec_phi_lean = count_lean_spec_complexity(phi_export_lean)
 
     target_funcs = {
-        "T-B1": (("build_ledger_tb1",), ("build_phi_tb1",)),
-        "T-B2": (("build_ledger_tb2",), ("build_phi_tb2",)),
-        "T-B3": (("build_ledger_tb3",), ("build_phi_tb3",)),
+        "T-B1": (("_tb1_bindings", "build_ledger_tb1"), ("build_phi_tb1",)),
+        "T-B2": (("_tb2_bindings", "build_ledger_tb2"), ("build_phi_tb2",)),
+        "T-B3": (("_tb3_bindings", "build_ledger_tb3"), ("build_phi_tb3",)),
     }
     per_target: dict[str, dict[str, Any]] = {}
-    t_loc_ledger = 0
-    t_loc_phi = 0
-    t_spec_ledger = 0
-    t_spec_phi = 0
+    t_loc_ledger, t_loc_phi_inc, t_spec_ledger, t_spec_phi_inc = 0, 0, 0, 0
     for tid, (l_fns, p_fns) in target_funcs.items():
         l_loc = count_functions_m_loc(targets_py, l_fns).m_loc
-        p_loc = count_functions_m_loc(targets_py, p_fns).m_loc
+        p_inc_loc = count_functions_m_loc(targets_py, p_fns).m_loc
         l_kv = count_spec_leaf_units(ledger_specs[tid])
-        p_kv = count_spec_leaf_units(phi_specs[tid])
+        p_inc_kv = count_spec_leaf_units(phi_specs[tid])
         l_spec = l_loc + l_kv
-        p_spec = p_loc + p_kv
+        p_tot_loc = l_loc + p_inc_loc
+        p_tot_spec = l_spec + p_inc_loc + p_inc_kv
         t_loc_ledger += l_loc
-        t_loc_phi += p_loc
+        t_loc_phi_inc += p_inc_loc
         t_spec_ledger += l_spec
-        t_spec_phi += p_spec
+        t_spec_phi_inc += p_inc_loc + p_inc_kv
         per_target[tid] = {
             "m_loc_ledger": l_loc,
-            "m_loc_phi": p_loc,
-            "r_loc": Fraction(p_loc, max(1, l_loc)),
+            "m_loc_phi_inc": p_inc_loc,
+            "m_loc_phi": p_tot_loc,
+            "r_loc": Fraction(p_tot_loc, max(1, l_loc)),
             "m_spec_ledger": l_spec,
-            "m_spec_phi": p_spec,
-            "r_spec": Fraction(p_spec, max(1, l_spec)),
+            "m_spec_phi_inc": p_inc_loc + p_inc_kv,
+            "m_spec_phi": p_tot_spec,
+            "r_spec": Fraction(p_tot_spec, max(1, l_spec)),
         }
 
-    phi_eng_loc = loc_phi_py.m_loc + loc_phi_lean.m_loc
-    r_loc_engine = Fraction(phi_eng_loc, loc_ledger.m_loc)
-    r_loc_with_common = Fraction(
-        loc_common.m_loc + phi_eng_loc,
-        loc_common.m_loc + loc_ledger.m_loc,
-    )
-    r_loc_full = Fraction(
-        loc_common.m_loc + phi_eng_loc + t_loc_phi,
-        loc_common.m_loc + loc_ledger.m_loc + t_loc_ledger,
-    )
+    t_loc_phi_tot = t_loc_ledger + t_loc_phi_inc
+    t_spec_phi_tot = t_spec_ledger + t_spec_phi_inc
+    targets_py_total = count_python_m_loc(targets_py).m_loc
 
-    phi_eng_rules = spec_phi_py["rule_units"] + spec_phi_lean["rule_units"]
-    r_spec_engine = Fraction(phi_eng_rules, spec_ledger["rule_units"])
-    r_spec_targets = Fraction(t_spec_phi, t_spec_ledger)
-    r_spec_combined = Fraction(
-        phi_eng_rules + t_spec_phi,
-        spec_ledger["rule_units"] + t_spec_ledger,
-    )
-    r_spec_with_common = Fraction(
-        spec_common["rule_units"] + phi_eng_rules + t_spec_phi,
-        spec_common["rule_units"] + spec_ledger["rule_units"] + t_spec_ledger,
-    )
+    # View A (27 §3 Additive Rubric): shared common.py + PhiExport.lean in both arms
+    loc_base_a = loc_common.m_loc + loc_phi_lean.m_loc
+    loc_ledger_a = loc_base_a + loc_ledger.m_loc + t_loc_ledger
+    loc_phi_a = loc_base_a + loc_ledger.m_loc + loc_phi_py.m_loc + t_loc_phi_tot
+    r_loc_view_a = Fraction(loc_phi_a, loc_ledger_a)
 
-    primary_r_loc = r_loc_engine
-    primary_r_spec = r_spec_combined
-    two_over_3_engine = (primary_r_loc > Fraction(3, 1)) and (primary_r_spec > Fraction(3, 1))
-    two_over_3_with_common = (r_loc_with_common > Fraction(3, 1)) and (
-        r_spec_with_common > Fraction(3, 1)
+    spec_base_a = spec_common["rule_units"] + spec_phi_lean["rule_units"]
+    spec_ledger_a = spec_base_a + spec_ledger["rule_units"] + t_spec_ledger
+    spec_phi_a = (
+        spec_base_a + spec_ledger["rule_units"] + spec_phi_py["rule_units"] + t_spec_phi_tot
     )
-    max_r_audit = min(Fraction(3, 1), Fraction(9, 1) - primary_r_loc - primary_r_spec)
+    r_spec_view_a = Fraction(spec_phi_a, spec_ledger_a)
+
+    # View B (Strict Worst-Case): 100% of PhiExport.lean charged solely to D-Phi
+    loc_ledger_b = loc_common.m_loc + loc_ledger.m_loc + t_loc_ledger
+    loc_phi_b = loc_ledger_b + loc_phi_py.m_loc + loc_phi_lean.m_loc + t_loc_phi_inc
+    r_loc_view_b = Fraction(loc_phi_b, loc_ledger_b)
+
+    spec_ledger_b = spec_common["rule_units"] + spec_ledger["rule_units"] + t_spec_ledger
+    spec_phi_b = (
+        spec_ledger_b + spec_phi_py["rule_units"] + spec_phi_lean["rule_units"] + t_spec_phi_inc
+    )
+    r_spec_view_b = Fraction(spec_phi_b, spec_ledger_b)
+
+    # Engine-only worst-case & marginal ΔΦ ratios
+    r_loc_engine_worst = Fraction(
+        loc_ledger.m_loc + loc_phi_py.m_loc + loc_phi_lean.m_loc, loc_ledger.m_loc,
+    )
+    r_spec_engine_worst = Fraction(
+        spec_ledger["rule_units"] + spec_phi_py["rule_units"] + spec_phi_lean["rule_units"],
+        spec_ledger["rule_units"],
+    )
+    r_loc_delta_phi = Fraction(loc_phi_py.m_loc, loc_ledger.m_loc)
+    r_spec_delta_phi = Fraction(spec_phi_py["rule_units"], spec_ledger["rule_units"])
+
+    s2b_view_a = (r_loc_view_a > Fraction(3, 1)) and (r_spec_view_a > Fraction(3, 1))
+    s2b_view_b = (r_loc_view_b > Fraction(3, 1)) and (r_spec_view_b > Fraction(3, 1))
+    ceil_view_a = min(Fraction(3, 1), Fraction(9, 1) - r_loc_view_a - r_spec_view_a)
+    ceil_view_b = min(Fraction(3, 1), Fraction(9, 1) - r_loc_view_b - r_spec_view_b)
 
     return {
         "common": {
@@ -434,33 +447,45 @@ def compute_stop2_metrics(
             "d_ledger_py_m_loc": loc_ledger.m_loc,
             "d_phi_py_m_loc": loc_phi_py.m_loc,
             "phi_export_lean_m_loc": loc_phi_lean.m_loc,
-            "d_phi_engine_m_loc": phi_eng_loc,
             "d_ledger_rule_units": spec_ledger["rule_units"],
             "d_phi_py_rule_units": spec_phi_py["rule_units"],
             "phi_export_lean_rule_units": spec_phi_lean["rule_units"],
-            "d_phi_engine_rule_units": phi_eng_rules,
             "d_ledger_ast_nodes": spec_ledger["ast_nodes"],
             "d_phi_py_ast_nodes": spec_phi_py["ast_nodes"],
             "phi_export_lean_decls": spec_phi_lean["decls"],
             "phi_export_lean_branches": spec_phi_lean["branches"],
             "phi_export_lean_json_keys": spec_phi_lean["json_keys"],
+            "targets_py_total_m_loc": targets_py_total,
+            "targets_ledger_m_loc": t_loc_ledger,
+            "targets_phi_inc_m_loc": t_loc_phi_inc,
+            "targets_phi_tot_m_loc": t_loc_phi_tot,
         },
         "per_target": per_target,
         "totals": {
-            "r_loc_engine": r_loc_engine,
-            "r_loc_with_common": r_loc_with_common,
-            "r_loc_full": r_loc_full,
-            "r_spec_engine": r_spec_engine,
-            "r_spec_targets": r_spec_targets,
-            "r_spec_combined": r_spec_combined,
-            "r_spec_with_common": r_spec_with_common,
+            "m_loc_ledger_view_a": loc_ledger_a,
+            "m_loc_phi_view_a": loc_phi_a,
+            "r_loc_view_a": r_loc_view_a,
+            "m_spec_ledger_view_a": spec_ledger_a,
+            "m_spec_phi_view_a": spec_phi_a,
+            "r_spec_view_a": r_spec_view_a,
+            "s2b_view_a_two_over_3x": s2b_view_a,
+            "algebraic_r_audit_ceiling_view_a": ceil_view_a,
+            "m_loc_ledger_view_b": loc_ledger_b,
+            "m_loc_phi_view_b": loc_phi_b,
+            "r_loc_view_b": r_loc_view_b,
+            "m_spec_ledger_view_b": spec_ledger_b,
+            "m_spec_phi_view_b": spec_phi_b,
+            "r_spec_view_b": r_spec_view_b,
+            "s2b_view_b_two_over_3x": s2b_view_b,
+            "algebraic_r_audit_ceiling_view_b": ceil_view_b,
+            "r_loc_engine_worst": r_loc_engine_worst,
+            "r_spec_engine_worst": r_spec_engine_worst,
+            "r_loc_delta_phi": r_loc_delta_phi,
+            "r_spec_delta_phi": r_spec_delta_phi,
             "m_audit_ledger": "PENDING_REAL_HUMAN_TIMING",
             "m_audit_phi": "PENDING_REAL_HUMAN_TIMING",
             "r_audit": "PENDING_REAL_HUMAN_TIMING",
             "r_comp": "PENDING_R_AUDIT",
-            "two_metrics_over_3x_engine": two_over_3_engine,
-            "two_metrics_over_3x_with_common": two_over_3_with_common,
-            "stop2_s2b_triggered": two_over_3_engine or two_over_3_with_common,
-            "algebraic_r_audit_ceiling_for_3x": max_r_audit,
+            "stop2_s2b_triggered": s2b_view_a or s2b_view_b,
         },
     }

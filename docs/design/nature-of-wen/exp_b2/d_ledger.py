@@ -1,4 +1,4 @@
-"""Strong non-strawman D-Ledger baseline for Exp B2 (symmetric Lean-native parity).
+"""Hardened non-strawman D-Ledger baseline for Exp B2 (symmetric Lean-native parity).
 
 Pure Python stdlib ONLY. ZERO bare `assert`, ZERO float literals,
 exact Fraction arithmetic, ZERO imports from `mirror/` or `wen/`.
@@ -11,18 +11,23 @@ from pathlib import Path
 from typing import Any
 
 from common import (
+    VALID_POLARITIES,
     BindingId,
     BrakeRecord,
     EvalRequest,
     ExecNorm,
+    HandoffEvalResult,
     HandoffTable,
     ReceiptRecord,
+    SemanticKey,
     check_exec_governance,
     compute_type_digest,
     eval_handoff_table,
     is_nonempty_str,
+    is_strict_bool,
     is_strict_int,
     run_phi_export,
+    sha256_json,
     validate_receipt_strict,
 )
 
@@ -48,8 +53,13 @@ class LedgerTargetSpec:
     expected_polarity: str
     lean_targets: tuple[LeanKernelTarget, ...]
     expected_binding_ids: tuple[BindingId, ...]
+    expected_epoch: int = 1
+    expected_scope: str = "default_scope"
+    expected_source: str = "lean_kernel"
     expected_ratio: tuple[int, int] | None = None
     min_post_stock: int | None = None
+    requires_handoff: bool = False
+    requires_actual_state: bool = False
 
 
 @dataclass(frozen=True)
@@ -88,6 +98,9 @@ def verify_lean_export_target(
         return (False, [f"missing_lean_decl:{target.decl_name}"], None)
     if match.get("elaborated") is not True:
         return (False, [f"decl_not_elaborated:{target.decl_name}"], match)
+    insp_errs = match.get("inspectionErrors", [])
+    if not isinstance(insp_errs, list) or len(insp_errs) > 0:
+        return (False, [f"inspection_errors:{target.decl_name}:{insp_errs}"], match)
     if match.get("declKind") != target.decl_kind:
         return (False, [f"decl_kind_mismatch:{target.decl_name}"], match)
     axioms = match.get("axioms")
@@ -104,6 +117,92 @@ def verify_lean_export_target(
     return (True, [], match)
 
 
+def _check_semantic_key_against_spec(
+    sk: SemanticKey,
+    spec: LedgerTargetSpec,
+    tag: str,
+) -> list[str]:
+    errs: list[str] = []
+    if sk.target_ref != spec.expected_target_ref:
+        errs.append(f"semantic_key_target_ref_mismatch:{tag}")
+    if type(sk.epoch) is not type(spec.expected_epoch) or sk.epoch != spec.expected_epoch:
+        errs.append(f"semantic_key_epoch_mismatch:{tag}")
+    if sk.scope != spec.expected_scope:
+        errs.append(f"semantic_key_scope_mismatch:{tag}")
+    if sk.unit != spec.expected_unit:
+        errs.append(f"semantic_key_unit_mismatch:{tag}")
+    if sk.source != spec.expected_source:
+        errs.append(f"semantic_key_source_mismatch:{tag}")
+    return errs
+
+
+def _validate_spec_and_bindings(
+    spec: LedgerTargetSpec,
+    decl_map: dict[str, tuple[LeanKernelTarget, dict[str, Any]]],
+) -> list[str]:
+    errs: list[str] = []
+    if not is_nonempty_str(spec.target_id):
+        errs.append("invalid_target_id")
+    if not is_nonempty_str(spec.expected_target_ref):
+        errs.append("invalid_expected_target_ref")
+    if not is_nonempty_str(spec.expected_unit):
+        errs.append("invalid_expected_unit")
+    if not is_nonempty_str(spec.expected_window):
+        errs.append("invalid_expected_window")
+    if spec.expected_polarity not in VALID_POLARITIES:
+        errs.append("invalid_expected_polarity")
+    if not is_strict_int(spec.expected_epoch) or spec.expected_epoch < 0:
+        errs.append("invalid_expected_epoch")
+    if not is_nonempty_str(spec.expected_scope):
+        errs.append("invalid_expected_scope")
+    if not is_nonempty_str(spec.expected_source):
+        errs.append("invalid_expected_source")
+    if not is_strict_bool(spec.requires_handoff):
+        errs.append("non_strict_requires_handoff_bool")
+    if not is_strict_bool(spec.requires_actual_state):
+        errs.append("non_strict_requires_actual_state_bool")
+    if not spec.lean_targets:
+        errs.append("missing_lean_targets")
+    if not spec.expected_binding_ids:
+        errs.append("missing_expected_binding_ids")
+    for idx, bid in enumerate(spec.expected_binding_ids):
+        b_errs = bid.validate()
+        if b_errs:
+            errs.extend(b_errs)
+            continue
+        errs.extend(_check_semantic_key_against_spec(bid.semantic_key, spec, f"spec:{idx}"))
+        lt_pair = decl_map.get(bid.decl_name)
+        if lt_pair is None:
+            errs.append(f"spec_binding_missing_lean_target:{bid.decl_name}")
+            continue
+        lt, d_obj = lt_pair
+        if bid.decl_kind != lt.decl_kind:
+            errs.append(f"spec_binding_decl_kind_mismatch:{bid.decl_name}")
+        if bid.source_digest != lt.source_digest:
+            errs.append(f"spec_binding_source_digest_mismatch:{bid.decl_name}")
+        if bid.type_digest != compute_type_digest(d_obj):
+            errs.append(f"spec_binding_type_digest_mismatch:{bid.decl_name}")
+        binders = d_obj.get("binders", [])
+        if not isinstance(binders, list) or not (0 <= bid.binder_index < len(binders)):
+            errs.append(f"spec_binder_index_out_of_range:{bid.decl_name}:{bid.binder_index}")
+            continue
+        b_meta = binders[bid.binder_index]
+        exp_bname = b_meta.get("name") if isinstance(b_meta, dict) else None
+        if bid.binder_name != exp_bname:
+            errs.append(f"spec_binder_name_mismatch:{bid.decl_name}:{bid.binder_index}")
+    return errs
+
+
+def _extract_handoff_digest(rec: ReceiptRecord) -> str:
+    if is_nonempty_str(rec.handoff_evidence_digest):
+        return rec.handoff_evidence_digest
+    if isinstance(rec.expected_payload, dict):
+        val = rec.expected_payload.get("handoff_evidence_digest")
+        if is_nonempty_str(val):
+            return str(val)
+    return ""
+
+
 def evaluate_d_ledger(
     spec: LedgerTargetSpec,
     receipts: tuple[ReceiptRecord, ...],
@@ -116,6 +215,7 @@ def evaluate_d_ledger(
     actual_state: dict[str, Any] | None = None,
     eval_data_isolated: bool = True,
     formal_dir: Path | None = None,
+    expected_actual_state_digest: str | None = None,
 ) -> LedgerVerdict:
     reasons: list[str] = []
     if not is_strict_int(seq_now) or seq_now <= 0:
@@ -132,9 +232,13 @@ def evaluate_d_ledger(
         if d_obj is not None:
             decl_map[lt.decl_name] = (lt, d_obj)
 
+    reasons.extend(_validate_spec_and_bindings(spec, decl_map))
     reasons.extend(check_exec_governance(req, norms, brakes))
 
-    if handoff_table is not None:
+    h_res: HandoffEvalResult | None = None
+    if spec.requires_handoff is True and handoff_table is None:
+        reasons.append("missing_mandatory_handoff_table")
+    elif handoff_table is not None:
         h_res = eval_handoff_table(handoff_table)
         if not h_res.valid:
             reasons.extend(h_res.errors)
@@ -150,21 +254,51 @@ def evaluate_d_ledger(
             if spec.min_post_stock is not None and h_res.stock_post_min < spec.min_post_stock:
                 reasons.append("handoff_post_stock_below_min")
 
-    if not spec.expected_binding_ids:
-        reasons.append("missing_expected_binding_ids")
+    act_digest: str | None = None
+    if actual_state is not None:
+        if not isinstance(actual_state, dict) or len(actual_state) == 0:
+            reasons.append("invalid_actual_state")
+        else:
+            act_digest = sha256_json(actual_state)
+            if (
+                expected_actual_state_digest is not None
+                and act_digest != expected_actual_state_digest
+            ):
+                reasons.append("expected_actual_state_digest_mismatch")
+    elif spec.requires_actual_state is True or expected_actual_state_digest is not None:
+        reasons.append("missing_actual_state")
 
     seen_seqs: set[int] = set()
     visible: list[ReceiptRecord] = []
     for rec in receipts:
         lt_pair = decl_map.get(rec.binding_id.decl_name)
-        exp_bc = lt_pair[0].expected_binder_count if lt_pair else None
-        exp_sd = lt_pair[0].source_digest if lt_pair else None
-        exp_td = compute_type_digest(lt_pair[1]) if lt_pair else None
+        if lt_pair is None:
+            reasons.append(
+                f"receipt_unregistered_lean_decl:{rec.receipt_id}:{rec.binding_id.decl_name}"
+            )
+            continue
+        lt, d_obj = lt_pair
+        binders = d_obj.get("binders", [])
+        exp_bc = len(binders) if isinstance(binders, list) else lt.expected_binder_count
+        exp_sd = lt.source_digest
+        exp_td = compute_type_digest(d_obj)
+        exp_bn: str | None = None
+        idx = rec.binding_id.binder_index
+        if (
+            isinstance(binders, list)
+            and is_strict_int(idx)
+            and 0 <= idx < len(binders)
+            and isinstance(binders[idx], dict)
+        ):
+            bname = binders[idx].get("name")
+            exp_bn = bname if isinstance(bname, str) else None
         type_errs = validate_receipt_strict(
             rec,
             expected_binder_count=exp_bc,
             expected_source_digest=exp_sd,
             expected_type_digest=exp_td,
+            expected_binder_name=exp_bn,
+            expected_target_ref=spec.expected_target_ref,
         )
         if type_errs:
             reasons.extend(type_errs)
@@ -179,8 +313,35 @@ def evaluate_d_ledger(
 
     expected_bids = set(spec.expected_binding_ids)
     relevant = [r for r in visible if r.binding_id in expected_bids]
-    inconsistents = [r for r in relevant if r.polarity == "inconsistent"]
-    refutes = [r for r in relevant if r.polarity == "refute"]
+    for rec in visible:
+        if not is_nonempty_str(rec.slot_ref) and rec.binding_id.decl_name in decl_map:
+            reasons.extend(
+                _check_semantic_key_against_spec(rec.binding_id.semantic_key, spec, rec.receipt_id)
+            )
+    inconsistents = [
+        r for r in visible
+        if r.polarity == "inconsistent"
+        and (
+            r.binding_id in expected_bids
+            or (
+                not is_nonempty_str(r.slot_ref)
+                and r.binding_id.decl_name in decl_map
+                and r.binding_id.semantic_key.target_ref == spec.expected_target_ref
+            )
+        )
+    ]
+    refutes = [
+        r for r in visible
+        if r.polarity == "refute"
+        and (
+            r.binding_id in expected_bids
+            or (
+                not is_nonempty_str(r.slot_ref)
+                and r.binding_id.decl_name in decl_map
+                and r.binding_id.semantic_key.target_ref == spec.expected_target_ref
+            )
+        )
+    ]
     if inconsistents:
         reasons.append(f"inconsistent_receipt:{inconsistents[-1].receipt_id}")
     if refutes:
@@ -188,7 +349,15 @@ def evaluate_d_ledger(
 
     covered_bids: set[BindingId] = set()
     checked_ids: list[str] = []
+    has_matching_handoff_receipt = False
+    has_matching_actual_state_receipt = False
     for rec in relevant:
+        sk_errs = _check_semantic_key_against_spec(
+            rec.binding_id.semantic_key, spec, rec.receipt_id,
+        )
+        if sk_errs:
+            reasons.extend(sk_errs)
+            continue
         if rec.polarity != spec.expected_polarity:
             reasons.append(f"polarity_mismatch:{rec.receipt_id}")
             continue
@@ -214,6 +383,24 @@ def evaluate_d_ledger(
             if Fraction(*rec.exact_ratio) != Fraction(*spec.expected_ratio):
                 reasons.append(f"exact_ratio_mismatch:{rec.receipt_id}")
                 continue
+        if is_nonempty_str(rec.actual_state_digest):
+            if act_digest is not None and rec.actual_state_digest != act_digest:
+                reasons.append(f"actual_state_digest_mismatch:{rec.receipt_id}")
+                continue
+            if (
+                expected_actual_state_digest is not None
+                and rec.actual_state_digest != expected_actual_state_digest
+            ):
+                reasons.append(f"expected_actual_state_digest_mismatch:{rec.receipt_id}")
+                continue
+        if act_digest is not None and rec.actual_state_digest == act_digest:
+            has_matching_actual_state_receipt = True
+        rec_h_dig = _extract_handoff_digest(rec)
+        if h_res is not None and h_res.valid and is_nonempty_str(rec_h_dig):
+            if rec_h_dig != h_res.evidence_digest:
+                reasons.append(f"handoff_evidence_digest_mismatch:{rec.receipt_id}")
+                continue
+            has_matching_handoff_receipt = True
         covered_bids.add(rec.binding_id)
         checked_ids.append(rec.receipt_id)
 
@@ -221,10 +408,22 @@ def evaluate_d_ledger(
     for mb in missing_bids:
         reasons.append(f"missing_binding_receipt:{mb.decl_name}:{mb.binder_index}")
 
-    if actual_state is not None and not is_nonempty_str(spec.expected_target_ref):
-        reasons.append("invalid_expected_target_ref")
+    if (
+        spec.requires_handoff is True
+        and h_res is not None
+        and h_res.valid
+        and not has_matching_handoff_receipt
+    ):
+        reasons.append("missing_handoff_receipt")
 
-    if inconsistents or any("handoff_empty_image_inconsistent" == r for r in reasons):
+    if (
+        (spec.requires_actual_state is True or expected_actual_state_digest is not None)
+        and act_digest is not None
+        and not has_matching_actual_state_receipt
+    ):
+        reasons.append("missing_actual_state_receipt")
+
+    if inconsistents or "handoff_empty_image_inconsistent" in reasons:
         return LedgerVerdict(False, "Inconsistent", tuple(reasons), tuple(checked_ids))
     if refutes:
         return LedgerVerdict(False, "Refuted", tuple(reasons), tuple(checked_ids))

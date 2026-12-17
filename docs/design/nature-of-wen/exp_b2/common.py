@@ -5,7 +5,7 @@ exact Fraction arithmetic, ZERO imports from `mirror/` or `wen/`.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction
 import hashlib
 import json
@@ -44,6 +44,21 @@ def is_nonempty_str(val: Any) -> bool:
     return isinstance(val, str) and len(val.strip()) > 0
 
 
+def strict_member(val: Any, allowed: Any) -> bool:
+    if isinstance(allowed, (str, bytes)):
+        return type(val) is type(allowed) and val in allowed
+    if not isinstance(allowed, (tuple, list, set, frozenset)):
+        return False
+    val_is_bool = is_strict_bool(val)
+    for item in allowed:
+        if val_is_bool or is_strict_bool(item):
+            if type(val) is type(item) and val == item:
+                return True
+        elif val == item:
+            return True
+    return False
+
+
 def canonical_json_bytes(obj: Any) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode(
         "utf-8"
@@ -80,12 +95,23 @@ def compute_type_digest(decl_data: dict[str, Any]) -> str:
         for b in binders
         if isinstance(b, dict)
     ]
+    raw_field_types = decl_data.get("structureFieldTypes", [])
+    norm_field_types = [
+        {
+            "name": ft.get("name"),
+            "typePretty": ft.get("typePretty"),
+        }
+        for ft in raw_field_types
+        if isinstance(ft, dict)
+    ]
     payload = {
         "declName": decl_data.get("declName"),
         "declKind": decl_data.get("declKind"),
         "typeHead": decl_data.get("typeHead"),
+        "conclusionPretty": decl_data.get("conclusionPretty"),
         "axioms": sorted(decl_data.get("axioms", [])),
         "structureFields": list(decl_data.get("structureFields", [])),
+        "structureFieldTypes": norm_field_types,
         "binders": norm_binders,
     }
     return sha256_json(payload)
@@ -108,25 +134,108 @@ def compute_evidence_digest(target: str, payload: dict[str, Any]) -> str:
 
 
 @dataclass(frozen=True)
+class SemanticKey:
+    target_ref: str
+    epoch: int
+    role: str
+    scope: str
+    unit: str
+    source: str
+    slot_ty: str
+
+    def as_tuple(self) -> tuple[str, int, str, str, str, str, str]:
+        return (
+            self.target_ref,
+            self.epoch,
+            self.role,
+            self.scope,
+            self.unit,
+            self.source,
+            self.slot_ty,
+        )
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, SemanticKey):
+            return NotImplemented
+        if type(self.epoch) is not type(other.epoch):
+            return False
+        return self.as_tuple() == other.as_tuple()
+
+    def __hash__(self) -> int:
+        return hash((type(self.epoch), self.as_tuple()))
+
+    def validate(self) -> list[str]:
+        errs: list[str] = []
+        if not is_nonempty_str(self.target_ref):
+            errs.append("semantic_key_invalid_target_ref")
+        if not is_strict_int(self.epoch) or self.epoch < 0:
+            errs.append("semantic_key_invalid_epoch")
+        if not is_nonempty_str(self.role):
+            errs.append("semantic_key_invalid_role")
+        if not is_nonempty_str(self.scope):
+            errs.append("semantic_key_invalid_scope")
+        if not is_nonempty_str(self.unit):
+            errs.append("semantic_key_invalid_unit")
+        if not is_nonempty_str(self.source):
+            errs.append("semantic_key_invalid_source")
+        if not is_nonempty_str(self.slot_ty):
+            errs.append("semantic_key_invalid_slot_ty")
+        return errs
+
+
+@dataclass(frozen=True)
 class BindingId:
     module: str
     decl_name: str
     decl_kind: str
     binder_index: int
-    fvar_id: str
+    binder_name: str
     source_digest: str
     type_digest: str
+    semantic_key: SemanticKey
+    fvar_id: str = field(default="", compare=False)
 
-    def as_tuple(self) -> tuple[str, str, str, int, str, str, str]:
+    def as_tuple(
+        self,
+    ) -> tuple[
+        str, str, str, int, str, str, str, tuple[str, int, str, str, str, str, str],
+    ]:
+        sk_tup = (
+            self.semantic_key.as_tuple()
+            if isinstance(self.semantic_key, SemanticKey)
+            else (str(self.semantic_key), -1, "", "", "", "", "")
+        )
         return (
             self.module,
             self.decl_name,
             self.decl_kind,
             self.binder_index,
-            self.fvar_id,
+            self.binder_name,
             self.source_digest,
             self.type_digest,
+            sk_tup,
         )
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, BindingId):
+            return NotImplemented
+        if type(self.binder_index) is not type(other.binder_index):
+            return False
+        if (
+            isinstance(self.semantic_key, SemanticKey)
+            and isinstance(other.semantic_key, SemanticKey)
+            and type(self.semantic_key.epoch) is not type(other.semantic_key.epoch)
+        ):
+            return False
+        return self.as_tuple() == other.as_tuple()
+
+    def __hash__(self) -> int:
+        sk_epoch_ty = (
+            type(self.semantic_key.epoch)
+            if isinstance(self.semantic_key, SemanticKey)
+            else type(None)
+        )
+        return hash((type(self.binder_index), sk_epoch_ty, self.as_tuple()))
 
     def validate(self) -> list[str]:
         errs: list[str] = []
@@ -138,12 +247,16 @@ class BindingId:
             errs.append("binding_invalid_decl_kind")
         if not is_strict_int(self.binder_index) or self.binder_index < 0:
             errs.append("binding_invalid_binder_index")
-        if not is_nonempty_str(self.fvar_id):
-            errs.append("binding_invalid_fvar_id")
+        if not is_nonempty_str(self.binder_name):
+            errs.append("binding_invalid_binder_name")
         if not is_nonempty_str(self.source_digest) or len(self.source_digest) != 64:
             errs.append("binding_invalid_source_digest")
         if not is_nonempty_str(self.type_digest) or len(self.type_digest) != 64:
             errs.append("binding_invalid_type_digest")
+        if not isinstance(self.semantic_key, SemanticKey):
+            errs.append("binding_invalid_semantic_key")
+        else:
+            errs.extend(self.semantic_key.validate())
         return errs
 
 
@@ -175,6 +288,7 @@ class ReceiptRecord:
     exact_ratio: tuple[int, int] | None = None
     actual_state_digest: str = ""
     domain_digest: str = ""
+    handoff_evidence_digest: str = ""
 
 
 @dataclass(frozen=True)
@@ -329,6 +443,11 @@ def validate_receipt_strict(
     expected_binder_count: int | None = None,
     expected_source_digest: str | None = None,
     expected_type_digest: str | None = None,
+    expected_binder_name: str | None = None,
+    expected_target_ref: str | None = None,
+    expected_payload: dict[str, Any] | None = None,
+    expected_payload_digest: str | None = None,
+    expected_evidence_digest: str | None = None,
 ) -> list[str]:
     errs: list[str] = []
     if not is_nonempty_str(rec.receipt_id):
@@ -340,13 +459,59 @@ def validate_receipt_strict(
         errs.append(f"invalid_target:{rec.receipt_id}")
     if rec.target != rec.binding_id.decl_name:
         errs.append(f"target_decl_mismatch:{rec.receipt_id}")
-    expected_ev = compute_evidence_digest(rec.target, rec.expected_payload)
-    if rec.evidence_digest != expected_ev:
-        errs.append(f"evidence_digest_spoof_or_mismatch:{rec.receipt_id}")
+    if not isinstance(rec.expected_payload, dict) or len(rec.expected_payload) == 0:
+        errs.append(f"invalid_or_empty_expected_payload:{rec.receipt_id}")
+    else:
+        expected_ev = compute_evidence_digest(rec.target, rec.expected_payload)
+        if rec.evidence_digest != expected_ev:
+            errs.append(f"evidence_digest_spoof_or_mismatch:{rec.receipt_id}")
+        if (
+            is_nonempty_str(rec.handoff_evidence_digest)
+            and "handoff_evidence_digest" in rec.expected_payload
+            and rec.expected_payload.get("handoff_evidence_digest") != rec.handoff_evidence_digest
+        ):
+            errs.append(f"handoff_payload_digest_mismatch:{rec.receipt_id}")
+    if expected_target_ref is not None:
+        if (
+            isinstance(rec.binding_id.semantic_key, SemanticKey)
+            and rec.binding_id.semantic_key.target_ref != expected_target_ref
+        ):
+            errs.append(f"semantic_target_ref_mismatch:{rec.receipt_id}")
+        if (
+            isinstance(rec.expected_payload, dict)
+            and "target_ref" in rec.expected_payload
+            and rec.expected_payload.get("target_ref") != expected_target_ref
+        ):
+            errs.append(f"payload_target_ref_mismatch:{rec.receipt_id}")
+    if expected_payload is not None and rec.expected_payload != expected_payload:
+        errs.append(f"expected_payload_mismatch:{rec.receipt_id}")
+    if expected_payload_digest is not None:
+        if (
+            not isinstance(rec.expected_payload, dict)
+            or sha256_json(rec.expected_payload) != expected_payload_digest
+        ):
+            errs.append(f"expected_payload_digest_mismatch:{rec.receipt_id}")
+    if expected_evidence_digest is not None and rec.evidence_digest != expected_evidence_digest:
+        errs.append(f"expected_evidence_digest_mismatch:{rec.receipt_id}")
     if not is_strict_int(rec.binder_count) or rec.binder_count < 0:
         errs.append(f"invalid_binder_count:{rec.receipt_id}")
     elif expected_binder_count is not None and rec.binder_count != expected_binder_count:
         errs.append(f"binder_count_parity_mismatch:{rec.receipt_id}")
+    if is_strict_int(rec.binding_id.binder_index):
+        if (
+            is_strict_int(rec.binder_count)
+            and rec.binder_count >= 0
+            and not (0 <= rec.binding_id.binder_index < rec.binder_count)
+        ):
+            errs.append(f"binder_index_out_of_receipt_bounds:{rec.receipt_id}")
+        if (
+            expected_binder_count is not None
+            and is_strict_int(expected_binder_count)
+            and not (0 <= rec.binding_id.binder_index < expected_binder_count)
+        ):
+            errs.append(f"binder_index_out_of_range:{rec.receipt_id}")
+    if expected_binder_name is not None and rec.binding_id.binder_name != expected_binder_name:
+        errs.append(f"binder_name_mismatch:{rec.receipt_id}")
     if expected_source_digest is not None:
         if rec.binding_id.source_digest != expected_source_digest:
             errs.append(f"stale_source_digest:{rec.receipt_id}")

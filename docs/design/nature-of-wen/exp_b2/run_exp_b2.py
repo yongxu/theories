@@ -124,64 +124,90 @@ def main() -> int:
         f"rule_units={cmn['rule_units']}"
     )
     print(
+        f"  Shared/worst PhiExport.lean: M_LOC={eng['phi_export_lean_m_loc']}, "
+        f"rule_units={eng['phi_export_lean_rule_units']}"
+    )
+    print(
         f"  D-Ledger engine (d_ledger.py): M_LOC={eng['d_ledger_py_m_loc']}, "
         f"ast_nodes={eng['d_ledger_ast_nodes']}, rule_units={eng['d_ledger_rule_units']}"
     )
     print(
-        f"  D-Phi engine (d_phi.py + PhiExport.lean): "
-        f"d_phi.py={eng['d_phi_py_m_loc']} + PhiExport.lean={eng['phi_export_lean_m_loc']} "
-        f"= {eng['d_phi_engine_m_loc']} M_LOC | "
-        f"rule_units={eng['d_phi_py_rule_units']}+{eng['phi_export_lean_rule_units']}"
-        f"={eng['d_phi_engine_rule_units']}"
+        f"  ΔΦ additive engine (d_phi.py): M_LOC={eng['d_phi_py_m_loc']}, "
+        f"ast_nodes={eng['d_phi_py_ast_nodes']}, rule_units={eng['d_phi_py_rule_units']}"
+    )
+    print(
+        f"  targets.py total M_LOC={eng['targets_py_total_m_loc']} "
+        f"(builders: ledger={eng['targets_ledger_m_loc']}, "
+        f"phi_inc={eng['targets_phi_inc_m_loc']}, phi_tot={eng['targets_phi_tot_m_loc']})"
     )
     for tid, td in metrics["per_target"].items():
         print(
             f"  {tid}: M_LOC {td['m_loc_ledger']}->{td['m_loc_phi']} "
-            f"(R_LOC={format_fraction(td['r_loc'])}), "
+            f"(+{td['m_loc_phi_inc']}, R_LOC={format_fraction(td['r_loc'])}), "
             f"M_SPEC {td['m_spec_ledger']}->{td['m_spec_phi']} "
             f"(R_SPEC={format_fraction(td['r_spec'])})"
         )
+    print("  --- View A (27 §3 Additive Rubric: shared common + PhiExport in both arms) ---")
     print(
-        f"  R_LOC (engine only: (d_phi+PhiExport)/d_ledger): "
-        f"{format_fraction(tot['r_loc_engine'])}"
+        f"    R_LOC  = {tot['m_loc_phi_view_a']}/{tot['m_loc_ledger_view_a']} = "
+        f"{format_fraction(tot['r_loc_view_a'])}"
     )
     print(
-        f"  R_LOC (with shared common.py):                   "
-        f"{format_fraction(tot['r_loc_with_common'])}"
+        f"    R_SPEC = {tot['m_spec_phi_view_a']}/{tot['m_spec_ledger_view_a']} = "
+        f"{format_fraction(tot['r_spec_view_a'])}"
     )
     print(
-        f"  R_LOC (full with targets + common.py):           "
-        f"{format_fraction(tot['r_loc_full'])}"
+        f"    two_metrics>3x={tot['s2b_view_a_two_over_3x']} | "
+        f"R_AUDIT ceiling={format_fraction(tot['algebraic_r_audit_ceiling_view_a'])}"
+    )
+    print("  --- View B (Strict Worst-Case: 100% PhiExport charged solely to D-Phi) ---")
+    print(
+        f"    R_LOC  = {tot['m_loc_phi_view_b']}/{tot['m_loc_ledger_view_b']} = "
+        f"{format_fraction(tot['r_loc_view_b'])}"
     )
     print(
-        f"  R_SPEC (engine only):                            "
-        f"{format_fraction(tot['r_spec_engine'])}"
+        f"    R_SPEC = {tot['m_spec_phi_view_b']}/{tot['m_spec_ledger_view_b']} = "
+        f"{format_fraction(tot['r_spec_view_b'])}"
     )
     print(
-        f"  R_SPEC (targets only):                           "
-        f"{format_fraction(tot['r_spec_targets'])}"
+        f"    two_metrics>3x={tot['s2b_view_b_two_over_3x']} | "
+        f"R_AUDIT ceiling={format_fraction(tot['algebraic_r_audit_ceiling_view_b'])}"
+    )
+    print("  --- Incremental / Engine-Only Views ---")
+    print(
+        f"    Engine worst (d_ledger+d_phi+PhiExport)/d_ledger: "
+        f"R_LOC={format_fraction(tot['r_loc_engine_worst'])}, "
+        f"R_SPEC={format_fraction(tot['r_spec_engine_worst'])}"
     )
     print(
-        f"  R_SPEC (engine + targets combined):              "
-        f"{format_fraction(tot['r_spec_combined'])}"
+        f"    Marginal ΔΦ (d_phi/d_ledger):                     "
+        f"R_LOC={format_fraction(tot['r_loc_delta_phi'])}, "
+        f"R_SPEC={format_fraction(tot['r_spec_delta_phi'])}"
     )
-    print(
-        f"  R_SPEC (with shared common.py):                  "
-        f"{format_fraction(tot['r_spec_with_common'])}"
-    )
-    print(f"  M_AUDIT / R_AUDIT:                               {tot['r_audit']}")
-    print(
-        f"  Algebraic R_AUDIT ceiling (engine/combined):     "
-        f"{format_fraction(tot['algebraic_r_audit_ceiling_for_3x'])}"
-    )
+    print(f"  M_AUDIT / R_AUDIT: {tot['r_audit']} | R_comp={tot['r_comp']}")
 
     print("\n=== 5. Exp B2 Summary & STOP-2 Gate Verdict ===")
-    s2a_ok = len(unique_captures) >= 1
+    dom_caps = [
+        r.case_id for r in results
+        if r.ledger_passed and not r.phi_passed and r.category == "phi_unique_domain"
+    ]
+    con_caps = [
+        r.case_id for r in results
+        if r.ledger_passed and not r.phi_passed and r.category == "phi_unique_contract"
+    ]
+    file_caps = [
+        r.case_id for r in results
+        if r.ledger_passed and not r.phi_passed and r.category == "lean_file_phi_unique"
+    ]
+    s2a_ok = len(dom_caps) + len(file_caps) >= 1
     s2b_triggered = tot["stop2_s2b_triggered"]
     print(f"  Cases matched: {sum(1 for r in results if r.matched)}/{len(results)}")
     print(f"  Well-typed #[] elaboration policy ok: {elab_policy_ok}")
     print(f"  Parity negatives caught by BOTH ({len(parity_catches)}): {parity_catches}")
-    print(f"  Unique captures D-Phi \\ D-Ledger ({len(unique_captures)}): {unique_captures}")
+    print(f"  Unique captures D-Phi \\ D-Ledger total ({len(unique_captures)}):")
+    print(f"    - Shared-input domain rules ({len(dom_caps)}): {dom_caps}")
+    print(f"    - Kernel ΔΦ proof-cone --file ({len(file_caps)}): {file_caps}")
+    print(f"    - UseDecl/taint contract ({len(con_caps)}): {con_caps}")
     print(f"  STOP-2 S2-A (unique_captures >= 1): {'CLEARED' if s2a_ok else 'TRIGGERED'}")
     s2b_lbl = "TRIGGERED" if s2b_triggered else "NOT_TRIGGERED_YET (PENDING_R_AUDIT)"
     print(f"  STOP-2 S2-B (3x cost gate):         {s2b_lbl}")
