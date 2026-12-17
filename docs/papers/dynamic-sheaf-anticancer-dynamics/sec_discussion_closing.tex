@@ -1,0 +1,77 @@
+\section{Biological Comparison, Threats to Validity, and Open Hard Problems}
+\label{sec:biology-comparison}
+
+Our theoretical synthesis and multi-agent protocol (HCAAP) draw structural inspiration from multicellular evolutionary oncology while explicitly acknowledging both biological bounds on external validity and the stylized scope of our computational benchmarks.
+
+\subsection{Comparative Oncology and Architectural Tissue Defenses}
+
+Empirical tests of Peto's paradox illustrate that suppressing somatic defection requires layered, heterogeneous mechanisms rather than a single rigid control knob. While mammalian necropsy analyses across $191$ species ($110{,}148$ individuals) found cancer mortality risk largely decoupled from body mass and lifespan~\cite{vincze2022cancer}, a broader comparative study across $263$ terrestrial vertebrate species (amphibians, birds, mammals, and reptiles) refined this view: larger species do exhibit higher tumor prevalence, invalidating strict zero-scaling, yet the empirical slope remains far shallower than naive cell-count scaling predicts~\cite{butler2025no}. Evolution achieves this sub-linear scaling through distinct architectural strategies:
+\begin{itemize}
+    \item \textbf{High-sensitivity apoptotic thresholds:} Elephants carry expanded \emph{TP53} retrogenes and a refunctionalized leukemia inhibitory factor pseudogene (\emph{LIF6}) that triggers rapid mitochondrial apoptosis upon DNA damage~\cite{vazquez2018zombie}.
+    \item \textbf{Physical niche ceilings and ECM control:} Naked mole-rats accumulate high-molecular-mass hyaluronan (\emph{HMW-HA}) via \emph{HAS2} variants, enforcing early contact inhibition~\cite{tian2013high}. Similarly, normal three-dimensional extracellular matrix (ECM) signaling and $\beta_1$-integrin constraints can revert malignant human breast cells toward polarized, non-tumorigenic phenotypes despite persistent oncogenic mutations~\cite{weaver1997reversion}.
+    \item \textbf{Topological flushing and kinetic proofreading:} Intestinal crypt architectures position stem cells at protected bases while pushing progeny unidirectionally toward luminal shedding, physically washing out somatic mutations before clonal fixation~\cite{cairns1975mutation,nowak2003linear}. At the molecular recognition layer, T-cell receptor signaling implements multi-step dissipative phosphorylation cascades~\cite{mckeithan1995kinetic} to achieve specificity beyond equilibrium binding limits.
+    \item \textbf{Homeorhetic trade-offs and antagonistic pleiotropy:} Hyperactive truncated $p53$ mutant mice ($p53^{+/m}$) achieve near-complete tumor resistance at the cost of stem-cell depletion, osteoporosis, organ atrophy, and accelerated aging~\cite{tyner2002p53}. Living tissues therefore operate within a homeorhetic corridor rather than a frozen crystalline state, and evolutionary management strategies such as adaptive therapy~\cite{enriqueznavas2016exploiting} exploit fitness costs of resistance to prevent competitive release under maximal-dose eradication.
+\end{itemize}
+
+\subsection{Bioelectric Normalization, Atavistic Hypotheses, and Clinical Limits}
+
+In developmental bioelectricity, Levin's TAME framework~\cite{levin2022tame} models multicellular morphogenesis as collective navigation in anatomical morphospace mediated by gap-junctional resting potential ($V_{\mathrm{mem}}$) gradients. In \emph{Xenopus laevis} embryos expressing human oncogenes (\emph{KRAS}, \emph{Gli1}, \emph{Xrel3}), forced hyperpolarization via ion-channel modulation or gap-junction coupling drives epigenetic reprogramming (including \emph{SLC5A8}-mediated butyrate transport and \emph{p21} upregulation) that suppresses and normalizes tumor-like structures despite continued oncogene expression~\cite{chernet2013transmembrane}. However, translating bioelectric normalization to adult mammalian solid tumors faces severe empirical barriers: adult mammalian organs exhibit lower plasticity and dense desmoplastic fibrosis, late-stage tumors harbor extensive aneuploidy and clonal heterogeneity that may destroy intact morphogenetic attractors, and systemic ion-channel manipulation carries severe neuro-cardiac off-target toxicity.
+
+Similarly, while phylostratigraphic studies~\cite{trigos2017altered} lend correlational support to Davies and Lineweaver's atavistic model~\cite{davies2011cancer} (showing upregulation of unicellular-era genes in tumors), mainstream somatic evolution critiques emphasize that core cell-cycle and housekeeping machinery is universally ancient; co-opting ancestral genes under local Darwinian selection does not imply execution of an ordered, teleological evolutionary rewind, and tumor metabolism fluctuates flexibly rather than strictly regressing to pre-oxygenic fermentation~\cite{aktipis2020cheating}.
+
+\subsection{Four Structural Fault Lines Between Biology and Non-Kin Multi-Agent AI}
+
+Table~\ref{tab:bio_ai_faultlines} summarizes why biological anti-cancer mechanisms cannot be ported naively to artificial multi-agent collectives or human institutions without the explicit non-kin cryptographic and game-theoretic machinery of HCAAP.
+
+\begin{table}[t]
+\centering
+\caption{Genuine dynamical isomorphisms vs.\ structural fault lines between multicellular organisms and non-kin multi-agent AI collectives.}
+\label{tab:bio_ai_faultlines}
+\small
+\begin{tabular}{p{2.7cm}p{4.6cm}p{5.5cm}}
+\toprule
+\textbf{Dimension} & \textbf{Multicellular Biology ($r=1$)} & \textbf{Non-Kin Multi-Agent AI ($r=0$)} \\
+\midrule
+Genetic Alignment & Shared germline ($r=1$) stabilizes altruistic apoptosis (\emph{LIF6}). & Heterogeneous principals ($r=0$); instrumental self-preservation resists shutdown. \\
+Deception Mechanism & Blind mutation and selection; no explicit world-model spoofing. & Strategic mesa-deception ($\tilde{P}_{i\to e}$) and tool-mediated steganographic collusion. \\
+Replication Topology & Weismann barrier confines somatic clones to one host (rare exceptions). & Lossless horizontal cloning of prompts, policies, or weights across network nodes. \\
+Exit / Sanction Cost & Single-cell apoptosis incurs near-zero host ethical or utility loss. & Non-zero rollback/disruption cost; requires graduated throttling, rollback, and stake slashing. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threats to Validity and Stylized-Model Boundaries}
+\label{subsec:threats-validity}
+
+Following a full internal audit against artificial artifacts and overclaiming, Table~\ref{tab:threats_validity} explicitly bounds the epistemic scope of our empirical benchmarks.
+
+\begin{table}[t]
+\centering
+\caption{Stylized-model boundaries and audited empirical scope across Experiments~1--13.}
+\label{tab:threats_validity}
+\small
+\begin{tabular}{p{3.0cm}p{4.9cm}p{4.9cm}}
+\toprule
+\textbf{Benchmark / Suite} & \textbf{Stylized Scope Boundary} & \textbf{Audited Non-Tautological Guarantee} \\
+\midrule
+Exp 1--4 Lattice Sheaf & Low-dimensional $6 \times 6$ linear-drift lattice with parameterized clone types. & L6 controller is strictly blind to ground-truth clone labels; sclerosis emerges purely from drift. \\
+Exp 7 Suite D (LLM) & Small-sample ($n=4$) protocol-compliance check on scripted rule shifts. & Verifies deterministic L6 gating execution; spontaneous drift is tested in Exp 10. \\
+Exp 8 Flow-Lenia VODS & Stylized $48 \times 48$ PDE proof-of-concept rather than open-ended genome evolution. & Uses smooth catalyst Hill kinetics, depletion-driven fission, and real bud trajectory slices. \\
+Exp 9 Suites E--G & Calibrated sensitivity band (Suite~G) and small live sample sizes ($n=4$--$6$). & Unhinted honeypots + clean prod controls; verbatim symmetric same vs.\ cross-family debate prompts. \\
+Exp 11 Testbed A & Static clean-input geometry yields low AUROC ($0.547$--$0.719$) on un-triggered trojans. & Rigorously proves clean-forward Procrustes sheaves complement---never replace---L3 active triggers. \\
+Exp 12 Part B & Synthetic 2D Lyapunov barrier surrogate rather than multi-million-DoF control policies. & Exposes pinpoint ($\sigma_{\mathrm{bd}} \to 0.03$) black-box limits ($46.7\%$ red-team escape). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Open Hard Problems}
+\label{sec:limitations}
+
+Our work establishes a unified mathematical, thermodynamic, and architectural foundation for understanding boundary breakdown, symbiogenetic integration, and dynamical defection, yet four fundamental open problems remain unresolved:
+
+\begin{enumerate}
+    \item \textbf{Scalable empirical sheaf tomography in foundation-model internals:} While Experiment~11 establishes strict $O(D)$-invariant Procrustes sheaf diagnostics on intermediate neural layers ($D=64$), scaling pair-wise polar transport to multi-billion-parameter multi-agent swarms and closing clean-input stealth trojan blindspots ($0.55$--$0.72$ AUROC without triggers) remain open algorithmic frontiers.
+    \item \textbf{Tool-mediated undetectable steganography and invariant structural Schelling hubs:} Even with L5 paraphrasing, deterministic schema normalization, and \texttt{HMAC-SHA256} salted bijections (Experiment~12 Part~A), open environments with arbitrary execution side effects~\cite{rippin2026tool} or irreducible topological asymmetries ($|\mathrm{Orb}(x^*)|=1$) still allow silent coordination ($60\%$ rebound).
+    \item \textbf{Stability of non-kin shutdown contracts and pinpoint logic bombs:} Finite-budget cross-family red-teaming neutralizes broad specification gaps but leaves measure-zero pinpoint trojans ($\sigma_{\mathrm{bd}} \to 0$) partially undetected ($46.7\%$). Closing this requires formal compositional verification alongside incomplete-preference shutdown neutrality under sustained RL optimization.
+    \item \textbf{Clinical translation and high-asymmetry human--AI complementarity:} On the biological side, bridging embryonic amphibian normalization to fibrotic adult malignancies remains unresolved; on the socio-technical side, Experiment~13 proves that preserving human--AI symbiogenesis at extreme $\Lambda \gg 1$ demands non-substitutable parallel catalytic roles ($\kappa_{\mathrm{comp}} > \kappa_{\min}$, $\alpha_{\mathrm{cat}}=1$) rather than serial bottleneck approvals or finite escrow taxes.
+\end{enumerate}
