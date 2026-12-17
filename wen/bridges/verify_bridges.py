@@ -407,6 +407,26 @@ def check_repair_example(formal, toolchain, root, reports):
         fail(f"{src.stem}: expected axiom reports for {required}, got {checked}")
 
 
+def check_shengsheng_example(formal, toolchain, root, reports):
+    """Use the compiled bridges downstream on ShengshengBoundary, outside the bridge ledger."""
+    src = REPO / "wen" / "proofs" / "ShengshengFromWen.lean"
+    roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+    check_dao_fresh(formal, dao_closure(formal, roots))
+    shutil.copyfile(src, root / "WenBridges" / src.name)
+    out = lean(formal, toolchain, root, "WenBridges.ShengshengFromWen", reports)
+    if "shengsheng guard passed" not in out:
+        fail(f"{src.stem}: the guard did not report")
+    checked = check_axiom_lines(src.stem, out)
+    required = ["WenBridges.ShengshengFromWen." + name
+                for name in ("persistentCompatUnfoldFoldFromWen",
+                             "guardZeroDissentWallFromWen",
+                             "landedCatchCoarseSplitFromWen",
+                             "crossedFloorNonTotalizableFromWen",
+                             "crossedRightsCompatNonTotalizableFromWen")]
+    if sorted(checked) != sorted(required):
+        fail(f"{src.stem}: expected axiom reports for {required}, got {checked}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--formal-dir")
@@ -526,6 +546,7 @@ def main():
 
         stable = check_stable_list(records, args.require_fresh)
         check_repair_example(formal, toolchain, root, reports)
+        check_shengsheng_example(formal, toolchain, root, reports)
         ledger = {
             "schema": "wen-bridges-ledger/v3",
             "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",
