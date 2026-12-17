@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`, `NondetSerialSync`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`, `AdaptiveQuotientRollout`), every `0`-axiom domain module
@@ -1638,6 +1638,100 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach
 
+-- `Dao.Core.NondetSerialSync` (strict `#[]` zero-axiom `Init`-only)
+/-- info: 'Dao.Core.NondetSerialSync.allPrefixesImpliesGuard' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.allPrefixesImpliesGuard
+
+/-- info: 'Dao.Core.NondetSerialSync.allPrefixesTraceGuard' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.allPrefixesTraceGuard
+
+/-- info: 'Dao.Core.NondetSerialSync.relSyncedOnIffJointNonVacReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.relSyncedOnIffJointNonVacReset
+
+/-- info: 'Dao.Core.NondetSerialSync.postWordIffExistsTrace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.postWordIffExistsTrace
+
+/-- info: 'Dao.Core.NondetSerialSync.beliefAllPrefixesIffPointwise' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.beliefAllPrefixesIffPointwise
+
+/-- info: 'Dao.Core.NondetSerialSync.beliefResetsOnIffNonVacResetsOn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.beliefResetsOnIffNonVacResetsOn
+
+/-- info: 'Dao.Core.NondetSerialSync.relSyncedOnIffJointBeliefReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.relSyncedOnIffJointBeliefReset
+
+/-- info: 'Dao.Core.NondetSerialSync.detTraceIffFoldl' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.detTraceIffFoldl
+
+/-- info: 'Dao.Core.NondetSerialSync.detNonVacResetsOnIffResetsOn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.detNonVacResetsOnIffResetsOn
+
+/-- info: 'Dao.Core.NondetSerialSync.detRelSyncedOnIffSynced' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.detRelSyncedOnIffSynced
+
+/-- info: 'Dao.Core.NondetSerialSync.adSurjectiveProcessNeverRelSyncs' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.adSurjectiveProcessNeverRelSyncs
+
+/-- info: 'Dao.Core.NondetSerialSync.nondetDeadBranchRefutesNonVacReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.nondetDeadBranchRefutesNonVacReset
+
+/-- info: 'Dao.Core.NondetSerialSync.boundedDomainSyncsWhenGlobalFails' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.boundedDomainSyncsWhenGlobalFails
+
+/-- info: 'Dao.Core.NondetSerialSync.noisyQuotientSyncedIffJointReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.noisyQuotientSyncedIffJointReset
+
+/-- info: 'Dao.Core.NondetSerialSync.irreducibleNoiseRefutesExactSync' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.irreducibleNoiseRefutesExactSync
+
+/-- info: 'Dao.Core.NondetSerialSync.noisyCompatSyncedIffCompatibleCover' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.noisyCompatSyncedIffCompatibleCover
+
+/-- info: 'Dao.Core.NondetSerialSync.toleranceSyncWithoutExactResetWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.toleranceSyncWithoutExactResetWitness
+
+/-- info: 'Dao.Core.NondetSerialSync.timedTraceIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.timedTraceIff
+
+/-- info: 'Dao.Core.NondetSerialSync.timedNonVacResetsOnIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.timedNonVacResetsOnIff
+
+/-- info: 'Dao.Core.NondetSerialSync.timedRelSyncedOnIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.timedRelSyncedOnIff
+
+/-- info: 'Dao.Core.NondetSerialSync.syncAfterDeadlineFailsTimelyGuard' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.syncAfterDeadlineFailsTimelyGuard
+
+/-- info: 'Dao.Core.NondetSerialSync.probeCertifiesSplitIffDisjointSupport' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.probeCertifiesSplitIffDisjointSupport
+
+/-- info: 'Dao.Core.NondetSerialSync.probeSeparatesBoolOfDecidableDisjoint' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.probeSeparatesBoolOfDecidableDisjoint
+
+/-- info: 'Dao.Core.NondetSerialSync.probeSeparatesBoolImpliesDisjoint' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.probeSeparatesBoolImpliesDisjoint
+
+/-- info: 'Dao.Core.NondetSerialSync.preCutProbeResolvesIffShared' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.preCutProbeResolvesIffShared
+
+/-- info: 'Dao.Core.NondetSerialSync.preCutProbeConflictObstruction' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.preCutProbeConflictObstruction
+
+/-- info: 'Dao.Core.NondetSerialSync.preCutProbeResolvesOfDisjointRegimes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.preCutProbeResolvesOfDisjointRegimes
+
+/-- info: 'Dao.Core.NondetSerialSync.handoffCoversTransfersPostRecoverable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.handoffCoversTransfersPostRecoverable
+
+/-- info: 'Dao.Core.NondetSerialSync.noisySurfaceSyncWithHiddenConflictAndTimelyProbeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.noisySurfaceSyncWithHiddenConflictAndTimelyProbeWitness
+
+/-- info: 'Dao.Core.NondetSerialSync.noisyOverlapRefutesProbeExposureAndResolutionWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.noisyOverlapRefutesProbeExposureAndResolutionWitness
+
+/-- info: 'Dao.Core.NondetSerialSync.exposedButLateOrExhaustedProbeRefutesResolutionWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NondetSerialSync.exposedButLateOrExhaustedProbeRefutesResolutionWitness
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -3208,7 +3302,7 @@ run_cmd do
     `Dao.Core.CrossModelResourceControl,
     `Dao.Core.DynamicWriteGraph,
     `Dao.Core.OperatorGenesis,
-    `Dao.Core.CrossModelResourceControl,
+    `Dao.Core.NondetSerialSync,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -3393,6 +3487,7 @@ run_cmd do
     `Dao.Core.CrossModelTransfer,
     `Dao.Core.CrossModelResourceControl,
     `Dao.Core.DynamicWriteGraph,
+    `Dao.Core.NondetSerialSync,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance,
     `Dao.Alignment.VerdictKernel
