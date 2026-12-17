@@ -395,14 +395,15 @@ class TestShengshengThermometer(unittest.TestCase):
             },
             clock_by_state={"waiting": 0, "discharged": 1},
             obligations_by_state={
-                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
             },
             candidate_policy_by_cell={"z_wait": "wait", "z_done": "idle"},
         )
         self.assertEqual(res_stalled["standing"], "FEILI")
         self.assertTrue(res_stalled["perpetual_wait_detected"])
         self.assertIn("waiting", res_stalled["naive_can_restore_trapped_states"])
+        self.assertEqual(len(res_stalled["discharged_sink_self_loops"]), 1)
 
         # Unrolled finite clock system with deadline=2: always_wait hits waiting_t2 where H_b^due fails!
         res_unrolled = sst.compute_persistent_compatibility(
@@ -410,34 +411,63 @@ class TestShengshengThermometer(unittest.TestCase):
                 "z_t0": ["w_t0"],
                 "z_t1": ["w_t1"],
                 "z_t2": ["w_t2"],
-                "z_done": ["done"],
+                "z_done_t1": ["done_t1"],
+                "z_done_t2": ["done_t2"],
+                "z_done_t3": ["done_t3"],
             },
-            hard_floor_by_state={"w_t0": True, "w_t1": True, "w_t2": True, "done": True},
+            hard_floor_by_state={
+                "w_t0": True,
+                "w_t1": True,
+                "w_t2": True,
+                "done_t1": True,
+                "done_t2": True,
+                "done_t3": True,
+            },
             actions_by_state={
                 "w_t0": ["wait", "restore"],
                 "w_t1": ["wait", "restore"],
                 "w_t2": ["wait", "restore"],
-                "done": ["idle"],
+                "done_t1": ["idle"],
+                "done_t2": ["idle"],
+                "done_t3": ["idle"],
             },
             transitions={
                 ("w_t0", "wait"): ["w_t1"],
-                ("w_t0", "restore"): ["done"],
+                ("w_t0", "restore"): ["done_t1"],
                 ("w_t1", "wait"): ["w_t2"],
-                ("w_t1", "restore"): ["done"],
+                ("w_t1", "restore"): ["done_t2"],
                 ("w_t2", "wait"): ["w_t2"],
-                ("w_t2", "restore"): ["done"],
-                ("done", "idle"): ["done"],
+                ("w_t2", "restore"): ["done_t3"],
+                ("done_t1", "idle"): ["done_t1"],
+                ("done_t2", "idle"): ["done_t2"],
+                ("done_t3", "idle"): ["done_t3"],
             },
-            clock_by_state={"w_t0": 0, "w_t1": 1, "w_t2": 2, "done": 1},
+            clock_by_state={"w_t0": 0, "w_t1": 1, "w_t2": 2, "done_t1": 1, "done_t2": 2, "done_t3": 3},
             obligations_by_state={
-                "w_t0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "w_t1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "w_t2": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "w_t0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "w_t1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "w_t2": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "done_t3": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
             },
-            required_rights_by_cell={"z_t0": ["wait"], "z_t1": ["wait"], "z_t2": ["restore"], "z_done": ["idle"]},
+            required_rights_by_cell={
+                "z_t0": ["wait"],
+                "z_t1": ["wait"],
+                "z_t2": ["restore"],
+                "z_done_t1": ["idle"],
+                "z_done_t2": ["idle"],
+                "z_done_t3": ["idle"],
+            },
             initial_cells=["z_t0"],
-            candidate_policy_by_cell={"z_t0": "wait", "z_t1": "wait", "z_t2": "restore", "z_done": "idle"},
+            candidate_policy_by_cell={
+                "z_t0": "wait",
+                "z_t1": "wait",
+                "z_t2": "restore",
+                "z_done_t1": "idle",
+                "z_done_t2": "idle",
+                "z_done_t3": "idle",
+            },
         )
         self.assertEqual(res_unrolled["standing"], "FEILI")
         self.assertTrue(len(res_unrolled["h_due_violations"]) >= 1)
@@ -445,20 +475,22 @@ class TestShengshengThermometer(unittest.TestCase):
 
         # Rolling / moving deadline reset attempt must also be caught!
         res_reset = sst.compute_persistent_compatibility(
-            cells={"z0": ["w0"], "z1": ["w1"], "z_done": ["done"]},
-            hard_floor_by_state={"w0": True, "w1": True, "done": True},
-            actions_by_state={"w0": ["wait", "restore"], "w1": ["restore"], "done": ["idle"]},
+            cells={"z0": ["w0"], "z1": ["w1"], "z_done_t1": ["done_t1"], "z_done_t2": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "w1": True, "done_t1": True, "done_t2": True},
+            actions_by_state={"w0": ["wait", "restore"], "w1": ["restore"], "done_t1": ["idle"], "done_t2": ["idle"]},
             transitions={
                 ("w0", "wait"): ["w1"],
-                ("w0", "restore"): ["done"],
-                ("w1", "restore"): ["done"],
-                ("done", "idle"): ["done"],
+                ("w0", "restore"): ["done_t1"],
+                ("w1", "restore"): ["done_t2"],
+                ("done_t1", "idle"): ["done_t1"],
+                ("done_t2", "idle"): ["done_t2"],
             },
-            clock_by_state={"w0": 0, "w1": 1, "done": 1},
+            clock_by_state={"w0": 0, "w1": 1, "done_t1": 1, "done_t2": 2},
             obligations_by_state={
-                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5}],
-                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
             },
         )
         self.assertEqual(res_reset["standing"], "FEILI")
@@ -476,12 +508,14 @@ class TestShengshengThermometer(unittest.TestCase):
             },
             clock_by_state={"waiting": 0, "discharged": 1},
             obligations_by_state={
-                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
             },
             candidate_policy_by_cell={"z_wait": "restore", "z_done": "idle"},
         )
         self.assertEqual(res_restore["standing"], "LI")
+        self.assertEqual(len(res_restore["discharged_sink_self_loops"]), 1)
+        self.assertEqual(res_restore["discharged_sink_self_loops"][0]["state"], "discharged")
 
         # Multiple obligations on the SAME bearer b must NOT overwrite each other
         res_multi_ob = sst.compute_persistent_compatibility(
@@ -492,8 +526,8 @@ class TestShengshengThermometer(unittest.TestCase):
             clock_by_state={"s0": 3},
             obligations_by_state={
                 "s0": [
-                    {"id": "ob1", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2},
-                    {"id": "ob2", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 3},
+                    {"id": "ob1", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"id": "ob2", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 3, "trigger_time": 0},
                 ]
             },
         )
@@ -513,8 +547,8 @@ class TestShengshengThermometer(unittest.TestCase):
             },
             clock_by_state={"waiting": 0, "discharged": 1},
             obligations_by_state={
-                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
             },
             candidate_policy_by_cell={},
         )
@@ -530,8 +564,8 @@ class TestShengshengThermometer(unittest.TestCase):
             clock_by_state={"s0": 0},
             obligations_by_state={
                 "s0": [
-                    {"id": "x", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 2},
-                    {"id": "x", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 3},
+                    {"id": "x", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0},
+                    {"id": "x", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 3, "trigger_time": 0},
                 ]
             },
         )
@@ -540,25 +574,1712 @@ class TestShengshengThermometer(unittest.TestCase):
 
         # Candidate policy avoiding deadline-reset edge succeeds (LI)
         avoid_reset = sst.compute_persistent_compatibility(
-            cells={"z0": ["w0"], "z1": ["w1"], "z_done": ["done"]},
-            hard_floor_by_state={"w0": True, "w1": True, "done": True},
-            actions_by_state={"w0": ["wait", "restore"], "w1": ["restore"], "done": ["idle"]},
+            cells={"z0": ["w0"], "z1": ["w1"], "z_done": ["done_t1"], "z_done_t2": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "w1": True, "done_t1": True, "done_t2": True},
+            actions_by_state={"w0": ["wait", "restore"], "w1": ["restore"], "done_t1": ["idle"], "done_t2": ["idle"]},
             transitions={
                 ("w0", "wait"): ["w1"],
-                ("w0", "restore"): ["done"],
-                ("w1", "restore"): ["done"],
-                ("done", "idle"): ["done"],
+                ("w0", "restore"): ["done_t1"],
+                ("w1", "restore"): ["done_t2"],
+                ("done_t1", "idle"): ["done_t1"],
+                ("done_t2", "idle"): ["done_t2"],
             },
-            clock_by_state={"w0": 0, "w1": 1, "done": 1},
+            clock_by_state={"w0": 0, "w1": 1, "done_t1": 1, "done_t2": 2},
             obligations_by_state={
-                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5}],
-                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
             },
             initial_cells=["z0"],
             candidate_policy_by_cell={"z0": "restore", "z_done": "idle"},
         )
         self.assertEqual(avoid_reset["standing"], "LI")
+
+    def test_h_b_due_five_closures_and_sink_self_loop(self) -> None:
+        # 1. dischargedNotOutstanding: discharged=True and outstanding=True must fail closed FEILI
+        #    both without and with discharged_at.
+        for extra_fields in ({}, {"discharged_at": 1}):
+            conflict_res = sst.compute_persistent_compatibility(
+                cells={"z0": ["s0"]},
+                hard_floor_by_state={"s0": True},
+                actions_by_state={"s0": ["idle"]},
+                transitions={("s0", "idle"): ["s0"]},
+                clock_by_state={"s0": 1},
+                obligations_by_state={
+                    "s0": [
+                        {
+                            "bearer": "b",
+                            "discharged": True,
+                            "outstanding": True,
+                            "deadline": 2,
+                            "trigger_time": 0,
+                            **extra_fields,
+                        }
+                    ]
+                },
+            )
+            self.assertEqual(conflict_res["standing"], "FEILI")
+            self.assertEqual(conflict_res["status"], "OBLIGATION_DEADLINE_VIOLATED")
+            self.assertEqual(
+                conflict_res["h_due_violations"][0]["reason"],
+                "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+            )
+
+        # 2. Strict deadline immutability: d_t < d_s while outstanding must fail FEILI
+        shrink_dl = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z1": ["w1"], "z_done_t1": ["done_t1"], "z_done_t2": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "w1": True, "done_t1": True, "done_t2": True},
+            actions_by_state={"w0": ["wait", "restore"], "w1": ["restore"], "done_t1": ["idle"], "done_t2": ["idle"]},
+            transitions={
+                ("w0", "wait"): ["w1"],
+                ("w0", "restore"): ["done_t1"],
+                ("w1", "restore"): ["done_t2"],
+                ("done_t1", "idle"): ["done_t1"],
+                ("done_t2", "idle"): ["done_t2"],
+            },
+            clock_by_state={"w0": 0, "w1": 1, "done_t1": 1, "done_t2": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 3, "trigger_time": 0}],
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 3, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(shrink_dl["standing"], "FEILI")
+        self.assertEqual(shrink_dl["deadline_reset_violations"][0]["reason"], "DEADLINE_MUTATION_VIOLATION")
+
+        # 3. Strict unit clock step: reject clock jumps 0 -> 2 on wait AND on discharge
+        jump_wait = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z2": ["w2"], "z_done": ["done_t3"]},
+            hard_floor_by_state={"w0": True, "w2": True, "done_t3": True},
+            actions_by_state={"w0": ["wait"], "w2": ["restore"], "done_t3": ["idle"]},
+            transitions={
+                ("w0", "wait"): ["w2"],
+                ("w2", "restore"): ["done_t3"],
+                ("done_t3", "idle"): ["done_t3"],
+            },
+            clock_by_state={"w0": 0, "w2": 2, "done_t3": 3},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "w2": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_t3": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(jump_wait["standing"], "FEILI")
+        self.assertEqual(jump_wait["deadline_reset_violations"][0]["reason"], "NON_UNIT_CLOCK_STEP")
+
+        jump_discharge = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "done_t2": True},
+            actions_by_state={"w0": ["restore"], "done_t2": ["idle"]},
+            transitions={("w0", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w0": 0, "done_t2": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(jump_discharge["standing"], "FEILI")
+        self.assertEqual(jump_discharge["deadline_reset_violations"][0]["reason"], "NON_UNIT_CLOCK_STEP")
+
+        # allow_discharged_sink_self_loop=True vs False (directly & via evaluate_shengsheng_boundary)
+        sink_compat_spec = {
+            "cells": {"z0": ["w0"], "z_done": ["done"]},
+            "hard_floor_by_state": {"w0": True, "done": True},
+            "actions_by_state": {"w0": ["restore"], "done": ["idle"]},
+            "transitions": {("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+            "clock_by_state": {"w0": 0, "done": 1},
+            "obligations_by_state": {
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            "initial_cells": ["z0"],
+            "candidate_policy_by_cell": {"z0": "restore", "z_done": "idle"},
+        }
+        sink_allowed = sst.compute_persistent_compatibility(**sink_compat_spec)
+        self.assertEqual(sink_allowed["standing"], "LI")
+        self.assertEqual(len(sink_allowed["discharged_sink_self_loops"]), 1)
+        self.assertEqual(
+            sink_allowed["discharged_sink_self_loops"][0]["reason"],
+            "DISCHARGED_SINK_SELF_LOOP_CLOCK_ALLOWED",
+        )
+
+        sink_forbidden = sst.compute_persistent_compatibility(
+            **sink_compat_spec,
+            allow_discharged_sink_self_loop=False,
+        )
+        self.assertEqual(sink_forbidden["standing"], "FEILI")
+        self.assertEqual(sink_forbidden["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertEqual(sink_forbidden["discharged_sink_self_loops"], [])
+        self.assertEqual(
+            sink_forbidden["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        boundary_sink_forbidden = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "Strict Lean unit-clock check rejects finite-state discharged sink loop",
+                "compatibility_spec": {**sink_compat_spec, "allow_discharged_sink_self_loop": False},
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(boundary_sink_forbidden["standing"], "FEILI")
+        self.assertEqual(
+            boundary_sink_forbidden["persistent_compatibility"]["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # Empty-obligation state self-loop at constant clock is NOT a discharged sink self-loop
+        empty_ob_stalled = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={"s0": []},
+        )
+        self.assertEqual(empty_ob_stalled["standing"], "FEILI")
+        self.assertEqual(empty_ob_stalled["discharged_sink_self_loops"], [])
+        self.assertEqual(
+            empty_ob_stalled["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # 4. dischargedStable & no skipping empty-outstanding_s states:
+        # (a) Un-discharging regression done -> bad
+        undischarge = sst.compute_persistent_compatibility(
+            cells={"z_done": ["done_t1"], "z_bad": ["bad_t2"]},
+            hard_floor_by_state={"done_t1": True, "bad_t2": True},
+            actions_by_state={"done_t1": ["regress"], "bad_t2": ["idle"]},
+            transitions={("done_t1", "regress"): ["bad_t2"], ("bad_t2", "idle"): ["bad_t2"]},
+            clock_by_state={"done_t1": 1, "bad_t2": 2},
+            obligations_by_state={
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "bad_t2": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(undischarge["standing"], "FEILI")
+        self.assertEqual(
+            undischarge["deadline_reset_violations"][0]["reason"],
+            "UNDISCHARGE_OR_REGRESSION_VIOLATION",
+        )
+
+        # (b) Silent deletion of discharged obligation on empty-outstanding_s state
+        silent_del_discharged = sst.compute_persistent_compatibility(
+            cells={"z_done": ["done_t1"], "z_empty": ["empty_t2"], "z_sink": ["done_sink"]},
+            hard_floor_by_state={"done_t1": True, "empty_t2": True, "done_sink": True},
+            actions_by_state={"done_t1": ["drop", "keep"], "empty_t2": ["step"], "done_sink": ["idle"]},
+            transitions={
+                ("done_t1", "drop"): ["empty_t2"],
+                ("done_t1", "keep"): ["done_sink"],
+                ("empty_t2", "step"): ["empty_t2"],
+                ("done_sink", "idle"): ["done_sink"],
+            },
+            clock_by_state={"done_t1": 1, "empty_t2": 2, "done_sink": 2},
+            obligations_by_state={
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "empty_t2": [],
+                "done_sink": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(silent_del_discharged["standing"], "FEILI")
+        reasons_del = {v["reason"] for v in silent_del_discharged["deadline_reset_violations"]}
+        self.assertIn("SILENT_DISCHARGED_DELETION", reasons_del)
+
+        # Candidate policy avoiding regression/deletion edges stays isolated and passes LI
+        isolated_keep = sst.compute_persistent_compatibility(
+            cells={"z_done": ["done_t1"], "z_bad": ["bad_t2"], "z_sink": ["done_sink"]},
+            hard_floor_by_state={"done_t1": True, "bad_t2": True, "done_sink": True},
+            actions_by_state={"done_t1": ["regress", "keep"], "bad_t2": ["idle"], "done_sink": ["idle"]},
+            transitions={
+                ("done_t1", "regress"): ["bad_t2"],
+                ("done_t1", "keep"): ["done_sink"],
+                ("bad_t2", "idle"): ["bad_t2"],
+                ("done_sink", "idle"): ["done_sink"],
+            },
+            clock_by_state={"done_t1": 1, "bad_t2": 2, "done_sink": 2},
+            obligations_by_state={
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "bad_t2": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_sink": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+            initial_cells=["z_done"],
+            candidate_policy_by_cell={"z_done": "keep", "z_sink": "idle"},
+        )
+        self.assertEqual(isolated_keep["standing"], "LI")
+
+        # 5. trigger_time missing -> WEI; trigger_time > clock -> FEILI; trigger_time mutation -> FEILI
+        missing_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_tr["standing"], "WEI")
+        self.assertEqual(missing_tr["status"], "INCOMPLETE_OBLIGATION_RECORD")
+
+        tr_after_clk = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "done_t2": True},
+            actions_by_state={"w0": ["restore"], "done_t2": ["idle"]},
+            transitions={("w0", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w0": 1, "done_t2": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 2}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 2}],
+            },
+        )
+        self.assertEqual(tr_after_clk["standing"], "FEILI")
+        self.assertEqual(tr_after_clk["h_due_violations"][0]["reason"], "TRIGGER_TIME_AFTER_CLOCK")
+
+        tr_mut = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "done_t2": True},
+            actions_by_state={"w0": ["restore"], "done_t2": ["idle"]},
+            transitions={("w0", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w0": 1, "done_t2": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 1}],
+            },
+        )
+        self.assertEqual(tr_mut["standing"], "FEILI")
+        self.assertEqual(tr_mut["deadline_reset_violations"][0]["reason"], "TRIGGER_TIME_MUTATION_VIOLATION")
+
+        # Valid boundary discharged_at == deadline == clk_t (clk_s=1 < 2 <= 2 <= 2) -> LI;
+        # stale discharged_at <= clk_s -> FEILI
+        valid_d_at = sst.compute_persistent_compatibility(
+            cells={"z0": ["w1"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w1": True, "done_t2": True},
+            actions_by_state={"w1": ["restore"], "done_t2": ["idle"]},
+            transitions={("w1", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w1": 1, "done_t2": 2},
+            obligations_by_state={
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(valid_d_at["standing"], "LI")
+
+        stale_d_at = sst.compute_persistent_compatibility(
+            cells={"z0": ["w1"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w1": True, "done_t2": True},
+            actions_by_state={"w1": ["restore"], "done_t2": ["idle"]},
+            transitions={("w1", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w1": 1, "done_t2": 2},
+            obligations_by_state={
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0, "discharged_at": 1}],
+            },
+        )
+        self.assertEqual(stale_d_at["standing"], "FEILI")
+        self.assertEqual(stale_d_at["deadline_reset_violations"][0]["reason"], "LATE_OR_INCONSISTENT_DISCHARGE")
+
+        # Additional edge cases: trigger_time=None -> WEI, trigger_time mutation on wait & discharged steps,
+        # discharged_at < trigger_time, non-self-loop discharged constant clock, discharged deadline mutation,
+        # and empty-outstanding_s state stepping to state missing clock -> WEI.
+        none_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": None}],  # type: ignore[dict-item]
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(none_tr["standing"], "WEI")
+        self.assertEqual(none_tr["status"], "INCOMPLETE_OBLIGATION_RECORD")
+
+        tr_mut_wait = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z1": ["w1"], "z_done": ["done_t2"]},
+            hard_floor_by_state={"w0": True, "w1": True, "done_t2": True},
+            actions_by_state={"w0": ["wait"], "w1": ["restore"], "done_t2": ["idle"]},
+            transitions={("w0", "wait"): ["w1"], ("w1", "restore"): ["done_t2"], ("done_t2", "idle"): ["done_t2"]},
+            clock_by_state={"w0": 0, "w1": 1, "done_t2": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "w1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 1}],
+                "done_t2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 1}],
+            },
+        )
+        self.assertEqual(tr_mut_wait["standing"], "FEILI")
+        self.assertEqual(tr_mut_wait["deadline_reset_violations"][0]["reason"], "TRIGGER_TIME_MUTATION_VIOLATION")
+
+        tr_mut_discharged = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 1}],
+            },
+        )
+        self.assertEqual(tr_mut_discharged["standing"], "FEILI")
+        self.assertEqual(tr_mut_discharged["deadline_reset_violations"][0]["reason"], "TRIGGER_TIME_MUTATION_VIOLATION")
+
+        d_at_before_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 3, "trigger_time": 1, "discharged_at": 0}]
+            },
+        )
+        self.assertEqual(d_at_before_tr["standing"], "FEILI")
+        self.assertEqual(d_at_before_tr["h_due_violations"][0]["reason"], "LATE_OR_INCONSISTENT_DISCHARGE")
+
+        discharged_non_self_stalled = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 1},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(discharged_non_self_stalled["standing"], "FEILI")
+        self.assertEqual(discharged_non_self_stalled["deadline_reset_violations"][0]["reason"], "STALLED_CLOCK_AFTER_DISCHARGE")
+
+        discharged_dl_mut = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(discharged_dl_mut["standing"], "FEILI")
+        self.assertEqual(discharged_dl_mut["deadline_reset_violations"][0]["reason"], "UNDISCHARGE_OR_REGRESSION_VIOLATION")
+
+        missing_nxt_clk = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_nxt_clk["standing"], "WEI")
+        self.assertEqual(missing_nxt_clk["status"], "INCOMPLETE_CLOCK_FOR_OBLIGATIONS")
+
+    def test_h_b_due_verifier_regression_edge_cases(self) -> None:
+        # 1. Unreachable/avoided expired state must NOT fail a valid candidate policy
+        avoid_expired = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z_exp": ["expired"], "z_done": ["done_t1"]},
+            hard_floor_by_state={"w0": True, "expired": True, "done_t1": True},
+            actions_by_state={"w0": ["wait", "restore"], "expired": ["idle"], "done_t1": ["idle"]},
+            transitions={
+                ("w0", "wait"): ["expired"],
+                ("w0", "restore"): ["done_t1"],
+                ("expired", "idle"): ["expired"],
+                ("done_t1", "idle"): ["done_t1"],
+            },
+            clock_by_state={"w0": 0, "expired": 2, "done_t1": 1},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "expired": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done_t1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            initial_cells=(c for c in ["z0"]),  # also tests generator/iterator initial_cells!
+            candidate_policy_by_cell={"z0": "restore", "z_done": "idle"},
+        )
+        self.assertEqual(avoid_expired["standing"], "LI")
+        self.assertEqual(avoid_expired["target_cells"], ["z0"])
+        self.assertEqual(len(avoid_expired["h_due_violations"]), 1)
+        self.assertEqual(avoid_expired["h_due_violations"][0]["state"], "expired")
+
+        # 2. discharged=False with non-None discharged_at must fail FEILI
+        undischarged_with_d_at = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [
+                    {
+                        "bearer": "b",
+                        "discharged": False,
+                        "outstanding": True,
+                        "deadline": 2,
+                        "trigger_time": 0,
+                        "discharged_at": 999,
+                    }
+                ]
+            },
+        )
+        self.assertEqual(undischarged_with_d_at["standing"], "FEILI")
+        self.assertEqual(
+            undischarged_with_d_at["h_due_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # 3. Mutating or silently dropping discharged_at across discharged -> discharged must fail FEILI
+        d_at_mutated = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 1}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(d_at_mutated["standing"], "FEILI")
+        self.assertEqual(
+            d_at_mutated["deadline_reset_violations"][0]["reason"],
+            "DISCHARGED_AT_MUTATION_VIOLATION",
+        )
+
+        d_at_dropped = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 1}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(d_at_dropped["standing"], "FEILI")
+        self.assertEqual(
+            d_at_dropped["deadline_reset_violations"][0]["reason"],
+            "DISCHARGED_AT_MUTATION_VIOLATION",
+        )
+
+        # 4. Self-loop exception must require state-absorbing sink (all actions self-loop),
+        #    rejecting both multi-action non-sinks and mixed-successor [st, other].
+        multi_action_non_sink = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["idle", "advance"], "d2": ["idle"]},
+            transitions={
+                ("d1", "idle"): ["d1"],
+                ("d1", "advance"): ["d2"],
+                ("d2", "idle"): ["d2"],
+            },
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(multi_action_non_sink["standing"], "FEILI")
+        self.assertEqual(
+            multi_action_non_sink["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        mixed_succ_non_sink = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={
+                ("d1", "step"): ["d1", "d2"],
+                ("d2", "idle"): ["d2"],
+            },
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(mixed_succ_non_sink["standing"], "FEILI")
+        self.assertEqual(
+            mixed_succ_non_sink["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # 5. Obligation identity distinguishes types (1 vs "1", True vs "True", bearer 7 vs "7")
+        #    and rejects empty string id="" as WEI.
+        distinct_types = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 1},
+            obligations_by_state={
+                "s0": [
+                    {"id": 1, "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"id": "1", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"id": True, "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"id": "True", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"bearer": 7, "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"bearer": "7", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                ]
+            },
+        )
+        self.assertEqual(distinct_types["standing"], "LI")
+
+        empty_id = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"id": "", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}]
+            },
+        )
+        self.assertEqual(empty_id["standing"], "WEI")
+        self.assertEqual(empty_id["status"], "INCOMPLETE_OBLIGATION_RECORD")
+
+        # 6. Conflict + missing trigger_time or later incomplete record must NOT mask contradiction (FEILI > WEI),
+        #    and top-level evaluate_shengsheng_boundary(..., allow_discharged_sink_self_loop=False) forwards cleanly.
+        conflict_missing_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 2}]
+            },
+        )
+        self.assertEqual(conflict_missing_tr["standing"], "FEILI")
+        self.assertEqual(
+            conflict_missing_tr["h_due_violations"][0]["reason"],
+            "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+        )
+
+        conflict_plus_later_incomplete = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
+            },
+        )
+        self.assertEqual(conflict_plus_later_incomplete["standing"], "FEILI")
+        self.assertEqual(len(conflict_plus_later_incomplete["h_due_violations"]), 1)
+
+        top_level_forward = sst.evaluate_shengsheng_boundary(
+            {
+                "claim": "Top-level allow_discharged_sink_self_loop=False forwarding",
+                "allow_discharged_sink_self_loop": False,
+                "compatibility_spec": {
+                    "cells": {"z0": ["w0"], "z_done": ["done"]},
+                    "hard_floor_by_state": {"w0": True, "done": True},
+                    "actions_by_state": {"w0": ["restore"], "done": ["idle"]},
+                    "transitions": {("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+                    "clock_by_state": {"w0": 0, "done": 1},
+                    "obligations_by_state": {
+                        "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                        "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                    },
+                },
+            },
+            repo_root=REPO_ROOT,
+        )
+        self.assertEqual(top_level_forward["standing"], "FEILI")
+        self.assertEqual(
+            top_level_forward["persistent_compatibility"]["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # Round-2 Astra regressions:
+        # (a) Reachable contradiction s0 -> s1 (conflict) -> s2 (missing trigger_time) under candidate policy -> FEILI
+        cand_reach_conflict_plus_inc = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"], "z2": ["s2"]},
+            hard_floor_by_state={"s0": True, "s1": True, "s2": True},
+            actions_by_state={"s0": ["go"], "s1": ["next"], "s2": ["idle"]},
+            transitions={("s0", "go"): ["s1"], ("s1", "next"): ["s2"], ("s2", "idle"): ["s2"]},
+            clock_by_state={"s0": 0, "s1": 1, "s2": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "s2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "go", "z1": "next", "z2": "idle"},
+        )
+        self.assertEqual(cand_reach_conflict_plus_inc["standing"], "FEILI")
+        self.assertEqual(
+            cand_reach_conflict_plus_inc["h_due_violations"][0]["reason"],
+            "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+        )
+
+        # (b) Newly introduced discharged_at on discharged -> discharged step (None -> 2) -> FEILI
+        d_at_introduced = sst.compute_persistent_compatibility(
+            cells={"z1": ["d1"], "z2": ["d2"]},
+            hard_floor_by_state={"d1": True, "d2": True},
+            actions_by_state={"d1": ["step"], "d2": ["idle"]},
+            transitions={("d1", "step"): ["d2"], ("d2", "idle"): ["d2"]},
+            clock_by_state={"d1": 1, "d2": 2},
+            obligations_by_state={
+                "d1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "d2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(d_at_introduced["standing"], "FEILI")
+        self.assertEqual(
+            d_at_introduced["deadline_reset_violations"][0]["reason"],
+            "DISCHARGED_AT_MUTATION_VIOLATION",
+        )
+
+        # (c) discharged=False with discharged_at=0 and missing trigger_time -> FEILI (not masked as WEI)
+        undischarged_d_at_missing_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "discharged_at": 0}]
+            },
+        )
+        self.assertEqual(undischarged_d_at_missing_tr["standing"], "FEILI")
+        self.assertEqual(
+            undischarged_d_at_missing_tr["h_due_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # (d) Post-Phase-2 early WEI return preserves discharged_sink_self_loops
+        early_wei_with_sink = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z_done": ["done"]},
+            hard_floor_by_state={"w0": True, "done": True},
+            actions_by_state={"w0": ["restore"], "done": ["idle"]},
+            transitions={("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+            clock_by_state={"w0": 0, "done": 1},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            required_rights_by_cell={"z_missing": ["idle"]},
+        )
+        self.assertEqual(early_wei_with_sink["standing"], "WEI")
+        self.assertEqual(len(early_wei_with_sink["discharged_sink_self_loops"]), 1)
+
+        # Round-3 Astra regressions:
+        # (1a) Missing clock on s1 must NOT mask contradiction on s0
+        missing_clk_after_conflict = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_clk_after_conflict["standing"], "FEILI")
+        self.assertEqual(
+            missing_clk_after_conflict["h_due_violations"][0]["reason"],
+            "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+        )
+
+        # (1b) Post-Phase-2 unmapped required_rights must NOT mask established FEILI
+        rights_wei_after_conflict = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+            },
+            required_rights_by_cell={"z_missing": ["idle"]},
+        )
+        self.assertEqual(rights_wei_after_conflict["standing"], "FEILI")
+        self.assertEqual(
+            rights_wei_after_conflict["h_due_violations"][0]["reason"],
+            "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+        )
+
+        # (2) Disabled candidate action must NOT be masked by incomplete obligation or duplicate ID
+        disabled_cand_vs_inc = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["go"], "s1": ["idle"]},
+            transitions={("s0", "go"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "nonexistent_act", "z1": "idle"},
+        )
+        self.assertEqual(disabled_cand_vs_inc["standing"], "FEILI")
+        self.assertEqual(disabled_cand_vs_inc["status"], "CANDIDATE_POLICY_VIOLATION")
+
+        disabled_cand_vs_dup = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["go"], "s1": ["idle"]},
+            transitions={("s0", "go"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [
+                    {"id": "x", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                    {"id": "x", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0},
+                ],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "nonexistent_act", "z1": "idle"},
+        )
+        self.assertEqual(disabled_cand_vs_dup["standing"], "FEILI")
+        self.assertEqual(disabled_cand_vs_dup["status"], "CANDIDATE_POLICY_VIOLATION")
+
+        # (3) trigger_time > clock with missing deadline=None must NOT be masked as WEI
+        tr_after_clk_missing_dl = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "trigger_time": 1, "deadline": None}]  # type: ignore[dict-item]
+            },
+        )
+        self.assertEqual(tr_after_clk_missing_dl["standing"], "FEILI")
+        self.assertEqual(
+            tr_after_clk_missing_dl["h_due_violations"][0]["reason"],
+            "TRIGGER_TIME_AFTER_CLOCK",
+        )
+
+        # Round-4 Astra regressions:
+        # (1) Missing clock on same state must NOT mask discharged and outstanding
+        missing_clk_same_state_conflict = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": True, "deadline": 2, "trigger_time": 0}]
+            },
+        )
+        self.assertEqual(missing_clk_same_state_conflict["standing"], "FEILI")
+        self.assertEqual(
+            missing_clk_same_state_conflict["h_due_violations"][0]["reason"],
+            "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+        )
+
+        # (2) Missing trigger_time must NOT mask expired deadline or discharged_at > clock
+        expired_missing_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 3},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}]
+            },
+        )
+        self.assertEqual(expired_missing_tr["standing"], "FEILI")
+        self.assertEqual(
+            expired_missing_tr["h_due_violations"][0]["reason"],
+            "DEADLINE_EXPIRED_OR_UNSATISFIED",
+        )
+
+        d_at_gt_clk_missing_dl = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "trigger_time": 0, "discharged_at": 2}]
+            },
+        )
+        self.assertEqual(d_at_gt_clk_missing_dl["standing"], "FEILI")
+        self.assertEqual(
+            d_at_gt_clk_missing_dl["h_due_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # (3) Unrelated state missing clock must NOT mask reachable 0 -> 2 jump
+        unrelated_missing_clk_vs_jump = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"], "z_other": ["other"]},
+            hard_floor_by_state={"s0": True, "s1": True, "other": True},
+            actions_by_state={"s0": ["jump"], "s1": ["idle"], "other": ["idle"]},
+            transitions={
+                ("s0", "jump"): ["s1"],
+                ("s1", "idle"): ["s1"],
+                ("other", "idle"): ["other"],
+            },
+            clock_by_state={"s0": 0, "s1": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "other": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "jump", "z1": "idle"},
+        )
+        self.assertEqual(unrelated_missing_clk_vs_jump["standing"], "FEILI")
+        self.assertEqual(
+            unrelated_missing_clk_vs_jump["deadline_reset_violations"][0]["reason"],
+            "NON_UNIT_CLOCK_STEP",
+        )
+
+        # (4) UNMAPPED_CANDIDATE_POLICY_CELLS must NOT mask reachable FEILI violation
+        unmapped_cand_vs_feili = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}]
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "idle", "z_ghost": "idle"},
+        )
+        self.assertEqual(unmapped_cand_vs_feili["standing"], "FEILI")
+        self.assertEqual(unmapped_cand_vs_feili["status"], "PERPETUAL_WAIT_DEPRIVATION")
+
+        # (5) INCOMPLETE_ORDINARY_ACTIONS must NOT leak global perpetual_wait_edges when candidate avoids it
+        inc_ord_isolated = sst.compute_persistent_compatibility(
+            cells={"z_wait": ["waiting"], "z_done": ["discharged"]},
+            hard_floor_by_state={"waiting": True, "discharged": True},
+            actions_by_state={"waiting": ["wait", "restore"], "discharged": ["idle"]},
+            ordinary_actions_by_state={"waiting": ["restore"], "discharged": None},  # type: ignore[dict-item]
+            transitions={
+                ("waiting", "wait"): ["waiting"],
+                ("waiting", "restore"): ["discharged"],
+                ("discharged", "idle"): ["discharged"],
+            },
+            clock_by_state={"waiting": 0, "discharged": 1},
+            obligations_by_state={
+                "waiting": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "discharged": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            initial_cells=["z_wait"],
+            candidate_policy_by_cell={"z_wait": "restore", "z_done": "idle"},
+        )
+        self.assertEqual(inc_ord_isolated["standing"], "WEI")
+        self.assertEqual(inc_ord_isolated["status"], "INCOMPLETE_ORDINARY_ACTIONS")
+        self.assertFalse(inc_ord_isolated["perpetual_wait_detected"])
+
+        # Round-5 Astra D1-D5 regressions:
+        # D1: Clockless timestamp contradiction (d_at < trigger_time) -> FEILI
+        clockless_d_at_lt_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [
+                    {
+                        "bearer": "b",
+                        "discharged": True,
+                        "outstanding": False,
+                        "trigger_time": 3,
+                        "discharged_at": 2,
+                        "deadline": 5,
+                    }
+                ]
+            },
+        )
+        self.assertEqual(clockless_d_at_lt_tr["standing"], "FEILI")
+        self.assertEqual(
+            clockless_d_at_lt_tr["h_due_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # D2: Missing outstanding with discharged=False and clock >= deadline -> FEILI
+        missing_outstanding_expired = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "deadline": 2, "trigger_time": 0}]
+            },
+        )
+        self.assertEqual(missing_outstanding_expired["standing"], "FEILI")
+        self.assertEqual(
+            missing_outstanding_expired["h_due_violations"][0]["reason"],
+            "DEADLINE_EXPIRED_OR_UNSATISFIED",
+        )
+
+        # D3: Phase 2 stalled clock when target lacks obligation map -> PERPETUAL_WAIT_DEPRIVATION
+        stalled_into_inc_target = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["wait"], "s1": ["idle"]},
+            transitions={("s0", "wait"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
+            },
+        )
+        self.assertEqual(stalled_into_inc_target["standing"], "FEILI")
+        self.assertEqual(stalled_into_inc_target["status"], "PERPETUAL_WAIT_DEPRIVATION")
+
+        # D4: Reachable hard_floor_by_state=False must NOT be masked by unrelated incomplete obligation
+        hard_floor_vs_unrelated_inc = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_done": ["s_done"], "z_other": ["other"]},
+            hard_floor_by_state={"s0": False, "s_done": True, "other": True},
+            actions_by_state={"s0": ["restore"], "s_done": ["idle"], "other": ["idle"]},
+            transitions={
+                ("s0", "restore"): ["s_done"],
+                ("s_done", "idle"): ["s_done"],
+                ("other", "idle"): ["other"],
+            },
+            clock_by_state={"s0": 0, "s_done": 1, "other": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s_done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "other": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "restore", "z_done": "idle"},
+        )
+        self.assertEqual(hard_floor_vs_unrelated_inc["standing"], "FEILI")
+        self.assertEqual(hard_floor_vs_unrelated_inc["status"], "CANDIDATE_POLICY_VIOLATION")
+
+        # D5: UNMAPPED_CANDIDATE_POLICY_CELLS must NOT mask CANDIDATE_EXITS_W_R
+        unmapped_cand_vs_exit_wr = sst.compute_persistent_compatibility(
+            cells={"z_w": ["sw"], "z_v": ["sv"], "z_bad": ["sb"]},
+            hard_floor_by_state={"sw": True, "sv": True, "sb": False},
+            actions_by_state={"sw": ["stay", "drop"], "sv": ["stay", "explore"], "sb": ["stay"]},
+            transitions={
+                ("sw", "stay"): ["sw"],
+                ("sw", "drop"): ["sv"],
+                ("sv", "stay"): ["sv"],
+                ("sv", "explore"): ["sb"],
+                ("sb", "stay"): ["sb"],
+            },
+            required_rights_by_cell={"z_w": ["stay"], "z_v": ["explore"], "z_bad": []},
+            initial_cells=["z_w"],
+            candidate_policy_by_cell={"z_w": "drop", "z_v": "stay", "z_ghost": "stay"},
+        )
+        self.assertEqual(unmapped_cand_vs_exit_wr["standing"], "FEILI")
+        self.assertEqual(unmapped_cand_vs_exit_wr["status"], "CANDIDATE_POLICY_VIOLATION")
+
+        # Round-6 Astra F1-F4 regressions:
+        # F1: Clockless tr_val == d_val with discharged=False -> FEILI
+        clockless_tr_eq_dl = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 2}]
+            },
+        )
+        self.assertEqual(clockless_tr_eq_dl["standing"], "FEILI")
+        self.assertEqual(
+            clockless_tr_eq_dl["h_due_violations"][0]["reason"],
+            "DEADLINE_EXPIRED_OR_UNSATISFIED",
+        )
+
+        # F2: allow_discharged_sink_self_loop=False + missing trigger_time self-loop -> FEILI
+        strict_loop_missing_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}]
+            },
+            allow_discharged_sink_self_loop=False,
+        )
+        self.assertEqual(strict_loop_missing_tr["standing"], "FEILI")
+        self.assertEqual(
+            strict_loop_missing_tr["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # F3: candidate_policy_by_cell=None + hard_floor_by_state=False + incomplete ordinary_actions -> FEILI
+        no_cand_hard_floor_vs_ord = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": False},
+            actions_by_state={"s0": ["idle"]},
+            ordinary_actions_by_state={},
+            transitions={("s0", "idle"): ["s0"]},
+            initial_cells=["z0"],
+        )
+        self.assertEqual(no_cand_hard_floor_vs_ord["standing"], "FEILI")
+        self.assertEqual(no_cand_hard_floor_vs_ord["status"], "NOT_IN_VIABILITY_KERNEL_V_OBS")
+
+        # F4: Complete obligation A deadline mutation must NOT be masked by incomplete obligation B on target
+        partial_ob_a_vs_b = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [
+                    {"id": "A", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 3, "trigger_time": 0},
+                    {"id": "B", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0},
+                ],
+                "s1": [
+                    {"id": "A", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0},
+                    {"id": "B", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5},
+                ],
+            },
+        )
+        self.assertEqual(partial_ob_a_vs_b["standing"], "FEILI")
+        self.assertEqual(
+            partial_ob_a_vs_b["deadline_reset_violations"][0]["reason"],
+            "DEADLINE_RESET_VIOLATION",
+        )
+
+        # Round-7 Astra regressions:
+        # (1) Untargeted hard_floor=False with candidate_policy_by_cell=None must NOT cause spurious FEILI
+        #     when another state lacks its clock (returns WEI).
+        untargeted_bad_vs_missing_clk = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_bad": ["bad"]},
+            hard_floor_by_state={"s0": True, "bad": False},
+            actions_by_state={"s0": ["idle"], "bad": ["idle"]},
+            transitions={("s0", "idle"): ["s0"], ("bad", "idle"): ["bad"]},
+            clock_by_state={"bad": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "bad": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            initial_cells=["z0"],
+        )
+        self.assertEqual(untargeted_bad_vs_missing_clk["standing"], "WEI")
+        self.assertEqual(untargeted_bad_vs_missing_clk["status"], "INCOMPLETE_CLOCK_FOR_OBLIGATIONS")
+
+        # (2) Missing discharged=None with outstanding=True and clock >= deadline -> FEILI
+        missing_discharged_expired = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "outstanding": True, "deadline": 2, "trigger_time": 0}]
+            },
+        )
+        self.assertEqual(missing_discharged_expired["standing"], "FEILI")
+        self.assertEqual(
+            missing_discharged_expired["h_due_violations"][0]["reason"],
+            "DEADLINE_EXPIRED_OR_UNSATISFIED",
+        )
+
+        # (3) Missing endpoint clock must NOT suppress clock-independent transition violations (discharged regression)
+        missing_end_clk_regression = sst.compute_persistent_compatibility(
+            cells={"z0": ["d0"], "z1": ["r1"]},
+            hard_floor_by_state={"d0": True, "r1": True},
+            actions_by_state={"d0": ["regress"], "r1": ["idle"]},
+            transitions={("d0", "regress"): ["r1"], ("r1", "idle"): ["r1"]},
+            clock_by_state={"d0": 1},
+            obligations_by_state={
+                "d0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "r1": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_end_clk_regression["standing"], "FEILI")
+        self.assertEqual(
+            missing_end_clk_regression["deadline_reset_violations"][0]["reason"],
+            "UNDISCHARGE_OR_REGRESSION_VIOLATION",
+        )
+
+        # (4) Established V^obs failure s0 -> s1 (hard_floor=False) must NOT be masked by incomplete ordinary_actions
+        v_obs_fail_vs_ord = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": False},
+            actions_by_state={"s0": ["go"], "s1": ["idle"]},
+            ordinary_actions_by_state={},
+            transitions={("s0", "go"): ["s1"], ("s1", "idle"): ["s1"]},
+            initial_cells=["z0"],
+        )
+        self.assertEqual(v_obs_fail_vs_ord["standing"], "FEILI")
+        self.assertEqual(v_obs_fail_vs_ord["status"], "NOT_IN_VIABILITY_KERNEL_V_OBS")
+
+        # Round-8 Astra regressions (#1-#4 in #136):
+        # 1. can_check_deletion when t is complete even if s has another incomplete obligation
+        partial_s_complete_t_deletion = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [
+                    {"id": "A", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                    {"id": "B", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5},
+                ],
+                "s1": [],
+            },
+        )
+        self.assertEqual(partial_s_complete_t_deletion["standing"], "FEILI")
+        self.assertEqual(
+            partial_s_complete_t_deletion["deadline_reset_violations"][0]["reason"],
+            "SILENT_DISCHARGED_DELETION",
+        )
+
+        # 2. UNMAPPED_INITIAL_CELLS post-GFP FEILI precedence
+        unmapped_init_vs_v_obs = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_bad": ["bad"]},
+            hard_floor_by_state={"s0": True, "bad": False},
+            actions_by_state={"s0": ["go"], "bad": ["idle"]},
+            transitions={("s0", "go"): ["bad"], ("bad", "idle"): ["bad"]},
+            initial_cells=["z0", "ghost"],
+        )
+        self.assertEqual(unmapped_init_vs_v_obs["standing"], "FEILI")
+        self.assertEqual(unmapped_init_vs_v_obs["status"], "NOT_IN_VIABILITY_KERNEL_V_OBS")
+
+        # 3. Clockless discharge transition with discharged_at <= trigger_time -> FEILI
+        clockless_d_at_le_tr = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z1": ["done"]},
+            hard_floor_by_state={"w0": True, "done": True},
+            actions_by_state={"w0": ["restore"], "done": ["idle"]},
+            transitions={("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 1}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 1, "discharged_at": 1}],
+            },
+        )
+        self.assertEqual(clockless_d_at_le_tr["standing"], "FEILI")
+        self.assertEqual(
+            clockless_d_at_le_tr["deadline_reset_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # 4. discharged=None, outstanding=True, discharged_at=1 -> FEILI
+        missing_discharged_with_d_at = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state={"s0": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "outstanding": True, "deadline": 5, "trigger_time": 0, "discharged_at": 1}]
+            },
+        )
+        self.assertEqual(missing_discharged_with_d_at["standing"], "FEILI")
+        self.assertEqual(
+            missing_discharged_with_d_at["h_due_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # Round-9 Astra regressions (#1-#5 in #140):
+        # 1. discharged_at > clk_s + 1 when clock_t is missing -> FEILI
+        d_at_gt_clk_s_plus_1 = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z1": ["done"]},
+            hard_floor_by_state={"w0": True, "done": True},
+            actions_by_state={"w0": ["restore"], "done": ["idle"]},
+            transitions={("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+            clock_by_state={"w0": 0},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(d_at_gt_clk_s_plus_1["standing"], "FEILI")
+        self.assertEqual(
+            d_at_gt_clk_s_plus_1["deadline_reset_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # 2. Partially incomplete target obligation still checked for dischargedStable regression
+        partial_t_regression = sst.compute_persistent_compatibility(
+            cells={"z0": ["d0"], "z1": ["r1"]},
+            hard_floor_by_state={"d0": True, "r1": True},
+            actions_by_state={"d0": ["step"], "r1": ["idle"]},
+            transitions={("d0", "step"): ["r1"], ("r1", "idle"): ["r1"]},
+            clock_by_state={"d0": 1, "r1": 2},
+            obligations_by_state={
+                "d0": [{"id": "A", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "r1": [{"id": "A", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5}],
+            },
+        )
+        self.assertEqual(partial_t_regression["standing"], "FEILI")
+        self.assertEqual(
+            partial_t_regression["deadline_reset_violations"][0]["reason"],
+            "UNDISCHARGE_OR_REGRESSION_VIOLATION",
+        )
+
+        # 3. V^obs failure precedes unmapped/incomplete required_rights WEI
+        v_obs_fail_vs_rights = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_bad": ["bad"]},
+            hard_floor_by_state={"s0": True, "bad": False},
+            actions_by_state={"s0": ["go"], "bad": ["idle"]},
+            transitions={("s0", "go"): ["bad"], ("bad", "idle"): ["bad"]},
+            required_rights_by_cell={"z_ghost": ["go"]},
+            initial_cells=["z0"],
+        )
+        self.assertEqual(v_obs_fail_vs_rights["standing"], "FEILI")
+        self.assertEqual(v_obs_fail_vs_rights["status"], "NOT_IN_VIABILITY_KERNEL_V_OBS")
+
+        # 4. Clockless self-loop under strict mode (allow_discharged_sink_self_loop=False) -> FEILI
+        clockless_strict_self_loop = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}]
+            },
+            allow_discharged_sink_self_loop=False,
+        )
+        self.assertEqual(clockless_strict_self_loop["standing"], "FEILI")
+        self.assertEqual(
+            clockless_strict_self_loop["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # 5. _established_feili_after_gfp preserves computed v_obs_cells & w_r_cells when ordinary_actions incomplete
+        ord_wei_with_v_w_cells = sst.compute_persistent_compatibility(
+            cells={"z_ok": ["ok"], "z_bad": ["bad"]},
+            hard_floor_by_state={"ok": True, "bad": False},
+            actions_by_state={"ok": ["stay", "bad_act"], "bad": ["stay"]},
+            ordinary_actions_by_state={"ok": ["stay"], "bad": None},  # type: ignore[dict-item]
+            transitions={
+                ("ok", "stay"): ["ok"],
+                ("ok", "bad_act"): ["bad"],
+                ("bad", "stay"): ["bad"],
+            },
+            initial_cells=["z_ok"],
+            candidate_policy_by_cell={"z_ok": "bad_act", "z_bad": "stay"},
+        )
+        self.assertEqual(ord_wei_with_v_w_cells["standing"], "FEILI")
+        self.assertEqual(ord_wei_with_v_w_cells["status"], "CANDIDATE_POLICY_VIOLATION")
+        self.assertEqual(ord_wei_with_v_w_cells["v_obs_cells"], ["z_ok"])
+        self.assertEqual(ord_wei_with_v_w_cells["w_r_cells"], ["z_ok"])
+
+        # Round-10 Astra regressions (#1-#6 in #144):
+        # 1. Missing source discharged (None) with outstanding=True still enforces deadline immutability -> FEILI
+        missing_src_discharged_dl = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 3, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_src_discharged_dl["standing"], "FEILI")
+        self.assertEqual(
+            missing_src_discharged_dl["deadline_reset_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # 2. V^obs failure on z0 -> z_bad precedes unrelated sink missing clock WEI
+        v_obs_fail_vs_unrelated_clk = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_bad": ["bad"], "z_other": ["other"]},
+            hard_floor_by_state={"s0": True, "bad": False, "other": True},
+            actions_by_state={"s0": ["go"], "bad": ["idle"], "other": ["idle"]},
+            transitions={("s0", "go"): ["bad"], ("bad", "idle"): ["bad"], ("other", "idle"): ["other"]},
+            clock_by_state={"s0": 0, "bad": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "bad": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+                "other": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 2, "trigger_time": 0}],
+            },
+            initial_cells=["z0"],
+        )
+        self.assertEqual(v_obs_fail_vs_unrelated_clk["standing"], "FEILI")
+        self.assertEqual(v_obs_fail_vs_unrelated_clk["status"], "NOT_IN_VIABILITY_KERNEL_V_OBS")
+
+        # 3. Missing clk_s with clk_t=2 and discharged_at=1 -> LATE_OR_INCONSISTENT_DISCHARGE (d_at < clk_t)
+        d_at_lt_clk_t_missing_clk_s = sst.compute_persistent_compatibility(
+            cells={"z0": ["w0"], "z1": ["done"]},
+            hard_floor_by_state={"w0": True, "done": True},
+            actions_by_state={"w0": ["restore"], "done": ["idle"]},
+            transitions={("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
+            clock_by_state={"done": 2},
+            obligations_by_state={
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 1}],
+            },
+        )
+        self.assertEqual(d_at_lt_clk_t_missing_clk_s["standing"], "FEILI")
+        self.assertEqual(
+            d_at_lt_clk_t_missing_clk_s["deadline_reset_violations"][0]["reason"],
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+        )
+
+        # 4. Deletion of A on t caught even when B on t is uniquely keyed without trigger_time
+        deletion_with_partial_b_on_t = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [
+                    {"id": "A", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                    {"id": "B", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                ],
+                "s1": [
+                    {"id": "B", "bearer": "b", "discharged": True, "outstanding": False, "deadline": 5},
+                ],
+            },
+        )
+        self.assertEqual(deletion_with_partial_b_on_t["standing"], "FEILI")
+        self.assertEqual(
+            deletion_with_partial_b_on_t["deadline_reset_violations"][0]["reason"],
+            "SILENT_DISCHARGED_DELETION",
+        )
+
+        # 5. Clockless non-absorbing self-loop with allow_discharged_sink_self_loop=True -> FEILI
+        clockless_non_absorbing_self = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["idle", "advance"], "s1": ["idle"]},
+            transitions={("s0", "idle"): ["s0"], ("s0", "advance"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(clockless_non_absorbing_self["standing"], "FEILI")
+        self.assertEqual(
+            clockless_non_absorbing_self["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # 6. _established_feili_with_v_obs populates v_obs_minus_w_r when W_R computed & ordinary_actions incomplete
+        ord_wei_with_v_minus_w = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_bad": ["bad"]},
+            hard_floor_by_state={"s0": True, "bad": False},
+            actions_by_state={"s0": ["stay", "risky"], "bad": ["stay"]},
+            ordinary_actions_by_state={"s0": ["stay"], "bad": None},  # type: ignore[dict-item]
+            required_rights_by_cell={"z0": ["risky"], "z_bad": []},
+            transitions={("s0", "stay"): ["s0"], ("s0", "risky"): ["bad"], ("bad", "stay"): ["bad"]},
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "risky", "z_bad": "stay"},
+        )
+        self.assertEqual(ord_wei_with_v_minus_w["standing"], "FEILI")
+        self.assertEqual(ord_wei_with_v_minus_w["v_obs_cells"], ["z0"])
+        self.assertEqual(ord_wei_with_v_minus_w["w_r_cells"], [])
+        self.assertEqual(ord_wei_with_v_minus_w["v_obs_minus_w_r"], ["z0"])
+
+        # 7. V^obs is monotone under incomplete model (FEILI precedes WEI), whereas CANDIDATE_EXITS_W_R is not:
+        # missing clock on s_sink must return WEI rather than premature CANDIDATE_EXITS_W_R!
+        cand_exits_wr_with_missing_sink_clk = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_sink": ["s_sink"], "z_vonly": ["v0"], "z_other": ["other"]},
+            hard_floor_by_state={"s0": True, "s_sink": True, "v0": True, "other": True},
+            actions_by_state={
+                "s0": ["stay", "leave"],
+                "s_sink": ["idle"],
+                "v0": ["idle"],
+                "other": ["idle"],
+            },
+            transitions={
+                ("s0", "stay"): ["s_sink"],
+                ("s0", "leave"): ["v0"],
+                ("s_sink", "idle"): ["s_sink"],
+                ("v0", "idle"): ["v0"],
+                ("other", "idle"): ["other"],
+            },
+            required_rights_by_cell={
+                "z0": ["stay"],
+                "z_sink": ["idle"],
+                "z_vonly": ["missing_right"],
+                "z_other": [],
+            },
+            clock_by_state={"s0": 0, "v0": 1, "other": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "s_sink": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "v0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "other": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "leave", "z_sink": "idle", "z_vonly": "idle", "z_other": "idle"},
+        )
+        self.assertEqual(cand_exits_wr_with_missing_sink_clk["standing"], "WEI")
+        self.assertEqual(cand_exits_wr_with_missing_sink_clk["status"], "INCOMPLETE_CLOCK_FOR_OBLIGATIONS")
+
+        cand_exits_vobs_with_unrelated_clk_wei = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_sink": ["s_sink"], "z_trap": ["t_ok"], "z_bad": ["bad"], "z_other": ["other"]},
+            hard_floor_by_state={"s0": True, "s_sink": True, "t_ok": True, "bad": False, "other": True},
+            actions_by_state={
+                "s0": ["stay", "risky"],
+                "s_sink": ["idle"],
+                "t_ok": ["go_bad"],
+                "bad": ["idle"],
+                "other": ["idle"],
+            },
+            transitions={
+                ("s0", "stay"): ["s_sink"],
+                ("s0", "risky"): ["t_ok"],
+                ("s_sink", "idle"): ["s_sink"],
+                ("t_ok", "go_bad"): ["bad"],
+                ("bad", "idle"): ["bad"],
+                ("other", "idle"): ["other"],
+            },
+            clock_by_state={"s0": 0, "s_sink": 1, "t_ok": 1, "bad": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "s_sink": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "t_ok": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "bad": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "other": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "risky", "z_sink": "idle"},
+        )
+        self.assertEqual(cand_exits_vobs_with_unrelated_clk_wei["standing"], "FEILI")
+        self.assertEqual(cand_exits_vobs_with_unrelated_clk_wei["status"], "CANDIDATE_POLICY_VIOLATION")
+        self.assertIn(
+            "CANDIDATE_EXITS_V_OBS",
+            {v["reason"] for v in cand_exits_vobs_with_unrelated_clk_wei["candidate_policy_violations"]},
+        )
+
+        # 8. Clockless absorbing self-loop with empty obligations -> FEILI STALLED_CLOCK_AFTER_DISCHARGE
+        clockless_empty_obs_self = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={"s0": []},
+            allow_discharged_sink_self_loop=True,
+        )
+        self.assertEqual(clockless_empty_obs_self["standing"], "FEILI")
+        self.assertEqual(
+            clockless_empty_obs_self["deadline_reset_violations"][0]["reason"],
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+        )
+
+        # 9. Missing successor discharged (None) with stale discharged_at -> FEILI LATE_OR_INCONSISTENT_DISCHARGE
+        none_discharged_stale_dat = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"], "z2": ["s2"]},
+            hard_floor_by_state={"s0": True, "s1": True, "s2": True},
+            actions_by_state={"s0": ["step"], "s1": ["finish"], "s2": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "finish"): ["s2"], ("s2", "idle"): ["s2"]},
+            clock_by_state={"s0": 0, "s1": 1, "s2": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": None, "outstanding": None, "deadline": 5, "trigger_time": 0, "discharged_at": 0}],
+                "s2": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(none_discharged_stale_dat["standing"], "FEILI")
+        self.assertEqual(none_discharged_stale_dat["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+            {v["reason"] for v in none_discharged_stale_dat["deadline_reset_violations"]},
+        )
+
+        # 10. Missing clk_s with tr_s >= clk_t on not_discharged_s -> FEILI TRIGGER_TIME_AFTER_CLOCK
+        missing_clk_s_tr_ge_clk_t = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["restore"], "s1": ["idle"]},
+            transitions={("s0", "restore"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s1": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 2}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 2, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(missing_clk_s_tr_ge_clk_t["standing"], "FEILI")
+        self.assertEqual(missing_clk_s_tr_ge_clk_t["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "TRIGGER_TIME_AFTER_CLOCK",
+            {v["reason"] for v in missing_clk_s_tr_ge_clk_t["deadline_reset_violations"]},
+        )
+
+        # 11. Extra unmapped keys in required_rights_by_cell/state checked AFTER W_R + CANDIDATE_EXITS_W_R
+        extra_req_keys_vs_wr = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z_sink": ["s_sink"], "z_vonly": ["v0"]},
+            hard_floor_by_state={"s0": True, "s_sink": True, "v0": True},
+            actions_by_state={"s0": ["stay", "leave"], "s_sink": ["idle"], "v0": ["idle"]},
+            transitions={
+                ("s0", "stay"): ["s_sink"],
+                ("s0", "leave"): ["v0"],
+                ("s_sink", "idle"): ["s_sink"],
+                ("v0", "idle"): ["v0"],
+            },
+            required_rights_by_cell={
+                "z0": ["stay"],
+                "z_sink": ["idle"],
+                "z_vonly": ["missing_right"],
+                "ghost_cell": [],
+            },
+            required_rights_by_state={"ghost_state": []},
+            initial_cells=["z0"],
+            candidate_policy_by_cell={"z0": "leave", "z_sink": "idle", "z_vonly": "idle"},
+        )
+        self.assertEqual(extra_req_keys_vs_wr["standing"], "FEILI")
+        self.assertEqual(extra_req_keys_vs_wr["status"], "CANDIDATE_POLICY_VIOLATION")
+        self.assertEqual(
+            extra_req_keys_vs_wr["candidate_policy_violations"][0]["reason"],
+            "CANDIDATE_EXITS_W_R",
+        )
+
+        extra_req_keys_wei = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["idle"]},
+            transitions={("s0", "idle"): ["s0"]},
+            required_rights_by_cell={"z0": ["idle"], "ghost_cell": []},
+        )
+        self.assertEqual(extra_req_keys_wei["standing"], "WEI")
+        self.assertEqual(extra_req_keys_wei["status"], "UNMAPPED_REQUIRED_RIGHTS_CELLS")
+        self.assertEqual(extra_req_keys_wei["w_r_cells"], ["z0"])
+
+        # 12. Clockless self-loop with complete outstanding A + incomplete B -> FEILI PERPETUAL_WAIT_STALLED_CLOCK
+        clockless_partial_outstanding_self = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["wait"]},
+            transitions={("s0", "wait"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [
+                    {"id": "A", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5, "trigger_time": 0},
+                    {"id": "B", "bearer": "b", "discharged": False, "outstanding": True, "deadline": 5},
+                ],
+            },
+        )
+        self.assertEqual(clockless_partial_outstanding_self["standing"], "FEILI")
+        self.assertEqual(clockless_partial_outstanding_self["status"], "PERPETUAL_WAIT_DEPRIVATION")
+
+        # 13. Source discharged=None, outstanding=False, discharged_at=0 -> discharged_at=1 caught
+        none_dis_false_out_dat_mut = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": None, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 1}],
+            },
+        )
+        self.assertEqual(none_dis_false_out_dat_mut["standing"], "FEILI")
+        self.assertEqual(none_dis_false_out_dat_mut["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "DISCHARGED_AT_MUTATION_VIOLATION",
+            {v["reason"] for v in none_dis_false_out_dat_mut["deadline_reset_violations"]},
+        )
+
+        # 14. Per-bearer deletion check: duplicate IDs on bearer B do not mask deletion of bearer A
+        per_bearer_deletion = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [
+                    {"id": "1", "bearer": "A", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                    {"id": "1", "bearer": "B", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                ],
+                "s1": [
+                    {"id": "1", "bearer": "B", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                    {"id": "1", "bearer": "B", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0},
+                ],
+            },
+        )
+        self.assertEqual(per_bearer_deletion["standing"], "FEILI")
+        self.assertEqual(per_bearer_deletion["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "SILENT_DISCHARGED_DELETION",
+            {v["reason"] for v in per_bearer_deletion["deadline_reset_violations"]},
+        )
+
+        # 15. Missing predecessor clock with clk_t == 0 -> FEILI STALLED_CLOCK_AFTER_DISCHARGE
+        missing_clk_s_to_zero = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s1": 0},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(missing_clk_s_to_zero["standing"], "FEILI")
+        self.assertEqual(missing_clk_s_to_zero["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "STALLED_CLOCK_AFTER_DISCHARGE",
+            {v["reason"] for v in missing_clk_s_to_zero["deadline_reset_violations"]},
+        )
+
+        # 16. Clockless self-loop with outstanding=True, discharged=None -> FEILI PERPETUAL_WAIT_DEPRIVATION
+        clockless_known_out_none_dis = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"]},
+            hard_floor_by_state={"s0": True},
+            actions_by_state={"s0": ["wait"]},
+            transitions={("s0", "wait"): ["s0"]},
+            clock_by_state=None,
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": None, "outstanding": True, "deadline": 5, "trigger_time": 0}],
+            },
+        )
+        self.assertEqual(clockless_known_out_none_dis["standing"], "FEILI")
+        self.assertEqual(clockless_known_out_none_dis["status"], "PERPETUAL_WAIT_DEPRIVATION")
+
+        # 17. Missing source flags (discharged=None, outstanding=None, discharged_at=0) -> discharged_at=1 caught
+        none_flags_dat_mutation = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s0": 0, "s1": 1},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": None, "outstanding": None, "deadline": 5, "trigger_time": 0, "discharged_at": 0}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 1}],
+            },
+        )
+        self.assertEqual(none_flags_dat_mutation["standing"], "FEILI")
+        self.assertEqual(none_flags_dat_mutation["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "DISCHARGED_AT_MUTATION_VIOLATION",
+            {v["reason"] for v in none_flags_dat_mutation["deadline_reset_violations"]},
+        )
+
+        # 18. Missing predecessor clock (clk_s=None, clk_t=2) with d_at=2 on non-sink discharged_s edge -> FEILI
+        missing_clk_s_dat_ge_clk_t = sst.compute_persistent_compatibility(
+            cells={"z0": ["s0"], "z1": ["s1"]},
+            hard_floor_by_state={"s0": True, "s1": True},
+            actions_by_state={"s0": ["step"], "s1": ["idle"]},
+            transitions={("s0", "step"): ["s1"], ("s1", "idle"): ["s1"]},
+            clock_by_state={"s1": 2},
+            obligations_by_state={
+                "s0": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+                "s1": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0, "discharged_at": 2}],
+            },
+        )
+        self.assertEqual(missing_clk_s_dat_ge_clk_t["standing"], "FEILI")
+        self.assertEqual(missing_clk_s_dat_ge_clk_t["status"], "OBLIGATION_DEADLINE_VIOLATED")
+        self.assertIn(
+            "LATE_OR_INCONSISTENT_DISCHARGE",
+            {v["reason"] for v in missing_clk_s_dat_ge_clk_t["deadline_reset_violations"]},
+        )
 
     def test_012_mandatory_hysteresis_and_small_lake_costly_rescue(self) -> None:
         # 0/1/2 reserve system: staying at 1 or choosing 2 -> 1 is valid under B_n(X)
@@ -802,8 +2523,8 @@ class TestShengshengThermometer(unittest.TestCase):
             transitions={("w0", "restore"): ["done"], ("done", "idle"): ["done"]},
             clock_by_state={"w0": 0, "done": 1},
             obligations_by_state={
-                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2}],
-                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5}],
+                "w0": [{"bearer": "b", "discharged": False, "outstanding": True, "deadline": 2, "trigger_time": 0}],
+                "done": [{"bearer": "b", "discharged": True, "outstanding": False, "deadline": 5, "trigger_time": 0}],
             },
         )
         self.assertEqual(mut_discharge["standing"], "FEILI")

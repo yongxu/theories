@@ -128,59 +128,162 @@ def _standing_zh(standing: str) -> str:
 
 def _evaluate_h_due_for_state(
     state: str,
-    clock: int,
+    clock: int | None,
     obligations: Sequence[dict[str, Any]],
 ) -> tuple[bool, list[dict[str, Any]], bool]:
     """Evaluate H_b^due(s) := Discharged_b(s) or (Outstanding_b(s) and clock(s) < d_b).
 
+    Enforces `ObligationSpec` state invariants (including clock-independent
+    contradictions when `clock is None`):
+    - `dischargedNotOutstanding`: `not (discharged and outstanding)`
+    - `triggerLeClock`: explicit non-negative `int` `trigger_time <= clock`
+    - `discharged_at` consistency when supplied: `trigger_time <= discharged_at <= min(deadline, clock)`
+
     Returns `(all_ok, violations, incomplete)`.
     """
     violations: list[dict[str, Any]] = []
+    incomplete = False
     for ob in obligations:
         if not isinstance(ob, dict):
-            return False, [], True
+            incomplete = True
+            continue
         bearer = ob.get("bearer")
         discharged = ob.get("discharged")
         outstanding = ob.get("outstanding")
         deadline = ob.get("deadline")
-        if bearer is None or discharged is None or outstanding is None or deadline is None:
-            return False, [], True
-        if not isinstance(discharged, bool) or not isinstance(outstanding, bool):
-            raise ValueError(f"obligation booleans for state {state!r} must be bool")
-        d_val = _require_nonneg_int(deadline, f"obligation[{state}][{bearer}].deadline")
+        trigger_time = ob.get("trigger_time")
         discharged_at = ob.get("discharged_at")
-        if discharged and discharged_at is not None:
-            d_at = _require_nonneg_int(discharged_at, f"obligation[{state}][{bearer}].discharged_at")
-            if d_at > d_val or clock < d_at:
-                violations.append(
-                    {
-                        "state": state,
-                        "bearer": str(bearer),
-                        "obligation_id": ob.get("id"),
-                        "clock": clock,
-                        "discharged_at": d_at,
-                        "deadline": d_val,
-                        "discharged": discharged,
-                        "outstanding": outstanding,
-                        "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
-                    }
-                )
-                continue
-        h_due_ok = discharged or (outstanding and clock < d_val)
-        if not h_due_ok:
+        ob_id = ob.get("id")
+        if discharged is not None:
+            _require_strict_bool(discharged, f"obligation[{state}][{bearer}].discharged")
+        if outstanding is not None:
+            _require_strict_bool(outstanding, f"obligation[{state}][{bearer}].outstanding")
+        d_val = (
+            _require_nonneg_int(deadline, f"obligation[{state}][{bearer}].deadline")
+            if deadline is not None
+            else None
+        )
+        tr_val = (
+            _require_nonneg_int(trigger_time, f"obligation[{state}][{bearer}].trigger_time")
+            if trigger_time is not None
+            else None
+        )
+        d_at = (
+            _require_nonneg_int(discharged_at, f"obligation[{state}][{bearer}].discharged_at")
+            if discharged_at is not None
+            else None
+        )
+        if (
+            bearer is None
+            or (isinstance(bearer, str) and bearer == "")
+            or (isinstance(ob_id, str) and ob_id == "")
+            or discharged is None
+            or outstanding is None
+            or deadline is None
+            or trigger_time is None
+        ):
+            incomplete = True
+        bearer_str = "" if bearer is None else str(bearer)
+        if discharged is True and outstanding is True:
             violations.append(
                 {
                     "state": state,
-                    "bearer": str(bearer),
-                    "obligation_id": ob.get("id"),
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
                     "clock": clock,
+                    "trigger_time": tr_val,
+                    "deadline": d_val,
+                    "discharged": discharged,
+                    "outstanding": outstanding,
+                    "reason": "DISCHARGED_AND_OUTSTANDING_CONFLICT",
+                }
+            )
+            continue
+        if (discharged is False or (discharged is None and outstanding is True)) and d_at is not None:
+            violations.append(
+                {
+                    "state": state,
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
+                    "clock": clock,
+                    "trigger_time": tr_val,
+                    "discharged_at": d_at,
+                    "deadline": d_val,
+                    "discharged": discharged,
+                    "outstanding": outstanding,
+                    "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
+                }
+            )
+            continue
+        if clock is not None and tr_val is not None and tr_val > clock:
+            violations.append(
+                {
+                    "state": state,
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
+                    "clock": clock,
+                    "trigger_time": tr_val,
+                    "deadline": d_val,
+                    "discharged": discharged,
+                    "outstanding": outstanding,
+                    "reason": "TRIGGER_TIME_AFTER_CLOCK",
+                }
+            )
+            continue
+        if d_at is not None and (
+            (clock is not None and d_at > clock)
+            or (tr_val is not None and d_at < tr_val)
+            or (d_val is not None and d_at > d_val)
+        ):
+            violations.append(
+                {
+                    "state": state,
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
+                    "clock": clock,
+                    "trigger_time": tr_val,
+                    "discharged_at": d_at,
+                    "deadline": d_val,
+                    "discharged": discharged,
+                    "outstanding": outstanding,
+                    "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
+                }
+            )
+            continue
+        if discharged is False and outstanding is False:
+            violations.append(
+                {
+                    "state": state,
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
+                    "clock": clock,
+                    "trigger_time": tr_val,
                     "deadline": d_val,
                     "discharged": discharged,
                     "outstanding": outstanding,
                     "reason": "DEADLINE_EXPIRED_OR_UNSATISFIED",
                 }
             )
-    return (len(violations) == 0), violations, False
+            continue
+        if (discharged is False or (discharged is None and outstanding is True)) and d_val is not None and (
+            (clock is not None and clock >= d_val)
+            or (tr_val is not None and tr_val >= d_val)
+        ):
+            violations.append(
+                {
+                    "state": state,
+                    "bearer": bearer_str,
+                    "obligation_id": ob_id,
+                    "clock": clock,
+                    "trigger_time": tr_val,
+                    "deadline": d_val,
+                    "discharged": discharged,
+                    "outstanding": outstanding,
+                    "reason": "DEADLINE_EXPIRED_OR_UNSATISFIED",
+                }
+            )
+            continue
+    return (len(violations) == 0 and not incomplete), violations, incomplete
 
 
 def compute_persistent_compatibility(
@@ -201,17 +304,21 @@ def compute_persistent_compatibility(
     candidate_policy_by_cell: dict[Any, str] | None = None,
     rights_source: str = "external_reference",
     freedom_depth: int | None = None,
+    allow_discharged_sink_self_loop: bool = True,
 ) -> dict[str, Any]:
     """Compute monotone greatest fixed points `V^obs` and `W_R` over finite cells.
 
     Also evaluates:
     - Pointwise check `R(z) <= K_1step(z)` vs dynamic persistence `W_R`
-    - Non-resettable obligation deadlines `H_b^due` (explicitly catching
-      perpetual-`wait` loops, silent obligation deletion, and deadline resets,
-      contrasted against naive 1-step `CanRestore`)
+    - Non-resettable obligation deadlines `H_b^due` (enforcing `dischargedNotOutstanding`,
+      `trigger_time <= clock`, strict deadline & trigger-time immutability,
+      `dischargedStable`, and strict unit clock steps `clk_t == clk_s + 1` except
+      explicitly reported absorbing discharged sink self-loops when
+      `allow_discharged_sink_self_loop=True`)
     - Menu-preserving freedom tower `F_k^obs` when `ordinary_actions_by_state`
       or `freedom_depth` is provided.
     """
+    _require_strict_bool(allow_discharged_sink_self_loop, "allow_discharged_sink_self_loop")
     if rights_source == "F_obs":
         return {
             "status": "CIRCULAR_RIGHTS_ANCHOR",
@@ -404,7 +511,8 @@ def compute_persistent_compatibility(
                         "perpetual_wait_detected": False,
                     }
 
-    if initial_cells is not None and len(list(initial_cells)) == 0:
+    initial_cells_list = list(initial_cells) if initial_cells is not None else None
+    if initial_cells_list is not None and len(initial_cells_list) == 0:
         return {
             "status": "EMPTY_TARGET_CELLS",
             "standing": "WEI",
@@ -421,30 +529,49 @@ def compute_persistent_compatibility(
         obs_seq: Sequence[dict[str, Any]],
         state_name: str,
     ) -> tuple[dict[tuple[str, str], dict[str, Any]] | None, dict[str, Any] | None]:
+        def _bearer_key(val: Any) -> str:
+            return f"{type(val).__name__}:{val}"
+
         bearer_counts: dict[str, int] = {}
         for ob in obs_seq:
-            b = str(ob["bearer"])
-            bearer_counts[b] = bearer_counts.get(b, 0) + 1
+            b_val = ob["bearer"]
+            if isinstance(b_val, float):
+                raise ValueError(f"obligation[{state_name}].bearer cannot be float")
+            bk = _bearer_key(b_val)
+            bearer_counts[bk] = bearer_counts.get(bk, 0) + 1
         out: dict[tuple[str, str], dict[str, Any]] = {}
         for ob in obs_seq:
-            b = str(ob["bearer"])
+            b_val = ob["bearer"]
+            bk = _bearer_key(b_val)
             ob_id = ob.get("id")
-            if bearer_counts[b] > 1 and ob_id is None:
+            if ob_id is not None:
+                if isinstance(ob_id, float):
+                    raise ValueError(f"obligation[{state_name}][{b_val}].id cannot be float")
+                if isinstance(ob_id, str) and ob_id == "":
+                    return None, {
+                        "status": "INCOMPLETE_OBLIGATION_RECORD",
+                        "standing": "WEI",
+                        "standing_label_zh": _standing_zh("WEI"),
+                        "state": state_name,
+                        "bearer": str(b_val),
+                    }
+            if bearer_counts[bk] > 1 and ob_id is None:
                 return None, {
                     "status": "AMBIGUOUS_MULTI_OBLIGATION_NO_ID",
                     "standing": "WEI",
                     "standing_label_zh": _standing_zh("WEI"),
                     "state": state_name,
-                    "bearer": b,
+                    "bearer": str(b_val),
                 }
-            k = (b, f"id:{ob_id}") if ob_id is not None else (b, "single")
+            id_key = f"{type(ob_id).__name__}:{ob_id}" if ob_id is not None else "single"
+            k = (bk, id_key)
             if k in out:
                 return None, {
                     "status": "DUPLICATE_OBLIGATION_ID",
                     "standing": "WEI",
                     "standing_label_zh": _standing_zh("WEI"),
                     "state": state_name,
-                    "bearer": b,
+                    "bearer": str(b_val),
                     "obligation_id": ob_id,
                 }
             out[k] = ob
@@ -453,95 +580,434 @@ def compute_persistent_compatibility(
     h_eff_by_state: dict[str, bool] = {st: bool(hard_floor_by_state[st]) for st in all_states}
     h_due_violations: list[dict[str, Any]] = []
     deadline_reset_violations: list[dict[str, Any]] = []
+    discharged_sink_self_loops: list[dict[str, Any]] = []
     perpetual_wait_edges: set[tuple[str, str]] = set()
     invalid_obligation_edges: set[tuple[str, str]] = set()
     perpetual_wait_details: list[dict[str, Any]] = []
     naive_can_restore_trapped_states: list[str] = []
 
     if obligations_by_state is not None:
-        if clock_by_state is None:
-            return {
-                "status": "INCOMPLETE_CLOCK_FOR_OBLIGATIONS",
-                "standing": "WEI",
-                "standing_label_zh": _standing_zh("WEI"),
-                "v_obs_cells": [],
-                "w_r_cells": [],
-                "v_obs_minus_w_r": [],
-                "h_due_violations": [],
-                "perpetual_wait_detected": False,
-            }
+        def _trace_candidate_reachable_state_checks() -> tuple[
+            set[str],
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+        ]:
+            if candidate_policy_by_cell is None:
+                target_c_list = (
+                    list(initial_cells_list) if initial_cells_list is not None else sorted_cells
+                )
+                target_states = {
+                    st_m
+                    for c in target_c_list
+                    if c in cell_states
+                    for st_m in cell_members[c]
+                }
+                h_eff_all = [
+                    {
+                        "state": st_m,
+                        "reason": "CANDIDATE_POLICY_REACHES_H_OR_DUE_FAILURE",
+                    }
+                    for st_m in sorted(target_states)
+                    if not h_eff_by_state[st_m]
+                ]
+                return set(all_states), [], [], [], h_eff_all
+            seed_c = list(initial_cells_list) if initial_cells_list is not None else list(sorted_cells)
+            vis: set[Any] = set()
+            q: deque[Any] = deque()
+            r_states: set[str] = set()
+            disabled_viols: list[dict[str, Any]] = []
+            perp_viols: list[dict[str, Any]] = []
+            reset_viols: list[dict[str, Any]] = []
+            h_eff_viols: list[dict[str, Any]] = []
+            for c in seed_c:
+                if c in cell_states and c not in vis:
+                    vis.add(c)
+                    q.append(c)
+            while q:
+                c = q.popleft()
+                for st_m in cell_members[c]:
+                    r_states.add(st_m)
+                    if not h_eff_by_state[st_m]:
+                        h_eff_viols.append(
+                            {
+                                "state": st_m,
+                                "cell": _cell_to_jsonable(c),
+                                "reason": "CANDIDATE_POLICY_REACHES_H_OR_DUE_FAILURE",
+                            }
+                        )
+                if c not in candidate_policy_by_cell or candidate_policy_by_cell[c] is None:
+                    continue
+                chosen_a = candidate_policy_by_cell[c]
+                for st_m in cell_members[c]:
+                    if chosen_a not in actions_by_state[st_m]:
+                        disabled_viols.append(
+                            {
+                                "state": st_m,
+                                "cell": _cell_to_jsonable(c),
+                                "action": chosen_a,
+                                "reason": "CANDIDATE_ACTION_NOT_ENABLED",
+                            }
+                        )
+                        continue
+                    if (st_m, chosen_a) in perpetual_wait_edges:
+                        perp_viols.append(
+                            {
+                                "state": st_m,
+                                "cell": _cell_to_jsonable(c),
+                                "action": chosen_a,
+                                "reason": "PERPETUAL_WAIT_DEPRIVATION",
+                            }
+                        )
+                    elif (st_m, chosen_a) in invalid_obligation_edges:
+                        reset_viols.append(
+                            {"state": st_m, "action": chosen_a, "reason": "INVALID_OBLIGATION_TRANSITION"}
+                        )
+                    for nxt_m in transitions[(st_m, chosen_a)]:
+                        for nxt_c in state_to_cells[str(nxt_m)]:
+                            if nxt_c not in vis:
+                                vis.add(nxt_c)
+                                q.append(nxt_c)
+            return r_states, disabled_viols, perp_viols, reset_viols, h_eff_viols
+
+        def _partial_obligation_key_map(
+            obs_seq: Sequence[dict[str, Any]],
+        ) -> tuple[dict[tuple[str, str], dict[str, Any]], bool, set[str]]:
+            def _bearer_key(val: Any) -> str:
+                return f"{type(val).__name__}:{val}"
+
+            all_bearers_valid = True
+            dirty_bearers: set[str] = set()
+            bearer_counts: dict[str, int] = {}
+            for ob in obs_seq:
+                if not isinstance(ob, dict):
+                    all_bearers_valid = False
+                    continue
+                b_val = ob.get("bearer")
+                if b_val is None or isinstance(b_val, float) or (isinstance(b_val, str) and b_val == ""):
+                    all_bearers_valid = False
+                    continue
+                bk = _bearer_key(b_val)
+                bearer_counts[bk] = bearer_counts.get(bk, 0) + 1
+
+            seen_keys: dict[tuple[str, str], int] = {}
+            candidates: dict[tuple[str, str], dict[str, Any]] = {}
+            for ob in obs_seq:
+                if not isinstance(ob, dict):
+                    continue
+                b_val = ob.get("bearer")
+                if b_val is None or isinstance(b_val, float) or (isinstance(b_val, str) and b_val == ""):
+                    continue
+                bk = _bearer_key(b_val)
+                ob_id = ob.get("id")
+                if ob_id is not None and (isinstance(ob_id, float) or (isinstance(ob_id, str) and ob_id == "")):
+                    dirty_bearers.add(bk)
+                    continue
+                if bearer_counts[bk] > 1 and ob_id is None:
+                    dirty_bearers.add(bk)
+                    continue
+                id_key = f"{type(ob_id).__name__}:{ob_id}" if ob_id is not None else "single"
+                k = (bk, id_key)
+                seen_keys[k] = seen_keys.get(k, 0) + 1
+                if seen_keys[k] > 1:
+                    dirty_bearers.add(bk)
+                candidates[k] = ob
+            return (
+                {k: ob for k, ob in candidates.items() if seen_keys.get(k, 0) == 1},
+                all_bearers_valid,
+                dirty_bearers,
+            )
+
+        clock_by_state_int: dict[str, int] = {}
+        obs_map_by_state: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
+        partial_obs_map_by_state: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
+        cleanly_keyed_by_state: dict[str, bool] = {}
+        dirty_bearers_by_state: dict[str, set[str]] = {}
+        missing_clock_state: str | None = None
+        incomplete_obligation_state: str | None = None
+        ob_key_err: dict[str, Any] | None = None
         for st in sorted(all_states):
-            obs_st = obligations_by_state.get(st, ())
-            if not obs_st:
+            raw_obs = obligations_by_state.get(st, ())
+            clk_raw = None if clock_by_state is None else clock_by_state.get(st)
+            if clk_raw is None:
+                if missing_clock_state is None:
+                    missing_clock_state = st
+                if (
+                    raw_obs is not None
+                    and not isinstance(raw_obs, (str, bytes, dict))
+                    and isinstance(raw_obs, Sequence)
+                ):
+                    _, st_viols, inc_clockless = _evaluate_h_due_for_state(st, None, raw_obs)
+                    if st_viols:
+                        h_eff_by_state[st] = False
+                        h_due_violations.extend(st_viols)
+                    if not inc_clockless:
+                        obs_c_map, ob_c_err = _obligation_key_map(raw_obs, st)
+                        if ob_c_err is None and obs_c_map is not None:
+                            obs_map_by_state[st] = obs_c_map
+                            partial_obs_map_by_state[st] = obs_c_map
+                            cleanly_keyed_by_state[st] = True
+                            dirty_bearers_by_state[st] = set()
+                            continue
+                    p_map, p_clean, p_dirty = _partial_obligation_key_map(raw_obs)
+                    partial_obs_map_by_state[st] = p_map
+                    cleanly_keyed_by_state[st] = p_clean
+                    dirty_bearers_by_state[st] = p_dirty
+                else:
+                    cleanly_keyed_by_state[st] = False
+                    dirty_bearers_by_state[st] = set()
                 continue
-            if st not in clock_by_state or clock_by_state[st] is None:
-                return {
-                    "status": "INCOMPLETE_CLOCK_FOR_OBLIGATIONS",
-                    "standing": "WEI",
-                    "standing_label_zh": _standing_zh("WEI"),
-                    "missing_state": st,
-                    "v_obs_cells": [],
-                    "w_r_cells": [],
-                    "v_obs_minus_w_r": [],
-                    "h_due_violations": [],
-                    "perpetual_wait_detected": False,
-                }
-            clk_s = _require_nonneg_int(clock_by_state[st], f"clock_by_state[{st}]")
-            ok_due, st_viols, inc = _evaluate_h_due_for_state(st, clk_s, obs_st)
-            if inc:
-                return {
-                    "status": "INCOMPLETE_OBLIGATION_RECORD",
-                    "standing": "WEI",
-                    "standing_label_zh": _standing_zh("WEI"),
-                    "state": st,
-                    "v_obs_cells": [],
-                    "w_r_cells": [],
-                    "v_obs_minus_w_r": [],
-                    "h_due_violations": [],
-                    "perpetual_wait_detected": False,
-                }
-            if not ok_due:
+            clk_s = _require_nonneg_int(clk_raw, f"clock_by_state[{st}]")
+            clock_by_state_int[st] = clk_s
+            if (
+                raw_obs is None
+                or isinstance(raw_obs, (str, bytes, dict))
+                or not isinstance(raw_obs, Sequence)
+            ):
+                if incomplete_obligation_state is None:
+                    incomplete_obligation_state = st
+                cleanly_keyed_by_state[st] = False
+                dirty_bearers_by_state[st] = set()
+                continue
+            ok_due, st_viols, inc = _evaluate_h_due_for_state(st, clk_s, raw_obs)
+            if st_viols:
                 h_eff_by_state[st] = False
                 h_due_violations.extend(st_viols)
-
-        # Check non-resettability and perpetual-wait loops across transitions
-        for st in sorted(all_states):
-            obs_s_map, ob_err = _obligation_key_map(obligations_by_state.get(st, ()), st)
+            if inc:
+                if incomplete_obligation_state is None:
+                    incomplete_obligation_state = st
+                p_map, p_clean, p_dirty = _partial_obligation_key_map(raw_obs)
+                partial_obs_map_by_state[st] = p_map
+                cleanly_keyed_by_state[st] = p_clean
+                dirty_bearers_by_state[st] = p_dirty
+                continue
+            if not ok_due:
+                h_eff_by_state[st] = False
+            obs_s_map, ob_err = _obligation_key_map(raw_obs, st)
             if ob_err is not None or obs_s_map is None:
-                return ob_err or {"status": "INCOMPLETE_OBLIGATION_RECORD", "standing": "WEI"}
+                if ob_key_err is None:
+                    ob_key_err = ob_err or {
+                        "status": "INCOMPLETE_OBLIGATION_RECORD",
+                        "standing": "WEI",
+                        "standing_label_zh": _standing_zh("WEI"),
+                        "state": st,
+                    }
+                p_map, p_clean, p_dirty = _partial_obligation_key_map(raw_obs)
+                partial_obs_map_by_state[st] = p_map
+                cleanly_keyed_by_state[st] = p_clean
+                dirty_bearers_by_state[st] = p_dirty
+                continue
+            obs_map_by_state[st] = obs_s_map
+            partial_obs_map_by_state[st] = obs_s_map
+            cleanly_keyed_by_state[st] = True
+            dirty_bearers_by_state[st] = set()
+
+        # Check unit clock step, dischargedStable, non-resettability, and perpetual-wait loops
+        # across all states (clock checks when both endpoint clocks exist; obligation
+        # transition invariants across all pairwise matched complete obligation keys).
+        for st in sorted(all_states):
+            clk_s_opt = clock_by_state_int.get(st)
+            obs_s_map = obs_map_by_state.get(st)
+            pair_s_map = partial_obs_map_by_state.get(st, {})
             outstanding_s = {
                 k: ob
-                for k, ob in obs_s_map.items()
-                if not ob["discharged"] and ob["outstanding"]
+                for k, ob in pair_s_map.items()
+                if ob.get("discharged") is False and ob.get("outstanding") is True
             }
-            if not outstanding_s:
-                continue
-            clk_s = _require_nonneg_int(clock_by_state[st], f"clock_by_state[{st}]")
+            known_outstanding_s = {
+                k: ob for k, ob in pair_s_map.items() if ob.get("outstanding") is True
+            }
+            not_discharged_s = {
+                k: ob
+                for k, ob in pair_s_map.items()
+                if ob.get("discharged") is False or ob.get("outstanding") is True
+            }
+            discharged_s = {
+                k: ob
+                for k, ob in pair_s_map.items()
+                if ob.get("discharged") is True
+                or (ob.get("discharged") is None and ob.get("outstanding") is False)
+                or (
+                    ob.get("discharged") is None
+                    and ob.get("outstanding") is not True
+                    and ob.get("discharged_at") is not None
+                )
+            }
+            all_discharged_sink_state = (
+                obs_s_map is not None
+                and len(obs_s_map) > 0
+                and not known_outstanding_s
+                and all(ob["discharged"] and not ob["outstanding"] for ob in obs_s_map.values())
+            )
+            is_absorbing_sink_state = bool(actions_by_state[st]) and all(
+                str(nxt) == st
+                for a in actions_by_state[st]
+                for nxt in transitions[(st, a)]
+            )
             has_restore_step = False
             has_stalled_wait = False
 
             for act in actions_by_state[st]:
-                for nxt in transitions[(st, act)]:
-                    nxt_s = str(nxt)
-                    obs_t_map, ob_t_err = _obligation_key_map(obligations_by_state.get(nxt_s, ()), nxt_s)
-                    if ob_t_err is not None or obs_t_map is None:
-                        return ob_t_err or {"status": "INCOMPLETE_OBLIGATION_RECORD", "standing": "WEI"}
-                    if nxt_s not in clock_by_state or clock_by_state[nxt_s] is None:
-                        return {
-                            "status": "INCOMPLETE_CLOCK_FOR_OBLIGATIONS",
-                            "standing": "WEI",
-                            "standing_label_zh": _standing_zh("WEI"),
-                            "missing_state": nxt_s,
-                            "v_obs_cells": [],
-                            "w_r_cells": [],
-                            "v_obs_minus_w_r": [],
-                            "h_due_violations": [],
-                            "perpetual_wait_detected": False,
-                        }
-                    clk_t = _require_nonneg_int(clock_by_state[nxt_s], f"clock_by_state[{nxt_s}]")
-                    for ob_key, ob_s in sorted(outstanding_s.items()):
-                        bearer = ob_key[0]
-                        if ob_key not in obs_t_map:
+                succs = [str(nxt) for nxt in transitions[(st, act)]]
+                seen_succs: set[str] = set()
+                for nxt_s in succs:
+                    if nxt_s in seen_succs:
+                        continue
+                    seen_succs.add(nxt_s)
+                    clk_t_opt = clock_by_state_int.get(nxt_s)
+                    has_both_clocks = clk_s_opt is not None and clk_t_opt is not None
+                    obs_t_map = obs_map_by_state.get(nxt_s)
+                    pair_t_map = partial_obs_map_by_state.get(nxt_s, {})
+
+                    if has_both_clocks:
+                        clk_s = clk_s_opt
+                        clk_t = clk_t_opt
+                        is_discharged_sink_loop = (
+                            allow_discharged_sink_self_loop
+                            and all_discharged_sink_state
+                            and is_absorbing_sink_state
+                            and nxt_s == st
+                            and clk_t == clk_s
+                        )
+                        if is_discharged_sink_loop:
+                            discharged_sink_self_loops.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "clock": clk_s,
+                                    "discharged_obligation_count": len(obs_s_map or ()),
+                                    "obligation_keys": [list(k) for k in sorted((obs_s_map or {}).keys())],
+                                    "reason": "DISCHARGED_SINK_SELF_LOOP_CLOCK_ALLOWED",
+                                }
+                            )
+                        else:
+                            if clk_t > clk_s + 1:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "clock_before": clk_s,
+                                        "clock_after": clk_t,
+                                        "reason": "NON_UNIT_CLOCK_STEP",
+                                    }
+                                )
+                            elif clk_t <= clk_s:
+                                if (
+                                    outstanding_s
+                                    and obs_t_map is None
+                                    and any(k not in pair_t_map for k in outstanding_s)
+                                ):
+                                    perpetual_wait_edges.add((st, act))
+                                    invalid_obligation_edges.add((st, act))
+                                    has_stalled_wait = True
+                                    for ob_key, ob_s in sorted(outstanding_s.items()):
+                                        if ob_key not in pair_t_map:
+                                            perpetual_wait_details.append(
+                                                {
+                                                    "state": st,
+                                                    "action": act,
+                                                    "next_state": nxt_s,
+                                                    "bearer": str(ob_s["bearer"]),
+                                                    "obligation_key": ob_key[1],
+                                                    "clock_before": clk_s,
+                                                    "clock_after": clk_t,
+                                                    "reason": "PERPETUAL_WAIT_STALLED_CLOCK",
+                                                }
+                                            )
+                                elif (
+                                    not allow_discharged_sink_self_loop
+                                    or nxt_s != st
+                                    or clk_t < clk_s
+                                    or not is_absorbing_sink_state
+                                    or (obs_s_map is not None and not outstanding_s)
+                                ):
+                                    invalid_obligation_edges.add((st, act))
+                                    deadline_reset_violations.append(
+                                        {
+                                            "state": st,
+                                            "action": act,
+                                            "next_state": nxt_s,
+                                            "clock_before": clk_s,
+                                            "clock_after": clk_t,
+                                            "reason": "STALLED_CLOCK_AFTER_DISCHARGE",
+                                        }
+                                    )
+                    elif nxt_s == st:
+                        if known_outstanding_s:
+                            perpetual_wait_edges.add((st, act))
+                            invalid_obligation_edges.add((st, act))
+                            has_stalled_wait = True
+                            for ob_key, ob_s in sorted(known_outstanding_s.items()):
+                                perpetual_wait_details.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": str(ob_s["bearer"]),
+                                        "obligation_key": ob_key[1],
+                                        "clock_before": clk_s_opt,
+                                        "clock_after": clk_t_opt,
+                                        "reason": "PERPETUAL_WAIT_STALLED_CLOCK",
+                                    }
+                                )
+                        elif (
+                            not allow_discharged_sink_self_loop
+                            or not is_absorbing_sink_state
+                            or (obs_s_map is not None and not all_discharged_sink_state)
+                        ):
+                            invalid_obligation_edges.add((st, act))
+                            deadline_reset_violations.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "clock_before": clk_s_opt,
+                                    "clock_after": clk_t_opt,
+                                    "reason": "STALLED_CLOCK_AFTER_DISCHARGE",
+                                }
+                            )
+                    elif clk_t_opt == 0:
+                        invalid_obligation_edges.add((st, act))
+                        deadline_reset_violations.append(
+                            {
+                                "state": st,
+                                "action": act,
+                                "next_state": nxt_s,
+                                "clock_before": clk_s_opt,
+                                "clock_after": clk_t_opt,
+                                "reason": "STALLED_CLOCK_AFTER_DISCHARGE",
+                            }
+                        )
+
+                    nxt_all_bearers_valid = cleanly_keyed_by_state.get(nxt_s, False)
+                    nxt_dirty_bearers = dirty_bearers_by_state.get(nxt_s, set())
+                    is_non_sink_step = (
+                        nxt_s != st
+                        or not allow_discharged_sink_self_loop
+                        or not is_absorbing_sink_state
+                        or not all_discharged_sink_state
+                    )
+
+                    # Enforce dischargedStable across every outgoing transition
+                    for ob_key, ob_s in sorted(discharged_s.items()):
+                        bearer = str(ob_s["bearer"])
+                        d_at_s = ob_s.get("discharged_at")
+                        d_at_s_i = (
+                            _require_nonneg_int(d_at_s, "discharged_at_s")
+                            if d_at_s is not None
+                            else None
+                        )
+                        if (
+                            clk_s_opt is None
+                            and clk_t_opt is not None
+                            and is_non_sink_step
+                            and d_at_s_i is not None
+                            and d_at_s_i >= clk_t_opt
+                        ):
                             invalid_obligation_edges.add((st, act))
                             deadline_reset_violations.append(
                                 {
@@ -550,20 +1016,14 @@ def compute_persistent_compatibility(
                                     "next_state": nxt_s,
                                     "bearer": bearer,
                                     "obligation_key": ob_key[1],
-                                    "reason": "SILENT_OBLIGATION_DELETION",
+                                    "clock_before": clk_s_opt,
+                                    "clock_after": clk_t_opt,
+                                    "discharged_at": d_at_s_i,
+                                    "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
                                 }
                             )
-                            continue
-                        ob_t = obs_t_map[ob_key]
-                        d_s = _require_nonneg_int(ob_s["deadline"], "deadline_s")
-                        d_t = _require_nonneg_int(ob_t["deadline"], "deadline_t")
-                        if ob_t["discharged"]:
-                            d_at = ob_t.get("discharged_at")
-                            d_at_bad = False
-                            if d_at is not None:
-                                d_at_i = _require_nonneg_int(d_at, "discharged_at")
-                                d_at_bad = (d_at_i < clk_s) or (d_at_i > clk_t) or (d_at_i > d_s)
-                            if d_t != d_s or clk_s >= d_s or clk_t > d_s or clk_t <= clk_s or d_at_bad:
+                        if ob_key not in pair_t_map:
+                            if nxt_all_bearers_valid and ob_key[0] not in nxt_dirty_bearers:
                                 invalid_obligation_edges.add((st, act))
                                 deadline_reset_violations.append(
                                     {
@@ -572,18 +1032,34 @@ def compute_persistent_compatibility(
                                         "next_state": nxt_s,
                                         "bearer": bearer,
                                         "obligation_key": ob_key[1],
-                                        "clock_before": clk_s,
-                                        "clock_after": clk_t,
-                                        "discharged_at": d_at,
-                                        "deadline": d_s,
-                                        "deadline_after": d_t,
-                                        "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
+                                        "reason": "SILENT_DISCHARGED_DELETION",
                                     }
                                 )
-                            else:
-                                has_restore_step = True
                             continue
-                        if d_t > d_s:
+                        ob_t = pair_t_map[ob_key]
+                        d_s_raw = ob_s.get("deadline")
+                        d_t_raw = ob_t.get("deadline")
+                        d_s_opt = _require_nonneg_int(d_s_raw, "deadline_s") if d_s_raw is not None else None
+                        d_t_opt = _require_nonneg_int(d_t_raw, "deadline_t") if d_t_raw is not None else None
+                        tr_s_raw = ob_s.get("trigger_time")
+                        tr_t_raw = ob_t.get("trigger_time")
+                        tr_s_opt = (
+                            _require_nonneg_int(tr_s_raw, "trigger_time_s")
+                            if tr_s_raw is not None
+                            else None
+                        )
+                        tr_t_opt = (
+                            _require_nonneg_int(tr_t_raw, "trigger_time_t")
+                            if tr_t_raw is not None
+                            else None
+                        )
+                        dis_t = ob_t.get("discharged")
+                        out_t = ob_t.get("outstanding")
+                        if (
+                            dis_t is False
+                            or out_t is True
+                            or (d_s_opt is not None and d_t_opt is not None and d_t_opt != d_s_opt)
+                        ):
                             invalid_obligation_edges.add((st, act))
                             deadline_reset_violations.append(
                                 {
@@ -592,12 +1068,228 @@ def compute_persistent_compatibility(
                                     "next_state": nxt_s,
                                     "bearer": bearer,
                                     "obligation_key": ob_key[1],
-                                    "deadline_before": d_s,
-                                    "deadline_after": d_t,
-                                    "reason": "DEADLINE_RESET_VIOLATION",
+                                    "discharged_before": ob_s.get("discharged"),
+                                    "discharged_after": dis_t,
+                                    "outstanding_after": out_t,
+                                    "deadline_before": d_s_opt,
+                                    "deadline_after": d_t_opt,
+                                    "reason": "UNDISCHARGE_OR_REGRESSION_VIOLATION",
                                 }
                             )
-                        if clk_t <= clk_s:
+                        if tr_s_opt is not None and tr_t_opt is not None and tr_t_opt != tr_s_opt:
+                            invalid_obligation_edges.add((st, act))
+                            deadline_reset_violations.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "bearer": bearer,
+                                    "obligation_key": ob_key[1],
+                                    "trigger_time_before": tr_s_opt,
+                                    "trigger_time_after": tr_t_opt,
+                                    "reason": "TRIGGER_TIME_MUTATION_VIOLATION",
+                                }
+                            )
+                        d_at_t = ob_t.get("discharged_at")
+                        if d_at_s_i is not None or d_at_t is not None:
+                            d_at_t_i = (
+                                _require_nonneg_int(d_at_t, "discharged_at_t")
+                                if d_at_t is not None
+                                else None
+                            )
+                            if d_at_t_i != d_at_s_i:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": bearer,
+                                        "obligation_key": ob_key[1],
+                                        "discharged_at_before": d_at_s_i,
+                                        "discharged_at_after": d_at_t_i,
+                                        "reason": "DISCHARGED_AT_MUTATION_VIOLATION",
+                                    }
+                                )
+
+                    # Enforce nonResettable and unit-clock progress for non-discharged/outstanding obligations
+                    for ob_key, ob_s in sorted(not_discharged_s.items()):
+                        bearer = str(ob_s["bearer"])
+                        if ob_key not in pair_t_map:
+                            if nxt_all_bearers_valid and ob_key[0] not in nxt_dirty_bearers:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": bearer,
+                                        "obligation_key": ob_key[1],
+                                        "reason": "SILENT_OBLIGATION_DELETION",
+                                    }
+                                )
+                            continue
+                        ob_t = pair_t_map[ob_key]
+                        d_s_raw = ob_s.get("deadline")
+                        d_t_raw = ob_t.get("deadline")
+                        d_s_opt = _require_nonneg_int(d_s_raw, "deadline_s") if d_s_raw is not None else None
+                        d_t_opt = _require_nonneg_int(d_t_raw, "deadline_t") if d_t_raw is not None else None
+                        tr_s_raw = ob_s.get("trigger_time")
+                        tr_t_raw = ob_t.get("trigger_time")
+                        tr_s_opt = (
+                            _require_nonneg_int(tr_s_raw, "trigger_time_s")
+                            if tr_s_raw is not None
+                            else None
+                        )
+                        tr_t_opt = (
+                            _require_nonneg_int(tr_t_raw, "trigger_time_t")
+                            if tr_t_raw is not None
+                            else None
+                        )
+                        if tr_s_opt is not None and tr_t_opt is not None and tr_t_opt != tr_s_opt:
+                            invalid_obligation_edges.add((st, act))
+                            deadline_reset_violations.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "bearer": bearer,
+                                    "obligation_key": ob_key[1],
+                                    "trigger_time_before": tr_s_opt,
+                                    "trigger_time_after": tr_t_opt,
+                                    "reason": "TRIGGER_TIME_MUTATION_VIOLATION",
+                                }
+                            )
+                        if clk_t_opt is not None and tr_s_opt is not None and tr_s_opt >= clk_t_opt:
+                            invalid_obligation_edges.add((st, act))
+                            deadline_reset_violations.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "bearer": bearer,
+                                    "obligation_key": ob_key[1],
+                                    "clock_before": clk_s_opt,
+                                    "clock_after": clk_t_opt,
+                                    "trigger_time_before": tr_s_opt,
+                                    "reason": "TRIGGER_TIME_AFTER_CLOCK",
+                                }
+                            )
+                        d_at = ob_t.get("discharged_at")
+                        if ob_t.get("discharged") is True or (
+                            ob_t.get("discharged") is None
+                            and d_at is not None
+                            and ob_s.get("discharged") is not True
+                        ):
+                            if ob_s.get("discharged") is True:
+                                continue
+                            d_at_bad = False
+                            if d_at is not None:
+                                d_at_i = _require_nonneg_int(d_at, "discharged_at")
+                                d_at_bad = (
+                                    (clk_s_opt is not None and d_at_i <= clk_s_opt)
+                                    or (clk_s_opt is not None and d_at_i > clk_s_opt + 1)
+                                    or (clk_t_opt is not None and d_at_i < clk_t_opt)
+                                    or (clk_t_opt is not None and d_at_i > clk_t_opt)
+                                    or (d_s_opt is not None and d_at_i > d_s_opt)
+                                    or (tr_s_opt is not None and d_at_i <= tr_s_opt)
+                                )
+                            clock_bad = (
+                                (clk_s_opt is not None and d_s_opt is not None and clk_s_opt >= d_s_opt)
+                                or (clk_t_opt is not None and d_s_opt is not None and clk_t_opt > d_s_opt)
+                                or (has_both_clocks and clk_t_opt <= clk_s_opt)
+                            )
+                            if ob_t.get("discharged") is True:
+                                if (
+                                    ob_t.get("outstanding") is True
+                                    or (d_s_opt is not None and d_t_opt is not None and d_t_opt != d_s_opt)
+                                    or clock_bad
+                                    or d_at_bad
+                                ):
+                                    invalid_obligation_edges.add((st, act))
+                                    deadline_reset_violations.append(
+                                        {
+                                            "state": st,
+                                            "action": act,
+                                            "next_state": nxt_s,
+                                            "bearer": bearer,
+                                            "obligation_key": ob_key[1],
+                                            "clock_before": clk_s_opt,
+                                            "clock_after": clk_t_opt,
+                                            "discharged_at": d_at,
+                                            "deadline": d_s_opt,
+                                            "deadline_after": d_t_opt,
+                                            "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
+                                        }
+                                    )
+                                elif (
+                                    has_both_clocks
+                                    and clk_t_opt == clk_s_opt + 1
+                                    and tr_s_opt is not None
+                                    and tr_t_opt is not None
+                                    and tr_t_opt == tr_s_opt
+                                ):
+                                    has_restore_step = True
+                                continue
+                            if d_at_bad or clock_bad:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": bearer,
+                                        "obligation_key": ob_key[1],
+                                        "clock_before": clk_s_opt,
+                                        "clock_after": clk_t_opt,
+                                        "discharged_at": d_at,
+                                        "deadline": d_s_opt,
+                                        "deadline_after": d_t_opt,
+                                        "reason": "LATE_OR_INCONSISTENT_DISCHARGE",
+                                    }
+                                )
+                        if ob_t.get("discharged") is False and ob_t.get("outstanding") is False:
+                            invalid_obligation_edges.add((st, act))
+                            deadline_reset_violations.append(
+                                {
+                                    "state": st,
+                                    "action": act,
+                                    "next_state": nxt_s,
+                                    "bearer": bearer,
+                                    "obligation_key": ob_key[1],
+                                    "reason": "OBLIGATION_DROPPED_WITHOUT_DISCHARGE",
+                                }
+                            )
+                        if d_s_opt is not None and d_t_opt is not None:
+                            if d_t_opt > d_s_opt:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": bearer,
+                                        "obligation_key": ob_key[1],
+                                        "deadline_before": d_s_opt,
+                                        "deadline_after": d_t_opt,
+                                        "reason": "DEADLINE_RESET_VIOLATION",
+                                    }
+                                )
+                            elif d_t_opt < d_s_opt:
+                                invalid_obligation_edges.add((st, act))
+                                deadline_reset_violations.append(
+                                    {
+                                        "state": st,
+                                        "action": act,
+                                        "next_state": nxt_s,
+                                        "bearer": bearer,
+                                        "obligation_key": ob_key[1],
+                                        "deadline_before": d_s_opt,
+                                        "deadline_after": d_t_opt,
+                                        "reason": "DEADLINE_MUTATION_VIOLATION",
+                                    }
+                                )
+                        if has_both_clocks and clk_t_opt <= clk_s_opt and ob_t.get("discharged") is not True:
                             perpetual_wait_edges.add((st, act))
                             invalid_obligation_edges.add((st, act))
                             has_stalled_wait = True
@@ -608,13 +1300,116 @@ def compute_persistent_compatibility(
                                     "next_state": nxt_s,
                                     "bearer": bearer,
                                     "obligation_key": ob_key[1],
-                                    "clock_before": clk_s,
-                                    "clock_after": clk_t,
+                                    "clock_before": clk_s_opt,
+                                    "clock_after": clk_t_opt,
                                     "reason": "PERPETUAL_WAIT_STALLED_CLOCK",
                                 }
                             )
             if has_restore_step and has_stalled_wait:
                 naive_can_restore_trapped_states.append(st)
+
+        phase2_incomplete_result: dict[str, Any] | None = None
+        if (
+            missing_clock_state is not None
+            or incomplete_obligation_state is not None
+            or ob_key_err is not None
+        ):
+            cand_reach, disabled_viols, cand_perp_viols, cand_reset_viols, h_eff_viols = (
+                _trace_candidate_reachable_state_checks()
+            )
+            reachable_h_due = [v for v in h_due_violations if v.get("state") in cand_reach]
+            eff_perp = bool(cand_perp_viols) or (
+                candidate_policy_by_cell is None and bool(perpetual_wait_edges)
+            )
+            eff_reset = cand_reset_viols if candidate_policy_by_cell is not None else deadline_reset_violations
+            eff_cand_viols = disabled_viols + cand_perp_viols + h_eff_viols
+            if eff_perp:
+                return {
+                    "status": "PERPETUAL_WAIT_DEPRIVATION",
+                    "standing": "FEILI",
+                    "standing_label_zh": _standing_zh("FEILI"),
+                    "v_obs_cells": [],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "deadline_reset_violations": deadline_reset_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": True,
+                    "perpetual_wait_details": perpetual_wait_details,
+                    "candidate_policy_violations": eff_cand_viols,
+                }
+            if reachable_h_due or eff_reset:
+                return {
+                    "status": "OBLIGATION_DEADLINE_VIOLATED",
+                    "standing": "FEILI",
+                    "standing_label_zh": _standing_zh("FEILI"),
+                    "state": missing_clock_state or incomplete_obligation_state,
+                    "missing_clock_state": missing_clock_state,
+                    "incomplete_obligation_state": incomplete_obligation_state,
+                    "v_obs_cells": [],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "deadline_reset_violations": deadline_reset_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            if eff_cand_viols:
+                return {
+                    "status": (
+                        "NOT_IN_VIABILITY_KERNEL_V_OBS"
+                        if candidate_policy_by_cell is None
+                        else "CANDIDATE_POLICY_VIOLATION"
+                    ),
+                    "standing": "FEILI",
+                    "standing_label_zh": _standing_zh("FEILI"),
+                    "v_obs_cells": [],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "deadline_reset_violations": deadline_reset_violations,
+                    "candidate_policy_violations": (
+                        [] if candidate_policy_by_cell is None else eff_cand_viols
+                    ),
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            if missing_clock_state is not None:
+                phase2_incomplete_result = {
+                    "status": "INCOMPLETE_CLOCK_FOR_OBLIGATIONS",
+                    "standing": "WEI",
+                    "standing_label_zh": _standing_zh("WEI"),
+                    "missing_state": missing_clock_state,
+                    "v_obs_cells": [],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            elif incomplete_obligation_state is not None:
+                phase2_incomplete_result = {
+                    "status": "INCOMPLETE_OBLIGATION_RECORD",
+                    "standing": "WEI",
+                    "standing_label_zh": _standing_zh("WEI"),
+                    "state": incomplete_obligation_state,
+                    "v_obs_cells": [],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            else:
+                ob_key_err.setdefault("v_obs_cells", [])
+                ob_key_err.setdefault("w_r_cells", [])
+                ob_key_err.setdefault("v_obs_minus_w_r", [])
+                ob_key_err.setdefault("h_due_violations", h_due_violations)
+                ob_key_err.setdefault("discharged_sink_self_loops", discharged_sink_self_loops)
+                ob_key_err.setdefault("perpetual_wait_detected", False)
+                phase2_incomplete_result = ob_key_err
+    else:
+        phase2_incomplete_result = None
 
     # 3. Precompute cell-level H^#, CommonEnabled, NextCells, and RequiredRights R(z).
     h_sharp: dict[Any, bool] = {
@@ -643,21 +1438,10 @@ def compute_persistent_compatibility(
     candidate_traversed_reset_edges: list[dict[str, Any]] = []
     missing_candidate_cells: list[Any] = []
     reachable_candidate_choices: list[tuple[Any, str]] = []
+    reachable_candidate_states: set[str] = set()
     if candidate_policy_by_cell is not None:
         unknown_cand = [k for k in candidate_policy_by_cell if k not in cell_states]
-        if unknown_cand:
-            return {
-                "status": "UNMAPPED_CANDIDATE_POLICY_CELLS",
-                "standing": "WEI",
-                "standing_label_zh": _standing_zh("WEI"),
-                "unknown_cells": [_cell_to_jsonable(c) for c in unknown_cand],
-                "v_obs_cells": [],
-                "w_r_cells": [],
-                "v_obs_minus_w_r": [],
-                "h_due_violations": h_due_violations,
-                "perpetual_wait_detected": False,
-            }
-        seed_cells = list(initial_cells) if initial_cells is not None else list(sorted_cells)
+        seed_cells = list(initial_cells_list) if initial_cells_list is not None else list(sorted_cells)
         visited_cells: set[Any] = set()
         cell_queue: deque[Any] = deque()
         for c in seed_cells:
@@ -667,6 +1451,7 @@ def compute_persistent_compatibility(
         while cell_queue:
             c = cell_queue.popleft()
             for st in cell_members[c]:
+                reachable_candidate_states.add(st)
                 if not h_eff_by_state[st]:
                     candidate_policy_violations.append(
                         {
@@ -714,96 +1499,65 @@ def compute_persistent_compatibility(
                     if nxt_c not in visited_cells:
                         visited_cells.add(nxt_c)
                         cell_queue.append(nxt_c)
+    else:
+        unknown_cand = []
 
-    if required_rights_by_cell is not None:
-        unknown_r_cells = [k for k in required_rights_by_cell if k not in cell_states]
-        if unknown_r_cells:
-            return {
-                "status": "UNMAPPED_REQUIRED_RIGHTS_CELLS",
-                "standing": "WEI",
-                "standing_label_zh": _standing_zh("WEI"),
-                "unknown_cells": [_cell_to_jsonable(k) for k in unknown_r_cells],
-                "v_obs_cells": [],
-                "w_r_cells": [],
-                "v_obs_minus_w_r": [],
-                "h_due_violations": h_due_violations,
-                "perpetual_wait_detected": False,
-            }
-    if required_rights_by_state is not None:
-        unknown_r_states = [k for k in required_rights_by_state if k not in all_states]
-        if unknown_r_states:
-            return {
-                "status": "UNMAPPED_REQUIRED_RIGHTS_STATES",
-                "standing": "WEI",
-                "standing_label_zh": _standing_zh("WEI"),
-                "unknown_states": sorted(unknown_r_states),
-                "v_obs_cells": [],
-                "w_r_cells": [],
-                "v_obs_minus_w_r": [],
-                "h_due_violations": h_due_violations,
-                "perpetual_wait_detected": False,
-            }
+    pre_gfp_perpetual_wait = any(
+        v.get("reason") == "PERPETUAL_WAIT_DEPRIVATION" for v in candidate_policy_violations
+    ) or (candidate_policy_by_cell is None and bool(perpetual_wait_edges))
+    pre_gfp_h_due = (
+        [v for v in h_due_violations if v.get("state") in reachable_candidate_states]
+        if candidate_policy_by_cell is not None
+        else h_due_violations
+    )
+    pre_gfp_reset = (
+        candidate_traversed_reset_edges
+        if candidate_policy_by_cell is not None
+        else deadline_reset_violations
+    )
 
-    required_rights: dict[Any, set[str]] = {}
-    for c in sorted_cells:
-        r_set: set[str] = set()
-        if required_rights_by_cell is not None and c in required_rights_by_cell:
-            vals = required_rights_by_cell[c]
-            if vals is None or any(v is None for v in vals):
-                return {
-                    "status": "INCOMPLETE_REQUIRED_RIGHTS",
-                    "standing": "WEI",
-                    "standing_label_zh": _standing_zh("WEI"),
-                    "cell": _cell_to_jsonable(c),
-                    "v_obs_cells": [],
-                    "w_r_cells": [],
-                    "v_obs_minus_w_r": [],
-                    "h_due_violations": h_due_violations,
-                    "perpetual_wait_detected": False,
-                }
-            if any(not isinstance(v, str) for v in vals):
-                return {
-                    "status": "INVALID_RIGHT_TYPE",
-                    "standing": "WEI",
-                    "standing_label_zh": _standing_zh("WEI"),
-                    "cell": _cell_to_jsonable(c),
-                    "v_obs_cells": [],
-                    "w_r_cells": [],
-                    "v_obs_minus_w_r": [],
-                    "h_due_violations": h_due_violations,
-                    "perpetual_wait_detected": False,
-                }
-            r_set.update(vals)
-        if required_rights_by_state is not None:
-            for st in cell_members[c]:
-                if st in required_rights_by_state:
-                    vals_s = required_rights_by_state[st]
-                    if vals_s is None or any(v is None for v in vals_s):
-                        return {
-                            "status": "INCOMPLETE_REQUIRED_RIGHTS",
-                            "standing": "WEI",
-                            "standing_label_zh": _standing_zh("WEI"),
-                            "state": st,
-                            "v_obs_cells": [],
-                            "w_r_cells": [],
-                            "v_obs_minus_w_r": [],
-                            "h_due_violations": h_due_violations,
-                            "perpetual_wait_detected": False,
-                        }
-                    if any(not isinstance(v, str) for v in vals_s):
-                        return {
-                            "status": "INVALID_RIGHT_TYPE",
-                            "standing": "WEI",
-                            "standing_label_zh": _standing_zh("WEI"),
-                            "state": st,
-                            "v_obs_cells": [],
-                            "w_r_cells": [],
-                            "v_obs_minus_w_r": [],
-                            "h_due_violations": h_due_violations,
-                            "perpetual_wait_detected": False,
-                        }
-                    r_set.update(vals_s)
-        required_rights[c] = r_set
+    target_cells_pre = list(initial_cells_list) if initial_cells_list is not None else sorted_cells
+    no_cand_target_h_eff_fail = (
+        candidate_policy_by_cell is None
+        and any(
+            not h_eff_by_state[st]
+            for c in target_cells_pre
+            if c in cell_states
+            for st in cell_members[c]
+        )
+    )
+
+    def _established_feili_before_gfp() -> dict[str, Any] | None:
+        if not (
+            pre_gfp_h_due
+            or pre_gfp_reset
+            or pre_gfp_perpetual_wait
+            or candidate_policy_violations
+            or no_cand_target_h_eff_fail
+        ):
+            return None
+        if pre_gfp_perpetual_wait:
+            feili_status = "PERPETUAL_WAIT_DEPRIVATION"
+        elif pre_gfp_h_due or pre_gfp_reset:
+            feili_status = "OBLIGATION_DEADLINE_VIOLATED"
+        elif candidate_policy_violations:
+            feili_status = "CANDIDATE_POLICY_VIOLATION"
+        else:
+            feili_status = "NOT_IN_VIABILITY_KERNEL_V_OBS"
+        return {
+            "status": feili_status,
+            "standing": "FEILI",
+            "standing_label_zh": _standing_zh("FEILI"),
+            "v_obs_cells": [],
+            "w_r_cells": [],
+            "v_obs_minus_w_r": [],
+            "h_due_violations": h_due_violations,
+            "deadline_reset_violations": deadline_reset_violations,
+            "discharged_sink_self_loops": discharged_sink_self_loops,
+            "perpetual_wait_detected": pre_gfp_perpetual_wait,
+            "perpetual_wait_details": perpetual_wait_details,
+            "candidate_policy_violations": candidate_policy_violations,
+        }
 
     def k_operator(z_set: set[Any], cell_id: Any) -> list[str]:
         sts = cell_members[cell_id]
@@ -816,7 +1570,7 @@ def compute_persistent_compatibility(
                 ok_acts.append(act)
         return ok_acts
 
-    # 4. Compute V^obs GFP and W_R GFP.
+    # 4a. Compute V^obs GFP first (independent of required_rights) and check V^obs compliance.
     h_sharp_set: set[Any] = {c for c in sorted_cells if h_sharp[c]}
 
     v_obs_set: set[Any] = set(h_sharp_set)
@@ -834,6 +1588,161 @@ def compute_persistent_compatibility(
             break
         v_obs_set = next_v
 
+    seen_cand_pairs: set[tuple[Any, str]] = set()
+    v_obs_exited_pairs: set[tuple[Any, str]] = set()
+    if candidate_policy_by_cell is not None:
+        for c, chosen in reachable_candidate_choices:
+            if (c, chosen) in seen_cand_pairs:
+                continue
+            seen_cand_pairs.add((c, chosen))
+            if c not in v_obs_set or chosen not in k_operator(v_obs_set, c):
+                v_obs_exited_pairs.add((c, chosen))
+                candidate_policy_violations.append(
+                    {
+                        "cell": _cell_to_jsonable(c),
+                        "action": chosen,
+                        "reason": "CANDIDATE_EXITS_V_OBS",
+                    }
+                )
+
+    def _established_feili_with_v_obs(
+        w_cells_list: list[Any] | None = None,
+    ) -> dict[str, Any] | None:
+        v_cells_list = [_cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set]
+        v_minus_w_list = (
+            [_cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set and c not in w_r_set]
+            if w_cells_list is not None
+            else []
+        )
+        feili_early = _established_feili_before_gfp()
+        if feili_early is not None:
+            feili_early["v_obs_cells"] = v_cells_list
+            if w_cells_list is not None:
+                feili_early["w_r_cells"] = w_cells_list
+                feili_early["v_obs_minus_w_r"] = v_minus_w_list
+            return feili_early
+        targets_in_v_post = all(
+            c in v_obs_set for c in target_cells_pre if c in cell_states
+        )
+        if candidate_policy_violations or not targets_in_v_post:
+            return {
+                "status": (
+                    "CANDIDATE_POLICY_VIOLATION"
+                    if candidate_policy_violations
+                    else "NOT_IN_VIABILITY_KERNEL_V_OBS"
+                ),
+                "standing": "FEILI",
+                "standing_label_zh": _standing_zh("FEILI"),
+                "v_obs_cells": v_cells_list,
+                "w_r_cells": w_cells_list if w_cells_list is not None else [],
+                "v_obs_minus_w_r": v_minus_w_list,
+                "h_due_violations": h_due_violations,
+                "deadline_reset_violations": deadline_reset_violations,
+                "discharged_sink_self_loops": discharged_sink_self_loops,
+                "perpetual_wait_detected": pre_gfp_perpetual_wait,
+                "perpetual_wait_details": perpetual_wait_details,
+                "candidate_policy_violations": candidate_policy_violations,
+            }
+        return None
+
+    if phase2_incomplete_result is not None:
+        feili_v = _established_feili_with_v_obs()
+        if feili_v is not None:
+            return feili_v
+        phase2_incomplete_result["v_obs_cells"] = [
+            _cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set
+        ]
+        return phase2_incomplete_result
+
+    unknown_r_cells = (
+        [k for k in required_rights_by_cell if k not in cell_states]
+        if required_rights_by_cell is not None
+        else []
+    )
+    unknown_r_states = (
+        [k for k in required_rights_by_state if k not in all_states]
+        if required_rights_by_state is not None
+        else []
+    )
+
+    required_rights: dict[Any, set[str]] = {}
+    for c in sorted_cells:
+        r_set: set[str] = set()
+        if required_rights_by_cell is not None and c in required_rights_by_cell:
+            vals = required_rights_by_cell[c]
+            if vals is None or any(v is None for v in vals):
+                feili_v = _established_feili_with_v_obs()
+                if feili_v is not None:
+                    return feili_v
+                return {
+                    "status": "INCOMPLETE_REQUIRED_RIGHTS",
+                    "standing": "WEI",
+                    "standing_label_zh": _standing_zh("WEI"),
+                    "cell": _cell_to_jsonable(c),
+                    "v_obs_cells": [_cell_to_jsonable(c_v) for c_v in sorted_cells if c_v in v_obs_set],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            if any(not isinstance(v, str) for v in vals):
+                feili_v = _established_feili_with_v_obs()
+                if feili_v is not None:
+                    return feili_v
+                return {
+                    "status": "INVALID_RIGHT_TYPE",
+                    "standing": "WEI",
+                    "standing_label_zh": _standing_zh("WEI"),
+                    "cell": _cell_to_jsonable(c),
+                    "v_obs_cells": [_cell_to_jsonable(c_v) for c_v in sorted_cells if c_v in v_obs_set],
+                    "w_r_cells": [],
+                    "v_obs_minus_w_r": [],
+                    "h_due_violations": h_due_violations,
+                    "discharged_sink_self_loops": discharged_sink_self_loops,
+                    "perpetual_wait_detected": False,
+                }
+            r_set.update(vals)
+        if required_rights_by_state is not None:
+            for st in cell_members[c]:
+                if st in required_rights_by_state:
+                    vals_s = required_rights_by_state[st]
+                    if vals_s is None or any(v is None for v in vals_s):
+                        feili_v = _established_feili_with_v_obs()
+                        if feili_v is not None:
+                            return feili_v
+                        return {
+                            "status": "INCOMPLETE_REQUIRED_RIGHTS",
+                            "standing": "WEI",
+                            "standing_label_zh": _standing_zh("WEI"),
+                            "state": st,
+                            "v_obs_cells": [_cell_to_jsonable(c_v) for c_v in sorted_cells if c_v in v_obs_set],
+                            "w_r_cells": [],
+                            "v_obs_minus_w_r": [],
+                            "h_due_violations": h_due_violations,
+                            "discharged_sink_self_loops": discharged_sink_self_loops,
+                            "perpetual_wait_detected": False,
+                        }
+                    if any(not isinstance(v, str) for v in vals_s):
+                        feili_v = _established_feili_with_v_obs()
+                        if feili_v is not None:
+                            return feili_v
+                        return {
+                            "status": "INVALID_RIGHT_TYPE",
+                            "standing": "WEI",
+                            "standing_label_zh": _standing_zh("WEI"),
+                            "state": st,
+                            "v_obs_cells": [_cell_to_jsonable(c_v) for c_v in sorted_cells if c_v in v_obs_set],
+                            "w_r_cells": [],
+                            "v_obs_minus_w_r": [],
+                            "h_due_violations": h_due_violations,
+                            "discharged_sink_self_loops": discharged_sink_self_loops,
+                            "perpetual_wait_detected": False,
+                        }
+                    r_set.update(vals_s)
+        required_rights[c] = r_set
+
+    # 4b. Compute W_R GFP and check candidate W_R compliance.
     w_r_set: set[Any] = set(h_sharp_set)
     w_r_dropped_at: dict[Any, int] = {}
     w_step = 0
@@ -850,23 +1759,12 @@ def compute_persistent_compatibility(
             break
         w_r_set = next_w
 
-    # Verify candidate policy choices stay inside V^obs and W_R
     candidate_outside_w_r = False
     if candidate_policy_by_cell is not None:
-        seen_cand_pairs: set[tuple[Any, str]] = set()
-        for c, chosen in reachable_candidate_choices:
-            if (c, chosen) in seen_cand_pairs:
+        for c, chosen in sorted(seen_cand_pairs, key=lambda item: (_cell_sort_key(item[0]), item[1])):
+            if (c, chosen) in v_obs_exited_pairs:
                 continue
-            seen_cand_pairs.add((c, chosen))
-            if c not in v_obs_set or chosen not in k_operator(v_obs_set, c):
-                candidate_policy_violations.append(
-                    {
-                        "cell": _cell_to_jsonable(c),
-                        "action": chosen,
-                        "reason": "CANDIDATE_EXITS_V_OBS",
-                    }
-                )
-            elif c in w_r_set and chosen not in k_operator(w_r_set, c):
+            if c in w_r_set and chosen not in k_operator(w_r_set, c):
                 candidate_policy_violations.append(
                     {
                         "cell": _cell_to_jsonable(c),
@@ -877,12 +1775,20 @@ def compute_persistent_compatibility(
             elif c not in w_r_set:
                 candidate_outside_w_r = True
 
+    def _established_feili_after_gfp() -> dict[str, Any] | None:
+        return _established_feili_with_v_obs(
+            [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set]
+        )
+
     # 5. Menu-preserving freedom tower F_k^obs (when requested)
     freedom_tower: dict[str, Any] | None = None
     if ordinary_actions_by_state is not None or freedom_depth is not None:
         if ordinary_actions_by_state is not None:
             for st in sorted(all_states):
                 if st not in ordinary_actions_by_state or ordinary_actions_by_state[st] is None:
+                    feili_post = _established_feili_after_gfp()
+                    if feili_post is not None:
+                        return feili_post
                     return {
                         "status": "INCOMPLETE_ORDINARY_ACTIONS",
                         "standing": "WEI",
@@ -892,7 +1798,8 @@ def compute_persistent_compatibility(
                         "w_r_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set],
                         "v_obs_minus_w_r": [],
                         "h_due_violations": h_due_violations,
-                        "perpetual_wait_detected": bool(perpetual_wait_edges),
+                        "discharged_sink_self_loops": discharged_sink_self_loops,
+                        "perpetual_wait_detected": pre_gfp_perpetual_wait,
                     }
         depth = 0 if freedom_depth is None else _require_nonneg_int(freedom_depth, "freedom_depth")
         ordinary_menu: dict[Any, set[str]] = {}
@@ -974,9 +1881,12 @@ def compute_persistent_compatibility(
         v.get("reason") == "PERPETUAL_WAIT_DEPRIVATION" for v in candidate_policy_violations
     ) or (candidate_policy_by_cell is None and bool(perpetual_wait_edges))
 
-    target_cells = list(initial_cells) if initial_cells is not None else sorted_cells
+    target_cells = list(initial_cells_list) if initial_cells_list is not None else sorted_cells
     unknown_targets = [c for c in target_cells if c not in cell_states]
     if unknown_targets:
+        feili_post = _established_feili_after_gfp()
+        if feili_post is not None:
+            return feili_post
         return {
             "status": "UNMAPPED_INITIAL_CELLS",
             "standing": "WEI",
@@ -986,12 +1896,18 @@ def compute_persistent_compatibility(
             "w_r_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set],
             "v_obs_minus_w_r": v_obs_minus_w_r,
             "h_due_violations": h_due_violations,
+            "discharged_sink_self_loops": discharged_sink_self_loops,
             "perpetual_wait_detected": perpetual_wait_detected,
         }
 
     targets_in_v = all(c in v_obs_set for c in target_cells)
     targets_in_w = all(c in w_r_set for c in target_cells)
 
+    effective_h_due_violations = (
+        [v for v in h_due_violations if v.get("state") in reachable_candidate_states]
+        if candidate_policy_by_cell is not None
+        else h_due_violations
+    )
     effective_reset_violations = (
         candidate_traversed_reset_edges
         if candidate_policy_by_cell is not None
@@ -999,7 +1915,7 @@ def compute_persistent_compatibility(
     )
 
     if (
-        h_due_violations
+        effective_h_due_violations
         or effective_reset_violations
         or perpetual_wait_detected
         or candidate_policy_violations
@@ -1008,12 +1924,51 @@ def compute_persistent_compatibility(
         standing = "FEILI"
         if perpetual_wait_detected:
             status = "PERPETUAL_WAIT_DEPRIVATION"
-        elif h_due_violations or effective_reset_violations:
+        elif effective_h_due_violations or effective_reset_violations:
             status = "OBLIGATION_DEADLINE_VIOLATED"
         elif candidate_policy_violations:
             status = "CANDIDATE_POLICY_VIOLATION"
         else:
             status = "NOT_IN_VIABILITY_KERNEL_V_OBS"
+    elif unknown_r_cells:
+        return {
+            "status": "UNMAPPED_REQUIRED_RIGHTS_CELLS",
+            "standing": "WEI",
+            "standing_label_zh": _standing_zh("WEI"),
+            "unknown_cells": [_cell_to_jsonable(k) for k in unknown_r_cells],
+            "v_obs_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set],
+            "w_r_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set],
+            "v_obs_minus_w_r": v_obs_minus_w_r,
+            "h_due_violations": h_due_violations,
+            "discharged_sink_self_loops": discharged_sink_self_loops,
+            "perpetual_wait_detected": perpetual_wait_detected,
+        }
+    elif unknown_r_states:
+        return {
+            "status": "UNMAPPED_REQUIRED_RIGHTS_STATES",
+            "standing": "WEI",
+            "standing_label_zh": _standing_zh("WEI"),
+            "unknown_states": sorted(unknown_r_states),
+            "v_obs_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set],
+            "w_r_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set],
+            "v_obs_minus_w_r": v_obs_minus_w_r,
+            "h_due_violations": h_due_violations,
+            "discharged_sink_self_loops": discharged_sink_self_loops,
+            "perpetual_wait_detected": perpetual_wait_detected,
+        }
+    elif unknown_cand:
+        return {
+            "status": "UNMAPPED_CANDIDATE_POLICY_CELLS",
+            "standing": "WEI",
+            "standing_label_zh": _standing_zh("WEI"),
+            "unknown_cells": [_cell_to_jsonable(c) for c in unknown_cand],
+            "v_obs_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in v_obs_set],
+            "w_r_cells": [_cell_to_jsonable(c) for c in sorted_cells if c in w_r_set],
+            "v_obs_minus_w_r": v_obs_minus_w_r,
+            "h_due_violations": h_due_violations,
+            "discharged_sink_self_loops": discharged_sink_self_loops,
+            "perpetual_wait_detected": perpetual_wait_detected,
+        }
     elif missing_candidate_cells:
         standing = "WEI"
         status = "CANDIDATE_POLICY_INCOMPLETE"
@@ -1036,6 +1991,7 @@ def compute_persistent_compatibility(
         "pointwise_ok_but_not_w_r": pointwise_ok_but_not_w_r,
         "h_due_violations": h_due_violations,
         "deadline_reset_violations": deadline_reset_violations,
+        "discharged_sink_self_loops": discharged_sink_self_loops,
         "perpetual_wait_detected": perpetual_wait_detected,
         "perpetual_wait_details": perpetual_wait_details,
         "naive_can_restore_trapped_states": sorted(set(naive_can_restore_trapped_states)),
@@ -2520,7 +3476,15 @@ def evaluate_shengsheng_boundary(
 
     compat_res: dict[str, Any] | None = None
     if isinstance(spec.get("compatibility_spec"), dict):
-        compat_res = compute_persistent_compatibility(**spec["compatibility_spec"])
+        compat_kwargs = dict(spec["compatibility_spec"])
+        if (
+            "allow_discharged_sink_self_loop" in spec
+            and "allow_discharged_sink_self_loop" not in compat_kwargs
+        ):
+            compat_kwargs["allow_discharged_sink_self_loop"] = spec[
+                "allow_discharged_sink_self_loop"
+            ]
+        compat_res = compute_persistent_compatibility(**compat_kwargs)
         sub_standings.append(compat_res["standing"])
 
     vortex_res: dict[str, Any] | None = None
