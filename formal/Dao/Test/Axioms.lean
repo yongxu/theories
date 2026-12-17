@@ -1482,6 +1482,12 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CrossModelTransfer.dGuidedBackwardSimTransfersBoxSafe' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CrossModelTransfer.dGuidedBackwardSimTransfersBoxSafe
 
+/-- info: 'Dao.Core.CrossModelTransfer.groundedTransferSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelTransfer.groundedTransferSound
+
+/-- info: 'Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer
+
 /-- info: 'Dao.Core.CrossModelTransfer.alternatingSimFailsBoxSafe' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CrossModelTransfer.alternatingSimFailsBoxSafe
 
