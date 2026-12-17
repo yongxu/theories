@@ -1,0 +1,195 @@
+-- Frozen Exp B targets (T-B1, T-B2, T-B3) in native V5 surface syntax (.wenv5)
+wenv5 1
+
+use "use:T-B1" {
+  target_ref   = "agree_refutes_closed_cert"
+  stage_epoch  = "stage_1"
+  scope        = "C2-HORIZON"
+  unit         = "prop_predicate"
+  source       = "Observation.lean"
+  target_claim = "agree_refutes_closed_cert_conj"
+  default_tag  = "验"
+  actual_in_d  = "tb1_actual_in_d"
+
+  domain "D-TB1" init "AgreeWitnessPair" {
+    init_cover_anchor  = "formal/Dao/Core/Observation.lean:agreeRefutesClosedCert:theorem"
+    invariant_w_anchor = "formal/Dao/Core/Observation.lean:wideningPreservesClosed:theorem"
+    witness {
+      agree_u1_u2 = true
+      prop_u1     = true
+      prop_u2     = false
+      closed_cert = true
+    }
+    rules {
+      agree_u1_u2 eq true
+      prop_u1     eq true
+      prop_u2     eq false
+      closed_cert eq true
+    }
+  }
+
+  slots {
+    slot "tb1_agree" role "hAgree" ty "Agree u1 u2"
+    slot "tb1_yes" role "hYes" ty "PropU u1"
+    slot "tb1_no" role "hNo" ty "Not (PropU u2)"
+    slot "tb1_closed" role "hClosed" ty "Closed Agree cert"
+    slot "tb1_actual_in_d" role "actual_in_d" ty "WitnessInD"
+  }
+
+  lean {
+    kind = "ForallTelescope"
+    refs = [
+      "formal/Dao/Core/Observation.lean:agreeRefutesClosedCert:theorem",
+      "wen/bridges/AgreeRefutesClosedCert.lean:DaoStatement:def"
+    ]
+    claim_fields = ["hAgree", "hYes", "hNo", "hClosed"]
+  }
+
+  checker "lean4_bridge_guard" {
+    anchor   = "Dao.Core.Observation.agreeRefutesClosedCert"
+    residual = ["finite_witness_pair_grounded"]
+  }
+}
+
+use "use:T-B2" {
+  target_ref   = "multi_season_fishery_sustainability"
+  stage_epoch  = "2018-2021"
+  scope        = "EBS-SNOW-CRAB"
+  unit         = "million_lbs"
+  source       = "MultiSeasonRegen.lean"
+  target_claim = "closed_fishery_sustainability_iff"
+  default_tag  = "验"
+  actual_in_d  = "tb2_actual_in_d"
+
+  domain "D-TB2" init "ClosedBroodCorridor" {
+    init_cover_anchor  = "formal/Dao/Alignment/MultiSeasonRegen.lean:sustainableCorridorInvariant:theorem"
+    invariant_w_anchor = "formal/Dao/Alignment/MultiSeasonRegen.lean:fisheryToBayTrajConservation:theorem"
+    witness {
+      floor      = 5
+      brood_min  = 2
+      cum_regen  = 0
+      closed_bay = true
+      stock      = 10
+    }
+    rules {
+      floor      gt 0
+      brood_min  gt 0
+      cum_regen  eq 0
+      closed_bay eq true
+      stock      ge 5
+    }
+  }
+
+  slots {
+    slot "tb2_init" role "initStock" ty "NatPos"
+    slot "tb2_cap" role "regenCap" ty "NatCap"
+    slot "tb2_brood" role "broodMin" ty "NatPos"
+    slot "tb2_gain" role "regenGain" ty "NatRate"
+    slot "tb2_harvest" role "harvest" ty "LandedCatch"
+    slot "tb2_floor" role "floor" ty "NatPos"
+    slot "tb2_regen" role "cumRegen_zero" ty "ExogenousRegenBound"
+    slot "tb2_actual_in_d" role "actual_in_d" ty "BayStateInD"
+  }
+
+  lean {
+    kind = "FiniteStruct"
+    refs = [
+      "formal/Dao/Alignment/MultiSeasonRegen.lean:FisheryParams:structure",
+      "formal/Dao/Alignment/MultiSeasonRegen.lean:multiSeasonSustainabilityIff:theorem",
+      "formal/Dao/Alignment/MultiSeasonRegen.lean:fisheryToBayTrajZeroRegenEq:theorem"
+    ]
+    claim_fields = [
+      "initStock", "regenCap", "broodMin", "regenGain",
+      "harvest", "floor", "cumRegen_zero", "actual_in_d"
+    ]
+    aliases = {
+      "cumRegen_zero" = "cumRegen"
+      "actual_in_d"   = "stockAt"
+    }
+  }
+
+  checker "lean4_fishery_checker" {
+    anchor   = "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff"
+    residual = ["closed_bay_zero_exogenous_inflow"]
+  }
+}
+
+use "use:T-B3" {
+  target_ref   = "handoff_probe_admissibility"
+  stage_epoch  = "probe_cycle_1"
+  scope        = "Handoff.Channel"
+  unit         = "stock_units"
+  source       = "Handoff.lean"
+  target_claim = "all_branch_timely_post_recovery"
+  default_tag  = "验"
+  actual_in_d  = "tb3_actual_in_d"
+
+  domain "D-TB3" init "HandoffAllBranchRecoverable" {
+    init_cover_anchor  = "formal/Dao/Alignment/TimelyObservation.lean:handoffPostCheckbIff:theorem"
+    invariant_w_anchor = "formal/Dao/Core/Handoff.lean:fromCoverage:theorem"
+    witness {
+      stock_post_min           = 5
+      all_branches_recoverable = true
+      empty_image              = false
+    }
+    rules {
+      stock_post_min           ge 5
+      all_branches_recoverable eq true
+      empty_image              eq false
+    }
+  }
+
+  slots {
+    slot "tb3_move" role "move" ty "ChannelMove"
+    slot "tb3_report" role "report" ty "ChannelReport"
+    slot "tb3_common" role "Common" ty "CommonProp"
+    slot "tb3_probe_safe" role "probeSafe" ty "ProbeSafeProp"
+    slot "tb3_post_stock" role "post_state_stock" ty "NatStock" {
+      target_ref = "handoff_after_post_state"
+    }
+    slot "tb3_o2_recover" role "o2_branch_recovery" ty "TimelyOK_post" {
+      target_ref = "handoff_o2_recovery"
+    }
+    slot "tb3_after_img" role "handoff_after_image" ty "NonEmptyImage" {
+      target_ref = "handoff_after_image"
+    }
+    slot "tb3_actual_in_d" role "actual_in_d" ty "PostProbeInD" {
+      target_ref = "handoff_actual_state"
+    }
+  }
+
+  edges = [
+    "tb3_common"      -> "tb3_after_img",
+    "tb3_probe_safe"  -> "tb3_post_stock",
+    "tb3_post_stock"  -> "tb3_o2_recover",
+    "tb3_o2_recover"  -> "tb3_after_img",
+    "tb3_move"        -> "tb3_after_img",
+    "tb3_report"      -> "tb3_after_img",
+    "tb3_actual_in_d" -> "tb3_post_stock"
+  ]
+
+  lean {
+    kind = "FiniteStruct"
+    refs = [
+      "formal/Dao/Core/Handoff.lean:Channel:structure",
+      "formal/Dao/Core/Handoff.lean:after:def",
+      "formal/Dao/Alignment/TimelyObservation.lean:TimelyOKPost:def",
+      "formal/Dao/Alignment/TimelyObservation.lean:handoffPostCheckbIff:theorem",
+      "formal/Dao/Alignment/TimelyObservation.lean:classifyHandoffObservedInconsistentIff:theorem"
+    ]
+    claim_fields = [
+      "move", "report", "o2_branch_recovery", "handoff_after_image", "actual_in_d"
+    ]
+    aliases = {
+      "post_state_stock"    = "postStates"
+      "o2_branch_recovery"  = "TimelyOKPost"
+      "handoff_after_image" = "after"
+      "actual_in_d"         = "states"
+    }
+  }
+
+  checker "lean4_handoff_finite_checker" {
+    anchor   = "Dao.Alignment.TimelyObservation.handoffPostCheckbIff"
+    residual = ["finite_state_and_menu_enumeration"]
+  }
+}

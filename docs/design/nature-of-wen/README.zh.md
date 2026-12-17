@@ -1,0 +1,178 @@
+# 「文」的本质初探：串行拓扑变换与信息流动力学
+
+> **日期：** 2026-12-17  
+> **状态：** `[探索笔记 / 概念分析 / 开放问题]`  
+> **探究定位：** 本文的主线是追问 **「文」的本性（the nature of 「文」）**——尝试完整理解这个串行符号动力学系统如何运作、如何聚焦、如何生成结构并与现实双向演化。其中派生出的「文之 Alignment」问题仅作独立存记，暂不将整个探究收归 Alignment。  
+> **红线自检（[`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)）：** 本文不主张古汉语或文言形态具有超越其他语言的逻辑或信息论特权。恰恰相反，任何语言在实时理解中都在驱动语境状态演化；文言文之所以格外有启发性，是因为它剥除了形态屈折与显式西方括号，把**「一维串行流如何驱动高维境拓扑变化」**这一底层机制裸露得最直接。
+
+---
+
+## 一、为什么文言文裸露了「文」的拓扑本性
+
+用传统的「刚性语法树 / 积木拼装」视角（先锁死词性，再用显式括号和从句搭出静态句法树）去读文言文，会觉得处处是「省略」和「活用」；但若反过来从**境空间上的拓扑形变**来看，这些现象恰恰是最自然的常规操作：
+
+1. **词类活用 = 角色由局部邻域与嵌入方向诱导**  
+   如「道可道」「老吾老」「明明德」，同一个字并非先贴死静态词性标签再强行转换，而更像一个局部载体/开集——它被嵌入到流形中的哪一个位置、与邻域如何连接，当场诱导出它此刻的作用方向（指称、施动、使动或意动）。
+2. **无标点流水句与零回指 = 在字流上铺「覆盖」并做「粘合」**  
+   古典文本原本没有标点，主语也常在句间隐去并顺流漂移。阅读过程不是解析一棵预定的树，而是在连续字流上**划定局部开集覆盖（断句）**，再将相邻片段的指代与语境**粘合**起来。换一种断句，就是换了一套覆盖与粘合方式，整体拓扑随之改变。
+3. **虚词不是实体对象，而是「拓扑手术算子」**  
+   实词提供局部区域与内容，而「之、者、而、以、于、则、乃」等虚词本身几乎不承载孤立实体，专门负责改变连接方式：
+   - **`之`**：把一段展开的关系折叠、压扁成可被再次挂载的整体（类似子空间的收口与商压）；
+   - **`者`**：按某种性质切出一个子空间；
+   - **`而`**：让路径延续或折返（改变局部方向与曲率）；
+   - **`则 / 乃`**：跨越临界边界，跃迁进下一个邻域。
+4. **竹简换行 / 另起一行 / 缩进（indent）= 局部坐标卡与作用域收口**  
+   纯平铺的一维流很快会互相缠绕。竹简上的换行、另起一简、抬头、留白与缩进，在拓扑上相当于**压栈切入一张局部坐标卡（chart）**：把内部细节算完，再将其收口成公开边界（「面」）粘回主干流。没有这种层级收口，串行流承载不了跨尺度的复杂结构。
+5. **比兴与类比说理 = 跨领域的保不变量形变**  
+   《孟子》《庄子》式的推演常不是 `A ⇒ B ⇒ C` 的离散符号链，而是把同一套关系结构从「水」拉扯到「器」、从「鱼」拉扯到「政」——具体对象悉数替换，但**连通性、边界、守恒或亏空等拓扑不变量没有被撕裂**。
+
+---
+
+## 二、核心动力学：1D 串行算子流驱动高维「境」空间
+
+这里有一个根本张力：**现实与「境」是高维、并发、纠缠的；而「文」是一维、串行、离散的（字流 / 竹简流 / token 流）。**
+
+一条一维串行流之所以能驱动高维变化，是因为**「文」本身不是那个高维空间，而是一串作用于境空间上的算子流（operator stream）**：
+
+> `境₀ —(字/句₁)→ 境₁ —(字/句₂)→ 境₂ —…→ 境ₜ`
+
+### 2.1 不只是平滑同胚：三类决定性的非同胚拓扑事件
+
+若只是纯同胚（连续双射变形），既不会压缩信息，也不会暴露冲突。在串行算子流的演化里，真正关键的变化往往是非同胚的：
+
+1. **商压缩（Quotient）与纤维分裂**  
+   文言高度凝练，本质上是把高维语境通过**商映射**压进短短几个字。压缩后表面字流依然平滑连续，底下却可能掩盖了**两条走向相反的真实处境**——即形式内核里的纤维分裂（`FiberSplit`，对照 [`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)）。从拓扑视角看，问题不只是「有歧义」，而是：**哪一维被商压缩抹平了？补回哪一条「境」，分裂才会解开？**
+2. **局部处处顺滑，全局却粘不上（有「洞」/ 曲率）**  
+   每相邻两句的过渡都可以极其自然（局部截面存在），但绕行一圈试图拼回整体时，前提已在不知不觉中移位——**局部可通，全局截面粘不起来**（对应 `CoverSite` 粘合失败）。许多格言「句句顺理成章、落地却偷换概念」，几何根源正在于此。
+3. **虚词与断句处的临界相变**  
+   若把文本看作读者「当前境（尚被容许的解释与可能空间）」随字流演化的轨迹，大多数实词负责让该区域收缩、平移或微调；而「然、非、唯、则」或一个关键断句点，则类似 **Morse 理论中的临界点**——跨过这一步，连通分支会突然切开或合并。
+
+### 2.2 同一条串行流中的五种动作区分
+
+在这套动力学里，「文」看似一直在往后吐字，其实在做五件性质不同的事：
+
+| 动作 | 在动力学中的本质 | 与相邻动作的界线 |
+|---|---|---|
+| **聚焦** | 不断排除不相容区域、细化局部邻域，使可行域收缩到当下关切的关键边界上 | 聚焦只让范围变窄，本身不保证前提没偷换 |
+| **讲道理** | 沿串行变形路径检验：从 `境₀` 到 `境ₜ`，**承诺过的不变量是否全程守住**，未跨断层偷换口径 | 煽动与叙事也聚焦，但可容忍局部顺滑、暗渡陈仓；讲道理拒绝偷偷撕裂不变量 |
+| **做决策** | 从可回退的符号/认知形变，跨入**不可逆的现实切分** | 文本推演可以翻回上一简重写；决策一旦落入现实，便永久关闭了一部分未来可能空间 |
+| **换行 / 断简 / 缩进** | 局部坐标卡压栈与边界收口 | 把内部演化打包成简洁界面，避免一维流在多尺度结构下爆栈或混淆作用域 |
+| **自身之「道」** | **须严格区分两层：**① **行文/动力学之「道」**（整条流背后贯穿始终的生成法则与不变量，「一以贯之」）；② **价值取向之「道」**（究竟该往哪走） | 截然相反的目标都能各自构造出极聚焦、极自洽的动力学之「道」；**价值取向不能由串行拓扑自己包办**，这里触及律义之界 `独 ⊭`（对照 [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)） |
+
+---
+
+## 三、完整系统图景的四个直觉与硬边界
+
+审视「文」作为一个完整系统如何与世界咬合时，以下四条直觉分别踩在了不同的实地上：
+
+### 3.1 产生共识（Coordination）：为什么沟通必须串行化
+
+大脑内部（以及神经网络隐层内部）都是高度并行的连续高维系统，但主体之间几乎普遍收束到 **1D 串行符号流** 来达成协作。原因在于：**两个异构系统无法直接拷贝彼此的高维内部状态。**
+
+1D 串行流是一种极低带宽、强鲁棒性的**同步协议**：即便甲乙双方的起点 `境₀` 差异极大，只要双方按**同一次序**共同走过 `w₁, w₂, …, wₜ` 这一串算子，只要算子串约束得够紧，走完之后双方在当前关心的**公共投影面**上就会被拉进同一个对齐子空间——这就是共识与协作的生成机制。
+
+**结构性脆弱处：** 这种共识只发生在「这串文投影并约束到的公共面」上；未被触及的隐藏维度在双方内部依然各异。一旦环境变化将隐藏维度掀出水面，表面坚固的共识会骤然撕裂。
+
+### 3.2 不断扩展现实（Expanding Reality）
+
+符号流不会凭空制造物质，但它能从原本混沌黏连的经验里切出一道新边界，并将其稳定为一个可复用的新算子（例如「零」「契约」「边界条件」「不变量」）。一旦新算子进入公共符号流，主体们就能以它为台阶，组合并抵达**物理上早就允许、但此前因无法稳定指认与协作而从未成真的新现实**。
+
+### 3.3 「表达一切」的边界修正：开放逼近，而非全知装袋
+
+- **成立的一面（开放可扩展）：** 「文」没有预先封死的题材天花板；遇未见之物，可以通过组合或引新算子持续开辟新维度。
+- **不成立的一面（静态装下一切）：** 任何有限、可判定的串行符号系统都无法一次性无遗漏地装下全部现实：
+  1. **投影必有漏（模世之界 `验 ⊭`）：** 有限长 1D 串行流必然是高维现实的商投影，总存在「文上完全相同、现实走向相反」的分裂；
+  2. **同层不可自封：** 一致的形式系统无法在同层内完整表达并担保自身的全部边界；
+  3. **具身实时闭环：** 某些高维连续耦合反馈（如精细的实时身体协调），强行串行化会丢失闭环相位。
+
+因此，「文」真正强悍之处**不在于无所不包，而在于撞到自身表达边界时，能把「缺口」诚实地显影出来**，指明哪里需要切分新维或回到现场。
+
+### 3.4 「演化回来」（Reflexive Co-Evolution）：活闭环与死循环的分水岭
+
+「文」在运作之后确实会反过来重塑「文」自身，但这里必须守住**外部现实**那一环：
+
+- **活的回流（开放演化）：**  
+  `文 → 聚焦 / 讲理 / 协作 → 决策切入现实 → 现实给出意外、失败与阻力 → 旧覆盖粘合破裂 → 倒逼词表、算子与语法拓扑改写`  
+  在这里，「文」不只是旁观现实的镜子，而本身就是现实演化闭环里的一个活器官。
+- **死的回流（闭环过家家）：**  
+  `文 → 文 → 文`——绕过现实阻力与不可逆后果，仅在符号系统内部自我诠释、自我叠床架屋。它表面上也会显得越来越精致、越来越「自洽」，却已与真实处境脱钩。
+
+---
+
+## 四、自然派生的「文之 Alignment」问题（独立存记）
+
+> **说明：** 以下问题是上述「文之本性」在人机共处时的直接推论；此处单独记下作为后续接榫点，不在此刻取代对「文」本身完整图景的追问。
+
+若共识的本质是「两个异构主体沿同一串 1D 算子流在公共投影面上收缩对齐」，那么一个极具体的对齐问题便浮出水面：
+
+> **当两个主体（如人与 AI）沿着同一条 1D 串行文流「越来越聚焦」、并即将跨过不可逆决策的门槛时——双方在表面字流和公共投影面上完全对齐，却如何在落刀之前，察觉彼此底下的高维「境」拓扑其实已经悄悄分岔、隐藏维度上正走向相反的未来？**
+
+---
+
+## 五、继续追问「文」之本质的开放问题
+
+沿着当前的探究方向，接下来最值得直接追问的三个问题是：
+
+1. **最小数学结构与现有框架的对照：**  
+   若要把「境 + 1D 串行算子流 + 换行收口 + 商压缩/粘合」写成一个干净的最小数学模型，它与仓库中 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) 已提出的 `境 Γ ⊢ 路 p ：结论 C` 哪些部分已经重合，哪些动力学维度尚未被纳入（例如：动态聚焦过程、局部坐标卡压栈与收口、词表/算子随现实摩擦的反向改写）？
+2. **「演化回来」的微观机制：**  
+   一次现实撞墙（旧覆盖粘不上）究竟是如何**催生出一个真正的新字/新算子**，而不是只在旧词空间里做繁琐的补丁拼接？
+3. **收缩性同步的条件：**  
+   并非所有串行流都能把不同起点的读者拉到一起——一段文需要满足什么结构条件，才具有「把异构初始境压向公共交集」的**聚焦与同步能力**，而不至于越说越散？
+
+---
+
+## 六、本卷专题档案与红队综合索引
+
+| 文档 | 定位 | 核心产出与审计状态 |
+|---|---|---|
+| [`01-minimal-math-model.zh.md`](01-minimal-math-model.zh.md) | 最小数学结构与内核对照 | 对比 SFCTS / 范畴 / 余代数，给出 3 玩具反例与 `Dao.Core` 5 处缺口（已按 `07` 降级裸字流与 10 元组自封） |
+| [`02-scope-and-multiscale.zh.md`](02-scope-and-multiscale.zh.md) | 多尺度作用域与非树粘合 | 用流水句、互文、兼语与无标点断句击穿刚性树；确立 `CoverSite` + `LinSection` + `FramedWeb` P1–P3 闭面边界 |
+| [`03-contractive-synchronization.zh.md`](03-contractive-synchronization.zh.md) | 收缩同步与决策前探针 | 给出 S1–S4 同步条件、假共识不对称定理与 P1–P5 决前探针（已按 `07` 剥除 $\prod\lambda_k$ 并限缩 P1 为已知维审计） |
+| [`04-classical-text-anatomy.zh.md`](04-classical-text-anatomy.zh.md) | 古汉语 8 则实证盲检台 | `A1`–`A4` 正检 + `B1`–`B4` 硬对抗（`CGG4 F5` `62.5%` 撞键、缺席对比 `Alt`）+ `DE-23` 四栏对照（`A3` 已纠正为顺序因果链） |
+| [`05-reflexive-evolution.zh.md`](05-reflexive-evolution.zh.md) | 演化回来与现实扩展 | 区分特设补丁 / `文→文` 死循环 / `解字→开维→凝结→退`，锚定雪蟹 `11.304×` 拒斥（已标明探针发现与门禁缺口） |
+| [`06-neural-and-wen-bridge.zh.md`](06-neural-and-wen-bridge.zh.md) | 神经流形与《文》桥接 | 对账 `wen4` 账本（`172/256`、`368/4,038`）、`MIR-RRI-2 v3` 败绩，界定现役方案 C（`mirror/×wen/`）与门控方案 D |
+| [`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md) | 独立红队对抗审计 | 剥除修辞通胀、核查 `DE-23`–`DE-31` 与 244 条链接、揭露 5 组跨轨矛盾并定下废弃/降级清单 |
+| [`08-slice2-admission-test.zh.md`](08-slice2-admission-test.zh.md) | 切片 2 零模板准入实测 | 24 则原典（`A1`–`A4`/`B1`–`B4` + `CGG4 F5` `CC01`–`CC16`）实测均 **`0/24` `定`**、触发 **`STOP` 停机线**（停止开放自然古汉语方案 D 推广） |
+| [`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md) | 切片 3 双向盲锁护栏检验 | 100% 不重合盲测集 `SLICE3-BLIND-V1`（`n = 30`）上 `Arm4_StructuralProbe` 得 `11/4/4/11`（Recall `0.7333` `G1 PASS`、BenFPR `0.2667` `G2 FAIL`、vs `Arm2` `p = 0.179565` `G3 FAIL`），触发 **`DEFEATED / STOP`** 并揭示 `STRUCTURAL_AXIOM_WITNESS` 前提外推漏报洞（`S3-ADV-04`） |
+| [`SYNTHESIS.zh.md`](SYNTHESIS.zh.md) | **红队审定总综合** | 收束存活架构（上下文键控离散覆盖转移 + 方案 C 基线）、竞争对比、五维认识论台账、派生对齐子问与 3 个极小下一步（切片 1 含 `ScopedCharts` 已证、切片 2/3 均已触发 `STOP`） |
+| [`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md) | **总定论与原生完整版《文》蓝图** | 收拢三波三片定论，不妥协于旧债，给出原生完整版《文》的六大不可约器官、现有代码复用/割舍清账、四阶段建造序与五条反过家家铁律 |
+| [`review-neon.zh.md`](review-neon.zh.md) | **独立审阅：Gemini 4 Neon (High)** | 指出器官一/二缺乏降落契约、`Alt` 逐词不可写与回执混淆 `缺/未` 漏洞；给出 `.wen1` + `WIR-1` 规格、`KERNEL-0` 无翻译降落及 S0/S1 验收与停机线 |
+| [`review-carbon.zh.md`](review-carbon.zh.md) | **独立审阅：Gemini 4 Carbon (High)** | 代码级核查发现 `wen-ti`+`wen-li` 净肌肉实为 `~52%`（6 处隐患）、`daoli-wen-core` 绑死 `kernel-v2` 不可复用、漏算 `skin`/`dong` 与 5 把仓内硬锁；提出 5 包 Strangler-Fig 蓝图与 3 批退场触发器 |
+| [`review-opus.zh.md`](review-opus.zh.md) | **独立审阅：Claude Opus 5.5 (High)** | 第一性原理砍薄为 `3+1`、揭露 `BayTraj` 载体假设不在依赖锥的致命漏洞并设计 `ApplicationRecord` 与 4 档非二值回执、反「本轮」开维约束及 `v0.1` 先行战略 |
+| [`review-astra.zh.md`](review-astra.zh.md) | **独立审阅：Codex Astra (High)** | 实证 P0-1（多根同面 vs 精确墙冲突→三分 `FaceId/RootId/UseId`）、P0-2（自产目标闭环 `DE-27`）、P0-4（雪蟹驳斥回执误认证无关表漏洞），界定 `SerialStream` 窄化边界与硬停机规则 |
+| [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md) | **终局原生《文》工程与数学总蓝图（v1）** | 综合四模型裁决收束为四层正交架构（`3+1`），统一 `FaceId/RootId/UseId`、`.wen1`/`WIR-1`、强制 `ApplicationRecord` 与非二值回执账本、`mirror/` 冻结锁与演化闭环，附双案例端到端走查及 `v0.1 → M0–M3` 无包袱过渡方案（v2 修订见 `16`） |
+| [`11-root-cause-fragmentation.zh.md`](11-root-cause-fragmentation.zh.md) | **Wave 5 · 根因解剖** | 诊断《文 1》→ Wave 4「非法坍缩 ↔ 过度割裂」摆锤病理；区分 6 道定理强制壁垒（A1–A6）与 6 处错误范畴切分（B1–B6）；指出 Wave 4 未愈合的 6 处断裂（W1–W6）及 5 道重构考题 |
+| [`12-complete-topo-dynamics.zh.md`](12-complete-topo-dynamics.zh.md) | **Wave 5 · 完整拓扑动力学图景** | 剥除伪几何修辞，建立双层带纤维观察站点转移系统 $\mathfrak{W}$；统一 $\tau_\pi$ 与 Alexandrov 格、四元组算子、`CoverSite` vs `ScopedCharts`、三类障碍分家、不可逆 `Cut`、`Synced ↔ ResetsOn` 与 `解字/开维/凝结/退` |
+| [`13-fundamental-categories.zh.md`](13-fundamental-categories.zh.md) | **Wave 5 · 最小正交元范畴** | 审计全仓四代切分，推导 `C1–C6` 最小正交底座与成对不可合并矩阵；消解 `Posit`/`BridgePosit`、`Cover`/`Scope` 及 `证懂说行演化` 分裂，并通过 5 大仓内锚点压力测试 |
+| [`14-foundation-tension-audit.zh.md`](14-foundation-tension-audit.zh.md) | **Wave 5 · 基础张力审计** | 剖析静态 CIC 中心主义与 `WIR-1`/`Prelude-0`/`Posit` 双轨病因；正面对比 Foundation I / II / III，裁定采纳 Foundation III（`KERNEL-0⁻` 纯 `理` + `事/验` + `Φ`）并设 `F-III-1/2` 可证伪检验 |
+| [`15-deep-review-astra.zh.md`](15-deep-review-astra.zh.md) | **Wave 5 · Codex Astra 独立深审** | `cx -m astra -e high --fresh` 只读深审与逐行复核：指出 `3+1` 混轴、`WIR-1`/宿主执行裂缝、案例一传感器矛盾与类型错配、案例二 `BayTraj` vs `FisheryParams` 跳步反例、`swap` `Continuation.Same` 反例，确立 Foundation III 与 `Interpretation` 五义务 |
+| [`16-unified-picture-and-blueprint-v2.zh.md`](16-unified-picture-and-blueprint-v2.zh.md) | **Wave 5 终局综合与蓝图 v2** | 汇合 `11`–`15` 给出根病灶终诊、零伪术语完整拓扑动力学全景、极简四元语义责任表、Foundation III 终极裁决、对 `NATIVE-WEN-BLUEPRINT.zh.md` 的精确增保砍清单及 7 项有界判别前进路径（已被 [`19`](19-blueprint-v3.zh.md) / [`22`](22-blueprint-v4.zh.md) 修订） |
+| [`17a-v2-cut-and-phi-audit.zh.md`](17a-v2-cut-and-phi-audit.zh.md) | **Cycle-A · v2 切分与 `Φ` 审计** | 拆解 `Φ` 悖论为 `Φ_ref ∘ Φ_ground`、守住 `KERNEL-0⁻` 纯 `2` 条目并将 `OpenSlot`/`WallTaint` 置入核外 `Φ`、建立 `M2 × M3` 主动探针耦合律与 1D 活交流闭环 |
+| [`17b-v2-dynamics-completeness.zh.md`](17b-v2-dynamics-completeness.zh.md) | **Cycle-A · v2 动力学完备性审计** | 指出 v2 滞留确定性 `foldl`、补充非确定/随机/期限动力学、异步 `FENCE` 与世系污名、带 `StageEpoch` 迁移、有限生命周期 `NormRecord` 及全系统 6 条缺失反馈边 |
+| [`18-v2-review-astra.zh.md`](18-v2-review-astra.zh.md) | **Cycle-A · Codex Astra 独立深审** | `cx -m astra -e high --fresh` 独立只读审计：撤回 Foundation III 先验终局宣称，揭露 `Φ` 空/循环证明、`lossyFaceSeal` 翻转反例 A5、`BayTraj` 字段展开两难、`BrakeReview` 死锁与自适应 `xor` 同步，建议接入 `Guarantee + Handoff + PersistentCompat` |
+| [`19-blueprint-v3.zh.md`](19-blueprint-v3.zh.md) | **原生《文》统一蓝图 V3** | 吸收 `17a`/`17b`/`18` 升级为 `Φ=(Φ_ref, Φ_check, Φ_ground)`、`Handoff.Channel`、`SameRel`、`StageEpoch + Migrate` 与可执行 `NormRecord`，附 3 条端到端走查与 `D1–D15`（Cycle-B 审出 P0 断口，已被 [`22`](22-blueprint-v4.zh.md) 收敛修订） |
+| [`20-v3-redteam-audit.zh.md`](20-v3-redteam-audit.zh.md) | **Cycle-B · V3 独立红队审计** | 严格单向隔离审计：手算击穿 V3 案例一/三（`lossyFaceSeal` 外层 `swap`、`Handoff.Covers` 跨空间错用、`WorldNode.taint` 互斥覆盖、小数时钟与逾期偷跑、`NormBrake` 角色错乱、`seq=3/6` 冲突），纠正案例二 `mirror/` `P0-4` 误述并要求止纸面进 `v0.1` |
+| [`21-v3-review-astra.zh.md`](21-v3-review-astra.zh.md) | **Cycle-B · Codex Astra V3 独立深审** | `cx -m astra -e high --fresh` 独立审计（`01a28333-7ba4-71e2-abc9-32336de27478`）：查出 `TimedSim (Lift+Realize)` 丢掉存在性恢复 `Reach/OpenFuture`、V3 `Φ` 非空/去循环/TCB 断口、`Migrate` 同期限偷换语义、`NormBrake` 残余预算卡死日落及 `bridges_ledger.json` Schema bug，给出 4 项 `v0.1` 有界实验 |
+| [`22-blueprint-v4.zh.md`](22-blueprint-v4.zh.md) | **收敛草案蓝图 V4（已被 V5 修订）** | 收敛状态判决、回应 `20`+`21` 初版修复、3 条端到端走查、V2→V3→V4 演化台账及 `v0.1` 四步实验草案（六轨复审见 `23a`–`25`，终定规范见 [`26`](26-blueprint-v5-final.zh.md)） |
+| [`23a-v4-formal-math-audit.zh.md`](23a-v4-formal-math-audit.zh.md) | **Cycle-C · V4 形式数学与 Lean 审计** | 检出 2 P0（五类表第 1 类反向 `Guarantee.Simulation`、第 2 类 `OpenFuture` 漏绑定/缺反向覆盖）、5 P1（`lossyFaceSeal` 规则 2/3、`NonVacResetsOn`、`DE-30` 等）及 3 P2 勘误 |
+| [`23b-v4-concurrency-governance-redteam.zh.md`](23b-v4-concurrency-governance-redteam.zh.md) | **Cycle-C · 并发拓扑与治理红队审计** | 检出 8 P0（`ReconciliationCut × ancestry` 活锁、非原子 `LocallyQueued`、Clock-Pumping DoS、`reinvokeBudget` 一次性锁死、缺 `HumanReauthorize` 等）、6 P1 与 3 P2 |
+| [`23c-v4-code-and-experiment-audit.zh.md`](23c-v4-code-and-experiment-audit.zh.md) | **Cycle-C · 源码实态、功效与锁冲突核查** | 核实实验 A 7 项与现役失效（`test_thermometer` 1/5 FAIL、雪蟹 `FREEZE-SPEC` 4/4 失配）、给出实验 D 精确 McNemar 功效表（$N \ge 80\text{–}120$）与 22 路径脏文件图 |
+| [`23d-v4-minimalist-pruning.zh.md`](23d-v4-minimalist-pruning.zh.md) | **Cycle-C · 奥卡姆剃刀极简裁剪** | `Δ-1..Δ-7`：物理拆分 `UseDecl` 与 `EvalUse`、删 V3/`M0` 孤儿字段、单点真源与顶层 `auditDebts`、独立 `contestations`、将 `Exp C` 从 `Exp A→B→D` 解耦 |
+| [`24-v4-review-claude-opus.zh.md`](24-v4-review-claude-opus.zh.md) | **Cycle-C · Claude Opus 5.5 High 独立审阅** | 透明标注 `claude -p` 账单阻塞后由 Antigravity Claude Opus 5.5 High 完成：3 P0（第 1/2 类反例、实验 D 样本域/过家家与统计效力）、11 P1（移 `⑦` 出 `v0.1a`、增 `actualInD`、`AmendObligation` 等）与 `DE-14` 停笔警报 |
+| [`25-v4-review-astra.zh.md`](25-v4-review-astra.zh.md) | **Cycle-C · Codex Astra High 独立深审** | `cx -m astra -e high --fresh` 独立审计（`01a28345-5a99-7241-93ac-ca69348ff2fa`）：裁定 HOLD 冻结仅允 `v0.1a`，检出 10 P0（含 `verify_wen4_action_footprint` 断路、`INDEPENDENT_DUAL_KERNEL` 冒领、McNemar 方向门、探前全分支）与 10 P1 |
+| [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) | **终局收口蓝图 V5（最终纸面冻结版）** | **当前现役规范：** 六审计分板与已知 P0/P1 收口矩阵、Core Spec vs Ref Impl 分离、`clockUnitStep` 严守版 3 走查、`v0.1a` 工作单（含 SHA-256 锁/脏文件约束）+ 实验 D 预注册功效门、最终停笔与 `STOP-1..5` 判决 |
+| [`exp_c/README.zh.md`](exp_c/README.zh.md) | **Exp C · V5 状态机独立自检** | 解耦非阻塞脚本 [`verify_v5_fsm.py`](exp_c/verify_v5_fsm.py)（`295 LOC`、纯标准库、0 裸 `assert`、0 浮点、0 导入 `mirror/`/`wen/`）：`54/54 PASS`（`43` 对抗场景 `S1–S5` + `11` 步真实转移 `3A/3B` 重放；`P1-08`..`P1-10`/`P2-02` 见 [`33`](33-stage2-p0-reaudit-astra.zh.md) 仍为 `PARTIAL`），不作 `M0` 经验依据（`DE-09/DE-31`） |
+| [`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md) | **`v0.1b` `STOP-2` 工程代价与靶标规范** | 冻结 `STOP-2` `3×` 确定性代价口径（`M_LOC` / `M_SPEC` / `M_AUDIT`）、`D-Ledger` vs `D-Phi` 对等规则、三靶标 `T-B1..T-B3` 与 `MultiSeasonRegen` / `Handoff.after` 证伪准出标准 |
+| [`28-exp-d-preregistration-draft.zh.md`](28-exp-d-preregistration-draft.zh.md) | **`v0.1c` 实验 D 前瞻预注册草案** | 冻结截止点 $T$ 后样本准入、`ExpDUnit` 域一致包装、防 `Φ` 泄漏禁令、精确 McNemar 功效门槛（$m \ge 6$ 底线、$N \ge 80\text{–}120$ / `n₁₀ > n₀₁`）与三态判决规则（HOLD 至 $T$ 签发） |
+| [`29-worktree-cleanup-audit.zh.md`](29-worktree-cleanup-audit.zh.md) | **Worktree 与残留目录只读清理审计** | 盘点 14 个去重后 `theories` 关联工作树与残留缓存（`11` 项 `[SAFE-ORPHAN/EMPTY]` `1.74 GiB` + `3` 项 `[NEEDS-SALVAGE-FIRST]` `7.39 GiB`，总可回收 `9.13 GiB` / `9.80 GB`），列明零破坏逐项确认清单与已执行安全回收回执 |
+| [`exp_b/RESULTS.zh.md`](exp_b/RESULTS.zh.md) | **Exp B · 三靶标原型与 `STOP-2` v1→v4 实测** | 冻结 `cost_counter.py` / `d_ledger.py` 下演化至 **`v4 P0-Hardened`**：`13/13` 基线 + `9/9` 单元变异 + `13/13` 源码变异 E2E + `4/4` Astra 回归全过，诚实测得 **`R_LOC = 473/120 (~3.94x)`**、**`R_SPEC = 480/143 (~3.35x)`** 触发 **`STOP-2 S2-B`**（[`33`](33-stage2-p0-reaudit-astra.zh.md) 裁定 `S2-A` 撤回为 `UNVERIFIED`、`M_AUDIT` 待人工计时） |
+| [`exp_b/AUDIT-V2.zh.md`](exp_b/AUDIT-V2.zh.md) | **Thin `Exp B` v2 独立反作弊审计** | **裁决：`CONDITIONAL-PASS (pending human M_AUDIT)`**——核实 v2 裁判与基线 SHA-256 零篡改、零压行、零隐藏脚本与零特判 |
+| [`exp_b/AUDIT-V3.zh.md`](exp_b/AUDIT-V3.zh.md) | **`Exp B` v3/v4 反作弊审计（v3 已撤回）** | **v3 `CONDITIONAL-PASS` 已 `RETRACTED`**；同步更新至 **`v4 P0-Hardened`** 实测指纹与自检（`S2-B: TRIGGERED`，独立重审见 [`33`](33-stage2-p0-reaudit-astra.zh.md) 维持 `HOLD`） |
+| [`exp_b/SURFACE-SPEC.zh.md`](exp_b/SURFACE-SPEC.zh.md) | **原生 `.wenv5` 表层语法与往返规范** | [`surface_wen.py`](exp_b/surface_wen.py) + [`tb1_tb3_examples.wenv5`](exp_b/tb1_tb3_examples.wenv5) 同步 v4 域锚点/分支/不变量语义；`16/16` 正向往返、`33/33` 负向闭锁（`0` 丢句、`0` 裸 `assert`、`0` 浮点） |
+| [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md) | **Exp B 人工审计盲测计时表与核对单** | 保持 `M_AUDIT = PENDING_REAL_HUMAN_TIMING` 严禁造假；配套 [`record_m_audit.py`](exp_b/record_m_audit.py)（`--self-test` 已同步 v4 `473/120`、`480/143` 全过，文档待同步） |
+| [`exp_d/README.zh.md`](exp_d/README.zh.md) | **Exp D 前瞻性执行与裁判工具链** | 纯 stdlib + 精确 `Fraction` 实现 `schema`/`arms`/`mcnemar`/`runner` 与 [`freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py)；`14/14` 单测 PASS（`SYNTHETIC_HARNESS_SELF_TEST_ONLY`；`runner.py --self-test` 因 4 元域默认闭锁失败待修，真实样本仍 `HOLD`） |
+| [`30-wen4-vs-v5-disposition.zh.md`](30-wen4-vs-v5-disposition.zh.md) | **《文 4.0》与 V5 工程处置与收敛矩阵** | 依据 live 账本（`84/172`、`368/4,038`、`27` 桥 `3/6/16/2`、`5` 零公理定理、`L4` 双 WASM）将 `wen/` 全栈划为 `(A)/(B)/(C)` 并定 `Exp D PASS/DEFEATED` 双分支 |
+| [`31-stage2-closure-audit.zh.md`](31-stage2-closure-audit.zh.md) | **Stage 2 收口总审计与验证门禁报告** | **裁决：`HOLD`**——冻结指纹一致且 8 项聚焦检查全过，因 Astra `5 P0 / 10 P1`、`M_AUDIT` 待实测与共享 `formal/` 并发脏改冲突暂不解冻 Exp D |
+| [`32-stage2-astra-review.zh.md`](32-stage2-astra-review.zh.md) | **Stage 2 收口独立红队审查（Astra High）** | `cx -m astra -e high --fresh` 独立核验裁定 **`HOLD`（`5 P0 / 10 P1 / 2 P2`）**：Lean 12 定理数学子集成立，Exp B 存在 `P0-01`..`P0-04` 绕过与 V5 §2.6 `P0-05` 过强 |
+| [`33-stage2-p0-reaudit-astra.zh.md`](33-stage2-p0-reaudit-astra.zh.md) | **Stage 2 P0 修复独立红队重审（Astra High）** | `cx -m astra -e high --fresh`（`01a28404`，`455s`）重审维持 **`HOLD`**：`cost_counter.py`/`d_ledger.py` SHA-256 不变，`P0-01`..`P0-05` 均为 `PARTIAL`（尚余具体反例与 `P0-05` 蕴含方向误述），`S2-A` 撤回为 `UNVERIFIED`，`S2-B: TRIGGERED`（`R_LOC=473/120`, `R_SPEC=480/143`），`runner.py --self-test` 复现下游回归 |
