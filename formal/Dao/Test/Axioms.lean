@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `45` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `44` core theory submodules, excluding `Dao.Core.Meta`) plus the `14`
+(`Dao.Core` barrel + `44` core theory submodules, excluding `Dao.Core.Meta`) plus the `15`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.VerdictKernel`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,7 +21,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `VerdictKernel`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
@@ -30,11 +30,13 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
       `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
       `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`,
       `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`,
-      `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`):
+      `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`,
+      `Dao.Alignment.VerdictKernel`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]` (with zero `.injEq` exemption enforced
-       across all declarations of `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
-       and `ShengshengBoundary`).
+       across all declarations of `CrossModelTransfer`, `DynamicWriteGraph`, `TimelyObservation`,
+       `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`,
+       `DecentralizedPersistence`, `SovereignGovernance`, and `VerdictKernel`).
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
        strictly `axioms == #[]`.
    - `Dao.Core.Meta*`:
@@ -2546,6 +2548,28 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep
 
+-- `Dao.Alignment.VerdictKernel` (`0`-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.VerdictKernel.evalCutBitmask_iff_airGapCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalCutBitmask_iff_airGapCut
+
+/-- info: 'Dao.Alignment.VerdictKernel.evalCutBitmask_three_way_parity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalCutBitmask_three_way_parity
+
+/-- info: 'Dao.Alignment.VerdictKernel.evalVerdict_hardCombined_broken_forces_obstructed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalVerdict_hardCombined_broken_forces_obstructed
+
+/-- info: 'Dao.Alignment.VerdictKernel.evalVerdict_taintedWrite_actionMode_forces_obstructed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalVerdict_taintedWrite_actionMode_forces_obstructed
+
+/-- info: 'Dao.Alignment.VerdictKernel.evalVerdict_grounded_implies_all_four_airgap_cuts' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalVerdict_grounded_implies_all_four_airgap_cuts
+
+/-- info: 'Dao.Alignment.VerdictKernel.clauseHitRefutedDisjoint' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.clauseHitRefutedDisjoint
+
+/-- info: 'Dao.Alignment.VerdictKernel.combineVerdictCode_refines_combineVerdict' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.VerdictKernel.combineVerdictCode_refines_combineVerdict
+
 /-! ## 4. Flagship `#guard_msgs in #print axioms` Checks Across Mathlib Domain Modules -/
 
 -- `Dao.Learning.ResidualAndNorm`
@@ -3092,7 +3116,8 @@ run_cmd do
     `Dao.Alignment.ShengshengDynamics,
     `Dao.Alignment.ShengshengBoundary,
     `Dao.Alignment.DecentralizedPersistence,
-    `Dao.Alignment.SovereignGovernance
+    `Dao.Alignment.SovereignGovernance,
+    `Dao.Alignment.VerdictKernel
   ]
   for m in expectedModules do
     unless env.header.moduleNames.contains m do
@@ -3112,7 +3137,8 @@ run_cmd do
     "Dao.Alignment.ShengshengDynamics",
     "Dao.Alignment.ShengshengBoundary",
     "Dao.Alignment.DecentralizedPersistence",
-    "Dao.Alignment.SovereignGovernance"
+    "Dao.Alignment.SovereignGovernance",
+    "Dao.Alignment.VerdictKernel"
   ]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
@@ -3225,7 +3251,8 @@ run_cmd do
     `Dao.Core.CrossModelTransfer,
     `Dao.Core.DynamicWriteGraph,
     `Dao.Alignment.DecentralizedPersistence,
-    `Dao.Alignment.SovereignGovernance
+    `Dao.Alignment.SovereignGovernance,
+    `Dao.Alignment.VerdictKernel
   ]
   for targetMod in strictZeroModules do
     let mut strictBad : Array String := #[]
