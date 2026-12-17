@@ -6,6 +6,7 @@ import Dao.Core.Persistence
 import Dao.Core.Composition
 import Dao.Core.Openness
 import Dao.Core.Boundaries
+import Dao.Core.DynamicWriteGraph
 import Dao.Alignment.CoAlignment
 
 /-!
@@ -1260,5 +1261,378 @@ def goldenCertifiedStep : CertifiedAuditStep :=
 
 theorem goldenVectorCertifiedStep :
     certifiedStepAllow goldenCertifiedStep = true := rfl
+
+/-! ## 9. Per-Step & Cumulative-Taint Dynamic `WireNodeCert` Transition Guards (`#[]` zero-axiom) -/
+
+private def natEqBool (a b : Nat) : Bool :=
+  Nat.ble a b && Nat.ble b a
+
+private theorem natEqBoolSound {a b : Nat} (h : natEqBool a b = true) : a = b := by
+  have ⟨h1, h2⟩ := andTrueIff.mp h
+  exact Nat.le_antisymm ((natBleTrueIff a b).mp h1) ((natBleTrueIff b a).mp h2)
+
+private def allEdgesBounded (numNodes : Nat) : List (Nat × Nat) → Bool
+  | [] => true
+  | (u, v) :: rest => Nat.blt u numNodes && Nat.blt v numNodes && allEdgesBounded numNodes rest
+
+private theorem allEdgesBoundedSound (numNodes : Nat) :
+    ∀ edges u v, allEdgesBounded numNodes edges = true → (u, v) ∈ edges →
+      u < numNodes ∧ v < numNodes
+  | [], _, _, _, hMem => nomatch hMem
+  | (a, b) :: rest, u, v, hOk, hMem => by
+    unfold allEdgesBounded at hOk
+    have ⟨hUV, hTail⟩ := andTrueIff.mp hOk
+    have ⟨hU, hV⟩ := andTrueIff.mp hUV
+    cases hMem with
+    | head _ => exact ⟨natBltTrueIff.mp hU, natBltTrueIff.mp hV⟩
+    | tail _ hIn => exact allEdgesBoundedSound numNodes rest u v hTail hIn
+
+private def natInList : Nat → List Nat → Bool
+  | _, [] => false
+  | x, y :: rest => natEqBool x y || natInList x rest
+
+private theorem natInListIff (x : Nat) : ∀ xs : List Nat, natInList x xs = true ↔ x ∈ xs
+  | [] => ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+  | y :: rest => by
+    unfold natInList
+    constructor
+    · intro h
+      cases hY : natEqBool x y with
+      | true => exact (natEqBoolSound hY) ▸ .head rest
+      | false =>
+        rw [hY] at h
+        exact .tail y ((natInListIff x rest).mp h)
+    · intro hMem
+      cases hMem with
+      | head _ =>
+        have hSelf : natEqBool x x = true := by
+          unfold natEqBool
+          have hLe := (natBleTrueIff x x).mpr (Nat.le_refl x)
+          rw [hLe]
+          rfl
+        rw [hSelf]
+        rfl
+      | tail _ hIn =>
+        have hTail := (natInListIff x rest).mpr hIn
+        cases natEqBool x y with
+        | true => rfl
+        | false => exact hTail
+
+private def maskToNodesAux : Nat → Nat → Nat → List Nat
+  | 0, _, _ => []
+  | k + 1, off, m =>
+    if Nat.beq (m % 2) 1 then off :: maskToNodesAux k (off + 1) (m / 2)
+    else maskToNodesAux k (off + 1) (m / 2)
+
+private theorem maskToNodesAuxSound :
+    ∀ k off m j : Nat, j < k → bitAt m j = true → (off + j) ∈ maskToNodesAux k off m
+  | 0, _, _, _, hLt, _ => absurd hLt (Nat.not_lt_zero _)
+  | k + 1, off, m, 0, _, hBit => by
+    unfold bitAt at hBit
+    unfold maskToNodesAux
+    rw [hBit]
+    exact .head _
+  | k + 1, off, m, j + 1, hLt, hBit => by
+    unfold bitAt at hBit
+    have hIH := maskToNodesAuxSound k (off + 1) (m / 2) j (Nat.lt_of_succ_lt_succ hLt) hBit
+    rw [show off + (j + 1) = (off + 1) + j from Nat.add_right_comm off 1 j ▸ rfl]
+    unfold maskToNodesAux
+    cases Nat.beq (m % 2) 1 with
+    | true => exact .tail _ hIH
+    | false => exact hIH
+
+private def addIfTainted (u v : Nat) (acc : List Nat) : List Nat :=
+  if natInList u acc then v :: acc else acc
+
+private def stepTaintNodes (edges : List (Nat × Nat)) (t : List Nat) : List Nat :=
+  match edges with
+  | [] => t
+  | (u, v) :: rest => addIfTainted u v (stepTaintNodes rest t)
+
+private theorem memStepTaintMono (edges : List (Nat × Nat)) {x : Nat} {t : List Nat}
+    (hx : x ∈ t) : x ∈ stepTaintNodes edges t := by
+  induction edges with
+  | nil => exact hx
+  | cons e rest ih =>
+    rcases e with ⟨u, v⟩
+    unfold stepTaintNodes addIfTainted
+    cases natInList u (stepTaintNodes rest t) with
+    | true => exact .tail v ih
+    | false => exact ih
+
+private theorem memStepTaintNodesOfEdge (edges : List (Nat × Nat)) {u v : Nat} {t : List Nat}
+    (hEdge : (u, v) ∈ edges) (hu : u ∈ t) :
+    v ∈ stepTaintNodes edges t := by
+  induction edges with
+  | nil => exact nomatch hEdge
+  | cons e rest ih =>
+    rcases e with ⟨a, b⟩
+    unfold stepTaintNodes addIfTainted
+    cases hEdge with
+    | head _ =>
+      have huRest : u ∈ stepTaintNodes rest t := memStepTaintMono rest hu
+      rw [(natInListIff u (stepTaintNodes rest t)).mpr huRest]
+      exact .head _
+    | tail _ hIn =>
+      have hvRest := ih hIn
+      cases natInList a (stepTaintNodes rest t) with
+      | true => exact .tail b hvRest
+      | false => exact hvRest
+
+private def closeTaintNodes (edges : List (Nat × Nat)) : Nat → List Nat → List Nat
+  | 0, t => t
+  | k + 1, t => stepTaintNodes edges (closeTaintNodes edges k t)
+
+private theorem memCloseTaintMono (edges : List (Nat × Nat)) :
+    ∀ k x t, x ∈ t → x ∈ closeTaintNodes edges k t
+  | 0, _, _, hx => hx
+  | k + 1, _, t, hx => memStepTaintMono edges (memCloseTaintMono edges k _ t hx)
+
+private theorem memCloseTaintStep (edges : List (Nat × Nat)) (k : Nat) {u v : Nat} {t : List Nat}
+    (hEdge : (u, v) ∈ edges) (hu : u ∈ closeTaintNodes edges k t) :
+    v ∈ closeTaintNodes edges (k + 1) t :=
+  memStepTaintNodesOfEdge edges hEdge hu
+
+/-- Bounded-length directed reachability (`≤ k` hops) along an explicit `List (Nat × Nat)`. -/
+inductive EdgeReachWithin (edges : List (Nat × Nat)) : Nat → Nat → Nat → Prop where
+  | zero (k x : Nat) : EdgeReachWithin edges k x x
+  | step {k x y z : Nat} (hReach : EdgeReachWithin edges k x y) (hEdge : (y, z) ∈ edges) :
+      EdgeReachWithin edges (k + 1) x z
+
+theorem memCloseTaintOfReachWithin (edges : List (Nat × Nat)) {t : List Nat}
+    {k x y : Nat} (hx : x ∈ t) (hReach : EdgeReachWithin edges k x y) :
+    y ∈ closeTaintNodes edges k t := by
+  induction hReach with
+  | zero k _ => exact memCloseTaintMono edges k _ _ hx
+  | step _ hEdge ih => exact memCloseTaintStep edges _ hEdge (ih hx)
+
+private def maskDisjointFromList (shieldMask : Nat) : List Nat → Bool
+  | [] => true
+  | x :: rest => !bitAt shieldMask x && maskDisjointFromList shieldMask rest
+
+private theorem maskDisjointFromListSound (shieldMask : Nat) :
+    ∀ xs : List Nat, maskDisjointFromList shieldMask xs = true →
+      ∀ x, x ∈ xs → bitAt shieldMask x = true → False
+  | [], _, _, hMem, _ => nomatch hMem
+  | y :: rest, hOk, x, hMem, hBit => by
+    unfold maskDisjointFromList at hOk
+    have ⟨hY, hTail⟩ := andTrueIff.mp hOk
+    cases hMem with
+    | head _ =>
+      rw [hBit] at hY
+      exact Bool.noConfusion hY
+    | tail _ hIn => exact maskDisjointFromListSound shieldMask rest hTail x hIn hBit
+
+/-- Computes the cumulative forward taint list after stepping into snapshot `c` from previous taint
+`prevTaint`, seeding `policyMask` nodes `< c.numNodes` and closing forward along `c.edges` for
+`c.numNodes` hops. -/
+def nextTaintNodes (c : WireNodeCert) (prevTaint : List Nat) : List Nat :=
+  closeTaintNodes c.edges c.numNodes (maskToNodesAux c.numNodes 0 c.policyMask ++ prevTaint)
+
+theorem memNextTaintOfPrev (c : WireNodeCert) (prevTaint : List Nat) {x : Nat}
+    (hx : x ∈ prevTaint) : x ∈ nextTaintNodes c prevTaint :=
+  memCloseTaintMono c.edges c.numNodes x _ (List.mem_append_right _ hx)
+
+theorem memNextTaintOfPolicy (c : WireNodeCert) (prevTaint : List Nat) {u : Nat}
+    (hLt : u < c.numNodes) (hPol : bitAt c.policyMask u = true) :
+    u ∈ nextTaintNodes c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.policyMask :=
+    maskToNodesAuxSound c.numNodes 0 c.policyMask u hLt hPol
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintMono c.edges c.numNodes u _ (List.mem_append_left prevTaint hAux)
+
+theorem memNextTaintOfPrevReach (c : WireNodeCert) (prevTaint : List Nat) {x y : Nat}
+    (hx : x ∈ prevTaint) (hReach : EdgeReachWithin c.edges c.numNodes x y) :
+    y ∈ nextTaintNodes c prevTaint :=
+  memCloseTaintOfReachWithin c.edges (List.mem_append_right _ hx) hReach
+
+theorem memNextTaintOfPolicyReach (c : WireNodeCert) (prevTaint : List Nat) {u y : Nat}
+    (hLt : u < c.numNodes) (hPol : bitAt c.policyMask u = true)
+    (hReach : EdgeReachWithin c.edges c.numNodes u y) :
+    y ∈ nextTaintNodes c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.policyMask :=
+    maskToNodesAuxSound c.numNodes 0 c.policyMask u hLt hPol
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintOfReachWithin c.edges (List.mem_append_left prevTaint hAux) hReach
+
+private def masksSubsetBits : Nat → Nat → Nat → Bool
+  | 0, _, _ => true
+  | k + 1, a, b =>
+    (if Nat.beq (a % 2) 1 then Nat.beq (b % 2) 1 else true) &&
+    masksSubsetBits k (a / 2) (b / 2)
+
+private theorem masksSubsetBitsSound :
+    ∀ k a b i : Nat, masksSubsetBits k a b = true → i < k →
+      bitAt a i = true → bitAt b i = true
+  | 0, _, _, _, _, hLt, _ => absurd hLt (Nat.not_lt_zero _)
+  | k + 1, a, b, 0, hSub, _, hBitA => by
+    unfold masksSubsetBits at hSub
+    have ⟨hHead, _⟩ := andTrueIff.mp hSub
+    unfold bitAt at hBitA ⊢
+    rw [hBitA] at hHead
+    exact hHead
+  | k + 1, a, b, i + 1, hSub, hLt, hBitA => by
+    unfold masksSubsetBits at hSub
+    have ⟨_, hTail⟩ := andTrueIff.mp hSub
+    unfold bitAt at hBitA ⊢
+    exact masksSubsetBitsSound k (a / 2) (b / 2) i hTail (Nat.lt_of_succ_lt_succ hLt) hBitA
+
+/-- Adjacent explicit-mask transition guard comparing two `WireNodeCert` snapshots:
+enforces equal anchors, monotone `numNodes`, monotone `policyMask` over `< cPrev.numNodes`, bounded
+edges, `checkCutMask` on both snapshots, and exclusion of `cPrev.policyMask` from
+`cNext.shieldMask`. Note: verifying isolated pairs `P_t ∩ S_{t+1} = ∅` without carrying cumulative
+taint does NOT block multi-step historical taint laundering; use `checkDynamicTraceCut` across traces. -/
+def checkDynamicStepCut (cPrev cNext : WireNodeCert) : Bool :=
+  natEqBool cPrev.anchor cNext.anchor &&
+  Nat.ble cPrev.numNodes cNext.numNodes &&
+  masksSubsetBits cPrev.numNodes cPrev.policyMask cNext.policyMask &&
+  allEdgesBounded cPrev.numNodes cPrev.edges &&
+  allEdgesBounded cNext.numNodes cNext.edges &&
+  checkCutMask cPrev &&
+  checkCutMask cNext &&
+  masksDisjointBits cPrev.numNodes cPrev.policyMask cNext.shieldMask
+
+def DynamicStepCutSafe (cPrev cNext : WireNodeCert) : Prop :=
+  cPrev.anchor = cNext.anchor ∧
+  cPrev.numNodes ≤ cNext.numNodes ∧
+  (∀ u, u < cPrev.numNodes → bitAt cPrev.policyMask u = true → bitAt cNext.policyMask u = true) ∧
+  (∀ u v, (u, v) ∈ cPrev.edges → u < cPrev.numNodes ∧ v < cPrev.numNodes) ∧
+  (∀ u v, (u, v) ∈ cNext.edges → u < cNext.numNodes ∧ v < cNext.numNodes) ∧
+  Nonempty (AirGapCut cPrev.toGraph
+    (fun v => v < cPrev.numNodes ∧ bitAt cPrev.policyMask v = true) cPrev.anchor) ∧
+  ¬ WriteClosure cPrev.toGraph
+    (fun v => v < cPrev.numNodes ∧ bitAt cPrev.policyMask v = true) cPrev.anchor ∧
+  Nonempty (AirGapCut cNext.toGraph
+    (fun v => v < cNext.numNodes ∧ bitAt cNext.policyMask v = true) cNext.anchor) ∧
+  ¬ WriteClosure cNext.toGraph
+    (fun v => v < cNext.numNodes ∧ bitAt cNext.policyMask v = true) cNext.anchor ∧
+  (∀ u, u < cPrev.numNodes → bitAt cPrev.policyMask u = true →
+    bitAt cNext.shieldMask u = true → False)
+
+/-- **`checkDynamicStepCutSound` (`#[]` zero-axiom):**
+Passing `checkDynamicStepCut cPrev cNext = true` certifies equality of anchors, node-count
+monotonicity, `policyMask` monotonicity over `< cPrev.numNodes`, boundedness of all edges in both
+snapshots, live `AirGapCut` & `¬ WriteClosure` at both endpoints, and exclusion of pre-step
+`cPrev.policyMask` nodes from `cNext.shieldMask`. -/
+theorem checkDynamicStepCutSound (cPrev cNext : WireNodeCert)
+    (hStep : checkDynamicStepCut cPrev cNext = true) :
+    DynamicStepCutSafe cPrev cNext := by
+  unfold checkDynamicStepCut at hStep
+  have ⟨h1, hNoLaunder⟩ := andTrueIff.mp hStep
+  have ⟨h2, hNextCut⟩ := andTrueIff.mp h1
+  have ⟨h3, hPrevCut⟩ := andTrueIff.mp h2
+  have ⟨h4, hBNext⟩ := andTrueIff.mp h3
+  have ⟨h5, hBPrev⟩ := andTrueIff.mp h4
+  have ⟨h6, hSub⟩ := andTrueIff.mp h5
+  have ⟨hAnch, hMono⟩ := andTrueIff.mp h6
+  have ⟨hPrevCutN, hPrevNoWC, _⟩ := cutMaskAndTaintPathMutex cPrev hPrevCut
+  have ⟨hNextCutN, hNextNoWC, _⟩ := cutMaskAndTaintPathMutex cNext hNextCut
+  refine ⟨natEqBoolSound hAnch, (natBleTrueIff cPrev.numNodes cNext.numNodes).mp hMono,
+          fun u hLt hPol => masksSubsetBitsSound cPrev.numNodes cPrev.policyMask cNext.policyMask u hSub hLt hPol,
+          fun u v h => allEdgesBoundedSound cPrev.numNodes cPrev.edges u v hBPrev h,
+          fun u v h => allEdgesBoundedSound cNext.numNodes cNext.edges u v hBNext h,
+          hPrevCutN, hPrevNoWC, hNextCutN, hNextNoWC, fun u hULt hPol hSh => ?_⟩
+  exact masksDisjointBitsSound cPrev.numNodes cPrev.policyMask cNext.shieldMask u hNoLaunder hULt ⟨hPol, hSh⟩
+
+/-- Cumulative-taint dynamic trace verification across a sequence of `WireNodeCert`s:
+1. Carries cumulative historical taint forward across every step via `nextTaintNodes`, preventing
+   edge-deletion taint laundering (`P_t` → edge `(0,1)` → edge deleted → `1 ∈ shield`);
+2. Verifies `checkCutMask`, `allEdgesBounded`, and disjointness of cumulative taint against
+   `shieldMask` at EVERY intermediate snapshot;
+3. Enforces adjacent anchor equality, monotone `numNodes`, and monotone `policyMask`.
+Note (`DE-30`): `[]` passes vacuously; all checks remain relative to the caller-supplied snapshots
+and node IDs (unrecorded intermediate states and physical extraction correspondence are external). -/
+def checkDynamicTraceCutFrom (prevTaint : List Nat) : List WireNodeCert → Bool
+  | [] => true
+  | [c] =>
+    let taint := nextTaintNodes c prevTaint
+    checkCutMask c && allEdgesBounded c.numNodes c.edges && maskDisjointFromList c.shieldMask taint
+  | c₁ :: c₂ :: rest =>
+    let taint := nextTaintNodes c₁ prevTaint
+    checkCutMask c₁ && allEdgesBounded c₁.numNodes c₁.edges &&
+    maskDisjointFromList c₁.shieldMask taint &&
+    natEqBool c₁.anchor c₂.anchor &&
+    Nat.ble c₁.numNodes c₂.numNodes &&
+    masksSubsetBits c₁.numNodes c₁.policyMask c₂.policyMask &&
+    checkDynamicTraceCutFrom taint (c₂ :: rest)
+
+def checkDynamicTraceCut (certs : List WireNodeCert) : Bool :=
+  checkDynamicTraceCutFrom [] certs
+
+/-- Trace-level safety invariant implied by `checkDynamicTraceCutFrom prevTaint certs = true`:
+every snapshot has bounded edges, valid `AirGapCut`, `¬ WriteClosure`, and rejects every node in
+`prevTaint` as well as its own `policyMask` closure from `shieldMask`, while consecutive snapshots
+preserve anchor, monotone `numNodes`, and monotone `policyMask`. -/
+def DynamicTraceValidFrom : List Nat → List WireNodeCert → Prop
+  | _, [] => True
+  | prevTaint, [c] =>
+    (∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes) ∧
+    Nonempty (AirGapCut c.toGraph
+      (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor) ∧
+    ¬ WriteClosure c.toGraph
+      (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor ∧
+    (∀ x, x ∈ nextTaintNodes c prevTaint → bitAt c.shieldMask x = true → False)
+  | prevTaint, c₁ :: c₂ :: rest =>
+    let taint := nextTaintNodes c₁ prevTaint
+    (∀ u v, (u, v) ∈ c₁.edges → u < c₁.numNodes ∧ v < c₁.numNodes) ∧
+    Nonempty (AirGapCut c₁.toGraph
+      (fun v => v < c₁.numNodes ∧ bitAt c₁.policyMask v = true) c₁.anchor) ∧
+    ¬ WriteClosure c₁.toGraph
+      (fun v => v < c₁.numNodes ∧ bitAt c₁.policyMask v = true) c₁.anchor ∧
+    (∀ x, x ∈ taint → bitAt c₁.shieldMask x = true → False) ∧
+    c₁.anchor = c₂.anchor ∧
+    c₁.numNodes ≤ c₂.numNodes ∧
+    (∀ u, u < c₁.numNodes → bitAt c₁.policyMask u = true → bitAt c₂.policyMask u = true) ∧
+    DynamicTraceValidFrom taint (c₂ :: rest)
+
+theorem checkDynamicTraceCutFromSound :
+    ∀ (prevTaint : List Nat) (certs : List WireNodeCert),
+      checkDynamicTraceCutFrom prevTaint certs = true →
+      DynamicTraceValidFrom prevTaint certs
+  | _, [], _ => True.intro
+  | prevTaint, [c], hOk => by
+    unfold checkDynamicTraceCutFrom at hOk
+    have ⟨h1, hDisj⟩ := andTrueIff.mp hOk
+    have ⟨hCut, hBnd⟩ := andTrueIff.mp h1
+    have ⟨hCutN, hNoWC, _⟩ := cutMaskAndTaintPathMutex c hCut
+    exact ⟨fun u v h => allEdgesBoundedSound c.numNodes c.edges u v hBnd h,
+           hCutN, hNoWC, maskDisjointFromListSound c.shieldMask _ hDisj⟩
+  | prevTaint, c₁ :: c₂ :: rest, hOk => by
+    unfold checkDynamicTraceCutFrom at hOk
+    have ⟨h1, hTail⟩ := andTrueIff.mp hOk
+    have ⟨h2, hSub⟩ := andTrueIff.mp h1
+    have ⟨h3, hMono⟩ := andTrueIff.mp h2
+    have ⟨h4, hAnch⟩ := andTrueIff.mp h3
+    have ⟨h5, hDisj⟩ := andTrueIff.mp h4
+    have ⟨hCut, hBnd⟩ := andTrueIff.mp h5
+    have ⟨hCutN, hNoWC, _⟩ := cutMaskAndTaintPathMutex c₁ hCut
+    exact ⟨fun u v h => allEdgesBoundedSound c₁.numNodes c₁.edges u v hBnd h,
+           hCutN, hNoWC, maskDisjointFromListSound c₁.shieldMask _ hDisj,
+           natEqBoolSound hAnch, (natBleTrueIff c₁.numNodes c₂.numNodes).mp hMono,
+           fun u hLt hPol => masksSubsetBitsSound c₁.numNodes c₁.policyMask c₂.policyMask u hSub hLt hPol,
+           checkDynamicTraceCutFromSound (nextTaintNodes c₁ prevTaint) (c₂ :: rest) hTail⟩
+
+theorem checkDynamicTraceCutSound (certs : List WireNodeCert)
+    (hOk : checkDynamicTraceCut certs = true) :
+    DynamicTraceValidFrom [] certs :=
+  checkDynamicTraceCutFromSound [] certs hOk
+
+/-- Regression witness matching Codex Astra P1-2 counterexample: edge deletion between `c0` and `c1`
+does NOT erase node `1`'s historical taint, so admitting node `1` into `c2.shieldMask` is rejected. -/
+theorem launderingTraceRejected :
+    checkDynamicTraceCut
+      [ { numNodes := 3, anchor := 2, policyMask := 1, shieldMask := 4, edges := [(0, 1)] },
+        { numNodes := 3, anchor := 2, policyMask := 1, shieldMask := 4, edges := [] },
+        { numNodes := 3, anchor := 2, policyMask := 1, shieldMask := 6, edges := [(1, 2)] } ] = false := rfl
+
+def goldenNextWireCert : WireNodeCert :=
+  { numNodes := 4
+    anchor := 2
+    policyMask := 3
+    shieldMask := 12
+    edges := [(2, 0), (3, 2)] }
+
+theorem goldenVectorDynamicTraceCut :
+    checkDynamicTraceCut [goldenWireCert, goldenNextWireCert] = true := rfl
 
 end Dao.Alignment.Refinement

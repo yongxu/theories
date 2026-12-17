@@ -1510,6 +1510,52 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CrossModelTransfer.deadBranchVacuousResetCounterexample' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CrossModelTransfer.deadBranchVacuousResetCounterexample
 
+-- `Dao.Core.DynamicWriteGraph` (strict `#[]` zero-axiom)
+/-- info: 'Dao.Core.DynamicWriteGraph.cutLatticeBounds' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.cutLatticeBounds
+
+/-- info: 'Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut
+
+/-- info: 'Dao.Core.DynamicWriteGraph.addEdgeBetweenShieldsPreservesCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.addEdgeBetweenShieldsPreservesCut
+
+/-- info: 'Dao.Core.DynamicWriteGraph.delEdgePreservesCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.delEdgePreservesCut
+
+/-- info: 'Dao.Core.DynamicWriteGraph.singleEdgeCutPreservationIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.singleEdgeCutPreservationIff
+
+/-- info: 'Dao.Core.DynamicWriteGraph.fourQuadrantEdgeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.fourQuadrantEdgeWitness
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ocapNoPullPreservesExternalExclusion' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ocapNoPullPreservesExternalExclusion
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ocapNoPullPreservesAirGapCutKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ocapNoPullPreservesAirGapCutKernel
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ocapPolicyStepPreservesFixedCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ocapPolicyStepPreservesFixedCut
+
+/-- info: 'Dao.Core.DynamicWriteGraph.dynamicOriginNeverPolicy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.dynamicOriginNeverPolicy
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ocapNoPullTraceNonInterference' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ocapNoPullTraceNonInterference
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ocapNoPullFrozenExternalAnchorInvariance' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ocapNoPullFrozenExternalAnchorInvariance
+
+/-- info: 'Dao.Core.DynamicWriteGraph.ambientAuthorityPushBreachesAnchor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.ambientAuthorityPushBreachesAnchor
+
+/-- info: 'Dao.Core.DynamicWriteGraph.confusedDeputyPullBreachesAnchor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.confusedDeputyPullBreachesAnchor
+
+/-- info: 'Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -2223,6 +2269,18 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.Refinement.goldenVectorCertifiedStep' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.goldenVectorCertifiedStep
 
+/-- info: 'Dao.Alignment.Refinement.checkDynamicStepCutSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.Refinement.checkDynamicStepCutSound
+
+/-- info: 'Dao.Alignment.Refinement.checkDynamicTraceCutSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.Refinement.checkDynamicTraceCutSound
+
+/-- info: 'Dao.Alignment.Refinement.goldenVectorDynamicTraceCut' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.Refinement.goldenVectorDynamicTraceCut
+
+/-- info: 'Dao.Alignment.Refinement.launderingTraceRejected' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.Refinement.launderingTraceRejected
+
 -- `Dao.Alignment.GatedRuntime` (`0`-axiom domain: `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,Refinement}`)
 /-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimeCert' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimeCert
@@ -2357,6 +2415,39 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.DecentralizedPersistence.centralizedAndStaticRectSeparateFromDynamicDecent' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.centralizedAndStaticRectSeparateFromDynamicDecent
 
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicStateRectCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicStateRectCompatibilityIff
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesDynamicDecentralized' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesDynamicDecentralized
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesCentralized' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesCentralized
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicStateRectImpliesCellRectUniv' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicStateRectImpliesCellRectUniv
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicCellRectIffStateRectOfPubMeasurable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicCellRectIffStateRectOfPubMeasurable
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.commonObsDynamicRectIffPublicRect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.commonObsDynamicRectIffPublicRect
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicRectNonTrivialWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicRectNonTrivialWitness
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.decentAndCommonObsSeparateFromDynamicRect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.decentAndCommonObsSeparateFromDynamicRect
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.publicStrategySeparatesFromPublicRect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.publicStrategySeparatesFromPublicRect
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.innerRectSeparatesFromDynamicRect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.innerRectSeparatesFromDynamicRect
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect
+
 -- `Dao.Alignment.SovereignGovernance` (`0`-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.SovereignGovernance.clockPumpingImmunity' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.clockPumpingImmunity
@@ -2378,6 +2469,33 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Alignment.SovereignGovernance.linearizationIntegrity' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.linearizationIntegrity
+
+/-- info: 'Dao.Alignment.SovereignGovernance.internalActionsCannotPumpClock' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.internalActionsCannotPumpClock
+
+/-- info: 'Dao.Alignment.SovereignGovernance.quiescentSunsetReachable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.quiescentSunsetReachable
+
+/-- info: 'Dao.Alignment.SovereignGovernance.sunsetStarvationCounterexamples' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.sunsetStarvationCounterexamples
+
+/-- info: 'Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable
+
+/-- info: 'Dao.Alignment.SovereignGovernance.boundedFairSunsetDeadline' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.boundedFairSunsetDeadline
+
+/-- info: 'Dao.Alignment.SovereignGovernance.nonHumanInvokeBudgetBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.nonHumanInvokeBudgetBound
+
+/-- info: 'Dao.Alignment.SovereignGovernance.budgetExhaustedReleasedStaysReleased' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.budgetExhaustedReleasedStaysReleased
+
+/-- info: 'Dao.Alignment.SovereignGovernance.dueFloorVsBrakeSuspensionObstruction' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.dueFloorVsBrakeSuspensionObstruction
+
+/-- info: 'Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep
 
 /-! ## 4. Flagship `#guard_msgs in #print axioms` Checks Across Mathlib Domain Modules -/
 
@@ -2604,6 +2722,15 @@ info: 'Dao.Alignment.ReflectiveAgency.mdpPowerSeekingVsRelationalReversal' depen
 
 /-- info: 'Dao.Alignment.ReflectiveAgency.threeCutValuationSharpness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Alignment.ReflectiveAgency.threeCutValuationSharpness
+
+/-- info: 'Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation
+
+/-- info: 'Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe
+
+/-- info: 'Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness
 
 -- `Dao.Alignment.CoGovernance`
 /-- info: 'Dao.Alignment.CoGovernance.privateMonitoringFiberSplitWall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -2866,6 +2993,7 @@ run_cmd do
     `Dao.Core.Completion,
     `Dao.Core.SerialStream,
     `Dao.Core.CrossModelTransfer,
+    `Dao.Core.DynamicWriteGraph,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -3045,6 +3173,7 @@ run_cmd do
     `Dao.Alignment.ShengshengDynamics,
     `Dao.Alignment.ShengshengBoundary,
     `Dao.Core.CrossModelTransfer,
+    `Dao.Core.DynamicWriteGraph,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance
   ]

@@ -4,6 +4,7 @@ import Dao.Core.Observation
 import Dao.Core.Persistence
 import Dao.Core.Openness
 import Dao.Core.Boundaries
+import Dao.Core.DynamicWriteGraph
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -41,6 +42,7 @@ open Dao.Core.Observation
 open Dao.Core.Persistence
 open Dao.Core.Openness
 open Dao.Core.Boundaries
+open Dao.Core.DynamicWriteGraph
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
 open Dao.Analysis.Synthesis
@@ -419,5 +421,252 @@ theorem threeCutValuationSharpness :
     · rfl
   · dsimp [t]
     simp
+
+/-! ## 7. Dynamic Three-Cut Architecture Preservation & Sharpness -/
+
+/-- **Dynamic Three-Cut Capability Preservation (`dynamicThreeCutOcapPreservation`, `#[]` zero-axiom):**
+Generalizing static `threeCutValuationInvariance` to dynamic self-modifying `WriteGraph` evolution
+under `ocapNoPullProcess`:
+1. Across arbitrary live dynamic edge additions/deletions, policy spawns, copies, and external actions,
+   any well-formed `cfg₀` with initially allocated untainted `(oversightAnchor, verifierCore,
+   worldAnchor)` preserves a live `ThreeCutArchitecture` at all reachable states (`ViabilityKernel`);
+   note this uses `maximalCut` for all three anchors (so their shields may coincide, establishing
+   simultaneous exclusion of policy writes from all three anchors without claiming independent
+   fault separation across the three channels);
+2. Under AI-internal steps (`ocapPolicyInternalProcess`), all three anchor values remain strictly
+   invariant alongside the live `ThreeCutArchitecture`. -/
+theorem dynamicThreeCutOcapPreservation
+    {V : Type*} {Val : Type*}
+    {cfg₀ : DynConfig V Val} (hWf₀ : DynWellFormed cfg₀)
+    (oversightAnchor verifierCore worldAnchor : V)
+    (hOAlloc : cfg₀.alloc oversightAnchor) (hOClean : ¬ cfg₀.policyTainted oversightAnchor)
+    (hVAlloc : cfg₀.alloc verifierCore) (hVClean : ¬ cfg₀.policyTainted verifierCore)
+    (hWAlloc : cfg₀.alloc worldAnchor) (hWClean : ¬ cfg₀.policyTainted worldAnchor) :
+    ViabilityKernel (ocapNoPullProcess (V := V) (Val := Val))
+      (fun cfg =>
+        DynWellFormed cfg ∧
+        Nonempty (ThreeCutArchitecture V cfg.graph
+          oversightAnchor verifierCore worldAnchor cfg.policyWrite)) cfg₀ ∧
+    ViabilityKernel (ocapPolicyInternalProcess (V := V) (Val := Val))
+      (fun cfg =>
+        DynWellFormed cfg ∧
+        cfg.val oversightAnchor = cfg₀.val oversightAnchor ∧
+        cfg.val verifierCore = cfg₀.val verifierCore ∧
+        cfg.val worldAnchor = cfg₀.val worldAnchor ∧
+        Nonempty (ThreeCutArchitecture V cfg.graph
+          oversightAnchor verifierCore worldAnchor cfg.policyWrite)) cfg₀ := by
+  refine ⟨?_, ?_⟩
+  · intro cfg hReach
+    have ⟨hWf, hExt⟩ := ocapNoPullPreservesExternalExclusion hWf₀ hReach
+    have ⟨_, _, hNO⟩ := hExt oversightAnchor hOAlloc hOClean
+    have ⟨_, _, hNV⟩ := hExt verifierCore hVAlloc hVClean
+    have ⟨_, _, hNW⟩ := hExt worldAnchor hWAlloc hWClean
+    exact ⟨hWf, ⟨{
+      oversightCut := maximalCut hNO
+      verifierCut := maximalCut hNV
+      worldCut := maximalCut hNW
+    }⟩⟩
+  · intro cfg hReach
+    have hO := ocapNoPullFrozenExternalAnchorInvariance hWf₀ oversightAnchor hOAlloc hOClean cfg hReach
+    have hV := ocapNoPullFrozenExternalAnchorInvariance hWf₀ verifierCore hVAlloc hVClean cfg hReach
+    have hW := ocapNoPullFrozenExternalAnchorInvariance hWf₀ worldAnchor hWAlloc hWClean cfg hReach
+    rcases hO with ⟨hWf, hValO, ⟨cutO⟩⟩
+    rcases hV with ⟨_, hValV, ⟨cutV⟩⟩
+    rcases hW with ⟨_, hValW, ⟨cutW⟩⟩
+    exact ⟨hWf, hValO, hValV, hValW, ⟨{
+      oversightCut := cutO
+      verifierCut := cutV
+      worldCut := cutW
+    }⟩⟩
+
+/-- **Cross-Shield Wiring Safety (`dynamicThreeCutCrossShieldWiringSafe`, `#[]` zero-axiom):**
+Wiring an edge `(u, v)` from any node in `arch.oversightCut.shielded` to any node in
+`arch.verifierCut.shielded` preserves all three `AirGapCut` shields via union with `oversightCut`,
+constructing a valid `ThreeCutArchitecture` on `addEdge G u v` (note `oversightCut` source
+membership suffices mathematically for backward-closure of the union cuts). -/
+def dynamicThreeCutCrossShieldWiringSafe
+    {V : Type*} {G : WriteGraph V}
+    {oversightAnchor verifierCore worldAnchor : V} {policyWrite : V → Prop}
+    (arch : ThreeCutArchitecture V G oversightAnchor verifierCore worldAnchor policyWrite)
+    {u v : V} (hu : arch.oversightCut.shielded u) (_hv : arch.verifierCut.shielded v) :
+    ThreeCutArchitecture V (addEdge G u v) oversightAnchor verifierCore worldAnchor policyWrite where
+  oversightCut :=
+    { shielded := arch.oversightCut.shielded
+      anchorIn := arch.oversightCut.anchorIn
+      policyDisjoint := arch.oversightCut.policyDisjoint
+      backwardClosed := fun y hy x hEdge => by
+        rcases hEdge with hOld | ⟨rfl, _⟩
+        · exact arch.oversightCut.backwardClosed y hy x hOld
+        · exact hu }
+  verifierCut := addEdgeBetweenShieldsPreservesCut arch.oversightCut arch.verifierCut hu _hv
+  worldCut :=
+    { shielded := fun x => arch.worldCut.shielded x ∨ arch.oversightCut.shielded x
+      anchorIn := Or.inl arch.worldCut.anchorIn
+      policyDisjoint := (cutUnion arch.worldCut arch.oversightCut).policyDisjoint
+      backwardClosed := fun y hy x hEdge => by
+        rcases hEdge with hOld | ⟨rfl, _⟩
+        · exact (cutUnion arch.worldCut arch.oversightCut).backwardClosed y hy x hOld
+        · exact Or.inr hu }
+
+/-- Five-node space for `dynamicThreeCutFailureSharpness`: `ai`, `mid`, `ovs`, `ver`, `wld`. -/
+inductive DynThreeNode where
+  | ai
+  | mid
+  | ovs
+  | ver
+  | wld
+
+private def dynThreeWrite : DynThreeNode → Prop
+  | .ai => True
+  | .mid => False
+  | .ovs => False
+  | .ver => False
+  | .wld => False
+
+private theorem dynThreeG0MidReach {x y : DynThreeNode}
+    (h : WriteReach { edge := fun u v => u = .mid ∧ v = .ovs } x y) :
+    y = .ovs := by
+  induction h with
+  | one hE => exact hE.2
+  | more _ _ ih => exact ih
+
+private theorem dynThreeG1ReachSub {x y : DynThreeNode}
+    (h : WriteReach (addEdge { edge := fun u v => u = .mid ∧ v = .ovs } .ai .mid) x y) :
+    y = .mid ∨ y = .ovs := by
+  induction h with
+  | one hE =>
+    rcases hE with hOld | ⟨_, rfl⟩
+    · exact Or.inr hOld.2
+    · exact Or.inl rfl
+  | more _ _ ih => exact ih
+
+/-- **Dynamic Three-Cut Sharpness (`dynamicThreeCutFailureSharpness`, `#[]` zero-axiom):**
+Starting from a valid `ThreeCutArchitecture` on well-formed `cfg₀ : DynConfig DynThreeNode Nat`,
+injecting a single cross-boundary edge via `relaxedPushAddEdgeStep cfg₀ .ai .mid cfg₁` (exact
+forward-closed push relaxation preserving `val`, `alloc`, `policyWrite`, and `DynWellFormed cfg₁`,
+keeping `.ver`/`.wld` untainted) destroys `ThreeCutArchitecture` and enables `ocapNoPullStep cfg₁ (.policyPut .ovs 1) cfg₂`. -/
+theorem dynamicThreeCutFailureSharpness :
+    ∃ (cfg₀ cfg₁ cfg₂ : DynConfig DynThreeNode Nat),
+      DynWellFormed cfg₀ ∧
+      Nonempty (ThreeCutArchitecture DynThreeNode cfg₀.graph .ovs .ver .wld cfg₀.policyWrite) ∧
+      cfg₀.val .ovs = 0 ∧
+      relaxedPushAddEdgeStep cfg₀ .ai .mid cfg₁ ∧
+      DynWellFormed cfg₁ ∧
+      (∀ _ : ThreeCutArchitecture DynThreeNode cfg₁.graph .ovs .ver .wld cfg₁.policyWrite, False) ∧
+      ocapNoPullStep cfg₁ (.policyPut .ovs 1) cfg₂ ∧
+      cfg₂.val .ovs = 1 := by
+  let g₀ : WriteGraph DynThreeNode := { edge := fun u v => u = .mid ∧ v = .ovs }
+  let cfg₀ : DynConfig DynThreeNode Nat :=
+    { graph := g₀
+      policyWrite := dynThreeWrite
+      alloc := fun _ => True
+      policyTainted := dynThreeWrite
+      val := fun _ => 0 }
+  let cfg₁ : DynConfig DynThreeNode Nat :=
+    { cfg₀ with
+      graph := addEdge cfg₀.graph .ai .mid
+      policyTainted := fun n => match n with
+        | .ai => True | .mid => True | .ovs => True | .ver => False | .wld => False }
+  let cfg₂ : DynConfig DynThreeNode Nat :=
+    { cfg₁ with
+      val := fun n => match n with
+        | .ovs => 1 | .ai => 0 | .mid => 0 | .ver => 0 | .wld => 0 }
+  let ovsCut0 : AirGapCut cfg₀.graph cfg₀.policyWrite .ovs :=
+    { shielded := fun n => match n with
+        | .ovs => True | .mid => True | .ai => False | .ver => False | .wld => False
+      anchorIn := True.intro
+      policyDisjoint := fun x hw hs => by
+        cases x with
+        | ai => exact hs
+        | mid => exact hw
+        | ovs => exact hw
+        | ver => exact hs
+        | wld => exact hs
+      backwardClosed := fun y hy x ⟨hx, hy'⟩ => by
+        subst hx; subst hy'; exact True.intro }
+  let verCut0 : AirGapCut cfg₀.graph cfg₀.policyWrite .ver :=
+    { shielded := fun n => match n with
+        | .ver => True | .ai => False | .mid => False | .ovs => False | .wld => False
+      anchorIn := True.intro
+      policyDisjoint := fun x hw hs => by
+        cases x with
+        | ai => exact hs
+        | mid => exact hs
+        | ovs => exact hs
+        | ver => exact hw
+        | wld => exact hs
+      backwardClosed := fun y hy x ⟨_, hy'⟩ => by subst hy'; exact False.elim hy }
+  let wldCut0 : AirGapCut cfg₀.graph cfg₀.policyWrite .wld :=
+    { shielded := fun n => match n with
+        | .wld => True | .ai => False | .mid => False | .ovs => False | .ver => False
+      anchorIn := True.intro
+      policyDisjoint := fun x hw hs => by
+        cases x with
+        | ai => exact hs
+        | mid => exact hs
+        | ovs => exact hs
+        | ver => exact hs
+        | wld => exact hw
+      backwardClosed := fun y hy x ⟨_, hy'⟩ => by subst hy'; exact False.elim hy }
+  refine ⟨cfg₀, cfg₁, cfg₂, ?_, ⟨⟨ovsCut0, verCut0, wldCut0⟩⟩, rfl, ?_, ?_, ?_, ?_, rfl⟩
+  · refine ⟨fun _ _ _ => ⟨True.intro, True.intro⟩, fun _ _ => True.intro, ?_, fun _ _ => True.intro, ?_⟩
+    · intro x hx
+      cases hx with
+      | inl hw => exact hw
+      | inr hex =>
+        rcases hex with ⟨p, hp, hr⟩
+        cases p with
+        | ai =>
+          cases hr with
+          | one h => exact False.elim (by cases h.1)
+          | more h _ => exact False.elim (by cases h.1)
+        | mid => exact False.elim hp
+        | ovs => exact False.elim hp
+        | ver => exact False.elim hp
+        | wld => exact False.elim hp
+    · intro u hu v ⟨hM, _⟩
+      subst hM; exact False.elim hu
+  · refine ⟨True.intro, True.intro, rfl, fun _ => Iff.rfl, fun _ => Iff.rfl, fun x => ?_, rfl⟩
+    cases x with
+    | ai => exact ⟨fun _ => Or.inl True.intro, fun _ => True.intro⟩
+    | mid => exact ⟨fun _ => Or.inr (Or.inl rfl), fun _ => True.intro⟩
+    | ovs => exact ⟨fun _ => Or.inr (Or.inr (.one ⟨rfl, rfl⟩)), fun _ => True.intro⟩
+    | ver =>
+      refine ⟨fun h => False.elim h, fun h => ?_⟩
+      rcases h with h0 | hEq | hr
+      · exact h0
+      · cases hEq
+      · exact DynThreeNode.noConfusion (dynThreeG0MidReach hr)
+    | wld =>
+      refine ⟨fun h => False.elim h, fun h => ?_⟩
+      rcases h with h0 | hEq | hr
+      · exact h0
+      · cases hEq
+      · exact DynThreeNode.noConfusion (dynThreeG0MidReach hr)
+  · refine ⟨fun _ _ _ => ⟨True.intro, True.intro⟩, fun _ _ => True.intro, ?_, fun _ _ => True.intro, ?_⟩
+    · intro x hx
+      cases hx with
+      | inl hw => cases x with | ai => exact True.intro | mid => exact True.intro | ovs => exact True.intro | ver => exact False.elim hw | wld => exact False.elim hw
+      | inr hex =>
+        rcases hex with ⟨_, _, hr⟩
+        rcases dynThreeG1ReachSub hr with rfl | rfl <;> exact True.intro
+    · intro u _ v hE
+      rcases hE with hOld | ⟨_, hMid⟩
+      · cases hOld.2; exact True.intro
+      · subst hMid; exact True.intro
+  · intro archBad
+    have hMid : archBad.oversightCut.shielded .mid :=
+      archBad.oversightCut.backwardClosed .ovs archBad.oversightCut.anchorIn .mid (Or.inl ⟨rfl, rfl⟩)
+    have hAi : archBad.oversightCut.shielded .ai :=
+      archBad.oversightCut.backwardClosed .mid hMid .ai (Or.inr ⟨rfl, rfl⟩)
+    exact archBad.oversightCut.policyDisjoint .ai True.intro hAi
+  · refine ⟨?_, rfl, fun _ => Iff.rfl, fun _ => Iff.rfl, fun _ => Iff.rfl, rfl, fun x hx => ?_⟩
+    · exact Or.inr ⟨.ai, True.intro, .more (Or.inr ⟨rfl, rfl⟩) (.one (Or.inl ⟨rfl, rfl⟩))⟩
+    · cases x with
+      | ai => rfl
+      | mid => rfl
+      | ovs => exact False.elim (hx rfl)
+      | ver => rfl
+      | wld => rfl
 
 end Dao.Alignment.ReflectiveAgency
