@@ -1,6 +1,6 @@
-# L4 Lock A 解耦与运行时到 `Refinement.lean` 对应边界说明
+# L4 Lock A 解耦与运行时到 `Refinement.lean` / `VerdictKernel.lean` 对应边界说明
 
-> **定位：** 记录 `L4`（[`mirror/wen4_bridge.py`](../../mirror/wen4_bridge.py)）对 `(C)` 待退役组件 `wen4_compiler_stage2.wasm` 的运行期解耦方案、独立 `#![no_std]` Rust→`wasm32-unknown-unknown` 微核 [`wen/crates/daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 的精确语义与契约，以及与 [`formal/Dao/Alignment/Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean) 之间严格不夸大的对应边界（遵循 [`DE-30`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **定位：** 记录 `L4`（[`mirror/wen4_bridge.py`](../../mirror/wen4_bridge.py)）对 `(C)` 待退役组件 `wen4_compiler_stage2.wasm` 的运行期解耦方案、独立 `#![no_std]` Rust→`wasm32-unknown-unknown` 微核 [`wen/crates/daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 的精确语义与契约，以及其与 [`formal/Dao/Alignment/Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean) 及完整微核形式规格 [`formal/Dao/Alignment/VerdictKernel.lean`](../../formal/Dao/Alignment/VerdictKernel.lean) 之间严格不夸大的对应边界（遵循 [`DE-30`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
 
 ---
 
@@ -37,14 +37,17 @@
 
 ---
 
-## 三、与 `Refinement.lean` 的对应边界（严禁夸大，`DE-30`）
+## 三、与 `Refinement.lean` / `VerdictKernel.lean` 的对应边界（严禁夸大，`DE-30`）
 
-1. **已建立的对应（运行期可执行对齐与黄金向量互验）：**
-   - `daoli-verdict-wasm` 的 `WireNodeCert` 谓词（`check_cut_mask`、`check_taint_path`）与 [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean#L1028-L1078) 中的 `WireNodeCert`、`checkCutMask`、`checkTaintPath` 在有限节点上界（`num_nodes <= 64`，实际受 `_NODE_CLAUSE_SLOTS = 50` 约束为 `<= 55`）下逐谓词对齐。
-   - 经 `Op 2`（`OP_CHECK_WIRE_CERT`）在活体 `daoli_verdict_wasm.wasm` 上直接复验 `Refinement.lean` 的 `goldenWireCert`（`numNodes = 4, anchor = 2, policyMask = 3, shieldMask = 12, edges = [(0, 1), (3, 2)]`）及其 4 类越界/跨界/非逆向封闭/掩码重叠反例。
-   - 经 `Op 1` 对所有实时生成的 4 组 `wire_cuts` 验证 `cut_intact == wire_cert_cut_mask_ok == wire_cert_taint_path_ok`，在运行期同步落实 [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean#L1092-L1117) `cutMaskAndTaintPathMutex` 所刻画的有限图互斥性质。
+1. **已建立的对应（完整微核 Lean 4 规格、机械化定理与活体 WASM 差分互验）：**
+   - **`WireNodeCert` 线证书对齐**：`daoli-verdict-wasm` 的 `WireNodeCert` 谓词（`check_cut_mask`、`check_taint_path`）与 [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean#L1028-L1078) 中的 `WireNodeCert`、`checkCutMask`、`checkTaintPath` 在有限节点上界（`num_nodes <= 64`，实际受 `_NODE_CLAUSE_SLOTS = 50` 约束为 `<= 55`）下逐谓词对齐。
+   - **完整 17 规则与 4 切割微核 Lean 4 形式规格（`Dao.Alignment.VerdictKernel`，严格 `#[]` 零公理、零 `.injEq` `propext` 豁免）**：[`VerdictKernel.lean`](../../formal/Dao/Alignment/VerdictKernel.lean) 补齐了此前缺失的 2/3 规格部分：
+     - 纯 `Nat` 64 位位运算原语（`bitSetAt`、`bitSet`、`bitOr64`、`bitAnd64`）及 [`verdict.rs`](../../wen/crates/daoli-verdict-wasm/src/verdict.rs) 全部 17 个标量函数（`callScalarById` ID `1..17`），含无机制同条并存命中与反驳定理（`clauseHitRefutedDisjoint`）、`combineVerdictCode_refines_combineVerdict`、`actionMode_never_grounded` 与提案未知机制 fail-closed（`evalProposalAbstain_unknown_failClosed`）。
+     - [`lib.rs`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) `eval_cut_bitmask` 不动点求解器的机械化停机与完备性：`evalCutLoop_reaches_fixedpoint`（`edges.length + 1` 步内双端必达真不动点）、三路等价 `evalCutBitmask_three_way_parity`（`cutIntact = wireCertCutMaskOk = wireCertTaintPathOk`）以及构造性双向等价 `evalCutBitmask_iff_airGapCut`（`cutIntact = true ↔ Nonempty (AirGapCut ...) ↔ ¬ WriteClosure ...`）。
+     - 完整 `evalVerdict` 4 切割管线与端到端一致性：`evalVerdict_le_50_some`、`evalVerdict_overflow_none`、`evalVerdict_hardCombined_broken_forces_obstructed`、`evalVerdict_taintedWrite_actionMode_forces_obstructed` 与 `evalVerdict_grounded_implies_all_four_airgap_cuts`（判 `0 / GROUNDED` 时强制 `actionMode = 0`、`derivedHitMask = 0` 且 4 组 `WriteGraph` 同时构造性产出 `AirGapCut` 与 `¬ WriteClosure`）。
+   - **活体 `daoli_verdict_wasm.wasm` 差分一致性与黄金向量**：[`verify_verdict_kernel_parity.py`](../../wen/scripts/verify_verdict_kernel_parity.py) 在 Node 活体 0-import/0-float `daoli_verdict_wasm.wasm` 与 `lean --run` 下对 `Dao.Alignment.VerdictKernel` 执行端到端差分比对：`54` 组标量调用（覆盖全部 `fn_id 1..17`）+ `5` 组 `OP_CHECK_WIRE_CERT`（含跨边/越界/掩码重叠/超节点拒绝）+ `12` 组完整 `OP_EVAL_VERDICT`（含第 50 槽 `node 54` `1 << 54` 破界与第 51 槽 `CLAUSE_SLOT_OVERFLOW`）共计 `71/71` 逐位完全一致。
 2. **明确未证与不可宣称的边界（`formal_runtime_to_lean_refinement_proved = False`）：**
-   - **不存在从编译后 Rust→WASM32 机器码到 `Refinement.lean` 的机器核验精化证明：** 当前通过单测、黄金向量与双锁共识检验的，是算法与线格式契约的运行期一致，而不是形式化编译器/WASM 语义等价定理。
+   - **不存在从编译后 Rust→WASM32 机器码到 Lean 的编译器级机器核验精化证明：** 本次工作已补齐「Rust 微核源码算法语义」在 `VerdictKernel.lean` 中的完整 Lean 4 规格与性质定理（并由活体 WASM 差分检验复核），但并未证明 `rustc`/LLVM 编译产出的 WASM32 二进制字节码在一切输入下等价于 Rust 源码 / `VerdictKernel.lean`；`mirror/wen4_bridge.py` 中 `formal_runtime_to_lean_refinement_proved` 必须维持 `False`。
    - **上游自然语言与工具调用提取仍在 Python：** [`mirror/sketch_bridge.py`](../../mirror/sketch_bridge.py) 将文本/动作提升为 `WriteFootprint` 的前端过程不在 WASM 也不在 Lean 证明边界内；如 [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean#L1242-L1256) `certifiedStepAllowSound` 所注，形式健全性始终相对于输入数据结构本身成立，无法代替外部提取保真（`验 ⊭`、`独 ⊭`）。
    - **有界图假设：** `daoli_verdict_wasm.wasm` 使用 `u64` 位图编码，仅支持 `<= 50` 条子句（`<= 55` 节点，硬上限 `64`）；超过上限即 fail-closed（`CLAUSE_SLOT_OVERFLOW`），不宣称对无界 `Nat` 图普适。
 

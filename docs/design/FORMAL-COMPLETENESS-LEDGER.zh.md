@@ -7,15 +7,15 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在本地串行聚焦构建中直接核验全绿通过（**`3448 jobs` 全通过**；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `62 jobs` 全通过）：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在本地聚焦构建（`Dao.Core.OperatorGenesis` / `Dao.Core` / `Dao.Alignment.VerdictKernel` / `Dao.Alignment` / `Dao.Test.Axioms` `3450 jobs` 全通过；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `63 jobs` 全通过）直接核验全绿：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
-| **全库总扫查 (`Dao.Test.Axioms`)** | `8037` core · `138` meta · `1987` analysis · `272` learningZero · `496` learningMathlib · `3822` alignmentZero · `414` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
+| **全库总扫查 (`Dao.Test.Axioms`)** | `8276` core · `138` meta · `1987` analysis · `272` learningZero · `496` learningMathlib · `5254` alignmentZero · `414` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
 | **Core 严格零公理域 (`CrossModelTransfer`, `DynamicWriteGraph`)** | `168` + `243` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
-| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`275`) · `SovereignGovernance` (`480`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
-| **元索引 (`formatPillarIndex`)** | `213 [pillar]` · `108 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
-| **隔离核 (`core-isolated`)** | `62 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `DynamicWriteGraph`、`ReflectiveAgency` 第 7 节、`Refinement` 第 9 节及 `SovereignGovernance` 全量合入后复验通过；全量 `./lakew test` 与 `run_wen4_all.mjs` 按共享机器尺度规则留待阶段末统一运行 |
+| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`275`) · `SovereignGovernance` (`480`) · `VerdictKernel` (`1432`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
+| **元索引 (`formatPillarIndex`)** | `217 [pillar]` · `112 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
+| **隔离核 (`core-isolated`)** | `63 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `DynamicWriteGraph`、`ReflectiveAgency` 第 7 节、`Refinement` 第 9 节、`SovereignGovernance` 及 `VerdictKernel` 合入前复验通过；全量 `./lakew test` 与 `run_wen4_all.mjs` 按共享机器尺度规则留待阶段末统一运行 |
 
 ---
 
@@ -74,6 +74,7 @@
   3. **动态因果起源与同步非干涉**：`dynamicOriginNeverPolicy` 证所有已分配未标污节点的 `origin` 始终在 `WriteClosure` 之外；`ocapNoPullTraceNonInterference` 在允许策略内部操作任意交错下于同步外部输入轨迹（`MatchedExtRun`）保持 `ExternalAgree`；`ocapNoPullFrozenExternalAnchorInvariance` 证纯策略步骤下外部未标污锚点估值不变。
   4. **显式放宽与锐度反例**：`ambientAuthorityPushBreachesAnchor`（`relaxedPushAddEdgeStep` 单步放宽目标安全检查并保持精确前向污点传播与 `DynWellFormed`）、`confusedDeputyPullBreachesAnchor`（`relaxedDeputyAddEdgeStep` 仅撤除 `¬ policyTainted src` 守卫）与 `transientBackedgeRefutesEndpointCert`（短命回边中间破坏割、两端静态 `AirGapCut` 皆过但 `val .anchor = 0 → 1`）。
 - **[`Dao.Alignment.Refinement`](../../formal/Dao/Alignment/Refinement.lean) 第 9 节 (`checkDynamicStepCut` / `checkDynamicTraceCut`)**：补入有限 `WireNodeCert` 跨步与追踪审计（严格 `#[]`）：`checkDynamicStepCut` 校锚点一致、节点数与 `policyMask` 单调、边端点界内及相邻 `P_t ∩ S_{t+1} = ∅`；`checkDynamicTraceCut` 以 `nextTaintNodes`（含 `EdgeReachWithin c.edges c.numNodes` 可达定理）在整条轨迹上跨步累积传播历史污点，`launderingTraceRejected` 构造性拒绝对 `c0 → c1（删边）→ c2（入盾）` 洗白轨迹的放行。
+- **[`Dao.Alignment.VerdictKernel`](../../formal/Dao/Alignment/VerdictKernel.lean)（严格 `#[]` 零公理，零 `.injEq` `propext` 豁免）**：补全 `daoli-verdict-wasm` 微核剩余 `2/3` 形式规格：全部 17 个位掩码判决与单条不兼斥机制互斥（`clauseHitRefutedDisjoint`）、`evalCutBitmask` 不动点停机（`evalCutLoop_reaches_fixedpoint`）与三路一致/空气隙充要（`evalCutBitmask_iff_airGapCut`），以及完整 4 切割 `evalVerdict` 端到端一致性（`evalVerdict_hardCombined_broken_forces_obstructed`、`evalVerdict_taintedWrite_actionMode_forces_obstructed`、`evalVerdict_grounded_implies_all_four_airgap_cuts`）；[`verify_verdict_kernel_parity.py`](../../wen/scripts/verify_verdict_kernel_parity.py) 对活体 `daoli_verdict_wasm.wasm` 实测 `71/71` 逐位一致（`formal_runtime_to_lean_refinement_proved = False` 编译器精化仍显式留白）。
 - **诚实边界（收窄但仍留外部）**：`Refinement` / `GatedRuntime` 的检查严格相对于调用方传入的 `(audit, cert, obs)` 快照与符号节点 ID，且 `checkDynamicTraceCut [] = true` 空真成立、线格式尚无独立字段表征非根 `policySpawn` 历史污点；Core 的 `ocapNoPullProcess` 依赖 `DynWellFormed` 中的持久化 `policyTainted` 能力分类成立、`ocapNoPullTraceNonInterference` 依赖于匹配外部步的同步使能及可信外部输入 `externalPut`——物理 / OS / WASM 沙箱是否真正拦截侧信道、越界边注入与提取器忠实性仍归第二阶运行时与 [`docs/LOOP.md`](../LOOP.md) `L4`。
 
 ---
@@ -101,5 +102,5 @@
 |---|---|---|
 | **先验永久壁垒** | **验 ⊭**（前缀分裂排斥零误报精确安全证书：[FiniteLog](../../formal/Dao/Core/FiniteLog.lean)）与 **独 ⊭**（动力学不相容价值择一：[Boundaries](../../formal/Dao/Core/Boundaries.lean)） | 约束全仓所有声称边界 |
 | **数学开放问题** | 非全称单元权利（超越 `liftUnivRights`）下的动态单元/状态双向分解，以及不携带构造性选择见证 `PolicyInPerm` 的经典逐点非空动态矩形闭包 | 留待后续专题扩展（当前外置构造性 `W_R^rect` 已在 `DecentralizedPersistence` 证闭） |
-| **运行时对应 (`L3`/`L4`)** | 《文4》WASM 执行器语句消滴与双 WASM 桥接产物到 [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean) / [`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean) 的形式提炼与外部时钟/验签对接 | 接入 `wen/` 与 `mirror/` 对应层 |
+| **运行时对应 (`L3`/`L4`)** | `VerdictKernel.lean` 已补齐 `daoli-verdict-wasm` 全微核 Lean 规格与活体 WASM `71/71` 差分一致；剩余《文4》WASM 执行器语句消滴，及从编译后 `rustc`/LLVM WASM32 字节码到 Lean [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean)/[`VerdictKernel.lean`](../../formal/Dao/Alignment/VerdictKernel.lean) 的编译器级机器精化证明与外部时钟/验签对接 | 接入 `wen/` 与 `mirror/` 对应层 |
 | **实证与现实校准 (`L8`/`L10`/`L11`)** | `LA4` 对照实验授权、`MIR-RRI` 真实库误报率权衡、`EBS-SNOW-CRAB` 样本外预测及 `Exp D` 运行时实测 | 接入 [`empirical/`](../../empirical/TESTS.md) 与 [`docs/LOOP.md`](../LOOP.md) |
