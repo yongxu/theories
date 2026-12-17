@@ -54,6 +54,7 @@
 | 目录 | 入口文档 | 内容 |
 | :--- | :--- | :--- |
 | **`direction-review/`** *(墓碑 · 已冻结)* | [墓碑说明](direction-review/README.md) → [冻结归档总目](../../history/explorations/direction-review-20261216/README.md) · [三种选址与持续取用](../../history/explorations/direction-review-20261216/WHICH-QUESTION-2026-12-12.zh.md#result) · [从开工到交付](../../history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md) · [整图与手推](../../history/explorations/direction-review-20261216/ONE-PICTURE-2026-12-12.zh.md) · [旧成果](../../history/explorations/direction-review-20261216/CONTINUITY.zh.md) | `2026-12-12–16` 探索树已整库冻结移至 `history/explorations/direction-review-20261216/`（只读墓碑；不再新增文件） |
+| **`shengsheng-boundary/`** *(v2.0 完整平衡规格 · 待定夺)* | [`README.zh.md`](shengsheng-boundary/README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) | **生生不息之界（完整平衡核心架构 v2.0）**：2026-12-17 Ren 原话记录 + 五路探索与两轮独立 GPT-6.3-Astra (`xhigh`) 审阅共思后的完整规格（边界持久兼容骨架 + 漩涡形成/自愿可错灯塔/信息—储备分离三大动态引擎，尚未在 Lean 编译） |
 | **`wen4-master-plan/`** | [`WEN4-MASTER-PLAN.zh.md`](wen4-master-plan/WEN4-MASTER-PLAN.zh.md) | **《文4》总纲与架构设计**：算子代数、信息流捕获、无括号古典媒介、实时工作台与对抗可行性审计（8 篇） |
 | **`dao-ontology-100/`** | [`04-whole-system-map-and-paradigm-purification.md`](dao-ontology-100/04-whole-system-map-and-paradigm-purification.md) · [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) | **v1.0 道之本理分卷稿与审计**：纯本体与群分解、子蕴涌现与邻切面、量化提升、初原字表与对抗核查（7 篇；同期总览见 [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md)） |
 | **`deep-comb-probe/`** | [`DEEP-COMB-SYNTHESIS.zh.md`](deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) | **深层因果梳（Causal Comb）与光学坍缩探索**：古典极限与衡对偶、格不可约性与开放前沿（5 篇） |
@@ -66,6 +67,7 @@
 | **`wen-compression-tree/`** | [`BLUEPRINT.zh.md`](wen-compression-tree/BLUEPRINT.zh.md) | **极小种子 → 生长压缩树第一性原理重构蓝图**：`B → A` 绝对不可约 `3+1` 底核、`Tier 0 → Tier 6` 表示无关 Core Compression DAG（33 节点）、三步凝结律、Track A/B/C 协同及 [`compression_tree_v1.json`](../../wen/spec/compression_tree_v1.json) |
 | **`formal-spine-review/`** | [`SPINE-REVIEW.zh.md`](formal-spine-review/SPINE-REVIEW.zh.md) | **形式化主干（`formal/Dao`）独立审阅与重构方向（当时的审阅与提案）**：八个 Opus 读者加声明级依赖图与 Codex Astra 两路对照；讲述有反例的几处、拼接与改名、平行原语、名义链接；该留的主干；"一个算子、两种关系"与六条母律的 Lean 草稿（在 `round1/lean/`）；与移植线的先后、分阶段路径与待 Ren 决定的四件事 |
 | **`wen-unification/`** | [一个《文》](wen-unification/ONE-WEN.zh.md) · [当时的分工与合入约定](wen-unification/ROUTE.zh.md) · [核的目标](wen-unification/KERNEL-0.zh.md) · [原计划](wen-unification/KERNEL-0-PLAN.zh.md) | [新核推进已暂停](../../history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md#L172)。沿用现有桥，先让人能核对原句和实际发生的事 |
+| **`nature-of-wen/`** | [`README.zh.md`](nature-of-wen/README.zh.md) | **「文」的本质初探**：串行拓扑变换、1D 算子流与高维「境」动力学、共识/扩展现实/表达边界/回流演化，及独立存记的文之对齐问题（开放探索笔记） |
 
 ---
 
