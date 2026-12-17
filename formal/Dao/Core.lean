@@ -43,6 +43,7 @@ import Dao.Core.SerialStream
 import Dao.Core.CrossModelTransfer
 import Dao.Core.DynamicWriteGraph
 import Dao.Core.OperatorGenesis
+import Dao.Core.CrossModelResourceControl
 
 /-!
 # Canonical `Dao.Core` Nucleus Barrel (`0`-Axiom `Init`-Only)
@@ -51,7 +52,7 @@ Re-exports the entire `Dao.Core` Rank-0 nucleus (`Meta`, `Arithmetic`, `Unfoldin
 `Persistence`, `Composition`, `Openness`, `Boundaries`, `SituationOperator`, `SurgicalIntervention`,
 `GroupFactorization`, `ScaleUnit`, `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`,
 `CompoundDynamics`, `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`,
-`AdaptiveHorizons`, `Witnesses`, `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`).
+`AdaptiveHorizons`, `Witnesses`, `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`).
 
 Usage rule: zero `def` or `theorem` in `Dao.Core` references `Dao.Core.Meta`; the pillar/refines
 index is verified solely via `#guard_msgs in #eval Dao.Core.Meta.formatPillarIndex`.
