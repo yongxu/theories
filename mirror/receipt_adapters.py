@@ -13,6 +13,13 @@ import json
 from pathlib import Path
 from typing import Any, Sequence
 
+from .second_checker import (
+    SECOND_CHECKER_RECEIPT_SCHEMA,
+    is_non_independent_checker,
+    run_second_checker,
+    verify_second_checker_receipt,
+)
+
 TRUST_LEVELS: tuple[str, ...] = (
     "INDEPENDENT_DUAL_KERNEL",
     "SINGLE_KERNEL_CHECKED",
@@ -845,6 +852,190 @@ def adapt_snow_crab_report(
     )
 
 
+def adapt_second_checker_receipt(
+    payload: dict[str, Any] | str | Path,
+    *,
+    repo_root: Path | None = None,
+    expected_target: str | None = None,
+    expected_source_sha256: str | None = None,
+    require_zero_axioms: bool = False,
+    claim_id: str = "L10-SecondChecker",
+    execute_live: bool = False,
+) -> CheckedReceipt:
+    """Adapt and cryptographically verify a real independent second-kernel Lean receipt.
+
+    Static boolean/string self-reports without a canonical `open-mirror-second-checker-receipt/v1`
+    receipt (or live execution when `execute_live=True`) are NEVER promoted to
+    `INDEPENDENT_DUAL_KERNEL`. `leanchecker` / `lean` / `self` are strictly rejected as
+    non-independent (`SINGLE_KERNEL_CHECKED` or `UNVERIFIED_PROSE`).
+    """
+    receipt_obj: dict[str, Any] | None = None
+    source_label = "second_checker_receipt"
+    ndjson_path: Path | None = None
+
+    if isinstance(payload, (str, Path)):
+        raw_path = Path(payload)
+        full_path = (
+            (Path(repo_root).resolve() / raw_path)
+            if (repo_root is not None and not raw_path.is_absolute())
+            else raw_path
+        )
+        source_label = str(payload)
+        if not full_path.is_file():
+            return CheckedReceipt(
+                receipt_id="second-checker-missing",
+                claim_id=claim_id,
+                trust_level="UNVERIFIED_PROSE",
+                standing="WEI",
+                source_path=source_label,
+                checker="second_checker_adapter",
+                checker_version="v1",
+                target=expected_target or "unspecified",
+                digest_sha256="",
+                scope="second-checker Lean receipt (artifact missing)",
+                timestamp_utc="unknown",
+                verified=False,
+                stale=True,
+                note="Second-checker receipt JSON file not found on disk.",
+            )
+        try:
+            loaded = json.loads(full_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            loaded = None
+        if not isinstance(loaded, dict):
+            return CheckedReceipt(
+                receipt_id="second-checker-invalid-json",
+                claim_id=claim_id,
+                trust_level="UNVERIFIED_PROSE",
+                standing="FEILI",
+                source_path=source_label,
+                checker="second_checker_adapter",
+                checker_version="v1",
+                target=expected_target or "unspecified",
+                digest_sha256="",
+                scope="second-checker Lean receipt (malformed JSON)",
+                timestamp_utc="unknown",
+                verified=False,
+                mismatched=True,
+                note="Second-checker receipt file is not valid JSON object.",
+            )
+        receipt_obj = loaded
+    elif isinstance(payload, dict):
+        if isinstance(payload.get("receipt"), dict):
+            receipt_obj = payload["receipt"]
+        elif payload.get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA:
+            receipt_obj = payload
+        elif execute_live and isinstance(payload.get("module_name"), str):
+            raw_decls = payload.get("declarations")
+            decls_seq = raw_decls if isinstance(raw_decls, (list, tuple)) else None
+            raw_perm = payload.get("permitted_axioms")
+            perm_seq = raw_perm if isinstance(raw_perm, (list, tuple)) else ()
+            receipt_obj = run_second_checker(
+                payload["module_name"],
+                declarations=decls_seq,
+                repo_root=repo_root,
+                formal_dir=payload.get("formal_dir"),
+                nanoda_bin=payload.get("nanoda_bin"),
+                lean4export_bin=payload.get("lean4export_bin"),
+                permitted_axioms=perm_seq,
+            )
+        else:
+            return adapt_reported_evidence(payload, default_claim_id=claim_id)
+        if isinstance(payload.get("ndjson_path"), (str, Path)):
+            ndjson_path = Path(payload["ndjson_path"])
+        if isinstance(payload.get("source_path"), str) and payload["source_path"].strip():
+            source_label = payload["source_path"]
+    else:
+        return adapt_reported_evidence({}, default_claim_id=claim_id)
+
+    ver = verify_second_checker_receipt(
+        receipt_obj,
+        repo_root=repo_root,
+        expected_target=expected_target,
+        expected_source_sha256=expected_source_sha256,
+        require_zero_axioms=require_zero_axioms,
+        ndjson_path=ndjson_path,
+    )
+
+    receipt_id = str(
+        (payload.get("receipt_id") if isinstance(payload, dict) else None)
+        or f"second-checker:{ver.target or 'unknown'}"
+    )
+    resolved_claim_id = str(
+        (payload.get("claim_id") if isinstance(payload, dict) else None) or claim_id
+    )
+    ts = str(receipt_obj.get("timestamp_utc") or "unknown")
+    resolved_source = ver.source_path or source_label
+
+    tamper_or_refute_codes = {
+        "RECEIPT_DIGEST_TAMPERED",
+        "INVALID_DIGEST_FORMAT",
+        "STDOUT_COUNT_MISMATCH",
+        "EXPORT_SHA_MISMATCH_ON_DISK",
+        "FORBIDDEN_SORRY_AXIOM",
+        "SORRY_AXIOM_PRESENT",
+        "UNPERMITTED_OBSERVED_AXIOM",
+        "NON_STANDARD_PERMITTED_AXIOM",
+        "UNPERMITTED_AXIOMS_SKIPPED",
+        "AXIOMS_NOT_EMPTY",
+        "CHECKER_FAILED",
+    }
+
+    if ver.valid:
+        trust_level = "INDEPENDENT_DUAL_KERNEL"
+        standing = "LI"
+    elif ver.error_code == "NON_INDEPENDENT_CHECKER":
+        checker_low = ver.checker.strip().lower()
+        trust_level = (
+            "SINGLE_KERNEL_CHECKED"
+            if ("lean" in checker_low or "lake" in checker_low)
+            else "UNVERIFIED_PROSE"
+        )
+        standing = "WEI"
+    elif ver.tampered or ver.error_code in tamper_or_refute_codes:
+        trust_level = "UNVERIFIED_PROSE"
+        standing = "FEILI"
+    else:
+        trust_level = "UNVERIFIED_PROSE"
+        standing = "WEI"
+
+    scope_desc = (
+        f"Independent Lean 4 kernel ({ver.checker}) over {ver.checked_declarations_count} exported "
+        f"declarations (axioms={list(ver.axioms_observed)})"
+        if ver.valid
+        else f"Second-checker receipt failed verification ({ver.error_code})"
+    )
+
+    return CheckedReceipt(
+        receipt_id=receipt_id,
+        claim_id=resolved_claim_id,
+        trust_level=trust_level,
+        standing=standing,
+        source_path=resolved_source,
+        checker=ver.checker,
+        checker_version=ver.checker_version or "unknown",
+        target=ver.target or "unspecified",
+        digest_sha256=ver.receipt_digest_sha256,
+        scope=scope_desc,
+        timestamp_utc=ts,
+        verified=ver.valid,
+        stale=ver.stale,
+        mismatched=ver.mismatched,
+        note=ver.note,
+        details={
+            "error_code": ver.error_code,
+            "source_sha256": ver.source_sha256,
+            "export_sha256": ver.export_sha256,
+            "declarations": list(ver.declarations),
+            "checked_declarations_count": ver.checked_declarations_count,
+            "axioms_observed": list(ver.axioms_observed),
+            "permitted_axioms": list(ver.permitted_axioms),
+            "sorry_count": ver.sorry_count,
+            "blocks_irreversible_action": not ver.valid,
+        },
+    )
+
+
 def load_receipts_from_bundle(
     specs: Sequence[str | dict[str, Any]],
     repo_root: Path,
@@ -880,6 +1071,32 @@ def load_receipts_from_bundle(
         elif isinstance(item, dict):
             if item.get("adapter") == "dual_wasm_live":
                 out.append(adapt_dual_wasm_result(item, execute_live=True))
+            elif item.get("adapter") == "second_checker_live":
+                out.append(
+                    adapt_second_checker_receipt(
+                        item,
+                        repo_root=repo_root,
+                        expected_target=item.get("expected_target"),
+                        expected_source_sha256=item.get("expected_source_sha256"),
+                        require_zero_axioms=bool(item.get("require_zero_axioms", False)),
+                        execute_live=True,
+                    )
+                )
+            elif (
+                item.get("adapter") == "second_checker"
+                or item.get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA
+                or (isinstance(item.get("receipt"), dict) and item["receipt"].get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA)
+            ):
+                out.append(
+                    adapt_second_checker_receipt(
+                        item,
+                        repo_root=repo_root,
+                        expected_target=item.get("expected_target"),
+                        expected_source_sha256=item.get("expected_source_sha256"),
+                        require_zero_axioms=bool(item.get("require_zero_axioms", False)),
+                        execute_live=False,
+                    )
+                )
             elif item.get("adapter") == "tr2-l5-replay":
                 out.append(adapt_tr2_l5_replay(repo_root))
             elif item.get("adapter") == "wen-bridges-ledger":

@@ -1,30 +1,86 @@
-# Independent Lean Checker Feasibility Note (`leanchecker` vs `nanoda` / `comparator`)
+# Independent Lean Checker Feasibility & Phase 2 (`lean4export` + `nanoda_bin` on `v4.30.0-rc2`)
 
-**Status:** Phase 1 feasibility check complete (`$0 GPU`, zero edits to Lean kernel config).
+**Status:** Phase 2 live independent second-kernel verification complete (`$0 GPU`, zero edits to `formal/Dao/` or frozen `MIR-RRI-2`).
 
-## 1. Local Toolchain Inventory (Verified on Disk)
+---
+
+## 1. Local Toolchain & External Kernel Inventory (Verified on Disk)
 
 - **Repository toolchain pin** ([`formal/lean-toolchain`](../../../formal/lean-toolchain)): `leanprover/lean4:v4.30.0-rc2`.
-- **`leanchecker` installed locally inside `~/.elan`:**
-  - Pinned toolchain binary: `~/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/leanchecker` (matched to `.olean` artifacts compiled under `formal/lakefile.toml`).
-  - Default host toolchain binary: `~/.elan/toolchains/leanprover--lean4---v4.37.0/bin/leanchecker` (version mismatch with `v4.30.0-rc2` artifacts; never invoke bare `~/.elan/bin/leanchecker` outside `lake env`).
-- **Independent external kernel / comparator tools NOT installed locally:**
-  - `nanoda`: not found on `PATH`.
-  - `comparator`: not found on `PATH`.
-  - `lean4checker`: not found on `PATH` (functionality folded into `leanchecker` in upstream Lean 4).
+- **`leanchecker` (same C++ kernel family — NEVER independent):**
+  - `~/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/leanchecker` replays compiled `.olean`s through Lean's own C++ kernel family and MUST remain classified **`SINGLE_KERNEL_CHECKED`**, never `INDEPENDENT_DUAL_KERNEL` / `VERIFIED_INDEPENDENT_KERNEL`.
+- **Independent Rust Lean 4 external kernel + NDJSON exporter built and run live in clean `/tmp` cache (`/tmp/l10-checker-probe/`):**
+  - **Exporter:** [`leanprover/lean4export`](https://github.com/leanprover/lean4export) (commit `26cd00e9c7aee06dffe313226ada0edafb58a717`, NDJSON format `3.1.0`) compiled cleanly under `leanprover/lean4:v4.30.0-rc2` (`lake build lean4export` -> `Build completed successfully (6 jobs).`).
+  - **Independent Rust Typechecker:** [`ammkrn/nanoda_lib`](https://github.com/ammkrn/nanoda_lib) (`nanoda_bin` v0.4.33, commit `7aa17cf6d5aca6a298db935f5a317076db2d1e25`) built cleanly with `cargo 1.100.1` (`cargo build --release --bin nanoda_bin` -> `Finished release profile [optimized]`).
+  - **Compatibility note:** `nanoda_lib` v0.4.33 enforces `3.1.0 <= export_format_version < 3.2.0` (`src/parser.rs`) and `lean4export` outputs NDJSON `3.1.0` cleanly on `v4.30.0-rc2`. Exporting a whole environment without `-- <decl...>` dumps all of `Init`/`Mathlib` (`> 332 MB`), whereas scoped module-declaration export (`lean4export <Module> -- <decls...>`) exports the exact transitive proof-term DAG (`0.24 MB – 111 MB`) and checks in seconds.
 
-## 2. What `leanchecker` Establishes — and What Remains Open
+---
 
-| Assurance Dimension | `lake build` (`lean`) | `lake env leanchecker` | External Kernel (`nanoda`) + `comparator` |
+## 2. Live Verification Results Across Real `Dao` Modules (`leanprover/lean4:v4.30.0-rc2`)
+
+Exact commands executed against built `.olean` artifacts under `v4.30.0-rc2` (`unpermitted_axiom_hard_error: true`, `nat_extension: true`, `string_extension: true`):
+
+```bash
+# Export transitive proof-term DAG for module declarations
+lake env /tmp/l10-checker-probe/lean4export-v430/.lake/build/bin/lean4export \
+  <Module> -- <declarations...> > <module>.ndjson
+
+# Independent Rust CIC typecheck + strict axiom allowlist enforcement
+/tmp/l10-checker-probe/nanoda_lib/target/release/nanoda_bin <config.json>
+```
+
+| Module / Target | `MIR-RRI-2` Card | Export Scope | NDJSON Lines / Size | `permitted_axioms` | Live `nanoda_bin` Result | Axioms Observed |
+|---|---|---|---:|---|---|---|
+| `Dao.Alignment.TimelyObservation` | — | All `103` module decls | `29,506` (`1,527,115` B) | `[]` | `rc=0`: `Checked 405 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Alignment.TR2SplitBridge` | `R2-BEN-01` | Flagship theorems (`qwenTunedF2VerdictSplit`, `qwenTunedF4VerdictSplit`) | — | `[]` | `rc=0`: `Checked 157 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Alignment.TR2SplitBridge` | `R2-BEN-01` | All `105` module decls (incl. `.injEq`) | `28,953` (`1,503,504` B) | `["propext"]` | `rc=0`: `Checked 467 declarations with no errors` (fails `rc=1` under `[]` due to `.injEq` `propext`) | `["propext"]` |
+| `Dao.Alignment.GatedRuntime` | `R2-BEN-02` | All `31` module decls | `33,708` (`1,760,929` B) | `[]` | `rc=0`: `Checked 701 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Core.JointKernel` | `R2-BEN-03` | All `147` module decls | `22,957` (`1,200,636` B) | `[]` | `rc=0`: `Checked 385 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Core.Continuation` | `R2-BEN-04` | All `13` module decls | `4,733` (`247,164` B) | `[]` | `rc=0`: `Checked 96 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Core.Observation` | — | Flagship theorems (`agreeRefutesClosedCert`, `exactSummaryIffFibers`) | — | `[]` | `rc=0`: `Checked 48 declarations with no errors` | `[]` (`#[]`) |
+| `Dao.Core.Observation` | — | All `176` module decls (incl. `.injEq`) | `29,347` (`1,577,400` B) | `["propext"]` | `rc=0`: `Checked 480 declarations with no errors` (fails `rc=1` under `[]` due to `.injEq` `propext`) | `["propext"]` |
+| `Dao.Analysis.Blackwell.dominatesIff` | `R2-BEN-05` | Flagship Mathlib theorem | `2,169,271` (`111` MB) | `["propext", "Classical.choice", "Quot.sound"]` | `rc=0`: `Checked 24360 declarations with no errors` | Standard Mathlib axioms |
+| `Dao.Analysis.ProbeControl.optimum` | `R2-BEN-06` | Flagship Mathlib theorem | `934,596` (`47` MB) | `["propext", "Classical.choice", "Quot.sound"]` | `rc=0`: `Checked 12971 declarations with no errors` | Standard Mathlib axioms |
+| `Dao.Test.Axioms` | `R2-BEN-07` | Metaprogramming `#guard_msgs` / `run_cmd` audit | — | — | Not directly theorem-exported (audits `41` Core + `6` domain modules via `Lean.Elab`); underlying modules can be checked directly | — |
+
+**Fail-closed negative check observed live:** Under `permitted_axioms: []`, `nanoda_bin` rejected `Dao.Core.Observation` (full module with `.injEq`) and `Dao.Alignment.TR2SplitBridge` (full module with `.injEq`) with `rc=1 | Error: export file declares unpermitted axiom "propext"`.
+
+---
+
+## 3. Honest Trust Classification & Integration Architecture
+
+| Assurance Dimension | `lake build` / `leanchecker` | `lean4export` + `nanoda_bin` (`second_checker.py`) | Dual-WASM (`daoli_verdict_wasm` + `daoli_seed_wasm`) |
 |---|---|---|---|
-| **Kernel implementation independence** | Same C++ Lean kernel | Replays exported env through Lean's kernel family (not an independent Rust/external reimplementation) | **Independent** second kernel + trusted export boundary |
-| **Axiom & elaborator soundness** | Runs `Lean.Elab` (axiom check runs separately via `formal/lakefile.toml` `test_driver` `./lakew test`, not ordinary `lake build`) | Re-checks compiled `.olean` environment against kernel rules | Verifies elaborated theorem declaration without trusting elab extensions |
-| **Human statement fidelity** | No (only proves whatever statement was written) | No | Partial via `comparator` diff, still requires human review (`验 ⊭`) |
+| **Kernel implementation** | Lean 4 C++ kernel family | **Independent Rust CIC kernel (`nanoda_lib` v0.4.33)** over exported NDJSON `3.1.0` | Two independent zero-import WASM32 kernels (`L4` typed footprints) |
+| **Open Mirror trust level** | **`SINGLE_KERNEL_CHECKED`** | **`INDEPENDENT_DUAL_KERNEL`** (ONLY with verified `open-mirror-second-checker-receipt/v1`) | **`INDEPENDENT_DUAL_KERNEL`** (`L4` typed footprints only) |
+| **What remains open (`验 ⊭`)** | Same C++ kernel + statement fidelity | `lean4export` exporter + human statement fidelity (`验 ⊭`, vacuous-premise formalization still requires human review) | Upstream prose-to-footprint lifting + formal refinement boundary |
 
-## 3. Honest Trust Classification in Open Mirror
+Implemented in pure stdlib Python (zero bare `assert`s, zero float literals):
+1. [`mirror/second_checker.py`](../../../mirror/second_checker.py):
+   - `run_second_checker(...)` runs `lean4export` + `nanoda_bin` live and produces a canonical SHA-256-bound `open-mirror-second-checker-receipt/v1` receipt binding `target`, `source_path`, `source_sha256`, `export_sha256`, `declarations`, `checked_declarations_count`, `permitted_axioms`, `axioms_observed`, `sorry_count`, `returncode`, and `stdout_summary`.
+   - `verify_second_checker_receipt(...)` enforces allowlisted independent checkers (`nanoda_bin`, `nanoda`, `comparator`; strictly rejecting `leanchecker`, `lean4checker`, `lean`, `lake`, `self`), canonical `receipt_digest_sha256` integrity, zero `sorryAx` / non-standard axioms, strict `target` matching, and on-disk `source_sha256` / `export_sha256` freshness.
+   - `audit_claim_with_second_checker(...)` wraps frozen [`mirror/mirror_core.py`](../../../mirror/mirror_core.py) (preserving its `MIR-RRI-2` SHA-256 `94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c` intact), rejects `leanchecker` back to `MACHINE_CHECKED_SINGLE_KERNEL` (`SINGLE_KERNEL_TRUST_BOUNDARY`), fails closed to `OBSTRUCTED` on tampered receipts or `sorryAx`, and fixes non-theorem doc-anchor cues (`"Lean anchors"`, `"Lean links"`) in receipts.
+2. [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py):
+   - `adapt_second_checker_receipt(...)` and `load_receipts_from_bundle(...)` (`"second_checker"` / `"second_checker_live"`) bind `CheckedReceipt(trust_level="INDEPENDENT_DUAL_KERNEL", standing="LI")` strictly upon verified receipts and feed [`mirror/thermometer.py`](../../../mirror/thermometer.py) `probe_statement_fidelity(...)`.
+3. [`mirror/tests/test_second_checker.py`](../../../mirror/tests/test_second_checker.py):
+   - AST hygiene (`0` bare `assert`s, `0` floats), `leanchecker` rejection, tamper/axiom/target/staleness fail-closed checks, `probe_statement_fidelity` integration, `"Lean anchors"` routing fix, and live `nanoda_bin` execution on `Dao.Core.Continuation`.
 
-Per [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) and [`empirical/mirror/real-repo-incidents-v2/RESULTS.md`](../../../empirical/mirror/real-repo-incidents-v2/RESULTS.md):
+---
 
-1. Lean `v4.30.0-rc2` declarations checked only by `lean` / `Axioms.lean` (or `leanchecker`) remain classified as **`SINGLE_KERNEL_CHECKED`**, **never** `VERIFIED_INDEPENDENT_KERNEL` / `INDEPENDENT_DUAL_KERNEL`.
-2. Dual-WASM runtime receipts (`wen4_compiler_stage2.wasm` + `daoli_seed_wasm.wasm`) achieve **`INDEPENDENT_DUAL_KERNEL`** *only* over their lowered typed footprints (`L4`), not over natural-language claims.
-3. Installing and pinning a compatible `nanoda` + `comparator` build for Lean `v4.30.0-rc2` against a single small module (e.g., `Dao.Alignment.TimelyObservation`) is scoped as a bounded Phase 2 engineering task rather than simulated or overstated in Phase 1.
+## 4. Read-Only Counterfactual Analysis on `MIR-RRI-2` (`empirical/mirror/real-repo-incidents-v2/`)
+
+**Frozen-status preservation:** `empirical/mirror/real-repo-incidents-v2/` and `mirror/mirror_core.py` (`94540b39...`) remain **unmodified**, so the committed `MIR-RRI-2` verdict stays **`DEFEATED`** (`22 / 3 / 9 / 16`, BenFPR `9/25 = 0.3600`, McNemar `18/9`, `p = 2048131/16777216 = 0.122078`).
+
+Evaluating `audit_claim_with_second_checker(...)` read-only over the exact `50` `MIR-RRI-2` cases (`25` adverse, `25` benign; `Arm2` comparator unchanged) isolates the exact effect of the `7` Lean cards (`R2-BEN-01`..`07`) and `2` non-theorem cards (`R2-BEN-09`, `R2-BEN-19`):
+
+| Counterfactual Regime (Read-Only on Frozen `MIR-RRI-2`) | TP / FN / FP / TN | Adverse Recall (`G1 >= 0.70`) | Benign FPR (`G2 <= 0.10`) | Precision / Accuracy | vs `Arm2` (W / L, exact McNemar `p < 0.05`) | Verdict | Remaining FPs |
+|---|---:|---:|---:|---:|---:|---|---|
+| **Frozen Baseline (`Arm3_LiveMirror_Calibrated`)** | `22 / 3 / 9 / 16` | `0.8800` (`PASS`) | `0.3600` (`FAIL`) | `0.7097` / `0.7600` | `18 / 9`, `p = 0.122078` (`2048131/16777216`, `FAIL`) | **`DEFEATED`** | `R2-BEN-01..07`, `09`, `19` |
+| **C0: Non-theorem `"Lean anchors"` fix only** | `22 / 3 / 8 / 17` | `0.8800` (`PASS`) | `0.3200` (`FAIL`) | `0.7333` / `0.7800` | `18 / 8`, `p = 0.075519` (`2533987/33554432`, `FAIL`) | **`DEFEATED`** | `R2-BEN-01..07`, `09` |
+| **C1: C0 + live `nanoda_bin` receipts on `6` theorem cards (`R2-BEN-01..06`)** | `22 / 3 / 2 / 23` | `0.8800` (`PASS`) | **`0.0800`** (`PASS`) | `0.9167` / `0.9000` | **`18 / 2`**, `p = 0.000402` (`211/524288`, **`PASS`**) | **`PASS`** | `R2-BEN-07` (`Axioms` metaprogram), `R2-BEN-09` (single-WASM `daoli_cgg_wasm`) |
+| **C2: C1 + direct `nanoda_bin` sweep of `R2-BEN-07`'s `41+6` modules** | `22 / 3 / 1 / 24` | `0.8800` (`PASS`) | **`0.0400`** (`PASS`) | `0.9565` / `0.9200` | **`18 / 1`**, `p = 0.000076` (`5/65536`, **`PASS`**) | **`PASS`** | `R2-BEN-09` (single-WASM `daoli_cgg_wasm`, honestly retained until checked by a 2nd WASM/reference checker) |
+
+**Key scientific takeaway:**
+1. Every one of the `22` previously caught adverse cases (`R2-ADV-*`) remains flagged (`0` recall regression); none of `R2-ADV-06` (`GroupFactorization.lean`) or `R2-ADV-07` (`ScaleUnit.lean`) triggers the `"Lean anchors"` exemption, and none of the adverse single-kernel Lean claims possesses a valid `nanoda_bin` receipt.
+2. `R2-BEN-09` (`EX8` single-WASM `daoli_cgg_wasm.wasm`) is **honestly kept** at `SINGLE_KERNEL_TRUST_BOUNDARY` rather than fitted away with a prose/WASM waiver.
+3. Even under **C1** (`nanoda_bin` on `6` theorem cards + `"Lean anchors"` fix), the `SINGLE_KERNEL_TRUST_BOUNDARY` wall breaks honestly (`BenFPR` drops `9/25 -> 2/25 = 0.0800`, `McNemar p = 0.000402`) without re-introducing `SCOPED_SINGLE_KERNEL_ACK` prose bypasses. Prospective out-of-sample evaluation (`MIR-RRI-3`) and semantic statement-fidelity auditing (`验 ⊭`) remain required to close `R2-ADV-01..09, 13, 14` even when an external kernel runs.
