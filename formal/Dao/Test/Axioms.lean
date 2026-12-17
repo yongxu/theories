@@ -7,20 +7,20 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `45` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `44` core theory submodules, excluding `Dao.Core.Meta`) plus the `15`
+Enforces the `0`-axiom `Init`-only contract across all `46` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `45` core theory submodules, excluding `Dao.Core.Meta`) plus the `15`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.VerdictKernel`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.VerdictKernel`), and the standard-axiom Mathlib contract across all `20` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
-   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
+   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`, `AdaptiveQuotientRollout`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `VerdictKernel`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
@@ -34,9 +34,9 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
       `Dao.Alignment.VerdictKernel`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]` (with zero `.injEq` exemption enforced
-       across all declarations of `CrossModelTransfer`, `DynamicWriteGraph`, `TimelyObservation`,
-       `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`,
-       `DecentralizedPersistence`, `SovereignGovernance`, and `VerdictKernel`).
+       across all declarations of `CrossModelTransfer`, `CrossModelResourceControl`,
+       `DynamicWriteGraph`, `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
+       `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, and `VerdictKernel`).
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
        strictly `axioms == #[]`.
    - `Dao.Core.Meta*`:
@@ -1607,6 +1607,31 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.OperatorGenesis.externalJointClashBreaksPermutationSymmetry' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.OperatorGenesis.externalJointClashBreaksPermutationSymmetry
 
+-- `Dao.Core.CrossModelResourceControl` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.CrossModelResourceControl.crossModelTimeEnvelopeTransfersBoxSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.crossModelTimeEnvelopeTransfersBoxSafe
+
+/-- info: 'Dao.Core.CrossModelResourceControl.crossModelMarginDominanceTransfersBoxSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.crossModelMarginDominanceTransfersBoxSafe
+
+/-- info: 'Dao.Core.CrossModelResourceControl.stepDurationDominanceFailureBreaksTimedBoxSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.stepDurationDominanceFailureBreaksTimedBoxSafe
+
+/-- info: 'Dao.Core.CrossModelResourceControl.marginDominanceFailureBreaksResourceBoxSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.marginDominanceFailureBreaksResourceBoxSafe
+
+/-- info: 'Dao.Core.CrossModelResourceControl.preOutcomeControlTransportTransfersStrategyReach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.preOutcomeControlTransportTransfersStrategyReach
+
+/-- info: 'Dao.Core.CrossModelResourceControl.preOutcomeControlTransportTransfersStrategySafeReach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.preOutcomeControlTransportTransfersStrategySafeReach
+
+/-- info: 'Dao.Core.CrossModelResourceControl.twoWayControlPreservesStrategyOpenFuture' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.twoWayControlPreservesStrategyOpenFuture
+
+/-- info: 'Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1923,6 +1948,63 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert
+
+-- `Dao.Analysis.AdaptiveQuotientRollout` (standard Mathlib axioms)
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientMarkovPolicyTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientMarkovPolicyTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientStochMarkovPolicyTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientStochMarkovPolicyTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientAdaptiveHistoryTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientAdaptiveHistoryTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientStochAdaptiveHistoryTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientStochAdaptiveHistoryTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.epsQuotientAdaptiveTerminalTvBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.epsQuotientAdaptiveTerminalTvBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.microAdaptivePolicyBreaksMacroBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.microAdaptivePolicyBreaksMacroBound
+
+/--
+info: 'Dao.Analysis.AdaptiveQuotientRollout.ratEpsQuotientAdaptiveCheckSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.AdaptiveQuotientRollout.ratEpsQuotientAdaptiveCheckSound
 
 -- `Dao.Analysis.Synthesis` (re-proved through Core: M9 closed)
 /-- info: 'Dao.Analysis.Synthesis.memSelfGenIffPpe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -2575,6 +2657,27 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.SovereignGovernance.attemptFreshnessAndReplayImmunity' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.attemptFreshnessAndReplayImmunity
 
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullFenceDeadlineAndReserveSafety' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullFenceDeadlineAndReserveSafety
+
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullDispatchedCannotAbortLocal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullDispatchedCannotAbortLocal
+
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullInheritedTaintBlocksDispatch' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullInheritedTaintBlocksDispatch
+
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullMigrateFiveItemContract' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullMigrateFiveItemContract
+
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullMigrateWithoutRemediationNormCounterexample' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullMigrateWithoutRemediationNormCounterexample
+
+/-- info: 'Dao.Alignment.SovereignGovernance.v5FullContestationAndBrakeScopeSovereignty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.v5FullContestationAndBrakeScopeSovereignty
+
+/-- info: 'Dao.Alignment.SovereignGovernance.amendObligationAppendOnly' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.amendObligationAppendOnly
+
 -- `Dao.Alignment.VerdictKernel` (`0`-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.VerdictKernel.evalCutBitmask_iff_airGapCut' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.VerdictKernel.evalCutBitmask_iff_airGapCut
@@ -3096,8 +3199,10 @@ run_cmd do
     `Dao.Core.Completion,
     `Dao.Core.SerialStream,
     `Dao.Core.CrossModelTransfer,
+    `Dao.Core.CrossModelResourceControl,
     `Dao.Core.DynamicWriteGraph,
     `Dao.Core.OperatorGenesis,
+    `Dao.Core.CrossModelResourceControl,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -3118,6 +3223,7 @@ run_cmd do
     `Dao.Analysis.ReadBudget,
     `Dao.Analysis.SurgicalQuotient,
     `Dao.Analysis.CommutantDrain,
+    `Dao.Analysis.AdaptiveQuotientRollout,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -3279,6 +3385,7 @@ run_cmd do
     `Dao.Alignment.ShengshengDynamics,
     `Dao.Alignment.ShengshengBoundary,
     `Dao.Core.CrossModelTransfer,
+    `Dao.Core.CrossModelResourceControl,
     `Dao.Core.DynamicWriteGraph,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance,
