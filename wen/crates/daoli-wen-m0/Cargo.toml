@@ -1,0 +1,15 @@
+[package]
+name = "daoli-wen-m0"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Native M0 dynamic and interactive heart of Wen atop daoli-wen-ti/li/dong/skin: quad-keyed serial stream, CoverSite/ScopedCharts/Cut, no-oracle operator genesis, and 1D multi-agent focusing gates."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-dong = { path = "../daoli-wen-dong" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }

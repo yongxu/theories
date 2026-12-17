@@ -154,6 +154,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-wen-m0"
+version = "0.1.0"
+dependencies = [
+ "daoli-wen-dong",
+ "daoli-wen-li",
+ "daoli-wen-skin",
+ "daoli-wen-ti",
+]
+
+[[package]]
 name = "daoli-wen-port"
 version = "0.1.0"
 dependencies = [
