@@ -2,7 +2,7 @@
 
 > **日期：** 2026-12-17  
 > **上游规范：** [`27-v01b-stop2-cost-spec.zh.md`](../27-v01b-stop2-cost-spec.zh.md) §3–§6、[`RESULTS.zh.md`](RESULTS.zh.md)  
-> **下游衔接：** [`record_m_audit.py`](record_m_audit.py)（确定性 `STOP-2` 最终核算）、[`28-exp-d-preregistration-draft.zh.md`](../28-exp-d-preregistration-draft.zh.md)  
+> **下游衔接（历史注：2026-12-18 更新）：** [`record_m_audit.py`](record_m_audit.py)（确定性 `STOP-2` 最终核算）；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING` 暂缓；原下游百例临床盲测 `28-exp-d-preregistration-draft.zh.md` 已于 2026-12-18 依 `AGENTS.md` 第三把尺子退役（见 `refs/salvage/retired-exp-d-20261218`）。  
 > **诚实边界（反「过家家」）：** 本表用于 **Ren 或未参与对应靶标编写的独立人类审阅者** 实地记录真实工时。**严禁**以 AI 吞吐量、事后估算或占位数值填充 `H_author` / `H_review`。当前所有人工工时字段严格保留为待实测状态（`PENDING_REAL_HUMAN_TIMING`）。
 
 ---

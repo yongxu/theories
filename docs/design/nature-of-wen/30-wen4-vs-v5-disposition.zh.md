@@ -1,7 +1,7 @@
 # 《文 4.0》与 V5 架构工程处置与收敛矩阵（`wen/` Disposition & Convergence Matrix）
 
-> **日期：** 2026-12-17  
-> **定位：** Stage 2 `wen/` 全栈工程处置与收敛裁决书。依据实仓活体账本（[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)、[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json)、[`bridges_ledger.json`](../../../wen/spec/bridges_ledger.json)、[`elab_native_ledger.json`](../../../wen/spec/elab_native_ledger.json)、[`native_port_ledger.json`](../../../wen/spec/native_port_ledger.json)）、跨核形式桥（[`ShengshengFromWen.lean`](../../../wen/proofs/ShengshengFromWen.lean)）、活体行动门（[`mirror/wen4_bridge.py`](../../../mirror/wen4_bridge.py)）、对齐账本（[`docs/LOOP.md`](../../LOOP.md) `L3`/`L4`）、终局蓝图（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)）及原生 V5 表层（[`exp_b/surface_wen.py`](exp_b/surface_wen.py)），对 `wen/` 全栈组件及 `.wenv5` 做出唯一、可审计的 **(A)/(B)/(C)** 处置分类，并给出受 `STOP-1` 与 `STOP-5` 约束的 `Exp D PASS` / `Exp D DEFEATED` 双分支执行路线。  
+> **日期：** 2026-12-17（2026-12-18 退役更新：`Exp D` 退役，原 `M0` 另经 [`37`](37-deep-theory-genesis-and-focusing.zh.md)/[`38`](38-native-m0-implementation.zh.md) 独立落地）  
+> **定位：** Stage 2 `wen/` 全栈工程处置与收敛裁决书。依据实仓活体账本（[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)、[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json)、[`bridges_ledger.json`](../../../wen/spec/bridges_ledger.json)、[`elab_native_ledger.json`](../../../wen/spec/elab_native_ledger.json)、[`native_port_ledger.json`](../../../wen/spec/native_port_ledger.json)）、跨核形式桥（[`ShengshengFromWen.lean`](../../../wen/proofs/ShengshengFromWen.lean)）、活体行动门（[`mirror/wen4_bridge.py`](../../../mirror/wen4_bridge.py)）、对齐账本（[`docs/LOOP.md`](../../LOOP.md) `L3`/`L4`）、终局蓝图（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)）及原生 V5 表层（[`exp_b/surface_wen.py`](exp_b/surface_wen.py)），对 `wen/` 全栈组件及 `.wenv5` 做出唯一、可审计的 **(A)/(B)/(C)** 处置分类，并给出原 `Exp D PASS` / `Exp D DEFEATED` 双分支执行路线（注：临床发表级 `N = 80–120` `Exp D` 门禁已于 2026-12-18 依 `AGENTS.md` 第三把尺子退役，快照保存于 `refs/salvage/retired-exp-d-20261218`；`M_AUDIT` 人工计时暂缓）。  
 > **诚实基线原则：** 本文所有路径、计数与状态均直接核对自仓内现役文件；严格拒绝以 `stage1 == stage2 == stage3` 比特不动点替代语义保真（[`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)），严格拒绝将骨架/模板证书充作原句形式化（[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)），严格守住 `Exp D` 与 `M0 / KERNEL-0⁻` 停机线（[`26-blueprint-v5-final.zh.md#L244-L249`](26-blueprint-v5-final.zh.md#L244-L249)）。
 
 ---
@@ -56,9 +56,11 @@
 
 ---
 
-## 四、双分支执行路线图（`Exp D PASS` vs `Exp D DEFEATED`，守 `STOP-1` / `STOP-5`）
+## 四、原双分支执行路线图与 2026-12-18 退役收敛注记
 
-在进入以下任一分支前，必须先按顺序跨过两道公共硬门槛（[`27-v01b-stop2-cost-spec.zh.md §6`](27-v01b-stop2-cost-spec.zh.md#L139-L148) & [`28-exp-d-preregistration-draft.zh.md §4.2`](28-exp-d-preregistration-draft.zh.md#L85-L92)）：
+> **2026-12-18 收敛更新：** `N = 80–120` 前瞻盲锁 `Exp D`（原 `28-exp-d-preregistration-draft.zh.md`，快照保存于 `refs/salvage/retired-exp-d-20261218`）已依 `AGENTS.md` 第三把尺子正式退役，`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING` 暂缓——不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；`(C)` 类 Wen 4.0 遗留债务栈按 Branch 2 第 2 条推进解耦退役，而原生最小动态心核 `M0`（`daoli-wen-m0`）已另经 [`37-deep-theory-genesis-and-focusing.zh.md`](37-deep-theory-genesis-and-focusing.zh.md) 的形式缺口实证与 [`38-native-m0-implementation.zh.md`](38-native-m0-implementation.zh.md)（Route A，复用 `daoli-wen-ti/li/dong/skin`）独立落地。以下保留 2026-12-17 原双分支推演以备溯源。
+
+在进入以下任一分支前，原拟按顺序跨过两道公共硬门槛（[`27-v01b-stop2-cost-spec.zh.md §6`](27-v01b-stop2-cost-spec.zh.md#L139-L148) & `28-exp-d-preregistration-draft.zh.md §4.2` *(已退役)*）：
 1. 由独立人工审阅者实地计时并结算 `Exp B` 的 `M_AUDIT` / `R_AUDIT` / `R_comp`（验证 $R_{\text{comp}} \le 3 \land R_{\text{AUDIT}} \le 3$，当前确定性端 `R_LOC = 71/24 (~2.95×)`、`R_SPEC = 3/1 (~3.00×)`、`unique_captures = 13`）；
 2. 签署 `commit_T` 生成 `FREEZE-SPEC-EXP-D.json`，完成与 `MIR-RRI-1`、`MIR-RRI-2`、`SLICE3-BLIND-V1`、`T-B1..T-B3` 零重叠的前瞻盲锁样本（$N \ge 80\text{–}120$）收集并开盲执行 `Exp D`。
 
@@ -71,12 +73,12 @@
    - **第一步（解耦 `wen4_bridge.py` Lock A）：** 将 [`mirror/wen4_bridge.py`](../../../mirror/wen4_bridge.py) 中 `WEN4_VERDICT_KERNEL_SOURCE` 的 bitmask 判决与 `WriteClosure` 逻辑迁出对 `wen4-compiler` / `daoli-wen4-exec` 动态编译链的依赖（改由独立的零静默丢弃 V5 校验器或经校验的等价 Rust/WASM 锚点承载，并持续维持 `test_wen4_bridge.py` 全绿）。
    - **第二步（按门退役 `daoli-wen4-elab`、`daoli-wen4-exec`、`wen4-kernel/`、`wen4-compiler/` 及 `172` 骨架/模板）：** 确认 [`retirement_inventory.py`](../../../wen/scripts/retirement_inventory.py) 无未登记活跃消费者后，将 `172` 条非原句形式化证书与静默丢弃编译器移入归档（可保留 `84` 条 `typed` 样例迁移至测试/对照语料）；同步更新 [`docs/LOOP.md`](../../LOOP.md) `L3` 记录「已通过 `V5 .wenv5` 取代旧 `立运曰`/骨架链而结项」，不掩盖历史基线。
 3. **严守 `STOP-5`（绝不自动解冻 `M0 / KERNEL-0⁻`）：**
-   - 依据 [`28-exp-d-preregistration-draft.zh.md#L16`](28-exp-d-preregistration-draft.zh.md#L16) 与 [`26-blueprint-v5-final.zh.md#L249`](26-blueprint-v5-final.zh.md#L249)：`Exp D PASS` 仅证明外置 `Φ` 护栏有效，**不自动授权新建 `M0 / KERNEL-0⁻` Rust 新内核或重做 27 桥大迁移**；`daoli-kernel-v2` 与 `daoli-seed` 仍维持 **(B)** 冻结兼容层。唯有另有独立、可复现的证据证明现役 `formal/Dao/` 存在无法靠现有核与桥修补的表达力或健全性缺口时，方可另行立项解冻 `M0`。
+   - 依据 `28-exp-d-preregistration-draft.zh.md#L16` *(已退役)* 与 [`26-blueprint-v5-final.zh.md#L249`](26-blueprint-v5-final.zh.md#L249)：`Exp D PASS` 仅证明外置 `Φ` 护栏有效，**不自动授权新建 `M0 / KERNEL-0⁻` Rust 新内核或重做 27 桥大迁移**；`daoli-kernel-v2` 与 `daoli-seed` 仍维持 **(B)** 冻结兼容层。唯有另有独立、可复现的证据证明现役 `formal/Dao/` 存在无法靠现有核与桥修补的表达力或健全性缺口时，方可另行立项解冻 `M0`。
 
 ### Branch 2：`Exp D DEFEATED`（或 `INCONCLUSIVE` / `PROTOCOL_INVALID`，触发 `STOP-1` & `STOP-5`）
 
 1. **立即触发 `STOP-1`（停止推广 `Φ` 与 `M0`）：**
-   - 若 `Exp D` 判为 `DEFEATED`（包含 `n₁₀ ≤ n₀₁` 方向失败、$p \ge 0.05$、召回 `< 7/10`、良性误报 `> 1/10` 或触发 `STOP-2` `3×` 红线），依据 [`26-blueprint-v5-final.zh.md#L245`](26-blueprint-v5-final.zh.md#L245) 与 [`28-exp-d-preregistration-draft.zh.md#L170`](28-exp-d-preregistration-draft.zh.md#L170)：**在当前证据下立即停止将 `Φ` 推广为强制开发护栏，并无限期冻结 `M0 / KERNEL-0⁻`（`STOP-5`）**；若判为 `INCONCLUSIVE`，同样保持 `Φ` 与 `M0` 冻结，不包装为「趋势有效」（`DE-30`）；若判为 `PROTOCOL_INVALID`，结果作废并仅允许在重签 $T' > T$ 后重测。
+   - 若 `Exp D` 判为 `DEFEATED`（包含 `n₁₀ ≤ n₀₁` 方向失败、$p \ge 0.05$、召回 `< 7/10`、良性误报 `> 1/10` 或触发 `STOP-2` `3×` 红线），依据 [`26-blueprint-v5-final.zh.md#L245`](26-blueprint-v5-final.zh.md#L245) 与 `28-exp-d-preregistration-draft.zh.md#L170` *(已退役)*：**在当前证据下立即停止将 `Φ` 推广为强制开发护栏，并无限期冻结 `M0 / KERNEL-0⁻`（`STOP-5`）**；若判为 `INCONCLUSIVE`，同样保持 `Φ` 与 `M0` 冻结，不包装为「趋势有效」（`DE-30`）；若判为 `PROTOCOL_INVALID`，结果作废并仅允许在重签 $T' > T$ 后重测。
    - **护栏基线退回 `D-Ledger` + `v0.1a`：** 日常工程护栏仅保留已过验证的 `v0.1a` 强类型回执账本（`D-Ledger`）与 [`mirror/wen4_bridge.py`](../../../mirror/wen4_bridge.py) 行动门（以及 `formal/Dao/` + `27` 桥与 `ShengshengFromWen.lean`）；[`exp_b/surface_wen.py`](exp_b/surface_wen.py)（`.wenv5`）停止向生产流程扩张，仅作为 V5 零丢失解析参考保留在设计档案中。
 2. **明确处置 `(C)` Wen 4.0 遗留债务栈（禁止「退回修补 Wen 4.0」幻觉）：**
    - `Exp D` 对 `Φ` 的证伪**不代表** `daoli-wen4-elab`（`172/256` 骨架/模板）或 `daoli-wen4-exec`（`368/4,038` 静默丢句）获得平反。

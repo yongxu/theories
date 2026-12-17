@@ -3,7 +3,7 @@
 > **日期：** 2026-12-17  
 > **状态：** **`v0.1b` 开测前冻结规格（Pre-Exp-B Freeze）。** 依 [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) §4.2、§5.2–§5.3 冻结 `STOP-2`（`3×` 工程代价红线）度量口径、`D-Ledger` vs `D-Phi` 对等预算规则、实验 B 三靶标范围与 `MultiSeasonRegen` / `Handoff.after` 两项 Lean 引理的机器核验与证伪标准。  
 > **上游依据：** [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) §2.2、§3、§4.2、§5.3；[`24-v4-review-claude-opus.zh.md`](24-v4-review-claude-opus.zh.md) P1-1、P1-9、P2-10；[`25-v4-review-astra.zh.md`](25-v4-review-astra.zh.md) P0-03、P1-08、P1-10、§7.3；[`AGENTS.md`](../../../AGENTS.md)；[红牌登记簿](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-10`、`DE-19`、`DE-24`、`DE-29`）。  
-> **下游衔接：** [`28-exp-d-preregistration-draft.zh.md`](28-exp-d-preregistration-draft.zh.md)（实验 D 中 $G_{\text{cost} \le 3\times}$ 与 $G_{\text{integrity}}$ 直接引用本文冻结公式）。
+> **退役说明（2026-12-18）：** 原拟定下游 `28-exp-d-preregistration-draft.zh.md`（`N = 80–120` 临床发表级前瞻盲锁 `Exp D`）已依 `AGENTS.md` 第三把尺子正式退役（快照保存于 `refs/salvage/retired-exp-d-20261218`），本文保留 Option B 收敛评估与 `STOP-2` 确定性成本规则历史，不宣称 `ΔΦ` 统计显著优于 `D-Ledger`；`M_AUDIT` 人工计时维持 `PENDING_REAL_HUMAN_TIMING` 暂缓。
 
 ---
 
@@ -136,13 +136,13 @@
 
 ---
 
-## 六、实验 B 出门与进军实验 D 核对单（`Exp B → Exp D` Gate）
+## 六、实验 B 出门核对单（历史 · 下游 `Exp D` 已退役）
 
-实验 D（[`28-exp-d-preregistration-draft.zh.md`](28-exp-d-preregistration-draft.zh.md)）解冻前，必须同时满足以下 6 项并产出带文件哈希的具名实验 B 报告：
+原计划作为下游 `Exp D`（`28-exp-d-preregistration-draft.zh.md`，现已退役，见 `refs/salvage/retired-exp-d-20261218`）解冻前提的核对项（Option B 收敛后，`exp_b` 保持冻结、`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING` 暂缓）：
 
 1. [ ] `v0.1a`（`A1–A6`）已全部收口且聚焦测试绿灯，[`MIR-RRI-2`](../../../empirical/mirror/real-repo-incidents-v2/FREEZE-SPEC.json) 5/5 锁完好；
 2. [ ] `MultiSeasonRegen` 跨季求和引理与 `Handoff.after` 有限检查引理均合入对应 `formal/Dao/` 模块、登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 且通过 `#[]` 零公理聚焦构建；
 3. [ ] `T-B1`、`T-B2`、`T-B3` 的 `UseDecl` + `EvalUse` + 四重前置门（含 `actualInD`）+ `Obligs` 拒收器通过全部正负原型及 §5.3 语义变异测试；
 4. [ ] `D-Ledger` 按 §4 完成对等工程对齐并记录其精确 `M_LOC`、`M_SPEC`、`M_AUDIT`；
 5. [ ] 按 §3 精确复算得到 **`unique_captures(D-Phi \ D-Ledger) ≥ 1` 且 $R_{\text{comp}} \le 3$ 且 $R_{\text{AUDIT}} \le 3$**（未触发 `STOP-2`）；
-6. [ ] `Exp C` 若已运行仅作非阻塞自检存照（不计入 `Exp B/D` 证据），且 `docs/design/nature-of-wen/28-exp-d-preregistration-draft.zh.md` 已完成时间点冻结。
+6. [ ] *(已退役)* 原先要求的 `Exp C` 非阻塞自检存照与 `28-exp-d-preregistration-draft.zh.md` 截止点冻结随 `Exp D` 退役而作废。

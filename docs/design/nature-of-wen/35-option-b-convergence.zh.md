@@ -20,7 +20,7 @@
      - **View A（共享 `common.py` + `PhiExport.lean` 计入双臂）：** `R_LOC = 2483/1786 (~1.39x)`，`R_SPEC = 2713/1304 (~2.08x)`；
      - **View B（100% `PhiExport.lean` 仅计入 `D-Phi` 分子）：** `R_LOC = 2483/1162 (~2.13x)`，`R_SPEC = 2713/1011 (~2.68x)`；
      - 两种视图均满足 `R_LOC <= 3` 且 `R_SPEC <= 3`（`two_metrics_over_3x = False`，`R_AUDIT` 代数上界均为 `3/1 (~3.00x)`），但 **`M_AUDIT` 与 `R_AUDIT` 保持 `PENDING_REAL_HUMAN_TIMING`**，绝不以缺省工时提前宣告 `S2-B` 过门。
-   - **为什么仍以 Option B 为收敛主干而非直接转正 `ΔΦ`：** ① 若仅计引擎层且将 `PhiExport.lean` 单列给 `D-Phi`，最坏引擎比为 `R_LOC = 1451/372 (~3.90x)`、`R_SPEC = 702/163 (~4.30x)`，提醒我们离开共享 Lean 工具链底座单独维护一套重型 `Φ` 引擎仍会跨过 `3×` 红线；② 只要后续真实独立人工审计计时显示 `R_AUDIT > 3`（或 `R_comp > 3`），依 [`27` §3.3](27-v01b-stop2-cost-spec.zh.md#L75-L80) 将立即触发 `STOP-2` 并干脆卸载 `ΔΦ` 插件，全面退回纯 Option B `D-Ledger`；③ 即使过 `S2-B`，`ΔΦ` 进入工业应用前仍须过 `Exp D` 前瞻盲锁检验（[`28`](28-exp-d-preregistration-draft.zh.md) `STOP-1`）。
+   - **为什么仍以 Option B 为收敛主干而非直接转正 `ΔΦ`：** ① 若仅计引擎层且将 `PhiExport.lean` 单列给 `D-Phi`，最坏引擎比为 `R_LOC = 1451/372 (~3.90x)`、`R_SPEC = 702/163 (~4.30x)`，提醒我们离开共享 Lean 工具链底座单独维护一套重型 `Φ` 引擎仍会跨过 `3×` 红线；② 只要后续真实独立人工审计计时显示 `R_AUDIT > 3`（或 `R_comp > 3`），依 [`27` §3.3](27-v01b-stop2-cost-spec.zh.md#L75-L80) 将立即触发 `STOP-2` 并干脆卸载 `ΔΦ` 插件，全面退回纯 Option B `D-Ledger`；③ 本文不宣称 `ΔΦ` 在统计学上显著优于 `D-Ledger`（原 `28-exp-d-preregistration-draft.zh.md` 百例前瞻盲锁门禁已于 2026-12-18 依 `AGENTS.md` 第三把尺子退役，快照保存于 `refs/salvage/retired-exp-d-20261218`）。
 
 ---
 
@@ -31,7 +31,7 @@
 | **1. Lean 4 内核导出真源** | [`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)<br>（`624 M_LOC` / `293 rule_units`） | 直接通过 Lean 4.30.0-rc2 `Environment` / `MetaM` 提取：`collectAxioms`、`Meta.forallTelescope`、`And.intro` 证明体按分支拆分（`proofIndices` / `proofBranchesResolved`）、`reduceExprDeep`（beta + zeta + `Meta.reduceProj?` 与投影函数消减）、`withTransparency .reducible` 展开 `abbrev` 高阶箭头、同模块作用域辅助遍历检测 `let rec`（移除 `.below`/`.brecOn` 后缀误判）、`conclusionPretty` 与 `structureFieldTypes`、显式 `inspectionErrors` fail-closed 上报。 |
 | **2. 共享强类型基座与硬化 `D-Ledger`（主干）** | [`exp_b2/common.py`](exp_b2/common.py)（`593 M_LOC` / `241 units`）<br>[`exp_b2/d_ledger.py`](exp_b2/d_ledger.py)（`372 M_LOC` / `163 units`） | `SemanticKey(target_ref, epoch, role, scope, unit, source, slot_ty)` + 归一化 `BindingId`（以 `binder_index` + `binder_name` + 摘要 + `SemanticKey` 判等与哈希，忽略易变 `fvar_id`）；`compute_type_digest` 涵盖 `conclusionPretty` 与 `structureFieldTypes`；`strict_member` 消除 `1 in (True,)`；`validate_receipt_strict` 与 `evaluate_d_ledger` 强制核验声明已登记、`0 <= binder_index < len(binders)`、`binder_name` 精确一致、`SemanticKey` 逐字段对齐、`requires_handoff` 必填与 `HandoffEvalResult.evidence_digest` 回执互校、`actual_state_digest` 消费、`eval_data_isolated is True` 与 `ExecNorm`/`BrakeRecord` 治理。 |
 | **3. 可选极薄加法插件 `ΔΦ`** | [`exp_b2/d_phi.py`](exp_b2/d_phi.py)<br>（`455 M_LOC` / `246 units`） | `evaluate_d_phi` 首位必调 [`evaluate_d_ledger`](exp_b2/d_ledger.py#L206) 并无条件继承其全部拒收与 `Inconsistent`/`Refuted`/`BLOCK` 裁决（保证 `D-Phi ⊇ D-Ledger`）；删除与 `D-Ledger` 重复的账本/手递/治理逻辑，仅保留非空 `obligs_specs` 与已登记槽位声明、内核证明分支锥检查、`verify_theorem_anchor` 全类型摘要与 `required_conclusion_terms` 核验、`AdmittedDomain` 四重前置门（使用 `strict_member`）与极简 `WallTaint` 位掩码（`KNOWN_TAINT_MASK = 15`，`TAINT_EFF` 须真实停机定理锚点）。 |
-| **4. 解耦状态机与前瞻试验床** | [`exp_c/verify_v5_fsm.py`](exp_c/verify_v5_fsm.py)（`296 LOC`）<br>[`exp_d/`](exp_d/README.zh.md) | `exp_c` 已按 `P1-08`..`P1-10`、`P2-02` 及 [`26#L172,#L186,#L187`](26-blueprint-v5-final.zh.md#L172-L187) 对齐收口（`59/59 PASS`，仅作解耦回归自检，不作 `M0` 实证依据，守 `DE-09`/`DE-31`）；`exp_d/` 作为后续迁移对接 `exp_b2` 的前瞻盲锁评估工具链（其 `--self-test` 仅含 `SYNTHETIC_HARNESS_SELF_TEST_ONLY` 合成自检，真实样本采样仍维持 `HOLD`）。 |
+| **4. 解耦状态机与已退役试验床** | [`exp_c/verify_v5_fsm.py`](exp_c/verify_v5_fsm.py)（`296 LOC`）<br>`exp_d/` *(已退役)* | `exp_c` 已按 `P1-08`..`P1-10`、`P2-02` 及 [`26#L172,#L186,#L187`](26-blueprint-v5-final.zh.md#L172-L187) 对齐收口（`59/59 PASS`，仅作解耦回归自检，不作 `M0` 实证依据，守 `DE-09`/`DE-31`）；原 `exp_d/` 前瞻盲锁工具链已于 2026-12-18 依 `AGENTS.md` 第三把尺子退役并保存快照至 `refs/salvage/retired-exp-d-20261218`（历史审计前仅含合成自检）。 |
 
 ---
 
@@ -86,7 +86,7 @@
    - **瘦身 `ΔΦ`（`d_phi.py`）作为可选边界插件保留**，不宣称其已通过 `STOP-2` 终审，也不宣称其已获准进入 `M0` 或替代 `D-Ledger`。
 2. **两条立即触发退回纯 Option B 的硬开关（不讲价）：**
    - **人工审计过线退场（`STOP-2 S2-B`）：** 按 [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md) 实测真实独立人工编写/审查工时 `M_AUDIT` 后，无论在 View A 或 View B 下，只要 **`R_AUDIT > 3/1`** 或 **`R_comp = (R_LOC + R_SPEC + R_AUDIT)/3 > 3/1`**，立即触发 `STOP-2`，摘除 `ΔΦ` 插件并只保留 Option B `D-Ledger`。
-   - **前瞻盲锁不赢退场（`STOP-1`）：** 即使 `M_AUDIT` 过关，若 `Exp D` 在前瞻盲锁真实样本（$N \ge 80\text{–}120$）上未能满足 $G_D$（$n_{10} > n_{01} \land p_{\text{McNemar}} < 0.05 \land \mathrm{Recall} \ge 0.70 \land \mathrm{BenFPR} \le 0.10$），同样停止推广 `Φ` 与 `M0`，收归 Option B `D-Ledger`。
+   - **百例临床盲锁门禁退役与 `M_AUDIT` 暂缓（2026-12-18）：** 原 `STOP-1`（要求先过 $N \ge 80\text{–}120$ 前瞻盲锁检验 $G_D$ 才能推广 `Φ`）已依 `AGENTS.md` 第三把尺子连同 `28-exp-d-preregistration-draft.zh.md` / `exp_d/` 一并退役（不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`）；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING` 暂缓，Option B `D-Ledger` 作为日常基准主干继续可用。
 3. **本阶段实测覆盖与未覆盖范围：**
    - 本报告基于已实跑通过的 `test_common_and_ledger.py`（`8/8`）、`run_exp_b2.py`（`36/36`，退出码 `0`）及 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)（含 `discover` `14/14` 记录）；
    - 全套 `./lakew build && ./lakew test`、`run_wen4_all.mjs`、`cutover_verify.py --with-lean/--with-cargo` 依仓库验证尺度留待阶段末统一收口；双轨独立红队终审留待 [`36-dual-track-astra-audit.zh.md`](36-dual-track-astra-audit.zh.md)。

@@ -42,7 +42,7 @@
 
 ## 二、V5 紧致核心规格（Core Spec vs Reference Impl 分离）
 
-> **边界原则（响应 `23d`）：** 本节 **(A) 核心规格不变式** 为所有原型与代码必须守住的刚性合同；**(B) 参考实现细节** 在 `v0.1` 阶段允许按最简形式落地，待 `Exp D` 过门后再决定是否扩展为 `M0`。
+> **边界原则（响应 `23d`）：** 本节 **(A) 核心规格不变式** 为所有原型与代码必须守住的刚性合同；**(B) 参考实现细节** 在 `v0.1` 阶段允许按最简形式落地（注：2026-12-18 已依 `AGENTS.md` 第三把尺子退役 `Exp D` 百例临床门禁，而原生 `M0` 已另经 [`37`](37-deep-theory-genesis-and-focusing.zh.md)/[`38`](38-native-m0-implementation.zh.md) 独立落地）。
 
 ### 2.1 四元核心分工与精简 `RuntimeState`（SSOT）
 
@@ -193,7 +193,7 @@ RuntimeState {
 
 ---
 
-## 四、`v0.1a` 可执行工作单、并发锁保护与实验 D 统计功效规范
+## 四、`v0.1a` 可执行工作单、并发锁保护与原实验 D 退役说明
 
 ### 4.1 并发脏文件与 SHA-256 冻结锁处置（动手前硬边界）
 
@@ -204,7 +204,7 @@ RuntimeState {
 | **并发脏区 `mirror/`**（[`receipt_adapters.py`](../../../mirror/receipt_adapters.py)、[`thermometer.py`](../../../mirror/thermometer.py)、[`cards.py`](../../../mirror/cards.py)、[`test_thermometer.py`](../../../mirror/tests/test_thermometer.py)） | 另有并发会话强化了 `adapt_tr2_l5_replay` / `cards.py` 且重写 `adapt_bridge_ledger` 时引入了失效（`test_thermometer` 当前 `1/5 FAILED`） | 动笔前先确认该会话已停笔交接；**基于当前工作区增量修复，严禁 `git checkout` 丢弃已有工作** |
 | **工作区 `formal/` 增量**（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) `??`, [`Core.lean#L42`](../../../formal/Dao/Core.lean#L42) `M`, [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474) `M`, [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) `M`） | 已登记进 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474)，尚留工作区未提交 | `v0.1a` 不碰；阶段末收口须合入并跑 `./lakew build Dao.Test.Axioms` |
 
-### 4.2 `v0.1` 最简关键路径（`Exp A → Exp B → Exp D`，`Exp C` 解耦）
+### 4.2 `v0.1` 最简关键路径（`Exp A → Exp B`，`Exp C` 解耦；`Exp D` 已于 2026-12-18 退役）
 
 1. **阶段 `v0.1a` · 实验 A（立即执行，限改 `mirror/receipt_adapters.py`、`mirror/thermometer.py`、`mirror/tests/test_thermometer.py`，并只读审计 [`shengsheng_thermometer.py`](../../../mirror/shengsheng_thermometer.py) 消费者）：**
    - *硬编码规范（[`test_thermometer.py#L32-47`](../../../mirror/tests/test_thermometer.py#L32-L47)）：* 保持纯 Python 标准库、**0 个裸 `assert`、0 个浮点字面量**。
@@ -216,21 +216,11 @@ RuntimeState {
    - **A6（聚焦验证）：** 跑通 `python3 -B -m unittest mirror.tests.test_thermometer mirror.tests.test_shengsheng_thermometer mirror.tests.test_wen4_bridge` 及 Astra [`§7.2`](25-v4-review-astra.zh.md#L458-L476) 全套正负回归样例（全量门禁留阶段末）。
 2. **阶段 `v0.1b` · 实验 B（极薄 `Φ` 原型）+ 独立非阻塞 `Exp C`：**
    - **Exp B：** 仅针对 3 靶标（`AgreeRefutesClosedCert`、`BayTraj` vs `FisheryParams`、1 个有限 `Handoff.Channel`）实现静态 `UseDecl` + 动态 `EvalUse`、四重前置门（含 `actualInD`）、`MultiSeasonRegen` 跨季求和引理、`Handoff.after` 有限检查引理与正面/负面语义变异测试（防 `DE-19/DE-29`）；**开测前冻结 `STOP-2` 的 `3×` 工程代价度量口径（如声明+适配有效代码行数 LOC 与人工/审查工时）**。
-   - **Exp C（降格为非阻塞自检脚本）：** 独立于主代码库（`< 300 LOC`），对有限状态边界（单位时钟、`LockedBy/Uncertain`、`ReconciliationCut`、`Sunset-Release` 等）跑一次回归反例验证后封存，**不阻塞 `Exp D`，亦不充当支持 `M0` 的经验依据**（`DE-09/DE-31`）。
+   - **Exp C（降格为非阻塞自检脚本）：** 独立于主代码库（`< 300 LOC`），对有限状态边界（单位时钟、`LockedBy/Uncertain`、`ReconciliationCut`、`Sunset-Release` 等）跑一次回归反例验证后封存，**不充当支持 `M0` 的经验依据**（`DE-09/DE-31`）。
 
-### 4.3 实验 D（`v0.1c`）预注册契约与 McNemar 精确统计功效
+### 4.3 实验 D（`v0.1c`）退役记录 *(原 `N = 80–120` 预注册契约已撤销，2026-12-18)*
 
-1. **三臂正名与反过家家隔离（闭合 `24` P0-3, `25` P0-10）：**
-   - **`D-Prov`**：来源基线（对应旧 `Arm 1`）；
-   - **`D-Ledger`**：普通 Lean + 轻量强类型回执账本（无 `Φ` 槽提取，代码投入与 `D-Phi` 对等冻结）；
-   - **`D-Phi`**：`D-Ledger` + 实验 B 极薄 `Φ`（唯一核心增量检验：`D-Phi` vs `D-Ledger`）。
-   - **隔离铁律：** 仅纳入截止日 $T$ 后新冻结/采样的前瞻盲锁样本（定义统一采样单位与裁决员盲审）；`Φ` 声明**必须由提案方在结局可知前提交**或由冻结后的机械转换器生成，**严禁事后知情标注**（`AGENTS.md` / `DE-10`）。
-2. **合取准入门限 $G_D$：**
-   $$G_D \;:=\; (\mathrm{Recall} \ge 0.70) \;\land\; (\mathrm{BenFPR} \le 0.10) \;\land\; G_{3>1} \;\land\; \big(\mathbf{n_{10} > n_{01}} \land p_{\text{McNemar, two-sided}} < 0.05\big) \;\land\; G_{\text{cost} \le 3\times} \;\land\; G_{\text{integrity}}$$
-   显式要求 **`n_10 > n_01`（`D-Phi` 独赢严格大于独败）**，彻底堵死 `0:6` 统计显著惨败却过 `p < 0.05` 的判据漏洞；区分 `DEFEATED`、`INCONCLUSIVE` 与 `PROTOCOL_INVALID`。
-3. **精确 McNemar 样本量与功效门槛（[`23c §4`](23c-v4-code-and-experiment-audit.zh.md#L57-L112) 精确二项/多项算得，$\alpha = 0.05$）：**
-   - **零败场绝对底线：** 双侧精确检验证明至少需 **`m = 6`** 个不一致对（$6/6 \to p = 0.03125$；`m = 5` 时即使 $5/5$ 全胜，$p = 0.0625$ **数学上不可能达标**；$7/1 \to 0.0703$ 仍不达标，需 $8/1 \to 0.0391$）。
-   - **总体样本量 $N$（禁止沿用 `N = 50`）：** 在紧密消融场景（分歧率 $d = 0.20, \theta = 0.80$）下，$N = 50$ 双侧功效仅 **`36.31%`**（`80%` 稳定功效需 **`N = 115`**, $m_{\text{stable}} = 23$）；即便在 `MIR-RRI-2` 经验分歧率（$d = 0.54, \theta = 2/3$）下，$N = 50$ 也仅 **`33.32%`**（`80%` 需 **`N = 138`**）。因此实验 D **预注册硬性要求 $N \ge 80\text{–}120$**（或预设达到至少 $m \ge 15\text{–}23$ 个有效不一致对后方可开盲终裁）。
+> **退役依据（`AGENTS.md` 第三把尺子）：** 原 `28-exp-d-preregistration-draft.zh.md` 与 `exp_d/` 为防止对外宣称「`D-Phi` 统计显著优于 `D-Ledger`」而设置了临床三期式盲测门槛（$N \ge 80\text{–}120$ + 精确 McNemar `n₁₀ > n₀₁`，$m \ge 6$）。依照 `AGENTS.md`「对外宣称显著优于基线才需要百例盲测；日常研究、砍壳和做自己要用的系统不该被百例临床流程锁死」，本项门禁已于 2026-12-18 从活跃路径移除（完整快照留存于 `refs/salvage/retired-exp-d-20261218`）。不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；后续收敛架构参见 [`35-option-b-convergence.zh.md`](35-option-b-convergence.zh.md)，`M_AUDIT` 人工计时维持 `PENDING_REAL_HUMAN_TIMING` 暂缓。
 
 ---
 
@@ -240,10 +230,10 @@ RuntimeState {
 2. **当下可执行性裁决：**
    - **`v0.1a`（实验 A `A1–A6`）：GO**——在确认 `mirror/` 并发会话已停笔且严禁碰 `MIR-RRI-2` 与 `empirical/` 前提下立即执行；
    - **`v0.1b`（实验 B）与 `Exp C`：Conditional-GO**——先冻结 `STOP-2` 度量口径；
-   - **`v0.1c`（实验 D）：HOLD 至预注册文件冻结**——按 §4.3 锁定样本来源、盲审规则、$N \ge 80\text{–}120$ 功效与 `n_10 > n_01` 后开跑；
-   - **`M0 / KERNEL-0⁻` Rust 新内核与 27 桥大迁移：严格 FREEZE**——仅当实验 D 全部通过 $G_D$ **且另有直接证据证明现役 `formal/Dao/` 存在不可修补的表达/健全性缺口**时，方可解冻立项。
-3. **五条硬停机线（`STOP-1`..`STOP-5`）：**
-   - **`STOP-1`（增量门，`DE-24`）：** 若 `D-Phi` 在盲锁样本上未以 $G_D$ 显著击败 `D-Ledger`（或靠人工个案适配作弊），在当前证据下停止推广 `Φ` 与 `M0`，仅保留 `v0.1a` 强类型账本护栏（后续若有全新结构性证据再重审）；
+   - **`v0.1c`（实验 D）：RETIRED（2026-12-18）**——百例前瞻盲锁统计显著性门禁已依 `AGENTS.md` 第三把尺子退役（快照于 `refs/salvage/retired-exp-d-20261218`），不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；`M_AUDIT` 人工计时暂缓；
+   - **`M0 / KERNEL-0⁻`（原冻结记录）：** 原受 `Exp D` 与独立缺口证明双重冻结；现已依 `AGENTS.md` 区分日常工程与百例门禁，由 [`37`](37-deep-theory-genesis-and-focusing.zh.md) 的形式缺口实证与 [`38`](38-native-m0-implementation.zh.md) 的 `daoli-wen-m0` 独立实现落地。
+3. **五条停机线（`STOP-1`..`STOP-5`，含 2026-12-18 退役注记）：**
+   - **`STOP-1`（增量门，`DE-24` — 已随 `Exp D` 退役，2026-12-18）：** 不作「`D-Phi` 统计显著优于 `D-Ledger`」宣称，不推广 `Φ` 为强制开发护栏；日常保留 Option B 强类型账本护栏；
    - **`STOP-2`（礼仪税线，`S1-STOP-1`）：** 实验 B 中 `UseDecl` 标注成本按预冻结口径超过常规 Lean + 轻量账本 **`3×`** 而无独有分裂捕获，立即砍薄；
    - **`STOP-3`（状态表示线，`DYN-STOP`）：** 实验 C/B 若证实现有状态载体漏掉跨历史摘要致单态信念 `B ⊆ S` 误判，优先补充显式状态摘要，仍不足再升格因果前缀信念；
    - **`STOP-4`（纯净隔离线，`F-III-1`）：** 任何实现试图向 `M1` 注入外部回执/状态机公理或令 `S2` 绕过 `S1` 发射 $\rightarrow$ 立即中止合并；

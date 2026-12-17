@@ -24,11 +24,11 @@
    - **本节点 Lean 4.30.0-rc2 `--file` 实测：** `theorem haveConcl (P : Prop) (h : P) : (fun (_u : P) => True) h := True.intro` 导出 `conclusionPretty: "(fun _u => True) h"`、`conclusionUsedFVars: ["_uniq.5", "_uniq.6"]`（保留未消 beta-redex 中的死依赖 `h`）。  
    - 同时实测 `let p := And.intro x y; p.1` **已被** `reduceExprDeep` 正确消去 `y`（`valueUsedFVars` 仅含 `x`）；未覆盖的是 `And.casesOn` / `match` 模式解构（如 `let ⟨a, _⟩ := ⟨x, y⟩; a`）、非 reducible `def` 类型别名（`def CB2 := (Nat → Nat) → Nat` 实测 `isHigherOrderArrow=False`）以及独立顶层 `private def helperRec` 辅助递归函数（`wrapHelper` 实测 `isRecursive=False`）。
 3. **`DomainAnchor` 对无 `obligs_specs` 语义的「自洽调包」尚未根治（`CONFIRMED`）：**  
-   - [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L165) 强制要求 `expected_type_digest` 匹配 `compute_type_digest(d_obj)`，能拦截「拿着 A 定理摘要去验 B 定理」的调包（如 `TB1-neg-unrelated-anchor-swap`）；但它无法识别「构造规范时自身就把不相干定理的真实摘要填进去」的语义失配：[`targets.py#L360-L363`](exp_b2/targets.py#L360-L363)（`T-B2` `invariant_w_anchor` 绑 `Eq` 定理）、[`targets.py#L503-L506`](exp_b2/targets.py#L503-L506)（`T-B3` `invariant_w_anchor` 绑 `Iff` 定理）及 [`exp_d/runner.py#L454-L470`](exp_d/runner.py#L454-L470)（`synthCoverOk : A → A`）均仍自洽通过。
+   - [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L165) 强制要求 `expected_type_digest` 匹配 `compute_type_digest(d_obj)`，能拦截「拿着 A 定理摘要去验 B 定理」的调包（如 `TB1-neg-unrelated-anchor-swap`）；但它无法识别「构造规范时自身就把不相干定理的真实摘要填进去」的语义失配：[`targets.py#L360-L363`](exp_b2/targets.py#L360-L363)（`T-B2` `invariant_w_anchor` 绑 `Eq` 定理）、[`targets.py#L503-L506`](exp_b2/targets.py#L503-L506)（`T-B3` `invariant_w_anchor` 绑 `Iff` 定理）及 `exp_d/runner.py#L454-L470` *(已退役)*（`synthCoverOk : A → A`）均仍自洽通过。
 4. **`exp_d/freeze_cutoff_t.py` 冻结目标过时（`CONFIRMED`）：**  
-   - `exp_d` 已迁移至 `exp_b2/`，但 [`exp_d/freeze_cutoff_t.py#L32-L86, #L198-L250`](exp_d/freeze_cutoff_t.py#L32-L86) 仍写死 `EXP_B_DIR = NATURE_DIR / "exp_b"` 及 `exp_b/targets.py`，`--dry-run` 清单尚未锁住 `exp_b2/*.py` 与 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)。
+   - `exp_d` 已迁移至 `exp_b2/`，但 `exp_d/freeze_cutoff_t.py#L32-L86, #L198-L250` 仍写死 `EXP_B_DIR = NATURE_DIR / "exp_b"` 及 `exp_b/targets.py`，`--dry-run` 清单尚未锁住 `exp_b2/*.py` 与 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)。
 5. **`exp_d/schema.py` 裸路径 `HEAD` 排除绕过（`CONFIRMED`）：**  
-   - [`schema.py#L435-L444`](exp_d/schema.py#L435-L444) 对无前缀裸路径（如 `"formal/Dao/Core/Observation.lean"`）调用 `parse_commit_file_anchor(cref, default_commit=unit.intake_commit)`，令 `sha_part == unit.intake_commit`；而 `#L443` 仅对 `sha_part in ("", "HEAD", commit_T.strip())` 触发 `historical_overlap_head_anchor`，导致 `intake_commit` 下的裸引用绕过 `("HEAD", fp)` 拦截；此外 `#L280-L286` 亦漏列 `T-B1` 新增依赖 `formal/Dao/Core/SerialStream.lean`。
+   - `exp_d/schema.py#L435-L444` 对无前缀裸路径（如 `"formal/Dao/Core/Observation.lean"`）调用 `parse_commit_file_anchor(cref, default_commit=unit.intake_commit)`，令 `sha_part == unit.intake_commit`；而 `#L443` 仅对 `sha_part in ("", "HEAD", commit_T.strip())` 触发 `historical_overlap_head_anchor`，导致 `intake_commit` 下的裸引用绕过 `("HEAD", fp)` 拦截；此外 `#L280-L286` 亦漏列 `T-B1` 新增依赖 `formal/Dao/Core/SerialStream.lean`。
 
 ---
 
@@ -50,12 +50,12 @@
 | [`exp_b2/test_common_and_ledger.py`](exp_b2/test_common_and_ledger.py) | `6b9d9231eea5e555abe8bcebdf845972a0b54c3d5b35f1f03178a2a2cb36f33e` | 与报告一致 |
 | [`exp_b2/test_exp_b2.py`](exp_b2/test_exp_b2.py) | `dea5d72e90516604af7a74e57d2ef677fc68145c4a8bbd18e328b12b0a9001bb` | 与报告一致 |
 | [`exp_c/verify_v5_fsm.py`](exp_c/verify_v5_fsm.py) | `a8537f0701cb11a6d0a682e106e7602ab1f93b77ae2c1db7212f48d48d928f08` | `296 LOC (<300)` |
-| [`exp_d/schema.py`](exp_d/schema.py) | `6ed12d35ed0f989ddadba892d64e62b4ff533328ea2fb5695d1d49dddaeefce3` | 已迁 `exp_b2` |
-| [`exp_d/arms.py`](exp_d/arms.py) | `b9e9cb8feda105b5c41a651d021bc6f33cc0efd4982d8ff33663ffa6525640f7` | 已硬化并迁 `exp_b2` |
-| [`exp_d/mcnemar.py`](exp_d/mcnemar.py) | `88a20885c6294a04295a568c0d012ff6aa0cb4d46d836e3965a61e2496167385` | 已硬化 `CostGateInput` |
-| [`exp_d/runner.py`](exp_d/runner.py) | `193580be3cfa873327263a692350b8a30304bb9a1760c13dea904b2c1be3046d` | 已迁 `exp_b2` |
-| [`exp_d/test_exp_d_harness.py`](exp_d/test_exp_d_harness.py) | `c29d63d40ede900579eb1740a682216dd1603975bb85fe0d6c69e16263d30299` | `17/17 PASS` |
-| [`exp_d/freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) | `f631a7f79eb9d091af068960b6f840e620997c13ff2f9a7cf557da0f51b74f45` | 尚锁旧 `exp_b` |
+| `exp_d/schema.py` *(已退役)* | `6ed12d35ed0f989ddadba892d64e62b4ff533328ea2fb5695d1d49dddaeefce3` | 已迁 `exp_b2` |
+| `exp_d/arms.py` *(已退役)* | `b9e9cb8feda105b5c41a651d021bc6f33cc0efd4982d8ff33663ffa6525640f7` | 已硬化并迁 `exp_b2` |
+| `exp_d/mcnemar.py` *(已退役)* | `88a20885c6294a04295a568c0d012ff6aa0cb4d46d836e3965a61e2496167385` | 已硬化 `CostGateInput` |
+| `exp_d/runner.py` *(已退役)* | `193580be3cfa873327263a692350b8a30304bb9a1760c13dea904b2c1be3046d` | 已迁 `exp_b2` |
+| `exp_d/test_exp_d_harness.py` *(已退役)* | `c29d63d40ede900579eb1740a682216dd1603975bb85fe0d6c69e16263d30299` | `17/17 PASS` |
+| `exp_d/freeze_cutoff_t.py` *(已退役)* | `f631a7f79eb9d091af068960b6f840e620997c13ff2f9a7cf557da0f51b74f45` | 尚锁旧 `exp_b` |
 
 ---
 
@@ -80,7 +80,7 @@
 | **`P1-10`** | **`FIXED`** | [`exp_c/verify_v5_fsm.py#L35, #L127, #L157, #L267, #L269`](exp_c/verify_v5_fsm.py#L127) 校验 `n.suspended_by == bid`、`_bump` 动作交集及 `adj != c["actor"]`。 |
 | **`P2-01`** | **`FIXED`** | [`26-blueprint-v5-final.zh.md#L187`](26-blueprint-v5-final.zh.md#L187) 已修正为 `seq=11..14`（`clock=10..14`），无缝衔接 `#L188` `seq=15, clock=15`。 |
 | **`P2-02`** | **`FIXED`** | [`exp_c/verify_v5_fsm.py#L161-L171, #L286-L293`](exp_c/verify_v5_fsm.py#L286-L293) 使用构造函数与显式预期对（`296 LOC < 300`，`59/59 PASS`）。 |
-| **`exp_d` 工具链** | **`PARTIAL`** | **`arms.py`/`mcnemar.py`/`runner.py` 均为 `FIXED`：** `RefResolver` 钉死 `intake_commit` 并拒跨版本/`..`/`\`/`#L0`/`#L9999999`；`CostGateInput` 强制 `type is Fraction`、`>=0` 与 `r_comp == (r_loc+r_spec+r_audit)/3`；`runner.py` 已迁 `exp_b2` 并标 `DE-31`。**残余在 `schema.py`/`freeze_cutoff_t.py`/`test_exp_d_harness.py`：** ① [`freeze_cutoff_t.py#L32-L86`](exp_d/freeze_cutoff_t.py#L32-L86) 仍锁旧 `exp_b/*.py`；② [`schema.py#L435-L444`](exp_d/schema.py#L435-L444) 裸路径绕过 `HEAD` 排除且 `#L280-L286` 漏列 `SerialStream.lean`；③ [`test_exp_d_harness.py#L1282`](exp_d/test_exp_d_harness.py#L1282) 无 `lean`/`lakew` 时仍静默跳过。 |
+| **`exp_d` 工具链** *(已退役)* | **`PARTIAL`** | **`arms.py`/`mcnemar.py`/`runner.py` 均为 `FIXED`：** `RefResolver` 钉死 `intake_commit` 并拒跨版本/`..`/`\`/`#L0`/`#L9999999`；`CostGateInput` 强制 `type is Fraction`、`>=0` 与 `r_comp == (r_loc+r_spec+r_audit)/3`；`runner.py` 已迁 `exp_b2` 并标 `DE-31`。**残余在 `schema.py`/`freeze_cutoff_t.py`/`test_exp_d_harness.py`：** ① `exp_d/freeze_cutoff_t.py#L32-L86` 仍锁旧 `exp_b/*.py`；② `exp_d/schema.py#L435-L444` 裸路径绕过 `HEAD` 排除且 `#L280-L286` 漏列 `SerialStream.lean`；③ `exp_d/test_exp_d_harness.py#L1282` 无 `lean`/`lakew` 时仍静默跳过。 |
 
 ---
 
@@ -126,7 +126,7 @@
      2. 为 `DomainAnchor` 增加领域谓词/不变量结论校验（不再仅凭 `expected_type_digest` 自洽放行 `Eq`/`Iff`/`A→A`），并在 [`PhiExport.lean#L402`](../../../formal/Dao/Test/PhiExport.lean#L402) 对结论体启用 `reduceExprDeep`；  
      3. 实测独立人工工时 [`M_AUDIT`](exp_b/M-AUDIT-KIT.zh.md) 以终判 `STOP-2 S2-B`（若在 View A 或 View B 下 `R_AUDIT > 3` 或 `R_comp > 3`，立即按 [`35-option-b-convergence.zh.md`](35-option-b-convergence.zh.md#L88) 整层卸载 `ΔΦ` 并全面退回纯 Option B `D-Ledger`）。
 3. **解冻 `Exp D` 前瞻采样的最小前置清单：**  
-   - 将 [`exp_d/freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) 锁定目标从 `exp_b/` 切换至 `exp_b2/` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)；修复 [`exp_d/schema.py#L435-L444`](exp_d/schema.py#L435-L444) 裸路径 `HEAD` 排除绕过并补入 `SerialStream.lean`；随后再锁定 `commit_T`。
+   - 将 `exp_d/freeze_cutoff_t.py` 锁定目标从 `exp_b/` 切换至 `exp_b2/` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)；修复 `exp_d/schema.py#L435-L444` 裸路径 `HEAD` 排除绕过并补入 `SerialStream.lean`；随后再锁定 `commit_T`。
 
 ---
 
@@ -138,8 +138,8 @@
 2. **`exp_b2` 未入表声明与 `sk.epoch` / `DomainAnchor` 校验：**
    - [`d_ledger.py`](exp_b2/d_ledger.py) 对未列入 `spec.lean_targets` 的额外回执直接返回 `receipt_unregistered_lean_decl` 失败；
    - [`d_phi.py`](exp_b2/d_phi.py) 移除 `export_bundles` 自比回退，对未列入 `obligs_specs` 的槽位返回 `slot_unregistered_lean_decl`，补充 `sk.epoch != ledger_spec.expected_epoch` 校验，并在 [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L176) 强制非空 `required_conclusion_terms` 逐词核验 `conclusionPretty`（[`targets.py`](exp_b2/targets.py) 已为全部真实靶标补齐 `classOneBackwardCoverTransfersBoxSafe`、`fisheryToBayTrajConservation`、`classifyHandoffObservedInconsistentIff` 的 `KernelObligsSpec` 与全数真实结论关键词；`UNBUNDLED_EXTRA_SLOT_999` 现被双臂同步拦截）。
-3. **`exp_d` 锁定与历史排除加固：**
-   - [`freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) 新增锁定 `exp_b2/*.py` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) + `exp_b2/RESULTS.zh.md` + `SerialStream.lean`（同时保留 `exp_b/{cost_counter.py, d_ledger.py}` 冻结校验，`locked_file_count = 43`）；
-   - [`schema.py`](exp_d/schema.py) 修复 `_normalize_rel_repo_path`（取代 `.lstrip("./")`）、补入 `SerialStream.lean`、支持短/长 git SHA 前缀匹配，并对匹配历史锚点的裸路径一律触发 `historical_overlap_head_anchor`；[`runner.py`](exp_d/runner.py) `GateDemo.synthCoverOk` 改用 `AdmittedInit x → AdmittedInit x` 并绑 `required_conclusion_terms=("AdmittedInit",)`；[`test_exp_d_harness.py`](exp_d/test_exp_d_harness.py) 移除 `lean`/`lakew` 静默跳过。
+3. **`exp_d` 锁定与历史排除加固（后于 2026-12-18 随 `Exp D` 退役移出活跃路径，快照留存于 `refs/salvage/retired-exp-d-20261218`）：**
+   - `exp_d/freeze_cutoff_t.py` 新增锁定 `exp_b2/*.py` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) + `exp_b2/RESULTS.zh.md` + `SerialStream.lean`（同时保留 `exp_b/{cost_counter.py, d_ledger.py}` 冻结校验，`locked_file_count = 43`）；
+   - `exp_d/schema.py` 修复 `_normalize_rel_repo_path`（取代 `.lstrip("./")`）、补入 `SerialStream.lean`、支持短/长 git SHA 前缀匹配，并对匹配历史锚点的裸路径一律触发 `historical_overlap_head_anchor`；`exp_d/runner.py` `GateDemo.synthCoverOk` 改用 `AdmittedInit x → AdmittedInit x` 并绑 `required_conclusion_terms=("AdmittedInit",)`；`exp_d/test_exp_d_harness.py` 移除 `lean`/`lakew` 静默跳过。
 4. **最终重跑实测刷新：**
    - View A（`27` §3 共享基座）：`R_LOC = 2483/1786 (~1.39x)`、`R_SPEC = 2713/1304 (~2.08x)`、`two_metrics>3x = False`；View B（最坏单计 `PhiExport`）：`R_LOC = 2483/1162 (~2.13x)`、`R_SPEC = 2713/1011 (~2.68x)`，`S2-A: CLEARED`（`36/36`），`S2-B: NOT_TRIGGERED_YET (PENDING_R_AUDIT)`（`M_AUDIT` 仍待真实人工计时，维持 `HOLD` 不提前解冻）。

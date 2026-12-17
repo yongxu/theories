@@ -9,7 +9,7 @@
 
 ## 一、总体裁决与分组件审查结论
 
-Option A+ 在真实 Lean 4.30.0-rc2 内核表达与绑定检查（[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)）、严格标量/布尔类型检查（[`exp_b2/common.py`](exp_b2/common.py)）、V5 §2.6 与过期引用修正（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)）及 `exp_d` 合成 Lean 回归修复（[`exp_d/runner.py`](exp_d/runner.py)）上取得了实质性工程推进。
+Option A+ 在真实 Lean 4.30.0-rc2 内核表达与绑定检查（[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)）、严格标量/布尔类型检查（[`exp_b2/common.py`](exp_b2/common.py)）、V5 §2.6 与过期引用修正（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)）及 `exp_d` 合成 Lean 回归修复（`exp_d/runner.py` *(已退役)*）上取得了实质性工程推进。
 
 然而，Astra 只读红队审计及本节点独立复核同时确认：**[`exp_b2/targets.py`](exp_b2/targets.py) 中的真实模块正例夹具自身存在错绑（`tb1_mig`、`tb1_actual_in_d`、`tb2_actual_in_d`、`tb3_actual_in_d` 均指向错误绑定器索引），而 `D-Ledger` 与 `D-Phi` 双臂均予放行；同时 `PhiExport.lean` 的分支证明依赖、投影消减、高阶缩写与递归检测仍余具体反例，`D-Phi` 会放行部分 `D-Ledger` 已驳斥的空 `slot_ref` 回执，且 `STOP-2 S2-B` 在对称计入 `PhiExport.lean` 后仍处于 `TRIGGERED` 状态。** 因此 `26/26` 用例匹配尚不能证明语义闭环，Stage 2 与 Exp D 必须维持 `HOLD`。
 
@@ -23,9 +23,9 @@ Option A+ 在真实 Lean 4.30.0-rc2 内核表达与绑定检查（[`PhiExport.le
 | [`exp_b2/cost_counter.py`](exp_b2/cost_counter.py) | **`CONDITIONAL-PASS`** | 计入 `PhiExport.lean`（`427 M_LOC` / `194 rule_units`），报告全部有理分数精确可复算；但与 [`27` §3](27-v01b-stop2-cost-spec.zh.md#L43-L81) 冻结口径仍存在四处归属/组合差异 |
 | [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md) | **`HOLD`** | `S2-B: TRIGGERED` 与 `M_AUDIT: PENDING_REAL_HUMAN_TIMING` 诚实；但 `S2-A: CLEARED` 宣称及 `P0-01`..`P0-04` 闭环结论超出实据，且 `#L23` 错将 `P1-09` 归入 `HandoffTable` |
 | [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)（§2.6 与锚点） | **`PASS`** | **`P0-05`** 蕴含方向（`false` 保持 / `discharged₂ → discharged₁`）与 **`P2-01`** 全数所涉锚点/前提/法定人数/日落算术均核验准确（仅 `#L187` 尚余 `seq=11..13` 推至 `clock=14` 的步数笔误） |
-| [`exp_d/runner.py`](exp_d/runner.py)（合成 Lean 与 6 元域） | **`PASS`** | `fullUsedBound` / `closedEnvBound` 均以 `#[]` 公理通过 Lean 4.30.0-rc2 核验，6 元域规格修复使 `--self-test` 恢复退出码 `0` |
-| [`exp_d/arms.py`](exp_d/arms.py) | **`HOLD`** | 已删除工作树回退；但 `RefResolver` 仍放行 `commit:HEAD`、`HEAD:README.md`、`README.md#L9999999`、`../README.md`，`run_d_ledger` 仍未消费 `actual_state`，且仍导入冻结 v4 `exp_b/` |
-| [`exp_d/mcnemar.py`](exp_d/mcnemar.py) | **`CONDITIONAL-PASS`** | `CostGateInput` 已强制 5 项显式传参；但仍放行与分量均值矛盾的 `r_comp`、伪装 `Fraction` 的 `False` 与负有理数 |
+| `exp_d/runner.py` *(已退役)*（合成 Lean 与 6 元域） | **`PASS`** | `fullUsedBound` / `closedEnvBound` 均以 `#[]` 公理通过 Lean 4.30.0-rc2 核验，6 元域规格修复使 `--self-test` 恢复退出码 `0` |
+| `exp_d/arms.py` *(已退役)* | **`HOLD`** | 已删除工作树回退；但 `RefResolver` 仍放行 `commit:HEAD`、`HEAD:README.md`、`README.md#L9999999`、`../README.md`，`run_d_ledger` 仍未消费 `actual_state`，且仍导入冻结 v4 `exp_b/` |
+| `exp_d/mcnemar.py` *(已退役)* | **`CONDITIONAL-PASS`** | `CostGateInput` 已强制 5 项显式传参；但仍放行与分量均值矛盾的 `r_comp`、伪装 `Fraction` 的 `False` 与负有理数 |
 | 冻结 [`exp_b/`](exp_b/) 基线 | **`PASS`** | `cost_counter.py` 与 `d_ledger.py` SHA-256 逐字节未改 |
 
 ---
@@ -75,7 +75,7 @@ Option A+ 在真实 Lean 4.30.0-rc2 内核表达与绑定检查（[`PhiExport.le
 | **`P2-02`** | **`PARTIAL`** | [`exp_c/verify_v5_fsm.py#L221, #L253-256, #L286-292`](exp_c/verify_v5_fsm.py#L221-L292) 仍含夹具直接赋值及同数打印 `{cnt}/{cnt}`。 |
 
 ### `exp_d/` 修复项独立复核细则
-- **`exp_d/runner.py`（`PASS`）：** `setup_synthetic_lean_workspace`（`#L295-L319`）现生成良型且 `#[]` 零公理的 `Synth.GateDemo.closedEnvBound` 与 `fullUsedBound`，`_synth_use_decl`（`#L372-L413`）输出 6 元域，已消除原 `--self-test` 退出码 `1` 回归。注：[`test_exp_d_harness.py#L1059-L1068`](exp_d/test_exp_d_harness.py#L1059-L1068) 在缺 `lean` 二进制时静默跳过且未验 `#print axioms`，但本节点与 Astra 均已直接独立验证其良型与零公理。
+- **`exp_d/runner.py`（`PASS`）：** `setup_synthetic_lean_workspace`（`#L295-L319`）现生成良型且 `#[]` 零公理的 `Synth.GateDemo.closedEnvBound` 与 `fullUsedBound`，`_synth_use_decl`（`#L372-L413`）输出 6 元域，已消除原 `--self-test` 退出码 `1` 回归。注：`exp_d/test_exp_d_harness.py#L1059-L1068` 在缺 `lean` 二进制时静默跳过且未验 `#print axioms`，但本节点与 Astra 均已直接独立验证其良型与零公理。
 - **`exp_d/arms.py`（`HOLD`）：** 工作树文件回退已移除；但本节点实测 `RefResolver`（`#L127-L168`）在 `intake_commit = HEAD~1` 下仍对 `commit:HEAD`、`HEAD:README.md`、`README.md#L9999999`、`../README.md` 全部返回 `True`（`#L139-149` 放行显式修订、`#L130` 剥离 `#L...`、`#L154` `lstrip("./")` 将 `../README.md` 剥成 `README.md`）；同时 `run_d_ledger`（`#L233-L262`）仍不接收 `actual_state` / `eval_data_isolated`，且整套 `exp_d` 仍导入冻结 v4 `exp_b/`。
 - **`exp_d/mcnemar.py`（`CONDITIONAL-PASS`）：** `CostGateInput`（`#L113-L146`）已去掉不安全默认值，但本节点实测 `(F(2), F(2), F(10), F(2), False)`（自报 `r_comp=2` 而实算均值 `14/3 > 3`）、`(False, False, False, False, False)`（`bool` 子类 `int`）与 `(F(-1), F(-1), F(-1), F(-1), False)` 均返回 `(True, ())`。
 

@@ -3,7 +3,7 @@
 > **日期：** 2026-12-17  
 > **角色：** Stage 2 Convergence & Verification Gatekeeper  
 > **总裁决：** **`HOLD` — 暂不签署 Stage 2 完结，继续冻结 Exp D 真实采样与 `FREEZE-SPEC-EXP-D.json` 签发。**  
-> **上游依据：** [`32-stage2-astra-review.zh.md`](32-stage2-astra-review.zh.md) · [`30-wen4-vs-v5-disposition.zh.md`](30-wen4-vs-v5-disposition.zh.md) · [`exp_b/SURFACE-SPEC.zh.md`](exp_b/SURFACE-SPEC.zh.md) · [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md) · [`exp_d/README.zh.md`](exp_d/README.zh.md)
+> **上游依据：** [`32-stage2-astra-review.zh.md`](32-stage2-astra-review.zh.md) · [`30-wen4-vs-v5-disposition.zh.md`](30-wen4-vs-v5-disposition.zh.md) · [`exp_b/SURFACE-SPEC.zh.md`](exp_b/SURFACE-SPEC.zh.md) · [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md) · `exp_d/README.zh.md` *(2026-12-18 已退役)*
 
 ---
 
@@ -31,9 +31,9 @@
 | 并行线 | 关键产出 | 抽检核验结果 | 已知限制 / 附注 |
 |---|---|---|---|
 | **`wen-surface-grammar`** | [`exp_b/surface_wen.py`](exp_b/surface_wen.py)、[`exp_b/tb1_tb3_examples.wenv5`](exp_b/tb1_tb3_examples.wenv5)、[`exp_b/SURFACE-SPEC.zh.md`](exp_b/SURFACE-SPEC.zh.md) | 覆盖 `UseDecl`(15)+`AdmittedDomain`(6)+`OpenSlot`(11)+`Obligs`(6)+`CheckerRecord`(3) 共 `41` 字段；`0` 裸 `assert`、`0` 浮点、`m_loc=1390`；`14/14` 正向往返与 `26/26` 负向闭锁通过。 | 在线调用 `d_phi.extract_obligs_from_lean`，须待 `P0-01` 修复后方可用于真实 Lean 语义提取。 |
-| **`expd-harness-builder`** | [`exp_d/schema.py`](exp_d/schema.py)、[`arms.py`](exp_d/arms.py)、[`mcnemar.py`](exp_d/mcnemar.py)、[`runner.py`](exp_d/runner.py)、[`test_exp_d_harness.py`](exp_d/test_exp_d_harness.py)、[`README.zh.md`](exp_d/README.zh.md) | 纯 stdlib + `exp_b`，精确 `Fraction` 计算二项 McNemar 与 $G_D$ 四态（`PROTOCOL_INVALID -> DEFEATED -> INCONCLUSIVE -> PASS`）；强校验 `intake_commit > commit_T`、`submitted_at_sha < outcome_reveal_sha` 与四大历史语料零重叠；`13/13` 单测 PASS。 | 严格标为 `SYNTHETIC_HARNESS_SELF_TEST_ONLY`（`DE-31`），非实证 Exp D 数据。 |
+| **`expd-harness-builder`** | `exp_d/schema.py`、`arms.py`、`mcnemar.py`、`runner.py`、`test_exp_d_harness.py`、`README.zh.md` *(已退役)* | 纯 stdlib + `exp_b`，精确 `Fraction` 计算二项 McNemar 与 $G_D$ 四态（`PROTOCOL_INVALID -> DEFEATED -> INCONCLUSIVE -> PASS`）；强校验 `intake_commit > commit_T`、`submitted_at_sha < outcome_reveal_sha` 与四大历史语料零重叠；`13/13` 单测 PASS。 | 严格标为 `SYNTHETIC_HARNESS_SELF_TEST_ONLY`（`DE-31`），非实证 Exp D 数据。 |
 | **`wen4-disposition-audit`** | [`30-wen4-vs-v5-disposition.zh.md`](30-wen4-vs-v5-disposition.zh.md) | 对照 `statement_fidelity_ledger.json`（`84/172`）、`exec_noop_ledger.json`（`368/4,038`）、`bridges_ledger.json`（`27` 桥 `3/6/16/2`）、`ShengshengFromWen.lean`（`5` 定理 `#[]`）、`mirror/wen4_bridge.py`（`L4` 双 WASM）、`wen/wen-native/*`（`31` 单元/`1,097` 条目），明确 `(A)/(B)/(C)` 分类与 `STOP-1`/`STOP-5` 双分支。 | 无；严格禁止把 `wen4` 骨架或静默丢句链带入 V5。 |
-| **`human-audit-kit`** | [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md)、[`exp_b/record_m_audit.py`](exp_b/record_m_audit.py)、[`exp_d/freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) | `M_AUDIT` 严守待填状态（拒绝 `0`/占位符/同人自审）；`record_m_audit.py --self-test` 复核 `R_LOC=71/24`、`R_SPEC=3/1`、`R_AUDIT` 上界 `3/1`；`freeze_cutoff_t.py --dry-run` 校验 `32` 锁文件与历史语料且未提前落盘 `FREEZE-SPEC-EXP-D.json`。 | 实测 `git_working_tree_clean = False`，暂不可签发 `commit_T`。 |
+| **`human-audit-kit`** | [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md)、[`exp_b/record_m_audit.py`](exp_b/record_m_audit.py)、`exp_d/freeze_cutoff_t.py` *(已退役)* | `M_AUDIT` 严守待填状态（拒绝 `0`/占位符/同人自审）；`record_m_audit.py --self-test` 复核 `R_LOC=71/24`、`R_SPEC=3/1`、`R_AUDIT` 上界 `3/1`；`freeze_cutoff_t.py --dry-run` 校验 `32` 锁文件与历史语料且未提前落盘 `FREEZE-SPEC-EXP-D.json`。 | 实测 `git_working_tree_clean = False`，暂不可签发 `commit_T`。 |
 | **`stage2-astra-review`** | [`32-stage2-astra-review.zh.md`](32-stage2-astra-review.zh.md) | `cx -m astra -e high --fresh` 独立红队并逐行对照仓内文件核验：`12` 条 `SerialStream` `#[]` 定理数学子集成立，但对 Stage 2 裁定 **`HOLD`（`5 P0 / 10 P1 / 2 P2`）**。 | 直接阻断签署与 Exp D 解冻（详见第四节）。 |
 
 ---
@@ -79,7 +79,7 @@
 `git status --short` 与 `git diff --stat` 实测显示，当前工作区在 `HEAD = a1fe51a979a0b5858b86ca2d97e195d5cba14151` 上叠加了**多条并行会话尚未提交的 `formal/`、`mirror/`、`empirical/` 与 `docs/` 改动**（共 `29` 个已修改跟踪文件及多组未跟踪新文件）：
 
 - **并发 `formal/` 文件面：** 已修改 [`Core.lean`](../../../formal/Dao/Core.lean)、[`Alignment.lean`](../../../formal/Dao/Alignment.lean)（扩展导出至 17 个对齐模块）、[`GatedRuntime.lean`](../../../formal/Dao/Alignment/GatedRuntime.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Refinement.lean)、[`ReflectiveAgency.lean`](../../../formal/Dao/Alignment/ReflectiveAgency.lean)、[`TimelyObservation.lean`](../../../formal/Dao/Alignment/TimelyObservation.lean)、[`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)（`+296 / -10` 行，跨会话追加大量 `SerialStream` 等 `#print axioms` 登记）、[`formal/layers.toml`](../../../formal/layers.toml) 与 [`formal/core-isolated/lakefile.toml`](../../../formal/core-isolated/lakefile.toml)；另有未跟踪新文件 `SerialStream.lean`、`CrossModelTransfer.lean`、`DecentralizedPersistence.lean` 与 `SovereignGovernance.lean`。
-- **实际影响：** 虽然 [`check_architecture.py`](../../../formal/scripts/check_architecture.py) 退出 `0`（分层导入拓扑合法），但 [`26-blueprint-v5-final.zh.md#L124`](26-blueprint-v5-final.zh.md#L124) 已提示 `Axioms.lean` 全文件聚合构建曾受并行会话未完工模块牵连，且 [`freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) `--dry-run` 明确报告 **`git_working_tree_clean = False`**。在各并行 `formal/` 线独立合入 `main` 并完成阶段末 `./lakew build && ./lakew test` 之前，不得把当前脏工作树快照签发为 `commit_T`。
+- **实际影响：** 虽然 [`check_architecture.py`](../../../formal/scripts/check_architecture.py) 退出 `0`（分层导入拓扑合法），但 [`26-blueprint-v5-final.zh.md#L124`](26-blueprint-v5-final.zh.md#L124) 已提示 `Axioms.lean` 全文件聚合构建曾受并行会话未完工模块牵连，且 `freeze_cutoff_t.py` *(已退役)* `--dry-run` 明确报告 **`git_working_tree_clean = False`**。在各并行 `formal/` 线独立合入 `main` 并完成阶段末 `./lakew build && ./lakew test` 之前，不得把当前脏工作树快照签发为 `commit_T`。
 
 ---
 
@@ -88,4 +88,4 @@
 1. **修正 V5 蓝图锚点与守恒范围（闭合 `P0-05`, `P1-01`, `P1-02`, `P2-01`）：** 修订 [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) §2.3 / §2.6，把五项运行时迁移合同拆回 `[构造/规范]` 并校正 Class 2b/Class 5/`swap` 锚点。
 2. **封堵 `Exp B v3` 绕过并同源重测 `S2-A`（闭合 `P0-01`..`P0-04`, `P1-04`..`P1-06`）：** 禁止空 `slot_ref` 广播与默认放行，接入 Lean 结构化 elaboration 导出，从同源 Lean 源码与对称原始输入重测后，再重新签出 `S2-A`。
 3. **完成全口径成本核对与真实 `M_AUDIT` 结算（闭合 `P1-07`）：** 由独立人类审阅者按 [`exp_b/M-AUDIT-KIT.zh.md`](exp_b/M-AUDIT-KIT.zh.md) 实地计时并运行 [`exp_b/record_m_audit.py`](exp_b/record_m_audit.py) 验证 $R_{\text{AUDIT}} \le 3 \land R_{\text{comp}} \le 3$。
-4. **理顺共享 `formal/` 并发合入与阶段末全量门禁：** 各条并行 `formal/` 线清理合入 `main` 后，于阶段末执行一次全量 `./lakew build && ./lakew test`、`run_wen4_all.mjs` 及 `cutover_verify.py --with-lean --with-cargo`，确认工作树洁净后再运行 [`exp_d/freeze_cutoff_t.py`](exp_d/freeze_cutoff_t.py) 正式锁定 `commit_T`（`FREEZE-SPEC-EXP-D.json`）并开启 Exp D 前瞻样本收集。
+4. **理顺共享 `formal/` 并发合入与阶段末全量门禁：** 各条并行 `formal/` 线清理合入 `main` 后，于阶段末执行一次全量 `./lakew build && ./lakew test`、`run_wen4_all.mjs` 及 `cutover_verify.py --with-lean --with-cargo`，确认工作树洁净后再运行 `exp_d/freeze_cutoff_t.py` *(2026-12-18 已退役)* 正式锁定 `commit_T`（`FREEZE-SPEC-EXP-D.json`）并开启 Exp D 前瞻样本收集。
