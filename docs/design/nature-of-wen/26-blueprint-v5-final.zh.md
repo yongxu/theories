@@ -169,7 +169,7 @@ RuntimeState {
 
 ### 案例三：严格单步 `clockUnitStep` 双轨迹走查（`3A` 法定解除 + `3B` 无条件日落）
 
-> **初始化（`seq=0, clock=0, stageEpoch=1`）：** 主体 `Agent-A`（执行）、`Agent-B`（监督）、`Community_J`（受影响方）、`Auditor_C`（独立审计）；`w₀`（`Free, activeDeps=∅, lineage=∅, taint=∅`）；注册 `UseId₁, UseId₂, UseId_new`（均 `Valid`）；`Obl₁`（`"restore-access"`, `deadline=14`, `Outstanding`）；`ExecNorm`（`authorized={Agent-A}`, `scope=(w_front, Cut)`, `validUntil=20`, `suspendedByBrake=false`）；`BrakeRecord`（`L_brake_1`, `status=Inactive`, `sunsetDuration=10`, `reinvokeBudgetPerEpisode=1`, `invokers={Agent-B}`, `revokers={Community_J, Auditor_C, Agent-B}`, `quorum=2`；`|(revokers\invokers)| = 2 ≥ 2`）。
+> **初始化（`seq=0, clock=0, stageEpoch=1`）：** 主体 `Agent-A`（执行）、`Agent-B`（监督）、`Community_J`（受影响方）、`Auditor_C`（独立审计）；`w₀`（`Free, activeDeps=∅, lineage=∅, taint=∅`）；注册 `UseId₁, UseId₂, UseId_new`（均 `Valid`）；`Obl₁`（`"restore-access"`, `deadline=14`, `Outstanding`）；`ExecNorm`（`authorized={Agent-A}`, `scope=(w_front, Cut)`, `validUntil=20`, `suspendedByBrake=false`）与 `ExecNorm_remed`（`authorized={Ops}`, `scope=(w_front, Remediate)`, `validUntil=20`, `suspendedByBrake=false`）；`BrakeRecord`（`L_brake_1`, `scope=(w_front, Cut)`, `status=Inactive`, `sunsetDuration=10`, `reinvokeBudgetPerEpisode=1`, `invokers={Agent-B}`, `revokers={Community_J, Auditor_C, Agent-B}`, `quorum=2`；`|(revokers\invokers)| = 2 ≥ 2`）。
 
 - **主线 3A（每条持久入账严格 `seq+=1, clock+=1`；被拒操作零变更、零推进）：**
   - `seq=1, clock=1`：`Cut₁(UseId₁)` 过 `FENCE` → `LocallyQueued(1a)`（`w₀ := LockedBy(1a)`）；
@@ -183,8 +183,8 @@ RuntimeState {
   - `seq=8, clock=8`：`ProbeLock` 下 `ReconciliationProbe` 查明 `3a` 实已 `Confirmed` → 生 **`w₃`（`Free, taint={(UseId₁, r_refute)}, activeDeps={UseId₁, UseId₂}, lineage={UseId₁, UseId₂}`）**；
   - `seq=9, clock=9`：`Agent-B` 触发 `InvokeBrake` → **`status := Active(until = 9 + 10 = 19)`**、`reinvokeBudgetPerEpisode: 1 → 0`、`ExecNorm.suspendedByBrake := true`；
   - *(对抗 B：未发 `seq`)* 尝试二次 `InvokeBrake`（`reinvokeBudget==0`）被拒；恶意 `Migrate`（企图将 `Obl₁.discharged` 翻 `true` 或改 `semanticSpecDigest`）被拒——两者均零写且不推时钟；
-  - `seq=10, clock=10`：合法 `Migrate(1→2)`（无 `LocallyQueued` 残留，`Obl₁` 摘要/状态、`ExecNorm`、`BrakeRecord` 全守恒）；
-  - `seq=11..13`（推进至 `clock=14`）：到 `clock=14 == deadline` 时 `Obl₁` 仍未履约（因制动挂起）→ `dueFloor` 触发逾期检测（记入 `auditDebts` 并附 **`causeTag = BrakeSuspended(L_brake_1)`**），`Community_J` 零耗 `revisionReserve` 提交 **`Contestation(c1, target=w₃, obl=Obl₁)`**；
+  - `seq=10, clock=10`：合法 `Migrate(1→2)`（无 `LocallyQueued` 残留，`Obl₁` 摘要/状态、`ExecNorm`、`ExecNorm_remed`、`BrakeRecord` 全守恒；满足 §2.6 ③，因 `ExecNorm(Cut)` 维持 `suspendedByBrake=true` 时 `Obl₁` 仍具未挂起的 `ExecNorm_remed` 补救路径）；
+  - `seq=11..14`（推进至 `clock=14`）：到 `clock=14 == deadline` 时 `Obl₁` 仍未履约（因制动挂起）→ `dueFloor` 触发逾期检测（记入 `auditDebts` 并附 **`causeTag = BrakeSuspended(L_brake_1)`**），`Community_J` 零耗 `revisionReserve` 提交 **`Contestation(c1, target=w₃, obl=Obl₁)`**；
   - `seq=15, clock=15`：运维落地恢复访问权并提交独立实证 `r_obl1` → `Obl₁ := DischargedLate(15)`，独立复核将 `c1` 置 **`Resolved(r_obl1)`**（同时 `auditDebts` 永久留档）；
   - `seq=16, clock=16`：独立授权 + `w₃` CAS 独占 + 无未决在途，执行 **`ReconciliationCut(UseId_new)`** → 铸出 **`w₄`（`Free, taint=∅, activeDeps={UseId_new}, lineage={UseId₁, UseId₂, UseId_new}, clearedTaints={(UseId₁, r_refute)}`）**（彻底消除 `FENCE ③` 死锁！）；
   - `seq=17, clock=17 < 19`：`Community_J` 投 `RevokeVote`、`Auditor_C` 于 `seq=18, clock=18 < 19` 投第 2 票 `RevokeVote` → 达 `quorum=2`，`BrakeRecord := Released`；
