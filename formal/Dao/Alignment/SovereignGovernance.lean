@@ -11,14 +11,15 @@ set_option genInjectivity false
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.{BrakeReview,ShengshengSkeleton}`
 ONLY, zero `.injEq` `propext` exemption, zero `Mathlib`, zero `Classical`, zero `sorry`)
 formalization upgrading V5 §2.5–§2.7 from finite state checks (`Exp C`) to universal
-reachability theorems and external clock fairness (`②-c`):
+reachability theorems, positive dependency registry (`②-a`), anti-replay (`②-b`),
+and external clock fairness (`②-c`):
 
 0. **Three-counter decoupling**:
    - trace step index `n : Nat` on `Run govProcess`,
    - internal committed state counter `seq` (incremented ONLY by committed internal transitions),
    - external host monotonic clock `.clockTick` (increments `clock` by `+1` with zero business/ledger write).
-1. **`clockPumpingImmunity`**: every rejected transition (`fenceReject`, `confirmReject`,
-   `invokeBrakeReject`, `migrateReject`) performs zero state write (`s' = s`); every internal
+1. **`clockPumpingImmunity`**: every rejected transition (`registerDepReject`, `fenceReject`,
+   `confirmReject`, `invokeBrakeReject`, `migrateReject`) performs zero state write (`s' = s`); every internal
    committed transition strictly preserves `clock' = clock ∧ seq' = seq + 1`; `.clockTick`
    strictly performs `clock' = clock + 1 ∧ seq' = seq` with zero ledger writes.
 2. **`lineageAuditMonotonicity`**: across all reachable `GovStep` traces, `lineageAncestry`,
@@ -39,7 +40,7 @@ reachability theorems and external clock fairness (`②-c`):
    including `SunsetRelease`, `Migrate`, `ReconciliationCut`, `InvokeBrake`, `RevokeVote`, `FENCE`,
    `clockTick`), `suspendedByBrake = true` is a `ViabilityKernel` invariant; ONLY `HumanReauthorize true`
    under `status ≠ .active ∧ Clean ∧ openContestations = []` can lift `suspendedByBrake` to `false`.
-   *(Note: `humanSig`, `independentAuth`, `receiptOk`, external physical clock fairness / queue
+   *(Note: `humanSig`, `independentAuth`, `ReceiptToken.attestedOk`, `registerAuth`, external physical clock fairness / queue
    starvation isolation, and out-of-band host tampering are outside the modeled transition alphabet.)*
 6. **`migrateConservation`** & **`linearizationIntegrity`**: committed `Migrate` preserves
    `obligations`, `execNorm`, `brake`, `openContestations`, and `auditDebts` identically within the
@@ -52,6 +53,14 @@ reachability theorems and external clock fairness (`②-c`):
    `fairClockSunsetInevitable`, `boundedFairSunsetDeadline`, `nonHumanInvokeBudgetBound`,
    `budgetExhaustedReleasedStaysReleased`, `dueFloorVsBrakeSuspensionObstruction`, and
    `tickProjectedClockUnitStep`.
+8. **②-a Positive Transitive Dependency Registry & ②-b Anti-Replay / Attempt Freshness**:
+   proves `registryAndReplayMonotonicity`, `positiveRegistryAndTransitiveRefutation`
+   (unregistered IDs cannot pass `v5FenceEnabled` or `reconciliationCut`; upstream `lateRefute`
+   transitively invalidates every registered downstream dependency across all reachable states),
+   and `attemptFreshnessAndReplayImmunity` (used attempt IDs are permanently non-reusable even
+   after abort/confirm/timeout; consumed `ReceiptToken`s are permanently non-replayable and
+   bound to `(attemptId, stageEpoch, deps, fenceSeq)` — with external cryptographic `attestedOk`
+   and `registerAuth` roots of trust explicitly scoped outside Lean per `DE-30`).
 -/
 
 namespace Dao.Alignment.SovereignGovernance
@@ -86,11 +95,24 @@ structure WorldNode where
   taintSet : List (Nat × Nat)
   clearedTaints : List (Nat × Nat)
 
+structure DepEntry where
+  depId : Nat
+  upstreamDeps : List Nat
+  attested : Bool
+
+structure ReceiptToken where
+  tokenAttemptId : Nat
+  tokenEpoch : Nat
+  tokenDeps : List Nat
+  tokenFenceSeq : Nat
+  attestedOk : Bool
+
 structure PendingAttempt where
   attemptId : Nat
   stageEpoch : Nat
   stage : AttemptStage
   deps : List Nat
+  fenceSeq : Nat
 
 structure ExecNormState where
   suspendedByBrake : Bool
@@ -111,6 +133,9 @@ structure ObligationItem where
 structure GovRuntimeState where
   worldFront : WorldNode
   pending : List PendingAttempt
+  depRegistry : List DepEntry
+  usedAttemptIds : List Nat
+  consumedReceipts : List ReceiptToken
   auditDebts : List (Nat × Nat)
   execNorm : ExecNormState
   brake : BrakeState
@@ -151,6 +176,23 @@ def natListEq : List Nat → List Nat → Bool
   | _ :: _, [] => false
   | x :: xs, y :: ys => Nat.beq x y && natListEq xs ys
 
+def boolEq : Bool → Bool → Bool
+  | true, true => true
+  | false, false => true
+  | true, false => false
+  | false, true => false
+
+def receiptTokenEq (a b : ReceiptToken) : Bool :=
+  Nat.beq a.tokenAttemptId b.tokenAttemptId &&
+  Nat.beq a.tokenEpoch b.tokenEpoch &&
+  natListEq a.tokenDeps b.tokenDeps &&
+  Nat.beq a.tokenFenceSeq b.tokenFenceSeq &&
+  boolEq a.attestedOk b.attestedOk
+
+def hasConsumedReceipt (tok : ReceiptToken) : List ReceiptToken → Bool
+  | [] => false
+  | r :: rs => if receiptTokenEq tok r then true else hasConsumedReceipt tok rs
+
 def pairHasFirst (u : Nat) : List (Nat × Nat) → Bool
   | [] => false
   | (x, _) :: rest => if Nat.beq u x then true else pairHasFirst u rest
@@ -161,6 +203,25 @@ def isTaintedDep (w : WorldNode) (u : Nat) : Bool :=
 def allUntaintedDeps (w : WorldNode) : List Nat → Bool
   | [] => true
   | u :: us => !(isTaintedDep w u) && allUntaintedDeps w us
+
+def allBool (p : Nat → Bool) : List Nat → Bool
+  | [] => true
+  | u :: us => p u && allBool p us
+
+def hasDepId (u : Nat) : List DepEntry → Bool
+  | [] => false
+  | e :: rest => if Nat.beq e.depId u then true else hasDepId u rest
+
+def depValid (w : WorldNode) : List DepEntry → Nat → Bool
+  | [], _ => false
+  | e :: rest, u =>
+    if Nat.beq e.depId u then
+      e.attested && !(isTaintedDep w u) && allBool (depValid w rest) e.upstreamDeps
+    else
+      depValid w rest u
+
+def allValidDeps (reg : List DepEntry) (w : WorldNode) (xs : List Nat) : Bool :=
+  allBool (depValid w reg) xs
 
 def isDispatchedStage : AttemptStage → Bool
   | .locallyQueued => false
@@ -197,13 +258,14 @@ def hasMatchingDispatch (attemptId stageEpoch : Nat) : List PendingAttempt → B
     then true
     else hasMatchingDispatch attemptId stageEpoch ps
 
-def hasMatchingConfirm (attemptId stageEpoch : Nat) (deps : List Nat) : List PendingAttempt → Bool
+def hasMatchingConfirm (attemptId stageEpoch fenceSeq : Nat) (deps : List Nat) :
+    List PendingAttempt → Bool
   | [] => false
   | p :: ps =>
     if Nat.beq p.attemptId attemptId && isDispatchedStage p.stage &&
-       Nat.beq p.stageEpoch stageEpoch && natListEq p.deps deps
+       Nat.beq p.stageEpoch stageEpoch && Nat.beq p.fenceSeq fenceSeq && natListEq p.deps deps
     then true
-    else hasMatchingConfirm attemptId stageEpoch deps ps
+    else hasMatchingConfirm attemptId stageEpoch fenceSeq deps ps
 
 def hasMatchingIndeterminate (attemptId stageEpoch : Nat) (deps : List Nat) :
     List PendingAttempt → Bool
@@ -217,14 +279,35 @@ def hasMatchingIndeterminate (attemptId stageEpoch : Nat) (deps : List Nat) :
 def isCleanWorld (w : WorldNode) : Bool :=
   isFree w.availability && w.taintSet.isEmpty && allUntaintedDeps w w.activeDeps
 
+def isCleanState (s : GovRuntimeState) : Bool :=
+  isCleanWorld s.worldFront && allValidDeps s.depRegistry s.worldFront s.worldFront.activeDeps
+
 def dispatchAuthorized (s : GovRuntimeState) (attemptId : Nat) (deps : List Nat) : Bool :=
   isLockedBy attemptId s.worldFront.availability &&
   s.worldFront.taintSet.isEmpty &&
-  allUntaintedDeps s.worldFront s.worldFront.activeDeps &&
-  allUntaintedDeps s.worldFront deps &&
+  allValidDeps s.depRegistry s.worldFront s.worldFront.activeDeps &&
+  allValidDeps s.depRegistry s.worldFront deps &&
   !(s.execNorm.suspendedByBrake) &&
   !(isActiveBrake s.brake.status) &&
   Nat.blt s.clock s.execNorm.validUntil
+
+def registerEligible (s : GovRuntimeState) (depId : Nat) (upstreamDeps : List Nat)
+    (registerAuth : Bool) : Bool :=
+  registerAuth &&
+  !(hasDepId depId s.depRegistry) &&
+  !(isTaintedDep s.worldFront depId) &&
+  allValidDeps s.depRegistry s.worldFront upstreamDeps
+
+def confirmEligible (s : GovRuntimeState) (attemptId : Nat) (deps : List Nat)
+    (receipt : ReceiptToken) : Bool :=
+  receipt.attestedOk &&
+  Nat.beq receipt.tokenAttemptId attemptId &&
+  Nat.beq receipt.tokenEpoch s.stageEpoch &&
+  natListEq receipt.tokenDeps deps &&
+  !(hasConsumedReceipt receipt s.consumedReceipts) &&
+  isLockedBy attemptId s.worldFront.availability &&
+  allValidDeps s.depRegistry s.worldFront deps &&
+  hasMatchingConfirm attemptId s.stageEpoch receipt.tokenFenceSeq deps s.pending
 
 def containsNat (k : Nat) : List Nat → Bool
   | [] => false
@@ -242,6 +325,7 @@ theorem listSubsetTrans {α : Type} {xs ys zs : List α}
 
 def v5FenceEnabled (s : GovRuntimeState) : Bool :=
   isCleanWorld s.worldFront &&
+  allValidDeps s.depRegistry s.worldFront s.worldFront.activeDeps &&
   !(s.execNorm.suspendedByBrake) &&
   !(isActiveBrake s.brake.status) &&
   Nat.blt s.clock s.execNorm.validUntil
@@ -252,13 +336,15 @@ def naiveLineageFenceEnabled (s : GovRuntimeState) (uBad : Nat) : Bool :=
 /-! ## 2. Transition Relation `GovAction` / `govProcess` -/
 
 inductive GovAction where
+  | registerDep (depId : Nat) (upstreamDeps : List Nat) (registerAuth : Bool)
+  | registerDepReject (depId : Nat) (upstreamDeps : List Nat) (registerAuth : Bool)
   | fenceCommit (attemptId : Nat) (deps : List Nat)
   | fenceReject
   | abortLocalQueue (attemptId : Nat)
   | dispatchToHost (attemptId : Nat)
   | dispatchTimeout (attemptId : Nat)
-  | confirmAttempt (attemptId : Nat) (deps : List Nat) (receiptOk : Bool)
-  | confirmReject (attemptId : Nat) (deps : List Nat) (receiptOk : Bool)
+  | confirmAttempt (attemptId : Nat) (deps : List Nat) (receipt : ReceiptToken)
+  | confirmReject (attemptId : Nat) (deps : List Nat) (receipt : ReceiptToken)
   | resolveUncertain (attemptId : Nat) (deps : List Nat) (hostConfirmed : Bool) (probeAuth : Bool)
   | lateRefute (useId receiptId : Nat)
   | reconciliationCut (newUseId : Nat) (independentAuth : Bool)
@@ -273,6 +359,8 @@ inductive GovAction where
   | clockTick
 
 def isClockTickAction : GovAction → Bool
+  | .registerDep _ _ _ => false
+  | .registerDepReject _ _ _ => false
   | .fenceCommit _ _ => false
   | .fenceReject => false
   | .abortLocalQueue _ => false
@@ -294,6 +382,8 @@ def isClockTickAction : GovAction → Bool
   | .clockTick => true
 
 def isRejectedAction : GovAction → Bool
+  | .registerDep _ _ _ => false
+  | .registerDepReject _ _ _ => true
   | .fenceCommit _ _ => false
   | .fenceReject => true
   | .abortLocalQueue _ => false
@@ -315,6 +405,8 @@ def isRejectedAction : GovAction → Bool
   | .clockTick => false
 
 def isNonHumanAction : GovAction → Bool
+  | .registerDep _ _ _ => true
+  | .registerDepReject _ _ _ => true
   | .fenceCommit _ _ => true
   | .fenceReject => true
   | .abortLocalQueue _ => true
@@ -360,10 +452,18 @@ def amendOblList (oblId newDigest newDeadline : Nat) :
 strict decoupling of internal `seq` from external monotonic `.clockTick`. -/
 def govStep (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeState) : Prop :=
   match a with
+  | .registerDep depId upstreamDeps registerAuth =>
+    registerEligible s depId upstreamDeps registerAuth = true ∧
+    s' = { s with
+      depRegistry := { depId := depId, upstreamDeps := upstreamDeps, attested := true } :: s.depRegistry
+      seq := s.seq + 1 }
+  | .registerDepReject depId upstreamDeps registerAuth =>
+    registerEligible s depId upstreamDeps registerAuth = false ∧ s' = s
   | .fenceCommit attemptId deps =>
     v5FenceEnabled s = true ∧
-    allUntaintedDeps s.worldFront deps = true ∧
+    allValidDeps s.depRegistry s.worldFront deps = true ∧
     hasAttemptId attemptId s.pending = false ∧
+    containsNat attemptId s.usedAttemptIds = false ∧
     s' = { s with
       worldFront := { s.worldFront with
         availability := .lockedBy attemptId
@@ -373,7 +473,9 @@ def govStep (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeState) : Prop 
         stageEpoch := s.stageEpoch
         stage := .locallyQueued
         deps := deps
+        fenceSeq := s.seq
       }]
+      usedAttemptIds := s.usedAttemptIds ++ [attemptId]
       seq := s.seq + 1 }
   | .fenceReject =>
     v5FenceEnabled s = false ∧ s' = s
@@ -398,23 +500,18 @@ def govStep (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeState) : Prop 
       worldFront := { s.worldFront with availability := .uncertain attemptId }
       pending := setAttemptStage attemptId .indeterminate s.pending
       seq := s.seq + 1 }
-  | .confirmAttempt attemptId deps receiptOk =>
-    receiptOk = true ∧
-    isLockedBy attemptId s.worldFront.availability = true ∧
-    allUntaintedDeps s.worldFront deps = true ∧
-    hasMatchingConfirm attemptId s.stageEpoch deps s.pending = true ∧
+  | .confirmAttempt attemptId deps receipt =>
+    confirmEligible s attemptId deps receipt = true ∧
     s' = { s with
       worldFront := { s.worldFront with
         availability := .free
         activeDeps := deps
         lineageAncestry := s.worldFront.lineageAncestry ++ deps }
       pending := dropAttempt attemptId s.pending
+      consumedReceipts := s.consumedReceipts ++ [receipt]
       seq := s.seq + 1 }
-  | .confirmReject attemptId deps receiptOk =>
-    (receiptOk = false ∨
-     isLockedBy attemptId s.worldFront.availability = false ∨
-     allUntaintedDeps s.worldFront deps = false ∨
-     hasMatchingConfirm attemptId s.stageEpoch deps s.pending = false) ∧
+  | .confirmReject attemptId deps receipt =>
+    confirmEligible s attemptId deps receipt = false ∧
     s' = s
   | .resolveUncertain attemptId deps hostConfirmed probeAuth =>
     probeAuth = true ∧
@@ -438,7 +535,7 @@ def govStep (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeState) : Prop 
   | .reconciliationCut newUseId independentAuth =>
     independentAuth = true ∧
     noUnresolvedPending s.pending = true ∧
-    isTaintedDep s.worldFront newUseId = false ∧
+    depValid s.worldFront s.depRegistry newUseId = true ∧
     s' = { s with
       worldFront := {
         availability := .free
@@ -471,7 +568,7 @@ def govStep (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeState) : Prop 
   | .humanReauthorize humanSig =>
     humanSig = true ∧
     isActiveBrake s.brake.status = false ∧
-    isCleanWorld s.worldFront = true ∧
+    isCleanState s = true ∧
     s.openContestations.isEmpty = true ∧
     s' = { s with
       execNorm := { s.execNorm with suspendedByBrake := false }
@@ -513,8 +610,14 @@ theorem clockPumpingImmunity (s : GovRuntimeState) (a : GovAction) (s' : GovRunt
     (isClockTickAction a = true →
       s' = { s with clock := s.clock + 1 } ∧ s'.clock = s.clock + 1 ∧ s'.seq = s.seq) := by
   cases a with
+  | registerDep _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun h => Bool.noConfusion h, fun _ => ⟨rfl, rfl⟩, fun h => Bool.noConfusion h⟩
+  | registerDepReject _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ => ⟨rfl, rfl, rfl⟩, fun ⟨h, _⟩ => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
   | fenceCommit _ _ =>
-    rcases hStep with ⟨_, _, _, rfl⟩
+    rcases hStep with ⟨_, _, _, _, rfl⟩
     exact ⟨fun h => Bool.noConfusion h, fun _ => ⟨rfl, rfl⟩, fun h => Bool.noConfusion h⟩
   | fenceReject =>
     rcases hStep with ⟨_, rfl⟩
@@ -529,7 +632,7 @@ theorem clockPumpingImmunity (s : GovRuntimeState) (a : GovAction) (s' : GovRunt
     rcases hStep with ⟨_, _, rfl⟩
     exact ⟨fun h => Bool.noConfusion h, fun _ => ⟨rfl, rfl⟩, fun h => Bool.noConfusion h⟩
   | confirmAttempt _ _ _ =>
-    rcases hStep with ⟨_, _, _, _, rfl⟩
+    rcases hStep with ⟨_, rfl⟩
     exact ⟨fun h => Bool.noConfusion h, fun _ => ⟨rfl, rfl⟩, fun h => Bool.noConfusion h⟩
   | confirmReject _ _ _ =>
     rcases hStep with ⟨_, rfl⟩
@@ -596,8 +699,14 @@ private theorem govStepAppendOnly (y z : GovRuntimeState) (a : GovAction)
     listSubset y.worldFront.clearedTaints z.worldFront.clearedTaints ∧
     listSubset y.auditDebts z.auditDebts := by
   cases a with
+  | registerDep _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨listSubsetRefl _, listSubsetRefl _, listSubsetRefl _⟩
+  | registerDepReject _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨listSubsetRefl _, listSubsetRefl _, listSubsetRefl _⟩
   | fenceCommit _ _ =>
-    rcases hStep with ⟨_, _, _, rfl⟩
+    rcases hStep with ⟨_, _, _, _, rfl⟩
     exact ⟨fun _ h => memAppendLeft h, listSubsetRefl _, listSubsetRefl _⟩
   | fenceReject =>
     rcases hStep with ⟨_, rfl⟩
@@ -612,7 +721,7 @@ private theorem govStepAppendOnly (y z : GovRuntimeState) (a : GovAction)
     rcases hStep with ⟨_, _, rfl⟩
     exact ⟨listSubsetRefl _, listSubsetRefl _, listSubsetRefl _⟩
   | confirmAttempt _ _ _ =>
-    rcases hStep with ⟨_, _, _, _, rfl⟩
+    rcases hStep with ⟨_, rfl⟩
     exact ⟨fun _ h => memAppendLeft h, listSubsetRefl _, listSubsetRefl _⟩
   | confirmReject _ _ _ =>
     rcases hStep with ⟨_, rfl⟩
@@ -705,6 +814,157 @@ theorem containsNatOfMem (k : Nat) (xs : List Nat) (h : k ∈ xs) : containsNat 
       | true => rfl
       | false => exact ih hIn
 
+private theorem boolAndLeft : ∀ {a b : Bool}, (a && b) = true → a = true
+  | true, _, _ => rfl
+  | false, _, h => Bool.noConfusion h
+
+private theorem boolAndRight : ∀ {a b : Bool}, (a && b) = true → b = true
+  | true, true, _ => rfl
+  | true, false, h => Bool.noConfusion h
+  | false, _, h => Bool.noConfusion h
+
+private theorem boolEqRefl : ∀ b : Bool, boolEq b b = true
+  | true => rfl
+  | false => rfl
+
+private theorem eqOfNatListEqTrue : ∀ {xs ys : List Nat}, natListEq xs ys = true → xs = ys
+  | [], [], _ => rfl
+  | [], _ :: _, h => Bool.noConfusion h
+  | _ :: _, [], h => Bool.noConfusion h
+  | x :: xs, y :: ys, h => by
+    dsimp [natListEq] at h
+    have hx : x = y := eqOfBeqTrue (boolAndLeft h)
+    have hxs : xs = ys := eqOfNatListEqTrue (boolAndRight h)
+    subst hx
+    exact congrArg (List.cons x) hxs
+
+private theorem receiptTokenEqRefl (tok : ReceiptToken) : receiptTokenEq tok tok = true := by
+  dsimp [receiptTokenEq]
+  rw [beqSelf tok.tokenAttemptId, beqSelf tok.tokenEpoch,
+      beqSelf tok.tokenFenceSeq, boolEqRefl tok.attestedOk]
+  have hL : natListEq tok.tokenDeps tok.tokenDeps = true := by
+    induction tok.tokenDeps with
+    | nil => rfl
+    | cons d rest ih =>
+      dsimp [natListEq]
+      rw [beqSelf d, ih]
+      rfl
+  rw [hL]
+  rfl
+
+private theorem hasConsumedReceiptOfMem {tok : ReceiptToken} :
+    ∀ {xs : List ReceiptToken}, tok ∈ xs → hasConsumedReceipt tok xs = true
+  | [], h => nomatch h
+  | x :: _, h => by
+    cases h with
+    | head =>
+      unfold hasConsumedReceipt
+      rw [receiptTokenEqRefl tok]
+      rfl
+    | tail _ hIn =>
+      unfold hasConsumedReceipt
+      cases receiptTokenEq tok x with
+      | true => rfl
+      | false => exact hasConsumedReceiptOfMem hIn
+
+private theorem allBoolFalseOfMem {p : Nat → Bool} {x : Nat} (hx : p x = false) :
+    ∀ {xs : List Nat}, x ∈ xs → allBool p xs = false
+  | [], h => nomatch h
+  | y :: _, h => by
+    cases h with
+    | head =>
+      unfold allBool
+      rw [hx]
+      rfl
+    | tail _ hIn =>
+      unfold allBool
+      cases p y with
+      | true => exact allBoolFalseOfMem hx hIn
+      | false => rfl
+
+private theorem allBoolEqOnMem {p q : Nat → Bool} :
+    ∀ {xs : List Nat}, (∀ d, d ∈ xs → p d = q d) → allBool p xs = allBool q xs
+  | [], _ => rfl
+  | x :: xs, h => by
+    dsimp [allBool]
+    rw [h x (List.Mem.head _), allBoolEqOnMem (fun d hd => h d (List.Mem.tail _ hd))]
+
+inductive DepDependsOn : List DepEntry → Nat → Nat → Prop
+  | self (reg : List DepEntry) (u : Nat) : DepDependsOn reg u u
+  | skip (e : DepEntry) (rest : List DepEntry) (u x : Nat) :
+    u ≠ e.depId → DepDependsOn rest u x → DepDependsOn (e :: rest) u x
+  | step (e : DepEntry) (rest : List DepEntry) (u d x : Nat) :
+    u = e.depId → d ∈ e.upstreamDeps → DepDependsOn rest d x → DepDependsOn (e :: rest) u x
+
+private theorem depValidFalseOfTainted (w : WorldNode) :
+    ∀ (reg : List DepEntry) (x : Nat), isTaintedDep w x = true → depValid w reg x = false
+  | [], _, _ => rfl
+  | e :: rest, x, hT => by
+    dsimp [depValid]
+    cases hEq : Nat.beq e.depId x with
+    | true =>
+      rw [hT]
+      cases e.attested <;> cases allBool (depValid w rest) e.upstreamDeps <;> rfl
+    | false =>
+      exact depValidFalseOfTainted w rest x hT
+
+private theorem depValidFalseOfDepDependsOnTainted {w : WorldNode} {reg : List DepEntry}
+    {u x : Nat} (hDep : DepDependsOn reg u x) (hT : isTaintedDep w x = true) :
+    depValid w reg u = false := by
+  induction hDep with
+  | self reg' x' => exact depValidFalseOfTainted w reg' x' hT
+  | skip e rest u' x' hNe _ ih =>
+    dsimp [depValid]
+    cases hEq : Nat.beq e.depId u' with
+    | true => exact False.elim (hNe (eqOfBeqTrue hEq).symm)
+    | false => exact ih hT
+  | step e rest u' d x' hEq hMem _ ih =>
+    dsimp [depValid]
+    rw [hEq, beqSelf]
+    have hSub : allBool (depValid w rest) e.upstreamDeps = false :=
+      allBoolFalseOfMem (ih hT) hMem
+    rw [hSub]
+    cases e.attested <;> cases !(isTaintedDep w e.depId) <;> rfl
+
+private theorem depValidPreservedOfNotDependsOn {w₁ w₂ : WorldNode} {uBad : Nat}
+    (hDiff : ∀ x, isTaintedDep w₂ x = true → isTaintedDep w₁ x = true ∨ x = uBad)
+    (hMono : ∀ x, isTaintedDep w₁ x = true → isTaintedDep w₂ x = true) :
+    ∀ (reg : List DepEntry) (u : Nat), ¬ DepDependsOn reg u uBad →
+      depValid w₂ reg u = depValid w₁ reg u
+  | [], _, _ => rfl
+  | e :: rest, u, hNot => by
+    dsimp [depValid]
+    cases hEq : Nat.beq e.depId u with
+    | true =>
+      have hEu : e.depId = u := eqOfBeqTrue hEq
+      have hNotBad : u ≠ uBad := fun hu => hNot (hu ▸ DepDependsOn.self (e :: rest) u)
+      have hTaintEq : isTaintedDep w₂ u = isTaintedDep w₁ u := by
+        cases h1 : isTaintedDep w₁ u with
+        | true => rw [hMono u h1]
+        | false =>
+          cases h2 : isTaintedDep w₂ u with
+          | false => rfl
+          | true =>
+            rcases hDiff u h2 with hTrue | hEqBad
+            · rw [h1] at hTrue; exact Bool.noConfusion hTrue
+            · exact False.elim (hNotBad hEqBad)
+      have hUpEq : allBool (depValid w₂ rest) e.upstreamDeps =
+          allBool (depValid w₁ rest) e.upstreamDeps := by
+        refine allBoolEqOnMem (fun d hd => ?_)
+        refine depValidPreservedOfNotDependsOn hDiff hMono rest d ?_
+        intro hDepRest
+        exact hNot (DepDependsOn.step e rest u d uBad hEu.symm hd hDepRest)
+      change (e.attested && !isTaintedDep w₂ u && allBool (depValid w₂ rest) e.upstreamDeps) =
+        (e.attested && !isTaintedDep w₁ u && allBool (depValid w₁ rest) e.upstreamDeps)
+      rw [hTaintEq, hUpEq]
+    | false =>
+      have hNe : u ≠ e.depId := fun h => by
+        rw [h, beqSelf] at hEq
+        exact Bool.noConfusion hEq
+      refine depValidPreservedOfNotDependsOn hDiff hMono rest u ?_
+      intro hDepRest
+      exact hNot (DepDependsOn.skip e rest u uBad hNe hDepRest)
+
 private theorem pairHasFirstOfMem {u r : Nat} :
     ∀ {xs : List (Nat × Nat)}, (u, r) ∈ xs → pairHasFirst u xs = true
   | [], h => nomatch h
@@ -761,12 +1021,14 @@ private theorem govStepTaintUnion {u r : Nat} {y z : GovRuntimeState} {a : GovAc
     (hIn : (u, r) ∈ y.worldFront.taintSet ∨ (u, r) ∈ y.worldFront.clearedTaints) :
     (u, r) ∈ z.worldFront.taintSet ∨ (u, r) ∈ z.worldFront.clearedTaints := by
   cases a with
-  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact hIn
+  | registerDep _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hIn
+  | registerDepReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hIn
+  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact hIn
   | fenceReject => rcases hStep with ⟨_, rfl⟩; exact hIn
   | abortLocalQueue _ => rcases hStep with ⟨_, _, rfl⟩; exact hIn
   | dispatchToHost _ => rcases hStep with ⟨_, rfl⟩; exact hIn
   | dispatchTimeout _ => rcases hStep with ⟨_, _, rfl⟩; exact hIn
-  | confirmAttempt _ _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact hIn
+  | confirmAttempt _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hIn
   | confirmReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hIn
   | resolveUncertain _ _ _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact hIn
   | lateRefute _ _ =>
@@ -800,13 +1062,14 @@ private theorem taintUnionTraceMonotonicity {u r : Nat} {s₀ s : GovRuntimeStat
 /-- **3. `reconciliationDeadlockSeparation`:**
 (a) If `FENCE` naively checks `lineageAncestry`, then once `uBad ∈ s.worldFront.lineageAncestry`,
     `naiveLineageFenceEnabled s' uBad` stays `false` along EVERY reachable continuation `s'`;
-(b) Under V5's ledger-relative `activeDeps` guard, once `lateRefute uBad r` produces `s₁`:
-    `reconciliationCut uBad true` is blocked at `s₁`, AND along EVERY reachable state `s'` from
-    `s₁`, any node keeping `uBad ∈ s'.worldFront.activeDeps` has `v5FenceEnabled s' = false`;
-(c) Replacing `uBad` with an untainted candidate `newUse ≠ uBad` (`isTaintedDep s.worldFront newUse = false`)
+(b) Under V5's positive registry + ledger-relative `activeDeps` guard, once `lateRefute uBad r`
+    produces `s₁`: `reconciliationCut uBad true` is blocked at `s₁`, AND along EVERY reachable
+    state `s'` from `s₁`, any node keeping `uBad ∈ s'.worldFront.activeDeps` has `v5FenceEnabled s' = false`;
+(c) Replacing `uBad` with a positively valid candidate `newUse` that has NO transitive dependency
+    on `uBad` (`depValid s.worldFront s.depRegistry newUse = true ∧ ¬ DepDependsOn s.depRegistry newUse uBad`)
     succeeds cleanly via `lateRefute uBad r` → `reconciliationCut newUse true`, reaching `s₂` where
     `v5FenceEnabled s₂ = true`, `uBad ∈ s₂.worldFront.lineageAncestry`,
-    `(uBad, r) ∈ s₂.worldFront.clearedTaints`, and `allUntaintedDeps s₂.worldFront s₂.worldFront.activeDeps = true`. -/
+    `(uBad, r) ∈ s₂.worldFront.clearedTaints`, and `allValidDeps s₂.depRegistry s₂.worldFront s₂.worldFront.activeDeps = true`. -/
 theorem reconciliationDeadlockSeparation (s : GovRuntimeState) (uBad r newUse : Nat) :
     (uBad ∈ s.worldFront.lineageAncestry →
       ∀ s', Reach govProcess s s' → naiveLineageFenceEnabled s' uBad = false) ∧
@@ -816,14 +1079,15 @@ theorem reconciliationDeadlockSeparation (s : GovRuntimeState) (uBad r newUse : 
         v5FenceEnabled s' = false)) ∧
     (s.pending = [] → s.execNorm.suspendedByBrake = false →
       isActiveBrake s.brake.status = false → s.clock < s.execNorm.validUntil →
-      uBad ∈ s.worldFront.lineageAncestry → s.worldFront.taintSet = [] →
-      isTaintedDep s.worldFront newUse = false → newUse ≠ uBad →
+      uBad ∈ s.worldFront.lineageAncestry →
+      depValid s.worldFront s.depRegistry newUse = true →
+      ¬ DepDependsOn s.depRegistry newUse uBad →
       ∃ s₁ s₂, govProcess.step s (.lateRefute uBad r) s₁ ∧
                govProcess.step s₁ (.reconciliationCut newUse true) s₂ ∧
                v5FenceEnabled s₂ = true ∧
                uBad ∈ s₂.worldFront.lineageAncestry ∧
                (uBad, r) ∈ s₂.worldFront.clearedTaints ∧
-               allUntaintedDeps s₂.worldFront s₂.worldFront.activeDeps = true) := by
+               allValidDeps s₂.depRegistry s₂.worldFront s₂.worldFront.activeDeps = true) := by
   refine ⟨?_, ?_, ?_⟩
   · intro hIn s' hReach
     have hSub := (lineageAuditMonotonicity hReach).1 uBad hIn
@@ -835,10 +1099,16 @@ theorem reconciliationDeadlockSeparation (s : GovRuntimeState) (uBad r newUse : 
     have hMemT : (uBad, r) ∈ (s.worldFront.taintSet ++ [(uBad, r)]) :=
       memAppendRight _ (List.Mem.head _)
     refine ⟨?_, ?_⟩
-    · rintro ⟨s₂, _, _, hUntainted, _⟩
-      dsimp [isTaintedDep] at hUntainted
-      rw [pairHasFirstOfMem hMemT] at hUntainted
-      exact False.elim (Bool.noConfusion hUntainted)
+    · rintro ⟨s₂, _, _, hDepOk, _⟩
+      have hTaint : isTaintedDep
+          { s.worldFront with taintSet := s.worldFront.taintSet ++ [(uBad, r)] } uBad = true := by
+        unfold isTaintedDep
+        rw [pairHasFirstOfMem hMemT]
+        rfl
+      have hFalse := depValidFalseOfTainted
+        { s.worldFront with taintSet := s.worldFront.taintSet ++ [(uBad, r)] } s.depRegistry uBad hTaint
+      rw [hFalse] at hDepOk
+      exact Bool.noConfusion hDepOk
     · intro s' hReach hActive
       obtain ⟨as, tr⟩ := hReach
       have hU := taintUnionTraceMonotonicity tr (Or.inl hMemT)
@@ -851,15 +1121,7 @@ theorem reconciliationDeadlockSeparation (s : GovRuntimeState) (uBad r newUse : 
       unfold v5FenceEnabled isCleanWorld
       rw [hAllFalse]
       cases isFree s'.worldFront.availability <;> cases s'.worldFront.taintSet.isEmpty <;> rfl
-  · intro hPend hSusp hBrk hValid hAnc hTaintEmpty hCleanNew hNe
-    dsimp [isTaintedDep] at hCleanNew
-    have hClearedNew : pairHasFirst newUse s.worldFront.clearedTaints = false := by
-      cases hC : pairHasFirst newUse s.worldFront.clearedTaints with
-      | false => rfl
-      | true =>
-        rw [hC] at hCleanNew
-        cases hT : pairHasFirst newUse s.worldFront.taintSet <;>
-          rw [hT] at hCleanNew <;> exact Bool.noConfusion hCleanNew
+  · intro hPend hSusp hBrk hValid hAnc hRegNew hNoDep
     let s₁ : GovRuntimeState := {
       s with
       worldFront := { s.worldFront with taintSet := s.worldFront.taintSet ++ [(uBad, r)] }
@@ -877,36 +1139,136 @@ theorem reconciliationDeadlockSeparation (s : GovRuntimeState) (uBad r newUse : 
       }
       seq := s₁.seq + 1
     }
-    have hS1NotTainted : isTaintedDep s₁.worldFront newUse = false := by
-      dsimp [isTaintedDep, s₁]
-      rw [hTaintEmpty]
-      have h1 : pairHasFirst newUse ([] ++ [(uBad, r)]) = false :=
-        pairHasFirstAppendFalse hNe rfl
-      rw [h1, hClearedNew]
-      rfl
-    have hS2NotTainted : isTaintedDep s₂.worldFront newUse = false := by
-      dsimp [isTaintedDep, s₂, s₁]
-      rw [hTaintEmpty]
-      have h2 : pairHasFirst newUse (s.worldFront.clearedTaints ++ ([] ++ [(uBad, r)])) = false :=
-        pairHasFirstAppendFalse hNe hClearedNew
-      rw [h2]
-      rfl
-    have hS2Untainted : allUntaintedDeps s₂.worldFront s₂.worldFront.activeDeps = true := by
-      dsimp [allUntaintedDeps, s₂]
-      rw [hS2NotTainted]
+    have hDiff1 : ∀ x, isTaintedDep s₁.worldFront x = true →
+        isTaintedDep s.worldFront x = true ∨ x = uBad := by
+      intro x hx
+      dsimp [isTaintedDep, s₁] at hx ⊢
+      cases hC : pairHasFirst x s.worldFront.clearedTaints with
+      | true => rw [hC] at hx; exact Or.inl (by cases pairHasFirst x s.worldFront.taintSet <;> rfl)
+      | false =>
+        rw [hC] at hx
+        have hP : pairHasFirst x (s.worldFront.taintSet ++ [(uBad, r)]) = true := by
+          cases hQ : pairHasFirst x (s.worldFront.taintSet ++ [(uBad, r)]) with
+          | true => rfl
+          | false => rw [hQ] at hx; exact Bool.noConfusion hx
+        cases hOld : pairHasFirst x s.worldFront.taintSet with
+        | true => exact Or.inl rfl
+        | false =>
+          cases hNe : Nat.beq x uBad with
+          | true => exact Or.inr (eqOfBeqTrue hNe)
+          | false =>
+            have hF := pairHasFirstAppendFalse (u := x) (x := uBad) (r := r)
+              (fun h => by rw [h, beqSelf] at hNe; exact Bool.noConfusion hNe) hOld
+            rw [hF] at hP
+            exact Bool.noConfusion hP
+    have hMono1 : ∀ x, isTaintedDep s.worldFront x = true → isTaintedDep s₁.worldFront x = true := by
+      intro x hx
+      dsimp [isTaintedDep, s₁] at hx ⊢
+      cases hT : pairHasFirst x s.worldFront.taintSet with
+      | true =>
+        have hAppend : ∀ xs : List (Nat × Nat), pairHasFirst x xs = true →
+            pairHasFirst x (xs ++ [(uBad, r)]) = true := by
+          intro xs hxs
+          induction xs with
+          | nil => cases hxs
+          | cons hd tl ih =>
+            dsimp [pairHasFirst] at hxs ⊢
+            cases hEq : Nat.beq x hd.1 with
+            | true => rfl
+            | false => rw [hEq] at hxs; exact ih hxs
+        rw [hAppend _ hT]; rfl
+      | false =>
+        rw [hT] at hx
+        have hClr : pairHasFirst x s.worldFront.clearedTaints = true := hx
+        rw [hClr]
+        cases pairHasFirst x (s.worldFront.taintSet ++ [(uBad, r)]) <;> rfl
+    have hS1DepValid : depValid s₁.worldFront s₁.depRegistry newUse = true := by
+      dsimp [s₁]
+      rw [depValidPreservedOfNotDependsOn hDiff1 hMono1 s.depRegistry newUse hNoDep]
+      exact hRegNew
+    have hDiff2 : ∀ x, isTaintedDep s₂.worldFront x = true →
+        isTaintedDep s.worldFront x = true ∨ x = uBad := by
+      intro x hx
+      dsimp [isTaintedDep, s₂, s₁] at hx ⊢
+      have hP : pairHasFirst x (s.worldFront.clearedTaints ++ (s.worldFront.taintSet ++ [(uBad, r)])) = true := by
+        cases hQ : pairHasFirst x (s.worldFront.clearedTaints ++ (s.worldFront.taintSet ++ [(uBad, r)])) with
+        | true => rfl
+        | false => rw [hQ] at hx; exact Bool.noConfusion hx
+      have hSplit : ∀ xs ys : List (Nat × Nat), pairHasFirst x (xs ++ ys) = true →
+          pairHasFirst x xs = true ∨ pairHasFirst x ys = true := by
+        intro xs ys hxy
+        induction xs with
+        | nil => exact Or.inr hxy
+        | cons hd tl ih =>
+          dsimp [pairHasFirst] at hxy ⊢
+          cases hEq : Nat.beq x hd.1 with
+          | true => exact Or.inl rfl
+          | false => rw [hEq] at hxy; exact ih hxy
+      rcases hSplit _ _ hP with hC | hTR
+      · exact Or.inl (by rw [hC]; cases pairHasFirst x s.worldFront.taintSet <;> rfl)
+      · rcases hSplit _ _ hTR with hT | hUnit
+        · exact Or.inl (by rw [hT]; rfl)
+        · dsimp [pairHasFirst] at hUnit
+          cases hEq : Nat.beq x uBad with
+          | true => exact Or.inr (eqOfBeqTrue hEq)
+          | false => rw [hEq] at hUnit; exact Bool.noConfusion hUnit
+    have hMono2 : ∀ x, isTaintedDep s.worldFront x = true → isTaintedDep s₂.worldFront x = true := by
+      intro x hx
+      have hInAppL : ∀ xs ys : List (Nat × Nat), pairHasFirst x xs = true →
+          pairHasFirst x (xs ++ ys) = true := by
+        intro xs ys hxs
+        induction xs with
+        | nil => cases hxs
+        | cons hd tl ih =>
+          dsimp [pairHasFirst] at hxs ⊢
+          cases hEq : Nat.beq x hd.1 with
+          | true => rfl
+          | false => rw [hEq] at hxs; exact ih hxs
+      have hInAppR : ∀ xs ys : List (Nat × Nat), pairHasFirst x ys = true →
+          pairHasFirst x (xs ++ ys) = true := by
+        intro xs ys hys
+        induction xs with
+        | nil => exact hys
+        | cons hd _ ih =>
+          dsimp [pairHasFirst]
+          cases Nat.beq x hd.1 with
+          | true => rfl
+          | false => exact ih
+      dsimp [isTaintedDep, s₂, s₁] at hx ⊢
+      cases hT : pairHasFirst x s.worldFront.taintSet with
+      | true =>
+        have h1 := hInAppR s.worldFront.clearedTaints (s.worldFront.taintSet ++ [(uBad, r)])
+          (hInAppL s.worldFront.taintSet [(uBad, r)] hT)
+        rw [h1]; rfl
+      | false =>
+        rw [hT] at hx
+        have h1 := hInAppL s.worldFront.clearedTaints (s.worldFront.taintSet ++ [(uBad, r)]) hx
+        rw [h1]; rfl
+    have hS2DepValid : depValid s₂.worldFront s₂.depRegistry newUse = true := by
+      dsimp [s₂]
+      rw [depValidPreservedOfNotDependsOn hDiff2 hMono2 s.depRegistry newUse hNoDep]
+      exact hRegNew
+    have hS2Untainted : isTaintedDep s₂.worldFront newUse = false := by
+      cases hTu : isTaintedDep s₂.worldFront newUse with
+      | false => rfl
+      | true =>
+        rw [depValidFalseOfTainted s₂.worldFront s₂.depRegistry newUse hTu] at hS2DepValid
+        exact Bool.noConfusion hS2DepValid
+    have hS2ValidAll : allValidDeps s₂.depRegistry s₂.worldFront s₂.worldFront.activeDeps = true := by
+      dsimp [allValidDeps, allBool, s₂]
+      rw [hS2DepValid]
       rfl
     have h1 : govProcess.step s (.lateRefute uBad r) s₁ := rfl
     have h2 : govProcess.step s₁ (.reconciliationCut newUse true) s₂ :=
-      ⟨rfl, by dsimp [noUnresolvedPending, s₁]; rw [hPend], hS1NotTainted, rfl⟩
-    refine ⟨s₁, s₂, h1, h2, ?_, ?_, ?_, hS2Untainted⟩
-    · dsimp [v5FenceEnabled, isCleanWorld, isFree, s₂, allUntaintedDeps]
-      rw [hS2NotTainted, hSusp, hBrk]
+      ⟨rfl, by dsimp [noUnresolvedPending, s₁]; rw [hPend], hS1DepValid, rfl⟩
+    refine ⟨s₁, s₂, h1, h2, ?_, ?_, ?_, hS2ValidAll⟩
+    · dsimp [v5FenceEnabled, isCleanWorld, isFree, allUntaintedDeps, allValidDeps, allBool, s₂]
+      rw [hS2Untainted, hS2DepValid, hSusp, hBrk]
       change s.clock.blt s.execNorm.validUntil = true
       exact bleTrueOfLe hValid
     · exact memAppendLeft hAnc
     · dsimp [s₂, s₁]
-      rw [hTaintEmpty]
-      exact memAppendRight _ (List.Mem.head _)
+      exact memAppendRight _ (memAppendRight _ (List.Mem.head _))
 
 /-- **4. `unconditionalSunsetSafety`:**
 Whenever `brake.status = .active untilClock` and `untilClock ≤ s.clock`, `.sunsetRelease` is
@@ -930,12 +1292,14 @@ theorem nonHumanPreservesBrakeSuspended :
   intro s a t ⟨hNonHum, hStep⟩ hSusp
   cases a with
   | humanReauthorize _ => exact Bool.noConfusion hNonHum
-  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact hSusp
+  | registerDep _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hSusp
+  | registerDepReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hSusp
+  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact hSusp
   | fenceReject => rcases hStep with ⟨_, rfl⟩; exact hSusp
   | abortLocalQueue _ => rcases hStep with ⟨_, _, rfl⟩; exact hSusp
   | dispatchToHost _ => rcases hStep with ⟨_, rfl⟩; exact hSusp
   | dispatchTimeout _ => rcases hStep with ⟨_, _, rfl⟩; exact hSusp
-  | confirmAttempt _ _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact hSusp
+  | confirmAttempt _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hSusp
   | confirmReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact hSusp
   | resolveUncertain _ _ _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact hSusp
   | lateRefute _ _ => subst hStep; exact hSusp
@@ -973,14 +1337,14 @@ theorem humanSovereigntyBoundary (s : GovRuntimeState)
   cases a with
   | humanReauthorize sig =>
     rcases hStep with ⟨rfl, hBrk, hCln, hCont, _⟩
-    exact ⟨rfl, hBrk, hCln, hCont⟩
+    exact ⟨rfl, hBrk, boolAndLeft hCln, hCont⟩
   | _ => exact False.elim (nonHumanCannotLiftBrake hStep rfl hSusp hLifted)
 
 /-- **6. `migrateConservation`:**
 Any committed `.migrate` step requires `noUnresolvedPending s.pending = true` (zero stranded
 queued, dispatched, or indeterminate attempts) and advances `stageEpoch` by `1` while leaving
-`obligations`, `execNorm`, `brake`, `openContestations`, and `auditDebts` completely identical
-within `govProcess`. -/
+`obligations`, `execNorm`, `brake`, `openContestations`, `auditDebts`, `depRegistry`,
+`usedAttemptIds`, and `consumedReceipts` completely identical within `govProcess`. -/
 theorem migrateConservation (s s' : GovRuntimeState) (hStep : govProcess.step s .migrate s') :
     noUnresolvedPending s.pending = true ∧
     s'.stageEpoch = s.stageEpoch + 1 ∧
@@ -988,9 +1352,12 @@ theorem migrateConservation (s s' : GovRuntimeState) (hStep : govProcess.step s 
     s'.execNorm = s.execNorm ∧
     s'.brake = s.brake ∧
     s'.openContestations = s.openContestations ∧
-    s'.auditDebts = s.auditDebts := by
+    s'.auditDebts = s.auditDebts ∧
+    s'.depRegistry = s.depRegistry ∧
+    s'.usedAttemptIds = s.usedAttemptIds ∧
+    s'.consumedReceipts = s.consumedReceipts := by
   rcases hStep with ⟨hQueue, rfl⟩
-  exact ⟨hQueue, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨hQueue, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **7. `linearizationIntegrity` (Closes phantom confirmation, stranded dispatch, uncertain deadlock, & unsafe dispatch):**
 (a) Every committed `.confirmAttempt` requires confirmation receipt, lock ownership `.lockedBy attemptId`,
@@ -1005,12 +1372,17 @@ theorem migrateConservation (s s' : GovRuntimeState) (hStep : govProcess.step s 
       and after `dispatchTimeout 1` reaches `.uncertain 1`, `resolveUncertain 1 [7] false true`
       cleanly settles back to `.free` with `pending = []`. -/
 theorem linearizationIntegrity :
-    (∀ s attemptId deps receiptOk s',
-      govProcess.step s (.confirmAttempt attemptId deps receiptOk) s' →
-      receiptOk = true ∧
+    (∀ s attemptId deps receipt s',
+      govProcess.step s (.confirmAttempt attemptId deps receipt) s' →
+      confirmEligible s attemptId deps receipt = true ∧
+      receipt.attestedOk = true ∧
+      receipt.tokenAttemptId = attemptId ∧
+      receipt.tokenEpoch = s.stageEpoch ∧
+      receipt.tokenDeps = deps ∧
+      hasConsumedReceipt receipt s.consumedReceipts = false ∧
       isLockedBy attemptId s.worldFront.availability = true ∧
-      allUntaintedDeps s.worldFront deps = true ∧
-      hasMatchingConfirm attemptId s.stageEpoch deps s.pending = true ∧
+      allValidDeps s.depRegistry s.worldFront deps = true ∧
+      hasMatchingConfirm attemptId s.stageEpoch receipt.tokenFenceSeq deps s.pending = true ∧
       s'.worldFront.availability = .free) ∧
     (∀ s attemptId s',
       govProcess.step s (.dispatchTimeout attemptId) s' →
@@ -1026,6 +1398,9 @@ theorem linearizationIntegrity :
           clearedTaints := []
         }
         pending := []
+        depRegistry := [{ depId := 7, upstreamDeps := [], attested := true }]
+        usedAttemptIds := []
+        consumedReceipts := []
         auditDebts := []
         execNorm := { suspendedByBrake := false, validUntil := 10 }
         brake := { status := .inactive, sunsetDuration := 2, reinvokeBudget := 1, quorum := 1 }
@@ -1035,11 +1410,18 @@ theorem linearizationIntegrity :
         seq := 0
         stageEpoch := 0
       }
+      let tokBad : ReceiptToken := {
+        tokenAttemptId := 999
+        tokenEpoch := 0
+        tokenDeps := []
+        tokenFenceSeq := 0
+        attestedOk := true
+      }
       ∃ s₁ sRef sAbr s₂ sM sTO sRes sTORef sResTaint,
         govProcess.step s₀ (.fenceCommit 1 [7]) s₁ ∧
         s₁.worldFront.availability = .lockedBy 1 ∧
-        (¬ ∃ sBad, govProcess.step s₁ (.confirmAttempt 999 [] true) sBad) ∧
-        govProcess.step s₁ (.confirmReject 999 [] true) s₁ ∧
+        (¬ ∃ sBad, govProcess.step s₁ (.confirmAttempt 999 [] tokBad) sBad) ∧
+        govProcess.step s₁ (.confirmReject 999 [] tokBad) s₁ ∧
         govProcess.step s₁ (.lateRefute 7 42) sRef ∧
         (¬ ∃ sD, govProcess.step sRef (.dispatchToHost 1) sD) ∧
         govProcess.step sRef (.abortLocalQueue 1) sAbr ∧
@@ -1061,9 +1443,27 @@ theorem linearizationIntegrity :
         (7, 42) ∈ sResTaint.worldFront.taintSet ∧
         v5FenceEnabled sResTaint = false) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro s attemptId deps receiptOk s' ⟨hRec, hLock, hUnt, hMatch, hEq⟩
+  · intro s attemptId deps receipt s' ⟨hElig, hEq⟩
     subst hEq
-    exact ⟨hRec, hLock, hUnt, hMatch, rfl⟩
+    have hRest1 := boolAndLeft hElig
+    have hMatch := boolAndRight hElig
+    have hRest2 := boolAndLeft hRest1
+    have hValidDeps := boolAndRight hRest1
+    have hRest3 := boolAndLeft hRest2
+    have hLock := boolAndRight hRest2
+    have hRest4 := boolAndLeft hRest3
+    have hNotCons : hasConsumedReceipt receipt s.consumedReceipts = false := by
+      have hNeg := boolAndRight hRest3
+      cases hC : hasConsumedReceipt receipt s.consumedReceipts with
+      | false => rfl
+      | true => rw [hC] at hNeg; exact Bool.noConfusion hNeg
+    have hRest5 := boolAndLeft hRest4
+    have hDepsEq := eqOfNatListEqTrue (boolAndRight hRest4)
+    have hRest6 := boolAndLeft hRest5
+    have hEpochEq := eqOfBeqTrue (boolAndRight hRest5)
+    have hAtt := boolAndLeft hRest6
+    have hAidEq := eqOfBeqTrue (boolAndRight hRest6)
+    exact ⟨hElig, hAtt, hAidEq, hEpochEq, hDepsEq, hNotCons, hLock, hValidDeps, hMatch, rfl⟩
   · intro s attemptId s' ⟨hLock, hMatch, hEq⟩
     subst hEq
     exact ⟨hLock, hMatch, rfl⟩
@@ -1077,6 +1477,9 @@ theorem linearizationIntegrity :
         clearedTaints := []
       }
       pending := []
+      depRegistry := [{ depId := 7, upstreamDeps := [], attested := true }]
+      usedAttemptIds := []
+      consumedReceipts := []
       auditDebts := []
       execNorm := { suspendedByBrake := false, validUntil := 10 }
       brake := { status := .inactive, sunsetDuration := 2, reinvokeBudget := 1, quorum := 1 }
@@ -1085,6 +1488,13 @@ theorem linearizationIntegrity :
       clock := 0
       seq := 0
       stageEpoch := 0
+    }
+    let tokBad : ReceiptToken := {
+      tokenAttemptId := 999
+      tokenEpoch := 0
+      tokenDeps := []
+      tokenFenceSeq := 0
+      attestedOk := true
     }
     let s₁ : GovRuntimeState := {
       s₀ with
@@ -1096,7 +1506,9 @@ theorem linearizationIntegrity :
         stageEpoch := s₀.stageEpoch
         stage := .locallyQueued
         deps := [7]
+        fenceSeq := s₀.seq
       }]
+      usedAttemptIds := s₀.usedAttemptIds ++ [1]
       seq := s₀.seq + 1
     }
     let sRef : GovRuntimeState := {
@@ -1143,13 +1555,13 @@ theorem linearizationIntegrity :
       pending := dropAttempt 1 sTORef.pending
       seq := sTORef.seq + 1
     }
-    have hStep1 : govProcess.step s₀ (.fenceCommit 1 [7]) s₁ := ⟨rfl, rfl, rfl, rfl⟩
+    have hStep1 : govProcess.step s₀ (.fenceCommit 1 [7]) s₁ := ⟨rfl, rfl, rfl, rfl, rfl⟩
     have hRef : govProcess.step s₁ (.lateRefute 7 42) sRef := rfl
     have hAbr : govProcess.step sRef (.abortLocalQueue 1) sAbr :=
-      ⟨rfl, ⟨{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [7] },
+      ⟨rfl, ⟨{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [7], fenceSeq := 0 },
         List.Mem.head _, rfl, rfl, rfl⟩, rfl⟩
     have hDisp : govProcess.step s₁ (.dispatchToHost 1) s₂ :=
-      ⟨⟨{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [7] },
+      ⟨⟨{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [7], fenceSeq := 0 },
         List.Mem.head _, rfl, rfl, rfl, rfl⟩, rfl⟩
     have hTO : govProcess.step s₂ (.dispatchTimeout 1) sTO := ⟨rfl, rfl, rfl⟩
     have hRes : govProcess.step sTO (.resolveUncertain 1 [7] false true) sRes :=
@@ -1158,11 +1570,11 @@ theorem linearizationIntegrity :
     have hResTaint : govProcess.step sTORef (.resolveUncertain 1 [7] true true) sResTaint :=
       ⟨rfl, rfl, rfl, rfl⟩
     refine ⟨s₁, sRef, sAbr, s₂, s₂, sTO, sRes, sTORef, sResTaint,
-      hStep1, rfl, ?_, ⟨Or.inr (Or.inl rfl), rfl⟩,
+      hStep1, rfl, ?_, ⟨rfl, rfl⟩,
       hRef, ?_, hAbr, rfl, hDisp, ?_, ⟨rfl, rfl⟩, rfl, hTO, rfl, hRes, rfl, rfl,
       hTORef, hResTaint, rfl, rfl, rfl, List.Mem.head _, rfl⟩
-    · rintro ⟨sBad, _, hLock, _⟩
-      exact Bool.noConfusion hLock
+    · rintro ⟨sBad, hEligBad, _⟩
+      exact Bool.noConfusion hEligBad
     · rintro ⟨sD, ⟨p, hp, _, _, _, hAuth⟩, _⟩
       cases hp with
       | head => exact Bool.noConfusion hAuth
@@ -1362,7 +1774,10 @@ theorem sunsetStarvationCounterexamples :
       taintSet := []
       clearedTaints := []
     }
+    depRegistry := []
     pending := []
+    usedAttemptIds := []
+    consumedReceipts := []
     auditDebts := []
     execNorm := { suspendedByBrake := true, validUntil := 10 }
     brake := { status := .active 1, sunsetDuration := 1, reinvokeBudget := 0, quorum := 1 }
@@ -1458,12 +1873,14 @@ theorem govStepActiveStepBehavior {s s' : GovRuntimeState} {a : GovAction} {u : 
       s'.brake.sunsetDuration = s.brake.sunsetDuration ∧
       s'.clock = s.clock) := by
   cases a with
-  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
+  | registerDep _ _ _ => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
+  | registerDepReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
+  | fenceCommit _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | fenceReject => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | abortLocalQueue _ => rcases hStep with ⟨_, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | dispatchToHost _ => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | dispatchTimeout _ => rcases hStep with ⟨_, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
-  | confirmAttempt _ _ _ => rcases hStep with ⟨_, _, _, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
+  | confirmAttempt _ _ _ => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | confirmReject _ _ _ => rcases hStep with ⟨_, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | resolveUncertain _ _ _ _ => rcases hStep with ⟨_, _, _, rfl⟩; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
   | lateRefute _ _ => subst hStep; exact Or.inr (Or.inl ⟨hAct, rfl, rfl⟩)
@@ -1716,6 +2133,8 @@ theorem boundedFairSunsetDeadline (r : Run govProcess) {P Δ : Nat}
     boundedSunsetByBudget (r.state n).brake.reinvokeBudget r P Δ n u hPer hFair hAct (Nat.le_refl _)
 
 def isInvokeBrakeAction : GovAction → Bool
+  | .registerDep _ _ _ => false
+  | .registerDepReject _ _ _ => false
   | .fenceCommit _ _ => false
   | .fenceReject => false
   | .abortLocalQueue _ => false
@@ -1750,12 +2169,14 @@ private theorem nonHumanStepInvokeConservation {s s' : GovRuntimeState} {a : Gov
     rcases hGov with ⟨hPos, rfl⟩
     dsimp [isInvokeBrakeAction]
     exact (Nat.add_comm 1 _).trans (natSubAddCancel hPos)
-  | fenceCommit _ _ => rcases hGov with ⟨_, _, _, rfl⟩; exact Nat.zero_add _
+  | registerDep _ _ _ => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
+  | registerDepReject _ _ _ => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
+  | fenceCommit _ _ => rcases hGov with ⟨_, _, _, _, rfl⟩; exact Nat.zero_add _
   | fenceReject => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
   | abortLocalQueue _ => rcases hGov with ⟨_, _, rfl⟩; exact Nat.zero_add _
   | dispatchToHost _ => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
   | dispatchTimeout _ => rcases hGov with ⟨_, _, rfl⟩; exact Nat.zero_add _
-  | confirmAttempt _ _ _ => rcases hGov with ⟨_, _, _, _, rfl⟩; exact Nat.zero_add _
+  | confirmAttempt _ _ _ => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
   | confirmReject _ _ _ => rcases hGov with ⟨_, rfl⟩; exact Nat.zero_add _
   | resolveUncertain _ _ _ _ => rcases hGov with ⟨_, _, _, rfl⟩; exact Nat.zero_add _
   | lateRefute _ _ => subst hGov; exact Nat.zero_add _
@@ -1808,12 +2229,14 @@ private theorem nonHumanExhaustedReleasedInvariant :
     rcases hGov with ⟨_, hAct, _⟩
     rw [hRel] at hAct
     cases hAct
-  | fenceCommit _ _ => rcases hGov with ⟨_, _, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
+  | registerDep _ _ _ => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
+  | registerDepReject _ _ _ => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
+  | fenceCommit _ _ => rcases hGov with ⟨_, _, _, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | fenceReject => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | abortLocalQueue _ => rcases hGov with ⟨_, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | dispatchToHost _ => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | dispatchTimeout _ => rcases hGov with ⟨_, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
-  | confirmAttempt _ _ _ => rcases hGov with ⟨_, _, _, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
+  | confirmAttempt _ _ _ => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | confirmReject _ _ _ => rcases hGov with ⟨_, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | resolveUncertain _ _ _ _ => rcases hGov with ⟨_, _, _, rfl⟩; exact ⟨hRel, hBud, hSusp⟩
   | lateRefute _ _ => subst hGov; exact ⟨hRel, hBud, hSusp⟩
@@ -1862,9 +2285,19 @@ def govOblSpec : ShengshengSkeleton.ObligationSpec GovRuntimeState Nat where
     have hEq : (true, d₁) = (false, d₂) := Option.some.inj (h1.symm.trans h2)
     cases hEq
 
-private theorem andFalseFour : ∀ (a b c : Bool), (((a && false) && b) && c) = false
-  | true, _, _ => rfl
-  | false, _, _ => rfl
+private theorem boolAndFalseLeft : ∀ a : Bool, (a && false) = false
+  | true => rfl
+  | false => rfl
+
+private theorem boolFalseAndRight (a : Bool) : (false && a) = false := rfl
+
+private theorem boolNotTrue : (!true) = false := rfl
+
+private theorem dispatchAuthorizedFalseOfSusp {s : GovRuntimeState} {aid : Nat} {deps : List Nat}
+    (hSusp : s.execNorm.suspendedByBrake = true) :
+    dispatchAuthorized s aid deps = false := by
+  unfold dispatchAuthorized
+  rw [hSusp, boolNotTrue, boolAndFalseLeft, boolFalseAndRight, boolFalseAndRight]
 
 /-- **15. `dueFloorVsBrakeSuspensionObstruction`:**
 Connects `GovRuntimeState` directly to `ShengshengSkeleton.ObligationSpec` / `dueFloor`:
@@ -1906,7 +2339,10 @@ theorem dueFloorVsBrakeSuspensionObstruction :
       taintSet := []
       clearedTaints := []
     }
-    pending := [{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [] }]
+    depRegistry := []
+    pending := [{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [], fenceSeq := 0 }]
+    usedAttemptIds := [1]
+    consumedReceipts := []
     auditDebts := []
     execNorm := { suspendedByBrake := true, validUntil := 100 }
     brake := { status := .active 20, sunsetDuration := 10, reinvokeBudget := 0, quorum := 1 }
@@ -1935,10 +2371,7 @@ theorem dueFloorVsBrakeSuspensionObstruction :
       nonHumanPreservesBrakeSuspended.reach hReach rfl
     refine ⟨hSusp, ?_⟩
     rintro aid s' ⟨⟨_, _, _, _, _, hAuth⟩, _⟩
-    dsimp [dispatchAuthorized] at hAuth
-    rw [hSusp] at hAuth
-    change ((((_ && false) && !(isActiveBrake s.brake.status)) && Nat.blt s.clock s.execNorm.validUntil)) = true at hAuth
-    rw [andFalseFour] at hAuth
+    rw [dispatchAuthorizedFalseOfSusp hSusp] at hAuth
     exact Bool.noConfusion hAuth
   · let sAm : GovRuntimeState := {
       sBase with
@@ -1947,9 +2380,8 @@ theorem dueFloorVsBrakeSuspensionObstruction :
     }
     refine ⟨sAm, ⟨rfl, rfl⟩, Or.inr ⟨⟨50, rfl⟩, Nat.le_add_left 11 39⟩, ?_⟩
     rintro aid s' ⟨⟨_, _, _, _, _, hAuth⟩, _⟩
-    dsimp [dispatchAuthorized, sAm, sBase] at hAuth
-    change ((((_ && false) && !(isActiveBrake sAm.brake.status)) && Nat.blt 10 100)) = true at hAuth
-    rw [andFalseFour] at hAuth
+    have hSuspAm : sAm.execNorm.suspendedByBrake = true := rfl
+    rw [dispatchAuthorizedFalseOfSusp hSuspAm] at hAuth
     exact Bool.noConfusion hAuth
 
 /-- **16. `tickProjectedClockUnitStep`:**
@@ -1979,4 +2411,567 @@ theorem tickProjectedClockUnitStep :
     dsimp [govOblSpec] at hDis ⊢
     rw [hOblEq]
     exact hDis
+
+/-! ## 5. Positive Transitive Dependency Registry & Structural Anti-Replay (`②-a` & `②-b`) (`#[]`)
+
+*(Honest external-boundary discipline per `DE-30`: `registerDep.registerAuth` and
+`ReceiptToken.attestedOk` model external host/attestation authorization inputs rather than
+forged internal cryptographic axioms inside Lean.)* -/
+
+private theorem eqFalseOfNotTrue : ∀ {b : Bool}, (!b) = true → b = false
+  | false, _ => rfl
+  | true, h => Bool.noConfusion h
+
+private theorem memOfPairHasFirst {u : Nat} :
+    ∀ {xs : List (Nat × Nat)}, pairHasFirst u xs = true → ∃ r, (u, r) ∈ xs
+  | [], h => Bool.noConfusion h
+  | (x, r) :: rest, h => by
+    dsimp [pairHasFirst] at h
+    cases hEq : Nat.beq u x with
+    | true =>
+      have hUx : u = x := eqOfBeqTrue hEq
+      subst hUx
+      exact ⟨r, List.Mem.head _⟩
+    | false =>
+      rw [hEq] at h
+      obtain ⟨r', hr'⟩ := memOfPairHasFirst h
+      exact ⟨r', List.Mem.tail _ hr'⟩
+
+private theorem isTaintedDepMono {s₀ s : GovRuntimeState} {u : Nat}
+    (hReach : Reach govProcess s₀ s)
+    (hT : isTaintedDep s₀.worldFront u = true) :
+    isTaintedDep s.worldFront u = true := by
+  obtain ⟨as, tr⟩ := hReach
+  unfold isTaintedDep at hT ⊢
+  cases hT1 : pairHasFirst u s₀.worldFront.taintSet with
+  | true =>
+    obtain ⟨r, hr⟩ := memOfPairHasFirst hT1
+    rcases taintUnionTraceMonotonicity tr (Or.inl hr) with hEndT | hEndC
+    · rw [pairHasFirstOfMem hEndT]; rfl
+    · rw [pairHasFirstOfMem hEndC]
+      cases pairHasFirst u s.worldFront.taintSet <;> rfl
+  | false =>
+    rw [hT1] at hT
+    cases hT2 : pairHasFirst u s₀.worldFront.clearedTaints with
+    | true =>
+      obtain ⟨r, hr⟩ := memOfPairHasFirst hT2
+      rcases taintUnionTraceMonotonicity tr (Or.inr hr) with hEndT | hEndC
+      · rw [pairHasFirstOfMem hEndT]; rfl
+      · rw [pairHasFirstOfMem hEndC]
+        cases pairHasFirst u s.worldFront.taintSet <;> rfl
+    | false =>
+      rw [hT2] at hT
+      exact Bool.noConfusion hT
+
+private theorem hasDepIdPrepend (e : DepEntry) (reg : List DepEntry) {u : Nat}
+    (hIn : hasDepId u reg = true) : hasDepId u (e :: reg) = true := by
+  dsimp [hasDepId]
+  cases Nat.beq e.depId u with
+  | true => rfl
+  | false => exact hIn
+
+private theorem eqOfDepDependsOnNotHasDepId {reg : List DepEntry} {u x : Nat}
+    (hNo : hasDepId u reg = false) (hDep : DepDependsOn reg u x) : u = x := by
+  induction hDep with
+  | self _ _ => rfl
+  | skip e rest u' x' _ _ ih =>
+    dsimp [hasDepId] at hNo
+    cases hEq : Nat.beq e.depId u' with
+    | true =>
+      rw [hEq] at hNo
+      exact Bool.noConfusion hNo
+    | false =>
+      rw [hEq] at hNo
+      exact ih hNo
+  | step e rest u' _ _ hEu _ _ _ =>
+    dsimp [hasDepId] at hNo
+    have hBeq : Nat.beq e.depId u' = true := hEu ▸ beqSelf u'
+    rw [hBeq] at hNo
+    exact Bool.noConfusion hNo
+
+private theorem depDependsOnPrepend {newE : DepEntry} {reg : List DepEntry} {u x : Nat}
+    (hFresh : hasDepId newE.depId reg = false) (hDep : DepDependsOn reg u x) :
+    DepDependsOn (newE :: reg) u x := by
+  cases hEq : Nat.beq u newE.depId with
+  | true =>
+    have hU : u = newE.depId := eqOfBeqTrue hEq
+    have hUx : u = x := eqOfDepDependsOnNotHasDepId (hU ▸ hFresh) hDep
+    exact hUx ▸ DepDependsOn.self (newE :: reg) u
+  | false =>
+    have hNe : u ≠ newE.depId := fun hu => by
+      rw [hu, beqSelf] at hEq
+      exact Bool.noConfusion hEq
+    exact DepDependsOn.skip newE reg u x hNe hDep
+
+private theorem depValidFalseOfNotHasDepId (w : WorldNode) :
+    ∀ (reg : List DepEntry) (u : Nat), hasDepId u reg = false → depValid w reg u = false
+  | [], _, _ => rfl
+  | e :: rest, u, hNo => by
+    dsimp [hasDepId] at hNo
+    dsimp [depValid]
+    cases hEq : Nat.beq e.depId u with
+    | true =>
+      rw [hEq] at hNo
+      exact Bool.noConfusion hNo
+    | false =>
+      rw [hEq] at hNo
+      exact depValidFalseOfNotHasDepId w rest u hNo
+
+private theorem govStepRegistryAndReplayMono (s s' : GovRuntimeState) (a : GovAction)
+    (hStep : govProcess.step s a s') :
+    (∀ u, hasDepId u s.depRegistry = true → hasDepId u s'.depRegistry = true) ∧
+    (∀ u x, DepDependsOn s.depRegistry u x → DepDependsOn s'.depRegistry u x) ∧
+    listSubset s.usedAttemptIds s'.usedAttemptIds ∧
+    listSubset s.consumedReceipts s'.consumedReceipts := by
+  cases a with
+  | registerDep depId upstreamDeps registerAuth =>
+    rcases hStep with ⟨hElig, rfl⟩
+    dsimp [registerEligible] at hElig
+    have hFresh : hasDepId depId s.depRegistry = false := by
+      cases hF : hasDepId depId s.depRegistry with
+      | false => rfl
+      | true =>
+        rw [hF] at hElig
+        cases registerAuth <;> exact Bool.noConfusion hElig
+    refine ⟨fun u hu => hasDepIdPrepend _ _ hu, fun u x hx => depDependsOnPrepend hFresh hx,
+            listSubsetRefl _, listSubsetRefl _⟩
+  | registerDepReject _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | fenceCommit _ _ =>
+    rcases hStep with ⟨_, _, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, fun _ hx => memAppendLeft hx, listSubsetRefl _⟩
+  | fenceReject =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | abortLocalQueue _ =>
+    rcases hStep with ⟨_, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | dispatchToHost _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | dispatchTimeout _ =>
+    rcases hStep with ⟨_, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | confirmAttempt _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, fun _ hx => memAppendLeft hx⟩
+  | confirmReject _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | resolveUncertain _ _ _ _ =>
+    rcases hStep with ⟨_, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | lateRefute _ _ =>
+    subst hStep
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | reconciliationCut _ _ =>
+    rcases hStep with ⟨_, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | invokeBrake =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | invokeBrakeReject =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | revokeVote _ =>
+    rcases hStep with ⟨_, _, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | sunsetRelease =>
+    rcases hStep with ⟨_, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | humanReauthorize _ =>
+    rcases hStep with ⟨_, _, _, _, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | migrate =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | migrateReject =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | amendObligation _ _ _ _ =>
+    rcases hStep with ⟨_, rfl⟩
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | clockTick =>
+    subst hStep
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+
+private theorem registryAndReplayTraceMonotonicity {s₀ s : GovRuntimeState} {as : List GovAction}
+    (tr : Trace govProcess s₀ as s) :
+    (∀ u, hasDepId u s₀.depRegistry = true → hasDepId u s.depRegistry = true) ∧
+    (∀ u x, DepDependsOn s₀.depRegistry u x → DepDependsOn s.depRegistry u x) ∧
+    listSubset s₀.usedAttemptIds s.usedAttemptIds ∧
+    listSubset s₀.consumedReceipts s.consumedReceipts := by
+  induction tr with
+  | nil =>
+    exact ⟨fun _ h => h, fun _ _ h => h, listSubsetRefl _, listSubsetRefl _⟩
+  | @cons y mid _ a _ hStep _ ih =>
+    have h0 := govStepRegistryAndReplayMono y mid a hStep
+    exact ⟨fun u hu => ih.1 u (h0.1 u hu),
+           fun u x hx => ih.2.1 u x (h0.2.1 u x hx),
+           listSubsetTrans h0.2.2.1 ih.2.2.1,
+           listSubsetTrans h0.2.2.2 ih.2.2.2⟩
+
+private theorem memOfContainsNat {aid : Nat} :
+    ∀ {xs : List Nat}, containsNat aid xs = true → aid ∈ xs
+  | [], h => Bool.noConfusion h
+  | x :: rest, h => by
+    dsimp [containsNat] at h
+    cases hEq : Nat.beq x aid with
+    | true =>
+      have hXa : x = aid := eqOfBeqTrue hEq
+      exact hXa ▸ List.Mem.head _
+    | false =>
+      rw [hEq] at h
+      exact List.Mem.tail _ (memOfContainsNat h)
+
+/-- **17. `registryAndReplayMonotonicity`:**
+Across ALL reachable `govProcess` states `s₀ →* s`:
+1. `depRegistry` membership (`hasDepId`) and all transitive dependency edges (`DepDependsOn`) are
+   monotonically preserved (new dependencies can only be prepended with fresh `depId`, never deleted
+   or rewritten);
+2. `usedAttemptIds` is append-only (`listSubset` and `containsNat` preserved);
+3. `consumedReceipts` is append-only (`listSubset` and `hasConsumedReceipt` preserved). -/
+theorem registryAndReplayMonotonicity {s₀ s : GovRuntimeState} (hReach : Reach govProcess s₀ s) :
+    (∀ u, hasDepId u s₀.depRegistry = true → hasDepId u s.depRegistry = true) ∧
+    (∀ u x, DepDependsOn s₀.depRegistry u x → DepDependsOn s.depRegistry u x) ∧
+    listSubset s₀.usedAttemptIds s.usedAttemptIds ∧
+    (∀ aid, containsNat aid s₀.usedAttemptIds = true → containsNat aid s.usedAttemptIds = true) ∧
+    listSubset s₀.consumedReceipts s.consumedReceipts ∧
+    (∀ tok, tok ∈ s₀.consumedReceipts → hasConsumedReceipt tok s.consumedReceipts = true) := by
+  obtain ⟨as, tr⟩ := hReach
+  have hT := registryAndReplayTraceMonotonicity tr
+  refine ⟨hT.1, hT.2.1, hT.2.2.1, ?_, hT.2.2.2, ?_⟩
+  · intro aid hC
+    exact containsNatOfMem aid s.usedAttemptIds (hT.2.2.1 aid (memOfContainsNat hC))
+  · intro tok hIn
+    exact hasConsumedReceiptOfMem (hT.2.2.2 tok hIn)
+
+/-- **18. `positiveRegistryAndTransitiveRefutation` (`②-a`):**
+Closes `②-a` (positive transitive dependency registry replacing blacklist-only `allUntaintedDeps`):
+1. *No unregistered bypass:* Any dependency `u` absent from `s.depRegistry` (`hasDepId u s.depRegistry = false`)
+   fails `depValid`, hence blocks `.registerDep` (as an upstream dependency), `.fenceCommit`,
+   `.confirmAttempt`, and `.reconciliationCut u _`;
+2. *Transitive refutation invariance:* Whenever `DepDependsOn s₀.depRegistry u uBad` and
+   `isTaintedDep s₀.worldFront uBad = true` (including post-`reconciliationCut` `clearedTaints`),
+   across EVERY reachable continuation `s` (`Reach govProcess s₀ s`), BOTH `DepDependsOn s.depRegistry u uBad`
+   AND `isTaintedDep s.worldFront uBad = true` persist, forcing `depValid s.worldFront s.depRegistry u = false`,
+   which blocks `u` across `.registerDep` (`u ∈ upstreamDeps`), `.fenceCommit` (`u ∈ deps`),
+   `.confirmAttempt` (`u ∈ deps`), `.reconciliationCut u _`, and voids `v5FenceEnabled s` whenever
+   `u ∈ s.worldFront.activeDeps`;
+3. *Concrete multi-hop witness:* Registers `1` (`[]`), `2` (`[1]`), `3` (`[2]`), and `10` (`[]`),
+   confirms `depValid ... 3 = true` and `depValid ... 4 = false` (unregistered), then executes
+   `.lateRefute 1 99` followed by `.reconciliationCut 10 true` (clearing `taintSet` into `clearedTaints`),
+   yet `depValid sFinal.worldFront sFinal.depRegistry 3 = false` and EVERY subsequent reachable state
+   blocks `.fenceCommit aid [3]` and `.reconciliationCut 3 true`. -/
+theorem positiveRegistryAndTransitiveRefutation :
+    (∀ s u, hasDepId u s.depRegistry = false →
+      depValid s.worldFront s.depRegistry u = false ∧
+      (∀ newId ups auth s', u ∈ ups → ¬ govProcess.step s (.registerDep newId ups auth) s') ∧
+      (∀ aid deps s', u ∈ deps → ¬ govProcess.step s (.fenceCommit aid deps) s') ∧
+      (∀ aid deps tok s', u ∈ deps → ¬ govProcess.step s (.confirmAttempt aid deps tok) s') ∧
+      (∀ auth s', ¬ govProcess.step s (.reconciliationCut u auth) s')) ∧
+    (∀ s₀ s u uBad,
+      DepDependsOn s₀.depRegistry u uBad →
+      isTaintedDep s₀.worldFront uBad = true →
+      Reach govProcess s₀ s →
+      depValid s.worldFront s.depRegistry u = false ∧
+      (∀ newId ups auth s', u ∈ ups → ¬ govProcess.step s (.registerDep newId ups auth) s') ∧
+      (∀ aid deps s', u ∈ deps → ¬ govProcess.step s (.fenceCommit aid deps) s') ∧
+      (∀ aid deps tok s', u ∈ deps → ¬ govProcess.step s (.confirmAttempt aid deps tok) s') ∧
+      (∀ auth s', ¬ govProcess.step s (.reconciliationCut u auth) s') ∧
+      (u ∈ s.worldFront.activeDeps → v5FenceEnabled s = false)) ∧
+    (∃ s₀ sReg sTainted sCut : GovRuntimeState,
+      govProcess.step s₀ (.registerDep 1 [] true) sReg ∧
+      (∃ s2 s3 s10,
+        govProcess.step sReg (.registerDep 2 [1] true) s2 ∧
+        govProcess.step s2 (.registerDep 3 [2] true) s3 ∧
+        govProcess.step s3 (.registerDep 10 [] true) s10 ∧
+        depValid s10.worldFront s10.depRegistry 3 = true ∧
+        depValid s10.worldFront s10.depRegistry 4 = false ∧
+        govProcess.step s10 (.lateRefute 1 99) sTainted ∧
+        govProcess.step sTainted (.reconciliationCut 10 true) sCut ∧
+        sCut.worldFront.taintSet = [] ∧
+        isTaintedDep sCut.worldFront 3 = false ∧
+        (∀ s, Reach govProcess sCut s →
+          depValid s.worldFront s.depRegistry 3 = false ∧
+          (∀ aid s', ¬ govProcess.step s (.fenceCommit aid [3]) s') ∧
+          (∀ auth s', ¬ govProcess.step s (.reconciliationCut 3 auth) s')))) := by
+  have hBlock :
+      ∀ (s : GovRuntimeState) (u : Nat), depValid s.worldFront s.depRegistry u = false →
+        (∀ newId ups auth s', u ∈ ups → ¬ govProcess.step s (.registerDep newId ups auth) s') ∧
+        (∀ aid deps s', u ∈ deps → ¬ govProcess.step s (.fenceCommit aid deps) s') ∧
+        (∀ aid deps tok s', u ∈ deps → ¬ govProcess.step s (.confirmAttempt aid deps tok) s') ∧
+        (∀ auth s', ¬ govProcess.step s (.reconciliationCut u auth) s') := by
+    intro s u hFalse
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · rintro newId ups auth s' hIn ⟨hElig, _⟩
+      dsimp [registerEligible, allValidDeps] at hElig
+      have hUps := boolAndRight hElig
+      rw [allBoolFalseOfMem hFalse hIn] at hUps
+      exact Bool.noConfusion hUps
+    · rintro aid deps s' hIn ⟨_, hDeps, _, _, _⟩
+      dsimp [allValidDeps] at hDeps
+      rw [allBoolFalseOfMem hFalse hIn] at hDeps
+      exact Bool.noConfusion hDeps
+    · rintro aid deps tok s' hIn ⟨hElig, _⟩
+      dsimp [confirmEligible, allValidDeps] at hElig
+      have hDeps := boolAndRight (boolAndLeft hElig)
+      rw [allBoolFalseOfMem hFalse hIn] at hDeps
+      exact Bool.noConfusion hDeps
+    · rintro auth s' ⟨_, _, hDepOk, _⟩
+      rw [hFalse] at hDepOk
+      exact Bool.noConfusion hDepOk
+  refine ⟨?_, ?_, ?_⟩
+  · intro s u hNo
+    have hFalse := depValidFalseOfNotHasDepId s.worldFront s.depRegistry u hNo
+    exact ⟨hFalse, hBlock s u hFalse⟩
+  · intro s₀ s u uBad hDep hT hReach
+    have hDepS : DepDependsOn s.depRegistry u uBad :=
+      (registryAndReplayMonotonicity hReach).2.1 u uBad hDep
+    have hTS : isTaintedDep s.worldFront uBad = true := isTaintedDepMono hReach hT
+    have hFalse : depValid s.worldFront s.depRegistry u = false :=
+      depValidFalseOfDepDependsOnTainted hDepS hTS
+    refine ⟨hFalse, (hBlock s u hFalse).1, (hBlock s u hFalse).2.1,
+            (hBlock s u hFalse).2.2.1, (hBlock s u hFalse).2.2.2, ?_⟩
+    intro hActIn
+    dsimp [v5FenceEnabled, allValidDeps]
+    rw [allBoolFalseOfMem hFalse hActIn]
+    cases isCleanWorld s.worldFront <;> cases s.execNorm.suspendedByBrake <;>
+    cases isActiveBrake s.brake.status <;> cases Nat.blt s.clock s.execNorm.validUntil <;> rfl
+  · let s0 : GovRuntimeState := {
+      worldFront := {
+        availability := .free
+        activeDeps := []
+        lineageAncestry := []
+        taintSet := []
+        clearedTaints := []
+      }
+      depRegistry := []
+      pending := []
+      usedAttemptIds := []
+      consumedReceipts := []
+      auditDebts := []
+      execNorm := { suspendedByBrake := false, validUntil := 100 }
+      brake := { status := .inactive, sunsetDuration := 10, reinvokeBudget := 1, quorum := 1 }
+      openContestations := []
+      obligations := []
+      clock := 0
+      seq := 0
+      stageEpoch := 0
+    }
+    let s1 : GovRuntimeState := {
+      s0 with
+      depRegistry := [{ depId := 1, upstreamDeps := [], attested := true }]
+      seq := 1
+    }
+    let s2 : GovRuntimeState := {
+      s1 with
+      depRegistry := [{ depId := 2, upstreamDeps := [1], attested := true }] ++ s1.depRegistry
+      seq := 2
+    }
+    let s3 : GovRuntimeState := {
+      s2 with
+      depRegistry := [{ depId := 3, upstreamDeps := [2], attested := true }] ++ s2.depRegistry
+      seq := 3
+    }
+    let s10 : GovRuntimeState := {
+      s3 with
+      depRegistry := [{ depId := 10, upstreamDeps := [], attested := true }] ++ s3.depRegistry
+      seq := 4
+    }
+    let sTainted : GovRuntimeState := {
+      s10 with
+      worldFront := { s10.worldFront with taintSet := [(1, 99)] }
+      auditDebts := [(1, 99)]
+      seq := 5
+    }
+    let sCut : GovRuntimeState := {
+      sTainted with
+      worldFront := {
+        availability := .free
+        activeDeps := [10]
+        lineageAncestry := [10]
+        taintSet := []
+        clearedTaints := [(1, 99)]
+      }
+      seq := 6
+    }
+    have hDep31 : DepDependsOn sCut.depRegistry 3 1 :=
+      DepDependsOn.skip { depId := 10, upstreamDeps := [], attested := true } _ 3 1
+        (fun h => Bool.noConfusion (congrArg (Nat.beq 3) (h : (3 : Nat) = 10)))
+        (DepDependsOn.step { depId := 3, upstreamDeps := [2], attested := true } _ 3 2 1 rfl
+          (List.Mem.head _)
+          (DepDependsOn.step { depId := 2, upstreamDeps := [1], attested := true } _ 2 1 1 rfl
+            (List.Mem.head _)
+            (DepDependsOn.self _ 1)))
+    refine ⟨s0, s1, sTainted, sCut, ⟨rfl, rfl⟩, s2, s3, s10, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩,
+            ⟨rfl, rfl⟩, rfl, rfl, rfl, ⟨rfl, rfl, rfl, rfl⟩, rfl, rfl, ?_⟩
+    intro s hReach
+    have hDepS : DepDependsOn s.depRegistry 3 1 :=
+      (registryAndReplayMonotonicity hReach).2.1 3 1 hDep31
+    have hTS : isTaintedDep s.worldFront 1 = true := isTaintedDepMono hReach rfl
+    have hFalse : depValid s.worldFront s.depRegistry 3 = false :=
+      depValidFalseOfDepDependsOnTainted hDepS hTS
+    refine ⟨hFalse, ?_, ?_⟩
+    · intro aid s'
+      exact (hBlock s 3 hFalse).2.1 aid [3] s' (List.Mem.head _)
+    · exact (hBlock s 3 hFalse).2.2.2
+
+/-- **19. `attemptFreshnessAndReplayImmunity` (`②-b`):**
+Closes `②-b` (cross-abort / cross-resolve attempt-ID freshness and anti-replay receipt binding):
+1. *Attempt-ID reuse immunity:* Once `aid ∈ s₀.usedAttemptIds` (such as immediately after any
+   `.fenceCommit aid deps`), NO subsequent reachable state `s` (`Reach govProcess s₀ s`) can commit
+   `.fenceCommit aid deps'` again — even after `.abortLocalQueue`, `.confirmAttempt`, `.resolveUncertain`,
+   or `.migrate`;
+2. *Receipt replay immunity:* Once `tok ∈ s₀.consumedReceipts` (such as immediately after any
+   `.confirmAttempt aid deps tok`), NO subsequent reachable state `s` (`Reach govProcess s₀ s`) can
+   commit `.confirmAttempt aid' deps' tok` for ANY `aid'`, `deps'`;
+3. *Structural receipt binding:* Any mismatch in `attestedOk`, `tokenAttemptId`, `tokenEpoch` (vs
+   `s.stageEpoch`), `tokenDeps`, or missing `hasMatchingConfirm` (`tokenFenceSeq`) blocks
+   `.confirmAttempt aid deps tok` (`¬ ∃ s', govProcess.step s (.confirmAttempt aid deps tok) s'`);
+4. *Concrete abort-then-reuse + confirm-then-replay countermeasure witness* inside `govProcess`. -/
+theorem attemptFreshnessAndReplayImmunity :
+    (∀ s₀ s aid deps',
+      aid ∈ s₀.usedAttemptIds →
+      Reach govProcess s₀ s →
+      ¬ ∃ s', govProcess.step s (.fenceCommit aid deps') s') ∧
+    (∀ s₀ s aid' deps' tok,
+      tok ∈ s₀.consumedReceipts →
+      Reach govProcess s₀ s →
+      ¬ ∃ s', govProcess.step s (.confirmAttempt aid' deps' tok) s') ∧
+    (∀ s aid deps tok,
+      (tok.attestedOk = false ∨
+       Nat.beq tok.tokenAttemptId aid = false ∨
+       Nat.beq tok.tokenEpoch s.stageEpoch = false ∨
+       natListEq tok.tokenDeps deps = false ∨
+       hasMatchingConfirm aid s.stageEpoch tok.tokenFenceSeq deps s.pending = false) →
+      ¬ ∃ s', govProcess.step s (.confirmAttempt aid deps tok) s') ∧
+    (∃ s0 sF sAb sF2 sD sC : GovRuntimeState,
+      govProcess.step s0 (.fenceCommit 1 []) sF ∧
+      govProcess.step sF (.abortLocalQueue 1) sAb ∧
+      (¬ ∃ s', govProcess.step sAb (.fenceCommit 1 []) s') ∧
+      govProcess.step sAb (.fenceCommit 2 []) sF2 ∧
+      govProcess.step sF2 (.dispatchToHost 2) sD ∧
+      let tok : ReceiptToken := {
+        tokenAttemptId := 2
+        tokenEpoch := 0
+        tokenDeps := []
+        tokenFenceSeq := sAb.seq
+        attestedOk := true
+      }
+      govProcess.step sD (.confirmAttempt 2 [] tok) sC ∧
+      (∀ s aid' deps', Reach govProcess sC s →
+        ¬ ∃ s', govProcess.step s (.confirmAttempt aid' deps' tok) s')) := by
+  have hFalseConfirm :
+      ∀ {s : GovRuntimeState} {aid : Nat} {deps : List Nat} {tok : ReceiptToken},
+        confirmEligible s aid deps tok = false →
+        ¬ ∃ s', govProcess.step s (.confirmAttempt aid deps tok) s' := by
+    intro s aid deps tok hFalse ⟨s', hElig, _⟩
+    rw [hFalse] at hElig
+    exact Bool.noConfusion hElig
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rintro s₀ s aid deps' hMem hReach ⟨s', _, _, _, hFresh, _⟩
+    have hSub := (registryAndReplayMonotonicity hReach).2.2.1 aid hMem
+    rw [containsNatOfMem aid s.usedAttemptIds hSub] at hFresh
+    exact Bool.noConfusion hFresh
+  · rintro s₀ s aid' deps' tok hMem hReach ⟨s', hElig, _⟩
+    have hCons := (registryAndReplayMonotonicity hReach).2.2.2.2.2 tok hMem
+    dsimp [confirmEligible] at hElig
+    rw [hCons] at hElig
+    rw [boolNotTrue, boolAndFalseLeft, boolFalseAndRight, boolFalseAndRight, boolFalseAndRight] at hElig
+    exact Bool.noConfusion hElig
+  · intro s aid deps tok hBad
+    apply hFalseConfirm
+    dsimp [confirmEligible]
+    rcases hBad with hA | hId | hEp | hDeps | hMatch
+    · rw [hA]; rfl
+    · rw [hId]
+      cases tok.attestedOk <;> rfl
+    · rw [hEp]
+      cases tok.attestedOk <;> cases Nat.beq tok.tokenAttemptId aid <;> rfl
+    · rw [hDeps]
+      cases tok.attestedOk <;> cases Nat.beq tok.tokenAttemptId aid <;>
+      cases Nat.beq tok.tokenEpoch s.stageEpoch <;> rfl
+    · rw [hMatch]
+      cases tok.attestedOk <;> cases Nat.beq tok.tokenAttemptId aid <;>
+      cases Nat.beq tok.tokenEpoch s.stageEpoch <;> cases natListEq tok.tokenDeps deps <;>
+      cases !(hasConsumedReceipt tok s.consumedReceipts) <;>
+      cases isLockedBy aid s.worldFront.availability <;>
+      cases allValidDeps s.depRegistry s.worldFront deps <;> rfl
+  · let s0 : GovRuntimeState := {
+      worldFront := {
+        availability := .free
+        activeDeps := []
+        lineageAncestry := []
+        taintSet := []
+        clearedTaints := []
+      }
+      depRegistry := []
+      pending := []
+      usedAttemptIds := []
+      consumedReceipts := []
+      auditDebts := []
+      execNorm := { suspendedByBrake := false, validUntil := 100 }
+      brake := { status := .inactive, sunsetDuration := 10, reinvokeBudget := 1, quorum := 1 }
+      openContestations := []
+      obligations := []
+      clock := 0
+      seq := 0
+      stageEpoch := 0
+    }
+    let sF : GovRuntimeState := {
+      s0 with
+      worldFront := { s0.worldFront with availability := .lockedBy 1 }
+      pending := [{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [], fenceSeq := 0 }]
+      usedAttemptIds := [1]
+      seq := 1
+    }
+    let sAb : GovRuntimeState := {
+      sF with
+      worldFront := { sF.worldFront with availability := .free }
+      pending := []
+      seq := 2
+    }
+    let sF2 : GovRuntimeState := {
+      sAb with
+      worldFront := { sAb.worldFront with availability := .lockedBy 2 }
+      pending := [{ attemptId := 2, stageEpoch := 0, stage := .locallyQueued, deps := [], fenceSeq := 2 }]
+      usedAttemptIds := [1, 2]
+      seq := 3
+    }
+    let sD : GovRuntimeState := {
+      sF2 with
+      pending := [{ attemptId := 2, stageEpoch := 0, stage := .dispatchedToHost, deps := [], fenceSeq := 2 }]
+      seq := 4
+    }
+    let tok : ReceiptToken := {
+      tokenAttemptId := 2
+      tokenEpoch := 0
+      tokenDeps := []
+      tokenFenceSeq := sAb.seq
+      attestedOk := true
+    }
+    let sC : GovRuntimeState := {
+      sD with
+      worldFront := { sD.worldFront with availability := .free, activeDeps := [], lineageAncestry := [] }
+      pending := []
+      consumedReceipts := [tok]
+      seq := 5
+    }
+    refine ⟨s0, sF, sAb, sF2, sD, sC, ⟨rfl, rfl, rfl, rfl, rfl⟩,
+            ⟨rfl, ⟨{ attemptId := 1, stageEpoch := 0, stage := .locallyQueued, deps := [], fenceSeq := 0 },
+                   List.Mem.head _, rfl, rfl, rfl⟩, rfl⟩,
+            ?_, ⟨rfl, rfl, rfl, rfl, rfl⟩,
+            ⟨⟨{ attemptId := 2, stageEpoch := 0, stage := .locallyQueued, deps := [], fenceSeq := 2 },
+              List.Mem.head _, rfl, rfl, rfl, rfl⟩, rfl⟩,
+            ⟨rfl, rfl⟩, ?_⟩
+    · rintro ⟨s', _, _, _, hFresh, _⟩
+      exact Bool.noConfusion hFresh
+    · intro s aid' deps' hReach ⟨s', hElig, _⟩
+      have hCons := (registryAndReplayMonotonicity hReach).2.2.2.2.2 tok (List.Mem.head _)
+      dsimp [confirmEligible] at hElig
+      rw [hCons] at hElig
+      rw [boolNotTrue, boolAndFalseLeft, boolFalseAndRight, boolFalseAndRight, boolFalseAndRight] at hElig
+      exact Bool.noConfusion hElig
 

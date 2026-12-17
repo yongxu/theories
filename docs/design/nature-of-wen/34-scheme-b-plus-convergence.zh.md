@@ -2,14 +2,14 @@
 
 > **日期：** 2026-12-17  
 > **状态：** **Scheme B+ 工程收敛已落地（聚焦单测实跑通过；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING`，`PhiExport.lean` 内核增强余项诚实留账）**  
-> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、[`34-option-a-plus-astra-audit.zh.md`](34-option-a-plus-astra-audit.zh.md)、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean)  
+> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean)  
 > **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
 
 ---
 
 ## 一、`STOP-2` 诚实裁决与收敛原问
 
-在 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md) 与独立红队重审 [`34-option-a-plus-astra-audit.zh.md`](34-option-a-plus-astra-audit.zh.md) 中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
+在 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
 
 1. **`STOP-2 S2-B` 确定性触发（`TRIGGERED`）：**
    - 计入 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：
@@ -42,7 +42,7 @@
 2. **严格 `bool`/`int` 校验：** `is_strict_bool` 与 `is_strict_int` 全面拒绝 `"false"`、`1 == True`、`0 == False` 等隐式强转（覆盖 `ReceiptRecord`、`DomainSpec`、`WallTaint`、`HandoffTable`、`m4_risk_authorized` 与 `GovAction`）。
 3. **已知污名位掩码（`KNOWN_TAINT_MASK = 15`）：** `TAINT_S2=1, TAINT_S3=2, TAINT_U=4, TAINT_EFF=8`；`WallTaint.from_flags` 对负数、非严格整数或任何超出位 `15`（如 `16`）的未知污名位 fail-closed 置 `has_u=True` 并拒收。
 4. **锚定 Lean 停机定理的 `discharge_eff`：** `verify_theorem_anchor(TerminationAnchor)` 强制验证停机锚点在 `PhiExport` 中满足 `elaborated=True`、`declKind == "theorem"`、`axioms == []`、`isRecursive == False`（除非显式允许），拒绝 `structure`/`def` 冒充停机证明；仅当 `proved` 为严格 `True` 且锚点核验通过时 `WallTaint.discharge_eff` 才消去 `TAINT_EFF`。
-5. **严格回执、`exact_ratio` 与手递表校验：** `validate_receipt_strict` 校验证据摘要 `compute_evidence_digest`、绑定器数量、`source_digest`、`type_digest`、预注册单调顺序（`pre_reg_epoch < receipt_epoch` 与 `pre_reg_seq < seq`）、精确 `Fraction` 比率匹配（拒绝空缺或不等比例），并**永不静默丢弃** `role != "actual_in_d"`（对应原 `slot_ref=""`）的 `refute`/`inconsistent` 驳斥回执（闭合 [`34` P1-06](34-option-a-plus-astra-audit.zh.md#L69)）；同步集成 `eval_handoff_table` 判别 `empty_image -> INCONSISTENT`。
+5. **严格回执、`exact_ratio` 与手递表校验：** `validate_receipt_strict` 校验证据摘要 `compute_evidence_digest`、绑定器数量、`source_digest`、`type_digest`、预注册单调顺序（`pre_reg_epoch < receipt_epoch` 与 `pre_reg_seq < seq`）、精确 `Fraction` 比率匹配（拒绝空缺或不等比例），并**永不静默丢弃** `role != "actual_in_d"`（对应原 `slot_ref=""`）的 `refute`/`inconsistent` 驳斥回执（闭合 `34` `P1-06` / `34-option-a-plus-astra-audit.zh.md#L69`，未入库底稿）；同步集成 `eval_handoff_table` 判别 `empty_image -> INCONSISTENT`。
 6. **兼容 [`mirror/cards.py`](../../../mirror/cards.py) 的审计卡渲染：** `DLedgerPlusVerdict.format_card()` 与 `format_ledger_plus_card()` 直接复用 [`mirror/cards.py`](../../../mirror/cards.py) 的 `CERTIFICATION_FIREWALL` 与 `NORMATIVE_FIREWALL`，输出冷静 6 行 `定·内核 / 境·域门 / 缺·阻断 / 探·治理 / 守界` 决策卡。
 
 ### 3. `SovereignGovernance` 运行期状态机守卫
@@ -92,5 +92,5 @@
    - *依仓库验证尺度，全量 `./lakew test`、`run_wen4_all.mjs` 及 `cutover_verify.py --with-lean/--with-cargo` 留待阶段末统一运行。*
 2. **诚实留账与尚未覆盖边界：**
    - **人工工时（`M_AUDIT`）：** 仍维持 **`PENDING_REAL_HUMAN_TIMING`**，未编造任何人工审计小时数。
-   - **[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) 上游未修欠账（依 [`34-option-a-plus-astra-audit.zh.md`](34-option-a-plus-astra-audit.zh.md#L133)）：** `branchUsedBinders` 目前仍检查结论类型 `body` 而非 `And.intro` 分支证明项，`computeValueUsedFVars` 尚缺投影消减，`exprHasForallE` 尚不展开 `abbrev`，`exprHasRecRef` 对 `.below`/`.brecOn` 后缀与 `let rec` 仍有限制；`mirror/lean_obligations.py` 忠实消费 `PhiExport.lean` 当前输出并在该边界内工作，不宣称超出内核导出能力之外的检查。
+   - **[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) 上游未修欠账（依未入库底稿 `34-option-a-plus-astra-audit.zh.md#L133`）：** `branchUsedBinders` 目前仍检查结论类型 `body` 而非 `And.intro` 分支证明项，`computeValueUsedFVars` 尚缺投影消减，`exprHasForallE` 尚不展开 `abbrev`，`exprHasRecRef` 对 `.below`/`.brecOn` 后缀与 `let rec` 仍有限制；`mirror/lean_obligations.py` 忠实消费 `PhiExport.lean` 当前输出并在该边界内工作，不宣称超出内核导出能力之外的检查。
    - **下游接入留待汇合期：** 本轮按边界未修改 `mirror/mirror_core.py`、`mirror/receipt_adapters.py`、`mirror/wen4_bridge.py` 与 `formal/Dao/`；后续与 `L4`/`L10` 汇合时可直接挂载 `evaluate_d_ledger_plus` 与 `SovereignGovernanceGuard`。

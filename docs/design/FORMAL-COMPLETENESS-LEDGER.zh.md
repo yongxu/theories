@@ -7,15 +7,15 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在本地聚焦构建（`Dao.Core.OperatorGenesis` / `Dao.Core` / `Dao.Alignment.VerdictKernel` / `Dao.Alignment` / `Dao.Test.Axioms` `3450 jobs` 全通过；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `64 jobs` 全通过）直接核验全绿：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `64 jobs` 全通过；阶段末全量 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo` 已在并入前的 `stage1/li-100-closure-20261217` 跑完，合入后按共享机器尺度规则运行聚焦增量复验）：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
-| **全库总扫查 (`Dao.Test.Axioms`)** | `8276` core · `138` meta · `1987` analysis · `272` learningZero · `496` learningMathlib · `5254` alignmentZero · `414` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
+| **全库总扫查 (`Dao.Test.Axioms`)** | `8276` core · `138` meta · `1987` analysis · `272` learningZero · `496` learningMathlib · `5529` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
 | **Core 严格零公理域 (`CrossModelTransfer`, `DynamicWriteGraph`)** | `168` + `243` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
-| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`275`) · `SovereignGovernance` (`480`) · `VerdictKernel` (`1432`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
+| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`625`) · `VerdictKernel` (`1432`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
 | **元索引 (`formatPillarIndex`)** | `217 [pillar]` · `112 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
-| **隔离核 (`core-isolated`)** | `63 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `DynamicWriteGraph`、`ReflectiveAgency` 第 7 节、`Refinement` 第 9 节、`SovereignGovernance` 及 `VerdictKernel` 合入前复验通过；全量 `./lakew test` 与 `run_wen4_all.mjs` 按共享机器尺度规则留待阶段末统一运行 |
+| **隔离核 (`core-isolated`)** | `64 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `OperatorGenesis`、`VerdictKernel`、`DynamicWriteGraph`、`DecentralizedPersistence`（`rect-complete`）、`CoGovernance` 桥接与 `SovereignGovernance`（`Item D`）全部合入 `main` 后实测通过 |
 
 ---
 
@@ -33,7 +33,7 @@
 
 ### 支柱二：多智能体动态局域策略与一般矩形许可族持久化（[`Dao.Alignment.DecentralizedPersistence`](../../formal/Dao/Alignment/DecentralizedPersistence.lean)）
 
-- **已证命题（`275` 声明，严格 `#[]` 零公理）**：
+- **已证命题（`405` 声明，严格 `#[]` 零公理；另含 [`Dao.Alignment.CoGovernance`](../../formal/Dao/Alignment/CoGovernance.lean) Rank-3 经典选择桥接）**：
   - **`DynamicDecentralizedCompat` (`W_R^decent`)**：将确定性局域历史可测策略 `pi : LocalPolicy I ObsI ActI` 固定在 `Gfp (decentPolicyOp plant R pi)` 之外，防止单步运行中借智能体不可见的公共观察重选策略；所需联合权利 `R X a` 以 `∀ a, R X a → obsPreserves ... Z X a` 独立检验。
   - **公共观察与条件集中式包含 (`W_R^decent`)**：`dynamicDecentralizedImpliesCentralized` 证明当 `pubObs` 细化各私观（`hRefines`）且初始元满足 `UniformPublicCell plant X₀` 时，`DynamicDecentralizedCompat → CentralizedCompat`（`ShengshengSkeleton.PersistentCompat`）；`commonObsDynamicDecentralizedIffCentralizedStrategy` 与 `commonObsUniformDynamicDecentralizedImpliesCentralized` 刻画共同观察下的构造性充要等价与推论。
   - **动态一般矩形许可族闭包 (`DynamicStateRectCompat` & `DynamicRectCompat` / `W_R^rect`)**：
@@ -45,14 +45,21 @@
     - **`decentAndCommonObsSeparateFromDynamicRect` & `publicStrategySeparatesFromPublicRect`**：在 100% 共同观察的 `coordPlant`（`{00, 11}` 权利、`{01, 10}` 坠 `.bad`）上同时证出 `CentralizedCompat ∧ DynamicDecentralizedCompat ∧ ¬ DynamicRectCompat ∧ ¬ DynamicStateRectCompat` 与 `CentralizedStrategyCompat ∧ ¬ DynamicRectCompat ∧ ¬ PublicRectCompat`，严格分离 `W_R^rect ⊊ W_R^decent`。
     - **`innerRectSeparatesFromDynamicRect`**：在跨分支共享局域历史的 `couplePlant` 上见证把 `∃ Perm pi` 错误放进 `Gfp` 内部的 `NaiveInnerRectCompat` 与 `CentralizedCompat` 均成立，而合法外置 `DynamicRectCompat` 与 `DynamicStateRectCompat` 均失败。
     - **`centralizedAndStaticRectSeparateFromDynamicDecent` & `staticRectStep0SeparatesFromDynamicRect`**：见证 `CentralizedCompat ∧ StaticRectStep0 ∧ StaticFullRectStep0`（全 `Bool × Bool` 步 0 叉积安全）成立，但动态 `DynamicDecentralizedCompat` 与 `DynamicRectCompat` 均失败（严格确立静态单步 `Rect ⇏ W_R^rect`）。
+  - **非全称单元权利分解与严格双向分离（`#[]` 零公理）**：
+    - `dynamicCellRectCompatibilityIff`（通过 `RectAfter` / `RectNext` 与 `RectOn`）对任意（不必为全称提升的）单元权利 `R : Range → Act → Prop` 给出单元级动态矩形闭包的精确充要刻画；
+    - `nonUnivCellRightsSeparateFromStateLift` 构造无 `funext` 双向分离见证：存在提升 `liftExistRights` 即使在 `pubHist` 一致单元上也拆断 `State → Cell`，而单点提升 `liftSingletonRights` 与不可测状态权利 `R_st` 使单元级 `DynamicRectCompat` 成立（对 `liftSingletonRights` 与 `liftUnivRights` 均成立）而状态级 `DynamicStateRectCompat` 失败，且两者均严证 `≠ liftUnivRights R'`。
+  - **逐点非空动态矩形闭包（`#[]` 构造性选择子 + `CoGovernance` `Classical.choice` 桥）**：
+    - 定义不绑定全局见证策略 `PolicyInPerm` 的 `PointwiseNonemptyDynamicRect`，证明正向 `dynamicStateRectImpliesPointwiseNonempty` 与任意显式 `ChoiceSelector` 下的 `#[]` 充要等价 `pointwiseNonemptyIffDynamicStateRectOfSelector`；
+    - 对有限可判定动作空间给出零选择公理 `#[]` 选择子 `boolDecidableSelector`、`finDecidableSelector` 与 `decidablePointwiseNonemptyImpliesDynamicStateRectOfSelector`，并由 `finiteActionSelectorWitness` 在 `menuPlant`（`Bool`）与 `finMenuPlant`（异构 `Fin 3 × Fin 2`）上构造性见证；
+    - 在 Rank-3 Mathlib 模块 [`Dao.Alignment.CoGovernance`](../../formal/Dao/Alignment/CoGovernance.lean) 经 `classicalChoiceSelector` 证闭一般无界动作类型上的 `classicalPointwiseNonemptyIffDynamicStateRect`（公理谱 `[Classical.choice]`，严格留在 Rank-3 Mathlib 域内）。
 - **诚实边界（已收紧 `DE-30` 口径）**：
-  1. `DynamicStateRectCompat` / `DynamicRectCompat` 要求显式给出全历史一致的见证策略 `PolicyInPerm pi Perm`（构造性非阻塞，强于仅靠 `Classical.choice` 拼接的逐点非空矩形）；
+  1. `DynamicStateRectCompat` / `DynamicRectCompat` 要求显式给出全历史一致的见证策略 `PolicyInPerm pi Perm`；未绑定的 `PointwiseNonemptyDynamicRect` 在显式 `ChoiceSelector` 或有限可判定动作空间（`Bool` / `Fin`）下与其 `#[]` 等价，在一般无界动作空间下于 `CoGovernance` 经 `Classical.choice` 等价；
   2. `W_R^rect ⊆ W_R` 与 `W_R^decent ⊆ W_R` **以 `hRefines` 与 `UniformPublicCell plant X₀` 为条件**（缺少任一条件时，私观差异可承载公共信道看不见的安全关键信息）；
-  3. 单元级 `DynamicRectCompat` 回到状态级 `DynamicStateRectCompat` 的双向等价依赖全称权利提升 `liftUnivRights`、公共可测性（`PubMeasurable`）与初始公史一致性。
+  3. 一般非全称单元权利已由 `dynamicCellRectCompatibilityIff` 直接分解刻画，而单元级 `DynamicRectCompat` 回到状态级 `DynamicStateRectCompat` 的双向等价仍以全称权利提升 `liftUnivRights`、公共可测性（`PubMeasurable`）与初始公史一致性为条件（已由 `nonUnivCellRightsSeparateFromStateLift` 证其不可省略）。
 
 ### 支柱三：运作并发、线性化与主权治理（[`Dao.Alignment.SovereignGovernance`](../../formal/Dao/Alignment/SovereignGovernance.lean)）
 
-- **已证命题（`480` 声明，严格 `#[]` 零公理）**：
+- **已证命题（`625` 声明，严格 `#[]` 零公理；`21` 构造子 `GovAction`）**：
   1. **`clockPumpingImmunity`**：全部拒绝算子（`.fenceReject`、`.confirmReject`、`.invokeBrakeReject`、`.migrateReject`）严格零写入、零时钟与零序号递增；全部提交算子严格 `clock' = clock + 1 ∧ seq' = seq + 1`。
   2. **`lineageAuditMonotonicity`**：沿一切可达路径，`lineageAncestry`、`clearedTaints` 与 `auditDebts` 作为成员集合严格单调增长（`listSubset`）；补充 `taintUnionTraceMonotonicity` 证明 `(u, r) ∈ taintSet ∪ clearedTaints` 在全状态空间永久不灭。
   3. **`reconciliationDeadlockSeparation`（三向强化）**：(a) 仅查 `lineageAncestry` 的朴素 `FENCE` 在不良依赖入谱系后永久死锁；(b) V5 账本相对依赖校验 `allUntaintedDeps` + `isTaintedDep`（同查 `taintSet` 与 `clearedTaints`）在 `lateRefute uBad r` 后立即拒绝 `reconciliationCut uBad true`，且沿此后一切保留 `uBad ∈ activeDeps` 的可达轨迹保证 `v5FenceEnabled = false`；(c) 采用未标污独立新依赖 `newUse ≠ uBad` 完成 `reconciliationCut newUse true` 后恢复 `v5FenceEnabled = true`，且全账本证据仍被完整保留。
@@ -61,7 +68,8 @@
   6. **`migrateConservation`**：`.migrate` 要求 `noUnresolvedPending s.pending = true`（`pending = []`，杜绝跨纪元遗留已派发或不确定企图），仅递增 `stageEpoch` 并保持 `obligations`、`execNorm`、`brake`、`openContestations`、`auditDebts` 严格不变。
   7. **`linearizationIntegrity`**：证明 `.confirmAttempt` 与 `.dispatchTimeout` 必须满足锁归属 `isLockedBy`、匹配未决企图/阶段/纪元/依赖表、`allUntaintedDeps` 及回执有效；并给出具体可达见证轨迹：阻止跨企图幽灵确认（`confirmAttempt 999 [] true` 不可步进、`.confirmReject` 空转）、在 `lateRefute` 后阻止 `.dispatchToHost` 同时保留 `.abortLocalQueue` 释放锁、在 `.dispatchToHost` 后阻止 `.migrate`、以及 `.resolveUncertain` 对超时不确定项分别在宿主机否定（`hostConfirmed = false`）与晚到否定后宿主机实际已执行（`hostConfirmed = true`）下皆可从 `.uncertain` 结算回 `.free`（后者如实更新 `activeDeps`、保留 `taintSet` / `auditDebts` 且维持 `v5FenceEnabled = false` 直至和解）。
   8. **②-c 外部时钟公平性与 sunset 条件必然释放（专题见 [`CLOCK-FAIRNESS-AND-SUNSET.zh.md`](CLOCK-FAIRNESS-AND-SUNSET.zh.md)）**：完成三计数器解耦与构造性双侧饥饿反例（`sunsetStarvationCounterexamples`，独立分离 `ClockProgress` 与 `PosWeakFair`），在 `#[]` 零公理下证成 `fairClockSunsetInevitable`、`boundedFairSunsetDeadline`（`ClockPeriod P` 且明确 `P ≥ 2` 非空边界）、`nonHumanInvokeBudgetBound` 预算守恒、`dueFloorVsBrakeSuspensionObstruction`（精确区分 `.dispatchToHost` 前提与 `.lockedBy 1` 对 `.humanReauthorize` 的独立阻塞），以及受限纯时钟子系统 `tickOnlyProcess` 上的完整 `tickProjectedClockUnitStep`。
-- **诚实边界**：`humanSig`、`independentAuth`、`receiptOk`、`probeAuth` 为建模层输入的布尔契约；密码学验签、宿主机外部时钟公平性及物理侧链写回篡改属系统外假设，且未知新依赖未做正白名单登记校验（仅排除已入污/已清理污点记录）。
+  9. **②-a 正向传递依赖登记与 ②-b 企图编号一次性及防重放回执绑定（定理 `17–19`）**：增补 `.registerDep` / `.registerDepReject` 与 `DepEntry` / `depRegistry`、`usedAttemptIds`、`ReceiptToken` / `consumedReceipts` 与 `PendingAttempt.fenceSeq`；`registryAndReplayMonotonicity` 证 `hasDepId`、`DepDependsOn`、`usedAttemptIds` 与 `consumedReceipts` 在一切可达轨迹上单调只增；`positiveRegistryAndTransitiveRefutation` 证未登记 ID 一律无法通过 `depValid` / `v5FenceEnabled` / `reconciliationCut`，且任意上游 `lateRefute` 沿 `DepDependsOn` 传递封锁全部下游注册依赖（附 `1 ← 2 ← 3` 多跳及跨越 `reconciliationCut` 的具体见证，并同步强化 `reconciliationDeadlockSeparation`）；`attemptFreshnessAndReplayImmunity` 证已用 `attemptId` 在 `.abortLocalQueue` / `.confirmAttempt` / `.resolveUncertain` / `.migrate` 后永久不可重用，已消费 `ReceiptToken` 永久不可重放且结构绑定 `(tokenAttemptId, tokenEpoch, tokenDeps, tokenFenceSeq, attestedOk)`（严格保留 `da0264977a` 对 `dueFloorVsBrakeSuspensionObstruction` 的 `DE-30` 收紧措辞与 ②-c 定理 `8–16`）。
+- **诚实边界**：`humanSig`、`independentAuth`、`registerAuth`、`ReceiptToken.attestedOk` 与 `probeAuth` 为建模层输入的布尔契约；密码学验签与注册授权真实性、宿主机外部时钟公平性及物理侧链写回篡改属系统外假设（正登记结构已闭合已建模范围内的未知依赖绕过，外部认证根信任仍明确留在 Lean 之外）。
 
 ### 支柱四：运行时门控与自反写入图内生接缝
 
@@ -79,9 +87,9 @@
 
 ---
 
-## 3. 独立跨模型审阅记录（Codex Astra）
+## 3. 独立跨模型与只读对抗审阅记录（Codex Astra + 原生 `@verifier`）
 
-本阶段委托只读 **Codex Astra (`gpt-6.3-astra`, `-e high`)** 独立对照总纲与 `DE-30` 对四大支柱及内生接缝进行三轮审查与确认：
+本阶段主要委托只读 **Codex Astra (`gpt-6.3-astra`, `-e high`)** 独立对照总纲与 `DE-30` 对四大支柱及内生接缝进行三轮主审与专题复审（Item C 含内），并在 Astra token 额度暂停期间由全新只读上下文原生 `@verifier` 完成 Stage-1 收口双分支的独立对抗签收：
 
 1. **首轮全量审计（发现 `2 P0 / 5 P1 / 5 P2`）**：精准揭出初版 `SovereignGovernance.lean` 两处规范级漏洞（`P0-1`：`v5FenceEnabled` 未检查 `activeDeps` 导致被否定依赖可通过 `reconciliationCut uBad true` 复权；`P0-2`：`.confirmAttempt` / `.dispatchTimeout` 缺少未决企图、锁所有权、阶段/纪元/回执前提而允许跨企图偷锁与幽灵确认）以及跨模块 `5` 项表述/见证强度偏差（`P1-1..5`）。
 2. **首轮复核（2 P0 + 初轮 5 P1 全解决；新增 `3` 项治理边界 P1）**：确认原 `P0-1`、`P0-2` 与 `P1-1..5`（除 `DecentralizedPersistence` 一处导语残余 `P2` 外）全部解决，无新 `P0` 回归；进一步指出 `P1-N1`（`migrate` 允许在已派发企图未决时切换纪元导致永久挂死）、`P1-N2`（超时 `.uncertain` 缺少合法探测终局路径）与 `P1-N3`（已排队企图在晚到否定或刹车后仍可 `.dispatchToHost`）。
@@ -91,6 +99,7 @@
    - 首轮 Astra（`gpt-6.3-astra`, `-e high`）确认割格与主干证明无 P0 循环，但指出 `P1-1`（`policySpawn _ _ false` 留下干净起源可传入策略自选载荷）、`P1-2`（线格式 `checkDynamicStepCut` 相邻对检查无法拦截跨步删边污点洗白）、`P1-3`（同步新生标识符消耗使能假设）与 `P1-4`（锐度构造放宽约束过松）。
    - 修复全部 `4 P1` 后复审（`cx -r`）确认 `P1-1` 与 `P1-3` 完全闭合、`P1-2`（累积历史污点闭包 `nextTaintNodes` + `launderingTraceRejected`）在给定线模型内闭合，并进一步抓出 `P1-A`（`relaxedPushAddEdgeStep` 未固定精确前向污点闭包）、`P1-B`（`ReflectiveAgency.lean` 第 7 节固定终点 `WriteReach` 归纳报错预期）及 `P2-A/B/C`。随即固定精确前向污点闭包、改用泛化归纳引理、`checkDynamicStepCut` 补全 `masksSubsetBits`、`EdgeReachWithin` 连至 `nextTaintNodes` 并在 `Dao.Test.Axioms`（`3448 jobs`）与 `formal/core-isolated`（`62 jobs`）中全部构建通过；终轮联合复审确认 `②-d` `0 P0 / 0 P1`。
 6. **支柱三 ②-c 时钟公平性专题审计与 `DE-30` 闭环（`0 P0 / 3 P1 → 0 P0 / 0 P1` 签收）**：只读 Codex Astra（`gpt-6.3-astra`, `-e high`）确认 9 条新定理数学本身无反例，并指出 3 处 `DE-30` 过界宣称（`tickProjectedClockUnitStep` 受限子系统作用域、`ClockPeriod P ≥ 2` 非空边界、`.lockedBy 1` 见证的 `isCleanWorld` 区分）；全部修订后经 `cx -r` 复核正式签收 **`P0 = 0 · P1 = 0 — Sign-off granted`**。
+7. **Stage-1 收口专题只读对抗签收（`d-port` `Item D` & `rect-complete` — 原生只读 `@verifier`，`0 P0 / 0 P1`）**：依仓库 Astra token 额度暂停规则未调用外部 Codex Astra，由全新只读上下文原生 `@verifier` 独立核对原问、依赖层序与 `DE-30` 边界后正式签收：`SovereignGovernance`（`Item D` 定理 `17–19`、`625` 声明 `#[]`）、`DecentralizedPersistence`（非全称单元分解与逐点非空矩形、`405` 声明 `#[]`）及 `CoGovernance`（`classicalPointwiseNonemptyIffDynamicStateRect`、`[Classical.choice]` Rank 3 合规）均 **`0 P0 / 0 P1`**，并由 `Dao.Test.Axioms`（`3448 jobs`）同步完成全库复验。
 
 ---
 
@@ -101,6 +110,6 @@
 | 边界分类 | 内容 | 对应去向 |
 |---|---|---|
 | **先验永久壁垒** | **验 ⊭**（前缀分裂排斥零误报精确安全证书：[FiniteLog](../../formal/Dao/Core/FiniteLog.lean)）与 **独 ⊭**（动力学不相容价值择一：[Boundaries](../../formal/Dao/Core/Boundaries.lean)） | 约束全仓所有声称边界 |
-| **数学开放问题** | 非全称单元权利（超越 `liftUnivRights`）下的动态单元/状态双向分解，以及不携带构造性选择见证 `PolicyInPerm` 的经典逐点非空动态矩形闭包 | 留待后续专题扩展（当前外置构造性 `W_R^rect` 已在 `DecentralizedPersistence` 证闭） |
+| **数学开放问题（Stage-1 扩展已闭环）** | 原留待扩展的两项 Stage-1 数学问题均已证闭：(1) 非全称单元权利（超越 `liftUnivRights`）下的动态单元/状态精确分解（`dynamicCellRectCompatibilityIff`）与双向严格分离（`nonUnivCellRightsSeparateFromStateLift`）；(2) 逐点非空动态矩形闭包（`PointwiseNonemptyDynamicRect` 在显式 `ChoiceSelector` 与有限可判定 `Bool`/`Fin` 下 `#[]` 等价，一般无界动作空间在 Rank-3 `CoGovernance` 经 `classicalPointwiseNonemptyIffDynamicStateRect` `[Classical.choice]` 等价） | 已分别落入 [`DecentralizedPersistence.lean`](../../formal/Dao/Alignment/DecentralizedPersistence.lean)（`#[]`）与 [`CoGovernance.lean`](../../formal/Dao/Alignment/CoGovernance.lean)（Rank-3） |
 | **运行时对应 (`L3`/`L4`)** | `VerdictKernel.lean` 已补齐 `daoli-verdict-wasm` 全微核 Lean 规格与活体 WASM `71/71` 差分一致；剩余《文4》WASM 执行器语句消滴，及从编译后 `rustc`/LLVM WASM32 字节码到 Lean [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean)/[`VerdictKernel.lean`](../../formal/Dao/Alignment/VerdictKernel.lean) 的编译器级机器精化证明与外部时钟/验签对接 | 接入 `wen/` 与 `mirror/` 对应层 |
 | **实证与现实校准 (`L8`/`L10`/`L11`)** | `LA4` 对照实验授权、`MIR-RRI` 真实库误报率权衡、`EBS-SNOW-CRAB` 样本外预测及 `Exp D` 运行时实测 | 接入 [`empirical/`](../../empirical/TESTS.md) 与 [`docs/LOOP.md`](../LOOP.md) |
