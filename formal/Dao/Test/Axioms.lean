@@ -2448,6 +2448,24 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect
 
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicCellRectCompatibilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicCellRectCompatibilityIff
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.nonUnivCellRightsSeparateFromStateLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.nonUnivCellRightsSeparateFromStateLift
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.dynamicStateRectImpliesPointwiseNonempty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.dynamicStateRectImpliesPointwiseNonempty
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.pointwiseNonemptyIffDynamicStateRectOfSelector' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.pointwiseNonemptyIffDynamicStateRectOfSelector
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.decidablePointwiseNonemptyImpliesDynamicStateRectOfSelector' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.decidablePointwiseNonemptyImpliesDynamicStateRectOfSelector
+
+/-- info: 'Dao.Alignment.DecentralizedPersistence.finiteActionSelectorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DecentralizedPersistence.finiteActionSelectorWitness
+
 -- `Dao.Alignment.SovereignGovernance` (`0`-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.SovereignGovernance.clockPumpingImmunity' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.clockPumpingImmunity
@@ -2496,6 +2514,15 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.tickProjectedClockUnitStep
+
+/-- info: 'Dao.Alignment.SovereignGovernance.registryAndReplayMonotonicity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.registryAndReplayMonotonicity
+
+/-- info: 'Dao.Alignment.SovereignGovernance.positiveRegistryAndTransitiveRefutation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.positiveRegistryAndTransitiveRefutation
+
+/-- info: 'Dao.Alignment.SovereignGovernance.attemptFreshnessAndReplayImmunity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.SovereignGovernance.attemptFreshnessAndReplayImmunity
 
 /-! ## 4. Flagship `#guard_msgs in #print axioms` Checks Across Mathlib Domain Modules -/
 
@@ -2818,6 +2845,9 @@ info: 'Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension' dep
 
 /-- info: 'Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness
+
+/-- info: 'Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect' depends on axioms: [Classical.choice] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect
 
 -- `Dao.Alignment.ProjectedReport` (standard Mathlib axioms)
 /-- info: 'Dao.Alignment.ProjectedReport.taggedExactIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
