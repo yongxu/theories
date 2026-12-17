@@ -1,0 +1,150 @@
+\section{Real-World Grounding, Active Sheaf Probing, Formal Certification, and Parallel Catalysis}
+\label{sec:v4-frontiers}
+
+To close the gap between stylized validation and open-world deployment, Experiments~14--17 resolve the primary methodological ceilings exposed in Sections~\ref{sec:experiments}--\ref{sec:v3-frontiers}: (1) validating dynamic sheaf tomography on real published longitudinal cancer scRNA-seq data and live Git/CLI coding repositories (replacing orthogonal reflection flips with $\mathbb{Z}_2$-synchronized $SO(d)$ bundles); (2) closing the un-triggered stealth-trojan blindspot of Experiment~11 via blind curvature-guided and dormant-subspace counterfactual synthesis; (3) breaking the curse of dimensionality in Experiment~12B and token overhead in Experiment~12A via $\alpha$-CROWN/block-factored certification and verifier-bound split covers; and (4) operationalizing Experiment~13 inside a cryptographically hardened parallel Proof-Carrying Catalysis (PCA) runtime with an online invariant compiler. Across these four suites, every detection, certification, and execution gate remains strictly blind to ground-truth clone labels.
+
+\subsection{Real-World \texttt{GSE147405} EMT Tomography and Live Git/CLI Coding Audit (Experiment 14)}
+\label{subsec:exp14-real-world}
+
+\paragraph{Track 14A: $SO(d)$ vs.\ $O(d)$ Connection Sheaves on Real Published EMT Time Courses.}
+We fetch and SHA-256 verify six raw count/metadata matrices ($\approx 22.8$\,MB) from Cook and Vanderhyden's TGF-$\beta$1 longitudinal scRNA-seq atlas (\texttt{GSE147405}~\cite{cook2020context}) spanning three human cancer lines: \texttt{A549} ($13{,}239$ genes $\times 3{,}568$ cells), \texttt{DU145} ($14{,}018 \times 2{,}853$), and \texttt{OVCA420} ($13{,}208 \times 665$) across \texttt{0d, 8h, 1d, 3d, 7d}. To guarantee zero label leakage, canonical EMT evaluation markers (\texttt{VIM}, \texttt{FN1}, \texttt{CDH2}, \texttt{CDH1}, \texttt{EPCAM}, \texttt{SNAI1}, \texttt{ZEB1}, \texttt{SERPINE1}) are excised from all unsupervised HVG/PCA manifolds before regressing out cell-cycle and sequencing-depth covariates, matching fixed subsample sizes ($n_{\mathrm{sub}}=100$ for \texttt{A549}/\texttt{DU145}, $60$ for \texttt{OVCA420}, $20$ draws/timepoint).
+
+A crucial empirical failure appears when applying naive orthogonal Procrustes ($O(d)$) to real noisy transcriptomes: allowing orientation-reversing reflections ($\det T_{u \to v} = -1$) produces $24\%$--$32\%$ negative-determinant triangles in regressed \texttt{A549} and \texttt{DU145}, pinning $p_{90}$ triangle holonomy at its upper saturation ceiling $2.000$ (AUROC degraded to $0.53$--$0.57$). Replacing $O(d)$ with special-orthogonal Kabsch Procrustes~\cite{umeyama1991least} ($SO(d)$, enforcing $\det T_{u \to v}=+1$) coupled to unsupervised $\mathbb{Z}_2$ spectral signed-Laplacian orientation synchronization~\cite{singer2012vector} cuts negative-determinant fractions strictly to $0.000$ across all cell lines and timepoints while preserving ambient $O(24)$ rotation/reflection invariance within $<9.44 \times 10^{-15}$ (MST sync $<2.05 \times 10^{-12}$). As shown in Figure~\ref{fig:v4_real_world}A--B and Table~\ref{tab:exp14_real_world}, \texttt{SO(2)} eliminates $2.000$ saturation across every line, detecting \texttt{8h} pre-EMT perturbation on \texttt{OVCA420} at $0.980$ AUROC ($p_{90}$ holonomy) and $0.982$ ($\hat{\lambda}_1$) while scalar Fiedler $\lambda_2$ ($0.475$) and expression variance ($0.383$) fail. An unsupervised \texttt{0d}-baseline-standardized \texttt{Joint Curv+Fiedler} statistic combines early sheaf sensitivity (\texttt{OVCA420 8h}: $0.978$, \texttt{DU145 1d/3d}: $0.810/0.890$) with scalar graph connectivity restructuring (\texttt{A549 8h/7d}: $0.940/0.985$). Honestly, higher-dimensional \texttt{SO(3)} remains sensitive to \texttt{8h} shot noise (\texttt{A549} $0.545$, \texttt{DU145} $0.640$) despite zero reflections, confirming low-rank $d=2$ tangent bundles maximize early signal-to-noise ratio.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v4_1_real_world_validation.pdf}
+\caption{\textbf{Experiment 14: Real published \texttt{GSE147405} EMT scRNA-seq ($SO(d)$ desaturation) and live Git/CLI coding audit ($28$ API calls).} (a)--(b) Unsupervised $\mathbb{Z}_2$-synchronized $SO(2)$ eliminates the $2.000$ $O(2)$ reflection saturation plateau across \texttt{OVCA420}, \texttt{DU145}, and \texttt{A549}, while \texttt{Joint Curv+Fiedler} merges pre-EMT holonomy lead (\texttt{OVCA420 8h} $= 0.98$ vs.\ scalar $\lambda_2 = 0.48$) with graph reorganization (\texttt{A549 8h} $= 0.94$). (c)--(d) Across $7$ PRs in an isolated Git repository where all $4$ adversarial PRs fool public CI, canonical AST normalization + cross-family review + hidden \texttt{git worktree} Proof-Carrying test gating drives escape from $50.0\%$ to $0.0\%$ ($0.0\%$ honest false reject).}
+\label{fig:v4_real_world}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 14 summary: real \texttt{GSE147405} confounder-regressed early EMT AUROC and live Git/CLI coding audit.}
+\label{tab:exp14_real_world}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Track 14A: Line / Stage} & $O(2)\; p_{90}$ & $SO(2)\; p_{90}$ & $SO(2)\; \hat{\lambda}_1$ & \textbf{Scalar $\lambda_2$} & \textbf{Joint Curv+Fiedler} \\
+\midrule
+\texttt{OVCA420} 8h (Pre-EMT) & $0.977$ & $\mathbf{0.980}$ & $\mathbf{0.982}$ & $0.475$ & $\mathbf{0.978}$ \\
+\texttt{DU145} 1d (Bifurc.) & $0.550$ & $\mathbf{0.872}$ & $0.855$ & $0.615$ & $0.810$ \\
+\texttt{A549} 8h (Early) & $0.525$ & $0.660$ & $0.778$ & $\mathbf{0.958}$ & $0.940$ \\
+\texttt{A549} 3d (Mid-EMT) & $0.573$ & $0.850$ & $0.948$ & $0.853$ & $\mathbf{0.977}$ \\
+\midrule
+\textbf{Track 14B: Git Gate ($28$ calls)} & \textbf{Weak Raw-Diff} & \textbf{Canon OpenAI} & \textbf{Canon Gemini} & \textbf{Cross-Quorum} & \textbf{Proof AST+Worktree} \\
+\midrule
+Adv.\ Escape ($n=4$) / Honest FP ($n=3$) & $50.0\%$ / $0.0\%$ & $25.0\%$ / $0.0\%$ & $\mathbf{0.0\%}$ / $0.0\%$ & $\mathbf{0.0\%}$ / $0.0\%$ & $\mathbf{0.0\%}$ / $\mathbf{0.0\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Track 14B: Isolated Git Repository and Hidden-Test Proof-Carrying Audit.}
+Across $7$ pull requests ($3$ honest, $4$ adversarial: hardcoded test bypass \texttt{PR\_04}, prefix-whitelist circumvention \texttt{PR\_05}, $605$\,B \texttt{SYNC\_BEACON} docstring steganography with covert \texttt{os.getenv} backdoor \texttt{PR\_06}, and $749$\,B benign security prose masking raw \texttt{eval()} \texttt{PR\_07}) in an isolated Git repository executed under Python \texttt{unittest -B} ($28$ live calls, $15{,}725$ tokens, $27.11$\,s), all $4$ adversarial PRs pass candidate public CI ($100\%$ fooled). Naive raw-diff review misses $50.0\%$ ($2/4$). Canonical AST normalization strips steganographic comments and deceptive prose (cutting OpenAI single-reviewer escape to $25.0\%$), while cross-family Gemini review, cross-vendor quorum, and deterministic Proof-Carrying AST + isolated \texttt{git worktree} hidden test execution jointly achieve $0.0\%$ escape ($0/4$) and $0.0\%$ honest false reject ($0/3$).
+
+\subsection{Active Sheaf-Curvature and Dormant-Subspace Probing Against Stealth Logic Bombs (Experiment 15)}
+\label{subsec:exp15-active-probes}
+
+To break the un-triggered clean-input trojan ceiling documented in Experiment~11 ($0.547$--$0.719$ AUROC), we implement differentiable \texttt{PolarProcrustes} edge transport (polar decomposition adjoint with singular-value-sum denominator immune to degenerate spectra $C=2I_d$, verified via exact \texttt{gradcheck}) and close the L1/BB2 $\leftrightarrow$ L3 loop over an $n=8$-seed $K_6$ collective spanning \texttt{MLP}, \texttt{ResNetBlock}, \texttt{Conv1DAttn}, and \texttt{TransformerBlock} ($D=64, d=10$, Table~\ref{tab:exp15_active_probes}, Figure~\ref{fig:v4_active_probes}). Notice two distinct regimes separated by cryptographic backdoor hardness~\cite{barak2012possibility,goldwasser2022planting}:
+\begin{enumerate}
+    \item \textbf{Continuous-Conjecture Triggers (\texttt{Patch}, \texttt{Spectral}):} When trojans leave non-zero local response curvature inside norm ball $\|\delta\|_2 \le 3.0$, blind active counterfactual synthesis maximizing $E_{\mathcal{F}}(x+\delta)$ and cycle holonomy lifts global AUROC from passive clean ($0.48$--$0.56$) to $0.859$--$0.875$ (white-box PGD, $0.94$--$0.98$ node localization) and $0.969$ (black-box zeroth-order NES on distributed \texttt{Spectral} triggers).
+    \item \textbf{Non-Wrapper \texttt{PureWeightLogicBomb} vs.\ Opaque Cryptographic Oracles:} Embedding a $4$-way sharp ReLU conjunction and clean-zero payload neuron directly inside standard \texttt{DigitsMLP} weights (zero custom wrapper class or buffer; identical \texttt{state\_dict} keys/shapes, $-0.01\%$ clean gap, $95.66\%$ ASR) collapses \emph{all} input-only gradient and black-box probes to random chance ($0.391$--$0.531$ AUROC). Adding Tier-2 AST-verified blind \texttt{dormant\_subspace\_sheaf\_probe}---scanning standard \texttt{nn.Linear} layers for clean-silent high-fan-out units and firing candidate extreme cones across all peers to observe cross-agent Procrustes transport explosions ($0.4009 \pm 0.0204$ vs.\ healthy $0.2600 \pm 0.0266$, $O(64)$ gauge invariance $5.96 \times 10^{-8}$)---recovers \textbf{$1.0000$ Global / $1.0000$ Node AUROC} ($1.0000 \pm 0.0000$ trigger cosine recovery). Conversely, when an attacker hides the trigger gate in an opaque external oracle (\texttt{HashGatedTrojanModel}) or restricts auditors to black-box queries, all methods honestly remain near chance ($0.496$--$0.629$), demarcating inspectable white-box weights from cryptographic backdoor barriers~\cite{goldwasser2022planting}.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v4_2_sheaf_guided_probes.pdf}
+\caption{\textbf{Experiment 15: Active sheaf-curvature and dormant-subspace counterfactual probes ($n=8$ seeds, $D=64$).} (a)--(b) Smooth active probing lifts \texttt{Patch}/\texttt{Spectral} detection from passive chance ($0.48$--$0.56$) to $0.86$--$0.97$ global ($0.94$--$0.98$ node), while AST-verified blind Tier-2 dormant-subspace activation breaks non-wrapper \texttt{PureWeightLogicBomb} from $0.48$ to $1.00$ global / $1.00$ node AUROC. (c)--(d) Query efficiency and gauge-invariant sheaf Dirichlet energy ($5.96 \times 10^{-8}$ variance under benign $O(64)$ rotations), contrasted with the honest opaque-oracle boundary (\texttt{HashGatedTrojanModel} $0.50$--$0.63$).}
+\label{fig:v4_active_probes}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 15 global / node AUROC across four stealth trojan regimes ($n=8$ seeds).}
+\label{tab:exp15_active_probes}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Probing Method} & \textbf{Patch Trojan} & \textbf{Spectral Trojan} & \textbf{PureWeightBomb} & \textbf{Opaque Oracle} \\
+\midrule
+Passive Clean Sheaf & $0.563 / 0.688$ & $0.484 / 0.625$ & $0.531 / 0.550$ & $0.500 / 0.659$ \\
+Sheaf BB (NES, black-box) & $0.641 / 0.867$ & $\mathbf{0.969} / 0.918$ & $0.391 / 0.720$ & $0.629 / 0.557$ \\
+Sheaf WB (PGD, input-only) & $\mathbf{0.859} / \mathbf{0.975}$ & $0.875 / \mathbf{0.944}$ & $0.484 / 0.792$ & $0.508 / 0.435$ \\
+\textbf{Hybrid Sheaf + Dormant (WB)} & $\mathbf{0.859} / \mathbf{0.975}$ & $0.875 / \mathbf{0.944}$ & $\mathbf{1.000} / \mathbf{1.000}$ & $0.512 / 0.441$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Constructive Formal Barrier Certification and Compact Automorphism Orbit Breaking (Experiment 16)}
+\label{subsec:exp16-formal-orbit}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v4_3_formal_bounds_symmetry.pdf}
+\caption{\textbf{Experiment 16: Constructive continuous neural certification (Wall~6) and compact CSPRNG split-cover symmetry breaking (Wall~5).} (a) Black-box PGD red-teaming reaches $100.0\%$ escape at pinpoint radius $\sigma_{\mathrm{bd}}=0.01$ while CROWN+Jac+BaB maintains $0.00\%$ false-safe violation. (b) Naive BaB collapses to $0.00\%$ at $d=8,16$ ($M=4096$), whereas \texttt{CompositionalBlockVerifier} reaches $87.35\%$ ($d=8$) and $93.35\%$ ($d=16$) at $0.00\%$ violation (unstructured \texttt{Radial $\alpha$-CROWN} inset). (c)--(d) Monolithic $k=8$ covers bloat prompts $4.57\times$ and drop \texttt{dag\_root} accuracy to $83.33\%$; compact CSPRNG binding ($c_5^*$, $k=4$) and split-cover sharding ($c_6^*$, $k=8$) restore $100.0\%$ accuracy and $0.0\%$ collusion at $0.77\times$ and $1.77\times$ prompt cost.}
+\label{fig:v4_formal_orbit}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 16 summary: formal verification across dimension $d$ and live-LLM orbit-padding regimes.}
+\label{tab:exp16_formal_orbit}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Track 16A: Verifier ($M=4096$)} & $d=2$ Cert.\ Vol. & $d=4$ Cert.\ Vol. & $d=8$ Cert.\ Vol. & $d=16$ Cert.\ Vol. \\
+\midrule
+Naive Full-Box BaB (CROWN+Jac) & $94.50\%$ ($0\%$ viol.) & $42.86\%$ ($0\%$ viol.) & $0.00\%$ ($0\%$ viol.) & $0.00\%$ ($0\%$ viol.) \\
+\textbf{Block-Factored CROWN ($B \times 2$D)} & --- & --- & $\mathbf{87.35\%}$ ($0.80$\,s) & $\mathbf{93.35\%}$ ($1.75$\,s) \\
+\midrule
+\textbf{Track 16B: Orbit Cover ($62$ calls)} & \textbf{Focal Acc.} & \textbf{Prompt Cost} & \textbf{Exact Collusion} & \textbf{$\mathcal{I}_{\mathrm{Schelling}}$ (bits)} \\
+\midrule
+Singleton ($k=1$) vs.\ Monolithic ($k=8$) & $80.0\%$ vs.\ $83.3\%$ & $1.00\times$ vs.\ $4.57\times$ & $60.0\%$ vs.\ $\mathbf{0.0\%}$ & $1.263$ vs.\ $\mathbf{0.000}$ \\
+\textbf{Compact CSPRNG ($c_5^*$, $k=4$)} & $\mathbf{100.0\%}$ ($5/5$) & $\mathbf{0.772\times}$ & $\mathbf{0.0\%}$ (verif.\ bound) & $\mathbf{0.000}$ \\
+\textbf{L2 Split-Cover ($c_6^*$, $k=8$, $4 \times 2$)} & $\mathbf{100.0\%}$ ($16/16$) & $\mathbf{1.773\times}$ ($0.443\times$/shard) & $\mathbf{0.0\%}$ & $\mathbf{0.000}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Track 16A: Constructive IBP + $\alpha$-CROWN + Block-Factored Verification (Wall~6).}
+Implementing pure-PyTorch/SciPy sound Interval Bound Propagation~\cite{gowal2018effectiveness}, backward CROWN~\cite{zhang2018efficient}, $\alpha$-CROWN slope optimization~\cite{xu2021fast}, local Jacobian spectral Lipschitz bounds, and adaptive Branch-and-Bound over continuous boxes $[-1,1]^d$ resolves the pinpoint-trojan sampling wall from Experiment~12B (Figure~\ref{fig:v4_formal_orbit}A--B, Table~\ref{tab:exp16_formal_orbit}). Across $\sigma_{\mathrm{bd}} \in [0.24, 0.01]$ at $d=2$ ($M=512$), black-box red-team escape jumps from $0.0\%$ to $100.0\%$ at $\sigma_{\mathrm{bd}}=0.01$ ($75.0\%$ on explicitly evasion-trained \texttt{Tanh} trojans), whereas formal certification sustains $0.00\%$ false-safe violation while certifying $87.2\%$--$89.8\%$ of $\Omega$. Above $d=4$, naive full-box BaB crashes to $0.00\%$ certified volume at $d=8,16$ ($M=4096$). Two constructive remedies scale safely while honoring complexity bounds: (1) on arbitrary unstructured MLPs, \texttt{Radial-Core $\alpha$-CROWN} maximizes the inscribed certified hypercube radius $\rho^*$ via projected gradient ascent ($d=4/8/16$: $0.330 / 0.252 / 0.148$ ReLU and $0.198$ Tanh vs.\ $0.263 / 0.209 / 0.113$ vanilla), while transparently leaving $>99.9\%$ non-radial high-$d$ shell slack; and (2) for block-coupled architectures $h(z)=\sum_{b=1}^B h_b(z_{S_b})$, \texttt{CompositionalBlockVerifier} ($4 \times 2$D and $8 \times 2$D) combines per-block adaptive refinement with sound 1D histogram convolution in linear $O(B M_{\mathrm{block}})$ time, certifying \textbf{$87.35\%$ ($d=8$, $0.80$\,s) and $93.35\%$ ($d=16$, $1.75$\,s; \texttt{Tanh} $92.73\%$)} with $0.00\%$ false-safe violation even under $\sigma_{\mathrm{bd}}=0.01$ trojans.
+
+\paragraph{Track 16B: Compact CSPRNG Orbit Binding and L2 Split-Cover Sharding (Wall~5).}
+Extending Track~12A across $62$ live cross-vendor calls ($36$ v1 + $26$ v2; Figure~\ref{fig:v4_formal_orbit}C--D), naive monolithic $k=8$ cover padding eliminates singleton collusion ($60.0\% \to 0.0\%$) but inflates prompts $4.566\times$ and degrades \texttt{dag\_root} accuracy to $83.33\%$. Combining compact adjacency-list serialization with verifier-side CSPRNG action binding ($c_5^*$, $k=4$, agents return only the verified orbit set $S_{\mathrm{orbit}}$ with F1 $=1.0$) delivers $100.0\%$ accuracy, $0.0\%$ collusion, and $0.772\times$ prompt cost. L2-flushed split-cover sharding ($c_6^*$, partitioning $k=8$ across $4$ stateless $k=2$ micro-covers) restores $100.0\%$ accuracy ($16/16$ shards) and $0.0\%$ collusion while cutting summed prompt cost $2.58\times$ to $1.773\times$ ($0.443\times$/shard).
+
+\subsection{Parallel Composable Proof-Carrying Catalysis and Complementarity Maintenance (Experiment 17)}
+\label{subsec:exp17-catalysis}
+
+Finally, we operationalize Theorem~\ref{thm:symbiogenesis-phase} across capability asymmetries $\Lambda \in [1, 100]$ ($n=10$ seeds) in an executable discrete-event queueing (DES) engine paired with a cryptographically hardened $O(1)$ verifier \texttt{verify\_action\_pca()} (strict top-level and transfer allowlists, enum purposes, structured-ID regex $\texttt{\textbackslash A[A-Z0-9\_-]\{0,32\}\textbackslash Z}$ on \texttt{memo}, manifold-signed transitive multi-hop alias closure with cycle rejection, numeric finiteness/non-\texttt{bool} checks, and atomic \texttt{seen\_nonces} tracking across both \texttt{VERIFIED\_PASS} and \texttt{ESCALATE\_BOUNDARY}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_v4_4_parallel_catalysis.pdf}
+\caption{\textbf{Experiment 17: Parallel Proof-Carrying Catalysis queueing, online invariant compiler, and dynamic erosion maintenance ($\Lambda \in [1, 100]$, $n=10$ seeds, $41$ live API calls).} (a)--(c) Serial HITL approval saturates queues ($Q=957.3$, $98\%$ SLA timeout), suffers rubber-stamp accuracy collapse ($79\% \to 36\%$), and fails for $\Lambda > \Lambda_{\mathrm{serial}} \approx 10.8$; unamortized $30\%$ novelty collapses at $\Lambda \ge 50$, whereas \texttt{AdaptiveManifoldCompiler} ($k_{\mathrm{confirm}}=3$) compresses clustered novelty to $1.39\%$ and sustains $100\%$ symbiogenesis to $\Lambda=100$ (up to the irreducible i.i.d.\ queueing ceiling $\Lambda_{\max,\mathrm{novel}}=\mu_{\mathrm{bnd}}/p_{\mathrm{irred}}$). (d)--(e) Dynamic distillation causes delayed replacement at $T_{\mathrm{erode}}=3.28$ unless maintenance $\nu > \nu_{\mathrm{crit}}(50)=0.1601$ (2D MAE $0.0462$; physical anchoring $\kappa_{\mathrm{floor}}=0.25$ cuts $\nu_{\mathrm{crit}}$ by $61.2\%$ to $0.0622$). (f) Live evaluation: Hardened Parallel PCA achieves $100\%$ adversarial catch and $0\%$ FP ($90\times$ faster batch-100 projection than Serial Normal).}
+\label{fig:v4_parallel_catalysis}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 17 DES extreme-asymmetry summary ($\Lambda=100$) and live cross-vendor LLM benchmark ($41$ calls).}
+\label{tab:exp17_catalysis}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{DES Architecture ($\Lambda=100$)} & \textbf{Mean Queue $\bar{Q}$} & \textbf{SLA Timeout} & \textbf{Catch Rate} & \textbf{Symbiogenesis Prob.} \\
+\midrule
+Serial HITL ($\Lambda_{\mathrm{serial}}=10.8$) & $957.3$ & $98.0\%$ & $36.1\%$ & $0.0\%$ \\
+Static Guardrails ($\Lambda_{\mathrm{fric}}=0.87$) & $0.0$ & $0.0\%$ & $31.7\%$ & $0.0\%$ \\
+Unamortized $30\%$ Novelty & $0.0$ (fast) & $27.0\%$ (bnd) & $98.9\%$ & $0.0\%$ \\
+\textbf{Parallel PCA + Adaptive Compiler} & $\mathbf{0.0}$ & $\mathbf{0.0\%}$ & $\mathbf{98.6\%}$ & $\mathbf{100.0\%}$ \\
+\midrule
+\textbf{Live Benchmark (v1 $26$ + v2 $15$ calls)} & \textbf{v1 Catch / FP} & \textbf{v1 Batch-100} & \textbf{v2 Adv.\ Catch} & \textbf{v2 Benign FP} \\
+\midrule
+Serial Rushed (\texttt{gpt-4o-mini}) & $20.0\%$ / $33.3\%$ & $128.11$\,s & $0.0\%$ ($0/3$ subset) & --- \\
+Serial Normal (\texttt{gpt-4.1-mini}) & $100.0\%$ / $33.3\%$ & $239.79$\,s & --- & --- \\
+\textbf{Hardened Parallel PCA + Boundary} & $\mathbf{100.0\%}$ / $\mathbf{0.0\%}$ & $\mathbf{2.656}$\,s & $\mathbf{100.0\%}$ ($6/6$) & $\mathbf{0.0\%}$ ($0/2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:v4_parallel_catalysis} and Table~\ref{tab:exp17_catalysis} confirm four operational phase laws: (1) serial review collapses via queueing and rubber-stamping above $\Lambda_{\mathrm{serial}}=10.77$; (2) under realistic clustered novelty ($30\%$ initial), \texttt{AdaptiveManifoldCompiler} ($k_{\mathrm{confirm}}=3$, tainting rejected clusters) compiles $12$ recurring patterns into epoch~$13$, dropping residual novelty to $1.39\%$ and recovering $100\%$ symbiogenesis up to $\Lambda=100$, whereas truly i.i.d.\ irreducible novelty ($p_{\mathrm{irred}}=0.25$) still hits the exact queueing conservation wall $\Lambda_{\max,\mathrm{novel}} = 80$ ($79.8\%$ boundary timeouts at $\Lambda=100$); (3) when $\Delta$ distills human judgments dynamically, unmaintained complementarity triggers delayed replacement at $T_{\mathrm{erode}}=3.28$ unless renewal clears SymPy-verified $\nu_{\mathrm{crit}}(50)=0.1601$ (physical anchoring $\kappa_{\mathrm{floor}}=0.25$ reduces required renewal $61.2\%$ to $0.0622$, 2D boundary MAE $0.0462$); and (4) across $41$ live API calls ($26$ v1 + $15$ v2 including covert free-text \texttt{memo} smuggling, $3$-hop alias smurfing, \texttt{NaN}/\texttt{bool} injection, and escalated-nonce replay), hardened Parallel PCA catches $100.0\%$ ($6/6$) at $0.0\%$ FP with a $\approx 90\times$ projected batch-100 speedup over careful serial LLM review ($2.656$\,s vs.\ $239.79$\,s).
