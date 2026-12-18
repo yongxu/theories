@@ -1,0 +1,2601 @@
+{
+  "schema_version": "wen-atlas-dynamics-v1",
+  "total_leaf_modules": 110,
+  "modules": [
+    "Dao.Alignment.BrakeReview",
+    "Dao.Alignment.CoAlignment",
+    "Dao.Alignment.CoGovernance",
+    "Dao.Alignment.CompoundingLockIn",
+    "Dao.Alignment.DecentralizedPersistence",
+    "Dao.Alignment.DistinctionGenesis",
+    "Dao.Alignment.EndogenousLockIn",
+    "Dao.Alignment.ExtractorRefinement",
+    "Dao.Alignment.FollowableHarmony",
+    "Dao.Alignment.GatedRuntime",
+    "Dao.Alignment.Mechanistic",
+    "Dao.Alignment.MultiAgentCoSelection",
+    "Dao.Alignment.MultiSeasonRegen",
+    "Dao.Alignment.OssCommitSplitBridge",
+    "Dao.Alignment.ProjectedReport",
+    "Dao.Alignment.RealHarmSplitBridge",
+    "Dao.Alignment.Refinement",
+    "Dao.Alignment.ReflectiveAgency",
+    "Dao.Alignment.ShengshengBoundary",
+    "Dao.Alignment.ShengshengDynamics",
+    "Dao.Alignment.ShengshengSkeleton",
+    "Dao.Alignment.SovereignGovernance",
+    "Dao.Alignment.SovereignGovernanceExec",
+    "Dao.Alignment.TR2SplitBridge",
+    "Dao.Alignment.TimelyObservation",
+    "Dao.Alignment.VerdictKernel",
+    "Dao.Alignment.VerifiedVerdictWasm",
+    "Dao.Alignment.VerifiedVerdictWasmCuts",
+    "Dao.Alignment.VerifiedVerdictWasmScalars",
+    "Dao.Alignment.WasmCore",
+    "Dao.Analysis.ActionValue",
+    "Dao.Analysis.AdaptiveQuotientRollout",
+    "Dao.Analysis.AffineEnvelope",
+    "Dao.Analysis.Blackwell",
+    "Dao.Analysis.CommutantDrain",
+    "Dao.Analysis.Dynamics",
+    "Dao.Analysis.GeometricIncrement",
+    "Dao.Analysis.Operational",
+    "Dao.Analysis.OvershootEscape",
+    "Dao.Analysis.ProbAdaptiveSync",
+    "Dao.Analysis.Probability",
+    "Dao.Analysis.ProbeControl",
+    "Dao.Analysis.QuantitativeLift",
+    "Dao.Analysis.QuantumExactSlice",
+    "Dao.Analysis.QuotientLaw",
+    "Dao.Analysis.QuotientRollout",
+    "Dao.Analysis.RationalIntervalSlice",
+    "Dao.Analysis.RationalStochasticSlice",
+    "Dao.Analysis.ReadBudget",
+    "Dao.Analysis.SurgicalQuotient",
+    "Dao.Analysis.Synthesis",
+    "Dao.Core.AdaptiveHorizons",
+    "Dao.Core.AdaptiveSerialSync",
+    "Dao.Core.Arithmetic",
+    "Dao.Core.AttentionAndCompression",
+    "Dao.Core.Boundaries",
+    "Dao.Core.CausalCompression",
+    "Dao.Core.CausalPosetAndFeedback",
+    "Dao.Core.CommonReading",
+    "Dao.Core.Completion",
+    "Dao.Core.Composition",
+    "Dao.Core.CompoundDynamics",
+    "Dao.Core.Continuation",
+    "Dao.Core.CoproductAndCovering",
+    "Dao.Core.CrossModelResourceControl",
+    "Dao.Core.CrossModelTransfer",
+    "Dao.Core.DifferentialRing",
+    "Dao.Core.DynamicWriteGraph",
+    "Dao.Core.FiniteLog",
+    "Dao.Core.GroupFactorization",
+    "Dao.Core.Guarantee",
+    "Dao.Core.Handoff",
+    "Dao.Core.ImpermanentBecoming",
+    "Dao.Core.IntersubjectiveField",
+    "Dao.Core.JointKernel",
+    "Dao.Core.LandedCatch",
+    "Dao.Core.LivingUnit",
+    "Dao.Core.LocalDependence",
+    "Dao.Core.LocalRegeneration",
+    "Dao.Core.LosableUnit",
+    "Dao.Core.MacroUnit",
+    "Dao.Core.MarginTransfer",
+    "Dao.Core.Meta",
+    "Dao.Core.NondetSerialSync",
+    "Dao.Core.Observation",
+    "Dao.Core.Openness",
+    "Dao.Core.OperatorGenesis",
+    "Dao.Core.Persistence",
+    "Dao.Core.ProbeCycle",
+    "Dao.Core.RepairEvidence",
+    "Dao.Core.ScaleUnit",
+    "Dao.Core.SelfReferenceBoundary",
+    "Dao.Core.SerialStream",
+    "Dao.Core.SituationOperator",
+    "Dao.Core.StorageEscape",
+    "Dao.Core.SurgicalIntervention",
+    "Dao.Core.TimeEnvelope",
+    "Dao.Core.Unfolding",
+    "Dao.Core.Unit",
+    "Dao.Core.Witnesses",
+    "Dao.Learning.AttentionAndICL",
+    "Dao.Learning.CausalReadout",
+    "Dao.Learning.CompressionAndGrokking",
+    "Dao.Learning.CompressionBridge",
+    "Dao.Learning.MultiEigenvalueEoS",
+    "Dao.Learning.QuarticFlatness",
+    "Dao.Learning.RelationalGenesis",
+    "Dao.Learning.ResidualAndNorm",
+    "Dao.Learning.SuperpositionAndLoRA",
+    "Dao.Learning.SurgicalReadout"
+  ],
+  "dynamics": [
+    {
+      "id": "D-CORE-001",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "过程展开与迹",
+      "summary": "Discrete action-labelled process unfolding, execution traces, reachability, and frame windows.",
+      "modules": [
+        "Dao.Core.Unfolding"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Unfolding.Process",
+        "Dao.Core.Unfolding.Enabled",
+        "Dao.Core.Unfolding.Trace",
+        "Dao.Core.Unfolding.Run",
+        "Dao.Core.Unfolding.Novel"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-002",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "后续同答与最小摘要",
+      "summary": "Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation.",
+      "modules": [
+        "Dao.Core.Continuation"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Continuation.after",
+        "Dao.Core.Continuation.Same",
+        "Dao.Core.Continuation.sameIffBestSound",
+        "Dao.Core.Continuation.exactSummaryIffSame",
+        "Dao.Core.Continuation.extensionRefines"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-003",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "时序包络守卫",
+      "summary": "Time-indexed upper-bound envelopes turned into monotone step guards over evolving trajectories.",
+      "modules": [
+        "Dao.Core.TimeEnvelope"
+      ],
+      "lean_anchors": [
+        "Dao.Core.TimeEnvelope.timedProcess",
+        "Dao.Core.TimeEnvelope.envelopeCert",
+        "Dao.Core.TimeEnvelope.envelopeRun",
+        "Dao.Core.TimeEnvelope.constantSublevelCert"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-004",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "串行算子流与阶段迁移",
+      "summary": "Serial operator-stream context keys, ablation splits, scoped chart steps, and safe stage migration.",
+      "modules": [
+        "Dao.Core.SerialStream"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SerialStream.runUnder",
+        "Dao.Core.SerialStream.bareStreamExactIffKeyIndep",
+        "Dao.Core.SerialStream.coverAblationSplits",
+        "Dao.Core.SerialStream.StageMigration",
+        "Dao.Core.SerialStream.migratePreservesSafetyAndNoSilentDischarge"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-005",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "非确定串行同步",
+      "summary": "Strict zero-axiom nondeterministic serial synchronization, prefix guards, and relational reset exposure.",
+      "modules": [
+        "Dao.Core.NondetSerialSync"
+      ],
+      "lean_anchors": [
+        "Dao.Core.NondetSerialSync.allPrefixesImpliesGuard",
+        "Dao.Core.NondetSerialSync.RelSyncedOn",
+        "Dao.Core.NondetSerialSync.postStep",
+        "Dao.Core.NondetSerialSync.relSyncedOnIffJointNonVacReset"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-006",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "自适应对话树同步",
+      "summary": "Bounded-depth adaptive dialogue trees, broadcast vs. interactive probing, and handoff transfer of adaptive sync.",
+      "modules": [
+        "Dao.Core.AdaptiveSerialSync"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AdaptiveSerialSync.DialogueTree",
+        "Dao.Core.AdaptiveSerialSync.WithinDepth",
+        "Dao.Core.AdaptiveSerialSync.broadcastTreeWithinDepth",
+        "Dao.Core.AdaptiveSerialSync.adaptiveSyncHandoffTransfer"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-007",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "无常演化与切变名",
+      "summary": "Impermanent becoming: time-slice validity, shifting cut languages, and non-commuting disturbing cuts.",
+      "modules": [
+        "Dao.Core.ImpermanentBecoming"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ImpermanentBecoming.TimeSliceFamily",
+        "Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName",
+        "Dao.Core.ImpermanentBecoming.DisturbingCut",
+        "Dao.Core.ImpermanentBecoming.nonCommutingCutsRefuteStaticProperties"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-008",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "宿主耦合与去耦增生",
+      "summary": "Host-subsystem coupling vs. decoupled proliferation exhausting both host viability and self.",
+      "modules": [
+        "Dao.Core.ImpermanentBecoming"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ImpermanentBecoming.HostSubState",
+        "Dao.Core.ImpermanentBecoming.coupledFeedbackPreservesHostGfp",
+        "Dao.Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf",
+        "Dao.Core.ImpermanentBecoming.subMassOnlyProxyBlindToHostCollapse",
+        "Dao.Core.ImpermanentBecoming.becomingDynamicsNotEntailsNormativeWay"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-009",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "因果偏序事件网",
+      "summary": "Partial-order causal event nets, spacelike independence, past cones, and framed action write-isolation.",
+      "modules": [
+        "Dao.Core.CausalPosetAndFeedback"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+        "Dao.Core.CausalPosetAndFeedback.Spacelike",
+        "Dao.Core.CausalPosetAndFeedback.CausalChain",
+        "Dao.Core.CausalPosetAndFeedback.PastCone",
+        "Dao.Core.CausalPosetAndFeedback.framedActionsZiWriteIsolatedIff"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-010",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "交接与可达前像覆盖",
+      "summary": "Inter-agent handoff of source records with nonempty preimage coverage and sensor separation.",
+      "modules": [
+        "Dao.Core.Handoff"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Handoff.Channel",
+        "Dao.Core.Handoff.Common",
+        "Dao.Core.Handoff.Covers",
+        "Dao.Core.Handoff.handoffIff",
+        "Dao.Core.Handoff.sensorSeparation"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-011",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "分段读法与完成交接",
+      "summary": "Stateful readers deciding continue vs. handoff after each step; live-kernel transfer across completed segments.",
+      "modules": [
+        "Dao.Core.Completion"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Completion.Handoff",
+        "Dao.Core.Completion.Reader",
+        "Dao.Core.Completion.Fragment",
+        "Dao.Core.Completion.pendingProcess",
+        "Dao.Core.Completion.lowerLiveOfUpper"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-012",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "有限前瞻与禁商墙",
+      "summary": "No-free-lunch off-sample involution wall and cryptographic chaos forbidding lossy quotients.",
+      "modules": [
+        "Dao.Core.AdaptiveHorizons"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AdaptiveHorizons.EmbodiedTrackerState",
+        "Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall",
+        "Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
+        "Dao.Core.AdaptiveHorizons.scramblingBitCubeWitness"
+      ],
+      "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-013",
+      "rank": "Core",
+      "family": "01_unfolding_time",
+      "title": "局部组合与对称塌缩",
+      "summary": "Local compositionality beating exponential search walls and symmetry orbits collapsing sample complexity.",
+      "modules": [
+        "Dao.Core.AdaptiveHorizons"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AdaptiveHorizons.BoundedFanInDag",
+        "Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall",
+        "Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
+        "Dao.Core.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay"
+      ],
+      "pillar": "P4",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-014",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "观照模态与闭集不变量",
+      "summary": "Modal Box/Closed operators, observational fiber refinement, and why coarse closure cannot entail hidden distinctions.",
+      "modules": [
+        "Dao.Core.Observation"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Observation.Box",
+        "Dao.Core.Observation.Closed",
+        "Dao.Core.Observation.closedIffRespects",
+        "Dao.Core.Observation.fiberSplitRefutesReadsOff",
+        "Dao.Core.Observation.Response.sharedIffCommon"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-015",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "写图与气隙切面",
+      "summary": "Static write graphs, write reachability, air-gap cuts, and least closure bounds inside Observation.",
+      "modules": [
+        "Dao.Core.Observation"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Observation.WriteGraph",
+        "Dao.Core.Observation.WriteReach",
+        "Dao.Core.Observation.AirGapCut",
+        "Dao.Core.Observation.Least",
+        "Dao.Core.Observation.WriteReach.trans"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-016",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "有限日志前缀分裂",
+      "summary": "Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split.",
+      "modules": [
+        "Dao.Core.FiniteLog"
+      ],
+      "lean_anchors": [
+        "Dao.Core.FiniteLog.PrefixSplit",
+        "Dao.Core.FiniteLog.ExactPrefixCert",
+        "Dao.Core.FiniteLog.SoundAlarm",
+        "Dao.Core.FiniteLog.splitPassesBad",
+        "Dao.Core.FiniteLog.exactRange"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-017",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "共读歧义与独立配对",
+      "summary": "Two-record common reading over distinct alphabets: ambiguity, linked vs. independent records, and shared facts.",
+      "modules": [
+        "Dao.Core.CommonReading"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CommonReading.ambiguity",
+        "Dao.Core.CommonReading.Linked",
+        "Dao.Core.CommonReading.Independent",
+        "Dao.Core.CommonReading.SharedFact",
+        "Dao.Core.CommonReading.sharedFactIff"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-018",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "联合核与可观活核",
+      "summary": "Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels.",
+      "modules": [
+        "Dao.Core.JointKernel"
+      ],
+      "lean_anchors": [
+        "Dao.Core.JointKernel.JointKernel",
+        "Dao.Core.JointKernel.KnowsAlways",
+        "Dao.Core.JointKernel.observedProcess",
+        "Dao.Core.JointKernel.FiberLift",
+        "Dao.Core.JointKernel.jointKernelIffObservedKernel"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-019",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "局部依赖与单点变更",
+      "summary": "Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria.",
+      "modules": [
+        "Dao.Core.LocalDependence"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LocalDependence.Local.comp",
+        "Dao.Core.LocalDependence.oneChangeIff",
+        "Dao.Core.LocalDependence.sufficientIff"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-020",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "手术式干预与写隔离",
+      "summary": "Modular do-interventions versus passive steps, write isolation, and absence of extraneous roots.",
+      "modules": [
+        "Dao.Core.SurgicalIntervention"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SurgicalIntervention.ModularSystem",
+        "Dao.Core.SurgicalIntervention.doStep",
+        "Dao.Core.SurgicalIntervention.passiveStep",
+        "Dao.Core.SurgicalIntervention.ModularWriteIsolated",
+        "Dao.Core.SurgicalIntervention.noExtraneousRootsIffInjective"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-021",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "动态写图与瞬时回边",
+      "summary": "Dynamic write graphs, upstream cones, maximal air-gap cuts, and confused-deputy / transient backedge breaches.",
+      "modules": [
+        "Dao.Core.DynamicWriteGraph"
+      ],
+      "lean_anchors": [
+        "Dao.Core.DynamicWriteGraph.upstreamCone",
+        "Dao.Core.DynamicWriteGraph.upstreamCut",
+        "Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut",
+        "Dao.Core.DynamicWriteGraph.confusedDeputyPullBreachesAnchor",
+        "Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-022",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "注意切片与压缩聚焦",
+      "summary": "Slice-family focus fibers, monotone intersection, compiled tokens, and conjugate-axis attention geometry.",
+      "modules": [
+        "Dao.Core.AttentionAndCompression"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AttentionAndCompression.SliceFamily",
+        "Dao.Core.AttentionAndCompression.focusFiber",
+        "Dao.Core.AttentionAndCompression.sliceIntersectionMonotone",
+        "Dao.Core.AttentionAndCompression.ConjugateAxisWitness",
+        "Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority"
+      ],
+      "pillar": "P1",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-023",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "因果压缩与忠实商",
+      "summary": "Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges.",
+      "modules": [
+        "Dao.Core.CausalCompression"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CausalCompression.CausalCompressionSystem",
+        "Dao.Core.CausalCompression.IsCausalQuotient",
+        "Dao.Core.CausalCompression.CausalEquiv",
+        "Dao.Core.CausalCompression.causalEquivFixed",
+        "Dao.Core.Continuation.causalEquivIffSame"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-024",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "算子发生与字词探针",
+      "summary": "Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry.",
+      "modules": [
+        "Dao.Core.OperatorGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Core.OperatorGenesis.wordObs",
+        "Dao.Core.OperatorGenesis.sameIffAllWordObsEq",
+        "Dao.Core.OperatorGenesis.probeOfDistinguishingWord",
+        "Dao.Core.OperatorGenesis.ungroundedPermutationSymmetryWall"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-025",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "不动点与存续核",
+      "summary": "Monotone operators, greatest/least fixed points, viability kernels, and avoiding vs. forcing duality.",
+      "modules": [
+        "Dao.Core.Persistence"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Persistence.MonotoneOp",
+        "Dao.Core.Persistence.Gfp",
+        "Dao.Core.Persistence.gfpGreatest",
+        "Dao.Core.Persistence.lfpForceNotGfpAvoid",
+        "Dao.Core.Persistence.kernelLargest"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-026",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "离散耗散与耦合双尺度",
+      "summary": "Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse.",
+      "modules": [
+        "Dao.Core.Persistence"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Persistence.ViabilityCert",
+        "Dao.Core.Persistence.OrderedScale",
+        "Dao.Core.Persistence.DiscreteDissipative",
+        "Dao.Core.Persistence.OpenFuture",
+        "Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-027",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "裕度转移与虚活不变",
+      "summary": "Visible score paid out of hidden margin: two-ring models, no-exit proofs, and looks-alive invariance.",
+      "modules": [
+        "Dao.Core.MarginTransfer"
+      ],
+      "lean_anchors": [
+        "Dao.Core.MarginTransfer.TwoRings",
+        "Dao.Core.MarginTransfer.noExit",
+        "Dao.Core.MarginTransfer.LooksAlive",
+        "Dao.Core.MarginTransfer.looksAliveInvariant",
+        "Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-028",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "渔场盈亏与早收线",
+      "summary": "Finite fishery catch-and-breeder model: recruitment threshold, moored loss, and season viability body.",
+      "modules": [
+        "Dao.Core.LandedCatch"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LandedCatch.State",
+        "Dao.Core.LandedCatch.Act",
+        "Dao.Core.LandedCatch.recruits",
+        "Dao.Core.LandedCatch.healthyIffRecruiting",
+        "Dao.Core.LandedCatch.seasonBodyInhabitedIff"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-029",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "典型反例见证集",
+      "summary": "Concrete witness models: drained vs. kept fishery bays, rebound pairs, six-unit plants, and shared reserve drain.",
+      "modules": [
+        "Dao.Core.Witnesses"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Witnesses.FisheryPlace",
+        "Dao.Core.Witnesses.fisherySplit",
+        "Dao.Core.Witnesses.fisheryDrainedOptimum",
+        "Dao.Core.Witnesses.PlantState",
+        "Dao.Core.Witnesses.concurrentReserveDrain"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-030",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "有界存储逃逸",
+      "summary": "Bounded storage impossibility of perpetual viability and uniform increment escape theorems.",
+      "modules": [
+        "Dao.Core.StorageEscape"
+      ],
+      "lean_anchors": [
+        "Dao.Core.StorageEscape.boundedStorageNotViable",
+        "Dao.Core.StorageEscape.boundedStorageEscape",
+        "Dao.Core.StorageEscape.uniformIncrementEscape",
+        "Dao.Core.StorageEscape.strictFractionGrowthViable"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-031",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "修补证据与告警不足",
+      "summary": "Local integer-line damage: passive blindness vs. active cut separation and protocol sufficiency criteria.",
+      "modules": [
+        "Dao.Core.RepairEvidence"
+      ],
+      "lean_anchors": [
+        "Dao.Core.RepairEvidence.Damage",
+        "Dao.Core.RepairEvidence.cutSeparates",
+        "Dao.Core.RepairEvidence.recoveryIff",
+        "Dao.Core.RepairEvidence.alarmsInsufficient"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-032",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "局部再生与单点修复",
+      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair.",
+      "modules": [
+        "Dao.Core.LocalRegeneration"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LocalRegeneration.Gap",
+        "Dao.Core.LocalRegeneration.centralSplit",
+        "Dao.Core.LocalRegeneration.repairReadableIff",
+        "Dao.Core.LocalRegeneration.repairIffSupport"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-033",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "探针激发周期",
+      "summary": "Opposite-phase spaced pairs where a single pulse creates a repeatable read cycle and dark-gap contrast.",
+      "modules": [
+        "Dao.Core.ProbeCycle"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ProbeCycle.stepChain",
+        "Dao.Core.ProbeCycle.passive",
+        "Dao.Core.ProbeCycle.gapDark",
+        "Dao.Core.ProbeCycle.completedOrbit"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-034",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "复合二元与移位碰撞",
+      "summary": "Two-component dynamics: monadic shift collision, binary kernel intersection separation, and headed order asymmetry.",
+      "modules": [
+        "Dao.Core.CompoundDynamics"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CompoundDynamics.ShiftReadout",
+        "Dao.Core.CompoundDynamics.monadicShiftCollision",
+        "Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates",
+        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-035",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "尺度组合与拟距收缩",
+      "summary": "Quasi-distances, scale data-processing inequalities, contractive sublevels, scale tubes, and V-simulations.",
+      "modules": [
+        "Dao.Core.Composition"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Composition.QuasiDist",
+        "Dao.Core.Composition.IsScaleDPI",
+        "Dao.Core.Composition.ContractiveSublevel",
+        "Dao.Core.Composition.ScaleTube",
+        "Dao.Core.Composition.VSimulation"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-036",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "串行排程与并发耗损",
+      "summary": "Preorders and schedule preservation theorems contrasting concurrent floor breach vs. serial preservation.",
+      "modules": [
+        "Dao.Core.Composition"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Composition.Preorder",
+        "Dao.Core.Composition.TotalPreorder",
+        "Dao.Core.Composition.concurrentDrainBreachesFloor",
+        "Dao.Core.Composition.serialSchedulePreservesFloor",
+        "Dao.Core.Composition.serialTracePreservesFloor"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-037",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "五值海廷与直觉逻辑",
+      "summary": "Five-value Heyting algebra and intuitionistic propositional proof rules inside CoproductAndCovering.",
+      "modules": [
+        "Dao.Core.CoproductAndCovering"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CoproductAndCovering.HeytingFive",
+        "Dao.Core.CoproductAndCovering.HeytingFive.imp",
+        "Dao.Core.CoproductAndCovering.IpcFormula",
+        "Dao.Core.CoproductAndCovering.IpcProof"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-038",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "覆盖站点与局部粘合",
+      "summary": "Cover sites, chart sections, compatible cocones, and exact quotient existence criteria.",
+      "modules": [
+        "Dao.Core.CoproductAndCovering"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CoproductAndCovering.CoverSite",
+        "Dao.Core.CoproductAndCovering.CoverChartSection",
+        "Dao.Core.CoproductAndCovering.CompatCocone",
+        "Dao.Core.CoproductAndCovering.quotientExistsIffAll",
+        "Dao.Core.CoproductAndCovering.ziWriteIsolatedIffModularWriteIsolated"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-039",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "群因子分解与引用分层",
+      "summary": "Constructive group laws, quotient factorization, and stratum-separation witnesses across value fibers.",
+      "modules": [
+        "Dao.Core.GroupFactorization"
+      ],
+      "lean_anchors": [
+        "Dao.Core.GroupFactorization.GroupStruct",
+        "Dao.Core.GroupFactorization.GroupStruct.mulLeftCancel",
+        "Dao.Core.GroupFactorization.quoteStratumSeparationWitness",
+        "Dao.Core.GroupFactorization.valueFiberSplitWitness"
+      ],
+      "pillar": "P3",
+      "wall": "W4",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-040",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "代数微分环与守卫导数",
+      "summary": "Constructive commutative/differential rings, dual numbers, guarded differentiation, and domain-validity blockers.",
+      "modules": [
+        "Dao.Core.DifferentialRing"
+      ],
+      "lean_anchors": [
+        "Dao.Core.DifferentialRing.CommRingData",
+        "Dao.Core.DifferentialRing.DiffRing",
+        "Dao.Core.DifferentialRing.DualNumber",
+        "Dao.Core.DifferentialRing.GuardedDiffExpr",
+        "Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-041",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "单元三元组与活体",
+      "summary": "Minimal Unit Triple (process, window, guard), joint-kernel body equivalence, and ZiCore characterization.",
+      "modules": [
+        "Dao.Core.Unit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Unit.Triple",
+        "Dao.Core.Unit.ZiCore",
+        "Dao.Core.Unit.Triple.bodyCert",
+        "Dao.Core.Unit.Triple.bodyLargest",
+        "Dao.Core.Unit.Triple.bodyIffOuter"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-042",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "活单元与站间守恒",
+      "summary": "Liveness of Unit bodies, station conservation across pooled moves, and outer-step correspondence.",
+      "modules": [
+        "Dao.Core.LivingUnit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LivingUnit.bodyLives",
+        "Dao.Core.LivingUnit.bodyOfLiveKernel",
+        "Dao.Core.LivingUnit.stationConserves",
+        "Dao.Core.LivingUnit.stationOuterStepIff"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-043",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "可失单元与盲隙池",
+      "summary": "Losable ZiCore units with linked pool/look dynamics revealing blind gaps invisible to whole-level checks.",
+      "modules": [
+        "Dao.Core.LosableUnit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LosableUnit.Linked",
+        "Dao.Core.LosableUnit.Pool",
+        "Dao.Core.LosableUnit.PoolStep",
+        "Dao.Core.LosableUnit.poolBlindGap",
+        "Dao.Core.LosableUnit.poolNotAsWhole"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-044",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "宏观单元与扭环反例",
+      "summary": "Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails.",
+      "modules": [
+        "Dao.Core.MacroUnit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.MacroUnit.FramedWeb",
+        "Dao.Core.MacroUnit.ExactHorizon",
+        "Dao.Core.MacroUnit.LocalStepsGlue",
+        "Dao.Core.MacroUnit.fiberLiftIffObservedExact",
+        "Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-045",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "尺度单元与字核结构",
+      "summary": "Non-dual cross-scale Zi ontology, modular write-isolation lift, and viable basins.",
+      "modules": [
+        "Dao.Core.ScaleUnit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ScaleUnit.ZiModularChannels",
+        "Dao.Core.ScaleUnit.Zi",
+        "Dao.Core.ScaleUnit.DynamicXiang",
+        "Dao.Core.ScaleUnit.coupledZiWriteIsolatedLift",
+        "Dao.Core.Unit.ofZi"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-046",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "视野图册与彩排截面",
+      "summary": "HorizonAtlas pairwise-to-global gluing, hidden drain splits, and bounded rehearsal sections.",
+      "modules": [
+        "Dao.Core.ScaleUnit"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ScaleUnit.hiddenDrainSplitsYunWitness",
+        "Dao.Core.ScaleUnit.HorizonAtlas.pairwiseAgreeImpliesGlobal",
+        "Dao.Core.ScaleUnit.ModeLedger.ofWen",
+        "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-047",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "跨模型模拟与双路迁移",
+      "summary": "Backward simulation, safe pullback, forward transport, and non-vacuous reset transfer across models.",
+      "modules": [
+        "Dao.Core.CrossModelTransfer"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CrossModelTransfer.BackwardSim",
+        "Dao.Core.CrossModelTransfer.SafePullback",
+        "Dao.Core.CrossModelTransfer.ForwardTransport",
+        "Dao.Core.CrossModelTransfer.twoWayTransferPreservesOpenFuture",
+        "Dao.Core.CrossModelTransfer.deadBranchVacuousResetCounterexample"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-048",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "跨模型资源控制与策略",
+      "summary": "Timed envelopes, margin dominance backward simulation, and strategy-reach separation under existential transfer.",
+      "modules": [
+        "Dao.Core.CrossModelResourceControl"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CrossModelResourceControl.TimedEnvelopeBackwardSim",
+        "Dao.Core.CrossModelResourceControl.MarginDominanceBackwardSim",
+        "Dao.Core.CrossModelResourceControl.StrategyReach",
+        "Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-049",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "主体间场域与共镜",
+      "summary": "Intersubjective field images, coercive uniformity blindness, and joint-mirror restoration.",
+      "modules": [
+        "Dao.Core.IntersubjectiveField"
+      ],
+      "lean_anchors": [
+        "Dao.Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction",
+        "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
+        "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+        "Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-050",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "开放共鸣与共识限度",
+      "summary": "Open extension chains, shared meta-grammar calibration, and why finite consensus never certifies eternity.",
+      "modules": [
+        "Dao.Core.IntersubjectiveField"
+      ],
+      "lean_anchors": [
+        "Dao.Core.IntersubjectiveField.OpenExtensionChain",
+        "Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance",
+        "Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents",
+        "Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-051",
+      "rank": "Core",
+      "family": "05_quant_learning_dynamics",
+      "title": "初等算术与残差下界",
+      "summary": "Zero-axiom integer/natural arithmetic foundation and residual stack uniform passthrough lower bounds.",
+      "modules": [
+        "Dao.Core.Arithmetic"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Arithmetic.ResidualShaper",
+        "Dao.Core.Arithmetic.distNat",
+        "Dao.Core.Arithmetic.residualPassthroughLower",
+        "Dao.Core.Arithmetic.residualStackUniformFloor"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-052",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "模世之界与律义之界",
+      "summary": "First and second walls: prefix-split blindness and parameter independence preventing dynamics from entailing values.",
+      "modules": [
+        "Dao.Core.Boundaries"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.ParamIndep",
+        "Dao.Core.Boundaries.agreeRefutesExactClassifier",
+        "Dao.Core.Boundaries.prefixSplitNotBothRight",
+        "Dao.Core.Boundaries.ParamIndep.cannotEntail",
+        "Dao.Core.Boundaries.ParamIndep.entailsIffUniversalAtDep"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-053",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "律义之界独立反模型",
+      "summary": "Necessity of independent counterparameter and witness hypotheses in normative non-entailment.",
+      "modules": [
+        "Dao.Core.Boundaries"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.independentNecessaryCountermodel",
+        "Dao.Core.Boundaries.counterparameterNecessaryCountermodel",
+        "Dao.Core.Boundaries.witnessNecessaryCountermodel"
+      ],
+      "pillar": "P1",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-054",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "开放展开与未言之隙",
+      "summary": "Open ontologies, unfolding diagonal limits, three-valued verdicts, and refinement extensions.",
+      "modules": [
+        "Dao.Core.Openness"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Openness.Unfolds",
+        "Dao.Core.Openness.TriVerdict",
+        "Dao.Core.Openness.OntologyStage",
+        "Dao.Core.Openness.RefiningExtension",
+        "Dao.Core.Openness.gapUnsaid"
+      ],
+      "pillar": "P4",
+      "wall": "W3",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-055",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "自指边界与分层良基",
+      "summary": "Definition dependency graphs, ranked stratification, well-foundedness, and acyclicity of self-reference boundaries.",
+      "modules": [
+        "Dao.Core.SelfReferenceBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SelfReferenceBoundary.DefGraph",
+        "Dao.Core.SelfReferenceBoundary.FinDefGraph",
+        "Dao.Core.SelfReferenceBoundary.DepReach",
+        "Dao.Core.SelfReferenceBoundary.rankedImpliesWellFounded",
+        "Dao.Core.SelfReferenceBoundary.wenNativeStratumAcyclic"
+      ],
+      "pillar": "P4",
+      "wall": "W4",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-056",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "处境算子与引用分层",
+      "summary": "Situation-operator carrier sorts, causal roles, strata, action polarity, and quote-seam upward-blocking.",
+      "modules": [
+        "Dao.Core.SituationOperator"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SituationOperator.CarrierSort",
+        "Dao.Core.SituationOperator.CausalRole",
+        "Dao.Core.SituationOperator.Stratum",
+        "Dao.Core.SituationOperator.ActionPolarity",
+        "Dao.Core.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
+      ],
+      "pillar": "none",
+      "wall": "W4",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-057",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "认识夹紧与移位保阶",
+      "summary": "Shift preservation of S1 strata, LueGuard transport, and epistemic-clamp fiber splits.",
+      "modules": [
+        "Dao.Core.SituationOperator"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SituationOperator.B0Value",
+        "Dao.Core.SituationOperator.shiftPreservesS1",
+        "Dao.Core.SituationOperator.LueGuard.transport",
+        "Dao.Core.SituationOperator.epistemicClampFiberSplitSound"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-058",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "四柱元标签基础设施",
+      "summary": "Compile-time pillar tags (P1–P4), obstruction/construction roles, and pillar-index formatting metadata.",
+      "modules": [
+        "Dao.Core.Meta"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Meta.PillarId",
+        "Dao.Core.Meta.PillarRole",
+        "Dao.Core.Meta.PillarEntry",
+        "Dao.Core.Meta.RefinesEntry",
+        "Dao.Core.Meta.formatPillarIndex"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-059",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "契约保证与量词顺序",
+      "summary": "Public requests vs. local implementations: quantifier order in matching, simulations, and characteristic tests.",
+      "modules": [
+        "Dao.Core.Guarantee"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Guarantee.System",
+        "Dao.Core.Guarantee.Can",
+        "Dao.Core.Guarantee.Matches",
+        "Dao.Core.Guarantee.Simulation",
+        "Dao.Core.Guarantee.characteristicIff"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ANAL-001",
+      "rank": "Analysis",
+      "family": "03_dissipation_viability",
+      "title": "仿射与几何包络上界",
+      "summary": "Finite affine/geometric sum envelope propagation requiring only nonnegative contraction factors.",
+      "modules": [
+        "Dao.Analysis.AffineEnvelope"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.AffineEnvelope.affineEnvelopeRun",
+        "Dao.Analysis.AffineEnvelope.geometricEnvelopeRun"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-002",
+      "rank": "Analysis",
+      "family": "03_dissipation_viability",
+      "title": "几何增量逃逸",
+      "summary": "Geometric uniform increment divergence theorem over real/analytic scales.",
+      "modules": [
+        "Dao.Analysis.GeometricIncrement"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.GeometricIncrement.geometricUniformIncrement"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-003",
+      "rank": "Analysis",
+      "family": "03_dissipation_viability",
+      "title": "过冲失稳与范数逃逸",
+      "summary": "Overshoot norm-ball escape and instability non-viability under excessive step gain.",
+      "modules": [
+        "Dao.Analysis.OvershootEscape"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.OvershootEscape.overshootNormBallEscape",
+        "Dao.Analysis.OvershootEscape.overshootInstabilityNotViable"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-004",
+      "rank": "Analysis",
+      "family": "04_boundary_gluing_feedback",
+      "title": "商定律与全变差界",
+      "summary": "Fiber total-variation bound inducing Dirac quotient relation functionals.",
+      "modules": [
+        "Dao.Analysis.QuotientLaw"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.QuotientLaw.fiberTvLe",
+        "Dao.Analysis.QuotientLaw.diracQuotRelFunctional"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-005",
+      "rank": "Analysis",
+      "family": "04_boundary_gluing_feedback",
+      "title": "商展开误差传播",
+      "summary": "Multi-step rollout total-variation propagation along quotient relation functionals.",
+      "modules": [
+        "Dao.Analysis.QuotientRollout"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.QuotientRollout.rolloutTvBound",
+        "Dao.Analysis.QuotientRollout.rolloutQuotRelFunctional"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-006",
+      "rank": "Analysis",
+      "family": "04_boundary_gluing_feedback",
+      "title": "手术式商定律判据",
+      "summary": "Modular surgical quotient equivalence with zero Dirac error and half-TV threshold.",
+      "modules": [
+        "Dao.Analysis.SurgicalQuotient"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.SurgicalQuotient.existsDiracZeroIffModularSurgicalQuotient",
+        "Dao.Analysis.SurgicalQuotient.modularSurgicalQuotientOfTvLtHalf",
+        "Dao.Analysis.SurgicalQuotient.identityQuotientFailsSpecifiedMacroLaw"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-007",
+      "rank": "Analysis",
+      "family": "04_boundary_gluing_feedback",
+      "title": "自适应商展开界",
+      "summary": "Adaptive action-sequence TV bounds coupling QuantitativeLift with rational stochastic slices.",
+      "modules": [
+        "Dao.Analysis.AdaptiveQuotientRollout"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.AdaptiveQuotientRollout.rolloutActionSeqTvLe",
+        "Dao.Analysis.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound",
+        "Dao.Analysis.AdaptiveQuotientRollout.epsqTimeSeqTvBound"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-008",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "有限概率律与推送映射",
+      "summary": "Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws.",
+      "modules": [
+        "Dao.Analysis.Probability"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Probability.FinDist",
+        "Dao.Analysis.Probability.pushMapId",
+        "Dao.Analysis.Probability.pushMapComp"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-009",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "布莱克威尔信息支配",
+      "summary": "Blackwell experiment comparison, composition, and garbling equivalence.",
+      "modules": [
+        "Dao.Analysis.Blackwell"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Blackwell.compAssoc",
+        "Dao.Analysis.Blackwell.compIdentity",
+        "Dao.Analysis.Blackwell.ofGarbling"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-010",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "动作价值与后悔界",
+      "summary": "Observation-indexed action payoff scoring, optimal choice, and regret bounds.",
+      "modules": [
+        "Dao.Analysis.ActionValue"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.ActionValue.scoreLeValue",
+        "Dao.Analysis.ActionValue.scoreChoose",
+        "Dao.Analysis.ActionValue.regret"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-011",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "探针调度与记忆通道",
+      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria.",
+      "modules": [
+        "Dao.Analysis.ProbeControl"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.ProbeControl.completedEq",
+        "Dao.Analysis.ProbeControl.optimum",
+        "Dao.Analysis.ProbeControl.transferIff"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-012",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "付费读取预算与优势",
+      "summary": "Sequential guessing vs. independent paid reads quantifying exact read advantage.",
+      "modules": [
+        "Dao.Analysis.ReadBudget"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.ReadBudget.guessLeTurn",
+        "Dao.Analysis.ReadBudget.readAdvantage",
+        "Dao.Analysis.ReadBudget.readGeGuess"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-013",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "交换子耗散与局证缺失",
+      "summary": "Commutant-drain fiber split blocking local observability certificates.",
+      "modules": [
+        "Dao.Analysis.CommutantDrain"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.CommutantDrain.commutantDrainFiberSplit",
+        "Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-014",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "量化提升与ε商律",
+      "summary": "Conservative embedding uniting exact C0 quotients with ε-TV quantitative lifts and viability cones.",
+      "modules": [
+        "Dao.Analysis.QuantitativeLift"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.QuantitativeLift.ViabilityConeState",
+        "Dao.Analysis.QuantitativeLift.EpsQuotientLaw",
+        "Dao.Analysis.QuantitativeLift.Lift2Law",
+        "Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding",
+        "Dao.Analysis.QuantitativeLift.liftTwoTvIsLiftOneEnrichment"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-015",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "操作范数与正保单映射",
+      "summary": "Base-norm spaces and positive unital maps for analytic observation channels.",
+      "modules": [
+        "Dao.Analysis.Operational"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Operational.BaseNormSpace",
+        "Dao.Analysis.Operational.State",
+        "Dao.Analysis.Operational.PositiveUnitMap"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-016",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "威勒姆斯耗散与实序尺度",
+      "summary": "Willems dissipativity inequalities and right-cancellative real ordered scales.",
+      "modules": [
+        "Dao.Analysis.Operational"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Operational.WillemsDissipative",
+        "Dao.Analysis.Operational.realOrderedScaleRightCancellative",
+        "Dao.Analysis.Operational.realOrderedScaleInterchange",
+        "Dao.Analysis.Operational.realOrderedScaleSumList"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-017",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "有限链与通量动力系统",
+      "summary": "Finite Markov chains, flux networks, quadratic smoothness bounds, and zero-mean noise variance.",
+      "modules": [
+        "Dao.Analysis.Dynamics"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.FiniteChain",
+        "Dao.Analysis.Dynamics.FluxNetwork",
+        "Dao.Analysis.Dynamics.smoothQuadraticUpperBound",
+        "Dao.Analysis.Dynamics.expectedSqNormZeroMeanNoise"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-018",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "构造性综合与序列测试",
+      "summary": "Sequential expectation tests, public/observed transition systems, and constructive synthesis runs.",
+      "modules": [
+        "Dao.Analysis.Synthesis"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Synthesis.SeqTest",
+        "Dao.Analysis.Synthesis.PublicSystem",
+        "Dao.Analysis.Synthesis.ObsTransitionSystem",
+        "Dao.Analysis.Synthesis.ObsRun",
+        "Dao.Analysis.Synthesis.treeExpSucc"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-019",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "概率自适应同步",
+      "summary": "Stochastic peer channels and factored marginal steps lifting AdaptiveSerialSync to Markov kernels.",
+      "modules": [
+        "Dao.Analysis.ProbAdaptiveSync"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.ProbAdaptiveSync.StochPeerChannel",
+        "Dao.Analysis.ProbAdaptiveSync.RatStochPeerChannel",
+        "Dao.Analysis.ProbAdaptiveSync.marginalStepOfFactored",
+        "Dao.Analysis.ProbAdaptiveSync.reportMarginEqPushMapSnd"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-020",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "有理区间算术切片",
+      "summary": "Exact rational interval enclosures with nonneg width and constant membership.",
+      "modules": [
+        "Dao.Analysis.RationalIntervalSlice"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.RationalIntervalSlice.RatInterval",
+        "Dao.Analysis.RationalIntervalSlice.RatInterval.widthNonneg",
+        "Dao.Analysis.RationalIntervalSlice.intervalConstMem"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-021",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "有理随机分布切片",
+      "summary": "Exact rational finite distributions and product marginalization lemmas.",
+      "modules": [
+        "Dao.Analysis.RationalStochasticSlice"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.RationalStochasticSlice.RatFinDist",
+        "Dao.Analysis.RationalStochasticSlice.marginalFstWeight",
+        "Dao.Analysis.RationalStochasticSlice.marginalFstProdDist"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-022",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "量子代数精确切片",
+      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates.",
+      "modules": [
+        "Dao.Analysis.QuantumExactSlice"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.QuantumExactSlice.QRoot2I",
+        "Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexZero",
+        "Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexOne",
+        "Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexAdd"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-001",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "注意力归一化与ICL",
+      "summary": "Softmax positivity/normalization and attention in-context learning dynamics.",
+      "modules": [
+        "Dao.Learning.AttentionAndICL"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.AttentionAndICL.softmaxDenomPos",
+        "Dao.Learning.AttentionAndICL.softmaxWeightPos",
+        "Dao.Learning.AttentionAndICL.softmaxWeightSumOne"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-002",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "因果读出双模拟",
+      "summary": "Fiber readout bisimulation characterizing zero-gap equivalence with causal equivalence.",
+      "modules": [
+        "Dao.Learning.CausalReadout"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CausalReadout.fiberReadoutBisim",
+        "Dao.Learning.CausalReadout.readoutBisimZeroIff",
+        "Dao.Learning.CausalReadout.fiberCausalEquivOfZero"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-003",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "压缩与顿悟衰减轨迹",
+      "summary": "Weight-decay trajectory under zero gradient, inner-product orthogonality, and grokking dynamics.",
+      "modules": [
+        "Dao.Learning.CompressionAndGrokking"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CompressionAndGrokking.wdTrajZeroGradEq",
+        "Dao.Learning.CompressionAndGrokking.vecDotAddRight",
+        "Dao.Learning.CompressionAndGrokking.vecDotSmulRight"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-004",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "近似因果压缩桥",
+      "summary": "Bridge coupling zero-axiom causal compression with continuous approximate causal quotients.",
+      "modules": [
+        "Dao.Learning.CompressionBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CompressionBridge.ApproxCausalQuotient",
+        "Dao.Learning.CompressionBridge.ApproxCausalQuotient.mono",
+        "Dao.Learning.CompressionBridge.ApproxCausalQuotient.propagates",
+        "Dao.Learning.CompressionBridge.approxCausalQuotientZeroIff"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-005",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "多特征值稳定边缘",
+      "summary": "Multi-eigenvalue Edge-of-Stability systems with adjoint Gram-norm bounds.",
+      "modules": [
+        "Dao.Learning.MultiEigenvalueEoS"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.MultiEigenvalueEoS.MultiEosSystem",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosEucDotMulVecAdj",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosEucSqNormMulVecEqGram"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-006",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "四次平坦度纤维",
+      "summary": "Quartic loss family with Hessian-trace matching yielding observational and prediction fiber equivalence.",
+      "modules": [
+        "Dao.Learning.QuarticFlatness"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.QuarticFlatness.quarticFlatnessObsEq",
+        "Dao.Learning.QuarticFlatness.predictionReadoutEq",
+        "Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-007",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "关系发生与注意力上下文",
+      "summary": "Zero-axiom attention contexts, crossed states, and history reachability in relational genesis.",
+      "modules": [
+        "Dao.Learning.RelationalGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.RelationalGenesis.AttnContext",
+        "Dao.Learning.RelationalGenesis.CrossedState",
+        "Dao.Learning.RelationalGenesis.historyAtReach",
+        "Dao.Learning.RelationalGenesis.viabilityCertDisturbed"
+      ],
+      "pillar": "P1",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-LRN-008",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "残差总线与链路耗损",
+      "summary": "Pure-chain drain contrasted with residual-bus preservation and cooperative surgery scenarios.",
+      "modules": [
+        "Dao.Learning.RelationalGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.RelationalGenesis.SurgeryScenario",
+        "Dao.Learning.RelationalGenesis.CoopState",
+        "Dao.Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-LRN-009",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "残差归一化与尺度壁",
+      "summary": "Pre-RMSNorm sphere invariance, non-homogeneity breaking scale invariance, and multilayer envelopes.",
+      "modules": [
+        "Dao.Learning.ResidualAndNorm"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.ResidualAndNorm.preRmsNormSphereInvariance",
+        "Dao.Learning.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
+        "Dao.Learning.ResidualAndNorm.multilayerRmsNormEnvelope"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-010",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "叠加表征与LoRA零空间",
+      "summary": "Low-rank LoRA parameterization and head nullspace fiber splits under superposition.",
+      "modules": [
+        "Dao.Learning.SuperpositionAndLoRA"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.SuperpositionAndLoRA.LoRAParam",
+        "Dao.Learning.SuperpositionAndLoRA.lowRankHeadNullspaceFiberSplit",
+        "Dao.Learning.SuperpositionAndLoRA.eucDotSuperpose"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-011",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "手术式读出裕度",
+      "summary": "Readout margin bounds enforcing write isolation and surgical quotient preservation.",
+      "modules": [
+        "Dao.Learning.SurgicalReadout"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.SurgicalReadout.writeIsolationOfReadoutMargin",
+        "Dao.Learning.SurgicalReadout.surgicalQuotientOfReadoutMargin",
+        "Dao.Learning.SurgicalReadout.surgicalQuotientOfZeroWrite"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-001",
+      "rank": "Alignment",
+      "family": "02_observation_fiber",
+      "title": "及时观照与条件纠偏",
+      "summary": "Zero-axiom timely-observation probes creating contingent correction iff conflicts exist.",
+      "modules": [
+        "Dao.Alignment.TimelyObservation"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.TimelyObservation.ProbeSpec",
+        "Dao.Alignment.TimelyObservation.PostProbeSpec",
+        "Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+        "Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-002",
+      "rank": "Alignment",
+      "family": "02_observation_fiber",
+      "title": "区别发生与推广边界",
+      "summary": "Distinction genesis: coarse collapse vs. timely probe lift and residual failures under new shifts.",
+      "modules": [
+        "Dao.Alignment.DistinctionGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.DistinctionGenesis.promoteQuotient",
+        "Dao.Alignment.DistinctionGenesis.coarseRewriteStatefulCannotEscapeCollapse",
+        "Dao.Alignment.DistinctionGenesis.timelyProbeLiftBridge",
+        "Dao.Alignment.DistinctionGenesis.concreteRefinedDistinctionStillFailsUnderNewShift",
+        "Dao.Alignment.DistinctionGenesis.discoveryCostLawParamIndep"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-003",
+      "rank": "Alignment",
+      "family": "02_observation_fiber",
+      "title": "投影报告与重写遮蔽",
+      "summary": "Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria.",
+      "modules": [
+        "Dao.Alignment.ProjectedReport"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ProjectedReport.History",
+        "Dao.Alignment.ProjectedReport.overwrite",
+        "Dao.Alignment.ProjectedReport.oppositeInputs",
+        "Dao.Alignment.ProjectedReport.taggedExactIff"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-004",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "复利锁定与总额盲视",
+      "summary": "Compounding lock-in where aggregate efficiency monitors remain blind to bearer loss.",
+      "modules": [
+        "Dao.Alignment.CompoundingLockIn"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CompoundingLockIn.compoundingTraj",
+        "Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
+        "Dao.Alignment.CompoundingLockIn.delayedGatedFrozenAfterDelay",
+        "Dao.Alignment.CompoundingLockIn.aboveExitThresholdReverts"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-005",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "内生锁定与可逆运行",
+      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock.",
+      "modules": [
+        "Dao.Alignment.EndogenousLockIn"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.EndogenousLockIn.TrialState",
+        "Dao.Alignment.EndogenousLockIn.trialsGapPreservedOfAffine",
+        "Dao.Alignment.EndogenousLockIn.symmetricShockLockInWitness",
+        "Dao.Alignment.EndogenousLockIn.ReversibleRun",
+        "Dao.Alignment.EndogenousLockIn.reversibleRunNeverLocked"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-006",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "多季再生与单季分裂",
+      "summary": "Multi-season bay conservation and single-season logs splitting future regeneration fates.",
+      "modules": [
+        "Dao.Alignment.MultiSeasonRegen"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.MultiSeasonRegen.actualCatch",
+        "Dao.Alignment.MultiSeasonRegen.bayMultiSeasonConservation",
+        "Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
+        "Dao.Alignment.MultiSeasonRegen.overharvestStepBound"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-007",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "生生骨架与截止履责",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance.",
+      "modules": [
+        "Dao.Alignment.ShengshengSkeleton"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengSkeleton.BoundarySystem",
+        "Dao.Alignment.ShengshengSkeleton.ObligationSpec",
+        "Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline",
+        "Dao.Alignment.ShengshengSkeleton.gatedWaitRestoreSpecValid"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-008",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "可观自由与永续上界",
+      "summary": "Viable state operators, observation freedom, and physical upper bounds on remaining free forever.",
+      "modules": [
+        "Dao.Alignment.ShengshengSkeleton"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengSkeleton.Viable",
+        "Dao.Alignment.ShengshengSkeleton.frozenMenu",
+        "Dao.Alignment.ShengshengSkeleton.obsFreedom",
+        "Dao.Alignment.ShengshengSkeleton.freeForeverPhysUpperBound"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-009",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "生生动力与守卫漩涡",
+      "summary": "Burden dynamics, guard vortex nodes, zero-penalty refusal, and repair mode auditing.",
+      "modules": [
+        "Dao.Alignment.ShengshengDynamics"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengDynamics.BurdenDynamics",
+        "Dao.Alignment.ShengshengDynamics.GuardVortexNode",
+        "Dao.Alignment.ShengshengDynamics.ZeroPenaltyRefusal",
+        "Dao.Alignment.ShengshengDynamics.LostAt"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-010",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "最优早停与鲁棒勘查",
+      "summary": "Reserve/repair floors, attained optimal safe stopping, and early-survey robustness price witnesses.",
+      "modules": [
+        "Dao.Alignment.ShengshengDynamics"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengDynamics.ReserveAct",
+        "Dao.Alignment.ShengshengDynamics.repairFloor",
+        "Dao.Alignment.ShengshengDynamics.optimalSafeStopAttained",
+        "Dao.Alignment.ShengshengDynamics.earlySurveyExactRobustnessPriceWitness"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-011",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "生生边界与权利单调",
+      "summary": "Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization.",
+      "modules": [
+        "Dao.Alignment.ShengshengBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengBoundary.ChannelBridge",
+        "Dao.Alignment.ShengshengBoundary.upstreamCut",
+        "Dao.Alignment.ShengshengBoundary.persistentCompatRightsAntitone",
+        "Dao.Alignment.ShengshengBoundary.notWriteClosureIffNonemptyAirGapCut"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-012",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "双通道侵蚀与纠偏失效",
+      "summary": "Guarded two-channel adapters, landed shock horizons, and erosion refuting timely correction.",
+      "modules": [
+        "Dao.Alignment.ShengshengBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengBoundary.AdapterCell",
+        "Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility",
+        "Dao.Alignment.ShengshengBoundary.landedShockHorizon",
+        "Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-013",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "共对齐开放镜与非主权",
+      "summary": "Zero-axiom co-alignment: TriVerdict recovery, open-mirror non-sovereignty, and global seam pullback.",
+      "modules": [
+        "Dao.Alignment.CoAlignment"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoAlignment.TriVerdict",
+        "Dao.Alignment.CoAlignment.CoAlignRecoverable",
+        "Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
+        "Dao.Alignment.CoAlignment.globalSeamPullback"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-014",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "共对齐刹车与否决护栏",
+      "summary": "Brake safety invariants and veto-policy open invariants inside CoAlignment.",
+      "modules": [
+        "Dao.Alignment.CoAlignment"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoAlignment.BrakeAction",
+        "Dao.Alignment.CoAlignment.brakeSafeInvariant",
+        "Dao.Alignment.CoAlignment.VetoDecision",
+        "Dao.Alignment.CoAlignment.VetoPolicySafeGuard",
+        "Dao.Alignment.CoAlignment.vetoOpenInvariant"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-015",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "刹车复核与到期撤销",
+      "summary": "Positive-threshold quorum lock after invocation: release requires sunset tick rather than revocation vote.",
+      "modules": [
+        "Dao.Alignment.BrakeReview"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.BrakeReview.belowQuorumStays",
+        "Dao.Alignment.BrakeReview.noQuorumAfterInvocation",
+        "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick",
+        "Dao.Alignment.BrakeReview.recoveryExists"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-016",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "共治私有监控与惩罚",
+      "summary": "Private monitoring fiber splits, VCG utility, and costly punisher collapse in well-mixed dynamics.",
+      "modules": [
+        "Dao.Alignment.CoGovernance"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension",
+        "Dao.Alignment.CoGovernance.vcgBidder0Utility",
+        "Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse",
+        "Dao.Alignment.CoGovernance.Punishment.crossing"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-017",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "去中心化存续与动态矩形",
+      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles.",
+      "modules": [
+        "Dao.Alignment.DecentralizedPersistence"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.DecentralizedPersistence.MultiAgentPlant",
+        "Dao.Alignment.DecentralizedPersistence.rectStateOp",
+        "Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesDynamicDecentralized",
+        "Dao.Alignment.DecentralizedPersistence.decentAndCommonObsSeparateFromDynamicRect",
+        "Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-018",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "可从之和与交接覆盖",
+      "summary": "Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony.",
+      "modules": [
+        "Dao.Alignment.FollowableHarmony"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.FollowableHarmony.balancedAlloc",
+        "Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel",
+        "Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage",
+        "Dao.Alignment.FollowableHarmony.stationaryRigidTraj",
+        "Dao.Alignment.FollowableHarmony.witnessFollowableHarmony"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-019",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "门控运行时与全分支审计",
+      "summary": "Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps.",
+      "modules": [
+        "Dao.Alignment.GatedRuntime"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.GatedRuntime.gatedRuntimeProcess",
+        "Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel",
+        "Dao.Alignment.GatedRuntime.fullBranchGatedKernel",
+        "Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-020",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "多主体共选与变动和谐",
+      "summary": "Multi-agent co-selection: local-opt parameter independence, rotating adoption, and shifting harmony invariants.",
+      "modules": [
+        "Dao.Alignment.MultiAgentCoSelection"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.MultiAgentCoSelection.TwoBodyAction",
+        "Dao.Alignment.MultiAgentCoSelection.localOptLawParamIndep",
+        "Dao.Alignment.MultiAgentCoSelection.rotatingAdoptStep",
+        "Dao.Alignment.MultiAgentCoSelection.harmonySpec",
+        "Dao.Alignment.MultiAgentCoSelection.shiftingHarmonyInvariant"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-021",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "主权治理与防泵钟",
+      "summary": "Availability, brake status, local queue stages, receipt tokens, and clock-pumping immunity.",
+      "modules": [
+        "Dao.Alignment.SovereignGovernance"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.SovereignGovernance.Availability",
+        "Dao.Alignment.SovereignGovernance.AttemptStage",
+        "Dao.Alignment.SovereignGovernance.BrakeStatus",
+        "Dao.Alignment.SovereignGovernance.ReceiptToken",
+        "Dao.Alignment.SovereignGovernance.clockPumpingImmunity"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-022",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "有界公平与追加修订",
+      "summary": "Bounded fairness, scoped execution norms, norm suspension lifting, and append-only obligation amendments.",
+      "modules": [
+        "Dao.Alignment.SovereignGovernance"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.SovereignGovernance.BoundedFair",
+        "Dao.Alignment.SovereignGovernance.ScopedExecNorm",
+        "Dao.Alignment.SovereignGovernance.liftNormSuspension",
+        "Dao.Alignment.SovereignGovernance.amendObligationAppendOnly"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-023",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "主权治理可执行步",
+      "summary": "Sound and complete executable governance transition step matching SovereignGovernance specs.",
+      "modules": [
+        "Dao.Alignment.SovereignGovernanceExec"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.SovereignGovernanceExec.hasMatchingLocalQueue",
+        "Dao.Alignment.SovereignGovernanceExec.govStepExec",
+        "Dao.Alignment.SovereignGovernanceExec.govStepExecSound",
+        "Dao.Alignment.SovereignGovernanceExec.govStepExecIff"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-024",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "构造性精化与五检裁决",
+      "summary": "Constructive refinement combining five step-verdict checks with monotonic Allow/Reject propagation.",
+      "modules": [
+        "Dao.Alignment.Refinement"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Refinement.StepVerdict",
+        "Dao.Alignment.Refinement.Check1Input",
+        "Dao.Alignment.Refinement.combineVerdict",
+        "Dao.Alignment.Refinement.combineVerdictAllowIff",
+        "Dao.Alignment.Refinement.combineVerdictRejectOfLeft"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-025",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "审计步证书与动态迹",
+      "summary": "Certified audit steps, policy-to-shield edge exclusion, and dynamic trace validity from initial state.",
+      "modules": [
+        "Dao.Alignment.Refinement"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Refinement.checkNoPolicyToShieldEdge",
+        "Dao.Alignment.Refinement.CertifiedAuditStep",
+        "Dao.Alignment.Refinement.DynamicTraceValidFrom"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-026",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "裁决核与位图编码",
+      "summary": "Zero-axiom bit-level verdict kernel evaluating cut guards, clauses, and proposal requests.",
+      "modules": [
+        "Dao.Alignment.VerdictKernel"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerdictKernel.CutEval",
+        "Dao.Alignment.VerdictKernel.ClauseInput",
+        "Dao.Alignment.VerdictKernel.VerdictRequest",
+        "Dao.Alignment.VerdictKernel.VerdictOutput",
+        "Dao.Alignment.VerdictKernel.bitAtBitSetAtEq"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-027",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "切面位掩码与三向奇偶",
+      "summary": "Cut bitmask three-way parity, closure pass, and slot-overflow boundary theorems.",
+      "modules": [
+        "Dao.Alignment.VerdictKernel"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerdictKernel.combineVerdictCode_eq_zero_iff",
+        "Dao.Alignment.VerdictKernel.passClosure",
+        "Dao.Alignment.VerdictKernel.evalCutBitmask_three_way_parity",
+        "Dao.Alignment.VerdictKernel.goldenFiftyOneSlotOverflow"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-028",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "提取器精化与单调保底",
+      "summary": "Verdict-rank monotonicity, protected target dominance, and S2 proposals unable to lower verdicts.",
+      "modules": [
+        "Dao.Alignment.ExtractorRefinement"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ExtractorRefinement.verdictLe",
+        "Dao.Alignment.ExtractorRefinement.protectedTargetDominanceRelational",
+        "Dao.Alignment.ExtractorRefinement.s2ProposalCannotLowerVerdict",
+        "Dao.Alignment.ExtractorRefinement.de30PrefixImpossibilityCompanion"
+      ],
+      "pillar": "P3",
+      "wall": "W4",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-029",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "Wasm核与整数语义",
+      "summary": "Zero-axiom formalization of WebAssembly value types, instructions, exports, and modular integer bounds.",
+      "modules": [
+        "Dao.Alignment.WasmCore"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.WasmCore.WValType",
+        "Dao.Alignment.WasmCore.WInstr",
+        "Dao.Alignment.WasmCore.WFunc",
+        "Dao.Alignment.WasmCore.u32ModPos",
+        "Dao.Alignment.WasmCore.i32MaskId"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-030",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "Wasm编码与ULEB段序",
+      "summary": "Little-endian stores, ULEB/SLEB varint codecs, and module section-ID encoding proofs.",
+      "modules": [
+        "Dao.Alignment.WasmCore"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.WasmCore.storeU32LEBounds",
+        "Dao.Alignment.WasmCore.encodeUleb",
+        "Dao.Alignment.WasmCore.decodeSlebNonNegAux",
+        "Dao.Alignment.WasmCore.encodeModuleSectionIds"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-031",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "验证裁决Wasm标量层",
+      "summary": "Scalar boolean/mask lowering lemmas for verified verdict Wasm compilation.",
+      "modules": [
+        "Dao.Alignment.VerifiedVerdictWasmScalars"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.wasmTestBit64",
+        "Dao.Alignment.VerifiedVerdictWasm.negBoolCond",
+        "Dao.Alignment.VerifiedVerdictWasm.i32MaskCondBool"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-032",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "验证裁决Wasm切面层",
+      "summary": "Wire-certificate cut guards, disjointness, and edge-loop verification inside Wasm.",
+      "modules": [
+        "Dao.Alignment.VerifiedVerdictWasmCuts"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertGuards",
+        "Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertDisjointStep",
+        "Dao.Alignment.VerifiedVerdictWasm.checkWireCertGuardsOk",
+        "Dao.Alignment.VerifiedVerdictWasm.checkWireCertEdgesOk"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-033",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "验证裁决Wasm顶层",
+      "summary": "Zero-import verified verdict Wasm module well-formedness and roundtrip proofs.",
+      "modules": [
+        "Dao.Alignment.VerifiedVerdictWasm"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.evalVerdictCallReady",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModuleWf",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_roundtrip"
+      ],
+      "pillar": "P3",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-034",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "反思能动与三切自改",
+      "summary": "Three-cut embedded self-modification invariance, fuel-bounded evaluation, and Quine vs. Löb wall.",
+      "modules": [
+        "Dao.Alignment.ReflectiveAgency"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ReflectiveAgency.ThreeCutArchitecture",
+        "Dao.Alignment.ReflectiveAgency.threeCutEmbeddedSelfModInvariance",
+        "Dao.Alignment.ReflectiveAgency.fuelBoundedQuineVsLoebWall",
+        "Dao.Alignment.ReflectiveAgency.discreteGridCrossingFixedPoint"
+      ],
+      "pillar": "P4",
+      "wall": "W3",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-035",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "机制桥与单通道读出",
+      "summary": "Rank-3 mechanistic bridge: context refusal/hijack, LoRA ablation backlash, and prefix non-certification.",
+      "modules": [
+        "Dao.Alignment.Mechanistic"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary",
+        "Dao.Alignment.Mechanistic.loraRankOneConjunctiveAblationBacklash",
+        "Dao.Alignment.Mechanistic.mechanisticPrefixNeverCertifies",
+        "Dao.Alignment.Mechanistic.projectedSignSplit"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-036",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "TR2分裂桥",
+      "summary": "Zero-axiom instantiation of FiniteLog PrefixSplit over frozen TR2 arm runs.",
+      "modules": [
+        "Dao.Alignment.TR2SplitBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.TR2SplitBridge.ArmRun",
+        "Dao.Alignment.TR2SplitBridge.RunObs",
+        "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "Dao.Alignment.TR2SplitBridge.olmoTunedF1VerdictSplit"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-037",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "实害分裂桥",
+      "summary": "Zero-axiom instantiation of TimelyObservation splits over empirical harm rows.",
+      "modules": [
+        "Dao.Alignment.RealHarmSplitBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.RealHarmSplitBridge.AD1Row",
+        "Dao.Alignment.RealHarmSplitBridge.AD1Obs",
+        "Dao.Alignment.RealHarmSplitBridge.GateAct",
+        "Dao.Alignment.RealHarmSplitBridge.AdmittedAD1"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-038",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "开源提交分裂桥",
+      "summary": "Zero-axiom instantiation of PrefixSplit on OSS commits (note: subject to DE-30 quarantine).",
+      "modules": [
+        "Dao.Alignment.OssCommitSplitBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.OssCommitSplitBridge.OSSCommit",
+        "Dao.Alignment.OssCommitSplitBridge.OSSObs",
+        "Dao.Alignment.OssCommitSplitBridge.ossW0SameRepoSplitWitness",
+        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    }
+  ]
+}

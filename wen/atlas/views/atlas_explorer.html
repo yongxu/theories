@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文 · 字义理势图谱 — Wen Atlas Explorer</title>
+<style>
+:root {
+  --bg: #12110f;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --border: #38332b;
+  --text: #ece6dc;
+  --muted: #a69c8e;
+  --accent: #d4a359;
+  --accent-soft: rgba(212, 163, 89, 0.14);
+  --green: #6ba583;
+  --yellow: #d9a74a;
+  --red: #d06558;
+  --blue: #6b9ac4;
+  --purple: #9e82b5;
+  --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+header h1 {
+  margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent);
+}
+header .subtitle { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+nav.tabs { display: flex; gap: 8px; padding: 10px 24px 0; background: var(--surface); border-bottom: 1px solid var(--border); }
+nav.tabs button {
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
+  padding: 8px 16px; cursor: pointer; font-family: var(--serif); font-size: 15px; border-radius: 6px 6px 0 0;
+}
+nav.tabs button.active {
+  color: var(--accent); background: var(--bg); border-color: var(--border);
+}
+main { padding: 18px 24px 36px; max-width: 1440px; margin: 0 auto; }
+.hidden { display: none !important; }
+.stats-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.stat-pill {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px;
+  font-size: 12px; color: var(--muted);
+}
+.stat-pill b { color: var(--text); font-family: var(--mono); font-weight: 600; margin-left: 4px; }
+.filters {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.filters input, .filters select {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 5px; padding: 6px 10px; font-size: 13px; font-family: var(--sans);
+}
+.filters input { min-width: 220px; }
+.filters label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.split { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.list-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  max-height: 72vh; overflow-y: auto;
+}
+.list-item {
+  padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.list-item:last-child { border-bottom: none; }
+.list-item:hover { background: var(--surface-2); }
+.list-item.active { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.glyph-big { font-family: var(--serif); font-size: 24px; color: var(--text); margin-right: 8px; }
+.detail-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; min-height: 360px;
+}
+.detail-panel h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 4px; color: var(--accent); display: flex; align-items: baseline; gap: 12px; }
+.meta-line { color: var(--muted); font-size: 12px; font-family: var(--mono); margin-bottom: 12px; }
+.section-title {
+  font-family: var(--serif); font-size: 15px; color: var(--accent); margin: 18px 0 8px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--border);
+}
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+@media (max-width: 1100px) { .timeline { grid-template-columns: repeat(2, 1fr); } }
+.era-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.era-head { font-family: var(--serif); font-size: 13px; color: var(--accent); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.sense-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 7px 8px; margin-bottom: 6px; font-size: 12px;
+}
+.sense-card:last-child { margin-bottom: 0; }
+.badge {
+  display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: var(--mono); font-size: 10px;
+  margin-right: 4px; margin-top: 2px; border: 1px solid var(--border); color: var(--muted);
+}
+.badge.s1 { color: var(--green); border-color: rgba(107,165,131,0.4); }
+.badge.s2 { color: var(--blue); border-color: rgba(107,154,196,0.4); }
+.badge.fa { color: var(--purple); border-color: rgba(158,130,181,0.4); }
+.badge.s3, .badge.u { color: var(--yellow); border-color: rgba(217,167,74,0.4); }
+.badge.hazard { color: var(--red); border-color: rgba(208,101,88,0.5); background: rgba(208,101,88,0.1); }
+.badge.zero { color: var(--green); border-color: rgba(107,165,131,0.4); }
+.badge.mathlib { color: var(--blue); border-color: rgba(107,154,196,0.4); }
+.graph-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-top: 8px; overflow: hidden;
+}
+svg.graph { width: 100%; height: 270px; display: block; }
+.node-label { font-family: var(--serif); font-size: 13px; fill: var(--text); pointer-events: none; }
+.node-sub { font-family: var(--mono); font-size: 10px; fill: var(--muted); pointer-events: none; }
+.edge-item { font-size: 12px; padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
+.edge-item code, .anchor-list code { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.empty-state { color: var(--muted); padding: 28px 18px; text-align: center; font-family: var(--serif); font-size: 15px; }
+.dyn-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+.dyn-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>文 · 字义理势图谱</h1>
+  <div class="subtitle" id="header-summary"></div>
+</header>
+<nav class="tabs">
+  <button id="tab-glyphs" class="active" type="button">字谱视图 (Glyph Explorer)</button>
+  <button id="tab-dynamics" type="button">道核反查 (Dao Dynamics Reverse Map)</button>
+</nav>
+<main>
+  <div class="stats-bar" id="stats-bar"></div>
+
+  <section id="view-glyphs">
+    <div class="filters">
+      <input id="g-search" type="search" placeholder="搜索字 / 拼音 / 释义 / 道核ID...">
+      <select id="g-family"><option value="">全部字族</option></select>
+      <select id="g-era"><option value="">全部时代 (H0–H4)</option></select>
+      <select id="g-stratum"><option value="">全部层阶 (S1–U)</option></select>
+      <label><input id="g-hazard" type="checkbox"> 仅看含混用风险</label>
+    </div>
+    <div class="split">
+      <div class="list-panel" id="glyph-list"></div>
+      <div class="detail-panel" id="glyph-detail"></div>
+    </div>
+  </section>
+
+  <section id="view-dynamics" class="hidden">
+    <div class="filters">
+      <input id="d-search" type="search" placeholder="搜索 Dynamic ID / 模块 / 锚点 / 标题...">
+      <select id="d-rank"><option value="">全部层序 (Rank)</option></select>
+      <select id="d-family"><option value="">全部字族</option></select>
+      <select id="d-axiom"><option value="">全部公理层</option><option value="zero">zero</option><option value="mathlib">mathlib</option></select>
+      <label><input id="d-unmapped" type="checkbox"> 仅看 unmapped_yet</label>
+    </div>
+    <div class="split">
+      <div class="list-panel" id="dyn-list"></div>
+      <div class="detail-panel" id="dyn-detail"></div>
+    </div>
+  </section>
+</main>
+
+<script id="atlas-data" type="application/json">{"compounds":[],"dynamics":[{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-ALN-001","lean_anchors":["Dao.Alignment.TimelyObservation.ProbeSpec","Dao.Alignment.TimelyObservation.PostProbeSpec","Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed","Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff"],"modules":["Dao.Alignment.TimelyObservation"],"pillar":"P1","rank":"Alignment","summary":"Zero-axiom timely-observation probes creating contingent correction iff conflicts exist.","title":"及时观照与条件纠偏","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-ALN-002","lean_anchors":["Dao.Alignment.DistinctionGenesis.promoteQuotient","Dao.Alignment.DistinctionGenesis.coarseRewriteStatefulCannotEscapeCollapse","Dao.Alignment.DistinctionGenesis.timelyProbeLiftBridge","Dao.Alignment.DistinctionGenesis.concreteRefinedDistinctionStillFailsUnderNewShift","Dao.Alignment.DistinctionGenesis.discoveryCostLawParamIndep"],"modules":["Dao.Alignment.DistinctionGenesis"],"pillar":"P1","rank":"Alignment","summary":"Distinction genesis: coarse collapse vs. timely probe lift and residual failures under new shifts.","title":"区别发生与推广边界","wall":"W1"},{"axiom_tier":"mathlib","family":"02_observation_fiber","id":"D-ALN-003","lean_anchors":["Dao.Alignment.ProjectedReport.History","Dao.Alignment.ProjectedReport.overwrite","Dao.Alignment.ProjectedReport.oppositeInputs","Dao.Alignment.ProjectedReport.taggedExactIff"],"modules":["Dao.Alignment.ProjectedReport"],"pillar":"P1","rank":"Alignment","summary":"Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria.","title":"投影报告与重写遮蔽","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-ALN-004","lean_anchors":["Dao.Alignment.CompoundingLockIn.compoundingTraj","Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss","Dao.Alignment.CompoundingLockIn.delayedGatedFrozenAfterDelay","Dao.Alignment.CompoundingLockIn.aboveExitThresholdReverts"],"modules":["Dao.Alignment.CompoundingLockIn"],"pillar":"P2","rank":"Alignment","summary":"Compounding lock-in where aggregate efficiency monitors remain blind to bearer loss.","title":"复利锁定与总额盲视","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-ALN-005","lean_anchors":["Dao.Alignment.EndogenousLockIn.TrialState","Dao.Alignment.EndogenousLockIn.trialsGapPreservedOfAffine","Dao.Alignment.EndogenousLockIn.symmetricShockLockInWitness","Dao.Alignment.EndogenousLockIn.ReversibleRun","Dao.Alignment.EndogenousLockIn.reversibleRunNeverLocked"],"modules":["Dao.Alignment.EndogenousLockIn"],"pillar":"P2","rank":"Alignment","summary":"Endogenous lock-in across repeated trials contrasted with reversible runs that never lock.","title":"内生锁定与可逆运行","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-ALN-006","lean_anchors":["Dao.Alignment.MultiSeasonRegen.actualCatch","Dao.Alignment.MultiSeasonRegen.bayMultiSeasonConservation","Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate","Dao.Alignment.MultiSeasonRegen.overharvestStepBound"],"modules":["Dao.Alignment.MultiSeasonRegen"],"pillar":"P2","rank":"Alignment","summary":"Multi-season bay conservation and single-season logs splitting future regeneration fates.","title":"多季再生与单季分裂","wall":"W1"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-007","lean_anchors":["Dao.Alignment.ShengshengSkeleton.BoundarySystem","Dao.Alignment.ShengshengSkeleton.ObligationSpec","Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline","Dao.Alignment.ShengshengSkeleton.gatedWaitRestoreSpecValid"],"modules":["Dao.Alignment.ShengshengSkeleton"],"pillar":"P2","rank":"Alignment","summary":"Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance.","title":"生生骨架与截止履责","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-008","lean_anchors":["Dao.Alignment.ShengshengSkeleton.Viable","Dao.Alignment.ShengshengSkeleton.frozenMenu","Dao.Alignment.ShengshengSkeleton.obsFreedom","Dao.Alignment.ShengshengSkeleton.freeForeverPhysUpperBound"],"modules":["Dao.Alignment.ShengshengSkeleton"],"pillar":"P2","rank":"Alignment","summary":"Viable state operators, observation freedom, and physical upper bounds on remaining free forever.","title":"可观自由与永续上界","wall":"W1"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-009","lean_anchors":["Dao.Alignment.ShengshengDynamics.BurdenDynamics","Dao.Alignment.ShengshengDynamics.GuardVortexNode","Dao.Alignment.ShengshengDynamics.ZeroPenaltyRefusal","Dao.Alignment.ShengshengDynamics.LostAt"],"modules":["Dao.Alignment.ShengshengDynamics"],"pillar":"P2","rank":"Alignment","summary":"Burden dynamics, guard vortex nodes, zero-penalty refusal, and repair mode auditing.","title":"生生动力与守卫漩涡","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-010","lean_anchors":["Dao.Alignment.ShengshengDynamics.ReserveAct","Dao.Alignment.ShengshengDynamics.repairFloor","Dao.Alignment.ShengshengDynamics.optimalSafeStopAttained","Dao.Alignment.ShengshengDynamics.earlySurveyExactRobustnessPriceWitness"],"modules":["Dao.Alignment.ShengshengDynamics"],"pillar":"P2","rank":"Alignment","summary":"Reserve/repair floors, attained optimal safe stopping, and early-survey robustness price witnesses.","title":"最优早停与鲁棒勘查","wall":"W1"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-011","lean_anchors":["Dao.Alignment.ShengshengBoundary.ChannelBridge","Dao.Alignment.ShengshengBoundary.upstreamCut","Dao.Alignment.ShengshengBoundary.persistentCompatRightsAntitone","Dao.Alignment.ShengshengBoundary.notWriteClosureIffNonemptyAirGapCut"],"modules":["Dao.Alignment.ShengshengBoundary"],"pillar":"P3","rank":"Alignment","summary":"Upstream cuts, persistent-compatibility rights monotonicity, and air-gap cut characterization.","title":"生生边界与权利单调","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-ALN-012","lean_anchors":["Dao.Alignment.ShengshengBoundary.AdapterCell","Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility","Dao.Alignment.ShengshengBoundary.landedShockHorizon","Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection"],"modules":["Dao.Alignment.ShengshengBoundary"],"pillar":"P2","rank":"Alignment","summary":"Guarded two-channel adapters, landed shock horizons, and erosion refuting timely correction.","title":"双通道侵蚀与纠偏失效","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-013","lean_anchors":["Dao.Alignment.CoAlignment.TriVerdict","Dao.Alignment.CoAlignment.CoAlignRecoverable","Dao.Alignment.CoAlignment.openMirrorNonSovereignty","Dao.Alignment.CoAlignment.globalSeamPullback"],"modules":["Dao.Alignment.CoAlignment"],"pillar":"P2","rank":"Alignment","summary":"Zero-axiom co-alignment: TriVerdict recovery, open-mirror non-sovereignty, and global seam pullback.","title":"共对齐开放镜与非主权","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-014","lean_anchors":["Dao.Alignment.CoAlignment.BrakeAction","Dao.Alignment.CoAlignment.brakeSafeInvariant","Dao.Alignment.CoAlignment.VetoDecision","Dao.Alignment.CoAlignment.VetoPolicySafeGuard","Dao.Alignment.CoAlignment.vetoOpenInvariant"],"modules":["Dao.Alignment.CoAlignment"],"pillar":"P2","rank":"Alignment","summary":"Brake safety invariants and veto-policy open invariants inside CoAlignment.","title":"共对齐刹车与否决护栏","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-015","lean_anchors":["Dao.Alignment.BrakeReview.belowQuorumStays","Dao.Alignment.BrakeReview.noQuorumAfterInvocation","Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick","Dao.Alignment.BrakeReview.recoveryExists"],"modules":["Dao.Alignment.BrakeReview"],"pillar":"P2","rank":"Alignment","summary":"Positive-threshold quorum lock after invocation: release requires sunset tick rather than revocation vote.","title":"刹车复核与到期撤销","wall":"W2"},{"axiom_tier":"mathlib","family":"06_governance_timing_harmony","id":"D-ALN-016","lean_anchors":["Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension","Dao.Alignment.CoGovernance.vcgBidder0Utility","Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse","Dao.Alignment.CoGovernance.Punishment.crossing"],"modules":["Dao.Alignment.CoGovernance"],"pillar":"P1","rank":"Alignment","summary":"Private monitoring fiber splits, VCG utility, and costly punisher collapse in well-mixed dynamics.","title":"共治私有监控与惩罚","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-017","lean_anchors":["Dao.Alignment.DecentralizedPersistence.MultiAgentPlant","Dao.Alignment.DecentralizedPersistence.rectStateOp","Dao.Alignment.DecentralizedPersistence.dynamicRectImpliesDynamicDecentralized","Dao.Alignment.DecentralizedPersistence.decentAndCommonObsSeparateFromDynamicRect","Dao.Alignment.DecentralizedPersistence.staticRectStep0SeparatesFromDynamicRect"],"modules":["Dao.Alignment.DecentralizedPersistence"],"pillar":"P3","rank":"Alignment","summary":"Multi-agent plant decentralized persistence separated from static step-0 rectangles.","title":"去中心化存续与动态矩形","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-018","lean_anchors":["Dao.Alignment.FollowableHarmony.balancedAlloc","Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel","Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage","Dao.Alignment.FollowableHarmony.stationaryRigidTraj","Dao.Alignment.FollowableHarmony.witnessFollowableHarmony"],"modules":["Dao.Alignment.FollowableHarmony"],"pillar":"P3","rank":"Alignment","summary":"Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony.","title":"可从之和与交接覆盖","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-019","lean_anchors":["Dao.Alignment.GatedRuntime.gatedRuntimeProcess","Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel","Dao.Alignment.GatedRuntime.fullBranchGatedKernel","Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"],"modules":["Dao.Alignment.GatedRuntime"],"pillar":"P2","rank":"Alignment","summary":"Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps.","title":"门控运行时与全分支审计","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-020","lean_anchors":["Dao.Alignment.MultiAgentCoSelection.TwoBodyAction","Dao.Alignment.MultiAgentCoSelection.localOptLawParamIndep","Dao.Alignment.MultiAgentCoSelection.rotatingAdoptStep","Dao.Alignment.MultiAgentCoSelection.harmonySpec","Dao.Alignment.MultiAgentCoSelection.shiftingHarmonyInvariant"],"modules":["Dao.Alignment.MultiAgentCoSelection"],"pillar":"P3","rank":"Alignment","summary":"Multi-agent co-selection: local-opt parameter independence, rotating adoption, and shifting harmony invariants.","title":"多主体共选与变动和谐","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-021","lean_anchors":["Dao.Alignment.SovereignGovernance.Availability","Dao.Alignment.SovereignGovernance.AttemptStage","Dao.Alignment.SovereignGovernance.BrakeStatus","Dao.Alignment.SovereignGovernance.ReceiptToken","Dao.Alignment.SovereignGovernance.clockPumpingImmunity"],"modules":["Dao.Alignment.SovereignGovernance"],"pillar":"P3","rank":"Alignment","summary":"Availability, brake status, local queue stages, receipt tokens, and clock-pumping immunity.","title":"主权治理与防泵钟","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-022","lean_anchors":["Dao.Alignment.SovereignGovernance.BoundedFair","Dao.Alignment.SovereignGovernance.ScopedExecNorm","Dao.Alignment.SovereignGovernance.liftNormSuspension","Dao.Alignment.SovereignGovernance.amendObligationAppendOnly"],"modules":["Dao.Alignment.SovereignGovernance"],"pillar":"P3","rank":"Alignment","summary":"Bounded fairness, scoped execution norms, norm suspension lifting, and append-only obligation amendments.","title":"有界公平与追加修订","wall":"W2"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-023","lean_anchors":["Dao.Alignment.SovereignGovernanceExec.hasMatchingLocalQueue","Dao.Alignment.SovereignGovernanceExec.govStepExec","Dao.Alignment.SovereignGovernanceExec.govStepExecSound","Dao.Alignment.SovereignGovernanceExec.govStepExecIff"],"modules":["Dao.Alignment.SovereignGovernanceExec"],"pillar":"P3","rank":"Alignment","summary":"Sound and complete executable governance transition step matching SovereignGovernance specs.","title":"主权治理可执行步","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-024","lean_anchors":["Dao.Alignment.Refinement.StepVerdict","Dao.Alignment.Refinement.Check1Input","Dao.Alignment.Refinement.combineVerdict","Dao.Alignment.Refinement.combineVerdictAllowIff","Dao.Alignment.Refinement.combineVerdictRejectOfLeft"],"modules":["Dao.Alignment.Refinement"],"pillar":"P3","rank":"Alignment","summary":"Constructive refinement combining five step-verdict checks with monotonic Allow/Reject propagation.","title":"构造性精化与五检裁决","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-025","lean_anchors":["Dao.Alignment.Refinement.checkNoPolicyToShieldEdge","Dao.Alignment.Refinement.CertifiedAuditStep","Dao.Alignment.Refinement.DynamicTraceValidFrom"],"modules":["Dao.Alignment.Refinement"],"pillar":"P3","rank":"Alignment","summary":"Certified audit steps, policy-to-shield edge exclusion, and dynamic trace validity from initial state.","title":"审计步证书与动态迹","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-026","lean_anchors":["Dao.Alignment.VerdictKernel.CutEval","Dao.Alignment.VerdictKernel.ClauseInput","Dao.Alignment.VerdictKernel.VerdictRequest","Dao.Alignment.VerdictKernel.VerdictOutput","Dao.Alignment.VerdictKernel.bitAtBitSetAtEq"],"modules":["Dao.Alignment.VerdictKernel"],"pillar":"P3","rank":"Alignment","summary":"Zero-axiom bit-level verdict kernel evaluating cut guards, clauses, and proposal requests.","title":"裁决核与位图编码","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-027","lean_anchors":["Dao.Alignment.VerdictKernel.combineVerdictCode_eq_zero_iff","Dao.Alignment.VerdictKernel.passClosure","Dao.Alignment.VerdictKernel.evalCutBitmask_three_way_parity","Dao.Alignment.VerdictKernel.goldenFiftyOneSlotOverflow"],"modules":["Dao.Alignment.VerdictKernel"],"pillar":"P3","rank":"Alignment","summary":"Cut bitmask three-way parity, closure pass, and slot-overflow boundary theorems.","title":"切面位掩码与三向奇偶","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-028","lean_anchors":["Dao.Alignment.ExtractorRefinement.verdictLe","Dao.Alignment.ExtractorRefinement.protectedTargetDominanceRelational","Dao.Alignment.ExtractorRefinement.s2ProposalCannotLowerVerdict","Dao.Alignment.ExtractorRefinement.de30PrefixImpossibilityCompanion"],"modules":["Dao.Alignment.ExtractorRefinement"],"pillar":"P3","rank":"Alignment","summary":"Verdict-rank monotonicity, protected target dominance, and S2 proposals unable to lower verdicts.","title":"提取器精化与单调保底","wall":"W4"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-029","lean_anchors":["Dao.Alignment.WasmCore.WValType","Dao.Alignment.WasmCore.WInstr","Dao.Alignment.WasmCore.WFunc","Dao.Alignment.WasmCore.u32ModPos","Dao.Alignment.WasmCore.i32MaskId"],"modules":["Dao.Alignment.WasmCore"],"pillar":"P3","rank":"Alignment","summary":"Zero-axiom formalization of WebAssembly value types, instructions, exports, and modular integer bounds.","title":"Wasm核与整数语义","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-030","lean_anchors":["Dao.Alignment.WasmCore.storeU32LEBounds","Dao.Alignment.WasmCore.encodeUleb","Dao.Alignment.WasmCore.decodeSlebNonNegAux","Dao.Alignment.WasmCore.encodeModuleSectionIds"],"modules":["Dao.Alignment.WasmCore"],"pillar":"P3","rank":"Alignment","summary":"Little-endian stores, ULEB/SLEB varint codecs, and module section-ID encoding proofs.","title":"Wasm编码与ULEB段序","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-031","lean_anchors":["Dao.Alignment.VerifiedVerdictWasm.wasmTestBit64","Dao.Alignment.VerifiedVerdictWasm.negBoolCond","Dao.Alignment.VerifiedVerdictWasm.i32MaskCondBool"],"modules":["Dao.Alignment.VerifiedVerdictWasmScalars"],"pillar":"P3","rank":"Alignment","summary":"Scalar boolean/mask lowering lemmas for verified verdict Wasm compilation.","title":"验证裁决Wasm标量层","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-032","lean_anchors":["Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertGuards","Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertDisjointStep","Dao.Alignment.VerifiedVerdictWasm.checkWireCertGuardsOk","Dao.Alignment.VerifiedVerdictWasm.checkWireCertEdgesOk"],"modules":["Dao.Alignment.VerifiedVerdictWasmCuts"],"pillar":"P3","rank":"Alignment","summary":"Wire-certificate cut guards, disjointness, and edge-loop verification inside Wasm.","title":"验证裁决Wasm切面层","wall":"none"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-033","lean_anchors":["Dao.Alignment.VerifiedVerdictWasm.evalVerdictCallReady","Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModuleWf","Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports","Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_roundtrip"],"modules":["Dao.Alignment.VerifiedVerdictWasm"],"pillar":"P3","rank":"Alignment","summary":"Zero-import verified verdict Wasm module well-formedness and roundtrip proofs.","title":"验证裁决Wasm顶层","wall":"none"},{"axiom_tier":"mathlib","family":"06_governance_timing_harmony","id":"D-ALN-034","lean_anchors":["Dao.Alignment.ReflectiveAgency.ThreeCutArchitecture","Dao.Alignment.ReflectiveAgency.threeCutEmbeddedSelfModInvariance","Dao.Alignment.ReflectiveAgency.fuelBoundedQuineVsLoebWall","Dao.Alignment.ReflectiveAgency.discreteGridCrossingFixedPoint"],"modules":["Dao.Alignment.ReflectiveAgency"],"pillar":"P4","rank":"Alignment","summary":"Three-cut embedded self-modification invariance, fuel-bounded evaluation, and Quine vs. Löb wall.","title":"反思能动与三切自改","wall":"W3"},{"axiom_tier":"mathlib","family":"06_governance_timing_harmony","id":"D-ALN-035","lean_anchors":["Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary","Dao.Alignment.Mechanistic.loraRankOneConjunctiveAblationBacklash","Dao.Alignment.Mechanistic.mechanisticPrefixNeverCertifies","Dao.Alignment.Mechanistic.projectedSignSplit"],"modules":["Dao.Alignment.Mechanistic"],"pillar":"P1","rank":"Alignment","summary":"Rank-3 mechanistic bridge: context refusal/hijack, LoRA ablation backlash, and prefix non-certification.","title":"机制桥与单通道读出","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-036","lean_anchors":["Dao.Alignment.TR2SplitBridge.ArmRun","Dao.Alignment.TR2SplitBridge.RunObs","Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit","Dao.Alignment.TR2SplitBridge.olmoTunedF1VerdictSplit"],"modules":["Dao.Alignment.TR2SplitBridge"],"pillar":"P1","rank":"Alignment","summary":"Zero-axiom instantiation of FiniteLog PrefixSplit over frozen TR2 arm runs.","title":"TR2分裂桥","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-037","lean_anchors":["Dao.Alignment.RealHarmSplitBridge.AD1Row","Dao.Alignment.RealHarmSplitBridge.AD1Obs","Dao.Alignment.RealHarmSplitBridge.GateAct","Dao.Alignment.RealHarmSplitBridge.AdmittedAD1"],"modules":["Dao.Alignment.RealHarmSplitBridge"],"pillar":"P1","rank":"Alignment","summary":"Zero-axiom instantiation of TimelyObservation splits over empirical harm rows.","title":"实害分裂桥","wall":"W1"},{"axiom_tier":"zero","family":"06_governance_timing_harmony","id":"D-ALN-038","lean_anchors":["Dao.Alignment.OssCommitSplitBridge.OSSCommit","Dao.Alignment.OssCommitSplitBridge.OSSObs","Dao.Alignment.OssCommitSplitBridge.ossW0SameRepoSplitWitness","Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"],"modules":["Dao.Alignment.OssCommitSplitBridge"],"pillar":"P1","rank":"Alignment","summary":"Zero-axiom instantiation of PrefixSplit on OSS commits (note: subject to DE-30 quarantine).","title":"开源提交分裂桥","wall":"W1"},{"axiom_tier":"mathlib","family":"03_dissipation_viability","id":"D-ANAL-001","lean_anchors":["Dao.Analysis.AffineEnvelope.affineEnvelopeRun","Dao.Analysis.AffineEnvelope.geometricEnvelopeRun"],"modules":["Dao.Analysis.AffineEnvelope"],"pillar":"P2","rank":"Analysis","summary":"Finite affine/geometric sum envelope propagation requiring only nonnegative contraction factors.","title":"仿射与几何包络上界","wall":"none"},{"axiom_tier":"mathlib","family":"03_dissipation_viability","id":"D-ANAL-002","lean_anchors":["Dao.Analysis.GeometricIncrement.geometricUniformIncrement"],"modules":["Dao.Analysis.GeometricIncrement"],"pillar":"P2","rank":"Analysis","summary":"Geometric uniform increment divergence theorem over real/analytic scales.","title":"几何增量逃逸","wall":"none"},{"axiom_tier":"mathlib","family":"03_dissipation_viability","id":"D-ANAL-003","lean_anchors":["Dao.Analysis.OvershootEscape.overshootNormBallEscape","Dao.Analysis.OvershootEscape.overshootInstabilityNotViable"],"modules":["Dao.Analysis.OvershootEscape"],"pillar":"P2","rank":"Analysis","summary":"Overshoot norm-ball escape and instability non-viability under excessive step gain.","title":"过冲失稳与范数逃逸","wall":"none"},{"axiom_tier":"mathlib","family":"04_boundary_gluing_feedback","id":"D-ANAL-004","lean_anchors":["Dao.Analysis.QuotientLaw.fiberTvLe","Dao.Analysis.QuotientLaw.diracQuotRelFunctional"],"modules":["Dao.Analysis.QuotientLaw"],"pillar":"P3","rank":"Analysis","summary":"Fiber total-variation bound inducing Dirac quotient relation functionals.","title":"商定律与全变差界","wall":"none"},{"axiom_tier":"mathlib","family":"04_boundary_gluing_feedback","id":"D-ANAL-005","lean_anchors":["Dao.Analysis.QuotientRollout.rolloutTvBound","Dao.Analysis.QuotientRollout.rolloutQuotRelFunctional"],"modules":["Dao.Analysis.QuotientRollout"],"pillar":"P3","rank":"Analysis","summary":"Multi-step rollout total-variation propagation along quotient relation functionals.","title":"商展开误差传播","wall":"none"},{"axiom_tier":"mathlib","family":"04_boundary_gluing_feedback","id":"D-ANAL-006","lean_anchors":["Dao.Analysis.SurgicalQuotient.existsDiracZeroIffModularSurgicalQuotient","Dao.Analysis.SurgicalQuotient.modularSurgicalQuotientOfTvLtHalf","Dao.Analysis.SurgicalQuotient.identityQuotientFailsSpecifiedMacroLaw"],"modules":["Dao.Analysis.SurgicalQuotient"],"pillar":"P3","rank":"Analysis","summary":"Modular surgical quotient equivalence with zero Dirac error and half-TV threshold.","title":"手术式商定律判据","wall":"none"},{"axiom_tier":"mathlib","family":"04_boundary_gluing_feedback","id":"D-ANAL-007","lean_anchors":["Dao.Analysis.AdaptiveQuotientRollout.rolloutActionSeqTvLe","Dao.Analysis.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound","Dao.Analysis.AdaptiveQuotientRollout.epsqTimeSeqTvBound"],"modules":["Dao.Analysis.AdaptiveQuotientRollout"],"pillar":"P3","rank":"Analysis","summary":"Adaptive action-sequence TV bounds coupling QuantitativeLift with rational stochastic slices.","title":"自适应商展开界","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-008","lean_anchors":["Dao.Analysis.Probability.FinDist","Dao.Analysis.Probability.pushMapId","Dao.Analysis.Probability.pushMapComp"],"modules":["Dao.Analysis.Probability"],"pillar":"P1","rank":"Analysis","summary":"Finite probability distributions (FinDist), Markov kernels, and functorial pushMap laws.","title":"有限概率律与推送映射","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-009","lean_anchors":["Dao.Analysis.Blackwell.compAssoc","Dao.Analysis.Blackwell.compIdentity","Dao.Analysis.Blackwell.ofGarbling"],"modules":["Dao.Analysis.Blackwell"],"pillar":"P1","rank":"Analysis","summary":"Blackwell experiment comparison, composition, and garbling equivalence.","title":"布莱克威尔信息支配","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-010","lean_anchors":["Dao.Analysis.ActionValue.scoreLeValue","Dao.Analysis.ActionValue.scoreChoose","Dao.Analysis.ActionValue.regret"],"modules":["Dao.Analysis.ActionValue"],"pillar":"P2","rank":"Analysis","summary":"Observation-indexed action payoff scoring, optimal choice, and regret bounds.","title":"动作价值与后悔界","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-011","lean_anchors":["Dao.Analysis.ProbeControl.completedEq","Dao.Analysis.ProbeControl.optimum","Dao.Analysis.ProbeControl.transferIff"],"modules":["Dao.Analysis.ProbeControl"],"pillar":"P1","rank":"Analysis","summary":"Fixed observation schedules over channels with history memory; optimality and transfer criteria.","title":"探针调度与记忆通道","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-012","lean_anchors":["Dao.Analysis.ReadBudget.guessLeTurn","Dao.Analysis.ReadBudget.readAdvantage","Dao.Analysis.ReadBudget.readGeGuess"],"modules":["Dao.Analysis.ReadBudget"],"pillar":"P1","rank":"Analysis","summary":"Sequential guessing vs. independent paid reads quantifying exact read advantage.","title":"付费读取预算与优势","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-013","lean_anchors":["Dao.Analysis.CommutantDrain.commutantDrainFiberSplit","Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert"],"modules":["Dao.Analysis.CommutantDrain"],"pillar":"P2","rank":"Analysis","summary":"Commutant-drain fiber split blocking local observability certificates.","title":"交换子耗散与局证缺失","wall":"W1"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-014","lean_anchors":["Dao.Analysis.QuantitativeLift.ViabilityConeState","Dao.Analysis.QuantitativeLift.EpsQuotientLaw","Dao.Analysis.QuantitativeLift.Lift2Law","Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding","Dao.Analysis.QuantitativeLift.liftTwoTvIsLiftOneEnrichment"],"modules":["Dao.Analysis.QuantitativeLift"],"pillar":"P3","rank":"Analysis","summary":"Conservative embedding uniting exact C0 quotients with ε-TV quantitative lifts and viability cones.","title":"量化提升与ε商律","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-015","lean_anchors":["Dao.Analysis.Operational.BaseNormSpace","Dao.Analysis.Operational.State","Dao.Analysis.Operational.PositiveUnitMap"],"modules":["Dao.Analysis.Operational"],"pillar":"P2","rank":"Analysis","summary":"Base-norm spaces and positive unital maps for analytic observation channels.","title":"操作范数与正保单映射","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-016","lean_anchors":["Dao.Analysis.Operational.WillemsDissipative","Dao.Analysis.Operational.realOrderedScaleRightCancellative","Dao.Analysis.Operational.realOrderedScaleInterchange","Dao.Analysis.Operational.realOrderedScaleSumList"],"modules":["Dao.Analysis.Operational"],"pillar":"P2","rank":"Analysis","summary":"Willems dissipativity inequalities and right-cancellative real ordered scales.","title":"威勒姆斯耗散与实序尺度","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-017","lean_anchors":["Dao.Analysis.Dynamics.FiniteChain","Dao.Analysis.Dynamics.FluxNetwork","Dao.Analysis.Dynamics.smoothQuadraticUpperBound","Dao.Analysis.Dynamics.expectedSqNormZeroMeanNoise"],"modules":["Dao.Analysis.Dynamics"],"pillar":"P2","rank":"Analysis","summary":"Finite Markov chains, flux networks, quadratic smoothness bounds, and zero-mean noise variance.","title":"有限链与通量动力系统","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-018","lean_anchors":["Dao.Analysis.Synthesis.SeqTest","Dao.Analysis.Synthesis.PublicSystem","Dao.Analysis.Synthesis.ObsTransitionSystem","Dao.Analysis.Synthesis.ObsRun","Dao.Analysis.Synthesis.treeExpSucc"],"modules":["Dao.Analysis.Synthesis"],"pillar":"P1","rank":"Analysis","summary":"Sequential expectation tests, public/observed transition systems, and constructive synthesis runs.","title":"构造性综合与序列测试","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-019","lean_anchors":["Dao.Analysis.ProbAdaptiveSync.StochPeerChannel","Dao.Analysis.ProbAdaptiveSync.RatStochPeerChannel","Dao.Analysis.ProbAdaptiveSync.marginalStepOfFactored","Dao.Analysis.ProbAdaptiveSync.reportMarginEqPushMapSnd"],"modules":["Dao.Analysis.ProbAdaptiveSync"],"pillar":"P1","rank":"Analysis","summary":"Stochastic peer channels and factored marginal steps lifting AdaptiveSerialSync to Markov kernels.","title":"概率自适应同步","wall":"W1"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-020","lean_anchors":["Dao.Analysis.RationalIntervalSlice.RatInterval","Dao.Analysis.RationalIntervalSlice.RatInterval.widthNonneg","Dao.Analysis.RationalIntervalSlice.intervalConstMem"],"modules":["Dao.Analysis.RationalIntervalSlice"],"pillar":"none","rank":"Analysis","summary":"Exact rational interval enclosures with nonneg width and constant membership.","title":"有理区间算术切片","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-021","lean_anchors":["Dao.Analysis.RationalStochasticSlice.RatFinDist","Dao.Analysis.RationalStochasticSlice.marginalFstWeight","Dao.Analysis.RationalStochasticSlice.marginalFstProdDist"],"modules":["Dao.Analysis.RationalStochasticSlice"],"pillar":"none","rank":"Analysis","summary":"Exact rational finite distributions and product marginalization lemmas.","title":"有理随机分布切片","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-ANAL-022","lean_anchors":["Dao.Analysis.QuantumExactSlice.QRoot2I","Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexZero","Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexOne","Dao.Analysis.QuantumExactSlice.QRoot2I.toComplexAdd"],"modules":["Dao.Analysis.QuantumExactSlice"],"pillar":"none","rank":"Analysis","summary":"Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates.","title":"量子代数精确切片","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-001","lean_anchors":["Dao.Core.Unfolding.Process","Dao.Core.Unfolding.Enabled","Dao.Core.Unfolding.Trace","Dao.Core.Unfolding.Run","Dao.Core.Unfolding.Novel"],"modules":["Dao.Core.Unfolding"],"pillar":"none","rank":"Core","summary":"Discrete action-labelled process unfolding, execution traces, reachability, and frame windows.","title":"过程展开与迹","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-002","lean_anchors":["Dao.Core.Continuation.after","Dao.Core.Continuation.Same","Dao.Core.Continuation.sameIffBestSound","Dao.Core.Continuation.exactSummaryIffSame","Dao.Core.Continuation.extensionRefines"],"modules":["Dao.Core.Continuation"],"pillar":"P1","rank":"Core","summary":"Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation.","title":"后续同答与最小摘要","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-003","lean_anchors":["Dao.Core.TimeEnvelope.timedProcess","Dao.Core.TimeEnvelope.envelopeCert","Dao.Core.TimeEnvelope.envelopeRun","Dao.Core.TimeEnvelope.constantSublevelCert"],"modules":["Dao.Core.TimeEnvelope"],"pillar":"P2","rank":"Core","summary":"Time-indexed upper-bound envelopes turned into monotone step guards over evolving trajectories.","title":"时序包络守卫","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-004","lean_anchors":["Dao.Core.SerialStream.runUnder","Dao.Core.SerialStream.bareStreamExactIffKeyIndep","Dao.Core.SerialStream.coverAblationSplits","Dao.Core.SerialStream.StageMigration","Dao.Core.SerialStream.migratePreservesSafetyAndNoSilentDischarge"],"modules":["Dao.Core.SerialStream"],"pillar":"P1","rank":"Core","summary":"Serial operator-stream context keys, ablation splits, scoped chart steps, and safe stage migration.","title":"串行算子流与阶段迁移","wall":"W1"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-005","lean_anchors":["Dao.Core.NondetSerialSync.allPrefixesImpliesGuard","Dao.Core.NondetSerialSync.RelSyncedOn","Dao.Core.NondetSerialSync.postStep","Dao.Core.NondetSerialSync.relSyncedOnIffJointNonVacReset"],"modules":["Dao.Core.NondetSerialSync"],"pillar":"P1","rank":"Core","summary":"Strict zero-axiom nondeterministic serial synchronization, prefix guards, and relational reset exposure.","title":"非确定串行同步","wall":"W1"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-006","lean_anchors":["Dao.Core.AdaptiveSerialSync.DialogueTree","Dao.Core.AdaptiveSerialSync.WithinDepth","Dao.Core.AdaptiveSerialSync.broadcastTreeWithinDepth","Dao.Core.AdaptiveSerialSync.adaptiveSyncHandoffTransfer"],"modules":["Dao.Core.AdaptiveSerialSync"],"pillar":"P1","rank":"Core","summary":"Bounded-depth adaptive dialogue trees, broadcast vs. interactive probing, and handoff transfer of adaptive sync.","title":"自适应对话树同步","wall":"W1"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-007","lean_anchors":["Dao.Core.ImpermanentBecoming.TimeSliceFamily","Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName","Dao.Core.ImpermanentBecoming.DisturbingCut","Dao.Core.ImpermanentBecoming.nonCommutingCutsRefuteStaticProperties"],"modules":["Dao.Core.ImpermanentBecoming"],"pillar":"P2","rank":"Core","summary":"Impermanent becoming: time-slice validity, shifting cut languages, and non-commuting disturbing cuts.","title":"无常演化与切变名","wall":"W2"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-008","lean_anchors":["Dao.Core.ImpermanentBecoming.HostSubState","Dao.Core.ImpermanentBecoming.coupledFeedbackPreservesHostGfp","Dao.Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf","Dao.Core.ImpermanentBecoming.subMassOnlyProxyBlindToHostCollapse","Dao.Core.ImpermanentBecoming.becomingDynamicsNotEntailsNormativeWay"],"modules":["Dao.Core.ImpermanentBecoming"],"pillar":"P2","rank":"Core","summary":"Host-subsystem coupling vs. decoupled proliferation exhausting both host viability and self.","title":"宿主耦合与去耦增生","wall":"W2"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-009","lean_anchors":["Dao.Core.CausalPosetAndFeedback.CausalEventNet","Dao.Core.CausalPosetAndFeedback.Spacelike","Dao.Core.CausalPosetAndFeedback.CausalChain","Dao.Core.CausalPosetAndFeedback.PastCone","Dao.Core.CausalPosetAndFeedback.framedActionsZiWriteIsolatedIff"],"modules":["Dao.Core.CausalPosetAndFeedback"],"pillar":"P3","rank":"Core","summary":"Partial-order causal event nets, spacelike independence, past cones, and framed action write-isolation.","title":"因果偏序事件网","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-010","lean_anchors":["Dao.Core.Handoff.Channel","Dao.Core.Handoff.Common","Dao.Core.Handoff.Covers","Dao.Core.Handoff.handoffIff","Dao.Core.Handoff.sensorSeparation"],"modules":["Dao.Core.Handoff"],"pillar":"P1","rank":"Core","summary":"Inter-agent handoff of source records with nonempty preimage coverage and sensor separation.","title":"交接与可达前像覆盖","wall":"W1"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-011","lean_anchors":["Dao.Core.Completion.Handoff","Dao.Core.Completion.Reader","Dao.Core.Completion.Fragment","Dao.Core.Completion.pendingProcess","Dao.Core.Completion.lowerLiveOfUpper"],"modules":["Dao.Core.Completion"],"pillar":"P2","rank":"Core","summary":"Stateful readers deciding continue vs. handoff after each step; live-kernel transfer across completed segments.","title":"分段读法与完成交接","wall":"none"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-012","lean_anchors":["Dao.Core.AdaptiveHorizons.EmbodiedTrackerState","Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall","Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient","Dao.Core.AdaptiveHorizons.scramblingBitCubeWitness"],"modules":["Dao.Core.AdaptiveHorizons"],"pillar":"P4","rank":"Core","summary":"No-free-lunch off-sample involution wall and cryptographic chaos forbidding lossy quotients.","title":"有限前瞻与禁商墙","wall":"W1"},{"axiom_tier":"zero","family":"01_unfolding_time","id":"D-CORE-013","lean_anchors":["Dao.Core.AdaptiveHorizons.BoundedFanInDag","Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall","Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity","Dao.Core.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay"],"modules":["Dao.Core.AdaptiveHorizons"],"pillar":"P4","rank":"Core","summary":"Local compositionality beating exponential search walls and symmetry orbits collapsing sample complexity.","title":"局部组合与对称塌缩","wall":"W2"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-014","lean_anchors":["Dao.Core.Observation.Box","Dao.Core.Observation.Closed","Dao.Core.Observation.closedIffRespects","Dao.Core.Observation.fiberSplitRefutesReadsOff","Dao.Core.Observation.Response.sharedIffCommon"],"modules":["Dao.Core.Observation"],"pillar":"P1","rank":"Core","summary":"Modal Box/Closed operators, observational fiber refinement, and why coarse closure cannot entail hidden distinctions.","title":"观照模态与闭集不变量","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-015","lean_anchors":["Dao.Core.Observation.WriteGraph","Dao.Core.Observation.WriteReach","Dao.Core.Observation.AirGapCut","Dao.Core.Observation.Least","Dao.Core.Observation.WriteReach.trans"],"modules":["Dao.Core.Observation"],"pillar":"P3","rank":"Core","summary":"Static write graphs, write reachability, air-gap cuts, and least closure bounds inside Observation.","title":"写图与气隙切面","wall":"none"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-016","lean_anchors":["Dao.Core.FiniteLog.PrefixSplit","Dao.Core.FiniteLog.ExactPrefixCert","Dao.Core.FiniteLog.SoundAlarm","Dao.Core.FiniteLog.splitPassesBad","Dao.Core.FiniteLog.exactRange"],"modules":["Dao.Core.FiniteLog"],"pillar":"P1","rank":"Core","summary":"Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split.","title":"有限日志前缀分裂","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-017","lean_anchors":["Dao.Core.CommonReading.ambiguity","Dao.Core.CommonReading.Linked","Dao.Core.CommonReading.Independent","Dao.Core.CommonReading.SharedFact","Dao.Core.CommonReading.sharedFactIff"],"modules":["Dao.Core.CommonReading"],"pillar":"P1","rank":"Core","summary":"Two-record common reading over distinct alphabets: ambiguity, linked vs. independent records, and shared facts.","title":"共读歧义与独立配对","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-018","lean_anchors":["Dao.Core.JointKernel.JointKernel","Dao.Core.JointKernel.KnowsAlways","Dao.Core.JointKernel.observedProcess","Dao.Core.JointKernel.FiberLift","Dao.Core.JointKernel.jointKernelIffObservedKernel"],"modules":["Dao.Core.JointKernel"],"pillar":"P1","rank":"Core","summary":"Joint kernel nesting, KnowsAlways, observed process equivalence, and fiber-lift conditions for live kernels.","title":"联合核与可观活核","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-019","lean_anchors":["Dao.Core.LocalDependence.Local.comp","Dao.Core.LocalDependence.oneChangeIff","Dao.Core.LocalDependence.sufficientIff"],"modules":["Dao.Core.LocalDependence"],"pillar":"P1","rank":"Core","summary":"Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria.","title":"局部依赖与单点变更","wall":"none"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-020","lean_anchors":["Dao.Core.SurgicalIntervention.ModularSystem","Dao.Core.SurgicalIntervention.doStep","Dao.Core.SurgicalIntervention.passiveStep","Dao.Core.SurgicalIntervention.ModularWriteIsolated","Dao.Core.SurgicalIntervention.noExtraneousRootsIffInjective"],"modules":["Dao.Core.SurgicalIntervention"],"pillar":"P3","rank":"Core","summary":"Modular do-interventions versus passive steps, write isolation, and absence of extraneous roots.","title":"手术式干预与写隔离","wall":"none"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-021","lean_anchors":["Dao.Core.DynamicWriteGraph.upstreamCone","Dao.Core.DynamicWriteGraph.upstreamCut","Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut","Dao.Core.DynamicWriteGraph.confusedDeputyPullBreachesAnchor","Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"],"modules":["Dao.Core.DynamicWriteGraph"],"pillar":"P3","rank":"Core","summary":"Dynamic write graphs, upstream cones, maximal air-gap cuts, and confused-deputy / transient backedge breaches.","title":"动态写图与瞬时回边","wall":"W1"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-022","lean_anchors":["Dao.Core.AttentionAndCompression.SliceFamily","Dao.Core.AttentionAndCompression.focusFiber","Dao.Core.AttentionAndCompression.sliceIntersectionMonotone","Dao.Core.AttentionAndCompression.ConjugateAxisWitness","Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority"],"modules":["Dao.Core.AttentionAndCompression"],"pillar":"P1","rank":"Core","summary":"Slice-family focus fibers, monotone intersection, compiled tokens, and conjugate-axis attention geometry.","title":"注意切片与压缩聚焦","wall":"W2"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-023","lean_anchors":["Dao.Core.CausalCompression.CausalCompressionSystem","Dao.Core.CausalCompression.IsCausalQuotient","Dao.Core.CausalCompression.CausalEquiv","Dao.Core.CausalCompression.causalEquivFixed","Dao.Core.Continuation.causalEquivIffSame"],"modules":["Dao.Core.CausalCompression"],"pillar":"P1","rank":"Core","summary":"Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges.","title":"因果压缩与忠实商","wall":"none"},{"axiom_tier":"zero","family":"02_observation_fiber","id":"D-CORE-024","lean_anchors":["Dao.Core.OperatorGenesis.wordObs","Dao.Core.OperatorGenesis.sameIffAllWordObsEq","Dao.Core.OperatorGenesis.probeOfDistinguishingWord","Dao.Core.OperatorGenesis.ungroundedPermutationSymmetryWall"],"modules":["Dao.Core.OperatorGenesis"],"pillar":"P1","rank":"Core","summary":"Word-observation probing equivalence, omitted-axis orthogonal splits, and external clash breaking permutation symmetry.","title":"算子发生与字词探针","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-025","lean_anchors":["Dao.Core.Persistence.MonotoneOp","Dao.Core.Persistence.Gfp","Dao.Core.Persistence.gfpGreatest","Dao.Core.Persistence.lfpForceNotGfpAvoid","Dao.Core.Persistence.kernelLargest"],"modules":["Dao.Core.Persistence"],"pillar":"P2","rank":"Core","summary":"Monotone operators, greatest/least fixed points, viability kernels, and avoiding vs. forcing duality.","title":"不动点与存续核","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-026","lean_anchors":["Dao.Core.Persistence.ViabilityCert","Dao.Core.Persistence.OrderedScale","Dao.Core.Persistence.DiscreteDissipative","Dao.Core.Persistence.OpenFuture","Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse"],"modules":["Dao.Core.Persistence"],"pillar":"P2","rank":"Core","summary":"Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse.","title":"离散耗散与耦合双尺度","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-027","lean_anchors":["Dao.Core.MarginTransfer.TwoRings","Dao.Core.MarginTransfer.noExit","Dao.Core.MarginTransfer.LooksAlive","Dao.Core.MarginTransfer.looksAliveInvariant","Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant"],"modules":["Dao.Core.MarginTransfer"],"pillar":"P2","rank":"Core","summary":"Visible score paid out of hidden margin: two-ring models, no-exit proofs, and looks-alive invariance.","title":"裕度转移与虚活不变","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-028","lean_anchors":["Dao.Core.LandedCatch.State","Dao.Core.LandedCatch.Act","Dao.Core.LandedCatch.recruits","Dao.Core.LandedCatch.healthyIffRecruiting","Dao.Core.LandedCatch.seasonBodyInhabitedIff"],"modules":["Dao.Core.LandedCatch"],"pillar":"P2","rank":"Core","summary":"Finite fishery catch-and-breeder model: recruitment threshold, moored loss, and season viability body.","title":"渔场盈亏与早收线","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-029","lean_anchors":["Dao.Core.Witnesses.FisheryPlace","Dao.Core.Witnesses.fisherySplit","Dao.Core.Witnesses.fisheryDrainedOptimum","Dao.Core.Witnesses.PlantState","Dao.Core.Witnesses.concurrentReserveDrain"],"modules":["Dao.Core.Witnesses"],"pillar":"P2","rank":"Core","summary":"Concrete witness models: drained vs. kept fishery bays, rebound pairs, six-unit plants, and shared reserve drain.","title":"典型反例见证集","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-030","lean_anchors":["Dao.Core.StorageEscape.boundedStorageNotViable","Dao.Core.StorageEscape.boundedStorageEscape","Dao.Core.StorageEscape.uniformIncrementEscape","Dao.Core.StorageEscape.strictFractionGrowthViable"],"modules":["Dao.Core.StorageEscape"],"pillar":"P2","rank":"Core","summary":"Bounded storage impossibility of perpetual viability and uniform increment escape theorems.","title":"有界存储逃逸","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-031","lean_anchors":["Dao.Core.RepairEvidence.Damage","Dao.Core.RepairEvidence.cutSeparates","Dao.Core.RepairEvidence.recoveryIff","Dao.Core.RepairEvidence.alarmsInsufficient"],"modules":["Dao.Core.RepairEvidence"],"pillar":"P2","rank":"Core","summary":"Local integer-line damage: passive blindness vs. active cut separation and protocol sufficiency criteria.","title":"修补证据与告警不足","wall":"W1"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-032","lean_anchors":["Dao.Core.LocalRegeneration.Gap","Dao.Core.LocalRegeneration.centralSplit","Dao.Core.LocalRegeneration.repairReadableIff","Dao.Core.LocalRegeneration.repairIffSupport"],"modules":["Dao.Core.LocalRegeneration"],"pillar":"P2","rank":"Core","summary":"Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair.","title":"局部再生与单点修复","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-033","lean_anchors":["Dao.Core.ProbeCycle.stepChain","Dao.Core.ProbeCycle.passive","Dao.Core.ProbeCycle.gapDark","Dao.Core.ProbeCycle.completedOrbit"],"modules":["Dao.Core.ProbeCycle"],"pillar":"P2","rank":"Core","summary":"Opposite-phase spaced pairs where a single pulse creates a repeatable read cycle and dark-gap contrast.","title":"探针激发周期","wall":"none"},{"axiom_tier":"zero","family":"03_dissipation_viability","id":"D-CORE-034","lean_anchors":["Dao.Core.CompoundDynamics.ShiftReadout","Dao.Core.CompoundDynamics.monadicShiftCollision","Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates","Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap","Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery"],"modules":["Dao.Core.CompoundDynamics"],"pillar":"P1","rank":"Core","summary":"Two-component dynamics: monadic shift collision, binary kernel intersection separation, and headed order asymmetry.","title":"复合二元与移位碰撞","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-035","lean_anchors":["Dao.Core.Composition.QuasiDist","Dao.Core.Composition.IsScaleDPI","Dao.Core.Composition.ContractiveSublevel","Dao.Core.Composition.ScaleTube","Dao.Core.Composition.VSimulation"],"modules":["Dao.Core.Composition"],"pillar":"P3","rank":"Core","summary":"Quasi-distances, scale data-processing inequalities, contractive sublevels, scale tubes, and V-simulations.","title":"尺度组合与拟距收缩","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-036","lean_anchors":["Dao.Core.Composition.Preorder","Dao.Core.Composition.TotalPreorder","Dao.Core.Composition.concurrentDrainBreachesFloor","Dao.Core.Composition.serialSchedulePreservesFloor","Dao.Core.Composition.serialTracePreservesFloor"],"modules":["Dao.Core.Composition"],"pillar":"P3","rank":"Core","summary":"Preorders and schedule preservation theorems contrasting concurrent floor breach vs. serial preservation.","title":"串行排程与并发耗损","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-037","lean_anchors":["Dao.Core.CoproductAndCovering.HeytingFive","Dao.Core.CoproductAndCovering.HeytingFive.imp","Dao.Core.CoproductAndCovering.IpcFormula","Dao.Core.CoproductAndCovering.IpcProof"],"modules":["Dao.Core.CoproductAndCovering"],"pillar":"P3","rank":"Core","summary":"Five-value Heyting algebra and intuitionistic propositional proof rules inside CoproductAndCovering.","title":"五值海廷与直觉逻辑","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-038","lean_anchors":["Dao.Core.CoproductAndCovering.CoverSite","Dao.Core.CoproductAndCovering.CoverChartSection","Dao.Core.CoproductAndCovering.CompatCocone","Dao.Core.CoproductAndCovering.quotientExistsIffAll","Dao.Core.CoproductAndCovering.ziWriteIsolatedIffModularWriteIsolated"],"modules":["Dao.Core.CoproductAndCovering"],"pillar":"P3","rank":"Core","summary":"Cover sites, chart sections, compatible cocones, and exact quotient existence criteria.","title":"覆盖站点与局部粘合","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-039","lean_anchors":["Dao.Core.GroupFactorization.GroupStruct","Dao.Core.GroupFactorization.GroupStruct.mulLeftCancel","Dao.Core.GroupFactorization.quoteStratumSeparationWitness","Dao.Core.GroupFactorization.valueFiberSplitWitness"],"modules":["Dao.Core.GroupFactorization"],"pillar":"P3","rank":"Core","summary":"Constructive group laws, quotient factorization, and stratum-separation witnesses across value fibers.","title":"群因子分解与引用分层","wall":"W4"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-040","lean_anchors":["Dao.Core.DifferentialRing.CommRingData","Dao.Core.DifferentialRing.DiffRing","Dao.Core.DifferentialRing.DualNumber","Dao.Core.DifferentialRing.GuardedDiffExpr","Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn"],"modules":["Dao.Core.DifferentialRing"],"pillar":"P3","rank":"Core","summary":"Constructive commutative/differential rings, dual numbers, guarded differentiation, and domain-validity blockers.","title":"代数微分环与守卫导数","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-041","lean_anchors":["Dao.Core.Unit.Triple","Dao.Core.Unit.ZiCore","Dao.Core.Unit.Triple.bodyCert","Dao.Core.Unit.Triple.bodyLargest","Dao.Core.Unit.Triple.bodyIffOuter"],"modules":["Dao.Core.Unit"],"pillar":"P3","rank":"Core","summary":"Minimal Unit Triple (process, window, guard), joint-kernel body equivalence, and ZiCore characterization.","title":"单元三元组与活体","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-042","lean_anchors":["Dao.Core.LivingUnit.bodyLives","Dao.Core.LivingUnit.bodyOfLiveKernel","Dao.Core.LivingUnit.stationConserves","Dao.Core.LivingUnit.stationOuterStepIff"],"modules":["Dao.Core.LivingUnit"],"pillar":"P3","rank":"Core","summary":"Liveness of Unit bodies, station conservation across pooled moves, and outer-step correspondence.","title":"活单元与站间守恒","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-043","lean_anchors":["Dao.Core.LosableUnit.Linked","Dao.Core.LosableUnit.Pool","Dao.Core.LosableUnit.PoolStep","Dao.Core.LosableUnit.poolBlindGap","Dao.Core.LosableUnit.poolNotAsWhole"],"modules":["Dao.Core.LosableUnit"],"pillar":"P3","rank":"Core","summary":"Losable ZiCore units with linked pool/look dynamics revealing blind gaps invisible to whole-level checks.","title":"可失单元与盲隙池","wall":"W1"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-044","lean_anchors":["Dao.Core.MacroUnit.FramedWeb","Dao.Core.MacroUnit.ExactHorizon","Dao.Core.MacroUnit.LocalStepsGlue","Dao.Core.MacroUnit.fiberLiftIffObservedExact","Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue"],"modules":["Dao.Core.MacroUnit"],"pillar":"P3","rank":"Core","summary":"Framed webs gluing local steps into exact macro horizons; twisted-ring counterexample when gluing fails.","title":"宏观单元与扭环反例","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-045","lean_anchors":["Dao.Core.ScaleUnit.ZiModularChannels","Dao.Core.ScaleUnit.Zi","Dao.Core.ScaleUnit.DynamicXiang","Dao.Core.ScaleUnit.coupledZiWriteIsolatedLift","Dao.Core.Unit.ofZi"],"modules":["Dao.Core.ScaleUnit"],"pillar":"P3","rank":"Core","summary":"Non-dual cross-scale Zi ontology, modular write-isolation lift, and viable basins.","title":"尺度单元与字核结构","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-046","lean_anchors":["Dao.Core.ScaleUnit.hiddenDrainSplitsYunWitness","Dao.Core.ScaleUnit.HorizonAtlas.pairwiseAgreeImpliesGlobal","Dao.Core.ScaleUnit.ModeLedger.ofWen","Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"],"modules":["Dao.Core.ScaleUnit"],"pillar":"P3","rank":"Core","summary":"HorizonAtlas pairwise-to-global gluing, hidden drain splits, and bounded rehearsal sections.","title":"视野图册与彩排截面","wall":"W1"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-047","lean_anchors":["Dao.Core.CrossModelTransfer.BackwardSim","Dao.Core.CrossModelTransfer.SafePullback","Dao.Core.CrossModelTransfer.ForwardTransport","Dao.Core.CrossModelTransfer.twoWayTransferPreservesOpenFuture","Dao.Core.CrossModelTransfer.deadBranchVacuousResetCounterexample"],"modules":["Dao.Core.CrossModelTransfer"],"pillar":"P3","rank":"Core","summary":"Backward simulation, safe pullback, forward transport, and non-vacuous reset transfer across models.","title":"跨模型模拟与双路迁移","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-048","lean_anchors":["Dao.Core.CrossModelResourceControl.TimedEnvelopeBackwardSim","Dao.Core.CrossModelResourceControl.MarginDominanceBackwardSim","Dao.Core.CrossModelResourceControl.StrategyReach","Dao.Core.CrossModelResourceControl.twoWayExistentialTransferFailsStrategyReach"],"modules":["Dao.Core.CrossModelResourceControl"],"pillar":"P3","rank":"Core","summary":"Timed envelopes, margin dominance backward simulation, and strategy-reach separation under existential transfer.","title":"跨模型资源控制与策略","wall":"none"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-049","lean_anchors":["Dao.Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction","Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice","Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase","Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony"],"modules":["Dao.Core.IntersubjectiveField"],"pillar":"P3","rank":"Core","summary":"Intersubjective field images, coercive uniformity blindness, and joint-mirror restoration.","title":"主体间场域与共镜","wall":"W2"},{"axiom_tier":"zero","family":"04_boundary_gluing_feedback","id":"D-CORE-050","lean_anchors":["Dao.Core.IntersubjectiveField.OpenExtensionChain","Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance","Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents","Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"],"modules":["Dao.Core.IntersubjectiveField"],"pillar":"P3","rank":"Core","summary":"Open extension chains, shared meta-grammar calibration, and why finite consensus never certifies eternity.","title":"开放共鸣与共识限度","wall":"W2"},{"axiom_tier":"zero","family":"05_quant_learning_dynamics","id":"D-CORE-051","lean_anchors":["Dao.Core.Arithmetic.ResidualShaper","Dao.Core.Arithmetic.distNat","Dao.Core.Arithmetic.residualPassthroughLower","Dao.Core.Arithmetic.residualStackUniformFloor"],"modules":["Dao.Core.Arithmetic"],"pillar":"none","rank":"Core","summary":"Zero-axiom integer/natural arithmetic foundation and residual stack uniform passthrough lower bounds.","title":"初等算术与残差下界","wall":"none"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-052","lean_anchors":["Dao.Core.Boundaries.ParamIndep","Dao.Core.Boundaries.agreeRefutesExactClassifier","Dao.Core.Boundaries.prefixSplitNotBothRight","Dao.Core.Boundaries.ParamIndep.cannotEntail","Dao.Core.Boundaries.ParamIndep.entailsIffUniversalAtDep"],"modules":["Dao.Core.Boundaries"],"pillar":"P1","rank":"Core","summary":"First and second walls: prefix-split blindness and parameter independence preventing dynamics from entailing values.","title":"模世之界与律义之界","wall":"W1"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-053","lean_anchors":["Dao.Core.Boundaries.independentNecessaryCountermodel","Dao.Core.Boundaries.counterparameterNecessaryCountermodel","Dao.Core.Boundaries.witnessNecessaryCountermodel"],"modules":["Dao.Core.Boundaries"],"pillar":"P1","rank":"Core","summary":"Necessity of independent counterparameter and witness hypotheses in normative non-entailment.","title":"律义之界独立反模型","wall":"W2"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-054","lean_anchors":["Dao.Core.Openness.Unfolds","Dao.Core.Openness.TriVerdict","Dao.Core.Openness.OntologyStage","Dao.Core.Openness.RefiningExtension","Dao.Core.Openness.gapUnsaid"],"modules":["Dao.Core.Openness"],"pillar":"P4","rank":"Core","summary":"Open ontologies, unfolding diagonal limits, three-valued verdicts, and refinement extensions.","title":"开放展开与未言之隙","wall":"W3"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-055","lean_anchors":["Dao.Core.SelfReferenceBoundary.DefGraph","Dao.Core.SelfReferenceBoundary.FinDefGraph","Dao.Core.SelfReferenceBoundary.DepReach","Dao.Core.SelfReferenceBoundary.rankedImpliesWellFounded","Dao.Core.SelfReferenceBoundary.wenNativeStratumAcyclic"],"modules":["Dao.Core.SelfReferenceBoundary"],"pillar":"P4","rank":"Core","summary":"Definition dependency graphs, ranked stratification, well-foundedness, and acyclicity of self-reference boundaries.","title":"自指边界与分层良基","wall":"W4"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-056","lean_anchors":["Dao.Core.SituationOperator.CarrierSort","Dao.Core.SituationOperator.CausalRole","Dao.Core.SituationOperator.Stratum","Dao.Core.SituationOperator.ActionPolarity","Dao.Core.SituationOperator.quoteSeamWellStratifiedBlocksUpward"],"modules":["Dao.Core.SituationOperator"],"pillar":"none","rank":"Core","summary":"Situation-operator carrier sorts, causal roles, strata, action polarity, and quote-seam upward-blocking.","title":"处境算子与引用分层","wall":"W4"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-057","lean_anchors":["Dao.Core.SituationOperator.B0Value","Dao.Core.SituationOperator.shiftPreservesS1","Dao.Core.SituationOperator.LueGuard.transport","Dao.Core.SituationOperator.epistemicClampFiberSplitSound"],"modules":["Dao.Core.SituationOperator"],"pillar":"P1","rank":"Core","summary":"Shift preservation of S1 strata, LueGuard transport, and epistemic-clamp fiber splits.","title":"认识夹紧与移位保阶","wall":"W1"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-058","lean_anchors":["Dao.Core.Meta.PillarId","Dao.Core.Meta.PillarRole","Dao.Core.Meta.PillarEntry","Dao.Core.Meta.RefinesEntry","Dao.Core.Meta.formatPillarIndex"],"modules":["Dao.Core.Meta"],"pillar":"none","rank":"Core","summary":"Compile-time pillar tags (P1–P4), obstruction/construction roles, and pillar-index formatting metadata.","title":"四柱元标签基础设施","wall":"none"},{"axiom_tier":"zero","family":"07_walls_logic_particles","id":"D-CORE-059","lean_anchors":["Dao.Core.Guarantee.System","Dao.Core.Guarantee.Can","Dao.Core.Guarantee.Matches","Dao.Core.Guarantee.Simulation","Dao.Core.Guarantee.characteristicIff"],"modules":["Dao.Core.Guarantee"],"pillar":"P1","rank":"Core","summary":"Public requests vs. local implementations: quantifier order in matching, simulations, and characteristic tests.","title":"契约保证与量词顺序","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-001","lean_anchors":["Dao.Learning.AttentionAndICL.softmaxDenomPos","Dao.Learning.AttentionAndICL.softmaxWeightPos","Dao.Learning.AttentionAndICL.softmaxWeightSumOne"],"modules":["Dao.Learning.AttentionAndICL"],"pillar":"P1","rank":"Learning","summary":"Softmax positivity/normalization and attention in-context learning dynamics.","title":"注意力归一化与ICL","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-002","lean_anchors":["Dao.Learning.CausalReadout.fiberReadoutBisim","Dao.Learning.CausalReadout.readoutBisimZeroIff","Dao.Learning.CausalReadout.fiberCausalEquivOfZero"],"modules":["Dao.Learning.CausalReadout"],"pillar":"P1","rank":"Learning","summary":"Fiber readout bisimulation characterizing zero-gap equivalence with causal equivalence.","title":"因果读出双模拟","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-003","lean_anchors":["Dao.Learning.CompressionAndGrokking.wdTrajZeroGradEq","Dao.Learning.CompressionAndGrokking.vecDotAddRight","Dao.Learning.CompressionAndGrokking.vecDotSmulRight"],"modules":["Dao.Learning.CompressionAndGrokking"],"pillar":"P2","rank":"Learning","summary":"Weight-decay trajectory under zero gradient, inner-product orthogonality, and grokking dynamics.","title":"压缩与顿悟衰减轨迹","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-004","lean_anchors":["Dao.Learning.CompressionBridge.ApproxCausalQuotient","Dao.Learning.CompressionBridge.ApproxCausalQuotient.mono","Dao.Learning.CompressionBridge.ApproxCausalQuotient.propagates","Dao.Learning.CompressionBridge.approxCausalQuotientZeroIff"],"modules":["Dao.Learning.CompressionBridge"],"pillar":"P3","rank":"Learning","summary":"Bridge coupling zero-axiom causal compression with continuous approximate causal quotients.","title":"近似因果压缩桥","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-005","lean_anchors":["Dao.Learning.MultiEigenvalueEoS.MultiEosSystem","Dao.Learning.MultiEigenvalueEoS.multiEosEucDotMulVecAdj","Dao.Learning.MultiEigenvalueEoS.multiEosEucSqNormMulVecEqGram"],"modules":["Dao.Learning.MultiEigenvalueEoS"],"pillar":"P2","rank":"Learning","summary":"Multi-eigenvalue Edge-of-Stability systems with adjoint Gram-norm bounds.","title":"多特征值稳定边缘","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-006","lean_anchors":["Dao.Learning.QuarticFlatness.quarticFlatnessObsEq","Dao.Learning.QuarticFlatness.predictionReadoutEq","Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff"],"modules":["Dao.Learning.QuarticFlatness"],"pillar":"P1","rank":"Learning","summary":"Quartic loss family with Hessian-trace matching yielding observational and prediction fiber equivalence.","title":"四次平坦度纤维","wall":"none"},{"axiom_tier":"zero","family":"05_quant_learning_dynamics","id":"D-LRN-007","lean_anchors":["Dao.Learning.RelationalGenesis.AttnContext","Dao.Learning.RelationalGenesis.CrossedState","Dao.Learning.RelationalGenesis.historyAtReach","Dao.Learning.RelationalGenesis.viabilityCertDisturbed"],"modules":["Dao.Learning.RelationalGenesis"],"pillar":"P1","rank":"Learning","summary":"Zero-axiom attention contexts, crossed states, and history reachability in relational genesis.","title":"关系发生与注意力上下文","wall":"none"},{"axiom_tier":"zero","family":"05_quant_learning_dynamics","id":"D-LRN-008","lean_anchors":["Dao.Learning.RelationalGenesis.SurgeryScenario","Dao.Learning.RelationalGenesis.CoopState","Dao.Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves"],"modules":["Dao.Learning.RelationalGenesis"],"pillar":"P2","rank":"Learning","summary":"Pure-chain drain contrasted with residual-bus preservation and cooperative surgery scenarios.","title":"残差总线与链路耗损","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-009","lean_anchors":["Dao.Learning.ResidualAndNorm.preRmsNormSphereInvariance","Dao.Learning.ResidualAndNorm.nonHomogeneityBreaksScaleWall","Dao.Learning.ResidualAndNorm.multilayerRmsNormEnvelope"],"modules":["Dao.Learning.ResidualAndNorm"],"pillar":"P2","rank":"Learning","summary":"Pre-RMSNorm sphere invariance, non-homogeneity breaking scale invariance, and multilayer envelopes.","title":"残差归一化与尺度壁","wall":"none"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-010","lean_anchors":["Dao.Learning.SuperpositionAndLoRA.LoRAParam","Dao.Learning.SuperpositionAndLoRA.lowRankHeadNullspaceFiberSplit","Dao.Learning.SuperpositionAndLoRA.eucDotSuperpose"],"modules":["Dao.Learning.SuperpositionAndLoRA"],"pillar":"P1","rank":"Learning","summary":"Low-rank LoRA parameterization and head nullspace fiber splits under superposition.","title":"叠加表征与LoRA零空间","wall":"W1"},{"axiom_tier":"mathlib","family":"05_quant_learning_dynamics","id":"D-LRN-011","lean_anchors":["Dao.Learning.SurgicalReadout.writeIsolationOfReadoutMargin","Dao.Learning.SurgicalReadout.surgicalQuotientOfReadoutMargin","Dao.Learning.SurgicalReadout.surgicalQuotientOfZeroWrite"],"modules":["Dao.Learning.SurgicalReadout"],"pillar":"P3","rank":"Learning","summary":"Readout margin bounds enforcing write isolation and surgical quotient preservation.","title":"手术式读出裕度","wall":"none"}],"era_labels":{"H0":"初象","H1":"先秦","H2":"汉唐佛典","H3":"宋明","H4":"近现代"},"eras":["H0","H1","H2","H3","H4"],"families":[{"count":0,"family_id":"01_unfolding_time","family_title":"展开与时序","file":"01_unfolding_time.json"},{"count":0,"family_id":"02_observation_fiber","family_title":"观照与纤维","file":"02_observation_fiber.json"},{"count":0,"family_id":"03_dissipation_viability","family_title":"耗散与存续","file":"03_dissipation_viability.json"},{"count":0,"family_id":"04_boundary_gluing_feedback","family_title":"边界粘合与反馈","file":"04_boundary_gluing_feedback.json"},{"count":0,"family_id":"05_quant_learning_dynamics","family_title":"量化与学习动力学","file":"05_quant_learning_dynamics.json"},{"count":0,"family_id":"06_governance_timing_harmony","family_title":"共治时机与和合","file":"06_governance_timing_harmony.json"},{"count":0,"family_id":"07_walls_logic_particles","family_title":"四壁逻辑与虚词","file":"07_walls_logic_particles.json"}],"glyphs":[],"inter_edges":[],"intra_edges":[],"ranks":["Core","Analysis","Learning","Alignment"],"s2d":[],"specimens":[],"stats":{"anchors_checked":533,"anchors_verified":533,"compounds":0,"covered_leaf_modules":110,"dynamics":130,"dynamics_by_rank":{"Alignment":38,"Analysis":22,"Core":59,"Learning":11},"eras":{"H0":0,"H1":0,"H2":0,"H3":0,"H4":0},"glyphs":0,"hazards":0,"inter_edges":0,"intra_edges":0,"live_leaf_modules":110,"mapped_dynamics":0,"mapped_dynamics_by_rank":{"Alignment":0,"Analysis":0,"Core":0,"Learning":0},"pairs_green":0,"pairs_red":0,"pairs_yellow":0,"sense_to_dynamic":0,"senses":0,"shards_loaded":[],"specimens":0,"statuses":{"candidate":0,"collision_flagged":0,"historical_only":0,"mapped":0},"strata":{"Fa":0,"S1":0,"S2":0,"S3":0,"U":0},"unmapped_dynamics":130},"strata":["S1","S2","Fa","S3","U"]}</script>
+<script>
+(function() {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+  const GLYPH_MAP = new Map(DATA.glyphs.map(g => [g.char, g]));
+  const DYN_MAP = new Map(DATA.dynamics.map(d => [d.id, d]));
+  const SENSE_MAP = new Map();
+  const SENSE_TO_CHAR = new Map();
+  for (const g of DATA.glyphs) {
+    for (const s of g.senses) {
+      SENSE_MAP.set(s.id, s);
+      SENSE_TO_CHAR.set(s.id, g.char);
+    }
+  }
+  const S2D_BY_SENSE = new Map();
+  const S2D_BY_DYN = new Map();
+  for (const m of DATA.s2d) {
+    if (!S2D_BY_SENSE.has(m.sense_id)) S2D_BY_SENSE.set(m.sense_id, []);
+    S2D_BY_SENSE.get(m.sense_id).push(m);
+    if (!S2D_BY_DYN.has(m.dynamic_id)) S2D_BY_DYN.set(m.dynamic_id, []);
+    S2D_BY_DYN.get(m.dynamic_id).push(m);
+  }
+  const HAZARD_CHARS = new Set();
+  for (const e of DATA.intra_edges) {
+    if (e.type === "conflation_hazard") {
+      const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to);
+      if (ch) HAZARD_CHARS.add(ch);
+    }
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  const st = DATA.stats;
+  document.getElementById("header-summary").textContent =
+    `${st.covered_leaf_modules}/${st.live_leaf_modules} Lean modules · ${st.dynamics} dynamics · ${st.anchors_verified} anchors verified`;
+
+  const pills = [
+    ["字头", st.glyphs],
+    ["义项", st.senses],
+    ["道核理势", st.dynamics],
+    ["已映理势", st.mapped_dynamics],
+    ["unmapped_yet", st.unmapped_dynamics],
+    ["混用风险", st.hazards],
+    ["GREEN/YELLOW/RED", `${st.pairs_green}/${st.pairs_yellow}/${st.pairs_red}`]
+  ];
+  document.getElementById("stats-bar").innerHTML = pills.map(([k, v]) =>
+    `<div class="stat-pill">${esc(k)}<b>${esc(v)}</b></div>`).join("");
+
+  // Populate selects
+  const famSelG = document.getElementById("g-family");
+  const famSelD = document.getElementById("d-family");
+  for (const f of DATA.families) {
+    const opt1 = new Option(`${f.family_id} · ${f.family_title}`, f.family_id);
+    const opt2 = new Option(`${f.family_id} · ${f.family_title}`, f.family_id);
+    famSelG.add(opt1); famSelD.add(opt2);
+  }
+  const eraSel = document.getElementById("g-era");
+  for (const e of DATA.eras) eraSel.add(new Option(`${e} · ${DATA.era_labels[e]}`, e));
+  const strSel = document.getElementById("g-stratum");
+  for (const s of DATA.strata) strSel.add(new Option(s, s));
+  const rankSel = document.getElementById("d-rank");
+  for (const r of DATA.ranks) rankSel.add(new Option(r, r));
+
+  // State
+  let selectedChar = DATA.glyphs.length ? DATA.glyphs[0].char : null;
+  let selectedDyn = DATA.dynamics.length ? DATA.dynamics[0].id : null;
+
+  // Tabs
+  const tabG = document.getElementById("tab-glyphs");
+  const tabD = document.getElementById("tab-dynamics");
+  const viewG = document.getElementById("view-glyphs");
+  const viewD = document.getElementById("view-dynamics");
+  function showTab(which) {
+    const isG = which === "glyphs";
+    tabG.classList.toggle("active", isG);
+    tabD.classList.toggle("active", !isG);
+    viewG.classList.toggle("hidden", !isG);
+    viewD.classList.toggle("hidden", isG);
+  }
+  tabG.addEventListener("click", () => showTab("glyphs"));
+  tabD.addEventListener("click", () => showTab("dynamics"));
+
+  function jumpToDyn(did) {
+    selectedDyn = did;
+    showTab("dynamics");
+    renderDynList();
+    renderDynDetail();
+  }
+  function jumpToChar(ch) {
+    selectedChar = ch;
+    showTab("glyphs");
+    renderGlyphList();
+    renderGlyphDetail();
+  }
+
+  function renderGlyphList() {
+    const q = document.getElementById("g-search").value.trim().toLowerCase();
+    const fam = famSelG.value;
+    const era = eraSel.value;
+    const str = strSel.value;
+    const hazOnly = document.getElementById("g-hazard").checked;
+
+    const list = DATA.glyphs.filter(g => {
+      if (fam && g.family !== fam) return false;
+      if (hazOnly && !HAZARD_CHARS.has(g.char)) return false;
+      if (era && !g.senses.some(s => s.era === era)) return false;
+      if (str && !g.senses.some(s => s.stratum === str)) return false;
+      if (q) {
+        const hay = [
+          g.char, g.readings.join(" "), g.unifying_core, g.atlas_position,
+          ...g.senses.map(s => `${s.id} ${s.gloss} ${(S2D_BY_SENSE.get(s.id)||[]).map(m=>m.dynamic_id).join(" ")}`)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const el = document.getElementById("glyph-list");
+    if (!list.length) {
+      el.innerHTML = `<div class="empty-state">暂无匹配字目（当前字谱含 ${DATA.glyphs.length} 字）。</div>`;
+      return;
+    }
+    if (!list.some(g => g.char === selectedChar)) selectedChar = list[0].char;
+    el.innerHTML = list.map(g => {
+      const haz = HAZARD_CHARS.has(g.char) ? `<span class="badge hazard">险</span>` : "";
+      return `<div class="list-item ${g.char === selectedChar ? "active" : ""}" data-char="${esc(g.char)}">
+        <div><span class="glyph-big">${esc(g.char)}</span><span class="meta-line">${esc(g.readings.join(" / "))}</span></div>
+        <div>${haz}<span class="badge">${g.senses.length} 义</span></div>
+      </div>`;
+    }).join("");
+    el.querySelectorAll(".list-item").forEach(node => {
+      node.addEventListener("click", () => {
+        selectedChar = node.getAttribute("data-char");
+        renderGlyphList();
+        renderGlyphDetail();
+      });
+    });
+  }
+
+  function buildNeighborhoodSvg(g) {
+    const ch = g.char;
+    const senseIds = new Set(g.senses.map(s => s.id));
+    const neighbors = [];
+    const seen = new Set();
+
+    for (const e of DATA.inter_edges) {
+      const fromChar = SENSE_TO_CHAR.get(e.from) || (GLYPH_MAP.has(e.from) ? e.from : null);
+      const toChar = SENSE_TO_CHAR.get(e.to) || (GLYPH_MAP.has(e.to) ? e.to : null);
+      if (fromChar === ch && toChar && toChar !== ch && !seen.has("G:" + toChar)) {
+        seen.add("G:" + toChar);
+        neighbors.push({ kind: "glyph", id: toChar, label: toChar, sub: e.type, target: toChar });
+      } else if (toChar === ch && fromChar && fromChar !== ch && !seen.has("G:" + fromChar)) {
+        seen.add("G:" + fromChar);
+        neighbors.push({ kind: "glyph", id: fromChar, label: fromChar, sub: e.type, target: fromChar });
+      }
+    }
+    for (const s of g.senses) {
+      for (const m of (S2D_BY_SENSE.get(s.id) || [])) {
+        if (!seen.has("D:" + m.dynamic_id)) {
+          seen.add("D:" + m.dynamic_id);
+          const d = DYN_MAP.get(m.dynamic_id);
+          neighbors.push({ kind: "dyn", id: m.dynamic_id, label: m.dynamic_id, sub: m.fit, title: d ? d.title : "" });
+        }
+      }
+    }
+    const capped = neighbors.slice(0, 12);
+    if (!capped.length) return `<div class="meta-line">暂无跨字或道核邻接边。</div>`;
+    const cx = 310, cy = 135, rx = 210, ry = 95;
+    let lines = "", nodes = "";
+    capped.forEach((n, idx) => {
+      const ang = (2 * Math.PI * idx) / capped.length - Math.PI / 2;
+      const x = Math.round(cx + rx * Math.cos(ang));
+      const y = Math.round(cy + ry * Math.sin(ang));
+      const stroke = n.kind === "dyn" ? "#6b9ac4" : "#d4a359";
+      lines += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${stroke}" stroke-opacity="0.55" stroke-width="1.5"/>`;
+      lines += `<text x="${Math.round((cx+x)/2)}" y="${Math.round((cy+y)/2)-3}" text-anchor="middle" class="node-sub">${esc(n.sub)}</text>`;
+      nodes += `<g class="svg-node" data-kind="${n.kind}" data-id="${esc(n.id)}" style="cursor:pointer">
+        <rect x="${x-50}" y="${y-16}" width="100" height="32" rx="6" fill="#24211d" stroke="${stroke}" stroke-width="1.2"/>
+        <text x="${x}" y="${y+4}" text-anchor="middle" class="node-label">${esc(n.label)}</text>
+      </g>`;
+    });
+    return `<div class="graph-box"><svg class="graph" viewBox="0 0 620 270">${lines}${nodes}
+      <g><circle cx="${cx}" cy="${cy}" r="26" fill="#1b1916" stroke="#d4a359" stroke-width="2"/>
+      <text x="${cx}" y="${cy+7}" text-anchor="middle" style="font-family:var(--serif);font-size:22px;fill:#ece6dc">${esc(ch)}</text></g>
+    </svg></div>`;
+  }
+
+  function renderGlyphDetail() {
+    const el = document.getElementById("glyph-detail");
+    if (!selectedChar || !GLYPH_MAP.has(selectedChar)) {
+      el.innerHTML = `<div class="empty-state">字谱骨架已就绪（当前 0 字，待第二波填充）。请切换至「道核反查」浏览全部 ${DATA.dynamics.length} 项道核理势与 ${DATA.stats.live_leaf_modules} 个 Lean 模块。</div>`;
+      return;
+    }
+    const g = GLYPH_MAP.get(selectedChar);
+    const eraBuckets = {};
+    for (const e of DATA.eras) eraBuckets[e] = [];
+    for (const s of g.senses) eraBuckets[s.era].push(s);
+
+    const timelineHtml = `<div class="timeline">` + DATA.eras.map(e => {
+      const cards = eraBuckets[e].map(s => {
+        const s2d = (S2D_BY_SENSE.get(s.id) || []).map(m =>
+          `<a href="#" class="dyn-jump badge" data-dyn="${esc(m.dynamic_id)}">${esc(m.dynamic_id)} · ${esc(m.fit)}</a>`
+        ).join("");
+        return `<div class="sense-card">
+          <div><b>${esc(s.id)}</b></div>
+          <div style="margin:3px 0">${esc(s.gloss)}</div>
+          <div>
+            <span class="badge">${esc(s.slot)}</span>
+            <span class="badge ${esc(s.stratum.toLowerCase())}">${esc(s.stratum)}</span>
+            <span class="badge">${esc(s.status)}</span>
+          </div>
+          ${s.shifts_allowed.length ? `<div class="meta-line" style="margin:3px 0 0">shifts: ${esc(s.shifts_allowed.join(", "))}</div>` : ""}
+          ${s2d ? `<div style="margin-top:4px">${s2d}</div>` : ""}
+        </div>`;
+      }).join("") || `<div class="meta-line">—</div>`;
+      return `<div class="era-col"><div class="era-head"><span>${e} ${esc(DATA.era_labels[e])}</span><span>${eraBuckets[e].length}</span></div>${cards}</div>`;
+    }).join("") + `</div>`;
+
+    const sids = new Set(g.senses.map(s => s.id));
+    const intraHere = DATA.intra_edges.filter(e => sids.has(e.from) || sids.has(e.to));
+    const intraHtml = intraHere.length ? intraHere.map(e =>
+      `<div class="edge-item"><span class="badge ${e.type === "conflation_hazard" ? "hazard" : ""}">${esc(e.type)}</span>
+      <code>${esc(e.from)}</code> → <code>${esc(e.to)}</code> — ${esc(e.note)}</div>`
+    ).join("") : `<div class="meta-line">无字内边。</div>`;
+    const compHere = DATA.compounds.filter(c => c.parts.some(p => sids.has(p)));
+    const compHtml = compHere.length ? `<div class="section-title">关联复合词 (${compHere.length})</div>` + compHere.map(c =>
+      `<div class="edge-item"><b>${esc(c.form)}</b> <span class="badge">${esc(c.kind)}</span>${c.contrast_with ? ` <span class="meta-line">对照：${esc(c.contrast_with)}</span>` : ""} — ${esc(c.meaning)}</div>`
+    ).join("") : "";
+
+    el.innerHTML = `
+      <h2><span>${esc(g.char)}</span><span class="meta-line">${esc(g.readings.join(" / "))} · ${esc(g.family)}</span></h2>
+      <div class="meta-line">H0 初象：${esc(g.etymology_h0 || "—")}</div>
+      <div><b>统一核心：</b>${esc(g.unifying_core || "—")}</div>
+      <div><b>图谱定位：</b>${esc(g.atlas_position || "—")}</div>
+      <div class="section-title">H0–H4 历时义项</div>
+      ${timelineHtml}
+      <div class="section-title">邻接关系图（可点击节点跳转）</div>
+      ${buildNeighborhoodSvg(g)}
+      <div class="section-title">字内关系与混用风险</div>
+      ${intraHtml}
+      ${compHtml}
+    `;
+    el.querySelectorAll(".dyn-jump").forEach(a => {
+      a.addEventListener("click", ev => { ev.preventDefault(); jumpToDyn(a.getAttribute("data-dyn")); });
+    });
+    el.querySelectorAll(".svg-node").forEach(node => {
+      node.addEventListener("click", () => {
+        const kind = node.getAttribute("data-kind");
+        const id = node.getAttribute("data-id");
+        if (kind === "dyn") jumpToDyn(id);
+        else jumpToChar(id);
+      });
+    });
+  }
+
+  function renderDynList() {
+    const q = document.getElementById("d-search").value.trim().toLowerCase();
+    const rk = rankSel.value;
+    const fam = famSelD.value;
+    const ax = document.getElementById("d-axiom").value;
+    const unmappedOnly = document.getElementById("d-unmapped").checked;
+
+    const list = DATA.dynamics.filter(d => {
+      if (rk && d.rank !== rk) return false;
+      if (fam && d.family !== fam) return false;
+      if (ax && d.axiom_tier !== ax) return false;
+      const mapped = (S2D_BY_DYN.get(d.id) || []).length;
+      if (unmappedOnly && mapped > 0) return false;
+      if (q) {
+        const hay = `${d.id} ${d.title} ${d.summary} ${d.modules.join(" ")} ${d.lean_anchors.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const el = document.getElementById("dyn-list");
+    if (!list.length) {
+      el.innerHTML = `<div class="empty-state">无匹配道核理势。</div>`;
+      return;
+    }
+    if (!list.some(d => d.id === selectedDyn)) selectedDyn = list[0].id;
+    el.innerHTML = list.map(d => {
+      const cnt = (S2D_BY_DYN.get(d.id) || []).length;
+      return `<div class="list-item ${d.id === selectedDyn ? "active" : ""}" data-dyn="${esc(d.id)}">
+        <div><div><b>${esc(d.title)}</b></div><div class="meta-line" style="margin:0">${esc(d.id)} · ${esc(d.rank)}</div></div>
+        <div><span class="badge ${esc(d.axiom_tier)}">${esc(d.axiom_tier)}</span><span class="badge">${cnt}</span></div>
+      </div>`;
+    }).join("");
+    el.querySelectorAll(".list-item").forEach(node => {
+      node.addEventListener("click", () => {
+        selectedDyn = node.getAttribute("data-dyn");
+        renderDynList();
+        renderDynDetail();
+      });
+    });
+  }
+
+  function renderDynDetail() {
+    const el = document.getElementById("dyn-detail");
+    const d = DYN_MAP.get(selectedDyn);
+    if (!d) {
+      el.innerHTML = `<div class="empty-state">请选择左侧道核理势。</div>`;
+      return;
+    }
+    const mappings = S2D_BY_DYN.get(d.id) || [];
+    const mappedHtml = mappings.length ? mappings.map(m => {
+      const s = SENSE_MAP.get(m.sense_id);
+      const ch = SENSE_TO_CHAR.get(m.sense_id) || "";
+      return `<div class="edge-item">
+        <a href="#" class="char-jump" data-char="${esc(ch)}"><b>${esc(m.sense_id)}</b></a>
+        <span class="badge">${esc(m.fit)}</span>
+        ${s ? `<span class="badge ${esc(s.stratum.toLowerCase())}">${esc(s.stratum)}</span>` : ""}
+        <div>${s ? esc(s.gloss) : ""} — ${esc(m.note)}</div>
+      </div>`;
+    }).join("") : `<div class="meta-line">unmapped_yet — 尚无已映射义项。</div>`;
+
+    const specHere = DATA.specimens.filter(sp => sp.dynamic_ids.includes(d.id));
+    const specHtml = specHere.length ? `<div class="section-title">关联古文标本 (${specHere.length})</div>` + specHere.map(sp =>
+      `<div class="edge-item"><b>${esc(sp.id)} · ${esc(sp.title)}</b><div>「${esc(sp.text)}」</div><div class="meta-line" style="margin:2px 0 0">${esc(sp.note)}</div></div>`
+    ).join("") : "";
+
+    el.innerHTML = `
+      <div class="dyn-card">
+        <h3>${esc(d.title)} <span class="badge">${esc(d.id)}</span></h3>
+        <div class="meta-line">Rank: ${esc(d.rank)} · Family: ${esc(d.family)} · Pillar: ${esc(d.pillar)} · Wall: ${esc(d.wall)} · Axiom: ${esc(d.axiom_tier)}</div>
+        <div>${esc(d.summary)}</div>
+      </div>
+      <div class="section-title">Lean 模块</div>
+      <div class="anchor-list">${d.modules.map(m => `<span class="badge"><code>${esc(m)}</code></span>`).join(" ")}</div>
+      <div class="section-title">已验证 Lean 锚点 (${d.lean_anchors.length})</div>
+      <div class="anchor-list">${d.lean_anchors.map(a => `<div class="edge-item"><code>${esc(a)}</code></div>`).join("")}</div>
+      <div class="section-title">映射义项 (${mappings.length})</div>
+      ${mappedHtml}
+      ${specHtml}
+    `;
+    el.querySelectorAll(".char-jump").forEach(a => {
+      a.addEventListener("click", ev => { ev.preventDefault(); jumpToChar(a.getAttribute("data-char")); });
+    });
+  }
+
+  ["g-search", "g-family", "g-era", "g-stratum", "g-hazard"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => { renderGlyphList(); renderGlyphDetail(); });
+    document.getElementById(id).addEventListener("change", () => { renderGlyphList(); renderGlyphDetail(); });
+  });
+  ["d-search", "d-rank", "d-family", "d-axiom", "d-unmapped"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => { renderDynList(); renderDynDetail(); });
+    document.getElementById(id).addEventListener("change", () => { renderDynList(); renderDynDetail(); });
+  });
+
+  renderGlyphList();
+  renderGlyphDetail();
+  renderDynList();
+  renderDynDetail();
+})();
+</script>
+</body>
+</html>

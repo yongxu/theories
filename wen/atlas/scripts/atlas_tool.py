@@ -1,0 +1,1835 @@
+#!/usr/bin/env python3
+"""Git-native validator, query engine, and offline renderer for wen/atlas/.
+
+Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
+(zero bare ``assert`` statements). Reads only ``wen/atlas/`` and ``formal/Dao/``.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict, deque
+import html
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+# ---------------------------------------------------------------------------
+# Schema constants
+# ---------------------------------------------------------------------------
+
+ERAS = ("H0", "H1", "H2", "H3", "H4")
+ERA_LABELS = {
+    "H0": "初象",
+    "H1": "先秦",
+    "H2": "汉唐佛典",
+    "H3": "宋明",
+    "H4": "近现代",
+}
+SLOTS = (
+    "carrier",
+    "scale",
+    "pred",
+    "step_op",
+    "intervention_op",
+    "obs_op",
+    "modal",
+    "connective",
+    "quantifier",
+    "scope",
+    "adverb",
+    "meta",
+)
+SHIFT_MODES = ("none", "shi_dong", "yi_dong", "ming_dong", "nominalize")
+STRATA = ("S1", "S2", "Fa", "S3", "U")
+STATUSES = ("mapped", "candidate", "historical_only", "collision_flagged")
+FAMILY_IDS = (
+    "01_unfolding_time",
+    "02_observation_fiber",
+    "03_dissipation_viability",
+    "04_boundary_gluing_feedback",
+    "05_quant_learning_dynamics",
+    "06_governance_timing_harmony",
+    "07_walls_logic_particles",
+)
+INTRA_EDGE_TYPES = (
+    "evolves_to",
+    "polyphonic_pair",
+    "shift_derives",
+    "stratum_split",
+    "conflation_hazard",
+)
+INTER_EDGE_TYPES = (
+    "dual_of",
+    "near_synonym_diff",
+    "causal_chain",
+    "inverse_of",
+    "tension_axis",
+)
+S2D_FITS = (
+    "exact_primitive",
+    "partial_facet",
+    "structural_analogy",
+    "counter_regime",
+    "wall_marker",
+)
+COMPOUND_KINDS = ("ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pair")
+RANKS = ("Core", "Analysis", "Learning", "Alignment")
+RANK_PREFIX = {"Core": "CORE", "Analysis": "ANAL", "Learning": "LRN", "Alignment": "ALN"}
+PILLARS = ("none", "P1", "P2", "P3", "P4")
+WALLS = ("none", "W1", "W2", "W3", "W4")
+AXIOM_TIERS = ("zero", "mathlib")
+
+SENSE_ID_RE = re.compile(r"^([^@#\s]+)@([^@#\s]+)@(H[0-4])(?:#([0-9]+))?$")
+DYNAMIC_ID_RE = re.compile(r"^D-(CORE|ANAL|LRN|ALN)-([0-9]{3})$")
+MODULE_RE = re.compile(r"^Dao\.(Core|Analysis|Learning|Alignment)\.[A-Za-z0-9_]+$")
+SPECIMEN_ID_RE = re.compile(r"^SPEC-[0-9]{2,}$")
+
+NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'\.]*)")
+SEC_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
+MUT_RE = re.compile(r"^\s*mutual\s*$")
+END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
+DECL_RE = re.compile(
+    r"^(?:@\[[^\]]*\]\s*)*"
+    r"(?:(private|local)\s+)?"
+    r"(?:(?:protected|scoped|noncomputable|partial|unsafe)\s+)*"
+    r"(structure|inductive|coinductive|def|abbrev|class|theorem|lemma|opaque)\s+"
+    r"([A-Za-z_][A-Za-z0-9_'\.]*)"
+)
+
+
+def default_atlas_root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def default_formal_root(atlas_root: Path) -> Path:
+    return atlas_root.parent.parent / "formal" / "Dao"
+
+
+# ---------------------------------------------------------------------------
+# Lean parser (namespace-aware, comment- & string-safe)
+# ---------------------------------------------------------------------------
+
+def strip_lean_comments_and_strings(src: str) -> str:
+    """Strip nested Lean block comments, line comments, and string literals."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    in_str = False
+    while i < n:
+        c = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if c == "/" and nxt == "-":
+                depth += 1
+                out.append("  ")
+                i += 2
+            elif c == "-" and nxt == "/":
+                depth -= 1
+                out.append("  ")
+                i += 2
+            elif c == "\n":
+                out.append("\n")
+                i += 1
+            else:
+                out.append(" ")
+                i += 1
+        elif in_str:
+            if c == "\\" and i + 1 < n:
+                out.append(" \n" if src[i + 1] == "\n" else "  ")
+                i += 2
+            elif c == '"':
+                in_str = False
+                out.append(" ")
+                i += 1
+            elif c == "\n":
+                out.append("\n")
+                i += 1
+            else:
+                out.append(" ")
+                i += 1
+        else:
+            if c == "/" and nxt == "-":
+                depth = 1
+                out.append("  ")
+                i += 2
+            elif c == "-" and nxt == "-":
+                while i < n and src[i] != "\n":
+                    out.append(" ")
+                    i += 1
+            elif c == '"':
+                in_str = True
+                out.append(" ")
+                i += 1
+            else:
+                out.append(c)
+                i += 1
+    return "".join(out)
+
+
+def parse_lean_declarations(src: str) -> tuple[set[str], set[str]]:
+    """Return (public_fqns, private_or_local_fqns) from a Lean 4 source file."""
+    cleaned = strip_lean_comments_and_strings(src)
+    stack: list[tuple[str, list[str]]] = []
+    public_decls: set[str] = set()
+    private_decls: set[str] = set()
+    in_attr_block = False
+
+    for line in cleaned.splitlines():
+        stripped = line.strip()
+        if in_attr_block:
+            if "]" in stripped:
+                in_attr_block = False
+            continue
+        if stripped.startswith("@[") and "]" not in stripped:
+            in_attr_block = True
+            continue
+
+        m = NS_RE.match(line)
+        if m:
+            stack.append(("ns", m.group(1).split(".")))
+            continue
+        m = SEC_RE.match(line)
+        if m:
+            nm = m.group(1)
+            stack.append(("sec", nm.split(".") if nm else []))
+            continue
+        if MUT_RE.match(line):
+            stack.append(("mut", []))
+            continue
+        m = END_RE.match(line)
+        if m:
+            if stack:
+                stack.pop()
+            continue
+
+        if line and not line[0].isspace():
+            m = DECL_RE.match(line)
+            if m:
+                vis, _kind, name = m.group(1), m.group(2), m.group(3)
+                ns_parts = [p for kind, pts in stack if kind == "ns" for p in pts]
+                fqn = ".".join(ns_parts + [name]) if ns_parts else name
+                if vis:
+                    private_decls.add(fqn)
+                else:
+                    public_decls.add(fqn)
+    return public_decls, private_decls
+
+
+def scan_formal_modules(formal_dao_dir: Path) -> tuple[dict[str, Path], dict[str, set[str]], dict[str, set[str]]]:
+    """Scan formal/Dao/{Core,Analysis,Learning,Alignment}/ leaf .lean files."""
+    mod_paths: dict[str, Path] = {}
+    mod_pub: dict[str, set[str]] = {}
+    mod_priv: dict[str, set[str]] = {}
+    formal_parent = formal_dao_dir.parent
+    for rank in RANKS:
+        rank_dir = formal_dao_dir / rank
+        if not rank_dir.is_dir():
+            continue
+        for p in sorted(rank_dir.rglob("*.lean")):
+            rel = p.relative_to(formal_parent).with_suffix("")
+            mod = ".".join(rel.parts)
+            pub, priv = parse_lean_declarations(p.read_text(encoding="utf-8"))
+            mod_paths[mod] = p
+            mod_pub[mod] = pub
+            mod_priv[mod] = priv
+    return mod_paths, mod_pub, mod_priv
+
+
+# ---------------------------------------------------------------------------
+# Loading atlas data
+# ---------------------------------------------------------------------------
+
+def _load_json(path: Path, errors: list[str]) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        errors.append(f"missing file: {path}")
+        return None
+    except json.JSONDecodeError as exc:
+        errors.append(f"invalid JSON in {path}: {exc}")
+        return None
+
+
+def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]:
+    """Load all JSON files under atlas_root into a normalized dictionary."""
+    errors: list[str] = []
+    dynamics_catalog = _load_json(atlas_root / "dynamics_catalog.json", errors)
+    compounds_data = _load_json(atlas_root / "compounds.json", errors)
+    intra_data = _load_json(atlas_root / "edges" / "intra_glyph.json", errors)
+    inter_data = _load_json(atlas_root / "edges" / "inter_glyph.json", errors)
+    s2d_data = _load_json(atlas_root / "edges" / "sense_to_dynamic.json", errors)
+
+    glyph_shards: list[tuple[str, Any]] = []
+    glyphs_dir = atlas_root / "glyphs"
+    if glyphs_dir.is_dir():
+        for p in sorted(glyphs_dir.glob("*.json")):
+            obj = _load_json(p, errors)
+            if obj is not None:
+                glyph_shards.append((p.name, obj))
+    else:
+        errors.append(f"missing directory: {glyphs_dir}")
+
+    intra_edges: list[tuple[str, Any]] = []
+    if isinstance(intra_data, dict) and isinstance(intra_data.get("edges"), list):
+        for e in intra_data["edges"]:
+            intra_edges.append(("edges/intra_glyph.json", e))
+
+    inter_edges: list[tuple[str, Any]] = []
+    if isinstance(inter_data, dict) and isinstance(inter_data.get("edges"), list):
+        for e in inter_data["edges"]:
+            inter_edges.append(("edges/inter_glyph.json", e))
+
+    s2d_mappings: list[tuple[str, Any]] = []
+    if isinstance(s2d_data, dict) and isinstance(s2d_data.get("mappings"), list):
+        for m in s2d_data["mappings"]:
+            s2d_mappings.append(("edges/sense_to_dynamic.json", m))
+
+    shard_files_loaded: list[str] = []
+    if include_shards and (atlas_root / "edges").is_dir():
+        for p in sorted((atlas_root / "edges").glob("shard_*.json")):
+            obj = _load_json(p, errors)
+            if not isinstance(obj, dict):
+                continue
+            sv = obj.get("schema_version")
+            rel = f"edges/{p.name}"
+            if sv == "wen-atlas-intra-v1" and isinstance(obj.get("edges"), list):
+                for e in obj["edges"]:
+                    intra_edges.append((rel, e))
+                shard_files_loaded.append(rel)
+            elif sv == "wen-atlas-inter-v1" and isinstance(obj.get("edges"), list):
+                for e in obj["edges"]:
+                    inter_edges.append((rel, e))
+                shard_files_loaded.append(rel)
+            elif sv == "wen-atlas-s2d-v1" and isinstance(obj.get("mappings"), list):
+                for m in obj["mappings"]:
+                    s2d_mappings.append((rel, m))
+                shard_files_loaded.append(rel)
+            else:
+                errors.append(f"{rel}: unrecognized shard schema_version={sv!r}")
+
+    return {
+        "load_errors": errors,
+        "dynamics_catalog": dynamics_catalog,
+        "glyph_shards": glyph_shards,
+        "intra_data": intra_data,
+        "inter_data": inter_data,
+        "s2d_data": s2d_data,
+        "intra_edges": intra_edges,
+        "inter_edges": inter_edges,
+        "s2d_mappings": s2d_mappings,
+        "compounds_data": compounds_data,
+        "shard_files_loaded": shard_files_loaded,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Validation + pair classification
+# ---------------------------------------------------------------------------
+
+def _check_keys(obj: dict[str, Any], required: set[str], allowed: set[str], ctx: str, errors: list[str]) -> bool:
+    ok = True
+    for k in sorted(required):
+        if k not in obj:
+            errors.append(f"{ctx}: missing required key '{k}'")
+            ok = False
+    for k in sorted(obj.keys()):
+        if k not in allowed:
+            errors.append(f"{ctx}: unexpected key '{k}'")
+            ok = False
+    return ok
+
+
+def _nonempty_str(val: Any) -> bool:
+    return isinstance(val, str) and len(val) > 0
+
+
+def classify_intra_glyph_pairs(
+    glyphs: dict[str, dict[str, Any]],
+    intra_edges: list[dict[str, Any]],
+    s2d_by_sense: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Classify every unordered pair of senses within each glyph."""
+    # Map (min_id, max_id) -> list of edge dicts
+    pair_edges: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    evolves_adj: dict[str, set[str]] = defaultdict(set)
+    for e in intra_edges:
+        a, b = e.get("from", ""), e.get("to", "")
+        if not a or not b or a == b:
+            continue
+        key = (a, b) if a < b else (b, a)
+        pair_edges[key].append(e)
+        if e.get("type") == "evolves_to":
+            evolves_adj[a].add(b)
+            evolves_adj[b].add(a)
+
+    def connected_by_evolves(u: str, v: str, allowed_ids: set[str]) -> bool:
+        if u not in evolves_adj or v not in evolves_adj:
+            return False
+        seen = {u}
+        q: deque[str] = deque([u])
+        while q:
+            cur = q.popleft()
+            if cur == v:
+                return True
+            for nxt in evolves_adj.get(cur, ()):
+                if nxt in allowed_ids and nxt not in seen:
+                    seen.add(nxt)
+                    q.append(nxt)
+        return False
+
+    green_pairs: list[dict[str, Any]] = []
+    yellow_pairs: list[dict[str, Any]] = []
+    red_pairs: list[dict[str, Any]] = []
+    pair_errors: list[str] = []
+
+    yellow_edge_types = {"evolves_to", "stratum_split", "conflation_hazard", "shift_derives"}
+    red_edge_types = {"conflation_hazard", "shift_derives"}
+
+    for ch in sorted(glyphs.keys()):
+        senses = sorted(glyphs[ch]["senses"], key=lambda s: s["id"])
+        allowed_ids = {s["id"] for s in senses}
+        for i in range(len(senses)):
+            for j in range(i + 1, len(senses)):
+                s1, s2 = senses[i], senses[j]
+                key = (s1["id"], s2["id"])
+                edges_here = pair_edges.get(key, [])
+                edge_types = sorted({e["type"] for e in edges_here})
+                has_shift = "shift_derives" in edge_types
+
+                same_reading = s1["reading"] == s2["reading"]
+                same_slot = s1["slot"] == s2["slot"]
+                same_era = s1["era"] == s2["era"]
+                same_stratum = s1["stratum"] == s2["stratum"]
+
+                d1 = sorted({m["dynamic_id"] for m in s2d_by_sense.get(s1["id"], [])})
+                d2 = sorted({m["dynamic_id"] for m in s2d_by_sense.get(s2["id"], [])})
+
+                rec = {
+                    "char": ch,
+                    "s1": s1["id"],
+                    "s2": s2["id"],
+                    "reading1": s1["reading"],
+                    "reading2": s2["reading"],
+                    "slot1": s1["slot"],
+                    "slot2": s2["slot"],
+                    "era1": s1["era"],
+                    "era2": s2["era"],
+                    "stratum1": s1["stratum"],
+                    "stratum2": s2["stratum"],
+                    "status1": s1["status"],
+                    "status2": s2["status"],
+                    "dynamics1": d1,
+                    "dynamics2": d2,
+                    "edge_types": edge_types,
+                }
+
+                if not same_reading or (not same_slot and not has_shift):
+                    rec["kind"] = "GREEN_ORTHOGONAL"
+                    green_pairs.append(rec)
+                elif not same_slot and has_shift:
+                    rec["kind"] = "YELLOW_DIACHRONIC_OR_STRATUM"
+                    rec["documented"] = True
+                    rec["via"] = "shift_derives"
+                    yellow_pairs.append(rec)
+                elif not same_era or not same_stratum:
+                    direct_ok = any(t in yellow_edge_types for t in edge_types)
+                    path_ok = connected_by_evolves(s1["id"], s2["id"], allowed_ids)
+                    rec["kind"] = "YELLOW_DIACHRONIC_OR_STRATUM"
+                    rec["documented"] = direct_ok or path_ok
+                    rec["via"] = (
+                        ",".join(t for t in edge_types if t in yellow_edge_types)
+                        if direct_ok
+                        else ("evolves_to_path" if path_ok else "MISSING")
+                    )
+                    yellow_pairs.append(rec)
+                    if not rec["documented"]:
+                        pair_errors.append(
+                            f"YELLOW pair without connecting edge in glyph '{ch}': "
+                            f"{s1['id']} ({s1['era']}/{s1['stratum']}) <-> "
+                            f"{s2['id']} ({s2['era']}/{s2['stratum']})"
+                        )
+                else:
+                    both_mapped = s1["status"] == "mapped" and s2["status"] == "mapped"
+                    distinct_dyn = bool(d1 and d2 and d1 != d2)
+                    flagged = s1["status"] == "collision_flagged" or s2["status"] == "collision_flagged"
+                    explicit_edge = any(t in red_edge_types for t in edge_types)
+                    rec["kind"] = "RED_SAME_SLOT_COLLISION"
+                    rec["resolved"] = explicit_edge or flagged or (not both_mapped and not distinct_dyn)
+                    rec["via"] = (
+                        ",".join(t for t in edge_types if t in red_edge_types)
+                        if explicit_edge
+                        else ("collision_flagged" if flagged else ("non_mapped" if not both_mapped and not distinct_dyn else "UNRESOLVED"))
+                    )
+                    red_pairs.append(rec)
+                    if (both_mapped or distinct_dyn) and not (explicit_edge or flagged):
+                        pair_errors.append(
+                            f"Unresolved RED collision in glyph '{ch}': "
+                            f"{s1['id']} <-> {s2['id']} "
+                            f"(same reading={s1['reading']}, slot={s1['slot']}, era={s1['era']}, stratum={s1['stratum']})"
+                        )
+
+    return {
+        "green": green_pairs,
+        "yellow": yellow_pairs,
+        "red": red_pairs,
+        "errors": pair_errors,
+    }
+
+
+def validate_atlas(
+    atlas_root: Path,
+    formal_dao_dir: Path,
+    include_shards: bool = False,
+) -> dict[str, Any]:
+    """Run all schema, reference, Lean anchor, Four-Wall, and collision checks."""
+    data = load_atlas(atlas_root, include_shards=include_shards)
+    errors: list[str] = list(data["load_errors"])
+    warnings: list[str] = []
+
+    # 1. Validate dynamics_catalog.json & live formal/Dao/
+    mod_paths, mod_pub, mod_priv = scan_formal_modules(formal_dao_dir)
+    live_mods = sorted(mod_paths.keys())
+    all_pub_decls: set[str] = set()
+    all_priv_decls: set[str] = set()
+    for m in live_mods:
+        all_pub_decls |= mod_pub[m]
+        all_priv_decls |= mod_priv[m]
+
+    dynamics_by_id: dict[str, dict[str, Any]] = {}
+    dyn_cat = data["dynamics_catalog"]
+    anchors_checked = 0
+    anchors_verified = 0
+    cat_covered_mods: set[str] = set()
+
+    if isinstance(dyn_cat, dict):
+        _check_keys(
+            dyn_cat,
+            {"schema_version", "total_leaf_modules", "modules", "dynamics"},
+            {"schema_version", "total_leaf_modules", "modules", "dynamics"},
+            "dynamics_catalog.json",
+            errors,
+        )
+        if dyn_cat.get("schema_version") != "wen-atlas-dynamics-v1":
+            errors.append(f"dynamics_catalog.json: bad schema_version={dyn_cat.get('schema_version')!r}")
+        cat_mods = dyn_cat.get("modules", [])
+        if not isinstance(cat_mods, list):
+            errors.append("dynamics_catalog.json: 'modules' must be a list")
+            cat_mods = []
+        cat_mod_set = set(cat_mods)
+        if len(cat_mod_set) != len(cat_mods):
+            errors.append("dynamics_catalog.json: duplicate entries in 'modules'")
+        if dyn_cat.get("total_leaf_modules") != len(live_mods):
+            errors.append(
+                f"dynamics_catalog.json: total_leaf_modules={dyn_cat.get('total_leaf_modules')} "
+                f"!= live formal/Dao leaf module count {len(live_mods)}"
+            )
+        missing_from_cat = sorted(set(live_mods) - cat_mod_set)
+        extra_in_cat = sorted(cat_mod_set - set(live_mods))
+        if missing_from_cat:
+            errors.append(f"dynamics_catalog.json: missing live modules: {missing_from_cat}")
+        if extra_in_cat:
+            errors.append(f"dynamics_catalog.json: unknown/stale modules: {extra_in_cat}")
+
+        dyns = dyn_cat.get("dynamics", [])
+        if not isinstance(dyns, list):
+            errors.append("dynamics_catalog.json: 'dynamics' must be a list")
+            dyns = []
+        for idx, d in enumerate(dyns):
+            ctx = f"dynamics_catalog.json:dynamics[{idx}]"
+            if not isinstance(d, dict):
+                errors.append(f"{ctx}: must be object")
+                continue
+            _check_keys(
+                d,
+                {"id", "rank", "family", "title", "summary", "modules", "lean_anchors", "pillar", "wall", "axiom_tier"},
+                {"id", "rank", "family", "title", "summary", "modules", "lean_anchors", "pillar", "wall", "axiom_tier"},
+                ctx,
+                errors,
+            )
+            did = d.get("id", "")
+            if not isinstance(did, str) or not DYNAMIC_ID_RE.match(did):
+                errors.append(f"{ctx}: invalid Dynamic.id={did!r}")
+                continue
+            if did in dynamics_by_id:
+                errors.append(f"{ctx}: duplicate Dynamic.id={did!r}")
+                continue
+            dynamics_by_id[did] = d
+            rank = d.get("rank")
+            if rank not in RANKS:
+                errors.append(f"{ctx} ({did}): invalid rank={rank!r}")
+            else:
+                expected_prefix = f"D-{RANK_PREFIX[rank]}-"
+                if not did.startswith(expected_prefix):
+                    errors.append(f"{ctx} ({did}): id prefix does not match rank {rank}")
+            if d.get("family") not in FAMILY_IDS:
+                errors.append(f"{ctx} ({did}): invalid family={d.get('family')!r}")
+            if not _nonempty_str(d.get("title")):
+                errors.append(f"{ctx} ({did}): empty title")
+            if not _nonempty_str(d.get("summary")):
+                errors.append(f"{ctx} ({did}): empty summary")
+            if d.get("pillar") not in PILLARS:
+                errors.append(f"{ctx} ({did}): invalid pillar={d.get('pillar')!r}")
+            if d.get("wall") not in WALLS:
+                errors.append(f"{ctx} ({did}): invalid wall={d.get('wall')!r}")
+            if d.get("axiom_tier") not in AXIOM_TIERS:
+                errors.append(f"{ctx} ({did}): invalid axiom_tier={d.get('axiom_tier')!r}")
+
+            d_mods = d.get("modules", [])
+            if not isinstance(d_mods, list) or not d_mods:
+                errors.append(f"{ctx} ({did}): 'modules' must be non-empty list")
+                d_mods = []
+            d_pub: set[str] = set()
+            d_priv: set[str] = set()
+            for m in d_mods:
+                if not isinstance(m, str) or not MODULE_RE.match(m):
+                    errors.append(f"{ctx} ({did}): invalid module name {m!r}")
+                elif m not in mod_paths:
+                    errors.append(f"{ctx} ({did}): module not found on disk: {m}")
+                else:
+                    cat_covered_mods.add(m)
+                    d_pub |= mod_pub[m]
+                    d_priv |= mod_priv[m]
+                    if rank in RANKS and not m.startswith(f"Dao.{rank}."):
+                        errors.append(f"{ctx} ({did}): module {m} does not match rank {rank}")
+
+            anchors = d.get("lean_anchors", [])
+            if not isinstance(anchors, list) or not anchors:
+                errors.append(f"{ctx} ({did}): 'lean_anchors' must be non-empty list")
+                anchors = []
+            for a in anchors:
+                anchors_checked += 1
+                if not isinstance(a, str) or not a:
+                    errors.append(f"{ctx} ({did}): invalid anchor {a!r}")
+                elif a in d_pub:
+                    anchors_verified += 1
+                elif a in d_priv:
+                    errors.append(f"{ctx} ({did}): Lean anchor is private/local: {a}")
+                else:
+                    errors.append(f"{ctx} ({did}): Lean anchor not found in modules {d_mods}: {a}")
+
+        uncovered = sorted(set(live_mods) - cat_covered_mods)
+        if uncovered:
+            errors.append(f"dynamics_catalog.json: leaf modules uncovered by any Dynamic: {uncovered}")
+
+    # 2. Validate glyphs/*.json
+    glyphs: dict[str, dict[str, Any]] = {}
+    senses_by_id: dict[str, dict[str, Any]] = {}
+    sense_to_char: dict[str, str] = {}
+    shards_meta: list[dict[str, Any]] = []
+
+    for fname, shard in data["glyph_shards"]:
+        ctx = f"glyphs/{fname}"
+        if not isinstance(shard, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        _check_keys(
+            shard,
+            {"schema_version", "family_id", "family_title", "glyphs"},
+            {"schema_version", "family_id", "family_title", "glyphs"},
+            ctx,
+            errors,
+        )
+        if shard.get("schema_version") != "wen-atlas-glyphs-v1":
+            errors.append(f"{ctx}: bad schema_version={shard.get('schema_version')!r}")
+        fid = shard.get("family_id")
+        if fid not in FAMILY_IDS:
+            errors.append(f"{ctx}: invalid family_id={fid!r}")
+        if not _nonempty_str(shard.get("family_title")):
+            errors.append(f"{ctx}: empty family_title")
+        g_list = shard.get("glyphs", [])
+        if not isinstance(g_list, list):
+            errors.append(f"{ctx}: 'glyphs' must be a list")
+            continue
+        shards_meta.append({"file": fname, "family_id": fid, "family_title": shard.get("family_title", ""), "count": len(g_list)})
+        for gi, g in enumerate(g_list):
+            gctx = f"{ctx}:glyphs[{gi}]"
+            if not isinstance(g, dict):
+                errors.append(f"{gctx}: must be object")
+                continue
+            _check_keys(
+                g,
+                {"char", "family", "readings", "etymology_h0", "unifying_core", "atlas_position", "senses"},
+                {"char", "family", "readings", "etymology_h0", "unifying_core", "atlas_position", "senses"},
+                gctx,
+                errors,
+            )
+            ch = g.get("char")
+            if not _nonempty_str(ch):
+                errors.append(f"{gctx}: empty char")
+                continue
+            if ch in glyphs:
+                errors.append(f"{gctx}: duplicate Glyph.char={ch!r}")
+                continue
+            if g.get("family") != fid:
+                errors.append(f"{gctx} ({ch}): family={g.get('family')!r} != shard family_id={fid!r}")
+            readings = g.get("readings", [])
+            if not isinstance(readings, list) or not readings or not all(_nonempty_str(r) for r in readings):
+                errors.append(f"{gctx} ({ch}): 'readings' must be non-empty list of strings")
+                readings = []
+            elif len(set(readings)) != len(readings):
+                errors.append(f"{gctx} ({ch}): duplicate entries in 'readings'")
+            s_list = g.get("senses", [])
+            if not isinstance(s_list, list):
+                errors.append(f"{gctx} ({ch}): 'senses' must be list")
+                s_list = []
+            glyphs[ch] = g
+            for si, s in enumerate(s_list):
+                sctx = f"{gctx}:senses[{si}]"
+                if not isinstance(s, dict):
+                    errors.append(f"{sctx}: must be object")
+                    continue
+                _check_keys(
+                    s,
+                    {"id", "reading", "era", "slot", "shifts_allowed", "stratum", "status", "gloss"},
+                    {"id", "reading", "era", "slot", "shifts_allowed", "stratum", "status", "gloss", "source_hint", "excludes"},
+                    sctx,
+                    errors,
+                )
+                sid = s.get("id", "")
+                m = SENSE_ID_RE.match(sid) if isinstance(sid, str) else None
+                if not m:
+                    errors.append(f"{sctx}: invalid Sense.id format: {sid!r}")
+                    continue
+                if sid in senses_by_id:
+                    errors.append(f"{sctx}: duplicate Sense.id: {sid!r}")
+                    continue
+                id_char, id_py, id_era, _id_num = m.groups()
+                if id_char != ch:
+                    errors.append(f"{sctx} ({sid}): Sense.id char '{id_char}' != glyph char '{ch}'")
+                if s.get("reading") != id_py:
+                    errors.append(f"{sctx} ({sid}): Sense.id pinyin '{id_py}' != reading {s.get('reading')!r}")
+                if s.get("era") != id_era:
+                    errors.append(f"{sctx} ({sid}): Sense.id era '{id_era}' != era {s.get('era')!r}")
+                if readings and s.get("reading") not in readings:
+                    errors.append(f"{sctx} ({sid}): reading {s.get('reading')!r} not in glyph.readings {readings}")
+                if s.get("era") not in ERAS:
+                    errors.append(f"{sctx} ({sid}): invalid era={s.get('era')!r}")
+                if s.get("slot") not in SLOTS:
+                    errors.append(f"{sctx} ({sid}): invalid slot={s.get('slot')!r}")
+                shifts = s.get("shifts_allowed", [])
+                if not isinstance(shifts, list) or not shifts or not all(sh in SHIFT_MODES for sh in shifts):
+                    errors.append(f"{sctx} ({sid}): invalid shifts_allowed={shifts!r}")
+                elif len(set(shifts)) != len(shifts):
+                    errors.append(f"{sctx} ({sid}): duplicate entries in shifts_allowed")
+                if s.get("stratum") not in STRATA:
+                    errors.append(f"{sctx} ({sid}): invalid stratum={s.get('stratum')!r}")
+                if s.get("status") not in STATUSES:
+                    errors.append(f"{sctx} ({sid}): invalid status={s.get('status')!r}")
+                if not _nonempty_str(s.get("gloss")):
+                    errors.append(f"{sctx} ({sid}): empty gloss")
+                senses_by_id[sid] = s
+                sense_to_char[sid] = ch
+
+    # 3. Validate intra_glyph edges
+    if isinstance(data["intra_data"], dict):
+        if data["intra_data"].get("schema_version") != "wen-atlas-intra-v1":
+            errors.append(f"edges/intra_glyph.json: bad schema_version={data['intra_data'].get('schema_version')!r}")
+    valid_intra_edges: list[dict[str, Any]] = []
+    for idx, (src_file, e) in enumerate(data["intra_edges"]):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(e, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        _check_keys(
+            e,
+            {"from", "to", "type", "note"},
+            {"from", "to", "type", "note", "shift", "hazard_kind"},
+            ctx,
+            errors,
+        )
+        fr, to, et = e.get("from"), e.get("to"), e.get("type")
+        if fr not in senses_by_id:
+            errors.append(f"{ctx}: dangling intra_glyph 'from' sense_id: {fr!r}")
+        if to not in senses_by_id:
+            errors.append(f"{ctx}: dangling intra_glyph 'to' sense_id: {to!r}")
+        if fr in senses_by_id and to in senses_by_id and sense_to_char[fr] != sense_to_char[to]:
+            errors.append(f"{ctx}: intra_glyph edge crosses glyphs: {fr} -> {to}")
+        if et not in INTRA_EDGE_TYPES:
+            errors.append(f"{ctx}: invalid intra_glyph type={et!r}")
+        if not _nonempty_str(e.get("note")):
+            errors.append(f"{ctx}: empty note")
+        if "shift" in e and e["shift"] not in SHIFT_MODES:
+            errors.append(f"{ctx}: invalid shift={e['shift']!r}")
+        valid_intra_edges.append(e)
+
+    # 4. Validate inter_glyph edges
+    if isinstance(data["inter_data"], dict):
+        if data["inter_data"].get("schema_version") != "wen-atlas-inter-v1":
+            errors.append(f"edges/inter_glyph.json: bad schema_version={data['inter_data'].get('schema_version')!r}")
+    valid_inter_edges: list[dict[str, Any]] = []
+    for idx, (src_file, e) in enumerate(data["inter_edges"]):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(e, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        _check_keys(e, {"from", "to", "type", "note"}, {"from", "to", "type", "note"}, ctx, errors)
+        fr, to, et = e.get("from"), e.get("to"), e.get("type")
+        if fr not in senses_by_id and fr not in glyphs:
+            errors.append(f"{ctx}: dangling inter_glyph 'from' ref: {fr!r}")
+        if to not in senses_by_id and to not in glyphs:
+            errors.append(f"{ctx}: dangling inter_glyph 'to' ref: {to!r}")
+        if et not in INTER_EDGE_TYPES:
+            errors.append(f"{ctx}: invalid inter_glyph type={et!r}")
+        if not _nonempty_str(e.get("note")):
+            errors.append(f"{ctx}: empty note")
+        valid_inter_edges.append(e)
+
+    # 5. Validate sense_to_dynamic + Four-Wall / historical_only gates
+    if isinstance(data["s2d_data"], dict):
+        if data["s2d_data"].get("schema_version") != "wen-atlas-s2d-v1":
+            errors.append(f"edges/sense_to_dynamic.json: bad schema_version={data['s2d_data'].get('schema_version')!r}")
+    valid_s2d: list[dict[str, Any]] = []
+    s2d_by_sense: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    s2d_by_dynamic: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for idx, (src_file, m) in enumerate(data["s2d_mappings"]):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(m, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        _check_keys(m, {"sense_id", "dynamic_id", "fit", "note"}, {"sense_id", "dynamic_id", "fit", "note"}, ctx, errors)
+        sid, did, fit = m.get("sense_id"), m.get("dynamic_id"), m.get("fit")
+        if sid not in senses_by_id:
+            errors.append(f"{ctx}: dangling sense_to_dynamic sense_id: {sid!r}")
+        if did not in dynamics_by_id:
+            errors.append(f"{ctx}: dangling sense_to_dynamic dynamic_id: {did!r}")
+        if fit not in S2D_FITS:
+            errors.append(f"{ctx}: invalid fit={fit!r}")
+        if not _nonempty_str(m.get("note")):
+            errors.append(f"{ctx}: empty note")
+        if sid in senses_by_id and fit in S2D_FITS:
+            s = senses_by_id[sid]
+            if s["stratum"] in {"S3", "U"} and fit not in {"counter_regime", "wall_marker"}:
+                errors.append(
+                    f"{ctx}: Four-Wall violation: stratum {s['stratum']} sense '{sid}' "
+                    f"cannot map with fit='{fit}' (only 'counter_regime' or 'wall_marker' allowed)"
+                )
+            if s["status"] == "historical_only" and fit == "exact_primitive":
+                errors.append(
+                    f"{ctx}: historical_only sense '{sid}' cannot map with fit='exact_primitive'"
+                )
+        valid_s2d.append(m)
+        if isinstance(sid, str):
+            s2d_by_sense[sid].append(m)
+        if isinstance(did, str):
+            s2d_by_dynamic[did].append(m)
+
+    # 6. Validate compounds.json
+    compounds_list: list[dict[str, Any]] = []
+    specimens_list: list[dict[str, Any]] = []
+    seen_specimens: set[str] = set()
+    cdata = data["compounds_data"]
+    if isinstance(cdata, dict):
+        _check_keys(
+            cdata,
+            {"schema_version", "compounds", "specimens"},
+            {"schema_version", "compounds", "specimens"},
+            "compounds.json",
+            errors,
+        )
+        if cdata.get("schema_version") != "wen-atlas-compounds-v1":
+            errors.append(f"compounds.json: bad schema_version={cdata.get('schema_version')!r}")
+        for idx, c in enumerate(cdata.get("compounds", [])):
+            ctx = f"compounds.json:compounds[{idx}]"
+            if not isinstance(c, dict):
+                errors.append(f"{ctx}: must be object")
+                continue
+            _check_keys(
+                c,
+                {"form", "kind", "parts", "meaning", "dynamic_ids"},
+                {"form", "kind", "parts", "meaning", "contrast_with", "dynamic_ids"},
+                ctx,
+                errors,
+            )
+            if not _nonempty_str(c.get("form")):
+                errors.append(f"{ctx}: empty form")
+            if c.get("kind") not in COMPOUND_KINDS:
+                errors.append(f"{ctx}: invalid kind={c.get('kind')!r}")
+            for p in c.get("parts", []):
+                if p not in senses_by_id:
+                    errors.append(f"{ctx}: dangling compound part sense_id: {p!r}")
+            for did in c.get("dynamic_ids", []):
+                if did not in dynamics_by_id:
+                    errors.append(f"{ctx}: dangling compound dynamic_id: {did!r}")
+            compounds_list.append(c)
+
+        for idx, sp in enumerate(cdata.get("specimens", [])):
+            ctx = f"compounds.json:specimens[{idx}]"
+            if not isinstance(sp, dict):
+                errors.append(f"{ctx}: must be object")
+                continue
+            _check_keys(
+                sp,
+                {"id", "title", "text", "sense_ids", "dynamic_ids", "lean_anchors", "note"},
+                {"id", "title", "text", "sense_ids", "dynamic_ids", "lean_anchors", "note"},
+                ctx,
+                errors,
+            )
+            spid = sp.get("id", "")
+            if not isinstance(spid, str) or not SPECIMEN_ID_RE.match(spid):
+                errors.append(f"{ctx}: invalid specimen id: {spid!r}")
+            elif spid in seen_specimens:
+                errors.append(f"{ctx}: duplicate specimen id: {spid!r}")
+            seen_specimens.add(spid)
+            for sid in sp.get("sense_ids", []):
+                if sid not in senses_by_id:
+                    errors.append(f"{ctx}: dangling specimen sense_id: {sid!r}")
+            for did in sp.get("dynamic_ids", []):
+                if did not in dynamics_by_id:
+                    errors.append(f"{ctx}: dangling specimen dynamic_id: {did!r}")
+            for a in sp.get("lean_anchors", []):
+                anchors_checked += 1
+                if a in all_pub_decls:
+                    anchors_verified += 1
+                elif a in all_priv_decls:
+                    errors.append(f"{ctx}: specimen Lean anchor is private/local: {a}")
+                else:
+                    errors.append(f"{ctx}: specimen Lean anchor not found in formal/Dao: {a}")
+            specimens_list.append(sp)
+
+    # 7. Intra-glyph pair classification
+    pairs = classify_intra_glyph_pairs(glyphs, valid_intra_edges, s2d_by_sense)
+    errors.extend(pairs["errors"])
+
+    # Stats
+    mapped_dynamics = {m["dynamic_id"] for m in valid_s2d if m.get("dynamic_id") in dynamics_by_id}
+    rank_counts = Counter(d["rank"] for d in dynamics_by_id.values())
+    rank_mapped_counts = Counter(dynamics_by_id[did]["rank"] for did in mapped_dynamics)
+    era_counts = Counter(s["era"] for s in senses_by_id.values())
+    stratum_counts = Counter(s["stratum"] for s in senses_by_id.values())
+    status_counts = Counter(s["status"] for s in senses_by_id.values())
+    hazard_edges = [e for e in valid_intra_edges if e.get("type") == "conflation_hazard"]
+
+    stats = {
+        "glyphs": len(glyphs),
+        "senses": len(senses_by_id),
+        "dynamics": len(dynamics_by_id),
+        "dynamics_by_rank": {r: rank_counts.get(r, 0) for r in RANKS},
+        "mapped_dynamics": len(mapped_dynamics),
+        "mapped_dynamics_by_rank": {r: rank_mapped_counts.get(r, 0) for r in RANKS},
+        "unmapped_dynamics": len(dynamics_by_id) - len(mapped_dynamics),
+        "live_leaf_modules": len(live_mods),
+        "covered_leaf_modules": len(cat_covered_mods),
+        "anchors_checked": anchors_checked,
+        "anchors_verified": anchors_verified,
+        "intra_edges": len(valid_intra_edges),
+        "inter_edges": len(valid_inter_edges),
+        "sense_to_dynamic": len(valid_s2d),
+        "compounds": len(compounds_list),
+        "specimens": len(specimens_list),
+        "hazards": len(hazard_edges),
+        "eras": {e: era_counts.get(e, 0) for e in ERAS},
+        "strata": {st: stratum_counts.get(st, 0) for st in STRATA},
+        "statuses": {st: status_counts.get(st, 0) for st in STATUSES},
+        "pairs_green": len(pairs["green"]),
+        "pairs_yellow": len(pairs["yellow"]),
+        "pairs_red": len(pairs["red"]),
+        "shards_loaded": data["shard_files_loaded"],
+    }
+
+    return {
+        "ok": len(errors) == 0,
+        "errors": errors,
+        "warnings": warnings,
+        "stats": stats,
+        "live_modules": live_mods,
+        "covered_modules": sorted(cat_covered_mods),
+        "dynamics_by_id": dynamics_by_id,
+        "glyphs": glyphs,
+        "shards_meta": shards_meta,
+        "senses_by_id": senses_by_id,
+        "sense_to_char": sense_to_char,
+        "intra_edges": valid_intra_edges,
+        "inter_edges": valid_inter_edges,
+        "s2d_mappings": valid_s2d,
+        "s2d_by_sense": dict(s2d_by_sense),
+        "s2d_by_dynamic": dict(s2d_by_dynamic),
+        "compounds": compounds_list,
+        "specimens": specimens_list,
+        "pairs": pairs,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Rendering (deterministic, zero timestamps, zero external CDN URLs)
+# ---------------------------------------------------------------------------
+
+def render_coverage_report(res: dict[str, Any]) -> str:
+    st = res["stats"]
+    dyns = res["dynamics_by_id"]
+    s2d_by_dyn = res["s2d_by_dynamic"]
+
+    lines: list[str] = [
+        "# Wen Atlas Coverage Report",
+        "",
+        "## Summary",
+        "",
+        f"- Leaf Lean modules covered: **{st['covered_leaf_modules']}/{st['live_leaf_modules']}**",
+        f"- Dynamics catalog entries: **{st['dynamics']}** (mapped: **{st['mapped_dynamics']}**, `unmapped_yet`: **{st['unmapped_dynamics']}**)",
+        f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
+        f"- Glyphs: **{st['glyphs']}** | Senses: **{st['senses']}** | Compounds: **{st['compounds']}** | Specimens: **{st['specimens']}**",
+        f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**",
+        "",
+        "## Coverage by Rank",
+        "",
+        "| Rank | Dynamics | Mapped | `unmapped_yet` |",
+        "|---|---:|---:|---:|",
+    ]
+    for r in RANKS:
+        tot = st["dynamics_by_rank"][r]
+        mp = st["mapped_dynamics_by_rank"][r]
+        lines.append(f"| {r} | {tot} | {mp} | {tot - mp} |")
+
+    # Module table
+    mod_to_dyns: dict[str, list[str]] = defaultdict(list)
+    for did in sorted(dyns.keys()):
+        for m in dyns[did]["modules"]:
+            mod_to_dyns[m].append(did)
+
+    lines.extend([
+        "",
+        "## Leaf Module Coverage",
+        "",
+        "| Module | Rank | Axiom Tier | Dynamics | Mapped Senses |",
+        "|---|---|---|---|---:|",
+    ])
+    for m in res["live_modules"]:
+        dids = sorted(mod_to_dyns.get(m, []))
+        rank = m.split(".")[1] if len(m.split(".")) > 1 else "?"
+        tier = dyns[dids[0]]["axiom_tier"] if dids else "?"
+        mapped_cnt = sum(len(s2d_by_dyn.get(d, [])) for d in dids)
+        dids_str = ", ".join(f"`{d}`" for d in dids) if dids else "MISSING"
+        lines.append(f"| `{m}` | {rank} | `{tier}` | {dids_str} | {mapped_cnt} |")
+
+    # Unmapped dynamics
+    unmapped = [did for did in sorted(dyns.keys()) if not s2d_by_dyn.get(did)]
+    lines.extend([
+        "",
+        f"## `unmapped_yet` Dynamics ({len(unmapped)})",
+        "",
+    ])
+    if not unmapped:
+        lines.append("All catalog dynamics have at least one mapped sense.")
+    else:
+        lines.extend([
+            "| ID | Rank | Family | Title | Modules |",
+            "|---|---|---|---|---|",
+        ])
+        for did in unmapped:
+            d = dyns[did]
+            mods = ", ".join(f"`{m}`" for m in d["modules"])
+            lines.append(f"| `{did}` | {d['rank']} | `{d['family']}` | {d['title']} | {mods} |")
+
+    return "\n".join(lines) + "\n"
+
+
+def render_collision_matrix(res: dict[str, Any]) -> str:
+    pairs = res["pairs"]
+    hazards = [e for e in res["intra_edges"] if e.get("type") == "conflation_hazard"]
+    lines: list[str] = [
+        "# Wen Atlas Collision & Stratification Matrix",
+        "",
+        "## Summary",
+        "",
+        f"- `GREEN_ORTHOGONAL`: **{len(pairs['green'])}**",
+        f"- `YELLOW_DIACHRONIC_OR_STRATUM`: **{len(pairs['yellow'])}**",
+        f"- `RED_SAME_SLOT_COLLISION`: **{len(pairs['red'])}**",
+        f"- Explicit `conflation_hazard` edges: **{len(hazards)}**",
+        "",
+        "## YELLOW: Diachronic / Stratum / Shift Pairs",
+        "",
+    ]
+    if not pairs["yellow"]:
+        lines.append("None.")
+    else:
+        lines.extend([
+            "| Glyph | Sense 1 | Sense 2 | Era / Stratum | Slots | Documented Via |",
+            "|---|---|---|---|---|---|",
+        ])
+        for p in sorted(pairs["yellow"], key=lambda x: (x["char"], x["s1"], x["s2"])):
+            lines.append(
+                f"| {p['char']} | `{p['s1']}` | `{p['s2']}` | "
+                f"{p['era1']}/{p['stratum1']} → {p['era2']}/{p['stratum2']} | "
+                f"{p['slot1']} / {p['slot2']} | `{p['via']}` |"
+            )
+
+    lines.extend([
+        "",
+        "## RED: Same-Reading / Same-Slot / Same-Era / Same-Stratum Pairs",
+        "",
+    ])
+    if not pairs["red"]:
+        lines.append("None.")
+    else:
+        lines.extend([
+            "| Glyph | Sense 1 | Sense 2 | Status | Dynamics | Resolution |",
+            "|---|---|---|---|---|---|",
+        ])
+        for p in sorted(pairs["red"], key=lambda x: (x["char"], x["s1"], x["s2"])):
+            d1 = ",".join(p["dynamics1"]) or "—"
+            d2 = ",".join(p["dynamics2"]) or "—"
+            lines.append(
+                f"| {p['char']} | `{p['s1']}` | `{p['s2']}` | "
+                f"{p['status1']} / {p['status2']} | `{d1}` vs `{d2}` | `{p['via']}` |"
+            )
+
+    lines.extend([
+        "",
+        "## Explicit `conflation_hazard` Edges",
+        "",
+    ])
+    if not hazards:
+        lines.append("None.")
+    else:
+        lines.extend([
+            "| From | To | Hazard Kind | Note |",
+            "|---|---|---|---|",
+        ])
+        for e in sorted(hazards, key=lambda x: (x["from"], x["to"])):
+            hk = e.get("hazard_kind", "—")
+            note = e.get("note", "").replace("|", "\\|")
+            lines.append(f"| `{e['from']}` | `{e['to']}` | `{hk}` | {note} |")
+
+    return "\n".join(lines) + "\n"
+
+
+def _safe_json_for_script(obj: Any) -> str:
+    """Serialize JSON safely for inline <script> embedding."""
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return (
+        raw.replace("&", "\\u0026")
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def render_html_explorer(res: dict[str, Any]) -> str:
+    """Render single-file 100% offline HTML explorer (zero external URLs)."""
+    payload = {
+        "stats": res["stats"],
+        "families": sorted(res["shards_meta"], key=lambda x: x["family_id"]),
+        "glyphs": [res["glyphs"][k] for k in sorted(res["glyphs"].keys())],
+        "dynamics": [res["dynamics_by_id"][k] for k in sorted(res["dynamics_by_id"].keys())],
+        "intra_edges": sorted(res["intra_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
+        "inter_edges": sorted(res["inter_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
+        "s2d": sorted(res["s2d_mappings"], key=lambda m: (m["sense_id"], m["dynamic_id"], m["fit"])),
+        "compounds": sorted(res["compounds"], key=lambda c: c["form"]),
+        "specimens": sorted(res["specimens"], key=lambda sp: sp["id"]),
+        "eras": list(ERAS),
+        "era_labels": ERA_LABELS,
+        "strata": list(STRATA),
+        "ranks": list(RANKS),
+    }
+    embedded = _safe_json_for_script(payload)
+    title_escaped = html.escape("文 · 字义理势图谱 — Wen Atlas Explorer")
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_escaped}</title>
+<style>
+:root {{
+  --bg: #12110f;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --border: #38332b;
+  --text: #ece6dc;
+  --muted: #a69c8e;
+  --accent: #d4a359;
+  --accent-soft: rgba(212, 163, 89, 0.14);
+  --green: #6ba583;
+  --yellow: #d9a74a;
+  --red: #d06558;
+  --blue: #6b9ac4;
+  --purple: #9e82b5;
+  --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}}
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.55; }}
+header {{
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+}}
+header h1 {{
+  margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent);
+}}
+header .subtitle {{ color: var(--muted); font-size: 12px; font-family: var(--mono); }}
+nav.tabs {{ display: flex; gap: 8px; padding: 10px 24px 0; background: var(--surface); border-bottom: 1px solid var(--border); }}
+nav.tabs button {{
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
+  padding: 8px 16px; cursor: pointer; font-family: var(--serif); font-size: 15px; border-radius: 6px 6px 0 0;
+}}
+nav.tabs button.active {{
+  color: var(--accent); background: var(--bg); border-color: var(--border);
+}}
+main {{ padding: 18px 24px 36px; max-width: 1440px; margin: 0 auto; }}
+.hidden {{ display: none !important; }}
+.stats-bar {{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }}
+.stat-pill {{
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px;
+  font-size: 12px; color: var(--muted);
+}}
+.stat-pill b {{ color: var(--text); font-family: var(--mono); font-weight: 600; margin-left: 4px; }}
+.filters {{
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}}
+.filters input, .filters select {{
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 5px; padding: 6px 10px; font-size: 13px; font-family: var(--sans);
+}}
+.filters input {{ min-width: 220px; }}
+.filters label {{ display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; }}
+.split {{ display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }}
+@media (max-width: 900px) {{ .split {{ grid-template-columns: 1fr; }} }}
+.list-panel {{
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  max-height: 72vh; overflow-y: auto;
+}}
+.list-item {{
+  padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}}
+.list-item:last-child {{ border-bottom: none; }}
+.list-item:hover {{ background: var(--surface-2); }}
+.list-item.active {{ background: var(--accent-soft); border-left: 3px solid var(--accent); }}
+.glyph-big {{ font-family: var(--serif); font-size: 24px; color: var(--text); margin-right: 8px; }}
+.detail-panel {{
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; min-height: 360px;
+}}
+.detail-panel h2 {{ font-family: var(--serif); font-size: 32px; margin: 0 0 4px; color: var(--accent); display: flex; align-items: baseline; gap: 12px; }}
+.meta-line {{ color: var(--muted); font-size: 12px; font-family: var(--mono); margin-bottom: 12px; }}
+.section-title {{
+  font-family: var(--serif); font-size: 15px; color: var(--accent); margin: 18px 0 8px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--border);
+}}
+.timeline {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }}
+@media (max-width: 1100px) {{ .timeline {{ grid-template-columns: repeat(2, 1fr); }} }}
+.era-col {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }}
+.era-head {{ font-family: var(--serif); font-size: 13px; color: var(--accent); margin-bottom: 6px; display: flex; justify-content: space-between; }}
+.sense-card {{
+  background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 7px 8px; margin-bottom: 6px; font-size: 12px;
+}}
+.sense-card:last-child {{ margin-bottom: 0; }}
+.badge {{
+  display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: var(--mono); font-size: 10px;
+  margin-right: 4px; margin-top: 2px; border: 1px solid var(--border); color: var(--muted);
+}}
+.badge.s1 {{ color: var(--green); border-color: rgba(107,165,131,0.4); }}
+.badge.s2 {{ color: var(--blue); border-color: rgba(107,154,196,0.4); }}
+.badge.fa {{ color: var(--purple); border-color: rgba(158,130,181,0.4); }}
+.badge.s3, .badge.u {{ color: var(--yellow); border-color: rgba(217,167,74,0.4); }}
+.badge.hazard {{ color: var(--red); border-color: rgba(208,101,88,0.5); background: rgba(208,101,88,0.1); }}
+.badge.zero {{ color: var(--green); border-color: rgba(107,165,131,0.4); }}
+.badge.mathlib {{ color: var(--blue); border-color: rgba(107,154,196,0.4); }}
+.graph-box {{
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-top: 8px; overflow: hidden;
+}}
+svg.graph {{ width: 100%; height: 270px; display: block; }}
+.node-label {{ font-family: var(--serif); font-size: 13px; fill: var(--text); pointer-events: none; }}
+.node-sub {{ font-family: var(--mono); font-size: 10px; fill: var(--muted); pointer-events: none; }}
+.edge-item {{ font-size: 12px; padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }}
+.edge-item code, .anchor-list code {{ font-family: var(--mono); font-size: 11px; color: var(--accent); }}
+.empty-state {{ color: var(--muted); padding: 28px 18px; text-align: center; font-family: var(--serif); font-size: 15px; }}
+.dyn-card {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }}
+.dyn-card h3 {{ margin: 0 0 4px; font-family: var(--serif); font-size: 17px; color: var(--text); }}
+</style>
+</head>
+<body>
+<header>
+  <h1>文 · 字义理势图谱</h1>
+  <div class="subtitle" id="header-summary"></div>
+</header>
+<nav class="tabs">
+  <button id="tab-glyphs" class="active" type="button">字谱视图 (Glyph Explorer)</button>
+  <button id="tab-dynamics" type="button">道核反查 (Dao Dynamics Reverse Map)</button>
+</nav>
+<main>
+  <div class="stats-bar" id="stats-bar"></div>
+
+  <section id="view-glyphs">
+    <div class="filters">
+      <input id="g-search" type="search" placeholder="搜索字 / 拼音 / 释义 / 道核ID...">
+      <select id="g-family"><option value="">全部字族</option></select>
+      <select id="g-era"><option value="">全部时代 (H0–H4)</option></select>
+      <select id="g-stratum"><option value="">全部层阶 (S1–U)</option></select>
+      <label><input id="g-hazard" type="checkbox"> 仅看含混用风险</label>
+    </div>
+    <div class="split">
+      <div class="list-panel" id="glyph-list"></div>
+      <div class="detail-panel" id="glyph-detail"></div>
+    </div>
+  </section>
+
+  <section id="view-dynamics" class="hidden">
+    <div class="filters">
+      <input id="d-search" type="search" placeholder="搜索 Dynamic ID / 模块 / 锚点 / 标题...">
+      <select id="d-rank"><option value="">全部层序 (Rank)</option></select>
+      <select id="d-family"><option value="">全部字族</option></select>
+      <select id="d-axiom"><option value="">全部公理层</option><option value="zero">zero</option><option value="mathlib">mathlib</option></select>
+      <label><input id="d-unmapped" type="checkbox"> 仅看 unmapped_yet</label>
+    </div>
+    <div class="split">
+      <div class="list-panel" id="dyn-list"></div>
+      <div class="detail-panel" id="dyn-detail"></div>
+    </div>
+  </section>
+</main>
+
+<script id="atlas-data" type="application/json">{embedded}</script>
+<script>
+(function() {{
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+  const GLYPH_MAP = new Map(DATA.glyphs.map(g => [g.char, g]));
+  const DYN_MAP = new Map(DATA.dynamics.map(d => [d.id, d]));
+  const SENSE_MAP = new Map();
+  const SENSE_TO_CHAR = new Map();
+  for (const g of DATA.glyphs) {{
+    for (const s of g.senses) {{
+      SENSE_MAP.set(s.id, s);
+      SENSE_TO_CHAR.set(s.id, g.char);
+    }}
+  }}
+  const S2D_BY_SENSE = new Map();
+  const S2D_BY_DYN = new Map();
+  for (const m of DATA.s2d) {{
+    if (!S2D_BY_SENSE.has(m.sense_id)) S2D_BY_SENSE.set(m.sense_id, []);
+    S2D_BY_SENSE.get(m.sense_id).push(m);
+    if (!S2D_BY_DYN.has(m.dynamic_id)) S2D_BY_DYN.set(m.dynamic_id, []);
+    S2D_BY_DYN.get(m.dynamic_id).push(m);
+  }}
+  const HAZARD_CHARS = new Set();
+  for (const e of DATA.intra_edges) {{
+    if (e.type === "conflation_hazard") {{
+      const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to);
+      if (ch) HAZARD_CHARS.add(ch);
+    }}
+  }}
+
+  function esc(v) {{
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }}
+
+  const st = DATA.stats;
+  document.getElementById("header-summary").textContent =
+    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean modules · ${{st.dynamics}} dynamics · ${{st.anchors_verified}} anchors verified`;
+
+  const pills = [
+    ["字头", st.glyphs],
+    ["义项", st.senses],
+    ["道核理势", st.dynamics],
+    ["已映理势", st.mapped_dynamics],
+    ["unmapped_yet", st.unmapped_dynamics],
+    ["混用风险", st.hazards],
+    ["GREEN/YELLOW/RED", `${{st.pairs_green}}/${{st.pairs_yellow}}/${{st.pairs_red}}`]
+  ];
+  document.getElementById("stats-bar").innerHTML = pills.map(([k, v]) =>
+    `<div class="stat-pill">${{esc(k)}}<b>${{esc(v)}}</b></div>`).join("");
+
+  // Populate selects
+  const famSelG = document.getElementById("g-family");
+  const famSelD = document.getElementById("d-family");
+  for (const f of DATA.families) {{
+    const opt1 = new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id);
+    const opt2 = new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id);
+    famSelG.add(opt1); famSelD.add(opt2);
+  }}
+  const eraSel = document.getElementById("g-era");
+  for (const e of DATA.eras) eraSel.add(new Option(`${{e}} · ${{DATA.era_labels[e]}}`, e));
+  const strSel = document.getElementById("g-stratum");
+  for (const s of DATA.strata) strSel.add(new Option(s, s));
+  const rankSel = document.getElementById("d-rank");
+  for (const r of DATA.ranks) rankSel.add(new Option(r, r));
+
+  // State
+  let selectedChar = DATA.glyphs.length ? DATA.glyphs[0].char : null;
+  let selectedDyn = DATA.dynamics.length ? DATA.dynamics[0].id : null;
+
+  // Tabs
+  const tabG = document.getElementById("tab-glyphs");
+  const tabD = document.getElementById("tab-dynamics");
+  const viewG = document.getElementById("view-glyphs");
+  const viewD = document.getElementById("view-dynamics");
+  function showTab(which) {{
+    const isG = which === "glyphs";
+    tabG.classList.toggle("active", isG);
+    tabD.classList.toggle("active", !isG);
+    viewG.classList.toggle("hidden", !isG);
+    viewD.classList.toggle("hidden", isG);
+  }}
+  tabG.addEventListener("click", () => showTab("glyphs"));
+  tabD.addEventListener("click", () => showTab("dynamics"));
+
+  function jumpToDyn(did) {{
+    selectedDyn = did;
+    showTab("dynamics");
+    renderDynList();
+    renderDynDetail();
+  }}
+  function jumpToChar(ch) {{
+    selectedChar = ch;
+    showTab("glyphs");
+    renderGlyphList();
+    renderGlyphDetail();
+  }}
+
+  function renderGlyphList() {{
+    const q = document.getElementById("g-search").value.trim().toLowerCase();
+    const fam = famSelG.value;
+    const era = eraSel.value;
+    const str = strSel.value;
+    const hazOnly = document.getElementById("g-hazard").checked;
+
+    const list = DATA.glyphs.filter(g => {{
+      if (fam && g.family !== fam) return false;
+      if (hazOnly && !HAZARD_CHARS.has(g.char)) return false;
+      if (era && !g.senses.some(s => s.era === era)) return false;
+      if (str && !g.senses.some(s => s.stratum === str)) return false;
+      if (q) {{
+        const hay = [
+          g.char, g.readings.join(" "), g.unifying_core, g.atlas_position,
+          ...g.senses.map(s => `${{s.id}} ${{s.gloss}} ${{(S2D_BY_SENSE.get(s.id)||[]).map(m=>m.dynamic_id).join(" ")}}`)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    const el = document.getElementById("glyph-list");
+    if (!list.length) {{
+      el.innerHTML = `<div class="empty-state">暂无匹配字目（当前字谱含 ${{DATA.glyphs.length}} 字）。</div>`;
+      return;
+    }}
+    if (!list.some(g => g.char === selectedChar)) selectedChar = list[0].char;
+    el.innerHTML = list.map(g => {{
+      const haz = HAZARD_CHARS.has(g.char) ? `<span class="badge hazard">险</span>` : "";
+      return `<div class="list-item ${{g.char === selectedChar ? "active" : ""}}" data-char="${{esc(g.char)}}">
+        <div><span class="glyph-big">${{esc(g.char)}}</span><span class="meta-line">${{esc(g.readings.join(" / "))}}</span></div>
+        <div>${{haz}}<span class="badge">${{g.senses.length}} 义</span></div>
+      </div>`;
+    }}).join("");
+    el.querySelectorAll(".list-item").forEach(node => {{
+      node.addEventListener("click", () => {{
+        selectedChar = node.getAttribute("data-char");
+        renderGlyphList();
+        renderGlyphDetail();
+      }});
+    }});
+  }}
+
+  function buildNeighborhoodSvg(g) {{
+    const ch = g.char;
+    const senseIds = new Set(g.senses.map(s => s.id));
+    const neighbors = [];
+    const seen = new Set();
+
+    for (const e of DATA.inter_edges) {{
+      const fromChar = SENSE_TO_CHAR.get(e.from) || (GLYPH_MAP.has(e.from) ? e.from : null);
+      const toChar = SENSE_TO_CHAR.get(e.to) || (GLYPH_MAP.has(e.to) ? e.to : null);
+      if (fromChar === ch && toChar && toChar !== ch && !seen.has("G:" + toChar)) {{
+        seen.add("G:" + toChar);
+        neighbors.push({{ kind: "glyph", id: toChar, label: toChar, sub: e.type, target: toChar }});
+      }} else if (toChar === ch && fromChar && fromChar !== ch && !seen.has("G:" + fromChar)) {{
+        seen.add("G:" + fromChar);
+        neighbors.push({{ kind: "glyph", id: fromChar, label: fromChar, sub: e.type, target: fromChar }});
+      }}
+    }}
+    for (const s of g.senses) {{
+      for (const m of (S2D_BY_SENSE.get(s.id) || [])) {{
+        if (!seen.has("D:" + m.dynamic_id)) {{
+          seen.add("D:" + m.dynamic_id);
+          const d = DYN_MAP.get(m.dynamic_id);
+          neighbors.push({{ kind: "dyn", id: m.dynamic_id, label: m.dynamic_id, sub: m.fit, title: d ? d.title : "" }});
+        }}
+      }}
+    }}
+    const capped = neighbors.slice(0, 12);
+    if (!capped.length) return `<div class="meta-line">暂无跨字或道核邻接边。</div>`;
+    const cx = 310, cy = 135, rx = 210, ry = 95;
+    let lines = "", nodes = "";
+    capped.forEach((n, idx) => {{
+      const ang = (2 * Math.PI * idx) / capped.length - Math.PI / 2;
+      const x = Math.round(cx + rx * Math.cos(ang));
+      const y = Math.round(cy + ry * Math.sin(ang));
+      const stroke = n.kind === "dyn" ? "#6b9ac4" : "#d4a359";
+      lines += `<line x1="${{cx}}" y1="${{cy}}" x2="${{x}}" y2="${{y}}" stroke="${{stroke}}" stroke-opacity="0.55" stroke-width="1.5"/>`;
+      lines += `<text x="${{Math.round((cx+x)/2)}}" y="${{Math.round((cy+y)/2)-3}}" text-anchor="middle" class="node-sub">${{esc(n.sub)}}</text>`;
+      nodes += `<g class="svg-node" data-kind="${{n.kind}}" data-id="${{esc(n.id)}}" style="cursor:pointer">
+        <rect x="${{x-50}}" y="${{y-16}}" width="100" height="32" rx="6" fill="#24211d" stroke="${{stroke}}" stroke-width="1.2"/>
+        <text x="${{x}}" y="${{y+4}}" text-anchor="middle" class="node-label">${{esc(n.label)}}</text>
+      </g>`;
+    }});
+    return `<div class="graph-box"><svg class="graph" viewBox="0 0 620 270">${{lines}}${{nodes}}
+      <g><circle cx="${{cx}}" cy="${{cy}}" r="26" fill="#1b1916" stroke="#d4a359" stroke-width="2"/>
+      <text x="${{cx}}" y="${{cy+7}}" text-anchor="middle" style="font-family:var(--serif);font-size:22px;fill:#ece6dc">${{esc(ch)}}</text></g>
+    </svg></div>`;
+  }}
+
+  function renderGlyphDetail() {{
+    const el = document.getElementById("glyph-detail");
+    if (!selectedChar || !GLYPH_MAP.has(selectedChar)) {{
+      el.innerHTML = `<div class="empty-state">字谱骨架已就绪（当前 0 字，待第二波填充）。请切换至「道核反查」浏览全部 ${{DATA.dynamics.length}} 项道核理势与 ${{DATA.stats.live_leaf_modules}} 个 Lean 模块。</div>`;
+      return;
+    }}
+    const g = GLYPH_MAP.get(selectedChar);
+    const eraBuckets = {{}};
+    for (const e of DATA.eras) eraBuckets[e] = [];
+    for (const s of g.senses) eraBuckets[s.era].push(s);
+
+    const timelineHtml = `<div class="timeline">` + DATA.eras.map(e => {{
+      const cards = eraBuckets[e].map(s => {{
+        const s2d = (S2D_BY_SENSE.get(s.id) || []).map(m =>
+          `<a href="#" class="dyn-jump badge" data-dyn="${{esc(m.dynamic_id)}}">${{esc(m.dynamic_id)}} · ${{esc(m.fit)}}</a>`
+        ).join("");
+        return `<div class="sense-card">
+          <div><b>${{esc(s.id)}}</b></div>
+          <div style="margin:3px 0">${{esc(s.gloss)}}</div>
+          <div>
+            <span class="badge">${{esc(s.slot)}}</span>
+            <span class="badge ${{esc(s.stratum.toLowerCase())}}">${{esc(s.stratum)}}</span>
+            <span class="badge">${{esc(s.status)}}</span>
+          </div>
+          ${{s.shifts_allowed.length ? `<div class="meta-line" style="margin:3px 0 0">shifts: ${{esc(s.shifts_allowed.join(", "))}}</div>` : ""}}
+          ${{s2d ? `<div style="margin-top:4px">${{s2d}}</div>` : ""}}
+        </div>`;
+      }}).join("") || `<div class="meta-line">—</div>`;
+      return `<div class="era-col"><div class="era-head"><span>${{e}} ${{esc(DATA.era_labels[e])}}</span><span>${{eraBuckets[e].length}}</span></div>${{cards}}</div>`;
+    }}).join("") + `</div>`;
+
+    const sids = new Set(g.senses.map(s => s.id));
+    const intraHere = DATA.intra_edges.filter(e => sids.has(e.from) || sids.has(e.to));
+    const intraHtml = intraHere.length ? intraHere.map(e =>
+      `<div class="edge-item"><span class="badge ${{e.type === "conflation_hazard" ? "hazard" : ""}}">${{esc(e.type)}}</span>
+      <code>${{esc(e.from)}}</code> → <code>${{esc(e.to)}}</code> — ${{esc(e.note)}}</div>`
+    ).join("") : `<div class="meta-line">无字内边。</div>`;
+    const compHere = DATA.compounds.filter(c => c.parts.some(p => sids.has(p)));
+    const compHtml = compHere.length ? `<div class="section-title">关联复合词 (${{compHere.length}})</div>` + compHere.map(c =>
+      `<div class="edge-item"><b>${{esc(c.form)}}</b> <span class="badge">${{esc(c.kind)}}</span>${{c.contrast_with ? ` <span class="meta-line">对照：${{esc(c.contrast_with)}}</span>` : ""}} — ${{esc(c.meaning)}}</div>`
+    ).join("") : "";
+
+    el.innerHTML = `
+      <h2><span>${{esc(g.char)}}</span><span class="meta-line">${{esc(g.readings.join(" / "))}} · ${{esc(g.family)}}</span></h2>
+      <div class="meta-line">H0 初象：${{esc(g.etymology_h0 || "—")}}</div>
+      <div><b>统一核心：</b>${{esc(g.unifying_core || "—")}}</div>
+      <div><b>图谱定位：</b>${{esc(g.atlas_position || "—")}}</div>
+      <div class="section-title">H0–H4 历时义项</div>
+      ${{timelineHtml}}
+      <div class="section-title">邻接关系图（可点击节点跳转）</div>
+      ${{buildNeighborhoodSvg(g)}}
+      <div class="section-title">字内关系与混用风险</div>
+      ${{intraHtml}}
+      ${{compHtml}}
+    `;
+    el.querySelectorAll(".dyn-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToDyn(a.getAttribute("data-dyn")); }});
+    }});
+    el.querySelectorAll(".svg-node").forEach(node => {{
+      node.addEventListener("click", () => {{
+        const kind = node.getAttribute("data-kind");
+        const id = node.getAttribute("data-id");
+        if (kind === "dyn") jumpToDyn(id);
+        else jumpToChar(id);
+      }});
+    }});
+  }}
+
+  function renderDynList() {{
+    const q = document.getElementById("d-search").value.trim().toLowerCase();
+    const rk = rankSel.value;
+    const fam = famSelD.value;
+    const ax = document.getElementById("d-axiom").value;
+    const unmappedOnly = document.getElementById("d-unmapped").checked;
+
+    const list = DATA.dynamics.filter(d => {{
+      if (rk && d.rank !== rk) return false;
+      if (fam && d.family !== fam) return false;
+      if (ax && d.axiom_tier !== ax) return false;
+      const mapped = (S2D_BY_DYN.get(d.id) || []).length;
+      if (unmappedOnly && mapped > 0) return false;
+      if (q) {{
+        const hay = `${{d.id}} ${{d.title}} ${{d.summary}} ${{d.modules.join(" ")}} ${{d.lean_anchors.join(" ")}}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    const el = document.getElementById("dyn-list");
+    if (!list.length) {{
+      el.innerHTML = `<div class="empty-state">无匹配道核理势。</div>`;
+      return;
+    }}
+    if (!list.some(d => d.id === selectedDyn)) selectedDyn = list[0].id;
+    el.innerHTML = list.map(d => {{
+      const cnt = (S2D_BY_DYN.get(d.id) || []).length;
+      return `<div class="list-item ${{d.id === selectedDyn ? "active" : ""}}" data-dyn="${{esc(d.id)}}">
+        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · ${{esc(d.rank)}}</div></div>
+        <div><span class="badge ${{esc(d.axiom_tier)}}">${{esc(d.axiom_tier)}}</span><span class="badge">${{cnt}}</span></div>
+      </div>`;
+    }}).join("");
+    el.querySelectorAll(".list-item").forEach(node => {{
+      node.addEventListener("click", () => {{
+        selectedDyn = node.getAttribute("data-dyn");
+        renderDynList();
+        renderDynDetail();
+      }});
+    }});
+  }}
+
+  function renderDynDetail() {{
+    const el = document.getElementById("dyn-detail");
+    const d = DYN_MAP.get(selectedDyn);
+    if (!d) {{
+      el.innerHTML = `<div class="empty-state">请选择左侧道核理势。</div>`;
+      return;
+    }}
+    const mappings = S2D_BY_DYN.get(d.id) || [];
+    const mappedHtml = mappings.length ? mappings.map(m => {{
+      const s = SENSE_MAP.get(m.sense_id);
+      const ch = SENSE_TO_CHAR.get(m.sense_id) || "";
+      return `<div class="edge-item">
+        <a href="#" class="char-jump" data-char="${{esc(ch)}}"><b>${{esc(m.sense_id)}}</b></a>
+        <span class="badge">${{esc(m.fit)}}</span>
+        ${{s ? `<span class="badge ${{esc(s.stratum.toLowerCase())}}">${{esc(s.stratum)}}</span>` : ""}}
+        <div>${{s ? esc(s.gloss) : ""}} — ${{esc(m.note)}}</div>
+      </div>`;
+    }}).join("") : `<div class="meta-line">unmapped_yet — 尚无已映射义项。</div>`;
+
+    const specHere = DATA.specimens.filter(sp => sp.dynamic_ids.includes(d.id));
+    const specHtml = specHere.length ? `<div class="section-title">关联古文标本 (${{specHere.length}})</div>` + specHere.map(sp =>
+      `<div class="edge-item"><b>${{esc(sp.id)}} · ${{esc(sp.title)}}</b><div>「${{esc(sp.text)}}」</div><div class="meta-line" style="margin:2px 0 0">${{esc(sp.note)}}</div></div>`
+    ).join("") : "";
+
+    el.innerHTML = `
+      <div class="dyn-card">
+        <h3>${{esc(d.title)}} <span class="badge">${{esc(d.id)}}</span></h3>
+        <div class="meta-line">Rank: ${{esc(d.rank)}} · Family: ${{esc(d.family)}} · Pillar: ${{esc(d.pillar)}} · Wall: ${{esc(d.wall)}} · Axiom: ${{esc(d.axiom_tier)}}</div>
+        <div>${{esc(d.summary)}}</div>
+      </div>
+      <div class="section-title">Lean 模块</div>
+      <div class="anchor-list">${{d.modules.map(m => `<span class="badge"><code>${{esc(m)}}</code></span>`).join(" ")}}</div>
+      <div class="section-title">已验证 Lean 锚点 (${{d.lean_anchors.length}})</div>
+      <div class="anchor-list">${{d.lean_anchors.map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("")}}</div>
+      <div class="section-title">映射义项 (${{mappings.length}})</div>
+      ${{mappedHtml}}
+      ${{specHtml}}
+    `;
+    el.querySelectorAll(".char-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToChar(a.getAttribute("data-char")); }});
+    }});
+  }}
+
+  ["g-search", "g-family", "g-era", "g-stratum", "g-hazard"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", () => {{ renderGlyphList(); renderGlyphDetail(); }});
+    document.getElementById(id).addEventListener("change", () => {{ renderGlyphList(); renderGlyphDetail(); }});
+  }});
+  ["d-search", "d-rank", "d-family", "d-axiom", "d-unmapped"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", () => {{ renderDynList(); renderDynDetail(); }});
+    document.getElementById(id).addEventListener("change", () => {{ renderDynList(); renderDynDetail(); }});
+  }});
+
+  renderGlyphList();
+  renderGlyphDetail();
+  renderDynList();
+  renderDynDetail();
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def write_views(atlas_root: Path, res: dict[str, Any]) -> list[Path]:
+    views_dir = atlas_root / "views"
+    views_dir.mkdir(parents=True, exist_ok=True)
+    cov_path = views_dir / "coverage_report.md"
+    col_path = views_dir / "collision_matrix.md"
+    html_path = views_dir / "atlas_explorer.html"
+    cov_path.write_text(render_coverage_report(res), encoding="utf-8")
+    col_path.write_text(render_collision_matrix(res), encoding="utf-8")
+    html_path.write_text(render_html_explorer(res), encoding="utf-8")
+    return [cov_path, col_path, html_path]
+
+
+# ---------------------------------------------------------------------------
+# Query
+# ---------------------------------------------------------------------------
+
+def query_atlas(res: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
+    senses_out: list[dict[str, Any]] = []
+    dyns_out: list[dict[str, Any]] = []
+    hazards_out: list[dict[str, Any]] = []
+
+    if args.hazards:
+        hazards_out = [e for e in res["intra_edges"] if e.get("type") == "conflation_hazard"]
+
+    if args.dynamic or args.module:
+        for did in sorted(res["dynamics_by_id"].keys()):
+            d = res["dynamics_by_id"][did]
+            if args.dynamic and did != args.dynamic:
+                continue
+            if args.module and args.module not in d["modules"]:
+                continue
+            dyns_out.append({
+                "dynamic": d,
+                "mapped_senses": res["s2d_by_dynamic"].get(did, []),
+            })
+
+    if any([args.char, args.pinyin, args.era, args.stratum]):
+        for sid in sorted(res["senses_by_id"].keys()):
+            s = res["senses_by_id"][sid]
+            ch = res["sense_to_char"][sid]
+            if args.char and ch != args.char:
+                continue
+            if args.pinyin and s["reading"] != args.pinyin:
+                continue
+            if args.era and s["era"] != args.era:
+                continue
+            if args.stratum and s["stratum"] != args.stratum:
+                continue
+            intra = [e for e in res["intra_edges"] if e.get("from") == sid or e.get("to") == sid]
+            inter = [e for e in res["inter_edges"] if e.get("from") in (sid, ch) or e.get("to") in (sid, ch)]
+            senses_out.append({
+                "char": ch,
+                "sense": s,
+                "mappings": res["s2d_by_sense"].get(sid, []),
+                "intra_edges": intra,
+                "inter_edges": inter,
+            })
+
+    return {
+        "senses": senses_out,
+        "dynamics": dyns_out,
+        "hazards": hazards_out,
+    }
+
+
+# ---------------------------------------------------------------------------
+# CLI entry point
+# ---------------------------------------------------------------------------
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="atlas_tool", description="Wen Glyph-Sense-Dynamic Atlas CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    def add_common(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--root", type=Path, default=default_atlas_root(), help="Path to wen/atlas/")
+        p.add_argument("--formal-root", type=Path, default=None, help="Path to formal/Dao/")
+        p.add_argument("--include-shards", action="store_true", help="Also load edges/shard_*.json")
+
+    p_val = sub.add_parser("validate", help="Validate atlas schemas, refs, Lean anchors, Four-Wall gate, and collisions")
+    add_common(p_val)
+    p_val.add_argument("--json", action="store_true", help="Output JSON summary")
+
+    p_st = sub.add_parser("stats", help="Print atlas statistics")
+    add_common(p_st)
+    p_st.add_argument("--json", action="store_true", help="Output JSON")
+
+    p_q = sub.add_parser("query", help="Query glyphs, senses, dynamics, modules, or hazards")
+    add_common(p_q)
+    p_q.add_argument("--char", default=None)
+    p_q.add_argument("--pinyin", default=None)
+    p_q.add_argument("--era", choices=ERAS, default=None)
+    p_q.add_argument("--stratum", choices=STRATA, default=None)
+    p_q.add_argument("--dynamic", default=None)
+    p_q.add_argument("--module", default=None)
+    p_q.add_argument("--hazards", action="store_true")
+    p_q.add_argument("--json", action="store_true")
+
+    p_ren = sub.add_parser("render", help="Render coverage_report.md, collision_matrix.md, and atlas_explorer.html")
+    add_common(p_ren)
+
+    args = parser.parse_args(argv)
+    atlas_root: Path = args.root.resolve()
+    formal_root: Path = args.formal_root.resolve() if args.formal_root else default_formal_root(atlas_root)
+
+    res = validate_atlas(atlas_root, formal_root, include_shards=args.include_shards)
+
+    if args.cmd == "validate":
+        if args.json:
+            print(json.dumps({"ok": res["ok"], "errors": res["errors"], "warnings": res["warnings"], "stats": res["stats"]}, ensure_ascii=False, indent=2))
+        else:
+            st = res["stats"]
+            status = "PASS" if res["ok"] else "FAIL"
+            print(
+                f"atlas validate: {status} | "
+                f"modules={st['covered_leaf_modules']}/{st['live_leaf_modules']} "
+                f"dynamics={st['dynamics']} anchors={st['anchors_verified']}/{st['anchors_checked']} "
+                f"glyphs={st['glyphs']} senses={st['senses']} "
+                f"pairs(G/Y/R)={st['pairs_green']}/{st['pairs_yellow']}/{st['pairs_red']}"
+            )
+            for err in res["errors"]:
+                print(f"ERROR: {err}", file=sys.stderr)
+        return 0 if res["ok"] else 1
+
+    if args.cmd == "stats":
+        if args.json:
+            print(json.dumps(res["stats"], ensure_ascii=False, indent=2))
+        else:
+            st = res["stats"]
+            print(f"Modules covered: {st['covered_leaf_modules']}/{st['live_leaf_modules']}")
+            print(f"Dynamics: {st['dynamics']} (by rank: {st['dynamics_by_rank']})")
+            print(f"Mapped dynamics: {st['mapped_dynamics']} | unmapped_yet: {st['unmapped_dynamics']}")
+            print(f"Lean anchors verified: {st['anchors_verified']}/{st['anchors_checked']}")
+            print(f"Glyphs: {st['glyphs']} | Senses: {st['senses']}")
+            print(f"Edges: intra={st['intra_edges']} inter={st['inter_edges']} s2d={st['sense_to_dynamic']} hazards={st['hazards']}")
+            print(f"Compounds: {st['compounds']} | Specimens: {st['specimens']}")
+            print(f"Pairs: GREEN={st['pairs_green']} YELLOW={st['pairs_yellow']} RED={st['pairs_red']}")
+        return 0 if res["ok"] else 1
+
+    if args.cmd == "query":
+        if not res["ok"]:
+            for err in res["errors"]:
+                print(f"WARN/ERR: {err}", file=sys.stderr)
+        qres = query_atlas(res, args)
+        if args.json:
+            print(json.dumps(qres, ensure_ascii=False, indent=2))
+        else:
+            for item in qres["senses"]:
+                s = item["sense"]
+                print(f"[{item['char']}] {s['id']} ({s['slot']}, {s['stratum']}, {s['status']}): {s['gloss']}")
+                for m in item["mappings"]:
+                    print(f"  -> {m['dynamic_id']} ({m['fit']}): {m['note']}")
+                for e in item["intra_edges"]:
+                    print(f"  ~intra[{e['type']}] {e['from']} -> {e['to']}: {e['note']}")
+                for e in item["inter_edges"]:
+                    print(f"  ~inter[{e['type']}] {e['from']} -> {e['to']}: {e['note']}")
+            for item in qres["dynamics"]:
+                d = item["dynamic"]
+                print(f"[{d['id']}] {d['title']} ({d['rank']}, {d['family']}, {d['axiom_tier']})")
+                print(f"  modules: {', '.join(d['modules'])}")
+                print(f"  anchors: {', '.join(d['lean_anchors'])}")
+                for m in item["mapped_senses"]:
+                    print(f"  <- {m['sense_id']} ({m['fit']}): {m['note']}")
+            for e in qres["hazards"]:
+                print(f"[HAZARD] {e['from']} <-> {e['to']} ({e.get('hazard_kind', '-') }): {e['note']}")
+            if not qres["senses"] and not qres["dynamics"] and not qres["hazards"]:
+                print("No matching entries.")
+        return 0
+
+    if args.cmd == "render":
+        if not res["ok"]:
+            for err in res["errors"]:
+                print(f"ERROR: {err}", file=sys.stderr)
+            return 1
+        written = write_views(atlas_root, res)
+        for p in written:
+            print(f"wrote {p}")
+        return 0
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
