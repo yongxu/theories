@@ -562,6 +562,42 @@ def build_parser() -> argparse.ArgumentParser:
     p_wen_pe.add_argument("--no-bootstrap", action="store_true")
     p_wen_pe.add_argument("--json", action="store_true", dest="as_json")
 
+    p_wen_el = wen_sub.add_parser(
+        "evolve-loop",
+        help="Run bounded collision-evolution loop on candidates file or built-in preset.",
+    )
+    p_wen_el.add_argument(
+        "--preset",
+        choices=("ad1-overlap-split", "governance-reconciliation"),
+        default=None,
+        help="Built-in end-to-end M3 evolution loop preset.",
+    )
+    p_wen_el.add_argument(
+        "--candidates-file",
+        default=None,
+        help="JSON file (or '-' for stdin) of untrusted .wenz candidate proposals.",
+    )
+    p_wen_el.add_argument(
+        "--ask-json",
+        default=None,
+        help="Path to ReopenedQue ask_result JSON (or '-' for stdin).",
+    )
+    p_wen_el.add_argument("--workdir", default=None, help="Output dir for round artifacts.")
+    p_wen_el.add_argument("--workspace", default=None, help="Path to m0-workspace/v1 JSON.")
+    p_wen_el.add_argument("--wenz", action="append", default=[], help="Prior .wenz file.")
+    p_wen_el.add_argument("--old-law", default=None, help="Superseded law name.")
+    p_wen_el.add_argument("--old-split", type=int, default=None, help="Superseded law split.")
+    p_wen_el.add_argument("--posit", action="append", default=[], help="Prior posit name.")
+    p_wen_el.add_argument(
+        "--receipt", action="append", default=[], help="Prior receipt item=path."
+    )
+    p_wen_el.add_argument("--max-rounds", type=int, default=4)
+    p_wen_el.add_argument("--domain", default=None)
+    p_wen_el.add_argument("--governance-json", default=None)
+    p_wen_el.add_argument("--skin", choices=("zh", "en"), default="zh")
+    p_wen_el.add_argument("--no-bootstrap", action="store_true")
+    p_wen_el.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
 
 
@@ -1003,6 +1039,7 @@ def _cmd_wen(args: argparse.Namespace) -> int:
         "gov-status",
         "gov-step",
         "propose-evolve",
+        "evolve-loop",
     ):
         return _cmd_wen_workbench(args)
 
@@ -1264,6 +1301,90 @@ def _cmd_wen_workbench(args: argparse.Namespace) -> int:
             print(
                 f"[敞镜 · ProposeEvolve | {res['verdict']}] "
                 f"ok={res.get('ok')} | untrusted_source={res.get('untrusted_source')}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        return 0 if res.get("ok") else 2
+
+    if args.wen_command == "evolve-loop":
+        if bool(args.preset) == bool(args.candidates_file):
+            print(
+                "Error: specify exactly one of --preset or --candidates-file",
+                file=sys.stderr,
+            )
+            return 2
+        if args.preset:
+            res = wb.wen_run_evolve_loop_preset(
+                args.preset,
+                workdir=args.workdir,
+                repo_root=repo_root,
+                max_rounds=args.max_rounds,
+            )
+        else:
+            m3p = importlib.import_module("mirror.m3_proposer")
+            raw_cands = (
+                sys.stdin.read()
+                if args.candidates_file == "-"
+                else Path(args.candidates_file).read_text(encoding="utf-8")
+            )
+            parsed_cands = m3p._loads_strict_any_no_float(raw_cands)
+            cands = m3p.load_candidates_payload(parsed_cands)
+            if args.ask_json is not None:
+                ask_raw = (
+                    sys.stdin.read()
+                    if args.ask_json == "-"
+                    else Path(args.ask_json).read_text(encoding="utf-8")
+                )
+                ask_obj = loads_strict_no_float(ask_raw)
+            else:
+                if args.old_law is None or args.old_split is None:
+                    print(
+                        "Error: --candidates-file without --ask-json requires "
+                        "--old-law and --old-split",
+                        file=sys.stderr,
+                    )
+                    return 2
+                ask_obj = wb.wen_ask_file(
+                    law=args.old_law,
+                    split=args.old_split,
+                    wenz_files=args.wenz,
+                    posits=args.posit,
+                    receipts=args.receipt,
+                    domain=args.domain,
+                    workspace=args.workspace,
+                    skin=args.skin,
+                    no_bootstrap=bool(args.no_bootstrap),
+                    repo_root=repo_root,
+                )
+            prior_src = (
+                Path(args.wenz[0]).read_text(encoding="utf-8") if args.wenz else None
+            )
+            res = wb.wen_evolve_loop(
+                args.workspace,
+                ask_obj,
+                cands,
+                max_rounds=args.max_rounds,
+                workdir=args.workdir,
+                old_law=args.old_law,
+                old_split=args.old_split,
+                old_posits=args.posit,
+                old_receipts=args.receipt,
+                wenz_files=args.wenz if args.workspace is None else (),
+                wenz_source=prior_src,
+                domain=args.domain,
+                governance_json=args.governance_json,
+                skin=args.skin,
+                no_bootstrap=bool(args.no_bootstrap),
+                repo_root=repo_root,
+            )
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            loop_inner = res.get("evolve_loop_result") or res
+            print(
+                f"[敞镜 · EvolveLoop | {res['verdict']}] "
+                f"ok={res.get('ok')} | admitted_round={loop_inner.get('admitted_round')} | "
+                f"rejections={loop_inner.get('rejection_count', 0)}"
             )
             if res.get("stderr"):
                 print(res["stderr"].rstrip(), file=sys.stderr)
