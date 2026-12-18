@@ -7,15 +7,15 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `64 jobs` 全通过；阶段末全量 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo` 已在并入前的 `stage1/li-100-closure-20261217` 跑完，合入后按共享机器尺度规则运行聚焦增量复验）：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `67 jobs` 全通过；阶段末全量 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo` 已在并入前的 `stage1/li-100-closure-20261217` 跑完，合入后按共享机器尺度规则运行聚焦增量复验）：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
-| **全库总扫查 (`Dao.Test.Axioms`)** | `8276` core · `138` meta · `1987` analysis · `272` learningZero · `496` learningMathlib · `5529` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
+| **全库总扫查 (`Dao.Test.Axioms`)** | `8555` core · `138` meta · `2055` analysis · `272` learningZero · `496` learningMathlib · `6232` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
 | **Core 严格零公理域 (`CrossModelTransfer`, `DynamicWriteGraph`)** | `168` + `243` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
-| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`625`) · `VerdictKernel` (`1432`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
-| **元索引 (`formatPillarIndex`)** | `217 [pillar]` · `112 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
-| **隔离核 (`core-isolated`)** | `64 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `OperatorGenesis`、`VerdictKernel`、`DynamicWriteGraph`、`DecentralizedPersistence`（`rect-complete`）、`CoGovernance` 桥接与 `SovereignGovernance`（`Item D`）全部合入 `main` 后实测通过 |
+| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `RealHarmSplitBridge` (`133`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`1115`) · `VerdictKernel` (`1432`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
+| **元索引 (`formatPillarIndex`)** | `218 [pillar]` · `112 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
+| **隔离核 (`core-isolated`)** | `67 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `OperatorGenesis`、`VerdictKernel`、`DynamicWriteGraph`、`RealHarmSplitBridge`、`CompoundingLockIn` Part III、`DecentralizedPersistence`（`rect-complete`）、`CoGovernance` 桥接与 `SovereignGovernance`（`Item D` / V5）全部合入 `main` 后实测通过 |
 
 ---
 
@@ -112,4 +112,4 @@
 | **先验永久壁垒** | **验 ⊭**（前缀分裂排斥零误报精确安全证书：[FiniteLog](../../formal/Dao/Core/FiniteLog.lean)）与 **独 ⊭**（动力学不相容价值择一：[Boundaries](../../formal/Dao/Core/Boundaries.lean)） | 约束全仓所有声称边界 |
 | **数学开放问题（Stage-1 扩展已闭环）** | 原留待扩展的两项 Stage-1 数学问题均已证闭：(1) 非全称单元权利（超越 `liftUnivRights`）下的动态单元/状态精确分解（`dynamicCellRectCompatibilityIff`）与双向严格分离（`nonUnivCellRightsSeparateFromStateLift`）；(2) 逐点非空动态矩形闭包（`PointwiseNonemptyDynamicRect` 在显式 `ChoiceSelector` 与有限可判定 `Bool`/`Fin` 下 `#[]` 等价，一般无界动作空间在 Rank-3 `CoGovernance` 经 `classicalPointwiseNonemptyIffDynamicStateRect` `[Classical.choice]` 等价） | 已分别落入 [`DecentralizedPersistence.lean`](../../formal/Dao/Alignment/DecentralizedPersistence.lean)（`#[]`）与 [`CoGovernance.lean`](../../formal/Dao/Alignment/CoGovernance.lean)（Rank-3） |
 | **运行时对应 (`L3`/`L4`)** | `VerdictKernel.lean` 已补齐 `daoli-verdict-wasm` 全微核 Lean 规格与活体 WASM `71/71` 差分一致；剩余《文4》WASM 执行器语句消滴，及从编译后 `rustc`/LLVM WASM32 字节码到 Lean [`Refinement.lean`](../../formal/Dao/Alignment/Refinement.lean)/[`VerdictKernel.lean`](../../formal/Dao/Alignment/VerdictKernel.lean) 的编译器级机器精化证明与外部时钟/验签对接 | 接入 `wen/` 与 `mirror/` 对应层 |
-| **实证与现实校准 (`L8`/`L10`/`L11`)** | `LA4` 对照实验授权、`MIR-RRI` 真实库误报率权衡、`EBS-SNOW-CRAB` 样本外预测及 `Exp D` 运行时实测 | 接入 [`empirical/`](../../empirical/TESTS.md) 与 [`docs/LOOP.md`](../LOOP.md) |
+| **实证与现实校准 (`L5`/`L8`/`L10`/`L11`)** | `RealHarmSplitBridge`（`120` 行 `AD1` 真实执行伤害三纤维 `FiniteLog` + `TimelyObservation` 决前探针桥，严格 `#[]`）与 `CompoundingLockIn` 第三部分（`delayedGatedLockInIff`、边际收益递减二分、`aboveExitThresholdReverts` vs `subThresholdStickyBandInvariant`）已落地；余留外部开源提交 `L5 v2`、`LA4` 对照实验授权、`MIR-RRI` 真实库误报率权衡、`Q4`/`Q5` 实测、`EBS-SNOW-CRAB` 后续与 `PRW-Φ` 伴随裁决 | 接入 [`empirical/`](../../empirical/TESTS.md) 与 [`docs/LOOP.md`](../LOOP.md) |

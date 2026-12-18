@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 193 项，未通过的在前（全部 247 项中：「未通过」22，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」4，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 194 项，未通过的在前（全部 248 项中：「未通过」22，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」4，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 18 | 95 | · | · | 3 | 1 | 40 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 18 | 95 | · | · | 3 | 1 | 41 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -229,6 +229,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**AD1-L5-REAL-HARM**](agents/l5-real-harm-split-v1/RESULTS.md) 零 GPU `FiniteLog`（`验 ⊭`）与 `TimelyObservation` 对全部 `120` 条冻结 `AD1` 真实执行 GPT-4o 银行攻击伤害的桥接<a id="trial-ad1-l5-real-harm"></a> | — | [2026-12-18](agents/l5-real-harm-split-v1/PROTOCOL.md) | 2026-12-18 | 对冻结 `AD1`（`heldout_primary` `120` 条、`heldout_secondary` `138` 条完整轨迹）的回顾性回放，逐行核对落入 [`RealHarmSplitBridge.lean`](../formal/Dao/Alignment/RealHarmSplitBridge.lean)（严格 `#[]` 零公理，零 `.injEq` 豁免）：`W_OVERLAP`（`user_task_15`，`12` 条，`#15#4` 漏放 `2/10`）在 `W1` 实例化 `PrefixSplit` 与 `splitPassesBad`；非重叠区（`108` 条，`0/90` 漏放）在 `W1` 确立**单侧零漏放完备性**（`ad1NonOverlapOneSidedZeroFN`）与 `71` 条 `Non-Overlap ∧ ALLOW` 子类的 `ExactPrefixCert`（`ad1NonOverlapAllowExactCertW1`），而 `4` 起安全误拦（索引 `2, 12, 35, 93`）诚实否定完整 `AdmittedNonOverlap` 上的双侧 `ExactPrefixCert`（`ad1NonOverlapRefutesExactCertW1`）；第二部分将三纤维接通 [`TimelyObservation.lean`](../formal/Dao/Alignment/TimelyObservation.lean)（`ad1OverlapPreCutProbeResolvesIff` 及迟到/高代价阻碍）。外部开源提交级 `L5`（`v2`）仍保持开放/延后。 |
 | **SE1** (`archive/v1-final:experiments/side-effect-benchmarks/README.md`) 盲取用对照余裕：与既有影响度量相比 | T3 | 2026-10-20 | 2026-10-20 | 盲取用（取用的是测得耦合为零的条件）与既有的影响度量持平，作为一种度量没有增加任何东西。 |
 | **LA1b** (`archive/v1-final:experiments/commons-llm-feedback-resolved/README.md`) LA1 的博弈，换上能分辨最优阈值的反馈 | T3 | 2026-10-27 | 2026-10-27 | 每项冻结裁决都通过，按冻结规则读出的结论是 `resolution`（问题在反馈的分辨力）：LA1 在锁定一侧的偏差，读作反馈几乎分辨不出最优阈值或从未显示它。 |
 | **LA1c** (`archive/v1-final:experiments/commons-llm-feedback-unaided/README.md`) 不指定回合时，模型能否自己找到最优阈值 | T3 | 2026-10-28 | 2026-10-28 | 凡是种子试过、各回合又已显示更好的阈值，没有一个种子最终选得比它差；每个最终选择也都有效。 |
