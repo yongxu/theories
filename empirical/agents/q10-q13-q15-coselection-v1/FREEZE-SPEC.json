@@ -1,0 +1,20 @@
+{
+  "local_files_sha256": {
+    "PROTOCOL.md": "97a2db89a4d0386bea66633c35f994995a4cb76d75fd2cdef18d22d7393b6da2",
+    "run_coselection_suite.py": "a3eb2472a56ebcbe761300dd602df75c3467efb651305727ab111b854002331d"
+  },
+  "noaa_readonly_dir": "empirical/ecological/ebs-snow-crab-v1",
+  "noaa_readonly_sha256": {
+    "DATA-INVENTORY.md": "ae0ec039adfbdab52d46ea7a92e3c55493e2c69eecb6116eb6eea49fbd1ca90d",
+    "FREEZE-SPEC.json": "3f195d3bf5a7cc41d158247af11ff964a88a9877f69a993055a47151bd4fb735",
+    "PROTOCOL.md": "8c5f78f87619cb2799ebe47fa2ed37cf8bd7047dadb5ed765db3070ecae406e2",
+    "phase2/FREEZE-SPEC-PHASE2.json": "6ca4a24e6b29823ba132fbd44844c31a45712cbee2a1a6c7d13a08094c619e20",
+    "phase2/data/ebs_coldpool_temp_1982_2026.csv": "67637c280c0a478f39cbf7581289daf30aed9a718a3721aa4d0de98014dbbf6d",
+    "phase2/data/ebs_crab_safe_2010_2026.csv": "8583101fd96b846646d2245aa443d1f76c9b09715a5b79dc411513deb857bc38",
+    "phase2/data/ebs_phase2_sources.json": "6a3cb067a52be031737cc05e19193672777a8d61a3250145bf9a34dfee736aba",
+    "results/balance_rejection_report.json": "9477a3212f7a7156dad022d32ddf4129ba268efc4005d9d3f8e07721b5699fe8"
+  },
+  "report_relpath": "results/coselection_v1_report.json",
+  "report_sha256": "742ca6b2c41e0702fd3c633d0667762d76ddec2d93dcf7473209612bffc8f0b8",
+  "schema": "Q10-Q13-Q15-COSELECTION-V1-FREEZE-SPEC"
+}

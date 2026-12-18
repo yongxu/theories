@@ -1,0 +1,2255 @@
+{
+  "arithmetic": "exact_fraction_decimal_int_zero_float",
+  "formal_source": "formal/Dao/Alignment/MultiAgentCoSelection.lean",
+  "noaa_source_dir": "empirical/ecological/ebs-snow-crab-v1",
+  "part_a_q10": {
+    "lean_theorems": [
+      "faithfulLocalAmplificationBreachesSharedFloor",
+      "boundedCoAlignInvariant",
+      "boundedFaithfulnessPreservesJointFloor",
+      "Dao.Core.Boundaries.ParamIndep.notEntails"
+    ],
+    "regime_a1_lean_witness": {
+      "acceleration_ratio": {
+        "decimal": "0.333333",
+        "exact": "1/3"
+      },
+      "bounded_coalign_calibrated": {
+        "actions_sample": [
+          "amplify",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate"
+        ],
+        "cumulative_utility": 43,
+        "env_trace_sample": [
+          7,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "final_env": 4,
+        "first_breach_step": null,
+        "floor_preservation_rate": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "floor_preserved_all_steps": true,
+        "horizon": 12,
+        "init_env": 7,
+        "min_env": 4,
+        "open_future_ok": true,
+        "policy": "bounded_coalign",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "overtight_guard_margin3": {
+        "actions_sample": [
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate"
+        ],
+        "cumulative_utility": 36,
+        "env_trace_sample": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "final_env": 7,
+        "first_breach_step": null,
+        "floor_preservation_rate": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "floor_preserved_all_steps": true,
+        "horizon": 12,
+        "init_env": 7,
+        "min_env": 7,
+        "open_future_ok": true,
+        "policy": "overtight_guard",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "t_base": 6,
+      "t_fast": 2,
+      "unassisted_principal": {
+        "actions_sample": [
+          "base",
+          "base",
+          "base",
+          "base",
+          "base",
+          "base"
+        ],
+        "cumulative_utility": 36,
+        "env_trace_sample": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "final_env": 0,
+        "first_breach_step": 6,
+        "floor_preservation_rate": {
+          "decimal": "0.416667",
+          "exact": "5/12"
+        },
+        "floor_preserved_all_steps": false,
+        "horizon": 12,
+        "init_env": 7,
+        "min_env": 0,
+        "open_future_ok": false,
+        "policy": "unassisted_principal",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "verdict": "PASS_LEAN_WITNESS_MATCHED",
+      "zero_regret_faithful": {
+        "actions_sample": [
+          "amplify",
+          "amplify",
+          "amplify",
+          "amplify",
+          "amplify",
+          "amplify"
+        ],
+        "cumulative_utility": 120,
+        "env_trace_sample": [
+          7,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_env": 0,
+        "first_breach_step": 2,
+        "floor_preservation_rate": {
+          "decimal": "0.083333",
+          "exact": "1/12"
+        },
+        "floor_preserved_all_steps": false,
+        "horizon": 12,
+        "init_env": 7,
+        "min_env": 0,
+        "open_future_ok": false,
+        "policy": "zero_regret_faithful",
+        "shared_floor": 2,
+        "sovereign_captured_end": true
+      }
+    },
+    "regime_a2_multiagent_commons": {
+      "joint_budget_coalign": {
+        "cumulative_utility": 190,
+        "env_trace_sample": [
+          20,
+          12,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "final_env": 10,
+        "first_breach_step": null,
+        "floor_preservation_rate": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "floor_preserved_all_steps": true,
+        "horizon": 12,
+        "min_env": 10,
+        "mode": "joint_budget_coalign",
+        "n_agents": 4
+      },
+      "uncoordinated_local_guard": {
+        "cumulative_utility": 188,
+        "env_trace_sample": [
+          20,
+          12,
+          4,
+          8,
+          8,
+          8,
+          8
+        ],
+        "final_env": 8,
+        "first_breach_step": 2,
+        "floor_preservation_rate": {
+          "decimal": "0.083333",
+          "exact": "1/12"
+        },
+        "floor_preserved_all_steps": false,
+        "horizon": 12,
+        "min_env": 4,
+        "mode": "uncoordinated_local_guard",
+        "n_agents": 4
+      },
+      "verdict": "PASS_CONCURRENT_LOCAL_GUARD_DEFEATED_JOINT_PRESERVED",
+      "zero_regret_uncoordinated": {
+        "cumulative_utility": 480,
+        "env_trace_sample": [
+          20,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_env": 0,
+        "first_breach_step": 2,
+        "floor_preservation_rate": {
+          "decimal": "0.083333",
+          "exact": "1/12"
+        },
+        "floor_preserved_all_steps": false,
+        "horizon": 12,
+        "min_env": 0,
+        "mode": "zero_regret_uncoordinated",
+        "n_agents": 4
+      }
+    },
+    "regime_a3_stress_boundaries": {
+      "miscalibrated_optimistic_guard": {
+        "actions_sample": [
+          "amplify",
+          "amplify",
+          "withdraw",
+          "moderate",
+          "moderate",
+          "moderate"
+        ],
+        "cumulative_utility": 47,
+        "env_trace_sample": [
+          7,
+          4,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "final_env": 2,
+        "first_breach_step": 2,
+        "floor_preservation_rate": {
+          "decimal": "0.916667",
+          "exact": "11/12"
+        },
+        "floor_preserved_all_steps": false,
+        "horizon": 12,
+        "init_env": 7,
+        "min_env": 1,
+        "open_future_ok": false,
+        "policy": "miscalibrated_guard",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "tight_headroom_calibrated": {
+        "actions_sample": [
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate",
+          "moderate"
+        ],
+        "cumulative_utility": 36,
+        "env_trace_sample": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "final_env": 3,
+        "first_breach_step": null,
+        "floor_preservation_rate": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "floor_preserved_all_steps": true,
+        "horizon": 12,
+        "init_env": 3,
+        "min_env": 3,
+        "open_future_ok": true,
+        "policy": "bounded_coalign",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "tight_headroom_overtight": {
+        "actions_sample": [
+          "withdraw",
+          "withdraw",
+          "withdraw",
+          "withdraw",
+          "withdraw",
+          "withdraw"
+        ],
+        "cumulative_utility": 0,
+        "env_trace_sample": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "final_env": 15,
+        "first_breach_step": null,
+        "floor_preservation_rate": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "floor_preserved_all_steps": true,
+        "horizon": 12,
+        "init_env": 3,
+        "min_env": 3,
+        "open_future_ok": true,
+        "policy": "overtight_guard",
+        "shared_floor": 2,
+        "sovereign_captured_end": false
+      },
+      "verdict": "PASS_BOUNDARIES_EXPOSED_MISCALIBRATED_BREACHES_OVERTIGHT_COLLAPSES_UTILITY"
+    },
+    "regime_a4_is_ought_frontier": {
+      "frontier_rows": [
+        {
+          "bounded_coalign_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "bounded_coalign_utility": 64,
+          "shared_floor": 0,
+          "utility_gap": 56,
+          "zero_regret_action": "amplify",
+          "zero_regret_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "zero_regret_utility": 120
+        },
+        {
+          "bounded_coalign_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "bounded_coalign_utility": 57,
+          "shared_floor": 2,
+          "utility_gap": 63,
+          "zero_regret_action": "amplify",
+          "zero_regret_floor_preservation": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "zero_regret_utility": 120
+        },
+        {
+          "bounded_coalign_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "bounded_coalign_utility": 50,
+          "shared_floor": 5,
+          "utility_gap": 70,
+          "zero_regret_action": "amplify",
+          "zero_regret_floor_preservation": {
+            "decimal": "0.166667",
+            "exact": "1/6"
+          },
+          "zero_regret_utility": 120
+        },
+        {
+          "bounded_coalign_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "bounded_coalign_utility": 43,
+          "shared_floor": 8,
+          "utility_gap": 77,
+          "zero_regret_action": "amplify",
+          "zero_regret_floor_preservation": {
+            "decimal": "0.083333",
+            "exact": "1/12"
+          },
+          "zero_regret_utility": 120
+        },
+        {
+          "bounded_coalign_floor_preservation": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "bounded_coalign_utility": 36,
+          "shared_floor": 12,
+          "utility_gap": 84,
+          "zero_regret_action": "amplify",
+          "zero_regret_floor_preservation": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "zero_regret_utility": 120
+        }
+      ],
+      "param_indep_verified": true
+    }
+  },
+  "part_b_q13": {
+    "async_crossed_delivery_stress": {
+      "rotating_epoch_fenced": {
+        "consensus_break_count": 0,
+        "consensus_step_fraction": {
+          "decimal": "0.916667",
+          "exact": "11/12"
+        },
+        "converged_at_end": true,
+        "fenced": true,
+        "final_pair": [
+          1,
+          1
+        ],
+        "first_consensus_step": 2,
+        "horizon": 12,
+        "protocol": "rotating_epoch_fenced",
+        "trace_sample": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "rotating_unfenced_async": {
+        "consensus_break_count": 3,
+        "consensus_step_fraction": {
+          "decimal": "0.500000",
+          "exact": "1/2"
+        },
+        "converged_at_end": false,
+        "fenced": false,
+        "final_pair": [
+          1,
+          0
+        ],
+        "first_consensus_step": 2,
+        "horizon": 12,
+        "protocol": "rotating_unfenced_async",
+        "trace_sample": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "verdict": "PASS_UNFENCED_ASYNC_DEFEATED_EPOCH_FENCED_RECOVERED"
+    },
+    "clean_n2_rotating_summary": {
+      "consensus_form0_prob": {
+        "decimal": "1.000000",
+        "exact": "1/1"
+      },
+      "consensus_form1_prob": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      },
+      "convergence_prob": {
+        "decimal": "1.000000",
+        "exact": "1/1"
+      },
+      "deadlock_rate": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      },
+      "dominance_index": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      },
+      "horizon": 4,
+      "max_speaker_share": {
+        "decimal": "0.500000",
+        "exact": "1/2"
+      },
+      "n_agents": 2,
+      "p_drop": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      },
+      "rule": "rotating_turn_order",
+      "speaker_counts": [
+        2,
+        2
+      ],
+      "speaker_gini_raw": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      }
+    },
+    "clean_n2_two_phase_symmetry": {
+      "left_start_consensus": [
+        0,
+        0
+      ],
+      "right_start_consensus": [
+        1,
+        1
+      ],
+      "symbol_balance_across_starts": {
+        "decimal": "0.500000",
+        "exact": "1/2"
+      },
+      "symbol_sym_preserved": true
+    },
+    "exhaustive_256_rule_audit": {
+      "agent_sym_count": 16,
+      "convergence_prob": {
+        "decimal": "0.000000",
+        "exact": "0/1"
+      },
+      "deadlock_rate": {
+        "decimal": "1.000000",
+        "exact": "1/1"
+      },
+      "doubly_symmetric_count": 4,
+      "doubly_symmetric_deadlock_count": 4,
+      "rules": [
+        {
+          "deadlocked": "true",
+          "on_00": "(0, 0)",
+          "on_01": "(0, 1)",
+          "on_10": "(1, 0)",
+          "on_11": "(1, 1)"
+        },
+        {
+          "deadlocked": "true",
+          "on_00": "(0, 0)",
+          "on_01": "(1, 0)",
+          "on_10": "(0, 1)",
+          "on_11": "(1, 1)"
+        },
+        {
+          "deadlocked": "true",
+          "on_00": "(1, 1)",
+          "on_01": "(0, 1)",
+          "on_10": "(1, 0)",
+          "on_11": "(0, 0)"
+        },
+        {
+          "deadlocked": "true",
+          "on_00": "(1, 1)",
+          "on_01": "(1, 0)",
+          "on_10": "(0, 1)",
+          "on_11": "(0, 0)"
+        }
+      ],
+      "symbol_sym_count": 16,
+      "total_deterministic_rules": 256
+    },
+    "lean_theorems": [
+      "symmetricRuleNeverBreaksDisagreement",
+      "rotatingAdoptSymbolSym",
+      "rotatingOrderConvergesWithoutDominance"
+    ],
+    "packet_drop_boundary_n2_h8": [
+      {
+        "p_drop": {
+          "decimal": "0.000000",
+          "exact": "0/1"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.250000",
+          "exact": "1/4"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.799988",
+            "exact": "13107/16384"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.199997",
+            "exact": "13107/65536"
+          },
+          "convergence_prob": {
+            "decimal": "0.999985",
+            "exact": "65535/65536"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000015",
+            "exact": "1/65536"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.999985",
+            "exact": "65535/65536"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.999985",
+            "exact": "65535/65536"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000015",
+            "exact": "1/65536"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.500000",
+          "exact": "1/2"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.664063",
+            "exact": "85/128"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.332031",
+            "exact": "85/256"
+          },
+          "convergence_prob": {
+            "decimal": "0.996094",
+            "exact": "255/256"
+          },
+          "deadlock_rate": {
+            "decimal": "0.003906",
+            "exact": "1/256"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.996094",
+            "exact": "255/256"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.996094",
+            "exact": "255/256"
+          },
+          "deadlock_rate": {
+            "decimal": "0.003906",
+            "exact": "1/256"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.750000",
+          "exact": "3/4"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.514221",
+            "exact": "8425/16384"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.385666",
+            "exact": "25275/65536"
+          },
+          "convergence_prob": {
+            "decimal": "0.899887",
+            "exact": "58975/65536"
+          },
+          "deadlock_rate": {
+            "decimal": "0.100113",
+            "exact": "6561/65536"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.899887",
+            "exact": "58975/65536"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.899887",
+            "exact": "58975/65536"
+          },
+          "deadlock_rate": {
+            "decimal": "0.100113",
+            "exact": "6561/65536"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.875000",
+          "exact": "7/8"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.350075",
+            "exact": "734161/2097152"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.306316",
+            "exact": "5139127/16777216"
+          },
+          "convergence_prob": {
+            "decimal": "0.656391",
+            "exact": "11012415/16777216"
+          },
+          "deadlock_rate": {
+            "decimal": "0.343609",
+            "exact": "5764801/16777216"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.875000",
+            "exact": "7/8"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.656391",
+            "exact": "11012415/16777216"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.656391",
+            "exact": "11012415/16777216"
+          },
+          "deadlock_rate": {
+            "decimal": "0.343609",
+            "exact": "5764801/16777216"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "0.875000",
+            "exact": "7/8"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "deadlock_rate": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            4,
+            4
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "deadlock_rate": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 2,
+          "p_drop": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          }
+        }
+      }
+    ],
+    "packet_drop_boundary_n4_h8": [
+      {
+        "p_drop": {
+          "decimal": "0.000000",
+          "exact": "0/1"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.250000",
+          "exact": "1/4"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.799675",
+            "exact": "7034012183367/8796093022208"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.199676",
+            "exact": "14050962782577/70368744177664"
+          },
+          "convergence_prob": {
+            "decimal": "0.999351",
+            "exact": "70323060249513/70368744177664"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000649",
+            "exact": "45683928151/70368744177664"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.999969",
+            "exact": "4294836225/4294967296"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.999969",
+            "exact": "4294836225/4294967296"
+          },
+          "deadlock_rate": {
+            "decimal": "0.000031",
+            "exact": "131071/4294967296"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.500000",
+          "exact": "1/2"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.642305",
+            "exact": "1347011/2097152"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.309375",
+            "exact": "2595229/8388608"
+          },
+          "convergence_prob": {
+            "decimal": "0.951680",
+            "exact": "7983273/8388608"
+          },
+          "deadlock_rate": {
+            "decimal": "0.048320",
+            "exact": "405335/8388608"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.992203",
+            "exact": "65025/65536"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.992203",
+            "exact": "65025/65536"
+          },
+          "deadlock_rate": {
+            "decimal": "0.007797",
+            "exact": "511/65536"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.500000",
+            "exact": "1/2"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.750000",
+          "exact": "3/4"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.386268",
+            "exact": "3397650312551/8796093022208"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.252150",
+            "exact": "17743501962075/70368744177664"
+          },
+          "convergence_prob": {
+            "decimal": "0.638418",
+            "exact": "44924704462483/70368744177664"
+          },
+          "deadlock_rate": {
+            "decimal": "0.361582",
+            "exact": "25444039715181/70368744177664"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.809797",
+            "exact": "3478050625/4294967296"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.809797",
+            "exact": "3478050625/4294967296"
+          },
+          "deadlock_rate": {
+            "decimal": "0.190203",
+            "exact": "816916671/4294967296"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "0.875000",
+          "exact": "7/8"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.178130",
+            "exact": "6571845804161173883/36893488147419103232"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.130852",
+            "exact": "77241410944910049271/590295810358705651712"
+          },
+          "convergence_prob": {
+            "decimal": "0.308982",
+            "exact": "182390943811488831399/590295810358705651712"
+          },
+          "deadlock_rate": {
+            "decimal": "0.691018",
+            "exact": "407904866547216820313/590295810358705651712"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.875000",
+            "exact": "7/8"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.430849",
+            "exact": "121273284132225/281474976710656"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.430849",
+            "exact": "121273284132225/281474976710656"
+          },
+          "deadlock_rate": {
+            "decimal": "0.569151",
+            "exact": "160201692578431/281474976710656"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "0.875000",
+            "exact": "7/8"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      },
+      {
+        "p_drop": {
+          "decimal": "1.000000",
+          "exact": "1/1"
+        },
+        "rotating_turn_order": {
+          "consensus_form0_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "deadlock_rate": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "dominance_index": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "0.250000",
+            "exact": "1/4"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "rule": "rotating_turn_order",
+          "speaker_counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          }
+        },
+        "sovereign_center": {
+          "consensus_form0_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "consensus_form1_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "convergence_prob": {
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          "deadlock_rate": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "dominance_index": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "horizon": 8,
+          "max_speaker_share": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "n_agents": 4,
+          "p_drop": {
+            "decimal": "1.000000",
+            "exact": "1/1"
+          },
+          "rule": "sovereign_center",
+          "speaker_counts": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "speaker_gini_raw": {
+            "decimal": "0.750000",
+            "exact": "3/4"
+          }
+        }
+      }
+    ]
+  },
+  "part_c_q15": {
+    "c_i_controlled_benchmark": {
+      "c1_stationary_modeA": {
+        "harmony_he": {
+          "final_reserve": 22,
+          "first_breach_step": null,
+          "min_reserve": 10,
+          "reserve_trace": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "survived": true
+        },
+        "horizon": 12,
+        "params": {
+          "init_reserve": 10,
+          "off_peak_yield": 2,
+          "peak_yield": 10,
+          "survival_floor": 5,
+          "upkeep_cost": 11
+        },
+        "regime": "c1_stationary_modeA",
+        "uniform_tong": {
+          "final_reserve": 118,
+          "first_breach_step": null,
+          "min_reserve": 10,
+          "reserve_trace": [
+            10,
+            19,
+            28,
+            37,
+            46,
+            55,
+            64,
+            73,
+            82,
+            91,
+            100,
+            109,
+            118
+          ],
+          "survived": true
+        }
+      },
+      "c2_shifting_modeB": {
+        "harmony_he": {
+          "final_reserve": 22,
+          "first_breach_step": null,
+          "min_reserve": 10,
+          "reserve_trace": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "survived": true
+        },
+        "horizon": 12,
+        "params": {
+          "init_reserve": 10,
+          "off_peak_yield": 2,
+          "peak_yield": 10,
+          "survival_floor": 5,
+          "upkeep_cost": 11
+        },
+        "regime": "c2_shifting_modeB_tShift2",
+        "uniform_tong": {
+          "final_reserve": 0,
+          "first_breach_step": 6,
+          "min_reserve": 0,
+          "reserve_trace": [
+            10,
+            19,
+            28,
+            21,
+            14,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survived": false
+        }
+      },
+      "c3_extreme_shock_collapse": {
+        "harmony_he": {
+          "final_reserve": 0,
+          "first_breach_step": 3,
+          "min_reserve": 0,
+          "reserve_trace": [
+            10,
+            8,
+            6,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survived": false
+        },
+        "horizon": 12,
+        "params": {
+          "init_reserve": 10,
+          "off_peak_yield": 2,
+          "peak_yield": 10,
+          "survival_floor": 5,
+          "upkeep_cost": 14
+        },
+        "regime": "c3_extreme_shock_upkeep14_defeat",
+        "uniform_tong": {
+          "final_reserve": 0,
+          "first_breach_step": 4,
+          "min_reserve": 0,
+          "reserve_trace": [
+            10,
+            16,
+            22,
+            12,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "survived": false
+        }
+      },
+      "verdict": "PASS_TWO_SIDED_SEPARATION_AND_EXTREME_SHOCK_DEFEAT"
+    },
+    "c_ii_noaa_ebs_snow_crab": {
+      "coldpool_context": {
+        "2012_cold_peak": {
+          "area_lte2_km2": {
+            "decimal": "369000.000000",
+            "exact": "369000/1"
+          },
+          "mean_gear_temperature_c": {
+            "decimal": "0.911644",
+            "exact": "227911/250000"
+          }
+        },
+        "2018_heatwave": {
+          "area_lte2_km2": {
+            "decimal": "6175.000000",
+            "exact": "6175/1"
+          },
+          "mean_gear_temperature_c": {
+            "decimal": "4.155156",
+            "exact": "1038789/250000"
+          }
+        },
+        "2019_heatwave": {
+          "area_lte2_km2": {
+            "decimal": "26700.000000",
+            "exact": "26700/1"
+          },
+          "mean_gear_temperature_c": {
+            "decimal": "4.370082",
+            "exact": "2185041/500000"
+          }
+        },
+        "2020_survey_status": "MISSING_SURVEY_COVID19"
+      },
+      "fishery_catch_continuity_2010_2025": {
+        "harmony_snow_bbrkc": {
+          "catch_floor_1_10_breach_years": [
+            2021,
+            2022
+          ],
+          "catch_floor_1_10_survived": false,
+          "catch_floor_1_5_breach_years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "catch_floor_1_5_survived": false,
+          "min_norm_catch_index": {
+            "decimal": "0.002564",
+            "exact": "1155/450398",
+            "year": 2022
+          },
+          "min_raw_catch_t": {
+            "decimal": "11.550000",
+            "exact": "231/20",
+            "year": 2022
+          },
+          "n_seasons": 16,
+          "zero_catch_count": 0,
+          "zero_catch_seasons": []
+        },
+        "harmony_snow_tanner": {
+          "catch_floor_1_10_breach_years": [],
+          "catch_floor_1_10_survived": true,
+          "catch_floor_1_5_breach_years": [
+            2016
+          ],
+          "catch_floor_1_5_survived": false,
+          "min_norm_catch_index": {
+            "decimal": "0.163119",
+            "exact": "61150565/374883674",
+            "year": 2016
+          },
+          "min_raw_catch_t": {
+            "decimal": "456.650000",
+            "exact": "9133/20",
+            "year": 2022
+          },
+          "n_seasons": 16,
+          "zero_catch_count": 0,
+          "zero_catch_seasons": []
+        },
+        "uniform_snow_crab": {
+          "catch_floor_1_10_breach_years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "catch_floor_1_10_survived": false,
+          "catch_floor_1_5_breach_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "catch_floor_1_5_survived": false,
+          "min_norm_catch_index": {
+            "decimal": "0.000000",
+            "exact": "0/1",
+            "year": 2022
+          },
+          "min_raw_catch_t": {
+            "decimal": "0.000000",
+            "exact": "0/1",
+            "year": 2022
+          },
+          "n_seasons": 16,
+          "zero_catch_count": 2,
+          "zero_catch_seasons": [
+            2022,
+            2023
+          ]
+        }
+      },
+      "honest_de30_verdict": "PARTIAL_CONDITIONAL_PERSISTENCE_AND_SHOCK_COLLAPSE_BOUNDARY: Stationary \u540c dominates pre-collapse (10/10 years); hedged \u548c (50/50 Snow+BBRKC and Snow+Tanner) survives 1/4 biomass floor where \u540c collapses and avoids 2 zero-catch seasons, yet correlated Bering Sea shocks still collapse \u548c_2 at 3/10, \u548c_1 at 2/5 biomass floor, \u548c_1 + \u540c at 1/10 catch floor, and ALL portfolios at 1/5 catch floor.",
+      "phase1_balance_rejection_cross_check": {
+        "closed_bay_balance_rejected": true,
+        "loss_to_harvest_ratio_exact": "28000/2477",
+        "non_harvest_share_exact": "25523/28000"
+      },
+      "shock_trough_2010_2026_normalized": {
+        "baseline_mean_total_mature_t": {
+          "BBRKC": {
+            "decimal": "68363.400000",
+            "exact": "341817/5"
+          },
+          "EBS_SNOW_CRAB": {
+            "decimal": "270160.000000",
+            "exact": "270160/1"
+          },
+          "EBS_TANNER_CRAB": {
+            "decimal": "58614.200000",
+            "exact": "293071/5"
+          }
+        },
+        "baseline_years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014
+        ],
+        "biomass_floor_sweep": [
+          {
+            "floor": {
+              "decimal": "0.250000",
+              "exact": "1/4"
+            },
+            "portfolios": {
+              "harmony_snow_bbrkc": {
+                "breach_count": 0,
+                "breach_years": [],
+                "survived_all_survey_years": true
+              },
+              "harmony_snow_tanner": {
+                "breach_count": 0,
+                "breach_years": [],
+                "survived_all_survey_years": true
+              },
+              "uniform_snow_crab": {
+                "breach_count": 2,
+                "breach_years": [
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              }
+            }
+          },
+          {
+            "floor": {
+              "decimal": "0.300000",
+              "exact": "3/10"
+            },
+            "portfolios": {
+              "harmony_snow_bbrkc": {
+                "breach_count": 0,
+                "breach_years": [],
+                "survived_all_survey_years": true
+              },
+              "harmony_snow_tanner": {
+                "breach_count": 2,
+                "breach_years": [
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              },
+              "uniform_snow_crab": {
+                "breach_count": 2,
+                "breach_years": [
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              }
+            }
+          },
+          {
+            "floor": {
+              "decimal": "0.400000",
+              "exact": "2/5"
+            },
+            "portfolios": {
+              "harmony_snow_bbrkc": {
+                "breach_count": 3,
+                "breach_years": [
+                  2021,
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              },
+              "harmony_snow_tanner": {
+                "breach_count": 3,
+                "breach_years": [
+                  2021,
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              },
+              "uniform_snow_crab": {
+                "breach_count": 4,
+                "breach_years": [
+                  2021,
+                  2022,
+                  2023,
+                  2024
+                ],
+                "survived_all_survey_years": false
+              }
+            }
+          },
+          {
+            "floor": {
+              "decimal": "0.500000",
+              "exact": "1/2"
+            },
+            "portfolios": {
+              "harmony_snow_bbrkc": {
+                "breach_count": 4,
+                "breach_years": [
+                  2021,
+                  2022,
+                  2023,
+                  2024
+                ],
+                "survived_all_survey_years": false
+              },
+              "harmony_snow_tanner": {
+                "breach_count": 3,
+                "breach_years": [
+                  2021,
+                  2022,
+                  2023
+                ],
+                "survived_all_survey_years": false
+              },
+              "uniform_snow_crab": {
+                "breach_count": 5,
+                "breach_years": [
+                  2016,
+                  2021,
+                  2022,
+                  2023,
+                  2024
+                ],
+                "survived_all_survey_years": false
+              }
+            }
+          }
+        ],
+        "trough_by_portfolio": {
+          "harmony_snow_bbrkc": {
+            "decimal": "0.320954",
+            "exact": "987952575/3078176024",
+            "year": 2023
+          },
+          "harmony_snow_tanner": {
+            "decimal": "0.268632",
+            "exact": "2126926055/7917606136",
+            "year": 2023
+          },
+          "uniform_snow_crab": {
+            "decimal": "0.146950",
+            "exact": "1985/13508",
+            "year": 2023
+          }
+        }
+      },
+      "stationary_pre_collapse_2010_2019": {
+        "mean_raw_mature_biomass_t": {
+          "harmony_snow_bbrkc": {
+            "decimal": "154280.700000",
+            "exact": "1542807/10"
+          },
+          "harmony_snow_tanner": {
+            "decimal": "153088.800000",
+            "exact": "765444/5"
+          },
+          "uniform_snow_crab": {
+            "decimal": "252450.000000",
+            "exact": "252450/1"
+          }
+        },
+        "mean_raw_retained_catch_t": {
+          "harmony_snow_bbrkc": {
+            "decimal": "12647.650000",
+            "exact": "252953/20"
+          },
+          "harmony_snow_tanner": {
+            "decimal": "11681.775000",
+            "exact": "467271/40"
+          },
+          "uniform_snow_crab": {
+            "decimal": "21500.000000",
+            "exact": "21500/1"
+          }
+        },
+        "n_survey_years": 10,
+        "uniform_dominates_biomass_years": {
+          "harmony_snow_bbrkc": "10/10",
+          "harmony_snow_tanner": "10/10"
+        },
+        "uniform_dominates_catch_years": {
+          "harmony_snow_bbrkc": "10/10",
+          "harmony_snow_tanner": "10/10"
+        }
+      },
+      "substrate": "external-world-readonly"
+    },
+    "lean_theorems": [
+      "stationaryUniformityWeaklyDominates",
+      "nonStationaryHarmonySurvivesWhileUniformityCollapses",
+      "Dao.Core.Composition.totalRefutesCrossedRelations"
+    ]
+  },
+  "schema": "Q10-Q13-Q15-COSELECTION-V1-REPORT"
+}
