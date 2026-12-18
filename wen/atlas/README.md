@@ -5,10 +5,10 @@ A Git-native, mechanically verified, offline-browsable **Glyph–Sense–Dynamic
 ## Directory Layout
 
 - [schema.json](schema.json) — JSON Schema (Draft 2020-12) defining all atlas artifacts and enums.
-- [dynamics_catalog.json](dynamics_catalog.json) — 130 orthogonal `Dynamic` entries covering **110/110** leaf `.lean` modules under `formal/Dao/{Core,Analysis,Learning,Alignment}/`, with **533** live-verified public Lean anchors (`zero=95`, `mathlib=35`).
-- `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`).
-- `edges/` — `intra_glyph.json`, `inter_glyph.json`, and `sense_to_dynamic.json`.
-- `compounds.json` — Contrastive compounds (`ordered_ab_ne_ba`, `spanning_dim`, `reduplication`, `idiom_pair`) and classical specimens (`SPEC-##`).
+- [dynamics_catalog.json](dynamics_catalog.json) — 130 orthogonal `Dynamic` entries covering **110/110** leaf `.lean` modules under `formal/Dao/{Core,Analysis,Learning,Alignment}/`, with **533** live-verified public Lean anchors (`zero=95`, `mathlib=35`; plus 40 verified specimen anchors = **573/573** total anchor checks). **125** mapped, **5** `unmapped_yet` (low-level Wasm binary/ULEB codecs `D-ALN-029..033`, left unmapped rather than forcing artificial classical glyphs).
+- `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`) totaling **195** glyphs and **756** senses.
+- `edges/` — `intra_glyph.json` (**704** edges, incl. **120** `conflation_hazard`), `inter_glyph.json` (**178** edges, incl. **65** cross-family / **32** cross-shard-group), and `sense_to_dynamic.json` (**362** mappings). Intra-glyph pair classification: `GREEN=698`, `YELLOW=509`, `RED=6` (all resolved).
+- `compounds.json` — **42** curated compounds (`ordered_ab_ne_ba`: 16, `spanning_dim`: 12, `reduplication`: 6, `idiom_pair`: 8) and **10** classical specimens (`SPEC-01`–`SPEC-10`).
 - [scripts/atlas_tool.py](scripts/atlas_tool.py) — Stdlib-only CLI validator, query tool, and deterministic renderer (safe under `python3 -B -O`).
 - [tests/test_atlas.py](tests/test_atlas.py) — Focused stdlib `unittest` suite covering positive checks and negative gate tests.
 - `views/` — Deterministically generated views (no timestamps, zero external URLs):

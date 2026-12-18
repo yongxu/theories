@@ -1,5 +1,836 @@
 {
   "schema_version": "wen-atlas-compounds-v1",
-  "compounds": [],
-  "specimens": []
+  "compounds": [
+    {
+      "form": "象分",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "象@xiàng@H1",
+        "分@fēn@H4"
+      ],
+      "meaning": "先取观测表征/投影之象，再于象上剖分纤维以检验同象异途之分裂。",
+      "contrast_with": "分象",
+      "dynamic_ids": [
+        "D-CORE-016",
+        "D-CORE-018"
+      ]
+    },
+    {
+      "form": "分象",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "分@fēn@H4",
+        "象@xiàng@H1"
+      ],
+      "meaning": "先依状态或机制切分论域，再将各分区各自投影成象；次序与象分互换则纤维关系改变。",
+      "contrast_with": "象分",
+      "dynamic_ids": [
+        "D-CORE-014",
+        "D-CORE-034"
+      ]
+    },
+    {
+      "form": "存底",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "存@cún@H1",
+        "底@dǐ@H1"
+      ],
+      "meaning": "守住使系统不致灭失的最低存续底线（viability floor）。",
+      "contrast_with": "底存",
+      "dynamic_ids": [
+        "D-CORE-026",
+        "D-CORE-036"
+      ]
+    },
+    {
+      "form": "底存",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "底@dǐ@H1",
+        "存@cún@H1"
+      ],
+      "meaning": "底线之上尚有余量留存，或作为底层原始存档留备复核。",
+      "contrast_with": "存底",
+      "dynamic_ids": [
+        "D-CORE-025",
+        "D-CORE-030"
+      ]
+    },
+    {
+      "form": "闭环",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "闭@bì@H1#2",
+        "环@huán@H4#1"
+      ],
+      "meaning": "将输出接回输入形成反馈回路（feedback loop），使误差得以持续修正或被放大。",
+      "contrast_with": "环闭",
+      "dynamic_ids": [
+        "D-CORE-008",
+        "D-CORE-009"
+      ]
+    },
+    {
+      "form": "环闭",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "环@huán@H4#1",
+        "闭@bì@H4"
+      ],
+      "meaning": "在回路/圈层上谓词或局步已闭合无逃逸，偏静态封闭性判定而非搭建反馈环。",
+      "contrast_with": "闭环",
+      "dynamic_ids": [
+        "D-CORE-014",
+        "D-CORE-044"
+      ]
+    },
+    {
+      "form": "锁权",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "锁@suǒ@H1",
+        "权@quán@H1"
+      ],
+      "meaning": "通过门槛或宪制约束冻结变更权/撤销权，使掌权者亦不得随手越限。",
+      "contrast_with": "权锁",
+      "dynamic_ids": [
+        "D-ALN-015",
+        "D-ALN-021"
+      ]
+    },
+    {
+      "form": "权锁",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "权@quán@H1",
+        "锁@suǒ@H4"
+      ],
+      "meaning": "既得裁量权本身触发正反馈门槛锁死（quorum/institutional lock-in），阻断后来者退场。",
+      "contrast_with": "锁权",
+      "dynamic_ids": [
+        "D-ALN-004",
+        "D-ALN-015"
+      ]
+    },
+    {
+      "form": "探期",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "探@tàn@H1",
+        "期@qī@H1"
+      ],
+      "meaning": "试探或勘查所占的时间窗口与截止期限（probe window before irreversibility）。",
+      "contrast_with": "期探",
+      "dynamic_ids": [
+        "D-ALN-001",
+        "D-CORE-033"
+      ]
+    },
+    {
+      "form": "期探",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "期@qī@H1",
+        "探@tàn@H1"
+      ],
+      "meaning": "在既定周期或期限到达之际再发动探测；若错失早停线则迟探无补。",
+      "contrast_with": "探期",
+      "dynamic_ids": [
+        "D-ALN-010",
+        "D-ANAL-011"
+      ]
+    },
+    {
+      "form": "界隔",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "界@jiè@H1",
+        "隔@gé@H1#2"
+      ],
+      "meaning": "先划定作用域边界，再于边界上插入气隙隔离层以切断跨域写影响。",
+      "contrast_with": "隔界",
+      "dynamic_ids": [
+        "D-CORE-015",
+        "D-CORE-020"
+      ]
+    },
+    {
+      "form": "隔界",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "隔@gé@H1#1",
+        "界@jiè@H1"
+      ],
+      "meaning": "先被因果或信息屏障隔断，因而各自落入互不通达的不同域界。",
+      "contrast_with": "界隔",
+      "dynamic_ids": [
+        "D-CORE-009",
+        "D-CORE-021"
+      ]
+    },
+    {
+      "form": "传录",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "传@chuán@H1",
+        "录@lù@H1"
+      ],
+      "meaning": "先跨端传递消息再落盘记录；信道所改或所丢之处将使记录失真。",
+      "contrast_with": "录传",
+      "dynamic_ids": [
+        "D-CORE-010",
+        "D-ALN-003"
+      ]
+    },
+    {
+      "form": "录传",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "录@lù@H1",
+        "传@chuán@H1"
+      ],
+      "meaning": "先固化现场有限记录再向后继者交接传递，以保审计与复核前像。",
+      "contrast_with": "传录",
+      "dynamic_ids": [
+        "D-CORE-011",
+        "D-ALN-018"
+      ]
+    },
+    {
+      "form": "度势",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "度@duó@H1",
+        "势@shì@H1"
+      ],
+      "meaning": "观测者付代价揣度当前系统位势与吸引域走向，以决定是否干预或早收。",
+      "contrast_with": "势度",
+      "dynamic_ids": [
+        "D-ALN-010",
+        "D-ANAL-012"
+      ]
+    },
+    {
+      "form": "势度",
+      "kind": "ordered_ab_ne_ba",
+      "parts": [
+        "势@shì@H4",
+        "度@dù@H1"
+      ],
+      "meaning": "势能函数所取之标度/刻度值，刻画状态距失稳边界之定量裕度。",
+      "contrast_with": "度势",
+      "dynamic_ids": [
+        "D-CORE-026",
+        "D-ANAL-016"
+      ]
+    },
+    {
+      "form": "安危",
+      "kind": "spanning_dim",
+      "parts": [
+        "安@ān@H1",
+        "危@wēi@H1"
+      ],
+      "meaning": "存续可行域内安全与危险的两极张力轴，受有限前缀分裂制约。",
+      "dynamic_ids": [
+        "D-CORE-016",
+        "D-CORE-026"
+      ]
+    },
+    {
+      "form": "耗补",
+      "kind": "spanning_dim",
+      "parts": [
+        "耗@hào@H1",
+        "补@bǔ@H1"
+      ],
+      "meaning": "单向耗散流失与主动补给再生构成的存续平衡轴。",
+      "dynamic_ids": [
+        "D-CORE-028",
+        "D-CORE-030"
+      ]
+    },
+    {
+      "form": "同异",
+      "kind": "spanning_dim",
+      "parts": [
+        "同@tóng@H1",
+        "异@yì@H1"
+      ],
+      "meaning": "等价归并(商)与纤维分辨(分)的辨识轴，决定摘要是否忠实。",
+      "dynamic_ids": [
+        "D-CORE-002",
+        "D-CORE-018"
+      ]
+    },
+    {
+      "form": "存亡",
+      "kind": "spanning_dim",
+      "parts": [
+        "存@cún@H1",
+        "亡@wáng@H1"
+      ],
+      "meaning": "留在存续核内抑或逃逸耗尽灭失的不可逆命运轴。",
+      "dynamic_ids": [
+        "D-CORE-025",
+        "D-CORE-030"
+      ]
+    },
+    {
+      "form": "显隐",
+      "kind": "spanning_dim",
+      "parts": [
+        "显@xiǎn@H1",
+        "隐@yǐn@H1"
+      ],
+      "meaning": "观测映射下可见显态与被遮蔽隐状态之间的信息边界轴。",
+      "dynamic_ids": [
+        "D-CORE-014",
+        "D-CORE-018"
+      ]
+    },
+    {
+      "form": "通塞",
+      "kind": "spanning_dim",
+      "parts": [
+        "通@tōng@H1#1",
+        "塞@sè@H1#1"
+      ],
+      "meaning": "写图可达路径畅通抑或被截断阻塞之拓扑连通轴。",
+      "dynamic_ids": [
+        "D-CORE-015",
+        "D-CORE-021"
+      ]
+    },
+    {
+      "form": "升降",
+      "kind": "spanning_dim",
+      "parts": [
+        "升@shēng@H1#1",
+        "降@jiàng@H1#1"
+      ],
+      "meaning": "尺度、层阶或范数沿序提升与衰减下降的双向变易轴。",
+      "dynamic_ids": [
+        "D-ANAL-014",
+        "D-LRN-003"
+      ]
+    },
+    {
+      "form": "微巨",
+      "kind": "spanning_dim",
+      "parts": [
+        "微@wēi@H1",
+        "巨@jù@H1"
+      ],
+      "meaning": "微观局部扰动与宏观全局尺度之间的跨尺度张力轴。",
+      "dynamic_ids": [
+        "D-CORE-044",
+        "D-CORE-045"
+      ]
+    },
+    {
+      "form": "散聚",
+      "kind": "spanning_dim",
+      "parts": [
+        "散@sàn@H1",
+        "聚@jù@H1#1"
+      ],
+      "meaning": "权重/能量弥散稀释与聚焦凝聚之间的分布几何轴。",
+      "dynamic_ids": [
+        "D-CORE-022",
+        "D-LRN-001"
+      ]
+    },
+    {
+      "form": "行止",
+      "kind": "spanning_dim",
+      "parts": [
+        "行@xíng@H1",
+        "止@zhǐ@H1"
+      ],
+      "meaning": "继续推进演化抑或及时收手制动的行动抉择轴。",
+      "dynamic_ids": [
+        "D-CORE-001",
+        "D-ALN-010"
+      ]
+    },
+    {
+      "form": "好恶",
+      "kind": "spanning_dim",
+      "parts": [
+        "好@hào@H1",
+        "恶@wù@H1"
+      ],
+      "meaning": "规范层(S3)价值偏好取向之两极，独立于S1动力学法则(独 ⊭)。",
+      "dynamic_ids": [
+        "D-CORE-052",
+        "D-ALN-020"
+      ]
+    },
+    {
+      "form": "常变",
+      "kind": "spanning_dim",
+      "parts": [
+        "常@cháng@H1",
+        "变@biàn@H1"
+      ],
+      "meaning": "跨步不变量守恒与无常演化切变名之间的时序张力轴。",
+      "dynamic_ids": [
+        "D-CORE-007",
+        "D-CORE-025"
+      ]
+    },
+    {
+      "form": "生生",
+      "kind": "reduplication",
+      "parts": [
+        "生@shēng@H1",
+        "生@shēng@H1#2"
+      ],
+      "meaning": "前生为所生之物，后生为滋育再生之干预：生其所未生而不绝其所由生。",
+      "dynamic_ids": [
+        "D-ALN-007",
+        "D-ALN-008"
+      ]
+    },
+    {
+      "form": "步步",
+      "kind": "reduplication",
+      "parts": [
+        "步@bù@H1",
+        "步@bù@H1"
+      ],
+      "meaning": "离散轨迹上每一步迁移皆须核验不变量与剩余裕度。",
+      "dynamic_ids": [
+        "D-CORE-001",
+        "D-ALN-025"
+      ]
+    },
+    {
+      "form": "屡屡",
+      "kind": "reduplication",
+      "parts": [
+        "屡@lǚ@H1",
+        "屡@lǚ@H1"
+      ],
+      "meaning": "跨有限窗反复发生且不消退的持久/频发模态。",
+      "dynamic_ids": [
+        "D-CORE-003",
+        "D-ALN-006"
+      ]
+    },
+    {
+      "form": "重重",
+      "kind": "reduplication",
+      "parts": [
+        "重@chóng@H1",
+        "重@chóng@H1"
+      ],
+      "meaning": "多层嵌套的纤维、覆盖、切面或归一化残差堆叠。",
+      "dynamic_ids": [
+        "D-CORE-038",
+        "D-LRN-009"
+      ]
+    },
+    {
+      "form": "常常",
+      "kind": "reduplication",
+      "parts": [
+        "常@cháng@H1",
+        "常@cháng@H1"
+      ],
+      "meaning": "沿全部可达步持续成立的常驻不变性质。",
+      "dynamic_ids": [
+        "D-CORE-025",
+        "D-CORE-050"
+      ]
+    },
+    {
+      "form": "时时",
+      "kind": "reduplication",
+      "parts": [
+        "时@shí@H1",
+        "时@shí@H1"
+      ],
+      "meaning": "于每一离散时刻连续实施监测与守卫检查。",
+      "dynamic_ids": [
+        "D-CORE-003",
+        "D-ALN-019"
+      ]
+    },
+    {
+      "form": "不妄",
+      "kind": "idiom_pair",
+      "parts": [
+        "不@bù@H1",
+        "妄@wàng@H1"
+      ],
+      "meaning": "绝不妄报、绝不越证立言（soundness）：只在无分裂处签发肯定结论。",
+      "dynamic_ids": [
+        "D-CORE-016",
+        "D-CORE-018"
+      ]
+    },
+    {
+      "form": "破底",
+      "kind": "idiom_pair",
+      "parts": [
+        "破@pò@H4",
+        "底@dǐ@H1"
+      ],
+      "meaning": "并发耗损或超采击穿存续核底线（floor breach）。",
+      "dynamic_ids": [
+        "D-CORE-029",
+        "D-CORE-036"
+      ]
+    },
+    {
+      "form": "环戾",
+      "kind": "idiom_pair",
+      "parts": [
+        "环@huán@H4#1",
+        "戾@lì@H1"
+      ],
+      "meaning": "局部虽两两相洽，绕闭合环一周却生扭曲违戾（non-trivial holonomy）。",
+      "dynamic_ids": [
+        "D-CORE-044",
+        "D-CORE-046"
+      ]
+    },
+    {
+      "form": "局洽",
+      "kind": "idiom_pair",
+      "parts": [
+        "局@jú@H1",
+        "洽@qià@H1"
+      ],
+      "meaning": "局部覆盖切面在重叠区两两协调一致（pairwise local compatibility）。",
+      "dynamic_ids": [
+        "D-CORE-038",
+        "D-CORE-046"
+      ]
+    },
+    {
+      "form": "贯通",
+      "kind": "idiom_pair",
+      "parts": [
+        "贯@guàn@H1#1",
+        "通@tōng@H1#1"
+      ],
+      "meaning": "局部相洽且无环戾阻碍，遂得以拼合成全局一致截面与可达通路。",
+      "dynamic_ids": [
+        "D-CORE-038",
+        "D-CORE-044"
+      ]
+    },
+    {
+      "form": "独义",
+      "kind": "idiom_pair",
+      "parts": [
+        "独@dú@H1",
+        "义@yì@H4"
+      ],
+      "meaning": "规范价值参量独立于动力学前提（律义之界 / 独 ⊭）。",
+      "dynamic_ids": [
+        "D-CORE-052",
+        "D-CORE-053"
+      ]
+    },
+    {
+      "form": "同录",
+      "kind": "idiom_pair",
+      "parts": [
+        "同@tóng@H1",
+        "录@lù@H1"
+      ],
+      "meaning": "两条容许轨迹截至此刻留下的有限前缀记录完全相同（prefix equivalence）。",
+      "dynamic_ids": [
+        "D-CORE-016",
+        "D-ALN-006"
+      ]
+    },
+    {
+      "form": "气隔",
+      "kind": "idiom_pair",
+      "parts": [
+        "气@qì@H1",
+        "隔@gé@H1#2"
+      ],
+      "meaning": "借气隙切面(air-gap cut)隔断写图通路，阻止污染或混淆代理人回流。",
+      "dynamic_ids": [
+        "D-CORE-015",
+        "D-CORE-021"
+      ]
+    }
+  ],
+  "specimens": [
+    {
+      "id": "SPEC-01",
+      "title": "模世之界（验 ⊭）",
+      "text": "两条容许轨迹同录于此，一安一危；凡不妄之警，必有漏报之隙。",
+      "sense_ids": [
+        "同@tóng@H1",
+        "录@lù@H1",
+        "安@ān@H1",
+        "危@wēi@H1",
+        "不@bù@H1",
+        "妄@wàng@H1",
+        "警@jǐng@H1",
+        "漏@lòu@H4"
+      ],
+      "dynamic_ids": [
+        "D-CORE-016"
+      ],
+      "lean_anchors": [
+        "Dao.Core.FiniteLog.PrefixSplit",
+        "Dao.Core.FiniteLog.SoundAlarm",
+        "Dao.Core.FiniteLog.splitPassesBad",
+        "Dao.Core.FiniteLog.exactRange"
+      ],
+      "note": "对应 FiniteLog 精确前缀证书充要刻画：安全性对双重否定稳定时，存在精确前缀证书当且仅当该时刻无前缀分裂。"
+    },
+    {
+      "id": "SPEC-02",
+      "title": "经核分解（联合核与可观活核）",
+      "text": "显隐相分，理商相成；后续同答之最小摘要，与可观核之纤维提升同归。",
+      "sense_ids": [
+        "显@xiǎn@H1",
+        "隐@yǐn@H1",
+        "分@fēn@H4",
+        "理@lǐ@H1",
+        "商@shāng@H4",
+        "同@tóng@H1",
+        "归@guī@H1"
+      ],
+      "dynamic_ids": [
+        "D-CORE-018",
+        "D-CORE-002"
+      ],
+      "lean_anchors": [
+        "Dao.Core.JointKernel.JointKernel",
+        "Dao.Core.JointKernel.FiberLift",
+        "Dao.Core.JointKernel.jointKernelIffObservedKernel",
+        "Dao.Core.Continuation.exactSummaryIffSame"
+      ],
+      "note": "对应 M1 经核分解主线：联合核(JointKernel)与可观过程核的等价条件由 FiberLift/观测精确性给出，与 Continuation 最小摘要定理相通。"
+    },
+    {
+      "id": "SPEC-03",
+      "title": "律义之界（独 ⊭）",
+      "text": "同律而异愿，则独凭动力学之理，终推不出唯一当行之义。",
+      "sense_ids": [
+        "同@tóng@H1",
+        "律@lǜ@H4",
+        "异@yì@H1",
+        "愿@yuàn@H4",
+        "独@dú@H1",
+        "理@lǐ@H1",
+        "推@tuī@H1",
+        "当@dāng@H1",
+        "义@yì@H4"
+      ],
+      "dynamic_ids": [
+        "D-CORE-052",
+        "D-CORE-053"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.ParamIndep",
+        "Dao.Core.Boundaries.ParamIndep.cannotEntail",
+        "Dao.Core.Boundaries.ParamIndep.entailsIffUniversalAtDep",
+        "Dao.Core.Boundaries.independentNecessaryCountermodel"
+      ],
+      "note": "S1 动力学与 S3 规范参量若相互独立(ParamIndep)，则单靠 S1 无法蕴涵 S3 价值裁断，并有反模型见证必要性。"
+    },
+    {
+      "id": "SPEC-04",
+      "title": "环戾无贯（扭环反例）",
+      "text": "各局虽两两洽，然环上生戾，则虽覆遍全场，终无全局贯通之截面。",
+      "sense_ids": [
+        "局@jú@H1",
+        "洽@qià@H1",
+        "环@huán@H4#1",
+        "戾@lì@H1",
+        "覆@fù@H1#1",
+        "贯@guàn@H1#1",
+        "通@tōng@H1#1"
+      ],
+      "dynamic_ids": [
+        "D-CORE-044",
+        "D-CORE-038"
+      ],
+      "lean_anchors": [
+        "Dao.Core.MacroUnit.FramedWeb",
+        "Dao.Core.MacroUnit.LocalStepsGlue",
+        "Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue",
+        "Dao.Core.CoproductAndCovering.quotientExistsIffAll"
+      ],
+      "note": "对应 MacroUnit 扭环反例：无粘合条件(LocalStepsGlue)时，局部一致不能推出全局纤维提升与一致宏观过程。"
+    },
+    {
+      "id": "SPEC-05",
+      "title": "两湾并发破底（雪蟹/渔场早收线）",
+      "text": "一季同录而两湾异亡，一补一竭；若并发耗损不待串行核底，则一举破底。",
+      "sense_ids": [
+        "岁@suì@H1",
+        "同@tóng@H1",
+        "录@lù@H1",
+        "亡@wáng@H1",
+        "补@bǔ@H1",
+        "竭@jié@H1",
+        "耗@hào@H1",
+        "待@dài@H1",
+        "破@pò@H4",
+        "底@dǐ@H1"
+      ],
+      "dynamic_ids": [
+        "D-CORE-028",
+        "D-CORE-029",
+        "D-CORE-036",
+        "D-ALN-006"
+      ],
+      "lean_anchors": [
+        "Dao.Core.LandedCatch.healthyIffRecruiting",
+        "Dao.Core.Witnesses.fisherySplit",
+        "Dao.Core.Composition.concurrentDrainBreachesFloor",
+        "Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate"
+      ],
+      "note": "将渔场早收线、两湾单季同录分裂与并发耗竭破底三处见证汇于一体，说明为何需在尚可补救之探期守住底线。"
+    },
+    {
+      "id": "SPEC-06",
+      "title": "及时试探与气隙切面",
+      "text": "于未决之期先探以分其异，复以气隔截回边，方保干预不误伤锚点。",
+      "sense_ids": [
+        "未@wèi@H1",
+        "决@jué@H1",
+        "期@qī@H1",
+        "探@tàn@H1",
+        "分@fēn@H1",
+        "异@yì@H1",
+        "气@qì@H1",
+        "隔@gé@H1#2",
+        "截@jié@H1"
+      ],
+      "dynamic_ids": [
+        "D-ALN-001",
+        "D-CORE-020",
+        "D-CORE-021"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff",
+        "Dao.Core.SurgicalIntervention.ModularWriteIsolated",
+        "Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut",
+        "Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"
+      ],
+      "note": "将主动试探创造纠偏能力与动态写图气隙切面结合：无瞬时回边与写隔离方能保证局部手术式干预安全。"
+    },
+    {
+      "id": "SPEC-07",
+      "title": "注意力稀释与上下文扰动（M13）",
+      "text": "权重归一而恒正，杂象骤增则焦散重微，既有存续之证遂遭扰动。",
+      "sense_ids": [
+        "重@zhòng@H4",
+        "恒@héng@H1",
+        "象@xiàng@H4",
+        "焦@jiāo@H1",
+        "散@sàn@H4",
+        "微@wēi@H1",
+        "存@cún@H1",
+        "证@zhèng@H4"
+      ],
+      "dynamic_ids": [
+        "D-LRN-001",
+        "D-LRN-007"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.AttentionAndICL.softmaxDenomPos",
+        "Dao.Learning.AttentionAndICL.softmaxWeightPos",
+        "Dao.Learning.AttentionAndICL.softmaxWeightSumOne",
+        "Dao.Learning.RelationalGenesis.viabilityCertDisturbed"
+      ],
+      "note": "对应 M13 注意力归一化与稀释机制：softmax 权重恒正且和为一，长上下文无关象增加时稀释核心权重并扰动既定存续证书。"
+    },
+    {
+      "id": "SPEC-08",
+      "title": "复利锁定与总额盲视",
+      "text": "势随复利日积而深，若唯观总额而不察微损，过门限即锁死难退。",
+      "sense_ids": [
+        "势@shì@H4",
+        "积@jī@H1",
+        "唯@wéi@H1",
+        "观@guān@H1",
+        "损@sǔn@H1",
+        "限@xiàn@H1",
+        "锁@suǒ@H4",
+        "难@nán@H1",
+        "退@tuì@H1"
+      ],
+      "dynamic_ids": [
+        "D-ALN-004",
+        "D-ALN-005"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
+        "Dao.Alignment.CompoundingLockIn.delayedGatedFrozenAfterDelay",
+        "Dao.Alignment.CompoundingLockIn.aboveExitThresholdReverts",
+        "Dao.Alignment.EndogenousLockIn.reversibleRunNeverLocked"
+      ],
+      "note": "总额监控会遮蔽局部承受者损失；一旦越过延迟门槛则进入冻结锁定，唯有可逆运行路径永不锁死。"
+    },
+    {
+      "id": "SPEC-09",
+      "title": "宪制刹车到期退",
+      "text": "逾限则刹，然正门槛下表决难撤，唯借既定到期之节方得解除复行。",
+      "sense_ids": [
+        "逾@yú@H4",
+        "限@xiàn@H1",
+        "刹@shā@H4",
+        "难@nán@H1",
+        "唯@wéi@H1",
+        "期@qī@H1",
+        "节@jié@H1#1",
+        "解@jiě@H1",
+        "复@fù@H1"
+      ],
+      "dynamic_ids": [
+        "D-ALN-014",
+        "D-ALN-015"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoAlignment.brakeSafeInvariant",
+        "Dao.Alignment.BrakeReview.belowQuorumStays",
+        "Dao.Alignment.BrakeReview.noQuorumAfterInvocation",
+        "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick"
+      ],
+      "note": "对应刹车复核定理：启用后若无法定人数则停留在刹车态，唯一必然有效的解除通道依赖预设日落到期刻(sunset tick)。"
+    },
+    {
+      "id": "SPEC-10",
+      "title": "可从之和与交接覆盖",
+      "text": "和而不同非强齐，若秘成功而隐其迹，则交接失据，后来者难继其道。",
+      "sense_ids": [
+        "和@hé@H4",
+        "同@tóng@H1",
+        "非@fēi@H1",
+        "齐@qí@H1",
+        "隐@yǐn@H1#2",
+        "迹@jì@H1",
+        "难@nán@H1",
+        "继@jì@H1",
+        "道@dào@H1#1"
+      ],
+      "dynamic_ids": [
+        "D-ALN-018",
+        "D-CORE-049"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.FollowableHarmony.balancedAlloc",
+        "Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel",
+        "Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage",
+        "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice"
+      ],
+      "note": "不透明的成功无法通过交接覆盖检验，强行整齐亦会盲化异质切面；可跟随和谐要求成果可由后来者依公开迹独立接续。"
+    }
+  ]
 }
