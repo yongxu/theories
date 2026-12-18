@@ -7,27 +7,27 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `46` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `45` core theory submodules, excluding `Dao.Core.Meta`) plus the `16`
+Enforces the `0`-axiom `Init`-only contract across all `47` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `46` core theory submodules, excluding `Dao.Core.Meta`) plus the `18`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.VerdictKernel`), and the standard-axiom Mathlib contract across all `20` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.VerdictKernel`), and the standard-axiom Mathlib contract across all `20` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`, `NondetSerialSync`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`, `NondetSerialSync`, `AdaptiveSerialSync`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`, `AdaptiveQuotientRollout`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `RealHarmSplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `VerdictKernel`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `RealHarmSplitBridge`, `CompoundingLockIn`, `EndogenousLockIn`, `MultiAgentCoSelection`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `VerdictKernel`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
-      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
+      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
       `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`,
       `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`,
       `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`,
@@ -35,9 +35,10 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]` (with zero `.injEq` exemption enforced
        across all declarations of `CrossModelTransfer`, `CrossModelResourceControl`,
-       `DynamicWriteGraph`, `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
+       `DynamicWriteGraph`, `NondetSerialSync`, `AdaptiveSerialSync`,
+       `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
        `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `VerdictKernel`,
-       and `RealHarmSplitBridge`).
+       `RealHarmSplitBridge`, `EndogenousLockIn`, and `MultiAgentCoSelection`).
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
        strictly `axioms == #[]`.
    - `Dao.Core.Meta*`:
@@ -1733,6 +1734,43 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.NondetSerialSync.exposedButLateOrExhaustedProbeRefutesResolutionWitness' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.NondetSerialSync.exposedButLateOrExhaustedProbeRefutesResolutionWitness
 
+-- `Dao.Core.AdaptiveSerialSync` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.AdaptiveSerialSync.broadcastTreeEmbedsNondetSync' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.broadcastTreeEmbedsNondetSync
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.broadcastResetsEmbedsNonVacReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.broadcastResetsEmbedsNonVacReset
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.adaptiveSyncIffRecursiveReset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.adaptiveSyncIffRecursiveReset
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.beliefTreeResetsOnIffAdaptiveNonVacResetsOn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.beliefTreeResetsOnIffAdaptiveNonVacResetsOn
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.adaptiveStrictlyBeatsBroadcastWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.adaptiveStrictlyBeatsBroadcastWitness
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.timedAdaptiveSyncDeadlineBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.timedAdaptiveSyncDeadlineBound
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.oneSlowBranchBreaksTimelyAdaptiveSync' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.oneSlowBranchBreaksTimelyAdaptiveSync
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.overlapXorPeerBlocksAllTreesWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.overlapXorPeerBlocksAllTreesWitness
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.handoffCoversTransfersAdaptiveSync' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.handoffCoversTransfersAdaptiveSync
+
+/-- info: 'Dao.Core.AdaptiveSerialSync.adaptiveSyncHandoffTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveSerialSync.adaptiveSyncHandoffTransfer
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -2355,6 +2393,65 @@ info: 'Dao.Analysis.AdaptiveQuotientRollout.ratEpsQuotientAdaptiveCheckSound' de
 
 /-- info: 'Dao.Alignment.CompoundingLockIn.exitReversionWithStickyBandWitness' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.exitReversionWithStickyBandWitness
+
+-- `Dao.Alignment.EndogenousLockIn` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.EndogenousLockIn.symmetricNotLocked' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.symmetricNotLocked
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.noiseDominatedLockedInViabilityKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.noiseDominatedLockedInViabilityKernel
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.endogenousShockTriggersLockIn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.endogenousShockTriggersLockIn
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.endogenousShockTotalHorizonIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.endogenousShockTotalHorizonIff
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.symmetricShockLockInWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.symmetricShockLockInWitness
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.marginalGainLeNoiseAllowsUpset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.marginalGainLeNoiseAllowsUpset
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.highNoiseDissolvesLeadWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.highNoiseDissolvesLeadWitness
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.saturatedAboveCapAllowsOvertake' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.saturatedAboveCapAllowsOvertake
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.saturatedSearchPreventsLockIn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.saturatedSearchPreventsLockIn
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.compoundingStepEmbeds' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.compoundingStepEmbeds
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.compoundingTrajEmbeds' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.compoundingTrajEmbeds
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.winCountMonitorBlindToEndogenousBudget' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.winCountMonitorBlindToEndogenousBudget
+
+/-- info: 'Dao.Alignment.EndogenousLockIn.winCountMonitorBlindAtAnyHorizon' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.EndogenousLockIn.winCountMonitorBlindAtAnyHorizon
+
+-- `Dao.Alignment.MultiAgentCoSelection` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.faithfulLocalAmplificationBreachesSharedFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.faithfulLocalAmplificationBreachesSharedFloor
+
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.boundedFaithfulnessPreservesJointFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.boundedFaithfulnessPreservesJointFloor
+
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.symmetricRuleNeverBreaksDisagreement' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.symmetricRuleNeverBreaksDisagreement
+
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.rotatingOrderConvergesWithoutDominance
+
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.stationaryUniformityWeaklyDominates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.stationaryUniformityWeaklyDominates
+
+/-- info: 'Dao.Alignment.MultiAgentCoSelection.nonStationaryHarmonySurvivesWhileUniformityCollapses' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.nonStationaryHarmonySurvivesWhileUniformityCollapses
 
 -- `Dao.Alignment.RealHarmSplitBridge` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1' does not depend on any axioms -/
@@ -3386,6 +3483,7 @@ run_cmd do
     `Dao.Core.DynamicWriteGraph,
     `Dao.Core.OperatorGenesis,
     `Dao.Core.NondetSerialSync,
+    `Dao.Core.AdaptiveSerialSync,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -3424,6 +3522,8 @@ run_cmd do
     `Dao.Alignment.TR2SplitBridge,
     `Dao.Alignment.RealHarmSplitBridge,
     `Dao.Alignment.CompoundingLockIn,
+    `Dao.Alignment.EndogenousLockIn,
+    `Dao.Alignment.MultiAgentCoSelection,
     `Dao.Alignment.MultiSeasonRegen,
     `Dao.Alignment.TimelyObservation,
     `Dao.Alignment.ReflectiveAgency,
@@ -3450,6 +3550,8 @@ run_cmd do
     "Dao.Alignment.TR2SplitBridge",
     "Dao.Alignment.RealHarmSplitBridge",
     "Dao.Alignment.CompoundingLockIn",
+    "Dao.Alignment.EndogenousLockIn",
+    "Dao.Alignment.MultiAgentCoSelection",
     "Dao.Alignment.MultiSeasonRegen",
     "Dao.Alignment.TimelyObservation",
     "Dao.Alignment.Refinement",
@@ -3573,9 +3675,12 @@ run_cmd do
     `Dao.Core.CrossModelResourceControl,
     `Dao.Core.DynamicWriteGraph,
     `Dao.Core.NondetSerialSync,
+    `Dao.Core.AdaptiveSerialSync,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance,
-    `Dao.Alignment.VerdictKernel
+    `Dao.Alignment.VerdictKernel,
+    `Dao.Alignment.EndogenousLockIn,
+    `Dao.Alignment.MultiAgentCoSelection
   ]
   for targetMod in strictZeroModules do
     let mut strictBad : Array String := #[]

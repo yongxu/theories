@@ -41,6 +41,7 @@ from mirror.wen_workbench import (
     wen_gov_status,
     wen_gov_step,
     wen_propose_evolve,
+    wen_workspace_cmd,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -151,7 +152,13 @@ class M3WorkbenchHygieneTests(unittest.TestCase):
 class M3CollisionProposerLiveTests(unittest.TestCase):
     def test_propose_fail_closed_on_grounded_and_empty_failures(self) -> None:
         wenz_src = Path(
-            REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_split_grounding.wenz"
+            REPO_ROOT,
+            "wen",
+            "crates",
+            "daoli-wen-m0",
+            "examples",
+            "fixtures",
+            "m2_tr2_split_grounding.wenz",
         ).read_text(encoding="utf-8")
         for bad_ask in (
             {"verdict": "GroundedDing", "failed_items": [{"kind": "RefutedReceipt"}]},
@@ -195,7 +202,13 @@ class M3CollisionProposerLiveTests(unittest.TestCase):
 
     def test_live_propose_and_evolve_roundtrip_passes_referee(self) -> None:
         wenz_path = Path(
-            REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_split_grounding.wenz"
+            REPO_ROOT,
+            "wen",
+            "crates",
+            "daoli-wen-m0",
+            "examples",
+            "fixtures",
+            "m2_tr2_split_grounding.wenz",
         )
         wenz_src = wenz_path.read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -664,7 +677,13 @@ class M3CliMcpWebTests(unittest.TestCase):
 
             # Live `wen propose-evolve` CLI roundtrip.
             wenz_path = Path(
-                REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_split_grounding.wenz"
+                REPO_ROOT,
+                "wen",
+                "crates",
+                "daoli-wen-m0",
+                "examples",
+                "fixtures",
+                "m2_tr2_split_grounding.wenz",
             )
             rec_obs = refresh_tr2_l5_receipt(
                 REPO_ROOT, item_name="测境实", claim_mode="act_law_split"
@@ -883,6 +902,92 @@ class M3CliMcpWebTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=2)
+
+    def test_live_rust_m3_cover_genesis_and_governance_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ws_path = Path(tmpdir, "ws.json")
+            init_res = wen_workspace_cmd("init", ws_path=ws_path, repo_root=REPO_ROOT)
+            self.assertTrue(init_res["ok"])
+
+            gov0 = wen_gov_status(ws_path, repo_root=REPO_ROOT)
+            self.assertTrue(gov0["ok"])
+            self.assertTrue(gov0["v5_fence_enabled"])
+            self.assertFalse(gov0["suspended_by_brake"])
+
+            step1 = wen_gov_step(
+                ws_path,
+                {"action": "RegisterDep", "dep_id": 1, "upstream_deps": [], "register_auth": True},
+                repo_root=REPO_ROOT,
+            )
+            self.assertTrue(step1["ok"])
+            self.assertTrue(step1["accepted"])
+            self.assertEqual(step1["wen_m0_result"]["seq"], 1)
+
+            step2 = wen_gov_step(
+                ws_path,
+                {"action": "LateRefute", "dep_id": 1, "reason_id": 77},
+                repo_root=REPO_ROOT,
+            )
+            self.assertTrue(step2["ok"])
+            self.assertTrue(step2["accepted"])
+            self.assertFalse(step2["wen_m0_result"]["v5_fence_enabled"])
+            self.assertEqual(step2["wen_m0_result"]["seq"], 2)
+
+            cov_ok = wen_cover_check(
+                {
+                    "schema": "m0-cover-check/v1",
+                    "patches": [
+                        {"start": 0, "end": 2, "key": "k1", "value": "v1"},
+                        {"start": 3, "end": 5, "key": "k2", "value": "v2"},
+                    ],
+                },
+                repo_root=REPO_ROOT,
+            )
+            self.assertTrue(cov_ok["ok"])
+            self.assertEqual(cov_ok["verdict"], "Ding")
+
+            cov_bad = wen_cover_check(
+                {
+                    "schema": "m0-cover-check/v1",
+                    "patches": [
+                        {"start": 0, "end": 3, "key": "k1", "value": "v1"},
+                        {"start": 2, "end": 5, "key": "k1", "value": "v2"},
+                    ],
+                },
+                repo_root=REPO_ROOT,
+            )
+            self.assertFalse(cov_bad["ok"])
+            self.assertEqual(cov_bad["verdict"], "Que")
+            self.assertIn("CoverTwistHolonomy", cov_bad["detail"])
+
+            gen_res = wen_genesis_probe(
+                {
+                    "schema": "m0-genesis-env/v1",
+                    "actions": ["probe", "go"],
+                    "states": ["s0", "s1", "s2", "s3"],
+                    "init_a": 0,
+                    "init_b": 1,
+                    "transitions": [
+                        {"state": 0, "action": "probe", "next": 2},
+                        {"state": 1, "action": "probe", "next": 3},
+                        {"state": 2, "action": "go", "next": 2},
+                        {"state": 3, "action": "go", "next": 3},
+                    ],
+                    "obs": [
+                        {"state": 0, "label": "same"},
+                        {"state": 1, "label": "same"},
+                        {"state": 2, "label": "obs_a"},
+                        {"state": 3, "label": "obs_b"},
+                    ],
+                    "halted_obs": [],
+                    "prior_incidents": [],
+                    "max_depth": 2,
+                },
+                repo_root=REPO_ROOT,
+            )
+            self.assertTrue(gen_res["ok"])
+            self.assertEqual(gen_res["outcome"], "Separated")
+            self.assertEqual(gen_res["wen_m0_result"]["probe_word"], ["probe"])
 
 
 if __name__ == "__main__":

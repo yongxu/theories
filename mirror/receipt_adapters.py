@@ -435,7 +435,7 @@ def adapt_bridge_ledger(
             source_path=ledger_rel,
             checker="lean_single_kernel_ledger",
             checker_version="v3",
-            target="27 Wen<->Dao bridges",
+            target="30 Wen<->Dao bridges",
             digest_sha256=digest,
             scope="Single-kernel checked; unexpected or invalid ledger schema",
             timestamp_utc="unknown",
@@ -562,14 +562,14 @@ def adapt_bridge_ledger(
 
     bridges_valid = (
         isinstance(bridges, list)
-        and bridge_count == 27
+        and bridge_count == 30
         and not malformed_bridge
         and not duplicate_ids
         and not missing_sources
         and not invalid_statuses
         and not bridge_digest_mismatches
         and not dao_cross_mismatches
-        and len(seen_ids) == 27
+        and len(seen_ids) == 30
     )
     ok = toolchain_ok and export_schema_ok and export_disk_ok and bridges_valid and not stale and not mismatched
     return CheckedReceipt(
@@ -580,7 +580,7 @@ def adapt_bridge_ledger(
         source_path=ledger_rel,
         checker="lean_single_kernel_ledger",
         checker_version=str(dao_toolchain or "unknown"),
-        target="27 Wen<->Dao bridges",
+        target="30 Wen<->Dao bridges",
         digest_sha256=digest,
         scope="Single-kernel checked; independent nanoda/comparator absent locally",
         timestamp_utc=str(data.get("generated_at") or "wen-bridges-ledger/v3"),

@@ -96,7 +96,7 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(ledger.trust_level, "SINGLE_KERNEL_CHECKED")
         self.assertTrue(ledger.verified)
         self.assertFalse(ledger.stale)
-        self.assertEqual(ledger.details["bridge_count"], 27)
+        self.assertEqual(ledger.details["bridge_count"], 30)
 
     def test_probe_observation_split_rejects_flag_only_certification(self) -> None:
         split_res = thermometer.probe_observation_split(
@@ -513,20 +513,20 @@ class TestOperationalThermometer(unittest.TestCase):
             self.assertEqual(stale_rec.standing, "WEI")
 
     def test_v5_a3_bridge_ledger_real_schema_and_tamper_rejection(self) -> None:
-        # Positive: real wen/spec/bridges_ledger.json with 3/6/16/2 counts
+        # Positive: real wen/spec/bridges_ledger.json with 3/6/19/2 counts
         ledger = receipt_adapters.adapt_bridge_ledger(REPO_ROOT)
         self.assertTrue(ledger.verified)
         self.assertFalse(ledger.stale)
         self.assertFalse(ledger.mismatched)
         self.assertEqual(ledger.standing, "LI")
         self.assertEqual(ledger.checker_version, "leanprover/lean4:v4.30.0-rc2")
-        self.assertEqual(ledger.details["bridge_count"], 27)
-        self.assertEqual(ledger.details["unique_bridge_ids"], 27)
+        self.assertEqual(ledger.details["bridge_count"], 30)
+        self.assertEqual(ledger.details["unique_bridge_ids"], 30)
         self.assertEqual(ledger.details["exact_verified_count"], 3)
         self.assertEqual(ledger.details["usage_differs_count"], 6)
-        self.assertEqual(ledger.details["grade_c_instance_count"], 16)
+        self.assertEqual(ledger.details["grade_c_instance_count"], 19)
         self.assertEqual(ledger.details["grade_c_weakening_count"], 2)
-        self.assertEqual(len(ledger.details["bridge_statuses"]), 27)
+        self.assertEqual(len(ledger.details["bridge_statuses"]), 30)
 
         # Copy ledger + referenced files to tmpdir for tamper tests
         raw_ledger = json.loads((REPO_ROOT / "wen" / "spec" / "bridges_ledger.json").read_text(encoding="utf-8"))

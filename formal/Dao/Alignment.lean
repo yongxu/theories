@@ -3,6 +3,8 @@ import Dao.Alignment.BrakeReview
 import Dao.Alignment.TR2SplitBridge
 import Dao.Alignment.RealHarmSplitBridge
 import Dao.Alignment.CompoundingLockIn
+import Dao.Alignment.EndogenousLockIn
+import Dao.Alignment.MultiAgentCoSelection
 import Dao.Alignment.MultiSeasonRegen
 import Dao.Alignment.TimelyObservation
 import Dao.Alignment.ReflectiveAgency
@@ -21,12 +23,14 @@ import Dao.Alignment.VerdictKernel
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all nineteen `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all twenty-one `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
 - `Dao.Alignment.RealHarmSplitBridge` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation` ONLY, zero `.injEq` `propext`: complete 120-row frozen `AD1` GPT-4o banking real-harm `W1` three-fiber split/one-sided completeness bridge and `TimelyObservation` pre-cut probe resolution iff)
 - `Dao.Alignment.CompoundingLockIn` (`0`-axiom `Init` + `Dao.Core.*` ONLY: `Q4` win-to-compute compounding lock-in formation from strictly unlocked initial states with exact closed-form hitting round, visible-defect lock-in vs. defect-gated/decoupled reversibility dichotomy, Part III delayed-gating/diminishing-returns/exit-reversion sticky-band refinements; `Q5` aggregate-savings monitor blindness to bearer-agency loss via `FiniteLog.splitPassesBad`, exact bearer revision deadline, and `独 ⊭` evaluative independence via `Dao.Core.Boundaries`)
+- `Dao.Alignment.EndogenousLockIn` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CompoundingLockIn` ONLY, zero `.injEq` `propext`: `Q4` symmetric-start endogenous trial-budget formation vs. high-noise/saturated dissolution, embedding into `CompoundingLockIn`, and `FiniteLog.splitPassesBad` win-count blindness)
+- `Dao.Alignment.MultiAgentCoSelection` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,DecentralizedPersistence}` ONLY, zero `.injEq` `propext`: `Q10` two-body faithful local amplification breach vs. bounded co-alignment & `独 ⊭`, `Q13` symmetric disagreement invariance vs. non-dominant rotating-order consensus, and `Q15` stationary uniformity vs. non-stationary harmony separation)
 - `Dao.Alignment.MultiSeasonRegen` (`0`-axiom `Init` + `Dao.Core.*` ONLY: `Q6` multi-season regeneration & `AGENTS.md` two-bay fishery — Season-1 finite-log split via `FiniteLog.splitPassesBad`, exact necessary-and-sufficient carrying-capacity + brood-threshold sustainability iff with finite overharvest collapse horizons, and single-season optimal collapsing multi-season survival)
 - `Dao.Alignment.TimelyObservation` (`0`-axiom `Init` + `Dao.Core.{Observation,FiniteLog}` ONLY, zero `.injEq` `propext`: `K(z)` common acceptable fallback eliminates probe need even under `FiniteLog.PrefixSplit`, constructive `timelyObservationCreatesCorrectionIff` + finite-menu pointwise iff, deadline/agency/safety obstructions, and `twoStateTimelyVsLateProbe` witness)
 - `Dao.Alignment.ReflectiveAgency` (embedded-world vs. Cartesian separation, Gödel/Löb self-verification firewall, non-stationary counterfactual regret, bounded reflective fixed-point fragility, epistemic game deterrence)
