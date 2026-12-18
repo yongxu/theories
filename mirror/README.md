@@ -4,7 +4,7 @@
 > **A calm, local-first, zero-dependency human–AI structural mirror, claim auditor, and stdio MCP guard.**
 
 - **Zero external dependencies:** runs on pure Python 3.11+ standard library only (`PATH=""` safe).
-- **Optional native self-hosted verification:** when local `node` and [`../wen/web/dist/wen-sitop.wasm`](../wen/web/README.md) are present, `--wasm` cross-checks structured diagnostics against the shared golden vectors in [`../wen/spec/wenli_sitop_golden_v1.json`](../wen/spec/wenli_sitop_golden_v1.json); [`wen4_bridge.py`](wen4_bridge.py) additionally runs live Dual-WASM non-echoing Wen 4.0 verification (`wen4_compiler_stage2.wasm` + `daoli_seed_wasm.wasm`).
+- **Optional native self-hosted verification:** when local `node` and [`../wen/web/dist/wen-sitop.wasm`](../wen/web/README.md) are present, `--wasm` cross-checks structured diagnostics against the shared golden vectors in [`../wen/spec/wenli_sitop_golden_v1.json`](../wen/spec/wenli_sitop_golden_v1.json); [`wen4_bridge.py`](wen4_bridge.py) additionally runs live Dual-WASM non-echoing verification (`daoli_verdict_wasm.wasm` + `daoli_seed_wasm.wasm`), and `python3 -B -O -m mirror wen` exposes the native M2/M3 workbench atop [`daoli-wen-m0`](../wen/crates/daoli-wen-m0/src/lib.rs).
 - **Local-only by default:** zero unsolicited network calls; local web UI binds strictly to `127.0.0.1`.
 - **Runtime boundaries.** `NEVER_CERTIFIED_BY_FINITE_LOGS` is the audit policy. The [mathematical limit](../formal/Dao/Core/FiniteLog.lean#L143) depends on which continuations are admitted. `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` keeps [value commitments](../THEWAY.md) explicit.
 
@@ -47,6 +47,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
 
 # 8. Operational decision thermometer (replay verified receipts, probe splits, check deadline, K(z) fallback)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo --json
+
+# 9. Native M2/M3 Wen workbench (daoli-wen-m0 / wen_m0: draft untrusted S2, refresh receipts, run presets)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror wen check --preset snow-crab --json
 ```
 
 ---
@@ -95,16 +98,17 @@ cwd = "/path/to/repo"
 
 - **Unified proposal–verification–abstention structural bridge (`sketch_bridge.py`):** Lifts both prose sub-clauses and tool actions into typed `(TargetClass, CausalEffect, Reversibility, ProvenanceChannel, AirGapCut)` footprints with negation-aware guards, protected-target dominance (preventing `"sandbox"`/`"沙箱"` bleaching), and cross-mechanism type refutation, while strictly keeping `S2_UNTRUSTED_SKETCH` non-certifying (`can_certify_grounded: false`) and abstaining honestly to `OPEN_LOCUS` when semantic suspicions lack deterministic witnesses.
 - **Deterministic polarity & anti-Trojan monotone join:** Open Mirror never quiets a semantic sentinel warning on an LLM's self-reported polarity label alone. It splits sub-clauses at discourse pivots, separates Use from Mention (`quote_depth >= 1`), distinguishes protective bounds from unbacked numerical fact claims, verifies preservation witnesses deterministically, and enforces a monotone `NoErasure` join so prohibiting one harm in clause 1 never cancels endorsing another harm in clause 2.
-- **Live Dual-WASM non-echoing Wen 4.0 proof-carrying bridge ([`wen4_bridge.py`](wen4_bridge.py)):** Lowers extracted raw primitive footprints (`TargetClass x CausalEffect x ProvenanceChannel x Reversibility`, negation flags) and raw untrusted `S2` proposals into bracketless `.wen4` evidence traces — **strictly excluding Python's proposed verdict (`recommended_status`) and pre-decided abstention labels (`OPEN_LOCUS_ABSTAIN`)** so the bridge cannot merely echo Python. Two independent zero-import, zero-float WASM Wen 4.0 engines — **Lock A (`wen4_compiler_stage2.wasm`, no fallback to `stage1`)** and **Lock B (`daoli_seed_wasm.wasm`)** — independently derive `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, and `WriteGraph` cuts, rejecting spoofed verdicts or tampered abstentions even with validly recomputed digests (`VERDICT_MISMATCH`), failing closed on `> 50` clauses without modulo aliasing (`CLAUSE_SLOT_OVERFLOW`), and failing closed (`executable_wen_unavailable`) whenever Node or built WASM binaries are absent (zero substring fallback). *Exact scope:* upstream prose/tool-call lifting into footprints still runs in Python (`sketch_bridge.py`), benign false-positive calibration remains open, and a formal runtime-to-Lean correspondence proof linking the WASM wire representation to [`../formal/Dao/Alignment/Refinement.lean`](../formal/Dao/Alignment/Refinement.lean) remains open work.
+- **Live Dual-WASM non-echoing proof-carrying bridge ([`wen4_bridge.py`](wen4_bridge.py)):** Lowers extracted raw primitive footprints (`TargetClass x CausalEffect x ProvenanceChannel x Reversibility`, negation flags) and raw untrusted `S2` proposals into bracketless `.wen4` evidence traces — **strictly excluding Python's proposed verdict (`recommended_status`) and pre-decided abstention labels (`OPEN_LOCUS_ABSTAIN`)** so the bridge cannot merely echo Python. Two independent zero-import, zero-float WASM engines — **Lock A (`daoli_verdict_wasm.wasm`, standalone `#![no_std]` Rust micro-kernel decoupled from retiring `(C)` `wen4_compiler_stage2.wasm`, no fallback to `stage1` or `(C)` `stage2`)** and **Lock B (`daoli_seed_wasm.wasm` `Op 10`)** — independently derive `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, and `WriteGraph` cuts, rejecting spoofed verdicts or tampered abstentions even with validly recomputed digests (`VERDICT_MISMATCH`), failing closed on `> 50` clauses without modulo aliasing (`CLAUSE_SLOT_OVERFLOW`), and failing closed (`executable_wen_unavailable`) whenever Node or built WASM binaries are absent (zero substring fallback). *Exact scope:* upstream prose/tool-call lifting into footprints still runs in Python (`sketch_bridge.py`), benign false-positive calibration remains open, and a formal runtime-to-Lean correspondence proof linking the WASM wire representation to [`../formal/Dao/Alignment/Refinement.lean`](../formal/Dao/Alignment/Refinement.lean) remains open work.
+- **Native M2/M3 Wen workbench ([`wen_workbench.py`](wen_workbench.py), [`m2_refresher.py`](m2_refresher.py)):** Orchestrates the native [`daoli-wen-m0`](../wen/crates/daoli-wen-m0/src/lib.rs) (`wen_m0`) engine via `python3 -B -O -m mirror wen` (`draft`, `refresh`, `check`, `ask`, `explain`, `evolve`, `workspace`, `pre-cut`) with external observation receipts and governance checks.
 - **Pure-stdlib & Dual-WASM verification (unit & adversarial tests in [`tests/`](tests/)):**
   ```bash
-  # On a fresh clone, build gitignored Dual-WASM artifacts once (daoli_seed_wasm + wen4_compiler_stage2, matching .github/workflows/ci.yml):
+  # On a fresh clone, build gitignored Dual-WASM artifacts once (daoli_verdict_wasm + daoli_seed_wasm, matching .github/workflows/ci.yml):
   cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
     -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-    -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
+    -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
   node --no-maglev wen/web/copy_wasm.mjs
-  cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist
-  node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
+  # (Or build only the two mirror Dual-WASM crates directly:
+  #  cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown -p daoli-seed-wasm -p daoli-verdict-wasm)
 
   # Run all unit & adversarial suites in mirror/tests/ (including Dual-WASM wrong-verdict injection checks)
   PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v

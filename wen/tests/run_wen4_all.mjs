@@ -4,7 +4,12 @@
  *
  * Usage:
  *   node --no-maglev wen/tests/run_wen4_all.mjs
- *   node --no-maglev wen/tests/run_wen4_all.mjs --skip-stage23
+ *   node --no-maglev wen/tests/run_wen4_all.mjs --with-legacy-wen4-exec
+ *   node --no-maglev wen/tests/run_wen4_all.mjs --with-legacy-wen4-exec --skip-stage23
+ *
+ * Phase C-1 demotion: legacy (C) `daoli-wen4-exec` gates (`cargo-test-daoli-wen4-exec`,
+ * `daoli-wen4-exec-node-wasm`, `wen4-stage2-stage3-bootstrap`) are skipped by default
+ * unless `--with-legacy-wen4-exec` is passed or they are explicitly selected via `--only <gate>`.
  *
  * Per change, run only the gates for what you touched (AGENTS.md rule 6):
  *   node --no-maglev wen/tests/run_wen4_all.mjs --list
@@ -25,6 +30,7 @@ const repoRoot = path.resolve(wenDir, "..");
 const argv = process.argv.slice(2);
 const args = new Set(argv);
 const skipStage23 = args.has("--skip-stage23");
+const withLegacyWen4Exec = args.has("--with-legacy-wen4-exec");
 const listOnly = args.has("--list");
 // --only a,b  |  --only=a,b  (repeatable): run just the named gates.
 const only = new Set();
@@ -143,10 +149,12 @@ const steps = [
     extraEnv: { RUSTFLAGS: "-D warnings" },
   },
   {
+    // Legacy (C) exec crate: skipped by default in Phase C-1 unless --with-legacy-wen4-exec or --only.
     name: "cargo-test-daoli-wen4-exec",
     cmd: "cargo",
     args: ["test", "--manifest-path", "wen/crates/daoli-wen4-exec/Cargo.toml"],
     extraEnv: { RUSTFLAGS: "-D warnings" },
+    skipIf: () => !onlyGiven && !withLegacyWen4Exec,
   },
   {
     name: "seed-engine-7gates",
@@ -174,15 +182,18 @@ const steps = [
     args: ["--test", "wen/tests/test_split_witness_workbench.mjs"],
   },
   {
+    // Legacy (C) exec WASM smoke: skipped by default in Phase C-1 unless --with-legacy-wen4-exec or --only.
     name: "daoli-wen4-exec-node-wasm",
     cmd: nodeBin,
     args: ["--no-maglev", "wen/crates/daoli-wen4-exec/tests/verify_node_wasm.mjs"],
+    skipIf: () => !onlyGiven && !withLegacyWen4Exec,
   },
   {
+    // Legacy (C) self-hosted stage2/stage3 bootstrap: skipped by default in Phase C-1 unless --with-legacy-wen4-exec or --only.
     name: "wen4-stage2-stage3-bootstrap",
     cmd: nodeBin,
     args: ["--no-maglev", "wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs"],
-    skipIf: () => skipStage23,
+    skipIf: () => (!onlyGiven && !withLegacyWen4Exec) || skipStage23,
   },
   {
     name: "seed-bridge-and-replayer",
@@ -221,6 +232,21 @@ const steps = [
       "daoli-wen-referee",
       "-p",
       "daoli-wen-dong",
+    ],
+    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+  },
+  {
+    // Promoted native M0/M2/M3 engine (daoli-wen-m0) and decoupled Lock A micro-kernel (daoli-verdict-wasm).
+    name: "cargo-test-daoli-wen-m0-and-verdict",
+    cmd: "cargo",
+    args: [
+      "test",
+      "--manifest-path",
+      "wen/Cargo.toml",
+      "-p",
+      "daoli-wen-m0",
+      "-p",
+      "daoli-verdict-wasm",
     ],
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
   },
@@ -270,7 +296,7 @@ const t0All = Date.now();
 console.log(
   onlyGiven
     ? `=== Wen 4.0 selected gates: ${selected.length} of ${steps.length} (not a full run) ===`
-    : `=== Wen 4.0 Full-Stack Acceptance Suite (skipStage23=${skipStage23}) ===`
+    : `=== Wen 4.0 Full-Stack Acceptance Suite (withLegacyWen4Exec=${withLegacyWen4Exec}, skipStage23=${skipStage23}) ===`
 );
 
 for (const step of selected) {
