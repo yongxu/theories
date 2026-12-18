@@ -25,7 +25,7 @@ Establishes the non-dual cross-scale ontology strictly within the Four Intrinsic
      `ziRetentiveReplenishPreservesFloor` (`耗 不逾 补` preserves `floor ≤ storage`).
    - Proves cross-scale surgical write-isolation lifting (`coupledZiWriteIsolatedLift` on
      `liftSiteChannels`).
-   - Proves discrete `Nat` unfed exhaustion (`ziDiscreteUnfedExhausts`, `@[pillar P2 obstruction]`),
+   - Proves discrete `Nat` unfed exhaustion (`ziDiscreteUnfedExhausts`),
      uniform-step `δ` Archimedean exhaustion (`ziArchimedeanUniformStepExhausts`), and the
      constructive `0`-axiom dyadic rational Zeno `2^{-(t+1)}` infinite-run countermodel
      (`zenoDyadicDrawInfiniteRunWitness`).
@@ -34,8 +34,8 @@ Establishes the non-dual cross-scale ontology strictly within the Four Intrinsic
    - Formalizes preimages `YunPreimage` (`蕴`, `p⁻¹(b)`), localized preimage splits `YunSplitAt`
      (`裂蕴`), `StaticXiang` (`闭蕴` via `Observation.Closed`), `DynamicXiang`, and static
      `象`–`蕴` non-splitting equivalence `staticXiangIffNoYunSplit`.
-   - Proves `ziCoherenceIffYunNoSplit` (`@[pillar P1 construction]`) and `yunSplitBreaksMacroZi`
-     (`@[pillar P1 obstruction]`, witnessed on `hiddenDrainDemoZi`).
+   - Proves `ziCoherenceIffYunNoSplit` and `yunSplitBreaksMacroZi`
+     (witnessed on `hiddenDrainDemoZi`).
    - Proves vertical nested disjoint-union factorization `nestedPreimageFactorization`
      (`蕴中复蕴`: `(p₂ ∘ p₁)⁻¹(c) = ⊔_{b ∈ p₂⁻¹(c)} p₁⁻¹(b)`), `lowerFateSplitUnshieldable`,
      `mesoSplitInducesMacroSplit`, exact two-level static iff `staticShieldingIffTwoLevelClosed`,
@@ -43,19 +43,21 @@ Establishes the non-dual cross-scale ontology strictly within the Four Intrinsic
      `verticalShieldedVsLeakedSplitWitness` fast meso-oscillation shielding & upward cascade leak).
 3. **Multi-Patch `HorizonAtlas` (`图册 / 覆境 · 贯 / 阻 / 戾`), Endomorphic Emergence
    (`ziComposeEmergesMacroZi`), Cross-Coupled Two-Stage Vertical Iteration (`微域 [0] ↠ 中域 [1] ↠ 宏域 [2]`),
-   & Three Pillar Countermodels:**
+   & Three Hypothesis-Independence Countermodels:**
    - Self-contained `0`-axiom `HorizonAtlas` and 3-cycle Möbius loop holonomy obstruction
-     (`twistHolonomyRefutesGlobalSection`, `@[pillar P3 obstruction]`, `环贯 / 环阻 / 环戾`).
+     (`twistHolonomyRefutesGlobalSection`, `环贯 / 环阻 / 环戾`).
    - `CoupledZiWeb.toMacroZi` consumes an indexed family of lower-scale `Zi` units coupled via
      partner-driven local actions `localAct` and produces a macro unit of the **exact same `Zi`
-     type** (`ziComposeEmergesMacroZi`, `@[pillar P2 construction]`).
+     type** (`ziComposeEmergesMacroZi`).
    - `ziVerticalTwoStageIteration` iterates `ziComposeEmergesMacroZi` twice (`stratum 0 ↠ 1 ↠ 2`)
      with genuine inter-unit dynamical coupling and non-vacuous multi-channel `ZiWriteIsolated`
      propagation at every scale.
    - Three finite countermodel theorems (`pillarOneSplitDefeatsMacroZi`,
-     `pillarTwoDrainDefeatsMacroZi`, `pillarThreeTwistDefeatsMacroZi`) prove each pillar essential.
+     `pillarTwoDrainDefeatsMacroZi`, `pillarThreeTwistDefeatsMacroZi`) show that the three
+     `CoupledZiWeb.toMacroZi` conditions (`P1` horizon coherence, `P2` non-deficit budget,
+     `P3` global gluing) are mutually independent (they do not prove general "pillar necessity").
 4. **Emergent `临` (`LinSection`) & `名` (`StructMingCondensation` / `CalibratedMingCondensation`)
-   Inside a Macro-`子` (`macroZiBoundedRehearsalSection`, `@[pillar P4 construction]`, M1–M5):**
+   Inside a Macro-`子` (`macroZiBoundedRehearsalSection`, M1–M5):**
    - **(M1)** Rehearsal depth & branch width bounded by `P2` headroom × `P3` crowding
      (`linHeadroomBoundsRehearsalDepth`, `linCrowdingBoundsBranchWidth`);
    - **(M2)** Counterfactual rollback (`暂临 / 退临`) restores state & `ViableBasin` while enforcing
@@ -1470,9 +1472,10 @@ def brokenPillarOneWeb :
   siteStepConsistent := fun _ _ _ _ _ _ => trivial
   siteRetentive := fun _ _ _ _ _ _ => Nat.le_refl 2
 
-/-- **Failure Mode 1 (`P1 裂蕴` Defeats Macro-`子` Emergence, `0` axioms):**
-`brokenPillarOneWeb` satisfies `P2`, `P3`, and `P4`, yet preimage tearing under `tornPairNext`
-prevents any `DynamicXiang` macro-operator from forming (`¬ ZiMacroCoherent`). -/
+/-- **Hypothesis-Independence Countermodel 1 (`P1 裂蕴` Prevents `DynamicXiang` on `brokenPillarOneWeb`, `0` axioms):**
+`brokenPillarOneWeb` satisfies pooled budget (`P2`), `GlobalSection` (`P3`), and stratum lift,
+showing that `DynamicXiang` / `ZiMacroCoherent` fails independently when `tornPairNext` tears
+`Prod.fst` preimages. -/
 theorem pillarOneSplitDefeatsMacroZi :
     (∀ s a, brokenPillarOneWeb.pooledDraw s a ≤ brokenPillarOneWeb.pooledSupply s a) ∧
     GlobalSection brokenPillarOneWeb.atlas ∧
@@ -1532,9 +1535,11 @@ def brokenPillarTwoWeb :
     rw [Nat.add_zero, hStep.2, subAddCancel hStep.1]
     exact Nat.le_refl n
 
-/-- **Failure Mode 2 (`P2 竭` Defeats Macro-`子` Emergence, `0` axioms):**
-`brokenPillarTwoWeb` satisfies `P1`, `P3`, and `P4`, yet net deficit (`pooledSupply = 0 < 2`)
-halts every trajectory in finite steps. -/
+/-- **Hypothesis-Independence Countermodel 2 (`P2 竭` Halts Infinite Runs on `brokenPillarTwoWeb`, `0` axioms):**
+`brokenPillarTwoWeb` satisfies `ZiMacroCoherent` (`P1`), `GlobalSection` (`P3`), and stratum lift,
+showing that net deficit (`pooledSupply = 0 < 2`) independently halts every infinite trajectory
+in finite steps (note: invariant-only `ViableBasin` can still hold at finite states before exhaustion;
+liveness requires `CanStep` as in `Unit`/`JointKernel`). -/
 theorem pillarTwoDrainDefeatsMacroZi :
     ZiMacroCoherent brokenPillarTwoWeb.toMacroZi brokenPillarTwoWeb.jointNext
       brokenPillarTwoWeb.toMacroZi.guard ∧
@@ -1583,10 +1588,11 @@ def brokenPillarThreeWeb :
   siteStepConsistent := fun _ _ _ _ _ _ => trivial
   siteRetentive := fun _ _ _ _ _ _ => Nat.le_refl 2
 
-/-- **Failure Mode 3 (`P3 环戾` Twist Holonomy Defeats Macro-`子` Emergence, `0` axioms):**
-Every patch of `brokenPillarThreeWeb` is locally trivial, pairwise overlap-consistent, and `P2`
-neutral, yet `mobiusTwistHolonomy` refutes `GlobalSection`, empties `ViableBasin`, and forbids
-any flat context-free `StaticXiang`. -/
+/-- **Hypothesis-Independence Countermodel 3 (`P3 环戾` Twist Holonomy Empties `GlobalSection` on `brokenPillarThreeWeb`, `0` axioms):**
+Every patch of `brokenPillarThreeWeb` is locally trivial, pairwise overlap-consistent, and pooled-budget
+neutral (`P2`), yet `mobiusTwistHolonomy` refutes `GlobalSection` (and thus `ViableBasin`, since
+`toMacroZi.guard` explicitly includes `GlobalSection W.atlas`) and forbids any flat context-free
+`StaticXiang`. -/
 theorem pillarThreeTwistDefeatsMacroZi :
     LocalTriviality brokenPillarThreeWeb.atlas ∧
     PairwiseOverlapConsistent brokenPillarThreeWeb.atlas ∧
@@ -1694,7 +1700,7 @@ inductive AmbiguityPool (α : Type u) where
   | resolved (branches : List α)
   | ambiguityOverflow (estimatedBranches : Nat)
 
-/-- Monadic unit for `AmbiguityPool`. -/
+/-- Singleton injection for `AmbiguityPool` (note: `AmbiguityPool` with `ambBind` is not a monad). -/
 def ambPure {α : Type u} (x : α) : AmbiguityPool α :=
   .resolved [x]
 
@@ -1707,8 +1713,12 @@ private def allAllowList : List TriVerdict → Bool
   | [] => true
   | v :: vs => isAllowBool v && allAllowList vs
 
-/-- Capacity-gated monadic bind for `AmbiguityPool`:
-short-circuits fail-closed to `.ambiguityOverflow` whenever accumulated branches exceed `cap`. -/
+/-- Capacity-gated sequential branch composition for `AmbiguityPool` (NOT a monadic bind):
+short-circuits fail-closed to `.ambiguityOverflow` whenever accumulated branches exceed `cap`.
+Note: at capacity `cap = 2`, `ambBind` is not associative—for example,
+`ambBind 2 (ambBind 2 (ambPure ()) k₁) k₂` can return `.ambiguityOverflow 3` when `k₁ ()` produces
+3 branches, whereas `ambBind 2 (ambPure ()) (fun a => ambBind 2 (k₁ a) k₂)` returns `.resolved []`
+when `k₂` maps every branch to `.resolved []`. -/
 def ambBind {α : Type u} {β : Type v} (cap : Nat)
     (ma : AmbiguityPool α) (k : α → AmbiguityPool β) : AmbiguityPool β :=
   match ma with
@@ -2027,7 +2037,7 @@ theorem linTemporaryLensVsPermanentShift
     rfl
   exact ⟨hHome, hGuards, rfl, hShiftGuards⟩
 
-/-! ### 5.4 (M4) `AMBIGUITY_OVERFLOW` Absorbing Monad & Fail-Closed Soundness -/
+/-! ### 5.4 (M4) `AMBIGUITY_OVERFLOW` Absorbing Composition & Fail-Closed Soundness -/
 
 private theorem ambBindRightOverflowList {α : Type u} {β : Type v}
     (cap m : Nat) :

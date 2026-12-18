@@ -42,13 +42,13 @@
 对 `formal/Dao/{Core,Analysis,Learning,Alignment}`（含 4 份桶模块 `Dao.{Core,Analysis,Learning,Alignment}`，不含 `Dao.Test.*`）执行导入头解析与 Tarjan SCC：
 
 - **模块数：** `112` 份模块（`Core: 50` · `Analysis: 22` · `Learning: 11` · `Alignment: 29`；其中叶子模块 `108` 份）。
-- **内部 `Dao.*` 导入边：** `567` 条，未解析导入 `0` 条。
+- **内部 `Dao.*` 导入边：** `578` 条，未解析导入 `0` 条。
 - **环检测：** 自环 `0`、多节点 SCC `0`，严格无环（`is_acyclic = true`）。
 - **零 `Dao.*` 导入根基元（`5` 份）：**
   - **纯 `Init` 根（零 `Dao.*` / 零 `Lean` / 零 `Mathlib` 显式导入，`2` 份）：** [`Dao.Core.Arithmetic`](../../../formal/Dao/Core/Arithmetic.lean)、[`Dao.Core.LocalDependence`](../../../formal/Dao/Core/LocalDependence.lean)；
   - **`Lean` 元编程根（`1` 份）：** [`Dao.Core.Meta`](../../../formal/Dao/Core/Meta.lean)；
   - **`Mathlib` 分析根（`2` 份）：** [`Dao.Analysis.GeometricIncrement`](../../../formal/Dao/Analysis/GeometricIncrement.lean)、[`Dao.Analysis.ReadBudget`](../../../formal/Dao/Analysis/ReadBudget.lean)。
-- **模块 `RankedDef` 深度：** 含桶模块 `15` 层（`0..14`，`max_rank = 14`，最深为 `Dao.Analysis`）；仅计 `108` 份叶子模块时 `14` 层（`0..13`，`max_rank = 13`，最深为 [`Dao.Analysis.CommutantDrain`](../../../formal/Dao/Analysis/CommutantDrain.lean) 与 [`Dao.Analysis.ProbAdaptiveSync`](../../../formal/Dao/Analysis/ProbAdaptiveSync.lean)）。各类别区间：`Core [0..11]`、`Analysis [0..14]`、`Learning [3..12]`、`Alignment [5..12]`。
+- **模块 `RankedDef` 深度：** 含桶模块 `16` 层（`0..15`，`max_rank = 15`，最深为 `Dao.Analysis`）；仅计 `108` 份叶子模块时 `15` 层（`0..14`，`max_rank = 14`，最深为 [`Dao.Analysis.CommutantDrain`](../../../formal/Dao/Analysis/CommutantDrain.lean) 与 [`Dao.Analysis.ProbAdaptiveSync`](../../../formal/Dao/Analysis/ProbAdaptiveSync.lean)）。各类别区间：`Core [0..11]`、`Analysis [0..15]`、`Learning [3..13]`、`Alignment [5..12]`。
 
 ---
 
@@ -69,5 +69,5 @@
 待后续统一修订 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md#L48-L52) 时，建议按如下方式为 `Q2` 增补「现状补充」（保持原基线 `13dacad3d7` 总表判别不变，除非由 Ren 统一重评）：
 
 - 引用 [`audit_native_def_graph.py`](../../../wen/scripts/audit_native_def_graph.py) 与 [`native_def_graph_audit.json`](../../../wen/spec/native_def_graph_audit.json) 及本审计报告 [`46-q2-native-def-graph-audit.zh.md`](46-q2-native-def-graph-audit.zh.md)：
-  - **已实证部分：** 原生《文》全部 `5` 份 `.wenz`（`31` 单元、`1097` 声明、`1275` 命名符号）在剥离 `65` 处归纳构造自引用（含 `4` 处字段递归 + `61` 处返回类型自指，`空` 无构造子）后，**`0` 个多节点 SCC、`0` 个非归纳自环**，形成 `15` 层（`0..14`）良基 `RankedDef` 依赖图（`44` 个语料内基元）；同期 `formal/Dao/`（`112` 模块、`567` 边）同样严格无环（`5` 根模块，含 `2` 个纯 `Init` 根 `Dao.Core.Arithmetic` 与 `Dao.Core.LocalDependence`）。
+  - **已实证部分：** 原生《文》全部 `5` 份 `.wenz`（`31` 单元、`1097` 声明、`1275` 命名符号）在剥离 `65` 处归纳构造自引用（含 `4` 处字段递归 + `61` 处返回类型自指，`空` 无构造子）后，**`0` 个多节点 SCC、`0` 个非归纳自环**，形成 `15` 层（`0..14`）良基 `RankedDef` 依赖图（`44` 个语料内基元）；同期 `formal/Dao/`（`112` 模块、`578` 边）同样严格无环（`5` 根模块，含 `2` 个纯 `Init` 根 `Dao.Core.Arithmetic` 与 `Dao.Core.LocalDependence`）。
   - **仍未消解的边界（`DE-30`）：** 本核对仅覆盖 AST 符号引用图与 Lean 模块导入图（内核类型验证仍以 `daoli-wen-referee` `second_key` 为准）；且语料内部的无环依赖以 `44` 个 `IsPrimitive` 基元、`2` 个带壁预设与内置类型论构造子为底——这些底层记号如何在无外部定义时「被读者明白」（`Q2` 后半句与 `Q14`），不因语料内部无环而自动解决。

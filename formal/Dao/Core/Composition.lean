@@ -600,6 +600,38 @@ theorem EdgeReach.lastStep {α : Type u} {R : α → α → Prop} {a b : α} :
     | .inl r' => .inr ⟨_, .one r, r'⟩
     | .inr ⟨y, p, r'⟩ => .inr ⟨y, .more r p, r'⟩
 
+/-- `Observation.WriteReach G` coincides with `Composition.EdgeReach G.edge` (`0` axioms). -/
+theorem writeReachIffEdgeReach {V : Type u} (G : WriteGraph V) (a b : V) :
+    WriteReach G a b ↔ EdgeReach G.edge a b := by
+  constructor
+  · intro h
+    induction h with
+    | one hEdge => exact EdgeReach.one hEdge
+    | more hEdge _ ih => exact EdgeReach.more hEdge ih
+  · intro h
+    induction h with
+    | one hEdge => exact WriteReach.one hEdge
+    | more hEdge _ ih => exact WriteReach.more hEdge ih
+
+/-- `Persistence.relClosure R` coincides with reflexive closure of `Composition.EdgeReach R`
+(`0` axioms). -/
+theorem relClosureIffEqOrEdgeReach {α : Type u} (R : α → α → Prop) (x y : α) :
+    relClosure R x y ↔ x = y ∨ EdgeReach R x y := by
+  constructor
+  · intro hClos
+    exact hClos (fun z => x = z ∨ EdgeReach R x z)
+      (fun _ h _ huv => match h with
+        | .inl hEq => Or.inr (EdgeReach.one (hEq ▸ huv))
+        | .inr hReach => Or.inr (EdgeReach.trans hReach (EdgeReach.one huv)))
+      (Or.inl rfl)
+  · intro h
+    cases h with
+    | inl hEq => exact hEq ▸ relClosureRefl R x
+    | inr hReach =>
+      induction hReach with
+      | one huv => exact relClosureStep huv
+      | more huv _ ih => exact relClosureTrans (relClosureStep huv) ih
+
 def StepIn {α : Type u} (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
   a ∈ xs ∧ b ∈ xs ∧ R a b
 
@@ -1575,25 +1607,11 @@ theorem concurrentDrainBreachesFloor (pool : ReservePool) (d₁ d₂ : Nat)
     (hConcExceeds : pool.storage + pool.supply < pool.floor + (d₁ + d₂)) :
     pool.floor ≤ ReservePool.step pool.supply d₁ pool.storage ∧
     pool.floor ≤ ReservePool.step pool.supply d₂ pool.storage ∧
-    pool.concurrentStep d₁ d₂ < pool.floor := by
-  refine ⟨ReservePool.singleStepPreservesFloor hSingle₁,
-    ReservePool.singleStepPreservesFloor hSingle₂, ?_⟩
-  unfold ReservePool.concurrentStep ReservePool.step
-  cases Nat.lt_or_ge (pool.storage + pool.supply) (d₁ + d₂) with
-  | inl hLt =>
-    rw [subEqZeroOfLe (Nat.le_of_lt hLt)]
-    exact hFloorPos
-  | inr hGe =>
-    have hSumLt : (pool.storage + pool.supply) - (d₁ + d₂) + (d₁ + d₂) < pool.floor + (d₁ + d₂) :=
-      (subAddCancel hGe).symm ▸ hConcExceeds
-    have hLe : (pool.storage + pool.supply) - (d₁ + d₂) + 1 + (d₁ + d₂) ≤ pool.floor + (d₁ + d₂) := by
-      have hEq : (pool.storage + pool.supply) - (d₁ + d₂) + 1 + (d₁ + d₂) =
-          (pool.storage + pool.supply) - (d₁ + d₂) + (d₁ + d₂) + 1 :=
-        (Nat.add_assoc _ 1 _).trans
-          ((congrArg (((pool.storage + pool.supply) - (d₁ + d₂)) + ·) (Nat.add_comm 1 _)).trans
-            (Nat.add_assoc _ _ 1).symm)
-      exact hEq ▸ hSumLt
-    exact leOfAddLeAddRight (d₁ + d₂) hLe
+    pool.concurrentStep d₁ d₂ < pool.floor :=
+  ⟨ReservePool.singleStepPreservesFloor hSingle₁,
+   ReservePool.singleStepPreservesFloor hSingle₂,
+   Nat.lt_of_not_le fun hGe =>
+     Nat.not_le_of_lt hConcExceeds ((positiveFloor hFloorPos).mp hGe)⟩
 
 /-- **Serial Schedule Preservation (`0` axioms):**
 staggering the two draws across consecutive ticks with replenishment `supply` per tick preserves

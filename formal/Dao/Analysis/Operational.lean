@@ -1818,11 +1818,12 @@ theorem ehrenfestRadialStabilityDichotomy
 
 /-- **Conditional `(3+1)`D Spacetime Viability Window (`conditionalSpacetimeWindow3Plus1`,
 P2 construction, `[conditional]`):**
-Combining the four explicit physical boundary hypotheses (hyperbolic Cauchy well-posedness `t = 1`,
-Ehrenfest bound-state stability `d ≤ 3`, non-planar multi-channel routing `3 ≤ d`, and odd-dimension
-strong Huygens wake-free signaling `Odd d`) uniquely pins `(d, t) = (3, 1)` and satisfies the strict
-interior minimum regime of `ehrenfestRadialStabilityDichotomy`. Note: derivation of initial low
-entropy (Past Hypothesis) or quantum-gravity manifold emergence remains strictly `[open]`. -/
+Proves the arithmetic equivalence `(t = 1 ∧ d ≤ 3 ∧ 3 ≤ d) ↔ (d = 3 ∧ t = 1)` and specializes
+`ehrenfestRadialStabilityDichotomy` to `d = 3` (which satisfies `Odd d ∧ 3 ≤ d`). The four
+motivating physical boundary criteria (hyperbolic Cauchy well-posedness `t = 1`, Ehrenfest
+bound-state stability `d ≤ 3`, non-planar multi-channel routing `3 ≤ d`, and odd-dimension
+Huygens signaling `Odd d`) are external informal interpretations, not formalized in Lean;
+derivation of initial low entropy or manifold emergence remains `[open]`. -/
 @[pillar P2 construction]
 theorem conditionalSpacetimeWindow3Plus1 (d t : ℕ) :
     ((t = 1 ∧ d ≤ 3 ∧ 3 ≤ d) ↔ (d = 3 ∧ t = 1)) ∧
@@ -1855,13 +1856,14 @@ theorem orthogonalRecordCapacityLeDim {M d : ℕ} (hd : 1 ≤ d)
   linarith
 
 /-- **Broadcast Redundancy Coherence Decay (`broadcastRedundancyCoherenceDecay`, P2 construction):**
+Finite-dimensional Euclidean Bessel inequality and Archimedean decay over `Fin d → ℝ` (no quantum
+channels, Hilbert-space operators, or commutators are formalized in the types):
 1. **Symmetric Orthogonal-Mode Bessel Bound:** If a unit vector `s : Fin d → ℝ` (`eucSqNorm s = 1`)
-   overlaps equally (`eucDot s (e k) = x`) with `K` orthonormal fragment modes `e : Fin K → Fin d → ℝ`,
+   has equal inner products (`eucDot s (e k) = x`) with `K` orthonormal vectors `e : Fin K → Fin d → ℝ`,
    then `(K : ℝ) * x ^ 2 ≤ 1`;
-2. **Explicit `1 / √K` Decay:** For every `ε > 0`, sufficiently large redundancy `K` forces
+2. **Explicit `1 / √K` Decay:** For every `ε > 0`, sufficiently large `K` forces
    `1 / Real.sqrt K < ε`;
-3. **Unlimited Redundant Broadcast Forces Commuting Pointer States:** If `∀ K ≥ 1, K * x ^ 2 ≤ 1`,
-   then off-diagonal coherence vanishes strictly (`x = 0`). -/
+3. **Archimedean Vanishing:** If `∀ K ≥ 1, (K : ℝ) * x ^ 2 ≤ 1`, then `x = 0`. -/
 @[pillar P2 construction]
 theorem broadcastRedundancyCoherenceDecay :
     (∀ {d K : ℕ} (s : Fin d → ℝ) (e : Fin K → Fin d → ℝ) (x : ℝ),

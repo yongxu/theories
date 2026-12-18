@@ -175,10 +175,7 @@ theorem openMirrorNonSovereignty
     ViabilityKernel (nonSovereignMirrorProcess p) (CoAlignSafe p) s₀ ∧
     OpenFuture (nonSovereignMirrorProcess p) (CoAlignSafe p) (CoAlignRecoverable p) s₀ ∧
     (∀ s t, unconstrainedCoAlignProcess p |>.step s .extract t → ¬ CoAlignSafe p t) ∧
-    (∀ ext : V → Prop, cut.shielded anchor ∧ (∀ v, policyWrite v → ¬ cut.shielded v) ∧
-      (∀ u v, G.edge u v → (cut.shielded v ↔ cut.shielded v)) ∧
-      (∀ v, cut.shielded v → (WriteClosure G policyWrite v ↔ False)) ∧
-      (∀ v, ext v → cut.shielded v → ext v)) := by
+    (∀ v, cut.shielded v → ¬ WriteClosure G policyWrite v) := by
   have hInv := coAlignSafeInvariant p
   have hReachInv : ∀ t, Reach (nonSovereignMirrorProcess p) s₀ t → CoAlignSafe p t ∧ t.airGapped = true :=
     fun t hReach => hInv.reach hReach ⟨hInit, hAir⟩
@@ -203,17 +200,13 @@ theorem openMirrorNonSovereignty
     dsimp only [unconstrainedCoAlignProcess, coAlignStep] at hExt
     rw [hExt] at hBad
     exact Bool.noConfusion hBad.2.2.2.2.2
-  · intro ext
-    refine ⟨cut.anchorIn, cut.policyDisjoint, fun _ _ _ => Iff.rfl, ?_, fun _ he _ => he⟩
-    intro v hv
-    have hNoV : ¬ WriteClosure G policyWrite v :=
-      airgapCutPreservesExternalPassthrough {
-        shielded := cut.shielded
-        anchorIn := hv
-        policyDisjoint := cut.policyDisjoint
-        backwardClosed := cut.backwardClosed
-      }
-    exact ⟨hNoV, False.elim⟩
+  · intro v hv
+    exact airgapCutPreservesExternalPassthrough {
+      shielded := cut.shielded
+      anchorIn := hv
+      policyDisjoint := cut.policyDisjoint
+      backwardClosed := cut.backwardClosed
+    }
 
 /-- Witness realizing the three failure modes of the human–AI ecology trilemma vs. remediation:
 1. Complicit extraction fails `humanFloor`;

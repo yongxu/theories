@@ -30,13 +30,13 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
    refining `Dao.Analysis.Synthesis.memSelfGenIffPpe`;
 4. VCG coalition bribery collapse and discrete Myerson–Satterthwaite bilateral trade deficit
    (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
-5. Algebraic `(2, 4)` threshold secret-sharing reconstruction, sunset-bounded constitutional
+5. Algebraic `(2, 4)` degree-1 Lagrange interpolation over `ℝ`, sunset-bounded constitutional
    brake preservation, and `验 ⊭` / `独 ⊭` co-governance boundaries
    (`ucThresholdRevocationAndCoGovBoundaries`);
-6. Payoff comparisons under well-mixed and assortative matching
-   (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
-   `winnerTakeAllBootstrapBreak`). A later execution cost can change what
-   a population report must preserve (`Punishment.allCostsIff`).
+6. Static payoff comparisons at fixed population shares under well-mixed and assortative
+   matching (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
+   `winnerTakeAllBootstrapBreak`; no replicator dynamics or population trajectories). A later
+   execution cost can change what a population report must preserve (`Punishment.allCostsIff`).
 7. Unbounded `Classical.choice` equivalence for dynamic rectangular permission closure
    (`classicalPointwiseNonemptyIffDynamicStateRect`): bridges `PointwiseNonemptyDynamicRect`
    and `DynamicStateRectCompat` for arbitrary action types without bundling `PolicyInPerm`.
@@ -382,21 +382,21 @@ def shamirEval (secret slope x : ℝ) : ℝ :=
 noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
   (x₂ * y₁ - x₁ * y₂) / (x₂ - x₁)
 
-/-- **UC Threshold Revocation & Co-Governance Boundaries
+/-- **Algebraic 2-of-`n` Linear Interpolation & Sunset-Brake Co-Governance Boundaries
 (`ucThresholdRevocationAndCoGovBoundaries`, P2 construction):**
 1. **Algebraic 2-of-`n` Linear Share Reconstruction & Single-Share Underdetermination (over `ℝ`):**
-   Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via two-point Lagrange
+   Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via degree-1 two-point Lagrange
    interpolation (`shamirReconstruct`), while any single share `(x₁, y₁)` with `x₁ ≠ 0` is
    algebraically consistent with every candidate secret `s' : ℝ` (via `slope' = (y₁ - s') / x₁`).
-   *Scope note:* this proves the algebraic reconstruction and single-point underdetermination
-   boundary over `ℝ`, not probabilistic finite-field Shannon/information-theoretic security
-   (which requires uniform sampling over a finite field `𝔽_q`);
+   *Scope note:* this proves only algebraic degree-1 polynomial interpolation and single-point
+   underdetermination over `ℝ` — NOT UC security, cryptographic protocol security, or finite-field
+   Shannon/information-theoretic security (which requires uniform sampling over `𝔽_q`).
 2. **Sunset-Bounded Constitutional Brake Preservation:** Combines an external `AirGapCut`
    (`¬ WriteClosure G aiPolicyWrite keyAnchor`) with `constitutionalBrakeProcess` preserving
-   `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as a separate
-   conjunct from item 1; this theorem does not wire share reconstruction into `quorumVotes`, and
+   `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as an
+   independent conjunct from item 1; does not wire shares into `quorumVotes`, and
    `Dao.Alignment.BrakeReview` proves positive-threshold `.quorumRevoke` is unreachable after
-   `.invokeBrake`);
+   `.invokeBrake`).
 3. **`验 ⊭` and `独 ⊭` Co-Governance Boundaries:** Sound finite-log prefix monitors pass
    colluding trajectories matching good prefixes (`soundPrefixMonitorPassesBad`), and
    `ParamIndep` governance laws cannot entail unrestricted substrate targets (`ParamIndep.notEntails`). -/
@@ -490,8 +490,10 @@ theorem wellMixedPunGap (p : WellMixedPunishParams) (xD xC xP : ℝ) :
   unfold wellMixedPunPayoff wellMixedDefPayoff
   ring
 
-/-- C earns more than P when D is present. The extra inequality is sufficient
-for P to earn less than D. The exact two-strategy test is `Punishment.crossing`. -/
+/-- Static payoff comparison at fixed population shares `(xD, xC, xP)`: `C` earns more than `P`
+when `D` is present, and `p.kPun * xP < p.cPun * xD` is a sufficient condition for `P` to earn
+less than `D` (the exact two-strategy threshold is `Punishment.crossing`). Supplies no replicator
+dynamics, population trajectories, or invasion analysis. -/
 @[pillar P3 obstruction]
 theorem wellMixedCostlyPunisherCollapse
     (p : WellMixedPunishParams)

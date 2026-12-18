@@ -26,16 +26,16 @@ operator canon:
 2. **First-Class Covering & Colimit Gluing `覆`:**
    - General `CoverSite` carrying explicit per-patch `localValid`, locality `localRespects`,
      and constructive chart selector `chartOf` (zero `Classical.choice`).
-   - Proves `globalGlueIffCompatCocone` (`@[pillar P3 construction]`), pointwise colimit
+   - Proves `globalGlueIffCompatCocone`, pointwise colimit
      uniqueness (`glueOfCompatCoconeUnique`), downward absorption of `ScaleUnit.HorizonAtlas`
      (`horizonAtlasGlobalIffCoverGlue`), and twisted loop holonomy obstruction
-     (`coverTwistHolonomyRefutesGlue`, `@[pillar P3 obstruction]`).
+     (`coverTwistHolonomyRefutesGlue`).
 3. **Four-Bit Outer Epistemic Guard (`WallTaint`) & Total `极/用` vs Partial `运` Segregation:**
    - `WallTaint` powerset join-semilattice (`hasS2`, `hasS3`, `hasU`, `hasEff`) with pure
      bottom `WallTaint.pureS1` (`理 [S1]`) and monotone projection `WallTaint.toStratum`.
    - Deterministic `StepMachine` with `partialExecBlockedFromPureS1`, finite-fuel reflection
      `boundedFuelExecTotalInS1`, and well-founded rank promotion `rankedExecPromotesToTotal`
-     (`@[pillar P2 construction]`, discharging `hasEff = false` for `运 → 用`).
+     (discharging `hasEff = false` for `运 → 用`).
 4. **Open Infinitely Refinable Precondition Fibers (`Φ_g`) & Four-Way Compatibility:**
    - Separates fixed 4-bit outer epistemic walls from unbounded open precondition fibers
      `PrecondFiber`, anti-monotonic refinement `RefinesOp`, four-way composition compatibility
@@ -562,6 +562,13 @@ structure CoverSite (Patch : Type u) (Point : Type v) (Val : Type w) where
   localRespects : ∀ (k : Patch) (s s' : Point → Val),
     (∀ x : Point, covers k x → s x = s' x) → localValid k s → localValid k s'
 
+/-- Underlying `HorizonAtlas` projection of a `CoverSite`, reusing `ScaleUnit.HorizonAtlas`
+and `ScaleUnit.TwistHolonomy` without duplicating gluing or holonomy proofs. -/
+def CoverSite.toHorizonAtlas {Patch : Type u} {Point : Type v} {Val : Type w}
+    (C : CoverSite Patch Point Val) : HorizonAtlas Patch Point Val where
+  covers := C.covers
+  admissible := C.localValid
+
 /-- Admissible local section on patch `k` of a `CoverSite`. -/
 structure CoverChartSection {Patch : Type u} {Point : Type v} {Val : Type w}
     (C : CoverSite Patch Point Val) (k : Patch) where
@@ -609,16 +616,20 @@ theorem glueOfCompatCoconeUnique {Patch : Type u} {Point : Type v} {Val : Type w
   fun x => hRestrict (C.chartOf x) x (C.chartCovers x)
 
 /-- **Universal Gluing Equivalence (`globalGlueIffCompatCocone`, P3 construction, `0` axioms):**
-A `CoverSite` admits a global glued section iff it admits a pairwise-agreeing `CompatCocone`. -/
+A `CoverSite` admits a global glued section iff it admits a pairwise-agreeing `CompatCocone`,
+redirected directly to `ScaleUnit.HorizonAtlas.globalIffPairwiseAgree` via `toHorizonAtlas`. -/
 @[pillar P3 construction]
 theorem globalGlueIffCompatCocone {Patch : Type u} {Point : Type v} {Val : Type w}
     (C : CoverSite Patch Point Val) :
     GlobalGlue C ↔ Nonempty (CompatCocone C) :=
-  ⟨fun ⟨g, hg⟩ =>
-     ⟨{ sections := fun k => ⟨g, hg k⟩
-        overlapAgree := fun _ _ _ _ _ => rfl }⟩,
-   fun ⟨cocone⟩ =>
-     ⟨glueOfCompatCocone cocone, glueOfCompatCoconeValid cocone⟩⟩
+  (HorizonAtlas.globalIffPairwiseAgree (A := C.toHorizonAtlas)
+    C.localRespects C.chartOf C.chartCovers).trans
+    ⟨fun ⟨σ, hAgree⟩ =>
+       ⟨{ sections := fun k => ⟨(σ k).sec, (σ k).valid⟩
+          overlapAgree := hAgree }⟩,
+     fun ⟨cocone⟩ =>
+       ⟨fun k => ⟨(cocone.sections k).sec, (cocone.sections k).valid⟩,
+        cocone.overlapAgree⟩⟩
 
 /-- Canonical downward embedding of `ScaleUnit.HorizonAtlas` into `CoverSite`. -/
 def horizonAtlasToCoverSite {Patch : Type u} {Claim : Type v} {Val : Type w}
@@ -634,7 +645,6 @@ def horizonAtlasToCoverSite {Patch : Type u} {Claim : Type v} {Val : Type w}
   localRespects := hLoc
 
 /-- Exact downward absorption of `ScaleUnit.HorizonAtlas` global sections into `CoverSite.GlobalGlue`. -/
-@[refines Dao.Core.ScaleUnit.HorizonAtlas.globalIffPairwiseAgree]
 theorem horizonAtlasGlobalIffCoverGlue {Patch : Type u} {Claim : Type v} {Val : Type w}
     (A : HorizonAtlas Patch Claim Val)
     (hLoc : AtlasLocal A)
@@ -643,21 +653,14 @@ theorem horizonAtlasGlobalIffCoverGlue {Patch : Type u} {Claim : Type v} {Val : 
     GlobalSection A ↔ GlobalGlue (horizonAtlasToCoverSite A hLoc home hCov) :=
   ⟨fun h => h, fun h => h⟩
 
-/-- Underlying `HorizonAtlas` projection of a `CoverSite`, reusing `ScaleUnit.TwistHolonomy`
-without duplicating holonomy chain definitions. -/
-def CoverSite.toHorizonAtlas {Patch : Type u} {Point : Type v} {Val : Type w}
-    (C : CoverSite Patch Point Val) : HorizonAtlas Patch Point Val where
-  covers := C.covers
-  admissible := C.localValid
-
 /-- Closed loop holonomy obstruction (`环戾`) on a `CoverSite`. -/
 abbrev CoverTwistHolonomy {Patch : Type u} {Point : Type v} {Val : Type w}
     (C : CoverSite Patch Point Val) : Type (max u v w) :=
   TwistHolonomy C.toHorizonAtlas
 
 /-- **Cover Twist Holonomy Refutes Global Gluing (`coverTwistHolonomyRefutesGlue`, P3 obstruction):**
-Any closed loop with fixed-point-free monodromy forbids `GlobalGlue C`. -/
-@[pillar P3 obstruction, refines Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection]
+Any closed loop with fixed-point-free monodromy forbids `GlobalGlue C`
+(1-line redirect to `ScaleUnit.twistHolonomyRefutesGlobalSection`). -/
 theorem coverTwistHolonomyRefutesGlue {Patch : Type u} {Point : Type v} {Val : Type w}
     {C : CoverSite Patch Point Val} (tw : CoverTwistHolonomy C) :
     ¬ GlobalGlue C :=
@@ -2075,5 +2078,61 @@ theorem precondPullbackSectionIff {O₁ : OntologyStage.{u}} {O₂ : OntologySta
    fun h => Eq.mpr (congrArg p.holds (ext.sectionEq s₁)) h⟩
 
 end StageOpenGluing
+
+/-! ## 8. Primitive Unification (`DynamicXiang` ↔ `GlobalActionQuotient`, `ZiWriteIsolated` ↔ `ModularWriteIsolated`) -/
+
+/-- `ScaleUnit.DynamicXiang` existence coincides with `SurgicalIntervention.GlobalActionQuotient`
+(`0` axioms). -/
+theorem dynamicXiangIffGlobalActionQuotient {S : Type u} {Q : Type v} {Act : Type w}
+    (proj : S → Q) (next : S → Act → S) :
+    (∃ dx : DynamicXiang S Q Act, dx.proj = proj ∧ dx.microNext = next) ↔
+      GlobalActionQuotient next proj := by
+  constructor
+  · rintro ⟨dx, rfl, rfl⟩
+    exact ⟨dx.reduced, dx.equivariant⟩
+  · rintro ⟨reduced, hComm⟩
+    exact ⟨⟨proj, next, reduced, hComm⟩, rfl, rfl⟩
+
+/-- Section-backed unification of `ScaleUnit.DynamicXiang`,
+`SurgicalIntervention.GlobalActionQuotient`, and `Observation.realizedQuotientExistsIff`
+(`0` axioms). -/
+theorem quotientExistsIffAll {S : Type u} {Q : Type v} {Act : Type w}
+    (next : S → Act → S) (proj : S → Q) (sectionMap : Q → S)
+    (hSection : ∀ k, proj (sectionMap k) = k) :
+    ((∃ dx : DynamicXiang S Q Act, dx.proj = proj ∧ dx.microNext = next) ↔
+      GlobalActionQuotient next proj) ∧
+    (GlobalActionQuotient next proj ↔
+      ∀ s t, proj s = proj t → ∀ a, proj (next s a) = proj (next t a)) :=
+  ⟨dynamicXiangIffGlobalActionQuotient proj next,
+   globalActionQuotientIffFiberConsistent next proj sectionMap hSection⟩
+
+/-- View a uniform-channel `SurgicalIntervention.ModularSystem` under an action-level
+intervention predicate `I₀ : Mech → Prop` as a `ScaleUnit.ZiModularChannels` interface. -/
+def ziChannelsOfModular {S : Type u} {Idx : Type v} {ChanVal : Type u₁} {Mech : Type z}
+    (M : ModularSystem S Idx (fun _ => ChanVal) Mech)
+    (sys : Idx → Mech) (CausalScope : Idx → Idx → Prop)
+    (hRefl : ∀ i, CausalScope i i) (I₀ : Mech → Prop) :
+    ZiModularChannels S Idx ChanVal { m' : Mech // I₀ m' } where
+  readChan := M.channel
+  intervene i m' s := doStep M sys i m'.1 s
+  causalScope := CausalScope
+  scopeRefl := hRefl
+
+/-- Whenever passive evolution preserves channel readouts (`M.channel j (passiveStep M sys s) =
+M.channel j s`), `ScaleUnit.ZiWriteIsolated` on `ziChannelsOfModular` coincides with
+`SurgicalIntervention.ModularWriteIsolated` (`0` axioms). -/
+theorem ziWriteIsolatedIffModularWriteIsolated
+    {S : Type u} {Idx : Type v} {ChanVal : Type u₁} {Mech : Type z}
+    (M : ModularSystem S Idx (fun _ => ChanVal) Mech)
+    (sys : Idx → Mech) (CausalScope : Idx → Idx → Prop)
+    (hRefl : ∀ i, CausalScope i i) (I₀ : Mech → Prop)
+    (hPassiveId : ∀ j s, M.channel j (passiveStep M sys s) = M.channel j s) :
+    ZiWriteIsolated (ziChannelsOfModular M sys CausalScope hRefl I₀) ↔
+      ModularWriteIsolated M sys CausalScope (fun _ m' => I₀ m') :=
+  ⟨fun hZi =>
+     ⟨hRefl, fun i m' j s hm' hOut =>
+       (hZi i j ⟨m', hm'⟩ s hOut).trans (hPassiveId j s).symm⟩,
+   fun hMod i j m' s hOut =>
+     (hMod.2 i m'.1 j s m'.2 hOut).trans (hPassiveId j s)⟩
 
 end Dao.Core.CoproductAndCovering

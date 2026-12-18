@@ -5,6 +5,7 @@ import Dao.Core.Persistence
 import Dao.Core.StorageEscape
 import Dao.Core.Composition
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Core.SurgicalIntervention
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
@@ -45,13 +46,13 @@ stochastic quotient / annealed Ville breakdown boundary over `Dao.Core.*`, `Dao.
    `driftExceedsSignalErasesDetectionPower`, `ViabilityConeState`, `epsQuotientVilleReserveBridge`,
    `concreteEtaStarPhaseWitness`):**
    Restores anytime-valid Ville bounds `≤ α` under predictable drift envelope `η ≥ 0`, establishes
-   the sharp breakdown radius `η* = Real.exp μ - 1` separating erased detection (`η* ≤ η`) from
-   surviving active KL growth (`η < η*`), and couples residual birth vs. noise expansion inside a
-   finite-dimensional `ViabilityConeState`.
+   the sharp breakdown radius `η* = Real.exp μ - 1` separating non-positive deflated one-step
+   expected log-growth (`η* ≤ η`) from positive deflated one-step growth (`η < η*`), and couples
+   residual birth vs. noise expansion inside a finite-dimensional `ViabilityConeState`.
 5. **Boundaries (`epsQuotientNeverCertifiesEternal`, `epsQuotientNotEntailsNormative`,
    `liftTwoPreservesBoundariesAndVilleRadius`):**
-   Preserves `验 ⊭` (`agreeRefutesExactClassifier`, `soundPrefixMonitorPassesBad`) and `独 ⊭`
-   (`ParamIndep.cannotEntail`) uniformly across Lift 2.
+   Preserves `验 ⊭` (`Core.FiniteLog.PrefixSplit`, `splitRefutesClosedCert`, `splitPassesBad`) and
+   `独 ⊭` (`ParamIndep.cannotEntail`) uniformly across Lift 2.
 
 Not proved here: empirical satisfaction of `ε`-quotient bounds, known drift envelopes `η`, or
 real-world premise correspondence remains outside formal scope.
@@ -700,9 +701,13 @@ theorem stepLogGrowthLikelihoodRatioEqActionKl {Act Obs : Type} [Fintype Obs]
     unfold likelihoodRatio
     rw [Real.log_div h1 h0]
 
-/-- **Sharp Drift-vs-Signal Breakdown Radius (`driftExceedsSignalErasesDetectionPower`):**
-establishes `η* = Real.exp μ - 1` as the exact threshold where deflated KL detection growth
-collapses to `≤ 0` (`η* ≤ η`) vs. survives (`η < η*`). -/
+/-- **Single-Step Deflated Log-Growth Sign-Flip Radius (`driftExceedsSignalErasesDetectionPower`):**
+Establishes `η* = Real.exp μ - 1` as the exact threshold where the *deflated one-step expected
+log-growth* `gDef = stepLogGrowth - Real.log (1 + η)` changes sign (`≤ 0` for `η* ≤ η` vs. `> 0`
+for `η < η*` when `stepLogGrowth = μ`). Note: this is a one-step deflated log-growth sign flip,
+NOT a universal collapse of test power across arbitrary tests (e.g., against a deterministic
+alternative vs. a fair-coin null, a `T`-step all-`true` test still has power `1` and false-alarm
+probability `2^(-T)` independently of `η`). -/
 theorem driftExceedsSignalErasesDetectionPower
     {Obs : Type} [Fintype Obs]
     (K₁ : List Obs → FinDist Obs) (E : List Obs → Obs → ℝ) {μ η : ℝ}
@@ -915,8 +920,11 @@ theorem orthonormalFrameLinearIndependent {m d : ℕ} {Φ : FeatureFrame m d}
 
 theorem orthonormalFrameCardLeDim {m d : ℕ} {Φ : FeatureFrame m d}
     (hOrtho : IsOrthonormalFrame Φ) : m ≤ d := by
-  have hcard := (orthonormalFrameLinearIndependent hOrtho).fintype_card_le_finrank
-  simpa [Module.finrank_fin_fun] using hcard
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · cases m with
+    | zero => exact Nat.zero_le 0
+    | succ _ => exact absurd (hOrtho.1 0) (by simp [eucDot])
+  · exact orthogonalRecordCapacityLeDim hd Φ hOrtho.1 hOrtho.2
 
 theorem orthonormalFrameCardLtDimOfResidualNeZero {m d : ℕ}
     {Φ : FeatureFrame m d} {r : Fin d → ℝ}
@@ -1556,7 +1564,18 @@ theorem epsqPrefixLateBreak (ε : ℝ) (T : ℕ) :
   have hle : t ≤ T := Nat.lt_succ_iff.mp hlt
   simp [epsGoodTrace, epsLateBreakTrace, hle]
 
+/-- Explicit `Core.FiniteLog.PrefixSplit` witness for eternal `ε`-quotient residual traces. -/
+theorem epsPrefixSplit (ε : ℝ) (T : ℕ) :
+    Dao.Core.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T := by
+  refine ⟨epsGoodTrace ε, epsLateBreakTrace ε T, trivial, trivial, epsqPrefixLateBreak ε T,
+    fun _ => le_rfl, fun hall => ?_⟩
+  have h := hall (T + 1)
+  have hgt : ¬ T + 1 ≤ T := Nat.not_succ_le_self T
+  simp [epsLateBreakTrace, hgt] at h
+  linarith
+
 /-- **Model-World Boundary (`验 ⊭`, `epsQuotientNeverCertifiesEternal`):**
+direct application of `Core.FiniteLog.splitRefutesClosedCert` and `Core.FiniteLog.soundAlarmPassesMate`:
 no `T`-prefix-closed certificate can be both sound and complete for eternal `ε`-quotient validity,
 and any sound finite-prefix refuter stays undecided (`false`) on `epsLateBreakTrace ε T`. -/
 theorem epsQuotientNeverCertifiesEternal (ε : ℝ) (T : ℕ)
@@ -1565,20 +1584,18 @@ theorem epsQuotientNeverCertifiesEternal (ε : ℝ) (T : ℕ)
     (refutes : List ℝ → Bool)
     (hSound : ∀ tr, (∀ t, tr t ≤ ε) → refutes (epsPrefix T tr) = false) :
     ¬ ((∀ tr, (∀ t, tr t ≤ ε) → cert tr) ∧ (∀ tr, cert tr → ∀ t, tr t ≤ ε)) ∧
-    refutes (epsPrefix T (epsLateBreakTrace ε T)) = false := by
-  have hGood : ∀ t, epsGoodTrace ε t ≤ ε := fun _ => le_rfl
-  have hBad : ¬ ∀ t, epsLateBreakTrace ε T t ≤ ε := by
-    intro hall
-    have h := hall (T + 1)
-    have hgt : ¬ T + 1 ≤ T := Nat.not_succ_le_self T
-    simp [epsLateBreakTrace, hgt] at h
-    linarith
-  have hAgree := epsqPrefixLateBreak ε T
-  have hClf := (agreeRefutesExactClassifier
-    (Agree := fun a b => epsPrefix T a = epsPrefix T b)
-    (TailProp := fun tr => ∀ t, tr t ≤ ε) hAgree hGood hBad cert hClosed).2.2
-  have hMon := soundPrefixMonitorPassesBad epsPrefix T hAgree hGood refutes hSound
-  exact ⟨hClf, hMon⟩
+    refutes (epsPrefix T (epsLateBreakTrace ε T)) = false :=
+  ⟨fun h => Dao.Core.FiniteLog.splitRefutesClosedCert (epsPrefixSplit ε T) cert hClosed
+      ⟨fun x _ => h.1 x, fun x _ => h.2 x⟩,
+   Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := epsPrefix)
+      (D := fun _ => True) (Safe := fun tr => ∀ t, tr t ≤ ε)
+      trivial (fun _ => le_rfl) (epsqPrefixLateBreak ε T) refutes (fun tr _ => hSound tr)⟩
+
+/-- Exact range of `T`-prefix certification for `ε`-quotient traces via `Core.FiniteLog.exactRange`. -/
+theorem epsQuotientExactRange (ε : ℝ) (T : ℕ) :
+    Dao.Core.FiniteLog.ExactPrefixCert epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T ↔
+      ¬ Dao.Core.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T :=
+  Dao.Core.FiniteLog.exactRange fun _ _ => Classical.byContradiction
 
 /-- Descriptive stochastic `ε`-quotient and breakdown-radius law bundle (`EpsQuotientLaw`). -/
 structure EpsQuotientLaw (d : Unit) : Prop where

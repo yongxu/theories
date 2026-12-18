@@ -1733,13 +1733,15 @@ def networkCurrent {ι : Type*} [Fintype ι] (F : FluxNetwork ι) (wt : ι → �
 noncomputable def networkActivityVar {ι : Type*} [Fintype ι] (F : FluxNetwork ι) (wt : ι → ℝ) : ℝ :=
   ∑ e : ι, (wt e) ^ 2 * (F.fwd e + F.bwd e) / 2
 
-/-- **Continuous Thermodynamic Uncertainty Entropy-Rate Floor (`turPositiveEntropyRateFloor`, P2 construction):**
-For every finite flux network `F` and edge weight `wt`:
-1. `0 ≤ networkEntropyRate F` (continuous second law);
-2. `(networkCurrent F wt) ^ 2 ≤ networkEntropyRate F * networkActivityVar F wt` (exact Cauchy–Schwarz +
-   `turEdgeLogInequality` TUR bound);
-3. Any non-zero sustained current (`networkCurrent F wt ≠ 0`) forces `0 < networkActivityVar F wt`
-   and a strictly positive entropy-production rate floor `0 < J ^ 2 / D ≤ networkEntropyRate F`. -/
+/-- **Static Flux-Network Cauchy–Schwarz Entropy-Rate Bound (`turPositiveEntropyRateFloor`, P2 construction):**
+Here `FluxNetwork` is a static finite record of positive edge quantities `(fwd, bwd : ι → ℝ⁺)`
+with no state space, Markov generator, or stationary distribution; `networkEntropyRate F` and
+`networkActivityVar F wt` are static sums over `ι`. For every `F` and edge weight `wt`:
+1. `0 ≤ networkEntropyRate F`;
+2. `(networkCurrent F wt) ^ 2 ≤ networkEntropyRate F * networkActivityVar F wt` (Cauchy–Schwarz +
+   `turEdgeLogInequality`);
+3. Any non-zero edge-weighted sum (`networkCurrent F wt ≠ 0`) forces `0 < networkActivityVar F wt`
+   and `0 < J ^ 2 / D ≤ networkEntropyRate F`. -/
 @[pillar P2 construction]
 theorem turPositiveEntropyRateFloor {ι : Type*} [Fintype ι]
     (F : FluxNetwork ι) (wt : ι → ℝ) :
@@ -1814,20 +1816,18 @@ feedback margin `infoGain` (`kT * I_fb`) against maintenance dissipation rate `s
 def dissipativeViable (wExt sigmaDiss infoGain : ℝ) : Prop :=
   sigmaDiss ≤ wExt + infoGain
 
-/-- **Three-Razor Separation of Equilibrium, Passive Dissipative Attractors, and Feedback-Sustained Metastable Systems
-(`threeRazorDissipativeSeparation`, P2 construction, refines `Dao.Analysis.Dynamics.metastableEscapeLowerBound`):**
-1. **Equilibrium Regime (`fwd = bwd`):** `networkCurrent = 0` and `networkEntropyRate = 0`;
-2. **Passive Dissipative Regime (`infoGain = 0`, `J ≠ 0`):** pays positive TUR entropy floor
-   `0 < J ^ 2 / D ≤ Σ`, yet fails `dissipativeViable wExt sigmaDiss 0` for any sub-threshold drive
-   `wExt < sigmaDiss`;
-3. **Feedback-Sustained Metastable Regime (`infoGain > 0`, `J ≠ 0`, positive barrier `ΔV > 0`):**
-   - Strictly expands viable drive across `[sigmaDiss - infoGain, sigmaDiss)` relative to `infoGain = 0`;
-   - Achieves metastable timescale separation `τRelax < τCtrl < birthDeathHitTime N V β 0` for all
-     inverse temperatures `β ≥ max 1 (Real.log (max 1 τCtrl) / ΔV)`;
-   - Still obeys the positive TUR entropy floor `0 < J ^ 2 / D ≤ Σ` (ruling out zero-dissipation
-     feedback mechanisms);
-4. **Explicit Disjoint Concrete Witness** separating equilibrium, passive dissipative, and
-   feedback-sustained regimes on `Unit` with `N = 2`. -/
+/-- **Three-Regime Static & Escape Parameter Separation (`threeRazorDissipativeSeparation`, P2 construction, refines `Dao.Analysis.Dynamics.metastableEscapeLowerBound`):**
+In this statement `tauRelax`, `tauCtrl`, `sigmaDiss`, `infoGain` are free real parameters and
+`dissipativeViable wExt sigmaDiss infoGain` is defined directly as `sigmaDiss ≤ wExt + infoGain`
+(not derived from an underlying feedback-control dynamics):
+1. **Balanced Edge Regime (`fwd = bwd`):** `networkCurrent = 0` and `networkEntropyRate = 0`;
+2. **Imbalanced Static Network (`J ≠ 0`):** obeys `0 < J ^ 2 / D ≤ Σ` (`turPositiveEntropyRateFloor`),
+   while `dissipativeViable wExt sigmaDiss 0` fails whenever `wExt < sigmaDiss`;
+3. **Shifted Threshold Parameter (`infoGain > 0`, `J ≠ 0`, `ΔV > 0`):**
+   - Shifts the linear threshold `sigmaDiss ≤ wExt + infoGain` across `[sigmaDiss - infoGain, sigmaDiss)`;
+   - Combines `hTauOrder : 0 < tauRelax < tauCtrl` with the `metastableEscapeLowerBound`
+     threshold on `birthDeathHitTime N V β 0` for `β ≥ max 1 (Real.log (max 1 tauCtrl) / ΔV)`;
+4. **Explicit Concrete Witness** on `Unit` with `N = 2`. -/
 @[pillar P2 construction, refines Dao.Analysis.Dynamics.metastableEscapeLowerBound]
 theorem threeRazorDissipativeSeparation {ι : Type*} [Fintype ι]
     (FEq FAct : FluxNetwork ι) (wt : ι → ℝ)

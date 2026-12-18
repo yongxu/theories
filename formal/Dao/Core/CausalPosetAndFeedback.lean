@@ -14,17 +14,19 @@ Rank-0 `Init`-only, strictly `0`-axiom (`[]`) core formalization for Wave 1 oper
 1. **Partial-Order Causal Event Net (`先` `prec` / `隔` `Spacelike`):**
    - `CausalEventNet`, strict partial order asymmetry `precAsymm`, inductive `CausalChain`
      with length and concatenation (`causalChainLenAppend`, `causalChainImpliesPrec`),
-     and `spacelikeNoCausalChain` (`@[pillar P1 obstruction]`).
+     and `spacelikeNoCausalChain`.
    - Past-cone locality (`PastCone`, `ConeLocalReadout`, `spacelikeMutationPreservesReadout`),
-     Lorentzian proper-time reverse triangle inequality (`properTimeReverseTriangle`,
-     `@[pillar P2 construction]`), hidden-path refutation (`hiddenCausalPathRefutesSpacelike`),
-     and disjoint-footprint commutativity (`spacelikeDisjointFootprintsCommute`,
-     `@[pillar P3 construction]`).
+     Lorentzian proper-time reverse triangle inequality (`properTimeReverseTriangle`),
+     hidden-path refutation (`hiddenCausalPathRefutesSpacelike`),
+     and disjoint-footprint commutativity (`spacelikeDisjointFootprintsCommute`).
 2. **Simultaneous Algebraic Feedback (`互饲`) & Small-Gain / Escape Dichotomy:**
    - `IntGainFeedback` proving an explicit uniform loop bound under `n₁ * n₂ < d * d`
-     (`discreteSmallGainUniformBound`, `@[pillar P2 construction]`) purely constructively.
-   - `positiveFeedbackGainGtOneEscapes` (`@[pillar P2 obstruction]`) exhibiting unbounded
+     (`discreteSmallGainUniformBound`) purely constructively.
+   - `positiveFeedbackGainGtOneEscapes` exhibiting unbounded
      escape above every finite threshold `R` when loop gain exceeds `1`.
+3. **Frame-Law Unification:**
+   - Links `FramedAction`, `ScaleUnit.ZiWriteIsolated`, and `SurgicalIntervention.ModularWriteIsolated`
+     (`ziChannelsOfFramedActions`, `ziWriteIsolatedOfFramedActions`, `frameLawEquivModularAndZi`).
 
 All definitions and theorems are strictly `Init`-only with `#[]` axioms (zero `propext`,
 zero `Classical.choice`, zero `Quot.sound`, zero `deriving Repr`, zero wildcard arms).
@@ -342,5 +344,79 @@ every finite threshold `R` (`0` axioms). -/
 theorem positiveFeedbackGainGtOneEscapes :
     ∀ R : Nat, ∃ t : Nat, R < expFeedbackState t :=
   fun R => ⟨R, expFeedbackStrictMonoIdx R⟩
+
+/-! ## 3. Frame-Law Unification (`FramedAction` ↔ `ZiWriteIsolated` ↔ `ModularWriteIsolated`) -/
+
+/-- View a channel-indexed family of `FramedAction`s as a `ScaleUnit.ZiModularChannels` interface
+acting on channel assignments `Chan → Val`. -/
+def ziChannelsOfFramedActions {Chan : Type v} {Val : Type w} {Act : Type u}
+    (act : Chan → Act → FramedAction Chan Val)
+    (CausalScope : Chan → Chan → Prop) (hRefl : ∀ c, CausalScope c c) :
+    Dao.Core.ScaleUnit.ZiModularChannels (Chan → Val) Chan Val Act where
+  readChan c σ := σ c
+  intervene c a σ := (act c a).exec σ
+  causalScope := CausalScope
+  scopeRefl := hRefl
+
+/-- A channel-indexed `FramedAction` family is `ScaleUnit.ZiWriteIsolated` iff every action
+preserves channels outside `CausalScope` (`0` axioms). -/
+theorem framedActionsZiWriteIsolatedIff {Chan : Type v} {Val : Type w} {Act : Type u}
+    (act : Chan → Act → FramedAction Chan Val)
+    (CausalScope : Chan → Chan → Prop) (hRefl : ∀ c, CausalScope c c) :
+    Dao.Core.ScaleUnit.ZiWriteIsolated (ziChannelsOfFramedActions act CausalScope hRefl) ↔
+      ∀ (c₁ c₂ : Chan) (a : Act) (σ : Chan → Val),
+        ¬ CausalScope c₁ c₂ → (act c₁ a).exec σ c₂ = σ c₂ :=
+  Iff.rfl
+
+/-- Whenever every `(act c₁ a).writeMem` footprint lies inside `CausalScope c₁`,
+`FramedAction.writesOnly` directly induces `ScaleUnit.ZiWriteIsolated` (`0` axioms). -/
+theorem ziWriteIsolatedOfFramedActions {Chan : Type v} {Val : Type w} {Act : Type u}
+    (act : Chan → Act → FramedAction Chan Val)
+    (CausalScope : Chan → Chan → Prop) (hRefl : ∀ c, CausalScope c c)
+    (hScope : ∀ c₁ c₂ a, (act c₁ a).writeMem c₂ = true → CausalScope c₁ c₂) :
+    Dao.Core.ScaleUnit.ZiWriteIsolated (ziChannelsOfFramedActions act CausalScope hRefl) := by
+  intro c₁ c₂ a σ hNot
+  have hw : (act c₁ a).writeMem c₂ = false := by
+    cases h : (act c₁ a).writeMem c₂ with
+    | false => rfl
+    | true => exact False.elim (hNot (hScope c₁ c₂ a h))
+  exact (act c₁ a).writesOnly σ c₂ hw
+
+/-- Three-way frame-law equivalence (`0` axioms) linking `FramedAction`-style write-footprint
+preservation outside `writeMask`, `ScaleUnit.ZiWriteIsolated`, and
+`SurgicalIntervention.ModularWriteIsolated`. -/
+theorem frameLawEquivModularAndZi
+    {Chan : Type v} {Val : Type w} {Mech : Type u}
+    (M : Dao.Core.SurgicalIntervention.ModularSystem (Chan → Val) Chan (fun _ => Val) Mech)
+    (sys : Chan → Mech) (I₀ : Mech → Prop)
+    (writeMask : Chan → Chan → Bool) (hRefl : ∀ c, writeMask c c = true)
+    (hPassiveId : ∀ j σ,
+      M.channel j (Dao.Core.SurgicalIntervention.passiveStep M sys σ) = M.channel j σ) :
+    (∀ (i j : Chan) (m' : Mech) (σ : Chan → Val),
+      I₀ m' → writeMask i j = false →
+      M.channel j (Dao.Core.SurgicalIntervention.doStep M sys i m' σ) = M.channel j σ) ↔
+    Dao.Core.ScaleUnit.ZiWriteIsolated
+      (Dao.Core.CoproductAndCovering.ziChannelsOfModular
+        M sys (fun c₁ c₂ => writeMask c₁ c₂ = true) hRefl I₀) ∧
+    Dao.Core.SurgicalIntervention.ModularWriteIsolated
+      M sys (fun c₁ c₂ => writeMask c₁ c₂ = true) (fun _ m' => I₀ m') := by
+  have hModIff := Dao.Core.CoproductAndCovering.ziWriteIsolatedIffModularWriteIsolated
+    M sys (fun c₁ c₂ => writeMask c₁ c₂ = true) hRefl I₀ hPassiveId
+  constructor
+  · intro hFrame
+    have hZi : Dao.Core.ScaleUnit.ZiWriteIsolated
+        (Dao.Core.CoproductAndCovering.ziChannelsOfModular
+          M sys (fun c₁ c₂ => writeMask c₁ c₂ = true) hRefl I₀) := by
+      intro c₁ c₂ m' σ hNot
+      have hFalse : writeMask c₁ c₂ = false := by
+        cases h : writeMask c₁ c₂ with
+        | false => rfl
+        | true => exact False.elim (hNot h)
+      exact hFrame c₁ c₂ m'.1 σ m'.2 hFalse
+    exact ⟨hZi, hModIff.mp hZi⟩
+  · intro ⟨hZi, _⟩ i j m' σ hm' hFalse
+    have hNot : ¬ writeMask i j = true := fun hTrue =>
+      Bool.noConfusion (hFalse.symm.trans hTrue)
+    exact hZi i j ⟨m', hm'⟩ σ hNot
 
 end Dao.Core.CausalPosetAndFeedback

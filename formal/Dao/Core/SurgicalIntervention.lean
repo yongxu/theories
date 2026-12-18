@@ -22,7 +22,7 @@ Formalizes:
      `reducedDo` + cross-carrier horizontal read–write isomorphism between world quotient `Q_w` and
      counterpart quotient `Q_m`.
 3. **Constructive Separation Witnesses:**
-   - `ConfoundedRoosterModel` (`passiveClosedNotEntailsSurgicalQuotient`, `@[pillar P1 obstruction]`):
+   - `ConfoundedRoosterModel` (`passiveClosedNotEntailsSurgicalQuotient`):
      passive observation is fiber-closed (`PassiveClosed`), yet surgical override `do(X ← true)`
      splits the macro `蕴` fiber (`FiberSplit`).
    - `globalActionNotEntailsModularIsolation`: a global action-labeled quotient can write through

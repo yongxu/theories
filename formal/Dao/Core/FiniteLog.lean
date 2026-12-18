@@ -41,12 +41,11 @@ the three finite-log statements of `Dao.Core.Boundaries` (`prefixFactoredClosed`
 `soundPrefixMonitorPassesBad`, `prefixMonitorRefutesClosedCert`) are the case `D := True` of the
 statements here.
 
-Owed, not different statements: `Boundaries.runPrefixMonitorPassesBad` (the same lemma at
-`prefixOf := fun k r => r.window 0 k`) and `Persistence.noGreenLightFromAgreement` (the same pair
-lemma at `prefixOf := fun T tr => tracePrefix (upStreamOf obs tr) T`, with a verdict wrapper) keep
-their own proofs only because this module imports Boundaries and Persistence. Moving section 1
-below them, re-proving those statements from it under their names and retiring
-`runPrefixMonitorPassesBad` is left to a later rebuild of Core.
+Owed, not different statements: `Persistence.noGreenLightFromAgreement` (the same pair
+lemma at `prefixOf := fun T tr => tracePrefix (upStreamOf obs tr) T`, with a verdict wrapper) keeps
+its own proof only because this module imports Persistence. Moving section 1 below Persistence,
+re-proving `noGreenLightFromAgreement` from it under its name is left to a later rebuild of Core
+(`Boundaries.runPrefixMonitorPassesBad` has been retired).
 
 Everything here is the standard observation that a prefix-reading decoder is constant on prefix
 fibres, formalised with strictly `#[]` axioms; the content is in stating the range exactly.
