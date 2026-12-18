@@ -348,7 +348,7 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
         ),
         "wen_bridges_30": lambda: _run_subprocess_check(
             "wen_bridges_30",
-            [py, "-B", "-O", "wen/scripts/verify_bridges.py", "--check", "--no-regen"],
+            [py, "-B", "-O", "wen/bridges/verify_bridges.py", "--check", "--no-regen"],
             repo_root,
             repo_root,
         ),
