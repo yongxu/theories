@@ -89,8 +89,6 @@ FAMILY_DIRS: tuple[tuple[str, str], ...] = (
     ("corpus", "wen/tests/wen4_algebra_yu_corpus"),
     ("wen4-tree", "wen/wen4-li"),
     ("wen4-tree", "wen/wen4-meta"),
-    ("wen4-tree", "wen/wen4-kernel"),
-    ("wen4-tree", "wen/wen4-compiler"),
     ("seed-engine", "wen/wen4-seed-spec"),
     ("library", "wen/lib"),
     ("library", "wen/wen-core"),
@@ -123,8 +121,6 @@ VERIFIER_GLOB_DIRS: tuple[str, ...] = (
     "wen/tests/wen4_algebra_yu_corpus",
     "wen/wen4-li",
     "wen/wen4-meta",
-    "wen/wen4-kernel",
-    "wen/wen4-compiler",
     "wen/bridges",
 )
 NON_DISTINCTIVE_BASENAMES: frozenset[str] = frozenset(

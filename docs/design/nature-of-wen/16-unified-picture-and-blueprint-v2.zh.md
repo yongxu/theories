@@ -17,7 +17,7 @@
 
 每一代设计都沿着同一条轨迹来回摆动：
 1. **先做「非法坍缩」**——把定理明确禁止合并的东西硬塞进同一个概念或数据结构：把纯演绎成立（`理`）当作现实成立（`验`），把价值立向（`愿`）混作动力学推论，把可逆认知推演混作不可逆物理落刀（`Cut`），把 `FaceId`（陈述契约）、`RootId`（证明实现）与 `UseId`（现实应用）混为一槽，或把无括号文言修辞直接当成无歧义逻辑语法（`DE-23`）。
-2. **漏水爆雷后，反向做「过度割裂」**——为了堵洞，把原本是同一个结构的东西劈成几套互不相通的系统：因为一般递归会击穿逻辑一致性，就把「程序执行（`立运曰`）」整条劈成另一门无类型语言（[`daoli-wen4-exec`](../../../wen/crates/daoli-wen4-exec/src/parser.rs) 静默丢弃 `368/4,038` 子句、`482` 次读零回落，[`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142)）；因为外部前提会变化，就把算子条件从类型参数剥离成无类型字符串树（[`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) `PrecondHeader`）；因为文言难解析，就在 6 处各自长出读法和骨架模板（`172/256` 假保真证书，[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)）。
+2. **漏水爆雷后，反向做「过度割裂」**——为了堵洞，把原本是同一个结构的东西劈成几套互不相通的系统：因为一般递归会击穿逻辑一致性，就把「程序执行（`立运曰`）」整条劈成另一门无类型语言（[`daoli-wen4-exec`](../../../wen/history/wen4-archive/daoli-wen4-exec/src/parser.rs) 静默丢弃 `368/4,038` 子句、`482` 次读零回落，[`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142)）；因为外部前提会变化，就把算子条件从类型参数剥离成无类型字符串树（[`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) `PrecondHeader`）；因为文言难解析，就在 6 处各自长出读法和骨架模板（`172/256` 假保真证书，[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)）。
 
 ### 1.2 最深未明言前提：把静态 CIC 类型核（`KERNEL-0`）当成整个系统的唯一第一性底座（[`14`](14-foundation-tension-audit.zh.md#L11-L47), [`15`](15-deep-review-astra.zh.md#L20-L93)）
 

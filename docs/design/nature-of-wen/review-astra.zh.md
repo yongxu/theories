@@ -535,7 +535,7 @@ wen/crates/
 首版不需要按照六器官拆成六套服务。
 
 - [`wen/Cargo.toml`](../../../wen/Cargo.toml#L1-L30) 当前显式列出工作区成员，新 crate 需要显式登记。
-- [`wen/crates/daoli-wen4-exec/Cargo.toml`](../../../wen/crates/daoli-wen4-exec/Cargo.toml#L1-L8) 自成工作区，不能假定普通 workspace 测试会覆盖它。
+- [`wen/history/wen4-archive/daoli-wen4-exec/Cargo.toml`](../../../wen/history/wen4-archive/daoli-wen4-exec/Cargo.toml#L1-L8)（归档前位于 `wen/crates/daoli-wen4-exec/`）自成工作区，不能假定普通 workspace 测试会覆盖它。
 - [`wen/scripts/cutover_verify.py`](../../../wen/scripts/cutover_verify.py#L167-L175) 限定现役 Lean 路径。
 - [`wen/bridges/verify_bridges.py`](../../../wen/bridges/verify_bridges.py#L41-L45)（及 [L433–L456](../../../wen/bridges/verify_bridges.py#L433-L456)）将桥目录顶层的其他 Lean 文件视作桥，并重新生成导出进行逐字节对照。
 - [`wen/scripts/cutover_verify.py`](../../../wen/scripts/cutover_verify.py#L2215-L2255) 还核对已提交的导出与 Dao 源文件摘要。
@@ -957,7 +957,7 @@ node --no-maglev wen/tests/run_wen4_all.mjs \
   --only retirement-inventory,wen-bridges-verify
 ```
 
-不启用账本写入或允许回退的环境变量。两套账本的实际检查见 [`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs#L939-L969)、[`noop_ledger.rs`](../../../wen/crates/daoli-wen4-exec/tests/noop_ledger.rs#L582-L636)。
+不启用账本写入或允许回退的环境变量。两套账本的实际检查见 [`fidelity_ledger.rs`](../../../wen/crates/daoli-wen4-elab/tests/fidelity_ledger.rs#L939-L969)、[`noop_ledger.rs`](../../../wen/history/wen4-archive/daoli-wen4-exec/tests/noop_ledger.rs#L582-L636)。
 
 **停止条件：** 基线存在未解释的不一致，先隔离该不一致。禁止用重写账本消除失败。
 

@@ -1,0 +1,29 @@
+# `wen/history/wen4-archive/` — Retired `(C)` Wen 4.0 Self-Hosted Execution & Compiler Stack Archive (Phase C-2)
+
+> **Salvage & Provenance Anchor (`AGENTS.md` Rule 5)**:
+> Before Phase C-2 retirement, the pre-move repository state was snapshotted to local immutable git ref:
+> `refs/salvage/wen4-c2-pre-retirement-20261218` (`f4a48a235a026d51d921385d2369c63ab60a0db6`).
+> Inspect any pre-retirement path via `git show refs/salvage/wen4-c2-pre-retirement-20261218:wen/<path>`.
+>
+> This archive lives strictly inside `wen/history/wen4-archive/` (zero new repository root entries, preserving the `v1.0` clean root layout verified by `formal/scripts/check_architecture.py`). See [`../wen3-archive/README.md`](../wen3-archive/README.md) for the earlier M6 Wen 3.0 bracketed stack archive.
+
+## Retirement Rationale (`DE-28` & Phase C-1 → Phase C-2 Convergence)
+
+Per [`30-wen4-vs-v5-disposition.zh.md`](../../../docs/design/nature-of-wen/30-wen4-vs-v5-disposition.zh.md), the `(C)` Wen 4.0 Turing execution compiler (`daoli-wen4-exec`) and self-hosted `立运曰` sources (`wen4-kernel/`, `wen4-compiler/`) carried silent clause-dropping and zero-fallback debt documented in [`../../spec/exec_noop_ledger.json`](../../spec/exec_noop_ledger.json) (`368 / 4,038` dropped clauses = `9.11%`, including `194 / 785` = `24.71%` in `wen4-kernel/` and `174 / 3,230` = `5.39%` in `wen4-compiler/`, plus `482` zero-fallback reads; [`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)). While `stage1 == stage2 == stage3` established bytewise compiler self-consistency, byte equality alone never established semantic fidelity.
+
+- **Phase C-1 (completed earlier):** [`mirror/wen4_bridge.py`](../../../mirror/wen4_bridge.py) Lock A was decoupled from `wen4_compiler_stage2.wasm` onto the standalone `#![no_std]` Rust micro-kernel [`daoli-verdict-wasm`](../../crates/daoli-verdict-wasm/src/lib.rs) ([`l4-lock-a-decoupling.zh.md`](../../../docs/design/l4-lock-a-decoupling.zh.md)), and native M2/M3 engine [`daoli-wen-m0`](../../crates/daoli-wen-m0/src/lib.rs) ([`38-native-m0-implementation.zh.md`](../../../docs/design/nature-of-wen/38-native-m0-implementation.zh.md)) was promoted to mandatory CI and `run_wen4_all.mjs`.
+- **Phase C-2 (this archive):** With Lock A external consumers cleared and `daoli-wen4-goal` decoupled from `daoli-wen4-elab` filesystem source paths, the three retired `(C)` directories were cleanly moved via `git mv` into `wen/history/wen4-archive/`, reducing active `.wen4` modules from `68` to `56` (verified by [`../../tests/verify_m6_zero_western_gate.py`](../../tests/verify_m6_zero_western_gate.py)).
+
+## Phase C-2 Replacement Table
+
+| Retired `(C)` Archive Directory | Historical Role & Honest Debt (`exec_noop_ledger.json`) | Active Replacement |
+|---|---|---|
+| [`daoli-wen4-exec/`](daoli-wen4-exec/Cargo.toml) | Standalone `立运曰` → `wasm32` compiler (`ExecStmt::NoOp` / silent drops `368/4,038`, `482` zero-fallback reads) | [`../../crates/daoli-verdict-wasm/`](../../crates/daoli-verdict-wasm/src/lib.rs) (`L4` Lock A runtime verdict + `WireNodeCert`) & [`../../crates/daoli-wen-m0/`](../../crates/daoli-wen-m0/src/lib.rs) (native M2/M3 engine) |
+| [`wen4-kernel/`](wen4-kernel/verify_wen4_kernel_src.py) | `6` self-hosted `.wen4` kernel modules (`75` routines, `785` clauses, `194` dropped = `24.71%`, `211` fallback reads) | [`../../crates/daoli-verdict-wasm/`](../../crates/daoli-verdict-wasm/src/lib.rs) (for `L4` runtime bitmask/cut verification) + [`../../crates/daoli-kernel-v2/`](../../crates/daoli-kernel-v2/src/lib.rs) + [`../../crates/daoli-wen-li/`](../../crates/daoli-wen-li/src/lib.rs) |
+| [`wen4-compiler/`](wen4-compiler/verify_wen4_compiler_src.py) | `6` self-hosted `.wen4` 6-stage compiler modules (`141` routines, `3,230` clauses, `174` dropped = `5.39%`, `271` fallback reads) | [`../../crates/daoli-wen-m0/`](../../crates/daoli-wen-m0/src/lib.rs) + [`../../crates/daoli-verdict-wasm/`](../../crates/daoli-verdict-wasm/src/lib.rs) |
+
+## Retained Anchors Outside Archive
+
+- `wen/crates/daoli-kernel/` & `wen/web/dist/daoli_kernel_wasm.wasm` (frozen v1 dual-referee anchor, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`)
+- `wen/crates/daoli-wen4-elab/` (retained intact in `wen/Cargo.toml` for `daoli-wen-port-ledger` oracle compatibility; removed from default `cargo-test-wen4-workspace`)
+- `wen/spec/exec_noop_ledger.json`, `wen/spec/statement_fidelity_ledger.json`, `wen/spec/elab_native_ledger.json` (frozen honest debt baselines)

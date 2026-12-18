@@ -4,18 +4,20 @@
 Safe under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` (zero bare `assert` statements).
 Verifies:
 1. All 8 legacy bracketed Wen 3.0 directories are retired out of active `wen/` into
-   `wen/history/wen3-archive/`, and active `wen/` (excluding `wen/history/` and the
-   frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
-2. All 68 active `.wen4` files (`30` corpus + `10` `wen4_algebra_yu_corpus` + `1` `lib/` + `6` wen4-li +
-   `6` wen4-meta + `3` wen4-seed-spec + `6` wen4-kernel + `6` wen4-compiler) satisfy strict `wen4_grammar_v1`
+   `wen/history/wen3-archive/`, all 3 retired `(C)` Phase C-2 Wen 4.0 directories
+   (`daoli-wen4-exec`, `wen4-kernel`, `wen4-compiler`) are retired out of active `wen/`
+   into `wen/history/wen4-archive/`, and active `wen/` (excluding `wen/history/` and
+   the frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
+2. All 56 active `.wen4` files (`30` corpus + `10` `wen4_algebra_yu_corpus` + `1` `lib/` +
+   `6` wen4-li + `6` wen4-meta + `3` wen4-seed-spec) satisfy strict `wen4_grammar_v1`
    hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
    standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
 3. Repository root preserves the clean `v1.0` layout (tracked root entries strictly within
    `ALLOWED_ROOT_ENTRIES`, including `.ignore`-isolated root `history/` with `history/.ignore`
    present), `formal/scripts/check_architecture.py` exits 0, and the pre-retirement salvage
-   anchor (`refs/salvage/wen3-pre-retirement-20261210`, or on fresh clones the pinned reachable
-   commit `8c6e27cf6973db348758fc740d953d92642cb5aa` / `archive/v1-final` alongside an intact
-   `wen/history/wen3-archive/`) exists in git.
+   anchors (`refs/salvage/wen3-pre-retirement-20261210` and
+   `refs/salvage/wen4-c2-pre-retirement-20261218`, or pinned reachable commits / `archive/v1-final`
+   on fresh clones) exist in git.
 4. Backward-compatible anchors `wen/web/dist/daoli_kernel_wasm.wasm` and
    `wen/web/living_workbench.mjs` remain intact.
 """
@@ -38,6 +40,20 @@ RETIRED_WEN3_DIRS = (
     "wen-equivalence",
     "wen-sitop",
 )
+
+RETIRED_WEN4_C2_DIRS = (
+    "daoli-wen4-exec",
+    "wen4-kernel",
+    "wen4-compiler",
+)
+
+RETIRED_WEN4_C2_ACTIVE_PATHS = {
+    "daoli-wen4-exec": Path("crates") / "daoli-wen4-exec",
+    "wen4-kernel": Path("wen4-kernel"),
+    "wen4-compiler": Path("wen4-compiler"),
+}
+
+ACTIVE_WEN4_EXPECTED_COUNT = 56
 
 ALLOWED_ROOT_ENTRIES = frozenset({
     ".git",
@@ -72,20 +88,25 @@ ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9]")
 
 SALVAGE_REF = "refs/salvage/wen3-pre-retirement-20261210"
 PINNED_SALVAGE_COMMIT = "8c6e27cf6973db348758fc740d953d92642cb5aa"
+WEN4_C2_SALVAGE_REF = "refs/salvage/wen4-c2-pre-retirement-20261218"
+WEN4_C2_PINNED_SALVAGE_COMMIT = "f4a48a235a026d51d921385d2369c63ab60a0db6"
 ARCHIVE_FALLBACK_TAG = "archive/v1-final"
 
 
-def resolve_salvage_anchor(repo_root: Path) -> tuple[str, str]:
+def resolve_salvage_anchor(
+    repo_root: Path,
+    salvage_ref: str = SALVAGE_REF,
+    pinned_commit: str = PINNED_SALVAGE_COMMIT,
+) -> tuple[str, str]:
     """Verify pre-retirement salvage provenance portably across local repos and fresh clones.
 
-    Checks `refs/salvage/wen3-pre-retirement-20261210` first; if absent on a fresh clone
-    (where machine-local `refs/salvage/*` refs are not fetched), falls back cleanly to the
-    pinned reachable commit `8c6e27cf6973db348758fc740d953d92642cb5aa` (verified as an ancestor
-    of HEAD) or `archive/v1-final`. Fails closed if none exist.
+    Checks `salvage_ref` first; if absent on a fresh clone (where machine-local `refs/salvage/*`
+    refs are not fetched), falls back cleanly to `pinned_commit` (verified as an ancestor of HEAD)
+    or `archive/v1-final`. Fails closed if none exist.
     """
     git_base = ["git", "-c", "core.fsmonitor=false", "-C", str(repo_root)]
     ref_proc = subprocess.run(
-        [*git_base, "rev-parse", "--verify", f"{SALVAGE_REF}^{{commit}}"],
+        [*git_base, "rev-parse", "--verify", f"{salvage_ref}^{{commit}}"],
         capture_output=True,
         text=True,
         check=False,
@@ -94,14 +115,14 @@ def resolve_salvage_anchor(repo_root: Path) -> tuple[str, str]:
         return "salvage-ref", ref_proc.stdout.strip()
 
     commit_proc = subprocess.run(
-        [*git_base, "rev-parse", "--verify", f"{PINNED_SALVAGE_COMMIT}^{{commit}}"],
+        [*git_base, "rev-parse", "--verify", f"{pinned_commit}^{{commit}}"],
         capture_output=True,
         text=True,
         check=False,
     )
     if commit_proc.returncode == 0 and commit_proc.stdout.strip():
         anc_proc = subprocess.run(
-            [*git_base, "merge-base", "--is-ancestor", PINNED_SALVAGE_COMMIT, "HEAD"],
+            [*git_base, "merge-base", "--is-ancestor", pinned_commit, "HEAD"],
             capture_output=True,
             text=True,
             check=False,
@@ -119,8 +140,8 @@ def resolve_salvage_anchor(repo_root: Path) -> tuple[str, str]:
         return "archive-tag", tag_proc.stdout.strip()
 
     raise M6GateError(
-        f"Missing required git salvage anchor: neither {SALVAGE_REF}, "
-        f"reachable pinned commit {PINNED_SALVAGE_COMMIT}, nor {ARCHIVE_FALLBACK_TAG} is present"
+        f"Missing required git salvage anchor: neither {salvage_ref}, "
+        f"reachable pinned commit {pinned_commit}, nor {ARCHIVE_FALLBACK_TAG} is present"
     )
 
 
@@ -215,6 +236,14 @@ def main() -> int:
         require(not (wen_dir / dname).exists(), f"Legacy Wen 3.0 directory still active: wen/{dname}")
         require((archive_dir / dname).is_dir(), f"Legacy Wen 3.0 directory missing from archive: {dname}")
 
+    # 2b. Verify all 3 retired (C) Phase C-2 dirs retired into wen/history/wen4-archive/
+    wen4_archive_dir = wen_dir / "history" / "wen4-archive"
+    require((wen4_archive_dir / "README.md").is_file(), "Missing wen/history/wen4-archive/README.md")
+    for dname in RETIRED_WEN4_C2_DIRS:
+        active_rel = RETIRED_WEN4_C2_ACTIVE_PATHS[dname]
+        require(not (wen_dir / active_rel).exists(), f"Retired Phase C-2 directory still active: wen/{active_rel}")
+        require((wen4_archive_dir / dname).is_dir(), f"Retired Phase C-2 directory missing from archive: {dname}")
+
     # 3. Verify 0 stray `.wen` files in active `wen/` (excluding `wen/history/` and frozen `wen/examples/`)
     stray_wen: list[str] = []
     frozen_example_wen = 0
@@ -230,7 +259,7 @@ def main() -> int:
         stray_wen.append(str(p.relative_to(repo_root)))
     require(not stray_wen, f"Stray legacy .wen files in active wen/: {stray_wen}")
 
-    # 4. Verify all 68 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
+    # 4. Verify all 56 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
     grammar = json.loads((wen_dir / "spec" / "wen4_grammar_v1.json").read_text(encoding="utf-8"))
     allowed_punct = set(grammar["allowed_punctuation"])
     forbidden_western = tuple(grammar["forbidden_western_tokens"]) + FORBIDDEN_EXTRA_TOKENS
@@ -239,7 +268,10 @@ def main() -> int:
         p for p in wen_dir.rglob("*.wen4")
         if p.relative_to(wen_dir).parts[0] not in ("history", "target")
     )
-    require(len(active_wen4) == 68, f"Expected exactly 68 active .wen4 files, found {len(active_wen4)}")
+    require(
+        len(active_wen4) == ACTIVE_WEN4_EXPECTED_COUNT,
+        f"Expected exactly {ACTIVE_WEN4_EXPECTED_COUNT} active .wen4 files, found {len(active_wen4)}",
+    )
 
     total_lines = 0
     total_chars = 0
@@ -249,8 +281,11 @@ def main() -> int:
         total_lines += lines
         total_chars += chars
 
-    # 5. Verify salvage ref (or portable pinned-commit / archive-tag fallback on fresh clones)
+    # 5. Verify salvage refs (or portable pinned-commit / archive-tag fallback on fresh clones)
     anchor_kind, salvage_sha = resolve_salvage_anchor(repo_root)
+    c2_anchor_kind, c2_salvage_sha = resolve_salvage_anchor(
+        repo_root, WEN4_C2_SALVAGE_REF, WEN4_C2_PINNED_SALVAGE_COMMIT
+    )
 
     # 6. Verify backward-compatible anchors remain intact
     kernel_v1 = wen_dir / "web" / "dist" / "daoli_kernel_wasm.wasm"
@@ -274,8 +309,10 @@ def main() -> int:
     print(
         "[PASS] verify_m6_zero_western_gate.py | "
         f"retired_wen3_dirs=8/8 (salvage={anchor_kind}:{salvage_sha[:12]}) | "
+        f"retired_wen4_c2_dirs=3/3 (salvage={c2_anchor_kind}:{c2_salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
-        f"active_wen4=68/68 (lines={total_lines} chars={total_chars}) | "
+        f"active_wen4={ACTIVE_WEN4_EXPECTED_COUNT}/{ACTIVE_WEN4_EXPECTED_COUNT} "
+        f"(lines={total_lines} chars={total_chars}) | "
         "0 Western/ASCII/retired/bit-golf/host-paths | "
         "root_clean=PASS | check_architecture=PASS | v1_anchors=INTACT"
     )

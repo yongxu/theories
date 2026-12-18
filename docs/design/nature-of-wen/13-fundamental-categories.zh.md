@@ -47,7 +47,7 @@
 - **现有切分：** 单一判断 `境 Γ ⊢ 路 p : 结论 C`；**三物分立**（[`§2 L67`](../wen-unification/ONE-WEN.zh.md#L67)）：`语境`（嵌套、用完即撤）≠ `世界状态`（相继、提交即变）≠ `观察窗`（商映射，即本体稿本义之「境」）；**四值裁决** `{定, 缺, 悖, 未}`（[`§4.7`](../wen-unification/ONE-WEN.zh.md#L106-L112)）；以及基于同一判断的三种读法 `证 / 懂 / 说`。
 - **审计结论：**
   - **最深洞见（完全保留）：** `ONE-WEN` 最早指出「不要强行合一语境、世界状态与观察窗」，并严格分清了 `缺`（有双边分裂或缺失中介见证）与 `未`（未搜到或尚缺义务，即 `unmapped_yet`）。
-  - **现实断层：** ① 彼时仓库尚未落地统一机制，导致 `daoli-wen4-elab`（[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)：`172/256` 骨架/模板）、`daoli-wen4-exec`（[`parser.rs#L967`](../../../wen/crates/daoli-wen4-exec/src/parser.rs#L967) 静默丢句）与 `daoli-wen-dong` 各自为政；② `ONE-WEN §2` 对「世界状态」「观察窗」尚未展开 `ApplicationRecord` 与非二值 `Receipt` 的闭环接口。
+  - **现实断层：** ① 彼时仓库尚未落地统一机制，导致 `daoli-wen4-elab`（[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)：`172/256` 骨架/模板）、`daoli-wen4-exec`（[`parser.rs#L967`](../../../wen/history/wen4-archive/daoli-wen4-exec/src/parser.rs#L967) 静默丢句）与 `daoli-wen-dong` 各自为政；② `ONE-WEN §2` 对「世界状态」「观察窗」尚未展开 `ApplicationRecord` 与非二值 `Receipt` 的闭环接口。
 
 ### 1.3 `SerialStream` 切分（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)）
 - **现有切分：** 四元组键控 `(Cover, w, Prior₀, Alt)`（[`ablationStep`](../../../formal/Dao/Core/SerialStream.lean#L52-L75)）；`ContractiveSync`（`Synced ↔ 联合商重置`，单射/双射步进永不同步）；`FalseConsensusAndCuts`（表面 `Prod.fst` 假共识 vs 决前探针 `preCutProbeRestoresShared` vs 吸收态 `irrevCutEscapesRollback`）；`CrossingVsStack`（`Span`、`ProperlyNested`、交叉 `(0,2)/(1,3)` 击穿栈嵌套并诱发 `FiberSplit`）；`ScopedCharts`（`ScopedState`、`ChartOp{inner, push, pop}`、`rollbackSeal` vs `lossyFaceSeal`）。

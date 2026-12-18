@@ -962,12 +962,88 @@ fn diamond_resolver() -> MapModuleResolver {
 }
 
 #[test]
-fn module_loader_source_identical_in_both_crates() {
+fn module_loader_self_contained_sha256_and_resolution_consistency() {
+    use daoli_kernel_v2::Sha256;
+    use daoli_wen4_goal::module_loader::{
+        check_import_taint, dedup_imports, load_import_closure, ImportError, ModuleResolver,
+        E_IMPORT_CYCLE, E_IMPORT_NOT_FOUND, E_IMPORT_TAINT_LEAK,
+    };
+
     let here = include_str!("../src/module_loader.rs");
-    let there = include_str!("../../daoli-wen4-elab/src/module_loader.rs");
-    assert_eq!(here, there, "module_loader.rs drifted between daoli-wen4-goal and daoli-wen4-elab");
+    let digest = Sha256::digest(here.as_bytes());
+    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    assert_eq!(
+        hex, "e364c4787d95a91e2e2a1078eb1ff5327f81868f68498a77df144fd44f27ab92",
+        "module_loader.rs SHA-256 changed; update pinned digest intentionally after review"
+    );
     assert!(here.contains("#![forbid(unsafe_code)]"));
     assert!(!here.contains("HashMap") && !here.contains("f32") && !here.contains("f64"));
+
+    // Self-contained module-resolution consistency checks (zero cross-crate filesystem coupling).
+    assert_eq!(
+        dedup_imports(vec![
+            String::from("乙"),
+            String::from("甲"),
+            String::from("乙"),
+            String::from("丙"),
+        ]),
+        vec![String::from("乙"), String::from("甲"), String::from("丙")]
+    );
+
+    let resolver = diamond_resolver();
+    let root_imports = vec![String::from("左库"), String::from("右库"), String::from("左库")];
+    let load_once = || {
+        load_import_closure(&root_imports, &resolver, |name, src| -> Result<(usize, Vec<String>), ImportError> {
+            let mut deps = Vec::new();
+            for line in src.lines() {
+                if let Some(m) = daoli_wen4_goal::lex::parse_import_sentence(line.trim_end_matches('。')) {
+                    deps.push(m);
+                }
+            }
+            Ok((name.len(), deps))
+        })
+    };
+    let run1 = load_once().expect("diamond closure succeeds");
+    let run2 = load_once().expect("diamond closure deterministic");
+    let names1: Vec<&str> = run1.iter().map(|m| m.name.as_str()).collect();
+    let names2: Vec<&str> = run2.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names1, vec!["基库", "左库", "右库"]);
+    assert_eq!(names1, names2);
+    assert_eq!(resolver.resolve("基库"), Some(DIAMOND_BASE));
+
+    let missing_err = load_import_closure(
+        &[String::from("不存在")],
+        &NoopModuleResolver,
+        |_, _| -> Result<((), Vec<String>), ImportError> { Ok(((), Vec::new())) },
+    )
+    .unwrap_err();
+    assert_eq!(missing_err.code, E_IMPORT_NOT_FOUND);
+
+    let cyc_resolver = MapModuleResolver::new()
+        .with_module("甲", "引乙。")
+        .with_module("乙", "引甲。");
+    let cyc_err = load_import_closure(
+        &[String::from("甲")],
+        &cyc_resolver,
+        |_, src| -> Result<((), Vec<String>), ImportError> {
+            let deps = src
+                .lines()
+                .filter_map(|l| daoli_wen4_goal::lex::parse_import_sentence(l.trim_end_matches('。')))
+                .collect();
+            Ok(((), deps))
+        },
+    )
+    .unwrap_err();
+    assert_eq!(cyc_err.code, E_IMPORT_CYCLE);
+
+    let leak_err = check_import_taint(
+        "纯理根",
+        WallTaint::pure_s1(),
+        true,
+        &[(String::from("验库"), WallTaint::s2())],
+    )
+    .unwrap_err();
+    assert_eq!(leak_err.code, E_IMPORT_TAINT_LEAK);
 }
 
 #[test]

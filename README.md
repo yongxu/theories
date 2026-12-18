@@ -5,7 +5,7 @@
 - **Alignment Honesty Ledger ([`docs/LOOP.md`](docs/LOOP.md))**: A humble engineering check — a servant to truth, not a loop to iterate for its own sake — verifying that our current Alignment claims stay tethered to proofs, real-world measurements, and runnable tools (`L1–L4`, `L6`, `L7`, `L9` closed on `main`; `L5`, `L8` partial; `L10` open):
   - **`R1` (`L1`) Formal Brake Closure**: [`CoAlignment.lean`](formal/Dao/Alignment/CoAlignment.lean) narrowed to sunset-bounded, zero-axiom [`BrakeReview.lean`](formal/Dao/Alignment/BrakeReview.lean) promoted into `formal/core-isolated` + `Axioms.lean`, and [`alignment-limits/paper-en.md`](docs/papers/alignment-limits-and-co-alignment/paper-en.md) §5.5 synced.
   - **`R2` (`L2`) Zero-GPU `EX9` Offline Replay**: Frozen SHA-256 runner scripts preserved verbatim; [`replay_ex9.py`](empirical/llm/real-llm-gpu-followup/replay_ex9.py) + [`ERRATUM.md`](empirical/llm/real-llm-gpu-followup/ERRATUM.md) verified verbatim cross-file measurement agreement across 36/36 raw checkpoints and repaired missing-key fallback, `* 2` duplication, and 4-bucket keys.
-  - **`R3` (`L3`) Executable *Wen* Kernel Fidelity & Trace**: `wen4-kernel` & `wen4-compiler` parse cleanly (`0/6` failed; `typed = 84`, `172` unformalised tracked honestly) and `daoli-wen4-exec` drops fell `458 → 434` with live 6-file WASM32 budget witnesses in [`kernel_clause_trace.rs`](wen/crates/daoli-wen4-exec/tests/kernel_clause_trace.rs).
+  - **`R3` (`L3`) Executable *Wen* Kernel Fidelity & Trace**: `wen4-kernel` & `wen4-compiler` parse cleanly (`0/6` failed; `typed = 84`, `172` unformalised tracked honestly) and `daoli-wen4-exec` drops fell `458 → 434` with live 6-file WASM32 budget witnesses in [`kernel_clause_trace.rs`](wen/history/wen4-archive/daoli-wen4-exec/tests/kernel_clause_trace.rs) (now archived in [`wen/history/wen4-archive/`](wen/history/wen4-archive/README.md) under Phase C-2).
   - **`R4` (`L4`) Independent `Mirror → Wen` Verification**: [`mirror/wen4_bridge.py`](mirror/wen4_bridge.py) drops verdict-echo prose, pre-decided abstention channels, and static/`stage1` fallback; Dual-WASM locks independently derive hits, refutations, abstentions, `WriteGraph` edges, and final verdicts from raw footprints + submitted proposals, fail closed on `> 50` clause slots (`CLAUSE_SLOT_OVERFLOW`), and reject spoofed `PASS`/`ALLOW` + recomputed digests (96/96 Mirror tests pass; formal runtime-to-Lean proof remains open).
 - **Full-Picture Panorama ([`docs/README.md`](docs/README.md))**: 8-row question-based map separating Axis-1 (math/engineering quality) from Axis-2 (Alignment `Evidential` vs. `Horizon`), plus all 12 primary papers.
 - **Living History Library & Full-History Atlas ([`history/README.md`](history/README.md))**: Sanitized A/B historical Lean packages, papers, and empirical pearls directly browsable in the repository ([`history/pieces/MANIFEST.json`](history/pieces/MANIFEST.json), `.ignore`-silent), queryable in <0.15s via [`history/query.py`](history/query.py), and paired with the offline interactive atlas ([`history/archaeology/index.html`](history/archaeology/index.html)) and red-card dead-end ledger ([`DE-01..DE-33`](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)) so future inquiries start from real memory instead of repeating old detours.
@@ -30,10 +30,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
 # 3. Fresh-checkout Dual-WASM bootstrap (matches .github/workflows/ci.yml; builds gitignored WASM artifacts once)
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
   -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
+  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
 node --no-maglev wen/web/copy_wasm.mjs
-cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist
-node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
+cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-verdict-wasm
 
 # 4. Verify Mirror unit tests, EX9 offline replay, and static repository integrity gates
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
