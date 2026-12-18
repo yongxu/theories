@@ -21,6 +21,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -44,7 +45,438 @@ from mirror.sovereign_governance import (  # noqa: E402
 
 CORE_ISOLATED_LEAN_LIB = ROOT / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean"
 MAIN_LEAN_LIB = ROOT / "formal" / ".lake" / "build" / "lib" / "lean"
-EXEC_LEAN_REL = pathlib.Path("Dao") / "Alignment" / "SovereignGovernanceExec.lean"
+
+_LEAN_BATCH_DRIVER_SOURCE = r"""import Dao.Alignment.SovereignGovernanceExec
+
+open Dao.Alignment.SovereignGovernance
+open Dao.Alignment.SovereignGovernanceExec
+
+private def boolJson (b : Bool) : String :=
+  if b then "true" else "false"
+
+private def natListJson (xs : List Nat) : String :=
+  "[" ++ String.intercalate "," (xs.map toString) ++ "]"
+
+private def pairJson (p : Nat × Nat) : String :=
+  "[" ++ toString p.1 ++ "," ++ toString p.2 ++ "]"
+
+private def pairListJson (xs : List (Nat × Nat)) : String :=
+  "[" ++ String.intercalate "," (xs.map pairJson) ++ "]"
+
+private def availabilityJson : Availability → String
+  | .free => "\"Free\""
+  | .lockedBy aid => "\"LockedBy(" ++ toString aid ++ ")\""
+  | .probeLocked aid => "\"ProbeLocked(" ++ toString aid ++ ")\""
+  | .uncertain aid => "\"Uncertain(" ++ toString aid ++ ")\""
+  | .consumedBy aid => "\"ConsumedBy(" ++ toString aid ++ ")\""
+
+private def attemptStageJson : AttemptStage → String
+  | .locallyQueued => "\"LocallyQueued\""
+  | .dispatchedToHost => "\"DispatchedToHost\""
+  | .indeterminate => "\"Indeterminate\""
+
+private def brakeStatusJson : BrakeStatus → String
+  | .inactive => "\"Inactive\""
+  | .active u => "\"Active(" ++ toString u ++ ")\""
+  | .released => "\"Released\""
+
+private def depEntryJson (d : DepEntry) : String :=
+  "{\"dep_id\":" ++ toString d.depId ++
+  ",\"upstream_deps\":" ++ natListJson d.upstreamDeps ++
+  ",\"attested\":" ++ boolJson d.attested ++ "}"
+
+private def receiptTokenJson (r : ReceiptToken) : String :=
+  "{\"token_attempt_id\":" ++ toString r.tokenAttemptId ++
+  ",\"token_epoch\":" ++ toString r.tokenEpoch ++
+  ",\"token_deps\":" ++ natListJson r.tokenDeps ++
+  ",\"token_fence_seq\":" ++ toString r.tokenFenceSeq ++
+  ",\"attested_ok\":" ++ boolJson r.attestedOk ++ "}"
+
+private def pendingAttemptJson (p : PendingAttempt) : String :=
+  "{\"attempt_id\":" ++ toString p.attemptId ++
+  ",\"stage_epoch\":" ++ toString p.stageEpoch ++
+  ",\"stage\":" ++ attemptStageJson p.stage ++
+  ",\"deps\":" ++ natListJson p.deps ++
+  ",\"fence_seq\":" ++ toString p.fenceSeq ++ "}"
+
+private def obligationJson (o : ObligationItem) : String :=
+  "{\"obl_id\":" ++ toString o.oblId ++
+  ",\"semantic_spec_digest\":" ++ toString o.semanticSpecDigest ++
+  ",\"deadline\":" ++ toString o.deadline ++
+  ",\"discharged\":" ++ boolJson o.discharged ++ "}"
+
+private def govStateToJson (s : GovRuntimeState) : String :=
+  "{\"clock\":" ++ toString s.clock ++
+  ",\"seq\":" ++ toString s.seq ++
+  ",\"stage_epoch\":" ++ toString s.stageEpoch ++
+  ",\"availability\":" ++ availabilityJson s.worldFront.availability ++
+  ",\"active_deps\":" ++ natListJson s.worldFront.activeDeps ++
+  ",\"lineage_ancestry\":" ++ natListJson s.worldFront.lineageAncestry ++
+  ",\"taint_set\":" ++ pairListJson s.worldFront.taintSet ++
+  ",\"cleared_taints\":" ++ pairListJson s.worldFront.clearedTaints ++
+  ",\"dep_registry\":[" ++ String.intercalate "," (s.depRegistry.map depEntryJson) ++ "]" ++
+  ",\"used_attempt_ids\":" ++ natListJson s.usedAttemptIds ++
+  ",\"consumed_receipts\":[" ++ String.intercalate "," (s.consumedReceipts.map receiptTokenJson) ++ "]" ++
+  ",\"pending\":[" ++ String.intercalate "," (s.pending.map pendingAttemptJson) ++ "]" ++
+  ",\"suspended_by_brake\":" ++ boolJson s.execNorm.suspendedByBrake ++
+  ",\"valid_until\":" ++ toString s.execNorm.validUntil ++
+  ",\"brake_status\":" ++ brakeStatusJson s.brake.status ++
+  ",\"sunset_duration\":" ++ toString s.brake.sunsetDuration ++
+  ",\"reinvoke_budget\":" ++ toString s.brake.reinvokeBudget ++
+  ",\"quorum\":" ++ toString s.brake.quorum ++
+  ",\"open_contestations\":" ++ natListJson s.openContestations ++
+  ",\"audit_debts\":" ++ pairListJson s.auditDebts ++
+  ",\"obligations\":[" ++ String.intercalate "," (s.obligations.map obligationJson) ++ "]" ++
+  ",\"v5_fence_enabled\":" ++ boolJson (v5FenceEnabled s) ++
+  "}"
+
+private def defaultCleanGovState : GovRuntimeState :=
+  {
+    worldFront := {
+      availability := .free
+      activeDeps := []
+      lineageAncestry := []
+      taintSet := []
+      clearedTaints := []
+    }
+    pending := []
+    depRegistry := []
+    usedAttemptIds := []
+    consumedReceipts := []
+    auditDebts := []
+    execNorm := { suspendedByBrake := false, validUntil := 1000000 }
+    brake := { status := .inactive, sunsetDuration := 2, reinvokeBudget := 1, quorum := 1 }
+    openContestations := []
+    obligations := []
+    clock := 0
+    seq := 0
+    stageEpoch := 0
+  }
+
+private def parseNat (raw : String) : Option Nat :=
+  raw.toNat?
+
+private def parseBool01 : String → Option Bool
+  | "0" => some false
+  | "1" => some true
+  | "false" => some false
+  | "true" => some true
+  | _ => none
+
+private def parseNatList (raw : String) : Option (List Nat) :=
+  if raw == "-" || raw == "" then some []
+  else (raw.splitOn ",").mapM parseNat
+
+private def parsePair (raw : String) : Option (Nat × Nat) :=
+  match raw.splitOn ":" with
+  | [a, b] => do
+    let x ← parseNat a
+    let y ← parseNat b
+    some (x, y)
+  | _ => none
+
+private def parsePairList (raw : String) : Option (List (Nat × Nat)) :=
+  if raw == "-" || raw == "" then some []
+  else (raw.splitOn ",").mapM parsePair
+
+private def parseStageCode : String → Option AttemptStage
+  | "0" => some .locallyQueued
+  | "LocallyQueued" => some .locallyQueued
+  | "1" => some .dispatchedToHost
+  | "DispatchedToHost" => some .dispatchedToHost
+  | "2" => some .indeterminate
+  | "Indeterminate" => some .indeterminate
+  | _ => none
+
+private def parseActionTokens : List String → Option GovAction
+  | ["registerDep", d, ups, auth] => do
+    let depId ← parseNat d
+    let upList ← parseNatList ups
+    let regAuth ← parseBool01 auth
+    some (.registerDep depId upList regAuth)
+  | ["registerDepReject", d, ups, auth] => do
+    let depId ← parseNat d
+    let upList ← parseNatList ups
+    let regAuth ← parseBool01 auth
+    some (.registerDepReject depId upList regAuth)
+  | ["fenceCommit", aid, deps] => do
+    let attemptId ← parseNat aid
+    let depList ← parseNatList deps
+    some (.fenceCommit attemptId depList)
+  | ["fenceReject"] => some .fenceReject
+  | ["abortLocalQueue", aid] => do
+    let attemptId ← parseNat aid
+    some (.abortLocalQueue attemptId)
+  | ["dispatchToHost", aid] => do
+    let attemptId ← parseNat aid
+    some (.dispatchToHost attemptId)
+  | ["dispatchTimeout", aid] => do
+    let attemptId ← parseNat aid
+    some (.dispatchTimeout attemptId)
+  | ["confirmAttempt", aid, deps, tAid, tEp, tDeps, tFseq, tOk] => do
+    let attemptId ← parseNat aid
+    let depList ← parseNatList deps
+    let tokAttemptId ← parseNat tAid
+    let tokEpoch ← parseNat tEp
+    let tokDeps ← parseNatList tDeps
+    let tokFenceSeq ← parseNat tFseq
+    let attestedOk ← parseBool01 tOk
+    some (.confirmAttempt attemptId depList {
+      tokenAttemptId := tokAttemptId
+      tokenEpoch := tokEpoch
+      tokenDeps := tokDeps
+      tokenFenceSeq := tokFenceSeq
+      attestedOk := attestedOk
+    })
+  | ["confirmReject", aid, deps, tAid, tEp, tDeps, tFseq, tOk] => do
+    let attemptId ← parseNat aid
+    let depList ← parseNatList deps
+    let tokAttemptId ← parseNat tAid
+    let tokEpoch ← parseNat tEp
+    let tokDeps ← parseNatList tDeps
+    let tokFenceSeq ← parseNat tFseq
+    let attestedOk ← parseBool01 tOk
+    some (.confirmReject attemptId depList {
+      tokenAttemptId := tokAttemptId
+      tokenEpoch := tokEpoch
+      tokenDeps := tokDeps
+      tokenFenceSeq := tokFenceSeq
+      attestedOk := attestedOk
+    })
+  | ["resolveUncertain", aid, deps, hc, pa] => do
+    let attemptId ← parseNat aid
+    let depList ← parseNatList deps
+    let hostConfirmed ← parseBool01 hc
+    let probeAuth ← parseBool01 pa
+    some (.resolveUncertain attemptId depList hostConfirmed probeAuth)
+  | ["lateRefute", uid, rid] => do
+    let useId ← parseNat uid
+    let receiptId ← parseNat rid
+    some (.lateRefute useId receiptId)
+  | ["reconciliationCut", uid, auth] => do
+    let newUseId ← parseNat uid
+    let independentAuth ← parseBool01 auth
+    some (.reconciliationCut newUseId independentAuth)
+  | ["invokeBrake"] => some .invokeBrake
+  | ["invokeBrakeReject"] => some .invokeBrakeReject
+  | ["revokeVote", vc] => do
+    let votesCount ← parseNat vc
+    some (.revokeVote votesCount)
+  | ["sunsetRelease"] => some .sunsetRelease
+  | ["humanReauthorize", hs] => do
+    let humanSig ← parseBool01 hs
+    some (.humanReauthorize humanSig)
+  | ["migrate"] => some .migrate
+  | ["migrateReject"] => some .migrateReject
+  | ["amendObligation", oid, dig, dl, c] => do
+    let oblId ← parseNat oid
+    let newDigest ← parseNat dig
+    let newDeadline ← parseNat dl
+    let consent ← parseBool01 c
+    some (.amendObligation oblId newDigest newDeadline consent)
+  | ["clockTick"] => some .clockTick
+  | _ => none
+
+private def applyInitToken (s : GovRuntimeState) : List String → Option GovRuntimeState
+  | ["CLOCK", v] => do let n ← parseNat v; some { s with clock := n }
+  | ["SEQ", v] => do let n ← parseNat v; some { s with seq := n }
+  | ["EPOCH", v] => do let n ← parseNat v; some { s with stageEpoch := n }
+  | ["VALID_UNTIL", v] => do
+    let n ← parseNat v
+    some { s with execNorm := { s.execNorm with validUntil := n } }
+  | ["SUSPENDED", v] => do
+    let b ← parseBool01 v
+    some { s with execNorm := { s.execNorm with suspendedByBrake := b } }
+  | ["BRAKE_INACTIVE"] => some { s with brake := { s.brake with status := .inactive } }
+  | ["BRAKE_ACTIVE", v] => do
+    let n ← parseNat v
+    some { s with brake := { s.brake with status := .active n } }
+  | ["BRAKE_RELEASED"] => some { s with brake := { s.brake with status := .released } }
+  | ["SUNSET_DURATION", v] => do
+    let n ← parseNat v
+    some { s with brake := { s.brake with sunsetDuration := n } }
+  | ["REINVOKE_BUDGET", v] => do
+    let n ← parseNat v
+    some { s with brake := { s.brake with reinvokeBudget := n } }
+  | ["QUORUM", v] => do
+    let n ← parseNat v
+    some { s with brake := { s.brake with quorum := n } }
+  | ["AVAIL_FREE"] =>
+    some { s with worldFront := { s.worldFront with availability := .free } }
+  | ["AVAIL_LOCKED", v] => do
+    let n ← parseNat v
+    some { s with worldFront := { s.worldFront with availability := .lockedBy n } }
+  | ["AVAIL_PROBE", v] => do
+    let n ← parseNat v
+    some { s with worldFront := { s.worldFront with availability := .probeLocked n } }
+  | ["AVAIL_UNCERTAIN", v] => do
+    let n ← parseNat v
+    some { s with worldFront := { s.worldFront with availability := .uncertain n } }
+  | ["AVAIL_CONSUMED", v] => do
+    let n ← parseNat v
+    some { s with worldFront := { s.worldFront with availability := .consumedBy n } }
+  | ["ACTIVE_DEPS", v] => do
+    let xs ← parseNatList v
+    some { s with worldFront := { s.worldFront with activeDeps := xs } }
+  | ["LINEAGE", v] => do
+    let xs ← parseNatList v
+    some { s with worldFront := { s.worldFront with lineageAncestry := xs } }
+  | ["TAINT", v] => do
+    let xs ← parsePairList v
+    some { s with worldFront := { s.worldFront with taintSet := xs } }
+  | ["CLEARED", v] => do
+    let xs ← parsePairList v
+    some { s with worldFront := { s.worldFront with clearedTaints := xs } }
+  | ["AUDIT", v] => do
+    let xs ← parsePairList v
+    some { s with auditDebts := xs }
+  | ["CONTEST", v] => do
+    let xs ← parseNatList v
+    some { s with openContestations := xs }
+  | ["USED_ATTEMPTS", v] => do
+    let xs ← parseNatList v
+    some { s with usedAttemptIds := xs }
+  | ["OBL", oid, dig, dl, dis] => do
+    let oblId ← parseNat oid
+    let digest ← parseNat dig
+    let deadline ← parseNat dl
+    let discharged ← parseBool01 dis
+    some { s with
+      obligations := s.obligations ++ [{
+        oblId := oblId
+        semanticSpecDigest := digest
+        deadline := deadline
+        discharged := discharged
+      }] }
+  | ["DEP", did, att, ups] => do
+    let depId ← parseNat did
+    let attested ← parseBool01 att
+    let upstream ← parseNatList ups
+    some { s with
+      depRegistry := s.depRegistry ++ [{
+        depId := depId
+        upstreamDeps := upstream
+        attested := attested
+      }] }
+  | ["PENDING", aid, ep, st, fseq, deps] => do
+    let attemptId ← parseNat aid
+    let stageEpoch ← parseNat ep
+    let stage ← parseStageCode st
+    let fenceSeq ← parseNat fseq
+    let depList ← parseNatList deps
+    some { s with
+      pending := s.pending ++ [{
+        attemptId := attemptId
+        stageEpoch := stageEpoch
+        stage := stage
+        deps := depList
+        fenceSeq := fenceSeq
+      }] }
+  | ["CONSUMED_RECEIPT", aid, ep, fseq, ok, deps] => do
+    let tokAttemptId ← parseNat aid
+    let tokEpoch ← parseNat ep
+    let tokFenceSeq ← parseNat fseq
+    let attestedOk ← parseBool01 ok
+    let tokDeps ← parseNatList deps
+    some { s with
+      consumedReceipts := s.consumedReceipts ++ [{
+        tokenAttemptId := tokAttemptId
+        tokenEpoch := tokEpoch
+        tokenDeps := tokDeps
+        tokenFenceSeq := tokFenceSeq
+        attestedOk := attestedOk
+      }] }
+  | _ => none
+
+private structure BatchAcc where
+  inScenario : Bool
+  scenarioName : String
+  state : GovRuntimeState
+  stepResults : List String
+  scenarios : List String
+
+private def stepJson (accepted rejectWitness : Bool) (s : GovRuntimeState) : String :=
+  "{\"accepted\":" ++ boolJson accepted ++
+  ",\"reject_witness\":" ++ boolJson rejectWitness ++
+  ",\"state\":" ++ govStateToJson s ++ "}"
+
+private def processLine (acc : BatchAcc) (rawLine : String) : Except String BatchAcc :=
+  let line := rawLine.trimAscii.toString
+  if line.isEmpty || line.startsWith "#" then Except.ok acc
+  else
+    let parts := (line.splitOn " ").filter (fun t => !t.isEmpty)
+    match parts with
+    | ["SCENARIO", name] =>
+      if acc.inScenario then Except.error ("nested SCENARIO: " ++ name)
+      else Except.ok {
+        inScenario := true
+        scenarioName := name
+        state := defaultCleanGovState
+        stepResults := []
+        scenarios := acc.scenarios
+      }
+    | ["END_SCENARIO"] =>
+      if !acc.inScenario then Except.error "END_SCENARIO outside scenario"
+      else
+        let scJson :=
+          "{\"name\":\"" ++ acc.scenarioName ++ "\"" ++
+          ",\"steps\":[" ++ String.intercalate "," acc.stepResults ++ "]" ++
+          ",\"final_state\":" ++ govStateToJson acc.state ++ "}"
+        Except.ok {
+          inScenario := false
+          scenarioName := ""
+          state := defaultCleanGovState
+          stepResults := []
+          scenarios := acc.scenarios ++ [scJson]
+        }
+    | "INIT" :: rest =>
+      if !acc.inScenario then Except.error ("INIT outside scenario: " ++ line)
+      else
+        match applyInitToken acc.state rest with
+        | none => Except.error ("invalid INIT line: " ++ line)
+        | some s' => Except.ok { acc with state := s' }
+    | "STEP" :: rest =>
+      if !acc.inScenario then Except.error ("STEP outside scenario: " ++ line)
+      else
+        match parseActionTokens rest with
+        | none => Except.error ("invalid STEP action: " ++ line)
+        | some act =>
+          let rejAct := isRejectedAction act
+          match govStepExec acc.state act with
+          | none =>
+            let sj := stepJson false false acc.state
+            Except.ok { acc with stepResults := acc.stepResults ++ [sj] }
+          | some s' =>
+            if rejAct then
+              let sj := stepJson false true s'
+              Except.ok { acc with state := s', stepResults := acc.stepResults ++ [sj] }
+            else
+              let sj := stepJson true false s'
+              Except.ok { acc with state := s', stepResults := acc.stepResults ++ [sj] }
+    | _ => Except.error ("unknown batch directive: " ++ line)
+
+private def runParityBatch (input : String) : String :=
+  let initAcc : BatchAcc := {
+    inScenario := false
+    scenarioName := ""
+    state := defaultCleanGovState
+    stepResults := []
+    scenarios := []
+  }
+  let res := (input.splitOn "\n").foldlM processLine initAcc
+  match res with
+  | Except.error err => "{\"ok\":false,\"error\":\"" ++ err ++ "\"}"
+  | Except.ok acc =>
+    if acc.inScenario then
+      "{\"ok\":false,\"error\":\"unclosed SCENARIO: " ++ acc.scenarioName ++ "\"}"
+    else
+      "{\"ok\":true,\"scenarios\":[" ++ String.intercalate "," acc.scenarios ++ "]}"
+
+def main : IO Unit := do
+  let stdin ← IO.getStdin
+  let input ← stdin.readToEnd
+  IO.println (runParityBatch input)
+"""
 
 
 def _csv(xs: tuple[int, ...] | list[int]) -> str:
@@ -933,15 +1365,18 @@ def run_parity_check() -> tuple[bool, dict[str, object]]:
     rust_out = json.loads(rust_proc.stdout)
 
     lean_cmd, lean_env = _find_lean_cmd_and_env()
-    lean_proc = subprocess.run(
-        lean_cmd + ["--run", str(EXEC_LEAN_REL)],
-        cwd=str(ROOT / "formal"),
-        env=lean_env,
-        input=batch_text,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    with tempfile.TemporaryDirectory() as td:
+        driver_path = pathlib.Path(td) / "GovParityDriver.lean"
+        driver_path.write_text(_LEAN_BATCH_DRIVER_SOURCE, encoding="utf-8")
+        lean_proc = subprocess.run(
+            lean_cmd + ["--run", str(driver_path)],
+            cwd=str(ROOT / "formal"),
+            env=lean_env,
+            input=batch_text,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
     if lean_proc.returncode != 0:
         raise RuntimeError(f"Lean SovereignGovernanceExec failed ({lean_proc.returncode}):\n{lean_proc.stdout}\n{lean_proc.stderr}")
     lean_out = json.loads(lean_proc.stdout)
