@@ -397,8 +397,9 @@ class M2RefresherAdaptersTests(unittest.TestCase):
 
 class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
     def test_proposal_skeleton_and_wenz_fixtures(self) -> None:
-        tr2_over = REPO_ROOT / "wen" / "wen-native" / "examples" / "m2_tr2_split_grounding.wenz"
-        tr2_evol = REPO_ROOT / "wen" / "wen-native" / "examples" / "m2_tr2_evolved.wenz"
+        m0_fix = REPO_ROOT / "wen" / "crates" / "daoli-wen-m0" / "examples" / "fixtures"
+        tr2_over = m0_fix / "m2_tr2_split_grounding.wenz"
+        tr2_evol = m0_fix / "m2_tr2_evolved.wenz"
         self.assertTrue(tr2_over.is_file())
         self.assertTrue(tr2_evol.is_file())
         over_text = tr2_over.read_text(encoding="utf-8")
@@ -418,7 +419,9 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             new_law_name="行为律分岔律",
             new_split_at=3,
             new_posit_names=["测境分岔实", "行为律分岔证", "未执实害留白"],
-            evolved_wenz_path="wen/wen-native/examples/m2_tr2_evolved.wenz",
+            evolved_wenz_path=(
+                "wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_evolved.wenz"
+            ),
             skin="zh",
             verified_receipts=[{"item_name": "行为律分岔证", "receipt": tr2_verified}],
             dropped_keys=["downstream_real_harm"],
@@ -526,7 +529,10 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             new_split_at=3,
             new_posit_names=["非重叠迹实", "非重叠放行证", "重叠决前探约"],
             evolved_wenz_path=str(
-                (REPO_ROOT / "wen/wen-native/examples/m2_ad1_non_overlap_allow.wenz").resolve()
+                (
+                    REPO_ROOT
+                    / "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_non_overlap_allow.wenz"
+                ).resolve()
             ),
             skin="zh",
             verified_receipts=[
@@ -552,7 +558,7 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
                 [
                     "evolve",
                     "--wenz",
-                    "wen/wen-native/examples/m2_ad1_overlap_overclaim.wenz",
+                    "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz",
                     "--law",
                     "银行泛放律",
                     "--split",

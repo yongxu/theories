@@ -206,9 +206,23 @@ class WenWorkbenchWrappersAndGatesTests(unittest.TestCase):
             p_harm.write_text(json.dumps(rec_harm), encoding="utf-8")
 
             over_wenz = Path(
-                REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_split_grounding.wenz"
+                REPO_ROOT,
+                "wen",
+                "crates",
+                "daoli-wen-m0",
+                "examples",
+                "fixtures",
+                "m2_tr2_split_grounding.wenz",
             )
-            evol_wenz = Path(REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_evolved.wenz")
+            evol_wenz = Path(
+                REPO_ROOT,
+                "wen",
+                "crates",
+                "daoli-wen-m0",
+                "examples",
+                "fixtures",
+                "m2_tr2_evolved.wenz",
+            )
 
             ask_res = wen_ask_file(
                 law="越界实害律",
@@ -452,7 +466,13 @@ class WenWorkbenchCliMcpWebTests(unittest.TestCase):
 
             # `wen explain`, `wen ask`, `wen workspace` CLI dispatch
             evol_wenz = Path(
-                REPO_ROOT, "wen", "wen-native", "examples", "m2_tr2_evolved.wenz"
+                REPO_ROOT,
+                "wen",
+                "crates",
+                "daoli-wen-m0",
+                "examples",
+                "fixtures",
+                "m2_tr2_evolved.wenz",
             )
             exp_buf = io.StringIO()
             with redirect_stdout(exp_buf):

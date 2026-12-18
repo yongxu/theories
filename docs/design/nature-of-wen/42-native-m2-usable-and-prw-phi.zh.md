@@ -13,7 +13,7 @@
    - **多候选审视、解释读法与工作区持久化（[`reality.rs`](../../../wen/crates/daoli-wen-m0/src/reality.rs) · `workspace.rs`）：** 新增 `inspect_law_candidates` 与 `explain_item`（输出 `ItemAt`、墙位、`pure_li`、`unused_binders` 及中英双语 `unit_to_wenz`）；新增 `m0-workspace/v1` 仅追加账本，重载时自动重放 `Delta::Tui` 退役记录，并在 `workspace status` / `ask` / `evolve` 中对磁盘哈希漂移的回执自动转标 `EmpiricalReceipt::Stale`。
    - **通用 CLI 子命令：** 新增 `wen_m0 ask`、`wen_m0 explain`、`wen_m0 evolve` 与 `wen_m0 workspace {init, add-wenz, attach-receipt, status}`（`0` 返 `GroundedDing` / `EvolvedAndVerified`、`2` 返诚实阻断/未定、`1` 返输入或解析失败）。
 
-2. **外部观测刷新器与第二域（`TR2 L5`）夹具（[`mirror/m2_refresher.py`](../../../mirror/m2_refresher.py) · [`m2_tr2_split_grounding.wenz`](../../../wen/wen-native/examples/m2_tr2_split_grounding.wenz) · [`m2_tr2_evolved.wenz`](../../../wen/wen-native/examples/m2_tr2_evolved.wenz)）：**
+2. **外部观测刷新器与第二域（`TR2 L5`）夹具（[`mirror/m2_refresher.py`](../../../mirror/m2_refresher.py) · [`m2_tr2_split_grounding.wenz`](../../../wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_split_grounding.wenz) · [`m2_tr2_evolved.wenz`](../../../wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_evolved.wenz)）：**
    - 纯 Python 标准库、零裸 `assert`、零浮点、精确 `Fraction`，复用 `mirror.receipt_adapters` 与 `mirror.second_checker` 输出标准 `m0-receipt/v1`：`refresh_snow_crab_receipt`（`28000/2477` `refuted`，哈希漂移转 `stale`）、`refresh_tr2_l5_receipt`（`act_law_split` 为 `verified`，`real_harm_overclaim` 诚实 `refuted`）、`refresh_bridges_ledger_receipt`（27 桥 `verified`/`stale`）与 `refresh_second_checker_receipt`（**仅认 `nanoda_bin`、严拒同核 `leanchecker`**）。
    - 实现与 Rust `reality.rs` **逐字节一致**的 `compute_m0_actual_state_digest` / `compute_m0_domain_spec_digest`（含负 `i64` 小端序与 UTF-8 键序），提供 `emit_domain_bundle`、`build_collision_proposal_skeleton`（`untrusted_source: true`）与 fail-closed `run_wen_m0_cli`。
    - 补齐第二个独立真实域 **`TR2 L5`** `.wenz` 夹具：过宽的「由 TR2 证成真实下游实害」模型在 `real_harm_overclaim` 回执下重开为 `ReopenedQue`，经 `evolve` 收窄为「仅行为律分布分岔、实害留白」并过 `daoli-wen-referee` 校验。
@@ -37,12 +37,12 @@ python3 -B -O -m mirror prw-phi status --ledger docs/design/nature-of-wen/prw_ph
 TMPD=$(mktemp -d)
 python3 -B -O -m mirror wen refresh --target tr2-l5 --item-name "测境实" --claim-mode act_law_split --out "$TMPD/obs.json" --json
 python3 -B -O -m mirror wen refresh --target tr2-l5 --item-name "行为律实害假" --claim-mode real_harm_overclaim --out "$TMPD/overclaim.json" --json
-./wen/target/debug/wen_m0 ask --wenz wen/wen-native/examples/m2_tr2_split_grounding.wenz \
+./wen/target/debug/wen_m0 ask --wenz wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_split_grounding.wenz \
   --law "越界实害律" --split 2 --posit "测境实" --posit "行为律实害假" \
   --receipt "测境实=$TMPD/obs.json" --receipt "行为律实害假=$TMPD/overclaim.json" --json
 
 # 3. 解释单条规律的墙位、未用绑定与中英文渲染，或把自由文草稿转入 S2 四键检查
-./wen/target/debug/wen_m0 explain --wenz wen/wen-native/examples/m2_tr2_evolved.wenz --item "行为律分岔律" --split 3 --render both --json
+./wen/target/debug/wen_m0 explain --wenz wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_evolved.wenz --item "行为律分岔律" --split 3 --render both --json
 python3 -B -O -m mirror wen draft --text "境: 东白令海\n言: 闭湾守恒失效\n前设: 闭湾平衡\n异解: 非捕捞外损" --strict --json
 ```
 

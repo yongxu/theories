@@ -593,7 +593,7 @@ def _run_tr2_overclaim_preset(
         claim_mode="real_harm_overclaim",
     )
     receipts = [rec_obs, rec_harm]
-    wenz_rel = "wen/wen-native/examples/m2_tr2_split_grounding.wenz"
+    wenz_rel = "wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_split_grounding.wenz"
     with tempfile.TemporaryDirectory() as tmpdir:
         p_obs = Path(tmpdir, "tr2_obs.json")
         p_harm = Path(tmpdir, "tr2_harm.json")
@@ -673,7 +673,7 @@ def _run_tr2_act_split_preset(
         refresh_tr2_l5_receipt(root, item_name=item, claim_mode="act_law_split")
         for item in items
     ]
-    wenz_rel = "wen/wen-native/examples/m2_tr2_evolved.wenz"
+    wenz_rel = "wen/crates/daoli-wen-m0/examples/fixtures/m2_tr2_evolved.wenz"
     with tempfile.TemporaryDirectory() as tmpdir:
         args = [
             "ask",
@@ -750,7 +750,7 @@ def _run_ad1_overlap_overclaim_preset(
         root, item_name="泛放无漏假", claim_mode="overlap_allow_overclaim"
     )
     receipts = [obs_rec, overclaim_rec]
-    wenz_rel = "wen/wen-native/examples/m2_ad1_overlap_overclaim.wenz"
+    wenz_rel = "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz"
     with tempfile.TemporaryDirectory() as tmpdir:
         p_obs = Path(tmpdir, "ad1_obs.json")
         p_over = Path(tmpdir, "ad1_overclaim.json")
@@ -830,7 +830,7 @@ def _run_ad1_non_overlap_allow_preset(
         refresh_ad1_real_harm_receipt(root, item_name=item, claim_mode="non_overlap_allow")
         for item in items
     ]
-    wenz_rel = "wen/wen-native/examples/m2_ad1_non_overlap_allow.wenz"
+    wenz_rel = "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_non_overlap_allow.wenz"
     with tempfile.TemporaryDirectory() as tmpdir:
         args = [
             "ask",
