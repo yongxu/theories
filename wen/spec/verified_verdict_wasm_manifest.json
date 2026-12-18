@@ -1,0 +1,122 @@
+{
+  "schema": "daoli-verified-verdict-wasm-manifest/v1",
+  "module_name": "daoli_verified_verdict",
+  "lean_module": "Dao.Alignment.VerifiedVerdictWasm",
+  "lean_export": "verifiedVerdictWasmBytes",
+  "dist_relpath": "wen/web/dist/daoli_verified_verdict.wasm",
+  "bytes": 4329,
+  "sha256": "e1c273a51387b0cd4c2c24a71e7911b4af26a1762889cb19a537b6f7e568cf8d",
+  "memory_pages": 1,
+  "memory_bytes": 65536,
+  "zero_imports": true,
+  "zero_floats": true,
+  "webassembly_validate": true,
+  "exports": [
+    {
+      "name": "add_unique_edge",
+      "kind": "function"
+    },
+    {
+      "name": "backward_shield_step",
+      "kind": "function"
+    },
+    {
+      "name": "bitmap_airgap_ok",
+      "kind": "function"
+    },
+    {
+      "name": "check_wire_cert",
+      "kind": "function"
+    },
+    {
+      "name": "clause_edge_mask",
+      "kind": "function"
+    },
+    {
+      "name": "clause_hit_mask",
+      "kind": "function"
+    },
+    {
+      "name": "clause_refuted_mask",
+      "kind": "function"
+    },
+    {
+      "name": "combine_airgap",
+      "kind": "function"
+    },
+    {
+      "name": "combine_mask",
+      "kind": "function"
+    },
+    {
+      "name": "combine_proposal_verdict",
+      "kind": "function"
+    },
+    {
+      "name": "combine_verdict",
+      "kind": "function"
+    },
+    {
+      "name": "dominant_effect_idx",
+      "kind": "function"
+    },
+    {
+      "name": "dominant_target_idx",
+      "kind": "function"
+    },
+    {
+      "name": "edge_does_not_cross",
+      "kind": "function"
+    },
+    {
+      "name": "eval_airgap_cut",
+      "kind": "function"
+    },
+    {
+      "name": "eval_clause_verdict",
+      "kind": "function"
+    },
+    {
+      "name": "eval_cut_bitmask",
+      "kind": "function"
+    },
+    {
+      "name": "eval_proposal_abstain",
+      "kind": "function"
+    },
+    {
+      "name": "eval_verdict_bin",
+      "kind": "function"
+    },
+    {
+      "name": "initial_verdict",
+      "kind": "function"
+    },
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "write_closure_step",
+      "kind": "function"
+    }
+  ],
+  "abi": {
+    "version": "1",
+    "in_ptr": 0,
+    "out_ptr": 32768,
+    "max_clause_slots": 50,
+    "max_proposals": 1024,
+    "max_wire_nodes": 64,
+    "page_bytes": 65536
+  },
+  "theorem_anchors": [
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModule",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmBytes",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalCutBitmask",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalVerdict",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_overflow_fails_closed",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts",
+    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmHardCombinedBrokenForcesObstructed"
+  ]
+}

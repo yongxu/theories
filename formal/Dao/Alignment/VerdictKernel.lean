@@ -1883,7 +1883,7 @@ structure VerdictOutput where
   hardCombined : CutEval
   taintedWrite : CutEval
 
-private def pairEqBool (p q : Nat × Nat) : Bool :=
+def pairEqBool (p q : Nat × Nat) : Bool :=
   natEq p.1 q.1 && natEq p.2 q.2
 
 private theorem pairEqBoolSound {p q : Nat × Nat} (h : pairEqBool p q = true) : p = q := by
@@ -1892,7 +1892,7 @@ private theorem pairEqBoolSound {p q : Nat × Nat} (h : pairEqBool p q = true) :
   have ⟨h1, h2⟩ := andTrueIff.mp h
   exact Prod.ext (natEqSound h1) (natEqSound h2)
 
-private def hasEdge : List (Nat × Nat) → Nat × Nat → Bool
+def hasEdge : List (Nat × Nat) → Nat × Nat → Bool
   | [], _ => false
   | x :: xs, e => pairEqBool x e || hasEdge xs e
 
@@ -1973,7 +1973,7 @@ theorem memAddUniqueEdgeIff (edges : List (Nat × Nat)) (u v a b : Nat) :
         have hPair : (a, b) = (u, v) := Prod.ext hEq.1 hEq.2
         exact (memAppendSingle edges (u, v) (a, b)).mpr (Or.inr hPair)
 
-private def boolToNat (b : Bool) : Nat := cond b 1 0
+def boolToNat (b : Bool) : Nat := cond b 1 0
 
 /-- Appends derived edges for one clause at slot `idx` (`actId = 5 + idx`), matching `lib.rs:367-381`. -/
 def deriveClauseEdges (edges : List (Nat × Nat)) (idx : Nat) (c : ClauseInput) (actionMode : Nat) :
@@ -1990,7 +1990,7 @@ def deriveClauseEdges (edges : List (Nat × Nat)) (idx : Nat) (c : ClauseInput) 
     (addUniqueEdge (addUniqueEdge e3 nodeBreachSource actId) actId nodeBoundaryAnchor)
     e3
 
-private def evalClausesAux (actionMode : Nat) :
+def evalClausesAux (actionMode : Nat) :
     Nat → List ClauseInput → List Nat → List Nat → Nat → Nat → Nat → Nat → List (Nat × Nat) →
       (List Nat × List Nat × Nat × Nat × Nat × Nat × List (Nat × Nat))
   | _, [], cvs, cags, thm, trm, accAg, accVd, edges =>
@@ -2008,7 +2008,7 @@ private def evalClausesAux (actionMode : Nat) :
       (combineMask thm hm) (combineMask trm rm)
       (combineAirgapCode accAg ag) (combineVerdictCode accVd vd) edges'
 
-private def evalProposalsAux (thm trm : Nat) :
+def evalProposalsAux (thm trm : Nat) :
     List ProposalInput → List Nat → Nat → Nat → (List Nat × Nat × Nat)
   | [], flags, cnt, accVd => (flags, cnt, accVd)
   | p :: rest, flags, cnt, accVd =>
@@ -2207,7 +2207,7 @@ private theorem deriveClauseEdges_monotone (edges : List (Nat × Nat)) (idx : Na
     (u, v) ∈ deriveClauseEdges edges idx c actionMode :=
   (memDeriveClauseEdges edges idx c actionMode u v).mpr (Or.inl hIn)
 
-private theorem evalProposalsAux_preserve_two (thm trm : Nat) :
+theorem evalProposalsAux_preserve_two (thm trm : Nat) :
     ∀ (ps : List ProposalInput) (flags : List Nat) (cnt accVd : Nat),
       accVd = 2 → (evalProposalsAux thm trm ps flags cnt accVd).2.2 = 2
   | [], _, _, _, h2 => h2
@@ -2217,7 +2217,7 @@ private theorem evalProposalsAux_preserve_two (thm trm : Nat) :
     unfold combineProposalVerdict
     rw [h2, combineVerdictCode_two_left]
 
-private theorem evalClausesAux_preserve_two (am : Nat) :
+theorem evalClausesAux_preserve_two (am : Nat) :
     ∀ (idx : Nat) (cs : List ClauseInput) (cvs cags : List Nat) (thm trm accAg accVd : Nat)
       (edges : List (Nat × Nat)),
       accVd = 2 → (evalClausesAux am idx cs cvs cags thm trm accAg accVd edges).2.2.2.2.2.1 = 2
@@ -2227,7 +2227,7 @@ private theorem evalClausesAux_preserve_two (am : Nat) :
     apply evalClausesAux_preserve_two am (idx + 1) rest
     rw [h2, combineVerdictCode_two_left]
 
-private theorem evalProposalsAux_zero_forces_init (thm trm : Nat) :
+theorem evalProposalsAux_zero_forces_init (thm trm : Nat) :
     ∀ (ps : List ProposalInput) (flags : List Nat) (cnt accVd : Nat),
       accVd ≤ 2 →
       (evalProposalsAux thm trm ps flags cnt accVd).2.2 = 0 → accVd = 0
@@ -2248,7 +2248,7 @@ private theorem evalProposalsAux_zero_forces_init (thm trm : Nat) :
         | zero => exact absurd rfl hNe2
         | succ k3 => exact absurd hLe succ3NotLe2
 
-private theorem evalClausesAux_le_2 (am : Nat) :
+theorem evalClausesAux_le_2 (am : Nat) :
     ∀ (idx : Nat) (cs : List ClauseInput) (cvs cags : List Nat) (thm trm accAg accVd : Nat)
       (edges : List (Nat × Nat)),
       accVd ≤ 2 →
@@ -2620,7 +2620,7 @@ private theorem deriveClauseEdges_no_anchors (edges : List (Nat × Nat)) (idx : 
   · rw [h2] at hB2; cases hB2
   · rw [h3] at hB3; cases hB3
 
-private theorem evalClausesAux_zero_forces_init (am : Nat) :
+theorem evalClausesAux_zero_forces_init (am : Nat) :
     ∀ (idx : Nat) (cs : List ClauseInput) (cvs cags : List Nat) (thm trm accAg accVd : Nat)
       (edges : List (Nat × Nat)),
       accVd ≤ 2 →
@@ -2783,7 +2783,7 @@ theorem evalVerdict_le_50_some (req : VerdictRequest)
   rw [hTb, hPw, hHc, hTw]
   exact ⟨_, rfl⟩
 
-private theorem evalVerdict_unpack {req : VerdictRequest} {out : VerdictOutput}
+theorem evalVerdict_unpack {req : VerdictRequest} {out : VerdictOutput}
     (hSome : evalVerdict req = some out) :
     req.clauses.length ≤ maxClauseSlots ∧
     out.derivedVerdictCode =
@@ -2850,7 +2850,7 @@ private theorem evalVerdict_unpack {req : VerdictRequest} {out : VerdictOutput}
     subst hOutEq
     exact ⟨hLen, rfl, rfl, rfl, hTb, hPw, hHc, hTw⟩
 
-private theorem evalVerdict_edges_bound {req : VerdictRequest} {out : VerdictOutput}
+theorem evalVerdict_edges_bound {req : VerdictRequest} {out : VerdictOutput}
     (hSome : evalVerdict req = some out) :
     ∀ u v, (u, v) ∈ out.derivedEdges → u < nodeClauseBase + req.clauses.length ∧ v < nodeClauseBase + req.clauses.length := by
   have hUnp := evalVerdict_unpack hSome

@@ -329,6 +329,68 @@ def select_checks(
     ]
 
 
+def _run_verdict_kernel_parity_check(repo_root: Path) -> dict[str, Any]:
+    """Run Rust-vs-Lean `verdict_kernel_parity` plus 3-way `verified_verdict_wasm` when built."""
+    py = sys.executable
+    base = _run_subprocess_check(
+        "verdict_kernel_parity",
+        [py, "-B", "-O", "wen/scripts/verify_verdict_kernel_parity.py"],
+        repo_root,
+        repo_root,
+    )
+    if base["status"] != "PASS":
+        return base
+
+    olean_exists = (
+        repo_root / "formal" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "VerifiedVerdictWasm.olean"
+    ).is_file() or (
+        repo_root / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "VerifiedVerdictWasm.olean"
+    ).is_file()
+    dist_wasm_exists = (repo_root / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm").is_file()
+    if not olean_exists and not dist_wasm_exists:
+        return base
+
+    total_ms = int(base["duration_ms"])
+    emit_cmd = [py, "-B", "-O", "wen/scripts/emit_verified_verdict_wasm.py", "--check"]
+    if not olean_exists:
+        emit_cmd.append("--no-lean-repro")
+    emit_res = _run_subprocess_check(
+        "verdict_kernel_parity",
+        emit_cmd,
+        repo_root,
+        repo_root,
+    )
+    total_ms += int(emit_res["duration_ms"])
+    if emit_res["status"] != "PASS":
+        emit_res["duration_ms"] = total_ms
+        return emit_res
+
+    verify_cmd = [py, "-B", "-O", "wen/scripts/verify_verified_verdict_wasm.py"]
+    if not dist_wasm_exists:
+        verify_cmd.append("--emit-if-missing")
+    verify_res = _run_subprocess_check(
+        "verdict_kernel_parity",
+        verify_cmd,
+        repo_root,
+        repo_root,
+    )
+    total_ms += int(verify_res["duration_ms"])
+    if verify_res["status"] != "PASS":
+        verify_res["duration_ms"] = total_ms
+        return verify_res
+
+    combined = f"{base['summary']} | {verify_res['summary']}"
+    if len(combined) > 320:
+        combined = combined[:317] + "..."
+    return {
+        "name": "verdict_kernel_parity",
+        "status": "PASS",
+        "returncode": 0,
+        "duration_ms": total_ms,
+        "summary": combined,
+    }
+
+
 def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]:
     py = sys.executable
     lake_bin = _resolve_lake_bin()
@@ -358,12 +420,7 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
             repo_root,
             repo_root,
         ),
-        "verdict_kernel_parity": lambda: _run_subprocess_check(
-            "verdict_kernel_parity",
-            [py, "-B", "-O", "wen/scripts/verify_verdict_kernel_parity.py"],
-            repo_root,
-            repo_root,
-        ),
+        "verdict_kernel_parity": lambda: _run_verdict_kernel_parity_check(repo_root),
         "q2_native_def_graph": lambda: _run_subprocess_check(
             "q2_native_def_graph",
             [py, "-B", "-O", "wen/scripts/audit_native_def_graph.py", "--check"],

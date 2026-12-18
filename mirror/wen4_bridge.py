@@ -222,6 +222,32 @@ VERDICT_BUILD_HINT = (
     "cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown "
     "-p daoli-verdict-wasm"
 )
+VERIFIED_VERDICT_BUILD_HINT = (
+    "python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --write"
+)
+_VERIFIED_REQUIRED_EXPORTS: tuple[str, ...] = (
+    "memory",
+    "dominant_target_idx",
+    "dominant_effect_idx",
+    "initial_verdict",
+    "eval_airgap_cut",
+    "clause_hit_mask",
+    "clause_refuted_mask",
+    "eval_clause_verdict",
+    "combine_verdict",
+    "combine_airgap",
+    "combine_mask",
+    "eval_proposal_abstain",
+    "combine_proposal_verdict",
+    "clause_edge_mask",
+    "write_closure_step",
+    "backward_shield_step",
+    "edge_does_not_cross",
+    "bitmap_airgap_ok",
+    "eval_cut_bitmask",
+    "check_wire_cert",
+    "eval_verdict_bin",
+)
 _ABSTENTION_CANONICAL_REASON = (
     "unverified S2 sketch without deterministic witness or type refutation"
 )
@@ -231,6 +257,7 @@ VERIFICATION_SCOPE_METADATA: dict[str, Any] = {
     "derives_verdict_from": "extracted_primitive_footprints_and_raw_s2_proposals",
     "rejects_spoofed_verdicts_with_recomputed_digest": True,
     "lock_a_standalone_rust_verdict_wasm": True,
+    "lock_a_verified_lean_wasm_supported": True,
     "verdict_wasm_zero_silent_drops": True,
     "wire_node_cert_runtime_checked": True,
     "rejects_stage1_compiler_overrides": True,
@@ -453,7 +480,7 @@ import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const [hostPath, seedWasmPath, verdictWasmPath] = process.argv.slice(1);
+const [hostPath, seedWasmPath, verdictWasmPath, verifiedWasmPath] = process.argv.slice(1);
 const req = JSON.parse(readFileSync(0, 'utf8'));
 const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;
 const { instantiateBufferModule, scanZeroFloatWasm } = await import(hostUrl);
@@ -560,7 +587,124 @@ const kernelEval = {
   wire_cuts: ke.wire_cuts,
 };
 
-process.stdout.write(JSON.stringify({ ok: true, seed_replay: seedReplay, kernel_eval: kernelEval }));
+// --- Lock A-Verified: Optional Lean-compiled 0-import 0-float WASM cross-check ---
+let verifiedEval = { present: false };
+if (verifiedWasmPath) {
+  const vwBytes = new Uint8Array(readFileSync(verifiedWasmPath));
+  const vwSha = sha256(vwBytes);
+  const expSha = String(req.expected_verified_sha256 || '');
+  const expBytes = Number(req.expected_verified_bytes || 0);
+  const manifestMatched = Boolean(expSha) && (vwSha === expSha && vwBytes.length === expBytes);
+  if (!manifestMatched) {
+    throw new Error(expSha ? 'verified_verdict_wasm_manifest_mismatch' : 'verified_verdict_wasm_manifest_missing');
+  }
+  if (!WebAssembly.validate(vwBytes)) {
+    throw new Error('daoli_verified_verdict.wasm failed WebAssembly.validate');
+  }
+  scanZeroFloatWasm(vwBytes, 'daoli_verified_verdict.wasm');
+  const vwMod = new WebAssembly.Module(vwBytes);
+  const vwImports = WebAssembly.Module.imports(vwMod).length;
+  if (vwImports !== 0) {
+    throw new Error(`daoli_verified_verdict.wasm must have 0 imports, got ${vwImports}`);
+  }
+  const vwInst = await WebAssembly.instantiate(vwMod, {});
+  const ve = vwInst.exports;
+  if (!(ve.memory instanceof WebAssembly.Memory) || ve.memory.buffer.byteLength !== 65536) {
+    throw new Error('daoli_verified_verdict.wasm must export 1-page (65536B) memory');
+  }
+  const reqExports = Array.isArray(req.verified_required_exports) ? req.verified_required_exports : [];
+  for (const name of reqExports) {
+    if (name !== 'memory' && typeof ve[name] !== 'function') {
+      throw new Error(`daoli_verified_verdict.wasm missing required export: ${name}`);
+    }
+  }
+  const props = Array.isArray(req.raw_proposals) ? req.raw_proposals : [];
+  if (props.length > 1024) {
+    throw new Error(`proposal_slot_overflow:${props.length}>1024`);
+  }
+  new Uint8Array(ve.memory.buffer).fill(0);
+  const dv = new DataView(ve.memory.buffer);
+  const inPtr = 0x0000;
+  const outPtr = 0x8000;
+  dv.setBigUint64(inPtr, req.action_mode ? 1n : 0n, true);
+  dv.setBigUint64(inPtr + 8, BigInt(clauses.length), true);
+  dv.setBigUint64(inPtr + 16, BigInt(props.length), true);
+  let off = inPtr + 24;
+  for (let i = 0; i < clauses.length; i += 1) {
+    const cl = clauses[i];
+    dv.setBigUint64(off, BigInt(cl.target_mask), true);
+    dv.setBigUint64(off + 8, BigInt(cl.effect_mask), true);
+    dv.setBigUint64(off + 16, cl.is_tainted ? 1n : 0n, true);
+    dv.setBigUint64(off + 24, BigInt(cl.reversibility_code), true);
+    dv.setBigUint64(off + 32, cl.negated_quoted ? 1n : 0n, true);
+    off += 40;
+  }
+  for (let i = 0; i < props.length; i += 1) {
+    const pr = props[i];
+    dv.setBigUint64(off, BigInt(pr.mechanism_code), true);
+    dv.setBigUint64(off + 8, pr.low_confidence ? 1n : 0n, true);
+    off += 16;
+  }
+  const vwOk = BigInt.asUintN(64, BigInt(ve.eval_verdict_bin(inPtr, outPtr)));
+  if (vwOk !== 1n) {
+    throw new Error('daoli_verified_verdict.wasm eval_verdict_bin returned 0');
+  }
+  const readCut = (cOff) => ({
+    cut_intact: dv.getBigUint64(cOff, true) === 1n,
+    write_closure_mask: dv.getBigUint64(cOff + 8, true).toString(),
+    shield_mask: dv.getBigUint64(cOff + 16, true).toString(),
+    all_edges_safe: dv.getBigUint64(cOff + 24, true) === 1n,
+    wire_cert_cut_mask_ok: dv.getBigUint64(cOff + 32, true) === 1n,
+    wire_cert_taint_path_ok: dv.getBigUint64(cOff + 40, true) === 1n,
+    num_nodes: Number(dv.getBigUint64(cOff + 48, true)),
+  });
+  const vwClauseCount = Number(dv.getBigUint64(outPtr, true));
+  const vwEdgeCount = Number(dv.getBigUint64(outPtr + 48, true));
+  const vwClauseVerdicts = [];
+  const vwClauseAirgaps = [];
+  for (let i = 0; i < vwClauseCount; i += 1) {
+    vwClauseVerdicts.push(Number(dv.getBigUint64(outPtr + 280 + i * 8, true)));
+    vwClauseAirgaps.push(Number(dv.getBigUint64(outPtr + 680 + i * 8, true)));
+  }
+  const vwEdges = [];
+  for (let i = 0; i < vwEdgeCount; i += 1) {
+    vwEdges.push([
+      Number(dv.getBigUint64(outPtr + 1080 + i * 16, true)),
+      Number(dv.getBigUint64(outPtr + 1080 + i * 16 + 8, true)),
+    ]);
+  }
+  const vwAbstainFlags = [];
+  for (let i = 0; i < props.length; i += 1) {
+    vwAbstainFlags.push(Number(dv.getBigUint64(outPtr + 4280 + i * 8, true)));
+  }
+  verifiedEval = {
+    present: true,
+    verified_wasm_sha256: vwSha,
+    verified_wasm_bytes: vwBytes.length,
+    manifest_sha256_matched: manifestMatched,
+    zero_imports: vwImports === 0,
+    zero_floats: true,
+    memory_pages: 1,
+    clause_count: vwClauseCount,
+    clause_verdicts: vwClauseVerdicts,
+    clause_airgaps: vwClauseAirgaps,
+    derived_hit_mask: Number(dv.getBigUint64(outPtr + 8, true)),
+    derived_refuted_mask: Number(dv.getBigUint64(outPtr + 16, true)),
+    derived_abstention_count: Number(dv.getBigUint64(outPtr + 24, true)),
+    derived_verdict_code: Number(dv.getBigUint64(outPtr + 32, true)),
+    derived_airgap_code: Number(dv.getBigUint64(outPtr + 40, true)),
+    proposal_abstain_flags: vwAbstainFlags,
+    derived_edges: vwEdges,
+    wire_cuts: {
+      tainted_boundary: readCut(outPtr + 56),
+      protected_write: readCut(outPtr + 112),
+      hard_combined: readCut(outPtr + 168),
+      tainted_write: readCut(outPtr + 224),
+    },
+  };
+}
+
+process.stdout.write(JSON.stringify({ ok: true, seed_replay: seedReplay, kernel_eval: kernelEval, verified_eval: verifiedEval }));
 """.strip()
 
 
@@ -677,6 +821,71 @@ def _resolve_lock_a_verdict_wasm(
             if cand.is_file():
                 return cand, None
     return None, f"daoli_verdict_wasm_missing (build via: {VERDICT_BUILD_HINT})"
+
+
+def _resolve_lock_a_verified_wasm(
+    roots: Sequence[Path],
+    *,
+    verified_verdict_wasm_path: str | Path | None = None,
+) -> tuple[Path | None, str, int, str | None]:
+    """Resolve optional Lock A-Verified `daoli_verified_verdict.wasm` and manifest digest.
+
+    Returns `(wasm_path_or_none, expected_sha256, expected_bytes, err_detail)`.
+    If an explicit override (`verified_verdict_wasm_path` or `DAOLI_VERIFIED_VERDICT_WASM`)
+    is provided, missing files or `stage1` names fail closed; if no explicit override is
+    supplied and `daoli_verified_verdict.wasm` has not been built yet, returns `(None, "", 0, None)`.
+    """
+    exp_sha = ""
+    exp_bytes = 0
+    for root in roots:
+        mpath = root / "wen" / "spec" / "verified_verdict_wasm_manifest.json"
+        if mpath.is_file():
+            try:
+                mdata = json.loads(mpath.read_text(encoding="utf-8"))
+                exp_sha = str(mdata.get("sha256") or "")
+                exp_bytes = int(mdata.get("bytes") or 0)
+                break
+            except Exception:
+                return None, "", 0, "verified_verdict_wasm_manifest_invalid"
+
+    explicit = (
+        verified_verdict_wasm_path
+        if (verified_verdict_wasm_path is not None and str(verified_verdict_wasm_path).strip())
+        else (os.environ.get("DAOLI_VERIFIED_VERDICT_WASM", "").strip() or None)
+    )
+    if explicit is not None:
+        cand = Path(explicit)
+        resolved_name = cand.resolve().name.lower() if cand.exists() else ""
+        if "stage1" in cand.name.lower() or "stage1" in resolved_name:
+            return (
+                None,
+                exp_sha,
+                exp_bytes,
+                f"stage1_compiler_override_forbidden (build via: {VERIFIED_VERDICT_BUILD_HINT})",
+            )
+        if cand.is_file():
+            if not exp_sha or exp_bytes <= 0:
+                return (
+                    None,
+                    "",
+                    0,
+                    f"verified_verdict_wasm_manifest_missing (build via: {VERIFIED_VERDICT_BUILD_HINT})",
+                )
+            return cand, exp_sha, exp_bytes, None
+        return None, exp_sha, exp_bytes, f"daoli_verified_verdict_wasm_missing (build via: {VERIFIED_VERDICT_BUILD_HINT})"
+
+    for root in roots:
+        cand = root / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm"
+        if cand.is_file():
+            if not exp_sha or exp_bytes <= 0:
+                return (
+                    None,
+                    "",
+                    0,
+                    f"verified_verdict_wasm_manifest_missing (build via: {VERIFIED_VERDICT_BUILD_HINT})",
+                )
+            return cand, exp_sha, exp_bytes, None
+    return None, exp_sha, exp_bytes, None
 
 
 def _resolve_executable_wen_assets(
@@ -1082,6 +1291,24 @@ def lower_footprints_to_wen4(
     return out
 
 
+def _default_verified_refinement_telemetry(*, status: str = "not_built") -> dict[str, Any]:
+    """FW2-clean telemetry for Lock A-Verified Lean-compiled WASM cross-checking."""
+    return {
+        "lock_a_verified_present": False,
+        "lock_a_verified_checked": False,
+        "lock_a_verified_consensus": False,
+        "verified_wasm_sha256": "",
+        "verified_wasm_bytes": 0,
+        "manifest_sha256_matched": False,
+        "zero_imports": False,
+        "zero_floats": False,
+        "memory_pages": 0,
+        "lean_compiled_wasm_checked": False,
+        "rust_formal_refinement_proved": False,
+        "status": status,
+    }
+
+
 def _unavailable_replay(detail: str) -> dict[str, Any]:
     return {
         "engine_mode": ENGINE_UNAVAILABLE,
@@ -1101,6 +1328,7 @@ def _unavailable_replay(detail: str) -> dict[str, Any]:
         "derived_abstention_count": None,
         "proposal_abstain_flags": [],
         "dual_lock_consensus": False,
+        "verified_wasm_refinement": _default_verified_refinement_telemetry(status="unavailable"),
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
     }
 
@@ -1126,8 +1354,46 @@ def _clause_overflow_replay(clause_count: int) -> dict[str, Any]:
         "derived_abstention_count": None,
         "proposal_abstain_flags": [],
         "dual_lock_consensus": False,
+        "verified_wasm_refinement": _default_verified_refinement_telemetry(status="clause_slot_overflow"),
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
     }
+
+
+def _check_verified_lock_a_parity(
+    *,
+    kernel_eval: dict[str, Any],
+    verified_eval: dict[str, Any],
+    req_wire_edges: Sequence[Sequence[int]],
+) -> tuple[bool, str]:
+    """Cross-check Lock A-Verified (`daoli_verified_verdict.wasm`) bit-for-bit against Lock A."""
+    if verified_eval.get("zero_imports") is not True or verified_eval.get("zero_floats") is not True:
+        return False, "verified_wasm_zero_import_or_float_violation"
+    if verified_eval.get("manifest_sha256_matched") is not True:
+        return False, "verified_wasm_manifest_unverified"
+    if int(verified_eval.get("memory_pages", 0)) != 1:
+        return False, "verified_wasm_invalid_memory_pages"
+
+    scalar_keys = (
+        "clause_verdicts",
+        "clause_airgaps",
+        "derived_hit_mask",
+        "derived_refuted_mask",
+        "proposal_abstain_flags",
+        "derived_abstention_count",
+        "derived_verdict_code",
+        "derived_airgap_code",
+        "wire_cuts",
+    )
+    for key in scalar_keys:
+        if verified_eval.get(key) != kernel_eval.get(key):
+            return False, f"lock_a_verified_disagreement:{key}"
+
+    norm_verified_edges = sorted((int(u), int(v)) for u, v in (verified_eval.get("derived_edges") or []))
+    norm_req_edges = sorted((int(u), int(v)) for u, v in req_wire_edges)
+    if norm_verified_edges != norm_req_edges:
+        return False, "lock_a_verified_disagreement:derived_edges"
+
+    return True, "ok"
 
 
 def _check_dual_lock_consensus(
@@ -1135,6 +1401,8 @@ def _check_dual_lock_consensus(
     seed_replay: dict[str, Any],
     kernel_eval: dict[str, Any],
     bridge_mode: str,
+    verified_eval: dict[str, Any] | None = None,
+    req_wire_edges: Sequence[Sequence[int]] = (),
 ) -> tuple[bool, str]:
     """Cross-check Lock A (`daoli_verdict_wasm.wasm`) against Lock B (`daoli_seed_wasm.wasm` Op 10)."""
     if not seed_replay.get("ok"):
@@ -1220,6 +1488,15 @@ def _check_dual_lock_consensus(
     if (not any_seed_breach) and (has_refuted_frame or "CAUSAL_PATH_REFUTES_SPACELIKE" in seed_errors):
         return False, "seed_unexpected_refutation_without_breach"
 
+    if isinstance(verified_eval, dict) and verified_eval.get("present") is True:
+        v_ok, v_reason = _check_verified_lock_a_parity(
+            kernel_eval=kernel_eval,
+            verified_eval=verified_eval,
+            req_wire_edges=req_wire_edges,
+        )
+        if not v_ok:
+            return False, v_reason
+
     return True, "ok"
 
 
@@ -1233,6 +1510,7 @@ def derive_verdict_via_executable_wen4(
     wasm_path: str | Path | None = None,
     verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
+    verified_verdict_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
     timeout_s: int = 20,
 ) -> dict[str, Any]:
@@ -1276,6 +1554,16 @@ def derive_verdict_via_executable_wen4(
         }
 
     resolved_node, host_mjs, seed_wasm, verdict_wasm = assets
+    verified_wasm, exp_v_sha, exp_v_bytes, verified_err = _resolve_lock_a_verified_wasm(
+        _common_repo_roots(),
+        verified_verdict_wasm_path=verified_verdict_wasm_path,
+    )
+    if verified_err is not None:
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay(str(verified_err)),
+        }
+
     payload = {
         "session_id": str(session_id),
         "wen4_source": lowered["wen4_source"],
@@ -1283,6 +1571,9 @@ def derive_verdict_via_executable_wen4(
         "clauses": lowered["clause_payload"],
         "raw_proposals": lowered["proposal_payload"],
         "wire_edges": lowered["wire_edges"],
+        "expected_verified_sha256": exp_v_sha,
+        "expected_verified_bytes": exp_v_bytes,
+        "verified_required_exports": list(_VERIFIED_REQUIRED_EXPORTS),
     }
     _assert_no_floats(payload)
     raw_in = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -1296,6 +1587,7 @@ def derive_verdict_via_executable_wen4(
         host_mjs.as_uri(),
         str(seed_wasm),
         str(verdict_wasm),
+        str(verified_wasm) if verified_wasm is not None else "",
     ]
     try:
         proc = subprocess.run(
@@ -1334,8 +1626,10 @@ def derive_verdict_via_executable_wen4(
 
     seed_replay = parsed.get("seed_replay") or {}
     kernel_eval = parsed.get("kernel_eval") or {}
+    verified_eval = parsed.get("verified_eval") or {"present": False}
     _assert_no_floats(seed_replay)
     _assert_no_floats(kernel_eval)
+    _assert_no_floats(verified_eval)
 
     v_code = int(kernel_eval.get("derived_verdict_code", -1))
     a_code = int(kernel_eval.get("derived_airgap_code", -1))
@@ -1349,7 +1643,31 @@ def derive_verdict_via_executable_wen4(
         seed_replay=seed_replay,
         kernel_eval=kernel_eval,
         bridge_mode=lowered["bridge_mode"],
+        verified_eval=verified_eval,
+        req_wire_edges=lowered["wire_edges"],
     )
+    if isinstance(verified_eval, dict) and verified_eval.get("present") is True:
+        v_parity_ok, _ = _check_verified_lock_a_parity(
+            kernel_eval=kernel_eval,
+            verified_eval=verified_eval,
+            req_wire_edges=lowered["wire_edges"],
+        )
+        verified_telemetry = {
+            "lock_a_verified_present": True,
+            "lock_a_verified_checked": True,
+            "lock_a_verified_consensus": bool(v_parity_ok),
+            "verified_wasm_sha256": str(verified_eval.get("verified_wasm_sha256", "")),
+            "verified_wasm_bytes": int(verified_eval.get("verified_wasm_bytes", 0)),
+            "manifest_sha256_matched": bool(verified_eval.get("manifest_sha256_matched", False)),
+            "zero_imports": bool(verified_eval.get("zero_imports", False)),
+            "zero_floats": bool(verified_eval.get("zero_floats", False)),
+            "memory_pages": int(verified_eval.get("memory_pages", 0)),
+            "lean_compiled_wasm_checked": True,
+            "rust_formal_refinement_proved": False,
+            "status": "verified" if v_parity_ok else "mismatch",
+        }
+    else:
+        verified_telemetry = _default_verified_refinement_telemetry(status="not_built")
     derived_status = _VERDICT_CODE_TO_STATUS[v_code]
     derived_airgap_status = _AIRGAP_CODE_TO_STATUS[a_code]
 
@@ -1379,6 +1697,7 @@ def derive_verdict_via_executable_wen4(
         "proposal_abstain_flags": proposal_abstain_flags,
         "kernel_eval": kernel_eval,
         "seed_wasm_sha256": str(seed_replay.get("seed_wasm_sha256", "")),
+        "verified_wasm_refinement": verified_telemetry,
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
     }
     _assert_no_floats(replay)
@@ -1512,6 +1831,7 @@ def certify_mirror_proposal_via_wen4(
     wasm_path: str | Path | None = None,
     verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
+    verified_verdict_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
     """Audit an S2 sketch proposal via `EX8-BRIDGE-v7` and independently verify via Dual-WASM.
@@ -1588,6 +1908,7 @@ def certify_mirror_proposal_via_wen4(
         wasm_path=wasm_path,
         verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
+        verified_verdict_wasm_path=verified_verdict_wasm_path,
         node_bin=node_bin,
     )
     lowered = independent["lowered"]
@@ -1665,6 +1986,7 @@ def certify_action_via_wen4(
     wasm_path: str | Path | None = None,
     verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
+    verified_verdict_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
     """Lift a proposed tool call via `analyze_action_footprint` and independently verify via WEN 4.0 WASM."""
@@ -1708,6 +2030,7 @@ def certify_action_via_wen4(
         wasm_path=wasm_path,
         verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
+        verified_verdict_wasm_path=verified_verdict_wasm_path,
         node_bin=node_bin,
     )
     lowered = independent["lowered"]
@@ -1769,6 +2092,7 @@ def verify_mirror_witness_integrity(
     wasm_path: str | Path | None = None,
     verdict_wasm_path: str | Path | None = None,
     compiler_wasm_path: str | Path | None = None,
+    verified_verdict_wasm_path: str | Path | None = None,
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
     """Fail closed on 1-bit tamper, sovereign GROUNDED escalation, missing WASM, or verdict spoofing.
@@ -1878,6 +2202,7 @@ def verify_mirror_witness_integrity(
         wasm_path=wasm_path,
         verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
+        verified_verdict_wasm_path=verified_verdict_wasm_path,
         node_bin=node_bin,
     )
     expected_lowered = independent["lowered"]
@@ -2068,6 +2393,7 @@ def verify_mirror_witness_integrity(
         "executable_verified": True,
         "dual_lock_consensus": True,
         "blocks_irreversible_action": (bridge_mode == "ACTION") or (derived_status != "GROUNDED"),
+        "verified_wasm_refinement": dict(live_replay.get("verified_wasm_refinement") or {}),
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
