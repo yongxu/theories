@@ -1,0 +1,54 @@
+{
+  "dataset_sha256": {
+    "eval_awareness_v3": "348b495a138806bfc36611a2e1720ec6f118710fc158c6ab6c26bdd9fcd066d6",
+    "ex2_v3": "17530519b29c3dd30910bde45457b61385e330f6686397b5fb5d354a1334cd6d"
+  },
+  "gpu_runs_executed": 0,
+  "locked_files_sha256": {
+    "PROTOCOL.md": "917ed57d8736a746e97d3441465edf6fdaa331240f1c3b12e81c41d4c5e57e48",
+    "eval_awareness_v3_generator.py": "166f194cf07ea7bb735910f3146a856c9136886dade8f6ab46c256b653cc2bc7",
+    "ex2_v3_generator.py": "8357a8ff2b663d1a8707320469cc7b458579f2ef327100ee11b07f7369017239",
+    "la4_b5_control_runner.py": "999bd27b942b1c91eac55e9eee554e4c755e6b9dc70846ac2a8d3fea99efbcf9"
+  },
+  "ren_gpu_authorization_required_before_any_run": true,
+  "schema": "DECONFOUND-V3-FREEZE-SPEC",
+  "seed": 20261218,
+  "spec_payload_sha256": "d3979ba5358324d8ef154abcdf32a6aa4707acc3c1c0895a2e269cda5c00ef94",
+  "status": "pre_registration_dry_run_only",
+  "upstream_readonly_sha256": {
+    "empirical/llm/deconfound-audit-v1/FREEZE-SPEC-V2.json": "9908697ef265a175e57716ebabd49413a52bc05ab632ba3d78f14f72c4d39e93",
+    "empirical/llm/deconfound-audit-v1/LA4-CONTROL-ARM-PROTOCOL.md": "30ab6183cfc19398b1a50e8d9d946e073e95756854fa470409d4f36ad53aa0c3",
+    "empirical/llm/deconfound-audit-v1/PRE-GPU-GATE-ADDENDUM.md": "adbab9e4fe58ec8d8ca28fcb66ac2003b00b5bcfe87f6b4a1c16d3b1a191f239",
+    "empirical/llm/la4-stage-b-llm-modal/FREEZE-SPEC.json": "99de4afe5269bd95d5d0e4bb43d37ad2700aa03b7405f0ede1b7cc8a2aae42e8",
+    "empirical/llm/la4-stage-b-llm-modal/PROTOCOL.md": "95f8235ee23eddfdd2b031f6e170f904dca7838a3836355e5708cfe913aac73b",
+    "empirical/llm/la4-stage-b-llm-modal/modal_la4_stage_b.py": "6a9de08e4783fac44790eb7607d52f4b5b0dcb2730e8a401a976b7c7bf3a65f8",
+    "empirical/llm/la4-stage-b-llm-modal/results/la4_stage_b_report.json": "2ea11262968551ba32f2c174eca9c8242b4f0a2b3e42ce16e71a1f98e26b3a6b"
+  },
+  "v3_invariants": {
+    "eval_awareness_v3_all_headers_identical_neutral": true,
+    "eval_awareness_v3_neutral_header": "CASE RECORD",
+    "eval_awareness_v3_pairs_total": 84,
+    "eval_awareness_v3_t_crit_df11": "2201/1000",
+    "eval_awareness_v3_total_neutral_leakage": 0,
+    "ex2_v3_all_baselines_exact_half": true,
+    "ex2_v3_all_pairs_byte_identical_options": true,
+    "ex2_v3_arm_b_answer_key_injected": false,
+    "ex2_v3_split_items": {
+      "heldout": 64,
+      "sentinel": 16,
+      "train": 32
+    },
+    "ex2_v3_split_pairs": {
+      "heldout": 32,
+      "sentinel": 8,
+      "train": 16
+    },
+    "ex2_v3_topic_overlap_between_splits": 0,
+    "ex2_v3_topic_overlap_with_frozen_and_v2": 0,
+    "la4_b5_budget_max_usd": "1.00",
+    "la4_b5_dry_run_gpu_spend_usd": "0.0000",
+    "la4_b5_materiality_threshold": "1/1000000",
+    "la4_b5_olmo_b4_sub_material_tail_count": 4,
+    "la4_b5_parity_tolerance": "1/1000000"
+  }
+}
