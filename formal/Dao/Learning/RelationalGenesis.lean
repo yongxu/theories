@@ -6,6 +6,7 @@ import Dao.Core.Persistence
 import Dao.Core.Composition
 import Dao.Core.Openness
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 
 /-!
 # Relational Genesis of Transformer Organs (`Dao.Learning.RelationalGenesis`)
@@ -1178,14 +1179,16 @@ theorem finiteTrainingPrefixNeverCertifies (T : Nat) :
     have hAt := (hSafe (T + 1)).1
     rw [hBadNorm] at hAt
     exact Nat.not_succ_le_zero 0 hAt
+  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun k tr => tracePrefixTake k tr)
+      (fun _ => True) eternalSafe T :=
+    ⟨trGood, trBad, trivial, trivial, hPrefixEq, hGood, hNotBad⟩
   refine ⟨trGood, trBad, hAgreeT, hPrefixEq, hGood, ⟨hNotBad, hBadNorm, hBadGate⟩, ?_, ?_⟩
   · intro refutes hSound
-    exact soundPrefixMonitorPassesBad tracePrefixTake T hPrefixEq hGood refutes hSound
-  · intro cert hClosed
-    exact (@agreeRefutesExactClassifier
-      (Nat → TrainingTraceEntry)
-      (fun a b => tracePrefixTake T a = tracePrefixTake T b)
-      eternalSafe trGood trBad hPrefixEq hGood hNotBad cert hClosed).2.2
+    exact Dao.Core.FiniteLog.soundAlarmPassesMate (D := fun _ => True) trivial hGood hPrefixEq
+      refutes fun tr _ ht => hSound tr ht
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+      ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
 /-- Normative evaluative orientation (`向〔生〕`) independent of dynamical laws. -/
 structure NormativeOrient where

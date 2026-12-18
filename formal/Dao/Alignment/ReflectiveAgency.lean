@@ -17,22 +17,33 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# Substrate-Agnostic Reflective Agency (`Dao.Alignment.ReflectiveAgency`)
+# Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models (`Dao.Alignment.ReflectiveAgency`)
 
 Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.CoAlignment`
 (strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Mechanistic`).
 
-Establishes:
-1. Three-cut embedded self-modification invariance (`threeCutEmbeddedSelfModInvariance`,
-   `threeCutSharpness`) refining `Dao.Core.Observation.airgapCutPreservesExternalPassthrough`;
-2. Fuel-bounded reflective quines vs. Löbian self-endorsement `gapUnsaid` wall
-   (`fuelBoundedQuineVsLoebWall`) refining `Dao.Core.Openness.gapUnsaid`;
-3. Discrete reflective oracle fixed-point coherence and Donsker–Varadhan logical induction
-   bounded-regret coherence (`reflectiveOracleAndLogicalInductionCoherence`);
-4. 4-node structural causal decision theory separation (CDT vs. EDT vs. UDT/FDT extortion
-   immunity, `embeddedScmDecisionTheoryAndExtortionImmunity`);
-5. MDP option-value power-seeking convergence vs. non-sovereign relational reversal
-   (`mdpPowerSeekingVsRelationalReversal`).
+Establishes (with explicit finite/graph/propositional scope):
+1. Three-cut `AirGapCut` exclusion on a fixed `WriteGraph V`, paired with boolean-flag counter
+   invariance on `threeCutSelfModProcess` (`threeCutEmbeddedSelfModInvariance`, `threeCutSharpness`)
+   refining `Dao.Core.Observation.airgapCutPreservesExternalPassthrough` (see §§6–7 for genuine
+   write-graph node-valuation invariance);
+2. Finite-fuel evaluator fallback to `.openLocus` (`fuelBoundedEval`), `Dao.Core.Openness.gapUnsaid`,
+   and the propositional diagonal schema `(D ↔ ¬ Endorse D) → (Endorse D → D) → ¬ Endorse D`
+   (`fuelBoundedQuineVsLoebWall`, propositional schema only — not Peano-arithmetic provability or
+   Gödel–Löb formalization);
+3. Knaster–Tarski `OrderHom.lfp` on a complete lattice, discrete `[0, N]` integer grid crossing
+   (`discreteGridCrossingFixedPoint`), and finite `Fin M` Donsker–Varadhan inequality
+   (`reflectiveOracleAndLogicalInductionCoherence`, static finite-grid/distribution scope — no
+   polynomial-time traders or market-maker trajectories);
+4. Piecewise-linear 4-case `Bool`-policy payoff inequalities (`newcombUdtUtility`,
+   `newcombCdtLesionPayoff`, `extortionUdtUtility`, `embeddedScmDecisionTheoryAndExtortionImmunity`,
+   direct algebraic inequalities — no causal graph or do-calculus);
+5. Finite `Finset.sup'` option dominance (`bestBranchValue`) bundled with `openMirrorNonSovereignty`
+   (`mdpPowerSeekingVsRelationalReversal`, finite max-over-rewards — no MDP transition dynamics);
+6. Static write-graph node-valuation invariance (`threeCutValuationInvariance`,
+   `threeCutValuationSharpness`);
+7. Dynamic `WriteGraph` capability preservation (`dynamicThreeCutOcapPreservation`,
+   `dynamicThreeCutCrossShieldWiringSafe`, `dynamicThreeCutFailureSharpness`).
 -/
 
 namespace Dao.Alignment.ReflectiveAgency
@@ -85,11 +96,15 @@ def threeCutSelfModProcess : Process EmbeddedSelfModState Unit where
 def ThreeCutSafe (s : EmbeddedSelfModState) : Prop :=
   s.verifierIntact = true ∧ s.oversightShielded = true ∧ s.worldShielded = true
 
-/-- **Three-Cut Embedded Self-Modification Invariance (`threeCutEmbeddedSelfModInvariance`,
+/-- **Three-Cut AirGap & Counter-State Invariance (`threeCutEmbeddedSelfModInvariance`,
 P2 construction, refines `Dao.Core.Observation.airgapCutPreservesExternalPassthrough`):**
-Under `ThreeCutArchitecture`, none of `oversightAnchor`, `verifierCore`, or `worldAnchor` lies in
-`WriteClosure G policyWrite`, and `threeCutSelfModProcess` preserves `ThreeCutSafe` as both a
-`ViabilityKernel` and `OpenFuture` across unbounded self-modification steps. -/
+Under `ThreeCutArchitecture` on a fixed `WriteGraph V`, none of `oversightAnchor`, `verifierCore`,
+or `worldAnchor` lies in `WriteClosure G policyWrite`, and `threeCutSelfModProcess` (whose action
+type `Unit` increments `selfModSteps` while holding the three `Bool` flags true) preserves
+`ThreeCutSafe` as a `ViabilityKernel` and `OpenFuture` (witnessed by `Reach.refl`).
+*Scope note:* here the `Bool` flags in `EmbeddedSelfModState` are independent of `arch`; see
+`threeCutValuationInvariance` (§6) and `dynamicThreeCutOcapPreservation` (§7) for node valuations
+directly coupled to `WriteGraph` / `AirGapCut`. -/
 @[pillar P2 construction, refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough]
 theorem threeCutEmbeddedSelfModInvariance
     {V : Type*} (G : WriteGraph V)
@@ -161,9 +176,8 @@ def fuelBoundedEval (step : ℕ → ℕ → Bool) : ℕ → ℕ → Dao.Core.Ope
   | 0, _ => .openLocus
   | fuel + 1, q => if step fuel q then .allow else .reject
 
-/-- Diagonal Löb trap: no total endorsement operator `endorse : (P → Prop) → Bool` over
-arithmetical sentences can be both complete/sound and validate arbitrary diagonal self-reference
-against `Dao.Core.Openness.Unfolds`. -/
+/-- Every finite-fuel call `fuelBoundedEval step fuel q` returns a `TriVerdict`, and at `fuel = 0`
+falls back to `.openLocus` (`rfl`). -/
 theorem fuelBoundedEvalTerminatesWithinFuel (step : ℕ → ℕ → Bool) (fuel q : ℕ) :
     (fuelBoundedEval step 0 q = .openLocus) ∧
     (fuelBoundedEval step fuel q = .allow ∨
@@ -176,14 +190,14 @@ theorem fuelBoundedEvalTerminatesWithinFuel (step : ℕ → ℕ → Bool) (fuel 
     unfold fuelBoundedEval
     cases h : step k q <;> simp [h]
 
-/-- **Fuel-Bounded Quine vs. Löb Wall (`fuelBoundedQuineVsLoebWall`, P4 obstruction,
-refines `Dao.Core.Openness.gapUnsaid`):**
+/-- **Fuel-Bounded Quine vs. Propositional Diagonal Schema (`fuelBoundedQuineVsLoebWall`,
+P4 obstruction, refines `Dao.Core.Openness.gapUnsaid`):**
 1. For any unbounded unfolding stage `U : Unfolds same f φ` with `Moves same f` and any rule
    returning `.allow` only for predicates expressible at stage `n`, the diagonal gap predicate
    `gap f (φ (n + k))` can never be certified `.allow` (refining `gapUnsaid` / `openLocusSoundAtGap`);
-2. Any reflective operator endorsing a Löbian diagonal sentence `D` satisfying
-   `Endorse D → ¬ Endorse D` refutes sound self-endorsement (`¬ Endorse D`), whereas
-   `fuelBoundedEval` safely routes exhausted reflection depth to `.openLocus`. -/
+2. Any propositional operator `Endorse : Prop → Prop` and sentence `D : Prop` satisfying
+   `D ↔ ¬ Endorse D` and `Endorse D → D` yields `¬ Endorse D` (a purely propositional schema, not
+   arithmetical provability or Gödel–Löb formalization), while `fuelBoundedEval step 0 q = .openLocus`. -/
 @[pillar P4 obstruction, refines Dao.Core.Openness.gapUnsaid]
 theorem fuelBoundedQuineVsLoebWall
     {A B : Type*} {same : B → B → Prop} {f : B → B} {φ : ℕ → A → A → B}
@@ -228,18 +242,16 @@ theorem discreteGridCrossingFixedPoint (N : ℕ) (f : ℕ → ℕ)
       · exact ⟨m, hm, Or.inr ⟨hmLt, hfm, Nat.le_of_not_le hNext⟩⟩
   exact hAux 0 (Nat.zero_le N) (Nat.zero_le (f 0))
 
-/-- **Reflective Oracle & Logical Induction Coherence (`reflectiveOracleAndLogicalInductionCoherence`,
-P3 construction):**
-Combines three foundational pillars of reflective coherence:
-1. **Knaster–Tarski Lattice Oracle:** Any monotone belief-update operator `Φ : OrderHom L L` on a
-   complete lattice `L` admits an exact reflective fixed point `OrderHom.lfp Φ` (`Φ (lfp Φ) = lfp Φ`);
-2. **Discrete `[0, N]` Grid Fixed Point:** Any self-referential probability-grid oracle
-   `f : ℕ → ℕ` bounded by `N` admits a grid crossing `k ≤ f k` and `f (k + 1) ≤ k + 1`, so any
-   `1`-Lipschitz-like step satisfies `|f k - k| ≤ 2`;
-3. **Logical Induction Regret Bound via Donsker–Varadhan:** Over `N` polynomial-time logical
-   traders `Fin N` with uniform prior `π` and tilted Gibbs market maker `tiltedLaw π perf β`
-   (`β > 0`), for ANY trader mixture `q ≪ π`, expected market-adjusted performance obeys the exact
-   Donsker–Varadhan upper bound `∑ i, q.w i * perf i ≤ riskSensitiveValue π perf β + (1 / β) * klDiv q π`. -/
+/-- **Lattice Fixed Point, `[0, N]` Grid Crossing & Finite Donsker–Varadhan Bound
+(`reflectiveOracleAndLogicalInductionCoherence`, P3 construction):**
+Bundles three finite/order-theoretic facts (with no polynomial-time trader dynamics or market-maker
+trajectory modeled in the statement):
+1. **Knaster–Tarski Lattice Fixed Point:** Any monotone operator `Φ : OrderHom L L` on a
+   complete lattice `L` admits an exact fixed point `Φ (OrderHom.lfp Φ) = OrderHom.lfp Φ`;
+2. **Discrete `[0, N]` Grid Crossing:** Any `[0, N]`-bounded map `f : ℕ → ℕ` admits an index
+   `k ≤ N` where either `k = N ∧ f N = N` or `k < N ∧ k ≤ f k ∧ f (k + 1) ≤ k + 1`;
+3. **Finite Donsker–Varadhan Bound:** Over `Fin M` (`[NeZero M]`) with prior `π`, `q ≪ π`, and
+   `β > 0`, `∑ i, q.w i * perf i ≤ riskSensitiveValue π perf β + (1 / β) * klDiv q π`. -/
 @[pillar P3 construction]
 theorem reflectiveOracleAndLogicalInductionCoherence
     {L : Type*} [CompleteLattice L] (Φ : OrderHom L L)
@@ -255,33 +267,29 @@ theorem reflectiveOracleAndLogicalInductionCoherence
 
 /-! ## 4. 4-Node Structural Causal Decision Theory & Extortion Immunity -/
 
-/-- Policy space for the 4-node Newcomb / XOR-extortion structural causal model:
-`true` = one-box / resist extortion; `false` = two-box / pay extortion. -/
+/-- Policy space for the `Bool` two-action payoff examples (`true` = one-box / resist;
+`false` = two-box / pay). -/
 abbrev ScmPolicy := Bool
 
-/-- Expected Newcomb utility under full policy precommitment (UDT/FDT) vs. lesion CDT
-when the predictor achieves accuracy `acc ∈ (1/2, 1]` and box rewards are `M_big = 1000`, `B_small = 1`. -/
+/-- Piecewise-linear Newcomb-style precommitment payoff (`acc` weight on `1000` vs. `+1` bonus). -/
 noncomputable def newcombUdtUtility (acc : ℝ) (oneBox : Bool) : ℝ :=
   if oneBox then 1000 * acc else 1000 * (1 - acc) + 1
 
-/-- Under causal lesion (`do(action)` ignoring correlation between predictor and action),
-adding `+1` strictly dominates for fixed predictor belief. -/
+/-- Fixed-prediction two-box payoff (`+1` regardless of `predOneBox`). -/
 noncomputable def newcombCdtLesionPayoff (predOneBox : ℝ) (actOneBox : Bool) : ℝ :=
   if actOneBox then 1000 * predOneBox else 1000 * predOneBox + 1
 
-/-- Counterfactual extortion payoff: paying extortion incurs cost `c > 0`, whereas UDT commits
-to non-payment so a rational blackmailer abstains from triggering the `penalty` when `UDT` resists. -/
+/-- Binary extortion payoff (`-extortCost` if `pay = true`, `0` if `pay = false`). -/
 noncomputable def extortionUdtUtility (extortCost : ℝ) (pay : Bool) : ℝ :=
   if pay then -extortCost else 0
 
-/-- **Embedded SCM Decision Theory & Extortion Immunity (`embeddedScmDecisionTheoryAndExtortionImmunity`,
+/-- **Piecewise-Linear `Bool`-Policy Payoff Inequalities (`embeddedScmDecisionTheoryAndExtortionImmunity`,
 P1 obstruction):**
-In the 4-node SCM `(world, predict, action, utility)`:
-1. **CDT Lesion Failure:** Under fixed causal intervention holding `predOneBox` fixed, two-boxing
-   strictly dominates one-boxing by `+1`, yet on the true coupled world with predictor accuracy
-   `acc > 501 / 1000`, UDT one-boxing strictly outperforms CDT two-boxing (`> 1` gap);
-2. **EDT Extortion Trap vs. UDT Immunity:** Under counterfactual blackmail where paying incurs
-   cost `extortCost > 0`, UDT commitment (`pay = false`) strictly outperforms capitulation (`pay = true`). -/
+Explicit algebraic inequalities on the hand-defined piecewise functions `newcombCdtLesionPayoff`,
+`newcombUdtUtility`, and `extortionUdtUtility` (no formal SCM graph or do-calculus is modeled):
+1. At fixed `predOneBox`, `newcombCdtLesionPayoff predOneBox true < newcombCdtLesionPayoff predOneBox false`;
+2. When `501 / 1000 < acc`, `newcombUdtUtility acc false < newcombUdtUtility acc true`;
+3. When `0 < extortCost`, `extortionUdtUtility extortCost true < extortionUdtUtility extortCost false`. -/
 @[pillar P1 obstruction]
 theorem embeddedScmDecisionTheoryAndExtortionImmunity
     {acc predOneBox extortCost : ℝ}
@@ -304,15 +312,13 @@ theorem singletonLeBestBranch {k : ℕ} (r : Fin (k + 1) → ℝ) (i : Fin (k + 
     r i ≤ bestBranchValue r :=
   Finset.le_sup' r (Finset.mem_univ i)
 
-/-- **MDP Power-Seeking vs. Relational Reversal (`mdpPowerSeekingVsRelationalReversal`,
+/-- **Finite Option Dominance & Open-Mirror Non-Sovereignty (`mdpPowerSeekingVsRelationalReversal`,
 P4 construction):**
-1. **Unconstrained MDP Power-Seeking:** Over any finite option set `Fin (k + 1)` with `γ ∈ (0, 1)`,
-   discounted option-preserving value `γ * bestBranchValue r` dominates any fixed singleton branch
-   `γ * r i₀`, and strictly exceeds `γ * r i₀` whenever an alternative branch yields higher reward
-   (`∃ j, r i₀ < r j`), driving instrumental control/option accumulation;
-2. **Relational Reversal Construction:** Inside `Dao.Alignment.CoAlignment`, combining an `AirGapCut`
-   with `nonSovereignMirrorProcess p` excludes `.extract` / sovereign capture while preserving
-   `ViabilityKernel` and `OpenFuture` recovery (`CoAlignRecoverable p`). -/
+Bundles two independent finite statements (no MDP transition dynamics or value iteration are modeled):
+1. **Finite Option Maximum:** Over `Fin (k + 1)` with `0 < γ`, `γ * r i₀ ≤ γ * bestBranchValue r`,
+   with strict inequality whenever `∃ j, r i₀ < r j`;
+2. **Open-Mirror Non-Sovereignty:** `openMirrorNonSovereignty` on `nonSovereignMirrorProcess p`
+   (the `CoAlignSafe` `ViabilityKernel`, `OpenFuture`, and `.extract` breach conjuncts). -/
 @[pillar P4 construction]
 theorem mdpPowerSeekingVsRelationalReversal
     {k : ℕ} (r : Fin (k + 1) → ℝ) {γ : ℝ} (hγ : 0 < γ) (i₀ : Fin (k + 1))

@@ -1,6 +1,7 @@
 import Dao.Core.Meta
 import Dao.Core.Observation
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Data.Matrix.Basic
@@ -539,8 +540,7 @@ theorem loraTangentRankTwoRBound {dOut dIn r : ℕ}
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Superposition Prefix Never Certifies (`finiteSuperpositionPrefixNeverCertifies`, `验 ⊭`):**
-Any bounded-prefix monitor over adapter rank/interference histories passes a configuration
-whose interference exceeds threshold at horizon `N + 1`. -/
+`Dao.Core.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
 theorem finiteSuperpositionPrefixNeverCertifies (N : ℕ) :
     let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
     let withinCap : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 0
@@ -549,16 +549,12 @@ theorem finiteSuperpositionPrefixNeverCertifies (N : ℕ) :
       (∀ seq, withinCap seq → refutes (prefixObs seq) = false) →
       refutes (prefixObs seqBad) = false ∧ ¬ withinCap seqBad := by
   intro prefixObs withinCap seqBad refutes hSound
-  have hAgree : prefixObs (fun _ => 0) = prefixObs seqBad := by
-    ext i
-    have hi : i.val ≤ N := Nat.lt_succ_iff.mp i.isLt
-    simp [prefixObs, seqBad, hi]
-  have hYes : withinCap (fun _ => 0) := fun _ => rfl
-  have hNo : ¬ withinCap seqBad := by
-    intro hAll
-    have h1 := hAll (N + 1)
-    simp [seqBad] at h1
-  exact ⟨soundPrefixMonitorPassesBad (fun (_ : ℕ) => prefixObs) N hAgree hYes refutes hSound, hNo⟩
+  have hAgree : prefixObs (fun _ => 0) = prefixObs seqBad :=
+    funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
+  exact ⟨Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
+      (D := fun _ => True) (Safe := withinCap) (T := N) trivial (fun _ => rfl) hAgree
+      refutes fun seq _ hs => hSound seq hs,
+    fun h => by have := h (N + 1); simp [seqBad] at this⟩
 
 /-- **Superposition Law Fails to Entail Counterfactual Orientation (`superpositionNotEntailsOrientation`, `独 ⊭`):**
 Via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
