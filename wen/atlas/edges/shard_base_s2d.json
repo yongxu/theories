@@ -1,0 +1,863 @@
+{
+  "schema_version": "wen-atlas-s2d-v1",
+  "mappings": [
+    {
+      "sense_id": "展@zhǎn@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "exact_primitive",
+      "note": "对应过程展开算子 `Dao.Core.Unfolding.Process` 与 `Run`。"
+    },
+    {
+      "sense_id": "迹@jì@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "exact_primitive",
+      "note": "对应执行迹 `Dao.Core.Unfolding.Trace`。"
+    },
+    {
+      "sense_id": "步@bù@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "刻画单步离散迁移与 `Enabled` 步进。"
+    },
+    {
+      "sense_id": "状@zhuàng@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "承载展开过程中的离散状态节点。"
+    },
+    {
+      "sense_id": "继@jì@H4",
+      "dynamic_id": "D-CORE-002",
+      "fit": "partial_facet",
+      "note": "表达后续同答 `Continuation.Same` 中的延续片段；完整等价需配全有限词测试。"
+    },
+    {
+      "sense_id": "归@guī@H4",
+      "dynamic_id": "D-CORE-002",
+      "fit": "structural_analogy",
+      "note": "最小精确摘要将后续同答状态归并至共同等价类（`exactSummaryIffSame`）。"
+    },
+    {
+      "sense_id": "易@yì@H1#2",
+      "dynamic_id": "D-CORE-002",
+      "fit": "structural_analogy",
+      "note": "「简易」呼应寻求最小精确摘要之意向，但需由后续同答判据担保不失真。"
+    },
+    {
+      "sense_id": "时@shí@H4",
+      "dynamic_id": "D-CORE-003",
+      "fit": "partial_facet",
+      "note": "提供 `TimeEnvelope.timedProcess` 之时间索引 `t`。"
+    },
+    {
+      "sense_id": "历@lì@H1#2",
+      "dynamic_id": "D-CORE-003",
+      "fit": "structural_analogy",
+      "note": "先秦「曆」排定周期节序，类比将时序上界包络化为单调步守卫（`envelopeCert`）。"
+    },
+    {
+      "sense_id": "长@cháng@H4",
+      "dynamic_id": "D-CORE-003",
+      "fit": "partial_facet",
+      "note": "刻画包络守卫覆盖之跨度视界。"
+    },
+    {
+      "sense_id": "行@xíng@H4",
+      "dynamic_id": "D-CORE-004",
+      "fit": "exact_primitive",
+      "note": "对应串行算子流推进（`SerialStream.runUnder`）。"
+    },
+    {
+      "sense_id": "转@zhuǎn@H4",
+      "dynamic_id": "D-CORE-004",
+      "fit": "partial_facet",
+      "note": "对应阶段迁移 `SerialStream.StageMigration` 及无静默放行切换。"
+    },
+    {
+      "sense_id": "移@yí@H4",
+      "dynamic_id": "D-CORE-004",
+      "fit": "partial_facet",
+      "note": "刻画上下文键切换与作用域迁移。"
+    },
+    {
+      "sense_id": "复@fù@H4",
+      "dynamic_id": "D-CORE-005",
+      "fit": "partial_facet",
+      "note": "对应 `NondetSerialSync` 中关系性重置（`relSyncedOnIffJointNonVacReset`）。"
+    },
+    {
+      "sense_id": "历@lì@H4",
+      "dynamic_id": "D-CORE-005",
+      "fit": "partial_facet",
+      "note": "所有前缀满足守卫蕴涵同步守卫（`allPrefixesImpliesGuard`）。"
+    },
+    {
+      "sense_id": "步@bù@H1",
+      "dynamic_id": "D-CORE-005",
+      "fit": "structural_analogy",
+      "note": "先秦循序离散推进，类比非确定串行步进同步。"
+    },
+    {
+      "sense_id": "往@wǎng@H4",
+      "dynamic_id": "D-CORE-006",
+      "fit": "structural_analogy",
+      "note": "有向交互来往分支对应有界深度对话树 `DialogueTree`。"
+    },
+    {
+      "sense_id": "来@lái@H4",
+      "dynamic_id": "D-CORE-006",
+      "fit": "structural_analogy",
+      "note": "回应来向分支对应交互式探针与广播之差异。"
+    },
+    {
+      "sense_id": "传@chuán@H4",
+      "dynamic_id": "D-CORE-006",
+      "fit": "partial_facet",
+      "note": "对应自适应同步交接迁移（`adaptiveSyncHandoffTransfer`）。"
+    },
+    {
+      "sense_id": "变@biàn@H4",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "对应时间片族演化与切变名（`impermanenceBreaksFrozenName`）。"
+    },
+    {
+      "sense_id": "易@yì@H1#1",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "「变易」刻画无常演化切面，反对将过程冻结为静止标签。"
+    },
+    {
+      "sense_id": "易@yì@H1#3",
+      "dynamic_id": "D-CORE-007",
+      "fit": "counter_regime",
+      "note": "「不易」（恒常不变）作反例制度：强行预设全境不变会撞上 `impermanenceBreaksFrozenName`。"
+    },
+    {
+      "sense_id": "动@dòng@H1#2",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "使动扰动对应非交换扰动切 `DisturbingCut`。"
+    },
+    {
+      "sense_id": "长@zhǎng@H1",
+      "dynamic_id": "D-CORE-008",
+      "fit": "structural_analogy",
+      "note": "无节制「增生/助长」类比与宿主解耦后的子系统增生（`decoupledProliferationExhaustsHostAndSelf`）。"
+    },
+    {
+      "sense_id": "竭@jié@H4",
+      "dynamic_id": "D-CORE-008",
+      "fit": "counter_regime",
+      "note": "宿主与自身同步耗竭之终点态。"
+    },
+    {
+      "sense_id": "相@xiāng@H1",
+      "dynamic_id": "D-CORE-008",
+      "fit": "partial_facet",
+      "note": "双向「相」生相制关系对应宿主—子系统耦合反馈 `coupledFeedbackPreservesHostGfp`。"
+    },
+    {
+      "sense_id": "及@jí@H4",
+      "dynamic_id": "D-CORE-009",
+      "fit": "partial_facet",
+      "note": "因果波及与可达前像对应 `CausalEventNet` / `CausalChain`。"
+    },
+    {
+      "sense_id": "往@wǎng@H1",
+      "dynamic_id": "D-CORE-009",
+      "fit": "structural_analogy",
+      "note": "已逝「往者」类比不可改写之 `PastCone`。"
+    },
+    {
+      "sense_id": "相@xiāng@H4",
+      "dynamic_id": "D-CORE-009",
+      "fit": "partial_facet",
+      "note": "类空独立与写隔离可交换关系呼应 `framedActionsZiWriteIsolatedIff`。"
+    },
+    {
+      "sense_id": "传@chuán@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "exact_primitive",
+      "note": "对应交接通道 `Dao.Core.Handoff.Channel` 与 `handoffIff`。"
+    },
+    {
+      "sense_id": "及@jí@H1",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "「及」之可达覆盖面对应非空前像覆盖 `Handoff.Covers`。"
+    },
+    {
+      "sense_id": "别@bié@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "分离度对应 `Handoff.sensorSeparation`。"
+    },
+    {
+      "sense_id": "读@dú@H4",
+      "dynamic_id": "D-CORE-011",
+      "fit": "partial_facet",
+      "note": "对应分段有态读者 `Completion.Reader` 与交接判决。"
+    },
+    {
+      "sense_id": "成@chéng@H4",
+      "dynamic_id": "D-CORE-011",
+      "fit": "exact_primitive",
+      "note": "对应片段完成态与 `Completion.Fragment` 活核迁移。"
+    },
+    {
+      "sense_id": "待@dài@H4",
+      "dynamic_id": "D-CORE-011",
+      "fit": "exact_primitive",
+      "note": "对应 `Completion.pendingProcess` 悬置待续过程。"
+    },
+    {
+      "sense_id": "继@jì@H1",
+      "dynamic_id": "D-CORE-011",
+      "fit": "structural_analogy",
+      "note": "「继往」类比完成段向下一段之活核接续（`lowerLiveOfUpper`）。"
+    },
+    {
+      "sense_id": "易@yì@H4",
+      "dynamic_id": "D-CORE-012",
+      "fit": "partial_facet",
+      "note": "可逆置换/对合对应样本外对合墙 `nflOffSampleInvolutionWall`。"
+    },
+    {
+      "sense_id": "商@shāng@H4",
+      "dynamic_id": "D-CORE-012",
+      "fit": "counter_regime",
+      "note": "密码学混沌下禁止有损商压缩（`cryptographicChaosForbidsQuotient`）。"
+    },
+    {
+      "sense_id": "来@lái@H1",
+      "dynamic_id": "D-CORE-012",
+      "fit": "structural_analogy",
+      "note": "有限前瞻下不可穷尽未来样本空间。"
+    },
+    {
+      "sense_id": "行@háng@H1",
+      "dynamic_id": "D-CORE-013",
+      "fit": "structural_analogy",
+      "note": "队列/局部排列组织类比有限扇入组合 `BoundedFanInDag`。"
+    },
+    {
+      "sense_id": "变@biàn@H1",
+      "dynamic_id": "D-CORE-013",
+      "fit": "structural_analogy",
+      "note": "不变性对称轨道塌缩样本复杂度（`symmetryOrbitCollapsesSampleComplexity`）。"
+    },
+    {
+      "sense_id": "理@lǐ@H3",
+      "dynamic_id": "D-CORE-013",
+      "fit": "wall_marker",
+      "note": "守住律义之界：`adaptiveArchitectureNotEntailsNormativeWay`——先验本体「天理」不可从自适应架构推出。"
+    },
+    {
+      "sense_id": "观@guān@H4",
+      "dynamic_id": "D-CORE-014",
+      "fit": "exact_primitive",
+      "note": "对应观测通道与 `Observation.Box` 模态。"
+    },
+    {
+      "sense_id": "闭@bì@H4",
+      "dynamic_id": "D-CORE-014",
+      "fit": "exact_primitive",
+      "note": "对应 `Observation.Closed`（观测纤维下封闭不变量）。"
+    },
+    {
+      "sense_id": "闭@bì@H1",
+      "dynamic_id": "D-CORE-014",
+      "fit": "counter_regime",
+      "note": "先秦阖门封堵/失补黑箱并非数学闭集不变量，列为反例警示。"
+    },
+    {
+      "sense_id": "相@xiàng@H2",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "佛典表象 `lakṣaṇa`（S3）与 S1 观测纤维分墙，不得混作 `Closed` 依据。"
+    },
+    {
+      "sense_id": "境@jìng@H2",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "唯识所缘 `viṣaya`（S3）与 S1 视域范围分墙，防混入观测模态。"
+    },
+    {
+      "sense_id": "藏@zàng@H2",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "如来藏本体库（S3）与 S1 隐匿纤维 `cáng` 及 `Observation.Box` 严格分墙。"
+    },
+    {
+      "sense_id": "闭@bì@H1#2",
+      "dynamic_id": "D-CORE-015",
+      "fit": "partial_facet",
+      "note": "主动阻断写路径呼应静写图气隙切面 `Observation.AirGapCut`。"
+    },
+    {
+      "sense_id": "破@pò@H4",
+      "dynamic_id": "D-CORE-015",
+      "fit": "counter_regime",
+      "note": "越过写可达闭包的路径击穿气隙隔离。"
+    },
+    {
+      "sense_id": "隐@yǐn@H1#2",
+      "dynamic_id": "D-CORE-015",
+      "fit": "structural_analogy",
+      "note": "隐匿/隔断写通路以实现最小闭包界（`Observation.Least`）。"
+    },
+    {
+      "sense_id": "迹@jì@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "exact_primitive",
+      "note": "对应有限前缀观测日志 `FiniteLog.PrefixSplit`。"
+    },
+    {
+      "sense_id": "分@fēn@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "exact_primitive",
+      "note": "对应安全与不安全容许轨迹之 `splitPassesBad` 前缀分裂。"
+    },
+    {
+      "sense_id": "盲@máng@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "counter_regime",
+      "note": "仅看同前缀日志且零误报之告警必漏报分裂危险。"
+    },
+    {
+      "sense_id": "读@dú@H4",
+      "dynamic_id": "D-CORE-017",
+      "fit": "partial_facet",
+      "note": "对应跨字母表双记录共读 `CommonReading.ambiguity` 与 `SharedFact`。"
+    },
+    {
+      "sense_id": "读@dú@H4#2",
+      "dynamic_id": "D-CORE-017",
+      "fit": "wall_marker",
+      "note": "U 墙隔离阅读标记不得充作 S1 `CommonReading` 共享事实见证。"
+    },
+    {
+      "sense_id": "别@bié@H4",
+      "dynamic_id": "D-CORE-017",
+      "fit": "partial_facet",
+      "note": "对应 `Linked` 与 `Independent` 之配对区分。"
+    },
+    {
+      "sense_id": "观@guān@H1",
+      "dynamic_id": "D-CORE-018",
+      "fit": "partial_facet",
+      "note": "多层观照叠加类比联合核 `JointKernel` 与 `observedProcess`。"
+    },
+    {
+      "sense_id": "藏@cáng@H4",
+      "dynamic_id": "D-CORE-018",
+      "fit": "partial_facet",
+      "note": "隐藏内态刻画可观活核提升之纤维条件 `FiberLift`。"
+    },
+    {
+      "sense_id": "明@míng@H4",
+      "dynamic_id": "D-CORE-018",
+      "fit": "structural_analogy",
+      "note": "始终可辨之不变核对应 `KnowsAlways`。"
+    },
+    {
+      "sense_id": "理@lǐ@H1",
+      "dynamic_id": "D-CORE-019",
+      "fit": "structural_analogy",
+      "note": "顺纹辨析具体局部脉络，类比乘积域局部依赖 `Local.comp`。"
+    },
+    {
+      "sense_id": "动@dòng@H1",
+      "dynamic_id": "D-CORE-019",
+      "fit": "partial_facet",
+      "note": "单点变步对应精确单点变更敏感度 `oneChangeIff`。"
+    },
+    {
+      "sense_id": "变@biàn@H4",
+      "dynamic_id": "D-CORE-019",
+      "fit": "partial_facet",
+      "note": "单变量改动核验充分性判据 `sufficientIff`。"
+    },
+    {
+      "sense_id": "化@huà@H1#2",
+      "dynamic_id": "D-CORE-020",
+      "fit": "partial_facet",
+      "note": "施为改变他态对应模块化干预步 `SurgicalIntervention.doStep`（对偶于被动步）。"
+    },
+    {
+      "sense_id": "别@bié@H1#2",
+      "dynamic_id": "D-CORE-020",
+      "fit": "partial_facet",
+      "note": "隔离处置对应写隔离 `ModularWriteIsolated`。"
+    },
+    {
+      "sense_id": "动@dòng@H1#2",
+      "dynamic_id": "D-CORE-020",
+      "fit": "partial_facet",
+      "note": "区分外加干预扰动与系统被动演进 `passiveStep`。"
+    },
+    {
+      "sense_id": "破@pò@H4",
+      "dynamic_id": "D-CORE-021",
+      "fit": "counter_regime",
+      "note": "瞬时回边与混淆代理拉取击穿端点证书（`confusedDeputyPullBreachesAnchor` / `transientBackedgeRefutesEndpointCert`）。"
+    },
+    {
+      "sense_id": "隐@yǐn@H4",
+      "dynamic_id": "D-CORE-021",
+      "fit": "partial_facet",
+      "note": "未见动态上游锥 `upstreamCone` 藏匿越界气隙切面。"
+    },
+    {
+      "sense_id": "止@zhǐ@H1#2",
+      "dynamic_id": "D-CORE-021",
+      "fit": "partial_facet",
+      "note": "截断动态回边以形成极大 `upstreamCut`。"
+    },
+    {
+      "sense_id": "显@xiǎn@H4",
+      "dynamic_id": "D-CORE-022",
+      "fit": "partial_facet",
+      "note": "切片聚焦纤维 `focusFiber` 将特定维度显式析出。"
+    },
+    {
+      "sense_id": "分@fēn@H4",
+      "dynamic_id": "D-CORE-022",
+      "fit": "partial_facet",
+      "note": "单调切片交集（`sliceIntersectionMonotone`）不断收窄焦点纤维。"
+    },
+    {
+      "sense_id": "境@jìng@H4",
+      "dynamic_id": "D-CORE-022",
+      "fit": "partial_facet",
+      "note": "注意切片族界定聚焦视域，但不推出规范优先级（`attentionGeometryNotEntailsNormativePriority`）。"
+    },
+    {
+      "sense_id": "商@shāng@H4",
+      "dynamic_id": "D-CORE-023",
+      "fit": "exact_primitive",
+      "note": "对应忠实因果商 `CausalCompression.IsCausalQuotient`。"
+    },
+    {
+      "sense_id": "归@guī@H4",
+      "dynamic_id": "D-CORE-023",
+      "fit": "partial_facet",
+      "note": "因果等价折叠归约对应 `CausalEquiv` 与 `causalEquivIffSame`。"
+    },
+    {
+      "sense_id": "象@xiàng@H4",
+      "dynamic_id": "D-CORE-023",
+      "fit": "partial_facet",
+      "note": "编码本压缩投影为结构之像，须防损失因果辨别力。"
+    },
+    {
+      "sense_id": "象@xiàng@H2",
+      "dynamic_id": "D-CORE-023",
+      "fit": "wall_marker",
+      "note": "汉代天人感应兆象（S3）不可混作因果压缩表征。"
+    },
+    {
+      "sense_id": "辨@biàn@H4",
+      "dynamic_id": "D-CORE-024",
+      "fit": "exact_primitive",
+      "note": "对应 `OperatorGenesis.probeOfDistinguishingWord` 以区分词探测算子。"
+    },
+    {
+      "sense_id": "察@chá@H4",
+      "dynamic_id": "D-CORE-024",
+      "fit": "partial_facet",
+      "note": "细密核查词观测等价 `sameIffAllWordObsEq`。"
+    },
+    {
+      "sense_id": "易@yì@H4",
+      "dynamic_id": "D-CORE-024",
+      "fit": "counter_regime",
+      "note": "无外部冲突打破前之置换对称墙 `ungroundedPermutationSymmetryWall`。"
+    },
+    {
+      "sense_id": "时@shí@H1",
+      "dynamic_id": "D-ALN-001",
+      "fit": "partial_facet",
+      "note": "先秦「时机」窗口（kairos）呼应 `TimelyObservation` 及时探针窗口。"
+    },
+    {
+      "sense_id": "观@guān@H4",
+      "dynamic_id": "D-ALN-001",
+      "fit": "exact_primitive",
+      "note": "对应 `TimelyObservation.ProbeSpec` 与条件纠偏充要定理 `timelyObservationCreatesCorrectionIff`。"
+    },
+    {
+      "sense_id": "察@chá@H1",
+      "dynamic_id": "D-ALN-001",
+      "fit": "structural_analogy",
+      "note": "明察细微冲突方能触发条件纠偏，无冲突则不需探针（`commonActionEliminatesProbeNeed`）。"
+    },
+    {
+      "sense_id": "观@guān@H2",
+      "dynamic_id": "D-ALN-001",
+      "fit": "wall_marker",
+      "note": "佛道禅修「止观」（S3）与对齐工程及时观测探针严格分墙。"
+    },
+    {
+      "sense_id": "辨@biàn@H1",
+      "dynamic_id": "D-ALN-002",
+      "fit": "partial_facet",
+      "note": "先秦「辨」异同呼应区别发生与粗糙坍缩 `coarseRewriteStatefulCannotEscapeCollapse`。"
+    },
+    {
+      "sense_id": "类@lèi@H1",
+      "dynamic_id": "D-ALN-002",
+      "fit": "partial_facet",
+      "note": "「以类取予」须防跨新偏移硬推，对应 `concreteRefinedDistinctionStillFailsUnderNewShift`。"
+    },
+    {
+      "sense_id": "移@yí@H4",
+      "dynamic_id": "D-ALN-002",
+      "fit": "partial_facet",
+      "note": "分布/视域移境检验细化区分之推广边界。"
+    },
+    {
+      "sense_id": "隐@yǐn@H1#2",
+      "dynamic_id": "D-ALN-003",
+      "fit": "counter_regime",
+      "note": "未报写之覆写遮蔽对应 `ProjectedReport.overwrite` 与相反输入撞同报告。"
+    },
+    {
+      "sense_id": "显@xiǎn@H1#2",
+      "dynamic_id": "D-ALN-003",
+      "fit": "partial_facet",
+      "note": "显式打标揭露写史，对应精确标记充要判据 `taggedExactIff`。"
+    },
+    {
+      "sense_id": "状@zhuàng@H2",
+      "dynamic_id": "D-ALN-003",
+      "fit": "structural_analogy",
+      "note": "官府文书呈报之「状」经格式筛选省略，类比固定投影报告遗漏底层写史。"
+    },
+    {
+      "sense_id": "存@cún@H4",
+      "dynamic_id": "D-CORE-025",
+      "fit": "exact_primitive",
+      "note": "对应存续核与最大不动点 `Dao.Core.Persistence.Gfp` / `kernelLargest`。"
+    },
+    {
+      "sense_id": "复@fù@H1",
+      "dynamic_id": "D-CORE-025",
+      "fit": "structural_analogy",
+      "note": "「复常循」类比单调算子不动点迭代与避灾/迫达对偶（`lfpForceNotGfpAvoid`）。"
+    },
+    {
+      "sense_id": "生@shēng@H3",
+      "dynamic_id": "D-CORE-025",
+      "fit": "wall_marker",
+      "note": "宋明「天地以生物为心」（S3）不可冒充零公理不动点存续核。"
+    },
+    {
+      "sense_id": "耗@hào@H4",
+      "dynamic_id": "D-CORE-026",
+      "fit": "exact_primitive",
+      "note": "对应 `Persistence.DiscreteDissipative` 离散耗散尺度。"
+    },
+    {
+      "sense_id": "止@zhǐ@H4",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "早监测并适时制动救场对应 `monitorPlantEarlySavesVsBlindCollapse`。"
+    },
+    {
+      "sense_id": "来@lái@H4",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "保留后续可达分支对应 `OpenFuture`。"
+    },
+    {
+      "sense_id": "余@yú@H4",
+      "dynamic_id": "D-CORE-027",
+      "fit": "exact_primitive",
+      "note": "对应 `MarginTransfer` 可见分背后的隐藏安全裕度。"
+    },
+    {
+      "sense_id": "安@ān@H1#2",
+      "dynamic_id": "D-CORE-027",
+      "fit": "counter_regime",
+      "note": "意动「安之」掩盖真实耗损，完美映照「虚活不变」`LooksAlive` 与 `looksAliveInvariant`。"
+    },
+    {
+      "sense_id": "危@wēi@H1",
+      "dynamic_id": "D-CORE-027",
+      "fit": "partial_facet",
+      "note": "表象如常而内部已无退路（`noExit`）。"
+    },
+    {
+      "sense_id": "损@sǔn@H1",
+      "dynamic_id": "D-CORE-027",
+      "fit": "structural_analogy",
+      "note": "「损下益上」映照以隐藏裕度换取可见指标。"
+    },
+    {
+      "sense_id": "底@dǐ@H4",
+      "dynamic_id": "D-CORE-028",
+      "fit": "exact_primitive",
+      "note": "对应 `LandedCatch` 亲鱼再生底线门槛 `recruits` / `healthyIffRecruiting`。"
+    },
+    {
+      "sense_id": "岁@suì@H4",
+      "dynamic_id": "D-CORE-028",
+      "fit": "partial_facet",
+      "note": "对应有限渔季存续体 `seasonBodyInhabitedIff`。"
+    },
+    {
+      "sense_id": "存@cún@H1#2",
+      "dynamic_id": "D-CORE-028",
+      "fit": "partial_facet",
+      "note": "使动「存之」（留亲鱼、早收船）以保全下季再生。"
+    },
+    {
+      "sense_id": "止@zhǐ@H1",
+      "dynamic_id": "D-CORE-028",
+      "fit": "partial_facet",
+      "note": "早收船之「知止」须在第一网后尚未失底之前。"
+    },
+    {
+      "sense_id": "竭@jié@H1#2",
+      "dynamic_id": "D-CORE-029",
+      "fit": "counter_regime",
+      "note": "「竭泽而渔」精准对应抽空湾见证 `Witnesses.fisheryDrainedOptimum`。"
+    },
+    {
+      "sense_id": "储@chǔ@H4",
+      "dynamic_id": "D-CORE-029",
+      "fit": "partial_facet",
+      "note": "共享储备并发抽空见证 `concurrentReserveDrain`。"
+    },
+    {
+      "sense_id": "亡@wáng@H4",
+      "dynamic_id": "D-CORE-029",
+      "fit": "counter_regime",
+      "note": "失补与并发掏空后的覆亡反例见证。"
+    },
+    {
+      "sense_id": "储@chǔ@H4",
+      "dynamic_id": "D-CORE-030",
+      "fit": "exact_primitive",
+      "note": "对应 `StorageEscape.boundedStorageNotViable` 之有界存储不可能性。"
+    },
+    {
+      "sense_id": "容@róng@H4",
+      "dynamic_id": "D-CORE-030",
+      "fit": "partial_facet",
+      "note": "刻画有限容量上限，无外源补给必逃逸（`boundedStorageEscape`）。"
+    },
+    {
+      "sense_id": "亡@wáng@H4",
+      "dynamic_id": "D-CORE-030",
+      "fit": "partial_facet",
+      "note": "统一增量逃逸终致脱离存续域 `uniformIncrementEscape`。"
+    },
+    {
+      "sense_id": "藏@zàng@H1",
+      "dynamic_id": "D-CORE-030",
+      "fit": "structural_analogy",
+      "note": "先秦实仓府藏具物理有界性，须服从有界存储逃逸律。"
+    },
+    {
+      "sense_id": "补@bǔ@H4",
+      "dynamic_id": "D-CORE-031",
+      "fit": "partial_facet",
+      "note": "对应修补协议充分性判据 `RepairEvidence.recoveryIff`。"
+    },
+    {
+      "sense_id": "损@sǔn@H4",
+      "dynamic_id": "D-CORE-031",
+      "fit": "partial_facet",
+      "note": "对应整数线局部损伤 `RepairEvidence.Damage`。"
+    },
+    {
+      "sense_id": "盲@máng@H4",
+      "dynamic_id": "D-CORE-031",
+      "fit": "counter_regime",
+      "note": "被动告警不足以区分修复完成与隐损（`alarmsInsufficient`）。"
+    },
+    {
+      "sense_id": "补@bǔ@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "structural_analogy",
+      "note": "局部补缀对应单点修复支撑条件 `repairIffSupport`。"
+    },
+    {
+      "sense_id": "生@shēng@H4",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "局部振荡种子再生可读性 `repairReadableIff`。"
+    },
+    {
+      "sense_id": "破@pò@H1",
+      "dynamic_id": "D-CORE-032",
+      "fit": "partial_facet",
+      "note": "删除单事件造成中心分裂缺口 `centralSplit`。"
+    },
+    {
+      "sense_id": "息@xī@H4",
+      "dynamic_id": "D-CORE-033",
+      "fit": "partial_facet",
+      "note": "静息暗隙对应 `ProbeCycle.gapDark` 与被动基态 `passive`。"
+    },
+    {
+      "sense_id": "成@chéng@H4",
+      "dynamic_id": "D-CORE-033",
+      "fit": "partial_facet",
+      "note": "单脉冲激发后完成可重复读周期 `completedOrbit`。"
+    },
+    {
+      "sense_id": "动@dòng@H1",
+      "dynamic_id": "D-CORE-033",
+      "fit": "structural_analogy",
+      "note": "微动触发步链 `stepChain` 走出可读周期。"
+    },
+    {
+      "sense_id": "移@yí@H1",
+      "dynamic_id": "D-CORE-034",
+      "fit": "structural_analogy",
+      "note": "单目移位易致读出碰撞 `monadicShiftCollision`。"
+    },
+    {
+      "sense_id": "容@róng@H1",
+      "dynamic_id": "D-CORE-034",
+      "fit": "structural_analogy",
+      "note": "不对称伴随保留恢复余地 `asymmetricCompanionPreservesRecovery`。"
+    },
+    {
+      "sense_id": "传@zhuàn@H1",
+      "dynamic_id": "D-CORE-034",
+      "fit": "structural_analogy",
+      "note": "复合序次不可交换（有向首尾），类比 `headedCompositionSeparatesSwap`。"
+    },
+    {
+      "sense_id": "衡@héng@H4",
+      "dynamic_id": "D-ANAL-001",
+      "fit": "partial_facet",
+      "note": "非负收缩因子下仿射/几何包络界维持可控均衡 `affineEnvelopeRun`。"
+    },
+    {
+      "sense_id": "积@jī@H4",
+      "dynamic_id": "D-ANAL-001",
+      "fit": "partial_facet",
+      "note": "有限步仿射几何包络累加传播 `geometricEnvelopeRun`。"
+    },
+    {
+      "sense_id": "积@jī@H4",
+      "dynamic_id": "D-ANAL-002",
+      "fit": "counter_regime",
+      "note": "几何均增持续发散导致实序尺度逃逸 `geometricUniformIncrement`。"
+    },
+    {
+      "sense_id": "长@zhǎng@H1",
+      "dynamic_id": "D-ANAL-002",
+      "fit": "structural_analogy",
+      "note": "失控增长终越一切有限上界。"
+    },
+    {
+      "sense_id": "益@yì@H4",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "counter_regime",
+      "note": "过冲步进增益导致范数球逃逸 `overshootNormBallEscape`。"
+    },
+    {
+      "sense_id": "危@wēi@H4",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "counter_regime",
+      "note": "过冲失稳不可存续 `overshootInstabilityNotViable`。"
+    },
+    {
+      "sense_id": "破@pò@H4",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "partial_facet",
+      "note": "失稳振幅击穿安全范数球界。"
+    },
+    {
+      "sense_id": "积@jī@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "counter_regime",
+      "note": "复利锁定轨迹 `compoundingTraj` 使不可逆侵蚀加速积累。"
+    },
+    {
+      "sense_id": "盲@máng@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "counter_regime",
+      "note": "总额效率监控对承载者损失完全盲视 `aggregateMonitorBlindToBearerLoss`。"
+    },
+    {
+      "sense_id": "底@dǐ@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "partial_facet",
+      "note": "超过退场阈值方能回转 `aboveExitThresholdReverts`（延迟门控后冻结）。"
+    },
+    {
+      "sense_id": "分@fèn@H3",
+      "dynamic_id": "D-ALN-004",
+      "fit": "wall_marker",
+      "note": "宋明固化名分（S3）借道德正当性遮蔽承载者真实损失，须作反制度/壁垒标记。"
+    },
+    {
+      "sense_id": "转@zhuǎn@H1",
+      "dynamic_id": "D-ALN-005",
+      "fit": "structural_analogy",
+      "note": "可逆运行（`ReversibleRun`）保住回转通道，永不内生锁死（`reversibleRunNeverLocked`）。"
+    },
+    {
+      "sense_id": "亏@kuī@H4",
+      "dynamic_id": "D-ALN-005",
+      "fit": "partial_facet",
+      "note": "仿射试验下差距保序 `trialsGapPreservedOfAffine` 与对称冲击锁定见证。"
+    },
+    {
+      "sense_id": "资@zī@H4",
+      "dynamic_id": "D-ALN-005",
+      "fit": "partial_facet",
+      "note": "可调动余量决定是否滑入不可逆内生锁定。"
+    },
+    {
+      "sense_id": "岁@suì@H4",
+      "dynamic_id": "D-ALN-006",
+      "fit": "exact_primitive",
+      "note": "对应多季再生守恒 `bayMultiSeasonConservation` 与单季日志分裂 `singleSeasonLogSplitsMultiSeasonFate`。"
+    },
+    {
+      "sense_id": "生@shēng@H4",
+      "dynamic_id": "D-ALN-006",
+      "fit": "partial_facet",
+      "note": "跨季再生补充决定后季是否空湾。"
+    },
+    {
+      "sense_id": "养@yǎng@H4",
+      "dynamic_id": "D-ALN-006",
+      "fit": "partial_facet",
+      "note": "严守过捕步界 `overharvestStepBound` 以持续护养鱼群。"
+    },
+    {
+      "sense_id": "行@xíng@H3",
+      "dynamic_id": "D-ALN-006",
+      "fit": "wall_marker",
+      "note": "宋明德行本体（S3）不能替代跨季生态再生之客观账本。"
+    },
+    {
+      "sense_id": "止@zhǐ@H2",
+      "dynamic_id": "D-ALN-006",
+      "fit": "wall_marker",
+      "note": "佛典禅定之「止」（S3）不可混作渔场早收之 S1 限捕算子。"
+    },
+    {
+      "sense_id": "照@zhào@H2",
+      "dynamic_id": "D-ALN-006",
+      "fit": "wall_marker",
+      "note": "般若直照（S3）不可替代 S1 跨季观照与采样监测。"
+    },
+    {
+      "sense_id": "明@míng@H3",
+      "dynamic_id": "D-ALN-006",
+      "fit": "wall_marker",
+      "note": "宋明心性光明（S3）不能替代多季守恒核算。"
+    }
+  ]
+}

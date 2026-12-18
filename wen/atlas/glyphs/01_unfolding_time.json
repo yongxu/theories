@@ -2,5 +2,1398 @@
   "schema_version": "wen-atlas-glyphs-v1",
   "family_id": "01_unfolding_time",
   "family_title": "展开与时序",
-  "glyphs": []
+  "glyphs": [
+    {
+      "char": "状",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhuàng"
+      ],
+      "etymology_h0": "形声兼会意，《说文》谓「犬形也」，从犬爿声（一说爿亦表体架/床架侧形）。本义为犬之体态形状，引申为物之情势、样貌。",
+      "unifying_core": "承载者在某一时截或处境下可呈现的外显格局与构型（不等于不可见的底层全态）。",
+      "atlas_position": "01_unfolding_time / carrier；与「象」相对，偏侧当前情势剖面与可呈递的案状；慎勿把有限状貌当成底层全态。",
+      "senses": [
+        {
+          "id": "状@zhuàng@H0",
+          "reading": "zhuàng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "犬之体形与外形样貌。",
+          "source_hint": "《说文》犬部",
+          "excludes": "非抽象系统状态向量。"
+        },
+        {
+          "id": "状@zhuàng@H1",
+          "reading": "zhuàng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "情状、情势、物所呈现之格局与态势（如《墨子》《韩非子》「见其状」）。",
+          "source_hint": "先秦诸子散文",
+          "excludes": "不保证唯一决定后续转移。"
+        },
+        {
+          "id": "状@zhuàng@H2",
+          "reading": "zhuàng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "官府文书呈报之状辞、行状，由实情转为经格式筛选的记录文体。",
+          "source_hint": "汉唐律令与碑传",
+          "excludes": "文书之状有省略与修饰，非无损迹。"
+        },
+        {
+          "id": "状@zhuàng@H4",
+          "reading": "zhuàng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "状态（state）、系统在时刻 t 之配置或时间切片载体。",
+          "source_hint": "近现代数学/计算机借译 state",
+          "excludes": "易误与 H1 肉眼可察之情状混同：形式状态可含不可观分。"
+        }
+      ]
+    },
+    {
+      "char": "步",
+      "family": "01_unfolding_time",
+      "readings": [
+        "bù"
+      ],
+      "etymology_h0": "甲骨文象左右双足先后迈动之形，会意行走迈步；《说文》「行也」。",
+      "unifying_core": "可辨识、可计数的最小离散推进单位（一步一迁，前后有序）。",
+      "atlas_position": "01_unfolding_time / step_op；刻画离散转移 `s →a s'` 与时间步长单位，支撑 `Unfolding.Trace` 与 `TimeEnvelope`。",
+      "senses": [
+        {
+          "id": "步@bù@H0",
+          "reading": "bù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "左右双足交替前移一距之形。",
+          "source_hint": "甲骨文 / 《说文》步部"
+        },
+        {
+          "id": "步@bù@H1",
+          "reading": "bù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "循序推进之离散一步，兼及推步历数（如「步天」「步历」）。",
+          "source_hint": "《左传》《史记·历书》",
+          "excludes": "非连续流形之瞬时速度。"
+        },
+        {
+          "id": "步@bù@H4",
+          "reading": "bù",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "算法步骤、转移系统单步（step）与迭代步长。",
+          "source_hint": "近现代计算/控制论；wen-op-v0 `每步`"
+        }
+      ]
+    },
+    {
+      "char": "历",
+      "family": "01_unfolding_time",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "繁体「歷」从止厤声，本义经过、越过；「曆」从日厤声，本义推算日月运行之历法。二字今简化合并为「历」。",
+      "unifying_core": "沿有序序列逐一经过并留下可核查的节次与轨迹。",
+      "atlas_position": "01_unfolding_time / step_op & scale；兼承「经历（trace）」与「历法（time index/envelope）」，须注意繁简合字产生的双重源流。",
+      "senses": [
+        {
+          "id": "历@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "「歷」：足止过禾麻之林，会逐一经过、遍阅之义。",
+          "source_hint": "甲骨文/金文「歷」、《说文》止部",
+          "excludes": "与「曆」（日序）在古文字本为二字。"
+        },
+        {
+          "id": "历@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遍历、经历、先后经过诸境与诸事（如《诗》《礼记》「历览」）。",
+          "source_hint": "先秦文献「歷」"
+        },
+        {
+          "id": "历@lì@H1#2",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "「曆」：按日月星辰周期排定之序次与时标框架。",
+          "source_hint": "《尚书·尧典》《左传》「曆象」",
+          "excludes": "周期历表是粗粒度索引，非因果机理本身。"
+        },
+        {
+          "id": "历@lì@H2",
+          "reading": "lì",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "王朝正朔与颁历制度，将时间序次绑定于政治合法性与节气农时。",
+          "source_hint": "汉唐正史《律历志》"
+        },
+        {
+          "id": "历@lì@H4",
+          "reading": "lì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "历史记录（history / execution trace）与时间戳索引。",
+          "source_hint": "近现代计算机/动力系统借译",
+          "excludes": "单凭有限历史记录可能存在前缀分裂。"
+        }
+      ]
+    },
+    {
+      "char": "及",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "甲骨文象手从后抓及前方之人，会意追赶达到、触及。",
+      "unifying_core": "沿时间或因果链切实到达某边界、前像或他者之位（可达性/及物耦合）。",
+      "atlas_position": "01_unfolding_time / connective & step_op；刻画可达覆盖（Reach/Covers）与「及期/来得及」的窗口时效。",
+      "senses": [
+        {
+          "id": "及@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "自后伸手逮及前人，本义追上、触及。",
+          "source_hint": "甲骨文 / 《说文》又部"
+        },
+        {
+          "id": "及@jí@H1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "到达、赶上某一时点或境域（如「及今」「来得及」之及时义，亦「殃及」之因果传及）。",
+          "source_hint": "《论语》《左传》《庄子》"
+        },
+        {
+          "id": "及@jí@H1#2",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "连词「与、以及」，将并列项联属为共同语境。",
+          "source_hint": "《尚书》《左传》",
+          "excludes": "非时序先后之「而后」。"
+        },
+        {
+          "id": "及@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可达性（reachable）、覆盖触及（covers）与因果光锥波及。",
+          "source_hint": "近现代图论/形式验证",
+          "excludes": "可达不等于当时可知或可控。"
+        }
+      ]
+    },
+    {
+      "char": "展",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhǎn"
+      ],
+      "etymology_h0": "《说文》「转也」（一说与「蹍」「輾」同源）；金文/篆文从尸（人）衣省或衰声，引申为舒展、铺开卷折之物。",
+      "unifying_core": "将收叠或隐含的可能结构逐层铺开为可逐一辨识的步序与分支。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `wen-op-v0` 之 `展` (`UNFOLD`) 与 `Dao.Core.Unfolding.Process` 核心动作。",
+      "senses": [
+        {
+          "id": "展@zhǎn@H0",
+          "reading": "zhǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "辗转翻转而舒开卷折之形。",
+          "source_hint": "《说文》尸部",
+          "excludes": "注意后世常用义由「辗转」引申至「铺开」。"
+        },
+        {
+          "id": "展@zhǎn@H1",
+          "reading": "zhǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "舒展、陈布、审视铺开（如《周礼》《诗经》「展如之人」「展布」）。",
+          "source_hint": "先秦礼乐与诗文"
+        },
+        {
+          "id": "展@zhǎn@H4",
+          "reading": "zhǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "展开（unfolding）：过程树、迹族或形式系统的逐步生成展开。",
+          "source_hint": "wen-op-v0 `展` / `Dao.Core.Unfolding`"
+        }
+      ]
+    },
+    {
+      "char": "继",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jì"
+      ],
+      "etymology_h0": "繁体「繼」，从糸𢇍（断丝续接之象）；《说文》「续也」。",
+      "unifying_core": "前一承载者或片段告一段落后，新者接续其线而不令所依之理断绝。",
+      "atlas_position": "01_unfolding_time / step_op；刻画 `Completion`/`Handoff` 的分段续接与后续同答（`Continuation`）的延展。",
+      "senses": [
+        {
+          "id": "继@jì@H0",
+          "reading": "jì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "断丝相继接续之象。",
+          "source_hint": "《说文》糸部"
+        },
+        {
+          "id": "继@jì@H1",
+          "reading": "jì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "接续、继往承后（如《易·系辞》「继之者善也」，或「继而」承接下步）。",
+          "source_hint": "《周易》《论语》",
+          "excludes": "接续须有前像覆盖，非无凭续写。"
+        },
+        {
+          "id": "继@jì@H2",
+          "reading": "jì",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "宗法嗣位、佛门传法付嘱之「继」（继承/继统），兼涉制度合法性转移。",
+          "source_hint": "汉唐史传与禅门灯录"
+        },
+        {
+          "id": "继@jì@H4",
+          "reading": "jì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "续延/后续（continuation）及跨段交接后的延续运行。",
+          "source_hint": "近现代程序设计语言理论 / `Dao.Core.Continuation`"
+        }
+      ]
+    },
+    {
+      "char": "行",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xíng",
+        "háng"
+      ],
+      "etymology_h0": "甲骨文象十字路口（衢路）之形，本义道路，引申为沿路走动、实施，又引申为行列、行业。",
+      "unifying_core": "在可通行之路径或队列格局上沿序推进；读 `xíng` 重动态运行与实施，读 `háng` 重空间排布与序列位格。",
+      "atlas_position": "01_unfolding_time / 多音枢纽；`xíng` 承过程运行、操作流与实施，`háng` 承队列、通道位列；严防与宋明德行本体混同。",
+      "senses": [
+        {
+          "id": "行@xíng@H0",
+          "reading": "xíng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "四通道路（十字街衢）象形，本义可通行之路径。",
+          "source_hint": "甲骨文 / 《说文》行部"
+        },
+        {
+          "id": "行@xíng@H1",
+          "reading": "xíng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "行走、运转、运行并实施（如《左传》《论语》「行之」「天行健」之运行义）。",
+          "source_hint": "先秦典籍",
+          "excludes": "运行之轨迹不自动等同于规范意义上之善行。"
+        },
+        {
+          "id": "行@xíng@H1#2",
+          "reading": "xíng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：推行、施行、令某规约或算子生效（如「行其政」「行之有度」）。",
+          "source_hint": "先秦经史",
+          "excludes": "使动施行为外部干预，区别于对象自行运转。"
+        },
+        {
+          "id": "行@xíng@H3",
+          "reading": "xíng",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "宋明理学将「知行」纳入心性德行本体（如「知行合一」「践履」）。",
+          "source_hint": "宋明理学",
+          "excludes": "属 S3 规范/心性语层，不可充 S1 运行原语。"
+        },
+        {
+          "id": "行@háng@H1",
+          "reading": "háng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "行列、队伍、序次排列（如《诗经》《左传》「行列」「行伍」）。",
+          "source_hint": "先秦文献",
+          "excludes": "读 háng 指并列位格，非时间步骤之执行。"
+        },
+        {
+          "id": "行@háng@H2",
+          "reading": "háng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "市肆同业之「行」（行帮、行市），制度化分工单元。",
+          "source_hint": "唐宋史料"
+        },
+        {
+          "id": "行@xíng@H4",
+          "reading": "xíng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "程序执行（execute）、流式运行（run）、串行算子管线推进。",
+          "source_hint": "近现代计算机/形式语义",
+          "excludes": "勿把单次执行成功当作全分支安全。"
+        }
+      ]
+    },
+    {
+      "char": "传",
+      "family": "01_unfolding_time",
+      "readings": [
+        "chuán",
+        "zhuàn"
+      ],
+      "etymology_h0": "繁体「傳」从人专声，本义驿递转送（《说文》「遽也」）；由驿传转递引申出传授、流传（`chuán`），以及所传之记录典册与传舍（`zhuàn`）。",
+      "unifying_core": "跨越时间段、媒介或承载者的信息与状态接力递送；`chuán` 指递送动作，`zhuàn` 指所寄之载籍或驿站。",
+      "atlas_position": "01_unfolding_time / 多音枢纽；`chuán` 映射 `Handoff.Channel` / 跨主体传递，`zhuàn` 映射载录、传注与有限文献见证。",
+      "senses": [
+        {
+          "id": "传@chuán@H0",
+          "reading": "chuán",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "驿递接力转送人或文书。",
+          "source_hint": "《说文》人部"
+        },
+        {
+          "id": "传@chuán@H1",
+          "reading": "chuán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "传递、转授、自一端递交至另一端（如《论语》「传不习乎」，《左传》递命）。",
+          "source_hint": "先秦典籍",
+          "excludes": "传递通道若无前像覆盖则生信息失真。"
+        },
+        {
+          "id": "传@chuán@H4",
+          "reading": "chuán",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "信道传输、消息传递与跨模型/跨代理交接迁移（transfer / handoff）。",
+          "source_hint": "近现代信息论 / `Dao.Core.Handoff`"
+        },
+        {
+          "id": "传@zhuàn@H1",
+          "reading": "zhuàn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "驿站传舍，及依附经文所作之解说传记（如《春秋左氏传》《易传》）。",
+          "source_hint": "先秦汉初典籍",
+          "excludes": "读 zhuàn 为载录载体或阐释层，非动态传递算子。"
+        },
+        {
+          "id": "传@zhuàn@H2",
+          "reading": "zhuàn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "列传、别传与经传注疏体裁，承载有限历史视角之记述。",
+          "source_hint": "两汉至唐史传注疏"
+        }
+      ]
+    },
+    {
+      "char": "变",
+      "family": "01_unfolding_time",
+      "readings": [
+        "biàn"
+      ],
+      "etymology_h0": "繁体「變」，从攴（执械施为）䜌（丝缕交结/言辞缠绕）声；《说文》「更也」。",
+      "unifying_core": "同一承载框架下，可辨识的结构、参数或规则发生改易与分叉（偏显著/离散之更迭）。",
+      "atlas_position": "01_unfolding_time / step_op；与「化」（渐移/质转）互补，侧重可切分的格局更替与切变名（`ImpermanentBecoming`）。",
+      "senses": [
+        {
+          "id": "变@biàn@H0",
+          "reading": "biàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "施手更易丝结言绪之象，本义更改、变易。",
+          "source_hint": "《说文》攴部"
+        },
+        {
+          "id": "变@biàn@H1",
+          "reading": "biàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "格局、法度、态势发生可辨更替（如《易·系辞》「变而通之」，《商君书》变法）。",
+          "source_hint": "先秦经子",
+          "excludes": "有「变」未必「通」，亦未必保留不变量。"
+        },
+        {
+          "id": "变@biàn@H2",
+          "reading": "biàn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "灾异之变、事变、变文等制度或宗教话语中的异常转折。",
+          "source_hint": "汉代灾异说与唐代变文"
+        },
+        {
+          "id": "变@biàn@H4",
+          "reading": "biàn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "变量赋值更新、状态突变、时变参数与分布漂移（shift / mutation）。",
+          "source_hint": "近现代数学/ML/验证"
+        }
+      ]
+    },
+    {
+      "char": "化",
+      "family": "01_unfolding_time",
+      "readings": [
+        "huà"
+      ],
+      "etymology_h0": "甲骨文象一正一倒二人之形，会意翻转易位、由一态转为另一态；《说文》「教行也」乃后起引申。",
+      "unifying_core": "跨越类别或承载者边界的形态转化（morphism / transform）；含自发演化与使动教化/改造两向。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `wen-op-v0` 之 `化` (`TRANSFORM`) 与 `daoli_lexicon` 之反化返；须区隔自然质变与政治教化。",
+      "senses": [
+        {
+          "id": "化@huà@H0",
+          "reading": "huà",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "正倒二人相背翻转之形，初义翻转变化。",
+          "source_hint": "甲骨文 / 金文"
+        },
+        {
+          "id": "化@huà@H1",
+          "reading": "huà",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "自身渐转、形态与性质之转化（如《庄子》「化而为鸟」，《荀子》「化性」之转机）。",
+          "source_hint": "先秦诸子",
+          "excludes": "自化不同于外力使动之改化。"
+        },
+        {
+          "id": "化@huà@H1#2",
+          "reading": "huà",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：施为而使对象转化为他态（如「化之」「化俗」之干预作用）。",
+          "source_hint": "先秦经子",
+          "excludes": "含明确施事干预，需追问谁改了谁及所失为何。"
+        },
+        {
+          "id": "化@huà@H3",
+          "reading": "huà",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "宋明语境「过化存神」「德化」等道德感化与宇宙化育本体。",
+          "source_hint": "宋明理学",
+          "excludes": "属 S3 德性化育层，勿当 S1 态射算子。"
+        },
+        {
+          "id": "化@huà@H4",
+          "reading": "huà",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "跨载体变换、态射、编译规约或表征转换（transform / morphism）。",
+          "source_hint": "wen-op-v0 `化` / 近现代数学与工程"
+        }
+      ]
+    },
+    {
+      "char": "易",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "甲骨文象倒水倾注于器皿之形（一说蜥蜴变色象形，古文字学界近年多主倾注/更替说）；《说文》引《秘书》「日月为易」乃汉代附会。",
+      "unifying_core": "在变易、交易与规约简易/恒常之间游走的多义枢纽；同一字形须靠语境纤维分辨四义，切忌混同。",
+      "atlas_position": "01_unfolding_time / 高危多义枢纽（H1 三易+交易四义并存）；重点警示「不易」恒常义与「变易」无常演化义之直接冲突。",
+      "senses": [
+        {
+          "id": "易@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "倾皿注水或赐予更替之象（亦存蜥蜴色变旧说，未定于一）。",
+          "source_hint": "甲骨文 / 金文",
+          "excludes": "《说文》「日月为易」属汉代字形附会，不采作初象。"
+        },
+        {
+          "id": "易@yì@H1#1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "变易：事物迁流改易、非固定不变之动态演化（三易之一）。",
+          "source_hint": "《周易·系辞》；汉《易纬·乾凿度》定名「变易」",
+          "excludes": "与 #3「不易」语义相反；三易定型于汉纬而根于先秦易传。"
+        },
+        {
+          "id": "易@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "简易 / 平易：规则简明可循、操作成本低（三易之一，如《系辞》「易则易知」）。",
+          "source_hint": "《周易·系辞》；汉《易纬》定名「简易」",
+          "excludes": "简明不等于对混沌系统存在无损商压缩。"
+        },
+        {
+          "id": "易@yì@H1#3",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "不易：恒常不变之定位或基本法度（三易之一，易被滑向形而上永恒本质）。",
+          "source_hint": "汉《易纬·乾凿度》定名「不易」（追述《周易》位序）",
+          "excludes": "与 #1「变易」同字同读同代直接对立；强行宣称现实全境不易即犯冻结名错。"
+        },
+        {
+          "id": "易@yì@H1#4",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "交易 / 替换：以甲易乙、双方交换位置或物器（如《孟子》「以羊易之」）。",
+          "source_hint": "《孟子》《周易·系辞》「交易而退」",
+          "excludes": "交易为双端置换操作，不等同单端自发变易。"
+        },
+        {
+          "id": "易@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可逆置换、对合/交换算子（swap / involution）与变更。",
+          "source_hint": "近现代代数与算法",
+          "excludes": "注意与中文「容易」混用。"
+        }
+      ]
+    },
+    {
+      "char": "长",
+      "family": "01_unfolding_time",
+      "readings": [
+        "cháng",
+        "zhǎng"
+      ],
+      "etymology_h0": "甲骨文象长发之人形（长发老者之象）；由长发引申为空间/时间延展之 `cháng`，由年老尊长与生长引申为 `zhǎng`。",
+      "unifying_core": "沿尺度轴的持续延伸与积累；`cháng` 表跨度与持久，`zhǎng` 表向上生成与居上主导。",
+      "atlas_position": "01_unfolding_time / 多音枢纽；`cháng` 承长程时域/持续期（envelope horizon），`zhǎng` 承增长增生（proliferation/growth）。",
+      "senses": [
+        {
+          "id": "长@cháng@H0",
+          "reading": "cháng",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "长发垂肩之人形。",
+          "source_hint": "甲骨文 / 《说文》长部"
+        },
+        {
+          "id": "长@cháng@H1",
+          "reading": "cháng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "空间或时间跨度久远、长久持续（如「长久」「长短」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "短期截断观测不可直推长程持久。"
+        },
+        {
+          "id": "长@cháng@H4",
+          "reading": "cháng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "轨迹长度、时域视界跨度（horizon / length）、长程依赖。",
+          "source_hint": "近现代数学/序列建模"
+        },
+        {
+          "id": "长@zhǎng@H1",
+          "reading": "zhǎng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "生长、增进、增多（如《孟子》「助之长」之使动警示）。",
+          "source_hint": "先秦典籍",
+          "excludes": "增生若与宿主解耦，反耗尽宿主与自身。"
+        },
+        {
+          "id": "长@zhǎng@H2",
+          "reading": "zhǎng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "尊长、官长、长老等位阶与权威角色。",
+          "source_hint": "汉唐礼制与佛典",
+          "excludes": "属社会位阶角色，勿混入单调增长算子。"
+        }
+      ]
+    },
+    {
+      "char": "转",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhuǎn",
+        "zhuàn"
+      ],
+      "etymology_h0": "繁体「轉」，从车专声（专象纺锤旋转之形）；《说文》「运也」。",
+      "unifying_core": "方向、承载或相位上的回旋改向；`zhuǎn` 偏改变方向/阶段迁转，`zhuàn` 偏绕轴循环运转。",
+      "atlas_position": "01_unfolding_time / 多音枢纽；`zhuǎn` 承阶段迁移/方向切换（`StageMigration`），`zhuàn` 承周期轨道/回环。",
+      "senses": [
+        {
+          "id": "转@zhuǎn@H0",
+          "reading": "zhuǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "车轮转动运输、辗转易向。",
+          "source_hint": "《说文》车部"
+        },
+        {
+          "id": "转@zhuǎn@H1",
+          "reading": "zhuǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "转折、转递、改向迁徙（如「转徙」「转相」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "转@zhuǎn@H4",
+          "reading": "zhuǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "状态转移（transition）、阶段迁移（stage migration）与域转换。",
+          "source_hint": "近现代控制/编译/验证"
+        },
+        {
+          "id": "转@zhuàn@H1",
+          "reading": "zhuàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "绕轴旋转、循环回绕（如轮转周行）。",
+          "source_hint": "先秦至汉文献",
+          "excludes": "读 zhuàn 重闭环周转，不等同单向阶段迁移。"
+        },
+        {
+          "id": "转@zhuàn@H2",
+          "reading": "zhuàn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "佛典「转法轮」「流转生死」之宗教轮回与说法义。",
+          "source_hint": "汉唐佛典",
+          "excludes": "属宗教/形而上语层，不可直作 S1 周期算子。"
+        }
+      ]
+    },
+    {
+      "char": "复",
+      "family": "01_unfolding_time",
+      "readings": [
+        "fù"
+      ],
+      "etymology_h0": "甲骨文/金文象足沿故道返行之形（复/復），《说文》「往来也」；又兼「覆」简化字之重合（须辨繁简）。",
+      "unifying_core": "沿着已历之轨迹返归、重复再现或重启先前悬而未决之态。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `daoli_lexicon` 之「复常循」及 `wen-op-v0` 之 `复缺`（重新打开缺口）；谨防简字混入「覆」。",
+      "senses": [
+        {
+          "id": "复@fù@H0",
+          "reading": "fù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "足出而复返于故道之形（繁体「復」）。",
+          "source_hint": "甲骨文 / 《说文》彳部",
+          "excludes": "现代简体合并「復」「覆」「複」三字，阅读须分源。"
+        },
+        {
+          "id": "复@fù@H1",
+          "reading": "fù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "返还、再现、周而复始（如《老子》「复归其根」、《易》「反复其道」）。",
+          "source_hint": "先秦道儒易典",
+          "excludes": "表面重返同点未必可逆（底层损耗不可消）。"
+        },
+        {
+          "id": "复@fù@H2",
+          "reading": "fù",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "复命、批复、重复勘验等行政与注疏程序。",
+          "source_hint": "汉唐官制"
+        },
+        {
+          "id": "复@fù@H4",
+          "reading": "fù",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "周期复现、重置（reset）、重开缺口（`复缺`）与迭代不动点逼近。",
+          "source_hint": "wen-op-v0 `复缺` / `NondetSerialSync`"
+        }
+      ]
+    },
+    {
+      "char": "动",
+      "family": "01_unfolding_time",
+      "readings": [
+        "dòng"
+      ],
+      "etymology_h0": "繁体「動」，从力重声（一说从力童声），《说文》「作也」。",
+      "unifying_core": "脱离原有静止/不动点格局而产生可辨之状态改变（`T : X → X`）。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `wen4_canon_05` 之 L0-11 `动` (`T : X -> X`)，构成一切演化算子与干预之起手。",
+      "senses": [
+        {
+          "id": "动@dòng@H0",
+          "reading": "dòng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "用力兴作迁移之象。",
+          "source_hint": "金文 / 《说文》力部"
+        },
+        {
+          "id": "动@dòng@H1",
+          "reading": "dòng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "事物发起变化、状态跃迁或起动（如《易》「动则观其变」）。",
+          "source_hint": "先秦经子",
+          "excludes": "能动与否先看条件是否开放（Enabled）。"
+        },
+        {
+          "id": "动@dòng@H1#2",
+          "reading": "dòng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：牵动、扰动、撼动他物使其离原位（如「动之」「动其心」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "观测性接触亦可能构成扰动切（DisturbingCut）。"
+        },
+        {
+          "id": "动@dòng@H4",
+          "reading": "dòng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "动力映射 / 转移算子（transition `T : X -> X`）。",
+          "source_hint": "wen4_canon_05 L0-11 / 近现代动力系统"
+        }
+      ]
+    },
+    {
+      "char": "移",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yí"
+      ],
+      "etymology_h0": "从禾多声；《说文》「禾相倚移也」，本义禾苗风摇倾斜，引申为迁徙、位移、转换。",
+      "unifying_core": "在不必然销毁载体身份的前提下，将其位置、视域边界或参考系整体迁移。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `wen-op-v0` 之 `移境`（horizon shift），刻画规则/视域迁转后的旧结论失效。",
+      "senses": [
+        {
+          "id": "移@yí@H0",
+          "reading": "yí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "禾穗依风倚斜转移。",
+          "source_hint": "《说文》禾部"
+        },
+        {
+          "id": "移@yí@H1",
+          "reading": "yí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迁移位置、易俗移时、境遇转移（如《礼记》《孟子》「移其民」）。",
+          "source_hint": "先秦经史"
+        },
+        {
+          "id": "移@yí@H4",
+          "reading": "yí",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "视域迁移（horizon shift / `移境`）、分布偏移（distribution shift）与坐标平移。",
+          "source_hint": "wen-op-v0 `移境` / `DistinctionGenesis`"
+        }
+      ]
+    },
+    {
+      "char": "往",
+      "family": "01_unfolding_time",
+      "readings": [
+        "wǎng"
+      ],
+      "etymology_h0": "甲骨文从止（足）在王/士上，象足离所居而向外去；《说文》「之也」。",
+      "unifying_core": "以「此」为基准向外、向前或朝已逝方向离去的有向行程。",
+      "atlas_position": "01_unfolding_time / step_op；与「来」构成有向时间/因果对偶轴（过去/去向 vs 未来/来向）。",
+      "senses": [
+        {
+          "id": "往@wǎng@H0",
+          "reading": "wǎng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "足离原点向外行去。",
+          "source_hint": "甲骨文 / 《说文》彳部"
+        },
+        {
+          "id": "往@wǎng@H1",
+          "reading": "wǎng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前去、离去，亦指已经过去之时间（如《论语》「往者不可谏」，《易》「往来」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "「往者」表过去不可回改，异于无向图边。"
+        },
+        {
+          "id": "往@wǎng@H4",
+          "reading": "wǎng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前向/历史锥（past cone）与离去轨迹之有向标记。",
+          "source_hint": "近现代因果偏序语境（参考 `PastCone`）"
+        }
+      ]
+    },
+    {
+      "char": "来",
+      "family": "01_unfolding_time",
+      "readings": [
+        "lái"
+      ],
+      "etymology_h0": "甲骨文象麦穗之形（本字「麥」之初文），假借为「至、来」之动词义后专指来归。",
+      "unifying_core": "从外部或未来向「此」抵达、即将显现或可待发生的向心趋近。",
+      "atlas_position": "01_unfolding_time / step_op；与「往」成对，关乎未至之分支与开放未来（`OpenFuture`）。",
+      "senses": [
+        {
+          "id": "来@lái@H0",
+          "reading": "lái",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "麦穗象形，假借为往来之「来」。",
+          "source_hint": "甲骨文 / 《说文》来部",
+          "excludes": "字源为假借，与行走足形无直接字素关联。"
+        },
+        {
+          "id": "来@lái@H1",
+          "reading": "lái",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "由彼至此、将来未至之事（如《论语》「来者犹可追」，《易》「原始反终」「来往」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "来@lái@H4",
+          "reading": "lái",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "入向可达、未来分支/后继（future / incoming）及待到步序。",
+          "source_hint": "近现代动力/时序语境（参考 `OpenFuture`）"
+        }
+      ]
+    },
+    {
+      "char": "时",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shí"
+      ],
+      "etymology_h0": "繁体「時」，从日寺声（古字「旹」从日之声），本义四时节气与适宜时机；《说文》「四时也」。",
+      "unifying_core": "兼含可计之节律时段（chronos）与决定成败的可为窗口（kairos / 及时）。",
+      "atlas_position": "01_unfolding_time / scale & modal；支撑 `TimeEnvelope` 与 `TimelyObservation`：重点分辨「恒定钟表时刻」与「错过即无可挽回的时机」。",
+      "senses": [
+        {
+          "id": "时@shí@H0",
+          "reading": "shí",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "日行运行之节候与时辰。",
+          "source_hint": "金文「旹」/ 《说文》日部"
+        },
+        {
+          "id": "时@shí@H1",
+          "reading": "shí",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "四时之序与可错失的时机窗口（如《易》「与时偕行」、《论语》「时哉」「不违农时」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "时机窗口（kairos）具不可逆性，不同于均匀钟表坐标。"
+        },
+        {
+          "id": "时@shí@H2",
+          "reading": "shí",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "朝代时政、时劫（佛典劫运），时间与世运/救赎叙事绑定。",
+          "source_hint": "汉唐史传与佛典"
+        },
+        {
+          "id": "时@shí@H4",
+          "reading": "shí",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "离散/连续时间索引 `t` 与时序包络参数（time index / timeliness）。",
+          "source_hint": "近现代物理/形式时序逻辑 / `TimeEnvelope`"
+        }
+      ]
+    },
+    {
+      "char": "岁",
+      "family": "01_unfolding_time",
+      "readings": [
+        "suì"
+      ],
+      "etymology_h0": "繁体「歲」，甲骨文从步戌（戊/钺形），本义收割周期与木星（岁星）运行一周之年岁；《说文》「木星也」。",
+      "unifying_core": "一个完整的再生—耗散—核算周期（step cadence / season），而非抽象无载荷之数字。",
+      "atlas_position": "01_unfolding_time / scale；直接对应 `wen-op-v0` 之 `岁` / `每岁` 与 `LandedCatch` / `MultiSeasonRegen` 的季周期步长。",
+      "senses": [
+        {
+          "id": "岁@suì@H0",
+          "reading": "suì",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以钺收割禾稼之岁时周期象，并指岁星（木星）纪年。",
+          "source_hint": "甲骨文 / 《说文》步部"
+        },
+        {
+          "id": "岁@suì@H1",
+          "reading": "suì",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "农事收成与生态休养之完整年度周期（如「岁收」「每岁」）。",
+          "source_hint": "《诗经》《礼记》《孟子》",
+          "excludes": "单岁记录无从判定跨岁补给是否仍存。"
+        },
+        {
+          "id": "岁@suì@H4",
+          "reading": "suì",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "离散季节/轮次周期步单位（season / cycle step）。",
+          "source_hint": "wen-op-v0 `岁` / `MultiSeasonRegen`"
+        }
+      ]
+    }
+  ]
 }
