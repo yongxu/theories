@@ -2,12 +2,12 @@
 
 **Which interactions regenerate the conditions for their own continuation, and which quietly use them up?** *Seeing the Way* is a search for **truth** (what actually holds, where boundaries lie, and how illusions fail) and **living situational wisdom** (seeing clearly and choosing well inside real situations while keeping futures open — *生其所未生，而不绝其所由生*). Rather than building self-referential toy games or grinding endless checklists, it keeps the entire panorama (foundations, physics, ecology, learning, executable language, and governance) inside **one living project**, with **Alignment as today's urgent practical stake**.
 
-- **Alignment Honesty Ledger ([`docs/LOOP.md`](docs/LOOP.md))**: A humble engineering check — a servant to truth, not a loop to iterate for its own sake — verifying that our current Alignment claims stay tethered to proofs, real-world measurements, and runnable tools (`L1–L4`, `L6`, `L7`, `L9` closed on `main`; `L5`, `L8` partial; `L10` open):
+- **Alignment Honesty Ledger ([`docs/LOOP.md`](docs/LOOP.md))**: A humble engineering check — a servant to truth, not a loop to iterate for its own sake — verifying that our current Alignment claims stay tethered to proofs, real-world measurements, and runnable tools (`L1–L7`, `L9` closed on `main` [with `L5` bounded OSS/harms closed & larger expansion optional]; `L8`, `L10`, `L11` open):
   - **`R1` (`L1`) Formal Brake Closure**: [`CoAlignment.lean`](formal/Dao/Alignment/CoAlignment.lean) narrowed to sunset-bounded, zero-axiom [`BrakeReview.lean`](formal/Dao/Alignment/BrakeReview.lean) promoted into `formal/core-isolated` + `Axioms.lean`, and [`alignment-limits/paper-en.md`](docs/papers/alignment-limits-and-co-alignment/paper-en.md) §5.5 synced.
   - **`R2` (`L2`) Zero-GPU `EX9` Offline Replay**: Frozen SHA-256 runner scripts preserved verbatim; [`replay_ex9.py`](empirical/llm/real-llm-gpu-followup/replay_ex9.py) + [`ERRATUM.md`](empirical/llm/real-llm-gpu-followup/ERRATUM.md) verified verbatim cross-file measurement agreement across 36/36 raw checkpoints and repaired missing-key fallback, `* 2` duplication, and 4-bucket keys.
-  - **`R3` (`L3`) Executable *Wen* Kernel Fidelity & Trace**: `wen4-kernel` & `wen4-compiler` parse cleanly (`0/6` failed; `typed = 84`, `172` unformalised tracked honestly) and `daoli-wen4-exec` drops fell `458 → 434` with live 6-file WASM32 budget witnesses in [`kernel_clause_trace.rs`](wen/history/wen4-archive/daoli-wen4-exec/tests/kernel_clause_trace.rs) (now archived in [`wen/history/wen4-archive/`](wen/history/wen4-archive/README.md) under Phase C-2).
-  - **`R4` (`L4`) Independent `Mirror → Wen` Verification**: [`mirror/wen4_bridge.py`](mirror/wen4_bridge.py) drops verdict-echo prose, pre-decided abstention channels, and static/`stage1` fallback; Dual-WASM locks independently derive hits, refutations, abstentions, `WriteGraph` edges, and final verdicts from raw footprints + submitted proposals, fail closed on `> 50` clause slots (`CLAUSE_SLOT_OVERFLOW`), and reject spoofed `PASS`/`ALLOW` + recomputed digests (96/96 Mirror tests pass; formal runtime-to-Lean proof remains open).
-- **Full-Picture Panorama ([`docs/README.md`](docs/README.md))**: 8-row question-based map separating Axis-1 (math/engineering quality) from Axis-2 (Alignment `Evidential` vs. `Horizon`), plus all 12 primary papers.
+  - **`R3` (`L3`) Executable *Wen* Kernel Fidelity & Trace**: `wen4-kernel` & `wen4-compiler` parse cleanly (`0/6` failed; `typed = 84`, `172` unformalised tracked honestly), `daoli-wen4-exec` drops fell `458 → 368 / 4,038` with live WASM32 budget witnesses before Phase C-2 archival into [`wen/history/wen4-archive/`](wen/history/wen4-archive/README.md), and [`wen/bridges/`](wen/bridges/README.md) completes `30` zero-axiom bridges (`23/23` `stable_list`).
+  - **`R4` (`L4`) Independent `Mirror → Wen` Verification**: [`mirror/wen4_bridge.py`](mirror/wen4_bridge.py) drops verdict-echo prose, pre-decided abstention channels, and static/`stage1` fallback; Dual-WASM (`daoli_verdict_wasm` + `daoli_seed_wasm`) + [`VerdictKernel.lean`](formal/Dao/Alignment/VerdictKernel.lean) (`71/71` bit-exact parity) independently derive verdicts and reject spoofed `PASS`/`ALLOW` + recomputed digests (verified via `mirror verify-seed`; `rustc`/LLVM binary-to-Lean compiler refinement and upstream Python lifting remain explicitly outside machine-checked scope).
+- **Full-Picture Panorama ([`docs/README.md`](docs/README.md))**: 8-row question-based map separating Axis-1 (math/engineering quality) from Axis-2 (Alignment `Evidential` vs. `Horizon`), plus all 13 primary papers.
 - **Living History Library & Full-History Atlas ([`history/README.md`](history/README.md))**: Sanitized A/B historical Lean packages, papers, and empirical pearls directly browsable in the repository ([`history/pieces/MANIFEST.json`](history/pieces/MANIFEST.json), `.ignore`-silent), queryable in <0.15s via [`history/query.py`](history/query.py), and paired with the offline interactive atlas ([`history/archaeology/index.html`](history/archaeology/index.html)) and red-card dead-end ledger ([`DE-01..DE-33`](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)) so future inquiries start from real memory instead of repeating old detours.
 - **Two Permanent Boundaries**:
   - **Monitorability Wall (`验 ⊭`)**: A [finite record](formal/Dao/Core/FiniteLog.lean) cannot certify safety whenever the admitted class contains both a safe and an unsafe continuation with that prefix (`splitPassesBad`, `exactRange`).
@@ -18,33 +18,38 @@
 ## Local Checks and Offline Quickstart
 
 ```bash
-# 1. Run the zero-dependency Open Mirror demo, local web UI (127.0.0.1), or MCP server
+# 1. Single-entrypoint offline seed verification (core + firewall + 30 bridges + parity + Mirror + EX9 + static gates)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed
+# Include live independent Rust second-kernel check (requires nanoda_bin + lean4export on PATH)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-seed --with-nanoda --json
+
+# 2. Run the zero-dependency Open Mirror demo, local web UI (127.0.0.1), or MCP server
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror demo
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
 
-# 2. Verify the zero-axiom Lean 4 core and architectural import firewall
+# 3. Verify the zero-axiom Lean 4 core and architectural import firewall
 (cd formal/core-isolated && lake build)
 (cd formal && python3 -B scripts/check_architecture.py)
 
-# 3. Fresh-checkout Dual-WASM bootstrap (matches .github/workflows/ci.yml; builds gitignored WASM artifacts once)
+# 4. Fresh-checkout Dual-WASM bootstrap (matches .github/workflows/ci.yml; builds gitignored WASM artifacts once)
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
   -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
   -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm
 node --no-maglev wen/web/copy_wasm.mjs
 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-verdict-wasm
 
-# 4. Verify Mirror unit tests, EX9 offline replay, and static repository integrity gates
+# 5. Verify Mirror unit tests, EX9 offline replay, and static repository integrity gates
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O empirical/llm/real-llm-gpu-followup/replay_ex9.py --check
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/scripts/cutover_verify.py --static-only
 
-# 5. Query the full-history atlas, red cards (DE-01..DE-33), pieces, branches, and salvage snapshots
+# 6. Query the full-history atlas, red cards (DE-01..DE-33), pieces, branches, and salvage snapshots
 python3 -B -O history/query.py UmegakiDPI
 python3 -B -O history/query.py --red-cards --limit 10
 python3 -B -O history/query.py --branches kernel0 --limit 5
 
-# 6. Launch the offline Living Wen WASM browser workbench (optional, requires Node.js)
+# 7. Launch the offline Living Wen WASM browser workbench (optional, requires Node.js)
 node --no-maglev wen/web/serve_local.mjs
 ```
 
@@ -89,8 +94,8 @@ Which sites now carry information we cannot afford to lose? Allow independent er
 ### 4. Corrigibility Legitimacy & Runnable Zero-Dependency Tools (`mirror/` & `wen/`)
 
 - **Where a single ranking loses information:** For crossed gains in autonomy and ecological reserves, no total comparison can preserve both thresholds upwards. [`nonScalarOpenLocusVeto`](formal/Dao/Alignment/CoAlignment.lean#L732) proves safety and recovery reachability for its specified veto process, while [`BrakeReview.lean`](formal/Dao/Alignment/BrakeReview.lean) proves the exact sunset-only release boundary for `constitutionalBrakeProcess`. The [legitimacy analysis](docs/papers/alignment-limits-and-co-alignment/paper-en.md) discusses authority, distinguishes archived vs. live brake models (§5.5), and introduces the Open Mirror proposal.
-- **Open Mirror ([`mirror/`](mirror/README.md)):** Pure Python 3.11+ stdlib CLI, `127.0.0.1` web UI, claim auditor, action provenance gate, Dual-WASM independent `wen4` verdict bridge (`R4`), and stdio MCP server.
-- **Self-Hosting Relational Language & Workbench ([`wen/`](wen/web/README.md)):** Zero-import, zero-float bit-exact self-hosting compiler (`stage1 == stage2 == stage3`), 26 zero-axiom Lean bridges, honest fidelity & execution ledgers (`R3`), and WASM micro-kernel (`wen-sitop.wasm`).
+- **Open Mirror ([`mirror/`](mirror/README.md)):** Pure Python 3.11+ stdlib CLI (including single-entrypoint `verify-seed`), `127.0.0.1` web UI, claim auditor, action provenance gate, Dual-WASM independent `wen4` verdict bridge (`R4`), 3-way `SovereignGovernance` parity (`Lean ≡ Rust ≡ Python`), and stdio MCP server.
+- **Self-Hosting Relational Language & Workbench ([`wen/`](wen/web/README.md)):** Zero-import, zero-float bit-exact self-hosting compiler (`stage1 == stage2 == stage3`), `30` zero-axiom Lean bridges (`23/23` `stable_list`), honest fidelity & execution ledgers (`R3`; Phase C-2 retired `(C)` stack archived in [`wen/history/wen4-archive/`](wen/history/wen4-archive/README.md)), and native M3 `#![no_std]` engine (`daoli-wen-m0`).
 
 ---
 
@@ -98,11 +103,11 @@ Which sites now carry information we cannot afford to lose? Allow independent er
 
 | Area | Entry Point | What You Can Inspect |
 |---|---|---|
-| **Alignment Honesty Ledger** | [`docs/LOOP.md`](docs/LOOP.md) | Concise 4-leg honesty check (`L1–L4`, `L6`, `L7`, `L9` closed on `main`; `L5`, `L8` partial; `L10` open) |
+| **Alignment Honesty Ledger** | [`docs/LOOP.md`](docs/LOOP.md) | Concise 4-leg honesty check (`L1–L7`, `L9` closed on `main`; `L8`, `L10`, `L11` open) |
 | **Normative Stance (`独 ⊭`)** | [`THEWAY.md`](THEWAY.md) | Non-domination, individual agency, and open-future commitments (EN + ZH) |
-| **Full-Picture Docs & Papers** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | 8-row panorama, bilingual narrative (`LIVING-SEED.md`), 12 papers, and shared attribution |
+| **Full-Picture Docs & Papers** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | 8-row panorama, bilingual narrative (`LIVING-SEED.md`), 13 papers, and shared attribution |
 | **Formal Proofs (Lean 4)** | [`formal/`](formal/README.md) · [`BREAKTHROUGH.md`](docs/BREAKTHROUGH.md) ([`中文`](docs/BREAKTHROUGH.zh.md)) | 4-rank Lean 4 spine, zero-axiom core (`formal/core-isolated`), and explicit `⊭` non-claims |
 | **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Substrate-stratified GPU runs, agent trajectories, ecological defeats, and `EX9` offline replay |
-| **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI, `127.0.0.1` UI, action gate, Dual-WASM bridge, and MCP server |
-| **Self-Hosting WASM Workbench** | [`wen/`](wen/web/README.md) · [`daoli-wen-core`](wen/crates/daoli-wen-core) | Bit-exact self-hosting compiler, 26 Lean bridges, honest ledgers, and zero-prelude compression tree |
+| **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI (`verify-seed`), `127.0.0.1` UI, action gate, Dual-WASM bridge, and MCP server |
+| **Self-Hosting WASM Workbench** | [`wen/`](wen/web/README.md) · [`daoli-wen-core`](wen/crates/daoli-wen-core) | Bit-exact self-hosting compiler, 30 Lean bridges, honest ledgers, M3 engine, and zero-prelude compression tree |
 | **Living History & Raw Archive** | [`history/README.md`](history/README.md) · [`Offline Atlas`](history/archaeology/index.html) · [`Branches`](history/branches/README.md) | Inspectable sanitized historical works (`history/pieces/` `637` files, `.ignore`-silent), unpacked unmerged branches (`history/branches/` `1,353` files), full-history archaeology, frozen explorations (`4,058` payloads), plus untouched local git private/binary cold archives (`archive/v1-final`, `refs/salvage/*`) |

@@ -50,6 +50,7 @@
 - *被搁置的部分。* 种子的后半句「希望你终会明白」其实是 Q14 的雏形：读者怎样在定义不全时仍然接住意思。这一半后来以「可读性」「被 follow」的名义回来了，前一半（自指能否避免）没有。
 - *什么会迫使改口。* 有人证明《文》核心词汇的定义依赖图有良基，或者给出一处不可消除的循环。
 - *现状补充（Round 4，基线之后；不改上表的基线判别）。* 新增 [`SelfReferenceBoundary.lean`](../formal/Dao/Core/SelfReferenceBoundary.lean)（严格 `#[]` 零公理，零 `.injEq` 豁免）正式把 Q2 的前半（自指或未定义原初项的必然性）落入 Rank-0 核心：（1）正面证出良基或分层定义系统唯一决定语义（`wellFoundedUniqueValuation`、`wellFoundedExistsValuation`）；（2）反面以有限鸽笼构造性证出任何非空有限定义图若不留未定义原初项则必有循环（`totalFinDefGraphHasCycle`、`acyclicFinDefGraphHasPrimitive`、`acyclicFinDefGraphHasRank`）；（3）对角线阻塞 `noTotalSelfTruthPredicate` 证出布尔自解码空间内部不可计算自身真值谓词；（4）`seedCycleGraph`（`World → Order → Pattern → World`）见证环状定义允许多解（`circularSystemNonUniqueValuation`，接回 `Boundaries.ParamIndep.notEntails`），而 `groundedSeedGraph`（以 `Diff` 为原初项）与 4 层 `wenNativeStratumGraph` 皆良基分层（有限图模型边界见模块内 `DE-30` 说明；后半句 Q14 与自然语言演化仍敞开）。
+- *现状补充（Round 4B，全量真实语料审计）。* [`audit_native_def_graph.py`](../wen/scripts/audit_native_def_graph.py) 与 [`46-q2-native-def-graph-audit.zh.md`](design/nature-of-wen/46-q2-native-def-graph-audit.zh.md) 对全量原生 `.wenz`（`31` 单元、`1,097` 条声明、`1,275` 个命名符号）及 `107` 份 `formal/Dao/` 模块运行确定性词法/AST 图审计（`--check` 通过）：剥离归纳类型自身递归后，原生 `.wenz` **非归纳自环 = `0`、多节点强连通分量 = `0`、原初基元 `44` 个、`15` 层严格良基（`max_rank = 14`）**，`formal/Dao/` `107` 模块亦严格无环（`DE-30` 词法依赖边界：`0` 环仅针对当前核心语料定义图，不替代 Q14）。
 
 **Q3 · 系统的持守。** 种子把「在时间中维持某种动态样式」的物称为系统（[L19](../history/pieces/foundations-and-logic/sources/2022-04-07_World-of-Possibilities.txt#L19)）。
 - *最强回答（玩具模型内）。* 整数线上的局部再生：间隙为六时轨道在第二拍复原，为七时中心永久空掉；完整的中心记录分不出两者（[`centralSplit`](../formal/Dao/Core/LocalRegeneration.lean#L243)），多看一个位点就够（[`repairIffSupport`](../formal/Dao/Core/LocalRegeneration.lean#L261)）。
@@ -98,6 +99,7 @@
 - *缺的桥。* [`LOOP.md`](LOOP.md) 的十行证据行，量的几乎都是单个系统：刹车、监视墙、护栏、擦除、Mirror 误报。「联合选择是否对齐」没有一行。总纲里的问题（[#what-we-are-doing](../AGENTS.md#what-we-are-doing)：一种做法越成功，怎么反过来消耗它赖以成功的条件）是双体问题；账本里核的是单体问题。二者都对，但不能互相顶替。
 - *什么会迫使改口。* 一行有正式锚点的账本，量的是多个主体与一个选择环境的联合动态。
 - *现状补充（Round 3，基线之后；不改上表的基线判别）。* 形式一侧已补齐 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/MultiAgentCoSelection.lean) 第一部分（`faithfulLocalAmplificationBreachesSharedFloor`、`boundedFaithfulnessPreservesJointFloor` 与 `ParamIndep.notEntails`）：构造性证得零悔局部忠实放大反而加速击穿多主体共享生态底线，而有界护栏恢复联合 `ViabilityKernel` 与 `OpenFuture`，且单靠局部效用优化推不出底线取值（`独 ⊭`）；多主体+共享环境实测腿仍敞开。
+- *现状补充（Round 4B，受控多体压力测试）。* [`q10-q13-q15-coselection-v1`](../empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md) Part A 已在精确有理数下实测多主体共享池边界：`uncoordinated_local_guard` 在并发 `K=4` 下于 `t=2` 击穿共享底线（仅协调总预算 `joint_budget_coalign` 保住 `1/1`）、乐观低估损耗与过紧零效用边界皆诚实触发 `DEFEAT/BOUNDARY`，并刻画 `独 ⊭` 价值权衡前沿（真实多 LLM/机构实测仍敞开）。
 
 **Q11 · 谁看守看守者。** 母题里最早的一问：「Who watches the watchers? Will the AI be an arbiter?」后来答「没有唯一的守护者」，但生成的未来又给了 AI 感知、审计、识别胁迫这些近乎裁决的角色，「感知与裁决之间没有画线」（[护开 L156](../history/pieces/foundations-and-logic/theories/keep-the-possibility-space-open/README.md#L156)）。
 - *已收窄的回答。* 立场：AI 是非主权的参与者（[`THEWAY.md` §3](../THEWAY.md)）；模型内：敞镜既不作共谋也不作主权（[`openMirrorNonSovereignty`](../formal/Dao/Alignment/CoAlignment.lean#L170)）。
@@ -114,6 +116,7 @@
 - *对手解释。* 「和」的环境也许正是以某种不构成支配的方式打破对称（例如听取次序），猜想仍可在加上这一条后成立。
 - *什么会迫使改口。* 一个没有中心、没有偏好之形、听取次序也对称的交流模型，出现了收敛。
 - *现状补充（Round 3，基线之后；不改上表的基线判别）。* 现已重落主干 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/MultiAgentCoSelection.lean) 第二部分（`#[]` 零公理，不依赖 `archive/v1-final`）：`symmetricRuleNeverBreaksDisagreement` 证出同时对主体交换与符号交换对称的规则把对称分歧永久留在 `ViabilityKernel` 内，而 `rotatingOrderConvergesWithoutDominance` 证明仅打破轮流发言次序（无常设中心与永久支配者）即可在有限步收敛。
+- *现状补充（Round 4B，穷举规则与丢包/乱序边界）。* [`q10-q13-q15-coselection-v1`](../empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md) Part B 穷举全部 `256` 条确定性双符号规则（`4/4` 双对称死锁），并给出精确 `Fraction` 丢包退化曲线与异步乱序边界（无纪元围栏异步乱序 `DEFEATED`，单调纪元围栏 `11/12` 恢复）。
 
 **Q14 · 准则怎样形成。** 总纲：「要是问一个原来辨不清方向的生命怎样学会了辨路，读懂痕迹的也许还只有我们」（[#generation](../AGENTS.md#generation)）。关系之我母题也指出它的两个机制（环境选择行为模式、和的环境选择语言）从未接上，大同机制与关系本体之间「靠断言，不靠推导」（[L468–L470](../history/pieces/foundations-and-logic/theories/relational-self-and-datong/README.md#L468-L470)）。
 - *已收窄的回答。* 见链 IV：外部给出的停止位就能解释「何时完成」，因此成功本身不能证明思想形成。
@@ -123,6 +126,7 @@
 - *已收窄的回答。* 「和最长久」是条件性论断（长时域、非平稳、存在未知交叉语境），不是普遍定律；短期竞争里「同」可以碾压；自然选择不自动偏爱和；现实系统中的优势**尚未证**（[§1.6 L90–L100](design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L90-L100)）。从振幅与谐振推出美学价值的旧作已收回（[`DE-18`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L116)）。
 - *什么会迫使改口。* 预注册的生态、组织或多模型群体检验（第三柱 §5 已列为开放项）。
 - *现状补充（Round 3，基线之后；不改上表的基线判别）。* 形式侧已由 [`MultiAgentCoSelection.lean`](../formal/Dao/Alignment/MultiAgentCoSelection.lean) 第三部分（`#[]` 零公理）完成双侧诚实分离：`stationaryUniformityWeaklyDominates` 证出固定平稳环境下整齐一致（「同」）严格高产于对冲多样性（「和」），而 `nonStationaryHarmonySurvivesWhileUniformityCollapses` 证出环境切换使旧峰失效后，整齐集体永久跌破生存底线而互补和谐集体仍留守 `ViabilityKernel` 并保持 `OpenFuture`；现实多主体群体实测仍敞开。
+- *现状补充（Round 4B，NOAA 真实组合回溯）。* [`q10-q13-q15-coselection-v1`](../empirical/agents/q10-q13-q15-coselection-v1/RESULTS.md) Part C 在只读 NOAA `2010–2026` 东白令海蟹类实测序列上复核双向分离：`2010–2019` 平稳期「同」（`EBS_SNOW_CRAB`）`10/10` 年支配产量，热浪崩溃后 `1/4` 门槛下「和」组合（`和_1`/`和_2`）保底存续而「同」跌破；但强相关冲击（`2/5` 生物量或 `1/5` 渔获门槛）下「同」与「和」一并失守（`DE-30` 诚实边界）。
 
 ---
 
