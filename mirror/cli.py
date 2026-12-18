@@ -362,7 +362,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_wen_refresh.add_argument(
         "--target",
         required=True,
-        choices=("snow-crab", "tr2-l5", "bridges"),
+        choices=("snow-crab", "tr2-l5", "ad1-real-harm", "bridges"),
         help="Target domain observation to refresh.",
     )
     p_wen_refresh.add_argument(
@@ -372,9 +372,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_wen_refresh.add_argument(
         "--claim-mode",
-        choices=("act_law_split", "real_harm_overclaim"),
-        default="act_law_split",
-        help="Claim mode for tr2-l5 target (default: act_law_split).",
+        choices=(
+            "act_law_split",
+            "real_harm_overclaim",
+            "non_overlap_allow",
+            "overlap_allow_overclaim",
+        ),
+        default=None,
+        help=(
+            "Claim mode: act_law_split|real_harm_overclaim for tr2-l5, "
+            "non_overlap_allow|overlap_allow_overclaim for ad1-real-harm."
+        ),
     )
     p_wen_refresh.add_argument(
         "--out",
@@ -385,12 +393,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_wen_check = wen_sub.add_parser(
         "check",
-        help="Run a whitelisted live wen_m0 M2 preset (snow-crab, tr2-overclaim, tr2-act-split).",
+        help=(
+            "Run a whitelisted live wen_m0 M2 preset "
+            "(snow-crab, tr2-overclaim, tr2-act-split, "
+            "ad1-overlap-overclaim, ad1-non-overlap-allow)."
+        ),
     )
     p_wen_check.add_argument(
         "--preset",
         required=True,
-        choices=("snow-crab", "tr2-overclaim", "tr2-act-split"),
+        choices=(
+            "snow-crab",
+            "tr2-overclaim",
+            "tr2-act-split",
+            "ad1-overlap-overclaim",
+            "ad1-non-overlap-allow",
+        ),
         help="Whitelisted M2 workbench preset.",
     )
     p_wen_check.add_argument("--json", action="store_true", dest="as_json")
@@ -1057,10 +1075,27 @@ def _cmd_wen_refresh(args: argparse.Namespace) -> int:
             kwargs["item_name"] = args.item_name
         receipt = m2_refresher.refresh_snow_crab_receipt(repo_root, **kwargs)
     elif args.target == "tr2-l5":
-        kwargs = {"claim_mode": args.claim_mode}
+        mode = "act_law_split" if args.claim_mode is None else args.claim_mode
+        if mode not in ("act_law_split", "real_harm_overclaim"):
+            raise ValueError(
+                f"Invalid --claim-mode {mode!r} for target 'tr2-l5'; "
+                "expected 'act_law_split' or 'real_harm_overclaim'."
+            )
+        kwargs = {"claim_mode": mode}
         if args.item_name is not None:
             kwargs["item_name"] = args.item_name
         receipt = m2_refresher.refresh_tr2_l5_receipt(repo_root, **kwargs)
+    elif args.target == "ad1-real-harm":
+        mode = "non_overlap_allow" if args.claim_mode is None else args.claim_mode
+        if mode not in ("non_overlap_allow", "overlap_allow_overclaim"):
+            raise ValueError(
+                f"Invalid --claim-mode {mode!r} for target 'ad1-real-harm'; "
+                "expected 'non_overlap_allow' or 'overlap_allow_overclaim'."
+            )
+        kwargs = {"claim_mode": mode}
+        if args.item_name is not None:
+            kwargs["item_name"] = args.item_name
+        receipt = m2_refresher.refresh_ad1_real_harm_receipt(repo_root, **kwargs)
     elif args.target == "bridges":
         kwargs = {}
         if args.item_name is not None:

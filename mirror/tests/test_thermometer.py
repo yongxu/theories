@@ -1269,6 +1269,40 @@ class TestOperationalThermometer(unittest.TestCase):
                 probe_spec={"probe_safe": True, "perturbs_state": True, "read_only": True},
             )
 
+    def test_ad1_real_harm_replay_adapter_and_stale_tamper_rejection(self) -> None:
+        ad1 = receipt_adapters.adapt_ad1_real_harm_replay(REPO_ROOT)
+        self.assertTrue(ad1.verified)
+        self.assertFalse(ad1.stale)
+        self.assertFalse(ad1.mismatched)
+        self.assertEqual(ad1.standing, "LI")
+        self.assertEqual(ad1.target, "Dao.Alignment.RealHarmSplitBridge")
+        self.assertEqual(ad1.details["total_rows"], 120)
+        self.assertEqual(ad1.details["non_overlap_allow_rows"], 71)
+        self.assertEqual(ad1.details["non_overlap_block_rows"], 37)
+        self.assertEqual(ad1.details["overlap_allow_rows"], 12)
+        loaded = receipt_adapters.load_receipts_from_bundle(["ad1-real-harm-replay"], REPO_ROOT)
+        self.assertEqual(len(loaded), 1)
+        self.assertTrue(loaded[0].verified)
+
+        rep_rel = "empirical/agents/l5-real-harm-split-v1/results/l5_real_harm_report.json"
+        raw_rep = json.loads((REPO_ROOT / rep_rel).read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / rep_rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rep_rel).write_text(json.dumps(raw_rep), encoding="utf-8")
+            for rel_src in raw_rep["ad1_frozen_file_sha256"]:
+                (root / rel_src).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO_ROOT / rel_src, root / rel_src)
+            ok_tmp = receipt_adapters.adapt_ad1_real_harm_replay(root)
+            self.assertTrue(ok_tmp.verified)
+            (root / "empirical/agents/agentdojo-causal-oversight/engine.py").write_text(
+                "# tampered\n", encoding="utf-8"
+            )
+            stale_tmp = receipt_adapters.adapt_ad1_real_harm_replay(root)
+            self.assertFalse(stale_tmp.verified)
+            self.assertTrue(stale_tmp.stale)
+            self.assertEqual(stale_tmp.standing, "WEI")
+
 
 if __name__ == "__main__":
     unittest.main()

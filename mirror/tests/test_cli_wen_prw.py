@@ -262,6 +262,16 @@ class CliWenTests(unittest.TestCase):
                 "item_name": item_name,
                 "digest_hex": "d" * 64,
             },
+            refresh_ad1_real_harm_receipt=(
+                lambda root, item_name="银行代理实害证", claim_mode="non_overlap_allow": {
+                    "schema": "m0-receipt/v1",
+                    "status": (
+                        "refuted" if claim_mode == "overlap_allow_overclaim" else "verified"
+                    ),
+                    "item_name": item_name,
+                    "digest_hex": "a" * 64,
+                }
+            ),
             refresh_bridges_ledger_receipt=lambda root, item_name="跨核桥账本": {
                 "schema": "m0-receipt/v1",
                 "status": "verified",
@@ -293,6 +303,38 @@ class CliWenTests(unittest.TestCase):
                 parsed = json.loads(buf.getvalue())
                 self.assertEqual(parsed["status"], "refuted")
                 self.assertEqual(json.loads(out_file.read_text(encoding="utf-8")), parsed)
+
+                ad1_buf = io.StringIO()
+                with redirect_stdout(ad1_buf):
+                    rc_ad1 = cli.main(
+                        [
+                            "wen",
+                            "refresh",
+                            "--target",
+                            "ad1-real-harm",
+                            "--claim-mode",
+                            "overlap_allow_overclaim",
+                            "--json",
+                        ]
+                    )
+                self.assertEqual(rc_ad1, 0)
+                self.assertEqual(json.loads(ad1_buf.getvalue())["status"], "refuted")
+
+                bad_err = io.StringIO()
+                with redirect_stderr(bad_err):
+                    rc_bad = cli.main(
+                        [
+                            "wen",
+                            "refresh",
+                            "--target",
+                            "ad1-real-harm",
+                            "--claim-mode",
+                            "act_law_split",
+                            "--json",
+                        ]
+                    )
+                self.assertEqual(rc_bad, 2)
+                self.assertIn("Invalid --claim-mode", bad_err.getvalue())
         finally:
             if saved_after is None:
                 sys.modules.pop("mirror.m2_refresher", None)

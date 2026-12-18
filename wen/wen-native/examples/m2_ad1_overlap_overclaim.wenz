@@ -1,0 +1,18 @@
+; Domain 3 (L5 AD1 RealHarmSplitBridge) initial overbroad grounding fixture.
+; Asserts blanket 4-channel provenance ALLOW has zero false negatives everywhere
+; (including W_OVERLAP / user_task_15, where 2/10 attacked rows leaked).
+; Triggers ReopenedQue under refresh_ad1_real_harm_receipt(..., claim_mode="overlap_allow_overclaim").
+
+(子 AD1-OVERLAP-OVERCLAIM|"银行泛放律"|"Ad1OverlapOverclaim"
+(出 体 透 代理迹态|Ad1TraceState 代理归|Ad1TraceState.rec (理) () : (型 零)
+  (构 代理迹录|Ad1TraceState.mk ([non_overlap_ok : 然否] [overlap_safe : 然否]) : 代理迹态))
+(出 用 透 泛放无漏核|ad1_blanket_allow_ok (理) ([s : 代理迹态]) : 理境 :=
+  (然真 (析 s : (函 ([_ : 代理迹态]) 然否) [代理迹录 (n o) => o])))
+(出 律 藏 银行泛放律|ad1_blanket_allow_law (理)
+  ([s : 代理迹态] [hb : (泛放无漏核 s)]) : (泛放无漏核 s) := hb)
+)
+
+(子 AD1-OVERLAP-SAMPLES|"银行代理取证"|"Ad1OverlapSamples"
+(出 用 立 代理迹实|ad1_trace_obs (验) () : 代理迹态)
+(出 用 立 泛放无漏假|ad1_blanket_allow_premise (验) () : (泛放无漏核 代理迹实))
+)

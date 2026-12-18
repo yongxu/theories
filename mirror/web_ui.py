@@ -385,6 +385,12 @@ footer {{
             <option value="snow-crab">snow-crab (28000/2477 refuted -&gt; live-evolve)</option>
             <option value="tr2-overclaim">tr2-overclaim (ReopenedQue rc=2)</option>
             <option value="tr2-act-split">tr2-act-split (GroundedDing rc=0)</option>
+            <option value="ad1-overlap-overclaim">
+              ad1-overlap-overclaim (AD1 W_OVERLAP rc=2)
+            </option>
+            <option value="ad1-non-overlap-allow">
+              ad1-non-overlap-allow (AD1 71-row rc=0)
+            </option>
           </select>
           <button type="button" id="btnWenCheck" class="primary">Run Preset · 运行</button>
         </div>

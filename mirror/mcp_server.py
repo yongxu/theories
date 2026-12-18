@@ -360,8 +360,8 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "name": "mirror_wen_check",
         "description": (
             "Read-only M2 preset runner for native Wen (`wen_m0`) across snow-crab, "
-            "tr2-overclaim, and tr2-act-split; fails closed if wen_m0 is unavailable "
-            "and always preserves 验⊭/独⊭ firewalls."
+            "tr2-overclaim, tr2-act-split, ad1-overlap-overclaim, and ad1-non-overlap-allow; "
+            "fails closed if wen_m0 is unavailable and always preserves 验⊭/独⊭ firewalls."
         ),
         "inputSchema": {
             "type": "object",
@@ -370,7 +370,8 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "type": "string",
                     "enum": list(VALID_WORKBENCH_PRESETS),
                     "description": (
-                        "Whitelisted M2 preset: snow-crab, tr2-overclaim, or tr2-act-split."
+                        "Whitelisted M2 preset: snow-crab, tr2-overclaim, tr2-act-split, "
+                        "ad1-overlap-overclaim, or ad1-non-overlap-allow."
                     ),
                 },
             },

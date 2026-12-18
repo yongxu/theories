@@ -144,6 +144,8 @@ class WenWorkbenchPresetsTests(unittest.TestCase):
             crab = wen_check_preset("snow-crab", REPO_ROOT)
             over = wen_check_preset("tr2-overclaim", REPO_ROOT)
             split = wen_check_preset("tr2-act-split", REPO_ROOT)
+            ad1_over = wen_check_preset("ad1-overlap-overclaim", REPO_ROOT)
+            ad1_ok = wen_check_preset("ad1-non-overlap-allow", REPO_ROOT)
         finally:
             if old_path is None:
                 os.environ.pop("PATH", None)
@@ -173,6 +175,13 @@ class WenWorkbenchPresetsTests(unittest.TestCase):
         self.assertFalse(_contains_float_obj(over))
 
         self.assertEqual(split["schema"], WORKBENCH_CHECK_SCHEMA)
+        self.assertEqual(ad1_over["verdict"], "ReopenedQue")
+        self.assertEqual(ad1_over["wen_m0_returncode"], 2)
+        self.assertEqual(ad1_over["receipts"][1]["residual_exact"], "1/5")
+        self.assertEqual(ad1_ok["verdict"], "GroundedDing")
+        self.assertEqual(ad1_ok["wen_m0_returncode"], 0)
+        self.assertFalse(_contains_float_obj(ad1_over))
+        self.assertFalse(_contains_float_obj(ad1_ok))
         self.assertEqual(split["verdict"], "GroundedDing")
         self.assertEqual(split["wen_m0_returncode"], 0)
         self.assertEqual(len(split["receipts"]), 3)
@@ -497,6 +506,8 @@ class WenWorkbenchCliMcpWebTests(unittest.TestCase):
             ("snow-crab", "EVOLVED_AND_VERIFIED"),
             ("tr2-overclaim", "ReopenedQue"),
             ("tr2-act-split", "GroundedDing"),
+            ("ad1-overlap-overclaim", "ReopenedQue"),
+            ("ad1-non-overlap-allow", "GroundedDing"),
         ):
             resp = handle_rpc_request(
                 {

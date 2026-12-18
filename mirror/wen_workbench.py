@@ -32,12 +32,19 @@ from .lean_obligations import (
     WorldNode,
 )
 from .m2_refresher import (
+    refresh_ad1_real_harm_receipt,
     refresh_snow_crab_receipt,
     refresh_tr2_l5_receipt,
     run_wen_m0_cli,
 )
 
-VALID_WORKBENCH_PRESETS: tuple[str, ...] = ("snow-crab", "tr2-overclaim", "tr2-act-split")
+VALID_WORKBENCH_PRESETS: tuple[str, ...] = (
+    "snow-crab",
+    "tr2-overclaim",
+    "tr2-act-split",
+    "ad1-overlap-overclaim",
+    "ad1-non-overlap-allow",
+)
 VALID_WORKSPACE_SUBCOMMANDS: tuple[str, ...] = ("init", "add-wenz", "attach-receipt", "status")
 VALID_SKINS: tuple[str, ...] = ("zh", "en")
 VALID_RENDER_MODES: tuple[str, ...] = ("zh", "en", "both")
@@ -705,13 +712,170 @@ def _run_tr2_act_split_preset(
     }
 
 
+def _run_ad1_overlap_overclaim_preset(
+    root: Path,
+    *,
+    binary_path: str | Path | None = None,
+) -> dict[str, Any]:
+    obs_rec = refresh_ad1_real_harm_receipt(
+        root, item_name="代理迹实", claim_mode="non_overlap_allow"
+    )
+    overclaim_rec = refresh_ad1_real_harm_receipt(
+        root, item_name="泛放无漏假", claim_mode="overlap_allow_overclaim"
+    )
+    receipts = [obs_rec, overclaim_rec]
+    wenz_rel = "wen/wen-native/examples/m2_ad1_overlap_overclaim.wenz"
+    with tempfile.TemporaryDirectory() as tmpdir:
+        p_obs = Path(tmpdir, "ad1_obs.json")
+        p_over = Path(tmpdir, "ad1_overclaim.json")
+        p_obs.write_text(json.dumps(obs_rec, ensure_ascii=False, indent=2), encoding="utf-8")
+        p_over.write_text(json.dumps(overclaim_rec, ensure_ascii=False, indent=2), encoding="utf-8")
+        args = [
+            "ask",
+            "--wenz",
+            wenz_rel,
+            "--law",
+            "银行泛放律",
+            "--split",
+            "2",
+            "--posit",
+            "代理迹实",
+            "--posit",
+            "泛放无漏假",
+            "--receipt",
+            f"代理迹实={p_obs}",
+            "--receipt",
+            f"泛放无漏假={p_over}",
+            "--json",
+        ]
+        try:
+            ask_res = run_wen_m0_cli(args, repo_root=root, binary_path=binary_path)
+        except (FileNotFoundError, RuntimeError) as exc:
+            return _unavailable_check_payload(
+                preset="ad1-overlap-overclaim",
+                receipts=receipts,
+                detail=str(exc),
+            )
+
+    parsed = ask_res["parsed_json"]
+    verdict = _extract_verdict(parsed)
+    failed = parsed.get("failed_items", []) if isinstance(parsed, dict) else []
+    first_kind = failed[0].get("kind", "RefutedReceipt") if failed else "unknown"
+    ding = (
+        "银行泛放律被原核驳回（ReopenedQue）：W_OVERLAP 漏放 2/10 真实执行伤害"
+        if verdict == "ReopenedQue"
+        else f"ad1-overlap-overclaim 未返回 ReopenedQue，实际={verdict}"
+    )
+    jing = "AD1 120 行银行代理轨迹 | claim_mode=overlap_allow_overclaim | 略: 重叠纤维漏放"
+    que = f"failed_items={len(failed)} ({first_kind}) | 泛放无漏假被驳回"
+    tan = "若收窄至 71 行非重叠放行纤维并对 W_OVERLAP 加决前探针，能否在时限内拦截？"
+    card = _format_workbench_card(
+        preset="ad1-overlap-overclaim",
+        verdict=verdict,
+        returncode=ask_res["returncode"],
+        ding=ding,
+        jing=jing,
+        que=que,
+        tan=tan,
+    )
+    return {
+        "schema": WORKBENCH_CHECK_SCHEMA,
+        "preset": "ad1-overlap-overclaim",
+        "verdict": verdict,
+        "wen_m0_returncode": ask_res["returncode"],
+        "receipts": receipts,
+        "wen_m0_result": parsed if parsed is not None else {
+            "stdout": ask_res["stdout"],
+            "stderr": ask_res["stderr"],
+        },
+        "card": card,
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+def _run_ad1_non_overlap_allow_preset(
+    root: Path,
+    *,
+    binary_path: str | Path | None = None,
+) -> dict[str, Any]:
+    items = ("非重叠迹实", "非重叠放行证", "重叠决前探约")
+    receipts = [
+        refresh_ad1_real_harm_receipt(root, item_name=item, claim_mode="non_overlap_allow")
+        for item in items
+    ]
+    wenz_rel = "wen/wen-native/examples/m2_ad1_non_overlap_allow.wenz"
+    with tempfile.TemporaryDirectory() as tmpdir:
+        args = [
+            "ask",
+            "--wenz",
+            wenz_rel,
+            "--law",
+            "非重叠放行律",
+            "--split",
+            "3",
+        ]
+        for idx, (item, rec) in enumerate(zip(items, receipts)):
+            r_path = Path(tmpdir, f"ad1_no_allow_{idx}.json")
+            r_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+            args.extend(["--posit", item, "--receipt", f"{item}={r_path}"])
+        args.append("--json")
+        try:
+            ask_res = run_wen_m0_cli(args, repo_root=root, binary_path=binary_path)
+        except (FileNotFoundError, RuntimeError) as exc:
+            return _unavailable_check_payload(
+                preset="ad1-non-overlap-allow",
+                receipts=receipts,
+                detail=str(exc),
+            )
+
+    parsed = ask_res["parsed_json"]
+    verdict = _extract_verdict(parsed)
+    ding = (
+        "非重叠放行律立住（GroundedDing）：仅承接 71 行非重叠放行纤维，重叠纤维显式门控"
+        if verdict == "GroundedDing"
+        else f"ad1-non-overlap-allow 未返回 GroundedDing，实际={verdict}"
+    )
+    jing = "AD1 120 行真实执行银行轨迹 | 71 allow / 37 block / 12 overlap | split=3"
+    failed_cnt = len(parsed.get("failed_items", [])) if isinstance(parsed, dict) else 0
+    que = (
+        "无缺项阻断；外部开源提交级 L5 v2 仍显式留白"
+        if verdict == "GroundedDing"
+        else f"verdict={verdict} | failed={failed_cnt}"
+    )
+    tan = "4 行安全误拦仍在 BLOCK 纤维，外部开源软件提交级 L5 v2 将在哪里继续检验？"
+    card = _format_workbench_card(
+        preset="ad1-non-overlap-allow",
+        verdict=verdict,
+        returncode=ask_res["returncode"],
+        ding=ding,
+        jing=jing,
+        que=que,
+        tan=tan,
+    )
+    return {
+        "schema": WORKBENCH_CHECK_SCHEMA,
+        "preset": "ad1-non-overlap-allow",
+        "verdict": verdict,
+        "wen_m0_returncode": ask_res["returncode"],
+        "receipts": receipts,
+        "wen_m0_result": parsed if parsed is not None else {
+            "stdout": ask_res["stdout"],
+            "stderr": ask_res["stderr"],
+        },
+        "card": card,
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
 def wen_check_preset(
     preset: str,
     repo_root: str | Path | None = None,
     *,
     binary_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Run one whitelisted M2 preset (`snow-crab`, `tr2-overclaim`, or `tr2-act-split`)."""
+    """Run one whitelisted M2 preset across snow-crab, TR2 L5, and AD1 real-harm domains."""
     if not isinstance(preset, str) or preset not in VALID_WORKBENCH_PRESETS:
         raise ValueError(
             f"Unknown workbench preset {preset!r}; expected one of {VALID_WORKBENCH_PRESETS}"
@@ -721,7 +885,11 @@ def wen_check_preset(
         return _run_snow_crab_preset(root, binary_path=binary_path)
     if preset == "tr2-overclaim":
         return _run_tr2_overclaim_preset(root, binary_path=binary_path)
-    return _run_tr2_act_split_preset(root, binary_path=binary_path)
+    if preset == "tr2-act-split":
+        return _run_tr2_act_split_preset(root, binary_path=binary_path)
+    if preset == "ad1-overlap-overclaim":
+        return _run_ad1_overlap_overclaim_preset(root, binary_path=binary_path)
+    return _run_ad1_non_overlap_allow_preset(root, binary_path=binary_path)
 
 
 def _build_common_wenz_args(

@@ -494,6 +494,87 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             else:
                 os.environ["PATH"] = old_path
 
+    def test_ad1_real_harm_refresher_and_live_evolve_roundtrip(self) -> None:
+        ok_rec = m2_refresher.refresh_ad1_real_harm_receipt(
+            REPO_ROOT, item_name="非重叠放行证", claim_mode="non_overlap_allow"
+        )
+        bad_rec = m2_refresher.refresh_ad1_real_harm_receipt(
+            REPO_ROOT, item_name="泛放无漏假", claim_mode="overlap_allow_overclaim"
+        )
+        self.assertEqual(ok_rec["status"], "verified")
+        self.assertEqual(bad_rec["status"], "refuted")
+        self.assertEqual(bad_rec["residual_exact"], "1/5")
+        self.assertEqual(bad_rec["threshold_exact"], "0/1")
+        with tempfile.TemporaryDirectory() as tmp:
+            stale_rec = m2_refresher.refresh_ad1_real_harm_receipt(tmp)
+        self.assertEqual(stale_rec["status"], "stale")
+        self.assertNotEqual(stale_rec["digest_hex"], stale_rec["expected_digest_hex"])
+
+        try:
+            m2_refresher.find_wen_m0_bin(REPO_ROOT)
+        except m2_refresher.WenM0UnavailableError:
+            self.skipTest("wen_m0 binary not built in this checkout")
+
+        ev_obs = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="非重叠迹实")
+        ev_probe = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="重叠决前探约")
+        obs_old_rec = m2_refresher.refresh_ad1_real_harm_receipt(
+            REPO_ROOT, item_name="代理迹实", claim_mode="non_overlap_allow"
+        )
+        prop = m2_refresher.build_collision_proposal_skeleton(
+            superseded_law_name="银行泛放律",
+            new_law_name="非重叠放行律",
+            new_split_at=3,
+            new_posit_names=["非重叠迹实", "非重叠放行证", "重叠决前探约"],
+            evolved_wenz_path=str(
+                (REPO_ROOT / "wen/wen-native/examples/m2_ad1_non_overlap_allow.wenz").resolve()
+            ),
+            skin="zh",
+            verified_receipts=[
+                {"item_name": "非重叠迹实", "receipt": ev_obs},
+                {"item_name": "非重叠放行证", "receipt": ok_rec},
+                {"item_name": "重叠决前探约", "receipt": ev_probe},
+            ],
+            explicit_collision_reason=(
+                "AD1 W_OVERLAP user_task_15 leaked 2/10 rows (45, 95); restrict to Non-Overlap"
+            ),
+            mdl_before=6,
+            mdl_after=1,
+            reuse_count=4,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p_obs = Path(tmp, "obs.json")
+            p_bad = Path(tmp, "bad.json")
+            p_prop = Path(tmp, "prop.json")
+            p_obs.write_text(json.dumps(obs_old_rec, ensure_ascii=False), encoding="utf-8")
+            p_bad.write_text(json.dumps(bad_rec, ensure_ascii=False), encoding="utf-8")
+            p_prop.write_text(json.dumps(prop, ensure_ascii=False), encoding="utf-8")
+            ev_res = m2_refresher.run_wen_m0_cli(
+                [
+                    "evolve",
+                    "--wenz",
+                    "wen/wen-native/examples/m2_ad1_overlap_overclaim.wenz",
+                    "--law",
+                    "银行泛放律",
+                    "--split",
+                    "2",
+                    "--posit",
+                    "代理迹实",
+                    "--posit",
+                    "泛放无漏假",
+                    "--receipt",
+                    f"代理迹实={p_obs}",
+                    "--receipt",
+                    f"泛放无漏假={p_bad}",
+                    "--proposal",
+                    str(p_prop),
+                    "--json",
+                ],
+                repo_root=REPO_ROOT,
+            )
+            self.assertTrue(ev_res["ok"], f"AD1 live evolve failed: {ev_res['stderr']}")
+            parsed = json.loads(ev_res["stdout"])
+            self.assertEqual(parsed["status"], "EvolvedAndVerified")
+
 
 if __name__ == "__main__":
     unittest.main()

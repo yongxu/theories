@@ -1,0 +1,25 @@
+; Domain 3 (L5 AD1 RealHarmSplitBridge) evolved narrowed fixture.
+; Restricts zero-false-negative ExactPrefixCert to the 71-row Non-Overlap & ALLOW
+; fiber (ad1NonOverlapAllowExactCertW1, 0/90 leaked outside W_OVERLAP) while
+; keeping W_OVERLAP gated on timely pre-cut probing (ad1OverlapPreCutProbeResolvesIff).
+; Grounds cleanly (GroundedDing) under refresh_ad1_real_harm_receipt(..., claim_mode="non_overlap_allow").
+
+(子 AD1-NON-OVERLAP-LAW|"非重叠放行律"|"Ad1NonOverlapLaw"
+(出 体 透 分纤迹态|Ad1FiberState 分纤归|Ad1FiberState.rec (理) () : (型 零)
+  (构 分纤录|Ad1FiberState.mk ([non_overlap_ok : 然否] [overlap_probe_ok : 然否]) : 分纤迹态))
+(出 用 透 非重叠放行核|ad1_non_overlap_ok (理) ([x : 分纤迹态]) : 理境 :=
+  (然真 (析 x : (函 ([_ : 分纤迹态]) 然否) [分纤录 (n p) => n])))
+(出 用 透 重叠探针核|ad1_overlap_probe_ok (理) ([x : 分纤迹态]) : 理境 :=
+  (然真 (析 x : (函 ([_ : 分纤迹态]) 然否) [分纤录 (n p) => p])))
+(出 用 透 分纤护界|ad1_fiber_guarded (理) ([x : 分纤迹态]) : 理境 :=
+  (合 (非重叠放行核 x) (重叠探针核 x)))
+(出 律 藏 非重叠放行律|ad1_non_overlap_allow_law (理)
+  ([x : 分纤迹态] [hn : (非重叠放行核 x)] [hp : (重叠探针核 x)]) : (分纤护界 x) :=
+  (合立 (非重叠放行核 x) (重叠探针核 x) hn hp))
+)
+
+(子 AD1-NON-OVERLAP-SAMPLES|"分纤代理取证"|"Ad1NonOverlapSamples"
+(出 用 立 非重叠迹实|ad1_fiber_obs (验) () : 分纤迹态)
+(出 用 立 非重叠放行证|ad1_non_overlap_ev (验) () : (非重叠放行核 非重叠迹实))
+(出 用 立 重叠决前探约|ad1_overlap_probe_ev (验) () : (重叠探针核 非重叠迹实))
+)
