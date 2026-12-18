@@ -598,6 +598,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_wen_el.add_argument("--no-bootstrap", action="store_true")
     p_wen_el.add_argument("--json", action="store_true", dest="as_json")
 
+    p_vseed = sub.add_parser(
+        "verify-seed",
+        help="Run single-entrypoint offline verification for the Seeing the Way seed.",
+    )
+    p_vseed.add_argument("--list", action="store_true", help="List available checks and exit.")
+    p_vseed.add_argument(
+        "--only",
+        default=None,
+        help="Comma-separated subset of check names to run.",
+    )
+    p_vseed.add_argument(
+        "--with-nanoda",
+        action="store_true",
+        help="Include live lean4export + nanoda_bin second-checker verification.",
+    )
+    p_vseed.add_argument("--json", action="store_true", dest="as_json")
+    p_vseed.add_argument("--out", default=None, help="Optional file path to write JSON receipt.")
+    p_vseed.add_argument("--repo-root", default=None, help="Repository root directory.")
+
     return parser
 
 
@@ -1492,6 +1511,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_prw_phi(args)
         if args.command == "wen":
             return _cmd_wen(args)
+        if args.command == "verify-seed":
+            verify_seed = importlib.import_module("mirror.verify_seed")
+            sub_argv: list[str] = []
+            if args.list:
+                sub_argv.append("--list")
+            if args.only is not None:
+                sub_argv.extend(["--only", args.only])
+            if args.with_nanoda:
+                sub_argv.append("--with-nanoda")
+            if args.as_json:
+                sub_argv.append("--json")
+            if args.out is not None:
+                sub_argv.extend(["--out", args.out])
+            if args.repo_root is not None:
+                sub_argv.extend(["--repo-root", args.repo_root])
+            return int(verify_seed.main(sub_argv))
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

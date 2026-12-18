@@ -1,0 +1,530 @@
+"""Single-entrypoint offline verification harness for the Seeing the Way seed.
+
+Runs the deterministic offline verification checks across the zero-axiom Lean core,
+architecture firewall, 30 cross-kernel bridges, 3-way governance parity, Dual-WASM
+verdict kernel parity, Q2 native definition graph audit, Open Mirror unit tests,
+EX9 offline replay, static repository integrity gates, and optional live
+independent second-kernel checking (`nanoda_bin` + `lean4export`).
+
+Pure Python 3 standard library only. Zero bare `assert` statements, zero float
+literals or `float()` calls, and zero host-path leaks in emitted receipts.
+"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from typing import Any, Callable, Sequence
+
+from . import second_checker
+
+SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
+
+SCOPE_BOUNDARY_NOTE = (
+    "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
+    "Lean core (formal/core-isolated), import-rank firewall, 30 cross-kernel Wen↔Dao "
+    "bridges, live Dual-WASM / 3-way Lean-Rust-Python differential parity, deterministic "
+    "offline audits, and optional independent nanoda_bin proof-term checking. "
+    "rustc/LLVM WASM32 binary-to-Lean compiler refinement and upstream prose-to-footprint "
+    "lifting remain outside machine-checked scope."
+)
+
+_HOST_PATH_RE = re.compile(r"/(?:Users|home)/[^\s'\";:,)]+")
+
+
+@dataclass(frozen=True)
+class SeedCheckSpec:
+    """Declarative specification for one verification check."""
+
+    name: str
+    description: str
+    optional: bool = False
+
+
+DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
+    SeedCheckSpec(
+        name="core_isolated_zero_axiom",
+        description="Build zero-axiom Mathlib-free Lean core (formal/core-isolated)",
+    ),
+    SeedCheckSpec(
+        name="formal_architecture",
+        description="Audit 4-rank Lean import DAG & zero-axiom boundaries (check_architecture.py)",
+    ),
+    SeedCheckSpec(
+        name="wen_bridges_30",
+        description="Verify 30/30 cross-kernel Wen↔Dao Lean bridges (verify_bridges.py)",
+    ),
+    SeedCheckSpec(
+        name="governance_3way_parity",
+        description="Verify bit-exact Lean == Rust == Python SovereignGovernance parity",
+    ),
+    SeedCheckSpec(
+        name="verdict_kernel_parity",
+        description="Verify bit-exact live WASM daoli_verdict_wasm == Lean VerdictKernel parity",
+    ),
+    SeedCheckSpec(
+        name="q2_native_def_graph",
+        description="Verify Q2 native .wenz & formal/Dao definition graph SHA-256 audit",
+    ),
+    SeedCheckSpec(
+        name="mirror_tests",
+        description="Run Open Mirror stdlib unit & integration test suite",
+    ),
+    SeedCheckSpec(
+        name="ex9_offline_replay",
+        description="Verify deterministic zero-GPU EX9 cross-family scaling replay",
+    ),
+    SeedCheckSpec(
+        name="static_repo_integrity",
+        description="Run static repository layout, link, privacy, and oracle gates",
+    ),
+    SeedCheckSpec(
+        name="nanoda_second_checker",
+        description="Run live independent lean4export + nanoda_bin check on Dao.Core.Continuation",
+        optional=True,
+    ),
+)
+
+
+def _redact_host_paths(text: str, repo_root: Path) -> str:
+    """Strip host-specific absolute home/repo paths from receipt summaries."""
+    cleaned = text
+    root_str = str(repo_root.resolve())
+    if root_str:
+        cleaned = cleaned.replace(root_str, "<repo>")
+    raw_root_str = str(repo_root)
+    if raw_root_str and raw_root_str != root_str:
+        cleaned = cleaned.replace(raw_root_str, "<repo>")
+    home_str = str(Path.home().resolve())
+    if home_str:
+        cleaned = cleaned.replace(home_str, "<home>")
+    cleaned = _HOST_PATH_RE.sub("<host-path>", cleaned)
+    return cleaned
+
+
+def _summarize_output(stdout: str, stderr: str, repo_root: Path, returncode: int) -> str:
+    lines = [
+        ln.strip()
+        for ln in (stdout + "\n" + stderr).splitlines()
+        if ln.strip()
+    ]
+    if not lines:
+        raw = f"exited with code {returncode}"
+    else:
+        raw = " | ".join(lines[-2:]) if returncode != 0 else lines[-1]
+    redacted = _redact_host_paths(raw, repo_root)
+    if len(redacted) > 320:
+        return redacted[:317] + "..."
+    return redacted
+
+
+def _resolve_lake_bin() -> str:
+    which_lake = shutil.which("lake")
+    if which_lake:
+        return which_lake
+    elan_lake = Path.home() / ".elan" / "bin" / "lake"
+    if elan_lake.is_file() and os.access(elan_lake, os.X_OK):
+        return str(elan_lake)
+    return "lake"
+
+
+def _run_subprocess_check(
+    name: str,
+    cmd: Sequence[str],
+    cwd: Path,
+    repo_root: Path,
+    timeout_s: int = 300,
+) -> dict[str, Any]:
+    start_ns = time.monotonic_ns()
+    try:
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        proc = subprocess.run(
+            list(cmd),
+            cwd=str(cwd),
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+            env=env,
+            check=False,
+        )
+        duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+        status = "PASS" if proc.returncode == 0 else "FAIL"
+        summary = _summarize_output(proc.stdout or "", proc.stderr or "", repo_root, proc.returncode)
+        return {
+            "name": name,
+            "status": status,
+            "returncode": int(proc.returncode),
+            "duration_ms": int(duration_ms),
+            "summary": summary,
+        }
+    except subprocess.TimeoutExpired:
+        duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+        return {
+            "name": name,
+            "status": "FAIL",
+            "returncode": -1,
+            "duration_ms": int(duration_ms),
+            "summary": f"timed out after {timeout_s}s",
+        }
+    except OSError as exc:
+        duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+        return {
+            "name": name,
+            "status": "FAIL",
+            "returncode": -1,
+            "duration_ms": int(duration_ms),
+            "summary": _redact_host_paths(str(exc), repo_root),
+        }
+
+
+def _run_nanoda_second_checker_check(repo_root: Path) -> dict[str, Any]:
+    start_ns = time.monotonic_ns()
+    tools = second_checker.find_second_checker_tools(repo_root=repo_root)
+    if not tools.available:
+        duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+        return {
+            "name": "nanoda_second_checker",
+            "status": "FAIL",
+            "returncode": 1,
+            "duration_ms": int(duration_ms),
+            "summary": _redact_host_paths(
+                f"independent second-checker unavailable ({tools.reason})", repo_root
+            ),
+        }
+    try:
+        receipt = second_checker.run_second_checker(
+            "Dao.Core.Continuation",
+            repo_root=repo_root,
+            permitted_axioms=(),
+        )
+        ver = second_checker.verify_second_checker_receipt(
+            receipt,
+            repo_root=repo_root,
+            expected_target="Dao.Core.Continuation",
+            require_zero_axioms=True,
+        )
+    except Exception as exc:  # noqa: BLE001
+        duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+        return {
+            "name": "nanoda_second_checker",
+            "status": "FAIL",
+            "returncode": 1,
+            "duration_ms": int(duration_ms),
+            "summary": _redact_host_paths(f"second-checker error: {exc}", repo_root),
+        }
+
+    duration_ms = (time.monotonic_ns() - start_ns) // 1_000_000
+    if not ver.valid:
+        return {
+            "name": "nanoda_second_checker",
+            "status": "FAIL",
+            "returncode": int(receipt.get("returncode", 1) or 1),
+            "duration_ms": int(duration_ms),
+            "summary": _redact_host_paths(
+                f"receipt verification failed ({ver.error_code}): {ver.note}", repo_root
+            ),
+        }
+    summary = (
+        f"nanoda_bin verified Dao.Core.Continuation "
+        f"({ver.checked_declarations_count} decls, axioms={list(ver.axioms_observed)}, "
+        f"sorry={ver.sorry_count})"
+    )
+    return {
+        "name": "nanoda_second_checker",
+        "status": "PASS",
+        "returncode": 0,
+        "duration_ms": int(duration_ms),
+        "summary": summary,
+    }
+
+
+def compute_seed_receipt_sha256(payload: dict[str, Any]) -> str:
+    """Compute canonical SHA-256 over a seed-verify receipt payload (excluding receipt_sha256)."""
+    body = {k: v for k, v in payload.items() if k != "receipt_sha256"}
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def verify_seed_receipt(receipt: dict[str, Any]) -> bool:
+    """Verify schema, structural fields, and canonical receipt_sha256 integrity."""
+    if not isinstance(receipt, dict):
+        return False
+    if receipt.get("schema") != SEED_VERIFY_SCHEMA:
+        return False
+    expected = receipt.get("receipt_sha256")
+    if not isinstance(expected, str) or len(expected) != 64:
+        return False
+    actual = compute_seed_receipt_sha256(receipt)
+    if expected != actual:
+        return False
+    checks = receipt.get("checks")
+    if not isinstance(checks, list) or not checks:
+        return False
+    computed_all = all(
+        isinstance(item, dict) and item.get("status") == "PASS" and item.get("returncode") == 0
+        for item in checks
+    )
+    return receipt.get("all_passed") is computed_all
+
+
+def _git_metadata(repo_root: Path) -> tuple[str, bool]:
+    head_proc = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    git_head = head_proc.stdout.strip() if head_proc.returncode == 0 else "unknown"
+    dirty_proc = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    git_dirty = bool(dirty_proc.stdout.strip()) if dirty_proc.returncode == 0 else True
+    return git_head, git_dirty
+
+
+def select_checks(
+    *,
+    only: Sequence[str] | None = None,
+    with_nanoda: bool = False,
+) -> list[SeedCheckSpec]:
+    """Resolve ordered checks to run, raising ValueError on unknown names."""
+    by_name = {spec.name: spec for spec in DEFAULT_CHECK_SPECS}
+    if only:
+        selected: list[SeedCheckSpec] = []
+        seen: set[str] = set()
+        for raw in only:
+            name = raw.strip()
+            if not name:
+                continue
+            if name not in by_name:
+                valid = ", ".join(spec.name for spec in DEFAULT_CHECK_SPECS)
+                raise ValueError(f"Unknown check {name!r}; valid checks: {valid}")
+            if name not in seen:
+                selected.append(by_name[name])
+                seen.add(name)
+        if with_nanoda and "nanoda_second_checker" not in seen:
+            selected.append(by_name["nanoda_second_checker"])
+        if not selected:
+            raise ValueError("--only produced an empty check selection")
+        return selected
+    return [
+        spec
+        for spec in DEFAULT_CHECK_SPECS
+        if (not spec.optional) or with_nanoda
+    ]
+
+
+def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]:
+    py = sys.executable
+    lake_bin = _resolve_lake_bin()
+    return {
+        "core_isolated_zero_axiom": lambda: _run_subprocess_check(
+            "core_isolated_zero_axiom",
+            [lake_bin, "build"],
+            repo_root / "formal" / "core-isolated",
+            repo_root,
+            timeout_s=600,
+        ),
+        "formal_architecture": lambda: _run_subprocess_check(
+            "formal_architecture",
+            [py, "-B", "-O", "formal/scripts/check_architecture.py"],
+            repo_root,
+            repo_root,
+        ),
+        "wen_bridges_30": lambda: _run_subprocess_check(
+            "wen_bridges_30",
+            [py, "-B", "-O", "wen/scripts/verify_bridges.py", "--check", "--no-regen"],
+            repo_root,
+            repo_root,
+        ),
+        "governance_3way_parity": lambda: _run_subprocess_check(
+            "governance_3way_parity",
+            [py, "-B", "-O", "wen/scripts/verify_governance_parity.py"],
+            repo_root,
+            repo_root,
+        ),
+        "verdict_kernel_parity": lambda: _run_subprocess_check(
+            "verdict_kernel_parity",
+            [py, "-B", "-O", "wen/scripts/verify_verdict_kernel_parity.py"],
+            repo_root,
+            repo_root,
+        ),
+        "q2_native_def_graph": lambda: _run_subprocess_check(
+            "q2_native_def_graph",
+            [py, "-B", "-O", "wen/scripts/audit_native_def_graph.py", "--check"],
+            repo_root,
+            repo_root,
+        ),
+        "mirror_tests": lambda: _run_subprocess_check(
+            "mirror_tests",
+            [py, "-B", "-O", "-m", "unittest", "discover", "-s", "mirror/tests", "-p", "test_*.py"],
+            repo_root,
+            repo_root,
+            timeout_s=600,
+        ),
+        "ex9_offline_replay": lambda: _run_subprocess_check(
+            "ex9_offline_replay",
+            [py, "-B", "-O", "empirical/llm/real-llm-gpu-followup/replay_ex9.py", "--check"],
+            repo_root,
+            repo_root,
+        ),
+        "static_repo_integrity": lambda: _run_subprocess_check(
+            "static_repo_integrity",
+            [py, "-B", "-O", "wen/scripts/cutover_verify.py", "--static-only"],
+            repo_root,
+            repo_root,
+        ),
+        "nanoda_second_checker": lambda: _run_nanoda_second_checker_check(repo_root),
+    }
+
+
+def run_seed_verification(
+    *,
+    repo_root: Path | None = None,
+    only: Sequence[str] | None = None,
+    with_nanoda: bool = False,
+    runner_overrides: dict[str, Callable[[], dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Execute selected offline seed verification checks and return a signed JSON receipt."""
+    root = Path(repo_root).resolve() if repo_root is not None else Path(__file__).resolve().parent.parent
+    selected = select_checks(only=only, with_nanoda=with_nanoda)
+    runners = _default_runners(root)
+    if runner_overrides:
+        runners.update(runner_overrides)
+
+    tools = second_checker.find_second_checker_tools(repo_root=root)
+    git_head, git_dirty = _git_metadata(root)
+
+    checks_out: list[dict[str, Any]] = []
+    for spec in selected:
+        raw = runners[spec.name]()
+        summary = _redact_host_paths(str(raw.get("summary", "")), root)
+        checks_out.append(
+            {
+                "name": str(raw.get("name", spec.name)),
+                "status": str(raw.get("status", "FAIL")),
+                "returncode": int(raw.get("returncode", 1)),
+                "duration_ms": int(raw.get("duration_ms", 0)),
+                "summary": summary,
+            }
+        )
+
+    all_passed = all(
+        item["status"] == "PASS" and item["returncode"] == 0 for item in checks_out
+    )
+    payload: dict[str, Any] = {
+        "schema": SEED_VERIFY_SCHEMA,
+        "git_head": git_head,
+        "git_dirty": bool(git_dirty),
+        "nanoda_tools_detected": bool(tools.available),
+        "checks": checks_out,
+        "all_passed": bool(all_passed),
+        "scope_boundary": SCOPE_BOUNDARY_NOTE,
+    }
+    payload["receipt_sha256"] = compute_seed_receipt_sha256(payload)
+    return payload
+
+
+def format_seed_report(receipt: dict[str, Any]) -> str:
+    """Render a concise human-readable summary of a verify-seed receipt."""
+    lines = [
+        f"Seeing the Way · Seed Verification ({receipt.get('schema', '')})",
+        f"git_head={str(receipt.get('git_head', ''))[:12]} | "
+        f"git_dirty={receipt.get('git_dirty')} | "
+        f"nanoda_tools_detected={receipt.get('nanoda_tools_detected')} | "
+        f"all_passed={receipt.get('all_passed')}",
+        "-" * 72,
+    ]
+    for item in receipt.get("checks", ()):
+        lines.append(
+            f"[{item['status']}] {item['name']} ({item['duration_ms']} ms): {item['summary']}"
+        )
+    lines.append("-" * 72)
+    lines.append(f"Scope: {receipt.get('scope_boundary', '')}")
+    lines.append(f"receipt_sha256={receipt.get('receipt_sha256', '')}")
+    return "\n".join(lines)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="verify-seed",
+        description="Single-entrypoint offline verification for the Seeing the Way seed.",
+    )
+    parser.add_argument("--list", action="store_true", help="List available checks and exit.")
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="Comma-separated subset of check names to run.",
+    )
+    parser.add_argument(
+        "--with-nanoda",
+        action="store_true",
+        help="Include live lean4export + nanoda_bin independent second-checker verification.",
+    )
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON receipt.")
+    parser.add_argument("--out", default=None, help="Optional file path to write JSON receipt.")
+    parser.add_argument(
+        "--repo-root",
+        default=None,
+        help="Repository root directory (defaults to parent of mirror/).",
+    )
+    args = parser.parse_args(argv)
+
+    if args.list:
+        payload = [
+            {
+                "name": spec.name,
+                "optional": spec.optional,
+                "description": spec.description,
+            }
+            for spec in DEFAULT_CHECK_SPECS
+        ]
+        if args.as_json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            for item in payload:
+                opt = " [optional: --with-nanoda]" if item["optional"] else ""
+                print(f"- {item['name']}{opt}: {item['description']}")
+        return 0
+
+    only_items = [part for part in args.only.split(",")] if args.only else None
+    repo_root = Path(args.repo_root).resolve() if args.repo_root else None
+    receipt = run_seed_verification(
+        repo_root=repo_root,
+        only=only_items,
+        with_nanoda=bool(args.with_nanoda),
+    )
+
+    if args.out is not None:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    if args.as_json:
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+    else:
+        print(format_seed_report(receipt))
+
+    return 0 if receipt["all_passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
