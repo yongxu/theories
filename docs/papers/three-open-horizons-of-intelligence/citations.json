@@ -20,17 +20,17 @@
     {"id": "AH_lossy_scratch", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1256, "kind": "theorem", "decl": "lossyScratchpadRefutesRecurrence"},
     {"id": "AH_fin_hist", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1270, "kind": "theorem", "decl": "finiteAdaptiveHistoryNeverCertifies"},
     {"id": "AH_not_normative", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1283, "kind": "theorem", "decl": "adaptiveArchitectureNotEntailsNormativeWay"},
-    {"id": "OP_spacetime_3plus1", "file": "formal/Dao/Analysis/Operational.lean", "line": 1827, "kind": "theorem", "decl": "conditionalSpacetimeWindow3Plus1"},
+    {"id": "OP_spacetime_3plus1", "file": "formal/Dao/Analysis/Operational.lean", "line": 1828, "kind": "theorem", "decl": "conditionalSpacetimeWindow3Plus1"},
     {"id": "OP_ehrenfest", "file": "formal/Dao/Analysis/Operational.lean", "line": 1723, "kind": "theorem", "decl": "ehrenfestRadialStabilityDichotomy"},
-    {"id": "RN_two_scale", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 561, "kind": "theorem", "decl": "twoTimescaleRetentionTube"},
-    {"id": "AI_lin_attn_gd", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 891, "kind": "theorem", "decl": "linearAttentionEqOneStepGd"},
-    {"id": "SL_lora_2r", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 477, "kind": "theorem", "decl": "loraTangentRankTwoRBound"},
-    {"id": "CG_kxor_grad", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 221, "kind": "theorem", "decl": "kXorZeroLinearGradientWall"},
-    {"id": "CG_ood_flat", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 587, "kind": "theorem", "decl": "oodFlatnessFiberSplitWall"},
+    {"id": "RN_two_scale", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 556, "kind": "theorem", "decl": "twoTimescaleRetentionTube"},
+    {"id": "AI_lin_attn_gd", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 900, "kind": "theorem", "decl": "linearAttentionEqOneStepGd"},
+    {"id": "SL_lora_2r", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 478, "kind": "theorem", "decl": "loraTangentRankTwoRBound"},
+    {"id": "CG_kxor_grad", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 222, "kind": "theorem", "decl": "kXorZeroLinearGradientWall"},
+    {"id": "CG_ood_flat", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 588, "kind": "theorem", "decl": "oodFlatnessFiberSplitWall"},
     {"id": "CG_fin_prefix", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 614, "kind": "theorem", "decl": "finiteGrokkingPrefixNeverCertifies"},
-    {"id": "ME_cone_proj", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 419, "kind": "theorem", "decl": "multiEosLcpIffConeProjection"},
-    {"id": "ME_iss_viab", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 2691, "kind": "theorem", "decl": "multiEosIssStabilityTubeViability"},
-    {"id": "ME_cross_escape", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 3169, "kind": "theorem", "decl": "multiEosCrossModeHardeningEscapeWall"}
+    {"id": "ME_cone_proj", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 424, "kind": "theorem", "decl": "multiEosLcpIffConeProjection"},
+    {"id": "ME_iss_viab", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 2704, "kind": "theorem", "decl": "multiEosIssStabilityTubeViability"},
+    {"id": "ME_cross_escape", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 3182, "kind": "theorem", "decl": "multiEosCrossModeHardeningEscapeWall"}
   ],
   "empirical_anchors": {
     "tests_ledger": {

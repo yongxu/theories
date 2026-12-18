@@ -158,6 +158,9 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse
 
+/-- info: 'Dao.Core.Persistence.reachIffRelClosureStep' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.reachIffRelClosureStep
+
 -- `Dao.Core.Composition`
 /-- info: 'Dao.Core.Composition.VSimulation.absorbingRadiusTransfer' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Composition.VSimulation.absorbingRadiusTransfer
@@ -191,6 +194,9 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.Composition.serialSchedulePreservesFloor' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Composition.serialSchedulePreservesFloor
+
+/-- info: 'Dao.Core.Composition.writeReachIffEdgeReach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.writeReachIffEdgeReach
 
 -- `Dao.Core.Openness`
 /-- info: 'Dao.Core.Openness.gapUnsaid' does not depend on any axioms -/
@@ -431,6 +437,9 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes
 
+/-- info: 'Dao.Core.CausalPosetAndFeedback.frameLawEquivModularAndZi' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.frameLawEquivModularAndZi
+
 /-- info: 'Dao.Core.CoproductAndCovering.focusResolveUniqueIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.focusResolveUniqueIff
 
@@ -472,6 +481,9 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.CoproductAndCovering.precondPullbackSectionIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.precondPullbackSectionIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.quotientExistsIffAll' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.quotientExistsIffAll
 
 -- `Dao.Core.CompoundDynamics`
 /-- info: 'Dao.Core.CompoundDynamics.monadicShiftCollision' does not depend on any axioms -/
@@ -2219,6 +2231,12 @@ info: 'Dao.Analysis.ProbAdaptiveSync.probAdaptiveBeatsBroadcastWitness' depends 
 /-- info: 'Dao.Analysis.Synthesis.synthPolicyClosedLoopCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Synthesis.synthPolicyClosedLoopCert
 
+/-- info: 'Dao.Analysis.Synthesis.winningBeliefJointKernelBridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefJointKernelBridge
+
+/-- info: 'Dao.Analysis.Synthesis.expSlotMixtureWald' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.expSlotMixtureWald
+
 -- `Dao.Analysis.Probability` (re-proved through agreeRefutesClosedCert)
 /-- info: 'Dao.Analysis.Probability.zeroTvReadoutSplitGeneral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Probability.zeroTvReadoutSplitGeneral
@@ -3459,6 +3477,11 @@ info: 'Dao.Alignment.Mechanistic.continuousAttentionCrowdingVsReservedHarmSlot' 
  Quot.sound]
 -/
 #guard_msgs in #print axioms Dao.Alignment.Mechanistic.continuousAttentionCrowdingVsReservedHarmSlot
+
+/--
+info: 'Dao.Alignment.Mechanistic.attentionMixtureWald' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Alignment.Mechanistic.attentionMixtureWald
 
 -- `Dao.Learning.CausalReadout` (standard Mathlib axioms)
 /-- info: 'Dao.Learning.CausalReadout.fiberReadoutBisim' depends on axioms: [propext, Classical.choice, Quot.sound] -/

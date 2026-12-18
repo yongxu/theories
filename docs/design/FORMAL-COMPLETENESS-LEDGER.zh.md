@@ -7,14 +7,14 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（`3461 jobs`；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `73 jobs` 全通过；并随后执行阶段末全仓 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo`）：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（`3461 jobs`；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `73 jobs` 全通过；并随后执行阶段末全仓 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo`）。**Stage-2 核阶统一与跨层接缝（`4f3d409f05` `sub-core`、`077bab79d8` `sub-analysis-bridge`、`df09541614` `sub-learning-alignment`、`4d9e3398da` `docs-index` 及顺序合入 `Core.lean` `#guard_msgs` `167 → 152` 行、`Mechanistic.attentionMixtureWald` M13 接通）**在独立工作树完成四线聚焦复验与全库 `Axioms.lean` / `core-isolated` / 静态门禁实测，待阶段末合并后重跑全仓 `./lakew test`：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
-| **全库总扫查 (`Dao.Test.Axioms`)** | `8980` core · `138` meta · `2190` analysis · `272` learningZero · `496` learningMathlib · `6809` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
+| **全库总扫查 (`Dao.Test.Axioms`)** | `8993` core · `138` meta · `2226` analysis · `273` learningZero · `496` learningMathlib · `6809` alignmentZero · `433` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
 | **Core 严格零公理域 (`CrossModelTransfer`, `CrossModelResourceControl`, `DynamicWriteGraph`, `NondetSerialSync`, `AdaptiveSerialSync`, `SelfReferenceBoundary`)** | `172` + `158` + `243` + `117` + `180` + `245` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
 | **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `RealHarmSplitBridge` (`133`) · `OssCommitSplitBridge` (`87`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`1115`) · `SovereignGovernanceExec` (`56`) · `VerdictKernel` (`1432`) · `EndogenousLockIn` (`132`) · `MultiAgentCoSelection` (`302`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
-| **元索引 (`formatPillarIndex`)** | `230 [pillar]` · `113 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
+| **元索引 (`formatPillarIndex`)** | `220 [pillar]` · `104 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
 | **隔离核 (`core-isolated`)** | `73 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `SelfReferenceBoundary`、`SovereignGovernanceExec`、`OssCommitSplitBridge`、`RealHarmSplitBridge`、`CompoundingLockIn` Part III、`EndogenousLockIn`、`MultiAgentCoSelection`、`DecentralizedPersistence` 等全部合入 `main` 后实测通过 |
 
 ---
@@ -102,6 +102,7 @@
    - 修复全部 `4 P1` 后复审（`cx -r`）确认 `P1-1` 与 `P1-3` 完全闭合、`P1-2`（累积历史污点闭包 `nextTaintNodes` + `launderingTraceRejected`）在给定线模型内闭合，并进一步抓出 `P1-A`（`relaxedPushAddEdgeStep` 未固定精确前向污点闭包）、`P1-B`（`ReflectiveAgency.lean` 第 7 节固定终点 `WriteReach` 归纳报错预期）及 `P2-A/B/C`。随即固定精确前向污点闭包、改用泛化归纳引理、`checkDynamicStepCut` 补全 `masksSubsetBits`、`EdgeReachWithin` 连至 `nextTaintNodes` 并在 `Dao.Test.Axioms`（`3448 jobs`）与 `formal/core-isolated`（`62 jobs`）中全部构建通过；终轮联合复审确认 `②-d` `0 P0 / 0 P1`。
 6. **支柱三 ②-c 时钟公平性专题审计与 `DE-30` 闭环（`0 P0 / 3 P1 → 0 P0 / 0 P1` 签收）**：只读 Codex Astra（`gpt-6.3-astra`, `-e high`）确认 9 条新定理数学本身无反例，并指出 3 处 `DE-30` 过界宣称（`tickProjectedClockUnitStep` 受限子系统作用域、`ClockPeriod P ≥ 2` 非空边界、`.lockedBy 1` 见证的 `isCleanWorld` 区分）；全部修订后经 `cx -r` 复核正式签收 **`P0 = 0 · P1 = 0 — Sign-off granted`**。
 7. **Stage-1 收口专题只读对抗签收（`d-port` `Item D` & `rect-complete` — 原生只读 `@verifier`，`0 P0 / 0 P1`）**：依仓库 Astra token 额度暂停规则未调用外部 Codex Astra，由全新只读上下文原生 `@verifier` 独立核对原问、依赖层序与 `DE-30` 边界后正式签收：`SovereignGovernance`（`Item D` 定理 `17–19`、`625` 声明 `#[]`）、`DecentralizedPersistence`（非全称单元分解与逐点非空矩形、`405` 声明 `#[]`）及 `CoGovernance`（`classicalPointwiseNonemptyIffDynamicStateRect`、`[Classical.choice]` Rank 3 合规）均 **`0 P0 / 0 P1`**，并由 `Dao.Test.Axioms`（`3448 jobs`）同步完成全库复验。
+8. **Stage-2 主干纯化与跨阶统一只读对抗签收（`4f3d409f05` / `077bab79d8` / `df09541614` / `4d9e3398da` — 原生只读 `@verifier`，`0 P0 / 0 P1`）**：四条并行主干纯化线经独立只读 `@verifier` 逐线签收 **`0 P0 / 0 P1`**——包括 Core 原语等价（`Persistence.reachIffRelClosureStep`、`Composition.writeReachIffEdgeReach`、`CoproductAndCovering.{dynamicXiangIffGlobalActionQuotient, quotientExistsIffAll, ziWriteIsolatedIffModularWriteIsolated}`、`CausalPosetAndFeedback.frameLawEquivModularAndZi` 与重复标签清理，合入后 `Core.lean` `#guard_msgs` 为 `167 → 152` 行）、`Core ↔ Analysis` 桥接（`Synthesis.winningBeliefJointKernelBridge`、`Probability.{tvDistEqSimplexBaseDist, tvDistDpi, fiberSplitIffPrefixSplit}`）与 M13 混合 KL/Wald（`mixedKl` / `expSlotMixtureWald` / `Mechanistic.attentionMixtureWald`）、`Mechanistic` 去拼接与 `CoAlignment.openMirrorNonSovereignty` 去重言化、以及 `DE-30` 作用域措辞收紧与文档/引文对齐（`229/229` 论文符号核验通过）；同期 `L4` 新增模块 `WasmCore` 与 `ExtractorRefinement` 已通过预审（`0 P0 / 0 P1`），`VerifiedVerdictWasm.lean` 待外部会话收尾后接入。
 
 ---
 

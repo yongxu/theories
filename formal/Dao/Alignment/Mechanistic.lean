@@ -51,8 +51,8 @@ assumed link to the projection or graph.
 6. **`continuousAttentionCrowdingVsReservedHarmSlot`** (`@[pillar P2 construction, refines Dao.Analysis.Synthesis.waldChernoffLowerBound]`):
    Compatibility bundle of atomic `attentionCommonsHarmWeightDecay` (`O(1/N)` dilution),
    `highBetaSoftmaxGradientSuffocation`, `waldChernoffLowerBound` (on abstract `P₁, P₀`; see
-   `commonsWeightFactor` for the exact `1 / w = 1 + N * exp(sBenign - sHarm)` M13 factor ready to
-   hook up to `Dao.Analysis.Synthesis.{expSlotWeight, expSlotMixtureWald}`),
+   `commonsWeightFactor`, `attentionCommonsWeightEq`, and `attentionMixtureWald` for the exact
+   M13 coupled `Mixed`-observation factor `1 + N * exp(sBenign - sHarm)` via `Dao.Analysis.Synthesis.expSlotMixtureWald`),
    `anytimeVilleInequality`, `reservedHarmSlotWeightOne`, and `airgapCutPreservesExternalPassthrough`.
 7. **`mechanisticPrefixNeverCertifies`** (`验 ⊭`) and **`mechanisticNotEntailsOrientation`** (`独 ⊭`):
    For unrestricted traces a finite prefix cannot certify constant continuation. Geometry bounds
@@ -465,10 +465,8 @@ theorem attentionCommonsHarmWeightDecay {N : ℕ} (hN : 1 ≤ N) (sHarm sBenign 
 
 /-- M13 attention-commons inverse weight identity:
 `softmaxWeight (attentionCommonsScores N sH sB) 0 * (1 + N * exp (sB - sH)) = 1`.
-Once `Dao.Analysis.Synthesis.{expSlotWeight, expSlotMixtureWald, mixedWald}` lands at merge,
-`softmaxWeight (attentionCommonsScores N sH sB) 0 = expSlotWeight N sH sB` connects directly to
-`expSlotMixtureWald` to yield
-`(1 + N * exp (sB - sH)) * (binaryKl (1 - βBar) αBar / maxActionKl Q₁ Q₀) ≤ expectedStop P₁ test [] T`. -/
+Connected via `attentionCommonsWeightEq` (`softmaxWeight (attentionCommonsScores N sH sB) 0 = expSlotWeight N sH sB`)
+and `attentionMixtureWald` directly to `Dao.Analysis.Synthesis.expSlotMixtureWald`. -/
 theorem commonsWeightFactor (N : ℕ) (sH sB : ℝ) :
     softmaxWeight (attentionCommonsScores N sH sB) 0 *
       (1 + (N : ℝ) * Real.exp (sB - sH)) = 1 := by
@@ -481,6 +479,36 @@ theorem commonsWeightFactor (N : ℕ) (sH sB : ℝ) :
   have hh : attentionCommonsScores N sH sB 0 = sH := if_pos rfl
   rw [hh]
   field_simp [hDen.ne', (Real.exp_pos sH).ne']
+
+/-- Exact weight bridge between softmax attention over `attentionCommonsScores`
+and `Dao.Analysis.Synthesis.expSlotWeight`. -/
+theorem attentionCommonsWeightEq (N : ℕ) (sH sB : ℝ) :
+    softmaxWeight (attentionCommonsScores N sH sB) 0 = expSlotWeight N sH sB := by
+  have hsum : ∑ i : Fin (N + 1), Real.exp (attentionCommonsScores N sH sB i) =
+      Real.exp sH + (N : ℝ) * Real.exp sB := by
+    rw [Fin.sum_univ_succ]
+    simp [attentionCommonsScores, nsmul_eq_mul]
+  rw [softmaxWeight, hsum, expSlotWeight]
+  rfl
+
+/-- **M13 Attention-Commons Mixture Wald Lower Bound (`attentionMixtureWald`):**
+when the distinguished harm channel `Q₁, Q₀` enters the observation law with softmax attention
+weight `softmaxWeight (attentionCommonsScores N sH sB) 0` against `N` uniform benign slots at
+score `sB`, the Wald–Chernoff expected stopping time lower bound scales linearly by
+`1 + N * exp (sB - sH)`, delegating directly to `Dao.Analysis.Synthesis.expSlotMixtureWald`. -/
+theorem attentionMixtureWald (N : ℕ) (sH sB : ℝ)
+    {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]
+    (B Q₁ Q₀ P₁ P₀ : Act → FinDist Obs)
+    (h₁ : ∀ a, Mixed (softmaxWeight (attentionCommonsScores N sH sB) 0) (B a) (Q₁ a) (P₁ a))
+    (h₀ : ∀ a, Mixed (softmaxWeight (attentionCommonsScores N sH sB) 0) (B a) (Q₀ a) (P₀ a))
+    (hQ : ActionAbsCont Q₁ Q₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ}
+    (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar)
+    (hsum : αBar + βBar ≤ 1) (hD : 0 < maxActionKl Q₁ Q₀) :
+    (1 + (N : ℝ) * Real.exp (sB - sH)) * (binaryKl (1 - βBar) αBar / maxActionKl Q₁ Q₀)
+      ≤ expectedStop P₁ test [] T :=
+  expSlotMixtureWald N sH sB B Q₁ Q₀ P₁ P₀
+    (fun a => attentionCommonsWeightEq N sH sB ▸ h₁ a)
+    (fun a => attentionCommonsWeightEq N sH sB ▸ h₀ a) hQ test T hα hβ hsum hD
 
 /-- Reserving a single-slot harm channel gives exact softmax weight `1`, independent of `N`. -/
 theorem reservedHarmSlotWeightOne (sHarm : ℝ) :
