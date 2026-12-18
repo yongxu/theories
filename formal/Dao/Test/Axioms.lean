@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `48` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `47` core theory submodules, excluding `Dao.Core.Meta`) plus the `25`
+(`Dao.Core` barrel + `47` core theory submodules, excluding `Dao.Core.Meta`) plus the `27`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.OssCommitSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.SovereignGovernanceExec`, `Dao.Alignment.VerdictKernel`, `Dao.Alignment.WasmCore`, `Dao.Alignment.ExtractorRefinement`, `Dao.Alignment.VerifiedVerdictWasmScalars`, `Dao.Alignment.VerifiedVerdictWasmCuts`, `Dao.Alignment.VerifiedVerdictWasm`), and the standard-axiom Mathlib contract across all `21` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.OssCommitSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.DistinctionGenesis`, `Dao.Alignment.FollowableHarmony`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.SovereignGovernanceExec`, `Dao.Alignment.VerdictKernel`, `Dao.Alignment.WasmCore`, `Dao.Alignment.ExtractorRefinement`, `Dao.Alignment.VerifiedVerdictWasmScalars`, `Dao.Alignment.VerifiedVerdictWasmCuts`, `Dao.Alignment.VerifiedVerdictWasm`), and the standard-axiom Mathlib contract across all `21` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,13 +21,13 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`, `AdaptiveQuotientRollout`, `ProbAdaptiveSync`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `RealHarmSplitBridge`, `OssCommitSplitBridge`, `CompoundingLockIn`, `EndogenousLockIn`, `MultiAgentCoSelection`, `MultiSeasonRegen`, `TimelyObservation`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `SovereignGovernanceExec`, `VerdictKernel`, `WasmCore`, `ExtractorRefinement`, `VerifiedVerdictWasmScalars`, `VerifiedVerdictWasmCuts`, `VerifiedVerdictWasm`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `RealHarmSplitBridge`, `OssCommitSplitBridge`, `CompoundingLockIn`, `EndogenousLockIn`, `MultiAgentCoSelection`, `MultiSeasonRegen`, `TimelyObservation`, `DistinctionGenesis`, `FollowableHarmony`, `Refinement`, `GatedRuntime`, `ShengshengSkeleton`, `ShengshengDynamics`, `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `SovereignGovernanceExec`, `VerdictKernel`, `WasmCore`, `ExtractorRefinement`, `VerifiedVerdictWasmScalars`, `VerifiedVerdictWasmCuts`, `VerifiedVerdictWasm`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
-      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.OssCommitSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`,
+      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.OssCommitSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.DistinctionGenesis`, `Dao.Alignment.FollowableHarmony`,
       `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`,
       `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`,
       `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`,
@@ -42,8 +42,8 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
        `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
        `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `SovereignGovernanceExec`,
        `VerdictKernel`, `WasmCore`, `ExtractorRefinement`, `VerifiedVerdictWasmScalars`,
-       `VerifiedVerdictWasmCuts`, `VerifiedVerdictWasm`, `RealHarmSplitBridge`, `OssCommitSplitBridge`, `EndogenousLockIn`, and
-       `MultiAgentCoSelection`).
+       `VerifiedVerdictWasmCuts`, `VerifiedVerdictWasm`, `RealHarmSplitBridge`, `OssCommitSplitBridge`, `EndogenousLockIn`,
+       `MultiAgentCoSelection`, `DistinctionGenesis`, and `FollowableHarmony`).
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
        strictly `axioms == #[]`.
    - `Dao.Core.Meta*`:
@@ -2530,6 +2530,86 @@ info: 'Dao.Analysis.ProbAdaptiveSync.probAdaptiveBeatsBroadcastWitness' depends 
 /-- info: 'Dao.Alignment.MultiAgentCoSelection.nonStationaryHarmonySurvivesWhileUniformityCollapses' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.MultiAgentCoSelection.nonStationaryHarmonySurvivesWhileUniformityCollapses
 
+-- `Dao.Alignment.DistinctionGenesis` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.DistinctionGenesis.coarseRewriteCannotEscapeCollapse' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.coarseRewriteCannotEscapeCollapse
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.coarseRewriteStatefulCannotEscapeCollapse' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.coarseRewriteStatefulCannotEscapeCollapse
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.lumpedInterventionCannotSeparate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.lumpedInterventionCannotSeparate
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.lumpedFiberInterventionCannotSeparate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.lumpedFiberInterventionCannotSeparate
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.externalStopBitReproducesOutcome' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.externalStopBitReproducesOutcome
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.externalStopBitDefeatsTraceCertification' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.externalStopBitDefeatsTraceCertification
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.distinctionEmergenceIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.distinctionEmergenceIff
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.distinctionEmergenceResolvesContradictionIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.distinctionEmergenceResolvesContradictionIff
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.failurePromotesSeparatingProbeIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.failurePromotesSeparatingProbeIff
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.separatingProbeFailsWhenReserveOrDeadlineExhausted' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.separatingProbeFailsWhenReserveOrDeadlineExhausted
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.timelyProbeLiftBridge' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.timelyProbeLiftBridge
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.concreteUnlabelledDistinctionWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.concreteUnlabelledDistinctionWitness
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.concreteTraceErasedStaysBlind' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.concreteTraceErasedStaysBlind
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.concreteRefinedDistinctionStillFailsUnderNewShift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.concreteRefinedDistinctionStillFailsUnderNewShift
+
+/-- info: 'Dao.Alignment.DistinctionGenesis.revisionThresholdNotEntailed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.DistinctionGenesis.revisionThresholdNotEntailed
+
+-- `Dao.Alignment.FollowableHarmony` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.FollowableHarmony.minimaxDiscrepancyLowerBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.minimaxDiscrepancyLowerBound
+
+/-- info: 'Dao.Alignment.FollowableHarmony.wolfFifthConcentrationBreachesCap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.wolfFifthConcentrationBreachesCap
+
+/-- info: 'Dao.Alignment.FollowableHarmony.balancedCommaPreservesCap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.balancedCommaPreservesCap
+
+/-- info: 'Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel
+
+/-- info: 'Dao.Alignment.FollowableHarmony.rigidDogmaCollapsesAfterShift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.rigidDogmaCollapsesAfterShift
+
+/-- info: 'Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage
+
+/-- info: 'Dao.Alignment.FollowableHarmony.followableHarmonyPreservesHandoffViability' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.followableHarmonyPreservesHandoffViability
+
+/-- info: 'Dao.Alignment.FollowableHarmony.followableTaxLosesStationaryRace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.followableTaxLosesStationaryRace
+
+/-- info: 'Dao.Alignment.FollowableHarmony.followableDefeatedByExcessShock' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.followableDefeatedByExcessShock
+
+/-- info: 'Dao.Alignment.FollowableHarmony.followableDefeatedByEmergencyMobilizationGap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.followableDefeatedByEmergencyMobilizationGap
+
+/-- info: 'Dao.Alignment.FollowableHarmony.followabilityDoesNotEntailWillingness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.FollowableHarmony.followabilityDoesNotEntailWillingness
+
 -- `Dao.Alignment.RealHarmSplitBridge` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1
@@ -3734,7 +3814,9 @@ run_cmd do
     `Dao.Alignment.ExtractorRefinement,
     `Dao.Alignment.VerifiedVerdictWasmScalars,
     `Dao.Alignment.VerifiedVerdictWasmCuts,
-    `Dao.Alignment.VerifiedVerdictWasm
+    `Dao.Alignment.VerifiedVerdictWasm,
+    `Dao.Alignment.DistinctionGenesis,
+    `Dao.Alignment.FollowableHarmony
   ]
   for m in expectedModules do
     unless env.header.moduleNames.contains m do
@@ -3765,7 +3847,9 @@ run_cmd do
     "Dao.Alignment.ExtractorRefinement",
     "Dao.Alignment.VerifiedVerdictWasmScalars",
     "Dao.Alignment.VerifiedVerdictWasmCuts",
-    "Dao.Alignment.VerifiedVerdictWasm"
+    "Dao.Alignment.VerifiedVerdictWasm",
+    "Dao.Alignment.DistinctionGenesis",
+    "Dao.Alignment.FollowableHarmony"
   ]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
@@ -3893,7 +3977,9 @@ run_cmd do
     `Dao.Alignment.EndogenousLockIn,
     `Dao.Alignment.MultiAgentCoSelection,
     `Dao.Alignment.RealHarmSplitBridge,
-    `Dao.Alignment.OssCommitSplitBridge
+    `Dao.Alignment.OssCommitSplitBridge,
+    `Dao.Alignment.DistinctionGenesis,
+    `Dao.Alignment.FollowableHarmony
   ]
   for targetMod in strictZeroModules do
     let mut strictBad : Array String := #[]

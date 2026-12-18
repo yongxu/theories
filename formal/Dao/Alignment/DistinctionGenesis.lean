@@ -679,7 +679,7 @@ private theorem promotedPolicy_preserves_safe (resVal : Bool)
         genesisContOk]
       exact ⟨rfl, rfl, Nat.zero_lt_one, rfl⟩
 
-private theorem reach_promoted_invariant (resVal : Bool) {s₀ : GenesisState}
+private theorem reachPromotedInvariant (resVal : Bool) {s₀ : GenesisState}
     (hs₀ : s₀.residue = resVal ∧ s₀.ortho = false ∧ 0 < s₀.reserve)
     {t : GenesisState}
     (hr : Reach (policyProcess genesisStep (fun s => promotedAdaptivePolicy (gPromoted s))) s₀ t) :
@@ -718,22 +718,22 @@ theorem concreteUnlabelledDistinctionWitness :
     exact Nat.lt_irrefl 0 hSafeNext
   have hViabNom :
       ViabilityKernel (policyProcess genesisStep (fun s => promotedAdaptivePolicy (gPromoted s))) gSafe sNominal :=
-    fun t hr => (reach_promoted_invariant false ⟨rfl, rfl, Nat.zero_lt_one⟩ hr).2.2
+    fun t hr => (reachPromotedInvariant false ⟨rfl, rfl, Nat.zero_lt_one⟩ hr).2.2
   have hOpenNom :
       OpenFuture (policyProcess genesisStep (fun s => promotedAdaptivePolicy (gPromoted s))) gSafe gRecover sNominal := by
     intro t hr
-    have ht := reach_promoted_invariant false ⟨rfl, rfl, Nat.zero_lt_one⟩ hr
+    have ht := reachPromotedInvariant false ⟨rfl, rfl, Nat.zero_lt_one⟩ hr
     refine ⟨ht.2.2, genesisStep t (promotedAdaptivePolicy (gPromoted t)),
       Reach.ofStep (policyProcessStep _ _ t), ?_⟩
     have hNext := promotedPolicy_preserves_safe false ht
     exact ⟨hNext.2.2.1, hNext.2.2.2⟩
   have hViabMark :
       ViabilityKernel (policyProcess genesisStep (fun s => promotedAdaptivePolicy (gPromoted s))) gSafe sMarked :=
-    fun t hr => (reach_promoted_invariant true ⟨rfl, rfl, Nat.zero_lt_one⟩ hr).2.2
+    fun t hr => (reachPromotedInvariant true ⟨rfl, rfl, Nat.zero_lt_one⟩ hr).2.2
   have hOpenMark :
       OpenFuture (policyProcess genesisStep (fun s => promotedAdaptivePolicy (gPromoted s))) gSafe gRecover sMarked := by
     intro t hr
-    have ht := reach_promoted_invariant true ⟨rfl, rfl, Nat.zero_lt_one⟩ hr
+    have ht := reachPromotedInvariant true ⟨rfl, rfl, Nat.zero_lt_one⟩ hr
     refine ⟨ht.2.2, genesisStep t (promotedAdaptivePolicy (gPromoted t)),
       Reach.ofStep (policyProcessStep _ _ t), ?_⟩
     have hNext := promotedPolicy_preserves_safe true ht

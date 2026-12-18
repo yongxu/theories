@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 198 项，未通过的在前（全部 253 项中：「未通过」22，「有通过，有未通过」117，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 199 项，未通过的在前（全部 254 项中：「未通过」22，「有通过，有未通过」118，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」5，「未被拒绝」4，「通过」45，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 18 | 98 | · | · | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
+| 未指明论题 | 18 | 99 | · | · | 4 | 1 | 41 | 2 | 8 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -70,6 +70,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**Q14-Q15-GENESIS-FOLLOWABILITY-V1**](agents/q14-q15-genesis-followability-v1/RESULTS.md) `Q14` 无标签区分生成（`FUTURES.md:146-162` 四臂对照）、`Q15` 代际交接与音差均摊及 `Q10+Q14+Q15` 联合公共池（`Controlled Exact-Fraction Stress Suite + Prospective Live Protocol (PENDING_LIVE_RUNS)`）<a id="trial-q14-q15-genesis-followability"></a> | — | [2026-12-18](agents/q14-q15-genesis-followability-v1/PROTOCOL.md) | 2026-12-18 | 受控精确有理数压力测试（`author-built` Part I）+ 前瞻性外部实时协议（`PENDING_LIVE_RUNS` Part II，`live_runs_ledger.jsonl` 严格为 `0` 字节，依 `DE-31` 不充作外部世界验证）：Exp A（新任务族 `dual_channel_routing_v1`，`24` 主诊断 + `24` 换词表漂移 + `8` 正当对照，`0` 神谕泄漏、`0` 复用 `352`/`96`）中 `Arm1_OwnDraft`/`Arm2_EquivRewrite` 在探针率、换词表迁移均达 `1/1` 且 `0/1` 可避免打断（对照 `Arm3`/`Arm4`/`MatchedPause_ObsCopyReplay` 仅 `1/4`，`FixedUnusualProbe`/`RetrieveLastCounterexample` 迁移 `0/1`），并验证意设失败（`erased_mark_rewrite_k16` `0/12`、`lumped_probe` `0/12`、`orthogonal_new_shift` `0/1`、`独 ⊭` 修订阈值 `budget=3`）；Exp B（`G0→G1→G2→G3`，`private_state_leaked=false`）中 `FollowableHarmony` 在 `R2` 存活 `1/1`（`min=18>=8`）而 `RigidDogma` 与 `OpaqueSuccess`（违背 `Handoff.Covers`）失守，但诚实输掉 `R1` 稳态净产（`52 < 68 < 84`）、`R3a` 超余白冲击（`t=9`）与 `R3b` 紧时限（`t=5`，`CentralCommand` `1/1`），且 `N ∈ {2,3,5,12}` 全 `12/12` 格 `BalancedCommaSharing` 保全声部而 `WolfFifthConcentration` 过载；Exp C（`K=4` 公共池）中仅 `FollowableGenesis_CoAligned` 于 `t=5` 提升 `m=1` 保住 `1/1` 底线（`min=12`），抹除 `m` 与超冲击对照皆如期失败（`12/12` 单测通过）。 |
 | [**Q10-Q13-Q15-COSELECTION-V1**](agents/q10-q13-q15-coselection-v1/RESULTS.md) 多主体共选（`Q10`）、256 规则对称破缺（`Q13`）与 NOAA 雪蟹稳态/变境对照（`Q15`）<a id="trial-q10-q13-q15-coselection"></a> | — | [2026-12-18](agents/q10-q13-q15-coselection-v1/PROTOCOL.md) | 2026-12-18 | 混合（`author-built` 精确有理数压力测试 + 只读 `external-world` NOAA 东白令海蟹类 SAFE `2010–2026`）：Part A 验证 `MultiAgentCoSelection.lean` `Q10` 击穿加速（`t=2` vs `6`）与 `独 ⊭` 权衡前沿（`64..36`），同时显式揭露并发无协调守卫（`1/12` 存活）、乐观低估（`11/12`）与过紧零效用界；Part B 穷举全部 `256` 条双符号规则（`4/4` 双对称死锁），算出精确 `Fraction` 丢包退化曲线并证出无围栏异步乱序 `DEFEATED`（`1/2`）vs 单调纪元围栏（`11/12`）；Part C 核对 `2010–2019` 平稳期「同」`10/10` 年占优、`1/4` 门槛下「和_1`/`和_2` 存续，但强相关冲击（`2/5` 生物量或 `1/5` 渔获门槛）击穿全部组合（`8/8` 单测通过）。 |
 | [**Q4-COMPOUNDING-LOCKIN-V1**](agents/q4-compounding-lockin-v1/RESULTS.md) 比特币矿池算力集中（`2013–2026`、`728` 周）与 WalkSAT MAX-3-SAT 内生算力反馈（`12` 种子 × `24` 轮）<a id="trial-q4-compounding-lockin"></a> | — | [2026-12-17](agents/q4-compounding-lockin-v1/PROTOCOL.md) | 2026-12-17 | 混合（`external-world` 公开算力 + `author-built` 内生反馈）：Leg A 驳回 `CompoundingLockIn.lean` 第一部分单调不可逆吸收（`1/3` 越阈 `14/14` 次回落、正步比例 `< 1/2`、`R2` 外生冲击富集 `1.5566×`，同时揭出 `2024–2026` `Foundry USA >= 1/4` 连续 `88` 周现代寡头带状黏滞）；Leg B 证成 `Coupled` `12/12` 从未锁初态内生形成锁定（`Decoupled` `0/12`、`d=0` `0/12`），并证伪 3 项简化前提（`51` 次逆转、`51×` 边际收益递减、`d=5` 检出前 `4/12` 先锁），直接推动 `CompoundingLockIn` Part III 与 `EndogenousLockIn.lean`。 |
 | [**Q5-BR-1**](human/q5-bearer-return-v1/RESULTS.md) 宏观劳动份额承受者归属（`57` 国 `2004–2023`，WB+ILOSTAT）与开源维护者负担（`16` 仓库 `2021–2026`）<a id="trial-q5-bearer-return"></a> | — | [2026-12-17](human/q5-bearer-return-v1/PROTOCOL.md) | 2026-12-17 | 混合（`external-world` + `MIR-HW-P1` 人工待跑）：Leg A（`285` 次样本外转移）子检验 `A(i)` 通过（`7` 对效率前缀 `≤ 3 pp` 分裂、`0` 误报总量警报漏放 `16/17` 耗损国），子检验 `A(ii)` 依 `K1` 判负（`A1` 使 FPR 从 `70/192` 升至 `88/192`, `p = 1/131072`）；Leg B（`16` 仓库）判为 **`MIXED`**（`5/16` 总吞吐健康却多渠道过载、`9` 对分裂对，`2024–2025` `0/3` 显著 vs `2026` `p = 0.000763`/`0.020264`）；Leg C `MIR-HW-P1` 合成单测 `7/7` 通过，人类试次严格为 `0`（`PENDING_HUMAN_RUNS`）。 |

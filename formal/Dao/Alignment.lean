@@ -8,6 +8,8 @@ import Dao.Alignment.EndogenousLockIn
 import Dao.Alignment.MultiAgentCoSelection
 import Dao.Alignment.MultiSeasonRegen
 import Dao.Alignment.TimelyObservation
+import Dao.Alignment.DistinctionGenesis
+import Dao.Alignment.FollowableHarmony
 import Dao.Alignment.ReflectiveAgency
 import Dao.Alignment.CoGovernance
 import Dao.Alignment.ProjectedReport
@@ -30,7 +32,7 @@ import Dao.Alignment.VerifiedVerdictWasm
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all twenty-eight `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all thirty `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
@@ -41,6 +43,8 @@ Umbrella barrel re-exporting all twenty-eight `Dao.Alignment.*` modules:
 - `Dao.Alignment.MultiAgentCoSelection` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,DecentralizedPersistence}` ONLY, zero `.injEq` `propext`: `Q10` two-body faithful local amplification breach vs. bounded co-alignment & `独 ⊭`, `Q13` symmetric disagreement invariance vs. non-dominant rotating-order consensus, and `Q15` stationary uniformity vs. non-stationary harmony separation)
 - `Dao.Alignment.MultiSeasonRegen` (`0`-axiom `Init` + `Dao.Core.*` ONLY: `Q6` multi-season regeneration & `AGENTS.md` two-bay fishery — Season-1 finite-log split via `FiniteLog.splitPassesBad`, exact necessary-and-sufficient carrying-capacity + brood-threshold sustainability iff with finite overharvest collapse horizons, and single-season optimal collapsing multi-season survival)
 - `Dao.Alignment.TimelyObservation` (`0`-axiom `Init` + `Dao.Core.{Observation,FiniteLog}` ONLY, zero `.injEq` `propext`: `K(z)` common acceptable fallback eliminates probe need even under `FiniteLog.PrefixSplit`, constructive `timelyObservationCreatesCorrectionIff` + finite-menu pointwise iff, deadline/agency/safety obstructions, and `twoStateTimelyVsLateProbe` witness)
+- `Dao.Alignment.DistinctionGenesis` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation` ONLY, zero `.injEq` `propext`: `Q14` endogenous unlabelled distinction genesis — Part I impossibility walls against coarse rewrites, lumped interventions, and external-stop-bit 过家家; Part II unlabelled trace-failure contradiction & reserve/deadline-gated probe promotion iff + constructive witnesses + orthogonal-shift re-failure; Part III `独 ⊭` revision-cost `ParamIndep`)
+- `Dao.Alignment.FollowableHarmony` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,MultiAgentCoSelection}` ONLY, zero `.injEq` `propext`: `Q15` conditional generational followability `被 follow` — Part I `F1–F5` & general `N`-voice comma-sharing minimax/Wolf-Fifth/balanced bounds; Part II three-way `Handoff.Covers` & `ViabilityKernel` separation of `FollowableHarmony` vs `RigidDogma` and `OpaqueSuccess`; Part III `DE-30` counter-regimes; Part IV `独 ⊭` `ParamIndep`)
 - `Dao.Alignment.ReflectiveAgency` (embedded-world vs. Cartesian separation, Gödel/Löb self-verification firewall, non-stationary counterfactual regret, bounded reflective fixed-point fragility, epistemic game deterrence)
 - `Dao.Alignment.CoGovernance` (multi-principal mechanism design, coalition robustness, audit-horizon monitoring, regulatory lag)
 - `Dao.Alignment.ProjectedReport` (an extra scalar after projection, finite copies and writes, source labels and worst-case error)

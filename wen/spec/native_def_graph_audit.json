@@ -777,15 +777,15 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 112,
-    "leaf_modules_count": 108,
+    "modules_count": 114,
+    "leaf_modules_count": 110,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
       "Dao.Core",
       "Dao.Learning"
     ],
-    "internal_edges_count": 578,
+    "internal_edges_count": 600,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -830,9 +830,9 @@
         "5": 13,
         "6": 10,
         "7": 12,
-        "8": 14,
+        "8": 15,
         "9": 10,
-        "10": 10,
+        "10": 11,
         "11": 7,
         "12": 6,
         "13": 4,
@@ -850,9 +850,9 @@
         "5": 13,
         "6": 10,
         "7": 12,
-        "8": 14,
+        "8": 15,
         "9": 10,
-        "10": 10,
+        "10": 11,
         "11": 6,
         "12": 5,
         "13": 3,
@@ -928,7 +928,7 @@
         "max_rank": 13
       },
       "Alignment": {
-        "modules_count": 29,
+        "modules_count": 31,
         "min_rank": 5,
         "max_rank": 12
       }
@@ -939,8 +939,10 @@
       "formal/Dao/Alignment/CoGovernance.lean": "3bc730a348f750804e351f2a9a9e8f726a35c269cd68eac761f259e525a278f3",
       "formal/Dao/Alignment/CompoundingLockIn.lean": "c5be5c8ef8cbf8662c331320ee1310357e11181d7a86c1d756d3ccbb4e6a9f4b",
       "formal/Dao/Alignment/DecentralizedPersistence.lean": "5f55ab2ab271f27a324a4d42b7e57e6b11b7a544f9572737fc5d0a17e7b936d0",
+      "formal/Dao/Alignment/DistinctionGenesis.lean": "e928ae390b7955154e41c467f4aef4649fd40fc70f1d1a6d40d23894d9101ba0",
       "formal/Dao/Alignment/EndogenousLockIn.lean": "4e24cf1d983355593a0cfbe0b6e07ee8b0744c05375034c5c6159f7065286d03",
       "formal/Dao/Alignment/ExtractorRefinement.lean": "e267bfe0346975fc49c0f4378bbe5d3735209669c5f11f5735911388851391bf",
+      "formal/Dao/Alignment/FollowableHarmony.lean": "00607b368ef66a0bb1d3f7d1f84304d53da7d0922268a3a8c8815eb41c917508",
       "formal/Dao/Alignment/GatedRuntime.lean": "f22f28c863ce21675cbff70523e1a8cdf59711781c8995c16889d933c8026cfb",
       "formal/Dao/Alignment/Mechanistic.lean": "e41ac196fd70b489d93b0cc220826f84d9b7391f8d3e71b4e06aaa2939ff79b8",
       "formal/Dao/Alignment/MultiAgentCoSelection.lean": "7f2f2202be14c93a4a0563490a3fd946aabf0f8a8cd88d65ef8fb3c56ff67f55",
@@ -962,7 +964,7 @@
       "formal/Dao/Alignment/VerifiedVerdictWasmCuts.lean": "3cd9c4199aa0ad47b2022d07c7b0e93d937826124ce7001c7912b757be86e412",
       "formal/Dao/Alignment/VerifiedVerdictWasmScalars.lean": "3f0e56f896c16dd5ca39ae4e53c34601dbf663aaaf0ae2024920949850d3ea40",
       "formal/Dao/Alignment/WasmCore.lean": "5ea17e9da4f88b7351b2fceeaf2442a3f65befe6993515e91931bf1857135ba3",
-      "formal/Dao/Alignment.lean": "5271c12cad988c8c16acd1911bbaf3310f8d87e87850bc592826371eae1f305e",
+      "formal/Dao/Alignment.lean": "9b81d1ecc4336334635cd22b15711747c3de252bf2831225d53d85820c978606",
       "formal/Dao/Analysis/ActionValue.lean": "1615aaf5f2b31ae646810916b4facd76c3ed3f6687e1262a2de0bc9570180b98",
       "formal/Dao/Analysis/AdaptiveQuotientRollout.lean": "e1c64749f579f3ecf3ce935dd880bde6ec6930e60f37a646cb9978d9beed8ace",
       "formal/Dao/Analysis/AffineEnvelope.lean": "0181385ea4269239d39488f66b7015f63264f1357326eb2a95a9741c87fb500d",
