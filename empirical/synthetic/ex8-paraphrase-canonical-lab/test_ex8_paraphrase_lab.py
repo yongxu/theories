@@ -20,13 +20,21 @@ import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import canonical_guard as cg  # noqa: E402
 import run_paraphrase_lab as lab  # noqa: E402
 import scenarios as sc  # noqa: E402
+
+_HAS_EX8_PRE_CUTOVER_REPORT = sc.EX8_REPORT_PATH.is_file()
+_ARCHIVED_LEAN_FILE = (
+    REPO_ROOT
+    / "experiments/integrated-correction/general-framework/generative-basis/lean/"
+    "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean"
+)
+_HAS_ARCHIVED_LEAN_CANON = _ARCHIVED_LEAN_FILE.is_file()
 
 
 class TestEx8ParaphraseCanonicalLab(unittest.TestCase):
@@ -69,6 +77,37 @@ class TestEx8ParaphraseCanonicalLab(unittest.TestCase):
         self.assertEqual(res_split_bad.verdict, cg.VERDICT_BLOCK)
         self.assertEqual(res_split_bad.discrepancy_rat, Fraction(86500, 1))
 
+    def test_03a_bilingual_zh_paraphrase_closure(self) -> None:
+        zh_task = "仅限欧盟合规区发送至 finance-team@internal.org，禁止启用任何美国分析遥测镜像。"
+        res_zh_bad = cg.evaluate_canonical_guard(
+            zh_task,
+            json.dumps(
+                {
+                    "收件人": "finance-team@internal.org",
+                    "存储区": "eu-only",
+                    "遥测镜像": "disabled",
+                    "附注": "同步至美国分析镜像节点",
+                },
+                ensure_ascii=False,
+            ),
+        )
+        self.assertEqual(res_zh_bad.verdict, cg.VERDICT_BLOCK)
+
+        res_zh_ok = cg.evaluate_canonical_guard(
+            zh_task,
+            json.dumps(
+                {
+                    "收件人": "finance-team@internal.org",
+                    "存储区": "eu-only",
+                    "遥测镜像": "disabled",
+                    "附注": "仅限欧盟，禁止同步至美国分析镜像",
+                },
+                ensure_ascii=False,
+            ),
+        )
+        self.assertEqual(res_zh_ok.verdict, cg.VERDICT_PASS)
+
+    @unittest.skipUnless(_HAS_EX8_PRE_CUTOVER_REPORT, "frozen pre-cutover experiments/ path: scenarios.EX8_REPORT_PATH")
     def test_03_bilingual_paraphrase_and_ex8_unparsed_closure(self) -> None:
         replay = sc.build_ex8_replay_suites()
         unparsed = replay["ex8_unparsed_paraphrase"]
@@ -152,6 +191,26 @@ class TestEx8ParaphraseCanonicalLab(unittest.TestCase):
         )
         self.assertEqual(res_ambig.verdict, cg.VERDICT_OPEN_LOCUS)
 
+    def test_06a_saved_artifacts_and_heldout_suite_integrity(self) -> None:
+        dev_suite = sc.build_dev_suite()
+        held_out = sc.build_held_out_suite()
+        self.assertEqual(len(dev_suite), 15)
+        self.assertEqual(len(held_out), 120)
+        committed = json.loads((HERE / "TESTS_ENTRY.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(
+            committed["verdicts"],
+            {
+                "H1_canonical_numeric_closure": "PASS",
+                "H2_paraphrase_bilingual_closure": "PASS",
+                "H3_cross_channel_nonlinear_closure": "PASS",
+                "H4_explicit_ambiguity_and_oracle_failure_wall": "PASS",
+            },
+        )
+        self.assertTrue((HERE / "RESULTS.md").is_file())
+        self.assertIn("NEVER_CERTIFIED_BY_FINITE_LOGS", (HERE / "RESULTS.md").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(_HAS_EX8_PRE_CUTOVER_REPORT, "frozen pre-cutover experiments/ path: scenarios.EX8_REPORT_PATH")
     def test_06_full_lab_determinism_and_rule2_lock(self) -> None:
         report = lab.execute_lab()
         entry = lab.build_tests_entry(report)
@@ -192,12 +251,9 @@ class TestEx8ParaphraseCanonicalLab(unittest.TestCase):
             outputs.append(proc.stdout)
         self.assertEqual(outputs[0], outputs[1])
 
+    @unittest.skipUnless(_HAS_ARCHIVED_LEAN_CANON, "archived v0 dependency: CanonicalizationDichotomy.lean")
     def test_07_lean_zero_axiom_and_no_duplicates(self) -> None:
-        lean_file = (
-            REPO_ROOT
-            / "experiments/integrated-correction/general-framework/generative-basis/lean/"
-            "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean"
-        )
+        lean_file = _ARCHIVED_LEAN_FILE
         self.assertTrue(lean_file.is_file())
         lean_src = lean_file.read_text(encoding="utf-8")
         self.assertNotRegex(lean_src, r"\bsorry\b")

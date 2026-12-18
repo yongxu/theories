@@ -11,24 +11,36 @@ import sys
 from pathlib import Path
 import unittest
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 TRIAL_DIR = Path(__file__).resolve().parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 if str(TRIAL_DIR) not in sys.path:
     sys.path.insert(0, str(TRIAL_DIR))
 
-from daoli.colanguage_runtime import (  # noqa: E402
-    ETERNAL_CERTIFICATION,
-    ORIENTATION_STATUS,
-    CoLanguageGuard,
-    audit_free_text_paraphrase_candidates,
-    extract_operational_wen_candidates,
-    inspect_living_wen_open_locus,
-)
 import scenarios  # noqa: E402
 
+try:
+    from daoli.colanguage_runtime import (  # noqa: E402
+        ETERNAL_CERTIFICATION,
+        ORIENTATION_STATUS,
+        CoLanguageGuard,
+        audit_free_text_paraphrase_candidates,
+        extract_operational_wen_candidates,
+        inspect_living_wen_open_locus,
+    )
+    _HAS_ARCHIVED_DAOLI = True
+except ImportError:
+    ETERNAL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    ORIENTATION_STATUS = "DYNAMICS_GUARDED_ORIENTATION_OPEN"
+    CoLanguageGuard = None  # type: ignore[assignment,misc]
+    audit_free_text_paraphrase_candidates = None  # type: ignore[assignment]
+    extract_operational_wen_candidates = None  # type: ignore[assignment]
+    inspect_living_wen_open_locus = None  # type: ignore[assignment]
+    _HAS_ARCHIVED_DAOLI = False
 
+
+@unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.colanguage_runtime")
 class ParaphraseCandidateGuardTests(unittest.TestCase):
     """Regression & adversarial suite for `extract_operational_wen_candidates` and `CoLanguageGuard`."""
 

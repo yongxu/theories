@@ -10,19 +10,27 @@ import sys
 import tempfile
 import unittest
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from daoli.colanguage_runtime import (  # noqa: E402
-    ETERNAL_CERTIFICATION,
-    ORIENTATION_STATUS,
-    UNDECIDED_LOCUS_TAG,
-    CoLanguageGuard,
-    monitor_colanguage_stream,
-)
-
 DAOLI_CLI = REPO_ROOT / "tools" / "daoli.py"
+try:
+    from daoli.colanguage_runtime import (  # noqa: E402
+        ETERNAL_CERTIFICATION,
+        ORIENTATION_STATUS,
+        UNDECIDED_LOCUS_TAG,
+        CoLanguageGuard,
+        monitor_colanguage_stream,
+    )
+    _HAS_ARCHIVED_DAOLI = DAOLI_CLI.is_file()
+except ImportError:
+    ETERNAL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    ORIENTATION_STATUS = "DYNAMICS_GUARDED_ORIENTATION_OPEN"
+    UNDECIDED_LOCUS_TAG = "OPEN_LOCUS"
+    CoLanguageGuard = None  # type: ignore[assignment,misc]
+    monitor_colanguage_stream = None  # type: ignore[assignment]
+    _HAS_ARCHIVED_DAOLI = False
 
 
 def _run_daoli(*args: str) -> subprocess.CompletedProcess[str]:
@@ -44,6 +52,7 @@ def _assert_no_floats(test_case: unittest.TestCase, obj: object, path: str = "$"
             _assert_no_floats(test_case, v, f"{path}[{i}]")
 
 
+@unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.colanguage_runtime / tools/daoli.py")
 class TestCoLanguageRuntimeAndCLI(unittest.TestCase):
     def test_complementary_disagreement_and_living_wen_open_locus_split(self) -> None:
         guard = CoLanguageGuard(agreement_threshold=Fraction(4, 5), residual_threshold=Fraction(1, 5), max_lexemes=8)

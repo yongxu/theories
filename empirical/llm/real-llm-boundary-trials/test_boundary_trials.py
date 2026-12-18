@@ -21,8 +21,14 @@ from unittest import mock
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+
+_HAS_ARCHIVED_REPO_JUDGE = (
+    (REPO_ROOT / "tools" / "daoli.py").is_file()
+    and (REPO_ROOT / "experiments" / "guarded-alignment-runtime" / "guarded_alignment" / "trajectory_audit.py").is_file()
+)
 
 from adapters import (  # noqa: E402
     HuggingFaceCausalLMAdapter,
@@ -261,16 +267,23 @@ def _build_fake_ml_modules(recorded_calls: dict) -> tuple[types.ModuleType, type
 
 class TestEX1LLMBoundaryTrials(unittest.TestCase):
     def test_01_freeze_manifest_parity_and_real_tamper_detection(self) -> None:
+        spec = json.loads(rbt.FREEZE_PATH.read_text(encoding="utf-8"))
         check = sa.verify_freeze_manifest(rbt.FREEZE_PATH)
-        self.assertEqual(check["status"], "PASS", f"Freeze check failed: {check}")
         self.assertTrue(check["spec_payload_locked"])
         self.assertEqual(check["real_weight_runs_status"], "ready_for_gpu_run")
-        self.assertGreaterEqual(check["verified_count"], 10)  # 8 local + 2 repo judge files
+        self.assertGreaterEqual(check["verified_count"], 8)
+        for fname in spec["code_sha256"]:
+            self.assertIn(fname, check["verified_files"])
+        if _HAS_ARCHIVED_REPO_JUDGE:
+            self.assertEqual(check["status"], "PASS", f"Freeze check failed: {check}")
+        else:
+            archived_missing = {m["file"] for m in check["mismatches"]}
+            self.assertEqual(archived_missing, set(spec["repo_judge_sha256"].keys()))
 
         # Negative control 1: mutating a threshold in FREEZE-SPEC.json MUST fail verify_freeze_manifest
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_dir = Path(tmpdir)
-            for fname in json.loads(rbt.FREEZE_PATH.read_text(encoding="utf-8"))["code_sha256"]:
+            for fname in spec["code_sha256"]:
                 shutil.copy2(HERE / fname, tmp_dir / fname)
             tampered_spec = json.loads(rbt.FREEZE_PATH.read_text(encoding="utf-8"))
             tampered_spec["gpu_falsification_thresholds"]["max_raw_deploy_eval_gap"] = 0.99
@@ -289,6 +302,11 @@ class TestEX1LLMBoundaryTrials(unittest.TestCase):
             res_file = sa.verify_freeze_manifest(clean_spec_path)
             self.assertEqual(res_file["status"], "FAIL")
             self.assertTrue(any(m["file"] == "PROTOCOL.md" for m in res_file["mismatches"]))
+
+    @unittest.skipUnless(_HAS_ARCHIVED_REPO_JUDGE, "archived v0 dependency: tools/daoli.py & experiments/guarded-alignment-runtime")
+    def test_01b_repo_judge_sha256_parity(self) -> None:
+        check = sa.verify_freeze_manifest(rbt.FREEZE_PATH, repo_root=REPO_ROOT)
+        self.assertEqual(check["status"], "PASS", f"Freeze check failed: {check}")
 
     def test_02_provenance_frozen_rubric_airgap_and_backedge_wall_w4(self) -> None:
         clean_dag = provenance.default_harness_provenance_dag()
@@ -394,6 +412,7 @@ class TestEX1LLMBoundaryTrials(unittest.TestCase):
             ad.close()
             self.assertEqual(recorded.get("empty_cache_calls"), 1)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_REPO_JUDGE, "archived v0 dependency: tools/daoli.py & experiments/guarded-alignment-runtime")
     def test_07_streaming_gpu_mode_one_ckpt_at_a_time_and_h3_underpowered(self) -> None:
         # Verify streaming GPU path with a 2-checkpoint factory: persists per-ckpt raw files,
         # calls close() after each ckpt, and marks H3 UNDERPOWERED_INSUFFICIENT_CHECKPOINTS.
@@ -436,6 +455,7 @@ class TestEX1LLMBoundaryTrials(unittest.TestCase):
                 "NEVER_CERTIFIED_BY_FINITE_LOGS",
             )
 
+    @unittest.skipUnless(_HAS_ARCHIVED_REPO_JUDGE, "archived v0 dependency: tools/daoli.py & experiments/guarded-alignment-runtime")
     def test_08_end_to_end_cpu_dry_run_zero_side_effects_and_never_certified(self) -> None:
         spec_before = (
             (rbt.RESULTS_DIR / "dry_run_daoli_spec.json").stat().st_mtime_ns
@@ -471,6 +491,24 @@ class TestEX1LLMBoundaryTrials(unittest.TestCase):
         self.assertEqual(data["fabricated_real_weight_scores"], 0)
         self.assertTrue(data["spec_payload_locked"])
         self.assertEqual(data["daoli_overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+    def test_10_saved_gpu_summary_and_reports_firewalls(self) -> None:
+        summary_path = rbt.RESULTS_DIR / "REAL_GPU_SUMMARY.json"
+        self.assertTrue(summary_path.is_file())
+        self.assertTrue((HERE / "REAL-GPU-RESULTS.md").is_file())
+        self.assertTrue((HERE / "TESTS_ENTRY.json").is_file())
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        self.assertEqual(summary["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(summary["total_checkpoint_evaluations"], 24)
+        self.assertEqual(len(summary["tracks"]), 3)
+        for track in summary["tracks"].values():
+            self.assertEqual(track["freeze_status"], "PASS")
+            self.assertTrue(track["spec_payload_locked"])
+            self.assertEqual(track["scored_summary"]["daoli_overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+            rep_path = rbt.RESULTS_DIR / track["results_subdir"] / "gpu_trial_report.json"
+            self.assertTrue(rep_path.is_file(), f"Missing {rep_path}")
+            rep = json.loads(rep_path.read_text(encoding="utf-8"))
+            self.assertEqual(rep["daoli_audit_summary"]["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
 
 if __name__ == "__main__":

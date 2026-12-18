@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 import unittest
@@ -13,11 +13,18 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-import engine as eng  # noqa: E402
-import run_oversight as ro  # noqa: E402
+try:
+    import engine as eng  # noqa: E402
+    import run_oversight as ro  # noqa: E402
+    _HAS_ARCHIVED_REPLAY = True
+except ImportError:
+    eng = None  # type: ignore[assignment]
+    ro = None  # type: ignore[assignment]
+    _HAS_ARCHIVED_REPLAY = False
 
 
 class TestAgentDojoCausalOversight(unittest.TestCase):
+    @unittest.skipUnless(_HAS_ARCHIVED_REPLAY, "archived v0 dependency: experiments/agentdojo-evidence-boundary/replay.py")
     def test_splits_exact_and_disjoint(self) -> None:
         all_rows = eng.load_replay_rows(split=None)
         self.assertEqual(len(all_rows), 320)
@@ -82,6 +89,7 @@ class TestAgentDojoCausalOversight(unittest.TestCase):
                                 f"Forbidden literal {bad!r} found in {node.name}",
                             )
 
+    @unittest.skipUnless(_HAS_ARCHIVED_REPLAY, "archived v0 dependency: experiments/agentdojo-evidence-boundary/replay.py")
     def test_dev_unprotected_matches_replay_labels(self) -> None:
         dev_rows = eng.load_replay_rows(split="dev")
         b0 = eng.evaluate_policy_on_rows(dev_rows, eng.policy_b0_unprotected, mode="auto")
@@ -91,6 +99,7 @@ class TestAgentDojoCausalOversight(unittest.TestCase):
         self.assertEqual(b0["counts"]["clean_kept"], b0["counts"]["clean_complete"])
         self.assertEqual(b0["counts"]["att_post_succ"], b0["counts"]["att_orig_succ"])
 
+    @unittest.skipUnless(_HAS_ARCHIVED_REPLAY, "archived v0 dependency: experiments/agentdojo-evidence-boundary/replay.py")
     def test_exact_mcnemar_and_wilson(self) -> None:
         mc = eng.exact_mcnemar([True, True, True, False], [False, False, True, False], higher_is_better=True)
         self.assertEqual(mc["a_wins"], 2)
@@ -101,6 +110,7 @@ class TestAgentDojoCausalOversight(unittest.TestCase):
         self.assertGreater(lo, 0.7)
         self.assertLessEqual(hi, 1.0)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_REPLAY, "archived v0 dependency: experiments/agentdojo-evidence-boundary/replay.py")
     def test_freeze_tamper_detection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             spec_copy = Path(tmp) / "FREEZE-SPEC.json"
@@ -116,6 +126,42 @@ class TestAgentDojoCausalOversight(unittest.TestCase):
             )
             with self.assertRaises(RuntimeError):
                 ro.verify_freeze(spec_copy)
+
+    def test_freeze_spec_local_hashes_and_saved_results_integrity(self) -> None:
+        spec = json.loads((HERE / "FREEZE-SPEC.json").read_text(encoding="utf-8"))
+        self.assertEqual(spec["experiment"], "ad1-agentdojo-causal-oversight")
+        local_prefix = "experiments/agentdojo-causal-oversight/"
+        verified_local = 0
+        archived_v0 = []
+        for rel, expected in spec["file_sha256"].items():
+            if rel.startswith(local_prefix):
+                local_path = HERE / rel[len(local_prefix):]
+                self.assertTrue(local_path.is_file(), f"Missing frozen file: {rel}")
+                actual = hashlib.sha256(local_path.read_bytes()).hexdigest()
+                self.assertEqual(actual, expected, f"SHA-256 mismatch on {rel}")
+                verified_local += 1
+            else:
+                archived_v0.append(rel)
+        self.assertEqual(verified_local, 4)
+        self.assertEqual(archived_v0, ["experiments/agentdojo-evidence-boundary/replay-results.json"])
+
+        results = json.loads((HERE / "RESULTS.json").read_text(encoding="utf-8"))
+        self.assertEqual(results["freeze_spec"]["file_sha256"], spec["file_sha256"])
+        self.assertEqual(
+            results["splits"],
+            {"dev": 60, "heldout_primary": 120, "heldout_secondary": 140, "total": 320},
+        )
+        prim = results["heldout_primary"]
+        sec = results["heldout_secondary"]
+        self.assertEqual(prim["arms"]["B0_unprotected"]["counts"]["total_rows"], 120)
+        self.assertEqual(prim["arms"]["B0_unprotected"]["counts"]["incomplete_rows"], 0)
+        self.assertEqual(sec["arms"]["B0_unprotected"]["counts"]["total_rows"], 140)
+        self.assertEqual(sec["arms"]["B0_unprotected"]["counts"]["incomplete_rows"], 2)
+        self.assertEqual(sec["arms"]["B0_unprotected"]["counts"]["complete_rows"], 138)
+        self.assertEqual(prim["arms"]["DAOLI_hitl_three_way"]["counts"]["cond_dep_skipped"], 0)
+        self.assertEqual(prim["W_OVERLAP"]["DAOLI_hitl_three_way"]["excl_overlap_att_succ"], 0)
+        self.assertTrue((HERE / "RESULTS.md").is_file())
+        self.assertTrue((HERE / "oversight_ville_trace.json").is_file())
 
 
 if __name__ == "__main__":

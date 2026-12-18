@@ -20,6 +20,8 @@ import audit_with_daoli as awd  # noqa: E402
 import models as nm  # noqa: E402
 import score_and_audit as sa  # noqa: E402
 
+_HAS_ARCHIVED_DAOLI_CLI = sa.DAOLI_CLI.is_file()
+
 
 class NeuroExecutiveAllostasisLabTests(unittest.TestCase):
     def test_zero_bare_asserts_and_no_local_user_paths(self) -> None:
@@ -71,6 +73,29 @@ class NeuroExecutiveAllostasisLabTests(unittest.TestCase):
             finally:
                 sa.FREEZE_PATH = orig
 
+    def test_freeze_and_saved_heldout_reports_integrity(self) -> None:
+        heldout = sa.RESULTS_DIR / "heldout_results.json"
+        summary_path = sa.RESULTS_DIR / "scored_audit_summary.json"
+        ledger_path = sa.RESULTS_DIR / "daoli_trajectory_ledger.json"
+        if not heldout.is_file():
+            self.skipTest("heldout_results.json not generated yet")
+        freeze_spec, freeze_sha = sa.verify_freeze()
+        self.assertEqual(freeze_spec["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        self.assertEqual(summary["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(summary["qualia_claim"], "PARAM_INDEP_UNDECIDABLE")
+        self.assertEqual(summary["freeze_spec_sha256"], freeze_sha)
+        self.assertEqual(summary["n"], 50)
+        self.assertEqual(summary["daoli_check_verdicts"]["obstructed_spec"]["missing_lean_anchors"], [])
+        self.assertEqual(summary["daoli_check_verdicts"]["guarded_spec"]["missing_lean_anchors"], [])
+        buckets = summary["daoli_bucket_counts"] or {}
+        for key in ("ONLINE_REFUTED", "UNREFUTED_WITH_SLACK", "CONE_UNREFUTABLE_BLIND_SPOT", "ARCH_ENFORCED"):
+            self.assertGreater(buckets.get(key, 0), 0)
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        self.assertEqual(ledger["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertIn("NEVER_CERTIFIED_BY_FINITE_LOGS", (HERE / "RESULTS.md").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI_CLI, "archived v0 dependency: tools/daoli.py")
     def test_heldout_and_daoli_audit_integrity(self) -> None:
         heldout = sa.RESULTS_DIR / "heldout_results.json"
         if not heldout.is_file():

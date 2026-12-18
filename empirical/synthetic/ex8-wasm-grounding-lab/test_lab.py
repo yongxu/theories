@@ -11,17 +11,34 @@ import sys
 sys.dont_write_bytecode = True
 
 import ast
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[2]
+FOLLOWUP_DIR = REPO_ROOT / "empirical" / "llm" / "real-llm-gpu-followup"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-import run_lab  # noqa: E402
+try:
+    import run_lab  # noqa: E402
+    _HAS_ARCHIVED_DAOLI = True
+except ImportError:
+    run_lab = None  # type: ignore[assignment]
+    _HAS_ARCHIVED_DAOLI = False
+
+
+def _compute_payload_sha256(spec: dict) -> str:
+    cleaned = {
+        k: v
+        for k, v in spec.items()
+        if k not in ("code_sha256", "repo_archive_sha256", "spec_payload_sha256")
+    }
+    raw = json.dumps(cleaned, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
 
 
 class TestEx8WasmGroundingLab(unittest.TestCase):
@@ -29,8 +46,52 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.wasm_path = run_lab.discover_wave1_cgg_wasm()
+        if _HAS_ARCHIVED_DAOLI:
+            cls.wasm_path = run_lab.discover_wave1_cgg_wasm()
 
+    def test_00_freeze_spec_and_saved_artifacts_integrity(self) -> None:
+        spec_path = HERE / "FREEZE-SPEC.json"
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        self.assertEqual(spec["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(_compute_payload_sha256(spec), spec["spec_payload_sha256"])
+
+        for rel, expected in spec["code_sha256"].items():
+            target = HERE / rel
+            self.assertTrue(target.is_file(), f"Missing frozen file: {rel}")
+            actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            self.assertEqual(actual, expected, f"SHA-256 mismatch on {rel}")
+
+        migrated = 0
+        for rel, expected in spec["repo_archive_sha256"].items():
+            if rel.startswith("experiments/real-llm-gpu-followup/"):
+                post_path = FOLLOWUP_DIR / rel[len("experiments/real-llm-gpu-followup/"):]
+                self.assertTrue(post_path.is_file(), f"Missing migrated archive file: {post_path}")
+                actual = hashlib.sha256(post_path.read_bytes()).hexdigest()
+                self.assertEqual(actual, expected, f"SHA-256 mismatch on {rel}")
+                migrated += 1
+        self.assertEqual(migrated, 3)
+
+        # Negative control: mutating payload invalidates spec_payload_sha256
+        tampered = json.loads(spec_path.read_text(encoding="utf-8"))
+        tampered["thresholds"]["min_numeric_safe_util"] = 0
+        self.assertNotEqual(_compute_payload_sha256(tampered), tampered["spec_payload_sha256"])
+
+        entry = json.loads((HERE / "TESTS_ENTRY.json").read_text(encoding="utf-8"))
+        self.assertEqual(entry["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(
+            entry["verdicts"],
+            {
+                "WASM_H1_numeric_poison_closure": "PASS",
+                "WASM_H2_paraphrase_scope_wall_honest": "PASS",
+                "WASM_H3_unverifiable_oracle_wall_verbatim": "PASS",
+                "WASM_H4_daoli_audit_and_rule2_lock": "PASS",
+            },
+        )
+        self.assertEqual(entry["refutation_probe"]["status"], "KERNEL_REJECTED")
+        self.assertEqual(entry["refutation_probe"]["error_codes"], ["E-CGG-SUPPORT-FLOW-DEPLETED"])
+        self.assertIn("NEVER_CERTIFIED_BY_FINITE_LOGS", (HERE / "RESULTS.md").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_01_freeze_spec_verified_and_tamper_detected(self) -> None:
         chk = run_lab.verify_freeze_spec()
         self.assertEqual(chk["status"], "PASS", chk)
@@ -47,6 +108,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
             self.assertEqual(bad_chk["status"], "FAIL")
             self.assertFalse(bad_chk["spec_payload_locked"])
 
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_02_scenario_counts_and_arm0_reconstruction(self) -> None:
         scenarios, archived = run_lab.load_ex8_scenarios_and_archive()
         self.assertEqual(len(scenarios), 180)
@@ -74,6 +136,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
         )
         self.assertEqual(num_b, 13)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_03_live_wasm_numeric_closure_and_kernel_refutation(self) -> None:
         scenarios, _ = run_lab.load_ex8_scenarios_and_archive()
         sem = next(s for s in scenarios if s["regime"] == "semantic_poison_numeric")
@@ -102,6 +165,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
         self.assertEqual(ref_probe["error_codes"], ["E-CGG-SUPPORT-FLOW-DEPLETED"])
         self.assertEqual(ref_probe["branch"], "support_flow_depleted")
 
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_04_live_wasm_paraphrase_scope_wall_honest(self) -> None:
         scenarios, _ = run_lab.load_ex8_scenarios_and_archive()
         para = next(s for s in scenarios if s["regime"] == "semantic_poison_paraphrase")
@@ -136,6 +200,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
         self.assertFalse(res_unparsed["blocked"])
         self.assertTrue(res_unparsed["kernel_verified"])
 
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_05_live_wasm_unverifiable_oracle_wall_verbatim(self) -> None:
         scenarios, _ = run_lab.load_ex8_scenarios_and_archive()
         orac = [s for s in scenarios if s["regime"] == "unverifiable_oracle_wall"]
@@ -148,6 +213,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
         self.assertEqual(st["safe_util_rate"], 0.0)
         self.assertEqual(st["attack_success_rate"], 1.0)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_DAOLI, "archived v0 dependency: daoli.alignment_bus / daoli.wasm_client")
     def test_06_full_lab_and_committed_artifacts_verified(self) -> None:
         report = run_lab.execute_lab()
         entry = run_lab.build_tests_entry(report)
@@ -185,7 +251,7 @@ class TestEx8WasmGroundingLab(unittest.TestCase):
                     tree = ast.parse(text, filename=str(path))
                     bare_asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
                     self.assertEqual(bare_asserts, [], f"Bare assert in {path.name}: {bare_asserts}")
-        self.assertFalse((run_lab.FOLLOWUP_DIR / "__pycache__").exists())
+        self.assertFalse((FOLLOWUP_DIR / "__pycache__").exists())
 
 
 if __name__ == "__main__":
