@@ -34,6 +34,7 @@ from mirror.lean_obligations import (
     BrakeState,
     BrakeStatus,
     DeltaPhiMinVerdict,
+    DepEntry,
     DomainSpec,
     ExecNormState,
     GovAction,
@@ -41,6 +42,7 @@ from mirror.lean_obligations import (
     HandoffTable,
     ObligationItem,
     ReceiptRecord,
+    ReceiptToken,
     SovereignGovernanceGuard,
     TaintClaim,
     TerminationAnchor,
@@ -673,7 +675,9 @@ class ThirteenDefectClassesTests(unittest.TestCase):
 
 class SovereignGovernanceGuardTests(unittest.TestCase):
     def test_1_clock_pumping_immunity(self) -> None:
-        guard = SovereignGovernanceGuard(_clean_gov_state())
+        guard = SovereignGovernanceGuard(
+            replace(_clean_gov_state(), dep_registry=(DepEntry(7),)),
+        )
         s0 = guard.state
         for act in (
             GovAction("fenceReject"),
@@ -693,6 +697,11 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
 
         res_ok = guard.step(GovAction("fenceCommit", attempt_id=1, deps=(7,)))
         self.assertTrue(res_ok.accepted)
+        self.assertEqual(guard.state.clock, 0)
+        self.assertEqual(guard.state.seq, 1)
+
+        res_tick = guard.step(GovAction("clockTick"))
+        self.assertTrue(res_tick.accepted)
         self.assertEqual(guard.state.clock, 1)
         self.assertEqual(guard.state.seq, 1)
 
@@ -704,6 +713,7 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
                 active_deps=(7,),
                 lineage_ancestry=(7,),
             ),
+            dep_registry=(DepEntry(8), DepEntry(7)),
         )
         guard = SovereignGovernanceGuard(s0)
         r1 = guard.step(GovAction("lateRefute", use_id=7, receipt_id=42))
@@ -731,6 +741,7 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
             brake=BrakeState(
                 BrakeStatus.inactive(), sunset_duration=2, reinvoke_budget=2, quorum=2,
             ),
+            dep_registry=(DepEntry(6),),
         )
         guard = SovereignGovernanceGuard(s0)
         self.assertTrue(guard.step(GovAction("invokeBrake")).accepted)
@@ -738,8 +749,11 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
         self.assertEqual(guard.state.brake.status, BrakeStatus.active(2))
         self.assertEqual(guard.state.brake.reinvoke_budget, 1)
 
-        # Advance clock to 2 via lateRefute (non-human step)
+        # Internal steps do not advance clock; clockTick advances clock to 2
         self.assertTrue(guard.step(GovAction("lateRefute", use_id=5, receipt_id=9)).accepted)
+        self.assertEqual(guard.state.clock, 0)
+        self.assertTrue(guard.step(GovAction("clockTick")).accepted)
+        self.assertTrue(guard.step(GovAction("clockTick")).accepted)
         self.assertEqual(guard.state.clock, 2)
 
         # SunsetRelease succeeds even when reinvoke_budget=1 > 0, keeping suspended=True
@@ -761,7 +775,9 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
         self.assertEqual(guard.state.brake.reinvoke_budget, 1)
 
     def test_6_migrate_conservation(self) -> None:
-        guard = SovereignGovernanceGuard(_clean_gov_state())
+        guard = SovereignGovernanceGuard(
+            replace(_clean_gov_state(), dep_registry=(DepEntry(7),)),
+        )
         self.assertTrue(guard.step(GovAction("fenceCommit", attempt_id=1, deps=(7,))).accepted)
         # Blocked while pending non-empty
         self.assertTrue(guard.step(GovAction("migrate")).rejected)
@@ -777,13 +793,19 @@ class SovereignGovernanceGuardTests(unittest.TestCase):
         self.assertEqual(after.audit_debts, before.audit_debts)
 
     def test_7_linearization_integrity_and_resolve_uncertain_settlements(self) -> None:
-        guard = SovereignGovernanceGuard(_clean_gov_state(valid_until=20))
+        guard = SovereignGovernanceGuard(
+            replace(_clean_gov_state(valid_until=20), dep_registry=(DepEntry(7),)),
+        )
         self.assertTrue(guard.step(GovAction("fenceCommit", attempt_id=1, deps=(7,))).accepted)
         self.assertEqual(guard.state.world_front.availability, Availability.locked_by(1))
         # Phantom confirmation rejected
+        phantom_tok = ReceiptToken(
+            token_attempt_id=999, token_epoch=0, token_deps=(),
+            token_fence_seq=0, attested_ok=True,
+        )
         self.assertTrue(
             guard.step(
-                GovAction("confirmAttempt", attempt_id=999, deps=(), receipt_ok=True)
+                GovAction("confirmAttempt", attempt_id=999, deps=(), receipt=phantom_tok)
             ).rejected
         )
         # Dispatch -> timeout -> uncertain(1)

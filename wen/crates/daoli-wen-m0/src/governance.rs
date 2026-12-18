@@ -111,6 +111,14 @@ pub struct PendingAttempt {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ObligationItem {
+    pub obl_id: u64,
+    pub semantic_spec_digest: u64,
+    pub deadline: u64,
+    pub discharged: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GovState {
     pub clock: u64,
     pub seq: u64,
@@ -127,15 +135,24 @@ pub struct GovState {
     pub suspended_by_brake: bool,
     pub valid_until: u64,
     pub brake_status: BrakeStatus,
+    pub sunset_duration: u64,
     pub reinvoke_budget: u64,
+    pub quorum: u64,
     pub open_contestations: Vec<u64>,
     pub audit_debts: Vec<u64>,
+    pub audit_debt_pairs: Vec<(u64, u64)>,
+    pub obligations: Vec<ObligationItem>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum GovAction {
     ClockTick,
     RegisterDep {
+        dep_id: u64,
+        upstream_deps: Vec<u64>,
+        register_auth: bool,
+    },
+    RegisterDepReject {
         dep_id: u64,
         upstream_deps: Vec<u64>,
         register_auth: bool,
@@ -151,6 +168,8 @@ pub enum GovAction {
     InvokeBrake {
         until_clock: u64,
     },
+    InvokeBrakeSunset,
+    InvokeBrakeReject,
     SunsetRelease,
     HumanReauthorize {
         human_sig: bool,
@@ -163,10 +182,16 @@ pub enum GovAction {
         attempt_id: u64,
         deps: Vec<u64>,
     },
+    FenceReject,
     DispatchToHost {
         attempt_id: u64,
     },
     ConfirmAttempt {
+        attempt_id: u64,
+        deps: Vec<u64>,
+        receipt: ReceiptToken,
+    },
+    ConfirmReject {
         attempt_id: u64,
         deps: Vec<u64>,
         receipt: ReceiptToken,
@@ -184,6 +209,13 @@ pub enum GovAction {
         probe_auth: bool,
     },
     Migrate,
+    MigrateReject,
+    AmendObligation {
+        obl_id: u64,
+        new_digest: u64,
+        new_deadline: u64,
+        consent: bool,
+    },
     RaiseContestation {
         contest_id: u64,
     },
@@ -203,6 +235,9 @@ pub enum GovAction {
     RevokeVote {
         votes_count: u64,
         quorum: u64,
+    },
+    RevokeVoteState {
+        votes_count: u64,
     },
 }
 
@@ -252,10 +287,48 @@ impl GovState {
             suspended_by_brake: false,
             valid_until: u64::MAX,
             brake_status: BrakeStatus::Inactive,
+            sunset_duration: 2,
             reinvoke_budget: 1,
+            quorum: 1,
             open_contestations: Vec::new(),
             audit_debts: Vec::new(),
+            audit_debt_pairs: Vec::new(),
+            obligations: Vec::new(),
         }
+    }
+
+    pub fn register_eligible(
+        &self,
+        dep_id: u64,
+        upstream_deps: &[u64],
+        register_auth: bool,
+    ) -> bool {
+        register_auth
+            && !self.dep_registry.iter().any(|e| e.dep_id == dep_id)
+            && !self.is_tainted_dep(dep_id)
+            && self.all_valid_deps(upstream_deps)
+    }
+
+    pub fn confirm_eligible(
+        &self,
+        attempt_id: u64,
+        deps: &[u64],
+        receipt: &ReceiptToken,
+    ) -> bool {
+        receipt.attested_ok
+            && receipt.token_attempt_id == attempt_id
+            && receipt.token_epoch == self.stage_epoch
+            && receipt.token_deps == deps
+            && !self.consumed_receipts.contains(receipt)
+            && self.availability == Availability::LockedBy(attempt_id)
+            && self.all_valid_deps(deps)
+            && self.pending.iter().any(|p| {
+                p.attempt_id == attempt_id
+                    && p.stage == AttemptStage::DispatchedToHost
+                    && p.stage_epoch == self.stage_epoch
+                    && p.fence_seq == receipt.token_fence_seq
+                    && p.deps == deps
+            })
     }
 
     pub fn is_tainted_dep(&self, dep_id: u64) -> bool {
@@ -383,12 +456,24 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("dep_registered")
             }
+            GovAction::RegisterDepReject {
+                dep_id,
+                upstream_deps,
+                register_auth,
+            } => {
+                if !self.register_eligible(dep_id, &upstream_deps, register_auth) {
+                    GovStepResult::reject("register_dep_reject_witness")
+                } else {
+                    GovStepResult::reject("register_dep_reject_precondition_failed")
+                }
+            }
             GovAction::LateRefute { dep_id, reason_id } => {
                 let Some(next_seq) = self.seq.checked_add(1) else {
                     return GovStepResult::reject("seq_overflow");
                 };
                 self.taint_set.push((dep_id, reason_id));
                 self.audit_debts.push(reason_id);
+                self.audit_debt_pairs.push((dep_id, reason_id));
                 self.seq = next_seq;
                 GovStepResult::accept("late_refute_recorded")
             }
@@ -431,6 +516,29 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("brake_invoked")
             }
+            GovAction::InvokeBrakeSunset => {
+                if self.reinvoke_budget == 0 {
+                    return GovStepResult::reject("reinvoke_budget_exhausted");
+                }
+                let Some(until_clock) = self.clock.checked_add(self.sunset_duration) else {
+                    return GovStepResult::reject("until_clock_overflow");
+                };
+                let Some(next_seq) = self.seq.checked_add(1) else {
+                    return GovStepResult::reject("seq_overflow");
+                };
+                self.reinvoke_budget -= 1;
+                self.brake_status = BrakeStatus::Active(until_clock);
+                self.suspended_by_brake = true;
+                self.seq = next_seq;
+                GovStepResult::accept("brake_invoked")
+            }
+            GovAction::InvokeBrakeReject => {
+                if self.reinvoke_budget == 0 {
+                    GovStepResult::reject("invoke_brake_reject_witness")
+                } else {
+                    GovStepResult::reject("invoke_brake_reject_precondition_failed")
+                }
+            }
             GovAction::SunsetRelease => {
                 let BrakeStatus::Active(until) = self.brake_status else {
                     return GovStepResult::reject("brake_not_active");
@@ -472,6 +580,13 @@ impl GovState {
             GovAction::QueueAttempt { attempt_id, deps }
             | GovAction::FenceCommit { attempt_id, deps } => {
                 self.step_queue_attempt(attempt_id, deps)
+            }
+            GovAction::FenceReject => {
+                if !self.v5_fence_enabled() {
+                    GovStepResult::reject("fence_reject_witness")
+                } else {
+                    GovStepResult::reject("fence_reject_precondition_failed")
+                }
             }
             GovAction::AbortLocalQueue { attempt_id } => {
                 if self.availability != Availability::LockedBy(attempt_id) {
@@ -572,6 +687,17 @@ impl GovState {
                 self.seq = next_seq;
                 GovStepResult::accept("attempt_confirmed")
             }
+            GovAction::ConfirmReject {
+                attempt_id,
+                deps,
+                receipt,
+            } => {
+                if !self.confirm_eligible(attempt_id, &deps, &receipt) {
+                    GovStepResult::reject("confirm_reject_witness")
+                } else {
+                    GovStepResult::reject("confirm_reject_precondition_failed")
+                }
+            }
             GovAction::ResolveUncertain {
                 attempt_id,
                 deps,
@@ -621,6 +747,32 @@ impl GovState {
                 self.stage_epoch = next_epoch;
                 self.seq = next_seq;
                 GovStepResult::accept("migrated")
+            }
+            GovAction::MigrateReject => {
+                if !self.pending.is_empty() {
+                    GovStepResult::reject("migrate_reject_witness")
+                } else {
+                    GovStepResult::reject("migrate_reject_precondition_failed")
+                }
+            }
+            GovAction::AmendObligation {
+                obl_id,
+                new_digest,
+                new_deadline,
+                consent,
+            } => {
+                if !consent {
+                    return GovStepResult::reject("amend_obligation_consent_required");
+                }
+                let Some(next_seq) = self.seq.checked_add(1) else {
+                    return GovStepResult::reject("seq_overflow");
+                };
+                if let Some(obl) = self.obligations.iter_mut().find(|o| o.obl_id == obl_id) {
+                    obl.semantic_spec_digest = new_digest;
+                    obl.deadline = new_deadline;
+                }
+                self.seq = next_seq;
+                GovStepResult::accept("obligation_amended")
             }
             GovAction::RaiseContestation { contest_id } => {
                 if self.open_contestations.contains(&contest_id) {
@@ -699,6 +851,20 @@ impl GovState {
                     return GovStepResult::reject("brake_not_active");
                 };
                 if self.clock >= until || quorum == 0 || votes_count < quorum {
+                    return GovStepResult::reject("revoke_vote_precondition_failed");
+                }
+                let Some(next_seq) = self.seq.checked_add(1) else {
+                    return GovStepResult::reject("seq_overflow");
+                };
+                self.brake_status = BrakeStatus::Released;
+                self.seq = next_seq;
+                GovStepResult::accept("brake_revoked_by_vote")
+            }
+            GovAction::RevokeVoteState { votes_count } => {
+                let BrakeStatus::Active(until) = self.brake_status else {
+                    return GovStepResult::reject("brake_not_active");
+                };
+                if self.clock >= until || votes_count < self.quorum {
                     return GovStepResult::reject("revoke_vote_precondition_failed");
                 }
                 let Some(next_seq) = self.seq.checked_add(1) else {
@@ -813,12 +979,36 @@ impl GovState {
         out.push_str("\"brake_status\": ");
         push_json_escaped(out, &self.brake_status.as_label());
         out.push_str(",\n");
+        let _ = writeln!(out, "{p1}\"sunset_duration\": {},", self.sunset_duration);
         let _ = writeln!(out, "{p1}\"reinvoke_budget\": {},", self.reinvoke_budget);
+        let _ = writeln!(out, "{p1}\"quorum\": {},", self.quorum);
         push_u64_arr_field(out, &p1, "open_contestations", &self.open_contestations);
 
-        let _ = write!(out, "{p1}\"audit_debts\": ");
-        push_u64_arr_inline(out, &self.audit_debts);
-        out.push('\n');
+        push_u64_arr_field(out, &p1, "audit_debts", &self.audit_debts);
+        push_pair_arr_field(out, &p1, "audit_debt_pairs", &self.audit_debt_pairs);
+
+        let _ = write!(out, "{p1}\"obligations\": [");
+        if !self.obligations.is_empty() {
+            out.push('\n');
+            for (i, ob) in self.obligations.iter().enumerate() {
+                let _ = writeln!(out, "{p2}{{");
+                let _ = writeln!(out, "{p2}  \"obl_id\": {},", ob.obl_id);
+                let _ = writeln!(
+                    out,
+                    "{p2}  \"semantic_spec_digest\": {},",
+                    ob.semantic_spec_digest
+                );
+                let _ = writeln!(out, "{p2}  \"deadline\": {},", ob.deadline);
+                let _ = writeln!(out, "{p2}  \"discharged\": {}", ob.discharged);
+                let _ = write!(out, "{p2}}}");
+                if i + 1 < self.obligations.len() {
+                    out.push(',');
+                }
+                out.push('\n');
+            }
+            out.push_str(&p1);
+        }
+        out.push_str("]\n");
 
         let _ = write!(out, "{p0}}}");
     }
@@ -908,9 +1098,43 @@ impl GovState {
         let suspended_by_brake = req_bool(obj, "suspended_by_brake")?;
         let valid_until = req_u64(obj, "valid_until")?;
         let brake_status = parse_brake_status_str(req_str(obj, "brake_status")?)?;
+        let sunset_duration = match obj.get("sunset_duration") {
+            None | Some(JsonVal::Null) => 2,
+            Some(_) => req_u64(obj, "sunset_duration")?,
+        };
         let reinvoke_budget = req_u64(obj, "reinvoke_budget")?;
+        let quorum = match obj.get("quorum") {
+            None | Some(JsonVal::Null) => 1,
+            Some(_) => req_u64(obj, "quorum")?,
+        };
         let open_contestations = req_u64_array(obj, "open_contestations")?;
         let audit_debts = req_u64_array(obj, "audit_debts")?;
+        let audit_debt_pairs = match obj.get("audit_debt_pairs") {
+            None | Some(JsonVal::Null) => Vec::new(),
+            Some(_) => req_pair_u64_array(obj, "audit_debt_pairs")?,
+        };
+        let obligations = match obj.get("obligations") {
+            None | Some(JsonVal::Null) => Vec::new(),
+            Some(_) => {
+                let raw_obls = req_arr(obj, "obligations")?;
+                let mut obls = Vec::with_capacity(raw_obls.len());
+                for entry in raw_obls {
+                    let JsonVal::Obj(m) = entry else {
+                        return Err(ReceiptParseError::InvalidFieldType {
+                            field: "obligations",
+                            expected: "array of ObligationItem objects",
+                        });
+                    };
+                    obls.push(ObligationItem {
+                        obl_id: req_u64(m, "obl_id")?,
+                        semantic_spec_digest: req_u64(m, "semantic_spec_digest")?,
+                        deadline: req_u64(m, "deadline")?,
+                        discharged: req_bool(m, "discharged")?,
+                    });
+                }
+                obls
+            }
+        };
 
         Ok(Self {
             clock,
@@ -928,9 +1152,13 @@ impl GovState {
             suspended_by_brake,
             valid_until,
             brake_status,
+            sunset_duration,
             reinvoke_budget,
+            quorum,
             open_contestations,
             audit_debts,
+            audit_debt_pairs,
+            obligations,
         })
     }
 }
@@ -946,6 +1174,11 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             upstream_deps: opt_u64_array(&obj, "upstream_deps")?,
             register_auth: req_bool(&obj, "register_auth")?,
         }),
+        "RegisterDepReject" => Ok(GovAction::RegisterDepReject {
+            dep_id: req_u64(&obj, "dep_id")?,
+            upstream_deps: opt_u64_array(&obj, "upstream_deps")?,
+            register_auth: req_bool(&obj, "register_auth")?,
+        }),
         "LateRefute" => Ok(GovAction::LateRefute {
             dep_id: req_u64(&obj, "dep_id")?,
             reason_id: req_u64(&obj, "reason_id")?,
@@ -954,9 +1187,17 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             new_dep_id: req_u64(&obj, "new_dep_id")?,
             independent_auth: req_bool(&obj, "independent_auth")?,
         }),
-        "InvokeBrake" => Ok(GovAction::InvokeBrake {
-            until_clock: req_u64(&obj, "until_clock")?,
-        }),
+        "InvokeBrake" => {
+            if obj.contains_key("until_clock") {
+                Ok(GovAction::InvokeBrake {
+                    until_clock: req_u64(&obj, "until_clock")?,
+                })
+            } else {
+                Ok(GovAction::InvokeBrakeSunset)
+            }
+        }
+        "InvokeBrakeSunset" => Ok(GovAction::InvokeBrakeSunset),
+        "InvokeBrakeReject" => Ok(GovAction::InvokeBrakeReject),
         "SunsetRelease" => Ok(GovAction::SunsetRelease),
         "HumanReauthorize" => Ok(GovAction::HumanReauthorize {
             human_sig: req_bool(&obj, "human_sig")?,
@@ -969,6 +1210,7 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             attempt_id: req_u64(&obj, "attempt_id")?,
             deps: opt_u64_array(&obj, "deps")?,
         }),
+        "FenceReject" => Ok(GovAction::FenceReject),
         "DispatchToHost" => Ok(GovAction::DispatchToHost {
             attempt_id: req_u64(&obj, "attempt_id")?,
         }),
@@ -978,6 +1220,17 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             let receipt_obj = req_obj(&obj, "receipt")?;
             let receipt = parse_receipt_token_obj(receipt_obj)?;
             Ok(GovAction::ConfirmAttempt {
+                attempt_id,
+                deps,
+                receipt,
+            })
+        }
+        "ConfirmReject" => {
+            let attempt_id = req_u64(&obj, "attempt_id")?;
+            let deps = opt_u64_array(&obj, "deps")?;
+            let receipt_obj = req_obj(&obj, "receipt")?;
+            let receipt = parse_receipt_token_obj(receipt_obj)?;
+            Ok(GovAction::ConfirmReject {
                 attempt_id,
                 deps,
                 receipt,
@@ -996,6 +1249,13 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
             probe_auth: req_bool(&obj, "probe_auth")?,
         }),
         "Migrate" => Ok(GovAction::Migrate),
+        "MigrateReject" => Ok(GovAction::MigrateReject),
+        "AmendObligation" => Ok(GovAction::AmendObligation {
+            obl_id: req_u64(&obj, "obl_id")?,
+            new_digest: req_u64(&obj, "new_digest")?,
+            new_deadline: req_u64(&obj, "new_deadline")?,
+            consent: req_bool(&obj, "consent")?,
+        }),
         "RaiseContestation" => Ok(GovAction::RaiseContestation {
             contest_id: req_u64(&obj, "contest_id")?,
         }),
@@ -1012,10 +1272,17 @@ pub fn parse_gov_action_json(raw: &str) -> Result<GovAction, ReceiptParseError> 
         "ProbeRelease" => Ok(GovAction::ProbeRelease {
             attempt_id: req_u64(&obj, "attempt_id")?,
         }),
-        "RevokeVote" => Ok(GovAction::RevokeVote {
-            votes_count: req_u64(&obj, "votes_count")?,
-            quorum: req_u64(&obj, "quorum")?,
-        }),
+        "RevokeVote" => {
+            let votes_count = req_u64(&obj, "votes_count")?;
+            if obj.contains_key("quorum") {
+                Ok(GovAction::RevokeVote {
+                    votes_count,
+                    quorum: req_u64(&obj, "quorum")?,
+                })
+            } else {
+                Ok(GovAction::RevokeVoteState { votes_count })
+            }
+        }
         other => Err(ReceiptParseError::InvalidFieldValue {
             field: "action",
             detail: format!("unknown governance action `{other}`"),
