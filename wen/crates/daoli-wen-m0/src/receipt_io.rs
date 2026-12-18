@@ -12,9 +12,13 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
+use daoli_wen_skin::Skin;
 use daoli_wen_ti::sha256::Sha256;
 
-use crate::reality::EmpiricalReceipt;
+use crate::evolve::EvolutionProposal;
+use crate::reality::{
+    ActualState, DomainOp, DomainRule, DomainSpec, DomainVal, DomainWitness, EmpiricalReceipt,
+};
 use crate::stream::{CoverPatch, SerialTurn, StreamVerdict};
 
 const MAX_JSON_DEPTH: usize = 8;
@@ -269,27 +273,61 @@ fn parse_strict_u64_digits(s: &str) -> Option<u64> {
     s.parse::<u64>().ok()
 }
 
+/// Encode a 32-byte digest as 64 lowercase hex characters.
+pub fn hex32_lower(bytes: &[u8; 32]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let mut out = String::with_capacity(64);
+    for &b in bytes {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0f) as usize] as char);
+    }
+    out
+}
+
+/// Append a JSON-escaped string (with surrounding quotes) to `out`.
+pub fn push_json_escaped(out: &mut String, s: &str) {
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\u{0008}' => out.push_str("\\b"),
+            '\u{000C}' => out.push_str("\\f"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => {
+                let code = c as u32;
+                let _ = core::fmt::Write::write_fmt(out, format_args!("\\u{:04x}", code));
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+}
+
 // ---------------------------------------------------------------------------
 // Pure no_std strict JSON reader (zero floats, duplicate keys rejected)
 // ---------------------------------------------------------------------------
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-enum JsonVal {
+pub(crate) enum JsonVal {
     Null,
     Bool(bool),
     Int(u64),
+    NegInt(i64),
     Str(String),
     Arr(Vec<JsonVal>),
     Obj(BTreeMap<String, JsonVal>),
 }
 
-struct JsonParser<'a> {
+pub(crate) struct JsonParser<'a> {
     bytes: &'a [u8],
     pos: usize,
 }
 
 impl<'a> JsonParser<'a> {
-    fn new(raw: &'a str) -> Self {
+    pub(crate) fn new(raw: &'a str) -> Self {
         Self {
             bytes: raw.as_bytes(),
             pos: 0,
@@ -316,7 +354,7 @@ impl<'a> JsonParser<'a> {
         Some(b)
     }
 
-    fn parse_root_object(&mut self) -> Result<BTreeMap<String, JsonVal>, ReceiptParseError> {
+    pub(crate) fn parse_root_object(&mut self) -> Result<BTreeMap<String, JsonVal>, ReceiptParseError> {
         self.skip_ws();
         let obj = match self.parse_value(0)? {
             JsonVal::Obj(map) => map,
@@ -572,11 +610,6 @@ impl<'a> JsonParser<'a> {
 
     fn parse_integer(&mut self) -> Result<JsonVal, ReceiptParseError> {
         let start = self.pos;
-        if self.peek() == Some(b'-') {
-            return Err(ReceiptParseError::MalformedJson(
-                "negative numbers are not permitted".to_string(),
-            ));
-        }
         while let Some(&b) = self.bytes.get(self.pos) {
             if b.is_ascii_digit() || matches!(b, b'.' | b'e' | b'E' | b'+' | b'-') {
                 self.pos += 1;
@@ -590,14 +623,31 @@ impl<'a> JsonParser<'a> {
         if slice.contains('.') || slice.contains('e') || slice.contains('E') {
             return Err(ReceiptParseError::FloatNotAllowed(slice.to_string()));
         }
-        let n = parse_strict_u64_digits(slice).ok_or_else(|| {
-            ReceiptParseError::MalformedJson(format!("invalid unsigned integer `{}`", slice))
-        })?;
-        Ok(JsonVal::Int(n))
+        if let Some(rest) = slice.strip_prefix('-') {
+            if rest.is_empty()
+                || rest == "0"
+                || (rest.len() > 1 && rest.starts_with('0'))
+                || !rest.bytes().all(|b| b.is_ascii_digit())
+            {
+                return Err(ReceiptParseError::MalformedJson(format!(
+                    "invalid signed integer `{}`",
+                    slice
+                )));
+            }
+            let n = slice.parse::<i64>().map_err(|_| {
+                ReceiptParseError::MalformedJson(format!("signed integer out of i64 range `{}`", slice))
+            })?;
+            Ok(JsonVal::NegInt(n))
+        } else {
+            let n = parse_strict_u64_digits(slice).ok_or_else(|| {
+                ReceiptParseError::MalformedJson(format!("invalid unsigned integer `{}`", slice))
+            })?;
+            Ok(JsonVal::Int(n))
+        }
     }
 }
 
-fn req_str<'a>(
+pub(crate) fn req_str<'a>(
     obj: &'a BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<&'a str, ReceiptParseError> {
@@ -611,7 +661,7 @@ fn req_str<'a>(
     }
 }
 
-fn opt_nullable_str(
+pub(crate) fn opt_nullable_str(
     obj: &BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<Option<String>, ReceiptParseError> {
@@ -625,7 +675,7 @@ fn opt_nullable_str(
     }
 }
 
-fn req_nullable_str(
+pub(crate) fn req_nullable_str(
     obj: &BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<Option<String>, ReceiptParseError> {
@@ -640,7 +690,7 @@ fn req_nullable_str(
     }
 }
 
-fn req_bool(
+pub(crate) fn req_bool(
     obj: &BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<bool, ReceiptParseError> {
@@ -654,7 +704,7 @@ fn req_bool(
     }
 }
 
-fn req_u64(
+pub(crate) fn req_u64(
     obj: &BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<u64, ReceiptParseError> {
@@ -668,30 +718,112 @@ fn req_u64(
     }
 }
 
-fn req_str_array(
+pub(crate) fn req_obj<'a>(
+    obj: &'a BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<&'a BTreeMap<String, JsonVal>, ReceiptParseError> {
+    match obj.get(field) {
+        None => Err(ReceiptParseError::MissingField(field)),
+        Some(JsonVal::Obj(map)) => Ok(map),
+        Some(_) => Err(ReceiptParseError::InvalidFieldType {
+            field,
+            expected: "object",
+        }),
+    }
+}
+
+pub(crate) fn req_arr<'a>(
+    obj: &'a BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<&'a [JsonVal], ReceiptParseError> {
+    match obj.get(field) {
+        None => Err(ReceiptParseError::MissingField(field)),
+        Some(JsonVal::Arr(items)) => Ok(items.as_slice()),
+        Some(_) => Err(ReceiptParseError::InvalidFieldType {
+            field,
+            expected: "array",
+        }),
+    }
+}
+
+pub(crate) fn req_str_array(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<Vec<String>, ReceiptParseError> {
+    let items = req_arr(obj, field)?;
+    let mut out = Vec::with_capacity(items.len());
+    for item in items {
+        match item {
+            JsonVal::Str(s) => out.push(s.clone()),
+            _ => {
+                return Err(ReceiptParseError::InvalidFieldType {
+                    field,
+                    expected: "array of strings",
+                });
+            }
+        }
+    }
+    Ok(out)
+}
+
+pub(crate) fn opt_str_array(
     obj: &BTreeMap<String, JsonVal>,
     field: &'static str,
 ) -> Result<Vec<String>, ReceiptParseError> {
     match obj.get(field) {
-        None => Err(ReceiptParseError::MissingField(field)),
-        Some(JsonVal::Arr(items)) => {
-            let mut out = Vec::with_capacity(items.len());
-            for item in items {
-                match item {
-                    JsonVal::Str(s) => out.push(s.clone()),
-                    _ => {
-                        return Err(ReceiptParseError::InvalidFieldType {
-                            field,
-                            expected: "array of strings",
-                        });
-                    }
-                }
-            }
-            Ok(out)
-        }
-        Some(_) => Err(ReceiptParseError::InvalidFieldType {
+        None | Some(JsonVal::Null) => Ok(Vec::new()),
+        Some(_) => req_str_array(obj, field),
+    }
+}
+
+fn parse_i64_val(val: &JsonVal, field: &'static str) -> Result<i64, ReceiptParseError> {
+    match val {
+        JsonVal::Int(n) => i64::try_from(*n).map_err(|_| ReceiptParseError::InvalidFieldValue {
             field,
-            expected: "array of strings",
+            detail: format!("integer `{}` overflows i64", n),
+        }),
+        JsonVal::NegInt(n) => Ok(*n),
+        _ => Err(ReceiptParseError::InvalidFieldType {
+            field,
+            expected: "signed i64 integer",
+        }),
+    }
+}
+
+fn parse_domain_val(val: &JsonVal, field: &'static str) -> Result<DomainVal, ReceiptParseError> {
+    match val {
+        JsonVal::Bool(b) => Ok(DomainVal::Bool(*b)),
+        JsonVal::Int(_) | JsonVal::NegInt(_) => Ok(DomainVal::Int(parse_i64_val(val, field)?)),
+        _ => Err(ReceiptParseError::InvalidFieldType {
+            field,
+            expected: "signed i64 integer or boolean",
+        }),
+    }
+}
+
+fn parse_actual_state_obj(
+    map: &BTreeMap<String, JsonVal>,
+) -> Result<ActualState, ReceiptParseError> {
+    let mut out = BTreeMap::new();
+    for (k, v) in map {
+        if k.trim().is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "state_key",
+                detail: "state key must not be empty".to_string(),
+            });
+        }
+        out.insert(k.clone(), parse_domain_val(v, "state_value")?);
+    }
+    Ok(ActualState(out))
+}
+
+pub(crate) fn parse_skin_str(raw: &str, field: &'static str) -> Result<Skin, ReceiptParseError> {
+    match raw {
+        "zh" => Ok(Skin::Zh),
+        "en" => Ok(Skin::En),
+        other => Err(ReceiptParseError::InvalidFieldValue {
+            field,
+            detail: format!("expected `zh` or `en`, got `{}`", other),
         }),
     }
 }
@@ -700,16 +832,23 @@ fn req_str_array(
 pub fn parse_receipt_json(raw: &str) -> Result<ParsedReceipt, ReceiptParseError> {
     let mut parser = JsonParser::new(raw);
     let obj = parser.parse_root_object()?;
-    let schema = req_str(&obj, "schema")?.to_string();
     let raw_digest = Sha256::digest(raw.as_bytes());
+    parse_receipt_obj(&obj, raw_digest)
+}
+
+fn parse_receipt_obj(
+    obj: &BTreeMap<String, JsonVal>,
+    raw_digest: [u8; 32],
+) -> Result<ParsedReceipt, ReceiptParseError> {
+    let schema = req_str(obj, "schema")?.to_string();
 
     match schema.as_str() {
         "EBS-SNOW-CRAB-V1-BALANCE-REJECTION" => {
-            let closed_rejected = req_bool(&obj, "closed_bay_balance_rejected")?;
-            let phase1_status = req_str(&obj, "phase1_status")?.to_string();
-            let ratio_str = req_str(&obj, "loss_to_harvest_ratio_exact")?;
+            let closed_rejected = req_bool(obj, "closed_bay_balance_rejected")?;
+            let phase1_status = req_str(obj, "phase1_status")?.to_string();
+            let ratio_str = req_str(obj, "loss_to_harvest_ratio_exact")?;
             let (residual_num, residual_den) = parse_exact_rational(ratio_str)?;
-            let observed_drop = req_u64(&obj, "observed_drop_million_lbs")?;
+            let observed_drop = req_u64(obj, "observed_drop_million_lbs")?;
 
             // Validate optional exact rational fields if present so corrupted fields fail closed.
             for exact_field in [
@@ -717,13 +856,13 @@ pub fn parse_receipt_json(raw: &str) -> Result<ParsedReceipt, ReceiptParseError>
                 "non_harvest_drop_exact",
                 "non_harvest_share_exact",
             ] {
-                if let Some(s) = opt_nullable_str(&obj, exact_field)? {
+                if let Some(s) = opt_nullable_str(obj, exact_field)? {
                     let _ = parse_exact_rational(&s)?;
                 }
             }
 
-            let item_name = opt_nullable_str(&obj, "item_name")?;
-            let premise = opt_nullable_str(&obj, "formal_premise_tested")?;
+            let item_name = opt_nullable_str(obj, "item_name")?;
+            let premise = opt_nullable_str(obj, "formal_premise_tested")?;
 
             let receipt = match (closed_rejected, phase1_status.as_str()) {
                 (true, "PREMISE_REJECTED_VERIFIED") => {
@@ -765,21 +904,21 @@ pub fn parse_receipt_json(raw: &str) -> Result<ParsedReceipt, ReceiptParseError>
             })
         }
         "m0-receipt/v1" => {
-            let status = req_str(&obj, "status")?;
-            let item_name = opt_nullable_str(&obj, "item_name")?;
-            let digest_opt = opt_nullable_str(&obj, "digest_hex")?
+            let status = req_str(obj, "status")?;
+            let item_name = opt_nullable_str(obj, "item_name")?;
+            let digest_opt = opt_nullable_str(obj, "digest_hex")?
                 .map(|s| parse_hex_32(&s))
                 .transpose()?;
-            let expected_opt = opt_nullable_str(&obj, "expected_digest_hex")?
+            let expected_opt = opt_nullable_str(obj, "expected_digest_hex")?
                 .map(|s| parse_hex_32(&s))
                 .transpose()?;
-            let residual_opt = opt_nullable_str(&obj, "residual_exact")?
+            let residual_opt = opt_nullable_str(obj, "residual_exact")?
                 .map(|s| parse_exact_rational(&s))
                 .transpose()?;
-            let threshold_opt = opt_nullable_str(&obj, "threshold_exact")?
+            let threshold_opt = opt_nullable_str(obj, "threshold_exact")?
                 .map(|s| parse_exact_rational(&s))
                 .transpose()?;
-            let note_opt = opt_nullable_str(&obj, "note")?;
+            let note_opt = opt_nullable_str(obj, "note")?;
 
             let receipt = match status {
                 "verified" => {
@@ -845,6 +984,343 @@ pub fn parse_receipt_json(raw: &str) -> Result<ParsedReceipt, ReceiptParseError>
         }
         other => Err(ReceiptParseError::UnknownSchema(other.to_string())),
     }
+}
+
+/// External domain bundle parsed from `"m0-domain-bundle/v1"` JSON (`actual_state ∈ D`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DomainBundle {
+    pub schema: String,
+    pub domain: DomainSpec,
+    pub actual_state: ActualState,
+    pub witness: DomainWitness,
+    pub raw_digest: [u8; 32],
+}
+
+/// Parse and digest-verify an `"m0-domain-bundle/v1"` JSON payload (strict `i64` & `bool` only).
+pub fn parse_domain_bundle_json(raw: &str) -> Result<DomainBundle, ReceiptParseError> {
+    let mut parser = JsonParser::new(raw);
+    let obj = parser.parse_root_object()?;
+    let schema = req_str(&obj, "schema")?.to_string();
+    if schema != "m0-domain-bundle/v1" {
+        return Err(ReceiptParseError::UnknownSchema(schema));
+    }
+    let raw_digest = Sha256::digest(raw.as_bytes());
+    let domain_id = req_str(&obj, "domain_id")?.to_string();
+    if domain_id.trim().is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "domain_id",
+            detail: "domain_id must not be empty".to_string(),
+        });
+    }
+
+    let raw_rules = req_arr(&obj, "rules")?;
+    let mut rules = Vec::with_capacity(raw_rules.len());
+    for entry in raw_rules {
+        let JsonVal::Obj(rule_obj) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "rules",
+                expected: "array of rule objects",
+            });
+        };
+        let field = req_str(rule_obj, "field")?.to_string();
+        if field.trim().is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "field",
+                detail: "rule field must not be empty".to_string(),
+            });
+        }
+        let op_str = req_str(rule_obj, "op")?;
+        let (op, value) = match op_str {
+            "eq" | "gt" | "ge" | "le" => {
+                if matches!(rule_obj.get("rhs_field"), Some(v) if *v != JsonVal::Null) {
+                    return Err(ReceiptParseError::InconsistentStatus(format!(
+                        "scalar op `{}` cannot carry rhs_field",
+                        op_str
+                    )));
+                }
+                let raw_val = rule_obj
+                    .get("value")
+                    .ok_or(ReceiptParseError::MissingField("value"))?;
+                let dv = if op_str == "eq" {
+                    parse_domain_val(raw_val, "value")?
+                } else {
+                    DomainVal::Int(parse_i64_val(raw_val, "value")?)
+                };
+                let op = match op_str {
+                    "eq" => DomainOp::Eq,
+                    "gt" => DomainOp::Gt,
+                    "ge" => DomainOp::Ge,
+                    _ => DomainOp::Le,
+                };
+                (op, Some(dv))
+            }
+            "ge_field" | "le_field" => {
+                if matches!(rule_obj.get("value"), Some(v) if *v != JsonVal::Null) {
+                    return Err(ReceiptParseError::InconsistentStatus(format!(
+                        "field op `{}` cannot carry value",
+                        op_str
+                    )));
+                }
+                let rhs = req_str(rule_obj, "rhs_field")?.to_string();
+                if rhs.trim().is_empty() {
+                    return Err(ReceiptParseError::InvalidFieldValue {
+                        field: "rhs_field",
+                        detail: "rhs_field must not be empty".to_string(),
+                    });
+                }
+                let op = if op_str == "ge_field" {
+                    DomainOp::GeField(rhs)
+                } else {
+                    DomainOp::LeField(rhs)
+                };
+                (op, None)
+            }
+            other => {
+                return Err(ReceiptParseError::InvalidFieldValue {
+                    field: "op",
+                    detail: format!("unknown domain op `{}`", other),
+                });
+            }
+        };
+        rules.push(DomainRule { field, op, value });
+    }
+
+    let non_empty_witness = parse_actual_state_obj(req_obj(&obj, "non_empty_witness")?)?;
+    let actual_state = parse_actual_state_obj(req_obj(&obj, "actual_state")?)?;
+
+    let domain = DomainSpec {
+        domain_id,
+        rules,
+        non_empty_witness,
+    };
+
+    let computed_domain_digest = domain.digest();
+    let computed_state_digest = actual_state.digest();
+
+    let domain_digest = match opt_nullable_str(&obj, "domain_digest_hex")? {
+        None => computed_domain_digest,
+        Some(hex) => {
+            let parsed = parse_hex_32(&hex)?;
+            if parsed != computed_domain_digest {
+                return Err(ReceiptParseError::InconsistentStatus(format!(
+                    "domain_digest_hex mismatch: expected {}, got {}",
+                    hex32_lower(&computed_domain_digest),
+                    hex32_lower(&parsed)
+                )));
+            }
+            parsed
+        }
+    };
+    let actual_state_digest = match opt_nullable_str(&obj, "actual_state_digest_hex")? {
+        None => computed_state_digest,
+        Some(hex) => {
+            let parsed = parse_hex_32(&hex)?;
+            if parsed != computed_state_digest {
+                return Err(ReceiptParseError::InconsistentStatus(format!(
+                    "actual_state_digest_hex mismatch: expected {}, got {}",
+                    hex32_lower(&computed_state_digest),
+                    hex32_lower(&parsed)
+                )));
+            }
+            parsed
+        }
+    };
+
+    Ok(DomainBundle {
+        schema,
+        domain,
+        actual_state,
+        witness: DomainWitness {
+            domain_digest,
+            actual_state_digest,
+        },
+        raw_digest,
+    })
+}
+
+/// Untrusted evolution proposal parsed from `"m0-evolution-proposal/v1"` JSON.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ParsedEvolutionProposal {
+    pub schema: String,
+    pub untrusted_source: bool,
+    pub superseded_law_name: String,
+    pub new_law_name: String,
+    pub new_split_at: usize,
+    pub new_posit_names: Vec<String>,
+    pub evolved_wenz_path: Option<String>,
+    pub evolved_wenz_source: Option<String>,
+    pub skin: Skin,
+    pub verified_receipts: Vec<(String, EmpiricalReceipt)>,
+    pub dropped_keys: Vec<String>,
+    pub recovered_keys: Vec<String>,
+    pub explicit_collision_reason: Option<String>,
+    pub mdl_before: u64,
+    pub mdl_after: u64,
+    pub reuse_count: u64,
+    pub raw_digest: [u8; 32],
+}
+
+impl ParsedEvolutionProposal {
+    /// Materialize a `no_std` [`EvolutionProposal`] using the inline or host-resolved `.wenz` source.
+    pub fn into_evolution_proposal(self, resolved_wenz_source: String) -> EvolutionProposal {
+        EvolutionProposal {
+            superseded_law_name: self.superseded_law_name,
+            new_law_name: self.new_law_name,
+            new_split_at: self.new_split_at,
+            new_posit_names: self.new_posit_names,
+            evolved_wenz_source: resolved_wenz_source,
+            skin: self.skin,
+            verified_receipts: self.verified_receipts,
+            recovered_keys: self.recovered_keys,
+            explicit_collision_reason: self.explicit_collision_reason,
+            mdl_before: self.mdl_before,
+            mdl_after: self.mdl_after,
+            reuse_count: self.reuse_count,
+        }
+    }
+}
+
+/// Parse an untrusted `"m0-evolution-proposal/v1"` JSON payload.
+pub fn parse_evolution_proposal_json(
+    raw: &str,
+) -> Result<ParsedEvolutionProposal, ReceiptParseError> {
+    let mut parser = JsonParser::new(raw);
+    let obj = parser.parse_root_object()?;
+    let schema = req_str(&obj, "schema")?.to_string();
+    if schema != "m0-evolution-proposal/v1" {
+        return Err(ReceiptParseError::UnknownSchema(schema));
+    }
+    let raw_digest = Sha256::digest(raw.as_bytes());
+    let untrusted_source = req_bool(&obj, "untrusted_source")?;
+    if !untrusted_source {
+        return Err(ReceiptParseError::InconsistentStatus(
+            "m0-evolution-proposal/v1 requires untrusted_source == true".to_string(),
+        ));
+    }
+
+    let superseded_law_name = req_str(&obj, "superseded_law_name")?.to_string();
+    if superseded_law_name.trim().is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "superseded_law_name",
+            detail: "must not be empty".to_string(),
+        });
+    }
+    let new_law_name = req_str(&obj, "new_law_name")?.to_string();
+    if new_law_name.trim().is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "new_law_name",
+            detail: "must not be empty".to_string(),
+        });
+    }
+    let split_u64 = req_u64(&obj, "new_split_at")?;
+    let new_split_at = usize::try_from(split_u64).map_err(|_| {
+        ReceiptParseError::InvalidFieldValue {
+            field: "new_split_at",
+            detail: "new_split_at overflows usize".to_string(),
+        }
+    })?;
+    let new_posit_names = req_str_array(&obj, "new_posit_names")?;
+    for p in &new_posit_names {
+        if p.trim().is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "new_posit_names",
+                detail: "posit name must not be empty".to_string(),
+            });
+        }
+    }
+
+    let evolved_wenz_path = opt_nullable_str(&obj, "evolved_wenz_path")?;
+    if matches!(&evolved_wenz_path, Some(s) if s.trim().is_empty()) {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "evolved_wenz_path",
+            detail: "must be non-empty when non-null".to_string(),
+        });
+    }
+    let evolved_wenz_source = opt_nullable_str(&obj, "evolved_wenz_source")?;
+    if matches!(&evolved_wenz_source, Some(s) if s.trim().is_empty()) {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "evolved_wenz_source",
+            detail: "must be non-empty when non-null".to_string(),
+        });
+    }
+    if evolved_wenz_path.is_some() == evolved_wenz_source.is_some() {
+        return Err(ReceiptParseError::InconsistentStatus(
+            "exactly one of evolved_wenz_path or evolved_wenz_source must be non-null and non-empty"
+                .to_string(),
+        ));
+    }
+
+    let skin = parse_skin_str(req_str(&obj, "skin")?, "skin")?;
+
+    let raw_receipts = req_arr(&obj, "verified_receipts")?;
+    let mut verified_receipts = Vec::with_capacity(raw_receipts.len());
+    for entry in raw_receipts {
+        let JsonVal::Obj(entry_obj) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "verified_receipts",
+                expected: "array of {item_name, receipt} objects",
+            });
+        };
+        let item_name = req_str(entry_obj, "item_name")?.to_string();
+        if item_name.trim().is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "item_name",
+                detail: "verified_receipts item_name must not be empty".to_string(),
+            });
+        }
+        let receipt_obj = req_obj(entry_obj, "receipt")?;
+        let parsed = parse_receipt_obj(receipt_obj, raw_digest)?;
+        if parsed.schema != "m0-receipt/v1" {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "receipt",
+                detail: format!("expected m0-receipt/v1, got `{}`", parsed.schema),
+            });
+        }
+        if let Some(inner_name) = &parsed.item_name {
+            if inner_name != &item_name {
+                return Err(ReceiptParseError::InconsistentStatus(format!(
+                    "verified_receipts item_name `{}` mismatches receipt.item_name `{}`",
+                    item_name, inner_name
+                )));
+            }
+        }
+        verified_receipts.push((item_name, parsed.receipt));
+    }
+
+    let dropped_keys = opt_str_array(&obj, "dropped_keys")?;
+    for k in &dropped_keys {
+        if k.trim().is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "dropped_keys",
+                detail: "dropped key must not be empty".to_string(),
+            });
+        }
+    }
+    let recovered_keys = opt_str_array(&obj, "recovered_keys")?;
+    let explicit_collision_reason = opt_nullable_str(&obj, "explicit_collision_reason")?;
+    let mdl_before = req_u64(&obj, "mdl_before")?;
+    let mdl_after = req_u64(&obj, "mdl_after")?;
+    let reuse_count = req_u64(&obj, "reuse_count")?;
+
+    Ok(ParsedEvolutionProposal {
+        schema,
+        untrusted_source,
+        superseded_law_name,
+        new_law_name,
+        new_split_at,
+        new_posit_names,
+        evolved_wenz_path,
+        evolved_wenz_source,
+        skin,
+        verified_receipts,
+        dropped_keys,
+        recovered_keys,
+        explicit_collision_reason,
+        mdl_before,
+        mdl_after,
+        reuse_count,
+        raw_digest,
+    })
 }
 
 /// Parse an untrusted `"m0-quad-draft/v1"` JSON payload emitted by `mirror/m0_draft_bridge.py`.

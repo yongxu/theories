@@ -15,16 +15,16 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use daoli_wen_dong::situation::{ask, support};
+use daoli_wen_dong::situation::{ask, support, Answer};
 use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{
     telescope, Checked, DongError, ItemAt, Limits, Pool, Refusal, Situation, Split, Verdict,
     WenStore,
 };
-use daoli_wen_li::WenLiLaw;
-use daoli_wen_skin::{admit_source, Skin, SkinError, SkinSideTable};
+use daoli_wen_li::{WenLiLaw, Xing};
+use daoli_wen_skin::{admit_source, unit_to_wenz, Skin, SkinError, SkinSideTable};
 use daoli_wen_ti::sha256::Sha256;
-use daoli_wen_ti::{Fuel, Store, Wall};
+use daoli_wen_ti::{Body, EpochState, FaceId, Fuel, Store, Wall};
 
 use crate::focusing::prior_hash_of_items;
 
@@ -222,6 +222,38 @@ pub enum GroundedVerdict {
     NoAnswer,
 }
 
+/// Structured summary of one candidate answer returned by `daoli_wen_dong::situation::ask`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CandidateAnswerSummary {
+    pub index: usize,
+    pub verdict_name: String,
+    pub grounded_verdict: GroundedVerdict,
+    pub matched_posits: Vec<(usize, ItemAt, Option<String>)>,
+    pub missing_indices: Vec<usize>,
+    pub used_posits: Vec<ItemAt>,
+    pub used_cone: Vec<ItemAt>,
+    pub pure_li: bool,
+    pub failed_items: Vec<(ItemAt, ReceiptFailure)>,
+}
+
+/// Detailed kernel & skin inspection for a single resolved item in [`GroundedStore`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ItemExplanation {
+    pub item_at: ItemAt,
+    pub unit_id: Option<String>,
+    pub name_zh: Option<String>,
+    pub name_en: Option<String>,
+    pub wall_bits: u8,
+    pub pure_li: bool,
+    pub stratum: u16,
+    pub retired: bool,
+    pub heir_face: Option<FaceId>,
+    pub telescope_len: usize,
+    pub unused_binders: Vec<usize>,
+    pub wenz_zh: String,
+    pub wenz_en: String,
+}
+
 /// Integrated M0 store coupling `daoli-wen-ti`/`li`/`dong`/`skin` with reality receipt anchors.
 pub struct GroundedStore {
     pub store: WenStore,
@@ -345,6 +377,40 @@ impl GroundedStore {
         failures
     }
 
+    fn evaluate_answer(
+        &mut self,
+        ans: &Answer,
+        fuel: &mut Fuel,
+    ) -> Result<GroundedVerdict, RealityError> {
+        let receipts = ans.verdict.recheck(&mut self.store, fuel)?;
+        match &ans.verdict {
+            Verdict::Ding(witness) => {
+                let checked = receipts[0];
+                let sup = support(self.store.view(), witness, &[], fuel)?;
+                let failed_items = self.audit_cone_walls(&sup.posits, &sup.cone);
+                if !failed_items.is_empty() {
+                    return Ok(GroundedVerdict::ReopenedQue {
+                        inner_checked: checked,
+                        failed_items,
+                    });
+                }
+                Ok(GroundedVerdict::GroundedDing {
+                    checked,
+                    used_posits: sup.posits,
+                    used_cone: sup.cone,
+                    pure_li: checked.wall.is_pure_li(),
+                })
+            }
+            Verdict::Wei(residue) => Ok(GroundedVerdict::Wei {
+                missing_indices: ans.missing.clone(),
+                obligation_count: residue.obligations.len(),
+            }),
+            other => Ok(GroundedVerdict::OtherVerdict {
+                name: other.name().to_string(),
+            }),
+        }
+    }
+
     /// Ask `law_name` (telescope split at `split_at`) under `posit_names`, verify EVERY returned
     /// answer inside `daoli-wen-ti`/`li` (fail-closed if ambiguous `answers.len() > 1`), inspect
     /// `sup.posits ∪ sup.cone` for both `Wall::YAN` receipts and ungrounded non-`验` walls, and
@@ -378,35 +444,144 @@ impl GroundedStore {
                 verdict_names,
             });
         }
-        let only = &answers[0];
-        let receipts = only.verdict.recheck(&mut self.store, fuel)?;
+        self.evaluate_answer(&answers[0], fuel)
+    }
 
-        match &only.verdict {
-            Verdict::Ding(witness) => {
-                let checked = receipts[0];
-                let sup = support(self.store.view(), witness, &[], fuel)?;
-                let failed_items = self.audit_cone_walls(&sup.posits, &sup.cone);
-                if !failed_items.is_empty() {
-                    return Ok(GroundedVerdict::ReopenedQue {
-                        inner_checked: checked,
-                        failed_items,
-                    });
-                }
-                Ok(GroundedVerdict::GroundedDing {
-                    checked,
-                    used_posits: sup.posits,
-                    used_cone: sup.cone,
-                    pure_li: checked.wall.is_pure_li(),
-                })
-            }
-            Verdict::Wei(residue) => Ok(GroundedVerdict::Wei {
-                missing_indices: only.missing.clone(),
-                obligation_count: residue.obligations.len(),
-            }),
-            other => Ok(GroundedVerdict::OtherVerdict {
-                name: other.name().to_string(),
-            }),
+    /// Inspect ALL candidate answers returned by `daoli_wen_dong::situation::ask` without
+    /// discarding `answers[1..]`, rechecking and auditing each candidate's proof cone.
+    pub fn inspect_law_candidates(
+        &mut self,
+        law_name: &str,
+        split_at: usize,
+        posit_names: &[&str],
+        fuel: &mut Fuel,
+    ) -> Result<Vec<CandidateAnswerSummary>, RealityError> {
+        let law_at = self.resolve(law_name)?;
+        let law = telescope(self.store.view(), &mut self.pool, law_at, Split::At(split_at), fuel)?;
+        let mut sit = Situation::new();
+        for &pname in posit_names {
+            let p_at = self.resolve(pname)?;
+            sit.push(self.store.view(), &mut self.pool, p_at, Some(pname.to_string()), fuel)?;
         }
+        let answers = ask(&mut self.store, &mut self.pool, &law, &sit, &Limits::default(), fuel)?;
+        let mut summaries = Vec::with_capacity(answers.len());
+        for (index, ans) in answers.iter().enumerate() {
+            let grounded_verdict = self.evaluate_answer(ans, fuel)?;
+            let matched_posits = ans
+                .matched
+                .iter()
+                .map(|&(entry_idx, at)| {
+                    let pname = self
+                        .names
+                        .name_of(at.face, at.item, Skin::Zh)
+                        .map(str::to_string);
+                    (entry_idx, at, pname)
+                })
+                .collect();
+            let (used_posits, used_cone, pure_li, failed_items) = match &grounded_verdict {
+                GroundedVerdict::GroundedDing {
+                    used_posits,
+                    used_cone,
+                    pure_li,
+                    ..
+                } => (used_posits.clone(), used_cone.clone(), *pure_li, Vec::new()),
+                GroundedVerdict::ReopenedQue {
+                    inner_checked,
+                    failed_items,
+                } => (
+                    Vec::new(),
+                    Vec::new(),
+                    inner_checked.wall.is_pure_li(),
+                    failed_items.clone(),
+                ),
+                _ => (Vec::new(), Vec::new(), false, Vec::new()),
+            };
+            summaries.push(CandidateAnswerSummary {
+                index,
+                verdict_name: ans.verdict.name().to_string(),
+                grounded_verdict,
+                matched_posits,
+                missing_indices: ans.missing.clone(),
+                used_posits,
+                used_cone,
+                pure_li,
+                failed_items,
+            });
+        }
+        Ok(summaries)
+    }
+
+    /// Inspect an item's store metadata, wall bits, `pure_li` status, `unused_binders`, and
+    /// canonical Zh/En `.wenz` renderings via `unit_to_wenz`.
+    pub fn explain_item(
+        &mut self,
+        item_name: &str,
+        split_at: Option<usize>,
+        fuel: &mut Fuel,
+    ) -> Result<ItemExplanation, RealityError> {
+        let item_at = self.resolve(item_name)?;
+        let (wall_bits, pure_li, stratum, retired, heir_face, is_ind) = {
+            let zi = self
+                .store
+                .get(item_at.face)
+                .ok_or(DongError::UnknownItem(item_at))?;
+            let meta = zi
+                .items()
+                .get(item_at.item.0 as usize)
+                .ok_or(DongError::UnknownItem(item_at))?;
+            let (retired, heir_face) = match zi.epoch() {
+                EpochState::Active => (false, None),
+                EpochState::Retired { heir } => (true, heir),
+            };
+            let is_ind = matches!(
+                meta.body,
+                Body::Shown(b) if matches!(zi.nodes().get(b.0 as usize), Some(Xing::Ind { .. }))
+            );
+            (
+                meta.wall.bits(),
+                meta.wall.is_pure_li(),
+                meta.stratum,
+                retired,
+                heir_face,
+                is_ind,
+            )
+        };
+
+        let unit_id = self.names.unit(item_at.face).map(|u| u.id.clone());
+        let (name_zh, name_en) = match self.names.item_names(item_at.face, item_at.item) {
+            Some(inames) => (Some(inames.name.zh.clone()), Some(inames.name.en.clone())),
+            None => (None, None),
+        };
+
+        let (unused_binders, telescope_len) = if split_at.is_none() && is_ind {
+            (Vec::new(), 0)
+        } else {
+            let split = match split_at {
+                Some(n) => Split::At(n),
+                None => Split::Maximal,
+            };
+            let u = usage(self.store.view(), &mut self.pool, item_at, split, fuel)?;
+            (u.unused(), u.telescope.len())
+        };
+
+        let wenz_zh = unit_to_wenz(self.store.view(), &self.names, item_at.face, Skin::Zh)?;
+        let wenz_en = unit_to_wenz(self.store.view(), &self.names, item_at.face, Skin::En)?;
+
+        Ok(ItemExplanation {
+            item_at,
+            unit_id,
+            name_zh,
+            name_en,
+            wall_bits,
+            pure_li,
+            stratum,
+            retired,
+            heir_face,
+            telescope_len,
+            unused_binders,
+            wenz_zh,
+            wenz_en,
+        })
     }
 
     /// Ask `law_name` while enforcing `actual_state ∈ domain` and digest-bound `witness`.

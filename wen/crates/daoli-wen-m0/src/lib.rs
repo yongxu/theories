@@ -31,6 +31,7 @@ pub mod genesis;
 pub mod reality;
 pub mod receipt_io;
 pub mod stream;
+pub mod workspace;
 
 pub use evolve::{
     evolve_on_collision, EvolutionOutcome, EvolutionProposal, EvolutionRecord, EvolveError,
@@ -44,15 +45,21 @@ pub use genesis::{
     TransitionEnv,
 };
 pub use reality::{
-    ActualState, DomainOp, DomainRule, DomainSpec, DomainVal, DomainWitness, EmpiricalReceipt,
-    GroundedStore, GroundedVerdict, RealityError, ReceiptFailure,
+    ActualState, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,
+    DomainWitness, EmpiricalReceipt, GroundedStore, GroundedVerdict, ItemExplanation, RealityError,
+    ReceiptFailure,
 };
 pub use receipt_io::{
-    parse_alt_entries, parse_exact_rational, parse_hex_32, parse_quad_draft_json,
-    parse_receipt_json, prior_hash_from_label, DraftIntakeError, ParsedReceipt, QuadDraft,
-    ReceiptParseError,
+    hex32_lower, parse_alt_entries, parse_domain_bundle_json, parse_evolution_proposal_json,
+    parse_exact_rational, parse_hex_32, parse_quad_draft_json, parse_receipt_json,
+    prior_hash_from_label, push_json_escaped, DomainBundle, DraftIntakeError,
+    ParsedEvolutionProposal, ParsedReceipt, QuadDraft, ReceiptParseError,
 };
 pub use stream::{
     CoverPatch, CoverSite, CutRecord, ScopeError, ScopedCharts, SerialTurn, StreamVerdict,
     WorldCell,
+};
+pub use workspace::{
+    WorkspaceError, WorkspaceEvolution, WorkspaceManifest, WorkspaceReceipt, WorkspaceRetirement,
+    WorkspaceSource, WORKSPACE_SCHEMA,
 };
