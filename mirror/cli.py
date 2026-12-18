@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 from pathlib import Path
 import sys
@@ -816,7 +817,7 @@ def _cmd_wen(args: argparse.Namespace) -> int:
 
 def _cmd_wen_refresh(args: argparse.Namespace) -> int:
     try:
-        from . import m2_refresher
+        m2_refresher = importlib.import_module("mirror.m2_refresher")
     except ImportError as exc:
         err_payload = {
             "schema": "wen-refresh-error/v1",
