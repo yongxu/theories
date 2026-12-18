@@ -1,0 +1,47 @@
+{
+  "schema": "prw-phi-intake/v1",
+  "evaluation": {
+    "target_id": "PRW-03-EBS-SNOW-CRAB-CLOSED-BAY-ESCAPE",
+    "base4_passed": true,
+    "base4_status": "PASS",
+    "base4_reasons": [],
+    "delta_phi_passed": false,
+    "delta_phi_status": "BLOCK",
+    "delta_phi_reasons": [
+      "domain_eq_fail:closed_bay",
+      "domain_eq_fail:closed_bay",
+      "domain_ge_field_fail:init_stock"
+    ],
+    "delta_phi_only_reasons": [
+      "domain_eq_fail:closed_bay",
+      "domain_eq_fail:closed_bay",
+      "domain_ge_field_fail:init_stock"
+    ],
+    "delta_phi_unique_block": true,
+    "actual_in_d_ok": false,
+    "wall_taint": "S1_PURE",
+    "manifest_sha256": "a3cdce4ff55c30c98c1a72059d62f96ddcbd3be4b51aea31a5e37e7c67aa9a84",
+    "card": "[敞镜 · D-Ledger+ | BLOCK] target=PRW-03-EBS-SNOW-CRAB-CLOSED-BAY-ESCAPE | ratio=28000/2477\n定·内核 : decls=1 | axioms=0 | manifest=a3cdce4ff55c\n境·域门 : actualInD=False | taint=S1_PURE | seq=5\n缺·阻断 : domain_eq_fail:closed_bay; domain_eq_fail:closed_bay; domain_ge_field_fail:init_stock\n探·治理 : unattached\n守界    : 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS\n对照    : base4=PASS | unique_block=True | delta_reasons=domain_eq_fail:closed_bay; domain_eq_fail:closed_bay; domain_..."
+  },
+  "intake_entry_skeleton": {
+    "schema": "prw-phi-entry/v1",
+    "unit_id": "PRW-03",
+    "task_category": "ecological_domain_gate",
+    "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+    "artifact_sha256": "0ebc79e2335276d222ef1a3d41677a217d15165f19df5897c8cce2cde0908889",
+    "verdict_anchor": "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py:64",
+    "author_id": "prw-phi-kit",
+    "reviewer_id": "ren",
+    "t_setup_min": 0,
+    "t_triage_base_min": 0,
+    "t_triage_phi_min": 0,
+    "real_catch_delta": 0,
+    "benign_fp": false,
+    "is_benign_control": false,
+    "timing_verified_human": false,
+    "note": "PRW-03 fault trap: MultiSeasonRegen closed-bay hypothesis applied to open EBS snow crab collapse (closed_bay=false, init_stock < floor)."
+  },
+  "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+}

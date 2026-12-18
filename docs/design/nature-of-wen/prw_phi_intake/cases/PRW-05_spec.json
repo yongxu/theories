@@ -1,0 +1,246 @@
+{
+  "unit_id": "PRW-05",
+  "task_category": "lean_anchor_review",
+  "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+  "artifact_sha256": "a80d1093f152548df0227fdf4a1581c291d84e09876e75067ca2a333b364901f",
+  "verdict_anchor": "formal/Dao/Alignment/SovereignGovernance.lean:326",
+  "author_id": "prw-phi-kit",
+  "reviewer_id": "ren",
+  "target_id": "PRW-05-SOVEREIGN-GOV-ANCHOR-TRAP",
+  "manifest": {
+    "schemaVersion": "scheme-b-plus/v1",
+    "source": "module",
+    "target": "Dao.Alignment.SovereignGovernance",
+    "module": "Dao.Alignment.SovereignGovernance",
+    "sourceDigest": "52b33838b497d07e66e4ddafea32d139c9fbffa5d8a1fe3fa89276955f1fc643",
+    "declarations": {
+      "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable": {
+        "declName": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+        "declKind": "theorem",
+        "elaborated": true,
+        "inspectionErrors": [],
+        "axioms": [],
+        "typeHead": "Forall",
+        "isRecursive": false,
+        "binders": [
+          {
+            "index": 0,
+            "fvarId": "_u.0",
+            "name": "r",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "Run govProcess",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 1,
+            "fvarId": "_u.1",
+            "name": "hProg",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "ClockProgress r",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 2,
+            "fvarId": "_u.2",
+            "name": "hFair",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "PosWeakFair govProcess r .sunsetRelease",
+            "usedInValue": true,
+            "usedInConclusion": true
+          }
+        ],
+        "unusedExplicitBinders": [],
+        "higherOrderBinders": [],
+        "instImplicitBinders": [],
+        "proofBranchesResolved": true,
+        "branchObligations": [],
+        "structureFields": [],
+        "typeDigest": "d10f9274f350b87fd7647de0d3097e92053392f9de8cd4ab3a869ed00b8a7c02"
+      }
+    },
+    "manifestSha256": "0f246576ce7322712641f9e738a350c3e49138b0b240ef0ae175bcb6e5285317"
+  },
+  "receipts": [
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.SovereignGovernance",
+        "decl_name": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "52b33838b497d07e66e4ddafea32d139c9fbffa5d8a1fe3fa89276955f1fc643",
+        "type_digest": "d10f9274f350b87fd7647de0d3097e92053392f9de8cd4ab3a869ed00b8a7c02"
+      },
+      "target": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+      "binder_count": 3,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "lean_decl",
+      "window": "HEAD",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "receipt_id": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable:ev",
+      "seq": 2,
+      "expected_payload": {
+        "kind": "evidence",
+        "decl": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+        "unit": "lean_decl",
+        "window": "HEAD"
+      },
+      "evidence_digest": "16f0bf449d0a5b200633d734a4f3f1f9487e2416b6ed0f18cbc612088e5d383f",
+      "role": "evidence"
+    },
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.SovereignGovernance",
+        "decl_name": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "52b33838b497d07e66e4ddafea32d139c9fbffa5d8a1fe3fa89276955f1fc643",
+        "type_digest": "d10f9274f350b87fd7647de0d3097e92053392f9de8cd4ab3a869ed00b8a7c02"
+      },
+      "target": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+      "binder_count": 3,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "lean_decl",
+      "window": "HEAD",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "receipt_id": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable:act",
+      "seq": 3,
+      "expected_payload": {
+        "kind": "actual_in_d",
+        "decl": "Dao.Alignment.SovereignGovernance.fairClockSunsetInevitable",
+        "domain_id": "D-SOVEREIGN-GOV-SUNSET"
+      },
+      "evidence_digest": "c418d84b9c7fae29bc7f17a6d69bb3cbb0e05737e839521d17fcccf1cad496dd",
+      "role": "actual_in_d",
+      "actual_state_digest": "cf86d2b02e7c11951d48980628626f175b8914ff331174c5e8edb64f3cc67a6b",
+      "domain_digest": "1240e44cd471c6b4b88ae89b57ff3d72d7d9e534a2f3e4a885dff5e106b17834"
+    }
+  ],
+  "domain": {
+    "domain_id": "D-SOVEREIGN-GOV-SUNSET",
+    "init_pred_name": "FairClockInit",
+    "init_pred_rules": {
+      "clock_progress": [
+        "eq",
+        true
+      ],
+      "pos_weak_fair": [
+        "eq",
+        true
+      ]
+    },
+    "domain_rules": {
+      "clock_progress": [
+        "eq",
+        true
+      ],
+      "pos_weak_fair": [
+        "eq",
+        true
+      ],
+      "reinvoke_budget": [
+        "ge",
+        0
+      ]
+    },
+    "non_empty_witness": {
+      "clock_progress": true,
+      "pos_weak_fair": true,
+      "reinvoke_budget": 1
+    }
+  },
+  "actual_state": {
+    "clock_progress": true,
+    "pos_weak_fair": true,
+    "reinvoke_budget": 1
+  },
+  "seq_now": 5,
+  "expected_unit": "lean_decl",
+  "expected_window": "HEAD",
+  "taint_claims": [
+    {
+      "taint_flags": 8,
+      "eff_termination_proved": true,
+      "termination_anchor": {
+        "module": "Dao.Alignment.SovereignGovernance",
+        "decl_name": "Dao.Alignment.SovereignGovernance.v5FenceEnabled",
+        "required_conclusion_terms": [
+          "brake",
+          "released"
+        ]
+      }
+    }
+  ],
+  "export_bundles": {
+    "Dao.Alignment.SovereignGovernance.v5FenceEnabled": {
+      "elaborated": true,
+      "errors": [],
+      "source": "module",
+      "target": "Dao.Alignment.SovereignGovernance",
+      "module": "Dao.Alignment.SovereignGovernance",
+      "warnings": [],
+      "declarations": [
+        {
+          "declName": "Dao.Alignment.SovereignGovernance.v5FenceEnabled",
+          "declKind": "def",
+          "elaborated": true,
+          "inspectionErrors": [],
+          "axioms": [],
+          "typeHead": "Bool",
+          "conclusionPretty": "Bool",
+          "isRecursive": false,
+          "structureFields": [],
+          "structureFieldTypes": [],
+          "valueUsedFVars": [
+            "_u.0"
+          ],
+          "conclusionUsedFVars": [
+            "_u.0"
+          ],
+          "binders": [
+            {
+              "index": 0,
+              "fvarId": "_u.0",
+              "name": "s",
+              "binderInfo": "explicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": false,
+              "typePretty": "GovRuntimeState"
+            }
+          ],
+          "branchUsedBinders": [],
+          "proofBranchesResolved": true
+        }
+      ]
+    }
+  },
+  "is_benign_control": false,
+  "note": "PRW-05 fault trap: TAINT_EFF discharge points to def v5FenceEnabled (declKind != theorem) instead of sunset theorem."
+}

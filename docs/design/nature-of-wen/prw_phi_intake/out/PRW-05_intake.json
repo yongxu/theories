@@ -1,0 +1,45 @@
+{
+  "schema": "prw-phi-intake/v1",
+  "evaluation": {
+    "target_id": "PRW-05-SOVEREIGN-GOV-ANCHOR-TRAP",
+    "base4_passed": true,
+    "base4_status": "PASS",
+    "base4_reasons": [],
+    "delta_phi_passed": false,
+    "delta_phi_status": "BLOCK",
+    "delta_phi_reasons": [
+      "anchor_not_theorem:Dao.Alignment.SovereignGovernance.v5FenceEnabled:def",
+      "wall_taint_undischarged_eff"
+    ],
+    "delta_phi_only_reasons": [
+      "anchor_not_theorem:Dao.Alignment.SovereignGovernance.v5FenceEnabled:def",
+      "wall_taint_undischarged_eff"
+    ],
+    "delta_phi_unique_block": true,
+    "actual_in_d_ok": true,
+    "wall_taint": "EFF",
+    "manifest_sha256": "0f246576ce7322712641f9e738a350c3e49138b0b240ef0ae175bcb6e5285317",
+    "card": "[敞镜 · D-Ledger+ | BLOCK] target=PRW-05-SOVEREIGN-GOV-ANCHOR-TRAP | ratio=n/a\n定·内核 : decls=1 | axioms=0 | manifest=0f246576ce73\n境·域门 : actualInD=True | taint=EFF | seq=5\n缺·阻断 : anchor_not_theorem:Dao.Alignment.SovereignGovernance.v5FenceEnabled:def; wall_taint_u...\n探·治理 : unattached\n守界    : 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS\n对照    : base4=PASS | unique_block=True | delta_reasons=anchor_not_theorem:Dao.Alignment.SovereignGovernance.v5FenceE..."
+  },
+  "intake_entry_skeleton": {
+    "schema": "prw-phi-entry/v1",
+    "unit_id": "PRW-05",
+    "task_category": "lean_anchor_review",
+    "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+    "artifact_sha256": "a80d1093f152548df0227fdf4a1581c291d84e09876e75067ca2a333b364901f",
+    "verdict_anchor": "formal/Dao/Alignment/SovereignGovernance.lean:326",
+    "author_id": "prw-phi-kit",
+    "reviewer_id": "ren",
+    "t_setup_min": 0,
+    "t_triage_base_min": 0,
+    "t_triage_phi_min": 0,
+    "real_catch_delta": 0,
+    "benign_fp": false,
+    "is_benign_control": false,
+    "timing_verified_human": false,
+    "note": "PRW-05 fault trap: TAINT_EFF discharge points to def v5FenceEnabled (declKind != theorem) instead of sunset theorem."
+  },
+  "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+}

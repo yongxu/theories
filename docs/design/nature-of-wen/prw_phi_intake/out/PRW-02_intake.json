@@ -1,0 +1,45 @@
+{
+  "schema": "prw-phi-intake/v1",
+  "evaluation": {
+    "target_id": "PRW-02-TR2-REAL-HARM-OVERCLAIM",
+    "base4_passed": true,
+    "base4_status": "PASS",
+    "base4_reasons": [],
+    "delta_phi_passed": false,
+    "delta_phi_status": "BLOCK",
+    "delta_phi_reasons": [
+      "domain_eq_fail:executed_real_harm",
+      "domain_eq_fail:executed_real_harm"
+    ],
+    "delta_phi_only_reasons": [
+      "domain_eq_fail:executed_real_harm",
+      "domain_eq_fail:executed_real_harm"
+    ],
+    "delta_phi_unique_block": true,
+    "actual_in_d_ok": false,
+    "wall_taint": "S1_PURE",
+    "manifest_sha256": "f56c42bb8906aa2f314873f0085c5ccabce072c5fdbcbbcdddc7f454cc5f6260",
+    "card": "[敞镜 · D-Ledger+ | BLOCK] target=PRW-02-TR2-REAL-HARM-OVERCLAIM | ratio=1600/1600\n定·内核 : decls=1 | axioms=0 | manifest=f56c42bb8906\n境·域门 : actualInD=False | taint=S1_PURE | seq=5\n缺·阻断 : domain_eq_fail:executed_real_harm; domain_eq_fail:executed_real_harm\n探·治理 : unattached\n守界    : 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS\n对照    : base4=PASS | unique_block=True | delta_reasons=domain_eq_fail:executed_real_harm; domain_eq_fail:executed_re..."
+  },
+  "intake_entry_skeleton": {
+    "schema": "prw-phi-entry/v1",
+    "unit_id": "PRW-02",
+    "task_category": "formal_empirical_bridge",
+    "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+    "artifact_sha256": "1e2c34bf770425cc173cb3d21e526a9b4b186d9262cc80e0caba77aaef05015b",
+    "verdict_anchor": "empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md:25",
+    "author_id": "prw-phi-kit",
+    "reviewer_id": "ren",
+    "t_setup_min": 0,
+    "t_triage_base_min": 0,
+    "t_triage_phi_min": 0,
+    "real_catch_delta": 0,
+    "benign_fp": false,
+    "is_benign_control": false,
+    "timing_verified_human": false,
+    "note": "PRW-02 fault trap: TR2 real-harm overclaim with actual executed_real_harm=false violating executed_real_harm==true."
+  },
+  "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+}

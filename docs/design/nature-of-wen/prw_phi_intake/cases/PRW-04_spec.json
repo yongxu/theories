@@ -1,0 +1,325 @@
+{
+  "unit_id": "PRW-04",
+  "task_category": "lean_anchor_review",
+  "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+  "artifact_sha256": "c429215a622317b05dd5783a52a4095ffa1c2ce5fd9881ad81a970eed71576e9",
+  "verdict_anchor": "formal/Dao/Core/CrossModelTransfer.lean:240",
+  "author_id": "prw-phi-kit",
+  "reviewer_id": "ren",
+  "target_id": "PRW-04-GROUNDING-IFF-UNIVERSAL-TRANSFER",
+  "manifest": {
+    "schemaVersion": "scheme-b-plus/v1",
+    "source": "module",
+    "target": "Dao.Core.CrossModelTransfer",
+    "module": "Dao.Core.CrossModelTransfer",
+    "sourceDigest": "3c8ec8d31dd1a74c8282aac10535129a4ca81406c791e757312175e09b014541",
+    "declarations": {
+      "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer": {
+        "declName": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "declKind": "theorem",
+        "elaborated": true,
+        "inspectionErrors": [],
+        "axioms": [],
+        "typeHead": "Iff",
+        "isRecursive": false,
+        "binders": [
+          {
+            "index": 0,
+            "fvarId": "_u.0",
+            "name": "X",
+            "binderInfo": "implicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "Type u",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 1,
+            "fvarId": "_u.1",
+            "name": "B",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "Handoff.Range X",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 2,
+            "fvarId": "_u.2",
+            "name": "Dom",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": true,
+            "typePretty": "X → Prop",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 3,
+            "fvarId": "_u.3",
+            "name": "hNonTriv",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": true,
+            "typePretty": "∀ x : X, ∃ y : X, y ≠ x",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 4,
+            "fvarId": "_u.4",
+            "name": "hStable",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": true,
+            "typePretty": "∀ x, ¬ ¬ Dom x → Dom x",
+            "usedInValue": true,
+            "usedInConclusion": true
+          }
+        ],
+        "unusedExplicitBinders": [],
+        "higherOrderBinders": [
+          2,
+          3,
+          4
+        ],
+        "instImplicitBinders": [],
+        "proofBranchesResolved": true,
+        "branchObligations": [],
+        "structureFields": [],
+        "typeDigest": "abd0d120119ac6b2829d90be5fed874efe3f07eee572556e26066230c9f2c143"
+      }
+    },
+    "manifestSha256": "5de0955d93d3da3ef17f4021c0084f84f133ed73cbc3856c459e9ad7ea652a39"
+  },
+  "receipts": [
+    {
+      "binding_id": {
+        "module": "Dao.Core.CrossModelTransfer",
+        "decl_name": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "3c8ec8d31dd1a74c8282aac10535129a4ca81406c791e757312175e09b014541",
+        "type_digest": "abd0d120119ac6b2829d90be5fed874efe3f07eee572556e26066230c9f2c143"
+      },
+      "target": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+      "binder_count": 5,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "lean_decl",
+      "window": "HEAD",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "receipt_id": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer:ev",
+      "seq": 2,
+      "expected_payload": {
+        "kind": "evidence",
+        "decl": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "unit": "lean_decl",
+        "window": "HEAD"
+      },
+      "evidence_digest": "3022210d1f2bd864c1a2830b5681828fc72545d2baf609867e4699369a2b239f",
+      "role": "evidence"
+    },
+    {
+      "binding_id": {
+        "module": "Dao.Core.CrossModelTransfer",
+        "decl_name": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "3c8ec8d31dd1a74c8282aac10535129a4ca81406c791e757312175e09b014541",
+        "type_digest": "abd0d120119ac6b2829d90be5fed874efe3f07eee572556e26066230c9f2c143"
+      },
+      "target": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+      "binder_count": 5,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "lean_decl",
+      "window": "HEAD",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "receipt_id": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer:act",
+      "seq": 3,
+      "expected_payload": {
+        "kind": "actual_in_d",
+        "decl": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "domain_id": "D-CROSS-MODEL-GROUNDING"
+      },
+      "evidence_digest": "b0dac5cc41c7a183e427a0f252f59a6ac51f7d3d5c33a0d64c9860855cbd4211",
+      "role": "actual_in_d",
+      "actual_state_digest": "c25825d2dc231194a14f52ad5525e37928c27454ba0994bdc669735d9a8f39ec",
+      "domain_digest": "d3ec09f2ead910d03f863383f96595cd02224ac526cf4e3b759bce4efcb41570"
+    }
+  ],
+  "domain": {
+    "domain_id": "D-CROSS-MODEL-GROUNDING",
+    "init_pred_name": "NonTrivialStableDomain",
+    "init_pred_rules": {
+      "non_trivial_carrier": [
+        "eq",
+        true
+      ],
+      "dn_stable": [
+        "eq",
+        true
+      ]
+    },
+    "domain_rules": {
+      "non_trivial_carrier": [
+        "eq",
+        true
+      ],
+      "dn_stable": [
+        "eq",
+        true
+      ],
+      "grounds_b_dom": [
+        "eq",
+        true
+      ]
+    },
+    "non_empty_witness": {
+      "non_trivial_carrier": true,
+      "dn_stable": true,
+      "grounds_b_dom": true
+    }
+  },
+  "actual_state": {
+    "non_trivial_carrier": true,
+    "dn_stable": true,
+    "grounds_b_dom": true
+  },
+  "seq_now": 5,
+  "expected_unit": "lean_decl",
+  "expected_window": "HEAD",
+  "policy": {
+    "allowed_higher_order_indices": [
+      2,
+      3,
+      4
+    ]
+  },
+  "taint_claims": [
+    {
+      "taint_flags": 8,
+      "eff_termination_proved": true,
+      "termination_anchor": {
+        "module": "Dao.Core.CrossModelTransfer",
+        "decl_name": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+        "expected_type_head": "Iff",
+        "expected_binder_count": 5,
+        "required_conclusion_terms": [
+          "Grounds",
+          "ViabilityKernel"
+        ]
+      }
+    }
+  ],
+  "export_bundles": {
+    "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer": {
+      "elaborated": true,
+      "errors": [],
+      "source": "module",
+      "target": "Dao.Core.CrossModelTransfer",
+      "module": "Dao.Core.CrossModelTransfer",
+      "warnings": [],
+      "declarations": [
+        {
+          "declName": "Dao.Core.CrossModelTransfer.groundingIffUniversalTransfer",
+          "declKind": "theorem",
+          "elaborated": true,
+          "inspectionErrors": [],
+          "axioms": [],
+          "typeHead": "Iff",
+          "conclusionPretty": "Grounds B Dom ↔ ∀ W M R SafeM SafeW s₀, M1DomTransferCert W M Dom R SafeM SafeW s₀ → ∀ x₀, B.mem x₀ → R s₀ x₀ → ViabilityKernel (systemFlatProcess W) SafeW x₀",
+          "isRecursive": false,
+          "structureFields": [],
+          "structureFieldTypes": [],
+          "valueUsedFVars": [
+            "_u.0",
+            "_u.1",
+            "_u.2",
+            "_u.3",
+            "_u.4"
+          ],
+          "conclusionUsedFVars": [
+            "_u.0",
+            "_u.1",
+            "_u.2",
+            "_u.3",
+            "_u.4"
+          ],
+          "binders": [
+            {
+              "index": 0,
+              "fvarId": "_u.0",
+              "name": "X",
+              "binderInfo": "implicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": false,
+              "typePretty": "Type u"
+            },
+            {
+              "index": 1,
+              "fvarId": "_u.1",
+              "name": "B",
+              "binderInfo": "explicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": false,
+              "typePretty": "Handoff.Range X"
+            },
+            {
+              "index": 2,
+              "fvarId": "_u.2",
+              "name": "Dom",
+              "binderInfo": "explicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": true,
+              "typePretty": "X → Prop"
+            },
+            {
+              "index": 3,
+              "fvarId": "_u.3",
+              "name": "hNonTriv",
+              "binderInfo": "explicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": true,
+              "typePretty": "∀ x : X, ∃ y : X, y ≠ x"
+            },
+            {
+              "index": 4,
+              "fvarId": "_u.4",
+              "name": "hStable",
+              "binderInfo": "explicit",
+              "isInstImplicit": false,
+              "isHigherOrderArrow": true,
+              "typePretty": "∀ x, ¬ ¬ Dom x → Dom x"
+            }
+          ],
+          "branchUsedBinders": [],
+          "proofBranchesResolved": true
+        }
+      ]
+    }
+  },
+  "is_benign_control": true,
+  "note": "PRW-04 benign control: zero-axiom groundingIffUniversalTransfer with valid domain witness and clean termination anchor."
+}

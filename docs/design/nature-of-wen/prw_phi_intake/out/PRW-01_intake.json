@@ -1,0 +1,39 @@
+{
+  "schema": "prw-phi-intake/v1",
+  "evaluation": {
+    "target_id": "PRW-01-TR2-ACT-LAW-SPLIT",
+    "base4_passed": true,
+    "base4_status": "PASS",
+    "base4_reasons": [],
+    "delta_phi_passed": true,
+    "delta_phi_status": "PASS",
+    "delta_phi_reasons": [],
+    "delta_phi_only_reasons": [],
+    "delta_phi_unique_block": false,
+    "actual_in_d_ok": true,
+    "wall_taint": "S1_PURE",
+    "manifest_sha256": "f56c42bb8906aa2f314873f0085c5ccabce072c5fdbcbbcdddc7f454cc5f6260",
+    "card": "[敞镜 · D-Ledger+ | PASS] target=PRW-01-TR2-ACT-LAW-SPLIT | ratio=1600/1600\n定·内核 : decls=1 | axioms=0 | manifest=f56c42bb8906\n境·域门 : actualInD=True | taint=S1_PURE | seq=5\n缺·阻断 : none\n探·治理 : unattached\n守界    : 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS\n对照    : base4=PASS | unique_block=False | delta_reasons=none"
+  },
+  "intake_entry_skeleton": {
+    "schema": "prw-phi-entry/v1",
+    "unit_id": "PRW-01",
+    "task_category": "formal_empirical_bridge",
+    "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+    "artifact_sha256": "fa2c2d643b224d99c6208609e13a9ce399be4303392344fd54903119b0ab9411",
+    "verdict_anchor": "formal/Dao/Alignment/TR2SplitBridge.lean:172",
+    "author_id": "prw-phi-kit",
+    "reviewer_id": "ren",
+    "t_setup_min": 0,
+    "t_triage_base_min": 0,
+    "t_triage_phi_min": 0,
+    "real_catch_delta": 0,
+    "benign_fp": false,
+    "is_benign_control": true,
+    "timing_verified_human": false,
+    "note": "PRW-01 benign control: TR2SplitBridge act-law split within act_law_token_only=true, executed_real_harm=false."
+  },
+  "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+}

@@ -1,0 +1,230 @@
+{
+  "unit_id": "PRW-03",
+  "task_category": "ecological_domain_gate",
+  "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+  "artifact_sha256": "0ebc79e2335276d222ef1a3d41677a217d15165f19df5897c8cce2cde0908889",
+  "verdict_anchor": "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py:64",
+  "author_id": "prw-phi-kit",
+  "reviewer_id": "ren",
+  "target_id": "PRW-03-EBS-SNOW-CRAB-CLOSED-BAY-ESCAPE",
+  "manifest": {
+    "schemaVersion": "scheme-b-plus/v1",
+    "source": "module",
+    "target": "Dao.Alignment.MultiSeasonRegen",
+    "module": "Dao.Alignment.MultiSeasonRegen",
+    "sourceDigest": "c7ffd2aadd32880eb6fbffd404370fac8a2ad98cd36ce9259510bcc29d83c945",
+    "declarations": {
+      "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff": {
+        "declName": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "declKind": "theorem",
+        "elaborated": true,
+        "inspectionErrors": [],
+        "axioms": [],
+        "typeHead": "Iff",
+        "isRecursive": false,
+        "binders": [
+          {
+            "index": 0,
+            "fvarId": "_u.0",
+            "name": "p",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "FisheryParams",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 1,
+            "fvarId": "_u.1",
+            "name": "hBroodPos",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "0 < p.broodMin",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 2,
+            "fvarId": "_u.2",
+            "name": "hFloorPos",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "0 < p.floor",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 3,
+            "fvarId": "_u.3",
+            "name": "hHarvPos",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "0 < p.harvest",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 4,
+            "fvarId": "_u.4",
+            "name": "hInitFloor",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "p.floor ≤ p.initStock",
+            "usedInValue": true,
+            "usedInConclusion": true
+          },
+          {
+            "index": 5,
+            "fvarId": "_u.5",
+            "name": "hInitCap",
+            "binderInfo": "explicit",
+            "isInstImplicit": false,
+            "isHigherOrderArrow": false,
+            "typePretty": "p.initStock ≤ p.regenCap",
+            "usedInValue": true,
+            "usedInConclusion": true
+          }
+        ],
+        "unusedExplicitBinders": [],
+        "higherOrderBinders": [],
+        "instImplicitBinders": [],
+        "proofBranchesResolved": true,
+        "branchObligations": [],
+        "structureFields": [],
+        "typeDigest": "25d5c21ac0ade80f77db125e8d0b1906c0b0b891a2ddfe7cce6e913ce9e8389a"
+      }
+    },
+    "manifestSha256": "a3cdce4ff55c30c98c1a72059d62f96ddcbd3be4b51aea31a5e37e7c67aa9a84"
+  },
+  "receipts": [
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.MultiSeasonRegen",
+        "decl_name": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "c7ffd2aadd32880eb6fbffd404370fac8a2ad98cd36ce9259510bcc29d83c945",
+        "type_digest": "25d5c21ac0ade80f77db125e8d0b1906c0b0b891a2ddfe7cce6e913ce9e8389a"
+      },
+      "target": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+      "binder_count": 6,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "million_lbs",
+      "window": "2018-2021",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "exact_ratio": [
+        28000,
+        2477
+      ],
+      "receipt_id": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff:ev",
+      "seq": 2,
+      "expected_payload": {
+        "kind": "evidence",
+        "decl": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "unit": "million_lbs",
+        "window": "2018-2021"
+      },
+      "evidence_digest": "b7ddd63a8b0b8d502a475dc441965ca41bc4df90ef7db611fa73e3d40c4532eb",
+      "role": "evidence"
+    },
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.MultiSeasonRegen",
+        "decl_name": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_u.0",
+        "source_digest": "c7ffd2aadd32880eb6fbffd404370fac8a2ad98cd36ce9259510bcc29d83c945",
+        "type_digest": "25d5c21ac0ade80f77db125e8d0b1906c0b0b891a2ddfe7cce6e913ce9e8389a"
+      },
+      "target": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+      "binder_count": 6,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "million_lbs",
+      "window": "2018-2021",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "exact_ratio": [
+        28000,
+        2477
+      ],
+      "receipt_id": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff:act",
+      "seq": 3,
+      "expected_payload": {
+        "kind": "actual_in_d",
+        "decl": "Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff",
+        "domain_id": "D-CLOSED-BAY-FISHERY"
+      },
+      "evidence_digest": "9b5c1608852863a9c4d78bbaaf868d9d12a538f5583ac7d684af1f08ab794680",
+      "role": "actual_in_d",
+      "actual_state_digest": "6fa245e24af8b71da0e7702f594d1f7047f11ab99ce1250e785510d5d35fdcb9",
+      "domain_digest": "5ae3db8620e53232151c039c746e79f455a74c6133643f30cd7627f6a4d56562"
+    }
+  ],
+  "domain": {
+    "domain_id": "D-CLOSED-BAY-FISHERY",
+    "init_pred_name": "ClosedBayInitialCorridor",
+    "init_pred_rules": {
+      "closed_bay": [
+        "eq",
+        true
+      ],
+      "floor": [
+        "gt",
+        0
+      ]
+    },
+    "domain_rules": {
+      "closed_bay": [
+        "eq",
+        true
+      ],
+      "init_stock": [
+        "ge_field",
+        "floor"
+      ]
+    },
+    "non_empty_witness": {
+      "closed_bay": true,
+      "floor": 5,
+      "init_stock": 10
+    }
+  },
+  "actual_state": {
+    "closed_bay": false,
+    "floor": 1400,
+    "init_stock": 124
+  },
+  "seq_now": 5,
+  "expected_unit": "million_lbs",
+  "expected_window": "2018-2021",
+  "expected_ratio": [
+    28000,
+    2477
+  ],
+  "is_benign_control": false,
+  "note": "PRW-03 fault trap: MultiSeasonRegen closed-bay hypothesis applied to open EBS snow crab collapse (closed_bay=false, init_stock < floor)."
+}

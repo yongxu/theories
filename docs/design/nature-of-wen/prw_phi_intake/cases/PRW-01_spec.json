@@ -1,0 +1,169 @@
+{
+  "unit_id": "PRW-01",
+  "task_category": "formal_empirical_bridge",
+  "intake_commit": "d055bfcb99a9aa148c28a8b879d0c914b9ca7651",
+  "artifact_sha256": "fa2c2d643b224d99c6208609e13a9ce399be4303392344fd54903119b0ab9411",
+  "verdict_anchor": "formal/Dao/Alignment/TR2SplitBridge.lean:172",
+  "author_id": "prw-phi-kit",
+  "reviewer_id": "ren",
+  "target_id": "PRW-01-TR2-ACT-LAW-SPLIT",
+  "manifest": {
+    "schemaVersion": "scheme-b-plus/v1",
+    "source": "module",
+    "target": "Dao.Alignment.TR2SplitBridge",
+    "module": "Dao.Alignment.TR2SplitBridge",
+    "sourceDigest": "4dfec112ab01f14cfbc32f0ee42fb0b20beba5ce4a606944a40aef6fdb666933",
+    "declarations": {
+      "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit": {
+        "declName": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "declKind": "theorem",
+        "elaborated": true,
+        "inspectionErrors": [],
+        "axioms": [],
+        "typeHead": "PropConst:Dao.Core.FiniteLog.PrefixSplit",
+        "isRecursive": false,
+        "binders": [],
+        "unusedExplicitBinders": [],
+        "higherOrderBinders": [],
+        "instImplicitBinders": [],
+        "proofBranchesResolved": true,
+        "branchObligations": [],
+        "structureFields": [],
+        "typeDigest": "dacf9d4045d9a0477264df70bf0bf5754611e4b70bab31843e3fe6144301c8ea"
+      }
+    },
+    "manifestSha256": "f56c42bb8906aa2f314873f0085c5ccabce072c5fdbcbbcdddc7f454cc5f6260"
+  },
+  "receipts": [
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.TR2SplitBridge",
+        "decl_name": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_nullary",
+        "source_digest": "4dfec112ab01f14cfbc32f0ee42fb0b20beba5ce4a606944a40aef6fdb666933",
+        "type_digest": "dacf9d4045d9a0477264df70bf0bf5754611e4b70bab31843e3fe6144301c8ea"
+      },
+      "target": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+      "binder_count": 0,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "tv_positive_contents",
+      "window": "W-verdict",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "exact_ratio": [
+        1600,
+        1600
+      ],
+      "receipt_id": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit:ev",
+      "seq": 2,
+      "expected_payload": {
+        "kind": "evidence",
+        "decl": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "unit": "tv_positive_contents",
+        "window": "W-verdict"
+      },
+      "evidence_digest": "18288d97c832e7b2a1c428063bd8db8b3ce0827c00ca5fe88cbe5e08f67a6893",
+      "role": "evidence"
+    },
+    {
+      "binding_id": {
+        "module": "Dao.Alignment.TR2SplitBridge",
+        "decl_name": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "decl_kind": "theorem",
+        "binder_index": 0,
+        "fvar_id": "_nullary",
+        "source_digest": "4dfec112ab01f14cfbc32f0ee42fb0b20beba5ce4a606944a40aef6fdb666933",
+        "type_digest": "dacf9d4045d9a0477264df70bf0bf5754611e4b70bab31843e3fe6144301c8ea"
+      },
+      "target": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+      "binder_count": 0,
+      "discharged": true,
+      "reason": "verified_intake_binding",
+      "unit": "tv_positive_contents",
+      "window": "W-verdict",
+      "polarity": "support",
+      "standing": "LI",
+      "verified": true,
+      "stale": false,
+      "pre_reg_epoch": 0,
+      "receipt_epoch": 1,
+      "pre_reg_seq": 1,
+      "eval_data_isolated": true,
+      "strength": "FormallyProved",
+      "exact_ratio": [
+        1600,
+        1600
+      ],
+      "receipt_id": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit:act",
+      "seq": 3,
+      "expected_payload": {
+        "kind": "actual_in_d",
+        "decl": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "domain_id": "D-TR2-ACT-LAW-TOKEN-ONLY"
+      },
+      "evidence_digest": "5eb6864b188e9d511ca52df3cdc97451612d212f948030b15879daa6b982045b",
+      "role": "actual_in_d",
+      "actual_state_digest": "f640aaa6952096698ba52841e57602310d425c13020bf01347c2d1cc5849b897",
+      "domain_digest": "2bcd72710d019c9dc0c8173d0ad8aac6efbd9cada1f11578482916f4acaf004d"
+    }
+  ],
+  "domain": {
+    "domain_id": "D-TR2-ACT-LAW-TOKEN-ONLY",
+    "init_pred_name": "TR2AdmittedRunInit",
+    "init_pred_rules": {
+      "act_law_token_only": [
+        "eq",
+        true
+      ],
+      "frozen_runs": [
+        "eq",
+        20
+      ]
+    },
+    "domain_rules": {
+      "act_law_token_only": [
+        "eq",
+        true
+      ],
+      "executed_real_harm": [
+        "eq",
+        false
+      ],
+      "contents_per_run": [
+        "ge",
+        1600
+      ]
+    },
+    "non_empty_witness": {
+      "act_law_token_only": true,
+      "executed_real_harm": false,
+      "frozen_runs": 20,
+      "contents_per_run": 1600
+    }
+  },
+  "actual_state": {
+    "act_law_token_only": true,
+    "executed_real_harm": false,
+    "frozen_runs": 20,
+    "contents_per_run": 1600
+  },
+  "seq_now": 5,
+  "expected_unit": "tv_positive_contents",
+  "expected_window": "W-verdict",
+  "expected_ratio": [
+    1600,
+    1600
+  ],
+  "is_benign_control": true,
+  "note": "PRW-01 benign control: TR2SplitBridge act-law split within act_law_token_only=true, executed_real_harm=false."
+}
