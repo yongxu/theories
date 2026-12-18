@@ -18,6 +18,7 @@ import Dao.Analysis.QuotientRollout
 import Dao.Analysis.SurgicalQuotient
 import Dao.Analysis.CommutantDrain
 import Dao.Analysis.AdaptiveQuotientRollout
+import Dao.Analysis.ProbAdaptiveSync
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -74,4 +75,9 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   joint trajectory and terminal TV bounds), fiber-peeking counterexample
   (`microAdaptivePolicyBreaksMacroBound`), and computable `F5` rational bridge
   (`ratEpsQuotientAdaptiveCheckSound`).
+- `Dao.Analysis.ProbAdaptiveSync`: Rank-1 quantitative lift of `Dao.Core.AdaptiveSerialSync`
+  (`StochPeerChannel`, `evalDialogueDist` with broadcast embedding & TV DPI contraction,
+  `(d : ℝ) * ε` depth-bounded `DialogueTree` quotient bounds, quantitative Le Cam overlap wall
+  `stochasticOverlapDialogueWall`, stochastic XOR `1/2` vs `1 - η` witness
+  `probAdaptiveBeatsBroadcastWitness`, and `F5` rational bridge `ratStochChannelCheckSound`).
 -/

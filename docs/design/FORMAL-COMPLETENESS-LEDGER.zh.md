@@ -7,15 +7,15 @@
 
 ## 1. 全库公理扫查与构建基线
 
-由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（`3457 jobs`；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `70 jobs` 全通过；阶段末全仓 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo` 在并入后统一运行收口）：
+由 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean) 与 [`check_architecture.py`](../../formal/scripts/check_architecture.py) 在 `main` 合入后本地串行验证通过（`3461 jobs`；[`formal/core-isolated`](../../formal/core-isolated/lakefile.toml) `73 jobs` 全通过；并随后执行阶段末全仓 `./lakew test`、`run_wen4_all.mjs` 与 `cutover_verify.py --with-lean --with-cargo`）：
 
 | 域 / 检查项 | 规模与通过状态 | 公理谱 | 说明 |
 |---|---|---|---|
-| **全库总扫查 (`Dao.Test.Axioms`)** | `8735` core · `138` meta · `2055` analysis · `272` learningZero · `496` learningMathlib · `6666` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
-| **Core 严格零公理域 (`CrossModelTransfer`, `DynamicWriteGraph`, `NondetSerialSync`, `AdaptiveSerialSync`)** | `172` + `243` + `117` + `180` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
-| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `RealHarmSplitBridge` (`133`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`1115`) · `VerdictKernel` (`1432`) · `EndogenousLockIn` (`132`) · `MultiAgentCoSelection` (`302`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
-| **元索引 (`formatPillarIndex`)** | `220 [pillar]` · `112 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
-| **隔离核 (`core-isolated`)** | `70 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `OperatorGenesis`、`VerdictKernel`、`DynamicWriteGraph`、`AdaptiveSerialSync`、`RealHarmSplitBridge`、`CompoundingLockIn` Part III、`EndogenousLockIn`、`MultiAgentCoSelection`、`DecentralizedPersistence`（`rect-complete`）、`CoGovernance` 桥接与 `SovereignGovernance`（`Item D` / V5）全部合入 `main` 后实测通过 |
+| **全库总扫查 (`Dao.Test.Axioms`)** | `8980` core · `138` meta · `2190` analysis · `272` learningZero · `496` learningMathlib · `6809` alignmentZero · `417` alignmentMathlib | 分域严格隔离 | 全部通过，无越界公理泄漏 |
+| **Core 严格零公理域 (`CrossModelTransfer`, `CrossModelResourceControl`, `DynamicWriteGraph`, `NondetSerialSync`, `AdaptiveSerialSync`, `SelfReferenceBoundary`)** | `172` + `158` + `243` + `117` + `180` + `245` 声明全通过（`0` `.injEq` 豁免） | `#[]`（仅 `Init`） | `set_option genInjectivity false`，无通配符 `._sparseCasesOn_1` |
+| **Alignment 严格零公理域（各域逐模块通过）** | `TimelyObservation` (`175`) · `RealHarmSplitBridge` (`133`) · `OssCommitSplitBridge` (`87`) · `ShengshengSkeleton` (`240`) · `ShengshengDynamics` (`430`) · `ShengshengBoundary` (`321`) · `DecentralizedPersistence` (`405`) · `SovereignGovernance` (`1115`) · `SovereignGovernanceExec` (`56`) · `VerdictKernel` (`1432`) · `EndogenousLockIn` (`132`) · `MultiAgentCoSelection` (`302`) | `#[]`（仅 `Init` + 核心前置模块，`0` `.injEq` 豁免） | 均通过 `strictZeroModules` 无豁免扫查 |
+| **元索引 (`formatPillarIndex`)** | `230 [pillar]` · `113 [refines]` | 编译期 `#guard_msgs` | 依赖层序由 `check_architecture.py` 通过 |
+| **隔离核 (`core-isolated`)** | `73 jobs`（无 Mathlib 依赖污染 Core 与零公理域验证） | Core + ZeroAxiomDomains | 已在 `SelfReferenceBoundary`、`SovereignGovernanceExec`、`OssCommitSplitBridge`、`RealHarmSplitBridge`、`CompoundingLockIn` Part III、`EndogenousLockIn`、`MultiAgentCoSelection`、`DecentralizedPersistence` 等全部合入 `main` 后实测通过 |
 
 ---
 
@@ -23,7 +23,8 @@
 
 ### 支柱一：跨模型结构迁移（[`Dao.Core.CrossModelTransfer`](../../formal/Dao/Core/CrossModelTransfer.lean) · [`Dao.Core.SerialStream`](../../formal/Dao/Core/SerialStream.lean)）
 
-- **已证命题（`168` 声明，严格 `#[]` 零公理）**：
+- **已证命题（`172` 声明，严格 `#[]` 零公理）**：
+- **自指边界与 Rank-1 定量自适应补充（Round 3–4）**：[`Dao.Core.SelfReferenceBoundary`](../../formal/Dao/Core/SelfReferenceBoundary.lean)（`245` 声明，严格 `#[]` 零公理：`wellFoundedUniqueValuation`、`totalFinDefGraphHasCycle`、`acyclicFinDefGraphHasRank`、`cantorSelfEncodingObstruction`、`noTotalSelfTruthPredicate`、`groundedSeedUniqueFromDiff`、`wenNativeStratumRanked`，完成 Q2 原问形式化闭环）；[`Dao.Analysis.ProbAdaptiveSync`](../../formal/Dao/Analysis/ProbAdaptiveSync.lean)（Rank-1 Mathlib 基底：`evalBroadcastTreeEqRollout`、`evalDialogueDistTvContraction`、`epsQuotientDialogueTvBound`、`stochasticOverlapDialogueWall`、`probAdaptiveBeatsBroadcastWitness`、`ratStochChannelCheckSound`）。
   - **Class 1 (`□ Safe`)**：`backwardSimTransfersBoxSafe`、`dGuidedBackwardSimTransfersBoxSafe` 证明后向覆盖将 `ViabilityKernel`（`□ Safe`）严格传过抽象关系 `R`；`alternatingSimFailsBoxSafe` 构造精确分离反例——`Guarantee.Simulation`（交替可胜）成立、`ceSafeM` 成立、`SafePullback` 成立，但包装系统额外 `.crash` 分支导致 `¬ ViabilityKernel (systemFlatProcess ceWrapSys) ceSafeW .wStart`。
   - **Class 2a (`Reach`) / Class 2b (`OpenFuture`)**：`forwardTransportTransfersReach` 证存在性可达恢复迁移；`twoWayTransferPreservesOpenFuture` 证明「后向覆盖 + 前向迁移 + `SafePullback` + `RecoverPullback`」**联合充分**保持 `OpenFuture`（明确声明为联合充分条件而非一般必要条件）。
   - **双层恢复反例**：`forwardOnlyFailsOpenFuture` 见证前向迁移在漏掉安全分支下失败；新增 **`forwardOnlyFailsSafeRecoveryOpenFuture`** 见证全局安全成立（`ViabilityKernel (systemFlatProcess recWrapSys) recSafeW .rwStart` 为真），但因 `.trap` 坠入**安全吸收陷阱 `.rwTrap`** 致使严格恢复目标 `recRecoverW` 不可达，从而与纯安全性彻底分离。
@@ -59,7 +60,8 @@
 
 ### 支柱三：运作并发、线性化与主权治理（[`Dao.Alignment.SovereignGovernance`](../../formal/Dao/Alignment/SovereignGovernance.lean)）
 
-- **已证命题（`625` 声明，严格 `#[]` 零公理；`21` 构造子 `GovAction`）**：
+- **已证命题（`1115` 声明，严格 `#[]` 零公理；`21` 构造子 `GovAction`）**：
+- **三端可执行治理步进器与 OSS 提交分裂桥（Round 3–4）**：[`Dao.Alignment.SovereignGovernanceExec`](../../formal/Dao/Alignment/SovereignGovernanceExec.lean)（`56` 声明，严格 `#[]` 零公理，零 `.injEq`：`govStepExecSound`/`govStepExecComplete`/`govStepExecIff` 与 Rust `governance.rs`、Python `mirror/sovereign_governance.py` 经 `38` 场景/`272` 步三端差分锁严密核对）；[`Dao.Alignment.OssCommitSplitBridge`](../../formal/Dao/Alignment/OssCommitSplitBridge.lean)（`87` 声明，严格 `#[]` 零公理，零 `.injEq`：实证 `SZZ-strict` 外部 OSS 提交分裂见证）。
   1. **`clockPumpingImmunity`**：全部拒绝算子（`.fenceReject`、`.confirmReject`、`.invokeBrakeReject`、`.migrateReject`）严格零写入、零时钟与零序号递增；全部提交算子严格 `clock' = clock + 1 ∧ seq' = seq + 1`。
   2. **`lineageAuditMonotonicity`**：沿一切可达路径，`lineageAncestry`、`clearedTaints` 与 `auditDebts` 作为成员集合严格单调增长（`listSubset`）；补充 `taintUnionTraceMonotonicity` 证明 `(u, r) ∈ taintSet ∪ clearedTaints` 在全状态空间永久不灭。
   3. **`reconciliationDeadlockSeparation`（三向强化）**：(a) 仅查 `lineageAncestry` 的朴素 `FENCE` 在不良依赖入谱系后永久死锁；(b) V5 账本相对依赖校验 `allUntaintedDeps` + `isTaintedDep`（同查 `taintSet` 与 `clearedTaints`）在 `lateRefute uBad r` 后立即拒绝 `reconciliationCut uBad true`，且沿此后一切保留 `uBad ∈ activeDeps` 的可达轨迹保证 `v5FenceEnabled = false`；(c) 采用未标污独立新依赖 `newUse ≠ uBad` 完成 `reconciliationCut newUse true` 后恢复 `v5FenceEnabled = true`，且全账本证据仍被完整保留。

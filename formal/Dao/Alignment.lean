@@ -2,6 +2,7 @@ import Dao.Alignment.CoAlignment
 import Dao.Alignment.BrakeReview
 import Dao.Alignment.TR2SplitBridge
 import Dao.Alignment.RealHarmSplitBridge
+import Dao.Alignment.OssCommitSplitBridge
 import Dao.Alignment.CompoundingLockIn
 import Dao.Alignment.EndogenousLockIn
 import Dao.Alignment.MultiAgentCoSelection
@@ -18,16 +19,18 @@ import Dao.Alignment.ShengshengDynamics
 import Dao.Alignment.ShengshengBoundary
 import Dao.Alignment.DecentralizedPersistence
 import Dao.Alignment.SovereignGovernance
+import Dao.Alignment.SovereignGovernanceExec
 import Dao.Alignment.VerdictKernel
 
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all twenty-one `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all twenty-three `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
 - `Dao.Alignment.RealHarmSplitBridge` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation` ONLY, zero `.injEq` `propext`: complete 120-row frozen `AD1` GPT-4o banking real-harm `W1` three-fiber split/one-sided completeness bridge and `TimelyObservation` pre-cut probe resolution iff)
+- `Dao.Alignment.OssCommitSplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY, zero `.injEq` `propext`: external OSS `SZZ-strict` 16-commit `W0`/`W1` `PrefixSplit` + `splitPassesBad` witnesses and `W2` `ExactPrefixCert` under honest SZZ attribution stratification)
 - `Dao.Alignment.CompoundingLockIn` (`0`-axiom `Init` + `Dao.Core.*` ONLY: `Q4` win-to-compute compounding lock-in formation from strictly unlocked initial states with exact closed-form hitting round, visible-defect lock-in vs. defect-gated/decoupled reversibility dichotomy, Part III delayed-gating/diminishing-returns/exit-reversion sticky-band refinements; `Q5` aggregate-savings monitor blindness to bearer-agency loss via `FiniteLog.splitPassesBad`, exact bearer revision deadline, and `独 ⊭` evaluative independence via `Dao.Core.Boundaries`)
 - `Dao.Alignment.EndogenousLockIn` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CompoundingLockIn` ONLY, zero `.injEq` `propext`: `Q4` symmetric-start endogenous trial-budget formation vs. high-noise/saturated dissolution, embedding into `CompoundingLockIn`, and `FiniteLog.splitPassesBad` win-count blindness)
 - `Dao.Alignment.MultiAgentCoSelection` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,DecentralizedPersistence}` ONLY, zero `.injEq` `propext`: `Q10` two-body faithful local amplification breach vs. bounded co-alignment & `独 ⊭`, `Q13` symmetric disagreement invariance vs. non-dominant rotating-order consensus, and `Q15` stationary uniformity vs. non-stationary harmony separation)
@@ -44,5 +47,6 @@ Umbrella barrel re-exporting all twenty-one `Dao.Alignment.*` modules:
 - `Dao.Alignment.ShengshengBoundary` (`0`-axiom `Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `.injEq` `propext`: cross-half theorems uniting Half I & Half II — `W_R` reductions, `upstreamCut` & `Handoff` extensional transport, required-trace & conjunctive loss obstructions, `B_n^G → B_n^{W_R}` with matched 2-channel counterfactual, `uniformStoppingCompatibilityIff`, `shockMovesDecisionBeforeSurvey`, and `erosionRefutesTimelyCorrection`)
 - `Dao.Alignment.DecentralizedPersistence` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.ShengshengSkeleton` ONLY, zero `.injEq` `propext`: dynamic decentralized persistent compatibility `W_R^decent`, `W_R^decent ⊆ W_R`, `CommonObs` equivalence, and 3-way separation witness `W_R ∧ StaticRectStep0 ∧ ¬ W_R^decent`)
 - `Dao.Alignment.SovereignGovernance` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{BrakeReview,ShengshengSkeleton}` ONLY, zero `.injEq` `propext`: clock-pumping immunity, ledger monotonicity, `reconciliationDeadlockSeparation`, unconditional/fair-clock `sunsetRelease`, `humanSovereigntyBoundary`, `migrateConservation`, `linearizationIntegrity`, `dueFloor` obstruction, `②-a` positive transitive `depRegistry`, and `②-b` attempt-ID freshness & anti-replay receipt binding)
+- `Dao.Alignment.SovereignGovernanceExec` (`0`-axiom `Init` + `Dao.Alignment.SovereignGovernance` ONLY, zero `.injEq` `propext`: executable deterministic stepper `govStepExec` covering all 21 `GovAction` constructors and constructive equivalence proofs `govStepExecSound`, `govStepExecComplete`, `govStepExecIff`)
 - `Dao.Alignment.VerdictKernel` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.Refinement` ONLY, zero `.injEq` `propext`: exact bit-for-bit formalization of all 17 `daoli-verdict-wasm` scalar rules, `evalCutBitmask` fixed-point convergence & `AirGapCut` iff completeness, three-way parity, full `evalVerdict` 4-cut coherence, and constructive golden vectors)
 -/
