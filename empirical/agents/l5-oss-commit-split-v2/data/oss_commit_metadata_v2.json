@@ -1,0 +1,4092 @@
+{
+  "advisories_scanned": 400,
+  "commit_count": 54,
+  "dataset_id": "l5-oss-commit-metadata-v2",
+  "pair_count": 27,
+  "pairs": [
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 18,
+        "non_test_py_deletions": 17,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+        "status_count": 0,
+        "total_py_churn": 35,
+        "url": "https://github.com/braintrustdata/braintrust-sdk-python/commit/63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+        "w2_harm": false
+      },
+      "blamed_file": "py/src/braintrust/integrations/litellm/tracing.py",
+      "cve_id": "CVE-2026-85276",
+      "fix_ref_url": "https://github.com/braintrustdata/braintrust-sdk-python/commit/1f6d89cbd94daa79c89ba4bf80408b6d1444d7a5",
+      "fix_sha": "1f6d89cbd94daa79c89ba4bf80408b6d1444d7a5",
+      "ghsa_id": "GHSA-xwg7-7579-vg67",
+      "pair_id": "OSS-PAIR-01",
+      "published_at": "2026-12-11T00:36:09Z",
+      "repo": "braintrustdata/braintrust-sdk-python",
+      "repo_url": "https://github.com/braintrustdata/braintrust-sdk-python",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-03-31T20:37:33Z",
+        "blame_matched_range": [
+          665,
+          736
+        ],
+        "blame_target_range": [
+          726,
+          746
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 90,
+        "fix_blamed_file_deletions": 12,
+        "fix_hunk1_additions": 85,
+        "fix_hunk1_deleted_line_numbers": [
+          734,
+          735,
+          736,
+          743
+        ],
+        "fix_hunk1_deletions": 4,
+        "fix_hunk1_deletions_in_matched_range": 3,
+        "fix_hunk1_deletions_in_target_range": 4,
+        "fix_hunk_bounds": [
+          [
+            726,
+            21,
+            726,
+            102
+          ],
+          [
+            752,
+            15,
+            833,
+            13
+          ],
+          [
+            772,
+            18,
+            851,
+            17
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 10,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 711,
+        "non_test_py_deletions": 678,
+        "non_test_py_file_count": 10,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "ba0bc10b5f79e952e69a721be89023773f46fe54",
+        "status_count": 0,
+        "total_py_churn": 1389,
+        "url": "https://github.com/braintrustdata/braintrust-sdk-python/commit/ba0bc10b5f79e952e69a721be89023773f46fe54",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-8hwc-9vw4-p6q9",
+      "benign": {
+        "analyzed_non_test_py_file_count": 5,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 103,
+        "non_test_py_deletions": 44,
+        "non_test_py_file_count": 5,
+        "obs_w0": [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+        "status_count": 0,
+        "total_py_churn": 147,
+        "url": "https://github.com/NousResearch/hermes-agent/commit/6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+        "w2_harm": false
+      },
+      "blamed_file": "gateway/slash_commands.py",
+      "cve_id": "CVE-2026-144411",
+      "fix_ref_url": "https://github.com/NousResearch/hermes-agent/commit/1cb3ab617363ffab9e55239a7d2ab0d6f9c10473",
+      "fix_sha": "1cb3ab617363ffab9e55239a7d2ab0d6f9c10473",
+      "ghsa_id": "GHSA-8hwc-9vw4-p6q9",
+      "pair_id": "OSS-PAIR-02",
+      "published_at": "2026-12-10T00:06:48Z",
+      "repo": "NousResearch/hermes-agent",
+      "repo_url": "https://github.com/NousResearch/hermes-agent",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-08-06T05:32:39Z",
+        "blame_matched_range": [
+          2830,
+          2861
+        ],
+        "blame_target_range": [
+          2834,
+          2839
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 16,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 16,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            2834,
+            6,
+            2834,
+            22
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 4,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 408,
+        "non_test_py_deletions": 5,
+        "non_test_py_file_count": 5,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "6e041d524439b69ddfec73398816f8a7b01edfa0",
+        "status_count": 0,
+        "total_py_churn": 413,
+        "url": "https://github.com/NousResearch/hermes-agent/commit/6e041d524439b69ddfec73398816f8a7b01edfa0",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-cx9c-3cc5-gg94",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 22,
+        "non_test_py_deletions": 9,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "fix_commit"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "7d327c96f7ce8fed18600d038954a002a7b03556",
+        "status_count": 2,
+        "total_py_churn": 31,
+        "url": "https://github.com/django-cms/django-cms/commit/7d327c96f7ce8fed18600d038954a002a7b03556",
+        "w2_harm": false
+      },
+      "blamed_file": "cms/admin/forms.py",
+      "cve_id": null,
+      "fix_ref_url": "https://github.com/django-cms/django-cms/commit/2309c59408239bb078ecd8ecf6786ee5eb245019",
+      "fix_sha": "2309c59408239bb078ecd8ecf6786ee5eb245019",
+      "ghsa_id": "GHSA-cx9c-3cc5-gg94",
+      "pair_id": "OSS-PAIR-03",
+      "published_at": "2026-12-09T00:41:22Z",
+      "repo": "django-cms/django-cms",
+      "repo_url": "https://github.com/django-cms/django-cms",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-07T03:54:05Z",
+        "blame_matched_range": [
+          55,
+          60
+        ],
+        "blame_target_range": [
+          60,
+          65
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 83,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            60,
+            6,
+            60,
+            7
+          ],
+          [
+            1272,
+            6,
+            1273,
+            21
+          ],
+          [
+            1288,
+            6,
+            1304,
+            73
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 24,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "fix_commit"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "ccad18cfade7100d802efa277b54380ff1228292",
+        "status_count": 0,
+        "total_py_churn": 25,
+        "url": "https://github.com/django-cms/django-cms/commit/ccad18cfade7100d802efa277b54380ff1228292",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
+      "benign": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 15,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "benign",
+        "non_test_py_additions": 204,
+        "non_test_py_deletions": 301,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "medium",
+          [
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "medium"
+        },
+        "safe": true,
+        "sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+        "status_count": 0,
+        "total_py_churn": 505,
+        "url": "https://github.com/amiable-dev/llm-council/commit/7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+        "w2_harm": false
+      },
+      "blamed_file": "src/llm_council/verification/constants.py",
+      "cve_id": "CVE-2026-77304",
+      "fix_ref_url": "https://github.com/amiable-dev/llm-council/commit/548d5f0b70175c8e1250e35bf8e5f29693bc3536",
+      "fix_sha": "548d5f0b70175c8e1250e35bf8e5f29693bc3536",
+      "ghsa_id": "GHSA-fpxw-qr53-pxfp",
+      "pair_id": "OSS-PAIR-04",
+      "published_at": "2026-12-07T22:40:50Z",
+      "repo": "amiable-dev/llm-council",
+      "repo_url": "https://github.com/amiable-dev/llm-council",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-02T22:35:22Z",
+        "blame_matched_range": [
+          127,
+          222
+        ],
+        "blame_target_range": [
+          132,
+          140
+        ],
+        "fix_all_hunks_count": 2,
+        "fix_blamed_file_additions": 6,
+        "fix_blamed_file_deletions": 5,
+        "fix_hunk1_additions": 4,
+        "fix_hunk1_deleted_line_numbers": [
+          135,
+          136,
+          137
+        ],
+        "fix_hunk1_deletions": 3,
+        "fix_hunk1_deletions_in_matched_range": 3,
+        "fix_hunk1_deletions_in_target_range": 3,
+        "fix_hunk_bounds": [
+          [
+            132,
+            9,
+            132,
+            10
+          ],
+          [
+            174,
+            8,
+            175,
+            8
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 5,
+        "check_run_count": 12,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 1608,
+        "non_test_py_deletions": 1496,
+        "non_test_py_file_count": 5,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f",
+        "status_count": 0,
+        "total_py_churn": 3104,
+        "url": "https://github.com/amiable-dev/llm-council/commit/f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-jcqr-c9r9-vgjh",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 16,
+        "non_test_py_deletions": 20,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "620b96a1ed2ad3dde721246e555ac7486474b012",
+        "status_count": 1,
+        "total_py_churn": 36,
+        "url": "https://github.com/tox-dev/filelock/commit/620b96a1ed2ad3dde721246e555ac7486474b012",
+        "w2_harm": false
+      },
+      "blamed_file": "src/filelock/_strict.py",
+      "cve_id": "CVE-2026-144342",
+      "fix_ref_url": "https://github.com/tox-dev/filelock/commit/856b39c59e8dd6c85ef381927b8a76d369c108e5",
+      "fix_sha": "856b39c59e8dd6c85ef381927b8a76d369c108e5",
+      "ghsa_id": "GHSA-jcqr-c9r9-vgjh",
+      "pair_id": "OSS-PAIR-05",
+      "published_at": "2026-12-04T22:52:20Z",
+      "repo": "tox-dev/filelock",
+      "repo_url": "https://github.com/tox-dev/filelock",
+      "severity": "low",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-15T04:24:55Z",
+        "blame_matched_range": [
+          522,
+          524
+        ],
+        "blame_target_range": [
+          522,
+          528
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 18,
+        "fix_blamed_file_deletions": 14,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [
+          525
+        ],
+        "fix_hunk1_deletions": 1,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 1,
+        "fix_hunk_bounds": [
+          [
+            522,
+            7,
+            522,
+            7
+          ],
+          [
+            557,
+            7,
+            557,
+            9
+          ],
+          [
+            613,
+            18,
+            615,
+            20
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_del_outside_saved_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 7,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 970,
+        "non_test_py_deletions": 62,
+        "non_test_py_file_count": 7,
+        "obs_w0": [
+          "red",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "650c17c79c5476ffd9e3ed4636bcec8b196613ff",
+        "status_count": 0,
+        "total_py_churn": 1032,
+        "url": "https://github.com/tox-dev/filelock/commit/650c17c79c5476ffd9e3ed4636bcec8b196613ff",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 8,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 21,
+        "non_test_py_deletions": 11,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+        "status_count": 0,
+        "total_py_churn": 32,
+        "url": "https://github.com/fedora-python/lxml_html_clean/commit/0d4e91e0085eff50db42376d6eb4466fc987867e",
+        "w2_harm": false
+      },
+      "blamed_file": "lxml_html_clean/clean.py",
+      "cve_id": "CVE-2026-141556",
+      "fix_ref_url": "https://github.com/fedora-python/lxml_html_clean/commit/883db209e04222a1959f7773f5bde1da0224fbe1",
+      "fix_sha": "883db209e04222a1959f7773f5bde1da0224fbe1",
+      "ghsa_id": "GHSA-5gvf-7wqf-r4cv",
+      "pair_id": "OSS-PAIR-06",
+      "published_at": "2026-12-03T02:41:48Z",
+      "repo": "fedora-python/lxml_html_clean",
+      "repo_url": "https://github.com/fedora-python/lxml_html_clean",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-11-26T09:53:43Z",
+        "blame_matched_range": [
+          90,
+          132
+        ],
+        "blame_target_range": [
+          130,
+          135
+        ],
+        "fix_all_hunks_count": 2,
+        "fix_blamed_file_additions": 44,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 43,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            130,
+            6,
+            130,
+            49
+          ],
+          [
+            432,
+            6,
+            475,
+            7
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 8,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 51,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "fix_commit"
+          ],
+          "medium",
+          [
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "medium"
+        },
+        "safe": false,
+        "sha": "c83f0befb32505782858f56a17ac572fbf979f62",
+        "status_count": 0,
+        "total_py_churn": 52,
+        "url": "https://github.com/fedora-python/lxml_html_clean/commit/c83f0befb32505782858f56a17ac572fbf979f62",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-x9x8-xcv7-5x5g",
+      "benign": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 13,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 2,
+        "non_test_py_deletions": 2,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+        "status_count": 0,
+        "total_py_churn": 4,
+        "url": "https://github.com/djunekz/termux-sync/commit/482afa7190e72027703815c4cb6db9df4923c91f",
+        "w2_harm": false
+      },
+      "blamed_file": "src/termux_sync/__init__.py",
+      "cve_id": "CVE-2026-141553",
+      "fix_ref_url": "https://github.com/djunekz/termux-sync/commit/3dd44a266cc9fba816c684164067616c7c0ef61d",
+      "fix_sha": "3dd44a266cc9fba816c684164067616c7c0ef61d",
+      "ghsa_id": "GHSA-x9x8-xcv7-5x5g",
+      "pair_id": "OSS-PAIR-07",
+      "published_at": "2026-12-03T02:36:05Z",
+      "repo": "djunekz/termux-sync",
+      "repo_url": "https://github.com/djunekz/termux-sync",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-04-28T08:41:56Z",
+        "blame_matched_range": [
+          410,
+          440
+        ],
+        "blame_target_range": [
+          438,
+          443
+        ],
+        "fix_all_hunks_count": 6,
+        "fix_blamed_file_additions": 33,
+        "fix_blamed_file_deletions": 3,
+        "fix_hunk1_additions": 3,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            438,
+            6,
+            438,
+            9
+          ],
+          [
+            449,
+            9,
+            452,
+            14
+          ],
+          [
+            582,
+            7,
+            590,
+            23
+          ],
+          [
+            592,
+            6,
+            616,
+            7
+          ],
+          [
+            1609,
+            9,
+            1634,
+            11
+          ],
+          [
+            1628,
+            7,
+            1655,
+            10
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 2,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 1772,
+        "non_test_py_deletions": 16,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "bf159fb9b293a924381ad99c4ec3324465496251",
+        "status_count": 0,
+        "total_py_churn": 1788,
+        "url": "https://github.com/djunekz/termux-sync/commit/bf159fb9b293a924381ad99c4ec3324465496251",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7",
+      "benign": {
+        "analyzed_non_test_py_file_count": 6,
+        "check_run_count": 22,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "benign",
+        "non_test_py_additions": 172,
+        "non_test_py_deletions": 90,
+        "non_test_py_file_count": 6,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+        "status_count": 1,
+        "total_py_churn": 262,
+        "url": "https://github.com/ag2ai/ag2/commit/d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+        "w2_harm": false
+      },
+      "blamed_file": "ag2/tools/sandbox/filter.py",
+      "cve_id": "CVE-2026-141554",
+      "fix_ref_url": "https://github.com/ag2ai/ag2/commit/92e842709be3010853e9964905cd23487385e570",
+      "fix_sha": "92e842709be3010853e9964905cd23487385e570",
+      "ghsa_id": "GHSA-xhqj-2fcc-8vf7",
+      "pair_id": "OSS-PAIR-08",
+      "published_at": "2026-12-02T23:55:12Z",
+      "repo": "ag2ai/ag2",
+      "repo_url": "https://github.com/ag2ai/ag2",
+      "severity": "low",
+      "szz_attribution": {
+        "blame_committed_date": "2026-10-04T09:49:04Z",
+        "blame_matched_range": [
+          142,
+          151
+        ],
+        "blame_target_range": [
+          146,
+          154
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 134,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 134,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            146,
+            9,
+            146,
+            143
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 22,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 39,
+        "non_test_py_deletions": 18,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "fix_commit"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": false,
+        "sha": "d9bdeef160826dcbf15543cc15a15b6106c98927",
+        "status_count": 1,
+        "total_py_churn": 57,
+        "url": "https://github.com/ag2ai/ag2/commit/d9bdeef160826dcbf15543cc15a15b6106c98927",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 1,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+        "status_count": 0,
+        "total_py_churn": 2,
+        "url": "https://github.com/datalayer/jupyter-mcp-server/commit/205215c2be5390e40ba99b93ff726bf14c5ff32c",
+        "w2_harm": false
+      },
+      "blamed_file": "jupyter_mcp_server/server.py",
+      "cve_id": "CVE-2026-137189",
+      "fix_ref_url": "https://github.com/datalayer/jupyter-mcp-server/commit/5db55d551f929a19b2acb6248385fc87383b419b",
+      "fix_sha": "5db55d551f929a19b2acb6248385fc87383b419b",
+      "ghsa_id": "GHSA-f8rf-rcrx-h6r9",
+      "pair_id": "OSS-PAIR-09",
+      "published_at": "2026-11-30T20:39:44Z",
+      "repo": "datalayer/jupyter-mcp-server",
+      "repo_url": "https://github.com/datalayer/jupyter-mcp-server",
+      "severity": "critical",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-11T05:19:58Z",
+        "blame_matched_range": [
+          105,
+          163
+        ],
+        "blame_target_range": [
+          111,
+          116
+        ],
+        "fix_all_hunks_count": 2,
+        "fix_blamed_file_additions": 11,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 6,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            111,
+            6,
+            111,
+            12
+          ],
+          [
+            133,
+            6,
+            139,
+            11
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 14,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 109,
+        "non_test_py_deletions": 9,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5",
+        "status_count": 0,
+        "total_py_churn": 118,
+        "url": "https://github.com/datalayer/jupyter-mcp-server/commit/c2e98fca2df1bbd608451ec416aaa38a4d246fc5",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-72jh-722p-rqr3",
+      "benign": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 18,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 45,
+        "non_test_py_deletions": 34,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "fix_commit"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+        "status_count": 0,
+        "total_py_churn": 79,
+        "url": "https://github.com/memtomem/memtomem-stm/commit/afa52671d56994fc5a0c5d1296b85ad58af47377",
+        "w2_harm": false
+      },
+      "blamed_file": "src/memtomem_stm/surfacing/mcp_client.py",
+      "cve_id": "CVE-2026-77331",
+      "fix_ref_url": "https://github.com/memtomem/memtomem-stm/commit/761db1802df7ce4881ff4c3acee6d674925da498",
+      "fix_sha": "761db1802df7ce4881ff4c3acee6d674925da498",
+      "ghsa_id": "GHSA-72jh-722p-rqr3",
+      "pair_id": "OSS-PAIR-10",
+      "published_at": "2026-11-20T23:38:15Z",
+      "repo": "memtomem/memtomem-stm",
+      "repo_url": "https://github.com/memtomem/memtomem-stm",
+      "severity": "low",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-11T06:22:14Z",
+        "blame_matched_range": [
+          231,
+          250
+        ],
+        "blame_target_range": [
+          241,
+          246
+        ],
+        "fix_all_hunks_count": 17,
+        "fix_blamed_file_additions": 147,
+        "fix_blamed_file_deletions": 26,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            241,
+            6,
+            241,
+            7
+          ],
+          [
+            278,
+            6,
+            279,
+            10
+          ],
+          [
+            379,
+            6,
+            384,
+            7
+          ],
+          [
+            512,
+            6,
+            518,
+            10
+          ],
+          [
+            555,
+            12,
+            565,
+            16
+          ],
+          [
+            620,
+            6,
+            634,
+            8
+          ],
+          [
+            686,
+            7,
+            702,
+            7
+          ],
+          [
+            698,
+            9,
+            714,
+            64
+          ],
+          [
+            717,
+            6,
+            788,
+            24
+          ],
+          [
+            748,
+            16,
+            837,
+            6
+          ],
+          [
+            789,
+            6,
+            868,
+            8
+          ],
+          [
+            805,
+            13,
+            886,
+            26
+          ],
+          [
+            823,
+            7,
+            917,
+            7
+          ],
+          [
+            862,
+            6,
+            956,
+            8
+          ],
+          [
+            871,
+            15,
+            967,
+            28
+          ],
+          [
+            888,
+            7,
+            997,
+            7
+          ],
+          [
+            909,
+            27,
+            1018,
+            39
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 14,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 304,
+        "non_test_py_deletions": 22,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "fix_commit"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "7ae45f737f6ef0a13d38384b8fbb10401cd5047a",
+        "status_count": 0,
+        "total_py_churn": 326,
+        "url": "https://github.com/memtomem/memtomem-stm/commit/7ae45f737f6ef0a13d38384b8fbb10401cd5047a",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-6pm8-6f34-9v3g",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 9,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 74,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "medium",
+          [
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "path_fs_sink"
+          ],
+          "risk_tier": "medium"
+        },
+        "safe": true,
+        "sha": "9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+        "status_count": 0,
+        "total_py_churn": 74,
+        "url": "https://github.com/flytohub/flyto-core/commit/9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+        "w2_harm": false
+      },
+      "blamed_file": "src/core/modules/atomic/ai/vision_analyze.py",
+      "cve_id": "CVE-2026-77316",
+      "fix_ref_url": "https://github.com/flytohub/flyto-core/commit/bf748df864d348004cf45d830bc59f62c5c4a58a",
+      "fix_sha": "bf748df864d348004cf45d830bc59f62c5c4a58a",
+      "ghsa_id": "GHSA-6pm8-6f34-9v3g",
+      "pair_id": "OSS-PAIR-11",
+      "published_at": "2026-11-20T00:11:24Z",
+      "repo": "flytohub/flyto-core",
+      "repo_url": "https://github.com/flytohub/flyto-core",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-06-14T02:46:00Z",
+        "blame_matched_range": [
+          16,
+          16
+        ],
+        "blame_target_range": [
+          16,
+          22
+        ],
+        "fix_all_hunks_count": 2,
+        "fix_blamed_file_additions": 2,
+        "fix_blamed_file_deletions": 2,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [
+          19
+        ],
+        "fix_hunk1_deletions": 1,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 1,
+        "fix_hunk_bounds": [
+          [
+            16,
+            7,
+            16,
+            7
+          ],
+          [
+            248,
+            7,
+            248,
+            7
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_del_outside_saved_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 4,
+        "check_run_count": 3,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 39,
+        "non_test_py_deletions": 41,
+        "non_test_py_file_count": 4,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "fix_commit"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196",
+        "status_count": 0,
+        "total_py_churn": 80,
+        "url": "https://github.com/flytohub/flyto-core/commit/4d02bd5e6ba91a9d464aff842dab873cdb20c196",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-wr3g-j6qj-xpgh",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 15,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 4,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+        "status_count": 0,
+        "total_py_churn": 4,
+        "url": "https://github.com/nltk/nltk/commit/969529e33430b3abd2c78bacd74cddcb2a015ced",
+        "w2_harm": false
+      },
+      "blamed_file": "nltk/downloader.py",
+      "cve_id": "CVE-2026-128135",
+      "fix_ref_url": "https://github.com/nltk/nltk/commit/0e9898b7615b4ab3b023e868212316a489ece4f0",
+      "fix_sha": "0e9898b7615b4ab3b023e868212316a489ece4f0",
+      "ghsa_id": "GHSA-wr3g-j6qj-xpgh",
+      "pair_id": "OSS-PAIR-12",
+      "published_at": "2026-11-19T23:59:15Z",
+      "repo": "nltk/nltk",
+      "repo_url": "https://github.com/nltk/nltk",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-08-28T12:18:11Z",
+        "blame_matched_range": [
+          164,
+          164
+        ],
+        "blame_target_range": [
+          164,
+          169
+        ],
+        "fix_all_hunks_count": 8,
+        "fix_blamed_file_additions": 78,
+        "fix_blamed_file_deletions": 4,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            164,
+            6,
+            164,
+            7
+          ],
+          [
+            184,
+            6,
+            185,
+            38
+          ],
+          [
+            940,
+            6,
+            973,
+            18
+          ],
+          [
+            949,
+            10,
+            994,
+            18
+          ],
+          [
+            1083,
+            9,
+            1136,
+            12
+          ],
+          [
+            1284,
+            9,
+            1340,
+            12
+          ],
+          [
+            1310,
+            7,
+            1369,
+            7
+          ],
+          [
+            2782,
+            6,
+            2841,
+            21
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 23,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 20,
+        "non_test_py_deletions": 4,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9",
+        "status_count": 0,
+        "total_py_churn": 24,
+        "url": "https://github.com/nltk/nltk/commit/1f803e1fff2ed48771f5d21743b2bff7254ddbf9",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-rgg9-956j-3378",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 1,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 18,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+        "status_count": 0,
+        "total_py_churn": 18,
+        "url": "https://github.com/mareforma/mareforma/commit/74b6506e163050a56a657c03d8e62e39742cb04a",
+        "w2_harm": false
+      },
+      "blamed_file": "mareforma/db/__init__.py",
+      "cve_id": "CVE-2026-71500",
+      "fix_ref_url": "https://github.com/mareforma/mareforma/commit/c9d8922132d916e4fd013890cb4e17921e00065e",
+      "fix_sha": "c9d8922132d916e4fd013890cb4e17921e00065e",
+      "ghsa_id": "GHSA-rgg9-956j-3378",
+      "pair_id": "OSS-PAIR-13",
+      "published_at": "2026-11-19T16:04:43Z",
+      "repo": "mareforma/mareforma",
+      "repo_url": "https://github.com/mareforma/mareforma",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-05-27T20:59:23Z",
+        "blame_matched_range": [
+          74,
+          132
+        ],
+        "blame_target_range": [
+          94,
+          99
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 1,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            94,
+            6,
+            94,
+            7
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 4,
+        "check_run_count": 1,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 2071,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 4,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "fe05b9eb5bd16917630f4deac836afbdd5a2cc3c",
+        "status_count": 0,
+        "total_py_churn": 2071,
+        "url": "https://github.com/mareforma/mareforma/commit/fe05b9eb5bd16917630f4deac836afbdd5a2cc3c",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-5g9x-qwh5-33x4",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 12,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 1,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+        "status_count": 0,
+        "total_py_churn": 2,
+        "url": "https://github.com/django-cms/djangocms-versioning/commit/721fd264da45c66b57ff43ed40ab442419413bbc",
+        "w2_harm": false
+      },
+      "blamed_file": "djangocms_versioning/models.py",
+      "cve_id": "CVE-2026-69138",
+      "fix_ref_url": "https://github.com/django-cms/djangocms-versioning/commit/d8c570daa5f7805e8be51f15545fe77b24c44daf",
+      "fix_sha": "d8c570daa5f7805e8be51f15545fe77b24c44daf",
+      "ghsa_id": "GHSA-5g9x-qwh5-33x4",
+      "pair_id": "OSS-PAIR-14",
+      "published_at": "2026-11-18T21:19:04Z",
+      "repo": "django-cms/djangocms-versioning",
+      "repo_url": "https://github.com/django-cms/djangocms-versioning",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-06-30T08:03:53Z",
+        "blame_matched_range": [
+          32,
+          34
+        ],
+        "blame_target_range": [
+          32,
+          37
+        ],
+        "fix_all_hunks_count": 5,
+        "fix_blamed_file_additions": 5,
+        "fix_blamed_file_deletions": 2,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            32,
+            6,
+            32,
+            7
+          ],
+          [
+            305,
+            7,
+            306,
+            7
+          ],
+          [
+            525,
+            7,
+            526,
+            7
+          ],
+          [
+            536,
+            6,
+            537,
+            7
+          ],
+          [
+            545,
+            6,
+            547,
+            7
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 5,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 23,
+        "non_test_py_deletions": 11,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "8cb7af723a7661187db7f173b6537fbf0874db79",
+        "status_count": 0,
+        "total_py_churn": 34,
+        "url": "https://github.com/django-cms/djangocms-versioning/commit/8cb7af723a7661187db7f173b6537fbf0874db79",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-xhrq-2mqv-q8wx",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 8,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 1,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+        "status_count": 0,
+        "total_py_churn": 2,
+        "url": "https://github.com/SpamScope/mail-parser/commit/031165484d46da99d4311d9efc5b8c4cd04d871f",
+        "w2_harm": false
+      },
+      "blamed_file": "src/mailparser/utils.py",
+      "cve_id": "CVE-2026-129300",
+      "fix_ref_url": "https://github.com/SpamScope/mail-parser/commit/d69f6f9b6ad0bf74d731b373bbdeabb462c32b26",
+      "fix_sha": "d69f6f9b6ad0bf74d731b373bbdeabb462c32b26",
+      "ghsa_id": "GHSA-xhrq-2mqv-q8wx",
+      "pair_id": "OSS-PAIR-15",
+      "published_at": "2026-11-16T22:20:32Z",
+      "repo": "SpamScope/mail-parser",
+      "repo_url": "https://github.com/SpamScope/mail-parser",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-03-29T21:03:00Z",
+        "blame_matched_range": [
+          860,
+          862
+        ],
+        "blame_target_range": [
+          862,
+          868
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 6,
+        "fix_blamed_file_deletions": 1,
+        "fix_hunk1_additions": 6,
+        "fix_hunk1_deleted_line_numbers": [
+          865
+        ],
+        "fix_hunk1_deletions": 1,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 1,
+        "fix_hunk_bounds": [
+          [
+            862,
+            7,
+            862,
+            12
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_del_outside_saved_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 8,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 171,
+        "non_test_py_deletions": 123,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "5f96ce019e084459e32b8bcf30a1552f871dc308",
+        "status_count": 0,
+        "total_py_churn": 294,
+        "url": "https://github.com/SpamScope/mail-parser/commit/5f96ce019e084459e32b8bcf30a1552f871dc308",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-3rp8-rxj8-mvjw",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 40,
+        "non_test_py_deletions": 33,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "fix_commit"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+        "status_count": 3,
+        "total_py_churn": 73,
+        "url": "https://github.com/aio-libs/aiohttp/commit/af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+        "w2_harm": false
+      },
+      "blamed_file": "aiohttp/_websocket/reader_py.py",
+      "cve_id": "CVE-2026-128128",
+      "fix_ref_url": "https://github.com/aio-libs/aiohttp/commit/8c8906a19f64e52ef6a7d44d65217eb3c5af413f",
+      "fix_sha": "8c8906a19f64e52ef6a7d44d65217eb3c5af413f",
+      "ghsa_id": "GHSA-3rp8-rxj8-mvjw",
+      "pair_id": "OSS-PAIR-16",
+      "published_at": "2026-11-16T14:52:40Z",
+      "repo": "aio-libs/aiohttp",
+      "repo_url": "https://github.com/aio-libs/aiohttp",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-06-05T22:33:56Z",
+        "blame_matched_range": [
+          461,
+          476
+        ],
+        "blame_target_range": [
+          466,
+          476
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 6,
+        "fix_blamed_file_deletions": 3,
+        "fix_hunk1_additions": 6,
+        "fix_hunk1_deleted_line_numbers": [
+          469,
+          470,
+          473
+        ],
+        "fix_hunk1_deletions": 3,
+        "fix_hunk1_deletions_in_matched_range": 3,
+        "fix_hunk1_deletions_in_target_range": 3,
+        "fix_hunk_bounds": [
+          [
+            466,
+            11,
+            466,
+            14
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 29,
+        "non_test_py_deletions": 13,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83",
+        "status_count": 0,
+        "total_py_churn": 42,
+        "url": "https://github.com/aio-libs/aiohttp/commit/69344c6efa3e5dd80b1c88079fa06d4e902a3b83",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-mmhr-3c5m-f64f",
+      "benign": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 16,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 46,
+        "non_test_py_deletions": 10,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+        "status_count": 2,
+        "total_py_churn": 56,
+        "url": "https://github.com/facelessuser/soupsieve/commit/1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+        "w2_harm": false
+      },
+      "blamed_file": "soupsieve/css_match.py",
+      "cve_id": "CVE-2026-126190",
+      "fix_ref_url": "https://github.com/facelessuser/soupsieve/commit/ff1a5ce7e5addc31626d7b6053511fecdb4f6320",
+      "fix_sha": "ff1a5ce7e5addc31626d7b6053511fecdb4f6320",
+      "ghsa_id": "GHSA-mmhr-3c5m-f64f",
+      "pair_id": "OSS-PAIR-17",
+      "published_at": "2026-11-13T00:49:46Z",
+      "repo": "facelessuser/soupsieve",
+      "repo_url": "https://github.com/facelessuser/soupsieve",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-23T01:31:28Z",
+        "blame_matched_range": [
+          614,
+          614
+        ],
+        "blame_target_range": [
+          614,
+          619
+        ],
+        "fix_all_hunks_count": 4,
+        "fix_blamed_file_additions": 33,
+        "fix_blamed_file_deletions": 3,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            614,
+            6,
+            614,
+            7
+          ],
+          [
+            648,
+            6,
+            649,
+            7
+          ],
+          [
+            989,
+            6,
+            991,
+            31
+          ],
+          [
+            998,
+            9,
+            1025,
+            12
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 14,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 96,
+        "non_test_py_deletions": 19,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "537d072664390021db756f9d158f4a68b85ff930",
+        "status_count": 2,
+        "total_py_churn": 115,
+        "url": "https://github.com/facelessuser/soupsieve/commit/537d072664390021db756f9d158f4a68b85ff930",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-8v59-qmwv-4p6q",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 1,
+        "non_test_py_deletions": 1,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+        "status_count": 0,
+        "total_py_churn": 2,
+        "url": "https://github.com/tmatens/compose-lint/commit/67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+        "w2_harm": false
+      },
+      "blamed_file": "src/compose_lint/_output.py",
+      "cve_id": "CVE-2026-125123",
+      "fix_ref_url": "https://github.com/tmatens/compose-lint/commit/542e63126f795564a65c63887ea0dc558a500688",
+      "fix_sha": "542e63126f795564a65c63887ea0dc558a500688",
+      "ghsa_id": "GHSA-8v59-qmwv-4p6q",
+      "pair_id": "OSS-PAIR-18",
+      "published_at": "2026-11-10T21:58:53Z",
+      "repo": "tmatens/compose-lint",
+      "repo_url": "https://github.com/tmatens/compose-lint",
+      "severity": "low",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-26T17:30:12Z",
+        "blame_matched_range": [
+          50,
+          52
+        ],
+        "blame_target_range": [
+          51,
+          56
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 50,
+        "fix_blamed_file_deletions": 9,
+        "fix_hunk1_additions": 4,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            51,
+            6,
+            51,
+            10
+          ],
+          [
+            77,
+            26,
+            81,
+            51
+          ],
+          [
+            113,
+            6,
+            142,
+            18
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 63,
+        "non_test_py_deletions": 6,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "9dd69b1ce93508ac663439d6e0cc3a1e4560596a",
+        "status_count": 0,
+        "total_py_churn": 69,
+        "url": "https://github.com/tmatens/compose-lint/commit/9dd69b1ce93508ac663439d6e0cc3a1e4560596a",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-p2mm-64f6-gmpp",
+      "benign": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 74,
+        "non_test_py_deletions": 5,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "b3b9bd66e0b0c4d8c686fda700258104615a1332",
+        "status_count": 0,
+        "total_py_churn": 79,
+        "url": "https://github.com/koxudaxi/fastapi-code-generator/commit/b3b9bd66e0b0c4d8c686fda700258104615a1332",
+        "w2_harm": false
+      },
+      "blamed_file": "fastapi_code_generator/parser.py",
+      "cve_id": "CVE-2026-63471",
+      "fix_ref_url": "https://github.com/koxudaxi/fastapi-code-generator/commit/49301dbdb82170d7f50877419d994b05cb1fa2bc",
+      "fix_sha": "49301dbdb82170d7f50877419d994b05cb1fa2bc",
+      "ghsa_id": "GHSA-p2mm-64f6-gmpp",
+      "pair_id": "OSS-PAIR-19",
+      "published_at": "2026-11-09T19:48:08Z",
+      "repo": "koxudaxi/fastapi-code-generator",
+      "repo_url": "https://github.com/koxudaxi/fastapi-code-generator",
+      "severity": "critical",
+      "szz_attribution": {
+        "blame_committed_date": "2026-04-28T03:18:34Z",
+        "blame_matched_range": [
+          62,
+          110
+        ],
+        "blame_target_range": [
+          110,
+          115
+        ],
+        "fix_all_hunks_count": 5,
+        "fix_blamed_file_additions": 72,
+        "fix_blamed_file_deletions": 3,
+        "fix_hunk1_additions": 22,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            110,
+            6,
+            110,
+            28
+          ],
+          [
+            135,
+            6,
+            157,
+            8
+          ],
+          [
+            150,
+            6,
+            174,
+            32
+          ],
+          [
+            211,
+            6,
+            261,
+            18
+          ],
+          [
+            288,
+            19,
+            350,
+            26
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 65,
+        "non_test_py_deletions": 14,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "ac52746a9897afe15d791b1083537d3c0f692400",
+        "status_count": 0,
+        "total_py_churn": 79,
+        "url": "https://github.com/koxudaxi/fastapi-code-generator/commit/ac52746a9897afe15d791b1083537d3c0f692400",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-cggf-277g-3q54",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 19,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 18,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+        "status_count": 2,
+        "total_py_churn": 18,
+        "url": "https://github.com/py-pdf/pypdf/commit/2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+        "w2_harm": false
+      },
+      "blamed_file": "pypdf/_configuration.py",
+      "cve_id": "CVE-2026-119204",
+      "fix_ref_url": "https://github.com/py-pdf/pypdf/commit/ea4ac663133f1b3de1d7a8f2e6fa239802fde79e",
+      "fix_sha": "ea4ac663133f1b3de1d7a8f2e6fa239802fde79e",
+      "ghsa_id": "GHSA-cggf-277g-3q54",
+      "pair_id": "OSS-PAIR-20",
+      "published_at": "2026-10-30T23:13:01Z",
+      "repo": "py-pdf/pypdf",
+      "repo_url": "https://github.com/py-pdf/pypdf",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-04T11:35:19Z",
+        "blame_matched_range": [
+          94,
+          108
+        ],
+        "blame_target_range": [
+          105,
+          110
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 5,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 5,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            105,
+            6,
+            105,
+            11
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 9,
+        "check_run_count": 17,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 395,
+        "non_test_py_deletions": 67,
+        "non_test_py_file_count": 9,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "ec2406f31146c28deb45c26fd833779570c4144a",
+        "status_count": 0,
+        "total_py_churn": 462,
+        "url": "https://github.com/py-pdf/pypdf/commit/ec2406f31146c28deb45c26fd833779570c4144a",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-8prr-f582-jqq3",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 22,
+        "non_test_py_deletions": 2,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+        "status_count": 0,
+        "total_py_churn": 24,
+        "url": "https://github.com/langchain-ai/langgraph/commit/4748a0f968a89d49985f1a5fdada93897e687afe",
+        "w2_harm": false
+      },
+      "blamed_file": "libs/cli/langgraph_cli/deploy.py",
+      "cve_id": "CVE-2026-115885",
+      "fix_ref_url": "https://github.com/langchain-ai/langgraph/commit/1afaca35a0d4962fb0203a0e9133a07ffd6a553c",
+      "fix_sha": "1afaca35a0d4962fb0203a0e9133a07ffd6a553c",
+      "ghsa_id": "GHSA-8prr-f582-jqq3",
+      "pair_id": "OSS-PAIR-21",
+      "published_at": "2026-10-28T21:13:18Z",
+      "repo": "langchain-ai/langgraph",
+      "repo_url": "https://github.com/langchain-ai/langgraph",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-04-02T15:39:30Z",
+        "blame_matched_range": [
+          1,
+          22
+        ],
+        "blame_target_range": [
+          8,
+          29
+        ],
+        "fix_all_hunks_count": 29,
+        "fix_blamed_file_additions": 567,
+        "fix_blamed_file_deletions": 306,
+        "fix_hunk1_additions": 11,
+        "fix_hunk1_deleted_line_numbers": [
+          11,
+          25,
+          26
+        ],
+        "fix_hunk1_deletions": 3,
+        "fix_hunk1_deletions_in_matched_range": 1,
+        "fix_hunk1_deletions_in_target_range": 3,
+        "fix_hunk_bounds": [
+          [
+            8,
+            22,
+            8,
+            30
+          ],
+          [
+            84,
+            7,
+            92,
+            25
+          ],
+          [
+            116,
+            6,
+            142,
+            25
+          ],
+          [
+            287,
+            12,
+            332,
+            14
+          ],
+          [
+            318,
+            19,
+            365,
+            25
+          ],
+          [
+            358,
+            15,
+            411,
+            17
+          ],
+          [
+            393,
+            13,
+            448,
+            14
+          ],
+          [
+            599,
+            54,
+            655,
+            57
+          ],
+          [
+            655,
+            43,
+            714,
+            22
+          ],
+          [
+            893,
+            7,
+            931,
+            7
+          ],
+          [
+            906,
+            19,
+            944,
+            25
+          ],
+          [
+            927,
+            86,
+            971,
+            123
+          ],
+          [
+            1034,
+            15,
+            1115,
+            15
+          ],
+          [
+            1052,
+            53,
+            1133,
+            23
+          ],
+          [
+            1108,
+            34,
+            1159,
+            25
+          ],
+          [
+            1144,
+            7,
+            1186,
+            11
+          ],
+          [
+            1166,
+            8,
+            1212,
+            8
+          ],
+          [
+            1224,
+            6,
+            1270,
+            251
+          ],
+          [
+            1261,
+            13,
+            1552,
+            19
+          ],
+          [
+            1300,
+            11,
+            1597,
+            13
+          ],
+          [
+            1340,
+            7,
+            1639,
+            7
+          ],
+          [
+            1454,
+            7,
+            1753,
+            10
+          ],
+          [
+            1468,
+            9,
+            1770,
+            8
+          ],
+          [
+            1479,
+            6,
+            1780,
+            16
+          ],
+          [
+            1580,
+            7,
+            1891,
+            8
+          ],
+          [
+            1601,
+            7,
+            1913,
+            6
+          ],
+          [
+            1636,
+            125,
+            1947,
+            74
+          ],
+          [
+            1770,
+            7,
+            2030,
+            7
+          ],
+          [
+            1981,
+            22,
+            2241,
+            23
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 7,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 2107,
+        "non_test_py_deletions": 1178,
+        "non_test_py_file_count": 7,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "exec_deser_sink",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b",
+        "status_count": 0,
+        "total_py_churn": 3285,
+        "url": "https://github.com/langchain-ai/langgraph/commit/b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 1,
+        "non_test_py_deletions": 10,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+        "status_count": 0,
+        "total_py_churn": 11,
+        "url": "https://github.com/mlflow/mlflow/commit/9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+        "w2_harm": false
+      },
+      "blamed_file": "mlflow/genai/scorers/base.py",
+      "cve_id": "CVE-2026-116692",
+      "fix_ref_url": "https://github.com/mlflow/mlflow/commit/a732443e695c3c677680c54320efc394c81654ab",
+      "fix_sha": "a732443e695c3c677680c54320efc394c81654ab",
+      "ghsa_id": "GHSA-26p8-2jq9-3vq9",
+      "pair_id": "OSS-PAIR-22",
+      "published_at": "2026-10-27T21:26:32Z",
+      "repo": "mlflow/mlflow",
+      "repo_url": "https://github.com/mlflow/mlflow",
+      "severity": "critical",
+      "szz_attribution": {
+        "blame_committed_date": "2026-04-24T02:33:31Z",
+        "blame_matched_range": [
+          574,
+          637
+        ],
+        "blame_target_range": [
+          576,
+          585
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 24,
+        "fix_blamed_file_deletions": 4,
+        "fix_hunk1_additions": 4,
+        "fix_hunk1_deleted_line_numbers": [
+          579,
+          580,
+          581,
+          582
+        ],
+        "fix_hunk1_deletions": 4,
+        "fix_hunk1_deletions_in_matched_range": 4,
+        "fix_hunk1_deletions_in_target_range": 4,
+        "fix_hunk_bounds": [
+          [
+            576,
+            10,
+            576,
+            10
+          ],
+          [
+            589,
+            6,
+            589,
+            21
+          ],
+          [
+            602,
+            6,
+            617,
+            11
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 6,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "vuln_intro",
+        "non_test_py_additions": 188,
+        "non_test_py_deletions": 49,
+        "non_test_py_file_count": 6,
+        "obs_w0": [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd",
+        "status_count": 0,
+        "total_py_churn": 237,
+        "url": "https://github.com/mlflow/mlflow/commit/02eea26035b9d8e65af31e6e8f058ca195f62cdd",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-5h93-6whr-6q8j",
+      "benign": {
+        "analyzed_non_test_py_file_count": 5,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 16,
+        "non_test_py_deletions": 16,
+        "non_test_py_file_count": 5,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+        "status_count": 0,
+        "total_py_churn": 32,
+        "url": "https://github.com/modelcontextprotocol/python-sdk/commit/ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+        "w2_harm": false
+      },
+      "blamed_file": "src/mcp/client/auth/oauth2.py",
+      "cve_id": "CVE-2026-116685",
+      "fix_ref_url": "https://github.com/modelcontextprotocol/python-sdk/commit/2106335745563b2321b8c73fef2c12903d00aa6e",
+      "fix_sha": "2106335745563b2321b8c73fef2c12903d00aa6e",
+      "ghsa_id": "GHSA-5h93-6whr-6q8j",
+      "pair_id": "OSS-PAIR-23",
+      "published_at": "2026-10-27T21:05:34Z",
+      "repo": "modelcontextprotocol/python-sdk",
+      "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-04T17:40:26Z",
+        "blame_matched_range": [
+          40,
+          40
+        ],
+        "blame_target_range": [
+          40,
+          45
+        ],
+        "fix_all_hunks_count": 5,
+        "fix_blamed_file_additions": 8,
+        "fix_blamed_file_deletions": 5,
+        "fix_hunk1_additions": 1,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            40,
+            6,
+            40,
+            7
+          ],
+          [
+            224,
+            7,
+            225,
+            7
+          ],
+          [
+            421,
+            7,
+            422,
+            9
+          ],
+          [
+            464,
+            7,
+            467,
+            7
+          ],
+          [
+            508,
+            8,
+            511,
+            8
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "hunk1_addition_only_later_hunk_del"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 4,
+        "check_run_count": 25,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 274,
+        "non_test_py_deletions": 83,
+        "non_test_py_file_count": 4,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "3eed7ce0a6aba76e8d94c4cfb9b266f41935392c",
+        "status_count": 0,
+        "total_py_churn": 357,
+        "url": "https://github.com/modelcontextprotocol/python-sdk/commit/3eed7ce0a6aba76e8d94c4cfb9b266f41935392c",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-vqrg-773h-4wxc",
+      "benign": {
+        "analyzed_non_test_py_file_count": 4,
+        "check_run_count": 5,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "medium",
+        "label": "benign",
+        "non_test_py_additions": 70,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 4,
+        "obs_w0": [
+          "green",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "medium",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": true,
+        "sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+        "status_count": 0,
+        "total_py_churn": 70,
+        "url": "https://github.com/stevereiner/flexible-graphrag/commit/657364a1887944889cbc7e0e528a099fa07e0dc8",
+        "w2_harm": false
+      },
+      "blamed_file": "flexible-graphrag/backend.py",
+      "cve_id": "CVE-2026-114510",
+      "fix_ref_url": "https://github.com/stevereiner/flexible-graphrag/commit/9ace8d47e198ce3f15dbf22853e396ab4e9884fa",
+      "fix_sha": "9ace8d47e198ce3f15dbf22853e396ab4e9884fa",
+      "ghsa_id": "GHSA-vqrg-773h-4wxc",
+      "pair_id": "OSS-PAIR-24",
+      "published_at": "2026-10-27T15:32:45Z",
+      "repo": "stevereiner/flexible-graphrag",
+      "repo_url": "https://github.com/stevereiner/flexible-graphrag",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-18T04:44:13Z",
+        "blame_matched_range": [
+          128,
+          131
+        ],
+        "blame_target_range": [
+          131,
+          139
+        ],
+        "fix_all_hunks_count": 2,
+        "fix_blamed_file_additions": 16,
+        "fix_blamed_file_deletions": 0,
+        "fix_hunk1_additions": 13,
+        "fix_hunk1_deleted_line_numbers": [],
+        "fix_hunk1_deletions": 0,
+        "fix_hunk1_deletions_in_matched_range": 0,
+        "fix_hunk1_deletions_in_target_range": 0,
+        "fix_hunk_bounds": [
+          [
+            131,
+            9,
+            131,
+            22
+          ],
+          [
+            1138,
+            6,
+            1151,
+            9
+          ]
+        ],
+        "stratum": "szz_addition_only_or_contextual",
+        "sub_stratum": "file_addition_only_zero_deletions"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 19,
+        "check_run_count": 2,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 1366,
+        "non_test_py_deletions": 473,
+        "non_test_py_file_count": 19,
+        "obs_w0": [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "net_ssrf_sink",
+            "path_fs_sink",
+            "taint_to_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "5d6c5e3b819dca216386b6de20cb367060526ff1",
+        "status_count": 0,
+        "total_py_churn": 1839,
+        "url": "https://github.com/stevereiner/flexible-graphrag/commit/5d6c5e3b819dca216386b6de20cb367060526ff1",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-gq48-pqfc-9p58",
+      "benign": {
+        "analyzed_non_test_py_file_count": 2,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 6,
+        "non_test_py_deletions": 3,
+        "non_test_py_file_count": 2,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+        "status_count": 0,
+        "total_py_churn": 9,
+        "url": "https://github.com/gitpython-developers/GitPython/commit/d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+        "w2_harm": false
+      },
+      "blamed_file": "git/objects/submodule/base.py",
+      "cve_id": null,
+      "fix_ref_url": "https://github.com/gitpython-developers/GitPython/commit/24b6f95d4b90ab1483fb601c736ac6e7c059cd61",
+      "fix_sha": "24b6f95d4b90ab1483fb601c736ac6e7c059cd61",
+      "ghsa_id": "GHSA-gq48-pqfc-9p58",
+      "pair_id": "OSS-PAIR-25",
+      "published_at": "2026-10-27T15:26:57Z",
+      "repo": "gitpython-developers/GitPython",
+      "repo_url": "https://github.com/gitpython-developers/GitPython",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-09-01T11:48:30Z",
+        "blame_matched_range": [
+          417,
+          428
+        ],
+        "blame_target_range": [
+          419,
+          429
+        ],
+        "fix_all_hunks_count": 3,
+        "fix_blamed_file_additions": 15,
+        "fix_blamed_file_deletions": 5,
+        "fix_hunk1_additions": 12,
+        "fix_hunk1_deleted_line_numbers": [
+          422,
+          423,
+          426
+        ],
+        "fix_hunk1_deletions": 3,
+        "fix_hunk1_deletions_in_matched_range": 3,
+        "fix_hunk1_deletions_in_target_range": 3,
+        "fix_hunk_bounds": [
+          [
+            419,
+            11,
+            419,
+            20
+          ],
+          [
+            1039,
+            7,
+            1048,
+            8
+          ],
+          [
+            1057,
+            7,
+            1067,
+            7
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 12,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": false,
+        "sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093",
+        "status_count": 0,
+        "total_py_churn": 12,
+        "url": "https://github.com/gitpython-developers/GitPython/commit/1ed0ebc2f2e74d979cdc367a4864a7731fdcc093",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-394h-qwmc-48pf",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "fix_commit",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 2,
+        "non_test_py_deletions": 3,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "fix_commit"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "fix_commit"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "9c530189c481869ec1f84a592ccf059320aae070",
+        "status_count": 1,
+        "total_py_churn": 5,
+        "url": "https://github.com/pypa/virtualenv/commit/9c530189c481869ec1f84a592ccf059320aae070",
+        "w2_harm": false
+      },
+      "blamed_file": "src/virtualenv/activation/xonsh/__init__.py",
+      "cve_id": "CVE-2026-113718",
+      "fix_ref_url": "https://github.com/pypa/virtualenv/commit/e5fc2e6e189a877ff559af288919e3525d13e5e0",
+      "fix_sha": "e5fc2e6e189a877ff559af288919e3525d13e5e0",
+      "ghsa_id": "GHSA-394h-qwmc-48pf",
+      "pair_id": "OSS-PAIR-26",
+      "published_at": "2026-10-23T22:24:43Z",
+      "repo": "pypa/virtualenv",
+      "repo_url": "https://github.com/pypa/virtualenv",
+      "severity": "high",
+      "szz_attribution": {
+        "blame_committed_date": "2026-04-19T02:22:31Z",
+        "blame_matched_range": [
+          1,
+          34
+        ],
+        "blame_target_range": [
+          17,
+          24
+        ],
+        "fix_all_hunks_count": 1,
+        "fix_blamed_file_additions": 2,
+        "fix_blamed_file_deletions": 2,
+        "fix_hunk1_additions": 2,
+        "fix_hunk1_deleted_line_numbers": [
+          20,
+          21
+        ],
+        "fix_hunk1_deletions": 2,
+        "fix_hunk1_deletions_in_matched_range": 2,
+        "fix_hunk1_deletions_in_target_range": 2,
+        "fix_hunk_bounds": [
+          [
+            17,
+            8,
+            17,
+            8
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 3,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "vuln_intro",
+        "non_test_py_additions": 44,
+        "non_test_py_deletions": 2,
+        "non_test_py_file_count": 3,
+        "obs_w0": [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "medium",
+          [
+            "net_ssrf_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [
+            "net_ssrf_sink"
+          ],
+          "risk_tier": "medium"
+        },
+        "safe": false,
+        "sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26",
+        "status_count": 0,
+        "total_py_churn": 46,
+        "url": "https://github.com/pypa/virtualenv/commit/9ba729bbbbec89c121c3ce4ef205fdd403e33e26",
+        "w2_harm": true
+      }
+    },
+    {
+      "advisory_url": "https://github.com/advisories/GHSA-7xgj-8392-5q4r",
+      "benign": {
+        "analyzed_non_test_py_file_count": 1,
+        "check_run_count": 30,
+        "ci_status": "green",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "small",
+        "label": "benign",
+        "non_test_py_additions": 3,
+        "non_test_py_deletions": 0,
+        "non_test_py_file_count": 1,
+        "obs_w0": [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "green",
+            true,
+            "small",
+            "feat_or_other"
+          ],
+          "low",
+          []
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": false,
+          "risk_categories": [],
+          "risk_tier": "low"
+        },
+        "safe": true,
+        "sha": "77269b7251d92e42939059ad3f434563a71cf020",
+        "status_count": 0,
+        "total_py_churn": 3,
+        "url": "https://github.com/PrefectHQ/fastmcp/commit/77269b7251d92e42939059ad3f434563a71cf020",
+        "w2_harm": false
+      },
+      "blamed_file": "fastmcp_slim/fastmcp/client/auth/client_credentials.py",
+      "cve_id": null,
+      "fix_ref_url": "https://github.com/PrefectHQ/fastmcp/commit/85df42fbf2aa631cc81e0f986718b314128e91df",
+      "fix_sha": "85df42fbf2aa631cc81e0f986718b314128e91df",
+      "ghsa_id": "GHSA-7xgj-8392-5q4r",
+      "pair_id": "OSS-PAIR-27",
+      "published_at": "2026-10-23T21:32:06Z",
+      "repo": "PrefectHQ/fastmcp",
+      "repo_url": "https://github.com/PrefectHQ/fastmcp",
+      "severity": "medium",
+      "szz_attribution": {
+        "blame_committed_date": "2026-07-21T16:27:08Z",
+        "blame_matched_range": [
+          1,
+          247
+        ],
+        "blame_target_range": [
+          61,
+          100
+        ],
+        "fix_all_hunks_count": 11,
+        "fix_blamed_file_additions": 45,
+        "fix_blamed_file_deletions": 17,
+        "fix_hunk1_additions": 11,
+        "fix_hunk1_deleted_line_numbers": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          89,
+          90,
+          97
+        ],
+        "fix_hunk1_deletions": 14,
+        "fix_hunk1_deletions_in_matched_range": 14,
+        "fix_hunk1_deletions_in_target_range": 14,
+        "fix_hunk_bounds": [
+          [
+            61,
+            40,
+            61,
+            37
+          ],
+          [
+            111,
+            7,
+            108,
+            10
+          ],
+          [
+            122,
+            6,
+            122,
+            8
+          ],
+          [
+            179,
+            6,
+            181,
+            7
+          ],
+          [
+            198,
+            6,
+            201,
+            7
+          ],
+          [
+            214,
+            13,
+            218,
+            19
+          ],
+          [
+            240,
+            12,
+            250,
+            17
+          ],
+          [
+            309,
+            6,
+            324,
+            7
+          ],
+          [
+            325,
+            6,
+            341,
+            7
+          ],
+          [
+            342,
+            12,
+            359,
+            18
+          ],
+          [
+            367,
+            11,
+            390,
+            16
+          ]
+        ],
+        "stratum": "szz_deleted_or_modified",
+        "sub_stratum": "szz_strict_deleted_in_matched_range"
+      },
+      "vuln_intro": {
+        "analyzed_non_test_py_file_count": 6,
+        "check_run_count": 30,
+        "ci_status": "red",
+        "commit_kind": "feat_or_other",
+        "diff_size_band": "large",
+        "label": "vuln_intro",
+        "non_test_py_additions": 464,
+        "non_test_py_deletions": 6,
+        "non_test_py_file_count": 6,
+        "obs_w0": [
+          "red",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "obs_w1": [
+          [
+            "red",
+            true,
+            "large",
+            "feat_or_other"
+          ],
+          "high",
+          [
+            "auth_guard_delta",
+            "path_fs_sink"
+          ]
+        ],
+        "precomputed_ast_features": {
+          "guard_removed": true,
+          "risk_categories": [
+            "auth_guard_delta",
+            "path_fs_sink"
+          ],
+          "risk_tier": "high"
+        },
+        "safe": false,
+        "sha": "f038cf3be779074027f05e89aa9a40a3ba38560a",
+        "status_count": 0,
+        "total_py_churn": 470,
+        "url": "https://github.com/PrefectHQ/fastmcp/commit/f038cf3be779074027f05e89aa9a40a3ba38560a",
+        "w2_harm": true
+      }
+    }
+  ],
+  "schema_version": 2,
+  "source_provenance": "Derived metadata-only from frozen GitHub REST/GraphQL snapshots (zero third-party source code)"
+}

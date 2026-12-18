@@ -1,0 +1,48 @@
+{
+  "alarm_rules": {
+    "a0": "(ci_status != 'green') or (diff_size_band == 'large')",
+    "a1_sensitive": "(risk_tier in ('high', 'medium')) or (ci_status != 'green')",
+    "a1_strict": "(risk_tier == 'high') or (ci_status != 'green')"
+  },
+  "formal_target": "formal/Dao/Alignment/OssCommitSplitBridge.lean",
+  "frozen_before_scoring": true,
+  "frozen_before_scoring_utc": "2026-12-18",
+  "locked_file_sha256": {
+    "PROTOCOL.md": "225f7ffedc88627f642b2d0dc22d5dc0e54335d5ccc7f8a45e5b387cff82c50f",
+    "data/oss_commit_metadata_v2.json": "cb91780b226b9d57b657e85e0216d54c3ff8786898d6a2a4ffcb35b101329d65"
+  },
+  "protocol_id": "L5-OSS-V2",
+  "protocol_source": "PROTOCOL.md",
+  "schema": "L5-OSS-COMMIT-SPLIT-V2-FREEZE-SPEC",
+  "stats_rules": {
+    "mcnemar_alpha_lt": "1/20",
+    "min_mcnemar_discordant": 6,
+    "wilson_z_95": "1959964/1000000"
+  },
+  "szz_strict_rules": {
+    "contextual_stratum": "szz_addition_only_or_contextual",
+    "criterion": "fix_hunk1_deletions_in_matched_range > 0",
+    "strict_stratum": "szz_deleted_or_modified"
+  },
+  "window_rules": {
+    "diff_medium_max_churn": 250,
+    "diff_small_max_churn": 50,
+    "high_risk_min_categories": 2,
+    "high_risk_singleton_categories": [
+      "auth_guard_delta",
+      "exec_deser_sink",
+      "sql_tmpl_sink"
+    ],
+    "w0_fields": [
+      "ci_status",
+      "has_non_test_py",
+      "diff_size_band",
+      "commit_kind"
+    ],
+    "w1_fields": [
+      "obs_w0",
+      "risk_tier",
+      "risk_categories"
+    ]
+  }
+}

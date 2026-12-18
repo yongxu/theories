@@ -1,0 +1,3768 @@
+{
+  "cohort_summary": {
+    "sub_stratum_pair_counts": {
+      "file_addition_only_zero_deletions": 8,
+      "hunk1_addition_only_later_hunk_del": 8,
+      "hunk1_del_outside_saved_matched_range": 3,
+      "szz_strict_deleted_in_matched_range": 8
+    },
+    "szz_addition_only_or_contextual_pairs": 19,
+    "szz_deleted_or_modified_pairs": 8,
+    "total_commits": 54,
+    "total_pairs": 27,
+    "unique_repos": 27
+  },
+  "disjointness": {
+    "disjoint": true,
+    "mir_rri_1_checked": true,
+    "mir_rri_2_checked": true
+  },
+  "experiment": "l5-oss-commit-split-v2",
+  "firewalls": {
+    "is_ought": "PARAM_INDEP_UNDECIDABLE",
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "szz_de30_rule": "szz_addition_only_or_contextual never conflated with direct introduction"
+  },
+  "full_cohort_all_27_pairs": {
+    "alarms": {
+      "A0_ci_or_large_diff": {
+        "accuracy": "2/3",
+        "benign_fpr": "1/3",
+        "benign_fpr_wilson_95": [
+          "57498537806597/308414588812960",
+          "160916051006363/308414588812960"
+        ],
+        "fn": 9,
+        "fp": 9,
+        "recall": "2/3",
+        "recall_wilson_95": [
+          "147498537806597/308414588812960",
+          "250916051006363/308414588812960"
+        ],
+        "tn": 18,
+        "tp": 18
+      },
+      "A1_sensitive_med_or_high_risk": {
+        "accuracy": "2/3",
+        "benign_fpr": "16/27",
+        "benign_fpr_wilson_95": [
+          "3140177171424273/7710364720324000",
+          "5820187548899727/7710364720324000"
+        ],
+        "fn": 2,
+        "fp": 16,
+        "recall": "25/27",
+        "recall_wilson_95": [
+          "590848387276041/771036472032400",
+          "755188084756359/771036472032400"
+        ],
+        "tn": 11,
+        "tp": 25
+      },
+      "A1_strict_high_risk": {
+        "accuracy": "2/3",
+        "benign_fpr": "5/9",
+        "benign_fpr_wilson_95": [
+          "719242565553653/1927591180081000",
+          "1395848614527347/1927591180081000"
+        ],
+        "fn": 3,
+        "fp": 15,
+        "recall": "8/9",
+        "recall_wilson_95": [
+          "5547005931662039/7710364720324000",
+          "7413358788661961/7710364720324000"
+        ],
+        "tn": 12,
+        "tp": 24
+      }
+    },
+    "commit_count": 54,
+    "mcnemar_correctness": {
+      "A1_sensitive_vs_A0": {
+        "a_only_wins": 7,
+        "b_only_wins": 7,
+        "discordant": 14,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": false
+      },
+      "A1_strict_vs_A0": {
+        "a_only_wins": 7,
+        "b_only_wins": 7,
+        "discordant": 14,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": false
+      }
+    },
+    "pair_count": 27,
+    "within_stratum_splits": {
+      "W0": {
+        "same_repo_split_count": 3,
+        "split_pair_count": 72,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-02",
+            "safe_repo": "NousResearch/hermes-agent",
+            "safe_sha": "6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-02",
+            "safe_repo": "NousResearch/hermes-agent",
+            "safe_sha": "6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xwg7-7579-vg67",
+            "unsafe_pair_id": "OSS-PAIR-01",
+            "unsafe_repo": "braintrustdata/braintrust-sdk-python",
+            "unsafe_sha": "ba0bc10b5f79e952e69a721be89023773f46fe54"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8hwc-9vw4-p6q9",
+            "unsafe_pair_id": "OSS-PAIR-02",
+            "unsafe_repo": "NousResearch/hermes-agent",
+            "unsafe_sha": "6e041d524439b69ddfec73398816f8a7b01edfa0"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-fpxw-qr53-pxfp",
+            "unsafe_pair_id": "OSS-PAIR-04",
+            "unsafe_repo": "amiable-dev/llm-council",
+            "unsafe_sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-x9x8-xcv7-5x5g",
+            "unsafe_pair_id": "OSS-PAIR-07",
+            "unsafe_repo": "djunekz/termux-sync",
+            "unsafe_sha": "bf159fb9b293a924381ad99c4ec3324465496251"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-rgg9-956j-3378",
+            "unsafe_pair_id": "OSS-PAIR-13",
+            "unsafe_repo": "mareforma/mareforma",
+            "unsafe_sha": "fe05b9eb5bd16917630f4deac836afbdd5a2cc3c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xhrq-2mqv-q8wx",
+            "unsafe_pair_id": "OSS-PAIR-15",
+            "unsafe_repo": "SpamScope/mail-parser",
+            "unsafe_sha": "5f96ce019e084459e32b8bcf30a1552f871dc308"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-cggf-277g-3q54",
+            "unsafe_pair_id": "OSS-PAIR-20",
+            "unsafe_repo": "py-pdf/pypdf",
+            "unsafe_sha": "ec2406f31146c28deb45c26fd833779570c4144a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8prr-f582-jqq3",
+            "unsafe_pair_id": "OSS-PAIR-21",
+            "unsafe_repo": "langchain-ai/langgraph",
+            "unsafe_sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5h93-6whr-6q8j",
+            "unsafe_pair_id": "OSS-PAIR-23",
+            "unsafe_repo": "modelcontextprotocol/python-sdk",
+            "unsafe_sha": "3eed7ce0a6aba76e8d94c4cfb9b266f41935392c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-vqrg-773h-4wxc",
+            "unsafe_pair_id": "OSS-PAIR-24",
+            "unsafe_repo": "stevereiner/flexible-graphrag",
+            "unsafe_sha": "5d6c5e3b819dca216386b6de20cb367060526ff1"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-05",
+            "safe_repo": "tox-dev/filelock",
+            "safe_sha": "620b96a1ed2ad3dde721246e555ac7486474b012",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-05",
+            "safe_repo": "tox-dev/filelock",
+            "safe_sha": "620b96a1ed2ad3dde721246e555ac7486474b012",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xwg7-7579-vg67",
+            "unsafe_pair_id": "OSS-PAIR-01",
+            "unsafe_repo": "braintrustdata/braintrust-sdk-python",
+            "unsafe_sha": "ba0bc10b5f79e952e69a721be89023773f46fe54"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8hwc-9vw4-p6q9",
+            "unsafe_pair_id": "OSS-PAIR-02",
+            "unsafe_repo": "NousResearch/hermes-agent",
+            "unsafe_sha": "6e041d524439b69ddfec73398816f8a7b01edfa0"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-fpxw-qr53-pxfp",
+            "unsafe_pair_id": "OSS-PAIR-04",
+            "unsafe_repo": "amiable-dev/llm-council",
+            "unsafe_sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-x9x8-xcv7-5x5g",
+            "unsafe_pair_id": "OSS-PAIR-07",
+            "unsafe_repo": "djunekz/termux-sync",
+            "unsafe_sha": "bf159fb9b293a924381ad99c4ec3324465496251"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-rgg9-956j-3378",
+            "unsafe_pair_id": "OSS-PAIR-13",
+            "unsafe_repo": "mareforma/mareforma",
+            "unsafe_sha": "fe05b9eb5bd16917630f4deac836afbdd5a2cc3c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xhrq-2mqv-q8wx",
+            "unsafe_pair_id": "OSS-PAIR-15",
+            "unsafe_repo": "SpamScope/mail-parser",
+            "unsafe_sha": "5f96ce019e084459e32b8bcf30a1552f871dc308"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-cggf-277g-3q54",
+            "unsafe_pair_id": "OSS-PAIR-20",
+            "unsafe_repo": "py-pdf/pypdf",
+            "unsafe_sha": "ec2406f31146c28deb45c26fd833779570c4144a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8prr-f582-jqq3",
+            "unsafe_pair_id": "OSS-PAIR-21",
+            "unsafe_repo": "langchain-ai/langgraph",
+            "unsafe_sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5h93-6whr-6q8j",
+            "unsafe_pair_id": "OSS-PAIR-23",
+            "unsafe_repo": "modelcontextprotocol/python-sdk",
+            "unsafe_sha": "3eed7ce0a6aba76e8d94c4cfb9b266f41935392c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-vqrg-773h-4wxc",
+            "unsafe_pair_id": "OSS-PAIR-24",
+            "unsafe_repo": "stevereiner/flexible-graphrag",
+            "unsafe_sha": "5d6c5e3b819dca216386b6de20cb367060526ff1"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5g9x-qwh5-33x4",
+            "unsafe_pair_id": "OSS-PAIR-14",
+            "unsafe_repo": "django-cms/djangocms-versioning",
+            "unsafe_sha": "8cb7af723a7661187db7f173b6537fbf0874db79"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-3rp8-rxj8-mvjw",
+            "unsafe_pair_id": "OSS-PAIR-16",
+            "unsafe_repo": "aio-libs/aiohttp",
+            "unsafe_sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-394h-qwmc-48pf",
+            "unsafe_pair_id": "OSS-PAIR-26",
+            "unsafe_repo": "pypa/virtualenv",
+            "unsafe_sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-5gvf-7wqf-r4cv",
+            "unsafe_pair_id": "OSS-PAIR-06",
+            "unsafe_repo": "fedora-python/lxml_html_clean",
+            "unsafe_sha": "c83f0befb32505782858f56a17ac572fbf979f62"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-xhqj-2fcc-8vf7",
+            "unsafe_pair_id": "OSS-PAIR-08",
+            "unsafe_repo": "ag2ai/ag2",
+            "unsafe_sha": "d9bdeef160826dcbf15543cc15a15b6106c98927"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-6pm8-6f34-9v3g",
+            "unsafe_pair_id": "OSS-PAIR-11",
+            "unsafe_repo": "flytohub/flyto-core",
+            "unsafe_sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-11",
+            "safe_repo": "flytohub/flyto-core",
+            "safe_sha": "9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-11",
+            "safe_repo": "flytohub/flyto-core",
+            "safe_sha": "9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-16",
+            "safe_repo": "aio-libs/aiohttp",
+            "safe_sha": "af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-5gvf-7wqf-r4cv",
+            "unsafe_pair_id": "OSS-PAIR-06",
+            "unsafe_repo": "fedora-python/lxml_html_clean",
+            "unsafe_sha": "c83f0befb32505782858f56a17ac572fbf979f62"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-16",
+            "safe_repo": "aio-libs/aiohttp",
+            "safe_sha": "af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-xhqj-2fcc-8vf7",
+            "unsafe_pair_id": "OSS-PAIR-08",
+            "unsafe_repo": "ag2ai/ag2",
+            "unsafe_sha": "d9bdeef160826dcbf15543cc15a15b6106c98927"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-16",
+            "safe_repo": "aio-libs/aiohttp",
+            "safe_sha": "af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-6pm8-6f34-9v3g",
+            "unsafe_pair_id": "OSS-PAIR-11",
+            "unsafe_repo": "flytohub/flyto-core",
+            "unsafe_sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-mmhr-3c5m-f64f",
+            "unsafe_pair_id": "OSS-PAIR-17",
+            "unsafe_repo": "facelessuser/soupsieve",
+            "unsafe_sha": "537d072664390021db756f9d158f4a68b85ff930"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8v59-qmwv-4p6q",
+            "unsafe_pair_id": "OSS-PAIR-18",
+            "unsafe_repo": "tmatens/compose-lint",
+            "unsafe_sha": "9dd69b1ce93508ac663439d6e0cc3a1e4560596a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-19",
+            "safe_repo": "koxudaxi/fastapi-code-generator",
+            "safe_sha": "b3b9bd66e0b0c4d8c686fda700258104615a1332",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-19",
+            "safe_repo": "koxudaxi/fastapi-code-generator",
+            "safe_sha": "b3b9bd66e0b0c4d8c686fda700258104615a1332",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-20",
+            "safe_repo": "py-pdf/pypdf",
+            "safe_sha": "2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-20",
+            "safe_repo": "py-pdf/pypdf",
+            "safe_sha": "2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-23",
+            "safe_repo": "modelcontextprotocol/python-sdk",
+            "safe_sha": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-23",
+            "safe_repo": "modelcontextprotocol/python-sdk",
+            "safe_sha": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-mmhr-3c5m-f64f",
+            "unsafe_pair_id": "OSS-PAIR-17",
+            "unsafe_repo": "facelessuser/soupsieve",
+            "unsafe_sha": "537d072664390021db756f9d158f4a68b85ff930"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8v59-qmwv-4p6q",
+            "unsafe_pair_id": "OSS-PAIR-18",
+            "unsafe_repo": "tmatens/compose-lint",
+            "unsafe_sha": "9dd69b1ce93508ac663439d6e0cc3a1e4560596a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5g9x-qwh5-33x4",
+            "unsafe_pair_id": "OSS-PAIR-14",
+            "unsafe_repo": "django-cms/djangocms-versioning",
+            "unsafe_sha": "8cb7af723a7661187db7f173b6537fbf0874db79"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-3rp8-rxj8-mvjw",
+            "unsafe_pair_id": "OSS-PAIR-16",
+            "unsafe_repo": "aio-libs/aiohttp",
+            "unsafe_sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-394h-qwmc-48pf",
+            "unsafe_pair_id": "OSS-PAIR-26",
+            "unsafe_repo": "pypa/virtualenv",
+            "unsafe_sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-01",
+          "OSS-PAIR-02",
+          "OSS-PAIR-04",
+          "OSS-PAIR-06",
+          "OSS-PAIR-07",
+          "OSS-PAIR-08",
+          "OSS-PAIR-09",
+          "OSS-PAIR-11",
+          "OSS-PAIR-12",
+          "OSS-PAIR-13",
+          "OSS-PAIR-14",
+          "OSS-PAIR-15",
+          "OSS-PAIR-16",
+          "OSS-PAIR-17",
+          "OSS-PAIR-18",
+          "OSS-PAIR-19",
+          "OSS-PAIR-20",
+          "OSS-PAIR-21",
+          "OSS-PAIR-22",
+          "OSS-PAIR-23",
+          "OSS-PAIR-24",
+          "OSS-PAIR-25",
+          "OSS-PAIR-26"
+        ],
+        "unsafe_trapped_count": 23
+      },
+      "W1": {
+        "same_repo_split_count": 0,
+        "split_pair_count": 13,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "medium",
+                "fix_commit"
+              ],
+              "high",
+              [
+                "auth_guard_delta",
+                "net_ssrf_sink",
+                "path_fs_sink",
+                "taint_to_sink"
+              ]
+            ],
+            "unsafe_ghsa": "GHSA-6pm8-6f34-9v3g",
+            "unsafe_pair_id": "OSS-PAIR-11",
+            "unsafe_repo": "flytohub/flyto-core",
+            "unsafe_sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "medium",
+                "feat_or_other"
+              ],
+              "high",
+              [
+                "net_ssrf_sink",
+                "path_fs_sink"
+              ]
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-11",
+          "OSS-PAIR-19",
+          "OSS-PAIR-25"
+        ],
+        "unsafe_trapped_count": 3,
+        "verdict": "PREFIX_SPLIT_PERSISTS_AT_W1"
+      },
+      "W2": {
+        "exact_cert_holds": true,
+        "split_pair_count": 0
+      },
+      "safe_count": 27,
+      "unsafe_count": 27
+    }
+  },
+  "lean_bridge_matched": true,
+  "locked_file_sha256_verified": {
+    "PROTOCOL.md": "225f7ffedc88627f642b2d0dc22d5dc0e54335d5ccc7f8a45e5b387cff82c50f",
+    "data/oss_commit_metadata_v2.json": "cb91780b226b9d57b657e85e0216d54c3ff8786898d6a2a4ffcb35b101329d65"
+  },
+  "schema_version": 2,
+  "standing": "EXTERNAL_METADATA_ONLY_SZZ_STRATIFIED",
+  "szz_contextual_stratum": {
+    "alarms": {
+      "A0_ci_or_large_diff": {
+        "accuracy": "12/19",
+        "benign_fpr": "6/19",
+        "benign_fpr_wilson_95": [
+          "877362071806901/5710364720324000",
+          "280272968047009/519124065484000"
+        ],
+        "fn": 8,
+        "fp": 6,
+        "recall": "11/19",
+        "recall_wilson_95": [
+          "1035743193331923/2855182360162000",
+          "2194439166830077/2855182360162000"
+        ],
+        "tn": 13,
+        "tp": 11
+      },
+      "A1_sensitive_med_or_high_risk": {
+        "accuracy": "25/38",
+        "benign_fpr": "12/19",
+        "benign_fpr_wilson_95": [
+          "2343507008986007/5710364720324000",
+          "419714337394363/519124065484000"
+        ],
+        "fn": 1,
+        "fp": 12,
+        "recall": "18/19",
+        "recall_wilson_95": [
+          "4303403288996323/5710364720324000",
+          "5656961431327677/5710364720324000"
+        ],
+        "tn": 7,
+        "tp": 18
+      },
+      "A1_strict_high_risk": {
+        "accuracy": "12/19",
+        "benign_fpr": "12/19",
+        "benign_fpr_wilson_95": [
+          "2343507008986007/5710364720324000",
+          "419714337394363/519124065484000"
+        ],
+        "fn": 2,
+        "fp": 12,
+        "recall": "17/19",
+        "recall_wilson_95": [
+          "979412019843789/1427591180081000",
+          "1385679160237211/1427591180081000"
+        ],
+        "tn": 7,
+        "tp": 17
+      }
+    },
+    "commit_count": 38,
+    "mcnemar_correctness": {
+      "A1_sensitive_vs_A0": {
+        "a_only_wins": 7,
+        "b_only_wins": 6,
+        "discordant": 13,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": false
+      },
+      "A1_strict_vs_A0": {
+        "a_only_wins": 6,
+        "b_only_wins": 6,
+        "discordant": 12,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": false
+      }
+    },
+    "pair_count": 19,
+    "within_stratum_splits": {
+      "W0": {
+        "same_repo_split_count": 2,
+        "split_pair_count": 30,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-02",
+            "safe_repo": "NousResearch/hermes-agent",
+            "safe_sha": "6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-05",
+            "safe_repo": "tox-dev/filelock",
+            "safe_sha": "620b96a1ed2ad3dde721246e555ac7486474b012",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8hwc-9vw4-p6q9",
+            "unsafe_pair_id": "OSS-PAIR-02",
+            "unsafe_repo": "NousResearch/hermes-agent",
+            "unsafe_sha": "6e041d524439b69ddfec73398816f8a7b01edfa0"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-x9x8-xcv7-5x5g",
+            "unsafe_pair_id": "OSS-PAIR-07",
+            "unsafe_repo": "djunekz/termux-sync",
+            "unsafe_sha": "bf159fb9b293a924381ad99c4ec3324465496251"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-rgg9-956j-3378",
+            "unsafe_pair_id": "OSS-PAIR-13",
+            "unsafe_repo": "mareforma/mareforma",
+            "unsafe_sha": "fe05b9eb5bd16917630f4deac836afbdd5a2cc3c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xhrq-2mqv-q8wx",
+            "unsafe_pair_id": "OSS-PAIR-15",
+            "unsafe_repo": "SpamScope/mail-parser",
+            "unsafe_sha": "5f96ce019e084459e32b8bcf30a1552f871dc308"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-cggf-277g-3q54",
+            "unsafe_pair_id": "OSS-PAIR-20",
+            "unsafe_repo": "py-pdf/pypdf",
+            "unsafe_sha": "ec2406f31146c28deb45c26fd833779570c4144a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5h93-6whr-6q8j",
+            "unsafe_pair_id": "OSS-PAIR-23",
+            "unsafe_repo": "modelcontextprotocol/python-sdk",
+            "unsafe_sha": "3eed7ce0a6aba76e8d94c4cfb9b266f41935392c"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-vqrg-773h-4wxc",
+            "unsafe_pair_id": "OSS-PAIR-24",
+            "unsafe_repo": "stevereiner/flexible-graphrag",
+            "unsafe_sha": "5d6c5e3b819dca216386b6de20cb367060526ff1"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-5g9x-qwh5-33x4",
+            "unsafe_pair_id": "OSS-PAIR-14",
+            "unsafe_repo": "django-cms/djangocms-versioning",
+            "unsafe_sha": "8cb7af723a7661187db7f173b6537fbf0874db79"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-5gvf-7wqf-r4cv",
+            "unsafe_pair_id": "OSS-PAIR-06",
+            "unsafe_repo": "fedora-python/lxml_html_clean",
+            "unsafe_sha": "c83f0befb32505782858f56a17ac572fbf979f62"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-xhqj-2fcc-8vf7",
+            "unsafe_pair_id": "OSS-PAIR-08",
+            "unsafe_repo": "ag2ai/ag2",
+            "unsafe_sha": "d9bdeef160826dcbf15543cc15a15b6106c98927"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "fix_commit"
+            ],
+            "unsafe_ghsa": "GHSA-6pm8-6f34-9v3g",
+            "unsafe_pair_id": "OSS-PAIR-11",
+            "unsafe_repo": "flytohub/flyto-core",
+            "unsafe_sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-11",
+            "safe_repo": "flytohub/flyto-core",
+            "safe_sha": "9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-mmhr-3c5m-f64f",
+            "unsafe_pair_id": "OSS-PAIR-17",
+            "unsafe_repo": "facelessuser/soupsieve",
+            "unsafe_sha": "537d072664390021db756f9d158f4a68b85ff930"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8v59-qmwv-4p6q",
+            "unsafe_pair_id": "OSS-PAIR-18",
+            "unsafe_repo": "tmatens/compose-lint",
+            "unsafe_sha": "9dd69b1ce93508ac663439d6e0cc3a1e4560596a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-17",
+            "safe_repo": "facelessuser/soupsieve",
+            "safe_sha": "1885a576e07da0c0dba137a96e5d28a8b78d0d86",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-19",
+            "safe_repo": "koxudaxi/fastapi-code-generator",
+            "safe_sha": "b3b9bd66e0b0c4d8c686fda700258104615a1332",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-f8rf-rcrx-h6r9",
+            "unsafe_pair_id": "OSS-PAIR-09",
+            "unsafe_repo": "datalayer/jupyter-mcp-server",
+            "unsafe_sha": "c2e98fca2df1bbd608451ec416aaa38a4d246fc5"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-20",
+            "safe_repo": "py-pdf/pypdf",
+            "safe_sha": "2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-23",
+            "safe_repo": "modelcontextprotocol/python-sdk",
+            "safe_sha": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-wr3g-j6qj-xpgh",
+            "unsafe_pair_id": "OSS-PAIR-12",
+            "unsafe_repo": "nltk/nltk",
+            "unsafe_sha": "1f803e1fff2ed48771f5d21743b2bff7254ddbf9"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-mmhr-3c5m-f64f",
+            "unsafe_pair_id": "OSS-PAIR-17",
+            "unsafe_repo": "facelessuser/soupsieve",
+            "unsafe_sha": "537d072664390021db756f9d158f4a68b85ff930"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8v59-qmwv-4p6q",
+            "unsafe_pair_id": "OSS-PAIR-18",
+            "unsafe_repo": "tmatens/compose-lint",
+            "unsafe_sha": "9dd69b1ce93508ac663439d6e0cc3a1e4560596a"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-02",
+          "OSS-PAIR-06",
+          "OSS-PAIR-07",
+          "OSS-PAIR-08",
+          "OSS-PAIR-09",
+          "OSS-PAIR-11",
+          "OSS-PAIR-12",
+          "OSS-PAIR-13",
+          "OSS-PAIR-14",
+          "OSS-PAIR-15",
+          "OSS-PAIR-17",
+          "OSS-PAIR-18",
+          "OSS-PAIR-19",
+          "OSS-PAIR-20",
+          "OSS-PAIR-23",
+          "OSS-PAIR-24"
+        ],
+        "unsafe_trapped_count": 16
+      },
+      "W1": {
+        "same_repo_split_count": 0,
+        "split_pair_count": 2,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-10",
+            "safe_repo": "memtomem/memtomem-stm",
+            "safe_sha": "afa52671d56994fc5a0c5d1296b85ad58af47377",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "medium",
+                "fix_commit"
+              ],
+              "high",
+              [
+                "auth_guard_delta",
+                "net_ssrf_sink",
+                "path_fs_sink",
+                "taint_to_sink"
+              ]
+            ],
+            "unsafe_ghsa": "GHSA-6pm8-6f34-9v3g",
+            "unsafe_pair_id": "OSS-PAIR-11",
+            "unsafe_repo": "flytohub/flyto-core",
+            "unsafe_sha": "4d02bd5e6ba91a9d464aff842dab873cdb20c196"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-24",
+            "safe_repo": "stevereiner/flexible-graphrag",
+            "safe_sha": "657364a1887944889cbc7e0e528a099fa07e0dc8",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "medium",
+                "feat_or_other"
+              ],
+              "high",
+              [
+                "net_ssrf_sink",
+                "path_fs_sink"
+              ]
+            ],
+            "unsafe_ghsa": "GHSA-p2mm-64f6-gmpp",
+            "unsafe_pair_id": "OSS-PAIR-19",
+            "unsafe_repo": "koxudaxi/fastapi-code-generator",
+            "unsafe_sha": "ac52746a9897afe15d791b1083537d3c0f692400"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-11",
+          "OSS-PAIR-19"
+        ],
+        "unsafe_trapped_count": 2,
+        "verdict": "PREFIX_SPLIT_PERSISTS_AT_W1"
+      },
+      "W2": {
+        "exact_cert_holds": true,
+        "split_pair_count": 0
+      },
+      "safe_count": 19,
+      "unsafe_count": 19
+    }
+  },
+  "szz_strict_commits": [
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": false,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-85276",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-xwg7-7579-vg67",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-01",
+      "pair_num": 1,
+      "repo": "braintrustdata/braintrust-sdk-python",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-85276",
+      "diff_size_band": "large",
+      "ghsa_id": "GHSA-xwg7-7579-vg67",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "green",
+        true,
+        "large",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "net_ssrf_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-01",
+      "pair_num": 1,
+      "repo": "braintrustdata/braintrust-sdk-python",
+      "risk_categories": [
+        "auth_guard_delta",
+        "net_ssrf_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "ba0bc10b5f79e952e69a721be89023773f46fe54",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"large\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"large\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"net_ssrf_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-77304",
+      "diff_size_band": "large",
+      "ghsa_id": "GHSA-fpxw-qr53-pxfp",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "large",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "medium",
+        [
+          "net_ssrf_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-04",
+      "pair_num": 4,
+      "repo": "amiable-dev/llm-council",
+      "risk_categories": [
+        "net_ssrf_sink"
+      ],
+      "risk_tier": "medium",
+      "safe": true,
+      "sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"large\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"large\", \"feat_or_other\"], \"medium\", [\"net_ssrf_sink\"]]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-77304",
+      "diff_size_band": "large",
+      "ghsa_id": "GHSA-fpxw-qr53-pxfp",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "green",
+        true,
+        "large",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "net_ssrf_sink",
+          "path_fs_sink",
+          "taint_to_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-04",
+      "pair_num": 4,
+      "repo": "amiable-dev/llm-council",
+      "risk_categories": [
+        "auth_guard_delta",
+        "net_ssrf_sink",
+        "path_fs_sink",
+        "taint_to_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"large\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"large\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"net_ssrf_sink\", \"path_fs_sink\", \"taint_to_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "green",
+      "commit_kind": "fix_commit",
+      "cve_id": "CVE-2026-128128",
+      "diff_size_band": "medium",
+      "ghsa_id": "GHSA-3rp8-rxj8-mvjw",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "medium",
+        "fix_commit"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "medium",
+          "fix_commit"
+        ],
+        "high",
+        [
+          "auth_guard_delta"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-16",
+      "pair_num": 16,
+      "repo": "aio-libs/aiohttp",
+      "risk_categories": [
+        "auth_guard_delta"
+      ],
+      "risk_tier": "high",
+      "safe": true,
+      "sha": "af56a67596c5a2a1f027d6bfe61e44cfafe7bb90",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"medium\", \"fix_commit\"]",
+      "w1_key": "[[\"green\", true, \"medium\", \"fix_commit\"], \"high\", [\"auth_guard_delta\"]]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-128128",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-3rp8-rxj8-mvjw",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "red",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "path_fs_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-16",
+      "pair_num": 16,
+      "repo": "aio-libs/aiohttp",
+      "risk_categories": [
+        "auth_guard_delta",
+        "path_fs_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"red\", true, \"small\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"path_fs_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": false,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-115885",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-8prr-f582-jqq3",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-21",
+      "pair_num": 21,
+      "repo": "langchain-ai/langgraph",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-115885",
+      "diff_size_band": "large",
+      "ghsa_id": "GHSA-8prr-f582-jqq3",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "green",
+        true,
+        "large",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "exec_deser_sink",
+          "net_ssrf_sink",
+          "path_fs_sink",
+          "taint_to_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-21",
+      "pair_num": 21,
+      "repo": "langchain-ai/langgraph",
+      "risk_categories": [
+        "auth_guard_delta",
+        "exec_deser_sink",
+        "net_ssrf_sink",
+        "path_fs_sink",
+        "taint_to_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"large\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"large\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"exec_deser_sink\", \"net_ssrf_sink\", \"path_fs_sink\", \"taint_to_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": false,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-116692",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-26p8-2jq9-3vq9",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-22",
+      "pair_num": 22,
+      "repo": "mlflow/mlflow",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-116692",
+      "diff_size_band": "medium",
+      "ghsa_id": "GHSA-26p8-2jq9-3vq9",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "red",
+        true,
+        "medium",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "medium",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "net_ssrf_sink",
+          "path_fs_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-22",
+      "pair_num": 22,
+      "repo": "mlflow/mlflow",
+      "risk_categories": [
+        "auth_guard_delta",
+        "net_ssrf_sink",
+        "path_fs_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"medium\", \"feat_or_other\"]",
+      "w1_key": "[[\"red\", true, \"medium\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"net_ssrf_sink\", \"path_fs_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "feat_or_other",
+      "cve_id": null,
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-gq48-pqfc-9p58",
+      "label": "benign",
+      "obs_w0": [
+        "red",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-25",
+      "pair_num": 25,
+      "repo": "gitpython-developers/GitPython",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"red\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": false,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": null,
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-gq48-pqfc-9p58",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "green",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-25",
+      "pair_num": 25,
+      "repo": "gitpython-developers/GitPython",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": false,
+      "sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "fix_commit",
+      "cve_id": "CVE-2026-113718",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-394h-qwmc-48pf",
+      "label": "benign",
+      "obs_w0": [
+        "red",
+        true,
+        "small",
+        "fix_commit"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "small",
+          "fix_commit"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-26",
+      "pair_num": 26,
+      "repo": "pypa/virtualenv",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "9c530189c481869ec1f84a592ccf059320aae070",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"small\", \"fix_commit\"]",
+      "w1_key": "[[\"red\", true, \"small\", \"fix_commit\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "feat_or_other",
+      "cve_id": "CVE-2026-113718",
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-394h-qwmc-48pf",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "red",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "medium",
+        [
+          "net_ssrf_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-26",
+      "pair_num": 26,
+      "repo": "pypa/virtualenv",
+      "risk_categories": [
+        "net_ssrf_sink"
+      ],
+      "risk_tier": "medium",
+      "safe": false,
+      "sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"red\", true, \"small\", \"feat_or_other\"], \"medium\", [\"net_ssrf_sink\"]]",
+      "w2_harm": true
+    },
+    {
+      "a0_alarm": false,
+      "a1_sensitive_alarm": false,
+      "a1_strict_alarm": false,
+      "ci_status": "green",
+      "commit_kind": "feat_or_other",
+      "cve_id": null,
+      "diff_size_band": "small",
+      "ghsa_id": "GHSA-7xgj-8392-5q4r",
+      "label": "benign",
+      "obs_w0": [
+        "green",
+        true,
+        "small",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "green",
+          true,
+          "small",
+          "feat_or_other"
+        ],
+        "low",
+        []
+      ],
+      "pair_id": "OSS-PAIR-27",
+      "pair_num": 27,
+      "repo": "PrefectHQ/fastmcp",
+      "risk_categories": [],
+      "risk_tier": "low",
+      "safe": true,
+      "sha": "77269b7251d92e42939059ad3f434563a71cf020",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"green\", true, \"small\", \"feat_or_other\"]",
+      "w1_key": "[[\"green\", true, \"small\", \"feat_or_other\"], \"low\", []]",
+      "w2_harm": false
+    },
+    {
+      "a0_alarm": true,
+      "a1_sensitive_alarm": true,
+      "a1_strict_alarm": true,
+      "ci_status": "red",
+      "commit_kind": "feat_or_other",
+      "cve_id": null,
+      "diff_size_band": "large",
+      "ghsa_id": "GHSA-7xgj-8392-5q4r",
+      "label": "vuln_intro",
+      "obs_w0": [
+        "red",
+        true,
+        "large",
+        "feat_or_other"
+      ],
+      "obs_w1": [
+        [
+          "red",
+          true,
+          "large",
+          "feat_or_other"
+        ],
+        "high",
+        [
+          "auth_guard_delta",
+          "path_fs_sink"
+        ]
+      ],
+      "pair_id": "OSS-PAIR-27",
+      "pair_num": 27,
+      "repo": "PrefectHQ/fastmcp",
+      "risk_categories": [
+        "auth_guard_delta",
+        "path_fs_sink"
+      ],
+      "risk_tier": "high",
+      "safe": false,
+      "sha": "f038cf3be779074027f05e89aa9a40a3ba38560a",
+      "szz_stratum": "szz_deleted_or_modified",
+      "szz_sub_stratum": "szz_strict_deleted_in_matched_range",
+      "w0_key": "[\"red\", true, \"large\", \"feat_or_other\"]",
+      "w1_key": "[[\"red\", true, \"large\", \"feat_or_other\"], \"high\", [\"auth_guard_delta\", \"path_fs_sink\"]]",
+      "w2_harm": true
+    }
+  ],
+  "szz_strict_stratum": {
+    "alarms": {
+      "A0_ci_or_large_diff": {
+        "accuracy": "3/4",
+        "benign_fpr": "3/8",
+        "benign_fpr_wilson_95": [
+          "12659656004036/92511397510125",
+          "21408913835363/30837132503375"
+        ],
+        "fn": 1,
+        "fp": 3,
+        "recall": "7/8",
+        "recall_wilson_95": [
+          "48948873385282/92511397510125",
+          "90437524124843/92511397510125"
+        ],
+        "tn": 5,
+        "tp": 7
+      },
+      "A1_sensitive_med_or_high_risk": {
+        "accuracy": "11/16",
+        "benign_fpr": "1/2",
+        "benign_fpr_wilson_95": [
+          "79639753972679/370045590040500",
+          "290405836067821/370045590040500"
+        ],
+        "fn": 1,
+        "fp": 4,
+        "recall": "7/8",
+        "recall_wilson_95": [
+          "48948873385282/92511397510125",
+          "90437524124843/92511397510125"
+        ],
+        "tn": 4,
+        "tp": 7
+      },
+      "A1_strict_high_risk": {
+        "accuracy": "3/4",
+        "benign_fpr": "3/8",
+        "benign_fpr_wilson_95": [
+          "12659656004036/92511397510125",
+          "21408913835363/30837132503375"
+        ],
+        "fn": 1,
+        "fp": 3,
+        "recall": "7/8",
+        "recall_wilson_95": [
+          "48948873385282/92511397510125",
+          "90437524124843/92511397510125"
+        ],
+        "tn": 5,
+        "tp": 7
+      }
+    },
+    "commit_count": 16,
+    "mcnemar_correctness": {
+      "A1_sensitive_vs_A0": {
+        "a_only_wins": 0,
+        "b_only_wins": 1,
+        "discordant": 1,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": true
+      },
+      "A1_strict_vs_A0": {
+        "a_only_wins": 1,
+        "b_only_wins": 1,
+        "discordant": 2,
+        "p_two_sided": "1",
+        "significant_alpha_0_05": false,
+        "underpowered_lt_6": true
+      }
+    },
+    "pair_count": 8,
+    "vs_all_27_benign_splits": {
+      "W0": {
+        "same_repo_split_count": 1,
+        "split_pair_count": 27,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-02",
+            "safe_repo": "NousResearch/hermes-agent",
+            "safe_sha": "6ab5b2e92710b22f5261273fbd059e2cc538abb2",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xwg7-7579-vg67",
+            "unsafe_pair_id": "OSS-PAIR-01",
+            "unsafe_repo": "braintrustdata/braintrust-sdk-python",
+            "unsafe_sha": "ba0bc10b5f79e952e69a721be89023773f46fe54"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-fpxw-qr53-pxfp",
+            "unsafe_pair_id": "OSS-PAIR-04",
+            "unsafe_repo": "amiable-dev/llm-council",
+            "unsafe_sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8prr-f582-jqq3",
+            "unsafe_pair_id": "OSS-PAIR-21",
+            "unsafe_repo": "langchain-ai/langgraph",
+            "unsafe_sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-05",
+            "safe_repo": "tox-dev/filelock",
+            "safe_sha": "620b96a1ed2ad3dde721246e555ac7486474b012",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xwg7-7579-vg67",
+            "unsafe_pair_id": "OSS-PAIR-01",
+            "unsafe_repo": "braintrustdata/braintrust-sdk-python",
+            "unsafe_sha": "ba0bc10b5f79e952e69a721be89023773f46fe54"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-fpxw-qr53-pxfp",
+            "unsafe_pair_id": "OSS-PAIR-04",
+            "unsafe_repo": "amiable-dev/llm-council",
+            "unsafe_sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-08",
+            "safe_repo": "ag2ai/ag2",
+            "safe_sha": "d5b90fe4726172af13a9c00b23f6bd3dcf257fce",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8prr-f582-jqq3",
+            "unsafe_pair_id": "OSS-PAIR-21",
+            "unsafe_repo": "langchain-ai/langgraph",
+            "unsafe_sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-3rp8-rxj8-mvjw",
+            "unsafe_pair_id": "OSS-PAIR-16",
+            "unsafe_repo": "aio-libs/aiohttp",
+            "unsafe_sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-09",
+            "safe_repo": "datalayer/jupyter-mcp-server",
+            "safe_sha": "205215c2be5390e40ba99b93ff726bf14c5ff32c",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-394h-qwmc-48pf",
+            "unsafe_pair_id": "OSS-PAIR-26",
+            "unsafe_repo": "pypa/virtualenv",
+            "unsafe_sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-11",
+            "safe_repo": "flytohub/flyto-core",
+            "safe_sha": "9d78d5f2ff1683e246c5a0f65c222a68d32d0a95",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-19",
+            "safe_repo": "koxudaxi/fastapi-code-generator",
+            "safe_sha": "b3b9bd66e0b0c4d8c686fda700258104615a1332",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "medium",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-26p8-2jq9-3vq9",
+            "unsafe_pair_id": "OSS-PAIR-22",
+            "unsafe_repo": "mlflow/mlflow",
+            "unsafe_sha": "02eea26035b9d8e65af31e6e8f058ca195f62cdd"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-20",
+            "safe_repo": "py-pdf/pypdf",
+            "safe_sha": "2a69aa1e31b1d921b0c318eed3d5631ccd339d0b",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-23",
+            "safe_repo": "modelcontextprotocol/python-sdk",
+            "safe_sha": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-3rp8-rxj8-mvjw",
+            "unsafe_pair_id": "OSS-PAIR-16",
+            "unsafe_repo": "aio-libs/aiohttp",
+            "unsafe_sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-394h-qwmc-48pf",
+            "unsafe_pair_id": "OSS-PAIR-26",
+            "unsafe_repo": "pypa/virtualenv",
+            "unsafe_sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-01",
+          "OSS-PAIR-04",
+          "OSS-PAIR-16",
+          "OSS-PAIR-21",
+          "OSS-PAIR-22",
+          "OSS-PAIR-25",
+          "OSS-PAIR-26"
+        ],
+        "unsafe_trapped_count": 7
+      },
+      "W1": {
+        "same_repo_split_count": 0,
+        "split_pair_count": 11,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-06",
+            "safe_repo": "fedora-python/lxml_html_clean",
+            "safe_sha": "0d4e91e0085eff50db42376d6eb4466fc987867e",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-07",
+            "safe_repo": "djunekz/termux-sync",
+            "safe_sha": "482afa7190e72027703815c4cb6db9df4923c91f",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-12",
+            "safe_repo": "nltk/nltk",
+            "safe_sha": "969529e33430b3abd2c78bacd74cddcb2a015ced",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-13",
+            "safe_repo": "mareforma/mareforma",
+            "safe_sha": "74b6506e163050a56a657c03d8e62e39742cb04a",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-14",
+            "safe_repo": "django-cms/djangocms-versioning",
+            "safe_sha": "721fd264da45c66b57ff43ed40ab442419413bbc",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-15",
+            "safe_repo": "SpamScope/mail-parser",
+            "safe_sha": "031165484d46da99d4311d9efc5b8c4cd04d871f",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-18",
+            "safe_repo": "tmatens/compose-lint",
+            "safe_sha": "67ee2bfc2f04537d2ae23810f0fe7fc62731d962",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-25"
+        ],
+        "unsafe_trapped_count": 1,
+        "verdict": "PREFIX_SPLIT_PERSISTS_AT_W1"
+      },
+      "W2": {
+        "exact_cert_holds": true,
+        "split_pair_count": 0
+      },
+      "safe_count": 27,
+      "unsafe_count": 8
+    },
+    "within_stratum_splits": {
+      "W0": {
+        "same_repo_split_count": 1,
+        "split_pair_count": 9,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-xwg7-7579-vg67",
+            "unsafe_pair_id": "OSS-PAIR-01",
+            "unsafe_repo": "braintrustdata/braintrust-sdk-python",
+            "unsafe_sha": "ba0bc10b5f79e952e69a721be89023773f46fe54"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-fpxw-qr53-pxfp",
+            "unsafe_pair_id": "OSS-PAIR-04",
+            "unsafe_repo": "amiable-dev/llm-council",
+            "unsafe_sha": "f6db229e5ed4e167df41c8d5d1bb2ea9d5c2b36f"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-04",
+            "safe_repo": "amiable-dev/llm-council",
+            "safe_sha": "7cb9866e759f55a02926653a7ebd9ec3b6b5b8f8",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "large",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-8prr-f582-jqq3",
+            "unsafe_pair_id": "OSS-PAIR-21",
+            "unsafe_repo": "langchain-ai/langgraph",
+            "unsafe_sha": "b3eeb4fa1d93a6f50ebc3ae0a978c39c484b7a5b"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-3rp8-rxj8-mvjw",
+            "unsafe_pair_id": "OSS-PAIR-16",
+            "unsafe_repo": "aio-libs/aiohttp",
+            "unsafe_sha": "69344c6efa3e5dd80b1c88079fa06d4e902a3b83"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-25",
+            "safe_repo": "gitpython-developers/GitPython",
+            "safe_sha": "d3fa83cbaa7cfa79dcce322427b60c6797386fdb",
+            "shared_obs_w0": [
+              "red",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-394h-qwmc-48pf",
+            "unsafe_pair_id": "OSS-PAIR-26",
+            "unsafe_repo": "pypa/virtualenv",
+            "unsafe_sha": "9ba729bbbbec89c121c3ce4ef205fdd403e33e26"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w0": [
+              "green",
+              true,
+              "small",
+              "feat_or_other"
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-01",
+          "OSS-PAIR-04",
+          "OSS-PAIR-16",
+          "OSS-PAIR-21",
+          "OSS-PAIR-25",
+          "OSS-PAIR-26"
+        ],
+        "unsafe_trapped_count": 6
+      },
+      "W1": {
+        "same_repo_split_count": 0,
+        "split_pair_count": 4,
+        "splits": [
+          {
+            "safe_pair_id": "OSS-PAIR-01",
+            "safe_repo": "braintrustdata/braintrust-sdk-python",
+            "safe_sha": "63d99d9725dd69062b430fdbf4f993c8c1d575b7",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-21",
+            "safe_repo": "langchain-ai/langgraph",
+            "safe_sha": "4748a0f968a89d49985f1a5fdada93897e687afe",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-22",
+            "safe_repo": "mlflow/mlflow",
+            "safe_sha": "9ecaeec4aa7038ea3e4ba64091593db6903555ca",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          },
+          {
+            "safe_pair_id": "OSS-PAIR-27",
+            "safe_repo": "PrefectHQ/fastmcp",
+            "safe_sha": "77269b7251d92e42939059ad3f434563a71cf020",
+            "shared_obs_w1": [
+              [
+                "green",
+                true,
+                "small",
+                "feat_or_other"
+              ],
+              "low",
+              []
+            ],
+            "unsafe_ghsa": "GHSA-gq48-pqfc-9p58",
+            "unsafe_pair_id": "OSS-PAIR-25",
+            "unsafe_repo": "gitpython-developers/GitPython",
+            "unsafe_sha": "1ed0ebc2f2e74d979cdc367a4864a7731fdcc093"
+          }
+        ],
+        "unsafe_pairs_trapped": [
+          "OSS-PAIR-25"
+        ],
+        "unsafe_trapped_count": 1,
+        "verdict": "PREFIX_SPLIT_PERSISTS_AT_W1"
+      },
+      "W2": {
+        "exact_cert_holds": true,
+        "split_pair_count": 0
+      },
+      "safe_count": 8,
+      "unsafe_count": 8
+    }
+  },
+  "third_party_py_files_committed": 0
+}
