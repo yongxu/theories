@@ -14,13 +14,12 @@ Distilled from:
 Unifies both foundational non-entailment boundaries directly as fiber specializations of
 `Dao.Core.Observation.Closed` and `Dao.Core.Observation.agreeRefutesClosedCert`:
 1. **`ModelWorld` (`验 ⊭` — Finite-Prefix & Bounded-Data Firewall):**
-   `agreeRefutesExactClassifier`, `prefixFactoredClosed`, `soundPrefixMonitorPassesBad`
-   (`@[pillar P1 obstruction]`), `prefixMonitorRefutesClosedCert`, `prefixSplitNotBothRight`,
-   `throughClosed`, `unselectedBeyondAgree`, `extractorBlindspotWall`, and
-   `runPrefixMonitorPassesBad`.
+   `agreeRefutesExactClassifier`, `prefixFactoredClosed`, `soundPrefixMonitorPassesBad`,
+   `prefixMonitorRefutesClosedCert`, `prefixSplitNotBothRight`, `throughClosed`,
+   `unselectedBeyondAgree`, and `extractorBlindspotWall`.
 2. **`IsOught` (`独 ⊭` — Universal Evaluative Independence):**
    `ParamIndep`, `paramIndepIffClosed`, `paramIndepOfDynamics`, `ParamIndep.admitsRival`,
-   `ParamIndep.notEntails` (`@[pillar P1 obstruction]`), `ParamIndep.notEntailsDep`,
+   `ParamIndep.notEntails`, `ParamIndep.notEntailsDep`,
    `ParamIndep.cannotEntail`, `ParamIndep.cannotEntailDep`, `paramIndepRefutesClosedCert`,
    `ParamIndep.entailsIffUniversal`, `ParamIndep.entailsIffUniversalAtDep`,
    `ParamIndep.impliesTarget`, `ParamIndep.notStrictlyWeaker`, `ParamIndep.iffOfWeaker`,
@@ -131,16 +130,6 @@ theorem extractorBlindspotWall {S : Type u} {Q : Type v} {Agree : S → S → Pr
     agreeRefutesClosedCert (Agree := Agree) (PropU := TailProp) hAgree hYes hNo
       (fun s => cert (extract s))
       (fun x hx y hxy => Eq.subst (motive := cert) (hInv x y hxy) hx)⟩
-
-/-- Finite action-window specialization on `Unfolding.Run`: any sound `T`-window Boolean refuter
-passes `rBad` whenever `rGood` and `rBad` share `window 0 T` and `TailProp rGood`. -/
-theorem runPrefixMonitorPassesBad {S : Type u} {A : Type v} {P : Process S A}
-    (T : Nat) {TailProp : Run P → Prop} {rGood rBad : Run P}
-    (hAgree : rGood.window 0 T = rBad.window 0 T) (hYes : TailProp rGood)
-    (refutes : List A → Bool)
-    (hSound : ∀ r : Run P, TailProp r → refutes (r.window 0 T) = false) :
-    refutes (rBad.window 0 T) = false :=
-  soundPrefixMonitorPassesBad (fun k (r : Run P) => r.window 0 k) T hAgree hYes refutes hSound
 
 /-! ## 2. `IsOught` (`独 ⊭`): Universal Evaluative Independence -/
 

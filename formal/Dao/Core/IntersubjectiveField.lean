@@ -18,49 +18,49 @@ and intersubjective calibration around an open generative fixed point without co
 1. **Relational Mutual Constitution (`点由线生，线以点驻，共织成象`):**
    - `nodeDeterminedByIncidentSlices`: two states induce the same emergent focal node iff they agree
      on every incident observational slice.
-   - `emergentGraphCoheresOfFiberRespecting` (`@[pillar P1 construction]`): when dynamics transport
+   - `emergentGraphCoheresOfFiberRespecting`: when dynamics transport
      across `focusFiber` and `Safe` is node-closed, every induced edge lifts cleanly from any
      representative, `Box dyn Safe` is `Closed` on emergent nodes, and `Box dyn Safe` agrees
      pointwise with `Box (inducedEdge F dims dyn) Safe`.
-   - `emergentNodeSplitRefutesClosedCert` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `emergentNodeSplitRefutesClosedCert`:
      whenever two states in the same emergent node split `Box dyn Safe`, every node-closed cert fails.
    - `mutualConstitutionWitness`: finite `0`-axiom witness on `Bool × Bool` with a genuine
      non-identity state-flip transition `(true, false) ↦ (false, true)` invoking both theorems.
    - `nodeImage`, `emergentNodeSplit` & `emergentNodeSplitOpensEndogenousDimension`
-     (P4 construction, instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`):
+     (instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`):
      an emergent-node split plus one decidable `Box dyn Safe`-probe is an instance of the
      `观盲 ⇄ 开维` mother lemma on the node stage; `mutualNodeGenesisWitness` is a finite witness.
 2. **Field vs. Field-Image (`场` vs. `场的象`):**
-   - `faithfulFieldImageGuidesViableAction` (`@[pillar P2 construction, refines Dao.Core.Persistence.neutralPairGfpViability]`):
+   - `faithfulFieldImageGuidesViableAction`:
      a basin `K ⊆ Viable` closed under an image-guided step keeps `guidedIter` viable forever (`Gfp`).
-   - `fieldImageNeverEqualsExhaustiveField` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `fieldImageNeverEqualsExhaustiveField`:
      any split invisible to the field-image `img` refutes every `img`-closed certificate and forces
      every image-only policy `Img → Act` to act identically across the blindspot.
 3. **The Intersubjective Trilemma (`齐同` vs. `乱` vs. `和`):**
-   - `coerciveUniformityBlindsDistinctSlice` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `coerciveUniformityBlindsDistinctSlice`:
      collapsing everyone to `dimsA` blinds the group to `SharedBase` splits, whereas adjoining the
      suppressed perspective `dB` strictly refines `focusFiber F dimsA` and separates `(s₁, s₂)`.
-   - `isolatedSilosFailSharedBase` (`@[pillar P3 obstruction]`): disconnected silos each fail the
+   - `isolatedSilosFailSharedBase`: disconnected silos each fail the
      shared viability predicate.
-   - `intersubjectiveJointMirrorRestoresSharedBase` (`@[pillar P3 construction, refines Dao.Core.Observation.wideningRefinesSeparates]`):
+   - `intersubjectiveJointMirrorRestoresSharedBase`:
      composing distinct slice families (`dimsA ++ dimsB`) without erasing either refines both
      perspectives and yields an exact `Closed` certificate for `SharedBase`.
    - `intersubjectiveTrilemmaWitness`: finite `0`-axiom contrast across all three regimes.
-   - `crossContextScalarCollapseRefutesHarmony` (`@[pillar P3 obstruction, refines Dao.Core.Composition.totalRefutesCrossedRelations]`):
+   - `crossContextScalarCollapseRefutesHarmony`:
      crossed intersubjective demands cannot be faithfully flattened into a scalar total preorder.
 4. **The Open Generative Fixed Point (`开放生成不动点 / 北极星`):**
-   - `sealedMapRefutedByDiagonalOpenness` (`@[pillar P4 obstruction, refines Dao.Core.Openness.gapUnsaid]`):
+   - `sealedMapRefutedByDiagonalOpenness`:
      no static boolean map captures its own diagonal complement.
-   - `OpenExtensionChain` & `openGenerativeRhythmInvariance` (`@[pillar P4 construction, refines Dao.Core.Openness.endogenousSigmaGenesis]`):
+   - `OpenExtensionChain` & `openGenerativeRhythmInvariance`:
      across any finite chain of endogenous dimension-opening steps, universal invariants and live
      contexts are conservatively preserved while `¬ SealingConstraint` holds invariantly.
 5. **"Understanding How to Understand" Across Heterogeneous Agents:**
-   - `sharedMetaGrammarCalibratesDistinctAgents` (`@[pillar P1 construction]`): across distinct
+   - `sharedMetaGrammarCalibratesDistinctAgents`: across distinct
      carriers `S_A, S_B` linked by a directional fiber-respecting bridge `h : S_A → S_B`, invariants
      pull back faithfully from `B` to `A` and blindspots on `A` diagnose blindspots on `B`.
 6. **Permanent Firewalls Protecting the North Star (`验 ⊭` & `独 ⊭`):**
-   - `finiteFieldConsensusNeverCertifiesEternity` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]`)
-   - `fieldImageIlluminatesWithoutCoercingBeing` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]`)
+   - `finiteFieldConsensusNeverCertifiesEternity` (specialization of `Boundaries.soundPrefixMonitorPassesBad`)
+   - `fieldImageIlluminatesWithoutCoercingBeing` (specialization of `Boundaries.ParamIndep.notEntails`)
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -371,12 +371,11 @@ theorem fieldImageNeverEqualsExhaustiveField {S : Type u} {Act : Type v} {Img : 
 
 /-! ## 3. The Intersubjective Trilemma (`齐同` vs. `乱` vs. `和`) -/
 
-/-- **Coercive Uniformity Blinds Distinct Perspective (`coerciveUniformityBlindsDistinctSlice`, P1 obstruction, `0` axioms):**
+/-- **Coercive Uniformity Blinds Distinct Perspective (`coerciveUniformityBlindsDistinctSlice`, `0` axioms):**
 enforcing `dimsA` universally while suppressing an orthogonal perspective `dB` that splits `(s₁, s₂)`
 on `SharedBase`:
 (1) refutes every `focusFiber F dimsA`-closed collective certificate;
 (2) proves that restoring `dB` (`dB :: dimsA`) strictly refines `focusFiber F dimsA` and separates `(s₁, s₂)`. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
 theorem coerciveUniformityBlindsDistinctSlice {S : Type u} {I : Type v} {Obs : Type w}
     (F : SliceFamily S I Obs) (dimsA : List I) (dB : I)
     (SharedBase : S → Prop) {s₁ s₂ : S}
@@ -473,10 +472,9 @@ theorem intersubjectiveTrilemmaWitness :
     exact hx
   exact ⟨hSilos.1, hSilos.2, hJoint⟩
 
-/-- **Cross-Context Scalar Collapse Refutes Harmony (`crossContextScalarCollapseRefutesHarmony`, P3 obstruction, `0` axioms):**
+/-- **Cross-Context Scalar Collapse Refutes Harmony (`crossContextScalarCollapseRefutesHarmony`, `0` axioms):**
 instantiates `Dao.Core.Composition.totalRefutesCrossedRelations`: crossed viability demands
 across distinct agents/contexts cannot be faithfully compressed into any scalar total preorder. -/
-@[pillar P3 obstruction, refines Dao.Core.Composition.totalRefutesCrossedRelations]
 theorem crossContextScalarCollapseRefutesHarmony {C : Type u} {S : Type v}
     (live : C → S → Prop) (le : S → S → Prop)
     (hTotal : ∀ x y, le x y ∨ le y x)
@@ -559,10 +557,9 @@ theorem sharedMetaGrammarCalibratesDistinctAgents
 
 /-! ## 6. Permanent Firewalls Protecting the North Star (`验 ⊭` & `独 ⊭`) -/
 
-/-- **Finite Field Consensus Never Certifies Eternity (`finiteFieldConsensusNeverCertifiesEternity`, P1 obstruction, `0` axioms, `验 ⊭`):**
+/-- **Finite Field Consensus Never Certifies Eternity (`finiteFieldConsensusNeverCertifiesEternity`, `0` axioms, `验 ⊭`):**
 instantiates `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`: any sound intersubjective monitor
 reading only finite history `T` passes a trajectory that tears at `T + 1`. -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]
 theorem finiteFieldConsensusNeverCertifiesEternity {Tr : Type u} {Q : Type v}
     (prefixOf : Nat → Tr → Q) (T : Nat) {HealthyField : Tr → Prop}
     {tGood tTearLater : Tr}
@@ -573,11 +570,10 @@ theorem finiteFieldConsensusNeverCertifiesEternity {Tr : Type u} {Q : Type v}
     monitorFlags (prefixOf T tTearLater) = false :=
   soundPrefixMonitorPassesBad prefixOf T hSamePrefix hGood monitorFlags hSound
 
-/-- **Field-Image Illuminates Without Coercing Being (`fieldImageIlluminatesWithoutCoercingBeing`, P1 obstruction, `0` axioms, `独 ⊭`):**
+/-- **Field-Image Illuminates Without Coercing Being (`fieldImageIlluminatesWithoutCoercingBeing`, `0` axioms, `独 ⊭`):**
 instantiates `Dao.Core.Boundaries.ParamIndep.notEntails`: any stance-invariant (`ParamIndep`)
 descriptive meta-law of the field-image never entails a normative way-of-being `WayTarget : V → Prop`
 whenever an alternative stance violates `WayTarget` (protecting the freedom of `THEWAY.md`). -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]
 theorem fieldImageIlluminatesWithoutCoercingBeing {D : Type u} {V : Type v}
     {metaLaw : D → V → Prop} (ind : ParamIndep metaLaw)
     {WayTarget : V → Prop}

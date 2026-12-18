@@ -24,7 +24,7 @@ group $G$ (`群作于域`), `蕴` for preimages $p^{-1}(b)$ (`同蕴 / 闭蕴 / 
    `ker(onGroup)` contains unit, is closed under product, inverse, and conjugation;
    `onGroup a = onGroup b ↔ b⁻¹a ∈ ker`; the coset relation is a congruence; `im(onGroup)` is a
    subgroup.
-3. **`归 ∘ 契 ∘ 属` (`equivHomFactorizesGuiQiShu`, `@[pillar P1 construction]`):**
+3. **`归 ∘ 契 ∘ 属` (`equivHomFactorizesGuiQiShu`):**
    Every equivariant map factors as `Shu ∘ Qi ∘ Gui`: `Gui` onto the kernel coimage `Coim f`
    (setoid presentation with equality `KerRel f`), `Qi` a setoid bijection onto `Img f`, `Shu` the
    injective inclusion, all three equivariant (with `imageActPartialClosureWitness` showing `Img f`
@@ -37,14 +37,13 @@ group $G$ (`群作于域`), `蕴` for preimages $p^{-1}(b)$ (`同蕴 / 闭蕴 / 
    lift, upward blindness persistence (`Observation.fiberSplitMapCoarsen`), and split localization
    with lower-scale shielding.
 5. **Law Transfer Along `属`, `ModularWriteIsolated` Bridge, and Side-Channel Tear:**
-   `writeIsolatedShuTransfersLaw` (`@[pillar P2 construction]`), `ShuEmbed.comp`,
+   `writeIsolatedShuTransfersLaw`, `ShuEmbed.comp`,
    `readoutIsolatedComp`, `writeIsolatedIffEquivariant` (deterministic isolation iff readout
    equivariance / `DynamicXiang`), `readoutIsolatedOfModularWriteIsolated` (exact structural bridge
    from `SurgicalIntervention.ModularWriteIsolated` to `ReadoutIsolated` over `Observation.quotRel`),
    `readoutIsolatedOfModularWriteIsolatedPassiveClosed` + `roosterDawnTransferWitness`
    (deterministic passive-closed bridge plugging directly into `writeIsolatedShuTransfersLaw`),
-   `ambientSidechannelRefutesNaiveShuTransfer` (`@[pillar P1 obstruction]`,
-   `TEAR_AMBIENT_SIDECHANNEL`), and `isolatedAmbientTransfersWitness`.
+   `ambientSidechannelRefutesNaiveShuTransfer` (`TEAR_AMBIENT_SIDECHANNEL`), and `isolatedAmbientTransfersWitness`.
 6. **Constructive Atom Separation Witnesses:**
    `scaleAddNotDeterminedByOrderWitness` (`量` vs `不逾`),
    `passiveDynamicsNotDetermineIntervention` (`动` vs `施`), `quoteStratumSeparationWitness` (`称`

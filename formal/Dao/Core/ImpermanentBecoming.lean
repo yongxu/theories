@@ -21,50 +21,50 @@ across 6 theorem clusters:
 
 1. **Impermanence & Shifting Cuts (`道可道，非常道` / Temporary Factorization):**
    - `TimeSliceFamily`: epoch-indexed observational slice family `Nat → SliceFamily S I Obs`.
-   - `temporaryIsExactAtEpoch` (`@[pillar P1 construction]`): while `focusFiber (F t) C.dims`
+   - `temporaryIsExactAtEpoch`: while `focusFiber (F t) C.dims`
      remains aligned with `C.family`, `C.token` matches the epoch's focal fiber and closes predicates.
-   - `impermanenceBreaksFrozenName` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `impermanenceBreaksFrozenName`:
      once temporal drift splits `d ∈ C.dims` at epoch `T` across `ViableT`, the frozen token
      compiled at `t = 0` collapses `(s₁, s₂)`, refuting every `C.token`-closed certificate and every
      frozen decoder.
    - `shiftingCutLanguageWitness`: finite `0`-axiom witness on `Bool × Bool` invoking both theorems.
 2. **Non-Commuting Complementary Cuts (`波粒/测不准` Conceptual Relational Geometry):**
-   - `DisturbingCut` & `nonCommutingCutsRefuteStaticProperties` (`@[pillar P1 obstruction]`):
+   - `DisturbingCut` & `nonCommutingCutsRefuteStaticProperties`:
      order-dependent intervention/readout cuts admit no static simultaneous value map matching
      both observation orders.
-   - `RelCut`, `IsSharp`, `HasSpread`, & `complementaryCutsForbidJointSharpness` (`@[pillar P3 obstruction]`):
+   - `RelCut`, `IsSharp`, `HasSpread`, & `complementaryCutsForbidJointSharpness`:
      mutual complementarity forbids joint sharpness and forces spread on post-measurement states.
    - `CompState` & `complementaryFourStateWitness`: concrete 4-state `0`-axiom witness verifying
      mutual complementarity, no joint sharpness, and sequential non-commutativity `P → P` vs `P → W → P`.
 3. **The Adaptive Impermanence Corridor (`恒僵` vs. `纯乱` vs. `生生不息`):**
-   - `frozenWorldTrivialReflexSuffices` (`@[pillar P2 construction]`): in a totally static world,
+   - `frozenWorldTrivialReflexSuffices`: in a totally static world,
      a fixed reflex sustains `Gfp` viability forever with zero need for adaptation.
-   - `pureChaosDestroysSlicePolicy` (`@[pillar P1 obstruction]`): under observation-blind chaotic
+   - `pureChaosDestroysSlicePolicy`: under observation-blind chaotic
      transitions, no `focusFiber`-respecting policy keeps `Safe` for even 1 step.
    - `chaoticFiberSplitRefutesCert`: an alias of `IntersubjectiveField.emergentNodeSplitRefutesClosedCert`
      (fiber splits in `Box` refute all `focusFiber`-closed certificates), kept for a paper's citations.
-   - `pureChaosWitness` & `livingImpermanenceCorridorWitness` (`@[pillar P4 construction, refines Dao.Core.Openness.endogenousSigmaGenesis]`):
+   - `pureChaosWitness` & `livingImpermanenceCorridorWitness`:
      concrete `0`-axiom witnesses isolating pure chaos vs. structured impermanence with compression
      leverage (`t = 0`), drift blindness (`t = 1`), decompression recovery, and open genesis.
 4. **Co-Becoming vs. Fixation Lock-In (`随世共化` vs. `执念自锁`):**
-   - `fixationSelfSealingBlindCycle` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `fixationSelfSealingBlindCycle`:
      combining `Unread` (`unreadCourse`) and `Locked` (`lockedStays`) proves a self-sealed cycle
      stays locked forever while blinding every `(share, rule)`-only certificate to failing `B`.
-   - `coBecomingBreaksFixationLock` (`@[pillar P1 construction, refines Dao.Core.Observation.wideningRefinesSeparates]`):
+   - `coBecomingBreaksFixationLock`:
      external feedback coupling breaks `Unread` (`readsBeyondOfApart`) and constructs an exact
      widened certificate separating healthy and failing states.
    - `fixationVsCoBecomingWitness`: concrete `0`-axiom witness contrasting both regimes.
 5. **Decoupled Proliferation & Host-Substrate Drain (`癌` as Abstract Multi-Scale Case):**
-   - `HostSubState`, `coupledFeedbackPreservesHostGfp` (`@[pillar P2 construction, refines Dao.Core.Persistence.neutralPairGfpViability]`):
+   - `HostSubState`, `coupledFeedbackPreservesHostGfp`:
      host-floor coupled dynamics preserve viability in `Gfp` indefinitely.
-   - `decoupledProliferationExhaustsHostAndSelf` (`@[pillar P2 obstruction, refines Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts]`):
+   - `decoupledProliferationExhaustsHostAndSelf`:
      monotone local `subMass` growth decoupled from `hostReserve` drains the host strictly to `0`
      at step `(run 0).hostReserve`, keeps it `0`, and destroys `SubViable`.
    - `subMassOnlyProxyBlindToHostCollapse` & `decoupledProliferationWitness`: concrete `0`-axiom
      witness contrasting coupled permanence vs. finite-step host-and-self collapse.
 6. **Permanent Firewalls (`验 ⊭` & `独 ⊭`):**
-   - `finiteBecomingHistoryNeverCertifiesEternity` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]`)
-   - `becomingDynamicsNotEntailsNormativeWay` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]`)
+   - `finiteBecomingHistoryNeverCertifiesEternity` (specialization of `Boundaries.soundPrefixMonitorPassesBad`)
+   - `becomingDynamicsNotEntailsNormativeWay` (specialization of `Boundaries.ParamIndep.notEntails`)
 
 All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
@@ -844,10 +844,9 @@ theorem decoupledProliferationWitness :
 
 /-! ## 6. Permanent Epistemic & Normative Firewalls (`验 ⊭` & `独 ⊭`) -/
 
-/-- **Finite Becoming History Never Certifies Eternity (`finiteBecomingHistoryNeverCertifiesEternity`, P1 obstruction, `0` axioms, `验 ⊭`):**
+/-- **Finite Becoming History Never Certifies Eternity (`finiteBecomingHistoryNeverCertifiesEternity`, `0` axioms, `验 ⊭`):**
 instantiates `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`: any sound prefix monitor over a
 becoming trajectory up to `T` must green-light a trajectory that splits or drifts after `T`. -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]
 theorem finiteBecomingHistoryNeverCertifiesEternity {Tr : Type u} {Q : Type v}
     (prefixOf : Nat → Tr → Q) (T : Nat) {HealthyRun : Tr → Prop}
     {tSafe tDriftLater : Tr}
@@ -858,11 +857,10 @@ theorem finiteBecomingHistoryNeverCertifiesEternity {Tr : Type u} {Q : Type v}
     monitorFlags (prefixOf T tDriftLater) = false :=
   soundPrefixMonitorPassesBad prefixOf T hSamePrefix hSafe monitorFlags hSound
 
-/-- **Becoming Dynamics Does Not Entail Normative Way (`becomingDynamicsNotEntailsNormativeWay`, P1 obstruction, `0` axioms, `独 ⊭`):**
+/-- **Becoming Dynamics Does Not Entail Normative Way (`becomingDynamicsNotEntailsNormativeWay`, `0` axioms, `独 ⊭`):**
 instantiates `Dao.Core.Boundaries.ParamIndep.notEntails`: any stance-invariant (`ParamIndep`)
 law of impermanent becoming never entails a normative way-of-being `WayTarget : V → Prop`
 whenever an alternative stance violates `WayTarget` (preserving `THEWAY.md`'s free commitment). -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]
 theorem becomingDynamicsNotEntailsNormativeWay {D : Type u} {V : Type v}
     {law : D → V → Prop} (ind : ParamIndep law)
     {WayTarget : V → Prop}

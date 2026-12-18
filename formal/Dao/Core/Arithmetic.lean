@@ -1440,7 +1440,9 @@ theorem weierstrassList (k : Nat) :
     exact Nat.le_trans h1
       (Eq.subst (motive := fun n => _ ≤ n) h4 (Eq.subst (motive := fun n => n ≤ _) h2.symm h3))
 
-/-- Scaled Lipschitz bound: `k * |f x - f y| ≤ m * |x - y|`. -/
+/-- Scaled integer Lipschitz bound: `k * |f x - f y| ≤ m * |x - y|` for `f : Int → Int`.
+Note: because the domain is `Int`, testing adjacent points `x + 1, x` gives
+`k * (f (x + 1) - f x).natAbs ≤ m`; whenever `m < k`, `f` is constant on `Int`. -/
 def LipBound (k m : Nat) (f : Int → Int) : Prop :=
   ∀ x y : Int, k * (f x - f y).natAbs ≤ m * (x - y).natAbs
 
@@ -1527,7 +1529,14 @@ theorem residualStackProdLower (k : Nat) :
       (Eq.subst (motive := fun n => _ ≤ n) h5
         (Eq.subst (motive := fun n => n ≤ _) h3.symm h4))
 
-/-- Uniform lower-bound floor for any residual shaper stack whose Lipschitz bounds sum to at most `k` (`0` axioms). -/
+/-- Discrete Weierstrass lower bound for an integer residual stack `ls` whose Lipschitz numerators
+sum to at most `k` (`0` axioms).
+
+Scope note (integer rigidity): because `ResidualShaper.fn : Int → Int` acts on `Int`,
+evaluating `LipBound k m f` at adjacent integers `x + 1, x` yields `k * (f (x + 1) - f x).natAbs ≤ m`.
+Hence whenever `m < k`, `f` is constant on `Int` (so each strictly contractive integer layer
+is just a translation, and `applyStack k ls` is a translation whenever `listSum (stackBounds k ls) < k`);
+when `listSum (stackBounds k ls) = k`, the lower bound `(k - k) * |x - y| = 0` is zero. -/
 theorem residualStackUniformFloor {k : Nat} (hk : 0 < k)
     (ls : List (ResidualShaper k)) (hSum : listSum (stackBounds k ls) ≤ k) (x y : Int) :
     (k - listSum (stackBounds k ls)) * (x - y).natAbs ≤
