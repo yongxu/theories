@@ -1,6 +1,7 @@
 import Dao.Core.Meta
 import Dao.Core.Unfolding
 import Dao.Core.Persistence
+import Dao.Core.JointKernel
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Mathlib.Order.FixedPoints
@@ -1161,66 +1162,6 @@ theorem treeKlLeExpectedStopMulMaxActionKl {Act Obs : Type}
               maxActionKl P₁ P₀ := by ring
     · rw [if_pos rfl, if_pos rfl, zero_mul]
 
-/-- Finite log-sum inequality derived directly from `klDivFinsetNonneg`. -/
-theorem logSumIneq {ι : Type*} (s : Finset ι) (q p : ι → ℝ)
-    (hq : ∀ i ∈ s, 0 ≤ q i) (hp : ∀ i ∈ s, 0 ≤ p i)
-    (hsupp : ∀ i ∈ s, p i = 0 → q i = 0) :
-    (∑ i ∈ s, q i) * (Real.log (∑ i ∈ s, q i) - Real.log (∑ i ∈ s, p i)) ≤
-      ∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i)) := by
-  set Q : ℝ := ∑ i ∈ s, q i
-  set P : ℝ := ∑ i ∈ s, p i
-  have hQnonneg : 0 ≤ Q := Finset.sum_nonneg hq
-  have hPnonneg : 0 ≤ P := Finset.sum_nonneg hp
-  rcases eq_or_lt_of_le hQnonneg with hQ0 | hQpos
-  · have hqzero : ∀ i ∈ s, q i = 0 := (Finset.sum_eq_zero_iff_of_nonneg hq).mp hQ0.symm
-    rw [← hQ0, zero_mul]
-    have hsum0 : ∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i)) = 0 :=
-      Finset.sum_eq_zero fun i hi => by rw [hqzero i hi, zero_mul]
-    rw [hsum0]
-  · have hPpos : 0 < P := by
-      refine lt_of_le_of_ne hPnonneg fun hP0 => ?_
-      have hpzero : ∀ i ∈ s, p i = 0 := (Finset.sum_eq_zero_iff_of_nonneg hp).mp hP0.symm
-      have hqzero : ∀ i ∈ s, q i = 0 := fun i hi => hsupp i hi (hpzero i hi)
-      have hQzero : Q = 0 := Finset.sum_eq_zero hqzero
-      linarith
-    let qhat : ι → ℝ := fun i => q i / Q
-    let phat : ι → ℝ := fun i => p i / P
-    have hqhatNonneg : ∀ i ∈ s, 0 ≤ qhat i := fun i hi => div_nonneg (hq i hi) hQpos.le
-    have hphatNonneg : ∀ i ∈ s, 0 ≤ phat i := fun i hi => div_nonneg (hp i hi) hPpos.le
-    have hqhatSum : ∑ i ∈ s, qhat i = 1 := by
-      simp only [qhat]
-      rw [← Finset.sum_div]
-      exact div_self hQpos.ne'
-    have hphatSum : ∑ i ∈ s, phat i = 1 := by
-      simp only [phat]
-      rw [← Finset.sum_div]
-      exact div_self hPpos.ne'
-    have hAc : ∀ i ∈ s, phat i = 0 → qhat i = 0 := fun i hi hpi0 => by
-      have hp0 : p i = 0 := (div_eq_zero_iff.mp hpi0).resolve_right hPpos.ne'
-      simp only [qhat, hsupp i hi hp0, zero_div]
-    have hKlNonneg := klDivFinsetNonneg s qhat phat hqhatNonneg hqhatSum hphatNonneg hphatSum hAc
-    have hScaled : 0 ≤ Q * klDivFinset s qhat phat := mul_nonneg hQpos.le hKlNonneg
-    have hRewrite :
-        Q * klDivFinset s qhat phat =
-          (∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i))) -
-            Q * (Real.log Q - Real.log P) := by
-      unfold klDivFinset
-      rw [Finset.mul_sum]
-      have hterm : ∀ i ∈ s,
-          Q * (qhat i * (Real.log (qhat i) - Real.log (phat i))) =
-            q i * (Real.log (q i) - Real.log (p i)) - q i * (Real.log Q - Real.log P) := by
-        intro i hi
-        by_cases hqi : q i = 0
-        · simp [qhat, hqi]
-        · have hpi : p i ≠ 0 := fun hp0 => hqi (hsupp i hi hp0)
-          simp only [qhat, phat]
-          rw [Real.log_div hqi hQpos.ne', Real.log_div hpi hPpos.ne']
-          field_simp [hQpos.ne']
-          ring
-      rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, ← Finset.sum_mul]
-    rw [hRewrite] at hScaled
-    linarith
-
 theorem binaryKlDpi {Act Obs : Type} [Fintype Obs]
     (P₁ P₀ : Act → FinDist Obs) (hAc : ActionAbsCont P₁ P₀)
     (test : SeqTest Act Obs) (h : List Obs) (n : ℕ) :
@@ -1314,6 +1255,102 @@ theorem zeroMaxActionKlForcesBlindness {Act Obs : Type}
   have hch := (maxActionKlEqZeroIff P₁ P₀ hAc).mp hzero
   have halarm := alarmProbEqOfChannelsEq P₁ P₀ hch test T []
   exact ⟨halarm, by linarith⟩
+
+/-- Expected stopping time `expectedStop` is always nonnegative. -/
+theorem stopNonneg {Act Obs : Type} [Fintype Obs] (P : Act → FinDist Obs)
+    (test : SeqTest Act Obs) (n : ℕ) (h : List Obs) : 0 ≤ expectedStop P test h n := by
+  induction n generalizing h with
+  | zero => exact le_rfl
+  | succ n ih =>
+    rw [expectedStopSucc]
+    split
+    · exact le_rfl
+    · exact add_nonneg zero_le_one (Finset.sum_nonneg (fun o _ =>
+        mul_nonneg ((P (test.act h)).nonneg o) (ih (o :: h))))
+
+/-- **Mixture Wald–Chernoff Lower Bound (`mixedWald`):**
+when both observation channels `P₁, P₀` mix active channels `Q₁ ≪ Q₀` with a shared baseline `B`
+at weight `w ∈ (0, 1]` (`Mixed w (B a) (Qᵢ a) (Pᵢ a)`), `mixedKl` dilutes the per-step KL
+capacity by `w` and scales the Wald–Chernoff stopping-time lower bound by `1 / w`. -/
+theorem mixedWald {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]
+    {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) (B Q₁ Q₀ P₁ P₀ : Act → FinDist Obs)
+    (h₁ : ∀ a, Mixed w (B a) (Q₁ a) (P₁ a))
+    (h₀ : ∀ a, Mixed w (B a) (Q₀ a) (P₀ a)) (hQ : ActionAbsCont Q₁ Q₀)
+    (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ}
+    (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar)
+    (hsum : αBar + βBar ≤ 1) (hD : 0 < maxActionKl Q₁ Q₀) :
+    binaryKl (1 - βBar) αBar / (w * maxActionKl Q₁ Q₀) ≤ expectedStop P₁ test [] T := by
+  have hP : ActionAbsCont P₁ P₀ := fun a =>
+    mixedAc hw hw1 (h₁ a) (h₀ a) (hQ a)
+  have hDP : 0 < maxActionKl P₁ P₀ := by
+    apply lt_of_le_of_ne (maxActionKlNonneg P₁ P₀ hP)
+    intro he
+    have eq := (maxActionKlEqZeroIff P₁ P₀ hP).mp he.symm
+    apply hD.ne'
+    apply (maxActionKlEqZeroIff Q₁ Q₀ hQ).mpr
+    intro a
+    apply FinDist.ext
+    intro o
+    have ho := congrArg (fun p : FinDist Obs => p.w o) (eq a)
+    change (P₁ a).w o = (P₀ a).w o at ho
+    rw [h₁ a o, h₀ a o] at ho
+    exact mul_left_cancel₀ hw.ne' (add_left_cancel ho)
+  have bound : maxActionKl P₁ P₀ ≤ w * maxActionKl Q₁ Q₀ := by
+    exact Finset.sup'_le Finset.univ_nonempty (actionKl P₁ P₀) fun a _ =>
+      (mixedKl hw hw1 (h₁ a) (h₀ a) (hQ a)).trans
+        (mul_le_mul_of_nonneg_left (actionKlLeMaxActionKl Q₁ Q₀ a) hw.le)
+  have old := waldChernoffLowerBound P₁ P₀ hP test T hα hβ hsum hDP
+  exact (div_le_iff₀ (mul_pos hw hD)).mpr (((div_le_iff₀ hDP).mp old).trans
+    (mul_le_mul_of_nonneg_left bound (stopNonneg P₁ test T [])))
+
+/-- Exponential weight `exp s₁ / (exp s₁ + N * exp s₀)` of one distinguished slot competing
+against `N` uniform distractor slots with score `s₀`. -/
+noncomputable def expSlotWeight (N : ℕ) (s₁ s₀ : ℝ) : ℝ :=
+  Real.exp s₁ / (Real.exp s₁ + (N : ℝ) * Real.exp s₀)
+
+theorem expSlotWeightPos (N : ℕ) (s₁ s₀ : ℝ) : 0 < expSlotWeight N s₁ s₀ := by
+  unfold expSlotWeight
+  have hden : 0 < Real.exp s₁ + (N : ℝ) * Real.exp s₀ := by positivity
+  exact div_pos (Real.exp_pos s₁) hden
+
+theorem expSlotWeightLeOne (N : ℕ) (s₁ s₀ : ℝ) : expSlotWeight N s₁ s₀ ≤ 1 := by
+  unfold expSlotWeight
+  have hden : 0 < Real.exp s₁ + (N : ℝ) * Real.exp s₀ := by positivity
+  exact (div_le_one hden).mpr (by linarith [mul_nonneg (Nat.cast_nonneg N) (Real.exp_pos s₀).le])
+
+theorem expSlotWeightFactor (N : ℕ) (s₁ s₀ : ℝ) :
+    expSlotWeight N s₁ s₀ * (1 + (N : ℝ) * Real.exp (s₀ - s₁)) = 1 := by
+  have hden : 0 < Real.exp s₁ + (N : ℝ) * Real.exp s₀ := by positivity
+  unfold expSlotWeight
+  rw [Real.exp_sub]
+  field_simp [hden.ne', (Real.exp_pos s₁).ne']
+
+/-- **Exponential-Slot Mixture Wald Lower Bound (`expSlotMixtureWald`):**
+when the distinguished channel `Q₁, Q₀` enters the observation law with exponential slot weight
+`expSlotWeight N s₁ s₀` against `N` uniform distractors at score `s₀`, the Wald–Chernoff expected
+stopping time lower bound scales linearly by `1 + N * exp (s₀ - s₁)`. -/
+theorem expSlotMixtureWald (N : ℕ) (s₁ s₀ : ℝ)
+    {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]
+    (B Q₁ Q₀ P₁ P₀ : Act → FinDist Obs)
+    (h₁ : ∀ a, Mixed (expSlotWeight N s₁ s₀) (B a) (Q₁ a) (P₁ a))
+    (h₀ : ∀ a, Mixed (expSlotWeight N s₁ s₀) (B a) (Q₀ a) (P₀ a))
+    (hQ : ActionAbsCont Q₁ Q₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ}
+    (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar)
+    (hsum : αBar + βBar ≤ 1) (hD : 0 < maxActionKl Q₁ Q₀) :
+    (1 + (N : ℝ) * Real.exp (s₀ - s₁)) * (binaryKl (1 - βBar) αBar / maxActionKl Q₁ Q₀) ≤
+      expectedStop P₁ test [] T := by
+  let w := expSlotWeight N s₁ s₀
+  let factor := 1 + (N : ℝ) * Real.exp (s₀ - s₁)
+  have hw : 0 < w := expSlotWeightPos N s₁ s₀
+  have hw1 : w ≤ 1 := expSlotWeightLeOne N s₁ s₀
+  have inv : w * factor = 1 := expSlotWeightFactor N s₁ s₀
+  have factorEq : factor = 1 / w := (eq_div_iff hw.ne').mpr ((mul_comm factor w).trans inv)
+  change factor * _ ≤ _
+  calc
+    _ = binaryKl (1 - βBar) αBar / (w * maxActionKl Q₁ Q₀) := by
+      rw [factorEq]
+      ring
+    _ ≤ _ := mixedWald hw hw1 B Q₁ Q₀ P₁ P₀ h₁ h₀ hQ test T hα hβ hsum hD
 
 /-- Fair coin observation law `Bern(1/2)`. -/
 noncomputable def fairCoin : FinDist Bool := bernDist (1 / 2) (by norm_num) (by norm_num)
@@ -2249,6 +2286,173 @@ theorem winningBeliefClosedLoopKernel {X : Type u} {Act : Type v} {Obs : Type w}
   · obtain ⟨r, hr0, hrK⟩ := existsRunOfNonblockingInvariant cert.closed
       (fun s hs => (cert.within s hs).2) (s₀ := ([], x₀)) hx₀
     exact ⟨r, hr0, fun n => (cert.within (r.state n) (hrK n)).1⟩
+
+/-! ### `Core.JointKernel` Bridge (`KnowsAlways` / `JointKernel` on Belief-Consistent Histories) -/
+
+/-- States reachable along observation histories consistent with `ObsRun G B₀ π`. -/
+abbrev ObsRunState {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act) :
+    Type (max u w) :=
+  { p : List Obs × X // ObsRun G B₀ π p.1 p.2 }
+
+/-- Closed-loop `Dao.Core.Unfolding.Process` restricted to `ObsRunState G B₀ π`. -/
+def obsRunProcess {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act) :
+    Process (ObsRunState G B₀ π) Unit where
+  step s _ s' := G.Step s.1.2 (π s.1.1) s'.1.2 ∧ s'.1.1 = s.1.1 ++ [G.obs s'.1.2]
+
+/-- Live guard predicate on `ObsRunState G B₀ π`: guard holds and a closed-loop step exists. -/
+def obsRunLiveGuard {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act)
+    (s : ObsRunState G B₀ π) : Prop :=
+  G.Guard s.1.2 ∧ Dao.Core.JointKernel.CanStep (obsRunProcess G B₀ π) s
+
+private theorem obsRunReachOfObsRun {X : Type u} {Act : Type v} {Obs : Type w}
+    {G : ObsTransitionSystem X Act Obs} {B₀ : Set X} {π : ObsPolicy Obs Act}
+    {hist : List Obs} {x : X} (hrun : ObsRun G B₀ π hist x) :
+    ∃ (x₀ : X) (hx₀ : x₀ ∈ B₀),
+      Reach (obsRunProcess G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ ⟨(hist, x), hrun⟩ := by
+  induction hrun with
+  | init hx₀ => exact ⟨_, hx₀, Reach.refl _ _⟩
+  | @step hist x x' hprev hstep ih =>
+    obtain ⟨x₀, hx₀, hr⟩ := ih
+    exact ⟨x₀, hx₀, hr.trans (Reach.ofStep (a := ()) ⟨hstep, rfl⟩)⟩
+
+private theorem obsRunOfClosedLoopTrace {X : Type u} {Act : Type v} {Obs : Type w}
+    {G : ObsTransitionSystem X Act Obs} {B₀ : Set X} {π : ObsPolicy Obs Act}
+    {s p : List Obs × X} {l : List Unit} (htr : Trace (closedLoopProcess G π) s l p)
+    (hs : ObsRun G B₀ π s.1 s.2) : ObsRun G B₀ π p.1 p.2 := by
+  induction htr with
+  | nil _ => exact hs
+  | cons hstep _ ih =>
+    rcases hstep with ⟨hgstep, hhist⟩
+    exact ih (hhist ▸ ObsRun.step hs hgstep)
+
+private theorem reachClosedLoopOfObsRunReach {X : Type u} {Act : Type v} {Obs : Type w}
+    {G : ObsTransitionSystem X Act Obs} {B₀ : Set X} {π : ObsPolicy Obs Act}
+    {s t : ObsRunState G B₀ π} (hr : Reach (obsRunProcess G B₀ π) s t) :
+    Reach (closedLoopProcess G π) s.1 t.1 := by
+  rcases hr with ⟨l, tr⟩
+  induction tr with
+  | nil _ => exact Reach.refl _ _
+  | cons hstep _ ih => exact Reach.trans (Reach.ofStep (a := ()) hstep) ih
+
+/-- `GuardPreserving G B₀ π` is equivalent to every initial belief state lying in the
+`Core.JointKernel` of `obsRunProcess G B₀ π` read through its observation-history window `s ↦ s.1.1`. -/
+theorem guardPreservingIffObsRunJointKernel {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act) :
+    GuardPreserving G B₀ π ↔
+      ∀ x₀ (hx₀ : x₀ ∈ B₀),
+        Dao.Core.JointKernel.JointKernel (obsRunProcess G B₀ π)
+          (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ := by
+  constructor
+  · intro hsafe x₀ hx₀
+    let P := obsRunProcess G B₀ π
+    let q : ObsRunState G B₀ π → List Obs := fun s => s.1.1
+    let guard := obsRunLiveGuard G B₀ π
+    have cert : ViabilityCert P guard (fun _ => True) := by
+      refine ⟨fun s _ => ?_, fun _ _ _ _ _ => trivial⟩
+      obtain ⟨hg, x', hstep⟩ := hsafe s.1.1 s.1.2 s.2
+      exact ⟨hg, (), ⟨(s.1.1 ++ [G.obs x'], x'), ObsRun.step s.2 hstep⟩, hstep, rfl⟩
+    have hCl : Dao.Core.Observation.Closed (fun a b => q a = q b) (fun _ => True) :=
+      fun _ _ _ _ => trivial
+    exact Dao.Core.JointKernel.jointKernelLargest cert hCl ⟨([], x₀), ObsRun.init hx₀⟩ trivial
+  · intro hJoint hist x hrun
+    obtain ⟨x₀, hx₀, hr⟩ := obsRunReachOfObsRun hrun
+    have hKern := Dao.Core.JointKernel.jointKernelSubKernel
+      (obsRunProcess G B₀ π) (fun s => s.1.1) (obsRunLiveGuard G B₀ π) _ (hJoint x₀ hx₀)
+    obtain ⟨hg, _, s', hstep, _⟩ := hKern ⟨(hist, x), hrun⟩ hr
+    exact ⟨hg, s'.1.2, hstep⟩
+
+/-- **Bridge (`winningBeliefIffJointKernel`):**
+`B₀ ∈ WinningBelief G` iff there exists an observation-history policy `π` placing every
+initial belief state in `Core.JointKernel` for `obsRunProcess G B₀ π` through the history window. -/
+theorem winningBeliefIffJointKernel {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
+    B₀ ∈ WinningBelief G ↔
+      ∃ π : ObsPolicy Obs Act, ∀ x₀ (hx₀ : x₀ ∈ B₀),
+        Dao.Core.JointKernel.JointKernel (obsRunProcess G B₀ π)
+          (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ :=
+  (winningBeliefIffSafePolicy G B₀).trans
+    (exists_congr fun π => guardPreservingIffObsRunJointKernel G B₀ π)
+
+/-- **Bridge (`winningBeliefIffKnowsAlways`):**
+`B₀ ∈ WinningBelief G` iff there exists an observation-history policy `π` placing every
+initial belief state in `Core.JointKernel.KnowsAlways` through the history window. -/
+theorem winningBeliefIffKnowsAlways {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
+    B₀ ∈ WinningBelief G ↔
+      ∃ π : ObsPolicy Obs Act, ∀ x₀ (hx₀ : x₀ ∈ B₀),
+        Dao.Core.JointKernel.KnowsAlways (obsRunProcess G B₀ π)
+          (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ := by
+  rw [winningBeliefIffJointKernel]
+  constructor
+  · rintro ⟨π, hJoint⟩
+    refine ⟨π, fun x₀ hx₀ => ?_⟩
+    have h4 := Dao.Core.JointKernel.fourLevels (obsRunProcess G B₀ π)
+      (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩
+    exact h4.2.1 (h4.1 (hJoint x₀ hx₀))
+  · rintro ⟨π, hKnows⟩
+    refine ⟨π, (guardPreservingIffObsRunJointKernel G B₀ π).mp ?_⟩
+    intro hist x hrun
+    obtain ⟨x₀, hx₀, hr⟩ := obsRunReachOfObsRun hrun
+    have hKern := (Dao.Core.JointKernel.knowsAlwaysCert (obsRunProcess G B₀ π)
+      (fun s => s.1.1) (obsRunLiveGuard G B₀ π)).1 _ (hKnows x₀ hx₀)
+    obtain ⟨hg, _, s', hstep, _⟩ := hKern ⟨(hist, x), hrun⟩ hr
+    exact ⟨hg, s'.1.2, hstep⟩
+
+/-- Every winning belief `B₀ ∈ WinningBelief G` yields a policy `π` where all four levels of
+`Core.JointKernel.fourLevels` hold at every `x₀ ∈ B₀`, `ViabilityKernel` is fiber-closed
+(`jointKernelExactIff`), the observed-process kernel (`jointKernelIffObservedKernel`) holds for
+observable history invariants, and `closedLoopProcess G π` is viable (`ViabilityKernel`). -/
+theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w}
+    {G : ObsTransitionSystem X Act Obs} {B₀ : Set X} (hB₀ : B₀ ∈ WinningBelief G) :
+    ∃ π : ObsPolicy Obs Act,
+      let P := obsRunProcess G B₀ π
+      let q : ObsRunState G B₀ π → List Obs := fun s => s.1.1
+      let guard := obsRunLiveGuard G B₀ π
+      (∀ x₀ (hx₀ : x₀ ∈ B₀),
+        let s₀ : ObsRunState G B₀ π := ⟨([], x₀), ObsRun.init hx₀⟩
+        Dao.Core.JointKernel.JointKernel P q guard s₀ ∧
+        ViabilityKernel P (Dao.Core.JointKernel.KnowsAlways P q guard) s₀ ∧
+        Dao.Core.JointKernel.KnowsAlways P q guard s₀ ∧
+        ViabilityKernel P guard s₀ ∧
+        ViabilityKernel (Dao.Core.JointKernel.observedProcess P q) (fun _ => True) [] ∧
+        ViabilityKernel (closedLoopProcess G π) (fun p => G.Guard p.2) ([], x₀)) ∧
+      Dao.Core.Observation.Closed (fun a b => q a = q b) (ViabilityKernel P guard) := by
+  obtain ⟨π, hJoint⟩ := (winningBeliefIffJointKernel G B₀).mp hB₀
+  refine ⟨π, ?_, ?_⟩
+  · dsimp only
+    intro x₀ hx₀
+    let P := obsRunProcess G B₀ π
+    let q : ObsRunState G B₀ π → List Obs := fun s => s.1.1
+    let guard := obsRunLiveGuard G B₀ π
+    let s₀ : ObsRunState G B₀ π := ⟨([], x₀), ObsRun.init hx₀⟩
+    have hj : Dao.Core.JointKernel.JointKernel P q guard s₀ := hJoint x₀ hx₀
+    have h4 := Dao.Core.JointKernel.fourLevels P q guard s₀
+    have hvk : ViabilityKernel P guard s₀ :=
+      Dao.Core.JointKernel.jointKernelSubKernel P q guard s₀ hj
+    have hObs : ViabilityKernel (Dao.Core.JointKernel.observedProcess P q) (fun _ => True) [] :=
+      (Dao.Core.JointKernel.jointKernelIffObservedKernel P q (fun _ => True) s₀).mp
+        (fun _ _ => trivial)
+    have hClosedLoop : ViabilityKernel (closedLoopProcess G π) (fun p => G.Guard p.2) ([], x₀) := by
+      intro p hr
+      have hsafe := (guardPreservingIffObsRunJointKernel G B₀ π).mpr hJoint
+      have hrun : ObsRun G B₀ π p.1 p.2 := by
+        rcases hr with ⟨l, tr⟩
+        exact obsRunOfClosedLoopTrace tr (ObsRun.init hx₀)
+      exact (hsafe p.1 p.2 hrun).1
+    exact ⟨hj, h4.1 hj, h4.2.1 (h4.1 hj), hvk, hObs, hClosedLoop⟩
+  · refine (Dao.Core.JointKernel.jointKernelExactIff (obsRunProcess G B₀ π)
+      (fun s => s.1.1) (obsRunLiveGuard G B₀ π)).mp ?_
+    intro s _
+    have hsafe := (guardPreservingIffObsRunJointKernel G B₀ π).mpr hJoint
+    let P := obsRunProcess G B₀ π
+    have cert : ViabilityCert P (obsRunLiveGuard G B₀ π) (fun _ => True) := by
+      refine ⟨fun u _ => ?_, fun _ _ _ _ _ => trivial⟩
+      obtain ⟨hg, x', hstep⟩ := hsafe u.1.1 u.1.2 u.2
+      exact ⟨hg, (), ⟨(u.1.1 ++ [G.obs x'], x'), ObsRun.step u.2 hstep⟩, hstep, rfl⟩
+    exact Dao.Core.JointKernel.jointKernelLargest cert (fun _ _ _ _ => trivial) s trivial
 
 /-! ### Computable Finite-State Belief Stabilization (`≤ 2 ^ |X|` Steps) -/
 
