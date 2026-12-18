@@ -1,6 +1,7 @@
 import Dao.Core.Meta
 import Dao.Core.Observation
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -20,14 +21,17 @@ Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning
 
 1. **`softmaxDobrushinRankCollapse`** (`@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.dobrushinContraction]`):
    Any bounded-logit softmax Markov transition kernel admits a uniform positive entry lower bound
-   `ε > 0`, giving Dobrushin contraction coefficient `ρ = 1 - N * ε < 1`. Pure stacked softmax
-   attention contracts token-distribution total variation geometrically (`tvDist ≤ ρ^n * tvDist₀ → 0`)
-   via `Dao.Analysis.Dynamics.dobrushinContraction`, whereas residual identity skip preserves
-   exact initial separation across arbitrary depth.
+   `ε > 0`, giving Dobrushin contraction coefficient `ρ = 1 - N * ε < 1`. Iterating a fixed
+   softmax kernel `K` contracts token-distribution total variation geometrically
+   (`tvDist ≤ ρ^n * tvDist₀ → 0`) via `Dao.Analysis.Dynamics.dobrushinContraction` (asymptotic
+   TV mixing; finite powers `K^n` may still remain full rank), whereas residual identity skip
+   preserves exact initial separation across arbitrary depth.
 2. **`singleLayerBigramWall`** (`@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
-   Any 1-layer position-blind softmax readout maps permutation-equivalent contexts
-   `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, inducing `FiberSplit` on
-   contextual bigram continuation and refuting every 1-layer closed certificate and decoder.
+   Any **position-blind** softmax readout (`singleLayerPosBlindOut`) maps permutation-equivalent
+   contexts `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, inducing
+   `FiberSplit` on contextual bigram continuation and refuting every position-blind closed
+   certificate and decoder (obstruction due to missing positional information, not layer count
+   alone).
 3. **`twoLayerInductionCopyHead`** (`@[pillar P3 construction]`):
    Two-layer causal composition (Layer 1 attending to previous token `i - 1`, Layer 2 matching
    query against shifted keys via one-hot `eucDot`) separates the contextual bigram witness and
@@ -146,18 +150,21 @@ theorem softmaxWeightLowerBound {N : ℕ} (hN : 1 ≤ N) {B : ℝ} (z : Fin N �
     field_simp [hNpos.ne', hExpBPos.ne']
   linarith
 
-/-- **Softmax Dobrushin Rank Collapse (`softmaxDobrushinRankCollapse`, P2 obstruction):**
+/-- **Softmax Dobrushin TV Mixing (`softmaxDobrushinRankCollapse`, P2 obstruction):**
 refines `Dao.Analysis.Dynamics.dobrushinContraction`:
 For any bounded-logit softmax attention matrix `K := softmaxAttentionKernel hN logits` on `Fin N`
 (`1 ≤ N`, `∀ i j, -B ≤ logits i j ≤ B`), setting `ε := Real.exp (-2 * B) / N` and
 `ρ := 1 - (N : ℝ) * ε`:
 1. `0 < ε`, `0 ≤ ρ`, `ρ < 1`, and `∀ a a', tvDist (K a) (K a') ≤ ρ`.
-2. Multi-step pure softmax attention contracts total-variation distance geometrically via
+2. Iterating the fixed kernel `K` contracts total-variation distance geometrically via
    `Dao.Analysis.Dynamics.dobrushinContraction`:
    `tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀` and
    `Filter.Tendsto (fun n => tvDist (iterKernel K n μ₀) (iterKernel K n ν₀)) Filter.atTop (𝓝 0)`.
-3. By contrast, a residual identity skip preserving an orthogonal token-identity coordinate
-   maintains constant separation `c` across arbitrary depth `n`. -/
+   *Scope note:* this proves geometric total-variation mixing / asymptotic rank-1 collapse as
+   `n → ∞`, NOT finite-step rank deficiency (e.g., a positive matrix with diagonal `3/4` and
+   off-diagonal `1/4` satisfies the bound while every finite power `K^n` remains full rank).
+3. Independently, a residual identity skip preserving an orthogonal token-identity coordinate
+   maintains constant separation across arbitrary depth `n`. -/
 @[pillar P2 obstruction, refines Dao.Analysis.Dynamics.dobrushinContraction]
 theorem softmaxDobrushinRankCollapse {N : ℕ} (hN : 1 ≤ N) {B : ℝ}
     (logits : Fin N → Fin N → ℝ) (hB : ∀ i j : Fin N, -B ≤ logits i j ∧ logits i j ≤ B) :
@@ -774,16 +781,18 @@ def bigramCtx1 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
 def bigramCtx2 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
   ![c, b, a, b]
 
-/-- **Single-Layer Bigram Obstruction Wall (`singleLayerBigramWall`, P3 obstruction):**
+/-- **Position-Blind Softmax Permutation Obstruction (`singleLayerBigramWall`, P3 obstruction):**
 refines `Dao.Core.Observation.agreeRefutesClosedCert`:
-For any vocabulary size `V ≥ 3`, distinct tokens `a ≠ c`, query `b`, and ANY 1-layer
-position-blind softmax parameters `(Q, K, Val)` of ANY embedding dimensions `d, d_v`:
+For any vocabulary size `V ≥ 3`, distinct tokens `a ≠ c`, query `b`, and ANY position-blind
+softmax parameters `(Q, K, Val)` of ANY embedding dimensions `d, d_v`:
 1. `singleLayerPosBlindOut Q K Val (bigramCtx1 a b c) b =
     singleLayerPosBlindOut Q K Val (bigramCtx2 a b c) b` (via `Equiv.swap 0 2`).
 2. `FiberSplit` holds on the bigram successor predicate `ctx ↦ (ctx 2 = c)`.
-3. Every closed certificate (`Dao.Core.Observation.agreeRefutesClosedCert`) and every 1-layer
-   decoder (`fiberSplitRefutesReadsOff`) is refuted, while `twoLayerInductionCopyHead` separates
-   the two contexts cleanly (`CE → 0`). -/
+3. Every position-blind closed certificate (`Dao.Core.Observation.agreeRefutesClosedCert`) and
+   decoder (`fiberSplitRefutesReadsOff`) is refuted, while `twoLayerInductionCopyHead` (which uses
+   positional shift `prevTokenShiftLogits`) separates the two contexts (`CE → 0`).
+*Scope note:* the obstruction stems from the absence of positional information in
+`singleLayerPosBlindOut` (permutation invariance), not from having only one layer per se. -/
 @[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
 theorem singleLayerBigramWall {V d d_v : ℕ} (hV : 3 ≤ V) (a b c : Fin V)
     (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
@@ -958,8 +967,7 @@ theorem linearAttentionEqOneStepGd {M d : ℕ} (x : Fin M → Fin d → ℝ) (y 
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Attention Prefix Never Certifies (`finiteAttentionPrefixNeverCertifies`, `验 ⊭`):**
-For any horizon `N`, any bounded-prefix monitor on softmax attention trajectories passes a policy
-that collapses at horizon `N + 1` via `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`. -/
+1-line `Dao.Core.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
 theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
     let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
     let alwaysValid : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 1
@@ -968,30 +976,18 @@ theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
       (∀ seq, alwaysValid seq → refutes (prefixObs seq) = false) →
       refutes (prefixObs seqBad) = false ∧ ¬ alwaysValid seqBad := by
   intro prefixObs alwaysValid seqBad refutes hSound
-  have hAgree : prefixObs (fun _ => 1) = prefixObs seqBad := by
-    ext i
-    have hi : i.val ≤ N := Nat.lt_succ_iff.mp i.isLt
-    simp [prefixObs, seqBad, hi]
-  have hYes : alwaysValid (fun _ => 1) := fun _ => rfl
-  have hNo : ¬ alwaysValid seqBad := by
-    intro hAll
-    have h1 := hAll (N + 1)
-    simp [seqBad] at h1
-  exact ⟨soundPrefixMonitorPassesBad (fun (_ : ℕ) => prefixObs) N hAgree hYes refutes hSound, hNo⟩
+  have hAgree : prefixObs (fun _ => 1) = prefixObs seqBad :=
+    funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
+  exact ⟨Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
+      (D := fun _ => True) (Safe := alwaysValid) (T := N) trivial (fun _ => rfl) hAgree
+      refutes fun seq _ hs => hSound seq hs,
+    fun h => by have := h (N + 1); simp [seqBad] at this⟩
 
 /-- **Attention-Head Equivalence Fails to Entail Counterfactual Orientation
 (`attentionNotEntailsOrientation`, `独 ⊭`):**
 Directly via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
 theorem attentionNotEntailsOrientation :
     ¬ (∀ (attnEq : Bool) (oriented : Bool), attnEq = true → oriented = true) :=
-  ParamIndep.cannotEntail
-    (D := Bool) (V := Bool) (law := fun d _ => d = true)
-    (fun _ _ _ h => h) (Target := fun v => v = true)
-    (d := true) (v := false) rfl Bool.false_ne_true
-
-/-- Parameter-independent boundary witness on `Bool × Bool` using `ParamIndep.cannotEntail`. -/
-theorem attentionParamIndepCannotEntail :
-    ¬ (∀ d' v' : Bool, d' = true → v' = true) :=
   ParamIndep.cannotEntail
     (D := Bool) (V := Bool) (law := fun d _ => d = true)
     (fun _ _ _ h => h) (Target := fun v => v = true)

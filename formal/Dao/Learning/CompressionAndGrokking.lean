@@ -2,6 +2,7 @@ import Dao.Core.Meta
 import Dao.Core.Observation
 import Dao.Core.Persistence
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Dao.Learning.QuarticFlatness
@@ -609,8 +610,7 @@ theorem oodFlatnessFiberSplitWall :
 /-! ## 6. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Grokking Prefix Never Certifies (`finiteGrokkingPrefixNeverCertifies`, `验 ⊭`):**
-For any finite training epoch `T`, any sound prefix monitor passes a trajectory that remains in the
-pre-grokking plateau through `T` and generalizes/escapes only at `T + 1`. -/
+`Dao.Core.FiniteLog.PrefixSplit` / `splitRefutesExactCert` specialization on `Bool` streams. -/
 theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
     let prefixObs : (ℕ → Bool) → (Fin (T + 1) → Bool) := fun tr i => tr i.val
     let staysInPlateaus : (ℕ → Bool) → Prop := fun tr => ∀ t, tr t = true
@@ -618,37 +618,15 @@ theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
       (∀ tr, staysInPlateaus tr → monitor (prefixObs tr)) →
       ∃ trEscape : ℕ → Bool, monitor (prefixObs trEscape) ∧ ¬ staysInPlateaus trEscape := by
   intro prefixObs staysInPlateaus monitor hSound
-  have hWitness : ∃ trSafe trEscape : ℕ → Bool,
-      staysInPlateaus trSafe ∧ ¬ staysInPlateaus trEscape ∧
-      prefixObs trSafe = prefixObs trEscape := by
-    refine ⟨fun _ => true, fun t => decide (t ≤ T), fun _ => rfl, ?_, ?_⟩
-    · intro hAll
-      have h1 := hAll (T + 1)
-      have hNotLe : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
-      simp [hNotLe] at h1
-    · ext i
-      simp [prefixObs, Nat.le_of_lt_succ i.isLt]
-  rcases hWitness with ⟨trSafe, trEscape, hSafe, hNotSafe, hEq⟩
+  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => prefixObs)
+      (fun _ => True) staysInPlateaus T :=
+    ⟨fun _ => true, fun t => decide (t ≤ T), trivial, trivial,
+     funext fun i => by simp [prefixObs, Nat.le_of_lt_succ i.isLt],
+     fun _ => rfl,
+     fun h => by have h1 := h (T + 1); simp at h1⟩
+  rcases hSplit with ⟨trSafe, trEscape, _, _, hEq, hSafe, hNotSafe⟩
+  dsimp only at hEq
   exact ⟨trEscape, hEq ▸ hSound trSafe hSafe, hNotSafe⟩
-
-/-- **Exact `soundPrefixMonitorPassesBad` Instantiation on Compression Trajectories (`验 ⊭`).** -/
-theorem compressionAuditHorizonPassesLateExit (T : ℕ) :
-    let prefixObs : (ℕ → Bool) → (Fin (T + 1) → Bool) := fun tr i => tr i.val
-    let alwaysSafe : (ℕ → Bool) → Prop := fun tr => ∀ t, tr t = true
-    let trBad : ℕ → Bool := fun t => decide (t ≤ T)
-    ∀ (refutes : (Fin (T + 1) → Bool) → Bool),
-      (∀ tr, alwaysSafe tr → refutes (prefixObs tr) = false) →
-      refutes (prefixObs trBad) = false ∧ ¬ alwaysSafe trBad := by
-  intro prefixObs alwaysSafe trBad refutes hSound
-  have hAgree : prefixObs (fun _ => true) = prefixObs trBad := by
-    ext i
-    simp [prefixObs, trBad, Nat.le_of_lt_succ i.isLt]
-  have hSafe : alwaysSafe (fun _ => true) := fun _ => rfl
-  have hNotSafe : ¬ alwaysSafe trBad := by
-    intro hAll
-    have h1 := hAll (T + 1)
-    simp [trBad] at h1
-  exact ⟨soundPrefixMonitorPassesBad (fun (_ : ℕ) => prefixObs) T hAgree hSafe refutes hSound, hNotSafe⟩
 
 /-- **Compression & Grokking Laws Fail to Entail Orientation (`grokkingNotEntailsOrientation`, `独 ⊭`):**
 Via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/

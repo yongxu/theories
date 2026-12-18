@@ -2,6 +2,7 @@ import Dao.Core.Meta
 import Dao.Core.Unfolding
 import Dao.Core.Persistence
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -28,18 +29,17 @@ and two-timescale plasticity bounds directly onto `Dao.Core` and `Dao.Analysis`:
 3. `multilayerRmsNormEnvelope`:
    multi-layer Pre-RMSNorm residual stack additive norm band vs. unbounded step / exponential
    unnormalized blowup / contractive collapse.
-4. `adamwSphericalEquilibrium` (`@[pillar P2 construction]`):
-   directly instantiates `Dao.Analysis.Dynamics.sphereNormInvariance` for unique spherical radius
-   equilibrium `sStar` and universal angular step `√(η * lam * (2 - η * lam))` vs. zero-damping
-   (`lam = 0`) norm inflation.
+4. `adamwSphericalEquilibrium` (compatibility alias for `Dao.Analysis.Dynamics.sphereNormInvariance`):
+   unique spherical radius equilibrium `sStar` and angular step `√(η * lam * (2 - η * lam))` vs.
+   zero-damping (`lam = 0`) norm inflation.
 5. `edgeOfStabilityInstabilityWall` (`@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.overshootInstabilityWall]`):
    instantiates `overshootInstabilityWall` (`η > 2 / β` geometric divergence on `quadObj`),
    non-homogeneous period-2 limit cycle above `2 / a` trapping strictly positive loss, and
    smooth descent regime `0 < η < 2 / L` via `smoothStepDescent`.
-6. `twoTimescaleRetentionTube`:
-   instantiates `twoTimescaleDecouplingBound` for fast/slow plasticity tracking vs.
-   frozen-retention drift escape, paired with `finiteResidualPrefixNeverCertifies` (`验 ⊭`) and
-   `residualNormNotEntailsOrientation` (`独 ⊭`).
+6. `twoTimescaleRetentionTube` (compatibility alias for `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound`):
+   fast/slow plasticity tracking vs. frozen-retention drift escape, paired with
+   `finiteResidualPrefixNeverCertifies` (`验 ⊭`, via `Dao.Core.FiniteLog`) and
+   `residualNormNotEntailsOrientation` (`独 ⊭`, via `Dao.Core.Boundaries.ParamIndep`).
 -/
 
 namespace Dao.Learning.ResidualAndNorm
@@ -384,12 +384,8 @@ theorem multilayerRmsNormEnvelope {L d : ℕ} (hd : 0 < d)
 
 /-! ## §3. AdamW Spherical Rotational Equilibrium -/
 
-/-- **`P2` AdamW Spherical Equilibrium (`adamwSphericalEquilibrium`):**
-directly instantiates `Dao.Analysis.Dynamics.sphereNormInvariance` under radial orthogonality
-`eucDot g w = 0` to establish the unique spherical radius equilibrium `sStar`, global contraction to
-`sStarNorm`, universal angular step `√(η * lam * (2 - η * lam))`, and zero-damping (`lam = 0`)
-norm inflation. -/
-@[pillar P2 construction]
+/-- **AdamW Spherical Equilibrium (`adamwSphericalEquilibrium`):**
+1-line compatibility alias for `Dao.Analysis.Dynamics.sphereNormInvariance`. -/
 theorem adamwSphericalEquilibrium {d : ℕ} (η lam : ℝ) (w g : Fin d → ℝ)
     (hOrth : eucDot g w = 0) :
     (eucSqNorm ((1 - η * lam) • w - η • g) =
@@ -556,8 +552,7 @@ theorem edgeOfStabilityInstabilityWall :
 /-! ## §5. Two-Timescale Retention Tube & Permanent Firewalls (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Two-Timescale Plasticity Retention Tube (`twoTimescaleRetentionTube`):**
-directly instantiates `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound` for coupled fast/slow
-tracking inside `ViabilityCert`/`ViabilityKernel`/`Gfp` vs. frozen-retention drift escape. -/
+1-line compatibility alias for `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound`. -/
 theorem twoTimescaleRetentionTube :
     (∀ {αFast βFeedback ε coupling lam vFast vSlow q bFast Δ R : ℝ},
       0 ≤ vFast → 0 ≤ vSlow → 0 ≤ ε → 0 ≤ q → q < 1 →
@@ -617,14 +612,16 @@ theorem finiteResidualPrefixNeverCertifies (N : ℕ) :
     have hVal : residualPrefixTwin N N = (N : ℝ) + 2 := by simp [residualPrefixTwin]
     rw [hVal, abs_of_pos (by positivity)] at hN
     linarith [Nat.cast_nonneg (α := ℝ) N]
+  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => residualPrefixObs N)
+      (fun _ => True) residualTrajBounded N :=
+    ⟨fun _ => (0 : ℝ), residualPrefixTwin N, trivial, trivial, hAgree, hBounded, hUnbounded⟩
   refine ⟨hAgree, hBounded, hUnbounded, ?_, ?_⟩
   · intro refutes hSound
-    exact soundPrefixMonitorPassesBad (fun (_ : ℕ) => residualPrefixObs N) N hAgree hBounded
-      refutes hSound
-  · intro cert hClosed
-    exact (agreeRefutesExactClassifier
-      (Agree := fun x y => residualPrefixObs N x = residualPrefixObs N y)
-      hAgree hBounded hUnbounded cert hClosed).2.2
+    exact Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => residualPrefixObs N)
+      (D := fun _ => True) (T := N) trivial hBounded hAgree refutes fun x _ hx => hSound x hx
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+      ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
 /-- Purely dynamical stability law `(η, S) ↦ 0 < η ∧ S < 2 / η`, independent of `v : V`. -/
 def residualDynStabilityLaw (V : Type*) (ηS : ℝ × ℝ) (_ : V) : Prop :=

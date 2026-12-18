@@ -33,11 +33,14 @@ continuous learning dynamics of `Dao.Learning.*` through two parametric toleranc
 
 The three bridge theorems use these families as the shared parameter:
 
-1. **`grokkingPhaseTransitionInstantiatesCausalQuotient`**: the weight-decay trajectory
-   `w_t = wdTraj η lam wSpur0 0 t` drives the predictor `pred_t x = dec (q x) + vecDot w_t (phi x)`
-   through `ApproxCausalQuotient (2 √‖wSpur0‖² B (1 - η lam)^t)`; at `lam = 0` the fiber gap is frozen
-   and no tolerance below it is ever reached; the pointwise limit `dec ∘ q` is obtained *from the
-   trajectory* via `approxCausalQuotientOfTendsto` and is the exact minimal causal quotient.
+1. **`grokkingPhaseTransitionInstantiatesCausalQuotient`**: given a pre-specified quotient `q`,
+   section `sec`, and injective readout `dec`, `quotientProjectionSystem q sec dec` constructs a
+   `CausalCompressionSystem` directly from `q` (so `IsCausalQuotient C q` holds by construction
+   without deriving `q` from the training trajectory); the weight-decay trajectory
+   `w_t = wdTraj η lam wSpur0 0 t` then gives `pred_t x = dec (q x) + vecDot w_t (phi x)` as an
+   `ApproxCausalQuotient` at tolerance `ε_t = 2 √‖wSpur0‖² B (1 - η lam)^t → 0` (at `lam = 0`
+   the fiber gap is frozen), with `approxCausalQuotientOfTendsto` recovering `C.eval = dec ∘ q`
+   at `ε = 0` (bundled with an independent `wSym0` `ViabilityKernel` conjunct).
 2. **`leapStaircaseInstantiatesHierarchicalCompression`**: the staircase depth `K` *is* the inner
    reuse count `r = K` of `hierarchicalCompressionBeatsFlat`, its sufficiency condition is the exact
    `coalescenceLeverageThresholdIff` threshold `(cDef1 + b) / (b - cRef1) + 1 ≤ K`, and the flat
@@ -229,20 +232,21 @@ private theorem absVecDotLeOfSqNormLe {d : ℕ} {B : ℝ} (hB : 0 ≤ B) (w v : 
   exact (sq_le_sq.mp hSq).trans_eq (abs_of_nonneg hRB)
 
 /-- **Bridge Theorem 1 (`grokkingPhaseTransitionInstantiatesCausalQuotient`, P1 construction):**
-One weight-decay trajectory, one predictor family, one tolerance sequence. Let
-`w_t = wdTraj η ℓ wSpur0 0 t` be the spurious (unanchored, zero-gradient) block at decay rate `ℓ`
-and `pred ℓ t x = dec (q x) + vecDot w_t (phi x)` with features `vecSqNorm (phi x) ≤ B²`.
-1. **Phase I (`ℓ = 0`, memorization):** the trajectory is frozen, so `pred 0 t = pred 0 0`; the
-   memorized readout `FiberSplit`s `q` at `(x₀, y₀)`, and for every `t` no tolerance below the
-   frozen gap `|vecDot wSpur0 (phi x₀) - vecDot wSpur0 (phi y₀)|` is an `ApproxCausalQuotient`;
+One weight-decay trajectory `w_t = wdTraj η ℓ wSpur0 0 t` and predictor
+`pred ℓ t x = dec (q x) + vecDot w_t (phi x)` with `vecSqNorm (phi x) ≤ B²` over a **pre-given**
+quotient `q`, section `sec` (`q (sec k) = k`), and injective `dec`.
+*Scope note:* `C := quotientProjectionSystem q sec dec` constructs the `CausalCompressionSystem`
+directly from the pre-given `(q, sec, dec)` (`passiveStep := sec ∘ q`, `interventions :=`
+`q`-fiber-preserving maps, `eval := dec ∘ q`), rather than deriving `q` from `wdTraj`. Thus
+`IsCausalQuotient C q` holds by construction of `C`, while Phase II establishes genuine
+`ApproxCausalQuotient` convergence `ε_t = 2 √(vecSqNorm wSpur0) B (1 - η lam)^t → 0`.
+1. **Phase I (`ℓ = 0`, frozen trajectory):** `pred 0 t = pred 0 0`; the nonzero gap `hGap` induces
+   `FiberSplit q` and blocks `ApproxCausalQuotient` below `|vecDot wSpur0 (phi x₀) - vecDot wSpur0 (phi y₀)|`;
 2. **Phase II (`ℓ = lam > 0`, ε-bridge):** `pred lam t` is an `ApproxCausalQuotient` at
-   `ε_t = 2 √(vecSqNorm wSpur0) B (1 - η lam)^t`, `ε_t → 0`, `pred lam t x → dec (q x)`, every
-   positive tolerance is reached in finite time, the spurious energy decays to `0`, and the
-   symmetry-anchored block stays in its `ViabilityKernel`;
-3. **Phase III (exact limit):** the limit readout `dec ∘ q = C.eval` is an `ε = 0` quotient
-   *derived from Phase II* by `approxCausalQuotientOfTendsto`, hence `IsCausalQuotient C q`
-   (`approxCausalQuotientZeroIff`); with `dec` injective, `q` realizes `CausalEquiv C`, is coarser
-   than every causal quotient (`minimalCausalQuotientUniversal`) and is a `ModularSurgicalQuotient`. -/
+   `ε_t → 0`, `pred lam t x → dec (q x)`, and the independent `wSym0` block stays in its
+   `ViabilityKernel`;
+3. **Phase III (exact `ε = 0` limit):** `C.eval = dec ∘ q` satisfies `ApproxCausalQuotient C C.eval q 0`,
+   `IsCausalQuotient C q`, `minimalCausalQuotientUniversal`, and `ModularSurgicalQuotient`. -/
 @[pillar P1 construction, refines Dao.Core.CausalCompression.minimalCausalQuotientUniversal]
 theorem grokkingPhaseTransitionInstantiatesCausalQuotient {d : ℕ}
     {η lam qMin B : ℝ} (hη : 0 < η) (hlam : 0 < lam) (hProd : η * lam < 1) (hB : 0 ≤ B)

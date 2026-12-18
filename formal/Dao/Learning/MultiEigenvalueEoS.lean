@@ -3,6 +3,7 @@ import Dao.Core.Unfolding
 import Dao.Core.Persistence
 import Dao.Core.StorageEscape
 import Dao.Core.Boundaries
+import Dao.Core.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Analysis.Matrix.Spectrum
@@ -18,8 +19,9 @@ Rank-2 Mathlib domain module (`0 sorryAx`, standard axioms `[propext, Classical.
 building natively on `Dao.Core.{Unfolding, Observation, Persistence, Boundaries}` and
 `Dao.Analysis.{Operational, Dynamics}`):
 
-Attacks the non-asymptotic discrete-time stability problem for `k ≥ 1` simultaneous
-Edge-of-Stability (EoS) eigenvalues and `m ≥ 1` slow coordinates:
+Attacks the discrete-time local stability problem for a **surrogate fixed-point map**
+(`multiEosStep`) modeling `k ≥ 1` Edge-of-Stability (EoS) coordinates and `m ≥ 1` slow coordinates
+(not full-network gradient descent; connection to network GD rests on the ISS remainder bound):
 
 1. **Pillar 1 — Multi-Mode Central-Flow Cone Projection & Mode-Selection LCP (Arbitrary `k, m`):**
    - `multiEosLcpIffNnlMinimizer`: `u* ≥ 0` minimizes `Φ(u) = (1/4) ‖Γ u‖² - ⟨d, Γ u⟩`
@@ -30,21 +32,24 @@ Edge-of-Stability (EoS) eigenvalues and `m ≥ 1` slow coordinates:
    - `multiEosLcpExistsUniqueOfSpd`: Whenever `G = Γᵀ Γ` is coercive, a unique LCP / NNLS
      minimizer `u* ≥ 0` exists via finite-dimensional compactness (`IsCompact.exists_isMinOn`).
    - `multiEosSuppressedModeExtinction`: Strictly suppressed modes (`slack_j ≥ Δ_j > 0`) suffer
-     linear sharpness drop `-η Δ_j / 2` and exponential energy extinction once `δ̃_{t,j} < 0`.
+     linear sharpness drop `-η Δ_j / 2` per step, with a 1-step contraction factor
+     `(1 - η rMin)^2 < 1` once `δ̃_{t,j} ∈ [-(2/η - rMin), -rMin]`.
 
 2. **Pillar 2 — Exact Discrete Anti-Symplectic Energy Growth When `Q = 0` (Arbitrary `k, m`):**
    - `multiEosPureCubicEnergyIdentity`: When quartic softening `Q = 0`, the cross terms
      `∓(η/2) ⟨Δδ, Δu⟩` cancel identically, yielding `V(z_{t+1}, u_{t+1}) - V(z_t, u_t) ≥ 0`
      (strictly `> 0` off equilibrium for EVERY `η > 0`).
 
-3. **Pillar 3 — Analytic Bregman Bounds, Hypocoercive Contraction & ISS `ViabilityKernel`:**
+3. **Pillar 3 — Analytic Bregman Bounds, Local Fixed-Point Hypocoercivity & ISS `ViabilityKernel`:**
    - `multiEosLogOneAddGeQuad` and `multiEosBregmanTwoSidedQuad`: Exact non-asymptotic quadratic
      bounds for `log(1 + s)` on `[-ρ, ρ]` and `u - u* - u* log(u / u*)` on `[uMin, uMax]`.
    - `multiEosHypocoerciveEquiv`, `multiEosDiscreteHypocoerciveContraction`, and
-     `multiEosIssStabilityTubeViability`: Under symmetric quartic softening `Q ⪰ μ_Q I ≻ 0` and
-     Gram coercivity on `range(Γ)`, `W_γ = V - γ ⟨Γᵀ Δz, Δu⟩` contracts geometrically
-     `W_γ(z, u) ≤ (1 - η c_diss) W_γ(z, u)` for explicit `γ, η*, R`, certifying forward
-     invariance and `Dao.Core.Persistence.ViabilityKernel` even with bounded `C³` step remainders.
+     `multiEosIssStabilityTubeViability`: Local exponential stability and ISS of the fixed point
+     `(zStar, uStar)` (`d = (1/2) Γ u*`, `Γᵀ z* = Q u*`) in the local tube `MultiEosInTube`
+     (`R ≤ RMax`). Under quartic coercivity `hSoftening : μ_Q ‖v‖² ≤ ⟨v, Q v⟩` (`μ_Q > 0`),
+     operator bound `hOpQ`, and Gram coercivity on `range(Γ)`, `W_γ = V - γ ⟨Γᵀ Δz, Δu⟩`
+     contracts geometrically `W_γ(z', u') ≤ (1 - η c_diss) W_γ(z, u)` for explicit `γ, η*, R`
+     (`hQSymm : Qᵀ = Q` is retained as a compatibility hypothesis and is unused in the proof).
 
 4. **Pillar 4 — Multi-Mode Cross-Coupling Hardening Escape Wall (`k = 2, m = 2`):**
    - `multiEosCrossModeHardeningEscapeWall`: Exhibits `Q = !![q, -c; -c, q]` (`0 < q < c`)
@@ -53,8 +58,8 @@ Edge-of-Stability (EoS) eigenvalues and `m ≥ 1` slow coordinates:
      tube `V ≤ R` in finite time, refuting `Dao.Core.Persistence.ViabilityKernel`.
 
 5. **Pillar 5 — Permanent Firewalls (`验 ⊭` and `独 ⊭`):**
-   - `multiEosFinitePrefixNeverCertifies` (`Dao.Core.Boundaries.soundPrefixMonitorPassesBad`)
-   - `multiEosDynamicsNotEntailsNormative` (`Dao.Core.Boundaries.ParamIndep.notEntails`)
+   - `multiEosFinitePrefixNeverCertifies` (via `Dao.Core.FiniteLog` / `Boundaries`)
+   - `multiEosDynamicsNotEntailsNormative` (via `Dao.Core.Boundaries.ParamIndep`)
 -/
 
 namespace Dao.Learning.MultiEigenvalueEoS
@@ -69,7 +74,7 @@ open scoped BigOperators Matrix
 
 /-! ## Section 1: Euclidean Matrix Algebra, Dynamics, and Lyapunov Functionals -/
 
-/-- Adjoint identity for `PassThrough.eucDot` and `Matrix.mulVec`:
+/-- Adjoint identity for `eucDot` and `Matrix.mulVec`:
 `⟨x, Γ *ᵥ u⟩ = ⟨Γᵀ *ᵥ x, u⟩`. -/
 theorem multiEosEucDotMulVecAdj {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (x : Fin m → ℝ) (u : Fin k → ℝ) :
@@ -652,10 +657,10 @@ theorem multiEosLcpExistsUniqueOfSpd {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
   exact (sub_eq_zero.mp hZero).symm
 
 /-- **Pillar 1d (`multiEosSuppressedModeExtinction`):**
-For any mode `j` strictly suppressed at the LCP (`(Γᵀ v_CF)_j ≤ -Δ_j < 0`), along any trajectory
-whose `G`-coupling deviation stays within `Δ_j`, the sharpness `(Γᵀ z)_j` drops strictly by at
-least `η * Δ_j / 2` per step, and once `δ̃_{t,j} ∈ [-(2/η - rMin), -rMin]`, `u_{t,j}` contracts
-geometrically at rate `(1 - η rMin)^2 < 1`. -/
+For any mode `j` strictly suppressed at the LCP (`(Γᵀ v_CF)_j ≤ -Δ_j < 0`), along any state
+whose `G`-coupling deviation stays within `Δ_j`, the sharpness `(Γᵀ z)_j` drops by at least
+`η * Δ_j / 2` in one step, and whenever `δ̃_{t,j} ∈ [-(2/η - rMin), -rMin]`, the one-step
+multiplier satisfies `(1 + η * δval)^2 * uval ≤ (1 - η * rMin)^2 * uval` with `0 ≤ 1 - η rMin < 1`. -/
 @[pillar P2 construction]
 theorem multiEosSuppressedModeExtinction {m k : ℕ} (sys : MultiEosSystem m k)
     (hη : 0 < sys.η) (uStar : Fin k → ℝ) (j : Fin k) {Δj : ℝ}
@@ -2287,7 +2292,10 @@ private theorem multiEosDiscreteMainStep {m k : ℕ} (Γ : Matrix (Fin m) (Fin k
       _ ≤ R := by linarith only [hWLeR]
   exact ⟨hContract, hRateLo, hRateHi, hNextRange, hNextUBnd, hNextWLeR⟩
 
-/-- Explicit closed-form constants version of `multiEosDiscreteHypocoerciveContraction`. -/
+/-- Explicit closed-form constants version of `multiEosDiscreteHypocoerciveContraction`
+(local fixed-point stability of the surrogate map `multiEosStep` around `(zStar, uStar)`;
+`hQSymm : Q.transpose = Q` is retained as a compatibility hypothesis and is unused in the proof,
+which relies only on `hSoftening` and `hOpQ`). -/
 theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
     {uStarMin uStarMax lamMin LG LQ muQ ρ γ : ℝ}
@@ -2402,8 +2410,11 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
     hkPos huMinPos hMinLe hMaxGe huStarBnd hOpG hγPos hγCoercive hMainStep s₀ hs₀ t⟩
 
 /-- **Pillar 3a (`multiEosDiscreteHypocoerciveContraction`):**
-For arbitrary `(m, k)`, given symmetric quartic softening `Q ⪰ μ_Q I ≻ 0` and Gram coercivity
-`λ_min > 0` on `range(Γ)`, with `γ > 0` satisfying the coercivity and dissipation conditions:
+Local exponential stability of the fixed point `(zStar, uStar)` (`d = (1/2) Γ u*`, `Γᵀ z* = Q u*`)
+of the surrogate map `multiEosStep` in the local tube `MultiEosInTube` (`R ≤ RMax`). Under
+quartic coercivity `hSoftening : μ_Q ‖v‖² ≤ ⟨v, Q v⟩`, `hOpQ`, and Gram coercivity `λ_min > 0`
+on `range(Γ)`, with `γ > 0` satisfying the coercivity and dissipation conditions (note `hQSymm` is
+retained for signature compatibility and is unused in the proof):
 there exist explicit positive constants `cDiss > 0`, `ηMax > 0`, and `RMax > 0` such that for
 every `0 < η ≤ ηMax` and `0 < R ≤ RMax`, along `multiEosStep` starting in `MultiEosInTube`:
 1. One-step strict contraction: `W_γ(z', u') ≤ (1 - η * cDiss) * W_γ(z, u)` with `0 ≤ 1 - η * cDiss < 1`;
@@ -2684,9 +2695,11 @@ private theorem multiEosIssStepInvariance {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
   exact ⟨hNextRange, hPertUBnd, hNextWLeR⟩
 
 /-- **Pillar 3b (`multiEosIssStabilityTubeViability`):**
-Under bounded `C³` nonlinear step remainders `(rz, ru)` within the explicit ISS envelope
-(`eps * Ciss ≤ cDiss * R` and `rz ∈ range(Γ)`), `MultiEosInTube` is a `Becoming.Viability.ViabilityCert`
-and certifies eternal `ViabilityKernel` for the disturbed process on `ℝ^m × ℝ^k`. -/
+Local ISS stability of the fixed point `(zStar, uStar)` of `multiEosPerturbedStep`: under bounded
+nonlinear step remainders `(rz, ru)` within the explicit ISS envelope (`eps * Ciss ≤ cDiss * R`
+and `rz ∈ range(Γ)`), `MultiEosInTube` is a `Dao.Core.Persistence.ViabilityCert` and certifies
+eternal `ViabilityKernel` for the disturbed process on `ℝ^m × ℝ^k` (note `hQSymm` is retained for
+signature compatibility and is unused in the proof). -/
 @[pillar P2 construction, refines Dao.Core.Persistence.kernelIffCert]
 theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
@@ -3163,8 +3176,8 @@ where every 1D single-mode slice has strictly positive quartic softening `q > 0`
    equilibrium), the discrete Hamiltonian grows strictly `V(next) > V(s)` for EVERY `η > 0`.
 3. For every tube radius `R > 0`, every off-equilibrium diagonal state `s₀` inside the positive
    bounded tube `K_R := {s | (∀ i, 0 < s.2 i) ∧ V(s) ≤ R}`, and every sufficiently small `η > 0`,
-   the trajectory escapes `K_R` in finite time — refuting both `Becoming.Viability.ViabilityCert`
-   and `ViabilityKernel`. -/
+   the trajectory escapes `K_R` in finite time — refuting `ViabilityKernel` (and hence any
+   `Dao.Core.Persistence.ViabilityCert` containing `s₀`). -/
 @[pillar P4 obstruction, refines Dao.Analysis.Dynamics.twoTimescaleDecouplingBound]
 theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
     (hqPos : 0 < q) (hCross : q < c) (huStarPos : 0 < uStarVal) :
@@ -3244,9 +3257,8 @@ def multiEosAuditPrefix (T : ℕ) (tr : ℕ → ℝ) : Fin (T + 1) → ℝ :=
   fun i => tr i.1
 
 /-- **Model-World Boundary (`验 ⊭`, `multiEosFinitePrefixNeverCertifies`):**
-No finite prefix (`T + 1` steps) of observed multi-eigenvalue EoS sharpness or mode-energy
-residuals ever certifies eternal tube confinement (`Dao.Core.Boundaries.soundPrefixMonitorPassesBad`). -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]
+`Dao.Core.FiniteLog` specialization on real-valued sequences: no finite prefix (`T + 1` steps)
+certifies eternal tube confinement. -/
 theorem multiEosFinitePrefixNeverCertifies (T : ℕ)
     {bound safeVal badVal : ℝ} (hSafe : safeVal ≤ bound) (hBad : bound < badVal) :
     let trSafe : ℕ → ℝ := fun _ => safeVal
@@ -3270,14 +3282,16 @@ theorem multiEosFinitePrefixNeverCertifies (T : ℕ)
     have hNotLe : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
     simp only [trJump, hNotLe, ↓reduceIte] at h1
     linarith
-  refine ⟨hAgree, ⟨hYes, hNo⟩, fun cert hClosed => ?_, fun refutes hSound => ?_⟩
-  · exact (agreeRefutesExactClassifier
-      (Agree := fun a b => multiEosAuditPrefix T a = multiEosAuditPrefix T b)
-      (TailProp := fun tr => ∀ t, tr t ≤ bound)
-      hAgree hYes hNo cert hClosed).2.2
-  · let prefFixed : ℕ → (ℕ → ℝ) → Fin (T + 1) → ℝ := fun _ tr => multiEosAuditPrefix T tr
-    exact soundPrefixMonitorPassesBad prefFixed T
-      (TailProp := fun tr => ∀ t, tr t ≤ bound) hAgree hYes refutes hSound
+  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => multiEosAuditPrefix T)
+      (fun _ => True) (fun tr => ∀ t, tr t ≤ bound) T :=
+    ⟨trSafe, trJump, trivial, trivial, hAgree, hYes, hNo⟩
+  refine ⟨hAgree, ⟨hYes, hNo⟩, ?_, ?_⟩
+  · intro cert hClosed ⟨hComp, hSound⟩
+    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+      ⟨fun x _ => hComp x, fun x _ => hSound x⟩
+  · intro refutes hSound
+    exact Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => multiEosAuditPrefix T)
+      (D := fun _ => True) (T := T) trivial hYes hAgree refutes fun tr _ ht => hSound tr ht
 
 /-- Satisfiable joint multi-eigenvalue EoS structural law `(η, μ_Q, λ_min, γ)` independent of
 normative evaluation `v : Bool`. -/
@@ -3286,9 +3300,7 @@ def MultiEosStructuralLaw (p : ℝ × ℝ × ℝ × ℝ) (_v : Bool) : Prop :=
   0 < η ∧ 0 < muQ ∧ 0 < lamMin ∧ 0 < γ
 
 /-- **Law-Norm Boundary (`独 ⊭`, `multiEosDynamicsNotEntailsNormative`):**
-Satisfying exact multi-eigenvalue EoS hypocoercive contraction (`MultiEosStructuralLaw`) satisfies
-`Dao.Core.Boundaries.ParamIndep` and never entails a non-universal normative choice (`v = true`). -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]
+`Dao.Core.Boundaries.ParamIndep.cannotEntail` specialization for `MultiEosStructuralLaw`. -/
 theorem multiEosDynamicsNotEntailsNormative :
     ParamIndep MultiEosStructuralLaw ∧
     ¬ (∀ p v, MultiEosStructuralLaw p v → v = true) := by
