@@ -1361,3 +1361,288 @@ pub fn parse_quad_draft_json(raw: &str) -> Result<QuadDraft, ReceiptParseError> 
         ready_for_s1,
     })
 }
+
+/// Patch specification parsed from `"m0-cover-check/v1"`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CoverCheckPatchSpec {
+    pub id: String,
+    pub start: usize,
+    pub end: usize,
+    pub bindings: BTreeMap<String, String>,
+}
+
+/// ScopedChart operation parsed from `"m0-cover-check/v1"`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum CoverChartOp {
+    Push {
+        label: String,
+    },
+    Assign {
+        key: String,
+        value: String,
+    },
+    Seal {
+        retained: Vec<String>,
+        dropped: Vec<String>,
+    },
+    Rollback,
+}
+
+/// Full `"m0-cover-check/v1"` CLI/workbench request payload.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CoverCheckSpec {
+    pub schema: String,
+    pub patches: Vec<CoverCheckPatchSpec>,
+    pub chart_ops: Vec<CoverChartOp>,
+}
+
+/// Parse an `"m0-cover-check/v1"` JSON payload (strict zero-float).
+pub fn parse_cover_check_json(raw: &str) -> Result<CoverCheckSpec, ReceiptParseError> {
+    let mut parser = JsonParser::new(raw);
+    let obj = parser.parse_root_object()?;
+    let schema = req_str(&obj, "schema")?.to_string();
+    if schema != "m0-cover-check/v1" {
+        return Err(ReceiptParseError::UnknownSchema(schema));
+    }
+
+    let raw_patches = req_arr(&obj, "patches")?;
+    let mut patches = Vec::with_capacity(raw_patches.len());
+    for (idx, entry) in raw_patches.iter().enumerate() {
+        let JsonVal::Obj(m) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "patches",
+                expected: "array of patch objects",
+            });
+        };
+        let id = opt_nullable_str(m, "id")?.unwrap_or_else(|| format!("P{idx}"));
+        let start_u64 = req_u64(m, "start")?;
+        let end_u64 = req_u64(m, "end")?;
+        let start = usize::try_from(start_u64).map_err(|_| ReceiptParseError::InvalidFieldValue {
+            field: "start",
+            detail: "start overflows usize".to_string(),
+        })?;
+        let end = usize::try_from(end_u64).map_err(|_| ReceiptParseError::InvalidFieldValue {
+            field: "end",
+            detail: "end overflows usize".to_string(),
+        })?;
+        let mut bindings = BTreeMap::new();
+        if let Some(JsonVal::Obj(bmap)) = m.get("bindings") {
+            for (k, v) in bmap {
+                let JsonVal::Str(vs) = v else {
+                    return Err(ReceiptParseError::InvalidFieldType {
+                        field: "bindings",
+                        expected: "object mapping strings to strings",
+                    });
+                };
+                bindings.insert(k.clone(), vs.clone());
+            }
+        } else {
+            let key = req_str(m, "key")?.to_string();
+            let value = req_str(m, "value")?.to_string();
+            bindings.insert(key, value);
+        }
+        patches.push(CoverCheckPatchSpec {
+            id,
+            start,
+            end,
+            bindings,
+        });
+    }
+
+    let chart_ops = match obj.get("chart_ops") {
+        None | Some(JsonVal::Null) => Vec::new(),
+        Some(_) => {
+            let raw_ops = req_arr(&obj, "chart_ops")?;
+            let mut ops = Vec::with_capacity(raw_ops.len());
+            for entry in raw_ops {
+                let JsonVal::Obj(m) = entry else {
+                    return Err(ReceiptParseError::InvalidFieldType {
+                        field: "chart_ops",
+                        expected: "array of chart_op objects",
+                    });
+                };
+                let op = req_str(m, "op")?;
+                match op {
+                    "push" => {
+                        let label = opt_nullable_str(m, "label")?.unwrap_or_else(|| "frame".to_string());
+                        ops.push(CoverChartOp::Push { label });
+                    }
+                    "assign" => {
+                        let key = req_str(m, "key")?.to_string();
+                        let value = req_str(m, "value")?.to_string();
+                        ops.push(CoverChartOp::Assign { key, value });
+                    }
+                    "seal" => {
+                        let retained = opt_str_array(m, "retained")?;
+                        let dropped = opt_str_array(m, "dropped")?;
+                        ops.push(CoverChartOp::Seal { retained, dropped });
+                    }
+                    "rollback" => ops.push(CoverChartOp::Rollback),
+                    other => {
+                        return Err(ReceiptParseError::InvalidFieldValue {
+                            field: "op",
+                            detail: format!("unknown chart_op `{other}`"),
+                        });
+                    }
+                }
+            }
+            ops
+        }
+    };
+
+    Ok(CoverCheckSpec {
+        schema,
+        patches,
+        chart_ops,
+    })
+}
+
+/// Finite transition environment parsed from `"m0-genesis-env/v1"`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GenesisEnvSpec {
+    pub schema: String,
+    pub actions: Vec<String>,
+    pub states: Vec<String>,
+    pub init_a: usize,
+    pub init_b: usize,
+    pub transitions: Vec<(usize, String, usize)>,
+    pub obs: Vec<(usize, String)>,
+    pub halted_obs: Vec<String>,
+    pub prior_incidents: Vec<(usize, usize)>,
+    pub max_depth: usize,
+    pub k_reuse: u64,
+}
+
+fn parse_state_idx(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+    state_count: usize,
+) -> Result<usize, ReceiptParseError> {
+    let raw = req_u64(obj, field)?;
+    let idx = usize::try_from(raw).map_err(|_| ReceiptParseError::InvalidFieldValue {
+        field,
+        detail: "state index overflows usize".to_string(),
+    })?;
+    if idx >= state_count {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field,
+            detail: format!("state index {idx} out of bounds (states={state_count})"),
+        });
+    }
+    Ok(idx)
+}
+
+/// Parse an `"m0-genesis-env/v1"` JSON payload (strict zero-float).
+pub fn parse_genesis_env_json(raw: &str) -> Result<GenesisEnvSpec, ReceiptParseError> {
+    let mut parser = JsonParser::new(raw);
+    let obj = parser.parse_root_object()?;
+    let schema = req_str(&obj, "schema")?.to_string();
+    if schema != "m0-genesis-env/v1" {
+        return Err(ReceiptParseError::UnknownSchema(schema));
+    }
+    let actions = req_str_array(&obj, "actions")?;
+    for a in &actions {
+        if a.is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "actions",
+                detail: "action name must not be empty".to_string(),
+            });
+        }
+    }
+    let states = req_str_array(&obj, "states")?;
+    if states.is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "states",
+            detail: "states must not be empty".to_string(),
+        });
+    }
+    let n_states = states.len();
+    let init_a = parse_state_idx(&obj, "init_a", n_states)?;
+    let init_b = parse_state_idx(&obj, "init_b", n_states)?;
+
+    let raw_trans = req_arr(&obj, "transitions")?;
+    let mut transitions = Vec::with_capacity(raw_trans.len());
+    for entry in raw_trans {
+        let JsonVal::Obj(m) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "transitions",
+                expected: "array of {state, action, next} objects",
+            });
+        };
+        let state = parse_state_idx(m, "state", n_states)?;
+        let action = req_str(m, "action")?.to_string();
+        if !actions.iter().any(|a| a == &action) {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "action",
+                detail: format!("transition action `{action}` not declared in actions"),
+            });
+        }
+        let next = parse_state_idx(m, "next", n_states)?;
+        transitions.push((state, action, next));
+    }
+
+    let raw_obs = req_arr(&obj, "obs")?;
+    let mut obs = Vec::with_capacity(raw_obs.len());
+    for entry in raw_obs {
+        let JsonVal::Obj(m) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "obs",
+                expected: "array of {state, label} objects",
+            });
+        };
+        let state = parse_state_idx(m, "state", n_states)?;
+        let label = req_str(m, "label")?.to_string();
+        obs.push((state, label));
+    }
+
+    let halted_obs = req_str_array(&obj, "halted_obs")?;
+
+    let prior_incidents = match obj.get("prior_incidents") {
+        None | Some(JsonVal::Null) => Vec::new(),
+        Some(_) => {
+            let raw_priors = req_arr(&obj, "prior_incidents")?;
+            let mut priors = Vec::with_capacity(raw_priors.len());
+            for entry in raw_priors {
+                let JsonVal::Obj(m) = entry else {
+                    return Err(ReceiptParseError::InvalidFieldType {
+                        field: "prior_incidents",
+                        expected: "array of {init_a, init_b} objects",
+                    });
+                };
+                let pa = parse_state_idx(m, "init_a", n_states)?;
+                let pb = parse_state_idx(m, "init_b", n_states)?;
+                priors.push((pa, pb));
+            }
+            priors
+        }
+    };
+
+    let max_depth_u64 = match obj.get("max_depth") {
+        None | Some(JsonVal::Null) => 3,
+        Some(_) => req_u64(&obj, "max_depth")?,
+    };
+    let max_depth =
+        usize::try_from(max_depth_u64).map_err(|_| ReceiptParseError::InvalidFieldValue {
+            field: "max_depth",
+            detail: "max_depth overflows usize".to_string(),
+        })?;
+
+    let k_reuse = match obj.get("k_reuse") {
+        None | Some(JsonVal::Null) => 3,
+        Some(_) => req_u64(&obj, "k_reuse")?,
+    };
+
+    Ok(GenesisEnvSpec {
+        schema,
+        actions,
+        states,
+        init_a,
+        init_b,
+        transitions,
+        obs,
+        halted_obs,
+        prior_incidents,
+        max_depth,
+        k_reuse,
+    })
+}

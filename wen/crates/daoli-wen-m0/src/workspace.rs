@@ -15,6 +15,7 @@ use daoli_wen_skin::Skin;
 use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{CommitError, Delta, EpochState, FaceId, Fuel};
 
+use crate::governance::GovState;
 use crate::reality::{EmpiricalReceipt, GroundedStore, RealityError};
 use crate::receipt_io::{
     hex32_lower, parse_hex_32, parse_skin_str, push_json_escaped, req_arr, req_bool, req_str,
@@ -68,6 +69,7 @@ pub struct WorkspaceManifest {
     pub receipts: Vec<WorkspaceReceipt>,
     pub retirements: Vec<WorkspaceRetirement>,
     pub evolutions: Vec<WorkspaceEvolution>,
+    pub governance: GovState,
 }
 
 /// Errors emitted while replaying a [`WorkspaceManifest`] into a [`GroundedStore`].
@@ -138,6 +140,7 @@ impl WorkspaceManifest {
             receipts: Vec::new(),
             retirements: Vec::new(),
             evolutions: Vec::new(),
+            governance: GovState::default_clean(),
         }
     }
 
@@ -225,6 +228,17 @@ impl WorkspaceManifest {
             });
         }
 
+        let governance = match obj.get("governance") {
+            None => GovState::default_clean(),
+            Some(JsonVal::Obj(gov_obj)) => GovState::from_json_obj(gov_obj)?,
+            Some(_) => {
+                return Err(ReceiptParseError::InvalidFieldType {
+                    field: "governance",
+                    expected: "m0-governance/v1 object",
+                });
+            }
+        };
+
         Ok(Self {
             schema,
             bootstrap_included,
@@ -232,6 +246,7 @@ impl WorkspaceManifest {
             receipts,
             retirements,
             evolutions,
+            governance,
         })
     }
 
@@ -352,7 +367,12 @@ impl WorkspaceManifest {
             }
             out.push_str("  ");
         }
-        out.push_str("]\n");
+        out.push_str("],\n");
+
+        // governance
+        out.push_str("  \"governance\": ");
+        self.governance.write_json(&mut out, 2);
+        out.push('\n');
         out.push_str("}\n");
         out
     }

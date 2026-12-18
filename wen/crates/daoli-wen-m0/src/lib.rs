@@ -28,6 +28,7 @@ extern crate alloc;
 pub mod evolve;
 pub mod focusing;
 pub mod genesis;
+pub mod governance;
 pub mod reality;
 pub mod receipt_io;
 pub mod stream;
@@ -44,16 +45,21 @@ pub use genesis::{
     discover_operator, earns_coalescence, GenesisOutcome, MacroSymbol, OperatorLibrary,
     TransitionEnv,
 };
+pub use governance::{
+    parse_gov_action_json, AttemptStage, Availability, BrakeStatus, DepEntry, GovAction, GovState,
+    GovStepResult, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
+};
 pub use reality::{
     ActualState, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,
     DomainWitness, EmpiricalReceipt, GroundedStore, GroundedVerdict, ItemExplanation, RealityError,
     ReceiptFailure,
 };
 pub use receipt_io::{
-    hex32_lower, parse_alt_entries, parse_domain_bundle_json, parse_evolution_proposal_json,
-    parse_exact_rational, parse_hex_32, parse_quad_draft_json, parse_receipt_json,
-    prior_hash_from_label, push_json_escaped, DomainBundle, DraftIntakeError,
-    ParsedEvolutionProposal, ParsedReceipt, QuadDraft, ReceiptParseError,
+    hex32_lower, parse_alt_entries, parse_cover_check_json, parse_domain_bundle_json,
+    parse_evolution_proposal_json, parse_exact_rational, parse_genesis_env_json, parse_hex_32,
+    parse_quad_draft_json, parse_receipt_json, prior_hash_from_label, push_json_escaped,
+    CoverChartOp, CoverCheckPatchSpec, CoverCheckSpec, DomainBundle, DraftIntakeError,
+    GenesisEnvSpec, ParsedEvolutionProposal, ParsedReceipt, QuadDraft, ReceiptParseError,
 };
 pub use stream::{
     CoverPatch, CoverSite, CutRecord, ScopeError, ScopedCharts, SerialTurn, StreamVerdict,
