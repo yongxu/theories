@@ -1,0 +1,1040 @@
+{
+  "schema": "native-def-graph-audit-v1",
+  "scope_boundary": {
+    "wenz_graph_kind": "syntactic_ast_symbol_reference_graph",
+    "kernel_type_checked_bridge": "wen/spec/native_port_ledger.json (second_key)",
+    "formal_dao_graph_kind": "lean_module_import_dag",
+    "note": "Wenz audit reflects exact AST symbol references after stripping comments and string literals; it is a syntactic well-foundedness check, not a replacement for kernel-v2 type checking."
+  },
+  "wenz_files": [
+    {
+      "path": "wen/wen-native/00_c0_bootstrap.wenz",
+      "bytes": 65924,
+      "lines": 1060,
+      "sha256": "98670ce8fe306f50771e8fe5b476e26888087902f4c55da6e77c6a089458a34a",
+      "units": [
+        "C1-LOGIC",
+        "F00-S4",
+        "C1-NAT",
+        "C1-SCALE"
+      ],
+      "declarations_count": 124,
+      "kind_counts": {
+        "定义": 27,
+        "归纳": 14,
+        "律": 83
+      }
+    },
+    {
+      "path": "wen/wen-native/01_c1_four_laws.wenz",
+      "bytes": 348847,
+      "lines": 4294,
+      "sha256": "7f5d1a53f01107ae24525816484310bc378fb624ac31e51cb00f1c9ccf2088ba",
+      "units": [
+        "C2-UNFOLD",
+        "C2-HORIZON",
+        "C2-PERSIST",
+        "C2-JOINT",
+        "C2-SURGERY",
+        "C2-COVER",
+        "C2-OPEN",
+        "C2-FIREWALL",
+        "C2-FIREWALL-WALLED",
+        "C2-ISO"
+      ],
+      "declarations_count": 288,
+      "kind_counts": {
+        "定义": 103,
+        "归纳": 14,
+        "律": 169,
+        "立": 2
+      }
+    },
+    {
+      "path": "wen/wen-native/02_c2_emergence_and_genesis.wenz",
+      "bytes": 180849,
+      "lines": 1597,
+      "sha256": "c83153f1aff75b61d87f42d4cedd33dad864c5b893fab55c51f768eca6549730",
+      "units": [
+        "C3-ZI",
+        "C4-DBLIND",
+        "C4-HE",
+        "C4-KAIWEI",
+        "C3-UNIT",
+        "C3-POOL"
+      ],
+      "declarations_count": 127,
+      "kind_counts": {
+        "定义": 64,
+        "归纳": 9,
+        "律": 54
+      }
+    },
+    {
+      "path": "wen/wen-native/03_c3_compression_and_iso.wenz",
+      "bytes": 884453,
+      "lines": 6471,
+      "sha256": "6cfa0168607101def1be188331f06041301cad9a29c38b86525f3c32b5b1b6be",
+      "units": [
+        "C1-INT-RAT",
+        "F03-S1b",
+        "C3-LIN",
+        "C3-TUI",
+        "C5-COALIGN",
+        "C5-ATTN-COMP",
+        "C5-ADAPT",
+        "C5-ORGANS",
+        "F03-S7"
+      ],
+      "declarations_count": 510,
+      "kind_counts": {
+        "定义": 269,
+        "封藏": 1,
+        "归纳": 26,
+        "律": 214
+      }
+    },
+    {
+      "path": "wen/wen-native/04_c4_complete_tree.wenz",
+      "bytes": 71747,
+      "lines": 535,
+      "sha256": "d3f1f2dc0ecd3b9cfcb37f2b4430fcf3b0210f47e7546b2ae0b9ef82259662e8",
+      "units": [
+        "C2-POSET",
+        "C3-MING-YU"
+      ],
+      "declarations_count": 48,
+      "kind_counts": {
+        "定义": 24,
+        "归纳": 3,
+        "律": 21
+      }
+    }
+  ],
+  "wenz_corpus": {
+    "units_count": 31,
+    "declarations_count": 1097,
+    "recursors_count": 66,
+    "constructors_count": 112,
+    "total_named_symbols": 1275,
+    "kind_counts": {
+      "定义": 487,
+      "封藏": 1,
+      "归纳": 66,
+      "律": 541,
+      "立": 2
+    },
+    "role_counts": {
+      "体": 66,
+      "律": 541,
+      "用": 490
+    },
+    "duplicate_symbols": [],
+    "local_shadowing_globals": [],
+    "undefined_references_count": 0,
+    "undefined_references": [],
+    "forward_references_count": 0,
+    "forward_references": [],
+    "raw_edges_count": 8058,
+    "stripped_edges_count": 7993,
+    "inductive_self_recursion": {
+      "total_inductives": 66,
+      "total_self_loop_inductives": 65,
+      "zero_ctor_inductives_count": 1,
+      "zero_ctor_inductives": [
+        "空"
+      ],
+      "field_recursive_count": 4,
+      "field_recursive_inductives": [
+        "列表",
+        "数",
+        "标迹",
+        "迹"
+      ],
+      "return_type_only_count": 61,
+      "return_type_only_inductives": [
+        "一元",
+        "三元",
+        "三判",
+        "三片",
+        "三阶",
+        "临全",
+        "临态",
+        "临段",
+        "二进",
+        "五值海廷",
+        "依积",
+        "全序",
+        "六态",
+        "共参",
+        "共态",
+        "分",
+        "分命",
+        "判",
+        "动裂",
+        "动象",
+        "区间",
+        "卫",
+        "双射",
+        "双数",
+        "可判",
+        "合",
+        "同",
+        "名凝",
+        "喻簿",
+        "四态",
+        "境算",
+        "契对",
+        "子",
+        "子核",
+        "封量型",
+        "层",
+        "平簿",
+        "开维延",
+        "录",
+        "拟仿",
+        "拟距",
+        "整",
+        "有",
+        "望",
+        "本阶",
+        "模账",
+        "歧池",
+        "池",
+        "然否",
+        "理数",
+        "真",
+        "积",
+        "符理",
+        "编符",
+        "缩级",
+        "覆位",
+        "读号",
+        "距管",
+        "躯态",
+        "退态",
+        "量"
+      ]
+    },
+    "cycles": {
+      "is_acyclic": true,
+      "non_inductive_self_cycles_count": 0,
+      "non_inductive_self_cycles": [],
+      "multi_node_sccs_count": 0,
+      "multi_node_sccs": []
+    },
+    "primitives": {
+      "raw_zero_dep_count": 17,
+      "raw_zero_dep_nodes": [
+        "切片族",
+        "前不动",
+        "动",
+        "单调算子",
+        "参无关",
+        "后不动",
+        "境优",
+        "安序",
+        "展隙算",
+        "换施",
+        "换步",
+        "换读",
+        "框",
+        "空",
+        "窗",
+        "读隔",
+        "顺"
+      ],
+      "is_primitive_count": 44,
+      "is_primitive_by_kind": {
+        "定义": 16,
+        "归纳": 28
+      },
+      "is_primitive_nodes": [
+        "一元",
+        "三元",
+        "三判",
+        "三片",
+        "三阶",
+        "五值海廷",
+        "依积",
+        "六态",
+        "分",
+        "分命",
+        "切片族",
+        "列表",
+        "判",
+        "前不动",
+        "动",
+        "单调算子",
+        "参无关",
+        "合",
+        "同",
+        "后不动",
+        "四态",
+        "境优",
+        "安序",
+        "层",
+        "展隙算",
+        "平簿",
+        "换施",
+        "换步",
+        "换读",
+        "数",
+        "有",
+        "望",
+        "本阶",
+        "框",
+        "池",
+        "然否",
+        "真",
+        "积",
+        "空",
+        "窗",
+        "覆位",
+        "读号",
+        "读隔",
+        "顺"
+      ]
+    },
+    "ranked_def": {
+      "valid": true,
+      "max_rank": 14,
+      "num_strata": 15,
+      "per_stratum_counts": {
+        "0": 44,
+        "1": 140,
+        "2": 191,
+        "3": 203,
+        "4": 153,
+        "5": 133,
+        "6": 74,
+        "7": 57,
+        "8": 47,
+        "9": 24,
+        "10": 15,
+        "11": 8,
+        "12": 3,
+        "13": 4,
+        "14": 1
+      },
+      "per_stratum_by_kind": {
+        "0": {
+          "定义": 16,
+          "归纳": 28
+        },
+        "1": {
+          "定义": 112,
+          "归纳": 20,
+          "律": 6,
+          "立": 2
+        },
+        "2": {
+          "定义": 145,
+          "归纳": 4,
+          "律": 42
+        },
+        "3": {
+          "定义": 89,
+          "归纳": 6,
+          "律": 108
+        },
+        "4": {
+          "定义": 54,
+          "归纳": 2,
+          "律": 97
+        },
+        "5": {
+          "定义": 36,
+          "归纳": 5,
+          "律": 92
+        },
+        "6": {
+          "定义": 11,
+          "归纳": 1,
+          "律": 62
+        },
+        "7": {
+          "定义": 11,
+          "律": 46
+        },
+        "8": {
+          "定义": 6,
+          "封藏": 1,
+          "律": 40
+        },
+        "9": {
+          "定义": 4,
+          "律": 20
+        },
+        "10": {
+          "定义": 1,
+          "律": 14
+        },
+        "11": {
+          "律": 8
+        },
+        "12": {
+          "定义": 1,
+          "律": 2
+        },
+        "13": {
+          "定义": 1,
+          "律": 3
+        },
+        "14": {
+          "律": 1
+        }
+      },
+      "deepest_symbols": [
+        {
+          "name": "全脊总契",
+          "en_name": "tier6_full_spine_master",
+          "kind": "律",
+          "unit": "F03-S7",
+          "rank": 14
+        },
+        {
+          "name": "区加稳",
+          "en_name": "interval_add_sound",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 13
+        },
+        {
+          "name": "柱区加稳",
+          "en_name": "pillar_interval_add_sound",
+          "kind": "定义",
+          "unit": "F03-S7",
+          "rank": 13
+        },
+        {
+          "name": "符倒顺",
+          "en_name": "srat_inv_respects",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 13
+        },
+        {
+          "name": "符除律",
+          "en_name": "srat_div_mul_cancel",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 13
+        },
+        {
+          "name": "区加",
+          "en_name": "interval_add",
+          "kind": "定义",
+          "unit": "C1-INT-RAT",
+          "rank": 12
+        },
+        {
+          "name": "符乘顺",
+          "en_name": "srat_mul_respects",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 12
+        },
+        {
+          "name": "符序乘",
+          "en_name": "srat_mul_le_mul_nonneg",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 12
+        },
+        {
+          "name": "临全截面",
+          "en_name": "macro_zi_bounded_rehearsal_section_full",
+          "kind": "律",
+          "unit": "C3-LIN",
+          "rank": 11
+        },
+        {
+          "name": "整序乘",
+          "en_name": "int_le_mul_nonneg",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        },
+        {
+          "name": "理加保序",
+          "en_name": "rat_add_le_add",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        },
+        {
+          "name": "符乘分",
+          "en_name": "srat_mul_add_dist",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        },
+        {
+          "name": "符乘顺左",
+          "en_name": "srat_mul_respects_left",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        },
+        {
+          "name": "符加零",
+          "en_name": "srat_add_zero",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        },
+        {
+          "name": "符加顺",
+          "en_name": "srat_add_respects",
+          "kind": "律",
+          "unit": "C1-INT-RAT",
+          "rank": 11
+        }
+      ]
+    },
+    "unit_graph": {
+      "units_count": 31,
+      "edges_count": 157,
+      "is_acyclic": true,
+      "multi_node_sccs": [],
+      "max_rank": 10,
+      "num_strata": 11,
+      "per_stratum_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 2,
+        "4": 6,
+        "5": 7,
+        "6": 4,
+        "7": 2,
+        "8": 1,
+        "9": 1,
+        "10": 1
+      },
+      "unit_ranks": {
+        "C1-LOGIC": 0,
+        "F00-S4": 1,
+        "C1-NAT": 1,
+        "C1-SCALE": 2,
+        "C2-UNFOLD": 2,
+        "C2-HORIZON": 3,
+        "C2-PERSIST": 4,
+        "C2-JOINT": 5,
+        "C2-SURGERY": 2,
+        "C2-COVER": 5,
+        "C2-OPEN": 2,
+        "C2-FIREWALL": 4,
+        "C2-FIREWALL-WALLED": 5,
+        "C2-ISO": 5,
+        "C3-ZI": 5,
+        "C4-DBLIND": 6,
+        "C4-HE": 6,
+        "C4-KAIWEI": 7,
+        "C3-UNIT": 6,
+        "C3-POOL": 7,
+        "C1-INT-RAT": 3,
+        "F03-S1b": 4,
+        "C3-LIN": 6,
+        "C3-TUI": 4,
+        "C5-COALIGN": 5,
+        "C5-ATTN-COMP": 8,
+        "C5-ADAPT": 5,
+        "C5-ORGANS": 9,
+        "F03-S7": 10,
+        "C2-POSET": 4,
+        "C3-MING-YU": 4
+      },
+      "depends_on": {
+        "C1-LOGIC": [],
+        "F00-S4": [
+          "C1-LOGIC"
+        ],
+        "C1-NAT": [
+          "C1-LOGIC"
+        ],
+        "C1-SCALE": [
+          "C1-LOGIC",
+          "C1-NAT"
+        ],
+        "C2-UNFOLD": [
+          "C1-LOGIC",
+          "C1-NAT"
+        ],
+        "C2-HORIZON": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-UNFOLD"
+        ],
+        "C2-PERSIST": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-HORIZON",
+          "C2-UNFOLD",
+          "F00-S4"
+        ],
+        "C2-JOINT": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD"
+        ],
+        "C2-SURGERY": [
+          "C1-LOGIC",
+          "F00-S4"
+        ],
+        "C2-COVER": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "F00-S4"
+        ],
+        "C2-OPEN": [
+          "C1-LOGIC",
+          "C1-NAT"
+        ],
+        "C2-FIREWALL": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-UNFOLD",
+          "F00-S4"
+        ],
+        "C2-FIREWALL-WALLED": [
+          "C1-LOGIC",
+          "C2-FIREWALL"
+        ],
+        "C2-ISO": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD"
+        ],
+        "C3-ZI": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "F00-S4"
+        ],
+        "C4-DBLIND": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "C2-OPEN",
+          "C2-UNFOLD",
+          "C3-ZI"
+        ],
+        "C4-HE": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-COVER",
+          "C2-HORIZON",
+          "C2-UNFOLD"
+        ],
+        "C4-KAIWEI": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "C2-UNFOLD",
+          "C4-DBLIND",
+          "F00-S4"
+        ],
+        "C3-UNIT": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "C2-JOINT",
+          "C2-PERSIST",
+          "C2-UNFOLD"
+        ],
+        "C3-POOL": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-JOINT",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "C3-UNIT"
+        ],
+        "C1-INT-RAT": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE"
+        ],
+        "F03-S1b": [
+          "C1-INT-RAT",
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE"
+        ],
+        "C3-LIN": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "C3-ZI",
+          "F00-S4"
+        ],
+        "C3-TUI": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-UNFOLD"
+        ],
+        "C5-COALIGN": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "C3-TUI",
+          "F00-S4"
+        ],
+        "C5-ATTN-COMP": [
+          "C1-INT-RAT",
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-COVER",
+          "C2-HORIZON",
+          "C2-ISO",
+          "C2-OPEN",
+          "C2-PERSIST",
+          "C2-UNFOLD",
+          "C4-KAIWEI",
+          "F00-S4"
+        ],
+        "C5-ADAPT": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-PERSIST",
+          "C2-UNFOLD"
+        ],
+        "C5-ORGANS": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-COVER",
+          "C2-HORIZON",
+          "C2-OPEN",
+          "C2-PERSIST",
+          "C2-SURGERY",
+          "C2-UNFOLD",
+          "C5-ADAPT",
+          "C5-ATTN-COMP",
+          "F00-S4"
+        ],
+        "F03-S7": [
+          "C1-INT-RAT",
+          "C1-LOGIC",
+          "C1-NAT",
+          "C1-SCALE",
+          "C2-COVER",
+          "C2-HORIZON",
+          "C2-ISO",
+          "C2-OPEN",
+          "C2-PERSIST",
+          "C2-SURGERY",
+          "C2-UNFOLD",
+          "C3-LIN",
+          "C3-TUI",
+          "C3-ZI",
+          "C4-HE",
+          "C5-ADAPT",
+          "C5-ATTN-COMP",
+          "C5-COALIGN",
+          "C5-ORGANS",
+          "F00-S4",
+          "F03-S1b"
+        ],
+        "C2-POSET": [
+          "C1-LOGIC",
+          "C1-NAT",
+          "C2-HORIZON",
+          "C2-UNFOLD",
+          "F00-S4"
+        ],
+        "C3-MING-YU": [
+          "C1-LOGIC",
+          "C2-HORIZON",
+          "F00-S4"
+        ]
+      }
+    }
+  },
+  "native_port_ledger_parity": {
+    "checked": true,
+    "ledger_path": "wen/spec/native_port_ledger.json",
+    "units_match": true,
+    "items_match": true,
+    "unit_depends_on_mismatches": [],
+    "exact_match": true
+  },
+  "formal_dao_dag": {
+    "modules_count": 103,
+    "leaf_modules_count": 99,
+    "barrel_modules": [
+      "Dao.Alignment",
+      "Dao.Analysis",
+      "Dao.Core",
+      "Dao.Learning"
+    ],
+    "internal_edges_count": 517,
+    "unresolved_imports_count": 0,
+    "unresolved_imports": [],
+    "cycles": {
+      "is_acyclic": true,
+      "self_cycles_count": 0,
+      "self_cycles": [],
+      "multi_node_sccs_count": 0,
+      "multi_node_sccs": []
+    },
+    "root_primitives": {
+      "zero_dao_import_count": 5,
+      "zero_dao_import_modules": [
+        "Dao.Analysis.GeometricIncrement",
+        "Dao.Analysis.ReadBudget",
+        "Dao.Core.Arithmetic",
+        "Dao.Core.LocalDependence",
+        "Dao.Core.Meta"
+      ],
+      "init_only_roots": [
+        "Dao.Core.Arithmetic",
+        "Dao.Core.LocalDependence"
+      ],
+      "lean_meta_roots": [
+        "Dao.Core.Meta"
+      ],
+      "mathlib_roots": [
+        "Dao.Analysis.GeometricIncrement",
+        "Dao.Analysis.ReadBudget"
+      ],
+      "other_roots": []
+    },
+    "ranked_def": {
+      "valid": true,
+      "max_rank": 14,
+      "num_strata": 15,
+      "per_stratum_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 1,
+        "3": 6,
+        "4": 9,
+        "5": 13,
+        "6": 13,
+        "7": 13,
+        "8": 12,
+        "9": 11,
+        "10": 6,
+        "11": 7,
+        "12": 4,
+        "13": 1,
+        "14": 1
+      },
+      "leaf_only_max_rank": 13,
+      "leaf_only_num_strata": 14,
+      "leaf_only_per_stratum_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 1,
+        "3": 6,
+        "4": 9,
+        "5": 13,
+        "6": 13,
+        "7": 13,
+        "8": 12,
+        "9": 11,
+        "10": 6,
+        "11": 5,
+        "12": 3,
+        "13": 1
+      },
+      "deepest_modules": [
+        {
+          "module": "Dao.Analysis",
+          "category": "Analysis",
+          "rank": 14
+        },
+        {
+          "module": "Dao.Analysis.CommutantDrain",
+          "category": "Analysis",
+          "rank": 13
+        },
+        {
+          "module": "Dao.Analysis.AdaptiveQuotientRollout",
+          "category": "Analysis",
+          "rank": 12
+        },
+        {
+          "module": "Dao.Analysis.QuantumExactSlice",
+          "category": "Analysis",
+          "rank": 12
+        },
+        {
+          "module": "Dao.Analysis.RationalIntervalSlice",
+          "category": "Analysis",
+          "rank": 12
+        },
+        {
+          "module": "Dao.Learning",
+          "category": "Learning",
+          "rank": 12
+        },
+        {
+          "module": "Dao.Alignment",
+          "category": "Alignment",
+          "rank": 11
+        },
+        {
+          "module": "Dao.Analysis.QuotientRollout",
+          "category": "Analysis",
+          "rank": 11
+        },
+        {
+          "module": "Dao.Analysis.RationalStochasticSlice",
+          "category": "Analysis",
+          "rank": 11
+        },
+        {
+          "module": "Dao.Analysis.SurgicalQuotient",
+          "category": "Analysis",
+          "rank": 11
+        }
+      ]
+    },
+    "by_category": {
+      "Core": {
+        "modules_count": 49,
+        "min_rank": 0,
+        "max_rank": 11
+      },
+      "Analysis": {
+        "modules_count": 21,
+        "min_rank": 0,
+        "max_rank": 14
+      },
+      "Learning": {
+        "modules_count": 11,
+        "min_rank": 3,
+        "max_rank": 12
+      },
+      "Alignment": {
+        "modules_count": 22,
+        "min_rank": 5,
+        "max_rank": 11
+      }
+    },
+    "files_sha256": {
+      "formal/Dao/Alignment/BrakeReview.lean": "54136aa8c67183e4c6b6e011b1b6ed9324c9898e1b49838ed1f1d9af8a177dca",
+      "formal/Dao/Alignment/CoAlignment.lean": "e34447d5600b66d47b8f0c613f490887080ce34273fdef9ee36b9a37f0cb18d7",
+      "formal/Dao/Alignment/CoGovernance.lean": "d70e41a9c4841ae4259b0aa6ef8c25ed4bc903b5d6935a1561fe9f216cf0ff12",
+      "formal/Dao/Alignment/CompoundingLockIn.lean": "c5be5c8ef8cbf8662c331320ee1310357e11181d7a86c1d756d3ccbb4e6a9f4b",
+      "formal/Dao/Alignment/DecentralizedPersistence.lean": "5f55ab2ab271f27a324a4d42b7e57e6b11b7a544f9572737fc5d0a17e7b936d0",
+      "formal/Dao/Alignment/EndogenousLockIn.lean": "4e24cf1d983355593a0cfbe0b6e07ee8b0744c05375034c5c6159f7065286d03",
+      "formal/Dao/Alignment/GatedRuntime.lean": "f22f28c863ce21675cbff70523e1a8cdf59711781c8995c16889d933c8026cfb",
+      "formal/Dao/Alignment/Mechanistic.lean": "87c0e867c7749d10deeb7903ccd84445a75df6bdc2782efecc490c1691df21d3",
+      "formal/Dao/Alignment/MultiAgentCoSelection.lean": "7f2f2202be14c93a4a0563490a3fd946aabf0f8a8cd88d65ef8fb3c56ff67f55",
+      "formal/Dao/Alignment/MultiSeasonRegen.lean": "783cc1d22d55f8b4585e70796f12ea0b9bb7bbc3c172f73182a59c1598ce8dca",
+      "formal/Dao/Alignment/ProjectedReport.lean": "19d14bc4634322181bda0d86abe7e87d06032ff5ce43f5a29a894e490db2aed1",
+      "formal/Dao/Alignment/RealHarmSplitBridge.lean": "809ace5d44bb2b714d7ed629e5f722e8d677cedf60a68981f89773582fc71912",
+      "formal/Dao/Alignment/Refinement.lean": "54bed9a266976ee931c8dc45fa9a75daf8ffd1e15a2ef0d522cb1cf71edddd10",
+      "formal/Dao/Alignment/ReflectiveAgency.lean": "6422621c6f88593e7be5ef671a339dca5eba92f9014069c4749d95302e8c871a",
+      "formal/Dao/Alignment/ShengshengBoundary.lean": "a45ee7c34f64ca18c8d1794a8e3a99013f86979617e71aaecb5de7e6896c759f",
+      "formal/Dao/Alignment/ShengshengDynamics.lean": "67e24be6403994df4d9694acf7b981425417cf308b5d0e13f2294a23eb14239c",
+      "formal/Dao/Alignment/ShengshengSkeleton.lean": "e50a2fdd13974c39249f86052588837f21b5dfd13d36b8c7131f0eb82fcefd6f",
+      "formal/Dao/Alignment/SovereignGovernance.lean": "a80d1093f152548df0227fdf4a1581c291d84e09876e75067ca2a333b364901f",
+      "formal/Dao/Alignment/TR2SplitBridge.lean": "fa2c2d643b224d99c6208609e13a9ce399be4303392344fd54903119b0ab9411",
+      "formal/Dao/Alignment/TimelyObservation.lean": "8b4c090110156979ac3028e39aba62d6dab98d4e6f3159ec80f16e9f1ff6d0b2",
+      "formal/Dao/Alignment/VerdictKernel.lean": "df81bee4af63b2ab15d21623a93825aaf2ec7b79fcee13a3a117db9bb3adf4ec",
+      "formal/Dao/Alignment.lean": "25de27ebe6d9b13d8d3a38e8c42bf66aa795bdf94a158d5907fec4752aa61b61",
+      "formal/Dao/Analysis/ActionValue.lean": "1615aaf5f2b31ae646810916b4facd76c3ed3f6687e1262a2de0bc9570180b98",
+      "formal/Dao/Analysis/AdaptiveQuotientRollout.lean": "e1c64749f579f3ecf3ce935dd880bde6ec6930e60f37a646cb9978d9beed8ace",
+      "formal/Dao/Analysis/AffineEnvelope.lean": "0181385ea4269239d39488f66b7015f63264f1357326eb2a95a9741c87fb500d",
+      "formal/Dao/Analysis/Blackwell.lean": "f65c6736cdc15a859f2f284ca49bd53ccc75fb7ff0d9bf834eff21c7256f3ad0",
+      "formal/Dao/Analysis/CommutantDrain.lean": "9f28da485e4178895f2f8fd4d3ed58492ad57601828ddbee10ced9c925e9ccee",
+      "formal/Dao/Analysis/Dynamics.lean": "5425daf3c29cb9b42ec006207c6df77d6629ab6092147521f8d43d654cde45ce",
+      "formal/Dao/Analysis/GeometricIncrement.lean": "bfae097422ac9601459de95f7e64e8366fe4aa7eae14a51664542067e1d7ff26",
+      "formal/Dao/Analysis/Operational.lean": "94b82f6653e3091af1df2e8f7ec7ed7eb70808685601eeb331698af70757a624",
+      "formal/Dao/Analysis/OvershootEscape.lean": "0e1c376ebd5af4d76249347fa8a00fe8c455cd67c2eb24c30724fd08d906d32c",
+      "formal/Dao/Analysis/Probability.lean": "697e86e89865d5dd93f56c4682ddf9558ab4e8ac65c02a2d4d62cf9956c33ca5",
+      "formal/Dao/Analysis/ProbeControl.lean": "dc998973ed63054c8937c6a194f4119310ca2c9d29ce347d6fae4bef036419a7",
+      "formal/Dao/Analysis/QuantitativeLift.lean": "3acf929e8333a549c5f74978a3181d8b8a6398ecbbf608b77aa653a5a7142489",
+      "formal/Dao/Analysis/QuantumExactSlice.lean": "71d44284bf1dcd3f5bafd2f88f081b324a11c08571134c4cb1f24ae694f980b3",
+      "formal/Dao/Analysis/QuotientLaw.lean": "bdbc720ccca827382c8ad7edb9132e04fcdeec4e226102bf6ea70162925ffa1d",
+      "formal/Dao/Analysis/QuotientRollout.lean": "56ecfb045a8410711e81dce39ef8979d344acecb07e02d6b233752c705560711",
+      "formal/Dao/Analysis/RationalIntervalSlice.lean": "9a3fceaf8d570df333fb6d6aa72691a1ee743aedc9240a91b6994ff1b3ebd56e",
+      "formal/Dao/Analysis/RationalStochasticSlice.lean": "2f242db1f32e595a7cc49805f0623f669fad41909005547a452e413fc3fa307c",
+      "formal/Dao/Analysis/ReadBudget.lean": "f75e2564603649664b1176c1330a2a6b066e99f60e6b605611d3ae2d6efe25df",
+      "formal/Dao/Analysis/SurgicalQuotient.lean": "45fde6e13f53b4a5df6dfb71a32594ed0a59981b9748d7b01e7ca63a6f6fca0c",
+      "formal/Dao/Analysis/Synthesis.lean": "603ff9057508c1a476477e9eb8d195b5ef9d4804aaea6b02b68d50ca17f7f986",
+      "formal/Dao/Analysis.lean": "4df98f8675df5d10dedb4fa91b080bb594debd182f6fc8cd2751fd34c6757d0b",
+      "formal/Dao/Core/AdaptiveHorizons.lean": "a5e9018e3a5d0131ac13ebff95977ec78088adabc1d70a2bddbcae1028046e27",
+      "formal/Dao/Core/AdaptiveSerialSync.lean": "2d3f670f3439ebc14c681f377d7b0c5473d6f58344ac80b785e0bbcfedc55061",
+      "formal/Dao/Core/Arithmetic.lean": "b7facede56ca15a256757cedbe495c5de8b5383ba0c6bc0b6465f8c40d55e1da",
+      "formal/Dao/Core/AttentionAndCompression.lean": "e242cd47f0c14dcc5cf7128dd76f3ab0867bd2a9fbfe0c91c176ef836ed0143d",
+      "formal/Dao/Core/Boundaries.lean": "cabfc5b1be50b0d373c4ddd3efec6f72bcfc44020e32972f66753d7f82d8e22c",
+      "formal/Dao/Core/CausalCompression.lean": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f",
+      "formal/Dao/Core/CausalPosetAndFeedback.lean": "1e683db367f23540e0875b9088f5dce86ade1c35f1bdede84cc4c9a58e94e9df",
+      "formal/Dao/Core/CommonReading.lean": "05aea8a22e486d49de87f201001b1df06b4175cfbf27e436cfc5e24a33b2b8ea",
+      "formal/Dao/Core/Completion.lean": "8a2df6f7da6732ff141c22e3516e420ed64350def50da085ebd844a9aef35d34",
+      "formal/Dao/Core/Composition.lean": "c768e4e22a63cc2e73d74c46e9bd7bed29ee6c1990b1d309f61fe8364c3b5685",
+      "formal/Dao/Core/CompoundDynamics.lean": "4582c1bc6d279cfc5d2e79170d4749ce70d933b56e0c49ad83231e88e450bf64",
+      "formal/Dao/Core/Continuation.lean": "d901f919124337071efe66e516f860fa0bd7546d748fcf621774fb691ea43c3f",
+      "formal/Dao/Core/CoproductAndCovering.lean": "dd8fb42a0a1634b6b899b72ef10e981691bde27e5cf344555ba23840479f6519",
+      "formal/Dao/Core/CrossModelResourceControl.lean": "6da212010da102ad8fcfb240547c87511ee5d015020126540fdf2a5c91c3c823",
+      "formal/Dao/Core/CrossModelTransfer.lean": "c429215a622317b05dd5783a52a4095ffa1c2ce5fd9881ad81a970eed71576e9",
+      "formal/Dao/Core/DifferentialRing.lean": "249d3eb90b776d6e6e38d94a66f4eb0b22ff15dc486eddf0240051a54214d16e",
+      "formal/Dao/Core/DynamicWriteGraph.lean": "b8e423163268d1ef4e3901afecd4b10982a7da651df1efd2bde95267b885ef8d",
+      "formal/Dao/Core/FiniteLog.lean": "08c882e95cebcfe7dc5c68f523f3a8e9aa3d28d5289d4a00827851c4d414b5d5",
+      "formal/Dao/Core/GroupFactorization.lean": "3ec2bdd4ed3f78dcfaeda7c7651d0fe517bc1b1adcbcc67ff02e9fd3c6d5c7d1",
+      "formal/Dao/Core/Guarantee.lean": "4282a38f8dd7939711f478d6c6d5e8fce2e56ec0a4bdcec1b3523af732bbaea9",
+      "formal/Dao/Core/Handoff.lean": "477084cc0b48c4b15d3e46f019ce8d4d07e4170a1a32c83a2b17c052f057d50c",
+      "formal/Dao/Core/ImpermanentBecoming.lean": "1633e7bd4a5c91eef9f1a5b110e0a89b0546c69653a68e4ef85cf30cb8422968",
+      "formal/Dao/Core/IntersubjectiveField.lean": "038676f2e43dc56a498bf70f36f5adc096ed61921b812f60dd6a8827f04afcd4",
+      "formal/Dao/Core/JointKernel.lean": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25",
+      "formal/Dao/Core/LandedCatch.lean": "000bcf298e8cab14bbb7f95dc4ecd6f7ef6d15a40fe64eb7943a02bc2b9c1891",
+      "formal/Dao/Core/LivingUnit.lean": "6f67fac7c3c3e79f1cbed1a39535b5c81f1711cccb7cb25eb65becfc78a372d9",
+      "formal/Dao/Core/LocalDependence.lean": "a8a1d6f1c319858a9bae55634b1f96b570fe59f681b48d98a27fef739fe8052c",
+      "formal/Dao/Core/LocalRegeneration.lean": "1218eba5dd1811c81457fb4f17b7b4fb53c2d7352f56649f7363af797bdb8d61",
+      "formal/Dao/Core/LosableUnit.lean": "2d37add431ab8ac21615a7f17cbce9c26ae9c5ba6a605e2c00acc0bc5e6f47b2",
+      "formal/Dao/Core/MacroUnit.lean": "45fd5cff522d5e8e993c4b18308dab221d3b87df9a7e77b11c2962abc8e84e89",
+      "formal/Dao/Core/MarginTransfer.lean": "058e6a98fcc5770da65a1a4b80a5d0d66de45f695c6f103ab9eacc045617c382",
+      "formal/Dao/Core/Meta.lean": "0609832d368331adf501701265c093743e624bb5338e57707ff7e3cd8015d6a3",
+      "formal/Dao/Core/NondetSerialSync.lean": "0dc2510d394181e2b792ce6bd275b1df608358f23406448a9eb9a5f49fab5e82",
+      "formal/Dao/Core/Observation.lean": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476",
+      "formal/Dao/Core/Openness.lean": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37",
+      "formal/Dao/Core/OperatorGenesis.lean": "f3ac59ed1a50483194528f180f84ceec07ae055b91e12a66b8df89d7a585aca9",
+      "formal/Dao/Core/Persistence.lean": "388c2729b10315c6e54b2fd434abafa12d6979f84c5bbdde845d4fcc5c59fc9b",
+      "formal/Dao/Core/ProbeCycle.lean": "d0a5750a5636917f9a97036148c99f6afa8bdb703cf82137a5e648d5ad72d5fc",
+      "formal/Dao/Core/RepairEvidence.lean": "e3e85145b12f5f1caa27a1394d9c530d601cbf2ef10b9b64e19c7b404c0a0573",
+      "formal/Dao/Core/ScaleUnit.lean": "278367044a34d792533f0a36a452f78d220ac176549c84a6c55bc8606e04bfa6",
+      "formal/Dao/Core/SerialStream.lean": "12278f3a3774736d236b440e3ca8468c32f32c1fab5e8fae84a20ab361fb9cf5",
+      "formal/Dao/Core/SituationOperator.lean": "0deddef1184d1980c3124ba3415331d21615c30f1bfaa5b7095621e7f6fc9e16",
+      "formal/Dao/Core/StorageEscape.lean": "63cb572fd4356dc55ba4a3e9c8dec674ded45d6e08f976f07964616d1eb20d6e",
+      "formal/Dao/Core/SurgicalIntervention.lean": "e3e4b82c4b31aa43134472f7df57e403b06ac49bb0d18da35009fcca6771f7fa",
+      "formal/Dao/Core/TimeEnvelope.lean": "30dd4dcb01af5aa123121f101af8dbfdcc44557dfc908bb57ede3ff8b7325bef",
+      "formal/Dao/Core/Unfolding.lean": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff",
+      "formal/Dao/Core/Unit.lean": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af",
+      "formal/Dao/Core/Witnesses.lean": "9daa2d1cb955f441500e9e6711dcd3d5b12643a5990a61609c6b916fee99705b",
+      "formal/Dao/Core.lean": "6821e0eab48ecdd76d8cf7b8d184263847be051dc9ad6133bb4280397b28082d",
+      "formal/Dao/Learning/AttentionAndICL.lean": "3c15062bb57c4cd6982fd3241aabfc6dd20c48118168aff4c3eabcc59f2245af",
+      "formal/Dao/Learning/CausalReadout.lean": "e982dc1de90cfb36e12ff951867a4b983d2a5ff565fcaf38b172e808c29720c3",
+      "formal/Dao/Learning/CompressionAndGrokking.lean": "d029387ec4d0647518346d5280e1653360e49123c2417f94b147d6c661a61a4a",
+      "formal/Dao/Learning/CompressionBridge.lean": "ac7b80d98c8d7db5c28ddf4078345061fafcf6cbec7a85182886f22d97b25c34",
+      "formal/Dao/Learning/MultiEigenvalueEoS.lean": "de015f9ea4bf818eb604d079e8c663f1d9fecd7e5fa5a2d93beeabd452be8783",
+      "formal/Dao/Learning/QuarticFlatness.lean": "11af4216a1dd45e33b59a78d2b32e14517fffdf713be0c1e2d6fd45a05705782",
+      "formal/Dao/Learning/RelationalGenesis.lean": "70cf0ad2ff62a147b84379d1cd1a6d93191b33f100791be04d342982c50e4803",
+      "formal/Dao/Learning/ResidualAndNorm.lean": "7fc0cb76301c2a9a58dd036fca3004ec5b4d38d8b388a94774ba2746fca7758f",
+      "formal/Dao/Learning/SuperpositionAndLoRA.lean": "ce54e0faf3e3aa308dd61a3aea029f2d29a8e359610181d3edc0a3eed30cef56",
+      "formal/Dao/Learning/SurgicalReadout.lean": "f295a81d34be1242694b32bcbe7ed6fe4621c00608781fb9401fa8f85b924d39",
+      "formal/Dao/Learning.lean": "069f207b94dc282c8ad71b63110f9dcfcc5eb68acc00f0667b07e18feb3f55a4"
+    }
+  }
+}
