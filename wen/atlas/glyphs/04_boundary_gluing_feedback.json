@@ -225,6 +225,19 @@
           "status": "mapped",
           "gloss": "有限截面、截断误差与有界彩排截面（bounded rehearsal section）。",
           "source_hint": "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+        },
+        {
+          "id": "截@jié@H1#2",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令连续进程止于截面、阻断延绵波及（如「截流」「截其后」）。",
+          "source_hint": "先秦兵法与史传"
         }
       ]
     },
@@ -474,6 +487,19 @@
           "status": "candidate",
           "gloss": "近现代「覆盖率 / 覆写」：有限测试样本对空间之覆盖度量或写覆盖操作。",
           "source_hint": "现代软件工程与测试"
+        },
+        {
+          "id": "覆@fù@H1#3",
+          "reading": "fù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名物化：所覆盖之图册、贴片集合或外覆层（CoverSite 集合载体）。",
+          "source_hint": "《礼记》与《文4》覆"
         }
       ]
     },
@@ -1061,6 +1087,19 @@
           "status": "mapped",
           "gloss": "放缩、释放资源与策略放开（跨模型资源控制 / scaling）。",
           "source_hint": "Dao.Core.CrossModelResourceControl"
+        },
+        {
+          "id": "放@fàng@H1#2",
+          "reading": "fàng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令受缚状态恢复自由演化或纵逸失控（如「放舟」「放心」）。",
+          "source_hint": "先秦诸子"
         }
       ]
     },
@@ -1140,6 +1179,19 @@
           "status": "candidate",
           "gloss": "语义解释（interpretation）与并发释放锁（release lock）。",
           "source_hint": "现代逻辑与系统工程"
+        },
+        {
+          "id": "释@shì@H1#2",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：使束缚松解、令悬置义务得以解除归零（如「释缚」「释疑」）。",
+          "source_hint": "先秦史传"
         }
       ]
     },
@@ -1507,6 +1559,19 @@
           "status": "candidate",
           "gloss": "结实、结果（jiē）：草木凝实产出可见成果。",
           "source_hint": "《诗经》《礼记》农事用法"
+        },
+        {
+          "id": "结@jié@H1#2",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名物化：所结成之纽结、盟约节点或终止快照（knot / binding node）。",
+          "source_hint": "先秦典籍"
         }
       ]
     },
@@ -1613,6 +1678,19 @@
           "status": "historical_only",
           "gloss": "押解、解送（xiè）：制度性押运与移交。",
           "source_hint": "唐宋官府文书"
+        },
+        {
+          "id": "解@jiě@H1#2",
+          "reading": "jiě",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令纠结/耦合系统逐层松解归于可分（如「解纷」「解构」）。",
+          "source_hint": "《庄子·养生主》引申"
         }
       ]
     },
@@ -1915,6 +1993,3147 @@
           "status": "mapped",
           "gloss": "枢纽节点、最小单元核心（ZiCore / AdapterCell / 跨模型迁移支点）。",
           "source_hint": "Dao.Core.Unit.ZiCore；Dao.Core.LivingUnit；Dao.Core.CrossModelTransfer"
+        }
+      ]
+    },
+    {
+      "char": "开",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "kāi"
+      ],
+      "etymology_h0": "繁体「開」，从门从幵（双手抽去门闩推开两扇门）；《说文》「张也」。",
+      "unifying_core": "撤销封印或门限阻隔，使新维度、新路径或外来交互得以进入（openness / unlock）；与「闭」(02簇)对偶。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；衔接 `Openness` 开放维扩展与内生创生。跨族对偶「闭」(02_observation_fiber) 留待 Wave 3 联线。",
+      "senses": [
+        {
+          "id": "开@kāi@H0",
+          "reading": "kāi",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手拔闩启门之初象。",
+          "source_hint": "金文 / 《说文·门部》"
+        },
+        {
+          "id": "开@kāi@H1",
+          "reading": "kāi",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "开启、通开、辟出新路（如《老子》「天门开阖」、《易》「开物成务」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "开@kāi@H1#2",
+          "reading": "kāi",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "开放态：无封闭阻断、允许新增观测与外缘接入。",
+          "source_hint": "先秦典籍引申"
+        },
+        {
+          "id": "开@kāi@H4",
+          "reading": "kāi",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "开放维扩展、解封与开集边界（open dimension extension / unseal）。",
+          "source_hint": "近现代逻辑与系统 / Dao.Core.Openness.OpenDimExtension"
+        }
+      ]
+    },
+    {
+      "char": "离",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "lí"
+      ],
+      "etymology_h0": "繁体「離」，甲骨文从隹从离（网捕山禽之象，兼「丽」附着义），后专指分离、离去与离散。",
+      "unifying_core": "打破原有粘合或耦合，使子体/维度彼此分开或脱离母体；与「合」(07簇)及「结」「缝」对偶。",
+      "atlas_position": "04_boundary_gluing_feedback / step_op & pred；衔接写隔离、气隙切断与分离反例。跨族对偶「合」(07_walls_logic_particles) 留待 Wave 3 联线。",
+      "senses": [
+        {
+          "id": "离@lí@H0",
+          "reading": "lí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "捕禽网具与禽鸟分离/依附并存之古象（后专表离开、离散）。",
+          "source_hint": "甲骨文 / 《说文·隹部》"
+        },
+        {
+          "id": "离@lí@H1",
+          "reading": "lí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "分开、离散、脱离耦合（如《庄子》「离形去知」、《易·离》兼「丽」附义）。",
+          "source_hint": "先秦典籍",
+          "excludes": "《易·离》卦亦保留「丽（附着）」古义，勿与分离义混同。"
+        },
+        {
+          "id": "离@lí@H1#2",
+          "reading": "lí",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：拆分、隔离原本粘连的模块或关系（如「离间」「离其党」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "离@lí@H4",
+          "reading": "lí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "分离、不相交或脱离核状态（disjoint / decoupled / separated）。",
+          "source_hint": "近现代拓扑与因果隔离 / Dao.Core.CausalPosetAndFeedback"
+        }
+      ]
+    },
+    {
+      "char": "缝",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "féng",
+        "fèng"
+      ],
+      "etymology_h0": "繁体「縫」，从糸逢声；《说文》「以箴紩衣也」。针线联缀为 féng，衔接留下的细隙裂纹为 fèng。",
+      "unifying_core": "féng 是把局部贴片主动缝合粘接的动词；fèng 是多模块交界处不可省去的接口缝隙（seam），任一缝失效皆破全局核（D-ALN-044 五缝拉回）。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：féng（缝合/局部粘合）vs fèng（五缝拉回之接口缝隙 `SeamIndex`）。",
+      "senses": [
+        {
+          "id": "缝@féng@H0",
+          "reading": "féng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以针线缝缀衣帛之初象。",
+          "source_hint": "《说文·糸部》"
+        },
+        {
+          "id": "缝@féng@H1",
+          "reading": "féng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "缝缀、弥合、粘接局部裂口（如《诗经》「可以缝裳」）。",
+          "source_hint": "先秦诗文"
+        },
+        {
+          "id": "缝@féng@H4",
+          "reading": "féng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "局部粘合/缝合操作，将相邻图册贴片对齐拼合（glue / stitch patches）。",
+          "source_hint": "近现代层论与边界粘合 / Dao.Core.MacroUnit.LocalStepsGlue"
+        },
+        {
+          "id": "缝@fèng@H1",
+          "reading": "fèng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "缝隙、接缝、两界相交而不全重合之处（如《礼记》《庄子》隙缝义）。",
+          "source_hint": "先秦汉初引申"
+        },
+        {
+          "id": "缝@fèng@H4",
+          "reading": "fèng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "五缝拉回中之不可冗余接口缝（seam / SeamIndex，单缝失效即破全局核）。",
+          "source_hint": "Dao.Alignment.CoAlignment.SeamIndex / D-ALN-044"
+        }
+      ]
+    },
+    {
+      "char": "切",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qiē",
+        "qiè"
+      ],
+      "etymology_h0": "从刀七声；《说文》「刌也」。本义以刀割切分段（qiē），引申贴合急切（qiè）。",
+      "unifying_core": "qiē 指向沿某界线作干净切分/切断（cut）；qiè 指向紧贴、切中、精确吻合（tangent / exact fit）及急迫关切。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：qiē（气隙切断/切漩涡）vs qiè（贴切/切中/急切）。",
+      "senses": [
+        {
+          "id": "切@qiē@H0",
+          "reading": "qiē",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以刀割断物件之初象。",
+          "source_hint": "《说文·刀部》"
+        },
+        {
+          "id": "切@qiē@H1",
+          "reading": "qiē",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "割裂、切开、划出切面（如《诗经》「如切如磋」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "切@qiē@H4",
+          "reading": "qiē",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "切断反馈漩涡或插入气隙切面（air-gap cut / cut guard vortex）。",
+          "source_hint": "Dao.Alignment.ShengshengDynamics.matchedFeedbackCutVortexIff"
+        },
+        {
+          "id": "切@qiè@H1",
+          "reading": "qiè",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "切近、切合、中肯紧贴（如《史记》《汉书》「切直」「切中」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "切@qiè@H2",
+          "reading": "qiè",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "急切、恳切、一切：程度紧迫或全称概括。",
+          "source_hint": "汉唐以降文献",
+          "excludes": "注意「一切」（qiè）副词义异于「切开」（qiē）。"
+        }
+      ]
+    },
+    {
+      "char": "横",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "héng",
+        "hèng"
+      ],
+      "etymology_h0": "繁体「橫」，从木黄声；《说文》「阑木也」。本义横向门闩/横木（héng），引申乖戾横逆（hèng）。",
+      "unifying_core": "héng 指向与纵向时序/主轴正交的横向截面（horizontal / transverse）；hèng 指向违逆常轨、突兀横暴之冲击。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：héng（横向同构/空间截面）vs hèng（横逆/意外扰动）。",
+      "senses": [
+        {
+          "id": "横@héng@H0",
+          "reading": "héng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "横拦门户或道路之木栅。",
+          "source_hint": "《说文·木部》"
+        },
+        {
+          "id": "横@héng@H1",
+          "reading": "héng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "横向、东西向、与纵列正交排布（如《诗经》「衡门」、战国「合纵连横」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "横@héng@H4",
+          "reading": "héng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "横向读写同构、跨并行分量之截面方向（horizontal RW isomorphism）。",
+          "source_hint": "Dao.Core.SurgicalIntervention.HorizontalRWIsomorphism"
+        },
+        {
+          "id": "横@hèng@H1",
+          "reading": "hèng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "蛮横、横逆、非预期的凶悍或突发灾变（如《孟子》「横逆」）。",
+          "source_hint": "先秦诸子",
+          "excludes": "与 héng「横向正交」同形异音，含异常扰动或道德贬义。"
+        }
+      ]
+    },
+    {
+      "char": "曲",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qū",
+        "qǔ"
+      ],
+      "etymology_h0": "甲骨文象曲尺或蚕箔屈曲之形；《说文》「象器曲受物之形」。引申弯曲/委曲（qū）与乐曲（qǔ）。",
+      "unifying_core": "qū 指向路径弯曲、偏折或非线性扭曲（curved / twisted / holonomy bend）；qǔ 指向按音律编排的曲调结构。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：qū（弯曲/扭曲/非直）vs qǔ（乐曲/调式）。",
+      "senses": [
+        {
+          "id": "曲@qū@H0",
+          "reading": "qū",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "曲折受物之器形初象。",
+          "source_hint": "甲骨文 / 《说文·曲部》"
+        },
+        {
+          "id": "曲@qū@H1",
+          "reading": "qū",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "弯曲、不直、偏折（如《荀子》「木受绳则直，金就砺则利」、亦指局部偏见「曲学」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "曲@qū@H1#2",
+          "reading": "qū",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：屈弯、扭曲原有直线路径或法则（如「曲之」「曲意」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "曲@qū@H4",
+          "reading": "qū",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "扭曲和乐、非线性弯曲（twisted holonomy / curvature）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CoverTwistHolonomy"
+        },
+        {
+          "id": "曲@qǔ@H2",
+          "reading": "qǔ",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "歌曲、乐曲、戏曲调式（音律序列形态）。",
+          "source_hint": "汉唐乐府以降文献",
+          "excludes": "与 qū「弯曲扭曲」同形异音异域。"
+        }
+      ]
+    },
+    {
+      "char": "折",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhé",
+        "shé"
+      ],
+      "etymology_h0": "甲骨文象以斤（斧）断草木之形；《说文》「断也」。本义折断/弯折（zhé），引申自断/折本（shé）。",
+      "unifying_core": "zhé 指向路径转向、对折归并、折算减让或阻抑；shé 指向彻底断折、亏损折耗（snap / write-off）。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：zhé（弯折/折返/折衷）vs shé（断折/折损）。",
+      "senses": [
+        {
+          "id": "折@zhé@H0",
+          "reading": "zhé",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "斧斤斩断草木之初象。",
+          "source_hint": "甲骨文 / 《说文·草部》"
+        },
+        {
+          "id": "折@zhé@H1",
+          "reading": "zhé",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "弯折、转折、折中裁断（如《论语》「片言可以折狱」、《史记》折衷）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "折@zhé@H4",
+          "reading": "zhé",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "路径折返、折叠投影或漂移折算（fold / bend / discount）。",
+          "source_hint": "近现代数学与边界映射"
+        },
+        {
+          "id": "折@shé@H1",
+          "reading": "shé",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "自然断折、耗损亏折（如「折本」「枝折」口语分读）。",
+          "source_hint": "先秦至近世分读",
+          "excludes": "与 zhé「折中/弯折」同形异音，特指不可逆折损断裂。"
+        }
+      ]
+    },
+    {
+      "char": "卷",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "juǎn",
+        "juàn"
+      ],
+      "etymology_h0": "从卩龹声；《说文》「厀曲也」（原象屈膝，后简合「捲」收卷义）。",
+      "unifying_core": "juǎn 指向将展开面收拢卷曲为紧凑态（fold/coil/roll up）；juàn 指向可存档查验之书卷/截面档案。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：juǎn（收卷/卷曲）vs juàn（卷帙/档案载册）。",
+      "senses": [
+        {
+          "id": "卷@juǎn@H0",
+          "reading": "juǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "屈折收拢之初象（今简并「捲」收卷义）。",
+          "source_hint": "《说文·卩部》"
+        },
+        {
+          "id": "卷@juǎn@H1",
+          "reading": "juǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "收拢、卷缩、席卷（如《诗经》「我心匪席，不可卷也」）。",
+          "source_hint": "先秦诗文"
+        },
+        {
+          "id": "卷@juǎn@H4",
+          "reading": "juǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "压缩收卷、卷曲反馈或卷积操作（roll-up / coil / contract）。",
+          "source_hint": "近现代数学与信号"
+        },
+        {
+          "id": "卷@juàn@H2",
+          "reading": "juàn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "书卷、案卷、可追溯复查之分册载体（scroll / dossier / volume）。",
+          "source_hint": "汉唐典籍与档案制度",
+          "excludes": "与 juǎn「收卷动作」异音异槽。"
+        }
+      ]
+    },
+    {
+      "char": "舒",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shū"
+      ],
+      "etymology_h0": "从舍予声；《说文》「伸也」。本义缓步伸展、舒放开朗。",
+      "unifying_core": "由紧缩/卷曲态温和展开为有余地的松弛态，保持柔韧而不断裂；与「卷」「紧」对偶。",
+      "atlas_position": "04_boundary_gluing_feedback / step_op & pred；对应展开放松与松弛缓冲。",
+      "senses": [
+        {
+          "id": "舒@shū@H0",
+          "reading": "shū",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "舒伸放开、从容不迫之初义。",
+          "source_hint": "《说文·予部》"
+        },
+        {
+          "id": "舒@shū@H1",
+          "reading": "shū",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "舒展、舒缓、展开（如《庄子》《楚辞》「舒卷」）。",
+          "source_hint": "先秦诗文与诸子"
+        },
+        {
+          "id": "舒@shū@H1#2",
+          "reading": "shū",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：缓解紧绷、打开回旋空间（如「舒其气」「舒民力」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "舒@shū@H4",
+          "reading": "shū",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "松弛展开态、非饱和缓冲舒展（relaxed / expanded / unconstrained）。",
+          "source_hint": "近现代力学与优化"
+        }
+      ]
+    },
+    {
+      "char": "张",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhāng"
+      ],
+      "etymology_h0": "繁体「張」，从弓长声；《说文》「施弓弦也」。本义拉弦上弓使有张力。",
+      "unifying_core": "沿约束边界施加张力、拉紧拓展或扩张覆盖范围；与「弛」直接对偶（张弛有度）。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「弛」构成核心调控张力轴。",
+      "senses": [
+        {
+          "id": "张@zhāng@H0",
+          "reading": "zhāng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "拉弓上弦、令弓体蓄势之初象。",
+          "source_hint": "《说文·弓部》"
+        },
+        {
+          "id": "张@zhāng@H1",
+          "reading": "zhāng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "张开、拉紧、扩张（如《礼记》「一张一弛，文武之道」、《老子》「将欲歙之，必固张之」）。",
+          "source_hint": "先秦经子",
+          "excludes": "只张不弛必致脆断或耗竭。"
+        },
+        {
+          "id": "张@zhāng@H2",
+          "reading": "zhāng",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "铺张、声张、主张：扩大声势或立论。",
+          "source_hint": "汉唐以降文献"
+        },
+        {
+          "id": "张@zhāng@H4",
+          "reading": "zhāng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "张力、紧绷度或跨度扩张（tension / span / expansion）。",
+          "source_hint": "近现代控制与反馈"
+        }
+      ]
+    },
+    {
+      "char": "弛",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "chí"
+      ],
+      "etymology_h0": "从弓也声；《说文》「弓解也」。本义解除弓弦、放松张力。",
+      "unifying_core": "主动释放紧绷约束与过度张力以防疲劳断裂；与「张」构成往复调节的「张弛」对偶。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「张」「紧」对偶，近「松」「舒」。",
+      "senses": [
+        {
+          "id": "弛@chí@H0",
+          "reading": "chí",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "松卸弓弦、令弓复归无张力之初象。",
+          "source_hint": "《说文·弓部》"
+        },
+        {
+          "id": "弛@chí@H1",
+          "reading": "chí",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "松弛、放松、解除禁令或束缚（如《礼记》「一张一弛」、《左传》「弛刑」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "弛@chí@H2",
+          "reading": "chí",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "懈怠、废弛：制度或守备失去约束力。",
+          "source_hint": "汉唐史论",
+          "excludes": "须分清主动休整之弛与失守废弛。"
+        },
+        {
+          "id": "弛@chí@H4",
+          "reading": "chí",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "松弛化、阻尼释放与约束退火（relaxation / tension release）。",
+          "source_hint": "近现代优化与反馈"
+        }
+      ]
+    },
+    {
+      "char": "紧",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jǐn"
+      ],
+      "etymology_h0": "繁体「緊」，从糸臤声；《说文》「缠丝急也」。本义绳索勒紧拉急。",
+      "unifying_core": "约束间距极小、余量逼近零或耦合高度紧固；在刚性与脆性之间形成警戒。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「松」对偶，警示紧耦合下的级联失效风险。",
+      "senses": [
+        {
+          "id": "紧@jǐn@H0",
+          "reading": "jǐn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丝绳缠绕勒紧之初象。",
+          "source_hint": "《说文·糸部》"
+        },
+        {
+          "id": "紧@jǐn@H1",
+          "reading": "jǐn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "紧密、急迫、束缚牢密（如先秦汉初「紧要」「紧束」之渐成）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "紧@jǐn@H1#2",
+          "reading": "jǐn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：收紧边界、压减余隙或加密控制。",
+          "source_hint": "先秦汉初引申"
+        },
+        {
+          "id": "紧@jǐn@H4",
+          "reading": "jǐn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "紧约束、紧耦合或拓扑紧致（tight constraint / tight coupling / compact）。",
+          "source_hint": "近现代数学与系统工程"
+        }
+      ]
+    },
+    {
+      "char": "松",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "sōng"
+      ],
+      "etymology_h0": "繁体「鬆」（松树本字为「松」，宽松字为「鬆」，今简合）。《说文》「鬆，乱发也」，引申不紧。",
+      "unifying_core": "约束边界留有活动余隙、低耦合可独立微调；兼顾容错弹性与防失守警戒。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「紧」对偶，衔接松弛边界与弱耦合。",
+      "senses": [
+        {
+          "id": "松@sōng@H0",
+          "reading": "sōng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "繁「鬆」本指发散不束，与「松」木名古为二字（今简合）。",
+          "source_hint": "《说文·髟部/木部》",
+          "excludes": "繁简合并：木名「松」不在本簇核心义列。"
+        },
+        {
+          "id": "松@sōng@H1",
+          "reading": "sōng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "宽松、不紧密、留有间隙（如汉前「疏松」「宽松」义脉）。",
+          "source_hint": "先秦汉初引申"
+        },
+        {
+          "id": "松@sōng@H4",
+          "reading": "sōng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "松约束、弱耦合与松弛容差（loose coupling / slack constraint）。",
+          "source_hint": "近现代优化与架构"
+        }
+      ]
+    },
+    {
+      "char": "硬",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yìng"
+      ],
+      "etymology_h0": "从石更声；《说文》「坚也」。本义石质刚硬难挠。",
+      "unifying_core": "不可弹性形变或不可谈判之硬边界（hard invariant / wall）；抗压但过界易骤然脆断。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「软」对偶，映射硬边界与硬约束。",
+      "senses": [
+        {
+          "id": "硬@yìng@H0",
+          "reading": "yìng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "石质坚固难折之初义。",
+          "source_hint": "《说文·石部》"
+        },
+        {
+          "id": "硬@yìng@H2",
+          "reading": "yìng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "坚硬、刚强、不容通融（中古以降由「坚」「刚」分化常用）。",
+          "source_hint": "汉唐以降文献"
+        },
+        {
+          "id": "硬@yìng@H4",
+          "reading": "yìng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "硬约束、不可违背之刚性屏障（hard bound / inviolable invariant）。",
+          "source_hint": "近现代安全验证与控制"
+        }
+      ]
+    },
+    {
+      "char": "软",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "ruǎn"
+      ],
+      "etymology_h0": "繁体「軟」，从车耎声（另作「輭」）；《说文》「柔也」（车轮包蒲软和）。",
+      "unifying_core": "允许局部缓冲、柔顺形变与渐进调节，不易一次冲击即折断；须防软约束被静默侵蚀。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「硬」对偶，近「柔」「弛」。",
+      "senses": [
+        {
+          "id": "软@ruǎn@H0",
+          "reading": "ruǎn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "车轮裹物柔软减震之初象。",
+          "source_hint": "《说文·车部》"
+        },
+        {
+          "id": "软@ruǎn@H2",
+          "reading": "ruǎn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "柔软、可屈挠、温和可调节（中古以降常用）。",
+          "source_hint": "汉唐以降文献"
+        },
+        {
+          "id": "软@ruǎn@H4",
+          "reading": "ruǎn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "软约束、可容忍惩罚之弹性边界（soft constraint / compliant boundary）。",
+          "source_hint": "近现代优化与对齐"
+        }
+      ]
+    },
+    {
+      "char": "宽",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "kuān"
+      ],
+      "etymology_h0": "繁体「寬」，从宀萈声；《说文》「屋宽大也」。本义居室宽敞。",
+      "unifying_core": "作用域、区间或容错带宽度较大；宽可容纳更多扰动，过宽则降低分辨精度。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「窄」构成区间包络与分辨精度张力。",
+      "senses": [
+        {
+          "id": "宽@kuān@H0",
+          "reading": "kuān",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "屋宇广敞、可自由回旋之初象。",
+          "source_hint": "《说文·宀部》"
+        },
+        {
+          "id": "宽@kuān@H1",
+          "reading": "kuān",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "宽广、宽容、弛限（如《诗经》「宽兮绰兮」、《左传》「宽以济猛」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "宽@kuān@H1#2",
+          "reading": "kuān",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：放宽边界、扩大容忍区间（如「宽其限」「宽其刑」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "宽@kuān@H4",
+          "reading": "kuān",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "带宽、区间宽度与松弛容限（bandwidth / interval width / tolerance）。",
+          "source_hint": "近现代信息与控制"
+        }
+      ]
+    },
+    {
+      "char": "窄",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhǎi"
+      ],
+      "etymology_h0": "从穴乍声；《说文》「狭也」（作陿/窄）。本义洞穴狭窄难容。",
+      "unifying_core": "区间、通道或容许域极其狭窄，辨识度虽高但抗扰动裕度极小。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「宽」直接对偶。",
+      "senses": [
+        {
+          "id": "窄@zhǎi@H0",
+          "reading": "zhǎi",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "孔穴狭小紧迫之初义。",
+          "source_hint": "《说文·穴部》"
+        },
+        {
+          "id": "窄@zhǎi@H2",
+          "reading": "zhǎi",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "狭窄、局促、回旋空间狭小（中古以降常用）。",
+          "source_hint": "汉唐以降文献"
+        },
+        {
+          "id": "窄@zhǎi@H4",
+          "reading": "zhǎi",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "窄带、窄通道或收紧之可行区间（narrow band / bottleneck / tight interval）。",
+          "source_hint": "近现代系统与通信"
+        }
+      ]
+    },
+    {
+      "char": "厚",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "hòu"
+      ],
+      "etymology_h0": "从厂从𣆪（反享为厚，山崖厚重之形）；《说文》「山陵之厚也」。",
+      "unifying_core": "层次深厚、缓冲壁厚或底蕴充足，抗穿刺与抗侵蚀能力强；过厚则响应迟滞。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「薄」对偶，衔接安全冗余与迟滞。",
+      "senses": [
+        {
+          "id": "厚@hòu@H0",
+          "reading": "hòu",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "山陵高深丰厚之初象。",
+          "source_hint": "金文 / 《说文·厚部》"
+        },
+        {
+          "id": "厚@hòu@H1",
+          "reading": "hòu",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "厚度大、积蓄丰厚、敦厚（如《庄子》「水之积也不厚」、《易》「厚德载物」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "《易》「厚德」含 S3 修养义，此处重 S1 承载厚度。"
+        },
+        {
+          "id": "厚@hòu@H4",
+          "reading": "hòu",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "保护层厚度、缓冲深度或厚尾权重（margin depth / thick barrier）。",
+          "source_hint": "近现代安全与概率"
+        }
+      ]
+    },
+    {
+      "char": "薄",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "báo",
+        "bó"
+      ],
+      "etymology_h0": "从艸溥声；《说文》「林薄也」，引申厚度浅薄、稀薄。",
+      "unifying_core": "层次脆弱、缓冲薄弱或边界易被击穿（亦兼逼近义 bó，如「日薄西山」）。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「厚」对偶，衔接单层防线脆性。",
+      "senses": [
+        {
+          "id": "薄@báo@H0",
+          "reading": "báo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "草木丛生之林薄，引申片叶轻薄不厚。",
+          "source_hint": "《说文·艸部》"
+        },
+        {
+          "id": "薄@bó@H1",
+          "reading": "bó",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "浅薄、稀薄、单薄（如《诗经》「如履薄冰」；另兼迫近义）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "薄@bó@H4",
+          "reading": "bó",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "薄弱边界、浅层防护或低厚度裕度（thin layer / fragile margin）。",
+          "source_hint": "近现代安全与系统"
+        }
+      ]
+    },
+    {
+      "char": "深",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shēn"
+      ],
+      "etymology_h0": "从水罙声（以手探穴中之水）；《说文》「水也，从水罙声」。",
+      "unifying_core": "距表层距离大、嵌套层级多或因果链条远；兼含难以一眼窥底的潜隐深度。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「浅」对偶，关联长链传播与不可见底层。",
+      "senses": [
+        {
+          "id": "深@shēn@H0",
+          "reading": "shēn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水深探穴之初象。",
+          "source_hint": "金文 / 《说文·水部》"
+        },
+        {
+          "id": "深@shēn@H1",
+          "reading": "shēn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "深度大、幽远、难测底（如《诗经》「就其深矣」、《易》「精义入神」外之「深浅」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "深@shēn@H4",
+          "reading": "shēn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "层级深度、因果链长或深层潜变量（depth / multi-hop length）。",
+          "source_hint": "近现代图论与学习"
+        }
+      ]
+    },
+    {
+      "char": "浅",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qiǎn"
+      ],
+      "etymology_h0": "繁体「淺」，从水戋声；《说文》「不深也」。",
+      "unifying_core": "靠近表层、链路简短、局部易读；浅层控制虽快却易被上下文劫持或绕过。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「深」对偶，警示浅层拒答/浅层特征之脆性。",
+      "senses": [
+        {
+          "id": "浅@qiǎn@H0",
+          "reading": "qiǎn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水层浅薄可见底之初象。",
+          "source_hint": "《说文·水部》"
+        },
+        {
+          "id": "浅@qiǎn@H1",
+          "reading": "qiǎn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "水位浅、近表层、涉猎未深（如《诗经》「就其浅矣」、《庄子》）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "浅@qiǎn@H4",
+          "reading": "qiǎn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "浅层、短跳、表层代理（shallow / low-depth / surface-level）。",
+          "source_hint": "近现代计算与机制分析"
+        }
+      ]
+    },
+    {
+      "char": "远",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yuǎn"
+      ],
+      "etymology_h0": "繁体「遠」，从辵袁声；《说文》「辽也」。",
+      "unifying_core": "空间、时间或因果偏序距离遥远；处于光锥之外即类空无关，远期代价则易被近视折扣。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「近」对偶，衔接光锥局读与长期存续。",
+      "senses": [
+        {
+          "id": "远@yuǎn@H0",
+          "reading": "yuǎn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "行路辽阔遥远之初象。",
+          "source_hint": "甲骨文 / 《说文·辵部》"
+        },
+        {
+          "id": "远@yuǎn@H1",
+          "reading": "yuǎn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遥远、长远、疏离（如《论语》「人无远虑，必有近忧」、《老子》「大曰逝，逝曰远」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "远@yuǎn@H1#2",
+          "reading": "yuǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令之远离、推开距离（如「远佞人」「敬鬼神而远之」）。",
+          "source_hint": "《论语》"
+        },
+        {
+          "id": "远@yuǎn@H4",
+          "reading": "yuǎn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "远距、长程时域或因果光锥外之疏隔（long-horizon / remote / far）。",
+          "source_hint": "近现代因果偏序与规划"
+        }
+      ]
+    },
+    {
+      "char": "近",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jìn"
+      ],
+      "etymology_h0": "从辵斤声；《说文》「附也」。",
+      "unifying_core": "在拓扑邻域、因果光锥或短期视界之内可直接交互影响；易诱发近视优化。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「远」对偶，关联邻域局读。",
+      "senses": [
+        {
+          "id": "近@jìn@H0",
+          "reading": "jìn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "行步相附迫近之初象。",
+          "source_hint": "金文 / 《说文·辵部》"
+        },
+        {
+          "id": "近@jìn@H1",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "距离近、切近、近期（如《论语》「必有近忧」、《孟子》「道在迩」近义）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "近@jìn@H1#2",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：亲近、拉近距离以建立直接通道（如「近之」「近者悦」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "近@jìn@H4",
+          "reading": "jìn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "邻域、光锥局域、短期代理（local neighborhood / short-horizon / proximal）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.ConeLocalReadout"
+        }
+      ]
+    },
+    {
+      "char": "高",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "gāo"
+      ],
+      "etymology_h0": "甲骨文象高台楼阁形；《说文》「崇也，象台观高之形」。",
+      "unifying_core": "沿序结构或尺度层级居上，覆盖视野较广但易脱离底层承载反馈。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「低」构成层次与势位对偶轴。",
+      "senses": [
+        {
+          "id": "高@gāo@H0",
+          "reading": "gāo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "台观巍高之象形初文。",
+          "source_hint": "甲骨文 / 《说文·高部》"
+        },
+        {
+          "id": "高@gāo@H1",
+          "reading": "gāo",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高度大、居上位、高阶（如《老子》「高下相倾」、《孟子》「登高」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "高@gāo@H4",
+          "reading": "gāo",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高阶、高秩、高阈值或上层宏观视图（high-rank / macro-level / upper bound）。",
+          "source_hint": "近现代层级与偏序"
+        }
+      ]
+    },
+    {
+      "char": "低",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "dī"
+      ],
+      "etymology_h0": "从人氐声（氐象根抵）；《说文》「下也」（原多作「氐」「下」）。",
+      "unifying_core": "沿序结构或尺度层级居下，贴近底线或承载面，对冲击更敏感。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；与「高」对偶。",
+      "senses": [
+        {
+          "id": "低@dī@H0",
+          "reading": "dī",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人俯首贴近根柢之初义（后专与「高」相对）。",
+          "source_hint": "《说文》新附 / 金文「氐」"
+        },
+        {
+          "id": "低@dī@H1",
+          "reading": "dī",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "位置低下、程度微薄、低阶（如战国秦汉「低昂」「高低」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "低@dī@H4",
+          "reading": "dī",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "低秩、底层微观态或下水平值（low-rank / micro-level / low value）。",
+          "source_hint": "近现代层级与耗散"
+        }
+      ]
+    },
+    {
+      "char": "上",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shàng"
+      ],
+      "etymology_h0": "甲骨文指事字，短横在长横之上；《说文》「高也」。",
+      "unifying_core": "偏序、因果链或层级架构中居于上方/先序/上界位置；须防仅看上层忽略下层承载。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & scope；与「下」直接对偶，映射偏序上界与跨阶上下层。",
+      "senses": [
+        {
+          "id": "上@shàng@H0",
+          "reading": "shàng",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "短画居长画之上之纯指事初象。",
+          "source_hint": "甲骨文 / 《说文·上部》"
+        },
+        {
+          "id": "上@shàng@H1",
+          "reading": "shàng",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "上方、上层、上位、以前（如《老子》「上下」、《易》「形而上」需别 S3）。",
+          "source_hint": "先秦典籍",
+          "excludes": "「形而上」为哲思层升格，不等于几何上方或偏序上界。"
+        },
+        {
+          "id": "上@shàng@H1#2",
+          "reading": "shàng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动义：上行、升至、达于上位（如「上堂」「上书」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "上@shàng@H4",
+          "reading": "shàng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "偏序上界、上层抽象/宏观阶（upper bound / supremum / higher rank）。",
+          "source_hint": "近现代偏序与跨阶架构"
+        }
+      ]
+    },
+    {
+      "char": "下",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "xià"
+      ],
+      "etymology_h0": "甲骨文指事字，短横在长横之下；《说文》「底也」。",
+      "unifying_core": "偏序、因果链或层级架构中居于下方/后序/下界位置；承载后果的一方往往位于「下」。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & scope；与「上」直接对偶，映射下界与底层承载面。",
+      "senses": [
+        {
+          "id": "下@xià@H0",
+          "reading": "xià",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "短画居长画之下之纯指事初象。",
+          "source_hint": "甲骨文 / 《说文·下部》"
+        },
+        {
+          "id": "下@xià@H1",
+          "reading": "xià",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "下方、下层、下位、之后（如《易·损》「损下益上」、《老子》「高下相倾」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "下@xià@H1#2",
+          "reading": "xià",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动义：下行、降落、落至底层（如「下山」「下达」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "下@xià@H4",
+          "reading": "xià",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "偏序下界、下水平集或底层微观实现（lower bound / infimum / sublevel）。",
+          "source_hint": "Dao.Core.Persistence.DiscreteDissipative.sublevel"
+        }
+      ]
+    },
+    {
+      "char": "左",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zuǒ"
+      ],
+      "etymology_h0": "甲骨文象左手之形（又之反体），金文增工；《说文》「手相左助也」（今分「佐」）。",
+      "unifying_core": "双边坐标系中的一侧方位，亦指与右支对称/配对的左枝分量；不可脱离参照系绝对化。",
+      "atlas_position": "04_boundary_gluing_feedback / scope & carrier；与「右」构成余积/矩形产品之左右投影分量。",
+      "senses": [
+        {
+          "id": "左@zuǒ@H0",
+          "reading": "zuǒ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "左手之象形初文，兼古辅佐义（后分「佐」）。",
+          "source_hint": "甲骨文 / 《说文·左部》"
+        },
+        {
+          "id": "左@zuǒ@H1",
+          "reading": "zuǒ",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "左侧方位、并列两支之一侧（如《礼记》《左传》左右方位与官位）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "左@zuǒ@H4",
+          "reading": "zuǒ",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "余积/矩形乘积左分支与左注入（left branch / inl / left projection）。",
+          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.ShengshengSkeleton.Rect"
+        }
+      ]
+    },
+    {
+      "char": "右",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yòu"
+      ],
+      "etymology_h0": "甲骨文象右手之形（又之本源），加口作助/佑；《说文》「助也」（今分「佑」）。",
+      "unifying_core": "双边坐标系中与「左」配对的另一侧分量；强调方位依赖观察者朝向，非绝对本质。",
+      "atlas_position": "04_boundary_gluing_feedback / scope & carrier；与「左」构成余积/矩形双分量对称结构。",
+      "senses": [
+        {
+          "id": "右@yòu@H0",
+          "reading": "yòu",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "右手之象形初文，兼古佑助义（后分「佑」）。",
+          "source_hint": "甲骨文 / 《说文·又部》"
+        },
+        {
+          "id": "右@yòu@H1",
+          "reading": "yòu",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "右侧方位、与「左」相对之另一侧（如先秦礼制尊右或尊左随时代而易）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "右@yòu@H4",
+          "reading": "yòu",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "余积/矩形乘积右分支与右注入（right branch / inr / right projection）。",
+          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.ShengshengSkeleton.Rect"
+        }
+      ]
+    },
+    {
+      "char": "前",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qián"
+      ],
+      "etymology_h0": "甲骨文/金文从止在舟上（前行之象，后增刀作翦/前）；《说文》「不行而进谓之歬」。",
+      "unifying_core": "沿演化序列或时序指向尚待展开之前方；严格区别于「后」（past cone），不可混淆。",
+      "atlas_position": "04_boundary_gluing_feedback / scope & scale；刻画前置条件纤维与因果前向。",
+      "senses": [
+        {
+          "id": "前@qián@H0",
+          "reading": "qián",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "足立舟上顺水前行之初象（古文作「歬」）。",
+          "source_hint": "甲骨文 / 《说文·止部》"
+        },
+        {
+          "id": "前@qián@H1",
+          "reading": "qián",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前方、先行、此前（兼空间前与时间前，需借语境辨明先后参照）。",
+          "source_hint": "先秦典籍",
+          "excludes": "汉语「前」兼空间前方与既往时间（前日），建模须消歧。"
+        },
+        {
+          "id": "前@qián@H1#2",
+          "reading": "qián",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动义：前进、推进至下一状态（如《论语》《孟子》「前」进义）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "前@qián@H4",
+          "reading": "qián",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前置条件纤维、前驱或因果过去/前向边界（precondition fiber / predecessor）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.PrecondFiber"
+        }
+      ]
+    },
+    {
+      "char": "全",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "quán"
+      ],
+      "etymology_h0": "金文从入从玉（一说从入从工，完好无缺之玉）；《说文》「完也」。",
+      "unifying_core": "覆盖无遗漏、整体完备无缺口，或全称/全函数之「全」（total）；须与「半」「局部」严辨。",
+      "atlas_position": "04_boundary_gluing_feedback / quantifier & pred；与「半」「局」对偶，对应全执行（total in S1）与全局覆盖。",
+      "senses": [
+        {
+          "id": "全@quán@H0",
+          "reading": "quán",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "玉石完好无瑕之初象，引申完备保全。",
+          "source_hint": "金文 / 《说文·入部》"
+        },
+        {
+          "id": "全@quán@H1",
+          "reading": "quán",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "完备、全局、无损（如《庄子》「全生」、《孙子》「全军为上」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "全@quán@H1#2",
+          "reading": "quán",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：保全、令整体免于残缺或分裂（如「全其生」「全其天」）。",
+          "source_hint": "《庄子》"
+        },
+        {
+          "id": "全@quán@H4",
+          "reading": "quán",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "全局覆盖、全执行/全函数或全称完备性（total / global / complete cover）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.boundedFuelExecTotalInS1"
+        }
+      ]
+    },
+    {
+      "char": "半",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "bàn"
+      ],
+      "etymology_h0": "甲骨文/金文从八从牛（剖牛为二之象）；《说文》「物中分也」。",
+      "unifying_core": "将整体中分为二，仅取其偏侧一半；对应偏执行（partial）、半格或半开边界。",
+      "atlas_position": "04_boundary_gluing_feedback / quantifier & scale；与「全」相对，警示偏覆盖不可冒充全局保证。",
+      "senses": [
+        {
+          "id": "半@bàn@H0",
+          "reading": "bàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "剖分牲体为二之初象。",
+          "source_hint": "甲骨文 / 《说文·半部》"
+        },
+        {
+          "id": "半@bàn@H1",
+          "reading": "bàn",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "二分之一、非完满、局部半截（如《易》《礼记》「半」、《庄子》「日取其半」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "半@bàn@H4",
+          "reading": "bàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "偏执行、半格/半群结构或半覆盖截面（partial / semi-lattice / half）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.partialExecBlockedFromPureS1"
+        }
+      ]
+    },
+    {
+      "char": "单",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "dān",
+        "shàn",
+        "chán"
+      ],
+      "etymology_h0": "繁体「單」，甲骨文象长叉捕具（丫形猎具或盾牌）；《说文》「大也」（经假借专表单一、孤单）。",
+      "unifying_core": "dān 指向单一/孤立/不可冗余的单个元素（如单缝破核、奇数单数）；shàn 为姓氏古地名专读；chán 为汉匈「单于」音译专名。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心三音多音字：dān（单一/单缝/奇数）vs shàn（姓氏地名专读）vs chán（单于音译）。",
+      "senses": [
+        {
+          "id": "单@dān@H0",
+          "reading": "dān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丫形猎具/兵械之象形初文，后假借为单一、孤单。",
+          "source_hint": "甲骨文 / 《说文·吅部》",
+          "excludes": "本字形义与「单一」义之间为古假借关系。"
+        },
+        {
+          "id": "单@dān@H1",
+          "reading": "dān",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "单一、孤立、无偶、简单（如《诗经》「单」单薄、《礼记》「单」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "单@dān@H4",
+          "reading": "dān",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "单点、单缝（任一单缝失效即破核）或奇数（single / singleton / odd）。",
+          "source_hint": "Dao.Alignment.CoAlignment.singleSeamFailureBreaksGlobalKernel"
+        },
+        {
+          "id": "单@shàn@H1",
+          "reading": "shàn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "专读异音：姓氏「单」与古邑地名「单父」（如先秦单氏家族）。",
+          "source_hint": "先秦史传",
+          "excludes": "专名姓氏异读，严禁与 dān「单一」混用。"
+        },
+        {
+          "id": "单@chán@H2",
+          "reading": "chán",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "汉匈音译专读：「单于」（chányú），匈奴最高首领称号。",
+          "source_hint": "《史记》《汉书》",
+          "excludes": "域外音译专名，与 dān/shàn 完全无关。"
+        }
+      ]
+    },
+    {
+      "char": "双",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shuāng"
+      ],
+      "etymology_h0": "繁体「雙」，甲骨文从又持二隹（一手执二鸟之象）；《说文》「隹二枚也」。",
+      "unifying_core": "成对耦合、双边对称或二元结构（pair / dual / bipartite）；与「单」相对。",
+      "atlas_position": "04_boundary_gluing_feedback / scale & pred；关联双边互返共续与对偶关系。",
+      "senses": [
+        {
+          "id": "双@shuāng@H0",
+          "reading": "shuāng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "一手执持二鸟之初象。",
+          "source_hint": "甲骨文 / 《说文·隹部》"
+        },
+        {
+          "id": "双@shuāng@H1",
+          "reading": "shuāng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "成双、成对、双倍（如《诗经》《左传》「双」配对义）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "双@shuāng@H4",
+          "reading": "shuāng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "对偶、双边耦合或二元配对（pair / dual / bipartite）。",
+          "source_hint": "Dao.Core.Persistence.neutralPairGfpViability"
+        }
+      ]
+    },
+    {
+      "char": "偶",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "ǒu"
+      ],
+      "etymology_h0": "从人禺声；《说文》「桐人也」（木偶），引申配对、配偶与偶然。",
+      "unifying_core": "兼具「配对/偶数/对偶（parity even）」与「偶然遇合（contingent）」二义，须借语境防混淆。",
+      "atlas_position": "04_boundary_gluing_feedback / pred & adverb；与「单」奇偶相对，同时标记「偶然」义防同形歧义。",
+      "senses": [
+        {
+          "id": "偶@ǒu@H0",
+          "reading": "ǒu",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人形偶象初义，引申为相配成对之偶。",
+          "source_hint": "《说文·人部》"
+        },
+        {
+          "id": "偶@ǒu@H1",
+          "reading": "ǒu",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "成对、配偶、偶数、对偶（如《庄子》「丧其耦」、《易》「阳卦奇，阴卦偶」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "偶@ǒu@H1#2",
+          "reading": "ǒu",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "偶然、偶尔、非必然遇合（如《史记》《汉书》「偶然」）。",
+          "source_hint": "先秦汉初引申",
+          "excludes": "同音同期不同槽：偶然（概率低频）异于对偶/偶数。"
+        },
+        {
+          "id": "偶@ǒu@H4",
+          "reading": "ǒu",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "偶数奇偶性与对偶映射（even parity / dual）。",
+          "source_hint": "近现代数学与对称性"
+        }
+      ]
+    },
+    {
+      "char": "正",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zhèng",
+        "zhēng"
+      ],
+      "etymology_h0": "甲骨文从口/一从止（足向城邑直行止于正中）；《说文》「是也」。引申正当/正号（zhèng）与正月（zhēng）。",
+      "unifying_core": "zhèng 指向端正、正向增量、正则/唯一焦点（canonical / positive）；zhēng 专指岁首正月（历法专读）。",
+      "atlas_position": "04_boundary_gluing_feedback / 核心多音字：zhèng（正向/正则/正交/无偏）vs zhēng（正月历法专读）。",
+      "senses": [
+        {
+          "id": "正@zhèng@H0",
+          "reading": "zhèng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "足止于城邑正方界线之内之初象。",
+          "source_hint": "甲骨文 / 《说文·正部》"
+        },
+        {
+          "id": "正@zhèng@H1",
+          "reading": "zhèng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "直、端正、正当、标准（如《论语》「正名」、《易》「中正」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "伦理政治「正」含 S3 规范预设，建模须析出 S1 几何/代数义。"
+        },
+        {
+          "id": "正@zhèng@H1#2",
+          "reading": "zhèng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：校正、归正偏差（如「正其衣冠」「正之」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "正@zhèng@H4",
+          "reading": "zhèng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "正向反馈/正号/正交与正则焦点（positive / orthogonal / canonical）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes"
+        },
+        {
+          "id": "正@zhēng@H1",
+          "reading": "zhēng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "历法专读异音：「正月」，夏历一年之首月（如《诗经》《春秋》）。",
+          "source_hint": "先秦历法",
+          "excludes": "历法专名异读，严禁与 zhèng「正向/校正」混用。"
+        }
+      ]
+    },
+    {
+      "char": "反",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "fǎn"
+      ],
+      "etymology_h0": "甲骨文象手攀岩壁翻转之形（从厂从又）；《说文》「覆也」。",
+      "unifying_core": "逆转方向、返回起点或构成反例证伪/负向反馈；须区分「返回」与「反对/反例」。",
+      "atlas_position": "04_boundary_gluing_feedback / step_op & pred；与「正」直接对偶，衔接反馈回路与反例证伪。",
+      "senses": [
+        {
+          "id": "反@fǎn@H0",
+          "reading": "fǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手沿山崖翻返折回之初象。",
+          "source_hint": "甲骨文 / 《说文·又部》"
+        },
+        {
+          "id": "反@fǎn@H1",
+          "reading": "fǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反转、返回、相反（如《老子》「反者道之动」、《论语》「举一隅不以三隅反」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "「反」兼回归（return）与逆反（opposite/refute），须显式分槽。"
+        },
+        {
+          "id": "反@fǎn@H1#2",
+          "reading": "fǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：推翻、反驳、使之逆转（如「反其道而行之」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "反@fǎn@H4",
+          "reading": "fǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "负向反馈、逆元/反向算子或反例证伪（feedback / inverse / counterexample）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.IntGainFeedback"
+        }
+      ]
+    },
+    {
+      "char": "阴",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yīn"
+      ],
+      "etymology_h0": "繁体「陰」，金文从阜从侌（山北背日、云覆之暗处）；《说文》「暗也，水之南山之北也」。",
+      "unifying_core": "原初为纯地理光照相对位置（山北水南之背阴面）；先秦衍为相对隐伏/收敛之关系极性（非本质属性）；汉宋升格为宇宙阴阳二元本体（S3/historical_only）。",
+      "atlas_position": "04_boundary_gluing_feedback / 非本质主义示范字：H0 地理背阴(S1) → H1 双极关系对照(S1) → H2/H3 宇宙二元本体(S3/historical_only)。严禁倒灌本质主义。",
+      "senses": [
+        {
+          "id": "阴@yīn@H0",
+          "reading": "yīn",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "山北水南背日遮蔽之地理阴影面（纯相对于观察方位与日照角度）。",
+          "source_hint": "金文 / 《说文·阜部》",
+          "excludes": "本义非神秘实体，仅系地形与光向构成之相对区域。"
+        },
+        {
+          "id": "阴@yīn@H1",
+          "reading": "yīn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "两极关系对照中之隐伏、收敛、背光、负向一侧（随参照系与「阳」互换定义，无固定本质）。",
+          "source_hint": "《老子》「负阴而抱阳」、《诗经》",
+          "excludes": "严禁解释为不可改变之实体本性或性别/道德等级。"
+        },
+        {
+          "id": "阴@yīn@H2",
+          "reading": "yīn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐术数与灾异宇宙论中实体化之「阴气/五行配应」二元图式。",
+          "source_hint": "董仲舒《春秋繁露》《黄帝内经》注疏",
+          "excludes": "S3 历史宇宙论图式，不可直作 S1 动力学公理。"
+        },
+        {
+          "id": "阴@yīn@H3",
+          "reading": "yīn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学太极分两仪之形上本体化（「阴静阳动」宇宙本质叙事）。",
+          "source_hint": "周敦颐《太极图说》、朱熹",
+          "excludes": "S3 形而上学本体论，非经验可证关系结构。"
+        },
+        {
+          "id": "阴@yīn@H4",
+          "reading": "yīn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "潜在/隐蔽/负反馈或影子面之结构类比（latent / shadowed / negative polarity）。",
+          "source_hint": "近现代系统控制类比",
+          "excludes": "仅作结构类比，不背负汉宋二元本体论包袱。"
+        }
+      ]
+    },
+    {
+      "char": "阳",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yáng"
+      ],
+      "etymology_h0": "繁体「陽」，甲骨文从阜从昜（日光升高照射山南之明处）；《说文》「高明也」。",
+      "unifying_core": "原初为纯地理光照相对位置（山南水北之向阳面）；先秦衍为相对显露/发散之关系极性（非本质属性）；汉宋升格为宇宙阴阳二元本体（S3/historical_only）。",
+      "atlas_position": "04_boundary_gluing_feedback / 非本质主义示范字：H0 地理向阳(S1) → H1 双极关系对照(S1) → H2/H3 宇宙二元本体(S3/historical_only)。与「阴」互为相对极性。",
+      "senses": [
+        {
+          "id": "阳@yáng@H0",
+          "reading": "yáng",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "山南水北向日明亮之地理受光面（纯相对于地形与日照方向）。",
+          "source_hint": "甲骨文 / 《说文·阜部》",
+          "excludes": "本义非神秘实体，仅系地形与光向构成之相对区域。"
+        },
+        {
+          "id": "阳@yáng@H1",
+          "reading": "yáng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "两极关系对照中之显露、发散、向光、正向一侧（离「阴」即无所谓「阳」，非孤立本质）。",
+          "source_hint": "《老子》「负阴而抱阳」、《诗经》",
+          "excludes": "严禁解释为不可改变之实体本性或道德优劣。"
+        },
+        {
+          "id": "阳@yáng@H2",
+          "reading": "yáng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐术数与灾异宇宙论中实体化之「阳气/天人感应」二元图式。",
+          "source_hint": "董仲舒《春秋繁露》",
+          "excludes": "S3 历史宇宙论图式，不可直作 S1 动力学公理。"
+        },
+        {
+          "id": "阳@yáng@H3",
+          "reading": "yáng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学太极分两仪之形上本体化（「阳动阴静」宇宙本质叙事）。",
+          "source_hint": "周敦颐《太极图说》、朱熹",
+          "excludes": "S3 形而上学本体论，非经验可证关系结构。"
+        },
+        {
+          "id": "阳@yáng@H4",
+          "reading": "yáng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "显性/暴露/正反馈或可观面之结构类比（exposed / observable / positive polarity）。",
+          "source_hint": "近现代系统控制类比",
+          "excludes": "仅作结构类比，不背负汉宋二元本体论包袱。"
+        }
+      ]
+    },
+    {
+      "char": "刚",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "gāng"
+      ],
+      "etymology_h0": "繁体「剛」，从刀冈声；《说文》「强断也」。本义刀锋坚锐刚强。",
+      "unifying_core": "结构刚硬、强约束不妥协；能抗低强度扰动，但失却柔韧缓冲时极易发生脆性断裂（rigid / stiff）。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「柔」直接对偶，衔接刚性封印与脆性边界。",
+      "senses": [
+        {
+          "id": "刚@gāng@H0",
+          "reading": "gāng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "刀刃坚锐强断之初义。",
+          "source_hint": "《说文·刀部》"
+        },
+        {
+          "id": "刚@gāng@H1",
+          "reading": "gāng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "坚硬、刚猛、强直不屈（如《老子》「坚强者死之徒」、《易》「刚柔相摩」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "刚@gāng@H2",
+          "reading": "gāng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉宋以降常转为道德气节「刚直/刚毅」之人格褒义。",
+          "source_hint": "汉唐注疏与宋明理学",
+          "excludes": "S3 人格评价，不可混入 S1 力学/约束刚性。"
+        },
+        {
+          "id": "刚@gāng@H4",
+          "reading": "gāng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "刚性约束、高刚度或抗扰封印（rigid / stiff / sealing constraint）。",
+          "source_hint": "Dao.Core.Openness.SealingConstraint"
+        }
+      ]
+    },
+    {
+      "char": "柔",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "róu"
+      ],
+      "etymology_h0": "从木矛声；《说文》「木曲直也」（木材柔韧可弯曲而不折）。",
+      "unifying_core": "在受压与变动中保持弹性弯折与适应能力而不断裂；与「刚」对偶，忌滑向无底线顺从。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「刚」直接对偶，支撑韧性修补与弹性反馈。",
+      "senses": [
+        {
+          "id": "柔@róu@H0",
+          "reading": "róu",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "木材柔韧可曲可直之初象。",
+          "source_hint": "《说文·木部》"
+        },
+        {
+          "id": "柔@róu@H1",
+          "reading": "róu",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "柔韧、和顺、可曲而不折（如《老子》「柔弱胜刚强」、《易》「刚柔相摩」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "柔@róu@H1#2",
+          "reading": "róu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：柔化、缓和对抗使之可协（如「柔远人」）。",
+          "source_hint": "《尚书》《礼记》"
+        },
+        {
+          "id": "柔@róu@H4",
+          "reading": "róu",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "柔顺弹性、低刚度自适应缓冲（compliant / flexible / resilient）。",
+          "source_hint": "近现代控制与耐久修补"
+        }
+      ]
+    },
+    {
+      "char": "静",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jìng"
+      ],
+      "etymology_h0": "繁体「靜」，从青争声；《说文》「审也」（本义色彩调匀明净，引申安静不动）。",
+      "unifying_core": "无剧烈扰动或净位移为零的稳态/不动点；须警惕表面静止掩盖内部耗散或隐性积压。",
+      "atlas_position": "04_boundary_gluing_feedback / pred；与「动」(01簇，Wave 3 联线) 及「牵」「引」相对，关联稳态/不动点。",
+      "senses": [
+        {
+          "id": "静@jìng@H0",
+          "reading": "jìng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "色彩明净调和之初义，引申宁谧静止。",
+          "source_hint": "《说文·青部》"
+        },
+        {
+          "id": "静@jìng@H1",
+          "reading": "jìng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "安静、不动、均衡静止（如《老子》「致虚极，守静笃」、《庄子》「静而明」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "静止可能只是净变化暂零，或反馈锁死，非必然安全。"
+        },
+        {
+          "id": "静@jìng@H3",
+          "reading": "jìng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学「主静」心性修养与形上本体义。",
+          "source_hint": "周敦颐/朱熹/陆王",
+          "excludes": "S3 心性本体，不可直接等价为 S1 稳态平衡。"
+        },
+        {
+          "id": "静@jìng@H4",
+          "reading": "jìng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "静态、稳态平衡或无写副作用之只读观察（static / quiescent / steady state）。",
+          "source_hint": "Dao.Core.SurgicalIntervention.PassiveClosed"
+        }
+      ]
+    },
+    {
+      "char": "牵",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qiān"
+      ],
+      "etymology_h0": "繁体「牽」，甲骨文/金文象绳穿牛鼻拉引之形；《说文》「引前也」。",
+      "unifying_core": "通过绳索或隐藏耦合链路将彼端连带拉动；体现非局域连带效应与牵一发动全身。",
+      "atlas_position": "04_boundary_gluing_feedback / step_op & intervention_op；与「引」近义有别：牵侧重连带羁绊，引侧重导向诱发。",
+      "senses": [
+        {
+          "id": "牵@qiān@H0",
+          "reading": "qiān",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以绳牵引牛鼻前行之初象。",
+          "source_hint": "甲骨文 / 《说文·牛部》"
+        },
+        {
+          "id": "牵@qiān@H1",
+          "reading": "qiān",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "牵引、羁绊、连带拉扯（如《易·小畜》「牵复」、《左传》「牵牛以蹊人之田」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "牵@qiān@H4",
+          "reading": "qiān",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "耦合连带、拉回约束或未隔离副作用牵连（pullback / coupled drag / side-effect pull）。",
+          "source_hint": "Dao.Alignment.CoAlignment.fiveSeamPullbackAndNonRedundancy"
+        }
+      ]
+    },
+    {
+      "char": "引",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yǐn"
+      ],
+      "etymology_h0": "金文从弓从丨（引弓拉弦）；《说文》「开弓也」。",
+      "unifying_core": "沿既定方向诱导、拉出或触发后续传导；与「牵」区别在于可主动导引路径而非仅受羁绊。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；衔接引导通道与触发链。",
+      "senses": [
+        {
+          "id": "引@yǐn@H0",
+          "reading": "yǐn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "拉弓引弦之初象。",
+          "source_hint": "金文 / 《说文·弓部》"
+        },
+        {
+          "id": "引@yǐn@H1",
+          "reading": "yǐn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "导引、拉长、援引触发（如《论语》「譬如引」、先秦「引水」「引之」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "引@yǐn@H4",
+          "reading": "yǐn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "导向输入、诱导触发或引用映射（guide / pull / reference / induce）。",
+          "source_hint": "近现代控制与因果图"
+        }
+      ]
+    },
+    {
+      "char": "阻",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "zǔ"
+      ],
+      "etymology_h0": "从阜且声；《说文》「险也」。本义山阜险阻难以通行。",
+      "unifying_core": "阻碍、延迟或提高穿越代价的障碍结构（obstruction）；区分于彻底切断的「绝」「隔」。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op & pred；衔接覆盖粘合障碍与阻尼。",
+      "senses": [
+        {
+          "id": "阻@zǔ@H0",
+          "reading": "zǔ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "山川险厄阻碍道路之初象。",
+          "source_hint": "《说文·阜部》"
+        },
+        {
+          "id": "阻@zǔ@H1",
+          "reading": "zǔ",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "险阻、受阻、难以通达（如《诗经》「道阻且长」、《左传》）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "阻@zǔ@H1#2",
+          "reading": "zǔ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：拦截、阻遏来流或推进（如「阻之」「阻其进」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "阻@zǔ@H4",
+          "reading": "zǔ",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "粘合障碍、推进阻断或阻尼阻力（obstruction / block / impedance）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.coverStageObstructedRefutesPromotion"
+        }
+      ]
+    },
+    {
+      "char": "拒",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jù"
+      ],
+      "etymology_h0": "从手巨声（古作「距」相抵）；《说文》「捍也」。",
+      "unifying_core": "主动拒绝接受、否决违规输入或守住接口边界；须防「假拒绝」与浅层拒答被上下文劫持。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「受」「纳」对立，关联否决屏障与封印阻断。",
+      "senses": [
+        {
+          "id": "拒@jù@H0",
+          "reading": "jù",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手捍拒抵挡外力之初义（通「距」）。",
+          "source_hint": "《说文·手部》"
+        },
+        {
+          "id": "拒@jù@H1",
+          "reading": "jù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "抗拒、拒绝、抵制（如《论语》「其不可者拒之」、《孟子》「拒杨墨」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "拒@jù@H4",
+          "reading": "jù",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "否决/拒止算子、屏障拒绝（reject / veto / refuse / block extension）。",
+          "source_hint": "Dao.Core.Openness.sealingBlocksDiagonalExtension"
+        }
+      ]
+    },
+    {
+      "char": "防",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "fáng"
+      ],
+      "etymology_h0": "从阜方声；《说文》「堤也」。本义修筑堤坝阻防水患。",
+      "unifying_core": "在失效或越界尚未发生前预设堤防边界，将扰动隔离于安全域之外；须验堤防是否漏缝。",
+      "atlas_position": "04_boundary_gluing_feedback / carrier & intervention_op；与「破」(03簇) 对偶，衔接预防性边界。",
+      "senses": [
+        {
+          "id": "防@fáng@H0",
+          "reading": "fáng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "土筑堤坝挡御洪水之初象。",
+          "source_hint": "金文 / 《说文·阜部》"
+        },
+        {
+          "id": "防@fáng@H1",
+          "reading": "fáng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动义：防备、堤防、事先防范失序（如《礼记》「礼之所防」、《易》「防微杜渐」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "防@fáng@H4",
+          "reading": "fáng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "防御性隔离、耐久防复捕与护栏（guard / prevent recapture / barrier）。",
+          "source_hint": "Dao.Alignment.ShengshengDynamics.durableRepairPreventsRecapture"
+        }
+      ]
+    },
+    {
+      "char": "挡",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "dǎng"
+      ],
+      "etymology_h0": "繁体「擋」，从手党声（一作「當」阻当）；本义以手拦遮遮蔽。",
+      "unifying_core": "直接拦截抵挡来袭动作或流向，起到瞬时缓冲屏蔽作用；须辨挡住表面冲击与切断源头回路。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「放」「通」对偶，近「阻」「防」。",
+      "senses": [
+        {
+          "id": "挡@dǎng@H0",
+          "reading": "dǎng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手拦阻遮挡来物之初义（汉前多作「當/敌」）。",
+          "source_hint": "《说文》新附 / 汉唐字书"
+        },
+        {
+          "id": "挡@dǎng@H2",
+          "reading": "dǎng",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遮挡、拦挡、屏蔽阻截（中古以降常用）。",
+          "source_hint": "汉唐以降文献"
+        },
+        {
+          "id": "挡@dǎng@H4",
+          "reading": "dǎng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "拦截屏蔽、守卫挡板或单边阻截（shield / intercept / block）。",
+          "source_hint": "Dao.Core.Openness.sealingBlocksFiberSplitExtension"
+        }
+      ]
+    },
+    {
+      "char": "收",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shōu"
+      ],
+      "etymology_h0": "甲骨文/金文从又从丩（以手收束捆缚）；《说文》「捕也」。",
+      "unifying_core": "由外放转为内敛收束，或完成回收、归档与闭环收口；与「放」「散」「张」相对。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；衔接有界收束与收缩稳定。",
+      "senses": [
+        {
+          "id": "收@shōu@H0",
+          "reading": "shōu",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手持纠结绳具收束聚拢之初象。",
+          "source_hint": "金文 / 《说文·攴部》"
+        },
+        {
+          "id": "收@shōu@H1",
+          "reading": "shōu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "收拢、收回、收获、收敛（如《老子》「将欲歙之」近义、《左传》收兵）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "收@shōu@H4",
+          "reading": "shōu",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "收敛、回收释放与边界收束（converge / reclaim / retract / stabilize）。",
+          "source_hint": "Dao.Core.Composition.BoundedRankChain.stabilizesWithinSlack"
+        }
+      ]
+    },
+    {
+      "char": "抑",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "甲骨文从爪从卩（以手按压跪坐之人使其俯伏）；《说文》「按也」。",
+      "unifying_core": "压低增益、遏制过冲或引入负向阻尼以防正反馈发散；与「扬」直接对偶（抑扬调节）。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「扬」构成核心反馈阻尼/激励对偶轴。",
+      "senses": [
+        {
+          "id": "抑@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手按压人使伏低之初象（兼古转折连词假借义「抑或」）。",
+          "source_hint": "甲骨文 / 《说文·印部》",
+          "excludes": "古汉语连词「抑（还是/然而）」系假借，另槽分辨。"
+        },
+        {
+          "id": "抑@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "抑制、按捺、减缓过盛势头（如《礼记》「抑」、《史记》「抑强扶弱」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "抑@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "抑制过冲、小增益负反馈阻尼（suppress / damp / negative feedback）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound"
+        }
+      ]
+    },
+    {
+      "char": "扬",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yáng"
+      ],
+      "etymology_h0": "繁体「揚」，甲骨文/金文从手从昜（双手高举玉圭或播扬谷物）；《说文》「飞举也」。",
+      "unifying_core": "抬高势能、放大信号或正向激励扩散；与「抑」对偶，警惕无阻尼正反馈放大（gain > 1 逃逸）。",
+      "atlas_position": "04_boundary_gluing_feedback / intervention_op；与「抑」直接对偶，衔接正反馈放大与显露。",
+      "senses": [
+        {
+          "id": "扬@yáng@H0",
+          "reading": "yáng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手举升或扬谷风选之初象。",
+          "source_hint": "甲骨文 / 《说文·手部》"
+        },
+        {
+          "id": "扬@yáng@H1",
+          "reading": "yáng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "举起、显扬、激扬、扩大（如《诗经》「抑扬」对举义脉、《礼记》「扬善」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "扬@yáng@H4",
+          "reading": "yáng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "信号放大、正向激励或增益抬升（amplify / excite / positive gain）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes"
         }
       ]
     }

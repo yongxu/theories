@@ -338,6 +338,19 @@
       "atlas_position": "02_observation_fiber / scope 核心原语；关键 Diachronic Hazard：`境@H1`（疆界/视域 Horizon）vs `境@H2`（唯识所缘 `viṣaya`）。",
       "senses": [
         {
+          "id": "境@jìng@H0",
+          "reading": "jìng",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "本作「竟」，从音从儿（象乐曲终了、疆界尽头）；后增「土」旁分化出「境」，本义疆界与地域尽头。",
+          "source_hint": "金文「竟」 / 《说文》音部及新附土部"
+        },
+        {
           "id": "境@jìng@H1",
           "reading": "jìng",
           "era": "H1",
@@ -869,6 +882,32 @@
       "unifying_core": "将物或状态置入受隔护之内部空间；`cáng` 侧隐蔽动作与不可观纤维，`zàng` 侧储库载体，佛典更将其本体化为如来藏。",
       "atlas_position": "02_observation_fiber / 多音与三向高危碰撞！`cáng@H1`（隐匿纤维）vs `zàng@H1`（储库）vs `zàng@H2`（如来藏本体库）。",
       "senses": [
+        {
+          "id": "藏@cáng@H0",
+          "reading": "cáng",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从艸臧声（臧兼表善、厚藏），以草木遮掩收匿物品之初象。",
+          "source_hint": "《说文》新附艸部 / 先秦「臧」字"
+        },
+        {
+          "id": "藏@zàng@H0",
+          "reading": "zàng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "古通「臧」，指善藏蓄聚之府库仓廪（名物读 zàng）。",
+          "source_hint": "金文「臧」 / 先秦史传"
+        },
         {
           "id": "藏@cáng@H1",
           "reading": "cáng",
@@ -1491,6 +1530,2091 @@
           "status": "mapped",
           "gloss": "执行迹、有限前缀日志（execution trace / finite log prefix）。",
           "source_hint": "近现代形式方法 / `Dao.Core.Unfolding.Trace` & `FiniteLog`"
+        }
+      ]
+    },
+    {
+      "char": "表",
+      "family": "02_observation_fiber",
+      "readings": [
+        "biǎo"
+      ],
+      "etymology_h0": "甲骨文/小篆从衣从毛，象皮毛在外之裘衣，《说文》：「上衣也。」本义外衣、表层。",
+      "unifying_core": "可被外部直接读取的表层显现、外在标尺或二维表格（surface / readout / manifest table）。",
+      "atlas_position": "02_observation_fiber / 外显读出面核心字；与「里」严格对偶，H4 兼表「表征/表格/读出」。",
+      "senses": [
+        {
+          "id": "表@biǎo@H0",
+          "reading": "biǎo",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从衣毛声，象裘衣毛露在外，本义上衣外层。",
+          "source_hint": "甲骨文 / 《说文》衣部"
+        },
+        {
+          "id": "表@biǎo@H1",
+          "reading": "biǎo",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "外表面、显现部分、标竿（如「表里」「圭表」「表识」）。",
+          "source_hint": "先秦经史",
+          "excludes": "表层显现未必忠实反映里层隐态（观察分裂风险）。"
+        },
+        {
+          "id": "表@biǎo@H1#2",
+          "reading": "biǎo",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动「表之」：标出、显明、立表测影（display / index）。",
+          "source_hint": "先秦经史"
+        },
+        {
+          "id": "表@biǎo@H2",
+          "reading": "biǎo",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "奏表、表格文书（汉唐公文体制，如「出师表」「年表」）。",
+          "source_hint": "汉唐史书"
+        },
+        {
+          "id": "表@biǎo@H4",
+          "reading": "biǎo",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "表征、特征表、外显读出界面（representation / surface / readout table）。",
+          "source_hint": "近现代数学/CS"
+        }
+      ]
+    },
+    {
+      "char": "里",
+      "family": "02_observation_fiber",
+      "readings": [
+        "lǐ"
+      ],
+      "etymology_h0": "「里」甲骨文从田从土，本义聚居邑落与里程；「裏」从衣里声，本义衣服内层；后世简化合并为「里」。",
+      "unifying_core": "内层隐蔽状态（「裏」，与「表」对偶）与聚居单位/里程（「里」）；简化合并造成高频异源同形。",
+      "atlas_position": "02_observation_fiber / 隐层与简繁合并高危字！与「表」对偶，须严分「裏」（内层/隐态）与「里」（邑落/里程）。",
+      "senses": [
+        {
+          "id": "里@lǐ@H0",
+          "reading": "lǐ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "「裏」从衣里声，衣之内衬；「里」从田土，聚居之邑。二字古本不同。",
+          "source_hint": "金文 / 《说文》衣部、里部"
+        },
+        {
+          "id": "里@lǐ@H1",
+          "reading": "lǐ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "（「裏」）内层、里层、内部隐态（如「表里」「裏外」）。",
+          "source_hint": "先秦经子",
+          "excludes": "勿与居邑单位/里程「里」混同。"
+        },
+        {
+          "id": "里@lǐ@H1#2",
+          "reading": "lǐ",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "（「里」）居邑、乡里及长度单位里程（如「五家为邻，二十五家为里」「千里」）。",
+          "source_hint": "先秦经史",
+          "excludes": "属简繁合并之异源同形义，与观察纤维内层无谱系连续。"
+        },
+        {
+          "id": "里@lǐ@H4",
+          "reading": "lǐ",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "隐状态、内部实现、纤维内点（latent / internal state / inside layer）。",
+          "source_hint": "近现代系统论/CS"
+        }
+      ]
+    },
+    {
+      "char": "内",
+      "family": "02_observation_fiber",
+      "readings": [
+        "nèi",
+        "nà"
+      ],
+      "etymology_h0": "甲骨文从冂从入，《说文》：「入也。」本义入于界内，又古通「纳」（读 `nà`）。",
+      "unifying_core": "划界之后居于边界内部之域与封装态（interior / internal / encapsulated），与「外」成写隔离对偶。",
+      "atlas_position": "02_observation_fiber / 域内写隔离原语；与「外」严格对偶，映射 `WriteClosure` / `AirGapCut` 之内外切面。",
+      "senses": [
+        {
+          "id": "内@nèi@H0",
+          "reading": "nèi",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从入从冂，象进入屋宇界域之内。",
+          "source_hint": "甲骨文 / 《说文》入部"
+        },
+        {
+          "id": "内@nèi@H1",
+          "reading": "nèi",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "界内、内部、私域（如「内省」「内政」「内圣」之内域）。",
+          "source_hint": "先秦经子",
+          "excludes": "须辨明物理/因果写域内部与道德心性「内」。"
+        },
+        {
+          "id": "内@nà@H1",
+          "reading": "nà",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "古通「纳」，容纳、收入、接纳（读 nà，如《孟子》「若己推而内之沟中」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "内@nèi@H4",
+          "reading": "nèi",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "内部状态、域内写闭包、封装内部（interior / internal scope / private state）。",
+          "source_hint": "近现代数学/系统安全"
+        }
+      ]
+    },
+    {
+      "char": "外",
+      "family": "02_observation_fiber",
+      "readings": [
+        "wài"
+      ],
+      "etymology_h0": "甲骨文从夕（月）从卜（占卜兆象），本义夕卜违常而在外，引申为界域之外。",
+      "unifying_core": "居于界域或写闭包之外的环境与外透通道（exterior / external / environment），与「内」严格对偶。",
+      "atlas_position": "02_observation_fiber / 域外环境与外透原语；与「内」对偶，映射 `AirGapCut` 外透切面与离样本分布。",
+      "senses": [
+        {
+          "id": "外@wài@H0",
+          "reading": "wài",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从夕从卜，占卜异象引申为越出常规界外。",
+          "source_hint": "甲骨文 / 《说文》夕部"
+        },
+        {
+          "id": "外@wài@H1",
+          "reading": "wài",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "界外、外部、环境（如「外物」「内外」「域外」）。",
+          "source_hint": "先秦经子",
+          "excludes": "域外因素可能穿透不完备切面（外透/泄漏）。"
+        },
+        {
+          "id": "外@wài@H1#2",
+          "reading": "wài",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "意动/使动「外之」：疏远、排斥在界域之外（如《庄子》「外天下」「外生」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "外@wài@H4",
+          "reading": "wài",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "外部环境、域外分布、外生输入（external / OOD / exogenous / outside scope）。",
+          "source_hint": "近现代统计/系统安全"
+        }
+      ]
+    },
+    {
+      "char": "真",
+      "family": "02_observation_fiber",
+      "readings": [
+        "zhēn"
+      ],
+      "etymology_h0": "繁体「眞」，小篆从匕（倒人）从目从乚从八，《说文》：「僊人变形而登天也。」后通行用为本真、诚实、真实无妄。",
+      "unifying_core": "道家本真 → 世俗诚实 → 形式逻辑真值（truth value）；三层若混用即把「真值判定」与「形上本真」画等号。",
+      "atlas_position": "02_observation_fiber / 高危跨层枢纽！与「假」「伪」构成真伪三元轴；严防 `S3` 道家真性 vs `S1` 命题真值。",
+      "senses": [
+        {
+          "id": "真@zhēn@H0",
+          "reading": "zhēn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "小篆「眞」从匕目乚，先秦文献罕见于甲骨金文，多见于《庄子》《老子》表本然之态。",
+          "source_hint": "《说文》匕部 / 先秦道家"
+        },
+        {
+          "id": "真@zhēn@H1",
+          "reading": "zhēn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "道家「真性」「真人」「反其真」之本然形上状态（《庄子》常用）。",
+          "source_hint": "《庄子》《老子》",
+          "excludes": "属形上/修养范畴（S3），不可等同于形式逻辑布尔真值 true。"
+        },
+        {
+          "id": "真@zhēn@H2",
+          "reading": "zhēn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "真实、不虚伪、确证（汉唐以降兼含法律/经验核实之「真伪」与佛典「真如」）。",
+          "source_hint": "汉唐史书/注疏",
+          "excludes": "佛典「真如/真谛」属 S3，须与世俗核实区分。"
+        },
+        {
+          "id": "真@zhēn@H4",
+          "reading": "zhēn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逻辑真值、真命题、真实分布/真标签（truth value / ground truth / true）。",
+          "source_hint": "近现代逻辑/ML",
+          "excludes": "可观测记录下的「似真」不等于 ground truth。"
+        }
+      ]
+    },
+    {
+      "char": "假",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jiǎ",
+        "jià"
+      ],
+      "etymology_h0": "从人叚声，《说文》：「非真也。」（亦注「借也」），先秦核心义为暂借、假托、假设（`jiǎ`），汉唐兼衍生休假（`jià`）。",
+      "unifying_core": "暂借替代与反事实假设（`jiǎ`）vs 伪造虚假（后演义）vs 制度休假（`jià`）；绝不可将「假设/暂借」一概贬为「伪造」。",
+      "atlas_position": "02_observation_fiber / 多音与跨层高危字！与「真」「伪」对照，严辨「假设/暂借」（S1）vs「伪造」（S2）vs「布尔假值」（S1）。",
+      "senses": [
+        {
+          "id": "假@jiǎ@H0",
+          "reading": "jiǎ",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从人叚声，古音借义为暂借、依凭、非本有。",
+          "source_hint": "金文 / 《说文》人部"
+        },
+        {
+          "id": "假@jiǎ@H1",
+          "reading": "jiǎ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "借用、假借、假托、假设（如《荀子》「假舆马」、《左传》「假道」、六书「假借」）。",
+          "source_hint": "先秦经子",
+          "excludes": "先秦「假」多为中性暂借或假设前提，非「造假欺骗」。"
+        },
+        {
+          "id": "假@jiǎ@H2",
+          "reading": "jiǎ",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "虚假、伪造、冒牌（汉唐以后「真假」对举中偏向贬义伪冒）。",
+          "source_hint": "汉唐史书/注疏",
+          "excludes": "属诚伪评价（S2），不同于假设前提或逻辑 false。"
+        },
+        {
+          "id": "假@jià@H2",
+          "reading": "jià",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "休假、告假（汉唐官吏给假制度，读 jià）。",
+          "source_hint": "汉唐律令"
+        },
+        {
+          "id": "假@jiǎ@H4",
+          "reading": "jiǎ",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逻辑假值、假设条件、假说（false / hypothesis / assumption）。",
+          "source_hint": "近现代逻辑/科学",
+          "excludes": "逻辑 `false` 与待检验 `hypothesis` 须分清槽位。"
+        }
+      ]
+    },
+    {
+      "char": "实",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shí"
+      ],
+      "etymology_h0": "繁体「實」，甲骨文从宀从贯（屋内充满贝串），《说文》：「富也。」本义充实丰盈，引申为果实、实情、实证。",
+      "unifying_core": "容器充实、可核验之实情与实在结构（concrete / empirical / actual），与「虚」严格对偶。",
+      "atlas_position": "02_observation_fiber / 实虚对偶枢！严辨 `S1` 实证/实例结构 vs `S3` 宋明佛道玄学「实体/实相」本体。",
+      "senses": [
+        {
+          "id": "实@shí@H0",
+          "reading": "shí",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从宀从贯，屋内盈满贝币，本义充实、果实。",
+          "source_hint": "甲骨文 / 《说文》宀部"
+        },
+        {
+          "id": "实@shí@H1",
+          "reading": "shí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "实情、实在、名实相副之「实」（如《墨子》《公孙龙子》「名实」、《荀子》「实事」）。",
+          "source_hint": "先秦经子",
+          "excludes": "先秦「实」指可被核对的对象/实绩，非近代形上实体。"
+        },
+        {
+          "id": "实@shí@H3",
+          "reading": "shí",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "佛典「实相/实际」及宋明理学「实理/诚实本体」之形上实在。",
+          "source_hint": "魏晋佛典 / 宋明理学",
+          "excludes": "属宗教/形上本体（S3），不可混同于 S1 经验可测实例。"
+        },
+        {
+          "id": "实@shí@H4",
+          "reading": "shí",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "实例、实证、实数、真实环境（instance / empirical / real / reality）。",
+          "source_hint": "近现代数学/实证科学"
+        }
+      ]
+    },
+    {
+      "char": "虚",
+      "family": "02_observation_fiber",
+      "readings": [
+        "xū"
+      ],
+      "etymology_h0": "繁体「虛」，甲骨文从丘从虍（大土丘），《说文》：「大丘也。」因古丘无人居住而引申为空虚、虚位、不实。",
+      "unifying_core": "留空无实体占用之位格（vacant / virtual / placeholder），与「实」成结构对偶，H2/H3 易滑入形上「空虚」。",
+      "atlas_position": "02_observation_fiber / 实虚对偶枢！严辨 `S1` 虚位/虚拟抽象 vs `S3` 玄学佛道「太虚/空虚」本体。",
+      "senses": [
+        {
+          "id": "虚@xū@H0",
+          "reading": "xū",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文「丘」增声旁作「虛」，本义旷空大丘。",
+          "source_hint": "甲骨文 / 《说文》丘部"
+        },
+        {
+          "id": "虚@xū@H1",
+          "reading": "xū",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "空缺、虚位、不实（如《礼记》「虚位」、《孙子》「避实而击虚」）。",
+          "source_hint": "先秦经子",
+          "excludes": "「虚位/虚实」属结构空缺与兵势分布，非绝对「无」。"
+        },
+        {
+          "id": "虚@xū@H3",
+          "reading": "xū",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "道家/宋明「太虚」「虚无」「虚灵」之形上本体化。",
+          "source_hint": "《庄子》注 / 张载等宋明理学",
+          "excludes": "属形上本体范畴（S3），不可混同为 S1 虚变量或抽象接口。"
+        },
+        {
+          "id": "虚@xū@H4",
+          "reading": "xū",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "虚拟、虚函数、虚数、虚警（virtual / imaginary / vacuous / false-positive）。",
+          "source_hint": "近现代数学/CS"
+        }
+      ]
+    },
+    {
+      "char": "伪",
+      "family": "02_observation_fiber",
+      "readings": [
+        "wěi"
+      ],
+      "etymology_h0": "繁体「僞」，小篆从人爲声，《说文》：「诈也。」先秦《荀子》「人之性恶，其善者伪也」中「伪」作「人为」中性义。",
+      "unifying_core": "人工造作（「人为」，`H1` 中性）→ 刻意诈冒伪造（`H2` 贬义）→ 伪随机/伪证（`H4` 技术借义）。",
+      "atlas_position": "02_observation_fiber / 高危词义漂移枢纽！《荀子》「伪=人为」与汉唐以降「伪=欺诈」截然相反。",
+      "senses": [
+        {
+          "id": "伪@wěi@H0",
+          "reading": "wěi",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从人爲声，本义人之所为、人为加工。",
+          "source_hint": "《说文》人部（兼记「诈也」）"
+        },
+        {
+          "id": "伪@wěi@H1",
+          "reading": "wěi",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "人为、人工修治与习得（如《荀子·性恶》「可学而能、可事而成之在人者，谓之伪」）。",
+          "source_hint": "《荀子》《礼记》",
+          "excludes": "严防以现代「虚伪/伪造」贬义误读荀子中性「人为」。"
+        },
+        {
+          "id": "伪@wěi@H2",
+          "reading": "wěi",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "欺诈、伪造、冒名（汉唐律典与史评中指刻意欺瞒之假）。",
+          "source_hint": "汉唐律令/史传",
+          "excludes": "属恶意欺骗评价（S2），区别于中性人为构造或假借。"
+        },
+        {
+          "id": "伪@wěi@H4",
+          "reading": "wěi",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "伪随机、伪代码、伪反例、伪造攻击（pseudo- / spoofing / counterfeit）。",
+          "source_hint": "近现代密码学/CS"
+        }
+      ]
+    },
+    {
+      "char": "感",
+      "family": "02_observation_fiber",
+      "readings": [
+        "gǎn"
+      ],
+      "etymology_h0": "小篆从心咸声，《说文》：「动人心也。」本义受外界触动而心生响应。",
+      "unifying_core": "接收外界扰动或输入信号并触发内部响应（sense / respond / transduce）。",
+      "atlas_position": "02_observation_fiber / 传感输入原语；与「识」「觉」构成感知认知链首端。",
+      "senses": [
+        {
+          "id": "感@gǎn@H0",
+          "reading": "gǎn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从心咸声，受外触而心动响应。",
+          "source_hint": "《说文》心部"
+        },
+        {
+          "id": "感@gǎn@H1",
+          "reading": "gǎn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "感应、触动、受外物刺激而回应（如《易·咸》「感而遂通」）。",
+          "source_hint": "先秦经子",
+          "excludes": "感应仅代表信号耦合，不等于已经辨识或证知。"
+        },
+        {
+          "id": "感@gǎn@H3",
+          "reading": "gǎn",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "宋明「感格」「天人感应」之道德宇宙共鸣。",
+          "source_hint": "汉儒/宋明理学",
+          "excludes": "属天人伦理范畴（S3），不可混同为物理传感通道。"
+        },
+        {
+          "id": "感@gǎn@H4",
+          "reading": "gǎn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "传感、感知输入、感受野（sensor / sensing / receptive field）。",
+          "source_hint": "近现代控制/ML"
+        }
+      ]
+    },
+    {
+      "char": "识",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shí",
+        "zhì"
+      ],
+      "etymology_h0": "繁体「識」，金文从言从戠（标志旗帜），《说文》：「常也；一曰知也。」本义记认标志（`zhì`），引申为辨识认识（`shí`）。",
+      "unifying_core": "刻记标识以便复认（`zhì`）→ 当场辨认区别（`shí`）→ 佛典「唯识 `vijñāna`」（`S3`）三向裂变。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`shí/zhì`）与三向高危枢纽！辨识 vs 铭录 vs 唯识 `vijñāna`。",
+      "senses": [
+        {
+          "id": "识@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从言戠声，戠象有徽帜之兵械；古义为标记、铭刻记认（读 zhì，后亦作「誌」）。",
+          "source_hint": "金文 / 《说文》言部"
+        },
+        {
+          "id": "识@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "铭记、标记、记载（读 zhì，如《论语》「默而识之」、《礼记》「款识」）。",
+          "source_hint": "先秦经史",
+          "excludes": "读 zhì 侧写入记录铭志，区别于辨别分类 shí。"
+        },
+        {
+          "id": "识@shí@H1",
+          "reading": "shí",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "辨识、识别、认识（读 shí，如《老子》「不知而知」之识与「识真伪」）。",
+          "source_hint": "先秦经子",
+          "excludes": "辨识依赖观测通道分辨率，可能受纤维分裂蒙蔽。"
+        },
+        {
+          "id": "识@shí@H2",
+          "reading": "shí",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐佛典对译梵语 `vijñāna` 之「识」（六识/八识/阿赖耶识/唯识）。",
+          "source_hint": "汉唐佛典译场",
+          "excludes": "高危碰撞：属心识解脱论（S3），绝不可混同为 S1 分类辨识或铭录日志。"
+        },
+        {
+          "id": "识@shí@H4",
+          "reading": "shí",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可辨识性、模式识别、分类辨认（identifiability / recognition）。",
+          "source_hint": "近现代统计/控制/ML"
+        }
+      ]
+    },
+    {
+      "char": "知",
+      "family": "02_observation_fiber",
+      "readings": [
+        "zhī",
+        "zhì"
+      ],
+      "etymology_h0": "甲骨文从口从矢，象发言如矢中的，《说文》：「词也。」本义知晓洞察（`zhī`），先秦常假借为「智」（`zhì`）。",
+      "unifying_core": "由有限观察与根据形成确定性认知（know / epistemic closure）；古通「智」(`zhì`) 须与知情状态 (`zhī`) 区分。",
+      "atlas_position": "02_observation_fiber / `KnowsAlways` 与认知边界核心字！与「识」「觉」「盲」密切耦合。",
+      "senses": [
+        {
+          "id": "知@zhī@H0",
+          "reading": "zhī",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文从矢从口，言出中的，引申为知晓明察。",
+          "source_hint": "甲骨文 / 《说文》矢部"
+        },
+        {
+          "id": "知@zhī@H1",
+          "reading": "zhī",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "知道、知晓、认知（如《论语》「知之为知之」、《墨经》「知，接也」）。",
+          "source_hint": "先秦经子",
+          "excludes": "须辨明「无误知情」（KnowsAlways）与主观确信。"
+        },
+        {
+          "id": "知@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "古通「智」，才智、判断力（读 zhì，如《论语》「知者不惑」）。",
+          "source_hint": "先秦经子",
+          "excludes": "读 zhì 属能力/德性评价（S2），非命题知情算子 zhī。"
+        },
+        {
+          "id": "知@zhī@H4",
+          "reading": "zhī",
+          "era": "H4",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "知识模态、必然知情（epistemic Box / `KnowsAlways` / observability-based knowledge）。",
+          "source_hint": "近现代认知逻辑/Dao 语义"
+        }
+      ]
+    },
+    {
+      "char": "觉",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jué",
+        "jiào"
+      ],
+      "etymology_h0": "繁体「覺」，金文从見从學省，本义梦醒察觉（`jué`）；又引申指睡眠一场（`jiào`）。",
+      "unifying_core": "由昏昧转入警醒觉察（`jué`）vs 睡眠本身（`jiào`）vs 佛典菩提正觉 `bodhi`（`S3`）。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`jué/jiào`）与三向高危枢纽！觉察 vs 悟觉 `bodhi` vs 睡眠 `jiào`。",
+      "senses": [
+        {
+          "id": "觉@jué@H0",
+          "reading": "jué",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从见从學省，本义寤醒、由蔽而见。",
+          "source_hint": "金文 / 《说文》见部"
+        },
+        {
+          "id": "觉@jué@H1",
+          "reading": "jué",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "觉察、醒悟、发觉（如《诗经》「尚寐无觉」、《孟子》「先觉」）。",
+          "source_hint": "先秦经子",
+          "excludes": "先秦多指警醒察知异常，非佛典终极菩提。"
+        },
+        {
+          "id": "觉@jué@H2",
+          "reading": "jué",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐佛典对译梵语 `bodhi` 之「觉/菩提/正觉」（解脱悟觉，S3）。",
+          "source_hint": "汉唐佛典译场",
+          "excludes": "高危碰撞：S3 宗教解脱义不可混同于 S1 异常检出或觉察算子。"
+        },
+        {
+          "id": "觉@jiào@H2",
+          "reading": "jiào",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "睡眠、一觉（读 jiào，由「醒」反义引申之唐宋以降常用名词，如「睡觉」）。",
+          "source_hint": "唐宋以降口语/文献",
+          "excludes": "读 jiào 指睡眠时段，与警醒觉察 jué 意义截然相反。"
+        },
+        {
+          "id": "觉@jué@H4",
+          "reading": "jué",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "检出、察觉、异常感知（detection / awareness / sensing-drift）。",
+          "source_hint": "近现代系统监控/统计"
+        }
+      ]
+    },
+    {
+      "char": "悟",
+      "family": "02_observation_fiber",
+      "readings": [
+        "wù"
+      ],
+      "etymology_h0": "小篆从心吾声，《说文》：「觉也。」本义心领神会、忽然醒解。",
+      "unifying_core": "由表层困惑跃迁至内在结构贯通（sudden insight / structural grokking），佛禅常将其本体化（S3）。",
+      "atlas_position": "02_observation_fiber / 结构顿悟与禅悟边界字；呼应 `CompressionAndGrokking`，严防 `S3` 禅悟偷换泛化跃迁。",
+      "senses": [
+        {
+          "id": "悟@wù@H0",
+          "reading": "wù",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从心吾声，本义心中觉醒、明白。",
+          "source_hint": "《说文》心部"
+        },
+        {
+          "id": "悟@wù@H1",
+          "reading": "wù",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "醒悟、明白、领会（如《史记》《汉书》常见，先秦多作「觉/寤」）。",
+          "source_hint": "先秦秦汉典籍"
+        },
+        {
+          "id": "悟@wù@H2",
+          "reading": "wù",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐禅宗「顿悟」「开悟」（宗教体验之瞬间明心见性）。",
+          "source_hint": "唐宋禅录",
+          "excludes": "属宗教体验（S3），不可无据比附为 ML 的 grokking 机制。"
+        },
+        {
+          "id": "悟@wù@H4",
+          "reading": "wù",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "顿悟跃迁、商重构泛化（grokking / phase-transition generalization）。",
+          "source_hint": "近现代深度学习/Dao 语义",
+          "excludes": "仅限有可验证泛化/商重构判据处使用。"
+        }
+      ]
+    },
+    {
+      "char": "名",
+      "family": "02_observation_fiber",
+      "readings": [
+        "míng"
+      ],
+      "etymology_h0": "甲骨文从夕从口，《说文》：「自命也。从口从夕。夕者冥也，冥不相见，故以口自名。」",
+      "unifying_core": "因昏暗不相见而立记号以相辨（name / identifier）；极易滑向「名分/名望」(`S2`) 与「本体无名」(`S3`)。",
+      "atlas_position": "02_observation_fiber / 「名实/名分/形式名」高危枢纽！与「实」成轴，直接关系 `ImpermanentBecoming` 切变名。",
+      "senses": [
+        {
+          "id": "名@míng@H0",
+          "reading": "míng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从夕从口，昏冥不见面而以口呼号自别。",
+          "source_hint": "甲骨文 / 《说文》口部"
+        },
+        {
+          "id": "名@míng@H1",
+          "reading": "míng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名称、名号、能指标签（如《公孙龙子》「白马非马」、《墨经》「以名举实」）。",
+          "source_hint": "先秦名家/墨家",
+          "excludes": "名只是指称符号，名变不等于实变（亦勿以名代实）。"
+        },
+        {
+          "id": "名@míng@H1#2",
+          "reading": "míng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动「名之」：命名、立标、贴标签（naming / labeling）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "名@míng@H2",
+          "reading": "míng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "名分、声名、爵位名籍（如汉唐名教「正名分」「功名」）。",
+          "source_hint": "汉唐礼法/史书",
+          "excludes": "属社会礼法与声望（S2），不同于形式标识符。"
+        },
+        {
+          "id": "名@míng@H3",
+          "reading": "míng",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "老庄/玄学「无名/有名」与理学「名教纲常」之本体化。",
+          "source_hint": "《老子》注/魏晋玄学/宋明理学",
+          "excludes": "属形上/伦理范畴（S3），不可混同为 S1 符号标签。"
+        },
+        {
+          "id": "名@míng@H4",
+          "reading": "míng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "标识符、变量名、符号标签（identifier / symbol / name binding）。",
+          "source_hint": "近现代逻辑/编程语言"
+        }
+      ]
+    },
+    {
+      "char": "言",
+      "family": "02_observation_fiber",
+      "readings": [
+        "yán"
+      ],
+      "etymology_h0": "甲骨文从口从辛（或舌上加一横），《说文》：「直言曰言，论难曰语。」",
+      "unifying_core": "以文辞符号说出命题或记录陈述（utterance / statement），与「实」「迹」保持可核对张力。",
+      "atlas_position": "02_observation_fiber / 陈述与语言接口原语；与「说」「名」构成言说表达三角。",
+      "senses": [
+        {
+          "id": "言@yán@H0",
+          "reading": "yán",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象口出声辩析之形，本义直言陈述。",
+          "source_hint": "甲骨文 / 《说文》言部"
+        },
+        {
+          "id": "言@yán@H1",
+          "reading": "yán",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "言语、陈述、命题句子（如《庄子》「得意而忘言」、《论语》「听其言而观其行」）。",
+          "source_hint": "先秦经子",
+          "excludes": "言辞陈述须与实际记录/行为对照，防「言行分裂」。"
+        },
+        {
+          "id": "言@yán@H4",
+          "reading": "yán",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "语句、形式陈述、规约文本（statement / utterance / formal sentence）。",
+          "source_hint": "近现代逻辑/《文》语义"
+        }
+      ]
+    },
+    {
+      "char": "说",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shuō",
+        "shuì",
+        "yuè"
+      ],
+      "etymology_h0": "繁体「說」，小篆从言兑声，《说文》：「释也。」本义解说陈释（`shuō`），引申为游说劝服（`shuì`），古又通「悦」（`yuè`）。",
+      "unifying_core": "同一字形承担三重机制：解释说明（`shuō`）、游说促变（`shuì`）、愉悦（`yuè`）。",
+      "atlas_position": "02_observation_fiber / 核心三音字（`shuō/shuì/yuè`）！严防把劝诱游说（`shuì`）当成客观解说（`shuō`）。",
+      "senses": [
+        {
+          "id": "说@shuō@H0",
+          "reading": "shuō",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从言兑声，兑通脱/释，本义解释、剖析。",
+          "source_hint": "《说文》言部"
+        },
+        {
+          "id": "说@shuō@H1",
+          "reading": "shuō",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "解说、阐述、学说（读 shuō，如《墨经》「说，所以明也」、《荀子》「说故」）。",
+          "source_hint": "先秦经子",
+          "excludes": "解说须给出根据，区别于游说劝诱 shuì。"
+        },
+        {
+          "id": "说@shuì@H1",
+          "reading": "shuì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "游说、劝说、说服使从（读 shuì，如《战国策》「说秦王」、《韩非子》「说难」）。",
+          "source_hint": "先秦纵横家/史传",
+          "excludes": "读 shuì 属策略性劝服干预（S2），非无偏解说 shuō。"
+        },
+        {
+          "id": "说@yuè@H1",
+          "reading": "yuè",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "古通「悦」，喜悦、悦服（读 yuè，如《论语》「学而时习之，不亦说乎」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "说@shuō@H4",
+          "reading": "shuō",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "解释、理论、论证说明（explanation / theory / specification account）。",
+          "source_hint": "近现代科学哲学/CS"
+        }
+      ]
+    },
+    {
+      "char": "镜",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jìng"
+      ],
+      "etymology_h0": "繁体「鏡」，小篆从金竟声，《说文》：「景也。」本义青铜鉴镜，借光返照形影。",
+      "unifying_core": "不篡改被照对象而映出其映像之被动观测器（non-sovereign mirror / reflection），呼应《敞镜》`OpenMirror`。",
+      "atlas_position": "02_observation_fiber / `OpenMirror` 命名核心字！严防混同佛典「大圆镜智」（S3）与 S1 无主权观测镜。",
+      "senses": [
+        {
+          "id": "镜@jìng@H0",
+          "reading": "jìng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从金竟声，青铜磨光成镜以照形影。",
+          "source_hint": "《说文》金部"
+        },
+        {
+          "id": "镜@jìng@H1",
+          "reading": "jìng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "照鉴、以铜镜映物、引申为历史鉴戒（如《庄子》「至人之用心若镜」）。",
+          "source_hint": "先秦秦汉典籍",
+          "excludes": "「以镜为鉴」重在照出而不强加裁断。"
+        },
+        {
+          "id": "镜@jìng@H2",
+          "reading": "jìng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐佛典「大圆镜智」「明镜台」（心性解脱喻体，S3）。",
+          "source_hint": "汉唐佛典/禅宗",
+          "excludes": "属宗教解脱喻体（S3），不可直接等价于 S1 可审计观测镜。"
+        },
+        {
+          "id": "镜@jìng@H4",
+          "reading": "jìng",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "观测镜、非主权开放镜、镜像映射（mirror / `OpenMirror` / readout lens）。",
+          "source_hint": "近现代系统/Dao `mirror`"
+        }
+      ]
+    },
+    {
+      "char": "审",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shěn"
+      ],
+      "etymology_h0": "繁体「審」，甲骨文从宀从番（兽足迹），《说文》：「悉也。知审谛也。」本义在屋内细察分辨兽迹。",
+      "unifying_core": "详尽细查并核对细节真伪（scrutinize / audit / examine），兼有司法「审理」（S2）。",
+      "atlas_position": "02_observation_fiber / 审计核验核心动词；呼应「细看前提与量词」及 `Audit`。",
+      "senses": [
+        {
+          "id": "审@shěn@H0",
+          "reading": "shěn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从宀从番，于室内细辨足迹兽印，本义详悉。",
+          "source_hint": "甲骨文 / 《说文》宀部"
+        },
+        {
+          "id": "审@shěn@H1",
+          "reading": "shěn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "细察、详知、辨核（如《墨子》「审知」、《中庸》「审问之」、《吕氏春秋》「审分」）。",
+          "source_hint": "先秦经子",
+          "excludes": "审察重在核对根据，不直接赋予主权裁决权。"
+        },
+        {
+          "id": "审@shěn@H2",
+          "reading": "shěn",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "审理、复核案件（汉唐官署司法程序「审问/审录」）。",
+          "source_hint": "汉唐律令"
+        },
+        {
+          "id": "审@shěn@H4",
+          "reading": "shěn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "审计、审查、独立只读复核（audit / inspect / review）。",
+          "source_hint": "近现代软件工程/治理"
+        }
+      ]
+    },
+    {
+      "char": "校",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jiào",
+        "xiào"
+      ],
+      "etymology_h0": "小篆从木交声，《说文》：「木囚也。」本义木栅桎梏，引申为校舍学堂（`xiào`）与较量校勘对核（`jiào`）。",
+      "unifying_core": "木框规束衍生出两支正交义：对照勘误校验（`jiào`）vs 学堂军校机构（`xiào`）。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`jiào/xiào`）！`jiào` 对应校正/校准/校勘，`xiào` 对应学校/军官。",
+      "senses": [
+        {
+          "id": "校@xiào@H0",
+          "reading": "xiào",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从木交声，交叉木栅围栏，后引申为军营栅栏与乡学学宫。",
+          "source_hint": "《说文》木部"
+        },
+        {
+          "id": "校@xiào@H1",
+          "reading": "xiào",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "学宫、校舍、军营部校（读 xiào，如《孟子》「庠序学校」、《史记》「校尉」）。",
+          "source_hint": "先秦秦汉典籍",
+          "excludes": "读 xiào 指组织机构/官衔，非校验动作 jiào。"
+        },
+        {
+          "id": "校@jiào@H1",
+          "reading": "jiào",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "比对、较量、校核（读 jiào，如《论语》「犯而不校」、《汉书》「校雠」）。",
+          "source_hint": "先秦秦汉典籍",
+          "excludes": "读 jiào 侧对照复核纠误，不可混为学宫 xiào。"
+        },
+        {
+          "id": "校@jiào@H4",
+          "reading": "jiào",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "校准、校验、校正（calibration / verification / cross-check）。",
+          "source_hint": "近现代统计/工程"
+        }
+      ]
+    },
+    {
+      "char": "考",
+      "family": "02_observation_fiber",
+      "readings": [
+        "kǎo"
+      ],
+      "etymology_h0": "甲骨文/金文从老省丂声，《说文》：「老也。」本义高寿长老，后假借为「攷」（敲击测试、稽核考察）。",
+      "unifying_core": "通过试探敲击以检出真实成色（probe / examine / test）；兼含「先考」（亡父）古义与「科考」（S2）。",
+      "atlas_position": "02_observation_fiber / 检验考察原语；与「审」「校」构成审计核验三角。",
+      "senses": [
+        {
+          "id": "考@kǎo@H0",
+          "reading": "kǎo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从老省丂声，本义年老（亦指亡父「先考」），后通「攷」训察验。",
+          "source_hint": "甲骨文 / 《说文》老部、攴部"
+        },
+        {
+          "id": "考@kǎo@H1",
+          "reading": "kǎo",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "考察、稽核、验证（如《尚书》「三载考绩」、《左传》「考其行」）。",
+          "source_hint": "先秦经史",
+          "excludes": "考核指标若被反过来优化即产生代理漂移。"
+        },
+        {
+          "id": "考@kǎo@H2",
+          "reading": "kǎo",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "科举考试、考课制度（汉唐以降选官制度化）。",
+          "source_hint": "汉唐史书/选举志"
+        },
+        {
+          "id": "考@kǎo@H4",
+          "reading": "kǎo",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "测试、检验、考据核验（test / benchmark / empirical check）。",
+          "source_hint": "近现代科学/工程"
+        }
+      ]
+    },
+    {
+      "char": "比",
+      "family": "02_observation_fiber",
+      "readings": [
+        "bǐ",
+        "bì"
+      ],
+      "etymology_h0": "甲骨文象两人并立相随，《说文》：「密也。二人为从，反从为比。」本义并排紧靠，引申为比较比对（`bǐ`）与亲附比周（`bì`）。",
+      "unifying_core": "把两对象并置同一尺度下对照异同（compare / ratio），又分化为紧邻偏私（`bì`）。",
+      "atlas_position": "02_observation_fiber / 比较与比例原语；与「拟」对偶（对照异同 vs 类比模拟）。",
+      "senses": [
+        {
+          "id": "比@bǐ@H0",
+          "reading": "bǐ",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象二人同向紧排并立之形，本义并列、紧靠。",
+          "source_hint": "甲骨文 / 《说文》比部"
+        },
+        {
+          "id": "比@bǐ@H1",
+          "reading": "bǐ",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "比较、比照、比方（如《论语》「君子周而不比」对举中的比较义及《诗》「比兴」）。",
+          "source_hint": "先秦经子",
+          "excludes": "比喻相似不构成等价证明。"
+        },
+        {
+          "id": "比@bì@H1",
+          "reading": "bì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "亲附、偏私、勾结比周（读 bì，如《论语》「周而不比」）。",
+          "source_hint": "先秦经子",
+          "excludes": "读 bì 属政治/伦理偏袒贬义（S2），不同于 S1 比较比值。"
+        },
+        {
+          "id": "比@bǐ@H4",
+          "reading": "bǐ",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "比率、比例、比较关系（ratio / comparison / bisimulation analog）。",
+          "source_hint": "近现代数学/统计"
+        }
+      ]
+    },
+    {
+      "char": "拟",
+      "family": "02_observation_fiber",
+      "readings": [
+        "nǐ"
+      ],
+      "etymology_h0": "繁体「擬」，小篆从手疑声，《说文》：「度也。」本义揣度比量、准备施行。",
+      "unifying_core": "在未实测前以近似模型或假说揣度比拟（analogize / simulate / approximate）。",
+      "atlas_position": "02_observation_fiber / 模拟与近似原语；与「比」互补，严防把类比「拟」当成等价证明。",
+      "senses": [
+        {
+          "id": "拟@nǐ@H0",
+          "reading": "nǐ",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从手疑声，本义揣度比量而拟定。",
+          "source_hint": "《说文》手部"
+        },
+        {
+          "id": "拟@nǐ@H1",
+          "reading": "nǐ",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "比拟、摹拟、揣度（如《易·系辞》「拟之而后言」）。",
+          "source_hint": "先秦经子",
+          "excludes": "摹拟只是近似构造，须另证保持哪些关系。"
+        },
+        {
+          "id": "拟@nǐ@H4",
+          "reading": "nǐ",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "模拟、仿真、拟合、拟定（simulation / fitting / draft specification）。",
+          "source_hint": "近现代科学/ML"
+        }
+      ]
+    },
+    {
+      "char": "测",
+      "family": "02_observation_fiber",
+      "readings": [
+        "cè"
+      ],
+      "etymology_h0": "繁体「測」，小篆从水则声，《说文》：「深所至也。」本义探度水深。",
+      "unifying_core": "以有限探针或仪器读取原本不可直视之量值（measure / probe / estimate）。",
+      "atlas_position": "02_observation_fiber / 定量测量原语；连接「观」（质性观察）与「算」（符号推演）。",
+      "senses": [
+        {
+          "id": "测@cè@H0",
+          "reading": "cè",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从水则声，以标尺探测水流深浅。",
+          "source_hint": "《说文》水部"
+        },
+        {
+          "id": "测@cè@H1",
+          "reading": "cè",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "测量、测度、推测（如《易》「阴阳不测」、《周礼》「测土深」）。",
+          "source_hint": "先秦经子",
+          "excludes": "测量必然伴随观测噪声与有限分辨率。"
+        },
+        {
+          "id": "测@cè@H4",
+          "reading": "cè",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "度量、测度、温度计式探测（measurement / measure / thermometer probe）。",
+          "source_hint": "近现代数学/物理/Dao `mirror`"
+        }
+      ]
+    },
+    {
+      "char": "算",
+      "family": "02_observation_fiber",
+      "readings": [
+        "suàn"
+      ],
+      "etymology_h0": "小篆从竹从具（亦作「筭」），《说文》：「数也。」本义竹制算筹计算器具与演算操作。",
+      "unifying_core": "依据确定规则操控符号筹码进行推导演算（compute / calculate）；H2+ 口语滑向「算计/权谋」。",
+      "atlas_position": "02_observation_fiber / 形式演算原语；与「计」近义辨别：筹算演算 vs 统筹规划/算计。",
+      "senses": [
+        {
+          "id": "算@suàn@H0",
+          "reading": "suàn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从竹从具，象双手执持竹筹布算之形。",
+          "source_hint": "《说文》竹部（「筭」）"
+        },
+        {
+          "id": "算@suàn@H1",
+          "reading": "suàn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "推算、筹算、计较胜负（如《孙子》「多算胜，少算不胜」）。",
+          "source_hint": "先秦兵法/数学"
+        },
+        {
+          "id": "算@suàn@H2",
+          "reading": "suàn",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "算计、暗中谋划坑害（中古以后世俗贬义）。",
+          "source_hint": "宋元以降文献",
+          "excludes": "属人际博弈贬义（S2），不同于中性规则演算。"
+        },
+        {
+          "id": "算@suàn@H4",
+          "reading": "suàn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "计算、算法、算子演算（computation / algorithm / operator evaluation）。",
+          "source_hint": "近现代数学/CS"
+        }
+      ]
+    },
+    {
+      "char": "计",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jì"
+      ],
+      "etymology_h0": "繁体「計」，小篆从言从十，《说文》：「会也，算也。」本义汇合总计十数以核账。",
+      "unifying_core": "汇总统计以成整体账目与规划策谋（aggregate / account / plan），须辨「总计核算」与「计谋诡计」。",
+      "atlas_position": "02_observation_fiber / 汇总核算原语；与「算」对照（汇总/规划 vs 逐筹演算）。",
+      "senses": [
+        {
+          "id": "计@jì@H0",
+          "reading": "jì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从言从十，以言辞核对汇总计数。",
+          "source_hint": "《说文》言部"
+        },
+        {
+          "id": "计@jì@H1",
+          "reading": "jì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "总计、会计、谋划策计（如《孙子》「计篇」、《周礼》「上计」）。",
+          "source_hint": "先秦兵法/史传",
+          "excludes": "兼含客观汇总核算与博弈策略设计，需分清。"
+        },
+        {
+          "id": "计@jì@H2",
+          "reading": "jì",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "计策、诡计、上计制度（汉唐政治与兵谋语境）。",
+          "source_hint": "汉唐史书",
+          "excludes": "含权谋欺敌意味（S2），勿混同于 S1 客观计数统计。"
+        },
+        {
+          "id": "计@jì@H4",
+          "reading": "jì",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "计数、统计量、计量器（count / estimator / meter）。",
+          "source_hint": "近现代统计/工程"
+        }
+      ]
+    },
+    {
+      "char": "省",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shěng",
+        "xǐng"
+      ],
+      "etymology_h0": "甲骨文从生（或少）从目（或从眉省），《说文》：「视也。」本义省察细视（`xǐng`），引申为减省省略（`shěng`）与汉唐中书/尚书省部。",
+      "unifying_core": "同字分裂出三大正交义：精简压缩省略（`shěng`）、向内反观自省（`xǐng`）、中枢官署省部（`shěng@H2`）。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`shěng/xǐng`）与三向高危枢纽！压缩省减 vs 内省反思 vs 官署省部。",
+      "senses": [
+        {
+          "id": "省@xǐng@H0",
+          "reading": "xǐng",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象目察微草之形，本义省视细察（读 xǐng）。",
+          "source_hint": "甲骨文 / 《说文》眉部"
+        },
+        {
+          "id": "省@xǐng@H1",
+          "reading": "xǐng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "省察、自省、反思醒悟（读 xǐng，如《论语》「吾日三省吾身」）。",
+          "source_hint": "先秦经子",
+          "excludes": "读 xǐng 为内向审计与纠偏，绝不可混同为省略压缩 shěng。"
+        },
+        {
+          "id": "省@shěng@H1",
+          "reading": "shěng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "减省、省略、删繁（读 shěng，如《左传》「省刑」、《论语》「省文」）。",
+          "source_hint": "先秦经史",
+          "excludes": "读 shěng 为信息/成本压缩，过度省减会引起纤维分裂漏险。"
+        },
+        {
+          "id": "省@shěng@H2",
+          "reading": "shěng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "汉唐「三省」（尚书/中书/门下）及元明以降行省行政区（读 shěng）。",
+          "source_hint": "汉唐元明制度史",
+          "excludes": "属官制与行政区划（S2），非压缩算子或内省。"
+        },
+        {
+          "id": "省@shěng@H4",
+          "reading": "shěng",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "摘要压缩、省略投影、稀疏化（compression / omission / summarization）。",
+          "source_hint": "近现代信息论/CS"
+        }
+      ]
+    },
+    {
+      "char": "奇",
+      "family": "02_observation_fiber",
+      "readings": [
+        "qí",
+        "jī"
+      ],
+      "etymology_h0": "甲骨文从大从可，本义人骑马或倚偏不耦，《说文》：「异也。一曰不耦。」派生出奇异（`qí`）与奇数零头（`jī`）。",
+      "unifying_core": "偏离配对常态之非偶性质：算术奇偶（`jī`）vs 异常奇异/出奇兵（`qí`）。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`qí/jī`）！`jī` 呼应 Walsh 奇偶正交，`qí` 对应异常/奇点。",
+      "senses": [
+        {
+          "id": "奇@jī@H0",
+          "reading": "jī",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从大可声，本义单只不耦、不成双对（读 jī）。",
+          "source_hint": "甲骨文 / 《说文》大部"
+        },
+        {
+          "id": "奇@jī@H1",
+          "reading": "jī",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "单数、奇数、余零（读 jī，如《易》「阳卦奇，阴卦偶」、《周礼》「奇袤」）。",
+          "source_hint": "先秦经子",
+          "excludes": "读 jī 为奇偶/零头，区别于稀罕奇异 qí。"
+        },
+        {
+          "id": "奇@qí@H1",
+          "reading": "qí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "异于常规、出奇、奇计（读 qí，如《孙子》「以正合，以奇胜」、《老子》「以奇用兵」）。",
+          "source_hint": "先秦经子",
+          "excludes": "奇异异常（qí）需与算术奇数（jī）严分。"
+        },
+        {
+          "id": "奇@qí@H4",
+          "reading": "qí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "奇异、奇点、异常值（singularity / anomaly / outlier）。",
+          "source_hint": "近现代数学/统计"
+        },
+        {
+          "id": "奇@jī@H4",
+          "reading": "jī",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "奇偶性、奇数、奇检验（parity / odd / XOR parity）。",
+          "source_hint": "近现代数学/CS"
+        }
+      ]
+    },
+    {
+      "char": "差",
+      "family": "02_observation_fiber",
+      "readings": [
+        "chā",
+        "chà",
+        "cī"
+      ],
+      "etymology_h0": "甲骨文从手从禾（或左从麦穗不齐），《说文》：「贰也。差不相值也。」衍生出误差差异（`chā`）、欠缺（`chà`）、参差不齐（`cī`）与差遣（`chāi`，附注）。",
+      "unifying_core": "两值不能完全重合而出现的偏离差额：`chā` 量化偏差、`chà` 评价欠佳、`cī` 参差错落。",
+      "atlas_position": "02_observation_fiber / 核心三音字（`chā/chà/cī`）！`chā` 精确对应偏差/差值/近似商误差 ε。",
+      "senses": [
+        {
+          "id": "差@cī@H0",
+          "reading": "cī",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象禾穗参差不齐之形，本义不相齐值。",
+          "source_hint": "甲骨文 / 《说文》左部"
+        },
+        {
+          "id": "差@chā@H1",
+          "reading": "chā",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "差异、差等、差错（读 chā，如《易》「差之毫厘」、《礼记》「差等」）。",
+          "source_hint": "先秦经子",
+          "excludes": "客观差额 chā 不同于价值评价「较差」chà。"
+        },
+        {
+          "id": "差@cī@H1",
+          "reading": "cī",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "参差不齐、长短交错（读 cī，如《诗经》「参差荇菜」）。",
+          "source_hint": "先秦诗骚"
+        },
+        {
+          "id": "差@chà@H2",
+          "reading": "chà",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "欠缺、略逊、相差无几（读 chà，中古以降口语评价义）。",
+          "source_hint": "宋元以降口语/文献",
+          "excludes": "读 chà 带口语欠佳评价（S2），非精确差值 chā。"
+        },
+        {
+          "id": "差@chā@H4",
+          "reading": "chā",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "误差、差值、近似偏差、差分（error / difference / epsilon-gap）。",
+          "source_hint": "近现代数学/统计"
+        }
+      ]
+    },
+    {
+      "char": "参",
+      "family": "02_observation_fiber",
+      "readings": [
+        "cān",
+        "cēn"
+      ],
+      "etymology_h0": "繁体「參」，甲骨文象星宿三星并列之形（参宿），《说文》：「商星也。」引申为并列参与、参验核对（`cān`）与参差不齐（`cēn`）。",
+      "unifying_core": "多方并立参照核验（`cān`，如「参验」「参与」「参数」）vs 错落不齐（`cēn`，如「参差」）。",
+      "atlas_position": "02_observation_fiber / 核心多音字（`cān/cēn`）！`cān` 对应多方参验（`CommonReading`）、参与及参数。",
+      "senses": [
+        {
+          "id": "参@cān@H0",
+          "reading": "cān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象参宿三星并立于顶之形，本义星名。",
+          "source_hint": "甲骨文 / 《说文》晶部"
+        },
+        {
+          "id": "参@cān@H1",
+          "reading": "cān",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "参验、参照、参与、并列（读 cān，如《韩非子》「参伍之验」、《荀子》「参于天地」）。",
+          "source_hint": "先秦经子",
+          "excludes": "「参伍」指多源交叉核验，非单源盲从。"
+        },
+        {
+          "id": "参@cēn@H1",
+          "reading": "cēn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "参差、错落不齐（读 cēn，仅见于「参差」连绵词，如《诗经》「参差荇菜」）。",
+          "source_hint": "先秦诗骚",
+          "excludes": "读 cēn 专指错落不齐，区别于参验/参与 cān。"
+        },
+        {
+          "id": "参@cān@H4",
+          "reading": "cān",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "参数、参考、参与方（parameter / reference / participant）。",
+          "source_hint": "近现代数学/CS/AI"
         }
       ]
     }

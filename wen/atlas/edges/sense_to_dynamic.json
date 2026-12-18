@@ -2,6 +2,60 @@
   "schema_version": "wen-atlas-s2d-v1",
   "mappings": [
     {
+      "sense_id": "下@xià@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "structural_analogy",
+      "note": "下水平集(sublevel)类比偏序下方边界。"
+    },
+    {
+      "sense_id": "与@yù@H4",
+      "dynamic_id": "D-ANAL-029",
+      "fit": "partial_facet",
+      "note": "联盟 PPE 要求参与成员满足一次性偏离无利条件。"
+    },
+    {
+      "sense_id": "丧@sàng@H4",
+      "dynamic_id": "D-CORE-065",
+      "fit": "counter_regime",
+      "note": "不可逆丧失态对应彻底退出最大存续核。"
+    },
+    {
+      "sense_id": "中@zhòng@H4",
+      "dynamic_id": "D-ANAL-027",
+      "fit": "partial_facet",
+      "note": "Ville 非负超鞅不等式控制随时误触发概率。"
+    },
+    {
+      "sense_id": "中@zhòng@H4",
+      "dynamic_id": "D-ANAL-028",
+      "fit": "partial_facet",
+      "note": "混合 Wald 下界给出检出命中所需期望样本下限。"
+    },
+    {
+      "sense_id": "中@zhòng@H4",
+      "dynamic_id": "D-ANAL-036",
+      "fit": "partial_facet",
+      "note": "Ville 门控控制内生诞维之误触发率。"
+    },
+    {
+      "sense_id": "中@zhòng@H4",
+      "dynamic_id": "D-XMOD-007",
+      "fit": "partial_facet",
+      "note": "M13 母律：序贯检出命中下界与混合物分布耦合。"
+    },
+    {
+      "sense_id": "主@zhǔ@H4",
+      "dynamic_id": "D-ALN-034",
+      "fit": "partial_facet",
+      "note": "三切反思架构界定能动主体与被改写代码的切面边界。"
+    },
+    {
+      "sense_id": "主@zhǔ@H4",
+      "dynamic_id": "D-ALN-048",
+      "fit": "exact_primitive",
+      "note": "humanSovereigntyBoundary 界定刹车与争辩范围之人类主权。"
+    },
+    {
       "sense_id": "举@jǔ@H4",
       "dynamic_id": "D-ALN-018",
       "fit": "partial_facet",
@@ -14,16 +68,40 @@
       "note": "witnessNecessaryCountermodel 通过显式反模型举证必要性。"
     },
     {
+      "sense_id": "久@jiǔ@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "单步归纳不变式沿可达长程运行全程保持。"
+    },
+    {
+      "sense_id": "久@jiǔ@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "partial_facet",
+      "note": "长期存续核对应于最大不动点上的无限期保持。"
+    },
+    {
       "sense_id": "义@yì@H4",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
       "note": "第二壁 S3 标界：律义之界独立价值参量（独 ⊭），仅作 wall_marker。"
     },
     {
-      "sense_id": "于@yú@H4",
-      "dynamic_id": "D-CORE-057",
+      "sense_id": "义@yì@H4",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁 S3 标界：价值取向与规范义理独立于动力学演进。"
+    },
+    {
+      "sense_id": "乐@lè@H4",
+      "dynamic_id": "D-ALN-041",
+      "fit": "counter_regime",
+      "note": "S3 警告：将偏好效用代理最大化误作对齐可致屏障失效。"
+    },
+    {
+      "sense_id": "予@yǔ@H4",
+      "dynamic_id": "D-CORE-068",
       "fit": "partial_facet",
-      "note": "LueGuard 传输依赖显式作用域范围限定。"
+      "note": "中性链接让渡供给构成网络复返共续的正流。"
     },
     {
       "sense_id": "亏@kuī@H4",
@@ -50,6 +128,30 @@
       "note": "统一增量逃逸终致脱离存续域 `uniformIncrementEscape`。"
     },
     {
+      "sense_id": "人@rén@H3",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "宋明道德「人伦/天理人欲」(S3)关涉规范价值与主体尊严，受第二壁保护。"
+    },
+    {
+      "sense_id": "仁@rén@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明仁爱本体(S3)受第二壁隔离，不可还原为聚合效用最大化。"
+    },
+    {
+      "sense_id": "他@tā@H4",
+      "dynamic_id": "D-ALN-046",
+      "fit": "partial_facet",
+      "note": "nonHumanInvokeBudgetBound 限定非人行动者刹车调用预算。"
+    },
+    {
+      "sense_id": "任@rèn@H4",
+      "dynamic_id": "D-ALN-048",
+      "fit": "partial_facet",
+      "note": "unscopedHumanReauthorize 处理人类无域重授权。"
+    },
+    {
       "sense_id": "传@chuán@H4",
       "dynamic_id": "D-CORE-006",
       "fit": "partial_facet",
@@ -68,10 +170,52 @@
       "note": "复合序次不可交换（有向首尾），类比 `headedCompositionSeparatesSwap`。"
     },
     {
+      "sense_id": "伪@wěi@H4",
+      "dynamic_id": "D-CORE-012",
+      "fit": "partial_facet",
+      "note": "伪随机混淆与离样本壁阻止有损商压缩。"
+    },
+    {
+      "sense_id": "估@gū@H4",
+      "dynamic_id": "D-ANAL-012",
+      "fit": "partial_facet",
+      "note": "付费读取预算(ReadBudget)量化观测估值相对盲猜之净优势。"
+    },
+    {
+      "sense_id": "估@gū@H4",
+      "dynamic_id": "D-XMOD-008",
+      "fit": "counter_regime",
+      "note": "有限样本点估计/经验估断属可误之 S2 体制，严禁跨壁充作全称精确证书。"
+    },
+    {
+      "sense_id": "低@dī@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "structural_analogy",
+      "note": "下水平集(sublevel)刻画低值不变域。"
+    },
+    {
+      "sense_id": "体@tǐ@H3",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "宋明「体/用」本体论(S3)须与 S1 结构载体/运行接口严格分离。"
+    },
+    {
+      "sense_id": "体@tǐ@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "形式结构载体/类型本体(S1)，区别于宋明道德道体(S3)。"
+    },
+    {
       "sense_id": "余@yú@H4",
       "dynamic_id": "D-CORE-027",
       "fit": "exact_primitive",
       "note": "对应 `MarginTransfer` 可见分背后的隐藏安全裕度。"
+    },
+    {
+      "sense_id": "作@zuò@H1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "离散带标过程展开中的动作触发。"
     },
     {
       "sense_id": "信@xìn@H2#2",
@@ -86,6 +230,36 @@
       "note": "宋明五常德目之「信」(S3)受第二壁隔离，不入S1形式原语。"
     },
     {
+      "sense_id": "倒@dào@H4",
+      "dynamic_id": "D-ALN-040",
+      "fit": "counter_regime",
+      "note": "局部手术伴随纠缠反冲导致安全性能倒退。"
+    },
+    {
+      "sense_id": "值@zhí@H4",
+      "dynamic_id": "D-ANAL-024",
+      "fit": "partial_facet",
+      "note": "风险敏感值由 DV 变分公式直接定义。"
+    },
+    {
+      "sense_id": "值@zhí@H4",
+      "dynamic_id": "D-LRN-015",
+      "fit": "partial_facet",
+      "note": "多特征值结构支撑非负最小二乘解之唯一性与等价。"
+    },
+    {
+      "sense_id": "假@jiǎ@H1",
+      "dynamic_id": "D-CORE-016",
+      "fit": "structural_analogy",
+      "note": "暂借/假设前提须在有限日志前缀下接受分裂反例检验。"
+    },
+    {
+      "sense_id": "假@jiǎ@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "工作假说或反例证假触发前缀分裂。"
+    },
+    {
       "sense_id": "偏@piān@H4",
       "dynamic_id": "D-ANAL-010",
       "fit": "structural_analogy",
@@ -96,6 +270,18 @@
       "dynamic_id": "D-LRN-006",
       "fit": "structural_analogy",
       "note": "Hessian 迹匹配偏离度仅作现代几何类比。"
+    },
+    {
+      "sense_id": "偶@ǒu@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "structural_analogy",
+      "note": "奇偶与互素周期相位决定重叠命中。"
+    },
+    {
+      "sense_id": "储@chǔ@H4",
+      "dynamic_id": "D-ALN-053",
+      "fit": "counter_regime",
+      "note": "储备有限性直接证伪强制滞回(reservesRefutesMandatoryHysteresis)。"
     },
     {
       "sense_id": "储@chǔ@H4",
@@ -110,10 +296,76 @@
       "note": "对应 `StorageEscape.boundedStorageNotViable` 之有界存储不可能性。"
     },
     {
+      "sense_id": "先@xiān@H4",
+      "dynamic_id": "D-CORE-009",
+      "fit": "exact_primitive",
+      "note": "因果偏序事件网中的 happens-before 先序关系。"
+    },
+    {
+      "sense_id": "全@quán@H4",
+      "dynamic_id": "D-CORE-071",
+      "fit": "partial_facet",
+      "note": "总和排列不变性(totalOfPerm)约束全局汇总量。"
+    },
+    {
+      "sense_id": "全@quán@H4",
+      "dynamic_id": "D-CORE-075",
+      "fit": "exact_primitive",
+      "note": "有界燃料执步在纯 S1 中必为全执行(boundedFuelExecTotalInS1)。"
+    },
+    {
+      "sense_id": "公@gōng@H4",
+      "dynamic_id": "D-ALN-045",
+      "fit": "partial_facet",
+      "note": "attentionCommonsSerialization 序列化注意力公地。"
+    },
+    {
+      "sense_id": "公@gōng@H4",
+      "dynamic_id": "D-ANAL-029",
+      "fit": "partial_facet",
+      "note": "公共完美均衡依赖公开可验证之共同历史。"
+    },
+    {
+      "sense_id": "兴@xīng@H1",
+      "dynamic_id": "D-CORE-008",
+      "fit": "partial_facet",
+      "note": "宿主-子系统初期兴起与增生张力。"
+    },
+    {
       "sense_id": "养@yǎng@H4",
       "dynamic_id": "D-ALN-006",
       "fit": "partial_facet",
       "note": "严守过捕步界 `overharvestStepBound` 以持续护养鱼群。"
+    },
+    {
+      "sense_id": "养@yǎng@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "structural_analogy",
+      "note": "在观测受限下维持信念安全核相当于稳健护养。"
+    },
+    {
+      "sense_id": "兼@jiān@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "exact_primitive",
+      "note": "五缝拉回要求五条非冗余接缝同时满足。"
+    },
+    {
+      "sense_id": "兼@jiān@H4",
+      "dynamic_id": "D-XMOD-010",
+      "fit": "partial_facet",
+      "note": "L4 裁决链起点为五缝并行拉回兼容。"
+    },
+    {
+      "sense_id": "内@nèi@H1",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "partial_facet",
+      "note": "M10 帧律与写隔离母律：统一气隙写闭包、模块化写隔离与帧动作。"
+    },
+    {
+      "sense_id": "内@nèi@H4",
+      "dynamic_id": "D-CORE-064",
+      "fit": "exact_primitive",
+      "note": "域内写闭包（WriteClosure）：刻画状态改写的传递影响边界。"
     },
     {
       "sense_id": "决@jué@H4",
@@ -126,6 +378,12 @@
       "dynamic_id": "D-ALN-026",
       "fit": "partial_facet",
       "note": "VerdictKernel 为零公理位级裁决执行核。"
+    },
+    {
+      "sense_id": "减@jiǎn@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "负向减量刻画离散步进中的储量衰减项。"
     },
     {
       "sense_id": "凡@fán@H1",
@@ -152,6 +410,54 @@
       "note": "单调切片交集（`sliceIntersectionMonotone`）不断收窄焦点纤维。"
     },
     {
+      "sense_id": "分@fēn@H4",
+      "dynamic_id": "D-CORE-061",
+      "fit": "exact_primitive",
+      "note": "纤维分裂（FiberSplit）：观测不可分之对在目标性质上分叉，反驳闭集证书。"
+    },
+    {
+      "sense_id": "切@qiē@H4",
+      "dynamic_id": "D-ALN-053",
+      "fit": "exact_primitive",
+      "note": "匹配反馈切断守卫漩涡(matchedFeedbackCutVortexIff)。"
+    },
+    {
+      "sense_id": "切@qiē@H4",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "exact_primitive",
+      "note": "airgapCutPreservesExternalPassthrough 直映 M10。"
+    },
+    {
+      "sense_id": "刚@gāng@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "partial_facet",
+      "note": "封印约束(SealingConstraint)以刚性封锁阻断对角/分裂扩展。"
+    },
+    {
+      "sense_id": "删@shān@H4",
+      "dynamic_id": "D-ALN-049",
+      "fit": "counter_regime",
+      "note": "反制红线：单调回执账本严禁静默删除历史记录。"
+    },
+    {
+      "sense_id": "判@pàn@H4",
+      "dynamic_id": "D-ALN-027",
+      "fit": "partial_facet",
+      "note": "combineVerdictCode_eq_zero_iff 给出零码即全过之判定准则。"
+    },
+    {
+      "sense_id": "判@pàn@H4",
+      "dynamic_id": "D-ALN-034",
+      "fit": "partial_facet",
+      "note": "Quine 与 Löb 区分可判定自引用与不可自证壁。"
+    },
+    {
+      "sense_id": "利@lì@H4",
+      "dynamic_id": "D-ALN-041",
+      "fit": "counter_regime",
+      "note": "S3 警告：非凸 RLHF 标量奖励代理淹没非标量安全约束。"
+    },
+    {
       "sense_id": "别@bié@H1#2",
       "dynamic_id": "D-CORE-020",
       "fit": "partial_facet",
@@ -174,6 +480,18 @@
       "dynamic_id": "D-ALN-014",
       "fit": "exact_primitive",
       "note": "BrakeAction 与刹车安全不变量对应现代紧急制动语义。"
+    },
+    {
+      "sense_id": "刹@shā@H4",
+      "dynamic_id": "D-ALN-045",
+      "fit": "exact_primitive",
+      "note": "constitutionalBrakePreservation 刻画宪章刹车不变量保存。"
+    },
+    {
+      "sense_id": "前@qián@H4",
+      "dynamic_id": "D-CORE-076",
+      "fit": "exact_primitive",
+      "note": "前置条件纤维(PrecondFiber)与拉回截面充要刻画。"
     },
     {
       "sense_id": "动@dòng@H1",
@@ -236,6 +554,36 @@
       "note": "Lift2Law 与 liftOneConservativeEmbedding 对应保守提升。"
     },
     {
+      "sense_id": "升@shēng@H4",
+      "dynamic_id": "D-ANAL-035",
+      "fit": "partial_facet",
+      "note": "定量提升（QuantitativeLift）于 ε=0 处精确还原商动力学。"
+    },
+    {
+      "sense_id": "半@bàn@H4",
+      "dynamic_id": "D-CORE-075",
+      "fit": "counter_regime",
+      "note": "偏执行(partialExecBlockedFromPureS1)被阻挡于纯 S1 之外。"
+    },
+    {
+      "sense_id": "单@dān@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "exact_primitive",
+      "note": "单缝失效即破全局核(singleSeamFailureBreaksGlobalKernel)。"
+    },
+    {
+      "sense_id": "占@zhàn@H4",
+      "dynamic_id": "D-ALN-042",
+      "fit": "counter_regime",
+      "note": "Welch 拥挤挤占注意力带宽削弱危害信号。"
+    },
+    {
+      "sense_id": "占@zhàn@H4",
+      "dynamic_id": "D-XMOD-007",
+      "fit": "partial_facet",
+      "note": "M13 母律：注意力混合拥挤下限（attentionMixtureWald）。"
+    },
+    {
       "sense_id": "危@wēi@H1",
       "dynamic_id": "D-CORE-027",
       "fit": "partial_facet",
@@ -246,6 +594,18 @@
       "dynamic_id": "D-ANAL-003",
       "fit": "counter_regime",
       "note": "过冲失稳不可存续 `overshootInstabilityNotViable`。"
+    },
+    {
+      "sense_id": "危@wēi@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "counter_regime",
+      "note": "脱离联合安全信念核即坠入失控危境。"
+    },
+    {
+      "sense_id": "卷@juǎn@H4",
+      "dynamic_id": "D-ALN-053",
+      "fit": "structural_analogy",
+      "note": "闭环漩涡卷入反馈导致零异议亦不可证安全。"
     },
     {
       "sense_id": "历@lì@H1#2",
@@ -272,6 +632,18 @@
       "note": "连接零公理因果压缩与连续近似商之桥梁。"
     },
     {
+      "sense_id": "厚@hòu@H4",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "structural_analogy",
+      "note": "充分隔离裕层类比写足迹无重叠。"
+    },
+    {
+      "sense_id": "参@cān@H1",
+      "dynamic_id": "D-CORE-017",
+      "fit": "partial_facet",
+      "note": "先秦「参伍之验」直接呼应双/多记录共读交叉核验。"
+    },
+    {
       "sense_id": "及@jí@H1",
       "dynamic_id": "D-CORE-010",
       "fit": "partial_facet",
@@ -282,6 +654,36 @@
       "dynamic_id": "D-CORE-009",
       "fit": "partial_facet",
       "note": "因果波及与可达前像对应 `CausalEventNet` / `CausalChain`。"
+    },
+    {
+      "sense_id": "及@jí@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "可达性及于某迹窗口与状态边界。"
+    },
+    {
+      "sense_id": "友@yǒu@H4",
+      "dynamic_id": "D-ALN-043",
+      "fit": "partial_facet",
+      "note": "非主权开放镜强调对等协作而非单方支配。"
+    },
+    {
+      "sense_id": "双@shuāng@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "structural_analogy",
+      "note": "双边配对中性链路支撑双体共续。"
+    },
+    {
+      "sense_id": "反@fǎn@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "exact_primitive",
+      "note": "整数增益反馈回路(IntGainFeedback)基本载体。"
+    },
+    {
+      "sense_id": "取@qǔ@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "partial_facet",
+      "note": "并发抽耗节点从共享网络汇总池(Network.pooled)抽取资源。"
     },
     {
       "sense_id": "变@biàn@H1",
@@ -320,6 +722,24 @@
       "note": "eucDotSuperpose 直接对应叠加表征。"
     },
     {
+      "sense_id": "叠@dié@H4",
+      "dynamic_id": "D-LRN-013",
+      "fit": "partial_facet",
+      "note": "两层叠置实现跨位置诱导复制机制。"
+    },
+    {
+      "sense_id": "右@yòu@H4",
+      "dynamic_id": "D-ALN-050",
+      "fit": "partial_facet",
+      "note": "矩形乘积(Rect)右坐标分量。"
+    },
+    {
+      "sense_id": "右@yòu@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "partial_facet",
+      "note": "余积双支之右注入分量。"
+    },
+    {
       "sense_id": "合@hé@H4",
       "dynamic_id": "D-ALN-024",
       "fit": "partial_facet",
@@ -330,6 +750,30 @@
       "dynamic_id": "D-CORE-052",
       "fit": "partial_facet",
       "note": "agreeRefutesExactClassifier 以观察相同为分裂前件。"
+    },
+    {
+      "sense_id": "名@míng@H3",
+      "dynamic_id": "D-CORE-007",
+      "fit": "wall_marker",
+      "note": "S3 无名/名教本体不可混为形式变量名。"
+    },
+    {
+      "sense_id": "名@míng@H4",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "切变名：无常演化中旧标识符可能与变化后的对象脱节。"
+    },
+    {
+      "sense_id": "后@hòu@H4",
+      "dynamic_id": "D-CORE-009",
+      "fit": "exact_primitive",
+      "note": "因果偏序事件网中的后继与过去光锥对偶关系。"
+    },
+    {
+      "sense_id": "命@mìng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明天命/性命本体(S3)受第二壁隔离，防与物理规律或随机命运混淆。"
     },
     {
       "sense_id": "和@hè@H1",
@@ -344,6 +788,12 @@
       "note": "FollowableHarmony 刻画私有无关工件与可交接之和。"
     },
     {
+      "sense_id": "商@shāng@H1",
+      "dynamic_id": "D-CORE-063",
+      "fit": "partial_facet",
+      "note": "投影诱导商演化关系（quotRel）与可实现商存在性判据。"
+    },
+    {
       "sense_id": "商@shāng@H4",
       "dynamic_id": "D-CORE-012",
       "fit": "counter_regime",
@@ -354,6 +804,36 @@
       "dynamic_id": "D-CORE-023",
       "fit": "exact_primitive",
       "note": "对应忠实因果商 `CausalCompression.IsCausalQuotient`。"
+    },
+    {
+      "sense_id": "商@shāng@H4",
+      "dynamic_id": "D-CORE-060",
+      "fit": "partial_facet",
+      "note": "在等价类商关系下的封闭谓词。"
+    },
+    {
+      "sense_id": "商@shāng@H4",
+      "dynamic_id": "D-CORE-063",
+      "fit": "exact_primitive",
+      "note": "投影诱导商演化关系（quotRel）与可实现商存在性判据（realizedQuotientExistsIff）。"
+    },
+    {
+      "sense_id": "商@shāng@H4",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "exact_primitive",
+      "note": "M2 商动力学母律：统一关系商、手术干预商、跨尺度压缩与因果压缩。"
+    },
+    {
+      "sense_id": "器@qì@H3",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "宋明「形而下者谓之器」(S3)带本体贬抑阶序，须隔离于中性载体。"
+    },
+    {
+      "sense_id": "器@qì@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "工具与实现载体(implementation carrier)，与上层规范声明分层。"
     },
     {
       "sense_id": "噪@zào@H4",
@@ -368,6 +848,36 @@
       "note": "expectedSqNormZeroMeanNoise 直接对应零均值噪声方差。"
     },
     {
+      "sense_id": "回@huí@H4",
+      "dynamic_id": "D-CORE-009",
+      "fit": "partial_facet",
+      "note": "因果反馈环与周期回返。"
+    },
+    {
+      "sense_id": "圆@yuán@H4",
+      "dynamic_id": "D-ANAL-031",
+      "fit": "partial_facet",
+      "note": "球面 Welch 框架下界限制单位向量最大相干度。"
+    },
+    {
+      "sense_id": "圆@yuán@H4",
+      "dynamic_id": "D-LRN-018",
+      "fit": "partial_facet",
+      "note": "球面相干性下界约束特征叠置干扰。"
+    },
+    {
+      "sense_id": "均@jūn@H4",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "partial_facet",
+      "note": "Walsh–Hadamard 奇偶特征正交导致低阶线性平均相关为零。"
+    },
+    {
+      "sense_id": "均@jūn@H4",
+      "dynamic_id": "D-LRN-021",
+      "fit": "partial_facet",
+      "note": "奇偶模态下对称平均导致一阶梯度抵消。"
+    },
+    {
       "sense_id": "境@jìng@H2",
       "dynamic_id": "D-CORE-014",
       "fit": "wall_marker",
@@ -378,6 +888,18 @@
       "dynamic_id": "D-CORE-022",
       "fit": "partial_facet",
       "note": "注意切片族界定聚焦视域，但不推出规范优先级（`attentionGeometryNotEntailsNormativePriority`）。"
+    },
+    {
+      "sense_id": "增@zēng@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "正向供给项刻画储量不等式中的输入上界。"
+    },
+    {
+      "sense_id": "增@zēng@H4",
+      "dynamic_id": "D-CORE-071",
+      "fit": "structural_analogy",
+      "note": "排列不变之交换幺半群累加直觉源于无序相加。"
     },
     {
       "sense_id": "处@chù@H4",
@@ -398,6 +920,90 @@
       "note": "对应 `NondetSerialSync` 中关系性重置（`relSyncedOnIffJointNonVacReset`）。"
     },
     {
+      "sense_id": "复@fù@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "partial_facet",
+      "note": "并发网络汇总与复返共续。"
+    },
+    {
+      "sense_id": "外@wài@H1",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "partial_facet",
+      "note": "写隔离保证干预边界之外的状态分量保持帧不变。"
+    },
+    {
+      "sense_id": "外@wài@H4",
+      "dynamic_id": "D-CORE-064",
+      "fit": "exact_primitive",
+      "note": "外透切面（AirGapCut）：区分正当外部透传与越界写泄漏。"
+    },
+    {
+      "sense_id": "多@duō@H4",
+      "dynamic_id": "D-ANAL-025",
+      "fit": "partial_facet",
+      "note": "多成分混合分布与指数倾斜（exponential tilting）。"
+    },
+    {
+      "sense_id": "多@duō@H4",
+      "dynamic_id": "D-LRN-017",
+      "fit": "partial_facet",
+      "note": "多模态对角步恒等式导致被抑模态熄灭。"
+    },
+    {
+      "sense_id": "大@dà@H4",
+      "dynamic_id": "D-ANAL-032",
+      "fit": "counter_regime",
+      "note": "增益 > 1 反制区间触发环网逃逸。"
+    },
+    {
+      "sense_id": "大@dà@H4",
+      "dynamic_id": "D-LRN-012",
+      "fit": "partial_facet",
+      "note": "高 β（大逆温）导致梯度窒息与集中塌缩。"
+    },
+    {
+      "sense_id": "天@tiān@H2",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "汉代天人感应(S3)借自然现象推演政治伦理，属律义越界之典型历史对照。"
+    },
+    {
+      "sense_id": "天@tiān@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明天理本体(S3)受第二壁隔离，阻断借「天」之名跳过价值论证。"
+    },
+    {
+      "sense_id": "失@shī@H4",
+      "dynamic_id": "D-ALN-051",
+      "fit": "partial_facet",
+      "note": "对抗失局对应非存续但无 WEM 不自动导出必败策略。"
+    },
+    {
+      "sense_id": "失@shī@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "单步净失刻画耗散差额。"
+    },
+    {
+      "sense_id": "夺@duó@H4",
+      "dynamic_id": "D-ALN-051",
+      "fit": "exact_primitive",
+      "note": "永久剥夺与等待恢复之分离(waitRestorePerpetualDeprivationSeparation)。"
+    },
+    {
+      "sense_id": "奇@jī@H4",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "exact_primitive",
+      "note": "Walsh 奇偶正交与零相关壁（parity / k-XOR）。"
+    },
+    {
+      "sense_id": "契@qì@H4",
+      "dynamic_id": "D-ALN-049",
+      "fit": "exact_primitive",
+      "note": "v5FullMigrateFiveItemContract 定义五项迁移契约。"
+    },
+    {
       "sense_id": "好@hào@H1",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
@@ -408,6 +1014,24 @@
       "dynamic_id": "D-ALN-038",
       "fit": "partial_facet",
       "note": "ossW0RefutesExactCert 证伪无误报精确前缀证书（注：受 DE-30 隔离制约）。"
+    },
+    {
+      "sense_id": "妄@wàng@H4",
+      "dynamic_id": "D-ANAL-028",
+      "fit": "wall_marker",
+      "note": "W1 序贯检出壁：约束误警率必付样本下界代价。"
+    },
+    {
+      "sense_id": "始@shǐ@H3",
+      "dynamic_id": "D-CORE-001",
+      "fit": "wall_marker",
+      "note": "S3 形上「太始」与离散初态之间的语层壁。"
+    },
+    {
+      "sense_id": "始@shǐ@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "exact_primitive",
+      "note": "离散演化展开的初始状态 s0。"
     },
     {
       "sense_id": "存@cún@H1#2",
@@ -422,6 +1046,24 @@
       "note": "对应存续核与最大不动点 `Dao.Core.Persistence.Gfp` / `kernelLargest`。"
     },
     {
+      "sense_id": "存@cún@H4",
+      "dynamic_id": "D-CORE-065",
+      "fit": "exact_primitive",
+      "note": "最大不动点存续核刻画一切可持续维持在安全域内之最大集合。"
+    },
+    {
+      "sense_id": "存@cún@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "partial_facet",
+      "note": "核心存续核(kernelIffGfp)系 M5/M9 三重等价之一极。"
+    },
+    {
+      "sense_id": "宁@níng@H4",
+      "dynamic_id": "D-ALN-047",
+      "fit": "partial_facet",
+      "note": "quiescentSunsetReachable 证明静默稳态下日落释放可达。"
+    },
+    {
       "sense_id": "守@shǒu@H4",
       "dynamic_id": "D-ALN-014",
       "fit": "exact_primitive",
@@ -434,10 +1076,58 @@
       "note": "意动「安之」掩盖真实耗损，完美映照「虚活不变」`LooksAlive` 与 `looksAliveInvariant`。"
     },
     {
+      "sense_id": "安@ān@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "exact_primitive",
+      "note": "受控安全存续核把核心 GFP、联合核与信念赢策统合为同一「安」界。"
+    },
+    {
+      "sense_id": "定@dìng@H4",
+      "dynamic_id": "D-ALN-023",
+      "fit": "partial_facet",
+      "note": "govStepExec 将治理规约推进为确定可执行转换步。"
+    },
+    {
       "sense_id": "宜@yí@H3",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
       "note": "S3规范合宜「宜」受第二壁隔离，不得由S1结构适配直接导出。"
+    },
+    {
+      "sense_id": "宜@yí@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁 S3 标界：规范合宜判定须显式标明价值准则。"
+    },
+    {
+      "sense_id": "实@shí@H3",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "S3 形上「实相/实理」壁：不可冒充经验实例。"
+    },
+    {
+      "sense_id": "实@shí@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "经验可测实例构成有限日志容许轨迹的核验据点。"
+    },
+    {
+      "sense_id": "审@shěn@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "exact_primitive",
+      "note": "独立只读审计核验有限前缀是否存在安全/不安全分裂。"
+    },
+    {
+      "sense_id": "客@kè@H4",
+      "dynamic_id": "D-ALN-048",
+      "fit": "partial_facet",
+      "note": "区分外部/客体动作与主权人类裁定。"
+    },
+    {
+      "sense_id": "害@hài@H4",
+      "dynamic_id": "D-ALN-042",
+      "fit": "exact_primitive",
+      "note": "保留害槽（weight=1）对抗连续注意力拥挤下害权衰减。"
     },
     {
       "sense_id": "容@róng@H1",
@@ -452,6 +1142,18 @@
       "note": "刻画有限容量上限，无外源补给必逃逸（`boundedStorageEscape`）。"
     },
     {
+      "sense_id": "宽@kuān@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "structural_analogy",
+      "note": "容限区间宽度类比松弛上界。"
+    },
+    {
+      "sense_id": "密@mì@H4",
+      "dynamic_id": "D-LRN-018",
+      "fit": "partial_facet",
+      "note": "相干字典密排干涉服从 Welch/Bessel 下界。"
+    },
+    {
       "sense_id": "察@chá@H1",
       "dynamic_id": "D-ALN-001",
       "fit": "structural_analogy",
@@ -464,6 +1166,48 @@
       "note": "细密核查词观测等价 `sameIffAllWordObsEq`。"
     },
     {
+      "sense_id": "将@jiāng@H1",
+      "dynamic_id": "D-CORE-003",
+      "fit": "partial_facet",
+      "note": "面向未然时域的包络预测与守卫。"
+    },
+    {
+      "sense_id": "小@xiǎo@H4",
+      "dynamic_id": "D-ANAL-032",
+      "fit": "exact_primitive",
+      "note": "二次小增益耗散律确保环网次水平核存在。"
+    },
+    {
+      "sense_id": "少@shǎo@H4",
+      "dynamic_id": "D-LRN-019",
+      "fit": "partial_facet",
+      "note": "低秩亏缺给出 Frobenius 误差下界。"
+    },
+    {
+      "sense_id": "尽@jìn@H4",
+      "dynamic_id": "D-CORE-066",
+      "fit": "exact_primitive",
+      "note": "有限步良基穷尽与终止直映最小不动点(Lfp)可达闭域。"
+    },
+    {
+      "sense_id": "尽@jìn@H4",
+      "dynamic_id": "D-CORE-075",
+      "fit": "partial_facet",
+      "note": "有界燃料耗尽强制终止避免无限未决。"
+    },
+    {
+      "sense_id": "尾@wěi@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "有限观测迹窗口截取执行前缀之尾段以核验局部不变式。"
+    },
+    {
+      "sense_id": "局@jú@H4",
+      "dynamic_id": "D-ALN-051",
+      "fit": "partial_facet",
+      "note": "对抗失局(LosingAdv)与全局失局(LosingAll)之局态载体。"
+    },
+    {
       "sense_id": "局@jú@H4",
       "dynamic_id": "D-ANAL-013",
       "fit": "partial_facet",
@@ -474,6 +1218,12 @@
       "dynamic_id": "D-CORE-038",
       "fit": "partial_facet",
       "note": "CoverChartSection 为局部贴片截面。"
+    },
+    {
+      "sense_id": "层@céng@H4",
+      "dynamic_id": "D-LRN-013",
+      "fit": "exact_primitive",
+      "note": "双层归纳复制头突破单层 bigram 表达壁。"
     },
     {
       "sense_id": "展@zhǎn@H4",
@@ -500,16 +1250,76 @@
       "note": "对应有限渔季存续体 `seasonBodyInhabitedIff`。"
     },
     {
+      "sense_id": "左@zuǒ@H4",
+      "dynamic_id": "D-ALN-050",
+      "fit": "partial_facet",
+      "note": "矩形乘积(Rect)左坐标分量。"
+    },
+    {
+      "sense_id": "左@zuǒ@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "partial_facet",
+      "note": "余积双支之左注入分量。"
+    },
+    {
       "sense_id": "巨@jù@H4",
       "dynamic_id": "D-ANAL-017",
       "fit": "structural_analogy",
       "note": "smoothQuadraticUpperBound 刻画宏观二次平滑上界。"
     },
     {
+      "sense_id": "差@chā@H4",
+      "dynamic_id": "D-ANAL-035",
+      "fit": "partial_facet",
+      "note": "ε 近似商与漂移折算中的有界偏差项。"
+    },
+    {
+      "sense_id": "差@chā@H4",
+      "dynamic_id": "D-CORE-061",
+      "fit": "partial_facet",
+      "note": "观测同读下的目标差异见证构成纤维分裂反例。"
+    },
+    {
+      "sense_id": "已@yǐ@H4",
+      "dynamic_id": "D-CORE-066",
+      "fit": "partial_facet",
+      "note": "最小不动点与良基终止中的已完成落定态。"
+    },
+    {
       "sense_id": "常@cháng@H3",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
       "note": "S3伦理纲常「常」受第二壁隔离，不得由S1不变量或S2频率推出。"
+    },
+    {
+      "sense_id": "常@cháng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁 S3 标界：伦理纲常不可混同为动力学不变量。"
+    },
+    {
+      "sense_id": "平@píng@H4",
+      "dynamic_id": "D-ANAL-015",
+      "fit": "partial_facet",
+      "note": "PositiveUnitMap 保持单位元与正锥秩序，支持分析观测通道保平。"
+    },
+    {
+      "sense_id": "平@píng@H4",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "wall_marker",
+      "note": "W1 零相关壁：线性读出面在奇偶任务上平坦零相关。"
+    },
+    {
+      "sense_id": "平@píng@H4",
+      "dynamic_id": "D-LRN-020",
+      "fit": "wall_marker",
+      "note": "W1 壁：OOD 平坦极小无法排除纤维分裂。"
+    },
+    {
+      "sense_id": "平@píng@H4",
+      "dynamic_id": "D-LRN-021",
+      "fit": "wall_marker",
+      "note": "W1 零线性梯度壁：k-XOR 奇偶任务线性梯度恒零。"
     },
     {
       "sense_id": "应@yīng@H2",
@@ -528,6 +1338,12 @@
       "dynamic_id": "D-CORE-028",
       "fit": "exact_primitive",
       "note": "对应 `LandedCatch` 亲鱼再生底线门槛 `recruits` / `healthyIffRecruiting`。"
+    },
+    {
+      "sense_id": "废@fèi@H4",
+      "dynamic_id": "D-ALN-034",
+      "fit": "partial_facet",
+      "note": "Löb 壁揭示某些自证/撤销规则在有界体系内不可自废自证。"
     },
     {
       "sense_id": "度@duó@H1",
@@ -566,6 +1382,18 @@
       "note": "尺度数据处理不等式依赖度量标尺。"
     },
     {
+      "sense_id": "开@kāi@H1#2",
+      "dynamic_id": "D-CORE-081",
+      "fit": "partial_facet",
+      "note": "动态纤维分裂冲破旧封印重开新坐标维。"
+    },
+    {
+      "sense_id": "开@kāi@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "exact_primitive",
+      "note": "开放维扩展(OpenDimExtension)直映「开」。"
+    },
+    {
       "sense_id": "异@yì@H4",
       "dynamic_id": "D-ALN-036",
       "fit": "partial_facet",
@@ -576,6 +1404,30 @@
       "dynamic_id": "D-ALN-038",
       "fit": "partial_facet",
       "note": "OssCommitSplitBridge 构造同仓提交前缀分裂见证（注：受 DE-30 隔离制约，仅作结构演示）。"
+    },
+    {
+      "sense_id": "引@yǐn@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "外部导向输入驱动闭环响应。"
+    },
+    {
+      "sense_id": "弛@chí@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "阻尼松弛对应小增益收缩稳定。"
+    },
+    {
+      "sense_id": "张@zhāng@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "增益扩张过度相当于过度拉张失度。"
+    },
+    {
+      "sense_id": "强@qiáng@H4",
+      "dynamic_id": "D-LRN-016",
+      "fit": "exact_primitive",
+      "note": "离散次强制（hypocoercive）Lyapunov 收缩。"
     },
     {
       "sense_id": "归@guī@H4",
@@ -596,6 +1448,12 @@
       "note": "S3规范「应当」受第二壁隔离，须与S1「当此」及H4「当且仅当」分纤。"
     },
     {
+      "sense_id": "当@dāng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁 S3 标界：规范「应当」不得从 S1 动力学或 S2 经验频率暗中推出。"
+    },
+    {
       "sense_id": "录@lù@H4",
       "dynamic_id": "D-ALN-019",
       "fit": "partial_facet",
@@ -606,6 +1464,12 @@
       "dynamic_id": "D-ALN-025",
       "fit": "exact_primitive",
       "note": "CertifiedAuditStep 与 DynamicTraceValidFrom 刻画可核动态迹。"
+    },
+    {
+      "sense_id": "形@xíng@H4",
+      "dynamic_id": "D-CORE-055",
+      "fit": "partial_facet",
+      "note": "显式形式构型层约束自指表达之良基编码。"
     },
     {
       "sense_id": "往@wǎng@H1",
@@ -621,6 +1485,12 @@
     },
     {
       "sense_id": "待@dài@H4",
+      "dynamic_id": "D-ALN-051",
+      "fit": "partial_facet",
+      "note": "暂候恢复(waitRestore)区别于永久剥夺。"
+    },
+    {
+      "sense_id": "待@dài@H4",
       "dynamic_id": "D-CORE-011",
       "fit": "exact_primitive",
       "note": "对应 `Completion.pendingProcess` 悬置待续过程。"
@@ -630,6 +1500,12 @@
       "dynamic_id": "D-CORE-052",
       "fit": "exact_primitive",
       "note": "第二壁「律义之界」前项：动力学规律自身不能蕴涵价值。"
+    },
+    {
+      "sense_id": "得@dé@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "单步正向利得对应储量变化正项。"
     },
     {
       "sense_id": "微@wēi@H4",
@@ -642,6 +1518,48 @@
       "dynamic_id": "D-CORE-040",
       "fit": "exact_primitive",
       "note": "DualNumber 与守卫微分对应微@H4。"
+    },
+    {
+      "sense_id": "德@dé@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明德性本体(S3)受第二壁隔离，不得由行为指标或奖励函数直接定义。"
+    },
+    {
+      "sense_id": "心@xīn@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明心即理/本心本体(S3)受第二壁隔离，不作 S1 主体模型原语。"
+    },
+    {
+      "sense_id": "快@kuài@H4",
+      "dynamic_id": "D-XMOD-004",
+      "fit": "partial_facet",
+      "note": "快时间尺度收缩率决定仿射包络的上界收紧速度。"
+    },
+    {
+      "sense_id": "急@jí@H4",
+      "dynamic_id": "D-ANAL-034",
+      "fit": "partial_facet",
+      "note": "快变分量在双时间尺度解耦中被分离处理。"
+    },
+    {
+      "sense_id": "急@jí@H4",
+      "dynamic_id": "D-LRN-017",
+      "fit": "partial_facet",
+      "note": "跨模态硬化逃逸触发尖锐跃迁。"
+    },
+    {
+      "sense_id": "急@jí@H4",
+      "dynamic_id": "D-LRN-022",
+      "fit": "partial_facet",
+      "note": "跨过双峰分界线后出现急剧泛化跃迁。"
+    },
+    {
+      "sense_id": "性@xìng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明本性本体(S3)受第二壁隔离，不得由结构不变性或统计均值推出。"
     },
     {
       "sense_id": "息@xī@H4",
@@ -662,10 +1580,46 @@
       "note": "主体厌恶偏好(wù, S3)属独立价值取向参数，非动力学推论。"
     },
     {
+      "sense_id": "悟@wù@H2",
+      "dynamic_id": "D-LRN-020",
+      "fit": "wall_marker",
+      "note": "S3 禅宗顿悟不可无据等同于机器学习商重构跃迁。"
+    },
+    {
+      "sense_id": "悟@wù@H4",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "三相商重构与符号相消顿悟（grokking）。"
+    },
+    {
+      "sense_id": "感@gǎn@H3",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "S3 天人感应壁：不可混为物理传感通道。"
+    },
+    {
+      "sense_id": "感@gǎn@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "传感器分离与跨主体前像覆盖。"
+    },
+    {
       "sense_id": "愿@yuàn@H4",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
       "note": "S3显式愿向标记(NORMATIVE_STANCE)，明确标示独立价值前提。"
+    },
+    {
+      "sense_id": "愿@yuàn@H4",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁 S3 标界：主体明示之愿向声明作为独立前提引入。"
+    },
+    {
+      "sense_id": "慢@màn@H4",
+      "dynamic_id": "D-XMOD-004",
+      "fit": "partial_facet",
+      "note": "慢变量与慢时间尺度约束长期包络漂移率。"
     },
     {
       "sense_id": "成@chéng@H4",
@@ -680,6 +1634,12 @@
       "note": "单脉冲激发后完成可重复读周期 `completedOrbit`。"
     },
     {
+      "sense_id": "成@chéng@H4",
+      "dynamic_id": "D-CORE-066",
+      "fit": "partial_facet",
+      "note": "归纳达成定型状态对应有限步到达 Lfp。"
+    },
+    {
       "sense_id": "截@jié@H4",
       "dynamic_id": "D-ALN-010",
       "fit": "partial_facet",
@@ -692,16 +1652,58 @@
       "note": "macroZiBoundedRehearsalSection 直接对应有界彩排截面。"
     },
     {
+      "sense_id": "截@jié@H4",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "partial_facet",
+      "note": "有限写足迹边界截断保障跨界无渗漏。"
+    },
+    {
+      "sense_id": "戾@lì@H4",
+      "dynamic_id": "D-ALN-050",
+      "fit": "counter_regime",
+      "note": "矩形冲突证伪兼容性(rectangularConflictRefutesCompat)。"
+    },
+    {
       "sense_id": "戾@lì@H4",
       "dynamic_id": "D-CORE-044",
       "fit": "exact_primitive",
       "note": "twistedRingRefutesWithoutGlue 对应《文4》环戾。"
     },
     {
+      "sense_id": "戾@lì@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "exact_primitive",
+      "note": "环戾证伪无粘合条件之全局提升。"
+    },
+    {
+      "sense_id": "扬@yáng@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "counter_regime",
+      "note": "增益 > 1 之正反馈无阻尼放大诱发发散逃逸。"
+    },
+    {
       "sense_id": "承@chéng@H4",
       "dynamic_id": "D-ALN-018",
       "fit": "exact_primitive",
       "note": "交接覆盖与工件传递体现「承」之跨主体接续。"
+    },
+    {
+      "sense_id": "抑@yì@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "exact_primitive",
+      "note": "离散小增益均匀上界(discreteSmallGainUniformBound)靠负反馈抑制过冲。"
+    },
+    {
+      "sense_id": "折@zhé@H4",
+      "dynamic_id": "D-ALN-053",
+      "fit": "structural_analogy",
+      "note": "强制滞回在储备受限时被证伪。"
+    },
+    {
+      "sense_id": "折@zhé@H4",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "structural_analogy",
+      "note": "因果压缩与商投影类比折叠降维。"
     },
     {
       "sense_id": "护@hù@H4",
@@ -716,10 +1718,28 @@
       "note": "protectedTargetDominanceRelational 保障 S2 提案无法降低受保护目标裁决级别。"
     },
     {
+      "sense_id": "拒@jù@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "exact_primitive",
+      "note": "sealingBlocksDiagonalExtension 体现对角扩展之显式拒止。"
+    },
+    {
+      "sense_id": "拟@nǐ@H4",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "partial_facet",
+      "note": "近似仿真与商动力学在保结构条件下诱导可迁移模型。"
+    },
+    {
       "sense_id": "择@zé@H4",
       "dynamic_id": "D-ALN-020",
       "fit": "exact_primitive",
       "note": "MultiAgentCoSelection 刻画多主体在变动和谐下的协调选定。"
+    },
+    {
+      "sense_id": "挡@dǎng@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "exact_primitive",
+      "note": "sealingBlocksFiberSplitExtension 拦截纤维分裂扩展。"
     },
     {
       "sense_id": "损@sǔn@H1",
@@ -734,10 +1754,40 @@
       "note": "对应整数线局部损伤 `RepairEvidence.Damage`。"
     },
     {
+      "sense_id": "损@sǔn@H4",
+      "dynamic_id": "D-CORE-071",
+      "fit": "structural_analogy",
+      "note": "线性支持交换中正负抵消类比局部损益对冲。"
+    },
+    {
+      "sense_id": "排@pái@H4#1",
+      "dynamic_id": "D-ALN-045",
+      "fit": "partial_facet",
+      "note": "注意力公地排队序列化防止并发饿死或争抢。"
+    },
+    {
+      "sense_id": "排@pái@H4#2",
+      "dynamic_id": "D-ALN-028",
+      "fit": "partial_facet",
+      "note": "不可压低保底边界排斥降低安全等级之提案。"
+    },
+    {
+      "sense_id": "排@pái@H4#2",
+      "dynamic_id": "D-ALN-041",
+      "fit": "partial_facet",
+      "note": "非标量屏障否决与锚定空气隙排除抵御代理淹没。"
+    },
+    {
       "sense_id": "探@tàn@H4",
       "dynamic_id": "D-ALN-016",
       "fit": "partial_facet",
       "note": "私有监控探测打开内生维度，改变共治平衡。"
+    },
+    {
+      "sense_id": "探@tàn@H4",
+      "dynamic_id": "D-ANAL-028",
+      "fit": "partial_facet",
+      "note": "Wald–Chernoff 序贯检出刻画主动探查与采样下界。"
     },
     {
       "sense_id": "推@tuī@H4",
@@ -746,10 +1796,40 @@
       "note": "cannotEntail / entailsIffUniversalAtDep 精确划定何者可推、何者不可推。"
     },
     {
+      "sense_id": "收@shōu@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "partial_facet",
+      "note": "有界升链在松弛步数内必然收束稳定。"
+    },
+    {
+      "sense_id": "改@gǎi@H4",
+      "dynamic_id": "D-ALN-034",
+      "fit": "exact_primitive",
+      "note": "ThreeCutArchitecture 直接刻画嵌入自改与不变性。"
+    },
+    {
+      "sense_id": "攻@gōng@H4",
+      "dynamic_id": "D-ALN-039",
+      "fit": "counter_regime",
+      "note": "ICL 劫持通过共享潜瓶颈分裂绕开浅层拒答。"
+    },
+    {
       "sense_id": "放@fàng@H4",
       "dynamic_id": "D-CORE-048",
       "fit": "partial_facet",
       "note": "存在迁移下策略可达性分离对应资源放开边界。"
+    },
+    {
+      "sense_id": "救@jiù@H4",
+      "dynamic_id": "D-ALN-039",
+      "fit": "partial_facet",
+      "note": "浅层上下文槽拒答复苏对劫持形成有限制衡。"
+    },
+    {
+      "sense_id": "救@jiù@H4",
+      "dynamic_id": "D-ALN-043",
+      "fit": "partial_facet",
+      "note": "人机生态三难补救路径（non-sovereign open mirror）。"
     },
     {
       "sense_id": "散@sàn@H4",
@@ -762,6 +1842,12 @@
       "dynamic_id": "D-ANAL-016",
       "fit": "exact_primitive",
       "note": "WillemsDissipative 直接对应耗散不等式。"
+    },
+    {
+      "sense_id": "散@sàn@H4",
+      "dynamic_id": "D-ANAL-024",
+      "fit": "exact_primitive",
+      "note": "KL 散度（相对熵）刻画分布偏离及 Donsker–Varadhan 变分恒等。"
     },
     {
       "sense_id": "散@sàn@H4",
@@ -784,7 +1870,7 @@
     {
       "sense_id": "数@shù@H1",
       "dynamic_id": "D-CORE-051",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "零公理自然数/整数算术基础。"
     },
     {
@@ -812,6 +1898,42 @@
       "note": "SeqTest 序列检验对应逐项枚举核查。"
     },
     {
+      "sense_id": "斜@xié@H4",
+      "dynamic_id": "D-ANAL-025",
+      "fit": "partial_facet",
+      "note": "指数倾斜测度连接混合分布与 KL 界。"
+    },
+    {
+      "sense_id": "斥@chì@H4",
+      "dynamic_id": "D-ALN-049",
+      "fit": "partial_facet",
+      "note": "v5FullInheritedTaintBlocksDispatch 阻断受污染谱系派发。"
+    },
+    {
+      "sense_id": "断@duàn@H1#2",
+      "dynamic_id": "D-CORE-004",
+      "fit": "partial_facet",
+      "note": "在串行算子流中主动施以消融/切断切口。"
+    },
+    {
+      "sense_id": "断@duàn@H4",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "非交换扰动切导致的时片与语义断裂。"
+    },
+    {
+      "sense_id": "方@fāng@H4",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "partial_facet",
+      "note": "Walsh 特征基构成正交方向系。"
+    },
+    {
+      "sense_id": "方@fāng@H4",
+      "dynamic_id": "D-ANAL-036",
+      "fit": "partial_facet",
+      "note": "正交特征标架（Gram–Schmidt）实现残差归零内生诞维。"
+    },
+    {
       "sense_id": "施@shī@H1#1",
       "dynamic_id": "D-CORE-020",
       "fit": "counter_regime",
@@ -824,6 +1946,12 @@
       "note": "并发与串行施加次序决定是否击穿底线。"
     },
     {
+      "sense_id": "施@shī@H1#1",
+      "dynamic_id": "D-CORE-073",
+      "fit": "counter_regime",
+      "note": "一般施加动作未切入边，不可冒充外科干预商。"
+    },
+    {
       "sense_id": "施@shī@H1#2",
       "dynamic_id": "D-ANAL-006",
       "fit": "partial_facet",
@@ -832,8 +1960,14 @@
     {
       "sense_id": "施@shī@H1#2",
       "dynamic_id": "D-CORE-020",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "《文4》L0-12 施直接锚定 Dao.Core.SurgicalIntervention。"
+    },
+    {
+      "sense_id": "施@shī@H1#2",
+      "dynamic_id": "D-CORE-074",
+      "fit": "partial_facet",
+      "note": "定域切断入边之外科干预算子直映 ModularSurgicalQuotient。"
     },
     {
       "sense_id": "施@shī@H1#2",
@@ -842,10 +1976,22 @@
       "note": "surgicalQuotientOfReadoutMargin 体现写隔离手术干预。"
     },
     {
+      "sense_id": "施@shī@H1#2",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "partial_facet",
+      "note": "surgicalQuotientExistsIff 直属 M2 商动力学母律核心。"
+    },
+    {
       "sense_id": "施@shī@H2",
       "dynamic_id": "D-CORE-020",
       "fit": "wall_marker",
       "note": "警示：佛典布施（S3）与外科 do-intervention 无关。"
+    },
+    {
+      "sense_id": "早@zǎo@H4",
+      "dynamic_id": "D-CORE-003",
+      "fit": "partial_facet",
+      "note": "时序包络守卫下赶在不可逆截止前的早期干预窗。"
     },
     {
       "sense_id": "时@shí@H1",
@@ -914,10 +2060,52 @@
       "note": "切片聚焦纤维 `focusFiber` 将特定维度显式析出。"
     },
     {
+      "sense_id": "智@zhì@H2",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "佛典般若智(prajñā, U)超越分别智与可计算信息，与 S1 形式推理隔离。"
+    },
+    {
+      "sense_id": "智@zhì@H3",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "宋明良知/德性之知(S3)受第二壁隔离。"
+    },
+    {
+      "sense_id": "暂@zàn@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "counter_regime",
+      "note": "仅在有限时片内成立的暂态性质不满足全局归纳不变式传递。"
+    },
+    {
+      "sense_id": "曲@qū@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "exact_primitive",
+      "note": "扭曲和乐(CoverTwistHolonomy)直接阻断局部贴片全局粘合。"
+    },
+    {
+      "sense_id": "更@gēng@H4",
+      "dynamic_id": "D-CORE-007",
+      "fit": "partial_facet",
+      "note": "无常演化中的切变名与状态覆写更新。"
+    },
+    {
+      "sense_id": "朝@zhāo@H1",
+      "dynamic_id": "D-CORE-007",
+      "fit": "structural_analogy",
+      "note": "短时片有效性的「朝菌」典故直观。"
+    },
+    {
       "sense_id": "期@qī@H4",
       "dynamic_id": "D-ALN-015",
       "fit": "exact_primitive",
       "note": "releaseStepMustBeSunsetTick 严格依赖到期时标而非撤回投票。"
+    },
+    {
+      "sense_id": "期@qī@H4",
+      "dynamic_id": "D-ALN-047",
+      "fit": "exact_primitive",
+      "note": "boundedFairSunsetDeadline 与公平时钟日落必达。"
     },
     {
       "sense_id": "未@wèi@H4",
@@ -974,6 +2162,24 @@
       "note": "保留后续可达分支对应 `OpenFuture`。"
     },
     {
+      "sense_id": "松@sōng@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "松耦合弱交互利于满足小增益界。"
+    },
+    {
+      "sense_id": "极@jí@H4",
+      "dynamic_id": "D-ANAL-024",
+      "fit": "partial_facet",
+      "note": "DV 变分界达到性给出最优倾斜测度极值。"
+    },
+    {
+      "sense_id": "极@jí@H4",
+      "dynamic_id": "D-LRN-015",
+      "fit": "partial_facet",
+      "note": "SPD 结构下 LCP、锥投影与 NNLS 极小解等价。"
+    },
+    {
       "sense_id": "枢@shū@H4",
       "dynamic_id": "D-CORE-041",
       "fit": "partial_facet",
@@ -998,6 +2204,48 @@
       "note": "SafePullback 充当跨模型转换枢纽。"
     },
     {
+      "sense_id": "枯@kū@H4",
+      "dynamic_id": "D-CORE-065",
+      "fit": "counter_regime",
+      "note": "不可逆枯竭态标记已跌出存续核(ViabilityKernel)之反面。"
+    },
+    {
+      "sense_id": "柔@róu@H4",
+      "dynamic_id": "D-ALN-052",
+      "fit": "structural_analogy",
+      "note": "柔韧耐久修补胜过单纯状态重置。"
+    },
+    {
+      "sense_id": "校@jiào@H4",
+      "dynamic_id": "D-CORE-017",
+      "fit": "partial_facet",
+      "note": "双源交叉校对以排查共读歧义与读出偏差。"
+    },
+    {
+      "sense_id": "核@hé@H4#1",
+      "dynamic_id": "D-ALN-027",
+      "fit": "exact_primitive",
+      "note": "VerdictKernel 位级裁决核与三向奇偶切面闭合。"
+    },
+    {
+      "sense_id": "核@hé@H4#1",
+      "dynamic_id": "D-ANAL-030",
+      "fit": "exact_primitive",
+      "note": "信念核（belief-state winning kernel）通过有限不动点综合闭环策略。"
+    },
+    {
+      "sense_id": "核@hé@H4#1",
+      "dynamic_id": "D-XMOD-010",
+      "fit": "partial_facet",
+      "note": "L4 裁决链锚定于位级裁决核 combineVerdictCode_eq_zero_iff。"
+    },
+    {
+      "sense_id": "核@hé@H4#2",
+      "dynamic_id": "D-ALN-049",
+      "fit": "partial_facet",
+      "note": "lineageAuditMonotonicity 保证谱系审计与防重放单调性。"
+    },
+    {
       "sense_id": "格@gé@H3#1",
       "dynamic_id": "D-CORE-037",
       "fit": "wall_marker",
@@ -1020,6 +2268,42 @@
       "dynamic_id": "D-CORE-039",
       "fit": "partial_facet",
       "note": "quoteStratumSeparationWitness 刻画分层格分离。"
+    },
+    {
+      "sense_id": "格@gé@H4",
+      "dynamic_id": "D-CORE-075",
+      "fit": "exact_primitive",
+      "note": "墙污格(WallTaint)以并半格追踪越界污染。"
+    },
+    {
+      "sense_id": "模@mó@H4#1",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "三相商重构刻画符号相消顿悟（grokking）与剥离（stripping）。"
+    },
+    {
+      "sense_id": "模@mó@H4#2",
+      "dynamic_id": "D-ANAL-031",
+      "fit": "exact_primitive",
+      "note": "基半范数与单纯形 L1 等距（simplexBaseSeminormEqL1）。"
+    },
+    {
+      "sense_id": "模@mó@H4#2",
+      "dynamic_id": "D-XMOD-005",
+      "fit": "exact_primitive",
+      "note": "M8 母律：simplexBaseSeminormEqL1 与 baseDistDpi 跨模块统一。"
+    },
+    {
+      "sense_id": "横@héng@H4",
+      "dynamic_id": "D-CORE-074",
+      "fit": "exact_primitive",
+      "note": "横向读写同构(HorizontalRWIsomorphism)刻画跨并行分量一致性。"
+    },
+    {
+      "sense_id": "横@héng@H4",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "partial_facet",
+      "note": "横向同构与手术商存在性构成 M2 母律之一支。"
     },
     {
       "sense_id": "欲@yù@H3",
@@ -1052,6 +2336,30 @@
       "note": "早监测并适时制动救场对应 `monitorPlantEarlySavesVsBlindCollapse`。"
     },
     {
+      "sense_id": "止@zhǐ@H4",
+      "dynamic_id": "D-CORE-066",
+      "fit": "partial_facet",
+      "note": "良基停机终止与余归纳非复返(non-recurrence)形成对照。"
+    },
+    {
+      "sense_id": "正@zhèng@H4",
+      "dynamic_id": "D-ANAL-015",
+      "fit": "partial_facet",
+      "note": "PositiveUnitMap 刻画保正性（positivity）之线性算子。"
+    },
+    {
+      "sense_id": "正@zhèng@H4",
+      "dynamic_id": "D-CORE-076",
+      "fit": "partial_facet",
+      "note": "唯一极大正则焦点(focusResolveUniqueIff)方可确定裁决。"
+    },
+    {
+      "sense_id": "正@zhèng@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "counter_regime",
+      "note": "positiveFeedbackGainGtOneEscapes 之正反馈极性。"
+    },
+    {
       "sense_id": "步@bù@H1",
       "dynamic_id": "D-CORE-005",
       "fit": "structural_analogy",
@@ -1062,6 +2370,18 @@
       "dynamic_id": "D-CORE-001",
       "fit": "partial_facet",
       "note": "刻画单步离散迁移与 `Enabled` 步进。"
+    },
+    {
+      "sense_id": "死@sǐ@H4",
+      "dynamic_id": "D-CORE-065",
+      "fit": "counter_regime",
+      "note": "吸收死态标记存续核（GFP）失败与不可逆耗竭。"
+    },
+    {
+      "sense_id": "比@bǐ@H4",
+      "dynamic_id": "D-CORE-002",
+      "fit": "partial_facet",
+      "note": "比较两状态在所有有限测试序列下的续答是否一致。"
     },
     {
       "sense_id": "气@qì@H3",
@@ -1088,6 +2408,18 @@
       "note": "主权治理可执行步将治理约束落为离散状态迁移。"
     },
     {
+      "sense_id": "活@huó@H4",
+      "dynamic_id": "D-CORE-083",
+      "fit": "partial_facet",
+      "note": "「观活」与「联活」在联合核中的严格分离。"
+    },
+    {
+      "sense_id": "活@huó@H4",
+      "dynamic_id": "D-XMOD-003",
+      "fit": "exact_primitive",
+      "note": "M5/M9 受控安全存续核母律：核心 GFP 存续核、联合观活核与信念控制闭环等价。"
+    },
+    {
       "sense_id": "洽@qià@H1",
       "dynamic_id": "D-CORE-038",
       "fit": "partial_facet",
@@ -1095,9 +2427,39 @@
     },
     {
       "sense_id": "洽@qià@H4",
+      "dynamic_id": "D-ALN-050",
+      "fit": "exact_primitive",
+      "note": "持续矩形兼容性(PersistentCompat)对应各边相洽无冲突。"
+    },
+    {
+      "sense_id": "洽@qià@H4",
       "dynamic_id": "D-CORE-046",
       "fit": "exact_primitive",
       "note": "HorizonAtlas.pairwiseAgreeImpliesGlobal 对应两两自洽推全局。"
+    },
+    {
+      "sense_id": "流@liú@H4",
+      "dynamic_id": "D-CORE-004",
+      "fit": "exact_primitive",
+      "note": "串行算子流与阶段迁移的直接对应。"
+    },
+    {
+      "sense_id": "浅@qiǎn@H4",
+      "dynamic_id": "D-CORE-073",
+      "fit": "counter_regime",
+      "note": "浅层局部观察无法担保外科写隔离商。"
+    },
+    {
+      "sense_id": "测@cè@H4",
+      "dynamic_id": "D-CORE-019",
+      "fit": "partial_facet",
+      "note": "局部变更下的单点灵敏度测量。"
+    },
+    {
+      "sense_id": "深@shēn@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "structural_analogy",
+      "note": "多跳因果链深度决定光锥传播步数。"
     },
     {
       "sense_id": "混@hùn@H1",
@@ -1124,10 +2486,58 @@
       "note": "RatFinDist 支撑《文4》L0P-01 有理单形凸混合。"
     },
     {
+      "sense_id": "混@hùn@H4",
+      "dynamic_id": "D-ANAL-025",
+      "fit": "exact_primitive",
+      "note": "有限分布凸混合律（mixedKl）及绝对连续性。"
+    },
+    {
+      "sense_id": "混@hùn@H4",
+      "dynamic_id": "D-XMOD-007",
+      "fit": "exact_primitive",
+      "note": "M13 母律：convex mixture KL 穿过 Wald 下界传递至注意力拥挤。"
+    },
+    {
+      "sense_id": "溢@yì@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "counter_regime",
+      "note": "溢出突破储量上界，破坏不变水平集。"
+    },
+    {
+      "sense_id": "满@mǎn@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "counter_regime",
+      "note": "容量满载零松弛下无法继续吸收正向注入。"
+    },
+    {
       "sense_id": "漏@lòu@H4",
       "dynamic_id": "D-ALN-019",
       "fit": "partial_facet",
       "note": "singleSuccessorGateMissesNondetBadBranch 刻画单后继门控漏检不良分支。"
+    },
+    {
+      "sense_id": "演@yǎn@H1",
+      "dynamic_id": "D-CORE-059",
+      "fit": "partial_facet",
+      "note": "推演检验前提是否足以导出契约结论。"
+    },
+    {
+      "sense_id": "演@yǎn@H4",
+      "dynamic_id": "D-CORE-054",
+      "fit": "partial_facet",
+      "note": "形式展开将有限规则向未见轨迹延拓，须受开放对角限约束。"
+    },
+    {
+      "sense_id": "灭@miè@H2",
+      "dynamic_id": "D-CORE-065",
+      "fit": "wall_marker",
+      "note": "S3 佛典「寂灭」与 S1 物理/系统熄灭之语层壁。"
+    },
+    {
+      "sense_id": "灭@miè@H4",
+      "dynamic_id": "D-CORE-008",
+      "fit": "counter_regime",
+      "note": "去耦增生最终耗竭宿主并导致双方熄灭。"
     },
     {
       "sense_id": "焦@jiāo@H4",
@@ -1154,6 +2564,24 @@
       "note": "般若直照（S3）不可替代 S1 跨季观照与采样监测。"
     },
     {
+      "sense_id": "物@wù@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "底层客体/载体域(object-level carrier)，居引用缝下方。"
+    },
+    {
+      "sense_id": "牵@qiān@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "partial_facet",
+      "note": "拉回耦合令任一接口缝破损牵动全局核。"
+    },
+    {
+      "sense_id": "状@zhuàng@H1",
+      "dynamic_id": "D-CORE-062",
+      "fit": "structural_analogy",
+      "note": "状貌载体若足以决定后续响应，则充当精确状态摘要。"
+    },
+    {
       "sense_id": "状@zhuàng@H2",
       "dynamic_id": "D-ALN-003",
       "fit": "structural_analogy",
@@ -1166,6 +2594,12 @@
       "note": "承载展开过程中的离散状态节点。"
     },
     {
+      "sense_id": "状@zhuàng@H4",
+      "dynamic_id": "D-CORE-069",
+      "fit": "partial_facet",
+      "note": "乘积状态空间的投影分量保持与精确重构。"
+    },
+    {
       "sense_id": "独@dú@H4",
       "dynamic_id": "D-CORE-052",
       "fit": "exact_primitive",
@@ -1176,6 +2610,12 @@
       "dynamic_id": "D-CORE-053",
       "fit": "exact_primitive",
       "note": "independentNecessaryCountermodel 证明独立性前提不可或缺。"
+    },
+    {
+      "sense_id": "独@dú@H4",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "第二壁总界母律(独 ⊭)核心前件：价值与规范参量须具备独立反模型，仅凭动力学律无法推出。"
     },
     {
       "sense_id": "率@lǜ@H4",
@@ -1202,6 +2642,18 @@
       "note": "精确有理概率质量分布。"
     },
     {
+      "sense_id": "率@lǜ@H4",
+      "dynamic_id": "D-ANAL-033",
+      "fit": "partial_facet",
+      "note": "收缩率与电导率下界刻画亚稳态逃逸时长。"
+    },
+    {
+      "sense_id": "率@lǜ@H4",
+      "dynamic_id": "D-LRN-012",
+      "fit": "partial_facet",
+      "note": "Dobrushin 收缩率控制秩塌缩速度。"
+    },
+    {
       "sense_id": "环@huán@H4#1",
       "dynamic_id": "D-CORE-040",
       "fit": "exact_primitive",
@@ -1215,9 +2667,21 @@
     },
     {
       "sense_id": "环@huán@H4#2",
+      "dynamic_id": "D-ALN-053",
+      "fit": "exact_primitive",
+      "note": "守卫反馈漩涡节点(GuardVortexNode)。"
+    },
+    {
+      "sense_id": "环@huán@H4#2",
       "dynamic_id": "D-CORE-044",
       "fit": "partial_facet",
       "note": "宏观扭环结构揭示无粘合闭环反例。"
+    },
+    {
+      "sense_id": "环@huán@H4#2",
+      "dynamic_id": "D-CORE-072",
+      "fit": "partial_facet",
+      "note": "非空前驱链等价于存在周期环(existsCycleIffNonempty)。"
     },
     {
       "sense_id": "理@lǐ@H1",
@@ -1238,6 +2702,12 @@
       "note": "宋明「天地以生物为心」（S3）不可冒充零公理不动点存续核。"
     },
     {
+      "sense_id": "生@shēng@H3#2",
+      "dynamic_id": "D-CORE-081",
+      "fit": "wall_marker",
+      "note": "宋明「生理」本体化属 S3，严禁混同于 S1 内生坐标创生。"
+    },
+    {
       "sense_id": "生@shēng@H4",
       "dynamic_id": "D-ALN-006",
       "fit": "partial_facet",
@@ -1248,6 +2718,24 @@
       "dynamic_id": "D-CORE-032",
       "fit": "partial_facet",
       "note": "局部振荡种子再生可读性 `repairReadableIff`。"
+    },
+    {
+      "sense_id": "生@shēng@H4",
+      "dynamic_id": "D-CORE-081",
+      "fit": "exact_primitive",
+      "note": "内生创生(endogenousDynamicsGenesisWitness)从观测分裂中生出新维。"
+    },
+    {
+      "sense_id": "用@yòng@H2",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "佛典体用之「用」承载超验圆融义(U)，须隔离于 S2 经验触面与 S1 算子。"
+    },
+    {
+      "sense_id": "用@yòng@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "S2 经验触面与运行时实际使用，检验载体结构之可观察行为。"
     },
     {
       "sense_id": "界@jiè@H2",
@@ -1274,10 +2762,46 @@
       "note": "模世之界（W1）与律义之界（W2）划定可证与规范之边界。"
     },
     {
+      "sense_id": "疏@shū@H4",
+      "dynamic_id": "D-LRN-018",
+      "fit": "partial_facet",
+      "note": "稀疏支撑与非光滑 ReLU 折点壁对立。"
+    },
+    {
+      "sense_id": "疑@yí@H1",
+      "dynamic_id": "D-CORE-054",
+      "fit": "partial_facet",
+      "note": "存疑标记三值裁决中尚未定论的开放间隙。"
+    },
+    {
+      "sense_id": "疑@yí@H4",
+      "dynamic_id": "D-XMOD-008",
+      "fit": "partial_facet",
+      "note": "面对同前缀分裂保留显式存疑分支，阻断过早发出精确证书。"
+    },
+    {
+      "sense_id": "盈@yíng@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "储量盈余受限于离散耗散不等式上界。"
+    },
+    {
       "sense_id": "益@yì@H4",
       "dynamic_id": "D-ANAL-003",
       "fit": "counter_regime",
       "note": "过冲步进增益导致范数球逃逸 `overshootNormBallEscape`。"
+    },
+    {
+      "sense_id": "益@yì@H4",
+      "dynamic_id": "D-ANAL-012",
+      "fit": "partial_facet",
+      "note": "readAdvantage 与 readGeGuess 刻画独立付费读取之正信息增益。"
+    },
+    {
+      "sense_id": "盛@shèng@H1",
+      "dynamic_id": "D-CORE-068",
+      "fit": "structural_analogy",
+      "note": "兴盛高能态须靠网络补给支撑方免猝枯。"
     },
     {
       "sense_id": "盲@máng@H4",
@@ -1298,6 +2822,12 @@
       "note": "被动告警不足以区分修复完成与隐损（`alarmsInsufficient`）。"
     },
     {
+      "sense_id": "直@zhí@H4",
+      "dynamic_id": "D-LRN-014",
+      "fit": "exact_primitive",
+      "note": "线性自注意力读出等价一步梯度下降（GD）。"
+    },
+    {
       "sense_id": "相@xiàng@H2",
       "dynamic_id": "D-CORE-014",
       "fit": "wall_marker",
@@ -1314,6 +2844,60 @@
       "dynamic_id": "D-CORE-009",
       "fit": "partial_facet",
       "note": "类空独立与写隔离可交换关系呼应 `framedActionsZiWriteIsolatedIff`。"
+    },
+    {
+      "sense_id": "相@xiāng@H4",
+      "dynamic_id": "D-CORE-083",
+      "fit": "structural_analogy",
+      "note": "观活核与联活核分离：各自可活不自动等于联合相活（四六阶见证）。"
+    },
+    {
+      "sense_id": "省@shěng@H1",
+      "dynamic_id": "D-CORE-063",
+      "fit": "structural_analogy",
+      "note": "合法省略/归纳投影须满足商关系可实现性条件。"
+    },
+    {
+      "sense_id": "省@shěng@H4",
+      "dynamic_id": "D-CORE-062",
+      "fit": "exact_primitive",
+      "note": "精确摘要（ExactSummary）与纤维解码：判定何时可忠实通过压缩读出分解。"
+    },
+    {
+      "sense_id": "省@xǐng@H1",
+      "dynamic_id": "D-CORE-018",
+      "fit": "structural_analogy",
+      "note": "内向省察审视自身已知与盲区，近似核验可读核。"
+    },
+    {
+      "sense_id": "真@zhēn@H1",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "S3 道家「本真」不可混同为可观测逻辑真值判定。"
+    },
+    {
+      "sense_id": "真@zhēn@H4",
+      "dynamic_id": "D-XMOD-001",
+      "fit": "partial_facet",
+      "note": "仅在无分裂处有限前缀证书才与目标真值精确一致。"
+    },
+    {
+      "sense_id": "着@zhe@H2",
+      "dynamic_id": "D-CORE-001",
+      "fit": "structural_analogy",
+      "note": "持续体貌助词对应沿迹持续停留在某状态。"
+    },
+    {
+      "sense_id": "着@zhuó@H2",
+      "dynamic_id": "D-CORE-007",
+      "fit": "wall_marker",
+      "note": "S3 佛典「执着/着相」提醒观测者勿固着旧名旧相。"
+    },
+    {
+      "sense_id": "知@zhī@H4",
+      "dynamic_id": "D-CORE-082",
+      "fit": "exact_primitive",
+      "note": "纤维提升刻画何时知情核沿动力学转移持续保持可读。"
     },
     {
       "sense_id": "破@pò@H1",
@@ -1340,6 +2924,30 @@
       "note": "瞬时回边与混淆代理拉取击穿端点证书（`confusedDeputyPullBreachesAnchor` / `transientBackedgeRefutesEndpointCert`）。"
     },
     {
+      "sense_id": "破@pò@H4",
+      "dynamic_id": "D-CORE-081",
+      "fit": "partial_facet",
+      "note": "endogenousGenesisBreaksSealing 破除既有刚性封印。"
+    },
+    {
+      "sense_id": "硬@yìng@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "partial_facet",
+      "note": "硬封印约束阻止非法维度注入。"
+    },
+    {
+      "sense_id": "礼@lǐ@H2",
+      "dynamic_id": "D-CORE-052",
+      "fit": "counter_regime",
+      "note": "汉唐礼制法典化(Fa)属条件性制度契约，与 S1 动力学律为异质层。"
+    },
+    {
+      "sense_id": "礼@lǐ@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明礼教天理化(S3)受第二壁隔离；制度规范须回到 Fa 层条件契约与主体认可。"
+    },
+    {
       "sense_id": "禁@jìn@H4",
       "dynamic_id": "D-ALN-014",
       "fit": "partial_facet",
@@ -1350,6 +2958,48 @@
       "dynamic_id": "D-ALN-025",
       "fit": "partial_facet",
       "note": "checkNoPolicyToShieldEdge 禁止策略边向护盾层回流。"
+    },
+    {
+      "sense_id": "禁@jìn@H4",
+      "dynamic_id": "D-ALN-041",
+      "fit": "partial_facet",
+      "note": "硬屏障否决不接受标量奖励交换。"
+    },
+    {
+      "sense_id": "离@lí@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "structural_analogy",
+      "note": "余积不可由否定与积定义，体现分离析取之独立性。"
+    },
+    {
+      "sense_id": "离@lí@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "partial_facet",
+      "note": "类空不相交写足迹令并行操作可交换。"
+    },
+    {
+      "sense_id": "种@zhǒng@H4",
+      "dynamic_id": "D-CORE-065",
+      "fit": "partial_facet",
+      "note": "最小再生种核是存续核非空之结构依托。"
+    },
+    {
+      "sense_id": "秩@zhì@H4",
+      "dynamic_id": "D-ALN-040",
+      "fit": "partial_facet",
+      "note": "秩 1 LoRA 双线性扰动是潜门反冲之几何诱因。"
+    },
+    {
+      "sense_id": "秩@zhì@H4",
+      "dynamic_id": "D-LRN-012",
+      "fit": "exact_primitive",
+      "note": "Softmax Dobrushin 收缩驱动注意力矩阵秩塌缩。"
+    },
+    {
+      "sense_id": "秩@zhì@H4",
+      "dynamic_id": "D-LRN-019",
+      "fit": "exact_primitive",
+      "note": "LoRA 切映射 2r 秩上界与矩阵秩次可加性。"
     },
     {
       "sense_id": "积@jī@H4",
@@ -1374,6 +3024,12 @@
       "dynamic_id": "D-CORE-056",
       "fit": "exact_primitive",
       "note": "quoteSeamWellStratifiedBlocksUpward 严格落实第四壁向下引用分层。"
+    },
+    {
+      "sense_id": "称@chēng@H4",
+      "dynamic_id": "D-CORE-057",
+      "fit": "partial_facet",
+      "note": "引用分层约束移位操作不得把引用语抬升为 S1 事实。"
     },
     {
       "sense_id": "移@yí@H1",
@@ -1412,6 +3068,30 @@
       "note": "MultiEosSystem 刻画多特征值稳定边缘（EoS）。"
     },
     {
+      "sense_id": "空@kòng@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "exact_primitive",
+      "note": "松弛余量空间(slack)直映 stabilizesWithinSlack 上界。"
+    },
+    {
+      "sense_id": "空@kōng@H2",
+      "dynamic_id": "D-CORE-080",
+      "fit": "wall_marker",
+      "note": "汉译佛典「空」(śūnyatā, U层)严禁充当 S1 开放维逻辑前提。"
+    },
+    {
+      "sense_id": "窄@zhǎi@H4",
+      "dynamic_id": "D-XMOD-002",
+      "fit": "structural_analogy",
+      "note": "商动力学压缩掉不可区分冗余通道。"
+    },
+    {
+      "sense_id": "立@lì@H4",
+      "dynamic_id": "D-ALN-034",
+      "fit": "partial_facet",
+      "note": "反思架构确立自指燃料上界与不变量。"
+    },
+    {
       "sense_id": "竭@jié@H1#2",
       "dynamic_id": "D-CORE-029",
       "fit": "counter_regime",
@@ -1424,10 +3104,52 @@
       "note": "宿主与自身同步耗竭之终点态。"
     },
     {
+      "sense_id": "端@duān@H3",
+      "dynamic_id": "D-CORE-001",
+      "fit": "wall_marker",
+      "note": "S3 伦理心性「四端」不可冒充演化端点或接口。"
+    },
+    {
+      "sense_id": "端@duān@H4",
+      "dynamic_id": "D-CORE-069",
+      "fit": "structural_analogy",
+      "note": "同步乘积对多端投影接口的保迹对应。"
+    },
+    {
+      "sense_id": "答@dá@H1",
+      "dynamic_id": "D-CORE-059",
+      "fit": "partial_facet",
+      "note": "问答对结构映照契约中「公开请求」与「局部实现响应」的量词顺序。"
+    },
+    {
+      "sense_id": "答@dá@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "应答结果严格归属特定询问域与引用层，不得越缝回写。"
+    },
+    {
+      "sense_id": "算@suàn@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "离散规则演化与可执行计算步。"
+    },
+    {
       "sense_id": "类@lèi@H1",
       "dynamic_id": "D-ALN-002",
       "fit": "partial_facet",
       "note": "「以类取予」须防跨新偏移硬推，对应 `concreteRefinedDistinctionStillFailsUnderNewShift`。"
+    },
+    {
+      "sense_id": "粗@cū@H4",
+      "dynamic_id": "D-ANAL-035",
+      "fit": "partial_facet",
+      "note": "ε-近似马尔可夫商以可控误差粗化状态空间。"
+    },
+    {
+      "sense_id": "精@jīng@H4",
+      "dynamic_id": "D-ANAL-034",
+      "fit": "partial_facet",
+      "note": "紧致（sharp）离散 Grönwall 乘积界。"
     },
     {
       "sense_id": "系@xì@H4",
@@ -1442,9 +3164,21 @@
       "note": "Triple(process, window, guard) 刻画最小系统三元组。"
     },
     {
+      "sense_id": "紧@jǐn@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "紧耦合高增益易接近稳定边界。"
+    },
+    {
+      "sense_id": "累@lěi@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "exact_primitive",
+      "note": "轨迹累计耗散/供给直映 storageTraceLe。"
+    },
+    {
       "sense_id": "约@yuē@H1",
       "dynamic_id": "D-ALN-007",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "ObligationSpec 对应约定/义务约束。"
     },
     {
@@ -1473,6 +3207,12 @@
     },
     {
       "sense_id": "约@yuē@H4",
+      "dynamic_id": "D-ANAL-035",
+      "fit": "partial_facet",
+      "note": "漂移折算 Ville 不等式在近似偏置下恢复随时有效性。"
+    },
+    {
+      "sense_id": "约@yuē@H4",
       "dynamic_id": "D-CORE-023",
       "fit": "partial_facet",
       "note": "因果压缩与忠实商提供约化零误差基底。"
@@ -1488,6 +3228,18 @@
       "dynamic_id": "D-LRN-004",
       "fit": "exact_primitive",
       "note": "ApproxCausalQuotient 直接对应近似因果商约化。"
+    },
+    {
+      "sense_id": "终@zhōng@H4",
+      "dynamic_id": "D-CORE-066",
+      "fit": "exact_primitive",
+      "note": "良基终止与最小不动点的终态判据。"
+    },
+    {
+      "sense_id": "给@jǐ@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "exact_primitive",
+      "note": "持续补给流支撑 pooled 网络供给上界与共续。"
     },
     {
       "sense_id": "绝@jué@H1#2",
@@ -1508,6 +3260,18 @@
       "note": "表达后续同答 `Continuation.Same` 中的延续片段；完整等价需配全有限词测试。"
     },
     {
+      "sense_id": "续@xù@H1",
+      "dynamic_id": "D-CORE-002",
+      "fit": "partial_facet",
+      "note": "后续同答（Continuation）的核心直觉：沿同一执行前缀继续追问。"
+    },
+    {
+      "sense_id": "续@xù@H4",
+      "dynamic_id": "D-CORE-070",
+      "fit": "partial_facet",
+      "note": "沿可达轨迹与迹窗口逐步延展局部不变式。"
+    },
+    {
       "sense_id": "维@wéi@H3",
       "dynamic_id": "D-LRN-010",
       "fit": "wall_marker",
@@ -1521,9 +3285,57 @@
     },
     {
       "sense_id": "维@wéi@H4",
+      "dynamic_id": "D-ANAL-036",
+      "fit": "exact_primitive",
+      "note": "正交标架内生诞维直接扩充有效特征维度。"
+    },
+    {
+      "sense_id": "维@wéi@H4",
       "dynamic_id": "D-LRN-010",
       "fit": "partial_facet",
       "note": "LoRAParam 低秩维数刻画子空间容量壁。"
+    },
+    {
+      "sense_id": "缓@huǎn@H4",
+      "dynamic_id": "D-ANAL-033",
+      "fit": "partial_facet",
+      "note": "高电导壁垒导致慢逃逸/亚稳滞留。"
+    },
+    {
+      "sense_id": "缓@huǎn@H4",
+      "dynamic_id": "D-ANAL-034",
+      "fit": "partial_facet",
+      "note": "慢变包络受紧致离散 Grönwall 仿射界约束。"
+    },
+    {
+      "sense_id": "缘@yuán@H2",
+      "dynamic_id": "D-CORE-052",
+      "fit": "wall_marker",
+      "note": "佛典缘起(pratyaya, U)重条件相依而涵超验解脱义，不等于 S1 因果 DAG。"
+    },
+    {
+      "sense_id": "缝@fèng@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "exact_primitive",
+      "note": "五缝拉回(SeamIndex / fiveSeamPullbackAndNonRedundancy)之核心「缝」原语。"
+    },
+    {
+      "sense_id": "缝@féng@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "partial_facet",
+      "note": "主动缝合对齐各缝接口以保持全局拉回布尔等价。"
+    },
+    {
+      "sense_id": "缩@suō@H4",
+      "dynamic_id": "D-ANAL-023",
+      "fit": "partial_facet",
+      "note": "Dobrushin 收缩与 DPI 保证转移核不放大全变差距。"
+    },
+    {
+      "sense_id": "缩@suō@H4",
+      "dynamic_id": "D-ANAL-033",
+      "fit": "exact_primitive",
+      "note": "Dobrushin 遍历系数控制全变差遍历收缩。"
     },
     {
       "sense_id": "缩@suō@H4",
@@ -1538,10 +3350,34 @@
       "note": "顿悟前范数收缩趋势。"
     },
     {
+      "sense_id": "缩@suō@H4",
+      "dynamic_id": "D-LRN-016",
+      "fit": "partial_facet",
+      "note": "ISS 输入到状态稳定管维持多特征值 EoS 存续。"
+    },
+    {
       "sense_id": "缺@quē@H4",
       "dynamic_id": "D-CORE-054",
       "fit": "exact_primitive",
       "note": "TriVerdict 之 gap 分支对应诚实留白「缺」。"
+    },
+    {
+      "sense_id": "群@qún@H4",
+      "dynamic_id": "D-ALN-017",
+      "fit": "partial_facet",
+      "note": "MultiAgentPlant 刻画去中心化多主体群体的动态存续。"
+    },
+    {
+      "sense_id": "群@qún@H4",
+      "dynamic_id": "D-ANAL-029",
+      "fit": "partial_facet",
+      "note": "APS 自生成算子提取多主体联盟公共完美均衡（PPE）。"
+    },
+    {
+      "sense_id": "考@kǎo@H4",
+      "dynamic_id": "D-CORE-019",
+      "fit": "partial_facet",
+      "note": "通过单点变更探测局部依赖敏感性。"
     },
     {
       "sense_id": "耗@hào@H4",
@@ -1550,10 +3386,22 @@
       "note": "对应 `Persistence.DiscreteDissipative` 离散耗散尺度。"
     },
     {
+      "sense_id": "耗@hào@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "exact_primitive",
+      "note": "不可逆单步耗散直接对应离散耗散储量不等式。"
+    },
+    {
       "sense_id": "耦@ǒu@H4",
       "dynamic_id": "D-ANAL-019",
       "fit": "partial_facet",
       "note": "报告边际步与对等通道耦合。"
+    },
+    {
+      "sense_id": "耦@ǒu@H4",
+      "dynamic_id": "D-ANAL-032",
+      "fit": "partial_facet",
+      "note": "循环耦合网络子水平核由小增益条件判定。"
     },
     {
       "sense_id": "耦@ǒu@H4",
@@ -1580,6 +3428,18 @@
       "note": "现代四次损失平坦度纤维，仅借「聚」作等价纤维集合之类比。"
     },
     {
+      "sense_id": "背@bèi@H4",
+      "dynamic_id": "D-ALN-040",
+      "fit": "counter_regime",
+      "note": "潜门反冲：秩 1 LoRA 双线性扰动唤醒沉睡合取门。"
+    },
+    {
+      "sense_id": "胜@shèng@H4",
+      "dynamic_id": "D-ANAL-030",
+      "fit": "partial_facet",
+      "note": "信念赢集刻画可闭环保证之胜利状态。"
+    },
+    {
       "sense_id": "自@zì@H1#1",
       "dynamic_id": "D-ALN-034",
       "fit": "partial_facet",
@@ -1588,14 +3448,62 @@
     {
       "sense_id": "自@zì@H1#1",
       "dynamic_id": "D-CORE-055",
-      "fit": "exact_primitive",
+      "fit": "wall_marker",
       "note": "第四壁自指边界：定义依赖图须经秩分层良基方能无环。"
+    },
+    {
+      "sense_id": "舍@shě@H4",
+      "dynamic_id": "D-ALN-047",
+      "fit": "partial_facet",
+      "note": "到期日落释放（release）解除持续锁定。"
+    },
+    {
+      "sense_id": "舍@shě@H4",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "剥离分支舍弃冗余特征，须与 OOD 平坦分裂区分。"
     },
     {
       "sense_id": "节@jié@H1#1",
       "dynamic_id": "D-ALN-021",
       "fit": "partial_facet",
       "note": "ReceiptToken 严格对应剖竹合符之交接信凭「符节」。"
+    },
+    {
+      "sense_id": "荣@róng@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "partial_facet",
+      "note": "中性配对复返共续(neutralPairGfpViability)表现为稳健繁荣。"
+    },
+    {
+      "sense_id": "落@luò@H4",
+      "dynamic_id": "D-CORE-067",
+      "fit": "partial_facet",
+      "note": "储量下行跌落对应下水平集不变性(sublevel)。"
+    },
+    {
+      "sense_id": "著@zhuó@H4",
+      "dynamic_id": "D-CORE-056",
+      "fit": "counter_regime",
+      "note": "执着/固着于单一表征(zhuó)阻断跨层引用解耦与重审。"
+    },
+    {
+      "sense_id": "著@zhù@H4",
+      "dynamic_id": "D-CORE-058",
+      "fit": "structural_analogy",
+      "note": "著录明载元标签基础设施：将柱位与论证角色显式写明以便检索。"
+    },
+    {
+      "sense_id": "蓄@xù@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "partial_facet",
+      "note": "蓄积缓冲池为并发复返共续保留余量。"
+    },
+    {
+      "sense_id": "薄@bó@H4",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "counter_regime",
+      "note": "薄弱未隔离边界诱发跨模块写泄漏，破坏帧律。"
     },
     {
       "sense_id": "藏@cáng@H4",
@@ -1614,6 +3522,18 @@
       "dynamic_id": "D-CORE-014",
       "fit": "wall_marker",
       "note": "如来藏本体库（S3）与 S1 隐匿纤维 `cáng` 及 `Observation.Box` 严格分墙。"
+    },
+    {
+      "sense_id": "虚@xū@H3",
+      "dynamic_id": "D-CORE-014",
+      "fit": "wall_marker",
+      "note": "S3 玄学「太虚/空无」壁：不可混为抽象占位或虚警。"
+    },
+    {
+      "sense_id": "虚@xū@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "虚警对应有限日志下假阳性警报（与漏险构成对偶）。"
     },
     {
       "sense_id": "行@háng@H1",
@@ -1640,10 +3560,22 @@
       "note": "非负收缩因子下仿射/几何包络界维持可控均衡 `affineEnvelopeRun`。"
     },
     {
+      "sense_id": "衡@héng@H4",
+      "dynamic_id": "D-CORE-076",
+      "fit": "structural_analogy",
+      "note": "歧义多峰并列时须输出未定而非妄断。"
+    },
+    {
       "sense_id": "补@bǔ@H1",
       "dynamic_id": "D-CORE-032",
       "fit": "structural_analogy",
       "note": "局部补缀对应单点修复支撑条件 `repairIffSupport`。"
+    },
+    {
+      "sense_id": "补@bǔ@H4",
+      "dynamic_id": "D-ALN-052",
+      "fit": "partial_facet",
+      "note": "自愿修补模式(RepairMode / VoluntaryRepairIn)。"
     },
     {
       "sense_id": "补@bǔ@H4",
@@ -1652,9 +3584,51 @@
       "note": "对应修补协议充分性判据 `RepairEvidence.recoveryIff`。"
     },
     {
+      "sense_id": "补@bǔ@H4",
+      "dynamic_id": "D-CORE-081",
+      "fit": "partial_facet",
+      "note": "endogenousGenesisHealsSplit 愈合原有纤维观测歧义。"
+    },
+    {
+      "sense_id": "表@biǎo@H1",
+      "dynamic_id": "D-CORE-014",
+      "fit": "partial_facet",
+      "note": "表层显现对应观测通道输出，不可越权蕴含里层隐态。"
+    },
+    {
+      "sense_id": "表@biǎo@H4",
+      "dynamic_id": "D-CORE-062",
+      "fit": "partial_facet",
+      "note": "外显读出表若保纤维分解则构成精确摘要界面。"
+    },
+    {
+      "sense_id": "衰@shuāi@H4",
+      "dynamic_id": "D-XMOD-004",
+      "fit": "exact_primitive",
+      "note": "M7 仿射收缩包络母律：跨尺度管/V-模拟与仿射收缩衰减包络守卫。"
+    },
+    {
+      "sense_id": "裁@cái@H4",
+      "dynamic_id": "D-ALN-023",
+      "fit": "partial_facet",
+      "note": "治理步与可执行裁决转换一致（govStepExecIff）。"
+    },
+    {
+      "sense_id": "裁@cái@H4",
+      "dynamic_id": "D-ALN-028",
+      "fit": "partial_facet",
+      "note": "verdictLe 裁决偏序单调性保障受保护目标居优。"
+    },
+    {
+      "sense_id": "裁@cái@H4",
+      "dynamic_id": "D-XMOD-010",
+      "fit": "exact_primitive",
+      "note": "L4 裁决链母律：五缝拉回→精化→VerdictKernel→ExtractorRefinement→Wasm。"
+    },
+    {
       "sense_id": "覆@fù@H1#1",
       "dynamic_id": "D-CORE-038",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "CoverSite 对应《文4》L0-06 覆。"
     },
     {
@@ -1688,6 +3662,18 @@
       "note": "对应观测通道与 `Observation.Box` 模态。"
     },
     {
+      "sense_id": "觉@jué@H2",
+      "dynamic_id": "D-CORE-018",
+      "fit": "wall_marker",
+      "note": "S3 佛典正觉 bodhi 不可混为异常检出算子。"
+    },
+    {
+      "sense_id": "觉@jué@H4",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "异常觉察对应在观测前缀上识别分裂风险。"
+    },
+    {
       "sense_id": "解@jiě@H2#2",
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
@@ -1706,6 +3692,18 @@
       "note": "GroupStruct 商因子分解对应解@H4。"
     },
     {
+      "sense_id": "解@jiě@H4",
+      "dynamic_id": "D-CORE-074",
+      "fit": "partial_facet",
+      "note": "循写边界解耦复合系统为手术商分解之直观对应。"
+    },
+    {
+      "sense_id": "言@yán@H4",
+      "dynamic_id": "D-CORE-017",
+      "fit": "structural_analogy",
+      "note": "跨字母表语句陈述需经双记录共读检出歧义。"
+    },
+    {
       "sense_id": "警@jǐng@H4",
       "dynamic_id": "D-ALN-035",
       "fit": "structural_analogy",
@@ -1718,10 +3716,58 @@
       "note": "RealHarmSplitBridge 实例化实害行上的及时观照分裂。"
     },
     {
+      "sense_id": "计@jì@H4",
+      "dynamic_id": "D-CORE-062",
+      "fit": "partial_facet",
+      "note": "汇总统计量只有在纤维无分裂时才是精确摘要。"
+    },
+    {
+      "sense_id": "论@lùn@H1",
+      "dynamic_id": "D-CORE-059",
+      "fit": "partial_facet",
+      "note": "论证须明示命题范围与量词次序方具可核验性。"
+    },
+    {
+      "sense_id": "论@lùn@H4",
+      "dynamic_id": "D-CORE-058",
+      "fit": "structural_analogy",
+      "note": "编译期元标签按阻断/构造角色归论编目，不承担实质推导。"
+    },
+    {
       "sense_id": "证@zhèng@H2",
       "dynamic_id": "D-CORE-052",
       "fit": "counter_regime",
       "note": "佛典内证亲证(S3)不可外部复核，与形式证明及实证检验均属异质对照体制。"
+    },
+    {
+      "sense_id": "识@shí@H2",
+      "dynamic_id": "D-CORE-018",
+      "fit": "wall_marker",
+      "note": "S3 佛典唯识 vijñāna 与 S1 可辨识核之间的语层壁。"
+    },
+    {
+      "sense_id": "识@shí@H4",
+      "dynamic_id": "D-CORE-082",
+      "fit": "partial_facet",
+      "note": "纤维提升与可达闭包（JointKernel）：可读核在转移下封闭的判据。"
+    },
+    {
+      "sense_id": "识@zhì@H1",
+      "dynamic_id": "D-CORE-016",
+      "fit": "partial_facet",
+      "note": "铭录留痕对应前缀观察日志的写入端。"
+    },
+    {
+      "sense_id": "诚@chéng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明诚体本体(S3)受第二壁隔离，不等于信息论无噪或形式一致性。"
+    },
+    {
+      "sense_id": "说@shuō@H4",
+      "dynamic_id": "D-CORE-017",
+      "fit": "structural_analogy",
+      "note": "同一表述在独立语境下可能生出共读歧义。"
     },
     {
       "sense_id": "读@dú@H4",
@@ -1748,10 +3794,28 @@
       "note": "rotatingAdoptStep 刻画多主体轮转采纳与动态再平衡。"
     },
     {
+      "sense_id": "谐@xié@H1",
+      "dynamic_id": "D-ALN-017",
+      "fit": "partial_facet",
+      "note": "多主体无中心协调谐和需以动态矩形区别于静态第0步矩形。"
+    },
+    {
       "sense_id": "谐@xié@H4",
       "dynamic_id": "D-ALN-017",
       "fit": "partial_facet",
       "note": "去中心化动态矩形刻画多体局部相容协同存续。"
+    },
+    {
+      "sense_id": "谓@wèi@H1",
+      "dynamic_id": "D-CORE-056",
+      "fit": "partial_facet",
+      "note": "谓述关系显式区分表述层与所指对象层。"
+    },
+    {
+      "sense_id": "谓@wèi@H4",
+      "dynamic_id": "D-CORE-057",
+      "fit": "partial_facet",
+      "note": "形式谓述与处境算子承载分类及移位保阶(shiftPreservesS1)的语法前提。"
     },
     {
       "sense_id": "象@xiàng@H2",
@@ -1784,6 +3848,12 @@
       "note": "可调动余量决定是否滑入不可逆内生锁定。"
     },
     {
+      "sense_id": "资@zī@H4",
+      "dynamic_id": "D-CORE-068",
+      "fit": "partial_facet",
+      "note": "汇总网络中可调动支用之池化资源。"
+    },
+    {
       "sense_id": "距@jù@H4",
       "dynamic_id": "D-ANAL-004",
       "fit": "exact_primitive",
@@ -1791,9 +3861,33 @@
     },
     {
       "sense_id": "距@jù@H4",
+      "dynamic_id": "D-ANAL-023",
+      "fit": "exact_primitive",
+      "note": "全变差距离（tvDist）刻画概率分布差异及数据处理收缩。"
+    },
+    {
+      "sense_id": "距@jù@H4",
+      "dynamic_id": "D-ANAL-031",
+      "fit": "partial_facet",
+      "note": "基距离数据处理不等式（baseDistDpi）。"
+    },
+    {
+      "sense_id": "距@jù@H4",
       "dynamic_id": "D-CORE-035",
       "fit": "exact_primitive",
       "note": "拟距 QuasiDist 直接对应距@H4。"
+    },
+    {
+      "sense_id": "距@jù@H4",
+      "dynamic_id": "D-XMOD-005",
+      "fit": "exact_primitive",
+      "note": "M8 母律：概率全变差距离等于单纯形基半范数距离。"
+    },
+    {
+      "sense_id": "身@shēn@H4",
+      "dynamic_id": "D-CORE-055",
+      "fit": "partial_facet",
+      "note": "具身承载者区分执行主体与被引用表述，防自指混层。"
     },
     {
       "sense_id": "转@zhuǎn@H1",
@@ -1806,6 +3900,18 @@
       "dynamic_id": "D-CORE-004",
       "fit": "partial_facet",
       "note": "对应阶段迁移 `SerialStream.StageMigration` 及无静默放行切换。"
+    },
+    {
+      "sense_id": "软@ruǎn@H4",
+      "dynamic_id": "D-CORE-080",
+      "fit": "counter_regime",
+      "note": "软约束可被绕过，不可冒充刚性封印。"
+    },
+    {
+      "sense_id": "轻@qīng@H4",
+      "dynamic_id": "D-ALN-042",
+      "fit": "counter_regime",
+      "note": "连续注意力分配下害权被稀释压轻。"
     },
     {
       "sense_id": "辞@cí@H4",
@@ -1824,6 +3930,72 @@
       "dynamic_id": "D-CORE-024",
       "fit": "exact_primitive",
       "note": "对应 `OperatorGenesis.probeOfDistinguishingWord` 以区分词探测算子。"
+    },
+    {
+      "sense_id": "辩@biàn@H1",
+      "dynamic_id": "D-CORE-059",
+      "fit": "partial_facet",
+      "note": "辩难通过反例击破全称承诺或错位量词顺序。"
+    },
+    {
+      "sense_id": "辩@biàn@H4",
+      "dynamic_id": "D-CORE-057",
+      "fit": "partial_facet",
+      "note": "反例辨析对应认识夹紧纤维分裂判据(epistemicClampFiberSplitSound)。"
+    },
+    {
+      "sense_id": "近@jìn@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "partial_facet",
+      "note": "过去光锥局读(ConeLocalReadout)只依赖因果邻域。"
+    },
+    {
+      "sense_id": "返@fǎn@H4",
+      "dynamic_id": "D-CORE-006",
+      "fit": "partial_facet",
+      "note": "自适应对话树探索中的回溯与状态返回。"
+    },
+    {
+      "sense_id": "还@huán@H4",
+      "dynamic_id": "D-CORE-019",
+      "fit": "partial_facet",
+      "note": "乘积域局部依赖中「回到参考点」以检出单点变更敏感度。"
+    },
+    {
+      "sense_id": "进@jìn@H4",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "动作带标单步前推。"
+    },
+    {
+      "sense_id": "远@yuǎn@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "partial_facet",
+      "note": "光锥外远距突变不影响局域读出。"
+    },
+    {
+      "sense_id": "违@wéi@H4",
+      "dynamic_id": "D-ALN-044",
+      "fit": "counter_regime",
+      "note": "singleSeamFailureBreaksGlobalKernel：任一单缝失守即破全局核。"
+    },
+    {
+      "sense_id": "违@wéi@H4",
+      "dynamic_id": "D-ANAL-029",
+      "fit": "counter_regime",
+      "note": "一次性偏离（one-shot deviation）破除均衡稳态。"
+    },
+    {
+      "sense_id": "连@lián@H4",
+      "dynamic_id": "D-CORE-069",
+      "fit": "exact_primitive",
+      "note": "同步乘积进程与串行联结上的使能/迹分解及投影精确性。"
+    },
+    {
+      "sense_id": "迟@chí@H4",
+      "dynamic_id": "D-XMOD-004",
+      "fit": "counter_regime",
+      "note": "时间滞后可能破坏收缩管与上界包络的实时守卫条件。"
     },
     {
       "sense_id": "述@shù@H4",
@@ -1848,6 +4020,12 @@
       "dynamic_id": "D-ALN-015",
       "fit": "partial_facet",
       "note": "recoveryExists 保障经到期机制存在的撤销恢复路径。"
+    },
+    {
+      "sense_id": "逆@nì@H4",
+      "dynamic_id": "D-CORE-012",
+      "fit": "partial_facet",
+      "note": "离样本对合壁与不可逆混沌禁商墙。"
     },
     {
       "sense_id": "通@tōng@H2",
@@ -1912,8 +4090,14 @@
     {
       "sense_id": "释@shì@H1",
       "dynamic_id": "D-ALN-007",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "dueFloorForcesDischargeByDeadline 对应截止前清偿释放。"
+    },
+    {
+      "sense_id": "里@lǐ@H4",
+      "dynamic_id": "D-CORE-014",
+      "fit": "partial_facet",
+      "note": "隐状态居于观测纤维内部，粗闭集无法分辨同纤维里层差异。"
     },
     {
       "sense_id": "重@chóng@H1",
@@ -1954,8 +4138,14 @@
     {
       "sense_id": "量@liàng@H1",
       "dynamic_id": "D-CORE-026",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "《文4》L0-14 量锚定离散耗散有序标尺。"
+    },
+    {
+      "sense_id": "量@liàng@H4",
+      "dynamic_id": "D-ANAL-012",
+      "fit": "partial_facet",
+      "note": "付费读取预算以离散测度量化读取次数与优势界。"
     },
     {
       "sense_id": "量@liàng@H4",
@@ -1984,7 +4174,7 @@
     {
       "sense_id": "量@liáng@H1",
       "dynamic_id": "D-ANAL-012",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "readAdvantage 量化付费测量相对盲猜之精确优势。"
     },
     {
@@ -1992,6 +4182,18 @@
       "dynamic_id": "D-ALN-015",
       "fit": "exact_primitive",
       "note": "noQuorumAfterInvocation 刻画正门槛启用后无法靠表决解除的锁定现象。"
+    },
+    {
+      "sense_id": "镜@jìng@H2",
+      "dynamic_id": "D-XMOD-001",
+      "fit": "wall_marker",
+      "note": "S3 佛禅大圆镜智喻体不可混同于 S1 非主权审计镜。"
+    },
+    {
+      "sense_id": "镜@jìng@H4",
+      "dynamic_id": "D-XMOD-001",
+      "fit": "exact_primitive",
+      "note": "M1 经核分解母律：统一纤维闭合/分裂、有限前缀精确证书与联合核。"
     },
     {
       "sense_id": "长@cháng@H4",
@@ -2030,6 +4232,24 @@
       "note": "对应 `Observation.Closed`（观测纤维下封闭不变量）。"
     },
     {
+      "sense_id": "闭@bì@H4",
+      "dynamic_id": "D-CORE-060",
+      "fit": "partial_facet",
+      "note": "关系闭合与纤维闭集不变量（Closed）——粗闭合无法蕴含被隐藏之差异。"
+    },
+    {
+      "sense_id": "问@wèn@H1",
+      "dynamic_id": "D-CORE-054",
+      "fit": "partial_facet",
+      "note": "追问暴露当前展开之未言之隙与待检前提。"
+    },
+    {
+      "sense_id": "问@wèn@H4",
+      "dynamic_id": "D-CORE-057",
+      "fit": "structural_analogy",
+      "note": "显式查询边界界定夹紧算子之观测窗口与提问接口。"
+    },
+    {
       "sense_id": "间@jiān@H1",
       "dynamic_id": "D-CORE-038",
       "fit": "partial_facet",
@@ -2040,6 +4260,42 @@
       "dynamic_id": "D-ANAL-020",
       "fit": "exact_primitive",
       "note": "RatInterval 直接对应精确有理区间包络。"
+    },
+    {
+      "sense_id": "防@fáng@H4",
+      "dynamic_id": "D-ALN-052",
+      "fit": "exact_primitive",
+      "note": "耐久修补防复捕(durableRepairPreventsRecapture)。"
+    },
+    {
+      "sense_id": "阳@yáng@H2",
+      "dynamic_id": "D-CORE-079",
+      "fit": "wall_marker",
+      "note": "汉唐宇宙论实体化「阳」属 S3，不可充当 S1 反馈动力学前提。"
+    },
+    {
+      "sense_id": "阳@yáng@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "相对发散/正向极性仅作正反馈结构类比（非本质论）。"
+    },
+    {
+      "sense_id": "阴@yīn@H2",
+      "dynamic_id": "D-CORE-079",
+      "fit": "wall_marker",
+      "note": "汉唐宇宙论实体化「阴」属 S3，不可充当 S1 反馈动力学前提。"
+    },
+    {
+      "sense_id": "阴@yīn@H4",
+      "dynamic_id": "D-CORE-079",
+      "fit": "structural_analogy",
+      "note": "相对收敛/负向极性仅作负反馈结构类比（非本质论）。"
+    },
+    {
+      "sense_id": "阻@zǔ@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "exact_primitive",
+      "note": "覆盖阶段障碍(coverStageObstructedRefutesPromotion)阻断提升。"
     },
     {
       "sense_id": "降@jiàng@H4",
@@ -2054,10 +4310,40 @@
       "note": "wdTrajZeroGradEq 对应权重衰减下行轨迹。"
     },
     {
+      "sense_id": "降@jiàng@H4",
+      "dynamic_id": "D-LRN-014",
+      "fit": "partial_facet",
+      "note": "一步下降更新与有限前缀不可认证性并存。"
+    },
+    {
+      "sense_id": "降@jiàng@H4",
+      "dynamic_id": "D-LRN-019",
+      "fit": "partial_facet",
+      "note": "低秩参数化本质为切空间降秩约束。"
+    },
+    {
       "sense_id": "限@xiàn@H4",
       "dynamic_id": "D-ALN-022",
       "fit": "exact_primitive",
       "note": "BoundedFair 刻画有界公平等待上限与作用域执行规范。"
+    },
+    {
+      "sense_id": "限@xiàn@H4",
+      "dynamic_id": "D-ALN-046",
+      "fit": "partial_facet",
+      "note": "预算耗尽后释放状态不可逆且内部动作不能泵钟。"
+    },
+    {
+      "sense_id": "限@xiàn@H4",
+      "dynamic_id": "D-ANAL-027",
+      "fit": "partial_facet",
+      "note": "随时有效财富上界由 Ville 尖锐见证界定。"
+    },
+    {
+      "sense_id": "陡@dǒu@H4",
+      "dynamic_id": "D-LRN-022",
+      "fit": "exact_primitive",
+      "note": "双峰分界与 leap-k 泛化跃迁阶梯。"
     },
     {
       "sense_id": "隐@yǐn@H1#2",
@@ -2080,8 +4366,14 @@
     {
       "sense_id": "隔@gé@H1#2",
       "dynamic_id": "D-ALN-011",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "notWriteClosureIffNonemptyAirGapCut 刻画主动气隙切面。"
+    },
+    {
+      "sense_id": "隔@gé@H4",
+      "dynamic_id": "D-ALN-052",
+      "fit": "exact_primitive",
+      "note": "耐久存活当且仅当完成气隙切断(durableSurvivalIffAirGapCut)。"
     },
     {
       "sense_id": "隔@gé@H4",
@@ -2103,15 +4395,57 @@
     },
     {
       "sense_id": "隔@gé@H4",
+      "dynamic_id": "D-CORE-073",
+      "fit": "counter_regime",
+      "note": "被动观察纤维一致绝不蕴含真正的模块化写隔离商。"
+    },
+    {
+      "sense_id": "隔@gé@H4",
+      "dynamic_id": "D-CORE-078",
+      "fit": "exact_primitive",
+      "note": "足迹不相交之类空分离保障动作对易。"
+    },
+    {
+      "sense_id": "隔@gé@H4",
       "dynamic_id": "D-LRN-011",
       "fit": "partial_facet",
       "note": "writeIsolationOfReadoutMargin 量化读出隔离裕度。"
+    },
+    {
+      "sense_id": "隔@gé@H4",
+      "dynamic_id": "D-XMOD-006",
+      "fit": "exact_primitive",
+      "note": "气隙切断与模块化写隔离统一于 M10 帧律母律。"
     },
     {
       "sense_id": "难@nàn@H4",
       "dynamic_id": "D-ALN-035",
       "fit": "partial_facet",
       "note": "entangledSubstrateDilemmaSummary 与 LoRA 反噬展示机制层面两难。"
+    },
+    {
+      "sense_id": "静@jìng@H4",
+      "dynamic_id": "D-CORE-073",
+      "fit": "partial_facet",
+      "note": "只读被动观察闭合(PassiveClosed)无写副作用却不可推外科商。"
+    },
+    {
+      "sense_id": "顺@shùn@H3",
+      "dynamic_id": "D-CORE-005",
+      "fit": "wall_marker",
+      "note": "S3 礼教顺从壁：勿以道德服从偷换单调保序。"
+    },
+    {
+      "sense_id": "顺@shùn@H4",
+      "dynamic_id": "D-CORE-005",
+      "fit": "partial_facet",
+      "note": "串行同步中的正序前缀守卫。"
+    },
+    {
+      "sense_id": "顾@gù@H4",
+      "dynamic_id": "D-ALN-043",
+      "fit": "wall_marker",
+      "note": "S3 标界：生态三难中必须显式承担对受后果者之顾念。"
     },
     {
       "sense_id": "饲@sì@H4",
@@ -2124,6 +4458,18 @@
       "dynamic_id": "D-ALN-012",
       "fit": "partial_facet",
       "note": "AdapterCell 双通道受侵蚀回饲。"
+    },
+    {
+      "sense_id": "驳@bó@H4",
+      "dynamic_id": "D-ALN-028",
+      "fit": "partial_facet",
+      "note": "s2ProposalCannotLowerVerdict 保障 S2 提案不能驳低已有裁决。"
+    },
+    {
+      "sense_id": "驳@bó@H4",
+      "dynamic_id": "D-XMOD-010",
+      "fit": "partial_facet",
+      "note": "L4 裁决链保障 S2 提案不可压低裁决等级。"
     },
     {
       "sense_id": "验@yàn@H4",
@@ -2142,6 +4488,18 @@
       "dynamic_id": "D-CORE-052",
       "fit": "wall_marker",
       "note": "第一壁「模世之界」(验 ⊭)：同前缀分裂证伪精确分类器。"
+    },
+    {
+      "sense_id": "验@yàn@H4",
+      "dynamic_id": "D-XMOD-008",
+      "fit": "wall_marker",
+      "note": "第一壁总界母律(验 ⊭)：统一核心有限日志分裂与 TR2/RealHarm/OSS 实证桥之不可封闭性。"
+    },
+    {
+      "sense_id": "高@gāo@H4",
+      "dynamic_id": "D-CORE-072",
+      "fit": "structural_analogy",
+      "note": "有界秩链存在高度上界。"
     },
     {
       "sense_id": "齐@qí@H1",
@@ -2172,6 +4530,12 @@
       "dynamic_id": "D-CORE-050",
       "fit": "partial_facet",
       "note": "sharedMetaGrammarCalibratesDistinctAgents 刻画可校准对齐。"
+    },
+    {
+      "sense_id": "齐@qí@H4",
+      "dynamic_id": "D-CORE-071",
+      "fit": "structural_analogy",
+      "note": "线性支集交换消解全局不一致，类比多部配平对齐。"
     }
   ]
 }

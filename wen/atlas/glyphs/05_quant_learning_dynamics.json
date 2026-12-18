@@ -1618,6 +1618,1556 @@
           "excludes": "现代数学借词，与 H1 维系大绳、H3 四维伦理绝不同义。"
         }
       ]
+    },
+    {
+      "char": "大",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "dà"
+      ],
+      "etymology_h0": "甲骨文象成人正面张臂立形，《说文》「天大，地大，人亦大，象人形」；由人体轮廓引申为尺度、规模与程度之大。",
+      "unifying_core": "尺度偏序上界端（macro / large scale），与「小」构成定量伸缩与多尺度耦合对偶。",
+      "atlas_position": "05簇规模对偶基础字；须区分物理尺度大、数量多与 S3 价值尊大。",
+      "senses": [
+        {
+          "id": "大@dà@H0",
+          "reading": "dà",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "正面张臂成人象形，借表形体宽大、高峻。",
+          "source_hint": "甲骨文「大」；《说文·大部》"
+        },
+        {
+          "id": "大@dà@H1",
+          "reading": "dà",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "尺度、体量或作用域之宏大，与「小」相对（macro scale / coarse level）。",
+          "source_hint": "《庄子·逍遥游》大小之辩"
+        },
+        {
+          "id": "大@dà@H3",
+          "reading": "dà",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "弘大、伟大：宋明道德境界与大人气象评判。",
+          "source_hint": "张载《正蒙》大其心",
+          "excludes": "S3 道德价值尊崇，不可混同为数值上界或范数大。"
+        },
+        {
+          "id": "大@dà@H4",
+          "reading": "dà",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "大尺度/高增益/粗粒度量级（high-beta / large-gain regime）。",
+          "source_hint": "Dao.Learning.AttentionAndICL 高 β 梯度窒息与尺度放大"
+        }
+      ]
+    },
+    {
+      "char": "小",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xiǎo"
+      ],
+      "etymology_h0": "甲骨文象三点微粒散列形，《说文》「物之微也，从八，丨见而分之」；表细碎微小之物。",
+      "unifying_core": "尺度偏序下界端（micro / small-gain），与「大」「巨」对偶，支撑小增益耗散与局部微扰。",
+      "atlas_position": "05簇微扰与小增益基础字；区分定量小增益与 S3 卑小/小人。",
+      "senses": [
+        {
+          "id": "小@xiǎo@H0",
+          "reading": "xiǎo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "微点散列初象，指细微碎屑、量少形狭。",
+          "source_hint": "甲骨文「小」；《说文·小部》"
+        },
+        {
+          "id": "小@xiǎo@H1",
+          "reading": "xiǎo",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "微细尺度与局部扰动（small perturbation / lower scale），与「大」对举。",
+          "source_hint": "《老子》「天下难事必作于易，天下大事必作于细」"
+        },
+        {
+          "id": "小@xiǎo@H3",
+          "reading": "xiǎo",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "卑小、私小（小人）：宋明伦理贬称。",
+          "source_hint": "宋明理学君子小人之辩",
+          "excludes": "S3 伦理贬评，严禁混入小增益定理条件。"
+        },
+        {
+          "id": "小@xiǎo@H4",
+          "reading": "xiǎo",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "小增益/小步长/低阶界（small-gain < 1, small ε approximation）。",
+          "source_hint": "Dao.Analysis.Operational 二次小增益与环网耗散"
+        }
+      ]
+    },
+    {
+      "char": "多",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "duō"
+      ],
+      "etymology_h0": "甲骨文从二夕（肉）并置，《说文》「重也，从重夕」；重迭累积而显其众。",
+      "unifying_core": "基数与重数之众（multiplicity / many），区别于连续尺度「大」。",
+      "atlas_position": "05簇基数/多特征值/多模态维度字；与「少(shǎo)」对偶。",
+      "senses": [
+        {
+          "id": "多@duō@H0",
+          "reading": "duō",
+          "era": "H0",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "重肉并列之初象，指数量重迭丰多。",
+          "source_hint": "甲骨文「多」；《说文·多部》"
+        },
+        {
+          "id": "多@duō@H1",
+          "reading": "duō",
+          "era": "H1",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "众、屡、基数多（plural / multi-agent / multi-mode），与「少」对偶。",
+          "source_hint": "《孙子兵法》「多算胜，少算不胜」"
+        },
+        {
+          "id": "多@duō@H4",
+          "reading": "duō",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "多特征值/多模态/多项混合（multi-eigenvalue / mixture / superposition）。",
+          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Analysis.Probability.mixedKl"
+        }
+      ]
+    },
+    {
+      "char": "少",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "shǎo",
+        "shào"
+      ],
+      "etymology_h0": "甲骨文从「小」加一点指微减，《说文》「不多也，从小丿声」；由数量不多（shǎo）另读 shào 指年幼/副职。",
+      "unifying_core": "异读分流：shǎo 为基数稀缺与低秩下界（few / scarce / sparse），shào 为年少/次位。",
+      "atlas_position": "必选多音破音字：少@shǎo（数量少/低秩）vs 少@shào（年少/副贰）。",
+      "senses": [
+        {
+          "id": "少@shǎo@H0",
+          "reading": "shǎo",
+          "era": "H0",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "小上添撇，象细碎减余之不多形。",
+          "source_hint": "甲骨文「少」；《说文·小部》"
+        },
+        {
+          "id": "少@shǎo@H1",
+          "reading": "shǎo",
+          "era": "H1",
+          "slot": "quantifier",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数量寡、资源稀、样本不足（few / scarce / minority），与「多」对偶。",
+          "source_hint": "《孟子》「寡助之至」；《孙子》「少算不胜」"
+        },
+        {
+          "id": "少@shào@H1",
+          "reading": "shào",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "年幼、年轻、副贰（shào：少年/少傅）。",
+          "source_hint": "《论语》「少之时，血气未定」",
+          "excludes": "与数量基数少（shǎo）读音与语义域完全分立。"
+        },
+        {
+          "id": "少@shǎo@H4",
+          "reading": "shǎo",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "少样本/低秩欠定/稀缺预算（low-rank / few-shot / small budget）。",
+          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Analysis.Synthesis"
+        }
+      ]
+    },
+    {
+      "char": "轻",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "qīng"
+      ],
+      "etymology_h0": "从车巠声，《说文》「轻车也」；本指轻便战车，引申为分量小、扰动微、代价低。",
+      "unifying_core": "权重/惯性/扰动之低幅端，与「重(zhòng)」对偶。",
+      "atlas_position": "05簇权重与扰动幅值字；区分物理轻重与 S3 轻慢道德评判。",
+      "senses": [
+        {
+          "id": "轻@qīng@H0",
+          "reading": "qīng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "轻便战车（輕車），行捷而载轻。",
+          "source_hint": "《说文·车部》「轻车也」"
+        },
+        {
+          "id": "轻@qīng@H1",
+          "reading": "qīng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "重量小、权重低、负荷轻，与「重」对举。",
+          "source_hint": "《吕氏春秋》权衡轻重"
+        },
+        {
+          "id": "轻@qīng@H3",
+          "reading": "qīng",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "轻浮、轻慢：宋明德行与言行稳重度评判。",
+          "source_hint": "宋明家训「轻佻」",
+          "excludes": "S3 人格评价，不映射权重数值。"
+        },
+        {
+          "id": "轻@qīng@H4",
+          "reading": "qīng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "低权重/轻量扰动/弱衰减（low-weight / lightweight perturbation）。",
+          "source_hint": "Dao.Alignment.Mechanistic 注意力拥挤中害槽权重衰减"
+        }
+      ]
+    },
+    {
+      "char": "缓",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "huǎn"
+      ],
+      "etymology_h0": "从糸爰声，《说文》「绰也」；丝绳宽舒不紧，引申为速率慢、弛缓、双时间尺度中之慢变。",
+      "unifying_core": "低速率/慢时间尺度演化端（slow timescale / relaxed rate），与「急」对偶。",
+      "atlas_position": "05簇双时间尺度解耦与松弛速率核心字。",
+      "senses": [
+        {
+          "id": "缓@huǎn@H0",
+          "reading": "huǎn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丝绳宽裕舒展、不紧绷之初象。",
+          "source_hint": "《说文·糸部》「绰也」"
+        },
+        {
+          "id": "缓@huǎn@H1",
+          "reading": "huǎn",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "步调迟缓、延缓缓冲、松弛压力，与「急」对偶。",
+          "source_hint": "《孟子》「民事不可缓也」"
+        },
+        {
+          "id": "缓@huǎn@H4",
+          "reading": "huǎn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "慢时间尺度/亚稳滞留/缓变漂移（slow timescale / metastable / slow drift）。",
+          "source_hint": "Dao.Analysis.Dynamics 双时间尺度解耦与亚稳逃逸"
+        }
+      ]
+    },
+    {
+      "char": "急",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "从心及声，《说文》「褊也」；迫切促狭，引申为速率高、峭峻、紧急触发。",
+      "unifying_core": "高速率/快时间尺度/陡急变动端（fast timescale / steep rate / urgent trigger）。",
+      "atlas_position": "05簇快变/急跃/硬化逃逸与紧迫性字；与「缓」对偶。",
+      "senses": [
+        {
+          "id": "急@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心气迫狭急促之初象。",
+          "source_hint": "《说文·心部》「褊也」"
+        },
+        {
+          "id": "急@jí@H1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迅捷猛烈、情势紧迫（urgent / rapid），与「缓」对举。",
+          "source_hint": "《孙子兵法》「其疾如风」；《战国策》告急"
+        },
+        {
+          "id": "急@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "快时间尺度/急变峭升/高速率硬化（fast timescale / rapid hardening / sharp transition）。",
+          "source_hint": "Dao.Analysis.Dynamics 双时间尺度；Dao.Learning.MultiEigenvalueEoS 硬化逃逸"
+        }
+      ]
+    },
+    {
+      "char": "精",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "jīng"
+      ],
+      "etymology_h0": "从米青声，《说文》「择也」；舂米反复筛选取其粹白细者，引申为精细分辨率与纯化。",
+      "unifying_core": "高分辨率/精细粒度端（fine-grained / high-precision / purified），与「粗」对偶。",
+      "atlas_position": "05簇精度与粗细粒度对偶字；须剥离 H2/H3 精气/精魂玄学义。",
+      "senses": [
+        {
+          "id": "精@jīng@H0",
+          "reading": "jīng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "择米去糠得粹白细米之初象。",
+          "source_hint": "《说文·米部》「择也」"
+        },
+        {
+          "id": "精@jīng@H1",
+          "reading": "jīng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "细密纯净、分辨精准（fine / refined），与「粗」对举。",
+          "source_hint": "《管子》精择；《墨经》明辨"
+        },
+        {
+          "id": "精@jīng@H2",
+          "reading": "jīng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "精气、精魂、精怪：汉唐道教与气论形上实体。",
+          "source_hint": "《淮南子》《黄帝内经》精气神",
+          "excludes": "S3/U 形上气论义，严禁混同为计算精度或细化商。"
+        },
+        {
+          "id": "精@jīng@H4",
+          "reading": "jīng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "精确提升/细化分辨率（sharp bound / high precision / exact refinement）。",
+          "source_hint": "Dao.Analysis.Dynamics 紧致离散 Grönwall 界；Dao.Analysis.QuantitativeLift"
+        }
+      ]
+    },
+    {
+      "char": "粗",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "cū"
+      ],
+      "etymology_h0": "从米且声，《说文》「疏也」；未精舂之糙米颗粒大而稀疏，引申为粗粒度、近似与疏略。",
+      "unifying_core": "低分辨率/粗粒度商端（coarse-grained / approximate），与「精」对偶。",
+      "atlas_position": "05簇粗化与近似商字；区分定量粗粒度与 S3 粗鄙。",
+      "senses": [
+        {
+          "id": "粗@cū@H0",
+          "reading": "cū",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "糙米未精舂、颗粒粗疏之初象。",
+          "source_hint": "《说文·米部》「疏也」"
+        },
+        {
+          "id": "粗@cū@H1",
+          "reading": "cū",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "概略不细、粗大简括（coarse / rough），与「精」对举。",
+          "source_hint": "《荀子》《庄子》粗精之辨"
+        },
+        {
+          "id": "粗@cū@H3",
+          "reading": "cū",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "粗鄙、粗心：宋明修养与气质评判。",
+          "source_hint": "宋明语录戒粗心",
+          "excludes": "S3 气质评价，不可混为粗粒商或近似误差。"
+        },
+        {
+          "id": "粗@cū@H4",
+          "reading": "cū",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "粗粒度/近似商/低度粗检（coarse quotient / ε-approx / rough bound）。",
+          "source_hint": "Dao.Analysis.QuantitativeLift ε-近似商"
+        }
+      ]
+    },
+    {
+      "char": "密",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "mì"
+      ],
+      "etymology_h0": "从山宓声，《说文》「山如堂者」；山围闭塞无隙，引申为致密、紧排、严密无漏与隐秘。",
+      "unifying_core": "高密度/无隙闭合端（dense / tight / airtight），与「疏」对偶。",
+      "atlas_position": "05簇密度、紧致覆盖与不相干干涉（拥挤）字。",
+      "senses": [
+        {
+          "id": "密@mì@H0",
+          "reading": "mì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "群山环抱形如深堂，闭塞而少隙缝。",
+          "source_hint": "《说文·山部》「山如堂者」"
+        },
+        {
+          "id": "密@mì@H1",
+          "reading": "mì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "紧密无间、排布稠密、周密无漏（dense / tight），与「疏」对举。",
+          "source_hint": "《周易·系辞》「几事不密则害成」"
+        },
+        {
+          "id": "密@mì@H4",
+          "reading": "mì",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高密度/相干拥挤/紧致界（dense packing / coherent dictionary crowding）。",
+          "source_hint": "Dao.Learning.SuperpositionAndLoRA Welch 相干字典干涉"
+        }
+      ]
+    },
+    {
+      "char": "疏",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "shū"
+      ],
+      "etymology_h0": "从疋从㐬，《说文》「通也」；疏导壅塞使成间隙流通，引申为稀疏、离散、远隔与奏疏。",
+      "unifying_core": "低密度/有隙可通端（sparse / separated / channel-clearing），与「密」对偶。",
+      "atlas_position": "05簇稀疏性、间隔分离与疏导流通字。",
+      "senses": [
+        {
+          "id": "疏@shū@H0",
+          "reading": "shū",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "剖通水脉、去除壅塞使间隙畅通之初象。",
+          "source_hint": "《说文·疋部》「通也」"
+        },
+        {
+          "id": "疏@shū@H1",
+          "reading": "shū",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "稀疏、间隔大、不稠密；亦作疏导（sparse / clear），与「密」对举。",
+          "source_hint": "《老子》「天网恢恢，疏而不失」"
+        },
+        {
+          "id": "疏@shū@H2",
+          "reading": "shū",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "奏疏、注疏：汉唐公文与经学阐释文体。",
+          "source_hint": "汉唐「上疏」「义疏」",
+          "excludes": "文体名词，不入稀疏/密度数学槽。"
+        },
+        {
+          "id": "疏@shū@H4",
+          "reading": "shū",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "稀疏表示/低非零元/低耦合分布（sparse support / low density）。",
+          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Learning.CompressionAndGrokking"
+        }
+      ]
+    },
+    {
+      "char": "均",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "jūn"
+      ],
+      "etymology_h0": "从土匀声，《说文》「平遍也」；制陶转轮（钧）使泥坯厚薄均匀周遍，引申为均值、均平与等权。",
+      "unifying_core": "均匀分布/等权平均（uniform / balanced average），须防将均等混同为公平（S3）。",
+      "atlas_position": "05簇均值、均匀分布与等距标架字；与「偏」对偶。",
+      "senses": [
+        {
+          "id": "均@jūn@H0",
+          "reading": "jūn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "陶轮匀泥、厚薄周遍相等之初象。",
+          "source_hint": "《说文·土部》「平遍也」"
+        },
+        {
+          "id": "均@jūn@H1",
+          "reading": "jūn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "匀称、等量、无偏颇分配（even / equal share）。",
+          "source_hint": "《论语》「不患寡而患不均」（政治规范混用边界）"
+        },
+        {
+          "id": "均@jūn@H3",
+          "reading": "jūn",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "均平天下：宋明政治公平与道义理想。",
+          "source_hint": "宋明均田均赋义理化",
+          "excludes": "S3 公平规范，不可仅由均值相等推出。"
+        },
+        {
+          "id": "均@jūn@H4",
+          "reading": "jūn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "均匀/均值/等权凸混合（uniform distribution / mean / equal mixture）。",
+          "source_hint": "Dao.Analysis.Probability 凸混合律与 Dobrushin 均化"
+        }
+      ]
+    },
+    {
+      "char": "平",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "píng"
+      ],
+      "etymology_h0": "《说文》「语平舒也，从亏从八」；亦象水面平整无波，引申为平坦、平衡、平坦极小与公平。",
+      "unifying_core": "零斜率/水平稳态/平坦区域（flat / balanced），注意区分局部平坦与 OOD 纤维分裂壁！",
+      "atlas_position": "05簇平坦性、平衡态与均平字；关键警惕「平坦即泛化」混用。",
+      "senses": [
+        {
+          "id": "平@píng@H0",
+          "reading": "píng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "气舒而平、水面无高低起伏之初象。",
+          "source_hint": "《说文·亏部》「语平舒也」"
+        },
+        {
+          "id": "平@píng@H1",
+          "reading": "píng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "平坦、持平、平衡无偏斜（flat / level / balanced），与「陡」「斜」对举。",
+          "source_hint": "《礼记》平权衡；《尚书》平章"
+        },
+        {
+          "id": "平@píng@H3",
+          "reading": "píng",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "平天下、心平气和：宋明伦理治平理想。",
+          "source_hint": "《大学》「治国平天下」",
+          "excludes": "S3 政治伦理理想，不映射曲率平坦。"
+        },
+        {
+          "id": "平@píng@H4",
+          "reading": "píng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "平坦极小/零梯度/均衡面（flatness / zero linear gradient / stationary）；警惕 OOD 平坦纤维分裂。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking OOD flatness fiber-split wall"
+        }
+      ]
+    },
+    {
+      "char": "陡",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "dǒu"
+      ],
+      "etymology_h0": "从阜走声，《广雅》「峻也」；山崖直立峻峭，引申为高梯度、急跃升与双峰分界。",
+      "unifying_core": "高斜率/峻峭跃迁面（steep / sharp jump），与「平」「缓」对偶。",
+      "atlas_position": "05簇陡峭梯度、双峰分界与跃迁阶梯字。",
+      "senses": [
+        {
+          "id": "陡@dǒu@H0",
+          "reading": "dǒu",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "山阜陡绝峻立、不可缓登之象。",
+          "source_hint": "《广雅》「陡，峻也」；阜部地形词"
+        },
+        {
+          "id": "陡@dǒu@H2",
+          "reading": "dǒu",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "骤然峻立、忽地骤变（precipitous / abrupt）。",
+          "source_hint": "唐宋诗文「陡觉」「陡峭」"
+        },
+        {
+          "id": "陡@dǒu@H4",
+          "reading": "dǒu",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高曲率/陡峭跃迁/阶梯分界（steep gradient / bimodal separatrix / sharp staircase）。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking 双峰分界与跃迁阶梯"
+        }
+      ]
+    },
+    {
+      "char": "直",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhí"
+      ],
+      "etymology_h0": "甲骨文从十（或垂线）目上，以目沿垂线正视，《说文》「正见也」；引申为笔直、线性与正直。",
+      "unifying_core": "零弯曲/线性沿径/正交直行（linear / straight / direct），与「斜」「曲」相对。",
+      "atlas_position": "05簇线性度与直接映射字；须区分几何线性与 S3 正直德性。",
+      "senses": [
+        {
+          "id": "直@zhí@H0",
+          "reading": "zhí",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "目视垂线正对无曲，表视准正见。",
+          "source_hint": "甲骨文「直」；《说文·乚部》「正见也」"
+        },
+        {
+          "id": "直@zhí@H1",
+          "reading": "zhí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "不曲折、直贯而行（straight / direct），亦指直接观测无中介。",
+          "source_hint": "《墨经》「直，参也」"
+        },
+        {
+          "id": "直@zhí@H3",
+          "reading": "zhí",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "刚直、正直、直道而行：宋明德行品格。",
+          "source_hint": "《论语》「直道」宋明理学家注",
+          "excludes": "S3 道德品格，不可混入线性算子或一步梯度等价。"
+        },
+        {
+          "id": "直@zhí@H4",
+          "reading": "zhí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "线性/直线/直切空间（linear / tangent line / direct readout）。",
+          "source_hint": "Dao.Learning.AttentionAndICL 线性注意力等价一步 GD"
+        }
+      ]
+    },
+    {
+      "char": "斜",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xié"
+      ],
+      "etymology_h0": "从斗余声，《说文》「抒也」；本以斗斜舀谷物，引申为倾斜、偏角与非正交。",
+      "unifying_core": "偏离正轴/有非零夹角或斜率（skew / oblique / slope），与「直」「平」相对。",
+      "atlas_position": "05簇斜率、偏角与非正交干涉字。",
+      "senses": [
+        {
+          "id": "斜@xié@H0",
+          "reading": "xié",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "斜持斗器舀抒米谷之初象。",
+          "source_hint": "《说文·斗部》「抒也」"
+        },
+        {
+          "id": "斜@xié@H1",
+          "reading": "xié",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "倾侧、不正、偏离水平或垂线（slanted / oblique）。",
+          "source_hint": "《史记》《楚辞》斜倚倾侧"
+        },
+        {
+          "id": "斜@xié@H4",
+          "reading": "xié",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "斜率/非正交夹角/偏斜梯度（slope / non-orthogonal / tilted measure）。",
+          "source_hint": "Dao.Analysis.Probability 指数倾斜（exponential tilting）；Dao.Learning.SuperpositionAndLoRA"
+        }
+      ]
+    },
+    {
+      "char": "方",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "fāng"
+      ],
+      "etymology_h0": "甲骨文象并舟形，《说文》「并船也」；借表四隅方正、矩形约束、方向与方法（方剂/方略）。",
+      "unifying_core": "正交方正/矩形乘积/方向约束（orthogonal / rectangular / method），与「圆」对偶。",
+      "atlas_position": "05簇正交标架、矩形兼容性与方向字；区分几何正交与 S3 道德方正。",
+      "senses": [
+        {
+          "id": "方@fāng@H0",
+          "reading": "fāng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "两舟相并之初象，齐头并进。",
+          "source_hint": "甲骨文「方」；《说文·方部》「并船也」"
+        },
+        {
+          "id": "方@fāng@H1",
+          "reading": "fāng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "方形、正交直隅、方向与方法（square / orthogonal / direction / method）。",
+          "source_hint": "《墨经》「方，柱隅四讙也」；《孟子》规矩方圆"
+        },
+        {
+          "id": "方@fāng@H3",
+          "reading": "fāng",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "方正、端方：宋明操守品格评价。",
+          "source_hint": "宋明「行义方正」",
+          "excludes": "S3 道德端方，不可混同为正交向量或矩形域。"
+        },
+        {
+          "id": "方@fāng@H4",
+          "reading": "fāng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "正交标架/矩形域/乘积约束（orthonormal frame / rectangular compatibility）。",
+          "source_hint": "Dao.Analysis.QuantitativeLift 正交标架内生诞维"
+        }
+      ]
+    },
+    {
+      "char": "圆",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "yuán"
+      ],
+      "etymology_h0": "从囗员声，《说文》「圜全也」；周匝完满无角，引申为圆形、循环周期与完备圆融。",
+      "unifying_core": "无棱闭合/周期环群/各向同性球面（round / cyclic / isotropic），与「方」对偶。",
+      "atlas_position": "05簇圆环/模群/相位与圆融混用警戒字；警惕 H2/H3 圆融玄谈。",
+      "senses": [
+        {
+          "id": "圆@yuán@H0",
+          "reading": "yuán",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "周匝合围、无棱角之圆器初象。",
+          "source_hint": "《说文·囗部》「圜全也」"
+        },
+        {
+          "id": "圆@yuán@H1",
+          "reading": "yuán",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "圆形、一中同长、周转闭合（circle / cyclic symmetry），与「方」对举。",
+          "source_hint": "《墨经》「圜，一中同长也」"
+        },
+        {
+          "id": "圆@yuán@H2",
+          "reading": "yuán",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "圆融、圆满、圆觉：佛典无碍自足之玄理。",
+          "source_hint": "天台/华严「圆融无碍」",
+          "excludes": "S3/U 宗教玄学完满义，严禁混为循环群或模运算。"
+        },
+        {
+          "id": "圆@yuán@H4",
+          "reading": "yuán",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "模环/周期相位/单纯形球界（cyclic / spherical frame / modular wrap）。",
+          "source_hint": "Dao.Learning.SuperpositionAndLoRA Welch 球面干涉"
+        }
+      ]
+    },
+    {
+      "char": "极",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "从木亟声，《说文》「栋也」；屋脊最高之栋梁中木，引申为顶点、边界端点、极限与形上太极。",
+      "unifying_core": "偏序或拓扑之端点/极值/极限（extremum / limit / pole）；严防 H0 屋栋 → H3 太极 → H4 极限混同！",
+      "atlas_position": "05簇高危跨代星字：H0 栋梁 → H1 至端 → H3 太极本体（S3）→ H4 极值/极限（S1）。",
+      "senses": [
+        {
+          "id": "极@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "屋脊最高之中梁（栋极），定屋构之顶。",
+          "source_hint": "《说文·木部》「栋也」"
+        },
+        {
+          "id": "极@jí@H1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "至端、顶点、边界极限处（utmost bound / pole）。",
+          "source_hint": "《庄子》《周礼》四极、建极"
+        },
+        {
+          "id": "极@jí@H3",
+          "reading": "jí",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "太极/无极：宋明宇宙生成与本体论终极本原。",
+          "source_hint": "周敦颐《太极图说》",
+          "excludes": "S3 本体论概念，严禁混同为数学极值（extremum）或极限（limit）。"
+        },
+        {
+          "id": "极@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "极限/极大极小/极点（limit / extremum / argmin-argmax / fixed-point extreme）。",
+          "source_hint": "Dao.Analysis.Operational Welch 下界与极值达到；Dao.Analysis.Probability DV 达到性"
+        }
+      ]
+    },
+    {
+      "char": "值",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhí"
+      ],
+      "etymology_h0": "从人直声，《说文》「措也」；当值面对、彼此相当，引申为物价等值与现代函数/特征/代理取值。",
+      "unifying_core": "映射输出与对价尺度（value / reading / eigenvalue）；警惕经济价格、道德价值（S3）与数学取值（S1）三层混同！",
+      "atlas_position": "05簇高危跨代星字：H0 当值/措 → H1 等价/遭遇 → H3 道德价值 → H4 数值/特征值/代理值。",
+      "senses": [
+        {
+          "id": "值@zhí@H0",
+          "reading": "zhí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人正对相逢、当值承接之初象。",
+          "source_hint": "《说文·人部》「措也」"
+        },
+        {
+          "id": "值@zhí@H1",
+          "reading": "zhí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "适逢、相当、抵价相等（meet / match / equivalent price）。",
+          "source_hint": "《史记》《汉书》直/值钱相当"
+        },
+        {
+          "id": "值@zhí@H3",
+          "reading": "zhí",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "价值/德值/值得：涉及「何为善」「谁承担代价」之规范评价。",
+          "source_hint": "现代借「值」译 Axiological value",
+          "excludes": "S3 规范价值不可由标量函数值（scalar proxy value）独自推出（独 ⊭）。"
+        },
+        {
+          "id": "值@zhí@H4",
+          "reading": "zhí",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数值/特征值/风险敏感值（value / eigenvalue / risk-sensitive value）。",
+          "source_hint": "Dao.Analysis.Probability DV 与风险敏感值；Dao.Learning.MultiEigenvalueEoS"
+        }
+      ]
+    },
+    {
+      "char": "核",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "hé",
+        "hú"
+      ],
+      "etymology_h0": "从木亥声，《说文》「蛮夷以木皮为箧，状如籢尊」（实通「覈」果核/考实）；果中坚核（hú）与核心/核验（hé）分流。",
+      "unifying_core": "异读兼高危跨代字：hú 指果核实物，hé 指核心结构（kernel/core）、核验（audit）与现代原子核。",
+      "atlas_position": "05簇关键数学/对齐星字：诚实区分 H0 果核 → H1 考实核验 → H4 不动点核/裁决核/信念核。",
+      "senses": [
+        {
+          "id": "核@hú@H0",
+          "reading": "hú",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "果中坚硬之核仁（实本「蔜/核」俗读 hú）。",
+          "source_hint": "《礼记》果核；汉代口语保留 hú 读"
+        },
+        {
+          "id": "核@hé@H1",
+          "reading": "hé",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "考实、查验、核对名实（通「覈」：audit / verify）。",
+          "source_hint": "《汉书》「综核名实」承先秦法名传统"
+        },
+        {
+          "id": "核@hé@H4#1",
+          "reading": "hé",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数学与对齐之「核」（kernel）：存续核、信念核、联合核、裁决核（VerdictKernel）。",
+          "source_hint": "Dao.Analysis.Synthesis 信念核；Dao.Alignment.VerdictKernel"
+        },
+        {
+          "id": "核@hé@H4#2",
+          "reading": "hé",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "核验/核算/核查（check / verify / replay audit）。",
+          "source_hint": "Dao.Alignment.SovereignGovernance lineageAuditMonotonicity"
+        }
+      ]
+    },
+    {
+      "char": "层",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "céng"
+      ],
+      "etymology_h0": "从尸曾声，《说文》「重屋也」；楼阁重迭架起，引申为层次、网络层与论域阶层（Four-Wall）。",
+      "unifying_core": "有序堆叠与抽象阶层（layer / rank / stratum），严防跨层平铺混同。",
+      "atlas_position": "05簇层次结构与双层感应头/分阶（Rank）字。",
+      "senses": [
+        {
+          "id": "层@céng@H0",
+          "reading": "céng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "重迭架起之楼屋（層）。",
+          "source_hint": "《说文·尸部》「重屋也」"
+        },
+        {
+          "id": "层@céng@H1",
+          "reading": "céng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "重迭次序、级层、层次（tiered layer / level）。",
+          "source_hint": "《楚辞》《吕氏春秋》重层累叠"
+        },
+        {
+          "id": "层@céng@H4",
+          "reading": "céng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "神经网络层/双层感应头/抽象阶层（layer / 2-layer induction head / Rank）。",
+          "source_hint": "Dao.Learning.AttentionAndICL 双层归纳复制头；Dao.Alignment.VerifiedVerdictWasmScalars"
+        }
+      ]
+    },
+    {
+      "char": "模",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "mó",
+        "mú"
+      ],
+      "etymology_h0": "从木莫声，《说文》「法也」；铸器之木范母模（mú），引申为规范范型（mó）与现代数学/AI 模型、模运算。",
+      "unifying_core": "异读兼高危跨代字：mú 为实物铸模，mó 为范式/数学模型（Model）/范数/同余模（mod）；严防将「模型内证」混同「现实世界」（模世之界）。",
+      "atlas_position": "05簇高危跨代星字：H0 木范 → H1 法模 → H4 模型（World/Model）/范数/模群。",
+      "senses": [
+        {
+          "id": "模@mú@H0",
+          "reading": "mú",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "铸器所用木制母范模具（mú）。",
+          "source_hint": "《说文·木部》「法也」；青铜陶范实证"
+        },
+        {
+          "id": "模@mó@H1",
+          "reading": "mó",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "法式、轨范、可照依复刻之规型（template / pattern）。",
+          "source_hint": "《法言》「模不模，范不范」承先秦范型义"
+        },
+        {
+          "id": "模@mó@H4#1",
+          "reading": "mó",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数学模型/商模型/模运算（model / quotient / mod）；受模世之界（验 ⊭）约束。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking 三相商重构；Dao.Core.FiniteLog"
+        },
+        {
+          "id": "模@mó@H4#2",
+          "reading": "mó",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "向量范数/基半范数（norm / base-seminorm）。",
+          "source_hint": "Dao.Analysis.Operational simplexBaseSeminormEqL1",
+          "excludes": "H4 借「模」兼指模型、模数与范数，必须按槽位区分。"
+        }
+      ]
+    },
+    {
+      "char": "秩",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhì"
+      ],
+      "etymology_h0": "从禾失声，《说文》「积也」；刈禾堆积成整齐序列，引申为品级次序、秩序与现代矩阵/表示之秩（rank）。",
+      "unifying_core": "有序层级与独立维数之度（order / rank），严防 H1 礼法秩序（S3）混同 H4 线性代数之秩（S1）。",
+      "atlas_position": "05簇高危跨代星字：H0 积禾 → H1 秩序品级 → H3 礼秩 → H4 矩阵秩/秩塌缩/低秩。",
+      "senses": [
+        {
+          "id": "秩@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "收割禾束按次堆积排列之初象。",
+          "source_hint": "《说文·禾部》「积也」"
+        },
+        {
+          "id": "秩@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "次序、等差品级、有条理排列（order / grade）。",
+          "source_hint": "《尚书·皋陶谟》「天秩有礼」"
+        },
+        {
+          "id": "秩@zhì@H3",
+          "reading": "zhì",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "礼秩、纲常等级：宋明社会名分秩序规范。",
+          "source_hint": "宋明礼学「尊卑之秩」",
+          "excludes": "S3 社会等级规范，不可混同为线性空间维数或秩。"
+        },
+        {
+          "id": "秩@zhì@H4",
+          "reading": "zhì",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "矩阵之秩/切空间秩/秩塌缩（matrix rank / 2r tangent bound / rank collapse）。",
+          "source_hint": "Dao.Learning.AttentionAndICL Softmax Dobrushin 秩塌缩；Dao.Learning.SuperpositionAndLoRA LoRA 2r 界"
+        }
+      ]
+    },
+    {
+      "char": "中",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhōng",
+        "zhòng"
+      ],
+      "etymology_h0": "甲骨文象旗杆居中立于风向中（四周飘带），《说文》「内也」；引申为中央/平衡（zhōng）、击中/触发（zhòng）与宋明「中庸/未发之中」。",
+      "unifying_core": "必选多音破音兼高危跨代字：`zhōng` 为中心平衡/区间之内，`zhòng` 为命中触发（hit/trigger），`H3` 为中庸本体（S3）。",
+      "atlas_position": "必选深剖字：`中@zhōng`（平衡/区间）vs `中@zhòng`（命中/触发）vs `中@zhōng@H3`（中庸 S3 红线）。",
+      "senses": [
+        {
+          "id": "中@zhōng@H0",
+          "reading": "zhōng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "旗杆立于中庭以聚众测风之初象。",
+          "source_hint": "甲骨文「中」；《说文·丨部》「内也」"
+        },
+        {
+          "id": "中@zhōng@H1",
+          "reading": "zhōng",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "居中、在范围内、不偏不倚之平衡位（center / balanced / within）。",
+          "source_hint": "《论语》《管子》执中、折中"
+        },
+        {
+          "id": "中@zhòng@H1",
+          "reading": "zhòng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "命中、契合、触发、击中目标（zhòng：hit / trigger / match）。",
+          "source_hint": "《周礼》《孟子》中鹄、中规中矩"
+        },
+        {
+          "id": "中@zhōng@H3",
+          "reading": "zhōng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "中庸/未发之中：宋明理学性命本体与最高道德修养准则。",
+          "source_hint": "朱熹《中庸章句》「不偏不倚之谓中」",
+          "excludes": "S3 道德本体义，严禁混同为统计中位数、平衡点或区间成员。"
+        },
+        {
+          "id": "中@zhòng@H4",
+          "reading": "zhòng",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "检出/触发/误报控制（hit / Ville-gated trigger / detection）。",
+          "source_hint": "Dao.Analysis.QuantitativeLift Ville-gated false-trigger control；Dao.Analysis.Synthesis"
+        }
+      ]
     }
   ]
 }

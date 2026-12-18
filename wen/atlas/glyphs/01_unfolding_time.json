@@ -1394,6 +1394,2198 @@
           "source_hint": "wen-op-v0 `岁` / `MultiSeasonRegen`"
         }
       ]
+    },
+    {
+      "char": "续",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xù"
+      ],
+      "etymology_h0": "繁体「續」，从糸賣声，《说文》：「连也。」本义继接丝缕，使不中断。",
+      "unifying_core": "在既有轨迹或丝缕末端接续下一步，保持时间链或执行前缀不断裂（continuation / extension）。",
+      "atlas_position": "01_unfolding_time / 延续与串行接续核心动词；与「断」成正反张力轴，与「继」辨别续接末端 vs 继承代际。",
+      "senses": [
+        {
+          "id": "续@xù@H0",
+          "reading": "xù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从糸賣声，接续丝线使不绝断。",
+          "source_hint": "《说文》糸部"
+        },
+        {
+          "id": "续@xù@H1",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "接续、延长既有过程或谱系（如《左传》《诗经》续绪、续命）。",
+          "source_hint": "先秦经史",
+          "excludes": "侧接续当前轨迹末端，不自动蕴含不变式保持。"
+        },
+        {
+          "id": "续@xù@H1#2",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「续之」：主动续接中断之线索、供给或任务交接（resume / splice）。",
+          "source_hint": "先秦史传",
+          "excludes": "属主动干预操作，区别于过程自然延续。"
+        },
+        {
+          "id": "续@xù@H4",
+          "reading": "xù",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "连续、续延、continuation / stream extension（轨迹前缀延伸与分段续读）。",
+          "source_hint": "近现代数学/CS",
+          "excludes": "须与实分析拓扑「连续」区分离散步进续接。"
+        }
+      ]
+    },
+    {
+      "char": "断",
+      "family": "01_unfolding_time",
+      "readings": [
+        "duàn"
+      ],
+      "etymology_h0": "繁体「斷」，从斤从㡭（古「绝」字，象刀断丝），《说文》：「截也。」本义以斤斩断丝缕。",
+      "unifying_core": "切断原本相连的路径、因果链或连续时段，引申为截断性裁决（cut / break / discrete verdict）。",
+      "atlas_position": "01_unfolding_time / 截断与决断双面枢；与「续」「连」对偶，H1 兼有物理切断与判断「断狱」之跨槽分化。",
+      "senses": [
+        {
+          "id": "断@duàn@H0",
+          "reading": "duàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从斤从㡭，以斧斤截断丝缕。",
+          "source_hint": "金文 / 《说文》斤部"
+        },
+        {
+          "id": "断@duàn@H1",
+          "reading": "duàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "自断、中断、路径或联系断开（如「断绝」「中断」）。",
+          "source_hint": "先秦经子",
+          "excludes": "自然断裂不同于主动手术切断。"
+        },
+        {
+          "id": "断@duàn@H1#2",
+          "reading": "duàn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「断之」：主动截断连接、切断上游依赖或中止流程（cut / halt）。",
+          "source_hint": "先秦兵法/史传",
+          "excludes": "不可与司法/逻辑「判断」义混同。"
+        },
+        {
+          "id": "断@duàn@H2",
+          "reading": "duàn",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "裁断、断案、决断（如汉唐律典「断狱」「独断」）。",
+          "source_hint": "汉唐律令史书",
+          "excludes": "属制度裁决（S2），非物理路径切断。"
+        },
+        {
+          "id": "断@duàn@H4",
+          "reading": "duàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "不连续、断点、断链、cut-set / discontinuity。",
+          "source_hint": "近现代数学/网络科学"
+        }
+      ]
+    },
+    {
+      "char": "连",
+      "family": "01_unfolding_time",
+      "readings": [
+        "lián"
+      ],
+      "etymology_h0": "繁体「連」，从辵从車，《说文》：「负车也。」本义人拉车连缀而行，引申为相接不断。",
+      "unifying_core": "把离散单元按次序或拓扑邻接串缀成链（chaining / connectivity / adjacency）。",
+      "atlas_position": "01_unfolding_time / 串行连接原语；与「断」反义，与「续」辨空间并接 vs 时间续延。",
+      "senses": [
+        {
+          "id": "连@lián@H0",
+          "reading": "lián",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵从车，挽车相衔而行。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "连@lián@H1",
+          "reading": "lián",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "相接、接连、连属（如《庄子》「连环」、《礼记》「连帅」）。",
+          "source_hint": "先秦经子",
+          "excludes": "仅指拓扑相连，不保证传递等价或无损传输。"
+        },
+        {
+          "id": "连@lián@H1#2",
+          "reading": "lián",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「连之」：主动耦合、联结两个原本独立之子系统。",
+          "source_hint": "先秦史传",
+          "excludes": "联结后可能引入耦合损耗与故障传播。"
+        },
+        {
+          "id": "连@lián@H4",
+          "reading": "lián",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "连通、串联、链路连接（connected / serial composition）。",
+          "source_hint": "近现代图论/计算机"
+        }
+      ]
+    },
+    {
+      "char": "流",
+      "family": "01_unfolding_time",
+      "readings": [
+        "liú"
+      ],
+      "etymology_h0": "甲骨文/金文象水在川中奔泻，从水从㐬，《说文》：「水行也。」",
+      "unifying_core": "沿梯度或通道持续移动而不停驻之过程流（flow / stream / drift）。",
+      "atlas_position": "01_unfolding_time / 过程流与漂移原型；H4 映射 `SerialStream` 与状态流，H2「流派/流转」需与 S1 算子流分清。",
+      "senses": [
+        {
+          "id": "流@liú@H0",
+          "reading": "liú",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "象水行川中，水流奔泻不止之形。",
+          "source_hint": "甲骨文 / 《说文》水部"
+        },
+        {
+          "id": "流@liú@H1",
+          "reading": "liú",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "流动、推移、演进流逝（如《论语》「逝者如斯夫」与「流变」「流移」）。",
+          "source_hint": "先秦经子",
+          "excludes": "水流隐喻过程演化，不等于可逆周期。"
+        },
+        {
+          "id": "流@liú@H2",
+          "reading": "liú",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "流派、流品、流放之制度/社会分类（如「九流」「流徙」）。",
+          "source_hint": "汉唐史书"
+        },
+        {
+          "id": "流@liú@H4",
+          "reading": "liú",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数据流、算子流、概率流/相流（stream / flow）。",
+          "source_hint": "近现代物理/CS",
+          "excludes": "离散算子流须保留前缀次序与非交换性。"
+        }
+      ]
+    },
+    {
+      "char": "作",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zuò",
+        "zuō"
+      ],
+      "etymology_h0": "甲骨文从人从乍，本义起立、兴起劳作，《说文》：「起也。」",
+      "unifying_core": "由静而起、施为造作之动作起始；引申为制作成果、装作或特定手工作坊（`zuō`）。",
+      "atlas_position": "01_unfolding_time / 动作发动原语；兼跨 `zuò`（兴起/施为/著作/伪装）与 `zuō`（作坊）多音分化。",
+      "senses": [
+        {
+          "id": "作@zuò@H0",
+          "reading": "zuò",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从人从乍，象人起立劳作之形，本义兴起。",
+          "source_hint": "甲骨文 / 《说文》人部"
+        },
+        {
+          "id": "作@zuò@H1",
+          "reading": "zuò",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "兴起、发动、施为动作（如《易》「作易」、《左传》「一鼓作气」）。",
+          "source_hint": "先秦经史",
+          "excludes": "侧重主动起动或产生新动作，不同于被动发生。"
+        },
+        {
+          "id": "作@zuò@H1#2",
+          "reading": "zuò",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "所造之作品、制度或作为结果（名物化，如「述而不作」之「作」）。",
+          "source_hint": "先秦经子",
+          "excludes": "名物化结果不可与施动过程混槽。"
+        },
+        {
+          "id": "作@zuò@H2",
+          "reading": "zuò",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "发作、造作、伪装（如「矫作」「作态」与佛典「造作」业力）。",
+          "source_hint": "汉唐史书/佛典",
+          "excludes": "含贬义造作与业力意涵，慎勿混入 S1 无偏动作。"
+        },
+        {
+          "id": "作@zuō@H2",
+          "reading": "zuō",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "手工作坊、匠作场域（如「作坊」读 zuō）。",
+          "source_hint": "宋元以降口语/工官记录"
+        }
+      ]
+    },
+    {
+      "char": "已",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yǐ"
+      ],
+      "etymology_h0": "甲骨文象胎儿或曲折之虫形，本义终了、停止，《说文》：「已也。四月，阳气已出，阴气已藏。」",
+      "unifying_core": "标记某动作或条件已经完成并落定（completion / cessation / past-tense guard）。",
+      "atlas_position": "01_unfolding_time / 完成态时间标记；与「止」「终」辨别「已完成且不可逆落定」vs 主动刹车 vs 终末边界。",
+      "senses": [
+        {
+          "id": "已@yǐ@H0",
+          "reading": "yǐ",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "古文象物终毕之形，本义止、毕。",
+          "source_hint": "甲骨文 / 《说文》已部"
+        },
+        {
+          "id": "已@yǐ@H1",
+          "reading": "yǐ",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "停止、完毕、罢了（如《论语》「死而后已」、《左传》「不可已」）。",
+          "source_hint": "先秦经史",
+          "excludes": "兼含「已止」动词与「已然」时间副词，需分槽。"
+        },
+        {
+          "id": "已@yǐ@H1#2",
+          "reading": "yǐ",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "已经、既已（完成态时间副词，如「已往」「已然」）。",
+          "source_hint": "先秦经子",
+          "excludes": "只标记事件落于当前观测之前缀，不蕴含未来可复现。"
+        },
+        {
+          "id": "已@yǐ@H4",
+          "reading": "yǐ",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "已终止/已完成状态谓词（terminated / committed / completed prefix）。",
+          "source_hint": "近现代逻辑/并发系统"
+        }
+      ]
+    },
+    {
+      "char": "始",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shǐ"
+      ],
+      "etymology_h0": "金文从女台声，《说文》：「女之初也。」本义胚胎孕始，引申为一切过程之起点。",
+      "unifying_core": "轨迹、时段或规则生效的起始边界（initial state / origin / onset）。",
+      "atlas_position": "01_unfolding_time / 起点边界原语；与「终」「尾」成起止对偶，与「先」辨绝对原点 vs 偏序前驱。",
+      "senses": [
+        {
+          "id": "始@shǐ@H0",
+          "reading": "shǐ",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从女台声，本义孕育之初、生命之始。",
+          "source_hint": "金文 / 《说文》女部"
+        },
+        {
+          "id": "始@shǐ@H1",
+          "reading": "shǐ",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "开始、初起、起点（如《老子》「无名天地之始」、《大学》「知所先后」之始端）。",
+          "source_hint": "先秦经子",
+          "excludes": "需辨明是轨迹初态 `s0` 还是宇宙生成论本体。"
+        },
+        {
+          "id": "始@shǐ@H1#2",
+          "reading": "shǐ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「始之」：发起、开启一项过程或制度。",
+          "source_hint": "先秦史传",
+          "excludes": "主动发起与自然起始不可混同。"
+        },
+        {
+          "id": "始@shǐ@H3",
+          "reading": "shǐ",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "宋明理学「太始」「原始」之形上本源义。",
+          "source_hint": "宋明理学",
+          "excludes": "属形上本体论（S3），不可直接等同离散初态 `s0`。"
+        },
+        {
+          "id": "始@shǐ@H4",
+          "reading": "shǐ",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "初态、初始条件、起点索引（initial state / start node / `t = 0`）。",
+          "source_hint": "近现代数学/动力系统"
+        }
+      ]
+    },
+    {
+      "char": "终",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhōng"
+      ],
+      "etymology_h0": "甲骨文「冬」象丝束两端打结之形，后加糸作「終」，《说文》：「丝尽也。」",
+      "unifying_core": "有界轨迹或生命周期抵达终结尽头（terminal state / termination / horizon end）。",
+      "atlas_position": "01_unfolding_time / 终点与良基终止核心原语；与「始」对偶，与「已」辨终点位置 vs 完成状态。",
+      "senses": [
+        {
+          "id": "终@zhōng@H0",
+          "reading": "zhōng",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "古文同「冬」，象丝束末端结毕之形，本义丝尽。",
+          "source_hint": "甲骨文 / 《说文》糸部"
+        },
+        {
+          "id": "终@zhōng@H1",
+          "reading": "zhōng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "终了、竟毕、直至终局（如《易》「原始要终」、《论语》「善始善终」）。",
+          "source_hint": "先秦经子",
+          "excludes": "有限步终结不同于永久存续（GFP）。"
+        },
+        {
+          "id": "终@zhōng@H2",
+          "reading": "zhōng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "卒亡、寿终之礼制委婉语（如「终丧」「临终」）。",
+          "source_hint": "汉唐礼典"
+        },
+        {
+          "id": "终@zhōng@H4",
+          "reading": "zhōng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "良基终止、终态、有限视野尽头（termination / terminal state / well-founded end）。",
+          "source_hint": "近现代形式化/CS"
+        }
+      ]
+    },
+    {
+      "char": "端",
+      "family": "01_unfolding_time",
+      "readings": [
+        "duān"
+      ],
+      "etymology_h0": "金文从立从耑（象草木初生有根芽上出之形），《说文》：「直也。」本义端正直立，引申为物之两头极点与发端。",
+      "unifying_core": "线段、过程或接口之端点边界（endpoint / terminal / onset），兼具「正直端正」之评价义。",
+      "atlas_position": "01_unfolding_time / 端点与界面极值枢纽；H1「端正」与 H3「四端」须同 S1 端点/接口严密隔离。",
+      "senses": [
+        {
+          "id": "端@duān@H0",
+          "reading": "duān",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从立从耑，象草木直立萌发之形，本义直、正。",
+          "source_hint": "金文 / 《说文》立部"
+        },
+        {
+          "id": "端@duān@H1",
+          "reading": "duān",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "物之极头、两端、开端（如「端绪」「发端」「执其两端」）。",
+          "source_hint": "先秦经子",
+          "excludes": "空间/序列端点不同于德性「端正」。"
+        },
+        {
+          "id": "端@duān@H3",
+          "reading": "duān",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "孟子及宋明「四端」（恻隐、羞恶、辞让、是非之心）之道德心性萌芽。",
+          "source_hint": "《孟子》/ 宋明理学",
+          "excludes": "属伦理心性范畴（S3），不可混为接口端点或初态。"
+        },
+        {
+          "id": "端@duān@H4",
+          "reading": "duān",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "端点、终端、端口（endpoint / terminal / port interface）。",
+          "source_hint": "近现代网络/图论"
+        }
+      ]
+    },
+    {
+      "char": "尾",
+      "family": "01_unfolding_time",
+      "readings": [
+        "wěi",
+        "yǐ"
+      ],
+      "etymology_h0": "甲骨文象人身后垂饰毛尾之形，《说文》：「微也。」",
+      "unifying_core": "序列或轨迹的末段剩余部分（tail / suffix / residual）。",
+      "atlas_position": "01_unfolding_time / 尾缀与末段原语；与「始」「端」对照，映射迹窗口尾部与长尾残留。",
+      "senses": [
+        {
+          "id": "尾@wěi@H0",
+          "reading": "wěi",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "象人身或兽身末端垂尾之形。",
+          "source_hint": "甲骨文 / 《说文》尾部"
+        },
+        {
+          "id": "尾@wěi@H1",
+          "reading": "wěi",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "末端、末段、余尾（如《易》「狐濡其尾」、《左传》「首尾」）。",
+          "source_hint": "先秦经史",
+          "excludes": "尾段是前缀之外的剩余部分，非终结算子本身。"
+        },
+        {
+          "id": "尾@wěi@H4",
+          "reading": "wěi",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "尾缀、尾部序列、分布长尾（tail / suffix / heavy tail）。",
+          "source_hint": "近现代概率/CS"
+        },
+        {
+          "id": "尾@yǐ@H2",
+          "reading": "yǐ",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "口语异读「尾巴」之 yǐ（近代北方方言音变）。",
+          "source_hint": "中古以来口语注音"
+        }
+      ]
+    },
+    {
+      "char": "先",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xiān"
+      ],
+      "etymology_h0": "甲骨文从之从人，象足在人前先行，《说文》：「前进也。」",
+      "unifying_core": "偏序或时间线上居前之位置关系（preceding / earlier / prior）。",
+      "atlas_position": "01_unfolding_time / 因果前序标记；与「后」严格对偶，注意先秦「先」兼有使动/时间副词与尊称亡亲义。",
+      "senses": [
+        {
+          "id": "先@xiān@H0",
+          "reading": "xiān",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从之（足）在人前，象迈步在先之形。",
+          "source_hint": "甲骨文 / 《说文》儿部"
+        },
+        {
+          "id": "先@xiān@H1",
+          "reading": "xiān",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "在先、居前、先序（如《大学》「知所先后，则近道矣」）。",
+          "source_hint": "先秦经子",
+          "excludes": "时间居先不自动蕴含因果决定（post hoc fallacy）。"
+        },
+        {
+          "id": "先@xiān@H1#2",
+          "reading": "xiān",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动/意动「先之」：置于首要、提前执行或优先排序。",
+          "source_hint": "先秦史传",
+          "excludes": "属优先级调度决策，区别于被动时间偏序。"
+        },
+        {
+          "id": "先@xiān@H4",
+          "reading": "xiān",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前驱、先验、前缀优先（predecessor / prior / happens-before）。",
+          "source_hint": "近现代逻辑/并发系统"
+        }
+      ]
+    },
+    {
+      "char": "后",
+      "family": "01_unfolding_time",
+      "readings": [
+        "hòu"
+      ],
+      "etymology_h0": "「後」甲骨文从彳从幺从夂，象脚步滞缓在后；「后」甲骨文象产育或君主发令之口；后世简化合并为「后」。",
+      "unifying_core": "时间或因果偏序上的后继、迟到位置（posterior / successor / after），简化字混入了君主「后」字。",
+      "atlas_position": "01_unfolding_time / 后继与同形合并高危字！与「先」对偶，须明标「後」（时序在后）与「后」（君王/皇后）的字形合并。",
+      "senses": [
+        {
+          "id": "后@hòu@H0",
+          "reading": "hòu",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "「後」甲骨文象足滞于后；「后」象妇人产子或发令之君，二字古本不同。",
+          "source_hint": "甲骨文 / 《说文》彳部、后部"
+        },
+        {
+          "id": "后@hòu@H1",
+          "reading": "hòu",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "（「後」）在后、后继、后果（如《大学》「知所先后」、《老子》「后其身」）。",
+          "source_hint": "先秦经子",
+          "excludes": "勿与「后土/王后」之君主名号混用。"
+        },
+        {
+          "id": "后@hòu@H1#2",
+          "reading": "hòu",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "（「后」）君主、天子正妃之名号（如「夏后」「后稷」「皇后」）。",
+          "source_hint": "先秦经史",
+          "excludes": "属繁简合并导致的异源同形字，与时间后继毫无语义连续。"
+        },
+        {
+          "id": "后@hòu@H4",
+          "reading": "hòu",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "后继、后验、后续状态（successor / posterior / suffix）。",
+          "source_hint": "近现代逻辑/概率"
+        }
+      ]
+    },
+    {
+      "char": "久",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jiǔ"
+      ],
+      "etymology_h0": "甲骨文象人背受灸或后有拖撑滞留之形，《说文》：「从后灸之，象人两胫后有距也。」引申为滞留长久。",
+      "unifying_core": "跨越长时段仍持续保持之时间跨度（long duration / persistence / permanence）。",
+      "atlas_position": "01_unfolding_time / 长时段存续标度；与「暂」对偶，与「长」辨别纯时间耐久 vs 空间/尺度长度。",
+      "senses": [
+        {
+          "id": "久@jiǔ@H0",
+          "reading": "jiǔ",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "象人胫后受撑距滞留之形，本义长久迟留。",
+          "source_hint": "甲骨文 / 《说文》久部"
+        },
+        {
+          "id": "久@jiǔ@H1",
+          "reading": "jiǔ",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "长久、持久、经久不衰（如《易》「恒久」、《老子》「长生久视」）。",
+          "source_hint": "先秦经子",
+          "excludes": "经验长久不等同于数学上的无限期存续（GFP）。"
+        },
+        {
+          "id": "久@jiǔ@H4",
+          "reading": "jiǔ",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "持久性、稳态保持、长期时间视野（persistence / long-horizon viability）。",
+          "source_hint": "近现代系统论/控制论"
+        }
+      ]
+    },
+    {
+      "char": "暂",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zàn"
+      ],
+      "etymology_h0": "繁体「暫」，从日斩声，《说文》：「不久也。」本义时间切截短促。",
+      "unifying_core": "仅在有限短窗口内成立、随后可能失效之暂态（transient / temporary / time-slice）。",
+      "atlas_position": "01_unfolding_time / 短窗暂态标度；与「久」对偶，直接呼应 `ImpermanentBecoming` 的时片有效性。",
+      "senses": [
+        {
+          "id": "暂@zàn@H0",
+          "reading": "zàn",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从日斩声，日影骤截，本义短暂不久。",
+          "source_hint": "《说文》日部"
+        },
+        {
+          "id": "暂@zàn@H1",
+          "reading": "zàn",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "短暂、权且、一时（如《左传》「暂遇」、《荀子》「暂而久」）。",
+          "source_hint": "先秦史子",
+          "excludes": "暂态有效不可外推为长期不变式。"
+        },
+        {
+          "id": "暂@zàn@H4",
+          "reading": "zàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "瞬态、临时态、有限时片（transient / ephemeral / provisional state）。",
+          "source_hint": "近现代物理/CS"
+        }
+      ]
+    },
+    {
+      "char": "迟",
+      "family": "01_unfolding_time",
+      "readings": [
+        "chí"
+      ],
+      "etymology_h0": "繁体「遲」，从辵犀声，《说文》：「徐行也。」本义行步迟缓。",
+      "unifying_core": "相对预期节拍或时限出现滞后与延迟（delay / lag / late arrival）。",
+      "atlas_position": "01_unfolding_time / 延迟与滞后标度；与「早」对偶，关联错失时机窗口与反馈滞后。",
+      "senses": [
+        {
+          "id": "迟@chí@H0",
+          "reading": "chí",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵犀声，本义缓步徐行。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "迟@chí@H1",
+          "reading": "chí",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迟缓、落后、错失期限（如《诗经》「行道迟迟」、《左传》「迟速」）。",
+          "source_hint": "先秦经史",
+          "excludes": "需区分速率慢（慢）与抵达时刻晚于窗口（迟）。"
+        },
+        {
+          "id": "迟@chí@H4",
+          "reading": "chí",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "时滞、延迟、滞后时间（latency / delay / lag）。",
+          "source_hint": "近现代控制论/网络"
+        }
+      ]
+    },
+    {
+      "char": "早",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zǎo"
+      ],
+      "etymology_h0": "甲骨文从日在甲上（或从日从𠦒），《说文》：「晨也。」本义日初出之晨。",
+      "unifying_core": "相对阈值或不可逆截止点居于提前窗口（early / ahead of deadline / pre-threshold）。",
+      "atlas_position": "01_unfolding_time / 提前窗口标度；与「迟」对偶，映射「还来得及」的早期干预时窗。",
+      "senses": [
+        {
+          "id": "早@zǎo@H0",
+          "reading": "zǎo",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从日甲声，象旭日初升之时。",
+          "source_hint": "甲骨文 / 《说文》日部"
+        },
+        {
+          "id": "早@zǎo@H1",
+          "reading": "zǎo",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "清晨、提前、未晚（如《易》「早辨」、《史记》「早自为计」）。",
+          "source_hint": "先秦秦汉典籍",
+          "excludes": "提前不等于急躁（快），重在相对截止时刻之余量。"
+        },
+        {
+          "id": "早@zǎo@H4",
+          "reading": "zǎo",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "早期预警、提前停机、截止前余量（early detection / pre-deadline）。",
+          "source_hint": "近现代控制/统计"
+        }
+      ]
+    },
+    {
+      "char": "快",
+      "family": "01_unfolding_time",
+      "readings": [
+        "kuài"
+      ],
+      "etymology_h0": "小篆从心夬声，《说文》：「喜也。」本义心情畅适，中古以降引申为迅疾。",
+      "unifying_core": "由心情畅达引申为状态变化或执行速率高（fast / rapid / high-rate），兼有「畅快」之情志义。",
+      "atlas_position": "01_unfolding_time / 速率极值标度；与「慢」对偶，注意 H0/H1 主「畅喜」，「迅快」乃 H2 后演义。",
+      "senses": [
+        {
+          "id": "快@kuài@H0",
+          "reading": "kuài",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从心夬声，本义心志畅喜称意。",
+          "source_hint": "《说文》心部"
+        },
+        {
+          "id": "快@kuài@H1",
+          "reading": "kuài",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "畅意、痛快、称心（如《孟子》「然后快于心」）。",
+          "source_hint": "先秦经子",
+          "excludes": "先秦「快」多指心理畅适，勿误读为现代物理速率。"
+        },
+        {
+          "id": "快@kuài@H2",
+          "reading": "kuài",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迅疾、快速、锋利（汉唐以降引申为速度高，如「快马」「快刀」）。",
+          "source_hint": "汉魏唐宋文献"
+        },
+        {
+          "id": "快@kuài@H4",
+          "reading": "kuài",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高速率、快时间尺度、快变量（fast rate / fast timescale）。",
+          "source_hint": "近现代动力系统"
+        }
+      ]
+    },
+    {
+      "char": "慢",
+      "family": "01_unfolding_time",
+      "readings": [
+        "màn"
+      ],
+      "etymology_h0": "小篆从心曼声，《说文》：「惰也。」本义怠惰轻忽，后世引申为速率缓低。",
+      "unifying_core": "由松懈怠惰引申为演化速率迟缓或低频慢变量（slow / low-rate / damped）。",
+      "atlas_position": "01_unfolding_time / 低速慢变量标度；与「快」对偶，注意 H1「傲慢/怠慢」与 H2/H4「缓慢」的跨代分化。",
+      "senses": [
+        {
+          "id": "慢@màn@H0",
+          "reading": "màn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从心曼声，本义懈怠不敬。",
+          "source_hint": "《说文》心部"
+        },
+        {
+          "id": "慢@màn@H1",
+          "reading": "màn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "怠慢、轻忽、傲慢（如《论语》「慢令致期」、《荀子》「慢易」）。",
+          "source_hint": "先秦经子",
+          "excludes": "属态度评价（S2），非物理速率低。"
+        },
+        {
+          "id": "慢@màn@H2",
+          "reading": "màn",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "缓慢、从容、速率低下（唐宋以降常用义，如「慢行」「轻拢慢捻」）。",
+          "source_hint": "唐宋文学/史料"
+        },
+        {
+          "id": "慢@màn@H4",
+          "reading": "màn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "慢变量、慢时间尺度、低频漂移（slow timescale / slow manifold）。",
+          "source_hint": "近现代动力系统"
+        }
+      ]
+    },
+    {
+      "char": "返",
+      "family": "01_unfolding_time",
+      "readings": [
+        "fǎn"
+      ],
+      "etymology_h0": "从辵反声，《说文》：「还也。」本义折返归回原处。",
+      "unifying_core": "沿路径逆行返回先前景境或基准点（return / rollback / backtrack）。",
+      "atlas_position": "01_unfolding_time / 折返算子；与「返/还/回」构成返回三近义组，侧「从行途折回」。",
+      "senses": [
+        {
+          "id": "返@fǎn@H0",
+          "reading": "fǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵反声，行途折返归来。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "返@fǎn@H1",
+          "reading": "fǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "折返、回归、回返原处（如《楚辞》「魂兮归来」之折返、《易》「往来复返」）。",
+          "source_hint": "先秦经子",
+          "excludes": "状态返还未必消除此前造成的不可逆损耗。"
+        },
+        {
+          "id": "返@fǎn@H4",
+          "reading": "fǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "返回值、回溯、回滚（return / backtrack / rollback）。",
+          "source_hint": "近现代 CS/控制论"
+        }
+      ]
+    },
+    {
+      "char": "还",
+      "family": "01_unfolding_time",
+      "readings": [
+        "huán",
+        "hái"
+      ],
+      "etymology_h0": "繁体「還」，从辵睘声，《说文》：「复也。」本义环绕一周复归原处（`huán`）；后虚化为时间/程度副词「仍、尚」（`hái`）。",
+      "unifying_core": "环绕复归（`huán`）及其向未竟延续副词（`hái`）的语法化；必须严分实词回返与虚词「仍旧」。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`huán/hái`）！`huán` 对应归还/循环，`hái` 对应仍旧/尚存副词。",
+      "senses": [
+        {
+          "id": "还@huán@H0",
+          "reading": "huán",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵睘声，环绕复返原处。",
+          "source_hint": "金文 / 《说文》辵部"
+        },
+        {
+          "id": "还@huán@H1",
+          "reading": "huán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "返回、归还、循环复归（如《礼记》「旋相为宫」、《左传》「还师」）。",
+          "source_hint": "先秦经史",
+          "excludes": "侧环周而返与偿还原物，不同于抽象逆算子。"
+        },
+        {
+          "id": "还@huán@H1#2",
+          "reading": "huán",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「还之」：归还、偿付、恢复原归属（restore / reimburse）。",
+          "source_hint": "先秦史传",
+          "excludes": "主动归还操作须校验资源是否尚可复原。"
+        },
+        {
+          "id": "还@huán@H4",
+          "reading": "huán",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "还原、闭环返回、归位（reduction / restitution / return-to-origin）。",
+          "source_hint": "近现代化学/系统论"
+        },
+        {
+          "id": "还@hái@H2",
+          "reading": "hái",
+          "era": "H2",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "仍然、尚且、更兼（中古以后由「還」虚化出读 hái 之副词，如「犹/还」）。",
+          "source_hint": "六朝唐宋白话/禅录",
+          "excludes": "读 hái 为副词标记未消尽/附加，不可与归还动词 huán 混同。"
+        }
+      ]
+    },
+    {
+      "char": "回",
+      "family": "01_unfolding_time",
+      "readings": [
+        "huí"
+      ],
+      "etymology_h0": "甲骨文「回」象水流漩涡盘旋之形，《说文》：「转也。」",
+      "unifying_core": "围绕中心旋绕返转并形成闭环反馈（loop / cycle / feedback）。",
+      "atlas_position": "01_unfolding_time / 旋回闭环原语；与「返」「还」辨别「漩涡闭环反馈」vs 直线折返 vs 归还。",
+      "senses": [
+        {
+          "id": "回@huí@H0",
+          "reading": "huí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "象漩涡盘旋回转之形，本义旋转。",
+          "source_hint": "甲骨文 / 《说文》囗部"
+        },
+        {
+          "id": "回@huí@H1",
+          "reading": "huí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "旋绕、曲折、返回（如《诗经》「回遹」、先秦「回转」「回环」）。",
+          "source_hint": "先秦经子",
+          "excludes": "先秦「回」常带「邪曲」贬义，需与中性闭环分清。"
+        },
+        {
+          "id": "回@huí@H4",
+          "reading": "huí",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "回路、反馈环、周期、回声（loop / cycle / feedback circuit）。",
+          "source_hint": "近现代控制论/CS"
+        }
+      ]
+    },
+    {
+      "char": "逆",
+      "family": "01_unfolding_time",
+      "readings": [
+        "nì"
+      ],
+      "etymology_h0": "甲骨文从辵从屰（倒立人形），《说文》：「迎也。」本义迎面对行，引申为违背、反方向。",
+      "unifying_core": "沿相反方向迎上或反向映射（reverse / inverse / counter-flow），兼有「预先/迎候」古义。",
+      "atlas_position": "01_unfolding_time / 反向与逆元枢；与「顺」严格对偶，注意 H1「逆」兼「迎接」「违逆」「逆推」三向分化。",
+      "senses": [
+        {
+          "id": "逆@nì@H0",
+          "reading": "nì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵屰声，屰象倒人，本义迎面对行。",
+          "source_hint": "甲骨文 / 《说文》辵部"
+        },
+        {
+          "id": "逆@nì@H1",
+          "reading": "nì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逆行、违背、反向推求（如《易》「知来者逆」、《左传》「逆命」）。",
+          "source_hint": "先秦经史",
+          "excludes": "政治伦理「叛逆」（S2）不同于时间/映射反演（S1）。"
+        },
+        {
+          "id": "逆@nì@H2",
+          "reading": "nì",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "悖逆、大逆不道（汉唐法制与伦常重罪标签）。",
+          "source_hint": "汉唐律令"
+        },
+        {
+          "id": "逆@nì@H4",
+          "reading": "nì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逆映射、逆向、反演、可逆性（inverse / reversal / backward pass）。",
+          "source_hint": "近现代数学/CS",
+          "excludes": "非所有算子皆存在逆映射（irreversibility wall）。"
+        }
+      ]
+    },
+    {
+      "char": "顺",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shùn"
+      ],
+      "etymology_h0": "金文从页（头）从川（水流），《说文》：「理也。」本义沿水流纹路理顺。",
+      "unifying_core": "沿既定序向、流势或约束自然推进（forward / monotone / aligned-with-flow）。",
+      "atlas_position": "01_unfolding_time / 正向顺势原语；与「逆」严格对偶，警惕 H3 把「顺」泛化为无条件服从权威。",
+      "senses": [
+        {
+          "id": "顺@shùn@H0",
+          "reading": "shùn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从页川声，如水流顺理而下。",
+          "source_hint": "金文 / 《说文》页部"
+        },
+        {
+          "id": "顺@shùn@H1",
+          "reading": "shùn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "顺势、依序、顺行（如《易》「顺以动」、《老子》「顺之」）。",
+          "source_hint": "先秦经子",
+          "excludes": "顺应既有动力学约束不等同于放弃纠偏。"
+        },
+        {
+          "id": "顺@shùn@H3",
+          "reading": "shùn",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "宋明伦理「顺受」「顺从」之礼教服从化。",
+          "source_hint": "宋明理学",
+          "excludes": "属价值/服从范畴（S3），不可混为 S1 单调正序。"
+        },
+        {
+          "id": "顺@shùn@H4",
+          "reading": "shùn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "顺序、正向、单调保序（sequential / forward / order-preserving）。",
+          "source_hint": "近现代数学/CS"
+        }
+      ]
+    },
+    {
+      "char": "进",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jìn"
+      ],
+      "etymology_h0": "繁体「進」，甲骨文从辵从隹（鸟），象鸟前飞步进，《说文》：「登也。」",
+      "unifying_core": "朝目标或更高阶层向前推进（advance / step forward / ascend）。",
+      "atlas_position": "01_unfolding_time / 单步推进原语；与「退」（第04族）对偶，兼有入朝仕进之制度义。",
+      "senses": [
+        {
+          "id": "进@jìn@H0",
+          "reading": "jìn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从辵隹声，象鸟向前趋进。",
+          "source_hint": "甲骨文 / 《说文》辵部"
+        },
+        {
+          "id": "进@jìn@H1",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "前行、推进、晋升（如《易》「与时偕进」、《论语》「进退出处」）。",
+          "source_hint": "先秦经子",
+          "excludes": "前推不自动保证朝着安全核或有益方向。"
+        },
+        {
+          "id": "进@jìn@H1#2",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「进之」：引荐、呈献、推进他者或方案（promote / submit）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "进@jìn@H4",
+          "reading": "jìn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "步进、递增、演进（advance / increment / progress）。",
+          "source_hint": "近现代 CS/数学"
+        }
+      ]
+    },
+    {
+      "char": "更",
+      "family": "01_unfolding_time",
+      "readings": [
+        "gēng",
+        "gèng"
+      ],
+      "etymology_h0": "甲骨文从攴从丙（执具改造器物），《说文》：「改也。」本义更改替换（`gēng`）；后引申为程度/次数递加副词「愈、复」（`gèng`）。",
+      "unifying_core": "替换更迭（`gēng`）与程度再加一阶（`gèng`）之多音分叉；严防混淆「更换规则」与「加大力度」。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`gēng/gèng`）！`gēng` 对应更新/替换/夜更，`gèng` 对应递加副词。",
+      "senses": [
+        {
+          "id": "更@gēng@H0",
+          "reading": "gēng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从攴丙声，手持工具改易器物。",
+          "source_hint": "甲骨文 / 《说文》攴部"
+        },
+        {
+          "id": "更@gēng@H1",
+          "reading": "gēng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "更换、改革、轮替（如《左传》「更立」、《荀子》「更易」）。",
+          "source_hint": "先秦经史",
+          "excludes": "读 gēng 为替换更新，区别于程度副词 gèng。"
+        },
+        {
+          "id": "更@gēng@H2",
+          "reading": "gēng",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "夜更、五更之古代计时分段制度（gēng）。",
+          "source_hint": "汉唐制度史"
+        },
+        {
+          "id": "更@gēng@H4",
+          "reading": "gēng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "更新、覆写、换代（update / overwrite / state transition）。",
+          "source_hint": "近现代 CS/数据库"
+        },
+        {
+          "id": "更@gèng@H1",
+          "reading": "gèng",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "更加、愈发、再一次（读 gèng 之递进/重复副词，如汉赋及唐宋散文常用）。",
+          "source_hint": "秦汉以降典籍",
+          "excludes": "读 gèng 表强度/次序递增，绝不可混同为规则更换 gēng。"
+        }
+      ]
+    },
+    {
+      "char": "将",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jiāng",
+        "jiàng"
+      ],
+      "etymology_h0": "繁体「將」，甲骨文从丬从肉从又（手持肉献祭），《说文》：「帅也。」兼含持取、行将发生（`jiāng`）与统兵帅领（`jiàng`）。",
+      "unifying_core": "执持引导之主动动作派生出未然时间助词（`jiāng`，即将）与军旅统帅（`jiàng`）。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`jiāng/jiàng`）！`jiāng` 为将来时态标记/处置介词，`jiàng` 为统帅。",
+      "senses": [
+        {
+          "id": "将@jiāng@H0",
+          "reading": "jiāng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从丬从肉从又，象手奉肉以进献或扶持。",
+          "source_hint": "甲骨文 / 《说文》寸部"
+        },
+        {
+          "id": "将@jiāng@H1",
+          "reading": "jiāng",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "行将、即将、将要（未然时间/展望模态，如《论语》「将堕之」、《易》「将有为」）。",
+          "source_hint": "先秦经子",
+          "excludes": "表预测/趋势趋向，非已发生事实。"
+        },
+        {
+          "id": "将@jiāng@H2",
+          "reading": "jiāng",
+          "era": "H2",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "处置介词「将」（中古白话替代「把/以」，如「将物与人」）。",
+          "source_hint": "六朝唐宋白话"
+        },
+        {
+          "id": "将@jiàng@H1",
+          "reading": "jiàng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "统帅、将领、率军指挥者（读 jiàng，如《孙子》「将者，智信仁勇严」）。",
+          "source_hint": "先秦兵法/史传",
+          "excludes": "读 jiàng 为制度角色/控制主体，区别于未来时标记 jiāng。"
+        }
+      ]
+    },
+    {
+      "char": "朝",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhāo",
+        "cháo"
+      ],
+      "etymology_h0": "甲骨文象日月出没于草木之间而潮水来往，《说文》：「旦也。」本义清晨（`zhāo`），引申为朝见君主与朝向（`cháo`）。",
+      "unifying_core": "晨旦初刻（`zhāo`）与向明会聚/朝廷朝代（`cháo`）之典型多音分裂。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`zhāo/cháo`）！`zhāo` 为日周期晨端，`cháo` 为方向朝向与政权朝代。",
+      "senses": [
+        {
+          "id": "朝@zhāo@H0",
+          "reading": "zhāo",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象日在草间、月尚未落之黎明晨旦。",
+          "source_hint": "甲骨文 / 《说文》倝部"
+        },
+        {
+          "id": "朝@zhāo@H1",
+          "reading": "zhāo",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "清晨、一朝、短日时窗（如《诗经》「终朝」、《庄子》「朝菌」）。",
+          "source_hint": "先秦经子",
+          "excludes": "读 zhāo 指短周期晨端，区别于政权朝代 cháo。"
+        },
+        {
+          "id": "朝@cháo@H1",
+          "reading": "cháo",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "朝见、朝廷、面向（读 cháo，如《左传》「朝觐」、《孟子》「百川朝海」）。",
+          "source_hint": "先秦经史",
+          "excludes": "兼含物理/向量朝向与政治朝廷制度（S2）。"
+        },
+        {
+          "id": "朝@cháo@H2",
+          "reading": "cháo",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "朝代、历史纪元（如「汉朝」「唐朝」）。",
+          "source_hint": "汉唐史书"
+        }
+      ]
+    },
+    {
+      "char": "兴",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xīng",
+        "xìng"
+      ],
+      "etymology_h0": "繁体「興」，甲骨文从舁从同（众人齐力抬举之形），《说文》：「起也。」本义共举兴起（`xīng`），引申为诗赋起兴与兴致（`xìng`）。",
+      "unifying_core": "由协同托举起动（`xīng`）派生出兴盛演化与主观兴致（`xìng`）。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`xīng/xìng`）！与「衰」成周期张力轴；`xīng` 为起振/兴盛，`xìng` 为兴致/诗兴。",
+      "senses": [
+        {
+          "id": "兴@xīng@H0",
+          "reading": "xīng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象四手共举一物而起，本义合力兴起。",
+          "source_hint": "甲骨文 / 《说文》舁部"
+        },
+        {
+          "id": "兴@xīng@H1",
+          "reading": "xīng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "兴起、兴盛、发动（如《易》「其兴也勃」、《论语》「礼乐兴」）。",
+          "source_hint": "先秦经子",
+          "excludes": "兴盛期可能潜伏消耗自身条件的风险。"
+        },
+        {
+          "id": "兴@xīng@H1#2",
+          "reading": "xīng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「兴之」：兴办、振兴、激活（initiate / revive）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "兴@xìng@H2",
+          "reading": "xìng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "兴致、情趣、诗学「比兴」之触发兴感（读 xìng）。",
+          "source_hint": "汉唐诗话/文学批评",
+          "excludes": "读 xìng 属审美心理范畴（S2），非系统增长或发动。"
+        }
+      ]
+    },
+    {
+      "char": "衰",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shuāi",
+        "cuī"
+      ],
+      "etymology_h0": "甲骨文象蓑衣覆身之形，本义雨衣（古借作「蓑」）；后借为衰减微弱（`shuāi`）与丧服等差（`cuī`）。",
+      "unifying_core": "活力、增益或规模持续下降之衰减过程（decay / decline / attenuation），与「兴」对偶。",
+      "atlas_position": "01_unfolding_time / 衰减与耗散趋势原语；与「兴」成周期轴，与 `D-ANAL-033`/`D-XMOD-004` 收缩包络呼应。",
+      "senses": [
+        {
+          "id": "衰@shuāi@H0",
+          "reading": "shuāi",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "甲骨文象草衣（蓑）之形，假借为衰落义。",
+          "source_hint": "甲骨文 / 《说文》衣部"
+        },
+        {
+          "id": "衰@shuāi@H1",
+          "reading": "shuāi",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "衰落、衰减、减弱（如《左传》「再而衰，三而竭」、《老子》「物壮则老」之衰）。",
+          "source_hint": "先秦经史",
+          "excludes": "需辨别良性阻尼衰减与有害存续耗竭。"
+        },
+        {
+          "id": "衰@cuī@H1",
+          "reading": "cuī",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "等差递减与丧服「斩衰/齐衰」（读 cuī）。",
+          "source_hint": "《仪礼》《礼记》"
+        },
+        {
+          "id": "衰@shuāi@H4",
+          "reading": "shuāi",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "衰减率、指数衰减、收缩因子（decay / attenuation / contraction）。",
+          "source_hint": "近现代物理/动力系统"
+        }
+      ]
+    },
+    {
+      "char": "死",
+      "family": "01_unfolding_time",
+      "readings": [
+        "sǐ"
+      ],
+      "etymology_h0": "甲骨文从歹（残骨）从人（跪人），象人拜于残骸之侧，《说文》：「澌也，人所离也。」",
+      "unifying_core": "生命或系统的不可逆终结与活力归零（irreversible death / absorbing dead state）。",
+      "atlas_position": "01_unfolding_time / 不可逆吸收态极点；与「活」严格对偶，与「灭」辨别个体失活 vs 整体熄灭消亡。",
+      "senses": [
+        {
+          "id": "死@sǐ@H0",
+          "reading": "sǐ",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从歹从人，象人致哀于枯骨旁，本义生命消散。",
+          "source_hint": "甲骨文 / 《说文》歹部"
+        },
+        {
+          "id": "死@sǐ@H1",
+          "reading": "sǐ",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "死亡、不可逆失活、僵死（如《庄子》「方生方死」、《左传》「死生」）。",
+          "source_hint": "先秦经子",
+          "excludes": "与可逆停顿不同，死是吸收态/不可逆边界。"
+        },
+        {
+          "id": "死@sǐ@H4",
+          "reading": "sǐ",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "死锁、死态、失活吸收态（deadlock / absorbing dead state / termination-without-recovery）。",
+          "source_hint": "近现代并发系统/生态"
+        }
+      ]
+    },
+    {
+      "char": "活",
+      "family": "01_unfolding_time",
+      "readings": [
+        "huó"
+      ],
+      "etymology_h0": "小篆从水昏/舌声，《说文》：「流声也。」（水活活然），后借用为生存鲜活义。",
+      "unifying_core": "持续流动运转并保有继续演化之余地（live / viable / active），与「死」成正反对偶。",
+      "atlas_position": "01_unfolding_time / 存续活核直译字！映射 `LiveKernel` / `JointKernel` 之「观活/联活」与活力存续。",
+      "senses": [
+        {
+          "id": "活@huó@H0",
+          "reading": "huó",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从水𠯑声，本义水流活活有声，引申为有生机。",
+          "source_hint": "《说文》水部"
+        },
+        {
+          "id": "活@huó@H1",
+          "reading": "huó",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "生存、鲜活、保有生机（如《孟子》「不可活」、《庄子》「活人」）。",
+          "source_hint": "先秦经子",
+          "excludes": "暂时尚活不等于拥有长期闭环存续核。"
+        },
+        {
+          "id": "活@huó@H1#2",
+          "reading": "huó",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「活之」：救活、保全生机、激活（revive / keep alive）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "活@huó@H4",
+          "reading": "huó",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "活核、活性、可存续（liveness / live kernel / viability）。",
+          "source_hint": "近现代形式化/Dao 语义"
+        }
+      ]
+    },
+    {
+      "char": "灭",
+      "family": "01_unfolding_time",
+      "readings": [
+        "miè"
+      ],
+      "etymology_h0": "繁体「滅」，甲骨文象以水或器盖灭火之形，《说文》：「尽也。」",
+      "unifying_core": "火焰、信号、种群或制度归于熄灭消散（extinction / annihilation / quench）。",
+      "atlas_position": "01_unfolding_time / 熄灭与跨模态逃逸/佛典混用高危字！`H1` 熄灭消亡 vs `H2` 佛典寂灭 `nirvāṇa`（S3）。",
+      "senses": [
+        {
+          "id": "灭@miè@H0",
+          "reading": "miè",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从水从烕（火），以水覆火使熄灭。",
+          "source_hint": "甲骨文 / 《说文》水部"
+        },
+        {
+          "id": "灭@miè@H1",
+          "reading": "miè",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "熄灭、覆亡、归于零（如《左传》「灭国」、《庄子》「火之灭」）。",
+          "source_hint": "先秦经史",
+          "excludes": "须区分自然熄灭与外部施为扑灭。"
+        },
+        {
+          "id": "灭@miè@H1#2",
+          "reading": "miè",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动「灭之」：扑灭、抹除、消除（extinguish / erase）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "灭@miè@H2",
+          "reading": "miè",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐佛典「寂灭」「灭度」「苦集灭道」（对译梵语 `nirvāṇa` / `nirodha`）。",
+          "source_hint": "汉唐佛典译场",
+          "excludes": "属解脱论宗教范畴（S3），绝不可混同为物理熄灭或系统崩溃。"
+        },
+        {
+          "id": "灭@miè@H4",
+          "reading": "miè",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "灭绝、模态熄灭、归零（extinction / mode collapse / vanishing）。",
+          "source_hint": "近现代生态/ML 动力学"
+        }
+      ]
+    },
+    {
+      "char": "着",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhuó",
+        "zháo",
+        "zhe"
+      ],
+      "etymology_h0": "由「著」分化而来，从艸者声，本义显明与附着（`zhuó`）；后派生出接触生效（`zháo`）及持续态体貌助词（`zhe`）。",
+      "unifying_core": "附着粘滞（`zhuó`）→ 触发命中（`zháo`）→ 进行持续体貌（`zhe`）；佛典「着相」更把附着转入执念壁（S3）。",
+      "atlas_position": "01_unfolding_time / 核心多音字（`zhuó/zháo/zhe`）！也是观测执念「着相」（S3）与体貌语法化关键节点。",
+      "senses": [
+        {
+          "id": "着@zhuó@H0",
+          "reading": "zhuó",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "本字「著」，从艸者声，引申为附着粘贴、穿戴落定。",
+          "source_hint": "《说文》艸部（「著」）"
+        },
+        {
+          "id": "着@zhuó@H1",
+          "reading": "zhuó",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "附着、落定、穿戴着落（读 zhuó，如「附着」「着力」「着落」）。",
+          "source_hint": "先秦秦汉典籍",
+          "excludes": "读 zhuó 表空间/因果附着，区别于口语生效 zháo。"
+        },
+        {
+          "id": "着@zhuó@H2",
+          "reading": "zhuó",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "汉唐佛典「执着」「着相」（对译 `abhiniveśa` / `upādāna`，对表象的黏着执取）。",
+          "source_hint": "汉唐佛典译场",
+          "excludes": "属解脱论/心性壁（S3），不可混同为物理附着或状态停留。"
+        },
+        {
+          "id": "着@zháo@H2",
+          "reading": "zháo",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "触及、燃起、命中、入睡（读 zháo，如「着火」「着地」「不着边际」）。",
+          "source_hint": "唐宋以降口语/文献",
+          "excludes": "读 zháo 表状态触发达成，不同于持久附着 zhuó。"
+        },
+        {
+          "id": "着@zhe@H2",
+          "reading": "zhe",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "持续体貌助词（读 zhe，标记动作或状态仍处于进行/存留中，如「留着」「看着」）。",
+          "source_hint": "唐宋变文/语录",
+          "excludes": "纯语法体貌标记（ongoing aspect），不可当实词附着解读。"
+        }
+      ]
     }
   ]
 }

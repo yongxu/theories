@@ -131,6 +131,19 @@
           "status": "mapped",
           "gloss": "形式定律/核心定理（Law / Theorem）：经零公理或受控公理机核的结构约束。",
           "source_hint": "Dao.Core.Boundaries; daoli_lexicon.json law_dynamics"
+        },
+        {
+          "id": "律@lǜ@H1#2",
+          "reading": "lǜ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "律之/以律约束（ming_dong）：名词动用，以法则或均度绳束状态与行为。",
+          "source_hint": "《国语》《荀子》律身、律度"
         }
       ]
     },
@@ -346,6 +359,20 @@
           "status": "candidate",
           "gloss": "律义之界参量（Wall 2 Normative Parameter）：显式标出独立于动力学的价值参数。",
           "source_hint": "Dao.Core.Boundaries.ParamIndep; daoli_lexicon.json normative_ought"
+        },
+        {
+          "id": "义@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "义之/释义（ming_dong）：名词动用，界定并赋予符号或言辞之所指。",
+          "source_hint": "《墨经》《荀子》名实释义",
+          "excludes": "释义仅固定约定语义，不等同于赋予规范正当性。"
         }
       ]
     },
@@ -411,6 +438,20 @@
           "status": "mapped",
           "gloss": "参数独立性（ParamIndep / 独 ⊭）：律义之界的核心前提与反模型证词。",
           "source_hint": "Dao.Core.Boundaries.ParamIndep; independentNecessaryCountermodel"
+        },
+        {
+          "id": "独@dú@H1#2",
+          "reading": "dú",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "独之/自以为独异（yi_dong）：意动用法，主观视某对象或自身为孤立例外。",
+          "source_hint": "先秦文献意动用法",
+          "excludes": "主观意动之「独」属 S3 态度评价，严禁混同为 S1 参数独立性。"
         }
       ]
     },
@@ -863,6 +904,19 @@
       "atlas_position": "全称量词虚词，直接决定「律」的适用范围与反例推翻方式。",
       "senses": [
         {
+          "id": "凡@fán@H0",
+          "reading": "fán",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "盘架/总括器形：甲骨文象盘案或帆架之形，本义统括器物，引申为「凡/全称总括」。",
+          "source_hint": "甲骨文；《说文》：「凡，最括也。」"
+        },
+        {
           "id": "凡@fán@H1",
           "reading": "fán",
           "era": "H1",
@@ -1045,6 +1099,19 @@
       "atlas_position": "与「非」构成命题/谓词否定对偶，支撑「不可非」（¬¬p）。",
       "senses": [
         {
+          "id": "不@bù@H0",
+          "reading": "bù",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "花萼蒂形/鸟飞不返之象：甲骨文初象植物花蒂下垂（一说《说文》鸟飞上翔不下来），后假借为否定副词。",
+          "source_hint": "甲骨文；《说文》：「不，鳥飛上翔不下來也。」"
+        },
+        {
           "id": "不@bù@H1",
           "reading": "bù",
           "era": "H1",
@@ -1123,6 +1190,19 @@
       "atlas_position": "与「然」构成真值对偶，同时保留 `否@pǐ@H1` 经典异读。",
       "senses": [
         {
+          "id": "否@fǒu@H0",
+          "reading": "fǒu",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "口出不词：从口从不，分化为口头否定答语「不然」之专用形。",
+          "source_hint": "《说文》：「否，不也。」"
+        },
+        {
           "id": "否@fǒu@H1",
           "reading": "fǒu",
           "era": "H1",
@@ -1161,6 +1241,19 @@
       "unifying_core": "显式标出局部前提或可切换假设，把结论限制在「若」成立之处境内。",
       "atlas_position": "与「则」构成条件句框架（`若…则…`），严格区分局部假设与无设之律。",
       "senses": [
+        {
+          "id": "若@ruò@H0",
+          "reading": "ruò",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "跪女理发/择菜之象：甲骨文象人跪姿理顺头发（一说择菜），本义为顺从、和顺。",
+          "source_hint": "甲骨文；《说文》：「若，擇菜也。」"
+        },
         {
           "id": "若@ruò@H1#1",
           "reading": "ruò",
@@ -1265,7 +1358,8 @@
           "gloss": "充要刻画/恰当（iff / exact characterization）：双向蕴涵无盈无亏。",
           "source_hint": "Dao.Core.Guarantee.characteristicIff"
         }
-      ]
+      ],
+      "h0_exempt": true
     },
     {
       "char": "推",
@@ -1331,6 +1425,19 @@
       "atlas_position": "与「而」（顺承/转折/序合）、「或」（析取）构成基础逻辑连词三角。",
       "senses": [
         {
+          "id": "且@qiě@H0",
+          "reading": "qiě",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "俎几初形：甲骨文象祭祀陈肉之案几（「俎」初文），后假借为时间副词与并列连词。",
+          "source_hint": "甲骨文；《说文》：「且，所以薦也。」"
+        },
+        {
           "id": "且@qiě@H1",
           "reading": "qiě",
           "era": "H1",
@@ -1355,6 +1462,19 @@
       "unifying_core": "连接前后两项状态或步骤，常保有时序先后与张力对照（非纯静态对称合取）。",
       "atlas_position": "与「且」对比：「且」重并列对称合取，「而」重顺承演化与转折。",
       "senses": [
+        {
+          "id": "而@ér@H0",
+          "reading": "ér",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "颊须之象：甲骨文/金文象口下胡须垂落之形，后假借为先秦最常用连接虚词。",
+          "source_hint": "甲骨文/金文；《说文》：「而，頰毛也。」"
+        },
         {
           "id": "而@ér@H1#1",
           "reading": "ér",
@@ -1540,6 +1660,19 @@
           "status": "historical_only",
           "gloss": "并州地名（bīng）：汉代十三刺史部之一，专名异读。",
           "source_hint": "《汉书·地理志》「并州」"
+        },
+        {
+          "id": "并@bìng@H1#2",
+          "reading": "bìng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "并合/并集（nominalize）：连接词名词化，指代同时并置之多项组合整体。",
+          "source_hint": "先秦算筹/合并表述"
         }
       ]
     },
@@ -1553,6 +1686,19 @@
       "unifying_core": "在给定约束与所有可达分支上均不可避免地成立（`□` / Necessity）。",
       "atlas_position": "与「可」（`◇`）构成模态对偶；警惕把S2经验高概率夸大为S1「必」。",
       "senses": [
+        {
+          "id": "必@bì@H0",
+          "reading": "bì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "戈柲固柄/分界标杆：甲骨文/金文象捆缚加固戈柄或立标分界，后假借为必然模态。",
+          "source_hint": "甲骨文/金文；《说文》：「必，分極也。」"
+        },
         {
           "id": "必@bì@H1",
           "reading": "bì",
@@ -1593,6 +1739,19 @@
       "atlas_position": "与「必」构成模态对偶，并需严防把「可行(S1)」与「许可(S3/Fa)」混同。",
       "senses": [
         {
+          "id": "可@kě@H0",
+          "reading": "kě",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "口舒受肯之象：从口从丂，本义为发声呼气顺畅而表示应肯。",
+          "source_hint": "甲骨文；《说文》：「可，肎也。」"
+        },
+        {
           "id": "可@kě@H1",
           "reading": "kě",
           "era": "H1",
@@ -1631,6 +1790,19 @@
       "unifying_core": "在无限或长程序列中不断重现、无穷多次出现（`□◇` / Infinitely Often）。",
       "atlas_position": "时序模态与有界公平的关键量词，区别于恒常「常」（每步皆然 `□`）。",
       "senses": [
+        {
+          "id": "屡@lǚ@H0",
+          "reading": "lǚ",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "频往之象：本作「屢」（《说文》新附/通「婁」），本义为数次往返重复。",
+          "source_hint": "《说文》：「屢，數也。」；古通「婁」"
+        },
         {
           "id": "屡@lǚ@H1",
           "reading": "lǚ",
@@ -1709,6 +1881,20 @@
           "status": "mapped",
           "gloss": "外延等价/观察不可分（EQ / PrefixAgree）：`wen_op_v0` 等值算子与分裂条件前件。",
           "source_hint": "wen_op_v0.json EQ; Dao.Core.Boundaries.agreeRefutesExactClassifier"
+        },
+        {
+          "id": "同@tóng@H1#2",
+          "reading": "tóng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "同之/以为同（yi_dong）：意动用法，主观将异质实例归并视作同类。",
+          "source_hint": "《墨经》同异之辩",
+          "excludes": "主观「以为同」受第一壁同前缀盲区限制，不等同于 S1 等价关系。"
         }
       ]
     },
@@ -1761,6 +1947,20 @@
           "status": "mapped",
           "gloss": "分裂/非同（Split / Diverge）：同前缀之后结果分叉，或判定层面相异。",
           "source_hint": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit"
+        },
+        {
+          "id": "异@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "异之/以为奇异（yi_dong）：意动用法，主观视某事为殊异非常。",
+          "source_hint": "《左传》《史记》「异之」",
+          "excludes": "主观诧异属评价姿态，区别于 S1 可观面可分谓词。"
         }
       ]
     },
@@ -1932,6 +2132,20 @@
           "gloss": "纲常规范/三纲五常（Normative Constant, S3）：汉宋伦理秩序之不可移条目（独 ⊭）。",
           "source_hint": "汉董仲舒/宋明「三纲五常」; slot_fiber_atlas.json chang.norm_constant_s3",
           "excludes": "S3规范伦理概念，严禁入S1形式核。"
+        },
+        {
+          "id": "常@cháng@H1#2",
+          "reading": "cháng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "常道/常例（nominalize）：恒常谓词名词化，指代跨域保持之常态或规律项。",
+          "source_hint": "《老子》《荀子》常道、常理",
+          "excludes": "仅指 S1 不变常项，与宋明伦理纲常(S3)分阶。"
         }
       ]
     },
@@ -2014,6 +2228,20 @@
           "gloss": "当且仅当（↔ / IFF）：现代逻辑双条件等价连词，精确刻画双向蕴涵。",
           "source_hint": "wen_op_v0.json IFF_CONNECTIVE",
           "excludes": "仅在 `当且仅当` 复合语境下映射为 ↔，孤立裸 `当` 须保留 `MetaFork/缺`。"
+        },
+        {
+          "id": "当@dāng@H1#2",
+          "reading": "dāng",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "当之/以为应当（yi_dong）：意动滑向规范判断，主观视某举为理当如此。",
+          "source_hint": "先秦规范判断意动用法",
+          "excludes": "意动「当之」暗含价值准则，受第二壁律义之界隔离。"
         }
       ]
     },
@@ -2080,6 +2308,20 @@
           "status": "historical_only",
           "gloss": "规范合宜/应当（Normative Appropriateness, S3）：伦理礼教要求之应该（独 ⊭）。",
           "source_hint": "宋明理学「义者宜也」"
+        },
+        {
+          "id": "宜@yí@H1#2",
+          "reading": "yí",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宜之/以为相宜（yi_dong）：意动用法，将某处境评断为可取合宜。",
+          "source_hint": "先秦礼论与政论",
+          "excludes": "主观评断「宜之」属 S3，区别于 S1 结构约束适配。"
         }
       ]
     },
@@ -2146,6 +2388,20 @@
           "status": "historical_only",
           "gloss": "人欲/私欲（Moralized Desire, S3）：宋明「存天理灭人欲」中被贬斥之伦理范畴（独 ⊭）。",
           "source_hint": "宋明理学"
+        },
+        {
+          "id": "欲@yù@H1#2",
+          "reading": "yù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "所欲/欲求对象（nominalize）：趋向模态名词化为被欲望追逐之对象。",
+          "source_hint": "《孟子》《荀子》所欲",
+          "excludes": "名词化后极易在宋明语境滑入 S3「人欲」道德评断。"
         }
       ]
     },
@@ -2159,6 +2415,19 @@
       "unifying_core": "划定唯一性或排他范围（「唯此为真，余皆排除」）。",
       "atlas_position": "排他限定副词，用于刻画唯一实现与粗观测投影（如 `唯见`）。",
       "senses": [
+        {
+          "id": "唯@wéi@H0",
+          "reading": "wéi",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "应诺之声：从口隹声（甲骨文/金文多借「隹」），本义为恭敬应答「诺」。",
+          "source_hint": "《说文》：「唯，諾也。」"
+        },
         {
           "id": "唯@wéi@H1",
           "reading": "wéi",
@@ -2289,6 +2558,19 @@
           "status": "candidate",
           "gloss": "实证所为/被（empirical action / passive marker）：汉唐「为…所…」被动句式。",
           "source_hint": "daoli_lexicon.json empirical_action"
+        },
+        {
+          "id": "为@wéi@H1#2",
+          "reading": "wéi",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "所为/行为（nominalize）：施为动词名词化为可记录、可审计之具体行动项。",
+          "source_hint": "《论语》《韩非子》所为"
         }
       ]
     },
@@ -2354,6 +2636,19 @@
       "unifying_core": "把谓词切片打包为满足该谓词之个体集合/子类型（`{x | P(x)}`）。",
       "atlas_position": "与「所」构成施事/受事名词化黄金对偶（`ZheSlice` vs `SuoImage`）。",
       "senses": [
+        {
+          "id": "者@zhě@H0",
+          "reading": "zhě",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "烹煮/遮蔽初文：甲骨文/金文象柴火煮物（或言竹篱遮蔽），后虚化为别事词与名词化标记。",
+          "source_hint": "甲骨文/金文；《说文》：「者，別事詞也。」"
+        },
         {
           "id": "者@zhě@H1#1",
           "reading": "zhě",
@@ -2470,6 +2765,19 @@
       "atlas_position": "作用域定域虚词（`ContextLoc` / `HORIZON` 范围引导），防全称无界泛化。",
       "senses": [
         {
+          "id": "于@yú@H0",
+          "reading": "yú",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "气舒平出之象：甲骨文/金文象呼气舒缓延伸，后虚化为处所与范围介词。",
+          "source_hint": "甲骨文/金文；《说文》：「于，於也。象氣之舒亏。」"
+        },
+        {
           "id": "于@yú@H1",
           "reading": "yú",
           "era": "H1",
@@ -2584,6 +2892,1998 @@
           "status": "mapped",
           "gloss": "相互/双向耦合（Mutual / Symmetric Coupling）：多主体间互为输入与约束。",
           "source_hint": "daoli_lexicon.json mutual; Dao.Alignment.CoAlignment"
+        }
+      ]
+    },
+    {
+      "char": "天",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "tiān"
+      ],
+      "etymology_h0": "甲骨文象正面站立之人突出头部（或顶上加一横指天顶），本义为人的头顶，引申为头顶之苍穹与至高主宰。",
+      "unifying_core": "超出局部主体可控范围的苍穹、自然总域与终极秩序之总称（跨层极易混淆自然律与道德本体）。",
+      "atlas_position": "宏观概念史核心词与第二壁高危词：须严格区分物理天空/自然边界(S1/S2)与宋明天理/天命(S3)。",
+      "senses": [
+        {
+          "id": "天@tiān@H0",
+          "reading": "tiān",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "颠顶/苍穹：甲骨文象人首顶端，本义为头顶，引申为高远天空。",
+          "source_hint": "甲骨文；《说文》：「天，顚也。至高無上。」"
+        },
+        {
+          "id": "天@tiān@H1",
+          "reading": "tiān",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "自然总域/外生环境（荀子「明于天人之分」）：不受局部意志支配的外在条件集合。",
+          "source_hint": "《荀子·天论》《庄子·秋水》",
+          "excludes": "与《尚书》《孟子》具意志之「天命/主宰之天」(S3)严格区分。"
+        },
+        {
+          "id": "天@tiān@H2",
+          "reading": "tiān",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉代天人感应/佛典天界（deva）：以天象灾异推演人事吉凶，或指六道天人。",
+          "source_hint": "董仲舒《春秋繁露》；汉译佛典「天」",
+          "excludes": "跨壁混同自然异象与规范赏罚，仅作 wall_marker。"
+        },
+        {
+          "id": "天@tiān@H3",
+          "reading": "tiān",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明天理本体（「存天理，灭人欲」）：将自然秩序道德化为先验规范本体。",
+          "source_hint": "二程、朱熹《四书章句集注》",
+          "excludes": "严禁充作 S1 动力学原语；受第二壁律义之界隔离。"
+        },
+        {
+          "id": "天@tiān@H4",
+          "reading": "tiān",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代自然/天文/环境系统：去人格化之经验时空域与外部环境。",
+          "source_hint": "现代汉语「天气/天文/天然」"
+        }
+      ]
+    },
+    {
+      "char": "人",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "rén"
+      ],
+      "etymology_h0": "甲骨文象侧立屈臂弯腰之人全身形，本义为自然人个体。",
+      "unifying_core": "能承受后果、发出行动并承担判断责任之有限主体载体。",
+      "atlas_position": "主权与责任归属核心词：区别生物个体(S1/S2)、佛典人趣(U)与宋明道德人伦(S3)。",
+      "senses": [
+        {
+          "id": "人@rén@H0",
+          "reading": "rén",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "侧立人形：甲骨文象人体侧面之形，指单个具体自然人。",
+          "source_hint": "甲骨文；《说文》：「人，天地之性最貴者也。」"
+        },
+        {
+          "id": "人@rén@H1",
+          "reading": "rén",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "有限行动者/参与主体（荀子「天人之分」、墨子「兼爱」）：与「天」相对之有边界能动者。",
+          "source_hint": "《荀子·天论》《论语》",
+          "excludes": "先秦「人」之伦理身份须在具体契约与角色关系中明示，不直接由生物学推出。"
+        },
+        {
+          "id": "人@rén@H2",
+          "reading": "rén",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "汉唐户籍编民/法律责任主体（亦含佛典「人趣/manuṣya」）：受制度身份与权利义务界定。",
+          "source_hint": "《唐律疏议》；汉译佛典"
+        },
+        {
+          "id": "人@rén@H3",
+          "reading": "rén",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明道德人伦与「人欲/人心」：置于天理与气质对立轴中的规范性人格范畴。",
+          "source_hint": "朱熹《中庸章句序》「人心惟危」",
+          "excludes": "S3 道德人格评价受第二壁隔离，不得直接映射为 S1 代理模型。"
+        },
+        {
+          "id": "人@rén@H4",
+          "reading": "rén",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "人类主权载体（Human Sovereign / Bearer）：现代对齐语境中不可被 AI 替代之终局受偿与裁决主体。",
+          "source_hint": "现代汉语；Dao.Alignment.SovereignGovernance 语境"
+        }
+      ]
+    },
+    {
+      "char": "心",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "xīn"
+      ],
+      "etymology_h0": "甲骨文象心脏腔室与心脉血管之轮廓，本义为人体心脏器官。",
+      "unifying_core": "内部隐含状态、觉知倾向与价值取舍之总括隐喻载体。",
+      "atlas_position": "四壁高危多义词：物理脏器(H0)、内部状态(H1)、佛典心识 citta(H2/U)、宋明本心心即理(H3/S3)必须严格分纤。",
+      "senses": [
+        {
+          "id": "心@xīn@H0",
+          "reading": "xīn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心脏器官：甲骨文象心脏形，古人兼以为思虑所在之处。",
+          "source_hint": "甲骨文；《说文》：「心，人心，土藏，在身之中。」"
+        },
+        {
+          "id": "心@xīn@H1",
+          "reading": "xīn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "隐蔽内在状态/思虑倾向（孟子「四端之心」、荀子「心者形之君」）：不可直接外显观测之内部评估器。",
+          "source_hint": "《孟子》《荀子·解蔽》",
+          "excludes": "外显行为同前缀时，内在「心」未必相同（模世之界）。"
+        },
+        {
+          "id": "心@xīn@H2",
+          "reading": "xīn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典心识/阿赖耶识（citta / manas）：汉译唯识与禅宗指代超验觉知与染净流转之本。",
+          "source_hint": "玄奘译《成唯识论》；《六祖坛经》",
+          "excludes": "超验心识(U)不可混同于可观测状态机或神经网络隐向量。"
+        },
+        {
+          "id": "心@xīn@H3",
+          "reading": "xīn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明道心/本心/心即理：陆王心学与程朱「统性情」将心升格为宇宙道德本体。",
+          "source_hint": "朱熹《语类》；王阳明《传习录》",
+          "excludes": "严禁充作 exact_primitive；受第二壁律义之界严格隔离。"
+        },
+        {
+          "id": "心@xīn@H4",
+          "reading": "xīn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代心理/认知状态（mind / psyche）：经验心理学与认知科学所测之可操作构念。",
+          "source_hint": "现代汉语「心理/心智/认知」"
+        }
+      ]
+    },
+    {
+      "char": "性",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "xìng"
+      ],
+      "etymology_h0": "从心生声（先秦金文/竹简常直作「生」，《说文》：「人之陽氣性善者也」），本义为与生俱来之倾向与资质。",
+      "unifying_core": "被归因于系统或生命体「固有/先验」的持久性质（极易把后天构造伪装成先天本质）。",
+      "atlas_position": "第二壁核心高危词：辨别生物资质(H0/H1)、佛典自性/佛性(H2/U)与宋明理即性/天命之性(H3/S3)。",
+      "senses": [
+        {
+          "id": "性@xìng@H0",
+          "reading": "xìng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "生而具之（「生之谓性」）：与「生」同源，指生命体天生具有之禀赋与趋向。",
+          "source_hint": "郭店楚简《性自命出》；《告子》"
+        },
+        {
+          "id": "性@xìng@H1",
+          "reading": "xìng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "先秦人性论（孟子性善、荀子性恶）：关于人之道德潜能与规范起点之争论。",
+          "source_hint": "《孟子·告子》《荀子·性恶》",
+          "excludes": "由经验倾向推演应然善恶属跨壁判断（独 ⊭）。"
+        },
+        {
+          "id": "性@xìng@H2",
+          "reading": "xìng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典自性/法性/佛性（svabhāva / dharmatā）：汉译中观破「自性」执著，涅槃系立「佛性」。",
+          "source_hint": "鸠摩罗什译《中论》；《大般涅槃经》",
+          "excludes": "中观/佛性(U)严禁混同为数学公理或类型本质。"
+        },
+        {
+          "id": "性@xìng@H3",
+          "reading": "xìng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「性即理」/天命之性：张载程朱区分天地之性与气质之性，将道德本体内化于人。",
+          "source_hint": "张载《正蒙》；程颐、朱熹",
+          "excludes": "S3 道德本质论受第二壁隔离，不得映射为 S1 不变量。"
+        },
+        {
+          "id": "性@xìng@H4",
+          "reading": "xìng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代属性/性质/特性（property / attribute）：科学语境中由操作测试界定的可复现特征。",
+          "source_hint": "现代汉语「稳定性/线性/毒性」"
+        }
+      ]
+    },
+    {
+      "char": "命",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "mìng"
+      ],
+      "etymology_h0": "甲骨文与「令」同字（象人跪伏于屋下或冠冕之下受谕），本义为上位发令、召遣。",
+      "unifying_core": "由外部不可抗之指令或条件加诸承受者的约束、寿限或命运。",
+      "atlas_position": "规范与因果分界词：从具体发令(H0)分化出命令制度(Fa)、寿限(S2)与天命宿命(S3/U)。",
+      "senses": [
+        {
+          "id": "命@mìng@H0",
+          "reading": "mìng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "发令召遣：甲骨文「命/令」同形，象人跪受口谕指令。",
+          "source_hint": "甲骨文；《说文》：「命，使也。从口从令。」"
+        },
+        {
+          "id": "命@mìng@H1",
+          "reading": "mìng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "天命/命限（《论语》「死生有命」）：既指政治授权「受命」，也指主体无法自主改写之外生遭遇。",
+          "source_hint": "《尚书》《论语·颜渊》",
+          "excludes": "勿将不可改写之外生境遇自动等同于道德正当性。"
+        },
+        {
+          "id": "命@mìng@H2",
+          "reading": "mìng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "汉唐诏命/命数：制度上指君主政令文书；方术与佛典业报中亦指宿命(karma-vipāka)。",
+          "source_hint": "汉唐制诏；《论衡·命禄》"
+        },
+        {
+          "id": "命@mìng@H3",
+          "reading": "mìng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「性命之学」/安身立命：天理赋于人之道德使命与形上根源。",
+          "source_hint": "程朱《中庸》「天命之谓性」注",
+          "excludes": "S3 形上使命受第二壁隔离，不得充当 S1 精确原语。"
+        },
+        {
+          "id": "命@mìng@H4",
+          "reading": "mìng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代生命/指令/命题（life / command / proposition）：跨领域分歧词，须随语境明示。",
+          "source_hint": "现代汉语「生命/命令/命题」"
+        }
+      ]
+    },
+    {
+      "char": "德",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "dé"
+      ],
+      "etymology_h0": "甲骨文从彳从直（无心旁，金文始加心作「惪」），本义为沿道直行、正视顺遂（后训「得也」）。",
+      "unifying_core": "主体经践行后内化或获外在归属之持久品性/效验（从直行实效演为最高道德誉词）。",
+      "atlas_position": "第二壁核心词：严格隔离先秦实效/政治德威与宋明心性德目(S3)，严禁充作 exact_primitive。",
+      "senses": [
+        {
+          "id": "德@dé@H0",
+          "reading": "dé",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "循道直行：甲骨文从彳直声（不从心），象沿道路直视而行，金文加心作「惪」。",
+          "source_hint": "甲骨文/金文；《说文》：「德，升也。」（惪，外得於人，內得於己也。）"
+        },
+        {
+          "id": "德@dé@H1",
+          "reading": "dé",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "先秦德威/内得（「敬德保民」「上德不德」）：兼含具体效能属性与政治/伦理品格赞誉。",
+          "source_hint": "《尚书》《老子》《论语》",
+          "excludes": "包含价值赞誉与规范期待，不得由单一行为表现(S2)反推。"
+        },
+        {
+          "id": "德@dé@H2",
+          "reading": "dé",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉代五德终始/佛典功德（puṇya）：制度化宇宙循环符号或可积聚之宗教福业。",
+          "source_hint": "邹衍/汉代五德；汉译佛典「功德」"
+        },
+        {
+          "id": "德@dé@H3",
+          "reading": "dé",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明德性/明德本体（「明明德」）：将德确立为超越功利实效之纯然道德本体。",
+          "source_hint": "朱熹《大学章句》；王阳明",
+          "excludes": "严禁充作 S1 形式原语；仅作第二壁 wall_marker。"
+        },
+        {
+          "id": "德@dé@H4",
+          "reading": "dé",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "现代道德/伦理规范（morality / virtue）：须与可测奖励信号或合规打分严格区分。",
+          "source_hint": "现代汉语「道德/德育/美德」"
+        }
+      ]
+    },
+    {
+      "char": "礼",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "lǐ"
+      ],
+      "etymology_h0": "甲骨文作「豐」（象器皿盛二串玉行祭祀之形），后增示旁作「禮」，本义为祭神致福之器物与仪式。",
+      "unifying_core": "由显式程序、角色分工与互让边界构成的公共协调秩序。",
+      "atlas_position": "制度规范(Fa)与本体伦理(S3)分界词：须剥离宋明「礼即天理」(S3)，回到可议可改的契约程序(Fa)。",
+      "senses": [
+        {
+          "id": "礼@lǐ@H0",
+          "reading": "lǐ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "祭器行礼：甲骨文「豐」象豆器承玉以祭，本义为具体祭祀陈设与操作。",
+          "source_hint": "甲骨文；《说文》：「禮，履也。所以事神致福也。」"
+        },
+        {
+          "id": "礼@lǐ@H1",
+          "reading": "lǐ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "先秦礼制/仪节规范（《礼记》《荀子·礼论》）：划分角色边界、权责次序与争议裁决的公共约定。",
+          "source_hint": "《仪礼》《荀子·礼论》",
+          "excludes": "属条件性社会契约(Fa)，非自然动力学律(S1)。"
+        },
+        {
+          "id": "礼@lǐ@H2",
+          "reading": "lǐ",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "candidate",
+          "gloss": "汉唐礼法合流：国家典章与宗法仪轨制度化（《大唐开元礼》），与成文法「律」并立互补。",
+          "source_hint": "《大唐开元礼》；汉唐礼制"
+        },
+        {
+          "id": "礼@lǐ@H3",
+          "reading": "lǐ",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「礼者理也」/三纲礼教：将历史性制度程序绝对化为不可质疑之天理本体。",
+          "source_hint": "二程、朱熹；宋明礼学",
+          "excludes": "严禁把历史制度包装成天然不可改之 S1/S3 绝对律。"
+        },
+        {
+          "id": "礼@lǐ@H4",
+          "reading": "lǐ",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "现代礼仪/外交礼节/协议规程（protocol / etiquette）：可协商、可修订之显式交互规约。",
+          "source_hint": "现代汉语「礼仪/礼节/协议」"
+        }
+      ]
+    },
+    {
+      "char": "诚",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "chéng"
+      ],
+      "etymology_h0": "从言成声（《说文》：「信也」），本义为言说落实成实、表里相应无伪。",
+      "unifying_core": "表述与实情/意图之间的一致性（警惕将其膨胀为形上全知本体）。",
+      "atlas_position": "第二壁防膨胀词：区分语言真率(S1/S2)与《中庸》/宋明宇宙本体之「诚」(S3)，绝不作 exact_primitive。",
+      "senses": [
+        {
+          "id": "诚@chéng@H0",
+          "reading": "chéng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "言成其实：从言成声，本义为所言得以兑现相符、真实不欺。",
+          "source_hint": "《说文》：「誠，信也。」"
+        },
+        {
+          "id": "诚@chéng@H1",
+          "reading": "chéng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "诚实/真诚（「诚于中形于外」）：兼指断言之真实无欺与主体内在无自欺之伦理修养。",
+          "source_hint": "《大学》《中庸》；《荀子·不苟》",
+          "excludes": "不可由单次表面顺从(S2)反推内在「诚」（模世之界）。"
+        },
+        {
+          "id": "诚@chéng@H2",
+          "reading": "chéng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉代至诚感通/经学诚敬：将诚与天人感应及神明契合相连。",
+          "source_hint": "《礼记·中庸》汉注"
+        },
+        {
+          "id": "诚@chéng@H3",
+          "reading": "chéng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「诚体」/无妄本体（周敦颐《通书》「诚者圣人之本」）：将道德真率升为万物化生本体。",
+          "source_hint": "周敦颐《通书》；张载、朱熹",
+          "excludes": "严禁充作 S1 形式一致性原语；仅作第二壁 wall_marker。"
+        },
+        {
+          "id": "诚@chéng@H4",
+          "reading": "chéng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "现代诚信/诚实（honesty / integrity）：现代伦理与评测中须与可核验之「对齐报告一致」分清。",
+          "source_hint": "现代汉语「诚信/真诚」"
+        }
+      ]
+    },
+    {
+      "char": "智",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "zhì"
+      ],
+      "etymology_h0": "先秦古文多借「知」（从口从矢，迅速如矢中靶），后加日/白于下作「智」，本义为明辨通达之识。",
+      "unifying_core": "在有限观察与变动处境下分辨是非、权衡取舍之能力（跨层易与德性或佛典全知混同）。",
+      "atlas_position": "认知/规范/超验三分词：区分可验辨析能力(S1/S2)、佛典般若智(U)与宋明良知德性之知(S3)。",
+      "senses": [
+        {
+          "id": "智@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "如矢中靶之明：古与「知」同源，从口从矢，后加日（白）分化专指明察辨识。",
+          "source_hint": "甲骨文「知」；《说文》：「知，詞也。」（段注：智为知之孳乳）"
+        },
+        {
+          "id": "智@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "明辨是非/智谋（墨经「知」与孟子「是非之心」）：兼含认知推理与现实处境中之权衡。",
+          "source_hint": "《墨经·经上》《论语》《孟子》",
+          "excludes": "机巧算计之智与规范正当性之间存在第二壁间隔。"
+        },
+        {
+          "id": "智@zhì@H2",
+          "reading": "zhì",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典般若/无分别智（prajñā / jñāna）：汉译佛典特指超越二元名相分别之究竟悟智。",
+          "source_hint": "鸠摩罗什译《大智度论》；玄奘译唯识"
+        },
+        {
+          "id": "智@zhì@H3",
+          "reading": "zhì",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明德性之知/良知：张载、王阳明将道德直觉置于「闻见之知」之上。",
+          "source_hint": "张载《正蒙》；王阳明《传习录》",
+          "excludes": "S3 道德直觉不可充作可复核之 S1 推导或 S2 实证。"
+        },
+        {
+          "id": "智@zhì@H4",
+          "reading": "zhì",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代智力/人工智能（intelligence / AI）：经验基准与计算能力，不等同于活智慧或价值判断。",
+          "source_hint": "现代汉语「智力/智能」",
+          "excludes": "严禁把跑分智能(S2)等同于规范判断与伦理智慧(S3)。"
+        }
+      ]
+    },
+    {
+      "char": "仁",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "rén"
+      ],
+      "etymology_h0": "从人从二（郭店楚简常作「身」下加「心」，或从「千心」），本义为二人相亲相爱之关系。",
+      "unifying_core": "跨主体关切与共情承当之核心伦理范畴（由双人相处之情升为最高道德本体）。",
+      "atlas_position": "第二壁核心隔离词：仁爱关切属 S3 规范价值层，严禁作为 S1 动力学推论或效用函数之别名。",
+      "senses": [
+        {
+          "id": "仁@rén@H0",
+          "reading": "rén",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "二人相亲：从人从二，象二人并处亲爱之关系（郭店简异体作身心相合形）。",
+          "source_hint": "郭店楚简；《说文》：「仁，親也。从人从二。」"
+        },
+        {
+          "id": "仁@rén@H1",
+          "reading": "rén",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "先秦仁爱/己欲立而立人：孔子以「爱人」「克己复礼」立人际规范关系。",
+          "source_hint": "《论语·颜渊》《孟子·梁惠王》",
+          "excludes": "属核心规范取向(S3)，不可从博弈均衡或聚合收益(S1)直接推导。"
+        },
+        {
+          "id": "仁@rén@H2",
+          "reading": "rén",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉代仁政/五常之首：制度化为王道教化与政治合法性叙事。",
+          "source_hint": "董仲舒《春秋繁露》；《白虎通》"
+        },
+        {
+          "id": "仁@rén@H3",
+          "reading": "rén",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「万物一体之仁」/生生之德：程颢、朱熹将仁升华为宇宙生成本体与最高心德。",
+          "source_hint": "程颢《识仁篇》；朱熹《仁说》",
+          "excludes": "严禁充作 exact_primitive；仅作第二壁 wall_marker。"
+        },
+        {
+          "id": "仁@rén@H4",
+          "reading": "rén",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "现代仁爱/人道关怀（benevolence / humanity）：不可还原为可刷的聚合福祉分数。",
+          "source_hint": "现代汉语「仁爱/仁慈/人道」"
+        }
+      ]
+    },
+    {
+      "char": "器",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "qì"
+      ],
+      "etymology_h0": "甲骨文象四口（四具器皿）中间从犬（或从工，守器之象），本义为具体盛物或作业器具。",
+      "unifying_core": "有形、有边界、可被造作与替换的承载物/工具（区别于抽象规律或主体本身）。",
+      "atlas_position": "载体分层词：辨别物理器具(H0/H1)、佛典器世间(H2/U)、宋明「形而下之器」贬抑(H3/S3)与现代工程器件(H4)。",
+      "senses": [
+        {
+          "id": "器@qì@H0",
+          "reading": "qì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "器皿用具：甲骨文象四器排列之形，本义为日常与祭祀实用器具。",
+          "source_hint": "甲骨文；《说文》：「器，皿也。」"
+        },
+        {
+          "id": "器@qì@H1",
+          "reading": "qì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "专能载体/具象之物（「君子不器」「形而下者谓之器」）：承担特定功能与局域边界之承载者。",
+          "source_hint": "《论语·为政》《周易·系辞》"
+        },
+        {
+          "id": "器@qì@H2",
+          "reading": "qì",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典器世间（bhājana-loka）/法器：众生共业所感之外在世界载体或仪式器具。",
+          "source_hint": "汉译《俱舍论》《瑜伽师地论》"
+        },
+        {
+          "id": "器@qì@H3",
+          "reading": "qì",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明道器论之「器」：在与「道体」对举中被贬置为形而下质料层。",
+          "source_hint": "朱熹《语类》道器之辩",
+          "excludes": "S3 等级贬抑框架须隔离于中性形式载体。"
+        },
+        {
+          "id": "器@qì@H4",
+          "reading": "qì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "现代器械/器件/工具载体（carrier / instrument）：引用缝下方之具体实现载体与运行介质。",
+          "source_hint": "现代汉语「仪器/容器/处理器」"
+        }
+      ]
+    },
+    {
+      "char": "物",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "wù"
+      ],
+      "etymology_h0": "甲骨文从牛从勿（象杂色毛牛或执刀割牛），本义为杂色耕牛（后泛指天地间一切可指称对象）。",
+      "unifying_core": "可被区分、观测、操作或计数的客体单位（须防将关系与过程硬物化）。",
+      "atlas_position": "对象层基础词：区分物理实体(H0/H1)、佛典法/事(H2)、宋明格物致知(H3)与现代客体域(H4)。",
+      "senses": [
+        {
+          "id": "物@wù@H0",
+          "reading": "wù",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "杂色牛：甲骨文从牛勿声，本义为毛色斑杂之牲牛。",
+          "source_hint": "甲骨文；《说文》：「物，萬物也。牛為大物。」"
+        },
+        {
+          "id": "物@wù@H1",
+          "reading": "wù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "万物/具象客体（「物有本末」「格物」）：可被命名、类分与度量之对象单位。",
+          "source_hint": "《礼记·大学》《庄子·齐物论》"
+        },
+        {
+          "id": "物@wù@H2",
+          "reading": "wù",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典事物/境物（vastu / dharma 义界）：在缘起观下一切被执为实有之客体。",
+          "source_hint": "汉译佛典「物境/外物」"
+        },
+        {
+          "id": "物@wù@H3",
+          "reading": "wù",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「格物」之物：兼摄物理万事与伦理纲常（「格物致知」以穷道德天理）。",
+          "source_hint": "朱熹《大学补传》；王阳明「事上磨练」",
+          "excludes": "宋明「物」混入道德事理(S3)，不可等同于 S1 物理对象。"
+        },
+        {
+          "id": "物@wù@H4",
+          "reading": "wù",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "现代客体/物理实体（object-level carrier）：居引用缝下方，供谓述与观测算子作用。",
+          "source_hint": "现代汉语「物质/物体/对象」"
+        }
+      ]
+    },
+    {
+      "char": "身",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "shēn"
+      ],
+      "etymology_h0": "甲骨文象侧立挺腹之人躯干之形（突出孕腹或胸腹），本义为人体躯干、自身。",
+      "unifying_core": "承受物理后果、占据特定局域视角之具身承载者（embodied bearer）。",
+      "atlas_position": "承载者与自指边界词：区分躯体(H0)、反身自身(H1)、佛典三身(H2/U)与宋明修身本体(H3/S3)。",
+      "senses": [
+        {
+          "id": "身@shēn@H0",
+          "reading": "shēn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人体躯干：甲骨文象人形挺腹轮廓，指具体血肉身躯。",
+          "source_hint": "甲骨文；《说文》：「身，躬也。象人之身。」"
+        },
+        {
+          "id": "身@shēn@H1",
+          "reading": "shēn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "自身/亲身承担者（「吾日三省吾身」「修身」）：实际承受后果并居于局域视角之主体载体。",
+          "source_hint": "《论语》《老子》"
+        },
+        {
+          "id": "身@shēn@H2",
+          "reading": "shēn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典法身/报身/化身（kāya / trikāya）：超验佛体三重显现框架。",
+          "source_hint": "汉译大乘佛典「三身」",
+          "excludes": "超验身相(U)不可混同于具身系统载体。"
+        },
+        {
+          "id": "身@shēn@H3",
+          "reading": "shēn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「修身/安身立命」：将身躯规训纳入天理人欲之道德修养阶序。",
+          "source_hint": "朱熹《大学章句》",
+          "excludes": "S3 伦理修身目标受第二壁隔离。"
+        },
+        {
+          "id": "身@shēn@H4",
+          "reading": "shēn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "现代具身载体/实体身份（embodied bearer / self-boundary）：在自指与代际交接中区分原承载者与后继者。",
+          "source_hint": "现代汉语「身体/本身/身份」"
+        }
+      ]
+    },
+    {
+      "char": "形",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "xíng"
+      ],
+      "etymology_h0": "金文/篆文从幵从彡（《说文》：「象形也」，井栏框架配纹饰），本义为有轮廓可见之形体结构。",
+      "unifying_core": "显露于外部观察面之构型、轮廓与形式边界（易与底层实质混同）。",
+      "atlas_position": "观察与形式层核心词：区分可见轮廓(H0/H1)、佛典色形(H2/U)、宋明形气(H3/S3)与现代形式结构(H4)。",
+      "senses": [
+        {
+          "id": "形@xíng@H0",
+          "reading": "xíng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "轮廓构型：从幵从彡，象框架刻划纹饰而成可见之形状。",
+          "source_hint": "《说文》：「形，象形也。」"
+        },
+        {
+          "id": "形@xíng@H1",
+          "reading": "xíng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "显现之形貌/形式边界（「形名参同」「大象无形」）：外部可观测、可比对之表征外形。",
+          "source_hint": "《韩非子》《老子》《庄子》",
+          "excludes": "同形未必同质，仅观「形」受第一壁限制。"
+        },
+        {
+          "id": "形@xíng@H2",
+          "reading": "xíng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典色形/形色（rūpa / saṃsthāna）：与名/心相对之物质显现与暂有相状。",
+          "source_hint": "汉译《阿毗达磨》《心经》"
+        },
+        {
+          "id": "形@xíng@H3",
+          "reading": "xíng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「形而上/形而下」阶序：以形质有无划分本体之高下层级。",
+          "source_hint": "程朱《易传》形上形下说",
+          "excludes": "S3 高下本体论阶序隔离于形式结构。"
+        },
+        {
+          "id": "形@xíng@H4",
+          "reading": "xíng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "现代形式/几何构型（form / structure / syntax）：可机核编码之良基结构形式。",
+          "source_hint": "现代汉语「形式/形状/构型」"
+        }
+      ]
+    },
+    {
+      "char": "体",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "tǐ"
+      ],
+      "etymology_h0": "甲骨文/金文或作「體」（从骨豊声，盛祭牲骨架之形），本义为骨骼肢体及完整身躯。",
+      "unifying_core": "承载功能与关系之整体结构骨架（与「用」构成经典体用对偶轴，亦是本体化重灾区）。",
+      "atlas_position": "体用轴核心词：辨别身体(H0)、结构本体(H1)、魏晋佛典体用(H2/U)、宋明道体(H3/S3)与现代载体结构(H4/S1)。",
+      "senses": [
+        {
+          "id": "体@tǐ@H0",
+          "reading": "tǐ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "肢体骨架：从骨豊声（简作体），本义为人体四肢骨节与完整躯干。",
+          "source_hint": "《说文》：「體，總十二屬也。」"
+        },
+        {
+          "id": "体@tǐ@H1",
+          "reading": "tǐ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "整体结构/体段（墨经「体，分于兼也」）：整体中可区分之组成部分或完整体制。",
+          "source_hint": "《墨经·经上》《礼记》"
+        },
+        {
+          "id": "体@tǐ@H2",
+          "reading": "tǐ",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "魏晋玄学与汉唐佛典「体用」之体（王弼、华严）：指不显于作用而总摄诸相之终极依据。",
+          "source_hint": "王弼《老子注》；华严宗「体用一如」",
+          "excludes": "超验「体」与形式对象之「结构」(S1)严禁混同。"
+        },
+        {
+          "id": "体@tǐ@H3",
+          "reading": "tǐ",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明道体/心体/体用一源：将伦理天理确立为万物之「体」。",
+          "source_hint": "程颐《易传序》「体用一源」；朱熹",
+          "excludes": "严禁充作 exact_primitive；仅作第二壁 wall_marker。"
+        },
+        {
+          "id": "体@tǐ@H4",
+          "reading": "tǐ",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "现代结构载体/系统本体（carrier / mathematical structure）：承载运算与规则之显式类型或代数体。",
+          "source_hint": "现代汉语「载体/系统体/域体」"
+        }
+      ]
+    },
+    {
+      "char": "用",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yòng"
+      ],
+      "etymology_h0": "甲骨文象木桶/卜兆或围栏容器之形（《说文》：「可施行也，从卜从中」），本义为可用之器具与施行效用。",
+      "unifying_core": "结构载体在具体处境中的实际运作、调用与经验触面（与「体」成对）。",
+      "atlas_position": "体用轴核心词：区别施用(H0/H1)、佛典圆融大用(H2/U)、宋明伦理发用(H3/S3)与现代经验触面/运行时使用(H4/S2)！",
+      "senses": [
+        {
+          "id": "用@yòng@H0",
+          "reading": "yòng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "施行取用：甲骨文象可执用器形（《说文》从卜从中），本义为施行、使用。",
+          "source_hint": "甲骨文；《说文》：「用，可施行也。」"
+        },
+        {
+          "id": "用@yòng@H1",
+          "reading": "yòng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "功用/作用/调用（《老子》「当其无，有器之用」）：载体于实际交互中所起之功能效力。",
+          "source_hint": "《老子》《荀子》《墨经》"
+        },
+        {
+          "id": "用@yòng@H2",
+          "reading": "yòng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典「体用」之大用（kriyā / prayojana）：超验真如随缘显现之妙用。",
+          "source_hint": "《大乘起信论》「体大、相大、用大」",
+          "excludes": "超验妙用(U)严禁混同于可测试之经验接口(S2)。"
+        },
+        {
+          "id": "用@yòng@H3",
+          "reading": "yòng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「体用一源」之发用：天理本心流行于日用伦常之道德实践。",
+          "source_hint": "程颐、朱熹「体用」论",
+          "excludes": "S3 道德发用受第二壁隔离。"
+        },
+        {
+          "id": "用@yòng@H4",
+          "reading": "yòng",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "经验触面/实际调用（empirical contact / runtime usage）：理论结构在实际场景与有限样本中之可检验接触点。",
+          "source_hint": "现代汉语「使用/作用/实用」；S2 empirical contact",
+          "excludes": "经验「用」之有限成功不可反证底层「体」之全称完备（验 ⊭）。"
+        }
+      ]
+    },
+    {
+      "char": "缘",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yuán",
+        "yuàn"
+      ],
+      "etymology_h0": "从糸彖声（《说文》：「衣純也」），本义为衣领衣袖之镶边饰条；后引申为攀附、循沿与条件相依（yuàn 表镶边）。",
+      "unifying_core": "使一事件得以显现或延续的依附边缘与辅助条件（汉译佛典定型为 pratyaya）。",
+      "atlas_position": "条件与因果辨析词：严格区分衣边本义(H0)、循沿(H1)、佛典缘起 pratyaya(H2/U)与现代因果边缘/缘由(H4/S2)。",
+      "senses": [
+        {
+          "id": "缘@yuán@H0",
+          "reading": "yuán",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "衣纯饰边：从糸彖声，本义为缝附于衣物边缘之丝带滚边（古音亦读 yuàn）。",
+          "source_hint": "《说文》：「緣，衣純也。」"
+        },
+        {
+          "id": "缘@yuàn@H1",
+          "reading": "yuàn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "镶边/边饰（yuàn）：去声专指衣物或器物外沿之修饰边带。",
+          "source_hint": "《礼记》《汉书》「缘饰」"
+        },
+        {
+          "id": "缘@yuán@H1",
+          "reading": "yuán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "循沿/攀附（《孟子》「缘木求鱼」）：沿边界路径移动或借以攀依。",
+          "source_hint": "《孟子·梁惠王》《庄子·养生主》"
+        },
+        {
+          "id": "缘@yuán@H2",
+          "reading": "yuán",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典缘起/助缘（pratyaya）：汉译佛典以「因(hetu)」「缘(pratyaya)」分立，并引申业力缘分。",
+          "source_hint": "《中论·观因缘品》；《杂阿含经》",
+          "excludes": "佛典缘起(U)重破自性与解脱，严禁直接等同于 S1 有限因果图。"
+        },
+        {
+          "id": "缘@yuán@H3",
+          "reading": "yuán",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明随缘/缘分宿命：儒释融合语境下指无法强求之外在际遇或天命安排。",
+          "source_hint": "宋明语录、理学评释"
+        },
+        {
+          "id": "缘@yuán@H4",
+          "reading": "yuán",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "现代缘由/原因/边沿条件（reason / boundary condition）：日常与经验解释中之促成条件。",
+          "source_hint": "现代汉语「缘故/缘由/边缘」"
+        }
+      ]
+    },
+    {
+      "char": "谓",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "wèi"
+      ],
+      "etymology_h0": "从言胃声（《说文》：「報也」），本义为言说告知、向人评论称说。",
+      "unifying_core": "以显式语言或形式谓词对对象作出指称、断言或归类之操作。",
+      "atlas_position": "认识夹紧与引用分层算子：显式标示「谁对何物作此谓述」，防止把表述本身当作客体事实。",
+      "senses": [
+        {
+          "id": "谓@wèi@H0",
+          "reading": "wèi",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "报告言说：从言胃声，本义为向人禀告、谈论评价。",
+          "source_hint": "《说文》：「謂，報也。」"
+        },
+        {
+          "id": "谓@wèi@H1",
+          "reading": "wèi",
+          "era": "H1",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "谓述/称谓（「以名举实，以辞抒意」）：对对象作出归类、定义或指称之元语言操作。",
+          "source_hint": "《论语》《墨经》《荀子·正名》"
+        },
+        {
+          "id": "谓@wèi@H2",
+          "reading": "wèi",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "训诂注疏「谓之/犹言」：汉唐经疏用以区分义界与引申说明之专门术语。",
+          "source_hint": "汉唐注疏「谓之」「X，谓Y」"
+        },
+        {
+          "id": "谓@wèi@H4",
+          "reading": "wèi",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "谓词/引用谓述（predicate / quotation predication）：居引用缝上侧，须经移位保阶守卫方可下投。",
+          "source_hint": "Dao.Core.SituationOperator.shiftPreservesS1"
+        }
+      ]
+    },
+    {
+      "char": "论",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "lùn",
+        "lún"
+      ],
+      "etymology_h0": "从言仑声（《说文》：「議也」；「仑」象编简次序），本义为依条理编次并议论阐明。",
+      "unifying_core": "按明示条理组织前提、推理与反例以进行可复核论证（与「lún」编纂次序义同源异读）。",
+      "atlas_position": "契约与元标签操作词：包含经典异读 `lùn`(议论推论) vs `lún`(《论语》编次古读)。",
+      "senses": [
+        {
+          "id": "论@lùn@H0",
+          "reading": "lùn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "编简议理：从言仑声，「仑」表竹简编次有序，引申为有条理之议论。",
+          "source_hint": "《说文》：「論，議也。」"
+        },
+        {
+          "id": "论@lùn@H1",
+          "reading": "lùn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "论证/推论（「坐而论道」）：明示前提、量词次序与推理脉络之结构化陈述。",
+          "source_hint": "《论语》《墨经》《庄子·齐物论》"
+        },
+        {
+          "id": "论@lún@H1",
+          "reading": "lún",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "伦次/《论语》古读（lún）：古代特指编纂成次之语录典籍与伦理编序。",
+          "source_hint": "《论语》音读 lún；段注「侖者，思也，有倫理也」"
+        },
+        {
+          "id": "论@lùn@H2",
+          "reading": "lùn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "汉唐论藏/体裁（「论」体，如 śāstra）：以问答辩难展开之系统性议论文体。",
+          "source_hint": "《论衡》《文心雕龙·论说》；佛典「论藏」"
+        },
+        {
+          "id": "论@lùn@H4",
+          "reading": "lùn",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "形式论证/柱位归论（argument / metadata index）：编译期元标签将定理按阻断/构造角色编目归论。",
+          "source_hint": "Dao.Core.Meta.PillarEntry"
+        }
+      ]
+    },
+    {
+      "char": "辩",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "biàn"
+      ],
+      "etymology_h0": "从言辡声（《说文》：「治也」，辡象二罪人争讼相驳），本义为法庭争讼对质与析理治事。",
+      "unifying_core": "以反例、分歧点与双向质难检验断言是否成立之对抗性核验。",
+      "atlas_position": "认识夹紧与量词顺序核心词：通过显式反例切开看似一致之表面共识。",
+      "senses": [
+        {
+          "id": "辩@biàn@H0",
+          "reading": "biàn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "讼辩析理：从言辡声，本义为公庭双方对质辨明曲直。",
+          "source_hint": "《说文》：「辯，治也。」"
+        },
+        {
+          "id": "辩@biàn@H1",
+          "reading": "biàn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "墨辩/反例辩难（「夫辩者，将以明是非之分」）：提出反例与替代假说击破全称承诺。",
+          "source_hint": "《墨经·小取》《荀子·非相》"
+        },
+        {
+          "id": "辩@biàn@H2",
+          "reading": "biàn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "魏晋清谈/佛典因明论辩：按三支/五支论式进行制度化对辩。",
+          "source_hint": "《世说新语》；陈那/玄奘因明"
+        },
+        {
+          "id": "辩@biàn@H4",
+          "reading": "biàn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反例分裂辨析（epistemic-clamp fiber split）：以同一前缀下之相反结局反驳过度精确断言。",
+          "source_hint": "Dao.Core.SituationOperator.epistemicClampFiberSplitSound"
+        }
+      ]
+    },
+    {
+      "char": "问",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "wèn"
+      ],
+      "etymology_h0": "甲骨文/金文从门从口（扣门而问讯），本义为向人询问消息或叩门拜访。",
+      "unifying_core": "显式划定未知边界并向外部世界/对方发出待答请求之操作。",
+      "atlas_position": "开放展开与认识夹紧入口：暴露「未言之隙」，并固定契约中「公开请求」一方。",
+      "senses": [
+        {
+          "id": "问@wèn@H0",
+          "reading": "wèn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "扣门讯询：从门从口，象叩门开口问讯消息之形。",
+          "source_hint": "甲骨文/金文；《说文》：「問，訊也。」"
+        },
+        {
+          "id": "问@wèn@H1",
+          "reading": "wèn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "追问/质询（问礼/问难）：显式暴露当前认识之未言之隙并请求新根据。",
+          "source_hint": "《论语》《礼记·中庸》「审问之」"
+        },
+        {
+          "id": "问@wèn@H2",
+          "reading": "wèn",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "汉唐讯问/勘问：司法程序与佛典参问中之结构化提问。",
+          "source_hint": "《唐律疏议》；禅宗参问"
+        },
+        {
+          "id": "问@wèn@H4",
+          "reading": "wèn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显式查询接口（query / clamp observation window）：划定夹紧算子所读取之观察窗口边界。",
+          "source_hint": "Dao.Core.SituationOperator; Dao.Core.Openness"
+        }
+      ]
+    },
+    {
+      "char": "答",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "dá",
+        "dā"
+      ],
+      "etymology_h0": "古本作「荅」（从艸合声，《说文》：「小未也」，即小豆），假借为应答、回馈；现代口语「答应」分化为 dā。",
+      "unifying_core": "针对已提出之请求、询问或反例给出的对应回复（须与原问处于同一契约与层次）。",
+      "atlas_position": "问答契约与引用分层配对词：标明回复所响应之确切提问，防范答非所问与越缝回写。",
+      "senses": [
+        {
+          "id": "答@dá@H0",
+          "reading": "dá",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "小豆初形（荅）：从艸合声，本义为小豆（假借为应答之「答」）。",
+          "source_hint": "《说文》：「荅，小未也。」"
+        },
+        {
+          "id": "答@dá@H1",
+          "reading": "dá",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "对答/响应：承接明确之「问」而给出可核对之回答或承诺。",
+          "source_hint": "《论语》《左传》「对答」"
+        },
+        {
+          "id": "答@dá@H2",
+          "reading": "dá",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "historical_only",
+          "gloss": "公文批答/策问对答：制度化书面回复程序。",
+          "source_hint": "汉唐策问、奏疏批答"
+        },
+        {
+          "id": "答@dá@H4",
+          "reading": "dá",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "层级应答输出（scoped response）：回复严格隶属对应查询域与引用层，禁止越缝篡改上层规格。",
+          "source_hint": "Dao.Core.SituationOperator; Dao.Core.Guarantee"
+        },
+        {
+          "id": "答@dā@H4",
+          "reading": "dā",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "口语应承（dā）：现代汉语「答应/答理」分化音读，表日常口头应允。",
+          "source_hint": "现代汉语「答应」"
+        }
+      ]
+    },
+    {
+      "char": "疑",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yí"
+      ],
+      "etymology_h0": "甲骨文象人站立持杖回首张望、犹豫不决之形，本义为停步迟疑、难以断定。",
+      "unifying_core": "面对证据不足或相互冲突之线索时，诚实保持未定而不强行下断言。",
+      "atlas_position": "三值裁决与第一壁诚实核心词：同前缀分裂下保留显式「疑」，阻断过度自信。",
+      "senses": [
+        {
+          "id": "疑@yí@H0",
+          "reading": "yí",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "持杖顾望迟疑：甲骨文象人驻足回盼、方向难决之状。",
+          "source_hint": "甲骨文；《说文》：「疑，惑也。」"
+        },
+        {
+          "id": "疑@yí@H1",
+          "reading": "yí",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "存疑/未定（「多闻阙疑」）：依据尚不足以排他裁决时，如实标注待查间隙。",
+          "source_hint": "《论语·为政》《礼记》"
+        },
+        {
+          "id": "疑@yí@H2",
+          "reading": "yí",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典疑烦恼（vicikitsā）/禅宗大疑情：既作妨碍信念之惑，又作破除固执之参禅动力。",
+          "source_hint": "《俱舍论》；禅宗「大疑大悟」"
+        },
+        {
+          "id": "疑@yí@H3",
+          "reading": "yí",
+          "era": "H3",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "宋明疑古辨伪（如欧阳修、朱熹疑经）：经验文献层之审慎存疑与考辨。",
+          "source_hint": "宋代疑经辨伪学风"
+        },
+        {
+          "id": "疑@yí@H4",
+          "reading": "yí",
+          "era": "H4",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "第一壁存疑门禁（W1 abstain / unresolved）：同前缀分裂未消解前显式保留「疑」态，拒发精确证书。",
+          "source_hint": "Dao.Core.FiniteLog.splitPassesBad; Dao.Core.Openness"
+        }
+      ]
+    },
+    {
+      "char": "估",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "gū"
+      ],
+      "etymology_h0": "从人古声（非先秦甲骨金文及《说文》本字，盛于唐宋以后），本义为市肆评定货价、征税估价。",
+      "unifying_core": "在缺乏完整信息时对未知量作出的可误近似估断（属 S2 经验估计层）。",
+      "atlas_position": "第一壁对照体制词：严格区分可误的经验估断(S2)与全称精确证明(S1)。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "估@gū@H2",
+          "reading": "gū",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "估价/市税评定：唐宋以后指官府或商贾按市况评定货物价格。",
+          "source_hint": "《广韵》：「估，市稅也。」"
+        },
+        {
+          "id": "估@gū@H3",
+          "reading": "gū",
+          "era": "H3",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "估算估量：宋明以降泛指凭经验粗略计度数量与情形。",
+          "source_hint": "宋明口语文献"
+        },
+        {
+          "id": "估@gū@H4",
+          "reading": "gū",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "有限样本点估计/经验估断（empirical estimate）：可随新样本推翻，严禁充作 W1 全称精确证书。",
+          "source_hint": "现代汉语「估计/评估」；counter_regime for D-XMOD-008"
+        }
+      ]
+    },
+    {
+      "char": "演",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yǎn"
+      ],
+      "etymology_h0": "从水寅声（《说文》：「長流也」），本义为水流长远延展、绵延不绝。",
+      "unifying_core": "按既定规则或因果动力从初始状态逐步展开至未见后续（区别于事后巧合复述）。",
+      "atlas_position": "开放展开与契约推演词：显式将有限前件向长程轨迹推展，须受开放对角限与可证伪约束。",
+      "senses": [
+        {
+          "id": "演@yǎn@H0",
+          "reading": "yǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水长流延展：从水寅声，本义为水流绵延润泽、循道延伸。",
+          "source_hint": "《说文》：「演，長流也。」"
+        },
+        {
+          "id": "演@yǎn@H1",
+          "reading": "yǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "推演/演化（《周易》「引而伸之」）：依规则由已知起点延展推导出后续可能情形。",
+          "source_hint": "《周易》易传；汉前推演表述"
+        },
+        {
+          "id": "演@yǎn@H2",
+          "reading": "yǎn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "演说/演示（佛典「演说」正法、戏曲演述）：将抽象道理或典故具象展演于听众。",
+          "source_hint": "汉译佛典「演说」；唐宋演义"
+        },
+        {
+          "id": "演@yǎn@H4",
+          "reading": "yǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "形式展开/轨迹演化（unfolding / derivation）：沿有限规则向未见轨迹展开，受开放对角限约束。",
+          "source_hint": "Dao.Core.Openness; Dao.Core.Guarantee"
+        }
+      ]
+    },
+    {
+      "char": "著",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "zhù",
+        "zhuó"
+      ],
+      "etymology_h0": "从艸者声（汉以前多与「箸」「着」通假；《说文》另录「著，飯攴也」指箸），引申兼含显明/撰写(zhù)与附着/执着(zhuó)两大音义系统。",
+      "unifying_core": "将瞬时经验或念头「钉牢固定」于显式载体——正向为明载著录(zhù)，负向为僵化执着(zhuó)。",
+      "atlas_position": "经典异读双星词：`zhù`(显著/著述/元标签明载) vs `zhuó`(附着/执着/表征固着反制)，并列呈现「记下以核」与「粘住难改」之张力。",
+      "senses": [
+        {
+          "id": "著@zhù@H0",
+          "reading": "zhù",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "显明/位置标识（与「箸」古字通混）：战国简帛及先秦典籍用以标示显现之位。",
+          "source_hint": "先秦简帛；《说文》注辨析「著/箸」"
+        },
+        {
+          "id": "著@zhù@H1",
+          "reading": "zhù",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显著/明著（「形则著，著则明」）：清晰浮现、可供公众察看之显性状态。",
+          "source_hint": "《礼记·中庸》《国语》"
+        },
+        {
+          "id": "著@zhù@H2",
+          "reading": "zhù",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "著述/撰写编录：汉唐用以专指将思想论证定稿成书、垂诸后世。",
+          "source_hint": "《汉书》《史记》「著书」"
+        },
+        {
+          "id": "著@zhuó@H2",
+          "reading": "zhuó",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "佛典执著/染著（abhiniveśa / saṅga，zhuó）：心识粘着于名相与表象不肯放手。",
+          "source_hint": "鸠摩罗什/玄奘汉译佛典「执著」",
+          "excludes": "超验破执(U)须与认知层面固着偏差(S2)分纤。"
+        },
+        {
+          "id": "著@zhù@H4",
+          "reading": "zhù",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显式著录/元标签明载（documented metadata tag）：编译期把论证角色与柱位显式写明以便检索核对。",
+          "source_hint": "Dao.Core.Meta.formatPillarIndex"
+        },
+        {
+          "id": "著@zhuó@H4",
+          "reading": "zhuó",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "表征固着/执著（over-attachment / lock-in bias）：粘附于单一表征或旧指标，阻断跨层解耦与重审。",
+          "source_hint": "现代汉语「执着/着眼」；counter_regime for D-CORE-056"
         }
       ]
     }

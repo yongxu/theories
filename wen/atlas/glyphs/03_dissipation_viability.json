@@ -52,6 +52,19 @@
           "status": "mapped",
           "gloss": "内部有界储量/储备（reserve / bounded storage）。",
           "source_hint": "wen-op-v0 `储` / `Dao.Core.StorageEscape`"
+        },
+        {
+          "id": "储@chǔ@H1#2",
+          "reading": "chǔ",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动/动词义：积储备用、令有储备（如《荀子》《汉书》「储蓄」「储待」）。",
+          "source_hint": "先秦汉初典籍"
         }
       ]
     },
@@ -105,6 +118,19 @@
           "status": "mapped",
           "gloss": "累积量、积分/累加和、复利轨迹（accumulation / integral / compounding）。",
           "source_hint": "近现代数学 / `CompoundingLockIn`"
+        },
+        {
+          "id": "积@jī@H1#2",
+          "reading": "jī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：把分散微弱之物聚积起来使之成厚（如「积羽沉舟」「积粟」）。",
+          "source_hint": "先秦诸子"
         }
       ]
     },
@@ -158,6 +184,19 @@
           "status": "mapped",
           "gloss": "不可逆耗散/抽耗算子（drain / dissipation）。",
           "source_hint": "wen-op-v0 `耗` / `Dao.Core.Persistence.DiscreteDissipative`"
+        },
+        {
+          "id": "耗@hào@H1#2",
+          "reading": "hào",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：损耗、耗竭某载体之储量（如「耗财」「耗民力」）。",
+          "source_hint": "先秦汉初典籍"
         }
       ]
     },
@@ -211,6 +250,19 @@
           "status": "mapped",
           "gloss": "损失、减损量与负向增量（loss / negative delta / damage）。",
           "source_hint": "近现代风险与验证 / `RepairEvidence.Damage`"
+        },
+        {
+          "id": "损@sǔn@H1#2",
+          "reading": "sǔn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：削减、损抑一方存量以移作他用（如《易·损》「损下益上」）。",
+          "source_hint": "《周易·损》"
         }
       ]
     },
@@ -264,6 +316,19 @@
           "status": "mapped",
           "gloss": "外部流入补给、局部修复/修补（replenish / repair / patch）。",
           "source_hint": "wen-op-v0 `补` / `LocalRegeneration`"
+        },
+        {
+          "id": "补@bǔ@H1#2",
+          "reading": "bǔ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名动对应义：用以填补缺损之补料、补益之材（与动词「补」互为名动转用）。",
+          "source_hint": "先秦汉初典籍"
         }
       ]
     },
@@ -381,6 +446,19 @@
           "status": "mapped",
           "gloss": "养护、维护再生条件（nurture / maintain viability）。",
           "source_hint": "近现代生态/治理语境"
+        },
+        {
+          "id": "养@yǎng@H1#2",
+          "reading": "yǎng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：使承载者得其调养而生息恢复（如「养民」「养浩然之气」）。",
+          "source_hint": "《孟子》"
         }
       ]
     },
@@ -485,6 +563,19 @@
           "status": "mapped",
           "gloss": "待定挂起态（pending / wait for probe or handoff）。",
           "source_hint": "近现代并发/验证 / `Dao.Core.Completion.pendingProcess`"
+        },
+        {
+          "id": "待@dài@H1#2",
+          "reading": "dài",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动/延缓义：令进程暂候、以礼遇或条件承接后继（如「待之以礼」「待其变」）。",
+          "source_hint": "先秦典籍"
         }
       ]
     },
@@ -641,6 +732,19 @@
           "status": "mapped",
           "gloss": "违界、突破不变量、边界击穿（breach / break / rupture）。",
           "source_hint": "近现代安全与形式验证 / `DynamicWriteGraph`"
+        },
+        {
+          "id": "破@pò@H1#2",
+          "reading": "pò",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：击破、攻破原有屏障或边界（如《左传》「破其军」）。",
+          "source_hint": "《左传》"
         }
       ]
     },
@@ -759,6 +863,19 @@
           "status": "mapped",
           "gloss": "亏空、赤字、净负差额（deficit / shortfall）。",
           "source_hint": "近现代会计/守恒分析"
+        },
+        {
+          "id": "亏@kuī@H1#2",
+          "reading": "kuī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：亏欠、损害、使原本完满之数产生缺口（如「亏体辱亲」「亏其本」）。",
+          "source_hint": "先秦汉初典籍"
         }
       ]
     },
@@ -812,6 +929,19 @@
           "status": "mapped",
           "gloss": "增量、增益因子、收益（gain / positive delta / overshoot gain）。",
           "source_hint": "近现代控制/经济 / `OvershootEscape` 警示过冲增益"
+        },
+        {
+          "id": "益@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：增益、加益于对象（如《易·益》「损上益下」、《孟子》「益其所不能」）。",
+          "source_hint": "《周易》《孟子》"
         }
       ]
     },
@@ -946,6 +1076,32 @@
           "status": "mapped",
           "gloss": "失稳/越界风险、不可恢复危险态（hazard / unsafe / near-collapse）。",
           "source_hint": "近现代安全工程 / `FiniteLog` unsafe trace"
+        },
+        {
+          "id": "危@wēi@H1#2",
+          "reading": "wēi",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：使之陷于危殆（如《庄子》「危之」、《战国策》「危社稷」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "危@wēi@H1#3",
+          "reading": "wēi",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "意动义：以之为危、警惕其接近边界（如《礼记》「危之」慎戒义）。",
+          "source_hint": "先秦礼书"
         }
       ]
     },
@@ -1065,6 +1221,19 @@
           "status": "mapped",
           "gloss": "逃逸出存续核、不可逆耗尽灭失（escape / extinction / collapse）。",
           "source_hint": "近现代动力/生态 / `StorageEscape` & `OvershootEscape`"
+        },
+        {
+          "id": "亡@wáng@H1#2",
+          "reading": "wáng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：灭亡、令既有结构丧失存续（如《左传》「亡其国」）。",
+          "source_hint": "《左传》"
         }
       ]
     },
@@ -1211,6 +1380,19 @@
           "status": "mapped",
           "gloss": "静息态/休止步（rest / quiescent state）或复利率（interest rate）。",
           "source_hint": "近现代生理/经济 / `CompoundingLockIn`"
+        },
+        {
+          "id": "息@xī@H1#2",
+          "reading": "xī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：止息、平息扰动，或休养滋息令人口/资源复长（如「息兵」「息民」）。",
+          "source_hint": "先秦史传"
         }
       ]
     },
@@ -1290,6 +1472,20 @@
           "status": "mapped",
           "gloss": "生成、招募补充、新生（generate / spawn / recruit）。",
           "source_hint": "近现代生态/计算 / `LandedCatch.recruits`"
+        },
+        {
+          "id": "生@shēng@H3#2",
+          "reading": "shēng",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "名物化：宋明理学把「生生」实体化为宇宙生机本体（「生理」「大生」）。",
+          "source_hint": "二程/朱熹",
+          "excludes": "S3 本体化，严禁与 S1 并发网络复返共续混淆。"
         }
       ]
     },
@@ -1343,6 +1539,19 @@
           "status": "mapped",
           "gloss": "完成态、收敛闭合、可交接片段达成（completion / completed orbit）。",
           "source_hint": "近现代工程 / `Dao.Core.Completion` & `ProbeCycle.completedOrbit`"
+        },
+        {
+          "id": "成@chéng@H1#2",
+          "reading": "chéng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：成就、完成、使之定型成立（如《论语》「成人之美」）。",
+          "source_hint": "《论语》《礼记》"
         }
       ]
     },
@@ -1396,6 +1605,19 @@
           "status": "mapped",
           "gloss": "容量、有界缓冲上限、兼容性（capacity / tolerance / headroom）。",
           "source_hint": "近现代信息论/工程"
+        },
+        {
+          "id": "容@róng@H1#2",
+          "reading": "róng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动/动作义：容纳、容许并保留余地（如《庄子》「容万物」、《老子》「容乃公」）。",
+          "source_hint": "先秦诸子"
         }
       ]
     },
@@ -1462,6 +1684,1579 @@
           "status": "mapped",
           "gloss": "动态平衡/均衡与包络界稳定（equilibrium / balance / norm bound）。",
           "source_hint": "近现代物理/控制 / `AffineEnvelope` & `OvershootEscape`"
+        },
+        {
+          "id": "衡@héng@H1#2",
+          "reading": "héng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动/动作义：使之平衡、以准尺权衡配平（如《周礼》「衡平」）。",
+          "source_hint": "先秦礼书"
+        }
+      ]
+    },
+    {
+      "char": "取",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "qǔ"
+      ],
+      "etymology_h0": "甲骨文从又从耳（古者献俘执耳以计）；《说文》「捕取也」。",
+      "unifying_core": "从外部或共享池抽取、提取并纳入己方控制；须追问取后宿主余量是否仍高于底线。",
+      "atlas_position": "03_dissipation_viability / intervention_op；与「予」「舍」「蓄」成对，刻画并发抽耗网络中的索取动作。",
+      "senses": [
+        {
+          "id": "取@qǔ@H0",
+          "reading": "qǔ",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手捕执耳俘之初象，引申为抽取、获取。",
+          "source_hint": "甲骨文 / 《说文·又部》"
+        },
+        {
+          "id": "取@qǔ@H1",
+          "reading": "qǔ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "索取、汲取、取用（如《老子》「将欲取之」、《孟子》「非其有而取之」）。",
+          "source_hint": "先秦诸子",
+          "excludes": "只记取入不记源端减耗，易遮蔽宿主枯竭。"
+        },
+        {
+          "id": "取@qǔ@H1#2",
+          "reading": "qǔ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名物化：所取之物、取舍中之「取」项（如「取于民者」）。",
+          "source_hint": "先秦经史"
+        },
+        {
+          "id": "取@qǔ@H4",
+          "reading": "qǔ",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "从储池/网络抽取资源或采样取值（withdraw / extract / sample）。",
+          "source_hint": "近现代并发资源与控制 / Dao.Core.Persistence.Network.pooled"
+        }
+      ]
+    },
+    {
+      "char": "予",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "yǔ"
+      ],
+      "etymology_h0": "甲骨文象两手持物递交于人；《说文》「推予也」。",
+      "unifying_core": "将资源、权限或缓冲主动转移交付给他者；构成双边守恒流动中与「取」对偶的供给边。",
+      "atlas_position": "03_dissipation_viability / intervention_op；区别于「给」（充足供给）与「夺」（非自愿剥取）。",
+      "senses": [
+        {
+          "id": "予@yǔ@H0",
+          "reading": "yǔ",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手推物递交之象，初义交付给予。",
+          "source_hint": "甲骨文 / 《说文·予部》"
+        },
+        {
+          "id": "予@yǔ@H1",
+          "reading": "yǔ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "赋予、给予、转让（如《论语》「予欲无言」外之授受义；亦假借为第一人称「我」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "注意古书中「予」兼第一人称代词，此处专记授予动词义。"
+        },
+        {
+          "id": "予@yǔ@H2",
+          "reading": "yǔ",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "礼法与政令中之授予、赏赐、赐予。",
+          "source_hint": "汉唐史传与律令"
+        },
+        {
+          "id": "予@yǔ@H4",
+          "reading": "yǔ",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "资源注入、权限授出或正向流量转移（supply / grant / transfer-out）。",
+          "source_hint": "近现代网络流 / Dao.Core.Persistence.Network"
+        }
+      ]
+    },
+    {
+      "char": "得",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "dé",
+        "děi"
+      ],
+      "etymology_h0": "甲骨文从贝从又（手持贝物），金文加彳；《说文》「行有所得也」。",
+      "unifying_core": "dé 记一次状态转移后的获得/达成结果；děi 为助动词必须/应当，属完全不同之词义与模态。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：dé（取得/收益/结果状态）vs děi（口语必得模态，严禁混入 S1 收益计算）。",
+      "senses": [
+        {
+          "id": "得@dé@H0",
+          "reading": "dé",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "行路手持贝货之形，初义有所获。",
+          "source_hint": "甲骨文 / 《说文·彳部》"
+        },
+        {
+          "id": "得@dé@H1",
+          "reading": "dé",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "获得、达成、得以（如《论语》「患得之」、《孟子》「舍生而取义」外之得失核算）。",
+          "source_hint": "先秦典籍",
+          "excludes": "单看当下之「得」易忽视伴随的隐性损耗或失去。"
+        },
+        {
+          "id": "得@dé@H1#2",
+          "reading": "dé",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "名物化：所得、收益、收获（如「得失」「利得」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "得@dé@H4",
+          "reading": "dé",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "单步收益、回报或可实现目标值（payoff / gain / attainment）。",
+          "source_hint": "近现代博弈与存续分析"
+        },
+        {
+          "id": "得@děi@H2",
+          "reading": "děi",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "口语演生异读：必须、需要、不得不（如「须得」「只得」）。",
+          "source_hint": "唐宋以降白话文献",
+          "excludes": "与 dé「获得」同形异音不同槽，不可混用。"
+        }
+      ]
+    },
+    {
+      "char": "失",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "shī"
+      ],
+      "etymology_h0": "甲骨文/金文象手滑物件坠落之形（从手从乙声或指事）；《说文》「纵也」。",
+      "unifying_core": "原有资源、能力、位置或可行通道滑落丧失；既包括被动耗散亦包括不可逆之失局。",
+      "atlas_position": "03_dissipation_viability / step_op & pred；与「得」「存」对偶，衔接 `DiscreteDissipative` 与失局判据。",
+      "senses": [
+        {
+          "id": "失@shī@H0",
+          "reading": "shī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "物从手中脱滑坠失之初象。",
+          "source_hint": "金文 / 《说文·手部》"
+        },
+        {
+          "id": "失@shī@H1",
+          "reading": "shī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "丧失、遗失、失误（如《老子》「失道而后德」、《孟子》「得之有命」外之失算）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "失@shī@H1#2",
+          "reading": "shī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令对方失守或丧失原有条件（如「失其民」「失其所」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "失@shī@H2",
+          "reading": "shī",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐以降常转道德过失与礼法失范评价。",
+          "source_hint": "汉唐经注与史论",
+          "excludes": "S3 价值评价，不可等同于 S1 存量或可行性损失。"
+        },
+        {
+          "id": "失@shī@H4",
+          "reading": "shī",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "损失量、负向耗散或失效失局（loss / dissipation / forfeiture）。",
+          "source_hint": "近现代控制与存续分析 / Dao.Core.Persistence.DiscreteDissipative"
+        }
+      ]
+    },
+    {
+      "char": "增",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "zēng"
+      ],
+      "etymology_h0": "从土曾声（曾象蒸气叠加之器）；《说文》「益也」。",
+      "unifying_core": "沿时间步或聚合方向的正向增量（Δ > 0）；若伴随正反馈增益 > 1，单步增量可诱发失控发散。",
+      "atlas_position": "03_dissipation_viability / step_op；与「减」成对，连接离散耗散储量不等式的供给侧与增长侧。",
+      "senses": [
+        {
+          "id": "增@zēng@H0",
+          "reading": "zēng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "土层累高增多之初义，引申增益添重。",
+          "source_hint": "《说文·土部》"
+        },
+        {
+          "id": "增@zēng@H1",
+          "reading": "zēng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "增加、增添、累加（如《孟子》「增益其所不能」、《墨子》「增其利」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "增@zēng@H1#2",
+          "reading": "zēng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：人为提高规模、投入或供给率（如「增兵」「增税」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "增@zēng@H4",
+          "reading": "zēng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "正向增量、增长率或增益系数（increment / positive inflow / gain）。",
+          "source_hint": "近现代动态系统与耗散不等式"
+        }
+      ]
+    },
+    {
+      "char": "减",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "jiǎn"
+      ],
+      "etymology_h0": "从水咸声（水势退落减少）；《说文》「损也」。",
+      "unifying_core": "沿时间步或聚合方向的负向减量（Δ < 0）；在耗散储量不等式中刻画单步下降或减压。",
+      "atlas_position": "03_dissipation_viability / step_op；与「增」直接对偶，较「竭」温和，未必跌穿底线。",
+      "senses": [
+        {
+          "id": "减@jiǎn@H0",
+          "reading": "jiǎn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水位退落减少之初象。",
+          "source_hint": "《说文·水部》"
+        },
+        {
+          "id": "减@jiǎn@H1",
+          "reading": "jiǎn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "减少、缩减、降减（如《老子》「损」之减义、《史记》「减省」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "减@jiǎn@H1#2",
+          "reading": "jiǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：主动削减开支、取量或负荷（如「减赋」「减耗」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "减@jiǎn@H4",
+          "reading": "jiǎn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "负增量、减法/阻尼衰减算子（decrement / subtraction / damping）。",
+          "source_hint": "近现代数学与耗散系统 / Dao.Core.Persistence.DiscreteDissipative"
+        }
+      ]
+    },
+    {
+      "char": "盈",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "yíng"
+      ],
+      "etymology_h0": "从皿从夃（器皿充实满盈）；《说文》「满器也」。",
+      "unifying_core": "容器或储备达到满额甚至接近上界阈值；经典语境常警示「盈则亏」的周期/溢出风险。",
+      "atlas_position": "03_dissipation_viability / pred & scale；与「亏」「虚」「空」相对，介于「余」（裕度）与「溢」（越界外泄）之间。",
+      "senses": [
+        {
+          "id": "盈@yíng@H0",
+          "reading": "yíng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "器皿盛满充实之象。",
+          "source_hint": "金文 / 《说文·皿部》"
+        },
+        {
+          "id": "盈@yíng@H1",
+          "reading": "yíng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "充满、充盈、满格（如《老子》「持而盈之，不如其已」、《易》「月盈则食」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "满盈本身易触发耗竭反转或溢出，非永久安全态。"
+        },
+        {
+          "id": "盈@yíng@H1#2",
+          "reading": "yíng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：充实填满、使储量达至上界（如「盈其庭」「盈科而后进」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "盈@yíng@H4",
+          "reading": "yíng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "盈余、满载状态或接近容量上限之储量（surplus / full capacity）。",
+          "source_hint": "近现代容量与平衡分析"
+        }
+      ]
+    },
+    {
+      "char": "满",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "mǎn"
+      ],
+      "etymology_h0": "从水㒼声；《说文》「盈溢也」。本义水充满器皿或泽陂。",
+      "unifying_core": "容量槽位或缓冲余地被全部占满，导致再无吸收扰动之松弛空间（slack = 0）。",
+      "atlas_position": "03_dissipation_viability / pred；与「空(kòng)」（余地/裕度）形成关键工程对照。",
+      "senses": [
+        {
+          "id": "满@mǎn@H0",
+          "reading": "mǎn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水注平器缘、充实无隙之象。",
+          "source_hint": "《说文·水部》"
+        },
+        {
+          "id": "满@mǎn@H1",
+          "reading": "mǎn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "充塞至极、无复余地（如《尚书》「满招损」、《礼记》「欲不可满」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "满@mǎn@H1#2",
+          "reading": "mǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：填满、占满全部可用容量（如「满其量」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "满@mǎn@H2",
+          "reading": "mǎn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐以降常作心理自满、骄矜之道德贬义。",
+          "source_hint": "汉唐注疏与史论",
+          "excludes": "S3 修身评判，不可直接充当 S1 容量饱和谓词。"
+        },
+        {
+          "id": "满@mǎn@H4",
+          "reading": "mǎn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "容量饱和、缓冲区满载、零松弛状态（saturated / full / zero-headroom）。",
+          "source_hint": "近现代系统与队列分析"
+        }
+      ]
+    },
+    {
+      "char": "溢",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "从水益声；《说文》「器满也」（水漫出器皿边缘）。",
+      "unifying_core": "流量或存量越过容器上界而外泄、扩散，既可能造成资源损耗也可能击穿隔离边界。",
+      "atlas_position": "03_dissipation_viability / step_op & pred；「益」之后分化专字，承接「盈」「满」之后的越界态。",
+      "senses": [
+        {
+          "id": "溢@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "器中水满外流漫出之形（原「益」字本象分化而来）。",
+          "source_hint": "《说文·水部》"
+        },
+        {
+          "id": "溢@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "满出、外泄、漫溢（如《礼记》「水溢」、《老子》「溢」戒）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "溢@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：任其满溢越界或溢出既定范围（如「溢美」「溢流」引申）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "溢@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数值/缓冲/风险溢出（overflow / spillover beyond capacity bound）。",
+          "source_hint": "近现代计算与风险工程"
+        }
+      ]
+    },
+    {
+      "char": "枯",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "kū"
+      ],
+      "etymology_h0": "从木古声；《说文》「槁也」。本义树木干枯丧失生机。",
+      "unifying_core": "底层再生源干涸、失去自我恢复与成长能力，属于耗竭后的不可逆萎缩态。",
+      "atlas_position": "03_dissipation_viability / pred；与「荣」「盛」对偶，对应「竭」之后持续失活的状态。",
+      "senses": [
+        {
+          "id": "枯@kū@H0",
+          "reading": "kū",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "草木失水槁枯之初象。",
+          "source_hint": "《说文·木部》"
+        },
+        {
+          "id": "枯@kū@H1",
+          "reading": "kū",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "枯萎、干涸、丧失再生力（如《庄子》「形如槁木」、《荀子》「枯荣」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "枯@kū@H1#2",
+          "reading": "kū",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：令资源或生机失养而干枯（如「枯其泽」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "枯@kū@H4",
+          "reading": "kū",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "不可逆失活、再生率为零之枯竭态（depleted / non-regenerating / dry-out）。",
+          "source_hint": "近现代生态与存续核分析 / Dao.Core.Persistence.ViabilityKernel"
+        }
+      ]
+    },
+    {
+      "char": "荣",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "róng"
+      ],
+      "etymology_h0": "繁体「榮」，从木荧省声；《说文》「桐木也」，引申为草木开花繁茂。",
+      "unifying_core": "生态或系统在充足补给与养护下呈现旺盛再生与舒展态；须与后世功名荣耀 S3 义严加切分。",
+      "atlas_position": "03_dissipation_viability / pred；与「枯」构成 S1 再生兴衰轴。",
+      "senses": [
+        {
+          "id": "荣@róng@H0",
+          "reading": "róng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "桐木及草木华茂之初象，与「枯」相对。",
+          "source_hint": "《说文·木部》"
+        },
+        {
+          "id": "荣@róng@H1",
+          "reading": "róng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "草木繁盛滋长、生机蓬勃（如《尔雅》「木谓之华，草谓之荣」、《庄子》「荣辱」外之「枯荣」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "荣@róng@H1#2",
+          "reading": "róng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：滋养促成其茂盛再生（如「荣其本」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "荣@róng@H2",
+          "reading": "róng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "荣耀、显达、声誉尊宠（与「辱」对偶之社会价值评判）。",
+          "source_hint": "汉唐以降政论与辞章",
+          "excludes": "S3 社会评价，严禁与 S1 生态滋荣混用。"
+        },
+        {
+          "id": "荣@róng@H4",
+          "reading": "róng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "繁荣态、正向持续再生与稳健存续（thriving / regenerating viability）。",
+          "source_hint": "近现代生态与并发共续 / Dao.Core.Persistence.neutralPairGfpViability"
+        }
+      ]
+    },
+    {
+      "char": "盛",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "shèng",
+        "chéng"
+      ],
+      "etymology_h0": "从皿成声；《说文》「黍稷在器中以祀者也」。本义盛器供物（chéng），引申为丰美兴盛（shèng）。",
+      "unifying_core": "chéng 记有限容器内收容盛装之承载动作；shèng 记系统发展至丰盈鼎盛之高能态（盛衰相对）。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：chéng（容器承载）vs shèng（兴盛鼎盛态）。",
+      "senses": [
+        {
+          "id": "盛@chéng@H0",
+          "reading": "chéng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以器皿装盛黍稷祭品之初象。",
+          "source_hint": "甲骨文 / 《说文·皿部》"
+        },
+        {
+          "id": "盛@chéng@H1",
+          "reading": "chéng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "盛装、容纳承载于有界容器之中（如《礼记》《左传》盛物）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "盛@chéng@H4",
+          "reading": "chéng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "承载容器/缓冲槽位之装入（contain / load into bounded buffer）。",
+          "source_hint": "近现代工程与并发模型"
+        },
+        {
+          "id": "盛@shèng@H1",
+          "reading": "shèng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "兴盛、昌盛、充沛至极（如《易》「日新之谓盛德」外之「盛衰」周期）。",
+          "source_hint": "先秦经史",
+          "excludes": "兴盛顶点常与耗散拐点相邻。"
+        },
+        {
+          "id": "盛@shèng@H1#2",
+          "reading": "shèng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：壮大、推高系统规模或势能（如「盛其声势」「盛其军」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "盛@shèng@H3",
+          "reading": "shèng",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学及礼教中「盛德」「盛世」之理想化价值赞辞。",
+          "source_hint": "宋明理学家语录",
+          "excludes": "S3 理想评价，不可作 S1 能量/存量指标。"
+        }
+      ]
+    },
+    {
+      "char": "种",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "zhǒng",
+        "zhòng"
+      ],
+      "etymology_h0": "繁体「種」从禾重声，原义「先种后熟」；另「種」本为「栽种」（zhòng）与「种子/种类」（zhǒng）。",
+      "unifying_core": "zhǒng 指向可跨季复生之亲本/种类与最小再生单元；zhòng 指向把再生单元植入载体的播种干预。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：zhǒng（亲鱼/种核/类别）vs zhòng（播种/植入再生源）。",
+      "senses": [
+        {
+          "id": "种@zhǒng@H0",
+          "reading": "zhǒng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "谷物留存以待来岁复播之种籽。",
+          "source_hint": "《说文·禾部》"
+        },
+        {
+          "id": "种@zhǒng@H1",
+          "reading": "zhǒng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "种子、亲本、再生核心，以及品类（如《孟子》「种」、《管子》留种）。",
+          "source_hint": "先秦典籍",
+          "excludes": "毁尽种源则单季丰收亦断绝来季再生。"
+        },
+        {
+          "id": "种@zhǒng@H4",
+          "reading": "zhǒng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "再生种子/核状态/离散类型（seed / breeding core / minimal viable kernel）。",
+          "source_hint": "近现代生态与存续核 / Dao.Core.Persistence.ViabilityKernel"
+        },
+        {
+          "id": "种@zhòng@H1",
+          "reading": "zhòng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "播种、栽种、播入再生单元（如《诗经》「艺之荏菽」类农事义，《孟子》「种粟」）。",
+          "source_hint": "先秦农事与诸子"
+        },
+        {
+          "id": "种@zhòng@H4",
+          "reading": "zhòng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "向载体注入初始种子或诱导状态（seed / plant / initialize viable stock）。",
+          "source_hint": "近现代系统工程"
+        }
+      ]
+    },
+    {
+      "char": "给",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "gěi",
+        "jǐ"
+      ],
+      "etymology_h0": "繁体「給」，从糸合声；《说文》「相足也」。本义供给充裕、衔接不缺（jǐ），后衍出交付义（gěi）。",
+      "unifying_core": "jǐ 刻画持续充足之供给流与补足能力（supply/self-sufficient）；gěi 刻画单次递交/指向受益方。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：jǐ（供给/自给/补给线）vs gěi（递交/给予）。",
+      "senses": [
+        {
+          "id": "给@jǐ@H0",
+          "reading": "jǐ",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丝缕相接不断、物用相足之初义。",
+          "source_hint": "《说文·糸部》"
+        },
+        {
+          "id": "给@jǐ@H1",
+          "reading": "jǐ",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "供给、补给、充足不匮（如《荀子》《汉书》「给足」「供给」「自给」）。",
+          "source_hint": "先秦汉初典籍"
+        },
+        {
+          "id": "给@jǐ@H1#2",
+          "reading": "jǐ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：调配资源使下游得以持续供应（如「给其食」「给军需」）。",
+          "source_hint": "先秦汉初史传"
+        },
+        {
+          "id": "给@jǐ@H4",
+          "reading": "jǐ",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "持续补给流与网络汇总供给（network supply / replenish stream）。",
+          "source_hint": "近现代并发网络 / Dao.Core.Persistence.Network.pooled"
+        },
+        {
+          "id": "给@gěi@H2",
+          "reading": "gěi",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "中古以降白话演生异读：交予、递送与介词引出承受方。",
+          "source_hint": "唐宋以降白话文献",
+          "excludes": "与 jǐ「相足供给」同形异音，不可混淆。"
+        }
+      ]
+    },
+    {
+      "char": "夺",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "duó"
+      ],
+      "etymology_h0": "繁体「奪」，甲骨文从大从隹从又（手持大鸟而夺之）；《说文》「手持隹失之也」（另通敚强取）。",
+      "unifying_core": "非自愿地强行剥离、截夺既有资源或可行选项，打破双边自愿交换与平衡。",
+      "atlas_position": "03_dissipation_viability / intervention_op；与「予」「补」对立，关联对抗失局与剥夺分离。",
+      "senses": [
+        {
+          "id": "夺@duó@H0",
+          "reading": "duó",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手执雀鸟脱失或强夺之初象。",
+          "source_hint": "甲骨文 / 《说文·又部》"
+        },
+        {
+          "id": "夺@duó@H1",
+          "reading": "duó",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "强取、剥夺、抢占（如《孟子》「无夺其时」、《论语》「匹夫不可夺志」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "夺@duó@H2",
+          "reading": "duó",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "律法与政制中之剥夺封爵、没收财权与强征。",
+          "source_hint": "汉唐史传与律典"
+        },
+        {
+          "id": "夺@duó@H4",
+          "reading": "duó",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "强行剥夺、永久切断供给或抢占资源（deprive / preempt / seize）。",
+          "source_hint": "近现代对抗博弈与公平性 / Dao.Alignment.ShengshengSkeleton.waitRestorePerpetualDeprivationSeparation"
+        }
+      ]
+    },
+    {
+      "char": "空",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "kōng",
+        "kòng"
+      ],
+      "etymology_h0": "从穴工声；《说文》「窍也」。本义孔穴虚空（kōng），引申为留白余隙与空闲（kòng）。",
+      "unifying_core": "kōng 指向容器内无物/零储备态（兼 H2 佛典 śūnyatā 哲思义，严隔 U 层）；kòng 指向可缓冲吸收变化的松弛余量/空隙（slack/headroom）。",
+      "atlas_position": "03_dissipation_viability / 核心多音与三壁预警字：kōng（零储备/佛典空性 U）vs kòng（缓冲余量/留空裕度 S1）。",
+      "senses": [
+        {
+          "id": "空@kōng@H0",
+          "reading": "kōng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "洞穴孔窍中虚无物之初象。",
+          "source_hint": "《说文·穴部》"
+        },
+        {
+          "id": "空@kōng@H1",
+          "reading": "kōng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "空虚、匮乏、无所有（如《诗经》「杼柚其空」、《论语》「屡空」）。",
+          "source_hint": "先秦典籍",
+          "excludes": "空竭为零储备风险态，异于留有余地之 kòng。"
+        },
+        {
+          "id": "空@kōng@H1#2",
+          "reading": "kōng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：掏空、抽空储备（如「空国而出」「空其库」）。",
+          "source_hint": "先秦史传"
+        },
+        {
+          "id": "空@kōng@H2",
+          "reading": "kōng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "汉译佛典「空」（śūnyatā，缘起性空）：本体与认识论去实体化义，非容器归零。",
+          "source_hint": "汉译《般若》《中论》",
+          "excludes": "U 层佛学本体概念，严禁混同于 S1 零库存或数学空集。"
+        },
+        {
+          "id": "空@kòng@H1",
+          "reading": "kòng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "空隙、空闲、尚未被占满之缓冲余地（与「满」相对，留白裕度）。",
+          "source_hint": "先秦汉初引申至中古分读",
+          "excludes": "kòng 表正裕度/余量，与 kōng「枯空无物」语义极性相反。"
+        },
+        {
+          "id": "空@kòng@H4",
+          "reading": "kòng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "松弛量、余量空间、未占槽位（slack / headroom / free capacity）。",
+          "source_hint": "近现代系统与有界秩链 / Dao.Core.Composition.BoundedRankChain.stabilizesWithinSlack"
+        }
+      ]
+    },
+    {
+      "char": "累",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "lěi",
+        "lèi"
+      ],
+      "etymology_h0": "从糸晶声（古「纍」连缀积叠，今简合「累」）；本义绳索层叠积累（lěi），引申疲惫耗损与牵连（lèi）。",
+      "unifying_core": "lěi 指向跨步叠加以致量变质变（同源近「积」）；lèi 指向长期过载导致的疲劳损耗与负担牵累。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：lěi（累加/累积）vs lèi（劳累/损耗/连累）。",
+      "senses": [
+        {
+          "id": "累@lěi@H0",
+          "reading": "lěi",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "绳索盘绕、土石层叠之初象（原「纍/累」）。",
+          "source_hint": "《说文·糸部/晶部》"
+        },
+        {
+          "id": "累@lěi@H1",
+          "reading": "lěi",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逐层累积、递增叠加（如《老子》「九层之台，起于累土」、《荀子》）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "累@lěi@H4",
+          "reading": "lěi",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "轨迹累加量、累计耗散/增益（cumulative sum / trace accumulation）。",
+          "source_hint": "近现代耗散分析 / Dao.Core.Persistence.DiscreteDissipative.storageTraceLe"
+        },
+        {
+          "id": "累@lèi@H1",
+          "reading": "lèi",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "疲乏、损耗、受累负担（如《庄子》「劳形累心」、《孟子》「无累」）。",
+          "source_hint": "先秦诸子",
+          "excludes": "与 lěi「累积」同形异音；过度累积正可转为 lèi 损耗负担。"
+        },
+        {
+          "id": "累@lèi@H2",
+          "reading": "lèi",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "汉唐以降指牵连、连累与社会负担。",
+          "source_hint": "汉唐史传与律令"
+        }
+      ]
+    },
+    {
+      "char": "落",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "luò",
+        "là"
+      ],
+      "etymology_h0": "从艸洛声；《说文》「凡草曰零，木曰落」。本义叶坠下跌（luò），引申遗落缺漏（là）。",
+      "unifying_core": "luò 指向水平下降、跌落或收束落地；là 指向序列/清单中的漏失遗落、未及跟上。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：luò（跌落/衰落/落地）vs là（遗落/漏记）。",
+      "senses": [
+        {
+          "id": "落@luò@H0",
+          "reading": "luò",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "草木枝叶凋坠落地之初象。",
+          "source_hint": "《说文·艸部》"
+        },
+        {
+          "id": "落@luò@H1",
+          "reading": "luò",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "下降、衰落、坠落（如《诗经》「桑之未落」、《屈原》「草木摇落」）。",
+          "source_hint": "先秦诗文"
+        },
+        {
+          "id": "落@luò@H4",
+          "reading": "luò",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "储量/指标下行跌落、下水平集滑移（drop / decay / descent below level）。",
+          "source_hint": "近现代耗散系统 / Dao.Core.Persistence.DiscreteDissipative.sublevel"
+        },
+        {
+          "id": "落@là@H2",
+          "reading": "là",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "中古以降异读：遗漏、丢下、落在后头（如「落下」「漏落」）。",
+          "source_hint": "唐宋以降文献",
+          "excludes": "与 luò「坠落」同形异音，指账目/观测中的漏项。"
+        }
+      ]
+    },
+    {
+      "char": "尽",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "jìn",
+        "jǐn"
+      ],
+      "etymology_h0": "繁体「盡」，甲骨文象手持刷涤净器皿使无余（从聿从皿）；《说文》「器中空也」。",
+      "unifying_core": "jìn 指向彻底耗完、到达终极边界（exhaustion / termination）；jǐn 指向最大限度约束或让步副词（utmost / even if）。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：jìn（穷尽/耗尽/最小不动点终点）vs jǐn（尽力/尽管范围副词）。",
+      "senses": [
+        {
+          "id": "尽@jìn@H0",
+          "reading": "jìn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "涤刷器皿至彻底空净无余之初象。",
+          "source_hint": "甲骨文 / 《说文·皿部》"
+        },
+        {
+          "id": "尽@jìn@H1",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "穷尽、耗完、抵达尽头（如《庄子》「指穷于为薪」近义、《孟子》「尽信书」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "尽@jìn@H1#2",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：悉数用尽、完全耗干（如「尽其材」「尽其用」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "尽@jìn@H4",
+          "reading": "jìn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "耗竭终止、有限步良基穷尽（exhaustion / well-founded termination / Lfp）。",
+          "source_hint": "近现代不动点理论 / Dao.Core.Persistence.Lfp"
+        },
+        {
+          "id": "尽@jǐn@H2",
+          "reading": "jǐn",
+          "era": "H2",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "副词异读：尽力、尽先、尽量（至上界允许范围之内）。",
+          "source_hint": "汉唐以降文献",
+          "excludes": "与 jìn「耗尽」异音异槽，不表存量归零。"
+        }
+      ]
+    },
+    {
+      "char": "丧",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "sàng",
+        "sāng"
+      ],
+      "etymology_h0": "繁体「喪」，甲骨文从桑从口（众口哭号）；《说文》「亡也」。引申为失去/毁坏（sàng）与丧葬礼制（sāng）。",
+      "unifying_core": "sàng 指向彻底丧失存续、能力或生命条件（比「失」更终局）；sāng 指向处理死亡与离去的S2礼制。",
+      "atlas_position": "03_dissipation_viability / 核心多音字：sàng（丧失/破灭 S1）vs sāng（丧葬礼仪 S2/historical_only）。",
+      "senses": [
+        {
+          "id": "丧@sàng@H0",
+          "reading": "sàng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "众口哀泣、失亡之初象。",
+          "source_hint": "甲骨文 / 《说文·哭部》"
+        },
+        {
+          "id": "丧@sàng@H1",
+          "reading": "sàng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "丧失、失去根本、覆灭（如《庄子》「吾丧我」外之「丧邦」「丧其耦」）。",
+          "source_hint": "先秦典籍"
+        },
+        {
+          "id": "丧@sàng@H1#2",
+          "reading": "sàng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：断送、令核心存续归于毁灭（如「一言而丧邦」）。",
+          "source_hint": "《论语》"
+        },
+        {
+          "id": "丧@sàng@H4",
+          "reading": "sàng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "不可逆失核、彻底退出存续域（irrecoverable loss / exit from viability kernel）。",
+          "source_hint": "近现代存续分析 / Dao.Core.Persistence.ViabilityKernel"
+        },
+        {
+          "id": "丧@sāng@H1",
+          "reading": "sāng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "丧事、丧礼、居丧制度（如《礼记·丧服》《论语》「三年之丧」）。",
+          "source_hint": "先秦礼制",
+          "excludes": "S2 礼仪制度，严禁与 sàng 存续丧失混用。"
+        }
+      ]
+    },
+    {
+      "char": "蓄",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "xù"
+      ],
+      "etymology_h0": "从艸畜声（通「畜」积聚义）；《说文》「积也」。本义积草聚藏。",
+      "unifying_core": "有意留存、涵养并积聚能量或种子，以备跨季波动或突发冲击；强调主动为未来留出缓冲。",
+      "atlas_position": "03_dissipation_viability / step_op & scale；较「储」更含生态涵养与复返共续之意。",
+      "senses": [
+        {
+          "id": "蓄@xù@H0",
+          "reading": "xù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "积聚草料粮食以备冬荒之初义。",
+          "source_hint": "《说文·艸部》"
+        },
+        {
+          "id": "蓄@xù@H1",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "积蓄、蓄养、留存备用（如《孟子》「苟为不畜，终身不得」、《易》「大畜」「小畜」）。",
+          "source_hint": "先秦经子"
+        },
+        {
+          "id": "蓄@xù@H1#2",
+          "reading": "xù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使动义：节制当下取用，蓄积未来复返之池（如「蓄势」「蓄德」）。",
+          "source_hint": "先秦诸子"
+        },
+        {
+          "id": "蓄@xù@H4",
+          "reading": "xù",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "蓄积储量、可支撑复返共续的缓冲池（accumulated buffer / conserved stock）。",
+          "source_hint": "近现代并发网络与耗散 / Dao.Core.Persistence.Network.pooled"
         }
       ]
     }
