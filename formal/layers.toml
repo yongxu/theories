@@ -2,7 +2,7 @@
 height = 4
 phase = 3
 one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
-zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.CompoundingLockIn", "Dao.Alignment.MultiSeasonRegen", "Dao.Alignment.TimelyObservation", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime", "Dao.Alignment.ShengshengSkeleton", "Dao.Alignment.ShengshengDynamics", "Dao.Alignment.ShengshengBoundary", "Dao.Alignment.DecentralizedPersistence", "Dao.Alignment.SovereignGovernance", "Dao.Alignment.VerdictKernel"]
+zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.RealHarmSplitBridge", "Dao.Alignment.CompoundingLockIn", "Dao.Alignment.MultiSeasonRegen", "Dao.Alignment.TimelyObservation", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime", "Dao.Alignment.ShengshengSkeleton", "Dao.Alignment.ShengshengDynamics", "Dao.Alignment.ShengshengBoundary", "Dao.Alignment.DecentralizedPersistence", "Dao.Alignment.SovereignGovernance", "Dao.Alignment.VerdictKernel"]
 
 [[ranks]]
 rank = 0

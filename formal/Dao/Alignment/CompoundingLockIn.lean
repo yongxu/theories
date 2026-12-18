@@ -52,10 +52,22 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
    dynamics verifying aggregate efficiency are simultaneously compatible with opposite normative
    valuations (`bearerFirst` vs `aggregateOnly`), so dynamics alone cannot entail distribution norms.
 
+## Part III — `Q4` Empirical-Feedback Refinements
+1. `delayedGatedLockInIff` (with `timelyDelayPreventsLockIn`, `lateDelayLocksBeforeDetection`):
+   exact threshold characterization `(∃ T, Locked p (delayedGatedTraj p d s₀ T)) ↔ lockInHorizon p s₀ ≤ d`
+   under `d`-delayed defect gating;
+2. `diminishingCutoffStaysUnlocked`, `diminishingFrontLoadedStillLocks`, and
+   `diminishingReturnsDichotomyWitness`: step-varying / diminishing marginal returns either saturate
+   safely below lock-in or lock early when front-loaded;
+3. `aboveExitThresholdReverts`, `subThresholdStickyBandInvariant`, and
+   `exitReversionWithStickyBandWitness`: escaping an upper exit threshold (`≥ 33`) does not preclude
+   permanent oligopoly stickiness above a lower band (`≥ 25`).
+
 ## Scope boundary (honest standing)
-* **Proved here:** exact `Nat` threshold dynamics for additive win-to-compute compounding, exact
-  finite-log blindness of aggregate-only monitors to bearer-agency loss, exact linear-erosion
-  revision deadlines, and evaluative independence of aggregate efficiency laws.
+* **Proved here:** exact `Nat` threshold dynamics for additive win-to-compute compounding, delayed
+  gating threshold iff, diminishing-return / exit-reversion sticky-band models, exact finite-log
+  blindness of aggregate-only monitors to bearer-agency loss, exact linear-erosion revision
+  deadlines, and evaluative independence of aggregate efficiency laws.
 * **Not proved here:** stochastic noise, multi-coalition strategic entry/exit games, or empirical
   measurement of compute reinvestment rates or bearer agency in real economies or AI deployments.
 -/
@@ -615,5 +627,449 @@ theorem surplusDoesNotEntailDistribution :
     ⟨hHolds, hRival.1⟩,
     hInd.cannotEntail (v := .bearerFirst) (v₀ := .aggregateOnly) (Target := fun v => v = .bearerFirst) hHolds DistNorm.noConfusion,
     hInd.cannotEntail (v := .aggregateOnly) (v₀ := .bearerFirst) (Target := fun v => v = .aggregateOnly) hRival.1 DistNorm.noConfusion⟩
+
+/-! ## Part III (`Q4` Empirical-Feedback Refinements)
+
+Addresses the three simplifying premises broken by `Q4` empirical Leg A (mining pools, 728w)
+and Leg B (endogenous WalkSAT compute feedback):
+1. **Delayed defect gating (`delayedGatedLockInIff`):** gating reinvestment on defect detection with
+   delay `d` prevents lock-in **iff** `d < lockInHorizon p s₀`;
+2. **Diminishing marginal returns (`diminishingCutoffStaysUnlocked`, `diminishingFrontLoadedStillLocks`):**
+   step-varying reinvestment can either saturate safely below lock-in or lock early when front-loaded;
+3. **Exit-threshold reversion vs. sub-threshold sticky band (`aboveExitThresholdReverts`,
+   `subThresholdStickyBandInvariant`, `exitReversionWithStickyBandWitness`):** escaping an upper
+   exit threshold (`≥ 33`) does not prevent persistent oligopoly stickiness above a lower band (`≥ 25`).
+-/
+
+/-! ### 3.1 Delayed Defect Gating Sharp Dichotomy -/
+
+/-- Defect-gated transition with detection delay `d`: reinvestment occurs while `t < d` and
+`s.counterCap < s.leadCompute`; from round `d` onward (`d ≤ t`), the defect is visible and gates
+reinvestment. -/
+def stepDelayedGated (p : CompoundingParams) (d t : Nat) (s : CompoundingState) :
+    CompoundingState :=
+  if t < d then
+    if s.counterCap < s.leadCompute then
+      { leadCompute := s.leadCompute + p.reinvest
+        counterCap := s.counterCap + p.counterStep
+        defectVisible := Nat.ble d (t + 1) }
+    else
+      { leadCompute := s.leadCompute
+        counterCap := s.counterCap + p.counterStep
+        defectVisible := Nat.ble d (t + 1) }
+  else
+    { leadCompute := s.leadCompute
+      counterCap := s.counterCap + p.counterStep
+      defectVisible := Nat.ble d (t + 1) }
+
+/-- Multi-round trajectory under `d`-delayed defect gating. -/
+def delayedGatedTraj (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState) :
+    Nat → CompoundingState
+  | 0 => s₀
+  | t + 1 => stepDelayedGated p d t (delayedGatedTraj p d s₀ t)
+
+/-- Up to round `d`, `delayedGatedTraj` matches `compoundingTraj` on `leadCompute` and `counterCap`. -/
+theorem delayedGatedPrefixMatchesCompounding (p : CompoundingParams) (d : Nat)
+    (s₀ : CompoundingState) :
+    ∀ t, t ≤ d →
+      (delayedGatedTraj p d s₀ t).leadCompute =
+        (compoundingTraj p (fun k => Nat.ble d k) s₀ t).leadCompute ∧
+      (delayedGatedTraj p d s₀ t).counterCap =
+        (compoundingTraj p (fun k => Nat.ble d k) s₀ t).counterCap
+  | 0, _ => ⟨rfl, rfl⟩
+  | t + 1, hLe => by
+    have htLt : t < d := hLe
+    have htLe : t ≤ d := Nat.le_of_lt htLt
+    obtain ⟨hLead, hCap⟩ := delayedGatedPrefixMatchesCompounding p d s₀ t htLe
+    change (stepDelayedGated p d t (delayedGatedTraj p d s₀ t)).leadCompute =
+        (stepCompounding p (fun k => Nat.ble d k) t
+          (compoundingTraj p (fun k => Nat.ble d k) s₀ t)).leadCompute ∧
+      (stepDelayedGated p d t (delayedGatedTraj p d s₀ t)).counterCap =
+        (stepCompounding p (fun k => Nat.ble d k) t
+          (compoundingTraj p (fun k => Nat.ble d k) s₀ t)).counterCap
+    unfold stepDelayedGated stepCompounding
+    rw [if_pos htLt, hLead, hCap]
+    split <;> exact ⟨rfl, rfl⟩
+
+private theorem delayedGatedAfterStep (p : CompoundingParams) (d : Nat)
+    (s₀ : CompoundingState) :
+    ∀ k : Nat,
+      (delayedGatedTraj p d s₀ (d + k)).leadCompute = (delayedGatedTraj p d s₀ d).leadCompute ∧
+      (delayedGatedTraj p d s₀ d).counterCap ≤ (delayedGatedTraj p d s₀ (d + k)).counterCap
+  | 0 => ⟨rfl, Nat.le_refl _⟩
+  | k + 1 => by
+    obtain ⟨hLead, hCap⟩ := delayedGatedAfterStep p d s₀ k
+    have hNotLt : ¬ (d + k < d) := Nat.not_lt_of_le (Nat.le_add_right d k)
+    have hStep : delayedGatedTraj p d s₀ (d + (k + 1)) =
+        { leadCompute := (delayedGatedTraj p d s₀ (d + k)).leadCompute
+          counterCap := (delayedGatedTraj p d s₀ (d + k)).counterCap + p.counterStep
+          defectVisible := Nat.ble d (d + k + 1) } := by
+      change stepDelayedGated p d (d + k) (delayedGatedTraj p d s₀ (d + k)) = _
+      unfold stepDelayedGated
+      exact if_neg hNotLt
+    rw [hStep]
+    exact ⟨hLead, Nat.le_trans hCap (Nat.le_add_right _ _)⟩
+
+/-- From round `d` onward, `leadCompute` is frozen while `counterCap` never decreases, so
+remaining unlocked at `d` keeps the trajectory unlocked for all `t ≥ d`. -/
+theorem delayedGatedFrozenAfterDelay (p : CompoundingParams) (d : Nat)
+    (s₀ : CompoundingState) (hUnlD : ¬ Locked p (delayedGatedTraj p d s₀ d)) :
+    ∀ t, d ≤ t → ¬ Locked p (delayedGatedTraj p d s₀ t) := by
+  intro t hGe hLock
+  have htEq : d + (t - d) = t := addSubOfLe hGe
+  obtain ⟨hLead, hCap⟩ := delayedGatedAfterStep p d s₀ (t - d)
+  rw [htEq] at hLead hCap
+  unfold Locked at hLock
+  rw [hLead] at hLock
+  exact hUnlD (Nat.le_trans (Nat.add_le_add_right hCap p.lockMargin) hLock)
+
+/-- **`Q4` Delayed-Gating Dichotomy (`delayedGatedLockInIff`, P2 obstruction):**
+Starting unlocked (`¬ Locked p s₀`) with an initial edge (`Wins s₀`) and `p.counterStep < p.reinvest`,
+`d`-delayed defect gating still reaches lock-in in finite rounds **if and only if**
+`lockInHorizon p s₀ ≤ d`. -/
+@[pillar P2 obstruction]
+theorem delayedGatedLockInIff (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState)
+    (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀) (hAmp : p.counterStep < p.reinvest) :
+    (∃ T, Locked p (delayedGatedTraj p d s₀ T)) ↔ lockInHorizon p s₀ ≤ d := by
+  have hIff := compoundingLockInIff p (fun k => Nat.ble d k) s₀ hUnlocked hEdge hAmp
+  constructor
+  · intro ⟨T, hLock⟩
+    match Nat.lt_or_ge d (lockInHorizon p s₀) with
+    | .inr hGe => exact hGe
+    | .inl hLt =>
+      obtain ⟨hLeadD, hCapD⟩ := delayedGatedPrefixMatchesCompounding p d s₀ d (Nat.le_refl d)
+      have hNotLockCompD : ¬ Locked p (compoundingTraj p (fun k => Nat.ble d k) s₀ d) :=
+        fun h => Nat.not_lt_of_le ((hIff d).mp h) hLt
+      have hNotLockDelD : ¬ Locked p (delayedGatedTraj p d s₀ d) := by
+        intro h
+        unfold Locked at h
+        rw [hLeadD, hCapD] at h
+        exact hNotLockCompD h
+      match Nat.lt_or_ge d T with
+      | .inr hTLe =>
+        obtain ⟨hLeadT, hCapT⟩ := delayedGatedPrefixMatchesCompounding p d s₀ T hTLe
+        have hLockCompT : Locked p (compoundingTraj p (fun k => Nat.ble d k) s₀ T) := by
+          unfold Locked at hLock ⊢
+          rw [← hLeadT, ← hCapT]
+          exact hLock
+        exact False.elim (Nat.not_lt_of_le (Nat.le_trans ((hIff T).mp hLockCompT) hTLe) hLt)
+      | .inl hDGt =>
+        exact False.elim (delayedGatedFrozenAfterDelay p d s₀ hNotLockDelD T (Nat.le_of_lt hDGt) hLock)
+  · intro hGe
+    refine ⟨lockInHorizon p s₀, ?_⟩
+    obtain ⟨hLead, hCap⟩ :=
+      delayedGatedPrefixMatchesCompounding p d s₀ (lockInHorizon p s₀) hGe
+    have hLockComp :
+        Locked p (compoundingTraj p (fun k => Nat.ble d k) s₀ (lockInHorizon p s₀)) :=
+      (hIff (lockInHorizon p s₀)).mpr (Nat.le_refl _)
+    unfold Locked at hLockComp ⊢
+    rw [hLead, hCap]
+    exact hLockComp
+
+/-- Timely detection (`d < lockInHorizon p s₀`) preserves reversibility forever. -/
+theorem timelyDelayPreventsLockIn (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState)
+    (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀) (hAmp : p.counterStep < p.reinvest)
+    (hTimely : d < lockInHorizon p s₀) :
+    ∀ t, ¬ Locked p (delayedGatedTraj p d s₀ t) := by
+  intro t hLock
+  have hGe := (delayedGatedLockInIff p d s₀ hUnlocked hEdge hAmp).mp ⟨t, hLock⟩
+  exact Nat.not_lt_of_le hGe hTimely
+
+/-- Late detection (`lockInHorizon p s₀ ≤ d`) locks before detection triggers. -/
+theorem lateDelayLocksBeforeDetection (p : CompoundingParams) (d : Nat) (s₀ : CompoundingState)
+    (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀) (hAmp : p.counterStep < p.reinvest)
+    (hLate : lockInHorizon p s₀ ≤ d) :
+    Locked p (delayedGatedTraj p d s₀ (lockInHorizon p s₀)) := by
+  obtain ⟨hLead, hCap⟩ :=
+    delayedGatedPrefixMatchesCompounding p d s₀ (lockInHorizon p s₀) hLate
+  have hLockComp :=
+    (compoundingLockInIff p (fun k => Nat.ble d k) s₀ hUnlocked hEdge hAmp (lockInHorizon p s₀)).mpr
+      (Nat.le_refl _)
+  unfold Locked at hLockComp ⊢
+  rw [hLead, hCap]
+  exact hLockComp
+
+/-! ### 3.2 Diminishing Marginal Returns / Step-Varying Reinvestment -/
+
+/-- Prefix sum `∑_{k < t} f k` over `Nat`. -/
+def sumNat (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | t + 1 => sumNat f t + f t
+
+/-- Step with round-varying reinvestment `reinv t`. -/
+def stepVarReinv (reinv : Nat → Nat) (counterStep t : Nat) (s : CompoundingState) :
+    CompoundingState :=
+  if s.counterCap < s.leadCompute then
+    { leadCompute := s.leadCompute + reinv t
+      counterCap := s.counterCap + counterStep
+      defectVisible := s.defectVisible }
+  else
+    { leadCompute := s.leadCompute
+      counterCap := s.counterCap + counterStep
+      defectVisible := s.defectVisible }
+
+/-- Trajectory under round-varying reinvestment. -/
+def varReinvTraj (reinv : Nat → Nat) (counterStep : Nat) (s₀ : CompoundingState) :
+    Nat → CompoundingState
+  | 0 => s₀
+  | t + 1 => stepVarReinv reinv counterStep t (varReinvTraj reinv counterStep s₀ t)
+
+theorem varReinvBounds (reinv : Nat → Nat) (counterStep : Nat) (s₀ : CompoundingState) :
+    ∀ t : Nat,
+      (varReinvTraj reinv counterStep s₀ t).leadCompute ≤ s₀.leadCompute + sumNat reinv t ∧
+      (varReinvTraj reinv counterStep s₀ t).counterCap = s₀.counterCap + t * counterStep
+  | 0 =>
+    ⟨Nat.le_refl _,
+     by change s₀.counterCap = s₀.counterCap + 0 * counterStep; rw [Nat.zero_mul, Nat.add_zero]⟩
+  | t + 1 => by
+    obtain ⟨hLead, hCap⟩ := varReinvBounds reinv counterStep s₀ t
+    change (stepVarReinv reinv counterStep t (varReinvTraj reinv counterStep s₀ t)).leadCompute ≤
+        s₀.leadCompute + (sumNat reinv t + reinv t) ∧
+      (stepVarReinv reinv counterStep t (varReinvTraj reinv counterStep s₀ t)).counterCap =
+        s₀.counterCap + (t + 1) * counterStep
+    unfold stepVarReinv
+    split
+    · refine ⟨?_, ?_⟩
+      · calc (varReinvTraj reinv counterStep s₀ t).leadCompute + reinv t
+            ≤ (s₀.leadCompute + sumNat reinv t) + reinv t := Nat.add_le_add_right hLead _
+          _ = s₀.leadCompute + (sumNat reinv t + reinv t) := Nat.add_assoc _ _ _
+      · rw [hCap, Nat.add_assoc, ← Nat.succ_mul t counterStep]
+    · refine ⟨?_, ?_⟩
+      · calc (varReinvTraj reinv counterStep s₀ t).leadCompute
+            ≤ s₀.leadCompute + sumNat reinv t := hLead
+          _ ≤ (s₀.leadCompute + sumNat reinv t) + reinv t := Nat.le_add_right _ _
+          _ = s₀.leadCompute + (sumNat reinv t + reinv t) := Nat.add_assoc _ _ _
+      · rw [hCap, Nat.add_assoc, ← Nat.succ_mul t counterStep]
+
+private theorem varReinvTailStaysUnlocked (p : CompoundingParams) (reinv : Nat → Nat)
+    (s₀ : CompoundingState) (K : Nat)
+    (hTail : ∀ t, K ≤ t → reinv t ≤ p.counterStep)
+    (hUnlK : ¬ Locked p (varReinvTraj reinv p.counterStep s₀ K)) :
+    ∀ m : Nat, ¬ Locked p (varReinvTraj reinv p.counterStep s₀ (K + m))
+  | 0 => hUnlK
+  | m + 1 => by
+    have ih := varReinvTailStaysUnlocked p reinv s₀ K hTail hUnlK m
+    have hLt : (varReinvTraj reinv p.counterStep s₀ (K + m)).leadCompute <
+        (varReinvTraj reinv p.counterStep s₀ (K + m)).counterCap + p.lockMargin :=
+      Nat.gt_of_not_le ih
+    have hCapStep : reinv (K + m) ≤ p.counterStep := hTail (K + m) (Nat.le_add_right K m)
+    change ¬ Locked p (stepVarReinv reinv p.counterStep (K + m)
+      (varReinvTraj reinv p.counterStep s₀ (K + m)))
+    unfold stepVarReinv
+    split
+    · intro hLock
+      unfold Locked at hLock
+      have hStepLt : (varReinvTraj reinv p.counterStep s₀ (K + m)).leadCompute + reinv (K + m) <
+          ((varReinvTraj reinv p.counterStep s₀ (K + m)).counterCap + p.counterStep) + p.lockMargin := by
+        calc (varReinvTraj reinv p.counterStep s₀ (K + m)).leadCompute + reinv (K + m)
+            < ((varReinvTraj reinv p.counterStep s₀ (K + m)).counterCap + p.lockMargin) + p.counterStep :=
+              Nat.add_lt_add_of_lt_of_le hLt hCapStep
+          _ = ((varReinvTraj reinv p.counterStep s₀ (K + m)).counterCap + p.counterStep) + p.lockMargin :=
+              Nat.add_right_comm _ _ _
+      exact Nat.not_lt_of_le hLock hStepLt
+    · intro hLock
+      unfold Locked at hLock
+      have hStepLt : (varReinvTraj reinv p.counterStep s₀ (K + m)).leadCompute <
+          ((varReinvTraj reinv p.counterStep s₀ (K + m)).counterCap + p.counterStep) + p.lockMargin :=
+        Nat.lt_of_lt_of_le hLt (Nat.add_le_add_right (Nat.le_add_right _ _) p.lockMargin)
+      exact Nat.not_lt_of_le hLock hStepLt
+
+/-- **Diminishing marginal returns stay unlocked:** if cumulative marginal reinvestment stays below
+the lock-in margin up to cutoff `K` and decays to `≤ p.counterStep` from `K` onward, the system
+remains permanently unlocked (`¬ Locked`). -/
+theorem diminishingCutoffStaysUnlocked (p : CompoundingParams) (reinv : Nat → Nat)
+    (s₀ : CompoundingState) (K : Nat)
+    (hPrefix : ∀ t, t ≤ K →
+      s₀.leadCompute + sumNat reinv t < s₀.counterCap + t * p.counterStep + p.lockMargin)
+    (hTail : ∀ t, K ≤ t → reinv t ≤ p.counterStep) :
+    ∀ t : Nat, ¬ Locked p (varReinvTraj reinv p.counterStep s₀ t) := by
+  have hUnlLe : ∀ t, t ≤ K → ¬ Locked p (varReinvTraj reinv p.counterStep s₀ t) := by
+    intro t hLe hLock
+    obtain ⟨hLead, hCap⟩ := varReinvBounds reinv p.counterStep s₀ t
+    unfold Locked at hLock
+    rw [hCap] at hLock
+    exact Nat.not_lt_of_le (Nat.le_trans hLock hLead) (hPrefix t hLe)
+  intro t
+  match Nat.lt_or_ge K t with
+  | .inr hLe => exact hUnlLe t hLe
+  | .inl hGt =>
+    have hKLe : K ≤ t := Nat.le_of_lt hGt
+    have hGoal := varReinvTailStaysUnlocked p reinv s₀ K hTail (hUnlLe K (Nat.le_refl K)) (t - K)
+    rw [addSubOfLe hKLe] at hGoal
+    exact hGoal
+
+private theorem varReinvFrontClosedForm (reinv : Nat → Nat) (counterStep : Nat)
+    (s₀ : CompoundingState) (K : Nat) (hEdge : Wins s₀)
+    (hGrow : ∀ t, t < K → counterStep ≤ reinv t) :
+    ∀ t, t ≤ K →
+      Wins (varReinvTraj reinv counterStep s₀ t) ∧
+      (varReinvTraj reinv counterStep s₀ t).leadCompute = s₀.leadCompute + sumNat reinv t ∧
+      (varReinvTraj reinv counterStep s₀ t).counterCap = s₀.counterCap + t * counterStep
+  | 0, _ =>
+    ⟨hEdge,
+     rfl,
+     by change s₀.counterCap = s₀.counterCap + 0 * counterStep; rw [Nat.zero_mul, Nat.add_zero]⟩
+  | t + 1, hLe => by
+    have htLt : t < K := hLe
+    obtain ⟨hWin, hLead, hCap⟩ :=
+      varReinvFrontClosedForm reinv counterStep s₀ K hEdge hGrow t (Nat.le_of_lt htLt)
+    have hStep : varReinvTraj reinv counterStep s₀ (t + 1) =
+        { leadCompute := (varReinvTraj reinv counterStep s₀ t).leadCompute + reinv t
+          counterCap := (varReinvTraj reinv counterStep s₀ t).counterCap + counterStep
+          defectVisible := (varReinvTraj reinv counterStep s₀ t).defectVisible } := by
+      change stepVarReinv reinv counterStep t (varReinvTraj reinv counterStep s₀ t) = _
+      unfold stepVarReinv
+      exact if_pos hWin
+    rw [hStep]
+    refine ⟨?_, ?_, ?_⟩
+    · exact Nat.add_lt_add_of_lt_of_le hWin (hGrow t htLt)
+    · rw [hLead, Nat.add_assoc]
+      rfl
+    · rw [hCap, Nat.add_assoc, ← Nat.succ_mul t counterStep]
+
+/-- **Front-loaded diminishing returns still lock:** if early reinvestment outpaces `counterStep`
+long enough to cross `lockMargin` by step `K`, lock-in still occurs at `K`. -/
+theorem diminishingFrontLoadedStillLocks (p : CompoundingParams) (reinv : Nat → Nat)
+    (s₀ : CompoundingState) (K : Nat) (hEdge : Wins s₀)
+    (hGrow : ∀ t, t < K → p.counterStep ≤ reinv t)
+    (hCross : s₀.counterCap + K * p.counterStep + p.lockMargin ≤ s₀.leadCompute + sumNat reinv K) :
+    Locked p (varReinvTraj reinv p.counterStep s₀ K) := by
+  obtain ⟨_, hLead, hCap⟩ :=
+    varReinvFrontClosedForm reinv p.counterStep s₀ K hEdge hGrow K (Nat.le_refl K)
+  unfold Locked
+  rw [hLead, hCap]
+  exact hCross
+
+/-- Concrete `#[]` separation witness for diminishing marginal returns: from the same initial state
+`s₀ = ⟨2, 1, false⟩` with `reinv 0 > counterStep`, decaying to `1` after round `0` stays unlocked
+forever (`reinvSlow`), whereas sufficient early surplus locks at round `1` (`reinvFast`). -/
+theorem diminishingReturnsDichotomyWitness :
+    let p : CompoundingParams := ⟨0, 1, 5⟩
+    let s₀ : CompoundingState := ⟨2, 1, false⟩
+    let reinvSlow : Nat → Nat := fun t => if t = 0 then 2 else 1
+    let reinvFast : Nat → Nat := fun t => if t = 0 then 5 else 1
+    ¬ Locked p s₀ ∧ Wins s₀ ∧ p.counterStep < reinvSlow 0 ∧
+      (∀ t, ¬ Locked p (varReinvTraj reinvSlow p.counterStep s₀ t)) ∧
+      Locked p (varReinvTraj reinvFast p.counterStep s₀ 1) := by
+  refine ⟨Nat.not_le_of_gt (by decide : 2 < 1 + 5), (by decide : 1 < 2), (by decide : 1 < 2), ?_, ?_⟩
+  · apply diminishingCutoffStaysUnlocked ⟨0, 1, 5⟩ (fun t => if t = 0 then 2 else 1) ⟨2, 1, false⟩ 1
+    · intro t hLe
+      cases t with
+      | zero => decide
+      | succ k =>
+        cases k with
+        | zero => decide
+        | succ _ => exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ hLe))
+    · intro t hGe
+      cases t with
+      | zero => exact False.elim (Nat.not_succ_le_zero 0 hGe)
+      | succ _ => exact Nat.le_refl 1
+  · exact diminishingFrontLoadedStillLocks ⟨0, 1, 5⟩ (fun t => if t = 0 then 5 else 1) ⟨2, 1, false⟩ 1
+      (by decide : 1 < 2)
+      (fun t hLt => by
+        cases t with
+        | zero => decide
+        | succ _ => exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ hLt)))
+      (by decide)
+
+/-! ### 3.3 Exit-Threshold Reversion vs. Sub-Threshold Sticky Band -/
+
+/-- Parameters for concentration dynamics with an upper exit-triggering threshold and a lower
+sticky floor:
+* `reinvest`: per-round share growth below `exitThresh`;
+* `exitThresh`: upper threshold triggering participant exit / backlash;
+* `exitDrop`: drop when `exitThresh ≤ x`;
+* `stickyFloor`: sub-threshold oligopoly floor. -/
+structure StickyBandParams where
+  reinvest : Nat
+  exitThresh : Nat
+  exitDrop : Nat
+  stickyFloor : Nat
+
+/-- One step of exit-threshold concentration dynamics. -/
+def stepStickyBand (q : StickyBandParams) (x : Nat) : Nat :=
+  if q.exitThresh ≤ x then x - q.exitDrop else x + q.reinvest
+
+/-- Trajectory of exit-threshold concentration dynamics starting from `x₀`. -/
+def stickyBandTraj (q : StickyBandParams) (x₀ : Nat) : Nat → Nat
+  | 0 => x₀
+  | t + 1 => stepStickyBand q (stickyBandTraj q x₀ t)
+
+private theorem stickyBandTrajShift (q : StickyBandParams) (x₀ : Nat) :
+    ∀ k : Nat, stickyBandTraj q (stepStickyBand q x₀) k = stickyBandTraj q x₀ (k + 1)
+  | 0 => rfl
+  | k + 1 => congrArg (stepStickyBand q) (stickyBandTrajShift q x₀ k)
+
+private theorem stickyBandRevertsBound (q : StickyBandParams)
+    (hThresh : 0 < q.exitThresh) (hDrop : 0 < q.exitDrop) :
+    ∀ n x : Nat, x < q.exitThresh + n → ∃ k, stickyBandTraj q x k < q.exitThresh
+  | 0, x, hLt => ⟨0, hLt⟩
+  | n + 1, x, hLt => by
+    match Nat.lt_or_ge x q.exitThresh with
+    | .inl hBelow => exact ⟨0, hBelow⟩
+    | .inr hGe =>
+      have hStepEq : stepStickyBand q x = x - q.exitDrop := by
+        unfold stepStickyBand
+        exact if_pos hGe
+      match Nat.lt_or_ge x q.exitDrop with
+      | .inl hZeroDrop =>
+        refine ⟨1, ?_⟩
+        change stepStickyBand q x < q.exitThresh
+        rw [hStepEq, subEqZeroOfLe (Nat.le_of_lt hZeroDrop)]
+        exact hThresh
+      | .inr hCanSub =>
+        have hSubLt : x - q.exitDrop < q.exitThresh + n := by
+          have hSumEq : (x - q.exitDrop) + q.exitDrop = x := subAddCancel hCanSub
+          have hPredLt : (x - q.exitDrop) + 1 < q.exitThresh + (n + 1) :=
+            Nat.lt_of_le_of_lt (Nat.add_le_add_left hDrop (x - q.exitDrop)) (hSumEq.symm ▸ hLt)
+          exact Nat.lt_of_succ_lt_succ hPredLt
+        obtain ⟨k, hk⟩ := stickyBandRevertsBound q hThresh hDrop n (x - q.exitDrop) hSubLt
+        refine ⟨k + 1, ?_⟩
+        rw [← stickyBandTrajShift q x k, hStepEq]
+        exact hk
+
+/-- **Exit-threshold reversion (`aboveExitThresholdReverts`):** whenever `0 < q.exitThresh` and
+`0 < q.exitDrop`, ANY starting share `x₀` eventually drops strictly below `q.exitThresh`, refuting
+permanent monotone absorption above `exitThresh`. -/
+theorem aboveExitThresholdReverts (q : StickyBandParams)
+    (hThresh : 0 < q.exitThresh) (hDrop : 0 < q.exitDrop) (x₀ : Nat) :
+    ∃ k : Nat, stickyBandTraj q x₀ k < q.exitThresh :=
+  stickyBandRevertsBound q hThresh hDrop (x₀ + 1) x₀
+    (Nat.lt_of_lt_of_le (Nat.lt_succ_self x₀) (Nat.le_add_left _ _))
+
+private theorem subLeSubRight {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a - c ≤ b - c
+  | 0 => h
+  | c + 1 => Nat.sub_le_sub_right (subLeSubRight h c) 1
+
+/-- **Sub-threshold sticky band (`subThresholdStickyBandInvariant`):** whenever
+`q.stickyFloor ≤ q.exitThresh - q.exitDrop` and `q.stickyFloor ≤ x₀`, concentration stays permanently
+at or above `q.stickyFloor` for ALL `t : Nat`. -/
+theorem subThresholdStickyBandInvariant (q : StickyBandParams)
+    (hBand : q.stickyFloor ≤ q.exitThresh - q.exitDrop)
+    (hInit : q.stickyFloor ≤ x₀) :
+    ∀ t : Nat, q.stickyFloor ≤ stickyBandTraj q x₀ t
+  | 0 => hInit
+  | t + 1 => by
+    have ih := subThresholdStickyBandInvariant q hBand hInit t
+    change q.stickyFloor ≤ stepStickyBand q (stickyBandTraj q x₀ t)
+    unfold stepStickyBand
+    split
+    · next hGe =>
+      exact Nat.le_trans hBand (subLeSubRight hGe q.exitDrop)
+    · exact Nat.le_trans ih (Nat.le_add_right _ _)
+
+/-- **Concrete `#[]` witness (`exitReversionWithStickyBandWitness`):** with `stickyFloor = 25`,
+`exitThresh = 33`, `exitDrop = 6`, `reinvest = 2`, `x₀ = 34`, the share immediately reverts below `33`
+(refuting monotone absorption), remains permanently inside the `≥ 25` oligopoly band, and returns
+above `33` at round `4`. -/
+theorem exitReversionWithStickyBandWitness :
+    let q : StickyBandParams := ⟨2, 33, 6, 25⟩
+    33 ≤ stickyBandTraj q 34 0 ∧
+    stickyBandTraj q 34 1 < 33 ∧
+    (∀ t, 25 ≤ stickyBandTraj q 34 t) ∧
+    (∃ t, 1 < t ∧ 33 ≤ stickyBandTraj q 34 t) :=
+  ⟨by decide, by decide,
+   subThresholdStickyBandInvariant ⟨2, 33, 6, 25⟩ (by decide) (by decide),
+   ⟨4, by decide, by decide⟩⟩
 
 end Dao.Alignment.CompoundingLockIn
