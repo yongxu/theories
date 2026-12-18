@@ -4563,6 +4563,537 @@
       "axioms": [
         {
           "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.hIsoGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.hRealizesGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σQ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σIdx"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σVal"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σMech"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σOut"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σC"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σQMin"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.σqMin"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.causalEquivIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.isCausalQuotientIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.congrArg'"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.toPair"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fromPair"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.toFromPair"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fromToPair"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.mkSystem"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.bisimStepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.passiveClosedOfFib"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fibOfPassiveClosed"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.MinimalCausalQuotientUniversal.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.MinimalCausalQuotientUniversal.eqIff",
+            "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.MinimalCausalQuotientUniversal.andIff",
+            "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.MinimalCausalQuotientUniversal.existsIff",
+            "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Dao.Core.CausalCompression.CausalEquiv",
+            "theorem": "WenBridges.MinimalCausalQuotientUniversal.causalEquivIff",
+            "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.CausalEquiv"
+          },
+          {
+            "lean_or_dao": "Dao.Core.CausalCompression.IsCausalQuotient",
+            "theorem": "WenBridges.MinimalCausalQuotientUniversal.isCausalQuotientIff",
+            "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.IsCausalQuotient"
+          }
+        ],
+        "1_helpers": [
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.eqSymm",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.eqTrans",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.congrArg'",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.toPair",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fromPair",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.toFromPair",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fromToPair",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.mkSystem",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.bisimStepIff",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.passiveClosedOfFib",
+          "_private.WenBridges.MinimalCausalQuotientUniversal.0.WenBridges.MinimalCausalQuotientUniversal.fibOfPassiveClosed"
+        ],
+        "2_wen_statement": "WenBridges.MinimalCausalQuotientUniversal.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.MinimalCausalQuotientUniversal.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.MinimalCausalQuotientUniversal.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.MinimalCausalQuotientUniversal.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.MinimalCausalQuotientUniversal.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.MinimalCausalQuotientUniversal.hIsoGlue",
+          "WenBridges.MinimalCausalQuotientUniversal.hRealizesGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.MinimalCausalQuotientUniversal.σS",
+          "WenBridges.MinimalCausalQuotientUniversal.σQ",
+          "WenBridges.MinimalCausalQuotientUniversal.σIdx",
+          "WenBridges.MinimalCausalQuotientUniversal.σVal",
+          "WenBridges.MinimalCausalQuotientUniversal.σMech",
+          "WenBridges.MinimalCausalQuotientUniversal.σOut",
+          "WenBridges.MinimalCausalQuotientUniversal.σC",
+          "WenBridges.MinimalCausalQuotientUniversal.σQMin",
+          "WenBridges.MinimalCausalQuotientUniversal.σqMin"
+        ],
+        "5_transports": {
+          "dao_from_wen": null,
+          "wen_from_dao": "WenBridges.MinimalCausalQuotientUniversal.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "wen_from_dao",
+        "grade": "c",
+        "relation": "instance",
+        "relation_checked": "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened",
+        "specialised": "Specialise Dao CausalCompressionSystem at Type 0 with Idx := Unit, Val := fun _ => Unit, Mech := Option I (none = passive st, some i = surgical dos i), and causalScope := True so ModularWriteIsolated holds trivially.",
+        "substitution": [
+          {
+            "dao_binder": "S",
+            "dao_index": 0,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σS",
+            "term": "S"
+          },
+          {
+            "dao_binder": "Q",
+            "dao_index": 1,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σQ",
+            "term": "Unit"
+          },
+          {
+            "dao_binder": "Idx",
+            "dao_index": 2,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σIdx",
+            "term": "Unit"
+          },
+          {
+            "dao_binder": "Val",
+            "dao_index": 3,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σVal",
+            "term": "fun x => Unit"
+          },
+          {
+            "dao_binder": "Mech",
+            "dao_index": 4,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σMech",
+            "term": "Option I"
+          },
+          {
+            "dao_binder": "Out",
+            "dao_index": 5,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σOut",
+            "term": "Out"
+          },
+          {
+            "dao_binder": "C",
+            "dao_index": 6,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σC",
+            "term": "mkSystem S Out I ev st dos QMin qMin"
+          },
+          {
+            "dao_binder": "QMin",
+            "dao_index": 8,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σQMin",
+            "term": "QMin"
+          },
+          {
+            "dao_binder": "qMin",
+            "dao_index": 9,
+            "substitution": "WenBridges.MinimalCausalQuotientUniversal.σqMin",
+            "term": "qMin"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/CausalCompression.lean",
+        "name": "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
+        "source_sha256": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f"
+      },
+      "dao_entries": [
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σS",
+          "index": 0,
+          "name": "S",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σQ",
+          "index": 1,
+          "name": "Q",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σIdx",
+          "index": 2,
+          "name": "Idx",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σVal",
+          "index": 3,
+          "name": "Val",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σMech",
+          "index": 4,
+          "name": "Mech",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σOut",
+          "index": 5,
+          "name": "Out",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σC",
+          "index": 6,
+          "name": "C",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.hIsoGlue",
+          "index": 7,
+          "name": "hIso",
+          "restated_as": "WenBridges.MinimalCausalQuotientUniversal.DaoEntry.hIso",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σQMin",
+          "index": 8,
+          "name": "QMin",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.σqMin",
+          "index": 9,
+          "name": "qMin",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.hRealizesGlue",
+          "index": 10,
+          "name": "hRealizes",
+          "restated_as": "WenBridges.MinimalCausalQuotientUniversal.DaoEntry.hRealizes",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.MinimalCausalQuotientUniversal.conclusionGlue",
+          "index": 11,
+          "name": "conclusion",
+          "restated_as": "WenBridges.MinimalCausalQuotientUniversal.DaoEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ],
+      "export_sha256": "36cbca2063d3d9c254efdde4bde76f6e47e548a3998f493ed1c159a32c36077c",
+      "guard": {
+        "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "minimal_causal_quotient_universal",
+      "print_axioms_clean": 11,
+      "source": "wen/bridges/MinimalCausalQuotientUniversal.lean",
+      "status": "verified (grade c, instance; one transport, Wen from Dao)",
+      "usage_cross_check": {
+        "agree": null,
+        "conclusion_glue_leaves": [
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "1",
+            "wen_premises_used": []
+          },
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "21",
+            "wen_premises_used": []
+          },
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "22",
+            "wen_premises_used": []
+          }
+        ],
+        "dao_unused_premises": [],
+        "leaves": [
+          {
+            "dao_path": "1",
+            "dao_premises_used": [
+              "hRealizes"
+            ]
+          },
+          {
+            "dao_path": "21",
+            "dao_premises_used": [
+              "hRealizes"
+            ]
+          },
+          {
+            "dao_path": "221",
+            "dao_premises_used": [
+              "hIso",
+              "hRealizes"
+            ]
+          },
+          {
+            "dao_path": "2221",
+            "dao_premises_used": [
+              "hRealizes"
+            ]
+          },
+          {
+            "dao_path": "2222",
+            "dao_premises_used": []
+          }
+        ],
+        "note": "grade (c): the two telescopes differ, so the readings are recorded side by side, not compared",
+        "premise_glue": [
+          {
+            "dao_premise": "hIso",
+            "glue": "WenBridges.MinimalCausalQuotientUniversal.hIsoGlue",
+            "wen_premises_used": []
+          },
+          {
+            "dao_premise": "hRealizes",
+            "glue": "WenBridges.MinimalCausalQuotientUniversal.hRealizesGlue",
+            "wen_premises_used": [
+              "hReal"
+            ]
+          }
+        ],
+        "spine_extract_agrees": true,
+        "wen_leaves": [
+          {
+            "wen_path": "1",
+            "wen_premises_used": [
+              "hReal"
+            ]
+          },
+          {
+            "wen_path": "21",
+            "wen_premises_used": [
+              "hReal"
+            ]
+          },
+          {
+            "wen_path": "22",
+            "wen_premises_used": [
+              "hReal"
+            ]
+          }
+        ],
+        "wen_unused_premises": []
+      },
+      "wen": {
+        "exported_as": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.minimal_causal_quotient_universal",
+        "file": "wen/wen-native/03_c3_compression_and_iso.wenz",
+        "name_en": "minimal_causal_quotient_universal",
+        "name_zh": "极小因果商",
+        "unit": "C5-ATTN-COMP",
+        "wen_core_file": "wen/wen-core/03_c3_compression_and_iso.wenc"
+      },
+      "wen_entries": [
+        {
+          "glue": null,
+          "index": 0,
+          "name": "S",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 1,
+          "name": "Out",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 2,
+          "name": "I",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 3,
+          "name": "ev",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 4,
+          "name": "st",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 5,
+          "name": "dos",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 6,
+          "name": "QMin",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 7,
+          "name": "qMin",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 8,
+          "name": "hReal",
+          "restated_as": "WenBridges.MinimalCausalQuotientUniversal.WenEntry.hReal",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 9,
+          "name": "conclusion",
+          "restated_as": "WenBridges.MinimalCausalQuotientUniversal.WenEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
           "theorem": "WenBridges.OptimaLackIffBounded.memGlue"
         },
         {
@@ -5313,6 +5844,434 @@
         "unit": "C2-FIREWALL",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.indGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.entailsGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.failsGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σD"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σV"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σlaw"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σTarget"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σv₀"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.σv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.paramIndepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.ParamIndepNotEntails.0.WenBridges.ParamIndepNotEntails.eqSymmW"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.ParamIndepNotEntails.0.WenBridges.ParamIndepNotEntails.trueNeFalseW"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.ParamIndepNotEntails.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.ParamIndepNotEntails.falseIff",
+            "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.ParamIndepNotEntails.notIff",
+            "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.ParamIndepNotEntails.andIff",
+            "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Boundaries.ParamIndep",
+            "theorem": "WenBridges.ParamIndepNotEntails.paramIndepIff",
+            "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.ParamIndep"
+          }
+        ],
+        "1_helpers": [
+          "_private.WenBridges.ParamIndepNotEntails.0.WenBridges.ParamIndepNotEntails.eqSymmW",
+          "_private.WenBridges.ParamIndepNotEntails.0.WenBridges.ParamIndepNotEntails.trueNeFalseW"
+        ],
+        "2_wen_statement": "WenBridges.ParamIndepNotEntails.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.ParamIndepNotEntails.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.ParamIndepNotEntails.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.ParamIndepNotEntails.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.ParamIndepNotEntails.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.ParamIndepNotEntails.indGlue",
+          "WenBridges.ParamIndepNotEntails.entailsGlue",
+          "WenBridges.ParamIndepNotEntails.failsGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.ParamIndepNotEntails.σD",
+          "WenBridges.ParamIndepNotEntails.σV",
+          "WenBridges.ParamIndepNotEntails.σlaw",
+          "WenBridges.ParamIndepNotEntails.σTarget",
+          "WenBridges.ParamIndepNotEntails.σv₀",
+          "WenBridges.ParamIndepNotEntails.σd",
+          "WenBridges.ParamIndepNotEntails.σv"
+        ],
+        "5_transports": {
+          "dao_from_wen": null,
+          "wen_from_dao": "WenBridges.ParamIndepNotEntails.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "wen_from_dao",
+        "grade": "c",
+        "relation": "instance",
+        "relation_checked": "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened",
+        "specialised": "Specialise Dao law to (law d' v' ∧ ∀ x y, law x y → Target y) so entails holds tautologically and contraposition with hHolds refutes (∀ x y, law x y → Target y); the second Bool witness conjunct is proved constructively without fabricating a vacuous dependency on the Dao conclusion.",
+        "substitution": [
+          {
+            "dao_binder": "D",
+            "dao_index": 0,
+            "substitution": "WenBridges.ParamIndepNotEntails.σD",
+            "term": "D"
+          },
+          {
+            "dao_binder": "V",
+            "dao_index": 1,
+            "substitution": "WenBridges.ParamIndepNotEntails.σV",
+            "term": "V"
+          },
+          {
+            "dao_binder": "law",
+            "dao_index": 2,
+            "substitution": "WenBridges.ParamIndepNotEntails.σlaw",
+            "term": "fun d' v' => law d' v' ∧ ∀ (x : D) (y : V), law x y → Target y"
+          },
+          {
+            "dao_binder": "Target",
+            "dao_index": 4,
+            "substitution": "WenBridges.ParamIndepNotEntails.σTarget",
+            "term": "Target"
+          },
+          {
+            "dao_binder": "v₀",
+            "dao_index": 6,
+            "substitution": "WenBridges.ParamIndepNotEntails.σv₀",
+            "term": "v0"
+          },
+          {
+            "dao_binder": "d",
+            "dao_index": 8,
+            "substitution": "WenBridges.ParamIndepNotEntails.σd",
+            "term": "d"
+          },
+          {
+            "dao_binder": "v",
+            "dao_index": 9,
+            "substitution": "WenBridges.ParamIndepNotEntails.σv",
+            "term": "v1"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Boundaries.lean",
+        "name": "Dao.Core.Boundaries.ParamIndep.notEntails",
+        "source_sha256": "cabfc5b1be50b0d373c4ddd3efec6f72bcfc44020e32972f66753d7f82d8e22c"
+      },
+      "dao_entries": [
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σD",
+          "index": 0,
+          "name": "D",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σV",
+          "index": 1,
+          "name": "V",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σlaw",
+          "index": 2,
+          "name": "law",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.indGlue",
+          "index": 3,
+          "name": "ind",
+          "restated_as": "WenBridges.ParamIndepNotEntails.DaoEntry.ind",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σTarget",
+          "index": 4,
+          "name": "Target",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.entailsGlue",
+          "index": 5,
+          "name": "entails",
+          "restated_as": "WenBridges.ParamIndepNotEntails.DaoEntry.entails",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σv₀",
+          "index": 6,
+          "name": "v₀",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.failsGlue",
+          "index": 7,
+          "name": "fails",
+          "restated_as": "WenBridges.ParamIndepNotEntails.DaoEntry.fails",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σd",
+          "index": 8,
+          "name": "d",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.σv",
+          "index": 9,
+          "name": "v",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.ParamIndepNotEntails.conclusionGlue",
+          "index": 10,
+          "name": "conclusion",
+          "restated_as": "WenBridges.ParamIndepNotEntails.DaoEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ],
+      "export_sha256": "36cbca2063d3d9c254efdde4bde76f6e47e548a3998f493ed1c159a32c36077c",
+      "guard": {
+        "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "param_indep_not_entails",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/ParamIndepNotEntails.lean",
+      "status": "verified (grade c, instance; one transport, Wen from Dao)",
+      "usage_cross_check": {
+        "agree": null,
+        "conclusion_glue_leaves": [
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "·",
+            "wen_premises_used": [
+              "hHolds"
+            ]
+          }
+        ],
+        "dao_unused_premises": [],
+        "leaves": [
+          {
+            "dao_path": "·",
+            "dao_premises_used": [
+              "ind",
+              "entails",
+              "fails"
+            ]
+          }
+        ],
+        "note": "grade (c): the two telescopes differ, so the readings are recorded side by side, not compared",
+        "premise_glue": [
+          {
+            "dao_premise": "ind",
+            "glue": "WenBridges.ParamIndepNotEntails.indGlue",
+            "wen_premises_used": [
+              "hInd"
+            ]
+          },
+          {
+            "dao_premise": "entails",
+            "glue": "WenBridges.ParamIndepNotEntails.entailsGlue",
+            "wen_premises_used": []
+          },
+          {
+            "dao_premise": "fails",
+            "glue": "WenBridges.ParamIndepNotEntails.failsGlue",
+            "wen_premises_used": [
+              "hFails"
+            ]
+          }
+        ],
+        "spine_extract_agrees": true,
+        "wen_leaves": [
+          {
+            "wen_path": "·",
+            "wen_premises_used": [
+              "hInd",
+              "hFails",
+              "hHolds"
+            ]
+          }
+        ],
+        "wen_unused_premises": []
+      },
+      "wen": {
+        "exported_as": "WenCone.param_indep_not_entails.DaoliKernelV2Export.param_indep_not_entails",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
+        "name_en": "param_indep_not_entails",
+        "name_zh": "独不推义",
+        "unit": "C2-FIREWALL",
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
+      },
+      "wen_entries": [
+        {
+          "glue": null,
+          "index": 0,
+          "name": "D",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 1,
+          "name": "V",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 2,
+          "name": "law",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 3,
+          "name": "hInd",
+          "restated_as": "WenBridges.ParamIndepNotEntails.WenEntry.hInd",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 4,
+          "name": "Target",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 5,
+          "name": "v0",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 6,
+          "name": "hFails",
+          "restated_as": "WenBridges.ParamIndepNotEntails.WenEntry.hFails",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 7,
+          "name": "d",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 8,
+          "name": "v1",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 9,
+          "name": "hHolds",
+          "restated_as": "WenBridges.ParamIndepNotEntails.WenEntry.hHolds",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 10,
+          "name": "conclusion",
+          "restated_as": "WenBridges.ParamIndepNotEntails.WenEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ]
     },
     {
       "axioms": [
@@ -8324,12 +9283,447 @@
           "sort": "conclusion"
         }
       ]
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.UGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.movesGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σB"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σsame"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σf"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σφ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σn"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.σk"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.timeBack"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.saysIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.diagGapEq"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.natBack"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.wAddToNat"
+        },
+        {
+          "axioms": [],
+          "theorem": "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.fromNatAdd"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.UnfoldsNeverReturns.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.UnfoldsNeverReturns.falseIff",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.UnfoldsNeverReturns.notIff",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.UnfoldsNeverReturns.andIff",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.UnfoldsNeverReturns.existsIff",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.UnfoldsNeverReturns.timeBack",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Openness.Says",
+            "theorem": "WenBridges.UnfoldsNeverReturns.saysIff",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Says"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Openness.gap",
+            "theorem": "WenBridges.UnfoldsNeverReturns.diagGapEq",
+            "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.diag_gap"
+          }
+        ],
+        "1_helpers": [
+          "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.natBack",
+          "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.wAddToNat",
+          "_private.WenBridges.UnfoldsNeverReturns.0.WenBridges.UnfoldsNeverReturns.fromNatAdd"
+        ],
+        "2_wen_statement": "WenBridges.UnfoldsNeverReturns.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.UnfoldsNeverReturns.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.UnfoldsNeverReturns.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.UnfoldsNeverReturns.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.UnfoldsNeverReturns.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.UnfoldsNeverReturns.UGlue",
+          "WenBridges.UnfoldsNeverReturns.movesGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.UnfoldsNeverReturns.σA",
+          "WenBridges.UnfoldsNeverReturns.σB",
+          "WenBridges.UnfoldsNeverReturns.σsame",
+          "WenBridges.UnfoldsNeverReturns.σf",
+          "WenBridges.UnfoldsNeverReturns.σφ",
+          "WenBridges.UnfoldsNeverReturns.σn",
+          "WenBridges.UnfoldsNeverReturns.σk"
+        ],
+        "5_transports": {
+          "dao_from_wen": null,
+          "wen_from_dao": "WenBridges.UnfoldsNeverReturns.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "wen_from_dao",
+        "grade": "c",
+        "relation": "instance",
+        "relation_checked": "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened",
+        "specialised": "Translate the stage index WNat ↔ Nat by constructors (toNat/fromNat) and reconcile k + (n + 1) with n + 1 + k constructively via WNat.rec and Eq.rec.",
+        "substitution": [
+          {
+            "dao_binder": "A",
+            "dao_index": 0,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "B",
+            "dao_index": 1,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σB",
+            "term": "B"
+          },
+          {
+            "dao_binder": "same",
+            "dao_index": 2,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σsame",
+            "term": "same"
+          },
+          {
+            "dao_binder": "f",
+            "dao_index": 3,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σf",
+            "term": "f"
+          },
+          {
+            "dao_binder": "φ",
+            "dao_index": 4,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σφ",
+            "term": "fun m => phi (fromNat m)"
+          },
+          {
+            "dao_binder": "n",
+            "dao_index": 7,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σn",
+            "term": "toNat n"
+          },
+          {
+            "dao_binder": "k",
+            "dao_index": 8,
+            "substitution": "WenBridges.UnfoldsNeverReturns.σk",
+            "term": "toNat k"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Openness.lean",
+        "name": "Dao.Core.Openness.Unfolds.neverReturns",
+        "source_sha256": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37"
+      },
+      "dao_entries": [
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σA",
+          "index": 0,
+          "name": "A",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σB",
+          "index": 1,
+          "name": "B",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σsame",
+          "index": 2,
+          "name": "same",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σf",
+          "index": 3,
+          "name": "f",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σφ",
+          "index": 4,
+          "name": "φ",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.UGlue",
+          "index": 5,
+          "name": "U",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.DaoEntry.U",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.movesGlue",
+          "index": 6,
+          "name": "moves",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.DaoEntry.moves",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σn",
+          "index": 7,
+          "name": "n",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.σk",
+          "index": 8,
+          "name": "k",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.UnfoldsNeverReturns.conclusionGlue",
+          "index": 9,
+          "name": "conclusion",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.DaoEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ],
+      "export_sha256": "36cbca2063d3d9c254efdde4bde76f6e47e548a3998f493ed1c159a32c36077c",
+      "guard": {
+        "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "unfolds_never_returns",
+      "print_axioms_clean": 14,
+      "source": "wen/bridges/UnfoldsNeverReturns.lean",
+      "status": "verified (grade c, instance; one transport, Wen from Dao)",
+      "usage_cross_check": {
+        "agree": null,
+        "conclusion_glue_leaves": [
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "·",
+            "wen_premises_used": []
+          }
+        ],
+        "dao_unused_premises": [],
+        "leaves": [
+          {
+            "dao_path": "·",
+            "dao_premises_used": [
+              "U",
+              "moves"
+            ]
+          }
+        ],
+        "note": "grade (c): the two telescopes differ, so the readings are recorded side by side, not compared",
+        "premise_glue": [
+          {
+            "dao_premise": "U",
+            "glue": "WenBridges.UnfoldsNeverReturns.UGlue",
+            "wen_premises_used": [
+              "U"
+            ]
+          },
+          {
+            "dao_premise": "moves",
+            "glue": "WenBridges.UnfoldsNeverReturns.movesGlue",
+            "wen_premises_used": [
+              "hMoves"
+            ]
+          }
+        ],
+        "spine_extract_agrees": true,
+        "wen_leaves": [
+          {
+            "wen_path": "·",
+            "wen_premises_used": [
+              "hMoves",
+              "U"
+            ]
+          }
+        ],
+        "wen_unused_premises": []
+      },
+      "wen": {
+        "exported_as": "WenCone.unfolds_never_returns.DaoliKernelV2Export.unfolds_never_returns",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
+        "name_en": "unfolds_never_returns",
+        "name_zh": "展不归",
+        "unit": "C2-OPEN",
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
+      },
+      "wen_entries": [
+        {
+          "glue": null,
+          "index": 0,
+          "name": "A",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 1,
+          "name": "B",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 2,
+          "name": "same",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 3,
+          "name": "f",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 4,
+          "name": "hMoves",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.WenEntry.hMoves",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 5,
+          "name": "phi",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 6,
+          "name": "U",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.WenEntry.U",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 7,
+          "name": "n",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 8,
+          "name": "k",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 9,
+          "name": "conclusion",
+          "restated_as": "WenBridges.UnfoldsNeverReturns.WenEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ]
     }
   ],
   "dao_sources_sha256": {
     "formal/Dao/Core/Arithmetic.lean": "b7facede56ca15a256757cedbe495c5de8b5383ba0c6bc0b6465f8c40d55e1da",
+    "formal/Dao/Core/AttentionAndCompression.lean": "e242cd47f0c14dcc5cf7128dd76f3ab0867bd2a9fbfe0c91c176ef836ed0143d",
     "formal/Dao/Core/Boundaries.lean": "cabfc5b1be50b0d373c4ddd3efec6f72bcfc44020e32972f66753d7f82d8e22c",
+    "formal/Dao/Core/CausalCompression.lean": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f",
     "formal/Dao/Core/Composition.lean": "c768e4e22a63cc2e73d74c46e9bd7bed29ee6c1990b1d309f61fe8364c3b5685",
+    "formal/Dao/Core/Continuation.lean": "d901f919124337071efe66e516f860fa0bd7546d748fcf621774fb691ea43c3f",
     "formal/Dao/Core/FiniteLog.lean": "08c882e95cebcfe7dc5c68f523f3a8e9aa3d28d5289d4a00827851c4d414b5d5",
     "formal/Dao/Core/JointKernel.lean": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25",
     "formal/Dao/Core/Meta.lean": "0609832d368331adf501701265c093743e624bb5338e57707ff7e3cd8015d6a3",
@@ -8338,6 +9732,7 @@
     "formal/Dao/Core/Persistence.lean": "388c2729b10315c6e54b2fd434abafa12d6979f84c5bbdde845d4fcc5c59fc9b",
     "formal/Dao/Core/ScaleUnit.lean": "278367044a34d792533f0a36a452f78d220ac176549c84a6c55bc8606e04bfa6",
     "formal/Dao/Core/SituationOperator.lean": "0deddef1184d1980c3124ba3415331d21615c30f1bfaa5b7095621e7f6fc9e16",
+    "formal/Dao/Core/SurgicalIntervention.lean": "e3e4b82c4b31aa43134472f7df57e403b06ac49bb0d18da35009fcca6771f7fa",
     "formal/Dao/Core/Unfolding.lean": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff",
     "formal/Dao/Core/Unit.lean": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af"
   },
@@ -8582,10 +9977,21 @@
       "outcome": "bridged"
     },
     {
+      "bridge_status": [
+        {
+          "grade": "c",
+          "id": "param_indep_not_entails",
+          "relation": "instance",
+          "status": "verified (grade c, instance; one transport, Wen from Dao)",
+          "usage_agree": null,
+          "wen": "独不推义|param_indep_not_entails"
+        }
+      ],
+      "bridges": [
+        "param_indep_not_entails"
+      ],
       "dao": "Dao.Core.Boundaries.ParamIndep.notEntails",
-      "outcome": "native_counterpart",
-      "reason": "native counterpart exists, not yet bridged: 独不推义|param_indep_not_entails (wen-native 01_c1_four_laws.wenz, unit C2-FIREWALL) is pure 理 since the wen-core re-tag (af77fe18ea) and the regenerated native corpus, and its cone is exported as WenCone.param_indep_not_entails. Its first conjunct is Dao.Core.Boundaries.ParamIndep.cannotEntail (with the law's satisfaction law d v1 as a premise), which is notEntails up to contraposition; its second conjunct is a concrete witness. Not bridged (earlier outcome: walled, pending re-tag)",
-      "wen": "独不推义|param_indep_not_entails"
+      "outcome": "bridged"
     },
     {
       "bridge_status": [
@@ -8690,10 +10096,21 @@
       "outcome": "bridged"
     },
     {
+      "bridge_status": [
+        {
+          "grade": "c",
+          "id": "unfolds_never_returns",
+          "relation": "instance",
+          "status": "verified (grade c, instance; one transport, Wen from Dao)",
+          "usage_agree": null,
+          "wen": "展不归|unfolds_never_returns"
+        }
+      ],
+      "bridges": [
+        "unfolds_never_returns"
+      ],
       "dao": "Dao.Core.Openness.Unfolds.neverReturns",
-      "outcome": "native_counterpart",
-      "reason": "native counterpart exists, not yet bridged: 展不归|unfolds_never_returns (with 展序|Unfolds, 展留|unfolds_keeps_on) is in wen-native 01_c1_four_laws.wenz, unit C2-OPEN, generated from wen-core 01_c1_four_laws.wenc (earlier outcome: wen-core only), and its cone is exported as WenCone.unfolds_never_returns. Read, not checked: the wen-core statement is the Dao one with stage index k + (n+1) for n + 1 + k",
-      "wen": "展不归|unfolds_never_returns"
+      "outcome": "bridged"
     },
     {
       "bridge_status": [
@@ -8713,10 +10130,21 @@
       "outcome": "bridged"
     },
     {
+      "bridge_status": [
+        {
+          "grade": "c",
+          "id": "minimal_causal_quotient_universal",
+          "relation": "instance",
+          "status": "verified (grade c, instance; one transport, Wen from Dao)",
+          "usage_agree": null,
+          "wen": "极小因果商|minimal_causal_quotient_universal"
+        }
+      ],
+      "bridges": [
+        "minimal_causal_quotient_universal"
+      ],
       "dao": "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
-      "outcome": "native_counterpart",
-      "reason": "native counterpart exists, not yet bridged: 极小因果商|minimal_causal_quotient_universal is in wen-native 03_c3_compression_and_iso.wenz, unit C5-ATTN-COMP, generated from wen-core 03_c3_compression_and_iso.wenc (earlier outcome: wen-core only), and its cone is exported as WenCone.minimal_causal_quotient_universal. Read, not checked: it is stated at Type 0 with CausalEquiv built from ev/st/dos rather than a CausalCompressionSystem, so it would be at most an instance (grade c) of the Dao theorem",
-      "wen": "极小因果商|minimal_causal_quotient_universal"
+      "outcome": "bridged"
     }
   ]
 }
