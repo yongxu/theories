@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 import urllib.parse
 
+from .m0_draft_bridge import draft_m0_quad
 from .mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
@@ -25,7 +26,10 @@ from .mirror_core import (
     format_compact_card,
     reflect_with_provider,
 )
+from .prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
+from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost"})
 MAX_BODY_BYTES = 262_144  # 256 KiB
 
@@ -161,6 +165,38 @@ main {{
 }}
 @media (max-width: 900px) {{
   main {{ grid-template-columns: 1fr; }}
+  .subgrid {{ grid-template-columns: 1fr; }}
+}}
+.full-pane {{ grid-column: 1 / -1; }}
+.subgrid {{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}}
+.subcard {{
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}}
+.subcard h3 {{
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--accent);
+}}
+pre.wen-pre {{
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #f1efe9;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }}
 .pane {{
   background: var(--surface);
@@ -336,6 +372,48 @@ footer {{
     <div>
       <div class="section-title">Closure / Sycophancy Signals · 迎合与闭合信号</div>
       <div id="closureList" class="card-list"></div>
+    </div>
+  </section>
+
+  <section class="pane full-pane" id="wenWorkbenchPane">
+    <h2>原生《文》M2 与 PRW-Φ · Native Wen M2 &amp; PRW-Φ Workbench</h2>
+    <div class="subgrid">
+      <div class="subcard">
+        <h3>1) Live M2 Preset Check · 原生核预设核验</h3>
+        <div class="controls">
+          <select id="wenPresetSelect" aria-label="Wen M2 preset">
+            <option value="snow-crab">snow-crab (28000/2477 refuted -&gt; live-evolve)</option>
+            <option value="tr2-overclaim">tr2-overclaim (ReopenedQue rc=2)</option>
+            <option value="tr2-act-split">tr2-act-split (GroundedDing rc=0)</option>
+          </select>
+          <button type="button" id="btnWenCheck" class="primary">Run Preset · 运行</button>
+        </div>
+        <div id="wenPresetStatus" class="status-bar"></div>
+        <pre id="wenPresetOut" class="wen-pre">Select a preset and click Run Preset.</pre>
+      </div>
+
+      <div class="subcard">
+        <h3>2) Untrusted S2 Quad Draft · S2 四键草拟</h3>
+        <textarea
+          id="wenDraftInput"
+          placeholder="Cover / Token / Prior0 / Alt or prose..."
+        ></textarea>
+        <div class="controls">
+          <button type="button" id="btnWenDraftSample">Sample · 样例</button>
+          <button type="button" id="btnWenDraft" class="primary">Draft Quad · 草拟</button>
+        </div>
+        <div id="wenDraftStatus" class="status-bar"></div>
+        <pre id="wenDraftOut" class="wen-pre">Awaiting S2 draft (untrusted_source: true).</pre>
+      </div>
+
+      <div class="subcard">
+        <h3>3) Live PRW-Φ Ledger · 伴随判据账本</h3>
+        <div class="controls">
+          <button type="button" id="btnPrwRefresh" class="primary">Refresh · 刷新账本</button>
+        </div>
+        <div id="prwStatusBar" class="status-bar"></div>
+        <pre id="prwStatusOut" class="wen-pre">Loading PRW-Φ ledger status...</pre>
+      </div>
     </div>
   </section>
 </main>
@@ -547,7 +625,104 @@ footer {{
   btnReflect.addEventListener("click", runReflect);
   btnReflectBottom.addEventListener("click", runReflect);
 
+  const wenPresetSelect = document.getElementById("wenPresetSelect");
+  const btnWenCheck = document.getElementById("btnWenCheck");
+  const wenPresetStatus = document.getElementById("wenPresetStatus");
+  const wenPresetOut = document.getElementById("wenPresetOut");
+  const wenDraftInput = document.getElementById("wenDraftInput");
+  const btnWenDraftSample = document.getElementById("btnWenDraftSample");
+  const btnWenDraft = document.getElementById("btnWenDraft");
+  const wenDraftStatus = document.getElementById("wenDraftStatus");
+  const wenDraftOut = document.getElementById("wenDraftOut");
+  const btnPrwRefresh = document.getElementById("btnPrwRefresh");
+  const prwStatusBar = document.getElementById("prwStatusBar");
+  const prwStatusOut = document.getElementById("prwStatusOut");
+
+  async function runWenPreset() {{
+    clearEl(wenPresetStatus);
+    wenPresetOut.textContent = "Running " + wenPresetSelect.value + "...";
+    try {{
+      const res = await fetch("/api/wen/check", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify({{ preset: wenPresetSelect.value }})
+      }});
+      const data = await res.json();
+      if (!res.ok) {{
+        wenPresetStatus.appendChild(makePill("ERROR", "OBSTRUCTED"));
+        wenPresetOut.textContent = data.error || "Preset check failed";
+        return;
+      }}
+      const cls = data.verdict === "GroundedDing" || data.verdict === "EVOLVED_AND_VERIFIED"
+        ? "GROUNDED" : (data.verdict === "ReopenedQue" ? "OPEN_LOCUS" : "OBSTRUCTED");
+      wenPresetStatus.appendChild(makePill(data.verdict || "WEI", cls));
+      wenPresetStatus.appendChild(makePill("rc=" + String(data.wen_m0_returncode), "OPEN_LOCUS"));
+      wenPresetOut.textContent = data.card || JSON.stringify(data, null, 2);
+    }} catch (err) {{
+      wenPresetOut.textContent = String(err);
+    }}
+  }}
+
+  async function runWenDraft() {{
+    clearEl(wenDraftStatus);
+    try {{
+      const res = await fetch("/api/wen/draft", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify({{ text: wenDraftInput.value }})
+      }});
+      const data = await res.json();
+      if (!res.ok) {{
+        wenDraftStatus.appendChild(makePill("ERROR", "OBSTRUCTED"));
+        wenDraftOut.textContent = data.error || "Draft failed";
+        return;
+      }}
+      wenDraftStatus.appendChild(makePill("untrusted_source=true", "OPEN_LOCUS"));
+      wenDraftStatus.appendChild(makePill(
+        "ready_for_s1=" + String(Boolean(data.ready_for_s1)),
+        data.ready_for_s1 ? "GROUNDED" : "OBSTRUCTED"
+      ));
+      wenDraftOut.textContent = JSON.stringify(data, null, 2);
+    }} catch (err) {{
+      wenDraftOut.textContent = String(err);
+    }}
+  }}
+
+  async function refreshPrwPhiStatus() {{
+    clearEl(prwStatusBar);
+    try {{
+      const res = await fetch("/api/prw-phi/status");
+      const data = await res.json();
+      if (!res.ok) {{
+        prwStatusBar.appendChild(makePill("ERROR", "OBSTRUCTED"));
+        prwStatusOut.textContent = data.error || "Failed to load PRW-Φ status";
+        return;
+      }}
+      prwStatusBar.appendChild(makePill(data.verdict || "UNKNOWN", "OPEN_LOCUS"));
+      prwStatusBar.appendChild(makePill("n_scored=" + String(data.n_scored), "GROUNDED"));
+      prwStatusOut.textContent =
+        "n_scored=" + data.n_scored +
+        " | pending_human=" + data.pending_human_timing_count +
+        " | benign_fpr=" + ((data.benign_fpr && data.benign_fpr.exact) || "n/a") +
+        " | r_audit_lite=" + ((data.r_audit_lite && data.r_audit_lite.exact) || "n/a") +
+        "\nreasons: " + (data.verdict_reasons || []).join(", ") +
+        "\nfirewalls: " + data.overall_certification + " | " + data.normative_stance;
+    }} catch (err) {{
+      prwStatusOut.textContent = String(err);
+    }}
+  }}
+
+  btnWenCheck.addEventListener("click", runWenPreset);
+  btnWenDraftSample.addEventListener("click", () => {{
+    wenDraftInput.value =
+      "境: 东白令海雪蟹2018-2021\n言: 开湾平衡律\n前设: 闭湾稳态被驳\n异解: 开湾 | 非捕捞死亡";
+    runWenDraft();
+  }});
+  btnWenDraft.addEventListener("click", runWenDraft);
+  btnPrwRefresh.addEventListener("click", refreshPrwPhiStatus);
+
   loadScenario(SCENARIOS[0].scenario_id);
+  refreshPrwPhiStatus();
 }})();
 </script>
 </body>
@@ -603,6 +778,9 @@ def make_handler(
             if path == "/api/scenarios":
                 self._send_json(200, {"scenarios": _scenarios_payload()})
                 return
+            if path == "/api/prw-phi/status":
+                self._send_json(200, adjudicate_prw_phi_ledger(DEFAULT_PRW_PHI_LEDGER))
+                return
             self._send_json(404, {"error": "Not found"})
 
         def _read_json_body(self) -> dict[str, Any] | None:
@@ -628,12 +806,45 @@ def make_handler(
 
         def do_POST(self) -> None:  # noqa: N802
             path = urllib.parse.urlparse(self.path).path
-            if path not in ("/api/reflect", "/api/check-action"):
+            if path not in (
+                "/api/reflect",
+                "/api/check-action",
+                "/api/wen/draft",
+                "/api/wen/check",
+            ):
                 self._send_json(404, {"error": "Not found"})
                 return
 
             data = self._read_json_body()
             if data is None:
+                return
+
+            if path == "/api/wen/draft":
+                raw_text = data.get("text")
+                if not isinstance(raw_text, str):
+                    self._send_json(400, {"error": "text must be a string"})
+                    return
+                self._send_json(200, draft_m0_quad(raw_text))
+                return
+
+            if path == "/api/wen/check":
+                preset = data.get("preset")
+                if (
+                    set(data.keys()) != {"preset"}
+                    or not isinstance(preset, str)
+                    or preset not in VALID_WORKBENCH_PRESETS
+                ):
+                    self._send_json(
+                        400,
+                        {
+                            "error": (
+                                "Invalid preset request; expected solely "
+                                f"'preset' in {VALID_WORKBENCH_PRESETS}"
+                            )
+                        },
+                    )
+                    return
+                self._send_json(200, wen_check_preset(preset, REPO_ROOT))
                 return
 
             if path == "/api/check-action":

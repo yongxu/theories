@@ -38,6 +38,7 @@ from .prw_phi import (
     adjudicate_prw_phi_ledger,
     format_prw_phi_status_text,
 )
+from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
 SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
@@ -355,6 +356,27 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": [],
         },
     },
+    {
+        "name": "mirror_wen_check",
+        "description": (
+            "Read-only M2 preset runner for native Wen (`wen_m0`) across snow-crab, "
+            "tr2-overclaim, and tr2-act-split; fails closed if wen_m0 is unavailable "
+            "and always preserves 验⊭/独⊭ firewalls."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "preset": {
+                    "type": "string",
+                    "enum": list(VALID_WORKBENCH_PRESETS),
+                    "description": (
+                        "Whitelisted M2 preset: snow-crab, tr2-overclaim, or tr2-act-split."
+                    ),
+                },
+            },
+            "required": ["preset"],
+        },
+    },
 )
 
 
@@ -529,6 +551,14 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         ledger_path = Path(raw_ledger) if raw_ledger else DEFAULT_PRW_PHI_LEDGER
         report = adjudicate_prw_phi_ledger(ledger_path)
         return _tool_result(format_prw_phi_status_text(report), report)
+
+    if name == "mirror_wen_check":
+        preset = arguments.get("preset")
+        if not isinstance(preset, str):
+            raise ValueError("preset must be a string")
+        repo_root = Path(__file__).resolve().parent.parent
+        res = wen_check_preset(preset, repo_root)
+        return _tool_result(res["card"], res)
 
     raise KeyError(f"Unknown tool {name!r}")
 
