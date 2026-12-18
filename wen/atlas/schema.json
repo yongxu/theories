@@ -57,7 +57,7 @@
     },
     "dynamicId": {
       "type": "string",
-      "pattern": "^D-(CORE|ANAL|LRN|ALN)-[0-9]{3}$"
+      "pattern": "^D-(CORE|ANAL|LRN|ALN|XMOD)-[0-9]{3}$"
     },
     "sense": {
       "type": "object",
@@ -114,6 +114,7 @@
         "etymology_h0": { "type": "string" },
         "unifying_core": { "type": "string" },
         "atlas_position": { "type": "string" },
+        "h0_exempt": { "type": "boolean" },
         "senses": {
           "type": "array",
           "items": { "$ref": "#/$defs/sense" }
@@ -313,7 +314,7 @@
         "id": { "$ref": "#/$defs/dynamicId" },
         "rank": {
           "type": "string",
-          "enum": ["Core", "Analysis", "Learning", "Alignment"]
+          "enum": ["Core", "Analysis", "Learning", "Alignment", "CrossRank"]
         },
         "family": { "$ref": "#/$defs/familyId" },
         "title": { "type": "string", "minLength": 1 },

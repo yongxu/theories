@@ -5,16 +5,21 @@ A Git-native, mechanically verified, offline-browsable **Glyph–Sense–Dynamic
 ## Directory Layout
 
 - [schema.json](schema.json) — JSON Schema (Draft 2020-12) defining all atlas artifacts and enums.
-- [dynamics_catalog.json](dynamics_catalog.json) — 130 orthogonal `Dynamic` entries covering **110/110** leaf `.lean` modules under `formal/Dao/{Core,Analysis,Learning,Alignment}/`, with **533** live-verified public Lean anchors (`zero=95`, `mathlib=35`; plus 40 verified specimen anchors = **573/573** total anchor checks). **125** mapped, **5** `unmapped_yet` (low-level Wasm binary/ULEB codecs `D-ALN-029..033`, left unmapped rather than forcing artificial classical glyphs).
+- [dynamics_catalog.json](dynamics_catalog.json) — **204** entries covering **110/110** leaf `.lean` modules under `formal/Dao/{Core,Analysis,Learning,Alignment}/`: **194** single-rank orthogonal dynamics (`Core=83`, `Analysis=36`, `Learning=22`, `Alignment=53`) plus **10** `CrossRank` unified mother laws (`D-XMOD-001..010`, each spanning 2+ Lean modules). All Lean anchors are live-verified public declarations in `formal/Dao/`. (Original 130 IDs `D-CORE-001..059`, `D-ANAL-001..022`, `D-LRN-001..011`, `D-ALN-001..038` remain intact so existing mappings stay valid.)
 - `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`) totaling **195** glyphs and **756** senses.
 - `edges/` — `intra_glyph.json` (**704** edges, incl. **120** `conflation_hazard`), `inter_glyph.json` (**178** edges, incl. **65** cross-family / **32** cross-shard-group), and `sense_to_dynamic.json` (**362** mappings). Intra-glyph pair classification: `GREEN=698`, `YELLOW=509`, `RED=6` (all resolved).
 - `compounds.json` — **42** curated compounds (`ordered_ab_ne_ba`: 16, `spanning_dim`: 12, `reduplication`: 6, `idiom_pair`: 8) and **10** classical specimens (`SPEC-01`–`SPEC-10`).
 - [scripts/atlas_tool.py](scripts/atlas_tool.py) — Stdlib-only CLI validator, query tool, and deterministic renderer (safe under `python3 -B -O`).
 - [tests/test_atlas.py](tests/test_atlas.py) — Focused stdlib `unittest` suite covering positive checks and negative gate tests.
 - `views/` — Deterministically generated views (no timestamps, zero external URLs):
-  - [views/coverage_report.md](views/coverage_report.md)
+  - [views/coverage_report.md](views/coverage_report.md) — module/rank (incl. `CrossRank`) coverage plus topology & purity metrics.
   - [views/collision_matrix.md](views/collision_matrix.md)
-  - [views/atlas_explorer.html](views/atlas_explorer.html)
+  - [views/atlas_explorer.html](views/atlas_explorer.html) — **5-tab** offline interactive explorer:
+    1. **字谱视图** (Glyph Explorer with H0–H4 timeline & SVG neighborhood graph)
+    2. **道核反查** (Dao Dynamics Reverse Map with `CrossRank` & module filters)
+    3. **多音破音专列** (Polyphony & `shift_derives` transformations)
+    4. **跨代混用红线** (Interactive filterable `RED` / `YELLOW` / `conflation_hazard` table)
+    5. **复合与文言范例** (Compounds & `SPEC-*` specimens with clickable sense/dynamic jumps)
 
 ## Diachronic Strata (`H0–H4`)
 
@@ -32,7 +37,10 @@ A Git-native, mechanically verified, offline-browsable **Glyph–Sense–Dynamic
 2. **110/110 live Lean coverage**: Every leaf `.lean` file in `formal/Dao/{Core,Analysis,Learning,Alignment}/` must be covered by at least one `Dynamic.modules` entry, and every `lean_anchor` must resolve to a **public** declaration in the live Lean source (namespace-aware parser, ignoring comments and string literals, rejecting `private`/`local`).
 3. **Four-Wall gate (`S3`/`U`)**: Any sense with `stratum` in `{"S3", "U"}` may only map to a `Dynamic` with `fit` in `{"counter_regime", "wall_marker"}` (`exact_primitive`, `partial_facet`, and `structural_analogy` are rejected).
 4. **`historical_only` gate**: Senses marked `historical_only` may not map with `fit: "exact_primitive"`.
-5. **Intra-glyph pair classification**:
+5. **`CrossRank` mother laws**: `Dynamic` entries with `rank: "CrossRank"` and ID `D-XMOD-###` must span **at least 2** live `Dao.{Core,Analysis,Learning,Alignment}.*` modules, and every listed anchor must exist as a public declaration in one of those modules.
+6. **`h0_exempt` flag**: Optional boolean on `Glyph` (rare pure transliteration/particle glyphs whose `etymology_h0` notes why no independent `H0` sense is warranted).
+7. **Strict topology gate (`--strict-topology`)**: Optional enforcement on `validate` requiring (a) 0 glyphs with 0 `inter_glyph` edges, (b) 0 bare-char endpoints in `inter_glyph.json` (every `from`/`to` must be a valid `Sense.id` containing `@`), (c) every glyph has an `H0` sense unless `h0_exempt: true`, and (d) 100% of CJK ideographs (`\u4e00-\u9fff`) in `compounds.specimens[].text` outside `「…」` quoted domain nouns, numerals (`一二三四五六七八九十百千万零`), and punctuation exist in `glyphs/*.json`.
+8. **Intra-glyph pair classification**:
    - `GREEN_ORTHOGONAL`: distinct `reading`, or distinct `slot` without a `shift_derives` edge connecting them.
    - `YELLOW_DIACHRONIC_OR_STRATUM`: same `reading` and `slot` with different `era` or `stratum` (or linked by `shift_derives`); `validate` fails unless connected by `evolves_to` (direct or undirected intra-glyph path), `stratum_split`, `conflation_hazard`, or `shift_derives`.
    - `RED_SAME_SLOT_COLLISION`: same `reading`, `slot`, `era`, and `stratum`; `validate` fails if both are `mapped` (or map to distinct dynamics) without a connecting `conflation_hazard`/`shift_derives` edge or `collision_flagged` status.
@@ -42,6 +50,9 @@ A Git-native, mechanically verified, offline-browsable **Glyph–Sense–Dynamic
 ```bash
 # Validate canonical atlas against live formal/Dao/
 python3 -B -O wen/atlas/scripts/atlas_tool.py validate
+
+# Validate with Wave-2/3 strict topology & specimen purity gates
+python3 -B -O wen/atlas/scripts/atlas_tool.py validate --strict-topology
 
 # Validate including Wave-2 edge shards (edges/shard_*.json)
 python3 -B -O wen/atlas/scripts/atlas_tool.py validate --include-shards

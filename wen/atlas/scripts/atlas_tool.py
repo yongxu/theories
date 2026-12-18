@@ -75,16 +75,26 @@ S2D_FITS = (
     "wall_marker",
 )
 COMPOUND_KINDS = ("ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pair")
-RANKS = ("Core", "Analysis", "Learning", "Alignment")
-RANK_PREFIX = {"Core": "CORE", "Analysis": "ANAL", "Learning": "LRN", "Alignment": "ALN"}
+MODULE_RANKS = ("Core", "Analysis", "Learning", "Alignment")
+RANKS = ("Core", "Analysis", "Learning", "Alignment", "CrossRank")
+RANK_PREFIX = {
+    "Core": "CORE",
+    "Analysis": "ANAL",
+    "Learning": "LRN",
+    "Alignment": "ALN",
+    "CrossRank": "XMOD",
+}
 PILLARS = ("none", "P1", "P2", "P3", "P4")
 WALLS = ("none", "W1", "W2", "W3", "W4")
 AXIOM_TIERS = ("zero", "mathlib")
 
 SENSE_ID_RE = re.compile(r"^([^@#\s]+)@([^@#\s]+)@(H[0-4])(?:#([0-9]+))?$")
-DYNAMIC_ID_RE = re.compile(r"^D-(CORE|ANAL|LRN|ALN)-([0-9]{3})$")
+DYNAMIC_ID_RE = re.compile(r"^D-(CORE|ANAL|LRN|ALN|XMOD)-([0-9]{3})$")
 MODULE_RE = re.compile(r"^Dao\.(Core|Analysis|Learning|Alignment)\.[A-Za-z0-9_]+$")
 SPECIMEN_ID_RE = re.compile(r"^SPEC-[0-9]{2,}$")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+QUOTED_RE = re.compile(r"「[^」]*」")
+NUMERAL_CHARS = frozenset("一二三四五六七八九十百千万零")
 
 NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'\.]*)")
 SEC_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
@@ -224,7 +234,7 @@ def scan_formal_modules(formal_dao_dir: Path) -> tuple[dict[str, Path], dict[str
     mod_pub: dict[str, set[str]] = {}
     mod_priv: dict[str, set[str]] = {}
     formal_parent = formal_dao_dir.parent
-    for rank in RANKS:
+    for rank in MODULE_RANKS:
         rank_dir = formal_dao_dir / rank
         if not rank_dir.is_dir():
             continue
@@ -483,6 +493,7 @@ def validate_atlas(
     atlas_root: Path,
     formal_dao_dir: Path,
     include_shards: bool = False,
+    strict_topology: bool = False,
 ) -> dict[str, Any]:
     """Run all schema, reference, Lean anchor, Four-Wall, and collision checks."""
     data = load_atlas(atlas_root, include_shards=include_shards)
@@ -581,6 +592,8 @@ def validate_atlas(
             if not isinstance(d_mods, list) or not d_mods:
                 errors.append(f"{ctx} ({did}): 'modules' must be non-empty list")
                 d_mods = []
+            if rank == "CrossRank" and len(d_mods) < 2:
+                errors.append(f"{ctx} ({did}): CrossRank dynamic must span >= 2 modules (got {len(d_mods)})")
             d_pub: set[str] = set()
             d_priv: set[str] = set()
             for m in d_mods:
@@ -592,7 +605,7 @@ def validate_atlas(
                     cat_covered_mods.add(m)
                     d_pub |= mod_pub[m]
                     d_priv |= mod_priv[m]
-                    if rank in RANKS and not m.startswith(f"Dao.{rank}."):
+                    if rank in MODULE_RANKS and not m.startswith(f"Dao.{rank}."):
                         errors.append(f"{ctx} ({did}): module {m} does not match rank {rank}")
 
             anchors = d.get("lean_anchors", [])
@@ -652,10 +665,12 @@ def validate_atlas(
             _check_keys(
                 g,
                 {"char", "family", "readings", "etymology_h0", "unifying_core", "atlas_position", "senses"},
-                {"char", "family", "readings", "etymology_h0", "unifying_core", "atlas_position", "senses"},
+                {"char", "family", "readings", "etymology_h0", "unifying_core", "atlas_position", "h0_exempt", "senses"},
                 gctx,
                 errors,
             )
+            if "h0_exempt" in g and not isinstance(g["h0_exempt"], bool):
+                errors.append(f"{gctx}: 'h0_exempt' must be a boolean")
             ch = g.get("char")
             if not _nonempty_str(ch):
                 errors.append(f"{gctx}: empty char")
@@ -894,6 +909,66 @@ def validate_atlas(
     pairs = classify_intra_glyph_pairs(glyphs, valid_intra_edges, s2d_by_sense)
     errors.extend(pairs["errors"])
 
+    # 8. Topology & purity metrics (+ optional --strict-topology gate)
+    inter_deg: Counter[str] = Counter()
+    inter_bare_endpoints: list[dict[str, str]] = []
+    for e in valid_inter_edges:
+        for side in ("from", "to"):
+            end = e.get(side, "")
+            if isinstance(end, str):
+                if "@" not in end or end not in senses_by_id:
+                    inter_bare_endpoints.append({"side": side, "ref": end, "type": e.get("type", "")})
+                ch_end = sense_to_char.get(end) or (end if end in glyphs else None)
+                if ch_end:
+                    inter_deg[ch_end] += 1
+
+    islands = sorted(ch for ch in glyphs if inter_deg[ch] == 0)
+    deg_1 = sum(1 for ch in glyphs if inter_deg[ch] == 1)
+    deg_2plus = sum(1 for ch in glyphs if inter_deg[ch] >= 2)
+
+    h0_with = sum(1 for g in glyphs.values() if any(s["era"] == "H0" for s in g["senses"]))
+    h0_exempt_chars = sorted(ch for ch, g in glyphs.items() if g.get("h0_exempt") is True)
+    h0_missing_chars = sorted(
+        ch for ch, g in glyphs.items()
+        if not any(s["era"] == "H0" for s in g["senses"]) and g.get("h0_exempt") is not True
+    )
+
+    specimen_missing_chars_set: set[str] = set()
+    specimen_missing_by_id: list[tuple[str, list[str]]] = []
+    for sp in specimens_list:
+        txt = sp.get("text", "")
+        if not isinstance(txt, str):
+            continue
+        cleaned = QUOTED_RE.sub("", txt)
+        miss = sorted({c for c in CJK_RE.findall(cleaned) if c not in glyphs and c not in NUMERAL_CHARS})
+        if miss:
+            specimen_missing_chars_set.update(miss)
+            specimen_missing_by_id.append((sp.get("id", "?"), miss))
+    specimen_missing_chars = sorted(specimen_missing_chars_set)
+
+    shift_derives_edges = sum(1 for e in valid_intra_edges if e.get("type") == "shift_derives")
+    shifts_allowed_non_none = sum(
+        1 for s in senses_by_id.values() if any(sh != "none" for sh in s.get("shifts_allowed", []))
+    )
+
+    if strict_topology:
+        if islands:
+            errors.append(
+                f"strict-topology: {len(islands)} glyph(s) with 0 inter_glyph edges: {islands}"
+            )
+        for be in inter_bare_endpoints:
+            errors.append(
+                f"strict-topology: bare-char / non-sense inter_glyph '{be['side']}' endpoint: {be['ref']!r} ({be['type']})"
+            )
+        for ch in h0_missing_chars:
+            errors.append(
+                f"strict-topology: glyph '{ch}' has no H0 sense and is not marked h0_exempt=true"
+            )
+        for spid, miss in specimen_missing_by_id:
+            errors.append(
+                f"strict-topology: specimen {spid} contains non-atlas CJK char(s) outside 「…」: {miss}"
+            )
+
     # Stats
     mapped_dynamics = {m["dynamic_id"] for m in valid_s2d if m.get("dynamic_id") in dynamics_by_id}
     rank_counts = Counter(d["rank"] for d in dynamics_by_id.values())
@@ -918,6 +993,19 @@ def validate_atlas(
         "intra_edges": len(valid_intra_edges),
         "inter_edges": len(valid_inter_edges),
         "sense_to_dynamic": len(valid_s2d),
+        "shift_derives_edges": shift_derives_edges,
+        "shifts_allowed_non_none": shifts_allowed_non_none,
+        "inter_degree_0": len(islands),
+        "inter_degree_1": deg_1,
+        "inter_degree_2plus": deg_2plus,
+        "inter_degree_0_chars": islands,
+        "inter_bare_endpoints": len(inter_bare_endpoints),
+        "h0_with": h0_with,
+        "h0_exempt": len(h0_exempt_chars),
+        "h0_exempt_chars": h0_exempt_chars,
+        "h0_missing": len(h0_missing_chars),
+        "h0_missing_chars": h0_missing_chars,
+        "specimen_missing_chars": specimen_missing_chars,
         "compounds": len(compounds_list),
         "specimens": len(specimens_list),
         "hazards": len(hazard_edges),
@@ -982,6 +1070,23 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         tot = st["dynamics_by_rank"][r]
         mp = st["mapped_dynamics_by_rank"][r]
         lines.append(f"| {r} | {tot} | {mp} | {tot - mp} |")
+
+    # Topology & purity summary
+    island_str = ", ".join(st["inter_degree_0_chars"]) if st["inter_degree_0_chars"] else "none"
+    h0_miss_str = ", ".join(st["h0_missing_chars"]) if st["h0_missing_chars"] else "none"
+    sp_miss_str = ", ".join(st["specimen_missing_chars"]) if st["specimen_missing_chars"] else "none"
+    lines.extend([
+        "",
+        "## Topology & Purity Metrics",
+        "",
+        f"- `shift_derives` edges: **{st['shift_derives_edges']}** vs senses with non-`none` `shifts_allowed`: **{st['shifts_allowed_non_none']}**",
+        f"- `inter_glyph` degree histogram: `0-deg` **{st['inter_degree_0']}**, `1-deg` **{st['inter_degree_1']}**, `2+-deg` **{st['inter_degree_2plus']}** | bare-char endpoints: **{st['inter_bare_endpoints']}**",
+        f"  - 0-degree glyphs: {island_str}",
+        f"- `H0` coverage: with `H0` **{st['h0_with']}** / `h0_exempt` **{st['h0_exempt']}** / missing `H0` **{st['h0_missing']}**",
+        f"  - Missing `H0` glyphs: {h0_miss_str}",
+        f"- Specimen CJK purity (outside `「…」` & numerals): **{len(st['specimen_missing_chars'])}** missing char(s)",
+        f"  - Missing chars: {sp_miss_str}",
+    ])
 
     # Module table
     mod_to_dyns: dict[str, list[str]] = defaultdict(list)
@@ -1109,7 +1214,9 @@ def _safe_json_for_script(obj: Any) -> str:
 
 
 def render_html_explorer(res: dict[str, Any]) -> str:
-    """Render single-file 100% offline HTML explorer (zero external URLs)."""
+    """Render single-file 100% offline 5-tab HTML explorer (zero external URLs)."""
+    pairs_red = sorted(res["pairs"]["red"], key=lambda x: (x["char"], x["s1"], x["s2"]))
+    pairs_yellow = sorted(res["pairs"]["yellow"], key=lambda x: (x["char"], x["s1"], x["s2"]))
     payload = {
         "stats": res["stats"],
         "families": sorted(res["shards_meta"], key=lambda x: x["family_id"]),
@@ -1120,10 +1227,13 @@ def render_html_explorer(res: dict[str, Any]) -> str:
         "s2d": sorted(res["s2d_mappings"], key=lambda m: (m["sense_id"], m["dynamic_id"], m["fit"])),
         "compounds": sorted(res["compounds"], key=lambda c: c["form"]),
         "specimens": sorted(res["specimens"], key=lambda sp: sp["id"]),
+        "pairs_red": pairs_red,
+        "pairs_yellow": pairs_yellow,
         "eras": list(ERAS),
         "era_labels": ERA_LABELS,
         "strata": list(STRATA),
         "ranks": list(RANKS),
+        "compound_kinds": list(COMPOUND_KINDS),
     }
     embedded = _safe_json_for_script(payload)
     title_escaped = html.escape("文 · 字义理势图谱 — Wen Atlas Explorer")
@@ -1165,10 +1275,13 @@ header h1 {{
   margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent);
 }}
 header .subtitle {{ color: var(--muted); font-size: 12px; font-family: var(--mono); }}
-nav.tabs {{ display: flex; gap: 8px; padding: 10px 24px 0; background: var(--surface); border-bottom: 1px solid var(--border); }}
+nav.tabs {{
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 24px 0;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}}
 nav.tabs button {{
   background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none;
-  padding: 8px 16px; cursor: pointer; font-family: var(--serif); font-size: 15px; border-radius: 6px 6px 0 0;
+  padding: 8px 14px; cursor: pointer; font-family: var(--serif); font-size: 14px; border-radius: 6px 6px 0 0;
 }}
 nav.tabs button.active {{
   color: var(--accent); background: var(--bg); border-color: var(--border);
@@ -1189,7 +1302,7 @@ main {{ padding: 18px 24px 36px; max-width: 1440px; margin: 0 auto; }}
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
   border-radius: 5px; padding: 6px 10px; font-size: 13px; font-family: var(--sans);
 }}
-.filters input {{ min-width: 220px; }}
+.filters input {{ min-width: 210px; }}
 .filters label {{ display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; }}
 .split {{ display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }}
 @media (max-width: 900px) {{ .split {{ grid-template-columns: 1fr; }} }}
@@ -1224,15 +1337,18 @@ main {{ padding: 18px 24px 36px; max-width: 1440px; margin: 0 auto; }}
 .sense-card:last-child {{ margin-bottom: 0; }}
 .badge {{
   display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: var(--mono); font-size: 10px;
-  margin-right: 4px; margin-top: 2px; border: 1px solid var(--border); color: var(--muted);
+  margin-right: 4px; margin-top: 2px; border: 1px solid var(--border); color: var(--muted); text-decoration: none;
 }}
+a.badge:hover, button.badge:hover {{ border-color: var(--accent); color: var(--accent); }}
 .badge.s1 {{ color: var(--green); border-color: rgba(107,165,131,0.4); }}
 .badge.s2 {{ color: var(--blue); border-color: rgba(107,154,196,0.4); }}
 .badge.fa {{ color: var(--purple); border-color: rgba(158,130,181,0.4); }}
 .badge.s3, .badge.u {{ color: var(--yellow); border-color: rgba(217,167,74,0.4); }}
-.badge.hazard {{ color: var(--red); border-color: rgba(208,101,88,0.5); background: rgba(208,101,88,0.1); }}
+.badge.hazard, .badge.red {{ color: var(--red); border-color: rgba(208,101,88,0.5); background: rgba(208,101,88,0.1); }}
+.badge.yellow {{ color: var(--yellow); border-color: rgba(217,167,74,0.5); background: rgba(217,167,74,0.08); }}
 .badge.zero {{ color: var(--green); border-color: rgba(107,165,131,0.4); }}
 .badge.mathlib {{ color: var(--blue); border-color: rgba(107,154,196,0.4); }}
+.badge.crossrank {{ color: var(--accent); border-color: rgba(212,163,89,0.55); background: var(--accent-soft); }}
 .graph-box {{
   background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-top: 8px; overflow: hidden;
 }}
@@ -1244,6 +1360,18 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
 .empty-state {{ color: var(--muted); padding: 28px 18px; text-align: center; font-family: var(--serif); font-size: 15px; }}
 .dyn-card {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }}
 .dyn-card h3 {{ margin: 0 0 4px; font-family: var(--serif); font-size: 17px; color: var(--text); }}
+.card-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }}
+.atlas-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }}
+.atlas-card h3 {{ margin: 0 0 6px; font-family: var(--serif); font-size: 18px; color: var(--accent); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }}
+.data-table-wrap {{ background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }}
+table.data-table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
+table.data-table th, table.data-table td {{ padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }}
+table.data-table th {{ color: var(--accent); font-family: var(--serif); background: var(--surface-2); position: sticky; top: 0; }}
+table.data-table tr:last-child td {{ border-bottom: none; }}
+.chip-btn {{ background: var(--surface-2); color: var(--accent); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-family: var(--mono); font-size: 11px; cursor: pointer; margin: 2px 4px 2px 0; }}
+.chip-btn:hover {{ border-color: var(--accent); background: var(--accent-soft); }}
+.specimen-text {{ font-family: var(--serif); font-size: 16px; color: var(--text); padding: 8px 10px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 4px; margin: 6px 0 8px; }}
+.rank-tree {{ margin-bottom: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
 </style>
 </head>
 <body>
@@ -1251,9 +1379,12 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
   <h1>文 · 字义理势图谱</h1>
   <div class="subtitle" id="header-summary"></div>
 </header>
-<nav class="tabs">
-  <button id="tab-glyphs" class="active" type="button">字谱视图 (Glyph Explorer)</button>
-  <button id="tab-dynamics" type="button">道核反查 (Dao Dynamics Reverse Map)</button>
+<nav class="tabs" role="tablist">
+  <button id="tab-glyphs" class="active" type="button" data-tab="glyphs">字谱视图</button>
+  <button id="tab-dynamics" type="button" data-tab="dynamics">道核反查</button>
+  <button id="tab-polyphony" type="button" data-tab="polyphony">多音破音专列</button>
+  <button id="tab-hazards" type="button" data-tab="hazards">跨代混用红线</button>
+  <button id="tab-compounds" type="button" data-tab="compounds">复合与文言范例</button>
 </nav>
 <main>
   <div class="stats-bar" id="stats-bar"></div>
@@ -1273,9 +1404,11 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
   </section>
 
   <section id="view-dynamics" class="hidden">
+    <div class="rank-tree" id="d-rank-chips"></div>
     <div class="filters">
       <input id="d-search" type="search" placeholder="搜索 Dynamic ID / 模块 / 锚点 / 标题...">
       <select id="d-rank"><option value="">全部层序 (Rank)</option></select>
+      <select id="d-module"><option value="">全部模块 (Module)</option></select>
       <select id="d-family"><option value="">全部字族</option></select>
       <select id="d-axiom"><option value="">全部公理层</option><option value="zero">zero</option><option value="mathlib">mathlib</option></select>
       <label><input id="d-unmapped" type="checkbox"> 仅看 unmapped_yet</label>
@@ -1284,6 +1417,60 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
       <div class="list-panel" id="dyn-list"></div>
       <div class="detail-panel" id="dyn-detail"></div>
     </div>
+  </section>
+
+  <section id="view-polyphony" class="hidden">
+    <div class="filters">
+      <input id="p-search" type="search" placeholder="搜索字 / 读音 / 活用 / 义项...">
+      <select id="p-mode">
+        <option value="poly">全部多音字 (readings &gt; 1)</option>
+        <option value="shift">仅含 shift_derives</option>
+        <option value="pair">仅含 polyphonic_pair</option>
+        <option value="all_shift">全部多音或含转类衍生</option>
+      </select>
+      <span class="meta-line" id="p-count" style="margin:0"></span>
+    </div>
+    <div class="card-grid" id="poly-grid"></div>
+  </section>
+
+  <section id="view-hazards" class="hidden">
+    <div class="filters">
+      <input id="h-search" type="search" placeholder="搜索字 / 义项 / 风险类型 / 说明...">
+      <select id="h-kind">
+        <option value="ALL">全部红黄与混用边</option>
+        <option value="RED">RED 同槽冲突</option>
+        <option value="HAZARD">conflation_hazard 显式边</option>
+        <option value="YELLOW">YELLOW 跨代/跨层/转类</option>
+      </select>
+      <select id="h-stratum"><option value="">全部层阶 (S1–U)</option></select>
+      <span class="meta-line" id="h-count" style="margin:0"></span>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>类别</th><th>字</th><th>义项 1</th><th>义项 2</th><th>时代 / 层阶</th><th>说明 / 判据</th></tr>
+        </thead>
+        <tbody id="hazard-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-compounds" class="hidden">
+    <div class="filters">
+      <input id="c-search" type="search" placeholder="搜索复合词 / 范例 / 字 / 义项 / 锚点...">
+      <select id="c-kind">
+        <option value="">全部复合词类</option>
+        <option value="ordered_ab_ne_ba">ordered_ab_ne_ba (序异)</option>
+        <option value="spanning_dim">spanning_dim (张维)</option>
+        <option value="reduplication">reduplication (叠字)</option>
+        <option value="idiom_pair">idiom_pair (偶对)</option>
+      </select>
+      <span class="meta-line" id="c-count" style="margin:0"></span>
+    </div>
+    <div class="section-title">复合构词 (Compounds)</div>
+    <div class="card-grid" id="compound-grid"></div>
+    <div class="section-title">文言范例 (Specimens)</div>
+    <div class="card-grid" id="specimen-grid"></div>
   </section>
 </main>
 
@@ -1310,13 +1497,17 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     if (!S2D_BY_DYN.has(m.dynamic_id)) S2D_BY_DYN.set(m.dynamic_id, []);
     S2D_BY_DYN.get(m.dynamic_id).push(m);
   }}
+  const INTRA_BY_CHAR = new Map();
   const HAZARD_CHARS = new Set();
   for (const e of DATA.intra_edges) {{
-    if (e.type === "conflation_hazard") {{
-      const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to);
-      if (ch) HAZARD_CHARS.add(ch);
+    const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to);
+    if (ch) {{
+      if (!INTRA_BY_CHAR.has(ch)) INTRA_BY_CHAR.set(ch, []);
+      INTRA_BY_CHAR.get(ch).push(e);
+      if (e.type === "conflation_hazard") HAZARD_CHARS.add(ch);
     }}
   }}
+  const ALL_MODULES = Array.from(new Set(DATA.dynamics.flatMap(d => d.modules))).sort();
 
   function esc(v) {{
     return String(v == null ? "" : v)
@@ -1326,12 +1517,13 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
 
   const st = DATA.stats;
   document.getElementById("header-summary").textContent =
-    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean modules · ${{st.dynamics}} dynamics · ${{st.anchors_verified}} anchors verified`;
+    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean modules · ${{st.dynamics}} dynamics (${{st.dynamics_by_rank.CrossRank || 0}} CrossRank) · ${{st.anchors_verified}} anchors verified`;
 
   const pills = [
     ["字头", st.glyphs],
     ["义项", st.senses],
     ["道核理势", st.dynamics],
+    ["CrossRank", st.dynamics_by_rank.CrossRank || 0],
     ["已映理势", st.mapped_dynamics],
     ["unmapped_yet", st.unmapped_dynamics],
     ["混用风险", st.hazards],
@@ -1344,49 +1536,102 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
   const famSelG = document.getElementById("g-family");
   const famSelD = document.getElementById("d-family");
   for (const f of DATA.families) {{
-    const opt1 = new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id);
-    const opt2 = new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id);
-    famSelG.add(opt1); famSelD.add(opt2);
+    famSelG.add(new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id));
+    famSelD.add(new Option(`${{f.family_id}} · ${{f.family_title}}`, f.family_id));
   }}
   const eraSel = document.getElementById("g-era");
   for (const e of DATA.eras) eraSel.add(new Option(`${{e}} · ${{DATA.era_labels[e]}}`, e));
   const strSel = document.getElementById("g-stratum");
-  for (const s of DATA.strata) strSel.add(new Option(s, s));
+  const hStrSel = document.getElementById("h-stratum");
+  for (const s of DATA.strata) {{
+    strSel.add(new Option(s, s));
+    hStrSel.add(new Option(s, s));
+  }}
   const rankSel = document.getElementById("d-rank");
-  for (const r of DATA.ranks) rankSel.add(new Option(r, r));
+  for (const r of DATA.ranks) rankSel.add(new Option(`${{r}} (${{st.dynamics_by_rank[r] || 0}})`, r));
+  const modSel = document.getElementById("d-module");
+  for (const m of ALL_MODULES) modSel.add(new Option(m, m));
+
+  // Quick Rank chips in Dao tab
+  const rankChipsEl = document.getElementById("d-rank-chips");
+  function renderRankChips() {{
+    const cur = rankSel.value;
+    const items = [["", `ALL (${{st.dynamics}})`]].concat(DATA.ranks.map(r => [r, `${{r}} (${{st.dynamics_by_rank[r] || 0}})`]));
+    rankChipsEl.innerHTML = `<span class="meta-line" style="margin:0 4px 0 0">层序:</span>` + items.map(([val, lbl]) =>
+      `<button type="button" class="chip-btn ${{cur === val ? "active" : ""}}" data-rank-chip="${{esc(val)}}" style="${{cur === val ? "border-color:var(--accent);background:var(--accent-soft)" : ""}}">${{esc(lbl)}}</button>`
+    ).join("");
+    rankChipsEl.querySelectorAll("[data-rank-chip]").forEach(btn => {{
+      btn.addEventListener("click", () => {{
+        rankSel.value = btn.getAttribute("data-rank-chip");
+        renderRankChips();
+        renderDynList();
+        renderDynDetail();
+      }});
+    }});
+  }}
 
   // State
   let selectedChar = DATA.glyphs.length ? DATA.glyphs[0].char : null;
   let selectedDyn = DATA.dynamics.length ? DATA.dynamics[0].id : null;
 
   // Tabs
-  const tabG = document.getElementById("tab-glyphs");
-  const tabD = document.getElementById("tab-dynamics");
-  const viewG = document.getElementById("view-glyphs");
-  const viewD = document.getElementById("view-dynamics");
+  const TAB_NAMES = ["glyphs", "dynamics", "polyphony", "hazards", "compounds"];
   function showTab(which) {{
-    const isG = which === "glyphs";
-    tabG.classList.toggle("active", isG);
-    tabD.classList.toggle("active", !isG);
-    viewG.classList.toggle("hidden", !isG);
-    viewD.classList.toggle("hidden", isG);
+    for (const name of TAB_NAMES) {{
+      document.getElementById("tab-" + name).classList.toggle("active", name === which);
+      document.getElementById("view-" + name).classList.toggle("hidden", name !== which);
+    }}
   }}
-  tabG.addEventListener("click", () => showTab("glyphs"));
-  tabD.addEventListener("click", () => showTab("dynamics"));
+  for (const name of TAB_NAMES) {{
+    document.getElementById("tab-" + name).addEventListener("click", () => showTab(name));
+  }}
 
   function jumpToDyn(did) {{
     selectedDyn = did;
+    rankSel.value = "";
+    modSel.value = "";
+    famSelD.value = "";
+    document.getElementById("d-search").value = "";
+    document.getElementById("d-unmapped").checked = false;
+    renderRankChips();
     showTab("dynamics");
     renderDynList();
     renderDynDetail();
   }}
   function jumpToChar(ch) {{
+    if (!GLYPH_MAP.has(ch)) return;
     selectedChar = ch;
+    famSelG.value = "";
+    eraSel.value = "";
+    strSel.value = "";
+    document.getElementById("g-search").value = "";
+    document.getElementById("g-hazard").checked = false;
     showTab("glyphs");
     renderGlyphList();
     renderGlyphDetail();
   }}
 
+  function bindJumps(root) {{
+    root.querySelectorAll(".dyn-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToDyn(a.getAttribute("data-dyn")); }});
+    }});
+    root.querySelectorAll(".char-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToChar(a.getAttribute("data-char")); }});
+    }});
+    root.querySelectorAll(".mod-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{
+        ev.preventDefault();
+        modSel.value = a.getAttribute("data-mod");
+        rankSel.value = "";
+        renderRankChips();
+        showTab("dynamics");
+        renderDynList();
+        renderDynDetail();
+      }});
+    }});
+  }}
+
+  // ---- Tab 1: Glyph Explorer ----
   function renderGlyphList() {{
     const q = document.getElementById("g-search").value.trim().toLowerCase();
     const fam = famSelG.value;
@@ -1416,9 +1661,10 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     if (!list.some(g => g.char === selectedChar)) selectedChar = list[0].char;
     el.innerHTML = list.map(g => {{
       const haz = HAZARD_CHARS.has(g.char) ? `<span class="badge hazard">险</span>` : "";
+      const poly = g.readings.length > 1 ? `<span class="badge yellow">多音</span>` : "";
       return `<div class="list-item ${{g.char === selectedChar ? "active" : ""}}" data-char="${{esc(g.char)}}">
         <div><span class="glyph-big">${{esc(g.char)}}</span><span class="meta-line">${{esc(g.readings.join(" / "))}}</span></div>
-        <div>${{haz}}<span class="badge">${{g.senses.length}} 义</span></div>
+        <div>${{poly}}${{haz}}<span class="badge">${{g.senses.length}} 义</span></div>
       </div>`;
     }}).join("");
     el.querySelectorAll(".list-item").forEach(node => {{
@@ -1432,7 +1678,6 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
 
   function buildNeighborhoodSvg(g) {{
     const ch = g.char;
-    const senseIds = new Set(g.senses.map(s => s.id));
     const neighbors = [];
     const seen = new Set();
 
@@ -1451,8 +1696,7 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
       for (const m of (S2D_BY_SENSE.get(s.id) || [])) {{
         if (!seen.has("D:" + m.dynamic_id)) {{
           seen.add("D:" + m.dynamic_id);
-          const d = DYN_MAP.get(m.dynamic_id);
-          neighbors.push({{ kind: "dyn", id: m.dynamic_id, label: m.dynamic_id, sub: m.fit, title: d ? d.title : "" }});
+          neighbors.push({{ kind: "dyn", id: m.dynamic_id, label: m.dynamic_id, sub: m.fit }});
         }}
       }}
     }}
@@ -1468,7 +1712,7 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
       lines += `<line x1="${{cx}}" y1="${{cy}}" x2="${{x}}" y2="${{y}}" stroke="${{stroke}}" stroke-opacity="0.55" stroke-width="1.5"/>`;
       lines += `<text x="${{Math.round((cx+x)/2)}}" y="${{Math.round((cy+y)/2)-3}}" text-anchor="middle" class="node-sub">${{esc(n.sub)}}</text>`;
       nodes += `<g class="svg-node" data-kind="${{n.kind}}" data-id="${{esc(n.id)}}" style="cursor:pointer">
-        <rect x="${{x-50}}" y="${{y-16}}" width="100" height="32" rx="6" fill="#24211d" stroke="${{stroke}}" stroke-width="1.2"/>
+        <rect x="${{x-54}}" y="${{y-16}}" width="108" height="32" rx="6" fill="#24211d" stroke="${{stroke}}" stroke-width="1.2"/>
         <text x="${{x}}" y="${{y+4}}" text-anchor="middle" class="node-label">${{esc(n.label)}}</text>
       </g>`;
     }});
@@ -1481,7 +1725,7 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
   function renderGlyphDetail() {{
     const el = document.getElementById("glyph-detail");
     if (!selectedChar || !GLYPH_MAP.has(selectedChar)) {{
-      el.innerHTML = `<div class="empty-state">字谱骨架已就绪（当前 0 字，待第二波填充）。请切换至「道核反查」浏览全部 ${{DATA.dynamics.length}} 项道核理势与 ${{DATA.stats.live_leaf_modules}} 个 Lean 模块。</div>`;
+      el.innerHTML = `<div class="empty-state">请选择左侧字目。</div>`;
       return;
     }}
     const g = GLYPH_MAP.get(selectedChar);
@@ -1510,7 +1754,7 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     }}).join("") + `</div>`;
 
     const sids = new Set(g.senses.map(s => s.id));
-    const intraHere = DATA.intra_edges.filter(e => sids.has(e.from) || sids.has(e.to));
+    const intraHere = INTRA_BY_CHAR.get(g.char) || [];
     const intraHtml = intraHere.length ? intraHere.map(e =>
       `<div class="edge-item"><span class="badge ${{e.type === "conflation_hazard" ? "hazard" : ""}}">${{esc(e.type)}}</span>
       <code>${{esc(e.from)}}</code> → <code>${{esc(e.to)}}</code> — ${{esc(e.note)}}</div>`
@@ -1519,9 +1763,10 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     const compHtml = compHere.length ? `<div class="section-title">关联复合词 (${{compHere.length}})</div>` + compHere.map(c =>
       `<div class="edge-item"><b>${{esc(c.form)}}</b> <span class="badge">${{esc(c.kind)}}</span>${{c.contrast_with ? ` <span class="meta-line">对照：${{esc(c.contrast_with)}}</span>` : ""}} — ${{esc(c.meaning)}}</div>`
     ).join("") : "";
+    const exemptBadge = g.h0_exempt ? `<span class="badge yellow">h0_exempt</span>` : "";
 
     el.innerHTML = `
-      <h2><span>${{esc(g.char)}}</span><span class="meta-line">${{esc(g.readings.join(" / "))}} · ${{esc(g.family)}}</span></h2>
+      <h2><span>${{esc(g.char)}}</span><span class="meta-line">${{esc(g.readings.join(" / "))}} · ${{esc(g.family)}}</span>${{exemptBadge}}</h2>
       <div class="meta-line">H0 初象：${{esc(g.etymology_h0 || "—")}}</div>
       <div><b>统一核心：</b>${{esc(g.unifying_core || "—")}}</div>
       <div><b>图谱定位：</b>${{esc(g.atlas_position || "—")}}</div>
@@ -1533,9 +1778,7 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
       ${{intraHtml}}
       ${{compHtml}}
     `;
-    el.querySelectorAll(".dyn-jump").forEach(a => {{
-      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToDyn(a.getAttribute("data-dyn")); }});
-    }});
+    bindJumps(el);
     el.querySelectorAll(".svg-node").forEach(node => {{
       node.addEventListener("click", () => {{
         const kind = node.getAttribute("data-kind");
@@ -1546,15 +1789,18 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     }});
   }}
 
+  // ---- Tab 2: Dao Dynamics Reverse Map ----
   function renderDynList() {{
     const q = document.getElementById("d-search").value.trim().toLowerCase();
     const rk = rankSel.value;
+    const mod = modSel.value;
     const fam = famSelD.value;
     const ax = document.getElementById("d-axiom").value;
     const unmappedOnly = document.getElementById("d-unmapped").checked;
 
     const list = DATA.dynamics.filter(d => {{
       if (rk && d.rank !== rk) return false;
+      if (mod && !d.modules.includes(mod)) return false;
       if (fam && d.family !== fam) return false;
       if (ax && d.axiom_tier !== ax) return false;
       const mapped = (S2D_BY_DYN.get(d.id) || []).length;
@@ -1573,8 +1819,9 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
     if (!list.some(d => d.id === selectedDyn)) selectedDyn = list[0].id;
     el.innerHTML = list.map(d => {{
       const cnt = (S2D_BY_DYN.get(d.id) || []).length;
+      const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
       return `<div class="list-item ${{d.id === selectedDyn ? "active" : ""}}" data-dyn="${{esc(d.id)}}">
-        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · ${{esc(d.rank)}}</div></div>
+        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · <span class="badge ${{rkCls}}">${{esc(d.rank)}}</span></div></div>
         <div><span class="badge ${{esc(d.axiom_tier)}}">${{esc(d.axiom_tier)}}</span><span class="badge">${{cnt}}</span></div>
       </div>`;
     }}).join("");
@@ -1611,38 +1858,248 @@ svg.graph {{ width: 100%; height: 270px; display: block; }}
       `<div class="edge-item"><b>${{esc(sp.id)}} · ${{esc(sp.title)}}</b><div>「${{esc(sp.text)}}」</div><div class="meta-line" style="margin:2px 0 0">${{esc(sp.note)}}</div></div>`
     ).join("") : "";
 
+    const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
     el.innerHTML = `
       <div class="dyn-card">
-        <h3>${{esc(d.title)}} <span class="badge">${{esc(d.id)}}</span></h3>
+        <h3>${{esc(d.title)}} <span class="badge ${{rkCls}}">${{esc(d.id)}}</span></h3>
         <div class="meta-line">Rank: ${{esc(d.rank)}} · Family: ${{esc(d.family)}} · Pillar: ${{esc(d.pillar)}} · Wall: ${{esc(d.wall)}} · Axiom: ${{esc(d.axiom_tier)}}</div>
         <div>${{esc(d.summary)}}</div>
       </div>
-      <div class="section-title">Lean 模块</div>
-      <div class="anchor-list">${{d.modules.map(m => `<span class="badge"><code>${{esc(m)}}</code></span>`).join(" ")}}</div>
+      <div class="section-title">Lean 模块 (${{d.modules.length}}) — 点击按模块筛选</div>
+      <div class="anchor-list">${{d.modules.map(m => `<a href="#" class="badge mod-jump" data-mod="${{esc(m)}}"><code>${{esc(m)}}</code></a>`).join(" ")}}</div>
       <div class="section-title">已验证 Lean 锚点 (${{d.lean_anchors.length}})</div>
       <div class="anchor-list">${{d.lean_anchors.map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("")}}</div>
       <div class="section-title">映射义项 (${{mappings.length}})</div>
       ${{mappedHtml}}
       ${{specHtml}}
     `;
-    el.querySelectorAll(".char-jump").forEach(a => {{
-      a.addEventListener("click", ev => {{ ev.preventDefault(); jumpToChar(a.getAttribute("data-char")); }});
+    bindJumps(el);
+  }}
+
+  // ---- Tab 3: Polyphony & Shifts ----
+  function renderPolyphony() {{
+    const q = document.getElementById("p-search").value.trim().toLowerCase();
+    const mode = document.getElementById("p-mode").value;
+    const cards = DATA.glyphs.filter(g => {{
+      const intra = INTRA_BY_CHAR.get(g.char) || [];
+      const hasShift = intra.some(e => e.type === "shift_derives");
+      const hasPair = intra.some(e => e.type === "polyphonic_pair");
+      const isPoly = g.readings.length > 1;
+      if (mode === "poly" && !isPoly) return false;
+      if (mode === "shift" && !hasShift) return false;
+      if (mode === "pair" && !hasPair) return false;
+      if (mode === "all_shift" && !(isPoly || hasShift)) return false;
+      if (q) {{
+        const hay = [
+          g.char, g.readings.join(" "), g.unifying_core,
+          ...g.senses.map(s => `${{s.id}} ${{s.gloss}} ${{s.shifts_allowed.join(" ")}}`),
+          ...intra.map(e => `${{e.type}} ${{e.shift || ""}} ${{e.note}}`)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    document.getElementById("p-count").textContent = `显示 ${{cards.length}} 字`;
+    const el = document.getElementById("poly-grid");
+    if (!cards.length) {{
+      el.innerHTML = `<div class="empty-state">无匹配多音或转类字目。</div>`;
+      return;
+    }}
+    el.innerHTML = cards.map(g => {{
+      const intra = INTRA_BY_CHAR.get(g.char) || [];
+      const pairEdges = intra.filter(e => e.type === "polyphonic_pair");
+      const shiftEdges = intra.filter(e => e.type === "shift_derives");
+      const byReading = g.readings.map(r => {{
+        const rs = g.senses.filter(s => s.reading === r);
+        const slots = Array.from(new Set(rs.map(s => s.slot))).join(", ");
+        const sample = rs[0] ? rs[0].gloss : "";
+        return `<div class="edge-item"><b>${{esc(r)}}</b> <span class="badge">${{rs.length}} 义</span> <span class="meta-line" style="margin:0">${{esc(slots)}}</span><div>${{esc(sample)}}</div></div>`;
+      }}).join("");
+      const pairHtml = pairEdges.map(e =>
+        `<div class="edge-item"><span class="badge yellow">polyphonic_pair</span> <code>${{esc(e.from)}}</code> ↔ <code>${{esc(e.to)}}</code> — ${{esc(e.note)}}</div>`
+      ).join("");
+      const shiftHtml = shiftEdges.map(e =>
+        `<div class="edge-item"><span class="badge fa">shift_derives${{e.shift ? ":" + esc(e.shift) : ""}}</span> <code>${{esc(e.from)}}</code> → <code>${{esc(e.to)}}</code> — ${{esc(e.note)}}</div>`
+      ).join("");
+      return `<div class="atlas-card">
+        <h3><span><a href="#" class="char-jump" data-char="${{esc(g.char)}}" style="color:inherit;text-decoration:none">${{esc(g.char)}}</a> <span class="meta-line">${{esc(g.readings.join(" / "))}}</span></span>
+          <button type="button" class="chip-btn char-jump" data-char="${{esc(g.char)}}">详情</button></h3>
+        ${{byReading}}
+        ${{pairHtml}}
+        ${{shiftHtml}}
+      </div>`;
+    }}).join("");
+    bindJumps(el);
+  }}
+
+  // ---- Tab 4: Hazards & Collisions ----
+  const HAZARD_ROWS = [];
+  for (const p of DATA.pairs_red) {{
+    const s1 = SENSE_MAP.get(p.s1);
+    const s2 = SENSE_MAP.get(p.s2);
+    HAZARD_ROWS.push({{
+      kind: "RED",
+      badgeClass: "red",
+      char: p.char,
+      s1: p.s1,
+      s2: p.s2,
+      eraStratum: `${{p.era1}}/${{p.stratum1}} ↔ ${{p.era2}}/${{p.stratum2}}`,
+      strata: [p.stratum1, p.stratum2],
+      note: `status: ${{p.status1}} / ${{p.status2}} · via: ${{p.via}} · ${{s1 ? s1.gloss : ""}} | ${{s2 ? s2.gloss : ""}}`
+    }});
+  }}
+  for (const e of DATA.intra_edges) {{
+    if (e.type !== "conflation_hazard") continue;
+    const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to) || "?";
+    const s1 = SENSE_MAP.get(e.from);
+    const s2 = SENSE_MAP.get(e.to);
+    HAZARD_ROWS.push({{
+      kind: "HAZARD",
+      badgeClass: "hazard",
+      char: ch,
+      s1: e.from,
+      s2: e.to,
+      eraStratum: `${{s1 ? s1.era + "/" + s1.stratum : "?"}} ↔ ${{s2 ? s2.era + "/" + s2.stratum : "?"}}`,
+      strata: [s1 ? s1.stratum : "", s2 ? s2.stratum : ""],
+      note: `[${{e.hazard_kind || "hazard"}}] ${{e.note}}`
+    }});
+  }}
+  for (const p of DATA.pairs_yellow) {{
+    HAZARD_ROWS.push({{
+      kind: "YELLOW",
+      badgeClass: "yellow",
+      char: p.char,
+      s1: p.s1,
+      s2: p.s2,
+      eraStratum: `${{p.era1}}/${{p.stratum1}} → ${{p.era2}}/${{p.stratum2}}`,
+      strata: [p.stratum1, p.stratum2],
+      note: `slot: ${{p.slot1}}/${{p.slot2}} · via: ${{p.via}}`
     }});
   }}
 
+  function renderHazards() {{
+    const q = document.getElementById("h-search").value.trim().toLowerCase();
+    const kind = document.getElementById("h-kind").value;
+    const str = hStrSel.value;
+    const rows = HAZARD_ROWS.filter(r => {{
+      if (kind !== "ALL" && r.kind !== kind) return false;
+      if (str && !r.strata.includes(str)) return false;
+      if (q) {{
+        const hay = `${{r.kind}} ${{r.char}} ${{r.s1}} ${{r.s2}} ${{r.eraStratum}} ${{r.note}}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    document.getElementById("h-count").textContent = `显示 ${{rows.length}} 条（共 ${{HAZARD_ROWS.length}}）`;
+    const tbody = document.getElementById("hazard-tbody");
+    if (!rows.length) {{
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-state">无匹配风险项。</td></tr>`;
+      return;
+    }}
+    tbody.innerHTML = rows.map(r => `<tr>
+      <td><span class="badge ${{esc(r.badgeClass)}}">${{esc(r.kind)}}</span></td>
+      <td><button type="button" class="chip-btn char-jump" data-char="${{esc(r.char)}}">${{esc(r.char)}}</button></td>
+      <td><code>${{esc(r.s1)}}</code></td>
+      <td><code>${{esc(r.s2)}}</code></td>
+      <td class="meta-line" style="margin:0;white-space:nowrap">${{esc(r.eraStratum)}}</td>
+      <td>${{esc(r.note)}}</td>
+    </tr>`).join("");
+    bindJumps(tbody);
+  }}
+
+  // ---- Tab 5: Compounds & Specimens ----
+  function renderCompounds() {{
+    const q = document.getElementById("c-search").value.trim().toLowerCase();
+    const kind = document.getElementById("c-kind").value;
+    const comps = DATA.compounds.filter(c => {{
+      if (kind && c.kind !== kind) return false;
+      if (q) {{
+        const hay = `${{c.form}} ${{c.kind}} ${{c.meaning}} ${{c.contrast_with || ""}} ${{c.parts.join(" ")}} ${{c.dynamic_ids.join(" ")}}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    const specs = DATA.specimens.filter(sp => {{
+      if (!q) return true;
+      const hay = `${{sp.id}} ${{sp.title}} ${{sp.text}} ${{sp.note}} ${{sp.sense_ids.join(" ")}} ${{sp.dynamic_ids.join(" ")}} ${{sp.lean_anchors.join(" ")}}`.toLowerCase();
+      return hay.includes(q);
+    }});
+    document.getElementById("c-count").textContent = `复合词 ${{comps.length}} · 范例 ${{specs.length}}`;
+
+    const cEl = document.getElementById("compound-grid");
+    cEl.innerHTML = comps.length ? comps.map(c => {{
+      const partChips = c.parts.map(sid => {{
+        const ch = SENSE_TO_CHAR.get(sid) || "";
+        return ch ? `<button type="button" class="chip-btn char-jump" data-char="${{esc(ch)}}">${{esc(sid)}}</button>`
+                  : `<span class="badge">${{esc(sid)}}</span>`;
+      }}).join("");
+      const dynChips = c.dynamic_ids.map(did =>
+        `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(did)}}">${{esc(did)}}</button>`
+      ).join("");
+      return `<div class="atlas-card">
+        <h3><span>${{esc(c.form)}}</span><span class="badge">${{esc(c.kind)}}</span></h3>
+        <div>${{esc(c.meaning)}}</div>
+        ${{c.contrast_with ? `<div class="meta-line" style="margin:4px 0 6px">对照：${{esc(c.contrast_with)}}</div>` : ""}}
+        <div style="margin-top:6px">${{partChips}}</div>
+        ${{dynChips ? `<div style="margin-top:4px">${{dynChips}}</div>` : ""}}
+      </div>`;
+    }}).join("") : `<div class="empty-state">无匹配复合词。</div>`;
+
+    const sEl = document.getElementById("specimen-grid");
+    sEl.innerHTML = specs.length ? specs.map(sp => {{
+      const senseChips = sp.sense_ids.map(sid => {{
+        const ch = SENSE_TO_CHAR.get(sid) || "";
+        return ch ? `<button type="button" class="chip-btn char-jump" data-char="${{esc(ch)}}">${{esc(sid)}}</button>`
+                  : `<span class="badge">${{esc(sid)}}</span>`;
+      }}).join("");
+      const dynChips = sp.dynamic_ids.map(did =>
+        `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(did)}}">${{esc(did)}}</button>`
+      ).join("");
+      const anchors = sp.lean_anchors.map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("");
+      return `<div class="atlas-card">
+        <h3><span>${{esc(sp.title)}}</span><span class="badge">${{esc(sp.id)}}</span></h3>
+        <div class="specimen-text">${{esc(sp.text)}}</div>
+        <div>${{esc(sp.note)}}</div>
+        <div style="margin-top:8px">${{senseChips}}</div>
+        ${{dynChips ? `<div style="margin-top:4px">${{dynChips}}</div>` : ""}}
+        ${{anchors ? `<div class="section-title" style="margin-top:10px">Lean 锚点 (${{sp.lean_anchors.length}})</div>${{anchors}}` : ""}}
+      </div>`;
+    }}).join("") : `<div class="empty-state">无匹配文言范例。</div>`;
+
+    bindJumps(cEl);
+    bindJumps(sEl);
+  }}
+
+  // Event wiring
   ["g-search", "g-family", "g-era", "g-stratum", "g-hazard"].forEach(id => {{
     document.getElementById(id).addEventListener("input", () => {{ renderGlyphList(); renderGlyphDetail(); }});
     document.getElementById(id).addEventListener("change", () => {{ renderGlyphList(); renderGlyphDetail(); }});
   }});
-  ["d-search", "d-rank", "d-family", "d-axiom", "d-unmapped"].forEach(id => {{
-    document.getElementById(id).addEventListener("input", () => {{ renderDynList(); renderDynDetail(); }});
-    document.getElementById(id).addEventListener("change", () => {{ renderDynList(); renderDynDetail(); }});
+  ["d-search", "d-rank", "d-module", "d-family", "d-axiom", "d-unmapped"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", () => {{ renderRankChips(); renderDynList(); renderDynDetail(); }});
+    document.getElementById(id).addEventListener("change", () => {{ renderRankChips(); renderDynList(); renderDynDetail(); }});
+  }});
+  ["p-search", "p-mode"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", renderPolyphony);
+    document.getElementById(id).addEventListener("change", renderPolyphony);
+  }});
+  ["h-search", "h-kind", "h-stratum"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", renderHazards);
+    document.getElementById(id).addEventListener("change", renderHazards);
+  }});
+  ["c-search", "c-kind"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", renderCompounds);
+    document.getElementById(id).addEventListener("change", renderCompounds);
   }});
 
+  renderRankChips();
   renderGlyphList();
   renderGlyphDetail();
   renderDynList();
   renderDynDetail();
+  renderPolyphony();
+  renderHazards();
+  renderCompounds();
 }})();
 </script>
 </body>
@@ -1730,6 +2187,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_val = sub.add_parser("validate", help="Validate atlas schemas, refs, Lean anchors, Four-Wall gate, and collisions")
     add_common(p_val)
+    p_val.add_argument("--strict-topology", action="store_true", help="Enforce zero island glyphs, sense-id inter_glyph endpoints, H0 coverage, and specimen char purity")
     p_val.add_argument("--json", action="store_true", help="Output JSON summary")
 
     p_st = sub.add_parser("stats", help="Print atlas statistics")
@@ -1754,7 +2212,12 @@ def main(argv: list[str] | None = None) -> int:
     atlas_root: Path = args.root.resolve()
     formal_root: Path = args.formal_root.resolve() if args.formal_root else default_formal_root(atlas_root)
 
-    res = validate_atlas(atlas_root, formal_root, include_shards=args.include_shards)
+    res = validate_atlas(
+        atlas_root,
+        formal_root,
+        include_shards=args.include_shards,
+        strict_topology=getattr(args, "strict_topology", False),
+    )
 
     if args.cmd == "validate":
         if args.json:
@@ -1784,6 +2247,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Lean anchors verified: {st['anchors_verified']}/{st['anchors_checked']}")
             print(f"Glyphs: {st['glyphs']} | Senses: {st['senses']}")
             print(f"Edges: intra={st['intra_edges']} inter={st['inter_edges']} s2d={st['sense_to_dynamic']} hazards={st['hazards']}")
+            print(f"Shifts: shift_derives={st['shift_derives_edges']} vs shifts_allowed(non-none)={st['shifts_allowed_non_none']}")
+            print(
+                f"Inter degree: 0-deg={st['inter_degree_0']} 1-deg={st['inter_degree_1']} "
+                f"2+-deg={st['inter_degree_2plus']} bare_endpoints={st['inter_bare_endpoints']}"
+            )
+            print(f"H0 coverage: with_h0={st['h0_with']} exempt={st['h0_exempt']} missing_h0={st['h0_missing']}")
+            print(f"Specimen missing CJK chars: {len(st['specimen_missing_chars'])}")
             print(f"Compounds: {st['compounds']} | Specimens: {st['specimens']}")
             print(f"Pairs: GREEN={st['pairs_green']} YELLOW={st['pairs_yellow']} RED={st['pairs_red']}")
         return 0 if res["ok"] else 1

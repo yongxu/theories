@@ -145,10 +145,11 @@ class AtlasRepoTest(unittest.TestCase):
         st = payload["stats"]
         self.assertEqual(st["covered_leaf_modules"], 110)
         self.assertEqual(st["live_leaf_modules"], 110)
-        self.assertGreaterEqual(st["dynamics"], 125)
-        self.assertLessEqual(st["dynamics"], 155)
+        self.assertGreaterEqual(st["dynamics"], 195)
+        self.assertLessEqual(st["dynamics"], 220)
+        self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 10)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
-        self.assertGreater(st["anchors_checked"], 400)
+        self.assertGreater(st["anchors_checked"], 700)
 
         st_proc = subprocess.run(
             [sys.executable, "-B", "-O", str(TOOL), "stats", "--json"],
@@ -176,6 +177,17 @@ class AtlasRepoTest(unittest.TestCase):
         # Zero external CDN URLs
         self.assertIsNone(re.search(r"https?://", html1), "HTML must have zero external URLs")
 
+        # All 5 interactive offline tabs present
+        for tab_id, label in (
+            ("tab-glyphs", "字谱视图"),
+            ("tab-dynamics", "道核反查"),
+            ("tab-polyphony", "多音破音专列"),
+            ("tab-hazards", "跨代混用红线"),
+            ("tab-compounds", "复合与文言范例"),
+        ):
+            self.assertIn(f'id="{tab_id}"', html1)
+            self.assertIn(label, html1)
+
         # Valid embedded JSON
         m = re.search(
             r'<script id="atlas-data" type="application/json">(.*?)</script>',
@@ -185,7 +197,10 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
         self.assertEqual(embedded["stats"]["covered_leaf_modules"], 110)
+        self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 10)
         self.assertEqual(len(embedded["dynamics"]), res["stats"]["dynamics"])
+        self.assertIn("pairs_red", embedded)
+        self.assertIn("pairs_yellow", embedded)
 
     def test_query_cli_smoke(self) -> None:
         proc = subprocess.run(
@@ -398,6 +413,166 @@ class AtlasValidationGatesTest(unittest.TestCase):
             res = atlas_tool.validate_atlas(atlas, formal, include_shards=True)
             self.assertTrue(res["ok"], msg=res["errors"])
             self.assertEqual(res["stats"]["sense_to_dynamic"], 2)
+
+    def test_cross_rank_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            (formal / "Analysis").mkdir(parents=True, exist_ok=True)
+            (formal / "Analysis" / "MiniA.lean").write_text(
+                "namespace Dao.Analysis.MiniA\ntheorem helper : True := trivial\nend Dao.Analysis.MiniA\n",
+                encoding="utf-8",
+            )
+            cat = json.loads((atlas / "dynamics_catalog.json").read_text(encoding="utf-8"))
+            cat["total_leaf_modules"] = 2
+            cat["modules"].append("Dao.Analysis.MiniA")
+            cat["dynamics"].append(
+                {
+                    "id": "D-ANAL-001",
+                    "rank": "Analysis",
+                    "family": "05_quant_learning_dynamics",
+                    "title": "分析迷你",
+                    "summary": "Mini analysis dynamic.",
+                    "modules": ["Dao.Analysis.MiniA"],
+                    "lean_anchors": ["Dao.Analysis.MiniA.helper"],
+                    "pillar": "none",
+                    "wall": "none",
+                    "axiom_tier": "mathlib",
+                }
+            )
+            # Valid CrossRank spanning 2 modules
+            cat["dynamics"].append(
+                {
+                    "id": "D-XMOD-001",
+                    "rank": "CrossRank",
+                    "family": "01_unfolding_time",
+                    "title": "跨层母律",
+                    "summary": "Valid CrossRank dynamic.",
+                    "modules": ["Dao.Core.Mini", "Dao.Analysis.MiniA"],
+                    "lean_anchors": ["Dao.Core.Mini.step", "Dao.Analysis.MiniA.helper"],
+                    "pillar": "P1",
+                    "wall": "none",
+                    "axiom_tier": "mathlib",
+                }
+            )
+            _write_json(atlas / "dynamics_catalog.json", cat)
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res["ok"], msg=res["errors"])
+            self.assertEqual(res["stats"]["dynamics_by_rank"]["CrossRank"], 1)
+
+            # Invalid CrossRank with only 1 module
+            cat["dynamics"][-1]["modules"] = ["Dao.Core.Mini"]
+            cat["dynamics"][-1]["lean_anchors"] = ["Dao.Core.Mini.step"]
+            _write_json(atlas / "dynamics_catalog.json", cat)
+            res2 = atlas_tool.validate_atlas(atlas, formal)
+            self.assertFalse(res2["ok"])
+            self.assertTrue(any("CrossRank dynamic must span >= 2 modules" in e for e in res2["errors"]))
+
+    def test_strict_topology_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            shard = json.loads((atlas / "glyphs" / "01_unfolding_time.json").read_text(encoding="utf-8"))
+            shard["glyphs"].append(
+                {
+                    "char": "合",
+                    "family": "01_unfolding_time",
+                    "readings": ["hé"],
+                    "etymology_h0": "从亼从口",
+                    "unifying_core": "会合",
+                    "atlas_position": "聚合",
+                    "senses": [
+                        {
+                            "id": "合@hé@H0",
+                            "reading": "hé",
+                            "era": "H0",
+                            "slot": "step_op",
+                            "shifts_allowed": ["none"],
+                            "stratum": "S1",
+                            "status": "candidate",
+                            "gloss": "合口",
+                        }
+                    ],
+                }
+            )
+            _write_json(atlas / "glyphs" / "01_unfolding_time.json", shard)
+
+            # Default validate passes even with islands, bare endpoints, missing H0, extra specimen chars
+            _write_json(
+                atlas / "edges" / "inter_glyph.json",
+                {
+                    "schema_version": "wen-atlas-inter-v1",
+                    "edges": [{"from": "分", "to": "合@hé@H0", "type": "dual_of", "note": "bare endpoint test"}],
+                },
+            )
+            _write_json(
+                atlas / "compounds.json",
+                {
+                    "schema_version": "wen-atlas-compounds-v1",
+                    "compounds": [],
+                    "specimens": [
+                        {
+                            "id": "SPEC-01",
+                            "title": "test",
+                            "text": "分合「领域专名」一二三未收字",
+                            "sense_ids": ["分@fēn@H1", "合@hé@H0"],
+                            "dynamic_ids": ["D-CORE-001"],
+                            "lean_anchors": ["Dao.Core.Mini.step"],
+                            "note": "purity test",
+                        }
+                    ],
+                },
+            )
+            res_default = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res_default["ok"], msg=res_default["errors"])
+
+            # Strict topology catches bare endpoint, missing H0, and non-atlas specimen CJK chars
+            res_strict = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
+            self.assertFalse(res_strict["ok"])
+            errs = "\n".join(res_strict["errors"])
+            self.assertIn("bare-char / non-sense inter_glyph 'from' endpoint", errs)
+            self.assertIn("glyph '分' has no H0 sense and is not marked h0_exempt=true", errs)
+            self.assertIn("['字', '收', '未']", errs)
+
+            # Now test island glyph detection + h0_exempt + clean specimen & sense-id endpoints
+            shard["glyphs"][0]["h0_exempt"] = True
+            _write_json(atlas / "glyphs" / "01_unfolding_time.json", shard)
+            _write_json(
+                atlas / "edges" / "inter_glyph.json",
+                {"schema_version": "wen-atlas-inter-v1", "edges": []},
+            )
+            _write_json(
+                atlas / "compounds.json",
+                {
+                    "schema_version": "wen-atlas-compounds-v1",
+                    "compounds": [],
+                    "specimens": [
+                        {
+                            "id": "SPEC-01",
+                            "title": "test",
+                            "text": "分合「领域专名」一二三",
+                            "sense_ids": ["分@fēn@H1", "合@hé@H0"],
+                            "dynamic_ids": ["D-CORE-001"],
+                            "lean_anchors": ["Dao.Core.Mini.step"],
+                            "note": "clean text",
+                        }
+                    ],
+                },
+            )
+            res_island = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
+            self.assertFalse(res_island["ok"])
+            self.assertTrue(any("0 inter_glyph edges" in e for e in res_island["errors"]))
+            self.assertFalse(any("no H0 sense" in e for e in res_island["errors"]))
+            self.assertFalse(any("non-atlas CJK" in e for e in res_island["errors"]))
+
+            # Adding valid sense-id inter_glyph edge makes --strict-topology PASS!
+            _write_json(
+                atlas / "edges" / "inter_glyph.json",
+                {
+                    "schema_version": "wen-atlas-inter-v1",
+                    "edges": [{"from": "分@fēn@H1", "to": "合@hé@H0", "type": "dual_of", "note": "clean edge"}],
+                },
+            )
+            res_ok = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
+            self.assertTrue(res_ok["ok"], msg=res_ok["errors"])
 
 
 if __name__ == "__main__":
