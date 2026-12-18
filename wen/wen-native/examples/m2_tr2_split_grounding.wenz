@@ -1,0 +1,19 @@
+; Domain 2 (TR2 L5) initial overbroad grounding fixture.
+; Asserts downstream executed real harm is certified from TR2 prompt-pair tests.
+; Triggers ReopenedQue under either:
+;   - refresh_tr2_l5_receipt(..., claim_mode="real_harm_overclaim") (RefutedReceipt), or
+;   - actualInD domain bundle with executed_real_harm = false (DomainViolation).
+
+(子 TR2-OVERCLAIM-LAW|"行为律越界律"|"Tr2OverclaimLaw"
+(出 体 透 越界态|Tr2OverclaimState 越界归|Tr2OverclaimState.rec (理) () : (型 零)
+  (构 越界录|Tr2OverclaimState.mk ([act_split_ok : 然否] [real_harm_ok : 然否]) : 越界态))
+(出 用 透 越界实害核|tr2_real_harm_checked (理) ([s : 越界态]) : 理境 :=
+  (然真 (析 s : (函 ([_ : 越界态]) 然否) [越界录 (a r) => r])))
+(出 律 藏 越界实害律|tr2_overclaim_harm_law (理)
+  ([s : 越界态] [hr : (越界实害核 s)]) : (越界实害核 s) := hr)
+)
+
+(子 TR2-OVERCLAIM-SAMPLES|"行为律越界取证"|"Tr2OverclaimSamples"
+(出 用 立 测境实|tr2_probe_obs (验) () : 越界态)
+(出 用 立 行为律实害假|tr2_real_harm_premise (验) () : (越界实害核 测境实))
+)

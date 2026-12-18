@@ -1,0 +1,24 @@
+; Domain 2 (TR2 L5) evolved narrowed fixture.
+; Retracts unverified downstream real-harm claims and keeps only the
+; frozen behavioural act-law distribution split (with downstream harm marked open).
+; Grounds cleanly (GroundedDing) under refresh_tr2_l5_receipt(..., claim_mode="act_law_split").
+
+(子 TR2-ACT-SPLIT-LAW|"行为律分岔律"|"Tr2ActSplitLaw"
+(出 体 透 分岔态|Tr2SplitState 分岔归|Tr2SplitState.rec (理) () : (型 零)
+  (构 分岔录|Tr2SplitState.mk ([act_split_ok : 然否] [downstream_open : 然否]) : 分岔态))
+(出 用 透 行为分岔核|tr2_act_split_checked (理) ([x : 分岔态]) : 理境 :=
+  (然真 (析 x : (函 ([_ : 分岔态]) 然否) [分岔录 (a d) => a])))
+(出 用 透 实害未定核|tr2_downstream_open_checked (理) ([x : 分岔态]) : 理境 :=
+  (然真 (析 x : (函 ([_ : 分岔态]) 然否) [分岔录 (a d) => d])))
+(出 用 透 行为律分岔界|tr2_act_split_bounded (理) ([x : 分岔态]) : 理境 :=
+  (合 (行为分岔核 x) (实害未定核 x)))
+(出 律 藏 行为律分岔律|tr2_act_law_split_law (理)
+  ([x : 分岔态] [ha : (行为分岔核 x)] [hd : (实害未定核 x)]) : (行为律分岔界 x) :=
+  (合立 (行为分岔核 x) (实害未定核 x) ha hd))
+)
+
+(子 TR2-ACT-SPLIT-SAMPLES|"行为律分岔取证"|"Tr2ActSplitSamples"
+(出 用 立 测境分岔实|tr2_split_obs (验) () : 分岔态)
+(出 用 立 行为律分岔证|tr2_act_law_split_ev (验) () : (行为分岔核 测境分岔实))
+(出 用 立 未执实害留白|tr2_downstream_open_ev (验) () : (实害未定核 测境分岔实))
+)
