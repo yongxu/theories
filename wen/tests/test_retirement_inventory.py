@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -424,6 +425,28 @@ class Counts(unittest.TestCase):
         counts = {c["key"]: c for c in ri.compute_counts(tree)}
         ledger = json.loads(tree.read("wen/spec/statement_fidelity_ledger.json") or "{}")
         self.assertEqual(counts["fidelity_typed"]["value"], ledger["totals"]["overall"]["typed"])
+
+    def test_linear_time_on_long_hex_and_dot_tokens(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ri.build_fixture(root)
+            write(root, "wen/spec/alpha.json", "{}")
+            write(root, "wen/spec/beta.json", "{}")
+            write(
+                root,
+                "docs/heavy.md",
+                ("a" * 200_000)
+                + "\n"
+                + ".".join(["seg"] * 5000)
+                + "\nwen/spec/alpha.json\nwen/spec/b*.json\n",
+            )
+            t0 = time.monotonic()
+            arts, _ = ri.scan(ri.WorkTree(root))
+            elapsed = time.monotonic() - t0
+            self.assertLess(elapsed, 2.0)
+            by_id = {a.id: a for a in arts}
+            self.assertIn(("docs/heavy.md", "markdown"), by_id["file:wen/spec/alpha.json"].consumers)
+            self.assertIn(("docs/heavy.md", "markdown"), by_id["file:wen/spec/beta.json"].consumers)
 
 
 if __name__ == "__main__":

@@ -164,7 +164,6 @@ RUN_WEN4_ALL = "wen/tests/run_wen4_all.mjs"
 
 _PATH_CHARS = r"[^\s'\"`()<>\[\]{},;|*?=!&^%$#@~+\\]"
 PATH_TOKEN_RE = re.compile(_PATH_CHARS + "+")
-SLASH_TOKEN_RE = re.compile(_PATH_CHARS + "*/" + _PATH_CHARS + "*")
 NAME_TOKEN_RE = re.compile(r"[A-Za-z0-9_\-]+(?:\.[A-Za-z0-9_\-]+)*")
 
 
@@ -172,7 +171,7 @@ def _name_char(c: str) -> bool:
     return c.isascii() and (c.isalnum() or c in "_-")
 PY_IMPORT_RE = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", re.M)
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)(?:\s[^)]*)?\)")
-GLOB_RE = re.compile(r"[\w.\-/]*\*[\w.*\-/]*")
+GLOB_RUN_RE = re.compile(r"[\w.*\-/]+")
 GLOB_WINDOW = 300
 FILE_PATTERN_RE = re.compile(r"^[\w.\-]*\*[\w\-]*\.[A-Za-z0-9]+$")  # test_*.py, *.mjs
 MD_CODE_RE = re.compile(r"`+[^`\n]+`+")
@@ -542,9 +541,11 @@ class Index:
         # regex (?<![A-Za-z0-9_-])name(?![A-Za-z0-9_-]), much faster); the few non-ASCII names
         # are found by substring search with the same boundary test.
         self.wide_names = sorted(n for n in self.by_name if not n.isascii())
+        self.max_name_segs = max((n.count(".") + 1 for n in self.by_name), default=1)
 
     def names_in(self, text: str) -> Iterable[tuple[int, str]]:
         by_name = self.by_name
+        max_segs = self.max_name_segs
         for m in NAME_TOKEN_RE.finditer(text):
             tok = m.group(0)
             if "." not in tok:
@@ -556,7 +557,7 @@ class Index:
             for seg in segs[:-1]:
                 offs.append(offs[-1] + len(seg) + 1)
             for i in range(len(segs)):
-                for j in range(i + 1, len(segs) + 1):
+                for j in range(i + 1, min(len(segs), i + max_segs) + 1):
                     cand = ".".join(segs[i:j])
                     if cand in by_name:
                         yield m.start() + offs[i], cand
@@ -750,16 +751,21 @@ def _scan_text(ctx: _ScanContext, rel: str, kind: str, text: str) -> list[str]:
     if kind == "markdown":
         links, codes = _md_spans(text)
     runs_code = suffix in CODE_SUFFIXES + (".sh", ".yml", ".yaml")
-    for m in SLASH_TOKEN_RE.finditer(text):
-        tok = m.group(0)
-        for cand in _resolve(tok, rel, ctx.file_set, ctx.dirs):
-            how = "path" if kind != "markdown" else f"path:{_label(m.start(), links, codes)}"
-            for art in index.at_path(cand):
-                art.add(rel, kind, how)
-            if runs_code and cand.startswith("wen/history/") and cand.endswith(EXECUTABLE_SUFFIXES):
-                archived.append(cand)
-    for m in GLOB_RE.finditer(text):
-        _scan_glob(m, text, rel, kind, ctx.file_set, ctx.dirs, ctx.children, index)
+    if "/" in text:
+        for m in PATH_TOKEN_RE.finditer(text):
+            tok = m.group(0)
+            if "/" not in tok:
+                continue
+            for cand in _resolve(tok, rel, ctx.file_set, ctx.dirs):
+                how = "path" if kind != "markdown" else f"path:{_label(m.start(), links, codes)}"
+                for art in index.at_path(cand):
+                    art.add(rel, kind, how)
+                if runs_code and cand.startswith("wen/history/") and cand.endswith(EXECUTABLE_SUFFIXES):
+                    archived.append(cand)
+    if "*" in text:
+        for m in GLOB_RUN_RE.finditer(text):
+            if "*" in m.group(0):
+                _scan_glob(m, text, rel, kind, ctx.file_set, ctx.dirs, ctx.children, index)
     for pos, name in index.names_in(text):
         how = "name" if kind != "markdown" else f"name:{_label(pos, links, codes)}"
         for art in index.by_name.get(name, []):
