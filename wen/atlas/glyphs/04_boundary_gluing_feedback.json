@@ -2,5 +2,1921 @@
   "schema_version": "wen-atlas-glyphs-v1",
   "family_id": "04_boundary_gluing_feedback",
   "family_title": "边界粘合与反馈",
-  "glyphs": []
+  "glyphs": [
+    {
+      "char": "施",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shī"
+      ],
+      "etymology_h0": "甲金文作旗帜飘曳舒展之形，《说文》「旗儿」；由延展布列引申为施行、施加。",
+      "unifying_core": "向系统施放一项作用：普通施加（apply）可扰动旁路，外科干预（doStep）则须切断入边并写隔离。",
+      "atlas_position": "04簇外科干预枢纽：对立于受动/旁观，必须区分普通 step_op 与写隔离 intervention_op。",
+      "senses": [
+        {
+          "id": "施@shī@H0",
+          "reading": "shī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "旗帜舒展布列之初象，引申为陈设、展开。",
+          "source_hint": "《说文·㫃部》「旗儿」"
+        },
+        {
+          "id": "施@shī@H1#1",
+          "reading": "shī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "一般施行、施与、施加（apply）：按既有规则向对象注入作用，不自带写隔离保证。",
+          "source_hint": "《论语》「己所不欲，勿施于人」；《左传》施政",
+          "excludes": "不等同于切断目标入边且校验旁道零扰动的外科 do-intervention。"
+        },
+        {
+          "id": "施@shī@H1#2",
+          "reading": "shī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "外科干预算子（doStep）：定域切断目标入边并校验旁道写隔离（《文4》L0-12 施）。",
+          "source_hint": "wen4_canon_05 L0-12 施；Dao.Core.SurgicalIntervention",
+          "excludes": "不可与无写隔离检查的泛化「施加/实施」混用。"
+        },
+        {
+          "id": "施@shī@H2",
+          "reading": "shī",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典「布施」（dāna）六度之一，转为伦理-宗教功德义。",
+          "source_hint": "汉译佛经《般若》《法华》布施",
+          "excludes": "属 S3 规范/救度层，不可直作 S1 因果干预原语。"
+        },
+        {
+          "id": "施@shī@H4",
+          "reading": "shī",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "近现代「实施/施工/施加（外力）」：工程执行或控制输入，含观测与扰动代价。",
+          "source_hint": "现代控制论与工程术语"
+        }
+      ]
+    },
+    {
+      "char": "隔",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "gé"
+      ],
+      "etymology_h0": "从阜鬲声，《说文》「障也」；本义为山阜或器壁阻隔两侧。",
+      "unifying_core": "切断或不存在因果通路：静态为类空不可达（Spacelike），使动为插设气隙切面（air-gap cut）。",
+      "atlas_position": "04簇类空分离与气隙切面原语，与「通」「贯」构成对偶。",
+      "senses": [
+        {
+          "id": "隔@gé@H0",
+          "reading": "gé",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "障塞、壁障之初象，空间上阻断往来。",
+          "source_hint": "《说文·阜部》「障也」"
+        },
+        {
+          "id": "隔@gé@H1#1",
+          "reading": "gé",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "两处或两事件相隔无因果通路（Spacelike / disjoint footprints 状态谓词）。",
+          "source_hint": "《礼记》及先秦地理/空间隔绝用法；wen4_canon_05 W1-02"
+        },
+        {
+          "id": "隔@gé@H1#2",
+          "reading": "gé",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "隔之（使动）：主动插入气隙或屏蔽层以切断写闭包与隐藏多跳通道。",
+          "source_hint": "使动用法「隔其流」「隔之使不相及」",
+          "excludes": "若未验明多跳写闭包已断，只是伪类空宣称。"
+        },
+        {
+          "id": "隔@gé@H2",
+          "reading": "gé",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "汉唐情意「隔阂」、佛典「隔碍」：沟通或理解受遮蔽之经验阻滞。",
+          "source_hint": "唐宋诗文与禅宗语录"
+        },
+        {
+          "id": "隔@gé@H4",
+          "reading": "gé",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "近现代「气隙隔离 / 类空分离 / 写隔离边界」，要求多跳因果链证伪。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback；Dao.Alignment.ShengshengBoundary"
+        }
+      ]
+    },
+    {
+      "char": "截",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jié"
+      ],
+      "etymology_h0": "从戈雀声，《说文》「断也」；以戈截断整齐之形。",
+      "unifying_core": "沿时序、空间或覆盖面作有限切取与截止，使无界展开落为可验截面。",
+      "atlas_position": "04簇边界切分与彩排截面算子，衔接「限」「期」与视野图册。",
+      "senses": [
+        {
+          "id": "截@jié@H0",
+          "reading": "jié",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以刃割断、斩截整齐之本义。",
+          "source_hint": "《说文·戈部》「断也」"
+        },
+        {
+          "id": "截@jié@H1",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "截断、截取：在连续流或长列中切出一段并阻断后续连带。",
+          "source_hint": "《诗经·商颂》「截彼淮浦」；先秦划界截留"
+        },
+        {
+          "id": "截@jié@H2",
+          "reading": "jié",
+          "era": "H2",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "截止、截然：界定分明之边界范围与时间停点。",
+          "source_hint": "唐宋公文与禅宗「截断众流」",
+          "excludes": "禅宗「截断众流」含 S3 悟境隐喻，不可混淆为时间截止点。"
+        },
+        {
+          "id": "截@jié@H4",
+          "reading": "jié",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "有限截面、截断误差与有界彩排截面（bounded rehearsal section）。",
+          "source_hint": "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+        }
+      ]
+    },
+    {
+      "char": "间",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jiān",
+        "jiàn"
+      ],
+      "etymology_h0": "从门从月（古文作从门从日），门缝隙中透见月光，引申为空隙、之间与间隔、离间。",
+      "unifying_core": "两界之间的缝隙与重叠域（jiān），或人为/间歇介入该缝隙以扰动或分段（jiàn）。",
+      "atlas_position": "04簇核心多音星字：jiān（覆盖重叠/区间）vs jiàn（间歇/离间干预）。",
+      "senses": [
+        {
+          "id": "间@jiān@H0",
+          "reading": "jiān",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "门缝隙见月光之初象，指两扇边界间之细缝。",
+          "source_hint": "《说文·门部》「隙也」"
+        },
+        {
+          "id": "间@jiān@H1",
+          "reading": "jiān",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "之间、中间、交叠域：多处局部贴片相交之共域或区间。",
+          "source_hint": "《庄子·养生主》「彼节者有间」"
+        },
+        {
+          "id": "间@jiān@H2",
+          "reading": "jiān",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "世间、空间、房舍一间：经验生活与佛典「世间（loka）」所指域。",
+          "source_hint": "汉译佛经与六朝文"
+        },
+        {
+          "id": "间@jiān@H4",
+          "reading": "jiān",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "闭/开区间与精确有理区间包络（RatInterval），标定上下端点。",
+          "source_hint": "Dao.Analysis.RationalIntervalSlice.RatInterval"
+        },
+        {
+          "id": "间@jiàn@H1#1",
+          "reading": "jiàn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "间谍、反间、离间：切入他者信息通道以引入分歧或私下扰动。",
+          "source_hint": "《孙子·用间》；《左传》"
+        },
+        {
+          "id": "间@jiàn@H1#2",
+          "reading": "jiàn",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "间或、间断、间隔：沿时序非连续、带空隙地出现。",
+          "source_hint": "《论语》「禹，吾无间然矣」；先秦「间日」"
+        }
+      ]
+    },
+    {
+      "char": "界",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jiè"
+      ],
+      "etymology_h0": "从田介声，《说文》「境也」；两田之间以介划定疆界。",
+      "unifying_core": "划定内外可及/合法域的边界；须严辨物理/数学边界、佛典 dhātu 与宋明境界。",
+      "atlas_position": "04簇核心边界与混淆预警字：H1疆界 vs H2佛典界(dhātu) vs H4数学上下界。",
+      "senses": [
+        {
+          "id": "界@jiè@H0",
+          "reading": "jiè",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "田亩分画之界限初象。",
+          "source_hint": "《说文·田部》「境也」"
+        },
+        {
+          "id": "界@jiè@H1",
+          "reading": "jiè",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "疆界、分界、限域：区隔此域与彼域的边界。",
+          "source_hint": "《孟子》「域民不以封疆之界」"
+        },
+        {
+          "id": "界@jiè@H2",
+          "reading": "jiè",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛典「界」（dhātu，如十八界、法界）：存在要素/界域之本体分类，非拓扑边界。",
+          "source_hint": "汉译佛经《阿含》《俱舍》十八界",
+          "excludes": "U 层本体/佛学范畴，严禁混同于几何或逻辑上下界。"
+        },
+        {
+          "id": "界@jiè@H3",
+          "reading": "jiè",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "境界、世界、心界：宋明以降审美与修养所至之层次。",
+          "source_hint": "宋明诗话与理学语录",
+          "excludes": "属 S3 价值与审美评判，不作 S1 边界原语。"
+        },
+        {
+          "id": "界@jiè@H4",
+          "reading": "jiè",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数学上下界、边界条件及认识论/规范论之界（模世之界 W1 / 律义之界 W2）。",
+          "source_hint": "Dao.Alignment.ShengshengBoundary；Dao.Core.Boundaries"
+        }
+      ]
+    },
+    {
+      "char": "覆",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "fù"
+      ],
+      "etymology_h0": "从襾复声，《说文》「盖也」；既作覆压遮盖，又作倾翻复转。",
+      "unifying_core": "以局部贴片遮盖全图以求余锥粘合（CoverSite），其反面失配即倾覆与扭环反例。",
+      "atlas_position": "04簇 L0-06 覆原语：局部覆盖图册与粘合余极限。",
+      "senses": [
+        {
+          "id": "覆@fù@H0",
+          "reading": "fù",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "覆罩与倾翻并存之初象（覆盖/覆车）。",
+          "source_hint": "《说文·襾部》「盖也」"
+        },
+        {
+          "id": "覆@fù@H1#1",
+          "reading": "fù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "覆盖、覆庇：以诸局部视图遮盖并拼接整体（《文4》L0-06 覆 / CoverSite）。",
+          "source_hint": "《礼记·中庸》「天地之道，覆载」；wen4_canon_05 L0-06"
+        },
+        {
+          "id": "覆@fù@H1#2",
+          "reading": "fù",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "倾覆、覆灭：因局部失稳或粘合失败而反转崩解。",
+          "source_hint": "《荀子》「水则载舟，水则覆舟」",
+          "excludes": "与「覆盖」同音同期同层，需借语境与图谱显式区分。"
+        },
+        {
+          "id": "覆@fù@H2",
+          "reading": "fù",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "反覆、答覆：往返复核、回执响应。",
+          "source_hint": "汉唐公文书札"
+        },
+        {
+          "id": "覆@fù@H4",
+          "reading": "fù",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "近现代「覆盖率 / 覆写」：有限测试样本对空间之覆盖度量或写覆盖操作。",
+          "source_hint": "现代软件工程与测试"
+        }
+      ]
+    },
+    {
+      "char": "洽",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qià"
+      ],
+      "etymology_h0": "从水合声，《说文》「沾也」；水润泽周遍、无隙相合。",
+      "unifying_core": "诸局部贴片在交叠区彼此相容，可无矛盾地粘合为全局截面。",
+      "atlas_position": "04簇局部相容粘合（CompatCocone / 自洽）谓词。",
+      "senses": [
+        {
+          "id": "洽@qià@H0",
+          "reading": "qià",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水液润泽周匝、交融相合之象。",
+          "source_hint": "《说文·水部》「沾也」"
+        },
+        {
+          "id": "洽@qià@H1",
+          "reading": "qià",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "周洽、和洽：在共同边界处相容贴合，无抵牾缺口。",
+          "source_hint": "《诗经·大雅》「洽此四国」；《礼记》"
+        },
+        {
+          "id": "洽@qià@H2",
+          "reading": "qià",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "融洽、接洽：人际与政令交接协调。",
+          "source_hint": "汉唐史传与外交"
+        },
+        {
+          "id": "洽@qià@H4",
+          "reading": "qià",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "自洽、两两一致可推全局相容（pairwiseAgreeImpliesGlobal）。",
+          "source_hint": "Dao.Core.ScaleUnit.HorizonAtlas.pairwiseAgreeImpliesGlobal"
+        }
+      ]
+    },
+    {
+      "char": "环",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "huán"
+      ],
+      "etymology_h0": "从玉睘声，《说文》「璧也，肉好若一谓之环」；首尾相衔之闭合玉圈。",
+      "unifying_core": "首尾回接的闭合结构：既指代数环/守恒循环，也指可能引发漩涡或扭结的反馈闭环。",
+      "atlas_position": "04簇闭环与代数环核心载体；须分清反馈闭环与 DiffRing 代数环。",
+      "senses": [
+        {
+          "id": "环@huán@H0",
+          "reading": "huán",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "肉好若一之环形玉器初象。",
+          "source_hint": "《说文·玉部》"
+        },
+        {
+          "id": "环@huán@H1",
+          "reading": "huán",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "循环、连环、无端之环：沿路径返回起点之拓扑回接。",
+          "source_hint": "《庄子·则阳》「如环之无端」"
+        },
+        {
+          "id": "环@huán@H2",
+          "reading": "huán",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "环绕、环伺：围绕核心形成的耦合圈层。",
+          "source_hint": "汉唐史传与兵志"
+        },
+        {
+          "id": "环@huán@H4#1",
+          "reading": "huán",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "代数环与微分环（CommRingData / DiffRing）。",
+          "source_hint": "Dao.Core.DifferentialRing.DiffRing"
+        },
+        {
+          "id": "环@huán@H4#2",
+          "reading": "huán",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反馈闭环与守卫漩涡节点（GuardVortexNode / 扭环结构）。",
+          "source_hint": "Dao.Core.MacroUnit；Dao.Alignment.ShengshengDynamics.GuardVortexNode",
+          "excludes": "与代数环同字同音同层，须显式标注区分。"
+        }
+      ]
+    },
+    {
+      "char": "戾",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "从犬出户下（曲身钻户），《说文》「曲也」；由曲折乖违引申为逆反不合。",
+      "unifying_core": "局部步骤回接时出现扭曲失配、不可粘合的障碍（环戾）。",
+      "atlas_position": "04簇「贯」的对立面：扭环反例与局部-全局失配证人。",
+      "senses": [
+        {
+          "id": "戾@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "曲折受阻、乖扭不利之象。",
+          "source_hint": "《说文·犬部》「曲也」"
+        },
+        {
+          "id": "戾@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "乖戾、违戾：各部相抵而不相容，强合必生扭曲。",
+          "source_hint": "《左传》及战国策「乖戾」"
+        },
+        {
+          "id": "戾@lì@H2",
+          "reading": "lì",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "暴戾、罪戾：转为道德贬斥与刑罚罪过义。",
+          "source_hint": "汉唐经注与史论",
+          "excludes": "S3 道德评判，不可等同于结构失配。"
+        },
+        {
+          "id": "戾@lì@H4",
+          "reading": "lì",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "环戾（《文4》）：闭环一周后截面扭转失配，证伪无粘合条件之全局提升。",
+          "source_hint": "Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue"
+        }
+      ]
+    },
+    {
+      "char": "贯",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "guàn"
+      ],
+      "etymology_h0": "从毌从贝，《说文》「钱贝之贯也」；绳串贝钱成一体而不散。",
+      "unifying_core": "沿局部链条一以贯之、粘合无扭的相干通达（环贯 / LocalStepsGlue）。",
+      "atlas_position": "04簇粘合成功谓词，与「戾」直接对偶。",
+      "senses": [
+        {
+          "id": "贯@guàn@H0",
+          "reading": "guàn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "穿钱贝之绳索初象。",
+          "source_hint": "《说文·毌部》"
+        },
+        {
+          "id": "贯@guàn@H1#1",
+          "reading": "guàn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "贯通、贯穿：前后相衔、处处相洽而成统一脉络。",
+          "source_hint": "《荀子》「贯之以一」"
+        },
+        {
+          "id": "贯@guàn@H1#2",
+          "reading": "guàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "贯之（使动）：把散落局部贴片穿缀粘合为全局截面。",
+          "source_hint": "《论语·里仁》「吾道一以贯之」作动词义之结构抽取"
+        },
+        {
+          "id": "贯@guàn@H3",
+          "reading": "guàn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学「一以贯之」道统本体化：把道德本心宣称为万理唯一来源。",
+          "source_hint": "朱熹《四书章句集注》",
+          "excludes": "S3 本体论化，不可直接等价为局部粘合定理。"
+        },
+        {
+          "id": "贯@guàn@H4",
+          "reading": "guàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "环贯（《文4》）：局部步骤相容粘合构成精确宏观视野（LocalStepsGlue）。",
+          "source_hint": "Dao.Core.MacroUnit.LocalStepsGlue"
+        }
+      ]
+    },
+    {
+      "char": "通",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "tōng"
+      ],
+      "etymology_h0": "从辵甬声，《说文》「达也」；路径畅行无碍以达彼岸。",
+      "unifying_core": "存在可达通道（Reach/Passthrough）或使动打开跨界桥接，与「塞」「隔」对立。",
+      "atlas_position": "04簇可达与通道桥接原语，严辨佛道「神通」U/S3 越界义。",
+      "senses": [
+        {
+          "id": "通@tōng@H0",
+          "reading": "tōng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "道路畅达、无所壅阻之象。",
+          "source_hint": "《说文·辵部》「达也」"
+        },
+        {
+          "id": "通@tōng@H1#1",
+          "reading": "tōng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通达、可达（Reach / Passthrough）：自此态存在有效转移链至彼态。",
+          "source_hint": "《易·系辞上》「通其变，遂成天下之文」"
+        },
+        {
+          "id": "通@tōng@H1#2",
+          "reading": "tōng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通之（使动）：主动疏通阻隔、架设跨模型或跨通道桥接（ChannelBridge）。",
+          "source_hint": "《史记》「通使」；《周易》「引而伸之，通而变之」"
+        },
+        {
+          "id": "通@tōng@H2",
+          "reading": "tōng",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛道「神通 / 六通」（abhijñā）：无须通道与观测代价之超验全知/自在。",
+          "source_hint": "汉译佛经及道教内典",
+          "excludes": "U 层越界假设，违背有限观测与通道成本墙（W1）。"
+        },
+        {
+          "id": "通@tōng@H4",
+          "reading": "tōng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通信通道、通路与跨模型迁移映射（ForwardTransport / ChannelBridge）。",
+          "source_hint": "Dao.Core.CrossModelTransfer.ForwardTransport"
+        }
+      ]
+    },
+    {
+      "char": "塞",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "sè",
+        "sài"
+      ],
+      "etymology_h0": "从土从𡨄，《说文》「隔也」；以土填窒孔隙使不得通，边关要隘则读 sài。",
+      "unifying_core": "阻塞流通或主动封口限域（sè），以及地理/边界要隘实体（sài）。",
+      "atlas_position": "04簇阻塞/封口算子（sè）兼多音边关（sài），与「通」「放」对偶。",
+      "senses": [
+        {
+          "id": "塞@sè@H0",
+          "reading": "sè",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "填窒土石以阻隔水流或孔隙。",
+          "source_hint": "《说文·土部》「隔也」"
+        },
+        {
+          "id": "塞@sè@H1#1",
+          "reading": "sè",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "闭塞、壅塞：通道受阻、流量归零之状态。",
+          "source_hint": "《孟子》「邪说诬民，充塞仁义」之结构义"
+        },
+        {
+          "id": "塞@sè@H1#2",
+          "reading": "sè",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "塞之（使动）：主动封堵写/读通路（Restrict / closing）。",
+          "source_hint": "《老子》「塞其兑，闭其门」"
+        },
+        {
+          "id": "塞@sè@H2",
+          "reading": "sè",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "茅塞顿开：以壅塞喻心智未悟之道德-认识修养态。",
+          "source_hint": "《孟子》注与宋明理学家引申",
+          "excludes": "S3 道德修养隐喻。"
+        },
+        {
+          "id": "塞@sài@H1",
+          "reading": "sài",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "边塞、关塞：防御边界上的具体隘口实体。",
+          "source_hint": "《左传》《战国策》"
+        }
+      ]
+    },
+    {
+      "char": "绝",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jué"
+      ],
+      "etymology_h0": "从糸从刀从卩，《说文》「断丝也」；以刀截断连线。",
+      "unifying_core": "关联彻底中断（Sever）或使动切断上游依赖；严辨佛道「绝待/绝对」本体义。",
+      "atlas_position": "04簇上游切断（upstreamCut）原语，与「系」「贯」「通」对偶。",
+      "senses": [
+        {
+          "id": "绝@jué@H0",
+          "reading": "jué",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "刀断丝线之初象。",
+          "source_hint": "《说文·糸部》「断丝也」"
+        },
+        {
+          "id": "绝@jué@H1#1",
+          "reading": "jué",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "断绝、隔绝：两节点间已无任何可达路径之态（Severed）。",
+          "source_hint": "《庄子·秋水》「绝迹」；《论语》「绝粮」"
+        },
+        {
+          "id": "绝@jué@H1#2",
+          "reading": "jué",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "绝之（使动）：主动切断上游因果/供应通道（upstreamCut）。",
+          "source_hint": "《孙子》「绝其粮道」；Dao.Alignment.ShengshengBoundary.upstreamCut"
+        },
+        {
+          "id": "绝@jué@H2",
+          "reading": "jué",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛道「绝待 / 绝尘」：超越一切相对关系之本体绝对。",
+          "source_hint": "魏晋玄学与华严/天台判教",
+          "excludes": "U 层本体绝对，违背有界关系与条件依赖。"
+        },
+        {
+          "id": "绝@jué@H4",
+          "reading": "jué",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "近现代「绝对值 / 绝对化」：数学取非负模长或无条件全称断言之混淆风险。",
+          "source_hint": "现代数学与哲学译词",
+          "excludes": "「绝对值」是代数算子，勿与 H2 「绝待」或全称无条件化混为一谈。"
+        }
+      ]
+    },
+    {
+      "char": "放",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "fàng"
+      ],
+      "etymology_h0": "从攴方声，《说文》「逐也」；驱遣放开使离拘束。",
+      "unifying_core": "解除约束或放开资源/通路，既可恢复自由未来，也可因失守导致越界耗逸。",
+      "atlas_position": "04簇解除约束与资源释放算子，与「塞」「系(jì)」对偶。",
+      "senses": [
+        {
+          "id": "放@fàng@H0",
+          "reading": "fàng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "逐出、纵放使脱离羁绊。",
+          "source_hint": "《说文·攴部》「逐也」"
+        },
+        {
+          "id": "放@fàng@H1",
+          "reading": "fàng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "放开、释放、放行：撤除限制使未来分支重归可达。",
+          "source_hint": "《左传》「放之」；《庄子》"
+        },
+        {
+          "id": "放@fàng@H2",
+          "reading": "fàng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "放逸、放纵、放心：道德自律松弛之贬义评判。",
+          "source_hint": "《孟子》「放心」与佛典「放逸」",
+          "excludes": "S3 道德自律层，不直指物理释放。"
+        },
+        {
+          "id": "放@fàng@H4",
+          "reading": "fàng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "放缩、释放资源与策略放开（跨模型资源控制 / scaling）。",
+          "source_hint": "Dao.Core.CrossModelResourceControl"
+        }
+      ]
+    },
+    {
+      "char": "释",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shì"
+      ],
+      "etymology_h0": "从采睪声，《说文》「解也」；如分拣谷米使其各自散开。",
+      "unifying_core": "解开束缚以履行清偿义务（discharge），或把折叠符号析解为明义（gloss）。",
+      "atlas_position": "04簇履责释放（dueFloor discharge）与训释双线字。",
+      "senses": [
+        {
+          "id": "释@shì@H0",
+          "reading": "shì",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "分拣析散、解开束缚之初象。",
+          "source_hint": "《说文·采部》「解也」"
+        },
+        {
+          "id": "释@shì@H1",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "释放、解除、消解：松开拘束并在截止前完成义务清偿（discharge）。",
+          "source_hint": "《左传》「释之」；Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline"
+        },
+        {
+          "id": "释@shì@H2#1",
+          "reading": "shì",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "注释、训释：借文本语境把古文折叠义析解为可读注疏。",
+          "source_hint": "汉唐经学注疏"
+        },
+        {
+          "id": "释@shì@H2#2",
+          "reading": "shì",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "「释氏」（Śākya 音译简称）及解脱义，专指佛教谱系。",
+          "source_hint": "汉魏佛典音译",
+          "excludes": "音译专名与宗教救度义，严禁混入 S1 释放算子。"
+        },
+        {
+          "id": "释@shì@H4",
+          "reading": "shì",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "语义解释（interpretation）与并发释放锁（release lock）。",
+          "source_hint": "现代逻辑与系统工程"
+        }
+      ]
+    },
+    {
+      "char": "饲",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "sì"
+      ],
+      "etymology_h0": "从食司声，后起字（古作食/飤），按时供食喂养。",
+      "unifying_core": "向系统某通道持续注入资源或输出回注（feedback / 互饲）：满足小增益则稳，逾一则逃。",
+      "atlas_position": "04簇反馈喂养与双通道侵蚀原语（《文4》W1-03 互饲）。",
+      "senses": [
+        {
+          "id": "饲@sì@H0",
+          "reading": "sì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "按期投食喂养畜禽之实操象。",
+          "source_hint": "《说文》新附/古文食部"
+        },
+        {
+          "id": "饲@sì@H1",
+          "reading": "sì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "供给、饲喂：以持续外部或内部输出供养下游承载者。",
+          "source_hint": "先秦至汉代农牧供养用法"
+        },
+        {
+          "id": "饲@sì@H2",
+          "reading": "sì",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "供养、饲育：含维护周期与成本权衡之长期喂养过程。",
+          "source_hint": "汉唐农书与制度"
+        },
+        {
+          "id": "饲@sì@H4",
+          "reading": "sì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "信号回馈与「互饲」代数闭环（feedback / AdapterCell / BurdenDynamics）。",
+          "source_hint": "wen4_canon_05 W1-03 互饲；Dao.Alignment.ShengshengDynamics.BurdenDynamics"
+        }
+      ]
+    },
+    {
+      "char": "稳",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "wěn"
+      ],
+      "etymology_h0": "从禾隐声，《说文》作「蹖」或新附「稳，蹂穀聚也」；谷聚而不倾散。",
+      "unifying_core": "受扰后仍留在存续域或收缩子水平集内（ContractiveSublevel / EoS），而非绝对静止。",
+      "atlas_position": "04簇动态稳定性谓词，连接拟距收缩与多特征值稳定边缘。",
+      "senses": [
+        {
+          "id": "稳@wěn@H0",
+          "reading": "wěn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "禾谷聚敛安稳、不致倾散之象。",
+          "source_hint": "《说文》新附「蹂穀聚也」"
+        },
+        {
+          "id": "稳@wěn@H1#1",
+          "reading": "wěn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "安稳、稳固：扰动下仍维持存续边界不崩之态。",
+          "source_hint": "汉以前罕见，主要承自「安/定」关系义之稳定化抽取"
+        },
+        {
+          "id": "稳@wěn@H1#2",
+          "reading": "wěn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "稳之（使动）：施加阻尼或守卫使动力学收敛回稳定盆地。",
+          "source_hint": "使动用法「稳其局/稳住」之算子义"
+        },
+        {
+          "id": "稳@wěn@H3",
+          "reading": "wěn",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "稳重、沉稳：宋明人物品藻之性情德目。",
+          "source_hint": "宋明语录与人物评骘",
+          "excludes": "S3 道德气质评价，不可混同于动力学稳定性。"
+        },
+        {
+          "id": "稳@wěn@H4",
+          "reading": "wěn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "李雅普诺夫稳定、收缩子水平集与稳定边缘（MultiEosSystem）。",
+          "source_hint": "Dao.Core.Composition.ContractiveSublevel；Dao.Learning.MultiEigenvalueEoS"
+        }
+      ]
+    },
+    {
+      "char": "逸",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "从辵从兔，《说文》「失也」；兔脱网而奔逃。",
+      "unifying_core": "轨迹越出有界存续域或受冲击逃逸，揭示盲隙与存续上限。",
+      "atlas_position": "04簇越界逃逸动力（与「稳」对偶），衔接「可失单元」与冲击地平线。",
+      "senses": [
+        {
+          "id": "逸@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "兔奔脱缚而失之初象。",
+          "source_hint": "《说文·辵部》「失也」"
+        },
+        {
+          "id": "逸@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逃逸、轶出、越界：轨迹脱离原有限域而不可追回。",
+          "source_hint": "《左传》「逸马」；《庄子》「奔逸绝尘」"
+        },
+        {
+          "id": "逸@yì@H2",
+          "reading": "yì",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "隐逸、安逸、逸乐：避世高蹈或贪图安适之价值双面评判。",
+          "source_hint": "汉唐隐士传与儒佛戒律",
+          "excludes": "S3 价值判断，非动力学越界。"
+        },
+        {
+          "id": "逸@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逃逸速度、有限存储逃逸与已落地冲击地平线（landedShockHorizon）。",
+          "source_hint": "Dao.Core.LosableUnit；Dao.Alignment.ShengshengBoundary.landedShockHorizon"
+        }
+      ]
+    },
+    {
+      "char": "系",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "xì",
+        "jì"
+      ],
+      "etymology_h0": "从糸厂声，悬丝垂系以连物；后分化出关系联结（xì）与捆缚系住（jì）两音。",
+      "unifying_core": "多音核心星字：xì 为关系耦合与系统结构（非硬锁），jì 为物理缚住锁定（硬约束）。",
+      "atlas_position": "04簇系统耦合核心与多音预警：xì（耦合系联）vs jì（缚住锁定）。",
+      "senses": [
+        {
+          "id": "系@xì@H0",
+          "reading": "xì",
+          "era": "H0",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "悬丝连缀成串之初象。",
+          "source_hint": "《说文·系部》「絜也」"
+        },
+        {
+          "id": "系@xì@H1",
+          "reading": "xì",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "系联、关系耦合：两体或两变量互有关联但未必锁死。",
+          "source_hint": "《易·系辞》「系辞焉以断其吉凶」",
+          "excludes": "读 xì；切勿与读 jì 的「捆缚锁定」混为一谈。"
+        },
+        {
+          "id": "系@xì@H2",
+          "reading": "xì",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "世系、派系：跨代继受或制度谱系网络。",
+          "source_hint": "汉唐史书谱牒"
+        },
+        {
+          "id": "系@xì@H4",
+          "reading": "xì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "系统、坐标系、边界系统（BoundarySystem）与映射关系。",
+          "source_hint": "Dao.Alignment.ShengshengSkeleton.BoundarySystem"
+        },
+        {
+          "id": "系@jì@H1",
+          "reading": "jì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "缚住、系结、锁定（jì）：以绳索强行固定对象自由度。",
+          "source_hint": "《礼记》及古汉语「系马」「系狱」",
+          "excludes": "硬锁自由度之物理操作，与关系耦合（xì）分属不同槽位与读音。"
+        }
+      ]
+    },
+    {
+      "char": "结",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jié",
+        "jiē"
+      ],
+      "etymology_h0": "从糸吉声，《说文》「缔也」；绳线交叉收紧成纽，植物收拢成实则读 jiē。",
+      "unifying_core": "多处路径或要素相交成节点并收束（jié），或演化收拢凝出果实产物（jiē）。",
+      "atlas_position": "04簇节点/粘结与多音字（jié 结缔/结构 vs jiē 结实/结果）。",
+      "senses": [
+        {
+          "id": "结@jié@H0",
+          "reading": "jié",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "绳线缔结成纽之初象。",
+          "source_hint": "《说文·糸部》「缔也」"
+        },
+        {
+          "id": "结@jié@H1",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "结盟、联结、终结：把多条线合为一纽或收束一段过程。",
+          "source_hint": "《左传》「结信」；《易·系辞》「结绳而治」"
+        },
+        {
+          "id": "结@jié@H2",
+          "reading": "jié",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典「烦恼结」（saṃyojana）与「结业」：心性执缚之宗教范畴。",
+          "source_hint": "汉译佛经《阿含》《唯识》",
+          "excludes": "S3 心性宗教束缚义。"
+        },
+        {
+          "id": "结@jié@H4",
+          "reading": "jié",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "数据结构、图结点、粘结余锥（CompatCocone）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+        },
+        {
+          "id": "结@jiē@H1",
+          "reading": "jiē",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "结实、结果（jiē）：草木凝实产出可见成果。",
+          "source_hint": "《诗经》《礼记》农事用法"
+        }
+      ]
+    },
+    {
+      "char": "解",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jiě",
+        "xiè"
+      ],
+      "etymology_h0": "从角从刀从牛，《说文》「判也」；循骨节纹理以刀分牛。",
+      "unifying_core": "按自然接缝/因子拆分复杂结构（jiě），或松懈松弛、押送转移（xiè）。",
+      "atlas_position": "04簇群因子分解与解析核心多音字（jiě 分解/求解 vs xiè 懈怠/押解）。",
+      "senses": [
+        {
+          "id": "解@jiě@H0",
+          "reading": "jiě",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以刀判分牛角骨节之初象。",
+          "source_hint": "《说文·角部》「判也」"
+        },
+        {
+          "id": "解@jiě@H1",
+          "reading": "jiě",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "分解、解除、析解：循肌理拆解复合体而不伤要害（如庖丁解牛）。",
+          "source_hint": "《庄子·养生主》「解牛」；《老子》「解其纷」"
+        },
+        {
+          "id": "解@jiě@H2#1",
+          "reading": "jiě",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "注解、理解：拆分文义以揭示隐含前提。",
+          "source_hint": "汉唐经学《注》《解》体"
+        },
+        {
+          "id": "解@jiě@H2#2",
+          "reading": "jiě",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛典「解脱」（vimokṣa / mukti）：永离轮回之超验究竟解除。",
+          "source_hint": "汉译佛经《阿含》《般若》",
+          "excludes": "U 层究竟救度义，严禁混同为有限系统中的约束解除。"
+        },
+        {
+          "id": "解@jiě@H4",
+          "reading": "jiě",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "群因子分解、方程求解、解析与构造性综合解。",
+          "source_hint": "Dao.Core.GroupFactorization；Dao.Analysis.Synthesis"
+        },
+        {
+          "id": "解@xiè@H1",
+          "reading": "xiè",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "松解、懈怠（xiè，通「懈」）：张力松弛、守卫松动之态。",
+          "source_hint": "《诗经·大雅》「夙夜匪解」"
+        },
+        {
+          "id": "解@xiè@H2",
+          "reading": "xiè",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "押解、解送（xiè）：制度性押运与移交。",
+          "source_hint": "唐宋官府文书"
+        }
+      ]
+    },
+    {
+      "char": "格",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "gé"
+      ],
+      "etymology_h0": "从木各声，《说文》「木长儿」；由长木框格、阻隔栅栏一路裂变为「来/至」「律格」「格物」与「代数格」。",
+      "unifying_core": "跨时代超级混淆星字！必须严分：H0木框阻隔、H2#1郑玄「格=来」、H2#2律格、H3#1朱熹「格物穷理」、H3#2王阳明「格物正心」、H4代数格/WallTaint。",
+      "atlas_position": "04簇最高风险混淆星字：代数格（HeytingFive/WallTaint）绝不可借格物儒家声望背书。",
+      "senses": [
+        {
+          "id": "格@gé@H0",
+          "reading": "gé",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "长木交叉形成之框格、栅栏与阻隔结构。",
+          "source_hint": "《说文·木部》「木长儿」"
+        },
+        {
+          "id": "格@gé@H1",
+          "reading": "gé",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "至、抵、规矩法式（先秦「格于上下」「有耻且格」）。",
+          "source_hint": "《尚书·尧典》；《论语·为政》"
+        },
+        {
+          "id": "格@gé@H2#1",
+          "reading": "gé",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "郑玄注《大学》「格物」训「格，来也」：物来则知至（随遇而知之感通义）。",
+          "source_hint": "郑玄《礼记注·大学》（东汉）",
+          "excludes": "汉儒「来」训与宋明朱、王二派截然不同，切勿倒读为现代实证科学。"
+        },
+        {
+          "id": "格@gé@H2#2",
+          "reading": "gé",
+          "era": "H2",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "律格、诗格、官制格式：成文规则框架与分类格子。",
+          "source_hint": "唐宋诗格与令格"
+        },
+        {
+          "id": "格@gé@H3#1",
+          "reading": "gé",
+          "era": "H3",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "朱熹「格物穷理」：即物而穷其理，预设天理先在且万物具一太极。",
+          "source_hint": "朱熹《大学章句》补格物致知传（宋明）",
+          "excludes": "S3 理学本体预设，不同于 H2 郑玄「来」与 H4 形式格/实验检验。"
+        },
+        {
+          "id": "格@gé@H3#2",
+          "reading": "gé",
+          "era": "H3",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "王阳明「格物正心」：格者正也，正其心之不正以归于良知。",
+          "source_hint": "王阳明《传习录》《大学问》（明代）",
+          "excludes": "S3 心学道德矫正，与朱熹外物穷理、H4 格代数完全不同层。"
+        },
+        {
+          "id": "格@gé@H4",
+          "reading": "gé",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "代数格（Lattice）、五值海廷格（HeytingFive）及污染传播格（WallTaint）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.HeytingFive；Dao.Core.GroupFactorization"
+        }
+      ]
+    },
+    {
+      "char": "局",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jú"
+      ],
+      "etymology_h0": "从口从尺（《说文》「促也」），一说博弈棋盘；拘限于定格之盘面内。",
+      "unifying_core": "有界盘面或受限视野：区分博弈全局「棋局」（H1）与拓扑/写隔离「局部 Local」（H4）。",
+      "atlas_position": "04簇局部性与局部-全局缝合关键星字；严防「棋局」混为「局部」。",
+      "senses": [
+        {
+          "id": "局@jú@H0",
+          "reading": "jú",
+          "era": "H0",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "拘促、盘曲受限于尺幅内。",
+          "source_hint": "《说文·口部》「促也」"
+        },
+        {
+          "id": "局@jú@H1",
+          "reading": "jú",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "棋局、局促、限域：定规下的一盘完整博弈或受限空间。",
+          "source_hint": "《诗经·小雅》「不敢不局」；先秦博弈「局」"
+        },
+        {
+          "id": "局@jú@H2",
+          "reading": "jú",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "官局、时局、格局：机构编制或宏观政治态势。",
+          "source_hint": "汉唐以降官制与史论"
+        },
+        {
+          "id": "局@jú@H4",
+          "reading": "jú",
+          "era": "H4",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "局部（Local）：整体上的开集邻域、局部贴片或仅依赖单点视野之判断。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CoverChartSection；Dao.Analysis.CommutantDrain",
+          "excludes": "切勿把「局」（局部邻域）与 H1「一盘棋局」（全局）或 H2「官局」混淆。"
+        }
+      ]
+    },
+    {
+      "char": "齐",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qí"
+      ],
+      "etymology_h0": "甲金文象禾麦吐穗上平齐之形，《说文》「禾麦吐穗上平也」。",
+      "unifying_core": "并列等高之齐平（H1）vs 儒道价值齐同（H2）vs 现代跨主体共校准「对齐 Alignment」（H4）。",
+      "atlas_position": "04簇核心警告星字：现代「对齐」绝非强迫抹平差异的「整齐划一」。",
+      "senses": [
+        {
+          "id": "齐@qí@H0",
+          "reading": "qí",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "禾麦抽穗高度平整之初象。",
+          "source_hint": "《说文·齐部》"
+        },
+        {
+          "id": "齐@qí@H1",
+          "reading": "qí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "齐同、并列、均一化：强制拉平或处于同一刻度线；强迫均一可遮蔽异质切片。",
+          "source_hint": "《论语》「见贤思齐」之等高义；《荀子》「齐一」",
+          "excludes": "强制均一化正是 coerciveUniformityBlindsDistinctSlice 所证伪的反例！"
+        },
+        {
+          "id": "齐@qí@H2",
+          "reading": "qí",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "庄子「齐物」消解得丧是非，或儒家「齐家」宗法整肃。",
+          "source_hint": "《庄子·齐物论》；《礼记·大学》",
+          "excludes": "S3 本体/宗法规范义，不可当作现代 AI Alignment。"
+        },
+        {
+          "id": "齐@qí@H4",
+          "reading": "qí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "对齐（Alignment 现代借词）：保留差异前提下之跨主体共镜校准与可修订护栏。",
+          "source_hint": "Dao.Core.IntersubjectiveField；Dao.Alignment.CoAlignment",
+          "excludes": "严防借古「齐一/齐物」偷渡强迫一致或抹杀少数异议。"
+        }
+      ]
+    },
+    {
+      "char": "枢",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "shū"
+      ],
+      "etymology_h0": "从木区声，《说文》「户枢也」；门扇旋转所倚之木轴。",
+      "unifying_core": "不随门扇乱转却维系整个开阖切换之关键支点：最小活单元与跨模型转运枢纽。",
+      "atlas_position": "04簇单元三元组（Unit / ZiCore）与跨模型迁移枢纽载体。",
+      "senses": [
+        {
+          "id": "枢@shū@H0",
+          "reading": "shū",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "门户旋转轴臼之初象。",
+          "source_hint": "《说文·木部》「户枢也」"
+        },
+        {
+          "id": "枢@shū@H1",
+          "reading": "shū",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "枢纽、道枢：居中应接两方变动的最小不失活支点。",
+          "source_hint": "《庄子·齐物论》「枢始得其环中，以应无穷」"
+        },
+        {
+          "id": "枢@shū@H2",
+          "reading": "shū",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "中枢、枢密：制度层面汇集消息与调度命令之核心机关。",
+          "source_hint": "汉唐至宋「枢密院」"
+        },
+        {
+          "id": "枢@shū@H4",
+          "reading": "shū",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "枢纽节点、最小单元核心（ZiCore / AdapterCell / 跨模型迁移支点）。",
+          "source_hint": "Dao.Core.Unit.ZiCore；Dao.Core.LivingUnit；Dao.Core.CrossModelTransfer"
+        }
+      ]
+    }
+  ]
 }
