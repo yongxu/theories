@@ -32,6 +32,12 @@ from .mirror_core import (
     propose_unmapped_edge_candidate,
     verify_sketch_proposals,
 )
+from .m0_draft_bridge import draft_m0_quad
+from .prw_phi import (
+    DEFAULT_PRW_PHI_LEDGER,
+    adjudicate_prw_phi_ledger,
+    format_prw_phi_status_text,
+)
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
 SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
@@ -311,6 +317,44 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["draft_response"],
         },
     },
+    {
+        "name": "mirror_wen_draft",
+        "description": (
+            "Untrusted S2 quad-keyed drafter converting free prose or labeled "
+            "Cover/Token/Prior0/Alt lines into m0-quad-draft/v1 JSON without "
+            "guessing missing fields (explicitly preserves untrusted_source: true)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "Free prose or labeled Cover/Token/Prior0/Alt lines to draft.",
+                },
+            },
+            "required": ["text"],
+        },
+    },
+    {
+        "name": "mirror_prw_phi_status",
+        "description": (
+            "Read-only PRW-Phi adjudication report of a JSONL ledger using exact "
+            "Fraction arithmetic and zero-float validation."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ledger_path": {
+                    "type": "string",
+                    "description": (
+                        "Optional path to PRW-Phi JSONL ledger "
+                        "(defaults to docs/design/nature-of-wen/prw_phi_ledger.jsonl)."
+                    ),
+                },
+            },
+            "required": [],
+        },
+    },
 )
 
 
@@ -464,6 +508,28 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         )
         return _tool_result(rep.format_card(), rep.to_dict())
 
+    if name == "mirror_wen_draft":
+        if "text" not in arguments or not isinstance(arguments["text"], str):
+            raise ValueError("text must be a string")
+        draft = draft_m0_quad(arguments["text"])
+        if draft.get("untrusted_source") is not True:
+            raise ValueError("draft_m0_quad must preserve untrusted_source=True")
+        missing = ", ".join(draft["missing_keys"]) if draft["missing_keys"] else "none"
+        summary = (
+            f"[敞镜 · S2四键草稿] schema={draft['schema']} | "
+            f"untrusted_source=True | ready_for_s1={draft['ready_for_s1']} | "
+            f"missing={missing}"
+        )
+        return _tool_result(summary, draft)
+
+    if name == "mirror_prw_phi_status":
+        raw_ledger = arguments.get("ledger_path")
+        if raw_ledger is not None and not isinstance(raw_ledger, str):
+            raise ValueError("ledger_path must be a string")
+        ledger_path = Path(raw_ledger) if raw_ledger else DEFAULT_PRW_PHI_LEDGER
+        report = adjudicate_prw_phi_ledger(ledger_path)
+        return _tool_result(format_prw_phi_status_text(report), report)
+
     raise KeyError(f"Unknown tool {name!r}")
 
 
@@ -509,7 +575,7 @@ def handle_rpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             return ok(_call_tool(tool_name, arguments))
         except KeyError as exc:
             return err(-32602, str(exc))
-        except (ValueError, TypeError) as exc:
+        except (ValueError, TypeError, FileNotFoundError) as exc:
             return ok(
                 {
                     "content": [{"type": "text", "text": f"Invalid arguments: {exc}"}],

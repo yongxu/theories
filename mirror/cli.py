@@ -31,6 +31,16 @@ from .mirror_core import (
     verify_mirror_golden_vectors,
 )
 from .cards import format_thermometer_card
+from .m0_draft_bridge import draft_m0_quad
+from .prw_phi import (
+    DEFAULT_PRW_PHI_LEDGER,
+    adjudicate_prw_phi_ledger,
+    append_prw_phi_entry,
+    format_prw_phi_status_text,
+    loads_strict_no_float,
+    run_prw_phi_intake,
+    run_prw_phi_intake_from_dict,
+)
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
@@ -270,6 +280,107 @@ def build_parser() -> argparse.ArgumentParser:
         help="Force structured thermometer card text output.",
     )
     p_therm.add_argument("--json", action="store_true", dest="as_json")
+
+    # prw-phi (PRW-Phi lightweight adjudication harness for delta-phi-min)
+    p_prw = sub.add_parser(
+        "prw-phi",
+        help="PRW-Phi lightweight adjudication harness for delta-phi-min.",
+    )
+    prw_sub = p_prw.add_subparsers(dest="prw_command", required=True)
+
+    p_prw_status = prw_sub.add_parser(
+        "status",
+        help="Adjudicate a PRW-Phi JSONL ledger using exact Fraction arithmetic.",
+    )
+    p_prw_status.add_argument(
+        "--ledger",
+        default=str(DEFAULT_PRW_PHI_LEDGER),
+        help="Path to PRW-Phi JSONL ledger.",
+    )
+    p_prw_status.add_argument("--json", action="store_true", dest="as_json")
+
+    p_prw_record = prw_sub.add_parser(
+        "record",
+        help="Append one validated PRW-Phi entry to a JSONL ledger.",
+    )
+    p_prw_record.add_argument(
+        "--ledger",
+        default=str(DEFAULT_PRW_PHI_LEDGER),
+        help="Path to PRW-Phi JSONL ledger.",
+    )
+    p_prw_record.add_argument(
+        "--entry-json",
+        required=True,
+        help="Path to PRW-Phi entry JSON file, or '-' for stdin.",
+    )
+    p_prw_record.add_argument("--json", action="store_true", dest="as_json")
+
+    p_prw_intake = prw_sub.add_parser(
+        "intake",
+        help="Run paired Base-4 vs +delta-phi-min intake and emit an un-timed skeleton.",
+    )
+    p_prw_intake.add_argument(
+        "--spec-json",
+        required=True,
+        help="Path to PRW-Phi intake spec JSON file, or '-' for stdin.",
+    )
+    p_prw_intake.add_argument("--json", action="store_true", dest="as_json")
+
+    # wen (M0 untrusted S2 drafter and external observation refresher)
+    p_wen = sub.add_parser(
+        "wen",
+        help="Wen M0 untrusted S2 drafting and observation refresher commands.",
+    )
+    wen_sub = p_wen.add_subparsers(dest="wen_command", required=True)
+
+    p_wen_draft = wen_sub.add_parser(
+        "draft",
+        help="Convert prose or labeled lines into untrusted S2 m0-quad-draft/v1 JSON.",
+    )
+    p_wen_draft.add_argument(
+        "--text",
+        default=None,
+        help="Draft prose or labeled lines directly on the command line.",
+    )
+    p_wen_draft.add_argument(
+        "--file",
+        default=None,
+        help="Path to UTF-8 draft text file, or '-' to read from stdin.",
+    )
+    p_wen_draft.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit with code 2 when ready_for_s1 is false.",
+    )
+    p_wen_draft.add_argument("--json", action="store_true", dest="as_json")
+
+    p_wen_refresh = wen_sub.add_parser(
+        "refresh",
+        help="Refresh external observation receipts via mirror.m2_refresher.",
+    )
+    p_wen_refresh.add_argument(
+        "--target",
+        required=True,
+        choices=("snow-crab", "tr2-l5", "bridges"),
+        help="Target domain observation to refresh.",
+    )
+    p_wen_refresh.add_argument(
+        "--item-name",
+        default=None,
+        help="Optional item_name override in emitted m0-receipt/v1 JSON.",
+    )
+    p_wen_refresh.add_argument(
+        "--claim-mode",
+        choices=("act_law_split", "real_harm_overclaim"),
+        default="act_law_split",
+        help="Claim mode for tr2-l5 target (default: act_law_split).",
+    )
+    p_wen_refresh.add_argument(
+        "--out",
+        default=None,
+        help="Optional output path to write the refreshed receipt JSON.",
+    )
+    p_wen_refresh.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -614,6 +725,147 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_prw_phi(args: argparse.Namespace) -> int:
+    if args.prw_command == "status":
+        report = adjudicate_prw_phi_ledger(args.ledger)
+        if args.as_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        print(format_prw_phi_status_text(report))
+        return 0
+
+    if args.prw_command == "record":
+        raw_text = (
+            sys.stdin.read()
+            if args.entry_json == "-"
+            else Path(args.entry_json).read_text(encoding="utf-8")
+        )
+        entry_dict = loads_strict_no_float(raw_text)
+        recorded = append_prw_phi_entry(args.ledger, entry_dict)
+        report = adjudicate_prw_phi_ledger(args.ledger)
+        payload = {
+            "recorded_entry": recorded.to_dict(),
+            "ledger_status": report,
+        }
+        if args.as_json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return 0
+        print(
+            f"[PRW-Φ Recorded] unit_id={recorded.unit_id} | "
+            f"timing_verified_human={recorded.timing_verified_human} | "
+            f"verdict={report['verdict']}"
+        )
+        return 0
+
+    if args.prw_command == "intake":
+        if args.spec_json == "-":
+            spec_obj = loads_strict_no_float(sys.stdin.read())
+            result = run_prw_phi_intake_from_dict(spec_obj)
+        else:
+            result = run_prw_phi_intake(args.spec_json)
+        if args.as_json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        ev = result["evaluation"]
+        print(ev["card"])
+        print(
+            f"PRW-Φ Intake: target={ev['target_id']} | "
+            f"unique_block={ev['delta_phi_unique_block']} | "
+            f"human_timing={result['human_timing_status']}"
+        )
+        return 0
+
+    raise ValueError(f"Unknown prw-phi subcommand: {args.prw_command!r}")
+
+
+def _cmd_wen(args: argparse.Namespace) -> int:
+    if args.wen_command == "draft":
+        if args.text is not None and args.file is not None:
+            raise ValueError("Specify at most one of --text or --file")
+        if args.text is not None:
+            raw_text = str(args.text)
+        elif args.file is not None:
+            raw_text = (
+                sys.stdin.read()
+                if args.file == "-"
+                else Path(args.file).read_text(encoding="utf-8")
+            )
+        else:
+            raw_text = "" if sys.stdin.isatty() else sys.stdin.read()
+        draft = draft_m0_quad(raw_text)
+        if args.as_json:
+            print(json.dumps(draft, ensure_ascii=False, indent=2))
+        else:
+            missing = ", ".join(draft["missing_keys"]) if draft["missing_keys"] else "none"
+            print(
+                f"[敞镜 · S2四键草稿] schema={draft['schema']} | "
+                f"untrusted_source={draft['untrusted_source']} | "
+                f"ready_for_s1={draft['ready_for_s1']} | missing={missing}"
+            )
+            for key in ("cover", "token", "prior0", "alt"):
+                print(f"  {key}: {draft[key]}")
+        if args.strict and not draft["ready_for_s1"]:
+            return 2
+        return 0
+
+    if args.wen_command == "refresh":
+        return _cmd_wen_refresh(args)
+
+    raise ValueError(f"Unknown wen subcommand: {args.wen_command!r}")
+
+
+def _cmd_wen_refresh(args: argparse.Namespace) -> int:
+    try:
+        from . import m2_refresher
+    except ImportError as exc:
+        err_payload = {
+            "schema": "wen-refresh-error/v1",
+            "error": "m2_refresher_unavailable",
+            "detail": str(exc),
+        }
+        if args.as_json:
+            print(json.dumps(err_payload, ensure_ascii=False, indent=2))
+        print(f"Error: mirror.m2_refresher is unavailable: {exc}", file=sys.stderr)
+        return 2
+
+    repo_root = Path(__file__).resolve().parent.parent
+    if args.target == "snow-crab":
+        kwargs: dict[str, Any] = {}
+        if args.item_name is not None:
+            kwargs["item_name"] = args.item_name
+        receipt = m2_refresher.refresh_snow_crab_receipt(repo_root, **kwargs)
+    elif args.target == "tr2-l5":
+        kwargs = {"claim_mode": args.claim_mode}
+        if args.item_name is not None:
+            kwargs["item_name"] = args.item_name
+        receipt = m2_refresher.refresh_tr2_l5_receipt(repo_root, **kwargs)
+    elif args.target == "bridges":
+        kwargs = {}
+        if args.item_name is not None:
+            kwargs["item_name"] = args.item_name
+        receipt = m2_refresher.refresh_bridges_ledger_receipt(repo_root, **kwargs)
+    else:
+        raise ValueError(f"Unsupported refresh target: {args.target!r}")
+
+    if args.out is not None:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    if args.as_json:
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+        return 0
+    print(
+        f"[敞镜 · Wen Refresh | {receipt.get('status', 'unknown')}] "
+        f"target={args.target} | item={receipt.get('item_name', '')} | "
+        f"digest={str(receipt.get('digest_hex', ''))[:12]}"
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -640,6 +892,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_audit_claim(args)
         if args.command == "thermometer":
             return _cmd_thermometer(args)
+        if args.command == "prw-phi":
+            return _cmd_prw_phi(args)
+        if args.command == "wen":
+            return _cmd_wen(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
