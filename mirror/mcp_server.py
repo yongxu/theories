@@ -38,7 +38,7 @@ from .prw_phi import (
     adjudicate_prw_phi_ledger,
     format_prw_phi_status_text,
 )
-from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset
+from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
 SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
@@ -378,6 +378,39 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["preset"],
         },
     },
+    {
+        "name": "mirror_wen_cover_check",
+        "description": (
+            "Read-only M3 CoverSite + ScopedCharts check over inline JSON patches and "
+            "optional chart_ops via native wen_m0; fails closed if wen_m0 is unavailable "
+            "and always preserves 验⊭/独⊭ firewalls."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "patches": {
+                    "type": "array",
+                    "description": "Inline list of {start, end, key, value} cover patches.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "start": {"type": "integer", "minimum": 0},
+                            "end": {"type": "integer", "minimum": 0},
+                            "key": {"type": "string"},
+                            "value": {"type": "string"},
+                        },
+                        "required": ["start", "end", "key", "value"],
+                    },
+                },
+                "chart_ops": {
+                    "type": "array",
+                    "description": "Optional inline list of ScopedCharts operations.",
+                    "items": {"type": "object"},
+                },
+            },
+            "required": ["patches"],
+        },
+    },
 )
 
 
@@ -560,6 +593,29 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         repo_root = Path(__file__).resolve().parent.parent
         res = wen_check_preset(preset, repo_root)
         return _tool_result(res["card"], res)
+
+    if name == "mirror_wen_cover_check":
+        patches = arguments.get("patches")
+        if not isinstance(patches, list):
+            raise ValueError("patches must be a list of patch objects")
+        extra_keys = set(arguments.keys()) - {"patches", "chart_ops"}
+        if extra_keys:
+            raise ValueError(f"Unexpected arguments: {sorted(extra_keys)}")
+        spec: dict[str, Any] = {
+            "schema": "m0-cover-check/v1",
+            "patches": patches,
+        }
+        if "chart_ops" in arguments and arguments["chart_ops"] is not None:
+            if not isinstance(arguments["chart_ops"], list):
+                raise ValueError("chart_ops must be a list when provided")
+            spec["chart_ops"] = arguments["chart_ops"]
+        repo_root = Path(__file__).resolve().parent.parent
+        res = wen_cover_check(spec, repo_root=repo_root)
+        summary = (
+            f"[敞镜 · M3 CoverCheck | {res.get('verdict', 'WEI')}] "
+            f"ok={res.get('ok')} | 验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}"
+        )
+        return _tool_result(summary, res)
 
     raise KeyError(f"Unknown tool {name!r}")
 

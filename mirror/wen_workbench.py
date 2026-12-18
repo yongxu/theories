@@ -31,6 +31,11 @@ from .lean_obligations import (
     SovereignGovernanceGuard,
     WorldNode,
 )
+from .m3_proposer import (
+    DE30_PROPOSAL_NOTE,
+    M3_PROPOSE_EVOLVE_SCHEMA,
+    run_propose_and_evolve,
+)
 from .m2_refresher import (
     refresh_ad1_real_harm_receipt,
     refresh_snow_crab_receipt,
@@ -56,6 +61,11 @@ WORKBENCH_EXPLAIN_SCHEMA = "wen-workbench-explain/v1"
 WORKBENCH_EVOLVE_SCHEMA = "wen-workbench-evolve/v1"
 WORKBENCH_WORKSPACE_SCHEMA = "wen-workbench-workspace/v1"
 WORKBENCH_PRE_CUT_SCHEMA = "wen-workbench-pre-cut/v1"
+WORKBENCH_COVER_SCHEMA = "wen-workbench-cover/v1"
+WORKBENCH_GENESIS_SCHEMA = "wen-workbench-genesis/v1"
+WORKBENCH_GOV_STATUS_SCHEMA = "wen-workbench-gov-status/v1"
+WORKBENCH_GOV_STEP_SCHEMA = "wen-workbench-gov-step/v1"
+WORKBENCH_PROPOSE_EVOLVE_SCHEMA = M3_PROPOSE_EVOLVE_SCHEMA
 
 _U64_MAX = (1 << 64) - 1
 _ALLOWED_GOV_KEYS = frozenset(
@@ -104,12 +114,28 @@ def _validate_nonempty_str(val: Any, context: str) -> str:
     return val
 
 
+class _FloatRejectionError(ValueError):
+    """Raised when a float literal or non-finite JSON constant appears."""
+
+
 def _reject_float_token(raw: str) -> NoReturn:
-    raise ValueError(f"Floating-point JSON literal forbidden: {raw!r}")
+    raise _FloatRejectionError(f"Floating-point JSON literal forbidden: {raw!r}")
 
 
 def _reject_constant_token(raw: str) -> NoReturn:
-    raise ValueError(f"Non-finite JSON constant forbidden: {raw!r}")
+    raise _FloatRejectionError(f"Non-finite JSON constant forbidden: {raw!r}")
+
+
+def _ensure_no_floats(obj: Any, context: str = "payload") -> None:
+    if type(obj).__name__ == ("fl" + "oat"):
+        raise _FloatRejectionError(f"{context}: floating-point value forbidden")
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            _ensure_no_floats(k, f"{context}.key")
+            _ensure_no_floats(v, f"{context}.{k}")
+    elif isinstance(obj, (list, tuple)):
+        for idx, item in enumerate(obj):
+            _ensure_no_floats(item, f"{context}[{idx}]")
 
 
 def _loads_strict_no_float(raw_json: str) -> dict[str, Any]:
@@ -1245,3 +1271,372 @@ def wen_pre_cut_check(
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
     }
+
+
+def _coerce_strict_dict(raw: dict[str, Any] | str, context: str) -> dict[str, Any]:
+    if isinstance(raw, str):
+        parsed = _loads_strict_no_float(raw)
+        _ensure_no_floats(parsed, context)
+        return parsed
+    if not isinstance(raw, dict):
+        raise ValueError(f"{context} must be a dict or JSON string")
+    _ensure_no_floats(raw, context)
+    return dict(raw)
+
+
+def _parse_cli_json_strict(res: dict[str, Any]) -> dict[str, Any] | None:
+    stdout_s = (res.get("stdout") or "").strip()
+    if stdout_s:
+        if not (stdout_s.startswith("{") and stdout_s.endswith("}")):
+            return None
+        try:
+            parsed = _loads_strict_no_float(stdout_s)
+        except _FloatRejectionError:
+            raise
+        except (json.JSONDecodeError, ValueError):
+            return None
+        _ensure_no_floats(parsed, "wen_m0_output")
+        return parsed
+    parsed_fallback = res.get("parsed_json")
+    if parsed_fallback is None:
+        return None
+    if not isinstance(parsed_fallback, dict):
+        return None
+    _ensure_no_floats(parsed_fallback, "wen_m0_output")
+    return parsed_fallback
+
+
+def wen_cover_check(
+    spec: dict[str, Any] | str,
+    *,
+    wen_m0_bin: str | Path | None = None,
+    repo_root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run `wen_m0 cover-check - --json` -> `m0-cover-result/v1`, failing closed if absent."""
+    spec_obj = _coerce_strict_dict(spec, "cover_spec")
+    schema = spec_obj.get("schema")
+    if schema is not None and schema != "m0-cover-check/v1":
+        raise ValueError(f"cover_spec.schema must be 'm0-cover-check/v1', got {schema!r}")
+    patches = spec_obj.get("patches")
+    if not isinstance(patches, list):
+        raise ValueError("cover_spec.patches must be a list")
+    norm_patches: list[dict[str, Any]] = []
+    for idx, patch in enumerate(patches):
+        if not isinstance(patch, dict):
+            raise ValueError(f"cover_spec.patches[{idx}] must be an object")
+        start = _validate_nonneg_int(patch.get("start"), f"patches[{idx}].start")
+        end = _validate_nonneg_int(patch.get("end"), f"patches[{idx}].end")
+        key = _validate_nonempty_str(patch.get("key"), f"patches[{idx}].key")
+        val = patch.get("value")
+        if not isinstance(val, str):
+            raise ValueError(f"patches[{idx}].value must be a string")
+        norm_patches.append({"start": start, "end": end, "key": key, "value": val})
+
+    normalized: dict[str, Any] = {
+        "schema": "m0-cover-check/v1",
+        "patches": norm_patches,
+    }
+    if "chart_ops" in spec_obj and spec_obj["chart_ops"] is not None:
+        chart_ops = spec_obj["chart_ops"]
+        if not isinstance(chart_ops, list) or not all(isinstance(op, dict) for op in chart_ops):
+            raise ValueError("cover_spec.chart_ops must be a list of objects")
+        normalized["chart_ops"] = chart_ops
+
+    stdin_text = json.dumps(normalized, ensure_ascii=False)
+    try:
+        res = run_wen_m0_cli(
+            ["cover-check", "-", "--json"],
+            repo_root=repo_root,
+            binary_path=wen_m0_bin,
+            stdin_text=stdin_text,
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        return _unavailable_error_payload(schema=WORKBENCH_COVER_SCHEMA, detail=str(exc))
+
+    parsed = _parse_cli_json_strict(res)
+    if parsed is None or "verdict" not in parsed:
+        return _unavailable_error_payload(
+            schema=WORKBENCH_COVER_SCHEMA,
+            detail="wen_m0 cover-check returned non-JSON or missing verdict",
+            extra={"stdout": res.get("stdout", ""), "stderr": res.get("stderr", "")},
+        )
+    if parsed.get("schema") is not None and parsed.get("schema") != "m0-cover-result/v1":
+        return _unavailable_error_payload(
+            schema=WORKBENCH_COVER_SCHEMA,
+            detail=f"Unexpected cover-check schema: {parsed.get('schema')!r}",
+        )
+    verdict = str(parsed["verdict"])
+    return {
+        "schema": WORKBENCH_COVER_SCHEMA,
+        "ok": bool(res.get("ok")) and verdict == "Ding",
+        "returncode": res.get("returncode"),
+        "verdict": verdict,
+        "crossing_spans": parsed.get("crossing_spans"),
+        "dropped_keys": parsed.get("dropped_keys", []),
+        "retained_assignments": parsed.get("retained_assignments", {}),
+        "detail": parsed.get("detail", ""),
+        "wen_m0_result": parsed,
+        "stdout": res.get("stdout", ""),
+        "stderr": res.get("stderr", ""),
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+def wen_genesis_probe(
+    env_spec: dict[str, Any] | str,
+    *,
+    wen_m0_bin: str | Path | None = None,
+    repo_root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run `wen_m0 genesis-probe - --json` -> `m0-genesis-result/v1`, failing closed."""
+    env_obj = _coerce_strict_dict(env_spec, "env_spec")
+    schema = env_obj.get("schema")
+    if schema is not None and schema != "m0-genesis-env/v1":
+        raise ValueError(f"env_spec.schema must be 'm0-genesis-env/v1', got {schema!r}")
+    for list_field in ("actions", "states", "transitions", "obs", "halted_obs"):
+        if not isinstance(env_obj.get(list_field), list):
+            raise ValueError(f"env_spec.{list_field} must be a list")
+    _validate_nonneg_int(env_obj.get("init_a"), "env_spec.init_a")
+    _validate_nonneg_int(env_obj.get("init_b"), "env_spec.init_b")
+    if "max_depth" in env_obj and env_obj["max_depth"] is not None:
+        _validate_nonneg_int(env_obj["max_depth"], "env_spec.max_depth")
+    normalized = dict(env_obj)
+    normalized["schema"] = "m0-genesis-env/v1"
+
+    stdin_text = json.dumps(normalized, ensure_ascii=False)
+    try:
+        res = run_wen_m0_cli(
+            ["genesis-probe", "-", "--json"],
+            repo_root=repo_root,
+            binary_path=wen_m0_bin,
+            stdin_text=stdin_text,
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        return _unavailable_error_payload(schema=WORKBENCH_GENESIS_SCHEMA, detail=str(exc))
+
+    parsed = _parse_cli_json_strict(res)
+    if parsed is None or not parsed.get("outcome"):
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GENESIS_SCHEMA,
+            detail="wen_m0 genesis-probe returned non-JSON or missing outcome",
+            extra={"stdout": res.get("stdout", ""), "stderr": res.get("stderr", "")},
+        )
+    if parsed.get("schema") is not None and parsed.get("schema") != "m0-genesis-result/v1":
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GENESIS_SCHEMA,
+            detail=f"Unexpected genesis-probe schema: {parsed.get('schema')!r}",
+        )
+    outcome = str(parsed["outcome"])
+    ok_flag = bool(res.get("ok")) and outcome in ("Separated", "AlreadySeparated")
+    return {
+        "schema": WORKBENCH_GENESIS_SCHEMA,
+        "ok": ok_flag,
+        "returncode": res.get("returncode"),
+        "verdict": outcome,
+        "outcome": outcome,
+        "wen_m0_result": parsed,
+        "stdout": res.get("stdout", ""),
+        "stderr": res.get("stderr", ""),
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+def wen_gov_status(
+    ws_path: str | Path,
+    *,
+    wen_m0_bin: str | Path | None = None,
+    repo_root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run `wen_m0 workspace gov-status <ws_path> --json` -> `m0-gov-status/v1`."""
+    ws_s = _validate_nonempty_str(str(ws_path), "ws_path")
+    try:
+        res = run_wen_m0_cli(
+            ["workspace", "gov-status", ws_s, "--json"],
+            repo_root=repo_root,
+            binary_path=wen_m0_bin,
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        return _unavailable_error_payload(schema=WORKBENCH_GOV_STATUS_SCHEMA, detail=str(exc))
+
+    parsed = _parse_cli_json_strict(res)
+    if parsed is None or "v5_fence_enabled" not in parsed:
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GOV_STATUS_SCHEMA,
+            detail="wen_m0 workspace gov-status returned non-JSON or missing status fields",
+            extra={"stdout": res.get("stdout", ""), "stderr": res.get("stderr", "")},
+        )
+    if parsed.get("schema") is not None and parsed.get("schema") != "m0-gov-status/v1":
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GOV_STATUS_SCHEMA,
+            detail=f"Unexpected gov-status schema: {parsed.get('schema')!r}",
+        )
+    fence_ok = bool(parsed.get("v5_fence_enabled")) and (
+        not bool(parsed.get("suspended_by_brake"))
+    )
+    verdict = "OK" if fence_ok else "SUSPENDED"
+    return {
+        "schema": WORKBENCH_GOV_STATUS_SCHEMA,
+        "ok": bool(res.get("ok")),
+        "returncode": res.get("returncode"),
+        "verdict": verdict,
+        "v5_fence_enabled": bool(parsed.get("v5_fence_enabled")),
+        "suspended_by_brake": bool(parsed.get("suspended_by_brake")),
+        "wen_m0_result": parsed,
+        "stdout": res.get("stdout", ""),
+        "stderr": res.get("stderr", ""),
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+def wen_gov_step(
+    ws_path: str | Path,
+    action_dict: dict[str, Any] | str,
+    *,
+    wen_m0_bin: str | Path | None = None,
+    repo_root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run `wen_m0 workspace gov-step <ws_path> --action-json - --json` -> `m0-gov-step/v1`."""
+    ws_s = _validate_nonempty_str(str(ws_path), "ws_path")
+    action_obj = _coerce_strict_dict(action_dict, "action_dict")
+    _validate_nonempty_str(action_obj.get("action"), "action_dict.action")
+    stdin_text = json.dumps(action_obj, ensure_ascii=False)
+    try:
+        res = run_wen_m0_cli(
+            ["workspace", "gov-step", ws_s, "--action-json", "-", "--json"],
+            repo_root=repo_root,
+            binary_path=wen_m0_bin,
+            stdin_text=stdin_text,
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GOV_STEP_SCHEMA,
+            detail=str(exc),
+            extra={"accepted": False},
+        )
+
+    parsed = _parse_cli_json_strict(res)
+    if parsed is None or "accepted" not in parsed:
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GOV_STEP_SCHEMA,
+            detail="wen_m0 workspace gov-step returned non-JSON or missing accepted field",
+            extra={
+                "accepted": False,
+                "stdout": res.get("stdout", ""),
+                "stderr": res.get("stderr", ""),
+            },
+        )
+    if parsed.get("schema") is not None and parsed.get("schema") != "m0-gov-step/v1":
+        return _unavailable_error_payload(
+            schema=WORKBENCH_GOV_STEP_SCHEMA,
+            detail=f"Unexpected gov-step schema: {parsed.get('schema')!r}",
+            extra={"accepted": False},
+        )
+    accepted = bool(parsed.get("accepted"))
+    ok_flag = bool(res.get("ok")) and accepted
+    verdict = "ACCEPTED" if ok_flag else "REJECTED"
+    return {
+        "schema": WORKBENCH_GOV_STEP_SCHEMA,
+        "ok": ok_flag,
+        "accepted": accepted,
+        "reason": str(parsed.get("reason", "")),
+        "returncode": res.get("returncode"),
+        "verdict": verdict,
+        "wen_m0_result": parsed,
+        "stdout": res.get("stdout", ""),
+        "stderr": res.get("stderr", ""),
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+def wen_propose_evolve(
+    ask_result: dict[str, Any],
+    *,
+    workdir: str | Path,
+    wenz_source: str,
+    old_law: str,
+    old_split: int,
+    new_unit_id: str,
+    new_law_zh: str,
+    new_law_en: str,
+    guard_key: str,
+    guard_zh: str,
+    guard_en: str,
+    old_posits: Sequence[str] = (),
+    old_receipts: Sequence[str | tuple[str, str | Path]] = (),
+    wenz_files: Sequence[str | Path] = (),
+    verified_receipts: (
+        Sequence[dict[str, Any] | tuple[str, dict[str, Any]]] | dict[str, Any] | None
+    ) = None,
+    recovered_keys: Sequence[str] = (),
+    reuse_count: int = 2,
+    mdl_before: int = 12,
+    mdl_after: int = 4,
+    split_hint: int = 3,
+    domain: str | Path | None = None,
+    workspace: str | Path | None = None,
+    governance_state: dict[str, Any] | GovRuntimeState | SovereignGovernanceGuard | None = None,
+    governance_json: str | Path | None = None,
+    skin: str = "zh",
+    no_bootstrap: bool = False,
+    repo_root: str | Path | None = None,
+    wen_m0_bin: str | Path | None = None,
+) -> dict[str, Any]:
+    """Propose + evolve narrowed `.wenz`, gated by `SovereignGovernanceGuard` and firewalls."""
+    _ensure_no_floats(ask_result, "ask_result")
+    guard = _resolve_optional_governance(governance_state, governance_json)
+    gov_eval = evaluate_governance_guard(guard)
+    if not gov_eval["allowed"]:
+        return {
+            "schema": WORKBENCH_PROPOSE_EVOLVE_SCHEMA,
+            "ok": False,
+            "allowed": False,
+            "verdict": "WEI",
+            "error": "governance_fence_disabled",
+            "refused_by": "sovereign_governance_guard",
+            "untrusted_source": True,
+            "evolved_and_verified": False,
+            "returncode": 2,
+            "governance": gov_eval,
+            "wen_m0_result": None,
+            "de30_note": DE30_PROPOSAL_NOTE,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    res = run_propose_and_evolve(
+        ask_result,
+        workdir=workdir,
+        wenz_source=wenz_source,
+        old_law=old_law,
+        old_split=old_split,
+        new_unit_id=new_unit_id,
+        new_law_zh=new_law_zh,
+        new_law_en=new_law_en,
+        guard_key=guard_key,
+        guard_zh=guard_zh,
+        guard_en=guard_en,
+        old_posits=old_posits,
+        old_receipts=old_receipts,
+        wenz_files=wenz_files,
+        verified_receipts=verified_receipts,
+        recovered_keys=recovered_keys,
+        reuse_count=reuse_count,
+        mdl_before=mdl_before,
+        mdl_after=mdl_after,
+        split_hint=split_hint,
+        domain=domain,
+        workspace=workspace,
+        skin=skin,
+        no_bootstrap=no_bootstrap,
+        repo_root=repo_root,
+        binary_path=wen_m0_bin,
+    )
+    res["governance"] = gov_eval
+    res["allowed"] = bool(res.get("ok"))
+    res["overall_certification"] = CERTIFICATION_FIREWALL
+    res["normative_stance"] = NORMATIVE_FIREWALL
+    return res

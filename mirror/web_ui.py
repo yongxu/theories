@@ -27,7 +27,11 @@ from .mirror_core import (
     reflect_with_provider,
 )
 from .prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
-from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset
+from .wen_workbench import (
+    VALID_WORKBENCH_PRESETS,
+    wen_check_preset,
+    wen_cover_check,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost"})
@@ -170,7 +174,7 @@ main {{
 .full-pane {{ grid-column: 1 / -1; }}
 .subgrid {{
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }}
 .subcard {{
@@ -420,6 +424,25 @@ footer {{
         <div id="prwStatusBar" class="status-bar"></div>
         <pre id="prwStatusOut" class="wen-pre">Loading PRW-Φ ledger status...</pre>
       </div>
+
+      <div class="subcard" id="wenM3CoverCard">
+        <h3>4) M3 CoverSite &amp; Governance · 覆域与治理门槛</h3>
+        <div class="muted">
+          Inline CoverSite/ScopedCharts check + SovereignGovernanceGuard (127.0.0.1 only).
+        </div>
+        <textarea
+          id="wenCoverInput"
+          aria-label="Cover check JSON"
+        >{{"patches": [{{"start": 0, "end": 2, "key": "scope", "value": "ok"}}],
+"chart_ops": []}}</textarea>
+        <div class="controls">
+          <button type="button" id="btnWenCoverCheck" class="primary">
+            CoverCheck · 覆域核验
+          </button>
+        </div>
+        <div id="wenCoverStatus" class="status-bar"></div>
+        <pre id="wenCoverOut" class="wen-pre">Awaiting inline patches / chart_ops.</pre>
+      </div>
     </div>
   </section>
 </main>
@@ -643,6 +666,10 @@ footer {{
   const btnPrwRefresh = document.getElementById("btnPrwRefresh");
   const prwStatusBar = document.getElementById("prwStatusBar");
   const prwStatusOut = document.getElementById("prwStatusOut");
+  const wenCoverInput = document.getElementById("wenCoverInput");
+  const btnWenCoverCheck = document.getElementById("btnWenCoverCheck");
+  const wenCoverStatus = document.getElementById("wenCoverStatus");
+  const wenCoverOut = document.getElementById("wenCoverOut");
 
   async function runWenPreset() {{
     clearEl(wenPresetStatus);
@@ -726,6 +753,39 @@ footer {{
   }});
   btnWenDraft.addEventListener("click", runWenDraft);
   btnPrwRefresh.addEventListener("click", refreshPrwPhiStatus);
+
+  async function runWenCoverCheck() {{
+    clearEl(wenCoverStatus);
+    let bodyObj;
+    try {{
+      bodyObj = JSON.parse(wenCoverInput.value);
+    }} catch (err) {{
+      wenCoverStatus.appendChild(makePill("ERROR", "OBSTRUCTED"));
+      wenCoverOut.textContent = "Invalid JSON: " + String(err);
+      return;
+    }}
+    try {{
+      const res = await fetch("/api/wen/cover-check", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify(bodyObj)
+      }});
+      const data = await res.json();
+      if (!res.ok) {{
+        wenCoverStatus.appendChild(makePill("ERROR", "OBSTRUCTED"));
+        wenCoverOut.textContent = data.error || "Cover check failed";
+        return;
+      }}
+      const v = data.verdict || "WEI";
+      const cls = v === "Ding" ? "GROUNDED" : (v === "Que" ? "OPEN_LOCUS" : "OBSTRUCTED");
+      wenCoverStatus.appendChild(makePill(v, cls));
+      wenCoverStatus.appendChild(makePill("ok=" + String(Boolean(data.ok)), cls));
+      wenCoverOut.textContent = JSON.stringify(data, null, 2);
+    }} catch (err) {{
+      wenCoverOut.textContent = String(err);
+    }}
+  }}
+  btnWenCoverCheck.addEventListener("click", runWenCoverCheck);
 
   loadScenario(SCENARIOS[0].scenario_id);
   refreshPrwPhiStatus();
@@ -817,6 +877,7 @@ def make_handler(
                 "/api/check-action",
                 "/api/wen/draft",
                 "/api/wen/check",
+                "/api/wen/cover-check",
             ):
                 self._send_json(404, {"error": "Not found"})
                 return
@@ -851,6 +912,33 @@ def make_handler(
                     )
                     return
                 self._send_json(200, wen_check_preset(preset, REPO_ROOT))
+                return
+
+            if path == "/api/wen/cover-check":
+                extra = set(data.keys()) - {"patches", "chart_ops"}
+                if extra or "patches" not in data:
+                    self._send_json(
+                        400,
+                        {
+                            "error": (
+                                "Invalid cover-check request; expected inline "
+                                "'patches' and optional 'chart_ops' only"
+                            )
+                        },
+                    )
+                    return
+                spec_payload: dict[str, Any] = {
+                    "schema": "m0-cover-check/v1",
+                    "patches": data["patches"],
+                }
+                if "chart_ops" in data and data["chart_ops"] is not None:
+                    spec_payload["chart_ops"] = data["chart_ops"]
+                try:
+                    out = wen_cover_check(spec_payload, repo_root=REPO_ROOT)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                self._send_json(200, out)
                 return
 
             if path == "/api/check-action":

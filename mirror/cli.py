@@ -492,6 +492,76 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_wen_pre.add_argument("--json", action="store_true", dest="as_json")
 
+    p_wen_cover = wen_sub.add_parser(
+        "cover-check", help="Run wen_m0 cover-check on m0-cover-check/v1 JSON."
+    )
+    p_wen_cover.add_argument(
+        "--spec-json", required=True, help="Path to cover-check JSON, or '-' for stdin."
+    )
+    p_wen_cover.add_argument("--json", action="store_true", dest="as_json")
+
+    p_wen_gen = wen_sub.add_parser(
+        "genesis-probe", help="Run wen_m0 genesis-probe on m0-genesis-env/v1 JSON."
+    )
+    p_wen_gen.add_argument(
+        "--env-json", required=True, help="Path to genesis-env JSON, or '-' for stdin."
+    )
+    p_wen_gen.add_argument("--json", action="store_true", dest="as_json")
+
+    p_wen_gs = wen_sub.add_parser(
+        "gov-status", help="Inspect workspace SovereignGovernance status via wen_m0."
+    )
+    p_wen_gs.add_argument("ws_path", help="Path to m0-workspace/v1 JSON.")
+    p_wen_gs.add_argument("--json", action="store_true", dest="as_json")
+
+    p_wen_gstep = wen_sub.add_parser(
+        "gov-step", help="Apply one m0-governance/v1 action to workspace via wen_m0."
+    )
+    p_wen_gstep.add_argument("ws_path", help="Path to m0-workspace/v1 JSON.")
+    p_wen_gstep.add_argument(
+        "--action-json", required=True, help="Path to action JSON, or '-' for stdin."
+    )
+    p_wen_gstep.add_argument("--json", action="store_true", dest="as_json")
+
+    p_wen_pe = wen_sub.add_parser(
+        "propose-evolve",
+        help="Propose narrowed S2 .wenz after ReopenedQue and run wen_m0 evolve.",
+    )
+    p_wen_pe.add_argument(
+        "--ask-json", required=True, help="Path to ask_result JSON, or '-' for stdin."
+    )
+    p_wen_pe.add_argument("--wenz", required=True, help="Original .wenz source file.")
+    p_wen_pe.add_argument("--workdir", required=True, help="Output dir for .wenz & proposal.")
+    p_wen_pe.add_argument("--old-law", required=True, help="Superseded law name.")
+    p_wen_pe.add_argument("--old-split", required=True, type=int, help="Old split index.")
+    p_wen_pe.add_argument("--posit", action="append", default=[], help="Old posit name.")
+    p_wen_pe.add_argument(
+        "--receipt", action="append", default=[], help="Old receipt item=path."
+    )
+    p_wen_pe.add_argument("--new-unit-id", required=True, help="New unit ID.")
+    p_wen_pe.add_argument("--new-law-zh", required=True, help="New law Chinese name.")
+    p_wen_pe.add_argument("--new-law-en", required=True, help="New law English name.")
+    p_wen_pe.add_argument("--guard-key", required=True, help="Narrowed guard key.")
+    p_wen_pe.add_argument("--guard-zh", required=True, help="Guard predicate Chinese name.")
+    p_wen_pe.add_argument("--guard-en", required=True, help="Guard predicate English name.")
+    p_wen_pe.add_argument(
+        "--verified-receipt",
+        action="append",
+        default=[],
+        help="Verified receipt for new posit as item=path (repeatable).",
+    )
+    p_wen_pe.add_argument("--recovered-key", action="append", default=[])
+    p_wen_pe.add_argument("--reuse-count", type=int, default=2)
+    p_wen_pe.add_argument("--mdl-before", type=int, default=12)
+    p_wen_pe.add_argument("--mdl-after", type=int, default=4)
+    p_wen_pe.add_argument("--split-hint", type=int, default=3)
+    p_wen_pe.add_argument("--domain", default=None)
+    p_wen_pe.add_argument("--workspace", default=None)
+    p_wen_pe.add_argument("--governance-json", default=None)
+    p_wen_pe.add_argument("--skin", choices=("zh", "en"), default="zh")
+    p_wen_pe.add_argument("--no-bootstrap", action="store_true")
+    p_wen_pe.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
 
 
@@ -921,7 +991,19 @@ def _cmd_wen(args: argparse.Namespace) -> int:
     if args.wen_command == "refresh":
         return _cmd_wen_refresh(args)
 
-    if args.wen_command in ("check", "ask", "explain", "evolve", "workspace", "pre-cut"):
+    if args.wen_command in (
+        "check",
+        "ask",
+        "explain",
+        "evolve",
+        "workspace",
+        "pre-cut",
+        "cover-check",
+        "genesis-probe",
+        "gov-status",
+        "gov-step",
+        "propose-evolve",
+    ):
         return _cmd_wen_workbench(args)
 
     raise ValueError(f"Unknown wen subcommand: {args.wen_command!r}")
@@ -1050,6 +1132,142 @@ def _cmd_wen_workbench(args: argparse.Namespace) -> int:
             if res.get("stderr"):
                 print(res["stderr"].rstrip(), file=sys.stderr)
         return 0 if res.get("allowed") else 2
+
+    if args.wen_command == "cover-check":
+        raw_text = (
+            sys.stdin.read()
+            if args.spec_json == "-"
+            else Path(args.spec_json).read_text(encoding="utf-8")
+        )
+        spec_obj = loads_strict_no_float(raw_text)
+        res = wb.wen_cover_check(spec_obj, repo_root=repo_root)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"[敞镜 · CoverCheck | {res['verdict']}] "
+                f"ok={res['ok']} | crossing_spans={res.get('crossing_spans')}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        if res.get("ok"):
+            return 0
+        return 2 if res.get("returncode") is None else int(res["returncode"])
+
+    if args.wen_command == "genesis-probe":
+        raw_text = (
+            sys.stdin.read()
+            if args.env_json == "-"
+            else Path(args.env_json).read_text(encoding="utf-8")
+        )
+        env_obj = loads_strict_no_float(raw_text)
+        res = wb.wen_genesis_probe(env_obj, repo_root=repo_root)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            inner = res.get("wen_m0_result") or {}
+            print(
+                f"[敞镜 · GenesisProbe | {res['verdict']}] "
+                f"ok={res['ok']} | probe_word={inner.get('probe_word', [])}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        if res.get("ok"):
+            return 0
+        return 2 if res.get("returncode") is None else int(res["returncode"])
+
+    if args.wen_command == "gov-status":
+        res = wb.wen_gov_status(args.ws_path, repo_root=repo_root)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"[敞镜 · GovStatus | {res['verdict']}] "
+                f"v5_fence_enabled={res.get('v5_fence_enabled')} | "
+                f"suspended={res.get('suspended_by_brake')}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        if res.get("ok"):
+            return 0
+        return 2 if res.get("returncode") is None else int(res["returncode"])
+
+    if args.wen_command == "gov-step":
+        raw_text = (
+            sys.stdin.read()
+            if args.action_json == "-"
+            else Path(args.action_json).read_text(encoding="utf-8")
+        )
+        action_obj = loads_strict_no_float(raw_text)
+        res = wb.wen_gov_step(args.ws_path, action_obj, repo_root=repo_root)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"[敞镜 · GovStep | {res['verdict']}] "
+                f"accepted={res.get('accepted')} | reason={res.get('reason', '')}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        if res.get("ok"):
+            return 0
+        return 2 if res.get("returncode") is None else int(res["returncode"])
+
+    if args.wen_command == "propose-evolve":
+        ask_raw = (
+            sys.stdin.read()
+            if args.ask_json == "-"
+            else Path(args.ask_json).read_text(encoding="utf-8")
+        )
+        ask_obj = loads_strict_no_float(ask_raw)
+        wenz_src = Path(args.wenz).read_text(encoding="utf-8")
+        ver_receipts: list[dict[str, Any]] = []
+        for entry in args.verified_receipt:
+            item_s, sep, r_path = str(entry).partition("=")
+            if sep != "=" or not item_s.strip() or not r_path.strip():
+                raise ValueError(
+                    f"--verified-receipt must be '<item>=<path>', got {entry!r}"
+                )
+            rec_obj = loads_strict_no_float(Path(r_path).read_text(encoding="utf-8"))
+            ver_receipts.append({"item_name": item_s, "receipt": rec_obj})
+        res = wb.wen_propose_evolve(
+            ask_obj,
+            workdir=args.workdir,
+            wenz_source=wenz_src,
+            old_law=args.old_law,
+            old_split=args.old_split,
+            old_posits=args.posit,
+            old_receipts=args.receipt,
+            wenz_files=[args.wenz] if args.workspace is None else (),
+            new_unit_id=args.new_unit_id,
+            new_law_zh=args.new_law_zh,
+            new_law_en=args.new_law_en,
+            guard_key=args.guard_key,
+            guard_zh=args.guard_zh,
+            guard_en=args.guard_en,
+            verified_receipts=ver_receipts,
+            recovered_keys=args.recovered_key,
+            reuse_count=args.reuse_count,
+            mdl_before=args.mdl_before,
+            mdl_after=args.mdl_after,
+            split_hint=args.split_hint,
+            domain=args.domain,
+            workspace=args.workspace,
+            governance_json=args.governance_json,
+            skin=args.skin,
+            no_bootstrap=bool(args.no_bootstrap),
+            repo_root=repo_root,
+        )
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"[敞镜 · ProposeEvolve | {res['verdict']}] "
+                f"ok={res.get('ok')} | untrusted_source={res.get('untrusted_source')}"
+            )
+            if res.get("stderr"):
+                print(res["stderr"].rstrip(), file=sys.stderr)
+        return 0 if res.get("ok") else 2
 
     raise ValueError(f"Unknown wen subcommand: {args.wen_command!r}")
 
