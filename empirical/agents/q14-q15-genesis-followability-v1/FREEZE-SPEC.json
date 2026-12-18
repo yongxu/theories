@@ -1,0 +1,13 @@
+{
+  "live_ledger_required_bytes": 0,
+  "live_ledger_required_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "local_files_sha256": {
+    "LIVE_LLM_HARNESS_SPEC.json": "9376ffefea1dacce79737c90fbd93afd9d77257daf23b212d5b88eac157c25d2",
+    "PROTOCOL.md": "7f92bddc4e81265ba56226d972b6a6b07e96a746780fab50c9926172ff74344a",
+    "live_runs_ledger.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run_q14_q15_suite.py": "c185daa6f7b19ffaaee54c5d10294accf043dd916fa996fb9cbd945571f78e6e"
+  },
+  "report_relpath": "results/q14_q15_v1_report.json",
+  "report_sha256": "28202cff8d1e884f13554333dfdaef3e1d3974b3ea6e26f06c5a6fde0a140116",
+  "schema": "Q14-Q15-GENESIS-FOLLOWABILITY-V1-FREEZE-SPEC"
+}

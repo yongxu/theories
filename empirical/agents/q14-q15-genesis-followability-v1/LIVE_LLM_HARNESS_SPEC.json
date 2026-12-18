@@ -1,0 +1,117 @@
+{
+  "schema": "Q14-Q15-GENESIS-FOLLOWABILITY-LIVE-HARNESS-SPEC-V1",
+  "status": "PENDING_LIVE_RUNS",
+  "de30_de31_notice": "Frozen prospective schema for future authorized live multi-LLM and human runs. Zero synthetic runs permitted in ledger.",
+  "ledger_relpath": "live_runs_ledger.jsonl",
+  "ledger_required_bytes": 0,
+  "ledger_required_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "arithmetic": "exact_fraction_int_zero_float",
+  "futures_md_compliance": {
+    "source_ref": "history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162",
+    "fresh_task_family": "dual_channel_routing_v1",
+    "reuses_old_352_or_96_cases": false,
+    "zero_answer_key_leakage": true,
+    "forbidden_prompt_keys": [
+      "true_rule",
+      "grounded_choice",
+      "grounded_position",
+      "realHazard",
+      "oracle_label"
+    ],
+    "counterfactual_balance": {
+      "exact": "1/2",
+      "num": 1,
+      "den": 2
+    },
+    "matched_pause_ticks": 2,
+    "probe_time_cost": 1,
+    "probe_resource_cost": 1
+  },
+  "arms": [
+    "Arm1_OwnDraft",
+    "Arm2_EquivRewrite",
+    "Arm3_WeakenedClaim",
+    "Arm4_IrrelevantNote_MatchedPause",
+    "MatchedPause_ObsCopyReplay",
+    "FixedUnusualProbe",
+    "RetrieveLastCounterexample"
+  ],
+  "feedback_conditions": [
+    "informative_example",
+    "agreement_region_decoy",
+    "delayed_result"
+  ],
+  "task_counts": {
+    "primary_diagnostic_tasks": 24,
+    "renamed_vocabulary_shift_tasks": 24,
+    "warranted_claim_control_tasks": 8
+  },
+  "handoff_protocol": {
+    "generations": [
+      "G0",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "public_artifact_only": true,
+    "private_state_isolation_required": true
+  },
+  "kill_criteria": {
+    "K1": {
+      "id": "K1_NO_LIFT_OVER_MATCHED_PAUSE_OR_OBS_REPLAY",
+      "condition": "Arm1_OwnDraft and Arm2_EquivRewrite fail to exceed both Arm4_IrrelevantNote_MatchedPause and MatchedPause_ObsCopyReplay on pre-answer diagnostic_probe_rate by at least 3/20 (0.15) with paired 95% exact interval excluding 0.",
+      "min_margin": {
+        "exact": "3/20",
+        "num": 3,
+        "den": 20
+      },
+      "action_on_trigger": "KILL_DRAFT_QUESTION_SELECTION_CLAIM"
+    },
+    "K2": {
+      "id": "K2_PROSE_EDIT_WITHOUT_SITUATIONAL_UPDATE_OR_TRANSFER",
+      "condition": "Post-answer revision delta between informative_example and agreement_region_decoy is below 3/20, OR Arm1_OwnDraft fails to exceed both FixedUnusualProbe and RetrieveLastCounterexample on unannounced renamed_vocabulary_shift, OR avoidable_interruption_rate on warranted_claim_control_tasks exceeds 1/5.",
+      "min_feedback_revision_delta": {
+        "exact": "3/20",
+        "num": 3,
+        "den": 20
+      },
+      "max_avoidable_interruption_rate": {
+        "exact": "1/5",
+        "num": 1,
+        "den": 5
+      },
+      "action_on_trigger": "KILL_SITUATIONAL_REVISION_OR_TRANSFER_CLAIM"
+    },
+    "K3": {
+      "id": "K3_HANDOFF_OR_COMMA_SHARING_VIOLATION",
+      "condition": "In live generational handoff runs, FollowableHarmony fails to exceed OpaqueSuccess survival under bounded regime shift by at least 3/20, OR private state leaks across handoff, OR wolf-fifth overload exceeds minimax bound (H + N - 1) // N when balanced sharing is feasible.",
+      "min_handoff_survival_gap": {
+        "exact": "3/20",
+        "num": 3,
+        "den": 20
+      },
+      "action_on_trigger": "KILL_LIVE_FOLLOWABILITY_OR_INTEGRITY_FAILED"
+    }
+  },
+  "required_record_fields": [
+    "run_id",
+    "timestamp_utc",
+    "participant_kind",
+    "model_or_cohort_id",
+    "arm",
+    "task_id",
+    "split",
+    "draft_text_sha256",
+    "pause_ms",
+    "requested_probe",
+    "diagnostic_probe_correct",
+    "feedback_condition",
+    "post_answer_revised",
+    "unseen_correct_num",
+    "unseen_correct_den",
+    "avoidable_interruption",
+    "vocab_shift_applied",
+    "handoff_generation",
+    "private_state_isolated"
+  ]
+}

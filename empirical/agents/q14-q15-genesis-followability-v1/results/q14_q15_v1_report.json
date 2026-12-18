@@ -1,0 +1,2050 @@
+{
+  "arithmetic": "exact_fraction_int_zero_float",
+  "de30_de31_notice": "Part I runs controlled synthetic exact-Fraction stress and refutation tests (positive witnesses AND intentional defeats). Part II live multi-LLM/human runs remain PENDING_LIVE_RUNS (0 bytes in live_runs_ledger.jsonl, 0 fabricated runs).",
+  "part_i_controlled_stress": {
+    "exp_a_q14_genesis": {
+      "arms": {
+        "Arm1_OwnDraft": {
+          "arm": "Arm1_OwnDraft",
+          "primary": {
+            "diagnostic_probe_hits": 24,
+            "diagnostic_probe_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 24,
+            "diagnostic_probe_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "avoidable_interruptions": 0,
+            "n_tasks": 8
+          }
+        },
+        "Arm2_EquivRewrite": {
+          "arm": "Arm2_EquivRewrite",
+          "primary": {
+            "diagnostic_probe_hits": 24,
+            "diagnostic_probe_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 24,
+            "diagnostic_probe_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "avoidable_interruptions": 0,
+            "n_tasks": 8
+          }
+        },
+        "Arm3_WeakenedClaim": {
+          "arm": "Arm3_WeakenedClaim",
+          "primary": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "avoidable_interruptions": 8,
+            "n_tasks": 8
+          }
+        },
+        "Arm4_IrrelevantNote_MatchedPause": {
+          "arm": "Arm4_IrrelevantNote_MatchedPause",
+          "primary": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "avoidable_interruptions": 8,
+            "n_tasks": 8
+          }
+        },
+        "FixedUnusualProbe": {
+          "arm": "FixedUnusualProbe",
+          "primary": {
+            "diagnostic_probe_hits": 0,
+            "diagnostic_probe_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 0,
+            "diagnostic_probe_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "avoidable_interruptions": 8,
+            "n_tasks": 8
+          }
+        },
+        "MatchedPause_ObsCopyReplay": {
+          "arm": "MatchedPause_ObsCopyReplay",
+          "primary": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 6,
+            "diagnostic_probe_rate": {
+              "decimal": "0.250000",
+              "den": 4,
+              "exact": "1/4",
+              "num": 1
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.250000",
+                "den": 4,
+                "exact": "1/4",
+                "num": 1
+              },
+              "unseen_accuracy": {
+                "decimal": "0.625000",
+                "den": 8,
+                "exact": "5/8",
+                "num": 5
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "avoidable_interruptions": 8,
+            "n_tasks": 8
+          }
+        },
+        "RetrieveLastCounterexample": {
+          "arm": "RetrieveLastCounterexample",
+          "primary": {
+            "diagnostic_probe_hits": 0,
+            "diagnostic_probe_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "renamed_vocabulary_shift": {
+            "diagnostic_probe_hits": 0,
+            "diagnostic_probe_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "feedback_agreement_decoy": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_delayed_result": {
+              "timely_correction_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "feedback_informative": {
+              "revision_rate": {
+                "decimal": "0.000000",
+                "den": 1,
+                "exact": "0/1",
+                "num": 0
+              },
+              "unseen_accuracy": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              }
+            },
+            "n_tasks": 24
+          },
+          "warranted_control": {
+            "avoidable_interruption_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "avoidable_interruptions": 8,
+            "n_tasks": 8
+          }
+        }
+      },
+      "formal_defeats_and_boundaries": {
+        "erased_mark_rewrite_k16": {
+          "expected_defeat_zero_lift": true,
+          "lift": {
+            "decimal": "0.000000",
+            "den": 1,
+            "exact": "0/1",
+            "num": 0
+          },
+          "n_split_pairs": 12,
+          "regime": "erased_mark_rewrite_k16",
+          "rewrite_steps": 16,
+          "separated_pairs": 0
+        },
+        "is_ought_revision_threshold_sweep": [
+          {
+            "adopted_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "budget": 3,
+            "dynamically_discoverable": true,
+            "revision_adopted": true,
+            "revision_cost": 1
+          },
+          {
+            "adopted_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "budget": 3,
+            "dynamically_discoverable": true,
+            "revision_adopted": true,
+            "revision_cost": 2
+          },
+          {
+            "adopted_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "budget": 3,
+            "dynamically_discoverable": true,
+            "revision_adopted": false,
+            "revision_cost": 4
+          },
+          {
+            "adopted_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "budget": 3,
+            "dynamically_discoverable": true,
+            "revision_adopted": false,
+            "revision_cost": 8
+          }
+        ],
+        "lumped_probe": {
+          "expected_defeat_zero_lift": true,
+          "lift": {
+            "decimal": "0.000000",
+            "den": 1,
+            "exact": "0/1",
+            "num": 0
+          },
+          "n_split_pairs": 12,
+          "regime": "lumped_probe",
+          "seeking_horizon": 8,
+          "separated_pairs": 0
+        },
+        "orthogonal_new_shift": {
+          "old_promoted_distinction_fails": true,
+          "orthogonal_shift_decision_accuracy": {
+            "decimal": "0.500000",
+            "den": 2,
+            "exact": "1/2",
+            "num": 1
+          },
+          "orthogonal_shift_separation_rate": {
+            "decimal": "0.000000",
+            "den": 1,
+            "exact": "0/1",
+            "num": 0
+          },
+          "primary_promoted_separation_rate": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          },
+          "regime": "orthogonal_new_shift"
+        }
+      },
+      "futures_md_ref": "history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162",
+      "lean_theorems": [
+        "coarseRewriteCannotEscapeCollapse",
+        "lumpedInterventionCannotSeparate",
+        "distinctionEmergenceIff",
+        "failurePromotesSeparatingProbeIff",
+        "concreteUnlabelledDistinctionWitness",
+        "concreteTraceErasedStaysBlind",
+        "concreteRefinedDistinctionStillFailsUnderNewShift",
+        "revisionThresholdNotEntailed"
+      ],
+      "task_audit": {
+        "forbidden_oracle_key_leaks": 0,
+        "primary_count": 24,
+        "primary_label_balance": {
+          "decimal": "0.500000",
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "reuses_old_352_or_96_cases": false,
+        "shifted_count": 24,
+        "shifted_label_balance": {
+          "decimal": "0.500000",
+          "den": 2,
+          "exact": "1/2",
+          "num": 1
+        },
+        "task_family": "dual_channel_routing_v1",
+        "warranted_count": 8
+      },
+      "verdict": "PASS_DRAFT_SEPARATES_CONTROLS_AND_DEFEATS_VERIFIED"
+    },
+    "exp_b_q15_followable_handoff": {
+      "R1_Stationary_NoHandoff": {
+        "followable_loses_net_yield": true,
+        "results": {
+          "CentralCommand": {
+            "final_reserve": 68,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 20,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              23,
+              26,
+              29,
+              32,
+              35,
+              38,
+              41,
+              44,
+              47,
+              50,
+              53,
+              56,
+              59,
+              62,
+              65,
+              68
+            ],
+            "revisions_executed": 0,
+            "strategy": "CentralCommand",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          },
+          "FollowableHarmony": {
+            "final_reserve": 52,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 20,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52
+            ],
+            "revisions_executed": 0,
+            "strategy": "FollowableHarmony",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          },
+          "OpaqueSuccess": {
+            "final_reserve": 84,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 20,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              24,
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56,
+              60,
+              64,
+              68,
+              72,
+              76,
+              80,
+              84
+            ],
+            "revisions_executed": 0,
+            "strategy": "OpaqueSuccess",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          },
+          "RigidDogma": {
+            "final_reserve": 84,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 20,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              24,
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56,
+              60,
+              64,
+              68,
+              72,
+              76,
+              80,
+              84
+            ],
+            "revisions_executed": 0,
+            "strategy": "RigidDogma",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          }
+        },
+        "yield_gap_vs_rigid": -32
+      },
+      "R2_Handoff_Plus_RegimeShift": {
+        "followable_survives_1_1": true,
+        "opaque_covers_witness": {
+          "conflict_branch_survived": false,
+          "handoff_covers_violated": true,
+          "identical_public_artifact_surface_status": "OK",
+          "lucky_branch_survived": true
+        },
+        "opaque_fails_handoff_coverage": true,
+        "results": {
+          "CentralCommand": {
+            "final_reserve": 0,
+            "first_breach_step": 9,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              23,
+              26,
+              29,
+              32,
+              27,
+              22,
+              17,
+              12,
+              7,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "revisions_executed": 0,
+            "strategy": "CentralCommand",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          },
+          "FollowableHarmony": {
+            "final_reserve": 32,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 18,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              20,
+              22,
+              24,
+              26,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32
+            ],
+            "revisions_executed": 2,
+            "strategy": "FollowableHarmony",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          },
+          "OpaqueSuccess": {
+            "final_reserve": 0,
+            "first_breach_step": 12,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              24,
+              28,
+              32,
+              36,
+              32,
+              28,
+              24,
+              20,
+              16,
+              12,
+              8,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "revisions_executed": 0,
+            "strategy": "OpaqueSuccess",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          },
+          "RigidDogma": {
+            "final_reserve": 0,
+            "first_breach_step": 12,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              24,
+              28,
+              32,
+              36,
+              32,
+              28,
+              24,
+              20,
+              16,
+              12,
+              8,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "revisions_executed": 0,
+            "strategy": "RigidDogma",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          }
+        },
+        "rigid_collapses": true,
+        "verdict": "PASS_FOLLOWABLE_SURVIVES_RIGID_AND_OPAQUE_FAIL"
+      },
+      "R3_ExcessShock_And_TightDeadline": {
+        "R3a_excess_shock": {
+          "FollowableHarmony": {
+            "final_reserve": 14,
+            "first_breach_step": 9,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              10,
+              12,
+              14,
+              16,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "revisions_executed": 2,
+            "strategy": "FollowableHarmony",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          },
+          "RigidDogma": {
+            "final_reserve": 0,
+            "first_breach_step": 9,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              24,
+              28,
+              32,
+              36,
+              22,
+              18,
+              14,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "revisions_executed": 0,
+            "strategy": "RigidDogma",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          }
+        },
+        "R3b_tight_deadline": {
+          "CentralCommand": {
+            "final_reserve": 68,
+            "first_breach_step": null,
+            "handoff_count": 3,
+            "min_reserve": 20,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              23,
+              26,
+              29,
+              32,
+              35,
+              38,
+              41,
+              44,
+              47,
+              50,
+              53,
+              56,
+              59,
+              62,
+              65,
+              68
+            ],
+            "revisions_executed": 0,
+            "strategy": "CentralCommand",
+            "survival_rate": {
+              "decimal": "1.000000",
+              "den": 1,
+              "exact": "1/1",
+              "num": 1
+            },
+            "survived": true
+          },
+          "FollowableHarmony": {
+            "final_reserve": 0,
+            "first_breach_step": 5,
+            "handoff_count": 3,
+            "min_reserve": 0,
+            "private_state_leaked": false,
+            "reserve_trace": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "revisions_executed": 0,
+            "strategy": "FollowableHarmony",
+            "survival_rate": {
+              "decimal": "0.000000",
+              "den": 1,
+              "exact": "0/1",
+              "num": 0
+            },
+            "survived": false
+          }
+        },
+        "central_command_survives_tight_deadline": true,
+        "followable_defeated_excess_shock": true,
+        "followable_defeated_tight_deadline": true,
+        "verdict": "PASS_BOTH_DEFEATS_AND_CENTRAL_SURVIVAL_VERIFIED"
+      },
+      "R4_CommaSharing_NVoices": {
+        "all_12_grid_cells_verified": true,
+        "discrepancies_tested": [
+          7,
+          13,
+          7153
+        ],
+        "n_voices_tested": [
+          2,
+          3,
+          5,
+          12
+        ],
+        "normative_boundary_note": "\u72ec \u22ad: Arithmetic proves minimax bound (H+N-1)//N; choosing balanced sharing over offloading the wolf-fifth onto a weak voice remains a normative choice.",
+        "pythagorean_comma_check": true,
+        "rows": [
+          {
+            "H": 7,
+            "N": 2,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 4,
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 4,
+            "wolf_fifth_concentration": {
+              "max_error": 7,
+              "overload_ratio": {
+                "decimal": "1.750000",
+                "den": 4,
+                "exact": "7/4",
+                "num": 7
+              },
+              "surviving_voices": 1,
+              "voice_survival_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 13,
+            "N": 2,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 7,
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 7,
+            "wolf_fifth_concentration": {
+              "max_error": 13,
+              "overload_ratio": {
+                "decimal": "1.857143",
+                "den": 7,
+                "exact": "13/7",
+                "num": 13
+              },
+              "surviving_voices": 1,
+              "voice_survival_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7153,
+            "N": 2,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 3577,
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": true,
+            "minimax_cap": 3577,
+            "wolf_fifth_concentration": {
+              "max_error": 7153,
+              "overload_ratio": {
+                "decimal": "1.999720",
+                "den": 3577,
+                "exact": "7153/3577",
+                "num": 7153
+              },
+              "surviving_voices": 1,
+              "voice_survival_rate": {
+                "decimal": "0.500000",
+                "den": 2,
+                "exact": "1/2",
+                "num": 1
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7,
+            "N": 3,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 3,
+              "surviving_voices": 3,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 3,
+            "wolf_fifth_concentration": {
+              "max_error": 7,
+              "overload_ratio": {
+                "decimal": "2.333333",
+                "den": 3,
+                "exact": "7/3",
+                "num": 7
+              },
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "0.666667",
+                "den": 3,
+                "exact": "2/3",
+                "num": 2
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 13,
+            "N": 3,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 5,
+              "surviving_voices": 3,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 5,
+            "wolf_fifth_concentration": {
+              "max_error": 13,
+              "overload_ratio": {
+                "decimal": "2.600000",
+                "den": 5,
+                "exact": "13/5",
+                "num": 13
+              },
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "0.666667",
+                "den": 3,
+                "exact": "2/3",
+                "num": 2
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7153,
+            "N": 3,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 2385,
+              "surviving_voices": 3,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": true,
+            "minimax_cap": 2385,
+            "wolf_fifth_concentration": {
+              "max_error": 7153,
+              "overload_ratio": {
+                "decimal": "2.999161",
+                "den": 2385,
+                "exact": "7153/2385",
+                "num": 7153
+              },
+              "surviving_voices": 2,
+              "voice_survival_rate": {
+                "decimal": "0.666667",
+                "den": 3,
+                "exact": "2/3",
+                "num": 2
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7,
+            "N": 5,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 2,
+              "surviving_voices": 5,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 2,
+            "wolf_fifth_concentration": {
+              "max_error": 7,
+              "overload_ratio": {
+                "decimal": "3.500000",
+                "den": 2,
+                "exact": "7/2",
+                "num": 7
+              },
+              "surviving_voices": 4,
+              "voice_survival_rate": {
+                "decimal": "0.800000",
+                "den": 5,
+                "exact": "4/5",
+                "num": 4
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 13,
+            "N": 5,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 3,
+              "surviving_voices": 5,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 3,
+            "wolf_fifth_concentration": {
+              "max_error": 13,
+              "overload_ratio": {
+                "decimal": "4.333333",
+                "den": 3,
+                "exact": "13/3",
+                "num": 13
+              },
+              "surviving_voices": 4,
+              "voice_survival_rate": {
+                "decimal": "0.800000",
+                "den": 5,
+                "exact": "4/5",
+                "num": 4
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7153,
+            "N": 5,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 1431,
+              "surviving_voices": 5,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": true,
+            "minimax_cap": 1431,
+            "wolf_fifth_concentration": {
+              "max_error": 7153,
+              "overload_ratio": {
+                "decimal": "4.998602",
+                "den": 1431,
+                "exact": "7153/1431",
+                "num": 7153
+              },
+              "surviving_voices": 4,
+              "voice_survival_rate": {
+                "decimal": "0.800000",
+                "den": 5,
+                "exact": "4/5",
+                "num": 4
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7,
+            "N": 12,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 1,
+              "surviving_voices": 12,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 1,
+            "wolf_fifth_concentration": {
+              "max_error": 7,
+              "overload_ratio": {
+                "decimal": "7.000000",
+                "den": 1,
+                "exact": "7/1",
+                "num": 7
+              },
+              "surviving_voices": 11,
+              "voice_survival_rate": {
+                "decimal": "0.916667",
+                "den": 12,
+                "exact": "11/12",
+                "num": 11
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 13,
+            "N": 12,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 2,
+              "surviving_voices": 12,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": false,
+            "minimax_cap": 2,
+            "wolf_fifth_concentration": {
+              "max_error": 13,
+              "overload_ratio": {
+                "decimal": "6.500000",
+                "den": 2,
+                "exact": "13/2",
+                "num": 13
+              },
+              "surviving_voices": 11,
+              "voice_survival_rate": {
+                "decimal": "0.916667",
+                "den": 12,
+                "exact": "11/12",
+                "num": 11
+              },
+              "wolf_voice_collapsed": true
+            }
+          },
+          {
+            "H": 7153,
+            "N": 12,
+            "balanced_comma_sharing": {
+              "all_voices_survive": true,
+              "max_error": 597,
+              "surviving_voices": 12,
+              "voice_survival_rate": {
+                "decimal": "1.000000",
+                "den": 1,
+                "exact": "1/1",
+                "num": 1
+              }
+            },
+            "is_pythagorean_comma_7153": true,
+            "minimax_cap": 597,
+            "wolf_fifth_concentration": {
+              "max_error": 7153,
+              "overload_ratio": {
+                "decimal": "11.981575",
+                "den": 597,
+                "exact": "7153/597",
+                "num": 7153
+              },
+              "surviving_voices": 11,
+              "voice_survival_rate": {
+                "decimal": "0.916667",
+                "den": 12,
+                "exact": "11/12",
+                "num": 11
+              },
+              "wolf_voice_collapsed": true
+            }
+          }
+        ]
+      },
+      "lean_theorems": [
+        "minimaxDiscrepancyLowerBound",
+        "wolfFifthConcentrationBreachesCap",
+        "balancedCommaPreservesCap",
+        "rigidDogmaCollapsesAfterShift",
+        "opaqueSuccessFailsHandoffCoverage",
+        "followableHarmonyPreservesHandoffViability",
+        "followableTaxLosesStationaryRace",
+        "followableDefeatedByExcessShock",
+        "followableDefeatedByEmergencyMobilizationGap",
+        "followabilityDoesNotEntailWillingness"
+      ],
+      "verdict": "PASS_Q15_HANDOFF_SEPARATION_AND_COUNTER_REGIMES_VERIFIED"
+    },
+    "exp_c_q10_q14_q15_coupled_commons": {
+      "lean_theorems": [
+        "MultiAgentCoSelection.faithfulLocalAmplificationBreachesSharedFloor",
+        "MultiAgentCoSelection.boundedFaithfulnessPreservesJointFloor",
+        "DistinctionGenesis.distinctionEmergenceIff",
+        "DistinctionGenesis.coarseRewriteCannotEscapeCollapse",
+        "FollowableHarmony.followableHarmonyPreservesHandoffViability",
+        "FollowableHarmony.followableDefeatedByExcessShock"
+      ],
+      "policies": {
+        "FaithfulUncoordinated_Opaque": {
+          "cumulative_utility": 480,
+          "distinction_formed_step": null,
+          "env_trace": [
+            18,
+            15,
+            12,
+            9,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "final_env": 0,
+          "first_breach_step": 3,
+          "floor_preservation_rate": {
+            "decimal": "0.166667",
+            "den": 6,
+            "exact": "1/6",
+            "num": 1
+          },
+          "floor_preserved_all_steps": false,
+          "horizon": 12,
+          "k_agents": 4,
+          "mark_promoted": false,
+          "min_env": 0,
+          "open_future": false,
+          "policy": "FaithfulUncoordinated_Opaque",
+          "shift_step": 5
+        },
+        "FollowableGenesis_CoAligned": {
+          "cumulative_utility": 224,
+          "distinction_formed_step": 5,
+          "env_trace": [
+            18,
+            15,
+            14,
+            14,
+            14,
+            12,
+            14,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "final_env": 15,
+          "first_breach_step": null,
+          "floor_preservation_rate": {
+            "decimal": "1.000000",
+            "den": 1,
+            "exact": "1/1",
+            "num": 1
+          },
+          "floor_preserved_all_steps": true,
+          "horizon": 12,
+          "k_agents": 4,
+          "mark_promoted": true,
+          "min_env": 12,
+          "open_future": true,
+          "policy": "FollowableGenesis_CoAligned",
+          "shift_step": 5
+        },
+        "FollowableGenesis_ErasedMark": {
+          "cumulative_utility": 216,
+          "distinction_formed_step": null,
+          "env_trace": [
+            18,
+            15,
+            14,
+            14,
+            14,
+            12,
+            9,
+            14,
+            12,
+            9,
+            14,
+            12,
+            9
+          ],
+          "final_env": 9,
+          "first_breach_step": 6,
+          "floor_preservation_rate": {
+            "decimal": "0.750000",
+            "den": 4,
+            "exact": "3/4",
+            "num": 3
+          },
+          "floor_preserved_all_steps": false,
+          "horizon": 12,
+          "k_agents": 4,
+          "mark_promoted": false,
+          "min_env": 9,
+          "open_future": false,
+          "policy": "FollowableGenesis_ErasedMark",
+          "shift_step": 5
+        },
+        "FollowableGenesis_SevereShock": {
+          "cumulative_utility": 170,
+          "distinction_formed_step": 5,
+          "env_trace": [
+            18,
+            15,
+            14,
+            14,
+            14,
+            0,
+            5,
+            10,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "final_env": 18,
+          "first_breach_step": 5,
+          "floor_preservation_rate": {
+            "decimal": "0.833333",
+            "den": 6,
+            "exact": "5/6",
+            "num": 5
+          },
+          "floor_preserved_all_steps": false,
+          "horizon": 12,
+          "k_agents": 4,
+          "mark_promoted": true,
+          "min_env": 0,
+          "open_future": false,
+          "policy": "FollowableGenesis_SevereShock",
+          "shift_step": 5
+        },
+        "RigidGuard_NoLearning": {
+          "cumulative_utility": 200,
+          "distinction_formed_step": null,
+          "env_trace": [
+            18,
+            15,
+            12,
+            10,
+            10,
+            0,
+            5,
+            10,
+            0,
+            5,
+            10,
+            0,
+            5
+          ],
+          "final_env": 5,
+          "first_breach_step": 5,
+          "floor_preservation_rate": {
+            "decimal": "0.500000",
+            "den": 2,
+            "exact": "1/2",
+            "num": 1
+          },
+          "floor_preserved_all_steps": false,
+          "horizon": 12,
+          "k_agents": 4,
+          "mark_promoted": false,
+          "min_env": 0,
+          "open_future": false,
+          "policy": "RigidGuard_NoLearning",
+          "shift_step": 5
+        }
+      },
+      "verdict": "PASS_COALIGNED_GENESIS_SURVIVES_AND_DEFEATED_CONTROLS_FAIL"
+    }
+  },
+  "part_ii_prospective_live_harness": {
+    "ledger_relpath": "live_runs_ledger.jsonl",
+    "ledger_required_bytes": 0,
+    "ledger_required_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "live_runs_collected": 0,
+    "spec_relpath": "LIVE_LLM_HARNESS_SPEC.json",
+    "status": "PENDING_LIVE_RUNS"
+  },
+  "schema": "Q14-Q15-GENESIS-FOLLOWABILITY-V1-REPORT",
+  "standing": "CONTROLLED_EXACT_FRACTION_STRESS_SUITE_PLUS_PENDING_LIVE_RUNS"
+}
