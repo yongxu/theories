@@ -1,0 +1,1601 @@
+{
+  "schema_version": "wen-atlas-intra-v1",
+  "edges": [
+    {
+      "from": "录@lù@H0",
+      "to": "录@lù@H1",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "从刻记初象转写为可读取之记录动作与日志前缀。"
+    },
+    {
+      "from": "录@lù@H1",
+      "to": "录@lù@H2",
+      "type": "evolves_to",
+      "note": "先秦记录操作在汉唐制度化为簿录与实录档案。"
+    },
+    {
+      "from": "录@lù@H2",
+      "to": "录@lù@H4",
+      "type": "evolves_to",
+      "note": "有限档案演变为形式核中的 FiniteLog 与审计迹。"
+    },
+    {
+      "from": "警@jǐng@H0",
+      "to": "警@jǐng@H1",
+      "type": "evolves_to",
+      "note": "由敬言戒告演变为基于征象发出风险警报。"
+    },
+    {
+      "from": "警@jǐng@H1",
+      "to": "警@jǐng@H4",
+      "type": "evolves_to",
+      "note": "风险示警在现代形式化为受分裂界制约的有限前缀告警器。"
+    },
+    {
+      "from": "警@jǐng@H1",
+      "to": "警@jǐng@H2",
+      "type": "evolves_to",
+      "note": "信号戒示在汉唐以后同时分化为警巡行政职能。"
+    },
+    {
+      "from": "妄@wàng@H0",
+      "to": "妄@wàng@H1",
+      "type": "evolves_to",
+      "note": "由失实乱度收束为先秦辩学中的无据妄断/误报。"
+    },
+    {
+      "from": "妄@wàng@H1",
+      "to": "妄@wàng@H2",
+      "type": "stratum_split",
+      "note": "汉译佛典将其引入S3识心修持域（虚妄/妄念），须与S1无据误报分流。"
+    },
+    {
+      "from": "妄@wàng@H1",
+      "to": "妄@wàng@H4",
+      "type": "evolves_to",
+      "note": "无据误断对应现代统计与形式检验中的假阳性误报警。"
+    },
+    {
+      "from": "妄@wàng@H2",
+      "to": "妄@wàng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "stratum_drift",
+      "note": "防将佛典虚妄(S3)与检验假阳性(S2)混同。"
+    },
+    {
+      "from": "漏@lòu@H0",
+      "to": "漏@lòu@H1",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "由屋漏滴漏引申为边界失察与遗漏危险。"
+    },
+    {
+      "from": "漏@lòu@H1",
+      "to": "漏@lòu@H4",
+      "type": "evolves_to",
+      "note": "失察漏检形式化为门控盲隙与漏报。"
+    },
+    {
+      "from": "漏@lòu@H1",
+      "to": "漏@lòu@H2",
+      "type": "stratum_split",
+      "note": "佛典借译「有漏/无漏」入S3解脱学，与S1/S2漏检异层。"
+    },
+    {
+      "from": "探@tàn@H0",
+      "to": "探@tàn@H1",
+      "type": "evolves_to",
+      "note": "由伸手深索演变为有代价的主动试探。"
+    },
+    {
+      "from": "探@tàn@H1",
+      "to": "探@tàn@H2",
+      "type": "evolves_to",
+      "note": "试探演变为制度化的勘探采样。"
+    },
+    {
+      "from": "探@tàn@H1",
+      "to": "探@tàn@H4",
+      "type": "evolves_to",
+      "note": "形式化为单调消解「缺」位之 PROBE 算子。"
+    },
+    {
+      "from": "期@qī@H0",
+      "to": "期@qī@H1",
+      "type": "evolves_to",
+      "note": "由月相会期收束为约定截止期限。"
+    },
+    {
+      "from": "期@qī@H1",
+      "to": "期@qī@H4",
+      "type": "evolves_to",
+      "note": "到期节点形式化为刹车复核之 sunsetTick。"
+    },
+    {
+      "from": "期@qī@H1",
+      "to": "期@jī@H1",
+      "type": "polyphonic_pair",
+      "note": "同字异读：qī 为会合限期，jī（通朞）为一周年循环周期。"
+    },
+    {
+      "from": "期@qī@H1",
+      "to": "期@qī@H2",
+      "type": "evolves_to",
+      "note": "限期扩展出心理与经验的「期望/预期」。"
+    },
+    {
+      "from": "限@xiàn@H0",
+      "to": "限@xiàn@H1",
+      "type": "evolves_to",
+      "note": "由地形门槛引申为抽象的界限与上界。"
+    },
+    {
+      "from": "限@xiàn@H1",
+      "to": "限@xiàn@H4",
+      "type": "evolves_to",
+      "note": "形式化为视界界限与有界公平上界参数。"
+    },
+    {
+      "from": "限@xiàn@H1",
+      "to": "限@xiàn@H2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "界限进入法制成为期限与权限范围。"
+    },
+    {
+      "from": "锁@suǒ@H0",
+      "to": "锁@suǒ@H1",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "由器物铁锁转为封堵退路的锁闭操作。"
+    },
+    {
+      "from": "锁@suǒ@H1",
+      "to": "锁@suǒ@H3",
+      "type": "evolves_to",
+      "note": "扩展至宋明行政与宗法上的闭关禁锁。"
+    },
+    {
+      "from": "锁@suǒ@H1",
+      "to": "锁@suǒ@H4",
+      "type": "evolves_to",
+      "note": "形式化为正门槛刹车锁死与复利路径锁定。"
+    },
+    {
+      "from": "锁@suǒ@H3",
+      "to": "锁@suǒ@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "era_drift",
+      "note": "防将历史封闭制度混同于可证到期解锁之门槛锁。"
+    },
+    {
+      "from": "刹@chà@H2",
+      "to": "刹@shā@H4",
+      "type": "polyphonic_pair",
+      "note": "同字异读异源：chà 为梵语刹那/佛刹音译省称，shā 为现代紧急制动「刹车」。"
+    },
+    {
+      "from": "刹@chà@H2",
+      "to": "刹@chà@H4",
+      "type": "evolves_to",
+      "note": "佛典极小时间单位「刹那」在现代弱化为泛指极短瞬时。"
+    },
+    {
+      "from": "刹@chà@H2",
+      "to": "刹@shā@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "homograph_false_cognate",
+      "note": "高危假同源：chà（时间/空间极小单位）与 shā（紧急制动机制）字形巧合而词源完全无关。"
+    },
+    {
+      "from": "刹@chà@H4",
+      "to": "刹@shā@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "modern_homograph",
+      "note": "现代汉语中「一刹那(chà)」与「刹车(shā)」易混读误解。"
+    },
+    {
+      "from": "退@tuì@H0",
+      "to": "退@tuì@H1",
+      "type": "evolves_to",
+      "note": "由足步却行引申为功成身退与旧步退役。"
+    },
+    {
+      "from": "退@tuì@H1",
+      "to": "退@tuì@H4",
+      "type": "evolves_to",
+      "note": "形式化为 RETIRE_STEP 与刹车恢复路径。"
+    },
+    {
+      "from": "退@tuì@H1",
+      "to": "退@tuì@H2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "撤回在公文司法中演为退回驳回程序。"
+    },
+    {
+      "from": "节@jié@H0",
+      "to": "节@jié@H1#1",
+      "type": "evolves_to",
+      "note": "竹节剖分为双合信凭「符节」。"
+    },
+    {
+      "from": "节@jié@H0",
+      "to": "节@jié@H1#2",
+      "type": "evolves_to",
+      "note": "竹节分段之象引申为岁时节奏「时节」。"
+    },
+    {
+      "from": "节@jié@H0",
+      "to": "节@jié@H1#3",
+      "type": "evolves_to",
+      "note": "竹节之度引申为限流约束「节制」。"
+    },
+    {
+      "from": "节@jié@H1#1",
+      "to": "节@jié@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "slot_drift",
+      "note": "符节(ReceiptToken 交接凭据)与现代图节点(WorldNode 顶点)严禁混同。"
+    },
+    {
+      "from": "节@jié@H1#2",
+      "to": "节@jié@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "era_drift",
+      "note": "时节(周期节律)借喻为图节点时丢失时间循环义。"
+    },
+    {
+      "from": "节@jié@H1#3",
+      "to": "节@jié@H3",
+      "type": "stratum_split",
+      "note": "先秦动力学限度「节制」(S1)被宋明理学道德化为「贞节/名节」(S3, 独 ⊭)。"
+    },
+    {
+      "from": "节@jié@H1#1",
+      "to": "节@jié@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_moralization",
+      "note": "防将可核验的交接符节混作宋明道德名节(S3)。"
+    },
+    {
+      "from": "节@jié@H3",
+      "to": "节@jié@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_and_era_drift",
+      "note": "宋明名节(S3)与现代图节点(S1)跨壁跨代毫无承继。"
+    },
+    {
+      "from": "权@quán@H0",
+      "to": "权@quán@H1",
+      "type": "evolves_to",
+      "note": "由可移秤锤引申为动态权衡/权变操作。"
+    },
+    {
+      "from": "权@quán@H1",
+      "to": "权@quán@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "institutional_shift",
+      "note": "动态平衡「权衡」(H1)与制度支配力「权力/权柄」(H2)语义剧变。"
+    },
+    {
+      "from": "权@quán@H2",
+      "to": "权@quán@H3",
+      "type": "stratum_split",
+      "note": "制度权柄(S2)在宋明与纲常绑定为主权/王权规范合法性(S3, 独 ⊭)。"
+    },
+    {
+      "from": "权@quán@H2",
+      "to": "权@quán@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "modern_triple_merge",
+      "note": "现代「权」同时混载权力、数值权重与主体权利三义，极易撞车。"
+    },
+    {
+      "from": "权@quán@H0",
+      "to": "权@quán@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "era_drift",
+      "note": "H0秤锤仅与H4数值权重保留弱量纲类比，绝不等同于现代法律权利。"
+    },
+    {
+      "from": "权@quán@H1",
+      "to": "权@quán@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "era_drift",
+      "note": "防将先秦权变平衡直接读作现代主权或权利。"
+    },
+    {
+      "from": "信@xìn@H0",
+      "to": "信@xìn@H1",
+      "type": "evolves_to",
+      "note": "由人言不欺收束为先秦可核验的言实相符。"
+    },
+    {
+      "from": "信@xìn@H1",
+      "to": "信@shēn@H1",
+      "type": "polyphonic_pair",
+      "note": "同字假借：xìn 为言实相符，shēn 通「伸」（舒展伸直）。"
+    },
+    {
+      "from": "信@xìn@H1",
+      "to": "信@xìn@H2#1",
+      "type": "evolves_to",
+      "note": "言实凭证扩展为汉唐传递讯息的信使/讯号载体。"
+    },
+    {
+      "from": "信@xìn@H1",
+      "to": "信@xìn@H2#2",
+      "type": "stratum_split",
+      "note": "重大跨壁跃迁：先秦可核验「言实相符」(S1)被汉译佛典借译梵语 śraddhā 为免检信仰(S3, 独 ⊭)。"
+    },
+    {
+      "from": "信@xìn@H1",
+      "to": "信@xìn@H3",
+      "type": "stratum_split",
+      "note": "宋明五常德目之「信」(S3)把可核验承诺升格为先天伦理条目。"
+    },
+    {
+      "from": "信@xìn@H2#1",
+      "to": "信@xìn@H4",
+      "type": "evolves_to",
+      "note": "经验讯号发展为现代博弈与信息论中的信念核/信息。"
+    },
+    {
+      "from": "信@xìn@H1",
+      "to": "信@xìn@H2#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_epistemic_flip",
+      "note": "高危认识论反转：S1「可验守约」vs S3「免检信仰」，同名相悖！"
+    },
+    {
+      "from": "信@xìn@H2#2",
+      "to": "信@xìn@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_merge",
+      "note": "佛典宗教归信与儒家五常德目同在S3但机制来源迥异。"
+    },
+    {
+      "from": "信@xìn@H2#2",
+      "to": "信@xìn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_drift",
+      "note": "防将数学信念更新态(WinningBelief, S2)误作宗教信仰(S3)。"
+    },
+    {
+      "from": "信@xìn@H3",
+      "to": "信@xìn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_drift",
+      "note": "防将五常伦理德目混同为概率信念核/比特信息。"
+    },
+    {
+      "from": "谐@xié@H0",
+      "to": "谐@xié@H1",
+      "type": "evolves_to",
+      "note": "由众乐协奏引申为多主体相容和谐条件。"
+    },
+    {
+      "from": "谐@xié@H1",
+      "to": "谐@xié@H2",
+      "type": "stratum_split",
+      "note": "汉唐礼乐教化将协律推入S3社会审美与评价域。"
+    },
+    {
+      "from": "谐@xié@H1",
+      "to": "谐@xié@H4",
+      "type": "evolves_to",
+      "note": "形式化为 multi-agent harmonySpec 约束。"
+    },
+    {
+      "from": "谐@xié@H2",
+      "to": "谐@xié@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_drift",
+      "note": "防将S3礼乐赞美偷换成S1可验证相容条件。"
+    },
+    {
+      "from": "和@hé@H0",
+      "to": "和@hé@H1",
+      "type": "evolves_to",
+      "note": "由龠管和鸣升华为先秦「和而不同」的协同和谐。"
+    },
+    {
+      "from": "和@hé@H1",
+      "to": "和@hè@H1",
+      "type": "polyphonic_pair",
+      "note": "核心异读对偶：hé 为差异共存之和谐状态，hè 为声气相从之应和跟随动作。"
+    },
+    {
+      "from": "和@hé@H1",
+      "to": "和@hè@H1",
+      "type": "conflation_hazard",
+      "hazard_kind": "polyphonic_role_swap",
+      "note": "切勿混淆可从之和(hé, 整体协调谓词)与应和跟随(hè, 动态跟随步算子)。"
+    },
+    {
+      "from": "和@hé@H1",
+      "to": "和@hé@H2",
+      "type": "evolves_to",
+      "note": "和谐在汉唐制度化为外交与司法调和折中。"
+    },
+    {
+      "from": "和@hé@H1",
+      "to": "和@hé@H3",
+      "type": "stratum_split",
+      "note": "宋明「中和/太和」将其本体化为S3至善规范境界(独 ⊭)。"
+    },
+    {
+      "from": "和@hé@H1",
+      "to": "和@hé@H4",
+      "type": "evolves_to",
+      "note": "形式化为保留差异与交接覆盖的 FollowableHarmony / shiftingHarmonyInvariant。"
+    },
+    {
+      "from": "和@hé@H3",
+      "to": "和@hé@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_moralization",
+      "note": "严防将宋明太和(S3)混同为可机核的交接和谐(S1)。"
+    },
+    {
+      "from": "调@tiáo@H0",
+      "to": "调@tiáo@H1",
+      "type": "evolves_to",
+      "note": "由调弦和音引申为系统关系之动态平衡调节。"
+    },
+    {
+      "from": "调@tiáo@H1",
+      "to": "调@diào@H2",
+      "type": "polyphonic_pair",
+      "note": "同字异读：tiáo 重在内部调和平衡，diào 重在外部征发调度与转移。"
+    },
+    {
+      "from": "调@tiáo@H1",
+      "to": "调@tiáo@H4",
+      "type": "evolves_to",
+      "note": "形式化为多主体轮转再平衡步骤 rotatingAdoptStep。"
+    },
+    {
+      "from": "调@tiáo@H4",
+      "to": "调@diào@H4",
+      "type": "polyphonic_pair",
+      "note": "现代并行异读：tiáo 调节/调参 vs diào 调度/调用/音调。"
+    },
+    {
+      "from": "调@diào@H2",
+      "to": "调@diào@H4",
+      "type": "evolves_to",
+      "note": "制度征调发展为现代系统调度与调性概念。"
+    },
+    {
+      "from": "应@yìng@H0",
+      "to": "应@yìng@H1",
+      "type": "evolves_to",
+      "note": "由心相应引申为系统因果响应。"
+    },
+    {
+      "from": "应@yìng@H1",
+      "to": "应@yīng@H2",
+      "type": "polyphonic_pair",
+      "note": "关键异读：去声 yìng 表S1因果响应，平声 yīng 表S3规范应当。"
+    },
+    {
+      "from": "应@yìng@H1",
+      "to": "应@yīng@H2",
+      "type": "stratum_split",
+      "note": "第二壁分裂：从因果响应(S1)分化出规范义务「应当」(S3, 独 ⊭)。"
+    },
+    {
+      "from": "应@yìng@H1",
+      "to": "应@yīng@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_is_ought_leap",
+      "note": "头号是/应当偷换陷阱：因果响应(yìng)绝不可推出规范应当(yīng)。"
+    },
+    {
+      "from": "应@yìng@H1",
+      "to": "应@yìng@H2",
+      "type": "evolves_to",
+      "note": "汉唐进一步用于有限观察窗中的经验应验。"
+    },
+    {
+      "from": "应@yìng@H1",
+      "to": "应@yìng@H4",
+      "type": "evolves_to",
+      "note": "形式化为显式响应算子与条件回应策略。"
+    },
+    {
+      "from": "应@yīng@H2",
+      "to": "应@yīng@H3",
+      "type": "evolves_to",
+      "note": "宋明理学将规范应当本体化为「天理所当然」。"
+    },
+    {
+      "from": "治@zhì@H0",
+      "to": "治@zhì@H1",
+      "type": "evolves_to",
+      "note": "由疏导治水引申为系统秩序治理。"
+    },
+    {
+      "from": "治@zhì@H1",
+      "to": "治@zhì@H2",
+      "type": "evolves_to",
+      "note": "治理在汉唐固化为行政法制治理。"
+    },
+    {
+      "from": "治@zhì@H1",
+      "to": "治@zhì@H4",
+      "type": "evolves_to",
+      "note": "形式化为 CoGovernance 与 SovereignGovernance 协议。"
+    },
+    {
+      "from": "守@shǒu@H0",
+      "to": "守@shǒu@H1",
+      "type": "evolves_to",
+      "note": "由官守职分引申为持续守住闭集不变量。"
+    },
+    {
+      "from": "守@shǒu@H1",
+      "to": "守@shǒu@H2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "秦汉转为守土官职（太守/城守）。"
+    },
+    {
+      "from": "守@shǒu@H1",
+      "to": "守@shǒu@H4",
+      "type": "evolves_to",
+      "note": "形式化为安全护栏与否决政策守卫条件。"
+    },
+    {
+      "from": "护@hù@H0",
+      "to": "护@hù@H1",
+      "type": "evolves_to",
+      "note": "由救护周视演变为保护承载者与未来敞开。"
+    },
+    {
+      "from": "护@hù@H1",
+      "to": "护@hù@H3",
+      "type": "stratum_split",
+      "note": "宗教与宋明语境分化出捍卫正统之「护道/护法」(S3)。"
+    },
+    {
+      "from": "护@hù@H1",
+      "to": "护@hù@H4",
+      "type": "evolves_to",
+      "note": "形式化为受保护目标裁决支配不变量。"
+    },
+    {
+      "from": "护@hù@H3",
+      "to": "护@hù@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_drift",
+      "note": "防将意识形态「护道」(S3)混作可机核安全保护(S1)。"
+    },
+    {
+      "from": "禁@jìn@H0",
+      "to": "禁@jìn@H1",
+      "type": "evolves_to",
+      "note": "由祭祀禁忌演变为排除有害转移的禁止算子。"
+    },
+    {
+      "from": "禁@jìn@H1",
+      "to": "禁@jīn@H2",
+      "type": "polyphonic_pair",
+      "note": "同字异读：jìn 为禁绝阻断，jīn 为禁受承担。"
+    },
+    {
+      "from": "禁@jìn@H1",
+      "to": "禁@jìn@H4",
+      "type": "evolves_to",
+      "note": "形式化为否决机制与禁边检查 checkNoPolicyToShieldEdge。"
+    },
+    {
+      "from": "择@zé@H0",
+      "to": "择@zé@H1",
+      "type": "evolves_to",
+      "note": "由手拣挑选取象引申为显式候选选择。"
+    },
+    {
+      "from": "择@zé@H1",
+      "to": "择@zhái@H4",
+      "type": "polyphonic_pair",
+      "note": "文白异读：zé 为书面选择，zhái 为现代口语拣择。"
+    },
+    {
+      "from": "择@zé@H1",
+      "to": "择@zé@H4",
+      "type": "evolves_to",
+      "note": "形式化为 MultiAgentCoSelection 协调选择。"
+    },
+    {
+      "from": "决@jué@H0",
+      "to": "决@jué@H1",
+      "type": "evolves_to",
+      "note": "由决堤行水引申为断疑裁决。"
+    },
+    {
+      "from": "决@jué@H1",
+      "to": "决@jué@H2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "裁断进入司法制度成为判决。"
+    },
+    {
+      "from": "决@jué@H1",
+      "to": "决@jué@H4",
+      "type": "evolves_to",
+      "note": "形式化为 StepVerdict 与 VerdictKernel。"
+    },
+    {
+      "from": "恶@è@H0",
+      "to": "恶@è@H1",
+      "type": "evolves_to",
+      "note": "由过失不善收束为相对处境之负向损害。"
+    },
+    {
+      "from": "恶@è@H1",
+      "to": "恶@wù@H1",
+      "type": "polyphonic_pair",
+      "note": "异读对偶：è 为负向评价/损害，wù 为主体厌恶回避偏好。"
+    },
+    {
+      "from": "恶@è@H1",
+      "to": "恶@wù@H1",
+      "type": "stratum_split",
+      "note": "第二壁分裂：从负向后果(S1)分化出主体价值排斥(S3, 独 ⊭)。"
+    },
+    {
+      "from": "恶@è@H1",
+      "to": "恶@è@H3",
+      "type": "stratum_split",
+      "note": "宋明善恶形上二元化将「恶」推入S3绝对道德域。"
+    },
+    {
+      "from": "恶@è@H1",
+      "to": "恶@ě@H4",
+      "type": "polyphonic_pair",
+      "note": "现代分化出生理作呕读音 ě（恶心）。"
+    },
+    {
+      "from": "恶@è@H1",
+      "to": "恶@è@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_moralization",
+      "note": "防将可观测负向后果(S1)混作绝对形上之恶(S3)。"
+    },
+    {
+      "from": "好@hǎo@H0",
+      "to": "好@hǎo@H1",
+      "type": "evolves_to",
+      "note": "由母子美善引申为明示目标下之正向有利。"
+    },
+    {
+      "from": "好@hǎo@H1",
+      "to": "好@hào@H1",
+      "type": "polyphonic_pair",
+      "note": "异读对偶：hǎo 为良构/有利，hào 为主体喜好偏好。"
+    },
+    {
+      "from": "好@hǎo@H1",
+      "to": "好@hào@H1",
+      "type": "stratum_split",
+      "note": "第二壁分裂：正向评判(S1)与内生偏好(S3, 独 ⊭)分纤。"
+    },
+    {
+      "from": "好@hǎo@H1",
+      "to": "好@hǎo@H3",
+      "type": "stratum_split",
+      "note": "宋明德性评价将「好善」升格为S3道德至善。"
+    },
+    {
+      "from": "难@nán@H0",
+      "to": "难@nán@H1",
+      "type": "evolves_to",
+      "note": "假借为求解与达成之困难受阻。"
+    },
+    {
+      "from": "难@nán@H1",
+      "to": "难@nàn@H1",
+      "type": "polyphonic_pair",
+      "note": "异读对偶：nán 表阻碍不易，nàn 表灾患危难或辩难发难。"
+    },
+    {
+      "from": "难@nàn@H1",
+      "to": "难@nàn@H4",
+      "type": "evolves_to",
+      "note": "辩难与危厄在现代对应结构性两难困境与反例见证。"
+    },
+    {
+      "from": "处@chǔ@H0",
+      "to": "处@chǔ@H1",
+      "type": "evolves_to",
+      "note": "由止居引申为随境处置安顿。"
+    },
+    {
+      "from": "处@chǔ@H1",
+      "to": "处@chù@H1",
+      "type": "polyphonic_pair",
+      "note": "异读对偶：上声 chǔ 为处置动词，去声 chù 为处所位点名词。"
+    },
+    {
+      "from": "处@chù@H1",
+      "to": "处@chù@H4",
+      "type": "evolves_to",
+      "note": "具体处所抽象为处境算子中的局部节点/开放位点。"
+    },
+    {
+      "from": "承@chéng@H0",
+      "to": "承@chéng@H1",
+      "type": "evolves_to",
+      "note": "由双手奉受引申为跨步承载与接续任务。"
+    },
+    {
+      "from": "承@chéng@H1",
+      "to": "承@chéng@H3",
+      "type": "stratum_split",
+      "note": "宋明道统承传将接续升入S3谱系规范域。"
+    },
+    {
+      "from": "承@chéng@H1",
+      "to": "承@chéng@H4",
+      "type": "evolves_to",
+      "note": "形式化为交接覆盖与私有无关和谐工件传递。"
+    },
+    {
+      "from": "举@jǔ@H0",
+      "to": "举@jǔ@H1",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "由合力托举引申为举出见证与反例。"
+    },
+    {
+      "from": "举@jǔ@H1",
+      "to": "举@jǔ@H2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "推举制度化为汉唐察举/科举。"
+    },
+    {
+      "from": "举@jǔ@H1",
+      "to": "举@jǔ@H4",
+      "type": "evolves_to",
+      "note": "形式化为构造见证与分裂对举证。"
+    },
+    {
+      "from": "辞@cí@H0",
+      "to": "辞@cí@H1",
+      "type": "evolves_to",
+      "note": "由讼辞收束为墨辩可判然否之「辞」。"
+    },
+    {
+      "from": "辞@cí@H1",
+      "to": "辞@cí@H4",
+      "type": "evolves_to",
+      "note": "形式化为 VerdictKernel 中的 ClauseInput。"
+    },
+    {
+      "from": "辞@cí@H1",
+      "to": "辞@cí@H2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "同形合流：从「不受也」演为辞谢/辞官动作。"
+    },
+    {
+      "from": "律@lǜ@H0",
+      "to": "律@lǜ@H1",
+      "type": "evolves_to",
+      "note": "由音律竹管引申为普遍动力学规律。"
+    },
+    {
+      "from": "律@lǜ@H1",
+      "to": "律@lǜ@H2",
+      "type": "stratum_split",
+      "note": "秦汉唐法典将规律入 Fa 条件性律令规范层。"
+    },
+    {
+      "from": "律@lǜ@H1",
+      "to": "律@lǜ@H4",
+      "type": "evolves_to",
+      "note": "形式化为可机核的核心定律与定理。"
+    },
+    {
+      "from": "律@lǜ@H2",
+      "to": "律@lǜ@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "fa_vs_s1_confusion",
+      "note": "防将制度成文法(Fa)直接视作自然动力学必然律(S1)。"
+    },
+    {
+      "from": "验@yàn@H0",
+      "to": "验@yàn@H1",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "假借马名为实效考验与征验。"
+    },
+    {
+      "from": "验@yàn@H1",
+      "to": "验@yàn@H2",
+      "type": "evolves_to",
+      "note": "征验发展为汉唐勘验与医验。"
+    },
+    {
+      "from": "验@yàn@H1",
+      "to": "验@yàn@H4",
+      "type": "stratum_split",
+      "note": "第一壁界定：有限窗实证检验(S2, 验 ⊭)不可冒充全称闭合(S1)。"
+    },
+    {
+      "from": "验@yàn@H1",
+      "to": "验@yàn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall1_finite_vs_universal",
+      "note": "防把日常「验证通过」误作排除一切未见分支的完备保证。"
+    },
+    {
+      "from": "证@zhèng@H0",
+      "to": "证@zhèng@H1",
+      "type": "evolves_to",
+      "note": "由言告对质收束为当事质证与见证。"
+    },
+    {
+      "from": "证@zhèng@H1",
+      "to": "证@zhèng@H2",
+      "type": "stratum_split",
+      "note": "佛典借作内证亲证(S3)，取消了外部可复查性。"
+    },
+    {
+      "from": "证@zhèng@H1",
+      "to": "证@zhèng@H4",
+      "type": "evolves_to",
+      "note": "现代数学将其纯化为可机械复核的形式证明(Proof)。"
+    },
+    {
+      "from": "证@zhèng@H1",
+      "to": "证@zhèng@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_private_vs_public",
+      "note": "高危混淆：外部可核见证(H1) vs 不可外检佛典内证(H2, S3)。"
+    },
+    {
+      "from": "证@zhèng@H2",
+      "to": "证@zhèng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_private_vs_formal",
+      "note": "防将神秘亲证与机器形式证明混为一谈。"
+    },
+    {
+      "from": "证@zhèng@H1",
+      "to": "证@zhèng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "witness_vs_universal_proof",
+      "note": "个体见证(H1)不等于全称形式证明(H4)。"
+    },
+    {
+      "from": "义@yì@H0",
+      "to": "义@yì@H3",
+      "type": "evolves_to",
+      "note": "由威仪合宜演化为宋明伦理道义与价值参量(S3)。"
+    },
+    {
+      "from": "义@yì@H1",
+      "to": "义@yì@H2",
+      "type": "stratum_split",
+      "note": "语义义指(S1)在注疏律典中分化出条件性法义(Fa)。"
+    },
+    {
+      "from": "义@yì@H1",
+      "to": "义@yì@H3",
+      "type": "stratum_split",
+      "note": "第二壁核心分裂：符号语义「义」(S1)与道德评价「义」(S3, 独 ⊭)严禁相混。"
+    },
+    {
+      "from": "义@yì@H3",
+      "to": "义@yì@H4",
+      "type": "evolves_to",
+      "note": "现代元伦理与形式壁将其显式标记为律义之界独立参量。"
+    },
+    {
+      "from": "义@yì@H1",
+      "to": "义@yì@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_sense_vs_ought",
+      "note": "同音同形：语义「含义」与规范「道义」跨第二壁。"
+    },
+    {
+      "from": "独@dú@H0",
+      "to": "独@dú@H1",
+      "type": "evolves_to",
+      "note": "由犬不群引申为无依独立。"
+    },
+    {
+      "from": "独@dú@H1",
+      "to": "独@dú@H3",
+      "type": "stratum_split",
+      "note": "宋明「慎独」转向S3道德自律域。"
+    },
+    {
+      "from": "独@dú@H1",
+      "to": "独@dú@H4",
+      "type": "evolves_to",
+      "note": "形式化为律义之界核心前提 ParamIndep。"
+    },
+    {
+      "from": "未@wèi@H0",
+      "to": "未@wèi@H1",
+      "type": "evolves_to",
+      "note": "假借为时间否定副词「尚未」。"
+    },
+    {
+      "from": "未@wèi@H1",
+      "to": "未@wèi@H4",
+      "type": "evolves_to",
+      "note": "对应开放展开中的未言之隙与 unmapped_yet。"
+    },
+    {
+      "from": "缺@quē@H0",
+      "to": "缺@quē@H1",
+      "type": "evolves_to",
+      "note": "由器破裂口引申为依据缺失留白。"
+    },
+    {
+      "from": "缺@quē@H1",
+      "to": "缺@quē@H4",
+      "type": "evolves_to",
+      "note": "形式化为三值逻辑诚实第三值 OPEN_LOCUS / gap。"
+    },
+    {
+      "from": "述@shù@H0",
+      "to": "述@shù@H1",
+      "type": "evolves_to",
+      "note": "由循迹而行引申为依凭陈述。"
+    },
+    {
+      "from": "述@shù@H1",
+      "to": "述@shù@H4",
+      "type": "evolves_to",
+      "note": "对应投影报告与保真陈述输出。"
+    },
+    {
+      "from": "愿@yuàn@H0",
+      "to": "愿@yuàn@H1",
+      "type": "evolves_to",
+      "note": "由谨厚态转为明示主体意愿与愿向(S3)。"
+    },
+    {
+      "from": "愿@yuàn@H1",
+      "to": "愿@yuàn@H2",
+      "type": "evolves_to",
+      "note": "佛典将其宗教化为誓愿发愿(S3)。"
+    },
+    {
+      "from": "愿@yuàn@H1",
+      "to": "愿@yuàn@H4",
+      "type": "evolves_to",
+      "note": "《文》语法以 `NORMATIVE_STANCE` 显式隔离S3愿向。"
+    },
+    {
+      "from": "愿@yuàn@H0",
+      "to": "愿@yuàn@H1",
+      "type": "conflation_hazard",
+      "hazard_kind": "character_drift",
+      "note": "防将古义谨厚与后世意愿混同，并守住S3隔离墙。"
+    },
+    {
+      "from": "称@chēng@H0",
+      "to": "称@chēng@H1",
+      "type": "evolves_to",
+      "note": "由扬秤衡量引申为名谓称引。"
+    },
+    {
+      "from": "称@chēng@H1",
+      "to": "称@chèn@H1",
+      "type": "polyphonic_pair",
+      "note": "异读对偶：chēng 为引用/称述，chèn 为相称/匹配。"
+    },
+    {
+      "from": "称@chēng@H1",
+      "to": "称@chēng@H4",
+      "type": "evolves_to",
+      "note": "形式化为第四壁严格向下引用 STRATIFIED_QUOTE。"
+    },
+    {
+      "from": "道@dào@H0",
+      "to": "道@dào@H1#1",
+      "type": "evolves_to",
+      "note": "道路具象升华为总体理路「大道」，语义泛化。"
+    },
+    {
+      "from": "道@dào@H0",
+      "to": "道@dào@H1#2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "由通行引申为言说述道动词。"
+    },
+    {
+      "from": "道@dào@H1#1",
+      "to": "道@dào@H2",
+      "type": "stratum_split",
+      "note": "汉唐道教玄学将其升为绝对救度本体(S3)。"
+    },
+    {
+      "from": "道@dào@H2",
+      "to": "道@dào@H3",
+      "type": "evolves_to",
+      "note": "宋明道学与人伦天理合流为终极规范本体(S3)。"
+    },
+    {
+      "from": "道@dào@H1#1",
+      "to": "道@dào@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "overloaded_meta_term",
+      "note": "「道」跨S1/S3/U泛化极重，拒作S1形式原语锚点。"
+    },
+    {
+      "from": "气@qì@H0",
+      "to": "气@qì@H1",
+      "type": "evolves_to",
+      "note": "云气具象泛化为呼吸、流质与精力。"
+    },
+    {
+      "from": "气@qì@H1",
+      "to": "气@qì@H2",
+      "type": "stratum_split",
+      "note": "汉代宇宙论化为元气介质(S2)。"
+    },
+    {
+      "from": "气@qì@H2",
+      "to": "气@qì@H3",
+      "type": "stratum_split",
+      "note": "宋明理学推入理气/气质伦理形上学(S3)。"
+    },
+    {
+      "from": "气@qì@H1",
+      "to": "气@qì@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "overloaded_meta_term",
+      "note": "「气」混杂物理流质与道德气质，拒作S1形式原语锚点。"
+    },
+    {
+      "from": "有@yǒu@H0",
+      "to": "有@yǒu@H1",
+      "type": "evolves_to",
+      "note": "由手持肉引申为存在量化与持有关系。"
+    },
+    {
+      "from": "有@yǒu@H1",
+      "to": "有@yǒu@H3",
+      "type": "stratum_split",
+      "note": "玄学佛典将存在量化推入形上本体「有」(S3)。"
+    },
+    {
+      "from": "无@wú@H0",
+      "to": "无@wú@H1",
+      "type": "evolves_to",
+      "note": "假借为存在否定 ¬∃。"
+    },
+    {
+      "from": "无@wú@H1",
+      "to": "无@wú@H2",
+      "type": "stratum_split",
+      "note": "魏晋玄学与佛典推入形上本无/空性(S3)。"
+    },
+    {
+      "from": "非@fēi@H0",
+      "to": "非@fēi@H1",
+      "type": "evolves_to",
+      "note": "由双翼相背引申为命题判断否定。"
+    },
+    {
+      "from": "非@fēi@H1",
+      "to": "非@fēi@H3",
+      "type": "stratum_split",
+      "note": "判断否定在伦理语境分化为道德是非斥责(S3)。"
+    },
+    {
+      "from": "然@rán@H0",
+      "to": "然@rán@H1#1",
+      "type": "evolves_to",
+      "note": "假借为命题肯定值「然」。"
+    },
+    {
+      "from": "然@rán@H0",
+      "to": "然@rán@H1#2",
+      "type": "shift_derives",
+      "shift": "none",
+      "note": "同时虚化为转折连词「然而」。"
+    },
+    {
+      "from": "否@fǒu@H1",
+      "to": "否@pǐ@H1",
+      "type": "polyphonic_pair",
+      "note": "同字异读：fǒu 为逻辑否定值，pǐ 为易经否卦闭塞态。"
+    },
+    {
+      "from": "若@ruò@H1#1",
+      "to": "若@ruò@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "conditional_vs_simile",
+      "note": "防将譬喻类比(H1#2, S2)混充严格条件蕴涵前件(H1#1, S1)。"
+    },
+    {
+      "from": "则@zé@H0",
+      "to": "则@zé@H1",
+      "type": "evolves_to",
+      "note": "由刻器准则虚化为条件蕴涵连词。"
+    },
+    {
+      "from": "恰@qià@H2",
+      "to": "恰@qià@H4",
+      "type": "evolves_to",
+      "note": "由「恰好」精度副词形式化为双向充要刻画。"
+    },
+    {
+      "from": "推@tuī@H0",
+      "to": "推@tuī@H1",
+      "type": "evolves_to",
+      "note": "由手推排移引申为严密逻辑推演。"
+    },
+    {
+      "from": "推@tuī@H1",
+      "to": "推@tuī@H4",
+      "type": "evolves_to",
+      "note": "形式化为蕴涵关系与律义之界不可推定理。"
+    },
+    {
+      "from": "而@ér@H1#1",
+      "to": "而@ér@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "same_era_polarity_flip",
+      "note": "同一「而」字兼顺承合取与转折限制，须依上下文辨析。"
+    },
+    {
+      "from": "或@huò@H0",
+      "to": "或@huò@H1",
+      "type": "evolves_to",
+      "note": "由邦域初文假借为构造性析取与不定代词。"
+    },
+    {
+      "from": "合@hé@H0",
+      "to": "合@hé@H1",
+      "type": "evolves_to",
+      "note": "由器盖相契引申为组合粘合算子。"
+    },
+    {
+      "from": "合@hé@H1",
+      "to": "合@gě@H1",
+      "type": "polyphonic_pair",
+      "note": "同字异读：hé 为组合粘合，gě 为容量单位「合」（十勺）。"
+    },
+    {
+      "from": "合@hé@H1",
+      "to": "合@hé@H4",
+      "type": "evolves_to",
+      "note": "形式化为裁决合并与全局接缝拉回。"
+    },
+    {
+      "from": "并@bìng@H0",
+      "to": "并@bìng@H1",
+      "type": "evolves_to",
+      "note": "由并立引申为并行与一并合取。"
+    },
+    {
+      "from": "并@bìng@H1",
+      "to": "并@bīng@H2",
+      "type": "polyphonic_pair",
+      "note": "专名异读：bìng 为并行合并，bīng 为汉代并州地名。"
+    },
+    {
+      "from": "必@bì@H1",
+      "to": "必@bì@H2",
+      "type": "stratum_split",
+      "note": "S1逻辑/动力学必然与S2经验必现断言严格分层。"
+    },
+    {
+      "from": "必@bì@H1",
+      "to": "必@bì@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall1_freq_as_necessity",
+      "note": "防将有限样本反复出现误断为无反例必然。"
+    },
+    {
+      "from": "可@kě@H1",
+      "to": "可@kě@H2",
+      "type": "stratum_split",
+      "note": "S1动力学可达可能性与S2经验可行/制度容许分层。"
+    },
+    {
+      "from": "屡@lǚ@H1",
+      "to": "屡@lǚ@H4",
+      "type": "evolves_to",
+      "note": "由屡次重现形式化为无限次重现公平性。"
+    },
+    {
+      "from": "同@tóng@H0",
+      "to": "同@tóng@H1",
+      "type": "evolves_to",
+      "note": "由合口齐一收束为指定观照下等价。"
+    },
+    {
+      "from": "同@tóng@H1",
+      "to": "同@tóng@H4",
+      "type": "evolves_to",
+      "note": "形式化为外延等价与前缀相同条件。"
+    },
+    {
+      "from": "异@yì@H0",
+      "to": "异@yì@H1",
+      "type": "evolves_to",
+      "note": "由分异面具引申为可分辨差异。"
+    },
+    {
+      "from": "异@yì@H1",
+      "to": "异@yì@H4",
+      "type": "evolves_to",
+      "note": "形式化为分裂见证与结果分叉。"
+    },
+    {
+      "from": "逾@yú@H0",
+      "to": "逾@yú@H1",
+      "type": "evolves_to",
+      "note": "由跨越沟壑引申为超越界限。"
+    },
+    {
+      "from": "逾@yú@H1",
+      "to": "逾@yú@H4",
+      "type": "evolves_to",
+      "note": "对应位图槽位溢出与边界越界。"
+    },
+    {
+      "from": "恒@héng@H0",
+      "to": "恒@héng@H1",
+      "type": "evolves_to",
+      "note": "由持久不绝收束为动力学全步不变量。"
+    },
+    {
+      "from": "恒@héng@H1",
+      "to": "恒@héng@H3",
+      "type": "stratum_split",
+      "note": "宋明「恒心」将其道德化为S3意志持久。"
+    },
+    {
+      "from": "常@cháng@H0",
+      "to": "常@cháng@H1",
+      "type": "evolves_to",
+      "note": "假借为跨步恒常不变量(S1)。"
+    },
+    {
+      "from": "常@cháng@H1",
+      "to": "常@cháng@H2",
+      "type": "stratum_split",
+      "note": "不变量(S1)与有限窗经验频率(S2)严禁相混。"
+    },
+    {
+      "from": "常@cháng@H1",
+      "to": "常@cháng@H3",
+      "type": "stratum_split",
+      "note": "第二壁分裂：动力学不变量(S1) vs 伦理纲常规范(S3, 独 ⊭)。"
+    },
+    {
+      "from": "常@cháng@H1",
+      "to": "常@cháng@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_invariant_as_norm",
+      "note": "头号「惯常即正当」偷换陷阱。"
+    },
+    {
+      "from": "常@cháng@H1",
+      "to": "常@cháng@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall1_freq_as_invariant",
+      "note": "防把高频经验「常见」当成无反例「恒常」。"
+    },
+    {
+      "from": "当@dāng@H0",
+      "to": "当@dāng@H1",
+      "type": "evolves_to",
+      "note": "由田值相当引申为时间/处境匹配(S1)。"
+    },
+    {
+      "from": "当@dāng@H1",
+      "to": "当@dàng@H2",
+      "type": "polyphonic_pair",
+      "note": "异读：dāng 表匹配/当下，dàng 表妥当/典当/当作。"
+    },
+    {
+      "from": "当@dāng@H1",
+      "to": "当@dāng@H3",
+      "type": "stratum_split",
+      "note": "第二壁核心分裂：结构相当(S1) vs 规范应当(S3, 独 ⊭)。"
+    },
+    {
+      "from": "当@dāng@H1",
+      "to": "当@dāng@H4",
+      "type": "evolves_to",
+      "note": "在复合词 `当且仅当` 中升格为现代双条件逻辑连词 ↔。"
+    },
+    {
+      "from": "当@dāng@H1",
+      "to": "当@dāng@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_match_to_ought",
+      "note": "严防从「相当/当下」(S1)滑向「应当」(S3)。"
+    },
+    {
+      "from": "当@dāng@H3",
+      "to": "当@dāng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_ought_vs_iff",
+      "note": "隔离裸「当」(S3)与复合逻辑词「当且仅当」(S1 ↔)。"
+    },
+    {
+      "from": "宜@yí@H0",
+      "to": "宜@yí@H1",
+      "type": "evolves_to",
+      "note": "由安妥引申为条件约束下的结构适配(S1)。"
+    },
+    {
+      "from": "宜@yí@H1",
+      "to": "宜@yí@H2",
+      "type": "stratum_split",
+      "note": "分化为有限经验适宜(S2)。"
+    },
+    {
+      "from": "宜@yí@H1",
+      "to": "宜@yí@H3",
+      "type": "stratum_split",
+      "note": "第二壁分裂：结构适配(S1) vs 道德合宜(S3, 独 ⊭)。"
+    },
+    {
+      "from": "宜@yí@H1",
+      "to": "宜@yí@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_fit_to_ought",
+      "note": "防将结构适配偷换为伦理应该。"
+    },
+    {
+      "from": "欲@yù@H0",
+      "to": "欲@yù@H1",
+      "type": "stratum_split",
+      "note": "将冲动求索去道德化，仅作显式条件偏好前件(S1)。"
+    },
+    {
+      "from": "欲@yù@H1",
+      "to": "欲@yù@H2",
+      "type": "stratum_split",
+      "note": "有限观测前缀下的意图外推(S2)。"
+    },
+    {
+      "from": "欲@yù@H1",
+      "to": "欲@yù@H3",
+      "type": "stratum_split",
+      "note": "宋明「人欲」道德贬义域(S3, 独 ⊭)。"
+    },
+    {
+      "from": "欲@yù@H1",
+      "to": "欲@yù@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_preference_vs_vice",
+      "note": "防将中立偏好前件与宋明道德「私欲」混同。"
+    },
+    {
+      "from": "唯@wéi@H1",
+      "to": "唯@wéi@H2",
+      "type": "evolves_to",
+      "note": "区分排他限定「唯独」与古应诺/发语助词。"
+    },
+    {
+      "from": "既@jì@H0",
+      "to": "既@jì@H1",
+      "type": "evolves_to",
+      "note": "由食毕引申为已然前提标记。"
+    },
+    {
+      "from": "为@wéi@H0",
+      "to": "为@wéi@H1",
+      "type": "evolves_to",
+      "note": "由手牵象作引申为施为动作与转化目标。"
+    },
+    {
+      "from": "为@wéi@H1",
+      "to": "为@wèi@H1",
+      "type": "polyphonic_pair",
+      "note": "核心异读：wéi 表施为/成为，wèi 表目的/受益方/因为。"
+    },
+    {
+      "from": "为@wéi@H1",
+      "to": "为@wéi@H2",
+      "type": "evolves_to",
+      "note": "扩展为实证所为与汉唐「为…所…」被动式。"
+    },
+    {
+      "from": "之@zhī@H0",
+      "to": "之@zhī@H1#1",
+      "type": "evolves_to",
+      "note": "由足趾往行虚化为领属投射助词。"
+    },
+    {
+      "from": "之@zhī@H1#1",
+      "to": "之@zhī@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "same_era_slot_ambiguity",
+      "note": "领属投影与宾格代词同形同音，依句法位置消歧。"
+    },
+    {
+      "from": "者@zhě@H1#1",
+      "to": "者@zhě@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "same_era_slot_ambiguity",
+      "note": "子类型名词化与话题判断标记同形，依句式区分。"
+    },
+    {
+      "from": "所@suǒ@H0",
+      "to": "所@suǒ@H1",
+      "type": "evolves_to",
+      "note": "由处所名词虚化为受事像集标记。"
+    },
+    {
+      "from": "以@yǐ@H0",
+      "to": "以@yǐ@H1",
+      "type": "evolves_to",
+      "note": "由手持器具虚化为依据与手段介词。"
+    },
+    {
+      "from": "于@yú@H1",
+      "to": "于@yú@H4",
+      "type": "evolves_to",
+      "note": "由通用语境介词收束为略守卫作用域头。"
+    },
+    {
+      "from": "自@zì@H0",
+      "to": "自@zì@H1#1",
+      "type": "evolves_to",
+      "note": "由指鼻引申为反身自指标记。"
+    },
+    {
+      "from": "自@zì@H1#1",
+      "to": "自@zì@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "same_era_slot_ambiguity",
+      "note": "反身自指(触发Wall 4分层检查)与起点介词「自从」同形。"
+    },
+    {
+      "from": "互@hù@H0",
+      "to": "互@hù@H1",
+      "type": "evolves_to",
+      "note": "由交绞绳具引申为多主体对称耦合。"
+    },
+    {
+      "from": "举@jǔ@H0",
+      "to": "举@jǔ@H2",
+      "type": "evolves_to",
+      "note": "由合力托举经先秦举证推举间接演变为汉唐察举/科举制度。"
+    },
+    {
+      "from": "信@xìn@H0",
+      "to": "信@xìn@H3",
+      "type": "stratum_split",
+      "note": "宋明五常德目之「信」(S3)将原始人言相符抽象为先天伦理条目。"
+    },
+    {
+      "from": "决@jué@H0",
+      "to": "决@jué@H2",
+      "type": "evolves_to",
+      "note": "由决堤行水经先秦决疑间接演变为汉唐司法判决制度。"
+    },
+    {
+      "from": "和@hé@H0",
+      "to": "和@hé@H3",
+      "type": "stratum_split",
+      "note": "宋明太和/中和(S3)将古乐音协和升格为终极本体境界。"
+    },
+    {
+      "from": "好@hǎo@H0",
+      "to": "好@hǎo@H3",
+      "type": "stratum_split",
+      "note": "宋明好善之评(S3)将初象美善道德化。"
+    },
+    {
+      "from": "妄@wàng@H0",
+      "to": "妄@wàng@H2",
+      "type": "stratum_split",
+      "note": "佛典虚妄(S3)将失实初义转入识心修持域。"
+    },
+    {
+      "from": "宜@yí@H0",
+      "to": "宜@yí@H2",
+      "type": "evolves_to",
+      "note": "由室内安妥经先秦结构适配演变为汉唐经验适宜。"
+    },
+    {
+      "from": "常@cháng@H0",
+      "to": "常@cháng@H3",
+      "type": "stratum_split",
+      "note": "汉宋三纲五常(S3)与器物初象及S1恒常不变量无直接推导关系。"
+    },
+    {
+      "from": "录@lù@H0",
+      "to": "录@lù@H2",
+      "type": "evolves_to",
+      "note": "由刻记初象经先秦采录间接演为汉唐簿录实录档案。"
+    },
+    {
+      "from": "录@lù@H0",
+      "to": "录@lù@H4",
+      "type": "evolves_to",
+      "note": "由刻记留痕演变为现代可机核有限审计日志前缀 FiniteLog。"
+    },
+    {
+      "from": "恒@héng@H0",
+      "to": "恒@héng@H3",
+      "type": "stratum_split",
+      "note": "宋明「恒心」(S3)将持久初象道德化为意志恒常。"
+    },
+    {
+      "from": "恶@è@H0",
+      "to": "恶@è@H3",
+      "type": "stratum_split",
+      "note": "宋明善恶二元(S3)将过失初义绝对道德化。"
+    },
+    {
+      "from": "承@chéng@H0",
+      "to": "承@chéng@H3",
+      "type": "stratum_split",
+      "note": "宋明道统承传(S3)将奉受初象升格为规范谱系。"
+    },
+    {
+      "from": "承@chéng@H3",
+      "to": "承@chéng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_moralization",
+      "note": "防将宋明道统承传(S3)混同于可机核交接覆盖工件(S1)。"
+    },
+    {
+      "from": "护@hù@H0",
+      "to": "护@hù@H3",
+      "type": "stratum_split",
+      "note": "宋明护道/护法(S3)将救护初象规范意识形态化。"
+    },
+    {
+      "from": "权@quán@H0",
+      "to": "权@quán@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "institutional_shift",
+      "note": "器物秤锤(H0)与制度支配力权力(H2)不可混淆。"
+    },
+    {
+      "from": "权@quán@H0",
+      "to": "权@quán@H3",
+      "type": "conflation_hazard",
+      "hazard_kind": "wall2_and_era_drift",
+      "note": "器物秤锤(H0)与宋明主权纲常(H3, S3)无推导关系。"
+    },
+    {
+      "from": "节@jié@H0",
+      "to": "节@jié@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "era_drift",
+      "note": "竹节初象(H0)与现代图节点(H4)仅存弱分段隐喻。"
+    },
+    {
+      "from": "证@zhèng@H0",
+      "to": "证@zhèng@H2",
+      "type": "stratum_split",
+      "note": "佛典内证亲证(S3)脱离原始言告对质之外部可核性。"
+    },
+    {
+      "from": "谐@xié@H0",
+      "to": "谐@xié@H2",
+      "type": "stratum_split",
+      "note": "汉唐礼乐教化和谐(S3)将众音协律审美伦理化。"
+    },
+    {
+      "from": "验@yàn@H2",
+      "to": "验@yàn@H4",
+      "type": "evolves_to",
+      "note": "汉唐有限样本勘验/医验演变为现代第一壁有限窗实验检验(S2)。"
+    }
+  ]
+}
