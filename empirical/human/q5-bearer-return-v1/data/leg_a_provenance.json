@@ -1,0 +1,28 @@
+[
+  {
+    "bytes": 86089,
+    "fetched_utc": "2026-12-17T16:26:25Z",
+    "file": "data/wb_SL_GDP_PCAP_EM_KD_raw.zip",
+    "http_status": 200,
+    "response_headers": {
+      "Content-Length": "86089",
+      "Content-Type": "application/zip",
+      "Date": "Thu, 17 Dec 2026 16:26:25 GMT",
+      "Last-Modified": "Thu, 17 Dec 2026 16:06:47 GMT"
+    },
+    "sha256": "71e36db4bc2083ad6be6890e5a434438ea7f64999052f692cd3d4e5e73743cfd",
+    "url": "https://api.worldbank.org/v2/en/indicator/SL.GDP.PCAP.EM.KD?downloadformat=csv"
+  },
+  {
+    "bytes": 257700,
+    "fetched_utc": "2026-12-17T16:26:26Z",
+    "file": "data/ilo_SDG_1041_NOC_RT_A_raw.csv",
+    "http_status": 200,
+    "response_headers": {
+      "Content-Type": "application/octet-stream",
+      "Date": "Thu, 17 Dec 2026 16:26:26 GMT"
+    },
+    "sha256": "0ea3cf8dcf52b62a224c84b3183136417cf1105fd51c9b0b034fb741fb7d4422",
+    "url": "https://rplumber.ilo.org/data/indicator/?id=SDG_1041_NOC_RT_A&lang=en&type=code&format=.csv"
+  }
+]

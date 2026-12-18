@@ -1,0 +1,565 @@
+{
+  "n_files": 93,
+  "provider": "mempool.space public REST API",
+  "retrieved_utc": "2026-12-17",
+  "sources": [
+    {
+      "bytes": 21651,
+      "file": "data/raw/difficulty_adjustments.json",
+      "sha256": "b12060510058c268dc85a0ed7ce0c59f8b3855f6f469f3c80b573b878241ae55",
+      "url": "https://mempool.space/api/v1/mining/difficulty-adjustments"
+    },
+    {
+      "bytes": 8780,
+      "file": "data/raw/pools/1hash.json",
+      "sha256": "00f01ca5b3aa553c0d385afa2cc26198045f51a879633328e0ed77893c1375bc",
+      "url": "https://mempool.space/api/v1/mining/pool/1hash/hashrate"
+    },
+    {
+      "bytes": 1414,
+      "file": "data/raw/pools/1m1x.json",
+      "sha256": "8874c021c53103094730eecfc29fefd60bfecd2d8efe8d5bf4378a0fa6caa8e4",
+      "url": "https://mempool.space/api/v1/mining/pool/1m1x/hashrate"
+    },
+    {
+      "bytes": 21709,
+      "file": "data/raw/pools/1thash.json",
+      "sha256": "1e35720902494db33590d793338202bacfa4366db686aa69f43aa44c6e573789",
+      "url": "https://mempool.space/api/v1/mining/pool/1thash/hashrate"
+    },
+    {
+      "bytes": 4596,
+      "file": "data/raw/pools/21inc.json",
+      "sha256": "86a26315a6cefca7626f15bba4de60a5e219c51e3a0fe773b5e731cfbe099178",
+      "url": "https://mempool.space/api/v1/mining/pool/21inc/hashrate"
+    },
+    {
+      "bytes": 5942,
+      "file": "data/raw/pools/50btc.json",
+      "sha256": "8abd5ee3a34cdd6515402f46242db8bc6e4ab5e1b9634beef59ba9d9924466dd",
+      "url": "https://mempool.space/api/v1/mining/pool/50btc/hashrate"
+    },
+    {
+      "bytes": 6656,
+      "file": "data/raw/pools/58coin.json",
+      "sha256": "5fddf8712952533b1bc3ee2f5c7250ce74be8fe03a70806e4e768454c1a85426",
+      "url": "https://mempool.space/api/v1/mining/pool/58coin/hashrate"
+    },
+    {
+      "bytes": 64250,
+      "file": "data/raw/pools/antpool.json",
+      "sha256": "20808996aa2adb970011e0062e717f701964c8e8af73cbc9272dfc95438814d9",
+      "url": "https://mempool.space/api/v1/mining/pool/antpool/hashrate"
+    },
+    {
+      "bytes": 4534,
+      "file": "data/raw/pools/asicminer.json",
+      "sha256": "9d140d0c7f05323d7685f24c0f239e8a46a1a166db4f2e52d34fc6bbb5fabb4e",
+      "url": "https://mempool.space/api/v1/mining/pool/asicminer/hashrate"
+    },
+    {
+      "bytes": 4639,
+      "file": "data/raw/pools/batpool.json",
+      "sha256": "9a634492a0f284592bd6acc51d378c32eebeadfdae50265522fd1d039074f7d1",
+      "url": "https://mempool.space/api/v1/mining/pool/batpool/hashrate"
+    },
+    {
+      "bytes": 35377,
+      "file": "data/raw/pools/binancepool.json",
+      "sha256": "47392af1c16b052f5e3f3bddb456c2fb3e88e0dd3c1df10094e40aa51d0f4bbf",
+      "url": "https://mempool.space/api/v1/mining/pool/binancepool/hashrate"
+    },
+    {
+      "bytes": 21668,
+      "file": "data/raw/pools/bitclub.json",
+      "sha256": "b263fee6622dae753fd1b341b0826d5da2ce0ef93fd9476d94fc6afc05b2e21d",
+      "url": "https://mempool.space/api/v1/mining/pool/bitclub/hashrate"
+    },
+    {
+      "bytes": 7107,
+      "file": "data/raw/pools/bitcoinaffiliatenetwork.json",
+      "sha256": "a69637f58df69a9d93ec8132ad231c1a99fff41a7988624d9d249b8815a062f2",
+      "url": "https://mempool.space/api/v1/mining/pool/bitcoinaffiliatenetwork/hashrate"
+    },
+    {
+      "bytes": 21536,
+      "file": "data/raw/pools/bitcoincom.json",
+      "sha256": "60f481202f501042bc595c085e2b14326c5501d4f2aa935e680512162a5c3bc6",
+      "url": "https://mempool.space/api/v1/mining/pool/bitcoincom/hashrate"
+    },
+    {
+      "bytes": 5967,
+      "file": "data/raw/pools/bitcoinindia.json",
+      "sha256": "a1b3be0b85ba921d6fc02a02d73128132dceee05ca16dabdd0bcf1d6f9c8b5a5",
+      "url": "https://mempool.space/api/v1/mining/pool/bitcoinindia/hashrate"
+    },
+    {
+      "bytes": 7652,
+      "file": "data/raw/pools/bitcoinrussia.json",
+      "sha256": "68c901bdc0cd87adb6631d573f2ca462e8451c175cae333ea53fc63efa17fb83",
+      "url": "https://mempool.space/api/v1/mining/pool/bitcoinrussia/hashrate"
+    },
+    {
+      "bytes": 29265,
+      "file": "data/raw/pools/bitfury.json",
+      "sha256": "b60f6f4a69861bfc286ba158ab2b328c28b73c666e0b5be6a0e181e749d0a782",
+      "url": "https://mempool.space/api/v1/mining/pool/bitfury/hashrate"
+    },
+    {
+      "bytes": 28732,
+      "file": "data/raw/pools/bitminter.json",
+      "sha256": "cd3dea5319f9dad88b6cbd6a99e0572dd0f227551daab6bb25a30dda63aadc2a",
+      "url": "https://mempool.space/api/v1/mining/pool/bitminter/hashrate"
+    },
+    {
+      "bytes": 5099,
+      "file": "data/raw/pools/bitparking.json",
+      "sha256": "4277b3b126040292b9947a3ead75b8239879cf3bf32a96607ec2183071f9976a",
+      "url": "https://mempool.space/api/v1/mining/pool/bitparking/hashrate"
+    },
+    {
+      "bytes": 21190,
+      "file": "data/raw/pools/bixin.json",
+      "sha256": "df2378e7e8dabecd3906b3cfe3c83db74e4ed18bd0a155f994468ec367e61f62",
+      "url": "https://mempool.space/api/v1/mining/pool/bixin/hashrate"
+    },
+    {
+      "bytes": 79465,
+      "file": "data/raw/pools/braiinspool.json",
+      "sha256": "05cb75fca08069fa0d90277e7428f2f22233d0c9553777edbcb52af4fce20551",
+      "url": "https://mempool.space/api/v1/mining/pool/braiinspool/hashrate"
+    },
+    {
+      "bytes": 19214,
+      "file": "data/raw/pools/btcc.json",
+      "sha256": "9950b9a82366531f4cdd9c7aafc5b9ca8ba7c1065411e5bdd02120c34e46f00d",
+      "url": "https://mempool.space/api/v1/mining/pool/btcc/hashrate"
+    },
+    {
+      "bytes": 18596,
+      "file": "data/raw/pools/btcguild.json",
+      "sha256": "1982f74991c30acf05a36e1f485bfa6ff92ebad10a5f3dc46c072a192b2a0336",
+      "url": "https://mempool.space/api/v1/mining/pool/btcguild/hashrate"
+    },
+    {
+      "bytes": 5454,
+      "file": "data/raw/pools/btcnuggets.json",
+      "sha256": "0459cdf5a628a392839f0389edda52a714b699d7029634b5c193767f4192c610",
+      "url": "https://mempool.space/api/v1/mining/pool/btcnuggets/hashrate"
+    },
+    {
+      "bytes": 23383,
+      "file": "data/raw/pools/btctop.json",
+      "sha256": "41e516ef464372548319a36a07a414331acddc54a0d92c18f46ad3a0e760adf1",
+      "url": "https://mempool.space/api/v1/mining/pool/btctop/hashrate"
+    },
+    {
+      "bytes": 7117,
+      "file": "data/raw/pools/btpool.json",
+      "sha256": "d5537f182e16b25397c8a0e39b239493b20a8aa315f07d1871fdd1819dccfe13",
+      "url": "https://mempool.space/api/v1/mining/pool/btpool/hashrate"
+    },
+    {
+      "bytes": 18883,
+      "file": "data/raw/pools/bwpool.json",
+      "sha256": "7afd4efb0c002660044316a930a2578e1361f3ce38c2c36e77fdae8ebb14137e",
+      "url": "https://mempool.space/api/v1/mining/pool/bwpool/hashrate"
+    },
+    {
+      "bytes": 3163,
+      "file": "data/raw/pools/bytepool.json",
+      "sha256": "697811e494aff7329d6bcfb5ee9527cb0d468160f89d61af5ee751fdf440f0a4",
+      "url": "https://mempool.space/api/v1/mining/pool/bytepool/hashrate"
+    },
+    {
+      "bytes": 3847,
+      "file": "data/raw/pools/canoepool.json",
+      "sha256": "2a0295cbaffaf096354e9d6f0cc4c176a0702554360dfc080ee2555c6c06fa37",
+      "url": "https://mempool.space/api/v1/mining/pool/canoepool/hashrate"
+    },
+    {
+      "bytes": 20441,
+      "file": "data/raw/pools/carbonnegative.json",
+      "sha256": "05fd95cebab9faf8fe8923ae7ebb93c920c9ff6381e7629d57aec7623f04798c",
+      "url": "https://mempool.space/api/v1/mining/pool/carbonnegative/hashrate"
+    },
+    {
+      "bytes": 6686,
+      "file": "data/raw/pools/cloudhashing.json",
+      "sha256": "160ff7343d9fc02b0b3745d3f44a6d51f3beb57767b6eeb8515dbfd94f98f972",
+      "url": "https://mempool.space/api/v1/mining/pool/cloudhashing/hashrate"
+    },
+    {
+      "bytes": 54049,
+      "file": "data/raw/pools/cloverpool.json",
+      "sha256": "0d0f470133e0fb765acccab60e529dc0b55c8488e0ab523b4a780cf6110e0d60",
+      "url": "https://mempool.space/api/v1/mining/pool/cloverpool/hashrate"
+    },
+    {
+      "bytes": 3877,
+      "file": "data/raw/pools/coinlab.json",
+      "sha256": "c01642fee6360f116b5ebab369629ce79124fba3c93253c071d004e0bae6fba2",
+      "url": "https://mempool.space/api/v1/mining/pool/coinlab/hashrate"
+    },
+    {
+      "bytes": 2825,
+      "file": "data/raw/pools/cointerra.json",
+      "sha256": "35c7b9f2392476fbbbad5f87bb89f3bd5d39fbd9b6b22fff1bb910e4176dded5",
+      "url": "https://mempool.space/api/v1/mining/pool/cointerra/hashrate"
+    },
+    {
+      "bytes": 6518,
+      "file": "data/raw/pools/connectbtc.json",
+      "sha256": "d1c10e33056cc433639410cd732319bcabbb8f1490c7042dbe41871f7e729e22",
+      "url": "https://mempool.space/api/v1/mining/pool/connectbtc/hashrate"
+    },
+    {
+      "bytes": 5353,
+      "file": "data/raw/pools/digitalbtc.json",
+      "sha256": "0ce9182ebc3bdefd0ee948b5acb4dfe7872060a8361bea05ed861321d02c8028",
+      "url": "https://mempool.space/api/v1/mining/pool/digitalbtc/hashrate"
+    },
+    {
+      "bytes": 1564,
+      "file": "data/raw/pools/digitalxmintsy.json",
+      "sha256": "3772b84c7ba684c6ed3e1e4dff823e4851c2ee65720829620aaae5e3f13a072b",
+      "url": "https://mempool.space/api/v1/mining/pool/digitalxmintsy/hashrate"
+    },
+    {
+      "bytes": 5647,
+      "file": "data/raw/pools/dpool.json",
+      "sha256": "b09f6a18925359e1a6ffcb537b60c936539644d8c8243967c7c4834e1b65bb61",
+      "url": "https://mempool.space/api/v1/mining/pool/dpool/hashrate"
+    },
+    {
+      "bytes": 20538,
+      "file": "data/raw/pools/eclipsemc.json",
+      "sha256": "b8160b88d224b00544a4160e21fdd33cf615315ca4dbb8ae36fd72c515e17b7f",
+      "url": "https://mempool.space/api/v1/mining/pool/eclipsemc/hashrate"
+    },
+    {
+      "bytes": 27347,
+      "file": "data/raw/pools/eligius.json",
+      "sha256": "6a27c45d0401ca5057336c91b29edd20a4fbed115fa22fb35700f3c8ea6be6ed",
+      "url": "https://mempool.space/api/v1/mining/pool/eligius/hashrate"
+    },
+    {
+      "bytes": 11683,
+      "file": "data/raw/pools/emcdpool.json",
+      "sha256": "379756931ff14afe88402b2ebff88daec20d5af006295f9f5fb28714d01e18c0",
+      "url": "https://mempool.space/api/v1/mining/pool/emcdpool/hashrate"
+    },
+    {
+      "bytes": 1048,
+      "file": "data/raw/pools/exxbw.json",
+      "sha256": "9c4d3f849ccf7f2ee7ee0fb61f6924b02fd83bc89430ce5c8d6bb05cc6bcb9a2",
+      "url": "https://mempool.space/api/v1/mining/pool/exxbw/hashrate"
+    },
+    {
+      "bytes": 68378,
+      "file": "data/raw/pools/f2pool.json",
+      "sha256": "da4e50ddcdedc592cfb0578474868936a407f190abf759d1f3503dec3f287c03",
+      "url": "https://mempool.space/api/v1/mining/pool/f2pool/hashrate"
+    },
+    {
+      "bytes": 32592,
+      "file": "data/raw/pools/foundryusa.json",
+      "sha256": "82be0e35fcd567d65dfe0309a5861072e9527e1947970f40fafa44bf2273b2c2",
+      "url": "https://mempool.space/api/v1/mining/pool/foundryusa/hashrate"
+    },
+    {
+      "bytes": 8301,
+      "file": "data/raw/pools/gbminers.json",
+      "sha256": "2197bdfaeb579ff1015d38372f685c5548767612ae84c6e51655281ab1765f04",
+      "url": "https://mempool.space/api/v1/mining/pool/gbminers/hashrate"
+    },
+    {
+      "bytes": 4884,
+      "file": "data/raw/pools/gdpool.json",
+      "sha256": "69ce111bc6b774c9ca51867f8fc674402f990ef4c402e96111a0001ca4416715",
+      "url": "https://mempool.space/api/v1/mining/pool/gdpool/hashrate"
+    },
+    {
+      "bytes": 16001,
+      "file": "data/raw/pools/ghashio.json",
+      "sha256": "43e8bc676ccea7a121fd0826924aad16b79bb153fc8b529eded5e3ed9f77dbaa",
+      "url": "https://mempool.space/api/v1/mining/pool/ghashio/hashrate"
+    },
+    {
+      "bytes": 4772,
+      "file": "data/raw/pools/gogreenlight.json",
+      "sha256": "9d02fd97622c6530481bdef50bd365fab6972406d033691ddb6e8cb52e133eac",
+      "url": "https://mempool.space/api/v1/mining/pool/gogreenlight/hashrate"
+    },
+    {
+      "bytes": 5653,
+      "file": "data/raw/pools/hhtt.json",
+      "sha256": "f1c94367fe3b8ff7c4065fd53d6602e4fec9c0462ac6692d44ac4117088114e0",
+      "url": "https://mempool.space/api/v1/mining/pool/hhtt/hashrate"
+    },
+    {
+      "bytes": 19283,
+      "file": "data/raw/pools/huobipool.json",
+      "sha256": "4edc439952fd6028ee88bb2c2f616e3b73a7505c1a5d04c11c8a849714044697",
+      "url": "https://mempool.space/api/v1/mining/pool/huobipool/hashrate"
+    },
+    {
+      "bytes": 5175,
+      "file": "data/raw/pools/innopolistech.json",
+      "sha256": "ef834f458b46429283f87035ab635b71214bd91054036bc48be98361634d86ba",
+      "url": "https://mempool.space/api/v1/mining/pool/innopolistech/hashrate"
+    },
+    {
+      "bytes": 24674,
+      "file": "data/raw/pools/kanopool.json",
+      "sha256": "738f8f45fcd4e5789983fa7a79a94e61a43fb64d2dd1bf5a9b3942c8902d886a",
+      "url": "https://mempool.space/api/v1/mining/pool/kanopool/hashrate"
+    },
+    {
+      "bytes": 11888,
+      "file": "data/raw/pools/kncminer.json",
+      "sha256": "7472b034856c944aad1ccebc789aba2cd48ca0c816c19155d57e1b5f414ac8f3",
+      "url": "https://mempool.space/api/v1/mining/pool/kncminer/hashrate"
+    },
+    {
+      "bytes": 7289,
+      "file": "data/raw/pools/kucoinpool.json",
+      "sha256": "72b521c842b2ca33999b6f63bb5e0bc743e6efb111d870e0bdc3cac8319fd20a",
+      "url": "https://mempool.space/api/v1/mining/pool/kucoinpool/hashrate"
+    },
+    {
+      "bytes": 4628,
+      "file": "data/raw/pools/lubiancom.json",
+      "sha256": "7a22f25bcef6fa1a604c12e2e119d78ba40847406b565722b94c01e5e6b4a722",
+      "url": "https://mempool.space/api/v1/mining/pool/lubiancom/hashrate"
+    },
+    {
+      "bytes": 26441,
+      "file": "data/raw/pools/luxor.json",
+      "sha256": "5dd2d2aacc30328225b83c9eba747ea4d02495c0f6f2d4a91a427344d5684b45",
+      "url": "https://mempool.space/api/v1/mining/pool/luxor/hashrate"
+    },
+    {
+      "bytes": 28764,
+      "file": "data/raw/pools/marapool.json",
+      "sha256": "3a7e122977ea5f9a7d7d5c51916ec61cc121111349b3f335ca19a55fc9bfe35c",
+      "url": "https://mempool.space/api/v1/mining/pool/marapool/hashrate"
+    },
+    {
+      "bytes": 5773,
+      "file": "data/raw/pools/maxbtc.json",
+      "sha256": "90ae9fd907c2cbeb9fbb430bb1ea934cebb56adfc07a34d37d5ba46ee74ac95f",
+      "url": "https://mempool.space/api/v1/mining/pool/maxbtc/hashrate"
+    },
+    {
+      "bytes": 7510,
+      "file": "data/raw/pools/megabigpower.json",
+      "sha256": "4edcded80d56078ee0d8f5063a42f09c5c2d0a4bf4f92c42f9d438024b86dba6",
+      "url": "https://mempool.space/api/v1/mining/pool/megabigpower/hashrate"
+    },
+    {
+      "bytes": 5710,
+      "file": "data/raw/pools/miningsquared.json",
+      "sha256": "6c29e8563b595e15ab813160d1624bfbb711f996e7323523871f8a44d9724593",
+      "url": "https://mempool.space/api/v1/mining/pool/miningsquared/hashrate"
+    },
+    {
+      "bytes": 13009,
+      "file": "data/raw/pools/nicehash.json",
+      "sha256": "86737d0202d85fb41bd00fa05f0062eea3930e586ccf2a4507f4ffb333fff183",
+      "url": "https://mempool.space/api/v1/mining/pool/nicehash/hashrate"
+    },
+    {
+      "bytes": 3567,
+      "file": "data/raw/pools/nmcbit.json",
+      "sha256": "16824d2b8bda95dec92485a30cec290a5142d871b01e78d622cea8d4f0266985",
+      "url": "https://mempool.space/api/v1/mining/pool/nmcbit/hashrate"
+    },
+    {
+      "bytes": 8067,
+      "file": "data/raw/pools/novablock.json",
+      "sha256": "2fd51fcab4b6b58e16a3d78477d42f0c2fcf5a50b0e4523e38145c829ca4ea8b",
+      "url": "https://mempool.space/api/v1/mining/pool/novablock/hashrate"
+    },
+    {
+      "bytes": 14607,
+      "file": "data/raw/pools/ocean.json",
+      "sha256": "eead18bf814a101f90621ded226005c804770c26d5d9fef08811a49a7304e719",
+      "url": "https://mempool.space/api/v1/mining/pool/ocean/hashrate"
+    },
+    {
+      "bytes": 10083,
+      "file": "data/raw/pools/okexpool.json",
+      "sha256": "3c9032721d131f9ef96ed245eb59ec2e81527e308df44d99f2322302b818ec38",
+      "url": "https://mempool.space/api/v1/mining/pool/okexpool/hashrate"
+    },
+    {
+      "bytes": 8146,
+      "file": "data/raw/pools/okkong.json",
+      "sha256": "6407dcbe2b6d42d6336fc4313be7baa6c82cb51cd302c10ae13cc291188bf652",
+      "url": "https://mempool.space/api/v1/mining/pool/okkong/hashrate"
+    },
+    {
+      "bytes": 2518,
+      "file": "data/raw/pools/okpooltop.json",
+      "sha256": "ded473faaa07ef8bdad70e810319b4845734a8bbd7919a45174a3b065ebec497",
+      "url": "https://mempool.space/api/v1/mining/pool/okpooltop/hashrate"
+    },
+    {
+      "bytes": 11561,
+      "file": "data/raw/pools/ozcoin.json",
+      "sha256": "55c9b813799094e3ac566e7120f314492537fcf0dacf1a5ba235f2dafdc16073",
+      "url": "https://mempool.space/api/v1/mining/pool/ozcoin/hashrate"
+    },
+    {
+      "bytes": 4121,
+      "file": "data/raw/pools/pegapool.json",
+      "sha256": "60ddcaa8a0e968e1f34515ff13cd3717184d1e3ae5ed4b5c41f23d145e429620",
+      "url": "https://mempool.space/api/v1/mining/pool/pegapool/hashrate"
+    },
+    {
+      "bytes": 9551,
+      "file": "data/raw/pools/polmine.json",
+      "sha256": "784993098f06b0e5506e9737d5131438940701318d44834ecdb57036b447513b",
+      "url": "https://mempool.space/api/v1/mining/pool/polmine/hashrate"
+    },
+    {
+      "bytes": 42148,
+      "file": "data/raw/pools/poolin.json",
+      "sha256": "c20bb344b72403a39f6fd821a4e51070eda76a0e49f9a94f0e7460ad05d99cee",
+      "url": "https://mempool.space/api/v1/mining/pool/poolin/hashrate"
+    },
+    {
+      "bytes": 3526,
+      "file": "data/raw/pools/rawpool.json",
+      "sha256": "23c5c28a154446f2a64ad4b76f8fd168be6b38bfdc279dcb288e7e12f96842a2",
+      "url": "https://mempool.space/api/v1/mining/pool/rawpool/hashrate"
+    },
+    {
+      "bytes": 29798,
+      "file": "data/raw/pools/sbicrypto.json",
+      "sha256": "112d2580676a703d4bc5a4f2173a1744b923c938c0068e0a0117e4b46fceec88",
+      "url": "https://mempool.space/api/v1/mining/pool/sbicrypto/hashrate"
+    },
+    {
+      "bytes": 16672,
+      "file": "data/raw/pools/secpool.json",
+      "sha256": "7772d3e10e14bff3c957860598219e7e5435ede4923e0bf6e08ac08ad3d73b49",
+      "url": "https://mempool.space/api/v1/mining/pool/secpool/hashrate"
+    },
+    {
+      "bytes": 1899,
+      "file": "data/raw/pools/secretsuperstar.json",
+      "sha256": "d266a1871e986146117b05df04628127fa4fda79378694cb4f9f28831847d6e0",
+      "url": "https://mempool.space/api/v1/mining/pool/secretsuperstar/hashrate"
+    },
+    {
+      "bytes": 4335,
+      "file": "data/raw/pools/shawnp0wers.json",
+      "sha256": "e95fb0d5996fcafff64350816747e8629d10fc5180adc20e57cc28f5acc7f3e8",
+      "url": "https://mempool.space/api/v1/mining/pool/shawnp0wers/hashrate"
+    },
+    {
+      "bytes": 9559,
+      "file": "data/raw/pools/sigmapoolcom.json",
+      "sha256": "ef4b2ec559402a5e85252ee5776b321a14fd92d9495d2a56c8d35de522ddd252",
+      "url": "https://mempool.space/api/v1/mining/pool/sigmapoolcom/hashrate"
+    },
+    {
+      "bytes": 16704,
+      "file": "data/raw/pools/solock.json",
+      "sha256": "247558b25a83e721a42278a972bf1e6a5c2fa9f4e25b40e3632e042ce0ac525d",
+      "url": "https://mempool.space/api/v1/mining/pool/solock/hashrate"
+    },
+    {
+      "bytes": 25539,
+      "file": "data/raw/pools/spiderpool.json",
+      "sha256": "cf1504dee45cec53af4210f3ed7ff31e51bec77aef4b088f85b50fee6c7ba403",
+      "url": "https://mempool.space/api/v1/mining/pool/spiderpool/hashrate"
+    },
+    {
+      "bytes": 1171,
+      "file": "data/raw/pools/tangpool.json",
+      "sha256": "7b79a0cc7e59bc6998c70b6f5b76423b11315a603abfbbc8bd2076bd26ffa019",
+      "url": "https://mempool.space/api/v1/mining/pool/tangpool/hashrate"
+    },
+    {
+      "bytes": 13804,
+      "file": "data/raw/pools/telco214.json",
+      "sha256": "c33a89f451aaaa1dbe0521d4da86318295dd9a5098fdbe83847498dc53df0285",
+      "url": "https://mempool.space/api/v1/mining/pool/telco214/hashrate"
+    },
+    {
+      "bytes": 4966,
+      "file": "data/raw/pools/terrapool.json",
+      "sha256": "5ae17f11f6ff2511a315a4d97a588db4f9dbe45f0928d403db87b3917d83c52c",
+      "url": "https://mempool.space/api/v1/mining/pool/terrapool/hashrate"
+    },
+    {
+      "bytes": 4763,
+      "file": "data/raw/pools/tigerpoolnet.json",
+      "sha256": "b443db1754299cc16fb62e5b2d0b429bcf091aa7c0463d2f3f9fe2dc11188baf",
+      "url": "https://mempool.space/api/v1/mining/pool/tigerpoolnet/hashrate"
+    },
+    {
+      "bytes": 10347,
+      "file": "data/raw/pools/triplemining.json",
+      "sha256": "0bd95838f98509c22d230d0a98f91f93d3f8ce4023f3e69cbc35a212c56dc61d",
+      "url": "https://mempool.space/api/v1/mining/pool/triplemining/hashrate"
+    },
+    {
+      "bytes": 3128,
+      "file": "data/raw/pools/trustpool.json",
+      "sha256": "101f540af36981673530d647488ca8e66e912a308ea2b7db912a86ebc0160008",
+      "url": "https://mempool.space/api/v1/mining/pool/trustpool/hashrate"
+    },
+    {
+      "bytes": 23492,
+      "file": "data/raw/pools/ultimuspool.json",
+      "sha256": "d553f5f1bf552407a296098cef68eec6e696bd9f89eb8771a98114cc406af04d",
+      "url": "https://mempool.space/api/v1/mining/pool/ultimuspool/hashrate"
+    },
+    {
+      "bytes": 73771,
+      "file": "data/raw/pools/unknown.json",
+      "sha256": "7972b74857018380a9c3494c0541f097d937e086bf89f353deca0b54e61081b3",
+      "url": "https://mempool.space/api/v1/mining/pool/unknown/hashrate"
+    },
+    {
+      "bytes": 53347,
+      "file": "data/raw/pools/viabtc.json",
+      "sha256": "920402f559e72428ec313bb747a4ef15443cf3c36ff57b8d14440a51248e5dfc",
+      "url": "https://mempool.space/api/v1/mining/pool/viabtc/hashrate"
+    },
+    {
+      "bytes": 2868,
+      "file": "data/raw/pools/waterhole.json",
+      "sha256": "45ae82029a6037737bcfeaab4d4ef3e3d1e451b5d09be423e772d234f0ac707d",
+      "url": "https://mempool.space/api/v1/mining/pool/waterhole/hashrate"
+    },
+    {
+      "bytes": 16585,
+      "file": "data/raw/pools/wayicn.json",
+      "sha256": "6aaf3858d5830923d75d820bd8c6c196e5e0a83f9496a8b00bf64a6bef042b22",
+      "url": "https://mempool.space/api/v1/mining/pool/wayicn/hashrate"
+    },
+    {
+      "bytes": 15297,
+      "file": "data/raw/pools/whitepool.json",
+      "sha256": "34b46be88c1b2b0acdf1063cebef4949a8881ad4da3ebb5246edd7bcad4f59f5",
+      "url": "https://mempool.space/api/v1/mining/pool/whitepool/hashrate"
+    },
+    {
+      "bytes": 1008,
+      "file": "data/raw/pools/yourbtcnet.json",
+      "sha256": "2155aeb1c67ebda3b4667e8c225d75abc3bcc5b4bcec706b919677cee5089d08",
+      "url": "https://mempool.space/api/v1/mining/pool/yourbtcnet/hashrate"
+    },
+    {
+      "bytes": 30119,
+      "file": "data/raw/pools_all.json",
+      "sha256": "1be0649a2ccf3c8e7d6c3292f7488a1f217d8d83a089af9c47786c3385a64c71",
+      "url": "https://mempool.space/api/v1/mining/pools/all"
+    }
+  ]
+}
