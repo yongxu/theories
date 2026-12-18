@@ -1,6 +1,8 @@
 import Dao.Core.Observation
 import Dao.Core.Composition
+import Dao.Core.FiniteLog
 import Dao.Core.Meta
+import Dao.Analysis.Operational
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -333,14 +335,51 @@ theorem tvDistPushKernelDobrushin {α β : Type*} [Fintype α] [Fintype β]
             ring
     exact le_of_mul_le_mul_left hBound hT
 
+/-- Embed a finite distribution `FinDist α` as a normalized state in `Operational.simplexBaseNormSpace α`. -/
+def FinDist.toSimplexState {α : Type*} [Fintype α] (μ : FinDist α) :
+    Dao.Analysis.Operational.State (Dao.Analysis.Operational.simplexBaseNormSpace α) where
+  val := μ.w
+  pos := μ.nonneg
+  unitOne := μ.sumEqOne
+
+/-- `tvDist` on `FinDist α` equals the base-seminorm distance `baseDist` on `Operational.simplexBaseNormSpace α`. -/
+theorem tvDistEqSimplexBaseDist {α : Type*} [Fintype α] (μ ν : FinDist α) :
+    tvDist μ ν = (Dao.Analysis.Operational.simplexBaseNormSpace α).baseDist μ.w ν.w := by
+  unfold tvDist Dao.Analysis.Operational.BaseNormSpace.baseDist
+  rw [Dao.Analysis.Operational.simplexBaseSeminormEqL1]
+  rfl
+
+/-- Any Markov kernel `K : FinKernel α β` induces a `PositiveUnitMap` between simplex base-norm spaces. -/
+def pushKernelPositiveUnitMap {α β : Type*} [Fintype α] [Fintype β]
+    (K : FinKernel α β) :
+    Dao.Analysis.Operational.PositiveUnitMap
+      (Dao.Analysis.Operational.simplexBaseNormSpace α)
+      (Dao.Analysis.Operational.simplexBaseNormSpace β) where
+  map :=
+    { toFun := fun f b => ∑ a : α, f a * (K a).w b
+      map_add' := fun f g => by
+        ext b
+        simp [add_mul, Finset.sum_add_distrib]
+      map_smul' := fun c f => by
+        ext b
+        simp [mul_assoc, Finset.mul_sum] }
+  mapsCone := fun hf b => Finset.sum_nonneg fun a _ => mul_nonneg (hf a) ((K a).nonneg b)
+  preservesTrace := fun f => by
+    change (∑ b : β, ∑ a : α, f a * (K a).w b) = ∑ a : α, f a
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [← Finset.mul_sum, (K a).sumEqOne, mul_one]
+
 /-- **Total Variation Data-Processing Inequality (`tvDistDpi`, P2 construction):**
-pushforward through any finite Markov kernel cannot increase total variation distance. -/
-@[pillar P2 construction]
+pushforward through any finite Markov kernel cannot increase total variation distance, derived
+directly from `Dao.Analysis.Operational.baseDistDpi` (`baseSeminormDpi` / `Core.Composition.IsScaleDPI`). -/
+@[pillar P2 construction, refines Dao.Core.Composition.dpiScaleComp]
 theorem tvDistDpi {α β : Type*} [Fintype α] [Fintype β]
     (K : FinKernel α β) (μ ν : FinDist α) :
     tvDist (pushKernel K μ) (pushKernel K ν) ≤ tvDist μ ν := by
-  have h := tvDistPushKernelDobrushin K (fun a a' => tvDistLeOne (K a) (K a')) μ ν
-  rwa [one_mul] at h
+  rw [tvDistEqSimplexBaseDist, tvDistEqSimplexBaseDist]
+  exact Dao.Analysis.Operational.baseDistDpi (pushKernelPositiveUnitMap K)
+    μ.toSimplexState ν.toSimplexState
 
 /-- One-step kernel perturbation bound in total variation. -/
 theorem tvDistPushKernelStep {α β : Type*} [Fintype α] [Fintype β]
@@ -457,13 +496,32 @@ theorem tvDistIsScaleDpi (M : Dao.Core.Persistence.OrderedScale ℝ)
   rw [hLe]
   exact tvDistDpi K μ ν
 
+/-- Over `Operational.realOrderedScale`, `IsScaleDPI` for `tvQuasiDist` is directly `Operational.baseDistDpi`. -/
+theorem tvDistIsScaleDpiReal {α β : Type*} [Fintype α] [Fintype β] (K : FinKernel α β) :
+    Dao.Core.Composition.IsScaleDPI
+      (tvQuasiDist Dao.Analysis.Operational.realOrderedScale rfl rfl rfl α)
+      (tvQuasiDist Dao.Analysis.Operational.realOrderedScale rfl rfl rfl β)
+      (pushKernel K) := by
+  intro μ ν
+  change tvDist (pushKernel K μ) (pushKernel K ν) ≤ tvDist μ ν
+  rw [tvDistEqSimplexBaseDist, tvDistEqSimplexBaseDist]
+  exact Dao.Analysis.Operational.baseDistDpi (pushKernelPositiveUnitMap K)
+    μ.toSimplexState ν.toSimplexState
+
 /-! ## 2. Kullback–Leibler Divergence & Binary Relative Entropy -/
 
-/-- Generalized finite-set Kullback–Leibler sum `∑ i ∈ s, p i * (log (p i) - log (q i))`. -/
+/-- Generalized finite-set Kullback–Leibler sum `∑ i ∈ s, p i * (Real.log (p i) - Real.log (q i))`.
+Because Mathlib defines `Real.log 0 = 0`, this sum is always real-valued and assigns `0` to terms
+with `p i > 0, q i = 0` rather than `+∞`; true relative-entropy inequalities require explicit support
+inclusion (`∀ i ∈ s, q i = 0 → p i = 0`). -/
 noncomputable def klDivFinset {ι : Type*} (s : Finset ι) (p q : ι → ℝ) : ℝ :=
   ∑ i ∈ s, p i * (Real.log (p i) - Real.log (q i))
 
-/-- Kullback–Leibler divergence `D_KL(p ‖ q)` between two finite distributions. -/
+/-- Finite Kullback–Leibler sum `D_KL(p ‖ q)` using Mathlib's total real logarithm (`Real.log 0 = 0`).
+In particular, mutually singular point masses (such as `diracDist true` and `diracDist false`)
+evaluate to `0` here rather than `+∞`; genuine divergence properties (`klDivNonneg`,
+`klDivEqZeroIff`, `klDivDpi`) require the explicit absolute-continuity hypothesis `AbsCont p q`
+(`∀ a, q.w a = 0 → p.w a = 0`). -/
 noncomputable def klDiv {α : Type*} [Fintype α] (p q : FinDist α) : ℝ :=
   klDivFinset Finset.univ p.w q.w
 
@@ -1180,6 +1238,125 @@ theorem klDivPushMapLe {α β : Type*} [Fintype α] [Fintype β]
   rw [pushMapEqPushKernelDirac f p, pushMapEqPushKernelDirac f q]
   exact klDivDpi (fun a => diracDist (f a)) p q hAc
 
+/-- Finite log-sum inequality derived directly from `klDivFinsetNonneg`. -/
+theorem logSumIneq {ι : Type*} (s : Finset ι) (q p : ι → ℝ)
+    (hq : ∀ i ∈ s, 0 ≤ q i) (hp : ∀ i ∈ s, 0 ≤ p i)
+    (hsupp : ∀ i ∈ s, p i = 0 → q i = 0) :
+    (∑ i ∈ s, q i) * (Real.log (∑ i ∈ s, q i) - Real.log (∑ i ∈ s, p i)) ≤
+      ∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i)) := by
+  set Q : ℝ := ∑ i ∈ s, q i
+  set P : ℝ := ∑ i ∈ s, p i
+  have hQnonneg : 0 ≤ Q := Finset.sum_nonneg hq
+  have hPnonneg : 0 ≤ P := Finset.sum_nonneg hp
+  rcases eq_or_lt_of_le hQnonneg with hQ0 | hQpos
+  · have hqzero : ∀ i ∈ s, q i = 0 := (Finset.sum_eq_zero_iff_of_nonneg hq).mp hQ0.symm
+    rw [← hQ0, zero_mul]
+    have hsum0 : ∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i)) = 0 :=
+      Finset.sum_eq_zero fun i hi => by rw [hqzero i hi, zero_mul]
+    rw [hsum0]
+  · have hPpos : 0 < P := by
+      refine lt_of_le_of_ne hPnonneg fun hP0 => ?_
+      have hpzero : ∀ i ∈ s, p i = 0 := (Finset.sum_eq_zero_iff_of_nonneg hp).mp hP0.symm
+      have hqzero : ∀ i ∈ s, q i = 0 := fun i hi => hsupp i hi (hpzero i hi)
+      have hQzero : Q = 0 := Finset.sum_eq_zero hqzero
+      linarith
+    let qhat : ι → ℝ := fun i => q i / Q
+    let phat : ι → ℝ := fun i => p i / P
+    have hqhatNonneg : ∀ i ∈ s, 0 ≤ qhat i := fun i hi => div_nonneg (hq i hi) hQpos.le
+    have hphatNonneg : ∀ i ∈ s, 0 ≤ phat i := fun i hi => div_nonneg (hp i hi) hPpos.le
+    have hqhatSum : ∑ i ∈ s, qhat i = 1 := by
+      simp only [qhat]
+      rw [← Finset.sum_div]
+      exact div_self hQpos.ne'
+    have hphatSum : ∑ i ∈ s, phat i = 1 := by
+      simp only [phat]
+      rw [← Finset.sum_div]
+      exact div_self hPpos.ne'
+    have hAc : ∀ i ∈ s, phat i = 0 → qhat i = 0 := fun i hi hpi0 => by
+      have hp0 : p i = 0 := (div_eq_zero_iff.mp hpi0).resolve_right hPpos.ne'
+      simp only [qhat, hsupp i hi hp0, zero_div]
+    have hKlNonneg := klDivFinsetNonneg s qhat phat hqhatNonneg hqhatSum hphatNonneg hphatSum hAc
+    have hScaled : 0 ≤ Q * klDivFinset s qhat phat := mul_nonneg hQpos.le hKlNonneg
+    have hRewrite :
+        Q * klDivFinset s qhat phat =
+          (∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i))) -
+            Q * (Real.log Q - Real.log P) := by
+      unfold klDivFinset
+      rw [Finset.mul_sum]
+      have hterm : ∀ i ∈ s,
+          Q * (qhat i * (Real.log (qhat i) - Real.log (phat i))) =
+            q i * (Real.log (q i) - Real.log (p i)) - q i * (Real.log Q - Real.log P) := by
+        intro i hi
+        by_cases hqi : q i = 0
+        · simp [qhat, hqi]
+        · have hpi : p i ≠ 0 := fun hp0 => hqi (hsupp i hi hp0)
+          simp only [qhat, phat]
+          rw [Real.log_div hqi hQpos.ne', Real.log_div hpi hPpos.ne']
+          field_simp [hQpos.ne']
+          ring
+      rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, ← Finset.sum_mul]
+    rw [hRewrite] at hScaled
+    linarith
+
+/-- Convex mixture predicate `P = (1 - w) * B + w * Q` on finite distributions. -/
+def Mixed {Ω : Type*} [Fintype Ω] (w : ℝ) (B Q P : FinDist Ω) : Prop :=
+  ∀ o, P.w o = (1 - w) * B.w o + w * Q.w o
+
+/-- Mixing with a shared baseline `B` at weight `0 < w ≤ 1` preserves absolute continuity. -/
+theorem mixedAc {Ω : Type*} [Fintype Ω] {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1)
+    {B Q₁ Q₀ P₁ P₀ : FinDist Ω} (h₁ : Mixed w B Q₁ P₁) (h₀ : Mixed w B Q₀ P₀)
+    (hQ : AbsCont Q₁ Q₀) : AbsCont P₁ P₀ := by
+  intro o ho
+  rw [h₀ o] at ho
+  have hb := mul_nonneg (sub_nonneg.mpr hw1) (B.nonneg o)
+  have hq := mul_nonneg hw.le (Q₀.nonneg o)
+  have z : w * Q₀.w o = 0 := by linarith
+  rw [h₁ o, hQ o ((mul_eq_zero.mp z).resolve_left hw.ne'), mul_zero, add_zero]
+  linarith
+
+/-- **Mixture KL Attenuation (`mixedKl`):**
+mixing two distributions `Q₁ ≪ Q₀` with a shared baseline `B` at weight `w ∈ (0, 1]` attenuates KL
+divergence linearly by `w`: `klDiv P₁ P₀ ≤ w * klDiv Q₁ Q₀` (derived via `logSumIneq`). -/
+theorem mixedKl {Ω : Type*} [Fintype Ω] {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1)
+    {B Q₁ Q₀ P₁ P₀ : FinDist Ω} (h₁ : Mixed w B Q₁ P₁) (h₀ : Mixed w B Q₀ P₀)
+    (hQ : AbsCont Q₁ Q₀) : klDiv P₁ P₀ ≤ w * klDiv Q₁ Q₀ := by
+  unfold klDiv klDivFinset
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro o _
+  let b := (1 - w) * B.w o
+  let u : Bool → ℝ := fun i => if i then w * Q₁.w o else b
+  let v : Bool → ℝ := fun i => if i then w * Q₀.w o else b
+  have hb : 0 ≤ b := mul_nonneg (sub_nonneg.mpr hw1) (B.nonneg o)
+  have hu : ∀ i ∈ Finset.univ, 0 ≤ u i := by
+    intro i _
+    cases i
+    · exact hb
+    · exact mul_nonneg hw.le (Q₁.nonneg o)
+  have hv : ∀ i ∈ Finset.univ, 0 ≤ v i := by
+    intro i _
+    cases i
+    · exact hb
+    · exact mul_nonneg hw.le (Q₀.nonneg o)
+  have hs : ∀ i ∈ Finset.univ, v i = 0 → u i = 0 := by
+    intro i _ hi
+    cases i
+    · exact hi
+    · exact mul_eq_zero.mpr (Or.inr (hQ o ((mul_eq_zero.mp hi).resolve_left hw.ne')))
+  have h := logSumIneq Finset.univ u v hu hv hs
+  simp [u, v, add_comm] at h
+  rw [h₁ o, h₀ o]
+  change (b + w * Q₁.w o) * _ ≤ _
+  calc
+    _ ≤ (w * Q₁.w o) * (Real.log (w * Q₁.w o) - Real.log (w * Q₀.w o)) := by
+      simpa only [add_comm] using h
+    _ = _ := by
+      by_cases hz : Q₁.w o = 0
+      · simp [hz]
+      · have hz₀ : Q₀.w o ≠ 0 := fun e => hz (hQ o e)
+        rw [Real.log_mul hw.ne' hz, Real.log_mul hw.ne' hz₀]
+        ring
+
 /-! ## 4. Observational Blindness & Zero-TV Fiber-Split Floor -/
 
 /-- Support restriction of a law on `Bool × Bool` to the diagonal `{(false,false), (true,true)}`. -/
@@ -1368,6 +1545,53 @@ theorem zeroTvFiberSplitFloor :
     (agreeRefutesClosedCert (Agree := fun x y => obs x = obs y) (PropU := target)
       (u₁ := (true, true)) (u₂ := (true, false)) rfl rfl (by decide) cert hClosed).2.2
   exact ⟨hNonConst, hZeroTv, hExactHalf, hDiagFloor, hExpDiff, hReadout, hSplit, hNotClosed, hRefute⟩
+
+/-- Any `FiberSplit obs target` is a `Core.FiniteLog.PrefixSplit` at `prefixOf := fun _ => obs`
+with unrestricted domain `D := fun _ => True`. -/
+theorem fiberSplitIffPrefixSplit {α Obs : Type*} (obs : α → Obs) (target : α → Prop) (T : ℕ) :
+    FiberSplit obs target ↔
+      Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
+  ⟨fun ⟨g, b, hEq, hg, hb⟩ => ⟨g, b, trivial, trivial, hEq, hg, hb⟩,
+   fun ⟨g, b, _, _, hEq, hg, hb⟩ => ⟨g, b, hEq, hg, hb⟩⟩
+
+/-- Connect any `FiberSplit obs target` (and hence `zeroTvReadoutSplitGeneral`) directly to
+`Core.FiniteLog.PrefixSplit`, `Core.Observation.Closed` refutation, and sound alarm silence. -/
+theorem zeroTvReadoutSplitPrefixSplit {α Obs : Type*}
+    (obs : α → Obs) (target : α → Prop) (hSplit : FiberSplit obs target) (T : ℕ) :
+    Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
+    (∀ cert : α → Prop,
+      Closed (fun x y => obs x = obs y) cert →
+      ¬ ((∀ x, target x → cert x) ∧ (∀ x, cert x → target x))) ∧
+    ¬ Dao.Core.FiniteLog.ExactPrefixCert (fun _ => obs) (fun _ => True) target T ∧
+    (∀ alarm : Obs → Bool,
+      Dao.Core.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
+      ∃ b : α, ¬ target b ∧ alarm (obs b) = false) := by
+  have hp : Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
+    (fiberSplitIffPrefixSplit obs target T).mp hSplit
+  refine ⟨hp, fun cert hClosed ⟨hComp, hSound⟩ =>
+    Dao.Core.FiniteLog.splitRefutesClosedCert hp cert hClosed
+      ⟨fun x _ => hComp x, fun x _ => hSound x⟩,
+    Dao.Core.FiniteLog.splitRefutesExactCert hp, fun alarm hSound => ?_⟩
+  obtain ⟨b, _, hNot, hSilent⟩ := Dao.Core.FiniteLog.splitPassesBad hp alarm hSound
+  exact ⟨b, hNot, hSilent⟩
+
+/-- Direct bridge from `zeroTvFiberSplitFloor` to `Core.FiniteLog.PrefixSplit` and `Core.Observation.Closed`. -/
+theorem zeroTvFiberSplitFloorPrefixSplit (T : ℕ) :
+    let obs : Bool × Bool → Bool := Prod.fst
+    let target : Bool × Bool → Prop := fun x => x.1 = x.2
+    Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
+    ¬ Closed (fun x y => obs x = obs y) target ∧
+    (∀ cert : Bool × Bool → Prop,
+      Closed (fun x y => obs x = obs y) cert →
+      ¬ ((∀ x, target x → cert x) ∧ (∀ x, cert x → target x))) ∧
+    (∀ alarm : Bool → Bool,
+      Dao.Core.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
+      ∃ b : Bool × Bool, ¬ target b ∧ alarm (obs b) = false) := by
+  intro obs target
+  have hFloor := zeroTvFiberSplitFloor
+  have hSplit : FiberSplit obs target := hFloor.2.2.2.2.2.2.1
+  have hBridge := zeroTvReadoutSplitPrefixSplit obs target hSplit T
+  exact ⟨hBridge.1, hFloor.2.2.2.2.2.2.2.1, hBridge.2.1, hBridge.2.2.2⟩
 
 /-! ## 5. Boolean Hypercube Walsh Orthogonality & Parity Linear-Correlation Obstruction -/
 
