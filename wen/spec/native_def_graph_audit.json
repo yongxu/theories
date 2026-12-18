@@ -942,7 +942,7 @@
       "formal/Dao/Alignment/Mechanistic.lean": "87c0e867c7749d10deeb7903ccd84445a75df6bdc2782efecc490c1691df21d3",
       "formal/Dao/Alignment/MultiAgentCoSelection.lean": "7f2f2202be14c93a4a0563490a3fd946aabf0f8a8cd88d65ef8fb3c56ff67f55",
       "formal/Dao/Alignment/MultiSeasonRegen.lean": "783cc1d22d55f8b4585e70796f12ea0b9bb7bbc3c172f73182a59c1598ce8dca",
-      "formal/Dao/Alignment/OssCommitSplitBridge.lean": "9cb3081cb3d8fdc6461f98f991c276414f1ec67c8e939294353d482286ea6303",
+      "formal/Dao/Alignment/OssCommitSplitBridge.lean": "373047d1052d5882a20e52d23872798888271e0b8ff7d78b2adbb2e870dcffbb",
       "formal/Dao/Alignment/ProjectedReport.lean": "19d14bc4634322181bda0d86abe7e87d06032ff5ce43f5a29a894e490db2aed1",
       "formal/Dao/Alignment/RealHarmSplitBridge.lean": "809ace5d44bb2b714d7ed629e5f722e8d677cedf60a68981f89773582fc71912",
       "formal/Dao/Alignment/Refinement.lean": "54bed9a266976ee931c8dc45fa9a75daf8ffd1e15a2ef0d522cb1cf71edddd10",
