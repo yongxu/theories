@@ -841,8 +841,8 @@
           "stratum": "S2",
           "status": "collision_flagged",
           "gloss": "权重/权利（weight / right）：现代科学中兼译数值权重，法政中兼译主体权利，极易跨义撞车。",
-          "source_hint": "Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
-          "excludes": "同一「权」字在H4同时承载数值系数、强制力、主体权利三义。"
+          "source_hint": "近现代科学/法政借译（weight / right）；与主权义之辨对照见 Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
+          "excludes": "同一「权」字在H4同时承载数值系数、强制力、主体权利三义；openMirrorNonSovereignty 辨析的是与 H3 主权/权柄之别。"
         }
       ]
     },

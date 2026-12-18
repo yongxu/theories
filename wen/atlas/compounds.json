@@ -62,7 +62,7 @@
       "kind": "ordered_ab_ne_ba",
       "parts": [
         "闭@bì@H1#2",
-        "环@huán@H4#1"
+        "环@huán@H4#2"
       ],
       "meaning": "将输出接回输入形成反馈回路（feedback loop），使误差得以持续修正或被放大。",
       "contrast_with": "环闭",
@@ -75,7 +75,7 @@
       "form": "环闭",
       "kind": "ordered_ab_ne_ba",
       "parts": [
-        "环@huán@H4#1",
+        "环@huán@H4#2",
         "闭@bì@H4"
       ],
       "meaning": "在回路/圈层上谓词或局步已闭合无逃逸，偏静态封闭性判定而非搭建反馈环。",
@@ -489,7 +489,7 @@
       "form": "环戾",
       "kind": "idiom_pair",
       "parts": [
-        "环@huán@H4#1",
+        "环@huán@H4#2",
         "戾@lì@H1"
       ],
       "meaning": "局部虽两两相洽，绕闭合环一周却生扭曲违戾（non-trivial holonomy）。",
@@ -613,7 +613,7 @@
         "Dao.Core.JointKernel.jointKernelIffObservedKernel",
         "Dao.Core.Continuation.exactSummaryIffSame"
       ],
-      "note": "对应 M1 经核分解主线：联合核(JointKernel)与可观过程核的等价条件由 FiberLift/观测精确性给出，与 Continuation 最小摘要定理相通。"
+      "note": "对应 M1 经核分解主线：jointKernelIffObservedKernel 无前提地（对任意 P、q）刻画可观核等价于观测过程之存续核；FiberLift 则是另立的提升假设，用于将一般守卫与可达性从观测域拉回原态，与 Continuation.exactSummaryIffSame 最小摘要刻画相呼应。"
     },
     {
       "id": "SPEC-03",
@@ -649,7 +649,7 @@
       "sense_ids": [
         "局@jú@H1",
         "洽@qià@H1",
-        "环@huán@H4#1",
+        "环@huán@H4#2",
         "戾@lì@H1",
         "覆@fù@H1#1",
         "贯@guàn@H1#1",
@@ -695,7 +695,7 @@
         "Dao.Core.Composition.concurrentDrainBreachesFloor",
         "Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate"
       ],
-      "note": "将渔场早收线、两湾单季同录分裂与并发耗竭破底三处见证汇于一体，说明为何需在尚可补救之探期守住底线。"
+      "note": "将渔场早收线（healthyIffRecruiting）、两湾单季同录分裂（singleSeasonLogSplitsMultiSeasonFate，配合见证定义 fisherySplit）与并发耗竭破底（concurrentDrainBreachesFloor）汇于一体，说明为何需在尚可补救之探期守住底线。"
     },
     {
       "id": "SPEC-06",
@@ -727,8 +727,8 @@
     },
     {
       "id": "SPEC-07",
-      "title": "注意力稀释与上下文扰动（M13）",
-      "text": "权重归一而恒正，杂象骤增则焦散重微，既有存续之证遂遭扰动。",
+      "title": "注意力归一化与扰动下存续（M13 锚点）",
+      "text": "权重归一而恒正；若容许扰动不越存续之界，则既有存续证仍可保不失。",
       "sense_ids": [
         "重@zhòng@H4",
         "恒@héng@H1",
@@ -749,12 +749,12 @@
         "Dao.Learning.AttentionAndICL.softmaxWeightSumOne",
         "Dao.Learning.RelationalGenesis.viabilityCertDisturbed"
       ],
-      "note": "对应 M13 注意力归一化与稀释机制：softmax 权重恒正且和为一，长上下文无关象增加时稀释核心权重并扰动既定存续证书。"
+      "note": "softmaxDenomPos、softmaxWeightPos 与 softmaxWeightSumOne 刻画 softmax 权重恒正且和为一（稀释/Dobrushin 秩塌缩另见 AttentionAndICL.lean 专有定理，不由此三引理推出）；viabilityCertDisturbed 证明的是正向不变性迁移：在 hWithin 与 hInv 条件下，容许扰动下 ViabilityCert 仍成立。"
     },
     {
       "id": "SPEC-08",
       "title": "复利锁定与总额盲视",
-      "text": "势随复利日积而深，若唯观总额而不察微损，过门限即锁死难退。",
+      "text": "势随复利日积而深，若唯观总额而不察微损，则生盲隙；及期冻其先势而未锁，则恒不锁，可逆之径亦然。",
       "sense_ids": [
         "势@shì@H4",
         "积@jī@H1",
@@ -776,7 +776,7 @@
         "Dao.Alignment.CompoundingLockIn.aboveExitThresholdReverts",
         "Dao.Alignment.EndogenousLockIn.reversibleRunNeverLocked"
       ],
-      "note": "总额监控会遮蔽局部承受者损失；一旦越过延迟门槛则进入冻结锁定，唯有可逆运行路径永不锁死。"
+      "note": "aggregateMonitorBlindToBearerLoss 证明总额监控对局部承受者损失盲视；delayedGatedFrozenAfterDelay 证明自延迟刻 d 起冻结领先算力后，若 d 刻未锁定则 ∀t≥d 皆不锁定；aboveExitThresholdReverts 在 exitThresh>0 且 exitDrop>0 下证明存在 k 使轨迹回落至阈值之下；reversibleRunNeverLocked 在显式假设 hTrials、hBalanced、hNoise、hMargin 下证明该可逆运行不锁定（非唯一性断言）。"
     },
     {
       "id": "SPEC-09",
@@ -803,7 +803,7 @@
         "Dao.Alignment.BrakeReview.noQuorumAfterInvocation",
         "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick"
       ],
-      "note": "对应刹车复核定理：启用后若无法定人数则停留在刹车态，唯一必然有效的解除通道依赖预设日落到期刻(sunset tick)。"
+      "note": "对应刹车复核定理（显式前提 0 < s.quorumThreshold）：belowQuorumStays 保持票数低于法定门槛之不变量（quorumVotes < quorumThreshold）；noQuorumAfterInvocation 由此推出启用后无法通过投票撤销；releaseStepMustBeSunsetTick 证明任何将 brakeActive 转为 false 的步骤必为到期刻（a = .tick ∧ u.ticksRemaining ≤ 1）。"
     },
     {
       "id": "SPEC-10",

@@ -64,7 +64,7 @@
     {
       "from": "信@xìn@H1",
       "to": "验@yàn@H1",
-      "type": "dual_of",
+      "type": "causal_chain",
       "note": "信(xìn)言实相符须经由验(yàn)之征验兑现；未验之信在S3层易滑向盲从。"
     },
     {

@@ -1126,7 +1126,7 @@
     {
       "sense_id": "漏@lòu@H4",
       "dynamic_id": "D-ALN-019",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "singleSuccessorGateMissesNondetBadBranch 刻画单后继门控漏检不良分支。"
     },
     {
@@ -1492,7 +1492,7 @@
     {
       "sense_id": "绝@jué@H1#2",
       "dynamic_id": "D-ALN-011",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "upstreamCut 对应切断上游依赖。"
     },
     {
@@ -1594,7 +1594,7 @@
     {
       "sense_id": "节@jié@H1#1",
       "dynamic_id": "D-ALN-021",
-      "fit": "exact_primitive",
+      "fit": "partial_facet",
       "note": "ReceiptToken 严格对应剖竹合符之交接信凭「符节」。"
     },
     {
@@ -2140,7 +2140,7 @@
     {
       "sense_id": "验@yàn@H4",
       "dynamic_id": "D-CORE-052",
-      "fit": "exact_primitive",
+      "fit": "wall_marker",
       "note": "第一壁「模世之界」(验 ⊭)：同前缀分裂证伪精确分类器。"
     },
     {
