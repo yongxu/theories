@@ -2,5 +2,2107 @@
   "schema_version": "wen-atlas-glyphs-v1",
   "family_id": "06_governance_timing_harmony",
   "family_title": "共治时机与和合",
-  "glyphs": []
+  "glyphs": [
+    {
+      "char": "录",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "lù"
+      ],
+      "etymology_h0": "《说文》：「录，金色也。」本像汲水辘轳下垂之形（彔），引申为刻木记数、登录档案（后繁作「錄」）。",
+      "unifying_core": "将经过之迹按序留存为可回溯之有限记录载体。",
+      "atlas_position": "共治审计与第一壁（验 ⊭）的前缀记录载体，联结「证」「验」「警」「漏」。",
+      "senses": [
+        {
+          "id": "录@lù@H0",
+          "reading": "lù",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "刻记/汲具初象（彔）：把流逝状态刻下可验之痕。",
+          "source_hint": "甲骨/金文彔形，《说文》录/彔部"
+        },
+        {
+          "id": "录@lù@H1",
+          "reading": "lù",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "记录/采录：把轨迹前缀写入有限日志，形成后续警报与裁决的可读输入。",
+          "source_hint": "《礼记》《荀子》录事、采录",
+          "excludes": "不等同于完整真值历史；有限录总有未录之未来分支。"
+        },
+        {
+          "id": "录@lù@H2",
+          "reading": "lù",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "簿录/实录：制度化档案与史传名录，属有限观测窗口中的经验记载。",
+          "source_hint": "汉唐目录学、实录体"
+        },
+        {
+          "id": "录@lù@H4",
+          "reading": "lù",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "日志前缀/审计记录（FiniteLog / AuditTrace）：只保已发生切面的可机核轨迹。",
+          "source_hint": "Dao.Alignment.Refinement.DynamicTraceValidFrom"
+        }
+      ]
+    },
+    {
+      "char": "警",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "jǐng"
+      ],
+      "etymology_h0": "从敬从言，本义为戒慎之言、以言相诫，使闻者惊觉而守戒。",
+      "unifying_core": "在不可逆损害尚可避免前发出戒示信号，促发复核或刹车。",
+      "atlas_position": "前缀警报与妄报/漏报权衡之枢轴，直接面对第一壁（模世之界）。",
+      "senses": [
+        {
+          "id": "警@jǐng@H0",
+          "reading": "jǐng",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "敬言戒告：以言语令人警觉戒惧。",
+          "source_hint": "《说文》：「警，戒也。」"
+        },
+        {
+          "id": "警@jǐng@H1",
+          "reading": "jǐng",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "示警/戒备：依眼前征象发出风险提示，唤起及时干预。",
+          "source_hint": "《左传》《周礼》警戒",
+          "excludes": "警报本身不保证无妄报亦不保证无漏报。"
+        },
+        {
+          "id": "警@jǐng@H2",
+          "reading": "jǐng",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "警巡/兵警制度化戒护：从信号扩展为行政纠察职能。",
+          "source_hint": "汉唐警备、宋明巡警"
+        },
+        {
+          "id": "警@jǐng@H4",
+          "reading": "jǐng",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "mapped",
+          "gloss": "告警器/异常检测触发（Alarm）：仅读有限前缀的分类判决，受分裂界制约。",
+          "source_hint": "Dao.Core.FiniteLog / RealHarmSplitBridge",
+          "excludes": "精确前缀告警只在无同前缀安全/危险分裂处存在。"
+        }
+      ]
+    },
+    {
+      "char": "妄",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "wàng"
+      ],
+      "etymology_h0": "从亡从女（古义或谓失度虚乱），本义为乱、失实无据、非理而作。",
+      "unifying_core": "在无足够区分根据时强行下断或触发误报（假阳性/越据断言）。",
+      "atlas_position": "与「漏」构成前缀告警两类误差对偶（误报 vs 漏报）。",
+      "senses": [
+        {
+          "id": "妄@wàng@H0",
+          "reading": "wàng",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "乱/失实之初象：越离实情与法度。",
+          "source_hint": "《说文》：「妄，乱也。」"
+        },
+        {
+          "id": "妄@wàng@H1",
+          "reading": "wàng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "妄断/误报（False Alarm）：在安全轨迹上无据发警或妄加断言。",
+          "source_hint": "《墨经》《韩非子》妄说、妄言",
+          "excludes": "先秦「妄」亦含伦理斥责，映射至S1时仅取「无据误判」义。"
+        },
+        {
+          "id": "妄@wàng@H2",
+          "reading": "wàng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典虚妄/妄念（viparyāsa/vikalpa）：执假为真之识心迷乱，属修持价值域。",
+          "source_hint": "汉译佛典「妄想」「真妄」",
+          "excludes": "勿与S1有限窗假阳性告警混同。"
+        },
+        {
+          "id": "妄@wàng@H4",
+          "reading": "wàng",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "假阳性/误报警（false positive）：有限观测窗下误拒安全分支。",
+          "source_hint": "Dao.Core.Boundaries.prefixSplitNotBothRight"
+        }
+      ]
+    },
+    {
+      "char": "漏",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "lòu"
+      ],
+      "etymology_h0": "从水从屚（屋穿水下），本义为刻漏计时滴水与器物渗漏。",
+      "unifying_core": "应当捕获或保住之信号/危象从边界缝隙悄然流失。",
+      "atlas_position": "与「妄」对偶：同前缀分裂下若禁绝「妄」报，则必然引发「漏」报。",
+      "senses": [
+        {
+          "id": "漏@lòu@H0",
+          "reading": "lòu",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "屋漏渗滴与铜壶滴漏：一指失守泄出，一指以渗漏定刻。",
+          "source_hint": "《说文》：「漏，以铜受水刻节，昼夜百刻。」"
+        },
+        {
+          "id": "漏@lòu@H1",
+          "reading": "lòu",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遗漏/失察（False Negative / Missed Bad）：危险轨迹经同前缀未被告警截获。",
+          "source_hint": "《尚书》《韩非子》疏漏、遗漏",
+          "excludes": "与「妄」同受前缀分裂限制，不能在分裂处同时归零。"
+        },
+        {
+          "id": "漏@lòu@H2",
+          "reading": "lòu",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典有漏/无漏（āsrava）：烦恼渗漏之修证范畴。",
+          "source_hint": "汉译佛典「漏尽通」",
+          "excludes": "S3修证概念，不入S1形式核。"
+        },
+        {
+          "id": "漏@lòu@H4",
+          "reading": "lòu",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "漏报/盲隙（false negative / blind gap）：门控单分支审计或粗前缀漏检不良分支。",
+          "source_hint": "Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"
+        }
+      ]
+    },
+    {
+      "char": "探",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "tàn"
+      ],
+      "etymology_h0": "从手从罙（深入穴中索取），本义为伸手远取、深入试索。",
+      "unifying_core": "在「缺」处主动施予有代价的探测动作，以分辨尚难区分的分支。",
+      "atlas_position": "从被动观照（「录」「验」）转向主动辨析（`PROBE`），连结「决」「择」。",
+      "senses": [
+        {
+          "id": "探@tàn@H0",
+          "reading": "tàn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "远取深索：伸手入幽暗未知处摸索。",
+          "source_hint": "《说文》：「探，远取之也。」"
+        },
+        {
+          "id": "探@tàn@H1",
+          "reading": "tàn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "试探/探查：在分支未明时主动付出探测步，消解「缺」位。",
+          "source_hint": "《论语》探汤、《庄子》探珠",
+          "excludes": "主动探查必付代价或改变可达处境，非零扰动全知偷看。"
+        },
+        {
+          "id": "探@tàn@H2",
+          "reading": "tàn",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "勘探/访察：有限资源下的系统采样与田野勘查。",
+          "source_hint": "唐宋探访使、勘探"
+        },
+        {
+          "id": "探@tàn@H4",
+          "reading": "tàn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "引导探针（PROBE）：单调解析「缺」之探测算子，含私有监控分裂风险。",
+          "source_hint": "wen_op_v0.json PROBE; Dao.Alignment.CoGovernance"
+        }
+      ]
+    },
+    {
+      "char": "期",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "qī",
+        "jī"
+      ],
+      "etymology_h0": "从月其声（《说文》：「会也」），本义为约定之会合时日；又读 jī 表示一周岁（后多作「朞」）。",
+      "unifying_core": "跨步展开中预定的到期节点、复核时限或约定窗口。",
+      "atlas_position": "刹车到期撤销（sunset tick）、有界公平期限之时间锚点。",
+      "senses": [
+        {
+          "id": "期@qī@H0",
+          "reading": "qī",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "会合之期：以月相定会期。",
+          "source_hint": "《说文》：「期，会也。」"
+        },
+        {
+          "id": "期@qī@H1",
+          "reading": "qī",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "限期/到期节点（Sunset Tick）：预定必须复核或解除锁定的离散步。",
+          "source_hint": "《礼记》《战国策》期约、后期",
+          "excludes": "到期解除靠时钟推进至期，不靠正门槛下的撤回投票。"
+        },
+        {
+          "id": "期@jī@H1",
+          "reading": "jī",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "周年/一周期（jī，通「朞」）：岁时复返之一完整轮次。",
+          "source_hint": "《论语》「期月而已可也」「期年」"
+        },
+        {
+          "id": "期@qī@H2",
+          "reading": "qī",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "期望/预期：有限经验基础上的前瞻估测。",
+          "source_hint": "汉唐「期许」「预期」"
+        },
+        {
+          "id": "期@qī@H4",
+          "reading": "qī",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "日落时标/有界等待期（sunsetTick / BoundedFair）：治理机制必须履行或释放的截止时刻。",
+          "source_hint": "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick"
+        }
+      ]
+    },
+    {
+      "char": "限",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "xiàn"
+      ],
+      "etymology_h0": "从阜艮声，本义为高险阻隔之界、门槛。",
+      "unifying_core": "划定可达范围、权限、时间或预算之有界边界。",
+      "atlas_position": "有界公平、视界界限与防泵钟约束之关键尺度词。",
+      "senses": [
+        {
+          "id": "限@xiàn@H0",
+          "reading": "xiàn",
+          "era": "H0",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "阻隔门槛：地形险阻或门限。",
+          "source_hint": "《说文》：「限，阻也。一曰门榍。」"
+        },
+        {
+          "id": "限@xiàn@H1",
+          "reading": "xiàn",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "界限/上限：不可逾越或必须守住的状态/时步边界。",
+          "source_hint": "《孟子》《荀子》限隔、有限"
+        },
+        {
+          "id": "限@xiàn@H2",
+          "reading": "xiàn",
+          "era": "H2",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "期限/权限：律令设定的时间界限与职权范围。",
+          "source_hint": "汉唐律令「限日」「权限」"
+        },
+        {
+          "id": "限@xiàn@H4",
+          "reading": "xiàn",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "视界/有界上界（Horizon / BoundedFair bound）：有限窗口与公平上界参数。",
+          "source_hint": "Dao.Alignment.SovereignGovernance.BoundedFair"
+        }
+      ]
+    },
+    {
+      "char": "锁",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "suǒ"
+      ],
+      "etymology_h0": "从金𤨏声（本作「鎻」），本义为铁链、门锁，用于闭合固定使不得随意启闭。",
+      "unifying_core": "状态一旦进入某区域便受门槛约束而难以自行退出（不可逆锁定）。",
+      "atlas_position": "核心治理警示概念：门槛锁死、复利锁定与刹车复核难撤销。",
+      "senses": [
+        {
+          "id": "锁@suǒ@H0",
+          "reading": "suǒ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "金链门锁：器物闭合装置。",
+          "source_hint": "《说文》新附：「鎖，铁锁，门键也。」"
+        },
+        {
+          "id": "锁@suǒ@H1",
+          "reading": "suǒ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "锁闭/阻绝：通过门槛或结构约束封堵退出路径。",
+          "source_hint": "《庄子》《楚辞》链锁意象",
+          "excludes": "区分可凭到期解开的暂时锁与永久吸锁。"
+        },
+        {
+          "id": "锁@suǒ@H3",
+          "reading": "suǒ",
+          "era": "H3",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "制度禁锁/闭关：行政与宗法意义上的封闭管控。",
+          "source_hint": "宋明「锁院」「锁国」"
+        },
+        {
+          "id": "锁@suǒ@H4",
+          "reading": "suǒ",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "门槛锁死/吸锁（Quorum Lock / Lock-in）：正门槛启用后无法靠表决解除，须待到期。",
+          "source_hint": "Dao.Alignment.BrakeReview.noQuorumAfterInvocation"
+        }
+      ]
+    },
+    {
+      "char": "刹",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "chà",
+        "shā"
+      ],
+      "etymology_h0": "原为梵语 kṣetra（土田/佛刹）与 kṣaṇa（刹那）之音译省称；近现代另读 shā 表「刹住/制动」（借「杀/煞」止住义）。",
+      "unifying_core": "两读分流：chà 指佛典时间/空间极小单位，shā 指主动紧急止动机制。",
+      "atlas_position": "重大异读与跨代碰撞典范：`刹@chà@H2`（刹那）vs `刹@shā@H4`（刹车 `BrakeState`）。",
+      "senses": [
+        {
+          "id": "刹@chà@H2",
+          "reading": "chà",
+          "era": "H2",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛刹/刹那（kṣetra / kṣaṇa）：极短时间瞬息或佛土世界之汉译音借。",
+          "source_hint": "汉译佛典《俱舍论》「刹那」",
+          "excludes": "与现代制动机制「刹车」读音、词源、语义域均无承继关系。"
+        },
+        {
+          "id": "刹@shā@H4",
+          "reading": "shā",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "刹车/紧急制动（BrakeAction / BrakeStatus）：在险象或否决触发时止步保安全之干预。",
+          "source_hint": "Dao.Alignment.CoAlignment.BrakeAction; BrakeReview",
+          "excludes": "刹车有安全解除路径靠的是到期（sunsetTick），非无条件自解。"
+        },
+        {
+          "id": "刹@chà@H4",
+          "reading": "chà",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "瞬时/离散极短刻（借喻）：现代汉语偶将「刹那」泛化为微时间步，易与制动「刹」字面相混。",
+          "source_hint": "现代汉语「一刹那」"
+        }
+      ]
+    },
+    {
+      "char": "退",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "tuì"
+      ],
+      "etymology_h0": "从彳从日从夂（金文像足离去而返），本义为却行、后退、离席。",
+      "unifying_core": "保留撤回与退场之通路，并让已走完的旧步骤正式退席。",
+      "atlas_position": "可逆运行、退役交接（`RETIRE_STEP`）与防死锁退路之核心动词。",
+      "senses": [
+        {
+          "id": "退@tuì@H0",
+          "reading": "tuì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "却行离去：足步回返之初象。",
+          "source_hint": "甲骨/金文，《说文》：「退，却也。」"
+        },
+        {
+          "id": "退@tuì@H1",
+          "reading": "tuì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "退让/退役：主动撤出或让前一步骤功成身退、不留悬空占用。",
+          "source_hint": "《老子》功遂身退、《论语》退思"
+        },
+        {
+          "id": "退@tuì@H2",
+          "reading": "tuì",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "退回/复核驳回：行政或诉讼程序中的发回重审与撤销机制。",
+          "source_hint": "唐宋公文退驳、退回"
+        },
+        {
+          "id": "退@tuì@H4",
+          "reading": "tuì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "步骤退役/撤销路径（RETIRE_STEP / recoveryExists）：使旧凭证退场或经复核恢复运行。",
+          "source_hint": "wen_op_v0.json RETIRE_STEP; Dao.Alignment.BrakeReview.recoveryExists"
+        }
+      ]
+    },
+    {
+      "char": "节",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "jié"
+      ],
+      "etymology_h0": "从竹即声，本义为竹节，引申为剖竹为符的信节、岁时分节、限度节制。",
+      "unifying_core": "在连续流中切分出可验、可交接、可约束的离散关节点。",
+      "atlas_position": "高危跨代多义星：`符节`、`时节`、`节制`、`名节(S3)`、`图节点`五义严禁混用。",
+      "senses": [
+        {
+          "id": "节@jié@H0",
+          "reading": "jié",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "竹节初象：竹茎分段隆起处。",
+          "source_hint": "《说文》：「節，竹约也。」"
+        },
+        {
+          "id": "节@jié@H1#1",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "符节/信凭（ReceiptToken）：剖竹为契，两半相合方准交接通行。",
+          "source_hint": "《周礼》掌节、《史记》持节",
+          "excludes": "仅作可核验的交接凭据，不含道德气节义。"
+        },
+        {
+          "id": "节@jié@H1#2",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "时节/节律（CycleSegment）：连续演化切分为有序节拍与阶段。",
+          "source_hint": "《礼记》节气、《易》节卦",
+          "excludes": "与图论「节点」及凭据「符节」不同槽位角色。"
+        },
+        {
+          "id": "节@jié@H1#3",
+          "reading": "jié",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "节制/度限：在消耗与采伐上设限以防透支。",
+          "source_hint": "《荀子》节用、《礼记》节欲",
+          "excludes": "偏重动力学限流节耗，非宋明伦理贞节。"
+        },
+        {
+          "id": "节@jié@H3",
+          "reading": "jié",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "名节/贞节：宋明理学道德操守与纲常评价，属规范价值域（独 ⊭）。",
+          "source_hint": "宋明理学「失节事大」",
+          "excludes": "严禁混入S1符节/时节/节制或图节点。"
+        },
+        {
+          "id": "节@jié@H4",
+          "reading": "jié",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "collision_flagged",
+          "gloss": "图节点/离散槽点（WorldNode / PatchNode）：现代图论与计算系统中的结构顶点。",
+          "source_hint": "slot_fiber_atlas.json jie.noun_node_period",
+          "excludes": "属H4工程/数学借义，与H1符节/时节仅共享「分节」弱类比。"
+        }
+      ]
+    },
+    {
+      "char": "权",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "quán"
+      ],
+      "etymology_h0": "从木雚声，本义为黄华木及借指称量轻重的秤锤（砝码）。",
+      "unifying_core": "在多目标张力下通过可移称锤取得临时动态平衡之机制。",
+      "atlas_position": "头号跨代多义星：`秤锤` → `权衡/权变` → `权力/权柄` → `主权(S3)` → `权重/权利`。",
+      "senses": [
+        {
+          "id": "权@quán@H0",
+          "reading": "quán",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "秤锤（砝码）：沿秤杆移动以求衡平的器具。",
+          "source_hint": "《说文》：「權，黄华木也。」引申为秤锤《汉书·律历志》"
+        },
+        {
+          "id": "权@quán@H1",
+          "reading": "quán",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "权衡/权变：在常经不足覆盖时随境移称、暂行平衡调整。",
+          "source_hint": "《孟子》「权，然后知轻重」、《公羊传》反经合道为权",
+          "excludes": "先秦「权」为动态平衡操作，尚非现代「绝对权力」或「天然权利」。"
+        },
+        {
+          "id": "权@quán@H2",
+          "reading": "quán",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "权力/权柄：制度分配的强制支配力与决策位置。",
+          "source_hint": "《韩非子》《史记》权势、权柄",
+          "excludes": "不可与H1「权衡」或H4「权利」混为一谈。"
+        },
+        {
+          "id": "权@quán@H3",
+          "reading": "quán",
+          "era": "H3",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "主权/宗法权柄：与名分纲常绑定的规范性统治合法性（独 ⊭）。",
+          "source_hint": "宋明经世「王权」「礼权」",
+          "excludes": "S3规范概念；与非主权共对齐开放镜恰成对照。"
+        },
+        {
+          "id": "权@quán@H4",
+          "reading": "quán",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "权重/权利（weight / right）：现代科学中兼译数值权重，法政中兼译主体权利，极易跨义撞车。",
+          "source_hint": "Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
+          "excludes": "同一「权」字在H4同时承载数值系数、强制力、主体权利三义。"
+        }
+      ]
+    },
+    {
+      "char": "信",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "xìn",
+        "shēn"
+      ],
+      "etymology_h0": "从人从言（会意：人言不欺），本义为言实相符、诚实；古音亦借 shēn 通「伸」。",
+      "unifying_core": "表示符号/声称与真实状态或后续行动之间是否保持对契。",
+      "atlas_position": "头号多纤维与跨代高危星：横跨 S1/S2/S3（言实相符/讯号/佛典信仰/五常德目/信念核）。",
+      "senses": [
+        {
+          "id": "信@xìn@H0",
+          "reading": "xìn",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人言相符：会意初象，言出必践。",
+          "source_hint": "《说文》：「信，诚也。从人从言。」"
+        },
+        {
+          "id": "信@shēn@H1",
+          "reading": "shēn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "假借通「伸」（shēn）：舒展、伸直，与诚信义无语义承继。",
+          "source_hint": "《周易·系辞》「往者屈也，来者信也」"
+        },
+        {
+          "id": "信@xìn@H1",
+          "reading": "xìn",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "言实相符/可验守约（Accords / Scoped Commitment）：陈述与实际轨迹一致，凭据可对。",
+          "source_hint": "《墨经》《荀子》「信者，言合于行」",
+          "excludes": "先秦「信」须可核验，不等同于免检宗教信仰。"
+        },
+        {
+          "id": "信@xìn@H2#1",
+          "reading": "xìn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "讯号/使者：传递消息的媒介载体与经验信号可靠性。",
+          "source_hint": "汉唐「书信」「信使」"
+        },
+        {
+          "id": "信@xìn@H2#2",
+          "reading": "xìn",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典信仰（śraddhā）：未证而受之宗教归信与免检信受（独 ⊭）。",
+          "source_hint": "汉译佛典「信为道元功德母」",
+          "excludes": "与S1可证言实相符恰成认识论对立，严禁混入核层。"
+        },
+        {
+          "id": "信@xìn@H3",
+          "reading": "xìn",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "五常德目之信：宋明伦理纲常中的先天道德条目（独 ⊭）。",
+          "source_hint": "董仲舒/朱熹「仁义礼智信」",
+          "excludes": "S3规范伦理概念，不入S1形式原语。"
+        },
+        {
+          "id": "信@xìn@H4",
+          "reading": "xìn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "collision_flagged",
+          "gloss": "信念核/信息（WinningBelief / Information）：现代概率论与博弈论的信念更新与比特信息。",
+          "source_hint": "daoli_lexicon.json belief_channel",
+          "excludes": "数学信念态属S2经验更新，非S3德目亦非免检信仰。"
+        }
+      ]
+    },
+    {
+      "char": "谐",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "xié"
+      ],
+      "etymology_h0": "从言皆声，本义为众言俱合、乐音协律。",
+      "unifying_core": "异声或多主体之间无冲突地协同共鸣、各得其位。",
+      "atlas_position": "与「和」「调」构成和合簇，强调多通道之间的协同适配。",
+      "senses": [
+        {
+          "id": "谐@xié@H0",
+          "reading": "xié",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "众言合乐：乐音齐奏而不相冲突。",
+          "source_hint": "《说文》：「諧，詥也。」"
+        },
+        {
+          "id": "谐@xié@H1",
+          "reading": "xié",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "协律/和谐（Harmony Spec）：多主体动作在共同约束下互不破坏彼此存续。",
+          "source_hint": "《尚书》八音克谐、《周礼》谐和"
+        },
+        {
+          "id": "谐@xié@H2",
+          "reading": "xié",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "礼乐教化之和顺（及诙谐调笑分支）：偏社会礼制审美评价。",
+          "source_hint": "汉唐「和谐教化」「俳谐」"
+        },
+        {
+          "id": "谐@xié@H4",
+          "reading": "xié",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "协同一致性/谐振条件（harmonySpec）：动态系统多主体相容约束。",
+          "source_hint": "Dao.Alignment.MultiAgentCoSelection.harmonySpec"
+        }
+      ]
+    },
+    {
+      "char": "和",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "hé",
+        "hè"
+      ],
+      "etymology_h0": "从口禾声（本作「龢」，从龠禾声，众管调谐），本义为乐音相应和谐；去声 hè 为唱和、应和。",
+      "unifying_core": "两读构成对齐核心对偶：`hé` 是差异共存之可从之和，`hè` 是单向/双向的应和跟随。",
+      "atlas_position": "核心异读星：`和@hé@H1`（和而不同 `FollowableHarmony`）vs `和@hè@H1`（应和跟随 `Follow`）。",
+      "senses": [
+        {
+          "id": "和@hé@H0",
+          "reading": "hé",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "龠管齐鸣（龢）：异音相济而不相掩。",
+          "source_hint": "《说文》：「龢，调也。」"
+        },
+        {
+          "id": "和@hé@H1",
+          "reading": "hé",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "和而不同/可从之和（FollowableHarmony）：保有差异与交接覆盖的多体协调，区别于同质刚性一致。",
+          "source_hint": "《论语》和而不同、《国语》史伯「和实生物，同则不继」",
+          "excludes": "不可塌缩为「同」（消灭差异的刚性一致）。"
+        },
+        {
+          "id": "和@hè@H1",
+          "reading": "hè",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "应和/跟随（Follow / Response）：依他者先声或工件而作可追踪的响应接续。",
+          "source_hint": "《老子》「音声相和」、《庄子》倡予和女",
+          "excludes": "读 hè 为动态响应动作，与读 hé 之整体协调谓词异音异槽。"
+        },
+        {
+          "id": "和@hé@H2",
+          "reading": "hé",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "讲和/调和妥协：外交与制度层面的停战折中。",
+          "source_hint": "汉唐「和亲」「讲和」"
+        },
+        {
+          "id": "和@hé@H3",
+          "reading": "hé",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "中庸中和/太和：宋明本体论与心性修养的至善状态（独 ⊭）。",
+          "source_hint": "张载《正蒙》「太和」、朱熹「中和」"
+        },
+        {
+          "id": "和@hé@H4",
+          "reading": "hé",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "变动和谐/可交接和谐（shiftingHarmonyInvariant）：随环境迁移仍保持私有无关与交接覆盖。",
+          "source_hint": "Dao.Alignment.FollowableHarmony; MultiAgentCoSelection"
+        }
+      ]
+    },
+    {
+      "char": "调",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "tiáo",
+        "diào"
+      ],
+      "etymology_h0": "从言周声，本义为周遍和合（乐音调和）；又读 diào 表征发、调度、转移。",
+      "unifying_core": "两读分流：`tiáo` 重在内部参数/关系之调和平衡，`diào` 重在外部位置/资源/声调之调度迁调。",
+      "atlas_position": "异读星：`调@tiáo`（调和/平衡调整）vs `调@diào`（调度/迁移/声调）。",
+      "senses": [
+        {
+          "id": "调@tiáo@H0",
+          "reading": "tiáo",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "调和琴瑟：调整张力使众音周遍相协。",
+          "source_hint": "《说文》：「調，和也。」"
+        },
+        {
+          "id": "调@tiáo@H1",
+          "reading": "tiáo",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "调和/调适：通过微调耦合关系消除失衡过冲。",
+          "source_hint": "《礼记》《吕氏春秋》调和阴阳、调适"
+        },
+        {
+          "id": "调@diào@H2",
+          "reading": "diào",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "征调/调度：按次序与资源约束排布人员、兵赋或通道。",
+          "source_hint": "汉唐「租庸调」「调发」"
+        },
+        {
+          "id": "调@tiáo@H4",
+          "reading": "tiáo",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "轮转调参/适应调节（rotatingAdoptStep）：多主体在变动处境下持续再平衡。",
+          "source_hint": "Dao.Alignment.MultiAgentCoSelection.rotatingAdoptStep"
+        },
+        {
+          "id": "调@diào@H4",
+          "reading": "diào",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "调性/调用/调度（dispatch / tone）：现代汉语兼指程序调度、函数调用与音调。",
+          "source_hint": "现代计算与乐理术语"
+        }
+      ]
+    },
+    {
+      "char": "应",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "yìng",
+        "yīng"
+      ],
+      "etymology_h0": "从心𤸬声（《说文》：「當也」），本义为心相应、对答承接；平声 yīng 后分化出规范义务「应当」。",
+      "unifying_core": "核心异读与第二壁分裂星：`yìng` 是 S1 因果响应/对答，`yīng` 是 S3 规范应当（独 ⊭）。",
+      "atlas_position": "第二壁必防之字！严格区分「因果响应(`yìng`, S1)」与「应当规范(`yīng`, S3)」。",
+      "senses": [
+        {
+          "id": "应@yìng@H0",
+          "reading": "yìng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心相呼应：对答相合之初象。",
+          "source_hint": "《说文》：「應，當也。」"
+        },
+        {
+          "id": "应@yìng@H1",
+          "reading": "yìng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "因果响应/承应（Causal Response）：系统在扰动或信号到达后发生的耦合反应。",
+          "source_hint": "《庄子》《荀子》「物感而应」「如响之应声」",
+          "excludes": "仅陈述事实上如何响应，不含规范「应该」义。"
+        },
+        {
+          "id": "应@yīng@H2",
+          "reading": "yīng",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "规范应当（Normative Ought）：汉唐以后固定分化为平声助动词，表义务/当然（独 ⊭）。",
+          "source_hint": "汉唐注疏与律令「应当」「理应」",
+          "excludes": "S3规范模态；严禁借S1动力学推导出「应当」。"
+        },
+        {
+          "id": "应@yìng@H2",
+          "reading": "yìng",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "经验应验/实测响应：有限观察窗口中刺激与反应之对应。",
+          "source_hint": "汉唐「感应」「验应」"
+        },
+        {
+          "id": "应@yīng@H3",
+          "reading": "yīng",
+          "era": "H3",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "天理当然之应：宋明理学把规范应当本体化（独 ⊭）。",
+          "source_hint": "朱熹《语类》「所当然」"
+        },
+        {
+          "id": "应@yìng@H4",
+          "reading": "yìng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "响应函数/条件回应策略（response / policy）：给定输入与处境后的显式反应算子。",
+          "source_hint": "daoli_lexicon.json causal_response"
+        }
+      ]
+    },
+    {
+      "char": "治",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "zhì"
+      ],
+      "etymology_h0": "从水台声，本义为治水（疏导水流使其循道而不泛滥）。",
+      "unifying_core": "不是强压堵塞，而是梳理耦合通路与边界规则使系统稳态可续。",
+      "atlas_position": "共治与主权治理家族的母动词，连接「守」「护」「禁」「决」。",
+      "senses": [
+        {
+          "id": "治@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "治水疏川：因势利导使水行其道。",
+          "source_hint": "《说文》：「治，水也。」"
+        },
+        {
+          "id": "治@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "治序/治理（Order / Govern）：确立边界规则与反馈通路，使多体演化免于溃决。",
+          "source_hint": "《孟子》治水、《荀子》治乱"
+        },
+        {
+          "id": "治@zhì@H2",
+          "reading": "zhì",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "官治/法制治理：制度化的审理、惩戒与公共事务管理。",
+          "source_hint": "汉唐「郡治」「治狱」"
+        },
+        {
+          "id": "治@zhì@H4",
+          "reading": "zhì",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "共治与主权治理机制（CoGovernance / SovereignGovernance）：含私有监控、防泵钟与追加修订。",
+          "source_hint": "Dao.Alignment.CoGovernance; SovereignGovernance"
+        }
+      ]
+    },
+    {
+      "char": "守",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "shǒu"
+      ],
+      "etymology_h0": "从宀从寸（在室中以手度法），本义为官府守职、护持不失。",
+      "unifying_core": "跨步持续维护闭集不变量或安全边界，不因局部诱惑而放行越界。",
+      "atlas_position": "与「护」相近而侧重不同：「守」守闭不变量/边界，「护」护存续对象免损。",
+      "senses": [
+        {
+          "id": "守@shǒu@H0",
+          "reading": "shǒu",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "居室持法：执掌职守不离其位。",
+          "source_hint": "《说文》：「守，官守也。」"
+        },
+        {
+          "id": "守@shǒu@H1",
+          "reading": "shǒu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "持守/守卫（Guard Invariant）：在所有可达分支上保住闭集不变量与防线。",
+          "source_hint": "《老子》守柔、《孟子》守约",
+          "excludes": "偏重守规则/边界，而非主动补给修复。"
+        },
+        {
+          "id": "守@shǒu@H2",
+          "reading": "shǒu",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "太守/城守：官制守土之职。",
+          "source_hint": "秦汉「郡守」「守令」"
+        },
+        {
+          "id": "守@shǒu@H4",
+          "reading": "shǒu",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "安全护栏/守卫条件（SafeGuard / VetoPolicySafeGuard）：在运行步中维持安全不变量。",
+          "source_hint": "Dao.Alignment.CoAlignment.VetoPolicySafeGuard"
+        }
+      ]
+    },
+    {
+      "char": "护",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "hù"
+      ],
+      "etymology_h0": "从言蒦声（本作「護」），本义为以言护视、救护周全。",
+      "unifying_core": "主动阻止损害通路并保全受承载者与未来敞开。",
+      "atlas_position": "在 `wen_op_v0` 中属 `PREVENTING` 极性动词，与「禁」「守」构成保护 triad。",
+      "senses": [
+        {
+          "id": "护@hù@H0",
+          "reading": "hù",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "救护周视：察看并护持免于坠失。",
+          "source_hint": "《说文》：「護，救視也。」"
+        },
+        {
+          "id": "护@hù@H1",
+          "reading": "hù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "护持/保全（Protect）：拦截破坏作用、留存审计痕迹与未来可达空间。",
+          "source_hint": "《礼记》《汉书》护卫、保护",
+          "excludes": "「护」不自动等于「永远冻结现状」；须区别护活体与锁死演变。"
+        },
+        {
+          "id": "护@hù@H3",
+          "reading": "hù",
+          "era": "H3",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "护道/护法：规范或宗教意义上捍卫正统教义（独 ⊭）。",
+          "source_hint": "汉唐宋明「护法」「卫道」"
+        },
+        {
+          "id": "护@hù@H4",
+          "reading": "hù",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "护栏/受保护目标支配（protectedTargetDominance）：阻止提案降低受保护项裁决级别。",
+          "source_hint": "Dao.Alignment.ExtractorRefinement.protectedTargetDominanceRelational"
+        }
+      ]
+    },
+    {
+      "char": "禁",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "jìn",
+        "jīn"
+      ],
+      "etymology_h0": "从示林声，本义为吉凶之忌、祭祀禁区；平声 jīn 为禁受、承担。",
+      "unifying_core": "明确划定不可越入之禁止域，并将越界提案截断为否决。",
+      "atlas_position": "预防性否定干预算子，与「护」「守」「刹」协作。",
+      "senses": [
+        {
+          "id": "禁@jìn@H0",
+          "reading": "jìn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "祭祀禁忌：标示不可擅入之域。",
+          "source_hint": "《说文》：「禁，吉凶之忌也。」"
+        },
+        {
+          "id": "禁@jìn@H1",
+          "reading": "jìn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "禁绝/阻断（Prohibit / Veto）：将有害转移从容许行动集合中排除。",
+          "source_hint": "《周礼》《韩非子》禁令、禁忌"
+        },
+        {
+          "id": "禁@jīn@H2",
+          "reading": "jīn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "禁受/堪当（jīn）：承受外力而不溃（如「不禁风吹」）。",
+          "source_hint": "唐宋口语分化"
+        },
+        {
+          "id": "禁@jìn@H4",
+          "reading": "jìn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "否决与禁边检查（checkNoPolicyToShieldEdge / Veto）：禁止策略边侵蚀护盾层。",
+          "source_hint": "Dao.Alignment.Refinement.checkNoPolicyToShieldEdge"
+        }
+      ]
+    },
+    {
+      "char": "择",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "zé",
+        "zhái"
+      ],
+      "etymology_h0": "从手睪声，本义为从众多中拣选挑出；白读 zhái 为口语「择菜」。",
+      "unifying_core": "在多个可达候选之间按显式判据作出选取（不隐匿剩余未被选分支）。",
+      "atlas_position": "多主体共选与可审计选择核心动作，与「决」区分（选候选 vs 断裁决）。",
+      "senses": [
+        {
+          "id": "择@zé@H0",
+          "reading": "zé",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手拣挑选：从群物中取其一。",
+          "source_hint": "《说文》：「擇，柬選也。」"
+        },
+        {
+          "id": "择@zé@H1",
+          "reading": "zé",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "选择/共选（Select / Co-Selection）：在候选集合内依据明示目标择取行动。",
+          "source_hint": "《论语》择善、《庄子》择术",
+          "excludes": "仅指挑选行动本身，价值准绳来自外部Val而非动力学自带。"
+        },
+        {
+          "id": "择@zhái@H4",
+          "reading": "zhái",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "口语拣择（zhái）：现代方言/口语读音，如「择菜」「择不开」。",
+          "source_hint": "现代汉语口语分化"
+        },
+        {
+          "id": "择@zé@H4",
+          "reading": "zé",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "多主体共选（MultiAgentCoSelection）：在双体动作与局部最优之间协调选定。",
+          "source_hint": "Dao.Alignment.MultiAgentCoSelection.TwoBodyAction"
+        }
+      ]
+    },
+    {
+      "char": "决",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "jué"
+      ],
+      "etymology_h0": "从水夬声，本义为决开堤防使水畅行（引申为决断、判决）。",
+      "unifying_core": "把悬而未决的多支状态收敛为确定的三值或五检裁决。",
+      "atlas_position": "与「择」区分：「择」挑行动方案，「决」作定论裁决（Allow/Reject/Gap）。",
+      "senses": [
+        {
+          "id": "决@jué@H0",
+          "reading": "jué",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "决堤导水：打破壅塞使流向确定。",
+          "source_hint": "《说文》：「決，行流也。」"
+        },
+        {
+          "id": "决@jué@H1",
+          "reading": "jué",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "决断/裁定（Decide / Verdict）：结束犹豫，将分支判归然、否或待定。",
+          "source_hint": "《易·夬》《荀子》决疑、决狱"
+        },
+        {
+          "id": "决@jué@H2",
+          "reading": "jué",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "判决/裁决制度：司法语境下具拘束力的有限证据裁定。",
+          "source_hint": "汉唐「决狱」「裁决」"
+        },
+        {
+          "id": "决@jué@H4",
+          "reading": "jué",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "裁决核/五检合并（StepVerdict / VerdictKernel）：单调传播 Allow/Reject 的形式判定函数。",
+          "source_hint": "Dao.Alignment.Refinement.combineVerdict; VerdictKernel"
+        }
+      ]
+    },
+    {
+      "char": "恶",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "è",
+        "wù",
+        "ě"
+      ],
+      "etymology_h0": "从心亚声，本义为过失、不好；去声 wù 表厌恶、憎恶；上声 ě 表作呕（恶心）。",
+      "unifying_core": "三读分流：`è` 为负向评价/损败，`wù` 为主体回避偏好，`ě` 为生理不适。",
+      "atlas_position": "异读与第二壁高危星：严格区分「客观损害(S1)」与「道德邪恶/厌恶(S3)」。",
+      "senses": [
+        {
+          "id": "恶@è@H0",
+          "reading": "è",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "过失/不善：心之偏差失误。",
+          "source_hint": "《说文》：「惡，過也。」"
+        },
+        {
+          "id": "恶@è@H1",
+          "reading": "è",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "劣/不利/损害（Bad / Adverse Outcome）：相对明示处境与存续条件的负向后果。",
+          "source_hint": "《孟子》《韩非子》利恶、害恶",
+          "excludes": "S1仅标明示目标下的损败，不等同绝对道德邪恶。"
+        },
+        {
+          "id": "恶@wù@H1",
+          "reading": "wù",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "厌恶/憎恶（Aversion / Val-）：主体对对象的情感排斥与价值否定（独 ⊭）。",
+          "source_hint": "《论语》「好仁者，无以尚之；恶不仁者」",
+          "excludes": "读 wù 属主体偏好/价值取向，不可从客观动力学推出。"
+        },
+        {
+          "id": "恶@è@H3",
+          "reading": "è",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "道德之恶：宋明理学善恶形上二元评价（独 ⊭）。",
+          "source_hint": "宋明「去恶存善」"
+        },
+        {
+          "id": "恶@ě@H4",
+          "reading": "ě",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "生理作呕（ě）：现代口语「恶心」，属生理反应读音。",
+          "source_hint": "现代汉语口语分化"
+        }
+      ]
+    },
+    {
+      "char": "好",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "hǎo",
+        "hào"
+      ],
+      "etymology_h0": "从女从子（母抱子之象），本义为美、善、相亲；去声 hào 为喜好、偏好。",
+      "unifying_core": "两读分流：`hǎo` 为正向评判/良构，`hào` 为主体趋向/价值偏好（Val+）。",
+      "atlas_position": "与「恶」构成对称异读与第二壁分裂对（`hǎo`/`hào` vs `è`/`wù`）。",
+      "senses": [
+        {
+          "id": "好@hǎo@H0",
+          "reading": "hǎo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "美善相安：女抱子之初象。",
+          "source_hint": "《说文》：「好，美也。」"
+        },
+        {
+          "id": "好@hǎo@H1",
+          "reading": "hǎo",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "良/合宜/有利（Well-formed / Favorable）：在明示存续条件或契约下达成正向结果。",
+          "source_hint": "《诗经》《墨子》交好、利好",
+          "excludes": "须指明相对哪个目标/承者为好；离开目标则无绝对之好。"
+        },
+        {
+          "id": "好@hào@H1",
+          "reading": "hào",
+          "era": "H1",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "喜好/偏好（Preference / Val+）：主体内生取向与趋赴倾向（独 ⊭）。",
+          "source_hint": "《论语》「知之者不如好之者」",
+          "excludes": "读 hào 为价值偏好参量，属第二壁律义之界独立参数。"
+        },
+        {
+          "id": "好@hǎo@H3",
+          "reading": "hǎo",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "德性好善：宋明道德评判中的至善品级（独 ⊭）。",
+          "source_hint": "宋明「好善恶恶」"
+        }
+      ]
+    },
+    {
+      "char": "难",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "nán",
+        "nàn"
+      ],
+      "etymology_h0": "从隹堇声（本作「難」，一种难捕之鸟），本义为不易、困阻；去声 nàn 为灾患、诘难、发难。",
+      "unifying_core": "两读分流：`nán` 描述求解或可达之阻碍度，`nàn` 指灾变危难或辩论驳诘动作。",
+      "atlas_position": "异读星：`难@nán`（困难/阻碍）vs `难@nàn`（灾患/诘难/反例发难）。",
+      "senses": [
+        {
+          "id": "难@nán@H0",
+          "reading": "nán",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "鸟名借义为不易：艰难阻涩之象。",
+          "source_hint": "《说文》：「難，鸟也。」"
+        },
+        {
+          "id": "难@nán@H1",
+          "reading": "nán",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "不易/受阻（Hard / Obstructed）：在有限步与资源内难以达成或穷尽。",
+          "source_hint": "《庄子》「吾见其难为」、《墨经》「尽有穷无难」"
+        },
+        {
+          "id": "难@nàn@H1",
+          "reading": "nàn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "诘难/发难/危难（Objection / Crisis）：对论断提出反例诘问，或系统遭遇危厄。",
+          "source_hint": "《墨经》难辞、《左传》赴难",
+          "excludes": "读 nàn 为名词性危难或动词性驳诘，与形容词性 nán 不同。"
+        },
+        {
+          "id": "难@nàn@H4",
+          "reading": "nàn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "困境/反例见证（dilemma / backlash）：机制桥与实证中的结构性两难。",
+          "source_hint": "Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary"
+        }
+      ]
+    },
+    {
+      "char": "处",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "chǔ",
+        "chù"
+      ],
+      "etymology_h0": "从虍从几（或谓几上栖止，古文作「處」），本义为停居、栖止；去声 chù 为处所、位置。",
+      "unifying_core": "两读构成动词与名词精确对偶：`chǔ` 为处置/处于/应对，`chù` 为处所/位点/局域。",
+      "atlas_position": "异读星：`处@chǔ`（处置/安处）vs `处@chù`（处所/位点/处境坐标）。",
+      "senses": [
+        {
+          "id": "处@chǔ@H0",
+          "reading": "chǔ",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "止居栖处：止于几上不动。",
+          "source_hint": "《说文》：「處，止也。」"
+        },
+        {
+          "id": "处@chǔ@H1",
+          "reading": "chǔ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "处置/安处（Handle / Reside）：在既定境况下作出应对与安顿。",
+          "source_hint": "《庄子》处物、《论语》处仁"
+        },
+        {
+          "id": "处@chù@H1",
+          "reading": "chù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "处所/位点（Locus / Site）：关系网或展开中的特定局部位置。",
+          "source_hint": "《诗经》《荀子》居处、处所",
+          "excludes": "读 chù 为名词性位点，勿与动词性处置混读。"
+        },
+        {
+          "id": "处@chù@H4",
+          "reading": "chù",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "局部节点/开放位点（locus / open locus）：处境算子中的局部语境坐标。",
+          "source_hint": "Dao.Core.SituationOperator"
+        }
+      ]
+    },
+    {
+      "char": "承",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "chéng"
+      ],
+      "etymology_h0": "从手从卩从収（双手捧受跪人之形），本义为奉受、接续承担。",
+      "unifying_core": "在原承载者退场后接过状态、约束与后果而不使之悬空断裂。",
+      "atlas_position": "交接覆盖与责任接续核心动作（`FollowableHarmony` 与无我接续之枢纽）。",
+      "senses": [
+        {
+          "id": "承@chéng@H0",
+          "reading": "chéng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手奉受：承接上级或前人所交之物。",
+          "source_hint": "甲骨/金文，《说文》：「承，奉也，受也。」"
+        },
+        {
+          "id": "承@chéng@H1",
+          "reading": "chéng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "承接/承载（Bear / Carry Forward）：跨步维持约束、接手未完之任务与凭证。",
+          "source_hint": "《周易》承载、《左传》继承"
+        },
+        {
+          "id": "承@chéng@H3",
+          "reading": "chéng",
+          "era": "H3",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "道统承传/担当：宋明强调心法谱系与道德责任承担（独 ⊭）。",
+          "source_hint": "宋明「承续道统」"
+        },
+        {
+          "id": "承@chéng@H4",
+          "reading": "chéng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "交接承继/私有无关工件（handoff coverage）：后续者可凭公开工件继续行动。",
+          "source_hint": "Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel"
+        }
+      ]
+    },
+    {
+      "char": "举",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "jǔ"
+      ],
+      "etymology_h0": "从手與声（本作「舉」，众人合力托起），本义为双手托起、抬高。",
+      "unifying_core": "将原本隐没之要素、证据或反例显式举出置于公共台面。",
+      "atlas_position": "构造性见证（「举一反例」）、审计上报与推举机制之动作字。",
+      "senses": [
+        {
+          "id": "举@jǔ@H0",
+          "reading": "jǔ",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "合力抬举：双手共托使物离地。",
+          "source_hint": "《说文》：「舉，對舉也。」"
+        },
+        {
+          "id": "举@jǔ@H1",
+          "reading": "jǔ",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "举证/显举（Exhibit / Witness）：显式构造反例见证或将隐蔽项提至视野中。",
+          "source_hint": "《论语》举一隅、《墨经》举拟"
+        },
+        {
+          "id": "举@jǔ@H2",
+          "reading": "jǔ",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "察举/科举：制度化推选与资格核验程序。",
+          "source_hint": "汉唐「察举」「科举」"
+        },
+        {
+          "id": "举@jǔ@H4",
+          "reading": "jǔ",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "构造见证/分裂举证（witness / splitWitness）：给出显式反模型或分裂对。",
+          "source_hint": "Dao.Alignment.FollowableHarmony.witnessFollowableHarmony"
+        }
+      ]
+    }
+  ]
 }
