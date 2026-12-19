@@ -3586,6 +3586,888 @@
           "excludes": "纯语法体貌标记（ongoing aspect），不可当实词附着解读。"
         }
       ]
+    },
+    {
+      "char": "迁",
+      "family": "01_unfolding_time",
+      "readings": [
+        "qiān"
+      ],
+      "etymology_h0": "繁体「遷」；《说文》「登也」，从辵䙴声；金文像高举器物移行换位之象，初义升高移位、迁徙。",
+      "unifying_core": "载具、状态或权责自原位向新位迁移之有向转移（migration / state transition）。",
+      "atlas_position": "01_unfolding_time / step_op & intervention_op；衔接「交接/迁移」与阶段跃迁。",
+      "senses": [
+        {
+          "id": "迁@qiān@H0",
+          "reading": "qiān",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "登高移位、徙居迁器之初象。",
+          "source_hint": "金文 / 《说文》辵部"
+        },
+        {
+          "id": "迁@qiān@H1",
+          "reading": "qiān",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "徙地移处、位序变更（迁都、迁官、见不善则迁）。",
+          "source_hint": "《尚书》《论语》《左传》"
+        },
+        {
+          "id": "迁@qiān@H1#2",
+          "reading": "qiān",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "使之转移、迁徙他处（使动用法）。",
+          "source_hint": "《史记》《左传》",
+          "excludes": "区分主动迁移与外部强制迁移"
+        },
+        {
+          "id": "迁@qiān@H2",
+          "reading": "qiān",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐佛典「迁流」表诸行刹那迁变无住，兼有劝善改过之意。",
+          "source_hint": "汉唐佛典 / 史传"
+        },
+        {
+          "id": "迁@qiān@H4",
+          "reading": "qiān",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "状态或权责的跨宿主/跨阶段迁移（state migration / handoff transfer）。",
+          "source_hint": "近现代系统/形式语义"
+        }
+      ]
+    },
+    {
+      "char": "换",
+      "family": "01_unfolding_time",
+      "readings": [
+        "huàn"
+      ],
+      "etymology_h0": "从手奂声；《说文》「易也」，初象以手互易二物。",
+      "unifying_core": "以一物/一算子/一主体置换另一物并保持交换边界或等值约束（swap / exchange）。",
+      "atlas_position": "01_unfolding_time / intervention_op；连接交接替换与可通约交易率（calibratedTradeLinearIff）。",
+      "senses": [
+        {
+          "id": "换@huàn@H0",
+          "reading": "huàn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手互易二物之象，初义交换。",
+          "source_hint": "《说文》手部"
+        },
+        {
+          "id": "换@huàn@H1",
+          "reading": "huàn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "易物、改易器用或名位（与「易」近义而更偏双向手易）。",
+          "source_hint": "《国语》《史记》"
+        },
+        {
+          "id": "换@huàn@H2",
+          "reading": "huàn",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋元俗语及禅宗「换骨/脱胎换骨」等修身脱变义。",
+          "source_hint": "唐宋禅录 / 诗文"
+        },
+        {
+          "id": "换@huàn@H4",
+          "reading": "huàn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "双向替换、交换算子或按比率兑换（exchange / swap / trade rate）。",
+          "source_hint": "近现代代数/系统",
+          "excludes": "不默认任意交换皆保持线性通约率"
+        }
+      ]
+    },
+    {
+      "char": "替",
+      "family": "01_unfolding_time",
+      "readings": [
+        "tì"
+      ],
+      "etymology_h0": "金文从并（二夫并立）从日或白（后讹）；《说文》「废，一偏下也」，引申为废旧立新、以彼代此。",
+      "unifying_core": "原承担者退出或失效后由后继者接替其位（replacement / succession）。",
+      "atlas_position": "01_unfolding_time / intervention_op；刻画交接替代与旧承载者离去后的接续。",
+      "senses": [
+        {
+          "id": "替@tì@H0",
+          "reading": "tì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "一偏废落、倾颓废弃之初义。",
+          "source_hint": "金文 / 《说文》立部"
+        },
+        {
+          "id": "替@tì@H1",
+          "reading": "tì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "衰废、废替（无替厥服、不敢废替）。",
+          "source_hint": "《尚书》《诗经》"
+        },
+        {
+          "id": "替@tì@H2",
+          "reading": "tì",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "顶替、更代，以新者接续旧者职任。",
+          "source_hint": "汉唐律令与史传"
+        },
+        {
+          "id": "替@tì@H4",
+          "reading": "tì",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "代入替换、接替执行（substitution / agent handoff replacement）。",
+          "source_hint": "近现代逻辑/并发系统",
+          "excludes": "单点替换须核验前像覆盖与责任接续"
+        }
+      ]
+    },
+    {
+      "char": "交",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jiāo"
+      ],
+      "etymology_h0": "甲骨文象人正立而两胫交叉之形；《说文》「交胫也」，本义交叉、交错。",
+      "unifying_core": "两轨相交汇合或跨主体移交信息/控制权（intersection / exchange / handoff）。",
+      "atlas_position": "01_unfolding_time / step_op & intervention_op；核心防混点：集合交集 vs 主体交接（Handoff）。",
+      "senses": [
+        {
+          "id": "交@jiāo@H0",
+          "reading": "jiāo",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人两胫相交之象，初义交叉、相会。",
+          "source_hint": "甲骨文 / 《说文》交部"
+        },
+        {
+          "id": "交@jiāo@H1",
+          "reading": "jiāo",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "相交、会合、往来互易（天地交、币交、交替）。",
+          "source_hint": "《周易》《左传》《孟子》"
+        },
+        {
+          "id": "交@jiāo@H2",
+          "reading": "jiāo",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "移交、交付官物或文书（交割、交代）。",
+          "source_hint": "汉唐律令 / 史书"
+        },
+        {
+          "id": "交@jiāo@H3",
+          "reading": "jiāo",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学「阴阳相交」「交相养」之伦理本体义。",
+          "source_hint": "宋明语录"
+        },
+        {
+          "id": "交@jiāo@H4",
+          "reading": "jiāo",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "跨主体交接协议与集合/核之交集（handoff channel / intersection）；须防两者混同。",
+          "source_hint": "近现代数学/Dao.Core.Handoff",
+          "excludes": "区分交集(A∩B)与有向交接(Handoff)"
+        }
+      ]
+    },
+    {
+      "char": "授",
+      "family": "01_unfolding_time",
+      "readings": [
+        "shòu"
+      ],
+      "etymology_h0": "甲骨/金文从手从受（以手付与之象）；《说文》「予也」，与「受」同源而施受相对。",
+      "unifying_core": "由前任或源端显式交付权柄、凭证或状态予后继者（grant / handoff-out）。",
+      "atlas_position": "01_unfolding_time / intervention_op；与「受」对偶，衔接 Handoff 与 UnitFormation 恢复交接。",
+      "senses": [
+        {
+          "id": "授@shòu@H0",
+          "reading": "shòu",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手将物付与对方之象，施予之初形。",
+          "source_hint": "金文 / 《说文》手部"
+        },
+        {
+          "id": "授@shòu@H1",
+          "reading": "shòu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "付与职权、传授技艺或凭证（授时、授命、授受不亲）。",
+          "source_hint": "《尚书》《礼记》《孟子》"
+        },
+        {
+          "id": "授@shòu@H2",
+          "reading": "shòu",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐经师传法授戒、赐予爵命之宗法/宗教礼仪义。",
+          "source_hint": "汉唐注疏 / 佛典"
+        },
+        {
+          "id": "授@shòu@H4",
+          "reading": "shòu",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显式授权、状态与可恢复控制权交出（delegation / handoff grant）。",
+          "source_hint": "近现代安全/形式协议",
+          "excludes": "授出不等于接收方已具备前像覆盖"
+        }
+      ]
+    },
+    {
+      "char": "循",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xún"
+      ],
+      "etymology_h0": "从彳盾声；《说文》「行顺也」，沿既定道路顺行而进。",
+      "unifying_core": "沿既定规则、序列或边界逐步推进（follow / iterate）；须与无终止死循环分离。",
+      "atlas_position": "01_unfolding_time / step_op；衔接受规约束步进 vs 无界循环（Lfp vs Gfp 警示）。",
+      "senses": [
+        {
+          "id": "循@xún@H0",
+          "reading": "xún",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "从彳，沿道顺行之象。",
+          "source_hint": "《说文》彳部"
+        },
+        {
+          "id": "循@xún@H1",
+          "reading": "xún",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遵循、依循次序而行（循序渐进、循理、循名责实）。",
+          "source_hint": "《荀子》《韩非子》《礼记》"
+        },
+        {
+          "id": "循@xún@H2",
+          "reading": "xún",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "循环周流、按周期巡行（如汉代官制「循行」、历法循环）。",
+          "source_hint": "《汉书》《史记》"
+        },
+        {
+          "id": "循@xún@H3",
+          "reading": "xún",
+          "era": "H3",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「循天理」「循规蹈矩」之道德律令义。",
+          "source_hint": "宋明理学"
+        },
+        {
+          "id": "循@xún@H4",
+          "reading": "xún",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "按规则迭代循环（loop / iteration）；无良基测度时可落入不终止死循环。",
+          "source_hint": "近现代计算/动态系统",
+          "excludes": "区分受限遵循(follow)与无终止死循环(infinite loop)"
+        }
+      ]
+    },
+    {
+      "char": "递",
+      "family": "01_unfolding_time",
+      "readings": [
+        "dì"
+      ],
+      "etymology_h0": "繁体「遞」；从辵虒声；《说文》「更易也」，引申为依次传接、逐步推移。",
+      "unifying_core": "沿有序链条逐跳传递或依次更替（relay / step-by-step succession / recursion）。",
+      "atlas_position": "01_unfolding_time / step_op；刻画逐跳交接链（relay）与归纳递推（Lfp）。",
+      "senses": [
+        {
+          "id": "递@dì@H0",
+          "reading": "dì",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "依次更易、轮换传递之初义。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "递@dì@H1",
+          "reading": "dì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "更迭、依次相传（递相为用、四时递迁）。",
+          "source_hint": "《左传》《庄子》《礼记》"
+        },
+        {
+          "id": "递@dì@H2",
+          "reading": "dì",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "驿站逐程递送文书与物证。",
+          "source_hint": "汉唐驿传制度"
+        },
+        {
+          "id": "递@dì@H4",
+          "reading": "dì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逐跳传递与归纳递推（relay handoff / recursive step）。",
+          "source_hint": "近现代数学/通信"
+        }
+      ]
+    },
+    {
+      "char": "跃",
+      "family": "01_unfolding_time",
+      "readings": [
+        "yuè"
+      ],
+      "etymology_h0": "繁体「躍」；从足翟声；《说文》「迅也」，足离地骤升前跳之象。",
+      "unifying_core": "跨越中间连续状态之离散跃迁或体制切换（discrete jump / regime shift）。",
+      "atlas_position": "01_unfolding_time / step_op；与「渐」相对，刻画跨越平滑包络的突变跃迁。",
+      "senses": [
+        {
+          "id": "跃@yuè@H0",
+          "reading": "yuè",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "举足迅跳、飞腾跃升之象。",
+          "source_hint": "金文 / 《说文》足部"
+        },
+        {
+          "id": "跃@yuè@H1",
+          "reading": "yuè",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "跳越、非连续升迁（或跃在渊、鱼跃于渊）。",
+          "source_hint": "《周易》《诗经》"
+        },
+        {
+          "id": "跃@yuè@H3",
+          "reading": "yuè",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「鸢飞鱼跃」喻活泼泼天理流行之本体意境。",
+          "source_hint": "程朱理学"
+        },
+        {
+          "id": "跃@yuè@H4",
+          "reading": "yuè",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "离散跳变、体制跃迁（regime jump / phase shift），可破坏局部平滑假设。",
+          "source_hint": "近现代动力学/UnitFormation",
+          "excludes": "跃迁处单标量策略可能失效"
+        }
+      ]
+    },
+    {
+      "char": "渐",
+      "family": "01_unfolding_time",
+      "readings": [
+        "jiàn",
+        "jiān"
+      ],
+      "etymology_h0": "繁体「漸」；从水斩声；《说文》「水，出丹阳黟南蛮中」兼含水流浸润之义，引申为「浸也（jiān）」与「次第缓进（jiàn）」。",
+      "unifying_core": "连续缓慢浸透累积之变化（gradual shift / adiabatic drift）；兼存浸湿本读 jiān。",
+      "atlas_position": "01_unfolding_time / step_op & adverb；经典多音字：`jiàn`（渐进）vs `jiān`（浸渍）。",
+      "senses": [
+        {
+          "id": "渐@jiān@H0",
+          "reading": "jiān",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水流慢慢浸润沾湿之本读初象。",
+          "source_hint": "《说文》水部 / 古音"
+        },
+        {
+          "id": "渐@jiān@H1",
+          "reading": "jiān",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "浸渍、濡染（如《诗经·氓》「渐车帷裳」）。",
+          "source_hint": "《诗经》《荀子》"
+        },
+        {
+          "id": "渐@jiàn@H1",
+          "reading": "jiàn",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "逐步缓进、积微成著（渐卦「山上有木，渐」；防微杜渐）。",
+          "source_hint": "《周易》《韩非子》"
+        },
+        {
+          "id": "渐@jiàn@H4",
+          "reading": "jiàn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "渐进演化、逐阶逼近与均匀成熟过渡（gradual / asymptotic / uniform maturity）。",
+          "source_hint": "近现代分析/UnitFormation",
+          "excludes": "渐进变化仍可能积累越过不可逆阈值"
+        }
+      ]
+    },
+    {
+      "char": "骤",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhòu"
+      ],
+      "etymology_h0": "繁体「驟」；从马聚声；《说文》「马疾步也」，马群急驰骤发。",
+      "unifying_core": "时间间隔极短之突变、高频冲击或急剧切换（abrupt transition / shock）。",
+      "atlas_position": "01_unfolding_time / adverb & step_op；与「渐」对偶，对应突发性体制转变与过冲风险。",
+      "senses": [
+        {
+          "id": "骤@zhòu@H0",
+          "reading": "zhòu",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "马疾奔而步急之象。",
+          "source_hint": "《说文》马部"
+        },
+        {
+          "id": "骤@zhòu@H1",
+          "reading": "zhòu",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "屡次急促、突发而至（骤雨、不可骤得）。",
+          "source_hint": "《老子》《左传》《国语》"
+        },
+        {
+          "id": "骤@zhòu@H4",
+          "reading": "zhòu",
+          "era": "H4",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "突变、阶跃冲击（abrupt / sudden shift），常击穿稳态包络。",
+          "source_hint": "近现代控制/动力学"
+        }
+      ]
+    },
+    {
+      "char": "滞",
+      "family": "01_unfolding_time",
+      "readings": [
+        "zhì"
+      ],
+      "etymology_h0": "繁体「滯」；从水带声；《说文》「凝也」，水流阻壅而不行。",
+      "unifying_core": "流动或状态推进受阻停滞、产生延迟积压（stall / lag / congestion）。",
+      "atlas_position": "01_unfolding_time / step_op & pred；刻画延迟、阻滞与体制切换时的梗塞。",
+      "senses": [
+        {
+          "id": "滞@zhì@H0",
+          "reading": "zhì",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水壅凝而不流之象。",
+          "source_hint": "《说文》水部"
+        },
+        {
+          "id": "滞@zhì@H1",
+          "reading": "zhì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "阻滞不通、积留不行（气血滞、货财滞、留滞）。",
+          "source_hint": "《左传》《管子》《史记》"
+        },
+        {
+          "id": "滞@zhì@H2",
+          "reading": "zhì",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典与宋明语录「滞碍/执滞」指心识黏着于相。",
+          "source_hint": "汉唐佛典 / 宋明理学"
+        },
+        {
+          "id": "滞@zhì@H4",
+          "reading": "zhì",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "延迟滞后、拥塞阻断或反馈延迟（lag / stall / delay gate）。",
+          "source_hint": "近现代控制/并发系统"
+        }
+      ]
+    },
+    {
+      "char": "留",
+      "family": "01_unfolding_time",
+      "readings": [
+        "liú",
+        "liù"
+      ],
+      "etymology_h0": "甲骨/金文从丣（留声）从田；《说文》「止也」，本义驻止留存不发。",
+      "unifying_core": "在时间流变中有意驻留、保留状态或未消耗余量（retain / stay / preserve）。",
+      "atlas_position": "01_unfolding_time / step_op & intervention_op；兼含古典去声破读 `liù`（停留/宿留）。",
+      "senses": [
+        {
+          "id": "留@liú@H0",
+          "reading": "liú",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "驻止田间、停而不去之象。",
+          "source_hint": "金文 / 《说文》田部"
+        },
+        {
+          "id": "留@liú@H1",
+          "reading": "liú",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "滞留、保留、留存余地（留之、留有余）。",
+          "source_hint": "《左传》《史记》《论语》"
+        },
+        {
+          "id": "留@liù@H2",
+          "reading": "liù",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "古音去声破读，表「宿留」、延宕待时（《汉书》注音读去声）。",
+          "source_hint": "《广韵》/ 《汉书》颜注"
+        },
+        {
+          "id": "留@liú@H4",
+          "reading": "liú",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "状态留存、快照保留或留置安全裕度（retention / viability buffer）。",
+          "source_hint": "近现代系统/存续理论"
+        }
+      ]
+    },
+    {
+      "char": "歇",
+      "family": "01_unfolding_time",
+      "readings": [
+        "xiē"
+      ],
+      "etymology_h0": "从欠曷声；《说文》「息也」，喘息暂止、力尽暂休。",
+      "unifying_core": "进程周期中之暂停、休止或冷却区间（pause / rest / quiescence）。",
+      "atlas_position": "01_unfolding_time / step_op；区分「歇」（可复启之暂止）与「灭/亡」（不可逆终结）。",
+      "senses": [
+        {
+          "id": "歇@xiē@H0",
+          "reading": "xiē",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "呼气稍息、止步暂休之象。",
+          "source_hint": "《说文》欠部"
+        },
+        {
+          "id": "歇@xiē@H1",
+          "reading": "xiē",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "停歇、衰止、稍息后可再启（歇绝、无歇）。",
+          "source_hint": "《诗经》《庄子》《史记》"
+        },
+        {
+          "id": "歇@xiē@H2",
+          "reading": "xiē",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "禅宗「狂心歇处」指止念寂灭之修证境界。",
+          "source_hint": "唐宋禅录"
+        },
+        {
+          "id": "歇@xiē@H4",
+          "reading": "xiē",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可恢复停顿、静默窗口或休眠间隔（quiescence / pause window）。",
+          "source_hint": "近现代协议/控制",
+          "excludes": "区分可复启停歇与永久宕机/灭绝"
+        }
+      ]
     }
   ]
 }

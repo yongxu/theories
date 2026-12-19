@@ -3259,6 +3259,571 @@
           "source_hint": "近现代并发网络与耗散 / Dao.Core.Persistence.Network.pooled"
         }
       ]
+    },
+    {
+      "char": "偿",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "cháng"
+      ],
+      "etymology_h0": "繁体「償」；从人赏声；《说文》「还也」，归还所欠、抵补亏空。",
+      "unifying_core": "以等值或代价归还债务、抵补耗损（repay / compensate / probe cost）。",
+      "atlas_position": "03_dissipation_viability / intervention_op；衔接 RepairEvidence、净余额遮蔽与探针代价。",
+      "senses": [
+        {
+          "id": "偿@cháng@H0",
+          "reading": "cháng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "按值归还所负之初义。",
+          "source_hint": "《说文》人部"
+        },
+        {
+          "id": "偿@cháng@H1",
+          "reading": "cháng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "还债、抵补损失、满足所需（偿债、偿其所失）。",
+          "source_hint": "《左传》《史记》《韩非子》"
+        },
+        {
+          "id": "偿@cháng@H2",
+          "reading": "cháng",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐佛典与俗语「宿债偿还」之因果报应伦理义。",
+          "source_hint": "汉唐佛典 / 笔记"
+        },
+        {
+          "id": "偿@cháng@H4",
+          "reading": "cháng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "有限余额偿付或代价抵补（repayment / compensation / probe cost）；注意净额为零不掩盖中途破底。",
+          "source_hint": "近现代会计/ScaleObstructions",
+          "excludes": "总偿付平衡可遮蔽中间时刻破底(netBalanceHidesIntermediateFloorBreach)"
+        }
+      ]
+    },
+    {
+      "char": "借",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "jiè"
+      ],
+      "etymology_h0": "从人昔声；《说文》「假也」，暂取彼物而附还期约束（亦作藉）。",
+      "unifying_core": "附带归还义务之临时资源调入（borrow / temporary credit）；严别于无偿「赠」。",
+      "atlas_position": "03_dissipation_viability / intervention_op；刻画暂借与偿债约束、钱包整数间隙。",
+      "senses": [
+        {
+          "id": "借@jiè@H0",
+          "reading": "jiè",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "暂假他物、约期返还之初义。",
+          "source_hint": "《说文》人部 / 金文"
+        },
+        {
+          "id": "借@jiè@H1",
+          "reading": "jiè",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "借用、倚助、暂取他处资财（借力、假借）。",
+          "source_hint": "《左传》《战国策》《史记》"
+        },
+        {
+          "id": "借@jiè@H4",
+          "reading": "jiè",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "附还债义务之跨期预支/借贷（credit / borrow），与无偿转让守恒账本截然不同。",
+          "source_hint": "近现代财务/ScaleObstructions",
+          "excludes": "混淆借入与自有盈余会虚增真实存续裕度"
+        }
+      ]
+    },
+    {
+      "char": "赠",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "zèng"
+      ],
+      "etymology_h0": "繁体「贈」；从贝曾声；《说文》「玩好相送也」，单向馈赠而无偿债契约。",
+      "unifying_core": "无对价归还义务之单向转移或外部注入（gift / unconditional grant）。",
+      "atlas_position": "03_dissipation_viability / intervention_op；与「借」「偿」成三角对照，区分外部注入与内部守恒。",
+      "senses": [
+        {
+          "id": "赠@zèng@H0",
+          "reading": "zèng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "持贝帛等物相送之象。",
+          "source_hint": "《说文》贝部"
+        },
+        {
+          "id": "赠@zèng@H1",
+          "reading": "zèng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "无偿馈赠、临别赠言（赠之以勺药、赠言）。",
+          "source_hint": "《诗经》《左传》《荀子》"
+        },
+        {
+          "id": "赠@zèng@H4",
+          "reading": "zèng",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "无偿外部注入（unconditional subsidy / exogenous transfer），须在多季守恒核算中单列。",
+          "source_hint": "近现代经济/MultiSeasonRegen"
+        }
+      ]
+    },
+    {
+      "char": "匮",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "kuì"
+      ],
+      "etymology_h0": "繁体「匱」；从匚贵声；《说文》「匣也」，盛物之器；通「槆/纉」引申为器空财竭。",
+      "unifying_core": "容器空虚、供给跌破底线之亏竭状态（depletion / shortfall / empty coffer）。",
+      "atlas_position": "03_dissipation_viability / pred & scale；刻画储量下界跌破（floor breach）与不可逆亏缺。",
+      "senses": [
+        {
+          "id": "匮@kuì@H0",
+          "reading": "kuì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "盛物之匣匮（柜），本指容器本身。",
+          "source_hint": "《说文》匚部"
+        },
+        {
+          "id": "匮@kuì@H1",
+          "reading": "kuì",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "器空、资财耗尽而缺（孝子不匮、民财匮）。",
+          "source_hint": "《诗经》《国语》《左传》"
+        },
+        {
+          "id": "匮@kuì@H4",
+          "reading": "kuì",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "储量不足以维持最低阈值的亏竭态（deficit / floor breach）。",
+          "source_hint": "近现代存续/Persistence/ScaleObstructions"
+        }
+      ]
+    },
+    {
+      "char": "乏",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "fá"
+      ],
+      "etymology_h0": "甲骨文像「正」字反形（矢不中靶或止步反转）；《说文》「春秋传曰：反正为乏」，引申为缺漏、匮乏。",
+      "unifying_core": "供给或能力缺项、不足以达成所求（lack / shortage / absence of required factor）。",
+      "atlas_position": "03_dissipation_viability / pred；刻画必要前提缺失与不可抵消之短缺。",
+      "senses": [
+        {
+          "id": "乏@fá@H0",
+          "reading": "fá",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "「正」字反转之象，引申为失正、短缺。",
+          "source_hint": "甲骨文 / 《说文》正部"
+        },
+        {
+          "id": "乏@fá@H1",
+          "reading": "fá",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "缺乏、困乏、无以供应（不乏、乏用、困乏）。",
+          "source_hint": "《左传》《论语》《礼记》"
+        },
+        {
+          "id": "乏@fá@H4",
+          "reading": "fá",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "关键维度缺位或资源短缺（shortage / missing prerequisite），不可靠另一维度总额掩盖。",
+          "source_hint": "近现代资源/ScaleObstructions"
+        }
+      ]
+    },
+    {
+      "char": "沃",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "wò"
+      ],
+      "etymology_h0": "从水夭声（古亦作「浞/濼」）；《说文》「灌溉也」，引申为土地丰腴肥沃。",
+      "unifying_core": "高再生潜力、充盈滋养之基底条件（fertile / high-regeneration substrate）。",
+      "atlas_position": "03_dissipation_viability / pred & scale；与「瘠」对偶，对应多季再生鱼湾的高补足能力。",
+      "senses": [
+        {
+          "id": "沃@wò@H0",
+          "reading": "wò",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以水灌注洗润之初象。",
+          "source_hint": "《说文》水部 / 金文"
+        },
+        {
+          "id": "沃@wò@H1",
+          "reading": "wò",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "yi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "土地肥腴、茂盛丰饶（沃土、沃野千里、其叶沃若）。",
+          "source_hint": "《诗经》《国语》《史记》"
+        },
+        {
+          "id": "沃@wò@H4",
+          "reading": "wò",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "高再生率与厚安全裕度的基底域（high-capacity / regenerative regime）。",
+          "source_hint": "近现代生态/MultiSeasonRegen"
+        }
+      ]
+    },
+    {
+      "char": "瘠",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "从疒脊声；《说文》「瘦也」，瘦骨嶙峋，引申为土地贫瘠薄收。",
+      "unifying_core": "再生能力低下、裕度稀薄之贫瘠基底（barren / depleted substrate）。",
+      "atlas_position": "03_dissipation_viability / pred & scale；与「沃」对偶，单季日志同而沃瘠异则后季分途。",
+      "senses": [
+        {
+          "id": "瘠@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "形体瘦削见脊之象。",
+          "source_hint": "《说文》疒部"
+        },
+        {
+          "id": "瘠@jí@H1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "土地贫瘠不毛、人力凋敝（瘠土、肥瘠）。",
+          "source_hint": "《国语》《管子》《孟子》"
+        },
+        {
+          "id": "瘠@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "低再生率、近乎枯竭之脆弱基底（barren / fragile low-margin regime）。",
+          "source_hint": "近现代生态/MultiSeasonRegen"
+        }
+      ]
+    },
+    {
+      "char": "滋",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "zī"
+      ],
+      "etymology_h0": "从水兹声；《说文》「益也」，水流增益渐积、滋生润育。",
+      "unifying_core": "持续温和之正向补给与增殖（nourish / replenish / gradual growth）。",
+      "atlas_position": "03_dissipation_viability / step_op & intervention_op；衔接多季再生补足流与网络复返正流。",
+      "senses": [
+        {
+          "id": "滋@zī@H0",
+          "reading": "zī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水液渐益、万物萌滋之初象。",
+          "source_hint": "《说文》水部 / 金文"
+        },
+        {
+          "id": "滋@zī@H1",
+          "reading": "zī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "滋长、益多、滋育补养（滋蔓、树德务滋）。",
+          "source_hint": "《左传》《尚书》《国语》"
+        },
+        {
+          "id": "滋@zī@H4",
+          "reading": "zī",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "正向再生补给或稳态复原流入（replenishment inflow / recovery flux）。",
+          "source_hint": "近现代生态/Persistence"
+        }
+      ]
+    },
+    {
+      "char": "润",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "rùn"
+      ],
+      "etymology_h0": "繁体「潤」；从水闰声；《说文》「水曰润下」，渗濡浸泽而不骤溢。",
+      "unifying_core": "均匀渗透、平缓修复耗损而不生过冲之润养（moisten / smooth buffer / gentle repair）。",
+      "atlas_position": "03_dissipation_viability / step_op & intervention_op；区分温和润补与剧烈过冲。",
+      "senses": [
+        {
+          "id": "润@rùn@H0",
+          "reading": "rùn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水气下渗沾泽之初义。",
+          "source_hint": "《说文》水部 / 《尚书·洪范》"
+        },
+        {
+          "id": "润@rùn@H1",
+          "reading": "rùn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "浸润、滋泽、补益（润万物者莫润乎水、润色）。",
+          "source_hint": "《周易》《论语》《礼记》"
+        },
+        {
+          "id": "润@rùn@H3",
+          "reading": "rùn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学「富润屋，德润身」之德性滋润义。",
+          "source_hint": "宋明四书集注"
+        },
+        {
+          "id": "润@rùn@H4",
+          "reading": "rùn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "低冲击缓冲润补或平滑阻尼修复（damped replenishment / smoothing margin）。",
+          "source_hint": "近现代控制/Persistence"
+        }
+      ]
+    },
+    {
+      "char": "萎",
+      "family": "03_dissipation_viability",
+      "readings": [
+        "wěi",
+        "wēi"
+      ],
+      "etymology_h0": "从艸委声；《说文》「食牛也」兼通「萎（枯病）」；草木失润而垂枯萎靡。",
+      "unifying_core": "因失养或长期耗损导致活力递减衰退（wither / progressive decay）。",
+      "atlas_position": "03_dissipation_viability / step_op；刻画低于再生阈值后的渐进萎缩。",
+      "senses": [
+        {
+          "id": "萎@wěi@H0",
+          "reading": "wěi",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "草木垂靡失水枯萎之象（《说文》训食牛，经典多借为萎枯）。",
+          "source_hint": "《说文》艸部 / 《诗经》"
+        },
+        {
+          "id": "萎@wěi@H1",
+          "reading": "wěi",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "衰萎、枯落（《诗经·谷风》「无木不萎」；《礼记》「哲人其萎」）。",
+          "source_hint": "《诗经》《礼记》"
+        },
+        {
+          "id": "萎@wēi@H2",
+          "reading": "wēi",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "阴平异读 `wēi`，见于「萎靡/萎蕤」等连绵词，表低落垂萎。",
+          "source_hint": "《广韵》/ 汉唐注疏"
+        },
+        {
+          "id": "萎@wěi@H4",
+          "reading": "wěi",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "活力或容量单调衰减（progressive decay / viability contraction）。",
+          "source_hint": "近现代生态/Persistence"
+        }
+      ]
     }
   ]
 }

@@ -3617,6 +3617,1104 @@
           "source_hint": "近现代数学/CS/AI"
         }
       ]
+    },
+    {
+      "char": "写",
+      "family": "02_observation_fiber",
+      "readings": [
+        "xiè",
+        "xiě"
+      ],
+      "etymology_h0": "繁体「寫」；从宀舄声；《说文》「置物也」，段注本义倾倒转移器中物，引申为倾吐心绪（xiè），后世才转写为临摹书写（xiě）。",
+      "unifying_core": "将内部状态倾倒、转印或写入外部载具（pour/transfer xiè → write/mutate xiě）。",
+      "atlas_position": "02_observation_fiber / intervention_op；极高危古今混用：先秦「写」(xiè=倾泻) vs 现代 `WriteGraph`「写」(xiě)！",
+      "senses": [
+        {
+          "id": "写@xiè@H0",
+          "reading": "xiè",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "将室内器中之物倾置转移他处（本义倾倒、移置）。",
+          "source_hint": "《说文》宀部"
+        },
+        {
+          "id": "写@xiè@H1",
+          "reading": "xiè",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "倾吐、移出、排空（《诗经》「我心写兮」；《礼记》「器之溉者不写」）。",
+          "source_hint": "《诗经》《礼记》《周礼》",
+          "excludes": "绝非现代「书写文字」义"
+        },
+        {
+          "id": "写@xiě@H2",
+          "reading": "xiě",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "摹画、抄录、书写成卷（写经、传写）。",
+          "source_hint": "汉唐典籍 / 敦煌文献"
+        },
+        {
+          "id": "写@xiě@H4",
+          "reading": "xiě",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "向状态节点或账本执行写操作（write edge / register mutation in WriteGraph）。",
+          "source_hint": "近现代计算/Dao.Core.DynamicWriteGraph"
+        }
+      ]
+    },
+    {
+      "char": "报",
+      "family": "02_observation_fiber",
+      "readings": [
+        "bào"
+      ],
+      "etymology_h0": "繁体「報」；甲骨/金文像双手按执跪者之形；《说文》「当罪人也」，引申为答复、回报、呈报。",
+      "unifying_core": "依既有行为或内部状态向外界回传结果、答复或投影报告（reply / projected report）。",
+      "atlas_position": "02_observation_fiber / obs_op & intervention_op；核心区分：S1 投影报告 vs S3 道德果报。",
+      "senses": [
+        {
+          "id": "报@bào@H0",
+          "reading": "bào",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "执囚审决、按罪答报之初象。",
+          "source_hint": "甲骨文 / 《说文》幸部"
+        },
+        {
+          "id": "报@bào@H1",
+          "reading": "bào",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "复命、答报、呈报实情（报命、无报、报之以琼琚）。",
+          "source_hint": "《左传》《诗经》《战国策》"
+        },
+        {
+          "id": "报@bào@H2",
+          "reading": "bào",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐「报应」「因果报」及宗法伦理「以德报怨」之善恶酬报义。",
+          "source_hint": "汉唐佛典 / 《礼记》注"
+        },
+        {
+          "id": "报@bào@H4",
+          "reading": "bào",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "固定投影下生成的报告或遥测输出（projected report / telemetry）；可遗漏未报写入。",
+          "source_hint": "近现代系统/Dao.Alignment.ProjectedReport",
+          "excludes": "报告可见不代表底层写史无覆写"
+        }
+      ]
+    },
+    {
+      "char": "遮",
+      "family": "02_observation_fiber",
+      "readings": [
+        "zhē"
+      ],
+      "etymology_h0": "从辵庶声；《说文》「遏也」，拦阻去路使不得通见。",
+      "unifying_core": "物理阻隔或信息通道遮挡，致使下游观测失去区分度（occlude / block / blind）。",
+      "atlas_position": "02_observation_fiber / intervention_op & obs_op；区分物理遮挡与认知盲区/投影遮蔽。",
+      "senses": [
+        {
+          "id": "遮@zhē@H0",
+          "reading": "zhē",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "途间拦截阻遏之象。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "遮@zhē@H1",
+          "reading": "zhē",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "拦阻、遮截、遮蔽视线使不得达。",
+          "source_hint": "《战国策》《史记》"
+        },
+        {
+          "id": "遮@zhē@H2",
+          "reading": "zhē",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "佛典「遮诠」（以否定排除立义）及障蔽心识义。",
+          "source_hint": "汉唐佛典 / 唯识"
+        },
+        {
+          "id": "遮@zhē@H4",
+          "reading": "zhē",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "截断写路径或遮蔽观测通道（occlusion / projection hiding / masking）。",
+          "source_hint": "近现代信息安全/ProjectedReport"
+        }
+      ]
+    },
+    {
+      "char": "蔽",
+      "family": "02_observation_fiber",
+      "readings": [
+        "bì"
+      ],
+      "etymology_h0": "从艸敝声；《说文》「蔽，小艸也」，引申为覆蔽、掩盖、蒙蔽。",
+      "unifying_core": "覆盖隐匿或认知偏执导致的系统性盲视（cover / blindfold / epistemic bias）。",
+      "atlas_position": "02_observation_fiber / obs_op & intervention_op；衔接荀子「解蔽」与纤维盲视/重写遮蔽。",
+      "senses": [
+        {
+          "id": "蔽@bì@H0",
+          "reading": "bì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "丛生小草覆地遮蔽之象。",
+          "source_hint": "《说文》艸部"
+        },
+        {
+          "id": "蔽@bì@H1",
+          "reading": "bì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "蒙蔽、偏执一曲而不见全貌（《荀子·解蔽》「凡人之患，蔽于一曲而暗于大理」）。",
+          "source_hint": "《荀子》《论语》《左传》",
+          "excludes": "注意物理覆盖与认知盲点两义不可混淆"
+        },
+        {
+          "id": "蔽@bì@H2",
+          "reading": "bì",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐佛典与理学「物欲所蔽」之道德修养义。",
+          "source_hint": "汉唐注疏 / 宋明理学"
+        },
+        {
+          "id": "蔽@bì@H4",
+          "reading": "bì",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "因投影塌缩或未报重写导致的观测盲视与遮蔽（overwrite masking / fiber blindness）。",
+          "source_hint": "近现代可观测性/ProjectedReport"
+        }
+      ]
+    },
+    {
+      "char": "掩",
+      "family": "02_observation_fiber",
+      "readings": [
+        "yǎn"
+      ],
+      "etymology_h0": "从手奄声；《说文》「敛也，小上曰掩」，以手覆合敛藏。",
+      "unifying_core": "遮合、隐覆或以写操作覆盖既有痕迹（mask / cover / conceal write）。",
+      "atlas_position": "02_observation_fiber / intervention_op；衔接隐蔽写边、覆写掩盖与气隙缺口。",
+      "senses": [
+        {
+          "id": "掩@yǎn@H0",
+          "reading": "yǎn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手覆敛器口使不外泄之象。",
+          "source_hint": "《说文》手部"
+        },
+        {
+          "id": "掩@yǎn@H1",
+          "reading": "yǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "掩盖、封闭、趁人不备掩袭（掩其不善、掩耳）。",
+          "source_hint": "《礼记》《左传》《吕氏春秋》"
+        },
+        {
+          "id": "掩@yǎn@H4",
+          "reading": "yǎn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "位掩码、覆写掩盖或隐蔽副作用（masking / concealing write）。",
+          "source_hint": "近现代计算/安全审计"
+        }
+      ]
+    },
+    {
+      "char": "涂",
+      "family": "02_observation_fiber",
+      "readings": [
+        "tú",
+        "tū"
+      ],
+      "etymology_h0": "繁体「塗」；从水余声（古亦通「涂」，从土）；《说文》「涂，泥也」，引申为道路、泥抹覆改。",
+      "unifying_core": "以层覆物涂抹盖过原迹，导致原状态不可辨或伪可通约（overwrite / redact / smear）。",
+      "atlas_position": "02_observation_fiber / intervention_op；多音：`tú`（涂泥/涂改）vs `tū`（糊涂，俗读）。",
+      "senses": [
+        {
+          "id": "涂@tú@H0",
+          "reading": "tú",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水畔泥淖、道路土迹之初义。",
+          "source_hint": "《说文》水部/土部"
+        },
+        {
+          "id": "涂@tú@H1",
+          "reading": "tú",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "敷抹覆盖、涂改擦覆（涂炭、涂鸦、道路之涂）。",
+          "source_hint": "《尚书》《论语》《礼记》"
+        },
+        {
+          "id": "涂@tū@H2",
+          "reading": "tū",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "中古口语连绵词「糊涂」之轻化俗读，表混沌不清。",
+          "source_hint": "唐宋笔记 / 俗语"
+        },
+        {
+          "id": "涂@tú@H4",
+          "reading": "tú",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "无痕覆写、涂销原记录或抹去区分字段（overwrite / redaction / deletion erasure）。",
+          "source_hint": "近现代审计/ProjectedReport"
+        }
+      ]
+    },
+    {
+      "char": "抹",
+      "family": "02_observation_fiber",
+      "readings": [
+        "mǒ",
+        "mā",
+        "mò"
+      ],
+      "etymology_h0": "从手末声；《广韵》「摩也，扫也」，以手沿表层平擦去迹或敷涂灰泥。",
+      "unifying_core": "擦除表层记录或涂平差异（erase / wipe / smooth over）；警惕抹除引发伪一致性。",
+      "atlas_position": "02_observation_fiber / intervention_op；三音分列：`mǒ`（抹除）/`mā`（擦拭）/`mò`（涂墙）。",
+      "senses": [
+        {
+          "id": "抹@mǒ@H0",
+          "reading": "mǒ",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以手横擦平摩、拭去附着之初象。",
+          "source_hint": "《广韵》/ 汉唐字书"
+        },
+        {
+          "id": "抹@mǒ@H1",
+          "reading": "mǒ",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "抹杀、涂去痕迹（唐以前常作「摩/擖」，引申为拭除）。",
+          "source_hint": "汉魏六朝诗文 / 史传"
+        },
+        {
+          "id": "抹@mā@H2",
+          "reading": "mā",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "口语读 `mā`，指持布顺抹清洁器表。",
+          "source_hint": "宋元白话 / 俗读"
+        },
+        {
+          "id": "抹@mò@H2",
+          "reading": "mò",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "读 `mò`，指以泥灰平抹墙面（墁抹掩隙）。",
+          "source_hint": "唐宋营建文献"
+        },
+        {
+          "id": "抹@mǒ@H4",
+          "reading": "mǒ",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "删除擦除记录（erase / delete），可制造伪可通约或隐去违例历史。",
+          "source_hint": "近现代审计/ScaleObstructions",
+          "excludes": "擦除差异不等于差异未曾发生"
+        }
+      ]
+    },
+    {
+      "char": "标",
+      "family": "02_observation_fiber",
+      "readings": [
+        "biāo"
+      ],
+      "etymology_h0": "繁体「標」；从木票声；《说文》「木杪末也」，树梢高出易见，引申为旗帜标识与标准。",
+      "unifying_core": "附加于对象之上用于辨识、索引或分类的显式记号（tag / marker / label）。",
+      "atlas_position": "02_observation_fiber / obs_op & scale；对应 `taggedExactIff` 显式标签与 `DynamicWriteGraph` 标记。",
+      "senses": [
+        {
+          "id": "标@biāo@H0",
+          "reading": "biāo",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "树木最末梢之枝端，高而易瞩。",
+          "source_hint": "《说文》木部"
+        },
+        {
+          "id": "标@biāo@H1",
+          "reading": "biāo",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "树立标志、表识界限、题署纲目（表标、标准、标榜）。",
+          "source_hint": "《汉书》《庄子》《史记》"
+        },
+        {
+          "id": "标@biāo@H3",
+          "reading": "biāo",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明「标榜」「立标」指道学门户或道德楷模之评骘。",
+          "source_hint": "宋明学案"
+        },
+        {
+          "id": "标@biāo@H4",
+          "reading": "biāo",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显式语义标签、索引标记或写迹元数据（tag / label / marker），支撑精确判定。",
+          "source_hint": "近现代类型论/ProjectedReport",
+          "excludes": "标签须真实绑定写操作方免空标伪证"
+        }
+      ]
+    },
+    {
+      "char": "锚",
+      "family": "02_observation_fiber",
+      "readings": [
+        "máo"
+      ],
+      "etymology_h0": "从金苗声；本义铁爪泊船之器（文献多见于唐宋，其固定系泊之结构原型上承先秦石「矴/碇」）。",
+      "unifying_core": "将漂移之状态、引证或证明约束固定于不可伪造之基点（anchor / fixed reference）。",
+      "atlas_position": "02_observation_fiber / carrier & intervention_op；衔接端点证书（endpointCert）与证据锚定。",
+      "senses": [
+        {
+          "id": "锚@máo@H0",
+          "reading": "máo",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "泊舟沉底定船之铁爪重器（结构原型上承先秦石「矴/碇」定舟之象，非伪托甲骨）。",
+          "source_hint": "《玉篇》/《正字通》金部"
+        },
+        {
+          "id": "锚@máo@H2",
+          "reading": "máo",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "舟船下锚泊定，防风浪漂失（汉唐宋舟运器物）。",
+          "source_hint": "唐宋史传与游记"
+        },
+        {
+          "id": "锚@máo@H4",
+          "reading": "máo",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "将动态断言或写图节点锚定于可核验基点（anchor / endpoint cert binding）。",
+          "source_hint": "近现代形式验证/DynamicWriteGraph",
+          "excludes": "瞬时回边可击穿未经动态校验之锚点"
+        }
+      ]
+    },
+    {
+      "char": "记",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jì"
+      ],
+      "etymology_h0": "繁体「記」；从言己声；《说文》「疏也」，逐条分疏铭记而不乱。",
+      "unifying_core": "将发生过的事件或状态分条留存为可追溯记录（record / log / audit trail）。",
+      "atlas_position": "02_observation_fiber / obs_op & carrier；衔接动态审计迹（DynamicTraceValidFrom）与离散记录。",
+      "senses": [
+        {
+          "id": "记@jì@H0",
+          "reading": "jì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以言辞分疏丝缕般逐项理记之初义。",
+          "source_hint": "《说文》言部"
+        },
+        {
+          "id": "记@jì@H1",
+          "reading": "jì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "志录、铭记、文书记载（礼记、史记、识记）。",
+          "source_hint": "《礼记》《荀子》《左传》"
+        },
+        {
+          "id": "记@jì@H2",
+          "reading": "jì",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "公文簿册、记室档案（亦指印记、符记）。",
+          "source_hint": "汉唐官制 / 史书"
+        },
+        {
+          "id": "记@jì@H4",
+          "reading": "jì",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可核验的日志条目、审计记录与离散计数（log entry / certified trace record）。",
+          "source_hint": "近现代系统/Refinement"
+        }
+      ]
+    },
+    {
+      "char": "据",
+      "family": "02_observation_fiber",
+      "readings": [
+        "jù",
+        "jū"
+      ],
+      "etymology_h0": "繁体「據」；从手豦声；《说文》「杖持也」，倚持抓牢不失；另读 `jū`（拮据）表受困局促。",
+      "unifying_core": "用以支撑判断、证明或占有的依据/支点（evidence / basis）；兼读 `jū` 表手窘局促。",
+      "atlas_position": "02_observation_fiber / carrier & obs_op；多音：`jù`（依据/占据）vs `jū`（拮据）。防混：武力占据 vs 证据支点。",
+      "senses": [
+        {
+          "id": "据@jū@H0",
+          "reading": "jū",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手执束缚拮据之古读初象（《诗经·鸱鸮》「予手拮据」）。",
+          "source_hint": "《诗经》/ 古音"
+        },
+        {
+          "id": "据@jù@H0",
+          "reading": "jù",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手杖倚持、紧握据守之象。",
+          "source_hint": "《说文》手部"
+        },
+        {
+          "id": "据@jù@H1",
+          "reading": "jù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "倚仗、占据险要、凭籍而立（据险、据于德）。",
+          "source_hint": "《论语》《左传》《史记》",
+          "excludes": "区分物理/权力占据与认知证据"
+        },
+        {
+          "id": "据@jù@H2",
+          "reading": "jù",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "断狱、勘验之案据与凭据（左证、文据）。",
+          "source_hint": "汉唐律疏 / 史传"
+        },
+        {
+          "id": "据@jù@H4",
+          "reading": "jù",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可核查之证据、前提与精化证物（evidence / certificate / basis）。",
+          "source_hint": "近现代形式验证/Refinement/RepairEvidence"
+        }
+      ]
+    },
+    {
+      "char": "凭",
+      "family": "02_observation_fiber",
+      "readings": [
+        "píng"
+      ],
+      "etymology_h0": "繁体「憑」；从心冯声（古作「冯」，靠几）；《说文》「冯，马行疾也」，借为依凭、凭几、凭证。",
+      "unifying_core": "所依仗以通行、验证或裁决的凭据（credential / proof / warrant）。",
+      "atlas_position": "02_observation_fiber / carrier & modal；衔接审计步证书（CertifiedAuditStep）与修补证据。",
+      "senses": [
+        {
+          "id": "凭@píng@H0",
+          "reading": "píng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "古作「冯」，倚几靠身、有所凭藉之象。",
+          "source_hint": "金文 / 《说文》几部"
+        },
+        {
+          "id": "凭@píng@H1",
+          "reading": "píng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "依仗、倚靠而行（凭几、凭河、无所凭）。",
+          "source_hint": "《论语》《左传》《周易》"
+        },
+        {
+          "id": "凭@píng@H2",
+          "reading": "píng",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "官府勘合之凭据、信票（凭据、文凭）。",
+          "source_hint": "汉唐宋公文制度"
+        },
+        {
+          "id": "凭@píng@H4",
+          "reading": "píng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可验签凭证、审计步证书或证伪依据（credential / audit step certificate）。",
+          "source_hint": "近现代安全/Refinement"
+        }
+      ]
+    },
+    {
+      "char": "符",
+      "family": "02_observation_fiber",
+      "readings": [
+        "fú"
+      ],
+      "etymology_h0": "从竹付声；《说文》「信也，汉制以竹，长六寸，分而相合」。",
+      "unifying_core": "剖分两半须合缝校验的信物（split tally / receipt token）；切防混同汉唐道教符箓（S3/U）。",
+      "atlas_position": "02_observation_fiber / carrier；极高危分层：`H1` 兵符/契符（S1 ReceiptToken）vs `H2` 道教符箓（S3/U）。",
+      "senses": [
+        {
+          "id": "符@fú@H0",
+          "reading": "fú",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "剖竹为二、刻齿相合以为信之初象。",
+          "source_hint": "《说文》竹部 / 战国虎符"
+        },
+        {
+          "id": "符@fú@H1",
+          "reading": "fú",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "剖分对验之信物、合契吻合（符节、若合符节）。",
+          "source_hint": "《周礼》《孟子》《史记》",
+          "excludes": "绝非画符施法之神秘符箓"
+        },
+        {
+          "id": "符@fú@H2",
+          "reading": "fú",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "historical_only",
+          "gloss": "汉末道教「符箓」、谶纬祥瑞（符命），属超验神秘符号，与 S1 契合校验彻底隔离。",
+          "source_hint": "《后汉书》/ 道藏"
+        },
+        {
+          "id": "符@fú@H4",
+          "reading": "fú",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "可核验令牌、契合回执或类型签符（receipt token / matching symbol / specification conformance）。",
+          "source_hint": "近现代形式化/Refinement"
+        }
+      ]
+    },
+    {
+      "char": "览",
+      "family": "02_observation_fiber",
+      "readings": [
+        "lǎn"
+      ],
+      "etymology_h0": "繁体「覽」；甲骨/金文从臣（目）从人俯视水盆（鉴）；《说文》「观也」，自上俯察全貌。",
+      "unifying_core": "广泛巡视、通览全局截面而非单点窥看（survey / overview / scan）。",
+      "atlas_position": "02_observation_fiber / obs_op；与「窥」对偶，区分全局扫视与局部狭缝观测。",
+      "senses": [
+        {
+          "id": "览@lǎn@H0",
+          "reading": "lǎn",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "俯身鉴水自照、纵目察看之象。",
+          "source_hint": "甲骨文 / 《说文》见部"
+        },
+        {
+          "id": "览@lǎn@H1",
+          "reading": "lǎn",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通观、总览、巡视全局（一览、博览、览物）。",
+          "source_hint": "《离骚》《史记》《荀子》"
+        },
+        {
+          "id": "览@lǎn@H4",
+          "reading": "lǎn",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "全局扫描或遍历观测窗口（sweep / overview scan）。",
+          "source_hint": "近现代观测/系统"
+        }
+      ]
+    },
+    {
+      "char": "窥",
+      "family": "02_observation_fiber",
+      "readings": [
+        "kuī"
+      ],
+      "etymology_h0": "繁体「窺」；从穴规声；《说文》「小视也」，自孔隙狭缝偷视。",
+      "unifying_core": "受限孔径/局部纤维下之狭窄观测（peek / partial aperture observation）。",
+      "atlas_position": "02_observation_fiber / obs_op；与「览」对偶，直接刻画局部观测盲区与管窥之蔽。",
+      "senses": [
+        {
+          "id": "窥@kuī@H0",
+          "reading": "kuī",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "自穴隙窄孔中偏视之象。",
+          "source_hint": "《说文》穴部"
+        },
+        {
+          "id": "窥@kuī@H1",
+          "reading": "kuī",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "窃视、由窄缝局部观察（管窥蠡测、窥间）。",
+          "source_hint": "《庄子》《左传》《史记》"
+        },
+        {
+          "id": "窥@kuī@H4",
+          "reading": "kuī",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "受限通道或局部前缀观测（partial / aperture-limited observation）。",
+          "source_hint": "近现代信息论/有限日志"
+        }
+      ]
+    },
+    {
+      "char": "视",
+      "family": "02_observation_fiber",
+      "readings": [
+        "shì"
+      ],
+      "etymology_h0": "繁体「視」；从见示声（甲骨作立目形）；《说文》「瞻也」，平视察看、视之如某。",
+      "unifying_core": "主动注视读取或将对象按某种尺度/框架看待（inspect / read / treat-as）。",
+      "atlas_position": "02_observation_fiber / obs_op；衔接读出算子（obs_op）与主观视角区分。",
+      "senses": [
+        {
+          "id": "视@shì@H0",
+          "reading": "shì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "举目直视、注视显现之象。",
+          "source_hint": "甲骨文 / 《说文》见部"
+        },
+        {
+          "id": "视@shì@H1",
+          "reading": "shì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "察看、审视、按某标准看待（视其所以、视之如伤）。",
+          "source_hint": "《论语》《孟子》《礼记》"
+        },
+        {
+          "id": "视@shì@H3",
+          "reading": "shì",
+          "era": "H3",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学「非礼勿视」之克己内省律。",
+          "source_hint": "宋明理学"
+        },
+        {
+          "id": "视@shì@H4",
+          "reading": "shì",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "观测读取、视图投影或按商关系视同（view / inspect / identify-as）。",
+          "source_hint": "近现代观测/商结构"
+        }
+      ]
+    },
+    {
+      "char": "透",
+      "family": "02_observation_fiber",
+      "readings": [
+        "tòu"
+      ],
+      "etymology_h0": "从辵秀声；《说文》「跳也，过也」，穿透越过而不为所阻。",
+      "unifying_core": "信号、因果或正当信息穿过切面/边界而抵达外端（passthrough / penetrate）。",
+      "atlas_position": "02_observation_fiber / step_op & obs_op；直接对应 `airgapCutPreservesExternalPassthrough` 外透切面！",
+      "senses": [
+        {
+          "id": "透@tòu@H0",
+          "reading": "tòu",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "跳跃穿行越过阻碍之初义。",
+          "source_hint": "《说文》辵部"
+        },
+        {
+          "id": "透@tòu@H1",
+          "reading": "tòu",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通达、贯透、洞穿幽隐（透彻、穿透）。",
+          "source_hint": "汉魏六朝诗文 / 《后汉书》"
+        },
+        {
+          "id": "透@tòu@H2",
+          "reading": "tòu",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "禅宗与宋明「参透」「看透」之悟境义。",
+          "source_hint": "唐宋禅录 / 理学"
+        },
+        {
+          "id": "透@tòu@H4",
+          "reading": "tòu",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "经气隙切面保留的正当外部透传（external passthrough / transparent flow）。",
+          "source_hint": "近现代安全/Dao.Core.Observation",
+          "excludes": "区分正当外透(passthrough)与隐蔽越界泄漏"
+        }
+      ]
     }
   ]
 }
