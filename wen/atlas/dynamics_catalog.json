@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 113,
+  "total_leaf_modules": 118,
   "modules": [
     "Dao.Alignment.BrakeReview",
     "Dao.Alignment.CoAlignment",
@@ -67,6 +67,7 @@
     "Dao.Core.CompoundDynamics",
     "Dao.Core.Continuation",
     "Dao.Core.CoproductAndCovering",
+    "Dao.Core.CounterMachine",
     "Dao.Core.CrossModelResourceControl",
     "Dao.Core.CrossModelTransfer",
     "Dao.Core.DifferentialRing",
@@ -86,7 +87,9 @@
     "Dao.Core.MacroUnit",
     "Dao.Core.MarginTransfer",
     "Dao.Core.Meta",
+    "Dao.Core.ModalFixpoint",
     "Dao.Core.NondetSerialSync",
+    "Dao.Core.NumberArithmetic",
     "Dao.Core.NumberGenesis",
     "Dao.Core.Observation",
     "Dao.Core.Openness",
@@ -99,12 +102,14 @@
     "Dao.Core.SelfReferenceBoundary",
     "Dao.Core.SerialStream",
     "Dao.Core.SituationOperator",
+    "Dao.Core.StockInitiality",
     "Dao.Core.StorageEscape",
     "Dao.Core.SurgicalIntervention",
     "Dao.Core.TimeEnvelope",
     "Dao.Core.Unfolding",
     "Dao.Core.Unit",
     "Dao.Core.Witnesses",
+    "Dao.Core.ZeroBoundary",
     "Dao.Learning.AttentionAndICL",
     "Dao.Learning.CausalReadout",
     "Dao.Learning.CompressionAndGrokking",
@@ -4163,6 +4168,158 @@
         "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
       ],
       "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-086",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "无预设零与边界稳定",
+      "summary": "Derives zero without presupposing an empty element: defines PreZeroSystem and PreBehEq, proves uniqueness of boundary zero up to behavioral equivalence, neutral-element emergence from cancellative idempotents and drain stabilization, boundary-relativity of zero, and strict/behavioral bridges into NumberGenesis with retrieval/separation failure witnesses.",
+      "modules": [
+        "Dao.Core.ZeroBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ZeroBoundary.PreZeroSystem",
+        "Dao.Core.ZeroBoundary.boundaryZeroUniqueUpToBehEq",
+        "Dao.Core.ZeroBoundary.neutralOfCancellativeIdempotent",
+        "Dao.Core.ZeroBoundary.boundaryZeroOfDrainStabilization",
+        "Dao.Core.ZeroBoundary.zeroIsBoundaryRelative",
+        "Dao.Core.ZeroBoundary.strictBridgeToNumberGenesis",
+        "Dao.Core.ZeroBoundary.behavioralBridgeToNumberGenesis",
+        "Dao.Core.ZeroBoundary.boolOrDrainCollapseFailsRetrieval"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-087",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "异质树商初性与规范化",
+      "summary": "Proves initiality of heterogeneous Stock trees directly as a Setoid quotient without assuming an external initial unfolding: documents failure of strict reconstruction on raw Stock removal, derives join/drain induction and stockSetoidInitial, and builds CanonicalStock normalization satisfying normalizeEqIffBehEq and canonicalStockInitial.",
+      "modules": [
+        "Dao.Core.StockInitiality"
+      ],
+      "lean_anchors": [
+        "Dao.Core.StockInitiality.rawStockRemoveHasNoStrictReconstructionAnyStep",
+        "Dao.Core.StockInitiality.stockJoinInduct",
+        "Dao.Core.StockInitiality.stockDrainInduct",
+        "Dao.Core.StockInitiality.SetoidInitial",
+        "Dao.Core.StockInitiality.stockSetoidInitial",
+        "Dao.Core.StockInitiality.CanonicalStock",
+        "Dao.Core.StockInitiality.normalizeStock",
+        "Dao.Core.StockInitiality.normalizeEqIffBehEq",
+        "Dao.Core.StockInitiality.canonicalStockInitial"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-088",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "零预设初等算术与配对",
+      "summary": "Builds zero-Nat elementary arithmetic over any InitialUnfolding: strict order trichotomy, decidable order/equality, saturating predecessor and subtraction cancellations, initial positive/zero floor boundaries, well-founded Euclidean divMod uniqueness, and bijective triangular pairing/unpairing.",
+      "modules": [
+        "Dao.Core.NumberArithmetic"
+      ],
+      "lean_anchors": [
+        "Dao.Core.NumberArithmetic.ltTrichotomy",
+        "Dao.Core.NumberArithmetic.leDecTrueIff",
+        "Dao.Core.NumberArithmetic.decEqTrueIff",
+        "Dao.Core.NumberArithmetic.addSubCancel",
+        "Dao.Core.NumberArithmetic.subAddCancelOfLe",
+        "Dao.Core.NumberArithmetic.initialPositiveFloor",
+        "Dao.Core.NumberArithmetic.divModSpec",
+        "Dao.Core.NumberArithmetic.divModUnique",
+        "Dao.Core.NumberArithmetic.pairUnpair",
+        "Dao.Core.NumberArithmetic.unpairPair"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-089",
+      "rank": "Core",
+      "family": "04_boundary_gluing_feedback",
+      "title": "正模态不动点演算与对偶界",
+      "summary": "Positive modal mu-calculus over Init with strict zero axioms: MuFormula unfolding laws for Lfp/Gfp, nested variable-shadowing witness, equivalence of nu-guarded box with Persistence.ViabilityKernel, constructive duality boundary (notMuReachIffNuAvoid vs De Morgan converse), omega-approximation of mu-diamond, and infinite-branching witness exceeding omega.",
+      "modules": [
+        "Dao.Core.ModalFixpoint"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ModalFixpoint.MuFormula",
+        "Dao.Core.ModalFixpoint.evalMuUnfoldLfp",
+        "Dao.Core.ModalFixpoint.evalMuUnfoldGfp",
+        "Dao.Core.ModalFixpoint.nestedShadowingFormulaWitness",
+        "Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel",
+        "Dao.Core.ModalFixpoint.notMuReachIffNuAvoid",
+        "Dao.Core.ModalFixpoint.notNuSafeConverseImpliesDeMorgan",
+        "Dao.Core.ModalFixpoint.muDiamondIffExistsApprox",
+        "Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness"
+      ],
+      "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-090",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "有限控制计数器机与停机壁垒",
+      "summary": "Finite-control counter machines over abstract FinCover states with zero axioms: characterizes Halts/NeverHalts via MuFormula/NuFormula, refines onto Stock machines, executes add/double/zero-branch/loop programs, separates diagonal non-decidability (diagFlipHaltsIffOutputZero, noInternalDiagonalHaltingDecider) from finite-prefix blindspots (countdownPrefixSplit, soundNonhaltingCertMissesLoopMate), and proves totality of ranked machines.",
+      "modules": [
+        "Dao.Core.CounterMachine"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CounterMachine.FinCounterMachine",
+        "Dao.Core.CounterMachine.cmHaltsIffMuFormula",
+        "Dao.Core.CounterMachine.cmNeverHaltsIffNuFormula",
+        "Dao.Core.CounterMachine.stockMachineStepRefines",
+        "Dao.Core.CounterMachine.addProgramRunsExact",
+        "Dao.Core.CounterMachine.loopProgramNeverHalts",
+        "Dao.Core.CounterMachine.diagFlipHaltsIffOutputZero",
+        "Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider",
+        "Dao.Core.CounterMachine.countdownPrefixSplit",
+        "Dao.Core.CounterMachine.soundNonhaltingCertMissesLoopMate",
+        "Dao.Core.CounterMachine.rankedCounterMachineRunTotal",
+        "Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine"
+      ],
+      "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-XMOD-012",
+      "rank": "CrossRank",
+      "family": "03_dissipation_viability",
+      "title": "无零边界至有限计数器机母律",
+      "summary": "Cross-module Rank-0 mother law chaining Phase-2 number-from-li foundations: boundary-relative zero emergence (ZeroBoundary), quotient initiality and canonical Stock normalization (StockInitiality), zero-Nat arithmetic and pairing (NumberArithmetic), positive modal mu-calculus (ModalFixpoint), and finite-control counter machines with diagonal and finite-prefix halting walls (CounterMachine).",
+      "modules": [
+        "Dao.Core.ZeroBoundary",
+        "Dao.Core.StockInitiality",
+        "Dao.Core.NumberArithmetic",
+        "Dao.Core.ModalFixpoint",
+        "Dao.Core.CounterMachine"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ZeroBoundary.boundaryZeroOfDrainStabilization",
+        "Dao.Core.ZeroBoundary.behavioralBridgeToNumberGenesis",
+        "Dao.Core.StockInitiality.stockSetoidInitial",
+        "Dao.Core.StockInitiality.canonicalStockInitial",
+        "Dao.Core.NumberArithmetic.divModUnique",
+        "Dao.Core.NumberArithmetic.pairUnpair",
+        "Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel",
+        "Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness",
+        "Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider",
+        "Dao.Core.CounterMachine.rankedCounterMachineRunTotal"
+      ],
+      "pillar": "P4",
       "wall": "W1",
       "axiom_tier": "zero"
     }

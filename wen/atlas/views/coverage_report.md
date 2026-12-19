@@ -2,28 +2,28 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **113/113**
-- Dynamics catalog entries: **208** (mapped: **203**, `unmapped_yet`: **5**)
-- Lean anchors verified: **979/979**
+- Leaf Lean modules covered: **118/118**
+- Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
+- Lean anchors verified: **1037/1037**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
-- Edges: intra **2154**, inter **1095**, sense→dynamic **1030**, dynamic_relations **331** (isolated dynamics: **0**)
-- **Combined Precision Coverage**: **172/208** total (**172/203** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
+- Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **347** (isolated dynamics: **0**)
+- **Combined Precision Coverage**: **172/214** total (**172/209** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **331** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **76**, `instantiates` **55**, `lifts_to` **97**, `dual_of` **8**, `obstructs` **5**, `composes_with` **87**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **75**, `lean_import` **172**, `xmod_spine` **55**, `math_dual` **29**
+- Total edges: **347** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **76**, `instantiates` **60**, `lifts_to` **99**, `dual_of` **8**, `obstructs` **6**, `composes_with` **95**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **75**, `lean_import` **182**, `xmod_spine` **60**, `math_dual` **30**
 
 ## Coverage by Rank
 
 | Rank | Dynamics | Mapped | `unmapped_yet` |
 |---|---:|---:|---:|
-| Core | 85 | 85 | 0 |
+| Core | 90 | 90 | 0 |
 | Analysis | 36 | 36 | 0 |
 | Learning | 22 | 22 | 0 |
 | Alignment | 54 | 49 | 5 |
-| CrossRank | 11 | 11 | 0 |
+| CrossRank | 12 | 12 | 0 |
 
 ## Topology & Purity Metrics
 
@@ -104,6 +104,7 @@
 | `Dao.Core.CompoundDynamics` | Core | `zero` | `D-CORE-034` | 5 |
 | `Dao.Core.Continuation` | Core | `zero` | `D-CORE-002` | 5 |
 | `Dao.Core.CoproductAndCovering` | Core | `zero` | `D-CORE-037`, `D-CORE-038`, `D-CORE-075`, `D-CORE-076`, `D-CORE-077` | 29 |
+| `Dao.Core.CounterMachine` | Core | `zero` | `D-CORE-090`, `D-XMOD-012` | 9 |
 | `Dao.Core.CrossModelResourceControl` | Core | `zero` | `D-CORE-048` | 2 |
 | `Dao.Core.CrossModelTransfer` | Core | `zero` | `D-CORE-047` | 2 |
 | `Dao.Core.DifferentialRing` | Core | `zero` | `D-CORE-040` | 2 |
@@ -123,7 +124,9 @@
 | `Dao.Core.MacroUnit` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.MarginTransfer` | Core | `zero` | `D-CORE-027` | 4 |
 | `Dao.Core.Meta` | Core | `zero` | `D-CORE-058` | 3 |
+| `Dao.Core.ModalFixpoint` | Core | `zero` | `D-CORE-089`, `D-XMOD-012` | 8 |
 | `Dao.Core.NondetSerialSync` | Core | `zero` | `D-CORE-005` | 5 |
+| `Dao.Core.NumberArithmetic` | Core | `zero` | `D-CORE-088`, `D-XMOD-012` | 7 |
 | `Dao.Core.NumberGenesis` | Core | `zero` | `D-CORE-084`, `D-XMOD-011` | 21 |
 | `Dao.Core.Observation` | Core | `zero` | `D-CORE-014`, `D-CORE-015`, `D-CORE-060`, `D-CORE-061`, `D-CORE-062`, `D-CORE-063`, `D-CORE-064`, `D-XMOD-001`, `D-XMOD-002`, `D-XMOD-006` | 59 |
 | `Dao.Core.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 17 |
@@ -136,12 +139,14 @@
 | `Dao.Core.SelfReferenceBoundary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.SerialStream` | Core | `zero` | `D-CORE-004` | 7 |
 | `Dao.Core.SituationOperator` | Core | `zero` | `D-CORE-056`, `D-CORE-057` | 13 |
+| `Dao.Core.StockInitiality` | Core | `zero` | `D-CORE-087`, `D-XMOD-012` | 6 |
 | `Dao.Core.StorageEscape` | Core | `zero` | `D-CORE-030` | 5 |
 | `Dao.Core.SurgicalIntervention` | Core | `zero` | `D-CORE-020`, `D-CORE-073`, `D-CORE-074`, `D-XMOD-002`, `D-XMOD-006` | 28 |
 | `Dao.Core.TimeEnvelope` | Core | `zero` | `D-CORE-003`, `D-XMOD-004` | 11 |
 | `Dao.Core.Unfolding` | Core | `zero` | `D-CORE-001`, `D-CORE-069`, `D-CORE-070` | 23 |
 | `Dao.Core.Unit` | Core | `zero` | `D-CORE-041` | 2 |
 | `Dao.Core.Witnesses` | Core | `zero` | `D-CORE-029` | 4 |
+| `Dao.Core.ZeroBoundary` | Core | `zero` | `D-CORE-086`, `D-XMOD-012` | 7 |
 | `Dao.Learning.AttentionAndICL` | Learning | `mathlib` | `D-LRN-001`, `D-LRN-012`, `D-LRN-013`, `D-LRN-014` | 17 |
 | `Dao.Learning.CausalReadout` | Learning | `mathlib` | `D-LRN-002` | 2 |
 | `Dao.Learning.CompressionAndGrokking` | Learning | `mathlib` | `D-LRN-003`, `D-LRN-020`, `D-LRN-021`, `D-LRN-022` | 23 |

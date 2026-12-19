@@ -1416,7 +1416,7 @@
 | 熵 | `熵@shāng@H4#1` | `熵@shāng@H4#2` | mapped / mapped | `D-ANAL-034` vs `D-ANAL-008` | `conflation_hazard` |
 | 熵 | `熵@shāng@H4#1` | `熵@shāng@H4#3` | mapped / mapped | `D-ANAL-034` vs `D-ANAL-024,D-ANAL-025` | `conflation_hazard` |
 | 熵 | `熵@shāng@H4#2` | `熵@shāng@H4#3` | mapped / mapped | `D-ANAL-008` vs `D-ANAL-024,D-ANAL-025` | `conflation_hazard` |
-| 环 | `环@huán@H4#1` | `环@huán@H4#2` | mapped / mapped | `D-CORE-040` vs `D-ALN-009,D-ALN-053,D-CORE-044,D-CORE-072` | `conflation_hazard` |
+| 环 | `环@huán@H4#1` | `环@huán@H4#2` | mapped / mapped | `D-CORE-040` vs `D-ALN-009,D-ALN-053,D-CORE-044,D-CORE-072,D-CORE-090` | `conflation_hazard` |
 | 网 | `网@wǎng@H4#1` | `网@wǎng@H4#2` | mapped / mapped | `D-CORE-009,D-CORE-044` vs `D-ANAL-032` | `conflation_hazard` |
 | 而 | `而@ér@H1#1` | `而@ér@H1#2` | mapped / collision_flagged | `—` vs `—` | `conflation_hazard` |
 | 行 | `行@xíng@H1` | `行@xíng@H1#2` | mapped / mapped | `—` vs `—` | `shift_derives` |

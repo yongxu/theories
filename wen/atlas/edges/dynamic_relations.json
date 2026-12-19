@@ -2317,6 +2317,118 @@
       "type": "refines",
       "evidence": "lean_refines",
       "note": "Lean @[refines Dao.Analysis.Dynamics.metastableEscapeLowerBound] in Dao.Learning.CompressionAndGrokking."
+    },
+    {
+      "from": "D-CORE-086",
+      "to": "D-CORE-084",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "ZeroBoundary bridges boundary-stabilized PreZeroSystem into NumberGenesis.UnitSystem."
+    },
+    {
+      "from": "D-CORE-087",
+      "to": "D-CORE-084",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "StockInitiality builds SetoidInitial and CanonicalStock directly over NumberGenesis.Stock."
+    },
+    {
+      "from": "D-CORE-088",
+      "to": "D-CORE-084",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "NumberArithmetic constructs order, subtraction, divMod, and pairing atop NumberGenesis.InitialUnfolding."
+    },
+    {
+      "from": "D-CORE-089",
+      "to": "D-CORE-065",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ModalFixpoint proves nuGuardBoxEqViabilityKernel tying greatest fixpoints to Persistence.ViabilityKernel."
+    },
+    {
+      "from": "D-CORE-089",
+      "to": "D-CORE-066",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ModalFixpoint characterizes reachability and omega-approximation via Persistence.Lfp."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-CORE-087",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CounterMachine refines onto heterogeneous Stock machines via StockInitiality."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-CORE-088",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CounterMachine uses NumberArithmetic order/divMod/pairing for register arithmetic."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-CORE-089",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CounterMachine characterizes Halts and NeverHalts via ModalFixpoint MuFormula/NuFormula."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-CORE-016",
+      "type": "obstructs",
+      "evidence": "lean_import",
+      "note": "CounterMachine countdownPrefixSplit instantiates FiniteLog prefix-split blindness on nonhalting certificates."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-CORE-055",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CounterMachine pairs diagonal halting impossibility with SelfReferenceBoundary."
+    },
+    {
+      "from": "D-CORE-086",
+      "to": "D-XMOD-012",
+      "type": "instantiates",
+      "evidence": "xmod_spine",
+      "note": "D-CORE-086 contributes boundary-relative zero emergence to Rank-0 mother law D-XMOD-012."
+    },
+    {
+      "from": "D-CORE-087",
+      "to": "D-XMOD-012",
+      "type": "instantiates",
+      "evidence": "xmod_spine",
+      "note": "D-CORE-087 contributes Stock quotient initiality and normalization to D-XMOD-012."
+    },
+    {
+      "from": "D-CORE-088",
+      "to": "D-XMOD-012",
+      "type": "instantiates",
+      "evidence": "xmod_spine",
+      "note": "D-CORE-088 contributes zero-Nat arithmetic and pairing to D-XMOD-012."
+    },
+    {
+      "from": "D-CORE-089",
+      "to": "D-XMOD-012",
+      "type": "instantiates",
+      "evidence": "xmod_spine",
+      "note": "D-CORE-089 contributes positive modal mu-calculus fixpoints to D-XMOD-012."
+    },
+    {
+      "from": "D-CORE-090",
+      "to": "D-XMOD-012",
+      "type": "instantiates",
+      "evidence": "xmod_spine",
+      "note": "D-CORE-090 contributes finite-control counter machines and halting walls to D-XMOD-012."
+    },
+    {
+      "from": "D-XMOD-011",
+      "to": "D-XMOD-012",
+      "type": "composes_with",
+      "evidence": "math_dual",
+      "note": "Phase-1 number-from-li mother law D-XMOD-011 extends into Phase-2 zero/initiality/arithmetic/fixpoint/counter-machine mother law D-XMOD-012."
     }
   ]
 }

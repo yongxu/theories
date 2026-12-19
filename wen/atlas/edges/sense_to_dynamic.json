@@ -6180,6 +6180,156 @@
       "dynamic_id": "D-CORE-071",
       "fit": "structural_analogy",
       "note": "线性支集交换消解全局不一致，类比多部配平对齐。"
+    },
+    {
+      "sense_id": "空@kōng@H1",
+      "dynamic_id": "D-CORE-086",
+      "fit": "partial_facet",
+      "note": "无预设空态之边界稳定零元（`PreZeroSystem` / `boundaryZeroUniqueUpToBehEq`）。"
+    },
+    {
+      "sense_id": "竭@jié@H4",
+      "dynamic_id": "D-CORE-086",
+      "fit": "partial_facet",
+      "note": "耗取稳定点生成边界零元（`boundaryZeroOfDrainStabilization`）。"
+    },
+    {
+      "sense_id": "耗@hào@H4",
+      "dynamic_id": "D-CORE-086",
+      "fit": "partial_facet",
+      "note": "经反复耗取收敛到稳定边界零（`stabilizeFromDrain`）。"
+    },
+    {
+      "sense_id": "界@jiè@H4",
+      "dynamic_id": "D-CORE-086",
+      "fit": "partial_facet",
+      "note": "零元相对于容许边界而非绝对虚无（`zeroIsBoundaryRelative`）。"
+    },
+    {
+      "sense_id": "始@shǐ@H4",
+      "dynamic_id": "D-CORE-087",
+      "fit": "partial_facet",
+      "note": "异质树无外部初对象之商初性（`stockSetoidInitial` / `canonicalStockInitial`）。"
+    },
+    {
+      "sense_id": "归@guī@H4",
+      "dynamic_id": "D-CORE-087",
+      "fit": "partial_facet",
+      "note": "规范代表归约等价于行为商（`normalizeEqIffBehEq`）。"
+    },
+    {
+      "sense_id": "同@tóng@H4",
+      "dynamic_id": "D-CORE-087",
+      "fit": "partial_facet",
+      "note": "原始树去重后失严格重建、仅存商等价（`rawStockRemoveHasNoStrictReconstructionAnyStep`）。"
+    },
+    {
+      "sense_id": "数@shù@H1",
+      "dynamic_id": "D-CORE-088",
+      "fit": "partial_facet",
+      "note": "任一初对象上的零-Nat 初等算术（`ltTrichotomy` / `divModUnique`）。"
+    },
+    {
+      "sense_id": "算@suàn@H4",
+      "dynamic_id": "D-CORE-088",
+      "fit": "partial_facet",
+      "note": "可判定序/相等、带余除法与三角配对（`pairUnpair` / `unpairPair`）。"
+    },
+    {
+      "sense_id": "减@jiǎn@H4",
+      "dynamic_id": "D-CORE-088",
+      "fit": "partial_facet",
+      "note": "饱和减法与互逆消去律（`addSubCancel` / `subAddCancelOfLe`）。"
+    },
+    {
+      "sense_id": "余@yú@H4",
+      "dynamic_id": "D-CORE-088",
+      "fit": "partial_facet",
+      "note": "带余除法唯一商与余数（`divModSpec` / `divModUnique`）。"
+    },
+    {
+      "sense_id": "定@dìng@H4",
+      "dynamic_id": "D-CORE-089",
+      "fit": "partial_facet",
+      "note": "正模态 μ/ν 不动点展开律（`evalMuUnfoldLfp` / `evalMuUnfoldGfp`）。"
+    },
+    {
+      "sense_id": "必@bì@H1",
+      "dynamic_id": "D-CORE-089",
+      "fit": "partial_facet",
+      "note": "ν-守卫框模态等价于存续核（`nuGuardBoxEqViabilityKernel`）。"
+    },
+    {
+      "sense_id": "可@kě@H1",
+      "dynamic_id": "D-CORE-089",
+      "fit": "partial_facet",
+      "note": "μ-菱形模态等价于存在有限近似（`muDiamondIffExistsApprox`）。"
+    },
+    {
+      "sense_id": "守@shǒu@H4",
+      "dynamic_id": "D-CORE-089",
+      "fit": "partial_facet",
+      "note": "安全回避与可达性的构造性对偶边界（`notMuReachIffNuAvoid`）。"
+    },
+    {
+      "sense_id": "极@jí@H4",
+      "dynamic_id": "D-CORE-089",
+      "fit": "counter_regime",
+      "note": "无限分叉超越 ω 有限近似（`infBranchingExceedsOmegaWitness`）。"
+    },
+    {
+      "sense_id": "止@zhǐ@H4",
+      "dynamic_id": "D-CORE-090",
+      "fit": "partial_facet",
+      "note": "有限控制计数器机停机与永不停止刻画（`cmHaltsIffMuFormula` / `cmNeverHaltsIffNuFormula`）。"
+    },
+    {
+      "sense_id": "循@xún@H4",
+      "dynamic_id": "D-CORE-090",
+      "fit": "partial_facet",
+      "note": "循环程序永不停机及无递减秩（`loopProgramNeverHalts`）。"
+    },
+    {
+      "sense_id": "环@huán@H4#2",
+      "dynamic_id": "D-CORE-090",
+      "fit": "counter_regime",
+      "note": "有限前缀分裂漏放循环对偶见证（`soundNonhaltingCertMissesLoopMate`）。"
+    },
+    {
+      "sense_id": "计@jì@H4",
+      "dynamic_id": "D-CORE-090",
+      "fit": "partial_facet",
+      "note": "抽象 `FinCover` 上的有限控制计数器机（`FinCounterMachine` / `addProgramRunsExact`）。"
+    },
+    {
+      "sense_id": "秩@zhì@H4",
+      "dynamic_id": "D-CORE-090",
+      "fit": "partial_facet",
+      "note": "带良基秩计数器机全终止（`rankedCounterMachineRunTotal`）。"
+    },
+    {
+      "sense_id": "反@fǎn@H4",
+      "dynamic_id": "D-CORE-090",
+      "fit": "counter_regime",
+      "note": "对角翻转不可判定边界（`diagFlipHaltsIffOutputZero` / `noInternalDiagonalHaltingDecider`）。"
+    },
+    {
+      "sense_id": "由@yóu@H4",
+      "dynamic_id": "D-XMOD-012",
+      "fit": "partial_facet",
+      "note": "母律链条：从无零边界依次推出商初性、算术、模态不动点与有限计数器机。"
+    },
+    {
+      "sense_id": "终@zhōng@H4",
+      "dynamic_id": "D-XMOD-012",
+      "fit": "partial_facet",
+      "note": "跨模块收束于停机、有限前缀分裂与带秩终止边界。"
+    },
+    {
+      "sense_id": "循@xún@H4",
+      "dynamic_id": "D-XMOD-012",
+      "fit": "partial_facet",
+      "note": "贯穿 μ/ν 不动点循环与计数器机运行的主线母律。"
     }
   ]
 }
