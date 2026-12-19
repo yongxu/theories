@@ -1,0 +1,569 @@
+{
+  "schema_version": "wen-atlas-inter-v1",
+  "edges": [
+    {
+      "from": "迁@qiān@H4",
+      "to": "移@yí@H4",
+      "type": "near_synonym_diff",
+      "note": "「移」偏位置平移；「迁」强调状态/权责自旧载具迁往新载具。"
+    },
+    {
+      "from": "迁@qiān@H4",
+      "to": "留@liú@H4",
+      "type": "dual_of",
+      "note": "状态迁出与原位留存构成迁移对偶。"
+    },
+    {
+      "from": "迁@qiān@H4",
+      "to": "交@jiāo@H4",
+      "type": "causal_chain",
+      "note": "完成状态迁移常须经由有向交接通道验证前像覆盖。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "易@yì@H4",
+      "type": "near_synonym_diff",
+      "note": "「易」涵盖变易与简易等多义；「换」专指双向手易置换或汇率兑换。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "替@tì@H4",
+      "type": "near_synonym_diff",
+      "note": "「换」强调双向对换；「替」强调旧者退出后由新者接任。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "偿@cháng@H4",
+      "type": "causal_chain",
+      "note": "跨期交换若失同步通约，便转化为欠账偿付问题。"
+    },
+    {
+      "from": "替@tì@H4",
+      "to": "继@jì@H4",
+      "type": "near_synonym_diff",
+      "note": "「继」重连续承接；「替」重取代已退或失效之原承载者。"
+    },
+    {
+      "from": "替@tì@H4",
+      "to": "断@duàn@H4",
+      "type": "tension_axis",
+      "note": "旧承载者退出若无有效替代，系统便发生断裂。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "传@chuán@H4",
+      "type": "near_synonym_diff",
+      "note": "「传」偏沿信道传输；「交」偏主体间权责与前像覆盖的交接。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "授@shòu@H4",
+      "type": "causal_chain",
+      "note": "交接协议须先由源端显式授出凭证与状态。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "递@dì@H4",
+      "type": "causal_chain",
+      "note": "单跳交接组合为多跳递传链条。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "予@yǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「予」泛指给予让渡；「授」特指显式交付权柄、凭证或责任。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "凭@píng@H4",
+      "type": "causal_chain",
+      "note": "授权交接须附带可核验凭证。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "复@fù@H4",
+      "type": "near_synonym_diff",
+      "note": "「复」表状态重返；「循」表沿规则迭代或周流循环。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "顺@shùn@H4",
+      "type": "near_synonym_diff",
+      "note": "「顺」侧重方向合规；「循」侧重依序步进迭代。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "止@zhǐ@H4",
+      "type": "tension_axis",
+      "note": "迭代循环缺乏良基测度与终止条件时即成无界死循环。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "传@chuán@H4",
+      "type": "near_synonym_diff",
+      "note": "「递」强调逐跳接力与归纳递推；「传」泛指一般传递。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "步@bù@H4",
+      "type": "causal_chain",
+      "note": "单步推进按序连接而成递推序列。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "渐@jiàn@H4",
+      "type": "dual_of",
+      "note": "离散跳变（体制跃迁）与连续渐进过渡构成演化速率对偶。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "骤@zhòu@H4",
+      "type": "near_synonym_diff",
+      "note": "「跃」强调跨态不连续；「骤」强调极短时间内突发急变。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "变@biàn@H4",
+      "type": "causal_chain",
+      "note": "跨越稳态界限的跃迁触发宏观体制转变。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "慢@màn@H4",
+      "type": "near_synonym_diff",
+      "note": "「慢」仅言速率低；「渐」强调逐阶累积并趋向阈值。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "骤@zhòu@H4",
+      "type": "inverse_of",
+      "note": "渐进缓变与骤然突变在时间尺度上相反。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "萎@wěi@H4",
+      "type": "causal_chain",
+      "note": "失养状态若长期渐进累积，终致系统活力萎缩。"
+    },
+    {
+      "from": "骤@zhòu@H4",
+      "to": "快@kuài@H4",
+      "type": "near_synonym_diff",
+      "note": "「快」指匀速高等；「骤」指无预警之阶跃突变。"
+    },
+    {
+      "from": "骤@zhòu@H4",
+      "to": "破@pò@H4",
+      "type": "causal_chain",
+      "note": "骤发冲击常击穿既有安全裕度与底线。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "迟@chí@H4",
+      "type": "near_synonym_diff",
+      "note": "「迟」仅指到达偏晚；「滞」指管道阻壅造成的延迟积压。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "流@liú@H4",
+      "type": "inverse_of",
+      "note": "阻滞停摆与顺畅流转构成动力学对立。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "歇@xiē@H4",
+      "type": "near_synonym_diff",
+      "note": "「滞」是受阻积压；「歇」是主动可控之暂止休整。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "存@cún@H4",
+      "type": "near_synonym_diff",
+      "note": "「存」表系统仍存活；「留」表有意留置状态、记录或余量。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "蓄@xù@H4",
+      "type": "near_synonym_diff",
+      "note": "「蓄」偏能量储积；「留」偏快照与安全裕度之留存。"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "止@zhǐ@H4",
+      "type": "near_synonym_diff",
+      "note": "「止」含彻底叫停；「歇」专指可复启之周期暂歇。"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "息@xī@H4",
+      "type": "near_synonym_diff",
+      "note": "「息」在古语兼含滋生与止息；「歇」明确指短暂休止。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "记@jì@H4",
+      "type": "causal_chain",
+      "note": "写边变更须同步落盘为可追溯之记录，方免隐写。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "读@dú@H4",
+      "type": "dual_of",
+      "note": "写操作（改变状态）与读操作（观测状态）构成动态写图基本对偶。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "涂@tú@H4",
+      "type": "near_synonym_diff",
+      "note": "正常写操作保留追溯；「涂」指无痕覆写抹改旧迹。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "显@xiǎn@H4",
+      "type": "near_synonym_diff",
+      "note": "「显」指状态客观可现；「报」指经固定投影裁剪后呈交之报告。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "遮@zhē@H4",
+      "type": "tension_axis",
+      "note": "投影报告若缺写史标记，未报写入即遮蔽底层真相。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "记@jì@H4",
+      "type": "causal_chain",
+      "note": "高保真报告须以底层完整写入记录为依据。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "蔽@bì@H4",
+      "type": "near_synonym_diff",
+      "note": "「遮」偏通道拦阻；「蔽」偏覆盖蒙蔽与认知偏执盲视。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "透@tòu@H4",
+      "type": "inverse_of",
+      "note": "通道遮断与外部透传构成信息流通对立。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "盲@máng@H4",
+      "type": "causal_chain",
+      "note": "关键路径被遮断即在观测端引发结构性盲视。"
+    },
+    {
+      "from": "蔽@bì@H4",
+      "to": "明@míng@H4",
+      "type": "inverse_of",
+      "note": "偏蔽失明与通达明察相对立。"
+    },
+    {
+      "from": "蔽@bì@H4",
+      "to": "掩@yǎn@H4",
+      "type": "near_synonym_diff",
+      "note": "「掩」重动作覆掩；「蔽」重造成的持续盲视效应。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "隐@yǐn@H4",
+      "type": "near_synonym_diff",
+      "note": "「隐」重退藏未显；「掩」重人为或覆写造成的隐匿遮盖。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "显@xiǎn@H4",
+      "type": "inverse_of",
+      "note": "覆掩隐匿与显式披露相对。"
+    },
+    {
+      "from": "涂@tú@H4",
+      "to": "抹@mǒ@H4",
+      "type": "near_synonym_diff",
+      "note": "「涂」偏覆写新层盖住旧迹；「抹」偏擦除削平既有痕迹。"
+    },
+    {
+      "from": "涂@tú@H4",
+      "to": "伪@wěi@H4",
+      "type": "causal_chain",
+      "note": "未加标记之涂改覆写会导致报告伪象与相反输入撞同。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "留@liú@H4",
+      "type": "inverse_of",
+      "note": "擦除抹去历史与留存可核轨迹相反。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "差@chā@H4",
+      "type": "tension_axis",
+      "note": "抹除局部记录会削平真实差异，制造伪可通约性。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "名@míng@H4",
+      "type": "near_synonym_diff",
+      "note": "「名」指称谓名实；「标」专指绑定于操作或数据的显式语义标签。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "显@xiǎn@H4",
+      "type": "causal_chain",
+      "note": "显式打标是使固定投影报告达成精确判定的前提（taggedExactIff）。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "锚@máo@H4",
+      "type": "near_synonym_diff",
+      "note": "「标」重分类标识；「锚」重不可伪造的定基绑定。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "底@dǐ@H4",
+      "type": "near_synonym_diff",
+      "note": "「底」指存续下界；「锚」指形式证书或引用所钉定的不动基点。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "破@pò@H4",
+      "type": "tension_axis",
+      "note": "动态写图中的瞬时回边与混淆代理拉取可击穿静态锚点证书。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "迹@jì@H4",
+      "type": "near_synonym_diff",
+      "note": "「迹」为演化客观留下的轨迹；「记」为经编目整理的审计日志。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "识@zhì@H1",
+      "type": "near_synonym_diff",
+      "note": "「识(zhì)」为先秦默记标识之古源；「记」为分疏成册之现代记录。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "凭@píng@H4",
+      "type": "near_synonym_diff",
+      "note": "「据」重支撑判断的事实依据；「凭」重可核验与通行的凭证证书。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "审@shěn@H4",
+      "type": "causal_chain",
+      "note": "审校裁决须建立在可核验之实据之上。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "真@zhēn@H4",
+      "type": "causal_chain",
+      "note": "可靠证据是区分真伪路径、驳回虚假报警的根据。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "符@fú@H4",
+      "type": "near_synonym_diff",
+      "note": "「凭」泛指审计凭证；「符」特指剖分合缝、双向对验之回执令牌。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "校@jiào@H4",
+      "type": "causal_chain",
+      "note": "凭借凭证方能完成独立核校而不依赖单方口述。"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "商@shāng@H4",
+      "type": "causal_chain",
+      "note": "合符校验确立同类 equivalence，是合法商约化的操作根基。"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "标@biāo@H4",
+      "type": "near_synonym_diff",
+      "note": "「标」为单方附加记号；「符」为双半合契校验令牌。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "窥@kuī@H4",
+      "type": "dual_of",
+      "note": "通览全局与狭缝管窥构成观测孔径宽窄对偶。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "观@guān@H4",
+      "type": "near_synonym_diff",
+      "note": "「观」泛指观测算子；「览」强调广角巡视全貌。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "察@chá@H4",
+      "type": "near_synonym_diff",
+      "note": "「察」重细辨精微；「窥」重受限于孔径而只见一隅。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "蔽@bì@H4",
+      "type": "causal_chain",
+      "note": "管窥局部视野易诱发认知偏蔽与纤维分裂漏判。"
+    },
+    {
+      "from": "视@shì@H4",
+      "to": "观@guān@H4",
+      "type": "near_synonym_diff",
+      "note": "「观」含系统级观测闭包；「视」偏单次读取或按商视同。"
+    },
+    {
+      "from": "视@shì@H4",
+      "to": "窥@kuī@H4",
+      "type": "near_synonym_diff",
+      "note": "「视」为正视平读；「窥」为窄孔偏读。"
+    },
+    {
+      "from": "透@tòu@H4",
+      "to": "闭@bì@H4",
+      "type": "tension_axis",
+      "note": "气隙封闭时须精准分辨正当外部透传与越界写泄漏。"
+    },
+    {
+      "from": "透@tòu@H4",
+      "to": "外@wài@H4",
+      "type": "causal_chain",
+      "note": "外透切面（airgapCutPreservesExternalPassthrough）保证正当信息直达外部。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "补@bǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「补」泛指修补亏空；「偿」强调按对价或代价归还债务、抵补探针成本。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "借@jiè@H4",
+      "type": "inverse_of",
+      "note": "借入形成未来负债，偿还消除既有负债。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "耗@hào@H4",
+      "type": "tension_axis",
+      "note": "主动探针与补偿皆须支付真实耗散代价，不可凭空抵消。"
+    },
+    {
+      "from": "借@jiè@H4",
+      "to": "赠@zèng@H4",
+      "type": "near_synonym_diff",
+      "note": "「借」附带未来偿还约束；「赠」为无对价单向注入。"
+    },
+    {
+      "from": "借@jiè@H4",
+      "to": "取@qǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「取」泛指提取消费；「借」明确记载欠项与返还义务。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "予@yǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「予」泛指给予让渡；「赠」特指无偿外生馈赠（须在守恒账本中单列）。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "益@yì@H4",
+      "type": "causal_chain",
+      "note": "外生无偿注入可短期增益池量，但不证明系统内生可续。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "乏@fá@H4",
+      "type": "near_synonym_diff",
+      "note": "「匮」重容器虚空与底线跌破；「乏」重关键前提项缺位短缺。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "竭@jié@H4",
+      "type": "near_synonym_diff",
+      "note": "「竭」重枯竭至尽不可逆；「匮」指跌入不足维持的亏竭区间。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "盈@yíng@H4",
+      "type": "inverse_of",
+      "note": "器空亏竭与储量盈余直接相反。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "需@xū@H4",
+      "type": "dual_of",
+      "note": "必要需求前提缺失即为匮乏短缺。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "余@yú@H4",
+      "type": "inverse_of",
+      "note": "要素短缺与尚有盈余安全裕度相对。"
+    },
+    {
+      "from": "沃@wò@H4",
+      "to": "瘠@jí@H4",
+      "type": "dual_of",
+      "note": "高再生沃土与低裕度瘠土构成生态基底对偶。"
+    },
+    {
+      "from": "沃@wò@H4",
+      "to": "滋@zī@H4",
+      "type": "causal_chain",
+      "note": "丰沃基底方可支撑持续正向再生补给。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "枯@kū@H4",
+      "type": "causal_chain",
+      "note": "贫瘠低再生基底稍遭超采即滑向枯涸。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "萎@wěi@H4",
+      "type": "causal_chain",
+      "note": "基底贫瘠失养直接引发活力渐进萎缩。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "润@rùn@H4",
+      "type": "near_synonym_diff",
+      "note": "「滋」强调正向补给增量；「润」强调均匀渗透与平缓阻尼修复。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "养@yǎng@H4",
+      "type": "near_synonym_diff",
+      "note": "「养」侧重长期护持策略；「滋」侧重持续温和之正流注入。"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "溢@yì@H4",
+      "type": "tension_axis",
+      "note": "温和润补修复缺口而避免骤注过冲溢出。"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "枯@kū@H4",
+      "type": "inverse_of",
+      "note": "湿润滋泽与干涸枯绝相反。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "荣@róng@H4",
+      "type": "inverse_of",
+      "note": "活力递减萎缩与稳态繁荣共续相对。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "衰@shuāi@H4",
+      "type": "near_synonym_diff",
+      "note": "「衰」泛指一般趋势下行；「萎」专指失润失养后的渐进收缩。"
+    }
+  ]
+}
