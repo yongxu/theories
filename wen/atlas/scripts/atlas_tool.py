@@ -1179,7 +1179,7 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
         f"- Glyphs: **{st['glyphs']}** | Senses: **{st['senses']}** | Compounds: **{st['compounds']}** | Specimens: **{st['specimens']}**",
         f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**, dynamic_relations **{st['dynamic_relations']}** (isolated dynamics: **{st['isolated_dynamics']}**)",
-        f"- **Combined Precision Coverage**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` senses: **{st['exact_primitive_dynamics']}**, `exact_combinator` compounds: **{st['exact_combinator_dynamics']}**",
+        f"- **Combined Precision Coverage**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` dynamics: **{st['exact_primitive_dynamics']}**, `exact_combinator` dynamics: **{st['exact_combinator_dynamics']}**",
         "",
         "## Dynamic Relations Graph (`dynamic_relations.json`)",
         "",

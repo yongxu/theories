@@ -7,12 +7,12 @@
 - Lean anchors verified: **979/979**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1030**, dynamic_relations **331** (isolated dynamics: **0**)
-- **Combined Precision Coverage**: **202/208** total (**202/203** non-Wasm) — `exact_primitive` senses: **117**, `exact_combinator` compounds: **121**
+- **Combined Precision Coverage**: **172/208** total (**172/203** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
 - Total edges: **331** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **76**, `instantiates` **55**, `lifts_to` **97**, `dual_of` **9**, `obstructs` **5**, `composes_with` **86**, `counter_regime_of` **3**
+- By type: `refines` **76**, `instantiates` **55**, `lifts_to` **97**, `dual_of` **8**, `obstructs` **5**, `composes_with` **87**, `counter_regime_of` **3**
 - By evidence: `lean_refines` **75**, `lean_import` **172**, `xmod_spine` **55**, `math_dual` **29**
 
 ## Coverage by Rank

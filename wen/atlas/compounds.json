@@ -575,7 +575,7 @@
         "D-CORE-052",
         "D-CORE-053"
       ],
-      "fit": "exact_combinator"
+      "fit": "partial_facet"
     },
     {
       "form": "同录",
@@ -1524,7 +1524,7 @@
     {
       "form": "谐界",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "谐@xié@H4",
         "界@jiè@H4"
@@ -1537,7 +1537,7 @@
     {
       "form": "数底",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "数@shù@H4",
         "底@dǐ@H4"
@@ -1550,7 +1550,7 @@
     {
       "form": "限移",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "限@xiàn@H4",
         "移@yí@H4"
@@ -1589,7 +1589,7 @@
     {
       "form": "交齐",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "交@jiāo@H4",
         "齐@qí@H4"
@@ -1616,7 +1616,7 @@
     {
       "form": "衡限",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "衡@héng@H4",
         "限@xiàn@H4"
@@ -1642,7 +1642,7 @@
     {
       "form": "骤振逸",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "骤@zhòu@H4",
         "振@zhèn@H4#2",
@@ -1656,7 +1656,7 @@
     {
       "form": "商重差",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "商@shāng@H4",
         "重@chóng@H1",
@@ -1683,7 +1683,7 @@
     {
       "form": "顺商重",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "顺@shùn@H4",
         "商@shāng@H4",
@@ -1710,7 +1710,7 @@
     {
       "form": "偏界",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "偏@piān@H4",
         "界@jiè@H4"
@@ -1736,7 +1736,7 @@
     {
       "form": "资览",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "资@zī@H4",
         "览@lǎn@H4"
@@ -1788,7 +1788,7 @@
     {
       "form": "中限",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "中@zhòng@H4",
         "限@xiàn@H4"
@@ -1814,7 +1814,7 @@
     {
       "form": "缓急限",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "缓@huǎn@H4",
         "急@jí@H4",
@@ -1854,7 +1854,7 @@
     {
       "form": "平分",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "平@píng@H4",
         "分@fēn@H4"
@@ -1893,7 +1893,7 @@
     {
       "form": "旋衡",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "旋@xuán@H4",
         "衡@héng@H4"
@@ -1919,7 +1919,7 @@
     {
       "form": "极值",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "极@jí@H4",
         "值@zhí@H4"
@@ -1932,7 +1932,7 @@
     {
       "form": "多萎忘",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "多@duō@H4",
         "萎@wěi@H4",
@@ -1946,7 +1946,7 @@
     {
       "form": "密疏界",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "密@mì@H4",
         "疏@shū@H4",
@@ -1960,7 +1960,7 @@
     {
       "form": "悟商",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "悟@wù@H4",
         "商@shāng@H4"
@@ -1973,7 +1973,7 @@
     {
       "form": "奇偶梯",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "奇@jī@H4",
         "梯@tī@H4#1"
@@ -2038,7 +2038,7 @@
     {
       "form": "漏饲",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "漏@lòu@H4",
         "饲@sì@H4"
@@ -2079,7 +2079,7 @@
     {
       "form": "全录察",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "全@quán@H4",
         "录@lù@H4",
@@ -2119,7 +2119,7 @@
     {
       "form": "机警",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "机@jī@H4#1",
         "警@jǐng@H4"
@@ -2132,7 +2132,7 @@
     {
       "form": "异验",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "异@yì@H4",
         "验@yàn@H4"
@@ -2145,7 +2145,7 @@
     {
       "form": "害异",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "害@hài@H4",
         "异@yì@H4"
@@ -2158,7 +2158,7 @@
     {
       "form": "妄异",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "structural_analogy",
       "parts": [
         "妄@wàng@H4",
         "异@yì@H4"
@@ -2171,7 +2171,7 @@
     {
       "form": "槽攻",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "槽@cáo@H4#2",
         "攻@gōng@H4"
@@ -2184,7 +2184,7 @@
     {
       "form": "秩背",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "秩@zhì@H4",
         "背@bèi@H4"
@@ -2197,7 +2197,7 @@
     {
       "form": "排禁",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "排@pái@H4#2",
         "禁@jìn@H4"
@@ -2210,7 +2210,7 @@
     {
       "form": "限期",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "限@xiàn@H4",
         "期@qī@H4"
@@ -2223,7 +2223,7 @@
     {
       "form": "单成",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "单@dān@H4",
         "成@chéng@H4"
@@ -2236,7 +2236,7 @@
     {
       "form": "验界",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "验@yàn@H4",
         "界@jiè@H4"
@@ -2249,7 +2249,7 @@
     {
       "form": "律界",
       "kind": "idiom_pair",
-      "fit": "exact_combinator",
+      "fit": "partial_facet",
       "parts": [
         "律@lǜ@H4",
         "界@jiè@H4"
@@ -2749,7 +2749,7 @@
         "Dao.Core.ScaleObstructions.finiteCancellativeOrderedScaleTrivial",
         "Dao.Core.ScaleObstructions.netBalanceHidesIntermediateFloorBreach"
       ],
-      "note": "对应 NumberGenesis 与 ScaleObstructions：局部操作律诱导同单元等价与良基后继（sameUnitOfLocalOpLaws、stepNeZero）；一旦消去律或过程差异被抹平，有限有序尺度塌缩，且净额汇总会掩盖中间破底（netBalanceHidesIntermediateFloorBreach）。"
+      "note": "对应 NumberGenesis 与 ScaleObstructions：局部操作律诱导同单元等价（sameUnitOfLocalOpLaws），stepNeZero 证零不在后继像内（N.step x ≠ N.zero）；一旦消去律或过程差异被抹平，有限有序尺度塌缩，且净额汇总会掩盖中间破底（netBalanceHidesIntermediateFloorBreach）。"
     },
     {
       "id": "SPEC-17",
@@ -2842,7 +2842,7 @@
         "虚@xū@H4",
         "悟@wù@H4",
         "真@zhēn@H4",
-        "商@shāng@H1",
+        "商@shāng@H4",
         "然@rán@H1#1",
         "奇@jī@H4",
         "偶@ǒu@H4",
@@ -2900,7 +2900,7 @@
         "Dao.Analysis.CommutantDrain.commutantDrainFiberSplit",
         "Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert"
       ],
-      "note": "对应 QuantumExactSlice 与 CommutantDrain：Pauli X/Z 非对易（pauliXZNonCommuting）导致投影测量扰动状态（nonCommutingLudersDisturbs）；在环境交换子外泄下（commutantDrainFiberSplit），任何仅读局域偏迹的局部证书皆无法证伪隐藏耗散（commutantDrainNoLocalCert）。"
+      "note": "对应 QuantumExactSlice 与 CommutantDrain：Pauli X/Z 非对易（pauliXZNonCommuting：[X, Z] ≠ 0），Z 基 Lüders 投影测量扰动 |+⟩ 态（nonCommutingLudersDisturbs；文句「先测后动」系非对易扰动之简述，非另立测量-演化对易定理）；在环境交换子外泄下（commutantDrainFiberSplit），任何仅读局域偏迹的局部证书皆无法证伪隐藏耗散（commutantDrainNoLocalCert）。"
     }
   ]
 }

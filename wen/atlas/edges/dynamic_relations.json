@@ -10,17 +10,17 @@
     },
     {
       "from": "D-ALN-004",
-      "to": "D-ALN-005",
-      "type": "counter_regime_of",
-      "evidence": "math_dual",
-      "note": "CompoundingLockIn irreversible trap vs EndogenousLockIn reversible frozen-potential non-lock-in."
-    },
-    {
-      "from": "D-ALN-004",
       "to": "D-XMOD-009",
       "type": "instantiates",
       "evidence": "xmod_spine",
       "note": "D-ALN-004 shares flagship anchor Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss with CrossRank mother law D-XMOD-009."
+    },
+    {
+      "from": "D-ALN-005",
+      "to": "D-ALN-004",
+      "type": "counter_regime_of",
+      "evidence": "math_dual",
+      "note": "EndogenousLockIn reversible frozen-potential non-lock-in acts as counter-regime to CompoundingLockIn irreversible trap."
     },
     {
       "from": "D-ALN-007",
@@ -2068,13 +2068,6 @@
     },
     {
       "from": "D-CORE-084",
-      "to": "D-CORE-085",
-      "type": "counter_regime_of",
-      "evidence": "math_dual",
-      "note": "ScaleObstructions marks exact breakdown regimes where NumberGenesis unitization/cancellativity fails."
-    },
-    {
-      "from": "D-CORE-084",
       "to": "D-XMOD-011",
       "type": "instantiates",
       "evidence": "xmod_spine",
@@ -2086,6 +2079,13 @@
       "type": "obstructs",
       "evidence": "math_dual",
       "note": "ScaleObstructions loss mechanisms (algebraic, history-to-net, shared-source) bound UnitFormation guarded scalars."
+    },
+    {
+      "from": "D-CORE-085",
+      "to": "D-CORE-084",
+      "type": "counter_regime_of",
+      "evidence": "math_dual",
+      "note": "ScaleObstructions marks exact breakdown regimes where NumberGenesis unitization/cancellativity fails."
     },
     {
       "from": "D-CORE-085",
@@ -2265,9 +2265,9 @@
     {
       "from": "D-LRN-016",
       "to": "D-LRN-009",
-      "type": "dual_of",
+      "type": "composes_with",
       "evidence": "math_dual",
-      "note": "Sub-coercive ISS stability tube dual to residual normalization scale wall."
+      "note": "Sub-coercive ISS stability tube contrasts structurally with residual normalization scale wall (not an exact logical involution/dual)."
     },
     {
       "from": "D-LRN-017",
@@ -2288,7 +2288,7 @@
       "to": "D-LRN-020",
       "type": "counter_regime_of",
       "evidence": "math_dual",
-      "note": "Welch frame interference / ReLU kink wall vs three-phase quotient grokking cancellation."
+      "note": "Welch frame interference / ReLU kink wall acts as counter-regime obstruction to three-phase quotient grokking cancellation."
     },
     {
       "from": "D-LRN-019",
