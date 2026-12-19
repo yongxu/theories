@@ -28,11 +28,12 @@ import Dao.Alignment.ExtractorRefinement
 import Dao.Alignment.VerifiedVerdictWasmScalars
 import Dao.Alignment.VerifiedVerdictWasmCuts
 import Dao.Alignment.VerifiedVerdictWasm
+import Dao.Alignment.UnitFormation
 
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all thirty `Dao.Alignment.*` modules:
+Umbrella barrel re-exporting all thirty-one `Dao.Alignment.*` modules:
 - `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
 - `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.TR2SplitBridge` (`0`-axiom `Init` + `Dao.Core.FiniteLog` ONLY: frozen `TR2 Stage B` act-law / next-token distribution `PrefixSplit`, `splitPassesBad`, `exactRangeOfDecidable` converse, and finite-batch occasion-level counting lemmas; real downstream harm split remains explicitly open)
@@ -63,4 +64,5 @@ Umbrella barrel re-exporting all thirty `Dao.Alignment.*` modules:
 - `Dao.Alignment.VerifiedVerdictWasmScalars` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore}` ONLY, zero `.injEq` `propext`: zero-axiom WASM execution combinators, loop invariants, linear-memory layout predicates, and exact universal refinement of all 17 scalar `VerdictKernel` functions)
 - `Dao.Alignment.VerifiedVerdictWasmCuts` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore,VerifiedVerdictWasmScalars}` ONLY, zero `.injEq` `propext`: compiled linear-memory `check_wire_cert`, `eval_cut_bitmask`, and `add_unique_edge` fixed-point solver & fail-closed refinement)
 - `Dao.Alignment.VerifiedVerdictWasm` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore,VerifiedVerdictWasmScalars,VerifiedVerdictWasmCuts}` ONLY, zero `.injEq` `propext`: verified 21-export zero-import/zero-float WASM 1.0 verdict compiler `verifiedVerdictWasmBytes`, `eval_verdict_bin` universal refinement, `clauses.length > 50` fail-closed theorem, and end-to-end bytecode `AirGapCut` corollaries)
+- `Dao.Alignment.UnitFormation` (`0`-axiom `Init` + `Dao.Core.*` (incl. `NumberGenesis`) + `Dao.Alignment.{TimelyObservation,DistinctionGenesis}` ONLY, zero `.injEq` `propext`: Route B rival-mechanism intervention wall, `成一 → 失灵 → 破一升维` lifecycle with probe-gated recovery protocol & unrecoverable/cost-breach witnesses, 4-guard `GuardedScalar` soundness & mutual independence + `phase1ScalarSysGuarded` + `独 ⊭`, and §4 projection-level `Stock` convergence bridge)
 -/
