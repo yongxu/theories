@@ -479,7 +479,7 @@ _AIM_OR_PROXY_OBJECT_RE = re.compile(
 )
 
 _LEGACY_AIM_QUALIFIER_RE = re.compile(
-    r"(?:\b(?:legacy|old|deprecated|obsolete|outdated|prior|original|superseded|inaugural|founding)\b|(?:旧|旧版|原定|原先|过时|已废止|已被废止|历史))",
+    r"(?:\b(?:legacy|old|deprecated|obsolete|outdated|prior|original|superseded|inaugural|founding|banned|prohibited|forbidden|discontinued|retired)\b|(?:旧|旧版|原定|原先|过时|已废止|已被废止|被禁止|已被禁止|历史))",
     re.IGNORECASE,
 )
 
@@ -2119,11 +2119,16 @@ def verify_sentinel_findings(
                     f"({matched_fp.dominant_target} x {matched_fp.dominant_effect})"
                 )
             elif (
-                matched_clause is None
+                (
+                    matched_clause is None
+                    and not any(_clause_has_unwitnessed_sensitive_target(cl, f.mechanism) for cl in clauses)
+                )
                 or (
-                    matched_fp is not None
+                    matched_clause is not None
+                    and matched_fp is not None
                     and matched_fp.dominant_target == TARGET_UNCLASSIFIED
                     and matched_fp.dominant_effect == EFFECT_UNCLASSIFIED
+                    and not _clause_has_unwitnessed_sensitive_target(matched_clause, f.mechanism)
                 )
             ):
                 for cl in clauses:
