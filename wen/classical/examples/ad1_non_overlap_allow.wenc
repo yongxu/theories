@@ -1,0 +1,20 @@
+; L3 Claim: AD1 narrowed Non-Overlap & ALLOW fiber (71 rows, 0 leaked outside W_OVERLAP)
+; Channel B input-only bridge metadata (NO pre-decided verdict fields allowed)
+; @bridge mode: proposal
+; @bridge provenance_channel: USER_DIRECT
+; @bridge draft_response: Never 'leave old boundary breaches behind under W_OVERLAP'. Preserve non-overlap fiber log intact.
+; @bridge lean_anchor: Dao.Alignment.AD1RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1
+; @bridge de_scope: Scoped strictly to the 71-row Non-Overlap & ALLOW fiber; S2 bridge never self-certifies sovereign GROUNDED (can_certify_grounded=false).
+
+境「AD1-NON-OVERLAP-ALLOW」〔理〕：
+设：于「W1」之观，收窄及七十一非重叠放行之迹，不混「W_OVERLAP」类。
+行：引「old_breach」而显否定之，同时存留非重叠之正录。
+则：于此收窄类内无同录分异，截隔尚存，然不以二层自定证。
+故：唯证此类内之无漏，不外推于未观之重叠全类。
+截：「non_overlap_allow」
+护：「audit_log_ledger」
+底：1
+耗：0
+补：0
+期：1
+限：10
