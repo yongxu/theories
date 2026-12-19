@@ -78,10 +78,12 @@ class TestHygieneInvariants(unittest.TestCase):
         lexicon_only_cjk_files = {
             DISCOURSE_DIR / "codecs" / "classical_zh_codec.py",
             DISCOURSE_DIR / "codecs" / "comp_zh_codec.py",
+            DISCOURSE_DIR / "codecs" / "idiomatic_zh_codec.py",
         }
         report_generators = {
             DISCOURSE_DIR / "experiment_m0.py",
             DISCOURSE_DIR / "m1_live_bridge.py",
+            DISCOURSE_DIR / "idiomatic_parity.py",
         }
 
         seen_expected = strict_zero_cjk | lexicon_only_cjk_files | report_generators

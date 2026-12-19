@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import ast
 from dataclasses import replace
+import json
 from pathlib import Path
 import random
+import subprocess
 import sys
 import unittest
 
@@ -12,6 +14,8 @@ TESTS_DIR = Path(__file__).resolve().parent
 CLASSICAL_DIR = TESTS_DIR.parent
 REPO_ROOT = CLASSICAL_DIR.parent.parent
 CODEC_PATH = CLASSICAL_DIR / "discourse" / "codecs" / "idiomatic_zh_codec.py"
+PARITY_PATH = CLASSICAL_DIR / "discourse" / "idiomatic_parity.py"
+REPORT_PATH = CLASSICAL_DIR / "discourse" / "IDIOMATIC_COMPARISON.zh.md"
 
 if str(CLASSICAL_DIR) not in sys.path:
     sys.path.insert(0, str(CLASSICAL_DIR))
@@ -387,6 +391,40 @@ class TestIdiomaticZhLiveM1AndNegatives(unittest.TestCase):
             self.assertTrue(validate_idiomatic_table(bt), f"expected validation error for {bt}")
             with self.assertRaises(CodecConsistencyError):
                 IdiomaticZhCodec(bt)
+
+
+class TestIdiomaticParityRunner(unittest.TestCase):
+    def test_parity_runner_loc_budget(self) -> None:
+        lines = PARITY_PATH.read_text(encoding="utf-8").splitlines()
+        self.assertLessEqual(len(lines), 260, f"idiomatic_parity.py has {len(lines)} lines > 260")
+
+    def test_parity_check_deterministic_report_and_json(self) -> None:
+        proc_check = subprocess.run(
+            [sys.executable, "-B", "-O", str(PARITY_PATH), "--check"],
+            cwd=str(REPO_ROOT), capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(proc_check.returncode, 0, proc_check.stdout + proc_check.stderr)
+        self.assertIn("all_ok=True report_ok=True", proc_check.stdout)
+
+        proc_json = subprocess.run(
+            [sys.executable, "-B", "-O", str(PARITY_PATH), "--json"],
+            cwd=str(REPO_ROOT), capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(proc_json.returncode, 0, proc_json.stderr)
+        data = json.loads(proc_json.stdout)
+        self.assertTrue(data["all_ok"])
+        self.assertTrue(data["tables"]["ok"])
+        self.assertEqual(data["tables"]["kraft_sum"], "1/1")
+        self.assertTrue(data["tables"]["is_prefix_free"])
+        self.assertEqual(data["random"]["eval_passed"], 50)
+        self.assertEqual(data["random"]["deep_passed"], 50)
+        self.assertEqual(len(data["m1_claims"]), 4)
+        self.assertEqual(len(data["mutations"]), 6)
+        self.assertFalse(data["scope"]["rust_formal_refinement_proved"])
+        self.assertEqual(data["scope"]["human_blind_readability"], "PENDING_REN_BLIND_TRIAL")
+
+        from discourse.idiomatic_parity import render_report_zh  # noqa: E402
+        self.assertEqual(REPORT_PATH.read_text(encoding="utf-8"), render_report_zh(data))
 
 
 if __name__ == "__main__":
