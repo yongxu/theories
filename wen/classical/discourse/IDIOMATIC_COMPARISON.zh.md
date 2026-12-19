@@ -8,7 +8,7 @@
 > **诚实边界声明**：
 > - `rust_formal_refinement_proved = False`（运行时三锁一致；Rust→Lean 形式化精化证明仍敞开）
 > - 人工盲测可读性：`PENDING_REN_BLIND_TRIAL`（待 Ren 盲测；机器核验不冒充人类可读性）
-> - Step-1 `compiler.py` / `verdict_bridge.py` 清理：`DEFERRED_TO_M2`
+> - Step-1 `compiler.py` / `verdict_bridge.py` 清理：`COMPLETED_IN_M2`
 
 ## 1. 三编码并列对照（波兰前缀 vs 自然构式 vs 零重叠互换）
 

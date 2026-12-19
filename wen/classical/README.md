@@ -24,6 +24,8 @@ Step-1 mechanical surface files (`14` files: `compiler.py`, `verdict_bridge.py`,
 - [`discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md) — deterministically generated M1 live-bridge verification report.
 - [`discourse/idiomatic_parity.py`](discourse/idiomatic_parity.py) — deterministic parity runner comparing `CompZhCodec`, `IdiomaticZhCodec`, and `CompBinaryCodec` across default and zero-overlap `ALT` tables.
 - [`discourse/IDIOMATIC_COMPARISON.zh.md`](discourse/IDIOMATIC_COMPARISON.zh.md) — deterministically generated idiomatic vs compositional comparison report.
+- [`discourse/M2_BLIND_TRIAL_SHEET.zh.md`](discourse/M2_BLIND_TRIAL_SHEET.zh.md) — 10-item unseen natural-construction blind-trial answer sheet (shuffled, zero hints).
+- [`discourse/blind_trial_m2.py`](discourse/blind_trial_m2.py) — deterministic M2 blind-trial generator, key verifier, and scorer (`--score <answers.json>`).
 - [`SEED-CRYSTAL-DIRECTION.zh.md`](SEED-CRYSTAL-DIRECTION.zh.md) — architectural direction anchor and M0→M1→M2 record.
 
 ## Tests
@@ -44,4 +46,8 @@ python3 -B -O wen/classical/discourse/m1_live_bridge.py --verify-all --check-rep
 
 # IdiomaticZhCodec vs CompZhCodec / CompBinaryCodec deterministic parity check
 python3 -B -O wen/classical/discourse/idiomatic_parity.py --check
+
+# M2 blind-trial sheet / key check and scoring
+python3 -B -O wen/classical/discourse/blind_trial_m2.py --check
+python3 -B -O wen/classical/discourse/blind_trial_m2.py --score <answers.json>
 ```

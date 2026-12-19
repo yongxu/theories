@@ -196,7 +196,7 @@ def run_parity() -> dict[str, Any]:
     return {
         "schema": "wen-idiomatic-parity-v1", "all_ok": all_ok, "tables": tables, "rows": rows, "m1_claims": m1_rows,
         "mutations": muts, "random": rand,
-        "scope": {"rust_formal_refinement_proved": False, "human_blind_readability": "PENDING_REN_BLIND_TRIAL", "step1_cleanup": "DEFERRED_TO_M2"},
+        "scope": {"rust_formal_refinement_proved": False, "human_blind_readability": "PENDING_REN_BLIND_TRIAL", "step1_cleanup": "COMPLETED_IN_M2"},
     }
 
 

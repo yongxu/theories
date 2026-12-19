@@ -81,6 +81,7 @@ class TestHygieneInvariants(unittest.TestCase):
         report_generators = {
             DISCOURSE_DIR / "m1_live_bridge.py",
             DISCOURSE_DIR / "idiomatic_parity.py",
+            DISCOURSE_DIR / "blind_trial_m2.py",
         }
 
         seen_expected = strict_zero_cjk | lexicon_only_cjk_files | report_generators
@@ -119,7 +120,12 @@ class TestHygieneInvariants(unittest.TestCase):
                             )
 
         # Report generators: zero CJK inside all computation functions;
-        # Chinese report templates live exclusively inside render_report_zh().
+        # Chinese report/sheet templates live exclusively inside the named renderer.
+        report_template_funcs = {
+            DISCOURSE_DIR / "m1_live_bridge.py": frozenset({"render_report_zh"}),
+            DISCOURSE_DIR / "idiomatic_parity.py": frozenset({"render_report_zh"}),
+            DISCOURSE_DIR / "blind_trial_m2.py": frozenset({"build_bundle"}),
+        }
         for rep_file in sorted(report_generators):
             exp_tree = ast.parse(
                 rep_file.read_text(encoding="utf-8"),
@@ -127,7 +133,7 @@ class TestHygieneInvariants(unittest.TestCase):
             )
             for node in ast.walk(exp_tree):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    if node.name == "render_report_zh":
+                    if node.name in report_template_funcs[rep_file]:
                         continue
                     for inner in ast.walk(node):
                         if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
@@ -160,11 +166,12 @@ class TestHygieneInvariants(unittest.TestCase):
             self.assertNotIn("; @bridge", text, f"sidecar bridge metadata in {path}")
             self.assertNotIn("history/", text, f"history/ reference in {path}")
             tree = ast.parse(text, filename=str(path))
-            extra_allowed = (
-                frozenset({"mirror", "discourse"})
-                if path == DISCOURSE_DIR / "m1_live_bridge.py"
-                else frozenset()
-            )
+            if path == DISCOURSE_DIR / "m1_live_bridge.py":
+                extra_allowed = frozenset({"mirror", "discourse"})
+            elif path == DISCOURSE_DIR / "blind_trial_m2.py":
+                extra_allowed = frozenset({"discourse"})
+            else:
+                extra_allowed = frozenset()
             allowed = sys.stdlib_module_names | extra_allowed
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
