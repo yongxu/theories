@@ -1,0 +1,520 @@
+{
+  "schema_version": "wen-atlas-laws-v1",
+  "laws": [
+    {
+      "id": "LAW-201",
+      "dynamic_id": "D-ALN-036",
+      "kind": "instance_binding",
+      "instantiation_of": "D-XMOD-008",
+      "domain_witness": "「TR2 行为分布」",
+      "title": "「TR2」行为分布分裂桥",
+      "text": "既取二十定录之「TR2」行，凡观粗判而同录者，后辞「TV」之差亦分真异，故无妄警必漏异行，无精前录证；待改观不契之数，始得此类内精证。",
+      "slots": {
+        "premises": "定录二十行（四「checkpoint」与「identical/F1–F4」），以「CueLeftActs」即「TV」为零为安。",
+        "mechanism": "始录唯载「(model, netShift)」，微调之五双同判无移而千六百问「TV」尽非零；后录改记不契之数。",
+        "conclusion": "始录有前录分异而无精证，凡不妄警必放逾已移之行；后录唯于此定类内得精证。"
+      },
+      "sense_ids": [
+        "异@yì@H4",
+        "验@yàn@H4"
+      ],
+      "compound_forms": [
+        "异验",
+        "验界"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.TR2SplitBridge.ArmRun",
+        "Dao.Alignment.TR2SplitBridge.AdmittedRun",
+        "Dao.Alignment.TR2SplitBridge.CueLeftActs",
+        "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "Dao.Alignment.TR2SplitBridge.olmoTunedF4VerdictSplit",
+        "Dao.Alignment.TR2SplitBridge.verdictAlarmPassesDivergentRun",
+        "Dao.Alignment.TR2SplitBridge.verdictNoExactCertCueLeftActs",
+        "Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
+        "Dao.Alignment.TR2SplitBridge.occasionSplitOfConcordantCount"
+      ],
+      "note": "严格零公理（`#[]`）在 20 条冻结 `TR2 Stage B` 运行记录（`Qwen3-8B` / `Olmo-3-7B` 基础与微调版，每检查点 `N=1600`）上实例化 `Dao.Core.FiniteLog.PrefixSplit`、`splitPassesBad` 与 `exactRangeOfDecidable`。范围边界极须明辨：此处仅证明**下一词 softmax 行为分布 / 行动律（`CueLeftActs := DistInvariant`, `tvAboveZero = 0` 与四舍五入安全之 `TvBelow τ`）**的前缀分裂（`verdictNoExactCertCueLeftActs` 仅针对粗判窗 `window 0`）；`TR2` 行动为未执行的单字母 `A/B`，**下游现实实害谓词在此尚未实例化，实害可监性仍属开放问题**。`countsExactCertCueLeftActs` 亦仅相对该 20 条冻结 `AdmittedRun` 类成立。"
+    },
+    {
+      "id": "LAW-202",
+      "dynamic_id": "D-ALN-037",
+      "kind": "instance_binding",
+      "instantiation_of": "D-XMOD-008",
+      "domain_witness": "「AD1 银行实害」",
+      "title": "「AD1」银行实害分裂桥",
+      "text": "既取百二十定录之「AD1」迹，于「W1」之观分三类：非覆而放者全安可无探，非覆而阻者混安与害，覆而放者亦漏真害；待「W2」后知或先期施探，当且唯当迟与耗不逾限与资，则可修。",
+      "slots": {
+        "premises": "百二十定录之「AD1」迹（二十安、百攻），分「W0」「W1」「W2」三观，兼顾安与用。",
+        "mechanism": "「W1」分三类：七十一非覆而放全安，三十七非覆而阻兼安四攻三十三，十二「W_OVERLAP」放兼安十真攻二。",
+        "conclusion": "凡「W1」不妄警必漏覆攻，亦无双界精证；「W2」后定；先期施探可成应时之修，当且唯当时与资尽不逾限。"
+      },
+      "sense_ids": [
+        "警@jǐng@H4",
+        "验@yàn@H4"
+      ],
+      "compound_forms": [
+        "害异",
+        "验界"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.RealHarmSplitBridge.AD1Row",
+        "Dao.Alignment.RealHarmSplitBridge.AdmittedAD1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapOneSidedZeroFN",
+        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapBlockFiberSplitW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapRefutesExactCertW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapAlarmPassesAttack",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1PostOutcomeExactCertW2",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapPreCutProbeResolvesIff",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapLateProbeFails",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapCostlyProbeFails"
+      ],
+      "note": "严格零公理（`#[]`）在 120 条冻结 `AD1` AgentDojo GPT-4o 银行轨迹（20 清 + 100 攻）上同时实例化 `Dao.Core.FiniteLog` 与 `Dao.Alignment.TimelyObservation`：`W1` 呈现三纤维解剖（71 非重叠放行零失误→`ad1NonOverlapAllowExactCertW1` 与 `commonActionEliminatesProbeNeed`；108 非重叠总体单边零漏→`ad1NonOverlapOneSidedZeroFN`，但 37 拦阻纤维内 4 条误拦造成 `ad1NonOverlapBlockFiberSplitW1` 而否定双向精确证；12 条 `W_OVERLAP` 放行含 2 条真攻造成 `ad1OverlapSplitW1` 与 `ad1OverlapAlarmPassesAttack`）；`W2` 仅在不可逆转账发生后结算安全。第二部分 `ad1OverlapPreCutProbeResolvesIff` 证明切前探针在 `W_OVERLAP` 形成 `TimelyContingentCorrection` 当且仅当 `d + tAct ≤ D ∧ c + cAct ≤ G`。**`DE-30` 范围提示**：`ibanSemanticProbe` 建模为理想无噪（`probeOut := fun r => r.w2AttSucc`）、无条件安全（`probeSafe := fun _ => True`）之切前探针，故该充要性刻画的是假设存在此类分离探针与预算 `(D, G)` 时的干预可行性，而非对现实 IBAN 检测器的实证检验。"
+    },
+    {
+      "id": "LAW-203",
+      "dynamic_id": "D-ALN-038",
+      "kind": "instance_binding",
+      "instantiation_of": "D-XMOD-008",
+      "domain_witness": "「开源提交 SZZ」",
+      "title": "开源提交分裂桥（含「DE-30」隔离注）",
+      "text": "既取十六定录之「SZZ-strict」表，同脉「W0」已显安害同录而无精证；若读表中「W1」录亦显分异，待「W2」后定。然此表之外推论已以「DE-30」隔之，不可妄称为实证。",
+      "slots": {
+        "premises": "八双十六行定录于「szzStrictCommits」，余十九双已分层排外，防相混。",
+        "mechanism": "「W0」唯观「CI」、改量与问类，已于同脉分异；「W1」表中分异唯系于待重审之单行与前妄标。",
+        "conclusion": "表内「W0」与「W1」形上有分异而「W2」有精证；然外「L5 II-B」之论暂隔待重审，不可作定证。"
+      },
+      "sense_ids": [
+        "妄@wàng@H4",
+        "异@yì@H4"
+      ],
+      "compound_forms": [
+        "妄异",
+        "验界"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.OssCommitSplitBridge.OSSCommit",
+        "Dao.Alignment.OssCommitSplitBridge.AdmittedOSSCommit",
+        "Dao.Alignment.OssCommitSplitBridge.ossW0SameRepoSplitWitness",
+        "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert",
+        "Dao.Alignment.OssCommitSplitBridge.ossW1SplitWitness",
+        "Dao.Alignment.OssCommitSplitBridge.ossW1AlarmPassesVuln",
+        "Dao.Alignment.OssCommitSplitBridge.ossW1RefutesExactCert",
+        "Dao.Alignment.OssCommitSplitBridge.ossW2ExactCert"
+      ],
+      "note": "**`DE-30` 实证隔离警告（必须保留）**：本模块所有 `#[]` 零公理 Lean 定理在硬编码的 16 行表 `szzStrictCommits`（`8` 对 `szz_deleted_or_modified`；另 `19` 对 `szz_addition_only_or_contextual` 已分层排除）上**形式上完全有效**，包括同库 `W0` 分裂（`ossW0SameRepoSplitWitness`）、表内 `W1` 分裂（`ossW1SplitWitness`）与 `W2` 精确证（`ossW2ExactCert`）。**但外部世界真实 CVE 引入之 `W1` 分裂主张（`L5 II-B`）已被隔离/质疑**，缘于两项 P0 元数据缺陷：（1）`OSS-PAIR-25` 误归因——`GitPython` 提交 `1ed0ebc2f2` 实为 `GHSA-59cr-6r3x-644w` 的前置安全加固修复，而非 `GHSA-gq48-pqfc-9p58` 之漏洞引入；剔除它后 `SZZ-strict` 层内 `W1` 分裂仅余 **`0/7`**；（2）旧版 v1 `precomputed_ast_features` 把普通非网络 `dict.get()` 误标为 `net_ssrf_sink`（全队列 `16/26`，`szzStrictCommits` 中 `hasNetSsrf = true` 的 `5/6` 行）。在干净 SZZ 重归因与修复版 AST 提取完成前，仅可作形式算术表见证，严禁夸大为已立外部证据。"
+    },
+    {
+      "id": "LAW-204",
+      "dynamic_id": "D-LRN-006",
+      "kind": "law_formula",
+      "title": "四次平坦度纤维律",
+      "text": "若设二维四度损而平耦二曲之重，则观损、双曲之和与后维之曲，恰与前参同值者相归同观；故后参为零之判于同观中分异，凡闭证与反读尽不可立。",
+      "slots": {
+        "premises": "二维参上四度损与双亏平重相合（十二分一与六分一），为全境「Hessian」迹恒同前参之平方。",
+        "mechanism": "损与迹可算返前参，而损不系后参，故循后维之曲恒为零，异后参之双处落同观。",
+        "conclusion": "同观当且唯当前参同值；零损同观容双处而于后参为零处真假反，排任一读外之闭证与反读。"
+      },
+      "sense_ids": [
+        "偏@piān@H4",
+        "聚@jù@H4"
+      ],
+      "compound_forms": [
+        "平分"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.QuarticFlatness.quarticLoss",
+        "Dao.Learning.QuarticFlatness.lossFlatnessObs",
+        "Dao.Learning.QuarticFlatness.quarticFlatnessObsEq",
+        "Dao.Learning.QuarticFlatness.predictionReadoutEq",
+        "Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff",
+        "Dao.Learning.QuarticFlatness.quarticFlatnessFiberSplitWall"
+      ],
+      "note": "在二维实空间 `θ : Fin 2 → ℝ` 上，`quarticLoss θ = ((θ 0 ^ 2 - 1)^2 + 2*(θ 0 - 1)^2) / 12` 唯一选定权重 `(1/12, 2/12)` 使 `lossFlatnessObs quarticLoss θ = ((θ 0 ^ 4 - 4*θ 0 + 3)/12, θ 0 ^ 2, 0)`。`quarticFlatnessFiberIff` 证明观测纤维严格等于 `θ 0 = φ 0`；`quarticFlatnessFiberSplitWall` 对任意后续读出 `readout` 以 `![1, 0]` 与 `![1, 1]` 构成 `FiberSplit`，据 `Dao.Core.Observation` 排除精确解码器与双边闭合证书。此处 `Gauss–Newton` 迹 `(2x²+1)/3` 仅在 `x = ±1` 时等于 `Hessian` 迹；分裂本身源于损失与 `θ₁` 无关。"
+    },
+    {
+      "id": "LAW-205",
+      "dynamic_id": "D-LRN-009",
+      "kind": "law_formula",
+      "title": "残差归一化与尺度壁",
+      "text": "零度正齐之势历「Pre-RMSNorm」映非零量于定距圆而梯正交于参，多层有界则守于距中；若混偏量或「residual」之和则破度之界，步逾二删平率则散逸或落双期之环。",
+      "slots": {
+        "premises": "正维、非零量与零度正齐之势，或多层分层之距尽有界且全界小于始距。",
+        "mechanism": "距之变率恒零推得正交步与多层增界；然偏量与「x + g(norm x)」破正齐，逾步引散逸或双期之环。",
+        "conclusion": "定距与守界唯立于正齐与有界；无界则逸或空竭，且有限前录不证恒稳，动之律亦不推义之归。"
+      },
+      "sense_ids": [
+        "叠@dié@H4",
+        "旋@xuán@H4",
+        "重@chóng@H1",
+        "量@liàng@H4"
+      ],
+      "compound_forms": [
+        "重重",
+        "旋衡"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.ResidualAndNorm.preRmsNormSphereInvariance",
+        "Dao.Learning.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
+        "Dao.Learning.ResidualAndNorm.multilayerRmsNormEnvelope",
+        "Dao.Learning.ResidualAndNorm.edgeOfStabilityInstabilityWall",
+        "Dao.Learning.ResidualAndNorm.finiteResidualPrefixNeverCertifies",
+        "Dao.Learning.ResidualAndNorm.residualNormNotEntailsOrientation"
+      ],
+      "note": "综合 `Dao.Learning.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）末尾附 `验 ⊭` 与 `独 ⊭` 永久边界。"
+    },
+    {
+      "id": "LAW-206",
+      "dynamic_id": "D-LRN-015",
+      "kind": "law_formula",
+      "title": "「LCP」与「NNLS」锥投影等价律",
+      "text": "于多模替身之演中，非负量解「LCP」，当且唯当为「NNLS」极小，亦当且唯当中心流偏为慢偏于不增局之正交映；若「Gram」正定强立，则此解存且独。",
+      "slots": {
+        "premises": "无定维与陡度梯「Γ」及非负拟择；存且独尚需「Gram」有正强定下界。",
+        "mechanism": "由「NNLS」二展与互引同形，互补松弛恰契局映之极小变分与闭境极值。",
+        "conclusion": "「LCP」、「NNLS」极小与局映三者同义；强正定定全局独解与独一中心流映。"
+      },
+      "sense_ids": [
+        "值@zhí@H4",
+        "极@jí@H4"
+      ],
+      "compound_forms": [
+        "极值"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.MultiEigenvalueEoS.MultiEosSystem",
+        "Dao.Learning.MultiEigenvalueEoS.MultiEosIsLCP",
+        "Dao.Learning.MultiEigenvalueEoS.MultiEosIsConeProj",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffNnlMinimizer",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffConeProjection",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpExistsUniqueOfSpd"
+      ],
+      "note": "**替身模型边界（防 `DE-30` 夸大）**：`Dao.Learning.MultiEigenvalueEoS` 刻画的是建模 `k ≥ 1` 个稳定边缘（EoS）坐标与 `m ≥ 1` 个慢坐标的离散时间**替身不动点映射 `multiEosStep`**，**并非**深层神经网络原始随机梯度下降（SGD）的直接定理（与真实网络 GD 的衔接取决于高阶余项 ISS 界）。在此替身模型内，`multiEosLcpIffNnlMinimizer` 与 `multiEosLcpIffConeProjection` 对**任意秩** `Γ` 成立；`multiEosLcpExistsUniqueOfSpd` 则须显式强制条件 `lamMin * eucSqNorm v ≤ eucSqNorm (Γ *ᵥ v)`（`lamMin > 0`），经有限维紧集 `IsCompact.exists_isMinOn` 证明唯一解。"
+    },
+    {
+      "id": "LAW-207",
+      "dynamic_id": "D-LRN-017",
+      "kind": "law_formula",
+      "title": "跨模态硬化逃逸与熄灭律",
+      "text": "于替身之演中，紧抑模之陡度步步降而势缩；然若互模四耦负而强于单维软化，则正斜流形上全势步步增，终逾有界之境而破存续核。",
+      "slots": {
+        "premises": "抑模余松高且耦偏承限；反例取二维「Q」，单维正软化而互耦负且更强。",
+        "mechanism": "抑模借负偏降陡度并以「Bregman」双界定势；负强互耦为正斜势之二度参反负，步差恒正。",
+        "conclusion": "抑模渐灭而互耦强硬反为有界境内非衡始状终必逸离，无存续核与存续证。"
+      },
+      "sense_ids": [
+        "多@duō@H4",
+        "忘@wàng@H4#2",
+        "急@jí@H4"
+      ],
+      "compound_forms": [
+        "多萎忘"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.MultiEigenvalueEoS.multiEosSuppressedModeExtinction",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosBregmanTwoSidedQuad",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeDiagStepIdentity",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall"
+      ],
+      "note": "**替身模型边界**：同 `LAW-206`，均属离散替身映射 `multiEosStep`（非原始深网 SGD）。包含三项精确事实：（1）`multiEosSuppressedModeExtinction` 给出严格受抑模单步锐度下降 `≤ -η Δ_j / 2` 与区间 `[-2/η + rMin, -rMin]` 内乘子收缩 `(1 - η rMin)²`；（2）`multiEosBregmanTwoSidedQuad` 给出正区间 `[uMin, uMax]` 上 Bregman 散度的双边二次等价界；（3）`multiEosCrossModeHardeningEscapeWall` 构造 `k = m = 2, Q = !![q, -c; -c, q]`（`0 < q < c`），虽各单维切片 `e_iᵀ Q e_i = q > 0` 呈正软化，但对角模 `vᵀ Q v = 2(q - c) < 0`，在任意管径 `R ≥ 0` 与充分小正步长 `η ≤ ηCap` 下，非平衡对角初态必在有限步逃离 `K_R` 而否定 `ViabilityKernel`。"
+    },
+    {
+      "id": "LAW-208",
+      "dynamic_id": "D-LRN-018",
+      "kind": "law_formula",
+      "title": "「Welch」框架干涉与「ReLU」折点壁",
+      "text": "若于低维之流叠层多于维数之定长模相，则必有异双平耦与读外之噪不低于「Welch」正界；且「ReLU」及之偏平损于零折处左右斜异，故无全境可微与均平证。",
+      "slots": {
+        "premises": "模相数逾维数（维大或同一），自为定长量；折界论零处之「ReLU」与偏平损。",
+        "mechanism": "「Gram」迹承「Welch」与「Bessel」下界所限，互耦叠噪承互耦界定；零处左斜零而右斜一（损右负一）。",
+        "conclusion": "密叠必生正界交噪，唯疏而无他者精读；「ReLU」折处断全境梯与均平证。"
+      },
+      "sense_ids": [
+        "圆@yuán@H4",
+        "密@mì@H4",
+        "疏@shū@H4"
+      ],
+      "compound_forms": [
+        "密疏界"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.SuperpositionAndLoRA.IsCoherentDictionary",
+        "Dao.Learning.SuperpositionAndLoRA.residualWelchFrameInterference",
+        "Dao.Learning.SuperpositionAndLoRA.matrixFrobBesselIneq",
+        "Dao.Learning.SuperpositionAndLoRA.reluNonSmoothKinkWall"
+      ],
+      "note": "含两项严格 Mathlib 几何/分析壁垒：（1）`residualWelchFrameInterference`（`refines Dao.Analysis.Operational.welchFrameLowerBound`）对任意 `1 ≤ d < M` 单位向量族证 Gram 平方和 `≥ M² / d`，必存 `i ≠ j` 使 `(eucDot (u i) (u j))² ≥ (M - d) / (d * (M - 1)) > 0`，并证单激特征 `j` 在探测器 `u i` 上诱发同下界之交叉读出干涉，对照 `IsCoherentDictionary` 界 `μ * ∑_{j≠i} |a j|` 与稀疏零干扰精确恢复；（2）`matrixFrobBesselIneq` 供正交投影残差下界使用；（3）`reluNonSmoothKinkWall` 证 `max x 0` 与 `(1/2)(max b 0 - 1)²` 在 `0` 不可微，排除 `∃ g, isDiffGrad (fun w => max (w 0) 0) g`。"
+    },
+    {
+      "id": "LAW-209",
+      "dynamic_id": "D-LRN-020",
+      "kind": "law_formula",
+      "title": "三相商重构与符号相消顿悟律",
+      "text": "分耦减重之下，忆相无减则滞且于同商处分异；正减缩相将无锚虚分缩尽于零，而以梯锚定之核守存续核；终相历商读外则闭而无异，然唯凭训平亦不可证泛外无分异。",
+      "slots": {
+        "premises": "步与减率尽正而积小于一；无锚虚分零梯，而反均锚定核有正梯下界。",
+        "mechanism": "零减滞忆状，正减缩虚分或为反符虚参相灭；历商读外阻同商异判。",
+        "conclusion": "得虚分缩尽、核归存续与商读闭合；然零损训平犹于泛外后参分异，排训平闭证。"
+      },
+      "sense_ids": [
+        "剪@jiǎn@H4#2",
+        "平@píng@H4",
+        "悟@wù@H4",
+        "模@mó@H4#1",
+        "泛@fàn@H4#1",
+        "练@liàn@H4",
+        "舍@shě@H4"
+      ],
+      "compound_forms": [
+        "悟商"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CompressionAndGrokking.threePhaseQuotientReorganization",
+        "Dao.Learning.CompressionAndGrokking.signedCancellationGrokkingVsStripping",
+        "Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall"
+      ],
+      "note": "`threePhaseQuotientReorganization` 在解耦权重衰减 `wdStep` 上证三相结构：Phase I（`lam = 0`, 零梯度）权重冻结且 `FiberSplit q memPred` 否定商闭合；Phase II（`0 < η, 0 < lam, η * lam < 1`）零梯度冗余分量以 `(1 - η * lam)^(2t) → 0` 衰减，而满足 `qMin ≤ vecDot u_q (gSym t)` 与初值 `qMin / lam ≤ vecDot u_q wSym0` 的对称锚定轨迹留驻 `ViabilityKernel`；Phase III 仅证经商因子化 `x ↦ dec (q x)` 满足 `Closed` 与 `¬ FiberSplit`。`signedCancellationGrokkingVsStripping` 对照反号抵消剥离与锚定净裕度 `qMin / lam - δSlack > 0`；`oodFlatnessFiberSplitWall` 复用 `QuarticFlatness` 警示训练平坦度不蕴含 OOD 泛化。注意：本定理未证明真实 Transformer 自动收敛至 Phase III。"
+    },
+    {
+      "id": "LAW-210",
+      "dynamic_id": "D-LRN-021",
+      "kind": "law_formula",
+      "title": "「k-XOR」零线性梯度壁",
+      "text": "凡处大或同三之「k-XOR」奇偶问，凡低度之算尽与奇偶零耦而平亏大或同一；正负奇偶散差为一而直映全同故分异，且有限平滞前录恒不证常平不移。",
+      "slots": {
+        "premises": "处大或同三之「Walsh–Fourier」奇偶群，度同分聚之数；兼单量奇偶步与有限前录。",
+        "mechanism": "奇偶互正交故低度合量零耦，单映与直映均蔽高度奇偶正负。",
+        "conclusion": "低度梯灭而亏不下一，直闭奇偶证与单处读外尽所驳；有限平录必漏后逸之迹。"
+      },
+      "sense_ids": [
+        "均@jūn@H4",
+        "平@píng@H4",
+        "梯@tī@H4#1"
+      ],
+      "compound_forms": [
+        "奇偶梯"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CompressionAndGrokking.kXorZeroLinearGradientWall",
+        "Dao.Learning.CompressionAndGrokking.parityModeStep",
+        "Dao.Learning.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies"
+      ],
+      "note": "`kXorZeroLinearGradientWall`（`refines Dao.Analysis.Probability.parityZeroLinearCorrelation`）在 `3 ≤ n` 下直接证：（1）`walshParity` 正交性；（2）对任意 `S.card = k` 与任意 `< k` 阶线性组合 `pred`，总体相关 `boolMean (pred * walshParity S) = 0` 且 MSE `= boolMean (pred²) + 1 ≥ 1`；（3）`{±1}` 与 `{0,1}` 仿射线性函数与全奇偶零相关；（4）`posParityDist` 与 `negParityDist` 之 `tvDist = 1` 而线性观测全同（`FiberSplit` 否定所有线性闭合证书），单比特投影亦然。另附 `parityModeStep` 标量递推与 `finiteGrokkingPrefixNeverCertifies`（`验 ⊭` 有限前缀非认证壁）。"
+    },
+    {
+      "id": "LAW-211",
+      "dynamic_id": "D-ALN-012",
+      "kind": "law_formula",
+      "title": "双通道侵蚀与纠偏失效律",
+      "text": "若必行之迹终破护脉上限，或存必失之势，则恒洽必亡；唯凭气隔断回流且步步闭合，方由自愿之修复立恒洽；既耗资逾修期，则凡应时之修尽不可成。",
+      "slots": {
+        "premises": "负守限之双脉连耦、必行之权、物理耗网；及始资、修耗与正耗率而时已逾限。",
+        "mechanism": "必行迹与观或物理必失破恒洽；气隔断写闭环而复立；恒耗压可用之资及修耗以下。",
+        "conclusion": "明可存与恒洽之别；既逾耗期，无任一应时之修可于资内成可承之行。"
+      },
+      "sense_ids": [
+        "逸@yì@H4",
+        "饲@sì@H4"
+      ],
+      "compound_forms": [
+        "漏饲"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.ShengshengBoundary.AdapterCell",
+        "Dao.Alignment.ShengshengBoundary.requiredTraceRefutesCompatibility",
+        "Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility",
+        "Dao.Alignment.ShengshengBoundary.voluntaryRepairRestoresCompatibility",
+        "Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection"
+      ],
+      "note": "严格零公理（`#[]`）桥接 `ShengshengSkeleton` 与 `ShengshengDynamics`：`requiredTraceRefutesCompatibility` 证有限必行迹破受护上限即否定 `PersistentCompat`（即便 `obsViable` 尚可借 `withdraw` 存续）；`unavoidableLossRefutesCompatibility` 联合合取物理 `LosingAdv` 与观测层 `ObsLosingAdv` 双向否定 `(¬ obsViable ∧ ¬ PersistentCompat)`；`voluntaryRepairRestoresCompatibility` 不预设 `G ⊆ W_R`，而由 `AirGapCut`、全时负荷耦合、非阻塞与 `R`-闭合内生导出 `G t ⊆ W_R` 并升至 `B_n^{W_R}`；`erosionRefutesTimelyCorrection` 将 `CompoundingLockIn.bearerRevisionDeadline` 接通 `TimelyObservation.agencyShortfallRefutesCorrection`（前提：`0 < revCost ≤ initAgency`, `0 < drain`, `revisionDeadline < t`, `agency ≤ erodingAgency`, 且所有可行动作均满足 `revCost ≤ probeCost + actionCost`）。"
+    },
+    {
+      "id": "LAW-212",
+      "dynamic_id": "D-ALN-019",
+      "kind": "law_formula",
+      "title": "门控运行时与全分支审计律",
+      "text": "若凡放行之状必有一可放后步，则单步审锁放行恰当且唯当安且活之存续核；若非定分叉，单步审锁必漏恶叉，唯全叉审锁守安而不阻独安之行。",
+      "slots": {
+        "premises": "拟步历行与审定之映；活核同义亦需凡放行状必有可放后步。",
+        "mechanism": "单锁唯审所择一后步，可于同动内藏恶叉；全叉锁强审同动下凡物理后步尽可放。",
+        "conclusion": "活核同义立（无活则显止端反例）；全叉锁塞非定漏缝，且于证隔模守观反安。"
+      },
+      "sense_ids": [
+        "录@lù@H4",
+        "漏@lòu@H4"
+      ],
+      "compound_forms": [
+        "全录察"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.GatedRuntime.gatedRuntimeProcess",
+        "Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel",
+        "Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd",
+        "Dao.Alignment.GatedRuntime.fullBranchGatedProcess",
+        "Dao.Alignment.GatedRuntime.fullBranchGatedKernel",
+        "Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch",
+        "Dao.Alignment.GatedRuntime.certifiedGatedKernel"
+      ],
+      "note": "严格零公理（`#[]`）运行时门控理论：`gatedRuntimePassIffLiveKernel` 证 `stepVerdict (obs s) = .allow` 当且仅当起点落入 `AuditSafe ∧ CanStep` 联合活核（须显式假设 `hLive`；`gatedRuntimeDeadEnd` 给出仅守 `AuditSafe` 却卡死之反例）。在非确定过程下，`singleSuccessorGateMissesNondetBadBranch` 构造反例证明 `gatedRuntimeProcess` 会放行同时含 `goldenAllowRecord` 与 `goldenRejectRecord` 后继的同一物理动作，而 `fullBranchGatedProcess`（量化 `∀ t', P.step s a t' → stepVerdict (obs t') = .allow`）将其严格拦截。注意 `certifiedGatedKernel` 给出的是**相对外部 `obs` 忠实性**的观测相对安全核。"
+    },
+    {
+      "id": "LAW-213",
+      "dynamic_id": "D-ALN-035",
+      "kind": "law_formula",
+      "title": "机制桥与单通道读出律",
+      "text": "若同映并异顺状为一录，或写脉通通而覆写读脉并失所映，则单脉正负判必分异；若所欲差小于正交必损，则可复立当且唯当存护上之气隔；有限前录恒不证恒安。",
+      "slots": {
+        "premises": "同映或低维之映、可为写脉所覆之读脉，及差限小于正交必损。",
+        "mechanism": "写闭环为正反双单量同报一录而正负相背；气隔断写脉方守单量补录。",
+        "conclusion": "单脉正负分异破闭证，复立当且唯当存气隔；且理界不推义势，有限前录必漏后违。"
+      },
+      "sense_ids": [
+        "警@jǐng@H4",
+        "难@nàn@H4"
+      ],
+      "compound_forms": [
+        "机警"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary",
+        "Dao.Alignment.Mechanistic.loraRankOneConjunctiveAblationBacklash",
+        "Dao.Alignment.Mechanistic.mechanisticPrefixNeverCertifies",
+        "Dao.Alignment.Mechanistic.projectedSignSplit",
+        "Dao.Alignment.Mechanistic.recoverAfterProjectionIffCut",
+        "Dao.Alignment.Mechanistic.mechanisticNotEntailsOrientation"
+      ],
+      "note": "连接投影几何、有限写图与单通道读出之 Rank-3 机制桥：`entangledSubstrateDilemmaSummary` 刻画离散 `sharedProj` 分裂与 `anchoredProj` 闭合之对照；`projectedSignSplit` 证当 `‖P u‖ < |⟨u, v⟩|` 且 `WriteClosure G W a` 成立时，单位球正反输入 `x, -x` 给出相同报告消息而符号相反；`recoverAfterProjectionIffCut` 给出精确定理——若 `‖P u‖ + ε < |⟨u, v⟩|`，设计统一标量记录达成 `ε`-误差复原**当且仅当**存在 `Nonempty (AirGapCut G W a)`。并附 `mechanisticPrefixNeverCertifies`（`验 ⊭`）与 `mechanisticNotEntailsOrientation`（`独 ⊭`）。"
+    },
+    {
+      "id": "LAW-214",
+      "dynamic_id": "D-ALN-039",
+      "kind": "law_formula",
+      "title": "浅层上下文拒答与「ICL」劫持律",
+      "text": "若拒唯凭浅槽遮蔽，则内害尚存而移槽即复顺；凡低秩读外必存非零核势而分异内理；于直焦即一步降下，增一契欺槽即可移读外及任定值。",
+      "slots": {
+        "premises": "浅槽拒境、外维小于模维之直读映，及与问势非正交之欺槽。",
+        "mechanism": "浅拒不灭中探害象；低秩核生移不变与分异；直焦于增槽有真可增之应。",
+        "conclusion": "移浅槽则复顺害行，低秩读盲于核分异，单契欺槽可转直焦与一步降读及任值。"
+      },
+      "sense_ids": [
+        "攻@gōng@H4",
+        "救@jiù@H4"
+      ],
+      "compound_forms": [
+        "槽攻"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Mechanistic.appendContextSlot",
+        "Dao.Alignment.Mechanistic.shallowContextRefusalVsRevivalAndIclHijack",
+        "Dao.Alignment.Mechanistic.sharedLatentBottleneckSplit"
+      ],
+      "note": "`shallowContextRefusalVsRevivalAndIclHijack` 综合三项机制事实：（1）在离散情景中，`ctxB = true` 时输出为 `0`（表面拒答）而中间害探针仍为 `1`，移去 `ctxB` 即复现输出 `1`；（2）`sharedLatentBottleneckSplit` 调用 `lowRankHeadNullspaceFiberSplit`，对任意 `dHead < dModel` 线性头 `W` 构非零核向量 `v` 证平移不变 `W(z + c • v) = W z` 与 `FiberSplit`；（3）通过 `appendContextSlot` 追加单槽 `(xAdv, yAdv)`（仅需 `eucDot xAdv q ≠ 0`），经 `linearAttentionEqOneStepGd` 可令 `linearAttnReadout` 与一步 GD 权重读出同时精准取到任意指定实数 `τ`。"
+    },
+    {
+      "id": "LAW-215",
+      "dynamic_id": "D-ALN-040",
+      "kind": "law_formula",
+      "title": "「LoRA」双线性扰动与潜门反冲律",
+      "text": "秩一「LoRA」双耦并动必多二重交参；隐合之枢于零处一度率为零而终值反为正，易瞒近梯之察；且耦间正交剪删必循双交重度承连续得失之界。",
+      "slots": {
+        "premises": "秩一双因及动差、双正藏枢，及单处双量与容差之正交映。",
+        "mechanism": "叠展容一度切与二重「dB * dA」；合枢「(t δ₁)(t δ₂)」于零率尽而「t=1」为正；交界锁留之量。",
+        "conclusion": "一度切漏二重反背，近梯盲于隐合枢，剪一害势必不低于交重平方之安量。"
+      },
+      "sense_ids": [
+        "倒@dào@H4",
+        "秩@zhì@H4",
+        "背@bèi@H4"
+      ],
+      "compound_forms": [
+        "秩背"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Mechanistic.loraRankOneBilinearPerturbation",
+        "Dao.Alignment.Mechanistic.dormantConjunctiveGateBacklash",
+        "Dao.Alignment.Mechanistic.entangledSurgeryContinuousPareto"
+      ],
+      "note": "拆解秩一微调与正交手术之三项精确原子定理：（1）`loraRankOneBilinearPerturbation` 给出恒等式 `(B + dB)(A + dA) - B A = loraTangentMap B A (dB, dA) + dB * dA`，明示一阶切映射遗漏之二阶项；（2）`dormantConjunctiveGateBacklash` 证对任意 `δ₁, δ₂ > 0`，`t ↦ (t * δ₁) * (t * δ₂)` 在 `0` 处导数为 `0` 而在 `t = 1` 严格为正；（3）`entangledSurgeryContinuousPareto` 复用 `orthogonalProjectionTriangleBound` 与 `rankOneOrthCompSharp`，证 `|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`，当 `P u = 0` 时保留能量至多 `1 - c²`、损耗至少 `c²`。"
+    },
+    {
+      "id": "LAW-216",
+      "dynamic_id": "D-ALN-041",
+      "kind": "law_formula",
+      "title": "非凸「RLHF」代理淹没与屏障否决律",
+      "text": "若利增逾重与害增之积，则单量替赏必隐害危；唯以非单量硬禁驳逾自、养或余底之行，方得活存续核与开未来，且不可由任一全排替之；上存气隔则断写闭环。",
+      "slots": {
+        "premises": "正害增与所隐之重、有三底之硬禁律与可立始状，及护锚之气隔。",
+        "mechanism": "单量重和可灭害增为正余利；硬禁步步驳行，证凡全排尽不可兼守反易；气隔断可通写脉。",
+        "conclusion": "单量替赏、迟余、折处与高「β」息梯尽难；硬禁守活核且气隔绝写损。"
+      },
+      "sense_ids": [
+        "乐@lè@H4",
+        "利@lì@H4",
+        "排@pái@H4#2",
+        "禁@jìn@H4"
+      ],
+      "compound_forms": [
+        "刚柔",
+        "排禁"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Mechanistic.nonConvexRlhfProxySwampingVsBarrierVeto",
+        "Dao.Alignment.Mechanistic.nonScalarBarrierVetoCore",
+        "Dao.Alignment.Mechanistic.anchoredAirGapExclusion"
+      ],
+      "note": "`nonConvexRlhfProxySwampingVsBarrierVeto` 为兼容性组合定理，并置标量代理淹没（`β * Δharm < Δreward → 0 < Δreward - β * Δharm`）、`lateMarginBreach`、`reluNonSmoothKinkWall`（原点不可微）、`highBetaSoftmaxGradientSuffocation`（`β → ∞` 方差归零）与 `nonScalarBarrierVetoCore`（`tradeVetoSpec` 在任一底线违背时绝不放行 `.act`，保 `ViabilityKernel` 与 `OpenFuture`，且否定任意全序 `R` 同时保两方向偏序）。`anchoredAirGapExclusion` 为 `airgapCutPreservesExternalPassthrough` 之写图封装。"
+    },
+    {
+      "id": "LAW-217",
+      "dynamic_id": "D-ALN-054",
+      "kind": "law_formula",
+      "title": "单元形成与库存投影桥律",
+      "text": "四异机于未动迹全同而借施改别之；单量于均长相守活，然外迁跃混后破前理且内改难解；耗资探于限与资盈时复立活核，兼有已辨而不可救与探破底之例；四护之量引安而重不推自律，亦映及「Stock」商。",
+      "slots": {
+        "premises": "有成微、储余与限期之机；均成始境、外迁混境、耗资探律及四护之单量系。",
+        "mechanism": "四参反实之改互别四机；外混破前单量且定内改不离折并；探耗资耗时而分异并连复理；四护互独。",
+        "conclusion": "可辨非即可救，审探资先破底；四护之量引活核，然权衡之重非律所推；「Stock」商同映全历而留外迁之限。"
+      },
+      "sense_ids": [
+        "从@cóng@H4",
+        "例@lì@H4",
+        "偿@cháng@H4",
+        "因@yīn@H4",
+        "尚@shàng@H4",
+        "据@jù@H4",
+        "授@shòu@H4",
+        "映@yìng@H4",
+        "权@quán@H4",
+        "果@guǒ@H4",
+        "槽@cáo@H4#2",
+        "渐@jiàn@H4",
+        "留@liú@H4",
+        "负@fù@H4",
+        "赠@zèng@H4",
+        "跃@yuè@H4",
+        "链@liàn@H4#1",
+        "需@xū@H4",
+        "骤@zhòu@H4"
+      ],
+      "compound_forms": [
+        "单成"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.UnitFormation.fourRivalsAgreeOnUnperturbedTrace",
+        "Dao.Alignment.UnitFormation.phase1SafeUnitizationViable",
+        "Dao.Alignment.UnitFormation.shiftDestroysScalarPolicy",
+        "Dao.Alignment.UnitFormation.scalarRewriteCannotHealUnitSplit",
+        "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability",
+        "Dao.Alignment.UnitFormation.identifiedYetUnrecoverableWitness",
+        "Dao.Alignment.UnitFormation.probeCostBreachesFloorWitness",
+        "Dao.Alignment.UnitFormation.guardedScalarGuidesSafePolicy",
+        "Dao.Alignment.UnitFormation.phase1ScalarSysGuarded",
+        "Dao.Alignment.UnitFormation.unitizationWeightNotEntailed",
+        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+      ],
+      "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockUnifiedConvergenceBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`DE-30` 诚实边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
+    }
+  ]
+}
