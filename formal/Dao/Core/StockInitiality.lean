@@ -18,17 +18,18 @@ behavioral-setoid initiality and canonical strict reconstruction on the heteroge
 carrier `Dao.Core.NumberGenesis.Stock TreeTag` without presupposing any external
 `InitialUnfolding`.
 
-### Four-Level Constructive Hierarchy
+### Four-Level Conceptual Hierarchy (comparison, not a single dependency chain)
 
 1. **Raw `UnitSystem`**: Operational signature (`empty`, `addAct`, `removeAct`, `ask`, `seedTag`)
    and coinductive behavioral equivalence `BehEq` via `Dao.Core.Persistence.BestSound`.
 2. **`+ LfpGenerated + sep` → `RelRec` (`Prop`)**: Impredicative least-fixed-point generation plus
-   separation yields unique relational recursion in `Prop` (proved in `NumberGenesis` §2), without
-   data-level recursion in `Type u`.
+   separation yields unique relational recursion in `Prop` (proved in `NumberGenesis` §2 for an
+   ordinary zero/successor algebra), without data-level recursion in `Type u`.
 3. **`+ computable BehEq recursion` → `SetoidInitial`**: Data-level Lawvere initiality up to an
    explicit `Equivalence` relation (`refl`, `symm`, `trans`), constructed directly on
-   `(Stock TreeTag, BehEq stockSys)` via drain induction and accumulating structural recursion
-   `stockRecAcc` (§2 below) with zero external `InitialUnfolding`.
+   `(Stock TreeTag, BehEq stockSys)` via its own drain induction and accumulating structural
+   recursion `stockRecAcc` (§2 below) with zero external `InitialUnfolding` (does not depend on
+   Level 2's zero/successor `LfpGenerated` theorem).
 4. **`+ canonical subtype + strict reconstruction` → `InitialUnfolding`**: Restricting to the
    right-spine subtype `CanonicalStock` with computable `stockPredOpt` and `normalizeStock` yields
    strict `ComputableDecomp` and native `InitialUnfolding CanonicalStock` (§3 below).
@@ -57,17 +58,23 @@ carrier `Dao.Core.NumberGenesis.Stock TreeTag` without presupposing any external
   `normalizeRemove`, and `normalizeJoin` for all arbitrary raw trees `x y : Stock TreeTag`), and
   constructs `canonicalStockComputableDecomp` and `canonicalStockInitial`.
 
-**Zero `Nat` / `List` / `Fin` discipline:** All definitions, theorem statements, and proof terms
-in this module avoid `Nat`, `List`, `Fin`, and `sizeOf`. Transitive imports (`Observation`,
-`Persistence`, and `NumberGenesis` §5) contain `Nat`/`List` in unrelated sections outside this
-module's dependency cone.
+**Zero `Nat` / `List` / `Fin` discipline (handwritten code vs compiler-generated):** All handwritten
+definitions, propositions, and proof implementations in this module avoid `Nat`, `List`, `Fin`, and
+`sizeOf`. Transitive imports (`Observation`, `Persistence`, and `NumberGenesis` §5) contain
+`Nat`/`List` in unrelated sections outside this module's dependency cone. Note honestly that
+`genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults (`true`), so compiler-generated
+`Nat`-valued `SizeOf` declarations exist for data inductives; `collectAxioms` does not exclude
+those.
 
 **Assumed / Not Proved:**
 - Inductive types (`Stock`, `TreeTag`, `IsCanonical`, `Option`) and impredicative `Prop` fixed
   points (`Lfp`, `Gfp`) are formal mathematical carriers; they do not derive physical discreteness
   from a continuous substrate.
-- `LocalOpLaws` (exact retrieval `stockRemove (stockAdd t x) = x` and tag-blind `stockIsEmpty`
-  observation) remain explicit operational hypotheses.
+- The externally chosen ingredients are the inductive carrier `Stock TreeTag`, concrete
+  insertion/removal operations (`stockAdd`, `stockRemove`), and tag-blind `stockIsEmpty`
+  observation policy; **`LocalOpLaws` is *proved* for this concrete model**
+  (`NumberGenesis.stockSatisfiesLocalOpLaws`), not passed as an external parameter to
+  `stockSetoidInitial` or `canonicalStockInitial`.
 - **Open (`Q14`):** How discrete boundaries, invertible removal, and tag-blind observation policies
   emerge dynamically under noise, partial observability, and finite resources without being
   supplied upfront.

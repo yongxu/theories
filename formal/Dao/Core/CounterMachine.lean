@@ -22,7 +22,7 @@ set_option backward.match.sparseCases false
 
 This module supplies a strictly `#[]`-axiom (`Init`-only, zero `sorry`, zero `admit`,
 zero `axiom`, zero `native_decide`, zero `unsafe`, zero `propext` — zero `.injEq` exemption —
-zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `sizeOf`) Lean 4 formalization of
+zero `Classical.choice`, zero `Quot.sound`, zero `funext`, and zero handwritten `sizeOf`) Lean 4 formalization of
 finite-control Minsky counter machines directly connected to `StockInitiality`, `NumberArithmetic`,
 and `ModalFixpoint`, together with three honest program boundaries.
 
@@ -39,22 +39,28 @@ and `ModalFixpoint`, together with three honest program boundaries.
 
 - **§2 (Direct `Stock TreeTag` Refinement).**
   Instantiates the *same* `FinCounterMachine PC Reg` directly on raw heterogeneous
-  `Stock TreeTag` registers (`StockMachine`) with arbitrary insertion tag policy
-  `tagChoice : PC → TreeTag`. Normalizes pointwise via `StockInitiality.normalizeStock` and proves
-  all four refinement laws (`stockMachineStepRefines`, `stockMachineRunRefines`,
+  `Stock TreeTag` registers (`StockConfig`, `smStep`, `smRunStepsN`) with arbitrary insertion tag
+  policy `tagChoice : PC → TreeTag`. Normalizes pointwise via `StockInitiality.normalizeStock` and
+  proves all four refinement laws (`stockMachineStepRefines`, `stockMachineRunRefines`,
   `stockMachineHaltsIff`, `stockMachineTagIndep`).
 
 - **§3 (Concrete Verified Counter-Machine Programs).**
   Defines explicit small `PC` and `Reg2` carriers and verifies four programs by actual `cmStep` /
   `runStepsN` execution over any `N : InitialUnfolding A` (`A : Type`):
-  `addProgram` (`addProgramRunsExact`), `doubleProgram` (`doubleProgramRunsExact`, pure
-  `decOrZero`/`inc`/`inc` doubling), `zeroBranchProgram` (`zeroBranchProgramOnZero`,
-  `zeroBranchProgramOnPos`), and `loopProgram` (`loopProgramNeverHalts` via `ν`-invariant).
+  `addProgram` (`addProgramRunsExact`, verified endpoint budget `addTime`), `doubleProgram`
+  (`doubleProgramRunsExact`, pure `decOrZero`/`inc`/`inc` doubling, verified endpoint budget),
+  `zeroBranchProgram` (`zeroBranchProgramOnZero`, `zeroBranchProgramOnPos`), and `loopProgram`
+  (`loopProgramNeverHalts` via `ν`-invariant). Note: `RunsExact` theorems verify the expected
+  final configuration at the supplied budget (halted states stay stationary); their signatures do
+  not separately assert first-halting minimality (`∀ k < budget, ¬ isHalted ...`).
 
 - **§4 (Three Honest Program Boundaries).**
-  1. Concrete diagonal flip undecidability (`diagFlipMachine`, `diagFlipHaltsIffOutputZero`,
-     `noInternalDiagonalHaltingDecider`): scoped strictly to a machine family closed under the
-     concrete `diagFlipMachine` combinator and its chosen encoding `enc`.
+  1. Concrete diagonal flip transformation (`diagFlipMachine`, `diagFlipHaltsIffOutputZero`) and
+     conditional family undecidability (`noInternalDiagonalHaltingDecider`): the flip combinator is
+     constructed concretely, while `noInternalDiagonalHaltingDecider` quantifies over supplied
+     families `DiagFamily` assuming semantic closure `hasDiagFlip` up to halting equivalence
+     (`∀ D, ∃ D', ∀ x`) with arbitrary external `enc` and `initRegs`. No concrete closed family
+     instance or effective universal encoding is constructed in this module.
   2. Countdown prefix split and non-halting monitor blindness (`countdownPrefixSplit`,
      `soundNonhaltingCertMissesLoopMate`): explicitly marks visible state = `(pc, register r0)`
      and hidden state = program table / untaken zero-branch, applying
@@ -70,18 +76,23 @@ and `ModalFixpoint`, together with three honest program boundaries.
   `CoproductAndCovering.rankedExecPromotesToTotal` on `natInitialUnfolding`, explicitly noting
   that `WallTaint.dischargeEff` clears ONLY `hasEff` while preserving `hasS2`, `hasS3`, and `hasU`.
 
-### Zero `Nat` / `List` / `Fin` Discipline
+### Zero `Nat` / `List` / `Fin` Discipline (handwritten code vs compiler-generated)
 
-Core sections §§1–4 contain zero references to `Nat`, `List`, `Fin`, or `sizeOf`.
+Core sections §§1–4 contain zero handwritten references to `Nat`, `List`, `Fin`, or `sizeOf`.
 Transitive imports contain `Nat`/`List` in unrelated sections outside §§1–4's dependency cone.
+Note honestly that `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults (`true`), so
+compiler-generated `Nat`-valued `SizeOf` declarations exist for data inductives in this module;
+`collectAxioms` does not exclude those.
 
 ### Explicitly NOT Claimed
 
 - **NO** full Turing-machine ↔ 2-counter machine compilation equivalence.
 - **NO** general Rice theorem.
 - **NO** claim that loop witnesses prove total-function separation over primitive recursion.
-- **NO** external Turing-machine universality claim in `noInternalDiagonalHaltingDecider` (it is
-  scoped strictly to families closed under the concrete `diagFlipMachine` combinator and `enc`).
+- **NO** external Turing-machine universality claim or concrete closed `DiagFamily` instance in
+  `noInternalDiagonalHaltingDecider` (the flip transform `diagFlipMachine` is concrete, while the
+  no-decider theorem quantifies over supplied families assuming semantic closure `hasDiagFlip` and
+  external `enc`/`initRegs`).
 - `WallTaint.dischargeEff` clears **ONLY** `hasEff` while preserving `hasS2`, `hasS3`, and `hasU`.
 - Finite control (`FinCover`), decidable register equality (`eqReg`), and the `InitialUnfolding A`
   register substrate are explicit inputs; this module does not derive physical discreteness from a
@@ -1122,7 +1133,8 @@ def addProgram : FinCounterMachine AddPC Reg2 where
     | .incR0 => .inc .r0 .decR1
     | .done => .halt
 
-/-- Exact execution step budget `2 * y + 1` for `addProgram`. -/
+/-- Verified endpoint step budget `2 * y + 1` for `addProgram` (halted states stay stationary;
+does not separately assert first-halting minimality). -/
 def addTime {A : Type} (N : InitialUnfolding A) (y : A) : A :=
   N.step (N.add y y)
 
@@ -1178,8 +1190,9 @@ private theorem addProgramZeroStep {A : Type} (N : InitialUnfolding A) (x : A) :
       (stepOrStayOfSome N addProgram hS))
 
 /-- **Verified Program 1 (`addProgramRunsExact`):**
-Starting at `(.decR1, (x, y))`, `addProgram` terminates in `addTime N y` steps at
-`(.done, (N.add x y, N.zero))`. -/
+Starting at `(.decR1, (x, y))`, `addProgram` reaches halted `(.done, (N.add x y, N.zero))` within
+verified endpoint budget `addTime N y` (halted states stay stationary; signature does not
+separately assert first-halting minimality). -/
 theorem addProgramRunsExact {A : Type} (N : InitialUnfolding A) (x y : A) :
     cfgEq
       (runStepsN N addProgram (addTime N y) (.decR1, mkReg2 x y))
@@ -1533,7 +1546,9 @@ private theorem doubleBackRunsExact {A : Type} (N : InitialUnfolding A) (w z : A
 
 /-- **Verified Program 2 (`doubleProgramRunsExact`):**
 Starting at `(.drain, (x, 0))`, `doubleProgram` doubles `r0` to `N.add x x` purely via
-`decOrZero`/`inc`/`inc` instructions and halts at `(.done, (N.add x x, 0))`. -/
+`decOrZero`/`inc`/`inc` instructions and reaches halted `(.done, (N.add x x, 0))` within the
+verified endpoint budget `doubleDrainTime N x + doubleBackTime N (x + x)` (halted states stay
+stationary; signature does not separately assert first-halting minimality). -/
 theorem doubleProgramRunsExact {A : Type} (N : InitialUnfolding A) (x : A) :
     cfgEq
       (runStepsN N doubleProgram
@@ -1667,7 +1682,8 @@ def loopProgram : FinCounterMachine LoopPC Reg2 where
     | .spin => .inc .r0 .spin
 
 /-- **Verified Program 4 (`loopProgramNeverHalts`):**
-Proved directly by coinductive `ν`-invariant `fun c => c.1 = .spin`. -/
+Proved directly by coinductive `ν`-invariant `fun _ => True` (extensionally equal to
+`fun c => c.1 = .spin` on the singleton control type `LoopPC`). -/
 theorem loopProgramNeverHalts {A : Type} (N : InitialUnfolding A) (regs : Reg2 → A) :
     NeverHalts N loopProgram (.spin, regs) :=
   gfpGreatest (K := fun _ : Config LoopPC Reg2 A => True)

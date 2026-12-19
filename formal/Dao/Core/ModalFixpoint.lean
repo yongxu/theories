@@ -43,15 +43,21 @@ Four explicit boundaries govern this formalization:
   arbitrary (possibly infinite) index family `I → Test D C V`, with request modality
   `ensure d f` quantified existentially over enabled actions and universally over outcomes.
   `MuFormula` uses finitary syntax with explicit nested `μ`/`ν` binders and action-indexed
-  `box`/`diamond` modalities. When a request `d` has a unique enabled action `a` at `s`,
-  `Guarantee.Can L d s P` agrees with `Enabled (L.move d) s a ∧ Box (actRel (L.move d) a) P s`
+  `box`/`diamond` modalities. When a request `d` has at most one enabled action at `s` (necessarily
+  `a`; deadlocks remain allowed), `Guarantee.Can L d s P` agrees with
+  `Enabled (L.move d) s a ∧ Box (actRel (L.move d) a) P s`
   (`guaranteeCanEqEnabledBoxOnSingleAct`).
 
-- **(d) Zero `Nat` / `List` / `Fin` discipline in core definitions and proofs.**
-  No declaration in this file mentions `Nat`, `List`, or `Fin`. Kleene approximants (§3) are
-  parameterized over an arbitrary constructive Lawvere object `N : InitialUnfolding A` from
-  `Dao.Core.NumberGenesis` (transitive imports carry their own modules, e.g. `Trace` in
-  `Unfolding.lean`). Variable equality is supplied explicitly as `eqV : Var → Var → Bool` with
+- **(d) Zero `Nat` / `List` / `Fin` discipline (handwritten code vs transitive/generated).**
+  No handwritten declaration in this file mentions `Nat`, `List`, or `Fin`. Kleene approximants
+  (§3) are parameterized over an arbitrary constructive Lawvere object `N : InitialUnfolding A`
+  from `Dao.Core.NumberGenesis`. **Explicit transitive `List` exception:** the compatibility
+  theorem `nuGuardBoxEqViabilityKernel` (§2) invokes `Persistence.ViabilityKernel` /
+  `kernelIffGfp`, which reference `Unfolding.Reach` and hence `Unfolding.Trace` indexed by
+  `List Action`; the independent modal semantics in §1 and §3 do not depend on `Trace`. Moreover,
+  `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults (`true`), so
+  compiler-generated `Nat`-valued `SizeOf` declarations exist for data inductives; `collectAxioms`
+  does not exclude those. Variable equality is supplied explicitly as `eqV : Var → Var → Bool` with
   a reflection proof `ReflectsEq eqV` rather than classical `DecidableEq`. All environment and
   fixed-point equalities are stated pointwise via `↔` (never `propext` or `funext`).
 
@@ -857,10 +863,11 @@ theorem guaranteeCanFalseAtDeadlock {S A D C : Type u}
     ¬ Guarantee.Can L d s P :=
   fun ⟨a, hEn, _⟩ => hDead a hEn
 
-/-- Semantic bridge to `Guarantee.Test`: when request `d` has a unique enabled action `a` at `s`,
+/-- Semantic bridge to `Guarantee.Test`: when request `d` has at most one enabled action at `s`
+(necessarily `a`; `hUnique` permits deadlocks, so the conclusion retains `Enabled`),
 `Guarantee.Can L d s P` coincides with `Enabled (L.move d) s a ∧ Box (actRel (L.move d) a) P s`.
-In general, `Guarantee.Can` quantifies existentially over enabled actions and cannot be reduced
-to a single `Box` without uniqueness of the enabled action. -/
+In general, `Guarantee.Can` quantifies existentially over enabled actions, so `hUnique` is a
+sufficient condition for this single-`Box` reduction (not claimed universally necessary). -/
 theorem guaranteeCanEqEnabledBoxOnSingleAct {S A D C : Type u}
     (L : Guarantee.System S A D C) (d : D) (s : S) (a : A) (P : S → Prop)
     (hUnique : ∀ a', Enabled (L.move d) s a' → a' = a) :

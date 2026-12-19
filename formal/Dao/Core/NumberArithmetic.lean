@@ -29,23 +29,26 @@ on `StockInitiality` or any concrete carrier:
   and `initialZeroFloorVacuity` (showing `0 < floor` is non-omissible, paired with the concrete
   separation `initialZeroFloorSeparates`).
 
-- **§3 (Well-Founded Strict Order `ltAcc` & Single-`fold` Euclidean `divMod`).**
+- **§3 (Well-Founded Strict Order `ltAcc` & Single-Outer-`fold` Euclidean `divMod`).**
   Proves `ltAcc : ∀ a : A, Acc (lt N) a` purely via `N.induct` (zero `Nat`). Defines total
-  Euclidean `divMod` using a single `N.fold` over `A × A` (zero `WellFounded.fix`):
+  Euclidean `divMod` using a single outer `N.fold` over `A × A` (zero `WellFounded.fix`; its step
+  function invokes `decEq`, which itself uses `N.fold`):
   **division-by-zero total fallback is explicitly `divMod N a N.zero = (N.zero, a)`** (`divModZero`).
   For `b ≠ N.zero`, proves existence/bounds `divModSpec` and uniqueness `divModUnique`.
 
 - **§4 (Native Cantor Pairing Bijection `pair` / `unpair`).**
-  Defines triangular numbers `tri` via a single `N.fold` over `A × A`, Cantor pairing
-  `pair N (x, y) := N.add (tri N (N.add x y)) y`, and diagonal inverse `unpair` via `N.fold`
-  with `diagStep` (zero `Nat`, zero division). Proves `pairDiagStep`, `pairUnpair`, `pairInj`,
-  and `unpairPair`.
+  Defines triangular numbers `tri` via a single outer `N.fold` over `A × A` (step function invokes
+  `N.add`), Cantor pairing `pair N (x, y) := N.add (tri N (N.add x y)) y`, and diagonal inverse
+  `unpair` via `N.fold` with `diagStep` (zero `Nat`, zero division). Proves `pairDiagStep`,
+  `pairUnpair`, `pairInj`, and `unpairPair`.
 
-**Zero `Nat` / `List` / `Fin` / `sizeOf` discipline (core vs transitive imports):**
-All definitions, theorem statements, and proof terms in this module contain zero `Nat`, `List`,
-`Fin`, or `sizeOf` references. Note honestly that the *imported* modules (`Dao.Core.Meta`,
-`Dao.Core.Persistence`, and `Dao.Core.NumberGenesis` §5) transitively reference `Nat`/`List` in
-their own unrelated sections; this module does not depend on any of those constants.
+**Zero `Nat` / `List` / `Fin` / `sizeOf` discipline (handwritten code vs transitive/generated):**
+All handwritten definitions, propositions, and proof implementations in this module contain zero
+`Nat`, `List`, `Fin`, or `sizeOf` references. Note honestly that (a) *imported* modules
+(`Dao.Core.Meta`, `Dao.Core.Persistence`, and `Dao.Core.NumberGenesis` §5) transitively reference
+`Nat`/`List` in their own unrelated sections, and (b) `genSizeOf` / `genSizeOfSpec` remain at Lean
+`v4.30.0-rc2` defaults (`true`), so compiler-generated `Nat`-valued `SizeOf` declarations exist
+for any data inductives; `collectAxioms` does not exclude those.
 - Division by zero is a total convention `(N.zero, a)` rather than a partial operation; callers
   invoking `divModSpec` or `divModUnique` must supply `b ≠ N.zero`.
 - This module presupposes an `InitialUnfolding A` structure (characterizing counting up to unique
@@ -586,13 +589,14 @@ theorem ltAcc {A : Type u} (N : InitialUnfolding A) : ∀ a : A, Acc (lt N) a :=
           ih b (leOfStepLeStep N (ltOfLtOfLe N hb ha)))
   fun a => strong a a (N.leRefl a)
 
-/-- One step of the single-`fold` Euclidean division counter `(quotient, remainder)`. -/
+/-- One step of the single-outer-`fold` Euclidean division counter `(quotient, remainder)`.
+The step invokes `decEq`, which itself uses `N.fold`. -/
 def divModStep {A : Type u} (N : InitialUnfolding A) (b : A) (p : A × A) : A × A :=
   match decEq N (N.step p.2) b with
   | true => (N.step p.1, N.zero)
   | false => (p.1, N.step p.2)
 
-/-- Single-`fold` Euclidean division loop (valid when `b ≠ N.zero`). -/
+/-- Single-outer-`fold` Euclidean division loop (valid when `b ≠ N.zero`). -/
 def divModLoop {A : Type u} (N : InitialUnfolding A) (a b : A) : A × A :=
   N.fold (N.zero, N.zero) (divModStep N b) a
 
@@ -710,7 +714,7 @@ theorem divModUnique {A : Type u} (N : InitialUnfolding A) (a : A) {b q r : A}
 
 /-! ## §4. Native Cantor Pairing Bijection (`pair`, `unpair`) -/
 
-/-- State step accumulating `(index, tri index)` in a single `N.fold`. -/
+/-- State step accumulating `(index, tri index)` in a single outer `N.fold` (step calls `N.add`). -/
 private def triState {A : Type u} (N : InitialUnfolding A) (n : A) : A × A :=
   N.fold (N.zero, N.zero) (fun p => (N.step p.1, N.add p.2 (N.step p.1))) n
 

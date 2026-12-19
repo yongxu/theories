@@ -61,17 +61,23 @@ how zero shifts with observation boundaries, and how it bridges back to `Dao.Cor
     explicit 5-field `LocalOpLaws`, `(cEmpty, hObs)`, and `seedTag`, induces `UnitSystem` and
     invokes `sameUnitOfLocalOpLaws`, `unitRetrievableOfLocalOpLaws`,
     `emptySeparatedOfLocalOpLaws`, and `removeEmptyBehEqOfLocalOpLaws`.
-  - Bridge 2 (`behavioralBridgeToNumberGenesis` & `behBridgeIterAddBijection`): assuming only
-    modulo-`PreBehEq` laws (`BehOpLaws`), proves `SameUnit`, `UnitRetrievable`, `EmptySeparated`,
-    and `drain z ~ z` via the `BehEq`-saturated synchronous generative relation `BehSyncGen`,
-    plugging directly into `NumberGenesis` §3 (`iterAddInjIffBehEq`, `reachAllCoveredByIterAdd`).
+  - Bridge 2 (`behavioralBridgeToNumberGenesis`): assuming only modulo-`PreBehEq` laws
+    (`BehOpLaws`), proves `SameUnit`, `UnitRetrievable`, `EmptySeparated`, and `drain z ~ z`
+    via the `BehEq`-saturated synchronous generative relation `BehSyncGen`.
+  - Subsequent representation theorem (`behBridgeIterAddBijection`): **additionally requires an
+    external `(init : InitialUnfolding N)`**, plugging into `NumberGenesis` §3
+    (`iterAddInjIffBehEq`, `reachAllCoveredByIterAdd`) with coverage restricted to `ReachAll`
+    states modulo `BehEq`.
   - Two minimal bridge-failure countermodels: `boolOrDrainCollapseFailsRetrieval` (valid zero and
     1-step drain, fails `UnitRetrievable`) and `idOpsFailEmptySeparation` (strict retrieval, fails
     `EmptySeparated`).
 
-**Zero `Nat` / `List` / `Fin` discipline:** All definitions, theorem statements, and proof terms
-in this module avoid `Nat`, `List`, and `Fin` (though transitive imports `Observation`,
-`Persistence`, and `NumberGenesis` §5 contain them).
+**Zero `Nat` / `List` / `Fin` discipline (handwritten code vs compiler-generated):** All handwritten
+definitions, propositions, and proof implementations in this module avoid `Nat`, `List`, and `Fin`
+(transitive imports `Observation`, `Persistence`, and `NumberGenesis` §5 contain them in unrelated
+sections). Note honestly that `genSizeOf` / `genSizeOfSpec` remain at Lean `v4.30.0-rc2` defaults
+(`true`), so compiler-generated `Nat`-valued `SizeOf` declarations exist for data inductives in
+this module; `collectAxioms` does not exclude those.
 
 **Assumed / Not Proved:**
 - Carrier types (`Bool`, `Bool × Bool`, `PosTally`), explicit merge/drain operators, and
