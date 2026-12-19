@@ -1,7 +1,8 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 118,
+  "total_leaf_modules": 120,
   "modules": [
+    "Dao.Alignment.BasisPullbacks",
     "Dao.Alignment.BrakeReview",
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.CoGovernance",
@@ -58,6 +59,7 @@
     "Dao.Core.AdaptiveSerialSync",
     "Dao.Core.Arithmetic",
     "Dao.Core.AttentionAndCompression",
+    "Dao.Core.Basis",
     "Dao.Core.Boundaries",
     "Dao.Core.CausalCompression",
     "Dao.Core.CausalPosetAndFeedback",
@@ -4321,6 +4323,64 @@
       ],
       "pillar": "P4",
       "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-091",
+      "rank": "Core",
+      "family": "07_walls_logic_particles",
+      "title": "零副本极小生成基门面",
+      "summary": "Zero-copy Rank-0 façade (146 LOC, Init-only, #[] zero axioms, zero duplicate structure/inductive declarations, zero @[pillar]/@[refines] tags) re-exporting six existing independent primitives (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas) with 6 one-line abbrev adapters and 10 direct master delegators.",
+      "modules": [
+        "Dao.Core.Basis"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Basis.fiberRel",
+        "Dao.Core.Basis.kernelOf",
+        "Dao.Core.Basis.restrictedSplit",
+        "Dao.Core.Basis.splitAt",
+        "Dao.Core.Basis.detOf",
+        "Dao.Core.Basis.atlasStep",
+        "Dao.Core.Basis.restrictedSplitOfPrefixSplit",
+        "Dao.Core.Basis.restrictedSplitRefutesClosedCert",
+        "Dao.Core.Basis.restrictedSplitPassesBad",
+        "Dao.Core.Basis.splitAtIffJointKernel",
+        "Dao.Core.Basis.splitAtSound",
+        "Dao.Core.Basis.splitAtExactIffClosed",
+        "Dao.Core.Basis.closedStepReaches",
+        "Dao.Core.Basis.orderedScaleCancel",
+        "Dao.Core.Basis.paramIndepWall",
+        "Dao.Core.Basis.macroAtlasGlue"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-055",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "五条反向收编验证与六项独立性见证",
+      "summary": "Zero-axiom Rank-3 pullback verification suite (298 LOC, #[] zero axioms, zero .injEq propext) proving 5 non-trivial pullbacks through Dao.Core.Basis (ad1OverlapPullback, landedCatchPullback, snowCrabConcurrentPullback, brakeReviewPullback, macroUnitPullback) and 6 constructive independence witnesses covering all six Basis generators (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas).",
+      "modules": [
+        "Dao.Alignment.BasisPullbacks"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.BasisPullbacks.ad1OverlapPullback",
+        "Dao.Alignment.BasisPullbacks.landedCatchPullback",
+        "Dao.Alignment.BasisPullbacks.snowCrabConcurrentPullback",
+        "Dao.Alignment.BasisPullbacks.brakeReviewPullback",
+        "Dao.Alignment.BasisPullbacks.macroUnitPullback",
+        "Dao.Alignment.BasisPullbacks.processGeneratorWitness",
+        "Dao.Alignment.BasisPullbacks.closedGeneratorWitness",
+        "Dao.Alignment.BasisPullbacks.gfpGeneratorWitness",
+        "Dao.Alignment.BasisPullbacks.lfpGeneratorWitness",
+        "Dao.Alignment.BasisPullbacks.boolOrScale",
+        "Dao.Alignment.BasisPullbacks.orderedScaleGeneratorWitness",
+        "Dao.Alignment.BasisPullbacks.horizonAtlasGeneratorWitness"
+      ],
+      "pillar": "none",
+      "wall": "none",
       "axiom_tier": "zero"
     }
   ]

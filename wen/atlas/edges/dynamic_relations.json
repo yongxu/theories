@@ -2429,6 +2429,104 @@
       "type": "composes_with",
       "evidence": "math_dual",
       "note": "Phase-1 number-from-li mother law D-XMOD-011 extends into Phase-2 zero/initiality/arithmetic/fixpoint/counter-machine mother law D-XMOD-012."
+    },
+    {
+      "from": "D-CORE-001",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.Unfolding and re-exports Process, detProcess, stepRel, Enabled, Trace, Run, Reach, Invariant."
+    },
+    {
+      "from": "D-CORE-014",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.Observation and re-exports Box, Closed, FiberSplit, ExactSummary, agreeRefutesClosedCert, closedIffProcessInvariant, readsOffIffFibers."
+    },
+    {
+      "from": "D-CORE-025",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.Persistence and re-exports Gfp, Lfp, Diamond, guardBoxOp, BestSound, ViabilityKernel, OrderedScale, RightCancellative, Interchange, and lfpBox theorems."
+    },
+    {
+      "from": "D-CORE-052",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.Boundaries and re-exports ParamIndep with delegator paramIndepWall."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.FiniteLog and delegates PrefixSplit via restrictedSplitOfPrefixSplit."
+    },
+    {
+      "from": "D-CORE-018",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.JointKernel and delegates JointKernel equivalences via splitAtIffJointKernel and splitAtExactIffClosed."
+    },
+    {
+      "from": "D-CORE-046",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.ScaleUnit and re-exports HorizonAtlas, AtlasLocal, LocalSection, GlobalSection, PairwiseOverlapAgree, twistHolonomyRefutesGlobalSection."
+    },
+    {
+      "from": "D-CORE-044",
+      "to": "D-CORE-091",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Core.Basis imports Dao.Core.MacroUnit and defines atlasStep := MacroUnit.FramedWeb with delegator macroAtlasGlue."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-ALN-055",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.Basis and pulls back five Rank-0/Rank-3 theorems plus six constructive independence witnesses."
+    },
+    {
+      "from": "D-CORE-028",
+      "to": "D-ALN-055",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.LandedCatch for landedCatchPullback (admittedBodyIff and fisheryDeadline)."
+    },
+    {
+      "from": "D-CORE-036",
+      "to": "D-ALN-055",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.Composition for snowCrabConcurrentPullback (ReservePool and positiveFloor)."
+    },
+    {
+      "from": "D-ALN-045",
+      "to": "D-ALN-055",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.CoAlignment for ConstitutionalBrakeState and constitutionalBrakeProcess in brakeReviewPullback."
+    },
+    {
+      "from": "D-ALN-015",
+      "to": "D-ALN-055",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.BrakeReview for belowQuorumStays in brakeReviewPullback."
+    },
+    {
+      "from": "D-ALN-037",
+      "to": "D-ALN-055",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.RealHarmSplitBridge for ad1OverlapSplitW1 in ad1OverlapPullback."
     }
   ]
 }

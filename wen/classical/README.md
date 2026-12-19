@@ -2,11 +2,22 @@
 
 Thin, zero-drop, zero-dependency (Python 3.11+ stdlib only, safe under `python3 -B -O`) Classical Chinese surface compiler separating the immutable **`Wen-Core AST`** (bone) from three swappable Classical Chinese styles (skin), directly bound to `wen/atlas/` (`514` glyphs, `2,110` senses, `36` laws, `20` specimens) and real `.wenz` IR (`daoli-wen-m0`).
 
+## M1 Compositional Kernel & Live Triple-WASM Bridge (Landed)
+
+Merged on `main` (`40d8d46b9d` + `18289fbd42`), eliminating both the sentence-enum critique and the `; @bridge` sidecar (`DE-27`):
+
+- **[`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean)** (`146` LOC, `Init`-only, `#[]` zero axioms) — zero-copy Rank-0 façade re-exporting 6 existing independent primitives (`Process`, `Closed`, `Gfp`, `Lfp`, `OrderedScale`, `HorizonAtlas`) with 6 one-line `abbrev` adapters and 10 direct master delegators; registered in `wen/atlas/` as `D-CORE-091` / `L4-007` (`L4_meta_index`, `no_classical_glyph_by_design: true`).
+- **[`formal/Dao/Alignment/BasisPullbacks.lean`](../../formal/Dao/Alignment/BasisPullbacks.lean)** (`298` LOC, Rank-3 `zero_axiom_modules`, `#[]` zero axioms) — 5 non-trivial pullbacks (`ad1OverlapPullback`, `landedCatchPullback`, `snowCrabConcurrentPullback`, `brakeReviewPullback`, `macroUnitPullback`) plus 6 constructive independence witnesses; registered in `wen/atlas/` as `D-ALN-055` / `L4-008` (`L4_meta_index`, `no_classical_glyph_by_design: true`).
+- **[`discourse/compositional.py`](discourse/compositional.py)** (`622` LOC, 0 CJK chars, stdlib-only) — 12-op Kraft-1 compositional Layer-1 kernel (`4*2^-3 + 8*2^-4 = 1/1`), `CompBinaryCodec`, arbitrary finite `CompWorld` evaluator, lossless lowering of all 15 M0 streams, verified across 60 seeded random `|S|≥3, |A|≥3` worlds and unseen depth-3/4 formulas.
+- **[`discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py)** (`228` LOC) — bijective bracketless `CompZhCodec` with zero-overlap `DEFAULT_COMP_ZH_TABLE` and `ALT_COMP_ZH_TABLE`.
+- **[`discourse/m1_live_bridge.py`](discourse/m1_live_bridge.py)** (`498` LOC) — zero `; @bridge` sidecar, zero pre-decided verdicts, live triple-lock WASM verification (`Lock A`, `Lock A-Verified`, `Lock B`) derived purely from the decoded 12-op AST, plus 6/6 dual-path operative mutation flips (ZH token + Binary bit-slice). **`rust_formal_refinement_proved = False`.**
+- **[`discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md)** (`63` LOC) — deterministically generated report (`python3 -B -O wen/classical/discourse/m1_live_bridge.py --verify-all --check-report`).
+
 ## M0 3-Layer Discourse Proof-of-Life (`discourse/`)
 
 - **[`discourse/M0_PROOF_OF_LIFE.zh.md`](discourse/M0_PROOF_OF_LIFE.zh.md)** — deterministically generated report covering all 6 Proof-of-Life criteria (`alphabet_independence`, `quantifier_fidelity`, `genuine_comprehension`, `honest_omission`, `wall_preservation`, `codec_audit_and_readability`) across `DEFAULT_ZH_LEXICON`, zero-overlap `ALT_SWAPPED_LEXICON`, and Kraft-1 `BinaryPrefixCodec` (`15/15` streams, zero `; @bridge` sidecars). **Human readability verdict remains `PENDING_REN_BLIND_TRIAL`.**
 - **[`discourse/experiment_m0.py`](discourse/experiment_m0.py)** — end-to-end runner (`python3 -B -O wen/classical/discourse/experiment_m0.py --check`, `--json`, `--write-report`) routing every input genuinely through `codec.encode -> codec.decode -> elaborate -> eval_formula`.
-- **Honest Step-1 boundary:** the Step-1 files below (`compiler.py`, `verdict_bridge.py`, `examples/*.wenc`) still use `; @bridge` sidecar metadata; migrating them off sidecars is deferred to M1 pending Ren's review and approval of M0.
+- **Temporary Step-1 retention boundary:** Step-1 legacy files (`compiler.py`, `verdict_bridge.py`, `wenz_codec.py`, `keyword_bindings.json`, `examples/*.wenc`) remain **temporarily** only while `wen/atlas/` Tab 6 still loads [`keyword_bindings.json`](keyword_bindings.json) (`wen/atlas/scripts/atlas_tool.py`), and are queued for M2 migration & retirement. **`rust_formal_refinement_proved = False`.**
 
 ## Three Swappable Styles (from the SAME `Wen-Core AST`)
 
@@ -62,6 +73,10 @@ python3 -B -O wen/classical/verdict_bridge.py --verify-file wen/classical/exampl
 # Deterministic STYLE_COMPARISON.zh.md regeneration
 python3 -B -O wen/classical/verdict_bridge.py --write-style-comparison
 python3 -B -O wen/classical/verdict_bridge.py --check-style-comparison
+
+# Live M1 zero-sidecar triple-WASM verification
+python3 -B -O wen/classical/discourse/m1_live_bridge.py --verify-all --check-report
+python3 -B -O wen/classical/discourse/experiment_m0.py --check
 
 # Test suite
 python3 -B -m unittest discover -s wen/classical/tests -p "test_*.py" -v

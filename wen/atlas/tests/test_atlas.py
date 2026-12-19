@@ -153,16 +153,16 @@ class AtlasRepoTest(unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
         st = payload["stats"]
-        self.assertEqual(st["covered_leaf_modules"], 118)
-        self.assertEqual(st["live_leaf_modules"], 118)
-        self.assertEqual(st["dynamics"], 214)
+        self.assertEqual(st["covered_leaf_modules"], 120)
+        self.assertEqual(st["live_leaf_modules"], 120)
+        self.assertEqual(st["dynamics"], 216)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
-        self.assertGreaterEqual(st["anchors_checked"], 1273)
+        self.assertGreaterEqual(st["anchors_checked"], 1322)
         self.assertGreaterEqual(st["dynamic_relations"], 280)
         self.assertLessEqual(st["dynamic_relations"], 380)
         self.assertEqual(st["isolated_dynamics"], 0)
-        self.assertEqual(st["non_wasm_dynamics"], 209)
+        self.assertEqual(st["non_wasm_dynamics"], 211)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
         self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
         self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
@@ -171,10 +171,10 @@ class AtlasRepoTest(unittest.TestCase):
             st["laws_by_kind"],
             {"wall_law": 2, "instance_binding": 3, "law_formula": 31},
         )
-        self.assertEqual(st["lowering_contracts"], 6)
+        self.assertEqual(st["lowering_contracts"], 8)
         self.assertEqual(
             st["lowering_contracts_by_layer"],
-            {"L4_machine_refinement": 5, "L4_meta_index": 1},
+            {"L4_machine_refinement": 5, "L4_meta_index": 3},
         )
         self.assertEqual(sum(st["arch_layers"].values()), st["dynamics"])
         self.assertEqual(
@@ -183,7 +183,7 @@ class AtlasRepoTest(unittest.TestCase):
                 "L1_primitive": 117,
                 "L2_combinator": 55,
                 "L3_law": 36,
-                "L4_contract": 6,
+                "L4_contract": 8,
                 "unrepresented": 0,
             },
         )
@@ -243,7 +243,7 @@ class AtlasRepoTest(unittest.TestCase):
         )
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
-        self.assertEqual(embedded["stats"]["covered_leaf_modules"], 118)
+        self.assertEqual(embedded["stats"]["covered_leaf_modules"], 120)
         self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(len(embedded["dynamics"]), res["stats"]["dynamics"])
         self.assertEqual(len(embedded["dynamic_relations"]), res["stats"]["dynamic_relations"])
@@ -252,7 +252,7 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertIn("laws", embedded)
         self.assertIn("lowering_contracts", embedded)
         self.assertEqual(len(embedded["laws"]), 36)
-        self.assertEqual(len(embedded["lowering_contracts"]), 6)
+        self.assertEqual(len(embedded["lowering_contracts"]), 8)
         self.assertIn("dynamic_arch_layer", embedded)
         self.assertEqual(len(embedded["dynamic_arch_layer"]), res["stats"]["dynamics"])
 

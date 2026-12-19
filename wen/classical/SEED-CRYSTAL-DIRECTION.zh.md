@@ -1,7 +1,14 @@
 # 零副本立核与理／文／字三层共生：方向锚点与极简优雅设计
 
-> **状态：方向记录与设计蓝图（基于 `main` 的 `dd9d83bdb4`；本次仅落盘本文件，未改动任何 `.lean`、`.rs`、`.py` 代码）。**
-> 本稿固化 Ren 拍板的大方向，并综合一轮 3 路只读推演（`crystal-basis` 极小生成基、`wen-calculus` 第 1 层话语演算、`elegance-redteam` 反膨胀红队）的结果。
+> **状态：M1 首批主干已落地并完成图谱 `L4_meta_index` 登记（基于 `main` 的 `40d8d46b9d` + `18289fbd42`；原蓝图起草于 `dd9d83bdb4`）。**
+> 本稿固化 Ren 拍板的大方向，并记录已落地的第 0/1/2 层最小闭环与 M2 待退役清单：
+> - [`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean)（`146` LOC，6 个既有原语零副本再导出，`#[]` 零公理；图谱登记 `D-CORE-091` / `L4-007` `L4_meta_index`）
+> - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../formal/Dao/Alignment/BasisPullbacks.lean)（`298` LOC，5 条非平凡 Pullback + 6 项构造性独立性见证，`#[]` 零公理；图谱登记 `D-ALN-055` / `L4-008` `L4_meta_index`）
+> - [`wen/classical/discourse/compositional.py`](discourse/compositional.py)（`622` LOC，12 算子 Kraft-1 组合内核，0 汉字，60 个随机 `|S|≥3, |A|≥3` 有限模型校验）
+> - [`wen/classical/discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py)（`228` LOC，默认与零重叠替换字表双射编解码器）
+> - [`wen/classical/discourse/m1_live_bridge.py`](discourse/m1_live_bridge.py)（`498` LOC，零 `; @bridge` 旁路，直连三锁 WASM 并通过 6/6 双路径操作字/比特变异翻转校验；`rust_formal_refinement_proved = False`）
+> - [`wen/classical/discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md)（`63` LOC，字节级确定性报告）
+> - Step-1 旧文件（`compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`keyword_bindings.json`、`examples/*.wenc`）目前**仅因 `wen/atlas/` Tab 6 仍读取 `keyword_bindings.json` 而暂留**，排入 M2 迁移与退役；`rust_formal_refinement_proved = False`。
 
 ---
 
@@ -61,7 +68,7 @@
 
 ### 2.3 反 `Blueprint-v6` 硬锁与反平庸门禁（`elegance-redteam`）
 
-> **当前仓库警报（`dd9d83bdb4` 实测）**：并行提交已把 `wen/classical/` 推至约 9,501 LOC Python，且当前 [`discourse/`](discourse/M0_PROOF_OF_LIFE.zh.md) 内仍存在**句级枚举操作码**（`binary_codec.py:26-40` 如 `OBS_SAME_DIFF_HARM` 等）与硬编码 `2×2` 查找表（`semantics.py:68-105`），属于红队明确点出的「玩具枚举伪双编码」风险，须在下一轮收口中按下方门禁重塑。
+> **当前落地进展（M1 已收口，M2 待退役）**：第 1 层 12 算子真组合内核（`compositional.py` + `comp_zh_codec.py`）与零旁路活核桥接器（`m1_live_bridge.py`）已在 `18289fbd42` 落地，消除新路径中的句级枚举与 `; @bridge` 旁路。M0 历史对照脚本（`binary_codec.py` / `semantics.py` / `experiment_m0.py`）仍保留以维持回归对照；Step-1 机械皮文件（`compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`keyword_bindings.json`、`examples/*.wenc`）因 `wen/atlas/` Tab 6 仍加载 `keyword_bindings.json` 而**暂留**，排入 M2 迁移与退役。
 
 1. **五道结构硬锁**：
    - 零新根目录、零 `docs/design/` 影子 `.lean` 森林（仅 `formal/Dao/Core/Basis.lean` 单个零副本门面）；
