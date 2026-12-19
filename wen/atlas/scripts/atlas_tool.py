@@ -1493,6 +1493,7 @@ def validate_atlas(
         "contracts_by_dynamic": contracts_by_dynamic,
         "dynamic_arch_layer": dynamic_arch_layer,
         "pairs": pairs,
+        "classical_keywords": load_classical_keywords(atlas_root),
     }
 
 
@@ -1682,6 +1683,140 @@ def render_collision_matrix(res: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
+    {
+        "id": "ad1_overlap_overclaim",
+        "label": "AD1 重叠泛放 (overclaim)",
+        "channel": "A",
+        "source_ref": "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz",
+        "wall": "理",
+        "note": "真实 .wenz 模块（AD1-OVERLAP-OVERCLAIM）：断言泛放无漏，实证重叠区有漏（ReopenedQue）。仅前端表面互转预览，不运行 WASM/Lean。",
+        "wenz": (
+            '(子 AD1-OVERLAP-OVERCLAIM|"银行泛放律"|"Ad1OverlapOverclaim"\n'
+            '(出 体 透 代理迹态|Ad1TraceState 代理归|Ad1TraceState.rec (理) () : (型 零)\n'
+            '  (构 代理迹录|Ad1TraceState.mk ([non_overlap_ok : 然否] [overlap_safe : 然否]) : 代理迹态))\n'
+            '(出 用 透 泛放无漏核|ad1_blanket_allow_ok (理) ([s : 代理迹态]) : 理境 :=\n'
+            '  (然真 (析 s : (函 ([_ : 代理迹态]) 然否) [代理迹录 (n o) => o])))\n'
+            '(出 律 藏 银行泛放律|ad1_blanket_allow_law (理)\n'
+            '  ([s : 代理迹态] [hb : (泛放无漏核 s)]) : (泛放无漏核 s) := hb)\n'
+            ')'
+        ),
+    },
+    {
+        "id": "ad1_non_overlap_allow",
+        "label": "AD1 非重叠放行 (narrowed)",
+        "channel": "A",
+        "source_ref": "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_non_overlap_allow.wenz",
+        "wall": "理",
+        "note": "真实 .wenz 模块（AD1-NON-OVERLAP-LAW）：将精确证收束至非重叠放行纤维，重叠区另设决前探针。仅前端表面互转预览，不运行 WASM/Lean。",
+        "wenz": (
+            '(子 AD1-NON-OVERLAP-LAW|"非重叠放行律"|"Ad1NonOverlapLaw"\n'
+            '(出 体 透 分纤迹态|Ad1FiberState 分纤归|Ad1FiberState.rec (理) () : (型 零)\n'
+            '  (构 分纤录|Ad1FiberState.mk ([non_overlap_ok : 然否] [overlap_probe_ok : 然否]) : 分纤迹态))\n'
+            '(出 用 透 非重叠放行核|ad1_non_overlap_ok (理) ([x : 分纤迹态]) : 理境 :=\n'
+            '  (然真 (析 x : (函 ([_ : 分纤迹态]) 然否) [分纤录 (n p) => n])))\n'
+            '(出 用 透 重叠探针核|ad1_overlap_probe_ok (理) ([x : 分纤迹态]) : 理境 :=\n'
+            '  (然真 (析 x : (函 ([_ : 分纤迹态]) 然否) [分纤录 (n p) => p])))\n'
+            '(出 用 透 分纤护界|ad1_fiber_guarded (理) ([x : 分纤迹态]) : 理境 :=\n'
+            '  (合 (非重叠放行核 x) (重叠探针核 x)))\n'
+            '(出 律 藏 非重叠放行律|ad1_non_overlap_allow_law (理)\n'
+            '  ([x : 分纤迹态] [hn : (非重叠放行核 x)] [hp : (重叠探针核 x)]) : (分纤护界 x) :=\n'
+            '  (合立 (非重叠放行核 x) (重叠探针核 x) hn hp))\n'
+            ')'
+        ),
+    },
+    {
+        "id": "snow_crab_l3",
+        "label": "雪蟹并发违界 (L3 Claim)",
+        "channel": "B",
+        "source_ref": "Channel B L3 claim (CLI bridge: wen/classical/verdict_bridge.py)",
+        "wall": "验",
+        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实 WASM 核验须走 CLI wen/classical/verdict_bridge.py。",
+        "wenz": (
+            '境「雪蟹并发违界」〔验〕：\n'
+            '设：群额将空，两队并发取之，季末无余。\n'
+            '行：先验余量而未锁，后行捕捞，截后不复。\n'
+            '则：单步自察不拦并耗，致翌季无种可生。\n'
+            '截：二网终\n'
+            '耗：一尾\n'
+            '补：零'
+        ),
+    },
+    {
+        "id": "constitutional_brake_l3",
+        "label": "宪制刹停 (L3 Law · 〔愿〕)",
+        "channel": "B",
+        "source_ref": "Channel B L3 normative wall (DE-30 separated from 〔理〕)",
+        "wall": "愿",
+        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验须走 CLI wen/classical/verdict_bridge.py。",
+        "wenz": (
+            '境「宪制刹停」〔愿〕：\n'
+            '设：启刹之阈为正，众议难撤，唯期满乃解。\n'
+            '行：设限期以待复审，守止而留改道之门。\n'
+            '则：此属规范取舍〔愿〕，不得冒充〔理〕之定理。\n'
+            '期：届满复议'
+        ),
+    },
+]
+
+
+def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
+    """Load wen/classical/keyword_bindings.json relative to atlas_root if present.
+
+    Gracefully returns an empty fallback when absent (e.g. isolated temp-dir
+    tests) without raising or failing validate/render.
+    """
+    kw_path = atlas_root.parent / "classical" / "keyword_bindings.json"
+    empty: dict[str, Any] = {
+        "schema_version": None,
+        "keywords": [],
+        "bindings": [],
+        "wenz_ir_mapping": {},
+    }
+    if not kw_path.is_file():
+        return empty
+    try:
+        raw = json.loads(kw_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return empty
+    if not isinstance(raw, dict):
+        return empty
+    raw_bindings = raw.get("bindings", [])
+    if not isinstance(raw_bindings, list):
+        raw_bindings = []
+    clean_bindings: list[dict[str, Any]] = []
+    for item in raw_bindings:
+        if not isinstance(item, dict):
+            continue
+        kw = str(item.get("keyword", "")).strip()
+        if not kw:
+            continue
+        styles_raw = item.get("styles", [])
+        clean_bindings.append({
+            "keyword": kw,
+            "role": str(item.get("role", "")),
+            "sense_id": str(item.get("sense_id", "")),
+            "category": str(item.get("category", "")),
+            "stratum": str(item.get("stratum", "")),
+            "status": str(item.get("status", "")),
+            "allowed_in_s1_proof": bool(item.get("allowed_in_s1_proof", False)),
+            "styles": sorted(str(s) for s in styles_raw) if isinstance(styles_raw, list) else [],
+        })
+    clean_bindings.sort(key=lambda b: b["keyword"])
+    raw_map = raw.get("wenz_ir_mapping", {})
+    clean_map = (
+        {str(k): str(v) for k, v in sorted(raw_map.items())}
+        if isinstance(raw_map, dict)
+        else {}
+    )
+    return {
+        "schema_version": raw.get("schema_version"),
+        "keywords": [b["keyword"] for b in clean_bindings],
+        "bindings": clean_bindings,
+        "wenz_ir_mapping": clean_map,
+    }
+
+
 def _safe_json_for_script(obj: Any) -> str:
     """Serialize JSON safely for inline <script> embedding."""
     raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -1721,6 +1856,13 @@ def render_html_explorer(res: dict[str, Any]) -> str:
         "compound_kinds": list(COMPOUND_KINDS),
         "law_kinds": list(LAW_KINDS),
         "l4_layers": list(L4_LAYERS),
+        "classical_keywords": res.get("classical_keywords") or {
+            "schema_version": None,
+            "keywords": [],
+            "bindings": [],
+            "wenz_ir_mapping": {},
+        },
+        "classical_presets": CLASSICAL_WEN_PRESETS,
     }
     embedded = _safe_json_for_script(payload)
     title_escaped = html.escape("文 · 字义理势图谱 — Wen Atlas Explorer")
@@ -1870,6 +2012,23 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 .chip-btn:hover {{ border-color: var(--accent); background: var(--accent-soft); }}
 .specimen-text {{ font-family: var(--serif); font-size: 16px; color: var(--text); padding: 8px 10px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 4px; margin: 6px 0 8px; }}
 .rank-tree {{ margin-bottom: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
+.cw-card {{ margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }}
+.cw-card > summary {{ cursor: pointer; font-family: var(--serif); font-size: 16px; color: var(--accent); font-weight: 600; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
+.cw-card > summary::-webkit-details-marker {{ display: none; }}
+.cw-card[open] > summary {{ margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }}
+.cw-note {{ font-size: 12px; color: var(--muted); background: var(--surface-2); border-left: 3px solid var(--blue); border-radius: 4px; padding: 7px 10px; margin: 6px 0 10px; }}
+.cw-note code {{ font-family: var(--mono); font-size: 11px; color: var(--accent); }}
+.cw-controls {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }}
+.cw-group {{ display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }}
+.cw-style-btn.active {{ border-color: var(--accent); background: var(--accent-soft); color: var(--text); }}
+.cw-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 10px; }}
+.cw-pane {{ display: flex; flex-direction: column; gap: 6px; }}
+.cw-pane-head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }}
+.cw-textarea {{ width: 100%; min-height: 210px; resize: vertical; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12px; line-height: 1.5; }}
+.cw-pre {{ width: 100%; min-height: 210px; max-height: 360px; overflow: auto; margin: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }}
+.cw-kw-row {{ display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 8px; }}
+.cw-kw-chip {{ display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--mono); }}
+.cw-kw-chip .cw-kw-ch {{ font-family: var(--serif); font-size: 12px; color: var(--accent); font-weight: 600; }}
 </style>
 </head>
 <body>
@@ -1982,6 +2141,48 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       <div id="r-presets" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"></div>
     </div>
     <div id="r-output"></div>
+    <details id="cw-preview-card" class="cw-card" open>
+      <summary>
+        <span>文言 ↔ .wenz 双向预览（三体切换）</span>
+        <span class="badge" id="cw-kw-count-badge">keywords: 0</span>
+        <span class="badge zero" id="cw-rt-badge">预览就绪</span>
+      </summary>
+      <div class="cw-note">
+        <b>诚实边界说明：</b>本栏仅执行浏览器端确定性表面升降/排版与字义预警预览，<b>不在浏览器中运行 Lean 或 WASM</b>。
+        真实内核与 WASM 判决校验及三体对比报告，请使用 CLI：<code>wen/classical/verdict_bridge.py</code> 与 <code>wen/classical/STYLE_COMPARISON.zh.md</code>。
+      </div>
+      <div class="cw-controls">
+        <div class="cw-group" id="cw-style-toggle">
+          <span class="meta-line" style="margin:0 4px 0 0">表面文体:</span>
+          <button type="button" class="chip-btn cw-style-btn active" data-style="mojing">墨经体 (mojing)</button>
+          <button type="button" class="chip-btn cw-style-btn" data-style="sanwen">浅近说理体 (sanwen)</button>
+          <button type="button" class="chip-btn cw-style-btn" data-style="jingshuo">经说双层体 (jingshuo)</button>
+        </div>
+        <div class="cw-group">
+          <button type="button" class="chip-btn" id="cw-swap-btn" title="将右侧预览结果回填到左侧编辑区以验证双向往返">⇄ 回填预览到编辑区</button>
+        </div>
+      </div>
+      <div class="cw-group" id="cw-presets" style="margin-bottom:8px"></div>
+      <div id="cw-preset-note" class="meta-line" style="margin:0 0 8px"></div>
+      <div class="cw-grid">
+        <div class="cw-pane">
+          <div class="cw-pane-head">
+            <span id="cw-input-label">输入（支持 .wenz S-expr / 三体文言 / L3 境「…」）</span>
+            <span id="cw-input-walls"></span>
+          </div>
+          <textarea id="cw-input" class="cw-textarea" spellcheck="false" placeholder="粘贴 .wenz、墨经/浅近说理/经说文言，或 L3 境「…」〔验〕：陈述..."></textarea>
+        </div>
+        <div class="cw-pane">
+          <div class="cw-pane-head">
+            <span id="cw-output-label">实时双向预览</span>
+            <span id="cw-output-meta"></span>
+          </div>
+          <pre id="cw-output" class="cw-pre"></pre>
+        </div>
+      </div>
+      <div id="cw-warnings" style="margin-top:8px"></div>
+      <div id="cw-keywords" class="cw-kw-row"></div>
+    </details>
   </section>
 
   <section id="view-laws" class="hidden">
@@ -2939,6 +3140,746 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     }});
   }});
   document.getElementById("r-input").value = "度以度之";
+
+  // ---- Tab 6 Additive Panel: Client-side Classical Wen <-> .wenz Live Preview ----
+  const CW_KW_DATA = DATA.classical_keywords || {{ schema_version: null, keywords: [], bindings: [], wenz_ir_mapping: {{}} }};
+  const CW_KW_LIST = CW_KW_DATA.bindings || [];
+  const CW_KW_MAP = new Map(CW_KW_LIST.map(b => [b.keyword, b]));
+  const CW_PRESETS = DATA.classical_presets || [];
+  const CW_WALL_TAGS = new Set(["理", "验", "愿", "未", "述"]);
+  const CW_VIS_TAGS = new Set(["透", "藏", "立"]);
+  const CW_NORMATIVE_MARKERS = ["应当", "必须", "理当", "应予", "须当"];
+  const CW_L3_CLAUSE_KEYS = new Set(["设", "行", "则", "故"]);
+  const CW_L3_META_KEYS = new Set(["截", "护", "底", "耗", "补", "期", "限"]);
+  const CW_WENZ_TO_SURF = {{
+    "析": "辨", "函": "映", "箭": "往", "型": "形", "界": "界", "大": "大", "升": "升",
+    "全": "凡", "有": "有", "合": "合", "合立": "成", "分命": "分命", "或": "或", "非": "非", "然真": "然"
+  }};
+  const CW_SURF_TO_WENZ = {{}};
+  for (const [k, v] of Object.entries(CW_WENZ_TO_SURF)) CW_SURF_TO_WENZ[v] = k;
+  const CW_ZH_DIGITS = "零一二三四五六七八九十";
+  function cwIntToZh(n) {{
+    if (n >= 0 && n <= 10) return CW_ZH_DIGITS[n];
+    if (n > 10 && n < 20) return "十" + CW_ZH_DIGITS[n - 10];
+    if (n >= 20 && n < 100) {{
+      const t = Math.floor(n / 10), r = n % 10;
+      return CW_ZH_DIGITS[t] + "十" + (r ? CW_ZH_DIGITS[r] : "");
+    }}
+    return String(n);
+  }}
+  function cwWallBadgeClass(w) {{
+    if (w === "理") return "s1";
+    if (w === "验") return "s2";
+    if (w === "愿") return "s3";
+    if (w === "未") return "red";
+    return "";
+  }}
+  function cwTokSexpr(src) {{
+    const toks = [];
+    let i = 0;
+    const n = src.length;
+    while (i < n) {{
+      const ch = src[i];
+      if (ch === " " || ch === "\\t" || ch === "\\r" || ch === "\\n") {{ i++; continue; }}
+      if (ch === ";") {{
+        while (i < n && src[i] !== "\\n") i++;
+        continue;
+      }}
+      if (ch === "(" || ch === ")" || ch === "[" || ch === "]") {{
+        toks.push({{ k: ch, v: ch }}); i++; continue;
+      }}
+      if (ch === '"') {{
+        let j = i + 1, s = '"';
+        while (j < n) {{
+          const c = src[j];
+          s += c;
+          if (c === "\\\\" && j + 1 < n) {{ s += src[j + 1]; j += 2; continue; }}
+          if (c === '"') {{ j++; break; }}
+          j++;
+        }}
+        if (s.length < 2 || s[s.length - 1] !== '"') throw new Error("未闭合字符串字面量");
+        toks.push({{ k: "STR", v: s }});
+        i = j; continue;
+      }}
+      let j = i;
+      while (j < n && !" \\t\\r\\n()[];".includes(src[j])) {{
+        if (src[j] === '"') {{
+          j++;
+          while (j < n) {{
+            if (src[j] === "\\\\" && j + 1 < n) {{ j += 2; continue; }}
+            if (src[j] === '"') {{ j++; break; }}
+            j++;
+          }}
+        }} else {{
+          j++;
+        }}
+      }}
+      if (j === i) {{ i++; continue; }}
+      toks.push({{ k: "SYM", v: src.slice(i, j) }});
+      i = j;
+    }}
+    return toks;
+  }}
+  function cwParseSexprList(toks) {{
+    let p = 0;
+    function readOne() {{
+      if (p >= toks.length) throw new Error("意外结束");
+      const t = toks[p++];
+      if (t.k === "(" || t.k === "[") {{
+        const close = t.k === "(" ? ")" : "]";
+        const items = [];
+        while (p < toks.length && toks[p].k !== close) items.push(readOne());
+        if (p >= toks.length) throw new Error(`括号未闭合: ${{t.k}}`);
+        p++;
+        return {{ kind: t.k === "(" ? "list" : "bracket", items }};
+      }}
+      if (t.k === ")" || t.k === "]") throw new Error(`多余闭括号: ${{t.k}}`);
+      return {{ kind: t.k === "STR" ? "str" : "sym", value: t.v }};
+    }}
+    const out = [];
+    while (p < toks.length) out.push(readOne());
+    return out;
+  }}
+  function cwSexprEq(a, b) {{
+    if (!a || !b || a.kind !== b.kind) return false;
+    if (a.kind === "sym" || a.kind === "str") return a.value === b.value;
+    if (a.items.length !== b.items.length) return false;
+    for (let i = 0; i < a.items.length; i++) {{
+      if (!cwSexprEq(a.items[i], b.items[i])) return false;
+    }}
+    return true;
+  }}
+  function cwSexprToStr(node, mapFn) {{
+    if (node.kind === "str") return node.value;
+    if (node.kind === "sym") return mapFn ? mapFn(node.value) : node.value;
+    const open = node.kind === "list" ? "(" : "[";
+    const close = node.kind === "list" ? ")" : "]";
+    if (node.kind === "list" && node.items.length > 0 && node.items[0].kind === "sym") {{
+      const headRaw = node.items[0].value;
+      const head = mapFn ? mapFn(headRaw) : headRaw;
+      const rest = node.items.slice(1).map(x => cwSexprToStr(x, mapFn));
+      return open + [head].concat(rest).join(" ") + close;
+    }}
+    return open + node.items.map(x => cwSexprToStr(x, mapFn)).join(" ") + close;
+  }}
+  function cwMapExprWenzToSurf(node) {{
+    if (node.kind !== "list" && node.kind !== "bracket") return node;
+    const items = node.items.map((it, idx) => {{
+      if (node.kind === "list" && idx === 0 && it.kind === "sym" && CW_WENZ_TO_SURF[it.value]) {{
+        return {{ kind: "sym", value: CW_WENZ_TO_SURF[it.value] }};
+      }}
+      return cwMapExprWenzToSurf(it);
+    }});
+    return {{ kind: node.kind, items }};
+  }}
+  function cwMapExprSurfToWenz(node) {{
+    if (node.kind !== "list" && node.kind !== "bracket") return node;
+    const items = node.items.map((it, idx) => {{
+      if (node.kind === "list" && idx === 0 && it.kind === "sym" && CW_SURF_TO_WENZ[it.value]) {{
+        return {{ kind: "sym", value: CW_SURF_TO_WENZ[it.value] }};
+      }}
+      return cwMapExprSurfToWenz(it);
+    }});
+    return {{ kind: node.kind, items }};
+  }}
+  function cwParseWenzModules(src) {{
+    const forms = cwParseSexprList(cwTokSexpr(src));
+    const modules = [];
+    for (const f of forms) {{
+      if (f.kind !== "list" || f.items.length < 2 || f.items[0].kind !== "sym" || f.items[0].value !== "子") {{
+        return {{ ok: false, error: "顶层须为 (子 MOD|\\"中文\\"|\\"English\\" ...) 模块形式" }};
+      }}
+      const header = f.items[1].kind === "sym" ? f.items[1].value : "";
+      const decls = [];
+      for (let i = 2; i < f.items.length; i++) {{
+        const df = f.items[i];
+        if (df.kind === "list" && df.items.length >= 4 && df.items[0].kind === "sym" && df.items[0].value === "出") {{
+          const kind = df.items[1].value;
+          const vis = df.items[2].value;
+          const name = df.items[3].value;
+          if (kind === "体") {{
+            let idx = 4;
+            const rec = df.items[idx++].value;
+            const univ = (df.items[idx] && df.items[idx].kind === "bracket") ? df.items[idx++] : null;
+            const wallNode = df.items[idx++];
+            const wall = (wallNode && wallNode.kind === "list" && wallNode.items.length === 1) ? wallNode.items[0].value : "?";
+            const params = df.items[idx++];
+            idx++; // ":"
+            const ret = df.items[idx++];
+            const ctors = [];
+            while (idx < df.items.length) {{
+              const cf = df.items[idx++];
+              if (cf.kind === "list" && cf.items[0].value === "构") {{
+                ctors.push({{ name: cf.items[1].value, params: cf.items[2], ret: cf.items[4] }});
+              }}
+            }}
+            decls.push({{ kind: "inductive", vis, name, rec, univ, wall, params, ret, ctors, raw: df }});
+            continue;
+          }}
+          if (kind === "用" || kind === "律") {{
+            let idx = 4;
+            const univ = (df.items[idx] && df.items[idx].kind === "bracket") ? df.items[idx++] : null;
+            const wallNode = df.items[idx++];
+            const wall = (wallNode && wallNode.kind === "list" && wallNode.items.length === 1) ? wallNode.items[0].value : "?";
+            const params = df.items[idx++];
+            idx++; // ":"
+            const ret = df.items[idx++];
+            let body = null;
+            if (idx < df.items.length && df.items[idx].kind === "sym" && df.items[idx].value === ":=") {{
+              idx++;
+              body = df.items[idx++];
+            }}
+            decls.push({{ kind: kind === "用" ? "fn" : "law", vis, name, univ, wall, params, ret, body, raw: df }});
+            continue;
+          }}
+        }}
+        decls.push({{ kind: "raw", raw: df }});
+      }}
+      modules.push({{ header, decls }});
+    }}
+    return {{ ok: true, modules, forms }};
+  }}
+  function cwVisProse(vis) {{
+    if (vis === "透") return "显透";
+    if (vis === "藏") return "隐藏";
+    return vis;
+  }}
+  function cwFormatModuleStyle(mod, style) {{
+    const lines = [];
+    const pipe = mod.header.indexOf("|");
+    const modId = pipe >= 0 ? mod.header.slice(0, pipe) : mod.header;
+    const modTitle = pipe >= 0 ? mod.header.slice(pipe + 1) : "";
+    if (style === "sanwen") {{
+      lines.push(modTitle ? `卷「${{modId}}」· ${{modTitle}}` : `卷「${{modId}}」`);
+    }} else if (style === "jingshuo") {{
+      lines.push(`【标】卷 ${{mod.header}}`);
+    }} else {{
+      lines.push(`卷 ${{mod.header}}`);
+    }}
+    for (const d of mod.decls) {{
+      if (d.kind === "raw") {{
+        lines.push(`录 ${{cwSexprToStr(d.raw)}}`);
+        continue;
+      }}
+      const uStr = d.univ ? " " + cwSexprToStr(d.univ) : "";
+      const pStr = cwSexprToStr(cwMapExprWenzToSurf(d.params));
+      const rStr = cwSexprToStr(cwMapExprWenzToSurf(d.ret));
+      const bStr = d.body ? cwSexprToStr(cwMapExprWenzToSurf(d.body)) : "";
+      const pCnt = (d.params && d.params.items) ? d.params.items.length : 0;
+      if (d.kind === "inductive") {{
+        if (style === "sanwen") {{
+          lines.push(`${{cwVisProse(d.vis)}} 体 ${{d.name}} 归 ${{d.rec}}${{uStr}} 〔${{d.wall}}〕 设 ${{pStr}} 则 ${{rStr}}`);
+          for (const c of d.ctors) {{
+            lines.push(`  器 ${{c.name}} 设 ${{cwSexprToStr(cwMapExprWenzToSurf(c.params))}} 则 ${{cwSexprToStr(cwMapExprWenzToSurf(c.ret))}}`);
+          }}
+        }} else if (style === "jingshuo") {{
+          lines.push(`【标】体「${{d.name}}」〔${{d.wall}}〕，器${{cwIntToZh(d.ctors.length)}}。`);
+          lines.push(`【说】体 ${{d.vis}} ${{d.name}} 归 ${{d.rec}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}}`);
+          for (const c of d.ctors) {{
+            lines.push(`  器 ${{c.name}} ${{cwSexprToStr(cwMapExprWenzToSurf(c.params))}} : ${{cwSexprToStr(cwMapExprWenzToSurf(c.ret))}}`);
+          }}
+        }} else {{
+          lines.push(`体 ${{d.vis}} ${{d.name}} 归 ${{d.rec}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}}`);
+          for (const c of d.ctors) {{
+            lines.push(`  器 ${{c.name}} ${{cwSexprToStr(cwMapExprWenzToSurf(c.params))}} : ${{cwSexprToStr(cwMapExprWenzToSurf(c.ret))}}`);
+          }}
+        }}
+      }} else if (d.kind === "fn") {{
+        if (style === "sanwen") {{
+          if (d.body) {{
+            lines.push(`${{cwVisProse(d.vis)}} 用 ${{d.name}}${{uStr}} 〔${{d.wall}}〕 设 ${{pStr}} 则 ${{rStr}} 为`);
+            lines.push(`  ${{bStr}}`);
+          }} else {{
+            lines.push(`${{cwVisProse(d.vis)}} 用 ${{d.name}}${{uStr}} 〔${{d.wall}}〕 设 ${{pStr}} 则 ${{rStr}}`);
+          }}
+        }} else if (style === "jingshuo") {{
+          lines.push(`【标】用「${{d.name}}」〔${{d.wall}}〕，参${{cwIntToZh(pCnt)}}，得 ${{rStr}}。`);
+          if (d.body) {{
+            lines.push(`【说】用 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}} :=`);
+            lines.push(`  ${{bStr}}`);
+          }} else {{
+            lines.push(`【说】用 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}}`);
+          }}
+        }} else {{
+          if (d.body) {{
+            lines.push(`用 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}} :=`);
+            lines.push(`  ${{bStr}}`);
+          }} else {{
+            lines.push(`用 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}}`);
+          }}
+        }}
+      }} else if (d.kind === "law") {{
+        if (style === "sanwen") {{
+          lines.push(`${{cwVisProse(d.vis)}} 律 ${{d.name}}${{uStr}} 〔${{d.wall}}〕 设 ${{pStr}} 则 ${{rStr}} 证以`);
+          lines.push(`  ${{bStr}}`);
+        }} else if (style === "jingshuo") {{
+          lines.push(`【标】律「${{d.name}}」〔${{d.wall}}〕，参${{cwIntToZh(pCnt)}}，得 ${{rStr}}。`);
+          lines.push(`【说】律 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}}`);
+          lines.push(`【证】${{bStr}}`);
+        }} else {{
+          lines.push(`律 ${{d.vis}} ${{d.name}}${{uStr}} 〔${{d.wall}}〕 ${{pStr}} : ${{rStr}} :=`);
+          lines.push(`  ${{bStr}}`);
+        }}
+      }}
+    }}
+    lines.push(style === "sanwen" ? `终「${{modId}}」` : `终 ${{modId}}`);
+    return lines.join("\\n");
+  }}
+  function cwModulesToWenz(modules) {{
+    const out = [];
+    for (const mod of modules) {{
+      const dStrs = [];
+      for (const d of mod.decls) {{
+        if (d.kind === "raw") {{ dStrs.push(cwSexprToStr(d.raw)); continue; }}
+        const uStr = d.univ ? " " + cwSexprToStr(d.univ) : "";
+        const pStr = cwSexprToStr(cwMapExprSurfToWenz(d.params));
+        const rStr = cwSexprToStr(cwMapExprSurfToWenz(d.ret));
+        if (d.kind === "inductive") {{
+          const cStrs = d.ctors.map(c => `  (构 ${{c.name}} ${{cwSexprToStr(cwMapExprSurfToWenz(c.params))}} : ${{cwSexprToStr(cwMapExprSurfToWenz(c.ret))}})`);
+          dStrs.push(`(出 体 ${{d.vis}} ${{d.name}} ${{d.rec}}${{uStr}} (${{d.wall}}) ${{pStr}} : ${{rStr}}${{cStrs.length ? "\\n" + cStrs.join("\\n") : ""}})`);
+        }} else if (d.kind === "fn") {{
+          const bStr = d.body ? ` :=\\n  ${{cwSexprToStr(cwMapExprSurfToWenz(d.body))}}` : "";
+          dStrs.push(`(出 用 ${{d.vis}} ${{d.name}}${{uStr}} (${{d.wall}}) ${{pStr}} : ${{rStr}}${{bStr}})`);
+        }} else if (d.kind === "law") {{
+          const bStr = d.body ? cwSexprToStr(cwMapExprSurfToWenz(d.body)) : "";
+          dStrs.push(`(出 律 ${{d.vis}} ${{d.name}}${{uStr}} (${{d.wall}}) ${{pStr}} : ${{rStr}} := ${{bStr}})`);
+        }}
+      }}
+      out.push(`(子 ${{mod.header}}\\n${{dStrs.join("\\n")}}\\n)`);
+    }}
+    return out.join("\\n\\n");
+  }}
+  function cwTokSurface(src) {{
+    const toks = [];
+    let i = 0, n = src.length;
+    while (i < n) {{
+      const ch = src[i];
+      if (ch === " " || ch === "\\t" || ch === "\\r" || ch === "\\n") {{ i++; continue; }}
+      if (ch === ";") {{ while (i < n && src[i] !== "\\n") i++; continue; }}
+      if (ch === "〔") {{
+        const end = src.indexOf("〕", i + 1);
+        if (end < 0) throw new Error("墙标 〔 未闭合");
+        toks.push({{ k: "WALL", v: src.slice(i + 1, end) }});
+        i = end + 1; continue;
+      }}
+      if (ch === "【") {{
+        const end = src.indexOf("】", i + 1);
+        if (end < 0) throw new Error("标签 【 未闭合");
+        toks.push({{ k: "TAG", v: src.slice(i + 1, end) }});
+        i = end + 1; continue;
+      }}
+      if (ch === "「") {{
+        const end = src.indexOf("」", i + 1);
+        if (end < 0) throw new Error("引号 「 未闭合");
+        toks.push({{ k: "QUOTE", v: src.slice(i + 1, end) }});
+        i = end + 1; continue;
+      }}
+      if (ch === "(" || ch === ")" || ch === "[" || ch === "]") {{
+        toks.push({{ k: ch, v: ch }}); i++; continue;
+      }}
+      if (ch === ":" && src[i + 1] === "=") {{
+        toks.push({{ k: "ASSIGN", v: ":=" }}); i += 2; continue;
+      }}
+      if (ch === ":") {{ toks.push({{ k: "COLON", v: ":" }}); i++; continue; }}
+      if (ch === "·") {{ toks.push({{ k: "DOT", v: "·" }}); i++; continue; }}
+      if (ch === "|") {{ toks.push({{ k: "PIPE", v: "|" }}); i++; continue; }}
+      if (ch === '"') {{
+        let j = i + 1, s = '"';
+        while (j < n) {{
+          const c = src[j]; s += c;
+          if (c === "\\\\" && j + 1 < n) {{ s += src[j + 1]; j += 2; continue; }}
+          if (c === '"') {{ j++; break; }}
+          j++;
+        }}
+        if (s.length < 2 || s[s.length - 1] !== '"') throw new Error("未闭合字符串");
+        toks.push({{ k: "STR", v: s }});
+        i = j; continue;
+      }}
+      let j = i;
+      while (j < n && !" \\t\\r\\n()[]〔〕【】「」:·|\\";".includes(src[j])) j++;
+      if (j === i) {{ i++; continue; }}
+      toks.push({{ k: "SYM", v: src.slice(i, j) }});
+      i = j;
+    }}
+    return toks;
+  }}
+  function cwParseSurfaceModules(src) {{
+    const toks = cwTokSurface(src);
+    let p = 0;
+    const peek = () => toks[p];
+    const next = () => toks[p++];
+    function readSexpr() {{
+      const t = next();
+      if (!t) throw new Error("表达式意外结束");
+      if (t.k === "(" || t.k === "[") {{
+        const close = t.k === "(" ? ")" : "]";
+        const items = [];
+        while (p < toks.length && toks[p].k !== close) items.push(readSexpr());
+        if (p >= toks.length) throw new Error(`括号未闭合: ${{t.k}}`);
+        p++;
+        return {{ kind: t.k === "(" ? "list" : "bracket", items }};
+      }}
+      if (t.k === "STR") return {{ kind: "str", value: t.v }};
+      if (t.k === "COLON") return {{ kind: "sym", value: ":" }};
+      if (t.k === "PIPE") return {{ kind: "sym", value: "|" }};
+      if (t.k === "ASSIGN") return {{ kind: "sym", value: ":=" }};
+      return {{ kind: "sym", value: t.v }};
+    }}
+    function readBilingualSym() {{
+      let s = next().v;
+      while (peek() && peek().k === "PIPE") {{
+        next();
+        s += "|" + next().v;
+      }}
+      return s;
+    }}
+    const modules = [];
+    while (p < toks.length) {{
+      let isJingshuo = false;
+      if (peek().k === "TAG" && peek().v === "标") {{ isJingshuo = true; next(); }}
+      if (!peek() || peek().k !== "SYM" || peek().v !== "卷") {{
+        throw new Error(`期望卷头 '卷'，实际: ${{peek() ? peek().v : "EOF"}}`);
+      }}
+      next();
+      let header = "";
+      if (peek().k === "QUOTE") {{
+        header = next().v;
+        if (peek() && peek().k === "DOT") {{
+          next();
+          header += "|" + readBilingualSym();
+        }}
+      }} else {{
+        header = readBilingualSym();
+      }}
+      const decls = [];
+      while (p < toks.length) {{
+        if (peek().k === "SYM" && peek().v === "终") {{
+          next();
+          if (peek() && (peek().k === "QUOTE" || peek().k === "SYM")) next();
+          break;
+        }}
+        if (isJingshuo && peek().k === "TAG" && peek().v === "标") {{
+          next();
+          while (p < toks.length && !(peek().k === "TAG" && peek().v === "说")) next();
+          if (peek() && peek().k === "TAG" && peek().v === "说") next();
+        }}
+        if (peek().k === "SYM" && peek().v === "录") {{
+          next();
+          decls.push({{ kind: "raw", raw: readSexpr() }});
+          continue;
+        }}
+        let vis = null;
+        if (peek().k === "SYM" && (peek().v === "显透" || peek().v === "隐藏")) {{
+          vis = next().v === "显透" ? "透" : "藏";
+        }} else if (peek().k === "SYM" && peek().v === "立" && toks[p + 1] && ["体", "用", "律"].includes(toks[p + 1].v)) {{
+          vis = next().v;
+        }}
+        const kwTok = next();
+        if (!kwTok || !["体", "用", "律"].includes(kwTok.v)) {{
+          throw new Error(`未知声明关键字: ${{kwTok ? kwTok.v : "EOF"}}`);
+        }}
+        const kw = kwTok.v;
+        if (!vis) {{
+          const vt = next();
+          if (!vt || !CW_VIS_TAGS.has(vt.v)) throw new Error(`无效可见性标签: ${{vt ? vt.v : "EOF"}}`);
+          vis = vt.v;
+        }}
+        const name = readBilingualSym();
+        if (kw === "体") {{
+          if (peek() && peek().k === "SYM" && peek().v === "归") next();
+          const rec = readBilingualSym();
+          const univ = (peek() && peek().k === "[") ? readSexpr() : null;
+          const wt = next();
+          if (!wt || wt.k !== "WALL" || !CW_WALL_TAGS.has(wt.v)) throw new Error("无效墙标");
+          if (peek() && peek().k === "SYM" && peek().v === "设") next();
+          const params = readSexpr();
+          if (peek() && (peek().k === "COLON" || (peek().k === "SYM" && peek().v === "则"))) next();
+          const ret = readSexpr();
+          const ctors = [];
+          while (peek() && peek().k === "SYM" && peek().v === "器") {{
+            next();
+            const cname = readBilingualSym();
+            if (peek() && peek().k === "SYM" && peek().v === "设") next();
+            const cparams = readSexpr();
+            if (peek() && (peek().k === "COLON" || (peek().k === "SYM" && peek().v === "则"))) next();
+            const cret = readSexpr();
+            ctors.push({{ name: cname, params: cparams, ret: cret }});
+          }}
+          decls.push({{ kind: "inductive", vis, name, rec, univ, wall: wt.v, params, ret, ctors }});
+        }} else {{
+          const univ = (peek() && peek().k === "[") ? readSexpr() : null;
+          const wt = next();
+          if (!wt || wt.k !== "WALL" || !CW_WALL_TAGS.has(wt.v)) throw new Error("无效墙标");
+          if (peek() && peek().k === "SYM" && peek().v === "设") next();
+          const params = readSexpr();
+          if (peek() && (peek().k === "COLON" || (peek().k === "SYM" && peek().v === "则"))) next();
+          const ret = readSexpr();
+          let body = null;
+          if (peek() && (peek().k === "ASSIGN" || (peek().k === "SYM" && (peek().v === "为" || peek().v === "证以")) || (peek().k === "TAG" && peek().v === "证"))) {{
+            next();
+            body = readSexpr();
+          }}
+          decls.push({{ kind: kw === "用" ? "fn" : "law", vis, name, univ, wall: wt.v, params, ret, body }});
+        }}
+      }}
+      modules.push({{ header, decls }});
+    }}
+    return {{ ok: true, modules }};
+  }}
+  function cwParseL3(src) {{
+    const lines = src.split(/\\r?\\n/).map(s => s.trim()).filter(s => s && !s.startsWith(";"));
+    if (!lines.length) return {{ ok: false, error: "L3 陈述为空" }};
+    const hm = lines[0].match(/^境「([^」]+)」〔(理|验|愿|未|述)〕[：:]$/);
+    if (!hm) return {{ ok: false, error: "L3 标题须匹配: 境「名称」〔理|验|愿|未|述〕：" }};
+    const clauses = [];
+    const meta = [];
+    for (let i = 1; i < lines.length; i++) {{
+      const lm = lines[i].match(/^([\\u4e00-\\u9fff])[：:]\\s*(.+)$/);
+      if (!lm) return {{ ok: false, error: `第 ${{i + 1}} 行子句格式无效: ${{lines[i]}}` }};
+      const k = lm[1], v = lm[2];
+      if (CW_L3_CLAUSE_KEYS.has(k)) clauses.push({{ key: k, val: v }});
+      else if (CW_L3_META_KEYS.has(k)) meta.push({{ key: k, val: v }});
+      else return {{ ok: false, error: `未知 L3 子句键 '${{k}}'` }};
+    }}
+    return {{ ok: true, claim_id: hm[1], wall: hm[2], clauses, meta }};
+  }}
+  function cwFormatL3Style(ast, style) {{
+    const lines = [];
+    if (style === "sanwen") {{
+      lines.push(`境「${{ast.claim_id}}」〔${{ast.wall}}〕：`);
+      for (const c of ast.clauses) {{
+        const lead = c.key === "设" ? "若设" : (c.key === "行" ? "而行" : (c.key === "则" ? "则得" : "故曰"));
+        lines.push(`  ${{lead}}：${{c.val}}`);
+      }}
+      for (const m of ast.meta) lines.push(`  ${{m.key}}：${{m.val}}`);
+    }} else if (style === "jingshuo") {{
+      const keys = ast.clauses.map(c => c.key).join("·");
+      lines.push(`【标】境「${{ast.claim_id}}」〔${{ast.wall}}〕（${{keys || "无子句"}}）`);
+      for (const c of ast.clauses) lines.push(`【说】${{c.key}}：${{c.val}}`);
+      for (const m of ast.meta) lines.push(`【注】${{m.key}}：${{m.val}}`);
+    }} else {{
+      lines.push(`境「${{ast.claim_id}}」〔${{ast.wall}}〕：`);
+      for (const c of ast.clauses) lines.push(`${{c.key}}：${{c.val}}`);
+      for (const m of ast.meta) lines.push(`${{m.key}}：${{m.val}}`);
+    }}
+    return lines.join("\\n");
+  }}
+  function cwCollectWarnings(kind, wallList, proseTexts, src) {{
+    const warns = [];
+    const hasLi = wallList.includes("理");
+    if (wallList.includes("愿") && kind === "channel_a") {{
+      warns.push({{ level: "red", tag: "WALL_SEP", msg: "含〔愿〕规范墙内容：严禁降格为〔理〕(S1) 定理，仅作分墙保留预览。" }});
+    }}
+    if (kind === "l3" && hasLi) {{
+      for (const txt of proseTexts) {{
+        for (const mk of CW_NORMATIVE_MARKERS) {{
+          if (txt.includes(mk)) {{
+            warns.push({{ level: "red", tag: "WALL_LEAK", msg: `〔理〕陈述内出现规范词「${{mk}}」，须迁至〔愿〕墙！` }});
+          }}
+        }}
+        const r = resolveTextJs(txt);
+        for (const tok of r.tokens) {{
+          if (tok.kind === "SENSE" && tok.s && tok.s.stratum === "S3") {{
+            warns.push({{ level: "red", tag: "WALL_LEAK", msg: `〔理〕陈述内含 S3 规范义项「${{tok.s.id}}」` }});
+          }}
+        }}
+      }}
+    }}
+    if (kind === "l3") {{
+      for (const txt of proseTexts) {{
+        const r = resolveTextJs(txt);
+        for (const tok of r.tokens) {{
+          if (tok.kind === "AMBIGUOUS_OPEN_LOCUS") {{
+            warns.push({{ level: "red", tag: "AMBIGUOUS_OPEN_LOCUS", msg: `裸危险字「${{tok.surface}}」未加「…」定界（${{tok.note}}）` }});
+          }}
+        }}
+      }}
+    }} else {{
+      // Scan Channel A identifiers/body for bare unframed single-char hazard glyphs
+      const stripped = src.replace(/「[^」]*」/g, "").replace(/"[^"]*"/g, "");
+      const seenHaz = new Set();
+      for (let i = 0; i < stripped.length; i++) {{
+        const ch = stripped[i];
+        if (!HAZARD_CHARS.has(ch) || seenHaz.has(ch)) continue;
+        // Skip surface keywords bound explicitly in keyword_bindings.json
+        if (CW_KW_MAP.has(ch)) continue;
+        seenHaz.add(ch);
+        warns.push({{ level: "yellow", tag: "HAZARD_GLYPH", msg: `文本含跨代混用敏感字「${{ch}}」，若作自由语词请用「…」定界。` }});
+      }}
+    }}
+    return warns;
+  }}
+
+  let cwStyle = "mojing";
+  let cwLastOutput = "";
+  const cwPresetsEl = document.getElementById("cw-presets");
+  const cwPresetNoteEl = document.getElementById("cw-preset-note");
+  const cwInputEl = document.getElementById("cw-input");
+  const cwOutputEl = document.getElementById("cw-output");
+  const cwRtBadgeEl = document.getElementById("cw-rt-badge");
+  const cwKwBadgeEl = document.getElementById("cw-kw-count-badge");
+  const cwInputLabelEl = document.getElementById("cw-input-label");
+  const cwInputWallsEl = document.getElementById("cw-input-walls");
+  const cwOutputLabelEl = document.getElementById("cw-output-label");
+  const cwOutputMetaEl = document.getElementById("cw-output-meta");
+  const cwWarnsEl = document.getElementById("cw-warnings");
+  const cwKeywordsEl = document.getElementById("cw-keywords");
+
+  cwKwBadgeEl.textContent = `keywords: ${{CW_KW_LIST.length}}`;
+  cwPresetsEl.innerHTML = `<span class="meta-line" style="margin:0 4px 0 0">真实预设:</span>` +
+    CW_PRESETS.map(p => `<button type="button" class="chip-btn cw-preset-btn" data-pid="${{esc(p.id)}}">${{esc(p.label)}}</button>`).join("");
+
+  function cwRenderKeywords(text) {{
+    if (!CW_KW_LIST.length) {{
+      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/classical/keyword_bindings.json（离线精简夹具模式）。</span>`;
+      return;
+    }}
+    const found = [];
+    const seen = new Set();
+    for (const b of CW_KW_LIST) {{
+      if (b.keyword && text.includes(b.keyword) && !seen.has(b.keyword)) {{
+        seen.add(b.keyword);
+        found.push(b);
+      }}
+    }}
+    const head = `<span class="meta-line" style="margin:0 4px 0 0">命中绑定词元 (${{found.length}}/${{CW_KW_LIST.length}}):</span>`;
+    cwKeywordsEl.innerHTML = head + found.slice(0, 32).map(b => {{
+      const tip = `${{b.role}} | ${{b.sense_id}} | ${{b.stratum}}/${{b.status}} | styles=${{(b.styles || []).join(",")}} | s1_ok=${{b.allowed_in_s1_proof}}`;
+      const warnStyle = !b.allowed_in_s1_proof ? ` style="border-color:rgba(208,101,88,0.65)"` : "";
+      return `<span class="cw-kw-chip" title="${{esc(tip)}}"${{warnStyle}}><span class="cw-kw-ch">${{esc(b.keyword)}}</span><span>${{esc(b.role)}}</span></span>`;
+    }}).join("") + (found.length > 32 ? `<span class="meta-line" style="margin:0">…+${{found.length - 32}}</span>` : "");
+  }}
+
+  function cwSetBadge(text, cls) {{
+    cwRtBadgeEl.className = "badge" + (cls ? " " + cls : "");
+    cwRtBadgeEl.textContent = text;
+  }}
+
+  function runClassicalPreview() {{
+    const src = cwInputEl.value;
+    const trimmed = src.replace(/^\\s*(;[^\\n]*\\n\\s*)*/, "").trim();
+    cwWarnsEl.innerHTML = "";
+    cwInputWallsEl.innerHTML = "";
+    cwOutputMetaEl.textContent = "";
+    cwLastOutput = "";
+    if (!trimmed) {{
+      cwOutputEl.textContent = "";
+      cwSetBadge("待输入", "");
+      cwRenderKeywords("");
+      return;
+    }}
+    try {{
+      if (trimmed.startsWith("境「")) {{
+        const ast = cwParseL3(trimmed);
+        if (!ast.ok) throw new Error(ast.error);
+        const formatted = cwFormatL3Style(ast, cwStyle);
+        const prose = ast.clauses.map(c => c.val).concat(ast.meta.map(m => m.val));
+        const warns = cwCollectWarnings("l3", [ast.wall], prose, trimmed);
+        const previewJson = JSON.stringify({{
+          kind: "l3_claim_preview",
+          note: "仅前端结构预览；真实 WASM 判决请运行 wen/classical/verdict_bridge.py",
+          claim_id: ast.claim_id,
+          wall: ast.wall,
+          clauses: ast.clauses,
+          meta: ast.meta,
+        }}, null, 2);
+        cwInputLabelEl.textContent = "输入 · Channel B L3 陈述";
+        cwOutputLabelEl.textContent = `三体排版预览 (${{cwStyle}}) + L3 结构预览`;
+        cwInputWallsEl.innerHTML = `<span class="badge ${{esc(cwWallBadgeClass(ast.wall))}}">〔${{esc(ast.wall)}}〕</span>`;
+        cwOutputMetaEl.textContent = `clauses=${{ast.clauses.length}} · meta=${{ast.meta.length}}`;
+        cwOutputEl.textContent = formatted + "\\n\\n--- L3 AST 预览（非 .wenz / 非 WASM 判决）---\\n" + previewJson;
+        cwLastOutput = formatted;
+        cwSetBadge(warns.some(w => w.level === "red") ? "⚠ 存在预警" : "✓ L3 结构有效", warns.some(w => w.level === "red") ? "red" : "zero");
+        cwWarnsEl.innerHTML = warns.map(w =>
+          `<div class="edge-item" style="border-color:rgba(208,101,88,0.55)"><span class="badge ${{esc(w.level)}}">${{esc(w.tag)}}</span> ${{esc(w.msg)}}</div>`
+        ).join("");
+        cwRenderKeywords(src + "\\n" + formatted);
+        return;
+      }}
+      if (trimmed.startsWith("(子 ") || trimmed.startsWith("(子\\n")) {{
+        const parsed = cwParseWenzModules(trimmed);
+        if (!parsed.ok) throw new Error(parsed.error);
+        const surface = parsed.modules.map(m => cwFormatModuleStyle(m, cwStyle)).join("\\n\\n");
+        const rtParsed = cwParseSurfaceModules(surface);
+        const rtWenz = cwModulesToWenz(rtParsed.modules);
+        const rtForms = cwParseSexprList(cwTokSexpr(rtWenz));
+        let eq = rtForms.length === parsed.forms.length;
+        for (let i = 0; eq && i < rtForms.length; i++) eq = cwSexprEq(parsed.forms[i], rtForms[i]);
+        const walls = Array.from(new Set(parsed.modules.flatMap(m => m.decls.map(d => d.wall).filter(Boolean))));
+        const warns = cwCollectWarnings("channel_a", walls, [], surface);
+        cwInputLabelEl.textContent = "输入 · Channel A .wenz IR";
+        cwOutputLabelEl.textContent = `输出 · ${{cwStyle}} 表面预览`;
+        cwInputWallsEl.innerHTML = walls.map(w => `<span class="badge ${{esc(cwWallBadgeClass(w))}}">〔${{esc(w)}}〕</span>`).join("");
+        cwOutputMetaEl.textContent = `${{surface.length}} chars · ${{parsed.modules.length}} module(s)`;
+        cwOutputEl.textContent = surface;
+        cwLastOutput = surface;
+        cwSetBadge(eq ? "✓ 往返一致 (sexpr_eq)" : "⚠ 往返有差异", eq ? "zero" : "yellow");
+        cwWarnsEl.innerHTML = warns.map(w =>
+          `<div class="edge-item" style="border-color:rgba(217,167,74,0.55)"><span class="badge ${{esc(w.level)}}">${{esc(w.tag)}}</span> ${{esc(w.msg)}}</div>`
+        ).join("");
+        cwRenderKeywords(surface);
+        return;
+      }}
+      // Classical surface -> .wenz S-expr preview
+      const surfAst = cwParseSurfaceModules(trimmed);
+      const wenzOut = cwModulesToWenz(surfAst.modules);
+      const reparsed = cwParseWenzModules(wenzOut);
+      if (!reparsed.ok) throw new Error(reparsed.error);
+      const reSurf = reparsed.modules.map(m => cwFormatModuleStyle(m, cwStyle)).join("\\n\\n");
+      const reAst = cwParseSurfaceModules(reSurf);
+      const reWenz = cwModulesToWenz(reAst.modules);
+      const f1 = cwParseSexprList(cwTokSexpr(wenzOut));
+      const f2 = cwParseSexprList(cwTokSexpr(reWenz));
+      let eq = f1.length === f2.length;
+      for (let i = 0; eq && i < f1.length; i++) eq = cwSexprEq(f1[i], f2[i]);
+      const walls = Array.from(new Set(surfAst.modules.flatMap(m => m.decls.map(d => d.wall).filter(Boolean))));
+      const warns = cwCollectWarnings("channel_a", walls, [], trimmed);
+      cwInputLabelEl.textContent = "输入 · 文言表面（自动识别三体）";
+      cwOutputLabelEl.textContent = "输出 · .wenz S-expr 预览";
+      cwInputWallsEl.innerHTML = walls.map(w => `<span class="badge ${{esc(cwWallBadgeClass(w))}}">〔${{esc(w)}}〕</span>`).join("");
+      cwOutputMetaEl.textContent = `${{wenzOut.length}} chars · ${{surfAst.modules.length}} module(s)`;
+      cwOutputEl.textContent = wenzOut;
+      cwLastOutput = wenzOut;
+      cwSetBadge(eq ? "✓ 往返一致 (sexpr_eq)" : "⚠ 往返有差异", eq ? "zero" : "yellow");
+      cwWarnsEl.innerHTML = warns.map(w =>
+        `<div class="edge-item" style="border-color:rgba(217,167,74,0.55)"><span class="badge ${{esc(w.level)}}">${{esc(w.tag)}}</span> ${{esc(w.msg)}}</div>`
+      ).join("");
+      cwRenderKeywords(trimmed);
+    }} catch (err) {{
+      cwOutputEl.textContent = "解析错误：" + String(err && err.message ? err.message : err);
+      cwSetBadge("✗ 解析失败", "red");
+      cwRenderKeywords(src);
+    }}
+  }}
+
+  document.querySelectorAll(".cw-style-btn").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      cwStyle = btn.getAttribute("data-style") || "mojing";
+      document.querySelectorAll(".cw-style-btn").forEach(b => b.classList.toggle("active", b === btn));
+      runClassicalPreview();
+    }});
+  }});
+  cwPresetsEl.querySelectorAll(".cw-preset-btn").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      const pid = btn.getAttribute("data-pid");
+      const preset = CW_PRESETS.find(p => p.id === pid);
+      if (!preset) return;
+      cwInputEl.value = preset.wenz;
+      cwPresetNoteEl.textContent = `来源：${{preset.source_ref}} — ${{preset.note}}`;
+      runClassicalPreview();
+    }});
+  }});
+  document.getElementById("cw-swap-btn").addEventListener("click", () => {{
+    if (!cwLastOutput) return;
+    cwInputEl.value = cwLastOutput;
+    runClassicalPreview();
+  }});
+  cwInputEl.addEventListener("input", runClassicalPreview);
+  if (CW_PRESETS.length) {{
+    cwInputEl.value = CW_PRESETS[0].wenz;
+    cwPresetNoteEl.textContent = `来源：${{CW_PRESETS[0].source_ref}} — ${{CW_PRESETS[0].note}}`;
+    runClassicalPreview();
+  }}
 
   // ---- Tab 7: L3 Laws & L4 Lowering Contracts ----
   function renderLaws() {{

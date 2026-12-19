@@ -1166,6 +1166,171 @@ class Phase4ArchitectureTest(unittest.TestCase):
                 chk = subprocess.run(["node", "--check", tf.name], capture_output=True, text=True, check=False)
                 self.assertEqual(chk.returncode, 0, msg=chk.stderr)
 
+    def test_classical_keywords_absent_resilience_and_escaping(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            atlas, formal = self._make_two_dyn_fixture(root)
+            # Confirm wen/classical/keyword_bindings.json does not exist in temp dir
+            self.assertFalse((atlas.parent / "classical" / "keyword_bindings.json").exists())
+            kw_empty = atlas_tool.load_classical_keywords(atlas)
+            self.assertEqual(kw_empty["keywords"], [])
+            self.assertEqual(kw_empty["bindings"], [])
+
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res["ok"], msg=res["errors"])
+            html_out = atlas_tool.render_html_explorer(res)
+            self.assertIsNone(re.search(r"https?://", html_out))
+            self.assertIn('id="cw-preview-card"', html_out)
+            m = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html_out, re.S)
+            self.assertIsNotNone(m)
+            embedded = json.loads(m.group(1))
+            self.assertEqual(embedded["classical_keywords"]["keywords"], [])
+            self.assertEqual(len(embedded["classical_presets"]), 4)
+
+            # Now write a keyword_bindings.json containing HTML/script chars and verify safe escaping
+            kw_dir = atlas.parent / "classical"
+            kw_dir.mkdir(parents=True, exist_ok=True)
+            (kw_dir / "keyword_bindings.json").write_text(
+                json.dumps({
+                    "schema_version": "test-v1",
+                    "bindings": [
+                        {
+                            "keyword": "卷",
+                            "role": "module_open <script>alert(1)</script>",
+                            "sense_id": "卷@juàn@H2",
+                            "category": "structure",
+                            "stratum": "S1",
+                            "status": "mapped",
+                            "allowed_in_s1_proof": True,
+                            "styles": ["mojing", "sanwen", "jingshuo"],
+                        }
+                    ],
+                    "wenz_ir_mapping": {"子": "module_open <x>"},
+                }, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            res2 = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res2["ok"], msg=res2["errors"])
+            html2 = atlas_tool.render_html_explorer(res2)
+            m2 = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html2, re.S)
+            self.assertIsNotNone(m2)
+            self.assertNotIn("<", m2.group(1))
+            self.assertNotIn("<script>alert(1)</script>", html2)
+            emb2 = json.loads(m2.group(1))
+            self.assertEqual(emb2["classical_keywords"]["keywords"], ["卷"])
+            self.assertEqual(emb2["classical_keywords"]["wenz_ir_mapping"]["子"], "module_open <x>")
+
+    def test_tab6_classical_preview_markers_and_live_dom_roundtrip(self) -> None:
+        res = atlas_tool.validate_atlas(
+            ATLAS_ROOT,
+            FORMAL_DAO,
+            strict_topology=True,
+            require_full_4layer=True,
+        )
+        self.assertTrue(res["ok"], msg=res["errors"])
+        html_out = atlas_tool.render_html_explorer(res)
+        self.assertIsNone(re.search(r"https?://", html_out))
+
+        # Required Tab-6 additive UI markers, 3 styles, honest CLI pointers
+        for marker in (
+            'id="cw-preview-card"',
+            'id="cw-style-toggle"',
+            'id="cw-input"',
+            'id="cw-output"',
+            'id="cw-rt-badge"',
+            'id="cw-swap-btn"',
+            "墨经体 (mojing)",
+            "浅近说理体 (sanwen)",
+            "经说双层体 (jingshuo)",
+            "不在浏览器中运行 Lean 或 WASM",
+            "wen/classical/verdict_bridge.py",
+            "wen/classical/STYLE_COMPARISON.zh.md",
+        ):
+            self.assertIn(marker, html_out)
+
+        m = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html_out, re.S)
+        self.assertIsNotNone(m)
+        self.assertNotIn("<", m.group(1))
+        embedded = json.loads(m.group(1))
+        kb_path = ATLAS_ROOT.parent / "classical" / "keyword_bindings.json"
+        if kb_path.is_file():
+            kb = json.loads(kb_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(embedded["classical_keywords"]["keywords"]), len(kb["bindings"]))
+        preset_ids = [p["id"] for p in embedded["classical_presets"]]
+        self.assertEqual(
+            preset_ids,
+            [
+                "ad1_overlap_overclaim",
+                "ad1_non_overlap_allow",
+                "snow_crab_l3",
+                "constitutional_brake_l3",
+            ],
+        )
+
+        # Verify client-side JS runs cleanly in Node and round-trips AD1 presets across all 3 styles
+        scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html_out, re.S)
+        self.assertEqual(len(scripts), 2)
+        node_driver = r"""
+const fs = require("fs");
+const html = fs.readFileSync(process.argv[1], "utf8");
+const mJson = html.match(/<script id="atlas-data" type="application\/json">([\s\S]*?)<\/script>/);
+const scripts = [...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const data = JSON.parse(mJson[1]);
+const els = new Map();
+function makeEl(id) {
+  const listeners = {};
+  const el = {
+    id, value: "", textContent: "", innerHTML: "", className: "", _attrs: {},
+    classList: { _set: new Set(), toggle(){}, add(){}, remove(){}, contains(){return false;} },
+    getAttribute(k) { return this._attrs[k] || ""; }, setAttribute(k, v) { this._attrs[k] = String(v); },
+    addEventListener(ev, fn) { (listeners[ev] ||= []).push(fn); },
+    dispatch(ev) { (listeners[ev] || []).forEach(fn => fn({ key: "Enter" })); },
+    querySelectorAll() { return []; }, querySelector() { return null; }, appendChild() {}, add() {}, scrollIntoView() {},
+  };
+  els.set(id, el); return el;
+}
+const styleBtns = ["mojing", "sanwen", "jingshuo"].map(st => { const b = makeEl("s-"+st); b.setAttribute("data-style", st); return b; });
+const presetBtns = data.classical_presets.map(p => { const b = makeEl("p-"+p.id); b.setAttribute("data-pid", p.id); return b; });
+makeEl("atlas-data").textContent = mJson[1];
+const cwPresetsEl = makeEl("cw-presets");
+cwPresetsEl.querySelectorAll = (sel) => sel === ".cw-preset-btn" ? presetBtns : [];
+new Function("document", "window", "Option", scripts[1])({
+  getElementById: id => els.get(id) || makeEl(id),
+  querySelectorAll: sel => sel === ".cw-style-btn" ? styleBtns : [],
+  querySelector: () => makeEl("_q"), createElement: () => makeEl("_c"),
+}, { addEventListener() {} }, function(){});
+const badge = () => els.get("cw-rt-badge").textContent;
+const warns = () => els.get("cw-warnings").innerHTML;
+for (const pBtn of presetBtns) {
+  for (const sBtn of styleBtns) {
+    pBtn.dispatch("click"); sBtn.dispatch("click");
+    const pid = pBtn.getAttribute("data-pid");
+    if (pid.startsWith("ad1_")) {
+      if (!badge().includes("往返一致")) throw new Error("forward rt fail: " + pid + " " + badge());
+      els.get("cw-swap-btn").dispatch("click");
+      if (!badge().includes("往返一致")) throw new Error("swap rt fail: " + pid + " " + badge());
+    } else {
+      if (!badge().includes("L3 结构有效")) throw new Error("l3 fail: " + pid + " " + badge());
+    }
+  }
+}
+const inp = els.get("cw-input");
+inp.value = "境「误墙试」〔理〕：\n设：此举应当禁止。";
+inp.dispatch("input");
+if (!warns().includes("WALL_LEAK")) throw new Error("expected WALL_LEAK");
+inp.value = "境「裸闭试」〔验〕：\n设：闭。";
+inp.dispatch("input");
+if (!warns().includes("AMBIGUOUS_OPEN_LOCUS")) throw new Error("expected AMBIGUOUS_OPEN_LOCUS");
+inp.value = "境「<script>alert(1)</script>」〔理〕：\n设：此举应当<img src=x>禁止。";
+inp.dispatch("input");
+if (warns().includes("<script>") || warns().includes("<img")) throw new Error("unescaped html");
+"""
+        with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8") as hf:
+            hf.write(html_out)
+            hf.flush()
+            chk = subprocess.run(["node", "-e", node_driver, hf.name], capture_output=True, text=True, check=False)
+            self.assertEqual(chk.returncode, 0, msg=chk.stderr + chk.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
