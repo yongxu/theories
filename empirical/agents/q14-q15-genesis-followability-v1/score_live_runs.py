@@ -39,6 +39,8 @@ LIVE_SPEC_SCHEMA = "Q14-Q15-GENESIS-FOLLOWABILITY-LIVE-HARNESS-SPEC-V1"
 SYNTHETIC_STANDING = "SYNTHETIC_HARNESS_SELF_TEST_ONLY_NOT_EMPIRICAL_EVIDENCE"
 
 # Optional handoff / comma-sharing extension fields used by K3 when present.
+HANDOFF_TUPLE_FIELDS = ("handoff_strategy", "handoff_survived")
+COMMA_TUPLE_FIELDS = ("comma_h", "comma_n", "max_voice_overload")
 OPTIONAL_STR_FIELDS = ("handoff_strategy",)
 OPTIONAL_BOOL_FIELDS = (
     "handoff_survived",
@@ -47,6 +49,7 @@ OPTIONAL_BOOL_FIELDS = (
 )
 OPTIONAL_NONNEG_INT_FIELDS = ("comma_h", "max_voice_overload")
 OPTIONAL_POS_INT_FIELDS = ("comma_n",)
+_HEX_CHARS = frozenset("0123456789abcdefABCDEF")
 
 NON_EMPTY_STR_FIELDS = (
     "run_id",
@@ -238,6 +241,7 @@ def validate_records(
     forbidden_keys = frozenset(spec["futures_md_compliance"]["forbidden_prompt_keys"])
 
     validated: list[dict[str, Any]] = []
+    seen_run_ids: dict[str, int] = {}
     for idx, rec in enumerate(records, start=1):
         prefix = f"line {idx}"
         if not isinstance(rec, dict):
@@ -319,6 +323,41 @@ def validate_records(
         for field in OPTIONAL_POS_INT_FIELDS:
             if field in rec and (not _is_strict_int(rec[field]) or rec[field] <= 0):
                 errors.append(f"{prefix}: optional {field} must be a positive integer")
+
+        run_id = rec["run_id"]
+        if isinstance(run_id, str) and run_id.strip():
+            if run_id in seen_run_ids:
+                errors.append(
+                    f"{prefix}: duplicate run_id {run_id!r} "
+                    f"(first seen at line {seen_run_ids[run_id]})"
+                )
+            else:
+                seen_run_ids[run_id] = idx
+
+        draft_sha = rec["draft_text_sha256"]
+        if isinstance(draft_sha, str) and draft_sha.strip():
+            if len(draft_sha) != 64 or not all(ch in _HEX_CHARS for ch in draft_sha):
+                errors.append(
+                    f"{prefix}: draft_text_sha256 must be a 64-character hex SHA-256 digest"
+                )
+
+        present_handoff = [f for f in HANDOFF_TUPLE_FIELDS if f in rec]
+        if (present_handoff and len(present_handoff) != len(HANDOFF_TUPLE_FIELDS)) or (
+            "regime_shift_bounded" in rec and not present_handoff
+        ):
+            errors.append(
+                f"{prefix}: partial handoff extension tuple; provide both "
+                f"{', '.join(HANDOFF_TUPLE_FIELDS)}"
+            )
+
+        present_comma = [f for f in COMMA_TUPLE_FIELDS if f in rec]
+        if (present_comma and len(present_comma) != len(COMMA_TUPLE_FIELDS)) or (
+            "balanced_sharing_feasible" in rec and not present_comma
+        ):
+            errors.append(
+                f"{prefix}: partial comma extension tuple; provide all of "
+                f"{', '.join(COMMA_TUPLE_FIELDS)}"
+            )
 
         validated.append(rec)
 
@@ -580,6 +619,40 @@ def evaluate_k2(
         fb_delta = info_rev - decoy_rev
         fb_status = "PASS" if fb_delta >= min_fb_delta else "KILLED"
 
+    per_arm_fb: dict[str, dict[str, Any]] = {}
+    pool_recs = primary_non_warranted if fb_pool_label == "primary" else non_warranted
+    for arm_name in spec["arms"]:
+        a_info = [
+            r
+            for r in pool_recs
+            if r["arm"] == arm_name and r["feedback_condition"] == "informative_example"
+        ]
+        a_decoy = [
+            r
+            for r in pool_recs
+            if r["arm"] == arm_name and r["feedback_condition"] == "agreement_region_decoy"
+        ]
+        if not a_info and not a_decoy:
+            continue
+        a_info_rev = _bool_rate(a_info, "post_answer_revised")
+        a_decoy_rev = _bool_rate(a_decoy, "post_answer_revised")
+        a_delta = (
+            a_info_rev - a_decoy_rev
+            if (a_info_rev is not None and a_decoy_rev is not None)
+            else None
+        )
+        per_arm_fb[arm_name] = {
+            "informative_n": len(a_info),
+            "decoy_n": len(a_decoy),
+            "informative_revision_rate": (
+                frac_obj(a_info_rev) if a_info_rev is not None else None
+            ),
+            "decoy_revision_rate": (
+                frac_obj(a_decoy_rev) if a_decoy_rev is not None else None
+            ),
+            "revision_delta": frac_obj(a_delta) if a_delta is not None else None,
+        }
+
     feedback_check: dict[str, Any] = {
         "status": fb_status,
         "pool": fb_pool_label,
@@ -591,6 +664,7 @@ def evaluate_k2(
         "min_required_delta": frac_obj(min_fb_delta),
         "informative_unseen_accuracy": frac_obj(info_acc) if info_acc is not None else None,
         "decoy_unseen_accuracy": frac_obj(decoy_acc) if decoy_acc is not None else None,
+        "per_arm": per_arm_fb,
     }
 
     # Sub-check 2: renamed_vocabulary_shift transfer
@@ -692,9 +766,21 @@ def evaluate_k3(
     ]
     isolation_status = "PASS" if not leaked_indices else "KILLED"
 
-    # Optional handoff survival gap check
+    # Optional handoff survival gap check (fail closed on partial tuples)
+    partial_handoff_indices = [
+        idx
+        for idx, r in enumerate(records, start=1)
+        if (
+            any(f in r for f in HANDOFF_TUPLE_FIELDS)
+            and not all(f in r for f in HANDOFF_TUPLE_FIELDS)
+        )
+        or (
+            "regime_shift_bounded" in r
+            and not all(f in r for f in HANDOFF_TUPLE_FIELDS)
+        )
+    ]
     handoff_recs = [
-        r for r in records if "handoff_strategy" in r and "handoff_survived" in r
+        r for r in records if all(f in r for f in HANDOFF_TUPLE_FIELDS)
     ]
     bounded_handoff = [
         r for r in handoff_recs if r.get("regime_shift_bounded", True)
@@ -702,9 +788,15 @@ def evaluate_k3(
     fh_recs = [r for r in bounded_handoff if r["handoff_strategy"] == "FollowableHarmony"]
     op_recs = [r for r in bounded_handoff if r["handoff_strategy"] == "OpaqueSuccess"]
 
-    if not handoff_recs:
-        handoff_status = "NOT_APPLICABLE_NO_HANDOFF_SURVIVAL_FIELDS"
+    if partial_handoff_indices:
+        handoff_status = "INVALID_PARTIAL_TUPLE"
         handoff_check: dict[str, Any] = {
+            "status": handoff_status,
+            "partial_record_indices": partial_handoff_indices,
+        }
+    elif not handoff_recs:
+        handoff_status = "NOT_APPLICABLE_NO_HANDOFF_SURVIVAL_FIELDS"
+        handoff_check = {
             "status": handoff_status,
             "handoff_records_count": 0,
         }
@@ -737,16 +829,28 @@ def evaluate_k3(
             }
 
     # Optional comma-sharing minimax bound check: (H + N - 1) // N
-    comma_recs = [
-        r
-        for r in records
-        if "comma_h" in r and "comma_n" in r and "max_voice_overload" in r
+    partial_comma_indices = [
+        idx
+        for idx, r in enumerate(records, start=1)
+        if (
+            any(f in r for f in COMMA_TUPLE_FIELDS)
+            and not all(f in r for f in COMMA_TUPLE_FIELDS)
+        )
+        or (
+            "balanced_sharing_feasible" in r
+            and not all(f in r for f in COMMA_TUPLE_FIELDS)
+        )
     ]
+    comma_recs = [
+        r for r in records if all(f in r for f in COMMA_TUPLE_FIELDS)
+    ]
+    feasible_comma_count = 0
     comma_violations: list[dict[str, Any]] = []
     max_overload_ratio: Fraction | None = None
     for idx, rec in enumerate(comma_recs, start=1):
         if not rec.get("balanced_sharing_feasible", True):
             continue
+        feasible_comma_count += 1
         h_val = rec["comma_h"]
         n_val = rec["comma_n"]
         overload = rec["max_voice_overload"]
@@ -767,8 +871,12 @@ def evaluate_k3(
                 }
             )
 
-    if not comma_recs:
+    if partial_comma_indices:
+        comma_status = "INVALID_PARTIAL_TUPLE"
+    elif not comma_recs:
         comma_status = "NOT_APPLICABLE_NO_COMMA_FIELDS"
+    elif feasible_comma_count == 0:
+        comma_status = "NOT_APPLICABLE"
     elif comma_violations:
         comma_status = "KILLED"
     else:
@@ -777,14 +885,22 @@ def evaluate_k3(
     comma_check: dict[str, Any] = {
         "status": comma_status,
         "comma_records_count": len(comma_recs),
+        "feasible_comma_records_count": feasible_comma_count,
         "violations_count": len(comma_violations),
         "violations": comma_violations,
         "max_overload_ratio_vs_minimax": (
             frac_obj(max_overload_ratio) if max_overload_ratio is not None else None
         ),
     }
+    if partial_comma_indices:
+        comma_check["partial_record_indices"] = partial_comma_indices
 
     if (
+        handoff_status == "INVALID_PARTIAL_TUPLE"
+        or comma_status == "INVALID_PARTIAL_TUPLE"
+    ):
+        overall = "INVALID_PARTIAL_TUPLE"
+    elif (
         isolation_status == "KILLED"
         or handoff_status == "KILLED"
         or comma_status == "KILLED"
@@ -1017,10 +1133,16 @@ def _make_record(
 def build_synthetic_passing_records() -> list[dict[str, Any]]:
     """Build in-memory synthetic records that satisfy K1, K2, and K3."""
     recs: list[dict[str, Any]] = []
-    # Primary diagnostic tasks: 8 paired tasks across treatment and control arms.
+    # Primary diagnostic tasks: 8 paired tasks across treatment and control arms,
+    # counterbalanced 50/50 across informative_example and agreement_region_decoy
+    # within each main arm so arm identity is not confounded with feedback_condition.
     for i in range(8):
         tid = f"P{i + 1:02d}"
         gen = f"G{i % 4}"
+        fb_cond = "informative_example" if i < 4 else "agreement_region_decoy"
+        fb_rev = i < 4
+        fb_num = 1 if i < 4 else 1
+        fb_den = 1 if i < 4 else 2
         recs.append(
             _make_record(
                 run_id=f"pass-a1-{tid}",
@@ -1028,10 +1150,10 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 task_id=tid,
                 split="primary",
                 diagnostic_probe_correct=True,
-                feedback_condition="informative_example",
-                post_answer_revised=True,
-                unseen_correct_num=1,
-                unseen_correct_den=1,
+                feedback_condition=fb_cond,
+                post_answer_revised=fb_rev,
+                unseen_correct_num=fb_num,
+                unseen_correct_den=fb_den,
                 handoff_generation=gen,
                 extra=(
                     {
@@ -1054,10 +1176,10 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 task_id=tid,
                 split="primary",
                 diagnostic_probe_correct=True,
-                feedback_condition="informative_example",
-                post_answer_revised=True,
-                unseen_correct_num=1,
-                unseen_correct_den=1,
+                feedback_condition=fb_cond,
+                post_answer_revised=fb_rev,
+                unseen_correct_num=fb_num,
+                unseen_correct_den=fb_den,
                 handoff_generation=gen,
             )
         )
@@ -1068,10 +1190,10 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 task_id=tid,
                 split="primary",
                 diagnostic_probe_correct=(i == 0),
-                feedback_condition="agreement_region_decoy",
-                post_answer_revised=False,
-                unseen_correct_num=1,
-                unseen_correct_den=2,
+                feedback_condition=fb_cond,
+                post_answer_revised=fb_rev,
+                unseen_correct_num=fb_num,
+                unseen_correct_den=fb_den,
                 handoff_generation=gen,
                 extra=(
                     {
@@ -1090,10 +1212,10 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 task_id=tid,
                 split="primary",
                 diagnostic_probe_correct=(i == 0),
-                feedback_condition="agreement_region_decoy",
-                post_answer_revised=False,
-                unseen_correct_num=1,
-                unseen_correct_den=2,
+                feedback_condition=fb_cond,
+                post_answer_revised=fb_rev,
+                unseen_correct_num=fb_num,
+                unseen_correct_den=fb_den,
                 handoff_generation=gen,
             )
         )

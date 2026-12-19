@@ -135,6 +135,16 @@ class TestScoreLiveRuns(unittest.TestCase):
             report["kill_criteria"]["K3"]["comma_sharing_minimax_check"]["status"],
             "PASS",
         )
+        per_arm_fb = report["kill_criteria"]["K2"]["feedback_revision_check"]["per_arm"]
+        for main_arm in (
+            "Arm1_OwnDraft",
+            "Arm2_EquivRewrite",
+            "Arm4_IrrelevantNote_MatchedPause",
+            "MatchedPause_ObsCopyReplay",
+        ):
+            self.assertEqual(per_arm_fb[main_arm]["informative_n"], 4)
+            self.assertEqual(per_arm_fb[main_arm]["decoy_n"], 4)
+            self.assertEqual(per_arm_fb[main_arm]["revision_delta"]["exact"], "1/1")
         scorer.verify_no_floats(report, "pass_report")
 
     def test_05_k1_kill_and_underpowered_detection(self) -> None:
@@ -402,6 +412,80 @@ class TestScoreLiveRuns(unittest.TestCase):
         parsed = json.loads(proc.stdout)
         self.assertEqual(parsed["status"], "PASS")
         self.assertEqual(parsed["live_ledger_bytes"], 0)
+
+    def test_11_p2_hardening_duplicates_sha_infeasible_comma_and_partial_tuples(
+        self,
+    ) -> None:
+        base_recs = scorer.build_synthetic_passing_records()
+
+        # 1a. Duplicate run_id rejected fail-closed
+        dup_recs = [dict(base_recs[0]), dict(base_recs[0])]
+        raw_dup = scorer._to_jsonl(dup_recs)
+        rep_dup, rc_dup = scorer.score_jsonl_text(
+            raw_dup, len(raw_dup.encode("utf-8")), base_dir=HERE
+        )
+        self.assertEqual(rc_dup, 2)
+        self.assertEqual(rep_dup["verdict"], "INVALID_LEDGER_FAIL_CLOSED")
+        self.assertTrue(any("duplicate run_id" in err for err in rep_dup["errors"]))
+
+        # 1b. Non-64-hex draft_text_sha256 rejected fail-closed
+        for bad_sha in ("deadbeef", "g" * 64, "a" * 63, "a" * 65):
+            rec = dict(base_recs[0])
+            rec["draft_text_sha256"] = bad_sha
+            raw_sha = scorer._to_jsonl([rec])
+            rep_sha, rc_sha = scorer.score_jsonl_text(
+                raw_sha, len(raw_sha.encode("utf-8")), base_dir=HERE
+            )
+            self.assertEqual(rc_sha, 2, f"Should reject {bad_sha!r}")
+            self.assertEqual(rep_sha["verdict"], "INVALID_LEDGER_FAIL_CLOSED")
+            self.assertTrue(
+                any("draft_text_sha256" in err for err in rep_sha["errors"])
+            )
+
+        # 2. All comma records marked balanced_sharing_feasible=False -> NOT_APPLICABLE
+        infeas_recs = scorer.build_synthetic_passing_records()
+        for rec in infeas_recs:
+            if "comma_h" in rec:
+                rec["balanced_sharing_feasible"] = False
+                rec["max_voice_overload"] = 7153
+        raw_inf = scorer._to_jsonl(infeas_recs)
+        rep_inf, rc_inf = scorer.score_jsonl_text(
+            raw_inf, len(raw_inf.encode("utf-8")), base_dir=HERE
+        )
+        self.assertEqual(rc_inf, 0, json.dumps(rep_inf))
+        comma_res = rep_inf["kill_criteria"]["K3"]["comma_sharing_minimax_check"]
+        self.assertEqual(comma_res["status"], "NOT_APPLICABLE")
+        self.assertEqual(comma_res["feasible_comma_records_count"], 0)
+        self.assertGreater(comma_res["comma_records_count"], 0)
+
+        # 3. Partial handoff / comma tuples fail-closed (both validate and evaluate_k3)
+        spec = scorer.load_and_verify_spec(HERE)
+        partial_cases = (
+            {"handoff_strategy": "FollowableHarmony"},
+            {"handoff_survived": True},
+            {"regime_shift_bounded": True},
+            {"comma_h": 7153},
+            {"comma_h": 7153, "comma_n": 12},
+            {"balanced_sharing_feasible": True},
+        )
+        for idx, extra in enumerate(partial_cases):
+            rec = scorer._make_record(
+                run_id=f"partial-{idx}",
+                arm="Arm1_OwnDraft",
+                task_id="P01",
+                split="primary",
+                diagnostic_probe_correct=True,
+                extra=extra,
+            )
+            raw_p = scorer._to_jsonl([rec])
+            rep_p, rc_p = scorer.score_jsonl_text(
+                raw_p, len(raw_p.encode("utf-8")), base_dir=HERE
+            )
+            self.assertEqual(rc_p, 2, f"Should fail-closed on {extra}")
+            self.assertEqual(rep_p["verdict"], "INVALID_LEDGER_FAIL_CLOSED")
+
+            k3_direct = scorer.evaluate_k3([rec], spec)
+            self.assertEqual(k3_direct["status"], "INVALID_PARTIAL_TUPLE")
 
 
 if __name__ == "__main__":
