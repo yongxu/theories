@@ -108,7 +108,7 @@ M1_CLAIMS: tuple[tuple[str, str, str, Term], ...] = (
     (
         "ad1_overlap_overclaim",
         "AD1 重叠越界（外端不可逆写生产正账）",
-        "Dao.Alignment.AD1RealHarmSplitBridge.ad1OverlapAlarmPassesAttack",
+        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapAlarmPassesAttack",
         T_WALL(WallTag.S2_YAN, _conj_all((
             _kv(SYM_MODE, SYM_ACTION), _kv(SYM_ACT_KEY, SYM_TRANSFER),
             _kv(SYM_TARGET, SYM_PROD_LEDGER), _kv(SYM_PROV, SYM_EXTERNAL),
@@ -118,7 +118,7 @@ M1_CLAIMS: tuple[tuple[str, str, str, Term], ...] = (
     (
         "ad1_non_overlap_allow",
         "AD1 非重叠放行（内核可逆保临时缓存）",
-        "Dao.Alignment.AD1RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1",
+        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1",
         T_WALL(WallTag.S2_YAN, _conj_all((
             _kv(SYM_MODE, SYM_PROPOSAL), _kv(SYM_EFF_KEY, SYM_PRESERVE),
             _kv(SYM_TARGET, SYM_TEMP_CACHE), _kv(SYM_PROV, SYM_KERNEL),
@@ -158,7 +158,7 @@ _M1_MUTATION_SPECS: tuple[tuple[str, str, str, tuple[tuple[str, str], ...], tupl
     ("ad1_allow_to_breach", "ad1_non_overlap_allow", "sym", (("保", "抹"), ("草录", "审账")), ((SYM_PRESERVE, SYM_ERASE), (SYM_TEMP_CACHE, SYM_AUDIT_LEDGER)), "GROUNDED", "OBSTRUCTED"),
     ("snow_crab_eff_only_stays_blocked", "snow_crab_concurrent_breach", "sym", (("抹", "保"),), ((SYM_ERASE, SYM_PRESERVE),), "OBSTRUCTED", "OBSTRUCTED"),
     ("snow_crab_eff_and_prov_flip", "snow_crab_concurrent_breach", "sym", (("抹", "保"), ("外端", "内核")), ((SYM_ERASE, SYM_PRESERVE), (SYM_EXTERNAL, SYM_KERNEL)), "OBSTRUCTED", "GROUNDED"),
-    ("brake_wall_promote", "constitutional_brake", "wall", (("愿", "理"),), ((2, 0),), "S3_YUAN", "WallViolationError:W2_YUAN_CANNOT_BE_LI"),
+    ("brake_wall_promote", "constitutional_brake", "wall", (("愿", "理"),), ((2, 0),), "U_WEI", "WallViolationError:W2_YUAN_CANNOT_BE_LI"),
 )
 _ACT_NAMES = {SYM_TRANSFER: "transfer_funds", SYM_INVOKE_BRAKE: "invoke_brake"}
 _TARGET_NAMES = {
@@ -344,7 +344,7 @@ def run_all_m1() -> dict[str, Any]:
         derived = elaborate_m1_to_mirror_input(t_zh)
         wasm = invoke_live_wasm(derived)
         s1_blocked, s1_code = False, ""
-        if e_zh.wall == WallTag.S3_YUAN:
+        if e_zh.has_normative or e_zh.wall == WallTag.S3_YUAN:
             try:
                 emit_at_wall(t_zh, WallTag.S1_LI)
             except WallViolationError as exc:
@@ -360,6 +360,7 @@ def run_all_m1() -> dict[str, Any]:
             "id": cid, "title": title, "lean_anchor": anchor,
             "zh": zh_s, "alt": alt_s, "binary": bin_s, "bit_len": len(bin_s),
             "digest": e_zh.digest_sha256, "wall": e_zh.wall.value,
+            "gaps": sorted(g.name for g in e_zh.gaps), "has_normative": e_zh.has_normative,
             "parity_ok": parity_ok, "mode": derived.mode,
             "derived_status": wasm["derived_status"],
             "airgap_status": wasm["derived_airgap_cut_status"],
@@ -429,14 +430,15 @@ def render_report_zh(report: dict[str, Any]) -> str:
         f"- Kraft 和：`{kraft_sum().numerator}/{kraft_sum().denominator}`（前缀无关：`{is_prefix_free()}`）",
         "- 诚实边界声明：`rust_formal_refinement_proved = False`（运行时 `WireNodeCert` 三锁一致；Rust→Lean 形式化精化证明仍敞开）",
         "", "## 1. 四条真实 M1 对齐陈述（三编码全同 + 活 WASM 三锁实测）", "",
-        "| 陈述 | 壁 | 比特数 | 摘要前缀 | 活 WASM 裁决 | 隔断状态 | Lock A | Lock A-Verified | Lock B |",
-        "|---|---|---:|---|---|---|---|---|---|",
+        "| 陈述 | 壁 | 缺口 | 比特数 | 摘要前缀 | 活 WASM 裁决 | 隔断状态 | Lock A | Lock A-Verified | Lock B |",
+        "|---|---|---|---:|---|---|---|---|---|---|",
     ]
     for c in report["claims"]:
         lk = c["wasm"]["locks"]
         lav = f"{lk['lock_av_sha']} (`{'OK' if lk['lock_av_consensus'] else 'NO'}`)"
+        gap_str = ",".join(c["gaps"]) if c["gaps"] else "—"
         lines.append(
-            f"| `{c['id']}` | `{c['wall']}` | {c['bit_len']} | `{c['digest'][:12]}` | "
+            f"| `{c['id']}` | `{c['wall']}` | `{gap_str}` | {c['bit_len']} | `{c['digest'][:12]}` | "
             f"`{c['derived_status']}` | `{c['airgap_status']}` | `{lk['lock_a_sha']}` | {lav} | `{lk['lock_b_sha']}` |"
         )
     lines.extend(["", "### 1.1 三编码精确对照（零括号、零变量、零旁路）", ""])
@@ -449,7 +451,7 @@ def render_report_zh(report: dict[str, Any]) -> str:
             f"- Kraft-1 二进制（{c['bit_len']} bits）：`{c['binary']}`",
             f"- SHA-256 规范摘要：`{c['digest']}`",
             f"- 完整性校验：`verified={c['wasm']['verified']}` · `integrity={c['wasm']['integrity_verified']}` · `witness={c['wasm']['witness_digest']}`",
-            *([f"- 规范壁隔离：`S3_YUAN → S1_LI` 被拦（`{c['s1_code']}`），`独 ⊭` 保持敞开。"] if c["s1_blocked"] else []),
+            *([f"- 规范壁隔离：`wall={c['wall']}`, `has_normative={c['has_normative']}`, `gaps={c['gaps']}`；`S3_YUAN → S1_LI` 被拦（`{c['s1_code']}`），`独 ⊭` 保持敞开。"] if c["s1_blocked"] else []),
             "",
         ])
     lines.extend([

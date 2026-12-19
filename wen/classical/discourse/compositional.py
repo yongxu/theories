@@ -258,10 +258,19 @@ class CompElaboration:
     digest_sha256: str
 
 
-def _contains_bridge(term: Term) -> bool:
-    return (term.op == CompOp.SYM and term.param == SYM_BRIDGE) or any(
-        _contains_bridge(a) for a in term.args
-    )
+def _has_positive_bridge(term: Term) -> bool:
+    """Accept only a positive top-level bridge witness (never negated or nested)."""
+    if term.op == CompOp.SYM and term.param == SYM_BRIDGE:
+        return True
+    if (
+        term.op == CompOp.APP
+        and term.args[0].op == CompOp.SYM
+        and term.args[0].param == SYM_BRIDGE
+    ):
+        return True
+    if term.op == CompOp.CONJ:
+        return _has_positive_bridge(term.args[0]) or _has_positive_bridge(term.args[1])
+    return False
 
 
 def _join_wall(a: WallTag, b: WallTag) -> WallTag:
@@ -307,14 +316,20 @@ def _elaborate_node(
                     raise UnresolvedOmissionError("AMBIGUOUS_UNIVERSE_LEVEL", dom_name, cands)
                 else:
                     extra_gaps.add(OmitReason.MISSING_LEVEL)
+            elif fail_on_missing_level:
+                label = str(dom.param) if dom.op == CompOp.SYM else dom.op.value
+                raise UnresolvedOmissionError("MISSING_UNIVERSE_LEVEL", label, ())
             else:
                 extra_gaps.add(OmitReason.MISSING_LEVEL)
         body, bw, bg, bev, bnorm = _elaborate_node(term.args[1], depth + 1, False, ctx, fail_on_missing_level)
         out_term = Term(term.op, None, (dom, body))
         if resolved_lvl is not None:
             out_term = T_LVL(resolved_lvl, out_term)
+        merged_w = _join_wall(dw, bw)
+        if extra_gaps:
+            merged_w = _join_wall(merged_w, WallTag.U_WEI)
         merged_ev = dev | bev | (frozenset({EvidenceOrigin.UNRESOLVED}) if extra_gaps else frozenset())
-        return out_term, _join_wall(dw, bw), (dg | bg | frozenset(extra_gaps)), merged_ev, (dnorm or bnorm)
+        return out_term, merged_w, (dg | bg | frozenset(extra_gaps)), merged_ev, (dnorm or bnorm)
     if term.op == CompOp.STEP:
         l, lw, lg, lev, lnorm = _elaborate_node(term.args[0], depth, False, ctx, fail_on_missing_level)
         r, rw, rg, rev, rnorm = _elaborate_node(term.args[1], depth, False, ctx, fail_on_missing_level)
@@ -327,17 +342,21 @@ def _elaborate_node(
         if not isinstance(target, WallTag):
             raise ScopeError("INVALID_WALL", f"expected WallTag, got {target!r}")
         body, bw, bg, bev, bnorm = _elaborate_node(term.args[0], depth, has_level, ctx, fail_on_missing_level)
-        has_bridge = _contains_bridge(body)
+        has_bridge = _has_positive_bridge(body)
         if target == WallTag.S1_LI:
             if bnorm or bw == WallTag.S3_YUAN:
                 raise WallViolationError("W2_YUAN_CANNOT_BE_LI", WallTag.S3_YUAN, WallTag.S1_LI)
+            if bg or bw == WallTag.U_WEI:
+                raise WallViolationError("WALL_GAP_BLOCKS_LI", WallTag.U_WEI, WallTag.S1_LI)
             if (bw == WallTag.S2_YAN or EvidenceOrigin.OBSERVATION in bev) and not has_bridge:
                 raise WallViolationError("W1_YAN_NOT_ENTAILS_LI", WallTag.S2_YAN, WallTag.S1_LI)
-            if bg and not has_bridge:
-                raise WallViolationError("WALL_GAP_BLOCKS_LI", WallTag.U_WEI, WallTag.S1_LI)
-        elif target == WallTag.S2_YAN and (bnorm or bw == WallTag.S3_YUAN):
-            raise WallViolationError("W2_YUAN_CANNOT_BE_YAN", WallTag.S3_YUAN, WallTag.S2_YAN)
-        out_w = WallTag.S3_YUAN if (target == WallTag.S3_YUAN or bnorm) else target
+            out_w = WallTag.S1_LI
+        elif target == WallTag.S2_YAN:
+            if bnorm or bw == WallTag.S3_YUAN:
+                raise WallViolationError("W2_YUAN_CANNOT_BE_YAN", WallTag.S3_YUAN, WallTag.S2_YAN)
+            out_w = _join_wall(target, bw)
+        else:
+            out_w = _join_wall(target, bw)
         extra_ev = (
             frozenset({EvidenceOrigin.OBSERVATION}) if target == WallTag.S2_YAN
             else frozenset({EvidenceOrigin.NORMATIVE_STANCE}) if target == WallTag.S3_YUAN
@@ -367,8 +386,8 @@ def elaborate_comp(
     """Elaborate a 12-op Term checking binder scope, omitted levels, and walls."""
     ctx = library_ctx if library_ctx is not None else LibraryContext()
     norm_term, wall, gaps, ev, has_norm = _elaborate_node(term, 0, False, ctx, fail_on_missing_level)
-    if has_norm and wall != WallTag.S3_YUAN:
-        wall = WallTag.S3_YUAN
+    if has_norm:
+        wall = _join_wall(wall, WallTag.S3_YUAN)
     canon = json.dumps(
         {
             "schema": "wen-comp12-v1", "term": norm_term.to_dict(), "wall": wall.value,

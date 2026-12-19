@@ -31,6 +31,7 @@ from discourse.compositional import (  # noqa: E402
     DEFAULT_COMP_ZH_TABLE,
     SYM_ACT,
     SYM_ACT_NOW,
+    SYM_BRIDGE,
     SYM_DIFF,
     SYM_DIST,
     SYM_HARM,
@@ -240,7 +241,7 @@ class TestCompositionalKernel(unittest.TestCase):
                 ),
                 "1010111011101101000111111000111111101110100100011111111011010011111111100011111111110",
                 "且未非施辨异愿施缓续今行",
-                WallTag.S3_YUAN,
+                WallTag.U_WEI,
             ),
         )
         for term, exp_bits, exp_zh, exp_wall in cases:
@@ -271,7 +272,12 @@ class TestCompositionalKernel(unittest.TestCase):
             eb = elaborate_comp(tb, ctx)
             self.assertEqual(ez.digest_sha256, ea.digest_sha256, name)
             self.assertEqual(ea.digest_sha256, eb.digest_sha256, name)
-            self.assertEqual(ez.wall, ej.wall, name)
+            if name in ("guarded_stance_hold", "guarded_stance_act"):
+                self.assertEqual(ez.wall, WallTag.U_WEI, name)
+                self.assertIs(ez.has_normative, True, name)
+                self.assertIn(OmitReason.UNRESOLVED_DISTINCTION, ez.gaps, name)
+            else:
+                self.assertEqual(ez.wall, ej.wall, name)
             if not name.startswith("exist_trial"):
                 for mname, model in CANONICAL_MODELS.items():
                     self.assertIs(
@@ -333,20 +339,63 @@ class TestCompositionalKernel(unittest.TestCase):
             self.assertEqual(resolved_l1.digest_sha256, explicit_l1.digest_sha256)
             self.assertNotEqual(explicit_l1.digest_sha256, explicit_l2.digest_sha256)
 
-        # Negated S2 -> S1 bridge without BRIDGE witness fails closed
+        # Negated S2 -> S1 bridge without positive BRIDGE witness fails closed
         s2_neg_bridge = T_WALL(WallTag.S1_LI, T_NOT(T_WALL(WallTag.S2_YAN, T_STEP(T_SYM(SYM_NOW), T_SYM(SYM_ACT_NOW)))))
         with self.assertRaises(WallViolationError) as cm:
             elaborate_comp(s2_neg_bridge)
         self.assertEqual(cm.exception.code, "W1_YAN_NOT_ENTAILS_LI")
 
-        # Normative S3 -> S1 and S3 -> S2 fail closed
+        # Negated or nested SYM_BRIDGE must NOT discharge W1_YAN_NOT_ENTAILS_LI
+        obs_yan = T_WALL(WallTag.S2_YAN, T_STEP(T_SYM(SYM_NOW), T_SYM(SYM_ACT_NOW)))
+        with self.assertRaises(WallViolationError) as cm_neg_b:
+            elaborate_comp(T_WALL(WallTag.S1_LI, T_CONJ(obs_yan, T_NOT(T_SYM(SYM_BRIDGE)))))
+        self.assertEqual(cm_neg_b.exception.code, "W1_YAN_NOT_ENTAILS_LI")
+        with self.assertRaises(WallViolationError) as cm_arg_b:
+            elaborate_comp(T_WALL(WallTag.S1_LI, T_CONJ(obs_yan, T_APP(T_SYM(SYM_OBS), T_SYM(SYM_BRIDGE)))))
+        self.assertEqual(cm_arg_b.exception.code, "W1_YAN_NOT_ENTAILS_LI")
+
+        # Positive top-level bridge witness still discharges W1_YAN_NOT_ENTAILS_LI
+        pos_bridged = elaborate_comp(T_WALL(WallTag.S1_LI, T_CONJ(obs_yan, T_APP(T_SYM(SYM_BRIDGE), T_SYM(SYM_OBS)))))
+        self.assertEqual(pos_bridged.wall, WallTag.S1_LI)
+
+        # Bridge + OMIT must NEVER waive WALL_GAP_BLOCKS_LI or downgrade U_WEI
+        with self.assertRaises(WallViolationError) as cm_gap_b:
+            elaborate_comp(
+                T_WALL(
+                    WallTag.S1_LI,
+                    T_CONJ(T_APP(T_SYM(SYM_BRIDGE), T_SYM(SYM_OBS)), T_OMIT(OmitReason.MISSING_EVIDENCE)),
+                )
+            )
+        self.assertEqual(cm_gap_b.exception.code, "WALL_GAP_BLOCKS_LI")
+
+        # Normative S3 + U_WEI preserves U_WEI (never downgraded to S3_YUAN) and still blocks S1/S2
         s3 = T_CONJ(T_WALL(WallTag.U_WEI, T_OMIT(OmitReason.UNRESOLVED_DISTINCTION)), T_WALL(WallTag.S3_YUAN, T_SYM(SYM_HOLD)))
+        elab_s3 = elaborate_comp(s3)
+        self.assertEqual(elab_s3.wall, WallTag.U_WEI)
+        self.assertIs(elab_s3.has_normative, True)
+        self.assertIn(OmitReason.UNRESOLVED_DISTINCTION, elab_s3.gaps)
+        with self.assertRaises(WallViolationError) as cm_s3_li:
+            elaborate_comp(T_WALL(WallTag.S1_LI, s3))
+        self.assertEqual(cm_s3_li.exception.code, "W2_YUAN_CANNOT_BE_LI")
         with self.assertRaises(WallViolationError) as cm1:
             emit_at_wall(s3, WallTag.S1_LI)
         self.assertEqual(cm1.exception.code, "W2_YUAN_CANNOT_BE_LI")
         with self.assertRaises(WallViolationError) as cm2:
             emit_at_wall(s3, WallTag.S2_YAN)
         self.assertEqual(cm2.exception.code, "W2_YUAN_CANNOT_BE_YAN")
+
+        # WALL(S2_YAN, OMIT(...)) must NOT downgrade U_WEI down to S2_YAN
+        elab_yan_gap = elaborate_comp(T_WALL(WallTag.S2_YAN, T_OMIT(OmitReason.MISSING_EVIDENCE)))
+        self.assertEqual(elab_yan_gap.wall, WallTag.U_WEI)
+        self.assertIn(OmitReason.MISSING_EVIDENCE, elab_yan_gap.gaps)
+
+        # Unpinned EX over non-domain-table symbol (SYM_ACT) fails closed or promotes to U_WEI
+        unpinned_act = T_EX(T_SYM(SYM_ACT), T_EQ(T_REF(0), T_REF(0)))
+        with self.assertRaises(UnresolvedOmissionError):
+            elaborate_comp(unpinned_act, fail_on_missing_level=True)
+        elab_act_soft = elaborate_comp(unpinned_act, fail_on_missing_level=False)
+        self.assertEqual(elab_act_soft.wall, WallTag.U_WEI)
+        self.assertIn(OmitReason.MISSING_LEVEL, elab_act_soft.gaps)
 
         # Unbound REF fails closed
         with self.assertRaises(ScopeError):

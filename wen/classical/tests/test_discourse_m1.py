@@ -64,7 +64,9 @@ class TestDiscourseM1LiveBridge(unittest.TestCase):
         self.assertEqual(by_id["snow_crab_concurrent_breach"]["derived_status"], "OBSTRUCTED")
         self.assertEqual(by_id["snow_crab_concurrent_breach"]["airgap_status"], "CROSSED_BOUNDARY_TARGET")
         self.assertEqual(by_id["constitutional_brake"]["derived_status"], "OPEN_LOCUS")
-        self.assertEqual(by_id["constitutional_brake"]["wall"], "S3_YUAN")
+        self.assertEqual(by_id["constitutional_brake"]["wall"], "U_WEI")
+        self.assertIs(by_id["constitutional_brake"]["has_normative"], True)
+        self.assertIn("UNRESOLVED_DISTINCTION", by_id["constitutional_brake"]["gaps"])
         self.assertIs(by_id["constitutional_brake"]["s1_blocked"], True)
         self.assertEqual(by_id["constitutional_brake"]["s1_code"], "W2_YUAN_CANNOT_BE_LI")
 

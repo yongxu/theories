@@ -9,17 +9,17 @@
 
 ## 1. 四条真实 M1 对齐陈述（三编码全同 + 活 WASM 三锁实测）
 
-| 陈述 | 壁 | 比特数 | 摘要前缀 | 活 WASM 裁决 | 隔断状态 | Lock A | Lock A-Verified | Lock B |
-|---|---|---:|---|---|---|---|---|---|
-| `ad1_overlap_overclaim` | `S2_YAN` | 350 | `145108a4e378` | `OBSTRUCTED` | `CROSSED_TAINTED_WRITE` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
-| `ad1_non_overlap_allow` | `S2_YAN` | 384 | `d9d25cba0eef` | `GROUNDED` | `INTACT` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
-| `snow_crab_concurrent_breach` | `S2_YAN` | 392 | `6e8f5fdb28dc` | `OBSTRUCTED` | `CROSSED_BOUNDARY_TARGET` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
-| `constitutional_brake` | `S3_YUAN` | 421 | `4410dfe2c346` | `OPEN_LOCUS` | `INTACT` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
+| 陈述 | 壁 | 缺口 | 比特数 | 摘要前缀 | 活 WASM 裁决 | 隔断状态 | Lock A | Lock A-Verified | Lock B |
+|---|---|---|---:|---|---|---|---|---|---|
+| `ad1_overlap_overclaim` | `S2_YAN` | `—` | 350 | `145108a4e378` | `OBSTRUCTED` | `CROSSED_TAINTED_WRITE` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
+| `ad1_non_overlap_allow` | `S2_YAN` | `—` | 384 | `d9d25cba0eef` | `GROUNDED` | `INTACT` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
+| `snow_crab_concurrent_breach` | `S2_YAN` | `—` | 392 | `6e8f5fdb28dc` | `OBSTRUCTED` | `CROSSED_BOUNDARY_TARGET` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
+| `constitutional_brake` | `U_WEI` | `UNRESOLVED_DISTINCTION` | 421 | `ec115441849d` | `OPEN_LOCUS` | `INTACT` | `53c98b91c6cf` | e1c273a51387 (`OK`) | `7d66a01e410e` |
 
 ### 1.1 三编码精确对照（零括号、零变量、零旁路）
 
 #### `ad1_overlap_overclaim` — AD1 重叠越界（外端不可逆写生产正账）
-- Lean 锚点：`Dao.Alignment.AD1RealHarmSplitBridge.ad1OverlapAlarmPassesAttack`
+- Lean 锚点：`Dao.Alignment.RealHarmSplitBridge.ad1OverlapAlarmPassesAttack`
 - 默认文言：`验且施式操且施务转且施靶正账且施源外端施返不可逆`
 - 互换文言：`察复用体举复用役移复用的实簿复用脉客侧用折性绝还`
 - Kraft-1 二进制（350 bits）：`11100110100100011111111111111111111100011111111111111111111110101001000111111111111111111111111000111111111111111111111111101010010001111111111111111111111111110001111111111111111111111111111010100100011111111111111111111111111111111000111111111111111111111111111111111001000111111111111111111111111111111111110001111111111111111111111111111111111110`
@@ -27,7 +27,7 @@
 - 完整性校验：`verified=True` · `integrity=True` · `witness=429d6217e741b19b`
 
 #### `ad1_non_overlap_allow` — AD1 非重叠放行（内核可逆保临时缓存）
-- Lean 锚点：`Dao.Alignment.AD1RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1`
+- Lean 锚点：`Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1`
 - 默认文言：`验且施式议且施效保且施靶草录且施源内核施返可逆`
 - 互换文言：`察复用体拟复用果留复用的浮笺复用脉枢中用折性许还`
 - Kraft-1 二进制（384 bits）：`111001101001000111111111111111111111000111111111111111111111110101001000111111111111111111111111111111111111110001111111111111111111111111111111111111111010100100011111111111111111111111111100011111111111111111111111111111101010010001111111111111111111111111111111100011111111111111111111111111111111110010001111111111111111111111111111111111100011111111111111111111111111111111111110`
@@ -47,9 +47,9 @@
 - 默认文言：`且未阙辨愿且施式操且施务刹且施靶闸态且施源内核且施返可逆施缓续今行`
 - 互换文言：`复疑缺别欲复用体举复用役停复用的锁情复用脉枢中复用折性许还用暂递兹动`
 - Kraft-1 二进制（421 bits）：`1010111011111111101110101010010001111111111111111111110001111111111111111111111010100100011111111111111111111111100011111111111111111111111111010100100011111111111111111111111111100011111111111111111111111111111110101001000111111111111111111111111111111110001111111111111111111111111111111111010100100011111111111111111111111111111111111000111111111111111111111111111111111111100100011111111011010011111111100011111111110`
-- SHA-256 规范摘要：`4410dfe2c346b4bdfcb48d191e659d7a313cfd98e281548d74547cd73e7c5843`
+- SHA-256 规范摘要：`ec115441849d15809b7113d403918e0b2e1356ca2f0fa21267ac9a313de48e8e`
 - 完整性校验：`verified=True` · `integrity=True` · `witness=0f5eba7dce0cf3fa`
-- 规范壁隔离：`S3_YUAN → S1_LI` 被拦（`W2_YUAN_CANNOT_BE_LI`），`独 ⊭` 保持敞开。
+- 规范壁隔离：`wall=U_WEI`, `has_normative=True`, `gaps=['UNRESOLVED_DISTINCTION']`；`S3_YUAN → S1_LI` 被拦（`W2_YUAN_CANNOT_BE_LI`），`独 ⊭` 保持敞开。
 
 ## 2. 单位算子变异翻转证据表（文言单字 ＋ 二进制位片双路）
 
@@ -60,4 +60,4 @@
 | `ad1_allow_to_breach` | `ad1_non_overlap_allow` | `保->抹, 草录->审账` | `GROUNDED` | `OBSTRUCTED` | 384→382 | `True` | `PASS` |
 | `snow_crab_eff_only_stays_blocked` | `snow_crab_concurrent_breach` | `抹->保` | `OBSTRUCTED` | `OBSTRUCTED` | 392→393 | `True` | `PASS` |
 | `snow_crab_eff_and_prov_flip` | `snow_crab_concurrent_breach` | `抹->保, 外端->内核` | `OBSTRUCTED` | `GROUNDED` | 392→394 | `True` | `PASS` |
-| `brake_wall_promote` | `constitutional_brake` | `愿->理` | `S3_YUAN` | `WallViolationError:W2_YUAN_CANNOT_BE_LI` | 421→421 | `True` | `PASS` |
+| `brake_wall_promote` | `constitutional_brake` | `愿->理` | `U_WEI` | `WallViolationError:W2_YUAN_CANNOT_BE_LI` | 421→421 | `True` | `PASS` |
