@@ -73,15 +73,12 @@ class TestHygieneInvariants(unittest.TestCase):
             DISCOURSE_DIR / "compositional.py",
             DISCOURSE_DIR / "codecs" / "__init__.py",
             DISCOURSE_DIR / "codecs" / "protocol.py",
-            DISCOURSE_DIR / "codecs" / "binary_codec.py",
         }
         lexicon_only_cjk_files = {
-            DISCOURSE_DIR / "codecs" / "classical_zh_codec.py",
             DISCOURSE_DIR / "codecs" / "comp_zh_codec.py",
             DISCOURSE_DIR / "codecs" / "idiomatic_zh_codec.py",
         }
         report_generators = {
-            DISCOURSE_DIR / "experiment_m0.py",
             DISCOURSE_DIR / "m1_live_bridge.py",
             DISCOURSE_DIR / "idiomatic_parity.py",
         }
@@ -585,18 +582,24 @@ class TestCodecProtocol(unittest.TestCase):
         self.assertFalse(result.checks["wall_checks"])
 
     def test_slot_group_partitioning_and_always_run_describe_slots(self) -> None:
-        from discourse.codecs.classical_zh_codec import (
-            ALT_SWAPPED_LEXICON,
-            DEFAULT_ZH_LEXICON,
-            ClassicalZhCodec,
-        )
+        class _CrossGroupReuseCodec(_ReferenceCodec):
+            name = "cross-group-reuse"
 
-        # Default check_codec_consistency (no extra_slot_checks) must pass on both
-        # ClassicalZhCodec lexicons despite cross-group reuse of the numeral/one glyph.
-        for lex in (DEFAULT_ZH_LEXICON, ALT_SWAPPED_LEXICON):
-            res = check_codec_consistency(ClassicalZhCodec(lex), tuple(M0_SAMPLE_STREAMS.values()))
-            self.assertTrue(res.ok, f"{lex.name}: {res.errors}")
-            self.assertTrue(res.checks["slot_checks"])
+            def describe_slots(self) -> dict[str, str]:  # type: ignore[override]
+                return {
+                    "scalar.one_marker": "X",
+                    "other.numeral_marker": "X",
+                    "op.distinct": "Y",
+                }
+
+        # Default check_codec_consistency (no extra_slot_checks) must allow identical
+        # surface markers when they belong to distinct slot groups.
+        cross_res = check_codec_consistency(
+            _CrossGroupReuseCodec(),
+            tuple(M0_SAMPLE_STREAMS.values()),
+        )
+        self.assertTrue(cross_res.ok, cross_res.errors)
+        self.assertTrue(cross_res.checks["slot_checks"])
 
         class _SameGroupCollisionCodec(_ReferenceCodec):
             name = "same-group-collision"

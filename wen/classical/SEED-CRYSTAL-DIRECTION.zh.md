@@ -1,14 +1,14 @@
 # 零副本立核与理／文／字三层共生：方向锚点与极简优雅设计
 
-> **状态：M1 首批主干已落地并完成图谱 `L4_meta_index` 登记（基于 `main` 的 `40d8d46b9d` + `18289fbd42`；原蓝图起草于 `dd9d83bdb4`）。**
-> 本稿固化 Ren 拍板的大方向，并记录已落地的第 0/1/2 层最小闭环与 M2 待退役清单：
+> **状态：M1 主干已落地，M2 旧栈退役已完成（基于 `main` 的 `f180a85a51`；原蓝图起草于 `dd9d83bdb4`）。**
+> 本稿固化 Ren 拍板的大方向，并记录已落地的第 0/1/2 层最小闭环与 M2 退役结果：
 > - [`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean)（`146` LOC，6 个既有原语零副本再导出，`#[]` 零公理；图谱登记 `D-CORE-091` / `L4-007` `L4_meta_index`）
 > - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../formal/Dao/Alignment/BasisPullbacks.lean)（`298` LOC，5 条非平凡 Pullback + 6 项构造性独立性见证，`#[]` 零公理；图谱登记 `D-ALN-055` / `L4-008` `L4_meta_index`）
-> - [`wen/classical/discourse/compositional.py`](discourse/compositional.py)（`622` LOC，12 算子 Kraft-1 组合内核，0 汉字，60 个随机 `|S|≥3, |A|≥3` 有限模型校验）
-> - [`wen/classical/discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py)（`228` LOC，默认与零重叠替换字表双射编解码器）
-> - [`wen/classical/discourse/m1_live_bridge.py`](discourse/m1_live_bridge.py)（`498` LOC，零 `; @bridge` 旁路，直连三锁 WASM 并通过 6/6 双路径操作字/比特变异翻转校验；`rust_formal_refinement_proved = False`）
-> - [`wen/classical/discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md)（`63` LOC，字节级确定性报告）
-> - Step-1 旧文件（`compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`keyword_bindings.json`、`examples/*.wenc`）目前**仅因 `wen/atlas/` Tab 6 仍读取 `keyword_bindings.json` 而暂留**，排入 M2 迁移与退役；`rust_formal_refinement_proved = False`。
+> - [`wen/classical/discourse/compositional.py`](discourse/compositional.py)（12 算子 Kraft-1 组合内核，0 汉字，60 个随机 `|S|≥3, |A|≥3` 有限模型校验）
+> - [`wen/classical/discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py) 与 [`wen/classical/discourse/codecs/idiomatic_zh_codec.py`](discourse/codecs/idiomatic_zh_codec.py)（默认/零重叠替换字表与参数化自然宏构式双射编解码器）
+> - [`wen/classical/discourse/m1_live_bridge.py`](discourse/m1_live_bridge.py)（零 `; @bridge` 旁路，直连三锁 WASM 并通过 6/6 双路径操作字/比特变异翻转校验；`rust_formal_refinement_proved = False`）
+> - [`wen/classical/discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md) 与 [`wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md`](discourse/IDIOMATIC_COMPARISON.zh.md)（字节级确定性报告）
+> - Step-1 旧栈（14 个文件：`compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`keyword_bindings.json`、`grammar.ebnf`、`ast_schema.json`、`STYLE_COMPARISON.zh.md`、`examples/*.wenc` 及旧单测）与被取代的 M0 句级枚举文件（7 个文件：`experiment_m0.py`、`M0_PROOF_OF_LIFE.zh.md`、`classical_zh_codec.py`、`binary_codec.py` 及 3 个旧单测）已在 M2 退役；`rust_formal_refinement_proved = False`。
 
 ---
 
@@ -68,7 +68,7 @@
 
 ### 2.3 反 `Blueprint-v6` 硬锁与反平庸门禁（`elegance-redteam`）
 
-> **当前落地进展（M1 已收口，M2 待退役）**：第 1 层 12 算子真组合内核（`compositional.py` + `comp_zh_codec.py`）与零旁路活核桥接器（`m1_live_bridge.py`）已在 `18289fbd42` 落地，消除新路径中的句级枚举与 `; @bridge` 旁路。M0 历史对照脚本（`binary_codec.py` / `semantics.py` / `experiment_m0.py`）仍保留以维持回归对照；Step-1 机械皮文件（`compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`keyword_bindings.json`、`examples/*.wenc`）因 `wen/atlas/` Tab 6 仍加载 `keyword_bindings.json` 而**暂留**，排入 M2 迁移与退役。
+> **当前落地进展（M1 已收口，M2 旧栈已退役）**：第 1 层 12 算子真组合内核（`compositional.py` + `comp_zh_codec.py` + `idiomatic_zh_codec.py`）与零旁路活核桥接器（`m1_live_bridge.py`）已消除 `; @bridge` 旁路与句级枚举。Step-1 机械皮文件（14 个）及被取代的 M0 句级枚举文件（7 个：`experiment_m0.py`、`M0_PROOF_OF_LIFE.zh.md`、`classical_zh_codec.py`、`binary_codec.py` 及 3 个旧单测）均已在 M2 退役；`semantics.py` / `articulation.py` / `codecs/protocol.py` 保留作共享语义与协议基座。
 
 1. **五道结构硬锁**：
    - 零新根目录、零 `docs/design/` 影子 `.lean` 森林（仅 `formal/Dao/Core/Basis.lean` 单个零副本门面）；
@@ -87,7 +87,7 @@
 
 | 阶段 | 交付范围 | 体积上限 / 预算 | 硬证伪与停机线 |
 |---|---|---|---|
-| **M0（收口真组合演算）** | `formal/Dao/Core/Basis.lean` + 替换 [`discourse/`](discourse/M0_PROOF_OF_LIFE.zh.md) 中的句级枚举为 §2.2 的 12 算子组合内核 + 6 条证伪线（换字不变、量词不坍缩、真理解、诚实省略含缺阶反例、四壁不漏、人类可读） | `Basis.lean` ≤ 150 LOC；`discourse/` 运行时 ≤ 1,500 LOC；`experiment_m0.py` ≤ 350 LOC；测试 ≤ 600 LOC | `discourse/` > 2,000 LOC、仍留句级枚举操作码、或任一证伪线失败即停 |
+| **M0（收口真组合演算）** | `formal/Dao/Core/Basis.lean` + 以 §2.2 的 12 算子组合内核（[`M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md) / [`IDIOMATIC_COMPARISON.zh.md`](discourse/IDIOMATIC_COMPARISON.zh.md)）取代句级枚举 + 6 条证伪线（换字不变、量词不坍缩、真理解、诚实省略含缺阶反例、四壁不漏、人类可读） | `Basis.lean` ≤ 150 LOC；`discourse/` 运行时 ≤ 1,500 LOC；`experiment_m0.py` ≤ 350 LOC；测试 ≤ 600 LOC | `discourse/` > 2,000 LOC、仍留句级枚举操作码、或任一证伪线失败即停 |
 | **M1（反向收编 ＋ 活核直连）** | 5 条真实 Pullback（`AD1`、`LandedCatch`、雪蟹、`BrakeReview`、`MacroUnit`），无 `; @bridge` 旁路直连活核；`wen/atlas/` 维持只读出处 | 每条 Pullback 5–20 LOC（硬顶 30 LOC） | 超 30 LOC 说明 `Basis` 未抽透，回修 `Basis` 或停手 |
 | **M2（清债退役 ＋ 真人盲测）** | 清理 Step-1 机械皮与 `; @bridge` 栈；10 条未见陈述（混 3 条陷阱）真人盲测；阶段末统一核查 `citations.json` 行号漂移与 `Core.lean` `#guard_msgs` | **净删 ≥ 4,500 LOC**：退役 `compiler.py`、`verdict_bridge.py`、`wenz_codec.py`、`grammar.ebnf`、`ast_schema.json`、`keyword_bindings.json`、`STYLE_COMPARISON.zh.md`、`examples/*.wenc` 及旧单测（仅留精简 `discourse/`、薄 `README.md` 与 ≤150 LOC 活核桥接器） | 若自然文言未提升压缩率或未能帮 Ren 更快抓出暗藏漏洞，降级为只读美化器 |
 
