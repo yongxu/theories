@@ -2047,6 +2047,37 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine
 
+-- `Dao.Core.Basis` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.Basis.restrictedSplitOfPrefixSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.restrictedSplitOfPrefixSplit
+
+/-- info: 'Dao.Core.Basis.restrictedSplitRefutesClosedCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.restrictedSplitRefutesClosedCert
+
+/-- info: 'Dao.Core.Basis.restrictedSplitPassesBad' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.restrictedSplitPassesBad
+
+/-- info: 'Dao.Core.Basis.splitAtIffJointKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.splitAtIffJointKernel
+
+/-- info: 'Dao.Core.Basis.splitAtSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.splitAtSound
+
+/-- info: 'Dao.Core.Basis.splitAtExactIffClosed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.splitAtExactIffClosed
+
+/-- info: 'Dao.Core.Basis.closedStepReaches' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.closedStepReaches
+
+/-- info: 'Dao.Core.Basis.orderedScaleCancel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.orderedScaleCancel
+
+/-- info: 'Dao.Core.Basis.paramIndepWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.paramIndepWall
+
+/-- info: 'Dao.Core.Basis.macroAtlasGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Basis.macroAtlasGlue
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -2868,6 +2899,40 @@ info: 'Dao.Analysis.ProbAdaptiveSync.probAdaptiveBeatsBroadcastWitness' depends 
 
 /-- info: 'Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge
+
+-- `Dao.Alignment.BasisPullbacks` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
+/-- info: 'Dao.Alignment.BasisPullbacks.ad1OverlapPullback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.ad1OverlapPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.landedCatchPullback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.landedCatchPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.snowCrabConcurrentPullback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.snowCrabConcurrentPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.brakeReviewPullback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.brakeReviewPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.macroUnitPullback' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.macroUnitPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.processGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.processGeneratorWitness
+
+/-- info: 'Dao.Alignment.BasisPullbacks.closedGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.closedGeneratorWitness
+
+/-- info: 'Dao.Alignment.BasisPullbacks.gfpGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.gfpGeneratorWitness
+
+/-- info: 'Dao.Alignment.BasisPullbacks.lfpGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.lfpGeneratorWitness
+
+/-- info: 'Dao.Alignment.BasisPullbacks.orderedScaleGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.orderedScaleGeneratorWitness
+
+/-- info: 'Dao.Alignment.BasisPullbacks.horizonAtlasGeneratorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.horizonAtlasGeneratorWitness
 
 -- `Dao.Alignment.RealHarmSplitBridge` (strict `#[]` zero-axiom, zero `.injEq` `propext`)
 /-- info: 'Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1' does not depend on any axioms -/
@@ -4019,6 +4084,7 @@ run_cmd do
     `Dao.Core.NumberArithmetic,
     `Dao.Core.ModalFixpoint,
     `Dao.Core.CounterMachine,
+    `Dao.Core.Basis,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -4083,7 +4149,8 @@ run_cmd do
     `Dao.Alignment.VerifiedVerdictWasm,
     `Dao.Alignment.DistinctionGenesis,
     `Dao.Alignment.FollowableHarmony,
-    `Dao.Alignment.UnitFormation
+    `Dao.Alignment.UnitFormation,
+    `Dao.Alignment.BasisPullbacks
   ]
   let modNames := env.header.moduleNames
   for m in expectedModules do
@@ -4118,7 +4185,8 @@ run_cmd do
     "Dao.Alignment.VerifiedVerdictWasm",
     "Dao.Alignment.DistinctionGenesis",
     "Dao.Alignment.FollowableHarmony",
-    "Dao.Alignment.UnitFormation"
+    "Dao.Alignment.UnitFormation",
+    "Dao.Alignment.BasisPullbacks"
   ]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
@@ -4241,6 +4309,7 @@ run_cmd do
     `Dao.Core.NumberArithmetic,
     `Dao.Core.ModalFixpoint,
     `Dao.Core.CounterMachine,
+    `Dao.Core.Basis,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance,
     `Dao.Alignment.SovereignGovernanceExec,
@@ -4256,7 +4325,8 @@ run_cmd do
     `Dao.Alignment.OssCommitSplitBridge,
     `Dao.Alignment.DistinctionGenesis,
     `Dao.Alignment.FollowableHarmony,
-    `Dao.Alignment.UnitFormation
+    `Dao.Alignment.UnitFormation,
+    `Dao.Alignment.BasisPullbacks
   ]
   let modNames := env.header.moduleNames
   for targetMod in strictZeroModules do

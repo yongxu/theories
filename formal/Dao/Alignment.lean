@@ -29,6 +29,7 @@ import Dao.Alignment.VerifiedVerdictWasmScalars
 import Dao.Alignment.VerifiedVerdictWasmCuts
 import Dao.Alignment.VerifiedVerdictWasm
 import Dao.Alignment.UnitFormation
+import Dao.Alignment.BasisPullbacks
 
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
@@ -65,4 +66,5 @@ Umbrella barrel re-exporting all thirty-one `Dao.Alignment.*` modules:
 - `Dao.Alignment.VerifiedVerdictWasmCuts` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore,VerifiedVerdictWasmScalars}` ONLY, zero `.injEq` `propext`: compiled linear-memory `check_wire_cert`, `eval_cut_bitmask`, and `add_unique_edge` fixed-point solver & fail-closed refinement)
 - `Dao.Alignment.VerifiedVerdictWasm` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore,VerifiedVerdictWasmScalars,VerifiedVerdictWasmCuts}` ONLY, zero `.injEq` `propext`: verified 21-export zero-import/zero-float WASM 1.0 verdict compiler `verifiedVerdictWasmBytes`, `eval_verdict_bin` universal refinement, `clauses.length > 50` fail-closed theorem, and end-to-end bytecode `AirGapCut` corollaries)
 - `Dao.Alignment.UnitFormation` (`0`-axiom `Init` + `Dao.Core.*` (incl. `NumberGenesis`) + `Dao.Alignment.{TimelyObservation,DistinctionGenesis}` ONLY, zero `.injEq` `propext`: Route B rival-mechanism intervention wall, `成一 → 失灵 → 破一升维` lifecycle with probe-gated recovery protocol & unrecoverable/cost-breach witnesses, 4-guard `GuardedScalar` soundness & mutual independence + `phase1ScalarSysGuarded` + `独 ⊭`, and §4 projection-level `Stock` convergence bridge)
+- `Dao.Alignment.BasisPullbacks` (`0`-axiom `Init` + zero-axiom `Dao.Core.*` + zero-axiom `Dao.Alignment.*`, zero `.injEq` `propext`: five genuine pullbacks through `Dao.Core.Basis` — `ad1OverlapPullback`, `landedCatchPullback`, `snowCrabConcurrentPullback`, `brakeReviewPullback`, `macroUnitPullback` — plus six constructive independence witnesses)
 -/
