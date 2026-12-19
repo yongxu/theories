@@ -135,7 +135,16 @@ end Dao.Core.Mini
 class AtlasRepoTest(unittest.TestCase):
     def test_repo_validate_and_stats(self) -> None:
         proc = subprocess.run(
-            [sys.executable, "-B", "-O", str(TOOL), "validate", "--json"],
+            [
+                sys.executable,
+                "-B",
+                "-O",
+                str(TOOL),
+                "validate",
+                "--strict-topology",
+                "--require-full-4layer",
+                "--json",
+            ],
             capture_output=True,
             text=True,
             check=False,
@@ -149,7 +158,7 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(st["dynamics"], 214)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
-        self.assertGreater(st["anchors_checked"], 1000)
+        self.assertGreaterEqual(st["anchors_checked"], 1273)
         self.assertGreaterEqual(st["dynamic_relations"], 280)
         self.assertLessEqual(st["dynamic_relations"], 380)
         self.assertEqual(st["isolated_dynamics"], 0)
@@ -157,7 +166,28 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
         self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
         self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
+        self.assertEqual(st["laws"], 36)
+        self.assertEqual(
+            st["laws_by_kind"],
+            {"wall_law": 2, "instance_binding": 3, "law_formula": 31},
+        )
+        self.assertEqual(st["lowering_contracts"], 6)
+        self.assertEqual(
+            st["lowering_contracts_by_layer"],
+            {"L4_machine_refinement": 5, "L4_meta_index": 1},
+        )
         self.assertEqual(sum(st["arch_layers"].values()), st["dynamics"])
+        self.assertEqual(
+            st["arch_layers"],
+            {
+                "L1_primitive": 117,
+                "L2_combinator": 55,
+                "L3_law": 36,
+                "L4_contract": 6,
+                "unrepresented": 0,
+            },
+        )
+        self.assertEqual(st["unrepresented_dynamics"], 0)
         self.assertEqual(st["arch_layers"]["L1_primitive"], st["exact_primitive_dynamics"])
         self.assertEqual(st["arch_layers"]["unrepresented"], st["unrepresented_dynamics"])
 
@@ -172,7 +202,12 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(st_payload["dynamics"], st["dynamics"])
 
     def test_render_idempotency_and_offline_html(self) -> None:
-        res = atlas_tool.validate_atlas(ATLAS_ROOT, FORMAL_DAO)
+        res = atlas_tool.validate_atlas(
+            ATLAS_ROOT,
+            FORMAL_DAO,
+            strict_topology=True,
+            require_full_4layer=True,
+        )
         self.assertTrue(res["ok"], msg=res["errors"])
         cov1 = atlas_tool.render_coverage_report(res)
         cov2 = atlas_tool.render_coverage_report(res)
@@ -216,6 +251,8 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertIn("pairs_yellow", embedded)
         self.assertIn("laws", embedded)
         self.assertIn("lowering_contracts", embedded)
+        self.assertEqual(len(embedded["laws"]), 36)
+        self.assertEqual(len(embedded["lowering_contracts"]), 6)
         self.assertIn("dynamic_arch_layer", embedded)
         self.assertEqual(len(embedded["dynamic_arch_layer"]), res["stats"]["dynamics"])
 
@@ -788,7 +825,7 @@ class ResolverTest(unittest.TestCase):
             self.assertEqual(rb["tokens"][0]["status"], "未")
 
     def test_check_laws_cli_and_negative_cases(self) -> None:
-        # Repo empty stub passes cleanly
+        # Repo 36 L3 laws pass cleanly
         proc = subprocess.run(
             [sys.executable, "-B", "-O", str(ATLAS_ROOT / "scripts" / "resolve_wen.py"), "--check-laws", "--json"],
             capture_output=True,
@@ -798,7 +835,8 @@ class ResolverTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
         chk = json.loads(proc.stdout)
         self.assertTrue(chk["ok"])
-        self.assertEqual(chk["passed"], chk["total"])
+        self.assertEqual(chk["passed"], 36)
+        self.assertEqual(chk["total"], 36)
 
         # Negative & shard test using live atlas glyphs via temp root
         with tempfile.TemporaryDirectory() as td:

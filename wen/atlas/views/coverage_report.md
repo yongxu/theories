@@ -4,9 +4,9 @@
 
 - Leaf Lean modules covered: **118/118**
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1037/1037**
+- Lean anchors verified: **1273/1273**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
-- L3 Laws: **0** (`law_formula` 0, `wall_law` 0, `instance_binding` 0) | L4 Lowering Contracts: **0** (`L4_machine_refinement` 0, `L4_meta_index` 0)
+- L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **347** (isolated dynamics: **0**)
 - **L1+L2 Lexical Precision**: **172/214** total (**172/209** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
@@ -18,9 +18,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 |---|---:|---:|
 | `L1_primitive` | 117 | 54.7% |
 | `L2_combinator` | 55 | 25.7% |
-| `L3_law` | 0 | 0.0% |
-| `L4_contract` | 0 | 0.0% |
-| `unrepresented` | 42 | 19.6% |
+| `L3_law` | 36 | 16.8% |
+| `L4_contract` | 6 | 2.8% |
+| `unrepresented` | 0 | 0.0% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
