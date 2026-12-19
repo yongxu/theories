@@ -4272,7 +4272,7 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "有限控制计数器机与停机壁垒",
-      "summary": "Finite-control counter machines over abstract FinCover states with zero axioms: characterizes Halts/NeverHalts via MuFormula/NuFormula, refines onto Stock machines, executes add/double/zero-branch/loop programs, separates diagonal non-decidability (diagFlipHaltsIffOutputZero, noInternalDiagonalHaltingDecider) from finite-prefix blindspots (countdownPrefixSplit, soundNonhaltingCertMissesLoopMate), and proves totality of ranked machines.",
+      "summary": "Finite-control counter machines with FinCover-bounded finite control PC and register names Reg over an abstract carrier A with zero axioms: characterizes Halts/NeverHalts via MuFormula/NuFormula, refines onto Stock machines, executes add/double/zero-branch/loop programs, separates diagonal non-decidability (diagFlipHaltsIffOutputZero, noInternalDiagonalHaltingDecider) from finite-prefix blindspots (countdownPrefixSplit, soundNonhaltingCertMissesLoopMate), and proves totality of ranked machines.",
       "modules": [
         "Dao.Core.CounterMachine"
       ],

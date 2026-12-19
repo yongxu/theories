@@ -2365,7 +2365,7 @@
       "to": "D-CORE-088",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "CounterMachine uses NumberArithmetic order/divMod/pairing for register arithmetic."
+      "note": "CounterMachine uses NumberArithmetic order/equality/accessibility (leOfStepLeStep, lt, notLtZero, ltOfLtOfLe, leTotal, decEq, ltAcc), not divMod/pair/unpair."
     },
     {
       "from": "D-CORE-090",
@@ -2379,14 +2379,14 @@
       "to": "D-CORE-016",
       "type": "obstructs",
       "evidence": "lean_import",
-      "note": "CounterMachine countdownPrefixSplit instantiates FiniteLog prefix-split blindness on nonhalting certificates."
+      "note": "CounterMachine section-5 post-hoc Nat adapter countdownFiniteLogSplit calls FiniteLog.splitPassesBad on nonhalting certificates."
     },
     {
       "from": "D-CORE-090",
       "to": "D-CORE-055",
       "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "CounterMachine pairs diagonal halting impossibility with SelfReferenceBoundary."
+      "evidence": "math_dual",
+      "note": "CounterMachine pairs diagonal halting impossibility with SelfReferenceBoundary (imported in CounterMachine.lean:8 with zero direct decl references)."
     },
     {
       "from": "D-CORE-086",

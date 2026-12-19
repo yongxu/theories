@@ -6221,7 +6221,7 @@
       "sense_id": "同@tóng@H4",
       "dynamic_id": "D-CORE-087",
       "fit": "partial_facet",
-      "note": "原始树去重后失严格重建、仅存商等价（`rawStockRemoveHasNoStrictReconstructionAnyStep`）。"
+      "note": "失标签移除 `stockRemove` 无严格 `predOpt` 重建（`.leftAttach` 与 `.rightAttach` 作用于 `.empty` 均移除为 `.empty`，见 `rawStockRemoveHasNoStrictReconstructionAnyStep`）。"
     },
     {
       "sense_id": "数@shù@H1",

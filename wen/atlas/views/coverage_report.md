@@ -13,7 +13,7 @@
 
 - Total edges: **347** | Isolated dynamics (degree 0): **0**
 - By type: `refines` **76**, `instantiates` **60**, `lifts_to` **99**, `dual_of` **8**, `obstructs` **6**, `composes_with` **95**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **75**, `lean_import` **182**, `xmod_spine` **60**, `math_dual` **30**
+- By evidence: `lean_refines` **75**, `lean_import` **181**, `xmod_spine` **60**, `math_dual` **31**
 
 ## Coverage by Rank
 
