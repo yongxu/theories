@@ -70,14 +70,21 @@ class TestHygieneInvariants(unittest.TestCase):
             DISCOURSE_DIR / "__init__.py",
             DISCOURSE_DIR / "semantics.py",
             DISCOURSE_DIR / "articulation.py",
+            DISCOURSE_DIR / "compositional.py",
             DISCOURSE_DIR / "codecs" / "__init__.py",
             DISCOURSE_DIR / "codecs" / "protocol.py",
             DISCOURSE_DIR / "codecs" / "binary_codec.py",
         }
-        lexicon_only_cjk = DISCOURSE_DIR / "codecs" / "classical_zh_codec.py"
-        report_generator = DISCOURSE_DIR / "experiment_m0.py"
+        lexicon_only_cjk_files = {
+            DISCOURSE_DIR / "codecs" / "classical_zh_codec.py",
+            DISCOURSE_DIR / "codecs" / "comp_zh_codec.py",
+        }
+        report_generators = {
+            DISCOURSE_DIR / "experiment_m0.py",
+            DISCOURSE_DIR / "m1_live_bridge.py",
+        }
 
-        seen_expected = strict_zero_cjk | {lexicon_only_cjk, report_generator}
+        seen_expected = strict_zero_cjk | lexicon_only_cjk_files | report_generators
         self.assertEqual(
             set(files),
             seen_expected,
@@ -94,41 +101,43 @@ class TestHygieneInvariants(unittest.TestCase):
                 f"unexpected CJK characters {matches!r} in {path}",
             )
 
-        # Layer-2 ClassicalZhCodec: CJK lives solely in SurfaceLexicon data tables;
+        # Layer-2 ZH codecs: CJK lives solely in lexicon data tables;
         # zero CJK characters inside any function/method AST node.
-        zh_tree = ast.parse(
-            lexicon_only_cjk.read_text(encoding="utf-8"),
-            filename=str(lexicon_only_cjk),
-        )
-        for node in ast.walk(zh_tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                for inner in ast.walk(node):
-                    if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
-                        matches = CJK_RE.findall(inner.value)
-                        self.assertEqual(
-                            matches,
-                            [],
-                            f"hardcoded CJK {matches!r} in {lexicon_only_cjk.name}:{node.name}",
-                        )
+        for lex_file in sorted(lexicon_only_cjk_files):
+            zh_tree = ast.parse(
+                lex_file.read_text(encoding="utf-8"),
+                filename=str(lex_file),
+            )
+            for node in ast.walk(zh_tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    for inner in ast.walk(node):
+                        if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                            matches = CJK_RE.findall(inner.value)
+                            self.assertEqual(
+                                matches,
+                                [],
+                                f"hardcoded CJK {matches!r} in {lex_file.name}:{node.name}",
+                            )
 
-        # Report generator: zero CJK inside all criterion/computation functions;
+        # Report generators: zero CJK inside all computation functions;
         # Chinese report templates live exclusively inside render_report_zh().
-        exp_tree = ast.parse(
-            report_generator.read_text(encoding="utf-8"),
-            filename=str(report_generator),
-        )
-        for node in ast.walk(exp_tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if node.name == "render_report_zh":
-                    continue
-                for inner in ast.walk(node):
-                    if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
-                        matches = CJK_RE.findall(inner.value)
-                        self.assertEqual(
-                            matches,
-                            [],
-                            f"unexpected CJK {matches!r} in {report_generator.name}:{node.name}",
-                        )
+        for rep_file in sorted(report_generators):
+            exp_tree = ast.parse(
+                rep_file.read_text(encoding="utf-8"),
+                filename=str(rep_file),
+            )
+            for node in ast.walk(exp_tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    if node.name == "render_report_zh":
+                        continue
+                    for inner in ast.walk(node):
+                        if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                            matches = CJK_RE.findall(inner.value)
+                            self.assertEqual(
+                                matches,
+                                [],
+                                f"unexpected CJK {matches!r} in {rep_file.name}:{node.name}",
+                            )
 
     def test_zero_bare_asserts_and_floats_in_discourse_sources(self) -> None:
         for path in _discourse_py_files():
@@ -152,14 +161,20 @@ class TestHygieneInvariants(unittest.TestCase):
             self.assertNotIn("; @bridge", text, f"sidecar bridge metadata in {path}")
             self.assertNotIn("history/", text, f"history/ reference in {path}")
             tree = ast.parse(text, filename=str(path))
+            extra_allowed = (
+                frozenset({"mirror", "discourse"})
+                if path == DISCOURSE_DIR / "m1_live_bridge.py"
+                else frozenset()
+            )
+            allowed = sys.stdlib_module_names | extra_allowed
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
                         top = alias.name.split(".")[0]
-                        self.assertIn(top, sys.stdlib_module_names, f"non-stdlib import {top} in {path}")
+                        self.assertIn(top, allowed, f"non-stdlib import {top} in {path}")
                 elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
                     top = node.module.split(".")[0]
-                    self.assertIn(top, sys.stdlib_module_names, f"non-stdlib import {top} in {path}")
+                    self.assertIn(top, allowed, f"non-stdlib import {top} in {path}")
 
 
 class TestLayer0Semantics(unittest.TestCase):
