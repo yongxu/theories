@@ -1,0 +1,389 @@
+{
+  "schema_version": "wen-atlas-s2d-v1",
+  "mappings": [
+    {
+      "sense_id": "载@zài@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "交接过程所承载传递之源记录与状态载体。"
+    },
+    {
+      "sense_id": "载@zǎi@H1",
+      "dynamic_id": "D-ALN-025",
+      "fit": "partial_facet",
+      "note": "记载留痕对应审计步证书与动态迹之记录环节。"
+    },
+    {
+      "sense_id": "负@fù@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "partial_facet",
+      "note": "承受不可逆损失之承载者侧负向代价（与总额盲视相对）。"
+    },
+    {
+      "sense_id": "负@fù@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应探测代价破底或不可恢复失利见证（`probeCostBreachesFloorWitness`）。"
+    },
+    {
+      "sense_id": "修@xiū@H4",
+      "dynamic_id": "D-CORE-031",
+      "fit": "exact_primitive",
+      "note": "精确对应局部损伤修补协议与恢复判据（`RepairEvidence.recoveryIff`）。"
+    },
+    {
+      "sense_id": "修@xiū@H3",
+      "dynamic_id": "D-CORE-031",
+      "fit": "wall_marker",
+      "note": "宋明修身道德义(S3)不得混同为可验之系统局部修补协议(S1)。"
+    },
+    {
+      "sense_id": "私@sī@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "exact_primitive",
+      "note": "精确对应私有监控纤维分裂（`privateMonitoringOpensEndogenousDimension`）。"
+    },
+    {
+      "sense_id": "私@sī@H3",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "宋明「克己去私」道德义(S3)不得混同为信息结构上的私有监控(S1)。"
+    },
+    {
+      "sense_id": "己@jǐ@H4",
+      "dynamic_id": "D-ALN-021",
+      "fit": "partial_facet",
+      "note": "主权治理中自主主体与内部队列状态边界。"
+    },
+    {
+      "sense_id": "己@jǐ@H3",
+      "dynamic_id": "D-ALN-021",
+      "fit": "wall_marker",
+      "note": "宋明「克己」心性义(S3)不可替代主体权限与防泵钟边界(S1)。"
+    },
+    {
+      "sense_id": "彼@bǐ@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "交接与多主体观测中之接收方/他方视域。"
+    },
+    {
+      "sense_id": "此@cǐ@H4",
+      "dynamic_id": "D-CORE-010",
+      "fit": "partial_facet",
+      "note": "交接与多主体观测中之发出方/当前主体视域。"
+    },
+    {
+      "sense_id": "师@shī@H4",
+      "dynamic_id": "D-CORE-006",
+      "fit": "partial_facet",
+      "note": "自适应对话与传授过程中之示范/引导方角色。"
+    },
+    {
+      "sense_id": "师@shī@H3",
+      "dynamic_id": "D-CORE-006",
+      "fit": "wall_marker",
+      "note": "宋明尊师伦理义(S3)不得替代互动探询与交接验证。"
+    },
+    {
+      "sense_id": "从@cóng@H4",
+      "dynamic_id": "D-ALN-018",
+      "fit": "exact_primitive",
+      "note": "精确对应可从之和（`FollowableHarmony`）中之可依循追随关系。"
+    },
+    {
+      "sense_id": "从@cóng@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应经由昂贵探针恢复之闭环可遵循策略（`guardedScalarGuidesSafePolicy`）。"
+    },
+    {
+      "sense_id": "要@yāo@H1",
+      "dynamic_id": "D-ALN-022",
+      "fit": "partial_facet",
+      "note": "要约约定对应有界公平与追加修订之规范约束。"
+    },
+    {
+      "sense_id": "要@yào@H4",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "「要/必须」混入规范应然(S3/collision_flagged)，触发律义之界(独 ⊭)警示。"
+    },
+    {
+      "sense_id": "恒@héng@H1",
+      "dynamic_id": "D-CORE-001",
+      "fit": "partial_facet",
+      "note": "跨步保持之不变量直觉，对应过程展开轨迹上之持久性质。"
+    },
+    {
+      "sense_id": "恒@héng@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "宋明本体「恒常」(S3)不可混同为局部条件约束下之阶段不变量。"
+    },
+    {
+      "sense_id": "锁@suǒ@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "exact_primitive",
+      "note": "精确对应复利锁定轨迹与延迟门控后冻结（`delayedGatedFrozenAfterDelay`）。"
+    },
+    {
+      "sense_id": "胜@shèng@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "partial_facet",
+      "note": "对应总量胜势掩盖局部承载者不可逆损失之非对称局面。"
+    },
+    {
+      "sense_id": "权@quán@H4",
+      "dynamic_id": "D-ALN-004",
+      "fit": "counter_regime",
+      "note": "混用权重与干预权柄(S2)在总额指标下放大承载者损失盲区。"
+    },
+    {
+      "sense_id": "弈@yì@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "exact_primitive",
+      "note": "精确对应共治博弈场域与多主体策略交互。"
+    },
+    {
+      "sense_id": "盟@méng@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "partial_facet",
+      "note": "联盟约束与合作稳定性为共治机制设计核心切面。"
+    },
+    {
+      "sense_id": "盟@méng@H4",
+      "dynamic_id": "D-ANAL-029",
+      "fit": "exact_primitive",
+      "note": "精确对应 APS 自生成集抽取之联盟 PPE（`apsSelfGenerationExtractsCoalitionPpe`）。"
+    },
+    {
+      "sense_id": "盟@méng@H2",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "道德忠誓(S3)不得冒充可核验之激励相容联盟。"
+    },
+    {
+      "sense_id": "罚@fá@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "exact_primitive",
+      "note": "精确对应 `CoGovernance.Punishment` 与昂贵惩罚者崩溃参数。"
+    },
+    {
+      "sense_id": "罚@fá@H3",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "道德报应(S3)不可替代包含实施成本之惩罚收益项。"
+    },
+    {
+      "sense_id": "赏@shǎng@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "exact_primitive",
+      "note": "精确对应 `CoGovernance.vcgBidder0Utility` 之正向效用转移参数。"
+    },
+    {
+      "sense_id": "赏@shǎng@H3",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "道德应得(S3)不可替代机制激励支付函数。"
+    },
+    {
+      "sense_id": "诱@yòu@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "partial_facet",
+      "note": "激励诱导机制刻画局部报酬如何偏向特定策略选择。"
+    },
+    {
+      "sense_id": "诱@yòu@H3",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "道德贬义诱惑(S3)须与中性激励诱导效应(S1)隔离。"
+    },
+    {
+      "sense_id": "骗@piàn@H4",
+      "dynamic_id": "D-ALN-016",
+      "fit": "counter_regime",
+      "note": "策略欺骗与虚假申报刻画私有监控盲区下之失真反例机制。"
+    },
+    {
+      "sense_id": "骗@piàn@H3",
+      "dynamic_id": "D-ALN-016",
+      "fit": "wall_marker",
+      "note": "道德品格定性(S3)不得替代信息结构与监控盲视分析。"
+    },
+    {
+      "sense_id": "欺@qī@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "counter_regime",
+      "note": "欺骗性报告刻画提交与底层真实写史矛盾之失真情形。"
+    },
+    {
+      "sense_id": "欺@qī@H3",
+      "dynamic_id": "D-ALN-003",
+      "fit": "wall_marker",
+      "note": "宋明「毋自欺」(S3)不得替代外部报告一致性检验。"
+    },
+    {
+      "sense_id": "诈@zhà@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "counter_regime",
+      "note": "对应反向输入撞同报告之对抗伪造（`ProjectedReport.oppositeInputs`）。"
+    },
+    {
+      "sense_id": "瞒@mán@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "counter_regime",
+      "note": "对应写后未报之覆写遮蔽（`ProjectedReport.overwrite`）。"
+    },
+    {
+      "sense_id": "瞒@mán@H3",
+      "dynamic_id": "D-ALN-003",
+      "fit": "wall_marker",
+      "note": "道德指责(S3)不可替代写史标记充要条件(S1)。"
+    },
+    {
+      "sense_id": "窃@qiè@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "counter_regime",
+      "note": "越权暗改未记写入导致投影报告隐匿关键变更。"
+    },
+    {
+      "sense_id": "告@gào@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "exact_primitive",
+      "note": "精确对应固定投影报告输出（`ProjectedReport.History`）。"
+    },
+    {
+      "sense_id": "诉@sù@H4",
+      "dynamic_id": "D-ALN-003",
+      "fit": "partial_facet",
+      "note": "受损方显式异议标记对应可分辨写史之报告切面（`taggedExactIff`）。"
+    },
+    {
+      "sense_id": "设@shè@H4",
+      "dynamic_id": "D-CORE-052",
+      "fit": "partial_facet",
+      "note": "显式列出条件前提与可翻案假设是律义之界独立性检验前提。"
+    },
+    {
+      "sense_id": "设@shè@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "未证悬设/独断公理(S3)构成独 ⊭ 警示标记。"
+    },
+    {
+      "sense_id": "例@lì@H4",
+      "dynamic_id": "D-CORE-029",
+      "fit": "exact_primitive",
+      "note": "精确对应典型反例与存在性见证集（`Dao.Core.Witnesses`）。"
+    },
+    {
+      "sense_id": "例@lì@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应四竞争机制在无扰轨迹下同迹之反事实见证（`fourRivalsAgreeOnUnperturbedTrace`）。"
+    },
+    {
+      "sense_id": "因@yīn@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应须借反事实干预方能分辨之底层机制成因。"
+    },
+    {
+      "sense_id": "因@yīn@H2",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "佛典业因 hetu(U)须与 S1 有限动力学因果隔离。"
+    },
+    {
+      "sense_id": "果@guǒ@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应库存投影收敛桥上之可观测输出终态（`stockUnifiedConvergenceBridge`）。"
+    },
+    {
+      "sense_id": "果@guǒ@H2",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "佛典业果 phala(U)不得混同 S1 动力学后果。"
+    },
+    {
+      "sense_id": "果@guǒ@H3",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "道德善恶果报(S3)不得混同 S1 可验证输出。"
+    },
+    {
+      "sense_id": "由@yóu@H4",
+      "dynamic_id": "D-CORE-084",
+      "fit": "partial_facet",
+      "note": "对应从局域操作律推导同单位与可数结构之来源链（`sameUnitOfLocalOpLaws`）。"
+    },
+    {
+      "sense_id": "由@yóu@H4",
+      "dynamic_id": "D-XMOD-011",
+      "fit": "partial_facet",
+      "note": "对应从理生数至单位形成之跨阶推导溯源链。"
+    },
+    {
+      "sense_id": "权@quán@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "wall_marker",
+      "note": "单位化权重不受动力学蕴涵（`unitizationWeightNotEntailed`），须守律义之界。"
+    },
+    {
+      "sense_id": "乃@nǎi@H4",
+      "dynamic_id": "D-ALN-015",
+      "fit": "partial_facet",
+      "note": "对应刹车到期门控放行之「方才/而后」时序条件。"
+    },
+    {
+      "sense_id": "故@gù@H4",
+      "dynamic_id": "D-CORE-052",
+      "fit": "partial_facet",
+      "note": "形式证明蕴涵连接词「故」，与非蕴涵（⊭）直接对照。"
+    },
+    {
+      "sense_id": "虽@suī@H4",
+      "dynamic_id": "D-CORE-053",
+      "fit": "partial_facet",
+      "note": "让步反例隔离词「虽」，对应律义非蕴涵之独立反模型结构。"
+    },
+    {
+      "sense_id": "犹@yóu@H4",
+      "dynamic_id": "D-CORE-026",
+      "fit": "partial_facet",
+      "note": "跨步依然保持之状态副词，对应离散耗散下之存续判定。"
+    },
+    {
+      "sense_id": "尚@shàng@H4",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "对应破底前修正与昂贵探针恢复窗口尚存之阶段（`costlyProbeRestoresClosedLoopViability`）。"
+    },
+    {
+      "sense_id": "尚@shàng@H1#2",
+      "dynamic_id": "D-XMOD-009",
+      "fit": "wall_marker",
+      "note": "规范偏好「崇尚」(S3)不可混入 S1 存续窗口判定。"
+    },
+    {
+      "sense_id": "亦@yì@H4",
+      "dynamic_id": "D-CORE-052",
+      "fit": "partial_facet",
+      "note": "对称延及连接词，标示对偶模型或第二分支受同一界限约束。"
+    },
+    {
+      "sense_id": "即@jí@H4",
+      "dynamic_id": "D-CORE-084",
+      "fit": "partial_facet",
+      "note": "严格等价 iff 连接词，对应行为等价与续延相同充要判据（`behEqIffContinuationSame`）。"
+    },
+    {
+      "sense_id": "即@jí@H4",
+      "dynamic_id": "D-XMOD-011",
+      "fit": "partial_facet",
+      "note": "跨阶母律中之等价判定与可比换算充要条件（`calibratedTradeLinearIff`）。"
+    }
+  ]
+}

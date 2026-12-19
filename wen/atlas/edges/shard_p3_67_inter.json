@@ -1,0 +1,341 @@
+{
+  "schema_version": "wen-atlas-inter-v1",
+  "edges": [
+    {
+      "from": "弈@yì@H4",
+      "to": "群@qún@H4",
+      "type": "causal_chain",
+      "note": "多主体群集共选(群)通过规则化策略博弈(弈)形成均衡。"
+    },
+    {
+      "from": "弈@yì@H4",
+      "to": "胜@shèng@H4",
+      "type": "causal_chain",
+      "note": "策略博弈(弈)在赢核判定下区分优胜(胜)与失利。"
+    },
+    {
+      "from": "弈@yì@H1",
+      "to": "盟@méng@H1",
+      "type": "tension_axis",
+      "note": "竞争性对弈(弈)与结盟协作(盟)构成多主体张力轴。"
+    },
+    {
+      "from": "盟@méng@H4",
+      "to": "契@qì@H4",
+      "type": "near_synonym_diff",
+      "note": "盟侧重多方联盟与联合偏离约束，契侧重一般双边/接口契约。"
+    },
+    {
+      "from": "盟@méng@H4",
+      "to": "信@xìn@H4",
+      "type": "causal_chain",
+      "note": "联盟稳定(盟)依赖可验证承诺与互信(信)。"
+    },
+    {
+      "from": "盟@méng@H1",
+      "to": "私@sī@H1",
+      "type": "tension_axis",
+      "note": "联盟联合约束(盟)与局部私利偏离(私)形成激励张力。"
+    },
+    {
+      "from": "罚@fá@H4",
+      "to": "赏@shǎng@H4",
+      "type": "dual_of",
+      "note": "机制设计中负收益惩罚参数(罚)与正收益激励转移(赏)构成对偶。"
+    },
+    {
+      "from": "罚@fá@H4",
+      "to": "禁@jìn@H4",
+      "type": "causal_chain",
+      "note": "规则禁止(禁)须配合可执行的负向罚则(罚)方能维持约束。"
+    },
+    {
+      "from": "罚@fá@H1",
+      "to": "负@fù@H1",
+      "type": "near_synonym_diff",
+      "note": "罚指机制主动施加之负向惩戒，负指担荷亏损或承受不利结果。"
+    },
+    {
+      "from": "赏@shǎng@H4",
+      "to": "诱@yòu@H4",
+      "type": "causal_chain",
+      "note": "正向奖赏转移(赏)若错配目标则会诱导代理偏离(诱)。"
+    },
+    {
+      "from": "赏@shǎng@H4",
+      "to": "权@quán@H4",
+      "type": "near_synonym_diff",
+      "note": "赏是可验收益转移项，权是权重或干预权柄（慎防 S2 混用）。"
+    },
+    {
+      "from": "诱@yòu@H4",
+      "to": "骗@piàn@H4",
+      "type": "near_synonym_diff",
+      "note": "诱通过激励或信号改变倾向（未必失实），骗则主动提交失实申报。"
+    },
+    {
+      "from": "诱@yòu@H1",
+      "to": "择@zé@H1",
+      "type": "causal_chain",
+      "note": "外部诱导信号(诱)改变主体在候选集中的选择分布(择)。"
+    },
+    {
+      "from": "骗@piàn@H4",
+      "to": "欺@qī@H4",
+      "type": "near_synonym_diff",
+      "note": "骗偏策略设局与虚假申报套利，欺偏输出与真值矛盾之陈述。"
+    },
+    {
+      "from": "骗@piàn@H4",
+      "to": "信@xìn@H4",
+      "type": "inverse_of",
+      "note": "虚假申报(骗)直接破坏可核验承诺与互信(信)。"
+    },
+    {
+      "from": "欺@qī@H4",
+      "to": "诈@zhà@H4",
+      "type": "near_synonym_diff",
+      "note": "欺泛指失实表述，诈专指主动伪造相反或虚构对抗输入。"
+    },
+    {
+      "from": "欺@qī@H4",
+      "to": "验@yàn@H4",
+      "type": "tension_axis",
+      "note": "欺骗性报告(欺)挑战有限观测下之检验能力(验)。"
+    },
+    {
+      "from": "诈@zhà@H4",
+      "to": "妄@wàng@H4",
+      "type": "near_synonym_diff",
+      "note": "诈为有意伪造反向输入，妄为无根据之虚妄误报（含无意妄报）。"
+    },
+    {
+      "from": "诈@zhà@H4",
+      "to": "告@gào@H4",
+      "type": "tension_axis",
+      "note": "对抗性伪造输入(诈)使固定投影报告(告)产生撞同歧义。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "漏@lòu@H4",
+      "type": "near_synonym_diff",
+      "note": "瞒为有意扣留未报写入，漏为有限前缀警报之结构性漏报。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "录@lù@H4",
+      "type": "inverse_of",
+      "note": "未报写入遮蔽(瞒)与完整审计记录(录)直接相对。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "窃@qiè@H4",
+      "type": "causal_chain",
+      "note": "越权暗改未记写入(窃)常依赖报告遮蔽与隐瞒(瞒)逃避审计。"
+    },
+    {
+      "from": "窃@qiè@H4",
+      "to": "护@hù@H4",
+      "type": "tension_axis",
+      "note": "越权暗改(窃)与边界守护审计(护)直接对抗。"
+    },
+    {
+      "from": "窃@qiè@H1",
+      "to": "公@gōng@H1",
+      "type": "inverse_of",
+      "note": "自中潜取私夺(窃)与公开共有边界(公)相对。"
+    },
+    {
+      "from": "告@gào@H4",
+      "to": "录@lù@H4",
+      "type": "causal_chain",
+      "note": "显式报告输出(告)经留痕归档成为可核审计记录(录)。"
+    },
+    {
+      "from": "告@gào@H4",
+      "to": "瞒@mán@H4",
+      "type": "inverse_of",
+      "note": "如实显式上报(告)与扣留未报写入(瞒)正相对反。"
+    },
+    {
+      "from": "告@gào@H4",
+      "to": "诉@sù@H4",
+      "type": "near_synonym_diff",
+      "note": "告为一般状态上报或控告，诉专指受损承受者发起之异议申辩。"
+    },
+    {
+      "from": "诉@sù@H4",
+      "to": "裁@cái@H4",
+      "type": "causal_chain",
+      "note": "受损方提交异议信号(诉)触发形式复核与裁决(裁)。"
+    },
+    {
+      "from": "诉@sù@H4",
+      "to": "判@pàn@H4",
+      "type": "causal_chain",
+      "note": "申诉陈述(诉)作为输入进入可决判定核(判)。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "若@ruò@H1#1",
+      "type": "near_synonym_diff",
+      "note": "设偏显式声明待检假设项，若偏句法条件前件框架。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "证@zhèng@H4",
+      "type": "causal_chain",
+      "note": "形式证明(证)须明示所借前提(设)，不得隐匿假设。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "例@lì@H4",
+      "type": "tension_axis",
+      "note": "暂设前提(设)须接受具象反例见证(例)之检验与证伪。"
+    },
+    {
+      "from": "例@lì@H4",
+      "to": "证@zhèng@H4",
+      "type": "near_synonym_diff",
+      "note": "例为单一构造见证（可破全称），证为具范围与前提之一般推导。"
+    },
+    {
+      "from": "例@lì@H4",
+      "to": "验@yàn@H4",
+      "type": "causal_chain",
+      "note": "反例见证(例)构成经验与形式核验(验)的直接判据。"
+    },
+    {
+      "from": "因@yīn@H4",
+      "to": "果@guǒ@H4",
+      "type": "dual_of",
+      "note": "结构因果前件(因)与轨迹可观测后果(果)构成前后对偶。"
+    },
+    {
+      "from": "因@yīn@H4",
+      "to": "缘@yuán@H4",
+      "type": "near_synonym_diff",
+      "note": "因偏主导结构成因，缘偏依附助缘与边缘条件（严辨 H2/U）。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "由@yóu@H1",
+      "type": "near_synonym_diff",
+      "note": "因指依赖成立之条件，由指来源起点与推导所经路径。"
+    },
+    {
+      "from": "由@yóu@H4",
+      "to": "证@zhèng@H4",
+      "type": "causal_chain",
+      "note": "明晰推导来源路径(由)方能支持可复核之证明(证)。"
+    },
+    {
+      "from": "由@yóu@H4",
+      "to": "故@gù@H4",
+      "type": "causal_chain",
+      "note": "「由前提……故结论……」构成因果与证明之标准推导链。"
+    },
+    {
+      "from": "果@guǒ@H4",
+      "to": "验@yàn@H4",
+      "type": "causal_chain",
+      "note": "落地后果(果)接受事后核验(验)以回查假设与成因。"
+    },
+    {
+      "from": "果@guǒ@H2",
+      "to": "缘@yuán@H2",
+      "type": "dual_of",
+      "note": "佛典 U 层语境中「业果(phala)」与「助缘(pratyaya)」相配，须整体隔离于 S1 外。"
+    },
+    {
+      "from": "故@gù@H4",
+      "to": "则@zé@H1",
+      "type": "near_synonym_diff",
+      "note": "则表假设条件蕴涵（若A则B），故表依据已立前提导出结语。"
+    },
+    {
+      "from": "故@gù@H1#2",
+      "to": "常@cháng@H1",
+      "type": "near_synonym_diff",
+      "note": "故(H1#2)表过往既有之旧态，常表持续稳定或反复出现之态。"
+    },
+    {
+      "from": "乃@nǎi@H4",
+      "to": "即@jí@H1#1",
+      "type": "tension_axis",
+      "note": "乃标示满足条件或延迟后方才触发，即标示零延迟当即触发。"
+    },
+    {
+      "from": "乃@nǎi@H1#1",
+      "to": "则@zé@H1",
+      "type": "near_synonym_diff",
+      "note": "则重条件紧接蕴涵，乃重经历前提阻碍后之门控方才放行。"
+    },
+    {
+      "from": "虽@suī@H4",
+      "to": "独@dú@H4",
+      "type": "causal_chain",
+      "note": "让步反例隔离(虽)揭示仅凭动力学律仍不足定取向(独 ⊭)。"
+    },
+    {
+      "from": "虽@suī@H1",
+      "to": "而@ér@H1#2",
+      "type": "causal_chain",
+      "note": "先秦「虽……而……」句式配合标示让步与转折并立。"
+    },
+    {
+      "from": "犹@yóu@H4",
+      "to": "尚@shàng@H4",
+      "type": "near_synonym_diff",
+      "note": "犹重经扰动后性质依然持续，尚重截止前仍余可用窗口或余裕。"
+    },
+    {
+      "from": "犹@yóu@H4",
+      "to": "恒@héng@H1",
+      "type": "near_synonym_diff",
+      "note": "犹指当前跨步后仍存（未必永续），恒指全时段不变。"
+    },
+    {
+      "from": "尚@shàng@H4",
+      "to": "未@wèi@H4",
+      "type": "causal_chain",
+      "note": "「尚未」配合标示事件未定且修正窗口仍存。"
+    },
+    {
+      "from": "尚@shàng@H4",
+      "to": "限@xiàn@H4",
+      "type": "tension_axis",
+      "note": "余裕尚存(尚)与不可逆截止限(限)构成时机张力轴。"
+    },
+    {
+      "from": "亦@yì@H4",
+      "to": "且@qiě@H1",
+      "type": "near_synonym_diff",
+      "note": "且为同一主体叠加谓词，亦为把同一约束对称延及另一主体/分支。"
+    },
+    {
+      "from": "亦@yì@H4",
+      "to": "同@tóng@H4",
+      "type": "causal_chain",
+      "note": "对称延及(亦)依赖两处境共享同一结构判据(同)。"
+    },
+    {
+      "from": "即@jí@H4",
+      "to": "同@tóng@H4",
+      "type": "near_synonym_diff",
+      "note": "即(H4)表严格定义等价 iff，同指特定商或谓词下无差别。"
+    },
+    {
+      "from": "即@jí@H1#1",
+      "to": "既@jì@H1",
+      "type": "dual_of",
+      "note": "甲骨文对举：即（就食将始、零延迟当即）vs 既（已食既毕、既定完成）。"
+    },
+    {
+      "from": "即@jí@H1#3",
+      "to": "虽@suī@H1",
+      "type": "near_synonym_diff",
+      "note": "即(H1#3)偏假设让步「即使」，虽偏已然或姑认让步「虽然」。"
+    }
+  ]
+}

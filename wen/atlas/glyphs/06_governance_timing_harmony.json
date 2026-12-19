@@ -4837,6 +4837,882 @@
           "source_hint": "Dao.Analysis.Synthesis one-shot deviation principle；Dao.Alignment.CoAlignment.singleSeamFailureBreaksGlobalKernel"
         }
       ]
+    },
+    {
+      "char": "弈",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "从廾亦声，《说文》「围棋也」；象双手布子对弈之形。",
+      "unifying_core": "多方在明示规则下轮流落子、预判对方回应的策略交互结构。",
+      "atlas_position": "06簇博弈与共治互动基元，直连「盟」「罚」「赏」「诱」「骗」「胜」「负」与 CoGovernance。",
+      "senses": [
+        {
+          "id": "弈@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手执子围棋初象：从廾（双手）亦声，指黑白棋子对局之器与象。",
+          "source_hint": "《说文·廾部》「围棋也」；《论语》「不有博弈者乎」"
+        },
+        {
+          "id": "弈@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "对弈/策略交锋：多方依共同规则互相预设并回应彼此行动。",
+          "source_hint": "《孟子·告子上》「弈秋，通国之善弈者也」",
+          "excludes": "对弈需双方互视对方选择；不可缩并为单主体静态最优化。"
+        },
+        {
+          "id": "弈@yì@H1#2",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "棋局/博弈结构（Game）：由「弈」名物化，指策略互动所成之局势与规则空间。",
+          "source_hint": "先秦「局弈」用法"
+        },
+        {
+          "id": "弈@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "博弈/多主体策略互动（Game / Strategic Interaction）：私有监控与奖惩均衡之基础场域。",
+          "source_hint": "Dao.Alignment.CoGovernance"
+        }
+      ]
+    },
+    {
+      "char": "盟",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "méng"
+      ],
+      "etymology_h0": "从囧（明省声）从皿，《说文》「《周礼》曰：国危则有盟。」古时割牲歃血盛于皿，指明神而立誓订盟。",
+      "unifying_core": "多方以公开条件与违约后果结成的联合承诺结构；须严辨 S1 激励相容联盟与 S3 道德忠誓。",
+      "atlas_position": "06簇联盟契约核心字，联结「契」「信」「群」「弈」「罚」「赏」与 APS Coalition PPE。",
+      "senses": [
+        {
+          "id": "盟@méng@H0",
+          "reading": "méng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "歃血盟皿：古礼割牲取血盛器，对天明示结盟之仪式载体。",
+          "source_hint": "甲骨/金文，《说文·囧部》"
+        },
+        {
+          "id": "盟@méng@H1",
+          "reading": "méng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "结盟/立约（Form Coalition）：多方以明示条款与互信担保约束联合行动。",
+          "source_hint": "《左传》诸侯会盟、《周礼·司盟》",
+          "excludes": "联盟稳定性须凭激励与退出成本检验，不等同于口头宣誓。"
+        },
+        {
+          "id": "盟@méng@H1#2",
+          "reading": "méng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "盟约/联盟体（Coalition Pact）：由「结盟」名物化，指约定成文之联盟关系。",
+          "source_hint": "《左传》载书与盟约"
+        },
+        {
+          "id": "盟@méng@H2",
+          "reading": "méng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "道德忠誓/山海盟誓：汉唐以后引申为以绝对伦理或情感绑定的不可违誓约。",
+          "source_hint": "汉唐誓词与伦理忠诚表述",
+          "excludes": "道德誓约(S3)不可冒充 S1 激励相容与可核验之联盟均衡。"
+        },
+        {
+          "id": "盟@méng@H4",
+          "reading": "méng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "联盟契约/自生成联盟均衡（Coalition Pact / APS Coalition PPE）：在联合偏离约束下保持稳定之合作结构。",
+          "source_hint": "Dao.Analysis.Synthesis.apsSelfGenerationExtractsCoalitionPpe"
+        }
+      ]
+    },
+    {
+      "char": "罚",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "fá"
+      ],
+      "etymology_h0": "从刀从辤（简作从言从刂），《说文》「罪之小者」，本义为执刀斥责、惩治过失与课以罚金。",
+      "unifying_core": "针对偏离规则行为设置的显式负向收益调整；严防与 S3 道德报应/天罚混同。",
+      "atlas_position": "06簇机制设计负收益核心字，与「赏」构成激励对偶，直连 CoGovernance.Punishment。",
+      "senses": [
+        {
+          "id": "罚@fá@H0",
+          "reading": "fá",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "执刀责过：以言语与刃具示戒，惩治违犯界限之小过。",
+          "source_hint": "金文，《说文·刀部》「罪之小者」"
+        },
+        {
+          "id": "罚@fá@H1",
+          "reading": "fá",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "惩罚/课罚（Punish）：机制中对偏离规则者施加可预见之负向后果。",
+          "source_hint": "《荀子》《韩非子》赏罚分明"
+        },
+        {
+          "id": "罚@fá@H1#2",
+          "reading": "fá",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "罚金/罚则量（Penalty Parameter）：由「罚」名物化，指可计量的负收益参数。",
+          "source_hint": "《尚书·吕刑》赎罚之数"
+        },
+        {
+          "id": "罚@fá@H3",
+          "reading": "fá",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "天罚/道德报应（Moral Retribution）：将惩罚升格为善恶应得或宿命天谴，脱离代价与可证性约束。",
+          "source_hint": "宋明劝善与报应评释",
+          "excludes": "道德报应(S3)不含惩罚者成本与崩溃阈值分析，严禁混同于 S1 机制参数。"
+        },
+        {
+          "id": "罚@fá@H4",
+          "reading": "fá",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "惩罚收益参数/昂贵惩罚（Costly Punishment / Penalty）：`CoGovernance` 中受实施成本约束的负效用项。",
+          "source_hint": "Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse"
+        }
+      ]
+    },
+    {
+      "char": "赏",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "shǎng"
+      ],
+      "etymology_h0": "从贝尚声，《说文》「赐有功也」，本义为以贝币赐予立功之人。",
+      "unifying_core": "针对合规或贡献行为设置的显式正向收益转移；严防与 S3 道德应得/审美欣赏混同。",
+      "atlas_position": "06簇机制设计正收益核心字，与「罚」对偶，联结「诱」「盟」「权」「利」与 VCG 效用转移。",
+      "senses": [
+        {
+          "id": "赏@shǎng@H0",
+          "reading": "shǎng",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "赐贝酬功：以贝币物资奖掖立功之人。",
+          "source_hint": "金文，《说文·贝部》「赐有功也」"
+        },
+        {
+          "id": "赏@shǎng@H1",
+          "reading": "shǎng",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "奖赏/激励（Reward）：以显式正向报酬引导合作或兑现贡献。",
+          "source_hint": "《墨子》《韩非子》信赏必罚"
+        },
+        {
+          "id": "赏@shǎng@H1#2",
+          "reading": "shǎng",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "赏格/报酬额（Reward Term）：由「赏」名物化，指正向收益转移之数额。",
+          "source_hint": "先秦军功赏格"
+        },
+        {
+          "id": "赏@shǎng@H3",
+          "reading": "shǎng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "德赏/道德应得（Moral Desert）：将报酬绑定为德行本身之必然应得，或引申为审美赏玩。",
+          "source_hint": "宋明理学善报论与诗文鉴赏",
+          "excludes": "道德应得(S3)不可直接代入 S1 激励相容支付函数。"
+        },
+        {
+          "id": "赏@shǎng@H4",
+          "reading": "shǎng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "激励支付/VCG 效用转移（Reward / Utility Transfer）：机制设计中使诚实报告占优之支付项。",
+          "source_hint": "Dao.Alignment.CoGovernance.vcgBidder0Utility"
+        }
+      ]
+    },
+    {
+      "char": "诱",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "yòu"
+      ],
+      "etymology_h0": "从言秀声，《说文》「相訹呼也」（古重文作「羑」），本义为以言引导、招引前行。",
+      "unifying_core": "通过调整可见信号或眼前报酬，改变对方策略选择倾向的中性诱导算子（兼善导与利诱）。",
+      "atlas_position": "06簇激励诱导与奖励劫持桥字，衔接「赏」「利」与「骗」「欺」。",
+      "senses": [
+        {
+          "id": "诱@yòu@H0",
+          "reading": "yòu",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以言招引：用言语呼召引导他人走向某方（中性初象）。",
+          "source_hint": "《说文·言部》「相訹呼也」；《论语》「夫子循循然善诱人」"
+        },
+        {
+          "id": "诱@yòu@H1",
+          "reading": "yòu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "引导/利诱（Induce）：通过局部报酬或信息释放使对方偏向特定动作。",
+          "source_hint": "《孙子兵法》「利而诱之」"
+        },
+        {
+          "id": "诱@yòu@H1#2",
+          "reading": "yòu",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "诱发/使致（Trigger / Elicit）：使动义，由劝导转为触发某状态或偏离行为。",
+          "source_hint": "先秦两汉「诱敌/诱乱」"
+        },
+        {
+          "id": "诱@yòu@H3",
+          "reading": "yòu",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "诱惑/欲诱：宋明道德语境下指外物引动私欲之伦理贬义。",
+          "source_hint": "宋明语录论「物诱」",
+          "excludes": "道德贬义「物诱」(S3)不可遮蔽激励机制中中性之诱导效应(S1)。"
+        },
+        {
+          "id": "诱@yòu@H4",
+          "reading": "yòu",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "激励诱导/代理指标诱偏（Incentive Inducement / Reward Hacking）：错配激励引导主体偏离原初目标。",
+          "source_hint": "Dao.Alignment.CoGovernance"
+        }
+      ]
+    },
+    {
+      "char": "骗",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "piàn"
+      ],
+      "etymology_h0": "从马扁声，《说文》「跃上马也」（马部），初象本无欺诈义；宋元以后因巧捷设局引申为瞒骗。",
+      "unifying_core": "利用信息不对称制造失实表征以谋取策略优势的行为（注意 H0 为跃马初象，严禁倒植欺诈义）。",
+      "atlas_position": "06簇信息失实与博弈欺骗字，联结「欺」「诈」「瞒」「诱」与 CoGovernance / ProjectedReport。",
+      "senses": [
+        {
+          "id": "骗@piàn@H0",
+          "reading": "piàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "跃上马背（《说文》本义，无欺诈义；古白话犹有「骗马」）。",
+          "source_hint": "《说文·马部》「跃上马也」"
+        },
+        {
+          "id": "骗@piàn@H2",
+          "reading": "piàn",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "局骗/拐骗：唐宋以后由轻捷跳越引申为设局蒙蔽取利。",
+          "source_hint": "宋元话本与公案「拐骗/骗局」"
+        },
+        {
+          "id": "骗@piàn@H3",
+          "reading": "piàn",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "奸骗恶行：伦理道德层面将欺骗定性为品格败坏，替代可验信息通道分析。",
+          "source_hint": "宋明家训与通俗道德评述",
+          "excludes": "品格定性(S3)无法分辨是观测通道盲视还是激励错配。"
+        },
+        {
+          "id": "骗@piàn@H4",
+          "reading": "piàn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "策略欺骗/虚假申报（Strategic Deception / Misreporting）：利用私有监控盲区发送失实信号以套利。",
+          "source_hint": "Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension"
+        }
+      ]
+    },
+    {
+      "char": "欺",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "qī"
+      ],
+      "etymology_h0": "从欠其声，《说文》「诈也」；以虚言口气掩蔽实情、蒙罔他方。",
+      "unifying_core": "输出与真实底层状态不相容的陈述，使观察者基于虚假前提做决策。",
+      "atlas_position": "06簇报告失真与欺罔核心字，联结「诈」「瞒」「骗」「告」「诉」与 ProjectedReport。",
+      "senses": [
+        {
+          "id": "欺@qī@H0",
+          "reading": "qī",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "虚辞罔人：从欠（口气言辞），以不实之辞掩盖真情。",
+          "source_hint": "《说文·欠部》「诈也」"
+        },
+        {
+          "id": "欺@qī@H1",
+          "reading": "qī",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "欺罔/失实表述（Deceive）：使受众依错误报告形成误判。",
+          "source_hint": "《论语·子罕》「吾谁欺，欺天乎」"
+        },
+        {
+          "id": "欺@qī@H3",
+          "reading": "qī",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "毋自欺/良知亏欠：宋明理学将「欺」内化为心性诚敬之道德戒律。",
+          "source_hint": "《大学》注与宋明语录",
+          "excludes": "内省良知戒律(S3)不可替代外部可验之报告一致性检验(S1)。"
+        },
+        {
+          "id": "欺@qī@H4",
+          "reading": "qī",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "欺骗性投影报告（Deceptive Report / Spoofing）：在有限报告通道中提交与真实写史矛盾的表征。",
+          "source_hint": "Dao.Alignment.ProjectedReport"
+        }
+      ]
+    },
+    {
+      "char": "诈",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "zhà"
+      ],
+      "etymology_h0": "从言乍声，《说文》「欺也」；以突然变易之伪辞制造相反或虚构表象。",
+      "unifying_core": "主动构造伪信号或反向输入以诱导误判的对抗性伪造操作。",
+      "atlas_position": "06簇反向输入伪造与对抗信号字，直连 ProjectedReport.oppositeInputs。",
+      "senses": [
+        {
+          "id": "诈@zhà@H0",
+          "reading": "zhà",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "变辞作伪：陡然改易言辞以掩真作假（从言乍声）。",
+          "source_hint": "《说文·言部》「欺也」"
+        },
+        {
+          "id": "诈@zhà@H1",
+          "reading": "zhà",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "诈伪/假报（Feint / Fabricate）：在对抗局势中主动释放相反或虚构信号。",
+          "source_hint": "《孙子兵法·军争》「兵以诈立」"
+        },
+        {
+          "id": "诈@zhà@H2",
+          "reading": "zhà",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "candidate",
+          "gloss": "诈伪律：汉唐法典专设之伪造与诈骗罪名，属制度性条件裁决规范层。",
+          "source_hint": "《唐律疏议·诈伪律》"
+        },
+        {
+          "id": "诈@zhà@H4",
+          "reading": "zhà",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反向输入伪造（Opposite-Input Spoofing）：利用投影盲区构造产生同报告之相反输入。",
+          "source_hint": "Dao.Alignment.ProjectedReport.oppositeInputs"
+        }
+      ]
+    },
+    {
+      "char": "瞒",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "mán"
+      ],
+      "etymology_h0": "从目满声，《说文》「平目也」（目平而难察视）；引申为遮蔽他人耳目、扣留未报。",
+      "unifying_core": "通过省略或扣留关键状态变更，使观察者在不知情中依赖过期投影。",
+      "atlas_position": "06簇未报写入与报告遮蔽字，直连 ProjectedReport.overwrite。",
+      "senses": [
+        {
+          "id": "瞒@mán@H0",
+          "reading": "mán",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "平目不明：目形平满而视察不清（《说文》本义）。",
+          "source_hint": "《说文·目部》「平目也」"
+        },
+        {
+          "id": "瞒@mán@H2",
+          "reading": "mán",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "隐瞒/遮留（Withhold / Mask）：在呈报或交接中有意省去关键记录或异动。",
+          "source_hint": "唐宋文书与公案「隐瞒/欺瞒」"
+        },
+        {
+          "id": "瞒@mán@H3",
+          "reading": "mán",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "欺心隐瞒：道德层面指责不坦白，易混淆「合理摘要省略」与「故意扣留」。",
+          "source_hint": "宋明语录及伦理评注",
+          "excludes": "道德指责(S3)无法替代「写史是否被打标」之形式判据(S1)。"
+        },
+        {
+          "id": "瞒@mán@H4",
+          "reading": "mán",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "未报写入/覆写遮蔽（Unreported Write / Overwrite Masking）：写后未同步更新报告导致投影失真。",
+          "source_hint": "Dao.Alignment.ProjectedReport.overwrite"
+        }
+      ]
+    },
+    {
+      "char": "窃",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "qiè"
+      ],
+      "etymology_h0": "从穴从米从卨（象穴中潜藏偷米），《说文》「盗自中出曰窃」；本义为自内部暗中私取。",
+      "unifying_core": "绕过公开授权与审计留痕，自系统内部潜行变更或转移资源与状态。",
+      "atlas_position": "06簇越权暗改与未记写入字，联结「瞒」「私」「录」「告」与 ProjectedReport。",
+      "senses": [
+        {
+          "id": "窃@qiè@H0",
+          "reading": "qiè",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "穴中潜取：自仓穴内部暗中盗取米谷（《说文》「盗自中出曰窃」）。",
+          "source_hint": "《说文·穴部》「盗自中出曰窃」"
+        },
+        {
+          "id": "窃@qiè@H1",
+          "reading": "qiè",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "私取/窃夺（Covert Appropriation）：未经授权与记录而暗自转移资源或权柄。",
+          "source_hint": "《庄子·胠箧》「窃钩者诛，窃国者为诸侯」"
+        },
+        {
+          "id": "窃@qiè@H2",
+          "reading": "qiè",
+          "era": "H2",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "谦辞「私下/窃以为」：汉唐奏疏书信中表谦抑之副词用法。",
+          "source_hint": "汉唐书启「窃闻」「窃以为」"
+        },
+        {
+          "id": "窃@qiè@H4",
+          "reading": "qiè",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "越权暗改/未记写入（Unauthorized Unlogged Mutation）：绕过显式标记通道悄悄覆写状态。",
+          "source_hint": "Dao.Alignment.ProjectedReport.overwrite"
+        }
+      ]
+    },
+    {
+      "char": "告",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "gào",
+        "gù"
+      ],
+      "etymology_h0": "从牛从口，《说文》「牛触人，角著横木，所以告人也」；本义为系木示警，后分化去声 `gào`（报告、控告）与古入声旧读 `gù`（虔告、请命、告朔）。",
+      "unifying_core": "把内部状态、风险或诉求转为外部可接收消息之显式通知算子；严辨 `gào`（上报/指控）与 `gù`（礼制虔告）。",
+      "atlas_position": "06簇必选异读与报告输出核心字，直连「诉」「录」「警」「瞒」「欺」与 ProjectedReport。",
+      "senses": [
+        {
+          "id": "告@gào@H0",
+          "reading": "gào",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "牛角横木示警：以显眼标识与口言提前警示众人。",
+          "source_hint": "甲骨/金文，《说文·口部》"
+        },
+        {
+          "id": "告@gào@H1",
+          "reading": "gào",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "报告/通知（Report / Inform）：向他方显式传递内部状态或观察所得。",
+          "source_hint": "《论语》《左传》告之以实"
+        },
+        {
+          "id": "告@gù@H1",
+          "reading": "gù",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "虔告/启告（旧读 gù，古沃切）：按礼制向尊长或宗庙正式请命与禀告。",
+          "source_hint": "《礼记·曲礼》「出必告，反必面」；《论语》「告朔」"
+        },
+        {
+          "id": "告@gào@H1#2",
+          "reading": "gào",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "告示/报告书（Report Artifact）：由「告」名物化，指可留存核对之陈述文档。",
+          "source_hint": "先秦「告文/文告」"
+        },
+        {
+          "id": "告@gào@H2",
+          "reading": "gào",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "candidate",
+          "gloss": "控告/告发：秦汉唐成文法中启动官府查办之告发程序。",
+          "source_hint": "秦汉简牍及《唐律疏议·斗讼》"
+        },
+        {
+          "id": "告@gào@H4",
+          "reading": "gào",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "显式报告输出/状态上报（Projected Report / Emit）：对外可观测之固定投影报告。",
+          "source_hint": "Dao.Alignment.ProjectedReport.History"
+        }
+      ]
+    },
+    {
+      "char": "诉",
+      "family": "06_governance_timing_harmony",
+      "readings": [
+        "sù"
+      ],
+      "etymology_h0": "从言斥声（古亦作「訴」「愬」），《说文》「告也」；本义为因受损或受屈而向他方陈述申诉。",
+      "unifying_core": "由承受后果一方主动向上发起之异议申报与复核请求。",
+      "atlas_position": "06簇承受者反诉与申诉通道字，与「告」近义微别（自上而下或平级通告 vs 受损方上告申辩）。",
+      "senses": [
+        {
+          "id": "诉@sù@H0",
+          "reading": "sù",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "陈言申诉：因受损或受诬而开口告辩（古作「愬」）。",
+          "source_hint": "《说文·言部》「告也」；《论语》「肤受之愬」"
+        },
+        {
+          "id": "诉@sù@H1",
+          "reading": "sù",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "申诉/陈诉（Appeal / Dispute）：承受后果者向裁决方提交异议与实据。",
+          "source_hint": "《礼记》《左传》诉冤申理"
+        },
+        {
+          "id": "诉@sù@H1#2",
+          "reading": "sù",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "诉辞/异议书（Claim Record）：由「诉」名物化，指固定供复核之书面异议。",
+          "source_hint": "先秦「辞诉」"
+        },
+        {
+          "id": "诉@sù@H2",
+          "reading": "sù",
+          "era": "H2",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "candidate",
+          "gloss": "诉讼程序：汉唐制度法典中由申诉引发之审理与复核流程。",
+          "source_hint": "《唐律疏议·斗讼》"
+        },
+        {
+          "id": "诉@sù@H4",
+          "reading": "sù",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "受损方上报/标记异议（Tagged Dispute / Escalation Report）：穿透总额盲视并要求复核之显式报告通道。",
+          "source_hint": "Dao.Alignment.ProjectedReport.taggedExactIff"
+        }
+      ]
     }
   ]
 }
