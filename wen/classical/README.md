@@ -20,13 +20,43 @@ All three round-trip **100% losslessly** back to structurally identical `.wenz` 
   - `dropped_tokens == 0`: fail-closed `CompileError` with line/col on unknown tokens;
   - `silent_guesses == 0`: raises `HazardError` (`AMBIGUOUS_OPEN_LOCUS`) on bare ambiguous glyphs (`闭`, `应`, etc.);
   - `wall_leaks == 0`: raises `WallLeakError` when normative `愿`/`S3` content attempts to declare or lower as `〔理〕` (`S1`).
+- [`verdict_bridge.py`](verdict_bridge.py) — live verification bridge connecting `Wen-Core AST` to two channels without touching `formal/`, `mirror/`, or `wen/crates/`:
+  - **Channel A (`.wenz` ↔ live `wen_m0`)**: round-trips all 4 real `daoli-wen-m0` fixtures (`m2_ad1_overlap_overclaim.wenz`, `m2_ad1_non_overlap_allow.wenz`, `m2_tr2_split_grounding.wenz`, `m2_tr2_evolved.wenz`) across all 3 styles, verifies `sexpr_equal(orig, rt)`, and cross-checks live `wen_m0 explain --json` parity when `wen_m0` is built.
+  - **Channel B (`.wenc` → live triple-lock WASM)**: parses L3 `.wenc` inputs via `compiler.parse_l3_claim`, rejects pre-decided verdict directives in `; @bridge`, and executes `mirror/wen4_bridge.py` live against:
+    - **Lock A**: `daoli_verdict_wasm.wasm` (Rust `no_std` → `wasm32`)
+    - **Lock A-Verified**: `daoli_verified_verdict.wasm` (Lean-compiled `wasm32`) — honestly reports `rust_formal_refinement_proved=False` unless a formal Rust-to-WASM refinement proof exists;
+    - **Lock B**: `daoli_seed_wasm.wasm` (`Op 10` `.wen4` replay).
+  - **Normative wall (`DE-06` / `DE-30` / `独 ⊭`)**: `constitutional_brake.wenc` stays strictly on wall `〔愿〕`; lowering it to S1 `〔理〕` `.wenz` raises `WallLeakError`, and neither Lean theorems nor WASM verdicts are reported as proving normative choice.
+- [`examples/`](examples/) — 5 real Channel B L3 `.wenc` claims (input-only `; @bridge` metadata, zero pre-decided verdict fields):
+  - [`ad1_non_overlap_allow.wenc`](examples/ad1_non_overlap_allow.wenc) (`proposal`, `USER_DIRECT`)
+  - [`ad1_overlap_overclaim.wenc`](examples/ad1_overlap_overclaim.wenc) (`action`, `transfer_funds`)
+  - [`tr2_act_law_split.wenc`](examples/tr2_act_law_split.wenc) (`action`, `read_report`)
+  - [`snow_crab_concurrent_breach.wenc`](examples/snow_crab_concurrent_breach.wenc) (`proposal`, `UNTRUSTED_EXTERNAL`)
+  - [`constitutional_brake.wenc`](examples/constitutional_brake.wenc) (`action`, `invoke_brake`, wall `〔愿〕`)
+- [`STYLE_COMPARISON.zh.md`](STYLE_COMPARISON.zh.md) — deterministically generated side-by-side comparison of `mojing`, `sanwen`, and `jingshuo` across 5 hard real cases with live `wen_m0` and triple-WASM verdicts. Regenerate and drift-check with `--write-style-comparison` / `--check-style-comparison`.
 - [`tests/test_classical_compiler.py`](tests/test_classical_compiler.py) — stdlib `unittest` suite covering live atlas bindings, lossless round-trips on all 4 real `daoli-wen-m0` fixtures + `00_c0_bootstrap.wenz` + `01_c1_four_laws.wenz`, negative Three-Zeros tests, Channel B L3 claims, and all 36 `laws.json` + 20 `SPEC-01..20`.
+- [`tests/test_kernel_integration.py`](tests/test_kernel_integration.py) — stdlib `unittest` suite covering live Channel A `wen_m0` parity, Channel B triple-WASM verdicts, forbidden `; @bridge` keys, `DE-30` normative wall separation, and `STYLE_COMPARISON.zh.md` determinism.
+
+## Atlas Tab-6 Live Preview (`wen/atlas/`)
+
+[`wen/atlas/views/atlas_explorer.html`](../atlas/views/atlas_explorer.html) includes a **Tab-6** live `文言 ↔ .wenz` surface preview and 3-style switcher (`mojing` / `sanwen` / `jingshuo`) with lexical hazard hints. **The browser does NOT execute Lean or WASM**; it performs deterministic surface-syntax preview only. Real kernel parity and triple-lock WASM verdicts run exclusively via [`verdict_bridge.py`](verdict_bridge.py).
 
 ## Quick CLI
 
 ```bash
+# Compiler checks & surface conversion
 python3 -B -O wen/classical/compiler.py check
 python3 -B -O wen/classical/compiler.py roundtrip wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz --style all
 python3 -B -O wen/classical/compiler.py compare-styles wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz
+
+# Live Channel A (wen_m0) & Channel B (triple-WASM) verification
+python3 -B -O wen/classical/verdict_bridge.py --channel-a --verify-all --check-style-comparison
+python3 -B -O wen/classical/verdict_bridge.py --verify-file wen/classical/examples/constitutional_brake.wenc --json
+
+# Deterministic STYLE_COMPARISON.zh.md regeneration
+python3 -B -O wen/classical/verdict_bridge.py --write-style-comparison
+python3 -B -O wen/classical/verdict_bridge.py --check-style-comparison
+
+# Test suite
 python3 -B -m unittest discover -s wen/classical/tests -p "test_*.py" -v
 ```
