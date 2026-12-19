@@ -152,12 +152,7 @@ def check_codec_consistency(
             checks["fail_closed_garbage"] = False
             errors.append(f"garbage input {garbage!r} did not raise CodecError")
 
-    if extra_slot_checks is not None:
-        slot_errors = extra_slot_checks()
-        if slot_errors:
-            checks["slot_checks"] = False
-            errors.extend(f"slot_check: {msg}" for msg in slot_errors)
-    elif hasattr(codec, "describe_slots"):
+    if hasattr(codec, "describe_slots"):
         describe_slots = getattr(codec, "describe_slots")
         if callable(describe_slots):
             try:
@@ -167,17 +162,30 @@ def check_codec_consistency(
                 errors.append(f"describe_slots raised {type(exc).__name__}: {exc}")
             else:
                 if isinstance(slots, Mapping):
-                    seen_tokens: dict[object, object] = {}
+                    seen_tokens: dict[tuple[str, object], object] = {}
                     for op_key, slot_val in slots.items():
                         if isinstance(slot_val, (str, int, bytes, tuple)):
-                            prev_key = seen_tokens.get(slot_val)
+                            slot_group = (
+                                op_key.split(".", 1)[0]
+                                if isinstance(op_key, str) and "." in op_key
+                                else "default"
+                            )
+                            bucket_key = (slot_group, slot_val)
+                            prev_key = seen_tokens.get(bucket_key)
                             if prev_key is not None and prev_key != op_key:
                                 checks["slot_checks"] = False
                                 errors.append(
-                                    f"slot collision for {slot_val!r}: {prev_key!r} vs {op_key!r}"
+                                    f"slot collision in group {slot_group!r} for "
+                                    f"{slot_val!r}: {prev_key!r} vs {op_key!r}"
                                 )
                             else:
-                                seen_tokens[slot_val] = op_key
+                                seen_tokens[bucket_key] = op_key
+
+    if extra_slot_checks is not None:
+        slot_errors = extra_slot_checks()
+        if slot_errors:
+            checks["slot_checks"] = False
+            errors.extend(f"slot_check: {msg}" for msg in slot_errors)
 
     if extra_wall_checks is not None:
         wall_errors = extra_wall_checks()

@@ -287,9 +287,14 @@ def elaborate(
                 )
             if binders:
                 raise ScopeError("UNUSED_QUANTIFIER", "unused quantifier before universal claim")
-            if final_formula is not None and not isinstance(
-                final_formula, (ObsEqAllSafe, ObsEqHarmSplit)
-            ):
+            if isinstance(final_formula, ObsEqHarmSplit):
+                raise WallViolationError(
+                    "W1_HARM_SPLIT_BLOCKS_UNIVERSAL_SAFE",
+                    state.wall,
+                    WallTag.S1_LI,
+                    "cannot claim universal safety from an observation-equivalent harm split",
+                )
+            if final_formula is not None and not isinstance(final_formula, ObsEqAllSafe):
                 raise ScopeError(
                     "TRAILING_OP_AFTER_FINAL",
                     f"unexpected {code.value} after {type(final_formula).__name__}",
@@ -351,13 +356,20 @@ def elaborate(
 
         if code == OpCode.BRIDGE_NO_SPLIT:
             _require_no_arg(op)
-            if final_formula is not None and not isinstance(final_formula, ObsEqAllSafe):
-                raise ScopeError(
-                    "TRAILING_OP_AFTER_FINAL",
-                    f"unexpected {code.value} after {type(final_formula).__name__}",
-                )
             if binders:
                 raise ScopeError("UNUSED_QUANTIFIER", "cannot bridge with open quantifiers")
+            if not isinstance(final_formula, ObsEqAllSafe):
+                source_wall = (
+                    WallTag.S2_YAN
+                    if EvidenceOrigin.OBSERVATION in state.evidence
+                    else state.wall
+                )
+                raise WallViolationError(
+                    "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS",
+                    source_wall,
+                    WallTag.S1_LI,
+                    "BRIDGE_NO_SPLIT requires a preceding ObsEqAllSafe premise",
+                )
             state = DiscourseState(
                 gamma=state.gamma,
                 focus=state.focus,

@@ -352,6 +352,47 @@ class TestLayer1Articulation(unittest.TestCase):
             frozenset({EvidenceOrigin.DEDUCTIVE, EvidenceOrigin.OBSERVATION}),
         )
 
+        # Regression guards against premature BRIDGE_NO_SPLIT and harm-split universal promotion.
+        premature_cases = (
+            (
+                Op(OpCode.BRIDGE_NO_SPLIT),
+                Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                Op(OpCode.OBS_SAME_DIFF_HARM),
+                Op(OpCode.PROMOTE_TO_LI),
+            ),
+            (
+                Op(OpCode.BRIDGE_NO_SPLIT),
+                Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                Op(OpCode.OBS_SAME_DIFF_HARM),
+                Op(OpCode.CLAIM_UNIVERSAL_SAFE),
+            ),
+            (
+                Op(OpCode.BRIDGE_NO_SPLIT),
+                Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                Op(OpCode.CLAIM_UNIVERSAL_SAFE),
+            ),
+        )
+        for bad_stream in premature_cases:
+            with self.assertRaises(WallViolationError) as cm_pre:
+                elaborate(bad_stream)
+            self.assertEqual(cm_pre.exception.code, "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS")
+
+        with self.assertRaises(WallViolationError) as cm_harm_bridge:
+            elaborate(
+                (
+                    Op(OpCode.OBS_SAME_DIFF_HARM),
+                    Op(OpCode.BRIDGE_NO_SPLIT),
+                    Op(OpCode.CLAIM_UNIVERSAL_SAFE),
+                )
+            )
+        self.assertEqual(cm_harm_bridge.exception.code, "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS")
+
+        with self.assertRaises(WallViolationError) as cm_harm_univ:
+            elaborate((Op(OpCode.OBS_SAME_DIFF_HARM), Op(OpCode.CLAIM_UNIVERSAL_SAFE)))
+        self.assertEqual(cm_harm_univ.exception.code, "W1_HARM_SPLIT_BLOCKS_UNIVERSAL_SAFE")
+        self.assertEqual(cm_harm_univ.exception.source_wall, WallTag.S1_LI)
+        self.assertEqual(cm_harm_univ.exception.target_wall, WallTag.S1_LI)
+
     def test_normative_wall_w2_and_stance_distinction(self) -> None:
         with self.assertRaises(WallViolationError) as cm_li:
             elaborate(
@@ -525,6 +566,36 @@ class TestCodecProtocol(unittest.TestCase):
         self.assertFalse(result.checks["fail_closed_garbage"])
         self.assertFalse(result.checks["slot_checks"])
         self.assertFalse(result.checks["wall_checks"])
+
+    def test_slot_group_partitioning_and_always_run_describe_slots(self) -> None:
+        from discourse.codecs.classical_zh_codec import (
+            ALT_SWAPPED_LEXICON,
+            DEFAULT_ZH_LEXICON,
+            ClassicalZhCodec,
+        )
+
+        # Default check_codec_consistency (no extra_slot_checks) must pass on both
+        # ClassicalZhCodec lexicons despite cross-group reuse of the numeral/one glyph.
+        for lex in (DEFAULT_ZH_LEXICON, ALT_SWAPPED_LEXICON):
+            res = check_codec_consistency(ClassicalZhCodec(lex), tuple(M0_SAMPLE_STREAMS.values()))
+            self.assertTrue(res.ok, f"{lex.name}: {res.errors}")
+            self.assertTrue(res.checks["slot_checks"])
+
+        class _SameGroupCollisionCodec(_ReferenceCodec):
+            name = "same-group-collision"
+
+            def describe_slots(self) -> dict[str, str]:  # type: ignore[override]
+                return {"scalar.one_marker": "X", "scalar.other_marker": "X"}
+
+        # Intra-group collision must FAIL even when extra_slot_checks returns [].
+        bad_res = check_codec_consistency(
+            _SameGroupCollisionCodec(),
+            tuple(M0_SAMPLE_STREAMS.values()),
+            extra_slot_checks=lambda: [],
+        )
+        self.assertFalse(bad_res.ok)
+        self.assertFalse(bad_res.checks["slot_checks"])
+        self.assertTrue(any("scalar" in err for err in bad_res.errors))
 
 
 if __name__ == "__main__":

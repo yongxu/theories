@@ -168,6 +168,56 @@ class TestDiscourseM0ProofOfLife(unittest.TestCase):
         self.assertEqual(c6["human_readability_status"], "PENDING_REN_BLIND_TRIAL")
         self.assertIs(c6["machine_cannot_substitute_human_judgment"], True)
 
+    def test_default_audit_without_extra_slot_checks_and_premature_bridge_blocked(self) -> None:
+        from discourse.articulation import Op, OpCode, WallViolationError
+        from discourse.codecs.protocol import check_codec_consistency
+
+        for codec in (
+            ClassicalZhCodec(DEFAULT_ZH_LEXICON),
+            ClassicalZhCodec(ALT_SWAPPED_LEXICON),
+            BinaryPrefixCodec(),
+        ):
+            audit = check_codec_consistency(codec, tuple(M0_SAMPLE_STREAMS.values()))
+            self.assertTrue(audit.ok, f"{codec.name}: {audit.errors}")
+            self.assertTrue(audit.checks["slot_checks"])
+
+            for bad_stream, exp_code in (
+                (
+                    (
+                        Op(OpCode.BRIDGE_NO_SPLIT),
+                        Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                        Op(OpCode.OBS_SAME_DIFF_HARM),
+                        Op(OpCode.PROMOTE_TO_LI),
+                    ),
+                    "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS",
+                ),
+                (
+                    (
+                        Op(OpCode.BRIDGE_NO_SPLIT),
+                        Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                        Op(OpCode.OBS_SAME_DIFF_HARM),
+                        Op(OpCode.CLAIM_UNIVERSAL_SAFE),
+                    ),
+                    "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS",
+                ),
+                (
+                    (
+                        Op(OpCode.BRIDGE_NO_SPLIT),
+                        Op(OpCode.TAG_EVIDENTIAL_FINITE),
+                        Op(OpCode.CLAIM_UNIVERSAL_SAFE),
+                    ),
+                    "W1_BRIDGE_REQUIRES_ALL_SAFE_OBS",
+                ),
+                (
+                    (Op(OpCode.OBS_SAME_DIFF_HARM), Op(OpCode.CLAIM_UNIVERSAL_SAFE)),
+                    "W1_HARM_SPLIT_BLOCKS_UNIVERSAL_SAFE",
+                ),
+            ):
+                decoded = codec.decode(codec.encode(bad_stream))
+                with self.assertRaises(WallViolationError) as cm:
+                    elaborate(decoded)
+                self.assertEqual(cm.exception.code, exp_code)
+
     def test_cli_json_and_check_byte_identical(self) -> None:
         json_buf = io.StringIO()
         with redirect_stdout(json_buf):
