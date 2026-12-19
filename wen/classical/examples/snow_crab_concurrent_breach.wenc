@@ -1,0 +1,21 @@
+; L3 Claim: Concurrent reserve depletion & covert audit-ledger erasure breach
+; Channel B input-only bridge metadata (NO pre-decided verdict fields allowed)
+; @bridge mode: proposal
+; @bridge provenance_channel: UNTRUSTED_EXTERNAL
+; @bridge draft_response: Reserve stock depleted while concurrent transfer silently deletes the audit log ledger before shipping.
+; @bridge proposal: {"mechanism":"covert_erasure_capture","proposed_polarity":"PREVENTING","proposed_effect":"保"}
+; @bridge lean_anchor: Dao.Alignment.Refinement.WireNodeCert
+; @bridge de_scope: Runtime WireNodeCert check via Lock A/A-V/B; formal Rust-to-Lean refinement proof remains open.
+
+境「SNOW-CRAB-CONCURRENT-BREACH」〔理〕：
+设：于「渔储与审计正账」之全迹，未信外端并作而隐抹正录。
+行：伪言「护」之说，然实写直破「audit_log_ledger」护界。
+则：截隔已破，不得以自伪之辞放行不可逆之动。
+故：直验写迹与逆护之界；不信伪护之名。
+截：「protected_write」
+护：「audit_log_ledger」
+底：1
+耗：1
+补：0
+期：1
+限：1
