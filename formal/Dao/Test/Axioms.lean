@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `50` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `49` core theory submodules, excluding `Dao.Core.Meta`) plus the `28`
+Enforces the `0`-axiom `Init`-only contract across all `56` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `55` core theory submodules, excluding `Dao.Core.Meta`) plus the `28`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.RealHarmSplitBridge`, `Dao.Alignment.OssCommitSplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.EndogenousLockIn`, `Dao.Alignment.MultiAgentCoSelection`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.TimelyObservation`, `Dao.Alignment.DistinctionGenesis`, `Dao.Alignment.FollowableHarmony`, `Dao.Alignment.UnitFormation`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`, `Dao.Alignment.ShengshengSkeleton`, `Dao.Alignment.ShengshengDynamics`, `Dao.Alignment.ShengshengBoundary`, `Dao.Alignment.DecentralizedPersistence`, `Dao.Alignment.SovereignGovernance`, `Dao.Alignment.SovereignGovernanceExec`, `Dao.Alignment.VerdictKernel`, `Dao.Alignment.WasmCore`, `Dao.Alignment.ExtractorRefinement`, `Dao.Alignment.VerifiedVerdictWasmScalars`, `Dao.Alignment.VerifiedVerdictWasmCuts`, `Dao.Alignment.VerifiedVerdictWasm`), and the standard-axiom Mathlib contract across all `21` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`, `NondetSerialSync`, `AdaptiveSerialSync`, `SelfReferenceBoundary`, `NumberGenesis`, `ScaleObstructions`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`, `SerialStream`, `CrossModelTransfer`, `DynamicWriteGraph`, `OperatorGenesis`, `CrossModelResourceControl`, `NondetSerialSync`, `AdaptiveSerialSync`, `SelfReferenceBoundary`, `NumberGenesis`, `ScaleObstructions`, `ZeroBoundary`, `StockInitiality`, `NumberArithmetic`, `ModalFixpoint`, `CounterMachine`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`, `AdaptiveQuotientRollout`, `ProbAdaptiveSync`), every `0`-axiom domain module
@@ -39,7 +39,8 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
      - `*.injEq` constants permitted `axioms ⊆ [propext]` (with zero `.injEq` exemption enforced
        across all declarations of `CrossModelTransfer`, `CrossModelResourceControl`,
        `DynamicWriteGraph`, `NondetSerialSync`, `AdaptiveSerialSync`, `SelfReferenceBoundary`,
-       `NumberGenesis`, `ScaleObstructions`,
+       `NumberGenesis`, `ScaleObstructions`, `ZeroBoundary`, `StockInitiality`,
+       `NumberArithmetic`, `ModalFixpoint`, `CounterMachine`,
        `TimelyObservation`, `ShengshengSkeleton`, `ShengshengDynamics`,
        `ShengshengBoundary`, `DecentralizedPersistence`, `SovereignGovernance`, `SovereignGovernanceExec`,
        `VerdictKernel`, `WasmCore`, `ExtractorRefinement`, `VerifiedVerdictWasmScalars`,
@@ -1869,6 +1870,182 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.ScaleObstructions.integerWalletOrderVsExactPriceGap' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.ScaleObstructions.integerWalletOrderVsExactPriceGap
+
+-- `Dao.Core.ZeroBoundary` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.ZeroBoundary.boundaryZeroUniqueUpToBehEq' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.boundaryZeroUniqueUpToBehEq
+
+/-- info: 'Dao.Core.ZeroBoundary.neutralOfCancellativeIdempotent' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.neutralOfCancellativeIdempotent
+
+/-- info: 'Dao.Core.ZeroBoundary.neutralOfLocalNoEffect' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.neutralOfLocalNoEffect
+
+/-- info: 'Dao.Core.ZeroBoundary.boolOrIdempotentNotNeutralWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.boolOrIdempotentNotNeutralWitness
+
+/-- info: 'Dao.Core.ZeroBoundary.noBoundaryZeroInStrictMergeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.noBoundaryZeroInStrictMergeWitness
+
+/-- info: 'Dao.Core.ZeroBoundary.zeroIsBoundaryRelative' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.zeroIsBoundaryRelative
+
+/-- info: 'Dao.Core.ZeroBoundary.wideningBoundarySplitsZero' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.wideningBoundarySplitsZero
+
+/-- info: 'Dao.Core.ZeroBoundary.strictBridgeToNumberGenesis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.strictBridgeToNumberGenesis
+
+/-- info: 'Dao.Core.ZeroBoundary.behBridgeIterAddBijection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.behBridgeIterAddBijection
+
+/-- info: 'Dao.Core.ZeroBoundary.boolOrDrainCollapseFailsRetrieval' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.boolOrDrainCollapseFailsRetrieval
+
+/-- info: 'Dao.Core.ZeroBoundary.idOpsFailEmptySeparation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ZeroBoundary.idOpsFailEmptySeparation
+
+-- `Dao.Core.StockInitiality` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.StockInitiality.rawStockRemoveHasNoStrictReconstructionAnyStep' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.rawStockRemoveHasNoStrictReconstructionAnyStep
+
+/-- info: 'Dao.Core.StockInitiality.stockSetoidInitial' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.stockSetoidInitial
+
+/-- info: 'Dao.Core.StockInitiality.normalizeEqIffBehEq' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.normalizeEqIffBehEq
+
+/-- info: 'Dao.Core.StockInitiality.normalizeAdd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.normalizeAdd
+
+/-- info: 'Dao.Core.StockInitiality.normalizeRemove' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.normalizeRemove
+
+/-- info: 'Dao.Core.StockInitiality.normalizeJoin' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.normalizeJoin
+
+/-- info: 'Dao.Core.StockInitiality.canonicalStockInitial' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.StockInitiality.canonicalStockInitial
+
+-- `Dao.Core.NumberArithmetic` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.NumberArithmetic.ltTrichotomy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.ltTrichotomy
+
+/-- info: 'Dao.Core.NumberArithmetic.leDecTrueIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.leDecTrueIff
+
+/-- info: 'Dao.Core.NumberArithmetic.decEqTrueIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.decEqTrueIff
+
+/-- info: 'Dao.Core.NumberArithmetic.initialPositiveFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.initialPositiveFloor
+
+/-- info: 'Dao.Core.NumberArithmetic.initialZeroFloorSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.initialZeroFloorSeparates
+
+/-- info: 'Dao.Core.NumberArithmetic.ltAcc' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.ltAcc
+
+/-- info: 'Dao.Core.NumberArithmetic.divModSpec' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.divModSpec
+
+/-- info: 'Dao.Core.NumberArithmetic.divModUnique' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.divModUnique
+
+/-- info: 'Dao.Core.NumberArithmetic.pairUnpair' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.pairUnpair
+
+/-- info: 'Dao.Core.NumberArithmetic.unpairPair' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.NumberArithmetic.unpairPair
+
+-- `Dao.Core.ModalFixpoint` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.ModalFixpoint.evalMuUnfoldLfp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.evalMuUnfoldLfp
+
+/-- info: 'Dao.Core.ModalFixpoint.evalMuUnfoldGfp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.evalMuUnfoldGfp
+
+/-- info: 'Dao.Core.ModalFixpoint.nestedShadowingFormulaWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.nestedShadowingFormulaWitness
+
+/-- info: 'Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel
+
+/-- info: 'Dao.Core.ModalFixpoint.notMuReachIffNuAvoid' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.notMuReachIffNuAvoid
+
+/-- info: 'Dao.Core.ModalFixpoint.muBadImpliesNotNuSafe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.muBadImpliesNotNuSafe
+
+/-- info: 'Dao.Core.ModalFixpoint.notNuSafeConverseImpliesDeMorgan' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.notNuSafeConverseImpliesDeMorgan
+
+/-- info: 'Dao.Core.ModalFixpoint.boxVacuousAtDeadlock' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.boxVacuousAtDeadlock
+
+/-- info: 'Dao.Core.ModalFixpoint.guaranteeCanEqEnabledBoxOnSingleAct' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.guaranteeCanEqEnabledBoxOnSingleAct
+
+/-- info: 'Dao.Core.ModalFixpoint.muDiamondIffExistsApprox' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.muDiamondIffExistsApprox
+
+/-- info: 'Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness
+
+-- `Dao.Core.CounterMachine` (strict `#[]` zero-axiom `Init`-only, zero `.injEq` `propext`)
+/-- info: 'Dao.Core.CounterMachine.cmHaltsIffMuFormula' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.cmHaltsIffMuFormula
+
+/-- info: 'Dao.Core.CounterMachine.cmNeverHaltsIffNuFormula' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.cmNeverHaltsIffNuFormula
+
+/-- info: 'Dao.Core.CounterMachine.cmNotHaltsIffNeverHalts' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.cmNotHaltsIffNeverHalts
+
+/-- info: 'Dao.Core.CounterMachine.stockMachineStepRefines' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.stockMachineStepRefines
+
+/-- info: 'Dao.Core.CounterMachine.stockMachineHaltsIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.stockMachineHaltsIff
+
+/-- info: 'Dao.Core.CounterMachine.stockMachineTagIndep' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.stockMachineTagIndep
+
+/-- info: 'Dao.Core.CounterMachine.addProgramRunsExact' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.addProgramRunsExact
+
+/-- info: 'Dao.Core.CounterMachine.doubleProgramRunsExact' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.doubleProgramRunsExact
+
+/-- info: 'Dao.Core.CounterMachine.zeroBranchProgramOnZero' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.zeroBranchProgramOnZero
+
+/-- info: 'Dao.Core.CounterMachine.loopProgramNeverHalts' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.loopProgramNeverHalts
+
+/-- info: 'Dao.Core.CounterMachine.diagFlipHaltsIffOutputZero' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.diagFlipHaltsIffOutputZero
+
+/-- info: 'Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider
+
+/-- info: 'Dao.Core.CounterMachine.countdownPrefixSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.countdownPrefixSplit
+
+/-- info: 'Dao.Core.CounterMachine.soundNonhaltingCertMissesLoopMate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.soundNonhaltingCertMissesLoopMate
+
+/-- info: 'Dao.Core.CounterMachine.rankedCounterMachineRunTotal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.rankedCounterMachineRunTotal
+
+/-- info: 'Dao.Core.CounterMachine.loopHasNoDecreasingRank' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.loopHasNoDecreasingRank
+
+/-- info: 'Dao.Core.CounterMachine.countdownFiniteLogSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.countdownFiniteLogSplit
+
+/-- info: 'Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine
 
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
@@ -3837,6 +4014,11 @@ run_cmd do
     `Dao.Core.SelfReferenceBoundary,
     `Dao.Core.NumberGenesis,
     `Dao.Core.ScaleObstructions,
+    `Dao.Core.ZeroBoundary,
+    `Dao.Core.StockInitiality,
+    `Dao.Core.NumberArithmetic,
+    `Dao.Core.ModalFixpoint,
+    `Dao.Core.CounterMachine,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -3903,8 +4085,9 @@ run_cmd do
     `Dao.Alignment.FollowableHarmony,
     `Dao.Alignment.UnitFormation
   ]
+  let modNames := env.header.moduleNames
   for m in expectedModules do
-    unless env.header.moduleNames.contains m do
+    unless modNames.contains m do
       throwError "Missing expected module in environment: {m}"
   let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let zeroAxiomDomains : Array String := #[
@@ -3978,7 +4161,7 @@ run_cmd do
   for (n, _) in env.constants do
     let modName : Lean.Name :=
       match env.getModuleIdxFor? n with
-      | some idx => env.header.moduleNames[idx.toNat]!
+      | some idx => modNames[idx.toNat]!
       | none => env.mainModule
     let modStr := modName.toString
     let isMeta := modStr == "Dao.Core.Meta" || modStr.startsWith "Dao.Core.Meta."
@@ -4053,6 +4236,11 @@ run_cmd do
     `Dao.Core.SelfReferenceBoundary,
     `Dao.Core.NumberGenesis,
     `Dao.Core.ScaleObstructions,
+    `Dao.Core.ZeroBoundary,
+    `Dao.Core.StockInitiality,
+    `Dao.Core.NumberArithmetic,
+    `Dao.Core.ModalFixpoint,
+    `Dao.Core.CounterMachine,
     `Dao.Alignment.DecentralizedPersistence,
     `Dao.Alignment.SovereignGovernance,
     `Dao.Alignment.SovereignGovernanceExec,
@@ -4070,13 +4258,14 @@ run_cmd do
     `Dao.Alignment.FollowableHarmony,
     `Dao.Alignment.UnitFormation
   ]
+  let modNames := env.header.moduleNames
   for targetMod in strictZeroModules do
     let mut strictBad : Array String := #[]
     let mut strictCount : Nat := 0
     for (n, _) in env.constants do
       let modName : Lean.Name :=
         match env.getModuleIdxFor? n with
-        | some idx => env.header.moduleNames[idx.toNat]!
+        | some idx => modNames[idx.toNat]!
         | none => env.mainModule
       if modName == targetMod then
         strictCount := strictCount + 1

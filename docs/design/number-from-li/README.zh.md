@@ -1,9 +1,9 @@
 # 从「理」中长出「数」：成一、失灵、破一升维与带界之量
 
-> **状态：** 已获 Astra 6.3 终审签收 **`SIGN-OFF (P0=0, P1=0)`**（`10/10 PASS`，会话 `01a28b80-2f1f-7200-9522-8d347d6e0113`；`Dao.Test.Axioms` 全环境扫描与各模块严格 `#[]` 核对已落盘）  
-> **范围：** 统一 Route A（`Dao.Core.NumberGenesis`、`Dao.Core.ScaleObstructions`）与 Route B（`Dao.Alignment.UnitFormation`）的架构总纲  
+> **状态：** 第一阶（Round 1：Route A `NumberGenesis`/`ScaleObstructions` + Route B `UnitFormation`）已获 Astra 6.3 终审签收 **`SIGN-OFF (P0=0, P1=0)`**（`10/10 PASS`，会话 `01a28b80-2f1f-7200-9522-8d347d6e0113`）；第二阶（Round 2：`ZeroBoundary` → `StockInitiality` → `NumberArithmetic` → `ModalFixpoint` → `CounterMachine`）已获 Astra 6.3 终审签收 **`SIGN-OFF (P0=0, P1=0, 10/10 PASS)`**（会话 `01a28bbc-77fd-7bb1-8014-c98cc3314d65`），并已完成 `Dao.Test.Axioms`（3,476 jobs，24,414 常量，33 个 `strictZeroModules` 全过）与 `core-isolated`（88/88 jobs）端到端构建核验  
+> **范围：** 统一第一阶 Route A（`Dao.Core.NumberGenesis`、`Dao.Core.ScaleObstructions`），Route B（`Dao.Alignment.UnitFormation`），以及第二阶五模块（`Dao.Core.ZeroBoundary`、`Dao.Core.StockInitiality`、`Dao.Core.NumberArithmetic`、`Dao.Core.ModalFixpoint`、`Dao.Core.CounterMachine`）的架构总纲  
 > **关联入口：** [项目总纲](../../../AGENTS.md) · [立向](../../../THEWAY.md) · [设计索引](../README.md) · [原问审计](../../ORIGINAL-QUESTIONS-AUDIT.zh.md) · [对齐诚实账本](../../LOOP.md) · [红牌登记簿](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)  
-> **前置审计记录：** 开工前审计 session `01a28b60-4e7a-7c43-adb3-9d04bb7ca377`（终审裁决见 [§七](#audit-log)，待 `integrator` 填入）
+> **前置审计记录：** 第一阶开工前审计 session `01a28b60-4e7a-7c43-adb3-9d04bb7ca377`（第一阶终审裁决见 [§7.1–7.4](#audit-log)；第二阶预审 session `01a28ba2-1ae7-7c63-b45e-3abff2ec36db`，第二阶终审记录见 [§7.5–7.6](#round2-audit)）
 
 > [!WARNING]
 > **认识论与 `DE-30` 诚实边界声明：** 本文不宣称我们已经从纯物理虚无中推出了人类或生命心智里的「数概念」，也不把 Lawvere 初对象（`InitialUnfolding`）当作数的物理起源，更不把任何有限模型清单夸大为完备理论。文中严格区分四类命题：**已证 `#[]`**（零公理、零 `propext` / `Classical.choice` / `Quot.sound` / `funext` 的 Lean 推导）、**构造性模型见证**（特定载体上的分离与反例）、**不可避 `Q2` 原初前提**（系统内部不再展开的底元或结构输入）与**开放实证 / 学习问题**（尤其 `Q14`：没有预喂读法的主体怎样真正学会成一与改法）。
@@ -62,7 +62,7 @@ flowchart LR
 | 层次 | 问的是什么 | 本轮三模块覆盖到哪里 |
 |---|---|---|
 | **1. 逻辑表征层** | 在已有类型论和 Lean 语义里，怎么把自然数、有序量、整数、区间、带界标量无循环、零公理地写下来？ | **已覆盖**（并对齐《文》原生语料现状与 [Q2 定义图审计](../nature-of-wen/46-q2-native-def-graph-audit.zh.md)） |
-| **2. 关系涌现层** | 不预喂 `Nat` 与 `SameUnit`，仅凭局部操作律、观察窗与可达关系，**何时必然长出**等价计数商、何时必然坍缩、何时必须破一升维？ | **部分核心已证，尚保留清晰前提边界**：局部操作律推出 `SameUnit` 与取回；**另需**可观察空判（`cEmpty`, `hObs`）才得空/非空分离；**另需**外部提供的 `InitialUnfolding` 才得完整算术表征定理（从操作直接构造初对象仍属开放桥） |
+| **2. 关系涌现层** | 不预喂 `Nat` 与 `SameUnit`，仅凭局部操作律、观察窗与可达关系，**何时必然长出**等价计数商、何时必然坍缩、何时必须破一升维？ | **核心主链已证，边界清晰分列**：第一阶由 `LocalOpLaws` 推出 `SameUnit` 与取回（另需 `cEmpty`/`hObs` 得空/非空分离）；第二阶新增**无 `empty` 签名下的零之生成**（`ZeroBoundary`）、**无外部初对象的异质树直接 `SetoidInitial` 与规范代表 `CanonicalStock` 严格重建**（`StockInitiality`）、**任意初对象上的零-`Nat` 完整算术**（`NumberArithmetic`）、**正模态 μ-演算与构造性对偶边界**（`ModalFixpoint`）以及**有限控制计数器机与三条诚实程序边界**（`CounterMachine`）。一般物理系统如何自发取得稳定可消去耗取，仍属开放问题 |
 | **3. 生命与智能习得层（`Q14`）** | 一个原本没有「一」的概念、也没有被外部硬编码读法/停止位/神谕键的主体，怎样在真实经历与代价约束中**自己学会**建立单位、发现旧单位失灵、并决定值不值得改法？ | **仍属开放问题**（本轮给出必须击败的竞争机制与反事实干预墙，绝不拿层 2 的存在性冒充层 3 的习得证明；参见 [`ORIGINAL-QUESTIONS-AUDIT.zh.md` Q14](../../ORIGINAL-QUESTIONS-AUDIT.zh.md#L122-L125)） |
 
 ---
@@ -70,7 +70,7 @@ flowchart LR
 ## 三、三模块定理全景与诚实边界
 
 > [!NOTE]
-> **工作树同步说明：** 三份 Lean 模块与本文均处于当前本地工作树（尚未做最终原子提交；`wen/wen-native/*.wenz` 与 `wen/atlas/*` 均未改动）。以下各行号对应当前工作树源码。
+> **历史快照说明（Round 1，2026-12-19）：** 以下 §3.1–3.4 记录第一阶三模块在提交集成前的审阅快照（现已全部合入本地 `main`，且 `wen/wen-native/*.wenz` 与 `wen/atlas/*` 均未由本线改动）；第二阶五模块与当前 `main` 集成状态见 [§3.5](#phase2-modules)。
 
 ### 3.1 总览表：严格分列四类认识状态
 
@@ -177,6 +177,32 @@ flowchart LR
    - 载体 `StockItemState`（[L1632](../../../formal/Dao/Alignment/UnitFormation.lean#L1632)）直接以两棵 `NumberGenesis.Stock NumberGenesis.TreeTag` 承载成熟与幼体种群，通过 `stockTotalCount_eq_totalCount`（[L1668](../../../formal/Dao/Alignment/UnitFormation.lean#L1668)，调用 `NumberGenesis.stockToNJoin`）与 `stockBehEq_iff_stockCount_eq`（[L1674](../../../formal/Dao/Alignment/UnitFormation.lean#L1674)）接通 `ItemState`。
    - **真正无标签树形不等：** 大小 3 的 `treeThreeBalanced`（[L1700](../../../formal/Dao/Alignment/UnitFormation.lean#L1700)，根节点左右双非空子树）与 `treeThreeLeft`（[L1705](../../../formal/Dao/Alignment/UnitFormation.lean#L1705)，根节点仅左支非空，其左子节点另含右支）满足 `¬ sameUnlabeledShape`，却在 `stockSys` 下 `BehEq`（均计为 `3`）。
    - **投影级汇合定理 `stockUnifiedConvergenceBridge`**（[L1739](../../../formal/Dao/Alignment/UnitFormation.lean#L1739)）：汇总（1）派生 `SameUnit`、无标签树形不等但 `BehEq`、以及成熟态经 `toItemState` 投影入活 `ViabilityKernel`；（2）`StockItemState` 上的 `stockTotalCount`-闭证书不可能定理与投影后的 `nonProbeOK`/重写壁垒；（3）信道门控探测恢复协议 vs `stBarren` 不可挽回见证。**诚实边界：** 转移仍在 `ItemState` 中执行（并非提升后的 `StockItemState` 转移模拟）；`ScaleObstructions` 为独立结果，不再作为无关合取项打包其中。
+
+---
+
+<a id="phase2-modules"></a>
+### 3.5 第二阶五模块主链（Phase 2）：从「无预给零」到「计数器机与诚实边界」
+
+> **主链：** **`ZeroBoundary`（无 `empty` 零与边界）→ `StockInitiality`（直接 `Stock` 商初对象与 `CanonicalStock` 严格重建）→ `NumberArithmetic`（任意 `InitialUnfolding` 上的零-`Nat` 完整算术）→ `ModalFixpoint`（正模态 μ-演算与无穷近似分离）→ `CounterMachine`（有限控制 Minsky 计数器机与三条诚实边界）**。  
+> **共同纪律（严格区分手写代码、传递依赖与编译器生成项）：** 五模块均为 Rank-0 `Dao.Core.*` 模块，顶层开启 `autoImplicit false`、`genInjectivity false`、`backward.match.sparseCases false`，严格 `#[]` 零公理（零 `.injEq` `propext` 豁免）。**手写**定义、命题与证明实现在核心章节零 `Nat`/`List`/`Fin`/`sizeOf`（`CounterMachine §5` 后置适配器严格隔离于核心之外）。但必须如实注明两项边界：① **显式传递 `List` 例外**：`ModalFixpoint.nuGuardBoxEqViabilityKernel`（§2）调用 `Persistence.ViabilityKernel` / `kernelIffGfp` → `Unfolding.Reach` → `Unfolding.Trace`（`List Action` 索引），与独立于 `Trace` 的 §1/§3 模态语义区分开；其余传递导入（`Observation`、`Persistence`、`NumberGenesis §5`）在无关章节含 `Nat`/`List`；② **编译器生成 `SizeOf`**：Pinned Lean `v4.30.0-rc2` 默认开启 `genSizeOf`/`genSizeOfSpec`（五模块均未关闭），因此数据归纳类型带有编译器生成的 `Nat` 值 `SizeOf` 声明，`collectAxioms` 不会排除它们。因此 `#[]` **绝不**冒充传递层或编译器生成层的零 `Nat` 依赖。
+
+| 模块 | 行数 | **核心已证 `#[]` 定理（精确源码锚点）** | **显式前提与诚实边界（`DE-30`）** |
+|---|---|---|---|
+| [`Dao.Core.ZeroBoundary`](../../../formal/Dao/Core/ZeroBoundary.lean) | 861 | §1：`PreZeroSystem`（无 `empty` 字段）、`PreBehEq`、`preBehEqIffUnitSystemBehEq`（L140）、`boundaryZeroUniqueUpToBehEq`（L248，仅作基本唯一性引理）。<br>§2：`neutralOfCancellativeIdempotent`（L277）、`neutralOfLocalNoEffect`（L300）、`neutralOfLocalNoEffectLeft`（L317）、数据级 `stabilizeFromDrain` 与 `boundaryZeroOfDrainStabilization`；反例 `boolOrIdempotentNotNeutralWitness`（L410）、`noBoundaryZeroInStrictMergeWitness`（L506）。<br>§3：同一 `Bool × Bool` 载体三边界 `worldB1`/`worldB2`/`worldB0`：`zeroIsBoundaryRelative`（L615）、`wideningBoundarySplitsZero`（L648）、`partialShrinkMergesNonzeroWithZero`（L666）、`totalShrinkDestroysNontriviality`（L678）。<br>§4：操作桥 `strictBridgeToNumberGenesis`（L692，需 `LocalOpLaws`+`cEmpty`+`hObs`+`seedTag`）、`behavioralBridgeToNumberGenesis`（L781，需 `BehOpLaws`）；后续表征定理 `behBridgeIterAddBijection`（L797）；失桥反例 `boolOrDrainCollapseFailsRetrieval`（L820）、`idOpsFailEmptySeparation`（L842） | 显式假定 `Acc` 可终止耗取、可构造稳定判据、模 `PreBehEq` 可消去结合同余合并与幂等/局部无效应；`BehOpLaws` 另需模 `PreBehEq` 取回、空分离与非坍缩。**`behBridgeIterAddBijection` 另需外部 `(init : InitialUnfolding N)`**，且覆盖范围限于 `ReachAll` 模 `BehEq`。不解释离散载体或耗取算子的物理来历 |
+| [`Dao.Core.StockInitiality`](../../../formal/Dao/Core/StockInitiality.lean) | 820 | §1：原始异质树否定定理 `rawStockRemoveHasNoStrictReconstructionAnyStep`（L136）、`rawStockRemoveHasNoStrictReconstruction`（L154）。<br>§2：零 `Nat` 耗取归纳 `stockJoinInduct`（L171）、`stockDrainInduct`（L182）、数据级 `SetoidInitial` / `setoidInitialUniqueIso`（L191/L242）、`stockRecAcc`（L318）与 **直接 `stockSetoidInitial`**（L496，不借任何外部 `InitialUnfolding`）。<br>§3：右脊子类型 `CanonicalStock := { x : Stock TreeTag // IsCanonical x }`（L534）、可计算 `stockPredOpt`（L582）/`normalizeStock`（L607，经 `WellFounded.fix` 与 `stockPredOptAcc`），6 条归约律（`normalizeEmbed` L646、`embedNormalizeBehEq` L658、`normalizeEqIffBehEq` L671、`normalizeAdd` L686、`normalizeRemove` L708、`normalizeJoin` L724）与原生 **`canonicalStockInitial`**（L801） | 模块头部四层阶梯为**概念对照**（`NumberGenesis §2` 的 `LfpGenerated` 针对普通零/后继代数，而 `stockSetoidInitial` 在 `Stock TreeTag` 上走自身结构归纳）。外部选定前提为归纳载体 `Stock TreeTag`、具体插取操作与标签盲观察策略；**`LocalOpLaws` 在该具体模型上为已证定理**（`NumberGenesis.stockSatisfiesLocalOpLaws`），并非传给初对象构造的外部参数 |
+| [`Dao.Core.NumberArithmetic`](../../../formal/Dao/Core/NumberArithmetic.lean) | 874 | §1：`lt`、反自反/传递/全序、`ltTrichotomy`（L209）、`isZeroB` / `leDec` / `decEq`（`N.fold` 进 `ULift Bool`）、`leDecTrueIff`（L329）、`decEqTrueIff`（L405）。<br>§2：`predSat` / 饱和减法 `sub`、`addSubCancel`（L525）、`subAddCancelOfLe`（L536）、`initialPositiveFloor`（L546）、`initialZeroFloorVacuity`（L566）、`initialZeroFloorSeparates`（L571）。<br>§3：仅由 `N.induct` 证 **`ltAcc`**（L579），单**外层** `N.fold` 欧氏 `divMod`（L605，步函数调用内含 `N.fold` 的 `decEq`；显式 `divModZero` 回退 `(N.zero, a)`），`divModSpec`（L672）、`divModUnique`（L709）。<br>§4：三角数 `tri`（单外层 `N.fold`，步函数调用 `N.add`）、`pair`（L761）、`unpair`（L814）、`pairDiagStep`（L776）、`pairUnpair`（L826）、`pairInj`（L844）、`unpairPair`（L870） | 以任意 `N : InitialUnfolding A` 为前提，不解释 `zero`/`step`/`fold` 的物理来历；不依赖 `StockInitiality`。除零约定为全函数回退 `(N.zero, a)`，非零假设由 `divModSpec`/`divModUnique` 显式要求 |
+| [`Dao.Core.ModalFixpoint`](../../../formal/Dao/Core/ModalFixpoint.lean) | 1022 | §1：显式嵌套 `μ`/`ν` 变量绑定语法 `MuFormula`、`evalMuMono`（L200）、`evalMuUnfoldLfp`（L239）、`evalMuUnfoldGfp`（L247）、`nestedShadowingFormulaWitness`（L485）。<br>§2：桥接 `Persistence`/`Guarantee`：`nuGuardBoxEqViabilityKernel`（L648，**显式传递 `List` 例外**）、`muReachTargetEqEventually`（L677）、构造性对偶 **`notMuReachIffNuAvoid`**（L721）、单向 `muBadImpliesNotNuSafe`（L764）、**拒绝虚假互补** `notNuSafeConverseImpliesDeMorgan`（L809）；死锁边界 `boxVacuousAtDeadlock`（L853）、`guaranteeCanFalseAtDeadlock`（L860）、`guaranteeCanEqEnabledBoxOnSingleAct`（L871，`hUnique` 允许死锁，仅保证「至多一个启用动作，若启用必为 `a`」）。<br>§3：任意 `N : InitialUnfolding A` 上 Kleene 近似 `muDiamondIffExistsApprox`（L930）与无限分叉分离见证 **`infBranchingExceedsOmegaWitness`**（L981，伴随 `infBranchProgress` L969 排除死锁空真） | 不声称构造性 `¬ν(G∧□X) ↔ μ(¬G∨◇X)`；无语法取反范式化，`notMuReachIffNuAvoid` 显式假设互补原子 `notT`；`nuGuardBoxEqViabilityKernel` 因复用 `Unfolding.Trace` 而具传递 `List` 依赖；非直谓 `Prop` 不动点 `Lfp`/`Gfp` 的直谓化仍开放 |
+| [`Dao.Core.CounterMachine`](../../../formal/Dao/Core/CounterMachine.lean) | 2474 | §1：零 `List`/`Nat`/`Fin` 的 `FinCover` 与 `FinCounterMachine PC Reg`、`cmHaltsIffMuFormula`（L616）、`cmNeverHaltsIffNuFormula`（L633）、`cmNotHaltsIffNeverHalts`（L665）、`cmHaltsIffExistsStep`（L706）。<br>§2：直连 `Stock TreeTag`（`StockConfig`/`smStep`）的 `stockMachineStepRefines`（L947）、`stockMachineRunRefines`（L1007）、`stockMachineHaltsIff`（L1038）、`stockMachineTagIndep`（L1053）。<br>§3：实机执行验证四程序（已验终点预算，停机态驻留，签名不另断言首次停机极小性）：`addProgramRunsExact`（L1196）、`doubleProgramRunsExact`（L1552，纯 `decOrZero`/`inc`/`inc`）、`zeroBranchProgramOnZero`/`OnPos`（L1623/L1643）、`loopProgramNeverHalts`（L1687，`ν`-不变式 `fun _ => True`，在单态 `LoopPC` 上外延等于 `c.1 = .spin`）。<br>§4：三条诚实边界——① **具体构造**对角翻转变换 `diagFlipMachine`（`diagFlipHaltsIffOutputZero` L1877）与**条件化**家族不可判定性 **`noInternalDiagonalHaltingDecider`**（L1952，对外部给出的、假设 `hasDiagFlip` 语义封闭的 `DiagFamily` 全称量化，含任意外部 `enc`/`initRegs`）；② `countdownPrefixSplit`（L2153）与 **`soundNonhaltingCertMissesLoopMate`**（L2229，零 `funext`）；③ 数据级 `runTotal`（L2270，`ltAcc` 构造）、**`rankedCounterMachineRunTotal`**（L2361）、`loopHasNoDecreasingRank`（L2387）。<br>§5（隔离适配器）：`countdownFiniteLogSplit`（L2412）、`wallTaintDischargeEffPreservesOtherBits`（L2441）、`rankedMachinePromotesViaStepMachine`（L2452） | **明确不宣称**：完整 TM↔双计数器机编译等价、一般 Rice 定理、停机循环见证证明超越原始递归、外部图灵普适性，或已在本模块构造出具体封闭 `DiagFamily` 实例；`WallTaint.dischargeEff` **仅**清除 `hasEff` 而保留 `hasS2`/`hasS3`/`hasU` |
+
+#### 第一阶遗留开放项的第二阶结清状况
+
+| 第一阶遗留开放项 | 第二阶处置 | 诚实状态 |
+|---|---|---|
+| 「无预给 `empty` 如何得到零？」 | `ZeroBoundary` §2–§4（无 `empty` 签名、耗取稳定点生成定理、三边界迁移、`BehOpLaws` 桥；`behBridgeIterAddBijection` 另需外部 `InitialUnfolding N`） | **部分结清**：给出充分条件与失败反例；一般系统如何自发取得稳定可消去耗取仍开放 |
+| 「仅由异质树操作律直接构造初对象，而非外部预给 `InitialUnfolding`」 | `StockInitiality` §2（`stockSetoidInitial`）与 §3（`canonicalStockInitial`） | **已结清（在 `Stock TreeTag` 上）**：无需任何外部 `InitialUnfolding`，且 `LocalOpLaws` 在该模型上由 `NumberGenesis.stockSatisfiesLocalOpLaws` 证出（外部输入为载体、插取操作与标签盲观察） |
+| 「`InitialUnfolding` 上的完整初等算术（序/减法/除余/配对）」 | `NumberArithmetic` §1–§4（零手写 `Nat`、`ltAcc`、单外层 `fold` `divMod`、`pair`/`unpair`） | **已结清**（依赖 `InitialUnfolding`） |
+| 「从固定不动点走向可嵌套模态时序与程序边界」 | `ModalFixpoint` + `CounterMachine`（`μ`/`ν`、无穷分叉、直连 `Stock`、四实机程序、三条边界） | **部分结清**：已具体构造 `diagFlipMachine` 翻转变换，而无判定器定理对外部假设 `hasDiagFlip` 语义封闭的 `DiagFamily` 成立；前缀盲区与良基秩全函数已证；**完整 TM↔2-计数器编译等价**仍开放 |
+| **持续保留的四项核心开放问题** | ① 一般物理/生物系统如何获得稳定可消去耗取；② `Q14`：无预喂观察/操作的主体如何习得成一与改法；③ 完整图灵机 ↔ 双计数器机编译等价；④ 现实实证适用性（含 `q14-q15-genesis-followability-v1` 在线实证） | **全部维持开放** |
 
 ---
 
@@ -299,7 +325,7 @@ flowchart LR
 - `NumberGenesis §§1–4` 无直接 `Init.Nat` / `List` / `Fin` / `Continuation.sameIffBestSound` 使用（`§5` 适配器隔离）。
 - `ScaleObstructions` 显式区分序消去（`RightCancellative`）与等式消去（`RightEqCancellative`），`nonZeroNonnegCancelOrbitNoRepeat` 无 `Interchange`，`GroupStruct` 无交换前提，`calibratedTradeLinearIff` 含 `second` 与 `0 < p`。
 - 三模块全部声明 strict `#[]` 零公理（零 `.injEq` `propext` 豁免），`wen/wen-native/*.wenz` 与 `wen/atlas/*` 零改动。
-- **`wen/atlas` 已知待协同项：** `python3 -B -m unittest wen/atlas/tests/test_atlas.py` 有 2/13 失败，原因仅为实时叶模块数由 `110` 增至 `113`（新增本轮三模块），由兄弟线 `wen-atlas` 负责人后续收录，本线严守写路径边界未作改动。
+- **`wen/atlas` 历史待协同快照（Round 1 记录，2026-12-19）：** 第一阶合入时 `python3 -B -m unittest wen/atlas/tests/test_atlas.py` 曾因实时叶模块数 `110 → 113` 有 2/13 失败，由兄弟线 `wen-atlas` 负责人独立收录（本线严守写路径边界，未改动 `wen/atlas/*`）。
 
 ### 7.4 终审与验证摘要
 
@@ -322,7 +348,54 @@ flowchart LR
   - `9672 core, 138 meta, 2226 analysis, 273 learningZero, 496 learningMathlib, 9868 alignmentZero, 433 alignmentMathlib`
   - `Strict zero-axiom sweep (zero .injEq exemption)`：`NumberGenesis` `452`、`ScaleObstructions` `227`、`UnitFormation` `437` 全过
   - `formatPillarIndex verified: 236 [pillar] entries, 105 [refines] entries`
-  - （注：首次运行唯一报错为 `Axioms.lean:1831/1834` 两处 `#guard_msgs` 漏写 `.InitialUnfolding.` 命名空间前缀；已当场修正并用 `lean --stdin` 复核均输出 `does not depend on any axioms`；`./lakew build Dao.Test.Axioms` 完整重跑随阶段末全量一起执行）
-- `wen/atlas/tests/test_atlas.py`：已知 2/13 失败（仅因实时叶模块数 110→113，兄弟线拥有 `wen/atlas/*`，未作改动）
+  - （历史注：Round-1 首次运行报错为 `Axioms.lean:1831/1834` 两处 `#guard_msgs` 漏写 `.InitialUnfolding.` 命名空间前缀；已当场修正，Phase 2 的 `Dao.Test.Axioms` 全量重跑结果见 §7.6）
+- `wen/atlas/tests/test_atlas.py`：Round-1 历史记录 2/13 失败（兄弟线拥有 `wen/atlas/*`，未作改动）
 - 全量 `./lakew build && ./lakew test`：按共享机器规约延后至阶段末
+```
+
+<a id="round2-audit"></a>
+### 7.5 第二阶 10 条冻结否决检验问题（Round-2 V1–V10，来自 `01a28ba2-1ae7-7c63-b45e-3abff2ec36db`）
+
+- **Round-2 独立终审 R1（`01a28bbc-77fd-7bb1-8014-c98cc3314d65`，`gpt-6.3-astra/high`，只读）：** `NEEDS REMEDIATION (P0=0, P1=6, P2=5, 10/10 PASS)`。已逐项整改 P1-1（`nuGuardBoxEqViabilityKernel` 显式传递 `List` 例外）、P1-2（编译器默认 `genSizeOf`/`genSizeOfSpec` 生成 `SizeOf` 声明边界）、P1-3（`behBridgeIterAddBijection` 另需外部 `InitialUnfolding N`）、P1-4（`LocalOpLaws` 在 `Stock TreeTag` 上为已证定理 + 四层阶梯标为概念对照）、P1-5（`addProgramRunsExact`/`doubleProgramRunsExact` 标明为已验终点预算）、P1-6（具体 `diagFlipMachine` 变换与条件化 `DiagFamily` 闭包严格区分），以及 P2-1..P2-5（单外层 `fold`、`fun _ => True` 不变式说明、`StockConfig`/`smStep` 命名、`hUnique` 允许死锁与历史快照标注）。
+- **Round-2 独立复审 R2 签收（`01a28bbc-77fd-7bb1-8014-c98cc3314d65`，`gpt-6.3-astra/high`，只读）：** **`SIGN-OFF (P0=0, P1=0, 10/10 PASS)`**。全部 6 项 P1 与 P2-2..P2-5 **CLOSED**，P2-1 **Substantively closed**；五模块总行数 `6,051` 与 `90/90` 源码锚点全部核对无误。保留两处非阻塞文字残余（未再改动 `.lean` 以保持已签收基线）：`StockInitiality.lean:16` 开篇仍写 `zero sizeOf`（第 61–67 行已限定为手写代码并披露编译器生成项）；`NumberArithmetic.lean:576,730` 节标题与 `tri` 注释仍写 `single fold`（总览与实现注释已写 `single outer fold`）。
+
+| # | Round-2 原始否决检验问题 | 核心源码锚点 | R1 审计 | R2 终审 |
+|---|---|---|---|---|
+| V1 | 拿掉预给的 `empty`，究竟怎样得到零？（否决：只有中性元定义和条件唯一性） | `PreZeroSystem`、`neutralOfCancellativeIdempotent`、`neutralOfLocalNoEffect`、`boundaryZeroOfDrainStabilization` | **PASS** | **PASS** |
+| V2 | 耗取稳定点凭什么是零？（否决：缺生成定理、消去失效反例或可计算见证） | `stabilizeFromDrain`、`boolOrIdempotentNotNeutralWitness`、`noBoundaryZeroInStrictMergeWitness` | **PASS** | **PASS** |
+| V3 | 行为零能够推出可计数单位吗？（否决：偷换行为等价为严格相等，遗漏取回、观察或分离前提） | `strictBridgeToNumberGenesis`、`behavioralBridgeToNumberGenesis`、`behBridgeIterAddBijection`、`boolOrDrainCollapseFailsRetrieval`、`idOpsFailEmptySeparation` | **PASS** | **PASS** |
+| V4 | 拿掉所有外部初对象，异质树还能证明初始性吗？（否决：`stockSetoidInitial` 偷用外部初对象或预置规范自然数） | `stockJoinInduct`、`stockDrainInduct`、`stockRecAcc`、`stockSetoidInitial` | **PASS** | **PASS** |
+| V5 | 原始树、行为商、规范代表分别具有什么？（否决：声称原始 `Stock` 有严格后继重建，或从 `Prop` 偷取数据） | `rawStockRemoveHasNoStrictReconstructionAnyStep`、`CanonicalStock`、`normalizeStock`、`canonicalStockInitial` | **PASS** | **PASS** |
+| V6 | μ-演算真正增加了什么？（否决：仅包装已有不动点，或把互斥写成构造性互补） | `nestedShadowingFormulaWitness`、`nuGuardBoxEqViabilityKernel`、`notMuReachIffNuAvoid`、`notNuSafeConverseImpliesDeMorgan` | **PASS** | **PASS** |
+| V7 | 所有有限近似失败时，无穷不动点是否仍有新增判断？（否决：缺无限分叉见证，或没有区分逐支有限与统一有限） | `muDiamondIffExistsApprox`、`infBranchProgress`、`infBranchingExceedsOmegaWitness` | **PASS** | **PASS** |
+| V8 | 计算究竟由计数器执行，还是宿主替它算好？（否决：无限控制、外部代算、预喂编码却宣称机器内部实现） | `FinCover`、`FinCounterMachine`、`stockMachineStepRefines`、`addProgramRunsExact`、`doubleProgramRunsExact`、`zeroBranchProgramOnZero`、`loopProgramNeverHalts` | **PASS** | **PASS** |
+| V9 | 不可判定性与有限监视盲区是否分开证实？（否决：假设对角程序存在便宣称具体机器不可判定，或隐藏观察差异） | `diagFlipMachine`、`diagFlipHaltsIffOutputZero`、`noInternalDiagonalHaltingDecider`、`countdownPrefixSplit`、`soundNonhaltingCertMissesLoopMate` | **PASS** | **PASS** |
+| V10 | 哪些前提依然来自外部，哪些结论仍未得到？（否决：宣称图灵完备、本体全面闭合、终止自动获得纯 `理`，或 `#[]` 冒充零 `Nat` 依赖） | 五模块 `DE-30` 文档声明、`runTotal`、`wallTaintDischargeEffPreservesOtherBits`、`rankedMachinePromotesViaStepMachine`、传递与生成 `SizeOf` 边界声明 | **PASS** | **PASS** |
+
+### 7.6 第二阶验证摘要
+
+```text
+- 已合入本地 main：
+  - d0eb7d5978 (ZeroBoundary, StockInitiality, NumberArithmetic, ModalFixpoint)
+  - d27e6ae991 (CounterMachine)
+  - 后续原子提交：Astra R1 整改（5 模块 docstring + README.zh.md）、Dao.Core / Dao.Test.Axioms 注册与 env.header.moduleNames 提至循环外优化、native_def_graph_audit.json 重冻
+- Astra 6.3 独立只读审计会话 ID：01a28bbc-77fd-7bb1-8014-c98cc3314d65 (gpt-6.3-astra/high)
+  - R1: NEEDS REMEDIATION (P0=0, P1=6, P2=5, 10/10 PASS)
+  - R2: SIGN-OFF (P0=0, P1=0, 10/10 PASS; 6 P1 & P2-2..P2-5 CLOSED, P2-1 Substantively closed, 90/90 anchors verified)
+- Dao.Test.Axioms 端到端全环境扫描（3,476 jobs OK, 1m4s）：
+  - 24,414 常量：10980 core, 138 meta, 2226 analysis, 273 learningZero, 496 learningMathlib, 9868 alignmentZero, 433 alignmentMathlib
+  - 33 个 strictZeroModules（零 .injEq 豁免）全过，Phase 2 新增 5 模块共计 1,308/1,308 声明严格 #[]：
+    - Dao.Core.ZeroBoundary: 183
+    - Dao.Core.StockInitiality: 174
+    - Dao.Core.NumberArithmetic: 138
+    - Dao.Core.ModalFixpoint: 275
+    - Dao.Core.CounterMachine: 538
+  - formatPillarIndex verified: 243 [pillar] entries, 105 [refines] entries
+  - （附注：`Axioms.lean` 仅将 Lean 4.30 计算属性 `env.header.moduleNames` 提至两个扫描循环之外，零语义改动）
+- formal/core-isolated build：88/88 jobs OK
+- python3 -B formal/scripts/check_architecture.py：PASS (exit 0)
+- audit_native_def_graph.py --write && --check：PASS (wenz_decls: 1097, wenz_acyclic: true, wenz_max_rank: 14, dao_modules: 122, dao_acyclic: true, dao_max_rank: 15)
+- test_audit_native_def_graph.py：9/9 OK
+- cutover_verify.py --static-only：14/14 gates PASS (0 broken links across 9,876 links)
+- 全量 `./lakew build && ./lakew test`：按共享机器规约延后至阶段末；`wen/wen-native/*.wenz` 与 `wen/atlas/*` 零改动
 ```
