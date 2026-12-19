@@ -187,8 +187,11 @@ class TestThreeZerosNegative(unittest.TestCase):
             "【证】真立\n"
             "终 JS-WALL\n"
         )
-        with self.assertRaises(compiler.WallLeakError):
+        with self.assertRaises(compiler.WallLeakError) as ctx:
             compiler.parse_classical(forged)
+        self.assertEqual(ctx.exception.wall, "愿")
+        self.assertEqual(ctx.exception.target_wall, "理")
+        self.assertEqual(ctx.exception.line, 2)
 
     def test_jingshuo_canon_summary_drift_fails_closed(self) -> None:
         drifted = (

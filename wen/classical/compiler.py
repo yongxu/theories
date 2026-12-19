@@ -810,8 +810,9 @@ class _SurfaceParser:
         if canon_wall is not None and decl_wall is not None and canon_wall != decl_wall:
             raise WallLeakError(
                 f"jingshuo '【标】' wall 〔{canon_wall}〕 contradicts '【说】' wall 〔{decl_wall}〕",
-                canon_line,
-                1,
+                wall=decl_wall,
+                target_wall=canon_wall,
+                line=canon_line,
             )
         expected_canon = _canon_summary_for_decl(decl)
         expected_tokens, _ = _tokenize_surface(expected_canon)
