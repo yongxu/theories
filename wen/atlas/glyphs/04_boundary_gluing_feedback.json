@@ -5136,6 +5136,892 @@
           "source_hint": "Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes"
         }
       ]
+    },
+    {
+      "char": "剪",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "jiǎn"
+      ],
+      "etymology_h0": "本作「翦」，从羽前声，《说文》「羽生也」；后世假借并以刀作「剪」，表整齐裁断、修剪除枝。",
+      "unifying_core": "沿边界或阈值裁切移除冗余支路：物理裁剪→参数剪枝与梯度裁剪→写图气隙剪边。",
+      "atlas_position": "04簇边界修剪与气隙切边算子，衔接「截」「切」「隔」。",
+      "senses": [
+        {
+          "id": "剪@jiǎn@H0",
+          "reading": "jiǎn",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "本字「翦」羽生整齐之初象，假借指以刀齐整裁剪。",
+          "source_hint": "《说文·羽部》「翦，羽生也」"
+        },
+        {
+          "id": "剪@jiǎn@H1#1",
+          "reading": "jiǎn",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "剪除、剪灭、裁剪：沿边界裁去支路或多余部分。",
+          "source_hint": "《诗经·召南》「勿剪勿伐」；先秦「剪除」"
+        },
+        {
+          "id": "剪@jiǎn@H1#2",
+          "reading": "jiǎn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "名物化：被裁切下之断片或剪裁所成之边界。",
+          "source_hint": "名物化槽位延伸"
+        },
+        {
+          "id": "剪@jiǎn@H2",
+          "reading": "jiǎn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "剪裁、修剪：园艺、缝纫与文章修润裁删。",
+          "source_hint": "汉唐文论与农桑书"
+        },
+        {
+          "id": "剪@jiǎn@H4#1",
+          "reading": "jiǎn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "动态写图边剪除与最大气隙切面裁剪（upstreamCut / edge pruning）。",
+          "source_hint": "Dao.Core.DynamicWriteGraph.upstreamCut"
+        },
+        {
+          "id": "剪@jiǎn@H4#2",
+          "reading": "jiǎn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "梯度裁剪与权重剪枝/剥离（stripping vs signed-cancellation grokking）。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "excludes": "参数剪枝删除连接不同于符号相消顿悟；切勿混同。"
+        }
+      ]
+    },
+    {
+      "char": "剖",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "pōu"
+      ],
+      "etymology_h0": "从刀咅声，《说文》「判也」；以刀自中剖开、析分两半。",
+      "unifying_core": "将整体沿内部界面剖分为可独立核验的子域：剖分/划分→结构体解剖与写图切分。",
+      "atlas_position": "04簇内部界面剖分算子，与「拼」「贴」相对，与「析」近义而侧重整块切分。",
+      "senses": [
+        {
+          "id": "剖@pōu@H0",
+          "reading": "pōu",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以刀中分剖裂之初象。",
+          "source_hint": "《说文·刀部》「判也」"
+        },
+        {
+          "id": "剖@pōu@H1#1",
+          "reading": "pōu",
+          "era": "H1",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "剖分、剖判：将混合整体一分为二或多份以定边界。",
+          "source_hint": "《庄子·天下》「判天地之美」同类构词；先秦剖符"
+        },
+        {
+          "id": "剖@pōu@H1#2",
+          "reading": "pōu",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "剖白、剖明：揭露内部实情或陈诉心迹。",
+          "source_hint": "《史记》及汉代书疏",
+          "excludes": "S2 论辩修辞义，不同于集合/空间剖分。"
+        },
+        {
+          "id": "剖@pōu@H4",
+          "reading": "pōu",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "域剖分、状态空间分割与覆盖图册切片划分（partition / CoverChartSection）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CoverSite"
+        }
+      ]
+    },
+    {
+      "char": "析",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "xī"
+      ],
+      "etymology_h0": "从木从斤，《说文》「破木也」；持斧顺木理劈裂，引申为沿关系纹理拆解辨析。",
+      "unifying_core": "顺结构纹理精细拆解（而非暴力截断）：先秦析理→近现代正交/谱分析与因果分解。",
+      "atlas_position": "04簇沿纹分析算子，衔接「解」「剖」与05簇「谱」「梯」。",
+      "senses": [
+        {
+          "id": "析@xī@H0",
+          "reading": "xī",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以斧斤顺木理劈薪之初象。",
+          "source_hint": "《说文·木部》「破木也」；《诗经·齐风》「析薪如之何」"
+        },
+        {
+          "id": "析@xī@H1#1",
+          "reading": "xī",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "析理、辨析：顺事物固有脉络拆解分别。",
+          "source_hint": "《庄子·天下》「析万物之理」"
+        },
+        {
+          "id": "析@xī@H1#2",
+          "reading": "xī",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "离散、析分：使聚众或复合体拆解分离（如「析居」「析为二」）。",
+          "source_hint": "《尚书·尧典》「厥民析」"
+        },
+        {
+          "id": "析@xī@H2",
+          "reading": "xī",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "析疑、分疏：汉唐经注对文本词义的细密剖释。",
+          "source_hint": "汉唐经注与疏义"
+        },
+        {
+          "id": "析@xī@H4",
+          "reading": "xī",
+          "era": "H4",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "形式分析、正交标架残差分解与谱分解（Gram–Schmidt / binaryKernelIntersection）。",
+          "source_hint": "Dao.Analysis.QuantitativeLift；Dao.Core.CompoundDynamics"
+        }
+      ]
+    },
+    {
+      "char": "拼",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "pīn"
+      ],
+      "etymology_h0": "晚起俗字（唐宋以降通行，古多作「并」「拚」），从手并声；无先秦甲骨、金文及《说文》本字（h0_exempt=true）。",
+      "unifying_core": "将离散局部片段并置合成为整体：拼合局部贴片/余积拼装 vs 二元串接，严别口语「拼命」。",
+      "atlas_position": "04簇局部拼合算子，与「剖」「析」互逆，衔接「贴」「粘」。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "拼@pīn@H2#1",
+          "reading": "pīn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "拼合、拼接：将分散之片、段并合联凑为完整图式（古作「并」）。",
+          "source_hint": "唐宋以来俗字并合义"
+        },
+        {
+          "id": "拼@pīn@H2#2",
+          "reading": "pīn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "假借「拚」表不顾代价冒死搏斗（如「拼命」「拼力」）。",
+          "source_hint": "宋元白话及明清小说",
+          "excludes": "S2 冒险搏斗义，不可混同结构拼接。"
+        },
+        {
+          "id": "拼@pīn@H4#1",
+          "reading": "pīn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "局部贴片拼合与余积粘合（coproduct gluing / CoverChartSection assembly）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+        },
+        {
+          "id": "拼@pīn@H4#2",
+          "reading": "pīn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "序列拼接与有向复合二元组合（headed composition / concatenation）。",
+          "source_hint": "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
+          "excludes": "有向拼接不满足交换律（AB≠BA），不可等同无序集合并。"
+        }
+      ]
+    },
+    {
+      "char": "贴",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "tiē"
+      ],
+      "etymology_h0": "繁体作「貼」，从贝占声，《说文》新附「以物为质也」（典当质押）；无先秦甲骨与《说文》正文初象（h0_exempt=true）。",
+      "unifying_core": "表面紧附于基底（贴合/局部覆盖贴片），须严辨典当补贴（S2）与审美品格「妥贴」（S3）。",
+      "atlas_position": "04簇覆盖图册局部贴片（chart patch）载体，衔接「覆」「粘」「拼」。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "贴@tiē@H2#1",
+          "reading": "tiē",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "historical_only",
+          "gloss": "典质、贴补：以财物抵押或补足差额（《说文》新附本义）。",
+          "source_hint": "《说文·贝部》新附「以物为质也」",
+          "excludes": "S2 经济抵押/补贴义，不同于拓扑贴片。"
+        },
+        {
+          "id": "贴@tiē@H2#2",
+          "reading": "tiē",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "附着、贴合：将薄片或局部覆盖紧附于基底表面。",
+          "source_hint": "唐宋以降「粘贴」「贴附」用法"
+        },
+        {
+          "id": "贴@tiē@H3",
+          "reading": "tiē",
+          "era": "H3",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "妥贴、体贴：宋明以降文辞合宜与人情周到之审美/伦理评判。",
+          "source_hint": "宋明诗话与语录",
+          "excludes": "S3 审美与伦理评价，不作 S1 覆盖贴片原语。"
+        },
+        {
+          "id": "贴@tiē@H4",
+          "reading": "tiē",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "局部图册贴片/截面（CoverChartSection / HorizonAtlas local patch）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CoverChartSection"
+        }
+      ]
+    },
+    {
+      "char": "粘",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "nián",
+        "zhān"
+      ],
+      "etymology_h0": "从米占声，《说文》「相著也」（黏稠本字作「黏」，从黍占声，现代简化合入「粘」）。",
+      "unifying_core": "双音核心星字：nián（黏稠滞性性质）vs zhān（使动粘贴、局部截面余锥粘合）。",
+      "atlas_position": "04簇核心多音粘合字：衔接「覆」「洽」「贴」「拼」。",
+      "senses": [
+        {
+          "id": "粘@nián@H0",
+          "reading": "nián",
+          "era": "H0",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "谷米浆液相着凝腻不散之初象（古字兼作「黏」）。",
+          "source_hint": "《说文·米部》「相著也」；《说文·黍部》「黏，相著也」"
+        },
+        {
+          "id": "粘@nián@H1",
+          "reading": "nián",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "黏稠、滞重不易分离之物理性质。",
+          "source_hint": "先秦至汉代「黏土」「黏液」"
+        },
+        {
+          "id": "粘@zhān@H2",
+          "reading": "zhān",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "粘贴、粘合（zhān）：使二分离表面借介质附着一体。",
+          "source_hint": "汉唐以来使动动词分读"
+        },
+        {
+          "id": "粘@zhān@H4#1",
+          "reading": "zhān",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "局部截面粘合（CompatCocone / LocalStepsGlue / pairwiseAgreeImpliesGlobal）。",
+          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+        },
+        {
+          "id": "粘@nián@H4#2",
+          "reading": "nián",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "黏滞阻尼与慢弛豫耦合（viscous / metastable stickiness）。",
+          "source_hint": "Dao.Analysis.Dynamics",
+          "excludes": "与拓扑粘合（zhān）同字异音，不可混同阻尼性质与粘合算子。"
+        }
+      ]
+    },
+    {
+      "char": "叉",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "chā",
+        "chá",
+        "chǎ"
+      ],
+      "etymology_h0": "象形字，甲金文及《说文》「手指相错也」（从又中象指间交错）；衍生交叉分叉（chā）、卡梗（chá）、张开（chǎ）。",
+      "unifying_core": "三音分叉星字：chā（因果分叉/树枝分裂）vs chá（梗阻卡住）vs chǎ（张开距隔）。",
+      "atlas_position": "04簇分叉树与路径交汇载体，衔接「链」「网」「离」。",
+      "senses": [
+        {
+          "id": "叉@chā@H0",
+          "reading": "chā",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "手指交错与歧枝叉戟之象形初象。",
+          "source_hint": "《说文·又部》「手指相错也」"
+        },
+        {
+          "id": "叉@chā@H1",
+          "reading": "chā",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "分叉、交叉（chā）：单径裂为多支或两径交会。",
+          "source_hint": "先秦至汉代歧路分叉用法"
+        },
+        {
+          "id": "叉@chá@H2#1",
+          "reading": "chá",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "卡住、叉住（chá）：物事相梗阻于通道不能通过。",
+          "source_hint": "口语与俗文学「叉住/卡塞」",
+          "excludes": "与分叉（chā）异音异义，切勿混淆阻梗状态与分支结构。"
+        },
+        {
+          "id": "叉@chǎ@H2#2",
+          "reading": "chǎ",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "叉开（chǎ）：双股或两翼向两侧张开留隙。",
+          "source_hint": "口语与动作描写「叉开腿/臂」"
+        },
+        {
+          "id": "叉@chā@H4",
+          "reading": "chā",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "分枝库存树与轨迹分裂节点（branching Stock tree / fork split）。",
+          "source_hint": "Dao.Core.NumberGenesis.operationSweepQuotientDichotomy"
+        }
+      ]
+    },
+    {
+      "char": "嵌",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "qiàn"
+      ],
+      "etymology_h0": "从山欠声，见于《玉篇》《广韵》（「开张山貌」），无先秦甲骨与《说文》本字（h0_exempt=true）。",
+      "unifying_core": "将子结构插入母体凹槽以保结构完整：镶嵌实体→保守数学嵌入（conservative embedding）与向量嵌入。",
+      "atlas_position": "04簇跨阶保守嵌入算子，衔接「槽」「贴」「域」。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "嵌@qiàn@H2",
+          "reading": "qiàn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "嵌岩、开张山貌：岩壁深凹或嵌立。",
+          "source_hint": "《广韵》「嵌，开张山貌」"
+        },
+        {
+          "id": "嵌@qiàn@H3",
+          "reading": "qiàn",
+          "era": "H3",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "镶嵌、嵌入：将异质部件安插进母体槽口。",
+          "source_hint": "宋明工艺与器物文献"
+        },
+        {
+          "id": "嵌@qiàn@H4#1",
+          "reading": "qiàn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "保守嵌入与精确代数嵌入（conservative embedding / Q(√2,i) → ℂ / Grothendieck embed）。",
+          "source_hint": "Dao.Analysis.QuantitativeLift；Dao.Core.ScaleObstructions.grothEmbedInjectiveIffEqCancel"
+        },
+        {
+          "id": "嵌@qiàn@H4#2",
+          "reading": "qiàn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "表示嵌入与嵌套上下文（representation embedding / nested attention context）。",
+          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Learning.RelationalGenesis",
+          "excludes": "须区分保单射代数嵌入与可能有碰撞干涉的叠加向量嵌入。"
+        }
+      ]
+    },
+    {
+      "char": "链",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "liàn"
+      ],
+      "etymology_h0": "繁体作「鏈」，从金连声，《说文》「铜属也」（铅锡金属矿属）；汉唐以降由金属连环索具引申为时序/因果链。",
+      "unifying_core": "核心跨代混淆字：物理金属锁链（对称可逆）vs 有向因果链/马尔可夫链/纯链耗损（单向不可逆）。",
+      "atlas_position": "04簇有向链载体，衔接「脉」「网」「叉」「系」。",
+      "senses": [
+        {
+          "id": "链@liàn@H0",
+          "reading": "liàn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "金属矿石（铜锡铅属）之《说文》本义。",
+          "source_hint": "《说文·金部》「鏈，铜属也」"
+        },
+        {
+          "id": "链@liàn@H2",
+          "reading": "liàn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "铁链、锁链：金属环环相扣之物理具象索具。",
+          "source_hint": "汉唐史籍「铁链/锁链」",
+          "excludes": "物理锁链双向受力对称，严禁直接混同于有向因果链或马尔可夫链。"
+        },
+        {
+          "id": "链@liàn@H4#1",
+          "reading": "liàn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "因果链与有限马尔可夫链（CausalChain / FiniteChain）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.CausalChain；Dao.Analysis.Dynamics"
+        },
+        {
+          "id": "链@liàn@H4#2",
+          "reading": "liàn",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "纯链传递耗损与自适应 KL 链式法则（pure-chain drain / adaptive KL chain rule）。",
+          "source_hint": "Dao.Learning.RelationalGenesis；Dao.Analysis.Synthesis"
+        }
+      ]
+    },
+    {
+      "char": "网",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "wǎng"
+      ],
+      "etymology_h0": "象形字，甲骨文象结绳渔猎之网，古作「罔」；后世加糸作「網」，简作「网」。",
+      "unifying_core": "节点与连边交织之耦合拓扑：渔猎罗网→佛典因陀罗网（U/S3 预警）→因果偏序事件网/环网耗散。",
+      "atlas_position": "04簇耦合网络载体，衔接「链」「脉」「环」「结」。",
+      "senses": [
+        {
+          "id": "网@wǎng@H0",
+          "reading": "wǎng",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "结绳捕鱼鸟之网具初象（古字「罔」）。",
+          "source_hint": "甲骨文「网/罔」；《说文·网部》「庖牺所结绳以渔」"
+        },
+        {
+          "id": "网@wǎng@H1",
+          "reading": "wǎng",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "罗网、编网：纵横交结成片的多边关系结构。",
+          "source_hint": "《老子》「天网恢恢」（喻义需别 S3）；先秦渔猎结网"
+        },
+        {
+          "id": "网@wǎng@H2",
+          "reading": "wǎng",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛典「因陀罗网」（Indra's net）与「法网」：重重无尽互摄之宇宙本体/政教喻。",
+          "source_hint": "汉译佛经《华严》",
+          "excludes": "U 层无尽互摄本体喻，严禁混同有限因果网或有界图结构。"
+        },
+        {
+          "id": "网@wǎng@H4#1",
+          "reading": "wǎng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "因果偏序事件网与标架网（CausalEventNet / FramedWeb）。",
+          "source_hint": "Dao.Core.CausalPosetAndFeedback.CausalEventNet；Dao.Core.MacroUnit.FramedWeb"
+        },
+        {
+          "id": "网@wǎng@H4#2",
+          "reading": "wǎng",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "环网耗散系统与神经网络耦合拓扑（cyclic network dissipation / neural net）。",
+          "source_hint": "Dao.Analysis.Operational"
+        }
+      ]
+    },
+    {
+      "char": "脉",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "mài",
+        "mò"
+      ],
+      "etymology_h0": "繁体作「脈」，从血从𠂢，《说文》「血理分袤行体者」；引申为脉络通路（mài），另借作「眽眽」表凝视貌（mò）。",
+      "unifying_core": "多音兼跨层星字：mài（分枝输运通道/残差总线/上游因果锥）vs mò（脉脉凝视，S2），防与风水法脉（U/S3）混淆。",
+      "atlas_position": "04簇信息输运脉络与总线载体，衔接「链」「网」「通」。",
+      "senses": [
+        {
+          "id": "脉@mài@H0",
+          "reading": "mài",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "血气分枝行于体表之血管初象。",
+          "source_hint": "《说文·血部》「血理分袤行体者」"
+        },
+        {
+          "id": "脉@mài@H1",
+          "reading": "mài",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "经脉、脉络：分枝贯通而输运流势之通道。",
+          "source_hint": "《黄帝内经》；先秦「地脉/水脉」"
+        },
+        {
+          "id": "脉@mò@H2#1",
+          "reading": "mò",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "脉脉（mò）：凝神含情、静默相视不语貌（借作「眽眽」）。",
+          "source_hint": "《古诗十九首》「盈盈一水间，脉脉不得语」",
+          "excludes": "与脉络（mài）异音异义，切勿混淆。"
+        },
+        {
+          "id": "脉@mài@H2#2",
+          "reading": "mài",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "堪舆龙脉、宗派法脉：地气吉凶或道统神秘传递谱系。",
+          "source_hint": "汉唐以降堪舆与宗门谱系",
+          "excludes": "U 层超验谱系或神秘气脉，严禁等同可证因果通路。"
+        },
+        {
+          "id": "脉@mài@H4",
+          "reading": "mài",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "残差总线脉络与上游因果锥（residual bus / upstreamCone / PastCone）。",
+          "source_hint": "Dao.Learning.RelationalGenesis；Dao.Core.DynamicWriteGraph.upstreamCone"
+        }
+      ]
+    },
+    {
+      "char": "槽",
+      "family": "04_boundary_gluing_feedback",
+      "readings": [
+        "cáo"
+      ],
+      "etymology_h0": "从木曹声，《说文》「畜兽之食器也」；本指长形凹陷盛物木槽，引申为沟槽与专用格位/席位槽。",
+      "unifying_core": "核心混淆字：物理食槽/水槽→通用可压缩数据槽位→不可被注意力拥挤稀释的「保留害槽」（权重=1）。",
+      "atlas_position": "04簇定域席位与注意力保护槽位载体（直连 D-ALN-042）。",
+      "senses": [
+        {
+          "id": "槽@cáo@H0",
+          "reading": "cáo",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "畜兽食器木槽与凹陷盛物之器初象。",
+          "source_hint": "《说文·木部》「畜兽之食器也」"
+        },
+        {
+          "id": "槽@cáo@H1",
+          "reading": "cáo",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "物理凹槽、沟槽：定域容纳流体或构件之固定槽位。",
+          "source_hint": "先秦至汉代木器与沟渠用法"
+        },
+        {
+          "id": "槽@cáo@H4#1",
+          "reading": "cáo",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "通用通道插槽或共享注意力槽位（generic slot，受容量竞争稀释）。",
+          "source_hint": "现代工程与注意力机制术语",
+          "excludes": "共享槽位会因拥挤而权重衰减，不等同于权重恒为 1 的保留害槽。"
+        },
+        {
+          "id": "槽@cáo@H4#2",
+          "reading": "cáo",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "保留害槽（reserved harm slot）：权重固定为 1、不受连续注意力拥挤衰减保护之专用槽位。",
+          "source_hint": "Dao.Alignment.Mechanistic.reservedHarmSlotWeightOne"
+        }
+      ]
     }
   ]
 }

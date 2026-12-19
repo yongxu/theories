@@ -1,0 +1,581 @@
+{
+  "schema_version": "wen-atlas-s2d-v1",
+  "mappings": [
+    {
+      "sense_id": "塞@sè@H1#1",
+      "dynamic_id": "D-CORE-021",
+      "fit": "partial_facet",
+      "note": "闭塞态对应写图通道受阻、流势无法通达上游切面。"
+    },
+    {
+      "sense_id": "塞@sè@H1#2",
+      "dynamic_id": "D-CORE-020",
+      "fit": "partial_facet",
+      "note": "主动封堵读/写通路对应手术干预中的入边切断与写隔离。"
+    },
+    {
+      "sense_id": "塞@sè@H1#2",
+      "dynamic_id": "D-CORE-021",
+      "fit": "partial_facet",
+      "note": "使动塞闭对应构造非空气隙切面以阻断写闭包。"
+    },
+    {
+      "sense_id": "塞@sè@H2",
+      "dynamic_id": "D-CORE-021",
+      "fit": "wall_marker",
+      "note": "S3 心智修养喻「茅塞顿开」，不可直作 S1 通道阻塞原语。"
+    },
+    {
+      "sense_id": "结@jié@H1",
+      "dynamic_id": "D-CORE-038",
+      "fit": "partial_facet",
+      "note": "多条局部路径联结汇合对应局部贴片粘结。"
+    },
+    {
+      "sense_id": "结@jié@H4",
+      "dynamic_id": "D-CORE-038",
+      "fit": "exact_primitive",
+      "note": "H4 粘结余锥精确对应 CompatCocone 局部粘合结构。"
+    },
+    {
+      "sense_id": "结@jié@H4",
+      "dynamic_id": "D-CORE-044",
+      "fit": "partial_facet",
+      "note": "图结点与交汇节点对应 FramedWeb 局部步骤连接点。"
+    },
+    {
+      "sense_id": "结@jié@H2",
+      "dynamic_id": "D-CORE-038",
+      "fit": "wall_marker",
+      "note": "S3 佛典「烦恼结」属心理执缚范畴，严禁混同拓扑粘结余锥。"
+    },
+    {
+      "sense_id": "舒@shū@H1#2",
+      "dynamic_id": "D-CORE-045",
+      "fit": "partial_facet",
+      "note": "缓解紧绷留出回旋空间类比跨尺度单元之可行余量。"
+    },
+    {
+      "sense_id": "舒@shū@H4",
+      "dynamic_id": "D-LRN-016",
+      "fit": "partial_facet",
+      "note": "松弛非饱和缓冲舒展对应次强制收缩与 ISS 稳定管余量。"
+    },
+    {
+      "sense_id": "舒@shū@H4",
+      "dynamic_id": "D-CORE-044",
+      "fit": "structural_analogy",
+      "note": "松弛展开态类比无扭结宏观视野之舒展可达。"
+    },
+    {
+      "sense_id": "上@shàng@H1",
+      "dynamic_id": "D-CORE-009",
+      "fit": "partial_facet",
+      "note": "偏序上下方向刻画因果事件网中之先序/上位关系。"
+    },
+    {
+      "sense_id": "上@shàng@H4",
+      "dynamic_id": "D-CORE-085",
+      "fit": "partial_facet",
+      "note": "偏序上界对应有序尺度与可公度/伪序比较上界结构。"
+    },
+    {
+      "sense_id": "上@shàng@H4",
+      "dynamic_id": "D-CORE-045",
+      "fit": "partial_facet",
+      "note": "上层宏观阶对应跨尺度 Zi 本体论中的宏观层级定位。"
+    },
+    {
+      "sense_id": "上@shàng@H4",
+      "dynamic_id": "D-ANAL-001",
+      "fit": "partial_facet",
+      "note": "偏序上界刻画仿射与几何包络上界（AffineEnvelope）。"
+    },
+    {
+      "sense_id": "剪@jiǎn@H4#1",
+      "dynamic_id": "D-CORE-021",
+      "fit": "exact_primitive",
+      "note": "H4 写图边剪除精确对应 upstreamCut 与气隙切面裁剪。"
+    },
+    {
+      "sense_id": "剪@jiǎn@H4#1",
+      "dynamic_id": "D-CORE-020",
+      "fit": "partial_facet",
+      "note": "剪断入边是手术式干预写隔离的核心动作。"
+    },
+    {
+      "sense_id": "剪@jiǎn@H4#2",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "权重剪枝剥离（stripping）与符号相消顿悟对照呈现。"
+    },
+    {
+      "sense_id": "剖@pōu@H4",
+      "dynamic_id": "D-CORE-038",
+      "fit": "exact_primitive",
+      "note": "H4 域/图册切片划分精确对应 CoverSite 覆域剖分。"
+    },
+    {
+      "sense_id": "剖@pōu@H4",
+      "dynamic_id": "D-CORE-084",
+      "fit": "partial_facet",
+      "note": "将分支库存树按操作等价剖分为四类商制度（operationSweepQuotientDichotomy）。"
+    },
+    {
+      "sense_id": "析@xī@H4",
+      "dynamic_id": "D-ANAL-036",
+      "fit": "partial_facet",
+      "note": "正交标架 Gram–Schmidt 分解对应形式析分残差诞维。"
+    },
+    {
+      "sense_id": "析@xī@H4",
+      "dynamic_id": "D-CORE-034",
+      "fit": "partial_facet",
+      "note": "二元核交集分离对应把复合动力学析分为可辨分量。"
+    },
+    {
+      "sense_id": "拼@pīn@H4#1",
+      "dynamic_id": "D-CORE-038",
+      "fit": "exact_primitive",
+      "note": "H4 局部贴片余积拼合精确对应 CoproductAndCovering 粘合构造。"
+    },
+    {
+      "sense_id": "拼@pīn@H4#2",
+      "dynamic_id": "D-CORE-034",
+      "fit": "exact_primitive",
+      "note": "H4 有向序列拼接精确对应 headedCompositionSeparatesSwap（AB≠BA）。"
+    },
+    {
+      "sense_id": "贴@tiē@H4",
+      "dynamic_id": "D-CORE-038",
+      "fit": "exact_primitive",
+      "note": "H4 局部图册贴片精确对应 CoverChartSection。"
+    },
+    {
+      "sense_id": "贴@tiē@H4",
+      "dynamic_id": "D-CORE-046",
+      "fit": "partial_facet",
+      "note": "HorizonAtlas 由局部贴片两两相容推得全局截面。"
+    },
+    {
+      "sense_id": "粘@zhān@H4#1",
+      "dynamic_id": "D-CORE-038",
+      "fit": "exact_primitive",
+      "note": "H4 截面粘合精确对应 CompatCocone 粘合定理。"
+    },
+    {
+      "sense_id": "粘@zhān@H4#1",
+      "dynamic_id": "D-CORE-044",
+      "fit": "exact_primitive",
+      "note": "H4 局部步骤相容粘合精确对应 LocalStepsGlue。"
+    },
+    {
+      "sense_id": "粘@nián@H4#2",
+      "dynamic_id": "D-ANAL-033",
+      "fit": "structural_analogy",
+      "note": "黏滞慢弛豫类比亚稳态低电导与缓慢混合收缩。"
+    },
+    {
+      "sense_id": "叉@chā@H4",
+      "dynamic_id": "D-CORE-084",
+      "fit": "exact_primitive",
+      "note": "H4 分枝库存树精确对应 NumberGenesis 中的 branching Stock tree 商二分。"
+    },
+    {
+      "sense_id": "叉@chā@H4",
+      "dynamic_id": "D-CORE-077",
+      "fit": "partial_facet",
+      "note": "分叉扭曲和乐可破坏余积全局定义性。"
+    },
+    {
+      "sense_id": "嵌@qiàn@H4#1",
+      "dynamic_id": "D-ANAL-014",
+      "fit": "exact_primitive",
+      "note": "H4 保守嵌入精确对应 QuantitativeLift 中的 C0 精确商保守嵌入。"
+    },
+    {
+      "sense_id": "嵌@qiàn@H4#1",
+      "dynamic_id": "D-CORE-085",
+      "fit": "partial_facet",
+      "note": "Grothendieck 群化单射嵌入（grothEmbedInjectiveIffEqCancel）判据。"
+    },
+    {
+      "sense_id": "嵌@qiàn@H4#2",
+      "dynamic_id": "D-LRN-010",
+      "fit": "partial_facet",
+      "note": "叠加向量嵌入受低秩零空间纤维分裂约束。"
+    },
+    {
+      "sense_id": "链@liàn@H4#1",
+      "dynamic_id": "D-CORE-009",
+      "fit": "exact_primitive",
+      "note": "H4 因果链精确对应 CausalPosetAndFeedback.CausalChain。"
+    },
+    {
+      "sense_id": "链@liàn@H4#1",
+      "dynamic_id": "D-ANAL-017",
+      "fit": "exact_primitive",
+      "note": "H4 有限马尔可夫链精确对应 Dao.Analysis.Dynamics.FiniteChain。"
+    },
+    {
+      "sense_id": "链@liàn@H4#2",
+      "dynamic_id": "D-LRN-008",
+      "fit": "partial_facet",
+      "note": "纯链信息耗损对比残差总线保真。"
+    },
+    {
+      "sense_id": "链@liàn@H4#2",
+      "dynamic_id": "D-ANAL-028",
+      "fit": "partial_facet",
+      "note": "自适应 KL 链式法则刻画序贯检出累计信息。"
+    },
+    {
+      "sense_id": "链@liàn@H2",
+      "dynamic_id": "D-CORE-009",
+      "fit": "counter_regime",
+      "note": "物理金属锁链双向对称，不可直作单向因果链原语。"
+    },
+    {
+      "sense_id": "网@wǎng@H4#1",
+      "dynamic_id": "D-CORE-009",
+      "fit": "exact_primitive",
+      "note": "H4 因果偏序事件网精确对应 CausalEventNet。"
+    },
+    {
+      "sense_id": "网@wǎng@H4#1",
+      "dynamic_id": "D-CORE-044",
+      "fit": "exact_primitive",
+      "note": "H4 标架网精确对应 MacroUnit.FramedWeb。"
+    },
+    {
+      "sense_id": "网@wǎng@H4#2",
+      "dynamic_id": "D-ANAL-032",
+      "fit": "partial_facet",
+      "note": "环网耗散依赖二次小增益判据确保子水平核稳定。"
+    },
+    {
+      "sense_id": "网@wǎng@H2",
+      "dynamic_id": "D-CORE-009",
+      "fit": "wall_marker",
+      "note": "U 佛典因陀罗网属无限互摄本体喻，严禁混同有限因果事件网。"
+    },
+    {
+      "sense_id": "脉@mài@H4",
+      "dynamic_id": "D-LRN-008",
+      "fit": "partial_facet",
+      "note": "残差总线脉络跨层保持信号避免纯链衰减。"
+    },
+    {
+      "sense_id": "脉@mài@H4",
+      "dynamic_id": "D-CORE-021",
+      "fit": "partial_facet",
+      "note": "上游因果锥（upstreamCone）追踪写图信息传导脉络。"
+    },
+    {
+      "sense_id": "脉@mài@H2#2",
+      "dynamic_id": "D-CORE-021",
+      "fit": "wall_marker",
+      "note": "U 堪舆龙脉/神秘法脉不可混同可证写图上游因果锥。"
+    },
+    {
+      "sense_id": "槽@cáo@H4#2",
+      "dynamic_id": "D-ALN-042",
+      "fit": "exact_primitive",
+      "note": "H4 保留害槽精确对应 Mechanistic.reservedHarmSlotWeightOne（权重恒为 1）。"
+    },
+    {
+      "sense_id": "槽@cáo@H4#1",
+      "dynamic_id": "D-ALN-042",
+      "fit": "counter_regime",
+      "note": "共享注意力槽位在连续拥挤下害权衰减，构成保留害槽之对照反例。"
+    },
+    {
+      "sense_id": "学@xué@H4",
+      "dynamic_id": "D-LRN-001",
+      "fit": "exact_primitive",
+      "note": "H4 上下文学习精确对应 AttentionAndICL 注意力归一化与 ICL 动力学。"
+    },
+    {
+      "sense_id": "学@xué@H4",
+      "dynamic_id": "D-LRN-007",
+      "fit": "partial_facet",
+      "note": "关系发生视角下从零公理注意力上下文演化学习能力。"
+    },
+    {
+      "sense_id": "学@xué@H1",
+      "dynamic_id": "D-LRN-001",
+      "fit": "structural_analogy",
+      "note": "先秦「学」依托具身仿习交互，仅作结构类比不可直等算法拟合。"
+    },
+    {
+      "sense_id": "学@xué@H3",
+      "dynamic_id": "D-LRN-001",
+      "fit": "wall_marker",
+      "note": "S3 宋明心性修养本体「圣学」严禁混同机器学习动力学。"
+    },
+    {
+      "sense_id": "习@xí@H4",
+      "dynamic_id": "D-LRN-013",
+      "fit": "partial_facet",
+      "note": "重复样本演练与双层归纳复制头刻画上下文模式习得。"
+    },
+    {
+      "sense_id": "习@xí@H2",
+      "dynamic_id": "D-LRN-001",
+      "fit": "wall_marker",
+      "note": "S3 佛典/社会「习气」属规范评判范畴，不可直作迭代步原语。"
+    },
+    {
+      "sense_id": "训@xùn@H4",
+      "dynamic_id": "D-LRN-014",
+      "fit": "exact_primitive",
+      "note": "H4 一步梯度下降训练精确对应线性注意力等价一步 GD 定理。"
+    },
+    {
+      "sense_id": "训@xùn@H4",
+      "dynamic_id": "D-LRN-005",
+      "fit": "partial_facet",
+      "note": "连续训练在多特征值稳定边缘呈现自适应振荡平衡。"
+    },
+    {
+      "sense_id": "训@xùn@H2",
+      "dynamic_id": "D-LRN-014",
+      "fit": "wall_marker",
+      "note": "S3 传统经学训诂/礼法权威不可混同目标函数优化训练。"
+    },
+    {
+      "sense_id": "练@liàn@H4",
+      "dynamic_id": "D-LRN-003",
+      "fit": "partial_facet",
+      "note": "反复优化精炼与权重衰减共同推动压缩与顿悟收敛。"
+    },
+    {
+      "sense_id": "练@liàn@H4",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "三相商重构刻画训练精炼从拟合到压缩顿悟之转折。"
+    },
+    {
+      "sense_id": "忆@yì@H4#1",
+      "dynamic_id": "D-ANAL-011",
+      "fit": "partial_facet",
+      "note": "有界记忆通道刻画探针调度中的历史信息保存。"
+    },
+    {
+      "sense_id": "忆@yì@H4#1",
+      "dynamic_id": "D-LRN-007",
+      "fit": "partial_facet",
+      "note": "关系发生中的历史可达性依赖跨步记忆留存。"
+    },
+    {
+      "sense_id": "忆@yì@H4#2",
+      "dynamic_id": "D-LRN-003",
+      "fit": "counter_regime",
+      "note": "死记硬背记忆化（memorization）在顿悟前与低维压缩解对照。"
+    },
+    {
+      "sense_id": "忘@wàng@H4#1",
+      "dynamic_id": "D-CORE-085",
+      "fit": "exact_primitive",
+      "note": "H4 信息删失遗忘精确对应 pseudoCommensurabilityDeletionIndistinguishable。"
+    },
+    {
+      "sense_id": "忘@wàng@H4#2",
+      "dynamic_id": "D-LRN-017",
+      "fit": "partial_facet",
+      "note": "受抑模态熄灭（suppressed-mode extinction）对应次模态遗忘。"
+    },
+    {
+      "sense_id": "忘@wàng@H4#2",
+      "dynamic_id": "D-LRN-003",
+      "fit": "partial_facet",
+      "note": "零梯度下权重衰减逐步遗忘冗余特征方向。"
+    },
+    {
+      "sense_id": "忘@wàng@H3",
+      "dynamic_id": "D-CORE-085",
+      "fit": "wall_marker",
+      "note": "U 道禅「坐忘/忘我」属超验修养境界，不可混同信息删失与遗忘。"
+    },
+    {
+      "sense_id": "泛@fàn@H4#1",
+      "dynamic_id": "D-LRN-022",
+      "fit": "exact_primitive",
+      "note": "H4 泛化跃迁精确对应 leap-k generalization staircase 与双峰分界。"
+    },
+    {
+      "sense_id": "泛@fàn@H4#1",
+      "dynamic_id": "D-LRN-020",
+      "fit": "partial_facet",
+      "note": "分布外平坦度纤维（OOD flatness fiber）刻画泛化稳定性。"
+    },
+    {
+      "sense_id": "泛@fàn@H4#2",
+      "dynamic_id": "D-CORE-085",
+      "fit": "counter_regime",
+      "note": "过宽空泛抽象导致本不可公度之尺度发生伪折叠混淆。"
+    },
+    {
+      "sense_id": "泛@fàn@H2",
+      "dynamic_id": "D-LRN-022",
+      "fit": "wall_marker",
+      "note": "S3 「泛爱众」无边界伦理宣称不可等同于有界统计泛化定理。"
+    },
+    {
+      "sense_id": "熵@shāng@H4#2",
+      "dynamic_id": "D-ANAL-008",
+      "fit": "partial_facet",
+      "note": "香农信息熵建立于有限概率律（FinDist）分布测度之上。"
+    },
+    {
+      "sense_id": "熵@shāng@H4#3",
+      "dynamic_id": "D-ANAL-024",
+      "fit": "exact_primitive",
+      "note": "H4 相对熵精确对应 KL 散度与 Donsker–Varadhan 变分恒等定理。"
+    },
+    {
+      "sense_id": "熵@shāng@H4#3",
+      "dynamic_id": "D-ANAL-025",
+      "fit": "partial_facet",
+      "note": "混合 KL 散度刻画凸混合律下的相对熵行为。"
+    },
+    {
+      "sense_id": "熵@shāng@H4#1",
+      "dynamic_id": "D-ANAL-034",
+      "fit": "structural_analogy",
+      "note": "热力学熵（ΔQ/T）与离散 Grönwall 热力学不确定性/包络分析存在跨领域类比。"
+    },
+    {
+      "sense_id": "熵@shāng@H4#4",
+      "dynamic_id": "D-ANAL-024",
+      "fit": "wall_marker",
+      "note": "S3 社会/组织「熵增」修辞脱离测度边界，不可冒充 KL/信息熵定理。"
+    },
+    {
+      "sense_id": "梯@tī@H4#1",
+      "dynamic_id": "D-LRN-014",
+      "fit": "exact_primitive",
+      "note": "H4 梯度更新精确对应线性注意力一步梯度下降（GD）。"
+    },
+    {
+      "sense_id": "梯@tī@H4#1",
+      "dynamic_id": "D-LRN-021",
+      "fit": "counter_regime",
+      "note": "k-XOR 奇偶任务下出现零线性梯度壁，线性梯度失效。"
+    },
+    {
+      "sense_id": "梯@tī@H4#2",
+      "dynamic_id": "D-LRN-022",
+      "fit": "exact_primitive",
+      "note": "H4 跃迁阶梯精确对应 leap-k generalization staircase。"
+    },
+    {
+      "sense_id": "谱@pǔ@H4",
+      "dynamic_id": "D-LRN-005",
+      "fit": "exact_primitive",
+      "note": "H4 特征值谱精确对应多特征值稳定边缘（MultiEigenvalueEoS）。"
+    },
+    {
+      "sense_id": "谱@pǔ@H4",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "partial_facet",
+      "note": "Walsh–Hadamard 奇偶特征谱刻画零低阶线性相关壁。"
+    },
+    {
+      "sense_id": "谱@pǔ@H3",
+      "dynamic_id": "D-LRN-005",
+      "fit": "wall_marker",
+      "note": "S3 宗族世谱/道统法谱属身份认证，严禁混同算子特征值谱。"
+    },
+    {
+      "sense_id": "波@bō@H4#1",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "exact_primitive",
+      "note": "H4 奇偶特征波精确对应 Walsh–Hadamard parity character 正交波。"
+    },
+    {
+      "sense_id": "波@bō@H4#2",
+      "dynamic_id": "D-ANAL-005",
+      "fit": "partial_facet",
+      "note": "多步商展开全变差界刻画扰动误差传播波。"
+    },
+    {
+      "sense_id": "波@bō@H2",
+      "dynamic_id": "D-ANAL-026",
+      "fit": "wall_marker",
+      "note": "S3 佛典「心波/波旬」修养喻义不可混同正交波函数。"
+    },
+    {
+      "sense_id": "振@zhèn@H4#1",
+      "dynamic_id": "D-LRN-005",
+      "fit": "partial_facet",
+      "note": "多特征值稳定边缘呈现有界周期振荡行为。"
+    },
+    {
+      "sense_id": "振@zhèn@H4#2",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "partial_facet",
+      "note": "过冲失稳与范数逃逸刻画失控共振发散。"
+    },
+    {
+      "sense_id": "振@zhèn@H4#2",
+      "dynamic_id": "D-ANAL-032",
+      "fit": "counter_regime",
+      "note": "反馈增益 > 1 触发共振逃逸，违背二次小增益耗散条件。"
+    },
+    {
+      "sense_id": "振@zhèn@H2",
+      "dynamic_id": "D-ANAL-003",
+      "fit": "wall_marker",
+      "note": "S3 道德「振作/振纲」励志义不可混同力学振荡与逃逸。"
+    },
+    {
+      "sense_id": "旋@xuán@H4",
+      "dynamic_id": "D-ANAL-022",
+      "fit": "exact_primitive",
+      "note": "H4 离散量子相位旋转精确对应 Q(√2,i) 精确代数切片旋转门。"
+    },
+    {
+      "sense_id": "旋@xuán@H4",
+      "dynamic_id": "D-LRN-009",
+      "fit": "partial_facet",
+      "note": "Pre-RMSNorm 球面不变性下旋转保持范数尺度。"
+    },
+    {
+      "sense_id": "析@xī@H4",
+      "dynamic_id": "D-CORE-084",
+      "fit": "partial_facet",
+      "note": "标签问句打破同单元等价（tagQuestionBreaksSameUnit）体现按区分纹理析分。"
+    },
+    {
+      "sense_id": "嵌@qiàn@H4#1",
+      "dynamic_id": "D-XMOD-011",
+      "fit": "partial_facet",
+      "note": "从理生数与单位形成母律要求在可公度条件成立时方可无损嵌入有序尺度。"
+    },
+    {
+      "sense_id": "忘@wàng@H4#1",
+      "dynamic_id": "D-XMOD-011",
+      "fit": "partial_facet",
+      "note": "删除诱导的伪可公度不可区分性构成母律中的关键尺度阻障。"
+    },
+    {
+      "sense_id": "槽@cáo@H4#2",
+      "dynamic_id": "D-ALN-054",
+      "fit": "structural_analogy",
+      "note": "保留害槽隔离护栏类比 UnitFormation 四护栏守卫标量策略（GuardedScalar）。"
+    },
+    {
+      "sense_id": "链@liàn@H4#1",
+      "dynamic_id": "D-ALN-054",
+      "fit": "partial_facet",
+      "note": "单位形成生命周期由 Phase-1 安全标量沿状态变迁链进入 Phase-2/3/4 探测与恢复。"
+    },
+    {
+      "sense_id": "拼@pīn@H4#1",
+      "dynamic_id": "D-CORE-084",
+      "fit": "partial_facet",
+      "note": "独立合并可加性与共享源去重并集区分两种库存拼合语义。"
+    }
+  ]
+}
