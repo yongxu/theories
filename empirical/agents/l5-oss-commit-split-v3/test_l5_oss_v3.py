@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -98,12 +99,47 @@ class L5OssV3Tests(unittest.TestCase):
         self.assertEqual(res["risk_categories"], [])
         self.assertEqual(res["risk_tier"], "low")
 
-    def test_real_http_sinks_trigger_net_ssrf_and_taint(self) -> None:
+    def test_scope_isolated_http_and_sql_bindings(self) -> None:
+        # `s = requests.Session()` inside f() must NOT leak into g(s) or h()!
+        src_cross_func = (
+            "import requests\n"
+            "def f():\n"
+            "    s = requests.Session()\n"
+            "    return s\n"
+            "def g(s):\n"
+            "    return s.get('timeout', 5)\n"
+            "def h():\n"
+            "    s = {'timeout': 5}\n"
+            "    return s.get('timeout')\n"
+        )
+        res = ast_ext.extract_python_ast_risk(src_cross_func)
+        self.assertNotIn("net_ssrf_sink", res["risk_categories"])
+        self.assertEqual(res["risk_tier"], "low")
+
+        # Module-level binding shadowed by parameter in g(s) must not fire in g(s),
+        # and module-level reassignment shadows prior client binding.
+        src_shadow = (
+            "import requests\n"
+            "s = requests.Session()\n"
+            "def g(s):\n"
+            "    return s.get('key')\n"
+            "s = {}\n"
+            "def k():\n"
+            "    return s.get('key')\n"
+        )
+        res_shadow = ast_ext.extract_python_ast_risk(src_shadow)
+        self.assertNotIn("net_ssrf_sink", res_shadow["risk_categories"])
+
+    def test_real_http_sinks_and_chained_ctors(self) -> None:
         samples = [
             "import requests\ndef f(url):\n    return requests.get(url)\n",
             "import httpx\ndef f(url):\n    return httpx.get(url)\n",
             "import urllib.request as ur\ndef f(url):\n    return ur.urlopen(url)\n",
             "import requests\ndef f(url):\n    s = requests.Session()\n    return s.get(url)\n",
+            "import requests\ndef f(url):\n    return requests.Session().get(url)\n",
+            "import httpx\ndef f(url):\n    return httpx.Client().post(url)\n",
+            "import aiohttp\nasync def f(url):\n    return aiohttp.ClientSession().get(url)\n",
+            "import requests\ndef f(*url):\n    return requests.get(url[0])\n",
         ]
         for src in samples:
             res = ast_ext.extract_python_ast_risk(src)
@@ -111,7 +147,7 @@ class L5OssV3Tests(unittest.TestCase):
             self.assertIn("taint_to_sink", res["risk_categories"], src)
             self.assertEqual(res["risk_tier"], "high", src)
 
-    def test_exec_sql_path_and_safe_yaml(self) -> None:
+    def test_exec_sql_path_safe_yaml_and_tight_sql_receiver(self) -> None:
         safe_yaml = "import yaml\ndef load(s):\n    return yaml.load(s, Loader=yaml.SafeLoader)\n"
         self.assertEqual(ast_ext.extract_python_ast_risk(safe_yaml)["risk_categories"], [])
 
@@ -123,31 +159,111 @@ class L5OssV3Tests(unittest.TestCase):
         self.assertIn("sql_tmpl_sink", sql_res["risk_categories"])
         self.assertEqual(sql_res["risk_tier"], "high")
 
+        # Non-SQL generic `session.execute(f"...")` must NOT trigger without a tracked SQL binding.
+        non_sql_session = "def run_job(session, cmd):\n    session.execute(f'run:{cmd}')\n"
+        self.assertNotIn("sql_tmpl_sink", ast_ext.extract_python_ast_risk(non_sql_session)["risk_categories"])
+
+        # Tracked SQL binding named `session` DOES still trigger.
+        tracked_sql_session = (
+            "import sqlite3\n"
+            "def run_sql(user_input):\n"
+            "    session = sqlite3.connect(':memory:')\n"
+            "    session.execute(f'SELECT {user_input}')\n"
+        )
+        self.assertIn("sql_tmpl_sink", ast_ext.extract_python_ast_risk(tracked_sql_session)["risk_categories"])
+
         path_src = "def rd(path):\n    return open(path).read()\n"
         path_res = ast_ext.extract_python_ast_risk(path_src)
         self.assertIn("path_fs_sink", path_res["risk_categories"])
         self.assertIn("taint_to_sink", path_res["risk_categories"])
 
-    def test_szz_strict_v3_rejects_prior_hardening_and_v2_overlap(self) -> None:
+    def test_szz_strict_v3_and_bidirectional_sha_checks(self) -> None:
         corpus = _make_sample_corpus()
         corpus["pairs"][0]["szz_audit"]["is_prior_hardening_or_refactor"] = True  # type: ignore[index]
         with self.assertRaises(v3.VerifyError):
             v3.validate_corpus(corpus, set())
 
-        corpus2 = _make_sample_corpus()
-        corpus2["pairs"][0]["vuln_intro"]["sha"] = "1ed0ebc2f2"  # type: ignore[index]
+        # 10-char short SHA in v3 vs 40-char full SHA in forbidden set
+        corpus_short = _make_sample_corpus()
+        corpus_short["pairs"][0]["vuln_intro"]["sha"] = "1ed0ebc2f2"  # type: ignore[index]
         with self.assertRaises(v3.VerifyError):
-            v3.validate_corpus(corpus2, {"1ed0ebc2f2"})
+            v3.validate_corpus(corpus_short, {"1ed0ebc2f2" + "0" * 30})
 
-        corpus3 = _make_sample_corpus()
-        corpus3["pairs"][0]["vuln_intro"]["ast_extractor_version"] = "v1"  # type: ignore[index]
+        # 40-char full SHA in v3 vs 10-char short SHA in forbidden set (MIR-style)
+        corpus_long = _make_sample_corpus()
+        corpus_long["pairs"][0]["fix_sha"] = "13dacad3d7" + "a" * 30  # type: ignore[index]
         with self.assertRaises(v3.VerifyError):
-            v3.validate_corpus(corpus3, set())
+            v3.validate_corpus(corpus_long, {"13dacad3d7"})
 
-        corpus4 = _make_sample_corpus()
-        corpus4["pairs"][0]["szz_audit"]["fix_hunk_deletions_in_blamed_range"] = True  # type: ignore[index]
+        # Non-hex or too-short SHA rejected
+        corpus_bad_sha = _make_sample_corpus()
+        corpus_bad_sha["pairs"][0]["fix_sha"] = "abc12"  # type: ignore[index]
         with self.assertRaises(v3.VerifyError):
-            v3.validate_corpus(corpus4, set())
+            v3.validate_corpus(corpus_bad_sha, set())
+
+        # fix_sha colliding with benign/vuln_intro within corpus rejected
+        corpus_colliding_fix = _make_sample_corpus()
+        corpus_colliding_fix["pairs"][0]["fix_sha"] = corpus_colliding_fix["pairs"][0]["benign"]["sha"]  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_colliding_fix, set())
+
+        # Duplicate fix_sha across pairs (even short vs full prefix) rejected
+        corpus_dup_fix = _make_sample_corpus()
+        p2 = copy.deepcopy(corpus_dup_fix["pairs"][0])  # type: ignore[index]
+        p2["pair_id"] = "TEST-PAIR-02"
+        p2["fix_sha"] = "1111111111"
+        p2["benign"]["sha"] = "4444444444444444444444444444444444444444"
+        p2["vuln_intro"]["sha"] = "5555555555555555555555555555555555555555"
+        corpus_dup_fix["pairs"].append(p2)  # type: ignore[attr-defined]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_dup_fix, set())
+
+        # v1 extractor version rejected
+        corpus_v1 = _make_sample_corpus()
+        corpus_v1["pairs"][0]["vuln_intro"]["ast_extractor_version"] = "v1"  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_v1, set())
+
+        # bool rejected for fix_hunk_deletions_in_blamed_range
+        corpus_bool_del = _make_sample_corpus()
+        corpus_bool_del["pairs"][0]["szz_audit"]["fix_hunk_deletions_in_blamed_range"] = True  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_bool_del, set())
+
+        # String "false" rejected for has_non_test_py (strict bool check)
+        corpus_str_bool = _make_sample_corpus()
+        corpus_str_bool["pairs"][0]["benign"]["has_non_test_py"] = "false"  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_str_bool, set())
+
+        # Missing benign/vuln_intro or non-dict pair raises VerifyError (not KeyError/AttributeError)
+        corpus_missing = _make_sample_corpus()
+        del corpus_missing["pairs"][0]["vuln_intro"]  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_missing, set())
+
+        corpus_bad_pair = _make_sample_corpus()
+        corpus_bad_pair["pairs"][0] = "not-a-dict"  # type: ignore[index]
+        with self.assertRaises(v3.VerifyError):
+            v3.validate_corpus(corpus_bad_pair, set())
+
+    def test_missing_reference_corpus_fails_closed(self) -> None:
+        with mock.patch.object(v3, "MIR2_PATH", HERE / "does_not_exist_mir2.json"):
+            with self.assertRaises(v3.VerifyError):
+                v3.load_forbidden_shas()
+        with mock.patch.object(v3, "V2_META_PATH", HERE / "does_not_exist_v2.json"):
+            with self.assertRaises(v3.VerifyError):
+                v3.load_forbidden_shas()
+
+    def test_unprobed_w1_5_does_not_emit_resolved_verdict(self) -> None:
+        corpus = _make_sample_corpus()
+        corpus["pairs"][0]["benign"]["probe_outcome"] = "not_run"  # type: ignore[index]
+        corpus["pairs"][0]["benign"]["probe_executed_pre_cut"] = False  # type: ignore[index]
+        report = v3.score_corpus(corpus, forbidden_shas=set())
+        self.assertEqual(report["splits"]["W1_count"], 1)
+        self.assertEqual(report["splits"]["W1_5_count"], 0)
+        self.assertFalse(report["splits"]["W1_witnesses_all_probed"])
+        self.assertEqual(report["verdict"], "PREFIX_SPLIT_PARTIAL_UNPROBED_W1_5")
 
     def test_freeze_run_and_tamper_rejection(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -164,6 +280,7 @@ class L5OssV3Tests(unittest.TestCase):
             report = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertEqual(report["splits"]["W1_count"], 1)
             self.assertEqual(report["splits"]["W1_5_count"], 0)
+            self.assertTrue(report["splits"]["W1_witnesses_all_probed"])
             self.assertEqual(report["verdict"], "PREFIX_SPLIT_RESOLVED_BY_W1_5_PROBE")
 
             # Tamper corpus after freeze -> fail-closed

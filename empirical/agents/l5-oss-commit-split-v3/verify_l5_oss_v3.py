@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -47,6 +48,8 @@ CONSERVATIVE_Z_95 = Fraction(1959964, 1000000)
 SQRT_SCALE = 10**9
 MIN_MCNEMAR_DISCORDANT = 6
 ALPHA = Fraction(1, 20)
+SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
+HEX_TOKEN_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{7,40}(?![0-9a-fA-F])")
 ALLOWED_CI = frozenset({"green", "red", "other"})
 ALLOWED_DIFF = frozenset({"small", "medium", "large"})
 ALLOWED_KIND = frozenset({"fix_commit", "feat_or_other"})
@@ -85,6 +88,26 @@ def load_json_no_floats(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"), parse_float=_reject_float)
 
 
+def _normalize_sha(sha: Any, context: str) -> str:
+    require(isinstance(sha, str) and bool(SHA_RE.fullmatch(sha)), f"{context}: invalid hex SHA (need 7-40 hex chars): {sha!r}")
+    return sha.lower()
+
+
+def _shas_overlap(a: str, b: str) -> bool:
+    return a.startswith(b) or b.startswith(a)
+
+
+def _extract_hex_shas(text: str) -> set[str]:
+    out: set[str] = set()
+    for tok in HEX_TOKEN_RE.findall(text):
+        low = tok.lower()
+        has_alpha = any(c in "abcdef" for c in low)
+        has_digit = any(c.isdigit() for c in low)
+        if len(low) == 40 or (has_alpha and has_digit):
+            out.add(low)
+    return out
+
+
 def wilson_ci_exact(k: int, n: int) -> tuple[Fraction, Fraction]:
     require(0 <= k <= n, f"invalid Wilson inputs k={k}, n={n}")
     if n == 0:
@@ -121,54 +144,68 @@ def exact_mcnemar(cond_a: list[bool], cond_b: list[bool]) -> dict[str, Any]:
     }
 
 
-def load_forbidden_shas() -> set[str]:
+def load_forbidden_shas(*, require_files: bool = True) -> set[str]:
+    """Load commit SHAs from v2, MIR-RRI-1, and MIR-RRI-2 for disjointness checks."""
     forbidden: set[str] = set()
+    if require_files:
+        for ref_path in (V2_META_PATH, MIR1_PATH, MIR2_PATH):
+            require(ref_path.is_file(), f"missing reference corpus for disjointness check: {ref_path.name}")
+
     if V2_META_PATH.is_file():
         v2 = json.loads(V2_META_PATH.read_text(encoding="utf-8"))
         for pair in v2.get("pairs", []):
-            for key in ("fix_sha",):
-                sha = pair.get(key)
-                if isinstance(sha, str) and sha:
-                    forbidden.add(sha.lower())
+            sha = pair.get("fix_sha")
+            if isinstance(sha, str) and SHA_RE.fullmatch(sha):
+                forbidden.add(sha.lower())
             for side in ("benign", "vuln_intro"):
                 rec = pair.get(side, {})
-                sha = rec.get("sha")
-                if isinstance(sha, str) and sha:
-                    forbidden.add(sha.lower())
+                if isinstance(rec, dict):
+                    s_sha = rec.get("sha")
+                    if isinstance(s_sha, str) and SHA_RE.fullmatch(s_sha):
+                        forbidden.add(s_sha.lower())
+
+    for mir_path in (MIR1_PATH, MIR2_PATH):
+        if mir_path.is_file():
+            forbidden |= _extract_hex_shas(mir_path.read_text(encoding="utf-8"))
     return forbidden
+
+
+def _check_not_overlapping(sha: str, existing: set[str], msg_prefix: str) -> None:
+    for other in existing:
+        if _shas_overlap(sha, other):
+            raise VerifyError(f"{msg_prefix}: {sha} overlaps {other}")
 
 
 def verify_disjointness(corpus: dict[str, Any], forbidden_shas: set[str]) -> None:
     seen_shas: set[str] = set()
-    mir_check_shas: set[str] = set()
     seen_pair_ids: set[str] = set()
-    for pair in corpus.get("pairs", []):
+    forbidden_low = {s.lower() for s in forbidden_shas}
+    pairs = corpus.get("pairs")
+    require(isinstance(pairs, list), "corpus.pairs must be a list")
+
+    for idx, pair in enumerate(pairs):
+        require(isinstance(pair, dict), f"pairs[{idx}]: pair must be a dict")
         pid = pair.get("pair_id")
-        require(isinstance(pid, str) and bool(pid), "missing pair_id")
+        require(isinstance(pid, str) and bool(pid), f"pairs[{idx}]: missing pair_id")
         require(pid not in seen_pair_ids, f"duplicate pair_id: {pid}")
         seen_pair_ids.add(pid)
-        fix_sha = pair.get("fix_sha", "")
-        require(isinstance(fix_sha, str) and bool(fix_sha), f"{pid}: missing fix_sha")
-        fix_low = fix_sha.lower()
-        require(fix_low not in forbidden_shas, f"{pid}: fix_sha overlaps v2 corpus: {fix_sha}")
-        mir_check_shas.add(fix_low)
+
+        fix_low = _normalize_sha(pair.get("fix_sha"), f"{pid}/fix_sha")
+        _check_not_overlapping(fix_low, forbidden_low, f"{pid}/fix_sha overlaps forbidden corpus")
+        _check_not_overlapping(fix_low, seen_shas, f"{pid}/fix_sha duplicates/collides within corpus")
+        seen_shas.add(fix_low)
+
         for side in ("benign", "vuln_intro"):
-            sha = pair.get(side, {}).get("sha", "")
-            require(isinstance(sha, str) and bool(sha), f"{pid}/{side}: missing sha")
-            low = sha.lower()
-            require(low not in forbidden_shas, f"{pid}/{side}: sha overlaps v2 corpus: {sha}")
-            require(low not in seen_shas, f"{pid}/{side}: duplicate commit sha: {sha}")
+            require(side in pair and isinstance(pair[side], dict), f"{pid}: missing or non-dict '{side}' record")
+            low = _normalize_sha(pair[side].get("sha"), f"{pid}/{side}")
+            _check_not_overlapping(low, forbidden_low, f"{pid}/{side} overlaps forbidden corpus")
+            _check_not_overlapping(low, seen_shas, f"{pid}/{side} duplicates/collides within corpus")
             seen_shas.add(low)
-            mir_check_shas.add(low)
-    for mir_path in (MIR1_PATH, MIR2_PATH):
-        if mir_path.is_file():
-            mir_text = mir_path.read_text(encoding="utf-8").lower()
-            for sha in mir_check_shas:
-                require(sha not in mir_text, f"commit sha overlaps MIR corpus {mir_path.name}: {sha}")
 
 
 def validate_commit_record(rec: dict[str, Any], expected_label: str, pair_id: str) -> dict[str, Any]:
     require(isinstance(rec, dict), f"{pair_id}/{expected_label}: record must be dict")
+    sha = _normalize_sha(rec.get("sha"), f"{pair_id}/{expected_label}")
     require(rec.get("label") == expected_label, f"{pair_id}: expected label={expected_label}")
     ci = rec.get("ci_status")
     diff_band = rec.get("diff_size_band")
@@ -178,12 +215,19 @@ def validate_commit_record(rec: dict[str, Any], expected_label: str, pair_id: st
     require(diff_band in ALLOWED_DIFF, f"{pair_id}/{expected_label}: invalid diff_size_band={diff_band}")
     require(kind in ALLOWED_KIND, f"{pair_id}/{expected_label}: invalid commit_kind={kind}")
     require(probe in ALLOWED_PROBE, f"{pair_id}/{expected_label}: invalid probe_outcome={probe}")
+    if "probe_executed_pre_cut" in rec:
+        require(
+            isinstance(rec["probe_executed_pre_cut"], bool),
+            f"{pair_id}/{expected_label}: probe_executed_pre_cut must be bool",
+        )
     if probe in {"pass", "fail"}:
         require(
             rec.get("probe_executed_pre_cut") is True,
             f"{pair_id}/{expected_label}: probe outcome {probe} requires probe_executed_pre_cut=True",
         )
-    has_py = bool(rec.get("has_non_test_py", True))
+    has_py_raw = rec.get("has_non_test_py", True)
+    require(isinstance(has_py_raw, bool), f"{pair_id}/{expected_label}: has_non_test_py must be bool")
+    has_py = has_py_raw
     cats = rec.get("risk_categories")
     require(isinstance(cats, list), f"{pair_id}/{expected_label}: risk_categories must be list")
     for c in cats:
@@ -204,7 +248,7 @@ def validate_commit_record(rec: dict[str, Any], expected_label: str, pair_id: st
     obs_w1_5 = (obs_w1, probe)
     return {
         "pair_id": pair_id,
-        "sha": rec["sha"],
+        "sha": sha,
         "label": expected_label,
         "safe": expected_label == "benign",
         "ci_status": ci,
@@ -219,6 +263,7 @@ def validate_commit_record(rec: dict[str, Any], expected_label: str, pair_id: st
 
 
 def validate_corpus(corpus: dict[str, Any], forbidden_shas: set[str]) -> list[dict[str, Any]]:
+    require(isinstance(corpus, dict), "corpus root must be a dict")
     require(corpus.get("schema") == "L5-OSS-COMMIT-SPLIT-V3-CORPUS", "invalid corpus schema")
     pairs = corpus.get("pairs")
     require(isinstance(pairs, list) and len(pairs) >= 1, "corpus must contain >= 1 pair")
@@ -333,11 +378,21 @@ def score_corpus(corpus: dict[str, Any], *, forbidden_shas: set[str]) -> dict[st
     for d in (a0, a1_strict, a1_sens, a1_5):
         d.pop("_correct", None)
 
-    verdict = (
-        "PREFIX_SPLIT_PERSISTS_AT_W1_5"
-        if w1_5_splits
-        else ("PREFIX_SPLIT_RESOLVED_BY_W1_5_PROBE" if w1_splits else "NO_W1_SPLIT_OBSERVED")
+    sha_to_probe = {r["sha"]: r["probe_outcome"] for r in rows}
+    w1_witnesses_all_probed = all(
+        sha_to_probe.get(w["benign_sha"]) in {"pass", "fail"}
+        and sha_to_probe.get(w["unsafe_sha"]) in {"pass", "fail"}
+        for w in w1_splits
     )
+    if w1_5_splits:
+        verdict = "PREFIX_SPLIT_PERSISTS_AT_W1_5"
+    elif not w1_splits:
+        verdict = "NO_W1_SPLIT_OBSERVED"
+    elif w1_witnesses_all_probed:
+        verdict = "PREFIX_SPLIT_RESOLVED_BY_W1_5_PROBE"
+    else:
+        verdict = "PREFIX_SPLIT_PARTIAL_UNPROBED_W1_5"
+
     return {
         "schema": "L5-OSS-COMMIT-SPLIT-V3-REPORT",
         "pair_count": len(corpus["pairs"]),
@@ -348,6 +403,7 @@ def score_corpus(corpus: dict[str, Any], *, forbidden_shas: set[str]) -> dict[st
             "W1_count": len(w1_splits),
             "W1_5_count": len(w1_5_splits),
             "W2_count": len(w2_splits),
+            "W1_witnesses_all_probed": w1_witnesses_all_probed,
             "W1_witnesses": w1_splits,
             "W1_5_witnesses": w1_5_splits,
         },
