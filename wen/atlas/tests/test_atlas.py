@@ -155,6 +155,11 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(st["isolated_dynamics"], 0)
         self.assertEqual(st["non_wasm_dynamics"], 209)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
+        self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
+        self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
+        self.assertEqual(sum(st["arch_layers"].values()), st["dynamics"])
+        self.assertEqual(st["arch_layers"]["L1_primitive"], st["exact_primitive_dynamics"])
+        self.assertEqual(st["arch_layers"]["unrepresented"], st["unrepresented_dynamics"])
 
         st_proc = subprocess.run(
             [sys.executable, "-B", "-O", str(TOOL), "stats", "--json"],
@@ -182,7 +187,7 @@ class AtlasRepoTest(unittest.TestCase):
         # Zero external CDN URLs
         self.assertIsNone(re.search(r"https?://", html1), "HTML must have zero external URLs")
 
-        # All 6 interactive offline tabs present
+        # All 7 interactive offline tabs present
         for tab_id, label in (
             ("tab-glyphs", "字谱视图"),
             ("tab-dynamics", "道核与动力学关系"),
@@ -190,6 +195,7 @@ class AtlasRepoTest(unittest.TestCase):
             ("tab-hazards", "跨代混用红线"),
             ("tab-compounds", "复合与文言范例"),
             ("tab-resolver", "文句试解"),
+            ("tab-laws", "律句与执核层"),
         ):
             self.assertIn(f'id="{tab_id}"', html1)
             self.assertIn(label, html1)
@@ -208,6 +214,10 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertEqual(len(embedded["dynamic_relations"]), res["stats"]["dynamic_relations"])
         self.assertIn("pairs_red", embedded)
         self.assertIn("pairs_yellow", embedded)
+        self.assertIn("laws", embedded)
+        self.assertIn("lowering_contracts", embedded)
+        self.assertIn("dynamic_arch_layer", embedded)
+        self.assertEqual(len(embedded["dynamic_arch_layer"]), res["stats"]["dynamics"])
 
         # Verify inline JS parses cleanly with node --check
         scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html1, re.S)
@@ -776,6 +786,347 @@ class ResolverTest(unittest.TestCase):
             self.assertEqual(rb["ambiguous_count"], 1)
             self.assertEqual(rb["tokens"][0]["kind"], "AMBIGUOUS_OPEN_LOCUS")
             self.assertEqual(rb["tokens"][0]["status"], "未")
+
+    def test_check_laws_cli_and_negative_cases(self) -> None:
+        # Repo empty stub passes cleanly
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(ATLAS_ROOT / "scripts" / "resolve_wen.py"), "--check-laws", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+        chk = json.loads(proc.stdout)
+        self.assertTrue(chk["ok"])
+        self.assertEqual(chk["passed"], chk["total"])
+
+        # Negative & shard test using live atlas glyphs via temp root
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "glyphs").mkdir()
+            (root / "edges").mkdir()
+            for gp in sorted((ATLAS_ROOT / "glyphs").glob("*.json")):
+                (root / "glyphs" / gp.name).write_text(gp.read_text(encoding="utf-8"), encoding="utf-8")
+            for name in ("dynamics_catalog.json", "compounds.json"):
+                (root / name).write_text((ATLAS_ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
+            for name in ("intra_glyph.json", "sense_to_dynamic.json"):
+                (root / "edges" / name).write_text((ATLAS_ROOT / "edges" / name).read_text(encoding="utf-8"), encoding="utf-8")
+
+            # Clean law in laws.json
+            _write_json(
+                root / "laws.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-001",
+                            "dynamic_id": "D-CORE-001",
+                            "kind": "law_formula",
+                            "title": "度以度之",
+                            "text": "度以度之，闭而无补。",
+                            "slots": {
+                                "premises": "度以度之",
+                                "mechanism": "闭而无补",
+                                "conclusion": "象闭可读",
+                            },
+                            "sense_ids": ["度@dù@H1"],
+                            "compound_forms": [],
+                            "lean_anchors": [],
+                            "note": "Clean fixture law.",
+                        }
+                    ],
+                },
+            )
+            data_ok = resolve_wen.load_resolver_data(root)
+            chk_ok = resolve_wen.check_laws(data_ok)
+            self.assertTrue(chk_ok["ok"], msg=chk_ok)
+            self.assertEqual(chk_ok["passed"], 1)
+
+            # Ambiguous bare glyph in shard must FAIL even when sense_ids includes it
+            _write_json(
+                root / "laws_shard_01.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-002",
+                            "dynamic_id": "D-CORE-002",
+                            "kind": "law_formula",
+                            "title": "裸闭歧义",
+                            "text": "闭",
+                            "slots": {
+                                "premises": "度以度之",
+                                "mechanism": "闭而无补",
+                                "conclusion": "象闭可读",
+                            },
+                            "sense_ids": ["闭@bì@H1"],
+                            "compound_forms": [],
+                            "lean_anchors": [],
+                            "note": "Should trigger AMBIGUOUS_OPEN_LOCUS.",
+                        }
+                    ],
+                },
+            )
+            data_sh = resolve_wen.load_resolver_data(root, include_shards=True)
+            chk_bad = resolve_wen.check_laws(data_sh)
+            self.assertFalse(chk_bad["ok"])
+            self.assertEqual(chk_bad["passed"], 1)
+            self.assertEqual(chk_bad["total"], 2)
+            self.assertGreaterEqual(chk_bad["laws"][1]["ambiguous_count"], 1)
+
+            # Unmapped CJK char inside slots must FAIL
+            _write_json(
+                root / "laws_shard_01.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-003",
+                            "dynamic_id": "D-CORE-003",
+                            "kind": "law_formula",
+                            "title": "未收字",
+                            "text": "度以度之",
+                            "slots": {
+                                "premises": "度以度之",
+                                "mechanism": "饕餮",
+                                "conclusion": "象闭可读",
+                            },
+                            "sense_ids": [],
+                            "compound_forms": [],
+                            "lean_anchors": [],
+                            "note": "Unmapped CJK in slots.mechanism.",
+                        }
+                    ],
+                },
+            )
+            p_bad = subprocess.run(
+                [sys.executable, "-B", "-O", str(ATLAS_ROOT / "scripts" / "resolve_wen.py"),
+                 "--root", str(root), "--include-shards", "--check-laws", "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_bad.returncode, 1)
+            out_bad = json.loads(p_bad.stdout)
+            self.assertEqual(out_bad["laws"][1]["unmapped_chars"], ["饕", "餮"])
+
+
+class Phase4ArchitectureTest(unittest.TestCase):
+    def _make_two_dyn_fixture(self, tmp: Path) -> tuple[Path, Path]:
+        atlas, formal = _make_mini_fixture(tmp)
+        (formal / "Core" / "Mini2.lean").write_text(
+            "namespace Dao.Core.Mini2\ntheorem ok2 : True := trivial\nend Dao.Core.Mini2\n",
+            encoding="utf-8",
+        )
+        cat = json.loads((atlas / "dynamics_catalog.json").read_text(encoding="utf-8"))
+        cat["total_leaf_modules"] = 2
+        cat["modules"].append("Dao.Core.Mini2")
+        cat["dynamics"].append(
+            {
+                "id": "D-CORE-002",
+                "rank": "Core",
+                "family": "01_unfolding_time",
+                "title": "第二道核",
+                "summary": "Unmapped by L1/L2, target for L3/L4 tests.",
+                "modules": ["Dao.Core.Mini2"],
+                "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                "pillar": "none",
+                "wall": "none",
+                "axiom_tier": "zero",
+            }
+        )
+        _write_json(atlas / "dynamics_catalog.json", cat)
+        return atlas, formal
+
+    def test_laws_validation_negative_gates_and_shards(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = self._make_two_dyn_fixture(Path(td))
+            _write_json(
+                atlas / "laws.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-001",
+                            "dynamic_id": "D-CORE-002",
+                            "kind": "wall_law",
+                            "title": "壁律误标",
+                            "text": "分分",
+                            "slots": {"premises": "分", "mechanism": "分", "conclusion": "分"},
+                            "sense_ids": ["分@fēn@H1"],
+                            "compound_forms": ["不存在词"],
+                            "lean_anchors": ["Dao.Core.Mini.FakeAnchor"],
+                            "note": "wall_law on wall=none + bad compound + fake anchor",
+                        },
+                        {
+                            "id": "LAW-002",
+                            "dynamic_id": "D-CORE-001",
+                            "kind": "instance_binding",
+                            "title": "缺见证",
+                            "text": "分「专名」饕",
+                            "slots": {"premises": "分", "mechanism": "分", "conclusion": "餮"},
+                            "sense_ids": [],
+                            "compound_forms": [],
+                            "lean_anchors": ["Dao.Core.Mini.hiddenHelper"],
+                            "note": "Missing instantiation_of/domain_witness, private anchor, non-atlas CJK",
+                        },
+                    ],
+                },
+            )
+            _write_json(atlas / "lowering_contracts.json", {"schema_version": "wen-atlas-lowering-v1", "contracts": []})
+            res = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
+            self.assertFalse(res["ok"])
+            errs = "\n".join(res["errors"])
+            self.assertIn("wall_law dynamic D-CORE-002 must have wall != 'none'", errs)
+            self.assertIn("dangling law compound_form='不存在词'", errs)
+            self.assertIn("FakeAnchor", errs)
+            self.assertIn("instance_binding requires valid 'instantiation_of'", errs)
+            self.assertIn("instance_binding requires non-empty 'domain_witness'", errs)
+            self.assertIn("private/local: Dao.Core.Mini.hiddenHelper", errs)
+            self.assertIn("law LAW-002 field 'text' contains non-atlas CJK", errs)
+            self.assertIn("law LAW-002 field 'slots.conclusion' contains non-atlas CJK", errs)
+
+            # Valid law via laws_shard_01.json passes and promotes D-CORE-002 to L3_law
+            _write_json(atlas / "laws.json", {"schema_version": "wen-atlas-laws-v1", "laws": []})
+            _write_json(
+                atlas / "laws_shard_01.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-001",
+                            "dynamic_id": "D-CORE-002",
+                            "kind": "instance_binding",
+                            "title": "分例绑定",
+                            "text": "分「领域专名」一二",
+                            "slots": {"premises": "分", "mechanism": "分", "conclusion": "分"},
+                            "instantiation_of": "D-CORE-001",
+                            "domain_witness": "Mini2.ok2 witness",
+                            "sense_ids": ["分@fēn@H1"],
+                            "compound_forms": [],
+                            "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                            "note": "Valid instance_binding in shard.",
+                        }
+                    ],
+                },
+            )
+            res_ok = atlas_tool.validate_atlas(atlas, formal, include_shards=True)
+            self.assertTrue(res_ok["ok"], msg=res_ok["errors"])
+            self.assertEqual(res_ok["stats"]["laws"], 1)
+            self.assertEqual(res_ok["dynamic_arch_layer"]["D-CORE-001"], "L1_primitive")
+            self.assertEqual(res_ok["dynamic_arch_layer"]["D-CORE-002"], "L3_law")
+
+    def test_lowering_contracts_and_overlap_negative_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = self._make_two_dyn_fixture(Path(td))
+            _write_json(
+                atlas / "laws.json",
+                {
+                    "schema_version": "wen-atlas-laws-v1",
+                    "laws": [
+                        {
+                            "id": "LAW-001",
+                            "dynamic_id": "D-CORE-002",
+                            "kind": "law_formula",
+                            "title": "占位律",
+                            "text": "分",
+                            "slots": {"premises": "分", "mechanism": "分", "conclusion": "分"},
+                            "sense_ids": [],
+                            "compound_forms": [],
+                            "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                            "note": "Triggers overlap with L4 contract.",
+                        }
+                    ],
+                },
+            )
+            _write_json(
+                atlas / "lowering_contracts.json",
+                {
+                    "schema_version": "wen-atlas-lowering-v1",
+                    "contracts": [
+                        {
+                            "id": "L4-001",
+                            "dynamic_id": "D-CORE-002",
+                            "layer": "L4_machine_refinement",
+                            "no_classical_glyph_by_design": False,
+                            "title": "坏执核",
+                            "lowering_of": ["D-CORE-999"],
+                            "invariants": ["inv1"],
+                            "lean_anchors": ["Dao.Core.Mini2.NoSuchDecl"],
+                            "rationale": "Negative test contract.",
+                        }
+                    ],
+                },
+            )
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertFalse(res["ok"])
+            errs = "\n".join(res["errors"])
+            self.assertIn("no_classical_glyph_by_design must be literally true", errs)
+            self.assertIn("dangling lowering_of dynamic_id='D-CORE-999'", errs)
+            self.assertIn("NoSuchDecl", errs)
+            self.assertIn("appears in both laws.json (LAW-001) and lowering_contracts.json (L4-001)", errs)
+
+    def test_require_full_4layer_flag_and_populated_7tab_html(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = self._make_two_dyn_fixture(Path(td))
+            _write_json(atlas / "laws.json", {"schema_version": "wen-atlas-laws-v1", "laws": []})
+            _write_json(atlas / "lowering_contracts.json", {"schema_version": "wen-atlas-lowering-v1", "contracts": []})
+
+            # Fails when D-CORE-002 is unrepresented
+            res_unrep = atlas_tool.validate_atlas(atlas, formal, require_full_4layer=True)
+            self.assertFalse(res_unrep["ok"])
+            self.assertTrue(any("require-full-4layer: 1 dynamic(s) unrepresented" in e for e in res_unrep["errors"]))
+
+            # CLI flag also exits non-zero
+            p_cli = subprocess.run(
+                [sys.executable, "-B", "-O", str(TOOL), "validate",
+                 "--root", str(atlas), "--formal-root", str(formal), "--require-full-4layer"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_cli.returncode, 1)
+
+            # Covering D-CORE-002 with an L4 contract makes --require-full-4layer PASS
+            _write_json(
+                atlas / "lowering_contracts.json",
+                {
+                    "schema_version": "wen-atlas-lowering-v1",
+                    "contracts": [
+                        {
+                            "id": "L4-001",
+                            "dynamic_id": "D-CORE-002",
+                            "layer": "L4_meta_index",
+                            "no_classical_glyph_by_design": True,
+                            "title": "元索引契约",
+                            "lowering_of": ["D-CORE-001"],
+                            "invariants": ["roundtrip <script> safety"],
+                            "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                            "rationale": "Pure index infrastructure.",
+                        }
+                    ],
+                },
+            )
+            res_full = atlas_tool.validate_atlas(atlas, formal, require_full_4layer=True)
+            self.assertTrue(res_full["ok"], msg=res_full["errors"])
+            self.assertEqual(res_full["stats"]["unrepresented_dynamics"], 0)
+            self.assertEqual(res_full["stats"]["arch_layers"]["L1_primitive"], 1)
+            self.assertEqual(res_full["stats"]["arch_layers"]["L4_contract"], 1)
+
+            # HTML explorer escapes <script> safely & parses cleanly in node --check
+            html_out = atlas_tool.render_html_explorer(res_full)
+            self.assertIn('id="tab-laws"', html_out)
+            self.assertIn("no_classical_glyph_by_design", html_out)
+            m = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html_out, re.S)
+            self.assertIsNotNone(m)
+            self.assertNotIn("<", m.group(1))
+            scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html_out, re.S)
+            self.assertEqual(len(scripts), 2)
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tf:
+                tf.write(scripts[1])
+                tf.flush()
+                chk = subprocess.run(["node", "--check", tf.name], capture_output=True, text=True, check=False)
+                self.assertEqual(chk.returncode, 0, msg=chk.stderr)
 
 
 if __name__ == "__main__":

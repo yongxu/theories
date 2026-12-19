@@ -6,8 +6,21 @@
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
 - Lean anchors verified: **1037/1037**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
+- L3 Laws: **0** (`law_formula` 0, `wall_law` 0, `instance_binding` 0) | L4 Lowering Contracts: **0** (`L4_machine_refinement` 0, `L4_meta_index` 0)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **347** (isolated dynamics: **0**)
-- **Combined Precision Coverage**: **172/214** total (**172/209** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
+- **L1+L2 Lexical Precision**: **172/214** total (**172/209** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
+
+## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
+
+Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combinator` (`exact_combinator` Compound) → `L3_law` (`laws.json`) → `L4_contract` (`lowering_contracts.json`) → `unrepresented`.
+
+| Layer | Dynamics | Share |
+|---|---:|---:|
+| `L1_primitive` | 117 | 54.7% |
+| `L2_combinator` | 55 | 25.7% |
+| `L3_law` | 0 | 0.0% |
+| `L4_contract` | 0 | 0.0% |
+| `unrepresented` | 42 | 19.6% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
@@ -33,6 +46,8 @@
 - `H0` coverage: with `H0` **506** / `h0_exempt` **8** / missing `H0` **0**
   - Missing `H0` glyphs: none
 - Specimen CJK purity (outside `「…」` & numerals): **0** missing char(s)
+  - Missing chars: none
+- L3 law CJK purity (`text` + `slots`, outside `「…」` & numerals): **0** missing char(s)
   - Missing chars: none
 
 ## Leaf Module Coverage

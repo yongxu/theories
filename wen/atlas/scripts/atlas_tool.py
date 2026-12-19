@@ -87,6 +87,11 @@ DYNREL_TYPES = (
 )
 DYNREL_EVIDENCES = ("lean_refines", "lean_import", "xmod_spine", "math_dual")
 WASM_BINARY_DYNAMICS = frozenset({"D-ALN-029", "D-ALN-030", "D-ALN-031", "D-ALN-032", "D-ALN-033"})
+LAW_KINDS = ("law_formula", "wall_law", "instance_binding")
+LAW_SLOTS = ("premises", "mechanism", "conclusion")
+WALL_LAW_EXEMPT_DYNAMICS = frozenset({"D-XMOD-008", "D-XMOD-009"})
+L4_LAYERS = ("L4_machine_refinement", "L4_meta_index")
+ARCH_LAYERS = ("L1_primitive", "L2_combinator", "L3_law", "L4_contract", "unrepresented")
 MODULE_RANKS = ("Core", "Analysis", "Learning", "Alignment")
 RANKS = ("Core", "Analysis", "Learning", "Alignment", "CrossRank")
 RANK_PREFIX = {
@@ -102,6 +107,8 @@ AXIOM_TIERS = ("zero", "mathlib")
 
 SENSE_ID_RE = re.compile(r"^([^@#\s]+)@([^@#\s]+)@(H[0-4])(?:#([0-9]+))?$")
 DYNAMIC_ID_RE = re.compile(r"^D-(CORE|ANAL|LRN|ALN|XMOD)-([0-9]{3})$")
+LAW_ID_RE = re.compile(r"^LAW-[0-9]{3}$")
+L4_ID_RE = re.compile(r"^L4-[0-9]{3}$")
 MODULE_RE = re.compile(r"^Dao\.(Core|Analysis|Learning|Alignment)\.[A-Za-z0-9_]+$")
 SPECIMEN_ID_RE = re.compile(r"^SPEC-[0-9]{2,}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -285,6 +292,10 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
     s2d_data = _load_json(atlas_root / "edges" / "sense_to_dynamic.json", errors)
     dynrel_path = atlas_root / "edges" / "dynamic_relations.json"
     dynrel_data = _load_json(dynrel_path, errors) if dynrel_path.exists() else None
+    laws_path = atlas_root / "laws.json"
+    laws_data = _load_json(laws_path, errors) if laws_path.exists() else None
+    lowering_path = atlas_root / "lowering_contracts.json"
+    lowering_data = _load_json(lowering_path, errors) if lowering_path.exists() else None
 
     glyph_shards: list[tuple[str, Any]] = []
     glyphs_dir = atlas_root / "glyphs"
@@ -316,6 +327,16 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
         for r in dynrel_data["relations"]:
             dynrel_edges.append(("edges/dynamic_relations.json", r))
 
+    law_entries: list[tuple[str, Any]] = []
+    if isinstance(laws_data, dict) and isinstance(laws_data.get("laws"), list):
+        for lw in laws_data["laws"]:
+            law_entries.append(("laws.json", lw))
+
+    lowering_entries: list[tuple[str, Any]] = []
+    if isinstance(lowering_data, dict) and isinstance(lowering_data.get("contracts"), list):
+        for ct in lowering_data["contracts"]:
+            lowering_entries.append(("lowering_contracts.json", ct))
+
     shard_files_loaded: list[str] = []
     if include_shards and (atlas_root / "edges").is_dir():
         for p in sorted((atlas_root / "edges").glob("shard_*.json")):
@@ -339,6 +360,21 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
             else:
                 errors.append(f"{rel}: unrecognized shard schema_version={sv!r}")
 
+    if include_shards and atlas_root.is_dir():
+        for p in sorted(atlas_root.glob("laws_shard_*.json")):
+            obj = _load_json(p, errors)
+            if not isinstance(obj, dict):
+                continue
+            rel = p.name
+            _check_keys(obj, {"schema_version", "laws"}, {"schema_version", "laws"}, rel, errors)
+            sv = obj.get("schema_version")
+            if sv == "wen-atlas-laws-v1" and isinstance(obj.get("laws"), list):
+                for lw in obj["laws"]:
+                    law_entries.append((rel, lw))
+                shard_files_loaded.append(rel)
+            else:
+                errors.append(f"{rel}: invalid laws shard schema_version={sv!r} or missing 'laws' list")
+
     return {
         "load_errors": errors,
         "dynamics_catalog": dynamics_catalog,
@@ -347,10 +383,14 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
         "inter_data": inter_data,
         "s2d_data": s2d_data,
         "dynrel_data": dynrel_data,
+        "laws_data": laws_data,
+        "lowering_data": lowering_data,
         "intra_edges": intra_edges,
         "inter_edges": inter_edges,
         "s2d_mappings": s2d_mappings,
         "dynrel_edges": dynrel_edges,
+        "law_entries": law_entries,
+        "lowering_entries": lowering_entries,
         "compounds_data": compounds_data,
         "shard_files_loaded": shard_files_loaded,
     }
@@ -515,6 +555,7 @@ def validate_atlas(
     formal_dao_dir: Path,
     include_shards: bool = False,
     strict_topology: bool = False,
+    require_full_4layer: bool = False,
 ) -> dict[str, Any]:
     """Run all schema, reference, Lean anchor, Four-Wall, and collision checks."""
     data = load_atlas(atlas_root, include_shards=include_shards)
@@ -990,6 +1031,241 @@ def validate_atlas(
 
     isolated_dynamics = sorted(did for did in dynamics_by_id if dynrel_deg[did] == 0)
 
+    # 6c. Validate laws.json (+ optional laws_shard_*.json)
+    compounds_by_form: dict[str, dict[str, Any]] = {}
+    for c in compounds_list:
+        fm = c.get("form")
+        if isinstance(fm, str) and fm and fm not in compounds_by_form:
+            compounds_by_form[fm] = c
+
+    valid_laws: list[dict[str, Any]] = []
+    laws_by_id: dict[str, dict[str, Any]] = {}
+    laws_by_dynamic: dict[str, dict[str, Any]] = {}
+    laws_data = data.get("laws_data")
+    if isinstance(laws_data, dict):
+        _check_keys(laws_data, {"schema_version", "laws"}, {"schema_version", "laws"}, "laws.json", errors)
+        if laws_data.get("schema_version") != "wen-atlas-laws-v1":
+            errors.append(f"laws.json: bad schema_version={laws_data.get('schema_version')!r}")
+        if not isinstance(laws_data.get("laws"), list):
+            errors.append("laws.json: 'laws' must be a list")
+    elif laws_data is not None:
+        errors.append("laws.json: must be object")
+
+    for idx, (src_file, lw) in enumerate(data.get("law_entries", [])):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(lw, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        req_keys = {
+            "id", "dynamic_id", "kind", "title", "text", "slots",
+            "sense_ids", "compound_forms", "lean_anchors", "note",
+        }
+        allow_keys = req_keys | {"instantiation_of", "domain_witness"}
+        _check_keys(lw, req_keys, allow_keys, ctx, errors)
+
+        lid = lw.get("id", "")
+        if not isinstance(lid, str) or not LAW_ID_RE.match(lid):
+            errors.append(f"{ctx}: invalid law id={lid!r}")
+        elif lid in laws_by_id:
+            errors.append(f"{ctx}: duplicate law id={lid!r}")
+        else:
+            laws_by_id[lid] = lw
+
+        did = lw.get("dynamic_id", "")
+        if not isinstance(did, str) or did not in dynamics_by_id:
+            errors.append(f"{ctx} ({lid}): dangling law dynamic_id={did!r}")
+        elif did in laws_by_dynamic:
+            errors.append(f"{ctx} ({lid}): duplicate law dynamic_id={did!r}")
+        else:
+            laws_by_dynamic[did] = lw
+
+        kind = lw.get("kind")
+        if kind not in LAW_KINDS:
+            errors.append(f"{ctx} ({lid}): invalid law kind={kind!r}")
+        elif kind == "wall_law" and isinstance(did, str) and did in dynamics_by_id:
+            if dynamics_by_id[did].get("wall") == "none" and did not in WALL_LAW_EXEMPT_DYNAMICS:
+                errors.append(
+                    f"{ctx} ({lid}): wall_law dynamic {did} must have wall != 'none' "
+                    f"(or be in {sorted(WALL_LAW_EXEMPT_DYNAMICS)})"
+                )
+        elif kind == "instance_binding":
+            inst_of = lw.get("instantiation_of")
+            if not isinstance(inst_of, str) or inst_of not in dynamics_by_id:
+                errors.append(
+                    f"{ctx} ({lid}): instance_binding requires valid 'instantiation_of' dynamic_id (got {inst_of!r})"
+                )
+            dw = lw.get("domain_witness")
+            if not _nonempty_str(dw):
+                errors.append(f"{ctx} ({lid}): instance_binding requires non-empty 'domain_witness'")
+
+        if "instantiation_of" in lw and kind != "instance_binding":
+            inst_of = lw.get("instantiation_of")
+            if not isinstance(inst_of, str) or inst_of not in dynamics_by_id:
+                errors.append(f"{ctx} ({lid}): dangling instantiation_of dynamic_id={inst_of!r}")
+        if "domain_witness" in lw and kind != "instance_binding":
+            if not _nonempty_str(lw.get("domain_witness")):
+                errors.append(f"{ctx} ({lid}): empty domain_witness")
+
+        for field in ("title", "text", "note"):
+            if not _nonempty_str(lw.get(field)):
+                errors.append(f"{ctx} ({lid}): empty {field}")
+
+        slots = lw.get("slots")
+        if not isinstance(slots, dict):
+            errors.append(f"{ctx} ({lid}): 'slots' must be an object")
+        else:
+            _check_keys(slots, set(LAW_SLOTS), set(LAW_SLOTS), f"{ctx}.slots", errors)
+            for sk in LAW_SLOTS:
+                if not _nonempty_str(slots.get(sk)):
+                    errors.append(f"{ctx} ({lid}): empty slots.{sk}")
+
+        sids = lw.get("sense_ids")
+        if not isinstance(sids, list):
+            errors.append(f"{ctx} ({lid}): 'sense_ids' must be a list")
+        else:
+            for sid in sids:
+                if not isinstance(sid, str) or sid not in senses_by_id:
+                    errors.append(f"{ctx} ({lid}): dangling law sense_id={sid!r}")
+
+        cforms = lw.get("compound_forms")
+        if not isinstance(cforms, list):
+            errors.append(f"{ctx} ({lid}): 'compound_forms' must be a list")
+        else:
+            for cf in cforms:
+                if not isinstance(cf, str) or cf not in compounds_by_form:
+                    errors.append(f"{ctx} ({lid}): dangling law compound_form={cf!r}")
+
+        l_anchors = lw.get("lean_anchors")
+        if not isinstance(l_anchors, list):
+            errors.append(f"{ctx} ({lid}): 'lean_anchors' must be a list")
+        else:
+            seen_la: set[str] = set()
+            for a in l_anchors:
+                anchors_checked += 1
+                if not _nonempty_str(a):
+                    errors.append(f"{ctx} ({lid}): invalid law lean_anchor={a!r}")
+                    continue
+                if a in seen_la:
+                    errors.append(f"{ctx} ({lid}): duplicate law lean_anchor={a!r}")
+                seen_la.add(a)
+                if a in all_pub_decls:
+                    anchors_verified += 1
+                elif a in all_priv_decls:
+                    errors.append(f"{ctx} ({lid}): law Lean anchor is private/local: {a}")
+                else:
+                    errors.append(f"{ctx} ({lid}): law Lean anchor not found in formal/Dao: {a}")
+
+        valid_laws.append(lw)
+
+    # 6d. Validate lowering_contracts.json
+    valid_contracts: list[dict[str, Any]] = []
+    contracts_by_id: dict[str, dict[str, Any]] = {}
+    contracts_by_dynamic: dict[str, dict[str, Any]] = {}
+    lowering_data = data.get("lowering_data")
+    if isinstance(lowering_data, dict):
+        _check_keys(
+            lowering_data,
+            {"schema_version", "contracts"},
+            {"schema_version", "contracts"},
+            "lowering_contracts.json",
+            errors,
+        )
+        if lowering_data.get("schema_version") != "wen-atlas-lowering-v1":
+            errors.append(
+                f"lowering_contracts.json: bad schema_version={lowering_data.get('schema_version')!r}"
+            )
+        if not isinstance(lowering_data.get("contracts"), list):
+            errors.append("lowering_contracts.json: 'contracts' must be a list")
+    elif lowering_data is not None:
+        errors.append("lowering_contracts.json: must be object")
+
+    for idx, (src_file, ct) in enumerate(data.get("lowering_entries", [])):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(ct, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        ct_keys = {
+            "id", "dynamic_id", "layer", "no_classical_glyph_by_design",
+            "title", "lowering_of", "invariants", "lean_anchors", "rationale",
+        }
+        _check_keys(ct, ct_keys, ct_keys, ctx, errors)
+
+        cid = ct.get("id", "")
+        if not isinstance(cid, str) or not L4_ID_RE.match(cid):
+            errors.append(f"{ctx}: invalid contract id={cid!r}")
+        elif cid in contracts_by_id:
+            errors.append(f"{ctx}: duplicate contract id={cid!r}")
+        else:
+            contracts_by_id[cid] = ct
+
+        did = ct.get("dynamic_id", "")
+        if not isinstance(did, str) or did not in dynamics_by_id:
+            errors.append(f"{ctx} ({cid}): dangling contract dynamic_id={did!r}")
+        elif did in contracts_by_dynamic:
+            errors.append(f"{ctx} ({cid}): duplicate contract dynamic_id={did!r}")
+        else:
+            contracts_by_dynamic[did] = ct
+
+        if ct.get("layer") not in L4_LAYERS:
+            errors.append(f"{ctx} ({cid}): invalid contract layer={ct.get('layer')!r}")
+
+        if ct.get("no_classical_glyph_by_design") is not True:
+            errors.append(
+                f"{ctx} ({cid}): no_classical_glyph_by_design must be literally true "
+                f"(got {ct.get('no_classical_glyph_by_design')!r})"
+            )
+
+        for field in ("title", "rationale"):
+            if not _nonempty_str(ct.get(field)):
+                errors.append(f"{ctx} ({cid}): empty {field}")
+
+        lof = ct.get("lowering_of")
+        if not isinstance(lof, list) or not lof:
+            errors.append(f"{ctx} ({cid}): 'lowering_of' must be a non-empty list")
+        else:
+            seen_lof: set[str] = set()
+            for target in lof:
+                if not isinstance(target, str) or target not in dynamics_by_id:
+                    errors.append(f"{ctx} ({cid}): dangling lowering_of dynamic_id={target!r}")
+                elif target in seen_lof:
+                    errors.append(f"{ctx} ({cid}): duplicate lowering_of dynamic_id={target!r}")
+                else:
+                    seen_lof.add(target)
+
+        invs = ct.get("invariants")
+        if not isinstance(invs, list) or not invs or not all(_nonempty_str(iv) for iv in invs):
+            errors.append(f"{ctx} ({cid}): 'invariants' must be a non-empty list of non-empty strings")
+
+        c_anchors = ct.get("lean_anchors")
+        if not isinstance(c_anchors, list) or not c_anchors:
+            errors.append(f"{ctx} ({cid}): 'lean_anchors' must be a non-empty list")
+        else:
+            seen_ca: set[str] = set()
+            for a in c_anchors:
+                anchors_checked += 1
+                if not _nonempty_str(a):
+                    errors.append(f"{ctx} ({cid}): invalid contract lean_anchor={a!r}")
+                    continue
+                if a in seen_ca:
+                    errors.append(f"{ctx} ({cid}): duplicate contract lean_anchor={a!r}")
+                seen_ca.add(a)
+                if a in all_pub_decls:
+                    anchors_verified += 1
+                elif a in all_priv_decls:
+                    errors.append(f"{ctx} ({cid}): contract Lean anchor is private/local: {a}")
+                else:
+                    errors.append(f"{ctx} ({cid}): contract Lean anchor not found in formal/Dao: {a}")
+
+        valid_contracts.append(ct)
+
+    # Zero overlap between laws and lowering contracts
+    overlap_l3_l4 = sorted(set(laws_by_dynamic) & set(contracts_by_dynamic))
+    for did in overlap_l3_l4:
+        errors.append(
+            f"dynamic_id {did} appears in both laws.json ({laws_by_dynamic[did].get('id')}) "
+            f"and lowering_contracts.json ({contracts_by_dynamic[did].get('id')})"
+        )
+
     # 7. Intra-glyph pair classification
     pairs = classify_intra_glyph_pairs(glyphs, valid_intra_edges, s2d_by_sense)
     errors.extend(pairs["errors"])
@@ -1031,6 +1307,25 @@ def validate_atlas(
             specimen_missing_by_id.append((sp.get("id", "?"), miss))
     specimen_missing_chars = sorted(specimen_missing_chars_set)
 
+    law_missing_chars_set: set[str] = set()
+    law_missing_by_id: list[tuple[str, str, list[str]]] = []
+    for lw in valid_laws:
+        lid = lw.get("id", "?")
+        fields_to_check: list[tuple[str, Any]] = [("text", lw.get("text", ""))]
+        slots_obj = lw.get("slots")
+        if isinstance(slots_obj, dict):
+            for sk in LAW_SLOTS:
+                fields_to_check.append((f"slots.{sk}", slots_obj.get(sk, "")))
+        for fname, ftxt in fields_to_check:
+            if not isinstance(ftxt, str):
+                continue
+            cleaned = QUOTED_RE.sub("", ftxt)
+            miss = sorted({c for c in CJK_RE.findall(cleaned) if c not in glyphs and c not in NUMERAL_CHARS})
+            if miss:
+                law_missing_chars_set.update(miss)
+                law_missing_by_id.append((lid, fname, miss))
+    law_missing_chars = sorted(law_missing_chars_set)
+
     shift_derives_edges = sum(1 for e in valid_intra_edges if e.get("type") == "shift_derives")
     shifts_allowed_non_none = sum(
         1 for s in senses_by_id.values() if any(sh != "none" for sh in s.get("shifts_allowed", []))
@@ -1053,6 +1348,10 @@ def validate_atlas(
             errors.append(
                 f"strict-topology: specimen {spid} contains non-atlas CJK char(s) outside 「…」: {miss}"
             )
+        for lid, fname, miss in law_missing_by_id:
+            errors.append(
+                f"strict-topology: law {lid} field '{fname}' contains non-atlas CJK char(s) outside 「…」: {miss}"
+            )
         if isolated_dynamics:
             errors.append(
                 f"strict-topology: {len(isolated_dynamics)} isolated dynamic(s) with degree 0 in dynamic_relations.json: {isolated_dynamics}"
@@ -1073,6 +1372,30 @@ def validate_atlas(
     combined_exact_dynamics = exact_sense_dynamics | exact_compound_dynamics
     non_wasm_dynamics = {did for did in dynamics_by_id if did not in WASM_BINARY_DYNAMICS}
     combined_exact_non_wasm = combined_exact_dynamics & non_wasm_dynamics
+
+    # Disjoint 4-Layer Architectural Coverage (precedence: L1 > L2 > L3 > L4 > unrepresented)
+    dynamic_arch_layer: dict[str, str] = {}
+    for did in sorted(dynamics_by_id.keys()):
+        if did in exact_sense_dynamics:
+            dynamic_arch_layer[did] = "L1_primitive"
+        elif did in exact_compound_dynamics:
+            dynamic_arch_layer[did] = "L2_combinator"
+        elif did in laws_by_dynamic:
+            dynamic_arch_layer[did] = "L3_law"
+        elif did in contracts_by_dynamic:
+            dynamic_arch_layer[did] = "L4_contract"
+        else:
+            dynamic_arch_layer[did] = "unrepresented"
+    arch_layer_counts = Counter(dynamic_arch_layer.values())
+    unrepresented_dynamics = sorted(did for did, lyr in dynamic_arch_layer.items() if lyr == "unrepresented")
+    laws_by_kind_counts = Counter(lw.get("kind", "") for lw in valid_laws)
+    contracts_by_layer_counts = Counter(ct.get("layer", "") for ct in valid_contracts)
+
+    if require_full_4layer and unrepresented_dynamics:
+        errors.append(
+            f"require-full-4layer: {len(unrepresented_dynamics)} dynamic(s) unrepresented across L1–L4: "
+            f"{unrepresented_dynamics}"
+        )
     dynrel_by_type = Counter(r.get("type", "") for r in valid_dynrels)
     dynrel_by_evidence = Counter(r.get("evidence", "") for r in valid_dynrels)
     compound_fit_counts = Counter(c.get("fit", "unspecified") for c in compounds_list)
@@ -1122,6 +1445,14 @@ def validate_atlas(
         "h0_missing": len(h0_missing_chars),
         "h0_missing_chars": h0_missing_chars,
         "specimen_missing_chars": specimen_missing_chars,
+        "law_missing_chars": law_missing_chars,
+        "laws": len(valid_laws),
+        "laws_by_kind": {k: laws_by_kind_counts.get(k, 0) for k in LAW_KINDS},
+        "lowering_contracts": len(valid_contracts),
+        "lowering_contracts_by_layer": {k: contracts_by_layer_counts.get(k, 0) for k in L4_LAYERS},
+        "arch_layers": {k: arch_layer_counts.get(k, 0) for k in ARCH_LAYERS},
+        "unrepresented_dynamics": len(unrepresented_dynamics),
+        "unrepresented_dynamics_ids": unrepresented_dynamics,
         "compounds": len(compounds_list),
         "specimens": len(specimens_list),
         "hazards": len(hazard_edges),
@@ -1156,6 +1487,11 @@ def validate_atlas(
         "dynrel_by_to": dict(dynrel_by_to),
         "compounds": compounds_list,
         "specimens": specimens_list,
+        "laws": valid_laws,
+        "lowering_contracts": valid_contracts,
+        "laws_by_dynamic": laws_by_dynamic,
+        "contracts_by_dynamic": contracts_by_dynamic,
+        "dynamic_arch_layer": dynamic_arch_layer,
         "pairs": pairs,
     }
 
@@ -1168,6 +1504,8 @@ def render_coverage_report(res: dict[str, Any]) -> str:
     st = res["stats"]
     dyns = res["dynamics_by_id"]
     s2d_by_dyn = res["s2d_by_dynamic"]
+    laws_kind_str = ", ".join(f"`{k}` {st['laws_by_kind'][k]}" for k in LAW_KINDS)
+    l4_layer_str = ", ".join(f"`{k}` {st['lowering_contracts_by_layer'][k]}" for k in L4_LAYERS)
 
     lines: list[str] = [
         "# Wen Atlas Coverage Report",
@@ -1178,8 +1516,22 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         f"- Dynamics catalog entries: **{st['dynamics']}** (mapped: **{st['mapped_dynamics']}**, `unmapped_yet`: **{st['unmapped_dynamics']}**)",
         f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
         f"- Glyphs: **{st['glyphs']}** | Senses: **{st['senses']}** | Compounds: **{st['compounds']}** | Specimens: **{st['specimens']}**",
+        f"- L3 Laws: **{st['laws']}** ({laws_kind_str}) | L4 Lowering Contracts: **{st['lowering_contracts']}** ({l4_layer_str})",
         f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**, dynamic_relations **{st['dynamic_relations']}** (isolated dynamics: **{st['isolated_dynamics']}**)",
-        f"- **Combined Precision Coverage**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` dynamics: **{st['exact_primitive_dynamics']}**, `exact_combinator` dynamics: **{st['exact_combinator_dynamics']}**",
+        f"- **L1+L2 Lexical Precision**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` dynamics: **{st['exact_primitive_dynamics']}**, `exact_combinator` dynamics: **{st['exact_combinator_dynamics']}**",
+        "",
+        "## 4-Layer Architectural Coverage (`L1–L4` Disjoint)",
+        "",
+        "Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combinator` (`exact_combinator` Compound) → `L3_law` (`laws.json`) → `L4_contract` (`lowering_contracts.json`) → `unrepresented`.",
+        "",
+        "| Layer | Dynamics | Share |",
+        "|---|---:|---:|",
+    ]
+    denom_dyn = max(st["dynamics"], 1)
+    for lyr in ARCH_LAYERS:
+        cnt = st["arch_layers"][lyr]
+        lines.append(f"| `{lyr}` | {cnt} | {100.0 * cnt / denom_dyn:.1f}% |")
+    lines.extend([
         "",
         "## Dynamic Relations Graph (`dynamic_relations.json`)",
         "",
@@ -1191,7 +1543,7 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         "",
         "| Rank | Dynamics | Mapped | `unmapped_yet` |",
         "|---|---:|---:|---:|",
-    ]
+    ])
     for r in RANKS:
         tot = st["dynamics_by_rank"][r]
         mp = st["mapped_dynamics_by_rank"][r]
@@ -1201,6 +1553,7 @@ def render_coverage_report(res: dict[str, Any]) -> str:
     island_str = ", ".join(st["inter_degree_0_chars"]) if st["inter_degree_0_chars"] else "none"
     h0_miss_str = ", ".join(st["h0_missing_chars"]) if st["h0_missing_chars"] else "none"
     sp_miss_str = ", ".join(st["specimen_missing_chars"]) if st["specimen_missing_chars"] else "none"
+    law_miss_str = ", ".join(st["law_missing_chars"]) if st["law_missing_chars"] else "none"
     lines.extend([
         "",
         "## Topology & Purity Metrics",
@@ -1212,6 +1565,8 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         f"  - Missing `H0` glyphs: {h0_miss_str}",
         f"- Specimen CJK purity (outside `「…」` & numerals): **{len(st['specimen_missing_chars'])}** missing char(s)",
         f"  - Missing chars: {sp_miss_str}",
+        f"- L3 law CJK purity (`text` + `slots`, outside `「…」` & numerals): **{len(st['law_missing_chars'])}** missing char(s)",
+        f"  - Missing chars: {law_miss_str}",
     ])
 
     # Module table
@@ -1340,7 +1695,7 @@ def _safe_json_for_script(obj: Any) -> str:
 
 
 def render_html_explorer(res: dict[str, Any]) -> str:
-    """Render single-file 100% offline 6-tab HTML explorer (zero external URLs)."""
+    """Render single-file 100% offline 7-tab HTML explorer (zero external URLs)."""
     pairs_red = sorted(res["pairs"]["red"], key=lambda x: (x["char"], x["s1"], x["s2"]))
     pairs_yellow = sorted(res["pairs"]["yellow"], key=lambda x: (x["char"], x["s1"], x["s2"]))
     payload = {
@@ -1348,12 +1703,15 @@ def render_html_explorer(res: dict[str, Any]) -> str:
         "families": sorted(res["shards_meta"], key=lambda x: x["family_id"]),
         "glyphs": [res["glyphs"][k] for k in sorted(res["glyphs"].keys())],
         "dynamics": [res["dynamics_by_id"][k] for k in sorted(res["dynamics_by_id"].keys())],
+        "dynamic_arch_layer": res.get("dynamic_arch_layer", {}),
         "intra_edges": sorted(res["intra_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
         "inter_edges": sorted(res["inter_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
         "s2d": sorted(res["s2d_mappings"], key=lambda m: (m["sense_id"], m["dynamic_id"], m["fit"])),
         "dynamic_relations": sorted(res["dynamic_relations"], key=lambda r: (r["from"], r["to"], r["type"])),
         "compounds": sorted(res["compounds"], key=lambda c: c["form"]),
         "specimens": sorted(res["specimens"], key=lambda sp: sp["id"]),
+        "laws": sorted(res.get("laws", []), key=lambda lw: lw.get("id", "")),
+        "lowering_contracts": sorted(res.get("lowering_contracts", []), key=lambda ct: ct.get("id", "")),
         "pairs_red": pairs_red,
         "pairs_yellow": pairs_yellow,
         "eras": list(ERAS),
@@ -1361,6 +1719,8 @@ def render_html_explorer(res: dict[str, Any]) -> str:
         "strata": list(STRATA),
         "ranks": list(RANKS),
         "compound_kinds": list(COMPOUND_KINDS),
+        "law_kinds": list(LAW_KINDS),
+        "l4_layers": list(L4_LAYERS),
     }
     embedded = _safe_json_for_script(payload)
     title_escaped = html.escape("文 · 字义理势图谱 — Wen Atlas Explorer")
@@ -1476,6 +1836,17 @@ a.badge:hover, button.badge:hover {{ border-color: var(--accent); color: var(--a
 .badge.zero {{ color: var(--green); border-color: rgba(107,165,131,0.4); }}
 .badge.mathlib {{ color: var(--blue); border-color: rgba(107,154,196,0.4); }}
 .badge.crossrank {{ color: var(--accent); border-color: rgba(212,163,89,0.55); background: var(--accent-soft); }}
+.badge.layer-l1 {{ color: var(--green); border-color: rgba(107,165,131,0.55); background: rgba(107,165,131,0.1); }}
+.badge.layer-l2 {{ color: var(--blue); border-color: rgba(107,154,196,0.55); background: rgba(107,154,196,0.1); }}
+.badge.layer-l3 {{ color: var(--accent); border-color: rgba(212,163,89,0.55); background: var(--accent-soft); }}
+.badge.layer-l4 {{ color: var(--purple); border-color: rgba(158,130,181,0.55); background: rgba(158,130,181,0.12); }}
+.badge.layer-unrep {{ color: var(--muted); border-color: var(--border); }}
+.slot-chain {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }}
+.slot-pill {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 4px 8px; font-size: 12px; }}
+.slot-pill b {{ color: var(--accent); font-family: var(--serif); margin-right: 4px; }}
+.slot-arrow {{ color: var(--muted); font-family: var(--mono); font-size: 12px; }}
+.invariant-list {{ margin: 6px 0 8px 18px; padding: 0; font-size: 12px; color: var(--text); }}
+.invariant-list li {{ margin-bottom: 3px; }}
 .graph-box {{
   background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-top: 8px; overflow: hidden;
 }}
@@ -1513,6 +1884,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   <button id="tab-hazards" type="button" data-tab="hazards">跨代混用红线</button>
   <button id="tab-compounds" type="button" data-tab="compounds">复合与文言范例</button>
   <button id="tab-resolver" type="button" data-tab="resolver">文句试解</button>
+  <button id="tab-laws" type="button" data-tab="laws">律句与执核层</button>
 </nav>
 <main>
   <div class="stats-bar" id="stats-bar"></div>
@@ -1611,6 +1983,25 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     </div>
     <div id="r-output"></div>
   </section>
+
+  <section id="view-laws" class="hidden">
+    <div class="filters">
+      <input id="l-search" type="search" placeholder="搜索 LAW/L4 ID / Dynamic ID / 标题 / 律句 / 不变式 / 锚点...">
+      <select id="l-kind">
+        <option value="ALL">全部 L3 律句与 L4 执核</option>
+        <option value="law_formula">L3 · law_formula</option>
+        <option value="wall_law">L3 · wall_law</option>
+        <option value="instance_binding">L3 · instance_binding</option>
+        <option value="L4_machine_refinement">L4 · L4_machine_refinement</option>
+        <option value="L4_meta_index">L4 · L4_meta_index</option>
+      </select>
+      <span class="meta-line" id="l-count" style="margin:0"></span>
+    </div>
+    <div class="section-title">L3 律句层 (Laws: law_formula / wall_law / instance_binding)</div>
+    <div class="card-grid" id="law-grid"></div>
+    <div class="section-title">L4 执核层 (Lowering Contracts: L4_machine_refinement / L4_meta_index)</div>
+    <div class="card-grid" id="contract-grid"></div>
+  </section>
 </main>
 
 <script id="atlas-data" type="application/json">{embedded}</script>
@@ -1666,6 +2057,17 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       COMP_BY_DYN.get(did).push(c);
     }}
   }}
+  const LAW_BY_DYN = new Map((DATA.laws || []).map(lw => [lw.dynamic_id, lw]));
+  const L4_BY_DYN = new Map((DATA.lowering_contracts || []).map(ct => [ct.dynamic_id, ct]));
+  const ARCH_LAYER = DATA.dynamic_arch_layer || {{}};
+  function layerBadgeHtml(did) {{
+    const lyr = ARCH_LAYER[did] || "unrepresented";
+    if (lyr === "L1_primitive") return `<span class="badge layer-l1">L1</span>`;
+    if (lyr === "L2_combinator") return `<span class="badge layer-l2">L2</span>`;
+    if (lyr === "L3_law") return `<span class="badge layer-l3">L3</span>`;
+    if (lyr === "L4_contract") return `<span class="badge layer-l4">L4</span>`;
+    return `<span class="badge layer-unrep">未表征</span>`;
+  }}
   const HAZARDS_BY_CHAR = new Map();
   for (const e of DATA.intra_edges) {{
     if (e.type !== "conflation_hazard") continue;
@@ -1692,8 +2094,10 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     ["道核理势", st.dynamics],
     ["CrossRank", st.dynamics_by_rank.CrossRank || 0],
     ["动力边", st.dynamic_relations || 0],
-    ["精确覆盖", `${{st.combined_exact_non_wasm || 0}}/${{st.non_wasm_dynamics || st.dynamics}}`],
-    ["unmapped_yet", st.unmapped_dynamics],
+    ["L1+L2精确", `${{st.combined_exact_non_wasm || 0}}/${{st.non_wasm_dynamics || st.dynamics}}`],
+    ["L3律句", st.laws || 0],
+    ["L4执核", st.lowering_contracts || 0],
+    ["待表征", st.unrepresented_dynamics ?? 0],
     ["混用风险", st.hazards],
     ["GREEN/YELLOW/RED", `${{st.pairs_green}}/${{st.pairs_yellow}}/${{st.pairs_red}}`]
   ];
@@ -1743,7 +2147,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   let selectedDyn = DATA.dynamics.length ? DATA.dynamics[0].id : null;
 
   // Tabs
-  const TAB_NAMES = ["glyphs", "dynamics", "polyphony", "hazards", "compounds", "resolver"];
+  const TAB_NAMES = ["glyphs", "dynamics", "polyphony", "hazards", "compounds", "resolver", "laws"];
   function showTab(which) {{
     for (const name of TAB_NAMES) {{
       document.getElementById("tab-" + name).classList.toggle("active", name === which);
@@ -1795,6 +2199,24 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         showTab("dynamics");
         renderDynList();
         renderDynDetail();
+      }});
+    }});
+    root.querySelectorAll(".law-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{
+        ev.preventDefault();
+        document.getElementById("l-search").value = a.getAttribute("data-law-q") || "";
+        document.getElementById("l-kind").value = "ALL";
+        showTab("laws");
+        renderLaws();
+      }});
+    }});
+    root.querySelectorAll(".comp-jump").forEach(a => {{
+      a.addEventListener("click", ev => {{
+        ev.preventDefault();
+        document.getElementById("c-search").value = a.getAttribute("data-comp") || "";
+        document.getElementById("c-kind").value = "";
+        showTab("compounds");
+        renderCompounds();
       }});
     }});
   }}
@@ -1989,7 +2411,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       const cnt = (S2D_BY_DYN.get(d.id) || []).length;
       const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
       return `<div class="list-item ${{d.id === selectedDyn ? "active" : ""}}" data-dyn="${{esc(d.id)}}">
-        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · <span class="badge ${{rkCls}}">${{esc(d.rank)}}</span></div></div>
+        <div><div><b>${{esc(d.title)}}</b></div><div class="meta-line" style="margin:0">${{esc(d.id)}} · <span class="badge ${{rkCls}}">${{esc(d.rank)}}</span>${{layerBadgeHtml(d.id)}}</div></div>
         <div><span class="badge ${{esc(d.axiom_tier)}}">${{esc(d.axiom_tier)}}</span><span class="badge">${{cnt}}</span></div>
       </div>`;
     }}).join("");
@@ -2076,12 +2498,19 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       ${{relOutHtml || relInHtml ? `<div style="margin-top:8px">${{relOutHtml}}${{relInHtml}}</div>` : ""}}`;
 
     const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
+    const lawHere = LAW_BY_DYN.get(d.id);
+    const l4Here = L4_BY_DYN.get(d.id);
+    const l3l4Html = (lawHere || l4Here) ? `<div class="section-title">L3 / L4 表征绑定</div>` +
+      (lawHere ? `<div class="edge-item"><span class="badge layer-l3">${{esc(lawHere.kind)}}</span> <button type="button" class="chip-btn law-jump" data-law-q="${{esc(lawHere.id)}}">${{esc(lawHere.id)}}</button> — ${{esc(lawHere.text)}}</div>` : "") +
+      (l4Here ? `<div class="edge-item"><span class="badge layer-l4">${{esc(l4Here.layer)}}</span> <button type="button" class="chip-btn law-jump" data-law-q="${{esc(l4Here.id)}}">${{esc(l4Here.id)}}</button> <span class="badge yellow">no_classical_glyph_by_design</span> — ${{esc(l4Here.rationale)}}</div>` : "")
+      : "";
     el.innerHTML = `
       <div class="dyn-card">
-        <h3>${{esc(d.title)}} <span class="badge ${{rkCls}}">${{esc(d.id)}}</span></h3>
+        <h3>${{esc(d.title)}} <span class="badge ${{rkCls}}">${{esc(d.id)}}</span> ${{layerBadgeHtml(d.id)}}</h3>
         <div class="meta-line">Rank: ${{esc(d.rank)}} · Family: ${{esc(d.family)}} · Pillar: ${{esc(d.pillar)}} · Wall: ${{esc(d.wall)}} · Axiom: ${{esc(d.axiom_tier)}}</div>
         <div>${{esc(d.summary)}}</div>
       </div>
+      ${{l3l4Html}}
       ${{relSection}}
       <div class="section-title">Lean 模块 (${{d.modules.length}}) — 点击按模块筛选</div>
       <div class="anchor-list">${{d.modules.map(m => `<a href="#" class="badge mod-jump" data-mod="${{esc(m)}}"><code>${{esc(m)}}</code></a>`).join(" ")}}</div>
@@ -2465,10 +2894,15 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 
   const ADV_PRESETS = ["闭而无补", "象闭可读", "度以度之", "分其分", "应之", "应当", "藏于藏", "缝五缝", "省约与自省", "闭"];
   const rPresetsEl = document.getElementById("r-presets");
+  const lawPresetsHtml = (DATA.laws || []).length
+    ? `<span class="meta-line" style="margin:0 4px 0 8px">L3律句:</span>` +
+      DATA.laws.map(lw => `<button type="button" class="chip-btn r-preset" data-text="${{esc(lw.text)}}" title="${{esc(lw.title)}}">${{esc(lw.id)}}</button>`).join("")
+    : "";
   rPresetsEl.innerHTML = `<span class="meta-line" style="margin:0 4px 0 0">对抗示例:</span>` +
     ADV_PRESETS.map(p => `<button type="button" class="chip-btn r-preset" data-text="${{esc(p)}}">${{esc(p)}}</button>`).join("") +
     `<span class="meta-line" style="margin:0 4px 0 8px">范例:</span>` +
-    DATA.specimens.map(sp => `<button type="button" class="chip-btn r-preset" data-text="${{esc(sp.text)}}">${{esc(sp.id)}}</button>`).join("");
+    DATA.specimens.map(sp => `<button type="button" class="chip-btn r-preset" data-text="${{esc(sp.text)}}">${{esc(sp.id)}}</button>`).join("") +
+    lawPresetsHtml;
 
   function runResolver() {{
     const txt = document.getElementById("r-input").value.trim();
@@ -2506,6 +2940,103 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   }});
   document.getElementById("r-input").value = "度以度之";
 
+  // ---- Tab 7: L3 Laws & L4 Lowering Contracts ----
+  function renderLaws() {{
+    const q = document.getElementById("l-search").value.trim().toLowerCase();
+    const kindFilter = document.getElementById("l-kind").value;
+    const lawList = (DATA.laws || []).filter(lw => {{
+      if (kindFilter !== "ALL" && lw.kind !== kindFilter) return false;
+      if (q) {{
+        const slots = lw.slots || {{}};
+        const hay = [
+          lw.id, lw.dynamic_id, lw.kind, lw.title, lw.text, lw.note,
+          slots.premises || "", slots.mechanism || "", slots.conclusion || "",
+          lw.instantiation_of || "", lw.domain_witness || "",
+          ...(lw.sense_ids || []), ...(lw.compound_forms || []), ...(lw.lean_anchors || [])
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    const ctList = (DATA.lowering_contracts || []).filter(ct => {{
+      if (kindFilter !== "ALL" && ct.layer !== kindFilter) return false;
+      if (q) {{
+        const hay = [
+          ct.id, ct.dynamic_id, ct.layer, ct.title, ct.rationale,
+          ...(ct.lowering_of || []), ...(ct.invariants || []), ...(ct.lean_anchors || [])
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }}
+      return true;
+    }});
+    document.getElementById("l-count").textContent = `L3 律句 ${{lawList.length}} · L4 执核 ${{ctList.length}}`;
+
+    const lawEl = document.getElementById("law-grid");
+    lawEl.innerHTML = lawList.length ? lawList.map(lw => {{
+      const slots = lw.slots || {{}};
+      const kindCls = lw.kind === "wall_law" ? "red" : (lw.kind === "instance_binding" ? "yellow" : "layer-l3");
+      const instHtml = (lw.instantiation_of || lw.domain_witness) ? `<div class="edge-item" style="margin-top:6px">
+        ${{lw.instantiation_of ? `<span class="meta-line" style="margin:0 4px 0 0">实例化母律:</span><button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(lw.instantiation_of)}}">${{esc(lw.instantiation_of)}}</button>` : ""}}
+        ${{lw.domain_witness ? `<div class="meta-line" style="margin:3px 0 0">域见证: ${{esc(lw.domain_witness)}}</div>` : ""}}
+      </div>` : "";
+      const senseChips = (lw.sense_ids || []).map(sid => {{
+        const ch = SENSE_TO_CHAR.get(sid) || "";
+        return ch ? `<button type="button" class="chip-btn char-jump" data-char="${{esc(ch)}}">${{esc(sid)}}</button>`
+                  : `<span class="badge">${{esc(sid)}}</span>`;
+      }}).join("");
+      const compChips = (lw.compound_forms || []).map(cf =>
+        `<button type="button" class="chip-btn comp-jump" data-comp="${{esc(cf)}}">${{esc(cf)}}</button>`
+      ).join("");
+      const anchors = (lw.lean_anchors || []).map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("");
+      return `<div class="atlas-card">
+        <h3><span>${{esc(lw.title)}}</span><span><span class="badge ${{kindCls}}">${{esc(lw.kind)}}</span><span class="badge">${{esc(lw.id)}}</span></span></h3>
+        <div style="margin-bottom:4px"><button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(lw.dynamic_id)}}">${{esc(lw.dynamic_id)}}</button></div>
+        <div class="specimen-text">${{esc(lw.text)}}</div>
+        <div class="slot-chain">
+          <div class="slot-pill"><b>前提</b>${{esc(slots.premises || "—")}}</div>
+          <span class="slot-arrow">→</span>
+          <div class="slot-pill"><b>机制</b>${{esc(slots.mechanism || "—")}}</div>
+          <span class="slot-arrow">→</span>
+          <div class="slot-pill"><b>结论</b>${{esc(slots.conclusion || "—")}}</div>
+        </div>
+        ${{instHtml}}
+        <div style="margin-top:6px">${{esc(lw.note)}}</div>
+        ${{senseChips ? `<div style="margin-top:6px">${{senseChips}}</div>` : ""}}
+        ${{compChips ? `<div style="margin-top:4px">${{compChips}}</div>` : ""}}
+        ${{anchors ? `<div class="section-title" style="margin-top:10px">Lean 锚点 (${{lw.lean_anchors.length}})</div>${{anchors}}` : ""}}
+      </div>`;
+    }}).join("") : `<div class="empty-state">暂无匹配 L3 律句（当前收录 ${{(DATA.laws || []).length}} 条）。</div>`;
+
+    const ctEl = document.getElementById("contract-grid");
+    ctEl.innerHTML = ctList.length ? ctList.map(ct => {{
+      const lofChips = (ct.lowering_of || []).map(did =>
+        `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(did)}}">${{esc(did)}}</button>`
+      ).join("");
+      const invHtml = (ct.invariants || []).map(iv => `<li>${{esc(iv)}}</li>`).join("");
+      const anchors = (ct.lean_anchors || []).map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("");
+      return `<div class="atlas-card">
+        <h3><span>${{esc(ct.title)}}</span><span><span class="badge layer-l4">${{esc(ct.layer)}}</span><span class="badge">${{esc(ct.id)}}</span></span></h3>
+        <div style="margin-bottom:6px">
+          <button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(ct.dynamic_id)}}">${{esc(ct.dynamic_id)}}</button>
+          <span class="badge yellow">no_classical_glyph_by_design</span>
+        </div>
+        <div class="meta-line" style="margin:0 0 4px">lowering_of:</div>
+        <div style="margin-bottom:6px">${{lofChips}}</div>
+        <div class="section-title" style="margin-top:8px">不变量 (Invariants)</div>
+        <ul class="invariant-list">${{invHtml}}</ul>
+        <div style="margin-top:6px">${{esc(ct.rationale)}}</div>
+        ${{anchors ? `<div class="section-title" style="margin-top:10px">Lean 锚点 (${{ct.lean_anchors.length}})</div>${{anchors}}` : ""}}
+      </div>`;
+    }}).join("") : `<div class="empty-state">暂无匹配 L4 执核契约（当前收录 ${{(DATA.lowering_contracts || []).length}} 条）。</div>`;
+
+    bindJumps(lawEl);
+    bindJumps(ctEl);
+  }}
+  ["l-search", "l-kind"].forEach(id => {{
+    document.getElementById(id).addEventListener("input", renderLaws);
+    document.getElementById(id).addEventListener("change", renderLaws);
+  }});
+
   renderRankChips();
   renderGlyphList();
   renderGlyphDetail();
@@ -2514,6 +3045,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   renderPolyphony();
   renderHazards();
   renderCompounds();
+  renderLaws();
   runResolver();
 }})();
 </script>
@@ -2602,7 +3134,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p_val = sub.add_parser("validate", help="Validate atlas schemas, refs, Lean anchors, Four-Wall gate, and collisions")
     add_common(p_val)
-    p_val.add_argument("--strict-topology", action="store_true", help="Enforce zero island glyphs, sense-id inter_glyph endpoints, H0 coverage, and specimen char purity")
+    p_val.add_argument("--strict-topology", action="store_true", help="Enforce zero island glyphs, sense-id inter_glyph endpoints, H0 coverage, and specimen/law char purity")
+    p_val.add_argument("--require-full-4layer", action="store_true", help="Fail if any dynamic is unrepresented across L1_primitive / L2_combinator / L3_law / L4_contract")
     p_val.add_argument("--json", action="store_true", help="Output JSON summary")
 
     p_st = sub.add_parser("stats", help="Print atlas statistics")
@@ -2625,9 +3158,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_res = sub.add_parser("resolve", help="Delegate to resolve_wen.py for contextual Classical Chinese resolution")
     p_res.add_argument("--root", type=Path, default=default_atlas_root(), help="Path to wen/atlas/")
+    p_res.add_argument("--include-shards", action="store_true", help="Also load laws_shard_*.json")
     res_grp = p_res.add_mutually_exclusive_group(required=True)
     res_grp.add_argument("--text", help="Classical Chinese text to resolve")
     res_grp.add_argument("--check-specimens", action="store_true", help="Resolve and verify all SPEC-* specimens")
+    res_grp.add_argument("--check-laws", action="store_true", help="Resolve and verify all L3 law text and slot fields")
     p_res.add_argument("--json", action="store_true", help="Output JSON")
 
     args = parser.parse_args(argv)
@@ -2637,8 +3172,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "resolve":
         import resolve_wen  # type: ignore[import-not-found]
         r_argv: list[str] = ["--root", str(atlas_root)]
+        if args.include_shards:
+            r_argv.append("--include-shards")
         if args.check_specimens:
             r_argv.append("--check-specimens")
+        elif args.check_laws:
+            r_argv.append("--check-laws")
         else:
             r_argv.extend(["--text", args.text])
         if args.json:
@@ -2650,6 +3189,7 @@ def main(argv: list[str] | None = None) -> int:
         formal_root,
         include_shards=args.include_shards,
         strict_topology=getattr(args, "strict_topology", False),
+        require_full_4layer=getattr(args, "require_full_4layer", False),
     )
 
     if args.cmd == "validate":
@@ -2678,9 +3218,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Dynamics: {st['dynamics']} (by rank: {st['dynamics_by_rank']})")
             print(f"Mapped dynamics: {st['mapped_dynamics']} | unmapped_yet: {st['unmapped_dynamics']}")
             print(
-                f"Combined precision coverage: {st['combined_exact_dynamics']}/{st['dynamics']} total "
+                f"L1+L2 lexical precision: {st['combined_exact_dynamics']}/{st['dynamics']} total "
                 f"({st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']} non-Wasm) "
                 f"[exact_primitive={st['exact_primitive_dynamics']}, exact_combinator={st['exact_combinator_dynamics']}]"
+            )
+            print(
+                f"4-layer architectural coverage: {st['arch_layers']} | "
+                f"laws={st['laws']} lowering_contracts={st['lowering_contracts']} "
+                f"unrepresented={st['unrepresented_dynamics']}"
             )
             print(
                 f"Dynamic relations: {st['dynamic_relations']} edges | "

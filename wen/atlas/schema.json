@@ -408,6 +408,143 @@
           "items": { "$ref": "#/$defs/dynamic" }
         }
       }
+    },
+    "lawId": {
+      "type": "string",
+      "pattern": "^LAW-[0-9]{3}$"
+    },
+    "lawKind": {
+      "type": "string",
+      "enum": ["law_formula", "wall_law", "instance_binding"]
+    },
+    "lawSlots": {
+      "type": "object",
+      "required": ["premises", "mechanism", "conclusion"],
+      "additionalProperties": false,
+      "properties": {
+        "premises": { "type": "string", "minLength": 1 },
+        "mechanism": { "type": "string", "minLength": 1 },
+        "conclusion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "law": {
+      "type": "object",
+      "required": [
+        "id",
+        "dynamic_id",
+        "kind",
+        "title",
+        "text",
+        "slots",
+        "sense_ids",
+        "compound_forms",
+        "lean_anchors",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/lawId" },
+        "dynamic_id": { "$ref": "#/$defs/dynamicId" },
+        "kind": { "$ref": "#/$defs/lawKind" },
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "slots": { "$ref": "#/$defs/lawSlots" },
+        "instantiation_of": { "$ref": "#/$defs/dynamicId" },
+        "domain_witness": { "type": "string", "minLength": 1 },
+        "sense_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/senseId" }
+        },
+        "compound_forms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "lean_anchors": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "if": {
+        "properties": { "kind": { "const": "instance_binding" } },
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["instantiation_of", "domain_witness"]
+      }
+    },
+    "lawsFile": {
+      "type": "object",
+      "required": ["schema_version", "laws"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "wen-atlas-laws-v1" },
+        "laws": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/law" }
+        }
+      }
+    },
+    "loweringContractId": {
+      "type": "string",
+      "pattern": "^L4-[0-9]{3}$"
+    },
+    "loweringLayer": {
+      "type": "string",
+      "enum": ["L4_machine_refinement", "L4_meta_index"]
+    },
+    "loweringContract": {
+      "type": "object",
+      "required": [
+        "id",
+        "dynamic_id",
+        "layer",
+        "no_classical_glyph_by_design",
+        "title",
+        "lowering_of",
+        "invariants",
+        "lean_anchors",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/loweringContractId" },
+        "dynamic_id": { "$ref": "#/$defs/dynamicId" },
+        "layer": { "$ref": "#/$defs/loweringLayer" },
+        "no_classical_glyph_by_design": { "const": true },
+        "title": { "type": "string", "minLength": 1 },
+        "lowering_of": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/dynamicId" }
+        },
+        "invariants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "lean_anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "rationale": { "type": "string", "minLength": 1 }
+      }
+    },
+    "loweringContractsFile": {
+      "type": "object",
+      "required": ["schema_version", "contracts"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "wen-atlas-lowering-v1" },
+        "contracts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/loweringContract" }
+        }
+      }
     }
   },
   "oneOf": [
@@ -417,6 +554,8 @@
     { "$ref": "#/$defs/senseToDynamicFile" },
     { "$ref": "#/$defs/compoundsFile" },
     { "$ref": "#/$defs/dynamicRelationsFile" },
-    { "$ref": "#/$defs/dynamicsCatalogFile" }
+    { "$ref": "#/$defs/dynamicsCatalogFile" },
+    { "$ref": "#/$defs/lawsFile" },
+    { "$ref": "#/$defs/loweringContractsFile" }
   ]
 }

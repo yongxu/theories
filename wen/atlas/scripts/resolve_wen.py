@@ -27,12 +27,24 @@ def default_atlas_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-def load_resolver_data(atlas_root: Path) -> dict[str, Any]:
+def load_resolver_data(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]:
     """Load atlas JSON artifacts required by the resolver (zero history/ reads)."""
     dyn_cat = json.loads((atlas_root / "dynamics_catalog.json").read_text(encoding="utf-8"))
     compounds_data = json.loads((atlas_root / "compounds.json").read_text(encoding="utf-8"))
     intra_data = json.loads((atlas_root / "edges" / "intra_glyph.json").read_text(encoding="utf-8"))
     s2d_data = json.loads((atlas_root / "edges" / "sense_to_dynamic.json").read_text(encoding="utf-8"))
+
+    laws: list[dict[str, Any]] = []
+    laws_path = atlas_root / "laws.json"
+    if laws_path.exists():
+        laws_obj = json.loads(laws_path.read_text(encoding="utf-8"))
+        if isinstance(laws_obj, dict) and isinstance(laws_obj.get("laws"), list):
+            laws.extend(laws_obj["laws"])
+    if include_shards:
+        for lp in sorted(atlas_root.glob("laws_shard_*.json")):
+            shard_obj = json.loads(lp.read_text(encoding="utf-8"))
+            if isinstance(shard_obj, dict) and isinstance(shard_obj.get("laws"), list):
+                laws.extend(shard_obj["laws"])
 
     glyphs: dict[str, dict[str, Any]] = {}
     senses_by_id: dict[str, dict[str, Any]] = {}
@@ -78,6 +90,7 @@ def load_resolver_data(atlas_root: Path) -> dict[str, Any]:
         "compounds_by_form": compounds_by_form,
         "max_comp_len": max_comp_len,
         "specimens": compounds_data.get("specimens", []),
+        "laws": laws,
     }
 
 
@@ -596,6 +609,72 @@ def check_specimens(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def check_laws(data: dict[str, Any]) -> dict[str, Any]:
+    """Resolve every L3 law's text and slots.{premises,mechanism,conclusion} strictly.
+
+    Calls resolve_text WITHOUT preferred_senses so no hazard guard or
+    AMBIGUOUS_OPEN_LOCUS rule is weakened or bypassed by law annotations.
+    """
+    results: list[dict[str, Any]] = []
+    ok = True
+    for lw in data.get("laws", []):
+        slots = lw.get("slots") if isinstance(lw.get("slots"), dict) else {}
+        field_specs = (
+            ("text", lw.get("text", "")),
+            ("slots.premises", slots.get("premises", "")),
+            ("slots.mechanism", slots.get("mechanism", "")),
+            ("slots.conclusion", slots.get("conclusion", "")),
+        )
+        field_results: dict[str, dict[str, Any]] = {}
+        unmapped_all: list[str] = []
+        ambig_total = 0
+        law_ok = True
+        for fname, ftext in field_specs:
+            if not isinstance(ftext, str) or not ftext.strip():
+                law_ok = False
+                field_results[fname] = {
+                    "ok": False,
+                    "unmapped_chars": [],
+                    "ambiguous_count": 0,
+                    "token_count": 0,
+                    "error": "empty or non-string field",
+                }
+                continue
+            res = resolve_text(ftext, data)
+            unmapped = [t["surface"] for t in res["tokens"] if t["kind"] == "UNMAPPED_CHAR"]
+            ambig = res["ambiguous_count"]
+            f_ok = (len(unmapped) == 0 and ambig == 0)
+            if not f_ok:
+                law_ok = False
+            unmapped_all.extend(unmapped)
+            ambig_total += ambig
+            field_results[fname] = {
+                "ok": f_ok,
+                "unmapped_chars": unmapped,
+                "ambiguous_count": ambig,
+                "token_count": len([t for t in res["tokens"] if t["kind"] != "PUNCT"]),
+                "triggered_dynamics": res["triggered_dynamics"],
+            }
+        if not law_ok:
+            ok = False
+        results.append({
+            "id": lw.get("id", "?"),
+            "dynamic_id": lw.get("dynamic_id", "?"),
+            "kind": lw.get("kind", "?"),
+            "title": lw.get("title", ""),
+            "ok": law_ok,
+            "unmapped_chars": unmapped_all,
+            "ambiguous_count": ambig_total,
+            "fields": field_results,
+        })
+    return {
+        "ok": ok,
+        "total": len(results),
+        "passed": sum(1 for r in results if r["ok"]),
+        "laws": results,
+    }
+
+
 def _format_resolution(res: dict[str, Any]) -> str:
     lines = [f"Text: {res['text']}"]
     for t in res["tokens"]:
@@ -637,14 +716,31 @@ def _format_resolution(res: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="resolve_wen", description="Deterministic Classical Chinese resolver for wen/atlas/")
     parser.add_argument("--root", type=Path, default=default_atlas_root(), help="Path to wen/atlas/")
+    parser.add_argument("--include-shards", action="store_true", help="Also load laws_shard_*.json")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--text", help="Classical Chinese text to resolve")
     group.add_argument("--check-specimens", action="store_true", help="Resolve and verify all SPEC-* specimens")
+    group.add_argument("--check-laws", action="store_true", help="Resolve and verify all L3 law text and slot fields")
     parser.add_argument("--json", action="store_true", help="Output JSON")
     args = parser.parse_args(argv)
 
     atlas_root = args.root.resolve()
-    data = load_resolver_data(atlas_root)
+    data = load_resolver_data(atlas_root, include_shards=args.include_shards)
+
+    if args.check_laws:
+        chk = check_laws(data)
+        if args.json:
+            print(json.dumps(chk, ensure_ascii=False, indent=2))
+        else:
+            status = "PASS" if chk["ok"] else "FAIL"
+            print(f"resolve_wen check-laws: {status} | {chk['passed']}/{chk['total']} laws clean")
+            for lw in chk["laws"]:
+                mark = "OK" if lw["ok"] else "FAIL"
+                print(
+                    f"  [{mark}] {lw['id']} ({lw['dynamic_id']}, {lw['kind']}) {lw['title']} "
+                    f"unmapped={lw['unmapped_chars']} ambig={lw['ambiguous_count']}"
+                )
+        return 0 if chk["ok"] else 1
 
     if args.check_specimens:
         chk = check_specimens(data)
