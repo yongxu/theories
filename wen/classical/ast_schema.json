@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "wen-core-ast-v1",
+  "title": "Wen-Core AST (Channel A .wenz IR & Channel B L3 Claim IR)",
+  "description": "Immutable structural bone separating semantic content from swappable Classical Chinese surface styles (mojing | sanwen | jingshuo). Preserves all bilingual zh|en names, recursor names, universe parameters, wall tags, visibility, comments, and exact S-expression structure with zero loss.",
+  "oneOf": [
+    {"$ref": "#/$defs/Program"},
+    {"$ref": "#/$defs/L3Claim"}
+  ],
+  "$defs": {
+    "WallTag": {
+      "type": "string",
+      "enum": ["理", "验", "愿", "未", "述"]
+    },
+    "VisTag": {
+      "type": "string",
+      "enum": ["透", "藏", "立"]
+    },
+    "StyleTag": {
+      "type": "string",
+      "enum": ["mojing", "sanwen", "jingshuo"]
+    },
+    "Program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "modules", "comments"],
+      "properties": {
+        "kind": {"const": "program"},
+        "schema_version": {"const": "wen-core-ast-v1"},
+        "modules": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/Module"}
+        },
+        "comments": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "Module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "unit_id", "zh_label", "en_label", "decls"],
+      "properties": {
+        "kind": {"const": "module"},
+        "unit_id": {"type": "string"},
+        "zh_label": {"type": "string"},
+        "en_label": {"type": "string"},
+        "decls": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/Decl"}
+        }
+      }
+    },
+    "Param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"$ref": "#/$defs/Expr"}
+      }
+    },
+    "CtorDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "params", "result_type"],
+      "properties": {
+        "name": {"type": "string"},
+        "params": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/Param"}
+        },
+        "result_type": {"$ref": "#/$defs/Expr"}
+      }
+    },
+    "Decl": {
+      "oneOf": [
+        {"$ref": "#/$defs/InductiveDecl"},
+        {"$ref": "#/$defs/FnDecl"},
+        {"$ref": "#/$defs/LawDecl"},
+        {"$ref": "#/$defs/AxiomDecl"},
+        {"$ref": "#/$defs/RawDecl"}
+      ]
+    },
+    "InductiveDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "vis", "name", "rec_name", "univ_params", "wall", "params", "result_type", "ctors"],
+      "properties": {
+        "kind": {"const": "inductive"},
+        "vis": {"$ref": "#/$defs/VisTag"},
+        "name": {"type": "string"},
+        "rec_name": {"type": "string"},
+        "univ_params": {"type": "array", "items": {"type": "string"}},
+        "wall": {"$ref": "#/$defs/WallTag"},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}},
+        "result_type": {"$ref": "#/$defs/Expr"},
+        "ctors": {"type": "array", "items": {"$ref": "#/$defs/CtorDecl"}}
+      }
+    },
+    "FnDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "vis", "name", "univ_params", "wall", "params", "result_type", "body"],
+      "properties": {
+        "kind": {"const": "fn"},
+        "vis": {"$ref": "#/$defs/VisTag"},
+        "name": {"type": "string"},
+        "univ_params": {"type": "array", "items": {"type": "string"}},
+        "wall": {"$ref": "#/$defs/WallTag"},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}},
+        "result_type": {"$ref": "#/$defs/Expr"},
+        "body": {
+          "oneOf": [{"$ref": "#/$defs/Expr"}, {"type": "null"}]
+        }
+      }
+    },
+    "LawDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "vis", "name", "univ_params", "wall", "params", "result_type", "body"],
+      "properties": {
+        "kind": {"const": "law"},
+        "vis": {"$ref": "#/$defs/VisTag"},
+        "name": {"type": "string"},
+        "univ_params": {"type": "array", "items": {"type": "string"}},
+        "wall": {"$ref": "#/$defs/WallTag"},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}},
+        "result_type": {"$ref": "#/$defs/Expr"},
+        "body": {"$ref": "#/$defs/Expr"}
+      }
+    },
+    "AxiomDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "vis", "name", "univ_params", "wall", "params", "result_type"],
+      "properties": {
+        "kind": {"const": "axiom"},
+        "vis": {"$ref": "#/$defs/VisTag"},
+        "name": {"type": "string"},
+        "univ_params": {"type": "array", "items": {"type": "string"}},
+        "wall": {"$ref": "#/$defs/WallTag"},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}},
+        "result_type": {"$ref": "#/$defs/Expr"}
+      }
+    },
+    "RawDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "sexpr"],
+      "properties": {
+        "kind": {"const": "raw_decl"},
+        "sexpr": {"$ref": "#/$defs/SExpr"}
+      }
+    },
+    "MatchArm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ctor", "binders", "body"],
+      "properties": {
+        "ctor": {"type": "string"},
+        "binders": {"type": "array", "items": {"type": "string"}},
+        "body": {"$ref": "#/$defs/Expr"}
+      }
+    },
+    "Expr": {
+      "oneOf": [
+        {"type": "object", "required": ["kind", "name"], "properties": {"kind": {"const": "sym"}, "name": {"type": "string"}}},
+        {"type": "object", "required": ["kind", "value"], "properties": {"kind": {"const": "str"}, "value": {"type": "string"}}},
+        {"type": "object", "required": ["kind", "params", "body"], "properties": {"kind": {"const": "lam"}, "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}}, "body": {"$ref": "#/$defs/Expr"}}},
+        {"type": "object", "required": ["kind", "args"], "properties": {"kind": {"const": "arrow"}, "args": {"type": "array", "items": {"$ref": "#/$defs/Expr"}}}},
+        {"type": "object", "required": ["kind", "params", "body"], "properties": {"kind": {"const": "forall"}, "params": {"type": "array", "items": {"$ref": "#/$defs/Param"}}, "body": {"$ref": "#/$defs/Expr"}}},
+        {"type": "object", "required": ["kind", "scrut", "motive", "arms"], "properties": {"kind": {"const": "match"}, "scrut": {"$ref": "#/$defs/Expr"}, "motive": {"$ref": "#/$defs/Expr"}, "arms": {"type": "array", "items": {"$ref": "#/$defs/MatchArm"}}}},
+        {"type": "object", "required": ["kind", "head", "levels"], "properties": {"kind": {"const": "univ_app"}, "head": {"type": "string"}, "levels": {"type": "array", "items": {"type": "string"}}}},
+        {"type": "object", "required": ["kind", "sort", "args"], "properties": {"kind": {"const": "sort"}, "sort": {"enum": ["型", "界", "升", "大"]}, "args": {"type": "array", "items": {"$ref": "#/$defs/Expr"}}}},
+        {"type": "object", "required": ["kind", "op", "args"], "properties": {"kind": {"const": "logic"}, "op": {"enum": ["合", "合立", "分命", "或", "非", "有", "然真"]}, "args": {"type": "array", "items": {"$ref": "#/$defs/Expr"}}}},
+        {"type": "object", "required": ["kind", "fn", "args"], "properties": {"kind": {"const": "app"}, "fn": {"$ref": "#/$defs/Expr"}, "args": {"type": "array", "items": {"$ref": "#/$defs/Expr"}}}},
+        {"type": "object", "required": ["kind", "sexpr"], "properties": {"kind": {"const": "raw_expr"}, "sexpr": {"$ref": "#/$defs/SExpr"}}}
+      ]
+    },
+    "SExpr": {
+      "oneOf": [
+        {"type": "object", "required": ["t", "v"], "properties": {"t": {"enum": ["sym", "str"]}, "v": {"type": "string"}}},
+        {"type": "object", "required": ["t", "items"], "properties": {"t": {"enum": ["list", "bracket"]}, "items": {"type": "array", "items": {"$ref": "#/$defs/SExpr"}}}}
+      ]
+    },
+    "L3Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "claim_id", "wall", "clauses", "meta", "resolutions", "triggered_dynamics", "triggered_lean_anchors"],
+      "properties": {
+        "kind": {"const": "l3_claim"},
+        "schema_version": {"const": "wen-core-ast-v1"},
+        "claim_id": {"type": "string"},
+        "wall": {"$ref": "#/$defs/WallTag"},
+        "clauses": {
+          "type": "object",
+          "properties": {
+            "设": {"type": "array", "items": {"type": "string"}},
+            "行": {"type": "array", "items": {"type": "string"}},
+            "则": {"type": "array", "items": {"type": "string"}},
+            "故": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "截": {"type": "array", "items": {"type": "string"}},
+            "护": {"type": "array", "items": {"type": "string"}},
+            "底": {"type": "array", "items": {"type": "string"}},
+            "耗": {"type": "array", "items": {"type": "string"}},
+            "补": {"type": "array", "items": {"type": "string"}},
+            "期": {"type": "array", "items": {"type": "string"}},
+            "限": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "resolutions": {"type": "object"},
+        "triggered_dynamics": {"type": "array", "items": {"type": "string"}},
+        "triggered_lean_anchors": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
