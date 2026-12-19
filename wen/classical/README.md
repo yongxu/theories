@@ -2,6 +2,12 @@
 
 Thin, zero-drop, zero-dependency (Python 3.11+ stdlib only, safe under `python3 -B -O`) Classical Chinese surface compiler separating the immutable **`Wen-Core AST`** (bone) from three swappable Classical Chinese styles (skin), directly bound to `wen/atlas/` (`514` glyphs, `2,110` senses, `36` laws, `20` specimens) and real `.wenz` IR (`daoli-wen-m0`).
 
+## M0 3-Layer Discourse Proof-of-Life (`discourse/`)
+
+- **[`discourse/M0_PROOF_OF_LIFE.zh.md`](discourse/M0_PROOF_OF_LIFE.zh.md)** — deterministically generated report covering all 6 Proof-of-Life criteria (`alphabet_independence`, `quantifier_fidelity`, `genuine_comprehension`, `honest_omission`, `wall_preservation`, `codec_audit_and_readability`) across `DEFAULT_ZH_LEXICON`, zero-overlap `ALT_SWAPPED_LEXICON`, and Kraft-1 `BinaryPrefixCodec` (`15/15` streams, zero `; @bridge` sidecars). **Human readability verdict remains `PENDING_REN_BLIND_TRIAL`.**
+- **[`discourse/experiment_m0.py`](discourse/experiment_m0.py)** — end-to-end runner (`python3 -B -O wen/classical/discourse/experiment_m0.py --check`, `--json`, `--write-report`) routing every input genuinely through `codec.encode -> codec.decode -> elaborate -> eval_formula`.
+- **Honest Step-1 boundary:** the Step-1 files below (`compiler.py`, `verdict_bridge.py`, `examples/*.wenc`) still use `; @bridge` sidecar metadata; migrating them off sidecars is deferred to M1 pending Ren's review and approval of M0.
+
 ## Three Swappable Styles (from the SAME `Wen-Core AST`)
 
 - **`mojing`**（风格甲 · 《墨经》律令体）: terse, formulaic (`卷 ... 终`, `体`/`器`/`用`/`律`, `〔理〕`/`〔验〕`/`〔愿〕`/`〔未〕`/`〔述〕`, `:=`).

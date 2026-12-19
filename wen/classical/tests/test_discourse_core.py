@@ -64,8 +64,28 @@ def _discourse_py_files() -> list[Path]:
 class TestHygieneInvariants(unittest.TestCase):
     def test_zero_cjk_in_discourse_sources(self) -> None:
         files = _discourse_py_files()
-        self.assertGreaterEqual(len(files), 5)
-        for path in files:
+        self.assertGreaterEqual(len(files), 8)
+
+        strict_zero_cjk = {
+            DISCOURSE_DIR / "__init__.py",
+            DISCOURSE_DIR / "semantics.py",
+            DISCOURSE_DIR / "articulation.py",
+            DISCOURSE_DIR / "codecs" / "__init__.py",
+            DISCOURSE_DIR / "codecs" / "protocol.py",
+            DISCOURSE_DIR / "codecs" / "binary_codec.py",
+        }
+        lexicon_only_cjk = DISCOURSE_DIR / "codecs" / "classical_zh_codec.py"
+        report_generator = DISCOURSE_DIR / "experiment_m0.py"
+
+        seen_expected = strict_zero_cjk | {lexicon_only_cjk, report_generator}
+        self.assertEqual(
+            set(files),
+            seen_expected,
+            "categorize any new discourse/*.py file explicitly for CJK hygiene auditing",
+        )
+
+        # Layer 0, Layer 1, codec protocol, and binary codec: ZERO CJK anywhere.
+        for path in sorted(strict_zero_cjk):
             text = path.read_text(encoding="utf-8")
             matches = CJK_RE.findall(text)
             self.assertEqual(
@@ -73,6 +93,42 @@ class TestHygieneInvariants(unittest.TestCase):
                 [],
                 f"unexpected CJK characters {matches!r} in {path}",
             )
+
+        # Layer-2 ClassicalZhCodec: CJK lives solely in SurfaceLexicon data tables;
+        # zero CJK characters inside any function/method AST node.
+        zh_tree = ast.parse(
+            lexicon_only_cjk.read_text(encoding="utf-8"),
+            filename=str(lexicon_only_cjk),
+        )
+        for node in ast.walk(zh_tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                for inner in ast.walk(node):
+                    if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                        matches = CJK_RE.findall(inner.value)
+                        self.assertEqual(
+                            matches,
+                            [],
+                            f"hardcoded CJK {matches!r} in {lexicon_only_cjk.name}:{node.name}",
+                        )
+
+        # Report generator: zero CJK inside all criterion/computation functions;
+        # Chinese report templates live exclusively inside render_report_zh().
+        exp_tree = ast.parse(
+            report_generator.read_text(encoding="utf-8"),
+            filename=str(report_generator),
+        )
+        for node in ast.walk(exp_tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if node.name == "render_report_zh":
+                    continue
+                for inner in ast.walk(node):
+                    if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                        matches = CJK_RE.findall(inner.value)
+                        self.assertEqual(
+                            matches,
+                            [],
+                            f"unexpected CJK {matches!r} in {report_generator.name}:{node.name}",
+                        )
 
     def test_zero_bare_asserts_and_floats_in_discourse_sources(self) -> None:
         for path in _discourse_py_files():
