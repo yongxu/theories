@@ -1,4 +1,155 @@
 {
   "schema_version": "wen-atlas-lowering-v1",
-  "contracts": []
+  "contracts": [
+    {
+      "id": "L4-001",
+      "dynamic_id": "D-ALN-029",
+      "layer": "L4_machine_refinement",
+      "no_classical_glyph_by_design": true,
+      "title": "Wasm 1.0 值类型、指令集与模整数边界",
+      "lowering_of": [
+        "D-ALN-026",
+        "D-XMOD-010"
+      ],
+      "invariants": [
+        "WValType restricts machine values to integer types i32 and i64 (no float value types).",
+        "u32ModPos and u64ModPos guarantee positive modular bounds 2^32 and 2^64.",
+        "i32MaskLt/i32MaskId and i64MaskLt/i64MaskId keep masked outputs strictly below modulus and act as identity on in-range values.",
+        "WInstr and WFunc encode structured control flow (block, loop, ifElse) and typed locals with zero axioms."
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.WasmCore.WValType",
+        "Dao.Alignment.WasmCore.WInstr",
+        "Dao.Alignment.WasmCore.WFunc",
+        "Dao.Alignment.WasmCore.u32ModPos",
+        "Dao.Alignment.WasmCore.i32MaskId",
+        "Dao.Alignment.WasmCore.i64MaskId"
+      ],
+      "rationale": "Low-level WebAssembly 1.0 AST and 32/64-bit modular arithmetic substrate for compiling the bit-level verdict kernel. These are machine-refinement definitions and modular-bound lemmas rather than Classical Chinese relational laws; mapping them to L1/L2 classical glyphs would fabricate philological lineage."
+    },
+    {
+      "id": "L4-002",
+      "dynamic_id": "D-ALN-030",
+      "layer": "L4_machine_refinement",
+      "no_classical_glyph_by_design": true,
+      "title": "小端字节存储、ULEB/SLEB 变长编码与段序",
+      "lowering_of": [
+        "D-ALN-029",
+        "D-ALN-026"
+      ],
+      "invariants": [
+        "storeU32LEBounds guarantees storeU32LE writes 4 little-endian bytes safely whenever addr + 4 <= memByteSize m.",
+        "encodeUleb and decodeSlebNonNegAux implement fuel-bounded unsigned and non-negative signed LEB128 varint codecs.",
+        "encodeModuleSectionIds proves decodeModuleSections (encodeModule m) = some [1, 3, 5, 7, 10] when each section payload length is strictly below pow2 112 (omitting import section ID 2)."
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.WasmCore.storeU32LEBounds",
+        "Dao.Alignment.WasmCore.encodeUleb",
+        "Dao.Alignment.WasmCore.decodeSlebNonNegAux",
+        "Dao.Alignment.WasmCore.encodeModuleSectionIds"
+      ],
+      "rationale": "Binary wire-encoding contracts for Wasm memory writes, LEB128 integer codecs, and canonical section ordering. Because they specify byte-level serialization rather than conceptual dynamics, they intentionally carry no classical-glyph binding."
+    },
+    {
+      "id": "L4-003",
+      "dynamic_id": "D-ALN-031",
+      "layer": "L4_machine_refinement",
+      "no_classical_glyph_by_design": true,
+      "title": "验证裁决 Wasm 标量布尔与位掩码降阶",
+      "lowering_of": [
+        "D-ALN-026",
+        "D-ALN-029"
+      ],
+      "invariants": [
+        "negBoolCond and boolCondAnd preserve exact Bool semantics under Wasm {0, 1} integer encoding and bitAnd32.",
+        "i32MaskCondBool guarantees i32Mask (cond b 1 0) = cond b 1 0 with values strictly below u32Mod.",
+        "execTestBit64 proves wasmTestBit64 reads bit bitIdx < 64 of any local i64 value val < u64Mod without overflow or truncation."
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.wasmTestBit64",
+        "Dao.Alignment.VerifiedVerdictWasm.execTestBit64",
+        "Dao.Alignment.VerifiedVerdictWasm.negBoolCond",
+        "Dao.Alignment.VerifiedVerdictWasm.boolCondAnd",
+        "Dao.Alignment.VerifiedVerdictWasm.i32MaskCondBool"
+      ],
+      "rationale": "Instruction-level scalar lowering lemmas bridging Dao.Alignment.VerdictKernel booleans and 64-bit bit tests into WasmCore instructions. This is a compiler-lowering contract, not an autonomous Classical Chinese operator or law."
+    },
+    {
+      "id": "L4-004",
+      "dynamic_id": "D-ALN-032",
+      "layer": "L4_machine_refinement",
+      "no_classical_glyph_by_design": true,
+      "title": "线缆证书切面边界守卫、互斥步进与边循环核验",
+      "lowering_of": [
+        "D-ALN-027",
+        "D-ALN-031"
+      ],
+      "invariants": [
+        "checkWireCertGuardsOk enforces node count nn <= 64, edges buffer end ep + ne * 16 <= memPageBytes, output end op + 56 <= memPageBytes, and buffer disjointness (ne = 0 or ep + ne * 16 <= op or op + 56 <= ep).",
+        "wasmCheckWireCertDisjointStep tests 64-bit mask overlap bit-by-bit and clears flag local 14 on any shared bit.",
+        "checkWireCertEdgesOk proves edge-loop verification terminates and respects bounds when edges.length + 1 <= fuel, pm < u64Mod, sh < u64Mod, and ep + edges.length * 16 <= memPageBytes."
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertGuards",
+        "Dao.Alignment.VerifiedVerdictWasm.wasmCheckWireCertDisjointStep",
+        "Dao.Alignment.VerifiedVerdictWasm.checkWireCertGuardsOk",
+        "Dao.Alignment.VerifiedVerdictWasm.checkWireCertEdgesOk"
+      ],
+      "rationale": "Memory-safety and loop-verification contracts lowering VerdictKernel cut-bitmask checks into executable Wasm linear-memory instructions. These buffer-layout guards belong strictly to L4 machine refinement."
+    },
+    {
+      "id": "L4-005",
+      "dynamic_id": "D-ALN-033",
+      "layer": "L4_machine_refinement",
+      "no_classical_glyph_by_design": true,
+      "title": "零导入零浮点验证裁决 Wasm 模块良构与往返证明",
+      "lowering_of": [
+        "D-ALN-031",
+        "D-ALN-032",
+        "D-XMOD-010"
+      ],
+      "invariants": [
+        "evalVerdictCallReady verifies that every helper function slot referenced by verdict evaluation is present in mod.funcs.",
+        "verifiedVerdictWasmModuleWf establishes full static well-formedness of verifiedVerdictWasmModule.",
+        "verifiedVerdictWasm_zero_imports guarantees section ID 2 (import) is absent from decodeModuleSections verifiedVerdictWasmBytes.",
+        "verifiedVerdictWasm_zero_floats guarantees scanWasmZeroFloat verifiedVerdictWasmBytes = true (no floating-point instructions).",
+        "verifiedVerdictWasm_roundtrip proves decodeModule verifiedVerdictWasmBytes = some verifiedVerdictWasmModule."
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.VerifiedVerdictWasm.evalVerdictCallReady",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModuleWf",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_floats",
+        "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_roundtrip"
+      ],
+      "rationale": "Top-level verified artifact contract ensuring the compiled verdict kernel Wasm binary is self-contained (zero imports), deterministic integer-only (zero floats), statically well-formed, and decodes identically back to its Lean AST."
+    },
+    {
+      "id": "L4-006",
+      "dynamic_id": "D-CORE-058",
+      "layer": "L4_meta_index",
+      "no_classical_glyph_by_design": true,
+      "title": "四柱与精炼关系编译期元标签索引",
+      "lowering_of": [
+        "D-CORE-001",
+        "D-CORE-014",
+        "D-CORE-025",
+        "D-CORE-054"
+      ],
+      "invariants": [
+        "PillarId enumerates exactly the four pillar tags {p1, p2, p3, p4} and PillarRole enumerates {obstruction, construction}.",
+        "PillarEntry and RefinesEntry record Lean.Name declaration metadata attached via @[pillar ...] and @[refines ...] attributes.",
+        "formatPillarIndex deterministically sorts collected pillar and refines entries and emits the [pillar]/[refines] index consumed by dynamics_catalog.json and edges/dynamic_relations.json.",
+        "Meta-index tags classify theorems for tooling and navigation without introducing any mathematical premise or conclusion."
+      ],
+      "lean_anchors": [
+        "Dao.Core.Meta.PillarId",
+        "Dao.Core.Meta.PillarRole",
+        "Dao.Core.Meta.PillarEntry",
+        "Dao.Core.Meta.RefinesEntry",
+        "Dao.Core.Meta.formatPillarIndex"
+      ],
+      "rationale": "Compile-time Lean metaprogramming infrastructure backing pillar tags and @[refines] cross-references in the atlas. By design it belongs to the L4 meta-index layer rather than pretending to represent an ancient Chinese concept."
+    }
+  ]
 }
