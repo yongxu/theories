@@ -233,6 +233,10 @@
         }
       }
     },
+    "compoundFit": {
+      "type": "string",
+      "enum": ["exact_combinator", "partial_facet", "structural_analogy", "counter_regime"]
+    },
     "compound": {
       "type": "object",
       "required": ["form", "kind", "parts", "meaning", "dynamic_ids"],
@@ -243,6 +247,7 @@
           "type": "string",
           "enum": ["ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pair"]
         },
+        "fit": { "$ref": "#/$defs/compoundFit" },
         "parts": {
           "type": "array",
           "minItems": 1,
@@ -345,6 +350,46 @@
         }
       }
     },
+    "dynamicRelationType": {
+      "type": "string",
+      "enum": [
+        "refines",
+        "instantiates",
+        "lifts_to",
+        "dual_of",
+        "obstructs",
+        "composes_with",
+        "counter_regime_of"
+      ]
+    },
+    "dynamicRelationEvidence": {
+      "type": "string",
+      "enum": ["lean_refines", "lean_import", "xmod_spine", "math_dual"]
+    },
+    "dynamicRelation": {
+      "type": "object",
+      "required": ["from", "to", "type", "evidence", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/dynamicId" },
+        "to": { "$ref": "#/$defs/dynamicId" },
+        "type": { "$ref": "#/$defs/dynamicRelationType" },
+        "evidence": { "$ref": "#/$defs/dynamicRelationEvidence" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dynamicRelationsFile": {
+      "type": "object",
+      "required": ["schema_version", "relations"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "wen-atlas-dynrel-v1" },
+        "relations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dynamicRelation" }
+        }
+      }
+    },
     "dynamicsCatalogFile": {
       "type": "object",
       "required": ["schema_version", "total_leaf_modules", "modules", "dynamics"],
@@ -371,6 +416,7 @@
     { "$ref": "#/$defs/interEdgeFile" },
     { "$ref": "#/$defs/senseToDynamicFile" },
     { "$ref": "#/$defs/compoundsFile" },
+    { "$ref": "#/$defs/dynamicRelationsFile" },
     { "$ref": "#/$defs/dynamicsCatalogFile" }
   ]
 }

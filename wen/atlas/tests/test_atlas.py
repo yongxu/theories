@@ -17,6 +17,7 @@ FORMAL_DAO = REPO_ROOT / "formal" / "Dao"
 
 sys.path.insert(0, str(ATLAS_ROOT / "scripts"))
 import atlas_tool  # noqa: E402
+import resolve_wen  # noqa: E402
 
 
 def _write_json(path: Path, obj: object) -> None:
@@ -143,13 +144,17 @@ class AtlasRepoTest(unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
         st = payload["stats"]
-        self.assertEqual(st["covered_leaf_modules"], 110)
-        self.assertEqual(st["live_leaf_modules"], 110)
-        self.assertGreaterEqual(st["dynamics"], 195)
-        self.assertLessEqual(st["dynamics"], 220)
-        self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 10)
+        self.assertEqual(st["covered_leaf_modules"], 113)
+        self.assertEqual(st["live_leaf_modules"], 113)
+        self.assertEqual(st["dynamics"], 208)
+        self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 11)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
-        self.assertGreater(st["anchors_checked"], 700)
+        self.assertGreater(st["anchors_checked"], 900)
+        self.assertGreaterEqual(st["dynamic_relations"], 280)
+        self.assertLessEqual(st["dynamic_relations"], 380)
+        self.assertEqual(st["isolated_dynamics"], 0)
+        self.assertEqual(st["non_wasm_dynamics"], 203)
+        self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
 
         st_proc = subprocess.run(
             [sys.executable, "-B", "-O", str(TOOL), "stats", "--json"],
@@ -177,13 +182,14 @@ class AtlasRepoTest(unittest.TestCase):
         # Zero external CDN URLs
         self.assertIsNone(re.search(r"https?://", html1), "HTML must have zero external URLs")
 
-        # All 5 interactive offline tabs present
+        # All 6 interactive offline tabs present
         for tab_id, label in (
             ("tab-glyphs", "字谱视图"),
-            ("tab-dynamics", "道核反查"),
+            ("tab-dynamics", "道核与动力学关系"),
             ("tab-polyphony", "多音破音专列"),
             ("tab-hazards", "跨代混用红线"),
             ("tab-compounds", "复合与文言范例"),
+            ("tab-resolver", "文句试解"),
         ):
             self.assertIn(f'id="{tab_id}"', html1)
             self.assertIn(label, html1)
@@ -196,11 +202,24 @@ class AtlasRepoTest(unittest.TestCase):
         )
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
-        self.assertEqual(embedded["stats"]["covered_leaf_modules"], 110)
-        self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 10)
+        self.assertEqual(embedded["stats"]["covered_leaf_modules"], 113)
+        self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 11)
         self.assertEqual(len(embedded["dynamics"]), res["stats"]["dynamics"])
+        self.assertEqual(len(embedded["dynamic_relations"]), res["stats"]["dynamic_relations"])
         self.assertIn("pairs_red", embedded)
         self.assertIn("pairs_yellow", embedded)
+
+        # Verify inline JS parses cleanly with node --check
+        scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html1, re.S)
+        self.assertEqual(len(scripts), 2)
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tf:
+            tf.write(scripts[1])
+            tf.flush()
+            chk = subprocess.run(["node", "--check", tf.name], capture_output=True, text=True, check=False)
+            self.assertEqual(chk.returncode, 0, msg=chk.stderr)
+
+        # Safe escaping check: HTML script JSON never contains raw </script> or unescaped <
+        self.assertNotIn("<", m.group(1))
 
     def test_query_cli_smoke(self) -> None:
         proc = subprocess.run(
@@ -572,7 +591,191 @@ class AtlasValidationGatesTest(unittest.TestCase):
                 },
             )
             res_ok = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
-            self.assertTrue(res_ok["ok"], msg=res_ok["errors"])
+            # In strict_topology mode, degree-0 dynamic in dynamic_relations fails
+            self.assertFalse(res_ok["ok"])
+            self.assertTrue(any("isolated dynamic" in e for e in res_ok["errors"]))
+
+            # Connect dynamic via valid dynamic_relations.json (2-dynamic fixture)
+            (formal / "Core" / "Mini2.lean").write_text(
+                "namespace Dao.Core.Mini2\ntheorem ok2 : True := trivial\nend Dao.Core.Mini2\n",
+                encoding="utf-8",
+            )
+            cat = json.loads((atlas / "dynamics_catalog.json").read_text(encoding="utf-8"))
+            cat["total_leaf_modules"] = 2
+            cat["modules"].append("Dao.Core.Mini2")
+            cat["dynamics"].append(
+                {
+                    "id": "D-CORE-002",
+                    "rank": "Core",
+                    "family": "01_unfolding_time",
+                    "title": "迷你二",
+                    "summary": "Second mini dynamic.",
+                    "modules": ["Dao.Core.Mini2"],
+                    "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                    "pillar": "none",
+                    "wall": "none",
+                    "axiom_tier": "zero",
+                }
+            )
+            _write_json(atlas / "dynamics_catalog.json", cat)
+            _write_json(
+                atlas / "edges" / "dynamic_relations.json",
+                {
+                    "schema_version": "wen-atlas-dynrel-v1",
+                    "relations": [
+                        {
+                            "from": "D-CORE-001",
+                            "to": "D-CORE-002",
+                            "type": "composes_with",
+                            "evidence": "lean_import",
+                            "note": "Test relation.",
+                        }
+                    ],
+                },
+            )
+            res_ok2 = atlas_tool.validate_atlas(atlas, formal, strict_topology=True)
+            self.assertTrue(res_ok2["ok"], msg=res_ok2["errors"])
+
+    def test_dynamic_relations_negative_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            _write_json(
+                atlas / "edges" / "dynamic_relations.json",
+                {
+                    "schema_version": "wen-atlas-dynrel-v1",
+                    "relations": [
+                        {
+                            "from": "D-CORE-001",
+                            "to": "D-CORE-001",
+                            "type": "dual_of",
+                            "evidence": "math_dual",
+                            "note": "self loop",
+                        },
+                        {
+                            "from": "D-CORE-001",
+                            "to": "D-CORE-999",
+                            "type": "refines",
+                            "evidence": "lean_refines",
+                            "note": "dangling",
+                        },
+                    ],
+                },
+            )
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertFalse(res["ok"])
+            errs = "\n".join(res["errors"])
+            self.assertIn("self-loop in dynamic_relations", errs)
+            self.assertIn("dangling dynamic_relations 'to' dynamic_id", errs)
+
+    def test_compound_fit_and_combined_precision_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            (formal / "Core" / "Mini2.lean").write_text(
+                "namespace Dao.Core.Mini2\ntheorem ok2 : True := trivial\nend Dao.Core.Mini2\n",
+                encoding="utf-8",
+            )
+            cat = json.loads((atlas / "dynamics_catalog.json").read_text(encoding="utf-8"))
+            cat["total_leaf_modules"] = 2
+            cat["modules"].append("Dao.Core.Mini2")
+            cat["dynamics"].append(
+                {
+                    "id": "D-CORE-002",
+                    "rank": "Core",
+                    "family": "01_unfolding_time",
+                    "title": "组合目标",
+                    "summary": "Covered only by exact_combinator compound.",
+                    "modules": ["Dao.Core.Mini2"],
+                    "lean_anchors": ["Dao.Core.Mini2.ok2"],
+                    "pillar": "none",
+                    "wall": "none",
+                    "axiom_tier": "zero",
+                }
+            )
+            _write_json(atlas / "dynamics_catalog.json", cat)
+            _write_json(
+                atlas / "compounds.json",
+                {
+                    "schema_version": "wen-atlas-compounds-v1",
+                    "compounds": [
+                        {
+                            "form": "分分",
+                            "kind": "reduplication",
+                            "fit": "exact_combinator",
+                            "parts": ["分@fēn@H1"],
+                            "meaning": "Exact combinator test.",
+                            "dynamic_ids": ["D-CORE-002"],
+                        }
+                    ],
+                    "specimens": [],
+                },
+            )
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res["ok"], msg=res["errors"])
+            st = res["stats"]
+            self.assertEqual(st["exact_primitive_dynamics"], 1)
+            self.assertEqual(st["exact_combinator_dynamics"], 1)
+            self.assertEqual(st["combined_exact_dynamics"], 2)
+
+            # Invalid fit rejected
+            cobj = json.loads((atlas / "compounds.json").read_text(encoding="utf-8"))
+            cobj["compounds"][0]["fit"] = "bogus_fit"
+            _write_json(atlas / "compounds.json", cobj)
+            res_bad = atlas_tool.validate_atlas(atlas, formal)
+            self.assertFalse(res_bad["ok"])
+            self.assertTrue(any("invalid fit=" in e for e in res_bad["errors"]))
+
+
+class ResolverTest(unittest.TestCase):
+    def test_check_specimens_and_cli_delegate(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(ATLAS_ROOT / "scripts" / "resolve_wen.py"), "--check-specimens", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+        chk = json.loads(proc.stdout)
+        self.assertTrue(chk["ok"])
+        self.assertEqual(chk["passed"], 15)
+        self.assertEqual(chk["total"], 15)
+
+        proc2 = subprocess.run(
+            [sys.executable, "-B", "-O", str(TOOL), "resolve", "--text", "度以度之", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc2.returncode, 0, msg=proc2.stderr + proc2.stdout)
+        out = json.loads(proc2.stdout)
+        sids = [t.get("sense_id") for t in out["tokens"]]
+        self.assertEqual(sids, ["度@dù@H1", "以@yǐ@H1", "度@duó@H1", "之@zhī@H1#2"])
+
+    def test_polyphonic_compound_and_bare_hazard_disambiguation(self) -> None:
+        data = resolve_wen.load_resolver_data(ATLAS_ROOT)
+        cases = {
+            "闭而无补": ("闭@bì@H1", 0),
+            "象闭可读": ("闭@bì@H4", 1),
+            "应之": ("应@yìng@H1", 0),
+            "应当": ("应@yīng@H2", 0),
+            "藏于藏": ("藏@cáng@H1", 0),
+            "省约与自省": ("省@shěng@H1", 0),
+        }
+        for txt, (expected_sid, idx) in cases.items():
+            res = resolve_wen.resolve_text(txt, data)
+            self.assertEqual(res["tokens"][idx]["sense_id"], expected_sid, msg=f"failed on {txt}")
+
+        # Compound longest-match in 缝五缝
+        r_seam = resolve_wen.resolve_text("缝五缝", data)
+        self.assertEqual(r_seam["tokens"][0]["sense_id"], "缝@féng@H1")
+        self.assertEqual(r_seam["tokens"][1]["kind"], "COMPOUND")
+        self.assertEqual(r_seam["tokens"][1]["surface"], "五缝")
+
+        # Bare polyphonic / hazard glyph triggers AMBIGUOUS_OPEN_LOCUS
+        for bare in ("闭", "度"):
+            rb = resolve_wen.resolve_text(bare, data)
+            self.assertEqual(rb["ambiguous_count"], 1)
+            self.assertEqual(rb["tokens"][0]["kind"], "AMBIGUOUS_OPEN_LOCUS")
+            self.assertEqual(rb["tokens"][0]["status"], "未")
 
 
 if __name__ == "__main__":

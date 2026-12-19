@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 110,
+  "total_leaf_modules": 113,
   "modules": [
     "Dao.Alignment.BrakeReview",
     "Dao.Alignment.CoAlignment",
@@ -27,6 +27,7 @@
     "Dao.Alignment.SovereignGovernanceExec",
     "Dao.Alignment.TR2SplitBridge",
     "Dao.Alignment.TimelyObservation",
+    "Dao.Alignment.UnitFormation",
     "Dao.Alignment.VerdictKernel",
     "Dao.Alignment.VerifiedVerdictWasm",
     "Dao.Alignment.VerifiedVerdictWasmCuts",
@@ -86,12 +87,14 @@
     "Dao.Core.MarginTransfer",
     "Dao.Core.Meta",
     "Dao.Core.NondetSerialSync",
+    "Dao.Core.NumberGenesis",
     "Dao.Core.Observation",
     "Dao.Core.Openness",
     "Dao.Core.OperatorGenesis",
     "Dao.Core.Persistence",
     "Dao.Core.ProbeCycle",
     "Dao.Core.RepairEvidence",
+    "Dao.Core.ScaleObstructions",
     "Dao.Core.ScaleUnit",
     "Dao.Core.SelfReferenceBoundary",
     "Dao.Core.SerialStream",
@@ -4062,6 +4065,105 @@
       ],
       "pillar": "P3",
       "wall": "W4",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-084",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "从理生数与离散商数",
+      "summary": "Operational genesis of counting without presupposing Nat: derives SameUnit from local operational laws via SyncGen/BehEq, splits Lawvere InitialUnfolding from Lfp generation and computable predecessor, maps branching Stock trees across a four-regime quotient dichotomy, and separates independent merge additivity from shared-source deduplicating union.",
+      "modules": [
+        "Dao.Core.NumberGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws",
+        "Dao.Core.NumberGenesis.tagQuestionBreaksSameUnit",
+        "Dao.Core.NumberGenesis.initialImpliesLfpGenerated",
+        "Dao.Core.NumberGenesis.lfpGenSepImpliesUniqueRelRec",
+        "Dao.Core.NumberGenesis.initialOfComputableDecomp",
+        "Dao.Core.NumberGenesis.operationSweepQuotientDichotomy",
+        "Dao.Core.NumberGenesis.sharedSourceBreaksMergeAdditivity",
+        "Dao.Core.NumberGenesis.behEqIffContinuationSame"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-085",
+      "rank": "Core",
+      "family": "03_dissipation_viability",
+      "title": "尺度阻障与伪序反例",
+      "summary": "Obstructions to number, ordered scales, Grothendieck groupification, and commensurable exchange rates: finite cancellative ordered-scale collapse, non-cancellative group-hom collapse, three-way separation of information loss (algebraic, net-balance history, shared-source sum), calibrated linear commensurability iff, cancellation-free 3-comparison refutation, deletion-induced pseudo-commensurability, and integer-wallet order vs exact price gap.",
+      "modules": [
+        "Dao.Core.ScaleObstructions"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ScaleObstructions.nonZeroNonnegCancelOrbitNoRepeat",
+        "Dao.Core.ScaleObstructions.finiteCancellativeOrderedScaleTrivial",
+        "Dao.Core.ScaleObstructions.grothEmbedInjectiveIffEqCancel",
+        "Dao.Core.ScaleObstructions.groupHomCollapsesGrothEq",
+        "Dao.Core.ScaleObstructions.nonCancelGroupHomSplitsScale",
+        "Dao.Core.ScaleObstructions.netBalanceHidesIntermediateFloorBreach",
+        "Dao.Core.ScaleObstructions.sharedSourceSumSplitsSurvival",
+        "Dao.Core.ScaleObstructions.calibratedTradeLinearIff",
+        "Dao.Core.ScaleObstructions.threeComparisonsRefuteAdditiveScale",
+        "Dao.Core.ScaleObstructions.pseudoCommensurabilityDeletionIndistinguishable",
+        "Dao.Core.ScaleObstructions.integerWalletOrderVsExactPriceGap"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-054",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "单元形成与库存投影桥",
+      "summary": "Rank-3 Route B unitization lifecycle: four rival-mechanism counterfactual intervention wall, safe Phase-1 scalar viability under uniform maturity, Phase-2 regime-shift conflict and rewrite impossibility, Phase-3 costly physical probe restoring viability via HandoffPostRecoverable, Phase-4 unrecoverable/floor-breach witnesses, 4-guard GuardedScalar soundness with mutual independence and 独 ⊭, and projection-level Stock convergence bridge.",
+      "modules": [
+        "Dao.Alignment.UnitFormation"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.UnitFormation.fourRivalsAgreeOnUnperturbedTrace",
+        "Dao.Alignment.UnitFormation.phase1SafeUnitizationViable",
+        "Dao.Alignment.UnitFormation.shiftDestroysScalarPolicy",
+        "Dao.Alignment.UnitFormation.scalarRewriteCannotHealUnitSplit",
+        "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability",
+        "Dao.Alignment.UnitFormation.identifiedYetUnrecoverableWitness",
+        "Dao.Alignment.UnitFormation.probeCostBreachesFloorWitness",
+        "Dao.Alignment.UnitFormation.guardedScalarGuidesSafePolicy",
+        "Dao.Alignment.UnitFormation.phase1ScalarSysGuarded",
+        "Dao.Alignment.UnitFormation.unitizationWeightNotEntailed",
+        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+      ],
+      "pillar": "P3",
+      "wall": "W3",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-XMOD-011",
+      "rank": "CrossRank",
+      "family": "03_dissipation_viability",
+      "title": "从理生数与单位形成母律",
+      "summary": "Cross-module mother law unifying operational number genesis, scale/groupification/commensurability obstructions, and guarded unit-formation lifecycles with costly probing across Core and Alignment.",
+      "modules": [
+        "Dao.Core.NumberGenesis",
+        "Dao.Core.ScaleObstructions",
+        "Dao.Alignment.UnitFormation"
+      ],
+      "lean_anchors": [
+        "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws",
+        "Dao.Core.NumberGenesis.operationSweepQuotientDichotomy",
+        "Dao.Core.ScaleObstructions.nonCancelGroupHomSplitsScale",
+        "Dao.Core.ScaleObstructions.calibratedTradeLinearIff",
+        "Dao.Core.ScaleObstructions.pseudoCommensurabilityDeletionIndistinguishable",
+        "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability",
+        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
       "axiom_tier": "zero"
     }
   ]

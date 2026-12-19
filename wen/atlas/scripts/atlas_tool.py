@@ -75,6 +75,18 @@ S2D_FITS = (
     "wall_marker",
 )
 COMPOUND_KINDS = ("ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pair")
+COMPOUND_FITS = ("exact_combinator", "partial_facet", "structural_analogy", "counter_regime")
+DYNREL_TYPES = (
+    "refines",
+    "instantiates",
+    "lifts_to",
+    "dual_of",
+    "obstructs",
+    "composes_with",
+    "counter_regime_of",
+)
+DYNREL_EVIDENCES = ("lean_refines", "lean_import", "xmod_spine", "math_dual")
+WASM_BINARY_DYNAMICS = frozenset({"D-ALN-029", "D-ALN-030", "D-ALN-031", "D-ALN-032", "D-ALN-033"})
 MODULE_RANKS = ("Core", "Analysis", "Learning", "Alignment")
 RANKS = ("Core", "Analysis", "Learning", "Alignment", "CrossRank")
 RANK_PREFIX = {
@@ -271,6 +283,8 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
     intra_data = _load_json(atlas_root / "edges" / "intra_glyph.json", errors)
     inter_data = _load_json(atlas_root / "edges" / "inter_glyph.json", errors)
     s2d_data = _load_json(atlas_root / "edges" / "sense_to_dynamic.json", errors)
+    dynrel_path = atlas_root / "edges" / "dynamic_relations.json"
+    dynrel_data = _load_json(dynrel_path, errors) if dynrel_path.exists() else None
 
     glyph_shards: list[tuple[str, Any]] = []
     glyphs_dir = atlas_root / "glyphs"
@@ -296,6 +310,11 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
     if isinstance(s2d_data, dict) and isinstance(s2d_data.get("mappings"), list):
         for m in s2d_data["mappings"]:
             s2d_mappings.append(("edges/sense_to_dynamic.json", m))
+
+    dynrel_edges: list[tuple[str, Any]] = []
+    if isinstance(dynrel_data, dict) and isinstance(dynrel_data.get("relations"), list):
+        for r in dynrel_data["relations"]:
+            dynrel_edges.append(("edges/dynamic_relations.json", r))
 
     shard_files_loaded: list[str] = []
     if include_shards and (atlas_root / "edges").is_dir():
@@ -327,9 +346,11 @@ def load_atlas(atlas_root: Path, include_shards: bool = False) -> dict[str, Any]
         "intra_data": intra_data,
         "inter_data": inter_data,
         "s2d_data": s2d_data,
+        "dynrel_data": dynrel_data,
         "intra_edges": intra_edges,
         "inter_edges": inter_edges,
         "s2d_mappings": s2d_mappings,
+        "dynrel_edges": dynrel_edges,
         "compounds_data": compounds_data,
         "shard_files_loaded": shard_files_loaded,
     }
@@ -855,7 +876,7 @@ def validate_atlas(
             _check_keys(
                 c,
                 {"form", "kind", "parts", "meaning", "dynamic_ids"},
-                {"form", "kind", "parts", "meaning", "contrast_with", "dynamic_ids"},
+                {"form", "kind", "fit", "parts", "meaning", "contrast_with", "dynamic_ids"},
                 ctx,
                 errors,
             )
@@ -863,6 +884,8 @@ def validate_atlas(
                 errors.append(f"{ctx}: empty form")
             if c.get("kind") not in COMPOUND_KINDS:
                 errors.append(f"{ctx}: invalid kind={c.get('kind')!r}")
+            if "fit" in c and c["fit"] not in COMPOUND_FITS:
+                errors.append(f"{ctx}: invalid fit={c.get('fit')!r}")
             for p in c.get("parts", []):
                 if p not in senses_by_id:
                     errors.append(f"{ctx}: dangling compound part sense_id: {p!r}")
@@ -904,6 +927,68 @@ def validate_atlas(
                 else:
                     errors.append(f"{ctx}: specimen Lean anchor not found in formal/Dao: {a}")
             specimens_list.append(sp)
+
+    # 6b. Validate edges/dynamic_relations.json
+    valid_dynrels: list[dict[str, Any]] = []
+    dynrel_by_from: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    dynrel_by_to: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    seen_dynrels: set[tuple[str, str, str]] = set()
+    dynrel_deg: Counter[str] = Counter()
+    dynrel_data = data.get("dynrel_data")
+    if isinstance(dynrel_data, dict):
+        _check_keys(
+            dynrel_data,
+            {"schema_version", "relations"},
+            {"schema_version", "relations"},
+            "edges/dynamic_relations.json",
+            errors,
+        )
+        if dynrel_data.get("schema_version") != "wen-atlas-dynrel-v1":
+            errors.append(
+                f"edges/dynamic_relations.json: bad schema_version={dynrel_data.get('schema_version')!r}"
+            )
+    elif dynrel_data is not None:
+        errors.append("edges/dynamic_relations.json: must be object")
+
+    for idx, (src_file, r) in enumerate(data.get("dynrel_edges", [])):
+        ctx = f"{src_file}[{idx}]"
+        if not isinstance(r, dict):
+            errors.append(f"{ctx}: must be object")
+            continue
+        _check_keys(
+            r,
+            {"from", "to", "type", "evidence", "note"},
+            {"from", "to", "type", "evidence", "note"},
+            ctx,
+            errors,
+        )
+        fr, to, rt, ev = r.get("from"), r.get("to"), r.get("type"), r.get("evidence")
+        if fr not in dynamics_by_id:
+            errors.append(f"{ctx}: dangling dynamic_relations 'from' dynamic_id: {fr!r}")
+        if to not in dynamics_by_id:
+            errors.append(f"{ctx}: dangling dynamic_relations 'to' dynamic_id: {to!r}")
+        if isinstance(fr, str) and fr == to:
+            errors.append(f"{ctx}: self-loop in dynamic_relations: {fr}")
+        if rt not in DYNREL_TYPES:
+            errors.append(f"{ctx}: invalid dynamic_relations type={rt!r}")
+        if ev not in DYNREL_EVIDENCES:
+            errors.append(f"{ctx}: invalid dynamic_relations evidence={ev!r}")
+        if not _nonempty_str(r.get("note")):
+            errors.append(f"{ctx}: empty note")
+        if isinstance(fr, str) and isinstance(to, str) and isinstance(rt, str):
+            key = (fr, to, rt)
+            if key in seen_dynrels:
+                errors.append(f"{ctx}: duplicate dynamic_relations triple ({fr}, {to}, {rt})")
+            else:
+                seen_dynrels.add(key)
+        valid_dynrels.append(r)
+        if fr in dynamics_by_id and to in dynamics_by_id and fr != to:
+            dynrel_by_from[fr].append(r)
+            dynrel_by_to[to].append(r)
+            dynrel_deg[fr] += 1
+            dynrel_deg[to] += 1
+
+    isolated_dynamics = sorted(did for did in dynamics_by_id if dynrel_deg[did] == 0)
 
     # 7. Intra-glyph pair classification
     pairs = classify_intra_glyph_pairs(glyphs, valid_intra_edges, s2d_by_sense)
@@ -968,9 +1053,29 @@ def validate_atlas(
             errors.append(
                 f"strict-topology: specimen {spid} contains non-atlas CJK char(s) outside 「…」: {miss}"
             )
+        if isolated_dynamics:
+            errors.append(
+                f"strict-topology: {len(isolated_dynamics)} isolated dynamic(s) with degree 0 in dynamic_relations.json: {isolated_dynamics}"
+            )
 
     # Stats
     mapped_dynamics = {m["dynamic_id"] for m in valid_s2d if m.get("dynamic_id") in dynamics_by_id}
+    exact_sense_dynamics = {
+        m["dynamic_id"] for m in valid_s2d
+        if m.get("dynamic_id") in dynamics_by_id and m.get("fit") == "exact_primitive"
+    }
+    exact_compound_dynamics = {
+        did for c in compounds_list
+        if c.get("fit") == "exact_combinator"
+        for did in c.get("dynamic_ids", [])
+        if did in dynamics_by_id
+    }
+    combined_exact_dynamics = exact_sense_dynamics | exact_compound_dynamics
+    non_wasm_dynamics = {did for did in dynamics_by_id if did not in WASM_BINARY_DYNAMICS}
+    combined_exact_non_wasm = combined_exact_dynamics & non_wasm_dynamics
+    dynrel_by_type = Counter(r.get("type", "") for r in valid_dynrels)
+    dynrel_by_evidence = Counter(r.get("evidence", "") for r in valid_dynrels)
+    compound_fit_counts = Counter(c.get("fit", "unspecified") for c in compounds_list)
     rank_counts = Counter(d["rank"] for d in dynamics_by_id.values())
     rank_mapped_counts = Counter(dynamics_by_id[did]["rank"] for did in mapped_dynamics)
     era_counts = Counter(s["era"] for s in senses_by_id.values())
@@ -986,6 +1091,17 @@ def validate_atlas(
         "mapped_dynamics": len(mapped_dynamics),
         "mapped_dynamics_by_rank": {r: rank_mapped_counts.get(r, 0) for r in RANKS},
         "unmapped_dynamics": len(dynamics_by_id) - len(mapped_dynamics),
+        "non_wasm_dynamics": len(non_wasm_dynamics),
+        "exact_primitive_dynamics": len(exact_sense_dynamics),
+        "exact_combinator_dynamics": len(exact_compound_dynamics),
+        "combined_exact_dynamics": len(combined_exact_dynamics),
+        "combined_exact_non_wasm": len(combined_exact_non_wasm),
+        "dynamic_relations": len(valid_dynrels),
+        "dynamic_relations_by_type": {t: dynrel_by_type.get(t, 0) for t in DYNREL_TYPES},
+        "dynamic_relations_by_evidence": {e: dynrel_by_evidence.get(e, 0) for e in DYNREL_EVIDENCES},
+        "isolated_dynamics": len(isolated_dynamics),
+        "isolated_dynamics_ids": isolated_dynamics,
+        "compound_fits": {k: compound_fit_counts.get(k, 0) for k in (*COMPOUND_FITS, "unspecified")},
         "live_leaf_modules": len(live_mods),
         "covered_leaf_modules": len(cat_covered_mods),
         "anchors_checked": anchors_checked,
@@ -1035,6 +1151,9 @@ def validate_atlas(
         "s2d_mappings": valid_s2d,
         "s2d_by_sense": dict(s2d_by_sense),
         "s2d_by_dynamic": dict(s2d_by_dynamic),
+        "dynamic_relations": valid_dynrels,
+        "dynrel_by_from": dict(dynrel_by_from),
+        "dynrel_by_to": dict(dynrel_by_to),
         "compounds": compounds_list,
         "specimens": specimens_list,
         "pairs": pairs,
@@ -1059,7 +1178,14 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         f"- Dynamics catalog entries: **{st['dynamics']}** (mapped: **{st['mapped_dynamics']}**, `unmapped_yet`: **{st['unmapped_dynamics']}**)",
         f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
         f"- Glyphs: **{st['glyphs']}** | Senses: **{st['senses']}** | Compounds: **{st['compounds']}** | Specimens: **{st['specimens']}**",
-        f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**",
+        f"- Edges: intra **{st['intra_edges']}**, inter **{st['inter_edges']}**, sense→dynamic **{st['sense_to_dynamic']}**, dynamic_relations **{st['dynamic_relations']}** (isolated dynamics: **{st['isolated_dynamics']}**)",
+        f"- **Combined Precision Coverage**: **{st['combined_exact_dynamics']}/{st['dynamics']}** total (**{st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']}** non-Wasm) — `exact_primitive` senses: **{st['exact_primitive_dynamics']}**, `exact_combinator` compounds: **{st['exact_combinator_dynamics']}**",
+        "",
+        "## Dynamic Relations Graph (`dynamic_relations.json`)",
+        "",
+        f"- Total edges: **{st['dynamic_relations']}** | Isolated dynamics (degree 0): **{st['isolated_dynamics']}**",
+        "- By type: " + ", ".join(f"`{t}` **{st['dynamic_relations_by_type'][t]}**" for t in DYNREL_TYPES),
+        "- By evidence: " + ", ".join(f"`{e}` **{st['dynamic_relations_by_evidence'][e]}**" for e in DYNREL_EVIDENCES),
         "",
         "## Coverage by Rank",
         "",
@@ -1214,7 +1340,7 @@ def _safe_json_for_script(obj: Any) -> str:
 
 
 def render_html_explorer(res: dict[str, Any]) -> str:
-    """Render single-file 100% offline 5-tab HTML explorer (zero external URLs)."""
+    """Render single-file 100% offline 6-tab HTML explorer (zero external URLs)."""
     pairs_red = sorted(res["pairs"]["red"], key=lambda x: (x["char"], x["s1"], x["s2"]))
     pairs_yellow = sorted(res["pairs"]["yellow"], key=lambda x: (x["char"], x["s1"], x["s2"]))
     payload = {
@@ -1225,6 +1351,7 @@ def render_html_explorer(res: dict[str, Any]) -> str:
         "intra_edges": sorted(res["intra_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
         "inter_edges": sorted(res["inter_edges"], key=lambda e: (e["from"], e["to"], e["type"])),
         "s2d": sorted(res["s2d_mappings"], key=lambda m: (m["sense_id"], m["dynamic_id"], m["fit"])),
+        "dynamic_relations": sorted(res["dynamic_relations"], key=lambda r: (r["from"], r["to"], r["type"])),
         "compounds": sorted(res["compounds"], key=lambda c: c["form"]),
         "specimens": sorted(res["specimens"], key=lambda sp: sp["id"]),
         "pairs_red": pairs_red,
@@ -1381,10 +1508,11 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 </header>
 <nav class="tabs" role="tablist">
   <button id="tab-glyphs" class="active" type="button" data-tab="glyphs">字谱视图</button>
-  <button id="tab-dynamics" type="button" data-tab="dynamics">道核反查</button>
+  <button id="tab-dynamics" type="button" data-tab="dynamics">道核与动力学关系</button>
   <button id="tab-polyphony" type="button" data-tab="polyphony">多音破音专列</button>
   <button id="tab-hazards" type="button" data-tab="hazards">跨代混用红线</button>
   <button id="tab-compounds" type="button" data-tab="compounds">复合与文言范例</button>
+  <button id="tab-resolver" type="button" data-tab="resolver">文句试解</button>
 </nav>
 <main>
   <div class="stats-bar" id="stats-bar"></div>
@@ -1472,6 +1600,17 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     <div class="section-title">文言范例 (Specimens)</div>
     <div class="card-grid" id="specimen-grid"></div>
   </section>
+
+  <section id="view-resolver" class="hidden">
+    <div class="filters" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="r-input" type="text" style="flex:1;min-width:260px" placeholder="输入文句试解（如：闭而无补 / 度以度之 / 象闭可读）...">
+        <button id="r-run" type="button" class="chip-btn" style="padding:6px 14px;font-size:13px;border-color:var(--accent);background:var(--accent-soft)">解析</button>
+      </div>
+      <div id="r-presets" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"></div>
+    </div>
+    <div id="r-output"></div>
+  </section>
 </main>
 
 <script id="atlas-data" type="application/json">{embedded}</script>
@@ -1508,6 +1647,34 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     }}
   }}
   const ALL_MODULES = Array.from(new Set(DATA.dynamics.flatMap(d => d.modules))).sort();
+  const DYNREL_OUT = new Map();
+  const DYNREL_IN = new Map();
+  for (const r of (DATA.dynamic_relations || [])) {{
+    if (!DYNREL_OUT.has(r.from)) DYNREL_OUT.set(r.from, []);
+    DYNREL_OUT.get(r.from).push(r);
+    if (!DYNREL_IN.has(r.to)) DYNREL_IN.set(r.to, []);
+    DYNREL_IN.get(r.to).push(r);
+  }}
+  const COMP_BY_DYN = new Map();
+  const COMP_BY_FORM = new Map();
+  let MAX_COMP_LEN = 0;
+  for (const c of DATA.compounds) {{
+    if (!COMP_BY_FORM.has(c.form)) COMP_BY_FORM.set(c.form, c);
+    if (c.form.length > MAX_COMP_LEN) MAX_COMP_LEN = c.form.length;
+    for (const did of (c.dynamic_ids || [])) {{
+      if (!COMP_BY_DYN.has(did)) COMP_BY_DYN.set(did, []);
+      COMP_BY_DYN.get(did).push(c);
+    }}
+  }}
+  const HAZARDS_BY_CHAR = new Map();
+  for (const e of DATA.intra_edges) {{
+    if (e.type !== "conflation_hazard") continue;
+    const ch = SENSE_TO_CHAR.get(e.from) || SENSE_TO_CHAR.get(e.to);
+    if (ch) {{
+      if (!HAZARDS_BY_CHAR.has(ch)) HAZARDS_BY_CHAR.set(ch, []);
+      HAZARDS_BY_CHAR.get(ch).push(e);
+    }}
+  }}
 
   function esc(v) {{
     return String(v == null ? "" : v)
@@ -1524,7 +1691,8 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     ["义项", st.senses],
     ["道核理势", st.dynamics],
     ["CrossRank", st.dynamics_by_rank.CrossRank || 0],
-    ["已映理势", st.mapped_dynamics],
+    ["动力边", st.dynamic_relations || 0],
+    ["精确覆盖", `${{st.combined_exact_non_wasm || 0}}/${{st.non_wasm_dynamics || st.dynamics}}`],
     ["unmapped_yet", st.unmapped_dynamics],
     ["混用风险", st.hazards],
     ["GREEN/YELLOW/RED", `${{st.pairs_green}}/${{st.pairs_yellow}}/${{st.pairs_red}}`]
@@ -1575,7 +1743,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   let selectedDyn = DATA.dynamics.length ? DATA.dynamics[0].id : null;
 
   // Tabs
-  const TAB_NAMES = ["glyphs", "dynamics", "polyphony", "hazards", "compounds"];
+  const TAB_NAMES = ["glyphs", "dynamics", "polyphony", "hazards", "compounds", "resolver"];
   function showTab(which) {{
     for (const name of TAB_NAMES) {{
       document.getElementById("tab-" + name).classList.toggle("active", name === which);
@@ -1858,6 +2026,55 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       `<div class="edge-item"><b>${{esc(sp.id)}} · ${{esc(sp.title)}}</b><div>「${{esc(sp.text)}}」</div><div class="meta-line" style="margin:2px 0 0">${{esc(sp.note)}}</div></div>`
     ).join("") : "";
 
+    const outRels = DYNREL_OUT.get(d.id) || [];
+    const inRels = DYNREL_IN.get(d.id) || [];
+    const compHere = COMP_BY_DYN.get(d.id) || [];
+    const compDynHtml = compHere.length ? `<div class="section-title">关联复合词 (${{compHere.length}})</div>` + compHere.map(c =>
+      `<div class="edge-item"><b>${{esc(c.form)}}</b> <span class="badge">${{esc(c.kind)}}</span>${{c.fit ? ` <span class="badge ${{c.fit === "exact_combinator" ? "zero" : "yellow"}}">${{esc(c.fit)}}</span>` : ""}} — ${{esc(c.meaning)}}</div>`
+    ).join("") : "";
+
+    function buildDynRelSvg(centerId, outs, ins) {{
+      const nodes = [];
+      const seenN = new Set();
+      for (const r of outs) {{
+        if (!seenN.has("OUT:" + r.to)) {{ seenN.add("OUT:" + r.to); nodes.push({{ id: r.to, dir: "out", type: r.type }}); }}
+      }}
+      for (const r of ins) {{
+        if (!seenN.has("IN:" + r.from)) {{ seenN.add("IN:" + r.from); nodes.push({{ id: r.from, dir: "in", type: r.type }}); }}
+      }}
+      const capped = nodes.slice(0, 12);
+      if (!capped.length) return `<div class="meta-line">暂无 dynamic_relations 边。</div>`;
+      const cx = 310, cy = 135, rx = 215, ry = 95;
+      let lines = "", gs = "";
+      capped.forEach((n, idx) => {{
+        const ang = (2 * Math.PI * idx) / capped.length - Math.PI / 2;
+        const x = Math.round(cx + rx * Math.cos(ang));
+        const y = Math.round(cy + ry * Math.sin(ang));
+        const stroke = n.dir === "out" ? "#d4a359" : "#6ba583";
+        const arrow = n.dir === "out" ? `→ ${{n.type}}` : `← ${{n.type}}`;
+        lines += `<line x1="${{cx}}" y1="${{cy}}" x2="${{x}}" y2="${{y}}" stroke="${{stroke}}" stroke-opacity="0.6" stroke-width="1.5"/>`;
+        lines += `<text x="${{Math.round((cx+x)/2)}}" y="${{Math.round((cy+y)/2)-3}}" text-anchor="middle" class="node-sub">${{esc(arrow)}}</text>`;
+        gs += `<g class="dyn-svg-node" data-dyn="${{esc(n.id)}}" style="cursor:pointer">
+          <rect x="${{x-58}}" y="${{y-15}}" width="116" height="30" rx="6" fill="#24211d" stroke="${{stroke}}" stroke-width="1.2"/>
+          <text x="${{x}}" y="${{y+4}}" text-anchor="middle" class="node-label">${{esc(n.id)}}</text>
+        </g>`;
+      }});
+      return `<div class="graph-box"><svg class="graph" viewBox="0 0 620 270">${{lines}}${{gs}}
+        <g><rect x="${{cx-66}}" y="${{cy-20}}" width="132" height="40" rx="8" fill="#1b1916" stroke="#d4a359" stroke-width="2"/>
+        <text x="${{cx}}" y="${{cy+5}}" text-anchor="middle" style="font-family:var(--mono);font-size:13px;fill:#ece6dc">${{esc(centerId)}}</text></g>
+      </svg></div>`;
+    }}
+
+    const relOutHtml = outRels.map(r =>
+      `<div class="edge-item"><span class="badge yellow">${{esc(r.type)}} →</span> <button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(r.to)}}">${{esc(r.to)}}</button> <span class="badge">${{esc(r.evidence)}}</span> — ${{esc(r.note)}}</div>`
+    ).join("");
+    const relInHtml = inRels.map(r =>
+      `<div class="edge-item"><span class="badge zero">← ${{esc(r.type)}}</span> <button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(r.from)}}">${{esc(r.from)}}</button> <span class="badge">${{esc(r.evidence)}}</span> — ${{esc(r.note)}}</div>`
+    ).join("");
+    const relSection = `<div class="section-title">动力学关系图谱 (上游 ${{inRels.length}} / 下游 ${{outRels.length}})</div>
+      ${{buildDynRelSvg(d.id, outRels, inRels)}}
+      ${{relOutHtml || relInHtml ? `<div style="margin-top:8px">${{relOutHtml}}${{relInHtml}}</div>` : ""}}`;
+
     const rkCls = d.rank === "CrossRank" ? "crossrank" : "";
     el.innerHTML = `
       <div class="dyn-card">
@@ -1865,15 +2082,20 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         <div class="meta-line">Rank: ${{esc(d.rank)}} · Family: ${{esc(d.family)}} · Pillar: ${{esc(d.pillar)}} · Wall: ${{esc(d.wall)}} · Axiom: ${{esc(d.axiom_tier)}}</div>
         <div>${{esc(d.summary)}}</div>
       </div>
+      ${{relSection}}
       <div class="section-title">Lean 模块 (${{d.modules.length}}) — 点击按模块筛选</div>
       <div class="anchor-list">${{d.modules.map(m => `<a href="#" class="badge mod-jump" data-mod="${{esc(m)}}"><code>${{esc(m)}}</code></a>`).join(" ")}}</div>
       <div class="section-title">已验证 Lean 锚点 (${{d.lean_anchors.length}})</div>
       <div class="anchor-list">${{d.lean_anchors.map(a => `<div class="edge-item"><code>${{esc(a)}}</code></div>`).join("")}}</div>
       <div class="section-title">映射义项 (${{mappings.length}})</div>
       ${{mappedHtml}}
+      ${{compDynHtml}}
       ${{specHtml}}
     `;
     bindJumps(el);
+    el.querySelectorAll(".dyn-svg-node").forEach(node => {{
+      node.addEventListener("click", () => jumpToDyn(node.getAttribute("data-dyn")));
+    }});
   }}
 
   // ---- Tab 3: Polyphony & Shifts ----
@@ -2036,8 +2258,9 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       const dynChips = c.dynamic_ids.map(did =>
         `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(did)}}">${{esc(did)}}</button>`
       ).join("");
+      const fitBadge = c.fit ? `<span class="badge ${{c.fit === "exact_combinator" ? "zero" : (c.fit === "counter_regime" ? "red" : "yellow")}}">${{esc(c.fit)}}</span>` : "";
       return `<div class="atlas-card">
-        <h3><span>${{esc(c.form)}}</span><span class="badge">${{esc(c.kind)}}</span></h3>
+        <h3><span>${{esc(c.form)}}</span><span>${{fitBadge}}<span class="badge">${{esc(c.kind)}}</span></span></h3>
         <div>${{esc(c.meaning)}}</div>
         ${{c.contrast_with ? `<div class="meta-line" style="margin:4px 0 6px">对照：${{esc(c.contrast_with)}}</div>` : ""}}
         <div style="margin-top:6px">${{partChips}}</div>
@@ -2092,6 +2315,197 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     document.getElementById(id).addEventListener("change", renderCompounds);
   }});
 
+  // ---- Tab 6: Interactive Resolver (mirrors resolve_wen.py) ----
+  const R_NUMERALS = new Set(Array.from("一二三四五六七八九十百千万零"));
+  const R_BREAKS = new Set(Array.from("，。；：？！（）()《》"));
+  const R_PUNCT = /^[，。；：、？！（）\(\)\[\]《》〈〉·—\-–\/\\|,\.;:\?!\s]+$/;
+  const R_VERBAL = new Set(["step_op", "intervention_op", "obs_op"]);
+  const R_NOUN = new Set(["carrier", "scale", "scope", "meta"]);
+  const R_ERA_PREF = {{ H1: 0, H4: 1, H2: 2, H3: 3, H0: 4 }};
+  const R_STR_PREF = {{ S1: 0, S2: 1, Fa: 2, S3: 3, U: 4 }};
+  const R_ST_PREF = {{ mapped: 0, candidate: 1, collision_flagged: 2, historical_only: 3 }};
+
+  function rCands(g) {{
+    const nonH0 = g.senses.filter(s => s.era !== "H0");
+    return nonH0.length ? nonH0 : g.senses;
+  }}
+  function rDefault(senses) {{
+    return senses.slice().sort((a, b) =>
+      (R_ST_PREF[a.status] ?? 9) - (R_ST_PREF[b.status] ?? 9) ||
+      (R_STR_PREF[a.stratum] ?? 9) - (R_STR_PREF[b.stratum] ?? 9) ||
+      (R_ERA_PREF[a.era] ?? 9) - (R_ERA_PREF[b.era] ?? 9) ||
+      a.id.localeCompare(b.id)
+    )[0];
+  }}
+  function rDisambig(ch, text, pos) {{
+    const g = GLYPH_MAP.get(ch);
+    const cands = rCands(g);
+    const left = (pos > 0 && !R_BREAKS.has(text[pos - 1])) ? text[pos - 1] : "";
+    const right = (pos + 1 < text.length && !R_BREAKS.has(text[pos + 1])) ? text[pos + 1] : "";
+    const pick = (sid, note) => {{ const s = SENSE_MAP.get(sid); return s ? {{ s, rule: true, note }} : null; }};
+    if (ch === "闭") {{
+      if (left === "象" || "集合包可".includes(right) && right) {{ const h = pick("闭@bì@H4", "象/可/集 → 数学闭合 (H4 pred)"); if (h) return h; }}
+      if ("而门关之塞".includes(right) && right || text.slice(pos, pos + 4).includes("无补")) {{ const h = pick("闭@bì@H1", "闭而无补/闭门 → H1 断绝补给"); if (h) return h; }}
+    }}
+    if (ch === "象" && right === "闭") {{ const h = pick("象@xiàng@H4", "象闭 → 数学之像 (H4 carrier)"); if (h) return h; }}
+    if (ch === "度") {{
+      if (left === "以" || ("之其彼".includes(right) && right)) {{ const h = pick("度@duó@H1", "以/之语境 → duó 揣度估量"); if (h) return h; }}
+      if (("以量衡支守".includes(right) && right) || ("有无守其一尺".includes(left) && left)) {{ const h = pick("度@dù@H1", "量度名词 → dù 尺度底线"); if (h) return h; }}
+    }}
+    if (ch === "分") {{
+      if (("其守安名本之".includes(left) && left) || ("度定".includes(right) && right)) {{ const h = pick("分@fèn@H1", "其/守/名后 → fèn 分量配额"); if (h) return h; }}
+      if (("其异别析离之".includes(right) && right) || ("相明欲".includes(left) && left)) {{ const h = pick("分@fēn@H1", "动宾语境 → fēn 剖分分辨"); if (h) return h; }}
+    }}
+    if (ch === "应") {{
+      if ("当须必".includes(right) && right) {{ const h = pick("应@yīng@H2", "应当 → yīng 规范应当 (S3, 独⊭)"); if (h) return h; }}
+      if (("之变答验声".includes(right) && right) || ("相感所回".includes(left) && left)) {{ const h = pick("应@yìng@H1", "应之/响应 → yìng 因果回应"); if (h) return h; }}
+    }}
+    if (ch === "当") {{
+      if (left === "应") {{ const h = pick("当@dāng@H3", "应当 → dāng 规范当然 (S3, 独⊭)"); if (h) return h; }}
+      if (right === "且" || text.slice(pos, pos + 4) === "当且仅当") {{ const h = pick("当@dāng@H4", "当且仅当 → dāng IFF"); if (h) return h; }}
+      if ("不适恰妥".includes(left) && left) {{ const h = pick("当@dàng@H2", "评价语境 → dàng 恰当"); if (h) return h; }}
+    }}
+    if (ch === "藏") {{
+      if ("于之宝府库其".includes(left) && left) {{ const h = pick("藏@zàng@H1", "于后名词 → zàng 府库仓藏"); if (h) return h; }}
+      if ("于之迹隐诸匿".includes(right) && right) {{ const h = pick("藏@cáng@H1", "动词用法 → cáng 隐匿收匿"); if (h) return h; }}
+    }}
+    if (ch === "缝") {{
+      if (R_NUMERALS.has(right) || ("补合缀".includes(right) && right && !R_NUMERALS.has(left))) {{ const h = pick("缝@féng@H1", "量词前动词 → féng 缝缀粘合"); if (h) return h; }}
+      if (R_NUMERALS.has(left) || ("一五单其之".includes(left) && left)) {{ const h = pick("缝@fèng@H4", "数词后 → fèng 接口缝"); if (h) return h; }}
+    }}
+    if (ch === "省") {{
+      if (("自三反内".includes(left) && left) || ("身察".includes(right) && right)) {{ const h = pick("省@xǐng@H1", "自省/三省 → xǐng 反思察省"); if (h) return h; }}
+      if ("约文略刑费减".includes(right) && right) {{ const h = pick("省@shěng@H1", "省约/省文 → shěng 减省压缩"); if (h) return h; }}
+    }}
+    if (ch === "之") {{
+      if (!right || "而则故于".includes(right)) {{ const h = pick("之@zhī@H1#2", "句末/连词前 → 宾格代词之"); if (h) return h; }}
+      if (GLYPH_MAP.has(left)) {{
+        const ls = rCands(GLYPH_MAP.get(left)).map(x => x.slot);
+        if (ls.some(x => R_VERBAL.has(x)) && !ls.some(x => R_NOUN.has(x))) {{ const h = pick("之@zhī@H1#2", "动后 → 宾格代词之"); if (h) return h; }}
+      }}
+      const h = pick("之@zhī@H1#1", "领属/字段投影之"); if (h) return h;
+    }}
+    if (ch === "而") {{
+      if (text.slice(pos, pos + 3).includes("不") || text.slice(pos, pos + 3).includes("无") || text.slice(Math.max(0, pos - 2), pos).includes("异")) {{
+        const h = pick("而@ér@H1#2", "转折连词 (yet/but)"); if (h) return h;
+      }}
+      const h = pick("而@ér@H1#1", "顺承连词 (Seq-AND)"); if (h) return h;
+    }}
+    if (ch === "自" && GLYPH_MAP.has(right) && rCands(GLYPH_MAP.get(right)).some(x => R_VERBAL.has(x.slot))) {{
+      const h = pick("自@zì@H1#1", "动前反身 (自-X)"); if (h) return h;
+    }}
+    if (ch === "与") {{
+      if (("政事之谋纠".includes(right) && right) || ("参共不".includes(left) && left)) {{ const h = pick("与@yù@H1", "参与义 → yù"); if (h) return h; }}
+      if (left && right) {{ const h = pick("与@yǔ@H1", "并列连词 → yǔ"); if (h) return h; }}
+    }}
+    if (ch === "读" && left === "可") {{ const h = pick("读@dú@H4", "可读 → readout (H4)"); if (h) return h; }}
+    return {{ s: rDefault(cands), rule: false, note: "默认最高优先 S1 义项" }};
+  }}
+
+  function resolveTextJs(text) {{
+    const tokens = [], dynSet = new Set(), warns = [];
+    let i = 0;
+    while (i < text.length) {{
+      const ch = text[i];
+      if (ch === "「") {{
+        const close = text.indexOf("」", i + 1);
+        if (close !== -1) {{
+          tokens.push({{ kind: "DOMAIN_TERM", surface: text.slice(i, close + 1) }});
+          i = close + 1; continue;
+        }}
+      }}
+      if (R_PUNCT.test(ch)) {{ i++; continue; }}
+      let comp = null;
+      for (let len = Math.min(MAX_COMP_LEN, text.length - i); len >= 2; len--) {{
+        const sub = text.slice(i, i + len);
+        if (sub.includes("「") || sub.includes("」")) continue;
+        if (COMP_BY_FORM.has(sub)) {{ comp = COMP_BY_FORM.get(sub); break; }}
+      }}
+      if (comp) {{
+        (comp.dynamic_ids || []).forEach(d => dynSet.add(d));
+        tokens.push({{ kind: "COMPOUND", surface: comp.form, comp }});
+        i += comp.form.length; continue;
+      }}
+      if (R_NUMERALS.has(ch)) {{ tokens.push({{ kind: "NUMERAL", surface: ch }}); i++; continue; }}
+      if (GLYPH_MAP.has(ch)) {{
+        const g = GLYPH_MAP.get(ch);
+        const {{ s, rule, note }} = rDisambig(ch, text, i);
+        const left = (i > 0 && !R_BREAKS.has(text[i - 1])) ? text[i - 1] : "";
+        const right = (i + 1 < text.length && !R_BREAKS.has(text[i + 1])) ? text[i + 1] : "";
+        const hz = HAZARDS_BY_CHAR.get(ch) || [];
+        const cands = rCands(g);
+        const strata = new Set(cands.map(x => x.stratum));
+        const hasRed = cands.some(x => x.status === "collision_flagged");
+        const isBare = !left && !right;
+        const reasons = [];
+        if (!rule && isBare) {{
+          if (g.readings.length > 1) reasons.push(`裸露多音字 (${{g.readings.join("/")}})`);
+          if (hz.length) reasons.push(`含 ${{hz.length}} 条 conflation_hazard`);
+          if (strata.size > 1 && (strata.has("S3") || strata.has("U"))) reasons.push(`跨层阶混用 (${{Array.from(strata).sort().join("/")}})`);
+          if (hasRed) reasons.push("含 collision_flagged 义项");
+        }}
+        const dids = Array.from(new Set((S2D_BY_SENSE.get(s.id) || []).map(m => m.dynamic_id))).sort();
+        dids.forEach(d => dynSet.add(d));
+        if (reasons.length) {{
+          warns.push({{ kind: "AMBIGUOUS_OPEN_LOCUS", ch, msg: reasons.join("；"), cands: cands.map(x => x.id) }});
+          tokens.push({{ kind: "AMBIGUOUS_OPEN_LOCUS", surface: ch, s, dids, note: reasons.join("；"), cands: cands.map(x => x.id) }});
+        }} else {{
+          if (s.stratum === "S3" || s.stratum === "U" || s.status === "collision_flagged") {{
+            warns.push({{ kind: "WATCH", ch, msg: `${{s.id}} (${{s.stratum}}/${{s.status}}) 需核验四壁边界`, cands: [] }});
+          }}
+          tokens.push({{ kind: "SENSE", surface: ch, s, dids, note }});
+        }}
+        i++; continue;
+      }}
+      tokens.push({{ kind: "UNMAPPED_CHAR", surface: ch }});
+      i++;
+    }}
+    return {{ tokens, warns, dynamics: Array.from(dynSet).sort() }};
+  }}
+
+  const ADV_PRESETS = ["闭而无补", "象闭可读", "度以度之", "分其分", "应之", "应当", "藏于藏", "缝五缝", "省约与自省", "闭"];
+  const rPresetsEl = document.getElementById("r-presets");
+  rPresetsEl.innerHTML = `<span class="meta-line" style="margin:0 4px 0 0">对抗示例:</span>` +
+    ADV_PRESETS.map(p => `<button type="button" class="chip-btn r-preset" data-text="${{esc(p)}}">${{esc(p)}}</button>`).join("") +
+    `<span class="meta-line" style="margin:0 4px 0 8px">范例:</span>` +
+    DATA.specimens.map(sp => `<button type="button" class="chip-btn r-preset" data-text="${{esc(sp.text)}}">${{esc(sp.id)}}</button>`).join("");
+
+  function runResolver() {{
+    const txt = document.getElementById("r-input").value.trim();
+    const out = document.getElementById("r-output");
+    if (!txt) {{ out.innerHTML = `<div class="empty-state">请输入或点击上方预设文句。</div>`; return; }}
+    const res = resolveTextJs(txt);
+    const warnHtml = res.warns.length ? `<div class="section-title">预警与未定处 (${{res.warns.length}})</div>` + res.warns.map(w =>
+      `<div class="edge-item" style="border-color:rgba(208,101,88,0.55)"><span class="badge red">${{esc(w.kind)}}</span> <b>${{esc(w.ch)}}</b> — ${{esc(w.msg)}}${{w.cands.length ? ` <div class="meta-line" style="margin:3px 0 0">候选: ${{esc(w.cands.join(" | "))}}</div>` : ""}}</div>`
+    ).join("") : "";
+    const rows = res.tokens.map(t => {{
+      if (t.kind === "DOMAIN_TERM") return `<tr><td><b>${{esc(t.surface)}}</b></td><td><span class="badge">DOMAIN_TERM</span></td><td>—</td><td>—</td><td>保留领域专名</td></tr>`;
+      if (t.kind === "NUMERAL") return `<tr><td><b>${{esc(t.surface)}}</b></td><td><span class="badge">NUMERAL</span></td><td>—</td><td>—</td><td>数词字面</td></tr>`;
+      if (t.kind === "UNMAPPED_CHAR") return `<tr><td><b>${{esc(t.surface)}}</b></td><td><span class="badge yellow">UNMAPPED_CHAR</span></td><td>—</td><td>—</td><td>尚未收录</td></tr>`;
+      if (t.kind === "COMPOUND") {{
+        const c = t.comp;
+        const dChips = (c.dynamic_ids || []).map(d => `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(d)}}">${{esc(d)}}</button>`).join("");
+        return `<tr><td><b>${{esc(t.surface)}}</b></td><td><span class="badge zero">COMPOUND</span><span class="badge">${{esc(c.kind)}}</span>${{c.fit ? `<span class="badge">${{esc(c.fit)}}</span>` : ""}}</td><td><code>${{esc(c.parts.join(", "))}}</code></td><td>${{dChips || "—"}}</td><td>${{esc(c.meaning)}}</td></tr>`;
+      }}
+      const s = t.s;
+      const badge = t.kind === "AMBIGUOUS_OPEN_LOCUS" ? `<span class="badge red">AMBIGUOUS_OPEN_LOCUS · 未</span>` : `<span class="badge ${{esc(s.stratum.toLowerCase())}}">${{esc(s.stratum)}}</span><span class="badge">${{esc(s.era)}}</span><span class="badge">${{esc(s.slot)}}</span>`;
+      const dChips = t.dids.map(d => `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(d)}}">${{esc(d)}}</button>`).join("");
+      return `<tr><td><button type="button" class="chip-btn char-jump" data-char="${{esc(t.surface)}}">${{esc(t.surface)}}</button></td><td>${{badge}}</td><td><code>${{esc(s.id)}}</code> <span class="meta-line">${{esc(s.reading)}}</span></td><td>${{dChips || "—"}}</td><td>${{esc(t.note)}}</td></tr>`;
+    }}).join("");
+    const dynBar = res.dynamics.length ? `<div class="section-title">触发动力学 (${{res.dynamics.length}})</div><div>${{res.dynamics.map(d => `<button type="button" class="chip-btn dyn-jump" data-dyn="${{esc(d)}}">${{esc(d)}}</button>`).join("")}}</div>` : "";
+    out.innerHTML = `<div class="specimen-text">${{esc(txt)}}</div>${{warnHtml}}<div class="data-table-wrap"><table class="data-table"><thead><tr><th>词元</th><th>类别/层阶</th><th>Sense.id / 读音</th><th>动力学</th><th>判据说明</th></tr></thead><tbody>${{rows}}</tbody></table></div>${{dynBar}}`;
+    bindJumps(out);
+  }}
+  document.getElementById("r-run").addEventListener("click", runResolver);
+  document.getElementById("r-input").addEventListener("keydown", ev => {{ if (ev.key === "Enter") runResolver(); }});
+  rPresetsEl.querySelectorAll(".r-preset").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      document.getElementById("r-input").value = btn.getAttribute("data-text");
+      runResolver();
+    }});
+  }});
+  document.getElementById("r-input").value = "度以度之";
+
   renderRankChips();
   renderGlyphList();
   renderGlyphDetail();
@@ -2100,6 +2514,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   renderPolyphony();
   renderHazards();
   renderCompounds();
+  runResolver();
 }})();
 </script>
 </body>
@@ -2208,9 +2623,27 @@ def main(argv: list[str] | None = None) -> int:
     p_ren = sub.add_parser("render", help="Render coverage_report.md, collision_matrix.md, and atlas_explorer.html")
     add_common(p_ren)
 
+    p_res = sub.add_parser("resolve", help="Delegate to resolve_wen.py for contextual Classical Chinese resolution")
+    p_res.add_argument("--root", type=Path, default=default_atlas_root(), help="Path to wen/atlas/")
+    res_grp = p_res.add_mutually_exclusive_group(required=True)
+    res_grp.add_argument("--text", help="Classical Chinese text to resolve")
+    res_grp.add_argument("--check-specimens", action="store_true", help="Resolve and verify all SPEC-* specimens")
+    p_res.add_argument("--json", action="store_true", help="Output JSON")
+
     args = parser.parse_args(argv)
     atlas_root: Path = args.root.resolve()
-    formal_root: Path = args.formal_root.resolve() if args.formal_root else default_formal_root(atlas_root)
+    formal_root: Path = args.formal_root.resolve() if getattr(args, "formal_root", None) else default_formal_root(atlas_root)
+
+    if args.cmd == "resolve":
+        import resolve_wen  # type: ignore[import-not-found]
+        r_argv: list[str] = ["--root", str(atlas_root)]
+        if args.check_specimens:
+            r_argv.append("--check-specimens")
+        else:
+            r_argv.extend(["--text", args.text])
+        if args.json:
+            r_argv.append("--json")
+        return resolve_wen.main(r_argv)
 
     res = validate_atlas(
         atlas_root,
@@ -2244,6 +2677,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Modules covered: {st['covered_leaf_modules']}/{st['live_leaf_modules']}")
             print(f"Dynamics: {st['dynamics']} (by rank: {st['dynamics_by_rank']})")
             print(f"Mapped dynamics: {st['mapped_dynamics']} | unmapped_yet: {st['unmapped_dynamics']}")
+            print(
+                f"Combined precision coverage: {st['combined_exact_dynamics']}/{st['dynamics']} total "
+                f"({st['combined_exact_non_wasm']}/{st['non_wasm_dynamics']} non-Wasm) "
+                f"[exact_primitive={st['exact_primitive_dynamics']}, exact_combinator={st['exact_combinator_dynamics']}]"
+            )
+            print(
+                f"Dynamic relations: {st['dynamic_relations']} edges | "
+                f"isolated={st['isolated_dynamics']} | by_type={st['dynamic_relations_by_type']}"
+            )
             print(f"Lean anchors verified: {st['anchors_verified']}/{st['anchors_checked']}")
             print(f"Glyphs: {st['glyphs']} | Senses: {st['senses']}")
             print(f"Edges: intra={st['intra_edges']} inter={st['inter_edges']} s2d={st['sense_to_dynamic']} hazards={st['hazards']}")

@@ -2,21 +2,28 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **110/110**
-- Dynamics catalog entries: **204** (mapped: **199**, `unmapped_yet`: **5**)
-- Lean anchors verified: **921/921**
+- Leaf Lean modules covered: **113/113**
+- Dynamics catalog entries: **208** (mapped: **199**, `unmapped_yet`: **9**)
+- Lean anchors verified: **958/958**
 - Glyphs: **425** | Senses: **1736** | Compounds: **84** | Specimens: **15**
-- Edges: intra **1727**, inter **794**, sense→dynamic **756**
+- Edges: intra **1727**, inter **794**, sense→dynamic **756**, dynamic_relations **331** (isolated dynamics: **0**)
+- **Combined Precision Coverage**: **105/208** total (**105/203** non-Wasm) — `exact_primitive` senses: **105**, `exact_combinator` compounds: **0**
+
+## Dynamic Relations Graph (`dynamic_relations.json`)
+
+- Total edges: **331** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **76**, `instantiates` **55**, `lifts_to` **97**, `dual_of` **9**, `obstructs` **5**, `composes_with` **86**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **75**, `lean_import` **172**, `xmod_spine` **55**, `math_dual` **29**
 
 ## Coverage by Rank
 
 | Rank | Dynamics | Mapped | `unmapped_yet` |
 |---|---:|---:|---:|
-| Core | 83 | 83 | 0 |
+| Core | 85 | 83 | 2 |
 | Analysis | 36 | 36 | 0 |
 | Learning | 22 | 22 | 0 |
-| Alignment | 53 | 48 | 5 |
-| CrossRank | 10 | 10 | 0 |
+| Alignment | 54 | 48 | 6 |
+| CrossRank | 11 | 10 | 1 |
 
 ## Topology & Purity Metrics
 
@@ -57,6 +64,7 @@
 | `Dao.Alignment.SovereignGovernanceExec` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.TR2SplitBridge` | Alignment | `zero` | `D-ALN-036`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.UnitFormation` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 0 |
 | `Dao.Alignment.VerdictKernel` | Alignment | `zero` | `D-ALN-026`, `D-ALN-027`, `D-XMOD-010` | 9 |
 | `Dao.Alignment.VerifiedVerdictWasm` | Alignment | `zero` | `D-ALN-033`, `D-XMOD-010` | 4 |
 | `Dao.Alignment.VerifiedVerdictWasmCuts` | Alignment | `zero` | `D-ALN-032` | 0 |
@@ -116,12 +124,14 @@
 | `Dao.Core.MarginTransfer` | Core | `zero` | `D-CORE-027` | 4 |
 | `Dao.Core.Meta` | Core | `zero` | `D-CORE-058` | 3 |
 | `Dao.Core.NondetSerialSync` | Core | `zero` | `D-CORE-005` | 5 |
+| `Dao.Core.NumberGenesis` | Core | `zero` | `D-CORE-084`, `D-XMOD-011` | 0 |
 | `Dao.Core.Observation` | Core | `zero` | `D-CORE-014`, `D-CORE-015`, `D-CORE-060`, `D-CORE-061`, `D-CORE-062`, `D-CORE-063`, `D-CORE-064`, `D-XMOD-001`, `D-XMOD-002`, `D-XMOD-006` | 45 |
 | `Dao.Core.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 17 |
 | `Dao.Core.OperatorGenesis` | Core | `zero` | `D-CORE-024` | 3 |
 | `Dao.Core.Persistence` | Core | `zero` | `D-CORE-025`, `D-CORE-026`, `D-CORE-065`, `D-CORE-066`, `D-CORE-067`, `D-CORE-068`, `D-XMOD-003` | 45 |
 | `Dao.Core.ProbeCycle` | Core | `zero` | `D-CORE-033` | 3 |
 | `Dao.Core.RepairEvidence` | Core | `zero` | `D-CORE-031` | 3 |
+| `Dao.Core.ScaleObstructions` | Core | `zero` | `D-CORE-085`, `D-XMOD-011` | 0 |
 | `Dao.Core.ScaleUnit` | Core | `zero` | `D-CORE-045`, `D-CORE-046`, `D-XMOD-002` | 11 |
 | `Dao.Core.SelfReferenceBoundary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.SerialStream` | Core | `zero` | `D-CORE-004` | 5 |
@@ -143,7 +153,7 @@
 | `Dao.Learning.SuperpositionAndLoRA` | Learning | `mathlib` | `D-LRN-010`, `D-LRN-018`, `D-LRN-019` | 9 |
 | `Dao.Learning.SurgicalReadout` | Learning | `mathlib` | `D-LRN-011` | 2 |
 
-## `unmapped_yet` Dynamics (5)
+## `unmapped_yet` Dynamics (9)
 
 | ID | Rank | Family | Title | Modules |
 |---|---|---|---|---|
@@ -152,3 +162,7 @@
 | `D-ALN-031` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm标量层 | `Dao.Alignment.VerifiedVerdictWasmScalars` |
 | `D-ALN-032` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm切面层 | `Dao.Alignment.VerifiedVerdictWasmCuts` |
 | `D-ALN-033` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm顶层 | `Dao.Alignment.VerifiedVerdictWasm` |
+| `D-ALN-054` | Alignment | `06_governance_timing_harmony` | 单元形成与库存投影桥 | `Dao.Alignment.UnitFormation` |
+| `D-CORE-084` | Core | `03_dissipation_viability` | 从理生数与离散商数 | `Dao.Core.NumberGenesis` |
+| `D-CORE-085` | Core | `03_dissipation_viability` | 尺度阻障与伪序反例 | `Dao.Core.ScaleObstructions` |
+| `D-XMOD-011` | CrossRank | `03_dissipation_viability` | 从理生数与单位形成母律 | `Dao.Core.NumberGenesis`, `Dao.Core.ScaleObstructions`, `Dao.Alignment.UnitFormation` |
