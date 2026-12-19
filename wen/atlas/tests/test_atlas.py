@@ -1170,9 +1170,12 @@ class Phase4ArchitectureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             atlas, formal = self._make_two_dyn_fixture(root)
-            # Confirm wen/classical/keyword_bindings.json does not exist in temp dir
-            self.assertFalse((atlas.parent / "classical" / "keyword_bindings.json").exists())
+            codecs_dir = atlas.parent / "classical" / "discourse" / "codecs"
+            # Confirm 12-op codec files do not exist in temp dir
+            self.assertFalse((codecs_dir / "comp_zh_codec.py").exists())
+            self.assertFalse((codecs_dir / "idiomatic_zh_codec.py").exists())
             kw_empty = atlas_tool.load_classical_keywords(atlas)
+            self.assertIsNone(kw_empty["schema_version"])
             self.assertEqual(kw_empty["keywords"], [])
             self.assertEqual(kw_empty["bindings"], [])
 
@@ -1187,26 +1190,18 @@ class Phase4ArchitectureTest(unittest.TestCase):
             self.assertEqual(embedded["classical_keywords"]["keywords"], [])
             self.assertEqual(len(embedded["classical_presets"]), 4)
 
-            # Now write a keyword_bindings.json containing HTML/script chars and verify safe escaping
-            kw_dir = atlas.parent / "classical"
-            kw_dir.mkdir(parents=True, exist_ok=True)
-            (kw_dir / "keyword_bindings.json").write_text(
-                json.dumps({
-                    "schema_version": "test-v1",
-                    "bindings": [
-                        {
-                            "keyword": "卷",
-                            "role": "module_open <script>alert(1)</script>",
-                            "sense_id": "卷@juàn@H2",
-                            "category": "structure",
-                            "stratum": "S1",
-                            "status": "mapped",
-                            "allowed_in_s1_proof": True,
-                            "styles": ["mojing", "sanwen", "jingshuo"],
-                        }
-                    ],
-                    "wenz_ir_mapping": {"子": "module_open <x>"},
-                }, ensure_ascii=False),
+            # Write a synthetic comp_zh_codec.py with HTML/script chars and a trap statement
+            # to confirm static AST parsing never executes codec code and safely escapes output.
+            codecs_dir.mkdir(parents=True, exist_ok=True)
+            (codecs_dir / "comp_zh_codec.py").write_text(
+                'raise RuntimeError("AST parser must not execute codec")\n'
+                '_DEFAULT_SYM_TOKENS = ((0, "卷"),)\n'
+                'DEFAULT_COMP_ZH_TABLE = CompZhTable(\n'
+                '    name="synthetic-xss",\n'
+                '    op_all="<script>alert(1)</script>",\n'
+                '    wall_tokens=((WallTag.S1_LI, "理"), (WallTag.S2_YAN, "验")),\n'
+                '    sym_tokens=_DEFAULT_SYM_TOKENS,\n'
+                ')\n',
                 encoding="utf-8",
             )
             res2 = atlas_tool.validate_atlas(atlas, formal)
@@ -1217,8 +1212,16 @@ class Phase4ArchitectureTest(unittest.TestCase):
             self.assertNotIn("<", m2.group(1))
             self.assertNotIn("<script>alert(1)</script>", html2)
             emb2 = json.loads(m2.group(1))
-            self.assertEqual(emb2["classical_keywords"]["keywords"], ["卷"])
-            self.assertEqual(emb2["classical_keywords"]["wenz_ir_mapping"]["子"], "module_open <x>")
+            kw2 = emb2["classical_keywords"]
+            self.assertEqual(kw2["schema_version"], "discourse-12op-ast-v1")
+            self.assertEqual(kw2["keywords"], sorted(["<script>alert(1)</script>", "卷", "理", "验"]))
+            self.assertEqual(kw2["wenz_ir_mapping"]["卷"], "sym_0")
+            self.assertEqual(kw2["wenz_ir_mapping"]["<script>alert(1)</script>"], "op_all")
+            by_kw = {b["keyword"]: b for b in kw2["bindings"]}
+            self.assertEqual(by_kw["理"]["wall"], "理")
+            self.assertEqual(by_kw["验"]["wall"], "验")
+            self.assertFalse(by_kw["验"]["allowed_in_s1_proof"])
+            self.assertEqual(by_kw["卷"]["source"], "comp_zh_codec")
 
     def test_tab6_classical_preview_markers_and_live_dom_roundtrip(self) -> None:
         res = atlas_tool.validate_atlas(
@@ -1243,19 +1246,32 @@ class Phase4ArchitectureTest(unittest.TestCase):
             "浅近说理体 (sanwen)",
             "经说双层体 (jingshuo)",
             "不在浏览器中运行 Lean 或 WASM",
-            "wen/classical/verdict_bridge.py",
-            "wen/classical/STYLE_COMPARISON.zh.md",
+            "wen/classical/discourse/m1_live_bridge.py",
+            "wen/classical/discourse/idiomatic_parity.py",
+            "wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md",
+            "wen/classical/discourse/codecs/comp_zh_codec.py",
+            "idiomatic_zh_codec.py",
         ):
             self.assertIn(marker, html_out)
+        for retired in (
+            "verdict" + "_bridge.py",
+            "STYLE_" + "COMPARISON.zh.md",
+            "keyword_" + "bindings.json",
+        ):
+            self.assertNotIn(retired, html_out)
 
         m = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html_out, re.S)
         self.assertIsNotNone(m)
         self.assertNotIn("<", m.group(1))
         embedded = json.loads(m.group(1))
-        kb_path = ATLAS_ROOT.parent / "classical" / "keyword_bindings.json"
-        if kb_path.is_file():
-            kb = json.loads(kb_path.read_text(encoding="utf-8"))
-            self.assertEqual(len(embedded["classical_keywords"]["keywords"]), len(kb["bindings"]))
+        ck = embedded["classical_keywords"]
+        loaded = atlas_tool.load_classical_keywords(ATLAS_ROOT)
+        self.assertEqual(ck, loaded)
+        self.assertEqual(ck["schema_version"], "discourse-12op-ast-v1")
+        self.assertGreater(len(ck["keywords"]), 50)
+        self.assertEqual(ck["keywords"], sorted(set(ck["keywords"])))
+        sources = {b["source"] for b in ck["bindings"]}
+        self.assertEqual(sources, {"comp_zh_codec", "idiomatic_zh_codec"})
         preset_ids = [p["id"] for p in embedded["classical_presets"]]
         self.assertEqual(
             preset_ids,

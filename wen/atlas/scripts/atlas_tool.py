@@ -7,6 +7,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 from __future__ import annotations
 
 import argparse
+import ast
 from collections import Counter, defaultdict, deque
 import html
 import json
@@ -1729,9 +1730,9 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "id": "snow_crab_l3",
         "label": "雪蟹并发违界 (L3 Claim)",
         "channel": "B",
-        "source_ref": "Channel B L3 claim (CLI bridge: wen/classical/verdict_bridge.py)",
+        "source_ref": "Channel B L3 claim (CLI bridge: wen/classical/discourse/m1_live_bridge.py)",
         "wall": "验",
-        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实 WASM 核验须走 CLI wen/classical/verdict_bridge.py。",
+        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实核验须走零旁路 CLI wen/classical/discourse/m1_live_bridge.py。",
         "wenz": (
             '境「雪蟹并发违界」〔验〕：\n'
             '设：群额将空，两队并发取之，季末无余。\n'
@@ -1748,7 +1749,7 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "channel": "B",
         "source_ref": "Channel B L3 normative wall (DE-30 separated from 〔理〕)",
         "wall": "愿",
-        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验须走 CLI wen/classical/verdict_bridge.py。",
+        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验须走零旁路 CLI wen/classical/discourse/m1_live_bridge.py。",
         "wenz": (
             '境「宪制刹停」〔愿〕：\n'
             '设：启刹之阈为正，众议难撤，唯期满乃解。\n'
@@ -1760,57 +1761,242 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
 ]
 
 
-def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
-    """Load wen/classical/keyword_bindings.json relative to atlas_root if present.
+_COMP_SCALAR_ROLES: tuple[tuple[str, str, str], ...] = (
+    ("op_all", "op_all", "op"),
+    ("op_ex", "op_ex", "op"),
+    ("op_app", "op_app", "op"),
+    ("op_conj", "op_conj", "op"),
+    ("op_not", "op_not", "op"),
+    ("op_eq", "op_eq", "op"),
+    ("op_step", "op_step", "op"),
+    ("ref_zero", "ref_zero", "ref"),
+    ("ref_one", "ref_one", "ref"),
+    ("ref_ext", "ref_ext", "ref"),
+    ("ref_tick", "ref_tick", "ref"),
+    ("ref_end", "ref_end", "ref"),
+    ("lvl_suffix", "lvl_suffix", "lvl"),
+    ("lvl_ext", "lvl_ext", "lvl"),
+    ("lvl_tick", "lvl_tick", "lvl"),
+    ("lvl_end", "lvl_end", "lvl"),
+    ("omit_ext", "omit_ext", "omit"),
+    ("sym_ext", "sym_ext", "symbol"),
+)
 
-    Gracefully returns an empty fallback when absent (e.g. isolated temp-dir
-    tests) without raising or failing validate/render.
+_IDIOM_PARTICLE_FIELDS: tuple[str, ...] = (
+    "forall_scope",
+    "one_marker",
+    "pred_marker",
+    "forall_obj",
+    "same_prefix",
+    "split_conj",
+    "same_conj",
+    "evidential_obs",
+    "guard_prefix",
+    "subj_var",
+    "belong_marker",
+    "make_true",
+    "level_link",
+    "raw_prefix",
+)
+
+_WALL_TAG_META: dict[str, tuple[str, str, bool]] = {
+    "S1_LI": ("理", "S1", True),
+    "S2_YAN": ("验", "S2", False),
+    "S3_YUAN": ("愿", "S3", False),
+    "U_WEI": ("未", "U", False),
+}
+
+
+def _ast_module_assigns(path: Path) -> dict[str, ast.expr]:
+    """Parse top-level simple assignments from a Python file without executing it."""
+    if not path.is_file():
+        return {}
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return {}
+    env: dict[str, ast.expr] = {}
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            env[stmt.targets[0].id] = stmt.value
+        elif isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name) and stmt.value is not None:
+            env[stmt.target.id] = stmt.value
+    return env
+
+
+def _ast_call_kwargs(node: ast.expr | None) -> dict[str, ast.expr]:
+    if not isinstance(node, ast.Call):
+        return {}
+    return {kw.arg: kw.value for kw in node.keywords if kw.arg is not None}
+
+
+def _ast_str_value(node: ast.expr | None) -> str | None:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        val = node.value.strip()
+        return val or None
+    return None
+
+
+def _ast_str_seq(node: ast.expr | None) -> list[str]:
+    if node is None:
+        return []
+    try:
+        val = ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError):
+        return []
+    if not isinstance(val, (tuple, list)):
+        return []
+    return [item.strip() for item in val if isinstance(item, str) and item.strip()]
+
+
+def _ast_pair_tokens(node: ast.expr | None, env: dict[str, ast.expr]) -> list[tuple[str, str]]:
+    """Extract (key_label, token) pairs from a tuple/list of 2-tuples without eval."""
+    if isinstance(node, ast.Name):
+        node = env.get(node.id)
+    if not isinstance(node, (ast.Tuple, ast.List)):
+        return []
+    out: list[tuple[str, str]] = []
+    for elt in node.elts:
+        if not isinstance(elt, (ast.Tuple, ast.List)) or len(elt.elts) != 2:
+            continue
+        k_node, v_node = elt.elts
+        tok = _ast_str_value(v_node)
+        if not tok:
+            continue
+        if isinstance(k_node, ast.Constant):
+            key_label = str(k_node.value)
+        elif isinstance(k_node, ast.Attribute):
+            key_label = k_node.attr
+        else:
+            key_label = ""
+        out.append((key_label, tok))
+    return out
+
+
+def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
+    """Load verified 12-op keywords from surviving discourse codec tables via AST.
+
+    Reads ``wen/classical/discourse/codecs/{comp_zh_codec,idiomatic_zh_codec}.py``
+    relative to ``atlas_root`` without importing or executing them. Gracefully
+    returns an empty fallback when absent (e.g. isolated temp-dir tests).
     """
-    kw_path = atlas_root.parent / "classical" / "keyword_bindings.json"
+    codecs_dir = atlas_root.parent / "classical" / "discourse" / "codecs"
+    comp_path = codecs_dir / "comp_zh_codec.py"
+    idiom_path = codecs_dir / "idiomatic_zh_codec.py"
     empty: dict[str, Any] = {
         "schema_version": None,
         "keywords": [],
         "bindings": [],
         "wenz_ir_mapping": {},
     }
-    if not kw_path.is_file():
+    comp_env = _ast_module_assigns(comp_path)
+    idiom_env = _ast_module_assigns(idiom_path)
+    if not comp_env and not idiom_env:
         return empty
-    try:
-        raw = json.loads(kw_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return empty
-    if not isinstance(raw, dict):
-        return empty
-    raw_bindings = raw.get("bindings", [])
-    if not isinstance(raw_bindings, list):
-        raw_bindings = []
+
+    seen: set[str] = set()
     clean_bindings: list[dict[str, Any]] = []
-    for item in raw_bindings:
-        if not isinstance(item, dict):
-            continue
-        kw = str(item.get("keyword", "")).strip()
-        if not kw:
-            continue
-        styles_raw = item.get("styles", [])
+
+    def _add(
+        tok: str,
+        role: str,
+        category: str,
+        source: str,
+        wall: str = "理",
+        stratum: str = "S1",
+        allowed_in_s1: bool = True,
+        style: str = "comp12",
+    ) -> None:
+        tok = tok.strip()
+        if not tok or tok in seen:
+            return
+        seen.add(tok)
         clean_bindings.append({
-            "keyword": kw,
-            "role": str(item.get("role", "")),
-            "sense_id": str(item.get("sense_id", "")),
-            "category": str(item.get("category", "")),
-            "stratum": str(item.get("stratum", "")),
-            "status": str(item.get("status", "")),
-            "allowed_in_s1_proof": bool(item.get("allowed_in_s1_proof", False)),
-            "styles": sorted(str(s) for s in styles_raw) if isinstance(styles_raw, list) else [],
+            "keyword": tok,
+            "role": role,
+            "wall": wall,
+            "source": source,
+            "sense_id": f"{source}:{role}",
+            "category": category,
+            "stratum": stratum,
+            "status": "active_12op",
+            "allowed_in_s1_proof": allowed_in_s1,
+            "styles": [style],
         })
+
+    comp_kwargs = _ast_call_kwargs(comp_env.get("DEFAULT_COMP_ZH_TABLE"))
+    if comp_kwargs:
+        for field_name, role, cat in _COMP_SCALAR_ROLES:
+            tok = _ast_str_value(comp_kwargs.get(field_name))
+            if tok:
+                is_omit = cat == "omit"
+                _add(
+                    tok,
+                    role,
+                    cat,
+                    "comp_zh_codec",
+                    wall="未" if is_omit else "理",
+                    stratum="U" if is_omit else "S1",
+                    allowed_in_s1=not is_omit,
+                    style="comp12",
+                )
+        for idx, tok in enumerate(_ast_str_seq(comp_kwargs.get("digits"))):
+            _add(tok, f"digit_{idx}", "digit", "comp_zh_codec", style="comp12")
+        for tag_name, tok in _ast_pair_tokens(comp_kwargs.get("wall_tokens"), comp_env):
+            wall, stratum, s1_ok = _WALL_TAG_META.get(tag_name, ("未", "U", False))
+            _add(
+                tok,
+                f"wall_{tag_name.lower() or 'unknown'}",
+                "wall",
+                "comp_zh_codec",
+                wall=wall,
+                stratum=stratum,
+                allowed_in_s1=s1_ok,
+                style="comp12",
+            )
+        for omit_id, tok in _ast_pair_tokens(comp_kwargs.get("omit_tokens"), comp_env):
+            _add(
+                tok,
+                f"omit_{omit_id}",
+                "omit",
+                "comp_zh_codec",
+                wall="未",
+                stratum="U",
+                allowed_in_s1=False,
+                style="comp12",
+            )
+        sym_node = comp_kwargs.get("sym_tokens") or comp_env.get("_DEFAULT_SYM_TOKENS")
+        for sym_id, tok in _ast_pair_tokens(sym_node, comp_env):
+            _add(tok, f"sym_{sym_id}", "symbol", "comp_zh_codec", style="comp12")
+    elif "_DEFAULT_SYM_TOKENS" in comp_env:
+        for sym_id, tok in _ast_pair_tokens(comp_env.get("_DEFAULT_SYM_TOKENS"), comp_env):
+            _add(tok, f"sym_{sym_id}", "symbol", "comp_zh_codec", style="comp12")
+
+    idiom_kwargs = _ast_call_kwargs(idiom_env.get("DEFAULT_IDIOMATIC_ZH_TABLE"))
+    for field_name in _IDIOM_PARTICLE_FIELDS:
+        tok = _ast_str_value(idiom_kwargs.get(field_name))
+        if tok:
+            is_guard = field_name == "guard_prefix"
+            _add(
+                tok,
+                field_name,
+                "idiom_particle",
+                "idiomatic_zh_codec",
+                wall="未" if is_guard else "理",
+                stratum="U" if is_guard else "S1",
+                allowed_in_s1=not is_guard,
+                style="idiom12",
+            )
+    if "_M1_DEFAULT_EXTRA_SYMS" in idiom_env:
+        for sym_id, tok in _ast_pair_tokens(idiom_env.get("_M1_DEFAULT_EXTRA_SYMS"), idiom_env):
+            _add(tok, f"m1_sym_{sym_id}", "m1_symbol", "idiomatic_zh_codec", style="idiom12")
+
+    if not clean_bindings:
+        return empty
     clean_bindings.sort(key=lambda b: b["keyword"])
-    raw_map = raw.get("wenz_ir_mapping", {})
-    clean_map = (
-        {str(k): str(v) for k, v in sorted(raw_map.items())}
-        if isinstance(raw_map, dict)
-        else {}
-    )
+    clean_map = {b["keyword"]: b["role"] for b in clean_bindings}
     return {
-        "schema_version": raw.get("schema_version"),
+        "schema_version": "discourse-12op-ast-v1",
         "keywords": [b["keyword"] for b in clean_bindings],
         "bindings": clean_bindings,
         "wenz_ir_mapping": clean_map,
@@ -2149,7 +2335,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       </summary>
       <div class="cw-note">
         <b>诚实边界说明：</b>本栏仅执行浏览器端确定性表面升降/排版与字义预警预览，<b>不在浏览器中运行 Lean 或 WASM</b>。
-        真实内核与 WASM 判决校验及三体对比报告，请使用 CLI：<code>wen/classical/verdict_bridge.py</code> 与 <code>wen/classical/STYLE_COMPARISON.zh.md</code>。
+        真实内核判决校验、惯用语对等验证与对比报告，请使用 CLI 与文档：<code>wen/classical/discourse/m1_live_bridge.py</code>、<code>wen/classical/discourse/idiomatic_parity.py</code> 与 <code>wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md</code>（词表源：<code>wen/classical/discourse/codecs/comp_zh_codec.py</code>、<code>wen/classical/discourse/codecs/idiomatic_zh_codec.py</code>）。
       </div>
       <div class="cw-controls">
         <div class="cw-group" id="cw-style-toggle">
@@ -3701,7 +3887,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       for (let i = 0; i < stripped.length; i++) {{
         const ch = stripped[i];
         if (!HAZARD_CHARS.has(ch) || seenHaz.has(ch)) continue;
-        // Skip surface keywords bound explicitly in keyword_bindings.json
+        // Skip surface keywords bound explicitly in 12-op discourse codecs
         if (CW_KW_MAP.has(ch)) continue;
         seenHaz.add(ch);
         warns.push({{ level: "yellow", tag: "HAZARD_GLYPH", msg: `文本含跨代混用敏感字「${{ch}}」，若作自由语词请用「…」定界。` }});
@@ -3731,7 +3917,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 
   function cwRenderKeywords(text) {{
     if (!CW_KW_LIST.length) {{
-      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/classical/keyword_bindings.json（离线精简夹具模式）。</span>`;
+      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/classical/discourse/codecs/{{comp_zh_codec,idiomatic_zh_codec}}.py（离线精简夹具模式）。</span>`;
       return;
     }}
     const found = [];
@@ -3744,7 +3930,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
     }}
     const head = `<span class="meta-line" style="margin:0 4px 0 0">命中绑定词元 (${{found.length}}/${{CW_KW_LIST.length}}):</span>`;
     cwKeywordsEl.innerHTML = head + found.slice(0, 32).map(b => {{
-      const tip = `${{b.role}} | ${{b.sense_id}} | ${{b.stratum}}/${{b.status}} | styles=${{(b.styles || []).join(",")}} | s1_ok=${{b.allowed_in_s1_proof}}`;
+      const tip = `${{b.role}} | wall=${{b.wall || b.stratum}} | src=${{b.source || ""}} | ${{b.sense_id}} | ${{b.stratum}}/${{b.status}} | styles=${{(b.styles || []).join(",")}} | s1_ok=${{b.allowed_in_s1_proof}}`;
       const warnStyle = !b.allowed_in_s1_proof ? ` style="border-color:rgba(208,101,88,0.65)"` : "";
       return `<span class="cw-kw-chip" title="${{esc(tip)}}"${{warnStyle}}><span class="cw-kw-ch">${{esc(b.keyword)}}</span><span>${{esc(b.role)}}</span></span>`;
     }}).join("") + (found.length > 32 ? `<span class="meta-line" style="margin:0">…+${{found.length - 32}}</span>` : "");
@@ -3777,7 +3963,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         const warns = cwCollectWarnings("l3", [ast.wall], prose, trimmed);
         const previewJson = JSON.stringify({{
           kind: "l3_claim_preview",
-          note: "仅前端结构预览；真实 WASM 判决请运行 wen/classical/verdict_bridge.py",
+          note: "仅前端结构预览；真实内核核验请运行 wen/classical/discourse/m1_live_bridge.py",
           claim_id: ast.claim_id,
           wall: ast.wall,
           clauses: ast.clauses,
