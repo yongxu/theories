@@ -3168,6 +3168,953 @@
           "source_hint": "Dao.Analysis.QuantitativeLift Ville-gated false-trigger control；Dao.Analysis.Synthesis"
         }
       ]
+    },
+    {
+      "char": "学",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xué"
+      ],
+      "etymology_h0": "繁体作「學」，甲骨文象双手在屋舍中操作算筹/爻辞受教仿习；《说文》训「觉悟也」（兼摄教觉）。",
+      "unifying_core": "核心跨代混淆星字：先秦践行仿习求学（H1）→宋明心性道德本体「为己之学」（S3）→现代统计与机器学习（H4）。",
+      "atlas_position": "05簇学习动力学总纲字，严别道德修养本体与梯度优化学习。",
+      "senses": [
+        {
+          "id": "学@xué@H0",
+          "reading": "xué",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "双手持算筹于屋舍受教演习之初象。",
+          "source_hint": "甲骨文「學」；《说文·教部》「觉悟也」"
+        },
+        {
+          "id": "学@xué@H1",
+          "reading": "xué",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "仿习、问学、求艺：在具体情境交互与实践中习得技能与分辨。",
+          "source_hint": "《论语·学而》「学而时习之」；《荀子·劝学》",
+          "excludes": "先秦之「学」依托师友实践与身体经验，不等同于无具身经验的参数拟合。"
+        },
+        {
+          "id": "学@xué@H3",
+          "reading": "xué",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宋明理学/心学「为己之学」「圣学」：道德本心觉悟与道统修养本体。",
+          "source_hint": "二程、朱熹、王阳明语录",
+          "excludes": "S3 伦理修养本体，严禁与统计/机器学习算法混用。"
+        },
+        {
+          "id": "学@xué@H4",
+          "reading": "xué",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "机器学习、上下文学习（in-context learning）与可证参数更新。",
+          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.CompressionAndGrokking"
+        }
+      ]
+    },
+    {
+      "char": "习",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xí"
+      ],
+      "etymology_h0": "繁体作「習」，甲骨文从羽从日，《说文》「数飞也」；雏鸟反复振翅试飞，引申为温习、演练与习性。",
+      "unifying_core": "重复试飞演化出能力巩固：先秦时习演练（H1）→佛典/社会「习气」（S3）→现代迭代训练与重放（H4）。",
+      "atlas_position": "05簇迭代重复演练算子，衔接「学」「训」「练」。",
+      "senses": [
+        {
+          "id": "习@xí@H0",
+          "reading": "xí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "雏鸟日光下反复振翅试飞之初象。",
+          "source_hint": "甲骨文「習」；《说文·习部》「数飞也」"
+        },
+        {
+          "id": "习@xí@H1",
+          "reading": "xí",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "时习、反复演练：经多次实践尝试稳定掌握规则与动作。",
+          "source_hint": "《论语》「学而时习之」；《礼记·月令》「鹰乃学习」"
+        },
+        {
+          "id": "习@xí@H2",
+          "reading": "xí",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "积习、习气（vāsanā）：社会风俗惯性与佛典烦恼熏习。",
+          "source_hint": "汉译佛经及史传「习气」",
+          "excludes": "S3 伦理/救度评价范畴，不可直作迭代步数原语。"
+        },
+        {
+          "id": "习@xí@H4",
+          "reading": "xí",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "迭代训练轮次、重复采样演练与双层归纳复制机制。",
+          "source_hint": "Dao.Learning.AttentionAndICL",
+          "excludes": "机器学习重复迭代样本不同于具备反馈痛感的具身试飞。"
+        }
+      ]
+    },
+    {
+      "char": "训",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xùn"
+      ],
+      "etymology_h0": "繁体作「訓」，从言川声，《说文》「说教也」；如水流顺导般以言辞开导、规训与释义。",
+      "unifying_core": "外部规则与目标引导行为修正：先秦言辞导引→汉唐训诂礼法（S3）→现代有监督目标训练（H4）。",
+      "atlas_position": "05簇外部监督与目标引导算子，与「学」「习」构成教/学/练三角。",
+      "senses": [
+        {
+          "id": "训@xùn@H0",
+          "reading": "xùn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "以言辞顺理开导之初象。",
+          "source_hint": "《说文·言部》「说教也」"
+        },
+        {
+          "id": "训@xùn@H1",
+          "reading": "xùn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "教导、规训、释明：借示范或规则约束矫正后续行动。",
+          "source_hint": "《尚书》《左传》「训民/训辞」"
+        },
+        {
+          "id": "训@xùn@H2",
+          "reading": "xùn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "汉唐经学训诂权威与祖宗家训礼法规范。",
+          "source_hint": "汉唐经注与《颜氏家训》",
+          "excludes": "S3 传统权威规范，非优化算法之目标函数训练。"
+        },
+        {
+          "id": "训@xùn@H4",
+          "reading": "xùn",
+          "era": "H4",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "有监督/损失驱动训练与参数迭代更新（one-step GD / training optimization）。",
+          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.MultiEigenvalueEoS"
+        }
+      ]
+    },
+    {
+      "char": "练",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "liàn"
+      ],
+      "etymology_h0": "繁体作「練」，从糸柬声，《说文》「湅缯也」；煮炼生丝去杂质使其精熟，引申为锤炼、精练与操练。",
+      "unifying_core": "去冗余杂质而趋精熟纯化：煮炼生丝→演练精炼→现代压缩精炼与顿悟收敛。",
+      "atlas_position": "05簇去冗纯化与优化精炼算子，衔接「习」「训」「缩」「压」。",
+      "senses": [
+        {
+          "id": "练@liàn@H0",
+          "reading": "liàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "煮沸漂炼生丝使成精熟白绢之初象。",
+          "source_hint": "《说文·糸部》「湅缯也」"
+        },
+        {
+          "id": "练@liàn@H1#1",
+          "reading": "liàn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none",
+            "shi_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "演练、锤炼、精练：经反复删汰操习而趋于熟练精简。",
+          "source_hint": "《战国策》《史记》「精练/简练」"
+        },
+        {
+          "id": "练@liàn@H1#2",
+          "reading": "liàn",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "名物化：练成之白绢或经锤炼定型之规程。",
+          "source_hint": "名物化槽位延伸"
+        },
+        {
+          "id": "练@liàn@H2",
+          "reading": "liàn",
+          "era": "H2",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "操练、训练（兵卒与匠作）：制度化反复演习。",
+          "source_hint": "汉唐兵书与律令"
+        },
+        {
+          "id": "练@liàn@H4",
+          "reading": "liàn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "表征压缩精炼、权重衰减收敛与三相商重构（CompressionAndGrokking）。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking"
+        }
+      ]
+    },
+    {
+      "char": "忆",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "繁体作「憶」，从心意声，先秦古多作「意」；存记往事于心而能回溯提取。",
+      "unifying_core": "跨时保留过往状态印迹：记忆通道（memory channel）与训练集死记硬背（memorization）须严格分辨。",
+      "atlas_position": "05簇历史信息保留载体，与「忘」直接对偶。",
+      "senses": [
+        {
+          "id": "忆@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心中存记过往意象并能回溯提取之初象（古作「意」）。",
+          "source_hint": "《说文》新附「憶，记也」；古籍多借「意」"
+        },
+        {
+          "id": "忆@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "记存、追忆：将已历经验留存于内在状态以供后用。",
+          "source_hint": "先秦「意/记」承接至汉乐府「忆」"
+        },
+        {
+          "id": "忆@yì@H2",
+          "reading": "yì",
+          "era": "H2",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "思念、忆旧：汉唐文学中之主观怀旧情感体验。",
+          "source_hint": "汉唐诗词「忆昔」「相忆」"
+        },
+        {
+          "id": "忆@yì@H4#1",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "有界记忆通道与历史可达状态（memory channel / history reachability）。",
+          "source_hint": "Dao.Analysis.ProbeControl；Dao.Learning.RelationalGenesis"
+        },
+        {
+          "id": "忆@yì@H4#2",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "记忆化（memorization）：拟合样本特异表象而未完成商重构泛化。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "excludes": "须区分有界探测记忆通道（H4#1）与过拟合死记硬背（H4#2）。"
+        }
+      ]
+    },
+    {
+      "char": "忘",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "wàng"
+      ],
+      "etymology_h0": "从心亡声，《说文》「不识也」；「亡」即丧失，信息或约束自记忆/状态中佚失。",
+      "unifying_core": "信息或状态保留之耗失：遗忘耗散与删失混淆（H4#1）vs 权重衰减/次模态熄灭（H4#2），严别「坐忘」（S3/U）。",
+      "atlas_position": "05簇信息遗忘与状态擦除算子，与「忆」直接对偶。",
+      "senses": [
+        {
+          "id": "忘@wàng@H0",
+          "reading": "wàng",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "心中丧失所存之初象。",
+          "source_hint": "《说文·心部》「不识也」"
+        },
+        {
+          "id": "忘@wàng@H1",
+          "reading": "wàng",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "遗忘、失记、疏忽：不再保持先前已有之信息或约束。",
+          "source_hint": "《诗经》《论语》「忘忧/忘其身」"
+        },
+        {
+          "id": "忘@wàng@H3",
+          "reading": "wàng",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "道家/禅宗「坐忘」「忘我」「相忘于江湖」：超验解脱与主体消融境界。",
+          "source_hint": "《庄子·大宗师》及唐宋禅宗",
+          "excludes": "U 层超验修养体验，严禁等同于信息擦除或数值遗忘。"
+        },
+        {
+          "id": "忘@wàng@H4#1",
+          "reading": "wàng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "信息删失与遗忘导致之不可分辨/伪可公度（deletion-induced indistinguishability）。",
+          "source_hint": "Dao.Core.ScaleObstructions.pseudoCommensurabilityDeletionIndistinguishable"
+        },
+        {
+          "id": "忘@wàng@H4#2",
+          "reading": "wàng",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "次模态熄灭与权重衰减遗忘（suppressed-mode extinction / weight-decay forgetting）。",
+          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Learning.CompressionAndGrokking"
+        }
+      ]
+    },
+    {
+      "char": "泛",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "fàn"
+      ],
+      "etymology_h0": "从水乏声，《说文》「浮也」（古多通「氾」表漫溢浮流）；引申为广布不限一隅，现代借译 generalization。",
+      "unifying_core": "核心跨代混淆星字：水面漫溢（H0/H1）vs 泛爱众（S3/U）vs 分布外泛化（H4#1）vs 欠区分空泛（H4#2）。",
+      "atlas_position": "05簇泛化与过泛预警星字，衔接「学」「忆」「约」。",
+      "senses": [
+        {
+          "id": "泛@fàn@H0",
+          "reading": "fàn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水面漂浮漫溢、不拘堤岸之初象。",
+          "source_hint": "《说文·水部》「浮也」"
+        },
+        {
+          "id": "泛@fàn@H1",
+          "reading": "fàn",
+          "era": "H1",
+          "slot": "scope",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "泛溢、广泛、不限于局部狭域之扩展覆盖。",
+          "source_hint": "《庄子》《孟子》「氾/泛滥」；先秦「泛舟」"
+        },
+        {
+          "id": "泛@fàn@H2",
+          "reading": "fàn",
+          "era": "H2",
+          "slot": "modal",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "「泛爱众」式无边界普遍伦理号召或泛神论本体宣称。",
+          "source_hint": "《论语·学而》「泛爱众」及后世广义诠释",
+          "excludes": "S3 伦理宣称，不可等同于有界统计泛化定理。"
+        },
+        {
+          "id": "泛@fàn@H4#1",
+          "reading": "fàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "泛化、分布外平坦泛化（OOD flatness / leap-k generalization staircase）。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "excludes": "现代 ML 泛化要求检验未见分布误差，非水面无界漫溢。"
+        },
+        {
+          "id": "泛@fàn@H4#2",
+          "reading": "fàn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "过泛、空泛：欠区分度导致不同对象塌缩为同一粗糙标签（over-generalization）。",
+          "source_hint": "辨析警示槽位",
+          "excludes": "与有效 OOD 泛化（H4#1）同字同音同层，切勿混淆。"
+        }
+      ]
+    },
+    {
+      "char": "熵",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "shāng"
+      ],
+      "etymology_h0": "1923年胡刚复（Hu Gangfu）翻译热力学概念 entropy 所造新字：从火从商，取热量 Q 与绝对温度 T 之「商」（ΔQ/T）为意符与声符。无先秦甲骨、金文及《说文》初象，严禁伪造 H0–H3 义项（h0_exempt=true）。",
+      "unifying_core": "纯近现代（H4）造字：严格区分热力学熵、香农信息熵、相对熵（KL 散度），并警戒脱离边界之「熵增」社会隐喻。",
+      "atlas_position": "05簇信息与耗散定量核心字（无 H0 豁免范例），衔接「混」「散」「噪」。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "熵@shāng@H4#1",
+          "reading": "shāng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "热力学熵（Clausius/Boltzmann entropy：热量与温度之商 ΔQ/T 及微观态对数度量）。",
+          "source_hint": "1923 胡刚复译 entropy；热力学第二定律",
+          "excludes": "热力学熵须声明绝热/封闭系统边界，不可随意套用开放社会系统。"
+        },
+        {
+          "id": "熵@shāng@H4#2",
+          "reading": "shāng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "香农信息熵：有限概率分布不确定度度量。",
+          "source_hint": "现代信息论；Dao.Analysis.Probability"
+        },
+        {
+          "id": "熵@shāng@H4#3",
+          "reading": "shāng",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "相对熵 / KL 散度（Donsker–Varadhan 变分恒等与混合 KL 界）。",
+          "source_hint": "Dao.Analysis.Probability"
+        },
+        {
+          "id": "熵@shāng@H4#4",
+          "reading": "shāng",
+          "era": "H4",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "社会/管理修辞「熵增/负熵」：脱离明确状态空间与概率测度之泛化隐喻。",
+          "source_hint": "近现代科普与管理学泛化借用",
+          "excludes": "S3 修辞隐喻，严禁冒充热力学或信息论定量定理。"
+        }
+      ]
+    },
+    {
+      "char": "梯",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "tī"
+      ],
+      "etymology_h0": "从木弟声，《说文》「木阶也」；逐级递升之阶梯，现代借译 gradient（梯度）与阶梯跃迁。",
+      "unifying_core": "逐级阶梯结构（discrete staircase）与连续变化率方向（gradient）同字合流，须严防混淆。",
+      "atlas_position": "05簇优化梯度与跃迁阶梯核心字，衔接「降」「升」「陡」。",
+      "senses": [
+        {
+          "id": "梯@tī@H0",
+          "reading": "tī",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "木制阶梯、登高器具之初象。",
+          "source_hint": "《说文·木部》「木阶也」"
+        },
+        {
+          "id": "梯@tī@H1",
+          "reading": "tī",
+          "era": "H1",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "阶梯、次第等级：按顺序离散递升之层次。",
+          "source_hint": "《庄子》《墨子》云梯、梯阶"
+        },
+        {
+          "id": "梯@tī@H4#1",
+          "reading": "tī",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "梯度与线性梯度壁（one-step GD gradient / k-XOR vanishing linear gradient）。",
+          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.CompressionAndGrokking"
+        },
+        {
+          "id": "梯@tī@H4#2",
+          "reading": "tī",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "离散跃迁阶梯（leap-k generalization staircase）。",
+          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "excludes": "连续梯度向量（H4#1）与离散复杂性阶梯（H4#2）同字同层，须显式区分。"
+        }
+      ]
+    },
+    {
+      "char": "谱",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "pǔ"
+      ],
+      "etymology_h0": "繁体作「譜」，从言普声，《说文》新附「籍录也」（汉以前多作「普」），无先秦甲骨及《说文》正文初象（h0_exempt=true）。",
+      "unifying_core": "核心跨代混淆字：籍录/世谱/乐谱（索引记录，S1/S3）vs 算子/矩阵特征值谱（spectrum，H4）。",
+      "atlas_position": "05簇特征值谱与稳定边缘核心字，衔接「秩」「值」「析」「波」。",
+      "h0_exempt": true,
+      "senses": [
+        {
+          "id": "谱@pǔ@H2#1",
+          "reading": "pǔ",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "谱牒、籍录、图谱：按关系次第登记索引之表册。",
+          "source_hint": "《史记》系表承衍至汉晋「谱录」",
+          "excludes": "索引记录表册不同于线性算子特征值集合。"
+        },
+        {
+          "id": "谱@pǔ@H2#2",
+          "reading": "pǔ",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "乐谱、棋谱：符号化离散序列与招法记录。",
+          "source_hint": "唐宋乐府与弈谱"
+        },
+        {
+          "id": "谱@pǔ@H3",
+          "reading": "pǔ",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "宗族世谱、道统法谱：宋明以降门第血统与正统性认证。",
+          "source_hint": "宋明族谱与禅门灯录",
+          "excludes": "S3 身份正统认证，严禁与数学谱理论混用。"
+        },
+        {
+          "id": "谱@pǔ@H4",
+          "reading": "pǔ",
+          "era": "H4",
+          "slot": "scale",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "特征值谱、多特征值稳定边缘与傅里叶/Walsh 频谱（MultiEigenvalueEoS / Walsh spectrum）。",
+          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Analysis.Probability"
+        }
+      ]
+    },
+    {
+      "char": "波",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "bō"
+      ],
+      "etymology_h0": "从水皮声，《说文》「水涌流也」；水面受扰起伏传播，引申为波动、传播波与频谱谐波。",
+      "unifying_core": "局部扰动沿空间/时间介质传播：物理波/Walsh 奇偶特征波（H4#1）vs 误差/扰动传播波（H4#2）。",
+      "atlas_position": "05簇扰动传播与特征波动载体，衔接「振」「谱」「旋」。",
+      "senses": [
+        {
+          "id": "波@bō@H0",
+          "reading": "bō",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "水面涌流起伏成波之初象。",
+          "source_hint": "《说文·水部》「水涌流也」"
+        },
+        {
+          "id": "波@bō@H1",
+          "reading": "bō",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "波涌、波及：局部扰动向邻域连续传递。",
+          "source_hint": "《庄子》《楚辞》波澜、波及"
+        },
+        {
+          "id": "波@bō@H2",
+          "reading": "bō",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "佛典「心波/波旬」或文学情波：心绪浮动与魔障隐喻。",
+          "source_hint": "汉译佛经及六朝文",
+          "excludes": "S3 心性修养/宗教喻义，不可混同物理波或传播函数。"
+        },
+        {
+          "id": "波@bō@H4#1",
+          "reading": "bō",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "谐波、相位波与 Walsh 奇偶正交特征函数（Walsh–Hadamard parity character）。",
+          "source_hint": "Dao.Analysis.Probability；Dao.Analysis.QuantumExactSlice"
+        },
+        {
+          "id": "波@bō@H4#2",
+          "reading": "bō",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "商展开误差传播与扰动传递波（rollout error propagation wave）。",
+          "source_hint": "Dao.Analysis.QuotientRollout"
+        }
+      ]
+    },
+    {
+      "char": "振",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "zhèn"
+      ],
+      "etymology_h0": "从手辰声，《说文》「举救也」（亦通「震」训动摇）；引申为周期性往复振荡与共振放大。",
+      "unifying_core": "受激系统在平衡位附近往复运动：稳定边缘有界振荡（EoS）vs 增益>1 共振逃逸（escape）。",
+      "atlas_position": "05簇振荡与稳定边缘动力学字，衔接「波」「旋」「势」「稳」。",
+      "senses": [
+        {
+          "id": "振@zhèn@H0",
+          "reading": "zhèn",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "举救、摇动抖振之初象。",
+          "source_hint": "《说文·手部》「举救也」"
+        },
+        {
+          "id": "振@zhèn@H1",
+          "reading": "zhèn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "振抖、震荡、往复摆动：受外激引起之动摇。",
+          "source_hint": "《诗经》「振振」；《礼记》「振河海而不泄」"
+        },
+        {
+          "id": "振@zhèn@H2",
+          "reading": "zhèn",
+          "era": "H2",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "振作、振纲：政教与精神层面的激励兴起。",
+          "source_hint": "汉唐史论与道德训诫",
+          "excludes": "S3 价值励志义，不可直作力学振荡原语。"
+        },
+        {
+          "id": "振@zhèn@H4#1",
+          "reading": "zhèn",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "边缘稳定性周期振荡与有界往复（Edge-of-Stability oscillation）。",
+          "source_hint": "Dao.Learning.MultiEigenvalueEoS"
+        },
+        {
+          "id": "振@zhèn@H4#2",
+          "reading": "zhèn",
+          "era": "H4",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "共振放大、过冲失稳与增益>1 逃逸（gain > 1 overshoot escape）。",
+          "source_hint": "Dao.Analysis.Operational；Dao.Analysis.OvershootEscape",
+          "excludes": "须区分有界稳态振荡（H4#1）与失稳发散逃逸（H4#2）。"
+        }
+      ]
+    },
+    {
+      "char": "旋",
+      "family": "05_quant_learning_dynamics",
+      "readings": [
+        "xuán",
+        "xuàn"
+      ],
+      "etymology_h0": "从㫃从疋，《说文》「周旋，旌旗之指麾也」；绕中心回转周行（xuán），急转涡旋或旋床（xuàn）。",
+      "unifying_core": "双音核心字：xuán（可逆群旋转/酉门相位旋转）vs xuàn（旋风/漩涡急转耗散），兼副词「旋即」（S2）。",
+      "atlas_position": "05簇旋转群与量子相位门字，衔接「环」「波」「振」。",
+      "senses": [
+        {
+          "id": "旋@xuán@H0",
+          "reading": "xuán",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "旌旗回转周旋指麾之初象。",
+          "source_hint": "《说文·㫃部》「周旋，旌旗之指麾也」"
+        },
+        {
+          "id": "旋@xuán@H1",
+          "reading": "xuán",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "旋转、周旋、回返：绕中枢持续回转之运动。",
+          "source_hint": "《庄子》《左传》「周旋」「旋返」"
+        },
+        {
+          "id": "旋@xuàn@H2",
+          "reading": "xuàn",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "旋风、旋涡（xuàn）：局部强急转涡流。",
+          "source_hint": "唐宋以降「旋风/旋儿」别读",
+          "excludes": "与可逆旋转（xuán）异音，耗散涡旋不同于保距旋转。"
+        },
+        {
+          "id": "旋@xuán@H3",
+          "reading": "xuán",
+          "era": "H3",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "旋即、不久：时序上紧随转折之副词义。",
+          "source_hint": "宋明史传与笔记「旋即」「旋复」"
+        },
+        {
+          "id": "旋@xuán@H4",
+          "reading": "xuán",
+          "era": "H4",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "正交/酉旋转与离散量子相位门（Q(√2,i) exact algebraic gate / rotation）。",
+          "source_hint": "Dao.Analysis.QuantumExactSlice"
+        }
+      ]
     }
   ]
 }
