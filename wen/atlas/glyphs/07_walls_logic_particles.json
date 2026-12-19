@@ -4886,6 +4886,836 @@
           "source_hint": "现代汉语「执着/着眼」；counter_regime for D-CORE-056"
         }
       ]
+    },
+    {
+      "char": "设",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "shè"
+      ],
+      "etymology_h0": "从言从殳，《说文》「施陈也」；本义为依序布置陈设器物或法度，引申为「假设/暂设」。",
+      "unifying_core": "显式放置可撤销、可检验之条件前提；严防与 S3 未证公理/独断悬设混同。",
+      "atlas_position": "07簇前提假设与防偷换基元，联结「若」「则」「例」「因」「故」与「独 ⊭」。",
+      "senses": [
+        {
+          "id": "设@shè@H0",
+          "reading": "shè",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "施陈布置：从言从殳，以言令与操作陈设器物、阵位与法度。",
+          "source_hint": "《说文·言部》「施陈也」"
+        },
+        {
+          "id": "设@shè@H1",
+          "reading": "shè",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "假设/姑且设为（Assume / Suppose）：显式标出推理所借之临时前提。",
+          "source_hint": "《墨经》《荀子》设问/设使",
+          "excludes": "「设」仅引入待检前提，不自动赋予其真实性。"
+        },
+        {
+          "id": "设@shè@H1#2",
+          "reading": "shè",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "假设项/设定（Assumption / Hypothesis）：由「设」名物化，指明列在案之条件清单。",
+          "source_hint": "先秦「所设之辞」"
+        },
+        {
+          "id": "设@shè@H3",
+          "reading": "shè",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "悬设/未证公理（Unproved Postulate / Dogma）：把本该接受反例检验的假设固化为不容置疑之绝对起点。",
+          "source_hint": "宋明本体论独断批评",
+          "excludes": "严禁将未证悬设(S3)混同为可撤回、须随结论一同携带之形式前提(S1)。"
+        },
+        {
+          "id": "设@shè@H4",
+          "reading": "shè",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "形式前提/假设参数（Hypothesis / Context Variable）：定理证明中必须显式暴露并可独立翻案之假设条件。",
+          "source_hint": "Dao.Core.Boundaries.ParamIndep"
+        }
+      ]
+    },
+    {
+      "char": "例",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "lì"
+      ],
+      "etymology_h0": "从人列声，《说文》「比也」；本义为比排列行、互相对照。",
+      "unifying_core": "以具体可核之个案充当对照、存在性见证或全称反例；严防以有限正例冒充完备证明。",
+      "atlas_position": "07簇见证与反例字，直连 Dao.Core.Witnesses 与「证」「验」「设」「虽」。",
+      "senses": [
+        {
+          "id": "例@lì@H0",
+          "reading": "lì",
+          "era": "H0",
+          "slot": "obs_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "比列对照：将相类之物并排陈列以见异同。",
+          "source_hint": "《说文·人部》「比也」"
+        },
+        {
+          "id": "例@lì@H1",
+          "reading": "lì",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "事例/成例（Example / Case）：具体可检之个案；一反例可推翻全称，有限正例不足以证全称。",
+          "source_hint": "《礼记》《荀子》比类成例"
+        },
+        {
+          "id": "例@lì@H2",
+          "reading": "lì",
+          "era": "H2",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "Fa",
+          "status": "candidate",
+          "gloss": "条例/判例：汉唐制度法典中由个案积淀而成之规则条文。",
+          "source_hint": "汉唐「律令格式例」"
+        },
+        {
+          "id": "例@lì@H4",
+          "reading": "lì",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "见证/反例模型（Witness / Counterexample）：形式构造中用来证伪全称或分离解释的具象见证。",
+          "source_hint": "Dao.Core.Witnesses"
+        }
+      ]
+    },
+    {
+      "char": "因",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yīn"
+      ],
+      "etymology_h0": "甲骨/金文象人卧席垫之形，《说文》「就也」；本义为凭藉茵席，引申为依循与原因。",
+      "unifying_core": "使后果得以成立的依赖条件；严辨先秦关系条件(H1/S1)、佛典业因(H2/U)与现代结构因果(H4/S1)。",
+      "atlas_position": "07簇因果辨析中枢字，与「果」「由」「故」「缘」构成跨代因果防混网。",
+      "senses": [
+        {
+          "id": "因@yīn@H0",
+          "reading": "yīn",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "茵席初象：人所倚凭承托之席垫（《说文》「就也」）。",
+          "source_hint": "甲骨/金文，《说文·囗部》"
+        },
+        {
+          "id": "因@yīn@H1",
+          "reading": "yīn",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none",
+            "ming_dong"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "凭借/条件起因（Relying on / Because）：先秦关系性依附条件（《庄子》「因是」），重处境依赖而非神秘宿命。",
+          "source_hint": "《墨经》《庄子·齐物论》「因是」",
+          "excludes": "先秦「因」非跨世业报，亦不等同现代干预性因果图。"
+        },
+        {
+          "id": "因@yīn@H1#2",
+          "reading": "yīn",
+          "era": "H1",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "沿袭/循因（Follow / Inherit）：由凭借转为依循既有条件继续推进之动作。",
+          "source_hint": "《论语·为政》「殷因于夏礼」"
+        },
+        {
+          "id": "因@yīn@H2",
+          "reading": "yīn",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛典亲因/业因（hetu / karma）：汉译佛典以「因(hetu)」「缘(pratyaya)」分立，并引入跨世业力因果。",
+          "source_hint": "《中论·观因缘品》；《俱舍论》",
+          "excludes": "佛典业因(U)关乎解脱与无自性，严禁混入 S1 有限动力学因果链。"
+        },
+        {
+          "id": "因@yīn@H4",
+          "reading": "yīn",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "结构成因/因果前件（Causal Antecedent / Mechanism Cause）：可由反事实干预分离之动力学成因。",
+          "source_hint": "Dao.Alignment.UnitFormation.fourRivalsAgreeOnUnperturbedTrace"
+        }
+      ]
+    },
+    {
+      "char": "由",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yóu"
+      ],
+      "etymology_h0": "甲骨文象果核抽芽或器皿引出之形，引申为「自……出」、经由与来源路径。",
+      "unifying_core": "标明结论、状态或痕迹所经由的起点与可回溯路径（「由已知求其所以然」）。",
+      "atlas_position": "07簇溯源与推导路径连接词，联结「因」「果」「故」「证」「录」。",
+      "senses": [
+        {
+          "id": "由@yóu@H0",
+          "reading": "yóu",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "萌芽引出之象：自果核或容器口端抽出通路。",
+          "source_hint": "甲骨/金文（传统亦与「𤰞」通）"
+        },
+        {
+          "id": "由@yóu@H1",
+          "reading": "yóu",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none",
+            "nominalize"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "经由/出自（From / Via）：指出某结论或结果从何起点、循哪条途径演化而来。",
+          "source_hint": "《论语》「谁能出不由户」；《孟子》「由是观之」"
+        },
+        {
+          "id": "由@yóu@H1#2",
+          "reading": "yóu",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "缘由/由来（Provenance / Origin）：由「由」名物化，指可回溯之来历记录。",
+          "source_hint": "先秦「事之所由」"
+        },
+        {
+          "id": "由@yóu@H2",
+          "reading": "yóu",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "historical_only",
+          "gloss": "任由/听凭：引申为将归宿听凭天命或他者意愿支配。",
+          "source_hint": "汉唐诗文「由命」「任由」"
+        },
+        {
+          "id": "由@yóu@H4",
+          "reading": "yóu",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "推导路径/来源归因（Derivation Path / Provenance）：显式记录前提至结论的可复核依赖链。",
+          "source_hint": "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws"
+        }
+      ]
+    },
+    {
+      "char": "果",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "guǒ"
+      ],
+      "etymology_h0": "甲骨文象木上结实之形，《说文》「木实也」；引申为后果、效验与确实兑现。",
+      "unifying_core": "条件展开后最终落定的结果或输出；严辨 S1 动力学后果、H2 佛典业果(U) 与 S3 善恶报应。",
+      "atlas_position": "07簇结果与防混核心字，与「因」构成因果主轴，与「缘」「故」「报」相连。",
+      "senses": [
+        {
+          "id": "果@guǒ@H0",
+          "reading": "guǒ",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "木上果实：草木终结所成之实体。",
+          "source_hint": "甲骨/金文，《说文·木部》「木实也」"
+        },
+        {
+          "id": "果@guǒ@H1",
+          "reading": "guǒ",
+          "era": "H1",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "结果/效验（Outcome / Consequence）：行动或条件展开后实际落地之状态（兼副词「果然」）。",
+          "source_hint": "《左传》《庄子》「果如其言」"
+        },
+        {
+          "id": "果@guǒ@H2",
+          "reading": "guǒ",
+          "era": "H2",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "U",
+          "status": "collision_flagged",
+          "gloss": "佛典业果/证果（phala / karmic fruit）：善恶业力成熟之果报及修行觉果。",
+          "source_hint": "《大智度论》；《法华经》",
+          "excludes": "佛典业果(U)属超越现世有限轨迹之解脱语境，严禁混同 S1 可观测输出。"
+        },
+        {
+          "id": "果@guǒ@H3",
+          "reading": "guǒ",
+          "era": "H3",
+          "slot": "meta",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "道德果报：宋明通俗伦理中将成败一概归结为道德善恶之必然报应。",
+          "source_hint": "宋明劝善格言",
+          "excludes": "道德果报(S3)不可替代机制与物理约束下之后果推演(S1)。"
+        },
+        {
+          "id": "果@guǒ@H4",
+          "reading": "guǒ",
+          "era": "H4",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "输出/可观测后果（Outcome / Output）：轨迹运行后产生并接受判定的终态或返回值。",
+          "source_hint": "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+        }
+      ]
+    },
+    {
+      "char": "乃",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "nǎi"
+      ],
+      "etymology_h0": "甲骨文象气欲舒出而曲折难通之形，《说文》「曳词之难也」；假借为承接连词「方才/于是」与判断词「乃是」。",
+      "unifying_core": "标明前置阻碍或条件满足后方才触发之承接关系（严辨「于是」与判断系词「即是」）。",
+      "atlas_position": "07簇门控承接虚词，联结「则」「即」「故」「尚」「犹」。",
+      "senses": [
+        {
+          "id": "乃@nǎi@H0",
+          "reading": "nǎi",
+          "era": "H0",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "气曲曳出：象话语受阻后曲折续出之声势。",
+          "source_hint": "甲骨文，《说文·乃部》「曳词之难也」"
+        },
+        {
+          "id": "乃@nǎi@H1#1",
+          "reading": "nǎi",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "于是/方才（Only then）：条件满足或经过某阶段后方才得以发生。",
+          "source_hint": "《尚书》《史记》「然后乃可」"
+        },
+        {
+          "id": "乃@nǎi@H1#2",
+          "reading": "nǎi",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "乃是/就是（Copula Is）：判断指认用法；不等同于双向严格等价。",
+          "source_hint": "先秦两汉「此乃……」"
+        },
+        {
+          "id": "乃@nǎi@H4",
+          "reading": "nǎi",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "门控后继（Gated Sequential Then）：前置守卫或延迟到期后方才放行之状态转移。",
+          "source_hint": "Dao.Alignment.BrakeReview"
+        }
+      ]
+    },
+    {
+      "char": "故",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "gù"
+      ],
+      "etymology_h0": "从攴古声，《说文》「使为之也」；本义为驱促成事，后分化为因果推论「所以」(H1#1)、旧态「故旧」(H1#2)、刻意「故意」(H1#3)。",
+      "unifying_core": "同读同形高危三歧词：原因/推论结论（therefore/cause）vs 过往旧态（stale/old）vs 有意刻意（deliberate）。",
+      "atlas_position": "07簇核心逻辑与高危三歧字，直连「因」「由」「果」「则」「设」「即」。",
+      "senses": [
+        {
+          "id": "故@gù@H0",
+          "reading": "gù",
+          "era": "H0",
+          "slot": "intervention_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "击促使为：从攴古声，本义为推动促成某事。",
+          "source_hint": "《说文·攴部》「使为之也」"
+        },
+        {
+          "id": "故@gù@H1#1",
+          "reading": "gù",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "所以/成因（Therefore / Cause）：《墨经》「故，所得而后成也」，标示前件成因或推论承接。",
+          "source_hint": "《墨经·经上》「故，所得而后成也」"
+        },
+        {
+          "id": "故@gù@H1#2",
+          "reading": "gù",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "旧的/过往态（Old / Stale）：与当下新态相对之既有旧态（如「温故」「故态」）。",
+          "source_hint": "《论语·为政》「温故而知新」"
+        },
+        {
+          "id": "故@gù@H1#3",
+          "reading": "gù",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "故意/刻意（Deliberately）：主体明知而有意为之，与无意误失相对。",
+          "source_hint": "《礼记》《史记》「故为」「故意」"
+        },
+        {
+          "id": "故@gù@H4",
+          "reading": "gù",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "蕴涵导出（Therefore / Entailment）：形式证明中由已列前提合法推出后件之连接词。",
+          "source_hint": "Dao.Core.Boundaries"
+        }
+      ]
+    },
+    {
+      "char": "虽",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "suī"
+      ],
+      "etymology_h0": "从虫唯声，《说文》「似蜥蜴而大」；先秦假借为让步连词「虽然/即使」。",
+      "unifying_core": "承认前提 A 局部成立，同时显式阻断从 A 直推预期结论 B（反例与例外隔离器）。",
+      "atlas_position": "07簇让步与非蕴涵（⊭）关键虚词，联结「然」「而」「独」「未」「例」。",
+      "senses": [
+        {
+          "id": "虽@suī@H0",
+          "reading": "suī",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "大蜥蜴初象（《说文》本义，后纯作假借让步词）。",
+          "source_hint": "《说文·虫部》「似蜥蜴而大」"
+        },
+        {
+          "id": "虽@suī@H1",
+          "reading": "suī",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "虽然/即使（Although / Even if）：让步标示，承认前件成立却拒绝推出惯常结论。",
+          "source_hint": "《论语》《孟子》「虽……然……」"
+        },
+        {
+          "id": "虽@suī@H4",
+          "reading": "suī",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "反例让步/非蕴涵隔离（Concessive Guard / Non-Entailment Marker）：保持 A 为真同时引入 B 不成立之独立见证。",
+          "source_hint": "Dao.Core.Boundaries.ParamIndep.cannotEntail"
+        }
+      ]
+    },
+    {
+      "char": "犹",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yóu"
+      ],
+      "etymology_h0": "从犬酋声，《说文》「玃属」；先秦假借为副词「依然/尚且」与类比连词「如同」。",
+      "unifying_core": "标记扰动或推移后的持续存续（still），需严辨其与比喻类比（like）的混用。",
+      "atlas_position": "07簇存续副词与类比警示虚词，联结「尚」「恒」「若」「未」。",
+      "senses": [
+        {
+          "id": "犹@yóu@H0",
+          "reading": "yóu",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "玃属兽象（《说文》本义；引申为多疑之「犹豫」）。",
+          "source_hint": "《说文·犬部》「玃属」"
+        },
+        {
+          "id": "犹@yóu@H1#1",
+          "reading": "yóu",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "依然/尚且（Still / Yet）：标示状态在变迁、扰动或耗损之后仍保持未失。",
+          "source_hint": "《论语》「犹之与人也」；《左传》「犹在」"
+        },
+        {
+          "id": "犹@yóu@H1#2",
+          "reading": "yóu",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S2",
+          "status": "candidate",
+          "gloss": "如同/好比（Like / Resembles）：经验类比连接，不构成同构或等价证明。",
+          "source_hint": "《孟子》「犹缘木而求鱼也」"
+        },
+        {
+          "id": "犹@yóu@H4",
+          "reading": "yóu",
+          "era": "H4",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "跨步存续（Still Persists / Preserved Under Step）：经扰动或过渡步后性质仍成立。",
+          "source_hint": "Dao.Core.Persistence"
+        }
+      ]
+    },
+    {
+      "char": "尚",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "shàng"
+      ],
+      "etymology_h0": "从八向声，《说文》「曾也，庶几也」；本义为向上叠加增高（通「上」），引申为「仍/尚且」及「崇尚」。",
+      "unifying_core": "标明时点上尚未归零、仍余可用裕度之状态副词；严辨 S1 存续「尚且」与 S3 规范「崇尚」。",
+      "atlas_position": "07簇余裕时态与规范偏好辨析字，联结「犹」「未」「恒」「义」。",
+      "senses": [
+        {
+          "id": "尚@shàng@H0",
+          "reading": "shàng",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "曾上增高：从八向声，象气向上舒散增高之形。",
+          "source_hint": "《说文·八部》「曾也，庶几也」"
+        },
+        {
+          "id": "尚@shàng@H1#1",
+          "reading": "shàng",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "尚且/还（Still / As yet）：标记尚未终止、仍具可逆窗口或余量（「尚可」「尚未」）。",
+          "source_hint": "《论语》《史记》「尚可」「尚余」"
+        },
+        {
+          "id": "尚@shàng@H1#2",
+          "reading": "shàng",
+          "era": "H1",
+          "slot": "pred",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S3",
+          "status": "collision_flagged",
+          "gloss": "崇尚/推尊（Esteem / Value）：表达价值偏好（如「尚贤」「尚德」），属规范评价层。",
+          "source_hint": "《墨子·尚贤》",
+          "excludes": "规范偏好(S3)不可混同为时态余量判定(S1)。"
+        },
+        {
+          "id": "尚@shàng@H4",
+          "reading": "shàng",
+          "era": "H4",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "窗口尚存/仍未破底（Still Viable / Pre-Horizon）：截止或不可逆门槛到来前仍具修正余地。",
+          "source_hint": "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability"
+        }
+      ]
+    },
+    {
+      "char": "亦",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "yì"
+      ],
+      "etymology_h0": "甲骨/金文象人正立而标出两腋，《说文》「人之臂亦也」（后造「腋」）；假借为副词「也/同样」。",
+      "unifying_core": "把同一谓词、约束或限制对称延伸至第二主体或对偶分支。",
+      "atlas_position": "07簇并列对称延伸虚词，联结「且」「并」「同」「互」。",
+      "senses": [
+        {
+          "id": "亦@yì@H0",
+          "reading": "yì",
+          "era": "H0",
+          "slot": "carrier",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "人之两腋：象人形并指示两侧腋窝（后假借虚化）。",
+          "source_hint": "甲骨/金文，《说文·大部》「人之臂亦也」"
+        },
+        {
+          "id": "亦@yì@H1",
+          "reading": "yì",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "也/同样（Also / Likewise）：标示另一处境或分支受同一法则或局限约束。",
+          "source_hint": "《论语》「不亦说乎」；《孟子》「亦若是」"
+        },
+        {
+          "id": "亦@yì@H4",
+          "reading": "yì",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "对称延及/并行适用（Likewise / Symmetric Clause）：将同一命题同步延及第二分支或对偶模型。",
+          "source_hint": "Dao.Core.Boundaries"
+        }
+      ]
+    },
+    {
+      "char": "即",
+      "family": "07_walls_logic_particles",
+      "readings": [
+        "jí"
+      ],
+      "etymology_h0": "甲骨文象人跪坐就食于簋旁，《说文》「即食也」；与「既」（已食回头）严格对举，引申为「立即」「即是」「即使」。",
+      "unifying_core": "同形三用高危词：零延迟立即触发(H1#1) vs 定义等价指认(H1#2) vs 假设让步(H1#3)。",
+      "atlas_position": "07簇紧接触发与定义等价虚词，联结「既」「乃」「则」「同」「虽」。",
+      "senses": [
+        {
+          "id": "即@jí@H0",
+          "reading": "jí",
+          "era": "H0",
+          "slot": "step_op",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "historical_only",
+          "gloss": "跪就食器：人面向簋器将食，与「既」背食已毕对举。",
+          "source_hint": "甲骨/金文，《说文·皀部》「即食也」"
+        },
+        {
+          "id": "即@jí@H1#1",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "adverb",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "当即/立即（Immediately）：零延迟紧接响应，无等待或缓冲窗口。",
+          "source_hint": "《史记》「即行」「即时」"
+        },
+        {
+          "id": "即@jí@H1#2",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "即是/等于（Namely / Is）：定义性指认；未经证明不可轻作「即」。",
+          "source_hint": "先秦两汉释义「A即B也」"
+        },
+        {
+          "id": "即@jí@H1#3",
+          "reading": "jí",
+          "era": "H1",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "candidate",
+          "gloss": "即使/纵然（Even if）：假设让步连接词（如「即令」「即或」）。",
+          "source_hint": "两汉魏晋「即令/即便」"
+        },
+        {
+          "id": "即@jí@H4",
+          "reading": "jí",
+          "era": "H4",
+          "slot": "connective",
+          "shifts_allowed": [
+            "none"
+          ],
+          "stratum": "S1",
+          "status": "mapped",
+          "gloss": "定义等价/充要等同（Definitional Iff / Zero-Delay）：严格对应 `=` / `↔` 或零步触发。",
+          "source_hint": "Dao.Core.NumberGenesis.behEqIffContinuationSame"
+        }
+      ]
     }
   ]
 }
