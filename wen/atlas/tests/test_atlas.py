@@ -736,8 +736,8 @@ class ResolverTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
         chk = json.loads(proc.stdout)
         self.assertTrue(chk["ok"])
-        self.assertEqual(chk["passed"], 15)
-        self.assertEqual(chk["total"], 15)
+        self.assertEqual(chk["passed"], 20)
+        self.assertEqual(chk["total"], 20)
 
         proc2 = subprocess.run(
             [sys.executable, "-B", "-O", str(TOOL), "resolve", "--text", "度以度之", "--json"],

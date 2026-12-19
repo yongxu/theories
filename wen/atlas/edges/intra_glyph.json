@@ -222,6 +222,38 @@
       "note": "形式化为构造见证与分裂对举证。"
     },
     {
+      "from": "乃@nǎi@H0",
+      "to": "乃@nǎi@H1#1",
+      "type": "evolves_to",
+      "note": "由气曲难出(H0)演变为门控承接「方才/于是」(H1#1)。"
+    },
+    {
+      "from": "乃@nǎi@H0",
+      "to": "乃@nǎi@H1#2",
+      "type": "evolves_to",
+      "note": "由气曲曳出之承接语势假借引申为判断系词「乃是」(H1#2)。"
+    },
+    {
+      "from": "乃@nǎi@H1#1",
+      "to": "乃@nǎi@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "temporal_then_vs_copula_is",
+      "note": "同代同槽警示：时序门控「方才」(H1#1)不可混同为判断系词「乃是」(H1#2)。"
+    },
+    {
+      "from": "乃@nǎi@H1#1",
+      "to": "乃@nǎi@H4",
+      "type": "evolves_to",
+      "note": "「方才」精准化为条件满足后放行之门控后继(H4)。"
+    },
+    {
+      "from": "乃@nǎi@H1#2",
+      "to": "乃@nǎi@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "copula_is_vs_gated_then",
+      "note": "判断系词「乃是」(H1#2)不可混同为门控后继「方才」(H4)。"
+    },
+    {
       "from": "久@jiǔ@H0",
       "to": "久@jiǔ@H1",
       "type": "evolves_to",
@@ -285,6 +317,25 @@
       "note": "领属投影与宾格代词同形同音，依句法位置消歧。"
     },
     {
+      "from": "乏@fá@H0",
+      "to": "乏@fá@H1",
+      "type": "evolves_to",
+      "note": "反正为乏引申为缺乏困乏。"
+    },
+    {
+      "from": "乏@fá@H1",
+      "to": "乏@fá@H4",
+      "type": "evolves_to",
+      "note": "短缺演化为不可靠总额抵消之必要项缺失。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "乏@fá@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "乐@lè@H1",
       "to": "乐@lè@H4",
       "type": "evolves_to",
@@ -341,6 +392,31 @@
       "type": "conflation_hazard",
       "note": "跨层混用红线：乐@yuè@H3（S3/historical_only）严禁混同于 乐@yuè@H1（S1）。",
       "hazard_kind": "stratum_conflation"
+    },
+    {
+      "from": "习@xí@H0",
+      "to": "习@xí@H1",
+      "type": "evolves_to",
+      "note": "习(xí) 历时语义演进：雏鸟数飞 → 时习演练。"
+    },
+    {
+      "from": "习@xí@H1",
+      "to": "习@xí@H2",
+      "type": "stratum_split",
+      "note": "S1 技能反复演练与 S3 佛典/社会「积习/习气」分层。"
+    },
+    {
+      "from": "习@xí@H1",
+      "to": "习@xí@H4",
+      "type": "conflation_hazard",
+      "note": "跨代混淆：具身试飞反馈演练 vs 固定损失下的样本重复迭代。",
+      "hazard_kind": "embodied_practice_vs_epoch_rehearsal"
+    },
+    {
+      "from": "习@xí@H1",
+      "to": "习@xí@H4",
+      "type": "evolves_to",
+      "note": "习(xí) 现代借译：时习 → 迭代训练轮次与重放演练。"
     },
     {
       "from": "予@yǔ@H0",
@@ -433,6 +509,70 @@
       "to": "亡@wáng@H4",
       "type": "evolves_to",
       "note": "形式化为逃逸出存续核与不可逆崩塌。"
+    },
+    {
+      "from": "交@jiāo@H0",
+      "to": "交@jiāo@H1",
+      "type": "evolves_to",
+      "note": "两胫相交引申为空间交叉与往来互易。"
+    },
+    {
+      "from": "交@jiāo@H0",
+      "to": "交@jiāo@H3",
+      "type": "conflation_hazard",
+      "note": "H0 两胫相交初象（S1）不可混同于宋明阴阳交感本体（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "交@jiāo@H1",
+      "to": "交@jiāo@H2",
+      "type": "evolves_to",
+      "note": "往来互易引申为汉唐交付文书官物之「交割」。"
+    },
+    {
+      "from": "交@jiāo@H1",
+      "to": "交@jiāo@H3",
+      "type": "stratum_split",
+      "note": "S1 交叉往来分化为宋明「阴阳相交」伦理本体（S3）。"
+    },
+    {
+      "from": "交@jiāo@H1",
+      "to": "交@jiāo@H4",
+      "type": "conflation_hazard",
+      "note": "高危混用：无向「交集」(A∩B) 绝非有向且须检前像覆盖的「交接」(Handoff)！",
+      "hazard_kind": "intersection_vs_handoff"
+    },
+    {
+      "from": "交@jiāo@H2",
+      "to": "交@jiāo@H4",
+      "type": "evolves_to",
+      "note": "交付移交演化为形式化跨主体交接协议（Handoff）。"
+    },
+    {
+      "from": "交@jiāo@H3",
+      "to": "交@jiāo@H4",
+      "type": "conflation_hazard",
+      "note": "宋明阴阳交感本体（S3）不可混作并发交接信道（S1）。",
+      "hazard_kind": "s3_to_s1_handoff"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "交@jiāo@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "亦@yì@H0",
+      "to": "亦@yì@H1",
+      "type": "evolves_to",
+      "note": "人之两腋(H0)假借为对称副词「也/同样」(H1)。"
+    },
+    {
+      "from": "亦@yì@H1",
+      "to": "亦@yì@H4",
+      "type": "evolves_to",
+      "note": "对称副词精准化为并行命题适用连接词(H4)。"
     },
     {
       "from": "人@rén@H0",
@@ -730,6 +870,31 @@
       "note": "多音分化：zuò（兴作/作品）vs zuō（手工作坊）。"
     },
     {
+      "from": "例@lì@H0",
+      "to": "例@lì@H1",
+      "type": "evolves_to",
+      "note": "由比列对照(H0)引申为具体事例/成例(H1)。"
+    },
+    {
+      "from": "例@lì@H1",
+      "to": "例@lì@H2",
+      "type": "stratum_split",
+      "note": "S1 逻辑事例与 Fa 制度判例/条例分层。"
+    },
+    {
+      "from": "例@lì@H1",
+      "to": "例@lì@H4",
+      "type": "evolves_to",
+      "note": "事例抽象为形式反例/存在性见证模型(H4)。"
+    },
+    {
+      "from": "例@lì@H2",
+      "to": "例@lì@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "fa_precedent_vs_s1_universal_proof",
+      "note": "制度判例或有限正例不可冒充 S1 全称证明。"
+    },
+    {
       "from": "信@xìn@H0",
       "to": "信@xìn@H1",
       "type": "evolves_to",
@@ -869,6 +1034,32 @@
       "note": "倒(dǎo) H0/S1 → H1/S1：历时词义引申演进。"
     },
     {
+      "from": "借@jiè@H0",
+      "to": "借@jiè@H1",
+      "type": "evolves_to",
+      "note": "约期暂假引申为借力与借用。"
+    },
+    {
+      "from": "借@jiè@H1",
+      "to": "借@jiè@H4",
+      "type": "conflation_hazard",
+      "note": "将外部借入混入自有盈余会遮蔽真实存续下界。",
+      "hazard_kind": "borrowed_vs_owned_margin"
+    },
+    {
+      "from": "借@jiè@H1",
+      "to": "借@jiè@H4",
+      "type": "evolves_to",
+      "note": "跨期借用演化为附还债约束的信用预支。"
+    },
+    {
+      "from": "借@jiè@H4",
+      "to": "借@jiè@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "值@zhí@H0",
       "to": "值@zhí@H1",
       "type": "evolves_to",
@@ -979,6 +1170,38 @@
       "to": "偶@ǒu@H4",
       "type": "evolves_to",
       "note": "偶(ǒu/pred) 历时语义演进：H1 → H4。"
+    },
+    {
+      "from": "偿@cháng@H0",
+      "to": "偿@cháng@H1",
+      "type": "evolves_to",
+      "note": "按值归还引申为偿债与抵补亏空。"
+    },
+    {
+      "from": "偿@cháng@H1",
+      "to": "偿@cháng@H2",
+      "type": "stratum_split",
+      "note": "S1 有限抵补转向汉唐因果「偿宿债」（S3）。"
+    },
+    {
+      "from": "偿@cháng@H1",
+      "to": "偿@cháng@H4",
+      "type": "evolves_to",
+      "note": "有限偿付演化为探针代价与净额抵补。"
+    },
+    {
+      "from": "偿@cháng@H2",
+      "to": "偿@cháng@H4",
+      "type": "conflation_hazard",
+      "note": "因果报偿（S3）不可混作可核算的有限资源抵补（S1）。",
+      "hazard_kind": "s3_to_s1_repay"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "偿@cháng@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "储@chǔ@H0",
@@ -1174,6 +1397,38 @@
       "note": "近现代转为域内写闭包与封装内部。"
     },
     {
+      "from": "写@xiè@H0",
+      "to": "写@xiè@H1",
+      "type": "evolves_to",
+      "note": "室中置物倾倒引申为先秦「倾吐/排空」（xiè）。"
+    },
+    {
+      "from": "写@xiè@H1",
+      "to": "写@xiě@H2",
+      "type": "polyphonic_pair",
+      "note": "先秦倾泻义读 `xiè` 与汉唐转写书写义读 `xiě` 形成古今破音大裂变！"
+    },
+    {
+      "from": "写@xiè@H1",
+      "to": "写@xiě@H4",
+      "type": "conflation_hazard",
+      "note": "极高危古今混用：先秦「我心写兮」之倾泻(xiè)绝非现代 WriteGraph 之写边写入(xiě)！",
+      "hazard_kind": "diachronic_pour_vs_write"
+    },
+    {
+      "from": "写@xiě@H2",
+      "to": "写@xiě@H4",
+      "type": "evolves_to",
+      "note": "书写抄录演化为状态节点/寄存器写操作（DynamicWriteGraph）。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "写@xiě@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "决@jué@H0",
       "to": "决@jué@H1",
       "type": "evolves_to",
@@ -1222,6 +1477,31 @@
       "to": "凡@fán@H1",
       "type": "evolves_to",
       "note": "由器皿总括初象引申为全称量化词「凡」(∀)。"
+    },
+    {
+      "from": "凭@píng@H0",
+      "to": "凭@píng@H1",
+      "type": "evolves_to",
+      "note": "倚几凭身引申为依仗凭籍。"
+    },
+    {
+      "from": "凭@píng@H1",
+      "to": "凭@píng@H2",
+      "type": "evolves_to",
+      "note": "依仗演化为汉唐官府勘合文凭。"
+    },
+    {
+      "from": "凭@píng@H2",
+      "to": "凭@píng@H4",
+      "type": "evolves_to",
+      "note": "文凭演化为可验签凭证与审计步证书。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "凭@píng@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "分@fèn@H1",
@@ -1365,13 +1645,6 @@
       "to": "删@shān@H4",
       "type": "stratum_split",
       "note": "删(shān) H1/S1 → H4/S2：跨层分立，严禁混同。"
-    },
-    {
-      "from": "删@shān@H4",
-      "to": "删@shān@H1",
-      "type": "conflation_hazard",
-      "note": "跨层混用红线：删@shān@H4（S2/collision_flagged）严禁混同于 删@shān@H1（S1）。",
-      "hazard_kind": "stratum_conflation"
     },
     {
       "from": "判@pàn@H0",
@@ -1518,6 +1791,68 @@
       "note": "前(qián/scope) 历时语义演进：H1 → H4。"
     },
     {
+      "from": "剖@pōu@H0",
+      "to": "剖@pōu@H1#1",
+      "type": "evolves_to",
+      "note": "剖(pōu) 历时语义演进：H0 → H1 剖分。"
+    },
+    {
+      "from": "剖@pōu@H1#1",
+      "to": "剖@pōu@H1#2",
+      "type": "stratum_split",
+      "note": "S1 空间/结构剖分与 S2 论辩剖白心迹分层。"
+    },
+    {
+      "from": "剖@pōu@H1#1",
+      "to": "剖@pōu@H4",
+      "type": "evolves_to",
+      "note": "剖(pōu) 现代形式化：剖分 → 域/覆盖图册切片划分。"
+    },
+    {
+      "from": "剪@jiǎn@H0",
+      "to": "剪@jiǎn@H1#1",
+      "type": "evolves_to",
+      "note": "剪(jiǎn) 历时语义演进：H0 → H1。"
+    },
+    {
+      "from": "剪@jiǎn@H0",
+      "to": "剪@jiǎn@H4#2",
+      "type": "evolves_to",
+      "note": "剪(jiǎn) 历时延展：齐整裁切初象 → 梯度裁剪与权重剪枝。"
+    },
+    {
+      "from": "剪@jiǎn@H1#1",
+      "to": "剪@jiǎn@H1#2",
+      "type": "shift_derives",
+      "note": "名物化：「剪」由裁切动作转指被裁断之片或所成边界。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "剪@jiǎn@H1#1",
+      "to": "剪@jiǎn@H2",
+      "type": "evolves_to",
+      "note": "剪(jiǎn) 历时语义演进：H1 → H2 修剪裁润。"
+    },
+    {
+      "from": "剪@jiǎn@H1#1",
+      "to": "剪@jiǎn@H4#2",
+      "type": "evolves_to",
+      "note": "剪(jiǎn) 现代借译：剪除支路 → 梯度裁剪/参数剥离。"
+    },
+    {
+      "from": "剪@jiǎn@H2",
+      "to": "剪@jiǎn@H4#1",
+      "type": "evolves_to",
+      "note": "剪(jiǎn) 现代形式化：修剪 → 动态写图气隙切边。"
+    },
+    {
+      "from": "剪@jiǎn@H4#1",
+      "to": "剪@jiǎn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异算子：写图边剪除切断多跳因果（upstreamCut）vs 训练中梯度裁剪/参数剪枝。",
+      "hazard_kind": "graph_cut_vs_gradient_clip"
+    },
+    {
       "from": "动@dòng@H0",
       "to": "动@dòng@H1",
       "type": "evolves_to",
@@ -1618,6 +1953,32 @@
       "to": "化@huà@H4",
       "type": "evolves_to",
       "note": "形式化为态射与跨载体转换（transform）。"
+    },
+    {
+      "from": "匮@kuì@H0",
+      "to": "匮@kuì@H1",
+      "type": "evolves_to",
+      "note": "盛物之匣引申为空匮缺竭。"
+    },
+    {
+      "from": "匮@kuì@H1",
+      "to": "匮@kuì@H0",
+      "type": "shift_derives",
+      "note": "不及物态转为使之如此之使动用法。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "匮@kuì@H1",
+      "to": "匮@kuì@H4",
+      "type": "evolves_to",
+      "note": "财竭缺用演化为储量跌破底线（floor breach）。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "匮@kuì@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "升@shēng@H0",
@@ -1725,6 +2086,45 @@
       "note": "形式化为失稳/越界风险与危险态。"
     },
     {
+      "from": "即@jí@H0",
+      "to": "即@jí@H1#1",
+      "type": "evolves_to",
+      "note": "跪就食器(H0)引申为零延迟「当即」(H1#1)。"
+    },
+    {
+      "from": "即@jí@H0",
+      "to": "即@jí@H1#2",
+      "type": "evolves_to",
+      "note": "就近契合引申为定义指认「即是」(H1#2)。"
+    },
+    {
+      "from": "即@jí@H1#1",
+      "to": "即@jí@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "immediate_vs_definitional_iff",
+      "note": "三歧辨析：零延迟「立即」(H1#1)与等价定义「即是」(H1#2)不可混同。"
+    },
+    {
+      "from": "即@jí@H1#2",
+      "to": "即@jí@H1#3",
+      "type": "conflation_hazard",
+      "hazard_kind": "definitional_iff_vs_even_if",
+      "note": "三歧辨析：等价指认「即是」(H1#2)与让步假设「即使」(H1#3)语义相反，严禁混同。"
+    },
+    {
+      "from": "即@jí@H1#2",
+      "to": "即@jí@H4",
+      "type": "evolves_to",
+      "note": "定义指认严格化为形式等价 iff(H4)。"
+    },
+    {
+      "from": "即@jí@H1#3",
+      "to": "即@jí@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "even_if_vs_definitional_iff",
+      "note": "让步假设「即使」(H1#3)不可混同为严格定义等价 iff(H4)。"
+    },
+    {
       "from": "卷@juǎn@H0",
       "to": "卷@juǎn@H1",
       "type": "evolves_to",
@@ -1816,6 +2216,37 @@
       "to": "参@cēn@H1",
       "type": "polyphonic_pair",
       "note": "核心多音字：cān（参验/参照/参数）vs cēn（参差不齐）。"
+    },
+    {
+      "from": "叉@chā@H0",
+      "to": "叉@chā@H1",
+      "type": "evolves_to",
+      "note": "叉(chā) 历时语义演进：手指交错 → 路径分叉。"
+    },
+    {
+      "from": "叉@chā@H1",
+      "to": "叉@chá@H2#1",
+      "type": "conflation_hazard",
+      "note": "破音辨义：分支裂变（chā）vs 通道梗阻卡住（chá）。",
+      "hazard_kind": "polyphonic_branch_vs_jam"
+    },
+    {
+      "from": "叉@chā@H1",
+      "to": "叉@chá@H2#1",
+      "type": "polyphonic_pair",
+      "note": "「叉」破音异读配对：chā（分叉）vs chá（梗阻卡住）。"
+    },
+    {
+      "from": "叉@chā@H1",
+      "to": "叉@chā@H4",
+      "type": "evolves_to",
+      "note": "叉(chā) 现代形式化：歧路分叉 → 分枝库存树/轨迹分裂。"
+    },
+    {
+      "from": "叉@chā@H1",
+      "to": "叉@chǎ@H2#2",
+      "type": "polyphonic_pair",
+      "note": "「叉」破音异读配对：chā（分叉）vs chǎ（张开距隔）。"
     },
     {
       "from": "及@jí@H0",
@@ -2086,6 +2517,43 @@
       "note": "同字异读：fǒu 为逻辑否定值，pǐ 为易经否卦闭塞态。"
     },
     {
+      "from": "告@gào@H0",
+      "to": "告@gào@H1",
+      "type": "evolves_to",
+      "note": "由牛角横木示警(H0)引申为显式报告通知(H1)。"
+    },
+    {
+      "from": "告@gào@H1",
+      "to": "告@gào@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由报告动作转为可留痕核对之告示/报告书。"
+    },
+    {
+      "from": "告@gào@H1",
+      "to": "告@gào@H2",
+      "type": "stratum_split",
+      "note": "S1 一般报告通知与 Fa 司法控告程序分层。"
+    },
+    {
+      "from": "告@gào@H1",
+      "to": "告@gào@H4",
+      "type": "evolves_to",
+      "note": "报告通知精准化为 ProjectedReport 显式报告输出(H4)。"
+    },
+    {
+      "from": "告@gào@H1",
+      "to": "告@gù@H1",
+      "type": "polyphonic_pair",
+      "note": "「告」破音异读：gào（报告、控告）vs gù（礼制虔告/告朔/出必告），严禁混读混槽。"
+    },
+    {
+      "from": "告@gào@H1",
+      "to": "告@gù@H1",
+      "type": "stratum_split",
+      "note": "S1 信息上报(gào)与 S2 礼制启告(gù)分读分层。"
+    },
+    {
       "from": "命@mìng@H0",
       "to": "命@mìng@H1",
       "type": "stratum_split",
@@ -2290,6 +2758,45 @@
       "to": "回@huí@H4",
       "type": "evolves_to",
       "note": "近现代精确化为反馈回路与周期环。"
+    },
+    {
+      "from": "因@yīn@H0",
+      "to": "因@yīn@H1",
+      "type": "evolves_to",
+      "note": "由茵席凭藉(H0)引申为关系性条件起因(H1)。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "因@yīn@H1#2",
+      "type": "shift_derives",
+      "shift": "ming_dong",
+      "note": "转类：由条件连词转为依循沿袭之动词。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "因@yīn@H2",
+      "type": "conflation_hazard",
+      "hazard_kind": "h1_condition_vs_h2_karma",
+      "note": "先秦关系条件「因是」(H1/S1)非汉译佛典业力之因(H2/U)。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "因@yīn@H2",
+      "type": "stratum_split",
+      "note": "H1/S1 关系条件与 H2/U 佛典亲因/业因跨层分立。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "因@yīn@H4",
+      "type": "evolves_to",
+      "note": "先秦条件依赖精准化为现代干预性结构成因(H4)。"
+    },
+    {
+      "from": "因@yīn@H2",
+      "to": "因@yīn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "u_buddhist_hetu_vs_s1_causal",
+      "note": "严禁将佛典业因 hetu(U)混同为 S1 有限动力学因果前件。"
     },
     {
       "from": "圆@yuán@H0",
@@ -2842,6 +3349,38 @@
       "note": "形式化为存续核成员与持续性（`Gfp` / viability）。"
     },
     {
+      "from": "学@xué@H0",
+      "to": "学@xué@H1",
+      "type": "evolves_to",
+      "note": "学(xué) 历时语义演进：H0 受教仿习 → H1 践行问学。"
+    },
+    {
+      "from": "学@xué@H1",
+      "to": "学@xué@H3",
+      "type": "stratum_split",
+      "note": "S1 实践求艺与 S3 宋明心性道德本体「为己之学」分层。"
+    },
+    {
+      "from": "学@xué@H1",
+      "to": "学@xué@H4",
+      "type": "conflation_hazard",
+      "note": "跨代混淆：先秦具身仿习交互之「学」vs 现代无具身经验的梯度优化学习。",
+      "hazard_kind": "preqin_imitation_vs_ml_learning"
+    },
+    {
+      "from": "学@xué@H1",
+      "to": "学@xué@H4",
+      "type": "evolves_to",
+      "note": "学(xué) 现代借译：先秦仿习 → 统计/机器学习与 ICL。"
+    },
+    {
+      "from": "学@xué@H3",
+      "to": "学@xué@H4",
+      "type": "conflation_hazard",
+      "note": "跨层红线：宋明道德修养本体（S3）不可混同算法学习动力学（S1）。",
+      "hazard_kind": "moral_cultivation_vs_ml_learning"
+    },
+    {
       "from": "宁@nìng@H1",
       "to": "宁@níng@H0",
       "type": "polyphonic_pair",
@@ -3281,6 +3820,31 @@
       "shift": "yi_dong"
     },
     {
+      "from": "尚@shàng@H0",
+      "to": "尚@shàng@H1#1",
+      "type": "evolves_to",
+      "note": "向上增高(H0)引申为时态余量副词「尚且/还」(H1#1)。"
+    },
+    {
+      "from": "尚@shàng@H1#1",
+      "to": "尚@shàng@H1#2",
+      "type": "stratum_split",
+      "note": "S1 时态余量「尚且」与 S3 规范偏好「崇尚」分层。"
+    },
+    {
+      "from": "尚@shàng@H1#1",
+      "to": "尚@shàng@H4",
+      "type": "evolves_to",
+      "note": "时态余量精准化为修正窗口尚存(H4)。"
+    },
+    {
+      "from": "尚@shàng@H1#2",
+      "to": "尚@shàng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_esteem_vs_s1_still_viable",
+      "note": "规范价值推尊(S3)不可混同为窗口尚存之状态判定(S1)。"
+    },
+    {
       "from": "尽@jìn@H0",
       "to": "尽@jìn@H1",
       "type": "evolves_to",
@@ -3409,6 +3973,25 @@
       "to": "岁@suì@H4",
       "type": "evolves_to",
       "note": "抽象为离散季节轮次步单位（season / cycle）。"
+    },
+    {
+      "from": "嵌@qiàn@H2",
+      "to": "嵌@qiàn@H3",
+      "type": "evolves_to",
+      "note": "嵌(qiàn) 历时语义演进：开张山貌 → 镶嵌嵌入。"
+    },
+    {
+      "from": "嵌@qiàn@H3",
+      "to": "嵌@qiàn@H4#1",
+      "type": "evolves_to",
+      "note": "嵌(qiàn) 现代形式化：镶嵌 → 保守嵌入/代数单射嵌入。"
+    },
+    {
+      "from": "嵌@qiàn@H4#1",
+      "to": "嵌@qiàn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异质：保单射保守嵌入 vs 可能产生 Welch 干涉的叠加向量嵌入。",
+      "hazard_kind": "conservative_vs_superposition_embed"
     },
     {
       "from": "左@zuǒ@H1",
@@ -3837,6 +4420,31 @@
       "note": "形式化为分裂见证与结果分叉。"
     },
     {
+      "from": "弈@yì@H0",
+      "to": "弈@yì@H1",
+      "type": "evolves_to",
+      "note": "从围棋对局器具(H0)引申为多方策略交互动作(H1)。"
+    },
+    {
+      "from": "弈@yì@H0",
+      "to": "弈@yì@H1#2",
+      "type": "evolves_to",
+      "note": "由围棋器具初象直接延续为名物化之棋局/博弈结构。"
+    },
+    {
+      "from": "弈@yì@H1",
+      "to": "弈@yì@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由对弈动作转为博弈结构/棋局。"
+    },
+    {
+      "from": "弈@yì@H1",
+      "to": "弈@yì@H4",
+      "type": "evolves_to",
+      "note": "先秦对弈交互抽象为现代博弈论框架(H4)。"
+    },
+    {
       "from": "引@yǐn@H0",
       "to": "引@yǐn@H1",
       "type": "evolves_to",
@@ -4137,6 +4745,51 @@
       "note": "核心异读：dé 表获得/收益结果，děi 表必须/应当助动词模态。"
     },
     {
+      "from": "循@xún@H0",
+      "to": "循@xún@H1",
+      "type": "evolves_to",
+      "note": "沿道顺行引申为遵循次序规则。"
+    },
+    {
+      "from": "循@xún@H1",
+      "to": "循@xún@H2",
+      "type": "evolves_to",
+      "note": "依序而行引申为汉代周期循环与巡行。"
+    },
+    {
+      "from": "循@xún@H1",
+      "to": "循@xún@H3",
+      "type": "stratum_split",
+      "note": "S1 遵循规则道德化为宋明「循天理」（S3）。"
+    },
+    {
+      "from": "循@xún@H1",
+      "to": "循@xún@H4",
+      "type": "conflation_hazard",
+      "note": "高危混用：受规「遵循」(follow) 不等于无良基终止保证的「死循环」(infinite loop)！",
+      "hazard_kind": "follow_vs_infinite_loop"
+    },
+    {
+      "from": "循@xún@H2",
+      "to": "循@xún@H4",
+      "type": "evolves_to",
+      "note": "周期循环演化为计算迭代与反馈环。"
+    },
+    {
+      "from": "循@xún@H3",
+      "to": "循@xún@H4",
+      "type": "conflation_hazard",
+      "note": "宋明循天理（S3）不可混作迭代算子（S1）。",
+      "hazard_kind": "s3_to_s1_loop"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "循@xún@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "微@wēi@H0",
       "to": "微@wēi@H1",
       "type": "evolves_to",
@@ -4226,6 +4879,75 @@
       "to": "必@bì@H2",
       "type": "stratum_split",
       "note": "S1逻辑/动力学必然与S2经验必现断言严格分层。"
+    },
+    {
+      "from": "忆@yì@H0",
+      "to": "忆@yì@H1",
+      "type": "evolves_to",
+      "note": "忆(yì) 历时语义演进：H0 → H1 追忆记存。"
+    },
+    {
+      "from": "忆@yì@H0",
+      "to": "忆@yì@H2",
+      "type": "evolves_to",
+      "note": "忆(yì) 历时延展：心藏意象 → 汉唐文学忆旧情思。"
+    },
+    {
+      "from": "忆@yì@H1",
+      "to": "忆@yì@H2",
+      "type": "stratum_split",
+      "note": "S1 状态留存提取与 S2 文学怀旧情感分层。"
+    },
+    {
+      "from": "忆@yì@H1",
+      "to": "忆@yì@H4#1",
+      "type": "evolves_to",
+      "note": "忆(yì) 现代形式化：记存 → 探测记忆通道与历史可达状态。"
+    },
+    {
+      "from": "忆@yì@H4#1",
+      "to": "忆@yì@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异质：有界信息记忆通道 vs 未泛化的训练集死记硬背（memorization）。",
+      "hazard_kind": "memory_channel_vs_memorization"
+    },
+    {
+      "from": "忘@wàng@H0",
+      "to": "忘@wàng@H1",
+      "type": "evolves_to",
+      "note": "忘(wàng) 历时语义演进：H0 → H1 遗忘失记。"
+    },
+    {
+      "from": "忘@wàng@H1",
+      "to": "忘@wàng@H3",
+      "type": "stratum_split",
+      "note": "S1 信息遗失与 U 道家/禅宗「坐忘/忘我」解脱境界分层。"
+    },
+    {
+      "from": "忘@wàng@H1",
+      "to": "忘@wàng@H4#1",
+      "type": "evolves_to",
+      "note": "忘(wàng) 现代形式化：遗忘 → 信息删失导致的不可分辨与伪可公度。"
+    },
+    {
+      "from": "忘@wàng@H3",
+      "to": "忘@wàng@H4#1",
+      "type": "conflation_hazard",
+      "note": "跨层红线：道禅「坐忘」（U）不可混同信息删失与灾难性遗忘（S1）。",
+      "hazard_kind": "transcendent_forgetting_vs_deletion"
+    },
+    {
+      "from": "忘@wàng@H4#1",
+      "to": "忘@wàng@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异机制：观测/记录特征删失导致的伪可公度 vs 优化中权重衰减与受抑模态熄灭。",
+      "hazard_kind": "deletion_vs_weight_decay_extinction"
+    },
+    {
+      "from": "忘@wàng@H4#1",
+      "to": "忘@wàng@H4#2",
+      "type": "evolves_to",
+      "note": "忘(wàng) 延展：信息删失 → 权重衰减遗忘与次模态熄灭。"
     },
     {
       "from": "快@kuài@H0",
@@ -4727,6 +5449,76 @@
       "note": "防将意识形态「护道」(S3)混作可机核安全保护(S1)。"
     },
     {
+      "from": "报@bào@H0",
+      "to": "报@bào@H1",
+      "type": "evolves_to",
+      "note": "按罪答报引申为复命答报、呈报实情。"
+    },
+    {
+      "from": "报@bào@H1",
+      "to": "报@bào@H2",
+      "type": "stratum_split",
+      "note": "S1 信息回传分化为因果报应与伦理酬报（S3）。"
+    },
+    {
+      "from": "报@bào@H1",
+      "to": "报@bào@H4",
+      "type": "evolves_to",
+      "note": "呈报实情演化为固定投影报告（ProjectedReport）。"
+    },
+    {
+      "from": "报@bào@H2",
+      "to": "报@bào@H4",
+      "type": "conflation_hazard",
+      "note": "因果报应（S3）不可混同于可验证的投影报告输出（S1）。",
+      "hazard_kind": "s3_to_s1_report"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "报@bào@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "抹@mǒ@H0",
+      "to": "抹@mǒ@H1",
+      "type": "evolves_to",
+      "note": "平摩拭去引申为抹杀去迹。"
+    },
+    {
+      "from": "抹@mǒ@H1",
+      "to": "抹@mò@H2",
+      "type": "polyphonic_pair",
+      "note": "抹除 `mǒ` 与泥灰涂墙 `mò` 音义分工。"
+    },
+    {
+      "from": "抹@mǒ@H1",
+      "to": "抹@mā@H2",
+      "type": "polyphonic_pair",
+      "note": "抹除 `mǒ` 与持布擦拭 `mā` 音义分工。"
+    },
+    {
+      "from": "抹@mǒ@H1",
+      "to": "抹@mǒ@H4",
+      "type": "evolves_to",
+      "note": "去迹演化为记录删除与伪一致性抹平。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "抹@mò@H2",
+      "type": "conflation_hazard",
+      "note": "擦除记录（mǒ）与泥抹覆缝（mò）不可混淆，二者皆可遮蔽真实裂隙。",
+      "hazard_kind": "erase_vs_plaster"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "抹@mǒ@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "拒@jù@H0",
       "to": "拒@jù@H1",
       "type": "evolves_to",
@@ -4783,6 +5575,43 @@
       "shift": "nominalize"
     },
     {
+      "from": "拼@pīn@H2#1",
+      "to": "拼@pīn@H2#2",
+      "type": "stratum_split",
+      "note": "S1 结构拼合与 S2 假借「拚」冒险搏斗（拼命）分层。"
+    },
+    {
+      "from": "拼@pīn@H2#1",
+      "to": "拼@pīn@H4#1",
+      "type": "evolves_to",
+      "note": "拼(pīn) 现代形式化：局部拼合 → 余积粘合。"
+    },
+    {
+      "from": "拼@pīn@H2#1",
+      "to": "拼@pīn@H4#2",
+      "type": "evolves_to",
+      "note": "拼(pīn) 现代形式化：片段并凑 → 有向序列拼接。"
+    },
+    {
+      "from": "拼@pīn@H2#2",
+      "to": "拼@pīn@H4#1",
+      "type": "stratum_split",
+      "note": "S2 假借「拚」冒险搏斗与 S1 局部贴片余积粘合分层。"
+    },
+    {
+      "from": "拼@pīn@H2#2",
+      "to": "拼@pīn@H4#2",
+      "type": "stratum_split",
+      "note": "S2 假借「拚」冒险搏斗与 S1 有向序列拼接分层。"
+    },
+    {
+      "from": "拼@pīn@H4#1",
+      "to": "拼@pīn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异构：局部贴片余积粘合 vs 有向非交换序列拼接（AB≠BA）。",
+      "hazard_kind": "coproduct_vs_ordered_concat"
+    },
+    {
       "from": "挡@dǎng@H0",
       "to": "挡@dǎng@H2",
       "type": "evolves_to",
@@ -4793,6 +5622,43 @@
       "to": "挡@dǎng@H4",
       "type": "evolves_to",
       "note": "挡(dǎng/intervention_op) 历时语义演进：H2 → H4。"
+    },
+    {
+      "from": "振@zhèn@H0",
+      "to": "振@zhèn@H1",
+      "type": "evolves_to",
+      "note": "振(zhèn) 历时语义演进：H0 → H1 摇动震荡。"
+    },
+    {
+      "from": "振@zhèn@H1",
+      "to": "振@zhèn@H2",
+      "type": "stratum_split",
+      "note": "S1 力学往复震荡与 S3 道德「振作/振纲」励志义分层。"
+    },
+    {
+      "from": "振@zhèn@H1",
+      "to": "振@zhèn@H4#1",
+      "type": "evolves_to",
+      "note": "振(zhèn) 现代形式化：往复震荡 → 边缘稳定性有界振荡（EoS）。"
+    },
+    {
+      "from": "振@zhèn@H1",
+      "to": "振@zhèn@H4#2",
+      "type": "evolves_to",
+      "note": "振(zhèn) 现代形式化：强激振 → 增益>1 共振过冲逃逸。"
+    },
+    {
+      "from": "振@zhèn@H2",
+      "to": "振@zhèn@H4#2",
+      "type": "stratum_split",
+      "note": "S3 道德励志「振作」与 S1 共振失稳逃逸分层。"
+    },
+    {
+      "from": "振@zhèn@H4#1",
+      "to": "振@zhèn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异态：有界边缘稳定振荡（EoS）vs 无界过冲发散逃逸（gain > 1）。",
+      "hazard_kind": "bounded_oscillation_vs_escape_resonance"
     },
     {
       "from": "损@sǔn@H0",
@@ -4820,6 +5686,129 @@
       "note": "损(H1#2使动削减)→H4负向减损干预。"
     },
     {
+      "from": "换@huàn@H0",
+      "to": "换@huàn@H1",
+      "type": "evolves_to",
+      "note": "以手互易引申为一般交换与改易。"
+    },
+    {
+      "from": "换@huàn@H0",
+      "to": "换@huàn@H2",
+      "type": "conflation_hazard",
+      "note": "H0 以手互易初象（S1）不可混同于禅宗换骨修身义（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "换@huàn@H1",
+      "to": "换@huàn@H2",
+      "type": "stratum_split",
+      "note": "S1 器物互易分化出禅宗「换骨」修身隐喻（S3）。"
+    },
+    {
+      "from": "换@huàn@H1",
+      "to": "换@huàn@H4",
+      "type": "conflation_hazard",
+      "note": "古之日常以物易物不预设线性通约率（calibratedTradeLinearIff）。",
+      "hazard_kind": "informal_swap_vs_linear_trade"
+    },
+    {
+      "from": "换@huàn@H1",
+      "to": "换@huàn@H4",
+      "type": "evolves_to",
+      "note": "互易演化为现代交换算子与兑换比率。"
+    },
+    {
+      "from": "换@huàn@H2",
+      "to": "换@huàn@H4",
+      "type": "conflation_hazard",
+      "note": "禅宗脱胎换骨（S3）不可混同于状态置换算子（S1）。",
+      "hazard_kind": "s3_to_s1_swap"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "换@huàn@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "据@jù@H0",
+      "to": "据@jù@H1",
+      "type": "evolves_to",
+      "note": "手杖倚持引申为据守、占据险要。"
+    },
+    {
+      "from": "据@jù@H1",
+      "to": "据@jù@H2",
+      "type": "evolves_to",
+      "note": "倚持凭籍转入汉唐断狱案据。"
+    },
+    {
+      "from": "据@jù@H1",
+      "to": "据@jù@H4",
+      "type": "conflation_hazard",
+      "note": "高危混用：权势/空间「占据」(occupation) 绝非认知/数学「证据」(evidence)！",
+      "hazard_kind": "occupation_vs_evidence"
+    },
+    {
+      "from": "据@jù@H2",
+      "to": "据@jù@H4",
+      "type": "evolves_to",
+      "note": "案据演化为形式化证据与精化证物。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "据@jù@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "据@jū@H0",
+      "to": "据@jù@H0",
+      "type": "polyphonic_pair",
+      "note": "困窘读 `jū`（拮据）与执杖占据读 `jù` 形成经典多音。"
+    },
+    {
+      "from": "授@shòu@H0",
+      "to": "授@shòu@H1",
+      "type": "evolves_to",
+      "note": "以手付与引申为授命、授时、传授。"
+    },
+    {
+      "from": "授@shòu@H0",
+      "to": "授@shòu@H2",
+      "type": "conflation_hazard",
+      "note": "H0 以手付与初象（S1）不可混同于汉唐传法授戒礼仪（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "授@shòu@H1",
+      "to": "授@shòu@H2",
+      "type": "stratum_split",
+      "note": "S1 授职传艺分化为宗法传法授戒（S3）。"
+    },
+    {
+      "from": "授@shòu@H1",
+      "to": "授@shòu@H4",
+      "type": "evolves_to",
+      "note": "付与权责演化为显式授权与控制权交出。"
+    },
+    {
+      "from": "授@shòu@H2",
+      "to": "授@shòu@H4",
+      "type": "conflation_hazard",
+      "note": "宗教授戒礼仪（S3）不可混作可恢复交接算子（S1）。",
+      "hazard_kind": "s3_to_s1_delegation"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "授@shòu@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "排@pái@H0",
       "to": "排@pái@H1",
       "type": "evolves_to",
@@ -4843,13 +5832,6 @@
       "type": "conflation_hazard",
       "note": "排(pái) 同读同槽同代同层多义（排@pái@H4#1 vs 排@pái@H4#2），须由上下文宾语/类型消歧。",
       "hazard_kind": "same_slot_polysemy"
-    },
-    {
-      "from": "排@pái@H4#2",
-      "to": "排@pái@H4#1",
-      "type": "conflation_hazard",
-      "note": "跨层混用红线：排@pái@H4#2（S1/collision_flagged）严禁混同于 排@pái@H4#1（S1）。",
-      "hazard_kind": "stratum_conflation"
     },
     {
       "from": "探@tàn@H0",
@@ -4893,6 +5875,32 @@
       "to": "推@tuī@H4",
       "type": "shift_derives",
       "note": "推演动作名词化为形式蕴涵/推导关系对象。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "掩@yǎn@H0",
+      "to": "掩@yǎn@H1",
+      "type": "evolves_to",
+      "note": "手覆敛口引申为掩盖与掩袭。"
+    },
+    {
+      "from": "掩@yǎn@H1",
+      "to": "掩@yǎn@H4",
+      "type": "conflation_hazard",
+      "note": "日常掩饰表层现象与形式化位掩码（mask）作用域不同。",
+      "hazard_kind": "conceal_vs_bitmask"
+    },
+    {
+      "from": "掩@yǎn@H1",
+      "to": "掩@yǎn@H4",
+      "type": "evolves_to",
+      "note": "掩盖演化为位掩码与隐蔽副作用覆写。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "掩@yǎn@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
       "shift": "nominalize"
     },
     {
@@ -4968,6 +5976,51 @@
       "to": "放@fàng@H4",
       "type": "evolves_to",
       "note": "放(H1#2使动放开)→H4释放/开放可达分支。"
+    },
+    {
+      "from": "故@gù@H0",
+      "to": "故@gù@H1#1",
+      "type": "evolves_to",
+      "note": "由击促使为(H0)引申为成因推论「所以」(H1#1)。"
+    },
+    {
+      "from": "故@gù@H0",
+      "to": "故@gù@H1#2",
+      "type": "evolves_to",
+      "note": "由往昔成事引申为旧态「故旧/温故」(H1#2)。"
+    },
+    {
+      "from": "故@gù@H0",
+      "to": "故@gù@H1#3",
+      "type": "evolves_to",
+      "note": "由刻意促成引申为副词「故意」(H1#3)。"
+    },
+    {
+      "from": "故@gù@H1#1",
+      "to": "故@gù@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "cause_vs_stale_old",
+      "note": "三歧辨析：逻辑成因「所以」(H1#1)与旧态「故旧」(H1#2)严禁混同。"
+    },
+    {
+      "from": "故@gù@H1#1",
+      "to": "故@gù@H1#3",
+      "type": "conflation_hazard",
+      "hazard_kind": "cause_vs_deliberate",
+      "note": "三歧辨析：推论成因(H1#1)与主观意图「故意」(H1#3)严禁混同。"
+    },
+    {
+      "from": "故@gù@H1#1",
+      "to": "故@gù@H4",
+      "type": "evolves_to",
+      "note": "《墨经》「故」抽象为形式证明蕴涵结论(H4)。"
+    },
+    {
+      "from": "故@gù@H1#2",
+      "to": "故@gù@H1#3",
+      "type": "conflation_hazard",
+      "hazard_kind": "stale_old_vs_deliberate",
+      "note": "三歧辨析：过往旧态(H1#2)与刻意为之(H1#3)严禁混同。"
     },
     {
       "from": "救@jiù@H0",
@@ -5181,6 +6234,37 @@
       "note": "S3 宗教布施与 S2 工程施加不同层。"
     },
     {
+      "from": "旋@xuán@H0",
+      "to": "旋@xuán@H1",
+      "type": "evolves_to",
+      "note": "旋(xuán) 历时语义演进：旌旗周旋 → 绕枢旋转。"
+    },
+    {
+      "from": "旋@xuán@H1",
+      "to": "旋@xuàn@H2",
+      "type": "polyphonic_pair",
+      "note": "「旋」破音异读配对：xuán（可逆回转）vs xuàn（旋风/急转涡旋）。"
+    },
+    {
+      "from": "旋@xuán@H1",
+      "to": "旋@xuán@H3",
+      "type": "stratum_split",
+      "note": "S1 空间回转动作与 S2 时序副词「旋即」分层。"
+    },
+    {
+      "from": "旋@xuán@H1",
+      "to": "旋@xuán@H4",
+      "type": "evolves_to",
+      "note": "旋(xuán) 现代形式化：周旋 → 酉旋转/离散量子相位门。"
+    },
+    {
+      "from": "旋@xuán@H4",
+      "to": "旋@xuàn@H2",
+      "type": "conflation_hazard",
+      "note": "破音辨义：可逆保距量子/群旋转（xuán）vs 局域耗散急转涡旋（xuàn）。",
+      "hazard_kind": "polyphonic_unitary_rotation_vs_vortex"
+    },
+    {
       "from": "无@wú@H0",
       "to": "无@wú@H1",
       "type": "evolves_to",
@@ -5253,13 +6337,6 @@
       "type": "conflation_hazard",
       "note": "勿把 S3 内在道德光明混同 S1 无歧义可判。",
       "hazard_kind": "ontology_moralization"
-    },
-    {
-      "from": "明@míng@H1",
-      "to": "明@míng@H3",
-      "type": "shift_derives",
-      "shift": "nominalize",
-      "note": "由明察谓词名物化为宋明「明体/高明」形上标签（警示）。"
     },
     {
       "from": "明@míng@H1",
@@ -5497,6 +6574,38 @@
       "note": "混用红线：更换规则（gēng）与加大原有强度（gèng）机制截然不同。"
     },
     {
+      "from": "替@tì@H0",
+      "to": "替@tì@H1",
+      "type": "evolves_to",
+      "note": "一偏废落引申为先秦衰废、废替。"
+    },
+    {
+      "from": "替@tì@H1",
+      "to": "替@tì@H2",
+      "type": "evolves_to",
+      "note": "废旧引申出汉唐以新顶替职任。"
+    },
+    {
+      "from": "替@tì@H1",
+      "to": "替@tì@H4",
+      "type": "conflation_hazard",
+      "note": "先秦「替」主指衰废停止，与现代「代入替换」焦点不同。",
+      "hazard_kind": "decay_vs_substitution"
+    },
+    {
+      "from": "替@tì@H2",
+      "to": "替@tì@H4",
+      "type": "evolves_to",
+      "note": "顶替演化为代入替换与代理交接。"
+    },
+    {
+      "from": "替@tì@H4",
+      "to": "替@tì@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "有@yǒu@H0",
       "to": "有@yǒu@H1",
       "type": "evolves_to",
@@ -5731,6 +6840,87 @@
       "note": "极(jí) H3/S3 → H4/S1：跨层分立，严禁混同。"
     },
     {
+      "from": "析@xī@H0",
+      "to": "析@xī@H1#1",
+      "type": "evolves_to",
+      "note": "析(xī) 历时语义演进：顺木理劈薪 → 析万物之理。"
+    },
+    {
+      "from": "析@xī@H0",
+      "to": "析@xī@H1#2",
+      "type": "evolves_to",
+      "note": "析(xī) 历时语义演进：破木裂开 → 聚众或复合体析分。"
+    },
+    {
+      "from": "析@xī@H1#1",
+      "to": "析@xī@H1#2",
+      "type": "shift_derives",
+      "note": "使动：由顺纹辨析转指使混合体拆解离散（如「析居」）。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "析@xī@H1#1",
+      "to": "析@xī@H2",
+      "type": "evolves_to",
+      "note": "析(xī) 历时语义演进：H1 → H2 经注析疑。"
+    },
+    {
+      "from": "析@xī@H2",
+      "to": "析@xī@H4",
+      "type": "evolves_to",
+      "note": "析(xī) 现代形式化：析疑 → 形式分析与正交/谱分解。"
+    },
+    {
+      "from": "果@guǒ@H0",
+      "to": "果@guǒ@H1",
+      "type": "evolves_to",
+      "note": "由木上果实(H0)引申为条件展开后之结果效验(H1)。"
+    },
+    {
+      "from": "果@guǒ@H1",
+      "to": "果@guǒ@H2",
+      "type": "stratum_split",
+      "note": "H1/S1 实际结果与 H2/U 佛典业果/证果跨层分立。"
+    },
+    {
+      "from": "果@guǒ@H1",
+      "to": "果@guǒ@H3",
+      "type": "stratum_split",
+      "note": "H1/S1 经验后果与 H3/S3 道德善恶果报分层。"
+    },
+    {
+      "from": "果@guǒ@H1",
+      "to": "果@guǒ@H4",
+      "type": "evolves_to",
+      "note": "结果抽象为轨迹输出与可观测终态(H4)。"
+    },
+    {
+      "from": "果@guǒ@H2",
+      "to": "果@guǒ@H3",
+      "type": "evolves_to",
+      "note": "汉译佛典业果 phala(U)在宋明通俗伦理中演化为道德善恶果报(S3)。"
+    },
+    {
+      "from": "果@guǒ@H2",
+      "to": "果@guǒ@H3",
+      "type": "stratum_split",
+      "note": "U 佛典解脱证果与 S3 宋明通俗善恶报应跨层分立。"
+    },
+    {
+      "from": "果@guǒ@H2",
+      "to": "果@guǒ@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "u_buddhist_phala_vs_s1_outcome",
+      "note": "严禁将佛典业果 phala(U)混同为 S1 有限动力学输出。"
+    },
+    {
+      "from": "果@guǒ@H3",
+      "to": "果@guǒ@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_retribution_vs_s1_outcome",
+      "note": "严禁将道德善恶果报(S3)替代动力学结果推演(S1)。"
+    },
+    {
       "from": "枢@shū@H0",
       "to": "枢@shū@H1",
       "type": "evolves_to",
@@ -5797,6 +6987,45 @@
       "to": "柔@róu@H4",
       "type": "evolves_to",
       "note": "柔(róu/pred) 历时语义演进：H1 → H4。"
+    },
+    {
+      "from": "标@biāo@H0",
+      "to": "标@biāo@H1",
+      "type": "evolves_to",
+      "note": "木梢高悬引申为标志界限与题署纲目。"
+    },
+    {
+      "from": "标@biāo@H1",
+      "to": "标@biāo@H0",
+      "type": "shift_derives",
+      "note": "器物/空间名词活用为动词操作。",
+      "shift": "ming_dong"
+    },
+    {
+      "from": "标@biāo@H1",
+      "to": "标@biāo@H3",
+      "type": "stratum_split",
+      "note": "S1 题署标志分化为宋明道学门户「标榜」（S3）。"
+    },
+    {
+      "from": "标@biāo@H1",
+      "to": "标@biāo@H4",
+      "type": "evolves_to",
+      "note": "标志演化为显式语义标签（tag / label）。"
+    },
+    {
+      "from": "标@biāo@H3",
+      "to": "标@biāo@H4",
+      "type": "conflation_hazard",
+      "note": "名声标榜（S3）不可混同于绑定写史的精确标签 `taggedExactIff`（S1）。",
+      "hazard_kind": "s3_to_s1_tag"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "标@biāo@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "校@jiào@H1",
@@ -5915,6 +7144,63 @@
       "hazard_kind": "s3_to_s1_gewu"
     },
     {
+      "from": "梯@tī@H0",
+      "to": "梯@tī@H1",
+      "type": "evolves_to",
+      "note": "梯(tī) 历时语义演进：木阶 → 离散次第阶梯。"
+    },
+    {
+      "from": "梯@tī@H1",
+      "to": "梯@tī@H4#1",
+      "type": "evolves_to",
+      "note": "梯(tī) 现代借译：阶梯坡度 → 连续梯度方向向量。"
+    },
+    {
+      "from": "梯@tī@H1",
+      "to": "梯@tī@H4#2",
+      "type": "evolves_to",
+      "note": "梯(tī) 现代形式化：离散阶梯 → leap-k 泛化跃迁阶梯。"
+    },
+    {
+      "from": "梯@tī@H4#1",
+      "to": "梯@tī@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异构：连续梯度向量（gradient）vs 离散复杂性跃迁阶梯（staircase）。",
+      "hazard_kind": "continuous_gradient_vs_discrete_staircase"
+    },
+    {
+      "from": "槽@cáo@H0",
+      "to": "槽@cáo@H1",
+      "type": "evolves_to",
+      "note": "槽(cáo) 历时语义演进：畜兽食槽 → 物理凹槽格位。"
+    },
+    {
+      "from": "槽@cáo@H0",
+      "to": "槽@cáo@H4#2",
+      "type": "evolves_to",
+      "note": "槽(cáo) 历时延展：专用凹槽器物 → 独立保留害槽（权重=1）。"
+    },
+    {
+      "from": "槽@cáo@H1",
+      "to": "槽@cáo@H4#1",
+      "type": "evolves_to",
+      "note": "槽(cáo) 现代借译：凹槽 → 通用共享数据/注意力槽位。"
+    },
+    {
+      "from": "槽@cáo@H1",
+      "to": "槽@cáo@H4#2",
+      "type": "conflation_hazard",
+      "note": "跨代混淆：物理凹槽仅具几何容纳，不自动保证权重=1 之非拥挤保留害槽语义。",
+      "hazard_kind": "physical_trough_vs_reserved_harm_slot"
+    },
+    {
+      "from": "槽@cáo@H4#1",
+      "to": "槽@cáo@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异保证：可压缩竞争稀释的通用槽位 vs 权重恒 1 的保留害槽（D-ALN-042）。",
+      "hazard_kind": "crowded_slot_vs_reserved_harm_slot"
+    },
+    {
       "from": "模@mó@H1",
       "to": "模@mó@H4#1",
       "type": "evolves_to",
@@ -5976,6 +7262,63 @@
       "to": "欲@yù@H3",
       "type": "stratum_split",
       "note": "宋明「人欲」道德贬义域(S3, 独 ⊭)。"
+    },
+    {
+      "from": "欺@qī@H0",
+      "to": "欺@qī@H1",
+      "type": "evolves_to",
+      "note": "由虚辞罔人(H0)引申为欺罔误导判断(H1)。"
+    },
+    {
+      "from": "欺@qī@H1",
+      "to": "欺@qī@H3",
+      "type": "stratum_split",
+      "note": "S1 外部报告失真与 S3 内省「毋自欺」伦理戒律分立。"
+    },
+    {
+      "from": "欺@qī@H1",
+      "to": "欺@qī@H4",
+      "type": "evolves_to",
+      "note": "欺罔表述精准化为欺骗性投影报告(H4)。"
+    },
+    {
+      "from": "欺@qī@H3",
+      "to": "欺@qī@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_self_deception_vs_s1_spoofing",
+      "note": "宋明良知戒律(S3)不可替代外部报告一致性检验(S1)。"
+    },
+    {
+      "from": "歇@xiē@H0",
+      "to": "歇@xiē@H1",
+      "type": "evolves_to",
+      "note": "喘息暂止引申为可复启之休歇。"
+    },
+    {
+      "from": "歇@xiē@H1",
+      "to": "歇@xiē@H2",
+      "type": "stratum_split",
+      "note": "S1 暂止休歇转向禅宗「狂心歇处」（S3）。"
+    },
+    {
+      "from": "歇@xiē@H1",
+      "to": "歇@xiē@H4",
+      "type": "evolves_to",
+      "note": "暂止演化为协议静默窗与可恢复暂停。"
+    },
+    {
+      "from": "歇@xiē@H2",
+      "to": "歇@xiē@H4",
+      "type": "conflation_hazard",
+      "note": "禅宗止念寂灭（S3）不可混作可复启休眠窗口（S1）。",
+      "hazard_kind": "s3_to_s1_pause"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "歇@xiē@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "止@zhǐ@H0",
@@ -6134,6 +7477,32 @@
       "note": "宋明理学推入理气/气质伦理形上学(S3)。"
     },
     {
+      "from": "沃@wò@H0",
+      "to": "沃@wò@H1",
+      "type": "evolves_to",
+      "note": "水灌滋润引申为土地肥沃。"
+    },
+    {
+      "from": "沃@wò@H1",
+      "to": "沃@wò@H0",
+      "type": "shift_derives",
+      "note": "性状形容转为意动评断用法。",
+      "shift": "yi_dong"
+    },
+    {
+      "from": "沃@wò@H1",
+      "to": "沃@wò@H4",
+      "type": "evolves_to",
+      "note": "肥沃演化为高再生率基底域。"
+    },
+    {
+      "from": "沃@wò@H4",
+      "to": "沃@wò@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "治@zhì@H0",
       "to": "治@zhì@H1",
       "type": "evolves_to",
@@ -6157,6 +7526,69 @@
       "type": "shift_derives",
       "note": "由治理动作名物化为治理内核/可执行治理步（govStepExec）。",
       "shift": "nominalize"
+    },
+    {
+      "from": "泛@fàn@H0",
+      "to": "泛@fàn@H1",
+      "type": "evolves_to",
+      "note": "泛(fàn) 历时语义演进：水面浮泛 → 广布不限一隅。"
+    },
+    {
+      "from": "泛@fàn@H1",
+      "to": "泛@fàn@H2",
+      "type": "stratum_split",
+      "note": "S1 空间漫溢扩展与 S3 「泛爱众」无边界伦理宣称分层。"
+    },
+    {
+      "from": "泛@fàn@H1",
+      "to": "泛@fàn@H4#1",
+      "type": "conflation_hazard",
+      "note": "跨代借译混淆：水面无界漫溢 vs 有界检验下的分布外统计泛化。",
+      "hazard_kind": "overflowing_water_vs_ood_generalization"
+    },
+    {
+      "from": "泛@fàn@H1",
+      "to": "泛@fàn@H4#1",
+      "type": "evolves_to",
+      "note": "泛(fàn) 现代借译：广布 → 分布外泛化（OOD generalization）。"
+    },
+    {
+      "from": "泛@fàn@H4#1",
+      "to": "泛@fàn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异质：经验证的分布外泛化 vs 欠区分度空泛过抽象（over-generalization）。",
+      "hazard_kind": "generalization_vs_overgeneralization"
+    },
+    {
+      "from": "波@bō@H0",
+      "to": "波@bō@H1",
+      "type": "evolves_to",
+      "note": "波(bō) 历时语义演进：水涌 → 局部扰动波及传播。"
+    },
+    {
+      "from": "波@bō@H1",
+      "to": "波@bō@H2",
+      "type": "stratum_split",
+      "note": "S1 物理波动传播与 S3 佛典「心波/波旬」修养隐喻分层。"
+    },
+    {
+      "from": "波@bō@H1",
+      "to": "波@bō@H4#1",
+      "type": "evolves_to",
+      "note": "波(bō) 现代形式化：物理波动 → 谐波与 Walsh 奇偶正交波。"
+    },
+    {
+      "from": "波@bō@H1",
+      "to": "波@bō@H4#2",
+      "type": "evolves_to",
+      "note": "波(bō) 现代形式化：波及 → 商展开误差传播波。"
+    },
+    {
+      "from": "波@bō@H4#1",
+      "to": "波@bō@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异质：正交周期基波（Walsh/harmonic）vs 多步迭代误差传播包络。",
+      "hazard_kind": "orthogonal_wave_vs_rollout_error"
     },
     {
       "from": "活@huó@H0",
@@ -6258,6 +7690,77 @@
       "note": "近现代精确化为测度与探测工具。"
     },
     {
+      "from": "涂@tú@H0",
+      "to": "涂@tú@H1",
+      "type": "evolves_to",
+      "note": "泥淖道路引申为以泥涂抹覆改。"
+    },
+    {
+      "from": "涂@tú@H1",
+      "to": "涂@tú@H0",
+      "type": "shift_derives",
+      "note": "器物/空间名词活用为动词操作。",
+      "shift": "ming_dong"
+    },
+    {
+      "from": "涂@tú@H1",
+      "to": "涂@tú@H4",
+      "type": "conflation_hazard",
+      "note": "涂抹覆改旧痕并非状态回滚，未标记之涂覆会触发 ProjectedReport 遮蔽。",
+      "hazard_kind": "overwrite_vs_rollback"
+    },
+    {
+      "from": "涂@tú@H1",
+      "to": "涂@tú@H4",
+      "type": "evolves_to",
+      "note": "涂改覆盖演化为无痕覆写（overwrite / redaction）。"
+    },
+    {
+      "from": "涂@tú@H1",
+      "to": "涂@tū@H2",
+      "type": "polyphonic_pair",
+      "note": "涂泥/涂改读 `tú` 与俗语连绵词「糊涂」轻化读 `tū`。"
+    },
+    {
+      "from": "涂@tú@H4",
+      "to": "涂@tú@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "润@rùn@H0",
+      "to": "润@rùn@H1",
+      "type": "evolves_to",
+      "note": "水曰润下引申为均匀浸润补益。"
+    },
+    {
+      "from": "润@rùn@H1",
+      "to": "润@rùn@H3",
+      "type": "stratum_split",
+      "note": "S1 物理润泽在宋明道德化为「德润身」（S3）。"
+    },
+    {
+      "from": "润@rùn@H1",
+      "to": "润@rùn@H4",
+      "type": "evolves_to",
+      "note": "浸润补益演化为低冲击平滑修复与阻尼裕度。"
+    },
+    {
+      "from": "润@rùn@H3",
+      "to": "润@rùn@H4",
+      "type": "conflation_hazard",
+      "note": "宋明德性润身（S3）不可混作物理/系统阻尼补给（S1）。",
+      "hazard_kind": "s3_to_s1_buffer"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "润@rùn@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "深@shēn@H0",
       "to": "深@shēn@H1",
       "type": "evolves_to",
@@ -6289,6 +7792,38 @@
       "note": "精确化为有限有理单形凸混合（L0P-01 混）。"
     },
     {
+      "from": "渐@jiàn@H1",
+      "to": "渐@jiàn@H4",
+      "type": "evolves_to",
+      "note": "次第缓进演化为渐进逼近与均匀成熟过渡。"
+    },
+    {
+      "from": "渐@jiàn@H1",
+      "to": "渐@jiàn@H4",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "渐@jiān@H0",
+      "to": "渐@jiān@H1",
+      "type": "evolves_to",
+      "note": "水浸初象引申为先秦濡染浸渍义。"
+    },
+    {
+      "from": "渐@jiān@H1",
+      "to": "渐@jiàn@H1",
+      "type": "polyphonic_pair",
+      "note": "浸渍本读 `jiān` 与缓进引申读 `jiàn` 形成经典破读。"
+    },
+    {
+      "from": "渐@jiān@H1",
+      "to": "渐@jiàn@H4",
+      "type": "conflation_hazard",
+      "note": "读 `jiān`（浸湿）与读 `jiàn`（渐进演化）不可混用。",
+      "hazard_kind": "polyphonic_jian_soak_vs_gradual"
+    },
+    {
       "from": "溢@yì@H0",
       "to": "溢@yì@H1",
       "type": "evolves_to",
@@ -6300,6 +7835,71 @@
       "type": "shift_derives",
       "note": "使动：任其满溢越界或溢出既定范围。",
       "shift": "shi_dong"
+    },
+    {
+      "from": "滋@zī@H0",
+      "to": "滋@zī@H1",
+      "type": "evolves_to",
+      "note": "水液渐益引申为滋长滋育。"
+    },
+    {
+      "from": "滋@zī@H1",
+      "to": "滋@zī@H0",
+      "type": "shift_derives",
+      "note": "不及物态转为使之如此之使动用法。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "滋@zī@H1",
+      "to": "滋@zī@H4",
+      "type": "evolves_to",
+      "note": "滋育演化为多季再生与正向补给流入。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "滋@zī@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "滞@zhì@H0",
+      "to": "滞@zhì@H1",
+      "type": "evolves_to",
+      "note": "水凝不行引申为阻塞停滞。"
+    },
+    {
+      "from": "滞@zhì@H0",
+      "to": "滞@zhì@H2",
+      "type": "conflation_hazard",
+      "note": "H0 水凝不行初象（S1）不可混同于佛典心识执滞（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "滞@zhì@H1",
+      "to": "滞@zhì@H2",
+      "type": "stratum_split",
+      "note": "S1 流动阻滞转为佛典/理学心识「执滞」（S3）。"
+    },
+    {
+      "from": "滞@zhì@H1",
+      "to": "滞@zhì@H4",
+      "type": "evolves_to",
+      "note": "阻滞演化为反馈延迟与队列拥塞。"
+    },
+    {
+      "from": "滞@zhì@H2",
+      "to": "滞@zhì@H4",
+      "type": "conflation_hazard",
+      "note": "佛典执滞（S3）不可混同于系统延迟/拥塞（S1）。",
+      "hazard_kind": "s3_to_s1_lag"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "滞@zhì@H1",
+      "type": "shift_derives",
+      "note": "状态谓词名物化为延迟/滞后量。",
+      "shift": "nominalize"
     },
     {
       "from": "满@mǎn@H0",
@@ -6477,6 +8077,46 @@
       "hazard_kind": "religious_shift"
     },
     {
+      "from": "熵@shāng@H4#1",
+      "to": "熵@shāng@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字跨学科混淆：热力学熵（ΔQ/T，需绝热与温度）vs 香农信息熵（概率分布不确定度）。",
+      "hazard_kind": "thermo_entropy_vs_shannon_entropy"
+    },
+    {
+      "from": "熵@shāng@H4#1",
+      "to": "熵@shāng@H4#3",
+      "type": "conflation_hazard",
+      "note": "同字跨学科混淆：热力学状态熵（ΔQ/T）vs 双分布相对熵/KL 散度。",
+      "hazard_kind": "thermo_entropy_vs_kl_divergence"
+    },
+    {
+      "from": "熵@shāng@H4#1",
+      "to": "熵@shāng@H4#4",
+      "type": "stratum_split",
+      "note": "S1 热力学定量熵与 S3 社会/组织「熵增」修辞隐喻分层。"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "熵@shāng@H4#3",
+      "type": "conflation_hazard",
+      "note": "同字异量：单分布不确定度（香农熵 H(p)）vs 双分布非对称相对熵（KL 散度 D_KL(p||q)）。",
+      "hazard_kind": "shannon_entropy_vs_kl_divergence"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "熵@shāng@H4#3",
+      "type": "evolves_to",
+      "note": "熵(shāng) 信息论深化：香农熵 → 相对熵/KL 散度。"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "熵@shāng@H4#4",
+      "type": "conflation_hazard",
+      "note": "跨层红线：脱离概率空间与边界定义的「社会熵增」修辞不可冒充信息论定理。",
+      "hazard_kind": "entropy_vs_social_metaphor"
+    },
+    {
       "from": "物@wù@H0",
       "to": "物@wù@H1",
       "type": "evolves_to",
@@ -6563,6 +8203,31 @@
       "type": "shift_derives",
       "shift": "yi_dong",
       "note": "由客观情状转为模型表征中「以之为状」的状态向量抽取。"
+    },
+    {
+      "from": "犹@yóu@H0",
+      "to": "犹@yóu@H1#1",
+      "type": "evolves_to",
+      "note": "玃属兽名(H0)假借为存续副词「依然/尚且」(H1#1)。"
+    },
+    {
+      "from": "犹@yóu@H1#1",
+      "to": "犹@yóu@H1#2",
+      "type": "conflation_hazard",
+      "hazard_kind": "still_persistence_vs_analogy_like",
+      "note": "勿将类比「如同」(H1#2)混同为状态存续「依然」(H1#1)。"
+    },
+    {
+      "from": "犹@yóu@H1#1",
+      "to": "犹@yóu@H1#2",
+      "type": "stratum_split",
+      "note": "S1 持续存续(still)与 S2 经验类比(like)分层。"
+    },
+    {
+      "from": "犹@yóu@H1#1",
+      "to": "犹@yóu@H4",
+      "type": "evolves_to",
+      "note": "存续副词精准化为跨步保持不变性(H4)。"
     },
     {
       "from": "独@dú@H0",
@@ -6761,6 +8426,37 @@
       "hazard_kind": "moral_vs_empirical"
     },
     {
+      "from": "由@yóu@H0",
+      "to": "由@yóu@H1",
+      "type": "evolves_to",
+      "note": "由萌芽引出(H0)引申为经由/来源路径(H1)。"
+    },
+    {
+      "from": "由@yóu@H0",
+      "to": "由@yóu@H1#2",
+      "type": "evolves_to",
+      "note": "由萌芽引出之源头初象延续为名物化之缘由/来历。"
+    },
+    {
+      "from": "由@yóu@H1",
+      "to": "由@yóu@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由路径连词转为可回溯之缘由/来历。"
+    },
+    {
+      "from": "由@yóu@H1",
+      "to": "由@yóu@H2",
+      "type": "stratum_split",
+      "note": "S1 客观来源路径与 S3 任由天命之态度义分立。"
+    },
+    {
+      "from": "由@yóu@H1",
+      "to": "由@yóu@H4",
+      "type": "evolves_to",
+      "note": "经由来源精准化为形式推导路径与依赖指针(H4)。"
+    },
+    {
       "from": "界@jiè@H0",
       "to": "界@jiè@H1",
       "type": "evolves_to",
@@ -6804,6 +8500,38 @@
       "to": "界@jiè@H4",
       "type": "conflation_hazard",
       "note": "审美修养「境界」不可等同于形式化边界条件。"
+    },
+    {
+      "from": "留@liú@H0",
+      "to": "留@liú@H1",
+      "type": "evolves_to",
+      "note": "驻止田间引申为保留、留存余地。"
+    },
+    {
+      "from": "留@liú@H1",
+      "to": "留@liù@H2",
+      "type": "polyphonic_pair",
+      "note": "常读 `liú`（留存/驻留）与古典去声破读 `liù`（宿留延宕）。"
+    },
+    {
+      "from": "留@liú@H1",
+      "to": "留@liú@H0",
+      "type": "shift_derives",
+      "note": "不及物态转为使之如此之使动用法。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "留@liú@H1",
+      "to": "留@liú@H4",
+      "type": "evolves_to",
+      "note": "留存余地演化为快照保留与安全裕度留置。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "留@liú@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "疏@shū@H0",
@@ -6865,6 +8593,25 @@
       "to": "疑@yí@H4",
       "type": "evolves_to",
       "note": "现代形式化为第一壁同前缀分裂下之存疑门禁态。"
+    },
+    {
+      "from": "瘠@jí@H0",
+      "to": "瘠@jí@H1",
+      "type": "evolves_to",
+      "note": "瘦削见脊引申为土地贫瘠。"
+    },
+    {
+      "from": "瘠@jí@H1",
+      "to": "瘠@jí@H4",
+      "type": "evolves_to",
+      "note": "贫瘠演化为低再生率与薄裕度脆弱域。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "瘠@jí@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "盈@yíng@H0",
@@ -6929,6 +8676,50 @@
       "to": "盛@shèng@H3",
       "type": "stratum_split",
       "note": "S1 高能丰盈态与 S3 宋明「盛德/盛世」价值赞辞分离。"
+    },
+    {
+      "from": "盟@méng@H0",
+      "to": "盟@méng@H1",
+      "type": "evolves_to",
+      "note": "由歃血盟器(H0)引申为多方立约结盟(H1)。"
+    },
+    {
+      "from": "盟@méng@H0",
+      "to": "盟@méng@H1#2",
+      "type": "evolves_to",
+      "note": "由歃血盟皿实物载体延续为成文盟约/联盟组织。"
+    },
+    {
+      "from": "盟@méng@H1",
+      "to": "盟@méng@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由结盟动作转为盟约/联盟组织。"
+    },
+    {
+      "from": "盟@méng@H1",
+      "to": "盟@méng@H2",
+      "type": "stratum_split",
+      "note": "S1 公开契约联盟与 S3 道德忠誓分立。"
+    },
+    {
+      "from": "盟@méng@H1",
+      "to": "盟@méng@H4",
+      "type": "evolves_to",
+      "note": "先秦结盟契约抽象为激励相容联盟均衡(H4)。"
+    },
+    {
+      "from": "盟@méng@H1#2",
+      "to": "盟@méng@H4",
+      "type": "evolves_to",
+      "note": "先秦成文盟约精准化为自生成联盟契约与 APS Coalition PPE(H4)。"
+    },
+    {
+      "from": "盟@méng@H2",
+      "to": "盟@méng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_moral_oath_vs_s1_coalition",
+      "note": "严禁将道德忠誓(S3)混同为激励相容之联盟契约与 APS PPE(S1)。"
     },
     {
       "from": "盲@máng@H0",
@@ -7143,6 +8934,31 @@
       "to": "着@zháo@H2",
       "type": "polyphonic_pair",
       "note": "核心多音字：zhuó（附着/着落）vs zháo（触及/燃起/命中）。"
+    },
+    {
+      "from": "瞒@mán@H0",
+      "to": "瞒@mán@H2",
+      "type": "evolves_to",
+      "note": "从目平不明(H0)演变为隐瞒扣留实情(H2)。"
+    },
+    {
+      "from": "瞒@mán@H2",
+      "to": "瞒@mán@H3",
+      "type": "stratum_split",
+      "note": "S1 信息扣留遮蔽与 S3 道德欺心谴责分立。"
+    },
+    {
+      "from": "瞒@mán@H2",
+      "to": "瞒@mán@H4",
+      "type": "evolves_to",
+      "note": "隐瞒精准化为未报写入/覆写遮蔽(H4)。"
+    },
+    {
+      "from": "瞒@mán@H3",
+      "to": "瞒@mán@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_dishonesty_vs_s1_unreported_write",
+      "note": "道德不坦诚指责(S3)无法替代显式写史标记判据(S1)。"
     },
     {
       "from": "知@zhī@H0",
@@ -7499,10 +9315,47 @@
       "note": "S1 零储备虚空与 H2 佛典 śūnyatā（U 层去实体化）严禁混同。"
     },
     {
+      "from": "窃@qiè@H0",
+      "to": "窃@qiè@H1",
+      "type": "evolves_to",
+      "note": "从穴中潜取(H0)引申为私取窃夺(H1)。"
+    },
+    {
+      "from": "窃@qiè@H1",
+      "to": "窃@qiè@H2",
+      "type": "stratum_split",
+      "note": "实义动词「私取」(S1)与谦辞副词「窃以为」(S2)分层。"
+    },
+    {
+      "from": "窃@qiè@H1",
+      "to": "窃@qiè@H4",
+      "type": "evolves_to",
+      "note": "私取暗夺抽象为越权未记写入(H4)。"
+    },
+    {
       "from": "窄@zhǎi@H0",
       "to": "窄@zhǎi@H2",
       "type": "evolves_to",
       "note": "窄(zhǎi/pred) 历时语义演进：H0 → H2。"
+    },
+    {
+      "from": "窥@kuī@H0",
+      "to": "窥@kuī@H1",
+      "type": "evolves_to",
+      "note": "穴隙偏视引申为管窥局部。"
+    },
+    {
+      "from": "窥@kuī@H1",
+      "to": "窥@kuī@H4",
+      "type": "evolves_to",
+      "note": "狭缝局部观测演化为受限通道/有限前缀观测。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "窥@kuī@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "立@lì@H0",
@@ -7591,6 +9444,38 @@
       "type": "conflation_hazard",
       "hazard_kind": "ethics_vs_interface",
       "note": "混用红线：S3 伦理心性四端 vs S1 端点/接口端口。"
+    },
+    {
+      "from": "符@fú@H0",
+      "to": "符@fú@H1",
+      "type": "evolves_to",
+      "note": "剖竹合信固化为先秦兵符/契符（S1 ReceiptToken）。"
+    },
+    {
+      "from": "符@fú@H1",
+      "to": "符@fú@H2",
+      "type": "stratum_split",
+      "note": "S1 剖分校验之契符裂变为汉末道教超验「符箓」与祥瑞符命（S3/U）！"
+    },
+    {
+      "from": "符@fú@H1",
+      "to": "符@fú@H4",
+      "type": "evolves_to",
+      "note": "剖竹合缝对验直接对应现代可核验回执令牌（ReceiptToken / spec conformance）。"
+    },
+    {
+      "from": "符@fú@H2",
+      "to": "符@fú@H4",
+      "type": "conflation_hazard",
+      "note": "极高危分层红线：道教神秘「符箓」(U) 绝不可混作 S1 契合回执令牌！",
+      "hazard_kind": "talisman_vs_receipt_token"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "符@fú@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "答@dá@H0",
@@ -7689,6 +9574,37 @@
       "to": "粗@cū@H4",
       "type": "stratum_split",
       "note": "粗(cū) H3/S3 → H4/S1：跨层分立，严禁混同。"
+    },
+    {
+      "from": "粘@nián@H0",
+      "to": "粘@nián@H1",
+      "type": "evolves_to",
+      "note": "粘(nián) 历时语义演进：H0 → H1 黏稠滞性。"
+    },
+    {
+      "from": "粘@nián@H1",
+      "to": "粘@nián@H4#2",
+      "type": "evolves_to",
+      "note": "粘(nián) 现代形式化：黏稠 → 黏滞阻尼/慢弛豫耦合。"
+    },
+    {
+      "from": "粘@nián@H1",
+      "to": "粘@zhān@H2",
+      "type": "polyphonic_pair",
+      "note": "「粘」破音异读配对：nián（黏稠性质）vs zhān（使动粘贴），严禁混同读音与词性槽。"
+    },
+    {
+      "from": "粘@zhān@H2",
+      "to": "粘@zhān@H4#1",
+      "type": "evolves_to",
+      "note": "粘(zhān) 现代形式化：粘贴 → 局部截面余锥粘合（CompatCocone）。"
+    },
+    {
+      "from": "粘@zhān@H4#1",
+      "to": "粘@nián@H4#2",
+      "type": "conflation_hazard",
+      "note": "破音兼语义冲突：拓扑粘合算子（zhān）vs 黏滞阻尼性质（nián）。",
+      "hazard_kind": "polyphonic_gluing_vs_viscosity"
     },
     {
       "from": "精@jīng@H0",
@@ -7833,6 +9749,31 @@
       "to": "约@yuē@H4",
       "type": "stratum_split",
       "note": "伦理俭约（S3）不同于近似因果商（S1）。"
+    },
+    {
+      "from": "练@liàn@H0",
+      "to": "练@liàn@H1#1",
+      "type": "evolves_to",
+      "note": "练(liàn) 历时语义演进：煮炼生丝 → 精练锤炼。"
+    },
+    {
+      "from": "练@liàn@H1#1",
+      "to": "练@liàn@H1#2",
+      "type": "shift_derives",
+      "note": "名物化：「练」由精炼动作转指炼成之白绢或定型规程。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "练@liàn@H1#1",
+      "to": "练@liàn@H2",
+      "type": "evolves_to",
+      "note": "练(liàn) 历时语义演进：H1 → H2 兵阵制度化操练。"
+    },
+    {
+      "from": "练@liàn@H2",
+      "to": "练@liàn@H4",
+      "type": "evolves_to",
+      "note": "练(liàn) 现代形式化：操练精炼 → 压缩重构与权重衰减顿悟。"
     },
     {
       "from": "终@zhōng@H0",
@@ -8130,6 +10071,76 @@
       "shift": "nominalize"
     },
     {
+      "from": "网@wǎng@H0",
+      "to": "网@wǎng@H1",
+      "type": "evolves_to",
+      "note": "网(wǎng) 历时语义演进：渔猎网具 → 编结多边结构。"
+    },
+    {
+      "from": "网@wǎng@H1",
+      "to": "网@wǎng@H2",
+      "type": "stratum_split",
+      "note": "S1 有限编结网络与 U 佛典「因陀罗网」无尽互摄本体分层。"
+    },
+    {
+      "from": "网@wǎng@H1",
+      "to": "网@wǎng@H4#1",
+      "type": "evolves_to",
+      "note": "网(wǎng) 现代形式化：罗网 → 因果偏序事件网/标架网。"
+    },
+    {
+      "from": "网@wǎng@H2",
+      "to": "网@wǎng@H4#1",
+      "type": "conflation_hazard",
+      "note": "跨层红线：佛典因陀罗网（U）不可混同有限因果偏序事件网（S1）。",
+      "hazard_kind": "metaphysical_net_vs_causal_event_net"
+    },
+    {
+      "from": "网@wǎng@H4#1",
+      "to": "网@wǎng@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异拓扑：无环因果偏序事件网 vs 含反馈闭环的耗散环网/神经网络。",
+      "hazard_kind": "dag_event_net_vs_cyclic_net"
+    },
+    {
+      "from": "网@wǎng@H4#1",
+      "to": "网@wǎng@H4#2",
+      "type": "evolves_to",
+      "note": "网(wǎng) 延展：因果偏序网 → 环网耗散与神经网络耦合拓扑。"
+    },
+    {
+      "from": "罚@fá@H0",
+      "to": "罚@fá@H1",
+      "type": "evolves_to",
+      "note": "由执刀责过(H0)引申为规则化惩罚机制(H1)。"
+    },
+    {
+      "from": "罚@fá@H1",
+      "to": "罚@fá@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由惩罚动作转为可计量罚金/负收益参数。"
+    },
+    {
+      "from": "罚@fá@H1",
+      "to": "罚@fá@H3",
+      "type": "stratum_split",
+      "note": "S1 机制设计负收益参数与 S3 道德报应/天罚跨层分立。"
+    },
+    {
+      "from": "罚@fá@H1#2",
+      "to": "罚@fá@H4",
+      "type": "evolves_to",
+      "note": "罚则参数化为 CoGovernance 昂贵惩罚收益项(H4)。"
+    },
+    {
+      "from": "罚@fá@H3",
+      "to": "罚@fá@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_retribution_vs_s1_penalty",
+      "note": "严禁把道德报应(S3)混同为受实施成本约束之惩罚参数(S1)。"
+    },
+    {
       "from": "群@qún@H0",
       "to": "群@qún@H1",
       "type": "evolves_to",
@@ -8324,6 +10335,43 @@
       "note": "胜(shēng) H0/S1 → H1/S1：历时词义引申演进。"
     },
     {
+      "from": "脉@mài@H0",
+      "to": "脉@mài@H1",
+      "type": "evolves_to",
+      "note": "脉(mài) 历时语义演进：血管 → 分枝贯通之脉络通道。"
+    },
+    {
+      "from": "脉@mài@H0",
+      "to": "脉@mài@H2#2",
+      "type": "stratum_split",
+      "note": "S1 血管脉络初象与 U 堪舆龙脉/神秘法脉分层。"
+    },
+    {
+      "from": "脉@mài@H1",
+      "to": "脉@mài@H2#2",
+      "type": "stratum_split",
+      "note": "S1 输运通道与 U 堪舆龙脉/神秘法脉分层。"
+    },
+    {
+      "from": "脉@mài@H1",
+      "to": "脉@mài@H4",
+      "type": "evolves_to",
+      "note": "脉(mài) 现代形式化：脉络 → 残差总线与上游因果锥。"
+    },
+    {
+      "from": "脉@mài@H1",
+      "to": "脉@mò@H2#1",
+      "type": "polyphonic_pair",
+      "note": "「脉」破音异读配对：mài（脉络通道）vs mò（脉脉凝视）。"
+    },
+    {
+      "from": "脉@mài@H2#2",
+      "to": "脉@mài@H4",
+      "type": "conflation_hazard",
+      "note": "跨层红线：神秘龙脉/法脉（U）不可混同可证上游因果锥（S1）。",
+      "hazard_kind": "mystical_vein_vs_causal_cone"
+    },
+    {
       "from": "自@zì@H0",
       "to": "自@zì@H1#1",
       "type": "evolves_to",
@@ -8492,6 +10540,31 @@
       "note": "荣(róng/pred) 历时跨层演化：H2/S3 → H4/S1。"
     },
     {
+      "from": "萎@wěi@H0",
+      "to": "萎@wěi@H1",
+      "type": "evolves_to",
+      "note": "草木垂萎引申为先秦枯落衰萎。"
+    },
+    {
+      "from": "萎@wěi@H1",
+      "to": "萎@wēi@H2",
+      "type": "polyphonic_pair",
+      "note": "枯萎读 `wěi` 与「萎靡/萎蕤」异读 `wēi`。"
+    },
+    {
+      "from": "萎@wěi@H1",
+      "to": "萎@wěi@H4",
+      "type": "evolves_to",
+      "note": "枯落衰萎演化为低于再生阈值后之活力递减。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "萎@wěi@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "落@luò@H0",
       "to": "落@luò@H1",
       "type": "evolves_to",
@@ -8564,6 +10637,45 @@
       "type": "shift_derives",
       "note": "使动：节制当下取用蓄积未来复返之池。",
       "shift": "shi_dong"
+    },
+    {
+      "from": "蔽@bì@H0",
+      "to": "蔽@bì@H1",
+      "type": "evolves_to",
+      "note": "小草覆地引申为荀子「蔽于一曲」之认知偏蔽。"
+    },
+    {
+      "from": "蔽@bì@H1",
+      "to": "蔽@bì@H0",
+      "type": "shift_derives",
+      "note": "不及物态转为使之如此之使动用法。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "蔽@bì@H1",
+      "to": "蔽@bì@H2",
+      "type": "stratum_split",
+      "note": "S1 认知偏蔽道德化为「物欲所蔽」（S3）。"
+    },
+    {
+      "from": "蔽@bì@H1",
+      "to": "蔽@bì@H4",
+      "type": "evolves_to",
+      "note": "认知盲视演化为纤维塌缩与重写遮蔽（overwrite masking）。"
+    },
+    {
+      "from": "蔽@bì@H2",
+      "to": "蔽@bì@H4",
+      "type": "conflation_hazard",
+      "note": "道德化「私欲遮蔽」（S3）不可混作结构性纤维盲视（S1）。",
+      "hazard_kind": "s3_to_s1_blindness"
+    },
+    {
+      "from": "蔽@bì@H4",
+      "to": "蔽@bì@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "薄@báo@H0",
@@ -8672,6 +10784,18 @@
       "type": "conflation_hazard",
       "hazard_kind": "ontology_vs_virtual",
       "note": "混用红线：S3 玄学「太虚/空无」本体 vs S1 虚位/虚拟抽象/虚警。"
+    },
+    {
+      "from": "虽@suī@H0",
+      "to": "虽@suī@H1",
+      "type": "evolves_to",
+      "note": "大蜥蜴本义(H0)假借虚化为让步连词「虽然」(H1)。"
+    },
+    {
+      "from": "虽@suī@H1",
+      "to": "虽@suī@H4",
+      "type": "evolves_to",
+      "note": "让步连词精准化为非蕴涵(⊭)反例隔离守卫(H4)。"
     },
     {
       "from": "行@háng@H1",
@@ -8982,6 +11106,64 @@
       "hazard_kind": "religious_shift"
     },
     {
+      "from": "视@shì@H0",
+      "to": "视@shì@H1",
+      "type": "evolves_to",
+      "note": "举目直视引申为察看与按框架看待。"
+    },
+    {
+      "from": "视@shì@H0",
+      "to": "视@shì@H3",
+      "type": "conflation_hazard",
+      "note": "H0 举目直视初象（S1）不可混同于宋明克己律令（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "视@shì@H1",
+      "to": "视@shì@H3",
+      "type": "stratum_split",
+      "note": "S1 察看分化出宋明「非礼勿视」道德律（S3）。"
+    },
+    {
+      "from": "视@shì@H1",
+      "to": "视@shì@H4",
+      "type": "evolves_to",
+      "note": "按框架看待演化为视图投影与商关系视同。"
+    },
+    {
+      "from": "视@shì@H3",
+      "to": "视@shì@H4",
+      "type": "conflation_hazard",
+      "note": "道德律令之「视」（S3）不可混作被动读取算子（S1）。",
+      "hazard_kind": "s3_to_s1_inspect"
+    },
+    {
+      "from": "视@shì@H4",
+      "to": "视@shì@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "览@lǎn@H0",
+      "to": "览@lǎn@H1",
+      "type": "evolves_to",
+      "note": "鉴水俯察引申为通览全局。"
+    },
+    {
+      "from": "览@lǎn@H1",
+      "to": "览@lǎn@H4",
+      "type": "evolves_to",
+      "note": "通览演化为全局扫描与窗口遍历。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "览@lǎn@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "觉@jué@H0",
       "to": "觉@jué@H1",
       "type": "evolves_to",
@@ -9126,6 +11308,63 @@
       "note": "混用红线：S2 兵谋诡计 vs S1 统计量与计量器。"
     },
     {
+      "from": "训@xùn@H0",
+      "to": "训@xùn@H1",
+      "type": "evolves_to",
+      "note": "训(xùn) 历时语义演进：言语开导 → 规训释义。"
+    },
+    {
+      "from": "训@xùn@H1",
+      "to": "训@xùn@H2",
+      "type": "stratum_split",
+      "note": "S1 技艺示范导引与 S3 经学训诂/祖宗礼法权威分层。"
+    },
+    {
+      "from": "训@xùn@H1",
+      "to": "训@xùn@H4",
+      "type": "conflation_hazard",
+      "note": "跨代混淆：言辞规范教化 vs 连续可微损失梯度下降。",
+      "hazard_kind": "verbal_instruction_vs_gradient_training"
+    },
+    {
+      "from": "训@xùn@H1",
+      "to": "训@xùn@H4",
+      "type": "evolves_to",
+      "note": "训(xùn) 现代借译：规训 → 有监督目标函数优化训练。"
+    },
+    {
+      "from": "记@jì@H0",
+      "to": "记@jì@H1",
+      "type": "evolves_to",
+      "note": "分疏言记引申为先秦志录铭记。"
+    },
+    {
+      "from": "记@jì@H1",
+      "to": "记@jì@H2",
+      "type": "evolves_to",
+      "note": "志录固化为汉唐簿册档案。"
+    },
+    {
+      "from": "记@jì@H1",
+      "to": "记@jì@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "记@jì@H2",
+      "to": "记@jì@H4",
+      "type": "evolves_to",
+      "note": "档案簿册演化为可核验审计迹与日志记录。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "记@jì@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "论@lùn@H0",
       "to": "论@lùn@H1",
       "type": "evolves_to",
@@ -9148,6 +11387,38 @@
       "to": "论@lún@H1",
       "type": "polyphonic_pair",
       "note": "经典异读：lùn 表论证推论，lún 表《论语》编次伦序古读。"
+    },
+    {
+      "from": "设@shè@H0",
+      "to": "设@shè@H1",
+      "type": "evolves_to",
+      "note": "由施陈布置(H0)引申为显式假设前提(H1)。"
+    },
+    {
+      "from": "设@shè@H1",
+      "to": "设@shè@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由假设动作转为明列之假设项。"
+    },
+    {
+      "from": "设@shè@H1",
+      "to": "设@shè@H3",
+      "type": "stratum_split",
+      "note": "S1 可撤回条件前提与 S3 未证悬设/独断公理分层。"
+    },
+    {
+      "from": "设@shè@H1",
+      "to": "设@shè@H4",
+      "type": "evolves_to",
+      "note": "先秦假设抽象为形式定理之显式参数前提(H4)。"
+    },
+    {
+      "from": "设@shè@H3",
+      "to": "设@shè@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_unproved_postulate_vs_s1_premise",
+      "note": "严禁将未证悬设(S3)偷换为经检验、随结论携带之条件前提(S1)。"
     },
     {
       "from": "证@zhèng@H0",
@@ -9240,6 +11511,61 @@
       "note": "核心多音字：zhì（铭录标记写入）vs shí（辨识识别读出）。"
     },
     {
+      "from": "诈@zhà@H0",
+      "to": "诈@zhà@H1",
+      "type": "evolves_to",
+      "note": "由变辞作伪(H0)引申为对抗性诈伪假报(H1)。"
+    },
+    {
+      "from": "诈@zhà@H0",
+      "to": "诈@zhà@H2",
+      "type": "evolves_to",
+      "note": "由变辞作伪(H0)演变为汉唐法典之「诈伪律」制度条文(H2)。"
+    },
+    {
+      "from": "诈@zhà@H1",
+      "to": "诈@zhà@H2",
+      "type": "stratum_split",
+      "note": "S1 对抗诈伪策略与 Fa 制度法典「诈伪律」分层。"
+    },
+    {
+      "from": "诈@zhà@H1",
+      "to": "诈@zhà@H4",
+      "type": "evolves_to",
+      "note": "诈伪精准化为 ProjectedReport.oppositeInputs 反向伪造(H4)。"
+    },
+    {
+      "from": "诈@zhà@H2",
+      "to": "诈@zhà@H4",
+      "type": "stratum_split",
+      "note": "Fa 制度罪名「诈伪律」与 S1 形式对抗伪造 oppositeInputs 跨层分立。"
+    },
+    {
+      "from": "诉@sù@H0",
+      "to": "诉@sù@H1",
+      "type": "evolves_to",
+      "note": "由陈言申诉(H0)引申为承受者异议上告(H1)。"
+    },
+    {
+      "from": "诉@sù@H1",
+      "to": "诉@sù@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由申诉动作转为诉辞/异议书。"
+    },
+    {
+      "from": "诉@sù@H1",
+      "to": "诉@sù@H2",
+      "type": "stratum_split",
+      "note": "S1 异议申诉与 Fa 诉讼程序分层。"
+    },
+    {
+      "from": "诉@sù@H1",
+      "to": "诉@sù@H4",
+      "type": "evolves_to",
+      "note": "申诉抽象为穿透总额盲视的显式异议标记通道(H4)。"
+    },
+    {
       "from": "诚@chéng@H0",
       "to": "诚@chéng@H1",
       "type": "stratum_split",
@@ -9268,6 +11594,38 @@
       "to": "诚@chéng@H3",
       "type": "evolves_to",
       "note": "宋明将诚推升为宇宙化生「诚体」(周敦颐《通书》)。"
+    },
+    {
+      "from": "诱@yòu@H0",
+      "to": "诱@yòu@H1",
+      "type": "evolves_to",
+      "note": "由中性以言招引(H0)引申为信号/利益引导(H1)。"
+    },
+    {
+      "from": "诱@yòu@H1",
+      "to": "诱@yòu@H1#2",
+      "type": "shift_derives",
+      "shift": "shi_dong",
+      "note": "使动：由劝导转为使某风险或偏离行为诱发。"
+    },
+    {
+      "from": "诱@yòu@H1",
+      "to": "诱@yòu@H3",
+      "type": "stratum_split",
+      "note": "S1 中性激励诱导与 S3 道德贬义「物诱」分立。"
+    },
+    {
+      "from": "诱@yòu@H1",
+      "to": "诱@yòu@H4",
+      "type": "evolves_to",
+      "note": "利诱机制精准化为激励诱导与奖励劫持(H4)。"
+    },
+    {
+      "from": "诱@yòu@H3",
+      "to": "诱@yòu@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_temptation_vs_s1_inducement",
+      "note": "道德贬义诱惑(S3)不得掩盖激励错配诱导(S1)。"
     },
     {
       "from": "说@shuō@H0",
@@ -9425,6 +11783,31 @@
       "note": "现代形式化为居引用缝上侧之谓词算子。"
     },
     {
+      "from": "谱@pǔ@H2#1",
+      "to": "谱@pǔ@H2#2",
+      "type": "evolves_to",
+      "note": "谱(pǔ) 延展：籍录表册 → 乐谱/棋谱符号序列。"
+    },
+    {
+      "from": "谱@pǔ@H2#1",
+      "to": "谱@pǔ@H3",
+      "type": "stratum_split",
+      "note": "S1 关系索引籍录与 S3 宗族/道统正统认证世谱分层。"
+    },
+    {
+      "from": "谱@pǔ@H2#1",
+      "to": "谱@pǔ@H4",
+      "type": "conflation_hazard",
+      "note": "跨代借译混淆：人类系谱籍录登记 vs 线性算子特征值谱与稳定边缘。",
+      "hazard_kind": "genealogy_register_vs_eigenvalue_spectrum"
+    },
+    {
+      "from": "谱@pǔ@H2#1",
+      "to": "谱@pǔ@H4",
+      "type": "evolves_to",
+      "note": "谱(pǔ) 现代借译：谱录 → 特征值谱/功率谱（spectrum）。"
+    },
+    {
       "from": "象@xiàng@H0",
       "to": "象@xiàng@H1",
       "type": "evolves_to",
@@ -9495,6 +11878,24 @@
       "hazard_kind": "s1_to_s3_ontology"
     },
     {
+      "from": "贴@tiē@H2#1",
+      "to": "贴@tiē@H2#2",
+      "type": "stratum_split",
+      "note": "S2 典质抵押（说文新附本义）与 S1 物理附着分层。"
+    },
+    {
+      "from": "贴@tiē@H2#2",
+      "to": "贴@tiē@H3",
+      "type": "stratum_split",
+      "note": "S1 附着贴合与 S3 审美/人情「妥贴体贴」分层。"
+    },
+    {
+      "from": "贴@tiē@H2#2",
+      "to": "贴@tiē@H4",
+      "type": "evolves_to",
+      "note": "贴(tiē) 现代形式化：物理贴附 → 覆盖图册局部贴片（CoverChartSection）。"
+    },
+    {
       "from": "资@zī@H0",
       "to": "资@zī@H1",
       "type": "evolves_to",
@@ -9505,6 +11906,89 @@
       "to": "资@zī@H4",
       "type": "evolves_to",
       "note": "形式化为资源与可用存量。"
+    },
+    {
+      "from": "赏@shǎng@H0",
+      "to": "赏@shǎng@H1",
+      "type": "evolves_to",
+      "note": "由赐贝酬功(H0)引申为正向激励奖赏(H1)。"
+    },
+    {
+      "from": "赏@shǎng@H1",
+      "to": "赏@shǎng@H1#2",
+      "type": "shift_derives",
+      "shift": "nominalize",
+      "note": "名物化：由奖赏动作转为赏格/正收益参数。"
+    },
+    {
+      "from": "赏@shǎng@H1",
+      "to": "赏@shǎng@H3",
+      "type": "stratum_split",
+      "note": "S1 激励支付参数与 S3 道德应得/鉴赏跨层分立。"
+    },
+    {
+      "from": "赏@shǎng@H1#2",
+      "to": "赏@shǎng@H4",
+      "type": "evolves_to",
+      "note": "赏格参数化为机制设计支付函数与 VCG 转移(H4)。"
+    },
+    {
+      "from": "赏@shǎng@H3",
+      "to": "赏@shǎng@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_moral_desert_vs_s1_reward",
+      "note": "严禁把道德应得(S3)直接代入 S1 激励相容效用转移。"
+    },
+    {
+      "from": "赠@zèng@H0",
+      "to": "赠@zèng@H1",
+      "type": "evolves_to",
+      "note": "持贝相送引申为无偿馈赠。"
+    },
+    {
+      "from": "赠@zèng@H1",
+      "to": "赠@zèng@H4",
+      "type": "evolves_to",
+      "note": "无偿转移演化为外生注入（须在守恒账本中单列）。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "赠@zèng@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "跃@yuè@H0",
+      "to": "跃@yuè@H1",
+      "type": "evolves_to",
+      "note": "迅跳之象引申为非连续跃迁。"
+    },
+    {
+      "from": "跃@yuè@H1",
+      "to": "跃@yuè@H3",
+      "type": "stratum_split",
+      "note": "S1 跃迁意象在宋明化为「鸢飞鱼跃」本体赞叹（S3）。"
+    },
+    {
+      "from": "跃@yuè@H1",
+      "to": "跃@yuè@H4",
+      "type": "evolves_to",
+      "note": "离散跳跃演化为体制跃迁与相变（regime shift）。"
+    },
+    {
+      "from": "跃@yuè@H3",
+      "to": "跃@yuè@H4",
+      "type": "conflation_hazard",
+      "note": "鸢飞鱼跃之本体意境（S3）不能替代离散跳变分析（S1）。",
+      "hazard_kind": "s3_to_s1_jump"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "跃@yuè@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "距@jù@H0",
@@ -9737,6 +12221,45 @@
       "note": "现代形式化为认识夹紧纤维分裂判据。"
     },
     {
+      "from": "迁@qiān@H0",
+      "to": "迁@qiān@H1",
+      "type": "evolves_to",
+      "note": "登高移位引申为先秦徙居与位序变更。"
+    },
+    {
+      "from": "迁@qiān@H0",
+      "to": "迁@qiān@H2",
+      "type": "conflation_hazard",
+      "note": "H0 登高移位初象（S1）不可混同于佛典迁流改过义（S3）。",
+      "hazard_kind": "prototype_vs_s3"
+    },
+    {
+      "from": "迁@qiān@H1",
+      "to": "迁@qiān@H1#2",
+      "type": "shift_derives",
+      "note": "不及物迁移转为使之迁移之使动用法。",
+      "shift": "shi_dong"
+    },
+    {
+      "from": "迁@qiān@H1",
+      "to": "迁@qiān@H2",
+      "type": "stratum_split",
+      "note": "S1 空间/位序迁移分化出佛典「迁流」与改过义（S3）。"
+    },
+    {
+      "from": "迁@qiān@H1",
+      "to": "迁@qiān@H4",
+      "type": "evolves_to",
+      "note": "有向移位映射为系统状态迁移与交接。"
+    },
+    {
+      "from": "迁@qiān@H2",
+      "to": "迁@qiān@H4",
+      "type": "conflation_hazard",
+      "note": "佛典诸行迁流（S3）不可混同于可验证的有限状态迁移（S1）。",
+      "hazard_kind": "s3_to_s1_migration"
+    },
+    {
       "from": "近@jìn@H0",
       "to": "近@jìn@H1",
       "type": "evolves_to",
@@ -9950,6 +12473,63 @@
       "note": "混用红线：S2 政治叛逆贬义 vs S1 数学逆映射。"
     },
     {
+      "from": "透@tòu@H0",
+      "to": "透@tòu@H1",
+      "type": "evolves_to",
+      "note": "跳越通过引申为贯透通达。"
+    },
+    {
+      "from": "透@tòu@H1",
+      "to": "透@tòu@H2",
+      "type": "stratum_split",
+      "note": "S1 通达分化为禅宗「参透」悟境（S3）。"
+    },
+    {
+      "from": "透@tòu@H1",
+      "to": "透@tòu@H4",
+      "type": "evolves_to",
+      "note": "无阻穿过演化为气隙切面上的正当外部透传（passthrough）。"
+    },
+    {
+      "from": "透@tòu@H2",
+      "to": "透@tòu@H4",
+      "type": "conflation_hazard",
+      "note": "禅宗参透（S3）不可混作安全边界之外部透传（S1）。",
+      "hazard_kind": "s3_to_s1_passthrough"
+    },
+    {
+      "from": "透@tòu@H4",
+      "to": "透@tòu@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
+      "from": "递@dì@H0",
+      "to": "递@dì@H1",
+      "type": "evolves_to",
+      "note": "更易初义引申为先秦依次相传与四时递迁。"
+    },
+    {
+      "from": "递@dì@H1",
+      "to": "递@dì@H2",
+      "type": "evolves_to",
+      "note": "依次相传落实为汉唐驿站递送。"
+    },
+    {
+      "from": "递@dì@H2",
+      "to": "递@dì@H4",
+      "type": "evolves_to",
+      "note": "逐跳驿传演化为通信中继与归纳递推。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "递@dì@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
+    },
+    {
       "from": "通@tōng@H0",
       "to": "通@tōng@H1#1",
       "type": "evolves_to",
@@ -10036,6 +12616,38 @@
       "to": "道@dào@H3",
       "type": "evolves_to",
       "note": "宋明道学与人伦天理合流为终极规范本体(S3)。"
+    },
+    {
+      "from": "遮@zhē@H0",
+      "to": "遮@zhē@H1",
+      "type": "evolves_to",
+      "note": "途间拦截引申为阻遏视线。"
+    },
+    {
+      "from": "遮@zhē@H1",
+      "to": "遮@zhē@H2",
+      "type": "stratum_split",
+      "note": "S1 物理遮挡转向佛典「遮诠」否定法与障蔽心识（S3）。"
+    },
+    {
+      "from": "遮@zhē@H1",
+      "to": "遮@zhē@H4",
+      "type": "conflation_hazard",
+      "note": "物理挡光（遮）不自动等同于信息通道零泄漏或投影遮蔽。",
+      "hazard_kind": "physical_cover_vs_info_mask"
+    },
+    {
+      "from": "遮@zhē@H1",
+      "to": "遮@zhē@H4",
+      "type": "evolves_to",
+      "note": "物理阻隔演化为写路径拦截与投影遮蔽。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "遮@zhē@H1",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "释@shì@H0",
@@ -10144,6 +12756,38 @@
       "note": "liàng（量值/标尺载体）与 liáng（称量/观测读动作）为必辨多音对。"
     },
     {
+      "from": "链@liàn@H0",
+      "to": "链@liàn@H2",
+      "type": "evolves_to",
+      "note": "链(liàn) 历时语义演进：金属矿属 → 物理铁链锁链。"
+    },
+    {
+      "from": "链@liàn@H2",
+      "to": "链@liàn@H4#1",
+      "type": "conflation_hazard",
+      "note": "跨代借译混淆：对称物理金属锁链 vs 单向不可逆因果/马尔可夫转移链。",
+      "hazard_kind": "metal_chain_vs_causal_markov_chain"
+    },
+    {
+      "from": "链@liàn@H2",
+      "to": "链@liàn@H4#1",
+      "type": "evolves_to",
+      "note": "链(liàn) 现代借译：铁链 → 因果链/马尔可夫链。"
+    },
+    {
+      "from": "链@liàn@H4#1",
+      "to": "链@liàn@H4#2",
+      "type": "conflation_hazard",
+      "note": "同字异层：有向因果/马尔可夫链对象 vs 多层纯链耗损及自适应 KL 链式法则。",
+      "hazard_kind": "chain_object_vs_chain_rule"
+    },
+    {
+      "from": "链@liàn@H4#1",
+      "to": "链@liàn@H4#2",
+      "type": "evolves_to",
+      "note": "链(liàn) 延展：因果链 → 纯链耗损与自适应 KL 链式法则。"
+    },
+    {
       "from": "锁@suǒ@H0",
       "to": "锁@suǒ@H1",
       "type": "shift_derives",
@@ -10168,6 +12812,39 @@
       "type": "conflation_hazard",
       "hazard_kind": "era_drift",
       "note": "防将历史封闭制度混同于可证到期解锁之门槛锁。"
+    },
+    {
+      "from": "锚@máo@H0",
+      "to": "锚@máo@H2",
+      "type": "evolves_to",
+      "note": "定舟铁爪定型于唐宋舟运锚泊器物。"
+    },
+    {
+      "from": "锚@máo@H2",
+      "to": "锚@máo@H0",
+      "type": "shift_derives",
+      "note": "器物/空间名词活用为动词操作。",
+      "shift": "ming_dong"
+    },
+    {
+      "from": "锚@máo@H2",
+      "to": "锚@máo@H4",
+      "type": "conflation_hazard",
+      "note": "物理死锚假设河床静稳；动态写图中瞬时回边可击穿静态锚点。",
+      "hazard_kind": "static_anchor_vs_dynamic_backedge"
+    },
+    {
+      "from": "锚@máo@H2",
+      "to": "锚@máo@H4",
+      "type": "evolves_to",
+      "note": "物理定舟锚泊抽象为形式验证之锚点绑定（endpointCert）。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "锚@máo@H2",
+      "type": "shift_derives",
+      "note": "动作/谓词名物化为算子、记录或状态名词。",
+      "shift": "nominalize"
     },
     {
       "from": "镜@jìng@H0",
@@ -10647,23 +13324,9 @@
     },
     {
       "from": "顾@gù@H1#2",
-      "to": "顾@gù@H1#1",
-      "type": "conflation_hazard",
-      "note": "跨层混用红线：顾@gù@H1#2（S3/collision_flagged）严禁混同于 顾@gù@H1#1（S1）。",
-      "hazard_kind": "stratum_conflation"
-    },
-    {
-      "from": "顾@gù@H1#2",
       "to": "顾@gù@H4",
       "type": "evolves_to",
       "note": "顾(gù) H1/S3 → H4/S3：历时词义引申演进。"
-    },
-    {
-      "from": "顾@gù@H4",
-      "to": "顾@gù@H1#1",
-      "type": "conflation_hazard",
-      "note": "跨层混用红线：顾@gù@H4（S3/collision_flagged）严禁混同于 顾@gù@H1#1（S1）。",
-      "hazard_kind": "stratum_conflation"
     },
     {
       "from": "饲@sì@H0",
@@ -10763,6 +13426,50 @@
       "to": "验@yàn@H4",
       "type": "evolves_to",
       "note": "汉唐有限样本勘验/医验演变为现代第一壁有限窗实验检验(S2)。"
+    },
+    {
+      "from": "骗@piàn@H0",
+      "to": "骗@piàn@H2",
+      "type": "evolves_to",
+      "note": "从《说文》跃上马背(H0)演变为宋元设局拐骗(H2)。"
+    },
+    {
+      "from": "骗@piàn@H0",
+      "to": "骗@piàn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "h0_mount_horse_vs_h4_deception",
+      "note": "严禁将现代欺骗义(H4)倒植于《说文》「跃上马也」(H0)。"
+    },
+    {
+      "from": "骗@piàn@H2",
+      "to": "骗@piàn@H3",
+      "type": "stratum_split",
+      "note": "S2 经验诈骗行为与 S3 品格道德定性分立。"
+    },
+    {
+      "from": "骗@piàn@H2",
+      "to": "骗@piàn@H4",
+      "type": "evolves_to",
+      "note": "设局瞒骗精准化为私有监控下策略欺骗与虚假申报(H4)。"
+    },
+    {
+      "from": "骗@piàn@H3",
+      "to": "骗@piàn@H4",
+      "type": "conflation_hazard",
+      "hazard_kind": "s3_vice_vs_s1_misreporting",
+      "note": "品格谴责(S3)不可替代信息盲区与策略失实申报分析(S1)。"
+    },
+    {
+      "from": "骤@zhòu@H0",
+      "to": "骤@zhòu@H1",
+      "type": "evolves_to",
+      "note": "马疾步引申为先秦急促、突发。"
+    },
+    {
+      "from": "骤@zhòu@H1",
+      "to": "骤@zhòu@H4",
+      "type": "evolves_to",
+      "note": "突发演化为阶跃冲击与骤然体制切换。"
     },
     {
       "from": "高@gāo@H0",

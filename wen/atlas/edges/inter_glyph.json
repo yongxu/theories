@@ -122,6 +122,18 @@
       "note": "显式举出反例见证以发起对全称论断之诘难。"
     },
     {
+      "from": "乃@nǎi@H1#1",
+      "to": "则@zé@H1",
+      "type": "near_synonym_diff",
+      "note": "则重条件紧接蕴涵，乃重经历前提阻碍后之门控方才放行。"
+    },
+    {
+      "from": "乃@nǎi@H4",
+      "to": "即@jí@H1#1",
+      "type": "tension_axis",
+      "note": "乃标示满足条件或延迟后方才触发，即标示零延迟当即触发。"
+    },
+    {
       "from": "久@jiǔ@H1",
       "to": "暂@zàn@H1",
       "type": "dual_of",
@@ -156,6 +168,24 @@
       "to": "谓@wèi@H1",
       "type": "causal_chain",
       "note": "代词「之」须回指显式谓述主项以防悬空指代。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "余@yú@H4",
+      "type": "inverse_of",
+      "note": "要素短缺与尚有盈余安全裕度相对。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "散@sàn@H4",
+      "type": "causal_chain",
+      "note": "能量或梯度持续弥散流失，终致局部更新动力匮乏。"
+    },
+    {
+      "from": "乏@fá@H4",
+      "to": "需@xū@H4",
+      "type": "dual_of",
+      "note": "必要需求前提缺失即为匮乏短缺。"
     },
     {
       "from": "乐@lè@H1",
@@ -198,6 +228,24 @@
       "to": "谐@xié@H4",
       "type": "causal_chain",
       "note": "多方协调谐和乃乐音可从共鸣之必要条件。"
+    },
+    {
+      "from": "习@xí@H4",
+      "to": "悟@wù@H4",
+      "type": "tension_axis",
+      "note": "重复操练之渐进记忆与商重构之顿悟泛化呈阶段张力。"
+    },
+    {
+      "from": "习@xí@H4",
+      "to": "练@liàn@H4",
+      "type": "near_synonym_diff",
+      "note": "习重在反复试演巩固，练重在去冗纯化与优化收敛。"
+    },
+    {
+      "from": "习@xí@H4",
+      "to": "训@xùn@H4",
+      "type": "near_synonym_diff",
+      "note": "习偏主体迭代演练，训偏外部损失/规则监督引导。"
     },
     {
       "from": "予@yǔ@H4",
@@ -252,6 +300,48 @@
       "to": "谐@xié@H1",
       "type": "causal_chain",
       "note": "多主体双向交互（互）若无相容规约协调，难成稳定和谐（谐）。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "与@yù@H4",
+      "type": "near_synonym_diff",
+      "note": "交偏双端状态或责任移交，与偏共同参与协作过程。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "传@chuán@H4",
+      "type": "near_synonym_diff",
+      "note": "「传」偏沿信道传输；「交」偏主体间权责与前像覆盖的交接。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "叉@chā@H4",
+      "type": "near_synonym_diff",
+      "note": "交在01侧重交接与交集，叉在04侧重路径分叉与并行支路。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "授@shòu@H4",
+      "type": "causal_chain",
+      "note": "交接协议须先由源端显式授出凭证与状态。"
+    },
+    {
+      "from": "交@jiāo@H4",
+      "to": "递@dì@H4",
+      "type": "causal_chain",
+      "note": "单跳交接组合为多跳递传链条。"
+    },
+    {
+      "from": "亦@yì@H4",
+      "to": "且@qiě@H1",
+      "type": "near_synonym_diff",
+      "note": "且为同一主体叠加谓词，亦为把同一约束对称延及另一主体/分支。"
+    },
+    {
+      "from": "亦@yì@H4",
+      "to": "同@tóng@H4",
+      "type": "causal_chain",
+      "note": "对称延及(亦)依赖两处境共享同一结构判据(同)。"
     },
     {
       "from": "人@rén@H3",
@@ -440,6 +530,18 @@
       "note": "「作」侧起动劳作施为，「始」侧标记过程原点与开启时刻。"
     },
     {
+      "from": "例@lì@H4",
+      "to": "证@zhèng@H4",
+      "type": "near_synonym_diff",
+      "note": "例为单一构造见证（可破全称），证为具范围与前提之一般推导。"
+    },
+    {
+      "from": "例@lì@H4",
+      "to": "验@yàn@H4",
+      "type": "causal_chain",
+      "note": "反例见证(例)构成经验与形式核验(验)的直接判据。"
+    },
+    {
       "from": "信@xìn@H1",
       "to": "证@zhèng@H1",
       "type": "causal_chain",
@@ -482,6 +584,24 @@
       "note": "倾倒塌陷（倒@dǎo）与端立确立（立）互逆。"
     },
     {
+      "from": "借@jiè@H4",
+      "to": "取@qǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「取」泛指提取消费；「借」明确记载欠项与返还义务。"
+    },
+    {
+      "from": "借@jiè@H4",
+      "to": "权@quán@H4",
+      "type": "causal_chain",
+      "note": "临时借用外部资源或配额必须配以权责回偿契约。"
+    },
+    {
+      "from": "借@jiè@H4",
+      "to": "赠@zèng@H4",
+      "type": "near_synonym_diff",
+      "note": "「借」附带未来偿还约束；「赠」为无对价单向注入。"
+    },
+    {
       "from": "值@zhí@H4",
       "to": "数@shù@H4",
       "type": "causal_chain",
@@ -510,6 +630,36 @@
       "to": "斜@xié@H4",
       "type": "near_synonym_diff",
       "note": "偏重系统性漂移/偏差，斜重斜率与指数倾斜。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "借@jiè@H4",
+      "type": "inverse_of",
+      "note": "借入形成未来负债，偿还消除既有负债。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "盟@méng@H4",
+      "type": "causal_chain",
+      "note": "守约偿付缺口是跨主体长期结盟维系信用的底条件。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "罚@fá@H4",
+      "type": "near_synonym_diff",
+      "note": "偿偏修复既有亏空或补偿受损方，罚偏机制设计中施加负激励。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "耗@hào@H4",
+      "type": "tension_axis",
+      "note": "主动探针与补偿皆须支付真实耗散代价，不可凭空抵消。"
+    },
+    {
+      "from": "偿@cháng@H4",
+      "to": "补@bǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「补」泛指修补亏空；「偿」强调按对价或代价归还债务、抵补探针成本。"
     },
     {
       "from": "储@chǔ@H4",
@@ -620,6 +770,36 @@
       "note": "内部状态若完全闭合（闭@bì@H4）而不与外部交换则易盲视失补。"
     },
     {
+      "from": "写@xiě@H4",
+      "to": "录@lù@H4",
+      "type": "near_synonym_diff",
+      "note": "写偏主动写入状态或写图边，录偏忠实落盘保存有限前缀迹。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "涂@tú@H4",
+      "type": "near_synonym_diff",
+      "note": "正常写操作保留追溯；「涂」指无痕覆写抹改旧迹。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "记@jì@H4",
+      "type": "causal_chain",
+      "note": "写边变更须同步落盘为可追溯之记录，方免隐写。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "读@dú@H4",
+      "type": "dual_of",
+      "note": "写操作（改变状态）与读操作（观测状态）构成动态写图基本对偶。"
+    },
+    {
+      "from": "写@xiě@H4",
+      "to": "链@liàn@H4#2",
+      "type": "causal_chain",
+      "note": "动态写图之单步写入经顺序叠加构成可达写链。"
+    },
+    {
       "from": "决@jué@H4",
       "to": "证@zhèng@H4",
       "type": "causal_chain",
@@ -636,6 +816,24 @@
       "to": "损@sǔn@H4",
       "type": "near_synonym_diff",
       "note": "「减@H4」偏中性代数减法或缩放，「损@H4」偏不可逆耗损或减益。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "校@jiào@H4",
+      "type": "causal_chain",
+      "note": "凭借凭证方能完成独立核校而不依赖单方口述。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "盟@méng@H4",
+      "type": "causal_chain",
+      "note": "结盟协作须凭可验证回执而非空口誓言以维强激励相容。"
+    },
+    {
+      "from": "凭@píng@H4",
+      "to": "符@fú@H4",
+      "type": "near_synonym_diff",
+      "note": "「凭」泛指审计凭证；「符」特指剖分合缝、双向对验之回执令牌。"
     },
     {
       "from": "分@fēn@H1",
@@ -752,6 +950,60 @@
       "note": "外科干预前须核验前置纤维一致性。"
     },
     {
+      "from": "剖@pōu@H4",
+      "to": "切@qiē@H4",
+      "type": "near_synonym_diff",
+      "note": "剖重在划分内部子域，切重在构造分隔截面。"
+    },
+    {
+      "from": "剖@pōu@H4",
+      "to": "拼@pīn@H4#1",
+      "type": "inverse_of",
+      "note": "整体剖分为子片（剖）与子片余积拼合（拼）互逆。"
+    },
+    {
+      "from": "剖@pōu@H4",
+      "to": "析@xī@H4",
+      "type": "near_synonym_diff",
+      "note": "剖侧重沿界面切出块片（partition），析侧重沿结构纹理细解正交分量。"
+    },
+    {
+      "from": "剖@pōu@H4",
+      "to": "辨@biàn@H4",
+      "type": "causal_chain",
+      "note": "剖析内部机理层次为辨明真伪因果提供可核切面。"
+    },
+    {
+      "from": "剪@jiǎn@H4#1",
+      "to": "截@jié@H4",
+      "type": "near_synonym_diff",
+      "note": "剪侧重按依赖剪除支边/参数，截侧重沿时序或尺度有限截取截面。"
+    },
+    {
+      "from": "剪@jiǎn@H4#1",
+      "to": "缩@suō@H4",
+      "type": "causal_chain",
+      "note": "剪枝移除冗余边或参数以实现模型结构压缩。"
+    },
+    {
+      "from": "剪@jiǎn@H4#1",
+      "to": "舍@shě@H4",
+      "type": "near_synonym_diff",
+      "note": "剪偏按拓扑或权重显式裁剪，舍偏判定后主动弃置分支。"
+    },
+    {
+      "from": "剪@jiǎn@H4#1",
+      "to": "隔@gé@H4",
+      "type": "causal_chain",
+      "note": "剪除写图依赖边（upstreamCut）以建立气隙隔离边界（隔）。"
+    },
+    {
+      "from": "剪@jiǎn@H4#2",
+      "to": "缩@suō@H4",
+      "type": "causal_chain",
+      "note": "权重剪枝剥离与梯度裁剪协同促成低维表征收缩（缩）。"
+    },
+    {
       "from": "动@dòng@H4",
       "to": "止@zhǐ@H4",
       "type": "inverse_of",
@@ -762,6 +1014,36 @@
       "to": "锁@suǒ@H4",
       "type": "causal_chain",
       "note": "吸引域位势(势)随复利积累持续加深，最终把运行轨迹吸附并锁死(锁)于旧均衡。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "乏@fá@H4",
+      "type": "near_synonym_diff",
+      "note": "「匮」重容器虚空与底线跌破；「乏」重关键前提项缺位短缺。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "漏@lòu@H4",
+      "type": "causal_chain",
+      "note": "边界漏失若不及时封堵，必在有限步内触发资源匮乏。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "熵@shāng@H4#2",
+      "type": "tension_axis",
+      "note": "可用低熵资源匮乏与热力学熵增互为存续可行域之制约。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "盈@yíng@H4",
+      "type": "inverse_of",
+      "note": "器空亏竭与储量盈余直接相反。"
+    },
+    {
+      "from": "匮@kuì@H4",
+      "to": "竭@jié@H4",
+      "type": "near_synonym_diff",
+      "note": "「竭」重枯竭至尽不可逆；「匮」指跌入不足维持的亏竭区间。"
     },
     {
       "from": "升@shēng@H4",
@@ -792,6 +1074,24 @@
       "to": "警@jǐng@H1",
       "type": "causal_chain",
       "note": "危象将至或底线迫近时，警(jǐng)产出预警信号；然前缀分裂下警亦可能漏报或妄报。"
+    },
+    {
+      "from": "即@jí@H1#1",
+      "to": "既@jì@H1",
+      "type": "dual_of",
+      "note": "甲骨文对举：即（就食将始、零延迟当即）vs 既（已食既毕、既定完成）。"
+    },
+    {
+      "from": "即@jí@H1#3",
+      "to": "虽@suī@H1",
+      "type": "near_synonym_diff",
+      "note": "即(H1#3)偏假设让步「即使」，虽偏已然或姑认让步「虽然」。"
+    },
+    {
+      "from": "即@jí@H4",
+      "to": "同@tóng@H4",
+      "type": "near_synonym_diff",
+      "note": "即(H4)表严格定义等价 iff，同指特定商或谓词下无差别。"
     },
     {
       "from": "卷@juǎn@H4",
@@ -840,6 +1140,24 @@
       "to": "差@cī@H1",
       "type": "near_synonym_diff",
       "note": "连绵词「参差」二字同义协同，专指长度或分布错落不齐。"
+    },
+    {
+      "from": "叉@chā@H4",
+      "to": "散@sàn@H4",
+      "type": "causal_chain",
+      "note": "状态路径分叉（叉）使轨迹支持集向外发散分裂（散）。"
+    },
+    {
+      "from": "叉@chā@H4",
+      "to": "果@guǒ@H4",
+      "type": "causal_chain",
+      "note": "同一起点遇关键分叉后，不同分支导出截然不同之结果。"
+    },
+    {
+      "from": "叉@chā@H4",
+      "to": "链@liàn@H4#1",
+      "type": "tension_axis",
+      "note": "分叉树状结构（叉）与单线因果/马尔可夫链（链）构成拓扑分支对比。"
     },
     {
       "from": "及@jí@H1",
@@ -986,6 +1304,24 @@
       "note": "触发否决（否）通常对应命题不真或行为违越边界（违）。"
     },
     {
+      "from": "告@gào@H4",
+      "to": "录@lù@H4",
+      "type": "causal_chain",
+      "note": "显式报告输出(告)经留痕归档成为可核审计记录(录)。"
+    },
+    {
+      "from": "告@gào@H4",
+      "to": "瞒@mán@H4",
+      "type": "inverse_of",
+      "note": "如实显式上报(告)与扣留未报写入(瞒)正相对反。"
+    },
+    {
+      "from": "告@gào@H4",
+      "to": "诉@sù@H4",
+      "type": "near_synonym_diff",
+      "note": "告为一般状态上报或控告，诉专指受损承受者发起之异议申辩。"
+    },
+    {
       "from": "命@mìng@H1",
       "to": "必@bì@H1",
       "type": "near_synonym_diff",
@@ -1062,6 +1398,24 @@
       "to": "历@lì@H1",
       "type": "causal_chain",
       "note": "经过完整一轮历时反馈后闭环回到状态空间。"
+    },
+    {
+      "from": "因@yīn@H1",
+      "to": "由@yóu@H1",
+      "type": "near_synonym_diff",
+      "note": "因指依赖成立之条件，由指来源起点与推导所经路径。"
+    },
+    {
+      "from": "因@yīn@H4",
+      "to": "果@guǒ@H4",
+      "type": "dual_of",
+      "note": "结构因果前件(因)与轨迹可观测后果(果)构成前后对偶。"
+    },
+    {
+      "from": "因@yīn@H4",
+      "to": "缘@yuán@H4",
+      "type": "near_synonym_diff",
+      "note": "因偏主导结构成因，缘偏依附助缘与边缘条件（严辨 H2/U）。"
     },
     {
       "from": "均@jūn@H1",
@@ -1256,6 +1610,36 @@
       "note": "留存存续核内（存）与逃逸覆亡（亡）互为反向归宿。"
     },
     {
+      "from": "学@xué@H4",
+      "to": "习@xí@H4",
+      "type": "causal_chain",
+      "note": "学习（学）依赖反复迭代演练（习）将局部经验沉淀为参数结构。"
+    },
+    {
+      "from": "学@xué@H4",
+      "to": "因@yīn@H4",
+      "type": "causal_chain",
+      "note": "区分统计相关与干预因果是真学习跨出过拟合的关口。"
+    },
+    {
+      "from": "学@xué@H4",
+      "to": "忆@yì@H4#2",
+      "type": "tension_axis",
+      "note": "结构化泛化学习（学）与死记硬背过拟合记忆化（忆）形成核心张力。"
+    },
+    {
+      "from": "学@xué@H4",
+      "to": "泛@fàn@H4#1",
+      "type": "causal_chain",
+      "note": "真正有效的学习（学）以分布外泛化（泛）而非训练集拟合为判据。"
+    },
+    {
+      "from": "学@xué@H4",
+      "to": "省@xǐng@H1",
+      "type": "causal_chain",
+      "note": "唯有经反躬省察修正假设，模仿方跃升为真学习。"
+    },
+    {
       "from": "宁@níng@H1",
       "to": "平@píng@H1",
       "type": "near_synonym_diff",
@@ -1400,6 +1784,18 @@
       "note": "低秩（LoRA 2r）即以少维参数约束表达切空间。"
     },
     {
+      "from": "尚@shàng@H4",
+      "to": "未@wèi@H4",
+      "type": "causal_chain",
+      "note": "「尚未」配合标示事件未定且修正窗口仍存。"
+    },
+    {
+      "from": "尚@shàng@H4",
+      "to": "限@xiàn@H4",
+      "type": "tension_axis",
+      "note": "余裕尚存(尚)与不可逆截止限(限)构成时机张力轴。"
+    },
+    {
       "from": "尽@jìn@H4",
       "to": "止@zhǐ@H4",
       "type": "causal_chain",
@@ -1482,6 +1878,30 @@
       "to": "积@jī@H4",
       "type": "causal_chain",
       "note": "屡次触发微增量经步进累加（积@H4）可形成不可逆锁定。"
+    },
+    {
+      "from": "嵌@qiàn@H4#1",
+      "to": "槽@cáo@H4#2",
+      "type": "causal_chain",
+      "note": "将受保护目标独立嵌入（嵌）专用保留槽位（槽）避免拥挤干涉。"
+    },
+    {
+      "from": "嵌@qiàn@H4#1",
+      "to": "约@yuē@H4",
+      "type": "dual_of",
+      "note": "保信息保守嵌入（嵌）与去冗余商约化（约）分别向高阶提升与向低阶压缩。"
+    },
+    {
+      "from": "嵌@qiàn@H4#1",
+      "to": "设@shè@H4",
+      "type": "causal_chain",
+      "note": "先设定目标空间维数与约束，再将离散对象嵌入其中。"
+    },
+    {
+      "from": "嵌@qiàn@H4#2",
+      "to": "维@wéi@H4",
+      "type": "causal_chain",
+      "note": "高维向量嵌入（嵌）利用额外维度（维）容纳叠加特征并受 Welch 干涉约束。"
     },
     {
       "from": "左@zuǒ@H4",
@@ -1658,6 +2078,24 @@
       "note": "若两状态存在可观测差异（异@H4），判别算子（辨@H4）方能有效区分。"
     },
     {
+      "from": "弈@yì@H1",
+      "to": "盟@méng@H1",
+      "type": "tension_axis",
+      "note": "竞争性对弈(弈)与结盟协作(盟)构成多主体张力轴。"
+    },
+    {
+      "from": "弈@yì@H4",
+      "to": "群@qún@H4",
+      "type": "causal_chain",
+      "note": "多主体群集共选(群)通过规则化策略博弈(弈)形成均衡。"
+    },
+    {
+      "from": "弈@yì@H4",
+      "to": "胜@shèng@H4",
+      "type": "causal_chain",
+      "note": "策略博弈(弈)在赢核判定下区分优胜(胜)与失利。"
+    },
+    {
       "from": "引@yǐn@H4",
       "to": "通@tōng@H4",
       "type": "causal_chain",
@@ -1742,6 +2180,36 @@
       "note": "单步利得与耗散损失构成收益账本对偶。"
     },
     {
+      "from": "循@xún@H4",
+      "to": "复@fù@H4",
+      "type": "near_synonym_diff",
+      "note": "「复」表状态重返；「循」表沿规则迭代或周流循环。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "果@guǒ@H4",
+      "type": "causal_chain",
+      "note": "循序反复迭代后，终局结果由每步转移律累积塑造。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "止@zhǐ@H4",
+      "type": "tension_axis",
+      "note": "迭代循环缺乏良基测度与终止条件时即成无界死循环。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "链@liàn@H4#2",
+      "type": "causal_chain",
+      "note": "循环反馈与链式传递结合决定长期记忆能否留存。"
+    },
+    {
+      "from": "循@xún@H4",
+      "to": "顺@shùn@H4",
+      "type": "near_synonym_diff",
+      "note": "「顺」侧重方向合规；「循」侧重依序步进迭代。"
+    },
+    {
       "from": "微@wēi@H4",
       "to": "巨@jù@H4",
       "type": "dual_of",
@@ -1800,6 +2268,42 @@
       "to": "可@kě@H1",
       "type": "dual_of",
       "note": "模态对偶：必然(□)与可达/可能(◇)。"
+    },
+    {
+      "from": "忆@yì@H4#1",
+      "to": "录@lù@H4",
+      "type": "near_synonym_diff",
+      "note": "忆偏可被注意力检索的内部状态留存，录偏外部只读审计迹。"
+    },
+    {
+      "from": "忆@yì@H4#1",
+      "to": "忘@wàng@H4#1",
+      "type": "dual_of",
+      "note": "信息记忆留存（忆）与遗忘删失（忘）构成直接对偶。"
+    },
+    {
+      "from": "忆@yì@H4#2",
+      "to": "泛@fàn@H4#1",
+      "type": "tension_axis",
+      "note": "过拟合记忆化（忆）与分布外泛化（泛）是顿悟相变的两端。"
+    },
+    {
+      "from": "忘@wàng@H4#1",
+      "to": "混@hùn@H4",
+      "type": "causal_chain",
+      "note": "特征删失遗忘（忘）会把本可区分状态混叠（混）进同一等价类。"
+    },
+    {
+      "from": "忘@wàng@H4#2",
+      "to": "漏@lòu@H4",
+      "type": "near_synonym_diff",
+      "note": "忘偏参数更新导致旧特征衰减失活，漏偏观测或记录环节缺失。"
+    },
+    {
+      "from": "忘@wàng@H4#2",
+      "to": "降@jiàng@H4",
+      "type": "causal_chain",
+      "note": "权重衰减与范数下降（降）驱动次模态逐渐熄灭遗忘（忘）。"
     },
     {
       "from": "快@kuài@H4",
@@ -1982,6 +2486,78 @@
       "note": "单调保底护栏（护）守护保留害槽（害）不被淹没。"
     },
     {
+      "from": "报@bào@H4",
+      "to": "告@gào@H4",
+      "type": "near_synonym_diff",
+      "note": "报侧重依投影规则回呈结果，告侧重向接收方明示事实或预警。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "显@xiǎn@H4",
+      "type": "near_synonym_diff",
+      "note": "「显」指状态客观可现；「报」指经固定投影裁剪后呈交之报告。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "欺@qī@H4",
+      "type": "tension_axis",
+      "note": "核验式汇报与隐瞒反例之欺蒙构成信息通道可靠性张力。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "瞒@mán@H4",
+      "type": "inverse_of",
+      "note": "报将观测信号显式呈出，瞒则刻意扣留或遮盖关键不利信号。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "记@jì@H4",
+      "type": "causal_chain",
+      "note": "高保真报告须以底层完整写入记录为依据。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "诉@sù@H4",
+      "type": "near_synonym_diff",
+      "note": "报偏客观汇总呈递，诉偏受影响方申述违害或诉求否决。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "遮@zhē@H4",
+      "type": "tension_axis",
+      "note": "投影报告若缺写史标记，未报写入即遮蔽底层真相。"
+    },
+    {
+      "from": "报@bào@H4",
+      "to": "骗@piàn@H4",
+      "type": "tension_axis",
+      "note": "诚实投影上报与蓄意失真欺骗沿报告保真度两极对立。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "差@chā@H4",
+      "type": "tension_axis",
+      "note": "抹除局部记录会削平真实差异，制造伪可通约性。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "忘@wàng@H4#2",
+      "type": "near_synonym_diff",
+      "note": "抹偏显式擦除写记录或状态位，忘偏参数更新引发之隐式遗忘。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "截@jié@H4",
+      "type": "near_synonym_diff",
+      "note": "抹系消去已有痕迹，截系划界截断后续传输或采样窗口。"
+    },
+    {
+      "from": "抹@mǒ@H4",
+      "to": "留@liú@H4",
+      "type": "inverse_of",
+      "note": "擦除抹去历史与留存可核轨迹相反。"
+    },
+    {
       "from": "拒@jù@H4",
       "to": "阻@zǔ@H4",
       "type": "near_synonym_diff",
@@ -2006,6 +2582,42 @@
       "note": "经判定辨明边界后方执行理性抉择。"
     },
     {
+      "from": "拼@pīn@H4#1",
+      "to": "合@hé@H4",
+      "type": "near_synonym_diff",
+      "note": "拼偏离散片断之组合拼装，合偏满足相容约束之全局归并。"
+    },
+    {
+      "from": "拼@pīn@H4#1",
+      "to": "贴@tiē@H4",
+      "type": "causal_chain",
+      "note": "将诸局部覆盖贴片（贴）按相容界拼合（拼）成完整图册。"
+    },
+    {
+      "from": "拼@pīn@H4#2",
+      "to": "叠@dié@H4",
+      "type": "near_synonym_diff",
+      "note": "拼为有向先后串接（AB≠BA），叠为多层或线性叠加。"
+    },
+    {
+      "from": "振@zhèn@H4#1",
+      "to": "稳@wěn@H4",
+      "type": "tension_axis",
+      "note": "边缘振荡（振）逼近稳定边界（稳），增益>1 即触发失稳逃逸。"
+    },
+    {
+      "from": "振@zhèn@H4#2",
+      "to": "稳@wěn@H4",
+      "type": "tension_axis",
+      "note": "过冲振荡与渐近稳定沿阻尼与步长边界相互转化。"
+    },
+    {
+      "from": "振@zhèn@H4#2",
+      "to": "逸@yì@H4",
+      "type": "causal_chain",
+      "note": "共振放大失控（振）引发范数过冲与状态逃逸（逸）。"
+    },
+    {
       "from": "损@sǔn@H4",
       "to": "减@jiǎn@H4",
       "type": "near_synonym_diff",
@@ -2016,6 +2628,84 @@
       "to": "益@yì@H4",
       "type": "dual_of",
       "note": "负增量减损（损）与正增量增益（益）构成双向账本对偶。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "偿@cháng@H4",
+      "type": "causal_chain",
+      "note": "跨期交换若失同步通约，便转化为欠账偿付问题。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "旋@xuán@H4",
+      "type": "near_synonym_diff",
+      "note": "换偏离散置换或代换，旋偏连续正交旋转保持范数不变。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "易@yì@H4",
+      "type": "near_synonym_diff",
+      "note": "「易」涵盖变易与简易等多义；「换」专指双向手易置换或汇率兑换。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "替@tì@H4",
+      "type": "near_synonym_diff",
+      "note": "「换」强调双向对换；「替」强调旧者退出后由新者接任。"
+    },
+    {
+      "from": "换@huàn@H4",
+      "to": "舍@shě@H4",
+      "type": "causal_chain",
+      "note": "方案置换或基底变换往往须先舍弃旧局部冗余。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "凭@píng@H4",
+      "type": "near_synonym_diff",
+      "note": "「据」重支撑判断的事实依据；「凭」重可核验与通行的凭证证书。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "告@gào@H4",
+      "type": "causal_chain",
+      "note": "先取可核凭据而后告知裁断，方免无证妄言。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "审@shěn@H4",
+      "type": "causal_chain",
+      "note": "审校裁决须建立在可核验之实据之上。"
+    },
+    {
+      "from": "据@jù@H4",
+      "to": "真@zhēn@H4",
+      "type": "causal_chain",
+      "note": "可靠证据是区分真伪路径、驳回虚假报警的根据。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "予@yǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「予」泛指给予让渡；「授」特指显式交付权柄、凭证或责任。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "凭@píng@H4",
+      "type": "causal_chain",
+      "note": "授权交接须附带可核验凭证。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "承@chéng@H4",
+      "type": "dual_of",
+      "note": "授自前序承载者发出权限或契约，承由后继承载者正式接续。"
+    },
+    {
+      "from": "授@shòu@H4",
+      "to": "权@quán@H4",
+      "type": "causal_chain",
+      "note": "显式授权操作改变治理状态中的权限归属与责任边界。"
     },
     {
       "from": "排@pái@H4#1",
@@ -2040,6 +2730,24 @@
       "to": "验@yàn@H4",
       "type": "causal_chain",
       "note": "主动探测(探)改变系统暴露出新迹，验(验)在有限窗上核对新迹是否消除分裂。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "显@xiǎn@H4",
+      "type": "inverse_of",
+      "note": "覆掩隐匿与显式披露相对。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "诈@zhà@H4",
+      "type": "causal_chain",
+      "note": "局部掩饰写路径或异常迹象常演变为伪造凭据之诈。"
+    },
+    {
+      "from": "掩@yǎn@H4",
+      "to": "隐@yǐn@H4",
+      "type": "near_synonym_diff",
+      "note": "「隐」重退藏未显；「掩」重人为或覆写造成的隐匿遮盖。"
     },
     {
       "from": "收@shōu@H4",
@@ -2120,6 +2828,18 @@
       "note": "「放@H4」偏解除锁定或豁免约束，「空@kòng@H4」偏保留松弛缓冲余量。"
     },
     {
+      "from": "故@gù@H1#2",
+      "to": "常@cháng@H1",
+      "type": "near_synonym_diff",
+      "note": "故(H1#2)表过往既有之旧态，常表持续稳定或反复出现之态。"
+    },
+    {
+      "from": "故@gù@H4",
+      "to": "则@zé@H1",
+      "type": "near_synonym_diff",
+      "note": "则表假设条件蕴涵（若A则B），故表依据已立前提导出结语。"
+    },
+    {
       "from": "救@jiù@H4",
       "to": "修@xiū@H4",
       "type": "near_synonym_diff",
@@ -2196,6 +2916,24 @@
       "to": "隔@gé@H1#2",
       "type": "causal_chain",
       "note": "外科干预（doStep）依赖于气隙隔绝旁道以保证写隔离。"
+    },
+    {
+      "from": "旋@xuán@H4",
+      "to": "正@zhèng@H4",
+      "type": "causal_chain",
+      "note": "正交旋转变换保持内积与范数，构成等距对称操作。"
+    },
+    {
+      "from": "旋@xuán@H4",
+      "to": "波@bō@H4#1",
+      "type": "causal_chain",
+      "note": "复相位旋转（旋）在离散量子门与谐波分析中生成波动演化（波）。"
+    },
+    {
+      "from": "旋@xuán@H4",
+      "to": "环@huán@H4#2",
+      "type": "near_synonym_diff",
+      "note": "旋指可逆酉/正交旋转变换，环指闭环反馈拓扑或代数环。"
     },
     {
       "from": "无@wú@H1",
@@ -2324,6 +3062,24 @@
       "note": "「更」偏离散状态覆写，「化」偏跨形态实质转化。"
     },
     {
+      "from": "替@tì@H4",
+      "to": "承@chéng@H4",
+      "type": "near_synonym_diff",
+      "note": "替偏原地置换承载主体或模块，承偏延续原规范与历史迹。"
+    },
+    {
+      "from": "替@tì@H4",
+      "to": "断@duàn@H4",
+      "type": "tension_axis",
+      "note": "旧承载者退出若无有效替代，系统便发生断裂。"
+    },
+    {
+      "from": "替@tì@H4",
+      "to": "继@jì@H4",
+      "type": "near_synonym_diff",
+      "note": "「继」重连续承接；「替」重取代已退或失效之原承载者。"
+    },
+    {
       "from": "有@yǒu@H1",
       "to": "存@cún@H1",
       "type": "near_synonym_diff",
@@ -2408,6 +3164,48 @@
       "note": "极指可达端点与极限，限强调外部边界阈值约束。"
     },
     {
+      "from": "析@xī@H4",
+      "to": "例@lì@H4",
+      "type": "causal_chain",
+      "note": "借具体反例剖析一般命题常能暴露隐含前提。"
+    },
+    {
+      "from": "析@xī@H4",
+      "to": "分@fēn@H4",
+      "type": "near_synonym_diff",
+      "note": "析侧重沿结构纹理解构原因与要素，分侧重一般集合/纤维划分。"
+    },
+    {
+      "from": "析@xī@H4",
+      "to": "因@yīn@H4",
+      "type": "causal_chain",
+      "note": "拆析复合现象以分离真正起作用之必要因与混杂项。"
+    },
+    {
+      "from": "析@xī@H4",
+      "to": "解@jiě@H4",
+      "type": "near_synonym_diff",
+      "note": "析重在分解维度与纹理分量，解重在解开耦合纽结或求解。"
+    },
+    {
+      "from": "析@xī@H4",
+      "to": "谱@pǔ@H4",
+      "type": "causal_chain",
+      "note": "正交/谱分析（析）将复合动力学拆解为特征值谱（谱）。"
+    },
+    {
+      "from": "果@guǒ@H2",
+      "to": "缘@yuán@H2",
+      "type": "dual_of",
+      "note": "佛典 U 层语境中「业果(phala)」与「助缘(pratyaya)」相配，须整体隔离于 S1 外。"
+    },
+    {
+      "from": "果@guǒ@H4",
+      "to": "验@yàn@H4",
+      "type": "causal_chain",
+      "note": "落地后果(果)接受事后核验(验)以回查假设与成因。"
+    },
+    {
       "from": "枢@shū@H4",
       "to": "牵@qiān@H4",
       "type": "causal_chain",
@@ -2444,6 +3242,30 @@
       "note": "「柔@H4」偏柔性顺应吸收冲击，「缓@H4」偏速率放缓留出调节窗口。"
     },
     {
+      "from": "标@biāo@H4",
+      "to": "例@lì@H4",
+      "type": "causal_chain",
+      "note": "对样本显式标注标签后方能用作可检反例或正例。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "名@míng@H4",
+      "type": "near_synonym_diff",
+      "note": "「名」指称谓名实；「标」专指绑定于操作或数据的显式语义标签。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "显@xiǎn@H4",
+      "type": "causal_chain",
+      "note": "显式打标是使固定投影报告达成精确判定的前提（taggedExactIff）。"
+    },
+    {
+      "from": "标@biāo@H4",
+      "to": "锚@máo@H4",
+      "type": "near_synonym_diff",
+      "note": "「标」重分类标识；「锚」重不可伪造的定基绑定。"
+    },
+    {
       "from": "校@jiào@H4",
       "to": "考@kǎo@H4",
       "type": "near_synonym_diff",
@@ -2478,6 +3300,42 @@
       "to": "硬@yìng@H4",
       "type": "tension_axis",
       "note": "墙污格标定硬隔离界限，禁混入纯 S1 执行。"
+    },
+    {
+      "from": "梯@tī@H4#1",
+      "to": "势@shì@H4",
+      "type": "causal_chain",
+      "note": "势函数/损失景观（势）的局部陡度刻画为梯度（梯）。"
+    },
+    {
+      "from": "梯@tī@H4#1",
+      "to": "故@gù@H4",
+      "type": "tension_axis",
+      "note": "局部梯度仅显当下最陡方向，难辨深层故因与长程锁死。"
+    },
+    {
+      "from": "梯@tī@H4#1",
+      "to": "降@jiàng@H4",
+      "type": "causal_chain",
+      "note": "沿负梯度方向（梯）单步移动即触发目标函数下降（降）。"
+    },
+    {
+      "from": "槽@cáo@H4#2",
+      "to": "焦@jiāo@H4",
+      "type": "causal_chain",
+      "note": "注意力聚焦（焦）过度拥挤时唯独保留害槽（槽）维持权重 1。"
+    },
+    {
+      "from": "槽@cáo@H4#2",
+      "to": "空@kòng@H4",
+      "type": "near_synonym_diff",
+      "note": "槽指具独立索引与权重的预留位，空偏一般未占用余地。"
+    },
+    {
+      "from": "槽@cáo@H4#2",
+      "to": "耦@ǒu@H4",
+      "type": "tension_axis",
+      "note": "专用保留害槽（槽）切断拥挤耦合（耦），确保害权不被稀释。"
     },
     {
       "from": "模@mó@H4#1",
@@ -2526,6 +3384,36 @@
       "to": "心@xīn@H3",
       "type": "tension_axis",
       "note": "宋明理学「存天理灭人欲」之心性规范张力。"
+    },
+    {
+      "from": "欺@qī@H4",
+      "to": "诈@zhà@H4",
+      "type": "near_synonym_diff",
+      "note": "欺泛指失实表述，诈专指主动伪造相反或虚构对抗输入。"
+    },
+    {
+      "from": "欺@qī@H4",
+      "to": "验@yàn@H4",
+      "type": "tension_axis",
+      "note": "欺骗性报告(欺)挑战有限观测下之检验能力(验)。"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "待@dài@H4",
+      "type": "near_synonym_diff",
+      "note": "歇偏暂停做功以休整恢复，待偏暂停推进以候外部窗口或证据。"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "息@xī@H4",
+      "type": "near_synonym_diff",
+      "note": "「息」在古语兼含滋生与止息；「歇」明确指短暂休止。"
+    },
+    {
+      "from": "歇@xiē@H4",
+      "to": "止@zhǐ@H4",
+      "type": "near_synonym_diff",
+      "note": "「止」含彻底叫停；「歇」专指可复启之周期暂歇。"
     },
     {
       "from": "止@zhǐ@H1",
@@ -2630,10 +3518,70 @@
       "note": "宋明「理气之辨」核心张力轴（S3 历史哲学，严禁回灌 S1）。"
     },
     {
+      "from": "沃@wò@H4",
+      "to": "学@xué@H4",
+      "type": "causal_chain",
+      "note": "多元且具反例张力之训练环境如沃土，方能滋养真泛化。"
+    },
+    {
+      "from": "沃@wò@H4",
+      "to": "滋@zī@H4",
+      "type": "causal_chain",
+      "note": "丰沃基底方可支撑持续正向再生补给。"
+    },
+    {
+      "from": "沃@wò@H4",
+      "to": "瘠@jí@H4",
+      "type": "dual_of",
+      "note": "高再生沃土与低裕度瘠土构成生态基底对偶。"
+    },
+    {
       "from": "治@zhì@H4",
       "to": "主@zhǔ@H4",
       "type": "causal_chain",
       "note": "可执行治理须服从人类主权边界（主）。"
+    },
+    {
+      "from": "泛@fàn@H4#1",
+      "to": "例@lì@H4",
+      "type": "causal_chain",
+      "note": "泛化宣称必须接受分布外新例检验，绝非仅复述训练样本。"
+    },
+    {
+      "from": "泛@fàn@H4#1",
+      "to": "平@píng@H4",
+      "type": "causal_chain",
+      "note": "损失景观平坦度纤维（平）与分布外泛化能力（泛）紧密相关。"
+    },
+    {
+      "from": "泛@fàn@H4#1",
+      "to": "梯@tī@H4#2",
+      "type": "causal_chain",
+      "note": "分布外泛化（泛）在复杂任务上呈现离散跃迁阶梯（梯）。"
+    },
+    {
+      "from": "泛@fàn@H4#1",
+      "to": "虽@suī@H4",
+      "type": "causal_chain",
+      "note": "「虽在训练集拟合甚佳，犹须防分布外失效」揭示泛化让步逻辑。"
+    },
+    {
+      "from": "波@bō@H4#1",
+      "to": "振@zhèn@H4#1",
+      "type": "dual_of",
+      "note": "局域时间往复振荡（振）与时空传播波动（波）互为对应。"
+    },
+    {
+      "from": "波@bō@H4#1",
+      "to": "谱@pǔ@H4",
+      "type": "causal_chain",
+      "note": "波动模式（波）在正交基下分解对应离散特征谱/Walsh 谱（谱）。"
+    },
+    {
+      "from": "波@bō@H4#2",
+      "to": "传@chuán@H4",
+      "type": "causal_chain",
+      "note": "波动方程刻画扰动信息在连续时空上之有限速传递。"
     },
     {
       "from": "活@huó@H1",
@@ -2690,6 +3638,42 @@
       "note": "测量所得原始读数输入确定算法以推演判断。"
     },
     {
+      "from": "涂@tú@H4",
+      "to": "伪@wěi@H4",
+      "type": "causal_chain",
+      "note": "未加标记之涂改覆写会导致报告伪象与相反输入撞同。"
+    },
+    {
+      "from": "涂@tú@H4",
+      "to": "抹@mǒ@H4",
+      "type": "near_synonym_diff",
+      "note": "「涂」偏覆写新层盖住旧迹；「抹」偏擦除削平既有痕迹。"
+    },
+    {
+      "from": "涂@tú@H4",
+      "to": "窃@qiè@H4",
+      "type": "causal_chain",
+      "note": "涂改审计迹与窃取通道信息常共同破坏公开可复核性。"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "枯@kū@H4",
+      "type": "inverse_of",
+      "note": "湿润滋泽与干涸枯绝相反。"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "溢@yì@H4",
+      "type": "tension_axis",
+      "note": "温和润补修复缺口而避免骤注过冲溢出。"
+    },
+    {
+      "from": "润@rùn@H4",
+      "to": "谐@xié@H4",
+      "type": "causal_chain",
+      "note": "缓冲余量润泽各子系统边界，降低刚性冲突并维系和谐。"
+    },
+    {
       "from": "深@shēn@H4",
       "to": "浅@qiǎn@H4",
       "type": "dual_of",
@@ -2718,6 +3702,84 @@
       "to": "散@sàn@H4",
       "type": "causal_chain",
       "note": "分布混合经 KL 散度与 TV 距离刻画差异。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "慢@màn@H4",
+      "type": "near_synonym_diff",
+      "note": "「慢」仅言速率低；「渐」强调逐阶累积并趋向阈值。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "梯@tī@H4#1",
+      "type": "causal_chain",
+      "note": "沿梯度小步渐进更新对应连续优化轨迹。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "萎@wěi@H4",
+      "type": "causal_chain",
+      "note": "失养状态若长期渐进累积，终致系统活力萎缩。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "陡@dǒu@H4",
+      "type": "tension_axis",
+      "note": "渐进缓变演化与陡峭剧变曲面在变化速率上呈两极对照。"
+    },
+    {
+      "from": "渐@jiàn@H4",
+      "to": "骤@zhòu@H4",
+      "type": "inverse_of",
+      "note": "渐进缓变与骤然突变在时间尺度上相反。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "习@xí@H4",
+      "type": "causal_chain",
+      "note": "持续反馈滋润使习得能力在跨步迭代中得以稳固再生。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "养@yǎng@H4",
+      "type": "near_synonym_diff",
+      "note": "「养」侧重长期护持策略；「滋」侧重持续温和之正流注入。"
+    },
+    {
+      "from": "滋@zī@H4",
+      "to": "润@rùn@H4",
+      "type": "near_synonym_diff",
+      "note": "「滋」强调正向补给增量；「润」强调均匀渗透与平缓阻尼修复。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "待@dài@H4",
+      "type": "near_synonym_diff",
+      "note": "滞为非预期阻滞或拖延，待为主动停步等待证据或窗口。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "槽@cáo@H4#2",
+      "type": "causal_chain",
+      "note": "关键通道滞塞常源于有限槽位被无关项占满。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "歇@xiē@H4",
+      "type": "near_synonym_diff",
+      "note": "「滞」是受阻积压；「歇」是主动可控之暂止休整。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "流@liú@H4",
+      "type": "inverse_of",
+      "note": "阻滞停摆与顺畅流转构成动力学对立。"
+    },
+    {
+      "from": "滞@zhì@H4",
+      "to": "迟@chí@H4",
+      "type": "near_synonym_diff",
+      "note": "「迟」仅指到达偏晚；「滞」指管道阻壅造成的延迟积压。"
     },
     {
       "from": "满@mǎn@H4",
@@ -2786,6 +3848,36 @@
       "note": "以光源或探针照亮（照）方可获无歧义清晰分辨（明）。"
     },
     {
+      "from": "熵@shāng@H4#1",
+      "to": "辨@biàn@H4",
+      "type": "inverse_of",
+      "note": "信息熵越高则不确定度越大，单次观测可辨别之异越少。"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "噪@zào@H4",
+      "type": "causal_chain",
+      "note": "信道噪声（噪）升高会推高条件分布不确定度与香农熵（熵）。"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "混@hùn@H4",
+      "type": "causal_chain",
+      "note": "分布凸混合（混）一般增加混合熵并遵循混合 KL 相对熵界（熵）。"
+    },
+    {
+      "from": "熵@shāng@H4#2",
+      "to": "耗@hào@H4",
+      "type": "causal_chain",
+      "note": "不可逆熵增量化演化中有效做功能力之单向耗散。"
+    },
+    {
+      "from": "熵@shāng@H4#3",
+      "to": "距@jù@H4",
+      "type": "near_synonym_diff",
+      "note": "相对熵/KL 散度（熵）非对称，不同于对称全变差或欧氏拟距（距）。"
+    },
+    {
       "from": "物@wù@H4",
       "to": "谓@wèi@H4",
       "type": "causal_chain",
@@ -2820,6 +3912,18 @@
       "to": "里@lǐ@H4",
       "type": "tension_axis",
       "note": "可观测状态摘要与未直接显露的内部隐态之间存在信息差。"
+    },
+    {
+      "from": "犹@yóu@H4",
+      "to": "尚@shàng@H4",
+      "type": "near_synonym_diff",
+      "note": "犹重经扰动后性质依然持续，尚重截止前仍余可用窗口或余裕。"
+    },
+    {
+      "from": "犹@yóu@H4",
+      "to": "恒@héng@H1",
+      "type": "near_synonym_diff",
+      "note": "犹指当前跨步后仍存（未必永续），恒指全时段不变。"
     },
     {
       "from": "率@lǜ@H4",
@@ -2882,10 +3986,46 @@
       "note": "经验触面之实际调用(用, S2)构成有限窗实证检验(验)之来源。"
     },
     {
+      "from": "由@yóu@H4",
+      "to": "故@gù@H4",
+      "type": "causal_chain",
+      "note": "「由前提……故结论……」构成因果与证明之标准推导链。"
+    },
+    {
+      "from": "由@yóu@H4",
+      "to": "证@zhèng@H4",
+      "type": "causal_chain",
+      "note": "明晰推导来源路径(由)方能支持可复核之证明(证)。"
+    },
+    {
       "from": "界@jiè@H4",
       "to": "度@dù@H1",
       "type": "causal_chain",
       "note": "上下界（界）与最小正单位底线（度/floor）共同界定存续域。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "存@cún@H4",
+      "type": "near_synonym_diff",
+      "note": "「存」表系统仍存活；「留」表有意留置状态、记录或余量。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "录@lù@H4",
+      "type": "causal_chain",
+      "note": "保留未裁决之关键迹不予静默擦除，方供后继者入录复核。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "槽@cáo@H4#2",
+      "type": "causal_chain",
+      "note": "预留独立害槽可防关键信号被平均权重稀释淹没。"
+    },
+    {
+      "from": "留@liú@H4",
+      "to": "蓄@xù@H4",
+      "type": "near_synonym_diff",
+      "note": "「蓄」偏能量储积；「留」偏快照与安全裕度之留存。"
     },
     {
       "from": "疏@shū@H4",
@@ -2904,6 +4044,24 @@
       "to": "缺@quē@H4",
       "type": "near_synonym_diff",
       "note": "疑标示证据分裂冲突未决，缺标示前提或观测材料本身空位。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "枯@kū@H4",
+      "type": "causal_chain",
+      "note": "贫瘠低再生基底稍遭超采即滑向枯涸。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "泛@fàn@H4#1",
+      "type": "tension_axis",
+      "note": "样本贫瘠单一制约表征向未见分布之泛化能力。"
+    },
+    {
+      "from": "瘠@jí@H4",
+      "to": "萎@wěi@H4",
+      "type": "causal_chain",
+      "note": "基底贫瘠失养直接引发活力渐进萎缩。"
     },
     {
       "from": "盈@yíng@H1",
@@ -2958,6 +4116,24 @@
       "to": "破@pò@H1",
       "type": "tension_axis",
       "note": "鼎盛高负荷若失护栏则逼近边界击穿。"
+    },
+    {
+      "from": "盟@méng@H1",
+      "to": "私@sī@H1",
+      "type": "tension_axis",
+      "note": "联盟联合约束(盟)与局部私利偏离(私)形成激励张力。"
+    },
+    {
+      "from": "盟@méng@H4",
+      "to": "信@xìn@H4",
+      "type": "causal_chain",
+      "note": "联盟稳定(盟)依赖可验证承诺与互信(信)。"
+    },
+    {
+      "from": "盟@méng@H4",
+      "to": "契@qì@H4",
+      "type": "near_synonym_diff",
+      "note": "盟侧重多方联盟与联合偏离约束，契侧重一般双边/接口契约。"
     },
     {
       "from": "盲@máng@H4",
@@ -3084,6 +4260,24 @@
       "to": "及@jí@H1",
       "type": "near_synonym_diff",
       "note": "口语「着」表触及触发命中，文言「及」表到达追及。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "录@lù@H4",
+      "type": "inverse_of",
+      "note": "未报写入遮蔽(瞒)与完整审计记录(录)直接相对。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "漏@lòu@H4",
+      "type": "near_synonym_diff",
+      "note": "瞒为有意扣留未报写入，漏为有限前缀警报之结构性漏报。"
+    },
+    {
+      "from": "瞒@mán@H4",
+      "to": "窃@qiè@H4",
+      "type": "causal_chain",
+      "note": "越权暗改未记写入(窃)常依赖报告遮蔽与隐瞒(瞒)逃避审计。"
     },
     {
       "from": "知@zhī@H1",
@@ -3278,10 +4472,40 @@
       "note": "「空@kōng」偏无实质占位，「虚」偏未填实、待验或玄虚之态。"
     },
     {
+      "from": "窃@qiè@H1",
+      "to": "公@gōng@H1",
+      "type": "inverse_of",
+      "note": "自中潜取私夺(窃)与公开共有边界(公)相对。"
+    },
+    {
+      "from": "窃@qiè@H4",
+      "to": "护@hù@H4",
+      "type": "tension_axis",
+      "note": "越权暗改(窃)与边界守护审计(护)直接对抗。"
+    },
+    {
       "from": "窄@zhǎi@H4",
       "to": "塞@sè@H1#1",
       "type": "causal_chain",
       "note": "通道过度收窄逼近拥堵闭塞。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "察@chá@H4",
+      "type": "near_synonym_diff",
+      "note": "「察」重细辨精微；「窥」重受限于孔径而只见一隅。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "窃@qiè@H4",
+      "type": "near_synonym_diff",
+      "note": "窥偏越界有限偷看（观测泄露），窃偏未经授权夺取或篡用。"
+    },
+    {
+      "from": "窥@kuī@H4",
+      "to": "蔽@bì@H4",
+      "type": "causal_chain",
+      "note": "管窥局部视野易诱发认知偏蔽与纤维分裂漏判。"
     },
     {
       "from": "立@lì@H1",
@@ -3302,6 +4526,30 @@
       "note": "发端首段与余尾末段互为区间对偶。"
     },
     {
+      "from": "符@fú@H4",
+      "to": "商@shāng@H4",
+      "type": "causal_chain",
+      "note": "合符校验确立同类 equivalence，是合法商约化的操作根基。"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "录@lù@H4",
+      "type": "causal_chain",
+      "note": "凭契符核验身份或回执后，方得写入可审计之录。"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "标@biāo@H4",
+      "type": "near_synonym_diff",
+      "note": "「标」为单方附加记号；「符」为双半合契校验令牌。"
+    },
+    {
+      "from": "符@fú@H4",
+      "to": "盟@méng@H4",
+      "type": "causal_chain",
+      "note": "分符契合为跨主体结盟提供不可伪造的凭信接口。"
+    },
+    {
       "from": "算@suàn@H4",
       "to": "终@zhōng@H4",
       "type": "tension_axis",
@@ -3318,6 +4566,30 @@
       "to": "降@jiàng@H4",
       "type": "causal_chain",
       "note": "粗粒度商压缩与降维投影同向。"
+    },
+    {
+      "from": "粘@zhān@H4#1",
+      "to": "洽@qià@H4",
+      "type": "causal_chain",
+      "note": "交叠区两两相洽（洽）是实现无扭局部粘合（粘）的前提。"
+    },
+    {
+      "from": "粘@zhān@H4#1",
+      "to": "离@lí@H4",
+      "type": "inverse_of",
+      "note": "粘合为一体（粘）与断开分离（离）互逆。"
+    },
+    {
+      "from": "粘@zhān@H4#1",
+      "to": "缝@féng@H4",
+      "type": "near_synonym_diff",
+      "note": "粘强调余锥交叠相容（CompatCocone），缝强调弥合局部边界接缝。"
+    },
+    {
+      "from": "粘@zhān@H4#1",
+      "to": "连@lián@H4",
+      "type": "causal_chain",
+      "note": "高粘滞耦合把原本可独立解耦之模块强行粘结成连续依赖。"
     },
     {
       "from": "精@jīng@H1",
@@ -3384,6 +4656,24 @@
       "to": "耗@hào@H4",
       "type": "tension_axis",
       "note": "正向累进堆积（累@lěi@H4）若超宿主承载上限即加速抽耗（耗@H4）。"
+    },
+    {
+      "from": "练@liàn@H4",
+      "to": "压@yā@H4",
+      "type": "near_synonym_diff",
+      "note": "练重在多步演练精熟，压重在缩减表征维数或容量。"
+    },
+    {
+      "from": "练@liàn@H4",
+      "to": "探@tàn@H4",
+      "type": "near_synonym_diff",
+      "note": "练偏在已知分布反复演练巩固，探偏面向未见处境探明界限。"
+    },
+    {
+      "from": "练@liàn@H4",
+      "to": "缩@suō@H4",
+      "type": "causal_chain",
+      "note": "精炼压缩（练）促成参数范数衰减与低秩收缩（缩）。"
     },
     {
       "from": "终@zhōng@H4",
@@ -3506,6 +4796,42 @@
       "note": "「缩」侧重距离沿迭代单调收紧（contractive）；「压」侧重去除冗余保留因果可预测核。"
     },
     {
+      "from": "网@wǎng@H4#1",
+      "to": "结@jié@H4",
+      "type": "causal_chain",
+      "note": "偏序事件网（网）由事件节点（结）与有向依赖边共同构成。"
+    },
+    {
+      "from": "网@wǎng@H4#2",
+      "to": "环@huán@H4#2",
+      "type": "causal_chain",
+      "note": "耦合环网（网）中的闭合反馈环（环）须满足二次小增益耗散条件。"
+    },
+    {
+      "from": "网@wǎng@H4#2",
+      "to": "盟@méng@H4",
+      "type": "causal_chain",
+      "note": "多主体协作网络拓扑决定结盟稳定度与背叛传播路径。"
+    },
+    {
+      "from": "罚@fá@H1",
+      "to": "负@fù@H1",
+      "type": "near_synonym_diff",
+      "note": "罚指机制主动施加之负向惩戒，负指担荷亏损或承受不利结果。"
+    },
+    {
+      "from": "罚@fá@H4",
+      "to": "禁@jìn@H4",
+      "type": "causal_chain",
+      "note": "规则禁止(禁)须配合可执行的负向罚则(罚)方能维持约束。"
+    },
+    {
+      "from": "罚@fá@H4",
+      "to": "赏@shǎng@H4",
+      "type": "dual_of",
+      "note": "机制设计中负收益惩罚参数(罚)与正收益激励转移(赏)构成对偶。"
+    },
+    {
       "from": "群@qún@H4",
       "to": "兼@jiān@H4",
       "type": "causal_chain",
@@ -3608,6 +4934,24 @@
       "note": "信念赢核与对抗失局之边界划分。"
     },
     {
+      "from": "脉@mài@H4",
+      "to": "塞@sè@H1#2",
+      "type": "inverse_of",
+      "note": "信息输运脉络畅通（脉）与主动封堵通路（塞）互逆。"
+    },
+    {
+      "from": "脉@mài@H4",
+      "to": "故@gù@H4",
+      "type": "causal_chain",
+      "note": "理顺历史演进脉络方可分清既有故因与新起扰动。"
+    },
+    {
+      "from": "脉@mài@H4",
+      "to": "通@tōng@H4",
+      "type": "causal_chain",
+      "note": "残差总线脉络（脉）保持跨层通道通达（通），抵抗纯链衰减。"
+    },
+    {
       "from": "自@zì@H1#1",
       "to": "互@hù@H1",
       "type": "tension_axis",
@@ -3680,6 +5024,30 @@
       "note": "稳健存续核支撑生态长期繁荣。"
     },
     {
+      "from": "萎@wěi@H4",
+      "to": "害@hài@H4",
+      "type": "causal_chain",
+      "note": "承载者可用能力持续萎缩即构成长期实质损害。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "忘@wàng@H4#2",
+      "type": "causal_chain",
+      "note": "被抑制模式持续萎缩失活，等价于模型侧遗忘旧特征。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "荣@róng@H4",
+      "type": "inverse_of",
+      "note": "活力递减萎缩与稳态繁荣共续相对。"
+    },
+    {
+      "from": "萎@wěi@H4",
+      "to": "衰@shuāi@H4",
+      "type": "near_synonym_diff",
+      "note": "「衰」泛指一般趋势下行；「萎」专指失润失养后的渐进收缩。"
+    },
+    {
       "from": "落@luò@H4",
       "to": "亡@wáng@H4",
       "type": "causal_chain",
@@ -3746,6 +5114,24 @@
       "note": "主动蓄积缓冲与不可逆耗散直接对偶。"
     },
     {
+      "from": "蔽@bì@H4",
+      "to": "掩@yǎn@H4",
+      "type": "near_synonym_diff",
+      "note": "「掩」重动作覆掩；「蔽」重造成的持续盲视效应。"
+    },
+    {
+      "from": "蔽@bì@H4",
+      "to": "明@míng@H4",
+      "type": "inverse_of",
+      "note": "偏蔽失明与通达明察相对立。"
+    },
+    {
+      "from": "蔽@bì@H4",
+      "to": "欺@qī@H4",
+      "type": "causal_chain",
+      "note": "通道长期蔽塞或单侧滤波为系统性欺蒙创造可乘之隙。"
+    },
+    {
       "from": "薄@bó@H4",
       "to": "破@pò@H4",
       "type": "causal_chain",
@@ -3768,6 +5154,18 @@
       "to": "假@jiǎ@H4",
       "type": "near_synonym_diff",
       "note": "「虚」指空位/虚警/虚拟抽象，「假」指布尔假值或待验假说。"
+    },
+    {
+      "from": "虽@suī@H1",
+      "to": "而@ér@H1#2",
+      "type": "causal_chain",
+      "note": "先秦「虽……而……」句式配合标示让步与转折并立。"
+    },
+    {
+      "from": "虽@suī@H4",
+      "to": "独@dú@H4",
+      "type": "causal_chain",
+      "note": "让步反例隔离(虽)揭示仅凭动力学律仍不足定取向(独 ⊭)。"
     },
     {
       "from": "行@xíng@H4",
@@ -3884,6 +5282,42 @@
       "note": "有效观照分辨（guān）与通道坍缩失明（盲）互为反向。"
     },
     {
+      "from": "视@shì@H4",
+      "to": "弈@yì@H4",
+      "type": "causal_chain",
+      "note": "各方可见观测视域直接决定博弈策略集与信息集划分。"
+    },
+    {
+      "from": "视@shì@H4",
+      "to": "窥@kuī@H4",
+      "type": "near_synonym_diff",
+      "note": "「视」为正视平读；「窥」为窄孔偏读。"
+    },
+    {
+      "from": "视@shì@H4",
+      "to": "观@guān@H4",
+      "type": "near_synonym_diff",
+      "note": "「观」含系统级观测闭包；「视」偏单次读取或按商视同。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "窥@kuī@H4",
+      "type": "dual_of",
+      "note": "通览全局与狭缝管窥构成观测孔径宽窄对偶。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "观@guān@H4",
+      "type": "near_synonym_diff",
+      "note": "「观」泛指观测算子；「览」强调广角巡视全貌。"
+    },
+    {
+      "from": "览@lǎn@H4",
+      "to": "谱@pǔ@H4",
+      "type": "causal_chain",
+      "note": "通览全局谱分布方能识出主特征方向而非陷于单维切片。"
+    },
+    {
       "from": "觉@jué@H1",
       "to": "悟@wù@H1",
       "type": "causal_chain",
@@ -3926,6 +5360,48 @@
       "note": "汇总统计若消除冗余且不漏关键差异，则诱导良定商摘要。"
     },
     {
+      "from": "训@xùn@H4",
+      "to": "梯@tī@H4#1",
+      "type": "causal_chain",
+      "note": "连续有监督训练（训）沿目标函数梯度（梯）更新参数。"
+    },
+    {
+      "from": "训@xùn@H4",
+      "to": "练@liàn@H4",
+      "type": "causal_chain",
+      "note": "外部目标训练（训）与正则化精炼压缩（练）共同驱动顿悟收敛。"
+    },
+    {
+      "from": "训@xùn@H4",
+      "to": "罚@fá@H4",
+      "type": "causal_chain",
+      "note": "现代训练常借奖惩梯度信号塑造策略，但须防代理淹没。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "录@lù@H4",
+      "type": "near_synonym_diff",
+      "note": "记偏标签/索引登记与备忘，录偏时序完整记录可供审计。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "忆@yì@H4#1",
+      "type": "causal_chain",
+      "note": "外部符号登记为内部或上下文记忆提供可检索载体。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "识@zhì@H1",
+      "type": "near_synonym_diff",
+      "note": "「识(zhì)」为先秦默记标识之古源；「记」为分疏成册之现代记录。"
+    },
+    {
+      "from": "记@jì@H4",
+      "to": "迹@jì@H4",
+      "type": "near_synonym_diff",
+      "note": "「迹」为演化客观留下的轨迹；「记」为经编目整理的审计日志。"
+    },
+    {
       "from": "论@lùn@H1",
       "to": "辩@biàn@H1",
       "type": "causal_chain",
@@ -3942,6 +5418,24 @@
       "to": "证@zhèng@H4",
       "type": "causal_chain",
       "note": "形式论证推演（论@H4）须经独立核验（验@H4）或构造证明方能立住。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "例@lì@H4",
+      "type": "tension_axis",
+      "note": "暂设前提(设)须接受具象反例见证(例)之检验与证伪。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "若@ruò@H1#1",
+      "type": "near_synonym_diff",
+      "note": "设偏显式声明待检假设项，若偏句法条件前件框架。"
+    },
+    {
+      "from": "设@shè@H4",
+      "to": "证@zhèng@H4",
+      "type": "causal_chain",
+      "note": "形式证明(证)须明示所借前提(设)，不得隐匿假设。"
     },
     {
       "from": "识@shí@H4",
@@ -3980,6 +5474,30 @@
       "note": "「识（zhì）」为铭刻写入记录，「读」为自记录中读取解释。"
     },
     {
+      "from": "诈@zhà@H4",
+      "to": "告@gào@H4",
+      "type": "tension_axis",
+      "note": "对抗性伪造输入(诈)使固定投影报告(告)产生撞同歧义。"
+    },
+    {
+      "from": "诈@zhà@H4",
+      "to": "妄@wàng@H4",
+      "type": "near_synonym_diff",
+      "note": "诈为有意伪造反向输入，妄为无根据之虚妄误报（含无意妄报）。"
+    },
+    {
+      "from": "诉@sù@H4",
+      "to": "判@pàn@H4",
+      "type": "causal_chain",
+      "note": "申诉陈述(诉)作为输入进入可决判定核(判)。"
+    },
+    {
+      "from": "诉@sù@H4",
+      "to": "裁@cái@H4",
+      "type": "causal_chain",
+      "note": "受损方提交异议信号(诉)触发形式复核与裁决(裁)。"
+    },
+    {
       "from": "诚@chéng@H1",
       "to": "信@xìn@H1",
       "type": "near_synonym_diff",
@@ -4002,6 +5520,18 @@
       "to": "验@yàn@H4",
       "type": "tension_axis",
       "note": "规范诚实要求(诚)无法仅靠有限窗实证检验(验)完全证实。"
+    },
+    {
+      "from": "诱@yòu@H1",
+      "to": "择@zé@H1",
+      "type": "causal_chain",
+      "note": "外部诱导信号(诱)改变主体在候选集中的选择分布(择)。"
+    },
+    {
+      "from": "诱@yòu@H4",
+      "to": "骗@piàn@H4",
+      "type": "near_synonym_diff",
+      "note": "诱通过激励或信号改变倾向（未必失实），骗则主动提交失实申报。"
     },
     {
       "from": "说@shuō@H4",
@@ -4070,6 +5600,36 @@
       "note": "谓词(谓)组合形成可供裁决核检验之具名子句(辞)。"
     },
     {
+      "from": "谱@pǔ@H4",
+      "to": "值@zhí@H4",
+      "type": "near_synonym_diff",
+      "note": "值指单个数值或极值，谱指算子全部特征值之整体分布。"
+    },
+    {
+      "from": "谱@pǔ@H4",
+      "to": "分@fēn@H4",
+      "type": "causal_chain",
+      "note": "谱分解将复杂线性算子剖分为彼此正交之特征分量。"
+    },
+    {
+      "from": "谱@pǔ@H4",
+      "to": "振@zhèn@H4#1",
+      "type": "causal_chain",
+      "note": "多特征值谱（谱）尖锐度支配稳定边缘振荡频率与幅度（振）。"
+    },
+    {
+      "from": "谱@pǔ@H4",
+      "to": "界@jiè@H4",
+      "type": "causal_chain",
+      "note": "最大与最小特征值谱半径划定演化收敛或逃逸之稳定性边界。"
+    },
+    {
+      "from": "谱@pǔ@H4",
+      "to": "秩@zhì@H4",
+      "type": "causal_chain",
+      "note": "矩阵非零特征值谱（谱）的个数与衰落决定有效秩（秩）。"
+    },
+    {
       "from": "象@xiàng@H4",
       "to": "迹@jì@H4",
       "type": "near_synonym_diff",
@@ -4100,6 +5660,24 @@
       "note": "「贯」是跨局部贴片相容粘合成整体；「聚」是按同答/等价性把多态归并入纤维。"
     },
     {
+      "from": "贴@tiē@H4",
+      "to": "合@hé@H4",
+      "type": "near_synonym_diff",
+      "note": "贴偏局部边界直接附着接合，合偏经相容检验后成整体。"
+    },
+    {
+      "from": "贴@tiē@H4",
+      "to": "粘@zhān@H4#1",
+      "type": "causal_chain",
+      "note": "贴片（贴）在交叠域须经相容粘合（粘）方成全局截面。"
+    },
+    {
+      "from": "贴@tiē@H4",
+      "to": "覆@fù@H1#1",
+      "type": "causal_chain",
+      "note": "诸局部图册贴片（贴）共同覆盖（覆）整体状态空间。"
+    },
+    {
       "from": "资@zī@H1",
       "to": "养@yǎng@H1",
       "type": "causal_chain",
@@ -4128,6 +5706,72 @@
       "to": "蓄@xù@H4",
       "type": "near_synonym_diff",
       "note": "蓄偏向留白积聚缓冲池，资偏向当下可支用凭据。"
+    },
+    {
+      "from": "赏@shǎng@H4",
+      "to": "权@quán@H4",
+      "type": "near_synonym_diff",
+      "note": "赏是可验收益转移项，权是权重或干预权柄（慎防 S2 混用）。"
+    },
+    {
+      "from": "赏@shǎng@H4",
+      "to": "诱@yòu@H4",
+      "type": "causal_chain",
+      "note": "正向奖赏转移(赏)若错配目标则会诱导代理偏离(诱)。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "予@yǔ@H4",
+      "type": "near_synonym_diff",
+      "note": "「予」泛指给予让渡；「赠」特指无偿外生馈赠（须在守恒账本中单列）。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "益@yì@H4",
+      "type": "causal_chain",
+      "note": "外生无偿注入可短期增益池量，但不证明系统内生可续。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "脉@mài@H4",
+      "type": "causal_chain",
+      "note": "外部注资须沿可达补给脉络输达受损节点方生效。"
+    },
+    {
+      "from": "赠@zèng@H4",
+      "to": "赏@shǎng@H4",
+      "type": "near_synonym_diff",
+      "note": "赠偏无对价外部补给注资，赏偏按可核表现给予正激励。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "变@biàn@H4",
+      "type": "causal_chain",
+      "note": "跨越稳态界限的跃迁触发宏观体制转变。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "振@zhèn@H4#2",
+      "type": "tension_axis",
+      "note": "单次离散跃迁与周期性往复振荡在轨迹几何上相异。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "果@guǒ@H4",
+      "type": "causal_chain",
+      "note": "跨阈值跃迁使系统直接落入截然不同的终局结果域。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "渐@jiàn@H4",
+      "type": "dual_of",
+      "note": "离散跳变（体制跃迁）与连续渐进过渡构成演化速率对偶。"
+    },
+    {
+      "from": "跃@yuè@H4",
+      "to": "骤@zhòu@H4",
+      "type": "near_synonym_diff",
+      "note": "「跃」强调跨态不连续；「骤」强调极短时间内突发急变。"
     },
     {
       "from": "距@jù@H4",
@@ -4244,6 +5888,30 @@
       "note": "反例辩难(辩)厘清分歧后，仍须可对质之见证或证明(证)定论。"
     },
     {
+      "from": "迁@qiān@H4",
+      "to": "交@jiāo@H4",
+      "type": "causal_chain",
+      "note": "完成状态迁移常须经由有向交接通道验证前像覆盖。"
+    },
+    {
+      "from": "迁@qiān@H4",
+      "to": "学@xué@H4",
+      "type": "causal_chain",
+      "note": "分布迁移考验模型所学表征是否真正越过表面捷径。"
+    },
+    {
+      "from": "迁@qiān@H4",
+      "to": "留@liú@H4",
+      "type": "dual_of",
+      "note": "状态迁出与原位留存构成迁移对偶。"
+    },
+    {
+      "from": "迁@qiān@H4",
+      "to": "移@yí@H4",
+      "type": "near_synonym_diff",
+      "note": "「移」偏位置平移；「迁」强调状态/权责自旧载具迁往新载具。"
+    },
+    {
       "from": "近@jìn@H4",
       "to": "系@xì@H4",
       "type": "causal_chain",
@@ -4358,6 +6026,48 @@
       "note": "逆映射/反向传播与正向保序映射互为对偶。"
     },
     {
+      "from": "透@tòu@H4",
+      "to": "外@wài@H4",
+      "type": "causal_chain",
+      "note": "外透切面（airgapCutPreservesExternalPassthrough）保证正当信息直达外部。"
+    },
+    {
+      "from": "透@tòu@H4",
+      "to": "网@wǎng@H4#2",
+      "type": "causal_chain",
+      "note": "局部信号透过中间层传播，重塑整张依赖网之可达性。"
+    },
+    {
+      "from": "透@tòu@H4",
+      "to": "闭@bì@H4",
+      "type": "tension_axis",
+      "note": "气隙封闭时须精准分辨正当外部透传与越界写泄漏。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "传@chuán@H4",
+      "type": "near_synonym_diff",
+      "note": "「递」强调逐跳接力与归纳递推；「传」泛指一般传递。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "因@yīn@H4",
+      "type": "causal_chain",
+      "note": "链式递推将前步输出化为后步成立之直接条件因。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "步@bù@H4",
+      "type": "causal_chain",
+      "note": "单步推进按序连接而成递推序列。"
+    },
+    {
+      "from": "递@dì@H4",
+      "to": "波@bō@H4#2",
+      "type": "near_synonym_diff",
+      "note": "递偏离散序列步传，波偏连续介质中扰动之相位传播。"
+    },
+    {
       "from": "通@tōng@H1#1",
       "to": "塞@sè@H1#1",
       "type": "dual_of",
@@ -4400,6 +6110,30 @@
       "note": "宋明道学核心耦合：道体与天理互训，同受第二壁隔离。"
     },
     {
+      "from": "遮@zhē@H4",
+      "to": "盲@máng@H4",
+      "type": "causal_chain",
+      "note": "关键路径被遮断即在观测端引发结构性盲视。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "瞒@mán@H4",
+      "type": "near_synonym_diff",
+      "note": "遮可为结构性观测遮蔽（非蓄意），瞒则含主观隐匿意图。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "蔽@bì@H4",
+      "type": "near_synonym_diff",
+      "note": "「遮」偏通道拦阻；「蔽」偏覆盖蒙蔽与认知偏执盲视。"
+    },
+    {
+      "from": "遮@zhē@H4",
+      "to": "透@tòu@H4",
+      "type": "inverse_of",
+      "note": "通道遮断与外部透传构成信息流通对立。"
+    },
+    {
       "from": "释@shì@H4",
       "to": "弛@chí@H4",
       "type": "near_synonym_diff",
@@ -4436,10 +6170,52 @@
       "note": "「量（liáng）」是按尺读取测量值；「度（duó）」是在不确定中推断动作价值。"
     },
     {
+      "from": "链@liàn@H4#1",
+      "to": "环@huán@H4#2",
+      "type": "tension_axis",
+      "note": "无环有向链（链）可定域前推，闭环反馈（环）须验小增益防发散。"
+    },
+    {
+      "from": "链@liàn@H4#1",
+      "to": "网@wǎng@H4#1",
+      "type": "near_synonym_diff",
+      "note": "链为全序/线性前后衔接，网允许分叉、合流与并发类空关系。"
+    },
+    {
+      "from": "链@liàn@H4#2",
+      "to": "因@yīn@H4",
+      "type": "causal_chain",
+      "note": "马尔可夫或因果链刻画前后事件之条件依赖传因结构。"
+    },
+    {
+      "from": "链@liàn@H4#2",
+      "to": "脉@mài@H4",
+      "type": "tension_axis",
+      "note": "纯链传递易耗损信息（链），残差总线脉络（脉）维持跨层信号直达。"
+    },
+    {
       "from": "锁@suǒ@H1",
       "to": "退@tuì@H1",
       "type": "inverse_of",
       "note": "门槛锁死与保留撤销退路互为逆向治理机制。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "底@dǐ@H4",
+      "type": "near_synonym_diff",
+      "note": "「底」指存续下界；「锚」指形式证书或引用所钉定的不动基点。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "界@jiè@H4",
+      "type": "causal_chain",
+      "note": "将不变量锚定于外部真源以稳固系统作用域边界。"
+    },
+    {
+      "from": "锚@máo@H4",
+      "to": "破@pò@H4",
+      "type": "tension_axis",
+      "note": "动态写图中的瞬时回边与混淆代理拉取可击穿静态锚点证书。"
     },
     {
       "from": "镜@jìng@H4",
@@ -4734,6 +6510,36 @@
       "to": "证@zhèng@H4",
       "type": "near_synonym_diff",
       "note": "第一壁核心辨析：「验」(S2有限窗实证)不可替代「证」(S1闭合形式证明)。"
+    },
+    {
+      "from": "骗@piàn@H4",
+      "to": "信@xìn@H4",
+      "type": "inverse_of",
+      "note": "虚假申报(骗)直接破坏可核验承诺与互信(信)。"
+    },
+    {
+      "from": "骗@piàn@H4",
+      "to": "欺@qī@H4",
+      "type": "near_synonym_diff",
+      "note": "骗偏策略设局与虚假申报套利，欺偏输出与真值矛盾之陈述。"
+    },
+    {
+      "from": "骤@zhòu@H4",
+      "to": "快@kuài@H4",
+      "type": "near_synonym_diff",
+      "note": "「快」指匀速高等；「骤」指无预警之阶跃突变。"
+    },
+    {
+      "from": "骤@zhòu@H4",
+      "to": "破@pò@H4",
+      "type": "causal_chain",
+      "note": "骤发冲击常击穿既有安全裕度与底线。"
+    },
+    {
+      "from": "骤@zhòu@H4",
+      "to": "稳@wěn@H4",
+      "type": "tension_axis",
+      "note": "骤然跳变失稳与动态渐近稳定构成轨迹平滑性张力轴。"
     },
     {
       "from": "高@gāo@H4",

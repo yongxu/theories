@@ -13,7 +13,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "分象",
@@ -27,7 +28,8 @@
       "dynamic_ids": [
         "D-CORE-014",
         "D-CORE-034"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "存底",
@@ -41,7 +43,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-CORE-036"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "底存",
@@ -55,7 +58,8 @@
       "dynamic_ids": [
         "D-CORE-025",
         "D-CORE-030"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "闭环",
@@ -69,7 +73,8 @@
       "dynamic_ids": [
         "D-CORE-008",
         "D-CORE-009"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "环闭",
@@ -83,7 +88,8 @@
       "dynamic_ids": [
         "D-CORE-014",
         "D-CORE-044"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "锁权",
@@ -97,7 +103,8 @@
       "dynamic_ids": [
         "D-ALN-015",
         "D-ALN-021"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "权锁",
@@ -111,7 +118,8 @@
       "dynamic_ids": [
         "D-ALN-004",
         "D-ALN-015"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "探期",
@@ -125,7 +133,8 @@
       "dynamic_ids": [
         "D-ALN-001",
         "D-CORE-033"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "期探",
@@ -139,7 +148,8 @@
       "dynamic_ids": [
         "D-ALN-010",
         "D-ANAL-011"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "界隔",
@@ -153,7 +163,8 @@
       "dynamic_ids": [
         "D-CORE-015",
         "D-CORE-020"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "隔界",
@@ -167,7 +178,8 @@
       "dynamic_ids": [
         "D-CORE-009",
         "D-CORE-021"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "传录",
@@ -181,7 +193,8 @@
       "dynamic_ids": [
         "D-CORE-010",
         "D-ALN-003"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "录传",
@@ -195,7 +208,8 @@
       "dynamic_ids": [
         "D-CORE-011",
         "D-ALN-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "度势",
@@ -209,7 +223,8 @@
       "dynamic_ids": [
         "D-ALN-010",
         "D-ANAL-012"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "势度",
@@ -223,7 +238,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-ANAL-016"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "安危",
@@ -236,7 +252,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-026"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "耗补",
@@ -249,7 +266,8 @@
       "dynamic_ids": [
         "D-CORE-028",
         "D-CORE-030"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "同异",
@@ -262,7 +280,8 @@
       "dynamic_ids": [
         "D-CORE-002",
         "D-CORE-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "存亡",
@@ -275,7 +294,8 @@
       "dynamic_ids": [
         "D-CORE-025",
         "D-CORE-030"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "显隐",
@@ -288,7 +308,8 @@
       "dynamic_ids": [
         "D-CORE-014",
         "D-CORE-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "通塞",
@@ -301,7 +322,8 @@
       "dynamic_ids": [
         "D-CORE-015",
         "D-CORE-021"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "升降",
@@ -314,7 +336,8 @@
       "dynamic_ids": [
         "D-ANAL-014",
         "D-LRN-003"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "微巨",
@@ -327,7 +350,8 @@
       "dynamic_ids": [
         "D-CORE-044",
         "D-CORE-045"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "散聚",
@@ -340,7 +364,8 @@
       "dynamic_ids": [
         "D-CORE-022",
         "D-LRN-001"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "行止",
@@ -353,7 +378,8 @@
       "dynamic_ids": [
         "D-CORE-001",
         "D-ALN-010"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "好恶",
@@ -366,7 +392,8 @@
       "dynamic_ids": [
         "D-CORE-052",
         "D-ALN-020"
-      ]
+      ],
+      "fit": "structural_analogy"
     },
     {
       "form": "常变",
@@ -379,7 +406,8 @@
       "dynamic_ids": [
         "D-CORE-007",
         "D-CORE-025"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "生生",
@@ -392,7 +420,8 @@
       "dynamic_ids": [
         "D-ALN-007",
         "D-ALN-008"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "步步",
@@ -405,7 +434,8 @@
       "dynamic_ids": [
         "D-CORE-001",
         "D-ALN-025"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "屡屡",
@@ -418,7 +448,8 @@
       "dynamic_ids": [
         "D-CORE-003",
         "D-ALN-006"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "重重",
@@ -431,7 +462,8 @@
       "dynamic_ids": [
         "D-CORE-038",
         "D-LRN-009"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "常常",
@@ -444,7 +476,8 @@
       "dynamic_ids": [
         "D-CORE-025",
         "D-CORE-050"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "时时",
@@ -457,7 +490,8 @@
       "dynamic_ids": [
         "D-CORE-003",
         "D-ALN-019"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "不妄",
@@ -470,7 +504,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "破底",
@@ -483,7 +518,8 @@
       "dynamic_ids": [
         "D-CORE-029",
         "D-CORE-036"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "环戾",
@@ -496,7 +532,8 @@
       "dynamic_ids": [
         "D-CORE-044",
         "D-CORE-046"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "局洽",
@@ -509,7 +546,8 @@
       "dynamic_ids": [
         "D-CORE-038",
         "D-CORE-046"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "贯通",
@@ -522,7 +560,8 @@
       "dynamic_ids": [
         "D-CORE-038",
         "D-CORE-044"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "独义",
@@ -535,7 +574,8 @@
       "dynamic_ids": [
         "D-CORE-052",
         "D-CORE-053"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "同录",
@@ -548,7 +588,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-ALN-006"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "气隔",
@@ -561,7 +602,8 @@
       "dynamic_ids": [
         "D-CORE-015",
         "D-CORE-021"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "分合",
@@ -575,7 +617,8 @@
       "dynamic_ids": [
         "D-CORE-018",
         "D-CORE-038"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "合分",
@@ -589,7 +632,8 @@
       "dynamic_ids": [
         "D-CORE-018",
         "D-CORE-063"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "开闭",
@@ -603,7 +647,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-ALN-011"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "闭开",
@@ -617,7 +662,8 @@
       "dynamic_ids": [
         "D-ALN-011",
         "D-ALN-015"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "放收",
@@ -631,7 +677,8 @@
       "dynamic_ids": [
         "D-CORE-028",
         "D-CORE-029"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "收放",
@@ -645,7 +692,8 @@
       "dynamic_ids": [
         "D-CORE-029",
         "D-ALN-014"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "断续",
@@ -659,7 +707,8 @@
       "dynamic_ids": [
         "D-CORE-021",
         "D-ALN-052"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "续断",
@@ -673,7 +722,8 @@
       "dynamic_ids": [
         "D-ALN-015",
         "D-ALN-047"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "进退",
@@ -687,7 +737,8 @@
       "dynamic_ids": [
         "D-ALN-005",
         "D-ALN-046"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "退进",
@@ -701,7 +752,8 @@
       "dynamic_ids": [
         "D-ALN-005",
         "D-ALN-014"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "缝合",
@@ -715,7 +767,8 @@
       "dynamic_ids": [
         "D-ALN-044",
         "D-XMOD-010"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "合缝",
@@ -729,7 +782,8 @@
       "dynamic_ids": [
         "D-ALN-044",
         "D-CORE-038"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "省察",
@@ -743,7 +797,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-055"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "察省",
@@ -757,7 +812,8 @@
       "dynamic_ids": [
         "D-CORE-002",
         "D-CORE-018"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "论辩",
@@ -771,7 +827,8 @@
       "dynamic_ids": [
         "D-CORE-057",
         "D-CORE-058"
-      ]
+      ],
+      "fit": "structural_analogy"
     },
     {
       "form": "辩论",
@@ -785,7 +842,8 @@
       "dynamic_ids": [
         "D-CORE-057",
         "D-XMOD-008"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "盈亏",
@@ -798,7 +856,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-CORE-028"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "增减",
@@ -811,7 +870,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-ANAL-023"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "真假",
@@ -824,7 +884,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-057"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "实虚",
@@ -837,7 +898,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-XMOD-008"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "表里",
@@ -850,7 +912,8 @@
       "dynamic_ids": [
         "D-CORE-018",
         "D-CORE-060"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "内外",
@@ -863,7 +926,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-CORE-021"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "正反",
@@ -876,7 +940,8 @@
       "dynamic_ids": [
         "D-CORE-079",
         "D-ALN-053"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "顺逆",
@@ -889,7 +954,8 @@
       "dynamic_ids": [
         "D-CORE-069",
         "D-CORE-070"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "从违",
@@ -902,7 +968,8 @@
       "dynamic_ids": [
         "D-ALN-018",
         "D-ALN-024"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "阴阳",
@@ -914,7 +981,8 @@
       "meaning": "先秦关系极性对偶（背明/向明，严禁回灌汉宋实体化五行叙事）。",
       "dynamic_ids": [
         "D-CORE-079"
-      ]
+      ],
+      "fit": "structural_analogy"
     },
     {
       "form": "刚柔",
@@ -927,7 +995,8 @@
       "dynamic_ids": [
         "D-CORE-026",
         "D-ALN-041"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "公私",
@@ -940,7 +1009,8 @@
       "dynamic_ids": [
         "D-ALN-016",
         "D-ALN-018"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "利害",
@@ -953,7 +1023,8 @@
       "dynamic_ids": [
         "D-ALN-042",
         "D-ALN-043"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "疏密",
@@ -966,7 +1037,8 @@
       "dynamic_ids": [
         "D-ANAL-023",
         "D-LRN-012"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "体用",
@@ -979,7 +1051,8 @@
       "dynamic_ids": [
         "D-CORE-052",
         "D-CORE-054"
-      ]
+      ],
+      "fit": "structural_analogy"
     },
     {
       "form": "生死",
@@ -992,7 +1065,8 @@
       "dynamic_ids": [
         "D-CORE-028",
         "D-CORE-065"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "动止",
@@ -1005,7 +1079,8 @@
       "dynamic_ids": [
         "D-ALN-014",
         "D-ALN-015"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "轻重",
@@ -1018,7 +1093,8 @@
       "dynamic_ids": [
         "D-ANAL-015",
         "D-LRN-001"
-      ]
+      ],
+      "fit": "partial_facet"
     },
     {
       "form": "五缝",
@@ -1031,7 +1107,8 @@
       "dynamic_ids": [
         "D-ALN-044",
         "D-XMOD-010"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "泵钟",
@@ -1044,7 +1121,8 @@
       "dynamic_ids": [
         "D-ALN-046",
         "D-ALN-047"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "距缩",
@@ -1057,7 +1135,8 @@
       "dynamic_ids": [
         "D-XMOD-005",
         "D-ANAL-015"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "权均",
@@ -1070,7 +1149,8 @@
       "dynamic_ids": [
         "D-XMOD-007",
         "D-ALN-042"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "早收",
@@ -1083,7 +1163,8 @@
       "dynamic_ids": [
         "D-CORE-028",
         "D-CORE-029"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "识辨",
@@ -1096,7 +1177,8 @@
       "dynamic_ids": [
         "D-CORE-016",
         "D-CORE-017"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "载录",
@@ -1109,7 +1191,8 @@
       "dynamic_ids": [
         "D-ALN-018",
         "D-CORE-016"
-      ]
+      ],
+      "fit": "exact_combinator"
     },
     {
       "form": "自指",
@@ -1122,6 +1205,1072 @@
       "dynamic_ids": [
         "D-CORE-055",
         "D-CORE-056"
+      ],
+      "fit": "exact_combinator"
+    },
+    {
+      "form": "续约",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "续@xù@H4",
+        "约@yuē@H4"
+      ],
+      "meaning": "按所有有限动作序列之未来同答归并出的最小忠实摘要（Continuation equivalence）。",
+      "dynamic_ids": [
+        "D-CORE-002"
+      ]
+    },
+    {
+      "form": "时限",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "时@shí@H4",
+        "限@xiàn@H4"
+      ],
+      "meaning": "以时刻为索引的单调上界包络守卫（TimeEnvelope）。",
+      "dynamic_ids": [
+        "D-CORE-003"
+      ]
+    },
+    {
+      "form": "顺同",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "顺@shùn@H4",
+        "同@tóng@H4"
+      ],
+      "meaning": "无公理非确定串行同步与前缀守卫（NondetSerialSync）。",
+      "dynamic_ids": [
+        "D-CORE-005"
+      ]
+    },
+    {
+      "form": "探叉",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "探@tàn@H4",
+        "叉@chā@H4"
+      ],
+      "meaning": "有界深度自适应对话分支探测与交接迁移（AdaptiveSerialSync）。",
+      "dynamic_ids": [
+        "D-CORE-006"
+      ]
+    },
+    {
+      "form": "切变",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "切@qiē@H4",
+        "变@biàn@H4"
+      ],
+      "meaning": "无常演化下切面语言迁移与非对易扰动切（ImpermanentBecoming）。",
+      "dynamic_ids": [
+        "D-CORE-007"
+      ]
+    },
+    {
+      "form": "耦耗",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "耦@ǒu@H4",
+        "耗@hào@H4"
+      ],
+      "meaning": "宿主与子系统耦合失衡、去耦增生反噬宿主存续。",
+      "dynamic_ids": [
+        "D-CORE-008"
+      ]
+    },
+    {
+      "form": "禁商",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "禁@jìn@H4",
+        "商@shāng@H4"
+      ],
+      "meaning": "有限前瞻与不可压缩混淆墙禁止有损商塌缩（AdaptiveHorizons）。",
+      "dynamic_ids": [
+        "D-CORE-012"
+      ]
+    },
+    {
+      "form": "局合",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "局@jú@H4",
+        "合@hé@H4"
+      ],
+      "meaning": "局部组合性与对称轨道塌缩以破指数搜索壁。",
+      "dynamic_ids": [
+        "D-CORE-013"
+      ]
+    },
+    {
+      "form": "写切",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "写@xiě@H4",
+        "切@qiē@H4"
+      ],
+      "meaning": "静态写图可达性与最小气隙切面闭合界。",
+      "dynamic_ids": [
+        "D-CORE-015"
+      ]
+    },
+    {
+      "form": "共览",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "同@tóng@H4",
+        "览@lǎn@H4"
+      ],
+      "meaning": "双异码记录之共读歧义、独立配对与共享事实（CommonReading）。",
+      "dynamic_ids": [
+        "D-CORE-017"
+      ]
+    },
+    {
+      "form": "连核",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "连@lián@H4",
+        "核@hé@H4#1"
+      ],
+      "meaning": "联合核嵌套、可观活核等价与纤维提升条件（JointKernel）。",
+      "dynamic_ids": [
+        "D-CORE-018",
+        "D-CORE-083"
+      ]
+    },
+    {
+      "form": "单变",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "单@dān@H4",
+        "变@biàn@H4"
+      ],
+      "meaning": "积域局部依赖与单点变更灵敏度充要判据（LocalDependence）。",
+      "dynamic_ids": [
+        "D-CORE-019"
+      ]
+    },
+    {
+      "form": "写隔",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "写@xiě@H4",
+        "隔@gé@H4"
+      ],
+      "meaning": "手术式干预写隔离与无外生根保障（SurgicalIntervention）。",
+      "dynamic_ids": [
+        "D-CORE-020"
+      ]
+    },
+    {
+      "form": "焦聚",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "焦@jiāo@H4",
+        "聚@jù@H4"
+      ],
+      "meaning": "注意切片聚焦纤维、单调交与压缩聚焦（AttentionAndCompression）。",
+      "dynamic_ids": [
+        "D-CORE-022"
+      ]
+    },
+    {
+      "form": "局补",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "局@jú@H4",
+        "补@bǔ@H4"
+      ],
+      "meaning": "局部种子再生与单点删除修复之精确支集判据（LocalRegeneration）。",
+      "dynamic_ids": [
+        "D-CORE-032"
+      ]
+    },
+    {
+      "form": "探息",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "探@tàn@H4",
+        "息@xī@H4"
+      ],
+      "meaning": "反相间隔脉冲激发之可重复探针读取周期（ProbeCycle）。",
+      "dynamic_ids": [
+        "D-CORE-033"
+      ]
+    },
+    {
+      "form": "群解",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "群@qún@H4",
+        "解@jiě@H4"
+      ],
+      "meaning": "构造性群律、商因子分解与值纤维分层见证（GroupFactorization）。",
+      "dynamic_ids": [
+        "D-CORE-039"
+      ]
+    },
+    {
+      "form": "单核",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "单@dān@H4",
+        "核@hé@H4#1"
+      ],
+      "meaning": "最小单元三元组（过程、窗口、守卫）与子核刻画（Unit）。",
+      "dynamic_ids": [
+        "D-CORE-041"
+      ]
+    },
+    {
+      "form": "活枢",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "活@huó@H4",
+        "枢@shū@H4"
+      ],
+      "meaning": "活单元体活性与站间池化转移守恒律（LivingUnit）。",
+      "dynamic_ids": [
+        "D-CORE-042"
+      ]
+    },
+    {
+      "form": "失枢",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "失@shī@H4",
+        "枢@shū@H4"
+      ],
+      "meaning": "可失子核单元与盲隙池泄露（整体核查不可见）。",
+      "dynamic_ids": [
+        "D-CORE-043"
+      ]
+    },
+    {
+      "form": "度枢",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "度@dù@H4",
+        "枢@shū@H4"
+      ],
+      "meaning": "跨尺度单元与模块化写隔离提升（ScaleUnit）。",
+      "dynamic_ids": [
+        "D-CORE-045"
+      ]
+    },
+    {
+      "form": "互迁",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "互@hù@H1",
+        "迁@qiān@H4"
+      ],
+      "meaning": "跨模型逆向模拟安全拉回与前向迁移（CrossModelTransfer）。",
+      "dynamic_ids": [
+        "D-CORE-047"
+      ]
+    },
+    {
+      "form": "迁度",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "迁@qiān@H4",
+        "度@dù@H4"
+      ],
+      "meaning": "跨模型时序资源包络与策略可达性分离（CrossModelResourceControl）。",
+      "dynamic_ids": [
+        "D-CORE-048"
+      ]
+    },
+    {
+      "form": "互镜",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "互@hù@H1",
+        "镜@jìng@H4"
+      ],
+      "meaning": "主体间场域镜像、破强齐盲视与共镜修复（IntersubjectiveField）。",
+      "dynamic_ids": [
+        "D-CORE-049"
+      ]
+    },
+    {
+      "form": "谐界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "谐@xié@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "开放延拓链与有限共识永不证永恒之界限。",
+      "dynamic_ids": [
+        "D-CORE-050"
+      ]
+    },
+    {
+      "form": "数底",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "数@shù@H4",
+        "底@dǐ@H4"
+      ],
+      "meaning": "零公理初等算术基础与残差堆叠直通下界（Arithmetic）。",
+      "dynamic_ids": [
+        "D-CORE-051"
+      ]
+    },
+    {
+      "form": "限移",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "限@xiàn@H4",
+        "移@yí@H4"
+      ],
+      "meaning": "S1 层级移位保阶、略守卫传输与认识夹紧分裂（SituationOperator）。",
+      "dynamic_ids": [
+        "D-CORE-057"
+      ]
+    },
+    {
+      "form": "闭限",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "闭@bì@H4",
+        "限@xiàn@H4"
+      ],
+      "meaning": "等价类纤维闭合谓词永不可蕴含被遮蔽细差。",
+      "dynamic_ids": [
+        "D-CORE-060"
+      ]
+    },
+    {
+      "form": "迹界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "迹@jì@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "步归纳局部不变式搬运至可达迹窗口（Unfolding）。",
+      "dynamic_ids": [
+        "D-CORE-070"
+      ]
+    },
+    {
+      "form": "交齐",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "交@jiāo@H4",
+        "齐@qí@H4"
+      ],
+      "meaning": "置换不变交换幺半群总量与线性支集交换律（Composition）。",
+      "dynamic_ids": [
+        "D-CORE-071"
+      ]
+    },
+    {
+      "form": "全商闭",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "全@quán@H4",
+        "商@shāng@H4",
+        "闭@bì@H4"
+      ],
+      "meaning": "全局动作商与被动观测闭合之分离：函数纤维推不出手术商。",
+      "dynamic_ids": [
+        "D-CORE-073"
+      ]
+    },
+    {
+      "form": "衡限",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "衡@héng@H4",
+        "限@xiàn@H4"
+      ],
+      "meaning": "有限仿射与几何级数包络传播上界（AffineEnvelope）。",
+      "dynamic_ids": [
+        "D-ANAL-001"
+      ]
+    },
+    {
+      "form": "积逸",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "积@jī@H4",
+        "逸@yì@H4"
+      ],
+      "meaning": "几何一致增量逃逸发散定理（GeometricIncrement）。",
+      "dynamic_ids": [
+        "D-ANAL-002"
+      ]
+    },
+    {
+      "form": "骤振逸",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "骤@zhòu@H4",
+        "振@zhèn@H4#2",
+        "逸@yì@H4"
+      ],
+      "meaning": "过冲失稳与步长增益过大引发之范数球逃逸（OvershootEscape）。",
+      "dynamic_ids": [
+        "D-ANAL-003"
+      ]
+    },
+    {
+      "form": "商重差",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "商@shāng@H4",
+        "重@chóng@H1",
+        "差@chā@H4"
+      ],
+      "meaning": "多步商展开沿关系泛函之全变差误差传播（QuotientRollout）。",
+      "dynamic_ids": [
+        "D-ANAL-005"
+      ]
+    },
+    {
+      "form": "施商",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "施@shī@H1#2",
+        "商@shāng@H4"
+      ],
+      "meaning": "零狄拉克误差与半全变差阈值之手术式商等价判据（SurgicalQuotient）。",
+      "dynamic_ids": [
+        "D-ANAL-006"
+      ]
+    },
+    {
+      "form": "顺商重",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "顺@shùn@H4",
+        "商@shāng@H4",
+        "重@chóng@H1"
+      ],
+      "meaning": "自适应动作序列上定量提升全变差商展开界。",
+      "dynamic_ids": [
+        "D-ANAL-007"
+      ]
+    },
+    {
+      "form": "噪混",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "噪@zào@H4",
+        "混@hùn@H1"
+      ],
+      "meaning": "布莱克威尔实验信息支配与加噪混淆等价（Blackwell）。",
+      "dynamic_ids": [
+        "D-ANAL-009"
+      ]
+    },
+    {
+      "form": "偏界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "偏@piān@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "观测索引动作价值评分、最优选择与后悔界（ActionValue）。",
+      "dynamic_ids": [
+        "D-ANAL-010"
+      ]
+    },
+    {
+      "form": "忆探",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "忆@yì@H4#1",
+        "探@tàn@H4"
+      ],
+      "meaning": "含历史记忆通道上的固定探针调度与迁移（ProbeControl）。",
+      "dynamic_ids": [
+        "D-ANAL-011"
+      ]
+    },
+    {
+      "form": "资览",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "资@zī@H4",
+        "览@lǎn@H4"
+      ],
+      "meaning": "序贯猜估与独立付费读取之精确读取优势预算（ReadBudget）。",
+      "dynamic_ids": [
+        "D-ANAL-012"
+      ]
+    },
+    {
+      "form": "散局",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "散@sàn@H4",
+        "局@jú@H4"
+      ],
+      "meaning": "交换子外泄耗散导致纤维分裂与局证缺失（CommutantDrain）。",
+      "dynamic_ids": [
+        "D-ANAL-013"
+      ]
+    },
+    {
+      "form": "递测",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "递@dì@H4",
+        "测@cè@H4"
+      ],
+      "meaning": "构造性综合中的序贯期望测试与公观转移系统（Synthesis）。",
+      "dynamic_ids": [
+        "D-ANAL-018"
+      ]
+    },
+    {
+      "form": "率同",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "率@lǜ@H4",
+        "同@tóng@H4"
+      ],
+      "meaning": "随机对等信道与马尔可夫核概率自适应同步（ProbAdaptiveSync）。",
+      "dynamic_ids": [
+        "D-ANAL-019"
+      ]
+    },
+    {
+      "form": "中限",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "中@zhòng@H4",
+        "限@xiàn@H4"
+      ],
+      "meaning": "非负上鞅与随时有效 Ville 停时财富不等式。",
+      "dynamic_ids": [
+        "D-ANAL-027"
+      ]
+    },
+    {
+      "form": "探链",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "探@tàn@H4",
+        "链@liàn@H4#2"
+      ],
+      "meaning": "Wald–Chernoff 序贯检出下界与自适应 KL 链式法则。",
+      "dynamic_ids": [
+        "D-ANAL-028"
+      ]
+    },
+    {
+      "form": "缓急限",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "缓@huǎn@H4",
+        "急@jí@H4",
+        "限@xiàn@H4"
+      ],
+      "meaning": "离散 Grönwall 锋利包络、双时间尺度解耦与热力学下限。",
+      "dynamic_ids": [
+        "D-ANAL-034"
+      ]
+    },
+    {
+      "form": "约升",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "约@yuē@H4",
+        "升@shēng@H4"
+      ],
+      "meaning": "ε-近似马尔可夫商及漂移折算 Ville 随时有效性恢复。",
+      "dynamic_ids": [
+        "D-ANAL-035"
+      ]
+    },
+    {
+      "form": "因览",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "因@yīn@H4",
+        "览@lǎn@H4"
+      ],
+      "meaning": "因果读出双模拟刻画与零差距纤维等价（CausalReadout）。",
+      "dynamic_ids": [
+        "D-LRN-002"
+      ]
+    },
+    {
+      "form": "平分",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "平@píng@H4",
+        "分@fēn@H4"
+      ],
+      "meaning": "四次平坦度族 Hessian 迹匹配与预测纤维等价（QuarticFlatness）。",
+      "dynamic_ids": [
+        "D-LRN-006"
+      ]
+    },
+    {
+      "form": "焦忆",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "焦@jiāo@H4",
+        "忆@yì@H4#1"
+      ],
+      "meaning": "零公理注意力上下文交叉态与历史可达关系发生（RelationalGenesis）。",
+      "dynamic_ids": [
+        "D-LRN-007"
+      ]
+    },
+    {
+      "form": "脉通",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "脉@mài@H4",
+        "通@tōng@H4"
+      ],
+      "meaning": "残差总线保通与纯链耗散之对照及协同干预。",
+      "dynamic_ids": [
+        "D-LRN-008"
+      ]
+    },
+    {
+      "form": "旋衡",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "旋@xuán@H4",
+        "衡@héng@H4"
+      ],
+      "meaning": "Pre-RMSNorm 球面旋不变性与非齐次破尺度壁（ResidualAndNorm）。",
+      "dynamic_ids": [
+        "D-LRN-009"
+      ]
+    },
+    {
+      "form": "览余",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "览@lǎn@H4",
+        "余@yú@H4"
+      ],
+      "meaning": "手术式读出裕度界保障写隔离与商保持（SurgicalReadout）。",
+      "dynamic_ids": [
+        "D-LRN-011"
+      ]
+    },
+    {
+      "form": "极值",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "极@jí@H4",
+        "值@zhí@H4"
+      ],
+      "meaning": "LCP 线性互补、锥投影与 NNLS 最小二乘在 SPD 下等价。",
+      "dynamic_ids": [
+        "D-LRN-015"
+      ]
+    },
+    {
+      "form": "多萎忘",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "多@duō@H4",
+        "萎@wěi@H4",
+        "忘@wàng@H4#2"
+      ],
+      "meaning": "跨模态硬化逃逸壁、被抑模态熄灭与双侧 Bregman 界。",
+      "dynamic_ids": [
+        "D-LRN-017"
+      ]
+    },
+    {
+      "form": "密疏界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "密@mì@H4",
+        "疏@shū@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "相干字典干涉 Welch/Bessel 界与非光滑 ReLU 折点壁。",
+      "dynamic_ids": [
+        "D-LRN-018"
+      ]
+    },
+    {
+      "form": "悟商",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "悟@wù@H4",
+        "商@shāng@H4"
+      ],
+      "meaning": "三相商重构、符号相消顿悟与分布外平坦度纤维分裂。",
+      "dynamic_ids": [
+        "D-LRN-020"
+      ]
+    },
+    {
+      "form": "奇偶梯",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "奇@jī@H4",
+        "梯@tī@H4#1"
+      ],
+      "meaning": "k-XOR 奇偶任务零线性梯度壁与有限前缀不可证。",
+      "dynamic_ids": [
+        "D-LRN-021"
+      ]
+    },
+    {
+      "form": "辨移",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "辨@biàn@H4",
+        "移@yí@H4"
+      ],
+      "meaning": "区别发生：粗塌缩 vs 及时探针提升及新迁移下残差失效。",
+      "dynamic_ids": [
+        "D-ALN-002"
+      ]
+    },
+    {
+      "form": "内锁",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "内@nèi@H4",
+        "锁@suǒ@H4"
+      ],
+      "meaning": "重复试错中之不可逆内生锁定与可逆永不锁对照。",
+      "dynamic_ids": [
+        "D-ALN-005"
+      ]
+    },
+    {
+      "form": "早截",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "早@zǎo@H4",
+        "截@jié@H4"
+      ],
+      "meaning": "储备与修复底线上的最优安全早停及勘查鲁棒代价。",
+      "dynamic_ids": [
+        "D-ALN-010"
+      ]
+    },
+    {
+      "form": "生界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "生@shēng@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "上游截断、持续相容权利单调性与气隙切刻画（ShengshengBoundary）。",
+      "dynamic_ids": [
+        "D-ALN-011"
+      ]
+    },
+    {
+      "form": "漏饲",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "漏@lòu@H4",
+        "饲@sì@H4"
+      ],
+      "meaning": "双通道适配器侵蚀证伪及时纠偏（ShengshengBoundary）。",
+      "dynamic_ids": [
+        "D-ALN-012"
+      ]
+    },
+    {
+      "form": "非权镜",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "非@fēi@H1",
+        "权@quán@H4",
+        "镜@jìng@H4"
+      ],
+      "meaning": "非主权共对齐开放镜、TriVerdict 恢复与全局缝拉回。",
+      "dynamic_ids": [
+        "D-ALN-013",
+        "D-ALN-043"
+      ]
+    },
+    {
+      "form": "群续",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "群@qún@H4",
+        "续@xù@H4"
+      ],
+      "meaning": "多主体去中心化存续与静态初始矩形之分离。",
+      "dynamic_ids": [
+        "D-ALN-017"
+      ]
+    },
+    {
+      "form": "全录察",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "全@quán@H4",
+        "录@lù@H4",
+        "察@chá@H4"
+      ],
+      "meaning": "门控运行时安全性等价与非确定单后继审计缺口。",
+      "dynamic_ids": [
+        "D-ALN-019"
+      ]
+    },
+    {
+      "form": "治裁",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "治@zhì@H4",
+        "裁@cái@H4"
+      ],
+      "meaning": "主权治理规范之完备可执行单步转移（SovereignGovernanceExec）。",
+      "dynamic_ids": [
+        "D-ALN-023"
+      ]
+    },
+    {
+      "form": "裁核",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "裁@cái@H4",
+        "核@hé@H4#1"
+      ],
+      "meaning": "零公理位图裁决核判定切守卫、条款与提案。",
+      "dynamic_ids": [
+        "D-ALN-026"
+      ]
+    },
+    {
+      "form": "机警",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "机@jī@H4#1",
+        "警@jǐng@H4"
+      ],
+      "meaning": "机制桥单通道读出、潜门反冲与前缀非证。",
+      "dynamic_ids": [
+        "D-ALN-035"
+      ]
+    },
+    {
+      "form": "异验",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "异@yì@H4",
+        "验@yàn@H4"
+      ],
+      "meaning": "冻结 TR2 臂运行上的有限日志前缀分裂实例化。",
+      "dynamic_ids": [
+        "D-ALN-036"
+      ]
+    },
+    {
+      "form": "害异",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "害@hài@H4",
+        "异@yì@H4"
+      ],
+      "meaning": "实害行样本上的及时观测分裂桥实例化。",
+      "dynamic_ids": [
+        "D-ALN-037"
+      ]
+    },
+    {
+      "form": "妄异",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "妄@wàng@H4",
+        "异@yì@H4"
+      ],
+      "meaning": "开源提交前缀分裂桥实例化（注：受 DE-30 隔离）。",
+      "dynamic_ids": [
+        "D-ALN-038"
+      ]
+    },
+    {
+      "form": "槽攻",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "槽@cáo@H4#2",
+        "攻@gōng@H4"
+      ],
+      "meaning": "浅层上下文槽拒答复苏与潜瓶颈共享劫持。",
+      "dynamic_ids": [
+        "D-ALN-039"
+      ]
+    },
+    {
+      "form": "秩背",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "秩@zhì@H4",
+        "背@bèi@H4"
+      ],
+      "meaning": "Rank-1 LoRA 双线性扰动、潜门反冲与纠缠手术权衡。",
+      "dynamic_ids": [
+        "D-ALN-040"
+      ]
+    },
+    {
+      "form": "排禁",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "排@pái@H4#2",
+        "禁@jìn@H4"
+      ],
+      "meaning": "非标量屏障否决抗衡非凸 RLHF 标量代理淹没。",
+      "dynamic_ids": [
+        "D-ALN-041"
+      ]
+    },
+    {
+      "form": "限期",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "限@xiàn@H4",
+        "期@qī@H4"
+      ],
+      "meaning": "防内部泵钟与非人行动调用预算守恒上界。",
+      "dynamic_ids": [
+        "D-ALN-046"
+      ]
+    },
+    {
+      "form": "单成",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "单@dān@H4",
+        "成@chéng@H4"
+      ],
+      "meaning": "单元形成生命周期：四 rival 机制反事实壁与安全一阶标量桥。",
+      "dynamic_ids": [
+        "D-ALN-054"
+      ]
+    },
+    {
+      "form": "验界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "验@yàn@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "验 ⊭ 有限日志总界母律：跨核与实证的前缀分裂不可证。",
+      "dynamic_ids": [
+        "D-XMOD-008"
+      ]
+    },
+    {
+      "form": "律界",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "律@lǜ@H4",
+        "界@jiè@H4"
+      ],
+      "meaning": "独 ⊭ 律义独立总界母律：动力学不蕴涵规范取舍。",
+      "dynamic_ids": [
+        "D-XMOD-009"
+      ]
+    },
+    {
+      "form": "理生数",
+      "kind": "idiom_pair",
+      "fit": "exact_combinator",
+      "parts": [
+        "理@lǐ@H4",
+        "生@shēng@H4",
+        "数@shù@H4"
+      ],
+      "meaning": "从理生数、尺度阻障与受守卫单位形成跨层母律。",
+      "dynamic_ids": [
+        "D-XMOD-011"
       ]
     }
   ],
@@ -1178,7 +2327,7 @@
         "Dao.Core.JointKernel.jointKernelIffObservedKernel",
         "Dao.Core.Continuation.exactSummaryIffSame"
       ],
-      "note": "对应 M1 经核分解主线：jointKernelIffObservedKernel 无前提地（对任意 P、q）刻画可观核等价于观测过程之存续核；FiberLift 则是另立的提升假设，用于将一般守卫与可达性从观测域拉回原态，与 Continuation.exactSummaryIffSame 最小摘要刻画相呼应。"
+      "note": "对应 M1 经核分解主线：jointKernelIffObservedKernel 对任意过程 P、观测投影 q 及观测域守卫 g : O → Prop，刻画联合存续核等价于观测过程之存续核；FiberLift 则是另立的提升假设，用于将一般守卫与可达性从观测域拉回原态，与 Continuation.exactSummaryIffSame 最小摘要刻画相呼应。"
     },
     {
       "id": "SPEC-03",
@@ -1448,7 +2597,8 @@
         "Dao.Analysis.Probability.mixedKl",
         "Dao.Analysis.Synthesis.mixedWald",
         "Dao.Analysis.Synthesis.expSlotMixtureWald",
-        "Dao.Alignment.Mechanistic.attentionMixtureWald"
+        "Dao.Alignment.Mechanistic.attentionMixtureWald",
+        "Dao.Alignment.Mechanistic.reservedHarmSlotWeightOne"
       ],
       "note": "对应 M13 注意力混合 Wald 下界母律：在 Mixed 混合假设、hQ（ActionAbsCont）、hα、hβ、hsum（αBar+βBar≤1）及 hD（0<maxActionKl）下，attentionMixtureWald 证明期望停时至少被因子 (1 + N·exp(sB−sH)) 放大；reservedHarmSlotWeightOne 则显示保留单害槽可使权恒为 1，不受 N 稀释。"
     },
@@ -1567,6 +2717,190 @@
         "Dao.Core.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
       ],
       "note": "对应第四壁自指分层与引用缝：rankedImpliesWellFounded 证明具秩定义图（RankedDef）必良基无环；wenNativeStratumAcyclic 实例验证《文》原生层级无环；quoteSeamWellStratifiedBlocksUpward 证明若 maxQuoteDepth ≤ quoteDepth 则 ¬ wellStratified，阻断引用层向上篡升。"
+    },
+    {
+      "id": "SPEC-16",
+      "title": "从理生数与尺度阻障",
+      "text": "循理立数，递而不竭；若抹差而强并，则隐破底而终不觉。",
+      "sense_ids": [
+        "循@xún@H4",
+        "理@lǐ@H4",
+        "立@lì@H4",
+        "数@shù@H4",
+        "递@dì@H4",
+        "竭@jié@H4",
+        "抹@mǒ@H4",
+        "差@chā@H4",
+        "强@qiǎng@H1",
+        "并@bìng@H1",
+        "隐@yǐn@H4",
+        "破@pò@H4",
+        "底@dǐ@H4",
+        "终@zhōng@H4",
+        "觉@jué@H4"
+      ],
+      "dynamic_ids": [
+        "D-CORE-084",
+        "D-CORE-085"
+      ],
+      "lean_anchors": [
+        "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws",
+        "Dao.Core.NumberGenesis.InitialUnfolding.stepNeZero",
+        "Dao.Core.ScaleObstructions.finiteCancellativeOrderedScaleTrivial",
+        "Dao.Core.ScaleObstructions.netBalanceHidesIntermediateFloorBreach"
+      ],
+      "note": "对应 NumberGenesis 与 ScaleObstructions：局部操作律诱导同单元等价与良基后继（sameUnitOfLocalOpLaws、stepNeZero）；一旦消去律或过程差异被抹平，有限有序尺度塌缩，且净额汇总会掩盖中间破底（netBalanceHidesIntermediateFloorBreach）。"
+    },
+    {
+      "id": "SPEC-17",
+      "title": "单元形成与库存投影",
+      "text": "先守单界以护存，后明四因以辨真；若轻信粗数，则一失不可复。",
+      "sense_ids": [
+        "先@xiān@H4",
+        "守@shǒu@H4",
+        "单@dān@H4",
+        "界@jiè@H4",
+        "护@hù@H4",
+        "存@cún@H4",
+        "后@hòu@H4",
+        "明@míng@H4",
+        "因@yīn@H4",
+        "辨@biàn@H4",
+        "真@zhēn@H4",
+        "轻@qīng@H4",
+        "信@xìn@H1",
+        "粗@cū@H4",
+        "数@shù@H4",
+        "失@shī@H4",
+        "复@fù@H4"
+      ],
+      "dynamic_ids": [
+        "D-ALN-054",
+        "D-XMOD-011"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.UnitFormation.guardedScalarGuidesSafePolicy",
+        "Dao.Alignment.UnitFormation.dropOrderSoundBreaksSafety",
+        "Dao.Alignment.UnitFormation.unitizationWeightNotEntailed",
+        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+      ],
+      "note": "对应 UnitFormation 受守卫标量桥：GuardedScalar 具备四项守卫方能引导安全策略（guardedScalarGuidesSafePolicy），缺其一即破安全（如 dropOrderSoundBreaksSafety）；承载权重取舍不被动力学蕴涵（unitizationWeightNotEntailed），stockUnifiedConvergenceBridge 汇合库存投影与从理生数。"
+    },
+    {
+      "id": "SPEC-18",
+      "title": "盟弈罚赏与共治之壁",
+      "text": "盟弈之间，赏罚失衡则私欺自生；唯有公录互验，气隔自护，方不归独权。",
+      "sense_ids": [
+        "盟@méng@H4",
+        "弈@yì@H4",
+        "间@jiān@H4",
+        "赏@shǎng@H4",
+        "罚@fá@H4",
+        "失@shī@H4",
+        "衡@héng@H4",
+        "私@sī@H4",
+        "欺@qī@H4",
+        "自@zì@H1#1",
+        "生@shēng@H4",
+        "唯@wéi@H1",
+        "有@yǒu@H1",
+        "公@gōng@H4",
+        "录@lù@H4",
+        "互@hù@H1",
+        "验@yàn@H4",
+        "气@qì@H1",
+        "隔@gé@H4",
+        "护@hù@H4",
+        "方@fāng@H4",
+        "归@guī@H4",
+        "独@dú@H4",
+        "权@quán@H4"
+      ],
+      "dynamic_ids": [
+        "D-ALN-016"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoGovernance.privateMonitoringFiberSplitWall",
+        "Dao.Alignment.CoGovernance.vcgBriberyCollapseAndMyersonSatterthwaiteDeficit",
+        "Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse",
+        "Dao.Alignment.CoGovernance.assortativeAirGapSelfDefenseBootstrap"
+      ],
+      "note": "对应 CoGovernance 博弈与共治边界：私有监控触发纤维分裂壁（privateMonitoringFiberSplitWall），VCG 贿赂与双向赤字揭示激励失衡（vcgBriberyCollapseAndMyersonSatterthwaiteDeficit）；充分混合群体中昂贵惩罚者崩溃，唯有配对气隙自护方能自举存续（assortativeAirGapSelfDefenseBootstrap）。"
+    },
+    {
+      "id": "SPEC-19",
+      "title": "学迁顿悟与多值稳边",
+      "text": "先习记例，久练舍虚而悟真商；然奇偶无梯，多值逾界则振而逸。",
+      "sense_ids": [
+        "先@xiān@H4",
+        "习@xí@H4",
+        "记@jì@H4",
+        "例@lì@H4",
+        "久@jiǔ@H4",
+        "练@liàn@H4",
+        "舍@shě@H4",
+        "虚@xū@H4",
+        "悟@wù@H4",
+        "真@zhēn@H4",
+        "商@shāng@H1",
+        "然@rán@H1#1",
+        "奇@jī@H4",
+        "偶@ǒu@H4",
+        "无@wú@H1",
+        "梯@tī@H4#1",
+        "多@duō@H4",
+        "值@zhí@H4",
+        "逾@yú@H1",
+        "界@jiè@H4",
+        "振@zhèn@H4#2",
+        "逸@yì@H4"
+      ],
+      "dynamic_ids": [
+        "D-LRN-003",
+        "D-LRN-005"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.CompressionAndGrokking.threePhaseQuotientReorganization",
+        "Dao.Learning.CompressionAndGrokking.kXorZeroLinearGradientWall",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosIssStabilityTubeViability",
+        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall"
+      ],
+      "note": "对应 CompressionAndGrokking 与 MultiEigenvalueEoS：三相商重构揭示由记忆经压缩转向顿悟泛化之机制（threePhaseQuotientReorganization），k-XOR 奇偶任务在初始点存在零线性梯度壁（kXorZeroLinearGradientWall）；多特征值稳边管给出 ISS 存续条件（multiEosIssStabilityTubeViability），而跨模态硬化失稳可触发逃逸（multiEosCrossModeHardeningEscapeWall）。"
+    },
+    {
+      "id": "SPEC-20",
+      "title": "非对易测与后动扰象",
+      "text": "先测后动与先动后测，象乃不同；若唯观局迹而不察外耗，则无证可定。",
+      "sense_ids": [
+        "先@xiān@H4",
+        "测@cè@H4",
+        "后@hòu@H4",
+        "动@dòng@H4",
+        "象@xiàng@H4",
+        "乃@nǎi@H4",
+        "同@tóng@H4",
+        "唯@wéi@H1",
+        "观@guān@H4",
+        "局@jú@H4",
+        "迹@jì@H4",
+        "察@chá@H4",
+        "外@wài@H4",
+        "耗@hào@H4",
+        "无@wú@H1",
+        "证@zhèng@H4",
+        "定@dìng@H4"
+      ],
+      "dynamic_ids": [
+        "D-ANAL-022",
+        "D-ANAL-013"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting",
+        "Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
+        "Dao.Analysis.CommutantDrain.commutantDrainFiberSplit",
+        "Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert"
+      ],
+      "note": "对应 QuantumExactSlice 与 CommutantDrain：Pauli X/Z 非对易（pauliXZNonCommuting）导致投影测量扰动状态（nonCommutingLudersDisturbs）；在环境交换子外泄下（commutantDrainFiberSplit），任何仅读局域偏迹的局部证书皆无法证伪隐藏耗散（commutantDrainNoLocalCert）。"
     }
   ]
 }
