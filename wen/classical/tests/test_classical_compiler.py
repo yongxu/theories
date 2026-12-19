@@ -179,6 +179,59 @@ class TestThreeZerosNegative(unittest.TestCase):
         with self.assertRaises(compiler.WallLeakError):
             compiler.lower_to_wenz(ast)
 
+    def test_jingshuo_canon_wall_mismatch_triggers_wall_leak(self) -> None:
+        forged = (
+            '【标】卷 JS-WALL|"壁异"|"JsWall"\n'
+            "【标】律「foo」〔理〕，参零，得 理境。\n"
+            "【说】律 透 bar 〔愿〕 () : 理境\n"
+            "【证】真立\n"
+            "终 JS-WALL\n"
+        )
+        with self.assertRaises(compiler.WallLeakError):
+            compiler.parse_classical(forged)
+
+    def test_jingshuo_canon_summary_drift_fails_closed(self) -> None:
+        drifted = (
+            '【标】卷 JS-DRIFT|"标异"|"JsDrift"\n'
+            "【标】律「foo」〔理〕，参零，得 理境。\n"
+            "【说】律 透 bar 〔理〕 () : 理境\n"
+            "【证】真立\n"
+            "终 JS-DRIFT\n"
+        )
+        with self.assertRaises(compiler.CompileError):
+            compiler.parse_classical(drifted)
+
+    def test_jingshuo_empty_canon_line_fails_closed(self) -> None:
+        empty_canon = (
+            '【标】卷 JS-EMPTY|"空标"|"JsEmpty"\n'
+            "【标】\n"
+            "【说】律 透 bar 〔理〕 () : 理境\n"
+            "【证】真立\n"
+            "终 JS-EMPTY\n"
+        )
+        with self.assertRaises(compiler.CompileError):
+            compiler.parse_classical(empty_canon)
+
+    def test_mojing_law_without_body_fails_closed(self) -> None:
+        bodyless = (
+            '卷 MJ-NOBODY|"无证"|"MjNoBody"\n'
+            "律 藏 缺证律|missing_body 〔理〕 () : 理境\n"
+            "终 MJ-NOBODY\n"
+        )
+        with self.assertRaises(compiler.CompileError):
+            compiler.parse_classical(bodyless)
+
+    def test_jingshuo_law_with_both_assign_and_zheng_fails_closed(self) -> None:
+        dup_body = (
+            '【标】卷 JS-DUP|"双证"|"JsDup"\n'
+            "【标】律「dup_law」〔理〕，参零，得 理境。\n"
+            "【说】律 藏 dup_law 〔理〕 () : 理境 := body1\n"
+            "【证】body2\n"
+            "终 JS-DUP\n"
+        )
+        with self.assertRaises(compiler.CompileError):
+            compiler.parse_classical(dup_body)
+
 
 class TestChannelBL3AndAtlasAudit(unittest.TestCase):
     def test_l3_claim_positive_with_metadata(self) -> None:

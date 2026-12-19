@@ -779,38 +779,79 @@ class _SurfaceParser:
             return {"kind": "raw_expr", "sexpr": self._parse_raw_sexpr()}
         raise CompileError(f"Unexpected token '{tok.value}' in expression", tok.line, tok.col)
 
-    def _skip_jingshuo_canon_line(self) -> None:
-        tok = self._peek()
-        if tok is None or tok.value != "【标】":
-            return
+    def _read_jingshuo_canon_tokens(self) -> tuple[list[STok], int]:
+        tok = self._expect("【标】", "TAG")
         canon_line = tok.line
-        self.pos += 1
+        canon_tokens: list[STok] = []
         while True:
             nxt = self._peek()
             if nxt is None or nxt.line != canon_line:
                 break
             if nxt.kind == "TAG":
                 break
-            self.pos += 1
+            canon_tokens.append(self._next())
+        return canon_tokens, canon_line
+
+    def _verify_jingshuo_canon(self, canon_tokens: list[STok], decl: dict[str, Any], canon_line: int) -> None:
+        if not canon_tokens:
+            raise CompileError("Empty '【标】' canon summary line in jingshuo declaration", canon_line, 1)
+        canon_wall: str | None = None
+        for idx in range(len(canon_tokens) - 2):
+            if (
+                canon_tokens[idx].kind == "PUNCT"
+                and canon_tokens[idx].value == "〔"
+                and canon_tokens[idx + 1].kind == "SYM"
+                and canon_tokens[idx + 2].kind == "PUNCT"
+                and canon_tokens[idx + 2].value == "〕"
+            ):
+                canon_wall = canon_tokens[idx + 1].value
+                break
+        decl_wall = decl.get("wall")
+        if canon_wall is not None and decl_wall is not None and canon_wall != decl_wall:
+            raise WallLeakError(
+                f"jingshuo '【标】' wall 〔{canon_wall}〕 contradicts '【说】' wall 〔{decl_wall}〕",
+                canon_line,
+                1,
+            )
+        expected_canon = _canon_summary_for_decl(decl)
+        expected_tokens, _ = _tokenize_surface(expected_canon)
+        actual_sig = [(t.kind, t.value) for t in canon_tokens]
+        expected_sig = [(t.kind, t.value) for t in expected_tokens]
+        if actual_sig != expected_sig:
+            raise CompileError(
+                f"jingshuo '【标】' line does not match '【说】' declaration (expected {expected_canon!r})",
+                canon_line,
+                1,
+            )
 
     def _parse_decl(self, style: str) -> dict[str, Any]:
         if style == "jingshuo":
             tok = self._peek()
             if tok is None or tok.value != "【标】":
-                raise CompileError(f"Expected '【标】' in jingshuo declaration, got {tok.value if tok else 'EOF'}",
-                                   tok.line if tok else None, tok.col if tok else None)
-            self._skip_jingshuo_canon_line()
+                raise CompileError(
+                    f"Expected '【标】' in jingshuo declaration, got {tok.value if tok else 'EOF'}",
+                    tok.line if tok else None,
+                    tok.col if tok else None,
+                )
+            canon_tokens, canon_line = self._read_jingshuo_canon_tokens()
             self._expect("【说】", "TAG")
-            decl = self._parse_mojing_decl()
+            decl = self._parse_mojing_decl(require_law_body=False)
             if decl["kind"] == "law":
+                if decl.get("body") is not None:
+                    raise CompileError(
+                        "jingshuo '律' declaration cannot specify both ':=' and '【证】'",
+                        canon_line,
+                        1,
+                    )
                 self._expect("【证】", "TAG")
                 decl["body"] = self._parse_expr()
+            self._verify_jingshuo_canon(canon_tokens, decl, canon_line)
             return decl
         if style == "sanwen":
             return self._parse_sanwen_decl()
         return self._parse_mojing_decl()
 
-    def _parse_mojing_decl(self) -> dict[str, Any]:
+    def _parse_mojing_decl(self, require_law_body: bool = True) -> dict[str, Any]:
         head = self._next()
         if head.value == "录":
             return {"kind": "raw_decl", "sexpr": self._parse_raw_sexpr()}
@@ -874,9 +915,16 @@ class _SurfaceParser:
             self._expect(":", "PUNCT")
             result_type = self._parse_expr()
             body_expr: dict[str, Any] | None = None
-            if self._at(":="):
-                self._next()
+            if require_law_body:
+                self._expect(":=", "PUNCT")
                 body_expr = self._parse_expr()
+            elif self._at(":="):
+                eq_tok = self._peek()
+                raise CompileError(
+                    "jingshuo '律' declaration must place its proof body under '【证】', not ':='",
+                    eq_tok.line if eq_tok else None,
+                    eq_tok.col if eq_tok else None,
+                )
             return {
                 "kind": "law",
                 "vis": vis,
