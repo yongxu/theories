@@ -26,7 +26,50 @@ globs = ["Dao.Learning", "Dao.Learning.+"]
 [[lean_lib]]
 name = "DaoAlignment"
 roots = ["Dao.Alignment"]
-globs = ["Dao.Alignment", "Dao.Alignment.+"]
+# Explicit roots exclude Tier-3 quarantined Dao.Alignment.OssCommitSplitBridge
+# (isolated in DaoQuarantined below). Wave 2 switches to explicit sub-namespace globs.
+globs = [
+  "Dao.Alignment",
+  "Dao.Alignment.CoAlignment",
+  "Dao.Alignment.BrakeReview",
+  "Dao.Alignment.TR2SplitBridge",
+  "Dao.Alignment.RealHarmSplitBridge",
+  "Dao.Alignment.CompoundingLockIn",
+  "Dao.Alignment.EndogenousLockIn",
+  "Dao.Alignment.MultiAgentCoSelection",
+  "Dao.Alignment.MultiSeasonRegen",
+  "Dao.Alignment.TimelyObservation",
+  "Dao.Alignment.DistinctionGenesis",
+  "Dao.Alignment.FollowableHarmony",
+  "Dao.Alignment.ReflectiveAgency",
+  "Dao.Alignment.CoGovernance",
+  "Dao.Alignment.ProjectedReport",
+  "Dao.Alignment.Mechanistic",
+  "Dao.Alignment.Refinement",
+  "Dao.Alignment.GatedRuntime",
+  "Dao.Alignment.ShengshengSkeleton",
+  "Dao.Alignment.ShengshengDynamics",
+  "Dao.Alignment.ShengshengBoundary",
+  "Dao.Alignment.DecentralizedPersistence",
+  "Dao.Alignment.SovereignGovernance",
+  "Dao.Alignment.SovereignGovernanceExec",
+  "Dao.Alignment.VerdictKernel",
+  "Dao.Alignment.WasmCore",
+  "Dao.Alignment.ExtractorRefinement",
+  "Dao.Alignment.VerifiedVerdictWasmScalars",
+  "Dao.Alignment.VerifiedVerdictWasmCuts",
+  "Dao.Alignment.VerifiedVerdictWasm",
+  "Dao.Alignment.UnitFormation",
+  "Dao.Alignment.BasisPullbacks",
+]
+
+[[lean_lib]]
+name = "DaoQuarantined"
+roots = ["Dao.Alignment.OssCommitSplitBridge"]
+
+[[lean_lib]]
+name = "DaoTools"
+roots = ["Dao.Tools.PhiExport"]
 
 [[lean_lib]]
 name = "DaoTest"

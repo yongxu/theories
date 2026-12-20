@@ -2,7 +2,246 @@
 height = 4
 phase = 3
 one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
-zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.BrakeReview", "Dao.Alignment.TR2SplitBridge", "Dao.Alignment.RealHarmSplitBridge", "Dao.Alignment.OssCommitSplitBridge", "Dao.Alignment.CompoundingLockIn", "Dao.Alignment.EndogenousLockIn", "Dao.Alignment.MultiAgentCoSelection", "Dao.Alignment.MultiSeasonRegen", "Dao.Alignment.TimelyObservation", "Dao.Alignment.Refinement", "Dao.Alignment.GatedRuntime", "Dao.Alignment.ShengshengSkeleton", "Dao.Alignment.ShengshengDynamics", "Dao.Alignment.ShengshengBoundary", "Dao.Alignment.DecentralizedPersistence", "Dao.Alignment.SovereignGovernance", "Dao.Alignment.SovereignGovernanceExec", "Dao.Alignment.VerdictKernel", "Dao.Alignment.WasmCore", "Dao.Alignment.ExtractorRefinement", "Dao.Alignment.VerifiedVerdictWasmScalars", "Dao.Alignment.VerifiedVerdictWasmCuts", "Dao.Alignment.VerifiedVerdictWasm", "Dao.Alignment.DistinctionGenesis", "Dao.Alignment.FollowableHarmony", "Dao.Alignment.UnitFormation", "Dao.Alignment.BasisPullbacks"]
+
+[policy]
+# Single source of truth mechanically parity-checked by formal/scripts/check_architecture.py against:
+#   1) formal/core-isolated/lakefile.toml
+#   2) formal/Dao/Test/Axioms.lean (PolicySpec)
+zero_axiom_prefixes = [
+  "Dao.Core",
+  "Dao.Learning.Discrete",
+  "Dao.Alignment.Theory",
+  "Dao.Alignment.Governance",
+  "Dao.Alignment.Runtime",
+  "Dao.Alignment.Evidence",
+]
+exclude_zero_axiom = ["Dao.Core.Meta"]
+# Tier-3 path-stable quarantine: strict #[] zero-axiom, excluded from default rank barrels
+# and DaoAlignment globs, imported only by DaoQuarantined / Dao.Test.Axioms.
+quarantined_modules = ["Dao.Alignment.OssCommitSplitBridge"]
+# Transitional flat zero-axiom domain list during Wave 1 (before Wave 2 sub-namespace moves).
+# Shrinks to [] once all zero-axiom domain modules live under zero_axiom_prefixes.
+zero_axiom_modules = [
+  "Dao.Learning.RelationalGenesis",
+  "Dao.Alignment.CoAlignment",
+  "Dao.Alignment.BrakeReview",
+  "Dao.Alignment.TR2SplitBridge",
+  "Dao.Alignment.RealHarmSplitBridge",
+  "Dao.Alignment.CompoundingLockIn",
+  "Dao.Alignment.EndogenousLockIn",
+  "Dao.Alignment.MultiAgentCoSelection",
+  "Dao.Alignment.MultiSeasonRegen",
+  "Dao.Alignment.TimelyObservation",
+  "Dao.Alignment.Refinement",
+  "Dao.Alignment.GatedRuntime",
+  "Dao.Alignment.ShengshengSkeleton",
+  "Dao.Alignment.ShengshengDynamics",
+  "Dao.Alignment.ShengshengBoundary",
+  "Dao.Alignment.DecentralizedPersistence",
+  "Dao.Alignment.SovereignGovernance",
+  "Dao.Alignment.SovereignGovernanceExec",
+  "Dao.Alignment.VerdictKernel",
+  "Dao.Alignment.WasmCore",
+  "Dao.Alignment.ExtractorRefinement",
+  "Dao.Alignment.VerifiedVerdictWasmScalars",
+  "Dao.Alignment.VerifiedVerdictWasmCuts",
+  "Dao.Alignment.VerifiedVerdictWasm",
+  "Dao.Alignment.DistinctionGenesis",
+  "Dao.Alignment.FollowableHarmony",
+  "Dao.Alignment.UnitFormation",
+  "Dao.Alignment.BasisPullbacks",
+]
+# Inverted strict-zero default: strict #[] (zero .injEq exemption) applies to EVERY
+# zero-axiom module NOT listed here. Anti-rot ratchet in Axioms.lean fails if any entry
+# emits 0 propext-dependent .injEq constants.
+# Wave A: 50 -> 23 (27 already-strict/type-free leaves + Dao.Core barrel promoted immediately
+# after the anti-rot ratchet caught 5 additional 0-propext-.injEq modules).
+legacy_inj_eq_exempt = [
+  # 12 unpinned (Wave B closure)
+  "Dao.Core.Completion",
+  "Dao.Core.CompoundDynamics",
+  "Dao.Core.Guarantee",
+  "Dao.Core.Handoff",
+  "Dao.Core.LandedCatch",
+  "Dao.Core.MacroUnit",
+  "Dao.Core.SerialStream",
+  "Dao.Core.Witnesses",
+  "Dao.Alignment.CompoundingLockIn",
+  "Dao.Alignment.MultiSeasonRegen",
+  "Dao.Alignment.Refinement",
+  "Dao.Learning.RelationalGenesis",
+  # 8 BRIDGES-SHA-only Core (Wave C closure)
+  "Dao.Core.Arithmetic",
+  "Dao.Core.Composition",
+  "Dao.Core.Openness",
+  "Dao.Core.Persistence",
+  "Dao.Core.SituationOperator",
+  "Dao.Core.SurgicalIntervention",
+  "Dao.Core.Unfolding",
+  "Dao.Core.Unit",
+  # 3 PILOT-V2 frozen (Wave E closure)
+  "Dao.Core.Observation",
+  "Dao.Alignment.CoAlignment",
+  "Dao.Alignment.TR2SplitBridge",
+]
+optional_targets = []
+
+[policy.prefix_tiers]
+"Dao.Core" = "spine"
+"Dao.Core.Meta" = "extension"
+"Dao.Analysis" = "spine"
+"Dao.Learning.Discrete" = "spine"
+"Dao.Learning" = "extension"
+"Dao.Alignment.Theory" = "spine"
+"Dao.Alignment.Governance" = "spine"
+"Dao.Alignment.Runtime" = "spine"
+"Dao.Alignment.Evidence" = "extension"
+"Dao.Alignment" = "spine"
+"Dao.Alignment.OssCommitSplitBridge" = "quarantined"
+
+# Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
+# Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules
+# plus curated flagship spine API invariants.
+
+[[declaration_contracts]]
+name = "Dao.Analysis.QuantitativeLift.boolScale"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Analysis.QuantitativeLift.discreteDist"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Analysis.QuantitativeLift.pullDist"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Analysis.QuantitativeLift.liftOnePullbackNatural"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.ReflectiveAgency.threeCutValuationInvariance"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness"
+max_axioms = []
+kind = "mathlib_zero_axiom"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect"
+max_axioms = ["Classical.choice"]
+kind = "mathlib_classical_only"
+
+[[declaration_contracts]]
+name = "Dao.Core.Unfolding.projectionExactIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Observation.agreeRefutesClosedCert"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Persistence.gfpFixed"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Persistence.kernelIffGfp"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.FiniteLog.splitPassesBad"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.FiniteLog.exactRange"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Boundaries.ParamIndep.notEntails"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Boundaries.soundPrefixMonitorPassesBad"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.JointKernel.jointKernelIffBestSound"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Unit.Triple.bodyLargest"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Continuation.extensionIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Guarantee.transfersIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Openness.gapUnsaid"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Openness.endogenousSigmaGenesis"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports"
+max_axioms = []
+kind = "spine_api"
 
 [[ranks]]
 rank = 0
@@ -22,7 +261,7 @@ zero_axioms = false
 [[ranks]]
 rank = 2
 name = "Domains"
-prefixes = ["Dao.Learning", "Dao.Computation", "Dao.Physics"]
+prefixes = ["Dao.Learning"]
 init_only = false
 zero_axioms = false
 forbid_cross_import_unless_bridge = true
@@ -30,10 +269,15 @@ forbid_cross_import_unless_bridge = true
 [[ranks]]
 rank = 3
 name = "Systemic"
-prefixes = ["Dao.Alignment", "Dao.Cognition", "Dao.Society"]
+prefixes = ["Dao.Alignment"]
 init_only = false
 zero_axioms = false
 bridge_import_rule = "Rank 3 may import Rank <= 2 and Rank 2 *.Mechanistic / *.Substrate bridges 1-way; Rank <= 2 may NEVER import Rank 3."
 
 [test]
 prefixes = ["Dao.Test"]
+
+[tools]
+prefixes = ["Dao.Tools"]
+allow_lean_import = true
+forbid_import_from_ranks = true
