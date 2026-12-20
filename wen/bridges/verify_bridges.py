@@ -152,15 +152,18 @@ def regenerate_export(out_path):
         fail("could not regenerate the native export (cargo test native_corpus_e2e failed)")
 
 
-def lean(formal, toolchain, root, module, report_dir):
+def lean(formal, toolchain, root, module, report_dir, *, run_args=None):
     src = root / Path(*module.split(".")).with_suffix(".lean")
     olean = src.with_suffix(".olean")
     env = dict(os.environ)
     env["LEAN_NUM_THREADS"] = env.get("LEAN_NUM_THREADS", "1")
     env["LEAN_PATH"] = str(root)  # lake env appends this to the formal/ library path
     env["WEN_BRIDGES_REPORT_DIR"] = str(report_dir)
-    cmd = ["lake", "+" + toolchain, "env", "lean", "-DwarningAsError=true", "-R", str(root),
-           "-o", str(olean), str(src)]
+    cmd = ["lake", "+" + toolchain, "env", "lean", "-DwarningAsError=true", "-R", str(root)]
+    if run_args is None:
+        cmd.extend(["-o", str(olean), str(src)])
+    else:
+        cmd.extend(["-j1", "--run", str(src), *map(str, run_args)])
     t0 = time.monotonic()
     try:
         r = subprocess.run(cmd, cwd=formal, env=env, capture_output=True, text=True)
@@ -426,6 +429,23 @@ def check_repair_example(formal, toolchain, root, reports):
         fail(f"{src.stem}: expected axiom reports for {required}, got {checked}")
 
 
+def check_reading_example(formal, toolchain, root, reports, *, run_args=None):
+    """Check the same downstream proof in the bridge gate and in the reader's replay."""
+    src = REPO / "wen" / "proofs" / "ReadingFromWen.lean"
+    # The standalone replay has already checked the whole import closure with Lake --rehash.
+    if run_args is None:
+        roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+        check_dao_fresh(formal, dao_closure(formal, roots))
+    shutil.copyfile(src, root / "WenBridges" / src.name)
+    module = "WenBridges.ReadingFromWen"
+    out = lean(formal, toolchain, root, module, reports, run_args=run_args)
+    if "reading guard passed" not in out:
+        fail(f"{src.stem}: the guard did not report")
+    required = [module + ".blocked", module + ".certified"]
+    if sorted(check_axiom_lines(module, out)) != required:
+        fail(f"{src.stem}: expected axiom reports for {required}")
+
+
 def check_shengsheng_example(formal, toolchain, root, reports):
     """Use the compiled bridges downstream on ShengshengBoundary, outside the bridge ledger."""
     src = REPO / "wen" / "proofs" / "ShengshengFromWen.lean"
@@ -565,6 +585,7 @@ def main():
 
         stable = check_stable_list(records, args.require_fresh)
         check_repair_example(formal, toolchain, root, reports)
+        check_reading_example(formal, toolchain, root, reports)
         check_shengsheng_example(formal, toolchain, root, reports)
         ledger = {
             "schema": "wen-bridges-ledger/v3",

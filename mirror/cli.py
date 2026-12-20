@@ -42,6 +42,7 @@ from .prw_phi import (
     run_prw_phi_intake,
     run_prw_phi_intake_from_dict,
 )
+from . import reading
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
@@ -281,6 +282,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Force structured thermometer card text output.",
     )
     p_therm.add_argument("--json", action="store_true", dest="as_json")
+
+    p_reading = sub.add_parser(
+        "reading",
+        help="Check two finite tables and replay the original reader on the new cases.",
+    )
+    p_reading.add_argument("--input-json", required=True, help="UTF-8 dao-reading-v1 handoff file.")
+    p_reading.add_argument("--json", action="store_true", dest="as_json")
 
     # prw-phi (PRW-Phi lightweight adjudication harness for delta-phi-min)
     p_prw = sub.add_parser(
@@ -960,6 +968,16 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_reading(args: argparse.Namespace) -> int:
+    bundle = reading.load_bundle(args.input_json)
+    result = reading.evaluate(bundle)
+    if args.as_json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(reading.format_report(bundle, result))
+    return 0
+
+
 def _cmd_prw_phi(args: argparse.Namespace) -> int:
     if args.prw_command == "status":
         report = adjudicate_prw_phi_ledger(args.ledger)
@@ -1507,6 +1525,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_audit_claim(args)
         if args.command == "thermometer":
             return _cmd_thermometer(args)
+        if args.command == "reading":
+            return _cmd_reading(args)
         if args.command == "prw-phi":
             return _cmd_prw_phi(args)
         if args.command == "wen":
