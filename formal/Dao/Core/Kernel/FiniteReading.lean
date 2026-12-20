@@ -12,7 +12,7 @@ set_option genInjectivity false
 namespace Dao.Core.Kernel.FiniteReading
 
 open Dao.Core.Kernel.Observation
-universe u v
+universe u v w
 variable {S : Type u} {O : Type v}
 
 /-- A listed case carries its own membership even in the negative result. -/
@@ -120,7 +120,7 @@ theorem extendIff [DecidableEq O] {xs : List S} {see : S → O} {q : S → Bool}
       | tail _ mem => exact (if_neg (fresh ⟨s, mem⟩)).trans (ok ⟨s, mem⟩)
 
 /-- The same two rows constrain every proposed extra message. -/
-theorem mustSeparate {M : Type} {xs : List S} {see : S → O} {q : S → Bool} {a b : Row xs}
+theorem mustSeparate {M : Type w} {xs : List S} {see : S → O} {q : S → Bool} {a b : Row xs}
     (indist : see a = see b) (yes : q a = true) (no : q b ≠ true)
     (msg : S → M) (d : O × M → Bool) (ok : ∀ s : Row xs, d (see s, msg s) = q s) :
     msg a ≠ msg b := by
@@ -131,7 +131,7 @@ theorem mustSeparate {M : Type} {xs : List S} {see : S → O} {q : S → Bool} {
 /-- A proposed message suffices iff it separates every conflict. The Boolean
 default in the proof is irrelevant on listed records. Use `solve` to retain
 the distinction between a negative answer and an unseen record. -/
-theorem extraIff {M : Type} [DecidableEq M] [DecidableEq O] (xs : List S)
+theorem extraIff {M : Type w} [DecidableEq M] [DecidableEq O] (xs : List S)
     (see : S → O) (q : S → Bool) (msg : S → M) :
     (∃ d : O × M → Bool, ∀ s : Row xs, d (see s, msg s) = q s) ↔
     ∀ a b : Row xs, see a = see b → q a = true → q b ≠ true → msg a ≠ msg b := by

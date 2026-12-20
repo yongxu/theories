@@ -407,7 +407,7 @@ theorem selectiveIffDecode {Q : Type u} (record : Damage → Q) :
 /-- A proposed message must distinguish spontaneous recovery from failure
 whenever the existing record does not. This tests sufficiency. A restriction
 on what the sender can see must be imposed on `msg` separately. -/
-theorem protocol {O : Type u} [DecidableEq O] {M : Type} [DecidableEq M]
+theorem protocol {O : Type u} [DecidableEq O] {M : Type v} [DecidableEq M]
     (record : Damage → O) (msg : Damage → M) :
     (∃ f : O × M → Bool, Selective fun d => f (record d, msg d)) ↔
     ∀ a b : Damage, record a = record b → recovers a → ¬ recovers b → msg a ≠ msg b := by
@@ -447,9 +447,9 @@ theorem protocolIff {Q : Type u} [DecidableEq Q] (m : Bool → Q) :
   · intro sep
     have agree := (readsOffIffFibers (fun d => (first d, m (second d))) recovers).mp
       ((messageIff m).mpr sep)
-    obtain ⟨f, h⟩ := (protocol (fun d => m (second d)) first).mpr
-      (fun a b same yes no e => no ((agree a b (Prod.ext e same)).mp yes))
-    exact ⟨fun x y => f (y, x), h⟩
+    obtain ⟨f, h⟩ := (protocol first (fun d => m (second d))).mpr
+      (fun a b same yes no e => no ((agree a b (Prod.ext same e)).mp yes))
+    exact ⟨fun x y => f (x, y), h⟩
 
 /-- No downstream decision rule on the two local certificates can do this. -/
 theorem alarmsInsufficient (a b : Bool → Bool) (f : Bool → Bool → Bool)
