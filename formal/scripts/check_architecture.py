@@ -444,8 +444,17 @@ def check_parity_and_barrels(
     zero_prefixes = set(policy.get("zero_axiom_prefixes", []))
     exclude_zero = set(policy.get("exclude_zero_axiom", []))
     quarantined = set(policy.get("quarantined_modules", []))
+    if policy.get("zero_axiom_modules"):
+        errors.append(
+            "formal/layers.toml:1: transitional 'zero_axiom_modules' must be empty/removed "
+            "(all zero-axiom modules live under zero_axiom_prefixes)"
+        )
+    if policy.get("legacy_inj_eq_exempt"):
+        errors.append(
+            "formal/layers.toml:1: 'legacy_inj_eq_exempt' must be empty/removed "
+            "(zero-exemption .injEq closure complete)"
+        )
     zero_modules = set(policy.get("zero_axiom_modules", []))
-    legacy_exempt = set(policy.get("legacy_inj_eq_exempt", []))
     optional_targets = set(policy.get("optional_targets", []))
     toml_contracts: dict[str, tuple[str, ...]] = {}
     for c in layers.get("declaration_contracts", []):
@@ -460,8 +469,6 @@ def check_parity_and_barrels(
             ("zeroAxiomPrefixes", zero_prefixes, "zero_axiom_prefixes"),
             ("excludeZeroAxiom", exclude_zero, "exclude_zero_axiom"),
             ("quarantinedModules", quarantined, "quarantined_modules"),
-            ("zeroAxiomModules", zero_modules, "zero_axiom_modules"),
-            ("legacyInjEqExempt", legacy_exempt, "legacy_inj_eq_exempt"),
         ]
         for lean_key, toml_set, toml_key in field_map:
             lean_set = spec.get(lean_key)
@@ -476,6 +483,11 @@ def check_parity_and_barrels(
                     f"formal/Dao/Test/Axioms.lean:1: PolicySpec.{lean_key} drifts from "
                     f"layers.toml [policy].{toml_key} (only_in_axioms={only_lean}, "
                     f"only_in_layers={only_toml})"
+                )
+        for retired_key in ("zeroAxiomModules", "legacyInjEqExempt"):
+            if retired_key in spec:
+                errors.append(
+                    f"formal/Dao/Test/Axioms.lean:1: retired transitional PolicySpec field '{retired_key}' must be removed"
                 )
         lean_contracts = spec.get("declarationContracts")
         if not isinstance(lean_contracts, dict):

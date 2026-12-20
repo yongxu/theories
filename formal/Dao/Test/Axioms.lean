@@ -8,19 +8,20 @@ import Dao.Alignment.OssCommitSplitBridge
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `Dao.Core` (excl. `Dao.Core.Meta`) and
-zero-axiom domain modules, strict `#[]` quarantine on `Dao.Alignment.OssCommitSplitBridge`,
-standard-axiom Mathlib bounds on `Dao.Analysis`, Mathlib-backed `Dao.Learning`/`Dao.Alignment`,
-and `Dao.Core.Meta`, plus `[[declaration_contracts]]` from `formal/layers.toml`:
+Enforces the zero-exemption strict-`#[]` `Init`-only contract across every module under
+`zeroAxiomPrefixes` (excl. `Dao.Core.Meta`) and Tier-3 quarantined
+`Dao.Alignment.OssCommitSplitBridge`, standard-axiom Mathlib bounds on `Dao.Analysis`,
+Mathlib-backed `Dao.Learning`/`Dao.Alignment`, and `Dao.Core.Meta`, plus
+`[[declaration_contracts]]` from `formal/layers.toml`:
 1. Single-pass `Lean.collectAxioms` sweep over `env.constants`, attributing every declaration
    strictly via `env.getModuleIdxFor?` (`env.header.moduleNames[idx]`), never string prefixes.
-2. Inverted strict-zero default: `#[]` (zero `.injEq` exemption) is mandatory for every
-   zero-axiom module not listed in the shrinking `legacyInjEqExempt` ratchet (which fails loudly
-   if any listed module emits `0` `propext`-dependent `.injEq` constants).
+2. Zero exemptions: `#[]` (no `.injEq` `propext` leakage) is mandatory for every zero-axiom
+   module and every quarantined module.
 3. Upper-bound declaration contracts (`axioms ⊆ max_axioms ∧ ¬ sorryAx`) locking the `9` `#[]`
    and `1` `[Classical.choice]` declarations inside Mathlib modules plus curated spine APIs.
-4. `Dao.Core.Meta` isolation check, structured `@[pillar]`/`@[refines]` validation (acyclicity,
-   existence, coverage), and read-only transitive proof-term usage audit of `@[refines]`.
+4. `Dao.Core.Meta` isolation check, structured `@[pillar]`/`@[refines]`/`@[analogous_to]`
+   validation (acyclicity, existence, coverage), and **strict** enforcement that every
+   `@[refines]` carries a direct or transitive proof-term dependency on its target.
 
 NOTE: `PolicySpec` intentionally avoids `IO.FS.readFile` so Lake `.olean` caching stays sound;
 `formal/scripts/check_architecture.py` enforces 3-way mechanical parity between
@@ -37,8 +38,6 @@ private structure PolicySpec where
   zeroAxiomPrefixes : Array String
   excludeZeroAxiom : Array String
   quarantinedModules : Array String
-  zeroAxiomModules : Array String
-  legacyInjEqExempt : Array String
   declarationContracts : Array DeclContract
 
 -- BEGIN POLICY_SPEC (parity-checked against formal/layers.toml by check_architecture.py)
@@ -57,52 +56,17 @@ private def policy : PolicySpec := {
   quarantinedModules := #[
     "Dao.Alignment.OssCommitSplitBridge"
   ]
-  zeroAxiomModules := #[
-    "Dao.Alignment.CoAlignment",
-    "Dao.Alignment.BrakeReview",
-    "Dao.Alignment.TR2SplitBridge",
-    "Dao.Alignment.RealHarmSplitBridge",
-    "Dao.Alignment.CompoundingLockIn",
-    "Dao.Alignment.EndogenousLockIn",
-    "Dao.Alignment.MultiAgentCoSelection",
-    "Dao.Alignment.MultiSeasonRegen",
-    "Dao.Alignment.TimelyObservation",
-    "Dao.Alignment.Refinement",
-    "Dao.Alignment.GatedRuntime",
-    "Dao.Alignment.ShengshengSkeleton",
-    "Dao.Alignment.ShengshengDynamics",
-    "Dao.Alignment.ShengshengBoundary",
-    "Dao.Alignment.DecentralizedPersistence",
-    "Dao.Alignment.SovereignGovernance",
-    "Dao.Alignment.SovereignGovernanceExec",
-    "Dao.Alignment.VerdictKernel",
-    "Dao.Alignment.WasmCore",
-    "Dao.Alignment.ExtractorRefinement",
-    "Dao.Alignment.VerifiedVerdictWasmScalars",
-    "Dao.Alignment.VerifiedVerdictWasmCuts",
-    "Dao.Alignment.VerifiedVerdictWasm",
-    "Dao.Alignment.DistinctionGenesis",
-    "Dao.Alignment.FollowableHarmony",
-    "Dao.Alignment.UnitFormation"
-  ]
-  legacyInjEqExempt := #[
-    "Dao.Alignment.CompoundingLockIn",
-    "Dao.Alignment.MultiSeasonRegen",
-    "Dao.Alignment.Refinement",
-    "Dao.Alignment.CoAlignment",
-    "Dao.Alignment.TR2SplitBridge"
-  ]
   declarationContracts := #[
     { name := `Dao.Analysis.Quotients.QuantitativeLift.boolScale, maxAxioms := #[] },
     { name := `Dao.Analysis.Quotients.QuantitativeLift.discreteDist, maxAxioms := #[] },
     { name := `Dao.Analysis.Quotients.QuantitativeLift.pullDist, maxAxioms := #[] },
     { name := `Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding, maxAxioms := #[] },
     { name := `Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural, maxAxioms := #[] },
-    { name := `Dao.Alignment.ReflectiveAgency.threeCutValuationInvariance, maxAxioms := #[] },
-    { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation, maxAxioms := #[] },
-    { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe, maxAxioms := #[] },
-    { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness, maxAxioms := #[] },
-    { name := `Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect, maxAxioms := #[``Classical.choice] },
+    { name := `Dao.Alignment.Quantitative.ReflectiveAgency.threeCutValuationInvariance, maxAxioms := #[] },
+    { name := `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutOcapPreservation, maxAxioms := #[] },
+    { name := `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe, maxAxioms := #[] },
+    { name := `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness, maxAxioms := #[] },
+    { name := `Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect, maxAxioms := #[``Classical.choice] },
     { name := `Dao.Core.Kernel.Unfolding.projectionExactIff, maxAxioms := #[] },
     { name := `Dao.Core.Kernel.Observation.agreeRefutesClosedCert, maxAxioms := #[] },
     { name := `Dao.Core.Kernel.Fixpoint.gfpFixed, maxAxioms := #[] },
@@ -120,7 +84,7 @@ private def policy : PolicySpec := {
     { name := `Dao.Core.Kernel.Openness.gapUnsaid, maxAxioms := #[] },
     { name := `Dao.Core.Kernel.Openness.endogenousSigmaGenesis, maxAxioms := #[] },
     { name := `Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff, maxAxioms := #[] },
-    { name := `Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
+    { name := `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
   ]
 }
 -- END POLICY_SPEC
@@ -129,7 +93,6 @@ private inductive PolicyTier where
   | quarantined
   | metaMod
   | zeroStrict
-  | zeroLegacyInjEq
   | stdAxioms
   deriving BEq, Inhabited
 
@@ -148,9 +111,7 @@ private def isBarrelModule (modStr : String) : Bool :=
 private def classifyModule (modStr : String) : Except String PolicyTier :=
   let isQuar := policy.quarantinedModules.any (· == modStr)
   let isMeta := policy.excludeZeroAxiom.any (matchesPrefix modStr)
-  let inZeroPrefix := policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
-  let inZeroMod := policy.zeroAxiomModules.any (· == modStr)
-  let isZero := !isMeta && (inZeroPrefix || inZeroMod)
+  let isZero := !isMeta && policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
   let isStdDomain :=
     !isQuar && !isMeta && !isZero &&
     (matchesPrefix modStr "Dao.Analysis" ||
@@ -168,28 +129,23 @@ private def classifyModule (modStr : String) : Except String PolicyTier :=
   else if isMeta then
     .ok .metaMod
   else if isZero then
-    if policy.legacyInjEqExempt.any (· == modStr) then
-      .ok .zeroLegacyInjEq
-    else
-      .ok .zeroStrict
+    .ok .zeroStrict
   else
     .ok .stdAxioms
 
 private def fmtAxioms (axioms : Array Lean.Name) : String :=
   String.intercalate ", " (axioms.toList.map (·.toString))
 
-/-! ## 1. Single-Pass Environment Sweep + Anti-Rot Ratchet + Declaration Contracts -/
+/-! ## 1. Single-Pass Environment Sweep + Declaration Contracts -/
 
 run_cmd do
   let env ← Lean.getEnv
   let modNames := env.header.moduleNames
   let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut modCounts : Lean.NameMap Nat := {}
-  let mut injEqPropextCounts : Lean.NameMap Nat := {}
   let mut seenMods : Lean.NameSet := {}
   let mut bad : Array String := #[]
   let mut tierStrict : Nat := 0
-  let mut tierLegacy : Nat := 0
   let mut tierQuar : Nat := 0
   let mut tierMeta : Nat := 0
   let mut tierStd : Nat := 0
@@ -230,16 +186,6 @@ run_cmd do
           tierStrict := tierStrict + 1
           unless axioms.isEmpty do
             bad := bad.push s!"Strict-#[] violation in {modName} ({n}): [{fmtAxioms axioms}]"
-        | .zeroLegacyInjEq =>
-          tierLegacy := tierLegacy + 1
-          if n.toString.endsWith ".injEq" then
-            if axioms.any (· != ``propext) then
-              bad := bad.push s!"Zero-axiom .injEq violation in {modName} ({n}): [{fmtAxioms axioms}]"
-            else if axioms.contains ``propext then
-              let c := (injEqPropextCounts.find? modName).getD 0
-              injEqPropextCounts := injEqPropextCounts.insert modName (c + 1)
-          else unless axioms.isEmpty do
-            bad := bad.push s!"Zero-axiom violation in {modName} ({n}): [{fmtAxioms axioms}]"
         | .metaMod =>
           tierMeta := tierMeta + 1
           if axioms.any (fun ax => !stdAxioms.contains ax) then
@@ -266,15 +212,6 @@ run_cmd do
     if (modCounts.find? m).getD 0 == 0 then
       bad := bad.push s!"Empty math module (0 declarations) in environment: {mStr}"
 
-  -- Anti-rot ratchet: every legacyInjEqExempt module must exist and emit >= 1 propext .injEq
-  for exStr in policy.legacyInjEqExempt do
-    let exName := exStr.toName
-    unless seenMods.contains exName do
-      bad := bad.push s!"legacyInjEqExempt module not imported in environment: {exStr}"
-    let c := (injEqPropextCounts.find? exName).getD 0
-    if c == 0 then
-      bad := bad.push s!"ANTI-ROT RATCHET: legacyInjEqExempt module '{exStr}' emitted 0 propext .injEq constants; remove it from legacyInjEqExempt!"
-
   -- Enforce quarantined modules are actually imported and audited
   for qStr in policy.quarantinedModules do
     unless seenMods.contains qStr.toName do
@@ -298,9 +235,9 @@ run_cmd do
     let joined := String.intercalate "\n" bad.toList
     throwError "Dao.Test.Axioms audit failed ({bad.size} issue(s)):\n{joined}"
 
-  Lean.logInfo m!"Dao.Test.Axioms sweep PASS: strictZero={tierStrict}, legacyInjEq={tierLegacy} ({policy.legacyInjEqExempt.size} exempt modules), quarantined={tierQuar}, meta={tierMeta}, stdAxioms={tierStd}, contracts={policy.declarationContracts.size}, modules={seenMods.toList.length}."
+  Lean.logInfo m!"Dao.Test.Axioms sweep PASS: strictZero={tierStrict}, legacyInjEq=0 (zero exemptions!), quarantined={tierQuar}, meta={tierMeta}, stdAxioms={tierStd}, contracts={policy.declarationContracts.size}, modules={seenMods.toList.length}."
 
-/-! ## 2. Structured `@[pillar]` / `@[refines]` Verification & Proof-Term Usage Audit -/
+/-! ## 2. Structured `@[pillar]` / `@[refines]` / `@[analogous_to]` Verification -/
 
 private partial def collectTransitiveDeps (env : Lean.Environment) (root : Lean.Name)
     (target : Lean.Name) : Bool := Id.run do
@@ -380,7 +317,7 @@ run_cmd do
   unless seenObs && seenCon do
     bad := bad.push "@[pillar] missing obstruction or construction role"
 
-  -- Refines checks: existence, no self-loops, acyclicity, and proof-term usage classification
+  -- Refines checks: existence, no self-loops, acyclicity, and STRICT proof-term dependency
   let mut adj : Lean.NameMap (Array Lean.Name) := {}
   let mut proofBacked : Nat := 0
   let mut unbacked : Nat := 0
@@ -397,6 +334,7 @@ run_cmd do
       proofBacked := proofBacked + 1
     else
       unbacked := unbacked + 1
+      bad := bad.push s!"@[refines] lacks proof-term dependency: {entry.declName} -> {entry.targetName} (use @[analogous_to] for conceptual analogies)"
 
   -- DFS acyclicity check on @[refines] graph
   let mut visiting : Lean.NameSet := {}

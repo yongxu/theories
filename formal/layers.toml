@@ -19,49 +19,6 @@ exclude_zero_axiom = ["Dao.Core.Meta"]
 # Tier-3 path-stable quarantine: strict #[] zero-axiom, excluded from default rank barrels
 # and DaoAlignment globs, imported only by DaoQuarantined / Dao.Test.Axioms.
 quarantined_modules = ["Dao.Alignment.OssCommitSplitBridge"]
-# Transitional flat zero-axiom domain list during Wave 1 (before Wave 2 sub-namespace moves).
-# Shrinks to [] once all zero-axiom domain modules live under zero_axiom_prefixes.
-zero_axiom_modules = [
-  "Dao.Alignment.CoAlignment",
-  "Dao.Alignment.BrakeReview",
-  "Dao.Alignment.TR2SplitBridge",
-  "Dao.Alignment.RealHarmSplitBridge",
-  "Dao.Alignment.CompoundingLockIn",
-  "Dao.Alignment.EndogenousLockIn",
-  "Dao.Alignment.MultiAgentCoSelection",
-  "Dao.Alignment.MultiSeasonRegen",
-  "Dao.Alignment.TimelyObservation",
-  "Dao.Alignment.Refinement",
-  "Dao.Alignment.GatedRuntime",
-  "Dao.Alignment.ShengshengSkeleton",
-  "Dao.Alignment.ShengshengDynamics",
-  "Dao.Alignment.ShengshengBoundary",
-  "Dao.Alignment.DecentralizedPersistence",
-  "Dao.Alignment.SovereignGovernance",
-  "Dao.Alignment.SovereignGovernanceExec",
-  "Dao.Alignment.VerdictKernel",
-  "Dao.Alignment.WasmCore",
-  "Dao.Alignment.ExtractorRefinement",
-  "Dao.Alignment.VerifiedVerdictWasmScalars",
-  "Dao.Alignment.VerifiedVerdictWasmCuts",
-  "Dao.Alignment.VerifiedVerdictWasm",
-  "Dao.Alignment.DistinctionGenesis",
-  "Dao.Alignment.FollowableHarmony",
-  "Dao.Alignment.UnitFormation",
-]
-# Inverted strict-zero default: strict #[] (zero .injEq exemption) applies to EVERY
-# zero-axiom module NOT listed here. Anti-rot ratchet in Axioms.lean fails if any entry
-# emits 0 propext-dependent .injEq constants.
-# Wave A: 50 -> 23; Wave 2A: 23 -> 6 (ALL Dao.Core.* closed); Wave 2B: 6 -> 5 (RelationalGenesis closed!).
-legacy_inj_eq_exempt = [
-  # 3 unpinned upper-rank (Stream 2C)
-  "Dao.Alignment.CompoundingLockIn",
-  "Dao.Alignment.MultiSeasonRegen",
-  "Dao.Alignment.Refinement",
-  # 2 PILOT-V2 Alignment (Stream 2C)
-  "Dao.Alignment.CoAlignment",
-  "Dao.Alignment.TR2SplitBridge",
-]
 optional_targets = []
 
 [policy.prefix_tiers]
@@ -85,9 +42,12 @@ optional_targets = []
 "Dao.Learning.Neural" = "spine"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "spine"
+"Dao.Alignment.Theory.StockUnitBridge" = "extension"
 "Dao.Alignment.Governance" = "spine"
 "Dao.Alignment.Runtime" = "spine"
 "Dao.Alignment.Evidence" = "extension"
+"Dao.Alignment.Quantitative" = "spine"
+"Dao.Alignment.Bridges" = "spine"
 "Dao.Alignment" = "spine"
 "Dao.Alignment.OssCommitSplitBridge" = "quarantined"
 
@@ -121,27 +81,27 @@ max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.ReflectiveAgency.threeCutValuationInvariance"
+name = "Dao.Alignment.Quantitative.ReflectiveAgency.threeCutValuationInvariance"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation"
+name = "Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutOcapPreservation"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe"
+name = "Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness"
+name = "Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect"
+name = "Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect"
 max_axioms = ["Classical.choice"]
 kind = "mathlib_classical_only"
 
@@ -231,7 +191,7 @@ max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports"
+name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports"
 max_axioms = []
 kind = "spine_api"
 

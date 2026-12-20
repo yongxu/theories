@@ -41,8 +41,6 @@ one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
 zero_axiom_prefixes = ["Dao.Core", "Dao.Alignment.Theory"]
 exclude_zero_axiom = ["Dao.Core.Meta"]
 quarantined_modules = ["Dao.Alignment.QuarMod"]
-zero_axiom_modules = []
-legacy_inj_eq_exempt = []
 optional_targets = []
 
 [policy.prefix_tiers]
@@ -167,8 +165,6 @@ private def policy : PolicySpec := {
   quarantinedModules := #[
     "Dao.Alignment.QuarMod"
   ]
-  zeroAxiomModules := #[]
-  legacyInjEqExempt := #[]
   declarationContracts := #[
     { name := `Dao.Core.Leaf.okThm, maxAxioms := #[] }
   ]
