@@ -281,7 +281,7 @@ class HistoryQueryRegressionTests(unittest.TestCase):
             for it in atlas["items"]
             if str(it.get("history_path") or "").startswith("history/pieces/")
         ]
-        self.assertEqual(len(linked), 67)
+        self.assertEqual(len(linked), 71)
 
         by_dir_domain: dict[str, set[str]] = {}
         for it in linked:
@@ -297,8 +297,8 @@ class HistoryQueryRegressionTests(unittest.TestCase):
 
     def test_bare_all_json_populates_piece_files(self) -> None:
         res = _run_json(["--all", "--limit", "10"])
-        self.assertEqual(res["atlas_total_matched"], 243)
-        self.assertEqual(res["piece_files_total_matched"], 637)
+        self.assertEqual(res["atlas_total_matched"], 247)
+        self.assertEqual(res["piece_files_total_matched"], 641)
         self.assertEqual(len(res["piece_files"]), 10)
         self.assertGreater(res["exploration_files_total_matched"], 0)
         self.assertGreater(res["branch_files_total_matched"], 0)
@@ -331,14 +331,14 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertNotIn("bogus3", stripped)
         self.assertIn("theorem realDecl", lines[5])
 
-        fq = _run_json(["--refs", "Dao.Core.FiniteLog.splitPassesBad", "--limit", "5"])
+        fq = _run_json(["--refs", "Dao.Core.Kernel.FiniteLog.splitPassesBad", "--limit", "5"])
         decls = fq["lean_declarations"]
         self.assertEqual(len(decls), 1)
-        self.assertEqual(decls[0]["path"], "formal/Dao/Core/FiniteLog.lean")
-        self.assertEqual(decls[0]["line"], 96)
+        self.assertEqual(decls[0]["path"], "formal/Dao/Core/Kernel/FiniteLog.lean")
+        self.assertEqual(decls[0]["line"], 95)
         self.assertEqual(decls[0]["kind"], "theorem")
         self.assertEqual(decls[0]["name"], "splitPassesBad")
-        self.assertEqual(decls[0]["full_name"], "Dao.Core.FiniteLog.splitPassesBad")
+        self.assertEqual(decls[0]["full_name"], "Dao.Core.Kernel.FiniteLog.splitPassesBad")
 
     def test_refs_normalizes_case_and_hyphen_aliases(self) -> None:
         upper = _run_json(["--refs", "DE-06", "--limit", "5"])

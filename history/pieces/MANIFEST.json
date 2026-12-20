@@ -6,11 +6,12 @@
     "archive/v1-final": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
     "refs/salvage/37papers-remediated-20261210": "add3cf57031f123d5ecee649e2e5015c8c825e55",
     "refs/salvage/coord/datong-future-1120": "945d7d1fbf45637c54d5e93e068a40435501787f",
-    "refs/salvage/yi-handoff/2026-12-13-before-panel": "6e6c22e2e4728caa128966fc9695f66b8622b2d4"
+    "refs/salvage/yi-handoff/2026-12-13-before-panel": "6e6c22e2e4728caa128966fc9695f66b8622b2d4",
+    "refs/salvage/formal-retired/20261220-lean-spine-refactor": "4f3fbe59a149a9286cca49e6e536cf504827ac50"
   },
   "summary": {
-    "unpacked_files": 637,
-    "unpacked_bytes": 31049188,
+    "unpacked_files": 641,
+    "unpacked_bytes": 31095171,
     "sanitized_files": 46,
     "excluded_files": 52,
     "by_domain": {
@@ -35,8 +36,8 @@
         "sanitized": 3
       },
       "foundations-and-logic": {
-        "files": 133,
-        "bytes": 11191469,
+        "files": 137,
+        "bytes": 11237452,
         "sanitized": 16
       },
       "language-and-codes": {
@@ -7788,6 +7789,62 @@
       "size_bytes": 5056,
       "sanitized": false,
       "sanitization_notes": []
+    },
+    {
+      "path": "history/pieces/formal-retired/2026-12/Basis.lean",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/formal-retired/20261220-lean-spine-refactor",
+      "source_commit": "4f3fbe59a149a9286cca49e6e536cf504827ac50",
+      "source_path": "formal/Dao/Core/Basis.lean",
+      "orig_blob_sha": "56d5446490cb6d7b7715d6d38028ee93fb118ad9",
+      "sanitized_sha256": "ab265bd0c2bca02a23b3b813081b10b90015e4edf569731118c5b681959ced10",
+      "size_bytes": 6916,
+      "sanitized": false,
+      "sanitization_notes": [
+        "RETIREMENT-RECORD header prepended; source bytes verbatim from refs/salvage/formal-retired/20261220-lean-spine-refactor."
+      ]
+    },
+    {
+      "path": "history/pieces/formal-retired/2026-12/BasisPullbacks.lean",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/formal-retired/20261220-lean-spine-refactor",
+      "source_commit": "4f3fbe59a149a9286cca49e6e536cf504827ac50",
+      "source_path": "formal/Dao/Alignment/BasisPullbacks.lean",
+      "orig_blob_sha": "40348a2062924e475d84e80e5150f9d441be29f4",
+      "sanitized_sha256": "60ac7b17074c8493d278142b657333b8f77a3556fd9fd07dd134ce97bc8eac79",
+      "size_bytes": 18499,
+      "sanitized": false,
+      "sanitization_notes": [
+        "RETIREMENT-RECORD header prepended; source bytes verbatim from refs/salvage/formal-retired/20261220-lean-spine-refactor."
+      ]
+    },
+    {
+      "path": "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/formal-retired/20261220-lean-spine-refactor",
+      "source_commit": "4f3fbe59a149a9286cca49e6e536cf504827ac50",
+      "source_path": "formal/Dao/Learning/RelationalGenesis.lean",
+      "orig_blob_sha": "38f38e4ac7f89cef814fa02b08d6247a768a30b6",
+      "sanitized_sha256": "73cd477c13d44e8279852f89d74c9ada5f1e99e43f83383c3d11b80853ad9b11",
+      "size_bytes": 4714,
+      "sanitized": false,
+      "sanitization_notes": [
+        "RETIREMENT-RECORD header prepended; source bytes verbatim from refs/salvage/formal-retired/20261220-lean-spine-refactor."
+      ]
+    },
+    {
+      "path": "history/pieces/formal-retired/2026-12/MechanisticVsBundles.lean",
+      "domain": "foundations-and-logic",
+      "source_ref": "refs/salvage/formal-retired/20261220-lean-spine-refactor",
+      "source_commit": "4f3fbe59a149a9286cca49e6e536cf504827ac50",
+      "source_path": "formal/Dao/Alignment/Mechanistic.lean",
+      "orig_blob_sha": "cb2f1a826aa1ee6e730ec31bd639163a730491c6",
+      "sanitized_sha256": "17ed3bca10355c56d404e7c95bf0ea20145b92bc678246b8c3d4ee062d58a6c0",
+      "size_bytes": 15854,
+      "sanitized": false,
+      "sanitization_notes": [
+        "RETIREMENT-RECORD header prepended; source bytes verbatim from refs/salvage/formal-retired/20261220-lean-spine-refactor."
+      ]
     }
   ],
   "excluded": [

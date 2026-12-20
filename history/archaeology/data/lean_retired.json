@@ -1,0 +1,187 @@
+{
+  "section": "lean_retired",
+  "generated_at": "2026-12-20",
+  "snapshot_commit": "4f3fbe59a1",
+  "summary": {
+    "total_items": 4
+  },
+  "items": [
+    {
+      "id": "RET-01",
+      "title": "Retired Dao.Core.Basis umbrella wrapper",
+      "era": "astra-era",
+      "date": "2026-12-20",
+      "domain": "formal-core",
+      "kind": "lean-module",
+      "grade": "C",
+      "action": "freeze_retire",
+      "location": "refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Core/Basis.lean",
+      "metrics": "1 file, 117 LOC, 0 active Core consumers",
+      "what_it_did": "Collected generating-basis definitions and re-exported 13 Core modules under a single umbrella.",
+      "value_verdict": "Retired after Gate 1 extraction into Core.Kernel.{Unfolding,Fixpoint} and Core.Dissipation.OrderedScale; zero unique proofs lost.",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "4f3fbe59a1",
+        "history/pieces/formal-retired/2026-12/Basis.lean"
+      ],
+      "former_path": "formal/Dao/Core/Basis.lean",
+      "retired_date": "2026-12-20",
+      "retired_reason": "Overclaiming umbrella pulling 13 Core modules with 0 Core consumers; superseded by direct imports of split Core.Kernel.* modules.",
+      "superseded_by": "formal/Dao/Core/Kernel/",
+      "extracted_witnesses": [
+        "Dao.Core.Kernel.Unfolding.enabledNotDeterminedByStepRel",
+        "Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState",
+        "Dao.Core.Kernel.Fixpoint.natLtLfpNonrecurrentWitness",
+        "Dao.Core.Dissipation.OrderedScale.boolOrScaleNotRightCancellative"
+      ],
+      "remaining_unique_ideas": "None (umbrella wrapper only; former splitAt helper returned a predicate kernel rather than a split witness).",
+      "history_path": "history/pieces/formal-retired/2026-12/Basis.lean",
+      "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Core/Basis.lean",
+      "keywords": [
+        "Basis",
+        "splitAt",
+        "umbrella",
+        "RET-01"
+      ]
+    },
+    {
+      "id": "RET-02",
+      "title": "Retired Dao.Alignment.BasisPullbacks independence draft",
+      "era": "astra-era",
+      "date": "2026-12-20",
+      "domain": "alignment",
+      "kind": "lean-module",
+      "grade": "B",
+      "action": "freeze_retire",
+      "location": "refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Alignment/BasisPullbacks.lean",
+      "metrics": "1 file, 316 LOC, 4 unique witnesses transplanted",
+      "what_it_did": "Attempted to prove basis independence via 6 finite pullback witnesses while pulling 13 Core modules.",
+      "value_verdict": "The 4 genuinely informative witnesses (enabledNotDeterminedByStepRel, gfpRejectsStepOutState, natLtLfpNonrecurrentWitness, boolOrScaleNotRightCancellative) were transplanted live into Core with #[] zero axioms before retirement.",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "4f3fbe59a1",
+        "history/pieces/formal-retired/2026-12/BasisPullbacks.lean"
+      ],
+      "former_path": "formal/Dao/Alignment/BasisPullbacks.lean",
+      "retired_date": "2026-12-20",
+      "retired_reason": "Pulled 13 Core modules with 0 Core consumers; 4/6 witnesses were not independence proofs and all unique witnesses were transplanted live.",
+      "superseded_by": "Dao.Core.Kernel.{Unfolding,Fixpoint}, Dao.Core.Dissipation.OrderedScale",
+      "extracted_witnesses": [
+        "Dao.Core.Kernel.Unfolding.enabledNotDeterminedByStepRel",
+        "Dao.Core.Kernel.Fixpoint.gfpRejectsStepOutState",
+        "Dao.Core.Kernel.Fixpoint.natLtLfpNonrecurrentWitness",
+        "Dao.Core.Dissipation.OrderedScale.boolOrScaleNotRightCancellative"
+      ],
+      "remaining_unique_ideas": "None (remaining 2 pullback examples are superseded by Core.Kernel.{Observation,HorizonAtlas}).",
+      "history_path": "history/pieces/formal-retired/2026-12/BasisPullbacks.lean",
+      "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Alignment/BasisPullbacks.lean",
+      "keywords": [
+        "BasisPullbacks",
+        "boolOrScale",
+        "gfpGeneratorWitness",
+        "lfpGeneratorWitness",
+        "processGeneratorWitness",
+        "RET-02"
+      ]
+    },
+    {
+      "id": "RET-03",
+      "title": "Retired relationalGenesisMasterTheorem 12-way bundle",
+      "era": "astra-era",
+      "date": "2026-12-20",
+      "domain": "learning-ml",
+      "kind": "lean-module",
+      "grade": "C",
+      "action": "freeze_retire",
+      "location": "refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
+      "metrics": "1 spliced theorem (12 conjuncts, 0 unique proofs)",
+      "what_it_did": "Glued 10 atomic RelationalGenesis theorems into a single 12-way conjunction with dummy 0/1 parameters.",
+      "value_verdict": "Pure redundant bundle; all 10 atomic theorems remain live-compiled in Dao.Learning.Discrete.RelationalGenesis.",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "4f3fbe59a1",
+        "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean"
+      ],
+      "former_path": "formal/Dao/Learning/RelationalGenesis.lean#relationalGenesisMasterTheorem",
+      "retired_date": "2026-12-20",
+      "retired_reason": "Overclaiming 12-way spliced conjunction with dummy parameters; every conjunct already lives atomically above it.",
+      "superseded_by": "Dao.Learning.Discrete.RelationalGenesis",
+      "extracted_witnesses": [
+        "Dao.Learning.Discrete.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
+        "Dao.Learning.Discrete.RelationalGenesis.unboundedResidualExplosionWall",
+        "Dao.Learning.Discrete.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
+        "Dao.Learning.Discrete.RelationalGenesis.singleHeadCrossedObstructionVsMultihead",
+        "Dao.Learning.Discrete.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
+        "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression",
+        "Dao.Learning.Discrete.RelationalGenesis.entangledSubstrateSurgeryDilemma",
+        "Dao.Learning.Discrete.RelationalGenesis.anchoredCouplingSurvivesVsUnanchoredStripped",
+        "Dao.Learning.Discrete.RelationalGenesis.finiteTrainingPrefixNeverCertifies",
+        "Dao.Learning.Discrete.RelationalGenesis.relationalGenesisNotEntailsOrientation"
+      ],
+      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems).",
+      "history_path": "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean",
+      "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
+      "keywords": [
+        "relationalGenesisMasterTheorem",
+        "RelationalGenesis",
+        "master",
+        "RET-03"
+      ]
+    },
+    {
+      "id": "RET-04",
+      "title": "Retired Mechanistic 6 'Vs' spliced compat bundles",
+      "era": "astra-era",
+      "date": "2026-12-20",
+      "domain": "alignment",
+      "kind": "lean-module",
+      "grade": "B",
+      "action": "freeze_retire",
+      "location": "refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Alignment/Mechanistic.lean",
+      "metrics": "6 spliced bundles retired; iclOneSlotHijack extracted live",
+      "what_it_did": "Bundled unrelated continuous vectors, discrete toys, and write graphs into 6 'Vs' theorems.",
+      "value_verdict": "Unique conjunct 3 of shallowContextRefusalVsRevivalAndIclHijack was extracted live as iclOneSlotHijack before retiring all 6 bundles.",
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "4f3fbe59a1",
+        "history/pieces/formal-retired/2026-12/MechanisticVsBundles.lean"
+      ],
+      "former_path": "formal/Dao/Alignment/Mechanistic.lean (6 'Vs' compat bundles)",
+      "retired_date": "2026-12-20",
+      "retired_reason": "Spliced conjunctions gluing unrelated hypotheses; all atomic mechanisms remain live in Dao.Alignment.Bridges.Mechanistic.",
+      "superseded_by": "Dao.Alignment.Bridges.Mechanistic",
+      "extracted_witnesses": [
+        "Dao.Alignment.Bridges.Mechanistic.iclOneSlotHijack",
+        "Dao.Alignment.Bridges.Mechanistic.entangledSurgeryContinuousPareto",
+        "Dao.Alignment.Bridges.Mechanistic.loraRankOneBilinearPerturbation",
+        "Dao.Alignment.Bridges.Mechanistic.dormantConjunctiveGateBacklash",
+        "Dao.Alignment.Bridges.Mechanistic.nonScalarBarrierVetoCore",
+        "Dao.Alignment.Bridges.Mechanistic.attentionMixtureWald"
+      ],
+      "remaining_unique_ideas": "None (all unique proofs live atomically in Dao.Alignment.Bridges.Mechanistic).",
+      "history_path": "history/pieces/formal-retired/2026-12/MechanisticVsBundles.lean",
+      "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Alignment/Mechanistic.lean",
+      "keywords": [
+        "MechanisticVsBundles",
+        "entangledSurgeryParetoVsAnchoredAirGap",
+        "shallowContextRefusalVsRevivalAndIclHijack",
+        "capacityCareCliffAndSharedLatentInvariance",
+        "loraRankOneConjunctiveAblationBacklash",
+        "nonConvexRlhfProxySwampingVsBarrierVeto",
+        "continuousAttentionCrowdingVsReservedHarmSlot",
+        "iclOneSlotHijack",
+        "RET-04"
+      ]
+    }
+  ]
+}

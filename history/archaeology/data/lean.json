@@ -22,7 +22,8 @@
       "lean_post_v1": 62,
       "experiments": 0,
       "subsystems": 0,
-      "dead_ends": 0
+      "dead_ends": 0,
+      "lean_retired": 0
     },
     "by_era": {
       "pre-repo": 0,
@@ -180,6 +181,12 @@
         "D": 0
       },
       "dead_ends": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "lean_retired": {
         "A": 0,
         "B": 0,
         "C": 0,

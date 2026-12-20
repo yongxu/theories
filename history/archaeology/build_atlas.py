@@ -89,6 +89,7 @@ ASSET_SOURCES: tuple[tuple[str, str], ...] = (
     ("experiments", "experiments.json"),
     ("subsystems", "subsystems.json"),
     ("dead_ends", "dead_ends.json"),
+    ("lean_retired", "lean_retired.json"),
 )
 
 # Optional per-card freshness fields (red-card / historical verdict status overlay).
@@ -809,6 +810,44 @@ def validate_asset_section(
                 errors.append(f"{ctx} ({id_label}): history_path not found on disk: '{explicit_hp}'")
             else:
                 explicit_hp_clean = explicit_hp.strip().rstrip("/")
+
+        if section_name == "lean_retired":
+            hp_val = explicit_hp_clean
+            if not hp_val:
+                errors.append(f"{ctx} ({id_label}): lean_retired requires explicit 'history_path'")
+            else:
+                hp_file = repo_root / hp_val
+                manifest_file = repo_root / "history" / "pieces" / "MANIFEST.json"
+                if hp_file.is_file() and manifest_file.is_file():
+                    try:
+                        mdata = json.loads(manifest_file.read_text(encoding="utf-8"))
+                        by_path = {e.get("path"): e for e in mdata.get("files", []) if isinstance(e, dict)}
+                        mentry = by_path.get(hp_val)
+                        if mentry is None:
+                            errors.append(f"{ctx} ({id_label}): '{hp_val}' missing from history/pieces/MANIFEST.json")
+                        else:
+                            actual_sha = hashlib.sha256(hp_file.read_bytes()).hexdigest()
+                            if actual_sha != mentry.get("sanitized_sha256"):
+                                errors.append(f"{ctx} ({id_label}): SHA-256 mismatch vs MANIFEST.json for '{hp_val}'")
+                    except Exception as exc:
+                        errors.append(f"{ctx} ({id_label}): failed to verify MANIFEST.json: {exc}")
+            ext_wits = item.get("extracted_witnesses")
+            if not isinstance(ext_wits, list) or not ext_wits:
+                errors.append(f"{ctx} ({id_label}): lean_retired requires non-empty 'extracted_witnesses' list")
+            else:
+                for w in ext_wits:
+                    if not isinstance(w, str) or "." not in w:
+                        errors.append(f"{ctx} ({id_label}): invalid extracted_witnesses entry: {w!r}")
+                        continue
+                    parts = w.split(".")
+                    mod_parts, decl_name = parts[:-1], parts[-1]
+                    lean_path = repo_root / "formal" / (Path(*mod_parts).with_suffix(".lean"))
+                    if not lean_path.is_file():
+                        errors.append(f"{ctx} ({id_label}): extracted_witnesses module missing: {lean_path.relative_to(repo_root).as_posix()}")
+                    else:
+                        txt = lean_path.read_text(encoding="utf-8", errors="replace")
+                        if not re.search(rf"\b(?:theorem|def|lemma|abbrev|inductive|structure)\s+{re.escape(decl_name)}\b", txt):
+                            errors.append(f"{ctx} ({id_label}): extracted_witnesses decl '{decl_name}' not found in {lean_path.relative_to(repo_root).as_posix()}")
 
         enriched = dict(item)
         enriched["lenses"] = clean_lenses
@@ -2188,7 +2227,8 @@ footer.page-foot {
     lean_post_v1: "切仓后 Lean",
     experiments: "实验族",
     subsystems: "子系统与抢救",
-    dead_ends: "红牌死胡同"
+    dead_ends: "红牌死胡同",
+    lean_retired: "退场归档 Lean"
   };
 
   const ERA_ORDER = ["pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era"];
@@ -3469,6 +3509,7 @@ def run_self_test() -> int:
                     "evidence": ["branch:fork/k0-mock"],
                 }
             ],
+            "lean_retired": [],
         }
 
         for sec, fname in ASSET_SOURCES:

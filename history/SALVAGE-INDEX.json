@@ -3,20 +3,20 @@
   "generated_date": "2026-12-16",
   "base_main_sha": "8059cf03df",
   "summary": {
-    "total_refs": 1355,
+    "total_refs": 1356,
     "unique_only_refs": 651,
-    "in_main_or_v1_refs": 704,
+    "in_main_or_v1_refs": 705,
     "reachability": {
       "both": 696,
-      "main": 8,
+      "main": 9,
       "unique": 651
     },
     "types": {
       "blob": 4,
-      "commit": 1351
+      "commit": 1352
     },
     "blob_refs": 4,
-    "commit_refs": 1351,
+    "commit_refs": 1352,
     "families": {
       "named-historical": 748,
       "branches": 123,
@@ -110,7 +110,8 @@
       "way2": 1,
       "yi-handoff": 1,
       "za": 1,
-      "zb": 1
+      "zb": 1,
+      "formal-retired": 1
     }
   },
   "refs": [
@@ -15018,6 +15019,17 @@
       "family": "named-historical",
       "subject": "ZH: the 中华本 restructured and rewritten in one vocabulary. Naming pass: 120 classical names added (28 cross-cutting ones by a three-lens panel and a judge, the rest by group with an adversarial verifier), 104 concepts mapped onto existing names, 115 plain wordings fixed; 446 names, 240 of the 246 quoted ones witnessed in pre-Qin texts. Whole-book review of the 406 經 (consistency, standing, order) turned into a checked plan: 48 moves so every 條 rests on earlier ones, 30 duplicates deleted with their references redirected, 17 central laws added (MoveFormation, counterfactual is the course, the eight premises independent, a part's merge kept by the rest, OB1 and others), 4 篇 retitled; 393 條. Each part rewritten in the names and reviewed (383 exact edits); book.py keeps 條 references symbolic through the renumbering; verify_zh passes (1,228 quotations, 5,120 declarations, 682 record links, 135 对照 lines)",
       "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/zh-rebase-trial"
+    },
+    {
+      "ref": "refs/salvage/formal-retired/20261220-lean-spine-refactor",
+      "short_ref": "formal-retired/20261220-lean-spine-refactor",
+      "object": "4f3fbe59a149a9286cca49e6e536cf504827ac50",
+      "type": "commit",
+      "date": "2026-12-20",
+      "reachability": "main",
+      "family": "formal-retired",
+      "subject": "Pre-refactor snapshot for Tier-4 retired formal items (RET-01..RET-04)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/formal-retired/20261220-lean-spine-refactor"
     }
   ]
 }

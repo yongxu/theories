@@ -240,6 +240,10 @@ def _item_match_rank(
         "status_note",
         "resolved_by",
         "revision_note",
+        "former_path",
+        "superseded_by",
+        "extracted_witnesses",
+        "keywords",
     )
     if any(_has(str(item.get(f) or "").lower(), terms) for f in other_fields):
         return 4
