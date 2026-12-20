@@ -41,7 +41,7 @@ EXPECTED_CASES: tuple[tuple[str, str, bool, bool, str], ...] = (
         "formal_empirical_bridge",
         True,
         False,
-        "formal/Dao/Alignment/TR2SplitBridge.lean",
+        "formal/Dao/Alignment/Evidence/TR2SplitBridge.lean",
     ),
     (
         "PRW-02",
@@ -62,14 +62,14 @@ EXPECTED_CASES: tuple[tuple[str, str, bool, bool, str], ...] = (
         "lean_anchor_review",
         True,
         False,
-        "formal/Dao/Core/CrossModelTransfer.lean",
+        "formal/Dao/Core/Communication/CrossModelTransfer.lean",
     ),
     (
         "PRW-05",
         "lean_anchor_review",
         False,
         True,
-        "formal/Dao/Alignment/SovereignGovernance.lean",
+        "formal/Dao/Alignment/Governance/GovState.lean",
     ),
 )
 
