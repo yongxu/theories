@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import tomllib
+from itertools import zip_longest
 from pathlib import Path
 
 WAVE_SEGMENT_RE = re.compile(
@@ -383,10 +384,6 @@ def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[li
     return find_module_cycle(core_adj)
 
 
-POLICY_ARRAY_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*#\[(.*?)\]\s*$", re.S | re.M)
-CONTRACT_ENTRY_RE = re.compile(
-    r"\{\s*name\s*:=\s*`([A-Za-z0-9_.']+)\s*,\s*maxAxioms\s*:=\s*#\[(.*?)\]\s*\}"
-)
 BARREL_BY_RANK: dict[int, str] = {
     0: "Dao.Core",
     1: "Dao.Analysis",
@@ -395,34 +392,83 @@ BARREL_BY_RANK: dict[int, str] = {
 }
 
 
-def parse_policy_spec(axioms_path: Path, errors: list[str]) -> dict[str, object] | None:
+def render_policy_spec(layers: dict) -> str:
+    """Render the body between the POLICY_SPEC markers, in layers.toml order."""
+    def names(values: list[str], field: str) -> list[str]:
+        # Only interpolate plain dotted names into Lean strings and name literals.
+        if not isinstance(values, list) or any(
+            not isinstance(v, str) or not re.fullmatch(r"[^\W\d][\w']*(?:\.[^\W\d][\w']*)*", v)
+            for v in values
+        ):
+            raise ValueError(f"expected a list of Lean names in {field}")
+        if len(set(values)) != len(values):
+            raise ValueError(f"duplicate name in {field}")
+        return values
+
+    def array(field: str, rows: list[str]) -> str:
+        body = ",\n".join("    " + row for row in rows)
+        return f"  {field} := #[\n{body}\n  ]" if rows else f"  {field} := #[]"
+
+    if "policy" not in layers:
+        raise ValueError("missing [policy] table")
+    policy = layers["policy"]
+    if not isinstance(policy, dict):
+        raise ValueError("expected a [policy] table")
+    lines = ["private def policy : PolicySpec := {"]
+    for lean_key, toml_key in (
+        ("zeroAxiomPrefixes", "zero_axiom_prefixes"),
+        ("excludeZeroAxiom", "exclude_zero_axiom"),
+        ("quarantinedModules", "quarantined_modules"),
+    ):
+        values = names(policy.get(toml_key, []), toml_key)
+        lines.append(array(lean_key, [f'"{v}"' for v in values]))
+
+    contracts = layers.get("declaration_contracts", [])
+    if not isinstance(contracts, list) or not all(isinstance(c, dict) for c in contracts):
+        raise ValueError("expected [[declaration_contracts]] tables")
+    if any("name" not in c for c in contracts):
+        raise ValueError("missing name in [[declaration_contracts]]")
+    names([c["name"] for c in contracts], "declaration_contracts")
+    rows = []
+    for contract in contracts:
+        name = contract["name"]
+        axioms = names(contract.get("max_axioms", []), f"{name}.max_axioms")
+        quoted = ", ".join("``" + ax for ax in axioms)
+        rows.append(f"{{ name := `{name}, maxAxioms := #[{quoted}] }}")
+    lines.append(array("declarationContracts", rows))
+    return "\n".join([*lines, "}"]) + "\n"
+
+
+def check_policy_spec(axioms_path: Path, expected: str, errors: list[str]) -> None:
+    path = "formal/Dao/Test/Axioms.lean"
     if not axioms_path.is_file():
-        errors.append("formal/Dao/Test/Axioms.lean:1: missing Axioms.lean")
-        return None
+        errors.append(f"{path}:1: missing Axioms.lean")
+        return
+
     text = axioms_path.read_text(encoding="utf-8", errors="replace")
-    start_marker = "-- BEGIN POLICY_SPEC"
-    end_marker = "-- END POLICY_SPEC"
-    i0 = text.find(start_marker)
-    i1 = text.find(end_marker)
-    if i0 < 0 or i1 < 0 or i1 <= i0:
-        errors.append("formal/Dao/Test/Axioms.lean:1: missing BEGIN/END POLICY_SPEC block")
-        return None
-    block = text[i0:i1]
-    parsed: dict[str, object] = {}
-    for m in POLICY_ARRAY_RE.finditer(block):
-        key = m.group(1)
-        body = m.group(2)
-        if key == "declarationContracts":
-            contracts: dict[str, tuple[str, ...]] = {}
-            for cm in CONTRACT_ENTRY_RE.finditer(body):
-                cname = cm.group(1)
-                raw_ax = cm.group(2)
-                axs = tuple(sorted(re.findall(r"`+([A-Za-z0-9_.']+)", raw_ax)))
-                contracts[cname] = axs
-            parsed[key] = contracts
-        else:
-            parsed[key] = set(re.findall(r'"([^"]+)"', body))
-    return parsed
+    lines = text.split("\n")
+    begin = [i for i, line in enumerate(lines) if re.match(r"\s*-- BEGIN POLICY_SPEC\b", line)]
+    end = [i for i, line in enumerate(lines) if re.match(r"\s*-- END POLICY_SPEC\b", line)]
+    if len(begin) != 1 or len(end) != 1 or begin[0] >= end[0]:
+        errors.append(f"{path}:1: missing or ambiguous BEGIN/END POLICY_SPEC block")
+        return
+
+    start = begin[0] + 1
+    # An exact copy inside an enclosing block comment or string is still inert.
+    if scrub_lean_comments_and_strings(text).split("\n")[start] != expected.split("\n", 1)[0]:
+        errors.append(f"{path}:{start + 1}: expected active PolicySpec definition")
+        return
+    field = "PolicySpec"
+    pairs = zip_longest(expected.splitlines(), lines[start:end[0]])
+    for lineno, (want, got) in enumerate(pairs, start=start + 1):
+        if want and want.endswith((" := #[", " := #[]")):
+            field = "PolicySpec." + want.split()[0]
+        if want != got:
+            errors.append(
+                f"{path}:{lineno}: {field} drifts from layers.toml "
+                "(run check_architecture.py --print-policy for the expected block)"
+            )
+            return
 
 
 def _glob_matches_mod(glob: str, mod_name: str) -> bool:
@@ -456,56 +502,6 @@ def check_parity_and_barrels(
         )
     zero_modules = set(policy.get("zero_axiom_modules", []))
     optional_targets = set(policy.get("optional_targets", []))
-    toml_contracts: dict[str, tuple[str, ...]] = {}
-    for c in layers.get("declaration_contracts", []):
-        cname = str(c["name"])
-        toml_contracts[cname] = tuple(sorted(str(a) for a in c.get("max_axioms", [])))
-
-    # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
-    axioms_path = formal_dir / "Dao" / "Test" / "Axioms.lean"
-    spec = parse_policy_spec(axioms_path, errors)
-    if spec is not None:
-        field_map = [
-            ("zeroAxiomPrefixes", zero_prefixes, "zero_axiom_prefixes"),
-            ("excludeZeroAxiom", exclude_zero, "exclude_zero_axiom"),
-            ("quarantinedModules", quarantined, "quarantined_modules"),
-        ]
-        for lean_key, toml_set, toml_key in field_map:
-            lean_set = spec.get(lean_key)
-            if not isinstance(lean_set, set):
-                errors.append(
-                    f"formal/Dao/Test/Axioms.lean:1: PolicySpec missing field '{lean_key}'"
-                )
-            elif lean_set != toml_set:
-                only_lean = sorted(lean_set - toml_set)
-                only_toml = sorted(toml_set - lean_set)
-                errors.append(
-                    f"formal/Dao/Test/Axioms.lean:1: PolicySpec.{lean_key} drifts from "
-                    f"layers.toml [policy].{toml_key} (only_in_axioms={only_lean}, "
-                    f"only_in_layers={only_toml})"
-                )
-        for retired_key in ("zeroAxiomModules", "legacyInjEqExempt"):
-            if retired_key in spec:
-                errors.append(
-                    f"formal/Dao/Test/Axioms.lean:1: retired transitional PolicySpec field '{retired_key}' must be removed"
-                )
-        lean_contracts = spec.get("declarationContracts")
-        if not isinstance(lean_contracts, dict):
-            errors.append(
-                "formal/Dao/Test/Axioms.lean:1: PolicySpec missing 'declarationContracts'"
-            )
-        elif lean_contracts != toml_contracts:
-            only_lean_c = sorted(set(lean_contracts) - set(toml_contracts))
-            only_toml_c = sorted(set(toml_contracts) - set(lean_contracts))
-            mismatched = sorted(
-                k for k in set(lean_contracts) & set(toml_contracts)
-                if lean_contracts[k] != toml_contracts[k]
-            )
-            errors.append(
-                "formal/Dao/Test/Axioms.lean:1: PolicySpec.declarationContracts drifts from "
-                f"layers.toml (only_in_axioms={only_lean_c}, only_in_layers={only_toml_c}, "
-                f"max_axioms_mismatch={mismatched})"
-            )
 
     # Parity check 2: formal/layers.toml <-> formal/core-isolated/lakefile.toml
     core_iso_path = formal_dir / "core-isolated" / "lakefile.toml"
@@ -645,8 +641,17 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
     if not layers_path.exists():
         return ["formal/layers.toml:1: missing layers.toml"]
 
-    with layers_path.open("rb") as f:
-        layers = tomllib.load(f)
+    # Legacy fixtures have neither Axioms.lean nor declaration contracts.
+    # Validate before ranks or the index consume these same TOML fields.
+    axioms_path = formal_dir / "Dao/Test/Axioms.lean"
+    expected_policy = None
+    try:
+        with layers_path.open("rb") as f:
+            layers = tomllib.load(f)
+        if "policy" in layers or "declaration_contracts" in layers or axioms_path.exists():
+            expected_policy = render_policy_spec(layers)
+    except (OSError, ValueError) as exc:
+        return [f"formal/layers.toml:1: {exc}"]
 
     meta = layers.get("meta", {})
     phase = int(meta.get("phase", 1))
@@ -954,11 +959,13 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
 
     # 5. 3-way config parity (layers.toml <-> core-isolated <-> Axioms.lean <-> lakefile.toml)
     #    + disk-to-barrel lock
-    if "policy" in layers:
+    if expected_policy is not None:
+        # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
+        check_policy_spec(axioms_path, expected_policy, errors)
         check_parity_and_barrels(repo_root, formal_dir, layers, all_adj, disk_rank_mods, errors)
 
     # 6. Auto-generated formal/INDEX.md freshness lock
-    if check_index and "policy" in layers:
+    if check_index and expected_policy is not None:
         scripts_dir = Path(__file__).resolve().parent
         if str(scripts_dir) not in sys.path:
             sys.path.insert(0, str(scripts_dir))
@@ -984,7 +991,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--skip-index", action="store_true", help="skip formal/INDEX.md freshness check")
+    parser.add_argument(
+        "--print-policy", action="store_true",
+        help="print the Lean body between POLICY_SPEC markers and exit",
+    )
     args = parser.parse_args(argv)
+    if args.print_policy:
+        try:
+            with (args.root / "formal/layers.toml").open("rb") as f:
+                print(render_policy_spec(tomllib.load(f)), end="")
+        except (OSError, ValueError) as exc:
+            print(f"formal/layers.toml:1: {exc}", file=sys.stderr)
+            return 1
+        return 0
     errors = check_repo(args.root.resolve(), check_index=not args.skip_index)
     if errors:
         for err in errors:

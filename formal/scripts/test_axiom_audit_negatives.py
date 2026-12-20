@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated 9-case negative-fixture suite for Dao.Test.Axioms & check_architecture.py.
+"""Isolated negative-fixture suite for Dao.Test.Axioms & check_architecture.py.
 
 Never mutates active `formal/Dao/`. Uses temporary directories and `formal/lakew env lean`
 on tiny Init-only fixtures (safe under `python3 -B -O`, zero bare `assert` statements).
@@ -330,6 +330,105 @@ run_cmd checkFixture "_stdin" false #[( `NoSuchTheorem, #[] )]
         errs = arch.check_repo(self.root, check_index=False)
         self.assertTrue(any("PolicySpec.zeroAxiomPrefixes drifts" in e for e in errs), errs)
         self.assertTrue(any("DaoZeroAxiomDomains.roots drifts" in e for e in errs), errs)
+
+    def test_policy_commented_or_duplicated_entries_fail(self) -> None:
+        path = self.root / "formal/Dao/Test/Axioms.lean"
+        source = path.read_text(encoding="utf-8")
+        contract = "{ name := `Dao.Core.Leaf.okThm, maxAxioms := #[] }"
+        prefix = '"Dao.Core",'
+        for entry, replacement, field in (
+            (contract, "-- " + contract, "declarationContracts"),
+            (contract, "/- /- disabled -/ " + contract + " -/", "declarationContracts"),
+            (contract, contract + ",\n    " + contract, "declarationContracts"),
+            (prefix, "-- " + prefix, "zeroAxiomPrefixes"),
+            (prefix, prefix + "\n    " + prefix, "zeroAxiomPrefixes"),
+            ('"Dao.Core.Meta"', '-- "Dao.Core.Meta"', "excludeZeroAxiom"),
+            ('"Dao.Alignment.QuarMod"', '-- "Dao.Alignment.QuarMod"', "quarantinedModules"),
+        ):
+            with self.subTest(replacement=replacement):
+                path.write_text(source.replace(entry, replacement), encoding="utf-8")
+                errs = arch.check_repo(self.root, check_index=False)
+                self.assertTrue(any(f"PolicySpec.{field} drifts" in e for e in errs), errs)
+
+    def test_policy_inactive_or_ambiguous_block_fails(self) -> None:
+        path = self.root / "formal/Dao/Test/Axioms.lean"
+        source = path.read_text(encoding="utf-8")
+        begin, end = "-- BEGIN POLICY_SPEC", "-- END POLICY_SPEC"
+        commented = source.replace(begin, "/-\n" + begin).replace(end, end + "\n-/")
+        for edit, diagnostic in (
+            (commented, "active PolicySpec"),
+            (begin + "\n" + source, "ambiguous BEGIN/END"),
+            (source + "  " + end + "\n", "ambiguous BEGIN/END"),
+        ):
+            with self.subTest(diagnostic=diagnostic):
+                path.write_text(edit, encoding="utf-8")
+                errs = arch.check_repo(self.root, check_index=False)
+                self.assertTrue(any(diagnostic in e for e in errs), errs)
+
+    def test_policy_duplicate_toml_names_fail(self) -> None:
+        path = self.root / "formal/layers.toml"
+        source = path.read_text(encoding="utf-8")
+        for edit, field in (
+            (source.replace('["Dao.Core",', '["Dao.Core", "Dao.Core",'), "zero_axiom_prefixes"),
+            (source + '\n[[declaration_contracts]]\nname = "Dao.Core.Leaf.okThm"\n', "declaration_contracts"),
+            (source.replace("max_axioms = []", 'max_axioms = ["propext", "propext"]'), "max_axioms"),
+        ):
+            with self.subTest(field=field):
+                path.write_text(edit, encoding="utf-8")
+                errs = arch.check_repo(self.root, check_index=False)
+                self.assertTrue(any("duplicate" in e and field in e for e in errs), errs)
+
+    def test_policy_required_if_lean_or_contracts_remain(self) -> None:
+        layers = self.root / "formal/layers.toml"
+        renamed = layers.read_text(encoding="utf-8").replace("[policy", "[renamed")
+        renamed += '\n[[declaration_contracts]]\nname = "Dao.Core.Leaf.okThm"\n'
+        legacy = renamed.replace("[[declaration_contracts]]", "[[old_contracts]]")
+        axioms = self.root / "formal/Dao/Test/Axioms.lean"
+        axioms.write_text(
+            axioms.read_text(encoding="utf-8").replace("{ name :=", "-- { name :="),
+            encoding="utf-8",
+        )
+        for lean in (True, False):
+            if not lean:
+                axioms.unlink()
+            for contracts in (True, False):
+                with self.subTest(lean=lean, contracts=contracts):
+                    layers.write_text(renamed if contracts else legacy, encoding="utf-8")
+                    expected = ["formal/layers.toml:1: missing [policy] table"] if lean or contracts else []
+                    self.assertEqual(arch.check_repo(self.root), expected)
+
+    def test_policy_malformed_tables_diagnosed_before_index_or_print(self) -> None:
+        for source, field in (
+            ("policy = false", "[policy]"),
+            ("[[policy]]", "[policy]"),
+            ("[policy]\nzero_axiom_prefixes = 7", "zero_axiom_prefixes"),
+            ("[policy]\n[declaration_contracts]", "declaration_contracts"),
+            ("[policy]\n[[declaration_contracts]]\nmax_axioms = []", "missing name in [[declaration_contracts]]"),
+        ):
+            with self.subTest(source=source):
+                (self.root / "formal/layers.toml").write_text(source, encoding="utf-8")
+                errors = arch.check_repo(self.root)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(field, errors[0])
+                with contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    self.assertEqual(arch.main(["--root", str(self.root), "--print-policy"]), 1)
+                self.assertEqual(stderr.getvalue().strip(), errors[0])
+
+    def test_policy_print_uses_toml_and_leaves_lean_untouched(self) -> None:
+        path = self.root / "formal/Dao/Test/Axioms.lean"
+        source = path.read_text(encoding="utf-8")
+        body = source.split("-- BEGIN POLICY_SPEC\n")[1].split("-- END POLICY_SPEC")[0]
+        layers = self.root / "formal/layers.toml"
+        layers.write_text(
+            layers.read_text(encoding="utf-8").replace("max_axioms = []", 'max_axioms = ["Classical.choice"]'),
+            encoding="utf-8",
+        )
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("PolicySpec.declarationContracts drifts" in e for e in errs), errs)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(arch.main(["--root", str(self.root), "--print-policy"]), 0)
+        self.assertEqual(output.getvalue(), body.replace("#[]", "#[``Classical.choice]"))
+        self.assertEqual(path.read_text(encoding="utf-8"), source)
 
     # 8. legacyInjEqExempt anti-rot ratchet AND stale audit manifest both fail.
     def test_08_legacy_ratchet_and_stale_manifest_fail(self) -> None:
