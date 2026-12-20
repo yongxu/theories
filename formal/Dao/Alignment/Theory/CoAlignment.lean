@@ -9,8 +9,10 @@ import Dao.Core.Dissipation.ReservePool
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
 
+set_option genInjectivity false
+
 /-!
-# Substrate-Agnostic Co-Alignment Architecture (`Dao.Alignment.CoAlignment`)
+# Substrate-Agnostic Co-Alignment Architecture (`Dao.Alignment.Theory.CoAlignment`)
 
 Zero-axiom core co-alignment theory (`Init` + `Dao.Core.*` only, zero `Mathlib`, zero
 `Dao.Analysis`, zero `Dao.Learning`, zero `deriving Repr`, zero `Classical.propDecidable`).
@@ -24,7 +26,7 @@ Establishes the structural unification required across `Refinement`, `Reflective
    `fiveSeamPullbackAndNonRedundancy`, `singleSeamFailureBreaksGlobalKernel`);
 4. Sunset-bounded constitutional emergency brake (`ConstitutionalBrakeState`,
    `constitutionalBrakeProcess`, `constitutionalBrakePreservation`; scope boundaries
-   proved in `Dao.Alignment.BrakeReview`);
+   proved in `Dao.Alignment.Theory.BrakeReview`);
 5. Non-scalar open-locus veto and no-silent-upgrade refinement (`TriVerdict`, `TradeoffState`,
    `VetoSpec`, `VetoDecision`, `VetoPolicyState`, `vetoOrder`, `tradeVetoSpec`,
    `vetoOpenStepPolicy`, `vetoOpenProcess`, `VetoPolicySafeGuard`, `vetoOpenTargets`,
@@ -34,7 +36,7 @@ Establishes the structural unification required across `Refinement`, `Reflective
    `coAlignmentNotEntailsUnrestricted`).
 -/
 
-namespace Dao.Alignment.CoAlignment
+namespace Dao.Alignment.Theory.CoAlignment
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -389,7 +391,7 @@ theorem fiveSeamPullbackAndNonRedundancy :
 /-- Governance actions on the sunset-bounded constitutional emergency brake.
 Note: `invokeBrake` resets `quorumVotes` to `0` and no action in this 4-action transition
 system increments `quorumVotes`, so under any positive `quorumThreshold`, `quorumRevoke` is
-unreachable after invocation (proved in `Dao.Alignment.BrakeReview.noQuorumAfterInvocation`). -/
+unreachable after invocation (proved in `Dao.Alignment.Theory.BrakeReview.noQuorumAfterInvocation`). -/
 inductive BrakeAction where
   | invokeBrake : BrakeAction
   | tick : BrakeAction
@@ -414,7 +416,7 @@ structure ConstitutionalBrakeState where
 Once `.invokeBrake` fires, `quorumVotes` is zeroed and never incremented by any transition
 in this process; release after a positive-threshold invocation occurs solely via `.tick`
 countdown to zero, and repeated `.invokeBrake` remains admissible without a fairness or
-re-invocation bound (see `Dao.Alignment.BrakeReview`). -/
+re-invocation bound (see `Dao.Alignment.Theory.BrakeReview`). -/
 def constitutionalBrakeProcess : Process ConstitutionalBrakeState BrakeAction where
   step s a t :=
     match a with
@@ -587,7 +589,7 @@ or `max 1 ticksRemaining` `.tick` steps when `brakeActive = true`, since `brakeS
 active state with `ticksRemaining = 0` that releases in 1 `.tick` step as constructed in
 `brakeCanSunsetReachZero`).
 
-Exact scope boundaries (proved in `Dao.Alignment.BrakeReview`):
+Exact scope boundaries (proved in `Dao.Alignment.Theory.BrakeReview`):
 - Does **not** establish positive-threshold affected-party revocation after `.invokeBrake`
   (`quorumVotes` is zeroed on invocation and never incremented, so `.quorumRevoke` is
   unreachable for `0 < quorumThreshold` and release occurs solely via `.tick` sunset expiry);
@@ -823,4 +825,4 @@ theorem coAlignmentNotEntailsUnrestricted
     ¬ law d v :=
   ind.notEntails entails fails
 
-end Dao.Alignment.CoAlignment
+end Dao.Alignment.Theory.CoAlignment

@@ -14,15 +14,16 @@ import Dao.Analysis.Decision.Blackwell
 import Dao.Analysis.Decision.SequentialDetection
 import Dao.Analysis.Decision.GameEquilibrium
 import Dao.Analysis.Decision.BeliefSynthesis
-import Dao.Alignment.CoAlignment
-import Dao.Alignment.DecentralizedPersistence
+import Dao.Alignment.Theory.CoAlignment
+import Dao.Alignment.Theory.DecentralizedCompat
+import Dao.Alignment.Theory.DecentralizedCellWitnesses
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Substrate-Agnostic Co-Governance & Mechanism Design (`Dao.Alignment.CoGovernance`)
+# Substrate-Agnostic Co-Governance & Mechanism Design (`Dao.Alignment.Quantitative.CoGovernance`)
 
-Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
+Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.Theory.CoAlignment`.
 
 1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
    refining `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
@@ -47,7 +48,7 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
    and `DynamicStateRectCompat` for arbitrary action types without bundling `PolicyInPerm`.
 -/
 
-namespace Dao.Alignment.CoGovernance
+namespace Dao.Alignment.Quantitative.CoGovernance
 
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
@@ -59,7 +60,7 @@ open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Decision.SequentialDetection
 open Dao.Analysis.Decision.GameEquilibrium
 open Dao.Analysis.Decision.BeliefSynthesis
-open Dao.Alignment.CoAlignment
+open Dao.Alignment.Theory.CoAlignment
 
 /-! ## 1. Private-Monitoring Fiber-Split Wall -/
 
@@ -176,7 +177,7 @@ P1 ⇄ P4, refines `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):*
 sound for `IsCollusiveDist`, endogenous genesis on the public-coarsening stage breaks
 `SealingConstraint` and separates `collusiveJointDist` from `honestJointDist` — the private
 relational probe *is* the opened monitoring dimension. -/
-@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness]
+@[pillar P4 construction, analogous_to Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness]
 theorem privateMonitoringOpensEndogenousDimension (probe : FinDist (Bool × Bool) → Bool)
     (probeSound : ∀ μ, probe μ = true ↔ IsCollusiveDist μ) :
     ¬ SealingConstraint
@@ -403,13 +404,13 @@ noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
    (`¬ WriteClosure G aiPolicyWrite keyAnchor`) with `constitutionalBrakeProcess` preserving
    `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as an
    independent conjunct from item 1; does not wire shares into `quorumVotes`, and
-   `Dao.Alignment.BrakeReview` proves positive-threshold `.quorumRevoke` is unreachable after
+   `Dao.Alignment.Theory.BrakeReview` proves positive-threshold `.quorumRevoke` is unreachable after
    `.invokeBrake`).
 3. **`验 ⊭` and `独 ⊭` Co-Governance Boundaries:** Sound finite-log prefix monitors pass
    colluding trajectories matching good prefixes (`soundPrefixMonitorPassesBad`), and
    `ParamIndep` governance laws cannot entail unrestricted substrate targets (`ParamIndep.notEntails`). -/
 @[pillar P2 construction]
-theorem ucThresholdRevocationAndCoGovBoundaries
+theorem linearShareReconstructionThreshold
     (secret slope x₁ x₂ : ℝ) (hDistinct : x₁ ≠ x₂) (hNonZero : x₁ ≠ 0)
     {V : Type} (G : WriteGraph V) {keyAnchor : V} {aiPolicyWrite : V → Prop}
     (cut : AirGapCut G aiPolicyWrite keyAnchor)
@@ -531,7 +532,7 @@ theorem wellMixedCostlyPunisherCollapse
 
 /-- **Boundary isolation and individual payoffs under assortative matching**
 (`assortativeAirGapSelfDefenseBootstrap`, P2 construction,
-refines `Dao.Alignment.CoAlignment.constitutionalBrakePreservation`).
+refines `Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation`).
 The cut and the comparisons have separate premises. No population update
 or claim about the probability of reaching a target share follows here.
 
@@ -542,7 +543,7 @@ or claim about the probability of reaching a target share follows here.
 3. At general shares, G earns more than C under the stated inequality.
    The simpler sufficient test uses `p.cVer < (p.r / 2) * (p.b - p.cCoop)`
    together with either `xC ≤ xG` or `xC ≤ p.r / 2`. -/
-@[pillar P2 construction, refines Dao.Alignment.CoAlignment.constitutionalBrakePreservation]
+@[pillar P2 construction, refines Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation]
 theorem assortativeAirGapSelfDefenseBootstrap
     (p : AssortativeAirGapParams)
     (_hcVer : 0 ≤ p.cVer) (heEscrow : 0 ≤ p.eEscrow) (hLossDef : 0 < p.lossDef)
@@ -1006,7 +1007,8 @@ end Punishment
 section ClassicalDynamicRect
 
 open Dao.Core.Kernel.Handoff (Range)
-open Dao.Alignment.DecentralizedPersistence
+open Dao.Alignment.Theory.DecentralizedCompat
+open Dao.Alignment.Theory.DecentralizedCellWitnesses
 
 /-- Explicit `Classical.choice` selector instantiating `DecentralizedPersistence.ChoiceSelector`
 for arbitrary index and action types (`[propext, Classical.choice, Quot.sound]`). -/
@@ -1031,4 +1033,8 @@ theorem classicalPointwiseNonemptyIffDynamicStateRect.{u, w, v, y, z}
 
 end ClassicalDynamicRect
 
-end Dao.Alignment.CoGovernance
+
+-- [COMPAT ALIAS] Retained for downstream refs; use `linearShareReconstructionThreshold`.
+abbrev ucThresholdRevocationAndCoGovBoundaries := @linearShareReconstructionThreshold
+
+end Dao.Alignment.Quantitative.CoGovernance

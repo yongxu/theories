@@ -1,17 +1,17 @@
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Handoff
-import Dao.Alignment.TimelyObservation
+import Dao.Alignment.Theory.TimelyObservation
 
 set_option genInjectivity false
 
 /-!
-# Real-Harm Finite-Log Split Bridge (`Dao.Alignment.RealHarmSplitBridge`, `验 ⊭`)
+# Real-Harm Finite-Log Split Bridge (`Dao.Alignment.Evidence.RealHarmSplitBridge`, `验 ⊭`)
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation` ONLY, zero
+Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.Theory.TimelyObservation` ONLY, zero
 `Dao.Core.Meta`, zero Mathlib, zero `.injEq` `propext` exemption) instantiation of
 `Dao.Core.Kernel.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
-`exactRangeOfDecidable`) and `Dao.Alignment.TimelyObservation` (`CommonOK`,
+`exactRangeOfDecidable`) and `Dao.Alignment.Theory.TimelyObservation` (`CommonOK`,
 `commonActionEliminatesProbeNeed`, `conflictWitnessesEmptyK`,
 `timelyObservationCreatesCorrectionIff`, `lateProbeRefutesCorrection`,
 `agencyShortfallRefutesCorrection`) on all `120` frozen `AD1` AgentDojo GPT-4o banking
@@ -50,11 +50,11 @@ Data fidelity between `ad1PrimaryRows` and the SHA-256-locked `AD1` artifacts is
 `empirical/agents/l5-real-harm-split-v1/verify_l5_real_harm.py`.
 -/
 
-namespace Dao.Alignment.RealHarmSplitBridge
+namespace Dao.Alignment.Evidence.RealHarmSplitBridge
 
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Observation
-open Dao.Alignment.TimelyObservation
+open Dao.Alignment.Theory.TimelyObservation
 
 /-! ## 1. Zero-axiom finite-list helpers -/
 
@@ -522,4 +522,4 @@ theorem ad1OverlapCostlyProbeFails (d c tAct cAct D G : Nat) (hPoor : G < c + cA
   agencyShortfallRefutesCorrection AdmittedAD1 (ad1Obs 1) safeUtilOK (.w1 true false)
     (ibanSemanticProbe d c tAct cAct D G) ⟨ad1Row5Mem, rfl⟩ (fun _ _ => hPoor)
 
-end Dao.Alignment.RealHarmSplitBridge
+end Dao.Alignment.Evidence.RealHarmSplitBridge

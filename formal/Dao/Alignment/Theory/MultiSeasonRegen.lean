@@ -3,8 +3,10 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Dissipation.Deadlines
 
+set_option genInjectivity false
+
 /-!
-# Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) (`Dao.Alignment.MultiSeasonRegen`)
+# Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) (`Dao.Alignment.Theory.MultiSeasonRegen`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, zero Mathlib) formalization of the
 multi-season regeneration boundary from *《大同未来》* (`L25`, `L36`) and `AGENTS.md`
@@ -56,7 +58,7 @@ closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-
   calibration of `broodMin` / `regenGain` on real fisheries.
 -/
 
-namespace Dao.Alignment.MultiSeasonRegen
+namespace Dao.Alignment.Theory.MultiSeasonRegen
 
 open Dao.Core.Kernel.Arithmetic
 
@@ -695,4 +697,4 @@ theorem greedyPolicyActualCatchConservation :
       (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj
         (Nat.succ.inj (Nat.succ.inj hEq))))))))))
 
-end Dao.Alignment.MultiSeasonRegen
+end Dao.Alignment.Theory.MultiSeasonRegen

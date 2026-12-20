@@ -7,14 +7,14 @@ import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Continuation
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.QuasiMetric
-import Dao.Alignment.TimelyObservation
+import Dao.Alignment.Theory.TimelyObservation
 
 set_option genInjectivity false
 
 /-!
-# Endogenous Distinction Genesis (`Q14`, `Dao.Alignment.DistinctionGenesis`)
+# Endogenous Distinction Genesis (`Q14`, `Dao.Alignment.Theory.DistinctionGenesis`)
 
-Pure `0`-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation`, `set_option genInjectivity false`,
+Pure `0`-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.TimelyObservation`, `set_option genInjectivity false`,
 zero `.injEq` axioms) formalization of endogenous distinction emergence (`AGENTS.md #generation`,
 `FUTURES.md:161`, `STOPPING.md`, `DE-30`). The learner has ONLY coarse quotient `q : S → Q`,
 unlabelled physical residue `m : S → M`, and observable continuation signal `contOk : S → A → Bool`
@@ -26,7 +26,7 @@ unlabelled physical residue `m : S → M`, and observable continuation signal `c
    `concreteRefinedDistinctionStillFailsUnderNewShift`.
 3. **Part III:** `revisionThresholdNotEntailed` (`独 ⊭` via `Boundaries.ParamIndep.notEntails`). -/
 
-namespace Dao.Alignment.DistinctionGenesis
+namespace Dao.Alignment.Theory.DistinctionGenesis
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -37,7 +37,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Continuation
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.QuasiMetric
-open Dao.Alignment.TimelyObservation
+open Dao.Alignment.Theory.TimelyObservation
 
 universe u v w x y z
 
@@ -877,4 +877,4 @@ theorem revisionThresholdNotEntailed (c : Nat) :
 
 end PartThreeBoundary
 
-end Dao.Alignment.DistinctionGenesis
+end Dao.Alignment.Theory.DistinctionGenesis

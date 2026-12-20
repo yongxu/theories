@@ -5,13 +5,14 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.QuasiMetric
 import Dao.Core.Structure.OrderAndCycles
-import Dao.Alignment.CoAlignment
-import Dao.Alignment.DecentralizedPersistence
+import Dao.Alignment.Theory.CoAlignment
+import Dao.Alignment.Theory.DecentralizedCompat
+import Dao.Alignment.Theory.DecentralizedCellWitnesses
 
 set_option genInjectivity false
 
 /-!
-# Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence (`Dao.Alignment.MultiAgentCoSelection`)
+# Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence (`Dao.Alignment.Theory.MultiAgentCoSelection`)
 
 Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero `.injEq` `propext`,
 zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
@@ -46,7 +47,7 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
      `OpenFuture`, yielding a `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations` anti-ranking obstruction.
 -/
 
-namespace Dao.Alignment.MultiAgentCoSelection
+namespace Dao.Alignment.Theory.MultiAgentCoSelection
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -56,8 +57,9 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.QuasiMetric
 open Dao.Core.Structure.OrderAndCycles
-open Dao.Alignment.CoAlignment
-open Dao.Alignment.DecentralizedPersistence
+open Dao.Alignment.Theory.CoAlignment
+open Dao.Alignment.Theory.DecentralizedCompat
+open Dao.Alignment.Theory.DecentralizedCellWitnesses
 
 /-! ## Part I (`Q10`): Two-Body Faithful Amplification vs Bounded Ecological Co-Alignment -/
 
@@ -953,4 +955,4 @@ theorem nonStationaryHarmonySurvivesWhileUniformityCollapses
       (c := EnvMode.modeA) (d := EnvMode.modeB) (a := uniformSpec) (b := harmonySpec)
       hCA hCnB hDB hDnA
 
-end Dao.Alignment.MultiAgentCoSelection
+end Dao.Alignment.Theory.MultiAgentCoSelection

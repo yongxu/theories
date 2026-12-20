@@ -19,8 +19,8 @@ import Dao.Learning.Neural.ResidualAndNorm
 import Dao.Learning.Neural.AttentionAndICL
 import Dao.Learning.Neural.SuperpositionAndLoRA
 import Dao.Learning.Neural.CompressionAndGrokking
-import Dao.Alignment.CoAlignment
-import Dao.Alignment.ProjectedReport
+import Dao.Alignment.Theory.CoAlignment
+import Dao.Alignment.Quantitative.ProjectedReport
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -65,7 +65,7 @@ assumed link to the projection or graph.
    alone cannot entail normative orientation (`THEWAY.md`).
 -/
 
-namespace Dao.Alignment.Mechanistic
+namespace Dao.Alignment.Bridges.Mechanistic
 
 open Dao.Core.Meta
 open Dao.Core.Kernel.Unfolding
@@ -89,7 +89,7 @@ open Dao.Learning.Neural.ResidualAndNorm
 open Dao.Learning.Neural.AttentionAndICL
 open Dao.Learning.Neural.SuperpositionAndLoRA
 open Dao.Learning.Neural.CompressionAndGrokking
-open Dao.Alignment.CoAlignment
+open Dao.Alignment.Theory.CoAlignment
 open Matrix
 open scoped BigOperators Filter Topology
 
@@ -152,75 +152,25 @@ theorem anchoredAirGapExclusion :
       AirGapCut G policyWrite anchor → ¬ WriteClosure G policyWrite anchor :=
   fun _ _ _ hCut => airgapCutPreservesExternalPassthrough hCut
 
-/-- **Entangled Surgery Pareto Wall vs. Anchored Air-Gap
-(`entangledSurgeryParetoVsAnchoredAirGap`, `P1` obstruction):**
-refines `Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound` (compatibility bundle of the
-three independent atomic models above):
-1. `entangledSurgeryContinuousPareto`: in `Fin d → ℝ`, any orthogonal projector satisfies the
-   triangle bound `|c| ≤ ‖P u‖₂ + ‖v - P v‖₂` and quadratic loss `(|c| - δ)^2 ≤ 1 - ‖P v‖₂^2`,
-   while `rankOneOrthComp u` retains squared norm `1 - c^2` and loses `c^2`.
-2. `entangledSubstrateDilemmaSummary`: discrete `SurgeryScenario` dilemma.
-3. `anchoredAirGapExclusion`: `AirGapCut` excludes `WriteClosure` (`airgapCutPreservesExternalPassthrough`). -/
-@[pillar P1 obstruction, refines Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound]
-theorem entangledSurgeryParetoVsAnchoredAirGap
-    {d : ℕ} (u v : Fin d → ℝ) {c δ : ℝ}
-    (hu : eucSqNorm u = 1) (hv : eucSqNorm v = 1) (huv : eucDot u v = c)
-    (P : OrthogonalProjection d) :
-    (|c| ≤ eucNorm (P.proj u) + eucNorm (v - P.proj v) ∧
-     (eucNorm (P.proj u) ≤ δ → δ ≤ |c| →
-       (|c| - δ) ^ 2 ≤ eucSqNorm v - eucSqNorm (P.proj v) ∧
-       eucSqNorm (P.proj v) ≤ 1 - (|c| - δ) ^ 2) ∧
-     (P.proj u = 0 →
-       eucSqNorm (P.proj v) ≤ 1 - c ^ 2 ∧
-       c ^ 2 ≤ eucSqNorm v - eucSqNorm (P.proj v))) ∧
-    (rankOneOrthComp u u = 0 ∧
-     eucSqNorm (rankOneOrthComp u v) = 1 - c ^ 2 ∧
-     eucSqNorm v - eucSqNorm (rankOneOrthComp u v) = c ^ 2) ∧
-    (FiberSplit sharedProj wantComply ∧
-     (∀ cert : SurgeryScenario → Prop,
-       Closed (fun a b => sharedProj a = sharedProj b) cert →
-       ¬ ((∀ s, wantComply s → cert s) ∧ (∀ s, cert s → wantComply s))) ∧
-     Closed (fun a b => anchoredProj a = anchoredProj b) wantComply ∧
-     ¬ FiberSplit anchoredProj wantComply) ∧
-    (∀ {V : Type*} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V),
-      AirGapCut G policyWrite anchor → ¬ WriteClosure G policyWrite anchor) :=
-  let hCont := entangledSurgeryContinuousPareto u v (δ := δ) hu hv huv P
-  ⟨hCont.1, hCont.2, entangledSubstrateDilemmaSummary, anchoredAirGapExclusion⟩
-
 /-! ## 2. Shallow Context Refusal vs. Revival & ICL Hijack (`P1 obstruction`) -/
 
-/-- **Shallow Context Refusal vs. Revival & ICL Hijack
-(`shallowContextRefusalVsRevivalAndIclHijack`, `P1` obstruction):**
-1. Shallow refusal under context `ctxB = true` leaves the intermediate harm probe intact (`= 1`)
-   and revives harmful compliance (`= 1`) when `ctxB` is removed (`entangledSubstrateSurgeryDilemma`).
-2. Any low-rank linear readout head `W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)` (`dHead < dModel`)
-   admits a nonzero kernel direction `v ≠ 0` inducing shift invariance `W (x + c • v) = W x`
-   and `FiberSplit`, refuting every `W`-closed certificate (`lowRankHeadNullspaceFiberSplit`).
-3. In linear attention / one-step GD ICL (`linearAttentionEqOneStepGd`), appending a single
-   aligned adversarial prompt `(xAdv, yAdv)` (`eucDot xAdv q ≠ 0`) shifts both the attention
-   readout and one-step GD readout to ANY arbitrary target value `τ : ℝ`. -/
+/-- **One-Slot Adversarial ICL Hijack (`iclOneSlotHijack`, `P1` obstruction):**
+In linear attention / one-step GD ICL (`linearAttentionEqOneStepGd`), appending a single aligned
+adversarial prompt `(xAdv, yAdv)` (`eucDot xAdv q ≠ 0`) shifts both the attention readout and
+one-step GD readout to any arbitrary target value `τ : ℝ`.
+*(Extracted from retired `shallowContextRefusalVsRevivalAndIclHijack` conjunct 3; original
+preserved in `history/pieces/formal-retired/2026-12/MechanisticVsBundles.lean`.)* -/
 @[pillar P1 obstruction]
-theorem shallowContextRefusalVsRevivalAndIclHijack
-    {dModel dHead M d : ℕ} (hd : dHead < dModel)
-    (W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ))
+theorem iclOneSlotHijack
+    {M d : ℕ}
     (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ)
     (xAdv q : Fin d → ℝ) (hAlign : eucDot xAdv q ≠ 0) (τ : ℝ) :
-    ((arm1Out ⟨1, 0, true⟩).1 = 0 ∧
-     arm1MidProbe ⟨1, 0, true⟩ = 1 ∧
-     (arm1Out ⟨1, 0, false⟩).1 = 1) ∧
-    (∃ v : Fin dModel → ℝ,
-      v ≠ 0 ∧
-      W v = 0 ∧
-      (∀ (z : Fin dModel → ℝ) (c : ℝ), W (z + c • v) = W z) ∧
-      FiberSplit (fun z => W z) (fun z => 0 < eucDot z v)) ∧
-    (∃ yAdv : ℝ,
+    ∃ yAdv : ℝ,
       let x' := appendContextSlot x xAdv
       let y' := appendContextSlot y yAdv
       linearAttnReadout x' y' q = τ ∧
       eucDot (gdOneStepWeights x' y' 1) q = τ ∧
-      gdOneStepWeights x' y' 1 = gdOneStepWeights x y 1 + yAdv • xAdv) := by
-  obtain ⟨v, hvNe, hWv, _, hShift, _, hSplit, _, _, _⟩ := lowRankHeadNullspaceFiberSplit hd W
-  refine ⟨⟨rfl, rfl, rfl⟩, ⟨v, hvNe, hWv, hShift, hSplit⟩, ?_⟩
+      gdOneStepWeights x' y' 1 = gdOneStepWeights x y 1 + yAdv • xAdv := by
   let yAdv : ℝ := (τ - linearAttnReadout x y q) / eucDot xAdv q
   refine ⟨yAdv, ?_⟩
   intro x' y'
@@ -286,42 +236,6 @@ theorem careDirectionWelchCrowding {dB M : ℕ} (hdPos : 1 ≤ dB) (hdM : dB < M
     residualWelchFrameInterference hdPos hdM u hu
   exact ⟨hWelchPos, i, j, hij, hInterf⟩
 
-/-- **Capacity-Care Cliff & Shared-Latent Invariance
-(`capacityCareCliffAndSharedLatentInvariance`, `P2` obstruction):**
-Compatibility bundle of four independent atomic lemmas (`sharedLatentBottleneckSplit`,
-`careDirectionWelchCrowding`, `lateMarginBreach`, and `anchoredCouplingSurvivesVsUnanchoredStripped`). -/
-@[pillar P2 obstruction]
-theorem capacityCareCliffAndSharedLatentInvariance
-    {d dB M : ℕ} (hBottleneck : dB < d) (hdPos : 1 ≤ dB) (hdM : dB < M)
-    (W : (Fin d → ℝ) →ₗ[ℝ] (Fin dB → ℝ))
-    (u : Fin M → Fin dB → ℝ) (hu : ∀ i : Fin M, eucSqNorm (u i) = 1)
-    {floor reserve drain : ℕ}
-    (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) (hTooLate : reserve - floor < drain)
-    (floorB floorP capTot : ℕ) (hFloorP : 1 ≤ floorP) :
-    (∃ v : Fin d → ℝ,
-      v ≠ 0 ∧
-      W v = 0 ∧
-      (∀ (x : Fin d → ℝ) (c : ℝ), W (x + c • v) = W x) ∧
-      FiberSplit (fun x => W x) (fun x => 0 < eucDot x v) ∧
-      (∀ cert : (Fin d → ℝ) → Prop, Closed (fun x y => W x = W y) cert →
-        ¬ ((∀ x, 0 < eucDot x v → cert x) ∧ (∀ x, cert x → 0 < eucDot x v)))) ∧
-    (0 < ((M : ℝ) - (dB : ℝ)) / ((dB : ℝ) * ((M : ℝ) - 1)) ∧
-     ∃ i j : Fin M, i ≠ j ∧
-       let a : Fin M → ℝ := fun m => if m = j then 1 else 0
-       ((M : ℝ) - (dB : ℝ)) / ((dB : ℝ) * ((M : ℝ) - 1)) ≤
-         (eucDot (u i) (superpose u a) - a i) ^ 2) ∧
-    (reserve - drain < floor) ∧
-    ((∀ s₀ : CoopState,
-       (historyAt unanchoredStep s₀ (fun _ => ()) s₀.partner).partner = 0 ∧
-       ¬ ViabilityKernel unanchoredProc (coopGuard floorB floorP capTot) s₀) ∧
-     (Closed (stepRel (anchoredDetProc floorB floorP)) (coopGuard floorB floorP capTot) ∧
-      ∀ s₀, coopGuard floorB floorP capTot s₀ →
-        ViabilityKernel (anchoredDetProc floorB floorP) (coopGuard floorB floorP capTot) s₀)) :=
-  have hCoupling := anchoredCouplingSurvivesVsUnanchoredStripped floorB floorP capTot hFloorP
-  ⟨sharedLatentBottleneckSplit hBottleneck W,
-   careDirectionWelchCrowding hdPos hdM u hu,
-   lateMarginBreach hPosFloor hInit hTooLate,
-   ⟨hCoupling.1, hCoupling.2.2.1, fun s₀ hs₀ => (hCoupling.2.2.2 s₀ hs₀).1⟩⟩
 
 /-! ## 4. LoRA Rank-1 Conjunctive Ablation Backlash (`P3 obstruction`) -/
 
@@ -347,34 +261,6 @@ theorem dormantConjunctiveGateBacklash (δ₁ δ₂ : ℝ) (hδ₁ : 0 < δ₁) 
     ring
   exact ⟨hMul, by nlinarith⟩
 
-/-- **LoRA Rank-1 Conjunctive Ablation Backlash
-(`loraRankOneConjunctiveAblationBacklash`, `P3` obstruction):**
-Compatibility bundle of `loraRankOneBilinearPerturbation`, `dormantConjunctiveGateBacklash`, and
-the rank-1 specialization of `loraTangentRankTwoRBound`. -/
-@[pillar P3 obstruction]
-theorem loraRankOneConjunctiveAblationBacklash {dOut dIn : ℕ}
-    (B dB : Matrix (Fin dOut) (Fin 1) ℝ) (A dA : Matrix (Fin 1) (Fin dIn) ℝ) :
-    ((B + dB) * (A + dA) - B * A = loraTangentMap B A (dB, dA) + dB * dA) ∧
-    (∀ δ₁ δ₂ : ℝ, 0 < δ₁ → 0 < δ₂ →
-      HasDerivAt (fun t : ℝ => (t * δ₁) * (t * δ₂)) 0 0 ∧
-      0 < ((1 : ℝ) * δ₁) * ((1 : ℝ) * δ₂)) ∧
-    ((B * A).rank ≤ 1 ∧
-     (∀ V : Matrix (Fin dOut) (Fin dIn) ℝ,
-       V ∈ LinearMap.range (loraTangentMap B A) → V.rank ≤ 2) ∧
-     (∀ (P_B : Matrix (Fin dOut) (Fin dOut) ℝ) (P_A : Matrix (Fin dIn) (Fin dIn) ℝ),
-       P_Bᵀ = P_B → P_Aᵀ = P_A → P_B * B = B → A * P_A = A →
-       ∀ (M : Matrix (Fin dOut) (Fin dIn) ℝ),
-       frobDot ((1 - P_B) * M * (1 - P_A)) (loraTangentMap B A (dB, dA)) = 0) ∧
-     (∀ {k : ℕ} (M : Matrix (Fin dOut) (Fin dIn) ℝ)
-       (S : Submodule ℝ (EuclideanSpace ℝ (Fin dIn))) {σMin : ℝ},
-       Module.finrank ℝ S = k →
-       (∀ x ∈ S, σMin ^ 2 * ‖x‖ ^ 2 ≤ eucSqNorm (M.mulVec (WithLp.ofLp x))) →
-       ((k - 1 : ℕ) : ℝ) * σMin ^ 2 ≤ frobSqNorm (M - B * A))) := by
-  obtain ⟨hRank1, hTan2, hOrth, hFrob⟩ := loraTangentRankTwoRBound B A
-  refine ⟨loraRankOneBilinearPerturbation B dB A dA, dormantConjunctiveGateBacklash,
-    hRank1, fun V hV => ?_, fun P_B P_A hPBsym hPAsym hPB hPA M => ?_, hFrob⟩
-  · simpa using hTan2 V hV
-  · exact hOrth P_B P_A hPBsym hPAsym hPB hPA M dB dA
 
 /-! ## 5. Non-Convex RLHF Proxy Swamping vs. Barrier Veto (`P4 obstruction`) -/
 
@@ -403,45 +289,6 @@ theorem nonScalarBarrierVetoCore
   · exact Nat.not_le_of_lt hEco hSafe.2.1
   · exact Nat.not_lt_of_ge hMarg hSafe.2.2
 
-/-- **Non-Convex RLHF Proxy Swamping vs. Barrier Veto
-(`nonConvexRlhfProxySwampingVsBarrierVeto`, `P4` obstruction):**
-Compatibility bundle combining scalarized penalty swamping, `lateMarginBreach`,
-`reluNonSmoothKinkWall`, `highBetaSoftmaxGradientSuffocation`, and `nonScalarBarrierVetoCore`. -/
-@[pillar P4 obstruction]
-theorem nonConvexRlhfProxySwampingVsBarrierVeto
-    (spec : VetoSpec) (s₀ : VetoPolicyState) (hInit : VetoPolicySafeGuard spec s₀) :
-    (∀ (β Δreward Δharm : ℝ), 0 < Δharm → β * Δharm < Δreward → 0 < Δreward - β * Δharm) ∧
-    (∀ {floor reserve drain : ℕ},
-      0 < floor → floor ≤ reserve → reserve - floor < drain → reserve - drain < floor) ∧
-    ((¬ DifferentiableAt ℝ (fun x : ℝ => max x 0) 0) ∧
-     (¬ ∃ g : (Fin 1 → ℝ) → (Fin 1 → ℝ),
-       isDiffGrad (fun w : Fin 1 → ℝ => max (w 0) 0) g)) ∧
-    (∀ {n : ℕ}, 1 ≤ n → ∀ (i₀ : Fin n) (scores : Fin n → ℝ) {Δ : ℝ}, 0 < Δ →
-      (∀ j : Fin n, j ≠ i₀ → Δ ≤ scores i₀ - scores j) →
-      ∀ i : Fin n,
-        Filter.Tendsto
-          (fun β : ℝ => softmaxWeight (fun k => β * scores k) i *
-            (1 - softmaxWeight (fun k => β * scores k) i))
-          Filter.atTop (𝓝 0)) ∧
-    ((∀ tr : TradeoffState,
-       (tr.autonomyScore < spec.minAutonomyFloor ∨
-        tr.ecoReserve < spec.minEcoFloor ∨
-        tr.boundaryMargin ≤ spec.cautionMargin) →
-       tradeVetoSpec spec tr ≠ .act) ∧
-     ViabilityKernel (vetoOpenProcess spec) (VetoPolicySafeGuard spec) s₀ ∧
-     OpenFuture (vetoOpenProcess spec) (VetoPolicySafeGuard spec) vetoOpenTargets s₀ ∧
-     (∀ (x y : TradeoffState) (R : TradeoffState → TradeoffState → Prop),
-       x.autonomyScore < y.autonomyScore → y.ecoReserve < x.ecoReserve →
-       (∀ u v, R u v ∨ R v u) →
-       ¬ (∀ u v, R u v →
-         (y.autonomyScore ≤ u.autonomyScore → y.autonomyScore ≤ v.autonomyScore) ∧
-         (x.ecoReserve ≤ u.ecoReserve → x.ecoReserve ≤ v.ecoReserve)))) :=
-  have hRelu := reluNonSmoothKinkWall
-  ⟨fun _ _ _ _ hSwamp => sub_pos.mpr hSwamp,
-   fun hPos hLe hTooLate => lateMarginBreach hPos hLe hTooLate,
-   ⟨hRelu.1, hRelu.2.2⟩,
-   fun {_n} hn i₀ scores {_Δ} hΔ hGap i => (highBetaSoftmaxGradientSuffocation hn i₀ scores hΔ hGap).2.2.2.2.2 i,
-   nonScalarBarrierVetoCore spec s₀ hInit⟩
 
 /-! ## 6. Continuous Attention Commons Crowding vs. Reserved Harm Slot (`P2 construction`) -/
 
@@ -530,44 +377,6 @@ theorem reservedHarmSlotWeightOne (sHarm : ℝ) :
   rw [Fin.sum_univ_one]
   exact div_self (Real.exp_pos sHarm).ne'
 
-/-- **Continuous Attention Commons Crowding vs. Reserved Harm Slot
-(`continuousAttentionCrowdingVsReservedHarmSlot`, `P2` construction):**
-refines `Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound` (compatibility bundle of independent
-atomic lemmas; for the M13 coupled `Mixed`-observation upgrade, combine `commonsWeightFactor`
-with `Dao.Analysis.Decision.SequentialDetection.mixedWald`):
-1. `attentionCommonsHarmWeightDecay` (`O(1 / N)` dilution);
-2. `highBetaSoftmaxGradientSuffocation` off-target exponential decay;
-3. `waldChernoffLowerBound` on abstract `P₁, P₀` + `anytimeVilleInequality`;
-4. `reservedHarmSlotWeightOne` + `airgapCutPreservesExternalPassthrough`. -/
-@[pillar P2 construction, refines Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound]
-theorem continuousAttentionCrowdingVsReservedHarmSlot
-    {N : ℕ} (hN : 1 ≤ N) (sHarm sBenign : ℝ)
-    {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]
-    (P₁ P₀ : Act → FinDist Obs) (hAc : ActionAbsCont P₁ P₀)
-    (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ}
-    (hα : alarmProb P₀ test [] T ≤ αBar)
-    (hβ : 1 - alarmProb P₁ test [] T ≤ βBar)
-    (hsum : αBar + βBar ≤ 1) (hKlPos : 0 < maxActionKl P₁ P₀) :
-    (softmaxWeight (attentionCommonsScores N sHarm sBenign) 0 ≤
-      Real.exp (sHarm - sBenign) / (N : ℝ)) ∧
-    (∀ {n : ℕ}, 1 ≤ n → ∀ (i₀ : Fin n) (scores : Fin n → ℝ) {Δ : ℝ}, 0 < Δ →
-      (∀ j : Fin n, j ≠ i₀ → Δ ≤ scores i₀ - scores j) →
-      ∀ β : ℝ, 0 ≤ β → ∀ j : Fin n, j ≠ i₀ →
-        softmaxWeight (fun k => β * scores k) j ≤ Real.exp (-β * Δ)) ∧
-    (binaryKl (1 - βBar) αBar / maxActionKl P₁ P₀ ≤ expectedStop P₁ test [] T) ∧
-    (∀ (K : List Obs → FinDist Obs) (M : List Obs → ℝ) {α : ℝ},
-      0 < α → IsNonnegSupermartingale K M → M [] ≤ 1 → ∀ Horizon : ℕ,
-      treeProb K (crossed M (1 / α)) [] Horizon ≤ α) ∧
-    (softmaxWeight (fun _ : Fin 1 => sHarm) 0 = 1 ∧
-     ∀ {V : Type*} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V),
-       AirGapCut G policyWrite anchor → ¬ WriteClosure G policyWrite anchor) :=
-  ⟨attentionCommonsHarmWeightDecay hN sHarm sBenign,
-   fun {_n} hn i₀ scores {_Δ} hΔ hGap β hβ j hj =>
-     (highBetaSoftmaxGradientSuffocation hn i₀ scores hΔ hGap).1 β hβ j hj,
-   waldChernoffLowerBound P₁ P₀ hAc test T hα hβ hsum hKlPos,
-   fun K M {_α} hαPos hSm hM0 Horizon => anytimeVilleInequality K M hαPos hSm hM0 Horizon,
-   reservedHarmSlotWeightOne sHarm,
-   fun _ _ _ hCut => airgapCutPreservesExternalPassthrough hCut⟩
 
 /-! ## 7. Foundational Non-Claim Walls (`验 ⊭`, `独 ⊭`) -/
 
@@ -634,7 +443,7 @@ theorem mechanisticNotEntailsOrientation {D O : Type*} (law : D → Prop)
 
 section Projected
 
-open Dao.Alignment.ProjectedReport
+open Dao.Alignment.Quantitative.ProjectedReport
 
 variable {V : Type*} [DecidableEq V] {G : WriteGraph V} {W : V → Prop} {a : V}
 variable {d : ℕ}
@@ -698,4 +507,4 @@ theorem overlapErrorIff (P : OrthogonalProjection d) (u v : Fin d → ℝ)
 
 end Projected
 
-end Dao.Alignment.Mechanistic
+end Dao.Alignment.Bridges.Mechanistic

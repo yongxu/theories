@@ -9,7 +9,7 @@ import Dao.Core.Kernel.FiniteLog
 set_option genInjectivity false
 
 /-!
-# Shengsheng Boundary Skeleton — Half I (`Dao.Alignment.ShengshengSkeleton`)
+# Shengsheng Boundary Skeleton — Half I (`Dao.Alignment.Theory.CompatCore`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY, zero `Mathlib`, zero `Lean`,
 zero `.injEq` `propext` exemption, zero classical choice) formalization of Half I
@@ -54,7 +54,7 @@ from `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
      `rectangularConflictRefutesCompat`.
 -/
 
-namespace Dao.Alignment.ShengshengSkeleton
+namespace Dao.Alignment.Theory.CompatCore
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -1377,4 +1377,4 @@ theorem rectangularConflictRefutesCompat (i₀ : I) (h₀ : H) (a₀ : ∀ i : I
 
 end DecentralizedCompatibility
 
-end Dao.Alignment.ShengshengSkeleton
+end Dao.Alignment.Theory.CompatCore

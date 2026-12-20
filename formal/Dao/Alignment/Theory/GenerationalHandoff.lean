@@ -8,15 +8,15 @@ import Dao.Core.Kernel.Handoff
 import Dao.Core.Kernel.Guarantee
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.QuasiMetric
-import Dao.Alignment.CoAlignment
-import Dao.Alignment.MultiAgentCoSelection
+import Dao.Alignment.Theory.CoAlignment
+import Dao.Alignment.Theory.MultiAgentCoSelection
 
 set_option genInjectivity false
 set_option autoImplicit false
 set_option backward.match.sparseCases false
 
 /-!
-# Conditional Generational Followability (`被 follow`) vs Rigid Dogma & Opaque Success (`Dao.Alignment.FollowableHarmony`, Q15)
+# Conditional Generational Followability (`被 follow`) vs Rigid Dogma & Opaque Success (`Dao.Alignment.Theory.GenerationalHandoff`, Q15)
 
 Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero `propext`,
 zero `Classical`, zero `Quot.sound`, zero `sorry`, zero `.injEq` exemption) formalization of
@@ -65,7 +65,7 @@ by `G_k` plus current public observations, with **zero access** to `G_k`'s priva
      share the comma rather than offloading the wolf-fifth onto a weak party.
 -/
 
-namespace Dao.Alignment.FollowableHarmony
+namespace Dao.Alignment.Theory.GenerationalHandoff
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -77,8 +77,8 @@ open Dao.Core.Kernel.Handoff
 open Dao.Core.Kernel.Guarantee
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.QuasiMetric
-open Dao.Alignment.CoAlignment
-open Dao.Alignment.MultiAgentCoSelection
+open Dao.Alignment.Theory.CoAlignment
+open Dao.Alignment.Theory.MultiAgentCoSelection
 
 /-! ## Part I: `F5` Comma-Sharing Arithmetic & Public Handoff Artifact Model -/
 
@@ -1445,4 +1445,4 @@ theorem followabilityDoesNotEntailWillingness :
     hInd.cannotEntail (v := .offloadWolfFifth) hDyn hNoWill,
     fun entails d v => hInd.notEntails entails hNoWill⟩
 
-end Dao.Alignment.FollowableHarmony
+end Dao.Alignment.Theory.GenerationalHandoff

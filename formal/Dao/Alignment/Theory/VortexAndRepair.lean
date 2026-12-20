@@ -8,7 +8,7 @@ import Dao.Core.Models.LandedCatch
 set_option genInjectivity false
 
 /-!
-# Shengsheng Dynamics (`Dao.Alignment.ShengshengDynamics`, 生生之界·下半部动态引擎)
+# Shengsheng Dynamics (`Dao.Alignment.Theory.VortexAndRepair`, 生生之界·下半部动态引擎)
 
 Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `propext` leaks;
 `Init` + `Dao.Core.*` ONLY) formalization of Half II of
@@ -64,7 +64,7 @@ Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `pr
      price `k_0* - k_d*`.
 -/
 
-namespace Dao.Alignment.ShengshengDynamics
+namespace Dao.Alignment.Theory.VortexAndRepair
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -2233,4 +2233,4 @@ theorem earlySurveyExactRobustnessPriceWitness :
 
 end UniformStopping
 
-end Dao.Alignment.ShengshengDynamics
+end Dao.Alignment.Theory.VortexAndRepair

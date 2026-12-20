@@ -16,7 +16,7 @@ writer can reach the register, the optimal worst-case error on the unit
 ball has a closed form, even allowing nonlinear decoders.
 -/
 
-namespace Dao.Alignment.ProjectedReport
+namespace Dao.Alignment.Quantitative.ProjectedReport
 
 open Dao.Core.Kernel.Observation Dao.Analysis.Geometry.EuclideanProjection
 
@@ -505,4 +505,4 @@ theorem firstCoordinateOnly (cut : AirGapCut G W a) (ε : ℝ) :
     norm_num [eucSqNorm, eucDot, Fin.sum_univ_two]
   simp only [coeff, P, LinearMap.zero_apply, sub_zero, norm]
 
-end Dao.Alignment.ProjectedReport
+end Dao.Alignment.Quantitative.ProjectedReport

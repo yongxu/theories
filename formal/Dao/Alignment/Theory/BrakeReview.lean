@@ -1,15 +1,15 @@
 import Dao.Core.Meta
 import Dao.Core.Dissipation.Deadlines
-import Dao.Alignment.CoAlignment
+import Dao.Alignment.Theory.CoAlignment
 
 /-!
-# Constitutional Brake Formal Scope Boundaries (`Dao.Alignment.BrakeReview`)
+# Constitutional Brake Formal Scope Boundaries (`Dao.Alignment.Theory.BrakeReview`)
 
-Zero-axiom core boundary audit (`Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` only,
+Zero-axiom core boundary audit (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment` only,
 zero `Mathlib`, zero `deriving Repr`, zero `Classical.propDecidable`).
 
 Promoted from `docs/design/direction-review/rework/BrakeReview.lean` to make the exact scope
-of `Dao.Alignment.CoAlignment.constitutionalBrakeProcess` and `constitutionalBrakePreservation`
+of `Dao.Alignment.Theory.CoAlignment.constitutionalBrakeProcess` and `constitutionalBrakePreservation`
 machine-checked inside `Dao.Alignment`:
 1. `belowQuorumStays` & `noQuorumAfterInvocation`: once `.invokeBrake` fires under any
    positive `quorumThreshold`, `quorumVotes` is reset to `0` and no action in the 4-action
@@ -25,11 +25,11 @@ machine-checked inside `Dao.Alignment`:
    keeps `brakeActive = true` forever via repeated `.invokeBrake`.
 -/
 
-namespace Dao.Alignment.BrakeReview
+namespace Dao.Alignment.Theory.BrakeReview
 
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Dissipation.Deadlines
-open Dao.Alignment.CoAlignment
+open Dao.Alignment.Theory.CoAlignment
 
 /-- Whenever votes are strictly below threshold, none of the four actions in
 `constitutionalBrakeProcess` can raise votes to meet the threshold. -/
@@ -217,7 +217,7 @@ theorem possibleVersusInevitable :
    ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl, Nat.zero_le 1⟩, repeated, rfl, fun _ => rfl⟩
 
 /-- **Constitutional Brake Boundary Summary (`constitutionalBrakeBoundarySummary`, P2 obstruction):**
-Bundles the exact formal limits of `Dao.Alignment.CoAlignment.constitutionalBrakeProcess`:
+Bundles the exact formal limits of `Dao.Alignment.Theory.CoAlignment.constitutionalBrakeProcess`:
 1. Positive-threshold `.invokeBrake` permanently disables `.quorumRevoke` across all reachable states;
 2. Every post-invocation releasing trace must contain `.tick` and never contains `.quorumRevoke`;
 3. `OpenFuture` follows from `brakeSafe` alone via sunset expiry, yet coexists with an infinite
@@ -241,4 +241,4 @@ theorem constitutionalBrakeBoundarySummary :
    fun _ hSafe => recoveryExists hSafe,
    possibleVersusInevitable⟩
 
-end Dao.Alignment.BrakeReview
+end Dao.Alignment.Theory.BrakeReview

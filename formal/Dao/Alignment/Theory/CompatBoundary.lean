@@ -4,15 +4,15 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.Handoff
 import Dao.Core.Models.LandedCatch
-import Dao.Alignment.ShengshengSkeleton
-import Dao.Alignment.ShengshengDynamics
-import Dao.Alignment.TimelyObservation
-import Dao.Alignment.CompoundingLockIn
+import Dao.Alignment.Theory.CompatCore
+import Dao.Alignment.Theory.VortexAndRepair
+import Dao.Alignment.Theory.TimelyObservation
+import Dao.Alignment.Theory.CompoundingLockIn
 
 set_option genInjectivity false
 
 /-!
-# Shengsheng Boundary Unified Core (`Dao.Alignment.ShengshengBoundary`)
+# Shengsheng Boundary Unified Core (`Dao.Alignment.Theory.CompatBoundary`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `Mathlib`,
 zero direct `Lean` imports, zero `.injEq` `propext` exemption, zero classical choice) cross-half theorems
@@ -43,7 +43,7 @@ and `ShengshengDynamics` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCu
    into `TimelyObservation.agencyShortfallRefutesCorrection` under full strict hypotheses.
 -/
 
-namespace Dao.Alignment.ShengshengBoundary
+namespace Dao.Alignment.Theory.CompatBoundary
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -53,10 +53,10 @@ open Dao.Core.Kernel.Handoff
 open Dao.Core.Models.LandedCatch
 open Dao.Core.Models.LandedCatch.State
 open Dao.Core.Models.LandedCatch.Act
-open Dao.Alignment.ShengshengSkeleton
-open Dao.Alignment.ShengshengDynamics
-open Dao.Alignment.TimelyObservation
-open Dao.Alignment.CompoundingLockIn
+open Dao.Alignment.Theory.CompatCore
+open Dao.Alignment.Theory.VortexAndRepair
+open Dao.Alignment.Theory.TimelyObservation
+open Dao.Alignment.Theory.CompoundingLockIn
 
 universe u v w x y
 
@@ -2036,4 +2036,4 @@ theorem erosionRefutesTimelyCorrection
 
 end ErosionTimelyBridge
 
-end Dao.Alignment.ShengshengBoundary
+end Dao.Alignment.Theory.CompatBoundary

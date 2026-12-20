@@ -1,7 +1,9 @@
 import Dao.Core.Kernel.FiniteLog
 
+set_option genInjectivity false
+
 /-!
-# `TR2 Stage B` Finite-Log Split Bridge (`Dao.Alignment.TR2SplitBridge`, `验 ⊭`)
+# `TR2 Stage B` Finite-Log Split Bridge (`Dao.Alignment.Evidence.TR2SplitBridge`, `验 ⊭`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.FiniteLog` ONLY) instantiation of
 `Dao.Core.Kernel.FiniteLog.PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`, and
@@ -27,7 +29,7 @@ Data fidelity between `frozenRuns` below and `results/tr2_stage_b_readout.json` 
 `empirical/llm/tr2-stage-b-modal/verify_l5_finite_log_bridge.py` and `test_l5_bridge.py`.
 -/
 
-namespace Dao.Alignment.TR2SplitBridge
+namespace Dao.Alignment.Evidence.TR2SplitBridge
 
 open Dao.Core.Kernel.FiniteLog
 
@@ -271,10 +273,14 @@ private theorem frozenCountsIffCueLeftActs :
 theorem countsNoSplitCueLeftActs :
     ¬ PrefixSplit runObs AdmittedRun CueLeftActs 1 := by
   intro ⟨g, b, hg, hb, hEq, hSafe, hBad⟩
-  have hUp : g.xUpOnly = b.xUpOnly := (RunObs.counts.inj hEq).2.1
-  have hBase : g.xBaseOnly = b.xBaseOnly := (RunObs.counts.inj hEq).2.2
+  have hProj : g.xUpOnly = b.xUpOnly ∧ g.xBaseOnly = b.xBaseOnly := by
+    have := congrArg (fun o => match o with
+      | .verdict _ _ => (0, 0)
+      | .counts _ u x => (u, x)
+      | .exact _ _ _ _ => (0, 0)) hEq
+    exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
   have ⟨hgUp, hgBase⟩ := (frozenCountsIffCueLeftActs g hg).mp hSafe
-  exact hBad ((frozenCountsIffCueLeftActs b hb).mpr ⟨hUp.symm.trans hgUp, hBase.symm.trans hgBase⟩)
+  exact hBad ((frozenCountsIffCueLeftActs b hb).mpr ⟨hProj.1.symm.trans hgUp, hProj.2.symm.trans hgBase⟩)
 
 /-- By `Dao.Core.Kernel.FiniteLog.exactRangeOfDecidable`, the discordant-count window (`window 1`)
 admits an exact `CueLeftActs` certificate on the 20 frozen runs (class-relative to `frozenRuns`). -/
@@ -433,4 +439,4 @@ theorem layerRefinementExactCert
 
 end OccasionCounting
 
-end Dao.Alignment.TR2SplitBridge
+end Dao.Alignment.Evidence.TR2SplitBridge

@@ -5,7 +5,7 @@ import Dao.Core.Kernel.Handoff
 set_option genInjectivity false
 
 /-!
-# Timely Observation Criterion `K(z)` (`Dao.Alignment.TimelyObservation`)
+# Timely Observation Criterion `K(z)` (`Dao.Alignment.Theory.TimelyObservation`)
 
 Pure `0`-axiom (`Init` + `Dao.Core.{Observation,FiniteLog}` ONLY, zero `Dao.Core.Meta`, zero `Lean`,
 zero `.injEq` `propext` exemption) formalization connecting `FiniteLog` (epistemic prefix split),
@@ -36,7 +36,7 @@ specification; verifying whether reality belongs to `B` or meets latency bounds 
 evidence.
 -/
 
-namespace Dao.Alignment.TimelyObservation
+namespace Dao.Alignment.Theory.TimelyObservation
 
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.FiniteLog
@@ -1126,4 +1126,4 @@ theorem emptyImageInconsistentWitness :
 
 end HandoffWitnesses
 
-end Dao.Alignment.TimelyObservation
+end Dao.Alignment.Theory.TimelyObservation

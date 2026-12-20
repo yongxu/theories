@@ -4,8 +4,10 @@ import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.Deadlines
 
+set_option genInjectivity false
+
 /-!
-# Compounding Lock-In Formation (`Q4`) & Bearer-Return Separation (`Q5`) (`Dao.Alignment.CompoundingLockIn`)
+# Compounding Lock-In Formation (`Q4`) & Bearer-Return Separation (`Q5`) (`Dao.Alignment.Theory.CompoundingLockIn`)
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, zero Mathlib) formalization of two causal
 mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing in
@@ -73,7 +75,7 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
   measurement of compute reinvestment rates or bearer agency in real economies or AI deployments.
 -/
 
-namespace Dao.Alignment.CompoundingLockIn
+namespace Dao.Alignment.Theory.CompoundingLockIn
 
 open Dao.Core.Kernel.Arithmetic
 
@@ -1074,4 +1076,4 @@ theorem exitReversionWithStickyBandWitness :
    subThresholdStickyBandInvariant ⟨2, 33, 6, 25⟩ (by decide) (by decide),
    ⟨4, by decide, by decide⟩⟩
 
-end Dao.Alignment.CompoundingLockIn
+end Dao.Alignment.Theory.CompoundingLockIn

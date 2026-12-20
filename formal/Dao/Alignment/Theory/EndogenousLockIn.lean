@@ -3,14 +3,14 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
-import Dao.Alignment.CompoundingLockIn
+import Dao.Alignment.Theory.CompoundingLockIn
 
 set_option genInjectivity false
 
 /-!
-# Endogenous `Q4` Win-to-Compute Lock-In Formation vs. Dissolution (`Dao.Alignment.EndogenousLockIn`)
+# Endogenous `Q4` Win-to-Compute Lock-In Formation vs. Dissolution (`Dao.Alignment.Theory.EndogenousLockIn`)
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.CompoundingLockIn` ONLY,
+Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CompoundingLockIn` ONLY,
 `set_option genInjectivity false`, zero `.injEq` `propext`, zero Mathlib, zero `sorry`) formalization
 of endogenous two-actor win-to-compute trial-budget feedback (`Q4`), contrasting lock-in formation
 from a strictly symmetric unlocked state against noise-driven dissolution, saturation non-lockout,
@@ -47,7 +47,7 @@ and finite-prefix monitor blindness:
 * `compoundingStepEmbeds` & `compoundingTrajEmbeds`: deterministic zero-noise linear-trial
   specialization (`trials := id`, `noiseBound := 0`, `baseGrant := q.counterStep`,
   `reward := q.reinvest - q.counterStep`, `cost := 0`) embeds
-  `Dao.Alignment.CompoundingLockIn.compoundingTraj` step-for-step with matching `Locked` and
+  `Dao.Alignment.Theory.CompoundingLockIn.compoundingTraj` step-for-step with matching `Locked` and
   `endogenousLockHorizon = lockInHorizon`.
 * `winCountMonitorBlindToEndogenousBudget` & `winCountMonitorBlindAtAnyHorizon`: directly
   instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`, exhibiting two
@@ -64,7 +64,7 @@ and finite-prefix monitor blindness:
   empirical calibration of `trials(b)` and `noiseBound` in real-world compute/search deployments.
 -/
 
-namespace Dao.Alignment.EndogenousLockIn
+namespace Dao.Alignment.Theory.EndogenousLockIn
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -72,7 +72,7 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.Deadlines
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
-open Dao.Alignment.CompoundingLockIn
+open Dao.Alignment.Theory.CompoundingLockIn
 
 /-! ## 0. Zero-Axiom `Nat` & `Int` Helpers -/
 
@@ -1108,7 +1108,7 @@ theorem compoundingStepEmbeds (q : CompoundingParams) (defectSched : Nat → Boo
       TrialState.mk (s.leadCompute + q.reinvest) (s.counterCap + q.counterStep)
     rw [hGainA, hGainB]
 
-/-- Multi-round embedding of `Dao.Alignment.CompoundingLockIn.compoundingTraj` into the
+/-- Multi-round embedding of `Dao.Alignment.Theory.CompoundingLockIn.compoundingTraj` into the
 deterministic zero-noise linear-trial specialization of `gameProcess`:
 1. Every `t`-step prefix of `compoundingTraj` is realized by an admissible `Trace` of
    `gameProcess (toTrialGameParams q)`;
@@ -1123,8 +1123,8 @@ theorem compoundingTrajEmbeds (q : CompoundingParams) (defectSched : Nat → Boo
         (List.replicate t ⟨0, 0, true⟩)
         (toTrialState (compoundingTraj q defectSched s₀ t)) ∧
       (Locked (toTrialGameParams q) (toTrialState (compoundingTraj q defectSched s₀ t)) ↔
-        Dao.Alignment.CompoundingLockIn.Locked q (compoundingTraj q defectSched s₀ t))) ∧
-    (¬ Dao.Alignment.CompoundingLockIn.Locked q s₀ → q.counterStep < q.reinvest →
+        Dao.Alignment.Theory.CompoundingLockIn.Locked q (compoundingTraj q defectSched s₀ t))) ∧
+    (¬ Dao.Alignment.Theory.CompoundingLockIn.Locked q s₀ → q.counterStep < q.reinvest →
       endogenousLockHorizon (toTrialGameParams q) (toTrialState s₀) = lockInHorizon q s₀) := by
   have hClosed := compoundingClosedForm q defectSched s₀ hWin hGrow
   have hTrace : ∀ t : Nat,
@@ -1715,4 +1715,4 @@ theorem winCountMonitorBlindAtAnyHorizon (T : Nat) :
     obtain ⟨b, _, hbNotRev, hSilent⟩ := hBlindCnt countAlarm hSound
     exact ⟨b, hbNotRev, hSilent⟩
 
-end Dao.Alignment.EndogenousLockIn
+end Dao.Alignment.Theory.EndogenousLockIn

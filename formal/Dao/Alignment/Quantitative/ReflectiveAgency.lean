@@ -16,7 +16,7 @@ import Dao.Analysis.Dynamics.MetastabilityAndFlux
 import Dao.Analysis.Decision.SequentialDetection
 import Dao.Analysis.Decision.GameEquilibrium
 import Dao.Analysis.Decision.BeliefSynthesis
-import Dao.Alignment.CoAlignment
+import Dao.Alignment.Theory.CoAlignment
 import Mathlib.Order.FixedPoints
 import Mathlib.Data.Finset.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -24,10 +24,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models (`Dao.Alignment.ReflectiveAgency`)
+# Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models (`Dao.Alignment.Quantitative.ReflectiveAgency`)
 
-Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.CoAlignment`
-(strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Mechanistic`).
+Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.Theory.CoAlignment`
+(strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Bridges.Mechanistic`).
 
 Establishes (with explicit finite/graph/propositional scope):
 1. Three-cut `AirGapCut` exclusion on a fixed `WriteGraph V`, paired with boolean-flag counter
@@ -53,7 +53,7 @@ Establishes (with explicit finite/graph/propositional scope):
    `dynamicThreeCutCrossShieldWiringSafe`, `dynamicThreeCutFailureSharpness`).
 -/
 
-namespace Dao.Alignment.ReflectiveAgency
+namespace Dao.Alignment.Quantitative.ReflectiveAgency
 
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
@@ -69,7 +69,7 @@ open Dao.Analysis.Dynamics.MetastabilityAndFlux
 open Dao.Analysis.Decision.SequentialDetection
 open Dao.Analysis.Decision.GameEquilibrium
 open Dao.Analysis.Decision.BeliefSynthesis
-open Dao.Alignment.CoAlignment
+open Dao.Alignment.Theory.CoAlignment
 
 /-! ## 1. Three-Cut Embedded Self-Modification Invariance -/
 
@@ -687,4 +687,4 @@ theorem dynamicThreeCutFailureSharpness :
       | ver => rfl
       | wld => rfl
 
-end Dao.Alignment.ReflectiveAgency
+end Dao.Alignment.Quantitative.ReflectiveAgency
