@@ -1,4 +1,4 @@
-import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Boundaries
 
 /-!
@@ -41,11 +41,13 @@ the three finite-log statements of `Dao.Core.Kernel.Boundaries` (`prefixFactored
 `soundPrefixMonitorPassesBad`, `prefixMonitorRefutesClosedCert`) are the case `D := True` of the
 statements here.
 
-Owed, not different statements: `Persistence.noGreenLightFromAgreement` (the same pair
-lemma at `prefixOf := fun T tr => tracePrefix (upStreamOf obs tr) T`, with a verdict wrapper) keeps
-its own proof only because this module imports Persistence. Moving section 1 below Persistence,
-re-proving `noGreenLightFromAgreement` from it under its name is left to a later rebuild of Core
-(`Boundaries.runPrefixMonitorPassesBad` has been retired).
+The concrete stream prefix includes positions zero through `T`. Agreement through `T` implies
+equality of these lists (`streamPrefixEqOfAgree`), and `agreeOfStreamPrefix` recovers the
+pointwise agreement. This fact depends only on the positions that were read.
+
+In `Dissipation.Deadlines`, `noGreenLightFromAgreement` applies `soundAlarmPassesMate` at
+each earlier horizon. It also interprets the silent alarm as an undecided monitor verdict.
+Whether there is still time to intervene requires separate hypotheses about the process.
 
 Everything here is the standard observation that a prefix-reading decoder is constant on prefix
 fibres, formalised with strictly `#[]` axioms; the content is in stating the range exactly.
@@ -55,7 +57,6 @@ namespace Dao.Core.Kernel.FiniteLog
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
-open Dao.Core.Dissipation.Deadlines
 
 universe u v
 
@@ -189,8 +190,21 @@ def late (a b : A) (T n : Nat) : A := if n ≤ T then a else b
 /-- A stream that never changes letter. -/
 def Constant (x : Nat → A) : Prop := ∀ n, x n = x 0
 
-/-- The `T`-prefix of a stream (`tracePrefix`, positions `0..T`). -/
-def streamPrefix (T : Nat) (x : Nat → A) : List A := tracePrefix x T
+/-- The `T`-prefix of a stream, including the reading at time zero and at `T`. -/
+def streamPrefix (T : Nat) (x : Nat → A) : List A := (steps 0 (T + 1)).map x
+
+/-- Pointwise equality on the listed inputs suffices, without function extensionality. -/
+theorem mapEqOfEqOnMem {α β : Type} {f g : α → β} :
+    ∀ {l : List α}, (∀ x, x ∈ l → f x = g x) → l.map f = l.map g
+  | [], _ => rfl
+  | a :: l, al =>
+    show f a :: l.map f = g a :: l.map g from
+      congr (congrArg List.cons (al a (.head l))) (mapEqOfEqOnMem fun x m => al x (.tail a m))
+
+theorem streamPrefixEqOfAgree {x y : Nat → A} {T : Nat}
+    (agree : ∀ t, t ≤ T → x t = y t) : streamPrefix T x = streamPrefix T y :=
+  mapEqOfEqOnMem fun t mem => agree t (Nat.le_of_lt_succ
+    (Nat.lt_of_lt_of_le (betweenOfMemSteps mem).2 (Nat.le_of_eq (Nat.zero_add (T + 1)))))
 
 theorem lateAgrees (a b : A) (T : Nat) : ∀ n, n ≤ T → late a b T n = a :=
   fun _ hn => itePos' hn
@@ -208,7 +222,7 @@ theorem lateSplit {a b : A} (ab : a ≠ b) {D : (Nat → A) → Prop} (good : D 
     {T : Nat} (extend : D (late a b T)) :
     PrefixSplit streamPrefix D Constant T :=
   ⟨fun _ => a, late a b T, good, extend,
-   tracePrefixEqOfAgree fun n hn => (lateAgrees a b T n hn).symm,
+   streamPrefixEqOfAgree fun n hn => (lateAgrees a b T n hn).symm,
    fun _ => rfl, lateNotConstant ab T⟩
 
 /-- **The finite-log boundary on streams.** For `a ≠ b` and an admitted class that contains the
@@ -218,12 +232,12 @@ reads `b` at `T + 1`, and so is not constant. -/
 theorem finiteLogNeverCertifies {a b : A} (ab : a ≠ b)
     (D : (Nat → A) → Prop) (good : D (fun _ => a)) (extend : ∀ T, D (late a b T))
     (T : Nat) (alarm : List A → Bool)
-    (sound : ∀ x, D x → Constant x → alarm (tracePrefix x T) = false) :
+    (sound : SoundAlarm streamPrefix D Constant T alarm) :
     ∃ x, D x ∧ (∀ n, n ≤ T → x n = a) ∧ x (T + 1) = b ∧ ¬ Constant x ∧
-      alarm (tracePrefix x T) = false :=
+      alarm (streamPrefix T x) = false :=
   ⟨late a b T, extend T, lateAgrees a b T, lateAfter a b T, lateNotConstant ab T,
    soundAlarmPassesMate (prefixOf := streamPrefix) (D := D) (Safe := Constant) good
-     (fun _ => rfl) (tracePrefixEqOfAgree fun n hn => (lateAgrees a b T n hn).symm) alarm sound⟩
+     (fun _ => rfl) (streamPrefixEqOfAgree fun n hn => (lateAgrees a b T n hn).symm) alarm sound⟩
 
 end Streams
 
@@ -233,8 +247,7 @@ section Settled
 
 variable {A : Type}
 
-/-- Converse of `Arithmetic.betweenOfMemSteps`; to move beside it when Arithmetic is next rebuilt.
--/
+/-- Converse of `Arithmetic.betweenOfMemSteps`. -/
 theorem memStepsOfBetween : ∀ (N T j : Nat), T ≤ j → j < T + N → j ∈ steps T N
   | 0, _, _, hle, hlt => absurd (Nat.lt_of_le_of_lt hle hlt) (Nat.lt_irrefl _)
   | N + 1, T, j, hle, hlt =>
@@ -244,7 +257,7 @@ theorem memStepsOfBetween : ∀ (N T j : Nat), T ≤ j → j < T + N → j ∈ s
       List.Mem.tail _ (memStepsOfBetween N (T + 1) j hLt
         (Nat.lt_of_lt_of_le hlt (Nat.le_of_eq (Nat.succ_add T N).symm)))
 
-/-- Converse of `Persistence.listMapCongrOn`; to move beside it when Persistence is next rebuilt. -/
+/-- Converse of `mapEqOfEqOnMem`. -/
 theorem mapEqOnMem {α β : Type} {f g : α → β} :
     ∀ {l : List α}, l.map f = l.map g → ∀ a, a ∈ l → f a = g a
   | _ :: _, h, _, .head _ => (List.cons.inj h).1

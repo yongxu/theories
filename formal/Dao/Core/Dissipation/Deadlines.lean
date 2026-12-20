@@ -3,7 +3,7 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
-import Dao.Core.Dissipation.OrderedScale
+import Dao.Core.Kernel.FiniteLog
 
 set_option genInjectivity false
 
@@ -23,7 +23,7 @@ open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
-open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Kernel.FiniteLog (streamPrefix streamPrefixEqOfAgree mapEqOfEqOnMem soundAlarmPassesMate)
 
 /-! ## 3. Deadlines & Point of No Return -/
 
@@ -171,30 +171,21 @@ inductive MonitorVerdict where
   | u
   deriving BEq, DecidableEq
 
-/-- Observed prefix `0..T` (`T + 1` steps) of an observation stream. -/
+/-- The monitor takes the stream first. Its inclusive prefix is the one used by `FiniteLog`. -/
 def tracePrefix {Obs : Type} (obsTr : Nat → Obs) (T : Nat) : List Obs :=
-  (steps 0 (T + 1)).map obsTr
+  streamPrefix T obsTr
 
 /-- Observation-projected stream `t ↦ obs (tr t)`. -/
 def upStreamOf {S Obs : Type} (obs : S → Obs) (tr : Nat → S) : Nat → Obs :=
   fun t => obs (tr t)
 
 theorem listMapCongrOn {α β : Type} {f g : α → β} :
-    ∀ {l : List α}, (∀ x, x ∈ l → f x = g x) → l.map f = l.map g
-  | [], _ => rfl
-  | a :: l, al =>
-    show f a :: l.map f = g a :: l.map g from
-      congr (congrArg List.cons (al a (.head l))) (listMapCongrOn fun x m => al x (.tail a m))
+    ∀ {l : List α}, (∀ x, x ∈ l → f x = g x) → l.map f = l.map g :=
+  fun {_} h => mapEqOfEqOnMem h
 
 theorem tracePrefixEqOfAgree {Obs : Type} {f g : Nat → Obs} {T : Nat}
-    (agree : ∀ t, t ≤ T → f t = g t) : tracePrefix f T = tracePrefix g T := by
-  unfold tracePrefix
-  have hall : ∀ t, t ∈ steps 0 (T + 1) → f t = g t := by
-    intro t mem
-    have hb := betweenOfMemSteps mem
-    have hlt : t < T + 1 := Nat.lt_of_lt_of_le hb.2 (Nat.le_of_eq (Nat.zero_add (T + 1)))
-    exact agree t (Nat.le_of_lt_succ hlt)
-  exact listMapCongrOn hall
+    (agree : ∀ t, t ≤ T → f t = g t) : tracePrefix f T = tracePrefix g T :=
+  streamPrefixEqOfAgree agree
 
 theorem stepsAppendLast : ∀ s n : Nat, steps s (n + 1) = steps s n ++ [s + n]
   | s, 0 => by show [s] = [] ++ [s + 0]; rw [Nat.add_zero]; rfl
@@ -211,7 +202,7 @@ theorem listMapAppend {α β : Type} (f : α → β) :
 
 theorem tracePrefixSucc {Obs : Type} (f : Nat → Obs) (t : Nat) :
     tracePrefix f (t + 1) = tracePrefix f t ++ [f (t + 1)] := by
-  unfold tracePrefix
+  unfold tracePrefix streamPrefix
   rw [stepsAppendLast 0 (t + 1), listMapAppend, Nat.zero_add]
   rfl
 
@@ -257,11 +248,12 @@ theorem noGreenLightFromAgreement {S Obs : Type}
       let pref := tracePrefix (upStreamOf obs tr₂) t
       m.refutes pref = false ∧ monitorVerdict m pref = .u ∧ monitorVerdict m pref ≠ .t := by
   intro t ht
-  have hPref : tracePrefix (upStreamOf obs tr₂) t = tracePrefix (upStreamOf obs tr₁) t :=
-    tracePrefixEqOfAgree fun k hk => (hAgree k (Nat.le_trans hk ht)).symm
-  have hFalse : m.refutes (tracePrefix (upStreamOf obs tr₂) t) = false := by
-    rw [hPref]
-    exact hSound tr₁ t hGood
+  have hPref : tracePrefix (upStreamOf obs tr₁) t = tracePrefix (upStreamOf obs tr₂) t :=
+    tracePrefixEqOfAgree fun k hk => hAgree k (Nat.le_trans hk ht)
+  have hFalse : m.refutes (tracePrefix (upStreamOf obs tr₂) t) = false :=
+    soundAlarmPassesMate (prefixOf := fun n tr => tracePrefix (upStreamOf obs tr) n)
+      (D := fun _ => True) (Safe := Premise) trivial hGood hPref m.refutes
+      (fun tr _ hp => hSound tr t hp)
   have hVerd : monitorVerdict m (tracePrefix (upStreamOf obs tr₂) t) = .u := by
     unfold monitorVerdict
     rw [hFalse]

@@ -1026,7 +1026,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/FiniteLog.lean",
         "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
-        "source_sha256": "74df4963eace1141869a6f1d7b5d7d3e14aa60e53b02e333c8be09ca75325505"
+        "source_sha256": "bf99fef7085e4f19a6be000b897fd6c16ba7a139c358b88a5eeb8b2883caf8ad"
       },
       "dao_entries": [
         {
@@ -9718,13 +9718,13 @@
     }
   ],
   "dao_sources_sha256": {
-    "formal/Dao/Core/Dissipation/Deadlines.lean": "7b4ccbb2231f87034d4bbb838d78983e4a1436c61107b30abf147026a600ad10",
+    "formal/Dao/Core/Dissipation/Deadlines.lean": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054",
     "formal/Dao/Core/Dissipation/OrderedScale.lean": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b",
     "formal/Dao/Core/Extensions/AttentionAndCompression.lean": "6be4e8dc32bcbc597e583b2aa6074d447ffb54c8eec97e7a5770eeee351cf12b",
     "formal/Dao/Core/Kernel/Arithmetic.lean": "d38830406cc31d5d07ae58dbe2adc8feeae22e511ffa6520c13b4d158bef809b",
     "formal/Dao/Core/Kernel/Boundaries.lean": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520",
     "formal/Dao/Core/Kernel/Continuation.lean": "4f7fd06d1538e952465609f833df58feb7d02b598aa6254901b09bb525c367e3",
-    "formal/Dao/Core/Kernel/FiniteLog.lean": "74df4963eace1141869a6f1d7b5d7d3e14aa60e53b02e333c8be09ca75325505",
+    "formal/Dao/Core/Kernel/FiniteLog.lean": "bf99fef7085e4f19a6be000b897fd6c16ba7a139c358b88a5eeb8b2883caf8ad",
     "formal/Dao/Core/Kernel/Fixpoint.lean": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1",
     "formal/Dao/Core/Kernel/JointKernel.lean": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c",
     "formal/Dao/Core/Kernel/Observation.lean": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a",

@@ -1253,7 +1253,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 365,
+      "lean_line": 357,
       "lean_name": "Dao.Core.Dissipation.Deadlines.monitorControlledOrbitBeforeRefute",
       "resolution": "exact"
     },
@@ -1266,7 +1266,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 383,
+      "lean_line": 375,
       "lean_name": "Dao.Core.Dissipation.Deadlines.monitorControlledOrbitPostSafe",
       "resolution": "exact"
     },
@@ -1279,7 +1279,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 444,
+      "lean_line": 436,
       "lean_name": "Dao.Core.Dissipation.Deadlines.monitorPlantEarlySavesVsBlindCollapse",
       "resolution": "exact"
     },
@@ -1292,7 +1292,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 428,
+      "lean_line": 420,
       "lean_name": "Dao.Core.Dissipation.Deadlines.reachMonitorLoopProcess",
       "resolution": "exact"
     },
@@ -1305,7 +1305,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 300,
+      "lean_line": 292,
       "lean_name": "Dao.Core.Dissipation.Deadlines.stepViolationMonitorSound",
       "resolution": "exact"
     },
@@ -1318,7 +1318,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 199,
+      "lean_line": 190,
       "lean_name": "Dao.Core.Dissipation.Deadlines.stepsAppendLast",
       "resolution": "exact"
     },
@@ -1331,7 +1331,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 411,
+      "lean_line": 403,
       "lean_name": "Dao.Core.Dissipation.Deadlines.traceMonitorLoopProcessEq",
       "resolution": "exact"
     },
@@ -1344,7 +1344,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 189,
+      "lean_line": 186,
       "lean_name": "Dao.Core.Dissipation.Deadlines.tracePrefixEqOfAgree",
       "resolution": "exact"
     },
@@ -1357,7 +1357,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Dissipation/Deadlines.lean",
-      "lean_line": 212,
+      "lean_line": 203,
       "lean_name": "Dao.Core.Dissipation.Deadlines.tracePrefixSucc",
       "resolution": "exact"
     },
@@ -3353,7 +3353,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/FiniteLog.lean",
-      "lean_line": 95,
+      "lean_line": 96,
       "lean_name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
       "resolution": "exact"
     },
