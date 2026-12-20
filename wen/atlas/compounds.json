@@ -2098,7 +2098,7 @@
         "治@zhì@H4",
         "裁@cái@H4"
       ],
-      "meaning": "主权治理规范之完备可执行单步转移（SovereignGovernanceExec）。",
+      "meaning": "治理规约与可执行单步转移等价（GovExec.govStepExecIff）。",
       "dynamic_ids": [
         "D-ALN-023"
       ]

@@ -13,7 +13,7 @@ formal/Dao/   (Complete auto-generated inventory → formal/INDEX.md)
 │   ├── Kernel/        ★ MINIMAL GENERATING KERNEL (Start Here!)
 │   │                    Unfolding → Observation → Fixpoint (BestSound/Gfp/Lfp) → JointKernel → Unit
 │   │                    + Boundaries & FiniteLog (验 ⊭, 独 ⊭), Continuation, Guarantee,
-│   │                      Handoff, CommonReading, Openness, Arithmetic
+│   │                      Handoff, CommonReading, FiniteReading, Openness, Arithmetic
 │   ├── Dissipation/     OrderedScale, Deadlines, QuasiMetric, MarginTransfer, ReservePool,
 │   │                    StorageEscape, TimeEnvelope
 │   ├── Structure/       OrderAndCycles, HorizonAtlas, CoveringAndGluing, CoupledWeb, ZiOperator,
@@ -48,7 +48,7 @@ formal/Dao/   (Complete auto-generated inventory → formal/INDEX.md)
 │   │                    DecentralizedCompat, DecentralizedCellWitnesses, TimelyObservation,
 │   │                    CompoundingLockIn, EndogenousLockIn, MultiAgentCoSelection, MultiSeasonRegen,
 │   │                    DistinctionGenesis, GenerationalHandoff, GuardedScalar, StockUnitBridge, UnitFormation
-│   ├── Governance/      (0-ax) GovState, GovRegistry, GovInvariants, GovFairness, GovV5Contract, GovExec
+│   ├── Governance/      (0-ax) GovState, GovRegistry, GovInvariants, GovFairness, GovV5Contract, GovExec, VoteHandoff
 │   ├── Runtime/         (0-ax) AuditGuard, GatedRuntime, BitArithmetic, VerdictKernel, WasmAst, WasmCodec,
 │   │                    WasmSemantics, VerdictWasmScalars, VerdictWasmCuts, VerdictWasmModule, ExtractorRefinement
 │   ├── Evidence/        (0-ax) Frozen empirical split bridges (TR2SplitBridge, RealHarmSplitBridge)
@@ -107,6 +107,8 @@ Use `./formal/lakew` from the repository root or `./lakew` inside `formal/`. On 
 |---|---|---|---|
 | **Exact projection** | [`projectionExactIff`](Dao/Core/Kernel/Unfolding.lean) | `0-ax` | Micro- and macro-traces agree iff every micro-step projects and every macro-step lifts from each representative. |
 | **Blindness split** | [`agreeRefutesClosedCert`](Dao/Core/Kernel/Observation.lean) | `0-ax` | Any indistinguishable pair `x ∼ y` with `P x ∧ ¬ P y` refutes soundness-plus-completeness for every `∼`-closed certificate. |
+| **Finite Boolean reading** | [`solve` and `extendIff`](Dao/Core/Kernel/FiniteReading.lean) | `0-ax` | Return two listed cases with equal readings and opposite answers, or a correct lookup that abstains on unseen readings. If a correct reader fails on one added case and all prior cases remain, another reader can work exactly when the added reading is new. |
+| **Vote handoff** | [`sameAfterMail` and `reauthorizeIff`](Dao/Alignment/Governance/VoteHandoff.lean) | `0-ax` | For one fixed session and runtime snapshot, the tally and prior vote status of every future sender suffice for identical final release and reauthorization queries after the same ballots. Authentication is external. |
 | **Unified fixed point** | [`kernelIffGfp`](Dao/Core/Kernel/Fixpoint.lean) · [`jointKernelIffBestSound`](Dao/Core/Kernel/JointKernel.lean) | `0-ax` | `ViabilityKernel`, `KnowsAlways`, and `JointKernel` are all instances of `BestSound` (`Gfp` of guarded `Box`). |
 | **Finite-log wall (`验 ⊭`)** | [`splitPassesBad`](Dao/Core/Kernel/FiniteLog.lean) · [`exactRange`](Dao/Core/Kernel/FiniteLog.lean) | `0-ax` | Any sound prefix monitor passes a bad twin wherever admitted trajectories split after the prefix; exact iff no split (under DN-stability). |
 | **Is–Ought wall (`独 ⊭`)** | [`ParamIndep.notEntails`](Dao/Core/Kernel/Boundaries.lean) | `0-ax` | A satisfiable dynamics law invariant under an evaluative parameter never entails a target that fails at a rival parameter. |

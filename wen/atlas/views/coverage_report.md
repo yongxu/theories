@@ -2,12 +2,12 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **136/136**
+- Leaf Lean modules covered: **138/138**
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1269/1269**
+- Lean anchors verified: **1280/1280**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **346** (isolated dynamics: **0**)
+- Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **347** (isolated dynamics: **0**)
 - **L1+L2 Lexical Precision**: **172/214** total (**172/209** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **89**
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -24,9 +24,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **346** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **55**, `analogous_to` **18**, `instantiates` **60**, `lifts_to` **99**, `dual_of` **8**, `obstructs` **6**, `composes_with` **97**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **183**, `xmod_spine` **60**, `math_dual` **31**
+- Total edges: **347** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **18**, `instantiates` **60**, `lifts_to` **100**, `dual_of` **8**, `obstructs` **6**, `composes_with` **97**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **184**, `xmod_spine` **60**, `math_dual` **31**
 
 ## Coverage by Rank
 
@@ -63,6 +63,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Governance.GovRegistry` | Alignment | `zero` | `D-ALN-049` | 4 |
 | `Dao.Alignment.Governance.GovState` | Alignment | `zero` | `D-ALN-021`, `D-ALN-022`, `D-ALN-046`, `D-ALN-047`, `D-ALN-048`, `D-ALN-049` | 19 |
 | `Dao.Alignment.Governance.GovV5Contract` | Alignment | `zero` | `D-ALN-022`, `D-ALN-048`, `D-ALN-049` | 10 |
+| `Dao.Alignment.Governance.VoteHandoff` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.OssCommitSplitBridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
@@ -145,6 +146,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Kernel.CommonReading` | Core | `zero` | `D-CORE-017` | 7 |
 | `Dao.Core.Kernel.Continuation` | Core | `zero` | `D-CORE-002`, `D-CORE-023` | 10 |
 | `Dao.Core.Kernel.FiniteLog` | Core | `zero` | `D-CORE-016`, `D-XMOD-001`, `D-XMOD-008` | 17 |
+| `Dao.Core.Kernel.FiniteReading` | Core | `zero` | `D-CORE-062` | 5 |
 | `Dao.Core.Kernel.Fixpoint` | Core | `zero` | `D-CORE-025`, `D-CORE-026`, `D-CORE-065`, `D-CORE-066`, `D-CORE-067`, `D-CORE-068`, `D-XMOD-003` | 63 |
 | `Dao.Core.Kernel.Guarantee` | Core | `zero` | `D-CORE-059` | 6 |
 | `Dao.Core.Kernel.Handoff` | Core | `zero` | `D-CORE-010` | 14 |

@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `143`
-- Axiom tiers: `102` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `145`
+- Axiom tiers: `104` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `21` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `28`
 
@@ -52,6 +52,7 @@
 | [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |
+| [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | — |
 | [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
@@ -131,6 +132,7 @@
 | [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.OssCommitSplitBridge`](Dao/Alignment/OssCommitSplitBridge.lean) | R3 Systemic | (flat) | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |

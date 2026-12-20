@@ -24,6 +24,7 @@ import Dao.Alignment.Governance.GovFairness
 import Dao.Alignment.Governance.GovRegistry
 import Dao.Alignment.Governance.GovV5Contract
 import Dao.Alignment.Governance.GovExec
+import Dao.Alignment.Governance.VoteHandoff
 
 -- Alignment Runtime & Verified WASM (`0`-axiom `Init`-only)
 import Dao.Alignment.Runtime.BitArithmetic

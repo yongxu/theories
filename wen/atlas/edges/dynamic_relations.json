@@ -153,7 +153,7 @@
       "to": "D-ALN-021",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Governance.GovExec imports Dao.Alignment.SovereignGovernance."
+      "note": "Dao.Alignment.Governance.GovExec imports GovState and GovInvariants. Its govStepExecIff relates the executable step to GovState.govStep."
     },
     {
       "from": "D-ALN-024",
@@ -1046,6 +1046,13 @@
     },
     {
       "from": "D-CORE-014",
+      "to": "D-ALN-023",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.Governance.VoteHandoff imports Dao.Core.Kernel.Observation. TwoSeats.tallyFails and TwoSeats.bitAloneFails apply Response.conflict to different sets of possible voting histories."
+    },
+    {
+      "from": "D-CORE-014",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
@@ -1896,7 +1903,7 @@
       "to": "D-CORE-062",
       "type": "obstructs",
       "evidence": "math_dual",
-      "note": "FiberSplit refutes ExactSummary readability on any fiber-closed certificate."
+      "note": "A split rules out an exact reader. FiniteReading.solve uses Observation.findFiberWitness to find a conflicting pair or construct a reader on the listed cases."
     },
     {
       "from": "D-CORE-062",

@@ -152,6 +152,19 @@
       "resolution": "module"
     },
     {
+      "anchor": "Dao.Alignment.Governance.VoteHandoff",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/spec/native_def_graph_audit.json:891"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Alignment/Governance/VoteHandoff.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Alignment.Governance.VoteHandoff",
+      "resolution": "module"
+    },
+    {
       "anchor": "Dao.Alignment.Quantitative.CoGovernance.Punishment.allCostsIff",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -195,7 +208,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:891",
+        "wen/spec/native_def_graph_audit.json:896",
         "wen/spec/verified_verdict_wasm_manifest.json:4"
       ],
       "kind": "module",
@@ -414,6 +427,22 @@
       "resolution": "exact"
     },
     {
+      "anchor": "Dao.Analysis.Dynamics.ContractionAndTracking",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6683",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6688",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3598",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3603"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Analysis/Dynamics/ContractionAndTracking.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Analysis.Dynamics.ContractionAndTracking",
+      "resolution": "module"
+    },
+    {
       "anchor": "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -476,13 +505,9 @@
       "consumers": [
         "wen/crates/daoli-wen4-elab/src/elab.rs:6673",
         "wen/crates/daoli-wen4-elab/src/elab.rs:6678",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6683",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6688",
         "wen/crates/daoli-wen4-elab/src/elab.rs:6713",
         "wen/crates/daoli-wen4-goal/src/compiler.rs:3588",
         "wen/crates/daoli-wen4-goal/src/compiler.rs:3593",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3598",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3603",
         "wen/crates/daoli-wen4-goal/src/compiler.rs:3628",
         "wen/spec/guitu_registry.json:142",
         "wen/web/wen4_workbench.mjs:2387"
@@ -962,7 +987,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/crates/daoli-seed/src/stoch_f5.rs:3",
-        "wen/spec/native_def_graph_audit.json:896"
+        "wen/spec/native_def_graph_audit.json:901"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
@@ -1059,7 +1084,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:901"
+        "wen/spec/native_def_graph_audit.json:906"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Quotients/DeterministicQuotientBridge.lean",
@@ -6412,8 +6437,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/compression_tree_v1.json:815",
-        "wen/spec/native_def_graph_audit.json:786",
-        "wen/spec/native_def_graph_audit.json:906"
+        "wen/spec/native_def_graph_audit.json:786"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Learning.lean",

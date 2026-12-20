@@ -1,5 +1,6 @@
 import Dao.Core.Communication.LocalDependence
 import Dao.Core.Kernel.Continuation
+import Dao.Core.Kernel.FiniteReading
 import Dao.Core.Communication.LocalRegeneration
 
 /-!
@@ -403,6 +404,38 @@ theorem selectiveIffDecode {Q : Type u} (record : Damage → Q) :
     obtain ⟨f, h⟩ := bridge.mpr ⟨g, fun d _ => hg d⟩
     exact ⟨f, fun d => h d trivial⟩
 
+/-- A proposed message must distinguish spontaneous recovery from failure
+whenever the existing record does not. This tests sufficiency. A restriction
+on what the sender can see must be imposed on `msg` separately. -/
+theorem protocol {O : Type u} [DecidableEq O] {M : Type} [DecidableEq M]
+    (record : Damage → O) (msg : Damage → M) :
+    (∃ f : O × M → Bool, Selective fun d => f (record d, msg d)) ↔
+    ∀ a b : Damage, record a = record b → recovers a → ¬ recovers b → msg a ≠ msg b := by
+  let all : List Damage := [⟨false, false⟩, ⟨false, true⟩, ⟨true, false⟩, ⟨true, true⟩]
+  have full (d : Damage) : d ∈ all := by
+    rcases d with ⟨a, b⟩
+    cases a <;> cases b
+    · exact .head _
+    · exact .tail _ (.head _)
+    · exact .tail _ (.tail _ (.head _))
+    · exact .tail _ (.tail _ (.tail _ (.head _)))
+  -- The question is recovery without intervention. The required write is its negation.
+  let q (d : Damage) := first d || second d
+  refine (selectiveIffDecode (fun d => (record d, msg d))).trans
+    (Iff.trans ?_ ((FiniteReading.extraIff all record q msg).trans ?_))
+  · constructor
+    · rintro ⟨f, h⟩
+      refine ⟨fun z => !(f z), fun d => ?_⟩
+      exact (congrArg Bool.not (h d)).trans (Bool.not_not _)
+    · rintro ⟨f, h⟩
+      exact ⟨fun z => !(f z), fun d => congrArg Bool.not (h ⟨d, full d⟩)⟩
+  · constructor
+    · intro h a b same yes no
+      exact h ⟨a, full a⟩ ⟨b, full b⟩ same ((recoveryIff a).mp yes)
+        (fun good => no ((recoveryIff b).mpr good))
+    · intro h a b same yes no
+      exact h a b same ((recoveryIff a).mpr yes) (fun good => no ((recoveryIff b).mp good))
+
 /-- With decidable message equality, the boundary for an executable intervention
 coincides with the boundary for propositional decoding in `messageIff`. -/
 theorem protocolIff {Q : Type u} [DecidableEq Q] (m : Bool → Q) :
@@ -412,13 +445,11 @@ theorem protocolIff {Q : Type u} [DecidableEq Q] (m : Bool → Q) :
   · rintro ⟨f, h⟩
     exact (messageIff m).mp ⟨fun p => f p.1 p.2 = false, fun d => (h d).2.symm⟩
   · intro sep
-    let read (q : Q) := decide (q = m true)
-    have correct : ∀ x, read (m x) = x
-      | true => decide_eq_true rfl
-      | false => decide_eq_false sep
-    obtain ⟨f, h⟩ := (selectiveIffDecode (fun d => (first d, m (second d)))).mpr
-      ⟨fun z => decideWrite z.1 (read z.2), fun d => congrArg (decideWrite (first d)) (correct _)⟩
-    exact ⟨fun x y => f (x, y), h⟩
+    have agree := (readsOffIffFibers (fun d => (first d, m (second d))) recovers).mp
+      ((messageIff m).mpr sep)
+    obtain ⟨f, h⟩ := (protocol (fun d => m (second d)) first).mpr
+      (fun a b same yes no e => no ((agree a b (Prod.ext e same)).mp yes))
+    exact ⟨fun x y => f (y, x), h⟩
 
 /-- No downstream decision rule on the two local certificates can do this. -/
 theorem alarmsInsufficient (a b : Bool → Bool) (f : Bool → Bool → Bool)

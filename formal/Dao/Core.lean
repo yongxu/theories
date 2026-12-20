@@ -2,6 +2,7 @@ import Dao.Core.Meta
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.FiniteReading
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.JointKernel
 import Dao.Core.Kernel.Unit

@@ -133,6 +133,8 @@ end Dao.Core.Mini
 
 
 class AtlasRepoTest(unittest.TestCase):
+    EXPECTED_LEAF_MODULES = 138
+
     def test_repo_validate_and_stats(self) -> None:
         proc = subprocess.run(
             [
@@ -153,8 +155,8 @@ class AtlasRepoTest(unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
         st = payload["stats"]
-        self.assertEqual(st["covered_leaf_modules"], 136)
-        self.assertEqual(st["live_leaf_modules"], 136)
+        self.assertEqual(st["covered_leaf_modules"], self.EXPECTED_LEAF_MODULES)
+        self.assertEqual(st["live_leaf_modules"], self.EXPECTED_LEAF_MODULES)
         self.assertEqual(st["dynamics"], 214)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
@@ -243,7 +245,18 @@ class AtlasRepoTest(unittest.TestCase):
         )
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
-        self.assertEqual(embedded["stats"]["covered_leaf_modules"], 136)
+        self.assertEqual(embedded["stats"]["covered_leaf_modules"], self.EXPECTED_LEAF_MODULES)
+        # Keep the constructive result and the limits on its scope visible together.
+        dynamics = {d["id"]: d for d in embedded["dynamics"]}
+        for did, module, anchors in (
+            ("D-CORE-062", "Dao.Core.Kernel.FiniteReading", ("solve", "extendIff", "extraIff")),
+            ("D-ALN-023", "Dao.Alignment.Governance.VoteHandoff",
+             ("sameAfterMail", "reauthorizeIff", "TwoSeats.tallyFails",
+              "TwoSeats.bitAtOne", "TwoSeats.bitAloneFails")),
+        ):
+            self.assertIn(module, dynamics[did]["modules"])
+            for anchor in anchors:
+                self.assertIn(f"{module}.{anchor}", dynamics[did]["lean_anchors"])
         self.assertEqual(embedded["stats"]["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(len(embedded["dynamics"]), res["stats"]["dynamics"])
         self.assertEqual(len(embedded["dynamic_relations"]), res["stats"]["dynamic_relations"])

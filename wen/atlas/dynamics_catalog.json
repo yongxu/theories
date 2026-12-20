@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 136,
+  "total_leaf_modules": 138,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -11,6 +11,7 @@
     "Dao.Alignment.Governance.GovRegistry",
     "Dao.Alignment.Governance.GovState",
     "Dao.Alignment.Governance.GovV5Contract",
+    "Dao.Alignment.Governance.VoteHandoff",
     "Dao.Alignment.OssCommitSplitBridge",
     "Dao.Alignment.Quantitative.CoGovernance",
     "Dao.Alignment.Quantitative.ProjectedReport",
@@ -93,6 +94,7 @@
     "Dao.Core.Kernel.CommonReading",
     "Dao.Core.Kernel.Continuation",
     "Dao.Core.Kernel.FiniteLog",
+    "Dao.Core.Kernel.FiniteReading",
     "Dao.Core.Kernel.Fixpoint",
     "Dao.Core.Kernel.Guarantee",
     "Dao.Core.Kernel.Handoff",
@@ -408,7 +410,8 @@
         "Dao.Core.Kernel.Observation.Closed",
         "Dao.Core.Kernel.Observation.closedIffRespects",
         "Dao.Core.Kernel.Observation.fiberSplitRefutesReadsOff",
-        "Dao.Core.Kernel.Observation.Response.sharedIffCommon"
+        "Dao.Core.Kernel.Observation.Response.sharedIffCommon",
+        "Dao.Core.Kernel.Observation.Response.conflict"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2338,16 +2341,23 @@
       "id": "D-ALN-023",
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
-      "title": "主权治理可执行步",
-      "summary": "Sound and complete executable governance transition step matching SovereignGovernance specs.",
+      "title": "治理可执行步与计票交接",
+      "summary": "govStepExec implements govStep exactly. For a fixed session, incoming batch and human approval flag, the tally and each incoming seat's prior voting status determine release and reauthorization. In the two-seat example, B sends the next ballot and the human approves. At one prior vote, the tally alone cannot predict reauthorization, but knowing whether B already voted suffices. That bit alone fails if zero votes are also possible.",
       "modules": [
-        "Dao.Alignment.Governance.GovExec"
+        "Dao.Alignment.Governance.GovExec",
+        "Dao.Alignment.Governance.VoteHandoff"
       ],
       "lean_anchors": [
         "Dao.Alignment.Governance.GovExec.hasMatchingLocalQueue",
         "Dao.Alignment.Governance.GovExec.govStepExec",
         "Dao.Alignment.Governance.GovExec.govStepExecSound",
-        "Dao.Alignment.Governance.GovExec.govStepExecIff"
+        "Dao.Alignment.Governance.GovExec.govStepExecIff",
+        "Dao.Alignment.Governance.VoteHandoff.receive",
+        "Dao.Alignment.Governance.VoteHandoff.sameAfterMail",
+        "Dao.Alignment.Governance.VoteHandoff.reauthorizeIff",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.tallyFails",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.bitAtOne",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.bitAloneFails"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -2686,15 +2696,20 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "精确摘要与纤维解码",
-      "summary": "Exact summary readouts and fiber decoders characterizing when a judgement factors faithfully through an observation map.",
+      "summary": "A judgement factors through an observation iff the judgement is constant on each fiber. On a finite list with decidable record equality, solve returns two listed cases with the same record and opposite Boolean answers or an exact reader that abstains on unseen records. With decidable message equality, an extra message suffices on the list iff it separates every conflicting pair.",
       "modules": [
-        "Dao.Core.Kernel.Observation"
+        "Dao.Core.Kernel.Observation",
+        "Dao.Core.Kernel.FiniteReading"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.ExactSummary",
         "Dao.Core.Kernel.Observation.exactSummaryIffClosedFibers",
         "Dao.Core.Kernel.Observation.readsOffIffFibers",
-        "Dao.Core.Kernel.Observation.fiberDecodeExactIff"
+        "Dao.Core.Kernel.Observation.fiberDecodeExactIff",
+        "Dao.Core.Kernel.FiniteReading.Answer",
+        "Dao.Core.Kernel.FiniteReading.solve",
+        "Dao.Core.Kernel.FiniteReading.extendIff",
+        "Dao.Core.Kernel.FiniteReading.extraIff"
       ],
       "pillar": "P1",
       "wall": "none",

@@ -1,30 +1,29 @@
 # 文 · 字义理势图谱 (`wen/atlas/`)
 
-A Git-native, mechanically verified, offline-browsable **Glyph–Sense–Dynamic Atlas** mapping Classical Chinese characters (with polyphony, positional shifts, `H0–H4` diachronic strata, and Four-Wall splits) to the purified `formal/Dao/` Lean formalization.
+The **Glyph–Sense–Dynamic Atlas** connects Classical Chinese senses to public declarations in `formal/Dao/`. The [coverage report](views/coverage_report.md) lists the current modules, anchor checks, mappings and gaps. Validation checks that the names resolve in the Lean source. The meaning of each connection still needs review against its hypotheses and counterexamples.
 
-## Completed 4-Layer Architecture (`216 / 216`, `unrepresented = 0`)
+## Four layers
 
-Across **120 / 120** Dao leaf modules and **1,322 / 1,322** live-verified public Lean anchors, every dynamic has a unique primary layer under the disjoint precedence `L1_primitive → L2_combinator → L3_law → L4_contract`:
+Each dynamic receives the first applicable layer below. `--require-full-4layer` reports any dynamic with no layer.
 
-| Layer | Count | Artifact / Basis | Details |
-|---|---:|---|---|
-| `L1_primitive` | **117** | `edges/sense_to_dynamic.json` | Single-character `exact_primitive` mappings |
-| `L2_combinator` | **55** | `compounds.json` | Disjoint `exact_combinator` compounds (transparent **L1+L2 Lexical Precision = 172/216**, **172/211 non-Wasm**, 81.5%) |
-| `L3_law` | **36** | [laws.json](laws.json) | `2` `wall_law` + `3` `instance_binding` + `31` `law_formula` (`LAW-001..LAW-036`), **36/36** clean in `resolve_wen.py --check-laws` |
-| `L4_contract` | **8** | [lowering_contracts.json](lowering_contracts.json) | `5` `L4_machine_refinement` + `3` `L4_meta_index` (`L4-001..L4-008`), `no_classical_glyph_by_design: true` |
-| `unrepresented` | **0** | `--require-full-4layer` | Full 4-layer closure achieved (`216 / 216`) |
+| Layer | Evidence |
+|---|---|
+| `L1_primitive` | A single sense with `exact_primitive` in [sense_to_dynamic.json](edges/sense_to_dynamic.json) |
+| `L2_combinator` | An `exact_combinator` in [compounds.json](compounds.json) |
+| `L3_law` | A law, wall or instance binding in [laws.json](laws.json) |
+| `L4_contract` | A machine refinement or metadata contract in [lowering_contracts.json](lowering_contracts.json) |
 
 All layers, relations, hazards, specimens, laws, and contracts can be browsed offline in the **7-tab** [views/atlas_explorer.html](views/atlas_explorer.html) (zero external URLs, deterministic output).
 
 ## Directory Layout
 
 - [schema.json](schema.json) — JSON Schema (Draft 2020-12) defining all atlas artifacts and enums.
-- [dynamics_catalog.json](dynamics_catalog.json) — **216** entries covering **120/120** leaf `.lean` modules under `formal/Dao/{Core,Analysis,Learning,Alignment}/`: **204** single-rank orthogonal dynamics (`Core=91`, `Analysis=36`, `Learning=22`, `Alignment=55`) plus **12** `CrossRank` unified mother laws (`D-XMOD-001..012`, each spanning 2+ Lean modules). All **1,322** Lean anchors (catalog + specimens + laws + lowering contracts) are live-verified public declarations in `formal/Dao/`. (Original 130 IDs and Wave-1/2/3/Phase-2/Phase-4 IDs remain intact; `D-CORE-091` = `Dao.Core.Basis` and `D-ALN-055` = `Dao.Alignment.BasisPullbacks`.)
+- [dynamics_catalog.json](dynamics_catalog.json) — Dynamics, their Lean modules and public anchors. A module can contribute to an existing dynamic. For example, [FiniteReading](../../formal/Dao/Core/Kernel/FiniteReading.lean) constructs a reader or exhibits a conflict on listed cases (`D-CORE-062`). [VoteHandoff](../../formal/Dao/Alignment/Governance/VoteHandoff.lean) applies `Observation.Response.conflict` to a fixed voting session (`D-ALN-023`). The caller supplies authenticated ballots and a fresh session ID.
 - `glyphs/` — Seven thematic shards (`01_unfolding_time.json` … `07_walls_logic_particles.json`) totaling **514** glyphs (`66+69+56+88+62+85+88`) and **2110** senses (`H0=508, H1=724, H2=259, H3=111, H4=508`; `with_h0=506`, `h0_exempt=8` [`估 刹 嵌 拼 恰 熵 谱 贴`], `missing_h0=0`).
-- `edges/` — `intra_glyph.json` (**2154** edges, incl. **303** `conflation_hazard` and **285** `shift_derives`; **0** undirected duplicates), `inter_glyph.json` (**1095** edges; **0** bare-char endpoints; degree histogram `0-deg=0`, `1-deg=0`, `2+-deg=514/514`), `sense_to_dynamic.json` (**1055** mappings; **209/216** mapped, `unmapped_yet=7` [`D-ALN-029..033` Wasm codecs, `D-CORE-091` Basis façade, `D-ALN-055` BasisPullbacks]), and `dynamic_relations.json` (**361** deduplicated, zero-self-loop edges connecting **216/216** dynamics with **0** isolated: `refines=76`, `instantiates=60`, `lifts_to=103`, `dual_of=8`, `obstructs=6`, `composes_with=105`, `counter_regime_of=3`; evidence: `lean_refines=75`, `lean_import=195`, `xmod_spine=60`, `math_dual=31`).
-- `compounds.json` — **165** curated compounds (`ordered_ab_ne_ba`: 32, `spanning_dim`: 30, `reduplication`: 6, `idiom_pair`: 97; `fit`: `exact_combinator`: 92, `partial_facet`: 68, `structural_analogy`: 5) delivering honest **L1+L2 Lexical Precision: 172/211 non-Wasm (81.5%; 172/216 total)** — `exact_primitive`: **117** dynamics, `exact_combinator`: **89** dynamics (non-compositional/coined labels, `S3` wall markers, `D-CORE-058` meta infrastructure, and DE-30 quarantined `D-ALN-038` honestly kept `partial_facet`/`structural_analogy`; `D-ALN-029..033` Wasm codecs, `D-CORE-091`, and `D-ALN-055` `unmapped_yet` with `no_classical_glyph_by_design: true`) — and **20** pure-atlas Classical Chinese specimens (`SPEC-01`–`SPEC-20`, **0** non-atlas CJK characters outside `「…」` and numerals).
+- `edges/` — Relationships within and between glyphs, sense-to-dynamic mappings, and [relations between dynamics](edges/dynamic_relations.json) with their evidence.
+- [compounds.json](compounds.json) — Compound meanings, fit and Classical Chinese specimens. The coverage report counts each dynamic once in the combined lexical total, including when both a sense and a compound match exactly.
 - [laws.json](laws.json) — **36 L3 Law Formulas & Wall/Instance Bindings** (`wen-atlas-laws-v1`, `LAW-001..LAW-036`: `2` `wall_law` + `3` `instance_binding` + `31` `law_formula`; supports `laws_shard_*.json` via `--include-shards`). Each `LAW-###` entry binds a `Dynamic.id` with `kind` (`law_formula` | `wall_law` | `instance_binding`), pure-atlas Classical Chinese `text`, structured `slots` (`premises` / `mechanism` / `conclusion`), optional `instantiation_of` + `domain_witness` (required for `instance_binding`), `sense_ids`, `compound_forms`, live public `lean_anchors`, and `note`. **36/36** clean in `resolve_wen.py --check-laws` (`unmapped=[]`, `ambig=0`).
-- [lowering_contracts.json](lowering_contracts.json) — **8 L4 Lowering & Meta-Infrastructure Contracts** (`wen-atlas-lowering-v1`, `L4-001..L4-008`: `5` `L4_machine_refinement` [`D-ALN-029..033` Wasm codecs] + `3` `L4_meta_index` [`D-CORE-058` pillar meta, `D-CORE-091` `Dao.Core.Basis`, `D-ALN-055` `Dao.Alignment.BasisPullbacks`]). Each `L4-###` entry binds a `Dynamic.id` with `layer`, literal `no_classical_glyph_by_design: true`, `lowering_of` target dynamics, non-empty `invariants`, live public `lean_anchors`, and `rationale`. Disjoint from `laws.json`.
+- [lowering_contracts.json](lowering_contracts.json) — Wasm codecs (`D-ALN-029..033`) and pillar metadata (`D-CORE-058`). Each contract records its target dynamics, invariants, public Lean anchors and rationale for `no_classical_glyph_by_design: true`. Disjoint from [laws.json](laws.json).
 - [scripts/atlas_tool.py](scripts/atlas_tool.py) — Stdlib-only CLI validator, query tool, resolver delegate, and deterministic renderer (safe under `python3 -B -O`). Tracks both **L1+L2 Lexical Precision** and disjoint **4-Layer Architectural Coverage** (`L1_primitive` → `L2_combinator` → `L3_law` → `L4_contract` → `unrepresented`).
 - [scripts/resolve_wen.py](scripts/resolve_wen.py) — Deterministic Classical Chinese contextual resolver & conflation-hazard detector (preserves `「…」` domain nouns, greedy longest-match compounds, polyphonic/particle disambiguation, honest `AMBIGUOUS_OPEN_LOCUS` [`未`] warnings, aggregated `Dynamic.id`s and live `lean_anchors`; zero `history/` reads). Supports `--check-laws` (with optional `--include-shards`) verifying `text` and every `slots.*` field strictly without weakening any hazard guard.
 - [tests/test_atlas.py](tests/test_atlas.py) — Focused stdlib `unittest` suite covering positive checks, negative gates (incl. `dynamic_relations`, `Compound.fit`, `--strict-topology`, `laws.json`, `lowering_contracts.json`, and `--require-full-4layer`), `resolve_wen.py` (`--check-specimens` and `--check-laws`), and 7-tab HTML/JS checks.
@@ -53,7 +52,7 @@ All layers, relations, hazards, specimens, laws, and contracts can be browsed of
 ## Stratification & Hard Gates
 
 1. **Sense ID format**: `<char>@<pinyin>@<era>` or `<char>@<pinyin>@<era>#<n>`. The `<char>`, `<pinyin>`, and `<era>` segments must match the owning glyph and sense fields.
-2. **120/120 live Lean coverage**: Every leaf `.lean` file in `formal/Dao/{Core,Analysis,Learning,Alignment}/` must be covered by at least one `Dynamic.modules` entry, and every `lean_anchor` must resolve to a **public** declaration in the live Lean source (namespace-aware parser, ignoring comments and string literals, rejecting `private`/`local`).
+2. **Live Lean coverage**. Every leaf `.lean` file in `formal/Dao/{Core,Analysis,Learning,Alignment}/` must be covered by at least one `Dynamic.modules` entry, and every `lean_anchor` must resolve to a **public** declaration in the live Lean source (namespace-aware parser, ignoring comments and string literals, rejecting `private`/`local`).
 3. **Four-Wall gate (`S3`/`U`)**: Any sense with `stratum` in `{"S3", "U"}` may only map to a `Dynamic` with `fit` in `{"counter_regime", "wall_marker"}` (`exact_primitive`, `partial_facet`, and `structural_analogy` are rejected).
 4. **`historical_only` gate**: Senses marked `historical_only` may not map with `fit: "exact_primitive"`.
 5. **`CrossRank` mother laws**: `Dynamic` entries with `rank: "CrossRank"` and ID `D-XMOD-###` must span **at least 2** live `Dao.{Core,Analysis,Learning,Alignment}.*` modules, and every listed anchor must exist as a public declaration in one of those modules.
@@ -74,7 +73,7 @@ python3 -B -O wen/atlas/scripts/atlas_tool.py validate
 # Validate with Wave-2/3 strict topology & specimen/law purity gates
 python3 -B -O wen/atlas/scripts/atlas_tool.py validate --strict-topology
 
-# Validate requiring full L1–L4 coverage across all 216 dynamics (Phase-4 final gate)
+# Check L1–L4 coverage across all catalogued dynamics
 python3 -B -O wen/atlas/scripts/atlas_tool.py validate --strict-topology --require-full-4layer
 
 # Validate including edge shards (edges/shard_*.json) and L3 law shards (laws_shard_*.json)
@@ -85,7 +84,8 @@ python3 -B -O wen/atlas/scripts/atlas_tool.py stats
 
 # Query senses, dynamics, modules, or conflation hazards
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --dynamic D-CORE-001
-python3 -B -O wen/atlas/scripts/atlas_tool.py query --module Dao.Core.Unfolding
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --module Dao.Core.Kernel.FiniteReading
+python3 -B -O wen/atlas/scripts/atlas_tool.py query --module Dao.Alignment.Governance.VoteHandoff
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --char 分 --era H1
 python3 -B -O wen/atlas/scripts/atlas_tool.py query --hazards
 
