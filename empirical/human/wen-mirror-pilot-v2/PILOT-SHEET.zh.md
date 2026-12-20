@@ -72,8 +72,8 @@
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:727-756`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:477-484`）。
-- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Fixpoint.lean:1014-1015`）。
+- `WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:729-730,753-758`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:483-490`）。
+- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:395-400,420-479`, `Deadlines.lean:159-160`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -98,7 +98,7 @@ theorem constitutionalBrakePreservation
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:308-309`）。
+- `Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:310-311`）。
 - `extendStep step extra` 与 `extendAsk ask more`：分别在和类型 `A ⊕ B`、`C ⊕ D` 上合并旧/新操作与提问（`Continuation.lean:82-89`）。
 
 ### 形式陈述（Lean 4 签名）
@@ -149,7 +149,7 @@ theorem extensionIff (step : S → A → S) (ask : C → S → Prop)
 ### 中性符号定义卡（对称 1–2 行）
 
 - `StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。
-- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ZiOperator.lean / CoupledWeb.lean`）。
+- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:129-130`, `ZiOperator.lean / CoupledWeb.lean`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -186,8 +186,8 @@ theorem ziComposeEmergesMacroZi
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `AuditGuard.lean:522-529`）。
-- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:269-271`, `JointKernel.lean:65-66`）。
+- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:25-26`, `AuditGuard.lean:527-530`）。
+- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:267-269`, `JointKernel.lean:67-68`）。
 
 ### 形式陈述（Lean 4 签名）
 

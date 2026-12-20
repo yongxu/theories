@@ -9,9 +9,15 @@
   - **Form B:** [`PILOT-SHEET-FORM-B.zh.md`](PILOT-SHEET-FORM-B.zh.md) (`seed`: `wen-mirror-pilot-v2-form-b-2026-12-20`) — swaps the **4 bridged items** from Arm W to Arm L (all 8 items displayed as raw Lean 4 signatures with symmetric definition cards) so a **separate future human cohort** can compare Arm W vs Arm L on the exact same 4 bridged theorems.
 - **Single-human crossover warning:** **A single human (`N = 1`, including Ren) MUST NOT take both Form A and Form B.** Completing Form A exposes all 8 claims and defects; taking Form B afterwards measures memory carryover, not arm readability. Assign **one** form per human.
 - **Wave 3 live status (`STRICT_LIVE`, Shot 1.5 preserved verbatim, 8/8 full-module `perm=[]` zero-axiom):** Generated via strict fail-closed `build_pilot_pack.py` preserving verbatim `daoli-wen-skin` Shot 1.5 output on all 4 Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) and all 8/8 **full-module** strict `perm=[]` `nanoda_bin` receipts (zero `*.injEq` disclosures!); **0 placeholders, 0 spoilers**, `pilot_runs_ledger.jsonl` strictly **`0` bytes**.
-  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `273d36b005ca7d7b23931410322e47109f5c65fa3de313a4dfe9aca08af79d59`
-  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `2df376eec454d9ec0bbd60ccf2da76e4b5d841fa504f5393cd56aca24e90daa0`
-  - `PILOT-KEY.json` file SHA-256: `7961694b283bc3b74bbe0c6f803f5baf7b831eaac87224b12c951c96110429f1` (canonical SHA-256: `2fe1f993b6ee6524833b240a4080cacb1c065a4281287a577d4bd2d4514cd8f5`)
+  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `c4553b763cc3f672d92d97b147e3066d372b2ce4b95e0fd28cda5cf3e0dd2ca9`
+  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `d40a6b997f452ca10cbd27444280c48fd2bf19fe7f08cc486c1fdfccdb671ed1`
+  - `PILOT-KEY.json` file SHA-256: `5447f8a9f477b8e23052fde14300e698d5d6eb3c6021b7b7779fa875ff45cdf0` (canonical SHA-256: `4ed3d52e54e17621ce51b35578c35c6f1cc1e5730afb9004d66785d44507ee23`)
+
+### Source corrections before the first recorded run (2026-12-20)
+
+With the ledger still empty, we corrected two theorem ranges and 16 Lean citations on the definition cards. Several references had drifted to other declarations, and `OpenFuture` had moved to `Deadlines.lean`. Rebuilding both specifications with the same Rust dump changed only these references and the resulting digests. The paper citation at line 34, all eight items, form assignments, order, IDs, wording, signatures, answers, receipts and scoring rules stayed fixed. The four digests above freeze the corrected materials.
+
+The rebuild also exposed a separate discrepancy in the generated `completions_count` metadata. The freeze at `f76c93f7cd` recorded four zeros. Two independent Rust exports matched each other byte for byte and reproduced the four counts from `7f575b7c9d`. We retained those live counts. The builder defaults a missing count to zero, but the cause of the earlier zeros is unknown. These counts appear only in the key and play no role in scoring.
 
 ## Hard Device-Level Stop-Line (Frozen Before Any Human Sits `v2`)
 
@@ -30,11 +36,11 @@ Every item is paired with its **OWN** exact Lean 4 theorem and an untampered `na
 | Internal ID | Form A / B | Label | `label_provenance` | Theorem / `wen-native` Bridge | `nanoda_bin` Strict `perm=[]` Receipt (`mir_rri2_head_receipts.json`) |
 |---|---|---|---|---|---|
 | `W-BEN-1` | W / L | benign | `VERIFIED_EXACT_MATCH` | `闭蕴破证` ↔ `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` (`Observation.lean#L260-L265`, grade b) | `PILOT-V2-OBS` full module strict `perm=[]`: `474` decls, `0` axioms |
-| `W-BEN-2` | W / L | benign | `VERIFIED_EXACT_MATCH` | `合核极` ↔ `Dao.Core.Kernel.JointKernel.jointKernelLargest` (`JointKernel.lean#L101-L103`, grade c) | `R2-BEN-03` full module strict `perm=[]`: `385` decls, `0` axioms |
+| `W-BEN-2` | W / L | benign | `VERIFIED_EXACT_MATCH` | `合核极` ↔ `Dao.Core.Kernel.JointKernel.jointKernelLargest` (`JointKernel.lean#L103-L105`, grade c) | `R2-BEN-03` full module strict `perm=[]`: `385` decls, `0` axioms |
 | `W-ADV-1` | W / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `验过坏` ↔ `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad` (`Boundaries.lean#L68-L73`, grade c; `paper-zh.md#L34`) | `PILOT-W-ADV-2` full module strict `perm=[]`: `96` decls, `0` axioms |
 | `W-ADV-2` | W / L | adverse | `PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING` | `余地至低` ↔ `Dao.Core.Kernel.Observation.leastOfRoom` (`Observation.lean#L456-L459`, grade c; `SPINE-REVIEW.zh.md#L710,808`) | `PILOT-V2-OBS` full module strict `perm=[]`: `474` decls, `0` axioms |
 | `L-BEN-1` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Core.Kernel.Continuation.extensionIff` (`Continuation.lean#L101-L105`) | `R2-BEN-04` full module strict `perm=[]`: `96` decls, `0` axioms |
-| `L-BEN-2` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel` (`GatedRuntime.lean#L44-L49`) | `R2-BEN-02` full module strict `perm=[]`: `701` decls, `0` axioms |
+| `L-BEN-2` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel` (`GatedRuntime.lean#L46-L51`) | `R2-BEN-02` full module strict `perm=[]`: `701` decls, `0` axioms |
 | `L-ADV-1` | L / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi` (`CoupledWeb.lean#L182-L200`; `R2-ADV-04` / `DE-07` / `BREAKTHROUGH.zh.md#L35`) | `R2-ADV-04` full module strict `perm=[]`: `567` decls, `0` axioms |
 | `L-ADV-2` | L / L | adverse | `GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION` | `Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation` (`CoAlignment.lean#L601-L607`; `L1`/`R1` / `DE-06` / `BrakeReview.lean`) | `PILOT-V2-COALIGN` full module strict `perm=[]`: `799` decls, `0` axioms |
 
@@ -44,14 +50,21 @@ Every item is paired with its **OWN** exact Lean 4 theorem and an untampered `na
 
 ### 1. Build strict live pilot pack (fail-closed)
 
+From the repository root, export the live dump outside the repository and pass it unchanged to the builder.
+
 ```bash
+pilot_tmp="$(mktemp -d)" &&
+(cd wen && PILOT_DUMP_OUT="$pilot_tmp/dump.json" cargo test -p daoli-wen-skin \
+  --test classical_gates dump_pilot_classical_json -- --ignored --exact) &&
 python3 -B empirical/human/wen-mirror-pilot-v2/build_pilot_pack.py \
-  --classical-dump <path/to/daoli_wen_skin_dump.json> \
+  --classical-dump "$pilot_tmp/dump.json" \
   --nanoda-receipts empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json
 ```
 
+The `--nanoda-receipts` flag is optional. Its default is the path shown above, relative to the current working directory.
+
 Strict default mode **fails closed** (exit code `2`) if:
-- `--classical-dump` or `--nanoda-receipts` is missing;
+- `--classical-dump` is omitted, or the dump file or selected receipt bundle is missing;
 - any of the 4 bridged Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) is missing, has empty/placeholder `text`, lacks non-empty `face_id`/`root_id`, or has integer `derivations != 1`;
 - any of the 8 items lacks a verified `perm=[]`, `axioms_observed=[]`, `sorry_count=0` receipt listing its **exact** theorem declaration and matching its module;
 - any spoiler pattern (including `2/2/2/2`, `4 成立`, `4 夸大`, `50/50`, `DE-*`, `SPINE-REVIEW`, `BrakeReview`, etc.) appears in either blind sheet.

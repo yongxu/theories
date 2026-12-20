@@ -7,6 +7,7 @@ Checks:
 - Zero spoilers and explicit N=1 crossover warnings in Form A & Form B sheets.
 - Receipt-module == theorem-module and live dual-kernel strict perm=[] verification
   on all 8/8 exact theorems + exact formal_statement_sha256 parity with formal/Dao/.
+- Lean theorem and numbered definition-card references resolve against live source.
 - Bilingual iff parity (`当且仅当` <-> `if and only if`).
 - Form A/B bridged swap invariant and PILOT-KEY.json SHA-256 integrity.
 - Strict fail-closed build_pilot_pack.py checks (missing dump, missing item,
@@ -20,6 +21,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -181,6 +183,86 @@ class TestPilotV2(unittest.TestCase):
                 f"formal_statement_sha256 mismatch for {iid}",
             )
 
+    def test_lean_source_locations(self) -> None:
+        readme = README_PATH.read_text(encoding="utf-8")
+        sheets = {form: path.read_text(encoding="utf-8") for form, path in
+                  (("A", SHEET_A_PATH), ("B", SHEET_B_PATH))}
+        cards = {}
+        binders = {}
+        for item in self.spec["items"]:
+            path = Path("formal", *item["nanoda_module"].split(".")).with_suffix(".lean")
+            source = (REPO_ROOT / path).read_text(encoding="utf-8")
+            signature = item["lean_signature_verbatim"]
+            self.assertEqual(source.count(signature), 1, path)
+            start = source.count("\n", 0, source.index(signature)) + 1
+            end = start + len(signature.splitlines()) - 1
+            span = f"#L{start}-L{end}"
+            reference = f"`{item['lean_decl']}` (`{path.name}{span}`"
+            self.assertTrue(reference in readme, f"Missing README reference to {path.name}{span}")
+            if path.name == "Boundaries.lean":
+                # The provenance anchor here is a paper. The cards cite two binders.
+                self.assertEqual(
+                    item["source_anchor"],
+                    "HEAD:docs/papers/unified-theory-of-compositional-alignment/paper-zh.md#L34",
+                )
+                binders["prefixOf"] = [f"Boundaries.lean:{start}-{start + 1}"]
+                binders["refutes"] = [f"Boundaries.lean:{end - 1}-{end}"]
+            else:
+                self.assertEqual(item["source_anchor"], f"HEAD:{path}{span}")
+            for card in item["def_cards_l"]:
+                refs = re.findall(r"\w+\.lean:[\d,-]+", card)
+                if refs:
+                    term = card.split("`")[1].split()[0]
+                    self.assertNotIn(term, cards)
+                    cards[term] = refs
+                    for form, sheet in sheets.items():
+                        if item[f"arm_form_{form.lower()}"] == "L":
+                            self.assertTrue(card in sheet, f"Stale {term} reference in Form {form}")
+
+        # The cited blocks end at a blank line. A group spans its first through
+        # last declaration, with separate groups for non-contiguous citations.
+        def cite(module: str, *groups: str) -> str:
+            path, = (REPO_ROOT / "formal/Dao").rglob(f"{module}.lean")
+            lines = path.read_text(encoding="utf-8").splitlines()
+            ranges = []
+            for group in groups:
+                starts = []
+                for name in group.split():
+                    header = re.compile(rf"^(?:def|structure|inductive) {re.escape(name)}\b")
+                    line, = [i for i, text in enumerate(lines, 1) if header.match(text)]
+                    starts.append(line)
+                self.assertEqual(starts, sorted(starts))
+                end = starts[-1]
+                while end < len(lines) and lines[end].strip():
+                    end += 1
+                ranges.append(f"{starts[0]}-{end}")
+            return f"{module}.lean:" + ",".join(ranges)
+
+        self.assertEqual(cards, {
+            "Closed": [cite("Observation", "Closed")],
+            "Box": [cite("Observation", "Box")],
+            "ViabilityCert": [cite("Fixpoint", "ViabilityCert")],
+            "JointKernel": [cite("JointKernel", "withJumps JointKernel")],
+            **binders,
+            "Exceeds": [cite("Observation", "Exceeds Rising")],
+            "Room": [cite("Observation", "Frontier", "Room Least")],
+            "Same": [cite("Continuation", "after Same"), cite("Observation", "ContextEq")],
+            "extendStep": [cite("Continuation", "extendStep extendAsk")],
+            "gatedRuntimeProcess": [
+                cite("GatedRuntime", "gatedRuntimeProcess"), cite("AuditGuard", "AuditSafe"),
+            ],
+            "ViabilityKernel": [cite("Fixpoint", "ViabilityKernel"), cite("JointKernel", "CanStep")],
+            "QuoteSeam.wellStratified": [cite("SituationOperator", "QuoteSeam.wellStratified")],
+            "WriteClosure": [
+                cite("Observation", "WriteClosure", "AirGapCut"),
+                cite("CoAlignment", "brakeSafe brakeRecover"),
+            ],
+            "constitutionalBrakeProcess": [
+                cite("CoAlignment", "BrakeAction", "constitutionalBrakeProcess"),
+                cite("Deadlines", "OpenFuture"),
+            ],
+        })
+
     def test_form_a_b_swap_and_key_integrity(self) -> None:
         verified_key = self.scorer.load_and_verify_key(KEY_PATH)
         self.assertEqual(verified_key["study_classification"], "INTERNAL_AUTHOR_PILOT_NOT_BLIND_EXTERNAL")
@@ -195,6 +277,13 @@ class TestPilotV2(unittest.TestCase):
         by_id_a = {r["item_id"]: r for r in verified_key["items"]}
         by_id_b = {r["item_id"]: r for r in verified_key["form_b_items"]}
         self.assertEqual(set(by_id_a.keys()), set(by_id_b.keys()))
+        for item in self.spec["items"]:
+            for form in (by_id_a, by_id_b):
+                self.assertEqual(form[item["item_id"]]["source_anchor"], item["source_anchor"])
+        readme = README_PATH.read_text(encoding="utf-8")
+        for field in ("sheet_form_a_sha256", "sheet_form_b_sha256", "canonical_sha256"):
+            self.assertEqual(readme.count(verified_key[field]), 1, field)
+        self.assertEqual(readme.count(self.builder.sha256_hex(KEY_PATH.read_bytes())), 1)
         bridged_swapped = 0
         for iid, ea in by_id_a.items():
             eb = by_id_b[iid]

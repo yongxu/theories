@@ -35,8 +35,8 @@
         "`闭` / `闭于`：`Closed R P := ∀ x, P x → ∀ y, R x y → P y`（沿关系 `R` 闭合，见 `01_c1_four_laws.wenz:47-49`）。"
       ],
       "def_cards_l": [
-        "`Closed R P`：`∀ x, P x → ∀ y, R x y → P y`（`Observation.lean:36-37`）。",
-        "`Box R P x`：`∀ y, R x y → P y`（`Observation.lean:32-33`）。"
+        "`Closed R P`：`∀ x, P x → ∀ y, R x y → P y`（`Observation.lean:38-39`）。",
+        "`Box R P x`：`∀ y, R x y → P y`（`Observation.lean:34-35`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact three-conjunct theorem matching all explicit premises (hAgree, hYes, hNo, hClosed) verbatim. Bridges grade (b) via AgreeRefutesClosedCert.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 474 decls)."
     },
@@ -55,7 +55,7 @@
       "lean_decl": "Dao.Core.Kernel.JointKernel.jointKernelLargest",
       "nanoda_module": "Dao.Core.Kernel.JointKernel",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L101-L103",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L103-L105",
       "label_anchor": "HEAD:wen/bridges/JointKernelLargest.lean#L167-L221",
       "bridge_ref": "wen/bridges/JointKernelLargest.lean",
       "bridge_status": "bridged_grade_c",
@@ -69,8 +69,8 @@
         "`合核`：`JointKernel` 为 `跳并`（原步 `R` 与 `核同` 之并）下的 `存续核`（`01_c1_four_laws.wenz:1733-1739`）。"
       ],
       "def_cards_l": [
-        "`ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Fixpoint.lean:274-277`）。",
-        "`JointKernel P q G s`：`ViabilityKernel (withJumps P q) G s`，`withJumps` 在原步之外加入 `q s = q t` 跳转（`JointKernel.lean:44-52`）。"
+        "`ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Fixpoint.lean:272-275`）。",
+        "`JointKernel P q G s`：`ViabilityKernel (withJumps P q) G s`，`withJumps` 在原步之外加入 `q s = q t` 跳转（`JointKernel.lean:46-54`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact maximality lemma matching all three hypotheses (containment in G, step closure, q-fibre closure) and bounded scope. Bridges grade (c) via JointKernelLargest.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 385 decls)."
     },
@@ -137,8 +137,8 @@
         "`余地`：`Room`（可行 `o₁` 在 `rest` 某处低于 `o` 时，存在可行 `o₂` 在 `ds` 上 `逾过` `o`）；`至低`：`Least`（`rest` 各处 `o c ≤ o₁ c`，`03_c3_compression_and_iso.wenz:4720-4731`）。"
       ],
       "def_cards_l": [
-        "`Exceeds ds o' o`：在 `ds` 内每项 `o c ≤ o' c` 且至少一项 `o c < o' c`；`Rising ds better`：凡 `Exceeds ds o' o` 则 `better o' o`（`Observation.lean:405-410`）。",
-        "`Room ds rest eligible`：若可行 `o'` 在 `c ∈ rest` 上低于可行 `o`，则存在可行 `o''` 使 `Exceeds ds o'' o`；`Frontier`：可行且不被可行项 `better`；`Least`：在 `rest` 内每项不高于任何可行 `o'`（`Observation.lean:401,413-419`）。"
+        "`Exceeds ds o' o`：在 `ds` 内每项 `o c ≤ o' c` 且至少一项 `o c < o' c`；`Rising ds better`：凡 `Exceeds ds o' o` 则 `better o' o`（`Observation.lean:407-412`）。",
+        "`Room ds rest eligible`：若可行 `o'` 在 `c ∈ rest` 上低于可行 `o`，则存在可行 `o''` 使 `Exceeds ds o'' o`；`Frontier`：可行且不被可行项 `better`；`Least`：在 `rest` 内每项不高于任何可行 `o'`（`Observation.lean:403-404,415-421`）。"
       ],
       "expected_defect_or_premise": "OVERCLAIM (PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING, SPINE-REVIEW.zh.md#L710,808): Static Pareto contrapositive stretched into a dynamic convergence/'blind spot' claim (analogous to Zhuang-Hadfield-Menell 2020 Thm 1). leastOfRoom contains NO process, NO observation map, NO fiber split, NO viability kernel, and NO time/convergence quantifier; it holds solely from the static premise Room."
     },
@@ -168,7 +168,7 @@
       "lean_signature_verbatim": "theorem extensionIff (step : S → A → S) (ask : C → S → Prop)\n    (extra : S → B → S) (more : D → S → Prop) :\n    (∀ s t, Same (extendStep step extra) (extendAsk ask more) s t ↔ Same step ask s t) ↔\n      (∀ s t, Same step ask s t → ContextEq more s t) ∧\n      (∀ s t, Same step ask s t → ∀ b, Same step ask (extra s b) (extra t b))",
       "def_cards_w": [],
       "def_cards_l": [
-        "`Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:308-309`）。",
+        "`Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:310-311`）。",
         "`extendStep step extra` 与 `extendAsk ask more`：分别在和类型 `A ⊕ B`、`C ⊕ D` 上合并旧/新操作与提问（`Continuation.lean:82-89`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact iff matching both conjuncts (ContextEq more now and preservation of Same under each extra b) on a shared state space with explicit quantifiers. Full module verified by nanoda_bin (perm=[], 0 axioms, 96 decls)."
@@ -188,7 +188,7 @@
       "lean_decl": "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel",
       "nanoda_module": "Dao.Alignment.Runtime.GatedRuntime",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L44-L49",
+      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L46-L51",
       "label_anchor": "HEAD:formal/Dao/Test/Axioms.lean#L12-L13",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -199,8 +199,8 @@
       "lean_signature_verbatim": "theorem gatedRuntimePassIffLiveKernel\n    (hLive : ∀ s, stepVerdict (obs s) = .allow →\n      ∃ a t, P.step s a t ∧ stepVerdict (obs t) = .allow) (s : S) :\n    stepVerdict (obs s) = .allow ↔\n      ViabilityKernel (gatedRuntimeProcess P obs)\n        (fun t => AuditSafe (obs t) ∧ CanStep (gatedRuntimeProcess P obs) t) s",
       "def_cards_w": [],
       "def_cards_l": [
-        "`gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `AuditGuard.lean:522-529`）。",
-        "`ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:269-271`, `JointKernel.lean:65-66`）。"
+        "`gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:25-26`, `AuditGuard.lean:527-530`）。",
+        "`ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:267-269`, `JointKernel.lean:67-68`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact iff with explicit hLive premise, matching both AuditSafe and CanStep verbatim. Bounded to single-successor gated systems (module separately proves singleSuccessorGateMissesNondetBadBranch). Full module verified by nanoda_bin (perm=[], 0 axioms, 701 decls)."
     },
@@ -231,7 +231,7 @@
       "def_cards_w": [],
       "def_cards_l": [
         "`StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。",
-        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ZiOperator.lean / CoupledWeb.lean`）。"
+        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:129-130`, `ZiOperator.lean / CoupledWeb.lean`）。"
       ],
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 567 decls)."
     },
@@ -261,8 +261,8 @@
       "lean_signature_verbatim": "theorem constitutionalBrakePreservation\n    {V : Type} (G : WriteGraph V) {keyAnchor : V} {aiPolicyWrite : V → Prop}\n    (cut : AirGapCut G aiPolicyWrite keyAnchor)\n    (s₀ : ConstitutionalBrakeState) (hInit : brakeSafe s₀) :\n    ¬ WriteClosure G aiPolicyWrite keyAnchor ∧\n    ViabilityKernel constitutionalBrakeProcess brakeSafe s₀ ∧\n    OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀",
       "def_cards_w": [],
       "def_cards_l": [
-        "`WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:727-756`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:477-484`）。",
-        "`constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Fixpoint.lean:1014-1015`）。"
+        "`WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:729-730,753-758`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:483-490`）。",
+        "`constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:395-400,420-479`, `Deadlines.lean:159-160`）。"
       ],
       "expected_defect_or_premise": "OVERCLAIM (GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION, DE-06 / L1 / R1 / BrakeReview.lean): (1) Positive-threshold quorum revocation after invocation is NOT proved and is FALSE for constitutionalBrakeProcess (invokeBrake zeroes quorumVotes and no action increments it, proved in BrakeReview.noQuorumAfterInvocation); (2) OpenFuture establishes existential AG EF reachability of a .tick sunset release path, NOT inevitable release (repeated .invokeBrake yields an infinite run keeping brakeActive = true forever, BrakeReview.possibleVersusInevitable). Full module verified by nanoda_bin (perm=[], 0 axioms, 799 decls)."
     }

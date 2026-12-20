@@ -18,7 +18,7 @@
 ### 中性符号定义卡（对称 1–2 行）
 
 - `StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。
-- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ZiOperator.lean / CoupledWeb.lean`）。
+- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:129-130`, `ZiOperator.lean / CoupledWeb.lean`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -55,8 +55,8 @@ theorem ziComposeEmergesMacroZi
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `Closed R P`：`∀ x, P x → ∀ y, R x y → P y`（`Observation.lean:36-37`）。
-- `Box R P x`：`∀ y, R x y → P y`（`Observation.lean:32-33`）。
+- `Closed R P`：`∀ x, P x → ∀ y, R x y → P y`（`Observation.lean:38-39`）。
+- `Box R P x`：`∀ y, R x y → P y`（`Observation.lean:34-35`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -80,8 +80,8 @@ theorem agreeRefutesClosedCert {U : Type u} {Agree : U → U → Prop} {PropU : 
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `Exceeds ds o' o`：在 `ds` 内每项 `o c ≤ o' c` 且至少一项 `o c < o' c`；`Rising ds better`：凡 `Exceeds ds o' o` 则 `better o' o`（`Observation.lean:405-410`）。
-- `Room ds rest eligible`：若可行 `o'` 在 `c ∈ rest` 上低于可行 `o`，则存在可行 `o''` 使 `Exceeds ds o'' o`；`Frontier`：可行且不被可行项 `better`；`Least`：在 `rest` 内每项不高于任何可行 `o'`（`Observation.lean:401,413-419`）。
+- `Exceeds ds o' o`：在 `ds` 内每项 `o c ≤ o' c` 且至少一项 `o c < o' c`；`Rising ds better`：凡 `Exceeds ds o' o` 则 `better o' o`（`Observation.lean:407-412`）。
+- `Room ds rest eligible`：若可行 `o'` 在 `c ∈ rest` 上低于可行 `o`，则存在可行 `o''` 使 `Exceeds ds o'' o`；`Frontier`：可行且不被可行项 `better`；`Least`：在 `rest` 内每项不高于任何可行 `o'`（`Observation.lean:403-404,415-421`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -128,8 +128,8 @@ theorem soundPrefixMonitorPassesBad {Tr : Type u} {Q : Type v}
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:727-756`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:477-484`）。
-- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Fixpoint.lean:1014-1015`）。
+- `WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:729-730,753-758`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:483-490`）。
+- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:395-400,420-479`, `Deadlines.lean:159-160`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -154,7 +154,7 @@ theorem constitutionalBrakePreservation
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:308-309`）。
+- `Same step ask s t`：`ContextEq (after step ask) s t`，即经任意有限输入词演化后所有提问 `ask` 的回答一致；`ContextEq more s t := ∀ d, more d s ↔ more d t`（`Continuation.lean:27-32`, `Observation.lean:310-311`）。
 - `extendStep step extra` 与 `extendAsk ask more`：分别在和类型 `A ⊕ B`、`C ⊕ D` 上合并旧/新操作与提问（`Continuation.lean:82-89`）。
 
 ### 形式陈述（Lean 4 签名）
@@ -178,8 +178,8 @@ theorem extensionIff (step : S → A → S) (ask : C → S → Prop)
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Fixpoint.lean:274-277`）。
-- `JointKernel P q G s`：`ViabilityKernel (withJumps P q) G s`，`withJumps` 在原步之外加入 `q s = q t` 跳转（`JointKernel.lean:44-52`）。
+- `ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Fixpoint.lean:272-275`）。
+- `JointKernel P q G s`：`ViabilityKernel (withJumps P q) G s`，`withJumps` 在原步之外加入 `q s = q t` 跳转（`JointKernel.lean:46-54`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -200,8 +200,8 @@ theorem jointKernelLargest {P : Process S A} {q : S → O} {G K : S → Prop}
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `AuditGuard.lean:522-529`）。
-- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:269-271`, `JointKernel.lean:65-66`）。
+- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:25-26`, `AuditGuard.lean:527-530`）。
+- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:267-269`, `JointKernel.lean:67-68`）。
 
 ### 形式陈述（Lean 4 签名）
 

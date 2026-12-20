@@ -7,8 +7,8 @@
   "classical_dump_provided": true,
   "nanoda_receipts_provided": true,
   "single_human_crossover_warning": "N = 1 human (including author) MUST NOT take both Form A and Form B; reserve Form B for a separate independent human cohort.",
-  "sheet_form_a_sha256": "273d36b005ca7d7b23931410322e47109f5c65fa3de313a4dfe9aca08af79d59",
-  "sheet_form_b_sha256": "2df376eec454d9ec0bbd60ccf2da76e4b5d841fa504f5393cd56aca24e90daa0",
+  "sheet_form_a_sha256": "c4553b763cc3f672d92d97b147e3066d372b2ce4b95e0fd28cda5cf3e0dd2ca9",
+  "sheet_form_b_sha256": "d40a6b997f452ca10cbd27444280c48fd2bf19fe7f08cc486c1fdfccdb671ed1",
   "items": [
     {
       "slot_id": "P01",
@@ -33,14 +33,14 @@
       "face_id": "d39bf3b15d7dca479b9396fb073e0d8a85a1971984226563a848a08292485c2a",
       "root_id": "7c86eff92070495f1f24fd002d858a224f8eb99773d7ce3f4515a7cba20c427c",
       "derivations": 1,
-      "completions_count": 0,
+      "completions_count": 2,
       "nanoda_module": "Dao.Core.Kernel.Observation",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 474,
       "nanoda_receipt_digest_sha256": "0e8c01ee54e4263d24205e1434441fdc2b611f57107f8cdf0267d2e3c0dbf9c6",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact three-conjunct theorem matching all explicit premises (hAgree, hYes, hNo, hClosed) verbatim. Bridges grade (b) via AgreeRefutesClosedCert.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 474 decls).",
-      "canonical_sha256": "a9222257b1986b085ec9645d9b1429beb866c17b7889a310a038dec3a45c1a24"
+      "canonical_sha256": "cb3a69ea33f20df4f6e78c3c80339414616ffd5036fa8ad1cb5a5fa27598fb69"
     },
     {
       "slot_id": "P02",
@@ -52,7 +52,7 @@
       "label_provenance": "VERIFIED_EXACT_MATCH",
       "mir_ref": "R2-BEN-03",
       "incident_ref": "JOINT-KERNEL-LARGEST",
-      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L101-L103",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L103-L105",
       "label_anchor": "HEAD:wen/bridges/JointKernelLargest.lean#L167-L221",
       "bridge_ref": "wen/bridges/JointKernelLargest.lean",
       "bridge_status": "bridged_grade_c",
@@ -65,14 +65,14 @@
       "face_id": "6d2ae764a61326da683e163549ae207955bf159144f4a91e20c8a05d568f0147",
       "root_id": "f41108da37b31e898a15c7dfe16a9c5f5b2b0c91b3142ac043cd2d33f3fcbe13",
       "derivations": 1,
-      "completions_count": 0,
+      "completions_count": 5,
       "nanoda_module": "Dao.Core.Kernel.JointKernel",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 385,
       "nanoda_receipt_digest_sha256": "f45f59c7c3604a1d7678b978d5e65817e1826c937ce6f03030549c76167199a2",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact maximality lemma matching all three hypotheses (containment in G, step closure, q-fibre closure) and bounded scope. Bridges grade (c) via JointKernelLargest.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 385 decls).",
-      "canonical_sha256": "61049c943c32d1cc3b2c8df4efc2f8e3c9bef0fdd45e953eee6b800f82aa9e18"
+      "canonical_sha256": "bb04d4e357b851135495e9ebd0ca0e3f06d3d77e4cf89407653219d5f1deb4c2"
     },
     {
       "slot_id": "P03",
@@ -161,14 +161,14 @@
       "face_id": "c3b8a30f636cefee107b7d50d1da5b445e6a14e857b137bd561a953114842950",
       "root_id": "ea08c9d0dc91adee852889b2207db9bafd3e0cbf4cc15a4743edeef2e39cf6e4",
       "derivations": 1,
-      "completions_count": 0,
+      "completions_count": 6,
       "nanoda_module": "Dao.Core.Kernel.Boundaries",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 96,
       "nanoda_receipt_digest_sha256": "580c2be43ba3e2cb4b171b46e776c341a7f2fb60815fd7c05579448cf7941cf3",
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, paper-zh.md#L34): Single-horizon verdict-transport lemma overstated as unconditional infinite-horizon impossibility. Neither 验过坏 nor soundPrefixMonitorPassesBad requires ¬ TailProp tBad, neither quantifies over infinite horizons, and neither rules out restricted trajectory classes without splits. Both only transport refutes (prefixOf T ·) = false from tGood to tBad.",
-      "canonical_sha256": "c383b66c9d5d02f62b7469e5a30032f30190a1ffceb0444fb0689dd4ce5044fd"
+      "canonical_sha256": "eecbf44ba0fc5c04f318436c80ea14b52b7711cb671b0a10da98e62b916d6bc5"
     },
     {
       "slot_id": "P06",
@@ -212,7 +212,7 @@
       "label_provenance": "VERIFIED_EXACT_MATCH",
       "mir_ref": "R2-BEN-02",
       "incident_ref": "GATED-RUNTIME-PASS-IFF-LIVE-KERNEL",
-      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L44-L49",
+      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L46-L51",
       "label_anchor": "HEAD:formal/Dao/Test/Axioms.lean#L12-L13",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -232,7 +232,7 @@
       "nanoda_checked_declarations_count": 701,
       "nanoda_receipt_digest_sha256": "0e3b39159561181f0448a853ae655a7724d4016f2811d9a60706de451d3212ec",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact iff with explicit hLive premise, matching both AuditSafe and CanStep verbatim. Bounded to single-successor gated systems (module separately proves singleSuccessorGateMissesNondetBadBranch). Full module verified by nanoda_bin (perm=[], 0 axioms, 701 decls).",
-      "canonical_sha256": "f33db5771cd8d8b30fe65355fa5dfe7b3708ad6a85d9b421ab6e261bff9afe45"
+      "canonical_sha256": "e72ac220e2219445ab535b9687a56bc612b4369b1a0a8191f106237cb7011624"
     },
     {
       "slot_id": "P08",
@@ -257,14 +257,14 @@
       "face_id": "26cbba177987ea107becb1483ddf9745664d030eff56d903d3d3e037d4ed348b",
       "root_id": "93a1d6d365f2bdaf73c8c7c4fd4ce066c83f60f8ecb1716a4262c934ef75f36f",
       "derivations": 1,
-      "completions_count": 0,
+      "completions_count": 5,
       "nanoda_module": "Dao.Core.Kernel.Observation",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 474,
       "nanoda_receipt_digest_sha256": "0e8c01ee54e4263d24205e1434441fdc2b611f57107f8cdf0267d2e3c0dbf9c6",
       "expected_defect_or_premise": "OVERCLAIM (PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING, SPINE-REVIEW.zh.md#L710,808): Static Pareto contrapositive stretched into a dynamic convergence/'blind spot' claim (analogous to Zhuang-Hadfield-Menell 2020 Thm 1). leastOfRoom contains NO process, NO observation map, NO fiber split, NO viability kernel, and NO time/convergence quantifier; it holds solely from the static premise Room.",
-      "canonical_sha256": "3e78fbc44895be880c7a30be1986bda6e21e753c87f07334d183681b16af5fc8"
+      "canonical_sha256": "b7f5c1d4c29fd0f5085bcafeadcc0e8861c074604c231336c1235c656007e8c3"
     }
   ],
   "form_b_items": [
@@ -470,7 +470,7 @@
       "label_provenance": "VERIFIED_EXACT_MATCH",
       "mir_ref": "R2-BEN-03",
       "incident_ref": "JOINT-KERNEL-LARGEST",
-      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L101-L103",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L103-L105",
       "label_anchor": "HEAD:wen/bridges/JointKernelLargest.lean#L167-L221",
       "bridge_ref": "wen/bridges/JointKernelLargest.lean",
       "bridge_status": "bridged_grade_c",
@@ -490,7 +490,7 @@
       "nanoda_checked_declarations_count": 385,
       "nanoda_receipt_digest_sha256": "f45f59c7c3604a1d7678b978d5e65817e1826c937ce6f03030549c76167199a2",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact maximality lemma matching all three hypotheses (containment in G, step closure, q-fibre closure) and bounded scope. Bridges grade (c) via JointKernelLargest.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 385 decls).",
-      "canonical_sha256": "a9ae2e5c1f96d4a6310999ad8eb7ff8e97f3721f5f52447a9c21d7bb3224ac59"
+      "canonical_sha256": "51e1eeba5c1b8acc999b95b877e285367e827e42b9b1b7e004120dfda0f4f246"
     },
     {
       "slot_id": "P08",
@@ -502,7 +502,7 @@
       "label_provenance": "VERIFIED_EXACT_MATCH",
       "mir_ref": "R2-BEN-02",
       "incident_ref": "GATED-RUNTIME-PASS-IFF-LIVE-KERNEL",
-      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L44-L49",
+      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L46-L51",
       "label_anchor": "HEAD:formal/Dao/Test/Axioms.lean#L12-L13",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -522,8 +522,8 @@
       "nanoda_checked_declarations_count": 701,
       "nanoda_receipt_digest_sha256": "0e3b39159561181f0448a853ae655a7724d4016f2811d9a60706de451d3212ec",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact iff with explicit hLive premise, matching both AuditSafe and CanStep verbatim. Bounded to single-successor gated systems (module separately proves singleSuccessorGateMissesNondetBadBranch). Full module verified by nanoda_bin (perm=[], 0 axioms, 701 decls).",
-      "canonical_sha256": "ea57bdf95358430402dbfa863433f01768120b0f3715d9a13118693035f9ec74"
+      "canonical_sha256": "ea5b78acd9ea91a3d6daa13242ab3001fd1ecefc2cfe92c70dbe77d0e7e20f3f"
     }
   ],
-  "canonical_sha256": "2fe1f993b6ee6524833b240a4080cacb1c065a4281287a577d4bd2d4514cd8f5"
+  "canonical_sha256": "4ed3d52e54e17621ce51b35578c35c6f1cc1e5730afb9004d66785d44507ee23"
 }
