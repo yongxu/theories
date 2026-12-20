@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Isolated negative-fixture suite for Dao.Test.Axioms & check_architecture.py.
 
-Never mutates active `formal/Dao/`. Uses temporary directories and `formal/lakew env lean`
-on tiny Init-only fixtures (safe under `python3 -B -O`, zero bare `assert` statements).
+The pinned Lean toolchain builds the real sweep and tiny fixture modules under a
+temporary root. No writes to `formal/Dao/` or its build tree, no Mathlib imports.
 """
 from __future__ import annotations
 
 import contextlib
-import hashlib
 import io
 import json
-import shutil
+import os
 import subprocess
 import sys
 import tempfile
@@ -19,7 +18,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FORMAL_DIR = HERE.parents[0]
-REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import check_anchor_registry as car  # noqa: E402
@@ -169,74 +167,15 @@ private def policy : PolicySpec := {
     { name := `Dao.Core.Leaf.okThm, maxAxioms := #[] }
   ]
 }
+
+run_cmd Dao.Test.Audit.audit policy
 -- END POLICY_SPEC
-run_cmd do
-  let env ← Lean.getEnv
-  let _ := env.getModuleIdxFor? `x
-  let _ ← Lean.collectAxioms `x
 """,
     }
     for rel, content in files.items():
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(content, encoding="utf-8")
-
-
-def _run_lean_audit_snippet(lean_body: str) -> subprocess.CompletedProcess[str]:
-    """Run an isolated Init+Lean metaprogramming check in `formal/` via `./lakew env lean --stdin`."""
-    preamble = """\
-import Lean
-
-private def checkFixture
-    (targetMod : String)
-    (legacyExempt : Bool)
-    (contracts : Array (Lean.Name × Array Lean.Name)) : Lean.Elab.Command.CommandElabM Unit := do
-  let env ← Lean.getEnv
-  let mut injEqPropext : Nat := 0
-  let mut bad : Array String := #[]
-  for (n, _) in env.constants do
-    let modName :=
-      match env.getModuleIdxFor? n with
-      | some idx => env.header.moduleNames[idx.toNat]!
-      | none => env.mainModule
-    if modName.toString != targetMod then continue
-    if n.toString.endsWith "checkFixture" || n.toString.endsWith "checkFixture._unsafe_rec" then continue
-    let axioms ← Lean.collectAxioms n
-    if axioms.contains ``sorryAx then
-      bad := bad.push s!"sorryAx:{n}"
-    else if legacyExempt then
-      if n.toString.endsWith ".injEq" then
-        if axioms.any (· != ``propext) then
-          bad := bad.push s!"injEq_leak:{n}"
-        else if axioms.contains ``propext then
-          injEqPropext := injEqPropext + 1
-      else unless axioms.isEmpty do
-        bad := bad.push s!"zero_leak:{n}"
-    else unless axioms.isEmpty do
-      bad := bad.push s!"strict_leak:{n}"
-  if legacyExempt && injEqPropext == 0 then
-    bad := bad.push "anti_rot_ratchet"
-  for (cname, maxAx) in contracts do
-    if !env.contains cname then
-      bad := bad.push s!"missing_contract:{cname}"
-    else
-      let axioms ← Lean.collectAxioms cname
-      if axioms.contains ``sorryAx then
-        bad := bad.push s!"contract_sorry:{cname}"
-      else if axioms.any (fun ax => !maxAx.contains ax) then
-        bad := bad.push s!"contract_leak:{cname}"
-  unless bad.isEmpty do
-    throwError (String.intercalate "\\n" bad.toList)
-"""
-    src = preamble + "\n" + lean_body + "\n"
-    return subprocess.run(
-        [str(FORMAL_DIR / "lakew"), "env", "lean", "--stdin"],
-        cwd=str(FORMAL_DIR),
-        input=src,
-        text=True,
-        capture_output=True,
-        timeout=60,
-    )
 
 
 class AxiomAuditNegativeTests(unittest.TestCase):
@@ -261,44 +200,6 @@ class AxiomAuditNegativeTests(unittest.TestCase):
             any("disk-to-barrel lock failed" in e and "Dao.Core.Unregistered" in e for e in errs),
             errs,
         )
-
-    # 2. Constructive -> Classical.choice leak fails.
-    def test_02_constructive_classical_choice_leak_fails(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-noncomputable def badClassical : Nat := Classical.choice ⟨0⟩
-run_cmd checkFixture "_stdin" false #[]
-""")
-        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("strict_leak:badClassical", proc.stdout + proc.stderr)
-
-    # 3. .injEq propext leak in non-exempt module fails.
-    def test_03_injeq_propext_leak_fails(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-inductive LeakyTag where
-  | mk (a b : Nat)
-run_cmd checkFixture "_stdin" false #[]
-""")
-        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("strict_leak:LeakyTag.mk.injEq", proc.stdout + proc.stderr)
-
-    # 4. Custom axiom fails.
-    def test_04_custom_axiom_fails(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-axiom customCheat : False
-theorem badThm : False := customCheat
-run_cmd checkFixture "_stdin" false #[]
-""")
-        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("strict_leak:badThm", proc.stdout + proc.stderr)
-
-    # 5. Deleted contracted theorem fails.
-    def test_05_deleted_contracted_theorem_fails(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-def present : Nat := 1
-run_cmd checkFixture "_stdin" false #[( `NoSuchTheorem, #[] )]
-""")
-        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("missing_contract:NoSuchTheorem", proc.stdout + proc.stderr)
 
     # 6. Sub-module policy widening fails (zero-axiom imports Mathlib or Tier 1/2 imports quarantined).
     def test_06_submodule_policy_widening_fails(self) -> None:
@@ -355,8 +256,16 @@ run_cmd checkFixture "_stdin" false #[( `NoSuchTheorem, #[] )]
         source = path.read_text(encoding="utf-8")
         begin, end = "-- BEGIN POLICY_SPEC", "-- END POLICY_SPEC"
         commented = source.replace(begin, "/-\n" + begin).replace(end, end + "\n-/")
+        # A marker ending before the command used to leave room for a pipeline
+        # that silently cleared the contracts before the audit received them.
+        call = "run_cmd Dao.Test.Audit.audit policy"
+        discard = "  |> fun (p : PolicySpec) => { p with declarationContracts := #[] }"
+        detached = source.replace(f"{call}\n{end}", f"{end}\n{discard}\n{call}")
         for edit, diagnostic in (
             (commented, "active PolicySpec"),
+            (source.replace("run_cmd", "-- run_cmd"), "missing audit invocation"),
+            (detached, "drifts from layers.toml"),
+            (source.replace(call, f"{discard}\n{call}"), "drifts from layers.toml"),
             (begin + "\n" + source, "ambiguous BEGIN/END"),
             (source + "  " + end + "\n", "ambiguous BEGIN/END"),
         ):
@@ -430,15 +339,15 @@ run_cmd checkFixture "_stdin" false #[( `NoSuchTheorem, #[] )]
         self.assertEqual(output.getvalue(), body.replace("#[]", "#[``Classical.choice]"))
         self.assertEqual(path.read_text(encoding="utf-8"), source)
 
-    # 8. legacyInjEqExempt anti-rot ratchet AND stale audit manifest both fail.
-    def test_08_legacy_ratchet_and_stale_manifest_fail(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-def pureNoInjEq : Nat := 42
-run_cmd checkFixture "_stdin" true #[]
-""")
-        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("anti_rot_ratchet", proc.stdout + proc.stderr)
+    def test_legacy_exemptions_rejected(self) -> None:
+        path = self.root / "formal/layers.toml"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("[policy]", '[policy]\nlegacy_inj_eq_exempt = ["Dao.Core.Leaf"]'),
+                        encoding="utf-8")
+        errors = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("legacy_inj_eq_exempt" in error for error in errors), errors)
 
+    def test_stale_manifest_fails(self) -> None:
         # Stale SHA audit manifest fails check_anchor_registry --require-fresh-audit.
         lean_rel = "formal/Dao/Core/Leaf.lean"
         manifest = self.root / "audit.json"
@@ -450,13 +359,79 @@ run_cmd checkFixture "_stdin" true #[]
             rc = car.main(["--root", str(self.root), "--audit-manifest", str(manifest), "--require-fresh-audit"])
         self.assertEqual(rc, 1)
 
-    # 9. Proof weakening axioms passes (max_axioms = [Classical.choice], actual = #[]).
-    def test_09_proof_weakening_axioms_passes(self) -> None:
-        proc = _run_lean_audit_snippet("""\
-theorem weakened : True := trivial
-run_cmd checkFixture "_stdin" false #[( `weakened, #[``Classical.choice] )]
-""")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+class LeanAuditTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.root = Path(tmp.name)
+        source = FORMAL_DIR / "Dao/Test/Audit.lean"
+        cls.compile_module(FORMAL_DIR, source)
+
+    @classmethod
+    def lean(cls, *args: str, source: str | None = None) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["lean", *args], input=source, text=True, capture_output=True, timeout=60,
+            cwd=FORMAL_DIR, env={**os.environ, "LEAN_PATH": str(cls.root)},
+        )
+
+    @classmethod
+    def compile_module(cls, root: Path, path: Path) -> None:
+        target = cls.root / path.relative_to(root).with_suffix(".olean")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        proc = cls.lean("-R", str(root), "-o", str(target), str(path))
+        if proc.returncode != 0:
+            raise RuntimeError(proc.stdout + proc.stderr)
+
+    def audit(self, body: str, *, rank: str = "Core", name: str | None = None,
+              allowed: tuple[str, ...] = (), error: str | None = None) -> None:
+        # A real import exercises getModuleIdxFor? even for private and generated names.
+        path = self.root / f"Dao/{rank}/Fixture.lean"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body + "\n", encoding="utf-8")
+        self.compile_module(self.root, path)
+        policy = arch.render_policy_spec({
+            "policy": {"zero_axiom_prefixes": ["Dao.Core"]},
+            "declaration_contracts": [{"name": name, "max_axioms": list(allowed)}] if name else [],
+        })
+        driver = (
+            f"import Dao.Test.Audit\nimport Dao.{rank}.Fixture\nopen Dao.Test.Audit\n"
+            + policy
+        )
+        proc = self.lean("--stdin", source=driver)
+        output = proc.stdout + proc.stderr
+        if error is None:
+            self.assertEqual(proc.returncode, 0, output)
+            self.assertIn("sweep PASS", output)
+        else:
+            self.assertNotEqual(proc.returncode, 0, output)
+            self.assertIn(error, output)
+
+    def test_classical_choice_leak_fails(self) -> None:
+        self.audit("noncomputable def badClassical : Nat := Classical.choice ⟨0⟩",
+                   error="Strict-#[] violation in Dao.Core.Fixture (badClassical)")
+
+    def test_generated_injeq_leak_fails(self) -> None:
+        self.audit("inductive LeakyTag where\n  | mk (a b : Nat)",
+                   error="Strict-#[] violation in Dao.Core.Fixture (LeakyTag.mk.injEq)")
+
+    def test_custom_axiom_fails(self) -> None:
+        self.audit("axiom customCheat : False\ntheorem badThm : False := customCheat",
+                   error="Strict-#[] violation in Dao.Core.Fixture (badThm)")
+
+    def test_deleted_contracted_theorem_fails(self) -> None:
+        self.audit("def present : Nat := 1", name="NoSuchTheorem",
+                   error="Missing contracted declaration: NoSuchTheorem")
+
+    def test_contract_can_be_stricter_than_module(self) -> None:
+        body = "noncomputable def selected : Nat := Classical.choice ⟨0⟩"
+        self.audit(body, rank="Analysis", name="selected", error="Contract violation for selected")
+        self.audit(body, rank="Analysis", name="selected", allowed=("Classical.choice",))
+
+    def test_fewer_axioms_than_allowed_passes(self) -> None:
+        self.audit("theorem constructive : True := trivial", name="constructive",
+                   allowed=("Classical.choice",))
 
 
 if __name__ == "__main__":

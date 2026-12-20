@@ -8,7 +8,7 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `145`
+- Total `.lean` files under `formal/Dao/`: `146`
 - Axiom tiers: `104` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `21` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `28`
@@ -166,6 +166,7 @@
 | [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.VortexAndRepair`](Dao/Alignment/Theory/VortexAndRepair.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Test`](Dao/Test.lean) | Test | — | Audit driver | — | tooling | — |
+| [`Dao.Test.Audit`](Dao/Test/Audit.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Tools.PhiExport`](Dao/Tools/PhiExport.lean) | Tools | — | CLI tool | — | tooling | — |
 

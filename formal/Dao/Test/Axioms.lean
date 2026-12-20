@@ -1,4 +1,4 @@
-import Lean
+import Dao.Test.Audit
 import Dao.Core
 import Dao.Analysis
 import Dao.Learning
@@ -17,8 +17,8 @@ Mathlib-backed `Dao.Learning`/`Dao.Alignment`, and `Dao.Core.Meta`, plus
    strictly via `env.getModuleIdxFor?` (`env.header.moduleNames[idx]`), never string prefixes.
 2. Zero exemptions: `#[]` (no `.injEq` `propext` leakage) is mandatory for every zero-axiom
    module and every quarantined module.
-3. Upper-bound declaration contracts (`axioms ⊆ max_axioms ∧ ¬ sorryAx`) locking the `9` `#[]`
-   and `1` `[Classical.choice]` declarations inside Mathlib modules plus curated spine APIs.
+3. Upper-bound declaration contracts (`axioms ⊆ max_axioms ∧ ¬ sorryAx`) for selected declarations
+   in Mathlib-backed modules and public spine APIs.
 4. `Dao.Core.Meta` isolation check, structured `@[pillar]`/`@[refines]`/`@[analogous_to]`
    validation (acyclicity, existence, coverage), and **strict** enforcement that every
    `@[refines]` carries a direct or transitive proof-term dependency on its target.
@@ -30,15 +30,7 @@ NOTE: `PolicySpec` intentionally avoids `IO.FS.readFile` so Lake `.olean` cachin
 
 namespace Dao.Test.Axioms
 
-private structure DeclContract where
-  name : Lean.Name
-  maxAxioms : Array Lean.Name
-
-private structure PolicySpec where
-  zeroAxiomPrefixes : Array String
-  excludeZeroAxiom : Array String
-  quarantinedModules : Array String
-  declarationContracts : Array DeclContract
+open Dao.Test.Audit
 
 -- BEGIN POLICY_SPEC (parity-checked against formal/layers.toml by check_architecture.py)
 private def policy : PolicySpec := {
@@ -87,157 +79,11 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
   ]
 }
+
+run_cmd Dao.Test.Audit.audit policy
 -- END POLICY_SPEC
 
-private inductive PolicyTier where
-  | quarantined
-  | metaMod
-  | zeroStrict
-  | stdAxioms
-  deriving BEq, Inhabited
-
-private def matchesPrefix (modStr : String) (p : String) : Bool :=
-  modStr == p || modStr.startsWith (p ++ ".")
-
-private def isExcludedOrTool (modStr : String) : Bool :=
-  !matchesPrefix modStr "Dao" ||
-  matchesPrefix modStr "Dao.Test" ||
-  matchesPrefix modStr "Dao.Tools"
-
-private def isBarrelModule (modStr : String) : Bool :=
-  modStr == "Dao.Core" || modStr == "Dao.Analysis" ||
-  modStr == "Dao.Learning" || modStr == "Dao.Alignment"
-
-private def classifyModule (modStr : String) : Except String PolicyTier :=
-  let isQuar := policy.quarantinedModules.any (· == modStr)
-  let isMeta := policy.excludeZeroAxiom.any (matchesPrefix modStr)
-  let isZero := !isMeta && policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
-  let isStdDomain :=
-    !isQuar && !isMeta && !isZero &&
-    (matchesPrefix modStr "Dao.Analysis" ||
-     matchesPrefix modStr "Dao.Learning" ||
-     matchesPrefix modStr "Dao.Alignment")
-  let hits : Nat :=
-    (if isQuar then 1 else 0) +
-    (if isMeta then 1 else 0) +
-    (if isZero then 1 else 0) +
-    (if isStdDomain then 1 else 0)
-  if hits != 1 then
-    .error s!"Module '{modStr}' matched {hits} policy tiers (expected exactly 1)"
-  else if isQuar then
-    .ok .quarantined
-  else if isMeta then
-    .ok .metaMod
-  else if isZero then
-    .ok .zeroStrict
-  else
-    .ok .stdAxioms
-
-private def fmtAxioms (axioms : Array Lean.Name) : String :=
-  String.intercalate ", " (axioms.toList.map (·.toString))
-
-/-! ## 1. Single-Pass Environment Sweep + Declaration Contracts -/
-
-run_cmd do
-  let env ← Lean.getEnv
-  let modNames := env.header.moduleNames
-  let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut modCounts : Lean.NameMap Nat := {}
-  let mut seenMods : Lean.NameSet := {}
-  let mut bad : Array String := #[]
-  let mut tierStrict : Nat := 0
-  let mut tierQuar : Nat := 0
-  let mut tierMeta : Nat := 0
-  let mut tierStd : Nat := 0
-  let mut metaLeak : Array String := #[]
-
-  -- Verify every imported Dao.* non-Test/non-Tools module classifies uniquely
-  for m in modNames do
-    let mStr := m.toString
-    if isExcludedOrTool mStr then continue
-    seenMods := seenMods.insert m
-    match classifyModule mStr with
-    | .error msg => bad := bad.push msg
-    | .ok _ => pure ()
-
-  -- Single-pass sweep over ALL constants (private, auto-gen, ctor, recursor, aux, opaque)
-  for (n, info) in env.constants do
-    let modName : Lean.Name :=
-      match env.getModuleIdxFor? n with
-      | some idx => modNames[idx.toNat]!
-      | none => env.mainModule
-    let modStr := modName.toString
-    if isExcludedOrTool modStr then continue
-    let prevCount := (modCounts.find? modName).getD 0
-    modCounts := modCounts.insert modName (prevCount + 1)
-    let axioms ← Lean.collectAxioms n
-    match classifyModule modStr with
-    | .error _ => pure ()
-    | .ok tier =>
-      if axioms.contains ``sorryAx then
-        bad := bad.push s!"sorryAx violation in {modName} ({n})"
-      else
-        match tier with
-        | .quarantined =>
-          tierQuar := tierQuar + 1
-          unless axioms.isEmpty do
-            bad := bad.push s!"Quarantined strict-#[] violation in {modName} ({n}): [{fmtAxioms axioms}]"
-        | .zeroStrict =>
-          tierStrict := tierStrict + 1
-          unless axioms.isEmpty do
-            bad := bad.push s!"Strict-#[] violation in {modName} ({n}): [{fmtAxioms axioms}]"
-        | .metaMod =>
-          tierMeta := tierMeta + 1
-          if axioms.any (fun ax => !stdAxioms.contains ax) then
-            bad := bad.push s!"Meta non-standard axiom in {modName} ({n}): [{fmtAxioms axioms}]"
-        | .stdAxioms =>
-          tierStd := tierStd + 1
-          if axioms.any (fun ax => !stdAxioms.contains ax) then
-            bad := bad.push s!"Non-standard axiom in {modName} ({n}): [{fmtAxioms axioms}]"
-      -- Dao.Core.Meta isolation check across Dao.Core.* (excl. Dao.Core.Meta.*)
-      if matchesPrefix modStr "Dao.Core" && !matchesPrefix modStr "Dao.Core.Meta" then
-        let checkExpr (e : Lean.Expr) : Bool :=
-          e.getUsedConstants.any (fun u => matchesPrefix u.toString "Dao.Core.Meta")
-        let leaksType := checkExpr info.type
-        let leaksVal := match info.value? (allowOpaque := true) with
-          | some v => checkExpr v
-          | none => false
-        if leaksType || leaksVal then
-          metaLeak := metaLeak.push s!"Dao.Core.Meta leak in {modName} ({n})"
-
-  -- Ensure every non-barrel imported Dao.* module emitted >= 1 declaration
-  for m in modNames do
-    let mStr := m.toString
-    if isExcludedOrTool mStr || isBarrelModule mStr then continue
-    if (modCounts.find? m).getD 0 == 0 then
-      bad := bad.push s!"Empty math module (0 declarations) in environment: {mStr}"
-
-  -- Enforce quarantined modules are actually imported and audited
-  for qStr in policy.quarantinedModules do
-    unless seenMods.contains qStr.toName do
-      bad := bad.push s!"Quarantined module not imported by Axioms.lean: {qStr}"
-
-  -- Enforce [[declaration_contracts]] (upper-bound: axioms ⊆ maxAxioms ∧ ¬ sorryAx)
-  for c in policy.declarationContracts do
-    if !env.contains c.name then
-      bad := bad.push s!"Missing contracted declaration: {c.name}"
-    else
-      let axioms ← Lean.collectAxioms c.name
-      if axioms.contains ``sorryAx then
-        bad := bad.push s!"Contracted declaration uses sorryAx: {c.name}"
-      else if axioms.any (fun ax => !c.maxAxioms.contains ax) then
-        bad := bad.push s!"Contract violation for {c.name}: got [{fmtAxioms axioms}], allowed ⊆ [{fmtAxioms c.maxAxioms}]"
-
-  unless metaLeak.isEmpty do
-    for msg in metaLeak do bad := bad.push msg
-
-  unless bad.isEmpty do
-    let joined := String.intercalate "\n" bad.toList
-    throwError "Dao.Test.Axioms audit failed ({bad.size} issue(s)):\n{joined}"
-
-  Lean.logInfo m!"Dao.Test.Axioms sweep PASS: strictZero={tierStrict}, legacyInjEq=0 (zero exemptions!), quarantined={tierQuar}, meta={tierMeta}, stdAxioms={tierStd}, contracts={policy.declarationContracts.size}, modules={seenMods.toList.length}."
-
-/-! ## 2. Structured `@[pillar]` / `@[refines]` / `@[analogous_to]` Verification -/
+/-! ## Structured `@[pillar]` / `@[refines]` / `@[analogous_to]` Verification -/
 
 private partial def collectTransitiveDeps (env : Lean.Environment) (root : Lean.Name)
     (target : Lean.Name) : Bool := Id.run do

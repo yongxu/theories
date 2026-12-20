@@ -105,7 +105,7 @@
       "consumers": [
         "wen/web/wen4_workbench.mjs:77"
       ],
-      "rationale": "一: `Dao.Core.Persistence.OrderedScale` has no `one` field yet"
+      "rationale": "一: `Dao.Core.Dissipation.OrderedScale.OrderedScale` has no `one` field yet"
     },
     {
       "anchor": "Dao.Core.OrderedScale.sub",
@@ -113,7 +113,7 @@
       "consumers": [
         "wen/web/wen4_workbench.mjs:73"
       ],
-      "rationale": "损: `Dao.Core.Persistence.OrderedScale` has no `sub` field yet (fields: zero, add, le, ...)"
+      "rationale": "损: `Dao.Core.Dissipation.OrderedScale.OrderedScale` has no `sub` field yet (fields: zero, add, le, ...)"
     },
     {
       "anchor": "Dao.Core.Product",

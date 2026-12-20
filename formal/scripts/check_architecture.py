@@ -436,7 +436,12 @@ def render_policy_spec(layers: dict) -> str:
         quoted = ", ".join("``" + ax for ax in axioms)
         rows.append(f"{{ name := `{name}, maxAxioms := #[{quoted}] }}")
     lines.append(array("declarationContracts", rows))
-    return "\n".join([*lines, "}"]) + "\n"
+    return "\n".join([*lines, "}", "", "run_cmd Dao.Test.Audit.audit policy"]) + "\n"
+
+
+def invokes_audit(code: str) -> bool:
+    """Check the driver after scrubbing comments and strings."""
+    return re.search(r"^run_cmd\s+Dao\.Test\.Audit\.audit\s+policy\s*$", code, re.M) is not None
 
 
 def check_policy_spec(axioms_path: Path, expected: str, errors: list[str]) -> None:
@@ -455,9 +460,12 @@ def check_policy_spec(axioms_path: Path, expected: str, errors: list[str]) -> No
 
     start = begin[0] + 1
     # An exact copy inside an enclosing block comment or string is still inert.
-    if scrub_lean_comments_and_strings(text).split("\n")[start] != expected.split("\n", 1)[0]:
+    active = scrub_lean_comments_and_strings(text)
+    if active.split("\n")[start] != expected.split("\n", 1)[0]:
         errors.append(f"{path}:{start + 1}: expected active PolicySpec definition")
         return
+    if not invokes_audit(active):
+        errors.append(f"{path}:{end[0] + 1}: missing audit invocation on policy")
     field = "PolicySpec"
     pairs = zip_longest(expected.splitlines(), lines[start:end[0]])
     for lineno, (want, got) in enumerate(pairs, start=start + 1):

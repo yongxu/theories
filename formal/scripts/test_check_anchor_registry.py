@@ -44,13 +44,20 @@ end Dao.Core.Persistence
 
 FIXTURE_AXIOMS = """\
 import Dao.Core
+import Dao.Test.Audit
 namespace Dao.Test.Axioms
-run_cmd do
+run_cmd Dao.Test.Audit.audit policy
+end Dao.Test.Axioms
+"""
+
+FIXTURE_AUDIT = """\
+namespace Dao.Test.Audit
+def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
   let env ← Lean.getEnv
   for (n, _) in env.constants do
     let _ := env.getModuleIdxFor? n
     let _ ← Lean.collectAxioms n
-end Dao.Test.Axioms
+end Dao.Test.Audit
 """
 
 FIXTURE_PROOF = """\
@@ -104,6 +111,7 @@ def make_fixture(root: Path) -> None:
     files = {
         "formal/Dao/Core/Persistence.lean": FIXTURE_LEAN,
         "formal/Dao/Test/Axioms.lean": FIXTURE_AXIOMS,
+        "formal/Dao/Test/Audit.lean": FIXTURE_AUDIT,
         "wen/proofs/Wen4TraceSoundness.lean": FIXTURE_PROOF,
         "wen/spec/fixture.json": json.dumps(FIXTURE_SPEC, indent=2),
         "wen/web/fixture.mjs": FIXTURE_MJS,
@@ -161,6 +169,18 @@ class FixtureTests(unittest.TestCase):
         rc, out = run(self.root, "--strict-axioms")
         self.assertEqual(rc, 1)
         self.assertIn("ERROR not covered by formal/Dao/Test/Axioms.lean sweep: Dao.Core.Persistence.helper", out)
+
+    def test_shared_audit_requires_the_call_and_the_implementation(self) -> None:
+        driver = self.root / "formal/Dao/Test/Axioms.lean"
+        check = driver.with_name("Audit.lean")
+        self.assertTrue(car.load_sweep_coverage(self.root)[0])
+        driver.write_text(FIXTURE_AXIOMS.replace("run_cmd", "-- run_cmd"), encoding="utf-8")
+        self.assertFalse(car.load_sweep_coverage(self.root)[0])
+        driver.write_text(FIXTURE_AXIOMS, encoding="utf-8")
+        check.write_text(FIXTURE_AUDIT.replace("let _ ← Lean", "-- let _ ← Lean"), encoding="utf-8")
+        self.assertFalse(car.load_sweep_coverage(self.root)[0])
+        check.unlink()
+        self.assertFalse(car.load_sweep_coverage(self.root)[0])
 
     def test_multi_segment_module_elided_and_tie_stays_unresolved(self) -> None:
         nested = self.root / "formal/Dao/Core/Kernel/SubMod.lean"
@@ -304,18 +324,20 @@ class RepoTests(unittest.TestCase):
 
     def test_known_anchors_resolve(self) -> None:
         cases = {
-            "Dao.Core.Observation.agreeRefutesClosedCert": ("exact", "Dao.Core.Observation.agreeRefutesClosedCert"),
-            "Dao.Core.OrderedScale.le": ("module_elided", "Dao.Core.Persistence.OrderedScale.le"),
-            "Dao.Core.ParamIndep.notEntails": ("module_elided", "Dao.Core.Boundaries.ParamIndep.notEntails"),
+            "Dao.Core.Kernel.Observation.agreeRefutesClosedCert": ("exact", "Dao.Core.Kernel.Observation.agreeRefutesClosedCert"),
+            "Dao.Core.OrderedScale.le": ("module_elided", "Dao.Core.Dissipation.OrderedScale.OrderedScale.le"),
+            "Dao.Core.ParamIndep.notEntails": ("module_elided", "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails"),
             "Wen4TraceSoundness.runGlyphSeqAppend": ("exact", "Wen4TraceSoundness.runGlyphSeqAppend"),
-            "Dao.Analysis.RationalIntervalSlice": ("module", "Dao.Analysis.RationalIntervalSlice"),
+            "Dao.Analysis.Probability.RationalInterval": ("module", "Dao.Analysis.Probability.RationalInterval"),
         }
         for anchor, expected in cases.items():
             self.assertEqual(self.index.resolve(anchor), expected, anchor)
         for missing in (
             "Dao.Core.OrderedScale.lt",
-            "Dao.Core.Observation.refine",
-            "Dao.Core.CausalPosetAndFeedback.cyclicFeedbackSmallGainUniqueFixedPoint",
+            "Dao.Core.Kernel.Observation.refine",
+            "Dao.Core.Observation.agreeRefutesClosedCert",
+            "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+            "Dao.Core.Structure.CausalPoset.cyclicFeedbackSmallGainUniqueFixedPoint",
         ):
             self.assertIsNone(self.index.resolve(missing), missing)
 
@@ -327,13 +349,13 @@ class RepoTests(unittest.TestCase):
         for name in car.ALLOWLIST:
             self.assertIsNone(self.index.resolve(name), f"{name} resolves; drop it from ALLOWLIST")
         for fixed in (
-            "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+            "Dao.Core.Structure.CausalPoset.CausalEventNet",
             "SeedMachineSoundness.FocusStack",
-            "Dao.Core.Observation.FiberSplit",
-            "Dao.Core.Observation.Closed",
-            "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
-            "Dao.Core.Observation.wideningRefinesSeparates",
-            "Dao.Core.Openness.endogenousGenesisOfAgreeWitness",
+            "Dao.Core.Kernel.Observation.FiberSplit",
+            "Dao.Core.Kernel.Observation.Closed",
+            "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+            "Dao.Core.Kernel.Observation.wideningRefinesSeparates",
+            "Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness",
         ):
             self.assertEqual(self.index.resolve(fixed), ("exact", fixed))
 
@@ -344,12 +366,12 @@ class RepoTests(unittest.TestCase):
             shutil.copytree(REPO / "wen/proofs", root / "wen/proofs")
             spec = root / "wen/spec/anchors.json"
             spec.parent.mkdir(parents=True)
-            spec.write_text('{"lean_anchor": "Dao.Core.Openness.endogenousSigmaGenesis"}', encoding="utf-8")
+            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.endogenousSigmaGenesis"}', encoding="utf-8")
             self.assertEqual(run(root)[0], 0)
-            spec.write_text('{"lean_anchor": "Dao.Core.Openness.endogenousSigmaGenesiz"}', encoding="utf-8")
+            spec.write_text('{"lean_anchor": "Dao.Core.Kernel.Openness.endogenousSigmaGenesiz"}', encoding="utf-8")
             rc, out = run(root)
             self.assertEqual(rc, 1)
-            self.assertIn("UNRESOLVED Dao.Core.Openness.endogenousSigmaGenesiz", out)
+            self.assertIn("UNRESOLVED Dao.Core.Kernel.Openness.endogenousSigmaGenesiz", out)
 
 
 if __name__ == "__main__":

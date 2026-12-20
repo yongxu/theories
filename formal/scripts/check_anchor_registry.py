@@ -5,15 +5,15 @@ Pure Python 3 standard library only, zero Lean compilation, safe under `python3 
 (zero bare `assert` statements; errors are accumulated explicitly).
 
 Consumers (`wen/spec`, `wen/bridge`, `wen/crates`, `wen/web`, `wen/referee-py`,
-`docs/papers/*/citations.json`) cite names such as `Dao.Core.Observation.agreeRefutesClosedCert`
+`docs/papers/*/citations.json`) cite names such as `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`
 or `Wen4TraceSoundness.runGlyphSeqAppend`. Each cited name is resolved against declarations
 parsed from `formal/Dao/**/*.lean` and `wen/proofs/*.lean`:
 
 1. `exact`         - the full name is declared (theorem, def, structure, constructor, field, ...);
-2. `module`        - the name is a module (`Dao.Core.Observation`) or a namespace prefix;
+2. `module`        - the name is a module (`Dao.Core.Kernel.Observation`) or a namespace prefix;
 3. `module_elided` - the consumer convention `Dao.<Layer>.<Rest>` names `Dao.<Layer>.<Module>.<Rest>`
                      for exactly one module of that layer (e.g. `Dao.Core.OrderedScale.le` is the
-                     field `Dao.Core.Persistence.OrderedScale.le`).
+                     field `Dao.Core.Dissipation.OrderedScale.OrderedScale.le`).
 
 Anything else is unresolved and fails the gate (exit 1), unless it is in `ALLOWLIST` below: a short,
 reviewed list of names that are deliberately not Lean declarations (abstract type-theory canon
@@ -25,7 +25,7 @@ Rust `#[cfg(test)]` items are not scanned: their strings are test inputs (delibe
 names included), not production citations.
 
 Resolved theorems/defs under `formal/Dao/**` are checked against the exhaustive
-`Lean.collectAxioms` sweep in `formal/Dao/Test/Axioms.lean` (never faking kernel execution):
+`Lean.collectAxioms` sweep in `formal/Dao/Test/Audit.lean` invoked by `Axioms.lean`:
 - `kernel_audited`       - only when backed by a fresh `--audit-manifest` matching live SHA-256s;
 - `sweep_covered_static` - covered statically by `Axioms.lean`'s `Lean.collectAxioms` sweep +
                            rank-barrel/quarantine import;
@@ -43,6 +43,11 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+if __package__:
+    from .check_architecture import invokes_audit, scrub_lean_comments_and_strings
+else:
+    from check_architecture import invokes_audit, scrub_lean_comments_and_strings
 
 CONSUMER_GLOBS: tuple[str, ...] = (
     "wen/spec/*.json",
@@ -74,8 +79,8 @@ ALLOWLIST: dict[str, tuple[str, str]] = {
     "Dao.Core.Modal.Forall": (CANON_MARKER, "凡: `∀ x : X, P x` (Π); Lean's dependent function type"),
     "Dao.Core.Modal.Exists": (CANON_MARKER, "有: `∃ x : X, P x` (Σ); Lean core `Exists`"),
     "Dao.Core.OpenSymbol": (CANON_MARKER, "fallback for a glyph with no canon entry: names the open boundary, no declaration by design"),
-    "Dao.Core.OrderedScale.sub": (UNMAPPED_YET, "损: `Dao.Core.Persistence.OrderedScale` has no `sub` field yet (fields: zero, add, le, ...)"),
-    "Dao.Core.OrderedScale.one": (UNMAPPED_YET, "一: `Dao.Core.Persistence.OrderedScale` has no `one` field yet"),
+    "Dao.Core.OrderedScale.sub": (UNMAPPED_YET, "损: `Dao.Core.Dissipation.OrderedScale.OrderedScale` has no `sub` field yet (fields: zero, add, le, ...)"),
+    "Dao.Core.OrderedScale.one": (UNMAPPED_YET, "一: `Dao.Core.Dissipation.OrderedScale.OrderedScale` has no `one` field yet"),
 }
 CFG_TEST_RE = re.compile(r"^(\s*)#\[cfg\(test\)\]\s*$")
 
@@ -240,8 +245,7 @@ class LeanIndex:
                         decl_hits.add(cand)
                     elif cand in self.namespaces:
                         ns_hits.add(cand)
-        # A declaration beats a namespace that merely extends it (`Persistence.OrderedScale` vs
-        # `Composition.OrderedScale.iterMapMono`); two candidates of the same rank stay unresolved.
+        # Prefer declarations to namespaces. Equally ranked candidates remain unresolved.
         hits = decl_hits or ns_hits
         if len(hits) == 1:
             return "module_elided", hits.pop()
@@ -307,13 +311,19 @@ def build_index(root: Path) -> LeanIndex:
 
 
 def load_sweep_coverage(root: Path) -> tuple[bool, set[str]]:
-    """Inspect `formal/Dao/Test/Axioms.lean` for the exhaustive `Lean.collectAxioms` sweep."""
+    """Recognize the production invocation and shared sweep. Execution is checked separately."""
     path = root / AXIOMS_REL
-    if not path.is_file():
+    audit = path.with_name("Audit.lean")
+    if not path.is_file() or not audit.is_file():
         return False, set()
-    text = strip_lean_comments(path.read_text(encoding="utf-8", errors="replace"))
-    has_sweep = "Lean.collectAxioms" in text and "getModuleIdxFor?" in text
+    text = scrub_lean_comments_and_strings(path.read_text(encoding="utf-8", errors="replace"))
     imports = set(IMPORT_RE.findall(text))
+    body = scrub_lean_comments_and_strings(audit.read_text(encoding="utf-8", errors="replace"))
+    has_sweep = (
+        "Dao.Test.Audit" in imports
+        and invokes_audit(text)
+        and all(token in body for token in ("env.constants", "Lean.collectAxioms", "getModuleIdxFor?"))
+    )
     return has_sweep, imports
 
 
@@ -356,7 +366,7 @@ def _covered_by_sweep(lean_file: str, has_sweep: bool, sweep_imports: set[str]) 
     if not has_sweep:
         return False
     mod_name = _module_of_lean_file(lean_file)
-    if not mod_name:
+    if not mod_name or mod_name.startswith(("Dao.Test.", "Dao.Tools.")):
         return False
     if mod_name in sweep_imports:
         return True
