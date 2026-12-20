@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `134`
-- Axiom tiers: `86` strict `#[]`, `6` legacy `.injEq` exempt, `37` Mathlib 3-ax, `1` quarantined strict `#[]`
-- External pins: `5` `pilot-v2 frozen`, `1` `bridge-pinned`
+- Total `.lean` files under `formal/Dao/`: `133`
+- Axiom tiers: `87` strict `#[]`, `5` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
+- External pins: `3` `pilot-v2 frozen`, `1` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `28`
 
 ## Quarantined Evidence (Tier 3)
@@ -90,38 +90,37 @@
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.ActionValue`](Dao/Analysis/ActionValue.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.AdaptiveQuotientRollout`](Dao/Analysis/AdaptiveQuotientRollout.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.AffineEnvelope`](Dao/Analysis/AffineEnvelope.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Blackwell`](Dao/Analysis/Blackwell.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
-| [`Dao.Analysis.CommutantDrain`](Dao/Analysis/CommutantDrain.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Dynamics`](Dao/Analysis/Dynamics.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.GeometricIncrement`](Dao/Analysis/GeometricIncrement.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Operational`](Dao/Analysis/Operational.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.OvershootEscape`](Dao/Analysis/OvershootEscape.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.ProbAdaptiveSync`](Dao/Analysis/ProbAdaptiveSync.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Probability`](Dao/Analysis/Probability.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.ProbeControl`](Dao/Analysis/ProbeControl.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
-| [`Dao.Analysis.QuantitativeLift`](Dao/Analysis/QuantitativeLift.lean) | R1 Analysis | (flat) | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | — |
-| [`Dao.Analysis.QuantumExactSlice`](Dao/Analysis/QuantumExactSlice.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.QuotientLaw`](Dao/Analysis/QuotientLaw.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.QuotientRollout`](Dao/Analysis/QuotientRollout.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.RationalIntervalSlice`](Dao/Analysis/RationalIntervalSlice.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.RationalStochasticSlice`](Dao/Analysis/RationalStochasticSlice.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.ReadBudget`](Dao/Analysis/ReadBudget.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.SurgicalQuotient`](Dao/Analysis/SurgicalQuotient.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Analysis.Synthesis`](Dao/Analysis/Synthesis.lean) | R1 Analysis | (flat) | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Quotients.QuantitativeLift`](Dao/Analysis/Quotients/QuantitativeLift.lean) | R1 Analysis | Quotients | Mathlib 3-ax | 5× `mathlib_zero_axiom` | spine | — |
 | [`Dao.Learning`](Dao/Learning.lean) | R2 Domains | (barrel) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.AttentionAndICL`](Dao/Learning/AttentionAndICL.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.CausalReadout`](Dao/Learning/CausalReadout.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.CompressionAndGrokking`](Dao/Learning/CompressionAndGrokking.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.CompressionBridge`](Dao/Learning/CompressionBridge.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.MultiEigenvalueEoS`](Dao/Learning/MultiEigenvalueEoS.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.QuarticFlatness`](Dao/Learning/QuarticFlatness.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.RelationalGenesis`](Dao/Learning/RelationalGenesis.lean) | R2 Domains | (flat) | 0-ax legacy `.injEq` | — | extension | — |
-| [`Dao.Learning.ResidualAndNorm`](Dao/Learning/ResidualAndNorm.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.SuperpositionAndLoRA`](Dao/Learning/SuperpositionAndLoRA.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.SurgicalReadout`](Dao/Learning/SurgicalReadout.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | R2 Domains | Discrete | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Learning.Neural.AttentionAndICL`](Dao/Learning/Neural/AttentionAndICL.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.BrakeReview`](Dao/Alignment/BrakeReview.lean) | R3 Systemic | (flat) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.CoAlignment`](Dao/Alignment/CoAlignment.lean) | R3 Systemic | (flat) | 0-ax legacy `.injEq` | — | spine | `pilot-v2 frozen` |
@@ -162,11 +161,11 @@
 
 | Declaration | Max Axioms | Kind |
 |---|---|---|
-| `Dao.Analysis.QuantitativeLift.boolScale` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.QuantitativeLift.discreteDist` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.QuantitativeLift.pullDist` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.QuantitativeLift.liftOnePullbackNatural` | `#[]` | `mathlib_zero_axiom` |
+| `Dao.Analysis.Quotients.QuantitativeLift.boolScale` | `#[]` | `mathlib_zero_axiom` |
+| `Dao.Analysis.Quotients.QuantitativeLift.discreteDist` | `#[]` | `mathlib_zero_axiom` |
+| `Dao.Analysis.Quotients.QuantitativeLift.pullDist` | `#[]` | `mathlib_zero_axiom` |
+| `Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding` | `#[]` | `mathlib_zero_axiom` |
+| `Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural` | `#[]` | `mathlib_zero_axiom` |
 | `Dao.Alignment.ReflectiveAgency.threeCutValuationInvariance` | `#[]` | `mathlib_zero_axiom` |
 | `Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation` | `#[]` | `mathlib_zero_axiom` |
 | `Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe` | `#[]` | `mathlib_zero_axiom` |

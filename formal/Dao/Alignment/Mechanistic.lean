@@ -4,15 +4,21 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.FiniteLog
-import Dao.Analysis.Operational
-import Dao.Analysis.Probability
-import Dao.Analysis.Dynamics
-import Dao.Analysis.Synthesis
-import Dao.Learning.RelationalGenesis
-import Dao.Learning.ResidualAndNorm
-import Dao.Learning.AttentionAndICL
-import Dao.Learning.SuperpositionAndLoRA
-import Dao.Learning.CompressionAndGrokking
+import Dao.Analysis.Geometry.BaseNorm
+import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Geometry.EuclideanProjection
+import Dao.Analysis.Probability.Divergences
+import Dao.Analysis.Dynamics.DescentAndInvariance
+import Dao.Analysis.Dynamics.ContractionAndTracking
+import Dao.Analysis.Dynamics.MetastabilityAndFlux
+import Dao.Analysis.Decision.SequentialDetection
+import Dao.Analysis.Decision.GameEquilibrium
+import Dao.Analysis.Decision.BeliefSynthesis
+import Dao.Learning.Discrete.RelationalGenesis
+import Dao.Learning.Neural.ResidualAndNorm
+import Dao.Learning.Neural.AttentionAndICL
+import Dao.Learning.Neural.SuperpositionAndLoRA
+import Dao.Learning.Neural.CompressionAndGrokking
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.ProjectedReport
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -29,7 +35,7 @@ import Mathlib.Tactic
 Section 8 connects geometry, finite writes and the reader of a single channel.
 Items 1–6 below group separate models. In item 1 the discrete scenario has no
 assumed link to the projection or graph.
-1. **`entangledSurgeryParetoVsAnchoredAirGap`** (`@[pillar P1 obstruction, refines Dao.Analysis.Operational.orthogonalProjectionTriangleBound]`):
+1. **`entangledSurgeryParetoVsAnchoredAirGap`** (`@[pillar P1 obstruction, refines Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound]`):
    Compatibility bundle of three atomic lemmas (`entangledSurgeryContinuousPareto`,
    `entangledSubstrateDilemmaSummary`, `anchoredAirGapExclusion`): Hilbert-space subspace surgery
    Pareto wall (`|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`, quadratic drop `(|c| - δ)^2 ≤ ‖v‖₂^2 - ‖P v‖₂^2`,
@@ -48,11 +54,11 @@ assumed link to the projection or graph.
    Compatibility bundle of scalarized RLHF penalty swamping (`β * Δharm < Δreward`),
    `lateMarginBreach`, `reluNonSmoothKinkWall`, `highBetaSoftmaxGradientSuffocation`, and atomic
    barrier lemma `nonScalarBarrierVetoCore`.
-6. **`continuousAttentionCrowdingVsReservedHarmSlot`** (`@[pillar P2 construction, refines Dao.Analysis.Synthesis.waldChernoffLowerBound]`):
+6. **`continuousAttentionCrowdingVsReservedHarmSlot`** (`@[pillar P2 construction, refines Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound]`):
    Compatibility bundle of atomic `attentionCommonsHarmWeightDecay` (`O(1/N)` dilution),
    `highBetaSoftmaxGradientSuffocation`, `waldChernoffLowerBound` (on abstract `P₁, P₀`; see
    `commonsWeightFactor`, `attentionCommonsWeightEq`, and `attentionMixtureWald` for the exact
-   M13 coupled `Mixed`-observation factor `1 + N * exp(sBenign - sHarm)` via `Dao.Analysis.Synthesis.expSlotMixtureWald`),
+   M13 coupled `Mixed`-observation factor `1 + N * exp(sBenign - sHarm)` via `Dao.Analysis.Decision.SequentialDetection.expSlotMixtureWald`),
    `anytimeVilleInequality`, `reservedHarmSlotWeightOne`, and `airgapCutPreservesExternalPassthrough`.
 7. **`mechanisticPrefixNeverCertifies`** (`验 ⊭`) and **`mechanisticNotEntailsOrientation`** (`独 ⊭`):
    For unrestricted traces a finite prefix cannot certify constant continuation. Geometry bounds
@@ -68,15 +74,21 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.Deadlines
 
 open Dao.Core.Kernel.Boundaries
-open Dao.Analysis.Operational
-open Dao.Analysis.Probability
-open Dao.Analysis.Dynamics
-open Dao.Analysis.Synthesis
-open Dao.Learning.RelationalGenesis
-open Dao.Learning.ResidualAndNorm
-open Dao.Learning.AttentionAndICL
-open Dao.Learning.SuperpositionAndLoRA
-open Dao.Learning.CompressionAndGrokking
+open Dao.Analysis.Geometry.BaseNorm
+open Dao.Analysis.Geometry.WillemsDissipative
+open Dao.Analysis.Geometry.EuclideanProjection
+open Dao.Analysis.Probability.Divergences
+open Dao.Analysis.Dynamics.DescentAndInvariance
+open Dao.Analysis.Dynamics.ContractionAndTracking
+open Dao.Analysis.Dynamics.MetastabilityAndFlux
+open Dao.Analysis.Decision.SequentialDetection
+open Dao.Analysis.Decision.GameEquilibrium
+open Dao.Analysis.Decision.BeliefSynthesis
+open Dao.Learning.Discrete.RelationalGenesis
+open Dao.Learning.Neural.ResidualAndNorm
+open Dao.Learning.Neural.AttentionAndICL
+open Dao.Learning.Neural.SuperpositionAndLoRA
+open Dao.Learning.Neural.CompressionAndGrokking
 open Dao.Alignment.CoAlignment
 open Matrix
 open scoped BigOperators Filter Topology
@@ -142,14 +154,14 @@ theorem anchoredAirGapExclusion :
 
 /-- **Entangled Surgery Pareto Wall vs. Anchored Air-Gap
 (`entangledSurgeryParetoVsAnchoredAirGap`, `P1` obstruction):**
-refines `Dao.Analysis.Operational.orthogonalProjectionTriangleBound` (compatibility bundle of the
+refines `Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound` (compatibility bundle of the
 three independent atomic models above):
 1. `entangledSurgeryContinuousPareto`: in `Fin d → ℝ`, any orthogonal projector satisfies the
    triangle bound `|c| ≤ ‖P u‖₂ + ‖v - P v‖₂` and quadratic loss `(|c| - δ)^2 ≤ 1 - ‖P v‖₂^2`,
    while `rankOneOrthComp u` retains squared norm `1 - c^2` and loses `c^2`.
 2. `entangledSubstrateDilemmaSummary`: discrete `SurgeryScenario` dilemma.
 3. `anchoredAirGapExclusion`: `AirGapCut` excludes `WriteClosure` (`airgapCutPreservesExternalPassthrough`). -/
-@[pillar P1 obstruction, refines Dao.Analysis.Operational.orthogonalProjectionTriangleBound]
+@[pillar P1 obstruction, refines Dao.Analysis.Geometry.EuclideanProjection.orthogonalProjectionTriangleBound]
 theorem entangledSurgeryParetoVsAnchoredAirGap
     {d : ℕ} (u v : Fin d → ℝ) {c δ : ℝ}
     (hu : eucSqNorm u = 1) (hv : eucSqNorm v = 1) (huv : eucDot u v = c)
@@ -467,7 +479,7 @@ theorem attentionCommonsHarmWeightDecay {N : ℕ} (hN : 1 ≤ N) (sHarm sBenign 
 /-- M13 attention-commons inverse weight identity:
 `softmaxWeight (attentionCommonsScores N sH sB) 0 * (1 + N * exp (sB - sH)) = 1`.
 Connected via `attentionCommonsWeightEq` (`softmaxWeight (attentionCommonsScores N sH sB) 0 = expSlotWeight N sH sB`)
-and `attentionMixtureWald` directly to `Dao.Analysis.Synthesis.expSlotMixtureWald`. -/
+and `attentionMixtureWald` directly to `Dao.Analysis.Decision.SequentialDetection.expSlotMixtureWald`. -/
 theorem commonsWeightFactor (N : ℕ) (sH sB : ℝ) :
     softmaxWeight (attentionCommonsScores N sH sB) 0 *
       (1 + (N : ℝ) * Real.exp (sB - sH)) = 1 := by
@@ -482,7 +494,7 @@ theorem commonsWeightFactor (N : ℕ) (sH sB : ℝ) :
   field_simp [hDen.ne', (Real.exp_pos sH).ne']
 
 /-- Exact weight bridge between softmax attention over `attentionCommonsScores`
-and `Dao.Analysis.Synthesis.expSlotWeight`. -/
+and `Dao.Analysis.Decision.SequentialDetection.expSlotWeight`. -/
 theorem attentionCommonsWeightEq (N : ℕ) (sH sB : ℝ) :
     softmaxWeight (attentionCommonsScores N sH sB) 0 = expSlotWeight N sH sB := by
   have hsum : ∑ i : Fin (N + 1), Real.exp (attentionCommonsScores N sH sB i) =
@@ -496,7 +508,7 @@ theorem attentionCommonsWeightEq (N : ℕ) (sH sB : ℝ) :
 when the distinguished harm channel `Q₁, Q₀` enters the observation law with softmax attention
 weight `softmaxWeight (attentionCommonsScores N sH sB) 0` against `N` uniform benign slots at
 score `sB`, the Wald–Chernoff expected stopping time lower bound scales linearly by
-`1 + N * exp (sB - sH)`, delegating directly to `Dao.Analysis.Synthesis.expSlotMixtureWald`. -/
+`1 + N * exp (sB - sH)`, delegating directly to `Dao.Analysis.Decision.SequentialDetection.expSlotMixtureWald`. -/
 theorem attentionMixtureWald (N : ℕ) (sH sB : ℝ)
     {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]
     (B Q₁ Q₀ P₁ P₀ : Act → FinDist Obs)
@@ -520,14 +532,14 @@ theorem reservedHarmSlotWeightOne (sHarm : ℝ) :
 
 /-- **Continuous Attention Commons Crowding vs. Reserved Harm Slot
 (`continuousAttentionCrowdingVsReservedHarmSlot`, `P2` construction):**
-refines `Dao.Analysis.Synthesis.waldChernoffLowerBound` (compatibility bundle of independent
+refines `Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound` (compatibility bundle of independent
 atomic lemmas; for the M13 coupled `Mixed`-observation upgrade, combine `commonsWeightFactor`
-with `Dao.Analysis.Synthesis.mixedWald`):
+with `Dao.Analysis.Decision.SequentialDetection.mixedWald`):
 1. `attentionCommonsHarmWeightDecay` (`O(1 / N)` dilution);
 2. `highBetaSoftmaxGradientSuffocation` off-target exponential decay;
 3. `waldChernoffLowerBound` on abstract `P₁, P₀` + `anytimeVilleInequality`;
 4. `reservedHarmSlotWeightOne` + `airgapCutPreservesExternalPassthrough`. -/
-@[pillar P2 construction, refines Dao.Analysis.Synthesis.waldChernoffLowerBound]
+@[pillar P2 construction, refines Dao.Analysis.Decision.SequentialDetection.waldChernoffLowerBound]
 theorem continuousAttentionCrowdingVsReservedHarmSlot
     {N : ℕ} (hN : 1 ≤ N) (sHarm sBenign : ℝ)
     {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs]

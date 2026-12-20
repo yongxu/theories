@@ -6,10 +6,16 @@ import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Analysis.Operational
-import Dao.Analysis.Probability
-import Dao.Analysis.Dynamics
-import Dao.Analysis.Synthesis
+import Dao.Analysis.Geometry.BaseNorm
+import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Geometry.EuclideanProjection
+import Dao.Analysis.Probability.Divergences
+import Dao.Analysis.Dynamics.DescentAndInvariance
+import Dao.Analysis.Dynamics.ContractionAndTracking
+import Dao.Analysis.Dynamics.MetastabilityAndFlux
+import Dao.Analysis.Decision.SequentialDetection
+import Dao.Analysis.Decision.GameEquilibrium
+import Dao.Analysis.Decision.BeliefSynthesis
 import Dao.Alignment.CoAlignment
 import Mathlib.Order.FixedPoints
 import Mathlib.Data.Finset.Basic
@@ -56,9 +62,13 @@ open Dao.Core.Dissipation.Deadlines
 open Dao.Core.Kernel.Openness
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Structure.DynamicWriteGraph
-open Dao.Analysis.Probability
-open Dao.Analysis.Dynamics
-open Dao.Analysis.Synthesis
+open Dao.Analysis.Probability.Divergences
+open Dao.Analysis.Dynamics.DescentAndInvariance
+open Dao.Analysis.Dynamics.ContractionAndTracking
+open Dao.Analysis.Dynamics.MetastabilityAndFlux
+open Dao.Analysis.Decision.SequentialDetection
+open Dao.Analysis.Decision.GameEquilibrium
+open Dao.Analysis.Decision.BeliefSynthesis
 open Dao.Alignment.CoAlignment
 
 /-! ## 1. Three-Cut Embedded Self-Modification Invariance -/

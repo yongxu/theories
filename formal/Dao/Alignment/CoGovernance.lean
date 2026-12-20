@@ -5,11 +5,15 @@ import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Dissipation.ReservePool
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Openness
-import Dao.Analysis.Operational
-import Dao.Analysis.Probability
-import Dao.Analysis.ActionValue
-import Dao.Analysis.Blackwell
-import Dao.Analysis.Synthesis
+import Dao.Analysis.Geometry.BaseNorm
+import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Geometry.EuclideanProjection
+import Dao.Analysis.Probability.Divergences
+import Dao.Analysis.Decision.ActionValue
+import Dao.Analysis.Decision.Blackwell
+import Dao.Analysis.Decision.SequentialDetection
+import Dao.Analysis.Decision.GameEquilibrium
+import Dao.Analysis.Decision.BeliefSynthesis
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.DecentralizedPersistence
 import Mathlib.Data.Finset.Basic
@@ -28,7 +32,7 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
    a private relational probe is an endogenously opened monitoring dimension;
 2. Exact Byzantine fault-tolerant quorum band characterization (`byzantineQuorumBandIff`);
 3. Skin-in-the-game rotating APS coalition equilibrium (`skinInTheGameRotatingApsEquilibrium`)
-   refining `Dao.Analysis.Synthesis.memSelfGenIffPpe`;
+   refining `Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe`;
 4. VCG coalition bribery collapse and discrete Myerson–Satterthwaite bilateral trade deficit
    (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
 5. Algebraic `(2, 4)` degree-1 Lagrange interpolation over `ℝ`, sunset-bounded constitutional
@@ -51,8 +55,10 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.Deadlines
 open Dao.Core.Dissipation.ReservePool
 open Dao.Core.Kernel.Boundaries
-open Dao.Analysis.Probability
-open Dao.Analysis.Synthesis
+open Dao.Analysis.Probability.Divergences
+open Dao.Analysis.Decision.SequentialDetection
+open Dao.Analysis.Decision.GameEquilibrium
+open Dao.Analysis.Decision.BeliefSynthesis
 open Dao.Alignment.CoAlignment
 
 /-! ## 1. Private-Monitoring Fiber-Split Wall -/
@@ -242,14 +248,14 @@ theorem byzantineQuorumBandIff (n f : ℕ) :
 /-! ## 3. Skin-in-the-Game Rotating APS Coalition Equilibrium -/
 
 /-- **Skin-in-the-Game Rotating APS Equilibrium (`skinInTheGameRotatingApsEquilibrium`,
-P3 construction, refines `Dao.Analysis.Synthesis.memSelfGenIffPpe`):**
+P3 construction, refines `Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe`):**
 1. Over any public-monitoring governance game `G : PublicSystem n A Y`, `v₀ ∈ SelfGenSet G k`
    holds if and only if `v₀` is realized as the initial return vector of a one-period `k`-strong
    coalition Public Perfect Equilibrium `(σ, V)` (direct refinement of `memSelfGenIffPpe`);
 2. Adding an escrow stake `stake` forfeited with detection probability `probDetect ∈ (0, 1]`
    yields non-positive net collusion payoff `devGain - probDetect * stake ≤ 0` whenever
    `devGain ≤ probDetect * stake` (strictly negative on strict slack). -/
-@[pillar P3 construction, refines Dao.Analysis.Synthesis.memSelfGenIffPpe]
+@[pillar P3 construction, refines Dao.Analysis.Decision.GameEquilibrium.memSelfGenIffPpe]
 theorem skinInTheGameRotatingApsEquilibrium
     {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
@@ -637,7 +643,7 @@ is assumed.
 -/
 namespace Punishment
 
-open Dao.Analysis.ActionValue Dao.Analysis.Blackwell
+open Dao.Analysis.Decision.ActionValue Dao.Analysis.Decision.Blackwell
 
 def defect (p : WellMixedPunishParams) (x : ℝ) := wellMixedDefPayoff p 0 x
 

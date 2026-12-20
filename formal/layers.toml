@@ -22,7 +22,6 @@ quarantined_modules = ["Dao.Alignment.OssCommitSplitBridge"]
 # Transitional flat zero-axiom domain list during Wave 1 (before Wave 2 sub-namespace moves).
 # Shrinks to [] once all zero-axiom domain modules live under zero_axiom_prefixes.
 zero_axiom_modules = [
-  "Dao.Learning.RelationalGenesis",
   "Dao.Alignment.CoAlignment",
   "Dao.Alignment.BrakeReview",
   "Dao.Alignment.TR2SplitBridge",
@@ -53,13 +52,12 @@ zero_axiom_modules = [
 # Inverted strict-zero default: strict #[] (zero .injEq exemption) applies to EVERY
 # zero-axiom module NOT listed here. Anti-rot ratchet in Axioms.lean fails if any entry
 # emits 0 propext-dependent .injEq constants.
-# Wave A: 50 -> 23; Wave 2A: 23 -> 6 (ALL Dao.Core.* closed via genInjectivity false!).
+# Wave A: 50 -> 23; Wave 2A: 23 -> 6 (ALL Dao.Core.* closed); Wave 2B: 6 -> 5 (RelationalGenesis closed!).
 legacy_inj_eq_exempt = [
-  # 4 unpinned upper-rank (Streams 2B/2C)
+  # 3 unpinned upper-rank (Stream 2C)
   "Dao.Alignment.CompoundingLockIn",
   "Dao.Alignment.MultiSeasonRegen",
   "Dao.Alignment.Refinement",
-  "Dao.Learning.RelationalGenesis",
   # 2 PILOT-V2 Alignment (Stream 2C)
   "Dao.Alignment.CoAlignment",
   "Dao.Alignment.TR2SplitBridge",
@@ -77,8 +75,14 @@ optional_targets = []
 "Dao.Core.Extensions" = "extension"
 "Dao.Core" = "spine"
 "Dao.Core.Meta" = "extension"
+"Dao.Analysis.Geometry" = "spine"
+"Dao.Analysis.Probability" = "spine"
+"Dao.Analysis.Dynamics" = "spine"
+"Dao.Analysis.Quotients" = "spine"
+"Dao.Analysis.Decision" = "spine"
 "Dao.Analysis" = "spine"
 "Dao.Learning.Discrete" = "spine"
+"Dao.Learning.Neural" = "spine"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "spine"
 "Dao.Alignment.Governance" = "spine"
@@ -92,27 +96,27 @@ optional_targets = []
 # plus curated flagship spine API invariants.
 
 [[declaration_contracts]]
-name = "Dao.Analysis.QuantitativeLift.boolScale"
+name = "Dao.Analysis.Quotients.QuantitativeLift.boolScale"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Analysis.QuantitativeLift.discreteDist"
+name = "Dao.Analysis.Quotients.QuantitativeLift.discreteDist"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Analysis.QuantitativeLift.pullDist"
+name = "Dao.Analysis.Quotients.QuantitativeLift.pullDist"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding"
+name = "Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 
 [[declaration_contracts]]
-name = "Dao.Analysis.QuantitativeLift.liftOnePullbackNatural"
+name = "Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural"
 max_axioms = []
 kind = "mathlib_zero_axiom"
 

@@ -1,5 +1,5 @@
 import Dao.Core.Kernel.Observation
-import Dao.Analysis.Operational
+import Dao.Analysis.Geometry.EuclideanProjection
 
 /-!
 # When can one extra number recover a projected score?
@@ -18,7 +18,7 @@ ball has a closed form, even allowing nonlinear decoders.
 
 namespace Dao.Alignment.ProjectedReport
 
-open Dao.Core.Kernel.Observation Dao.Analysis.Operational
+open Dao.Core.Kernel.Observation Dao.Analysis.Geometry.EuclideanProjection
 
 variable {V : Type*} {G : WriteGraph V} {W : V → Prop} {a : V}
 

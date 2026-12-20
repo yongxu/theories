@@ -11,7 +11,7 @@ globs = ["Dao.Core", "Dao.Core.+"]
 [[lean_lib]]
 name = "DaoZeroAxiomDomains"
 roots = [
-  "Dao.Learning.RelationalGenesis",
+  "Dao.Learning.Discrete.RelationalGenesis",
   "Dao.Alignment.CoAlignment",
   "Dao.Alignment.BrakeReview",
   "Dao.Alignment.TR2SplitBridge",

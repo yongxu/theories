@@ -58,7 +58,6 @@ private def policy : PolicySpec := {
     "Dao.Alignment.OssCommitSplitBridge"
   ]
   zeroAxiomModules := #[
-    "Dao.Learning.RelationalGenesis",
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.BrakeReview",
     "Dao.Alignment.TR2SplitBridge",
@@ -90,16 +89,15 @@ private def policy : PolicySpec := {
     "Dao.Alignment.CompoundingLockIn",
     "Dao.Alignment.MultiSeasonRegen",
     "Dao.Alignment.Refinement",
-    "Dao.Learning.RelationalGenesis",
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.TR2SplitBridge"
   ]
   declarationContracts := #[
-    { name := `Dao.Analysis.QuantitativeLift.boolScale, maxAxioms := #[] },
-    { name := `Dao.Analysis.QuantitativeLift.discreteDist, maxAxioms := #[] },
-    { name := `Dao.Analysis.QuantitativeLift.pullDist, maxAxioms := #[] },
-    { name := `Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding, maxAxioms := #[] },
-    { name := `Dao.Analysis.QuantitativeLift.liftOnePullbackNatural, maxAxioms := #[] },
+    { name := `Dao.Analysis.Quotients.QuantitativeLift.boolScale, maxAxioms := #[] },
+    { name := `Dao.Analysis.Quotients.QuantitativeLift.discreteDist, maxAxioms := #[] },
+    { name := `Dao.Analysis.Quotients.QuantitativeLift.pullDist, maxAxioms := #[] },
+    { name := `Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding, maxAxioms := #[] },
+    { name := `Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural, maxAxioms := #[] },
     { name := `Dao.Alignment.ReflectiveAgency.threeCutValuationInvariance, maxAxioms := #[] },
     { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutOcapPreservation, maxAxioms := #[] },
     { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe, maxAxioms := #[] },
