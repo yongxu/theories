@@ -5,126 +5,144 @@
 
 [English](KERNEL.md) · [首页](../README.md) · [全景总览](README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [自动模块总表](../formal/INDEX.md) · [对齐总账](LOOP.md) · [历史组件](../history/README.md) · [检验](../empirical/TESTS.zh.md)
 
-> **本篇职责：** 用一条连贯的数学叙事，从单个观测单元出发走完 `formal/Dao/` 的核心定理链。完整的模块清单、公理分层与构建命令见自动生成的 [`formal/INDEX.md`](../formal/INDEX.md) 与 [`formal/README.md`](../formal/README.md)；本篇不手写文件数、模块数或行号锚点。  
-> **文档边界说明（`DE-30`）：** 机械检查脚本（`check_architecture.py`、`sync_formal_docs.py`、`cutover_verify.py`）消除的是计数、路径、断链与符号漂移；自然语言转述与形式定理前提/量词之间的语义保真，仍须经独立只读审阅核对，不能由机械绿灯代证。
+> 顺着一座水池，看一眼水位能知道什么，哪些情况让原来的判断失效，又要加哪一条前提才敢把判断交给别人。模块和公理范围见[自动索引](../formal/INDEX.md)，构建见[使用说明](../formal/README.md)。链接能带你到证明，读的时候还得核对每一句里的「谁」「何时」和「所有」。
 
 ---
 
 <a id="ch1-one-unit"></a>
-## 1. 从一个单元开始（过程、观察窗、守卫）
+## 1. 从一个单元开始
 
-一切从三件极朴素的东西开始：一个演化**过程** `P : Process S A`（状态 `S`、动作 `A` 与转移关系，见 [`Unfolding`](../formal/Dao/Core/Kernel/Unfolding.lean)）、一扇**观察窗** `q : S → O`（把状态映成读者看见的读数，见 [`Observation`](../formal/Dao/Core/Kernel/Observation.lean)），以及一条**守卫** `G : S → Prop`（标注哪些状态仍处于存续之内）。
+池面看上去正在退水。明天会干吗？
 
-在 [`Unit`](../formal/Dao/Core/Kernel/Unit.lean) 中，这三者合为一个观测单元 `Triple S A O`；当它再配上一个真实落脚的初始点时，即成为带有见证的 [`ZiCore`](../formal/Dao/Core/Kernel/Unit.lean)（中文脉络里称作「子」）。我们关心的第一个问题极其具体：
+在[这座水池](../formal/Dao/Core/Models/LosableUnit.lean)里，高水位和低水位来回交替，都显示「稳定」。另有两种状态，都显示「水位下降」。`ebb` 能回到低水位，也能直接干涸。`lull` 却只有一步，回到高水位。干涸时显示「已空」，从此没有下一步。
 
-- 读者只看见 `q s`，却面对沿着 `P` 展开的轨迹 `Trace`（[`Unfolding`](../formal/Dao/Core/Kernel/Unfolding.lean)）。
-- 什么时候，把微观过程压缩到观察窗上的宏观过程 `outer`，既不漏掉真实可达的演变，也不凭空造出微观做不到的伪轨迹？[`projectionExactIff`](../formal/Dao/Core/Kernel/Unfolding.lean) 给出充要条件：每一步微观步都能投影，且每一步宏观步都能从等价类的**每一个**代表元提升。
-- 沿着双载体上的相关演化，[`runsRelated`](../formal/Dao/Core/Kernel/Unfolding.lean) 刻画两条轨迹如何步步保持对应。
+把故事写成 [`Triple`](../formal/Dao/Core/Kernel/Unit.lean)，只需说清三件事。
 
-一旦选定了 `(P, q, G)`，后续所有关于「盲区、存续、死线、接力、粘合与敞开」的问题，都在同一个单元骨架上展开。
+- **过程** `P.step s a t` 说在状态 `s` 采取动作 `a` 可能到达 `t`。同一个动作可以有几种结果。
+- **观察窗** `q s` 给出此刻的读数。外层过程 `outer` 允许一个读数走到另一个读数，只要底下有一对状态能这样走。
+- **守卫** `G s` 写明要守住什么。这里要求池中还有水。要一直走下去，另需 `CanStep P s`，即至少有一步可走。两者合起来叫 `liveGuard`。
+
+我们要找的「身」`body` 是满足活守卫、沿每个可能的步都留在其中、换成同读数的任一状态也仍在其中的最大区域。交出一个起点和它属于身的证明，才得到 `ZiCore`。水池的身恰好是高、低两个状态。`lull` 自己永远有水，却与可能干涸的 `ebb` 同读，因此进不了身。
+
+**如果只告诉你读数，你能重放哪些轨迹？** 要求**对每个微观起点、每串有限动作和每个终读数**，外层能这样走，当且仅当底下从这个起点出发也能按同一串动作走到这个读数。[`projectionExactIff`](../formal/Dao/Core/Kernel/Unfolding.lean) 把它化为两件事。每一步都能投影，每个外层步都能从起点读数的每个代表提升。`outer` 的构造已经给了投影。后一项正是 [`liftIffExactStep`](../formal/Dao/Core/Kernel/Unit.lean) 里的 `FiberLift`，在单元上叫 `AsWhole`。从 `lull` 出发，一步到「稳定」两边都行，一步到「已空」却只有外层允许。比较两条给定运行时，[`runsRelated`](../formal/Dao/Core/Kernel/Unfolding.lean) 则从相关起点、动作配合与单步保持推出逐时对应。
+
+**如果只问身在哪里，还需要重放所有轨迹吗？** 假定 `G s ↔ g (q s)`。令 `K` 是所有能沿外层每条有限轨迹一直守住 `g` 且总有下一步的读数。[`Triple.outerExactIff`](../formal/Dao/Core/Kernel/Unit.lean) 给出恰好的条件。
+
+> 对每个 `s`，`s` 属于身当且仅当 `q s` 属于 `K`。这件事成立，当且仅当对每个被 `K` 收下的读数，底下每个状态都确实能走一步。
+
+从身推向外层只要守卫能向外传，见 `bodyToOuter`。反过来，`K` 拉回的区域天然沿步保持、在同读数下闭合，只需底下各状态至少有一步可走，动作和落点可以不同。旧入口 `bodyIffOuter` 从 `AsWhole` 推出它。
+
+原池没有 `AsWhole`，内外仍对得上。再把 `lull → high` 换成 `ebb → lull`。现在退水时连「还能不能走」都看不出来。可是退水早因可能干涸就被 `K` 排除了，稳定循环仍在。五个状态沿边正走或反走仍连成一片。这个变体由 [`exactDespiteHiddenStop`](../formal/Dao/Core/Models/LosableUnit.lean) 验证。若一个自环和一个死状态共用外层**收下**的读数，就会误判，见 [`observedLiveNotJointLive`](../formal/Dao/Core/Kernel/JointKernel.lean)。
 
 ---
 
 <a id="ch2-closure-principle"></a>
 <a id="quotient-blindness"></a>
-## 2. 同一条闭性原理（`Closed`、`FiberSplit` 与 `验 ⊭` / `独 ⊭`）
+## 2. 读数合并了什么
 
-只看观察窗 `q` 的读者，天然受到一条几何约束：凡被关系 `R`（例如 `q x = q y`）合并的两个状态，经该读数所能作的任何判别都必须一致——这种谓词称为 `R`-**封闭**（[`Closed`](../formal/Dao/Core/Kernel/Observation.lean)，以及 [`respectingReadsAlike`](../formal/Dao/Core/Kernel/Observation.lean) 与 [`mergedReadsAlike`](../formal/Dao/Core/Kernel/Observation.lean)）。
+[`Closed R P`](../formal/Dao/Core/Kernel/Observation.lean) 要求从 `R x y` 与 `P x` 推出 `P y`。若 `R` 是「读数相同」，两边可以互换。回到原池，问从这里出发，无论怎样走，池中是否始终有水。`lull` 与 `ebb` 读数相同，前者始终有水，后者可以干涸。这一对就是 `FiberSplit`，足以排除任何只凭当下读数、既可靠又完整的判断。一般的有向关系只给单向约束。
 
-由此立刻产生**纤维分裂**（[`FiberSplit`](../formal/Dao/Core/Kernel/Observation.lean)）：只要存在一对在关系 `R` 下不可分辨、但性质 `P` 真假相反的状态 `x ∼ y`（`P x ∧ ¬ P y`），就没有任何 `R`-封闭证书能够同时做到可靠与完备（[`agreeRefutesClosedCert`](../formal/Dao/Core/Kernel/Observation.lean)）。
-
-同一条闭性原理直接推出四组核心后果：
-
-1. **商律存在性：** 给定 `q` 的截面，约化律 `Q → A → Q` 存在当且仅当转移保持 `q`-纤维一致（[`realizedQuotientExistsIff`](../formal/Dao/Core/Kernel/Observation.lean)）。
-2. **代理挤压与自锁：** 当存在权衡余地（`Room`）时，仅随耦合分量递增的最优解会把未耦合条件压到可选结果的最低处（[`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean)）；在单调读取与自重设规则下，一旦跨过门槛便步步维持闭锁（[`turnLocked`](../formal/Dao/Core/Kernel/Observation.lean)、[`lockedStays`](../formal/Dao/Core/Kernel/Observation.lean)），而规则若不读未耦合分量，其轨迹便对该分量的变迁完全无感（[`unreadCourse`](../formal/Dao/Core/Kernel/Observation.lean)）。
-3. **模世之界（`验 ⊭`）：** 把 `R` 取作「有限时间前缀相同」。只要容许轨迹类中存在一对前缀相同而安全性相反的轨迹（[`PrefixSplit`](../formal/Dao/Core/Kernel/FiniteLog.lean)），任何不误报的前缀警报都必然放过其中的坏轨（[`splitPassesBad`](../formal/Dao/Core/Kernel/FiniteLog.lean)、[`soundPrefixMonitorPassesBad`](../formal/Dao/Core/Kernel/Boundaries.lean)、[`prefixMonitorRefutesClosedCert`](../formal/Dao/Core/Kernel/Boundaries.lean)）；在安全性对双重否定稳定的条件下，精确前缀判据存在当且仅当不存在此类分裂（[`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean)）。
-4. **律义之界（`独 ⊭`）：** 把 `R` 取作「变换评价参数而动力学不变」（[`ParamIndep`](../formal/Dao/Core/Kernel/Boundaries.lean)，经 [`paramIndepIffClosed`](../formal/Dao/Core/Kernel/Boundaries.lean) 归约到 `Closed`）。任何在某处成立且不随评价参数变化的动力学律，只要存在使目标失败的对抗参数，就永不蕴涵该目标（[`ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean)、[`ParamIndep.cannotEntail`](../formal/Dao/Core/Kernel/Boundaries.lean)）。
+- **补消息。** [`FiniteReading.solve`](../formal/Dao/Core/Kernel/FiniteReading.lean) 在所列行上为真假问题给出一对同读异答的行，或一套逐行答对、对未见读数不作答的程序。`extraIff` 说明额外消息恰须分开哪些对。试着[补上作者漏掉的一行](design/REASON-IN-USE.zh.md#try)。
+- **继续推演。** 给定确定的更新 `next` 和为每个读数选好代表的截面，存在直接更新读数的函数，当且仅当同读数遇同一动作后仍同读。见 [`realizedQuotientExistsIff`](../formal/Dao/Core/Kernel/Observation.lean)。若两种更新都不读另一分量，`unreadCourse` 还要相同初始份额、规则和读取时序，才推出份额和规则始终相同。
+- **追问成功的代价。** [`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean) 假设被计入的各项全不降且至少一项上升就算更优。若任一其余项还能取得更低的可行值，就有上述改进可做（`Room`）。这时没有更优可行替代的结果，在每个其余项上都已低到不能再低。`lockedStays` 另需规则预序、`Raises`、`ReadsShare`、偏好向上封闭及锁定已经发生，才能推出锁定保持。
+- **验 ⊭。** 固定容许轨迹和时刻。若此刻前缀相同，后来一条安全、一条不安全，从不误报的警报就会漏过这一条坏轨迹。在安全性对双重否定稳定时，[`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) 给出精确前缀证书存在的充要条件，即没有这样的分裂。此处证书是 `Q → Prop`，可执行警报还需另行构造。
 
 <a id="param-indep-not-entails"></a>
-*(两道 `⊭` 边界在数学上共出 `Closed` 几何，在仓库结构上则作为最高护栏：现实容许哪些轨迹由现场经验辨认，价值立向由 [`THEWAY.md`](../THEWAY.md) 独立给出。)*
+
+**独 ⊭。** 保持动力学 `d`，换一个评价参数 `v`。若律在此成立且换参后仍成立，而另一参数使目标失败，这条律就推不出目标。目标也依赖 `d` 时，反例要落在同一个 `d` 上。见 [`paramIndepIffClosed` 与 `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean)。
 
 ---
 
 <a id="ch3-genesis-persistence"></a>
 <a id="dissipative-open"></a>
-## 3. 生成与存续（`Lfp`、`Gfp`、构造性零公理与无 `.injEq` 豁免）
+## 3. 一步怎样推到以后
 
-把目光从单步转向无限展开，[`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) 不依赖有限状态假设，直接给出单调算子的两个对偶不动点：
+要证明池水不会干，不用列出每个明天。找一片含有起点的区域，证明里面都有水，且走任一步都留在其中。高、低两态组成的环就是这样的证书。
 
-$$\mathrm{Box}_R(P)(x) \equiv \forall y,\, R(x,y) \to P(y), \qquad \mathrm{Gfp}(F)(x) \equiv \exists K,\, K \subseteq F(K) \wedge K(x), \qquad \mathrm{Lfp}(F)(x) \equiv \forall K,\, F(K) \subseteq K \to K(x).$$
+[`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) 把这种论证写成不动点。`Box R K x` 表示每个 `R` 后继都在 `K` 里。对保序算子 `F`，`Gfp F` 收下某个满足 `K ⊆ F K` 的区域中的点，`Lfp F` 收下所有满足 `F K ⊆ K` 的区域共有的点。这里无需假定状态有限。
 
-- **最大不动点 `Gfp` 刻画存续：** `guardBoxOp R guard K` 的后不动点恰是落在守卫内且在 `R` 下封闭的区域（[`postFixedGuardBoxOpIff`](../formal/Dao/Core/Kernel/Fixpoint.lean)）。其最大不动点 [`gfpFixed`](../formal/Dao/Core/Kernel/Fixpoint.lean) 刻画无尽可达仍不越线的最大安全域——即存续核 [`ViabilityKernel`](../formal/Dao/Core/Kernel/Fixpoint.lean)（[`kernelIffGfp`](../formal/Dao/Core/Kernel/Fixpoint.lean)、[`gfpStepViability`](../formal/Dao/Core/Kernel/Fixpoint.lean)）。
-- **最小不动点 `Lfp` 刻画必止与不再现：** 对偶地，`Lfp (Box R)` 排除无尽重返（[`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean)），用来证明有限储备在严格净耗下必然触底、以及不可逆的终止见证（[`natLtLfpNonrecurrentWitness`](../formal/Dao/Core/Kernel/Fixpoint.lean)）。
-- **构造性零公理底盘：** 整个 `Dao.Core.*`（除元编程工具 [`Dao.Core.Meta`](../formal/Dao/Core/Meta.lean)）、[`Dao.Learning.Discrete.RelationalGenesis`](../formal/Dao/Learning/Discrete/RelationalGenesis.lean) 以及 `Dao.Alignment.{Theory,Governance,Runtime,Evidence}` 全部建立在纯 Lean `Init` 之上，不引入 `Mathlib`、`Classical.choice`、`propext` 或 `Quot.sound`，且已完成**零 `.injEq` 豁免**收口（由 [`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean) 自动全量扫描并经 `formal/core-isolated` 与独立 `nanoda_bin` 内核双重核验）。
+- 取 `F K x = G x ∧ Box R K x`，让 `R` 忘掉动作标签只看一步可达。`gfpStepViability` 和 `kernelIffGfp` 给出 `ViabilityKernel P G`。沿任意有限轨迹，包括空轨迹，终点都满足 `G`。死状态也可能满足它。要求能继续走，要像第一章那样把进展写进守卫。
+- 若 `g T` 属于 `Lfp (Box R)`，[`lfpBoxNonrecurrent`](../formal/Dao/Core/Kernel/Fixpoint.lean) 排除这样一种重现，从每个 `N ≥ T` 出发，`g N` 都能沿 `R` 到达序列中某个更晚的项。定理甚至排除把每次存在放在双重否定下的版本。要把它用在耗用上，先说明哪一种减少算一次，见[第六章](#ch6-larger-units)。
+
+**核验覆盖到哪里？** [正式驱动](../formal/Dao/Test/Axioms.lean) 按声明的所属模块调用[共享审计](../formal/Dao/Test/Audit.lean)。[策略](../formal/layers.toml)指定的严格层要求空公理集，生成的 `.injEq` 也没有豁免。[隔离构建](../formal/core-isolated/lakefile.toml)另查无 Mathlib 依赖。[独立内核回执](../empirical/mirror/nanoda-receipts-v1/README.md)只对应列出的模块和快照。形式推导之外，还要由人检查眼前的问题是否写对了。
 
 ---
 
 <a id="ch4-one-operator"></a>
-## 4. 一个算子的多种实例（`BestSound` 的统一视角）
+## 4. 同一条闭性原理可以做哪些事
 
-这一整条核之所以紧凑，是因为看似分散的几个概念，其实都是同一个算子 **`BestSound Agree T`**（[`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) 中「落于 `T` 之内且在关系 `Agree` 下封闭的最大区域」，即 `Gfp (guardBoxOp Agree T)`）在不同关系 `Agree` 下的具体实例：
+把必须保持的关系记作 `R`，把容许区域记作 `T`。在 `T` 内找一个沿 `R` 封闭的最大区域，就是 [`BestSound R T`](../formal/Dao/Core/Kernel/Fixpoint.lean)。下面的 `step` 忘掉动作标签，`Ker q` 表示读数相同。
 
-| 取什么关系 `Agree` | 目标 `T` | `BestSound Agree T` 实例化为 | 所在模块 |
-|---|---|---|---|
-| 单步转移 `step` | 守卫 `G` | 存续核 [`ViabilityKernel`](../formal/Dao/Core/Kernel/Fixpoint.lean) | `Dao.Core.Kernel.Fixpoint` |
-| 读数等价 `Ker q` | 守卫 `G`（或存续核） | 当前可确知始终安全的区域 [`KnowsAlways`](../formal/Dao/Core/Kernel/JointKernel.lean) | `Dao.Core.Kernel.JointKernel` |
-| 转移与读数跳变的联合 `step ∪ Ker q` | 守卫 `G` | 联合存续与可读核 [`JointKernel`](../formal/Dao/Core/Kernel/JointKernel.lean)（[`jointKernelIffBestSound`](../formal/Dao/Core/Kernel/JointKernel.lean)） | `Dao.Core.Kernel.JointKernel` |
-| 观测单元内的活性守卫 `liveGuard` | 单元存续 | 单元本体 [`Triple.body`](../formal/Dao/Core/Kernel/Unit.lean)（[`Triple.bodyLargest`](../formal/Dao/Core/Kernel/Unit.lean)） | `Dao.Core.Kernel.Unit` |
-| 有限实验与扩展操作下的同答 | 既有区分 | 后续同答 [`Continuation.Same`](../formal/Dao/Core/Kernel/Continuation.lean)（[`extensionIff`](../formal/Dao/Core/Kernel/Continuation.lean)） | `Dao.Core.Kernel.Continuation` |
-| 评价参数变换纤维 | 规范目标 | 律义不可推 [`ParamIndep`](../formal/Dao/Core/Kernel/Boundaries.lean)（[`paramIndepIffClosed`](../formal/Dao/Core/Kernel/Boundaries.lean)） | `Dao.Core.Kernel.Boundaries` |
+| 沿什么关系保持 | 必须留在哪里 | 得到什么 |
+|---|---|---|
+| `step` | 守卫 `G` | [`ViabilityKernel P G`](../formal/Dao/Core/Kernel/Fixpoint.lean) |
+| `Ker q` | `ViabilityKernel P G` | [`KnowsAlways P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
+| `step` | `KnowsAlways P q G` | 每次走完都还知道能一直守住 |
+| `step ∪ Ker q` | `G` | [`JointKernel P q G`](../formal/Dao/Core/Kernel/JointKernel.lean) |
+| `step ∪ Ker q` | `G ∧ CanStep P` | [`Triple.body`](../formal/Dao/Core/Kernel/Unit.lean) |
+| 一对状态接受相同输入，各按确定的更新走一步 | 当下对所有指定问题同答 | [`Continuation.Same`](../formal/Dao/Core/Kernel/Continuation.lean) |
 
-因此，`P1`（观与盲）与 `P2`（存与耗）在核内并非两套无关理论，而是同一个保序闭算子沿着不同等价/转移关系的展开。
+最后一行把一对状态当作一个点。`sameIffBestSound` 让我们从「所有有限后续都同答」回到「当前同答且同步一步还能保持」。在[投票交接](../formal/Dao/Alignment/Governance/VoteHandoff.lean)中，先收甲或乙各一票，当下都不足两票。同添乙票，前者够票，后者重复。同答到现在，不能保证同答到下一封信。
 
 ---
 
 <a id="ch5-knowing-keeping-acting"></a>
-## 5. 知道、保持与行动（四层分离、动作选择与干预期限）
+## 5. 知道、保持与行动
 
-「此刻还安全」「从此永远安全」「读者此刻知道它永远安全」「读者在每一步演化后仍一直知道它安全」——这四件事在直觉上常被混为一谈，在 [`JointKernel`](../formal/Dao/Core/Kernel/JointKernel.lean) 中却构成严格递减的四层（[`fourLevels`](../formal/Dao/Core/Kernel/JointKernel.lean)），且由有限反例严格分开（[`fourSeparates`](../formal/Dao/Core/Kernel/JointKernel.lean)、[`sixSeparates`](../formal/Dao/Core/Kernel/JointKernel.lean)）：
+固定一个过程、观察窗和守卫。按[`fourLevels`](../formal/Dao/Core/Kernel/JointKernel.lean)，往下读，每一行都比前一行多一项要求。
 
-1. **四层分离：** `JointKernel ⊆ KnowsAlways ⊆ ViabilityKernel ⊆ Guard`。只有当观察窗满足可达提升（`ReachLift`）时，读数核才不落后于动力学存续核；而在实际接力时，[`Handoff`](../formal/Dao/Core/Kernel/Handoff.lean) 与 [`CommonReading`](../formal/Dao/Core/Kernel/CommonReading.lean) 进一步刻画只有真实落地的报告可用时谁能读出什么。
-2. **动作选择与跨系统迁移：** 仅能观察还不够，还得选得对动作。[`Guarantee`](../formal/Dao/Core/Kernel/Guarantee.lean) 定义递归可达保证 `Can`，并用 [`transfersIff`](../formal/Dao/Core/Kernel/Guarantee.lean) 给出正性保证在两个系统之间迁移的充要条件。
-3. **小湖渔场与干预期限：** [`LandedCatch`](../formal/Dao/Core/Models/LandedCatch.lean) 把「小湖亲鱼」形式化为具体模型：收船本身也耗鱼，若想保住一对亲鱼，最晚得在第一网之后停手（[`fisheryDeadline`](../formal/Dao/Core/Models/LandedCatch.lean)、[`catchHistoryDeadline`](../formal/Dao/Core/Models/LandedCatch.lean)）。在一般耗散层面，[`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) 用 [`CutAt`](../formal/Dao/Core/Dissipation/Deadlines.lean)、[`NoReturnAt`](../formal/Dao/Core/Dissipation/Deadlines.lean)、[`reserveMarginViableIff`](../formal/Dao/Core/Dissipation/Deadlines.lean) 与 [`lateMarginBreach`](../formal/Dao/Core/Dissipation/Deadlines.lean) 精确刻画何时转向尚来得及；[`monitorPlantEarlySavesVsBlindCollapse`](../formal/Dao/Core/Dissipation/Deadlines.lean) 与 [`sixUnitSeamLoopPlant`](../formal/Dao/Core/Models/Witnesses.lean) 给出双钟赛跑见证（读储备者第 1 步切换保活，仅观表象者到第 3 步仍未定而崩塌）。另外，[`twoLakeFishery`](../formal/Dao/Core/Models/Witnesses.lean) 与 [`ungatedRebound`](../formal/Dao/Core/Models/Witnesses.lean) 分别展示未监测分量被抽干与份额越阈后闭锁的锐利反例。
+| 在起点问 | 所在区域 |
+|---|---|
+| 从这里出发，守卫一直成立吗 | `ViabilityKernel P G` |
+| 只看当前读数，能断定这一点吗 | `KnowsAlways P q G` |
+| 每到一个实际可达状态，只看当时读数，还能断定吗 | `ViabilityKernel P (KnowsAlways P q G)` |
+| 若实际步与任意同读数换位可以反复交错，仍能守住吗 | `JointKernel P q G` |
+
+上一行未必给得出下一行。[`sixSeparates`](../formal/Dao/Core/Kernel/JointKernel.lean) 在同一个有限模型中分开三处相邻的判断。在[原池的 `poolLevels`](../formal/Dao/Core/Models/LosableUnit.lean) 中，守卫取 `liveGuard`，既要有水又要能继续走。`lull` 符合第一行却不符合第二行，后三行在原池里恰好相等。对**所有**可由读数给出的守卫，存续核都沿同读数闭合，当且仅当 `ReachLift` 成立，见 `reachLiftIffReadableKernelsClosed`。固定一个守卫时，只需检查它自己的核，见 `jointKernelExactIff`。
+
+**能到达，谁能选到？** [`Can`](../formal/Dao/Core/Kernel/Guarantee.lean) 要先选一个可用动作，然后它的每个可能结果都得合格。`transfersIff` 刻画了在这里定义的正性语言中，哪些条件能让所有最大不动点保证传给另一系统。[双向匹配仍会失败的例子](../formal/Dao/Core/Communication/CrossModelResourceControl.lean)中，成功和陷阱成了同一动作的两个结果。沿每条路径另找见证，不能代替事先选定动作。若选择还受当时所知限制，要再证明同读数时如何选，见[接力](../formal/Dao/Core/Kernel/Handoff.lean)和[共同读出](../formal/Dao/Core/Kernel/CommonReading.lean)。
+
+**什么时候还来得及？** [小湖](../formal/Dao/Core/Models/LandedCatch.lean)第二网后还剩一对亲鱼，收船却要再损失一尾。要留下那一对，最晚第一网后就得收船。换一个过程，需重新核对[干预和耗用的时序](../formal/Dao/Core/Dissipation/Deadlines.lean)。
 
 ---
 
 <a id="ch6-larger-units"></a>
-## 6. 怎样形成更大的单元（商、模拟、粘合与预算条件）
+## 6. 放到一起以后，哪些保证还能带过去
 
-单个单元如何拼成更大的单元，又在哪里会卡住？核心结论分布在 `Dao.Core.Structure`、`Dao.Core.Dissipation` 与 `Dao.Core.Communication`：
+**读数能更新，干预以后呢？** 把修改机制的操作也列出来。给定读数截面，[`surgicalQuotientExistsIff`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) 需要指定干预下的同读数一致性和写入隔离。[`minimalCausalQuotientUniversal`](../formal/Dao/Core/Structure/CausalCompression.lean) 要先给出恰好实现因果等价的映射并证明写入隔离。换了容许的干预或所问的后果，要重查这个映射。
 
-- **商与手术干预：** [`CoveringAndGluing`](../formal/Dao/Core/Structure/CoveringAndGluing.lean) 将商存在性统一到 `DynamicXiang` 与 `GlobalActionQuotient`（[`quotientExistsIffAll`](../formal/Dao/Core/Structure/CoveringAndGluing.lean)），并保留带构造性选择的 `CoverSite`；[`SurgicalIntervention`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) 给出干预后保持商结构的充要条件（[`surgicalQuotientExistsIff`](../formal/Dao/Core/Structure/SurgicalIntervention.lean)）；[`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) 刻画最小因果商的泛性质（[`minimalCausalQuotientUniversal`](../formal/Dao/Core/Structure/CausalCompression.lean)）与静态编码本的局限（[`noUltimateStaticCodebook`](../formal/Dao/Core/Structure/CausalCompression.lean)）。
-- **模拟、耦合与涌现大单元：** [`QuasiMetric`](../formal/Dao/Core/Dissipation/QuasiMetric.lean) 定义有向拟度量 `QuasiDist`、非扩张 `IsScaleDPI` 与松弛模拟 `VSimulation`：模拟可串联（[`VSimulation.compAdd`](../formal/Dao/Core/Dissipation/QuasiMetric.lean)），当增益吸收半径且守卫在半径内可传时，抽象存续核传到具体过程（[`VSimulation.absorbingRadiusTransfer`](../formal/Dao/Core/Dissipation/QuasiMetric.lean)）。[`ZiOperator`](../formal/Dao/Core/Structure/ZiOperator.lean) 与 [`CoupledWeb`](../formal/Dao/Core/Structure/CoupledWeb.lean) 证明满足相干与无分裂条件（[`ziCoherenceIffYunNoSplit`](../formal/Dao/Core/Structure/ZiOperator.lean)）的耦合子网如何涌现出宏观单元（[`ziComposeEmergesMacroZi`](../formal/Dao/Core/Structure/CoupledWeb.lean)），延伸至 [`MacroUnit`](../formal/Dao/Core/Structure/MacroUnit.lean)。
-- **为什么局部皆安却无法粘合：** [`OrderAndCycles`](../formal/Dao/Core/Structure/OrderAndCycles.lean) 的反排序母定理 [`totalRefutesCrossedRelations`](../formal/Dao/Core/Structure/OrderAndCycles.lean)（以及充要刻画 [`totalSafeIffNested`](../formal/Dao/Core/Structure/OrderAndCycles.lean)）证明：语境交叉时，任何全序关系都无法无损压平所有语境（`和而不流`）。[`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) 证明局部两两一致在存在非平凡和乐扭曲时仍无全局截面（[`twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)）。
-- **预序预算与额外条件：** [`OrderedScale`](../formal/Dao/Core/Dissipation/OrderedScale.lean) 在无需减法与负数的加法预序上给出耗散不变（[`neutralPairInvariant`](../formal/Dao/Core/Dissipation/OrderedScale.lean)，需右消去 `RightCancellative`）与有限预算必竭（[`orderedScaleTimesLfp`](../formal/Dao/Core/Dissipation/OrderedScale.lean)）；[`ReservePool`](../formal/Dao/Core/Dissipation/ReservePool.lean) 刻画并发共耗击穿底线（[`concurrentDrainBreachesFloor`](../formal/Dao/Core/Dissipation/ReservePool.lean)）。
-- **词表永远需要敞开：** [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) 通过 Lawvere 对角化证明任何无不动点自映射都留有说不出的对角之缝（[`gapUnsaid`](../formal/Dao/Core/Kernel/Openness.lean)、[`claimsIncomplete`](../formal/Dao/Core/Kernel/Openness.lean)），逐级展开序列永不倒回旧范围（[`Unfolds.neverReturns`](../formal/Dao/Core/Kernel/Openness.lean)），且与反例态合并的 `OPEN_LOCUS` 不能静默升级为 `allow`（[`openLocusNotSilentUpgrade`](../formal/Dao/Core/Kernel/Openness.lean)）。
+**两段路如何接起来？** 在[跨模型迁移](../formal/Dao/Core/Communication/CrossModelTransfer.lean)中，固定另一侧起点。每走一步，都保持「另一侧有个从该起点可达、与此刻对应的状态」。[`Invariant.reach`](../formal/Dao/Core/Kernel/Unfolding.lean) 就把这句话沿整条路传下去。[限域与计时版本](../formal/Dao/Core/Communication/CrossModelResourceControl.lean) 还得保持容许域，按实际匹配的同一动作计时。[允许近似时](../formal/Dao/Core/Dissipation/QuasiMetric.lean)，`VSimulation.compAdd` 要求两段增益逐点非负。传递存续还须初态配对在半径之内，增益把半径守住，守卫能在这个半径内传递。
+
+**每两处都能商量好，能拼成同一份安排吗？** [`mobiusTricycleLocallyValidNoGlobal`](../formal/Dao/Core/Structure/HorizonAtlas.lean) 里，每对都可另选相容的局部解。但绕一圈回到起点，要求同一个值成为回路变换的不动点，这里一个也没有。[`ziComposeEmergesMacroZi`](../formal/Dao/Core/Structure/CoupledWeb.lean) 把全局截面当作前提，还要宏观读数有截面、更新与守卫尊重同读数、每个准许步总耗不超过总补、严格升层和初值达到底线。这样才得到宏观相干与初态存续。能把所有状态排成一个总预序，使得往高处走在任何处境里都不丢掉原有的生存机会，当且仅当各状态能存活的处境集合两两按包含关系嵌套。见 [`totalSafeIffNested`](../formal/Dao/Core/Structure/OrderAndCycles.lean)。
+
+**储量每步都在降，哪天见底？** 每次剩下一半，可以一直为正。[`orderedScaleTimesLfp`](../formal/Dao/Core/Dissipation/OrderedScale.lean) 给出另一种可证的限制。零是下界，且某个有限倍的 `ε` 已不在起始预算以内，那么储量不增时，至少耗去 `ε` 的步不能无尽重复。它没有给出触底日期。共用储备时，同一对用量各自单取都能保底，合取却可能越线，见 [`concurrentDrainBreachesFloor`](../formal/Dao/Core/Dissipation/ReservePool.lean)。改成串行也要满足 `serialSchedulePreservesFloor` 的条件。
+
+**后来者能问一个旧词表没写出的新问题吗？** 把问题和输入都用同一个集合 `A` 编号，旧表 `ψ : A → A → Prop` 的第 `a` 行回答第 `a` 个问题。令新问题在 `x` 上的答案是 `¬ ψ x x`。若第 `a` 行就是它，代入 `a`，便得 `ψ a a ↔ ¬ ψ a a`，矛盾。这是 [`claimsGap`](../formal/Dao/Core/Kernel/Openness.lean)，一般形式 `gapUnsaid` 允许用任意没有不动点的操作替换否定。每次保留原有表达并补入此前的缺口，`Unfolds.neverReturns` 才排除退回原范围。这个构造没有替读者找出现场究竟漏了什么。
 
 ---
 
 <a id="ch7-independent-inputs"></a>
 <a id="2-dual-core-module-reference"></a>
-## 7. 什么仍须独立给出（两道 `⊭` 与向上三层）
+## 7. 什么仍须独立给出
 
-核心零公理骨架只说出「给定前提后的结构必然性」。走进真实系统时，有五类东西**绝不能**由纯逻辑凭空推出，必须独立给出或显式接桥：
+水位表还能显示「稳定」，取水人却可能已经换了。容许谁取多少水，哪种损失算作失败，谁能喊停？[我们愿意承担的方向](../THEWAY.md) 给出取舍的依据。具体权利和实际代价要与当事人核对。哪些经历在现实中可能出现，回到[实测、反例和撤回记录](../empirical/TESTS.zh.md)查。下面三层分别提供可借用的结论。
 
-1. **价值与取舍（`独 ⊭`）：** 谁有权否决、谁承担代价、什么值得保留，来自 [`THEWAY.md`](../THEWAY.md)，而非动力学本身。
-2. **现实容许的轨迹类（`验 ⊭`）：** 哪些故障、对抗与分布漂移在真实环境中可能发生，必须回到预注册经验检验 [`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md)（包括全部 `DEFEATED` 败绩与 `EX2` 撤回记录）。
-3. **连续定量分析（Rank 1 · [`Dao.Analysis`](../formal/Dao/Analysis.lean)，Mathlib 标准 3 公理，严格领域无关）：**
-   - 基范空间收缩 [`baseSeminormDpi`](../formal/Dao/Analysis/Geometry/BaseNorm.lean) 与单形总变差统一 [`tvDistEqSimplexBaseDist`](../formal/Dao/Analysis/Probability/Divergences.lean)（推得 [`tvDistDpi`](../formal/Dao/Analysis/Probability/Divergences.lean)、[`klDivDpi`](../formal/Dao/Analysis/Probability/Divergences.lean)、[`donskerVaradhanBound`](../formal/Dao/Analysis/Probability/Divergences.lean)）；
-   - 收缩跟踪与通量-活性界（[`dobrushinContraction`](../formal/Dao/Analysis/Dynamics/ContractionAndTracking.lean)、[`rmsTrackingBallInvariant`](../formal/Dao/Analysis/Dynamics/ContractionAndTracking.lean)、[`turPositiveEntropyRateFloor`](../formal/Dao/Analysis/Dynamics/MetastabilityAndFlux.lean)、[`threeRazorDissipativeSeparation`](../formal/Dao/Analysis/Dynamics/MetastabilityAndFlux.lean)）；
-   - 决策与随时检测：[`Blackwell`](../formal/Dao/Analysis/Decision/Blackwell.lean)、部分观测信念综合接回核心 `JointKernel`（[`winningBeliefIffSafePolicy`](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)、[`winningBeliefJointKernelBridge`](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)），以及 Ville、Wald–Chernoff 与混合观测放大界（[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean)、[`waldChernoffLowerBound`](../formal/Dao/Analysis/Decision/SequentialDetection.lean)、[`expSlotMixtureWald`](../formal/Dao/Analysis/Decision/SequentialDetection.lean)）。
-4. **神经学习动力学（Rank 2 · [`Dao.Learning`](../formal/Dao/Learning.lean)）：** 零公理关系发生（[`RelationalGenesis`](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)）加上 Mathlib 神经表征阻碍（如 [`kXorZeroLinearGradientWall`](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)、[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean)）。只有唯一单向桥 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 允许从对齐层引入学习层结论。
-5. **对齐治理与零公理可执行精化（Rank 3 · [`Dao.Alignment`](../formal/Dao/Alignment.lean)）：**
-   - 结构理论：日落刹车 [`constitutionalBrakePreservation`](../formal/Dao/Alignment/Theory/CoAlignment.lean) 与精确边界审计 [`constitutionalBrakeBoundarySummary`](../formal/Dao/Alignment/Theory/BrakeReview.lean)、非标量否决 [`nonScalarOpenLocusVeto`](../formal/Dao/Alignment/Theory/CoAlignment.lean)、无主镜像 [`openMirrorNonSovereignty`](../formal/Dao/Alignment/Theory/CoAlignment.lean)；
-   - 运行时与零导入 WASM32：[`AuditGuard`](../formal/Dao/Alignment/Runtime/AuditGuard.lean)（[`runtimePassRefinesKernelViability`](../formal/Dao/Alignment/Runtime/AuditGuard.lean)）、[`VerdictWasmModule`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)（[`verifiedVerdictWasm_zero_imports`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)），与 [`mirror/`](../mirror/README.md)、[`wen/`](../wen/web/README.md) 对齐；
-   - 隔离证据边界：[`OssCommitSplitBridge`](../formal/Dao/Alignment/OssCommitSplitBridge.lean) 按 Tier 3 隔离在 `DaoQuarantined` 中，不混入默认理论主干。
+**分析。** [信念综合](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean) 把起始可能状态集可胜，等价地写成存在一套只按观察历史选动作的规则，在所有相容经历上守住条件且有下一步。`winningBeliefJointKernelBridge` 把它接回联合核。要实际算出动作，`finiteExecSynthesis` 还需要有限载体、相应的可判定条件、穷尽动作的列表和后备动作。[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) 给的是任一给定有限期限内的界。[总变差与信息量](../formal/Dao/Analysis/Probability/Divergences.lean)也要分开读。`tvDistDpi` 经单形上的基范数收缩得到。`klDivDpi` 另要 `AbsCont p q`，`donskerVaradhanBound` 要 `AbsCont q π` 和正的 `β`。
+
+**学习。** 从[离散关系的形成](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征的限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)，每个结论都依赖具体更新规则。[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究的是替代映射。把结果用在训练系统之前，要交代两者如何对应。现有跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
+
+**对齐。** [旧刹车](../formal/Dao/Alignment/Theory/BrakeReview.lean)在正门槛下，启用后不能靠表决撤销。有一条到期恢复路径，也有一直开启的运行。[另一套治理执行器](../formal/Dao/Alignment/Governance/VoteHandoff.lean)要按会期和席位追问谁还能投。换到[代际交接](design/q14-q15-genesis-and-followability.zh.md#handoff-order)，看得见当前模式，仍可能看不见此刻是否该修订。
+
+到程序这一端，[`runtimePassRefinesKernelViability`](../formal/Dao/Alignment/Runtime/AuditGuard.lean) 要求起点放行，且沿每一步保持放行，所得安全性限于 `AuditSafe ∘ obs`。[`verifiedVerdictWasm_zero_imports`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean) 断言发出的字节能解出节号列表，其中没有导入节 `2`。[消费这些字节的例子](../formal/Dao/Test.lean) 还分别要求解码还原和零浮点扫描通过。隔离的[历史证据桥](../formal/Dao/Alignment/OssCommitSplitBridge.lean)保留在 `DaoQuarantined`。
+
+再回到池边。如果你看到过这张图里没有的一步，把它补上。哪一条证明还适用，哪一个旧判断已经错了，谁还来得及改？也可以换到[两块门牌，补一条能让别人重放的记录](design/REASON-IN-USE.zh.md#try)。
 
 ---
 
 <a id="appendix-pillars"></a>
-## 附录：四柱检索索引与术语对照
+## 附录　四柱检索索引与术语对照
 
-四柱（`P1`–`P4`）仅作为**检索视角**保留，不声称一切动力学必正交分解为四柱（详见 [`SPINE-REVIEW.zh.md`](design/formal-spine-review/SPINE-REVIEW.zh.md)）：
+四柱（`P1`–`P4`）用来检索定理。为什么放弃把动力学正交分解为四柱的主张，见[早期审阅](design/formal-spine-review/SPINE-REVIEW.zh.md)。
 
 | 检索柱 | 关注问题 | 核心入口 |
 |---|---|---|
@@ -133,4 +151,6 @@ $$\mathrm{Box}_R(P)(x) \equiv \forall y,\, R(x,y) \to P(y), \qquad \mathrm{Gfp}(
 | **`P3` 合与阻** | 跨语境反排序、局部一致与全局粘合阻障 | [`OrderAndCycles`](../formal/Dao/Core/Structure/OrderAndCycles.lean) · [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) · [`CoupledWeb`](../formal/Dao/Core/Structure/CoupledWeb.lean) · [`ReservePool`](../formal/Dao/Core/Dissipation/ReservePool.lean) |
 | **`P4` 展与开** | 对角化不可尽言、开放位点不静默升级 | [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) · [`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) · [`CoAlignment`](../formal/Dao/Alignment/Theory/CoAlignment.lean) |
 
-**术语对照：** `Triple` / `ZiCore`（观测单元 / 「子」）· `Closed`（关系封闭）· `FiberSplit`（纤维分裂）· `BestSound`（最大可靠封闭核）· `ViabilityKernel`（存续核）· `KnowsAlways`（当前确知始终安全）· `JointKernel`（联合存续可读核）· `验 ⊭`（有限日志不可证永恒安全）· `独 ⊭`（动力学不蕴涵规范取向）。
+### 术语对照
+
+`Triple` / `ZiCore`（观测单元 / 「子」）· `Closed`（关系封闭）· `FiberSplit`（纤维分裂）· `BestSound`（最大可靠封闭核）· `ViabilityKernel`（存续核）· `KnowsAlways`（当前确知始终安全）· `JointKernel`（联合存续可读核）· `验 ⊭`（同前缀异安危时不能精确认证）· `独 ⊭`（同一动力学容许冲突取向时，单凭它不能决定取舍）。
