@@ -3585,48 +3585,48 @@ fn is_f7_interval_goal(goal_clause: &str) -> bool {
 fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str) {
     match stub.trim() {
         "平滑下降" | "分析桩" | "实分析桥" => (
-            "Dao.Analysis.Dynamics",
-            "Dao.Analysis.Dynamics.smoothStepDescent",
+            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
             "mathlib_classical_standard",
         ),
         "超步发散" => (
-            "Dao.Analysis.Dynamics",
-            "Dao.Analysis.Dynamics.overshootInstabilityWall",
+            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.DescentAndInvariance.overshootInstabilityWall",
             "mathlib_classical_standard",
         ),
         "多布鲁欣收缩" => (
-            "Dao.Analysis.Dynamics",
-            "Dao.Analysis.Dynamics.dobrushinContraction",
+            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
             "mathlib_classical_standard",
         ),
         "离散格朗沃尔" => (
-            "Dao.Analysis.Dynamics",
-            "Dao.Analysis.Dynamics.discreteGronwallLe",
+            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
             "mathlib_classical_standard",
         ),
         "有理指数夹逼" | "有理区间夹逼" | "有理散度夹逼" => (
-            "Dao.Analysis.RationalIntervalSlice",
-            "Dao.Analysis.RationalIntervalSlice.ratExpPtSound",
+            "Dao.Analysis.Probability.RationalInterval",
+            "Dao.Analysis.Probability.RationalInterval.ratExpPtSound",
             "mathlib_classical_standard",
         ),
         "对数夹逼" => (
-            "Dao.Analysis.RationalIntervalSlice",
-            "Dao.Analysis.RationalIntervalSlice.ratLogPtSound",
+            "Dao.Analysis.Probability.RationalInterval",
+            "Dao.Analysis.Probability.RationalInterval.ratLogPtSound",
             "mathlib_classical_standard",
         ),
         "全变差界" | "概率全变差桥" => (
-            "Dao.Analysis.Probability",
-            "Dao.Analysis.Probability.tvDistPushKernelDobrushin",
+            "Dao.Analysis.Probability.Divergences",
+            "Dao.Analysis.Probability.Divergences.tvDistPushKernelDobrushin",
             "mathlib_classical_standard",
         ),
         "操作范空间桥" => (
-            "Dao.Analysis.Operational",
-            "Dao.Analysis.Operational.BaseNormSpace.baseDistTriangle",
+            "Dao.Analysis.Geometry.BaseNorm",
+            "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle",
             "mathlib_classical_standard",
         ),
         _ => (
-            "Dao.Analysis.Dynamics",
-            "Dao.Analysis.Dynamics.smoothStepDescent",
+            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
             "mathlib_classical_standard",
         ),
     }

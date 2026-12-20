@@ -1,6 +1,6 @@
 //! `F5` Exact Rational (`BigRat`) Finite Stochastic Engine (zero floating-point).
 //!
-//! Directly aligned with `Dao.Analysis.RationalStochasticSlice`:
+//! Directly aligned with `Dao.Analysis.Probability.RationalStochastic`:
 //! - `混`: finite simplex convex mixing (`convex_mix`, `convex_mix_many`)
 //! - `并`: independent tensor product (`indep_tensor_product` + lazy Kronecker factor caps)
 //!   strictly separated from correlated `合` joint couplings (`TV = 1/2` separation witness)
@@ -140,7 +140,7 @@ impl RatFinDist {
         Self::new(labels, weights)
     }
 
-    /// `并`: independent tensor product `μ₁ ⊗ μ₂` (`Dao.Analysis.RationalStochasticSlice.ratProdDist`).
+    /// `并`: independent tensor product `μ₁ ⊗ μ₂` (`Dao.Analysis.Probability.RationalStochastic.ratProdDist`).
     /// Enforces `F5_BIGRAT_PRECISION_CAP` against combinatorial blowup.
     pub fn indep_tensor_product(&self, other: &Self) -> Result<Self, &'static str> {
         if self.support_len() > MAX_SINGLE_FACTOR_SUPPORT
@@ -452,7 +452,7 @@ impl RatFinKernel {
     }
 
     /// Exact rational Bayesian recovery kernel `ratBayesRecover π K : Y -> Δ_ℚ(X)`
-    /// (`Dao.Analysis.RationalStochasticSlice.ratBayesRecover`).
+    /// (`Dao.Analysis.Probability.RationalStochastic.ratBayesRecover`).
     ///
     /// For each outcome `y`:
     /// - if `(K_* π)(y) == 0`, returns `π`;

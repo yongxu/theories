@@ -434,7 +434,7 @@ pub fn run_drift_escalation_ladder(
     let Some((idx_a, idx_b)) = found_pair else {
         return Ok(DriftLadderReport {
             stage: DriftLadderStage::UseCached,
-            lean_anchor: "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
+            lean_anchor: "Dao.Core.Extensions.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
             compiled_lookup_cost: 1,
             decompressed_eval_cost: decompressed_cost,
             drifted_slices: Vec::new(),
@@ -472,7 +472,7 @@ pub fn run_drift_escalation_ladder(
     if !drifted_slices.is_empty() {
         return Ok(DriftLadderReport {
             stage: DriftLadderStage::DecompressLocalized,
-            lean_anchor: "Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction",
+            lean_anchor: "Dao.Core.Extensions.AttentionAndCompression.decompressionRestoresLostDistinction",
             compiled_lookup_cost: 1,
             decompressed_eval_cost: decompressed_cost,
             drifted_slices,
@@ -485,7 +485,7 @@ pub fn run_drift_escalation_ladder(
     let synth = synthesize_endogenous_stage_open(&witness, next_stage_index)?;
     Ok(DriftLadderReport {
         stage: DriftLadderStage::EscalateEndogenousGenesis,
-        lean_anchor: "Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
+        lean_anchor: "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
         compiled_lookup_cost: 1,
         decompressed_eval_cost: decompressed_cost,
         drifted_slices: Vec::new(),

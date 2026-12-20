@@ -1,6 +1,6 @@
 //! Zero-axiom algebraic differential ring and first-order dual-number evaluator (`导`).
 //!
-//! Anchors `Dao.Core.DifferentialRing`:
+//! Anchors `Dao.Core.WenSemantics.DifferentialRing`:
 //! - Pure commutative-ring expressions (`Const`, `Var`, `Add`, `Neg`, `Sub`, `Mul`, `Pow`)
 //!   along with domain-guarded `Inv`, `Exp`, `Ln`.
 //! - Zero floats (`f32`/`f64`), zero `unsafe`, exact arbitrary-precision `BigRat`.

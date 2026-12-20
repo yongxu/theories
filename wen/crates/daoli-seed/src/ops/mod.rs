@@ -531,7 +531,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: glyph.clone(),
                 utf8_span: *span,
                 operator_kind: String::from("L1.OpenPrecondOperator(细化)"),
-                dao_anchor: String::from("Dao.Core.CoproductAndCovering.RefinesOp"),
+                dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.RefinesOp"),
                 pre_digest64,
                 polarity: if refines_parent.is_some() {
                     InfoPolarity::RefineSplit
@@ -647,7 +647,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: glyph.clone(),
                 utf8_span: *span,
                 operator_kind: String::from("L0.MorphismApply(映桥)"),
-                dao_anchor: String::from("Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp"),
+                dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.bridgeMorphismRestoresComp"),
                 pre_digest64,
                 polarity: if is_cross {
                     InfoPolarity::CoarsenForget
@@ -760,7 +760,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: String::from("境"),
                 utf8_span: *span,
                 operator_kind: String::from("L0.PrecondFiberCheck(ΔΦ)"),
-                dao_anchor: String::from("Dao.Core.CoproductAndCovering.CompCompat"),
+                dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.CompCompat"),
                 pre_digest64,
                 polarity,
                 verdict,
@@ -857,7 +857,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                     glyph: String::from("施"),
                     utf8_span: *span,
                     operator_kind: String::from("L0.SurgicalCommit(施)"),
-                    dao_anchor: String::from("Dao.Core.SurgicalIntervention"),
+                    dao_anchor: String::from("Dao.Core.Structure.SurgicalIntervention"),
                     pre_digest64,
                     polarity: if used_cross_bridge {
                         InfoPolarity::CoarsenForget
@@ -890,7 +890,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: glyph.clone(),
                 utf8_span: *span,
                 operator_kind: format!("L1.CompositeOp({})", op_name),
-                dao_anchor: String::from("Dao.Core.CoproductAndCovering.PartialOp"),
+                dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.PartialOp"),
                 pre_digest64,
                 polarity,
                 verdict,
@@ -956,7 +956,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: glyph.clone(),
                 utf8_span: *span,
                 operator_kind: String::from("L1.TanYunGrowLeaf(探蕴长叶)"),
-                dao_anchor: String::from("Dao.Core.Observation.wideningRefinesSeparates"),
+                dao_anchor: String::from("Dao.Core.Kernel.Observation.wideningRefinesSeparates"),
                 pre_digest64,
                 polarity: InfoPolarity::RefineSplit,
                 verdict: EpistemicVerdict::Ding,

@@ -120,7 +120,7 @@ _COPROD_AST_OPS: frozenset[str] = frozenset({
 })
 
 # Five-element Heyting algebra H_5 = {bot < left, right < mid < top}
-# anchoring Dao.Core.CoproductAndCovering.HeytingFive.
+# anchoring Dao.Core.Structure.HeytingCoproduct.HeytingFive.
 _H5_ELEMENTS: frozenset[str] = frozenset({"bot", "left", "right", "mid", "top"})
 _H5_REGULAR_FOUR: frozenset[str] = frozenset({"bot", "left", "right", "top"})
 _H5_LE: dict[str, frozenset[str]] = {
@@ -2806,7 +2806,7 @@ def _frac_interval_pow_nonneg(a: tuple[Fraction, Fraction], k: int) -> tuple[Fra
 
 
 def _frac_exp_pt(x: Fraction, terms: int) -> tuple[Fraction, Fraction]:
-    """Exact `Fraction` bracket matching `Dao.Analysis.RationalIntervalSlice.ratExpPt`."""
+    """Exact `Fraction` bracket matching `Dao.Analysis.Probability.RationalInterval.ratExpPt`."""
     if x == 0:
         return (Fraction(1, 1), Fraction(1, 1))
     n = max(1, min(64, int(terms)))
@@ -2830,7 +2830,7 @@ def _frac_exp_pt(x: Fraction, terms: int) -> tuple[Fraction, Fraction]:
 
 
 def _frac_log_pt_direct(y: Fraction, terms: int) -> tuple[Fraction, Fraction]:
-    """Exact `Fraction` bracket matching `Dao.Analysis.RationalIntervalSlice.ratLogPt`."""
+    """Exact `Fraction` bracket matching `Dao.Analysis.Probability.RationalInterval.ratLogPt`."""
     if y <= 0:
         raise ValueError("DOMAIN_GUARD_NONPOS_LN")
     if y == 1:

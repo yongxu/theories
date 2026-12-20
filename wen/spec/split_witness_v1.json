@@ -14,11 +14,11 @@
       "daoli_seed::endogenous_genesis::EndogenousSplitWitness"
     ],
     "lean_reading": [
-      "Dao.Core.Observation.agreeRefutesClosedCert",
-      "Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction",
-      "Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis"
+      "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
+      "Dao.Core.Extensions.AttentionAndCompression.decompressionRestoresLostDistinction",
+      "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis"
     ],
-    "lean_anchor": "Dao.Core.Openness.endogenousGenesisOfAgreeWitness",
+    "lean_anchor": "Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness",
     "lean_anchor_reading": "from one agreeRefutesClosedCert triple and a sound probe: every coarse-closed certificate fails, endogenousSigmaGenesis breaks SealingConstraint, and the opened stage separates the pair; Op 15's ESCALATE_ENDOGENOUS_GENESIS proposal is a reading of this theorem, not a check of its premises",
     "lean_reading_status": "names only: the wire format does not check these theorems' premises; applying a theorem to a logged pair is a recognition, never a certificate",
     "boundary_guards_required": [

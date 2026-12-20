@@ -39,7 +39,7 @@ class FaithfulScratchpadTests(unittest.TestCase):
             self.assertEqual(rep["final_parity"], expected)
             self.assertEqual(
                 rep["lean_anchor"],
-                "Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
+                "Dao.Core.Extensions.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
             )
             check = fs.verify_scratchpad_tape_integrity(rep["tape"], rep["chain_digest"])
             self.assertTrue(check["ok"])
@@ -90,7 +90,7 @@ class FaithfulScratchpadTests(unittest.TestCase):
         self.assertFalse(lossy_res["faithful"])
         self.assertEqual(
             lossy_res["lean_anchor"],
-            "Dao.Core.AdaptiveHorizons.lossyScratchpadRefutesRecurrence",
+            "Dao.Core.Extensions.AdaptiveHorizons.lossyScratchpadRefutesRecurrence",
         )
         wit = lossy_res["fiber_split_witness"]
         self.assertEqual(wit["s1"], "bits_0")

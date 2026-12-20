@@ -1,4 +1,4 @@
-//! Exact computable `WireNodeCert` predicates matching `formal/Dao/Alignment/Refinement.lean`
+//! Exact computable `WireNodeCert` predicates matching `formal/Dao/Alignment/Runtime/AuditGuard.lean`
 //! (`bitAt`, `masksDisjointBits`, `allBackwardClosed`, `checkCutMask`,
 //! `checkNoPolicyToShieldEdge`, `checkTaintPath`), bounded to `u64` (`num_nodes <= 64`).
 

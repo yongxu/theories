@@ -7078,7 +7078,7 @@
       "components": "独体象形（襁褓挥臂婴儿）",
       "role_kind": "子(独体象形：襁褓婴儿自持生长单元, #39 子)",
       "original_meaning": "阳气动而万物滋生之种子与子女",
-      "operator_meaning_05": "跨尺度自相似活算子单元（Dao.Core.ScaleUnit，第四正交总账 Δ子 与 ZiRippleEngine 核心追踪对象）",
+      "operator_meaning_05": "跨尺度自相似活算子单元（Dao.Core.Structure.HorizonAtlas，第四正交总账 Δ子 与 ZiRippleEngine 核心追踪对象）",
       "operator_meaning_04c_legacy": "跨尺度自相似活算子单元（ScaleUnit，与“母”构成纵向相对位格）",
       "isomorphism_note": "全体系真正的主角：细胞、神经元、概念、大 K 皆是不同尺度上的同一个自相似“子”"
     },
@@ -7981,7 +7981,7 @@
       "original_meaning": "《说文》：伐木声也，从斤戶声；引申为处所、所在，并演化为标出受事像域之古典名物化动力学算子",
       "operator_meaning_05": "I × 临 动态组合子 · SuoAdjoint 受事像域伴随转置算子（Im(V) = {y | ∃ x, V(x,y)}，将态射像域推送压入 临 焦点流）",
       "operator_meaning_04c_legacy": "05 动态组合子（归约至 L0 映/有 伴随像，零新增 L0 原语）",
-      "isomorphism_note": "由伐木斫声定位于伐木之「处所」，升华为将关系 V 的受事落点汇成像域 Im(V) 并推入焦点栈的动态转置算子（Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff）"
+      "isomorphism_note": "由伐木斫声定位于伐木之「处所」，升华为将关系 V 的受事落点汇成像域 Im(V) 并推入焦点栈的动态转置算子（Dao.Core.WenSemantics.FocusCombinators.suoAdjointPatientImageIff）"
     },
     {
       "glyph": "者",
@@ -7998,7 +7998,7 @@
       "original_meaning": "《说文》：别事词也，从白𣎳声（区别分拣满足特定谓词或条件纤维之集合）",
       "operator_meaning_05": "I × 临 动态组合子 · ZheCompress 谓词纤维凝缩算子（{x // P x}，按谓词 P 凝缩子载体入焦点流并守 Refines 反单调性）",
       "operator_meaning_04c_legacy": "05 动态组合子（归约至 L0 域/合/有 依赖和纤维凝缩）",
-      "isomorphism_note": "「别事」即按谓词 P 将满足条件的纤维核从全域分拣凝缩为子载体（Dao.Core.CoproductAndCovering.zheCompressFiberUniversal），绝非虚词特例"
+      "isomorphism_note": "「别事」即按谓词 P 将满足条件的纤维核从全域分拣凝缩为子载体（Dao.Core.WenSemantics.FocusCombinators.zheCompressFiberUniversal），绝非虚词特例"
     },
     {
       "glyph": "使",
@@ -8015,7 +8015,7 @@
       "original_meaning": "《说文》：伶也，从人吏声（派遣使者役使专办一事）",
       "operator_meaning_05": "I × 临 动态组合子 · CausativeLift 使役外科抬升算子（将静态谓词/动作抬升为定域写隔离干预 施 do(a)，不扰旁道）",
       "operator_meaning_04c_legacy": "05 动态组合子（协同「令」抬升至 L0 施 SurgicalIntervention）",
-      "isomorphism_note": "「亻」遣「吏」定域专办一事而不惊动无关官署，正合写隔离因果干预定理（Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation）"
+      "isomorphism_note": "「亻」遣「吏」定域专办一事而不惊动无关官署，正合写隔离因果干预定理（Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation）"
     },
     {
       "glyph": "令",

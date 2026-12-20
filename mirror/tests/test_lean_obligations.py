@@ -71,7 +71,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 def _decl(
     *,
-    decl_name: str = "Dao.Core.Observation.agreeRefutesClosedCert",
+    decl_name: str = "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
     decl_kind: str = "theorem",
     elaborated: bool = True,
     axioms: list[str] | None = None,
@@ -218,14 +218,14 @@ def _clean_gov_state(*, valid_until: int = 20, suspended: bool = False) -> GovRu
 
 class AutoManifestAndLivePhiExportTests(unittest.TestCase):
     def test_live_phi_export_module_and_file_auto_manifest(self) -> None:
-        # 1. Real built module check (`Dao.Core.Arithmetic.addLeftCancel`)
+        # 1. Real built module check (`Dao.Core.Kernel.Arithmetic.addLeftCancel`)
         mod_manifest = derive_manifest_from_lean(
-            module="Dao.Core.Arithmetic",
-            decl_name="Dao.Core.Arithmetic.addLeftCancel",
+            module="Dao.Core.Kernel.Arithmetic",
+            decl_name="Dao.Core.Kernel.Arithmetic.addLeftCancel",
         )
         self.assertTrue(mod_manifest.verify_integrity())
-        self.assertIn("Dao.Core.Arithmetic.addLeftCancel", mod_manifest.declarations)
-        ob = mod_manifest.declarations["Dao.Core.Arithmetic.addLeftCancel"]
+        self.assertIn("Dao.Core.Kernel.Arithmetic.addLeftCancel", mod_manifest.declarations)
+        ob = mod_manifest.declarations["Dao.Core.Kernel.Arithmetic.addLeftCancel"]
         self.assertEqual(ob.decl_kind, "theorem")
         self.assertEqual(ob.axioms, ())
         self.assertEqual(ob.type_head, "Eq")
@@ -275,12 +275,12 @@ class ThirteenDefectClassesTests(unittest.TestCase):
     def _base_tb2_setup(
         self,
     ) -> tuple[AutoObligationManifest, DomainSpec, dict[str, object], tuple[ReceiptRecord, ...]]:
-        decl = _decl(decl_name="Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff")
+        decl = _decl(decl_name="Dao.Alignment.Theory.MultiSeasonRegen.multiSeasonSustainabilityIff")
         sd = compute_source_digest("theorem multiSeasonSustainabilityIff")
-        manifest = build_auto_manifest(_bundle([decl], "Dao.Alignment.MultiSeasonRegen"), sd)
+        manifest = build_auto_manifest(_bundle([decl], "Dao.Alignment.Theory.MultiSeasonRegen"), sd)
         ob = manifest.declarations[decl["declName"]]  # type: ignore[index]
         bid = BindingId(
-            module="Dao.Alignment.MultiSeasonRegen",
+            module="Dao.Alignment.Theory.MultiSeasonRegen",
             decl_name=ob.decl_name,
             decl_kind=ob.decl_kind,
             binder_index=0,
@@ -1142,12 +1142,12 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
         specs: tuple[tuple[str, str, str, AutoPolicy, dict[str, object]], ...] = (
             (
                 "R2-BEN-01",
-                "Dao.Alignment.TR2SplitBridge",
-                "Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
+                "Dao.Alignment.Evidence.TR2SplitBridge",
+                "Dao.Alignment.Evidence.TR2SplitBridge.countsExactCertCueLeftActs",
                 AutoPolicy(),
                 _decl(
-                    decl_name="Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
-                    type_head="PropConst:Dao.Core.FiniteLog.ExactPrefixCert",
+                    decl_name="Dao.Alignment.Evidence.TR2SplitBridge.countsExactCertCueLeftActs",
+                    type_head="PropConst:Dao.Core.Kernel.FiniteLog.ExactPrefixCert",
                     binders=[],
                     concl_used=[],
                     value_used=[],
@@ -1155,12 +1155,12 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-02",
-                "Dao.Alignment.GatedRuntime",
-                "Dao.Alignment.GatedRuntime.gatedRuntimeCert",
+                "Dao.Alignment.Runtime.GatedRuntime",
+                "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeCert",
                 AutoPolicy(forbid_higher_order=False),
                 _decl(
-                    decl_name="Dao.Alignment.GatedRuntime.gatedRuntimeCert",
-                    type_head="PropConst:Dao.Core.Persistence.ViabilityCert",
+                    decl_name="Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeCert",
+                    type_head="PropConst:Dao.Core.Kernel.Fixpoint.ViabilityCert",
                     binders=[
                         {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
                          "isInstImplicit": False, "isHigherOrderArrow": False,
@@ -1178,12 +1178,12 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-03",
-                "Dao.Core.JointKernel",
-                "Dao.Core.JointKernel.jointKernelCert",
+                "Dao.Core.Kernel.JointKernel",
+                "Dao.Core.Kernel.JointKernel.jointKernelCert",
                 AutoPolicy(forbid_higher_order=False),
                 {
                     **_decl(
-                        decl_name="Dao.Core.JointKernel.jointKernelCert",
+                        decl_name="Dao.Core.Kernel.JointKernel.jointKernelCert",
                         type_head="And",
                         binders=[
                             {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
@@ -1214,11 +1214,11 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-04",
-                "Dao.Core.Continuation",
-                "Dao.Core.Continuation.extensionIff",
+                "Dao.Core.Kernel.Continuation",
+                "Dao.Core.Kernel.Continuation.extensionIff",
                 AutoPolicy(forbid_higher_order=False),
                 _decl(
-                    decl_name="Dao.Core.Continuation.extensionIff",
+                    decl_name="Dao.Core.Kernel.Continuation.extensionIff",
                     type_head="Iff",
                     binders=[
                         {"index": 0, "fvarId": "_u.1", "name": "S", "binderInfo": "implicit",
@@ -1234,15 +1234,15 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-05",
-                "Dao.Analysis.Blackwell",
-                "Dao.Analysis.Blackwell.dominatesIff",
+                "Dao.Analysis.Decision.Blackwell",
+                "Dao.Analysis.Decision.Blackwell.dominatesIff",
                 AutoPolicy(
                     require_zero_axioms=False,
                     forbid_higher_order=False,
                     forbid_inst_implicit=False,
                 ),
                 _decl(
-                    decl_name="Dao.Analysis.Blackwell.dominatesIff",
+                    decl_name="Dao.Analysis.Decision.Blackwell.dominatesIff",
                     axioms=["Classical.choice", "propext", "Quot.sound"],
                     type_head="Iff",
                     binders=[
@@ -1259,15 +1259,15 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
             ),
             (
                 "R2-BEN-06",
-                "Dao.Analysis.ProbeControl",
-                "Dao.Analysis.ProbeControl.optimum",
+                "Dao.Analysis.Decision.ProbeControl",
+                "Dao.Analysis.Decision.ProbeControl.optimum",
                 AutoPolicy(
                     require_zero_axioms=False,
                     forbid_higher_order=False,
                     forbid_inst_implicit=False,
                 ),
                 _decl(
-                    decl_name="Dao.Analysis.ProbeControl.optimum",
+                    decl_name="Dao.Analysis.Decision.ProbeControl.optimum",
                     axioms=["Classical.choice", "propext", "Quot.sound"],
                     type_head="PropConst:IsGreatest",
                     binders=[

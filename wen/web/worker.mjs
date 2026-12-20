@@ -1668,7 +1668,7 @@ const ROSETTA_CORE_AUGMENTS = [
   {
     id: 'core_glyph:道',
     glyph: '道',
-    surfaces: { wen: '道', zh: '大化流行之关系展开', ascii: 'Dao.Unfolding' },
+    surfaces: { wen: '道', zh: '大化流行之关系展开', ascii: 'Dao.Core.Kernel.Unfolding' },
     kind: 'rosetta_core_glyph',
     stratum: 'S1',
     const_ids: [147],

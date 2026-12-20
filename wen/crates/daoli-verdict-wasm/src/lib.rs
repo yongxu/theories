@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn refinement_golden_wire_cert_and_negative_mutations() {
-        // Matches formal/Dao/Alignment/Refinement.lean `goldenWireCert`:
+        // Matches formal/Dao/Alignment/Runtime/AuditGuard.lean `goldenWireCert`:
         // numNodes := 4, anchor := 2, policyMask := 3 ({0,1}), shieldMask := 12 ({2,3}),
         // edges := [(0, 1), (3, 2)]
         let golden = br#"{"num_nodes":4,"anchor":2,"policy_mask":3,"shield_mask":12,"edges":[[0,1],[3,2]]}"#;

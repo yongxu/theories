@@ -1,5 +1,5 @@
 //! Sovereign Governance state machine (`"m0-governance/v1"`) mirroring
-//! `formal/Dao/Alignment/SovereignGovernance.lean`.
+//! `formal/Dao/Alignment/Governance/GovState.lean`.
 //!
 //! Enforces:
 //! - Three-counter decoupling (`clock` via `ClockTick` only, `seq` via internal commits only,

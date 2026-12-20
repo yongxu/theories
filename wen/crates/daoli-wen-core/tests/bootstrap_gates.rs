@@ -1213,7 +1213,7 @@ fn gate4_lean4_export_and_mdl_json_report() {
     );
 }
 
-/// Razor (`Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal` and `EarnsCoalescence`):
+/// Razor (`Dao.Core.Structure.CausalCompression.zeroLeverageAliasNotOptimal` and `EarnsCoalescence`):
 /// (a) a trivial alias whose every use inlines to `c_inline <= c_ref = 1` node is rejected
 ///     fail-closed, however often it is used (an unused one is a terminal and admitted);
 /// (b) a real (non-alias) contract with 0 or 1 outside use never earns:

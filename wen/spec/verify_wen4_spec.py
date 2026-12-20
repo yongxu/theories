@@ -351,11 +351,11 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         and any(
             op.get("glyph") == "开维"
             and op.get("head") == "立开维曰"
-            and op.get("dao_anchor") == "Dao.Core.Openness.OpenDimExtension"
+            and op.get("dao_anchor") == "Dao.Core.Kernel.Openness.OpenDimExtension"
             and op.get("l0_preserved_16") is True
             for op in stage_ops
         ),
-        "cross_stage_meta_operators must register 开维 / 立开维曰 anchored to Dao.Core.Openness.OpenDimExtension",
+        "cross_stage_meta_operators must register 开维 / 立开维曰 anchored to Dao.Core.Kernel.Openness.OpenDimExtension",
     )
 
     return {

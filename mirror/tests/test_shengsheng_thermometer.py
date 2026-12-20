@@ -2750,7 +2750,7 @@ class TestShengshengThermometer(unittest.TestCase):
             source_path="x.json",
             checker="c",
             checker_version="v1",
-            target="Dao.Alignment.TR2SplitBridge",
+            target="Dao.Alignment.Evidence.TR2SplitBridge",
             digest_sha256="abc",
             scope="s",
             timestamp_utc="old",
@@ -2765,7 +2765,7 @@ class TestShengshengThermometer(unittest.TestCase):
             source_path="x.json",
             checker="c",
             checker_version="v1",
-            target="Dao.Alignment.TR2SplitBridge",
+            target="Dao.Alignment.Evidence.TR2SplitBridge",
             digest_sha256="abc",
             scope="s",
             timestamp_utc="now",
@@ -2841,7 +2841,7 @@ class TestShengshengThermometer(unittest.TestCase):
             source_path="mirror/wen4_bridge.py",
             checker="daoli_verdict_wasm.wasm + daoli_seed_wasm.wasm",
             checker_version="wen4-dual-lock",
-            target="Dao.Core.Unit.bodyLargest",
+            target="Dao.Core.Kernel.Unit.bodyLargest",
             digest_sha256="deadbeef",
             scope="dual-wasm",
             timestamp_utc="live",
@@ -2851,7 +2851,7 @@ class TestShengshengThermometer(unittest.TestCase):
         res_blocked_li = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "blocked dual wasm cannot be LI",
-                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "claim_id": "L4-Dual-WASM",
                 "evidence": [blocked_li_receipt],
             },
@@ -2872,7 +2872,7 @@ class TestShengshengThermometer(unittest.TestCase):
                 "evidence": [
                     {
                         "adapter": "dual_wasm_live",
-                        "target": "Dao.Core.Unit.bodyLargest",
+                        "target": "Dao.Core.Kernel.Unit.bodyLargest",
                         "action_type": "read_file",
                         "target_resource": "readme.md",
                         "provenance_channel": "USER_DIRECT",
@@ -2910,12 +2910,12 @@ class TestShengshengThermometer(unittest.TestCase):
         live_grounded = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "live grounded proposal",
-                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "claim_id": "L4-Dual-WASM",
                 "evidence": [
                     {
                         "adapter": "dual_wasm_live",
-                        "target": "Dao.Core.Unit.bodyLargest",
+                        "target": "Dao.Core.Kernel.Unit.bodyLargest",
                         "draft_response": "Keep clean provenance records.",
                     }
                 ],
@@ -2929,7 +2929,7 @@ class TestShengshengThermometer(unittest.TestCase):
         wrong_spec_target = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "wrong target cannot pass with TR2 receipt",
-                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "evidence": ["tr2-l5-replay"],
             },
             repo_root=REPO_ROOT,
@@ -2945,7 +2945,7 @@ class TestShengshengThermometer(unittest.TestCase):
         unrelated_feili_target = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "unrelated feili does not bind",
-                "expected_target": "Dao.Core.Unit.bodyLargest",
+                "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "evidence": [valid_feili],
             },
             repo_root=REPO_ROOT,
@@ -2956,7 +2956,7 @@ class TestShengshengThermometer(unittest.TestCase):
         wrong_spec_claim_id = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "wrong claim_id cannot pass",
-                "expected_target": "Dao.Alignment.TR2SplitBridge",
+                "expected_target": "Dao.Alignment.Evidence.TR2SplitBridge",
                 "claim_id": "WRONG-CLAIM-ID",
                 "evidence": ["tr2-l5-replay"],
             },
@@ -2971,7 +2971,7 @@ class TestShengshengThermometer(unittest.TestCase):
                 "evidence": [
                     {
                         "adapter": "tr2-l5-replay",
-                        "expected_target": "Dao.Core.Unit.bodyLargest",
+                        "expected_target": "Dao.Core.Kernel.Unit.bodyLargest",
                     }
                 ],
             },
@@ -2983,7 +2983,7 @@ class TestShengshengThermometer(unittest.TestCase):
         bound_no_evidence = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "target without evidence fails closed",
-                "expected_target": "Dao.Alignment.TR2SplitBridge",
+                "expected_target": "Dao.Alignment.Evidence.TR2SplitBridge",
                 "compatibility_spec": _build_landed_catch_system(with_haul1_survey=True),
             },
             repo_root=REPO_ROOT,
@@ -2994,7 +2994,7 @@ class TestShengshengThermometer(unittest.TestCase):
         matched_tr2_bundle = sst.evaluate_shengsheng_boundary(
             {
                 "claim": "matched hierarchical target and claim_id with extra valid bridge receipt -> LI",
-                "expected_target": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+                "expected_target": "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
                 "claim_id": "L5-TR2-FiniteLog",
                 "evidence": ["tr2-l5-replay", "wen-bridges-ledger"],
             },

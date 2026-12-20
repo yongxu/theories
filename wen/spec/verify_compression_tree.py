@@ -16,7 +16,7 @@ Checks:
    `compression_tree_v1.json`, `BLUEPRINT.zh.md`, and `docs/design/README.md`.
 7. Optional `--check-links` to verify every relative Markdown link in
    `BLUEPRINT.zh.md` resolves to an existing repository target.
-8. Honest leverage `mdl_stats` (`Dao.Core.CausalCompression.EarnsCoalescence` with
+8. Honest leverage `mdl_stats` (`Dao.Core.Structure.CausalCompression.EarnsCoalescence` with
    `c_ref = 1`, `c_drift = 0`): identities per measured node, `is_terminal` iff no
    use, a terminal has no inline cost, Razor 3 (a cited contract must inline to more
    than `c_ref` per use), all-null for unmeasured nodes, per-node sums equal to

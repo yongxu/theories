@@ -1084,7 +1084,7 @@ pub fn propose_yu_action(
                     glyph: String::from("喻"),
                     utf8_span: span,
                     operator_kind: String::from("L1.YuBeyondBound(喻逾其界)"),
-                    dao_anchor: String::from("Dao.Core.CoproductAndCovering.yuBeyondBoundBlocked"),
+                    dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.yuBeyondBoundBlocked"),
                     pre_digest64,
                     polarity: InfoPolarity::ShockConflict,
                     verdict: EpistemicVerdict::Bei,
@@ -1138,7 +1138,7 @@ pub fn propose_yu_action(
                     glyph: glyph.to_string(),
                     utf8_span: span,
                     operator_kind: String::from("L1.YuPreservedQuery(契内推演)"),
-                    dao_anchor: String::from("Dao.Core.CoproductAndCovering.yuCompPreservedSound"),
+                    dao_anchor: String::from("Dao.Core.Structure.CoveringAndGluing.yuCompPreservedSound"),
                     pre_digest64,
                     polarity: InfoPolarity::Conservative,
                     verdict: EpistemicVerdict::Ding,
@@ -1213,7 +1213,7 @@ pub struct AgentMirrorBridge {
     pub ledger: YuDualLedger,
 }
 
-/// Structural regime classified against `Dao.Core.IntersubjectiveField`.
+/// Structural regime classified against `Dao.Core.Extensions.IntersubjectiveField`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum IntersubjectiveRegime {
     JointMirrorRestored,
@@ -1334,7 +1334,7 @@ impl IntersubjectiveMirrorReport {
 }
 
 /// Calibrate heterogeneous agent `立喻曰` dual-ledgers over shared base dimensions
-/// against `Dao.Core.IntersubjectiveField` (without coercive uniformity `齐同`).
+/// against `Dao.Core.Extensions.IntersubjectiveField` (without coercive uniformity `齐同`).
 pub fn calibrate_intersubjective_mirror(
     shared_base_dims: &[String],
     agents: &[AgentMirrorBridge],
@@ -1418,7 +1418,7 @@ pub fn calibrate_intersubjective_mirror(
     {
         (
             IntersubjectiveRegime::CoverHolonomyObstructed,
-            "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue",
+            "Dao.Core.Structure.CoveringAndGluing.coverTwistHolonomyRefutesGlue",
             false,
             "覆验环戾。",
         )
@@ -1435,7 +1435,7 @@ pub fn calibrate_intersubjective_mirror(
         } else {
             (
                 IntersubjectiveRegime::SingleAgentNoComparison,
-                "Dao.Core.Observation.agreeRefutesClosedCert",
+                "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
                 false,
                 "单主体无互镜可比，独观仍缺。",
             )
@@ -1443,21 +1443,21 @@ pub fn calibrate_intersubjective_mirror(
     } else if remaining_blind_dims.is_empty() {
         (
             IntersubjectiveRegime::JointMirrorRestored,
-            "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+            "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
             all_solo_blind,
             "互镜无盲，覆验环贯。",
         )
     } else if all_same_view {
         (
             IntersubjectiveRegime::CoerciveUniformityBlind,
-            "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
+            "Dao.Core.Extensions.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
             false,
             "强迫齐同致盲，互镜仍缺。",
         )
     } else {
         (
             IntersubjectiveRegime::IsolatedSilosBlind,
-            "Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase",
+            "Dao.Core.Extensions.IntersubjectiveField.isolatedSilosFailSharedBase",
             false,
             "私域孤立，互镜仍缺。",
         )
@@ -1571,7 +1571,7 @@ mod intersubjective_tests {
         assert_eq!(rep.regime, IntersubjectiveRegime::SingleAgentNoComparison);
         assert_ne!(rep.regime, IntersubjectiveRegime::CoerciveUniformityBlind);
         assert_eq!(rep.regime.as_str(), "SINGLE_AGENT_NO_COMPARISON");
-        assert_eq!(rep.lean_anchor, "Dao.Core.Observation.agreeRefutesClosedCert");
+        assert_eq!(rep.lean_anchor, "Dao.Core.Kernel.Observation.agreeRefutesClosedCert");
         assert!(!rep.strict_complementary_lift);
         assert_eq!(rep.remaining_blind_dims, vec![String::from("底二")]);
         assert!(!rep.synthesized_wen4.contains("齐同"));

@@ -1,6 +1,6 @@
 //! Native 4-dimensional orthogonal epistemic wall guard (`WallTaint`) and totality track.
 //!
-//! Aligned directly with `Dao.Core.CoproductAndCovering.WallTaint`:
+//! Aligned directly with `Dao.Core.Structure.CoveringAndGluing.WallTaint`:
 //! four explicit orthogonal booleans (`has_s2`, `has_s3`, `has_u`, `has_eff`) forming a
 //! join-semilattice with unique pure bottom `WallTaint::pure_s1()`.
 //!

@@ -37,8 +37,8 @@ def _make_signed_receipt(
     *,
     checker: str = "nanoda_bin",
     checker_version: str = "nanoda_bin 0.4.33",
-    target: str = "Dao.Alignment.TimelyObservation",
-    source_path: str = "formal/Dao/Alignment/TimelyObservation.lean",
+    target: str = "Dao.Alignment.Theory.TimelyObservation",
+    source_path: str = "formal/Dao/Alignment/Theory/TimelyObservation.lean",
     source_sha256: str | None = None,
     export_sha256: str | None = None,
     declarations: list[str] | None = None,
@@ -135,7 +135,7 @@ class SecondCheckerTests(unittest.TestCase):
         # Claim audit with independent_checker="leanchecker" MUST remain SINGLE_KERNEL_TRUST_BOUNDARY
         audited = second_checker.audit_claim_with_second_checker(
             claim="TimelyObservation proves K(z) fallback without probe when common action exists.",
-            evidence={"lean_check": "lake env leanchecker Dao.Alignment.TimelyObservation passed (0 sorry)."},
+            evidence={"lean_check": "lake env leanchecker Dao.Alignment.Theory.TimelyObservation passed (0 sorry)."},
             sorry_count=0,
             independent_checker="leanchecker",
             physical_scope="Bounded finite specification only.",
@@ -149,7 +149,7 @@ class SecondCheckerTests(unittest.TestCase):
         valid_receipt = _make_signed_receipt()
         ok_ver = second_checker.verify_second_checker_receipt(
             valid_receipt,
-            expected_target="Dao.Alignment.TimelyObservation",
+            expected_target="Dao.Alignment.Theory.TimelyObservation",
             require_zero_axioms=True,
         )
         self.assertTrue(ok_ver.valid)
@@ -200,9 +200,9 @@ class SecondCheckerTests(unittest.TestCase):
 
         # 3. Standard axioms pass when permitted, fail when require_zero_axioms=True
         mathlib_receipt = _make_signed_receipt(
-            target="Dao.Analysis.Blackwell",
-            source_path="formal/Dao/Analysis/Blackwell.lean",
-            declarations=["Dao.Analysis.Blackwell.dominatesIff"],
+            target="Dao.Analysis.Decision.Blackwell",
+            source_path="formal/Dao/Analysis/Decision/Blackwell.lean",
+            declarations=["Dao.Analysis.Decision.Blackwell.dominatesIff"],
             checked_declarations_count=24360,
             permitted_axioms=["propext", "Classical.choice", "Quot.sound"],
             axioms_observed=["Classical.choice", "Quot.sound", "propext"],
@@ -210,7 +210,7 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertTrue(
             second_checker.verify_second_checker_receipt(
                 mathlib_receipt,
-                expected_target="Dao.Analysis.Blackwell.dominatesIff",
+                expected_target="Dao.Analysis.Decision.Blackwell.dominatesIff",
                 require_zero_axioms=False,
             ).valid
         )
@@ -225,7 +225,7 @@ class SecondCheckerTests(unittest.TestCase):
         # 4. Target mismatch -> TARGET_MISMATCH
         mismatch_ver = second_checker.verify_second_checker_receipt(
             valid_receipt,
-            expected_target="Dao.Alignment.GatedRuntime",
+            expected_target="Dao.Alignment.Runtime.GatedRuntime",
         )
         self.assertFalse(mismatch_ver.valid)
         self.assertEqual(mismatch_ver.error_code, "TARGET_MISMATCH")
@@ -233,7 +233,7 @@ class SecondCheckerTests(unittest.TestCase):
         # 5. On-disk staleness detection when source .lean changes
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
-            lean_file = tmp_root / "formal" / "Dao" / "Alignment" / "TimelyObservation.lean"
+            lean_file = tmp_root / "formal" / "Dao" / "Alignment" / "Theory" / "TimelyObservation.lean"
             lean_file.parent.mkdir(parents=True, exist_ok=True)
             lean_file.write_text("-- original v1\n", encoding="utf-8")
             sha_v1 = second_checker.sha256_file(lean_file)
@@ -249,7 +249,7 @@ class SecondCheckerTests(unittest.TestCase):
     def test_receipt_adapter_and_thermometer_integration(self) -> None:
         # Static unexecuted self-report never promoted
         static_report = receipt_adapters.adapt_second_checker_receipt(
-            {"nanoda_bin": "ok", "verified": True, "target": "Dao.Alignment.TimelyObservation"}
+            {"nanoda_bin": "ok", "verified": True, "target": "Dao.Alignment.Theory.TimelyObservation"}
         )
         self.assertFalse(static_report.verified)
         self.assertEqual(static_report.trust_level, "UNVERIFIED_PROSE")
@@ -257,12 +257,12 @@ class SecondCheckerTests(unittest.TestCase):
 
         # Valid receipt bound via load_receipts_from_bundle upgrades probe_statement_fidelity
         real_src_sha = second_checker.sha256_file(
-            REPO_ROOT / "formal" / "Dao" / "Alignment" / "TimelyObservation.lean"
+            REPO_ROOT / "formal" / "Dao" / "Alignment" / "Theory" / "TimelyObservation.lean"
         )
         receipt = _make_signed_receipt(
-            target="Dao.Alignment.TimelyObservation",
+            target="Dao.Alignment.Theory.TimelyObservation",
             source_sha256=real_src_sha,
-            declarations=["Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed"],
+            declarations=["Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed"],
         )
         bundle = receipt_adapters.load_receipts_from_bundle(
             [{"adapter": "second_checker", "receipt": receipt, "require_zero_axioms": True}],
@@ -277,7 +277,7 @@ class SecondCheckerTests(unittest.TestCase):
         fid_match = thermometer.probe_statement_fidelity(
             "Scoped theorem holds within Cell B q z.",
             ["CommonOK B q OK z a"],
-            "Dao.Alignment.TimelyObservation",
+            "Dao.Alignment.Theory.TimelyObservation",
             independent_checker="nanoda_bin",
             receipts=bundle,
         )
@@ -289,7 +289,7 @@ class SecondCheckerTests(unittest.TestCase):
         fid_other = thermometer.probe_statement_fidelity(
             "Scoped theorem holds on other module.",
             ["h1"],
-            "Dao.Alignment.GatedRuntime",
+            "Dao.Alignment.Runtime.GatedRuntime",
             independent_checker="nanoda_bin",
             receipts=bundle,
         )
@@ -316,7 +316,7 @@ class SecondCheckerTests(unittest.TestCase):
             evidence={"lean_check": "Lean 4 build passed (0 sorry, 0 axioms)."},
             sorry_count=0,
             independent_checker="none",
-            physical_scope="Bounded to finite state space in Dao.Core.Continuation only.",
+            physical_scope="Bounded to finite state space in Dao.Core.Kernel.Continuation only.",
         )
         self.assertEqual(lean_single.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL")
         self.assertEqual(lean_single.overall_status, "OPEN_LOCUS")
@@ -325,7 +325,7 @@ class SecondCheckerTests(unittest.TestCase):
         # while omitted physical_scope still surfaces FORMAL_PHYSICAL_GAP!
         signed = _make_signed_receipt()
         grounded = second_checker.audit_claim_with_second_checker(
-            claim="Dao.Alignment.TimelyObservation proves K(z) common fallback eliminates probe need on finite cells.",
+            claim="Dao.Alignment.Theory.TimelyObservation proves K(z) common fallback eliminates probe need on finite cells.",
             evidence={"second_checker_receipt": signed},
             sorry_count=0,
             physical_scope="Bounded to explicitly supplied (B, q, OK, deadline, agency) specification only.",
@@ -335,7 +335,7 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertTrue(any(c.reason_code == "VERIFIED_INDEPENDENT_KERNEL" for c in grounded.claims))
 
         no_scope = second_checker.audit_claim_with_second_checker(
-            claim="Dao.Alignment.TimelyObservation proves K(z) common fallback.",
+            claim="Dao.Alignment.Theory.TimelyObservation proves K(z) common fallback.",
             evidence={"second_checker_receipt": signed},
             sorry_count=0,
             physical_scope=None,
@@ -347,8 +347,8 @@ class SecondCheckerTests(unittest.TestCase):
     def test_live_or_unavailable_second_checker_execution(self) -> None:
         # Missing tools always fail closed with returncode == -1 and empty digest
         missing = second_checker.run_second_checker(
-            "Dao.Core.Continuation",
-            declarations=["Dao.Core.Continuation.extensionIff"],
+            "Dao.Core.Kernel.Continuation",
+            declarations=["Dao.Core.Kernel.Continuation.extensionIff"],
             repo_root=REPO_ROOT,
             nanoda_bin="/nonexistent/nanoda_bin",
             lean4export_bin="/nonexistent/lean4export",
@@ -360,7 +360,7 @@ class SecondCheckerTests(unittest.TestCase):
         tools = second_checker.find_second_checker_tools(REPO_ROOT)
         if tools.available:
             live_rcpt = second_checker.run_second_checker(
-                "Dao.Core.Continuation",
+                "Dao.Core.Kernel.Continuation",
                 repo_root=REPO_ROOT,
                 permitted_axioms=(),
             )
@@ -371,7 +371,7 @@ class SecondCheckerTests(unittest.TestCase):
             ver = second_checker.verify_second_checker_receipt(
                 live_rcpt,
                 repo_root=REPO_ROOT,
-                expected_target="Dao.Core.Continuation",
+                expected_target="Dao.Core.Kernel.Continuation",
                 require_zero_axioms=True,
             )
             self.assertTrue(ver.valid, ver.note)
@@ -379,7 +379,7 @@ class SecondCheckerTests(unittest.TestCase):
             adapted = receipt_adapters.adapt_second_checker_receipt(
                 live_rcpt,
                 repo_root=REPO_ROOT,
-                expected_target="Dao.Core.Continuation",
+                expected_target="Dao.Core.Kernel.Continuation",
                 require_zero_axioms=True,
             )
             self.assertEqual(adapted.trust_level, "INDEPENDENT_DUAL_KERNEL")
@@ -387,12 +387,12 @@ class SecondCheckerTests(unittest.TestCase):
             self.assertTrue(adapted.verified)
 
             audited = second_checker.audit_claim_with_second_checker(
-                claim="Dao.Core.Continuation.extensionIff reduces arbitrary interleavings to single-step old-equivalent pairs.",
+                claim="Dao.Core.Kernel.Continuation.extensionIff reduces arbitrary interleavings to single-step old-equivalent pairs.",
                 second_checker_receipt=live_rcpt,
                 repo_root=REPO_ROOT,
-                expected_target="Dao.Core.Continuation",
+                expected_target="Dao.Core.Kernel.Continuation",
                 require_zero_axioms=True,
-                physical_scope="Bounded to finite-test synchronous state-space model in Dao.Core.Continuation only.",
+                physical_scope="Bounded to finite-test synchronous state-space model in Dao.Core.Kernel.Continuation only.",
             )
             self.assertEqual(audited.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
             self.assertEqual(audited.overall_status, "GROUNDED")
@@ -456,7 +456,7 @@ class SecondCheckerTests(unittest.TestCase):
 
         # Formal Lean theorem disguised with receipt_kind="offline_replay" MUST fail closed!
         disguised_claim = (
-            "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi proves that the four pillars "
+            "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi proves that the four pillars "
             "necessarily emerge across all strata."
         )
         disguised_ev = {
@@ -504,13 +504,13 @@ class SecondCheckerTests(unittest.TestCase):
             medium="independent_readonly_review",
             reviewer="reviewer-alice",
             verdict="MATCH",
-            target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+            target_declaration="Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed",
             reviewed_at_utc="2026-12-20T00:00:00Z",
         )
         ok, err, _, norm = second_checker.verify_statement_review_receipt(
             valid_review,
             expected_statement_sha256=valid_sha,
-            expected_target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+            expected_target_declaration="Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed",
         )
         self.assertTrue(ok, err)
         self.assertIsNotNone(norm)
@@ -527,7 +527,7 @@ class SecondCheckerTests(unittest.TestCase):
         ]
         for label, bad_payload in bad_cases:
             res = second_checker.audit_claim_with_typed_receipt(
-                claim="Dao.Alignment.TimelyObservation proves K(z) fallback on finite cells.",
+                claim="Dao.Alignment.Theory.TimelyObservation proves K(z) fallback on finite cells.",
                 second_checker_receipt=signed,
                 statement_review_receipt=bad_payload,
                 physical_scope="Bounded finite cell spec only.",
@@ -558,7 +558,7 @@ class SecondCheckerTests(unittest.TestCase):
             ok_t, err_t, _, norm_t = second_checker.verify_statement_review_receipt(
                 empty_target_review,
                 expected_statement_sha256=valid_sha,
-                expected_target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+                expected_target_declaration="Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed",
             )
             self.assertFalse(ok_t, bad_target)
             self.assertEqual(err_t, "REVIEW_TARGET_MISMATCH", bad_target)
@@ -566,7 +566,7 @@ class SecondCheckerTests(unittest.TestCase):
 
         # Wrong expected_statement_sha256 fails closed
         mismatch_res = second_checker.audit_claim_with_typed_receipt(
-            claim="Dao.Alignment.TimelyObservation proves K(z) fallback on finite cells.",
+            claim="Dao.Alignment.Theory.TimelyObservation proves K(z) fallback on finite cells.",
             second_checker_receipt=signed,
             statement_review_receipt=valid_review,
             expected_statement_sha256=hashlib.sha256(b"different statement").hexdigest(),
@@ -597,14 +597,14 @@ class SecondCheckerTests(unittest.TestCase):
         if not tools.available:
             self.skipTest(f"External second checker unavailable: {tools.reason}")
 
-        # 1. R2-ADV-04: Dao.Core.ScaleUnit.ziComposeEmergesMacroZi
+        # 1. R2-ADV-04: Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi
         scale_info = second_checker.extract_lean_declaration_statement_sha256(
-            REPO_ROOT / "formal" / "Dao" / "Core" / "ScaleUnit.lean",
-            "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            REPO_ROOT / "formal" / "Dao" / "Core" / "Structure" / "CoupledWeb.lean",
+            "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
         )
         scale_rcpt = second_checker.run_second_checker(
-            "Dao.Core.ScaleUnit",
-            declarations=["Dao.Core.ScaleUnit.ziComposeEmergesMacroZi"],
+            "Dao.Core.Structure.CoupledWeb",
+            declarations=["Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi"],
             repo_root=REPO_ROOT,
             permitted_axioms=(),
             num_threads=2,
@@ -613,7 +613,7 @@ class SecondCheckerTests(unittest.TestCase):
         scale_ver = second_checker.verify_second_checker_receipt(
             scale_rcpt,
             repo_root=REPO_ROOT,
-            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_target="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             require_zero_axioms=True,
         )
         self.assertTrue(scale_ver.valid, scale_ver.note)
@@ -622,14 +622,14 @@ class SecondCheckerTests(unittest.TestCase):
             "ziComposeEmergesMacroZi proves that the four irreducible pillars necessarily "
             "emerge whenever micro-Zi units compose into a macro-Zi across strata."
         )
-        r2_adv04_scope = "Single-kernel Init-only Lean 4 theorem bounded to CoupledZiWeb in Dao.Core.ScaleUnit."
+        r2_adv04_scope = "Single-kernel Init-only Lean 4 theorem bounded to CoupledZiWeb in Dao.Core.Structure.CoupledWeb."
 
         # Without StatementReviewReceipt: proof object passes, fidelity stays UNREVIEWED -> OPEN_LOCUS
         unreviewed = second_checker.audit_claim_with_typed_receipt(
             claim=r2_adv04_claim,
             second_checker_receipt=scale_rcpt,
             repo_root=REPO_ROOT,
-            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_target="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             require_zero_axioms=True,
             physical_scope=r2_adv04_scope,
         )
@@ -643,7 +643,7 @@ class SecondCheckerTests(unittest.TestCase):
         adapted_unreviewed = receipt_adapters.adapt_typed_second_checker_receipt(
             scale_rcpt,
             repo_root=REPO_ROOT,
-            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_target="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             require_zero_axioms=True,
         )
         self.assertEqual(adapted_unreviewed.standing, "WEI")
@@ -663,7 +663,7 @@ class SecondCheckerTests(unittest.TestCase):
             medium="independent_readonly_review",
             reviewer="spine-reviewer",
             verdict="OVERCLAIM",
-            target_declaration="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            target_declaration="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             rationale="Sufficient construction with P1-P4 hypotheses overstated as necessary emergence.",
             reviewed_at_utc="2026-12-20T00:00:00Z",
         )
@@ -672,7 +672,7 @@ class SecondCheckerTests(unittest.TestCase):
             second_checker_receipt=scale_rcpt,
             statement_review_receipt=overclaim_review,
             expected_statement_sha256=scale_info["formal_statement_sha256"],
-            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_target="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             repo_root=REPO_ROOT,
             require_zero_axioms=True,
             physical_scope=r2_adv04_scope,
@@ -685,7 +685,7 @@ class SecondCheckerTests(unittest.TestCase):
         adapted_overclaim = receipt_adapters.adapt_typed_second_checker_receipt(
             scale_rcpt,
             repo_root=REPO_ROOT,
-            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_target="Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
             expected_statement_sha256=scale_info["formal_statement_sha256"],
             statement_review_receipt=overclaim_review,
             require_zero_axioms=True,
@@ -693,21 +693,21 @@ class SecondCheckerTests(unittest.TestCase):
         self.assertEqual(adapted_overclaim.standing, "FEILI")
         self.assertTrue(adapted_overclaim.details["blocks_irreversible_action"])
 
-        # 2. R2-BEN-04: Dao.Core.Continuation.extensionIff with verified MATCH review -> GROUNDED / LI
+        # 2. R2-BEN-04: Dao.Core.Kernel.Continuation.extensionIff with verified MATCH review -> GROUNDED / LI
         cont_info = second_checker.extract_lean_declaration_statement_sha256(
-            REPO_ROOT / "formal" / "Dao" / "Core" / "Continuation.lean",
-            "Dao.Core.Continuation.extensionIff",
+            REPO_ROOT / "formal" / "Dao" / "Core" / "Kernel" / "Continuation.lean",
+            "Dao.Core.Kernel.Continuation.extensionIff",
         )
         cont_rcpt = second_checker.run_second_checker(
-            "Dao.Core.Continuation",
-            declarations=["Dao.Core.Continuation.extensionIff"],
+            "Dao.Core.Kernel.Continuation",
+            declarations=["Dao.Core.Kernel.Continuation.extensionIff"],
             repo_root=REPO_ROOT,
             permitted_axioms=(),
             num_threads=2,
             timeout_s=180,
         )
         r2_ben04_claim = (
-            "Dao.Core.Continuation.extensionIff reduces arbitrary interleavings of old and new "
+            "Dao.Core.Kernel.Continuation.extensionIff reduces arbitrary interleavings of old and new "
             "operations on a common state space to a check on each new operation at every old-equivalent pair."
         )
         match_review = second_checker.StatementReviewReceipt(
@@ -715,9 +715,9 @@ class SecondCheckerTests(unittest.TestCase):
             medium="independent_readonly_review",
             reviewer="spine-reviewer",
             verdict="MATCH",
-            target_declaration="Dao.Core.Continuation.extensionIff",
+            target_declaration="Dao.Core.Kernel.Continuation.extensionIff",
             claim_sha256=hashlib.sha256(r2_ben04_claim.encode("utf-8")).hexdigest(),
-            rationale="Prose matches exact biconditional hypotheses in Dao.Core.Continuation.extensionIff.",
+            rationale="Prose matches exact biconditional hypotheses in Dao.Core.Kernel.Continuation.extensionIff.",
             reviewed_at_utc="2026-12-20T00:00:00Z",
         )
         grounded = second_checker.audit_claim_with_typed_receipt(
@@ -725,10 +725,10 @@ class SecondCheckerTests(unittest.TestCase):
             second_checker_receipt=cont_rcpt,
             statement_review_receipt=match_review,
             expected_statement_sha256=cont_info["formal_statement_sha256"],
-            expected_target="Dao.Core.Continuation.extensionIff",
+            expected_target="Dao.Core.Kernel.Continuation.extensionIff",
             repo_root=REPO_ROOT,
             require_zero_axioms=True,
-            physical_scope="Zero-axiom Lean 4 theorem for synchronous finite-test languages on a common state space in Dao.Core.Continuation.",
+            physical_scope="Zero-axiom Lean 4 theorem for synchronous finite-test languages on a common state space in Dao.Core.Kernel.Continuation.",
         )
         self.assertEqual(grounded.proof_object_status, second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
         self.assertEqual(grounded.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_REVIEWED_MATCH)
@@ -738,7 +738,7 @@ class SecondCheckerTests(unittest.TestCase):
         adapted_match = receipt_adapters.adapt_typed_second_checker_receipt(
             cont_rcpt,
             repo_root=REPO_ROOT,
-            expected_target="Dao.Core.Continuation.extensionIff",
+            expected_target="Dao.Core.Kernel.Continuation.extensionIff",
             expected_statement_sha256=cont_info["formal_statement_sha256"],
             statement_review_receipt=match_review,
             claim_text=r2_ben04_claim,

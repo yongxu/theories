@@ -1,7 +1,7 @@
 //! Wave 2 Exact `ℚ(√2, i)` Quantum `F6` Operator Layer (`对易 / 扰测 / 换位 / 序守 / 溯复`).
 //!
 //! Pure `#![no_std]` + `alloc`, `#![forbid(unsafe_code)]`, ZERO floating-point arithmetic,
-//! ZERO hardcoded story words. Mirrors `Dao.Analysis.QuantumExactSlice`.
+//! ZERO hardcoded story words. Mirrors `Dao.Analysis.Geometry.QuantumExactSlice`.
 //!
 //! Boundary guardrails:
 //! - Non-commuting `扰测` measurement back-action MUST carry `includes_measurement_backaction = true`

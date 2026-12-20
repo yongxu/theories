@@ -9,7 +9,7 @@ and linear-memory overflow/overlap/OOB fail-closed guards) across 3 independent 
 
   1. Lean-compiled `daoli_verified_verdict.wasm` on Node/V8 (flat 64 KiB binary ABI);
   2. Rust-compiled `daoli_verdict_wasm.wasm` on Node/V8 (`daoli_host.mjs` JSON buffer ABI);
-  3. `#[]` zero-axiom Lean 4 specification `Dao.Alignment.VerdictKernel` via `lean --run`.
+  3. `#[]` zero-axiom Lean 4 specification `Dao.Alignment.Runtime.VerdictKernel` via `lean --run`.
 
 Pure Python 3 standard library only. Zero floats, zero bare `assert` statements,
 and zero host-path leaks in JSON outputs.

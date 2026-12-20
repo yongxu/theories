@@ -1,6 +1,6 @@
 //! First-class `分` (Coproduct Branching) & `覆` (Covering Atlas Gluing / Holonomy) Solvers.
 //!
-//! Aligned with `Dao.Core.CoproductAndCovering`:
+//! Aligned with `Dao.Core.Structure.CoveringAndGluing` / `HeytingCoproduct`:
 //! - `分`: constructive disjoint-sum branching `A + B` with explicit per-arm discharge (`合归`),
 //!   never assuming classical excluded middle (Wall-3 compliant).
 //! - `覆`: general finite `CoverSite` gluing (`local_valid`, pairwise overlap compatibility,

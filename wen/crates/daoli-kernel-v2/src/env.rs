@@ -2341,31 +2341,31 @@ mod host_anchor_tests {
 
     #[test]
     fn test_host_analysis_bridge_rejects_malformed_anchors() {
-        assert!(admits("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smoothStepDescent"));
+        assert!(admits("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"));
         assert!(admits(
-            "Dao.Analysis.Operational",
-            "Dao.Analysis.Operational.BaseNormSpace.baseDistTriangle"
+            "Dao.Analysis.Geometry.BaseNorm",
+            "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle"
         ));
         assert!(admits("Wen4TraceSoundness", "Wen4TraceSoundness.runGlyphSeqAppend"));
-        assert!(admits("Dao.Core.Persistence", "Dao.Core.Persistence.OrderedScale.le"));
+        assert!(admits("Dao.Core.Kernel.Fixpoint", "Dao.Core.Dissipation.OrderedScale.OrderedScale.le"));
 
         for (module, theorem) in [
             ("", ""),
             ("   ", "   "),
-            ("Dao.Analysis.Dynamics", ""),
-            ("", "Dao.Analysis.Dynamics.smoothStepDescent"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", ""),
+            ("", "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
             ("Mathlib.Analysis", "Mathlib.Analysis.foo"),
             ("Dao", "Dao"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics."),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis..smoothStepDescent"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smooth StepDescent"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smoothStepDescent\n"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.\u{0}x"),
-            ("Dao.Analysis.Dynamics", " Dao.Analysis.Dynamics.smoothStepDescent"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.1bad"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.«smooth»"),
-            ("Dao.Analysis.Dynamics", "Dao.Analysis.Probability.tvDistPushKernelDobrushin"),
-            ("Dao.Analysis.Dyn", "Dao.Analysis.Dynamics.smoothStepDescent"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics."),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis..smoothStepDescent"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.smooth StepDescent"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent\n"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.\u{0}x"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", " Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.1bad"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Dynamics.«smooth»"),
+            ("Dao.Analysis.Dynamics.DescentAndInvariance", "Dao.Analysis.Probability.Divergences.tvDistPushKernelDobrushin"),
+            ("Dao.Analysis.Dyn", "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
             ("Wen4TraceSoundness", "Wen4TraceSoundness"),
         ] {
             assert!(!admits(module, theorem), "must reject {module:?} / {theorem:?}");

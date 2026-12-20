@@ -1,6 +1,6 @@
 //! Cross-Scale `ZiRippleEngine` (`Δ子` Ledger).
 //!
-//! Anchored directly to `Dao.Core.ScaleUnit` & `Dao.Core.GroupFactorization`:
+//! Anchored directly to `Dao.Core.Structure.HorizonAtlas` & `Dao.Core.Structure.GroupFactorization`:
 //! 1. Self `子` 5-criteria health vector (`non_degenerate_distinct`, `closure_biyun`,
 //!    `write_isolated`, `reserve_headroom_ok`, `holonomy_twist_free`) — explicit booleans, zero bit-packing.
 //! 2. Horizontal causal light-cone: distinguishes `shielded_peers` (`ModularWriteIsolated` 0-perturbation)
@@ -22,7 +22,7 @@ use crate::bigrat::BigRat;
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct ZiId(pub u32);
 
-/// Explicit 5-criteria health vector of a scale unit `子` (`Dao.Core.ScaleUnit.Zi`).
+/// Explicit 5-criteria health vector of a scale unit `子` (`Dao.Core.Structure.ZiOperator.Zi`).
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct FiveCriteriaStatus {
     /// 1. 非退化异态 (`b1 != b2`, non-constant distinct fibers).

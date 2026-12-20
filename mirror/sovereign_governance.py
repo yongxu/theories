@@ -1,4 +1,4 @@
-"""SovereignGovernance Operational Guard matching `Dao.Alignment.SovereignGovernance`.
+"""SovereignGovernance Operational Guard matching `Dao.Alignment.Governance.*`.
 
 Pure Python stdlib ONLY. ZERO bare `assert`, ZERO float literals or conversions,
 exact integer arithmetic, max line length <= 100 chars.
@@ -319,7 +319,7 @@ def confirm_eligible(
 
 @dataclass(frozen=True)
 class GovAction:
-    """Action envelope mirroring all 21 `Dao.Alignment.SovereignGovernance.GovAction` ctors."""
+    """Action envelope mirroring all 21 `Dao.Alignment.Governance.GovState.GovAction` ctors."""
 
     kind: str
     attempt_id: int = 0

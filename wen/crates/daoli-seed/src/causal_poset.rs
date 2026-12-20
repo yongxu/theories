@@ -2,7 +2,7 @@
 //! Spacelike Footprint Commutativity, & Algebraic Cyclic Feedback (`互饲`) Solver.
 //!
 //! Pure `#![no_std]` + `alloc`, `#![forbid(unsafe_code)]`, ZERO floating-point arithmetic,
-//! ZERO hardcoded story words. Mirrors `Dao.Core.CausalPosetAndFeedback`.
+//! ZERO hardcoded story words. Mirrors `Dao.Core.Structure.CausalPoset`.
 
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;

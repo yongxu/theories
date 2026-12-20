@@ -1,7 +1,7 @@
 {
   "schema": "daoli-verified-verdict-wasm-manifest/v1",
   "module_name": "daoli_verified_verdict",
-  "lean_module": "Dao.Alignment.VerifiedVerdictWasm",
+  "lean_module": "Dao.Alignment.Runtime.VerdictWasmModule",
   "lean_export": "verifiedVerdictWasmBytes",
   "dist_relpath": "wen/web/dist/daoli_verified_verdict.wasm",
   "bytes": 4329,
@@ -111,12 +111,12 @@
     "page_bytes": 65536
   },
   "theorem_anchors": [
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModule",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmBytes",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalCutBitmask",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalVerdict",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_overflow_fails_closed",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmHardCombinedBrokenForcesObstructed"
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmModule",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmBytes",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalCutBitmask",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalVerdict",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_overflow_fails_closed",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmHardCombinedBrokenForcesObstructed"
   ]
 }

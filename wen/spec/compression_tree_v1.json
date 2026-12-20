@@ -4,7 +4,7 @@
   "canon_alignment": "05-wen4-first-principles",
   "blueprint_doc": "docs/design/wen-compression-tree/BLUEPRINT.zh.md",
   "mdl_accounting": {
-    "rule": "Dao.Core.CausalCompression.EarnsCoalescence: c_def + k * c_ref + c_drift < k * c_inline, with c_ref = 1, c_drift = 0",
+    "rule": "Dao.Core.Structure.CausalCompression.EarnsCoalescence: c_def + k * c_ref + c_drift < k * c_inline, with c_ref = 1, c_drift = 0",
     "source": "wen/crates/daoli-wen-core/tests/bootstrap_gates.rs gate4_lean4_export_and_mdl_json_report (MDL_JSON)",
     "c_def": "raw kernel AST nodes of the contract's owned declarations and laws (inductives include constructor types)",
     "uses": "Term::Const occurrences of a member (or of a member inductive's ctor/recursor) inside declarations outside the contract",
@@ -34,9 +34,9 @@
     "en_handle": "Unfolding <-> Distinction",
     "epistemic_status": "[论证]",
     "witness_anchors": [
-      "Dao.Core.ImpermanentBecoming.livingImpermanenceCorridorWitness",
-      "Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
-      "Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall"
+      "Dao.Core.Extensions.ImpermanentBecoming.livingImpermanenceCorridorWitness",
+      "Dao.Core.Extensions.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
+      "Dao.Core.Extensions.AdaptiveHorizons.nflOffSampleInvolutionWall"
     ]
   },
   "tiers": [
@@ -62,7 +62,7 @@
         "target_stratum < meta_stratum 严序阻断同层自指"
       ],
       "lean_anchors": [
-        "Dao.Core.Openness.gapUnsaid",
+        "Dao.Core.Kernel.Openness.gapUnsaid",
         "Init.Prelude.Sort"
       ],
       "wen_core_module": "daoli_kernel_v2::term::Term (Sort / Quote)",
@@ -104,7 +104,7 @@
         "无交构造子分离"
       ],
       "lean_anchors": [
-        "Dao.Core.CoproductAndCovering.HeytingFive"
+        "Dao.Core.Structure.HeytingCoproduct.HeytingFive"
       ],
       "wen_core_module": "daoli_kernel_v2::env::InductiveInputV2",
       "epistemic_status": "[模内已证]",
@@ -125,9 +125,9 @@
         "RankProof 良基停机门控"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.ParamIndep.notEntails",
-        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
-        "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal"
+        "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
+        "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+        "Dao.Core.Structure.CoveringAndGluing.rankedExecPromotesToTotal"
       ],
       "wen_core_module": "daoli_kernel_v2::taint::WallTaint + daoli_kernel_v2::precond::PrecondHeader + daoli_kernel_v2::env::RankProof",
       "epistemic_status": "[模内已证]",
@@ -149,7 +149,7 @@
         "然反 / 然合 / 然异：布尔非、与、异或（C2-COVER、C5-ADAPT、C5-ORGANS 共用一处定义）"
       ],
       "lean_anchors": [
-        "Dao.Core.CoproductAndCovering.HeytingFive"
+        "Dao.Core.Structure.HeytingCoproduct.HeytingFive"
       ],
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
       "epistemic_status": "[模内已证]",
@@ -172,8 +172,8 @@
         "严小 与 逾继分：严格序与后继分情形；数减：截断减法与加减消去"
       ],
       "lean_anchors": [
-        "Dao.Core.Arithmetic.leDest",
-        "Dao.Core.Arithmetic.existsAddOfLe"
+        "Dao.Core.Kernel.Arithmetic.leDest",
+        "Dao.Core.Kernel.Arithmetic.existsAddOfLe"
       ],
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-NAT)",
       "epistemic_status": "[模内已证]",
@@ -194,7 +194,7 @@
         "加性不被偏序唯一决定"
       ],
       "lean_anchors": [
-        "Dao.Core.Persistence.OrderedScale"
+        "Dao.Core.Dissipation.OrderedScale.OrderedScale"
       ],
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-SCALE)",
       "epistemic_status": "[模内已证]",
@@ -219,8 +219,8 @@
         "立封 屏障：sealed_nat_scale 只经 sealed_scale_cancel / sealed_scale_unit 两条接口律被下游引用，内核永不展开"
       ],
       "lean_anchors": [
-        "Dao.Core.DifferentialRing.symDerivEqDualEval",
-        "Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn"
+        "Dao.Core.WenSemantics.DifferentialRing.symDerivEqDualEval",
+        "Dao.Core.WenSemantics.DifferentialRing.diffDomainGuardBlocksZeroLn"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C1-INT-RAT)",
       "epistemic_status": "[模内已证]",
@@ -241,9 +241,9 @@
         "iterate_is_trace：函数迭代的每一步都沿其图可达"
       ],
       "lean_anchors": [
-        "Dao.Core.Unfolding.Process",
-        "Dao.Core.Observation.Box",
-        "Dao.Core.Observation.Closed"
+        "Dao.Core.Kernel.Unfolding.Process",
+        "Dao.Core.Kernel.Observation.Box",
+        "Dao.Core.Kernel.Observation.Closed"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-UNFOLD)",
       "epistemic_status": "[模内已证]",
@@ -265,9 +265,9 @@
         "表长 / 表接 / 表映：列表长度、拼接、映射及拼接与映射的成员律（C2-POSET、C3-LIN、C3-MING-YU、C4-HE、C5-ATTN-COMP 共用）"
       ],
       "lean_anchors": [
-        "Dao.Core.Observation.agreeRefutesClosedCert",
-        "Dao.Core.Observation.wideningRefinesSeparates",
-        "Dao.Core.Observation.realizedQuotientExistsIff"
+        "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
+        "Dao.Core.Kernel.Observation.wideningRefinesSeparates",
+        "Dao.Core.Kernel.Observation.realizedQuotientExistsIff"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-HORIZON)",
       "epistemic_status": "[模内已证]",
@@ -289,8 +289,8 @@
         "passive_closed_not_entails_surgical：二通道反例，被动步相同而外科干预后分岔（自 C2-PERSIST 移入）"
       ],
       "lean_anchors": [
-        "Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff (two-channel specialisation mirrored)",
-        "Dao.Core.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient"
+        "Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff (two-channel specialisation mirrored)",
+        "Dao.Core.Structure.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-SURGERY)",
       "epistemic_status": "[模内已证]",
@@ -311,9 +311,9 @@
         "ambientSidechannelRefutesNaiveShuTransfer 旁道两步击穿反例"
       ],
       "lean_anchors": [
-        "Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu (not mirrored)",
-        "Dao.Core.GroupFactorization.writeIsolatedShuTransfersLaw",
-        "Dao.Core.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer"
+        "Dao.Core.Structure.GroupFactorization.equivHomFactorizesGuiQiShu (not mirrored)",
+        "Dao.Core.Structure.GroupFactorization.writeIsolatedShuTransfersLaw",
+        "Dao.Core.Structure.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-ISO)",
       "epistemic_status": "[模内已证]",
@@ -334,9 +334,9 @@
         "ziDiscreteUnfedExhausts 离散无补严耗有限步必竭"
       ],
       "lean_anchors": [
-        "Dao.Core.Persistence.neutralPairGfpViability",
-        "Dao.Core.Persistence.lateMarginBreach",
-        "Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts"
+        "Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability",
+        "Dao.Core.Dissipation.Deadlines.lateMarginBreach",
+        "Dao.Core.Structure.ZiOperator.ziDiscreteUnfedExhausts"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-PERSIST)",
       "epistemic_status": "[模内已证]",
@@ -359,9 +359,9 @@
         "knowsAlwaysIsJointIff"
       ],
       "lean_anchors": [
-        "Dao.Core.JointKernel.fourLevels",
-        "Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed",
-        "Dao.Core.JointKernel.knowsAlwaysIsJointIff"
+        "Dao.Core.Kernel.JointKernel.fourLevels",
+        "Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed",
+        "Dao.Core.Kernel.JointKernel.knowsAlwaysIsJointIff"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-JOINT)",
       "epistemic_status": "[模内已证]",
@@ -387,10 +387,10 @@
         "列表形鸽笼：no_injective_into_shorter_list、card_lower_bound_of_pairwise_sep、stock_unheld（经 nat_pigeonhole_bounded）"
       ],
       "lean_anchors": [
-        "Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone (mirrored only on a fixed three-patch Boolean ring)",
-        "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue (mirrored only on a fixed three-patch Boolean ring, as a variant)",
-        "Dao.Core.Composition.totalRefutesCrossedRelations",
-        "Dao.Core.Composition.natPigeonholeBounded"
+        "Dao.Core.Structure.CoveringAndGluing.globalGlueIffCompatCocone (mirrored only on a fixed three-patch Boolean ring)",
+        "Dao.Core.Structure.CoveringAndGluing.coverTwistHolonomyRefutesGlue (mirrored only on a fixed three-patch Boolean ring, as a variant)",
+        "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
+        "Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
       "epistemic_status": "[模内已证]",
@@ -413,9 +413,9 @@
         "cyclic_gain_gt_one_escapes：双链倍增且初值 >= 1 时，t 时刻两节点均超过 t，无一致上界"
       ],
       "lean_anchors": [
-        "Dao.Core.CausalPosetAndFeedback.properTimeReverseTriangle",
-        "Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute",
-        "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound"
+        "Dao.Core.Structure.CausalPoset.properTimeReverseTriangle",
+        "Dao.Core.Structure.CausalPoset.spacelikeDisjointFootprintsCommute",
+        "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound"
       ],
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C2-POSET)",
       "epistemic_status": "[模内已证]",
@@ -436,9 +436,9 @@
         "openLocusNotSilentUpgrade 禁把 缺 静默跳升为 定"
       ],
       "lean_anchors": [
-        "Dao.Core.Openness.gapUnsaid",
-        "Dao.Core.Openness.Unfolds.neverReturns",
-        "Dao.Core.Openness.endogenousSigmaGenesis"
+        "Dao.Core.Kernel.Openness.gapUnsaid",
+        "Dao.Core.Kernel.Openness.Unfolds.neverReturns",
+        "Dao.Core.Kernel.Openness.endogenousSigmaGenesis"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-OPEN)",
       "epistemic_status": "[模内已证]",
@@ -460,9 +460,9 @@
         "壁样（标本，非结果）：observed_verdict_specimen（验：一次有限运行的监测判读，作观测记录以 立封 存入）与 stance_target_specimen（愿：所择评价目标，以 立封 存入），及引之而同壁的 observed_verdict_specimen_bivalent、stance_target_specimen_not_entailed（后者是 param_indep_not_entails 在所择目标上的实例）；整库纯导出拒此四项（fail-closed）"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.prefixMonitorRefutesClosedCert (variant)",
-        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
-        "Dao.Core.Boundaries.ParamIndep.notEntails"
+        "Dao.Core.Kernel.Boundaries.prefixMonitorRefutesClosedCert (variant)",
+        "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+        "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-FIREWALL)",
       "epistemic_status": "[模内已证]",
@@ -483,9 +483,9 @@
         "三尺度静态充要 vs 动态绿盾不对称"
       ],
       "lean_anchors": [
-        "Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit",
-        "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi (not mirrored)",
-        "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection"
+        "Dao.Core.Structure.ZiOperator.ziCoherenceIffYunNoSplit",
+        "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi (not mirrored)",
+        "Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-ZI)",
       "epistemic_status": "[模内已证]",
@@ -507,8 +507,8 @@
         "Triple.bodyIffOuter"
       ],
       "lean_anchors": [
-        "Dao.Core.Unit.Triple.bodyLargest",
-        "Dao.Core.Unit.Triple.bodyIffOuter"
+        "Dao.Core.Kernel.Unit.Triple.bodyLargest",
+        "Dao.Core.Kernel.Unit.Triple.bodyIffOuter"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-UNIT)",
       "epistemic_status": "[模内已证]",
@@ -531,9 +531,9 @@
         "poolBlindGap"
       ],
       "lean_anchors": [
-        "Dao.Core.LosableUnit.poolRunsForever",
-        "Dao.Core.LosableUnit.poolBodyStrict",
-        "Dao.Core.LosableUnit.poolBlindGap"
+        "Dao.Core.Models.LosableUnit.poolRunsForever",
+        "Dao.Core.Models.LosableUnit.poolBodyStrict",
+        "Dao.Core.Models.LosableUnit.poolBlindGap"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-POOL)",
       "epistemic_status": "[模内已证]",
@@ -554,7 +554,7 @@
         "栈溢出确定性吸收为 缺"
       ],
       "lean_anchors": [
-        "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection",
+        "Dao.Core.WenSemantics.RehearsalAndMing.macroZiBoundedRehearsalSection",
         "Wen4TraceSoundness (a standalone proof file under wen/proofs, not a Dao.* declaration)"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-LIN)",
@@ -577,8 +577,8 @@
         "yu_label_swap_equiv：喻簿源端改标不改保留与舍弃，迁移等价（yuLabelSwapEquiv）"
       ],
       "lean_anchors": [
-        "Dao.Core.SituationOperator.refinesLabelSwapEquiv",
-        "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv"
+        "Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv",
+        "Dao.Core.Structure.CoveringAndGluing.yuLabelSwapEquiv"
       ],
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C3-MING-YU)",
       "epistemic_status": "[模内已证]",
@@ -598,8 +598,8 @@
         "retireWitnessNoFalseContradiction (旧证退场不生假 ⊥)"
       ],
       "lean_anchors": [
-        "Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch",
-        "Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName",
+        "Dao.Core.Extensions.ImpermanentBecoming.temporaryIsExactAtEpoch",
+        "Dao.Core.Extensions.ImpermanentBecoming.impermanenceBreaksFrozenName",
         "Wen4TraceSoundness (a standalone proof file under wen/proofs, not a Dao.* declaration)"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-TUI)",
@@ -620,8 +620,8 @@
         "double_blindness_no_omniscient_zi：同一 子 的地平线不能认证其裂开的 Fate，且其有界内语言说不出自己的对角线，两者同时成立"
       ],
       "lean_anchors": [
-        "Dao.Core.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField",
-        "Dao.Core.Openness.gapUnsaid"
+        "Dao.Core.Extensions.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField",
+        "Dao.Core.Kernel.Openness.gapUnsaid"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C4-DBLIND)",
       "epistemic_status": "[模内已证]",
@@ -642,10 +642,10 @@
         "intersubjectiveJointMirrorRestoresSharedBase 与 isolatedSilosFailSharedBase：joint_mirror_restores_shared_base、isolated_silos_fail_shared_base"
       ],
       "lean_anchors": [
-        "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
-        "Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony",
-        "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
-        "Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase"
+        "Dao.Core.Extensions.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
+        "Dao.Core.Extensions.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony",
+        "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+        "Dao.Core.Extensions.IntersubjectiveField.isolatedSilosFailSharedBase"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C4-HE)",
       "epistemic_status": "[模内已证]",
@@ -666,8 +666,8 @@
         "动裂 与 生维延：任何标记了其共享类的动态纤维裂开出一个到内生 Sigma 阶的开维，新坐标读探针之判，开出的阶分开裂对（endogenous_genesis_separates_split）；C5-ATTN-COMP 的 no_ultimate_static_codebook_clause7 与 cached_compression_opens_endogenous_dimension 引用它"
       ],
       "lean_anchors": [
-        "Dao.Core.Openness.endogenousSigmaGenesis",
-        "Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance"
+        "Dao.Core.Kernel.Openness.endogenousSigmaGenesis",
+        "Dao.Core.Extensions.IntersubjectiveField.openGenerativeRhythmInvariance"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C4-KAIWEI)",
       "epistemic_status": "[模内已证]",
@@ -687,7 +687,7 @@
         "THEWAY.md 公开自由承担端口"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.ParamIndep.notEntails"
+        "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails"
       ],
       "wen_core_module": "daoli_kernel_v2::taint::WallTaint::s3 + daoli_kernel_v2::env::DeclKindV2::StanceDecl",
       "epistemic_status": "【立】",
@@ -711,14 +711,14 @@
         "四剃刀：degenerate_constant_not_faithful、co_cause_correlation_torn_by_surgery、zero_leverage_alias_never_earns 与 zero_uses_never_earn、crossed_context_no_single_optimal_codebook"
       ],
       "lean_anchors": [
-        "Dao.Core.AttentionAndCompression.focusEmergesAtIntersection",
-        "Dao.Core.AttentionAndCompression.pigeonholeForcesLossyCompression",
-        "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
-        "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
-        "Dao.Core.CausalCompression.coalescenceLeverageThresholdIff",
-        "Dao.Core.CausalCompression.hierarchicalCompressionBeatsFlat",
-        "Dao.Core.CausalCompression.alphaRepresentationInvariance",
-        "Dao.Core.CausalCompression.noUltimateStaticCodebook"
+        "Dao.Core.Extensions.AttentionAndCompression.focusEmergesAtIntersection",
+        "Dao.Core.Extensions.AttentionAndCompression.pigeonholeForcesLossyCompression",
+        "Dao.Core.Extensions.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
+        "Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal",
+        "Dao.Core.Structure.CausalCompression.coalescenceLeverageThresholdIff",
+        "Dao.Core.Structure.CausalCompression.hierarchicalCompressionBeatsFlat",
+        "Dao.Core.Structure.CausalCompression.alphaRepresentationInvariance",
+        "Dao.Core.Structure.CausalCompression.noUltimateStaticCodebook"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ATTN-COMP)",
       "epistemic_status": "[模内已证]",
@@ -741,10 +741,10 @@
         "pow2_pos 与 lt_pow2、履历 history_at（由本契持有，供 C5-ORGANS 使用）"
       ],
       "lean_anchors": [
-        "Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall (only its arithmetic conjunct is mirrored)",
-        "Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
-        "Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
-        "Dao.Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming"
+        "Dao.Core.Extensions.AdaptiveHorizons.localCompositionalityBeatsExponentialWall (only its arithmetic conjunct is mirrored)",
+        "Dao.Core.Extensions.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
+        "Dao.Core.Extensions.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
+        "Dao.Core.Extensions.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ADAPT)",
       "epistemic_status": "[模内已证]",
@@ -766,14 +766,14 @@
         "dissipativePressureForcesCompression 与 entangledSubstrateSurgeryDilemma（dissipative_pressure_forces_compression、entangled_surgery_dilemma）；anchoredCouplingSurvivesVsUnanchoredStripped（anchored_coupling_survives_vs_unanchored_stripped）"
       ],
       "lean_anchors": [
-        "Dao.Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
-        "Dao.Learning.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
-        "Dao.Learning.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
-        "Dao.Learning.RelationalGenesis.dissipativePressureForcesCompression"
+        "Dao.Learning.Discrete.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
+        "Dao.Learning.Discrete.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
+        "Dao.Learning.Discrete.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
+        "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ORGANS)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only (RelationalGenesis 全模块零公理)；daoli-wen-core 真证 pure_chain_drains_vs_residual_preserves、tier5_emergence_master、fixed_topology_split_vs_dynamic_gluing、single_head_obstruction_vs_multihead（任意单个 1 比特头皆不能承载交叉路由）、linear_blind_to_xor_vs_mlp_cut（带符号权重的单阈元不能算 XOR，两个隐阈元加 OR 精确计算）、entangled_surgery_dilemma、unbounded_residual_explosion_wall（unboundedResidualExplosionWall 全移植：残差支每步至少加 1 时，R + 1 步后状态越过 R，无起点在 {s ≤ R} 的可存续核内；前范块在支前后把状态夹回 [floor, R]，此带闭、在其可存续核与守盒 Gfp 内，支出 0 时带内态不动。表述之别：支不带 Unit 参数，“可存续核”写作“迹可达的每一态满足守卫”）与 dissipative_pressure_forces_compression（dissipativePressureForcesCompression 全移植：容量剪枝保 {x ≤ C} 闭，其 Gfp 由 衡对极存 在 数 尺度上给出；0 < C 时有 {0..M−1} → {0..C−1} 的槽映射；C < M 时任何此类映射令两个 i < j < M 同槽，该对裂开“k = i”的纤维，任何槽上谓词读不出它；撞值、纤维裂与读不出直接引 C5-ATTN-COMP 的 no_ultimate_static_codebook 第 (1) 支：槽上谓词 d 给出槽封闭证书 d ∘ slot）。乘一右 已移入 C1-NAT，乘换二 退场（即 C1-NAT 乘换 的特例），然异 移入 C1-LOGIC。anchored_coupling_survives_vs_unanchored_stripped（anchoredCouplingSurvivesVsUnanchoredStripped 全移植：1 ≤ floorP 时，(1) 无锚衰减在第 partner(s0) 步使伴者归零，故无起点的可达态全在联合守卫内；(2) 任意 R，等输入的负者 / 伴者循环对保 {bearer + partner ≤ R} 闭、在守盒 Gfp 内且沿迹不变（引 C2-PERSIST 的 cyclic_pair_dissipative_invariant）；(3) 锚定交换保联合守卫闭，守卫内起点的可达态皆在守卫内且在守盒 Gfp 内。表述之别：可存续核写作“迹可达的每一态满足守卫”，过程为关系，略去 disturbedProc 的 True 准入合取），辅以 bearer_dissipative、partner_dissipative、unanchored_partner_history、anchored_step_preserves_guard。未移植：pureChainDrainsVsResidualBusPreserves 第 3 部分（Int Lipschitz 残差栈，需 Dao.Core.Arithmetic.residualStackUniformFloor，Wen-Core 无对应）；尚未移植 finiteTrainingPrefixNeverCertifies 与 relationalGenesisNotEntailsOrientation（验 ⊭ / 独 ⊭ 边界定理的实例；原以为纯 理 副本会洗去污点而有意不移植，但有完整证明的边界定理本身是纯 理，故可以移植，尚未做）及以它们为合取的 relationalGenesisMasterTheorem",
+      "epistemic_detail": "Lean 4 0-ax Init-only (RelationalGenesis 全模块零公理)；daoli-wen-core 真证 pure_chain_drains_vs_residual_preserves、tier5_emergence_master、fixed_topology_split_vs_dynamic_gluing、single_head_obstruction_vs_multihead（任意单个 1 比特头皆不能承载交叉路由）、linear_blind_to_xor_vs_mlp_cut（带符号权重的单阈元不能算 XOR，两个隐阈元加 OR 精确计算）、entangled_surgery_dilemma、unbounded_residual_explosion_wall（unboundedResidualExplosionWall 全移植：残差支每步至少加 1 时，R + 1 步后状态越过 R，无起点在 {s ≤ R} 的可存续核内；前范块在支前后把状态夹回 [floor, R]，此带闭、在其可存续核与守盒 Gfp 内，支出 0 时带内态不动。表述之别：支不带 Unit 参数，“可存续核”写作“迹可达的每一态满足守卫”）与 dissipative_pressure_forces_compression（dissipativePressureForcesCompression 全移植：容量剪枝保 {x ≤ C} 闭，其 Gfp 由 衡对极存 在 数 尺度上给出；0 < C 时有 {0..M−1} → {0..C−1} 的槽映射；C < M 时任何此类映射令两个 i < j < M 同槽，该对裂开“k = i”的纤维，任何槽上谓词读不出它；撞值、纤维裂与读不出直接引 C5-ATTN-COMP 的 no_ultimate_static_codebook 第 (1) 支：槽上谓词 d 给出槽封闭证书 d ∘ slot）。乘一右 已移入 C1-NAT，乘换二 退场（即 C1-NAT 乘换 的特例），然异 移入 C1-LOGIC。anchored_coupling_survives_vs_unanchored_stripped（anchoredCouplingSurvivesVsUnanchoredStripped 全移植：1 ≤ floorP 时，(1) 无锚衰减在第 partner(s0) 步使伴者归零，故无起点的可达态全在联合守卫内；(2) 任意 R，等输入的负者 / 伴者循环对保 {bearer + partner ≤ R} 闭、在守盒 Gfp 内且沿迹不变（引 C2-PERSIST 的 cyclic_pair_dissipative_invariant）；(3) 锚定交换保联合守卫闭，守卫内起点的可达态皆在守卫内且在守盒 Gfp 内。表述之别：可存续核写作“迹可达的每一态满足守卫”，过程为关系，略去 disturbedProc 的 True 准入合取），辅以 bearer_dissipative、partner_dissipative、unanchored_partner_history、anchored_step_preserves_guard。未移植：pureChainDrainsVsResidualBusPreserves 第 3 部分（Int Lipschitz 残差栈，需 Dao.Learning.Discrete.RelationalGenesis.intLipResidualShiftFloor，Wen-Core 无对应）；尚未移植 finiteTrainingPrefixNeverCertifies 与 relationalGenesisNotEntailsOrientation（验 ⊭ / 独 ⊭ 边界定理的实例；原以为纯 理 副本会洗去污点而有意不移植，但有完整证明的边界定理本身是纯 理，故可以移植，尚未做）及以它们为合取的 relationalGenesisMasterTheorem",
       "mdl_stats": { "c_def": 23396, "uses": 3, "inline_total_cost": 3507, "coalesced_total_cost": 23399, "net_savings": 0, "leverage_ratio": "0.14", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
@@ -789,9 +789,9 @@
         "sixUnitSeamLoopPlant（读储备及时救回 vs 观表象集体崩塌）：monitor_plant_early_saves_vs_blind_collapse 与 six_unit_seam_loop_plant"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CoAlignment",
-        "Dao.Alignment.Refinement",
-        "Dao.Core.Witnesses.sixUnitSeamLoopPlant"
+        "Dao.Alignment.Theory.CoAlignment",
+        "Dao.Alignment.Runtime.AuditGuard",
+        "Dao.Core.Models.Witnesses.sixUnitSeamLoopPlant"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-COALIGN)",
       "epistemic_status": "[模内已证]",
@@ -814,9 +814,9 @@
         "Dao.Analysis",
         "Dao.Learning",
         "Dao.Alignment",
-        "Dao.Learning.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient",
-        "Dao.Learning.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
-        "Dao.Learning.CompressionBridge.superpositionOverloadTradeoff"
+        "Dao.Learning.Neural.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient",
+        "Dao.Learning.Neural.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
+        "Dao.Learning.Neural.CompressionBridge.superpositionOverloadTradeoff"
       ],
       "wen_core_module": "daoli_kernel_v2::env::DeclKindV2::HostAnalysisBridge",
       "epistemic_status": "[条件]",
@@ -837,10 +837,10 @@
         "向下折叠保留只读历史锚点不生假矛盾"
       ],
       "lean_anchors": [
-        "Dao.Core.Openness.Unfolds.neverReturns",
-        "Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch",
-        "Dao.Core.CausalCompression.coalescenceLeverageThresholdIff",
-        "Dao.Core.CausalCompression.CompressionPoint.positiveNetSavings"
+        "Dao.Core.Kernel.Openness.Unfolds.neverReturns",
+        "Dao.Core.Extensions.ImpermanentBecoming.temporaryIsExactAtEpoch",
+        "Dao.Core.Structure.CausalCompression.coalescenceLeverageThresholdIff",
+        "Dao.Core.Structure.CausalCompression.CompressionPoint.positiveNetSavings"
       ],
       "wen_core_module": "daoli_wen_core::coalesce::verify_coalescence",
       "epistemic_status": "[论证]",
@@ -861,9 +861,9 @@
         "纯单语表皮（project_module_pure）：纯 en 零 CJK、纯 zh 零 `|` 零英文全局名，另一侧只经外置 wen/wen-core/skin_map.json（SkinMap）恢复，DCERT/DGOAL/SHA-256 逐字节同一"
       ],
       "lean_anchors": [
-        "Dao.Core.SituationOperator.refinesLabelSwapEquiv",
-        "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv",
-        "Dao.Core.CausalCompression.alphaRepresentationInvariance"
+        "Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv",
+        "Dao.Core.Structure.CoveringAndGluing.yuLabelSwapEquiv",
+        "Dao.Core.Structure.CausalCompression.alphaRepresentationInvariance"
       ],
       "wen_core_module": "daoli_wen_core::skin::SkinMap",
       "epistemic_status": "[模内已证]",
@@ -883,8 +883,8 @@
         "与 mirror/ 日常敞镜护栏协同闭环"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CoAlignment",
-        "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+        "Dao.Alignment.Theory.CoAlignment",
+        "Dao.Core.WenSemantics.RehearsalAndMing.macroZiBoundedRehearsalSection"
       ],
       "wen_core_module": "wen/wen-core/ + mirror/ (Track A + Open Mirror)",
       "epistemic_status": "[论证]",

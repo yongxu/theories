@@ -72,8 +72,8 @@ class AnalysisWen4BridgeTests(unittest.TestCase):
             "有理互饲界证",
             {"tv_bound": Fraction(1, 2), "fp_x": Fraction(9, 5), "fp_y": "8/5"},
             lean_anchors=[
-                "Dao.Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf",
-                "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound",
+                "Dao.Analysis.Probability.RationalStochastic.corrJointTvToProductEqHalf",
+                "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound",
             ],
         )
         self.assertTrue(cert["ok"])

@@ -1,7 +1,7 @@
 """WEN 4.0 Faithful External Scratchpad Bridge (`AdaptiveHorizons` ↔ `FullGlyphDelta`).
 
 Operationalizes the verified externalized recurrence and quotient-faithfulness theorems of
-`Dao.Core.AdaptiveHorizons`:
+`Dao.Core.Extensions.AdaptiveHorizons`:
   - `externalizedScratchpadLiftsFixedDepth`: fixed-depth operators gain exact unbounded
     parity (`seqParity`) and causal-hop (`followHops`) recurrence through an externalized tape.
   - `faithfulScratchpadQuotientIff`: a compressed scratchpad token mapping preserves exact
@@ -29,11 +29,11 @@ CERTIFICATION_BOUNDARY = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 NORMATIVE_BOUNDARY = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
 
 LEAN_ANCHORS: dict[str, str] = {
-    "lift": "Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
-    "faithful_iff": "Dao.Core.AdaptiveHorizons.faithfulScratchpadQuotientIff",
-    "lossy_refutes": "Dao.Core.AdaptiveHorizons.lossyScratchpadRefutesRecurrence",
-    "fw1": "Dao.Core.AdaptiveHorizons.finiteAdaptiveHistoryNeverCertifies",
-    "fw2": "Dao.Core.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay",
+    "lift": "Dao.Core.Extensions.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
+    "faithful_iff": "Dao.Core.Extensions.AdaptiveHorizons.faithfulScratchpadQuotientIff",
+    "lossy_refutes": "Dao.Core.Extensions.AdaptiveHorizons.lossyScratchpadRefutesRecurrence",
+    "fw1": "Dao.Core.Extensions.AdaptiveHorizons.finiteAdaptiveHistoryNeverCertifies",
+    "fw2": "Dao.Core.Extensions.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay",
 }
 
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bit-exact 3-way differential verification for SovereignGovernance:
-Lean `Dao.Alignment.SovereignGovernanceExec` vs Rust `daoli-wen-m0` vs Python `mirror.sovereign_governance`.
+Lean `Dao.Alignment.Governance.GovExec` vs Rust `daoli-wen-m0` vs Python `mirror.sovereign_governance`.
 
 Executes 38 multi-step canonical and adversarial scenarios covering ALL 21 `GovAction`
 constructors, three-counter decoupling (clock-pumping immunity), positive transitive
@@ -46,10 +46,11 @@ from mirror.sovereign_governance import (  # noqa: E402
 CORE_ISOLATED_LEAN_LIB = ROOT / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean"
 MAIN_LEAN_LIB = ROOT / "formal" / ".lake" / "build" / "lib" / "lean"
 
-_LEAN_BATCH_DRIVER_SOURCE = r"""import Dao.Alignment.SovereignGovernanceExec
+_LEAN_BATCH_DRIVER_SOURCE = r"""import Dao.Alignment.Governance.GovExec
 
-open Dao.Alignment.SovereignGovernance
-open Dao.Alignment.SovereignGovernanceExec
+open Dao.Alignment.Governance.GovState
+open Dao.Alignment.Governance.GovInvariants
+open Dao.Alignment.Governance.GovExec
 
 private def boolJson (b : Bool) : String :=
   if b then "true" else "false"
@@ -1303,14 +1304,14 @@ def _find_lean_cmd_and_env() -> tuple[list[str], dict[str, str]]:
         if elan_lean.exists():
             lean_cmd = [str(elan_lean)]
     env = dict(os.environ)
-    rel_olean = pathlib.Path("Dao") / "Alignment" / "SovereignGovernanceExec.olean"
+    rel_olean = pathlib.Path("Dao") / "Alignment" / "Governance" / "GovExec.olean"
     if (CORE_ISOLATED_LEAN_LIB / rel_olean).exists():
         env["LEAN_PATH"] = str(CORE_ISOLATED_LEAN_LIB)
     elif (MAIN_LEAN_LIB / rel_olean).exists():
         env["LEAN_PATH"] = str(MAIN_LEAN_LIB)
     else:
         raise RuntimeError(
-            "Compiled SovereignGovernanceExec.olean not found; run `./formal/lakew build Dao.Alignment.SovereignGovernanceExec`"
+            "Compiled GovExec.olean not found; run `./formal/lakew build Dao.Alignment.Governance.GovExec`"
         )
     return lean_cmd, env
 
@@ -1378,7 +1379,7 @@ def run_parity_check() -> tuple[bool, dict[str, object]]:
             check=False,
         )
     if lean_proc.returncode != 0:
-        raise RuntimeError(f"Lean SovereignGovernanceExec failed ({lean_proc.returncode}):\n{lean_proc.stdout}\n{lean_proc.stderr}")
+        raise RuntimeError(f"Lean Governance.GovExec failed ({lean_proc.returncode}):\n{lean_proc.stdout}\n{lean_proc.stderr}")
     lean_out = json.loads(lean_proc.stdout)
 
     for tag, obj in (("python", py_out), ("rust", rust_out), ("lean", lean_out)):
@@ -1448,7 +1449,7 @@ def main() -> int:
     print(
         f"GOVERNANCE_PARITY_OK: {summary['scenario_count']} multi-step scenarios / "
         f"{summary['total_steps']} steps (all 21 GovAction constructors; "
-        f"bit-exact 3-way parity Lean SovereignGovernanceExec == Rust daoli-wen-m0 == Python mirror/sovereign_governance; "
+        f"bit-exact 3-way parity Lean Governance.GovExec == Rust daoli-wen-m0 == Python mirror/sovereign_governance; "
         f"DE-30: finite differential check != compiler refinement)"
     )
     return 0

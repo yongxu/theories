@@ -10,7 +10,7 @@
 //!
 //! ## Leverage accounting
 //!
-//! Mirrors `Dao.Core.CausalCompression.EarnsCoalescence`
+//! Mirrors `Dao.Core.Structure.CausalCompression.EarnsCoalescence`
 //! (`c_def + k * c_ref + c_drift < k * c_inline`) with `c_ref = 1`, `c_drift = 0`, in exact
 //! integer arithmetic (zero floats). The *members* of a contract are its owned declarations
 //! and its laws; the *closure* adds the constructors and recursor of every member inductive.
@@ -34,7 +34,7 @@
 //! [`verify_coalescence`] rejects fail-closed every symbol/handle/law defect and every
 //! non-terminal *zero-leverage alias*: a contract all of whose downstream sites inline to at most
 //! `c_ref = 1` node (`c_inline <= c_ref`), which by
-//! `Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal` can never earn, however often used.
+//! `Dao.Core.Structure.CausalCompression.zeroLeverageAliasNotOptimal` can never earn, however often used.
 //! [`verify_coalescence_strict`] additionally rejects every non-terminal contract that does not
 //! earn leverage.
 //!

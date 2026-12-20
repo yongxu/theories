@@ -376,8 +376,8 @@ fn c18_guitu_smooth_descent_bridge() {
     let analysis_src = daoli_kernel_v2::export_v2_with_analysis_imports(
         &report.env, thm.root_id, &mut KernelBudget::default(),
     ).expect("the historical host-bridge certificate exports with anchors");
-    assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
-    assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+    assert!(analysis_src.contains("import Dao.Analysis.Dynamics.DescentAndInvariance"));
+    assert!(analysis_src.contains("@Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"));
     assert!(!analysis_src.contains("sorry"));
     let out_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");
     fs::create_dir_all(&out_dir).unwrap();

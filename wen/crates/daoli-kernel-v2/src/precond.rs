@@ -1,7 +1,7 @@
 //! Native unbounded open precondition fiber headers (`PrecondExpr` / `PrecondHeader`).
 //!
 //! Unlike fixed-width bitmasks, `PrecondExpr` is an arbitrarily nestable structural
-//! expression tree encoding applicability fibers `Φ_g` (`Dao.Core.CoproductAndCovering.PrecondFiber`).
+//! expression tree encoding applicability fibers `Φ_g` (`Dao.Core.Structure.CoveringAndGluing.PrecondFiber`).
 //! The kernel enforces:
 //! 1. Antitone refinement (`Refines` must strengthen its parent's precondition fiber);
 //! 2. Exact goal-root equivalence of `PrecondHeader` during `verify_dcert_v2` (defeating

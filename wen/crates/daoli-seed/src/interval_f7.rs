@@ -1,6 +1,6 @@
 //! `F7` Zero-float outward-rounded `BigRat` interval & transcendental evaluator (`夹 / 逼 / 指 / 取对`).
 //!
-//! Anchors `Dao.Analysis.RationalIntervalSlice`:
+//! Anchors `Dao.Analysis.Probability.RationalInterval`:
 //! - Strictly zero floating-point types (`f32`/`f64`), zero `unsafe`.
 //! - Outward dyadic rounding (`2^bits_p`) only ever widens `[lo, hi]`, preserving real containment
 //!   unconditionally while keeping `BigRat` limb sizes bounded.
@@ -299,7 +299,7 @@ fn choose_exp_scale_k(x: &BigRat) -> Result<u32, DiffDomainError> {
     Ok((k_u64 as u32).max(1))
 }
 
-/// Certified rational interval bracket for `Real.exp(x)` matching `Dao.Analysis.RationalIntervalSlice.ratExpPt`.
+/// Certified rational interval bracket for `Real.exp(x)` matching `Dao.Analysis.Probability.RationalInterval.ratExpPt`.
 pub fn rat_exp_pt(x: &BigRat, terms: u32, bits_p: u32) -> Result<RatInterval, DiffDomainError> {
     if x.is_zero() {
         return Ok(RatInterval::point(BigRat::one()));

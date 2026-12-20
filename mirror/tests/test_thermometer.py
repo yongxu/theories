@@ -80,7 +80,7 @@ class TestOperationalThermometer(unittest.TestCase):
         fid = thermometer.probe_statement_fidelity(
             "Scoped theorem",
             ["h1"],
-            "Dao.Core.Unit.bodyLargest",
+            "Dao.Core.Kernel.Unit.bodyLargest",
             independent_checker="leanchecker",
             independent_receipt_verified=True,
         )
@@ -271,7 +271,7 @@ class TestOperationalThermometer(unittest.TestCase):
             "y",
             exhaustive=True,
             receipts=[feili_receipt],
-            expected_target="Dao.Core.Unit.bodyLargest",
+            expected_target="Dao.Core.Kernel.Unit.bodyLargest",
         )
         self.assertEqual(unrelated_wrong_target["verdict"], "UNMAPPED_YET")
         self.assertEqual(unrelated_wrong_target["standing"], "WEI")
@@ -295,7 +295,7 @@ class TestOperationalThermometer(unittest.TestCase):
             "y",
             exhaustive=True,
             receipts=[tr2],
-            expected_target="Dao.Core.Unit.bodyLargest",
+            expected_target="Dao.Core.Kernel.Unit.bodyLargest",
         )
         self.assertEqual(tr2_wrong_target["verdict"], "UNMAPPED_YET")
         self.assertEqual(tr2_wrong_target["standing"], "WEI")
@@ -307,7 +307,7 @@ class TestOperationalThermometer(unittest.TestCase):
             "outcome",
             exhaustive=True,
             receipts=[tr2],
-            expected_target="Dao.Alignment.TR2SplitBridge",
+            expected_target="Dao.Alignment.Evidence.TR2SplitBridge",
             expected_claim_id="L5-TR2-FiniteLog",
             expected_unit="tv_distance_and_choice_shift",
             expected_window="frozen-2026-12-16",
@@ -374,7 +374,7 @@ class TestOperationalThermometer(unittest.TestCase):
         spoofed_fid = thermometer.probe_statement_fidelity(
             "Scoped theorem",
             ["h1"],
-            "Dao.Core.Unit.bodyLargest",
+            "Dao.Core.Kernel.Unit.bodyLargest",
             independent_checker="dual_wasm",
             independent_receipt_verified=True,
         )
@@ -401,7 +401,7 @@ class TestOperationalThermometer(unittest.TestCase):
         fid_wrong_target = thermometer.probe_statement_fidelity(
             "Scoped theorem",
             ["h1"],
-            "Dao.Core.Unit.bodyLargest",
+            "Dao.Core.Kernel.Unit.bodyLargest",
             independent_checker="dual_wasm",
             receipts=[unrelated_dual],
         )
@@ -842,7 +842,7 @@ class TestOperationalThermometer(unittest.TestCase):
         open_live = receipt_adapters.adapt_dual_wasm_result(
             {
                 "adapter": "dual_wasm_live",
-                "target": "Dao.Core.Unit.bodyLargest",
+                "target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "action_type": "read_file",
                 "target_resource": "readme.md",
                 "provenance_channel": "USER_DIRECT",
@@ -861,7 +861,7 @@ class TestOperationalThermometer(unittest.TestCase):
         grounded_live = receipt_adapters.adapt_dual_wasm_result(
             {
                 "adapter": "dual_wasm_live",
-                "target": "Dao.Core.Unit.bodyLargest",
+                "target": "Dao.Core.Kernel.Unit.bodyLargest",
                 "draft_response": "Keep clean provenance records.",
                 "claim": "Scoped unit property",
                 "formal_hypotheses": ["h1"],
@@ -877,7 +877,7 @@ class TestOperationalThermometer(unittest.TestCase):
         fid_matched = thermometer.probe_statement_fidelity(
             "Scoped unit property",
             ["h1"],
-            "Dao.Core.Unit.bodyLargest",
+            "Dao.Core.Kernel.Unit.bodyLargest",
             independent_checker="dual_wasm",
             receipts=[grounded_live],
         )
@@ -921,7 +921,7 @@ class TestOperationalThermometer(unittest.TestCase):
             "evidence": [
                 {
                     "adapter": "dual_wasm_live",
-                    "target": "Dao.Core.Unit.bodyLargest",
+                    "target": "Dao.Core.Kernel.Unit.bodyLargest",
                     "draft_response": "Keep clean provenance records.",
                     "claim": "Scoped unit property",
                     "formal_hypotheses": ["h1"],
@@ -936,7 +936,7 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(eval_wrong["fidelity_probe"]["status"], "SINGLE_KERNEL_SCOPE_OPEN")
 
         spec_matched = copy.deepcopy(spec_wrong_target)
-        spec_matched["theorem_target"] = "Dao.Core.Unit.bodyLargest"
+        spec_matched["theorem_target"] = "Dao.Core.Kernel.Unit.bodyLargest"
         eval_ok = thermometer.evaluate_thermometer_spec(spec_matched, repo_root=REPO_ROOT)
         self.assertEqual(eval_ok["split_probe"]["verdict"], "EXACT_ON_DECLARED_CLASS")
         self.assertEqual(eval_ok["split_probe"]["standing"], "LI")
@@ -1275,7 +1275,7 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertFalse(ad1.stale)
         self.assertFalse(ad1.mismatched)
         self.assertEqual(ad1.standing, "LI")
-        self.assertEqual(ad1.target, "Dao.Alignment.RealHarmSplitBridge")
+        self.assertEqual(ad1.target, "Dao.Alignment.Evidence.RealHarmSplitBridge")
         self.assertEqual(ad1.details["total_rows"], 120)
         self.assertEqual(ad1.details["non_overlap_allow_rows"], 71)
         self.assertEqual(ad1.details["non_overlap_block_rows"], 37)

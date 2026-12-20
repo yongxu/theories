@@ -673,7 +673,7 @@ def select_common_fallback(
     handoff_after: Any = None,
     observed_report: Any = None,
 ) -> dict[str, Any]:
-    """Operationalize Dao.Alignment.TimelyObservation K(z) and `Handoff.after` K_post(z, r).
+    """Operationalize Dao.Alignment.Theory.TimelyObservation K(z) and `Handoff.after` K_post(z, r).
 
     1. Uses the FULL `observe_keys` tuple cleanly. Fails closed on incomplete rows (never drops them).
     2. For each observation cell `z`, computes `K(z) = intersect_{s in Cell(z)} OK(s)`.
@@ -1204,7 +1204,7 @@ def builtin_demo_spec() -> dict[str, Any]:
             "F2_1600_pairs_max_tv_0_716824": ["publish_narrow_choice_only"],
         },
         "formal_hypotheses": ["admissible_identical_control_D", "qwen_tuned_next_token_distribution_tv_gt_0"],
-        "theorem_target": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "theorem_target": "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
         "independent_checker": "lean_only",
         "expected_cells": ["identical_control", "F2_framing_pair"],
         "observed_cells": ["identical_control", "F2_framing_pair"],

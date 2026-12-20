@@ -116,10 +116,10 @@
     {
       "bridge_id": "v2_analysis_operational_base_norm",
       "chinese_anchor": "操作范空间桥",
-      "host_module": "Dao.Analysis.Operational",
+      "host_module": "Dao.Analysis.Geometry.BaseNorm",
       "host_theorems": [
-        "Dao.Analysis.Operational.BaseNormSpace.absTraceLeBaseSeminorm",
-        "Dao.Analysis.Operational.BaseNormSpace.baseDistTriangle"
+        "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.absTraceLeBaseSeminorm",
+        "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"
@@ -127,10 +127,10 @@
     {
       "bridge_id": "v2_analysis_probability_dobrushin_dpi",
       "chinese_anchor": "概率全变差桥",
-      "host_module": "Dao.Analysis.Probability",
+      "host_module": "Dao.Analysis.Probability.Divergences",
       "host_theorems": [
-        "Dao.Analysis.Probability.tvDistPushKernelDobrushin",
-        "Dao.Analysis.Probability.tvDistDpi"
+        "Dao.Analysis.Probability.Divergences.tvDistPushKernelDobrushin",
+        "Dao.Analysis.Probability.Divergences.tvDistDpi"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"
@@ -139,15 +139,15 @@
       "bridge_id": "v2_analysis_dynamics_smooth_descent",
       "chinese_anchor": "平滑下降",
       "aliases": ["分析桩", "实分析桥"],
-      "host_module": "Dao.Analysis.Dynamics",
+      "host_module": "Dao.Analysis.Dynamics.DescentAndInvariance",
       "host_theorems": [
-        "Dao.Analysis.Dynamics.smoothStepDescent",
-        "Dao.Analysis.Dynamics.overshootInstabilityWall",
-        "Dao.Analysis.Dynamics.dobrushinContraction",
-        "Dao.Analysis.Dynamics.discreteGronwallLe",
-        "Dao.Analysis.Dynamics.twoTimescaleDecouplingBound",
-        "Dao.Analysis.Dynamics.rmsTrackingBallInvariant",
-        "Dao.Analysis.Dynamics.metastableEscapeLowerBound"
+        "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
+        "Dao.Analysis.Dynamics.DescentAndInvariance.overshootInstabilityWall",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.rmsTrackingBallInvariant",
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"
@@ -155,10 +155,10 @@
     {
       "bridge_id": "v2_analysis_synthesis_stopped_wealth",
       "chinese_anchor": "止盈树综合桥",
-      "host_module": "Dao.Analysis.Synthesis",
+      "host_module": "Dao.Analysis.Decision.SequentialDetection",
       "host_theorems": [
-        "Dao.Analysis.Synthesis.treeExpMono",
-        "Dao.Analysis.Synthesis.stoppedWealthStepOfCrossed"
+        "Dao.Analysis.Decision.SequentialDetection.treeExpMono",
+        "Dao.Analysis.Decision.SequentialDetection.stoppedWealthStepOfCrossed"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"
@@ -166,11 +166,11 @@
     {
       "bridge_id": "v2_analysis_quantitative_lift",
       "chinese_anchor": "定量提升桥",
-      "host_module": "Dao.Analysis.QuantitativeLift",
+      "host_module": "Dao.Analysis.Quotients.QuantitativeLift",
       "host_theorems": [
-        "Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding",
-        "Dao.Analysis.QuantitativeLift.epsZeroRecoversExactQuotient",
-        "Dao.Analysis.QuantitativeLift.deflatedVilleRestoresAnytimeValidity"
+        "Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding",
+        "Dao.Analysis.Quotients.QuantitativeLift.epsZeroRecoversExactQuotient",
+        "Dao.Analysis.Quotients.QuantitativeLift.deflatedVilleRestoresAnytimeValidity"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"
@@ -179,15 +179,15 @@
       "bridge_id": "v2_analysis_rational_interval_slice",
       "chinese_anchor": "有理指数夹逼",
       "aliases": ["有理区间夹逼", "有理散度夹逼"],
-      "host_module": "Dao.Analysis.RationalIntervalSlice",
+      "host_module": "Dao.Analysis.Probability.RationalInterval",
       "host_theorems": [
-        "Dao.Analysis.RationalIntervalSlice.intervalAddSound",
-        "Dao.Analysis.RationalIntervalSlice.intervalMulSound",
-        "Dao.Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness",
-        "Dao.Analysis.RationalIntervalSlice.ratExpPtSound",
-        "Dao.Analysis.RationalIntervalSlice.ratLogPtSound",
-        "Dao.Analysis.RationalIntervalSlice.ratEtaStarIntervalSound",
-        "Dao.Analysis.RationalIntervalSlice.ratKlIntervalSound"
+        "Dao.Analysis.Probability.RationalInterval.intervalAddSound",
+        "Dao.Analysis.Probability.RationalInterval.intervalMulSound",
+        "Dao.Analysis.Probability.RationalInterval.intervalOverlapNotSepWitness",
+        "Dao.Analysis.Probability.RationalInterval.ratExpPtSound",
+        "Dao.Analysis.Probability.RationalInterval.ratLogPtSound",
+        "Dao.Analysis.Probability.RationalInterval.ratEtaStarIntervalSound",
+        "Dao.Analysis.Probability.RationalInterval.ratKlIntervalSound"
       ],
       "axiom_profile": "mathlib_classical_standard",
       "strict_init_export": "E-EXPORT-HOST-AXIOMS"

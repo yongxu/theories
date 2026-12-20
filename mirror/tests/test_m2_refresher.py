@@ -42,8 +42,8 @@ def _make_signed_second_checker_receipt(
     *,
     checker: str = "nanoda_bin",
     checker_version: str = "nanoda_bin 0.4.33",
-    target: str = "Dao.Alignment.TimelyObservation",
-    source_path: str = "formal/Dao/Alignment/TimelyObservation.lean",
+    target: str = "Dao.Alignment.Theory.TimelyObservation",
+    source_path: str = "formal/Dao/Alignment/Theory/TimelyObservation.lean",
     source_sha256: str | None = None,
     export_sha256: str | None = None,
     axioms_observed: list[str] | None = None,
@@ -334,7 +334,7 @@ class M2RefresherAdaptersTests(unittest.TestCase):
     def test_second_checker_refresher_nanoda_only_and_rejects_leanchecker(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            lean_file = root / "formal" / "Dao" / "Alignment" / "TimelyObservation.lean"
+            lean_file = root / "formal" / "Dao" / "Alignment" / "Theory" / "TimelyObservation.lean"
             lean_file.parent.mkdir(parents=True, exist_ok=True)
             lean_file.write_text("-- dummy lean module\n", encoding="utf-8")
             src_sha = _sha256_file(lean_file)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible offline emitter and validator for `daoli_verified_verdict.wasm`.
 
-Extracts `Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmBytes` via `lean --run`
+Extracts `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmBytes` via `lean --run`
 (from the compiled `#[]` zero-axiom Lean 4 module), validates the emitted WASM 1.0 binary
 with Node (`WebAssembly.validate`, `scanZeroFloatWasm`, `imports.length === 0`, 1-page
 65536-byte memory, and expected Lock A-Verified ABI exports), and writes/checks
@@ -68,16 +68,16 @@ EXPECTED_ABI: dict[str, int | str] = {
 }
 
 THEOREM_ANCHORS: tuple[str, ...] = (
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmModule",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmBytes",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalCutBitmask",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_refines_evalVerdict",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_overflow_fails_closed",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts",
-    "Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmHardCombinedBrokenForcesObstructed",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmModule",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmBytes",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalCutBitmask",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalVerdict",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_overflow_fails_closed",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmGroundedImpliesAllFourAirgapCuts",
+    "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmHardCombinedBrokenForcesObstructed",
 )
 
-_EMIT_LEAN_SOURCE = """import Dao.Alignment.VerifiedVerdictWasm
+_EMIT_LEAN_SOURCE = """import Dao.Alignment.Runtime.VerdictWasmModule
 
 private def listToByteArrayAux : List Nat → ByteArray → ByteArray
   | [], acc => acc
@@ -86,7 +86,7 @@ private def listToByteArrayAux : List Nat → ByteArray → ByteArray
 def main (args : List String) : IO Unit := do
   match args with
   | [outPath] =>
-    let bytes := Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasmBytes
+    let bytes := Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmBytes
     let ba := listToByteArrayAux bytes ByteArray.empty
     IO.FS.writeBinFile outPath ba
   | _ =>
@@ -171,7 +171,7 @@ def _find_lean_env(repo_root: Path) -> tuple[list[str], dict[str, str]]:
 
     main_lib = repo_root / "formal" / ".lake" / "build" / "lib" / "lean"
     core_lib = repo_root / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean"
-    olean_rel = Path("Dao") / "Alignment" / "VerifiedVerdictWasm.olean"
+    olean_rel = Path("Dao") / "Alignment" / "Runtime" / "VerdictWasmModule.olean"
     paths: list[str] = []
     if (main_lib / olean_rel).is_file():
         paths.append(str(main_lib))
@@ -179,8 +179,8 @@ def _find_lean_env(repo_root: Path) -> tuple[list[str], dict[str, str]]:
         paths.append(str(core_lib))
     if not paths:
         raise RuntimeError(
-            "Compiled Dao.Alignment.VerifiedVerdictWasm.olean not found; "
-            "run `cd formal && ./lakew build Dao.Alignment.VerifiedVerdictWasm`"
+            "Compiled Dao.Alignment.Runtime.VerdictWasmModule.olean not found; "
+            "run `cd formal && ./lakew build Dao.Alignment.Runtime.VerdictWasmModule`"
         )
     env = dict(os.environ)
     env["LEAN_PATH"] = os.pathsep.join(paths)
@@ -271,7 +271,7 @@ def build_manifest_dict(wasm_bytes: bytes, validation: dict[str, Any]) -> dict[s
     return {
         "schema": MANIFEST_SCHEMA,
         "module_name": "daoli_verified_verdict",
-        "lean_module": "Dao.Alignment.VerifiedVerdictWasm",
+        "lean_module": "Dao.Alignment.Runtime.VerdictWasmModule",
         "lean_export": "verifiedVerdictWasmBytes",
         "dist_relpath": DEFAULT_WASM_REL.as_posix(),
         "bytes": int(len(wasm_bytes)),

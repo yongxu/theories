@@ -56,16 +56,16 @@ export const INFO_POLARITY_META = Object.freeze({
 const CANON_05_OPS = Object.freeze({
   '域': { sig: 'X : Sort u', anchor: 'Dao.Core.Carrier', roots: ['EnvRoot'], pol: '⊕', rank: 0 },
   '映': { sig: 'f : X -> Y', anchor: 'Dao.Core.Morphism', roots: ['EnvRoot'], pol: '⊕', rank: 0 },
-  '境': { sig: 'p : S -> B', anchor: 'Dao.Core.Observation', roots: ['WindowRoot'], pol: '▼', rank: 0 },
+  '境': { sig: 'p : S -> B', anchor: 'Dao.Core.Kernel.Observation', roots: ['WindowRoot'], pol: '▼', rank: 0 },
   '合': { sig: 'X × Y / P ∧ Q', anchor: 'Dao.Core.Product', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 0 },
-  '分': { sig: 'X + Y / P ∨ Q', anchor: 'Dao.Core.CoproductAndCovering.HeytingFive', roots: ['ClaimRoot', 'GoalRoot'], pol: '⋈', rank: 0 },
-  '覆': { sig: 'colim U_i (CoverSite)', anchor: 'Dao.Core.CoproductAndCovering.CoverSite', roots: ['AtlasRoot', 'ClaimRoot'], pol: '▲', rank: 0 },
+  '分': { sig: 'X + Y / P ∨ Q', anchor: 'Dao.Core.Structure.HeytingCoproduct.HeytingFive', roots: ['ClaimRoot', 'GoalRoot'], pol: '⋈', rank: 0 },
+  '覆': { sig: 'colim U_i (CoverSite)', anchor: 'Dao.Core.Structure.CoveringAndGluing.CoverSite', roots: ['AtlasRoot', 'ClaimRoot'], pol: '▲', rank: 0 },
   '同': { sig: 'x =_X y', anchor: 'Dao.Core.Identity', roots: ['ClaimRoot'], pol: '≡', rank: 0 },
   '非': { sig: '¬P := (P -> ⊥)', anchor: 'Dao.Core.Negation', roots: ['ClaimRoot'], pol: '⚡', rank: 0 },
   '凡': { sig: '∀ x : X, P x (Π_p)', anchor: 'Dao.Core.Modal.Forall', roots: ['ClaimRoot', 'GoalRoot'], pol: '≡', rank: 0 },
   '有': { sig: '∃ x : X, P x (Σ_p)', anchor: 'Dao.Core.Modal.Exists', roots: ['ClaimRoot', 'GoalRoot'], pol: '⊕', rank: 0 },
   '动': { sig: 'T : X -> X', anchor: 'Dao.Core.Dynamics', roots: ['CausalRoot', 'ScaleRoot'], pol: '◇', rank: 0 },
-  '施': { sig: 'do(a) : Sys -> Sys', anchor: 'Dao.Core.SurgicalIntervention', roots: ['CausalRoot'], pol: '⚡', rank: 0 },
+  '施': { sig: 'do(a) : Sys -> Sys', anchor: 'Dao.Core.Structure.SurgicalIntervention', roots: ['CausalRoot'], pol: '⚡', rank: 0 },
   '极': { sig: 'μF / νF (Lfp / Gfp)', anchor: 'Dao.Core.FixedPoint', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
   '量': { sig: 'OrderedScale (0, +, ≤, 1)', anchor: 'Dao.Core.OrderedScale', roots: ['ScaleRoot'], pol: '≡', rank: 0 },
   '零': { sig: '0 : Scale', anchor: 'Dao.Core.OrderedScale.zero', roots: ['ScaleRoot'], pol: '≡', rank: 0 },
@@ -73,50 +73,50 @@ const CANON_05_OPS = Object.freeze({
   '损': { sig: '(-) : Nat/Scale truncated sub', anchor: 'Dao.Core.OrderedScale.sub', roots: ['ScaleRoot'], pol: '▼', rank: 0 },
   '不逾': { sig: '(≤) : Scale -> Scale -> Prop', anchor: 'Dao.Core.OrderedScale.le', roots: ['ScaleRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
   // 逾 is strict over a possibly non-total order (canon.rs: 合(不逾(乙, 甲), 异(甲, 乙))), not ¬(a ≤ b); OrderedScale has no lt field.
-  '逾': { sig: '逾 a b := b ≤ a ∧ a ≠ b : Scale -> Scale -> Prop', anchor: 'Dao.Core.Persistence.OrderedScale.le', roots: ['ScaleRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
+  '逾': { sig: '逾 a b := b ≤ a ∧ a ≠ b : Scale -> Scale -> Prop', anchor: 'Dao.Core.Dissipation.OrderedScale.OrderedScale.le', roots: ['ScaleRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
   '一': { sig: '1 : DiscreteMinUnit', anchor: 'Dao.Core.OrderedScale.one', roots: ['ScaleRoot'], pol: '≡', rank: 0 },
   '述': { sig: 'Quote_{v < n} : Sort v -> Code_n', anchor: 'Dao.Core.QuoteSeam.wellStratified', roots: ['TaintRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
   '愿': { sig: 'StanceCap [S3]', anchor: 'Dao.Core.ParamIndep.notEntails', roots: ['TaintRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
-  '混': { sig: '∑ p_i μ_i (p_i ∈ BigRat)', anchor: 'Dao.Analysis.RationalStochasticSlice.convexMixDist', roots: ['StochRoot'], pol: '▼', rank: 0 },
-  '并': { sig: 'μ ⊗ ν (IsIndependentProduct)', anchor: 'Dao.Analysis.RationalStochasticSlice.IsIndependentProduct', roots: ['StochRoot'], pol: '⊕', rank: 0 },
-  '理': { sig: 'WallTaint::PureS1', anchor: 'Dao.Core.CoproductAndCovering.WallTaint', roots: ['TaintRoot'], pol: '≡', rank: 0 },
-  '验': { sig: 'WallTaint::S2 (验 ⊭ 常)', anchor: 'Dao.Core.Boundaries.soundPrefixMonitorPassesBad', roots: ['TaintRoot'], pol: '◇', rank: 0 },
-  '闻': { sig: 'WallTaint::U (闻不入理)', anchor: 'Dao.Core.CoproductAndCovering.WallTaint', roots: ['TaintRoot', 'LedgerRoot'], pol: '◇', rank: 0 },
-  '用': { sig: 'rankedExecPromotesToTotal', anchor: 'Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal', roots: ['GoalRoot', 'TaintRoot'], pol: '▲', rank: 1 },
-  '运': { sig: 'StepMachine [Eff]', anchor: 'Dao.Core.CoproductAndCovering.StepMachine', roots: ['LedgerRoot', 'TaintRoot'], pol: '◇', rank: 0 },
+  '混': { sig: '∑ p_i μ_i (p_i ∈ BigRat)', anchor: 'Dao.Analysis.Probability.RationalStochastic.convexMixDist', roots: ['StochRoot'], pol: '▼', rank: 0 },
+  '并': { sig: 'μ ⊗ ν (IsIndependentProduct)', anchor: 'Dao.Analysis.Probability.RationalStochastic.IsIndependentProduct', roots: ['StochRoot'], pol: '⊕', rank: 0 },
+  '理': { sig: 'WallTaint::PureS1', anchor: 'Dao.Core.Structure.CoveringAndGluing.WallTaint', roots: ['TaintRoot'], pol: '≡', rank: 0 },
+  '验': { sig: 'WallTaint::S2 (验 ⊭ 常)', anchor: 'Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad', roots: ['TaintRoot'], pol: '◇', rank: 0 },
+  '闻': { sig: 'WallTaint::U (闻不入理)', anchor: 'Dao.Core.Structure.CoveringAndGluing.WallTaint', roots: ['TaintRoot', 'LedgerRoot'], pol: '◇', rank: 0 },
+  '用': { sig: 'rankedExecPromotesToTotal', anchor: 'Dao.Core.Structure.CoveringAndGluing.rankedExecPromotesToTotal', roots: ['GoalRoot', 'TaintRoot'], pol: '▲', rank: 1 },
+  '运': { sig: 'StepMachine [Eff]', anchor: 'Dao.Core.Structure.CoveringAndGluing.StepMachine', roots: ['LedgerRoot', 'TaintRoot'], pol: '◇', rank: 0 },
   '循': { sig: 'StructuralRec / StepLoop', anchor: 'Wen4TraceSoundness.runGlyphSeqAppend', roots: ['GoalRoot', 'LedgerRoot'], pol: '⋈', rank: 0 },
   '临': { sig: 'CounterfactualPush (Snapshot)', anchor: 'Wen4TraceSoundness.linRollbackRestoresSnapshot', roots: ['GoalRoot'], pol: '⊕', rank: 0 },
   '退临': { sig: 'CounterfactualRollback (Exact)', anchor: 'Wen4TraceSoundness.linRollbackRestoresSnapshot', roots: ['GoalRoot'], pol: '≡', rank: 1 },
   '退': { sig: 'AppendOnlyRetire (NoFalseBot)', anchor: 'Wen4TraceSoundness.retireWitnessNoFalseContradiction', roots: ['LedgerRoot', 'CausalRoot'], pol: '≡', rank: 0 },
-  '探蕴': { sig: 'RefineWindow / GrowPrecondLeaf (AgreeWide ⊑ AgreeCoarse 分离裂对)', anchor: 'Dao.Core.Observation.wideningRefinesSeparates', roots: ['WindowRoot', 'EnvRoot'], pol: '▲', rank: 1 },
-  '裂蕴': { sig: 'FiberSplit (∃ u₁ u₂, p u₁ = p u₂ ∧ f u₁ ≠ f u₂)', anchor: 'Dao.Core.Observation.FiberSplit', roots: ['WindowRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
-  '闭蕴': { sig: 'Closed (∀ u₁ u₂, p u₁ = p u₂ -> f u₁ = f u₂)', anchor: 'Dao.Core.Observation.Closed', roots: ['WindowRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
+  '探蕴': { sig: 'RefineWindow / GrowPrecondLeaf (AgreeWide ⊑ AgreeCoarse 分离裂对)', anchor: 'Dao.Core.Kernel.Observation.wideningRefinesSeparates', roots: ['WindowRoot', 'EnvRoot'], pol: '▲', rank: 1 },
+  '裂蕴': { sig: 'FiberSplit (∃ u₁ u₂, p u₁ = p u₂ ∧ f u₁ ≠ f u₂)', anchor: 'Dao.Core.Kernel.Observation.FiberSplit', roots: ['WindowRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
+  '闭蕴': { sig: 'Closed (∀ u₁ u₂, p u₁ = p u₂ -> f u₁ = f u₂)', anchor: 'Dao.Core.Kernel.Observation.Closed', roots: ['WindowRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
   '算得': { sig: 'F3_BigRat_Simplex -> LCF_uCIC_Term', anchor: 'Dao.Core.OrderedScale', roots: ['ScaleRoot', 'GoalRoot'], pol: '▲', rank: 1 },
   '合证': { sig: 'And.intro : P -> Q -> P ∧ Q', anchor: 'Dao.Core.Product.intro', roots: ['GoalRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
-  '先': { sig: 'Prec a b (CausalPoset)', anchor: 'Dao.Core.CausalPosetAndFeedback.CausalEventNet', roots: ['CausalRoot', 'ScaleRoot'], pol: '⊕', rank: 0 },
-  '隔': { sig: 'Spacelike a b (¬Prec a b ∧ ¬Prec b a)', anchor: 'Dao.Core.CausalPosetAndFeedback.Spacelike', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
-  '互饲': { sig: 'IntGainFeedback (n₁·n₂ < d²) -> 一致先验上界', anchor: 'Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
-  '对易': { sig: '[A, B] = A·B - B·A (Q(√2, i))', anchor: 'Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting', roots: ['ClaimRoot', 'CausalRoot'], pol: '⚡', rank: 1 },
-  '扰测': { sig: 'Lüders(ρ, P_k) + BackActionWrite', anchor: 'Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
-  '换位': { sig: 'A′ Type-I Commutant / Bell 2√2', anchor: 'Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace', roots: ['WindowRoot', 'AtlasRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
-  '序守': { sig: 'SeqProd G^{1/2} Φ*(E_n) G^{1/2} ↓', anchor: 'Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 1 },
-  '溯复': { sig: 'Petz(ρ, N) Guard (No-Classical-Pinsker)', anchor: 'Dao.Analysis.QuantumExactSlice.petzDephase2Witness', roots: ['WindowRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
-  '开维': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
-  '立开维曰': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
-  '导': { sig: 'd : DiffRing R -> Dual (R[ε]/ε²)', anchor: 'Dao.Core.DifferentialRing.symDerivEqDualEval', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 0 },
-  '夹': { sig: 'RatInterval.mk lo hi (lo ≤ hi)', anchor: 'Dao.Analysis.RationalIntervalSlice.RatInterval', roots: ['ScaleRoot'], pol: '≡', rank: 1 },
-  '逼': { sig: 'adaptiveBracketCompare(lhs, rhs)', anchor: 'Dao.Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness', roots: ['ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
-  '指': { sig: 'ratExpInterval : RatInterval -> RatInterval', anchor: 'Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound', roots: ['ScaleRoot'], pol: '⊕', rank: 1 },
-  '取对': { sig: 'ratLogInterval (0 < lo) -> RatInterval', anchor: 'Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound', roots: ['ScaleRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
-  '归图': { sig: 'HostAnalysisBridge (Dao.Analysis.*)', anchor: 'Dao.Analysis.Dynamics.smoothStepDescent', roots: ['EnvRoot', 'TaintRoot'], pol: '◇', rank: 1 },
-  '所': { sig: 'ImAdj(f : X -> Y) -> I × 临 push', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
+  '先': { sig: 'Prec a b (CausalPoset)', anchor: 'Dao.Core.Structure.CausalPoset.CausalEventNet', roots: ['CausalRoot', 'ScaleRoot'], pol: '⊕', rank: 0 },
+  '隔': { sig: 'Spacelike a b (¬Prec a b ∧ ¬Prec b a)', anchor: 'Dao.Core.Structure.CausalPoset.Spacelike', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
+  '互饲': { sig: 'IntGainFeedback (n₁·n₂ < d²) -> 一致先验上界', anchor: 'Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
+  '对易': { sig: '[A, B] = A·B - B·A (Q(√2, i))', anchor: 'Dao.Analysis.Geometry.QuantumExactSlice.pauliXZNonCommuting', roots: ['ClaimRoot', 'CausalRoot'], pol: '⚡', rank: 1 },
+  '扰测': { sig: 'Lüders(ρ, P_k) + BackActionWrite', anchor: 'Dao.Analysis.Geometry.QuantumExactSlice.nonCommutingLudersDisturbs', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
+  '换位': { sig: 'A′ Type-I Commutant / Bell 2√2', anchor: 'Dao.Analysis.Geometry.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace', roots: ['WindowRoot', 'AtlasRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
+  '序守': { sig: 'SeqProd G^{1/2} Φ*(E_n) G^{1/2} ↓', anchor: 'Dao.Analysis.Geometry.QuantumExactSlice.seqProdFixedFaceWitness', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 1 },
+  '溯复': { sig: 'Petz(ρ, N) Guard (No-Classical-Pinsker)', anchor: 'Dao.Analysis.Geometry.QuantumExactSlice.petzDephase2Witness', roots: ['WindowRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
+  '开维': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Kernel.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
+  '立开维曰': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Kernel.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
+  '导': { sig: 'd : DiffRing R -> Dual (R[ε]/ε²)', anchor: 'Dao.Core.WenSemantics.DifferentialRing.symDerivEqDualEval', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 0 },
+  '夹': { sig: 'RatInterval.mk lo hi (lo ≤ hi)', anchor: 'Dao.Analysis.Probability.RationalInterval.RatInterval', roots: ['ScaleRoot'], pol: '≡', rank: 1 },
+  '逼': { sig: 'adaptiveBracketCompare(lhs, rhs)', anchor: 'Dao.Analysis.Probability.RationalInterval.intervalOverlapNotSepWitness', roots: ['ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
+  '指': { sig: 'ratExpInterval : RatInterval -> RatInterval', anchor: 'Dao.Analysis.Probability.RationalInterval.ratExpIntervalSound', roots: ['ScaleRoot'], pol: '⊕', rank: 1 },
+  '取对': { sig: 'ratLogInterval (0 < lo) -> RatInterval', anchor: 'Dao.Analysis.Probability.RationalInterval.ratLogIntervalSound', roots: ['ScaleRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
+  '归图': { sig: 'HostAnalysisBridge (Dao.Analysis.*)', anchor: 'Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent', roots: ['EnvRoot', 'TaintRoot'], pol: '◇', rank: 1 },
+  '所': { sig: 'ImAdj(f : X -> Y) -> I × 临 push', anchor: 'Dao.Core.Kernel.Observation', roots: ['EnvRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
   '者': { sig: 'ComprehendFiber {x // P x} -> I × 临 push', anchor: 'Dao.Core.Modal', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 1 },
-  '使': { sig: 'DoEffect(t := v) -> CausalRoot ⊗ WriteFootprint', anchor: 'Dao.Core.CausalPosetAndFeedback', roots: ['CausalRoot', 'GoalRoot'], pol: '⚡', rank: 1 },
+  '使': { sig: 'DoEffect(t := v) -> CausalRoot ⊗ WriteFootprint', anchor: 'Dao.Core.Structure.CausalPoset', roots: ['CausalRoot', 'GoalRoot'], pol: '⚡', rank: 1 },
   '令': { sig: 'LetBindANF(x := expr) -> I × 临 local', anchor: 'SeedMachineSoundness.FocusStack', roots: ['EnvRoot', 'CausalRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
   '以': { sig: 'MediateWith(介/器) -> CloseHorizon', anchor: 'Dao.Core.Product', roots: ['EnvRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
-  '于': { sig: 'CarrierAnchor(域/境) -> WriteFootprint', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot'], pol: '≡', rank: 1 },
+  '于': { sig: 'CarrierAnchor(域/境) -> WriteFootprint', anchor: 'Dao.Core.Kernel.Observation', roots: ['EnvRoot', 'WindowRoot'], pol: '≡', rank: 1 },
   '其': { sig: 'ResolveFocus(I × 临) -> UniqueTop | 缺', anchor: 'SeedMachineSoundness.FocusStack', roots: ['GoalRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
-  '喻': { sig: 'LaxFunctor(源 -> 靶, 契 ∩, 裂 ∪, 量容)', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
+  '喻': { sig: 'LaxFunctor(源 -> 靶, 契 ∩, 裂 ∪, 量容)', anchor: 'Dao.Core.Kernel.Observation', roots: ['EnvRoot', 'WindowRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
 });
 
 const RESERVED_KEYWORDS = Object.freeze([
@@ -1066,7 +1066,7 @@ function buildZoomSubtapeForCompound(stepIdx, glyph, def, env, preRoots, postRoo
       glyph: '域',
       role: '承载域相容核验',
       sig: CANON_05_OPS['域'].sig,
-      anchor: 'Dao.Core.CoproductAndCovering.PrecondFiber',
+      anchor: 'Dao.Core.Structure.CoveringAndGluing.PrecondFiber',
       pol: outcomeVerdict === '悖' ? '⚡' : '≡',
       root: 'EnvRoot',
       note: def.params.map((p) => `${p.name} ⊑ ${p.dom}`).join(' ∧ '),
@@ -1077,7 +1077,7 @@ function buildZoomSubtapeForCompound(stepIdx, glyph, def, env, preRoots, postRoo
       glyph: '境',
       role: '反单调细化闭蕴核验',
       sig: CANON_05_OPS['境'].sig,
-      anchor: 'Dao.Core.Observation',
+      anchor: 'Dao.Core.Kernel.Observation',
       pol: outcomeVerdict === '缺' ? '◇' : '▲',
       root: 'WindowRoot',
       note: `${def.refines ?? ''} ~> ${def.name} : ${def.extraCond ?? '闭蕴条件'}`,
@@ -2295,7 +2295,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
         signature: defSpec
           ? `${g} : (${defSpec.params.map((p) => `${p.name}:${p.dom}`).join(', ')}) [L${defSpec.rank}]`
           : (morphSpec ? `${g} : ${morphSpec.src} -> ${morphSpec.dst}` : (opSpec?.sig ?? '句读/符号锚定恒等态射 id')),
-        dao_anchor: opSpec?.anchor ?? (defSpec ? 'Dao.Core.CoproductAndCovering.PartialOp' : 'Wen4TraceSoundness.GlyphOp'),
+        dao_anchor: opSpec?.anchor ?? (defSpec ? 'Dao.Core.Structure.CoveringAndGluing.PartialOp' : 'Wen4TraceSoundness.GlyphOp'),
         layer: defSpec ? `L${defSpec.rank}` : 'L0',
       },
       info_polarity: polarity,
@@ -2383,8 +2383,8 @@ export function evaluateDeterministicWen4(source, options = {}) {
         else if (p.startsWith('验于')) bStub = p.slice(2).replace(/。$/u, '').trim();
       });
       const hostInfo = bStub.includes('指数') || bStub.includes('区间') || bStub.includes('散度')
-        ? { module: 'Dao.Analysis.RationalIntervalSlice', theorem: 'Dao.Analysis.RationalIntervalSlice.ratExpPtSound' }
-        : { module: 'Dao.Analysis.Dynamics', theorem: 'Dao.Analysis.Dynamics.smoothStepDescent' };
+        ? { module: 'Dao.Analysis.Probability.RationalInterval', theorem: 'Dao.Analysis.Probability.RationalInterval.ratExpPtSound' }
+        : { module: 'Dao.Analysis.Dynamics.DescentAndInvariance', theorem: 'Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent' };
       if (bName && bStub) {
         guituBridges.push({ name: bName, stub: bStub, host_module: hostInfo.module, host_theorem: hostInfo.theorem });
       }
@@ -3071,7 +3071,7 @@ export function evaluateDriftEscalationLadder({
       ok: true,
       stage: 'USE_CACHED',
       stage_zh: '用字直读',
-      lean_anchor: 'Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
+      lean_anchor: 'Dao.Core.Extensions.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
       compiled_lookup_cost: 1,
       decompressed_eval_cost: decompressedEvalCost,
       drifted_slices: [],
@@ -3105,7 +3105,7 @@ export function evaluateDriftEscalationLadder({
       ok: true,
       stage: 'DECOMPRESS_LOCALIZED',
       stage_zh: '解字定漂',
-      lean_anchor: 'Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction',
+      lean_anchor: 'Dao.Core.Extensions.AttentionAndCompression.decompressionRestoresLostDistinction',
       compiled_lookup_cost: 1,
       decompressed_eval_cost: decompressedEvalCost,
       drifted_slices: drifted,
@@ -3133,7 +3133,7 @@ export function evaluateDriftEscalationLadder({
     ok: true,
     stage: 'ESCALATE_ENDOGENOUS_GENESIS',
     stage_zh: '全切面失效→内生开维',
-    lean_anchor: 'Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis',
+    lean_anchor: 'Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis',
     compiled_lookup_cost: 1,
     decompressed_eval_cost: decompressedEvalCost,
     drifted_slices: [],
@@ -3500,29 +3500,29 @@ export function evaluateIntersubjectiveMirror({
   if (gluingStatus === 'obstructed') {
     regime = 'COVER_HOLONOMY_OBSTRUCTED';
     regimeZh = '覆图环戾阻断互镜';
-    leanAnchor = 'Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue';
+    leanAnchor = 'Dao.Core.Structure.CoveringAndGluing.coverTwistHolonomyRefutesGlue';
     tailClause = '覆验环戾。';
   } else if (list.length < 2) {
     // One view agrees with itself trivially: not coerced uniformity, and not a joint mirror.
     regime = 'SINGLE_AGENT_NO_COMPARISON';
     regimeZh = '单主体无互镜可比';
-    leanAnchor = remainingBlind.length === 0 ? '' : 'Dao.Core.Observation.agreeRefutesClosedCert';
+    leanAnchor = remainingBlind.length === 0 ? '' : 'Dao.Core.Kernel.Observation.agreeRefutesClosedCert';
     tailClause = remainingBlind.length === 0 ? '单主体无互镜可比，独观无盲。' : '单主体无互镜可比，独观仍缺。';
   } else if (remainingBlind.length === 0) {
     regime = 'JOINT_MIRROR_RESTORED';
     regimeZh = '异质互镜照亮底座';
-    leanAnchor = 'Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase';
+    leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase';
     strictLift = allSoloBlind;
     tailClause = '互镜无盲，覆验环贯。';
   } else if (distinctViews.size === 1) {
     regime = 'COERCIVE_UNIFORMITY_BLIND';
     regimeZh = '强迫齐同致盲';
-    leanAnchor = 'Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice';
+    leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice';
     tailClause = '强迫齐同致盲，互镜仍缺。';
   } else {
     regime = 'ISOLATED_SILOS_BLIND';
     regimeZh = '私域孤立漏失底座';
-    leanAnchor = 'Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase';
+    leanAnchor = 'Dao.Core.Extensions.IntersubjectiveField.isolatedSilosFailSharedBase';
     tailClause = '私域孤立，互镜仍缺。';
   }
 
@@ -3684,7 +3684,7 @@ function findOrderReversalInfo(compoundSpec, word, glyphs) {
           axis_id: ax.id,
           axis_zh: ax.zh,
           note: cp.note ?? ax.structural_rule,
-          lean_theorems: ax.lean_theorems ?? ['Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap'],
+          lean_theorems: ax.lean_theorems ?? ['Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap'],
         };
       }
     }
@@ -3697,7 +3697,7 @@ function findOrderReversalInfo(compoundSpec, word, glyphs) {
       axis_id: revEx.asymmetry_axis ?? null,
       axis_zh: axes.find((a) => a.id === revEx.asymmetry_axis)?.zh ?? null,
       note: `语序反转对照「${revWord}」(${revEx.mechanism})：${revEx.structural_reading ?? ''}`,
-      lean_theorems: ['Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap'],
+      lean_theorems: ['Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap'],
     };
   }
   return null;
@@ -4288,7 +4288,7 @@ export function createWen4WorkbenchController({
             'div',
             { class: 'w4-tree-node is-que' },
             '【漂移三阶梯 · 阶段三 ESCALATE_ENDOGENOUS_GENESIS】全切面失效 → 触发立开维曰 (endogenousSigmaGenesis)\n' +
-              'Lean 锚点: Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis · Dao.Core.Openness.endogenousSigmaGenesis',
+              'Lean 锚点: Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis · Dao.Core.Kernel.Openness.endogenousSigmaGenesis',
           ),
         );
       } else if (zs?.has_subtape && ['悖', '缺', '逾'].includes(tr.delta_phi?.verdict)) {
@@ -4298,7 +4298,7 @@ export function createWen4WorkbenchController({
             'div',
             { class: 'w4-tree-node is-bei' },
             '【漂移三阶梯 · 阶段二 DECOMPRESS_LOCALIZED】折叠缓存遇到裂口 → 先「解字」展开 ZoomSpan 复算既有一切切面（非盲开维）\n' +
-              'Lean 锚点: Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction',
+              'Lean 锚点: Dao.Core.Extensions.AttentionAndCompression.decompressionRestoresLostDistinction',
           ),
         );
       } else {
@@ -4307,7 +4307,7 @@ export function createWen4WorkbenchController({
             doc,
             'div',
             { class: 'w4-kv-row' },
-            '【漂移三阶梯 · 阶段一 USE_CACHED】用字直读 · 单位查找代价=1 < 在线复算代价 · Lean: Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
+            '【漂移三阶梯 · 阶段一 USE_CACHED】用字直读 · 单位查找代价=1 < 在线复算代价 · Lean: Dao.Core.Extensions.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
           ),
         );
       }

@@ -89,7 +89,7 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
     ),
     SeedCheckSpec(
         name="nanoda_second_checker",
-        description="Run live independent lean4export + nanoda_bin check on Dao.Core.Continuation",
+        description="Run live independent lean4export + nanoda_bin check on Dao.Core.Kernel.Continuation",
         optional=True,
     ),
 )
@@ -203,14 +203,14 @@ def _run_nanoda_second_checker_check(repo_root: Path) -> dict[str, Any]:
         }
     try:
         receipt = second_checker.run_second_checker(
-            "Dao.Core.Continuation",
+            "Dao.Core.Kernel.Continuation",
             repo_root=repo_root,
             permitted_axioms=(),
         )
         ver = second_checker.verify_second_checker_receipt(
             receipt,
             repo_root=repo_root,
-            expected_target="Dao.Core.Continuation",
+            expected_target="Dao.Core.Kernel.Continuation",
             require_zero_axioms=True,
         )
     except Exception as exc:  # noqa: BLE001
@@ -235,7 +235,7 @@ def _run_nanoda_second_checker_check(repo_root: Path) -> dict[str, Any]:
             ),
         }
     summary = (
-        f"nanoda_bin verified Dao.Core.Continuation "
+        f"nanoda_bin verified Dao.Core.Kernel.Continuation "
         f"({ver.checked_declarations_count} decls, axioms={list(ver.axioms_observed)}, "
         f"sorry={ver.sorry_count})"
     )
@@ -342,9 +342,9 @@ def _run_verdict_kernel_parity_check(repo_root: Path) -> dict[str, Any]:
         return base
 
     olean_exists = (
-        repo_root / "formal" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "VerifiedVerdictWasm.olean"
+        repo_root / "formal" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "Runtime" / "VerdictWasmModule.olean"
     ).is_file() or (
-        repo_root / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "VerifiedVerdictWasm.olean"
+        repo_root / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean" / "Dao" / "Alignment" / "Runtime" / "VerdictWasmModule.olean"
     ).is_file()
     dist_wasm_exists = (repo_root / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm").is_file()
     if not olean_exists and not dist_wasm_exists:

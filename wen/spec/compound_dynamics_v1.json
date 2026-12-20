@@ -72,9 +72,9 @@
       "formula_essence": "Slice(H, M) := { x | H(x) ∧ M(x) }，有序化为 HeadedPair(baseSlice, head=H, modifier=M)",
       "mathematical_essence": "两个谓词纤维做有向交集缩并（Narrowing），在保留中心语承载域的前提下，利用修饰约束把纤维半径压窄至目标子集；交换中心语与修饰语立即改变基域。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.narrowingAndSpanningDuality",
-        "Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates",
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"
+        "Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality",
+        "Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates",
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"
       ],
       "structural_risk": "若交集过窄或二域正交空交，则落入「白马非马」式类别撕裂或空洞过拟合；修饰语若与核心域无关，易形成伪限定。",
       "canonical_examples": ["微子", "大子", "白马", "牛奶", "奶牛", "齐同"]
@@ -86,9 +86,9 @@
       "formula_essence": "p_1(x) = p_1(y) ∧ p_2(x) = p_2(y) ⟹ x = y（各通道单独有非平凡纤维，联立核交集退化为对角线 Δ）",
       "mathematical_essence": "选取语义域相近但各自携带不同区分纤维（声韵或古义分支不同）的两枚单字并置，使其共同原像交集唯一锁定目标概念，消除单字同音/多义在移境下的碰撞。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates",
-        "Dao.Core.CompoundDynamics.binaryMinimalityWitness",
-        "Dao.Core.CompoundDynamics.monadicShiftCollision"
+        "Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates",
+        "Dao.Core.Extensions.CompoundDynamics.binaryMinimalityWitness",
+        "Dao.Core.Extensions.CompoundDynamics.monadicShiftCollision"
       ],
       "structural_risk": "若两字在所有可测维度上纤维完全同退（冗余而不增加任何分辨度），则退化为纯粹修辞重复而非消歧护框。",
       "canonical_examples": ["思想", "道路", "朋友", "法则"]
@@ -100,7 +100,7 @@
       "formula_essence": "Span(P, Q) := { x | P(x) ∨ Q(x) }，在 P, Q 各自存在不被对方覆盖的见证时严格大过任一单极",
       "mathematical_essence": "把一对反义或对偶极点并置（而非交集），以二极的析取包络张成一个原本单极词无法表达的抽象度量维度或连续谱轴。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.narrowingAndSpanningDuality"
+        "Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality"
       ],
       "structural_risk": "若误把「两极并置」当逻辑合取 P ∧ Q 处理，会直接推出假矛盾 ⊥，彻底看不懂汉语抽象名词的生成方式。",
       "canonical_examples": ["大小", "表里", "上下", "多少", "长短"]
@@ -112,8 +112,8 @@
       "formula_essence": "conjugateStep(phase=false, r+1) -> (true, r) -> (false, r+1) ∈ Gfp(guardBoxOp)，单极 monopolarStep 必有限步归 0",
       "mathematical_essence": "由一对反向但非单纯逻辑否定的正性操作相位（呼与吸、代与谢、生与生）交替互补构成闭环演化，使系统在 Gfp 存续带内持久不枯竭。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
-        "Dao.Core.CompoundDynamics.negationDoesNotSpawnConjugate"
+        "Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
+        "Dao.Core.Extensions.CompoundDynamics.negationDoesNotSpawnConjugate"
       ],
       "structural_risk": "构造性逻辑否定 ¬P 自身产生不出反向补给见证；把共轭双相误简化为单向消耗或静态「非」会掩盖系统耗竭死局。",
       "canonical_examples": ["呼吸", "代谢", "往复", "收放", "生生"]
@@ -125,8 +125,8 @@
       "formula_essence": "O.obs(s_A) = O.obs(s_B) ∧ live(s_A) ∧ ¬live(s_B) ⟹ OpenDimExtension(endogenousSigmaGenesis)",
       "mathematical_essence": "当两种本应水火不容的张力在同一个粗观察窗口下被强行压成同一表象（如既刺穿又护持、既危又机），其存活裂蕴逼出一次内生 Σ-坐标扩张，在更高维显式分清两极而无损其余稳态。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis",
-        "Dao.Core.CompoundDynamics.conflictAxisWitness"
+        "Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis",
+        "Dao.Core.Extensions.CompoundDynamics.conflictAxisWitness"
       ],
       "structural_risk": "若拒绝开新维而只在原粗糙窗口内硬塞，必导致决策系统在双极之间震荡或伪报「悖」。",
       "canonical_examples": ["矛盾", "危机", "规矩", "虚实", "利弊"]
@@ -138,8 +138,8 @@
       "formula_essence": "(noisyPrimary s, domainFrame s) -> framedDecode = some s，在 exactPrimary 完好时 domainFrame 冗余，而在主槽混叠下与粗糙域框联合精确恢复",
       "mathematical_essence": "复合词中一字承担主指称（主位），另一字仅提供更粗糙的语义域框（单独看无法细分异项，但在主位遭遇同音/噪声混叠时联合无损消歧）。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery",
-        "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"
+        "Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery",
+        "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"
       ],
       "structural_risk": "长期高频使用后护伴字可能发生语义漂白（bias/bleaching），若学习者仍按字面均等拆解即发生误读。",
       "canonical_examples": ["国家", "窗户", "忘记", "动静", "干净"]
@@ -151,8 +151,8 @@
       "formula_essence": "HeadedPair(processAttractor | interventionEmergence) 经 CompositeSeal 凝结为便携式复合算子/载体",
       "mathematical_essence": "把一条有向过程流（动作→受事、干预→涌现结果、观测→反作用）沿着不可交换方向复合后再封箱为单一词元，使其可直接参与高阶句法或推演拼接。",
       "lean_anchors": [
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
-        "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"
       ],
       "structural_risk": "封箱（CompositeSeal）后虽便携，却会在内部演化漂移时对外呈现虚伪均一表象，必须保留显式展开窗口（unseal）。",
       "canonical_examples": ["裂蕴", "探蕴", "环贯", "环戾", "扰测", "溯复", "序守"]
@@ -165,7 +165,7 @@
       "mathematical_essence": "部分双音节词仅在声韵或历史演替层面占满双音节可移植壳体，其内部两字并不构成有效算子组合：包括外语音译（沙发/逻辑）、单语素连绵词（蝴蝶/徘徊）与彻底漂白转义词（东西/牺牲）。",
       "lean_anchors": [],
       "boundary_warnings": [
-        "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"
+        "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"
       ],
       "structural_risk": "强制把非组合词当成「沙+发」「东+西」来算语义，属于典型的过度拟合与伪科学附会，违反 AGENTS.md 规则 2。",
       "canonical_examples": ["沙发", "蝴蝶", "东西", "牺牲"]
@@ -175,10 +175,10 @@
     {
       "id": "base_slice",
       "zh": "基域—切面非对称轴（谁为基座，谁为切片）",
-      "lean_constructor": "Dao.Core.CompoundDynamics.AsymmetryKind.baseSlice",
+      "lean_constructor": "Dao.Core.Extensions.CompoundDynamics.AsymmetryKind.baseSlice",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
-        "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"
       ],
       "structural_rule": "在偏正或领属切分中，后字通常定出载体基域（head），前字施以纤维切片（modifier）；AB 与 BA 落入完全不同的载体基域。",
       "contrast_pairs": [
@@ -191,10 +191,10 @@
     {
       "id": "process_attractor",
       "zh": "过程—吸引子非对称轴（起势流变 vs 终态结果）",
-      "lean_constructor": "Dao.Core.CompoundDynamics.AsymmetryKind.processAttractor",
+      "lean_constructor": "Dao.Core.Extensions.CompoundDynamics.AsymmetryKind.processAttractor",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
-        "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"
       ],
       "structural_rule": "由起始动势指向产出吸引子的序列方向不可逆转；调换字序会把「主动产生/生产路径」翻转为「结果涌现/已达状态」。",
       "contrast_pairs": [
@@ -205,10 +205,10 @@
     {
       "id": "intervention_emergence",
       "zh": "干预—涌现非对称轴（施为操作 vs 建制/属性载体）",
-      "lean_constructor": "Dao.Core.CompoundDynamics.AsymmetryKind.interventionEmergence",
+      "lean_constructor": "Dao.Core.Extensions.CompoundDynamics.AsymmetryKind.interventionEmergence",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
-        "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"
       ],
       "structural_rule": "区分「主动施予/向外敞开（intervention）」与「既有实存/状态涌现（emergence）」。",
       "contrast_pairs": [
@@ -221,7 +221,7 @@
       "zh": "近对称共现对照（无向积的盲区边界）",
       "lean_constructor": null,
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"
+        "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"
       ],
       "structural_rule": "任何满足 sym x y = sym y x 的可交换汇总必然抹平有序对 (a, b) 与 (b, a)；仅当两成分在目标观察窗下确属对称并列且不敏感于先后角色时，才能近似视作对称。",
       "contrast_pairs": [
@@ -236,11 +236,11 @@
       "zh_title": "体检一：单字为什么在移境中失明，而双字恰好是最小可移植「子」（n = 2）",
       "gap_revealed": "此前形式核虽有单一观察窗 Observation 与尺度单元 ScaleUnit，却未从信息论层面回答「为什么单通道标签无法支撑跨语境稳定称名，而双元正交组合是最小完整解」。",
       "formal_correction": "证明任何带非平凡纤维的单通道有损编码在跨语境读出时必发生碰撞，且拒绝一切封闭证书；当且仅当配对两个正交纤维通道使核交集退化为对角线时，方可在 4 态载体上实现最小无损恢复。",
-      "lean_module": "Dao.Core.CompoundDynamics",
+      "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.monadicShiftCollision",
-        "Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates",
-        "Dao.Core.CompoundDynamics.binaryMinimalityWitness"
+        "Dao.Core.Extensions.CompoundDynamics.monadicShiftCollision",
+        "Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates",
+        "Dao.Core.Extensions.CompoundDynamics.binaryMinimalityWitness"
       ],
       "pillar_tags": ["P1 obstruction", "P1 construction"],
       "ontology_impact": "为 ONTOLOGY-100 中「单字如敞算子 vs L1 复合概念如微子/大子/闭蕴成子」补上零公理极小性定理。"
@@ -250,12 +250,12 @@
       "zh_title": "体检二：对称积「合」看不见 AB ≠ BA，必须引入非交换有向纤维复合",
       "gap_revealed": "L0 原子「合」刻画的是交换有限积 X × Y；若仅用「合」表达复合词，牛奶/奶牛、工人/人工、生产/产生在代数上会被压成同一等价类。",
       "formal_correction": "证明一切满足交换律 sym x y = sym y x 的汇总都会盲化序对调换；同时赋予 AsymmetryKind 三轴两两不等价的操作语义 evalHeadedAxis，在三条轴上严格分离 (false, true) 与 (true, false)。",
-      "lean_module": "Dao.Core.CompoundDynamics",
+      "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder",
-        "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
-        "Dao.Core.CompoundDynamics.AsymmetryKind",
-        "Dao.Core.CompoundDynamics.HeadedPair"
+        "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder",
+        "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
+        "Dao.Core.Extensions.CompoundDynamics.AsymmetryKind",
+        "Dao.Core.Extensions.CompoundDynamics.HeadedPair"
       ],
       "pillar_tags": ["P1 obstruction", "P3 construction"],
       "ontology_impact": "严格区分对称并行「合」与有向串行「而」/有向复合「HeadedPair」，严禁在词法与概念分析中用无序交集偷换有向限定。"
@@ -265,11 +265,11 @@
       "zh_title": "体检三：张成维度靠析取「∨」而非交集「∧」，活循环靠正性共轭而非逻辑「非」",
       "gap_revealed": "早期形式讨论过度聚焦交集缩并（Narrowing），忽略了汉语大量双字词（大小、表里、呼吸）靠「两极并置张成大载体」与「共轭双相交替维持 Gfp 存续」，且构造性否定 ¬P 自身产生不出回流步骤。",
       "formal_correction": "证成缩并 ∧ 与张成 ∨ 的严格对偶大小分离定理；并证明单极损耗步在有限步必耗竭归零，唯共轭双相交替守住 Gfp 存续带，且单纯构造否定无法生成对偶正性见证。",
-      "lean_module": "Dao.Core.CompoundDynamics",
+      "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.narrowingAndSpanningDuality",
-        "Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
-        "Dao.Core.CompoundDynamics.negationDoesNotSpawnConjugate"
+        "Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality",
+        "Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
+        "Dao.Core.Extensions.CompoundDynamics.negationDoesNotSpawnConjugate"
       ],
       "pillar_tags": ["P4 construction", "P2 construction"],
       "ontology_impact": "把「和而不同 / 生生」从哲学修辞落到共轭双相 Gfp 不动点，划清「构造性否定 ¬」与「正性对偶极」的界线。"
@@ -278,12 +278,12 @@
       "finding_id": "RST-04",
       "zh_title": "体检四：「矛盾/危机」不是逻辑死路 ⊥，而是冲突重投影逼出的新坐标轴",
       "gap_revealed": "若在粗糙窗里遇到既正又反的双极冲突，朴素逻辑只能报「悖 (⊥)」并停机，无法解释自然语言为何能把「矛盾」「危机」凝结成稳定的高阶抽象名词。",
-      "formal_correction": "通过 Dao.Core.Openness.endogenousSigmaGenesis 证明：只要双极冲突在粗窗同表象下撕裂了存活谓词，即可无伤未涉状态地内生抬升出一条全新正交坐标轴（OpenDimExtension）。",
-      "lean_module": "Dao.Core.CompoundDynamics",
+      "formal_correction": "通过 Dao.Core.Kernel.Openness.endogenousSigmaGenesis 证明：只要双极冲突在粗窗同表象下撕裂了存活谓词，即可无伤未涉状态地内生抬升出一条全新正交坐标轴（OpenDimExtension）。",
+      "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis",
-        "Dao.Core.CompoundDynamics.conflictAxisWitness",
-        "Dao.Core.CompoundDynamics.ConflictReprojection"
+        "Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis",
+        "Dao.Core.Extensions.CompoundDynamics.conflictAxisWitness",
+        "Dao.Core.Extensions.CompoundDynamics.ConflictReprojection"
       ],
       "pillar_tags": ["P4 construction"],
       "ontology_impact": "打通「裂蕴缺」向「L1 升维蜕壳」的构造性通路：冲突名词本身就是一次内生升维的遗迹。"
@@ -293,11 +293,11 @@
       "zh_title": "体检五：复合封装成黑箱会掩盖内部暗耗，而冗余护伴恰好能对抗单槽损毁",
       "gap_revealed": "在 ONTOLOGY-100 §1.3 单字正典与 L1 双字概念（同蕴/闭蕴/裂蕴/微子/大子/环贯/环戾/齐同）之间，以及 mirror/ 面对模糊复合词时，存在封装盲区与冗余容错两面张力。",
       "formal_correction": "一边证明不透明商封装 CompositeSeal 会在内部健康度漂移时致盲下游封闭证书且任何 unpack 都无法无损还原（必须改用未封箱窗口）；另一边证明更粗糙的非对称伴生域框 domainFrame 虽不能独立区分全部状态，却能在主信道发生混叠时与 noisyPrimary 联合无损恢复。",
-      "lean_module": "Dao.Core.CompoundDynamics",
+      "lean_module": "Dao.Core.Extensions.CompoundDynamics",
       "lean_theorems": [
-        "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift",
-        "Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery",
-        "Dao.Core.CompoundDynamics.CompositeSeal"
+        "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift",
+        "Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery",
+        "Dao.Core.Extensions.CompoundDynamics.CompositeSeal"
       ],
       "pillar_tags": ["P1 obstruction", "P2 construction"],
       "ontology_impact": "解释为何 L0 核心必须坚持无碰撞单字正典以防封装致盲，而 L1/日常表述又需双字「子」便携迁移，并指导 mirror/ 仅作只读结构提示。"
@@ -313,7 +313,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.narrowingAndSpanningDuality", "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality", "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "以尺度界定「微」切分泛用「子」，指向底层可相合之极小闭蕴算子单元（ONTOLOGY-100 L1 核心双字子）。"
     },
     {
@@ -325,7 +325,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.narrowingAndSpanningDuality", "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality", "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "以涌现尺度「大」修饰「子」，指代由微子沿 P1-P4 相合涌现且内生「临/名」的高阶自相似尺度单元。"
     },
     {
@@ -337,7 +337,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap", "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap", "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"],
       "structural_reading": "基域在「奶」（乳液类），「牛」为其来源限定切片；与「奶牛」成最典型 AB ≠ BA 对照。"
     },
     {
@@ -349,7 +349,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap", "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap", "Dao.Core.Extensions.CompoundDynamics.symmetricProductBlindToOrder"],
       "structural_reading": "基域在「牛」（动物载体），「奶」为其功能用途切片；调换字序即切换底层载体空间。"
     },
     {
@@ -361,7 +361,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为「蜂」，「蜜」表其采酿产出功能，属产蜜之虫。"
     },
     {
@@ -373,7 +373,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为「蜜」，「蜂」表其制造源头，属蜂酿之蜜。"
     },
     {
@@ -385,7 +385,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": false,
       "residual_kind": "bleached_lexicalization",
-      "lean_anchors": ["Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "【历史漂白/词化分化】古义「旧事/故典」，现代已固化漂白为虚构或过往「叙事（story）」；与「事故」之「突发意外」因共时高度词化漂移而无法仅靠字面组合推导。"
     },
     {
@@ -397,7 +397,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": false,
       "residual_kind": "bleached_lexicalization",
-      "lean_anchors": ["Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "【历史漂白/词化分化】古义「事由/变故」，现代高度固化专指「意外故障/灾祸（accident）」；与「故事」构成字序分化但共时已不可线性拆解之词化对照。"
     },
     {
@@ -409,7 +409,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "以「生」发过程驱动「产」出结果，侧重持续组织制造过程（Process）。"
     },
     {
@@ -421,7 +421,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "从「产」出条件涌现出新生「生」态结果，侧重状态吸引子到达（Attractor）。"
     },
     {
@@ -433,7 +433,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为主体「人」，以作「工」能力切分，指劳作之人。"
     },
     {
@@ -445,7 +445,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为「工」（作工/工程），以「人」切分，指人为制造或人力劳动（与「工人」成 baseSlice 字序反转）。"
     },
     {
@@ -457,7 +457,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为「学」（学问），以分「科」切分，指分门实证之学问体系。"
     },
     {
@@ -469,7 +469,7 @@
       "domain_register": "everyday_ab_ba",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "基域为「科」（分科门类），以「学」切分，指知识建制切分出的门科分支。"
     },
     {
@@ -481,7 +481,7 @@
       "domain_register": "general_cognitive",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates", "Dao.Core.CompoundDynamics.binaryMinimalityWitness"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates", "Dao.Core.Extensions.CompoundDynamics.binaryMinimalityWitness"],
       "structural_reading": "「思」（细虑推理）与「想」（心像表征）双通道核交集，隔离单字多义并在移境中稳住「系统性观念」指称。"
     },
     {
@@ -493,7 +493,7 @@
       "domain_register": "general_spatial",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates"],
       "structural_reading": "抽象走向「道」（辶+首）与足履实地「路」（⻊+各）交叉锁定具身路径实体，避开单字「道」的极度重载。"
     },
     {
@@ -505,7 +505,7 @@
       "domain_register": "polar_abstract",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.narrowingAndSpanningDuality"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality"],
       "structural_reading": "以「大 ∨ 小」两极并置张成抽象「尺幅/规模维度」，严禁错读作「既大且小」之逻辑合取。"
     },
     {
@@ -517,7 +517,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.narrowingAndSpanningDuality"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality"],
       "structural_reading": "取观察窗像域「表」与底空间「里」双极张成同一件「衣」的跨界面全谱（ONTOLOGY-100 核心极性对）。"
     },
     {
@@ -529,7 +529,7 @@
       "domain_register": "polar_cycle",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
       "structural_reading": "吐气「呼」与纳气「吸」构成共轭双相周期，各自单独运作必有限步衰竭，互为逆相则入 Gfp 存续带。"
     },
     {
@@ -541,7 +541,7 @@
       "domain_register": "polar_cycle",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
       "structural_reading": "新「代」接替与旧质退「谢」构成耦合更新环，正性互补维系活「子」非平衡稳态。"
     },
     {
@@ -553,7 +553,7 @@
       "domain_register": "theway_normative_horizon",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles"],
       "structural_reading": "叠字自迭代生发（《易》/ THEWAY.md 公开立场之生生）；作为动力学结构呈现持续复生不竭之形态，但其规范选择仍守「独 ⊭」。"
     },
     {
@@ -565,7 +565,7 @@
       "domain_register": "polar_conflict",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis", "Dao.Core.CompoundDynamics.conflictAxisWitness"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis", "Dao.Core.Extensions.CompoundDynamics.conflictAxisWitness"],
       "structural_reading": "极端进攻「矛」与极端防卫「盾」同入粗糙陈述窗而撕裂自洽，重投影生出「逻辑自洽检验/对抗张力」新坐标轴。"
     },
     {
@@ -577,7 +577,7 @@
       "domain_register": "polar_conflict",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis"],
       "structural_reading": "迫近崩解之「危」与危险触发之临界「机」（枢机/临界点，非俗语所谓“机会”）同点相撞，逼出「风险分叉与紧要关头」新评估维度。"
     },
     {
@@ -589,7 +589,7 @@
       "domain_register": "asymmetric_companion",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery", "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery", "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "现代语义聚焦「国」，「家」作为护伴位提供双音节稳定外壳与单槽损毁抗干扰护栏。"
     },
     {
@@ -601,7 +601,7 @@
       "domain_register": "asymmetric_companion",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery"],
       "structural_reading": "语义指向透光「窗」，偏旁同源之「户」在历史演化中退居护伴位置以稳固名词壳体。"
     },
     {
@@ -613,7 +613,7 @@
       "domain_register": "asymmetric_companion",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.asymmetricCompanionPreservesRecovery"],
       "structural_reading": "典型偏义复词：主指「忘」，「记」仅存域定位与声学伴随余量（把记忆通道定位到「忘」上）。"
     },
     {
@@ -625,7 +625,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates", "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.binaryKernelIntersectionSeparates", "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "以「同」（等价核）修饰切分原像纤维「蕴」，指向共享同一表象读数之微观原像等价类 p⁻¹(b)。"
     },
     {
@@ -637,7 +637,7 @@
       "domain_register": "wen4_l1_canon",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.narrowingAndSpanningDuality"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.narrowingAndSpanningDuality"],
       "structural_reading": "以「闭」（演化下闭合不漏）限定修饰原像纤维「蕴」（Modal.Closed / ONTOLOGY-100 核心稳态判准）。"
     },
     {
@@ -649,7 +649,7 @@
       "domain_register": "wen4_l1_canon",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis", "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.conflictReprojectionSpawnsAxis", "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "同一表象下原像命运分裂（FiberSplit / 「喻」算子失真账本之核心诊断项）。"
     },
     {
@@ -661,7 +661,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "主动展开粗糙表象背后的隐藏原像纤维以拆封黑箱盲区（unseal 探针操作）。"
     },
     {
@@ -673,7 +673,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "P3 覆盖图册沿闭合回路平行传输零扭曲合龙（全局截面存在，CoverGlued）。"
     },
     {
@@ -685,7 +685,7 @@
       "domain_register": "wen4_l1_canon",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "P3 覆盖回路局域可过而全局绕一圈出现莫比乌斯反相扭结（非平凡和乐障碍，落入「悖」）。"
     },
     {
@@ -697,7 +697,7 @@
       "domain_register": "ontology_l1",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.monadicShiftCollision", "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.monadicShiftCollision", "Dao.Core.Extensions.CompoundDynamics.blackBoxSealBlindsInternalDrift"],
       "structural_reading": "以强行拉平「齐」抹杀异质纤维之病理单调同化态（ONTOLOGY-100 中与多声部「和」严格对立）。"
     },
     {
@@ -709,7 +709,7 @@
       "domain_register": "wen4_wave2_f6",
       "is_compositional": true,
       "residual_kind": null,
-      "lean_anchors": ["Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap"],
+      "lean_anchors": ["Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap"],
       "structural_reading": "Wen 4.0 L0PP-02（F6 量子算子）：凡非对易观测「测」必伴随强制反作用「扰」（mandatory_back_action_footprint=true）。"
     },
     {

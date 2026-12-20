@@ -1,6 +1,6 @@
 //! Contract `(C3)`: Prior Handshake, 1D Bandwidth Lower Bound, High-d Focusing & Symmetry Gate.
 //!
-//! Mirrors `Dao.Core.OperatorGenesis` (§3) and `exp_e2_multiagent_focusing.py`:
+//! Mirrors `Dao.Core.Communication.OperatorGenesis` (§3) and `exp_e2_multiagent_focusing.py`:
 //! - Prior handshake (`Prior₀` hash exchange) before any coordination token stream.
 //! - Serial capacity lower bound (`serialTranscriptPigeonholeSplit`): refuses complete sync claims
 //!   whenever `vocab_size ^ turns < required_classes` (`u128` exact checked math) or degenerate

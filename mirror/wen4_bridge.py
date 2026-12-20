@@ -36,9 +36,9 @@ Exact Verification Scope (no overclaiming):
     `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, abstention flags, and
     `WriteGraph` cuts, rejecting spoofed verdicts and recomputed digests.
   - Lock A checks the runtime `WireNodeCert` (`checkCutMask` / `checkTaintPath`) predicates
-    matching `formal/Dao/Alignment/Refinement.lean` (`<= 64` nodes); however, a formal
+    matching `formal/Dao/Alignment/Runtime/AuditGuard.lean` (`<= 64` nodes); however, a formal
     machine-checked Rust-to-Lean refinement proof connecting the compiled WASM binary to
-    `formal/Dao/Alignment/Refinement.lean` remains an explicit open item and is NOT claimed.
+    `formal/Dao/Alignment/Runtime/AuditGuard.lean` remains an explicit open item and is NOT claimed.
 
 Clean-checkout Dual-WASM bootstrap (builds gitignored `daoli_seed_wasm.wasm` and
 `daoli_verdict_wasm.wasm` once):
@@ -1839,7 +1839,7 @@ def certify_mirror_proposal_via_wen4(
     Passes ONLY extracted raw footprints and raw untrusted S2 proposals (`proposals`) into
     live dual-WASM (`daoli_verdict_wasm` + `daoli_seed_wasm`) — never Python's precomputed
     `recommended_status` or `OPEN_LOCUS_ABSTAIN` decisions. Formal runtime-to-Lean refinement
-    proof (`Refinement.lean` `WireNodeCert`) remains an explicit open item.
+    proof (`AuditGuard.lean` `WireNodeCert`) remains an explicit open item.
     """
     audit: SketchAuditReport = verify_sketch_proposals(
         draft_response,

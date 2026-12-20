@@ -862,8 +862,8 @@ mod tests {
                     precond: PrecondHeader::top(),
                     stratum: None,
                     ty: Term::prop(),
-                    host_module: String::from("Dao.Analysis.Dynamics"),
-                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    host_module: String::from("Dao.Analysis.Dynamics.DescentAndInvariance"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
                     axiom_profile: String::from("mathlib_classical_standard"),
                 },
                 DeclInputV2::HostAnalysisBridge {
@@ -875,8 +875,8 @@ mod tests {
                     precond: PrecondHeader::top(),
                     stratum: None,
                     ty: Term::const_simple(1),
-                    host_module: String::from("Dao.Analysis.Dynamics"),
-                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    host_module: String::from("Dao.Analysis.Dynamics.DescentAndInvariance"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
                     axiom_profile: String::from("mathlib_classical_standard"),
                 },
             ],
@@ -896,7 +896,7 @@ mod tests {
         let analysis_export = String::from_utf8(export_lean4_analysis_json(&cert)).unwrap();
         assert!(analysis_export.contains("\"ok\":true"), "{analysis_export}");
         assert!(analysis_export.contains("\"pure_badge\":false"), "{analysis_export}");
-        assert!(analysis_export.contains("Dao.Analysis.Dynamics.smoothStepDescent"), "{analysis_export}");
+        assert!(analysis_export.contains("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"), "{analysis_export}");
     }
 
     /// A pure root reaches a host bridge only through its refinement parent
@@ -917,8 +917,8 @@ mod tests {
                     precond: PrecondHeader::top(),
                     stratum: None,
                     ty: Term::prop(),
-                    host_module: String::from("Dao.Analysis.Dynamics"),
-                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    host_module: String::from("Dao.Analysis.Dynamics.DescentAndInvariance"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
                     axiom_profile: String::from("mathlib_classical_standard"),
                 },
                 DeclInputV2::Def {

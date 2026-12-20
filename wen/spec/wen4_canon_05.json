@@ -41,7 +41,7 @@
       "sublayer": "structure",
       "mother_genus": "I_causal_process_and_comb",
       "math_signature": "p : S -> B",
-      "dao_anchor": "Dao.Core.Observation",
+      "dao_anchor": "Dao.Core.Kernel.Observation",
       "default_polarity": "▼",
       "write_roots": ["WindowRoot"],
       "summary": "商化观察窗口（里 -> 表），诱导纤维划分 p⁻¹(b)"
@@ -63,7 +63,7 @@
       "sublayer": "structure",
       "mother_genus": "I_causal_process_and_comb",
       "math_signature": "X + Y / P \\/ Q",
-      "dao_anchor": "Dao.Core.CoproductAndCovering.HeytingFive",
+      "dao_anchor": "Dao.Core.Structure.HeytingCoproduct.HeytingFive",
       "default_polarity": "⋈",
       "write_roots": ["ClaimRoot", "GoalRoot"],
       "summary": "余积与构造性析取（在 5 元 Heyting 代数 H_5 上独立于「合」与「非」）"
@@ -74,7 +74,7 @@
       "sublayer": "structure",
       "mother_genus": "I_causal_process_and_comb",
       "math_signature": "colim_{i in I} U_i (CoverSite(localValid, chartOf))",
-      "dao_anchor": "Dao.Core.CoproductAndCovering.CoverSite",
+      "dao_anchor": "Dao.Core.Structure.CoveringAndGluing.CoverSite",
       "default_polarity": "▲",
       "write_roots": ["AtlasRoot", "ClaimRoot"],
       "summary": "局部贴片覆盖图册与相容余锥粘合余极限（吸收 HorizonAtlas，粘合为环贯，扭结为环戾）"
@@ -140,7 +140,7 @@
       "sublayer": "causality_and_scale",
       "mother_genus": "I_causal_process_and_comb",
       "math_signature": "do(a) : Sys -> Sys",
-      "dao_anchor": "Dao.Core.SurgicalIntervention",
+      "dao_anchor": "Dao.Core.Structure.SurgicalIntervention",
       "default_polarity": "⚡",
       "write_roots": ["CausalRoot"],
       "summary": "定域写隔离外科因果干预（切断目标入边并校验旁道零扰动）"
@@ -202,7 +202,7 @@
       "glyph": "混",
       "sublayer": "rational_stochastic_f5",
       "math_signature": "sum_i p_i * mu_i (p_i in BigRat, p_i >= 0, sum p_i = 1)",
-      "dao_anchor": "Dao.Analysis.RationalStochasticSlice.convexMixDist",
+      "dao_anchor": "Dao.Analysis.Probability.RationalStochastic.convexMixDist",
       "default_polarity": "▼",
       "write_roots": ["StochRoot"],
       "summary": "有限精确有理单形凸混合（零浮点 BigRat F5 切片）"
@@ -212,7 +212,7 @@
       "glyph": "并",
       "sublayer": "rational_stochastic_f5",
       "math_signature": "mu (x) nu / K_1 (x) K_2",
-      "dao_anchor": "Dao.Analysis.RationalStochasticSlice.IsIndependentProduct",
+      "dao_anchor": "Dao.Analysis.Probability.RationalStochastic.IsIndependentProduct",
       "default_polarity": "⊕",
       "write_roots": ["StochRoot"],
       "summary": "概率独立张量乘积与核张量（与耦合积「合」严格分离，见证 TV = 1/2；无自然复制态射 Δ）"
@@ -224,7 +224,7 @@
       "glyph": "先",
       "sublayer": "causal_poset_and_feedback",
       "math_signature": "prec : Evt -> Evt -> Prop (irrefl, trans, properTime)",
-      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+      "dao_anchor": "Dao.Core.Structure.CausalPoset.CausalEventNet",
       "default_polarity": "◇",
       "write_roots": ["CausalRoot"],
       "summary": "异步因果事件网严格前驱偏序（含过去光锥局部性与离散固有时逆三角不等式，0 公理）"
@@ -234,7 +234,7 @@
       "glyph": "隔",
       "sublayer": "causal_poset_and_feedback",
       "math_signature": "Spacelike e1 e2 / SpacelikeActions a1 a2",
-      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute",
+      "dao_anchor": "Dao.Core.Structure.CausalPoset.spacelikeDisjointFootprintsCommute",
       "default_polarity": "≡",
       "write_roots": ["CausalRoot", "ClaimRoot"],
       "summary": "类空异步并发无因果路径算子（与写隔离足迹合流，隐藏多跳因果链立即证伪伪类空宣称）"
@@ -244,7 +244,7 @@
       "glyph": "互饲",
       "sublayer": "causal_poset_and_feedback",
       "math_signature": "CyclicNetwork (n1 * n2 < d * d / M-matrix small-gain)",
-      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound",
+      "dao_anchor": "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound",
       "default_polarity": "⋈",
       "write_roots": ["CausalRoot", "ScaleRoot"],
       "summary": "同步代数闭环互反馈（满足小增益/M-矩阵则良定存续，增益逾一则立证正反馈逃逸）"
@@ -256,7 +256,7 @@
       "glyph": "对易",
       "sublayer": "quantum_exact_f6",
       "math_signature": "[A, B] = A * B - B * A over QMat_n(Q(sqrt(2), i))",
-      "dao_anchor": "Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting",
+      "dao_anchor": "Dao.Analysis.Geometry.QuantumExactSlice.pauliXZNonCommuting",
       "default_polarity": "≡",
       "write_roots": ["ClaimRoot"],
       "summary": "F6 精确代数扩域矩阵对易性检验（零浮点；对易则可联合观测，非对易则触发第三重语境缺）"
@@ -266,7 +266,7 @@
       "glyph": "扰测",
       "sublayer": "quantum_exact_f6",
       "math_signature": "Luders(P0, P1, rho) = P0 * rho * P0 + P1 * rho * P1",
-      "dao_anchor": "Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
+      "dao_anchor": "Dao.Analysis.Geometry.QuantumExactSlice.nonCommutingLudersDisturbs",
       "default_polarity": "⚡",
       "write_roots": ["WindowRoot", "CausalRoot", "ClaimRoot"],
       "mandatory_back_action_footprint": true,
@@ -277,7 +277,7 @@
       "glyph": "换位",
       "sublayer": "quantum_exact_f6",
       "math_signature": "A = (+)_alpha M_{I_alpha} (x) I, A' = (+)_alpha I (x) M_{J_alpha}",
-      "dao_anchor": "Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness",
+      "dao_anchor": "Dao.Analysis.Geometry.QuantumExactSlice.commutantDrainBlindToLocalWitness",
       "default_polarity": "⚡",
       "write_roots": ["WindowRoot", "ClaimRoot", "CausalRoot"],
       "summary": "Type I 子代数换位子隔离与旁道隐耗侦测（捕获局域偏迹全等而换位子从一抽零之隐盲，含 Bell CHSH 2*sqrt(2) 环戾）"
@@ -287,7 +287,7 @@
       "glyph": "序守",
       "sublayer": "quantum_exact_f6",
       "math_signature": "Psi_G(E) = sqrt(G) * Phi*(E) * sqrt(G)",
-      "dao_anchor": "Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness",
+      "dao_anchor": "Dao.Analysis.Geometry.QuantumExactSlice.seqProdFixedFaceWitness",
       "default_polarity": "≡",
       "write_roots": ["CausalRoot", "ClaimRoot"],
       "summary": "绕开 Kadison 反格障碍之海森堡顺序积单调下降守面算子（在存活不变子空间上精确保 Tr(rho E)=1）"
@@ -297,7 +297,7 @@
       "glyph": "溯复",
       "sublayer": "quantum_exact_f6",
       "math_signature": "R_{sigma, Phi} / quantum chi2_1 (guard: E-QUANTUM-NO-CLASSICAL-PINSKER)",
-      "dao_anchor": "Dao.Analysis.QuantumExactSlice.petzDephase2Witness",
+      "dao_anchor": "Dao.Analysis.Geometry.QuantumExactSlice.petzDephase2Witness",
       "default_polarity": "▼",
       "write_roots": ["StochRoot", "ClaimRoot"],
       "guardrail_error": "E-QUANTUM-NO-CLASSICAL-PINSKER",
@@ -310,7 +310,7 @@
       "glyph": "导",
       "sublayer": "differential_ring_and_f7_calculus",
       "math_signature": "D : R -> R, DualNumber R = R[eps]/(eps^2=0)",
-      "dao_anchor": "Dao.Core.DifferentialRing.symDerivEqDualEval",
+      "dao_anchor": "Dao.Core.WenSemantics.DifferentialRing.symDerivEqDualEval",
       "default_polarity": "≡",
       "write_roots": ["EnvRoot", "ClaimRoot"],
       "summary": "零公理代数微分算子与一阶对偶切丛等价求值（带反演/对数定义域守卫）"
@@ -320,7 +320,7 @@
       "glyph": "夹",
       "sublayer": "differential_ring_and_f7_calculus",
       "math_signature": "[lo, hi] in RatInterval, outwardRoundDyadic p",
-      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound",
+      "dao_anchor": "Dao.Analysis.Probability.RationalInterval.outwardRoundDyadicSound",
       "default_polarity": "▼",
       "write_roots": ["ScaleRoot", "ClaimRoot"],
       "summary": "零浮点精确有理向外取整区间夹逼（重叠加项不盲判，宁吐「缺」）"
@@ -330,7 +330,7 @@
       "glyph": "逼",
       "sublayer": "differential_ring_and_f7_calculus",
       "math_signature": "refine(n, p) : RatInterval -> {定, 逾, 缺}",
-      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.intervalLtSound",
+      "dao_anchor": "Dao.Analysis.Probability.RationalInterval.intervalLtSound",
       "default_polarity": "▲",
       "write_roots": ["ScaleRoot", "ClaimRoot"],
       "summary": "自适应增量级数与二进精度精化收敛求值（不收敛诚实吐「缺 [INTERVAL_UNRESOLVED]」）"
@@ -340,7 +340,7 @@
       "glyph": "指",
       "sublayer": "differential_ring_and_f7_calculus",
       "math_signature": "exp(x) in ratExpInterval([lo, hi], n), eta* = e^mu - 1",
-      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound",
+      "dao_anchor": "Dao.Analysis.Probability.RationalInterval.ratExpIntervalSound",
       "default_polarity": "⊕",
       "write_roots": ["ScaleRoot"],
       "summary": "归约至 [-1, 1] 的严格有理 Taylor 余项指数上/下界（支撑 η* = e^μ - 1）"
@@ -350,7 +350,7 @@
       "glyph": "取对",
       "sublayer": "differential_ring_and_f7_calculus",
       "math_signature": "ln(y) in ratLogInterval([lo, hi], n) (0 < lo)",
-      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound",
+      "dao_anchor": "Dao.Analysis.Probability.RationalInterval.ratLogIntervalSound",
       "default_polarity": "▼",
       "write_roots": ["ScaleRoot", "StochRoot"],
       "summary": "2^m 归约与 Cayley 幂级数严格对数界（支撑 klDiv，守卫 y <= 0 禁入）"
@@ -364,7 +364,7 @@
       "rank": 2,
       "deps": ["映", "境", "覆", "分", "量"],
       "math_signature": "(F, 契, ▼ 裂蕴, ε_lax) : Dom_src ~> Dom_tgt (Lax Functor with Fidelity-Loss Dual Ledger)",
-      "dao_anchor": "Dao.Core.CoproductAndCovering.YuLaxFunctor",
+      "dao_anchor": "Dao.Core.Structure.CoveringAndGluing.YuLaxFunctor",
       "default_polarity": "▼",
       "write_roots": ["EnvRoot", "ClaimRoot"],
       "dual_ledger": {
@@ -386,7 +386,7 @@
         "verdict": "悖",
         "polarity": "⚡",
         "rule": "Any downstream deduction, field projection, or PrecondNode referencing a dimension d in discarded_lieyun fails closed in real time with E-YU-BEYOND-BOUND.",
-        "alpha_invariance": "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv"
+        "alpha_invariance": "Dao.Core.Structure.CoveringAndGluing.yuLabelSwapEquiv"
       },
       "summary": "一等松弛函子算子（保真「契」与失真「▼ 裂蕴」双账本及实时越界阻断「喻逾其界」），构造归约于映·境·覆·分·量，不增 L0 原子"
     }
@@ -396,11 +396,11 @@
     "focus_stack_root": "GoalRoot (O_lin_sandbox_stack)",
     "tie_resolution_rule": "Equal-(scope_depth, weight) top candidates NEVER break ties via order_idx; >=2 tied candidates or 0 candidates emit 缺 (E-WEN4-PRONOUN-AMBIG).",
     "dao_anchors": [
-      "Dao.Core.CoproductAndCovering.resolveFocus",
-      "Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff",
-      "Dao.Core.CoproductAndCovering.zheCompressFiberUniversal",
-      "Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation",
-      "Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp",
+      "Dao.Core.WenSemantics.FocusCombinators.resolveFocus",
+      "Dao.Core.WenSemantics.FocusCombinators.suoAdjointPatientImageIff",
+      "Dao.Core.WenSemantics.FocusCombinators.zheCompressFiberUniversal",
+      "Dao.Core.WenSemantics.FocusCombinators.causativeLiftPreservesIsolation",
+      "Dao.Core.WenSemantics.FocusCombinators.yiBindMediatorRestoresComp",
       "Wen4TraceSoundness.lowerCombDeterministic"
     ],
     "combinators": [
@@ -458,7 +458,7 @@
   "four_wall_guardrail": {
     "glyph": "格",
     "algebraic_lattice": "WallTaint { has_s2_yan: Bool, has_s3_yuan: Bool, has_u_wen: Bool, has_eff_yun: Bool }",
-    "dao_anchor": "Dao.Core.CoproductAndCovering.WallTaint",
+    "dao_anchor": "Dao.Core.Structure.CoveringAndGluing.WallTaint",
     "decoupling_law": "四壁外护栏作为一等代数并半格由 daoli-kernel v2 原生检验，仅管认识论来源与停机隔离，绝不压缩或替代具体算子开放条件纤维 Phi_g。",
     "walls": [
       {
@@ -503,14 +503,14 @@
       "glyph": "用",
       "role": "verified_total_exec",
       "track": "Track A <-> Track B verified bridge",
-      "dao_anchor": "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal",
+      "dao_anchor": "Dao.Core.Structure.CoveringAndGluing.rankedExecPromotesToTotal",
       "summary": "已补齐良基秩证明或定燃料界的可证停机计算，合法入理 [S1]"
     },
     {
       "glyph": "运",
       "role": "turing_general_exec",
       "track": "Track B",
-      "dao_anchor": "Dao.Core.CoproductAndCovering.StepMachine",
+      "dao_anchor": "Dao.Core.Structure.CoveringAndGluing.StepMachine",
       "summary": "图灵完备一般递归执行体（立运曰…乃止，配对数检查点时间旅行）"
     },
     {
@@ -602,7 +602,7 @@
       {
         "law_id": 2,
         "name": "四维正交完备账（ΔΦ · Δ信 · Δ变 · Δ子）",
-        "lean_anchor": "Dao.Core.ScaleUnit",
+        "lean_anchor": "Dao.Core.Structure.HorizonAtlas",
         "rust_enforcement": "FullGlyphDelta carries lossless structured payloads for all 4 accounts across all 14 logical state dimensions and 10 StateRoots"
       },
       {
@@ -620,7 +620,7 @@
       {
         "law_id": 5,
         "name": "诚实模世边界（模内 100% vs 模外敞开）",
-        "lean_anchor": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
+        "lean_anchor": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
         "rust_enforcement": "Empirical S2 FiberSplit dynamically appends PrecondNode::Refines leaves without mutating L0"
       }
     ]
@@ -758,8 +758,8 @@
     {
       "glyph": "开维",
       "head": "立开维曰",
-      "dao_anchor": "Dao.Core.Openness.OpenDimExtension",
-      "cover_anchor": "Dao.Core.CoproductAndCovering.CoverStageExpansion",
+      "dao_anchor": "Dao.Core.Kernel.Openness.OpenDimExtension",
+      "cover_anchor": "Dao.Core.Structure.CoveringAndGluing.CoverStageExpansion",
       "three_tickets": [
         "conservative_sigma_embedding_and_section",
         "non_vacuous_gapNew_blindspot_witness",

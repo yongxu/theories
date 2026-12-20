@@ -1,6 +1,6 @@
 //! Contracts `(C1)` & `(C2)`: No-Oracle Operator Genesis & Prefix Dead-End Pruning.
 //!
-//! Mirrors `Dao.Core.OperatorGenesis` (§1–§2) and `exp_e1_operator_genesis.py`:
+//! Mirrors `Dao.Core.Communication.OperatorGenesis` (§1–§2) and `exp_e1_operator_genesis.py`:
 //! - Strictly black-box `TransitionEnv`: exposes ONLY transitions and observations (zero `states`
 //!   or `unsafe_states` peeking).
 //! - Any step-by-step rollout (over target OR prior incidents) yielding `is_halted_obs` increments

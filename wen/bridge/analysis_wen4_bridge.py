@@ -25,13 +25,13 @@ CERTIFICATION_BOUNDARY = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 NORMATIVE_BOUNDARY = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
 
 LEAN_ANCHORS: dict[str, str] = {
-    "f5_corr_tv": "Dao.Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf",
-    "f7_overlap": "Dao.Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness",
-    "diff_ring": "Dao.Core.DifferentialRing.symDerivEqDualEval",
-    "cyclic_gain": "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound",
-    "quantum_f6": "Dao.Analysis.QuantumExactSlice.toComplexMatCommutator",
-    "drift_ladder": "Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
-    "intersubjective": "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+    "f5_corr_tv": "Dao.Analysis.Probability.RationalStochastic.corrJointTvToProductEqHalf",
+    "f7_overlap": "Dao.Analysis.Probability.RationalInterval.intervalOverlapNotSepWitness",
+    "diff_ring": "Dao.Core.WenSemantics.DifferentialRing.symDerivEqDualEval",
+    "cyclic_gain": "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound",
+    "quantum_f6": "Dao.Analysis.Geometry.QuantumExactSlice.toComplexMatCommutator",
+    "drift_ladder": "Dao.Core.Extensions.AttentionAndCompression.novelDriftRequiresEndogenousGenesis",
+    "intersubjective": "Dao.Core.Extensions.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
 }
 
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")
@@ -110,7 +110,7 @@ def _invoke_seed_or_fallback(
 
 def verify_f5_bayes_roundtrip(*, wasm_path: str | Path | None = None) -> dict[str, Any]:
     """Verify correlated vs independent `TV = 1/2` (`F5`) and live `Op 15` `f5_bayes` parity."""
-    # Exact Python Fraction verification of Dao.Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf
+    # Exact Python Fraction verification of Dao.Analysis.Probability.RationalStochastic.corrJointTvToProductEqHalf
     corr_dist = {("正", "正"): Fraction(1, 2), ("正", "反"): Fraction(0), ("反", "正"): Fraction(0), ("反", "反"): Fraction(1, 2)}
     prod_dist = {k: Fraction(1, 4) for k in corr_dist}
     tv = Fraction(1, 2) * sum(abs(corr_dist[k] - prod_dist[k]) for k in corr_dist)

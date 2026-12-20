@@ -1306,8 +1306,8 @@ mod tests {
             precond: PrecondHeader::top(),
             stratum: None,
             ty: Term::prop(),
-            host_module: String::from("Dao.Analysis.Dynamics"),
-            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            host_module: String::from("Dao.Analysis.Dynamics.DescentAndInvariance"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
             axiom_profile: String::from("mathlib_classical_standard"),
         };
         let bridge_wit = DeclInputV2::HostAnalysisBridge {
@@ -1319,8 +1319,8 @@ mod tests {
             precond: PrecondHeader::top(),
             stratum: None,
             ty: Term::const_simple(100),
-            host_module: String::from("Dao.Analysis.Dynamics"),
-            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            host_module: String::from("Dao.Analysis.Dynamics.DescentAndInvariance"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
             axiom_profile: String::from("mathlib_classical_standard"),
         };
         let thm = DeclInputV2::Theorem {
@@ -1355,11 +1355,11 @@ mod tests {
         let err = export_v2_to_lean4(&verified.env, 102, &mut budget).unwrap_err();
         assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
 
-        // Anchored analysis exporter emits `import Dao.Analysis.Dynamics` with ZERO `axiom` / `sorry`.
+        // Anchored analysis exporter emits `import Dao.Analysis.Dynamics.DescentAndInvariance` with ZERO `axiom` / `sorry`.
         let analysis_src =
             export_v2_with_analysis_imports(&verified.env, 102, &mut budget).unwrap();
-        assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
-        assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+        assert!(analysis_src.contains("import Dao.Analysis.Dynamics.DescentAndInvariance"));
+        assert!(analysis_src.contains("@Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"));
         assert!(!analysis_src.contains("axiom "));
         assert!(!analysis_src.contains("sorry"));
     }

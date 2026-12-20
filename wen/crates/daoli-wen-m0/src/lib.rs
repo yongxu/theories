@@ -2,8 +2,8 @@
 //!
 //! Built directly atop the pure `no_std` native Rust stack (`daoli-wen-ti` 体,
 //! `daoli-wen-li` 理, `daoli-wen-dong` 懂/说, `daoli-wen-skin` 皮), supplying the missing
-//! dynamic/interactive organs proven necessary by `Dao.Core.SerialStream` and
-//! `Dao.Core.OperatorGenesis`:
+//! dynamic/interactive organs proven necessary by `Dao.Core.Communication.SerialStream` and
+//! `Dao.Core.Communication.OperatorGenesis`:
 //!
 //! * [`stream`]: quad-keyed intake `(Cover, w_t, Prior₀, Alt)`, non-tree `CoverSite` span
 //!   gluing + overlap-scoped `CoverTwistHolonomy` detection, reversible `ScopedCharts` (exact

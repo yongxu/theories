@@ -1,7 +1,7 @@
 //! Lightweight stdin/stdout batch driver for three-way governance parity verification.
 //!
 //! Reads the exact same line-tagged scenario batch format as
-//! `formal/Dao/Alignment/SovereignGovernanceExec.lean` on stdin and emits canonical
+//! `formal/Dao/Alignment/Governance/GovExec.lean` on stdin and emits canonical
 //! JSON step outcomes and full post-step `GovState` snapshots on stdout.
 
 #![forbid(unsafe_code)]

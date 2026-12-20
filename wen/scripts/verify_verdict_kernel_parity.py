@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Bit-exact differential verification: Lean `Dao.Alignment.VerdictKernel` vs live `daoli_verdict_wasm.wasm`.
+"""Bit-exact differential verification: Lean `Dao.Alignment.Runtime.VerdictKernel` vs live `daoli_verdict_wasm.wasm`.
 
 Executes all 17 scalar functions (`OP_CALL_SCALAR`), wire certificates (`OP_CHECK_WIRE_CERT`),
 and full 4-cut verdict requests (`OP_EVAL_VERDICT`, including the 50-slot node-54 boundary breach
 and 51-slot overflow) in BOTH:
   1. The live zero-import / zero-float `daoli_verdict_wasm.wasm` binary under Node + `daoli_host.mjs`;
-  2. The `#[]` zero-axiom Lean 4 specification `Dao.Alignment.VerdictKernel` via `lean --run`.
+  2. The `#[]` zero-axiom Lean 4 specification `Dao.Alignment.Runtime.VerdictKernel` via `lean --run`.
 
 Note on DE-30 honesty: differential parity tests finite sampled vectors against the live Rust-compiled
 WASM artifact and validates `VerdictKernel`'s specification semantics; it does NOT constitute a
 rustc/LLVM-to-Lean machine-checked refinement proof for `daoli_verdict_wasm.wasm`
 (`formal_runtime_to_lean_refinement_proved = False`). For machine-checked `#[]` WASM32 bytecode
-refinement eliminating `rustc`/LLVM from Lock A-Verified, see `Dao.Alignment.WasmCore` /
-`Dao.Alignment.VerifiedVerdictWasm`, `emit_verified_verdict_wasm.py`, and
+refinement eliminating `rustc`/LLVM from Lock A-Verified, see `Dao.Alignment.Runtime.WasmCodec` /
+`Dao.Alignment.Runtime.VerdictWasmModule`, `emit_verified_verdict_wasm.py`, and
 `verify_verified_verdict_wasm.py` (3-way parity across Lean WASM, Rust WASM, and `VerdictKernel`).
 """
 
@@ -281,9 +281,10 @@ def _lean_proposal(p: dict[str, object]) -> str:
 
 def _build_lean_script(cases: dict[str, object]) -> str:
     lines = [
-        "import Dao.Alignment.VerdictKernel",
-        "open Dao.Alignment.VerdictKernel",
-        "open Dao.Alignment.Refinement",
+        "import Dao.Alignment.Runtime.VerdictKernel",
+        "open Dao.Alignment.Runtime.BitArithmetic",
+        "open Dao.Alignment.Runtime.VerdictKernel",
+        "open Dao.Alignment.Runtime.AuditGuard",
         "",
         "private def boolJson (b : Bool) : String := if b then \"true\" else \"false\"",
         "private def natListJson (xs : List Nat) : String :=",
@@ -373,9 +374,9 @@ def _find_lean_env() -> tuple[list[str], dict[str, str]]:
             lean_cmd = [str(elan_lean)]
 
     env = dict(os.environ)
-    if (CORE_ISOLATED_LEAN_LIB / "Dao" / "Alignment" / "VerdictKernel.olean").exists():
+    if (CORE_ISOLATED_LEAN_LIB / "Dao" / "Alignment" / "Runtime" / "VerdictKernel.olean").exists():
         env["LEAN_PATH"] = str(CORE_ISOLATED_LEAN_LIB)
-    elif (MAIN_LEAN_LIB / "Dao" / "Alignment" / "VerdictKernel.olean").exists():
+    elif (MAIN_LEAN_LIB / "Dao" / "Alignment" / "Runtime" / "VerdictKernel.olean").exists():
         env["LEAN_PATH"] = str(MAIN_LEAN_LIB)
     else:
         raise RuntimeError("Compiled VerdictKernel.olean not found in formal/core-isolated/.lake or formal/.lake")
@@ -488,7 +489,7 @@ def main() -> int:
     print(
         f"PARITY_OK: {len(cases['scalars'])} scalars (fn_id 1..17) + "  # type: ignore[arg-type]
         f"{len(cases['wire_certs'])} wire_certs + {len(cases['verdicts'])} eval_verdict scenarios "  # type: ignore[arg-type]
-        f"({total}/{total} bit-exact between live daoli_verdict_wasm.wasm and Lean Dao.Alignment.VerdictKernel; 0 floats, 0 imports)"
+        f"({total}/{total} bit-exact between live daoli_verdict_wasm.wasm and Lean Dao.Alignment.Runtime.VerdictKernel; 0 floats, 0 imports)"
     )
     return 0
 

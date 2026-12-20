@@ -802,7 +802,7 @@ def _target_matches(receipt_target: str, declarations: tuple[str, ...], expected
     if exp in declarations:
         return True
     # Allow module-level receipt to certify a declaration strictly under that module's namespace,
-    # e.g., target="Dao.Alignment.TimelyObservation" for expected="Dao.Alignment.TimelyObservation.foo",
+    # e.g., target="Dao.Alignment.Theory.TimelyObservation" for expected="Dao.Alignment.Theory.TimelyObservation.foo",
     # ONLY when declarations are empty? No: require explicit declaration membership if declarations listed,
     # or exact module prefix match if expected_target is `<module>.<decl>` and declarations non-empty?
     # Fail closed unless expected_target is in declarations or equals receipt_target!
