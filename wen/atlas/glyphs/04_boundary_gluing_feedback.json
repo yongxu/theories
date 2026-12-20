@@ -52,7 +52,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "外科干预算子（doStep）：定域切断目标入边并校验旁道写隔离（《文4》L0-12 施）。",
-          "source_hint": "wen4_canon_05 L0-12 施；Dao.Core.SurgicalIntervention",
+          "source_hint": "wen4_canon_05 L0-12 施；Dao.Core.Structure.SurgicalIntervention",
           "excludes": "不可与无写隔离检查的泛化「施加/实施」混用。"
         },
         {
@@ -158,7 +158,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "近现代「气隙隔离 / 类空分离 / 写隔离边界」，要求多跳因果链证伪。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback；Dao.Alignment.ShengshengBoundary"
+          "source_hint": "Dao.Core.Structure.CausalPoset；Dao.Alignment.Theory.CompatBoundary"
         }
       ]
     },
@@ -224,7 +224,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "有限截面、截断误差与有界彩排截面（bounded rehearsal section）。",
-          "source_hint": "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+          "source_hint": "Dao.Core.WenSemantics.RehearsalAndMing.macroZiBoundedRehearsalSection"
         },
         {
           "id": "截@jié@H1#2",
@@ -302,7 +302,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "闭/开区间与精确有理区间包络（RatInterval），标定上下端点。",
-          "source_hint": "Dao.Analysis.RationalIntervalSlice.RatInterval"
+          "source_hint": "Dao.Analysis.Probability.RationalInterval.RatInterval"
         },
         {
           "id": "间@jiàn@H1#1",
@@ -407,7 +407,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数学上下界、边界条件及认识论/规范论之界（模世之界 W1 / 律义之界 W2）。",
-          "source_hint": "Dao.Alignment.ShengshengBoundary；Dao.Core.Boundaries"
+          "source_hint": "Dao.Alignment.Theory.CompatBoundary；Dao.Core.Kernel.Boundaries"
         }
       ]
     },
@@ -563,7 +563,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "自洽、两两一致可推全局相容（pairwiseAgreeImpliesGlobal）。",
-          "source_hint": "Dao.Core.ScaleUnit.HorizonAtlas.pairwiseAgreeImpliesGlobal"
+          "source_hint": "Dao.Core.Structure.HorizonAtlas.HorizonAtlas.pairwiseAgreeImpliesGlobal"
         }
       ]
     },
@@ -627,7 +627,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "代数环与微分环（CommRingData / DiffRing）。",
-          "source_hint": "Dao.Core.DifferentialRing.DiffRing"
+          "source_hint": "Dao.Core.WenSemantics.DifferentialRing.DiffRing"
         },
         {
           "id": "环@huán@H4#2",
@@ -640,7 +640,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "反馈闭环与守卫漩涡节点（GuardVortexNode / 扭环结构）。",
-          "source_hint": "Dao.Core.MacroUnit；Dao.Alignment.ShengshengDynamics.GuardVortexNode",
+          "source_hint": "Dao.Core.Structure.MacroUnit；Dao.Alignment.Theory.VortexAndRepair.GuardVortexNode",
           "excludes": "与代数环同字同音同层，须显式标注区分。"
         }
       ]
@@ -706,7 +706,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "环戾（《文4》）：闭环一周后截面扭转失配，证伪无粘合条件之全局提升。",
-          "source_hint": "Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue"
+          "source_hint": "Dao.Core.Structure.MacroUnit.twistedRingRefutesWithoutGlue"
         }
       ]
     },
@@ -784,7 +784,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "环贯（《文4》）：局部步骤相容粘合构成精确宏观视野（LocalStepsGlue）。",
-          "source_hint": "Dao.Core.MacroUnit.LocalStepsGlue"
+          "source_hint": "Dao.Core.Structure.MacroUnit.LocalStepsGlue"
         }
       ]
     },
@@ -862,7 +862,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "通信通道、通路与跨模型迁移映射（ForwardTransport / ChannelBridge）。",
-          "source_hint": "Dao.Core.CrossModelTransfer.ForwardTransport"
+          "source_hint": "Dao.Core.Communication.CrossModelTransfer.ForwardTransport"
         }
       ]
     },
@@ -992,7 +992,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "绝之（使动）：主动切断上游因果/供应通道（upstreamCut）。",
-          "source_hint": "《孙子》「绝其粮道」；Dao.Alignment.ShengshengBoundary.upstreamCut"
+          "source_hint": "《孙子》「绝其粮道」；Dao.Alignment.Theory.CompatBoundary.upstreamCut"
         },
         {
           "id": "绝@jué@H2",
@@ -1086,7 +1086,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "放缩、释放资源与策略放开（跨模型资源控制 / scaling）。",
-          "source_hint": "Dao.Core.CrossModelResourceControl"
+          "source_hint": "Dao.Core.Communication.CrossModelResourceControl"
         },
         {
           "id": "放@fàng@H1#2",
@@ -1138,7 +1138,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "释放、解除、消解：松开拘束并在截止前完成义务清偿（discharge）。",
-          "source_hint": "《左传》「释之」；Dao.Alignment.ShengshengSkeleton.dueFloorForcesDischargeByDeadline"
+          "source_hint": "《左传》「释之」；Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline"
         },
         {
           "id": "释@shì@H2#1",
@@ -1255,7 +1255,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信号回馈与「互饲」代数闭环（feedback / AdapterCell / BurdenDynamics）。",
-          "source_hint": "wen4_canon_05 W1-03 互饲；Dao.Alignment.ShengshengDynamics.BurdenDynamics"
+          "source_hint": "wen4_canon_05 W1-03 互饲；Dao.Alignment.Theory.VortexAndRepair.BurdenDynamics"
         }
       ]
     },
@@ -1333,7 +1333,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "李雅普诺夫稳定、收缩子水平集与稳定边缘（MultiEosSystem）。",
-          "source_hint": "Dao.Core.Composition.ContractiveSublevel；Dao.Learning.MultiEigenvalueEoS"
+          "source_hint": "Dao.Core.Structure.OrderAndCycles.ContractiveSublevel；Dao.Learning.Neural.EoSHypocoerciveTube"
         }
       ]
     },
@@ -1398,7 +1398,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "逃逸速度、有限存储逃逸与已落地冲击地平线（landedShockHorizon）。",
-          "source_hint": "Dao.Core.LosableUnit；Dao.Alignment.ShengshengBoundary.landedShockHorizon"
+          "source_hint": "Dao.Core.Models.LosableUnit；Dao.Alignment.Theory.CompatBoundary.landedShockHorizon"
         }
       ]
     },
@@ -1464,7 +1464,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "系统、坐标系、边界系统（BoundarySystem）与映射关系。",
-          "source_hint": "Dao.Alignment.ShengshengSkeleton.BoundarySystem"
+          "source_hint": "Dao.Alignment.Theory.CompatCore.BoundarySystem"
         },
         {
           "id": "系@jì@H1",
@@ -1545,7 +1545,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数据结构、图结点、粘结余锥（CompatCocone）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CompatCocone"
         },
         {
           "id": "结@jiē@H1",
@@ -1651,7 +1651,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "群因子分解、方程求解、解析与构造性综合解。",
-          "source_hint": "Dao.Core.GroupFactorization；Dao.Analysis.Synthesis"
+          "source_hint": "Dao.Core.Structure.GroupFactorization；Dao.Analysis.Decision.SequentialDetection"
         },
         {
           "id": "解@xiè@H1",
@@ -1796,7 +1796,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "代数格（Lattice）、五值海廷格（HeytingFive）及污染传播格（WallTaint）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.HeytingFive；Dao.Core.GroupFactorization"
+          "source_hint": "Dao.Core.Structure.HeytingCoproduct.HeytingFive；Dao.Core.Structure.GroupFactorization"
         }
       ]
     },
@@ -1860,7 +1860,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "局部（Local）：整体上的开集邻域、局部贴片或仅依赖单点视野之判断。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CoverChartSection；Dao.Analysis.CommutantDrain",
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CoverChartSection；Dao.Analysis.CommutantDrain",
           "excludes": "切勿把「局」（局部邻域）与 H1「一盘棋局」（全局）或 H2「官局」混淆。"
         }
       ]
@@ -1927,7 +1927,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "对齐（Alignment 现代借词）：保留差异前提下之跨主体共镜校准与可修订护栏。",
-          "source_hint": "Dao.Core.IntersubjectiveField；Dao.Alignment.CoAlignment",
+          "source_hint": "Dao.Core.Extensions.IntersubjectiveField；Dao.Alignment.Theory.CoAlignment",
           "excludes": "严防借古「齐一/齐物」偷渡强迫一致或抹杀少数异议。"
         }
       ]
@@ -1992,7 +1992,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "枢纽节点、最小单元核心（ZiCore / AdapterCell / 跨模型迁移支点）。",
-          "source_hint": "Dao.Core.Unit.ZiCore；Dao.Core.LivingUnit；Dao.Core.CrossModelTransfer"
+          "source_hint": "Dao.Core.Kernel.Unit.ZiCore；Dao.Core.Models.LivingUnit；Dao.Core.Communication.CrossModelTransfer"
         }
       ]
     },
@@ -2057,7 +2057,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "开放维扩展、解封与开集边界（open dimension extension / unseal）。",
-          "source_hint": "近现代逻辑与系统 / Dao.Core.Openness.OpenDimExtension"
+          "source_hint": "近现代逻辑与系统 / Dao.Core.Kernel.Openness.OpenDimExtension"
         }
       ]
     },
@@ -2123,7 +2123,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分离、不相交或脱离核状态（disjoint / decoupled / separated）。",
-          "source_hint": "近现代拓扑与因果隔离 / Dao.Core.CausalPosetAndFeedback"
+          "source_hint": "近现代拓扑与因果隔离 / Dao.Core.Structure.CausalPoset"
         }
       ]
     },
@@ -2175,7 +2175,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "局部粘合/缝合操作，将相邻图册贴片对齐拼合（glue / stitch patches）。",
-          "source_hint": "近现代层论与边界粘合 / Dao.Core.MacroUnit.LocalStepsGlue"
+          "source_hint": "近现代层论与边界粘合 / Dao.Core.Structure.MacroUnit.LocalStepsGlue"
         },
         {
           "id": "缝@fèng@H1",
@@ -2201,7 +2201,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "五缝拉回中之不可冗余接口缝（seam / SeamIndex，单缝失效即破全局核）。",
-          "source_hint": "Dao.Alignment.CoAlignment.SeamIndex / D-ALN-044"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.SeamIndex / D-ALN-044"
         }
       ]
     },
@@ -2254,7 +2254,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "切断反馈漩涡或插入气隙切面（air-gap cut / cut guard vortex）。",
-          "source_hint": "Dao.Alignment.ShengshengDynamics.matchedFeedbackCutVortexIff"
+          "source_hint": "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff"
         },
         {
           "id": "切@qiè@H1",
@@ -2333,7 +2333,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "横向读写同构、跨并行分量之截面方向（horizontal RW isomorphism）。",
-          "source_hint": "Dao.Core.SurgicalIntervention.HorizontalRWIsomorphism"
+          "source_hint": "Dao.Core.Structure.SurgicalIntervention.HorizontalRWIsomorphism"
         },
         {
           "id": "横@hèng@H1",
@@ -2413,7 +2413,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "扭曲和乐、非线性弯曲（twisted holonomy / curvature）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CoverTwistHolonomy"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CoverTwistHolonomy"
         },
         {
           "id": "曲@qǔ@H2",
@@ -3432,7 +3432,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "邻域、光锥局域、短期代理（local neighborhood / short-horizon / proximal）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.ConeLocalReadout"
+          "source_hint": "Dao.Core.Structure.CausalPoset.ConeLocalReadout"
         }
       ]
     },
@@ -3663,7 +3663,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "偏序下界、下水平集或底层微观实现（lower bound / infimum / sublevel）。",
-          "source_hint": "Dao.Core.Persistence.DiscreteDissipative.sublevel"
+          "source_hint": "Dao.Core.Dissipation.OrderedScale.DiscreteDissipative.sublevel"
         }
       ]
     },
@@ -3714,7 +3714,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "余积/矩形乘积左分支与左注入（left branch / inl / left projection）。",
-          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.ShengshengSkeleton.Rect"
+          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.Theory.CompatCore.Rect"
         }
       ]
     },
@@ -3765,7 +3765,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "余积/矩形乘积右分支与右注入（right branch / inr / right projection）。",
-          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.ShengshengSkeleton.Rect"
+          "source_hint": "Dao.Core.CoproductAndCovering / Dao.Alignment.Theory.CompatCore.Rect"
         }
       ]
     },
@@ -3830,7 +3830,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "前置条件纤维、前驱或因果过去/前向边界（precondition fiber / predecessor）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.PrecondFiber"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.PrecondFiber"
         }
       ]
     },
@@ -3895,7 +3895,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "全局覆盖、全执行/全函数或全称完备性（total / global / complete cover）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.boundedFuelExecTotalInS1"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.boundedFuelExecTotalInS1"
         }
       ]
     },
@@ -3946,7 +3946,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "偏执行、半格/半群结构或半覆盖截面（partial / semi-lattice / half）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.partialExecBlockedFromPureS1"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.partialExecBlockedFromPureS1"
         }
       ]
     },
@@ -4000,7 +4000,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "单点、单缝（任一单缝失效即破核）或奇数（single / singleton / odd）。",
-          "source_hint": "Dao.Alignment.CoAlignment.singleSeamFailureBreaksGlobalKernel"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.singleSeamFailureBreaksGlobalKernel"
         },
         {
           "id": "单@shàn@H1",
@@ -4079,7 +4079,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "对偶、双边耦合或二元配对（pair / dual / bipartite）。",
-          "source_hint": "Dao.Core.Persistence.neutralPairGfpViability"
+          "source_hint": "Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability"
         }
       ]
     },
@@ -4211,7 +4211,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "正向反馈/正号/正交与正则焦点（positive / orthogonal / canonical）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes"
+          "source_hint": "Dao.Core.Structure.CausalPoset.positiveFeedbackGainGtOneEscapes"
         },
         {
           "id": "正@zhēng@H1",
@@ -4291,7 +4291,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "负向反馈、逆元/反向算子或反例证伪（feedback / inverse / counterexample）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.IntGainFeedback"
+          "source_hint": "Dao.Core.Structure.CausalPoset.IntGainFeedback"
         }
       ]
     },
@@ -4520,7 +4520,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "刚性约束、高刚度或抗扰封印（rigid / stiff / sealing constraint）。",
-          "source_hint": "Dao.Core.Openness.SealingConstraint"
+          "source_hint": "Dao.Core.Kernel.Openness.SealingConstraint"
         }
       ]
     },
@@ -4652,7 +4652,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "静态、稳态平衡或无写副作用之只读观察（static / quiescent / steady state）。",
-          "source_hint": "Dao.Core.SurgicalIntervention.PassiveClosed"
+          "source_hint": "Dao.Core.Structure.SurgicalIntervention.PassiveClosed"
         }
       ]
     },
@@ -4704,7 +4704,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "耦合连带、拉回约束或未隔离副作用牵连（pullback / coupled drag / side-effect pull）。",
-          "source_hint": "Dao.Alignment.CoAlignment.fiveSeamPullbackAndNonRedundancy"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.fiveSeamPullbackAndNonRedundancy"
         }
       ]
     },
@@ -4821,7 +4821,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "粘合障碍、推进阻断或阻尼阻力（obstruction / block / impedance）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.coverStageObstructedRefutesPromotion"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.coverStageObstructedRefutesPromotion"
         }
       ]
     },
@@ -4873,7 +4873,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "否决/拒止算子、屏障拒绝（reject / veto / refuse / block extension）。",
-          "source_hint": "Dao.Core.Openness.sealingBlocksDiagonalExtension"
+          "source_hint": "Dao.Core.Kernel.Openness.sealingBlocksDiagonalExtension"
         }
       ]
     },
@@ -4925,7 +4925,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "防御性隔离、耐久防复捕与护栏（guard / prevent recapture / barrier）。",
-          "source_hint": "Dao.Alignment.ShengshengDynamics.durableRepairPreventsRecapture"
+          "source_hint": "Dao.Alignment.Theory.VortexAndRepair.durableRepairPreventsRecapture"
         }
       ]
     },
@@ -4976,7 +4976,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "拦截屏蔽、守卫挡板或单边阻截（shield / intercept / block）。",
-          "source_hint": "Dao.Core.Openness.sealingBlocksFiberSplitExtension"
+          "source_hint": "Dao.Core.Kernel.Openness.sealingBlocksFiberSplitExtension"
         }
       ]
     },
@@ -5028,7 +5028,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "收敛、回收释放与边界收束（converge / reclaim / retract / stabilize）。",
-          "source_hint": "Dao.Core.Composition.BoundedRankChain.stabilizesWithinSlack"
+          "source_hint": "Dao.Core.Structure.OrderAndCycles.BoundedRankChain.stabilizesWithinSlack"
         }
       ]
     },
@@ -5081,7 +5081,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "抑制过冲、小增益负反馈阻尼（suppress / damp / negative feedback）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound"
+          "source_hint": "Dao.Core.Structure.CausalPoset.discreteSmallGainUniformBound"
         }
       ]
     },
@@ -5133,7 +5133,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信号放大、正向激励或增益抬升（amplify / excite / positive gain）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes"
+          "source_hint": "Dao.Core.Structure.CausalPoset.positiveFeedbackGainGtOneEscapes"
         }
       ]
     },
@@ -5211,7 +5211,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "动态写图边剪除与最大气隙切面裁剪（upstreamCut / edge pruning）。",
-          "source_hint": "Dao.Core.DynamicWriteGraph.upstreamCut"
+          "source_hint": "Dao.Core.Structure.DynamicWriteGraph.upstreamCut"
         },
         {
           "id": "剪@jiǎn@H4#2",
@@ -5224,7 +5224,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "梯度裁剪与权重剪枝/剥离（stripping vs signed-cancellation grokking）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking",
           "excludes": "参数剪枝删除连接不同于符号相消顿悟；切勿混同。"
         }
       ]
@@ -5291,7 +5291,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "域剖分、状态空间分割与覆盖图册切片划分（partition / CoverChartSection）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CoverSite"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CoverSite"
         }
       ]
     },
@@ -5369,7 +5369,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式分析、正交标架残差分解与谱分解（Gram–Schmidt / binaryKernelIntersection）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift；Dao.Core.CompoundDynamics"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift；Dao.Core.Extensions.CompoundDynamics"
         }
       ]
     },
@@ -5422,7 +5422,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "局部贴片拼合与余积粘合（coproduct gluing / CoverChartSection assembly）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CompatCocone"
         },
         {
           "id": "拼@pīn@H4#2",
@@ -5435,7 +5435,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "序列拼接与有向复合二元组合（headed composition / concatenation）。",
-          "source_hint": "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
+          "source_hint": "Dao.Core.Extensions.CompoundDynamics.headedCompositionSeparatesSwap",
           "excludes": "有向拼接不满足交换律（AB≠BA），不可等同无序集合并。"
         }
       ]
@@ -5504,7 +5504,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "局部图册贴片/截面（CoverChartSection / HorizonAtlas local patch）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CoverChartSection"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CoverChartSection"
         }
       ]
     },
@@ -5570,7 +5570,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "局部截面粘合（CompatCocone / LocalStepsGlue / pairwiseAgreeImpliesGlobal）。",
-          "source_hint": "Dao.Core.CoproductAndCovering.CompatCocone"
+          "source_hint": "Dao.Core.Structure.CoveringAndGluing.CompatCocone"
         },
         {
           "id": "粘@nián@H4#2",
@@ -5583,7 +5583,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "黏滞阻尼与慢弛豫耦合（viscous / metastable stickiness）。",
-          "source_hint": "Dao.Analysis.Dynamics",
+          "source_hint": "Dao.Analysis.Dynamics.DescentAndInvariance",
           "excludes": "与拓扑粘合（zhān）同字异音，不可混同阻尼性质与粘合算子。"
         }
       ]
@@ -5665,7 +5665,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分枝库存树与轨迹分裂节点（branching Stock tree / fork split）。",
-          "source_hint": "Dao.Core.NumberGenesis.operationSweepQuotientDichotomy"
+          "source_hint": "Dao.Core.Number.NumberGenesis.operationSweepQuotientDichotomy"
         }
       ]
     },
@@ -5717,7 +5717,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "保守嵌入与精确代数嵌入（conservative embedding / Q(√2,i) → ℂ / Grothendieck embed）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift；Dao.Core.ScaleObstructions.grothEmbedInjectiveIffEqCancel"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift；Dao.Core.Number.ScaleObstructions.grothEmbedInjectiveIffEqCancel"
         },
         {
           "id": "嵌@qiàn@H4#2",
@@ -5730,7 +5730,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "表示嵌入与嵌套上下文（representation embedding / nested attention context）。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Learning.RelationalGenesis",
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA；Dao.Learning.Discrete.RelationalGenesis",
           "excludes": "须区分保单射代数嵌入与可能有碰撞干涉的叠加向量嵌入。"
         }
       ]
@@ -5783,7 +5783,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "因果链与有限马尔可夫链（CausalChain / FiniteChain）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.CausalChain；Dao.Analysis.Dynamics"
+          "source_hint": "Dao.Core.Structure.CausalPoset.CausalChain；Dao.Analysis.Dynamics.DescentAndInvariance"
         },
         {
           "id": "链@liàn@H4#2",
@@ -5796,7 +5796,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "纯链传递耗损与自适应 KL 链式法则（pure-chain drain / adaptive KL chain rule）。",
-          "source_hint": "Dao.Learning.RelationalGenesis；Dao.Analysis.Synthesis"
+          "source_hint": "Dao.Learning.Discrete.RelationalGenesis；Dao.Analysis.Decision.SequentialDetection"
         }
       ]
     },
@@ -5861,7 +5861,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "因果偏序事件网与标架网（CausalEventNet / FramedWeb）。",
-          "source_hint": "Dao.Core.CausalPosetAndFeedback.CausalEventNet；Dao.Core.MacroUnit.FramedWeb"
+          "source_hint": "Dao.Core.Structure.CausalPoset.CausalEventNet；Dao.Core.Structure.MacroUnit.FramedWeb"
         },
         {
           "id": "网@wǎng@H4#2",
@@ -5874,7 +5874,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "环网耗散系统与神经网络耦合拓扑（cyclic network dissipation / neural net）。",
-          "source_hint": "Dao.Analysis.Operational"
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm"
         }
       ]
     },
@@ -5954,7 +5954,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "残差总线脉络与上游因果锥（residual bus / upstreamCone / PastCone）。",
-          "source_hint": "Dao.Learning.RelationalGenesis；Dao.Core.DynamicWriteGraph.upstreamCone"
+          "source_hint": "Dao.Learning.Discrete.RelationalGenesis；Dao.Core.Structure.DynamicWriteGraph.upstreamCone"
         }
       ]
     },
@@ -6019,7 +6019,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "保留害槽（reserved harm slot）：权重固定为 1、不受连续注意力拥挤衰减保护之专用槽位。",
-          "source_hint": "Dao.Alignment.Mechanistic.reservedHarmSlotWeightOne"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic.reservedHarmSlotWeightOne"
         }
       ]
     }

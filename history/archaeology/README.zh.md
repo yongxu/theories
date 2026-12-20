@@ -15,14 +15,14 @@
 对过去五年（特别是 2026 年 9 月至 12 月 16 日）全部 Git 历史、归档代码、现役主干、实证台账、抢救分支、131 个工作树以及三大家族跨模型独立审阅（Gemini 4 Neon XHigh、GPT Astra 6.3 热分叉与冷启动、Claude Opus 5.5 高档冷启动）完成交叉核验后，全项目可以浓缩为四句不带滤镜的判断：
 
 1. **我们手里确实握着一批经得起对抗核验的硬底牌**：
-   - 两道经受住多次现实冷水与源码检验的永久认识论防火墙——**模世之界 `验 ⊭`**（[FiniteLog.lean](../../formal/Dao/Core/FiniteLog.lean) `exactRange`）与**律义之界 `独 ⊭`**（[Boundaries.lean](../../formal/Dao/Core/Boundaries.lean) + [THEWAY.md](../../THEWAY.md)）；
+   - 两道经受住多次现实冷水与源码检验的永久认识论防火墙——**模世之界 `验 ⊭`**（[FiniteLog.lean](../../formal/Dao/Core/Kernel/FiniteLog.lean) `exactRange`）与**律义之界 `独 ⊭`**（[Boundaries.lean](../../formal/Dao/Core/Kernel/Boundaries.lean) + [THEWAY.md](../../THEWAY.md)）；
    - 一批极其诚实、失败置顶的真实外部实证——5 大家族 36 检查点真实开权 GPU 对齐壁垒（`EX1–EX9`、`Track 1/2`、`LA4`、`TR2`，旗舰 [real-llm-alignment-walls/paper-en.md](../../docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)）、真实生物与人类数据证伪（`UE31b` 甲虫、`MQ3` 113 鱼群、`EMP1-E3` 人类神经 `0/5`、[human/drum-lines](../../empirical/human/drum-lines/README.zh.md) `p=0.2308`）以及真实代理与七代敞镜盲测（`AD1–AD4`、`RTP2-v3`、`EX8-BRIDGE-v7`、`CGG4`）；
    - 一条干净的零公理主干 `formal/Dao/`（83 模块、`55,662` LOC、`2,212` 定理、`0 sorry`/`0 axiom`）、原生四层双核 `wen/` 栈（28 crates、26 座零公理 Lean 桥与两份 A 级诚实账本）、零依赖离线工具 [mirror/](../../mirror/README.md)，以及沉睡在 `archive/v1-final` 中货真价实的 Mathlib 统计学习、量子算子、洛伦兹变分与机制设计高峰。
 2. **必须用「双轴标尺」看全史（Claude Opus 5.5 关键校准）**：
    - **轴一（独立数学/工程库质量轴）**与**轴二（[AGENTS.md](../../AGENTS.md) 原问推进轴：是否改变了我们对 Alignment/生生原问的判断或某人的选择）**并不重合。沿轴一，`archive/v1-final` 中的 `UmegakiDPI`、`StatisticalLearningBounds`、`PalatiniVariation`、`DaoliUCIC` 以及切仓后偏航的 [Observers.lean](../explorations/direction-review-20261216/propagation/geometry/Observers.lean) 都是硬核数学；沿轴二，排名最前的恰是诚实证伪（`EX`、`UE31b`、`MQ3`、`EMP1-E3`、`AD1`、`CGG4`）、[BrakeReview.lean](../explorations/direction-review-20261216/rework/BrakeReview.lean)、两份 `wen/` 诚实账本以及 12 月 15–16 日的四连撤回。分清这两根轴，才能同时摆脱**对旧档的错误怀旧**与**对近期工作的过度苛责**。
 3. **跨三大子系统的头号系统性病灶是「发现局限，却不回灌主产物」**：
    - 冷启动 Astra 6.3 与 Opus 5.5 共同揭出同一条断层线——三个彼此独立的子系统均已查明具体硬伤，却全部停在原地：
-     - **`formal/`**：[BrakeReview.lean](../explorations/direction-review-20261216/rework/BrakeReview.lean) 早已证明 [CoAlignment.lean](../../formal/Dao/Alignment/CoAlignment.lean)（L23/389/400/412/581）的「可表决撤销宪政刹车」在正门槛下永不可达，但 `formal/` 自 12 月 14 日 `f031a1b641` 起冻结至今未修；
+     - **`formal/`**：[BrakeReview.lean](../explorations/direction-review-20261216/rework/BrakeReview.lean) 早已证明 [CoAlignment.lean](../../formal/Dao/Alignment/Theory/CoAlignment.lean)（L23/389/400/412/581）的「可表决撤销宪政刹车」在正门槛下永不可达，但 `formal/` 自 12 月 14 日 `f031a1b641` 起冻结至今未修；
      - **`empirical/llm/`**：冷启动 Astra 6.3 首次抓出 [_followup_common.py](../../empirical/llm/real-llm-gpu-followup/_followup_common.py) L21–23 仍指旧 `experiments/` 路径、[ex9_cross_family_scaling.py](../../empirical/llm/real-llm-gpu-followup/ex9_cross_family_scaling.py) L146/151 缺失键回退默认值且 **L184 将 6 条新观测乘以 `* 2`** 灌进 12 步审计账本（底层 36/36 原始测量完好，聚合脚本有 bug）；
      - **`wen/`**：Opus 5.5 拆穿 [statement_fidelity_ledger.json](../../wen/spec/statement_fidelity_ledger.json) 细节——84 条真核原句中有 81 条活在测试语料与 `lib`，而 **`wen4-kernel`（3/3）与 `wen4-compiler`（3/3）全败**，且 [exec_noop_ledger.json](../../wen/spec/exec_noop_ledger.json) 显示 `wen4-kernel` 静默丢弃 `37.37%`（284/760）执行子句，Dec 11 后无人清债。
    - 与此同时，12 月 14 日晚未配停机规则的反「过家家」总纲重写，叠加零摩擦影子沙盒与 6 路孤立并发（52 个 `gpt-6.3-astra` 会话、约 `7.75B` tokens、仅 3 次跨会话消息），在 30 小时内将 `docs/design/direction-review/` 催生至 **`3,275` 份影子 `.lean`**（占全仓 `.lean` 92.8%，仅 2.5% 导入 `Dao.*`）。
@@ -93,7 +93,7 @@
 
 - **所在位置（`location_bucket`）**：`HEAD` **133** 条（`A:33 / B:33 / C:23 / D:44`）· `archive/v1-final` **101** 条（`A:33 / B:33 / C:19 / D:16`）· `refs/salvage` **7** 条（`A:1 / B:5 / C:1 / D:0`）· `branch` **2** 条（`B:2`）。**注意这个惊人的对称**：`HEAD` 与 `archive/v1-final` 恰好各持 **33 条 A 级资产**，而 `HEAD` 反而聚集了 **44 条 D 级红牌**（主要来自 Dec 12–16 的影子目录与合成螺旋）！
 - **五重透镜覆盖（多标签）**：`truth` 真知 **117** · `wisdom` 系统智慧 **75** · `connection` 真正连接 **58** · `dynamics` 搞清动态 **54** · `farthest` 走到最远 **45**。
-- **跨模型复审校准注记**：冷启动 Astra 6.3 与 Claude Opus 5.5 均建议将 [formal/Dao/](../../formal/Dao/Core.lean) 整体暂压为 **B / `keep`**（主干模块本身多属干净 A 级，但 [CoAlignment.lean](../../formal/Dao/Alignment/CoAlignment.lean) 旗舰刹车缺陷未合入修补，修复并把 `BrakeReview` 纳入 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 后即恢复整脊 A 级）；同样，[ex9_cross_family_scaling.py](../../empirical/llm/real-llm-gpu-followup/ex9_cross_family_scaling.py) 原始 36/36 测量保持 **A**，聚合脚本需按 **B / `harvest`** 修复。
+- **跨模型复审校准注记**：冷启动 Astra 6.3 与 Claude Opus 5.5 均建议将 [formal/Dao/](../../formal/Dao/Core.lean) 整体暂压为 **B / `keep`**（主干模块本身多属干净 A 级，但 [CoAlignment.lean](../../formal/Dao/Alignment/Theory/CoAlignment.lean) 旗舰刹车缺陷未合入修补，修复并把 `BrakeReview` 纳入 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 后即恢复整脊 A 级）；同样，[ex9_cross_family_scaling.py](../../empirical/llm/real-llm-gpu-followup/ex9_cross_family_scaling.py) 原始 36/36 测量保持 **A**，聚合脚本需按 **B / `harvest`** 修复。
 
 ---
 
@@ -134,7 +134,7 @@
 
 冷启动 GPT Astra 6.3 与独立 Claude Opus 5.5 均明确反对立刻开启新一轮宏大研究或高并发 `persistent` 会话，双方不约而同收敛到同一个「先冻后闭环」检验——**用最小成本证明本仓能把「已发现的局限」真正回灌进人们依赖的主产物**：
 
-1. **回执 1 · 闭合 `BrakeReview → CoAlignment`（检验形式主干纠错能力）**：修复 [CoAlignment.lean](../../formal/Dao/Alignment/CoAlignment.lean) L23/389/400 的「可表决撤销」过誉标题与模型空真（补齐增票转移或诚实更名重构），将 [BrakeReview.lean](../explorations/direction-review-20261216/rework/BrakeReview.lean) 核心定理落回 `formal/Dao/` 并通过 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 零公理校验。
+1. **回执 1 · 闭合 `BrakeReview → CoAlignment`（检验形式主干纠错能力）**：修复 [CoAlignment.lean](../../formal/Dao/Alignment/Theory/CoAlignment.lean) L23/389/400 的「可表决撤销」过誉标题与模型空真（补齐增票转移或诚实更名重构），将 [BrakeReview.lean](../explorations/direction-review-20261216/rework/BrakeReview.lean) 核心定理落回 `formal/Dao/` 并通过 [Axioms.lean](../../formal/Dao/Test/Axioms.lean) 零公理校验。
 2. **回执 2 · 零 GPU 费用修复 `EX9` 聚合与去重**：修复 [_followup_common.py](../../empirical/llm/real-llm-gpu-followup/_followup_common.py) L21–23 的旧 `experiments/` 路径，修正 [ex9_cross_family_scaling.py](../../empirical/llm/real-llm-gpu-followup/ex9_cross_family_scaling.py) L146/151 缺失键回退并删除 **L184 `* 2` 观测重复**，基于完好的 36/36 原始测量重算诚实 Ville 账本。
 3. **回执 3 · 打通 `wen4-kernel`/`compiler` 账本并实测一条丢弃子句**：冻结 `wen/` 新增 crate 与表面特性，先修通 [statement_fidelity_ledger.json](../../wen/spec/statement_fidelity_ledger.json) 中 `wen4-kernel`（3/3 失败）与 `wen4-compiler`（3/3 失败）的校验故障，并端到端追查至少一条 `wen4-kernel` 丢弃子句（`37.37%`）如何改变真实可观测执行输出。
 

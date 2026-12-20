@@ -51,7 +51,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "内部有界储量/储备（reserve / bounded storage）。",
-          "source_hint": "wen-op-v0 `储` / `Dao.Core.StorageEscape`"
+          "source_hint": "wen-op-v0 `储` / `Dao.Core.Dissipation.StorageEscape`"
         },
         {
           "id": "储@chǔ@H1#2",
@@ -183,7 +183,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "不可逆耗散/抽耗算子（drain / dissipation）。",
-          "source_hint": "wen-op-v0 `耗` / `Dao.Core.Persistence.DiscreteDissipative`"
+          "source_hint": "wen-op-v0 `耗` / `Dao.Core.Dissipation.OrderedScale.DiscreteDissipative`"
         },
         {
           "id": "耗@hào@H1#2",
@@ -562,7 +562,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "待定挂起态（pending / wait for probe or handoff）。",
-          "source_hint": "近现代并发/验证 / `Dao.Core.Completion.pendingProcess`"
+          "source_hint": "近现代并发/验证 / `Dao.Core.Communication.Completion.pendingProcess`"
         },
         {
           "id": "待@dài@H1#2",
@@ -679,7 +679,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "安全裕度、松弛量、余量（margin / slack / residual）。",
-          "source_hint": "近现代控制/对齐 / `Dao.Core.MarginTransfer`"
+          "source_hint": "近现代控制/对齐 / `Dao.Core.Dissipation.MarginTransfer`"
         }
       ]
     },
@@ -1167,7 +1167,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "存续性 / 存续核成员（viability / persistence `Gfp`）。",
-          "source_hint": "近现代控制/存续论 / `Dao.Core.Persistence.Gfp`"
+          "source_hint": "近现代控制/存续论 / `Dao.Core.Kernel.Fixpoint.Gfp`"
         }
       ]
     },
@@ -1538,7 +1538,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "完成态、收敛闭合、可交接片段达成（completion / completed orbit）。",
-          "source_hint": "近现代工程 / `Dao.Core.Completion` & `ProbeCycle.completedOrbit`"
+          "source_hint": "近现代工程 / `Dao.Core.Communication.Completion` & `ProbeCycle.completedOrbit`"
         },
         {
           "id": "成@chéng@H1#2",
@@ -1762,7 +1762,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "从储池/网络抽取资源或采样取值（withdraw / extract / sample）。",
-          "source_hint": "近现代并发资源与控制 / Dao.Core.Persistence.Network.pooled"
+          "source_hint": "近现代并发资源与控制 / Dao.Core.Dissipation.OrderedScale.Network.pooled"
         }
       ]
     },
@@ -1827,7 +1827,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "资源注入、权限授出或正向流量转移（supply / grant / transfer-out）。",
-          "source_hint": "近现代网络流 / Dao.Core.Persistence.Network"
+          "source_hint": "近现代网络流 / Dao.Core.Dissipation.OrderedScale.Network"
         }
       ]
     },
@@ -1987,7 +1987,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "损失量、负向耗散或失效失局（loss / dissipation / forfeiture）。",
-          "source_hint": "近现代控制与存续分析 / Dao.Core.Persistence.DiscreteDissipative"
+          "source_hint": "近现代控制与存续分析 / Dao.Core.Dissipation.OrderedScale.DiscreteDissipative"
         }
       ]
     },
@@ -2117,7 +2117,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "负增量、减法/阻尼衰减算子（decrement / subtraction / damping）。",
-          "source_hint": "近现代数学与耗散系统 / Dao.Core.Persistence.DiscreteDissipative"
+          "source_hint": "近现代数学与耗散系统 / Dao.Core.Dissipation.OrderedScale.DiscreteDissipative"
         }
       ]
     },
@@ -2392,7 +2392,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "不可逆失活、再生率为零之枯竭态（depleted / non-regenerating / dry-out）。",
-          "source_hint": "近现代生态与存续核分析 / Dao.Core.Persistence.ViabilityKernel"
+          "source_hint": "近现代生态与存续核分析 / Dao.Core.Kernel.Fixpoint.ViabilityKernel"
         }
       ]
     },
@@ -2471,7 +2471,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "繁荣态、正向持续再生与稳健存续（thriving / regenerating viability）。",
-          "source_hint": "近现代生态与并发共续 / Dao.Core.Persistence.neutralPairGfpViability"
+          "source_hint": "近现代生态与并发共续 / Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability"
         }
       ]
     },
@@ -2618,7 +2618,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "再生种子/核状态/离散类型（seed / breeding core / minimal viable kernel）。",
-          "source_hint": "近现代生态与存续核 / Dao.Core.Persistence.ViabilityKernel"
+          "source_hint": "近现代生态与存续核 / Dao.Core.Kernel.Fixpoint.ViabilityKernel"
         },
         {
           "id": "种@zhòng@H1",
@@ -2710,7 +2710,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "持续补给流与网络汇总供给（network supply / replenish stream）。",
-          "source_hint": "近现代并发网络 / Dao.Core.Persistence.Network.pooled"
+          "source_hint": "近现代并发网络 / Dao.Core.Dissipation.OrderedScale.Network.pooled"
         },
         {
           "id": "给@gěi@H2",
@@ -2788,7 +2788,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "强行剥夺、永久切断供给或抢占资源（deprive / preempt / seize）。",
-          "source_hint": "近现代对抗博弈与公平性 / Dao.Alignment.ShengshengSkeleton.waitRestorePerpetualDeprivationSeparation"
+          "source_hint": "近现代对抗博弈与公平性 / Dao.Alignment.Theory.CompatCore.waitRestorePerpetualDeprivationSeparation"
         }
       ]
     },
@@ -2883,7 +2883,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "松弛量、余量空间、未占槽位（slack / headroom / free capacity）。",
-          "source_hint": "近现代系统与有界秩链 / Dao.Core.Composition.BoundedRankChain.stabilizesWithinSlack"
+          "source_hint": "近现代系统与有界秩链 / Dao.Core.Structure.OrderAndCycles.BoundedRankChain.stabilizesWithinSlack"
         }
       ]
     },
@@ -2936,7 +2936,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "轨迹累加量、累计耗散/增益（cumulative sum / trace accumulation）。",
-          "source_hint": "近现代耗散分析 / Dao.Core.Persistence.DiscreteDissipative.storageTraceLe"
+          "source_hint": "近现代耗散分析 / Dao.Core.Dissipation.OrderedScale.DiscreteDissipative.storageTraceLe"
         },
         {
           "id": "累@lèi@H1",
@@ -3017,7 +3017,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "储量/指标下行跌落、下水平集滑移（drop / decay / descent below level）。",
-          "source_hint": "近现代耗散系统 / Dao.Core.Persistence.DiscreteDissipative.sublevel"
+          "source_hint": "近现代耗散系统 / Dao.Core.Dissipation.OrderedScale.DiscreteDissipative.sublevel"
         },
         {
           "id": "落@là@H2",
@@ -3097,7 +3097,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "耗竭终止、有限步良基穷尽（exhaustion / well-founded termination / Lfp）。",
-          "source_hint": "近现代不动点理论 / Dao.Core.Persistence.Lfp"
+          "source_hint": "近现代不动点理论 / Dao.Core.Kernel.Fixpoint.Lfp"
         },
         {
           "id": "尽@jǐn@H2",
@@ -3177,7 +3177,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "不可逆失核、彻底退出存续域（irrecoverable loss / exit from viability kernel）。",
-          "source_hint": "近现代存续分析 / Dao.Core.Persistence.ViabilityKernel"
+          "source_hint": "近现代存续分析 / Dao.Core.Kernel.Fixpoint.ViabilityKernel"
         },
         {
           "id": "丧@sāng@H1",
@@ -3256,7 +3256,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "蓄积储量、可支撑复返共续的缓冲池（accumulated buffer / conserved stock）。",
-          "source_hint": "近现代并发网络与耗散 / Dao.Core.Persistence.Network.pooled"
+          "source_hint": "近现代并发网络与耗散 / Dao.Core.Dissipation.OrderedScale.Network.pooled"
         }
       ]
     },

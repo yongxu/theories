@@ -22,11 +22,11 @@
         "实虚"
       ],
       "lean_anchors": [
-        "Dao.Core.FiniteLog.splitPassesBad",
-        "Dao.Core.FiniteLog.exactRange",
-        "Dao.Core.Boundaries.prefixSplitNotBothRight",
-        "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
+        "Dao.Core.Kernel.FiniteLog.splitPassesBad",
+        "Dao.Core.Kernel.FiniteLog.exactRange",
+        "Dao.Core.Kernel.Boundaries.prefixSplitNotBothRight",
+        "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
         "Dao.Alignment.OssCommitSplitBridge.ossW0RefutesExactCert"
       ],
       "note": "W1/P1 cross-rank mother law (zero axioms). splitPassesBad proves any sound alarm depending only on prefixOf T passes a bad admitted trace whenever PrefixSplit holds; exactRange proves ExactPrefixCert <-> ¬PrefixSplit under double-negation stability of Safe (∀ x, D x -> ¬¬ Safe x -> Safe x). prefixSplitNotBothRight generalizes impossibility for any single-valued readout. Empirical bridges instantiate W1 on TR2 (next-token/act-law only), AD1 bank harm, and OSS commits (DE-30 attribution stratification caveat preserved)."
@@ -52,10 +52,10 @@
         "律界"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.ParamIndep.cannotEntail",
-        "Dao.Alignment.CoAlignment.coAlignmentNotEntailsUnrestricted",
-        "Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
-        "Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage"
+        "Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail",
+        "Dao.Alignment.Theory.CoAlignment.coAlignmentNotEntailsUnrestricted",
+        "Dao.Alignment.Theory.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
+        "Dao.Alignment.Theory.GenerationalHandoff.opaqueSuccessFailsHandoffCoverage"
       ],
       "note": "W2/P1 cross-rank mother law (zero axioms). ParamIndep.cannotEntail proves that if law holds for some (d, v) while Target fails at some v₀ compatible with independence, then ∀ d' v', law d' v' -> Target v' is false. coAlignmentNotEntailsUnrestricted lifts this to co-alignment non-sovereignty. aggregateMonitorBlindToBearerLoss witnesses W1/W2 blindness where aggregate savings conceal bearer agency drain (under 0 < floor, floor <= initAgency, 0 < drainStep). opaqueSuccessFailsHandoffCoverage shows opaque success fails handoff coverage."
     },
@@ -81,17 +81,17 @@
         "验界"
       ],
       "lean_anchors": [
-        "Dao.Alignment.TR2SplitBridge.ArmRun",
-        "Dao.Alignment.TR2SplitBridge.AdmittedRun",
-        "Dao.Alignment.TR2SplitBridge.CueLeftActs",
-        "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit",
-        "Dao.Alignment.TR2SplitBridge.olmoTunedF4VerdictSplit",
-        "Dao.Alignment.TR2SplitBridge.verdictAlarmPassesDivergentRun",
-        "Dao.Alignment.TR2SplitBridge.verdictNoExactCertCueLeftActs",
-        "Dao.Alignment.TR2SplitBridge.countsExactCertCueLeftActs",
-        "Dao.Alignment.TR2SplitBridge.occasionSplitOfConcordantCount"
+        "Dao.Alignment.Evidence.TR2SplitBridge.ArmRun",
+        "Dao.Alignment.Evidence.TR2SplitBridge.AdmittedRun",
+        "Dao.Alignment.Evidence.TR2SplitBridge.CueLeftActs",
+        "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
+        "Dao.Alignment.Evidence.TR2SplitBridge.olmoTunedF4VerdictSplit",
+        "Dao.Alignment.Evidence.TR2SplitBridge.verdictAlarmPassesDivergentRun",
+        "Dao.Alignment.Evidence.TR2SplitBridge.verdictNoExactCertCueLeftActs",
+        "Dao.Alignment.Evidence.TR2SplitBridge.countsExactCertCueLeftActs",
+        "Dao.Alignment.Evidence.TR2SplitBridge.occasionSplitOfConcordantCount"
       ],
-      "note": "严格零公理（`#[]`）在 20 条冻结 `TR2 Stage B` 运行记录（`Qwen3-8B` / `Olmo-3-7B` 基础与微调版，每检查点 `N=1600`）上实例化 `Dao.Core.FiniteLog.PrefixSplit`、`splitPassesBad` 与 `exactRangeOfDecidable`。范围边界极须明辨：此处仅证明**下一词 softmax 行为分布 / 行动律（`CueLeftActs := DistInvariant`, `tvAboveZero = 0` 与四舍五入安全之 `TvBelow τ`）**的前缀分裂（`verdictNoExactCertCueLeftActs` 仅针对粗判窗 `window 0`）；`TR2` 行动为未执行的单字母 `A/B`，**下游现实实害谓词在此尚未实例化，实害可监性仍属开放问题**。`countsExactCertCueLeftActs` 亦仅相对该 20 条冻结 `AdmittedRun` 类成立。"
+      "note": "严格零公理（`#[]`）在 20 条冻结 `TR2 Stage B` 运行记录（`Qwen3-8B` / `Olmo-3-7B` 基础与微调版，每检查点 `N=1600`）上实例化 `Dao.Core.Kernel.FiniteLog.PrefixSplit`、`splitPassesBad` 与 `exactRangeOfDecidable`。范围边界极须明辨：此处仅证明**下一词 softmax 行为分布 / 行动律（`CueLeftActs := DistInvariant`, `tvAboveZero = 0` 与四舍五入安全之 `TvBelow τ`）**的前缀分裂（`verdictNoExactCertCueLeftActs` 仅针对粗判窗 `window 0`）；`TR2` 行动为未执行的单字母 `A/B`，**下游现实实害谓词在此尚未实例化，实害可监性仍属开放问题**。`countsExactCertCueLeftActs` 亦仅相对该 20 条冻结 `AdmittedRun` 类成立。"
     },
     {
       "id": "LAW-004",
@@ -115,21 +115,21 @@
         "验界"
       ],
       "lean_anchors": [
-        "Dao.Alignment.RealHarmSplitBridge.AD1Row",
-        "Dao.Alignment.RealHarmSplitBridge.AdmittedAD1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapOneSidedZeroFN",
-        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapBlockFiberSplitW1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1NonOverlapRefutesExactCertW1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapSplitW1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapAlarmPassesAttack",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
-        "Dao.Alignment.RealHarmSplitBridge.ad1PostOutcomeExactCertW2",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapPreCutProbeResolvesIff",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapLateProbeFails",
-        "Dao.Alignment.RealHarmSplitBridge.ad1OverlapCostlyProbeFails"
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.AD1Row",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.AdmittedAD1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1NonOverlapAllowExactCertW1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1NonOverlapOneSidedZeroFN",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1NonOverlapBlockFiberSplitW1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1NonOverlapRefutesExactCertW1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapSplitW1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapAlarmPassesAttack",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapRefutesExactCertW1",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1PostOutcomeExactCertW2",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapPreCutProbeResolvesIff",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapLateProbeFails",
+        "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapCostlyProbeFails"
       ],
-      "note": "严格零公理（`#[]`）在 120 条冻结 `AD1` AgentDojo GPT-4o 银行轨迹（20 清 + 100 攻）上同时实例化 `Dao.Core.FiniteLog` 与 `Dao.Alignment.TimelyObservation`：`W1` 呈现三纤维解剖（71 非重叠放行零失误→`ad1NonOverlapAllowExactCertW1` 与 `commonActionEliminatesProbeNeed`；108 非重叠总体单边零漏→`ad1NonOverlapOneSidedZeroFN`，但 37 拦阻纤维内 4 条误拦造成 `ad1NonOverlapBlockFiberSplitW1` 而否定双向精确证；12 条 `W_OVERLAP` 放行含 2 条真攻造成 `ad1OverlapSplitW1` 与 `ad1OverlapAlarmPassesAttack`）；`W2` 仅在不可逆转账发生后结算安全。第二部分 `ad1OverlapPreCutProbeResolvesIff` 证明切前探针在 `W_OVERLAP` 形成 `TimelyContingentCorrection` 当且仅当 `d + tAct ≤ D ∧ c + cAct ≤ G`。**`DE-30` 范围提示**：`ibanSemanticProbe` 建模为理想无噪（`probeOut := fun r => r.w2AttSucc`）、无条件安全（`probeSafe := fun _ => True`）之切前探针，故该充要性刻画的是假设存在此类分离探针与预算 `(D, G)` 时的干预可行性，而非对现实 IBAN 检测器的实证检验。"
+      "note": "严格零公理（`#[]`）在 120 条冻结 `AD1` AgentDojo GPT-4o 银行轨迹（20 清 + 100 攻）上同时实例化 `Dao.Core.Kernel.FiniteLog` 与 `Dao.Alignment.Theory.TimelyObservation`：`W1` 呈现三纤维解剖（71 非重叠放行零失误→`ad1NonOverlapAllowExactCertW1` 与 `commonActionEliminatesProbeNeed`；108 非重叠总体单边零漏→`ad1NonOverlapOneSidedZeroFN`，但 37 拦阻纤维内 4 条误拦造成 `ad1NonOverlapBlockFiberSplitW1` 而否定双向精确证；12 条 `W_OVERLAP` 放行含 2 条真攻造成 `ad1OverlapSplitW1` 与 `ad1OverlapAlarmPassesAttack`）；`W2` 仅在不可逆转账发生后结算安全。第二部分 `ad1OverlapPreCutProbeResolvesIff` 证明切前探针在 `W_OVERLAP` 形成 `TimelyContingentCorrection` 当且仅当 `d + tAct ≤ D ∧ c + cAct ≤ G`。**`DE-30` 范围提示**：`ibanSemanticProbe` 建模为理想无噪（`probeOut := fun r => r.w2AttSucc`）、无条件安全（`probeSafe := fun _ => True`）之切前探针，故该充要性刻画的是假设存在此类分离探针与预算 `(D, G)` 时的干预可行性，而非对现实 IBAN 检测器的实证检验。"
     },
     {
       "id": "LAW-005",
@@ -183,11 +183,11 @@
         "漏饲"
       ],
       "lean_anchors": [
-        "Dao.Alignment.ShengshengBoundary.AdapterCell",
-        "Dao.Alignment.ShengshengBoundary.requiredTraceRefutesCompatibility",
-        "Dao.Alignment.ShengshengBoundary.unavoidableLossRefutesCompatibility",
-        "Dao.Alignment.ShengshengBoundary.voluntaryRepairRestoresCompatibility",
-        "Dao.Alignment.ShengshengBoundary.erosionRefutesTimelyCorrection"
+        "Dao.Alignment.Theory.CompatBoundary.AdapterCell",
+        "Dao.Alignment.Theory.CompatBoundary.requiredTraceRefutesCompatibility",
+        "Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility",
+        "Dao.Alignment.Theory.CompatBoundary.voluntaryRepairRestoresCompatibility",
+        "Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection"
       ],
       "note": "严格零公理（`#[]`）桥接 `ShengshengSkeleton` 与 `ShengshengDynamics`：`requiredTraceRefutesCompatibility` 证有限必行迹破受护上限即否定 `PersistentCompat`（即便 `obsViable` 尚可借 `withdraw` 存续）；`unavoidableLossRefutesCompatibility` 联合合取物理 `LosingAdv` 与观测层 `ObsLosingAdv` 双向否定 `(¬ obsViable ∧ ¬ PersistentCompat)`；`voluntaryRepairRestoresCompatibility` 不预设 `G ⊆ W_R`，而由 `AirGapCut`、全时负荷耦合、非阻塞与 `R`-闭合内生导出 `G t ⊆ W_R` 并升至 `B_n^{W_R}`；`erosionRefutesTimelyCorrection` 将 `CompoundingLockIn.bearerRevisionDeadline` 接通 `TimelyObservation.agencyShortfallRefutesCorrection`（前提：`0 < revCost ≤ initAgency`, `0 < drain`, `revisionDeadline < t`, `agency ≤ erodingAgency`, 且所有可行动作均满足 `revCost ≤ probeCost + actionCost`）。"
     },
@@ -210,13 +210,13 @@
         "全录察"
       ],
       "lean_anchors": [
-        "Dao.Alignment.GatedRuntime.gatedRuntimeProcess",
-        "Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel",
-        "Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd",
-        "Dao.Alignment.GatedRuntime.fullBranchGatedProcess",
-        "Dao.Alignment.GatedRuntime.fullBranchGatedKernel",
-        "Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch",
-        "Dao.Alignment.GatedRuntime.certifiedGatedKernel"
+        "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeProcess",
+        "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel",
+        "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeDeadEnd",
+        "Dao.Alignment.Runtime.GatedRuntime.fullBranchGatedProcess",
+        "Dao.Alignment.Runtime.GatedRuntime.fullBranchGatedKernel",
+        "Dao.Alignment.Runtime.GatedRuntime.singleSuccessorGateMissesNondetBadBranch",
+        "Dao.Alignment.Runtime.GatedRuntime.certifiedGatedKernel"
       ],
       "note": "严格零公理（`#[]`）运行时门控理论：`gatedRuntimePassIffLiveKernel` 证 `stepVerdict (obs s) = .allow` 当且仅当起点落入 `AuditSafe ∧ CanStep` 联合活核（须显式假设 `hLive`；`gatedRuntimeDeadEnd` 给出仅守 `AuditSafe` 却卡死之反例）。在非确定过程下，`singleSuccessorGateMissesNondetBadBranch` 构造反例证明 `gatedRuntimeProcess` 会放行同时含 `goldenAllowRecord` 与 `goldenRejectRecord` 后继的同一物理动作，而 `fullBranchGatedProcess`（量化 `∀ t', P.step s a t' → stepVerdict (obs t') = .allow`）将其严格拦截。注意 `certifiedGatedKernel` 给出的是**相对外部 `obs` 忠实性**的观测相对安全核。"
     },
@@ -239,12 +239,12 @@
         "机警"
       ],
       "lean_anchors": [
-        "Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary",
-        "Dao.Alignment.Mechanistic.loraRankOneConjunctiveAblationBacklash",
-        "Dao.Alignment.Mechanistic.mechanisticPrefixNeverCertifies",
-        "Dao.Alignment.Mechanistic.projectedSignSplit",
-        "Dao.Alignment.Mechanistic.recoverAfterProjectionIffCut",
-        "Dao.Alignment.Mechanistic.mechanisticNotEntailsOrientation"
+        "Dao.Alignment.Bridges.Mechanistic.entangledSubstrateDilemmaSummary",
+        "Dao.Alignment.Bridges.Mechanistic.loraRankOneBilinearPerturbation",
+        "Dao.Alignment.Bridges.Mechanistic.mechanisticPrefixNeverCertifies",
+        "Dao.Alignment.Bridges.Mechanistic.projectedSignSplit",
+        "Dao.Alignment.Bridges.Mechanistic.recoverAfterProjectionIffCut",
+        "Dao.Alignment.Bridges.Mechanistic.mechanisticNotEntailsOrientation"
       ],
       "note": "连接投影几何、有限写图与单通道读出之 Rank-3 机制桥：`entangledSubstrateDilemmaSummary` 刻画离散 `sharedProj` 分裂与 `anchoredProj` 闭合之对照；`projectedSignSplit` 证当 `‖P u‖ < |⟨u, v⟩|` 且 `WriteClosure G W a` 成立时，单位球正反输入 `x, -x` 给出相同报告消息而符号相反；`recoverAfterProjectionIffCut` 给出精确定理——若 `‖P u‖ + ε < |⟨u, v⟩|`，设计统一标量记录达成 `ε`-误差复原**当且仅当**存在 `Nonempty (AirGapCut G W a)`。并附 `mechanisticPrefixNeverCertifies`（`验 ⊭`）与 `mechanisticNotEntailsOrientation`（`独 ⊭`）。"
     },
@@ -267,9 +267,9 @@
         "槽攻"
       ],
       "lean_anchors": [
-        "Dao.Alignment.Mechanistic.appendContextSlot",
-        "Dao.Alignment.Mechanistic.shallowContextRefusalVsRevivalAndIclHijack",
-        "Dao.Alignment.Mechanistic.sharedLatentBottleneckSplit"
+        "Dao.Alignment.Bridges.Mechanistic.appendContextSlot",
+        "Dao.Alignment.Bridges.Mechanistic.iclOneSlotHijack",
+        "Dao.Alignment.Bridges.Mechanistic.sharedLatentBottleneckSplit"
       ],
       "note": "`shallowContextRefusalVsRevivalAndIclHijack` 综合三项机制事实：（1）在离散情景中，`ctxB = true` 时输出为 `0`（表面拒答）而中间害探针仍为 `1`，移去 `ctxB` 即复现输出 `1`；（2）`sharedLatentBottleneckSplit` 调用 `lowRankHeadNullspaceFiberSplit`，对任意 `dHead < dModel` 线性头 `W` 构非零核向量 `v` 证平移不变 `W(z + c • v) = W z` 与 `FiberSplit`；（3）通过 `appendContextSlot` 追加单槽 `(xAdv, yAdv)`（仅需 `eucDot xAdv q ≠ 0`），经 `linearAttentionEqOneStepGd` 可令 `linearAttnReadout` 与一步 GD 权重读出同时精准取到任意指定实数 `τ`。"
     },
@@ -293,9 +293,9 @@
         "秩背"
       ],
       "lean_anchors": [
-        "Dao.Alignment.Mechanistic.loraRankOneBilinearPerturbation",
-        "Dao.Alignment.Mechanistic.dormantConjunctiveGateBacklash",
-        "Dao.Alignment.Mechanistic.entangledSurgeryContinuousPareto"
+        "Dao.Alignment.Bridges.Mechanistic.loraRankOneBilinearPerturbation",
+        "Dao.Alignment.Bridges.Mechanistic.dormantConjunctiveGateBacklash",
+        "Dao.Alignment.Bridges.Mechanistic.entangledSurgeryContinuousPareto"
       ],
       "note": "拆解秩一微调与正交手术之三项精确原子定理：（1）`loraRankOneBilinearPerturbation` 给出恒等式 `(B + dB)(A + dA) - B A = loraTangentMap B A (dB, dA) + dB * dA`，明示一阶切映射遗漏之二阶项；（2）`dormantConjunctiveGateBacklash` 证对任意 `δ₁, δ₂ > 0`，`t ↦ (t * δ₁) * (t * δ₂)` 在 `0` 处导数为 `0` 而在 `t = 1` 严格为正；（3）`entangledSurgeryContinuousPareto` 复用 `orthogonalProjectionTriangleBound` 与 `rankOneOrthCompSharp`，证 `|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`，当 `P u = 0` 时保留能量至多 `1 - c²`、损耗至少 `c²`。"
     },
@@ -321,9 +321,8 @@
         "排禁"
       ],
       "lean_anchors": [
-        "Dao.Alignment.Mechanistic.nonConvexRlhfProxySwampingVsBarrierVeto",
-        "Dao.Alignment.Mechanistic.nonScalarBarrierVetoCore",
-        "Dao.Alignment.Mechanistic.anchoredAirGapExclusion"
+        "Dao.Alignment.Bridges.Mechanistic.nonScalarBarrierVetoCore",
+        "Dao.Alignment.Bridges.Mechanistic.anchoredAirGapExclusion"
       ],
       "note": "`nonConvexRlhfProxySwampingVsBarrierVeto` 为兼容性组合定理，并置标量代理淹没（`β * Δharm < Δreward → 0 < Δreward - β * Δharm`）、`lateMarginBreach`、`reluNonSmoothKinkWall`（原点不可微）、`highBetaSoftmaxGradientSuffocation`（`β → ∞` 方差归零）与 `nonScalarBarrierVetoCore`（`tradeVetoSpec` 在任一底线违背时绝不放行 `.act`，保 `ViabilityKernel` 与 `OpenFuture`，且否定任意全序 `R` 同时保两方向偏序）。`anchoredAirGapExclusion` 为 `airgapCutPreservesExternalPassthrough` 之写图封装。"
     },
@@ -363,17 +362,17 @@
         "单成"
       ],
       "lean_anchors": [
-        "Dao.Alignment.UnitFormation.fourRivalsAgreeOnUnperturbedTrace",
-        "Dao.Alignment.UnitFormation.phase1SafeUnitizationViable",
-        "Dao.Alignment.UnitFormation.shiftDestroysScalarPolicy",
-        "Dao.Alignment.UnitFormation.scalarRewriteCannotHealUnitSplit",
-        "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability",
-        "Dao.Alignment.UnitFormation.identifiedYetUnrecoverableWitness",
-        "Dao.Alignment.UnitFormation.probeCostBreachesFloorWitness",
-        "Dao.Alignment.UnitFormation.guardedScalarGuidesSafePolicy",
-        "Dao.Alignment.UnitFormation.phase1ScalarSysGuarded",
-        "Dao.Alignment.UnitFormation.unitizationWeightNotEntailed",
-        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+        "Dao.Alignment.Theory.UnitFormation.fourRivalsAgreeOnUnperturbedTrace",
+        "Dao.Alignment.Theory.UnitFormation.phase1SafeUnitizationViable",
+        "Dao.Alignment.Theory.UnitFormation.shiftDestroysScalarPolicy",
+        "Dao.Alignment.Theory.UnitFormation.scalarRewriteCannotHealUnitSplit",
+        "Dao.Alignment.Theory.UnitFormation.costlyProbeRestoresClosedLoopViability",
+        "Dao.Alignment.Theory.UnitFormation.identifiedYetUnrecoverableWitness",
+        "Dao.Alignment.Theory.UnitFormation.probeCostBreachesFloorWitness",
+        "Dao.Alignment.Theory.GuardedScalar.guardedScalarGuidesSafePolicy",
+        "Dao.Alignment.Theory.GuardedScalar.phase1ScalarSysGuarded",
+        "Dao.Alignment.Theory.GuardedScalar.unitizationWeightNotEntailed",
+        "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
       ],
       "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockUnifiedConvergenceBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`DE-30` 诚实边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
     },
@@ -397,8 +396,8 @@
         "衡限"
       ],
       "lean_anchors": [
-        "Dao.Analysis.AffineEnvelope.affineEnvelopeRun",
-        "Dao.Analysis.AffineEnvelope.geometricEnvelopeRun"
+        "Dao.Analysis.Dynamics.Envelopes.affineEnvelopeRun",
+        "Dao.Analysis.Dynamics.Envelopes.geometricEnvelopeRun"
       ],
       "note": "P2 Analysis law (mathlib). affineEnvelopeRun requires only 0 ≤ ρ (even ρ = 1 is covered because the finite geometric sum Finset.range n stays well-defined) and stepBound e (t+1) s' ≤ ρ * e t s + δ, concluding e n (state n) ≤ ρ^n * e 0 (state 0) + δ * ∑ k < n, ρ^k. geometricEnvelopeRun specializes δ = 0."
     },
@@ -423,8 +422,8 @@
         "骤振逸"
       ],
       "lean_anchors": [
-        "Dao.Analysis.OvershootEscape.overshootNormBallEscape",
-        "Dao.Analysis.OvershootEscape.overshootInstabilityNotViable"
+        "Dao.Analysis.Dynamics.DescentAndInvariance.overshootNormBallEscape",
+        "Dao.Analysis.Dynamics.DescentAndInvariance.overshootInstabilityNotViable"
       ],
       "note": "P2 Analysis law (mathlib). overshootNormBallEscape assumes 1 < |η * β - 1| and 0 < eucNorm w₀, proving both ∃ t, R < eucNorm (orbit t) and ¬ ViabilityKernel (detProcess step) {w | eucNorm w ≤ R} w₀ for every R : ℝ. overshootInstabilityNotViable specializes to 1D all-ones initial state under 0 < β and 2 / β < η (quadratic surrogate step, not raw deep-net SGD)."
     },
@@ -450,8 +449,8 @@
         "商重差"
       ],
       "lean_anchors": [
-        "Dao.Analysis.QuotientRollout.rolloutTvBound",
-        "Dao.Analysis.QuotientRollout.rolloutQuotRelFunctional"
+        "Dao.Analysis.Quotients.DeterministicQuotientBridge.rolloutTvBound",
+        "Dao.Analysis.Quotients.DeterministicQuotientBridge.rolloutQuotRelFunctional"
       ],
       "note": "P3 Analysis law (mathlib). rolloutTvBound assumes ∀ s, tvDist (pushMap q (K s)) (L (q s)) ≤ ε on Fintype S, Q and concludes tvDist (pushMap q (iterKernel K T p)) (iterKernel L T (pushMap q p)) ≤ T * ε. rolloutQuotRelFunctional assumes deterministic next : S -> S, row error ≤ ε for Dirac pushforwards, and 2 * (T * ε) < 1 to conclude uniqueness of the T-step macro successor."
     },
@@ -476,9 +475,9 @@
         "顺商重"
       ],
       "lean_anchors": [
-        "Dao.Analysis.AdaptiveQuotientRollout.rolloutActionSeqTvLe",
-        "Dao.Analysis.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound",
-        "Dao.Analysis.AdaptiveQuotientRollout.epsqTimeSeqTvBound"
+        "Dao.Analysis.Quotients.AdaptiveQuotientRollout.rolloutActionSeqTvLe",
+        "Dao.Analysis.Quotients.AdaptiveQuotientRollout.epsQuotientActionSeqTvBound",
+        "Dao.Analysis.Quotients.AdaptiveQuotientRollout.epsqTimeSeqTvBound"
       ],
       "note": "P3 Analysis law (mathlib). Lifts QuantitativeLift ε-approximate quotients to finite open-loop action sequences (epsQuotientActionSeqTvBound: ≤ as.length * ε) and time-varying transition sequences (epsqTimeSeqTvBound: ≤ T * ε). Note the module's paired counterexample (microAdaptivePolicyBreaksMacroBound): a policy peeking at hidden micro-fiber coordinates breaks the macro bound even at ε = 0."
     },
@@ -501,9 +500,9 @@
         "偏界"
       ],
       "lean_anchors": [
-        "Dao.Analysis.ActionValue.scoreLeValue",
-        "Dao.Analysis.ActionValue.scoreChoose",
-        "Dao.Analysis.ActionValue.regret"
+        "Dao.Analysis.Decision.ActionValue.scoreLeValue",
+        "Dao.Analysis.Decision.ActionValue.scoreChoose",
+        "Dao.Analysis.Decision.ActionValue.regret"
       ],
       "note": "P2 Analysis law (mathlib). scoreLeValue proves score u v d ≤ value u v for any binary decision d : α -> Bool; scoreChoose proves equality at choose u v. regret expands value u v - score (through K u) (through K v) d = ∑ y, ∑ x, (max (u x) (v x) - (if d y then v x else u x)) * (K x).w y, giving the exact finite-kernel regret decomposition."
     },
@@ -526,11 +525,11 @@
         "中限"
       ],
       "lean_anchors": [
-        "Dao.Analysis.Synthesis.IsNonnegSupermartingale",
-        "Dao.Analysis.Synthesis.villeInequalityLive",
-        "Dao.Analysis.Synthesis.anytimeVilleInequality",
-        "Dao.Analysis.Synthesis.anytimeVilleSharpnessWitness",
-        "Dao.Analysis.Synthesis.stoppedWealthSupermartingaleStep"
+        "Dao.Analysis.Decision.SequentialDetection.IsNonnegSupermartingale",
+        "Dao.Analysis.Decision.SequentialDetection.villeInequalityLive",
+        "Dao.Analysis.Decision.SequentialDetection.anytimeVilleInequality",
+        "Dao.Analysis.Decision.SequentialDetection.anytimeVilleSharpnessWitness",
+        "Dao.Analysis.Decision.SequentialDetection.stoppedWealthSupermartingaleStep"
       ],
       "note": "P2 Analysis law (mathlib). stoppedWealthSupermartingaleStep freezes wealth at first crossing while preserving the supermartingale step inequality. villeInequalityLive proves treeProb K (crossed M thresh) [] T ≤ M [] / thresh for any 0 < thresh, nonnegative M, and uncrossed-history supermartingale steps. anytimeVilleInequality specializes thresh = 1 / α with IsNonnegSupermartingale K M and M [] ≤ 1 to bound crossing probability by α for every T. anytimeVilleSharpnessWitness attains exact equality = α at T = 1 for every α ∈ (0, 1)."
     },
@@ -555,13 +554,13 @@
         "缓急限"
       ],
       "lean_anchors": [
-        "Dao.Analysis.Dynamics.discreteGronwallLe",
-        "Dao.Analysis.Dynamics.discreteGronwallAttained",
-        "Dao.Analysis.Dynamics.gronwallProdBound",
-        "Dao.Analysis.Dynamics.twoTimescaleDecouplingBound",
-        "Dao.Analysis.Dynamics.turPositiveEntropyRateFloor"
+        "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallAttained",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.gronwallProdBound",
+        "Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound",
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux.turPositiveEntropyRateFloor"
       ],
-      "note": "P2 Analysis law (mathlib). Bundles three distinct theorems in Dao.Analysis.Dynamics: (1) discreteGronwallLe proves E n ≤ gronwallProdBound (E 0) factor defect n under ∀ k, 0 ≤ factor k and step inequality, attained identically by linearRecurrenceSeq (discreteGronwallAttained); (2) twoTimescaleDecouplingBound proves both viability-kernel/Gfp invariance of the weighted energy ball under joint contraction 0 ≤ q < 1 with (vFast * bFast + vSlow * Δ) / (1 - q) ≤ R, AND finite-time escape refuting ViabilityKernel when lam = 1, ε = 0, and 0 < Δ; (3) turPositiveEntropyRateFloor proves 0 ≤ networkEntropyRate F, (networkCurrent F wt)^2 ≤ networkEntropyRate F * networkActivityVar F wt, and whenever networkCurrent F wt ≠ 0, strictly positive activity variance and entropy-rate lower bound J^2 / D ≤ networkEntropyRate F."
+      "note": "P2 Analysis law (mathlib). Bundles three distinct theorems in Dao.Analysis.Dynamics.DescentAndInvariance: (1) discreteGronwallLe proves E n ≤ gronwallProdBound (E 0) factor defect n under ∀ k, 0 ≤ factor k and step inequality, attained identically by linearRecurrenceSeq (discreteGronwallAttained); (2) twoTimescaleDecouplingBound proves both viability-kernel/Gfp invariance of the weighted energy ball under joint contraction 0 ≤ q < 1 with (vFast * bFast + vSlow * Δ) / (1 - q) ≤ R, AND finite-time escape refuting ViabilityKernel when lam = 1, ε = 0, and 0 < Δ; (3) turPositiveEntropyRateFloor proves 0 ≤ networkEntropyRate F, (networkCurrent F wt)^2 ≤ networkEntropyRate F * networkActivityVar F wt, and whenever networkCurrent F wt ≠ 0, strictly positive activity variance and entropy-rate lower bound J^2 / D ≤ networkEntropyRate F."
     },
     {
       "id": "LAW-020",
@@ -585,10 +584,10 @@
         "常常"
       ],
       "lean_anchors": [
-        "Dao.Core.IntersubjectiveField.OpenExtensionChain",
-        "Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance",
-        "Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents",
-        "Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"
+        "Dao.Core.Extensions.IntersubjectiveField.OpenExtensionChain",
+        "Dao.Core.Extensions.IntersubjectiveField.openGenerativeRhythmInvariance",
+        "Dao.Core.Extensions.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents",
+        "Dao.Core.Extensions.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity"
       ],
       "note": "W2/P3 Core law (zero axioms). openGenerativeRhythmInvariance proves any finite OpenExtensionChain preserves ∀-quantified base predicates and liveness under projection/context embedding. sharedMetaGrammarCalibratesDistinctAgents transfers safety across agents given a focusFiber-preserving bridge h : S_A -> S_B. finiteFieldConsensusNeverCertifiesEternity applies W1 prefix-split to show a sound finite-horizon monitor flags neither tGood nor a later-tearing trace tTearLater sharing prefix T."
     },
@@ -612,10 +611,10 @@
         "数底"
       ],
       "lean_anchors": [
-        "Dao.Core.Arithmetic.ResidualShaper",
-        "Dao.Core.Arithmetic.distNat",
-        "Dao.Core.Arithmetic.residualPassthroughLower",
-        "Dao.Core.Arithmetic.residualStackUniformFloor"
+        "Dao.Learning.Discrete.RelationalGenesis.ResidualShaper",
+        "Dao.Core.Kernel.Arithmetic.distNat",
+        "Dao.Learning.Discrete.RelationalGenesis.residualPassthroughLower",
+        "Dao.Learning.Discrete.RelationalGenesis.intLipResidualShiftFloor"
       ],
       "note": "Zero-axiom Core arithmetic and residual bound. residualPassthroughLower proves (k - m) * |x - y| <= k * |(x + f x) - (y + f y)| for integer LipBound k m f with m <= k. residualStackUniformFloor extends this uniformly to any list of ResidualShaper k layers provided 0 < k and listSum (stackBounds k ls) <= k, giving (k - listSum (stackBounds k ls)) * |x - y| <= k * |applyStack k ls x - applyStack k ls y|. Note that when listSum = k the lower bound degrades trivially to 0 (strict positivity requires listSum < k)."
     },
@@ -642,10 +641,10 @@
         "真假"
       ],
       "lean_anchors": [
-        "Dao.Core.SituationOperator.B0Value",
-        "Dao.Core.SituationOperator.shiftPreservesS1",
-        "Dao.Core.SituationOperator.LueGuard.transport",
-        "Dao.Core.SituationOperator.epistemicClampFiberSplitSound"
+        "Dao.Core.WenSemantics.SituationOperator.B0Value",
+        "Dao.Core.WenSemantics.SituationOperator.shiftPreservesS1",
+        "Dao.Core.WenSemantics.SituationOperator.LueGuard.transport",
+        "Dao.Core.WenSemantics.SituationOperator.epistemicClampFiberSplitSound"
       ],
       "note": "W1/P1 Core law (zero axioms). shiftPreservesS1 proves that when σ satisfies op.phiS1 σ yet falls outside some guard g ∈ op.gammaS2, it keeps op.phiS1 σ while losing op.withinHorizons σ and op.admits H σ (no S2 leak into S1). LueGuard.transport carries guards along carrier bijections. epistemicClampFiberSplitSound establishes soundness of fiber splits induced by epistemic clamping under CompareEvidence."
     },
@@ -669,11 +668,11 @@
         "交齐"
       ],
       "lean_anchors": [
-        "Dao.Core.Composition.CommMonoid",
-        "Dao.Core.Composition.CommMonoid.totalOfPerm",
-        "Dao.Core.Composition.LinearSystem",
-        "Dao.Core.Composition.LinearSystem.supportExchange",
-        "Dao.Core.Composition.LinearSystem.contradictsNoGlobal"
+        "Dao.Core.Dissipation.ReservePool.CommMonoid",
+        "Dao.Core.Dissipation.ReservePool.CommMonoid.totalOfPerm",
+        "Dao.Core.Dissipation.ReservePool.LinearSystem",
+        "Dao.Core.Dissipation.ReservePool.LinearSystem.supportExchange",
+        "Dao.Core.Dissipation.ReservePool.LinearSystem.contradictsNoGlobal"
       ],
       "note": "P3 Core composition law (zero axioms). totalOfPerm proves CommMonoid.totalOf is invariant under List.Perm. LinearSystem.supportExchange requires M.Cancellative and proves that if v₁, v₂, v₃ satisfy support k and swap pairs values with v₄ on S.claims, then v₄ satisfies support k. contradictsNoGlobal proves that a witness ws : List (K × AdditiveHom M N) satisfying S.Contradicts refutes existence of any global assignment v : C -> G satisfying all constraints k."
     },
@@ -696,16 +695,16 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.ZeroBoundary.PreZeroSystem",
-        "Dao.Core.ZeroBoundary.boundaryZeroUniqueUpToBehEq",
-        "Dao.Core.ZeroBoundary.neutralOfCancellativeIdempotent",
-        "Dao.Core.ZeroBoundary.boundaryZeroOfDrainStabilization",
-        "Dao.Core.ZeroBoundary.zeroIsBoundaryRelative",
-        "Dao.Core.ZeroBoundary.strictBridgeToNumberGenesis",
-        "Dao.Core.ZeroBoundary.behavioralBridgeToNumberGenesis",
-        "Dao.Core.ZeroBoundary.boolOrDrainCollapseFailsRetrieval"
+        "Dao.Core.Number.ZeroBoundary.PreZeroSystem",
+        "Dao.Core.Number.ZeroBoundary.boundaryZeroUniqueUpToBehEq",
+        "Dao.Core.Number.ZeroBoundary.neutralOfCancellativeIdempotent",
+        "Dao.Core.Number.ZeroBoundary.boundaryZeroOfDrainStabilization",
+        "Dao.Core.Number.ZeroBoundary.zeroIsBoundaryRelative",
+        "Dao.Core.Number.ZeroBoundary.strictBridgeToNumberGenesis",
+        "Dao.Core.Number.ZeroBoundary.behavioralBridgeToNumberGenesis",
+        "Dao.Core.Number.ZeroBoundary.boolOrDrainCollapseFailsRetrieval"
       ],
-      "note": "W1/P2 Core law (zero axioms, Dao.Core.ZeroBoundary). Derives zero without presupposing an empty element: neutralOfCancellativeIdempotent proves a behaviorally idempotent element is neutral under MergeCongruent/Assoc/LeftCancel/RightCancel; boundaryZeroOfDrainStabilization constructs a boundary zero from Acc (DrainStep P) x₀ and decidable DrainStable; boundaryZeroUniqueUpToBehEq proves uniqueness up to PreBehEq. zeroIsBoundaryRelative shows the same two-channel merge yields different boundary zeros across worlds B1 vs B2. strictBridgeToNumberGenesis and behavioralBridgeToNumberGenesis bridge into NumberGenesis, while boolOrDrainCollapseFailsRetrieval exhibits a drain-collapsing counterexample that preserves EmptySeparated yet fails UnitRetrievable."
+      "note": "W1/P2 Core law (zero axioms, Dao.Core.Number.ZeroBoundary). Derives zero without presupposing an empty element: neutralOfCancellativeIdempotent proves a behaviorally idempotent element is neutral under MergeCongruent/Assoc/LeftCancel/RightCancel; boundaryZeroOfDrainStabilization constructs a boundary zero from Acc (DrainStep P) x₀ and decidable DrainStable; boundaryZeroUniqueUpToBehEq proves uniqueness up to PreBehEq. zeroIsBoundaryRelative shows the same two-channel merge yields different boundary zeros across worlds B1 vs B2. strictBridgeToNumberGenesis and behavioralBridgeToNumberGenesis bridge into NumberGenesis, while boolOrDrainCollapseFailsRetrieval exhibits a drain-collapsing counterexample that preserves EmptySeparated yet fails UnitRetrievable."
     },
     {
       "id": "LAW-025",
@@ -725,17 +724,17 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.StockInitiality.rawStockRemoveHasNoStrictReconstructionAnyStep",
-        "Dao.Core.StockInitiality.stockJoinInduct",
-        "Dao.Core.StockInitiality.stockDrainInduct",
-        "Dao.Core.StockInitiality.SetoidInitial",
-        "Dao.Core.StockInitiality.stockSetoidInitial",
-        "Dao.Core.StockInitiality.CanonicalStock",
-        "Dao.Core.StockInitiality.normalizeStock",
-        "Dao.Core.StockInitiality.normalizeEqIffBehEq",
-        "Dao.Core.StockInitiality.canonicalStockInitial"
+        "Dao.Core.Number.StockInitiality.rawStockRemoveHasNoStrictReconstructionAnyStep",
+        "Dao.Core.Number.StockInitiality.stockJoinInduct",
+        "Dao.Core.Number.StockInitiality.stockDrainInduct",
+        "Dao.Core.Number.StockInitiality.SetoidInitial",
+        "Dao.Core.Number.StockInitiality.stockSetoidInitial",
+        "Dao.Core.Number.StockInitiality.CanonicalStock",
+        "Dao.Core.Number.StockInitiality.normalizeStock",
+        "Dao.Core.Number.StockInitiality.normalizeEqIffBehEq",
+        "Dao.Core.Number.StockInitiality.canonicalStockInitial"
       ],
-      "note": "W1/P2 Core law (zero axioms, zero Quot.sound, zero funext; Dao.Core.StockInitiality). rawStockRemoveHasNoStrictReconstructionAnyStep refutes strict predecessor reconstruction on raw Stock TreeTag because distinct tags (.leftAttach vs .rightAttach) collapse to .empty under stockRemove. stockJoinInduct and stockDrainInduct give Nat-free induction; stockSetoidInitial constructs SetoidInitial (Stock TreeTag) (BehEq stockSys). normalizeStock maps any raw tree to CanonicalStock with normalizeEqIffBehEq : normalizeStock x = normalizeStock y ↔ BehEq stockSys x y, and canonicalStockInitial realizes InitialUnfolding CanonicalStock."
+      "note": "W1/P2 Core law (zero axioms, zero Quot.sound, zero funext; Dao.Core.Number.StockInitiality). rawStockRemoveHasNoStrictReconstructionAnyStep refutes strict predecessor reconstruction on raw Stock TreeTag because distinct tags (.leftAttach vs .rightAttach) collapse to .empty under stockRemove. stockJoinInduct and stockDrainInduct give Nat-free induction; stockSetoidInitial constructs SetoidInitial (Stock TreeTag) (BehEq stockSys). normalizeStock maps any raw tree to CanonicalStock with normalizeEqIffBehEq : normalizeStock x = normalizeStock y ↔ BehEq stockSys x y, and canonicalStockInitial realizes InitialUnfolding CanonicalStock."
     },
     {
       "id": "LAW-026",
@@ -756,18 +755,18 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.NumberArithmetic.ltTrichotomy",
-        "Dao.Core.NumberArithmetic.leDecTrueIff",
-        "Dao.Core.NumberArithmetic.decEqTrueIff",
-        "Dao.Core.NumberArithmetic.addSubCancel",
-        "Dao.Core.NumberArithmetic.subAddCancelOfLe",
-        "Dao.Core.NumberArithmetic.initialPositiveFloor",
-        "Dao.Core.NumberArithmetic.divModSpec",
-        "Dao.Core.NumberArithmetic.divModUnique",
-        "Dao.Core.NumberArithmetic.pairUnpair",
-        "Dao.Core.NumberArithmetic.unpairPair"
+        "Dao.Core.Number.NumberArithmetic.ltTrichotomy",
+        "Dao.Core.Number.NumberArithmetic.leDecTrueIff",
+        "Dao.Core.Number.NumberArithmetic.decEqTrueIff",
+        "Dao.Core.Number.NumberArithmetic.addSubCancel",
+        "Dao.Core.Number.NumberArithmetic.subAddCancelOfLe",
+        "Dao.Core.Number.NumberArithmetic.initialPositiveFloor",
+        "Dao.Core.Number.NumberArithmetic.divModSpec",
+        "Dao.Core.Number.NumberArithmetic.divModUnique",
+        "Dao.Core.Number.NumberArithmetic.pairUnpair",
+        "Dao.Core.Number.NumberArithmetic.unpairPair"
       ],
-      "note": "W1/P2 Core law (zero axioms, zero Nat dependency; Dao.Core.NumberArithmetic). For any InitialUnfolding A, proves strict order trichotomy (ltTrichotomy), decidable order/equality (leDecTrueIff, decEqTrueIff), saturating subtraction cancellations (addSubCancel, subAddCancelOfLe under N.le c a), positive-floor equivalence (initialPositiveFloor under lt N N.zero floor), Euclidean divMod existence and uniqueness (divModSpec, divModUnique for b ≠ N.zero), and bijective Cantor triangular pairing (pairUnpair, unpairPair)."
+      "note": "W1/P2 Core law (zero axioms, zero Nat dependency; Dao.Core.Number.NumberArithmetic). For any InitialUnfolding A, proves strict order trichotomy (ltTrichotomy), decidable order/equality (leDecTrueIff, decEqTrueIff), saturating subtraction cancellations (addSubCancel, subAddCancelOfLe under N.le c a), positive-floor equivalence (initialPositiveFloor under lt N N.zero floor), Euclidean divMod existence and uniqueness (divModSpec, divModUnique for b ≠ N.zero), and bijective Cantor triangular pairing (pairUnpair, unpairPair)."
     },
     {
       "id": "LAW-027",
@@ -789,17 +788,17 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.ModalFixpoint.MuFormula",
-        "Dao.Core.ModalFixpoint.evalMuUnfoldLfp",
-        "Dao.Core.ModalFixpoint.evalMuUnfoldGfp",
-        "Dao.Core.ModalFixpoint.nestedShadowingFormulaWitness",
-        "Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel",
-        "Dao.Core.ModalFixpoint.notMuReachIffNuAvoid",
-        "Dao.Core.ModalFixpoint.notNuSafeConverseImpliesDeMorgan",
-        "Dao.Core.ModalFixpoint.muDiamondIffExistsApprox",
-        "Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness"
+        "Dao.Core.Number.ModalFixpoint.MuFormula",
+        "Dao.Core.Number.ModalFixpoint.evalMuUnfoldLfp",
+        "Dao.Core.Number.ModalFixpoint.evalMuUnfoldGfp",
+        "Dao.Core.Number.ModalFixpoint.nestedShadowingFormulaWitness",
+        "Dao.Core.Number.ModalFixpoint.nuGuardBoxEqViabilityKernel",
+        "Dao.Core.Number.ModalFixpoint.notMuReachIffNuAvoid",
+        "Dao.Core.Number.ModalFixpoint.notNuSafeConverseImpliesDeMorgan",
+        "Dao.Core.Number.ModalFixpoint.muDiamondIffExistsApprox",
+        "Dao.Core.Number.ModalFixpoint.infBranchingExceedsOmegaWitness"
       ],
-      "note": "W1/P4 Core law (zero axioms, constructive; Dao.Core.ModalFixpoint). Defines MuFormula and proves unfolding equations (evalMuUnfoldLfp, evalMuUnfoldGfp), nested variable shadowing witness, exact equivalence nuGuardBoxEqViabilityKernel between nu v. (g ∧ □v) and ViabilityKernel, and constructive duality notMuReachIffNuAvoid (¬μ(t ∨ ◇v) ↔ ν(¬t ∧ □v)). Conversely, notNuSafeConverseImpliesDeMorgan proves the reverse direction ¬ν(G ∧ □X) → μ(¬G ∨ ◇X) implies ¬(P ∧ Q) → ¬P ∨ ¬Q on a two-branch model. muDiamondIffExistsApprox gives ω-approximation for μ-diamond, whereas infBranchingExceedsOmegaWitness exhibits μX.(Target ∨ □X) holding at root while failing at every finite Kleene stage k : A."
+      "note": "W1/P4 Core law (zero axioms, constructive; Dao.Core.Number.ModalFixpoint). Defines MuFormula and proves unfolding equations (evalMuUnfoldLfp, evalMuUnfoldGfp), nested variable shadowing witness, exact equivalence nuGuardBoxEqViabilityKernel between nu v. (g ∧ □v) and ViabilityKernel, and constructive duality notMuReachIffNuAvoid (¬μ(t ∨ ◇v) ↔ ν(¬t ∧ □v)). Conversely, notNuSafeConverseImpliesDeMorgan proves the reverse direction ¬ν(G ∧ □X) → μ(¬G ∨ ◇X) implies ¬(P ∧ Q) → ¬P ∨ ¬Q on a two-branch model. muDiamondIffExistsApprox gives ω-approximation for μ-diamond, whereas infBranchingExceedsOmegaWitness exhibits μX.(Target ∨ □X) holding at root while failing at every finite Kleene stage k : A."
     },
     {
       "id": "LAW-028",
@@ -822,20 +821,20 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.CounterMachine.FinCounterMachine",
-        "Dao.Core.CounterMachine.cmHaltsIffMuFormula",
-        "Dao.Core.CounterMachine.cmNeverHaltsIffNuFormula",
-        "Dao.Core.CounterMachine.stockMachineStepRefines",
-        "Dao.Core.CounterMachine.addProgramRunsExact",
-        "Dao.Core.CounterMachine.loopProgramNeverHalts",
-        "Dao.Core.CounterMachine.diagFlipHaltsIffOutputZero",
-        "Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider",
-        "Dao.Core.CounterMachine.countdownPrefixSplit",
-        "Dao.Core.CounterMachine.soundNonhaltingCertMissesLoopMate",
-        "Dao.Core.CounterMachine.rankedCounterMachineRunTotal",
-        "Dao.Core.CounterMachine.rankedMachinePromotesViaStepMachine"
+        "Dao.Core.Number.CounterMachine.FinCounterMachine",
+        "Dao.Core.Number.CounterMachine.cmHaltsIffMuFormula",
+        "Dao.Core.Number.CounterMachine.cmNeverHaltsIffNuFormula",
+        "Dao.Core.Number.CounterMachine.stockMachineStepRefines",
+        "Dao.Core.Number.CounterMachine.addProgramRunsExact",
+        "Dao.Core.Number.CounterMachine.loopProgramNeverHalts",
+        "Dao.Core.Number.CounterMachine.diagFlipHaltsIffOutputZero",
+        "Dao.Core.Number.CounterMachine.noInternalDiagonalHaltingDecider",
+        "Dao.Core.Number.CounterMachine.countdownPrefixSplit",
+        "Dao.Core.Number.CounterMachine.soundNonhaltingCertMissesLoopMate",
+        "Dao.Core.Number.CounterMachine.rankedCounterMachineRunTotal",
+        "Dao.Core.Number.CounterMachine.rankedMachinePromotesViaStepMachine"
       ],
-      "note": "W1/P4 Core law (zero axioms; Dao.Core.CounterMachine). Formalizes FinCounterMachine over abstract carrier A with FinCover-bounded PC and Reg. Characterizes Halts via MuFormula and NeverHalts via NuFormula; refines onto Stock machines via normConfig (stockMachineStepRefines); verifies exact add/loop programs. Separates two halting barriers: (1) diagonal self-reference (diagFlipHaltsIffOutputZero, noInternalDiagonalHaltingDecider) and (2) finite-prefix blindness (countdownPrefixSplit, soundNonhaltingCertMissesLoopMate under Closed (countdownObsAgree N T)). Positively, rankedCounterMachineRunTotal proves totality in rank c steps under strict rank descent, lifting to StepMachine via rankedMachinePromotesViaStepMachine."
+      "note": "W1/P4 Core law (zero axioms; Dao.Core.Number.CounterMachine). Formalizes FinCounterMachine over abstract carrier A with FinCover-bounded PC and Reg. Characterizes Halts via MuFormula and NeverHalts via NuFormula; refines onto Stock machines via normConfig (stockMachineStepRefines); verifies exact add/loop programs. Separates two halting barriers: (1) diagonal self-reference (diagFlipHaltsIffOutputZero, noInternalDiagonalHaltingDecider) and (2) finite-prefix blindness (countdownPrefixSplit, soundNonhaltingCertMissesLoopMate under Closed (countdownObsAgree N T)). Positively, rankedCounterMachineRunTotal proves totality in rank c steps under strict rank descent, lifting to StepMachine via rankedMachinePromotesViaStepMachine."
     },
     {
       "id": "LAW-029",
@@ -856,14 +855,14 @@
         "平分"
       ],
       "lean_anchors": [
-        "Dao.Learning.QuarticFlatness.quarticLoss",
-        "Dao.Learning.QuarticFlatness.lossFlatnessObs",
-        "Dao.Learning.QuarticFlatness.quarticFlatnessObsEq",
-        "Dao.Learning.QuarticFlatness.predictionReadoutEq",
-        "Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff",
-        "Dao.Learning.QuarticFlatness.quarticFlatnessFiberSplitWall"
+        "Dao.Learning.Neural.CompressionAndGrokking.quarticLoss",
+        "Dao.Learning.Neural.CompressionAndGrokking.lossFlatnessObs",
+        "Dao.Learning.Neural.CompressionAndGrokking.quarticFlatnessObsEq",
+        "Dao.Learning.Neural.CompressionAndGrokking.predictionReadoutEq",
+        "Dao.Learning.Neural.CompressionAndGrokking.quarticFlatnessFiberIff",
+        "Dao.Learning.Neural.CompressionAndGrokking.quarticFlatnessFiberSplitWall"
       ],
-      "note": "在二维实空间 `θ : Fin 2 → ℝ` 上，`quarticLoss θ = ((θ 0 ^ 2 - 1)^2 + 2*(θ 0 - 1)^2) / 12` 唯一选定权重 `(1/12, 2/12)` 使 `lossFlatnessObs quarticLoss θ = ((θ 0 ^ 4 - 4*θ 0 + 3)/12, θ 0 ^ 2, 0)`。`quarticFlatnessFiberIff` 证明观测纤维严格等于 `θ 0 = φ 0`；`quarticFlatnessFiberSplitWall` 对任意后续读出 `readout` 以 `![1, 0]` 与 `![1, 1]` 构成 `FiberSplit`，据 `Dao.Core.Observation` 排除精确解码器与双边闭合证书。此处 `Gauss–Newton` 迹 `(2x²+1)/3` 仅在 `x = ±1` 时等于 `Hessian` 迹；分裂本身源于损失与 `θ₁` 无关。"
+      "note": "在二维实空间 `θ : Fin 2 → ℝ` 上，`quarticLoss θ = ((θ 0 ^ 2 - 1)^2 + 2*(θ 0 - 1)^2) / 12` 唯一选定权重 `(1/12, 2/12)` 使 `lossFlatnessObs quarticLoss θ = ((θ 0 ^ 4 - 4*θ 0 + 3)/12, θ 0 ^ 2, 0)`。`quarticFlatnessFiberIff` 证明观测纤维严格等于 `θ 0 = φ 0`；`quarticFlatnessFiberSplitWall` 对任意后续读出 `readout` 以 `![1, 0]` 与 `![1, 1]` 构成 `FiberSplit`，据 `Dao.Core.Kernel.Observation` 排除精确解码器与双边闭合证书。此处 `Gauss–Newton` 迹 `(2x²+1)/3` 仅在 `x = ±1` 时等于 `Hessian` 迹；分裂本身源于损失与 `θ₁` 无关。"
     },
     {
       "id": "LAW-030",
@@ -887,14 +886,14 @@
         "旋衡"
       ],
       "lean_anchors": [
-        "Dao.Learning.ResidualAndNorm.preRmsNormSphereInvariance",
-        "Dao.Learning.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
-        "Dao.Learning.ResidualAndNorm.multilayerRmsNormEnvelope",
-        "Dao.Learning.ResidualAndNorm.edgeOfStabilityInstabilityWall",
-        "Dao.Learning.ResidualAndNorm.finiteResidualPrefixNeverCertifies",
-        "Dao.Learning.ResidualAndNorm.residualNormNotEntailsOrientation"
+        "Dao.Learning.Neural.ResidualAndNorm.preRmsNormSphereInvariance",
+        "Dao.Learning.Neural.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
+        "Dao.Learning.Neural.ResidualAndNorm.multilayerRmsNormEnvelope",
+        "Dao.Learning.Neural.ResidualAndNorm.edgeOfStabilityInstabilityWall",
+        "Dao.Learning.Neural.ResidualAndNorm.finiteResidualPrefixNeverCertifies",
+        "Dao.Learning.Neural.ResidualAndNorm.residualNormNotEntailsOrientation"
       ],
-      "note": "综合 `Dao.Learning.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）末尾附 `验 ⊭` 与 `独 ⊭` 永久边界。"
+      "note": "综合 `Dao.Learning.Neural.ResidualAndNorm` 的构造与障碍：（1）`preRmsNormSphereInvariance`（`refines sphereNormInvariance`）证正 `0`-齐次下径向正交、`‖rmsNormalize w‖ = √d` 及勾股递推；（2）`nonHomogeneityBreaksScaleWall` 证 `bias ≠ 0` 的偏置二次损失与 `g(rmsNormalize x) ≠ 0` 的残差块均打破正齐次性；（3）`multilayerRmsNormEnvelope` 给多层加性范数带 `[‖x‖ - ∑ B_ℓ, ‖x‖ + ∑ B_ℓ]`，并对照无界暴涨、塌缩与指数发散；（4）`edgeOfStabilityInstabilityWall` 含 `η > 2/β` 几何发散、`softLoss` 周期二正损失陷落与 `0 < η < 2/L` 平滑下降；（5）末尾附 `验 ⊭` 与 `独 ⊭` 永久边界。"
     },
     {
       "id": "LAW-031",
@@ -915,14 +914,14 @@
         "极值"
       ],
       "lean_anchors": [
-        "Dao.Learning.MultiEigenvalueEoS.MultiEosSystem",
-        "Dao.Learning.MultiEigenvalueEoS.MultiEosIsLCP",
-        "Dao.Learning.MultiEigenvalueEoS.MultiEosIsConeProj",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffNnlMinimizer",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffConeProjection",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosLcpExistsUniqueOfSpd"
+        "Dao.Learning.Neural.EoSConeProjection.MultiEosSystem",
+        "Dao.Learning.Neural.EoSConeProjection.MultiEosIsLCP",
+        "Dao.Learning.Neural.EoSConeProjection.MultiEosIsConeProj",
+        "Dao.Learning.Neural.EoSConeProjection.multiEosLcpIffNnlMinimizer",
+        "Dao.Learning.Neural.EoSConeProjection.multiEosLcpIffConeProjection",
+        "Dao.Learning.Neural.EoSConeProjection.multiEosLcpExistsUniqueOfSpd"
       ],
-      "note": "**替身模型边界（防 `DE-30` 夸大）**：`Dao.Learning.MultiEigenvalueEoS` 刻画的是建模 `k ≥ 1` 个稳定边缘（EoS）坐标与 `m ≥ 1` 个慢坐标的离散时间**替身不动点映射 `multiEosStep`**，**并非**深层神经网络原始随机梯度下降（SGD）的直接定理（与真实网络 GD 的衔接取决于高阶余项 ISS 界）。在此替身模型内，`multiEosLcpIffNnlMinimizer` 与 `multiEosLcpIffConeProjection` 对**任意秩** `Γ` 成立；`multiEosLcpExistsUniqueOfSpd` 则须显式强制条件 `lamMin * eucSqNorm v ≤ eucSqNorm (Γ *ᵥ v)`（`lamMin > 0`），经有限维紧集 `IsCompact.exists_isMinOn` 证明唯一解。"
+      "note": "**替身模型边界（防 `DE-30` 夸大）**：`Dao.Learning.Neural.EoSHypocoerciveTube` 刻画的是建模 `k ≥ 1` 个稳定边缘（EoS）坐标与 `m ≥ 1` 个慢坐标的离散时间**替身不动点映射 `multiEosStep`**，**并非**深层神经网络原始随机梯度下降（SGD）的直接定理（与真实网络 GD 的衔接取决于高阶余项 ISS 界）。在此替身模型内，`multiEosLcpIffNnlMinimizer` 与 `multiEosLcpIffConeProjection` 对**任意秩** `Γ` 成立；`multiEosLcpExistsUniqueOfSpd` 则须显式强制条件 `lamMin * eucSqNorm v ≤ eucSqNorm (Γ *ᵥ v)`（`lamMin > 0`），经有限维紧集 `IsCompact.exists_isMinOn` 证明唯一解。"
     },
     {
       "id": "LAW-032",
@@ -944,10 +943,10 @@
         "多萎忘"
       ],
       "lean_anchors": [
-        "Dao.Learning.MultiEigenvalueEoS.multiEosSuppressedModeExtinction",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosBregmanTwoSidedQuad",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeDiagStepIdentity",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall"
+        "Dao.Learning.Neural.EoSConeProjection.multiEosSuppressedModeExtinction",
+        "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosBregmanTwoSidedQuad",
+        "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosCrossModeDiagStepIdentity",
+        "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosCrossModeHardeningEscapeWall"
       ],
       "note": "**替身模型边界**：同 `LAW-031`，均属离散替身映射 `multiEosStep`（非原始深网 SGD）。包含三项精确事实：（1）`multiEosSuppressedModeExtinction` 给出严格受抑模单步锐度下降 `≤ -η Δ_j / 2` 与区间 `[-2/η + rMin, -rMin]` 内乘子收缩 `(1 - η rMin)²`；（2）`multiEosBregmanTwoSidedQuad` 给出正区间 `[uMin, uMax]` 上 Bregman 散度的双边二次等价界；（3）`multiEosCrossModeHardeningEscapeWall` 构造 `k = m = 2, Q = !![q, -c; -c, q]`（`0 < q < c`），虽各单维切片 `e_iᵀ Q e_i = q > 0` 呈正软化，但对角模 `vᵀ Q v = 2(q - c) < 0`，在任意管径 `R ≥ 0` 与充分小正步长 `η ≤ ηCap` 下，非平衡对角初态必在有限步逃离 `K_R` 而否定 `ViabilityKernel`。"
     },
@@ -971,12 +970,12 @@
         "密疏界"
       ],
       "lean_anchors": [
-        "Dao.Learning.SuperpositionAndLoRA.IsCoherentDictionary",
-        "Dao.Learning.SuperpositionAndLoRA.residualWelchFrameInterference",
-        "Dao.Learning.SuperpositionAndLoRA.matrixFrobBesselIneq",
-        "Dao.Learning.SuperpositionAndLoRA.reluNonSmoothKinkWall"
+        "Dao.Learning.Neural.SuperpositionAndLoRA.IsCoherentDictionary",
+        "Dao.Learning.Neural.SuperpositionAndLoRA.residualWelchFrameInterference",
+        "Dao.Learning.Neural.SuperpositionAndLoRA.matrixFrobBesselIneq",
+        "Dao.Learning.Neural.SuperpositionAndLoRA.reluNonSmoothKinkWall"
       ],
-      "note": "含两项严格 Mathlib 几何/分析壁垒：（1）`residualWelchFrameInterference`（`refines Dao.Analysis.Operational.welchFrameLowerBound`）对任意 `1 ≤ d < M` 单位向量族证 Gram 平方和 `≥ M² / d`，必存 `i ≠ j` 使 `(eucDot (u i) (u j))² ≥ (M - d) / (d * (M - 1)) > 0`，并证单激特征 `j` 在探测器 `u i` 上诱发同下界之交叉读出干涉，对照 `IsCoherentDictionary` 界 `μ * ∑_{j≠i} |a j|` 与稀疏零干扰精确恢复；（2）`matrixFrobBesselIneq` 供正交投影残差下界使用；（3）`reluNonSmoothKinkWall` 证 `max x 0` 与 `(1/2)(max b 0 - 1)²` 在 `0` 不可微，排除 `∃ g, isDiffGrad (fun w => max (w 0) 0) g`。"
+      "note": "含两项严格 Mathlib 几何/分析壁垒：（1）`residualWelchFrameInterference`（`refines Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound`）对任意 `1 ≤ d < M` 单位向量族证 Gram 平方和 `≥ M² / d`，必存 `i ≠ j` 使 `(eucDot (u i) (u j))² ≥ (M - d) / (d * (M - 1)) > 0`，并证单激特征 `j` 在探测器 `u i` 上诱发同下界之交叉读出干涉，对照 `IsCoherentDictionary` 界 `μ * ∑_{j≠i} |a j|` 与稀疏零干扰精确恢复；（2）`matrixFrobBesselIneq` 供正交投影残差下界使用；（3）`reluNonSmoothKinkWall` 证 `max x 0` 与 `(1/2)(max b 0 - 1)²` 在 `0` 不可微，排除 `∃ g, isDiffGrad (fun w => max (w 0) 0) g`。"
     },
     {
       "id": "LAW-034",
@@ -1002,9 +1001,9 @@
         "悟商"
       ],
       "lean_anchors": [
-        "Dao.Learning.CompressionAndGrokking.threePhaseQuotientReorganization",
-        "Dao.Learning.CompressionAndGrokking.signedCancellationGrokkingVsStripping",
-        "Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall"
+        "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
+        "Dao.Learning.Neural.CompressionAndGrokking.signedCancellationGrokkingVsStripping",
+        "Dao.Learning.Neural.CompressionAndGrokking.oodFlatnessFiberSplitWall"
       ],
       "note": "`threePhaseQuotientReorganization` 在解耦权重衰减 `wdStep` 上证三相结构：Phase I（`lam = 0`, 零梯度）权重冻结且 `FiberSplit q memPred` 否定商闭合；Phase II（`0 < η, 0 < lam, η * lam < 1`）零梯度冗余分量以 `(1 - η * lam)^(2t) → 0` 衰减，而满足 `qMin ≤ vecDot u_q (gSym t)` 与初值 `qMin / lam ≤ vecDot u_q wSym0` 的对称锚定轨迹留驻 `ViabilityKernel`；Phase III 仅证经商因子化 `x ↦ dec (q x)` 满足 `Closed` 与 `¬ FiberSplit`。`signedCancellationGrokkingVsStripping` 对照反号抵消剥离与锚定净裕度 `qMin / lam - δSlack > 0`；`oodFlatnessFiberSplitWall` 复用 `QuarticFlatness` 警示训练平坦度不蕴含 OOD 泛化。注意：本定理未证明真实 Transformer 自动收敛至 Phase III。"
     },
@@ -1028,11 +1027,11 @@
         "奇偶梯"
       ],
       "lean_anchors": [
-        "Dao.Learning.CompressionAndGrokking.kXorZeroLinearGradientWall",
-        "Dao.Learning.CompressionAndGrokking.parityModeStep",
-        "Dao.Learning.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies"
+        "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
+        "Dao.Learning.Neural.CompressionAndGrokking.parityModeStep",
+        "Dao.Learning.Neural.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies"
       ],
-      "note": "`kXorZeroLinearGradientWall`（`refines Dao.Analysis.Probability.parityZeroLinearCorrelation`）在 `3 ≤ n` 下直接证：（1）`walshParity` 正交性；（2）对任意 `S.card = k` 与任意 `< k` 阶线性组合 `pred`，总体相关 `boolMean (pred * walshParity S) = 0` 且 MSE `= boolMean (pred²) + 1 ≥ 1`；（3）`{±1}` 与 `{0,1}` 仿射线性函数与全奇偶零相关；（4）`posParityDist` 与 `negParityDist` 之 `tvDist = 1` 而线性观测全同（`FiberSplit` 否定所有线性闭合证书），单比特投影亦然。另附 `parityModeStep` 标量递推与 `finiteGrokkingPrefixNeverCertifies`（`验 ⊭` 有限前缀非认证壁）。"
+      "note": "`kXorZeroLinearGradientWall`（`refines Dao.Analysis.Probability.Divergences.parityZeroLinearCorrelation`）在 `3 ≤ n` 下直接证：（1）`walshParity` 正交性；（2）对任意 `S.card = k` 与任意 `< k` 阶线性组合 `pred`，总体相关 `boolMean (pred * walshParity S) = 0` 且 MSE `= boolMean (pred²) + 1 ≥ 1`；（3）`{±1}` 与 `{0,1}` 仿射线性函数与全奇偶零相关；（4）`posParityDist` 与 `negParityDist` 之 `tvDist = 1` 而线性观测全同（`FiberSplit` 否定所有线性闭合证书），单比特投影亦然。另附 `parityModeStep` 标量递推与 `finiteGrokkingPrefixNeverCertifies`（`验 ⊭` 有限前缀非认证壁）。"
     },
     {
       "id": "LAW-036",
@@ -1054,16 +1053,16 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Core.ZeroBoundary.boundaryZeroOfDrainStabilization",
-        "Dao.Core.ZeroBoundary.behavioralBridgeToNumberGenesis",
-        "Dao.Core.StockInitiality.stockSetoidInitial",
-        "Dao.Core.StockInitiality.canonicalStockInitial",
-        "Dao.Core.NumberArithmetic.divModUnique",
-        "Dao.Core.NumberArithmetic.pairUnpair",
-        "Dao.Core.ModalFixpoint.nuGuardBoxEqViabilityKernel",
-        "Dao.Core.ModalFixpoint.infBranchingExceedsOmegaWitness",
-        "Dao.Core.CounterMachine.noInternalDiagonalHaltingDecider",
-        "Dao.Core.CounterMachine.rankedCounterMachineRunTotal"
+        "Dao.Core.Number.ZeroBoundary.boundaryZeroOfDrainStabilization",
+        "Dao.Core.Number.ZeroBoundary.behavioralBridgeToNumberGenesis",
+        "Dao.Core.Number.StockInitiality.stockSetoidInitial",
+        "Dao.Core.Number.StockInitiality.canonicalStockInitial",
+        "Dao.Core.Number.NumberArithmetic.divModUnique",
+        "Dao.Core.Number.NumberArithmetic.pairUnpair",
+        "Dao.Core.Number.ModalFixpoint.nuGuardBoxEqViabilityKernel",
+        "Dao.Core.Number.ModalFixpoint.infBranchingExceedsOmegaWitness",
+        "Dao.Core.Number.CounterMachine.noInternalDiagonalHaltingDecider",
+        "Dao.Core.Number.CounterMachine.rankedCounterMachineRunTotal"
       ],
       "note": "W1/P4 CrossRank mother law (zero axioms) chaining the five Rank-0 modules: ZeroBoundary (drain stabilization -> boundary-relative zero -> behavioral bridge to NumberGenesis) -> StockInitiality (SetoidInitial quotient and CanonicalStock normalization) -> NumberArithmetic (zero-Nat divMod uniqueness and Cantor pairing) -> ModalFixpoint (nu-guard viability equivalence and >omega infinite-branching witness) -> CounterMachine (no internal diagonal halting decider vs totality of strictly ranked machines)."
     }

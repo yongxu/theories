@@ -231,7 +231,7 @@ class HistoryQueryRegressionTests(unittest.TestCase):
 
         rc06, out06, _ = _run_cli(["DE-06", "--limit", "1"])
         self.assertEqual(rc06, 0)
-        self.assertIn("[RESOLVED by R1/L1: formal/Dao/Alignment/BrakeReview.lean]", out06)
+        self.assertIn("[RESOLVED by R1/L1: formal/Dao/Alignment/Theory/BrakeReview.lean]", out06)
 
         rc28, out28, _ = _run_cli(["DE-28", "--limit", "1"])
         self.assertEqual(rc28, 0)
@@ -298,7 +298,7 @@ class HistoryQueryRegressionTests(unittest.TestCase):
     def test_bare_all_json_populates_piece_files(self) -> None:
         res = _run_json(["--all", "--limit", "10"])
         self.assertEqual(res["atlas_total_matched"], 247)
-        self.assertEqual(res["piece_files_total_matched"], 641)
+        self.assertEqual(res["piece_files_total_matched"], 642)
         self.assertEqual(len(res["piece_files"]), 10)
         self.assertGreater(res["exploration_files_total_matched"], 0)
         self.assertGreater(res["branch_files_total_matched"], 0)

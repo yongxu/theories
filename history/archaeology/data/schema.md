@@ -178,7 +178,7 @@ python3 -B -O history/archaeology/build_atlas.py --strict
 
 `wen/scripts/cutover_verify.py` 将所有 `docs/**/*.md` 视为规范公开文档（`allow_retired_escape=False`），任何失效相对链接均为硬失败。所有编写与维护本图谱的作者及脚本必须遵守以下规则：
 
-1. **现存文件才可写相对 Markdown 链接**：指向当前 `HEAD` 磁盘上真实存在的文件（如 `../../formal/Dao/Core/FiniteLog.lean` 或 `epochs/01-genesis-and-foundations.zh.md`）。
+1. **现存文件才可写相对 Markdown 链接**：指向当前 `HEAD` 磁盘上真实存在的文件（如 `../../formal/Dao/Core/Kernel/FiniteLog.lean` 或 `epochs/01-genesis-and-foundations.zh.md`）。
 2. **归档/抢救路径严禁写成 Markdown 链接**：指向切仓前已退场前缀（`theories/`、`_process/`、`tools/`、`experiments/`、`drafts/`、`daoli/`、`sources/`、`papers/`、`palomar/`、`worldbuilding/`、`spec/`、`wen/wen-core/`）或 `archive/v1-final`、`refs/salvage/*` 的引用，必须写成**纯行内代码**并带显式引用前缀，例如 `` `archive/v1-final:papers/CATALOG.json` `` 或 `` `git show archive/v1-final:papers/CATALOG.json` ``。
 3. **关键正则陷阱（务必规避）**：`cutover_verify.py` 的 `check_relative_links` 仅跳过三反引号围栏代码块，**不会跳过行内单反引号**。因此，哪怕是举例说明「不要写指向旧路径的链接」，也必须放在三反引号围栏内：
 

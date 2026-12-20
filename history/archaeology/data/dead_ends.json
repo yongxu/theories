@@ -47,7 +47,7 @@
       "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
       "metrics": "911 LOC (archive); 切仓前连 palomar/Challenge.lean 均沿用无记忆版本",
       "what_it_did": "在旧核 `Becoming.RuleCapture.ReadsShare` 中将规则读数写成无状态比较，未强制保留状态单调性前提 `leR g g'`，导致原本应刻画跨步份额单调捕获的定理退化为无记忆断言。",
-      "value_verdict": "D 级前提漏洞：若不显式携带跨步状态单调前提，规则捕获定理会暗中退化。已在 `98ad20bdf3`（`formal/Dao/Core/Observation.lean:645`）和 `refs/salvage/37papers-remediated-20261210`（`add3cf5703`）修补，严禁再沿用无记忆定义。",
+      "value_verdict": "D 级前提漏洞：若不显式携带跨步状态单调前提，规则捕获定理会暗中退化。已在 `98ad20bdf3`（`formal/Dao/Core/Kernel/Observation.lean:645`）和 `refs/salvage/37papers-remediated-20261210`（`add3cf5703`）修补，严禁再沿用无记忆定义。",
       "lenses": [
         "truth"
       ],
@@ -55,7 +55,7 @@
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean:18",
         "refs/salvage/37papers-remediated-20261210 (add3cf5703)",
         "commit 98ad20bdf3",
-        "HEAD:formal/Dao/Core/Observation.lean:645"
+        "HEAD:formal/Dao/Core/Kernel/Observation.lean:645"
       ],
       "status": "standing",
       "status_as_of": "13dacad3d7"
@@ -141,7 +141,7 @@
       "kind": "dead-end",
       "grade": "D",
       "action": "freeze_retire",
-      "location": "HEAD:formal/Dao/Core/Observation.lean",
+      "location": "HEAD:formal/Dao/Core/Kernel/Observation.lean",
       "metrics": "Observation.lean:670; 2026-12-15 提交 75bfcfb388 修正两份核心文档",
       "what_it_did": "在 `unified-theory-of-compositional-alignment` 与 `LIVING-SEED` 中引用 `[NSVP-meta]` 和 `Observation.lockedStays` 宣称解释了“系统如何因标量化谨慎摩擦而陷入元吸引子锁定”；回查源码发现原模型的锁定布尔初值硬编码为 `true` 且更新恒答“是”，完全忽略得分与损失。",
       "value_verdict": "D 级越界解读：`lockedStays` 只在已经锁定且满足单调等三条前提时证明“维持锁定”，根本未解释系统怎样从未锁定进入锁定。已在 `75bfcfb388` 收窄范围，禁止拿已锁保持定理充当锁定生成机制。",
@@ -149,7 +149,7 @@
         "truth"
       ],
       "evidence": [
-        "HEAD:formal/Dao/Core/Observation.lean:669-670",
+        "HEAD:formal/Dao/Core/Kernel/Observation.lean:669-670",
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:49",
         "commit 75bfcfb388"
       ],
@@ -165,7 +165,7 @@
       "kind": "dead-end",
       "grade": "D",
       "action": "freeze_retire",
-      "location": "HEAD:formal/Dao/Alignment/CoAlignment.lean",
+      "location": "HEAD:formal/Dao/Alignment/Theory/CoAlignment.lean",
       "metrics": "BrakeReview.lean 4 条 0 公理反例定理；截至 36e7c10268 主干仍未修补；13dacad3d7 起 R1 已收窄刹车并将 BrakeReview.lean 升入 formal/Dao/Alignment/",
       "what_it_did": "`constitutionalBrakeProcess`（`CoAlignment.lean:421`；`36e7c10268` 快照时为 `L412`）包含启用、倒计时、达票撤销、日常运行四种动作。启用时把票数清零，而此后没有任何动作可以增加票数。`rework/BrakeReview.lean` 机器证明：门槛为正时 `quorumRevoke` 在启用后任意可达状态均不可执行（`noQuorumAfterInvocation:35`）；原 `OpenFuture` 恢复定理（`CoAlignment.lean:602`；`36e7c10268` 快照时为 `L581`）纯粹靠倒计时到期空真通过，且无限重启可令刹车永不解除（`possibleVersusInevitable:67`）。",
       "value_verdict": "【13dacad3d7 状态更新：R1 已收窄刹车并机器核验范围，见 status / status_note；以下为 36e7c10268 时的原判词，红线仍立】D 级规格空真与治理债务：最经典的“Lean 绿灯通过但原问为假”反例。更致命的是，Dec 14 查明后长达 30 小时内未在 `formal/` 中修补，上层 `CoGovernance.lean:392,524` 仍引用旧刹车结论。禁止把到期恢复解读为“当事人可表决撤销”或“必然恢复”。",
@@ -174,14 +174,14 @@
         "wisdom"
       ],
       "evidence": [
-        "HEAD:formal/Dao/Alignment/CoAlignment.lean:421",
-        "HEAD:formal/Dao/Alignment/CoAlignment.lean:602",
+        "HEAD:formal/Dao/Alignment/Theory/CoAlignment.lean:421",
+        "HEAD:formal/Dao/Alignment/Theory/CoAlignment.lean:602",
         "HEAD:history/explorations/direction-review-20261216/rework/BrakeReview.lean:15-67",
         "HEAD:history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md:35-46"
       ],
       "status": "resolved",
       "status_as_of": "13dacad3d7",
-      "resolved_by": "R1/L1: formal/Dao/Alignment/BrakeReview.lean",
+      "resolved_by": "R1/L1: formal/Dao/Alignment/Theory/BrakeReview.lean",
       "status_note": "已解决（收窄，非翻案）：宪法刹车诚实收窄为日落到期型（sunset-bounded），其确切范围由 0 公理、Init-only 的 Dao.Alignment.BrakeReview 机器核验；CoAlignment/CoGovernance 文档与论文 §5.5 已改称“存在恢复路径”而非“可表决撤销/必然恢复”。红线仍立：不得把到期恢复读作当事人可表决撤销或必然恢复；正门槛下启用后的 quorumRevoke 仍永不可达（这是已证明的范围边界，不是已修补的撤销机制）。"
     },
     {
@@ -203,7 +203,7 @@
       ],
       "evidence": [
         "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md:42-67",
-        "HEAD:formal/Dao/Core/MacroUnit.lean:526"
+        "HEAD:formal/Dao/Core/Structure/MacroUnit.lean:526"
       ],
       "status": "standing",
       "status_as_of": "13dacad3d7"

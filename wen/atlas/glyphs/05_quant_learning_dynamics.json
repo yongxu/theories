@@ -38,7 +38,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "标尺、底线、限度、法度（OrderedScale / floor / dueFloor）。",
-          "source_hint": "《汉书·律历志》承先秦度制；Dao.Core.Composition.serialSchedulePreservesFloor"
+          "source_hint": "《汉书·律历志》承先秦度制；Dao.Core.Structure.OrderAndCycles.serialSchedulePreservesFloor"
         },
         {
           "id": "度@dù@H2",
@@ -79,7 +79,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "维度（dim）、测度（measure）与拟距度量（QuasiDist）。",
-          "source_hint": "Dao.Core.Composition.QuasiDist；Dao.Analysis.Operational",
+          "source_hint": "Dao.Core.Structure.OrderAndCycles.QuasiDist；Dao.Analysis.Geometry.BaseNorm",
           "excludes": "借「度」同时译 dim 与 measure 易混淆，须以上下文槽位区分。"
         },
         {
@@ -93,7 +93,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "忖度、揣度、估量（duó）：依据有限观察推断动作价值或他人意图。",
-          "source_hint": "《诗经·小雅》「他人有心，予忖度之」；Dao.Analysis.ActionValue"
+          "source_hint": "《诗经·小雅》「他人有心，予忖度之」；Dao.Analysis.Decision.ActionValue"
         }
       ]
     },
@@ -159,7 +159,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "实序尺度、基础范数空间、向量与归一化尺度（BaseNormSpace / RMSNorm）。",
-          "source_hint": "Dao.Analysis.Operational.BaseNormSpace；Dao.Learning.ResidualAndNorm"
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace；Dao.Learning.Neural.ResidualAndNorm"
         },
         {
           "id": "量@liáng@H1",
@@ -172,7 +172,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "衡量、量度、测算（liáng）：付出观测代价以读取量化值。",
-          "source_hint": "《孟子》「权，然后知轻重；度，然后知长短」；Dao.Analysis.ReadBudget"
+          "source_hint": "《孟子》「权，然后知轻重；度，然后知长短」；Dao.Analysis.Decision.ReadBudget"
         }
       ]
     },
@@ -212,7 +212,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数目、定数、初等算术（Arithmetic / 有理区间数）。",
-          "source_hint": "《周礼》六艺「数」；Dao.Core.Arithmetic"
+          "source_hint": "《周礼》六艺「数」；Dao.Core.Kernel.Arithmetic"
         },
         {
           "id": "数@shù@H2",
@@ -239,7 +239,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "函数、参数、特征值与精确代数数域（Q(√2, i) 等）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Analysis.QuantumExactSlice"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube；Dao.Analysis.Geometry.QuantumExactSlice"
         },
         {
           "id": "数@shǔ@H1",
@@ -252,7 +252,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "点数、计数、逐项枚举（shǔ）：按顺序核验有限集合元素。",
-          "source_hint": "《孟子》「数罟不入洿池」之注疏别读；Dao.Analysis.Synthesis"
+          "source_hint": "《孟子》「数罟不入洿池」之注疏别读；Dao.Analysis.Decision.SequentialDetection"
         },
         {
           "id": "数@shuò@H1",
@@ -265,7 +265,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "屡次、频数（shuò）：事件沿时间链反复出现之频度。",
-          "source_hint": "《论语》「事君数，斯辱矣」；Dao.Analysis.Dynamics.FiniteChain"
+          "source_hint": "《论语》「事君数，斯辱矣」；Dao.Analysis.Dynamics.MetastabilityAndFlux.FiniteChain"
         }
       ]
     },
@@ -304,7 +304,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "轻重、权重、份额：比较两量在和或判决中所占比例。",
-          "source_hint": "《孟子》「权，然后知轻重」；Dao.Analysis.Probability.FinDist"
+          "source_hint": "《孟子》「权，然后知轻重」；Dao.Analysis.Probability.Divergences.FinDist"
         },
         {
           "id": "重@zhòng@H3",
@@ -331,7 +331,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "神经网络权重、注意力权重（softmax）与权重衰减参数。",
-          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL；Dao.Learning.Neural.CompressionAndGrokking"
         },
         {
           "id": "重@chóng@H1",
@@ -396,7 +396,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "概率（FinDist / RatFinDist）、随机通道转移率与学习率。",
-          "source_hint": "Dao.Analysis.Probability；Dao.Analysis.ProbAdaptiveSync"
+          "source_hint": "Dao.Analysis.Probability.Divergences；Dao.Analysis.Quotients.ProbAdaptiveSync"
         },
         {
           "id": "率@shuài@H1",
@@ -447,7 +447,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "混合、混杂：多股来源合并导致可分辨性降低（garbling）。",
-          "source_hint": "《庄子·缮性》「混芒」；Dao.Analysis.Blackwell.ofGarbling"
+          "source_hint": "《庄子·缮性》「混芒」；Dao.Analysis.Decision.Blackwell.ofGarbling"
         },
         {
           "id": "混@hùn@H2",
@@ -474,7 +474,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "有限精确有理凸混合（convexMixDist / RatFinDist）与马尔可夫推送映射。",
-          "source_hint": "wen4_canon_05 L0P-01 混；Dao.Analysis.RationalStochasticSlice"
+          "source_hint": "wen4_canon_05 L0P-01 混；Dao.Analysis.Probability.RationalStochastic"
         }
       ]
     },
@@ -525,7 +525,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "拟距（QuasiDist）、全变差距离（fiberTvLe）与欧氏范数距。",
-          "source_hint": "Dao.Core.Composition.QuasiDist；Dao.Analysis.QuotientLaw.fiberTvLe"
+          "source_hint": "Dao.Core.Structure.OrderAndCycles.QuasiDist；Dao.Analysis.Quotients.QuantitativeLift.fiberTvLe"
         }
       ]
     },
@@ -589,7 +589,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "收缩映射（ContractiveSublevel）与顿悟压缩（CompressionAndGrokking）。",
-          "source_hint": "Dao.Core.Composition.ContractiveSublevel；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Core.Structure.OrderAndCycles.ContractiveSublevel；Dao.Learning.Neural.CompressionAndGrokking"
         }
       ]
     },
@@ -654,7 +654,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "约化、商约化与近似因果商（EpsQuotientLaw / ApproxCausalQuotient）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift.EpsQuotientLaw；Dao.Learning.CompressionBridge",
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift.EpsQuotientLaw；Dao.Learning.Neural.CompressionBridge",
           "excludes": "「约化」取忽略无关细节之商映射，不同于 H1「契约/约束」。"
         }
       ]
@@ -735,7 +735,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "势能、存储势函数与损失景观（WillemsDissipative storage / loss landscape）。",
-          "source_hint": "Dao.Analysis.Operational.WillemsDissipative；Dao.Learning.MultiEigenvalueEoS"
+          "source_hint": "Dao.Analysis.Geometry.WillemsDissipative.WillemsDissipative；Dao.Learning.Neural.EoSHypocoerciveTube"
         }
       ]
     },
@@ -773,7 +773,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "临界转折、几微先兆、契机（Trigger / optimalSafeStop）。",
-          "source_hint": "《易·系辞》「几/机者动之微」；Dao.Alignment.ShengshengDynamics.optimalSafeStopAttained"
+          "source_hint": "《易·系辞》「几/机者动之微」；Dao.Alignment.Theory.VortexAndRepair.optimalSafeStopAttained"
         },
         {
           "id": "机@jī@H2",
@@ -814,7 +814,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "机制设计（mechanism design / CoGovernance）：激励相容与私有监控防坍缩规则。",
-          "source_hint": "Dao.Alignment.CoGovernance；Dao.Core.IntersubjectiveField"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance；Dao.Core.Extensions.IntersubjectiveField"
         }
       ]
     },
@@ -879,7 +879,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "微分、双数一阶导数（DualNumber / DiffRing）与微扰误差。",
-          "source_hint": "Dao.Core.DifferentialRing.DualNumber；Dao.Analysis.QuotientRollout"
+          "source_hint": "Dao.Core.WenSemantics.DifferentialRing.DualNumber；Dao.Analysis.QuotientRollout"
         }
       ]
     },
@@ -930,7 +930,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "宏观尺度、巨系统与平滑二次上界。",
-          "source_hint": "Dao.Core.MacroUnit；Dao.Analysis.Dynamics.smoothQuadraticUpperBound"
+          "source_hint": "Dao.Core.Structure.MacroUnit；Dao.Analysis.Dynamics.DescentAndInvariance.smoothQuadraticUpperBound"
         }
       ]
     },
@@ -995,7 +995,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "权重衰减（weight decay）、梯度下降与保守投影降维。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking.wdTrajZeroGradEq"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking.wdTrajZeroGradEq"
         },
         {
           "id": "降@xiáng@H1",
@@ -1059,7 +1059,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "升之（使动）：主动把粗模型或基础法则提升至更丰富层次。",
-          "source_hint": "Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding"
         },
         {
           "id": "升@shēng@H2",
@@ -1086,7 +1086,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "量化提升（Lift2Law / TV-enrichment）与保守升维。",
-          "source_hint": "Dao.Analysis.QuantitativeLift.Lift2Law"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift.Lift2Law"
         }
       ]
     },
@@ -1137,7 +1137,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "叠加表征（Superposition / LoRA 零空间）与多层残差包络。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA.eucDotSuperpose；Dao.Learning.ResidualAndNorm"
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA.eucDotSuperpose；Dao.Learning.Neural.ResidualAndNorm"
         }
       ]
     },
@@ -1188,7 +1188,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信息压缩、近似因果压缩桥（CompressionBridge / codebook tradeoff）。",
-          "source_hint": "Dao.Learning.CompressionBridge；Dao.Core.CausalCompression"
+          "source_hint": "Dao.Learning.Neural.CompressionBridge；Dao.Core.Structure.CausalCompression"
         }
       ]
     },
@@ -1239,7 +1239,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "动态耦合、交叉状态（CrossedState）与随机对等通道（StochPeerChannel）。",
-          "source_hint": "Dao.Learning.RelationalGenesis.CrossedState；Dao.Analysis.ProbAdaptiveSync"
+          "source_hint": "Dao.Learning.Discrete.RelationalGenesis.CrossedState；Dao.Analysis.Quotients.ProbAdaptiveSync"
         }
       ]
     },
@@ -1304,7 +1304,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "统计偏差、神经网络偏置、后悔偏移与交换子分裂倾斜。",
-          "source_hint": "Dao.Analysis.ActionValue.regret；Dao.Analysis.CommutantDrain"
+          "source_hint": "Dao.Analysis.Decision.ActionValue.regret；Dao.Analysis.CommutantDrain"
         }
       ]
     },
@@ -1356,7 +1356,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "威勒姆斯耗散性（WillemsDissipative）、交换子耗散与纯链耗损。",
-          "source_hint": "Dao.Analysis.Operational.WillemsDissipative；Dao.Analysis.CommutantDrain"
+          "source_hint": "Dao.Analysis.Geometry.WillemsDissipative.WillemsDissipative；Dao.Analysis.CommutantDrain"
         },
         {
           "id": "散@sǎn@H1",
@@ -1498,7 +1498,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "零均值噪声方差上界（expectedSqNormZeroMeanNoise）与通道混叠噪声。",
-          "source_hint": "Dao.Analysis.Dynamics.expectedSqNormZeroMeanNoise；Dao.Analysis.Blackwell"
+          "source_hint": "Dao.Analysis.Dynamics.DescentAndInvariance.expectedSqNormZeroMeanNoise；Dao.Analysis.Decision.Blackwell"
         }
       ]
     },
@@ -1510,7 +1510,7 @@
       ],
       "etymology_h0": "从灬（火）焦（雀）声，《说文》「火所伤也」；火束灼一点，引申为光热汇于一焦点。",
       "unifying_core": "在归一化权重（softmax）或切片家族下把注意力集中到少数关键上下文项。",
-      "atlas_position": "05簇注意力聚焦原语，衔接 Dao.Learning.AttentionAndICL 与 RelationalGenesis。",
+      "atlas_position": "05簇注意力聚焦原语，衔接 Dao.Learning.Neural.AttentionAndICL 与 RelationalGenesis。",
       "senses": [
         {
           "id": "焦@jiāo@H0",
@@ -1549,7 +1549,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "焦点、聚焦与 softmax 注意力上下文分配（AttnContext / 注意切片）。",
-          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.RelationalGenesis.AttnContext"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL；Dao.Learning.Discrete.RelationalGenesis.AttnContext"
         }
       ]
     },
@@ -1614,7 +1614,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "维度（Dimension）、低秩 LoRA 维数与精确代数基底维数。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA.LoRAParam；Dao.Analysis.QuantumExactSlice",
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA.LoRAParam；Dao.Analysis.Geometry.QuantumExactSlice",
           "excludes": "现代数学借词，与 H1 维系大绳、H3 四维伦理绝不同义。"
         }
       ]
@@ -1681,7 +1681,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "大尺度/高增益/粗粒度量级（high-beta / large-gain regime）。",
-          "source_hint": "Dao.Learning.AttentionAndICL 高 β 梯度窒息与尺度放大"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL 高 β 梯度窒息与尺度放大"
         }
       ]
     },
@@ -1747,7 +1747,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "小增益/小步长/低阶界（small-gain < 1, small ε approximation）。",
-          "source_hint": "Dao.Analysis.Operational 二次小增益与环网耗散"
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm 二次小增益与环网耗散"
         }
       ]
     },
@@ -1798,7 +1798,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "多特征值/多模态/多项混合（multi-eigenvalue / mixture / superposition）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Analysis.Probability.mixedKl"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube；Dao.Analysis.Probability.Divergences.mixedKl"
         }
       ]
     },
@@ -1865,7 +1865,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "少样本/低秩欠定/稀缺预算（low-rank / few-shot / small budget）。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Analysis.Synthesis"
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA；Dao.Analysis.Decision.SequentialDetection"
         }
       ]
     },
@@ -1931,7 +1931,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "低权重/轻量扰动/弱衰减（low-weight / lightweight perturbation）。",
-          "source_hint": "Dao.Alignment.Mechanistic 注意力拥挤中害槽权重衰减"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 注意力拥挤中害槽权重衰减"
         }
       ]
     },
@@ -1983,7 +1983,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "慢时间尺度/亚稳滞留/缓变漂移（slow timescale / metastable / slow drift）。",
-          "source_hint": "Dao.Analysis.Dynamics 双时间尺度解耦与亚稳逃逸"
+          "source_hint": "Dao.Analysis.Dynamics.DescentAndInvariance 双时间尺度解耦与亚稳逃逸"
         }
       ]
     },
@@ -2034,7 +2034,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "快时间尺度/急变峭升/高速率硬化（fast timescale / rapid hardening / sharp transition）。",
-          "source_hint": "Dao.Analysis.Dynamics 双时间尺度；Dao.Learning.MultiEigenvalueEoS 硬化逃逸"
+          "source_hint": "Dao.Analysis.Dynamics.DescentAndInvariance 双时间尺度；Dao.Learning.Neural.EoSHypocoerciveTube 硬化逃逸"
         }
       ]
     },
@@ -2099,7 +2099,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "精确提升/细化分辨率（sharp bound / high precision / exact refinement）。",
-          "source_hint": "Dao.Analysis.Dynamics 紧致离散 Grönwall 界；Dao.Analysis.QuantitativeLift"
+          "source_hint": "Dao.Analysis.Dynamics.DescentAndInvariance 紧致离散 Grönwall 界；Dao.Analysis.Quotients.QuantitativeLift"
         }
       ]
     },
@@ -2164,7 +2164,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "粗粒度/近似商/低度粗检（coarse quotient / ε-approx / rough bound）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift ε-近似商"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift ε-近似商"
         }
       ]
     },
@@ -2215,7 +2215,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "高密度/相干拥挤/紧致界（dense packing / coherent dictionary crowding）。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA Welch 相干字典干涉"
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA Welch 相干字典干涉"
         }
       ]
     },
@@ -2281,7 +2281,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "稀疏表示/低非零元/低耦合分布（sparse support / low density）。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA；Dao.Learning.Neural.CompressionAndGrokking"
         }
       ]
     },
@@ -2346,7 +2346,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "均匀/均值/等权凸混合（uniform distribution / mean / equal mixture）。",
-          "source_hint": "Dao.Analysis.Probability 凸混合律与 Dobrushin 均化"
+          "source_hint": "Dao.Analysis.Probability.Divergences 凸混合律与 Dobrushin 均化"
         }
       ]
     },
@@ -2412,7 +2412,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "平坦极小/零梯度/均衡面（flatness / zero linear gradient / stationary）；警惕 OOD 平坦纤维分裂。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking OOD flatness fiber-split wall"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking OOD flatness fiber-split wall"
         }
       ]
     },
@@ -2463,7 +2463,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "高曲率/陡峭跃迁/阶梯分界（steep gradient / bimodal separatrix / sharp staircase）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking 双峰分界与跃迁阶梯"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking 双峰分界与跃迁阶梯"
         }
       ]
     },
@@ -2528,7 +2528,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "线性/直线/直切空间（linear / tangent line / direct readout）。",
-          "source_hint": "Dao.Learning.AttentionAndICL 线性注意力等价一步 GD"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL 线性注意力等价一步 GD"
         }
       ]
     },
@@ -2579,7 +2579,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "斜率/非正交夹角/偏斜梯度（slope / non-orthogonal / tilted measure）。",
-          "source_hint": "Dao.Analysis.Probability 指数倾斜（exponential tilting）；Dao.Learning.SuperpositionAndLoRA"
+          "source_hint": "Dao.Analysis.Probability.Divergences 指数倾斜（exponential tilting）；Dao.Learning.Neural.SuperpositionAndLoRA"
         }
       ]
     },
@@ -2644,7 +2644,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "正交标架/矩形域/乘积约束（orthonormal frame / rectangular compatibility）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift 正交标架内生诞维"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift 正交标架内生诞维"
         }
       ]
     },
@@ -2709,7 +2709,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "模环/周期相位/单纯形球界（cyclic / spherical frame / modular wrap）。",
-          "source_hint": "Dao.Learning.SuperpositionAndLoRA Welch 球面干涉"
+          "source_hint": "Dao.Learning.Neural.SuperpositionAndLoRA Welch 球面干涉"
         }
       ]
     },
@@ -2774,7 +2774,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "极限/极大极小/极点（limit / extremum / argmin-argmax / fixed-point extreme）。",
-          "source_hint": "Dao.Analysis.Operational Welch 下界与极值达到；Dao.Analysis.Probability DV 达到性"
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm Welch 下界与极值达到；Dao.Analysis.Probability.Divergences DV 达到性"
         }
       ]
     },
@@ -2839,7 +2839,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数值/特征值/风险敏感值（value / eigenvalue / risk-sensitive value）。",
-          "source_hint": "Dao.Analysis.Probability DV 与风险敏感值；Dao.Learning.MultiEigenvalueEoS"
+          "source_hint": "Dao.Analysis.Probability.Divergences DV 与风险敏感值；Dao.Learning.Neural.EoSHypocoerciveTube"
         }
       ]
     },
@@ -2891,7 +2891,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数学与对齐之「核」（kernel）：存续核、信念核、联合核、裁决核（VerdictKernel）。",
-          "source_hint": "Dao.Analysis.Synthesis 信念核；Dao.Alignment.VerdictKernel"
+          "source_hint": "Dao.Analysis.Decision.SequentialDetection 信念核；Dao.Alignment.Runtime.VerdictKernel"
         },
         {
           "id": "核@hé@H4#2",
@@ -2904,7 +2904,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "核验/核算/核查（check / verify / replay audit）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance lineageAuditMonotonicity"
+          "source_hint": "Dao.Alignment.Governance.GovState lineageAuditMonotonicity"
         }
       ]
     },
@@ -2955,7 +2955,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "神经网络层/双层感应头/抽象阶层（layer / 2-layer induction head / Rank）。",
-          "source_hint": "Dao.Learning.AttentionAndICL 双层归纳复制头；Dao.Alignment.VerifiedVerdictWasmScalars"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL 双层归纳复制头；Dao.Alignment.Runtime.VerdictWasmScalars"
         }
       ]
     },
@@ -3007,7 +3007,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数学模型/商模型/模运算（model / quotient / mod）；受模世之界（验 ⊭）约束。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking 三相商重构；Dao.Core.FiniteLog"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking 三相商重构；Dao.Core.Kernel.FiniteLog"
         },
         {
           "id": "模@mó@H4#2",
@@ -3020,7 +3020,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "向量范数/基半范数（norm / base-seminorm）。",
-          "source_hint": "Dao.Analysis.Operational simplexBaseSeminormEqL1",
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm simplexBaseSeminormEqL1",
           "excludes": "H4 借「模」兼指模型、模数与范数，必须按槽位区分。"
         }
       ]
@@ -3086,7 +3086,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "矩阵之秩/切空间秩/秩塌缩（matrix rank / 2r tangent bound / rank collapse）。",
-          "source_hint": "Dao.Learning.AttentionAndICL Softmax Dobrushin 秩塌缩；Dao.Learning.SuperpositionAndLoRA LoRA 2r 界"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL Softmax Dobrushin 秩塌缩；Dao.Learning.Neural.SuperpositionAndLoRA LoRA 2r 界"
         }
       ]
     },
@@ -3165,7 +3165,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "检出/触发/误报控制（hit / Ville-gated trigger / detection）。",
-          "source_hint": "Dao.Analysis.QuantitativeLift Ville-gated false-trigger control；Dao.Analysis.Synthesis"
+          "source_hint": "Dao.Analysis.Quotients.QuantitativeLift Ville-gated false-trigger control；Dao.Analysis.Decision.SequentialDetection"
         }
       ]
     },
@@ -3232,7 +3232,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "机器学习、上下文学习（in-context learning）与可证参数更新。",
-          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL；Dao.Learning.Neural.CompressionAndGrokking"
         }
       ]
     },
@@ -3297,7 +3297,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "迭代训练轮次、重复采样演练与双层归纳复制机制。",
-          "source_hint": "Dao.Learning.AttentionAndICL",
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL",
           "excludes": "机器学习重复迭代样本不同于具备反馈痛感的具身试飞。"
         }
       ]
@@ -3363,7 +3363,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "有监督/损失驱动训练与参数迭代更新（one-step GD / training optimization）。",
-          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.MultiEigenvalueEoS"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL；Dao.Learning.Neural.EoSHypocoerciveTube"
         }
       ]
     },
@@ -3441,7 +3441,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "表征压缩精炼、权重衰减收敛与三相商重构（CompressionAndGrokking）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking"
         }
       ]
     },
@@ -3505,7 +3505,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "有界记忆通道与历史可达状态（memory channel / history reachability）。",
-          "source_hint": "Dao.Analysis.ProbeControl；Dao.Learning.RelationalGenesis"
+          "source_hint": "Dao.Analysis.Decision.ProbeControl；Dao.Learning.Discrete.RelationalGenesis"
         },
         {
           "id": "忆@yì@H4#2",
@@ -3518,7 +3518,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "记忆化（memorization）：拟合样本特异表象而未完成商重构泛化。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking",
           "excludes": "须区分有界探测记忆通道（H4#1）与过拟合死记硬背（H4#2）。"
         }
       ]
@@ -3584,7 +3584,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信息删失与遗忘导致之不可分辨/伪可公度（deletion-induced indistinguishability）。",
-          "source_hint": "Dao.Core.ScaleObstructions.pseudoCommensurabilityDeletionIndistinguishable"
+          "source_hint": "Dao.Core.Number.ScaleObstructions.pseudoCommensurabilityDeletionIndistinguishable"
         },
         {
           "id": "忘@wàng@H4#2",
@@ -3597,7 +3597,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "次模态熄灭与权重衰减遗忘（suppressed-mode extinction / weight-decay forgetting）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube；Dao.Learning.Neural.CompressionAndGrokking"
         }
       ]
     },
@@ -3662,7 +3662,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "泛化、分布外平坦泛化（OOD flatness / leap-k generalization staircase）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking",
           "excludes": "现代 ML 泛化要求检验未见分布误差，非水面无界漫溢。"
         },
         {
@@ -3717,7 +3717,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "香农信息熵：有限概率分布不确定度度量。",
-          "source_hint": "现代信息论；Dao.Analysis.Probability"
+          "source_hint": "现代信息论；Dao.Analysis.Probability.Divergences"
         },
         {
           "id": "熵@shāng@H4#3",
@@ -3730,7 +3730,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "相对熵 / KL 散度（Donsker–Varadhan 变分恒等与混合 KL 界）。",
-          "source_hint": "Dao.Analysis.Probability"
+          "source_hint": "Dao.Analysis.Probability.Divergences"
         },
         {
           "id": "熵@shāng@H4#4",
@@ -3795,7 +3795,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "梯度与线性梯度壁（one-step GD gradient / k-XOR vanishing linear gradient）。",
-          "source_hint": "Dao.Learning.AttentionAndICL；Dao.Learning.CompressionAndGrokking"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL；Dao.Learning.Neural.CompressionAndGrokking"
         },
         {
           "id": "梯@tī@H4#2",
@@ -3808,7 +3808,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "离散跃迁阶梯（leap-k generalization staircase）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking",
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking",
           "excludes": "连续梯度向量（H4#1）与离散复杂性阶梯（H4#2）同字同层，须显式区分。"
         }
       ]
@@ -3876,7 +3876,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "特征值谱、多特征值稳定边缘与傅里叶/Walsh 频谱（MultiEigenvalueEoS / Walsh spectrum）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS；Dao.Analysis.Probability"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube；Dao.Analysis.Probability.Divergences"
         }
       ]
     },
@@ -3941,7 +3941,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "谐波、相位波与 Walsh 奇偶正交特征函数（Walsh–Hadamard parity character）。",
-          "source_hint": "Dao.Analysis.Probability；Dao.Analysis.QuantumExactSlice"
+          "source_hint": "Dao.Analysis.Probability.Divergences；Dao.Analysis.Geometry.QuantumExactSlice"
         },
         {
           "id": "波@bō@H4#2",
@@ -4019,7 +4019,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "边缘稳定性周期振荡与有界往复（Edge-of-Stability oscillation）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube"
         },
         {
           "id": "振@zhèn@H4#2",
@@ -4032,7 +4032,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "共振放大、过冲失稳与增益>1 逃逸（gain > 1 overshoot escape）。",
-          "source_hint": "Dao.Analysis.Operational；Dao.Analysis.OvershootEscape",
+          "source_hint": "Dao.Analysis.Geometry.BaseNorm；Dao.Analysis.OvershootEscape",
           "excludes": "须区分有界稳态振荡（H4#1）与失稳发散逃逸（H4#2）。"
         }
       ]
@@ -4112,7 +4112,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "正交/酉旋转与离散量子相位门（Q(√2,i) exact algebraic gate / rotation）。",
-          "source_hint": "Dao.Analysis.QuantumExactSlice"
+          "source_hint": "Dao.Analysis.Geometry.QuantumExactSlice"
         }
       ]
     }

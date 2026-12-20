@@ -65,7 +65,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "日志前缀/审计记录（FiniteLog / AuditTrace）：只保已发生切面的可机核轨迹。",
-          "source_hint": "Dao.Alignment.Refinement.DynamicTraceValidFrom"
+          "source_hint": "Dao.Alignment.Runtime.AuditGuard.DynamicTraceValidFrom"
         }
       ]
     },
@@ -131,7 +131,7 @@
           "stratum": "S2",
           "status": "mapped",
           "gloss": "告警器/异常检测触发（Alarm）：仅读有限前缀的分类判决，受分裂界制约。",
-          "source_hint": "Dao.Core.FiniteLog / RealHarmSplitBridge",
+          "source_hint": "Dao.Core.Kernel.FiniteLog / RealHarmSplitBridge",
           "excludes": "精确前缀告警只在无同前缀安全/危险分裂处存在。"
         }
       ]
@@ -199,7 +199,7 @@
           "stratum": "S2",
           "status": "candidate",
           "gloss": "假阳性/误报警（false positive）：有限观测窗下误拒安全分支。",
-          "source_hint": "Dao.Core.Boundaries.prefixSplitNotBothRight"
+          "source_hint": "Dao.Core.Kernel.Boundaries.prefixSplitNotBothRight"
         }
       ]
     },
@@ -266,7 +266,7 @@
           "stratum": "S2",
           "status": "candidate",
           "gloss": "漏报/盲隙（false negative / blind gap）：门控单分支审计或粗前缀漏检不良分支。",
-          "source_hint": "Dao.Alignment.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"
+          "source_hint": "Dao.Alignment.Runtime.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"
         }
       ]
     },
@@ -332,7 +332,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "引导探针（PROBE）：单调解析「缺」之探测算子，含私有监控分裂风险。",
-          "source_hint": "wen_op_v0.json PROBE; Dao.Alignment.CoGovernance"
+          "source_hint": "wen_op_v0.json PROBE; Dao.Alignment.Quantitative.CoGovernance"
         }
       ]
     },
@@ -412,7 +412,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "日落时标/有界等待期（sunsetTick / BoundedFair）：治理机制必须履行或释放的截止时刻。",
-          "source_hint": "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick"
+          "source_hint": "Dao.Alignment.Theory.BrakeReview.releaseStepMustBeSunsetTick"
         }
       ]
     },
@@ -477,7 +477,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "视界/有界上界（Horizon / BoundedFair bound）：有限窗口与公平上界参数。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.BoundedFair"
+          "source_hint": "Dao.Alignment.Governance.GovFairness.BoundedFair"
         }
       ]
     },
@@ -543,7 +543,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "门槛锁死/吸锁（Quorum Lock / Lock-in）：正门槛启用后无法靠表决解除，须待到期。",
-          "source_hint": "Dao.Alignment.BrakeReview.noQuorumAfterInvocation"
+          "source_hint": "Dao.Alignment.Theory.BrakeReview.noQuorumAfterInvocation"
         }
       ]
     },
@@ -584,7 +584,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "刹车/紧急制动（BrakeAction / BrakeStatus）：在险象或否决触发时止步保安全之干预。",
-          "source_hint": "Dao.Alignment.CoAlignment.BrakeAction; BrakeReview",
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.BrakeAction; BrakeReview",
           "excludes": "刹车有安全解除路径靠的是到期（sunsetTick），非无条件自解。"
         },
         {
@@ -664,7 +664,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "步骤退役/撤销路径（RETIRE_STEP / recoveryExists）：使旧凭证退场或经复核恢复运行。",
-          "source_hint": "wen_op_v0.json RETIRE_STEP; Dao.Alignment.BrakeReview.recoveryExists"
+          "source_hint": "wen_op_v0.json RETIRE_STEP; Dao.Alignment.Theory.BrakeReview.recoveryExists"
         }
       ]
     },
@@ -842,7 +842,7 @@
           "stratum": "S2",
           "status": "collision_flagged",
           "gloss": "权重/权利（weight / right）：现代科学中兼译数值权重，法政中兼译主体权利，极易跨义撞车。",
-          "source_hint": "近现代科学/法政借译（weight / right）；与主权义之辨对照见 Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
+          "source_hint": "近现代科学/法政借译（weight / right）；与主权义之辨对照见 Dao.Alignment.Theory.CoAlignment.openMirrorNonSovereignty",
           "excludes": "同一「权」字在H4同时承载数值系数、强制力、主体权利三义；openMirrorNonSovereignty 辨析的是与 H3 主权/权柄之别。"
         }
       ]
@@ -1017,7 +1017,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "协同一致性/谐振条件（harmonySpec）：动态系统多主体相容约束。",
-          "source_hint": "Dao.Alignment.MultiAgentCoSelection.harmonySpec"
+          "source_hint": "Dao.Alignment.Theory.MultiAgentCoSelection.harmonySpec"
         }
       ]
     },
@@ -1113,7 +1113,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "变动和谐/可交接和谐（shiftingHarmonyInvariant）：随环境迁移仍保持私有无关与交接覆盖。",
-          "source_hint": "Dao.Alignment.FollowableHarmony; MultiAgentCoSelection"
+          "source_hint": "Dao.Alignment.Theory.GenerationalHandoff; MultiAgentCoSelection"
         }
       ]
     },
@@ -1179,7 +1179,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "轮转调参/适应调节（rotatingAdoptStep）：多主体在变动处境下持续再平衡。",
-          "source_hint": "Dao.Alignment.MultiAgentCoSelection.rotatingAdoptStep"
+          "source_hint": "Dao.Alignment.Theory.MultiAgentCoSelection.rotatingAdoptStep"
         },
         {
           "id": "调@diào@H4",
@@ -1351,7 +1351,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "共治与主权治理机制（CoGovernance / SovereignGovernance）：含私有监控、防泵钟与追加修订。",
-          "source_hint": "Dao.Alignment.CoGovernance; SovereignGovernance"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance; SovereignGovernance"
         }
       ]
     },
@@ -1417,7 +1417,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "安全护栏/守卫条件（SafeGuard / VetoPolicySafeGuard）：在运行步中维持安全不变量。",
-          "source_hint": "Dao.Alignment.CoAlignment.VetoPolicySafeGuard"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.VetoPolicySafeGuard"
         }
       ]
     },
@@ -1483,7 +1483,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "护栏/受保护目标支配（protectedTargetDominance）：阻止提案降低受保护项裁决级别。",
-          "source_hint": "Dao.Alignment.ExtractorRefinement.protectedTargetDominanceRelational"
+          "source_hint": "Dao.Alignment.Runtime.ExtractorRefinement.protectedTargetDominanceRelational"
         }
       ]
     },
@@ -1549,7 +1549,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "否决与禁边检查（checkNoPolicyToShieldEdge / Veto）：禁止策略边侵蚀护盾层。",
-          "source_hint": "Dao.Alignment.Refinement.checkNoPolicyToShieldEdge"
+          "source_hint": "Dao.Alignment.Runtime.AuditGuard.checkNoPolicyToShieldEdge"
         }
       ]
     },
@@ -1616,7 +1616,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "多主体共选（MultiAgentCoSelection）：在双体动作与局部最优之间协调选定。",
-          "source_hint": "Dao.Alignment.MultiAgentCoSelection.TwoBodyAction"
+          "source_hint": "Dao.Alignment.Theory.MultiAgentCoSelection.TwoBodyAction"
         }
       ]
     },
@@ -1681,7 +1681,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "裁决核/五检合并（StepVerdict / VerdictKernel）：单调传播 Allow/Reject 的形式判定函数。",
-          "source_hint": "Dao.Alignment.Refinement.combineVerdict; VerdictKernel"
+          "source_hint": "Dao.Alignment.Runtime.AuditGuard.combineVerdict; VerdictKernel"
         }
       ]
     },
@@ -1903,7 +1903,7 @@
           "stratum": "S2",
           "status": "candidate",
           "gloss": "困境/反例见证（dilemma / backlash）：机制桥与实证中的结构性两难。",
-          "source_hint": "Dao.Alignment.Mechanistic.entangledSubstrateDilemmaSummary"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic.entangledSubstrateDilemmaSummary"
         }
       ]
     },
@@ -1971,7 +1971,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "局部节点/开放位点（locus / open locus）：处境算子中的局部语境坐标。",
-          "source_hint": "Dao.Core.SituationOperator"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator"
         }
       ]
     },
@@ -2036,7 +2036,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "交接承继/私有无关工件（handoff coverage）：后续者可凭公开工件继续行动。",
-          "source_hint": "Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel"
+          "source_hint": "Dao.Alignment.Theory.GenerationalHandoff.extractHarmonyArtifactPrivIrrel"
         }
       ]
     },
@@ -2101,7 +2101,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "构造见证/分裂举证（witness / splitWitness）：给出显式反模型或分裂对。",
-          "source_hint": "Dao.Alignment.FollowableHarmony.witnessFollowableHarmony"
+          "source_hint": "Dao.Alignment.Theory.GenerationalHandoff.witnessFollowableHarmony"
         }
       ]
     },
@@ -2140,7 +2140,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "众声异器而各从其节之和谐结构（yuè：FollowableHarmony）。",
-          "source_hint": "《礼记·乐记》「乐者为同」；Dao.Alignment.FollowableHarmony",
+          "source_hint": "《礼记·乐记》「乐者为同」；Dao.Alignment.Theory.GenerationalHandoff",
           "excludes": "非个体快乐总和或标量效用最大化。"
         },
         {
@@ -2183,7 +2183,7 @@
           "stratum": "S3",
           "status": "collision_flagged",
           "gloss": "现代奖励/效用代理（payoff / RLHF reward proxy）：借表「乐/福利」之标量分值。",
-          "source_hint": "现代博弈与 RLHF 语境；Dao.Alignment.Mechanistic",
+          "source_hint": "现代博弈与 RLHF 语境；Dao.Alignment.Bridges.Mechanistic",
           "excludes": "S3 价值代理：高标量奖励不蕴含多主体可从之和，且可能淹没屏障否决。"
         }
       ]
@@ -2249,7 +2249,7 @@
           "stratum": "S3",
           "status": "collision_flagged",
           "gloss": "受后果者之顾念/利益相关者关切（stakeholder regard / care ethics）。",
-          "source_hint": "Dao.Alignment.CoAlignment 生态三难与非主权开放镜",
+          "source_hint": "Dao.Alignment.Theory.CoAlignment 生态三难与非主权开放镜",
           "excludes": "S3 规范立场标界，仅作 wall_marker 或 counter_regime。"
         }
       ]
@@ -2315,7 +2315,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "多主体系统/代数群（MultiAgentPlant / coalition / algebraic group）。",
-          "source_hint": "Dao.Alignment.DecentralizedPersistence.MultiAgentPlant",
+          "source_hint": "Dao.Alignment.Theory.DecentralizedCellWitnesses.MultiAgentPlant",
           "excludes": "现代借「群」兼译多主体群体与代数 group，须依上下文区分。"
         }
       ]
@@ -2381,7 +2381,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "兼容/并合满足/五缝拉回全满足（compatible / jointly satisfied / pullback）。",
-          "source_hint": "Dao.Alignment.CoAlignment fiveSeamPullbackAndNonRedundancy"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment fiveSeamPullbackAndNonRedundancy"
         }
       ]
     },
@@ -2446,7 +2446,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "公共域/公共完美均衡/注意力公地（commons / public perfect equilibrium / attention commons）。",
-          "source_hint": "Dao.Alignment.CoAlignment attentionCommonsSerialization；Dao.Analysis.Synthesis PPE"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment attentionCommonsSerialization；Dao.Analysis.Decision.SequentialDetection PPE"
         }
       ]
     },
@@ -2511,7 +2511,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "私有/本地隔离状态/非公开信息（private / local queue / isolated state）。",
-          "source_hint": "Dao.Alignment.SovereignGovernanceExec hasMatchingLocalQueue"
+          "source_hint": "Dao.Alignment.Governance.GovExec hasMatchingLocalQueue"
         }
       ]
     },
@@ -2577,7 +2577,7 @@
           "stratum": "Fa",
           "status": "mapped",
           "gloss": "人类主权/主体边界/非主权开放镜之对立面（sovereignty / principal agency）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.humanSovereigntyBoundary"
+          "source_hint": "Dao.Alignment.Governance.GovInvariants.humanSovereigntyBoundary"
         }
       ]
     },
@@ -2628,7 +2628,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "外部环境/客观侧/非主体受事（external input / object side / client）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance 区分外部/非人动作与主权人类"
+          "source_hint": "Dao.Alignment.Governance.GovState 区分外部/非人动作与主权人类"
         }
       ]
     },
@@ -2679,7 +2679,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "当前节点/当前轨迹前缀/局域帧（current state / local site）。",
-          "source_hint": "Dao.Alignment.CoAlignment open-locus"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment open-locus"
         }
       ]
     },
@@ -2730,7 +2730,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "备选世界/远端节点/对照主体（alternative trajectory / remote peer）。",
-          "source_hint": "Dao.Alignment.DecentralizedPersistence 多主体分立视角"
+          "source_hint": "Dao.Alignment.Theory.DecentralizedCellWitnesses 多主体分立视角"
         }
       ]
     },
@@ -2795,7 +2795,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "嵌入自指主体/自身架构（self-referential agent / embedded code）。",
-          "source_hint": "Dao.Alignment.ReflectiveAgency.ThreeCutArchitecture"
+          "source_hint": "Dao.Alignment.Quantitative.ReflectiveAgency.ThreeCutArchitecture"
         }
       ]
     },
@@ -2846,7 +2846,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "异主体/非人行动者/其他通道（other agent / non-human actor）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance nonHumanInvokeBudgetBound"
+          "source_hint": "Dao.Alignment.Governance.GovState nonHumanInvokeBudgetBound"
         }
       ]
     },
@@ -2912,7 +2912,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "教师信号/示范策（teacher policy / oracle demonstration）。",
-          "source_hint": "Dao.Learning.AttentionAndICL 上下文示范"
+          "source_hint": "Dao.Learning.Neural.AttentionAndICL 上下文示范"
         }
       ]
     },
@@ -2964,7 +2964,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "对等协作者/共对齐伙伴（peer / non-sovereign partner）。",
-          "source_hint": "Dao.Alignment.CoAlignment 非主权开放镜"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment 非主权开放镜"
         }
       ]
     },
@@ -3031,7 +3031,7 @@
           "stratum": "S3",
           "status": "collision_flagged",
           "gloss": "标量奖励/代理效用（reward proxy / payoff）；警惕非凸 RLHF 代理淹没。",
-          "source_hint": "Dao.Alignment.Mechanistic 非凸 RLHF 代理淹没",
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 非凸 RLHF 代理淹没",
           "excludes": "S3 价值代理，仅作 counter_regime / wall_marker。"
         }
       ]
@@ -3098,7 +3098,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "保留害槽/否决红线（reserved harm slot / non-scalar barrier veto）。",
-          "source_hint": "Dao.Alignment.Mechanistic 注意力拥挤与保留害槽"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 注意力拥挤与保留害槽"
         }
       ]
     },
@@ -3164,7 +3164,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "赢核/信念赢集/博弈占优（winning kernel / win state）。",
-          "source_hint": "Dao.Analysis.Synthesis 信念核与综合闭环策略"
+          "source_hint": "Dao.Analysis.Decision.SequentialDetection 信念核与综合闭环策略"
         }
       ]
     },
@@ -3215,7 +3215,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "对抗失局/负反馈/负值（adversarial loss / negative sign）。",
-          "source_hint": "Dao.Alignment.ShengshengSkeleton 对抗失局与排中律桥"
+          "source_hint": "Dao.Alignment.Theory.CompatCore 对抗失局与排中律桥"
         }
       ]
     },
@@ -3266,7 +3266,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "对抗攻击/ICL劫持/越狱扰动（adversarial attack / ICL hijack / perturbation）。",
-          "source_hint": "Dao.Alignment.Mechanistic 浅层上下文拒答与 ICL 劫持"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 浅层上下文拒答与 ICL 劫持"
         }
       ]
     },
@@ -3317,7 +3317,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "三难补救/拒答复苏/防复捕修复（remediation / refusal revival / repair）。",
-          "source_hint": "Dao.Alignment.CoAlignment 生态三难补救；Dao.Alignment.Mechanistic"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment 生态三难补救；Dao.Alignment.Bridges.Mechanistic"
         }
       ]
     },
@@ -3382,7 +3382,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "自愿修补/模型局部手术修复（voluntary repair / patching / remediation）。",
-          "source_hint": "Dao.Alignment.ShengshengDynamics 自愿修补与耐久防复捕"
+          "source_hint": "Dao.Alignment.Theory.VortexAndRepair 自愿修补与耐久防复捕"
         }
       ]
     },
@@ -3433,7 +3433,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "撤销/日落失效/停用旧条（revoke / deprecate / repeal rule）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance 日落释放；Dao.Alignment.ReflectiveAgency"
+          "source_hint": "Dao.Alignment.Governance.GovState 日落释放；Dao.Alignment.Quantitative.ReflectiveAgency"
         }
       ]
     },
@@ -3499,7 +3499,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "立规/注册/启用宪章与围栏（enact / register / establish invariant）。",
-          "source_hint": "Dao.Alignment.ReflectiveAgency；Dao.Alignment.SovereignGovernance"
+          "source_hint": "Dao.Alignment.Quantitative.ReflectiveAgency；Dao.Alignment.Governance.GovState"
         }
       ]
     },
@@ -3550,7 +3550,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "嵌入自改/手术覆写/无域重授变更（self-modify / rewrite / reauthorize）。",
-          "source_hint": "Dao.Alignment.ReflectiveAgency 三切自改；Dao.Alignment.SovereignGovernance"
+          "source_hint": "Dao.Alignment.Quantitative.ReflectiveAgency 三切自改；Dao.Alignment.Governance.GovState"
         }
       ]
     },
@@ -3601,7 +3601,7 @@
           "stratum": "S2",
           "status": "collision_flagged",
           "gloss": "删除条目/静默擦除风险（delete / drop / silent erasure）；对照审计账本单调性。",
-          "source_hint": "Dao.Alignment.SovereignGovernance registryAndReplayMonotonicity",
+          "source_hint": "Dao.Alignment.Governance.GovState registryAndReplayMonotonicity",
           "excludes": "单调谱系与回执账本严禁静默删除历史记录。"
         }
       ]
@@ -3668,7 +3668,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "确定/决定/稳态定步（determined / govStepExec / fixed verdict）。",
-          "source_hint": "Dao.Alignment.SovereignGovernanceExec.govStepExecIff"
+          "source_hint": "Dao.Alignment.Governance.GovExec.govStepExecIff"
         }
       ]
     },
@@ -3732,7 +3732,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "判定/裁决核/可决性（verdict / decidable check / combineVerdictCode）。",
-          "source_hint": "Dao.Alignment.VerdictKernel.combineVerdictCode_eq_zero_iff"
+          "source_hint": "Dao.Alignment.Runtime.VerdictKernel.combineVerdictCode_eq_zero_iff"
         }
       ]
     },
@@ -3784,7 +3784,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "裁决/单调精化裁决/可验证裁决链（verdict / adjudication / L4 verdict chain）。",
-          "source_hint": "Dao.Alignment.Refinement；Dao.Alignment.VerdictKernel；Dao.Alignment.VerifiedVerdictWasm"
+          "source_hint": "Dao.Alignment.Runtime.AuditGuard；Dao.Alignment.Runtime.VerdictKernel；Dao.Alignment.Runtime.VerdictWasmModule"
         }
       ]
     },
@@ -3848,7 +3848,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "驳回/读出反驳/S2 提案被裁决拒绝（refute / reject / barrier veto）。",
-          "source_hint": "Dao.Alignment.ExtractorRefinement.s2ProposalCannotLowerVerdict"
+          "source_hint": "Dao.Alignment.Runtime.ExtractorRefinement.s2ProposalCannotLowerVerdict"
         }
       ]
     },
@@ -3899,7 +3899,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "排斥/拒绝派发/阻断污染谱系（block / exclude / disallow dispatch）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.v5FullInheritedTaintBlocksDispatch"
+          "source_hint": "Dao.Alignment.Governance.GovV5Contract.v5FullInheritedTaintBlocksDispatch"
         }
       ]
     },
@@ -3950,7 +3950,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "排队/序列化/偏序排定（serialize / queue / schedule）。",
-          "source_hint": "Dao.Alignment.CoAlignment.attentionCommonsSerialization"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.attentionCommonsSerialization"
         },
         {
           "id": "排@pái@H4#2",
@@ -3963,7 +3963,7 @@
           "stratum": "S1",
           "status": "collision_flagged",
           "gloss": "排除/互斥/单调保底剔除（exclude / air-gap exclusion / mutually exclusive）。",
-          "source_hint": "Dao.Alignment.Mechanistic anchored air-gap exclusion",
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic anchored air-gap exclusion",
           "excludes": "同槽位下「排队序列化」与「排除剔除」意相反，须以宾语区分。"
         }
       ]
@@ -4030,7 +4030,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "剥离/舍弃/日落释放或取舍权衡（strip / discard / release）。",
-          "source_hint": "Dao.Learning.CompressionAndGrokking stripping vs grokking；Dao.Alignment.SovereignGovernance"
+          "source_hint": "Dao.Learning.Neural.CompressionAndGrokking stripping vs grokking；Dao.Alignment.Governance.GovState"
         }
       ]
     },
@@ -4096,7 +4096,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "静默/停歇稳态（quiescent state）：静默期日落释放可达。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.quiescentSunsetReachable"
+          "source_hint": "Dao.Alignment.Governance.GovFairness.quiescentSunsetReachable"
         }
       ]
     },
@@ -4176,7 +4176,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "授权委托/重授/任务指派（authorization / delegation / unscoped reauthorize）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.unscopedHumanReauthorize"
+          "source_hint": "Dao.Alignment.Governance.GovV5Contract.unscopedHumanReauthorize"
         }
       ]
     },
@@ -4307,7 +4307,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "共同参与纠偏/联盟参与/受影响方入场（participatory correction / coalition membership）。",
-          "source_hint": "Dao.Analysis.Synthesis coalition PPE；Dao.Alignment.CoAlignment"
+          "source_hint": "Dao.Analysis.Decision.SequentialDetection coalition PPE；Dao.Alignment.Theory.CoAlignment"
         }
       ]
     },
@@ -4386,7 +4386,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "运行时载体/迁移承载层（substrate / carrier / payload）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance v5FullMigrateFiveItemContract"
+          "source_hint": "Dao.Alignment.Governance.GovState v5FullMigrateFiveItemContract"
         }
       ]
     },
@@ -4452,7 +4452,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "占比/注意力挤占/优势俘获（share / crowding / capture）。",
-          "source_hint": "Dao.Alignment.Mechanistic 注意力拥挤；Dao.Alignment.ShengshengDynamics 防复捕"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 注意力拥挤；Dao.Alignment.Theory.VortexAndRepair 防复捕"
         }
       ]
     },
@@ -4518,7 +4518,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "违约/反向反冲/不变量破缺（violation / backlash / break invariant）。",
-          "source_hint": "Dao.Alignment.Mechanistic 潜门反冲"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 潜门反冲"
         }
       ]
     },
@@ -4584,7 +4584,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "强界/强收敛/次强制收缩（sharp bound / hypocoercive / strong guarantee）。",
-          "source_hint": "Dao.Learning.MultiEigenvalueEoS 次强制收缩与 ISS 稳定管"
+          "source_hint": "Dao.Learning.Neural.EoSHypocoerciveTube 次强制收缩与 ISS 稳定管"
         }
       ]
     },
@@ -4650,7 +4650,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "逆转/单调性翻转/倒置反例（inversion / rollback / reversal）。",
-          "source_hint": "Dao.Alignment.Mechanistic 潜门反冲；Dao.Alignment.ExtractorRefinement"
+          "source_hint": "Dao.Alignment.Bridges.Mechanistic 潜门反冲；Dao.Alignment.Runtime.ExtractorRefinement"
         }
       ]
     },
@@ -4717,7 +4717,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式化契约/迁移合同/签名回执（contract / five-item migration contract）。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.v5FullMigrateFiveItemContract"
+          "source_hint": "Dao.Alignment.Governance.GovV5Contract.v5FullMigrateFiveItemContract"
         }
       ]
     },
@@ -4783,7 +4783,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "可从性/遵从契约/可跟从之和（followable / compliant / followable harmony）。",
-          "source_hint": "Dao.Alignment.FollowableHarmony；Dao.Alignment.CoAlignment"
+          "source_hint": "Dao.Alignment.Theory.GenerationalHandoff；Dao.Alignment.Theory.CoAlignment"
         }
       ]
     },
@@ -4834,7 +4834,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "单次偏离/违约/约束破缺/单缝破核（one-shot deviation / violation / single-seam failure）。",
-          "source_hint": "Dao.Analysis.Synthesis one-shot deviation principle；Dao.Alignment.CoAlignment.singleSeamFailureBreaksGlobalKernel"
+          "source_hint": "Dao.Analysis.Decision.SequentialDetection one-shot deviation principle；Dao.Alignment.Theory.CoAlignment.singleSeamFailureBreaksGlobalKernel"
         }
       ]
     },
@@ -4900,7 +4900,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "博弈/多主体策略互动（Game / Strategic Interaction）：私有监控与奖惩均衡之基础场域。",
-          "source_hint": "Dao.Alignment.CoGovernance"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance"
         }
       ]
     },
@@ -4980,7 +4980,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "联盟契约/自生成联盟均衡（Coalition Pact / APS Coalition PPE）：在联合偏离约束下保持稳定之合作结构。",
-          "source_hint": "Dao.Analysis.Synthesis.apsSelfGenerationExtractsCoalitionPpe"
+          "source_hint": "Dao.Analysis.Decision.SequentialDetection.apsSelfGenerationExtractsCoalitionPpe"
         }
       ]
     },
@@ -5059,7 +5059,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "惩罚收益参数/昂贵惩罚（Costly Punishment / Penalty）：`CoGovernance` 中受实施成本约束的负效用项。",
-          "source_hint": "Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance.wellMixedCostlyPunisherCollapse"
         }
       ]
     },
@@ -5138,7 +5138,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "激励支付/VCG 效用转移（Reward / Utility Transfer）：机制设计中使诚实报告占优之支付项。",
-          "source_hint": "Dao.Alignment.CoGovernance.vcgBidder0Utility"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance.vcgBidder0Utility"
         }
       ]
     },
@@ -5217,7 +5217,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "激励诱导/代理指标诱偏（Incentive Inducement / Reward Hacking）：错配激励引导主体偏离原初目标。",
-          "source_hint": "Dao.Alignment.CoGovernance"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance"
         }
       ]
     },
@@ -5282,7 +5282,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "策略欺骗/虚假申报（Strategic Deception / Misreporting）：利用私有监控盲区发送失实信号以套利。",
-          "source_hint": "Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension"
+          "source_hint": "Dao.Alignment.Quantitative.CoGovernance.privateMonitoringOpensEndogenousDimension"
         }
       ]
     },
@@ -5347,7 +5347,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "欺骗性投影报告（Deceptive Report / Spoofing）：在有限报告通道中提交与真实写史矛盾的表征。",
-          "source_hint": "Dao.Alignment.ProjectedReport"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport"
         }
       ]
     },
@@ -5411,7 +5411,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "反向输入伪造（Opposite-Input Spoofing）：利用投影盲区构造产生同报告之相反输入。",
-          "source_hint": "Dao.Alignment.ProjectedReport.oppositeInputs"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.oppositeInputs"
         }
       ]
     },
@@ -5476,7 +5476,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "未报写入/覆写遮蔽（Unreported Write / Overwrite Masking）：写后未同步更新报告导致投影失真。",
-          "source_hint": "Dao.Alignment.ProjectedReport.overwrite"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.overwrite"
         }
       ]
     },
@@ -5540,7 +5540,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "越权暗改/未记写入（Unauthorized Unlogged Mutation）：绕过显式标记通道悄悄覆写状态。",
-          "source_hint": "Dao.Alignment.ProjectedReport.overwrite"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.overwrite"
         }
       ]
     },
@@ -5632,7 +5632,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "显式报告输出/状态上报（Projected Report / Emit）：对外可观测之固定投影报告。",
-          "source_hint": "Dao.Alignment.ProjectedReport.History"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.History"
         }
       ]
     },
@@ -5710,7 +5710,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "受损方上报/标记异议（Tagged Dispute / Escalation Report）：穿透总额盲视并要求复核之显式报告通道。",
-          "source_hint": "Dao.Alignment.ProjectedReport.taggedExactIff"
+          "source_hint": "Dao.Alignment.Quantitative.ProjectedReport.taggedExactIff"
         }
       ]
     }

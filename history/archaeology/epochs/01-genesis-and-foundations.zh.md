@@ -139,7 +139,7 @@
 ### 留给后世的五根硬骨头（经受住了全部后续检验）
 1. **无隐含前提的零公理方法论**（`E2` 逐出 `propext` + 测出 `50/117` 单根之界）：确立了此后 `Becoming.Kernel.*` 与今日 [formal/Dao/Core/](../../../formal/Dao/Core/) 的纯 `Init` 零公理基因。
 2. **自我祛魅的学术诚实**（`E2` `R24` 承认无纯数学新定理 + 规则 9 向下概括）：把目标定在“结构清晰与跨领域贯通”，而非包装假定理。
-3. **两道永久认识论防火墙 `验 ⊭` 与 `独 ⊭`**（`E3` `LA2`/`UE31b` + `ReadsNoOrder`/`WB`）：后来在 Dec 7 被证明与优化器盲区同出一条母定理（`Closed.cannot_entail`），也是今日 [FiniteLog.lean](../../../formal/Dao/Core/FiniteLog.lean) 与 [Boundaries.lean](../../../formal/Dao/Core/Boundaries.lean) 的直接来源。
+3. **两道永久认识论防火墙 `验 ⊭` 与 `独 ⊭`**（`E3` `LA2`/`UE31b` + `ReadsNoOrder`/`WB`）：后来在 Dec 7 被证明与优化器盲区同出一条母定理（`Closed.cannot_entail`），也是今日 [FiniteLog.lean](../../../formal/Dao/Core/Kernel/FiniteLog.lean) 与 [Boundaries.lean](../../../formal/Dao/Core/Kernel/Boundaries.lean) 的直接来源。
 4. **先冻结、全保留败绩的预注册实证文化**（`E2–E3` `MQ1–MQ6`、`IN1`、`CG3c`、`LA2`、`UE31b`）：确保后续实证无论面对酵母、鱼群、甲虫还是开源大模型，都敢把失败写在首页。
 5. **从“对抗/排序”走向“动力学连通”的范式解放**（`E3` 11-10）：没有 11 月 9 日卸载“证明应当”的包袱，就没有此后一个月在学习理论、量子基础、涌现时空与组合对齐上的爆发。
 

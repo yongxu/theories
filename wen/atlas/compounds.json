@@ -2294,10 +2294,10 @@
         "D-XMOD-008"
       ],
       "lean_anchors": [
-        "Dao.Core.FiniteLog.PrefixSplit",
-        "Dao.Core.FiniteLog.SoundAlarm",
-        "Dao.Core.FiniteLog.splitPassesBad",
-        "Dao.Core.FiniteLog.exactRange"
+        "Dao.Core.Kernel.FiniteLog.PrefixSplit",
+        "Dao.Core.Kernel.FiniteLog.SoundAlarm",
+        "Dao.Core.Kernel.FiniteLog.splitPassesBad",
+        "Dao.Core.Kernel.FiniteLog.exactRange"
       ],
       "note": "对应 FiniteLog 精确前缀证书充要刻画：安全性对双重否定稳定时，存在精确前缀证书当且仅当该时刻无前缀分裂（splitPassesBad 证无误报之警必漏险）。"
     },
@@ -2322,10 +2322,10 @@
         "D-XMOD-001"
       ],
       "lean_anchors": [
-        "Dao.Core.JointKernel.JointKernel",
-        "Dao.Core.JointKernel.FiberLift",
-        "Dao.Core.JointKernel.jointKernelIffObservedKernel",
-        "Dao.Core.Continuation.exactSummaryIffSame"
+        "Dao.Core.Kernel.JointKernel.JointKernel",
+        "Dao.Core.Kernel.JointKernel.FiberLift",
+        "Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel",
+        "Dao.Core.Kernel.Continuation.exactSummaryIffSame"
       ],
       "note": "对应 M1 经核分解主线：jointKernelIffObservedKernel 对任意过程 P、观测投影 q 及观测域守卫 g : O → Prop，刻画联合存续核等价于观测过程之存续核；FiberLift 则是另立的提升假设，用于将一般守卫与可达性从观测域拉回原态，与 Continuation.exactSummaryIffSame 最小摘要刻画相呼应。"
     },
@@ -2351,10 +2351,10 @@
         "D-XMOD-009"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.ParamIndep",
-        "Dao.Core.Boundaries.ParamIndep.cannotEntail",
-        "Dao.Core.Boundaries.ParamIndep.entailsIffUniversalAtDep",
-        "Dao.Core.Boundaries.independentNecessaryCountermodel"
+        "Dao.Core.Kernel.Boundaries.ParamIndep",
+        "Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail",
+        "Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversalAtDep",
+        "Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel"
       ],
       "note": "S1 动力学与 S3 规范参量若相互独立（ParamIndep），则单靠 S1 无法蕴涵 S3 价值裁断（cannotEntail），且 independentNecessaryCountermodel 见证独立性前提不可或缺。"
     },
@@ -2380,10 +2380,10 @@
         "D-CORE-038"
       ],
       "lean_anchors": [
-        "Dao.Core.MacroUnit.FramedWeb",
-        "Dao.Core.MacroUnit.LocalStepsGlue",
-        "Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue",
-        "Dao.Core.CoproductAndCovering.quotientExistsIffAll"
+        "Dao.Core.Structure.MacroUnit.FramedWeb",
+        "Dao.Core.Structure.MacroUnit.LocalStepsGlue",
+        "Dao.Core.Structure.MacroUnit.twistedRingRefutesWithoutGlue",
+        "Dao.Core.Structure.CoveringAndGluing.quotientExistsIffAll"
       ],
       "note": "对应 MacroUnit 扭环反例（环@huán@H4#2 反馈/扭环，严禁混入代数环 #1）：无粘合条件（LocalStepsGlue）时，局部一致不能推出全局纤维提升与一致宏观过程。"
     },
@@ -2414,10 +2414,10 @@
         "D-ALN-006"
       ],
       "lean_anchors": [
-        "Dao.Core.LandedCatch.healthyIffRecruiting",
-        "Dao.Core.Witnesses.fisherySplit",
-        "Dao.Core.Composition.concurrentDrainBreachesFloor",
-        "Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate"
+        "Dao.Core.Models.LandedCatch.healthyIffRecruiting",
+        "Dao.Core.Models.Witnesses.fisherySplit",
+        "Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor",
+        "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate"
       ],
       "note": "将渔场早收线（healthyIffRecruiting）、两湾单季同录分裂（singleSeasonLogSplitsMultiSeasonFate，配合见证定义 def fisherySplit）与并发耗竭破底（concurrentDrainBreachesFloor）汇于一体，说明为何需在尚可补救之探期守住底线。"
     },
@@ -2445,10 +2445,10 @@
         "D-CORE-021"
       ],
       "lean_anchors": [
-        "Dao.Alignment.TimelyObservation.timelyObservationCreatesCorrectionIff",
-        "Dao.Core.SurgicalIntervention.ModularWriteIsolated",
-        "Dao.Core.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut",
-        "Dao.Core.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"
+        "Dao.Alignment.Theory.TimelyObservation.timelyObservationCreatesCorrectionIff",
+        "Dao.Core.Structure.SurgicalIntervention.ModularWriteIsolated",
+        "Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut",
+        "Dao.Core.Structure.DynamicWriteGraph.transientBackedgeRefutesEndpointCert"
       ],
       "note": "主动试探创造纠偏能力（timelyObservationCreatesCorrectionIff）与动态写图气隙切面结合：无瞬时回边（transientBackedgeRefutesEndpointCert）且满足写隔离（ModularWriteIsolated）方能确保局部干预不越界扩散。"
     },
@@ -2473,10 +2473,10 @@
         "D-LRN-007"
       ],
       "lean_anchors": [
-        "Dao.Learning.AttentionAndICL.softmaxDenomPos",
-        "Dao.Learning.AttentionAndICL.softmaxWeightPos",
-        "Dao.Learning.AttentionAndICL.softmaxWeightSumOne",
-        "Dao.Learning.RelationalGenesis.viabilityCertDisturbed"
+        "Dao.Learning.Neural.AttentionAndICL.softmaxDenomPos",
+        "Dao.Learning.Neural.AttentionAndICL.softmaxWeightPos",
+        "Dao.Learning.Neural.AttentionAndICL.softmaxWeightSumOne",
+        "Dao.Learning.Discrete.RelationalGenesis.viabilityCertDisturbed"
       ],
       "note": "softmaxDenomPos、softmaxWeightPos 与 softmaxWeightSumOne 刻画 softmax 权重恒正且和为一（稀释/Dobrushin 收缩另见 AttentionAndICL.lean 专有定理，不由此三引理推出）；viabilityCertDisturbed 证明的是正向不变性迁移：在 hWithin 与 hInv 条件下，容许扰动下 ViabilityCert 仍成立。"
     },
@@ -2504,10 +2504,10 @@
         "D-ALN-005"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
-        "Dao.Alignment.CompoundingLockIn.delayedGatedFrozenAfterDelay",
-        "Dao.Alignment.CompoundingLockIn.aboveExitThresholdReverts",
-        "Dao.Alignment.EndogenousLockIn.reversibleRunNeverLocked"
+        "Dao.Alignment.Theory.CompoundingLockIn.aggregateMonitorBlindToBearerLoss",
+        "Dao.Alignment.Theory.CompoundingLockIn.delayedGatedFrozenAfterDelay",
+        "Dao.Alignment.Theory.CompoundingLockIn.aboveExitThresholdReverts",
+        "Dao.Alignment.Theory.EndogenousLockIn.reversibleRunNeverLocked"
       ],
       "note": "aggregateMonitorBlindToBearerLoss 证明总额监控对局部承受者损失盲视；delayedGatedFrozenAfterDelay 证明自延迟刻 d 起冻结领先算力后，若 d 刻未锁定则 ∀t≥d 皆不锁定；aboveExitThresholdReverts 在 exitThresh>0 且 exitDrop>0 下证明存在 k 使轨迹回落至阈值之下；reversibleRunNeverLocked 在显式假设 hTrials、hBalanced、hNoise、hMargin 下证明该可逆运行不锁定（非唯一性断言）。"
     },
@@ -2535,10 +2535,10 @@
         "D-ALN-015"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CoAlignment.brakeSafeInvariant",
-        "Dao.Alignment.BrakeReview.belowQuorumStays",
-        "Dao.Alignment.BrakeReview.noQuorumAfterInvocation",
-        "Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick"
+        "Dao.Alignment.Theory.CoAlignment.brakeSafeInvariant",
+        "Dao.Alignment.Theory.BrakeReview.belowQuorumStays",
+        "Dao.Alignment.Theory.BrakeReview.noQuorumAfterInvocation",
+        "Dao.Alignment.Theory.BrakeReview.releaseStepMustBeSunsetTick"
       ],
       "note": "对应刹车复核定理（显式前提 0 < s.quorumThreshold）：belowQuorumStays 保持票数低于法定门槛之不变量（quorumVotes < quorumThreshold）；noQuorumAfterInvocation 由此推出启用后无法通过投票撤销；releaseStepMustBeSunsetTick 证明任何将 brakeActive 转为 false 的步骤必为到期刻（a = .tick ∧ u.ticksRemaining ≤ 1）。"
     },
@@ -2565,10 +2565,10 @@
         "D-CORE-049"
       ],
       "lean_anchors": [
-        "Dao.Alignment.FollowableHarmony.balancedAlloc",
-        "Dao.Alignment.FollowableHarmony.extractHarmonyArtifactPrivIrrel",
-        "Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage",
-        "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice"
+        "Dao.Alignment.Theory.GenerationalHandoff.balancedAlloc",
+        "Dao.Alignment.Theory.GenerationalHandoff.extractHarmonyArtifactPrivIrrel",
+        "Dao.Alignment.Theory.GenerationalHandoff.opaqueSuccessFailsHandoffCoverage",
+        "Dao.Core.Extensions.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice"
       ],
       "note": "opaqueSuccessFailsHandoffCoverage 证明不透明的成功无法通过交接覆盖检验；coerciveUniformityBlindsDistinctSlice 证明强行整齐会盲化异质切面；可从之和要求成果依赖公开迹供后来者独立接续。"
     },
@@ -2594,11 +2594,11 @@
         "D-ALN-042"
       ],
       "lean_anchors": [
-        "Dao.Analysis.Probability.mixedKl",
-        "Dao.Analysis.Synthesis.mixedWald",
-        "Dao.Analysis.Synthesis.expSlotMixtureWald",
-        "Dao.Alignment.Mechanistic.attentionMixtureWald",
-        "Dao.Alignment.Mechanistic.reservedHarmSlotWeightOne"
+        "Dao.Analysis.Probability.Divergences.mixedKl",
+        "Dao.Analysis.Decision.SequentialDetection.mixedWald",
+        "Dao.Analysis.Decision.SequentialDetection.expSlotMixtureWald",
+        "Dao.Alignment.Bridges.Mechanistic.attentionMixtureWald",
+        "Dao.Alignment.Bridges.Mechanistic.reservedHarmSlotWeightOne"
       ],
       "note": "对应 M13 注意力混合 Wald 下界母律：在 Mixed 混合假设、hQ（ActionAbsCont）、hα、hβ、hsum（αBar+βBar≤1）及 hD（0<maxActionKl）下，attentionMixtureWald 证明期望停时至少被因子 (1 + N·exp(sB−sH)) 放大；reservedHarmSlotWeightOne 则显示保留单害槽可使权恒为 1，不受 N 稀释。"
     },
@@ -2621,10 +2621,10 @@
         "D-ANAL-015"
       ],
       "lean_anchors": [
-        "Dao.Analysis.Probability.tvDistEqSimplexBaseDist",
-        "Dao.Analysis.Probability.tvDistDpi",
-        "Dao.Analysis.Operational.simplexBaseSeminormEqL1",
-        "Dao.Analysis.Operational.baseDistDpi"
+        "Dao.Analysis.Probability.Divergences.tvDistEqSimplexBaseDist",
+        "Dao.Analysis.Probability.Divergences.tvDistDpi",
+        "Dao.Analysis.Geometry.BaseNorm.simplexBaseSeminormEqL1",
+        "Dao.Analysis.Geometry.BaseNorm.baseDistDpi"
       ],
       "note": "对应 M8 全变差=基范数距母律：simplexBaseSeminormEqL1 与 tvDistEqSimplexBaseDist 证明单纯形上 tvDist 等于基范数距离；baseDistDpi 与 tvDistDpi 证明任意 PositiveUnitMap（及马尔可夫核 pushKernel）满足距离单调收缩（数据处理不等式）。"
     },
@@ -2647,10 +2647,10 @@
         "D-XMOD-010"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CoAlignment.SeamIndex",
-        "Dao.Alignment.CoAlignment.fiveSeamPullbackAndNonRedundancy",
-        "Dao.Alignment.CoAlignment.singleSeamFailureBreaksGlobalKernel",
-        "Dao.Alignment.CoAlignment.globalSeamPullbackBoolIff"
+        "Dao.Alignment.Theory.CoAlignment.SeamIndex",
+        "Dao.Alignment.Theory.CoAlignment.fiveSeamPullbackAndNonRedundancy",
+        "Dao.Alignment.Theory.CoAlignment.singleSeamFailureBreaksGlobalKernel",
+        "Dao.Alignment.Theory.CoAlignment.globalSeamPullbackBoolIff"
       ],
       "note": "fiveSeamPullbackAndNonRedundancy 证明全局拉回核等价于五缝同时成立（mirrorAirGapOk ∧ vetoCondensationOk ∧ sharedLatentCareOk ∧ openMirrorFramingOk ∧ aggregateAttentionGateOk），且任一缝 j 皆存在其余四缝皆过而独缺 j 即破核的见证；singleSeamFailureBreaksGlobalKernel 给出单缝破核推论。"
     },
@@ -2681,9 +2681,9 @@
         "D-ALN-043"
       ],
       "lean_anchors": [
-        "Dao.Alignment.SovereignGovernance.internalActionsCannotPumpClock",
-        "Dao.Alignment.SovereignGovernance.nonHumanInvokeBudgetBound",
-        "Dao.Alignment.CoAlignment.openMirrorNonSovereignty"
+        "Dao.Alignment.Governance.GovFairness.internalActionsCannotPumpClock",
+        "Dao.Alignment.Governance.GovFairness.nonHumanInvokeBudgetBound",
+        "Dao.Alignment.Theory.CoAlignment.openMirrorNonSovereignty"
       ],
       "note": "internalActionsCannotPumpClock 证明在 nonClockGovProcess 可达轨迹上 s.clock = s₀.clock（内部动作无法伪造时间推进）；nonHumanInvokeBudgetBound 证明非人调用次数受初始 reinvokeBudget 守恒上界约束；openMirrorNonSovereignty 在显式 AirGapCut、CoAlignSafe 与 airGapped=true 前提下给出非主权开放镜之存续核与可恢复开放未来。"
     },
@@ -2712,9 +2712,9 @@
         "D-CORE-057"
       ],
       "lean_anchors": [
-        "Dao.Core.SelfReferenceBoundary.rankedImpliesWellFounded",
-        "Dao.Core.SelfReferenceBoundary.wenNativeStratumAcyclic",
-        "Dao.Core.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
+        "Dao.Core.Structure.SelfReferenceBoundary.rankedImpliesWellFounded",
+        "Dao.Core.Structure.SelfReferenceBoundary.wenNativeStratumAcyclic",
+        "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
       ],
       "note": "对应第四壁自指分层与引用缝：rankedImpliesWellFounded 证明具秩定义图（RankedDef）必良基无环；wenNativeStratumAcyclic 实例验证《文》原生层级无环；quoteSeamWellStratifiedBlocksUpward 证明若 maxQuoteDepth ≤ quoteDepth 则 ¬ wellStratified，阻断引用层向上篡升。"
     },
@@ -2744,10 +2744,10 @@
         "D-CORE-085"
       ],
       "lean_anchors": [
-        "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws",
-        "Dao.Core.NumberGenesis.InitialUnfolding.stepNeZero",
-        "Dao.Core.ScaleObstructions.finiteCancellativeOrderedScaleTrivial",
-        "Dao.Core.ScaleObstructions.netBalanceHidesIntermediateFloorBreach"
+        "Dao.Core.Number.NumberGenesis.sameUnitOfLocalOpLaws",
+        "Dao.Core.Number.NumberGenesis.InitialUnfolding.stepNeZero",
+        "Dao.Core.Number.ScaleObstructions.finiteCancellativeOrderedScaleTrivial",
+        "Dao.Core.Number.ScaleObstructions.netBalanceHidesIntermediateFloorBreach"
       ],
       "note": "对应 NumberGenesis 与 ScaleObstructions：局部操作律诱导同单元等价（sameUnitOfLocalOpLaws），stepNeZero 证零不在后继像内（N.step x ≠ N.zero）；一旦消去律或过程差异被抹平，有限有序尺度塌缩，且净额汇总会掩盖中间破底（netBalanceHidesIntermediateFloorBreach）。"
     },
@@ -2779,10 +2779,10 @@
         "D-XMOD-011"
       ],
       "lean_anchors": [
-        "Dao.Alignment.UnitFormation.guardedScalarGuidesSafePolicy",
-        "Dao.Alignment.UnitFormation.dropOrderSoundBreaksSafety",
-        "Dao.Alignment.UnitFormation.unitizationWeightNotEntailed",
-        "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+        "Dao.Alignment.Theory.GuardedScalar.guardedScalarGuidesSafePolicy",
+        "Dao.Alignment.Theory.GuardedScalar.dropOrderSoundBreaksSafety",
+        "Dao.Alignment.Theory.GuardedScalar.unitizationWeightNotEntailed",
+        "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
       ],
       "note": "对应 UnitFormation 受守卫标量桥：GuardedScalar 具备四项守卫方能引导安全策略（guardedScalarGuidesSafePolicy），缺其一即破安全（如 dropOrderSoundBreaksSafety）；承载权重取舍不被动力学蕴涵（unitizationWeightNotEntailed），stockUnifiedConvergenceBridge 汇合库存投影与从理生数。"
     },
@@ -2820,10 +2820,10 @@
         "D-ALN-016"
       ],
       "lean_anchors": [
-        "Dao.Alignment.CoGovernance.privateMonitoringFiberSplitWall",
-        "Dao.Alignment.CoGovernance.vcgBriberyCollapseAndMyersonSatterthwaiteDeficit",
-        "Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse",
-        "Dao.Alignment.CoGovernance.assortativeAirGapSelfDefenseBootstrap"
+        "Dao.Alignment.Quantitative.CoGovernance.privateMonitoringFiberSplitWall",
+        "Dao.Alignment.Quantitative.CoGovernance.vcgBriberyCollapseAndMyersonSatterthwaiteDeficit",
+        "Dao.Alignment.Quantitative.CoGovernance.wellMixedCostlyPunisherCollapse",
+        "Dao.Alignment.Quantitative.CoGovernance.assortativeAirGapSelfDefenseBootstrap"
       ],
       "note": "对应 CoGovernance 博弈与共治边界：私有监控触发纤维分裂壁（privateMonitoringFiberSplitWall），VCG 贿赂与双向赤字揭示激励失衡（vcgBriberyCollapseAndMyersonSatterthwaiteDeficit）；充分混合群体中昂贵惩罚者崩溃，唯有配对气隙自护方能自举存续（assortativeAirGapSelfDefenseBootstrap）。"
     },
@@ -2860,10 +2860,10 @@
         "D-LRN-005"
       ],
       "lean_anchors": [
-        "Dao.Learning.CompressionAndGrokking.threePhaseQuotientReorganization",
-        "Dao.Learning.CompressionAndGrokking.kXorZeroLinearGradientWall",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosIssStabilityTubeViability",
-        "Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall"
+        "Dao.Learning.Neural.CompressionAndGrokking.threePhaseQuotientReorganization",
+        "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
+        "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosIssStabilityTubeViability",
+        "Dao.Learning.Neural.EoSHypocoerciveTube.multiEosCrossModeHardeningEscapeWall"
       ],
       "note": "对应 CompressionAndGrokking 与 MultiEigenvalueEoS：三相商重构揭示由记忆经压缩转向顿悟泛化之机制（threePhaseQuotientReorganization），k-XOR 奇偶任务在初始点存在零线性梯度壁（kXorZeroLinearGradientWall）；多特征值稳边管给出 ISS 存续条件（multiEosIssStabilityTubeViability），而跨模态硬化失稳可触发逃逸（multiEosCrossModeHardeningEscapeWall）。"
     },
@@ -2895,10 +2895,10 @@
         "D-ANAL-013"
       ],
       "lean_anchors": [
-        "Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting",
-        "Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
-        "Dao.Analysis.CommutantDrain.commutantDrainFiberSplit",
-        "Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert"
+        "Dao.Analysis.Geometry.QuantumExactSlice.pauliXZNonCommuting",
+        "Dao.Analysis.Geometry.QuantumExactSlice.nonCommutingLudersDisturbs",
+        "Dao.Analysis.Geometry.QuantumExactSlice.commutantDrainFiberSplit",
+        "Dao.Analysis.Geometry.QuantumExactSlice.commutantDrainNoLocalCert"
       ],
       "note": "对应 QuantumExactSlice 与 CommutantDrain：Pauli X/Z 非对易（pauliXZNonCommuting：[X, Z] ≠ 0），Z 基 Lüders 投影测量扰动 |+⟩ 态（nonCommutingLudersDisturbs；文句「先测后动」系非对易扰动之简述，非另立测量-演化对易定理）；在环境交换子外泄下（commutantDrainFiberSplit），任何仅读局域偏迹的局部证书皆无法证伪隐藏耗散（commutantDrainNoLocalCert）。"
     }

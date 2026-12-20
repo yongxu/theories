@@ -197,7 +197,7 @@
       "sense_id": "交@jiāo@H4",
       "dynamic_id": "D-CORE-010",
       "fit": "exact_primitive",
-      "note": "跨主体交接核心原语（`Dao.Core.Handoff.handoffIff`）。"
+      "note": "跨主体交接核心原语（`Dao.Core.Kernel.Handoff.handoffIff`）。"
     },
     {
       "sense_id": "交@jiāo@H4",
@@ -263,7 +263,7 @@
       "sense_id": "传@chuán@H4",
       "dynamic_id": "D-CORE-010",
       "fit": "exact_primitive",
-      "note": "对应交接通道 `Dao.Core.Handoff.Channel` 与 `handoffIff`。"
+      "note": "对应交接通道 `Dao.Core.Kernel.Handoff.Channel` 与 `handoffIff`。"
     },
     {
       "sense_id": "传@zhuàn@H1",
@@ -329,7 +329,7 @@
       "sense_id": "例@lì@H4",
       "dynamic_id": "D-CORE-029",
       "fit": "exact_primitive",
-      "note": "精确对应典型反例与存在性见证集（`Dao.Core.Witnesses`）。"
+      "note": "精确对应典型反例与存在性见证集（`Dao.Core.Models.Witnesses`）。"
     },
     {
       "sense_id": "信@xìn@H2#2",
@@ -1349,7 +1349,7 @@
       "sense_id": "存@cún@H4",
       "dynamic_id": "D-CORE-025",
       "fit": "exact_primitive",
-      "note": "对应存续核与最大不动点 `Dao.Core.Persistence.Gfp` / `kernelLargest`。"
+      "note": "对应存续核与最大不动点 `Dao.Core.Kernel.Fixpoint.Gfp` / `kernelLargest`。"
     },
     {
       "sense_id": "存@cún@H4",
@@ -1571,7 +1571,7 @@
       "sense_id": "展@zhǎn@H4",
       "dynamic_id": "D-CORE-001",
       "fit": "exact_primitive",
-      "note": "对应过程展开算子 `Dao.Core.Unfolding.Process` 与 `Run`。"
+      "note": "对应过程展开算子 `Dao.Core.Kernel.Unfolding.Process` 与 `Run`。"
     },
     {
       "sense_id": "屡@lǚ@H4",
@@ -2603,7 +2603,7 @@
       "sense_id": "施@shī@H1#2",
       "dynamic_id": "D-CORE-020",
       "fit": "partial_facet",
-      "note": "《文4》L0-12 施直接锚定 Dao.Core.SurgicalIntervention。"
+      "note": "《文4》L0-12 施直接锚定 Dao.Core.Structure.SurgicalIntervention。"
     },
     {
       "sense_id": "施@shī@H1#2",
@@ -5507,7 +5507,7 @@
       "sense_id": "迹@jì@H4",
       "dynamic_id": "D-CORE-001",
       "fit": "exact_primitive",
-      "note": "对应执行迹 `Dao.Core.Unfolding.Trace`。"
+      "note": "对应执行迹 `Dao.Core.Kernel.Unfolding.Trace`。"
     },
     {
       "sense_id": "迹@jì@H4",
@@ -5735,7 +5735,7 @@
       "sense_id": "链@liàn@H4#1",
       "dynamic_id": "D-ANAL-017",
       "fit": "exact_primitive",
-      "note": "H4 有限马尔可夫链精确对应 Dao.Analysis.Dynamics.FiniteChain。"
+      "note": "H4 有限马尔可夫链精确对应 Dao.Analysis.Dynamics.MetastabilityAndFlux.FiniteChain。"
     },
     {
       "sense_id": "链@liàn@H4#1",

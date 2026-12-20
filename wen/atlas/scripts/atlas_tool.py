@@ -79,6 +79,7 @@ COMPOUND_KINDS = ("ordered_ab_ne_ba", "spanning_dim", "reduplication", "idiom_pa
 COMPOUND_FITS = ("exact_combinator", "partial_facet", "structural_analogy", "counter_regime")
 DYNREL_TYPES = (
     "refines",
+    "analogous_to",
     "instantiates",
     "lifts_to",
     "dual_of",
@@ -86,7 +87,7 @@ DYNREL_TYPES = (
     "composes_with",
     "counter_regime_of",
 )
-DYNREL_EVIDENCES = ("lean_refines", "lean_import", "xmod_spine", "math_dual")
+DYNREL_EVIDENCES = ("lean_refines", "lean_analogous", "lean_import", "xmod_spine", "math_dual")
 WASM_BINARY_DYNAMICS = frozenset({"D-ALN-029", "D-ALN-030", "D-ALN-031", "D-ALN-032", "D-ALN-033"})
 LAW_KINDS = ("law_formula", "wall_law", "instance_binding")
 LAW_SLOTS = ("premises", "mechanism", "conclusion")
@@ -117,7 +118,7 @@ QUOTED_RE = re.compile(r"「[^」]*」")
 NUMERAL_CHARS = frozenset("一二三四五六七八九十百千万零")
 
 NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'\.]*)")
-SEC_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
+SEC_RE = re.compile(r"^\s*(?:noncomputable\s+)?section(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
 MUT_RE = re.compile(r"^\s*mutual\s*$")
 END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'\.]*))?\s*$")
 DECL_RE = re.compile(

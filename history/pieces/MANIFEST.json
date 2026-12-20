@@ -10,8 +10,8 @@
     "refs/salvage/formal-retired/20261220-lean-spine-refactor": "4f3fbe59a149a9286cca49e6e536cf504827ac50"
   },
   "summary": {
-    "unpacked_files": 641,
-    "unpacked_bytes": 31095171,
+    "unpacked_files": 642,
+    "unpacked_bytes": 31096698,
     "sanitized_files": 46,
     "excluded_files": 52,
     "by_domain": {
@@ -36,8 +36,8 @@
         "sanitized": 3
       },
       "foundations-and-logic": {
-        "files": 137,
-        "bytes": 11237452,
+        "files": 138,
+        "bytes": 11238979,
         "sanitized": 16
       },
       "language-and-codes": {
@@ -7844,6 +7844,20 @@
       "sanitized": false,
       "sanitization_notes": [
         "RETIREMENT-RECORD header prepended; source bytes verbatim from refs/salvage/formal-retired/20261220-lean-spine-refactor."
+      ]
+    },
+    {
+      "path": "history/pieces/formal-retired/REACTIVATION.md",
+      "domain": "foundations-and-logic",
+      "source_ref": "HEAD",
+      "source_commit": "6b7baf0d879df58d19a1fa84d8c040b16800609b",
+      "source_path": "history/pieces/formal-retired/REACTIVATION.md",
+      "orig_blob_sha": "",
+      "sanitized_sha256": "9361d32373b40081e7485c56dfd79dc08a3b77c99d82296f41ef83c9b23cef21",
+      "size_bytes": 1527,
+      "sanitized": false,
+      "sanitization_notes": [
+        "Tier-4 vault reactivation protocol added in Wave 2C (6b7baf0d87)."
       ]
     }
   ],

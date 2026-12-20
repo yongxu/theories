@@ -1646,7 +1646,7 @@
         "98ad20bd",
         "2585bbfd",
         "ed82f39f",
-        "formal/Dao/Core/Observation.lean:645-864",
+        "formal/Dao/Core/Kernel/Observation.lean:645-864",
         "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:53"
       ],
       "source_section": "lean_post_v1",
@@ -1666,19 +1666,19 @@
       "kind": "lean-module",
       "grade": "C",
       "action": "archive_ref",
-      "location": "HEAD:formal/Dao/Core/Witnesses.lean",
+      "location": "HEAD:formal/Dao/Core/Models/Witnesses.lean",
       "metrics": "1 file, 351 LOC, 15 thms, 0 decide, 0 axioms (+1/-1 post-v1.0)",
       "what_it_did": "作为 v1.0 核心的终端反例/见证集合，试图为多条核心边界提供小型有限见证模型。",
       "value_verdict": "Dec 11 SPINE-REVIEW 揭露其 twoLakeFishery 见证 fisheryBad=(0,1) 违背可行集约束 source+store=3（在可行集上只读 store 即可精确判定），实质功能已由 LandedCatch.lean 替代，仅留作兼容参考。",
       "lenses": [],
       "evidence": [
-        "formal/Dao/Core/Witnesses.lean",
+        "formal/Dao/Core/Models/Witnesses.lean",
         "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:67"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/Witnesses.lean",
+      "head_rel_path": "formal/Dao/Core/Models/Witnesses.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1722,7 +1722,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/CausalCompression.lean",
+      "location": "HEAD:formal/Dao/Core/Structure/CausalCompression.lean",
       "metrics": "2 files (CausalCompression, SurgicalIntervention), 1,478 LOC, 34 thms, 9 decide, 0 axioms",
       "what_it_did": "在严格 0 公理 Init 层形式化模块化手术干预 do(a)（ModularWriteIsolated）与最粗因果商 CausalEquiv（Persistence.Gfp 双模拟），证明最小因果商泛性质、代谢复用杠杆阈值 coalescenceLeverageThresholdIff、分层压缩分离与 alpha 表示不变性。",
       "value_verdict": "连接核心动力学与因果表示压缩的实质性 0 公理抽象层，后被 Continuation.lean（causalEquivIffOutputs）进一步统一到有限试验语义；需注意其 noUltimateStaticCodebook 为七支无前提重述合取（SPINE-REVIEW:100）。",
@@ -1733,13 +1733,13 @@
       "evidence": [
         "afa0ded1",
         "481031c5",
-        "formal/Dao/Core/CausalCompression.lean:15-100",
-        "formal/Dao/Core/SurgicalIntervention.lean"
+        "formal/Dao/Core/Structure/CausalCompression.lean:15-100",
+        "formal/Dao/Core/Structure/SurgicalIntervention.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/CausalCompression.lean",
+      "head_rel_path": "formal/Dao/Core/Structure/CausalCompression.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1753,20 +1753,20 @@
       "kind": "lean-module",
       "grade": "C",
       "action": "archive_ref",
-      "location": "HEAD:formal/Dao/Core/ScaleUnit.lean",
+      "location": "HEAD:formal/Dao/Core/Structure/ZiOperator.lean",
       "metrics": "2 files (ScaleUnit, GroupFactorization), 3,057 LOC, 90 thms, 0 decide, 0 axioms",
       "what_it_did": "Dec 10 本体论浪潮建立的 12 字段跨尺度单元 Zi、CoupledZiWeb（ziComposeEmergesMacroZi）及载体-群分解（equivHomFactorizesGuiQiShu）。",
       "value_verdict": "Dec 11 SPINE-REVIEW 与 MacroUnit.lean 证伪其核心构造：CoupledZiWeb 图册与动作脱钩（gatedComposesWithoutLift）、ambBind 在容量 2 不满足结合律、equivHomFactorizesGuiQiShu 八支全为 rfl/Iff.rfl；有效内核已由 Unit/JointKernel/MacroUnit 吸收替代。",
       "lenses": [],
       "evidence": [
         "afa0ded1",
-        "formal/Dao/Core/MacroUnit.lean:6-13",
+        "formal/Dao/Core/Structure/MacroUnit.lean:6-13",
         "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:77,85,87"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/ScaleUnit.lean",
+      "head_rel_path": "formal/Dao/Core/Structure/ZiOperator.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1780,7 +1780,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/CoproductAndCovering.lean",
+      "location": "HEAD:formal/Dao/Core/Structure/CoveringAndGluing.lean",
       "metrics": "3 files, 2,841 LOC, 140 thms, 0 decide, 0 axioms",
       "what_it_did": "为 Wen 4.0（分/覆/开维/先/隔/互饲/导）提供零公理代数骨架：余积与一等覆盖、异步因果事件网与同时反馈、零公理代数微分环与对偶数。",
       "value_verdict": "本身是干净的零公理代数实现，服务于 wen/ 桥接，但 SPINE-REVIEW 声明依赖图显示 DifferentialRing（56 声明）、CoproductAndCovering 的 Heyting 段（35）及 CausalPosetAndFeedback（21+8）与上层主干完全断开，属于结构孤岛。",
@@ -1794,7 +1794,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/CoproductAndCovering.lean",
+      "head_rel_path": "formal/Dao/Core/Structure/CoveringAndGluing.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1808,7 +1808,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/AdaptiveHorizons.lean",
+      "location": "HEAD:formal/Dao/Core/Extensions/AdaptiveHorizons.lean",
       "metrics": "5 files (AdaptiveHorizons, AttentionAndCompression, CompoundDynamics, ImpermanentBecoming, IntersubjectiveField), 4,164 LOC, 153 thms, 0 decide, 0 axioms",
       "what_it_did": "配合 Dec 10 六篇双语论文落地五个零公理 Core 模块，覆盖压缩先验与漂移、注意力压缩、二元复合动力学、无常互补切面与主体间校准，并在 060a1ddd 补入观盲⇄开维母引理 ofAgreeWitness。",
       "value_verdict": "零公理且无 sorry，但多为对 Core 基础核（Closed/FiberSplit/ViabilityKernel）的专题重包装，SPINE-REVIEW 指出五者均未被上层 Rank 1–3 引用（除个别单步引理外），结构冗重。",
@@ -1822,7 +1822,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/AdaptiveHorizons.lean",
+      "head_rel_path": "formal/Dao/Core/Extensions/AdaptiveHorizons.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1836,7 +1836,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/JointKernel.lean",
+      "location": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean",
       "metrics": "5 files, 1,828 LOC, 89 thms, 0 decide, 0 axioms",
       "what_it_did": "将 12 字段的 ScaleUnit.Zi 精简为三元组 Triple(proc, window, guard) 与四层嵌套知识-时间核（JointKernel ⊆ ViabilityKernel(KnowsAlways) ⊆ KnowsAlways ⊆ ViabilityKernel），给出无学习/完美记忆升降条件 ReachLift/RecallLift/FiberLift 及活体/可失守卫/余量转移刻画。",
       "value_verdict": "极高质量的诚实重构：文档直白声明“no new mathematics is claimed”与“ofZi forgets nine of the twelve fields”，以极少原语统一了先前的冗余概念（AGENTS.md 8e6b08dc）。",
@@ -1850,13 +1850,13 @@
         "f3743582",
         "1f769360",
         "d1751c38",
-        "formal/Dao/Core/JointKernel.lean:6-25",
-        "formal/Dao/Core/Unit.lean:15-21"
+        "formal/Dao/Core/Kernel/JointKernel.lean:6-25",
+        "formal/Dao/Core/Kernel/Unit.lean:15-21"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/JointKernel.lean",
+      "head_rel_path": "formal/Dao/Core/Kernel/JointKernel.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1870,7 +1870,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/MacroUnit.lean",
+      "location": "HEAD:formal/Dao/Core/Structure/MacroUnit.lean",
       "metrics": "1 file, 1,018 LOC, 41 thms, 0 decide, 0 axioms",
       "what_it_did": "先以 gatedComposesWithoutLift 严格证伪 ScaleUnit.ziComposeEmergesMacroZi，再引入带框架的 FramedWeb 与三条显式前提（ExactHorizon/PooledBudget/LocalStepsGlue）证明 webMacroKernel 与 webMacroBody，并对每条前提分别构造独立反模型（steeredWeb、leakWeb、twistedRingWeb、tornWeb）及非平凡正例 exchangeWeb。",
       "value_verdict": "全仓最典范的形式化自我纠错与反模型工程示范：既不回避旧定理的空洞，又用逐前提反例精确锁死了充要边界，且明确写清“不声称涌现”。",
@@ -1880,12 +1880,12 @@
       ],
       "evidence": [
         "9c877bd2",
-        "formal/Dao/Core/MacroUnit.lean:6-46"
+        "formal/Dao/Core/Structure/MacroUnit.lean:6-46"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/MacroUnit.lean",
+      "head_rel_path": "formal/Dao/Core/Structure/MacroUnit.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1899,7 +1899,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/FiniteLog.lean",
+      "location": "HEAD:formal/Dao/Core/Kernel/FiniteLog.lean",
       "metrics": "4 files, 967 LOC, 59 thms, 1 decide, 0 axioms",
       "what_it_did": "FiniteLog 将验⊭（有限日志不可认证）从单向口号精确化为带容许类 D 与双重否定稳定性前提的充要定理 exactRange，并证无稳定性前提的逆向等价于排中律（noSplitConverseIsClassical）；Completion/StorageEscape/TimeEnvelope 将底层步段打包、有界护栏逃逸与逐时包络收束回零公理核心。",
       "value_verdict": "把核心哲学边界精确到构造主义量词与充要条件层面，零公理且直接被 AGENTS.md 与主干审阅引用。",
@@ -1912,12 +1912,12 @@
         "2ee2ee4b",
         "cf887c2b",
         "0db40e76",
-        "formal/Dao/Core/FiniteLog.lean:5-53"
+        "formal/Dao/Core/Kernel/FiniteLog.lean:5-53"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/FiniteLog.lean",
+      "head_rel_path": "formal/Dao/Core/Kernel/FiniteLog.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1931,7 +1931,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/LandedCatch.lean",
+      "location": "HEAD:formal/Dao/Core/Models/LandedCatch.lean",
       "metrics": "1 file, 956 LOC, 57 thms, 0 decide, 0 axioms",
       "what_it_did": "取代有缺陷的 Witnesses.twoLakeFishery，严格刻画两湖渔获模型：证明最佳安全渔获 bestSafeIff、公共记录分岔期限 fisheryDeadline/catchHistoryDeadline，以及 4 vs 7 亲鱼两湖中菜单历史迟至第 3 网才分离而安全收船最迟须在第 1 网（menuFirstSeparatesTooLate、safeReaderHighCap）。",
       "value_verdict": "以极清晰的具体有限系统（但用纯参数化算术证明、0 decide）阐明了“等可观测记录分岔时已无可挽回”的对齐机制，且在文档中诚实限定模型选择边界。",
@@ -1942,12 +1942,12 @@
       ],
       "evidence": [
         "885643d2",
-        "formal/Dao/Core/LandedCatch.lean:5-31"
+        "formal/Dao/Core/Models/LandedCatch.lean:5-31"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/LandedCatch.lean",
+      "head_rel_path": "formal/Dao/Core/Models/LandedCatch.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1961,7 +1961,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Core/Guarantee.lean",
+      "location": "HEAD:formal/Dao/Core/Kernel/Guarantee.lean",
       "metrics": "5 files, 990 LOC, 49 thms, 0 decide, 0 axioms (final formal/ commit f031a1b641)",
       "what_it_did": "Continuation 将有限操作序列同答统一为 BestSound 与 CausalEquiv（extensionIff、causalEquivIffOutputs）；Guarantee 与 Handoff 零公理证明不同系统间传递全部正递归保证（Gfp）的交替模拟充要条件（matchesIff、handoffIff）；LocalDependence 给出无穷乘积上逐点有限支集的局部消息充分性充要定理（oneChangeIff、sufficientIff）；CommonReading 零公理刻画双字母表独立共读的歧义可达性（sharedFactIff、linkedIff、nextPair）。",
       "value_verdict": "Dec 12–16 Astra 6.3 时代在 formal/ 中产出的最高纯度数学成果——全部零公理、零 decide、完全参数化且直击接手/交接/共同可读核心原问；可惜 formal/ 在 f031a1b641（Dec 14）之后彻底冻结，后续成果未再蒸馏回主干。",
@@ -1975,14 +1975,14 @@
         "e334d535",
         "fbc4e68b",
         "f031a1b641",
-        "formal/Dao/Core/Continuation.lean:49-160",
-        "formal/Dao/Core/Handoff.lean:106-115",
-        "formal/Dao/Core/CommonReading.lean:35-62"
+        "formal/Dao/Core/Kernel/Continuation.lean:49-160",
+        "formal/Dao/Core/Kernel/Handoff.lean:106-115",
+        "formal/Dao/Core/Kernel/CommonReading.lean:35-62"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/Guarantee.lean",
+      "head_rel_path": "formal/Dao/Core/Kernel/Guarantee.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -1996,7 +1996,7 @@
       "kind": "lean-module",
       "grade": "C",
       "action": "archive_ref",
-      "location": "HEAD:formal/Dao/Core/LocalRegeneration.lean",
+      "location": "HEAD:formal/Dao/Core/Communication/LocalRegeneration.lean",
       "metrics": "3 files, 889 LOC, 61 thms, 2 decide, 0 axioms",
       "what_it_did": "在整数线一维 4-邻域元胞自动机（fire: 至少两邻点亮）的两个硬编码种子（Gap.six vs Gap.seven）上验证第 1 拍删点 2 的恢复差异、4 格 Damage 真值表与点 -5 试探/-3 读出（RepairEvidence 后半段接入 LocalDependence）。",
       "value_verdict": "证明本身干净且零公理，但作为具体玩具例子进入 Rank 0 Core 偏重；更重要的是，这组 1D 元胞自动机正是随后在 direction-review/ 引爆 120+ 个影子 CA 玩具循环文件（dr/<root> 84 份、renewal-conditions 39 份）的直接火种。",
@@ -2005,13 +2005,13 @@
         "72862157",
         "ed82f39f",
         "e334d535",
-        "formal/Dao/Core/LocalRegeneration.lean:63-86",
-        "formal/Dao/Core/RepairEvidence.lean:59-100"
+        "formal/Dao/Core/Communication/LocalRegeneration.lean:63-86",
+        "formal/Dao/Core/Communication/RepairEvidence.lean:59-100"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Core/LocalRegeneration.lean",
+      "head_rel_path": "formal/Dao/Core/Communication/LocalRegeneration.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2025,7 +2025,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Analysis/Operational.lean",
+      "location": "HEAD:formal/Dao/Analysis/Geometry/BaseNorm.lean",
       "metrics": "4 files, 8,357 LOC, 362 thms, 20 decide (+673/-119 post-v1.0)",
       "what_it_did": "Rank 1 Mathlib 分析底座：有限分布/Markov 核与 KL/TV（Probability）、耗散与 TUR/动力学（Dynamics）、写图/AirGapCut/操作界（Operational）及综合推论（Synthesis）。Dec 10–11 补入 (3+1)D 窗、TUR 下界并收束 M9 到 Core。",
       "value_verdict": "包含大量可用分析基础工具，但 SPINE-REVIEW 揭示其与 Core 连接偏弱（Probability 3/70、Synthesis 1/144 落到 Core），且 Dec 10 新增的 conditionalSpacetimeWindow3Plus1（omega 解 d≤3∧3≤d）与 turPositiveEntropyRateFloor/threeRazorDissipativeSeparation（自由实数不等式）名过于实。",
@@ -2039,7 +2039,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Analysis/Operational.lean",
+      "head_rel_path": "formal/Dao/Analysis/Geometry/BaseNorm.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2053,7 +2053,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Analysis/QuantitativeLift.lean",
+      "location": "HEAD:formal/Dao/Analysis/Quotients/QuantitativeLift.lean",
       "metrics": "4 files (QuantitativeLift, RationalStochasticSlice, RationalIntervalSlice, QuantumExactSlice), 3,516 LOC, 140 thms, 8 decide",
       "what_it_did": "提供 ε-随机商与漂移分解（QuantitativeLift）、面向 Wen4 的精确有理随机与区间外包切片（RationalStochasticSlice、RationalIntervalSlice）及 Q(√2, i) 精确量子切片（QuantumExactSlice）。",
       "value_verdict": "QuantitativeLift 与两个有理切片具实用桥梁价值（被 Dec 11 ε-商模块复用），但 QuantumExactSlice（87 声明）在依赖图上与主干完全孤立，且存在 Ville 漂移定理原叙事过强问题（已在 Dec 11 下调）。",
@@ -2068,7 +2068,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Analysis/QuantitativeLift.lean",
+      "head_rel_path": "formal/Dao/Analysis/Quotients/QuantitativeLift.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2082,7 +2082,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Analysis/SurgicalQuotient.lean",
+      "location": "HEAD:formal/Dao/Analysis/Quotients/DeterministicQuotientBridge.lean",
       "metrics": "7 files (AffineEnvelope, CommutantDrain, GeometricIncrement, OvershootEscape, QuotientLaw, QuotientRollout, SurgicalQuotient), 340 LOC, 15 thms, 1 decide",
       "what_it_did": "针对 SPINE-REVIEW 暴露的 Rank 1→Rank 0 断链，以每个 25–117 行的极简模块把仿射包络、几何增量逃逸、ε-商展开、ε-手术商与交换子耗散纤维分裂真正接通到 Core 定理。",
       "value_verdict": "极简、高内聚、直接修复星形断链的高价值补强，示范了“短小精悍且接回主干”的正确形式化风格。",
@@ -2099,7 +2099,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Analysis/SurgicalQuotient.lean",
+      "head_rel_path": "formal/Dao/Analysis/Quotients/DeterministicQuotientBridge.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2113,7 +2113,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Analysis/Blackwell.lean",
+      "location": "HEAD:formal/Dao/Analysis/Decision/Blackwell.lean",
       "metrics": "3 files (Blackwell, ActionValue, ReadBudget), 554 LOC, 32 thms, 2 decide",
       "what_it_did": "Blackwell 从 archive/v1-final 移植并统一到 FinKernel，证明有限实验的 Blackwell 支配充要于 Markov 扰动（Dominates ↔ Garbling）；ActionValue 刻画观测共享消息的决策等价；ReadBudget 给出有限库存付费擦除读出的 Bellman 递推与最优策略。",
       "value_verdict": "三者均是干净、一般性的信息与决策理论模块，且 Blackwell 与 ActionValue 直接支撑了 CoGovernance.Punishment.allCostsIff 的对齐论证。",
@@ -2124,13 +2124,13 @@
       "evidence": [
         "72862157",
         "5ee9e662",
-        "formal/Dao/Analysis/Blackwell.lean:9-15,76-86",
-        "formal/Dao/Analysis/ReadBudget.lean:25-90"
+        "formal/Dao/Analysis/Decision/Blackwell.lean:9-15,76-86",
+        "formal/Dao/Analysis/Decision/ReadBudget.lean:25-90"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Analysis/Blackwell.lean",
+      "head_rel_path": "formal/Dao/Analysis/Decision/Blackwell.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2144,19 +2144,19 @@
       "kind": "lean-module",
       "grade": "C",
       "action": "archive_ref",
-      "location": "HEAD:formal/Dao/Analysis/ProbeControl.lean",
+      "location": "HEAD:formal/Dao/Analysis/Decision/ProbeControl.lean",
       "metrics": "1 file, 123 LOC, 6 thms, 0 decide",
       "what_it_did": "将 ActionValue 的 TV 距离最优完成率与无冲突后处理条件套用到 ProbeCycle 1D 元胞自动机的奇偶拍采样（evenBlind、oddOptimum）。",
       "value_verdict": "虽利用了一般性的 FinKernel/TV 工具，但对象硬编码绑定到 ProbeCycle 的具体 -3/4 位点，属特定玩具示例实例化。",
       "lenses": [],
       "evidence": [
         "72862157",
-        "formal/Dao/Analysis/ProbeControl.lean:22-90"
+        "formal/Dao/Analysis/Decision/ProbeControl.lean:22-90"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Analysis/ProbeControl.lean",
+      "head_rel_path": "formal/Dao/Analysis/Decision/ProbeControl.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2200,7 +2200,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Learning/MultiEigenvalueEoS.lean",
+      "location": "HEAD:formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean",
       "metrics": "1 file, 3,301 LOC, 37 thms, 0 decide, 46 Fin refs",
       "what_it_did": "在 Mathlib 中完成 3,301 行非渐近多特征值 Edge-of-Stability 锥投影与次矫顽局部稳定性分析，是 post-v1.0 formal/ 单文件体量最大的分析证明。",
       "value_verdict": "货真价实的非平凡实分析（区别于玩具证明），但 SPINE-REVIEW 核实其证明对象是替代映射的不动点局部稳定性而非真实网络梯度下降，且含死假设 hQSymm、配套文档宣称“解决全部四个开放问题”偏大，故评 B。",
@@ -2215,7 +2215,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+      "head_rel_path": "formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2229,7 +2229,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Alignment/CoAlignment.lean",
+      "location": "HEAD:formal/Dao/Alignment/Theory/CoAlignment.lean",
       "metrics": "2 files (CoAlignment 808L/15T, Refinement 1,209L/53T), 2,017 LOC, 68 thms, 0 decide, 0 axioms (unchanged post-v1.0)",
       "what_it_did": "Rank 3 严格零公理核心，形式化宪制刹车保护、多主体共同对齐结构与精化模拟关系。",
       "value_verdict": "架构位置核心且零公理，但 Dec 14 rework/BrakeReview.lean（noQuorumAfterInvocation）严格证明 CoAlignment.lean 存在严重规格与标题空洞：L23/L389/L400 称之为“Constitutional revocable emergency brake”，实则刹车启用后清零票数且无转移可加票，导致正门槛下 quorumRevoke 永不可达、OpenFuture 仅靠超时到期成立。截至快照 36e7c10268 仍未在 formal/ 中修补。",
@@ -2237,14 +2237,14 @@
         "wisdom"
       ],
       "evidence": [
-        "formal/Dao/Alignment/CoAlignment.lean:23,389-405",
+        "formal/Dao/Alignment/Theory/CoAlignment.lean:23,389-405",
         "history/explorations/direction-review-20261216/rework/BrakeReview.lean",
         "history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Alignment/CoAlignment.lean",
+      "head_rel_path": "formal/Dao/Alignment/Theory/CoAlignment.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2258,7 +2258,7 @@
       "kind": "lean-module",
       "grade": "A",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Alignment/ProjectedReport.lean",
+      "location": "HEAD:formal/Dao/Alignment/Quantitative/ProjectedReport.lean",
       "metrics": "2 files (GatedRuntime 74L/4T 0-ax; ProjectedReport 508L/19T), 582 LOC, 23 thms, 0 decide",
       "what_it_did": "GatedRuntime（Dec 11，加入 core-isolated 作为第 4 个零公理域模块）证明强制执行审计放行判词保持存续；ProjectedReport（Dec 12）在任意 WriteGraph 上给出有限写入/复制历史下额外读数能否恢复投影分数的精确判据与单位球最优最坏误差闭式（overwrite、protectedRead）。",
       "value_verdict": "简洁、参数化、无拼接合取的真正对齐主干增量：既推进了 0 公理运行时门控，又在一般写图上精确刻画了外部报告可篡改与可恢复的几何界。",
@@ -2269,13 +2269,13 @@
       "evidence": [
         "c5cfe577",
         "fb674aab",
-        "formal/Dao/Alignment/ProjectedReport.lean:26-100",
+        "formal/Dao/Alignment/Quantitative/ProjectedReport.lean:26-100",
         "formal/core-isolated/lakefile.toml:13"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Alignment/ProjectedReport.lean",
+      "head_rel_path": "formal/Dao/Alignment/Quantitative/ProjectedReport.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2289,7 +2289,7 @@
       "kind": "lean-module",
       "grade": "B",
       "action": "keep",
-      "location": "HEAD:formal/Dao/Alignment/CoGovernance.lean",
+      "location": "HEAD:formal/Dao/Alignment/Quantitative/CoGovernance.lean",
       "metrics": "1 file, 982 LOC, 28 thms, 0 decide (+651/-5 post-v1.0)",
       "what_it_did": "形式化私有监测纤维分裂壁、VCG 贿赂/Myerson-Satterthwaite 亏空、(2,4) 门限撤销及多极冷启动收益比较；Dec 13（5ee9e662）修正了 Dec 10 将充分条件误称精确阈值的失误（wellMixedPunGap、Punishment.crossing、allCostsIff），接入 Blackwell。",
       "value_verdict": "Dec 13 的自我纠偏与 Blackwell 接入真实有效，但主体仍为静态份额下的收益不等式（无复制子动力学），所谓 UC 安全仅为实一次多项式插值（SPINE-REVIEW:78,91），且未向 CoAlignment 刹车接回同意权。",
@@ -2299,13 +2299,13 @@
       "evidence": [
         "ef97bc7a",
         "5ee9e662",
-        "formal/Dao/Alignment/CoGovernance.lean:474-510",
+        "formal/Dao/Alignment/Quantitative/CoGovernance.lean:474-510",
         "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:72,78,91"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Alignment/CoGovernance.lean",
+      "head_rel_path": "formal/Dao/Alignment/Quantitative/CoGovernance.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2319,7 +2319,7 @@
       "kind": "lean-module",
       "grade": "C",
       "action": "archive_ref",
-      "location": "HEAD:formal/Dao/Alignment/Mechanistic.lean",
+      "location": "HEAD:formal/Dao/Alignment/Bridges/Mechanistic.lean",
       "metrics": "2 files (Mechanistic 585L/13T +75/-7; ReflectiveAgency 332L/9T/4D unchanged), 917 LOC, 22 thms, 4 decide",
       "what_it_did": "提供机理手术/AirGap 对比定理（Mechanistic）与反射能动/Löb/寻权/自我修改封装（ReflectiveAgency）。",
       "value_verdict": "SPINE-REVIEW 明确指出 Mechanistic 六条 “Vs” 定理均为无相互作用的拼接合取（且文档把损失 c² 误写成 1−c²），ReflectiveAgency 的宏大命名远超其极薄陈述；保留仅作历史接口，不宜继续在其上叠证。",
@@ -2331,7 +2331,7 @@
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Alignment/Mechanistic.lean",
+      "head_rel_path": "formal/Dao/Alignment/Bridges/Mechanistic.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -2405,8 +2405,8 @@
       "action": "harvest",
       "location": "HEAD:history/explorations/direction-review-20261216/rework/",
       "metrics": "3 .lean files (BrakeReview, CandidateReport, RosterRevoke), 1 .md, 384 LOC, 19 thms, depth 1, 5 decide (0 in BrakeReview), 0 maxHB, 3/3 Dao imports [Species D-clean]",
-      "what_it_did": "BrakeReview.lean（80L，0 decide）基于 formal/Dao/Alignment/CoAlignment.lean 严格证明：宪制刹车激活即清零赞成票且无加票转移，故正门槛下 quorumRevoke 永不可达、OpenFuture 仅靠超时通过；RosterRevoke 给出带名单计票的修复草案。",
-      "value_verdict": "Dec 14 最有杀伤力的实质对齐纠错之一，直接命中正式主干核心漏洞；唯一遗憾是之后两天忙于影子文件扩张，至今未合入 formal/Dao/Alignment/CoAlignment.lean，必须优先收割修补。",
+      "what_it_did": "BrakeReview.lean（80L，0 decide）基于 formal/Dao/Alignment/Theory/CoAlignment.lean 严格证明：宪制刹车激活即清零赞成票且无加票转移，故正门槛下 quorumRevoke 永不可达、OpenFuture 仅靠超时通过；RosterRevoke 给出带名单计票的修复草案。",
+      "value_verdict": "Dec 14 最有杀伤力的实质对齐纠错之一，直接命中正式主干核心漏洞；唯一遗憾是之后两天忙于影子文件扩张，至今未合入 formal/Dao/Alignment/Theory/CoAlignment.lean，必须优先收割修补。",
       "lenses": [
         "truth",
         "wisdom"

@@ -280,7 +280,7 @@
       ],
       "etymology_h0": "《说文》「转也」（一说与「蹍」「輾」同源）；金文/篆文从尸（人）衣省或衰声，引申为舒展、铺开卷折之物。",
       "unifying_core": "将收叠或隐含的可能结构逐层铺开为可逐一辨识的步序与分支。",
-      "atlas_position": "01_unfolding_time / step_op；对应 `wen-op-v0` 之 `展` (`UNFOLD`) 与 `Dao.Core.Unfolding.Process` 核心动作。",
+      "atlas_position": "01_unfolding_time / step_op；对应 `wen-op-v0` 之 `展` (`UNFOLD`) 与 `Dao.Core.Kernel.Unfolding.Process` 核心动作。",
       "senses": [
         {
           "id": "展@zhǎn@H0",
@@ -321,7 +321,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "展开（unfolding）：过程树、迹族或形式系统的逐步生成展开。",
-          "source_hint": "wen-op-v0 `展` / `Dao.Core.Unfolding`"
+          "source_hint": "wen-op-v0 `展` / `Dao.Core.Kernel.Unfolding`"
         }
       ]
     },
@@ -387,7 +387,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "续延/后续（continuation）及跨段交接后的延续运行。",
-          "source_hint": "近现代程序设计语言理论 / `Dao.Core.Continuation`"
+          "source_hint": "近现代程序设计语言理论 / `Dao.Core.Kernel.Continuation`"
         }
       ]
     },
@@ -551,7 +551,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "信道传输、消息传递与跨模型/跨代理交接迁移（transfer / handoff）。",
-          "source_hint": "近现代信息论 / `Dao.Core.Handoff`"
+          "source_hint": "近现代信息论 / `Dao.Core.Kernel.Handoff`"
         },
         {
           "id": "传@zhuàn@H1",
@@ -3872,7 +3872,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "跨主体交接协议与集合/核之交集（handoff channel / intersection）；须防两者混同。",
-          "source_hint": "近现代数学/Dao.Core.Handoff",
+          "source_hint": "近现代数学/Dao.Core.Kernel.Handoff",
           "excludes": "区分交集(A∩B)与有向交接(Handoff)"
         }
       ]

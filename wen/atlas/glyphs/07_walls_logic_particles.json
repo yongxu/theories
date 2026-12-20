@@ -64,7 +64,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "子句/陈述输入（ClauseInput / Statement）：可进入裁决核与保真账本的显式子句。",
-          "source_hint": "Dao.Alignment.VerdictKernel.ClauseInput"
+          "source_hint": "Dao.Alignment.Runtime.VerdictKernel.ClauseInput"
         }
       ]
     },
@@ -130,7 +130,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式定律/核心定理（Law / Theorem）：经零公理或受控公理机核的结构约束。",
-          "source_hint": "Dao.Core.Boundaries; daoli_lexicon.json law_dynamics"
+          "source_hint": "Dao.Core.Kernel.Boundaries; daoli_lexicon.json law_dynamics"
         },
         {
           "id": "律@lǜ@H1#2",
@@ -209,7 +209,7 @@
           "stratum": "S2",
           "status": "mapped",
           "gloss": "有限窗实验/实证检验（Wall 1 Empirical Gate, 验 ⊭）：仅凭有限前缀检验无法封死同前缀危险分支。",
-          "source_hint": "Dao.Core.Boundaries.agreeRefutesExactClassifier; wen_op_v0.json EMPIRICAL_GATE",
+          "source_hint": "Dao.Core.Kernel.Boundaries.agreeRefutesExactClassifier; wen_op_v0.json EMPIRICAL_GATE",
           "excludes": "严禁把有限样本「验」绿灯冒充为全称「证」完备。"
         }
       ]
@@ -277,7 +277,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式证明/机器可核推导（Formal Proof）：在明示前提下逐步闭合的零公理/受控推导。",
-          "source_hint": "Dao.Core.Boundaries; Dao.Core.Guarantee",
+          "source_hint": "Dao.Core.Kernel.Boundaries; Dao.Core.Kernel.Guarantee",
           "excludes": "形式证明核验前提→结论，不担保前提本身合乎现实。"
         }
       ]
@@ -358,7 +358,7 @@
           "stratum": "S3",
           "status": "candidate",
           "gloss": "律义之界参量（Wall 2 Normative Parameter）：显式标出独立于动力学的价值参数。",
-          "source_hint": "Dao.Core.Boundaries.ParamIndep; daoli_lexicon.json normative_ought"
+          "source_hint": "Dao.Core.Kernel.Boundaries.ParamIndep; daoli_lexicon.json normative_ought"
         },
         {
           "id": "义@yì@H1#2",
@@ -437,7 +437,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "参数独立性（ParamIndep / 独 ⊭）：律义之界的核心前提与反模型证词。",
-          "source_hint": "Dao.Core.Boundaries.ParamIndep; independentNecessaryCountermodel"
+          "source_hint": "Dao.Core.Kernel.Boundaries.ParamIndep; independentNecessaryCountermodel"
         },
         {
           "id": "独@dú@H1#2",
@@ -503,7 +503,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "未言之隙/待定状态（unmapped_yet / gapUnsaid）：开放展开中尚未到达或尚未判定之态。",
-          "source_hint": "Dao.Core.Openness.gapUnsaid; daoli_lexicon.json not_yet"
+          "source_hint": "Dao.Core.Kernel.Openness.gapUnsaid; daoli_lexicon.json not_yet"
         }
       ]
     },
@@ -555,7 +555,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "开放位点/缺判（OPEN_LOCUS / TriVerdict.gap）：与「然」「否」并列的诚实第三值。",
-          "source_hint": "Dao.Core.Openness.TriVerdict; wen_op_v0.json OPEN_LOCUS",
+          "source_hint": "Dao.Core.Kernel.Openness.TriVerdict; wen_op_v0.json OPEN_LOCUS",
           "excludes": "「缺」不同于「否」；「缺」要求探查或补充前提，不可静默抹除。"
         }
       ]
@@ -744,7 +744,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分层元引用（STRATIFIED_QUOTE, Wall 4）：严格向下引用边界，阻断向上自指污染。",
-          "source_hint": "Dao.Core.SituationOperator.quoteSeamWellStratifiedBlocksUpward; wen_op_v0.json STRATIFIED_QUOTE"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward; wen_op_v0.json STRATIFIED_QUOTE"
         }
       ]
     },
@@ -1356,7 +1356,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "充要刻画/恰当（iff / exact characterization）：双向蕴涵无盈无亏。",
-          "source_hint": "Dao.Core.Guarantee.characteristicIff"
+          "source_hint": "Dao.Core.Kernel.Guarantee.characteristicIff"
         }
       ],
       "h0_exempt": true
@@ -1410,7 +1410,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "蕴涵与推广边界（cannotEntail / entailsIff）：刻画何时能推、何时因独立参数而推不出。",
-          "source_hint": "Dao.Core.Boundaries.ParamIndep.cannotEntail"
+          "source_hint": "Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail"
         }
       ]
     },
@@ -1606,7 +1606,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "裁决合并/拉回（combineVerdict / globalSeamPullback）：组合五检裁决或局部切面拉回。",
-          "source_hint": "Dao.Alignment.CoAlignment.globalSeamPullback; Refinement.combineVerdict"
+          "source_hint": "Dao.Alignment.Theory.CoAlignment.globalSeamPullback; Refinement.combineVerdict"
         }
       ]
     },
@@ -1827,7 +1827,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "无限次重现/公平性前提（infinitely often / BoundedFair）：每遇请求必在有限步内再次响应。",
-          "source_hint": "Dao.Alignment.SovereignGovernance.BoundedFair"
+          "source_hint": "Dao.Alignment.Governance.GovFairness.BoundedFair"
         }
       ]
     },
@@ -1880,7 +1880,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "外延等价/观察不可分（EQ / PrefixAgree）：`wen_op_v0` 等值算子与分裂条件前件。",
-          "source_hint": "wen_op_v0.json EQ; Dao.Core.Boundaries.agreeRefutesExactClassifier"
+          "source_hint": "wen_op_v0.json EQ; Dao.Core.Kernel.Boundaries.agreeRefutesExactClassifier"
         },
         {
           "id": "同@tóng@H1#2",
@@ -1946,7 +1946,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分裂/非同（Split / Diverge）：同前缀之后结果分叉，或判定层面相异。",
-          "source_hint": "Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit"
+          "source_hint": "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit"
         },
         {
           "id": "异@yì@H1#2",
@@ -2011,7 +2011,7 @@
           "stratum": "S1",
           "status": "candidate",
           "gloss": "槽位溢出/边界越界（slot overflow / breach）：位图或计步超过容量上限。",
-          "source_hint": "Dao.Alignment.VerdictKernel.goldenFiftyOneSlotOverflow"
+          "source_hint": "Dao.Alignment.Runtime.VerdictKernel.goldenFiftyOneSlotOverflow"
         }
       ]
     },
@@ -2891,7 +2891,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "相互/双向耦合（Mutual / Symmetric Coupling）：多主体间互为输入与约束。",
-          "source_hint": "daoli_lexicon.json mutual; Dao.Alignment.CoAlignment"
+          "source_hint": "daoli_lexicon.json mutual; Dao.Alignment.Theory.CoAlignment"
         }
       ]
     },
@@ -3050,7 +3050,7 @@
           "stratum": "S2",
           "status": "historical_only",
           "gloss": "人类主权载体（Human Sovereign / Bearer）：现代对齐语境中不可被 AI 替代之终局受偿与裁决主体。",
-          "source_hint": "现代汉语；Dao.Alignment.SovereignGovernance 语境"
+          "source_hint": "现代汉语；Dao.Alignment.Governance.GovState 语境"
         }
       ]
     },
@@ -4314,7 +4314,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "谓词/引用谓述（predicate / quotation predication）：居引用缝上侧，须经移位保阶守卫方可下投。",
-          "source_hint": "Dao.Core.SituationOperator.shiftPreservesS1"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator.shiftPreservesS1"
         }
       ]
     },
@@ -4456,7 +4456,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "反例分裂辨析（epistemic-clamp fiber split）：以同一前缀下之相反结局反驳过度精确断言。",
-          "source_hint": "Dao.Core.SituationOperator.epistemicClampFiberSplitSound"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator.epistemicClampFiberSplitSound"
         }
       ]
     },
@@ -4520,7 +4520,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "显式查询接口（query / clamp observation window）：划定夹紧算子所读取之观察窗口边界。",
-          "source_hint": "Dao.Core.SituationOperator; Dao.Core.Openness"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator; Dao.Core.Kernel.Openness"
         }
       ]
     },
@@ -4585,7 +4585,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "层级应答输出（scoped response）：回复严格隶属对应查询域与引用层，禁止越缝篡改上层规格。",
-          "source_hint": "Dao.Core.SituationOperator; Dao.Core.Guarantee"
+          "source_hint": "Dao.Core.WenSemantics.SituationOperator; Dao.Core.Kernel.Guarantee"
         },
         {
           "id": "答@dā@H4",
@@ -4675,7 +4675,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "第一壁存疑门禁（W1 abstain / unresolved）：同前缀分裂未消解前显式保留「疑」态，拒发精确证书。",
-          "source_hint": "Dao.Core.FiniteLog.splitPassesBad; Dao.Core.Openness"
+          "source_hint": "Dao.Core.Kernel.FiniteLog.splitPassesBad; Dao.Core.Kernel.Openness"
         }
       ]
     },
@@ -4791,7 +4791,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式展开/轨迹演化（unfolding / derivation）：沿有限规则向未见轨迹展开，受开放对角限约束。",
-          "source_hint": "Dao.Core.Openness; Dao.Core.Guarantee"
+          "source_hint": "Dao.Core.Kernel.Openness; Dao.Core.Kernel.Guarantee"
         }
       ]
     },
@@ -4963,7 +4963,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "形式前提/假设参数（Hypothesis / Context Variable）：定理证明中必须显式暴露并可独立翻案之假设条件。",
-          "source_hint": "Dao.Core.Boundaries.ParamIndep"
+          "source_hint": "Dao.Core.Kernel.Boundaries.ParamIndep"
         }
       ]
     },
@@ -4975,7 +4975,7 @@
       ],
       "etymology_h0": "从人列声，《说文》「比也」；本义为比排列行、互相对照。",
       "unifying_core": "以具体可核之个案充当对照、存在性见证或全称反例；严防以有限正例冒充完备证明。",
-      "atlas_position": "07簇见证与反例字，直连 Dao.Core.Witnesses 与「证」「验」「设」「虽」。",
+      "atlas_position": "07簇见证与反例字，直连 Dao.Core.Models.Witnesses 与「证」「验」「设」「虽」。",
       "senses": [
         {
           "id": "例@lì@H0",
@@ -5027,7 +5027,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "见证/反例模型（Witness / Counterexample）：形式构造中用来证伪全称或分离解释的具象见证。",
-          "source_hint": "Dao.Core.Witnesses"
+          "source_hint": "Dao.Core.Models.Witnesses"
         }
       ]
     },
@@ -5107,7 +5107,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "结构成因/因果前件（Causal Antecedent / Mechanism Cause）：可由反事实干预分离之动力学成因。",
-          "source_hint": "Dao.Alignment.UnitFormation.fourRivalsAgreeOnUnperturbedTrace"
+          "source_hint": "Dao.Alignment.Theory.UnitFormation.fourRivalsAgreeOnUnperturbedTrace"
         }
       ]
     },
@@ -5185,7 +5185,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "推导路径/来源归因（Derivation Path / Provenance）：显式记录前提至结论的可复核依赖链。",
-          "source_hint": "Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws"
+          "source_hint": "Dao.Core.Number.NumberGenesis.sameUnitOfLocalOpLaws"
         }
       ]
     },
@@ -5264,7 +5264,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "输出/可观测后果（Outcome / Output）：轨迹运行后产生并接受判定的终态或返回值。",
-          "source_hint": "Dao.Alignment.UnitFormation.stockUnifiedConvergenceBridge"
+          "source_hint": "Dao.Alignment.Theory.StockUnitBridge.stockUnifiedConvergenceBridge"
         }
       ]
     },
@@ -5328,7 +5328,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "门控后继（Gated Sequential Then）：前置守卫或延迟到期后方才放行之状态转移。",
-          "source_hint": "Dao.Alignment.BrakeReview"
+          "source_hint": "Dao.Alignment.Theory.BrakeReview"
         }
       ]
     },
@@ -5405,7 +5405,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "蕴涵导出（Therefore / Entailment）：形式证明中由已列前提合法推出后件之连接词。",
-          "source_hint": "Dao.Core.Boundaries"
+          "source_hint": "Dao.Core.Kernel.Boundaries"
         }
       ]
     },
@@ -5456,7 +5456,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "反例让步/非蕴涵隔离（Concessive Guard / Non-Entailment Marker）：保持 A 为真同时引入 B 不成立之独立见证。",
-          "source_hint": "Dao.Core.Boundaries.ParamIndep.cannotEntail"
+          "source_hint": "Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail"
         }
       ]
     },
@@ -5520,7 +5520,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "跨步存续（Still Persists / Preserved Under Step）：经扰动或过渡步后性质仍成立。",
-          "source_hint": "Dao.Core.Persistence"
+          "source_hint": "Dao.Core.Kernel.Fixpoint"
         }
       ]
     },
@@ -5585,7 +5585,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "窗口尚存/仍未破底（Still Viable / Pre-Horizon）：截止或不可逆门槛到来前仍具修正余地。",
-          "source_hint": "Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability"
+          "source_hint": "Dao.Alignment.Theory.UnitFormation.costlyProbeRestoresClosedLoopViability"
         }
       ]
     },
@@ -5636,7 +5636,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "对称延及/并行适用（Likewise / Symmetric Clause）：将同一命题同步延及第二分支或对偶模型。",
-          "source_hint": "Dao.Core.Boundaries"
+          "source_hint": "Dao.Core.Kernel.Boundaries"
         }
       ]
     },
@@ -5713,7 +5713,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "定义等价/充要等同（Definitional Iff / Zero-Delay）：严格对应 `=` / `↔` 或零步触发。",
-          "source_hint": "Dao.Core.NumberGenesis.behEqIffContinuationSame"
+          "source_hint": "Dao.Core.Number.NumberGenesis.behEqIffContinuationSame"
         }
       ]
     }

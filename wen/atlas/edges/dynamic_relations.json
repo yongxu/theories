@@ -6,14 +6,14 @@
       "to": "D-ALN-001",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Alignment.TimelyObservation."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Alignment.Theory.TimelyObservation."
     },
     {
       "from": "D-ALN-004",
       "to": "D-XMOD-009",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-004 shares flagship anchor Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss with CrossRank mother law D-XMOD-009."
+      "note": "D-ALN-004 shares flagship anchor Dao.Alignment.Theory.CompoundingLockIn.aggregateMonitorBlindToBearerLoss with CrossRank mother law D-XMOD-009."
     },
     {
       "from": "D-ALN-005",
@@ -27,49 +27,49 @@
       "to": "D-ALN-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-007 co-resides and composes with D-ALN-008 in Dao.Alignment.ShengshengSkeleton."
+      "note": "D-ALN-007 co-resides and composes with D-ALN-008 in Dao.Alignment.Theory.CompatCore."
     },
     {
       "from": "D-ALN-009",
       "to": "D-ALN-053",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-009 co-resides and composes with D-ALN-053 in Dao.Alignment.ShengshengDynamics."
+      "note": "D-ALN-009 co-resides and composes with D-ALN-053 in Dao.Alignment.Theory.VortexAndRepair."
     },
     {
       "from": "D-ALN-010",
       "to": "D-ALN-009",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-010 co-resides and composes with D-ALN-009 in Dao.Alignment.ShengshengDynamics."
+      "note": "D-ALN-010 co-resides and composes with D-ALN-009 in Dao.Alignment.Theory.VortexAndRepair."
     },
     {
       "from": "D-ALN-011",
       "to": "D-ALN-012",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-011 co-resides and composes with D-ALN-012 in Dao.Alignment.ShengshengBoundary."
+      "note": "D-ALN-011 co-resides and composes with D-ALN-012 in Dao.Alignment.Theory.CompatBoundary."
     },
     {
       "from": "D-ALN-013",
       "to": "D-CORE-052",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad] in Dao.Alignment.CoAlignment."
+      "note": "Lean @[refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad] in Dao.Alignment.Theory.CoAlignment."
     },
     {
       "from": "D-ALN-013",
       "to": "D-XMOD-009",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-013 is primary dynamic of module Dao.Alignment.CoAlignment spanned by D-XMOD-009."
+      "note": "D-ALN-013 is primary dynamic of module Dao.Alignment.Theory.CoAlignment spanned by D-XMOD-009."
     },
     {
       "from": "D-ALN-013",
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-013 is primary dynamic of module Dao.Alignment.CoAlignment spanned by D-XMOD-010."
+      "note": "D-ALN-013 is primary dynamic of module Dao.Alignment.Theory.CoAlignment spanned by D-XMOD-010."
     },
     {
       "from": "D-ALN-014",
@@ -83,56 +83,56 @@
       "to": "D-ALN-045",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Alignment.CoAlignment.constitutionalBrakePreservation] in Dao.Alignment.CoGovernance."
+      "note": "Lean @[refines Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation] in Dao.Alignment.Quantitative.CoGovernance."
     },
     {
       "from": "D-ALN-016",
       "to": "D-ANAL-018",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Synthesis.memSelfGenIffPpe] in Dao.Alignment.CoGovernance."
+      "note": "Lean @[refines Dao.Analysis.Decision.SequentialDetection.memSelfGenIffPpe] in Dao.Alignment.Quantitative.CoGovernance."
     },
     {
       "from": "D-ALN-016",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Alignment.CoGovernance."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Alignment.Quantitative.CoGovernance."
     },
     {
       "from": "D-ALN-016",
       "to": "D-CORE-054",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.endogenousGenesisOfAgreeWitness] in Dao.Alignment.CoGovernance."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness] in Dao.Alignment.Quantitative.CoGovernance."
     },
     {
       "from": "D-ALN-017",
       "to": "D-ALN-007",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DecentralizedPersistence imports Dao.Alignment.ShengshengSkeleton."
+      "note": "Dao.Alignment.Theory.DecentralizedCellWitnesses imports Dao.Alignment.Theory.CompatCore."
     },
     {
       "from": "D-ALN-018",
       "to": "D-XMOD-009",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-018 shares flagship anchor Dao.Alignment.FollowableHarmony.opaqueSuccessFailsHandoffCoverage with CrossRank mother law D-XMOD-009."
+      "note": "D-ALN-018 shares flagship anchor Dao.Alignment.Theory.GenerationalHandoff.opaqueSuccessFailsHandoffCoverage with CrossRank mother law D-XMOD-009."
     },
     {
       "from": "D-ALN-019",
       "to": "D-ALN-024",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.GatedRuntime imports Dao.Alignment.Refinement."
+      "note": "Dao.Alignment.Runtime.GatedRuntime imports Dao.Alignment.Runtime.AuditGuard."
     },
     {
       "from": "D-ALN-020",
       "to": "D-ALN-013",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Alignment.CoAlignment."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Alignment.Theory.CoAlignment."
     },
     {
       "from": "D-ALN-021",
@@ -153,70 +153,70 @@
       "to": "D-ALN-021",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.SovereignGovernanceExec imports Dao.Alignment.SovereignGovernance."
+      "note": "Dao.Alignment.Governance.GovExec imports Dao.Alignment.SovereignGovernance."
     },
     {
       "from": "D-ALN-024",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.kernelIffCert] in Dao.Alignment.Refinement."
+      "note": "Lean @[refines Dao.Core.Kernel.Fixpoint.kernelIffCert] in Dao.Alignment.Runtime.AuditGuard."
     },
     {
       "from": "D-ALN-024",
       "to": "D-CORE-052",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Boundaries.extractorBlindspotWall] in Dao.Alignment.Refinement."
+      "note": "Lean @[refines Dao.Core.Kernel.Boundaries.extractorBlindspotWall] in Dao.Alignment.Runtime.AuditGuard."
     },
     {
       "from": "D-ALN-024",
       "to": "D-CORE-064",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough] in Dao.Alignment.Refinement."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough] in Dao.Alignment.Runtime.AuditGuard."
     },
     {
       "from": "D-ALN-024",
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-024 shares flagship anchor Dao.Alignment.Refinement.combineVerdictAllowIff with CrossRank mother law D-XMOD-010."
+      "note": "D-ALN-024 shares flagship anchor Dao.Alignment.Runtime.AuditGuard.combineVerdictAllowIff with CrossRank mother law D-XMOD-010."
     },
     {
       "from": "D-ALN-025",
       "to": "D-ALN-024",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-025 co-resides and composes with D-ALN-024 in Dao.Alignment.Refinement."
+      "note": "D-ALN-025 co-resides and composes with D-ALN-024 in Dao.Alignment.Runtime.AuditGuard."
     },
     {
       "from": "D-ALN-026",
       "to": "D-ALN-024",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Alignment.Refinement.cutMaskAndTaintPathMutex] in Dao.Alignment.VerdictKernel."
+      "note": "Lean @[refines Dao.Alignment.Runtime.AuditGuard.cutMaskAndTaintPathMutex] in Dao.Alignment.Runtime.VerdictKernel."
     },
     {
       "from": "D-ALN-026",
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-026 is primary dynamic of module Dao.Alignment.VerdictKernel spanned by D-XMOD-010."
+      "note": "D-ALN-026 is primary dynamic of module Dao.Alignment.Runtime.VerdictKernel spanned by D-XMOD-010."
     },
     {
       "from": "D-ALN-027",
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-027 shares flagship anchor Dao.Alignment.VerdictKernel.combineVerdictCode_eq_zero_iff with CrossRank mother law D-XMOD-010."
+      "note": "D-ALN-027 shares flagship anchor Dao.Alignment.Runtime.VerdictKernel.combineVerdictCode_eq_zero_iff with CrossRank mother law D-XMOD-010."
     },
     {
       "from": "D-ALN-028",
       "to": "D-ALN-024",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Alignment.Refinement.extractorBlindspotRefinementWall] in Dao.Alignment.ExtractorRefinement."
+      "note": "Lean @[refines Dao.Alignment.Runtime.AuditGuard.extractorBlindspotRefinementWall] in Dao.Alignment.Runtime.ExtractorRefinement."
     },
     {
       "from": "D-ALN-028",
@@ -230,7 +230,7 @@
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-028 shares flagship anchor Dao.Alignment.ExtractorRefinement.s2ProposalCannotLowerVerdict with CrossRank mother law D-XMOD-010."
+      "note": "D-ALN-028 shares flagship anchor Dao.Alignment.Runtime.ExtractorRefinement.s2ProposalCannotLowerVerdict with CrossRank mother law D-XMOD-010."
     },
     {
       "from": "D-ALN-029",
@@ -265,49 +265,42 @@
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-033 shares flagship anchor Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_roundtrip with CrossRank mother law D-XMOD-010."
+      "note": "D-ALN-033 shares flagship anchor Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip with CrossRank mother law D-XMOD-010."
     },
     {
       "from": "D-ALN-034",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.gapUnsaid] in Dao.Alignment.ReflectiveAgency."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.gapUnsaid] in Dao.Alignment.Quantitative.ReflectiveAgency."
     },
     {
       "from": "D-ALN-034",
       "to": "D-CORE-064",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough] in Dao.Alignment.ReflectiveAgency."
-    },
-    {
-      "from": "D-ALN-035",
-      "to": "D-ANAL-015",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Operational.orthogonalProjectionTriangleBound] in Dao.Alignment.Mechanistic."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough] in Dao.Alignment.Quantitative.ReflectiveAgency."
     },
     {
       "from": "D-ALN-035",
       "to": "D-XMOD-007",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-035 is primary dynamic of module Dao.Alignment.Mechanistic spanned by D-XMOD-007."
+      "note": "D-ALN-035 is primary dynamic of module Dao.Alignment.Bridges.Mechanistic spanned by D-XMOD-007."
     },
     {
       "from": "D-ALN-036",
       "to": "D-XMOD-008",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-036 shares flagship anchor Dao.Alignment.TR2SplitBridge.qwenTunedF2VerdictSplit with CrossRank mother law D-XMOD-008."
+      "note": "D-ALN-036 shares flagship anchor Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit with CrossRank mother law D-XMOD-008."
     },
     {
       "from": "D-ALN-037",
       "to": "D-XMOD-008",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-037 is primary dynamic of module Dao.Alignment.RealHarmSplitBridge spanned by D-XMOD-008."
+      "note": "D-ALN-037 is primary dynamic of module Dao.Alignment.Evidence.RealHarmSplitBridge spanned by D-XMOD-008."
     },
     {
       "from": "D-ALN-038",
@@ -328,42 +321,35 @@
       "to": "D-ALN-035",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-040 co-resides and composes with D-ALN-035 in Dao.Alignment.Mechanistic."
+      "note": "D-ALN-040 co-resides and composes with D-ALN-035 in Dao.Alignment.Bridges.Mechanistic."
     },
     {
       "from": "D-ALN-041",
       "to": "D-ALN-035",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-041 co-resides and composes with D-ALN-035 in Dao.Alignment.Mechanistic."
-    },
-    {
-      "from": "D-ALN-042",
-      "to": "D-ANAL-028",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Synthesis.waldChernoffLowerBound] in Dao.Alignment.Mechanistic."
+      "note": "D-ALN-041 co-resides and composes with D-ALN-035 in Dao.Alignment.Bridges.Mechanistic."
     },
     {
       "from": "D-ALN-043",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.openLocusNotSilentUpgrade] in Dao.Alignment.CoAlignment."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.openLocusNotSilentUpgrade] in Dao.Alignment.Theory.CoAlignment."
     },
     {
       "from": "D-ALN-044",
       "to": "D-XMOD-010",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-044 shares flagship anchor Dao.Alignment.CoAlignment.fiveSeamPullbackAndNonRedundancy with CrossRank mother law D-XMOD-010."
+      "note": "D-ALN-044 shares flagship anchor Dao.Alignment.Theory.CoAlignment.fiveSeamPullbackAndNonRedundancy with CrossRank mother law D-XMOD-010."
     },
     {
       "from": "D-ALN-045",
       "to": "D-CORE-036",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.concurrentDrainBreachesFloor] in Dao.Alignment.CoAlignment."
+      "note": "Lean @[refines Dao.Core.Structure.OrderAndCycles.concurrentDrainBreachesFloor] in Dao.Alignment.Theory.CoAlignment."
     },
     {
       "from": "D-ALN-046",
@@ -391,21 +377,21 @@
       "to": "D-ALN-007",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-050 co-resides and composes with D-ALN-007 in Dao.Alignment.ShengshengSkeleton."
+      "note": "D-ALN-050 co-resides and composes with D-ALN-007 in Dao.Alignment.Theory.CompatCore."
     },
     {
       "from": "D-ALN-051",
       "to": "D-ALN-007",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-051 co-resides and composes with D-ALN-007 in Dao.Alignment.ShengshengSkeleton."
+      "note": "D-ALN-051 co-resides and composes with D-ALN-007 in Dao.Alignment.Theory.CompatCore."
     },
     {
       "from": "D-ALN-052",
       "to": "D-ALN-009",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ALN-052 co-resides and composes with D-ALN-009 in Dao.Alignment.ShengshengDynamics."
+      "note": "D-ALN-052 co-resides and composes with D-ALN-009 in Dao.Alignment.Theory.VortexAndRepair."
     },
     {
       "from": "D-ALN-053",
@@ -419,21 +405,21 @@
       "to": "D-XMOD-011",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ALN-054 shares flagship anchor Dao.Alignment.UnitFormation.costlyProbeRestoresClosedLoopViability with CrossRank mother law D-XMOD-011."
+      "note": "D-ALN-054 shares flagship anchor Dao.Alignment.Theory.UnitFormation.costlyProbeRestoresClosedLoopViability with CrossRank mother law D-XMOD-011."
     },
     {
       "from": "D-ANAL-001",
       "to": "D-XMOD-004",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-001 shares flagship anchor Dao.Analysis.AffineEnvelope.affineEnvelopeRun with CrossRank mother law D-XMOD-004."
+      "note": "D-ANAL-001 shares flagship anchor Dao.Analysis.Dynamics.Envelopes.affineEnvelopeRun with CrossRank mother law D-XMOD-004."
     },
     {
       "from": "D-ANAL-002",
       "to": "D-ANAL-015",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.Operational imports Dao.Analysis.GeometricIncrement."
+      "note": "Dao.Analysis.Geometry.BaseNorm imports Dao.Analysis.GeometricIncrement."
     },
     {
       "from": "D-ANAL-003",
@@ -447,98 +433,98 @@
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.QuotientLaw imports Dao.Analysis.Probability."
+      "note": "Dao.Analysis.QuotientLaw imports Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-005",
       "to": "D-ANAL-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.QuotientRollout imports Dao.Analysis.QuantitativeLift."
+      "note": "Dao.Analysis.QuotientRollout imports Dao.Analysis.Quotients.QuantitativeLift."
     },
     {
       "from": "D-ANAL-006",
       "to": "D-ANAL-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.SurgicalQuotient imports Dao.Analysis.QuantitativeLift."
+      "note": "Dao.Analysis.Quotients.DeterministicQuotientBridge imports Dao.Analysis.Quotients.QuantitativeLift."
     },
     {
       "from": "D-ANAL-007",
       "to": "D-ANAL-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.AdaptiveQuotientRollout imports Dao.Analysis.QuantitativeLift."
+      "note": "Dao.Analysis.Quotients.AdaptiveQuotientRollout imports Dao.Analysis.Quotients.QuantitativeLift."
     },
     {
       "from": "D-ANAL-008",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Analysis.Probability, lifting D-ANAL-008 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Analysis.Probability.Divergences, lifting D-ANAL-008 to D-ALN-016."
     },
     {
       "from": "D-ANAL-008",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Analysis.Probability, lifting D-ANAL-008 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Analysis.Probability.Divergences, lifting D-ANAL-008 to D-ALN-035."
     },
     {
       "from": "D-ANAL-008",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Analysis.Probability."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-008",
       "to": "D-XMOD-005",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-008 is primary dynamic of module Dao.Analysis.Probability spanned by D-XMOD-005."
+      "note": "D-ANAL-008 is primary dynamic of module Dao.Analysis.Probability.Divergences spanned by D-XMOD-005."
     },
     {
       "from": "D-ANAL-008",
       "to": "D-XMOD-007",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-008 is primary dynamic of module Dao.Analysis.Probability spanned by D-XMOD-007."
+      "note": "D-ANAL-008 is primary dynamic of module Dao.Analysis.Probability.Divergences spanned by D-XMOD-007."
     },
     {
       "from": "D-ANAL-009",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Analysis.Blackwell, lifting D-ANAL-009 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Analysis.Decision.Blackwell, lifting D-ANAL-009 to D-ALN-016."
     },
     {
       "from": "D-ANAL-009",
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.Blackwell imports Dao.Analysis.Probability."
+      "note": "Dao.Analysis.Decision.Blackwell imports Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-010",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Analysis.ActionValue, lifting D-ANAL-010 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Analysis.Decision.ActionValue, lifting D-ANAL-010 to D-ALN-016."
     },
     {
       "from": "D-ANAL-010",
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.ActionValue imports Dao.Analysis.Probability."
+      "note": "Dao.Analysis.Decision.ActionValue imports Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-011",
       "to": "D-ANAL-010",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.ProbeControl imports Dao.Analysis.ActionValue."
+      "note": "Dao.Analysis.Decision.ProbeControl imports Dao.Analysis.Decision.ActionValue."
     },
     {
       "from": "D-ANAL-012",
@@ -552,210 +538,210 @@
       "to": "D-ANAL-022",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.CommutantDrain imports Dao.Analysis.QuantumExactSlice."
+      "note": "Dao.Analysis.CommutantDrain imports Dao.Analysis.Geometry.QuantumExactSlice."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-ALN-003",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ProjectedReport imports Dao.Analysis.Operational, lifting D-ANAL-015 into D-ALN-003."
+      "note": "Dao.Alignment.Quantitative.ProjectedReport imports Dao.Analysis.Geometry.BaseNorm, lifting D-ANAL-015 into D-ALN-003."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Analysis.Operational, lifting D-ANAL-015 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Analysis.Geometry.BaseNorm, lifting D-ANAL-015 to D-ALN-016."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Analysis.Operational, lifting D-ANAL-015 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Analysis.Geometry.BaseNorm, lifting D-ANAL-015 to D-ALN-035."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-ANAL-031",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Operational.welchFrameLowerBound] in Dao.Analysis.Operational."
+      "note": "Lean @[refines Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound] in Dao.Analysis.Geometry.BaseNorm."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-CORE-026",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.OrderedScale] in Dao.Analysis.Operational."
+      "note": "Lean @[refines Dao.Core.Dissipation.OrderedScale.OrderedScale] in Dao.Analysis.Geometry.BaseNorm."
     },
     {
       "from": "D-ANAL-015",
       "to": "D-XMOD-005",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-015 is primary dynamic of module Dao.Analysis.Operational spanned by D-XMOD-005."
+      "note": "D-ANAL-015 is primary dynamic of module Dao.Analysis.Geometry.BaseNorm spanned by D-XMOD-005."
     },
     {
       "from": "D-ANAL-016",
       "to": "D-ANAL-015",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-016 co-resides and composes with D-ANAL-015 in Dao.Analysis.Operational."
+      "note": "D-ANAL-016 co-resides and composes with D-ANAL-015 in Dao.Analysis.Geometry.BaseNorm."
     },
     {
       "from": "D-ANAL-017",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Analysis.Dynamics, lifting D-ANAL-017 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Analysis.Dynamics.DescentAndInvariance, lifting D-ANAL-017 to D-ALN-035."
     },
     {
       "from": "D-ANAL-017",
       "to": "D-ANAL-033",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Dynamics.metastableEscapeLowerBound] in Dao.Analysis.Dynamics."
+      "note": "Lean @[refines Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound] in Dao.Analysis.Dynamics.DescentAndInvariance."
     },
     {
       "from": "D-ANAL-017",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.gfpStepViability] in Dao.Analysis.Dynamics."
+      "note": "Lean @[refines Dao.Core.Kernel.Fixpoint.gfpStepViability] in Dao.Analysis.Dynamics.DescentAndInvariance."
     },
     {
       "from": "D-ANAL-017",
       "to": "D-XMOD-004",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-017 is primary dynamic of module Dao.Analysis.Dynamics spanned by D-XMOD-004."
+      "note": "D-ANAL-017 is primary dynamic of module Dao.Analysis.Dynamics.DescentAndInvariance spanned by D-XMOD-004."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Analysis.Synthesis, lifting D-ANAL-018 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Analysis.Decision.SequentialDetection, lifting D-ANAL-018 to D-ALN-016."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Analysis.Synthesis, lifting D-ANAL-018 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Analysis.Decision.SequentialDetection, lifting D-ANAL-018 to D-ALN-035."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.gfpFixed] in Dao.Analysis.Synthesis."
+      "note": "Lean @[refines Dao.Core.Kernel.Fixpoint.gfpFixed] in Dao.Analysis.Decision.SequentialDetection."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-CORE-065",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.kernelIffGfp] in Dao.Analysis.Synthesis."
+      "note": "Lean @[refines Dao.Core.Kernel.Fixpoint.kernelIffGfp] in Dao.Analysis.Decision.SequentialDetection."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-018 is primary dynamic of module Dao.Analysis.Synthesis spanned by D-XMOD-003."
+      "note": "D-ANAL-018 is primary dynamic of module Dao.Analysis.Decision.SequentialDetection spanned by D-XMOD-003."
     },
     {
       "from": "D-ANAL-018",
       "to": "D-XMOD-007",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-018 is primary dynamic of module Dao.Analysis.Synthesis spanned by D-XMOD-007."
+      "note": "D-ANAL-018 is primary dynamic of module Dao.Analysis.Decision.SequentialDetection spanned by D-XMOD-007."
     },
     {
       "from": "D-ANAL-019",
       "to": "D-ANAL-007",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.ProbAdaptiveSync imports Dao.Analysis.AdaptiveQuotientRollout."
+      "note": "Dao.Analysis.Quotients.ProbAdaptiveSync imports Dao.Analysis.Quotients.AdaptiveQuotientRollout."
     },
     {
       "from": "D-ANAL-020",
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.RationalIntervalSlice imports Dao.Analysis.Probability."
+      "note": "Dao.Analysis.Probability.RationalInterval imports Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-021",
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Analysis.RationalStochasticSlice imports Dao.Analysis.Probability."
+      "note": "Dao.Analysis.Probability.RationalStochastic imports Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-023",
       "to": "D-CORE-035",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.dpiScaleComp] in Dao.Analysis.Probability."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.OrderAndCycles.dpiScaleComp] in Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-023",
       "to": "D-XMOD-005",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-023 shares flagship anchor Dao.Analysis.Probability.tvDistEqSimplexBaseDist with CrossRank mother law D-XMOD-005."
+      "note": "D-ANAL-023 shares flagship anchor Dao.Analysis.Probability.Divergences.tvDistEqSimplexBaseDist with CrossRank mother law D-XMOD-005."
     },
     {
       "from": "D-ANAL-024",
       "to": "D-ANAL-008",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-024 co-resides and composes with D-ANAL-008 in Dao.Analysis.Probability."
+      "note": "D-ANAL-024 co-resides and composes with D-ANAL-008 in Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-025",
       "to": "D-XMOD-007",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-025 shares flagship anchor Dao.Analysis.Probability.mixedKl with CrossRank mother law D-XMOD-007."
+      "note": "D-ANAL-025 shares flagship anchor Dao.Analysis.Probability.Divergences.mixedKl with CrossRank mother law D-XMOD-007."
     },
     {
       "from": "D-ANAL-026",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Analysis.Probability."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Analysis.Probability.Divergences."
     },
     {
       "from": "D-ANAL-027",
       "to": "D-ANAL-018",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-027 co-resides and composes with D-ANAL-018 in Dao.Analysis.Synthesis."
+      "note": "D-ANAL-027 co-resides and composes with D-ANAL-018 in Dao.Analysis.Decision.SequentialDetection."
     },
     {
       "from": "D-ANAL-028",
       "to": "D-XMOD-007",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-028 shares flagship anchor Dao.Analysis.Synthesis.mixedWald with CrossRank mother law D-XMOD-007."
+      "note": "D-ANAL-028 shares flagship anchor Dao.Analysis.Decision.SequentialDetection.mixedWald with CrossRank mother law D-XMOD-007."
     },
     {
       "from": "D-ANAL-029",
       "to": "D-ANAL-018",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-029 co-resides and composes with D-ANAL-018 in Dao.Analysis.Synthesis."
+      "note": "D-ANAL-029 co-resides and composes with D-ANAL-018 in Dao.Analysis.Decision.SequentialDetection."
     },
     {
       "from": "D-ANAL-030",
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-030 shares flagship anchor Dao.Analysis.Synthesis.winningBeliefIffCoreGfp with CrossRank mother law D-XMOD-003."
+      "note": "D-ANAL-030 shares flagship anchor Dao.Analysis.Decision.SequentialDetection.winningBeliefIffCoreGfp with CrossRank mother law D-XMOD-003."
     },
     {
       "from": "D-ANAL-031",
@@ -767,107 +753,107 @@
     {
       "from": "D-ANAL-031",
       "to": "D-CORE-035",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.dpiScaleComp] in Dao.Analysis.Operational."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.OrderAndCycles.dpiScaleComp] in Dao.Analysis.Geometry.BaseNorm."
     },
     {
       "from": "D-ANAL-031",
       "to": "D-XMOD-005",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-031 shares flagship anchor Dao.Analysis.Operational.simplexBaseSeminormEqL1 with CrossRank mother law D-XMOD-005."
+      "note": "D-ANAL-031 shares flagship anchor Dao.Analysis.Geometry.BaseNorm.simplexBaseSeminormEqL1 with CrossRank mother law D-XMOD-005."
     },
     {
       "from": "D-ANAL-032",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.neutralPairInvariant] in Dao.Analysis.Operational."
+      "note": "Lean @[refines Dao.Core.Dissipation.OrderedScale.neutralPairInvariant] in Dao.Analysis.Geometry.BaseNorm."
     },
     {
       "from": "D-ANAL-034",
       "to": "D-XMOD-004",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-ANAL-034 shares flagship anchor Dao.Analysis.Dynamics.discreteGronwallLe with CrossRank mother law D-XMOD-004."
+      "note": "D-ANAL-034 shares flagship anchor Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe with CrossRank mother law D-XMOD-004."
     },
     {
       "from": "D-ANAL-035",
       "to": "D-ANAL-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-035 co-resides and composes with D-ANAL-014 in Dao.Analysis.QuantitativeLift."
+      "note": "D-ANAL-035 co-resides and composes with D-ANAL-014 in Dao.Analysis.Quotients.QuantitativeLift."
     },
     {
       "from": "D-ANAL-036",
       "to": "D-ANAL-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-ANAL-036 co-resides and composes with D-ANAL-014 in Dao.Analysis.QuantitativeLift."
+      "note": "D-ANAL-036 co-resides and composes with D-ANAL-014 in Dao.Analysis.Quotients.QuantitativeLift."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-002."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-005",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.EndogenousLockIn imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-005."
+      "note": "Dao.Alignment.Theory.EndogenousLockIn imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-005."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-013."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-017",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DecentralizedPersistence imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-017."
+      "note": "Dao.Alignment.Theory.DecentralizedCellWitnesses imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-017."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-018."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-020",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-020."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-020."
     },
     {
       "from": "D-CORE-001",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Unfolding, lifting D-CORE-001 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Unfolding, lifting D-CORE-001 to D-ALN-024."
     },
     {
       "from": "D-CORE-001",
       "to": "D-CORE-069",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-001 co-resides and composes with D-CORE-069 in Dao.Core.Unfolding."
+      "note": "D-CORE-001 co-resides and composes with D-CORE-069 in Dao.Core.Kernel.Unfolding."
     },
     {
       "from": "D-CORE-002",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Continuation, lifting D-CORE-002 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Continuation, lifting D-CORE-002 to D-ALN-002."
     },
     {
       "from": "D-CORE-002",
@@ -881,308 +867,308 @@
       "to": "D-XMOD-004",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-003 shares flagship anchor Dao.Core.TimeEnvelope.envelopeRun with CrossRank mother law D-XMOD-004."
+      "note": "D-CORE-003 shares flagship anchor Dao.Core.Dissipation.TimeEnvelope.envelopeRun with CrossRank mother law D-XMOD-004."
     },
     {
       "from": "D-CORE-004",
       "to": "D-CORE-002",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.SerialStream imports Dao.Core.Continuation."
+      "note": "Dao.Core.Communication.SerialStream imports Dao.Core.Kernel.Continuation."
     },
     {
       "from": "D-CORE-005",
       "to": "D-CORE-047",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.NondetSerialSync imports Dao.Core.CrossModelTransfer."
+      "note": "Dao.Core.Communication.NondetSerialSync imports Dao.Core.Communication.CrossModelTransfer."
     },
     {
       "from": "D-CORE-006",
       "to": "D-CORE-010",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.AdaptiveSerialSync imports Dao.Core.Handoff."
+      "note": "Dao.Core.Communication.AdaptiveSerialSync imports Dao.Core.Kernel.Handoff."
     },
     {
       "from": "D-CORE-007",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.ImpermanentBecoming."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.Extensions.ImpermanentBecoming."
     },
     {
       "from": "D-CORE-007",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.endogenousSigmaGenesis] in Dao.Core.ImpermanentBecoming."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.ImpermanentBecoming."
     },
     {
       "from": "D-CORE-008",
       "to": "D-CORE-045",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts] in Dao.Core.ImpermanentBecoming."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.ZiOperator.ziDiscreteUnfedExhausts] in Dao.Core.Extensions.ImpermanentBecoming."
     },
     {
       "from": "D-CORE-008",
       "to": "D-CORE-068",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.neutralPairGfpViability] in Dao.Core.ImpermanentBecoming."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability] in Dao.Core.Extensions.ImpermanentBecoming."
     },
     {
       "from": "D-CORE-009",
       "to": "D-XMOD-006",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-009 shares flagship anchor Dao.Core.CausalPosetAndFeedback.framedActionsZiWriteIsolatedIff with CrossRank mother law D-XMOD-006."
+      "note": "D-CORE-009 shares flagship anchor Dao.Core.Structure.CausalPoset.framedActionsZiWriteIsolatedIff with CrossRank mother law D-XMOD-006."
     },
     {
       "from": "D-CORE-010",
       "to": "D-ALN-017",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DecentralizedPersistence imports Dao.Core.Handoff, lifting D-CORE-010 to D-ALN-017."
+      "note": "Dao.Alignment.Theory.DecentralizedCellWitnesses imports Dao.Core.Kernel.Handoff, lifting D-CORE-010 to D-ALN-017."
     },
     {
       "from": "D-CORE-010",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Handoff, lifting D-CORE-010 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Handoff, lifting D-CORE-010 to D-ALN-018."
     },
     {
       "from": "D-CORE-010",
       "to": "D-ALN-037",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.RealHarmSplitBridge imports Dao.Core.Handoff, lifting D-CORE-010 to D-ALN-037."
+      "note": "Dao.Alignment.Evidence.RealHarmSplitBridge imports Dao.Core.Kernel.Handoff, lifting D-CORE-010 to D-ALN-037."
     },
     {
       "from": "D-CORE-011",
       "to": "D-CORE-043",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Completion imports Dao.Core.LosableUnit."
+      "note": "Dao.Core.Communication.Completion imports Dao.Core.Models.LosableUnit."
     },
     {
       "from": "D-CORE-012",
       "to": "D-CORE-008",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf] in Dao.Core.AdaptiveHorizons."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Extensions.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-012",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.AdaptiveHorizons."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-012",
       "to": "D-CORE-052",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad] in Dao.Core.AdaptiveHorizons."
+      "note": "Lean @[refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-012",
       "to": "D-CORE-063",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.realizedQuotientExistsIff] in Dao.Core.AdaptiveHorizons."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.realizedQuotientExistsIff] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-013",
       "to": "D-CORE-035",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.noInjectiveIntoShorterList] in Dao.Core.AdaptiveHorizons."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.OrderAndCycles.noInjectiveIntoShorterList] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-013",
       "to": "D-CORE-039",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu] in Dao.Core.AdaptiveHorizons."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.GroupFactorization.equivHomFactorizesGuiQiShu] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-013",
       "to": "D-CORE-052",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Boundaries.ParamIndep.notEntails] in Dao.Core.AdaptiveHorizons."
+      "note": "Lean @[refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails] in Dao.Core.Extensions.AdaptiveHorizons."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-002."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-003",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ProjectedReport imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-003."
+      "note": "Dao.Alignment.Quantitative.ProjectedReport imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-003."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-013."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-016."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-018."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-020",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-020."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-020."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-024."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-028",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ExtractorRefinement imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-028."
+      "note": "Dao.Alignment.Runtime.ExtractorRefinement imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-028."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-035."
     },
     {
       "from": "D-CORE-014",
       "to": "D-ALN-037",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.RealHarmSplitBridge imports Dao.Core.Observation, lifting D-CORE-014 to D-ALN-037."
+      "note": "Dao.Alignment.Evidence.RealHarmSplitBridge imports Dao.Core.Kernel.Observation, lifting D-CORE-014 to D-ALN-037."
     },
     {
       "from": "D-CORE-014",
       "to": "D-LRN-006",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Learning.QuarticFlatness imports Dao.Core.Observation, lifting D-CORE-014 into D-LRN-006."
+      "note": "Dao.Learning.QuarticFlatness imports Dao.Core.Kernel.Observation, lifting D-CORE-014 into D-LRN-006."
     },
     {
       "from": "D-CORE-014",
       "to": "D-XMOD-001",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Observation spanned by D-XMOD-001."
+      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Kernel.Observation spanned by D-XMOD-001."
     },
     {
       "from": "D-CORE-014",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Observation spanned by D-XMOD-002."
+      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Kernel.Observation spanned by D-XMOD-002."
     },
     {
       "from": "D-CORE-014",
       "to": "D-XMOD-006",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Observation spanned by D-XMOD-006."
+      "note": "D-CORE-014 is primary dynamic of module Dao.Core.Kernel.Observation spanned by D-XMOD-006."
     },
     {
       "from": "D-CORE-015",
       "to": "D-CORE-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-015 co-resides and composes with D-CORE-014 in Dao.Core.Observation."
+      "note": "D-CORE-015 co-resides and composes with D-CORE-014 in Dao.Core.Kernel.Observation."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-001",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.TimelyObservation imports Dao.Core.FiniteLog, lifting D-CORE-016 into D-ALN-001."
+      "note": "Dao.Alignment.Theory.TimelyObservation imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 into D-ALN-001."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-002."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-004",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CompoundingLockIn imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-004."
+      "note": "Dao.Alignment.Theory.CompoundingLockIn imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-004."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-005",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.EndogenousLockIn imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-005."
+      "note": "Dao.Alignment.Theory.EndogenousLockIn imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-005."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-006",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiSeasonRegen imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-006."
+      "note": "Dao.Alignment.Theory.MultiSeasonRegen imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-006."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-018."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-035."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-037",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.RealHarmSplitBridge imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-037."
+      "note": "Dao.Alignment.Evidence.RealHarmSplitBridge imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-037."
     },
     {
       "from": "D-CORE-016",
       "to": "D-ALN-038",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.OssCommitSplitBridge imports Dao.Core.FiniteLog, lifting D-CORE-016 to D-ALN-038."
+      "note": "Dao.Alignment.OssCommitSplitBridge imports Dao.Core.Kernel.FiniteLog, lifting D-CORE-016 to D-ALN-038."
     },
     {
       "from": "D-CORE-016",
@@ -1196,350 +1182,350 @@
       "to": "D-XMOD-001",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-016 shares flagship anchor Dao.Core.FiniteLog.exactRange with CrossRank mother law D-XMOD-001."
+      "note": "D-CORE-016 shares flagship anchor Dao.Core.Kernel.FiniteLog.exactRange with CrossRank mother law D-XMOD-001."
     },
     {
       "from": "D-CORE-016",
       "to": "D-XMOD-008",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-016 shares flagship anchor Dao.Core.FiniteLog.splitPassesBad with CrossRank mother law D-XMOD-008."
+      "note": "D-CORE-016 shares flagship anchor Dao.Core.Kernel.FiniteLog.splitPassesBad with CrossRank mother law D-XMOD-008."
     },
     {
       "from": "D-CORE-017",
       "to": "D-CORE-010",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.CommonReading imports Dao.Core.Handoff."
+      "note": "Dao.Core.Kernel.CommonReading imports Dao.Core.Kernel.Handoff."
     },
     {
       "from": "D-CORE-018",
       "to": "D-ALN-019",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.GatedRuntime imports Dao.Core.JointKernel, lifting D-CORE-018 to D-ALN-019."
+      "note": "Dao.Alignment.Runtime.GatedRuntime imports Dao.Core.Kernel.JointKernel, lifting D-CORE-018 to D-ALN-019."
     },
     {
       "from": "D-CORE-018",
       "to": "D-XMOD-001",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-018 shares flagship anchor Dao.Core.JointKernel.jointKernelIffObservedKernel with CrossRank mother law D-XMOD-001."
+      "note": "D-CORE-018 shares flagship anchor Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel with CrossRank mother law D-XMOD-001."
     },
     {
       "from": "D-CORE-018",
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-018 is primary dynamic of module Dao.Core.JointKernel spanned by D-XMOD-003."
+      "note": "D-CORE-018 is primary dynamic of module Dao.Core.Kernel.JointKernel spanned by D-XMOD-003."
     },
     {
       "from": "D-CORE-019",
       "to": "D-CORE-031",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.RepairEvidence imports Dao.Core.LocalDependence."
+      "note": "Dao.Core.Communication.RepairEvidence imports Dao.Core.Communication.LocalDependence."
     },
     {
       "from": "D-CORE-020",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-020 is primary dynamic of module Dao.Core.SurgicalIntervention spanned by D-XMOD-002."
+      "note": "D-CORE-020 is primary dynamic of module Dao.Core.Structure.SurgicalIntervention spanned by D-XMOD-002."
     },
     {
       "from": "D-CORE-020",
       "to": "D-XMOD-006",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-020 shares flagship anchor Dao.Core.SurgicalIntervention.ModularWriteIsolated with CrossRank mother law D-XMOD-006."
+      "note": "D-CORE-020 shares flagship anchor Dao.Core.Structure.SurgicalIntervention.ModularWriteIsolated with CrossRank mother law D-XMOD-006."
     },
     {
       "from": "D-CORE-021",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.DynamicWriteGraph, lifting D-CORE-021 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Structure.DynamicWriteGraph, lifting D-CORE-021 to D-ALN-024."
     },
     {
       "from": "D-CORE-021",
       "to": "D-ALN-028",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ExtractorRefinement imports Dao.Core.DynamicWriteGraph, lifting D-CORE-021 to D-ALN-028."
+      "note": "Dao.Alignment.Runtime.ExtractorRefinement imports Dao.Core.Structure.DynamicWriteGraph, lifting D-CORE-021 to D-ALN-028."
     },
     {
       "from": "D-CORE-021",
       "to": "D-CORE-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.DynamicWriteGraph imports Dao.Core.Observation."
+      "note": "Dao.Core.Structure.DynamicWriteGraph imports Dao.Core.Kernel.Observation."
     },
     {
       "from": "D-CORE-022",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.wideningRefinesSeparates] in Dao.Core.AttentionAndCompression."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.wideningRefinesSeparates] in Dao.Core.Extensions.AttentionAndCompression."
     },
     {
       "from": "D-CORE-022",
       "to": "D-CORE-035",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.natPigeonholeBounded] in Dao.Core.AttentionAndCompression."
+      "note": "Lean @[refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded] in Dao.Core.Extensions.AttentionAndCompression."
     },
     {
       "from": "D-CORE-022",
       "to": "D-CORE-052",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad] in Dao.Core.AttentionAndCompression."
+      "note": "Lean @[refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad] in Dao.Core.Extensions.AttentionAndCompression."
     },
     {
       "from": "D-CORE-022",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.endogenousSigmaGenesis] in Dao.Core.AttentionAndCompression."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.AttentionAndCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-CORE-035",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.totalRefutesCrossedRelations] in Dao.Core.CausalCompression."
+      "note": "Lean @[refines Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations] in Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-CORE-045",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.ScaleUnit.ziComposeEmergesMacroZi] in Dao.Core.CausalCompression."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi] in Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.gapUnsaid] in Dao.Core.CausalCompression."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.gapUnsaid] in Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-CORE-056",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.SituationOperator.refinesLabelSwapEquiv] in Dao.Core.CausalCompression."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv] in Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-CORE-074",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff] in Dao.Core.CausalCompression."
+      "note": "Lean @[refines Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff] in Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-023",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-023 shares flagship anchor Dao.Core.CausalCompression.IsCausalQuotient with CrossRank mother law D-XMOD-002."
+      "note": "D-CORE-023 shares flagship anchor Dao.Core.Structure.CausalCompression.IsCausalQuotient with CrossRank mother law D-XMOD-002."
     },
     {
       "from": "D-CORE-024",
       "to": "D-CORE-023",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.OperatorGenesis imports Dao.Core.CausalCompression."
+      "note": "Dao.Core.Communication.OperatorGenesis imports Dao.Core.Structure.CausalCompression."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-002."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-005",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.EndogenousLockIn imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-005."
+      "note": "Dao.Alignment.Theory.EndogenousLockIn imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-005."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-013."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-016."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-017",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DecentralizedPersistence imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-017."
+      "note": "Dao.Alignment.Theory.DecentralizedCellWitnesses imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-017."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-018."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-020",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-020."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-020."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-024."
     },
     {
       "from": "D-CORE-025",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.Persistence, lifting D-CORE-025 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Kernel.Fixpoint, lifting D-CORE-025 to D-ALN-035."
     },
     {
       "from": "D-CORE-025",
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-025 is primary dynamic of module Dao.Core.Persistence spanned by D-XMOD-003."
+      "note": "D-CORE-025 is primary dynamic of module Dao.Core.Kernel.Fixpoint spanned by D-XMOD-003."
     },
     {
       "from": "D-CORE-027",
       "to": "D-CORE-018",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.MarginTransfer imports Dao.Core.JointKernel."
+      "note": "Dao.Core.Dissipation.MarginTransfer imports Dao.Core.Kernel.JointKernel."
     },
     {
       "from": "D-CORE-028",
       "to": "D-CORE-041",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.LandedCatch imports Dao.Core.Unit."
+      "note": "Dao.Core.Models.LandedCatch imports Dao.Core.Kernel.Unit."
     },
     {
       "from": "D-CORE-029",
       "to": "D-CORE-051",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Witnesses imports Dao.Core.Arithmetic."
+      "note": "Dao.Core.Models.Witnesses imports Dao.Core.Kernel.Arithmetic."
     },
     {
       "from": "D-CORE-030",
       "to": "D-CORE-025",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.StorageEscape imports Dao.Core.Persistence."
+      "note": "Dao.Core.Dissipation.StorageEscape imports Dao.Core.Persistence."
     },
     {
       "from": "D-CORE-032",
       "to": "D-CORE-014",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.LocalRegeneration imports Dao.Core.Observation."
+      "note": "Dao.Core.Communication.LocalRegeneration imports Dao.Core.Kernel.Observation."
     },
     {
       "from": "D-CORE-033",
       "to": "D-CORE-032",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.ProbeCycle imports Dao.Core.LocalRegeneration."
+      "note": "Dao.Core.Communication.ProbeCycle imports Dao.Core.Communication.LocalRegeneration."
     },
     {
       "from": "D-CORE-034",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.CompoundDynamics."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.Extensions.CompoundDynamics."
     },
     {
       "from": "D-CORE-034",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.endogenousSigmaGenesis] in Dao.Core.CompoundDynamics."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.CompoundDynamics."
     },
     {
       "from": "D-CORE-034",
       "to": "D-CORE-068",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.neutralPairGfpViability] in Dao.Core.CompoundDynamics."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability] in Dao.Core.Extensions.CompoundDynamics."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-002."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-013."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-016."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-018."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-020",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-020."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-020."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-024."
     },
     {
       "from": "D-CORE-035",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.Composition, lifting D-CORE-035 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Structure.OrderAndCycles, lifting D-CORE-035 to D-ALN-035."
     },
     {
       "from": "D-CORE-035",
       "to": "D-XMOD-004",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-035 shares flagship anchor Dao.Core.Composition.ScaleTube with CrossRank mother law D-XMOD-004."
+      "note": "D-CORE-035 shares flagship anchor Dao.Core.Structure.OrderAndCycles.ScaleTube with CrossRank mother law D-XMOD-004."
     },
     {
       "from": "D-CORE-037",
@@ -1553,343 +1539,343 @@
       "to": "D-CORE-051",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.DifferentialRing imports Dao.Core.Arithmetic."
+      "note": "Dao.Core.WenSemantics.DifferentialRing imports Dao.Core.Kernel.Arithmetic."
     },
     {
       "from": "D-CORE-042",
       "to": "D-CORE-041",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.LivingUnit imports Dao.Core.Unit."
+      "note": "Dao.Core.Models.LivingUnit imports Dao.Core.Kernel.Unit."
     },
     {
       "from": "D-CORE-044",
       "to": "D-CORE-045",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.MacroUnit imports Dao.Core.ScaleUnit."
+      "note": "Dao.Core.Structure.MacroUnit imports Dao.Core.ScaleUnit."
     },
     {
       "from": "D-CORE-045",
       "to": "D-CORE-014",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.ScaleUnit."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.Structure.ZiOperator."
     },
     {
       "from": "D-CORE-045",
       "to": "D-CORE-068",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.neutralPairGfpViability] in Dao.Core.ScaleUnit."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability] in Dao.Core.Structure.ZiOperator."
     },
     {
       "from": "D-CORE-045",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-045 shares flagship anchor Dao.Core.ScaleUnit.coupledZiWriteIsolatedLift with CrossRank mother law D-XMOD-002."
+      "note": "D-CORE-045 shares flagship anchor Dao.Core.Structure.ZiOperator.coupledZiWriteIsolatedLift with CrossRank mother law D-XMOD-002."
     },
     {
       "from": "D-CORE-046",
       "to": "D-CORE-045",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-046 co-resides and composes with D-CORE-045 in Dao.Core.ScaleUnit."
+      "note": "D-CORE-046 co-resides and composes with D-CORE-045 in Dao.Core.Structure.ZiOperator."
     },
     {
       "from": "D-CORE-048",
       "to": "D-CORE-047",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.CrossModelResourceControl imports Dao.Core.CrossModelTransfer."
+      "note": "Dao.Core.Communication.CrossModelResourceControl imports Dao.Core.Communication.CrossModelTransfer."
     },
     {
       "from": "D-CORE-049",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.IntersubjectiveField."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.Extensions.IntersubjectiveField."
     },
     {
       "from": "D-CORE-049",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.gapUnsaid] in Dao.Core.IntersubjectiveField."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.gapUnsaid] in Dao.Core.Extensions.IntersubjectiveField."
     },
     {
       "from": "D-CORE-049",
       "to": "D-CORE-068",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.neutralPairGfpViability] in Dao.Core.IntersubjectiveField."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Dissipation.OrderedScale.neutralPairGfpViability] in Dao.Core.Extensions.IntersubjectiveField."
     },
     {
       "from": "D-CORE-050",
       "to": "D-CORE-054",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.endogenousSigmaGenesis] in Dao.Core.IntersubjectiveField."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Openness.endogenousSigmaGenesis] in Dao.Core.Extensions.IntersubjectiveField."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-002."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-004",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CompoundingLockIn imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-004."
+      "note": "Dao.Alignment.Theory.CompoundingLockIn imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-004."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-006",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiSeasonRegen imports Dao.Core.Arithmetic, lifting D-CORE-051 into D-ALN-006."
+      "note": "Dao.Alignment.Theory.MultiSeasonRegen imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 into D-ALN-006."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-013."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-018."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-024."
     },
     {
       "from": "D-CORE-051",
       "to": "D-ALN-028",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ExtractorRefinement imports Dao.Core.Arithmetic, lifting D-CORE-051 to D-ALN-028."
+      "note": "Dao.Alignment.Runtime.ExtractorRefinement imports Dao.Core.Kernel.Arithmetic, lifting D-CORE-051 to D-ALN-028."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-002",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.DistinctionGenesis imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-002."
+      "note": "Dao.Alignment.Theory.DistinctionGenesis imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-002."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-004",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CompoundingLockIn imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-004."
+      "note": "Dao.Alignment.Theory.CompoundingLockIn imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-004."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-005",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.EndogenousLockIn imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-005."
+      "note": "Dao.Alignment.Theory.EndogenousLockIn imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-005."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-013."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-016."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-018."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-020",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiAgentCoSelection imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-020."
+      "note": "Dao.Alignment.Theory.MultiAgentCoSelection imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-020."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-024."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-028",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ExtractorRefinement imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-028."
+      "note": "Dao.Alignment.Runtime.ExtractorRefinement imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-028."
     },
     {
       "from": "D-CORE-052",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.Boundaries, lifting D-CORE-052 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Kernel.Boundaries, lifting D-CORE-052 to D-ALN-035."
     },
     {
       "from": "D-CORE-052",
       "to": "D-XMOD-001",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-052 shares flagship anchor Dao.Core.Boundaries.agreeRefutesExactClassifier with CrossRank mother law D-XMOD-001."
+      "note": "D-CORE-052 shares flagship anchor Dao.Core.Kernel.Boundaries.agreeRefutesExactClassifier with CrossRank mother law D-XMOD-001."
     },
     {
       "from": "D-CORE-052",
       "to": "D-XMOD-008",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-052 shares flagship anchor Dao.Core.Boundaries.prefixSplitNotBothRight with CrossRank mother law D-XMOD-008."
+      "note": "D-CORE-052 shares flagship anchor Dao.Core.Kernel.Boundaries.prefixSplitNotBothRight with CrossRank mother law D-XMOD-008."
     },
     {
       "from": "D-CORE-052",
       "to": "D-XMOD-009",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-052 shares flagship anchor Dao.Core.Boundaries.ParamIndep.cannotEntail with CrossRank mother law D-XMOD-009."
+      "note": "D-CORE-052 shares flagship anchor Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail with CrossRank mother law D-XMOD-009."
     },
     {
       "from": "D-CORE-053",
       "to": "D-CORE-052",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-053 co-resides and composes with D-CORE-052 in Dao.Core.Boundaries."
+      "note": "D-CORE-053 co-resides and composes with D-CORE-052 in Dao.Core.Kernel.Boundaries."
     },
     {
       "from": "D-CORE-054",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Openness, lifting D-CORE-054 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Kernel.Openness, lifting D-CORE-054 to D-ALN-013."
     },
     {
       "from": "D-CORE-054",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Openness, lifting D-CORE-054 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Kernel.Openness, lifting D-CORE-054 to D-ALN-016."
     },
     {
       "from": "D-CORE-054",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Openness, lifting D-CORE-054 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Kernel.Openness, lifting D-CORE-054 to D-ALN-024."
     },
     {
       "from": "D-CORE-055",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.gapUnsaid] in Dao.Core.SelfReferenceBoundary."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.gapUnsaid] in Dao.Core.Structure.SelfReferenceBoundary."
     },
     {
       "from": "D-CORE-056",
       "to": "D-CORE-014",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Core.SituationOperator."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Core.WenSemantics.SituationOperator."
     },
     {
       "from": "D-CORE-057",
       "to": "D-CORE-056",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-057 co-resides and composes with D-CORE-056 in Dao.Core.SituationOperator."
+      "note": "D-CORE-057 co-resides and composes with D-CORE-056 in Dao.Core.WenSemantics.SituationOperator."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-004",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CompoundingLockIn imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-004."
+      "note": "Dao.Alignment.Theory.CompoundingLockIn imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-004."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-006",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.MultiSeasonRegen imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-006."
+      "note": "Dao.Alignment.Theory.MultiSeasonRegen imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-006."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-013",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoAlignment imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-013."
+      "note": "Dao.Alignment.Theory.CoAlignment imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-013."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-015",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.BrakeReview imports Dao.Core.Meta, lifting D-CORE-058 into D-ALN-015."
+      "note": "Dao.Alignment.Theory.BrakeReview imports Dao.Core.Meta, lifting D-CORE-058 into D-ALN-015."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-016",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.CoGovernance imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-016."
+      "note": "Dao.Alignment.Quantitative.CoGovernance imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-016."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-024",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Refinement imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-024."
+      "note": "Dao.Alignment.Runtime.AuditGuard imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-024."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-028",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.ExtractorRefinement imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-028."
+      "note": "Dao.Alignment.Runtime.ExtractorRefinement imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-028."
     },
     {
       "from": "D-CORE-058",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Core.Meta, lifting D-CORE-058 to D-ALN-035."
     },
     {
       "from": "D-CORE-059",
       "to": "D-ALN-018",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.FollowableHarmony imports Dao.Core.Guarantee, lifting D-CORE-059 to D-ALN-018."
+      "note": "Dao.Alignment.Theory.GenerationalHandoff imports Dao.Core.Kernel.Guarantee, lifting D-CORE-059 to D-ALN-018."
     },
     {
       "from": "D-CORE-059",
       "to": "D-CORE-002",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Guarantee imports Dao.Core.Continuation."
+      "note": "Dao.Core.Kernel.Guarantee imports Dao.Core.Kernel.Continuation."
     },
     {
       "from": "D-CORE-060",
@@ -1924,14 +1910,14 @@
       "to": "D-XMOD-001",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-062 shares flagship anchor Dao.Core.Observation.exactSummaryIffClosedFibers with CrossRank mother law D-XMOD-001."
+      "note": "D-CORE-062 shares flagship anchor Dao.Core.Kernel.Observation.exactSummaryIffClosedFibers with CrossRank mother law D-XMOD-001."
     },
     {
       "from": "D-CORE-063",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-063 shares flagship anchor Dao.Core.Observation.realizedQuotientExistsIff with CrossRank mother law D-XMOD-002."
+      "note": "D-CORE-063 shares flagship anchor Dao.Core.Kernel.Observation.realizedQuotientExistsIff with CrossRank mother law D-XMOD-002."
     },
     {
       "from": "D-CORE-064",
@@ -1945,7 +1931,7 @@
       "to": "D-XMOD-006",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-064 shares flagship anchor Dao.Core.Observation.airgapCutPreservesExternalPassthrough with CrossRank mother law D-XMOD-006."
+      "note": "D-CORE-064 shares flagship anchor Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough with CrossRank mother law D-XMOD-006."
     },
     {
       "from": "D-CORE-065",
@@ -1959,7 +1945,7 @@
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-065 shares flagship anchor Dao.Core.Persistence.kernelIffGfp with CrossRank mother law D-XMOD-003."
+      "note": "D-CORE-065 shares flagship anchor Dao.Core.Kernel.Fixpoint.kernelIffGfp with CrossRank mother law D-XMOD-003."
     },
     {
       "from": "D-CORE-067",
@@ -1973,28 +1959,28 @@
       "to": "D-CORE-001",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-070 co-resides and composes with D-CORE-001 in Dao.Core.Unfolding."
+      "note": "D-CORE-070 co-resides and composes with D-CORE-001 in Dao.Core.Kernel.Unfolding."
     },
     {
       "from": "D-CORE-071",
       "to": "D-CORE-035",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-071 co-resides and composes with D-CORE-035 in Dao.Core.Composition."
+      "note": "D-CORE-071 co-resides and composes with D-CORE-035 in Dao.Core.Structure.OrderAndCycles."
     },
     {
       "from": "D-CORE-072",
       "to": "D-CORE-035",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-072 co-resides and composes with D-CORE-035 in Dao.Core.Composition."
+      "note": "D-CORE-072 co-resides and composes with D-CORE-035 in Dao.Core.Structure.OrderAndCycles."
     },
     {
       "from": "D-CORE-074",
       "to": "D-XMOD-002",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-074 shares flagship anchor Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff with CrossRank mother law D-XMOD-002."
+      "note": "D-CORE-074 shares flagship anchor Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff with CrossRank mother law D-XMOD-002."
     },
     {
       "from": "D-CORE-075",
@@ -2036,7 +2022,7 @@
       "to": "D-XMOD-006",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-079 shares flagship anchor Dao.Core.CausalPosetAndFeedback.frameLawEquivModularAndZi with CrossRank mother law D-XMOD-006."
+      "note": "D-CORE-079 shares flagship anchor Dao.Core.Structure.CausalPoset.frameLawEquivModularAndZi with CrossRank mother law D-XMOD-006."
     },
     {
       "from": "D-CORE-080",
@@ -2057,7 +2043,7 @@
       "to": "D-XMOD-003",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-083 shares flagship anchor Dao.Core.JointKernel.knowsAlwaysIsJointIff with CrossRank mother law D-XMOD-003."
+      "note": "D-CORE-083 shares flagship anchor Dao.Core.Kernel.JointKernel.knowsAlwaysIsJointIff with CrossRank mother law D-XMOD-003."
     },
     {
       "from": "D-CORE-084",
@@ -2071,7 +2057,7 @@
       "to": "D-XMOD-011",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-084 shares flagship anchor Dao.Core.NumberGenesis.sameUnitOfLocalOpLaws with CrossRank mother law D-XMOD-011."
+      "note": "D-CORE-084 shares flagship anchor Dao.Core.Number.NumberGenesis.sameUnitOfLocalOpLaws with CrossRank mother law D-XMOD-011."
     },
     {
       "from": "D-CORE-085",
@@ -2092,175 +2078,168 @@
       "to": "D-XMOD-011",
       "type": "instantiates",
       "evidence": "xmod_spine",
-      "note": "D-CORE-085 shares flagship anchor Dao.Core.ScaleObstructions.nonCancelGroupHomSplitsScale with CrossRank mother law D-XMOD-011."
+      "note": "D-CORE-085 shares flagship anchor Dao.Core.Number.ScaleObstructions.nonCancelGroupHomSplitsScale with CrossRank mother law D-XMOD-011."
     },
     {
       "from": "D-LRN-001",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Learning.AttentionAndICL, lifting D-LRN-001 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Learning.Neural.AttentionAndICL, lifting D-LRN-001 to D-ALN-035."
     },
     {
       "from": "D-LRN-001",
       "to": "D-LRN-012",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-001 co-resides and composes with D-LRN-012 in Dao.Learning.AttentionAndICL."
+      "note": "D-LRN-001 co-resides and composes with D-LRN-012 in Dao.Learning.Neural.AttentionAndICL."
     },
     {
       "from": "D-LRN-002",
       "to": "D-LRN-004",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Learning.CausalReadout imports Dao.Learning.CompressionBridge."
+      "note": "Dao.Learning.CausalReadout imports Dao.Learning.Neural.CompressionBridge."
     },
     {
       "from": "D-LRN-003",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Learning.CompressionAndGrokking, lifting D-LRN-003 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Learning.Neural.CompressionAndGrokking, lifting D-LRN-003 to D-ALN-035."
     },
     {
       "from": "D-LRN-003",
       "to": "D-LRN-020",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-003 co-resides and composes with D-LRN-020 in Dao.Learning.CompressionAndGrokking."
+      "note": "D-LRN-003 co-resides and composes with D-LRN-020 in Dao.Learning.Neural.CompressionAndGrokking."
     },
     {
       "from": "D-LRN-004",
       "to": "D-CORE-023",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.CausalCompression.minimalCausalQuotientUniversal] in Dao.Learning.CompressionBridge."
+      "note": "Lean @[refines Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal] in Dao.Learning.Neural.CompressionBridge."
     },
     {
       "from": "D-LRN-004",
       "to": "D-CORE-074",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff] in Dao.Learning.CompressionBridge."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff] in Dao.Learning.Neural.CompressionBridge."
     },
     {
       "from": "D-LRN-005",
       "to": "D-LRN-016",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-005 co-resides and composes with D-LRN-016 in Dao.Learning.MultiEigenvalueEoS."
+      "note": "D-LRN-005 co-resides and composes with D-LRN-016 in Dao.Learning.Neural.EoSHypocoerciveTube."
     },
     {
       "from": "D-LRN-007",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Learning.RelationalGenesis, lifting D-LRN-007 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Learning.Discrete.RelationalGenesis, lifting D-LRN-007 to D-ALN-035."
     },
     {
       "from": "D-LRN-007",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Learning.RelationalGenesis."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Learning.Discrete.RelationalGenesis."
     },
     {
       "from": "D-LRN-007",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.cyclicPairDissipativeInvariant] in Dao.Learning.RelationalGenesis."
+      "note": "Lean @[refines Dao.Core.Dissipation.OrderedScale.cyclicPairDissipativeInvariant] in Dao.Learning.Discrete.RelationalGenesis."
     },
     {
       "from": "D-LRN-007",
       "to": "D-CORE-035",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Composition.natPigeonholeBounded] in Dao.Learning.RelationalGenesis."
+      "note": "Lean @[refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded] in Dao.Learning.Discrete.RelationalGenesis."
     },
     {
       "from": "D-LRN-007",
       "to": "D-CORE-054",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Openness.claimsIncomplete] in Dao.Learning.RelationalGenesis."
-    },
-    {
-      "from": "D-LRN-008",
-      "to": "D-CORE-051",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Arithmetic.residualStackUniformFloor] in Dao.Learning.RelationalGenesis."
+      "note": "Lean @[refines Dao.Core.Kernel.Openness.claimsIncomplete] in Dao.Learning.Discrete.RelationalGenesis."
     },
     {
       "from": "D-LRN-009",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Learning.ResidualAndNorm, lifting D-LRN-009 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Learning.Neural.ResidualAndNorm, lifting D-LRN-009 to D-ALN-035."
     },
     {
       "from": "D-LRN-009",
       "to": "D-ANAL-017",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Dynamics.sphereNormInvariance] in Dao.Learning.ResidualAndNorm."
+      "note": "Lean @[refines Dao.Analysis.Dynamics.DescentAndInvariance.sphereNormInvariance] in Dao.Learning.Neural.ResidualAndNorm."
     },
     {
       "from": "D-LRN-010",
       "to": "D-ALN-035",
       "type": "lifts_to",
       "evidence": "lean_import",
-      "note": "Dao.Alignment.Mechanistic imports Dao.Learning.SuperpositionAndLoRA, lifting D-LRN-010 to D-ALN-035."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Learning.Neural.SuperpositionAndLoRA, lifting D-LRN-010 to D-ALN-035."
     },
     {
       "from": "D-LRN-010",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Learning.SuperpositionAndLoRA."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Learning.Neural.SuperpositionAndLoRA."
     },
     {
       "from": "D-LRN-011",
       "to": "D-LRN-004",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Learning.SurgicalReadout imports Dao.Learning.CompressionBridge."
+      "note": "Dao.Learning.SurgicalReadout imports Dao.Learning.Neural.CompressionBridge."
     },
     {
       "from": "D-LRN-012",
       "to": "D-ANAL-033",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Dynamics.dobrushinContraction] in Dao.Learning.AttentionAndICL."
+      "note": "Lean @[refines Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction] in Dao.Learning.Neural.AttentionAndICL."
     },
     {
       "from": "D-LRN-013",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Learning.AttentionAndICL."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Learning.Neural.AttentionAndICL."
     },
     {
       "from": "D-LRN-014",
       "to": "D-LRN-001",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-014 co-resides and composes with D-LRN-001 in Dao.Learning.AttentionAndICL."
+      "note": "D-LRN-014 co-resides and composes with D-LRN-001 in Dao.Learning.Neural.AttentionAndICL."
     },
     {
       "from": "D-LRN-015",
       "to": "D-LRN-005",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-015 co-resides and composes with D-LRN-005 in Dao.Learning.MultiEigenvalueEoS."
+      "note": "D-LRN-015 co-resides and composes with D-LRN-005 in Dao.Learning.Neural.EoSHypocoerciveTube."
     },
     {
       "from": "D-LRN-016",
       "to": "D-CORE-025",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Persistence.kernelIffCert] in Dao.Learning.MultiEigenvalueEoS."
+      "note": "Lean @[refines Dao.Core.Kernel.Fixpoint.kernelIffCert] in Dao.Learning.Neural.EoSHypocoerciveTube."
     },
     {
       "from": "D-LRN-016",
@@ -2272,16 +2251,16 @@
     {
       "from": "D-LRN-017",
       "to": "D-ANAL-034",
-      "type": "refines",
-      "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Dynamics.twoTimescaleDecouplingBound] in Dao.Learning.MultiEigenvalueEoS."
+      "type": "analogous_to",
+      "evidence": "lean_analogous",
+      "note": "Lean @[analogous_to Dao.Analysis.Dynamics.ContractionAndTracking.twoTimescaleDecouplingBound] in Dao.Learning.Neural.EoSHypocoerciveTube."
     },
     {
       "from": "D-LRN-018",
       "to": "D-ANAL-031",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Operational.welchFrameLowerBound] in Dao.Learning.SuperpositionAndLoRA."
+      "note": "Lean @[refines Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound] in Dao.Learning.Neural.SuperpositionAndLoRA."
     },
     {
       "from": "D-LRN-018",
@@ -2295,28 +2274,28 @@
       "to": "D-LRN-010",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-LRN-019 co-resides and composes with D-LRN-010 in Dao.Learning.SuperpositionAndLoRA."
+      "note": "D-LRN-019 co-resides and composes with D-LRN-010 in Dao.Learning.Neural.SuperpositionAndLoRA."
     },
     {
       "from": "D-LRN-020",
       "to": "D-CORE-014",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Core.Observation.agreeRefutesClosedCert] in Dao.Learning.CompressionAndGrokking."
+      "note": "Lean @[refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert] in Dao.Learning.Neural.CompressionAndGrokking."
     },
     {
       "from": "D-LRN-021",
       "to": "D-ANAL-026",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Probability.parityZeroLinearCorrelation] in Dao.Learning.CompressionAndGrokking."
+      "note": "Lean @[refines Dao.Analysis.Probability.Divergences.parityZeroLinearCorrelation] in Dao.Learning.Neural.CompressionAndGrokking."
     },
     {
       "from": "D-LRN-022",
       "to": "D-ANAL-033",
       "type": "refines",
       "evidence": "lean_refines",
-      "note": "Lean @[refines Dao.Analysis.Dynamics.metastableEscapeLowerBound] in Dao.Learning.CompressionAndGrokking."
+      "note": "Lean @[refines Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound] in Dao.Learning.Neural.CompressionAndGrokking."
     },
     {
       "from": "D-CORE-086",
@@ -2431,102 +2410,18 @@
       "note": "Phase-1 number-from-li mother law D-XMOD-011 extends into Phase-2 zero/initiality/arithmetic/fixpoint/counter-machine mother law D-XMOD-012."
     },
     {
-      "from": "D-CORE-001",
-      "to": "D-CORE-091",
+      "from": "D-ALN-042",
+      "to": "D-ANAL-028",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.Unfolding and re-exports Process, detProcess, stepRel, Enabled, Trace, Run, Reach, Invariant."
+      "note": "Dao.Alignment.Bridges.Mechanistic imports Dao.Analysis.Decision.SequentialDetection (attentionMixtureWald / reservedHarmSlotWeightOne)."
     },
     {
-      "from": "D-CORE-014",
-      "to": "D-CORE-091",
+      "from": "D-LRN-008",
+      "to": "D-CORE-051",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.Observation and re-exports Box, Closed, FiberSplit, ExactSummary, agreeRefutesClosedCert, closedIffProcessInvariant, readsOffIffFibers."
-    },
-    {
-      "from": "D-CORE-025",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.Persistence and re-exports Gfp, Lfp, Diamond, guardBoxOp, BestSound, ViabilityKernel, OrderedScale, RightCancellative, Interchange, and lfpBox theorems."
-    },
-    {
-      "from": "D-CORE-052",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.Boundaries and re-exports ParamIndep with delegator paramIndepWall."
-    },
-    {
-      "from": "D-CORE-016",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.FiniteLog and delegates PrefixSplit via restrictedSplitOfPrefixSplit."
-    },
-    {
-      "from": "D-CORE-018",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.JointKernel and delegates JointKernel equivalences via splitAtIffJointKernel and splitAtExactIffClosed."
-    },
-    {
-      "from": "D-CORE-046",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.ScaleUnit and re-exports HorizonAtlas, AtlasLocal, LocalSection, GlobalSection, PairwiseOverlapAgree, twistHolonomyRefutesGlobalSection."
-    },
-    {
-      "from": "D-CORE-091",
-      "to": "D-ALN-055",
-      "type": "lifts_to",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.Basis and pulls back five Rank-0/Rank-3 theorems plus six constructive independence witnesses."
-    },
-    {
-      "from": "D-CORE-044",
-      "to": "D-ALN-055",
-      "type": "lifts_to",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.MacroUnit and defines atlasStep := MacroUnit.FramedWeb with delegator macroAtlasGlue for macroUnitPullback."
-    },
-    {
-      "from": "D-CORE-028",
-      "to": "D-ALN-055",
-      "type": "lifts_to",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.LandedCatch for landedCatchPullback (admittedBodyIff and fisheryDeadline)."
-    },
-    {
-      "from": "D-CORE-036",
-      "to": "D-ALN-055",
-      "type": "lifts_to",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.Composition for snowCrabConcurrentPullback (ReservePool and positiveFloor)."
-    },
-    {
-      "from": "D-ALN-045",
-      "to": "D-ALN-055",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.CoAlignment for ConstitutionalBrakeState and constitutionalBrakeProcess in brakeReviewPullback."
-    },
-    {
-      "from": "D-ALN-015",
-      "to": "D-ALN-055",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.BrakeReview for belowQuorumStays in brakeReviewPullback."
-    },
-    {
-      "from": "D-ALN-037",
-      "to": "D-ALN-055",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Alignment.BasisPullbacks imports Dao.Alignment.RealHarmSplitBridge for ad1OverlapSplitW1 in ad1OverlapPullback."
+      "note": "Dao.Learning.Discrete.RelationalGenesis imports Dao.Core.Kernel.Arithmetic and hosts transplanted intLipResidualShiftFloor."
     }
   ]
 }

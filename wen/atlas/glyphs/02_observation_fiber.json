@@ -176,7 +176,7 @@
       ],
       "etymology_h0": "繁体「觀」，从见雚声（雚象双目大耳之鸟，敏于远视）；《说文》「谛视也」。读 `guān` 为仔细观照、观察；读 `guàn` 为高台楼观、道观与所呈之景观。",
       "unifying_core": "透过有界通道有意识地获取投影与分辨信息（`obs : S → O`）；区分施观动作（`guān`）与所建之观台/场所（`guàn`）。",
-      "atlas_position": "02_observation_fiber / 多音核心原语；对应 `wen-op-v0` 之 `观` (`OBSERVE`) 与 `Dao.Core.Observation` / `TimelyObservation`。",
+      "atlas_position": "02_observation_fiber / 多音核心原语；对应 `wen-op-v0` 之 `观` (`OBSERVE`) 与 `Dao.Core.Kernel.Observation` / `TimelyObservation`。",
       "senses": [
         {
           "id": "观@guān@H0",
@@ -231,7 +231,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "观测映射 / 观察通道（observation map `obs : S -> O`），支持 `Box`/`Closed` 与及时观照纠偏。",
-          "source_hint": "wen-op-v0 `观` / `Dao.Core.Observation`"
+          "source_hint": "wen-op-v0 `观` / `Dao.Core.Kernel.Observation`"
         },
         {
           "id": "观@guàn@H1",
@@ -535,7 +535,7 @@
           "stratum": "S1",
           "status": "collision_flagged",
           "gloss": "数学与逻辑之「闭合/闭集」（`Observation.Closed`：在观测纤维等价类或转移算子下不逸出）。",
-          "source_hint": "近现代拓扑/代数借译 closed；`Dao.Core.Observation.Closed`",
+          "source_hint": "近现代拓扑/代数借译 closed；`Dao.Core.Kernel.Observation.Closed`",
           "excludes": "高危碰撞：纤维闭合（不区分即同答/算子封闭）与先秦「封门失补黑箱」结构不同，严禁混译！"
         }
       ]
@@ -603,7 +603,7 @@
           "stratum": "S1",
           "status": "collision_flagged",
           "gloss": "数学商集、商结构与忠实因果商（`quotient` / `IsCausalQuotient`）。",
-          "source_hint": "近现代数学借译 quotient；`Dao.Core.CausalCompression`",
+          "source_hint": "近现代数学借译 quotient；`Dao.Core.Structure.CausalCompression`",
           "excludes": "高危碰撞：由西文 quotient 意译而来，虽有「除算得商」之桥，但与 H1 协商酌度及 H2 商贾截然不同。"
         }
       ]
@@ -669,7 +669,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "数据/记录读取、分段读法（reader / common reading / readout）。",
-          "source_hint": "近现代计算 / `Dao.Core.CommonReading` & `Completion`"
+          "source_hint": "近现代计算 / `Dao.Core.Kernel.CommonReading` & `Completion`"
         },
         {
           "id": "读@dú@H4#2",
@@ -1476,7 +1476,7 @@
       ],
       "etymology_h0": "异体「跡」「蹟」，从辵（或足）亦声；《说文》「步处也」。本义足履所留印痕。",
       "unifying_core": "已经发生之过程在载体或日志上留下的有限残留；同一段迹可能由多条不同后续命运共享。",
-      "atlas_position": "02_observation_fiber / carrier；核心桥梁：`Dao.Core.Unfolding.Trace`、`FiniteLog.PrefixSplit` 与「因迹辨路」之模世之界（验 ⊭）。",
+      "atlas_position": "02_observation_fiber / carrier；核心桥梁：`Dao.Core.Kernel.Unfolding.Trace`、`FiniteLog.PrefixSplit` 与「因迹辨路」之模世之界（验 ⊭）。",
       "senses": [
         {
           "id": "迹@jì@H0",
@@ -1529,7 +1529,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "执行迹、有限前缀日志（execution trace / finite log prefix）。",
-          "source_hint": "近现代形式方法 / `Dao.Core.Unfolding.Trace` & `FiniteLog`"
+          "source_hint": "近现代形式方法 / `Dao.Core.Kernel.Unfolding.Trace` & `FiniteLog`"
         }
       ]
     },
@@ -3681,7 +3681,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "向状态节点或账本执行写操作（write edge / register mutation in WriteGraph）。",
-          "source_hint": "近现代计算/Dao.Core.DynamicWriteGraph"
+          "source_hint": "近现代计算/Dao.Core.Structure.DynamicWriteGraph"
         }
       ]
     },
@@ -3746,7 +3746,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "固定投影下生成的报告或遥测输出（projected report / telemetry）；可遗漏未报写入。",
-          "source_hint": "近现代系统/Dao.Alignment.ProjectedReport",
+          "source_hint": "近现代系统/Dao.Alignment.Quantitative.ProjectedReport",
           "excludes": "报告可见不代表底层写史无覆写"
         }
       ]
@@ -4711,7 +4711,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "经气隙切面保留的正当外部透传（external passthrough / transparent flow）。",
-          "source_hint": "近现代安全/Dao.Core.Observation",
+          "source_hint": "近现代安全/Dao.Core.Kernel.Observation",
           "excludes": "区分正当外透(passthrough)与隐蔽越界泄漏"
         }
       ]
