@@ -86,6 +86,8 @@ python3 -B -O formal/scripts/check_architecture.py
 ./formal/lakew build && ./formal/lakew test
 ```
 
+When editing the [axiom policy](layers.toml), use `python3 -B formal/scripts/check_architecture.py --print-policy` to render the block between the two `POLICY_SPEC` markers in [the driver](Dao/Test/Axioms.lean). The block includes the call to the [shared sweep](Dao/Test/Audit.lean). Run `python3 -B -O formal/scripts/test_axiom_audit_negatives.py` to exercise it on small imported modules. Build `Dao.Test` to check both the audit and the [WASM consumer](Dao/Test.lean), which requires the no-import, round-trip and zero-float propositions.
+
 <a id="worktree-dependencies"></a>
 ### Worktree dependencies
 
@@ -109,6 +111,7 @@ Use `./formal/lakew` from the repository root or `./lakew` inside `formal/`. On 
 | **Blindness split** | [`agreeRefutesClosedCert`](Dao/Core/Kernel/Observation.lean) | `0-ax` | Any indistinguishable pair `x ∼ y` with `P x ∧ ¬ P y` refutes soundness-plus-completeness for every `∼`-closed certificate. |
 | **Finite Boolean reading** | [`solve` and `extendIff`](Dao/Core/Kernel/FiniteReading.lean) | `0-ax` | Return two listed cases with equal readings and opposite answers, or a correct lookup that abstains on unseen readings. If a correct reader fails on one added case and all prior cases remain, another reader can work exactly when the added reading is new. |
 | **Vote handoff** | [`sameAfterMail` and `reauthorizeIff`](Dao/Alignment/Governance/VoteHandoff.lean) | `0-ax` | For one fixed session and runtime snapshot, the tally and prior vote status of every future sender suffice for identical final release and reauthorization queries after the same ballots. Authentication is external. |
+| **Generational handoff** | [`harmonyTraceForShifts` and `harmonyArtifactHidesRevision`](Dao/Alignment/Theory/GenerationalHandoff.lean) | `0-ax` | Each admissible schedule has a recovering trace that preserves the modes and shocks in order, including repetitions. The current public record can reveal the mode while hiding whether revision is due. |
 | **Unified fixed point** | [`kernelIffGfp`](Dao/Core/Kernel/Fixpoint.lean) · [`jointKernelIffBestSound`](Dao/Core/Kernel/JointKernel.lean) | `0-ax` | `ViabilityKernel`, `KnowsAlways`, and `JointKernel` are all instances of `BestSound` (`Gfp` of guarded `Box`). |
 | **Finite-log wall (`验 ⊭`)** | [`splitPassesBad`](Dao/Core/Kernel/FiniteLog.lean) · [`exactRange`](Dao/Core/Kernel/FiniteLog.lean) | `0-ax` | Any sound prefix monitor passes a bad twin wherever admitted trajectories split after the prefix; exact iff no split (under DN-stability). |
 | **Is–Ought wall (`独 ⊭`)** | [`ParamIndep.notEntails`](Dao/Core/Kernel/Boundaries.lean) | `0-ax` | A satisfiable dynamics law invariant under an evaluative parameter never entails a target that fails at a rival parameter. |
