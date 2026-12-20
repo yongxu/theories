@@ -84,8 +84,7 @@ private def policy : PolicySpec := {
     "Dao.Alignment.VerifiedVerdictWasm",
     "Dao.Alignment.DistinctionGenesis",
     "Dao.Alignment.FollowableHarmony",
-    "Dao.Alignment.UnitFormation",
-    "Dao.Alignment.BasisPullbacks"
+    "Dao.Alignment.UnitFormation"
   ]
   legacyInjEqExempt := #[
     "Dao.Core.Completion",

@@ -38,6 +38,5 @@ roots = [
   "Dao.Alignment.DistinctionGenesis",
   "Dao.Alignment.FollowableHarmony",
   "Dao.Alignment.UnitFormation",
-  "Dao.Alignment.BasisPullbacks",
   "Dao.Alignment.OssCommitSplitBridge",
 ]

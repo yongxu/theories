@@ -440,6 +440,14 @@ theorem Novel.mono {F : Frame S A C} {reading reading' : C → Prop} {before : S
     {t : S} (sub : ∀ c, reading c → reading' c) : Novel F reading before t → Novel F reading' before t
   | ⟨c, read, real, fresh⟩ => ⟨c, sub c read, real, fresh⟩
 
+/-- Action-labelled `Enabled` separates `true` from `false` on a single-state process whose
+unlabeled `stepRel` holds unconditionally (`stepRel` erases action labels).
+Transplanted from retired `Dao.Alignment.BasisPullbacks.processGeneratorWitness`. -/
+theorem enabledNotDeterminedByStepRel :
+    let P : Process Unit Bool := ⟨fun _ a _ => a = true⟩
+    Enabled P () true ∧ ¬ Enabled P () false ∧ stepRel P () () :=
+  ⟨⟨(), rfl⟩, fun ⟨_, h⟩ => Bool.noConfusion h, ⟨true, rfl⟩⟩
+
 end Dynamics
 
 end Dao.Core.Unfolding

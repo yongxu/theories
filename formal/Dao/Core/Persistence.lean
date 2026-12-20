@@ -330,6 +330,39 @@ theorem ViabilityKernel.run {S : Type u} {A : Type v}
     (kept : ViabilityKernel P guard (r.state 0)) (n : Nat) : guard (r.state n) :=
   kept _ (Nat.zero_add n ▸ r.reach 0 n)
 
+/-- On a two-state `Bool` process (`false` loops, `true` steps to `false`), `Gfp` of the guarded
+box operator for `b = true` rejects `true`, while `Gfp` for `b = false` accepts `false`.
+Transplanted from retired `Dao.Alignment.BasisPullbacks.gfpGeneratorWitness`. -/
+theorem gfpRejectsStepOutState :
+    let P : Process Bool Unit := ⟨fun s _ t => t = false ∧ (s = false ∨ s = true)⟩
+    ¬ Gfp (guardBoxOp (stepRel P) (fun b => b = true)) true ∧
+    Gfp (guardBoxOp (stepRel P) (fun b => b = false)) false :=
+  ⟨fun h =>
+     have hSnd := bestSoundFor (stepRel ⟨fun s _ t => t = false ∧ (s = false ∨ s = true)⟩)
+       (fun b => b = true)
+     Bool.noConfusion (hSnd.2 false (hSnd.1 true h false ⟨(), rfl, Or.inr rfl⟩)),
+   ⟨fun b => b = false,
+    fun _ hx => ⟨hx, fun _ ⟨_, hEq, _⟩ => hEq⟩,
+    rfl⟩⟩
+
+/-- Constructive 2-step `Lfp` witness on `Nat` (`t < s`) at `1`, yielding both
+`¬ Gfp (Diamond (· > ·)) 1` and global non-recurrence (`#[]`, zero classical LEM).
+Transplanted from retired `Dao.Alignment.BasisPullbacks.lfpGeneratorWitness`. -/
+theorem natLtLfpNonrecurrentWitness :
+    let ltRel : Nat → Nat → Prop := fun s t => t < s
+    Lfp (Box ltRel) 1 ∧ ¬ Gfp (Diamond ltRel) 1 ∧
+    ¬ ∀ N, 1 ≤ N → ¬¬ ∃ t, N ≤ t ∧ ltRel N (t + 1) :=
+  let ltRel : Nat → Nat → Prop := fun s t => t < s
+  have hMono : MonotoneOp (Box ltRel) :=
+    fun _ _ hSub _ hBox y hy => hSub y (hBox y hy)
+  have hZero : Lfp (Box ltRel) 0 :=
+    lfpPrefixed hMono 0 fun y hy => absurd hy (Nat.not_lt_zero y)
+  have hOne : Lfp (Box ltRel) 1 :=
+    lfpPrefixed hMono 1 fun y hy => by
+      have hy0 : y = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hy)
+      exact hy0 ▸ hZero
+  ⟨hOne, lfpBoxNotGfpDiamond hOne, lfpBoxNonrecurrent (g := id) hOne⟩
+
 /-! ## 2. Ordered Scales & Discrete Dissipative Open Systems -/
 
 /-- Preordered additive scale (`0` axioms). -/
@@ -879,6 +912,42 @@ theorem natStretchBalance {X : Type v} {U : Type w} {Y : Type z}
     (Nat.le_of_eq (congrArg (D.storage (x (S + n)) + ·) hSumOut.symm))
     (Nat.le_trans (D.stretchPairedLe natOrderedScaleInterchange x u hRun n S)
       (Nat.le_of_eq (congrArg (D.storage (x S) + ·) hSumIn)))
+
+/-- A non-cancellative `OrderedScale` on `Bool` (`add := or`, `le := fun a b => a = false ∨ b = true`).
+Transplanted from retired `Dao.Alignment.BasisPullbacks.boolOrScale`. -/
+def boolOrScale : OrderedScale Bool where
+  zero := false
+  add := Bool.or
+  le := fun a b => a = false ∨ b = true
+  leRefl := fun b => match b with | false => Or.inl rfl | true => Or.inr rfl
+  leTrans := fun {a b c} h1 h2 => match a, b, c, h1, h2 with
+    | false, _, _, _, _ => Or.inl rfl
+    | _, _, true, _, _ => Or.inr rfl
+    | true, false, false, Or.inl h, _ => Bool.noConfusion h
+    | true, true, false, _, Or.inl h => Bool.noConfusion h
+  zeroAdd := fun b => match b with | false => rfl | true => rfl
+  addZero := fun b => match b with | false => rfl | true => rfl
+  addLeAdd := fun {a b c d} h1 h2 =>
+    match a, b, c, d, h1, h2 with
+    | false, _, false, _, _, _ => Or.inl rfl
+    | _, true, _, false, _, _ => Or.inr rfl
+    | _, true, _, true, _, _ => Or.inr rfl
+    | _, false, _, true, _, _ => Or.inr rfl
+    | true, false, _, _, Or.inl h, _ => Bool.noConfusion h
+    | _, _, true, false, _, Or.inl h => Bool.noConfusion h
+
+/-- Separates right-cancellative `natOrderedScale` from non-cancellative `boolOrScale`
+(`true ∨ true ≤ false ∨ true` yet `¬ (true ≤ false)`).
+Transplanted from retired `Dao.Alignment.BasisPullbacks.orderedScaleGeneratorWitness`. -/
+theorem boolOrScaleNotRightCancellative :
+    RightCancellative natOrderedScale ∧ ¬ RightCancellative boolOrScale :=
+  ⟨natOrderedScaleRightCancellative,
+   fun hCanc =>
+     have hLe : boolOrScale.le (boolOrScale.add true true) (boolOrScale.add false true) :=
+       Or.inr rfl
+     match (show boolOrScale.le true false from hCanc (a := true) (b := false) (c := true) hLe) with
+     | Or.inl h => Bool.noConfusion h
+     | Or.inr h => Bool.noConfusion h⟩
 
 /-! ## 3. Deadlines & Point of No Return -/
 

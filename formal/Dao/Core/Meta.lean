@@ -6,9 +6,11 @@ import Lean
 Compile-time attribute infrastructure for tagging pillar obstructions/constructions (`P1`–`P4`)
 and refinement links across `Dao.Core.*`.
 
-Usage rule: theory modules importing `Dao.Core.Meta` use `@[pillar ...]` and `@[refines ...]`
-attributes only; zero `def` or `theorem` in other `Dao.Core.*` modules may reference `Dao.Core.Meta`
-constants. `Dao.Core` and `Dao.Test.Axioms` invoke `formatPillarIndex` only via `#eval` / `run_cmd`.
+Usage rule: theory modules importing `Dao.Core.Meta` use `@[pillar ...]`, `@[refines ...]`, and
+`@[analogous_to ...]` attributes only; zero `def` or `theorem` in other `Dao.Core.*` modules may
+reference `Dao.Core.Meta` constants. `Dao.Test.Axioms` invokes the index/audit checks via `run_cmd`.
+`@[refines]` requires a direct or transitive proof-term dependency on the target declaration;
+`@[analogous_to]` records structural/conceptual analogies without claiming proof-term refinement.
 -/
 
 namespace Dao.Core.Meta
@@ -36,6 +38,12 @@ structure PillarEntry where
 
 /-- Metadata entry recorded by `@[refines ...]`. -/
 structure RefinesEntry where
+  declName : Lean.Name
+  targetName : Lean.Name
+  deriving Inhabited, BEq, DecidableEq
+
+/-- Metadata entry recorded by `@[analogous_to ...]` (non-proof conceptual/structural analogy). -/
+structure AnalogousEntry where
   declName : Lean.Name
   targetName : Lean.Name
   deriving Inhabited, BEq, DecidableEq
@@ -68,6 +76,7 @@ private def parsePillarRole (stx : Lean.Ident) : Lean.AttrM PillarRole :=
 
 syntax (name := pillar) "pillar" ppSpace ident ppSpace ident : attr
 syntax (name := refines) "refines" ppSpace ident : attr
+syntax (name := analogous_to) "analogous_to" ppSpace ident : attr
 
 /-- Attribute tagging flagship theorems with their pillar (`P1`–`P4`) and role. -/
 initialize pillarAttr : Lean.ParametricAttribute PillarEntry ←
@@ -83,17 +92,30 @@ initialize pillarAttr : Lean.ParametricAttribute PillarEntry ←
       | _ => throwError "invalid @[pillar] attribute syntax; expected @[pillar P1..P4 obstruction|construction]"
   }
 
-/-- Attribute recording that a constructive theorem refines a referenced theorem. -/
+/-- Attribute recording that a constructive theorem refines a referenced theorem (proof-backed). -/
 initialize refinesAttr : Lean.ParametricAttribute RefinesEntry ←
   Lean.registerParametricAttribute {
     name := `refines
-    descr := "Record that a declaration refines a target theorem."
+    descr := "Record that a declaration refines a target theorem (proof-term backed)."
     getParam := fun declName stx => do
       match stx with
       | `(attr| refines $target:ident) =>
         let targetName ← Lean.Elab.realizeGlobalConstNoOverloadWithInfo target
         return { declName, targetName }
       | _ => throwError "invalid @[refines] attribute syntax; expected @[refines <ident>]"
+  }
+
+/-- Attribute recording a conceptual/structural analogy without claiming proof-term refinement. -/
+initialize analogousAttr : Lean.ParametricAttribute AnalogousEntry ←
+  Lean.registerParametricAttribute {
+    name := `analogous_to
+    descr := "Record a structural/conceptual analogy to a target theorem (no proof-term dependency required)."
+    getParam := fun declName stx => do
+      match stx with
+      | `(attr| analogous_to $target:ident) =>
+        let targetName ← Lean.Elab.realizeGlobalConstNoOverloadWithInfo target
+        return { declName, targetName }
+      | _ => throwError "invalid @[analogous_to] attribute syntax; expected @[analogous_to <ident>]"
   }
 
 private def collectParamEntries {α : Type} [Inhabited α]
@@ -115,16 +137,35 @@ private def refinesEntryLt (a b : RefinesEntry) : Bool :=
   else
     a.declName.toString < b.declName.toString
 
-/-- Deterministically formatted index of all `[pillar]` and `[refines]` entries in the environment. -/
+private def analogousEntryLt (a b : AnalogousEntry) : Bool :=
+  if a.declName.toString == b.declName.toString then
+    a.targetName.toString < b.targetName.toString
+  else
+    a.declName.toString < b.declName.toString
+
+/-- Deterministically formatted index of all `[pillar]`, `[refines]`, and `[analogous_to]` entries. -/
 def formatPillarIndex : Lean.CoreM String := do
   let env ← Lean.getEnv
   let pillars := (collectParamEntries pillarAttr env).qsort pillarEntryLt
   let refines := (collectParamEntries refinesAttr env).qsort refinesEntryLt
+  let analogous := (collectParamEntries analogousAttr env).qsort analogousEntryLt
   let mut lines : List String := ["[pillar]"]
   for entry in pillars do
     lines := lines ++ [s!"{pillarIdLabel entry.pillar} {pillarRoleLabel entry.role} {entry.declName}"]
   lines := lines ++ ["[refines]"]
   for entry in refines do
+    lines := lines ++ [s!"{entry.declName} -> {entry.targetName}"]
+  lines := lines ++ ["[analogous_to]"]
+  for entry in analogous do
+    lines := lines ++ [s!"{entry.declName} -> {entry.targetName}"]
+  return String.intercalate "\n" lines
+
+/-- Deterministically formatted index of `[analogous_to]` entries only. -/
+def formatAnalogousIndex : Lean.CoreM String := do
+  let env ← Lean.getEnv
+  let analogous := (collectParamEntries analogousAttr env).qsort analogousEntryLt
+  let mut lines : List String := ["[analogous_to]"]
+  for entry in analogous do
     lines := lines ++ [s!"{entry.declName} -> {entry.targetName}"]
   return String.intercalate "\n" lines
 

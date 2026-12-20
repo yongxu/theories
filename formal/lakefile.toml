@@ -60,7 +60,6 @@ globs = [
   "Dao.Alignment.VerifiedVerdictWasmCuts",
   "Dao.Alignment.VerifiedVerdictWasm",
   "Dao.Alignment.UnitFormation",
-  "Dao.Alignment.BasisPullbacks",
 ]
 
 [[lean_lib]]

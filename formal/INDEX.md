@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `127`
-- Axiom tiers: `62` strict `#[]`, `23` legacy `.injEq` exempt, `37` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `125`
+- Axiom tiers: `60` strict `#[]`, `23` legacy `.injEq` exempt, `37` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `17` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `28`
 
@@ -28,7 +28,6 @@
 | [`Dao.Core.AdaptiveSerialSync`](Dao/Core/AdaptiveSerialSync.lean) | R0 Core | (flat) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Arithmetic`](Dao/Core/Arithmetic.lean) | R0 Core | (flat) | 0-ax legacy `.injEq` | — | spine | `bridge-pinned` |
 | [`Dao.Core.AttentionAndCompression`](Dao/Core/AttentionAndCompression.lean) | R0 Core | (flat) | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
-| [`Dao.Core.Basis`](Dao/Core/Basis.lean) | R0 Core | (flat) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Boundaries`](Dao/Core/Boundaries.lean) | R0 Core | (flat) | 0-ax strict `#[]` | 2× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.CausalCompression`](Dao/Core/CausalCompression.lean) | R0 Core | (flat) | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.CausalPosetAndFeedback`](Dao/Core/CausalPosetAndFeedback.lean) | R0 Core | (flat) | 0-ax strict `#[]` | — | spine | — |
@@ -115,7 +114,6 @@
 | [`Dao.Learning.SuperpositionAndLoRA`](Dao/Learning/SuperpositionAndLoRA.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.SurgicalReadout`](Dao/Learning/SurgicalReadout.lean) | R2 Domains | (flat) | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
-| [`Dao.Alignment.BasisPullbacks`](Dao/Alignment/BasisPullbacks.lean) | R3 Systemic | (flat) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.BrakeReview`](Dao/Alignment/BrakeReview.lean) | R3 Systemic | (flat) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.CoAlignment`](Dao/Alignment/CoAlignment.lean) | R3 Systemic | (flat) | 0-ax legacy `.injEq` | — | spine | `pilot-v2 frozen` |
 | [`Dao.Alignment.CoGovernance`](Dao/Alignment/CoGovernance.lean) | R3 Systemic | (flat) | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | — |
