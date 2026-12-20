@@ -2347,7 +2347,7 @@ mod host_anchor_tests {
             "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle"
         ));
         assert!(admits("Wen4TraceSoundness", "Wen4TraceSoundness.runGlyphSeqAppend"));
-        assert!(admits("Dao.Core.Kernel.Fixpoint", "Dao.Core.Dissipation.OrderedScale.OrderedScale.le"));
+        assert!(admits("Dao.Core.Dissipation.OrderedScale", "Dao.Core.Dissipation.OrderedScale.OrderedScale.le"));
 
         for (module, theorem) in [
             ("", ""),

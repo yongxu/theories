@@ -6680,12 +6680,12 @@ fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str
             "mathlib_classical_standard",
         ),
         "多布鲁欣收缩" => (
-            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.ContractionAndTracking",
             "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
             "mathlib_classical_standard",
         ),
         "离散格朗沃尔" => (
-            "Dao.Analysis.Dynamics.DescentAndInvariance",
+            "Dao.Analysis.Dynamics.ContractionAndTracking",
             "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
             "mathlib_classical_standard",
         ),
