@@ -1,76 +1,51 @@
-# Dao Formal Spine (`formal/`)
+# Dao in Lean
 
-> **Start here for the Lean 4 codebase.** For the conceptual 7-chapter mathematical walkthrough, see [`../docs/KERNEL.md`](../docs/KERNEL.md) ([`中文`](../docs/KERNEL.zh.md)). For the **auto-generated, complete module inventory** (every file, rank, axiom tier, declaration contract, and pin tag), see **[`INDEX.md`](INDEX.md)** (generated from [`layers.toml`](layers.toml) — never hand-counted in prose).
+Can a parent with a stroller get in? The west door is open and the ramp is clear. Then the parent points out a high sill. Both signals still say yes. Can any sign using only those signals answer correctly in both situations?
 
-## 1. Sixty-Second Architecture Map (4 Ranks · 19 Sub-Namespaces)
+[Try the editable example](../docs/design/REASON-IN-USE.zh.md#try) · [Mathematical guide](../docs/KERNEL.md) ([中文](../docs/KERNEL.zh.md)) · [Generated module index](INDEX.md) · [Alignment claims](../docs/LOOP.md) · [Empirical record](../empirical/TESTS.md)
 
-The formal spine is a strict acyclic 4-rank hierarchy enforced by [`layers.toml`](layers.toml) and [`scripts/check_architecture.py`](scripts/check_architecture.py). Every zero-axiom module compiles strictly against Lean `Init` with zero `Mathlib` imports and **zero `.injEq` exemptions**, verified independently by `formal/core-isolated` and [`Dao.Test.Axioms`](Dao/Test/Axioms.lean).
+## 1. Try one import
 
-```text
-formal/Dao/   (Complete auto-generated inventory → formal/INDEX.md)
-│
-├── Rank 0 · Core/                  [0-axiom · Init-only · formal/core-isolated]
-│   ├── Kernel/        ★ MINIMAL GENERATING KERNEL (Start Here!)
-│   │                    Unfolding → Observation → Fixpoint (BestSound/Gfp/Lfp) → JointKernel → Unit
-│   │                    + Boundaries & FiniteLog (验 ⊭, 独 ⊭), Continuation, Guarantee,
-│   │                      Handoff, CommonReading, FiniteReading, Openness, Arithmetic
-│   ├── Dissipation/     OrderedScale, Deadlines, QuasiMetric, MarginTransfer, ReservePool,
-│   │                    StorageEscape, TimeEnvelope
-│   ├── Structure/       OrderAndCycles, HorizonAtlas, CoveringAndGluing, CoupledWeb, ZiOperator,
-│   │                    MacroUnit, SurgicalIntervention, CausalCompression, CausalPoset,
-│   │                    DynamicWriteGraph, GroupFactorization, HeytingCoproduct, SelfReferenceBoundary
-│   ├── Communication/   ProbeCycle, LocalDependence, LocalRegeneration, RepairEvidence, Completion,
-│   │                    SerialStream, NondetSerialSync, AdaptiveSerialSync, CrossModelTransfer,
-│   │                    CrossModelResourceControl, OperatorGenesis
-│   ├── Models/          [Extension] LandedCatch, LivingUnit, LosableUnit, Witnesses
-│   ├── Number/          [Extension] NumberGenesis → ScaleObstructions → ZeroBoundary → StockInitiality
-│   │                    → NumberArithmetic → ModalFixpoint → CounterMachine
-│   ├── WenSemantics/    [Extension] SituationOperator, FocusCombinators, RehearsalAndMing, DifferentialRing
-│   ├── Extensions/      [Extension] AdaptiveHorizons, AttentionAndCompression, CompoundDynamics,
-│   │                    ImpermanentBecoming, IntersubjectiveField
-│   └── Meta.lean        [Meta tooling · std 3-ax] Pillar retrieval attributes & reflection
-│
-├── Rank 1 · Analysis/              [Mathlib 3-axiom · Strictly Domain-Free]
-│   ├── Geometry/        BaseNorm, EuclideanProjection, WillemsDissipative, QuantumExactSlice
-│   ├── Probability/     Divergences (TV = baseDist, KL/DV, mixture-KL), RationalStochastic, RationalInterval
-│   ├── Dynamics/        ContractionAndTracking, DescentAndInvariance, Envelopes, MetastabilityAndFlux
-│   ├── Quotients/       QuantitativeLift, DeterministicQuotientBridge, AdaptiveQuotientRollout, ProbAdaptiveSync
-│   └── Decision/        Blackwell, ActionValue, ProbeControl, ReadBudget, BeliefSynthesis,
-│                        GameEquilibrium, SequentialDetection (Ville, Wald–Chernoff, mixture-Wald)
-│
-├── Rank 2 · Learning/              [Neural & Discrete Learning Dynamics]
-│   ├── Discrete/        (0-ax) RelationalGenesis
-│   └── Neural/          (Mathlib 3-ax) ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA,
-│                        CompressionAndGrokking, CompressionBridge, EoSConeProjection, EoSHypocoerciveTube
-│
-├── Rank 3 · Alignment/             [Alignment Theory, Governance, Verified Runtime & Evidence]
-│   ├── Theory/          (0-ax) CoAlignment, BrakeReview, CompatCore, VortexAndRepair, CompatBoundary,
-│   │                    DecentralizedCompat, DecentralizedCellWitnesses, TimelyObservation,
-│   │                    CompoundingLockIn, EndogenousLockIn, MultiAgentCoSelection, MultiSeasonRegen,
-│   │                    DistinctionGenesis, GenerationalHandoff, GuardedScalar, StockUnitBridge, UnitFormation
-│   ├── Governance/      (0-ax) GovState, GovRegistry, GovInvariants, GovFairness, GovV5Contract, GovExec, VoteHandoff
-│   ├── Runtime/         (0-ax) AuditGuard, GatedRuntime, BitArithmetic, VerdictKernel, WasmAst, WasmCodec,
-│   │                    WasmSemantics, VerdictWasmScalars, VerdictWasmCuts, VerdictWasmModule, ExtractorRefinement
-│   ├── Evidence/        (0-ax) Frozen empirical split bridges (TR2SplitBridge, RealHarmSplitBridge)
-│   ├── Quantitative/    (Mathlib 3-ax) CoGovernance, ReflectiveAgency, ProjectedReport
-│   └── Bridges/         (Mathlib 3-ax) Mechanistic (SOLE 1-way bridge allowed to import Dao.Learning.*)
-│
-├── Quarantined (Tier 3)            [Isolated in DaoQuarantined · Excluded from Dao.Alignment barrel]
-│   └── Dao.Alignment.OssCommitSplitBridge  (preserved path-stable for FREEZE-SPEC audit honesty)
-│
-└── Test/ & Tools/                  Dao.Test.Axioms (auto-discovered sweep + declaration contracts)
-                                    Dao.Tools.PhiExport (declaration/binder CLI exporter)
+Save this block as `DoorReader.lean` outside the checkout. From the repository root, run `./formal/lakew build Dao.Core.Kernel.FiniteReading` and then `./formal/lakew env lean /path/to/DoorReader.lean`.
+
+```lean
+import Dao.Core.Kernel.FiniteReading
+
+open Dao.Core.Kernel.FiniteReading (solve)
+abbrev Signals := Bool × Bool  -- west door open, ramp available
+abbrev Case := Signals × Bool  -- signals, can enter with a stroller
+
+def ask (rows : List Case) (now : Signals) : (Case × Case) ⊕ Option Bool :=
+  match solve rows Prod.fst Prod.snd with
+  | .rule read _ _ => .inr (read now)
+  | .split a b _ _ _ => .inl (a.val, b.val)
+
+def clear : Case := ((true, true), true)
+def blocked : Case := ((true, true), false)
+def known := [clear, ((false, true), false), ((true, false), false)]
+
+#guard ask known (true, true) == .inr (some true)
+#guard ask known (false, true) == .inr (some false)
+#guard ask known (false, false) == .inr none
+#guard ask (blocked :: known) (true, true) == .inl (clear, blocked)
 ```
 
-### Choose Your Path
+The first three checks use one lookup table. The third gets no answer because that combination never appeared. The fourth adds the high sill case. The old lookup still answers yes. Now the two listed cases rule out **every** lookup using only these signals.
 
-| Goal | Start Here |
-|---|---|
-| Grasp the generating mathematics in 5 minutes | [`../docs/KERNEL.md`](../docs/KERNEL.md) ([`中文`](../docs/KERNEL.zh.md)) → [`Dao.Core.Kernel`](Dao/Core/Kernel/Unit.lean) |
-| Inspect every module, axiom tier & contract | [`INDEX.md`](INDEX.md) (machine-generated) + [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) |
-| Audit Alignment claims, receipts & honest defeats | [`../docs/LOOP.md`](../docs/LOOP.md) → [`../empirical/TESTS.md`](../empirical/TESTS.md) → [`Dao.Alignment`](Dao/Alignment.lean) |
-| Verify the zero-import WASM32 verdict emitter | [`../mirror/README.md`](../mirror/README.md) → [`VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) |
-| Check archived Lean libraries & red cards | [`../history/README.md`](../history/README.md) (`python3 -B -O history/query.py --red-cards`) |
+[`solve`](Dao/Core/Kernel/FiniteReading.lean) also returns the proof fields elided by `_` above. Both witnesses belong to the supplied list. A reader is correct on every listed row and abstains on unseen records. The [Wen consumer](../wen/proofs/ReadingFromWen.lean) turns the conflict into a proof that even a proposition-valued reader would fail. Try changing one signal of `blocked` to make the last check fail.
+
+### Choose your path
+
+| Rank | What you want to do | Where to start |
+|---|---|---|
+| 0 · [Core](Dao/Core.lean) | Describe a process, distinguish observations, preserve a guard | [Unfolding](Dao/Core/Kernel/Unfolding.lean) → [Observation](Dao/Core/Kernel/Observation.lean) → [Fixpoint](Dao/Core/Kernel/Fixpoint.lean) → [JointKernel](Dao/Core/Kernel/JointKernel.lean) → [Unit](Dao/Core/Kernel/Unit.lean) |
+| 1 · [Analysis](Dao/Analysis.lean) | Quantify loss or find a policy under partial observation | [Divergences](Dao/Analysis/Probability/Divergences.lean) · [Belief synthesis](Dao/Analysis/Decision/BeliefSynthesis.lean) |
+| 2 · [Learning](Dao/Learning.lean) | Ask how a distinction forms and where a representation fails | [Relational genesis](Dao/Learning/Discrete/RelationalGenesis.lean) · [Compression](Dao/Learning/Neural/CompressionAndGrokking.lean) |
+| 3 · [Alignment](Dao/Alignment.lean) | Ask who can still act and what a successor must know | [Voting](Dao/Alignment/Governance/VoteHandoff.lean) · [Generational handoff](Dao/Alignment/Theory/GenerationalHandoff.lean) · [Runtime checks](Dao/Alignment/Runtime/AuditGuard.lean) |
+
+[The index](INDEX.md) lists the modules, their axiom tiers, pinned evidence and declaration contracts. [The architecture checker](scripts/check_architecture.py) checks dependencies against [the policy](layers.toml). [The isolated build](core-isolated/lakefile.toml) checks that the designated modules build without Mathlib. [The axiom audit](Dao/Test/Axioms.lean) separately requires an empty axiom set for each declaration in the strict modules, including generated `.injEq` declarations.
+
+To trace a program verdict back to Lean, start with [Mirror](../mirror/README.md) and the [WASM module](Dao/Alignment/Runtime/VerdictWasmModule.lean). To look up an older proof or retraction, use [history](../history/README.md) and `python3 -B -O history/query.py --red-cards`.
 
 ---
 
@@ -104,6 +79,8 @@ Use `./formal/lakew` from the repository root or `./lakew` inside `formal/`. On 
 ## 4. Which guarantee do you need?
 
 Use `P1`–`P4` to find related results. Follow the links for the full hypotheses. Import the module you use directly. For example, [`Completion`](Dao/Core/Communication/Completion.lean) now depends only on the pool model. Clients of [`MacroUnit`](Dao/Core/Structure/MacroUnit.lean) should import it explicitly.
+
+[`FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) now defines `streamPrefix T x` without importing the deadline model. For `tracePrefix x T`, import [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) directly. Both expressions reduce to the same list. If you use [`OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean), import that module directly as well.
 
 | Theme | Symbol & Module | Axiom tier | What the theorem gives you |
 |---|---|---|---|

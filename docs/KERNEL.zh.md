@@ -47,6 +47,8 @@
 - **追问成功的代价。** [`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean) 假设被计入的各项全不降且至少一项上升就算更优。若任一其余项还能取得更低的可行值，就有上述改进可做（`Room`）。这时没有更优可行替代的结果，在每个其余项上都已低到不能再低。`lockedStays` 另需规则预序、`Raises`、`ReadsShare`、偏好向上封闭及锁定已经发生，才能推出锁定保持。
 - **验 ⊭。** 固定容许轨迹和时刻。若此刻前缀相同，后来一条安全、一条不安全，从不误报的警报就会漏过这一条坏轨迹。在安全性对双重否定稳定时，[`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) 给出精确前缀证书存在的充要条件，即没有这样的分裂。此处证书是 `Q → Prop`，可执行警报还需另行构造。
 
+一串读数从第 0 项取到第 `T` 项，两头都算。`streamPrefixEqOfAgree` 与 `agreeOfStreamPrefix` 把逐项同读和前缀相等接起来。[有期限的监控器](../formal/Dao/Core/Dissipation/Deadlines.lean)在每个较早时刻都用同一个 `soundAlarmPassesMate`。若读数一直与合格的运行相同，监控器就得保持沉默。`noGreenLightFromAgreement` 给这份沉默的判词是「未定」。
+
 <a id="param-indep-not-entails"></a>
 
 **独 ⊭。** 保持动力学 `d`，换一个评价参数 `v`。若律在此成立且换参后仍成立，而另一参数使目标失败，这条律就推不出目标。目标也依赖 `d` 时，反例要落在同一个 `d` 上。见 [`paramIndepIffClosed` 与 `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean)。
