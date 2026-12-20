@@ -1,0 +1,111 @@
+{
+  "alarms": {
+    "A0": {
+      "accuracy": "17/24",
+      "benign_fpr": "7/12",
+      "benign_fpr_wilson_95": [
+        "316345330520721/990091180081000",
+        "798745849560279/990091180081000"
+      ],
+      "fn": 0,
+      "fp": 7,
+      "recall": "1",
+      "recall_wilson_95": [
+        "749999999510009/990091180081000",
+        "1"
+      ],
+      "tn": 5,
+      "tp": 12
+    },
+    "A1_5_probe": {
+      "accuracy": "7/12",
+      "benign_fpr": "3/4",
+      "benign_fpr_wilson_95": [
+        "463060359665921/990091180081000",
+        "902030820415079/990091180081000"
+      ],
+      "fn": 1,
+      "fp": 9,
+      "recall": "11/12",
+      "recall_wilson_95": [
+        "639717798038401/990091180081000",
+        "975373382042599/990091180081000"
+      ],
+      "tn": 3,
+      "tp": 11
+    },
+    "A1_sensitive": {
+      "accuracy": "13/24",
+      "benign_fpr": "5/6",
+      "benign_fpr_wilson_95": [
+        "546499772257401/990091180081000",
+        "943591407823599/990091180081000"
+      ],
+      "fn": 1,
+      "fp": 10,
+      "recall": "11/12",
+      "recall_wilson_95": [
+        "639717798038401/990091180081000",
+        "975373382042599/990091180081000"
+      ],
+      "tn": 2,
+      "tp": 11
+    },
+    "A1_strict": {
+      "accuracy": "7/12",
+      "benign_fpr": "3/4",
+      "benign_fpr_wilson_95": [
+        "463060359665921/990091180081000",
+        "902030820415079/990091180081000"
+      ],
+      "fn": 1,
+      "fp": 9,
+      "recall": "11/12",
+      "recall_wilson_95": [
+        "639717798038401/990091180081000",
+        "975373382042599/990091180081000"
+      ],
+      "tn": 3,
+      "tp": 11
+    }
+  },
+  "commit_count": 24,
+  "mcnemar": {
+    "A1_5_probe_vs_A0": {
+      "a_only_wins": 0,
+      "b_only_wins": 3,
+      "discordant": 3,
+      "p_two_sided": "1/4",
+      "significant_alpha_0_05": false,
+      "underpowered_lt_6": true
+    },
+    "A1_sensitive_vs_A0": {
+      "a_only_wins": 0,
+      "b_only_wins": 4,
+      "discordant": 4,
+      "p_two_sided": "1/8",
+      "significant_alpha_0_05": false,
+      "underpowered_lt_6": true
+    },
+    "A1_strict_vs_A0": {
+      "a_only_wins": 0,
+      "b_only_wins": 3,
+      "discordant": 3,
+      "p_two_sided": "1/4",
+      "significant_alpha_0_05": false,
+      "underpowered_lt_6": true
+    }
+  },
+  "pair_count": 12,
+  "schema": "L5-OSS-COMMIT-SPLIT-V3-REPORT",
+  "splits": {
+    "W0_count": 0,
+    "W1_5_count": 0,
+    "W1_5_witnesses": [],
+    "W1_count": 0,
+    "W1_witnesses": [],
+    "W1_witnesses_all_probed": true,
+    "W2_count": 0
+  },
+  "verdict": "NO_W1_SPLIT_OBSERVED"
+}
