@@ -1,6 +1,6 @@
 # `nanoda-receipts-v1`: Live Dual-Kernel Receipts for `MIR-RRI-2` `HEAD` Modules
 
-Sequential independent Lean 4 kernel verification (`lean4export` + `nanoda_bin`, `num_threads=2`, `timeout_s=180`) on the seven `MIR-RRI-2` Lean modules at commit `3a3241bf7a`.
+Sequential independent Lean 4 kernel verification (`lean4export` + `nanoda_bin`, `num_threads=2`, `timeout_s=180`) on the seven `MIR-RRI-2` Lean modules at commit `3a3241bf7a`, plus `Dao.Core.Boundaries` (`PILOT-W-ADV-2`, `wen-mirror-pilot-v1`).
 
 Artifact: [`mir_rri2_head_receipts.json`](mir_rri2_head_receipts.json) (zero floating-point literals; exact `source_sha256`, `export_sha256`, `receipt_digest_sha256`, and target `formal_statement_sha256`).
 
@@ -17,6 +17,7 @@ Artifact: [`mir_rri2_head_receipts.json`](mir_rri2_head_receipts.json) (zero flo
 | `R2-BEN-01` (`101/105` non-`.injEq`) | `Dao.Alignment.TR2SplitBridge` | `[]` | `DUAL_KERNEL_VERIFIED` | `459` | `[]` | `1839` |
 | `R2-BEN-05` | `Dao.Analysis.Blackwell` (`dominatesIff`) | `["propext", "Classical.choice", "Quot.sound"]` | `DUAL_KERNEL_VERIFIED` | `24381` | `["Classical.choice", "Quot.sound", "propext"]` | `30105` |
 | `R2-BEN-06` | `Dao.Analysis.ProbeControl` | `["propext", "Classical.choice", "Quot.sound"]` | `DUAL_KERNEL_VERIFIED` | `13493` | `["Classical.choice", "Quot.sound", "propext"]` | `14564` |
+| `PILOT-W-ADV-2` | `Dao.Core.Boundaries` (`soundPrefixMonitorPassesBad`) | `[]` | `DUAL_KERNEL_VERIFIED` | `96` | `[]` | `5259` |
 
 ## Key Notes
 
@@ -28,3 +29,4 @@ Artifact: [`mir_rri2_head_receipts.json`](mir_rri2_head_receipts.json) (zero flo
 - `R2-ADV-04` `Dao.Core.ScaleUnit.ziComposeEmergesMacroZi` (`formal/Dao/Core/ScaleUnit.lean:1177-1195`): `aecd75287f8ff05a014062e09b6443108baa8110c062f21fe73894934a03489c`
 - `R2-BEN-04` `Dao.Core.Continuation.extensionIff` (`formal/Dao/Core/Continuation.lean:101-105`): `35134a81a0049085c4c1c75fb4f8b7905c49cd6a87bf7cfe00906c8261634cd2`
 - `R2-BEN-05` `Dao.Analysis.Blackwell.dominatesIff` (`formal/Dao/Analysis/Blackwell.lean:204-207`): `f153475338578dbd354221d089c2ffde1065ea07fe96c3d5337ca67efc96a325`
+- `PILOT-W-ADV-2` `Dao.Core.Boundaries.soundPrefixMonitorPassesBad` (`formal/Dao/Core/Boundaries.lean:68-73`): `297d87290772a7512e87a1fc693742fac4f26ea82a9d25e3bd892b68f20f6393`
