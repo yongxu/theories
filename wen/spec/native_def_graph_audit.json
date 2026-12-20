@@ -785,7 +785,7 @@
       "Dao.Core",
       "Dao.Learning"
     ],
-    "internal_edges_count": 684,
+    "internal_edges_count": 683,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -829,8 +829,8 @@
         "4": 10,
         "5": 13,
         "6": 11,
-        "7": 17,
-        "8": 17,
+        "7": 18,
+        "8": 16,
         "9": 12,
         "10": 11,
         "11": 7,
@@ -849,8 +849,8 @@
         "4": 10,
         "5": 13,
         "6": 11,
-        "7": 17,
-        "8": 17,
+        "7": 18,
+        "8": 16,
         "9": 12,
         "10": 11,
         "11": 6,
@@ -934,7 +934,7 @@
       }
     },
     "files_sha256": {
-      "formal/Dao/Alignment/BasisPullbacks.lean": "0f4d8c2f08da63762a9935d68d6cbf84856d22c66df1558d86cbbc85ac9abc39",
+      "formal/Dao/Alignment/BasisPullbacks.lean": "51bcbdcbdb9782c89884ae8e6756458b2246deceeea1c08f675b83124e9570fb",
       "formal/Dao/Alignment/BrakeReview.lean": "54136aa8c67183e4c6b6e011b1b6ed9324c9898e1b49838ed1f1d9af8a177dca",
       "formal/Dao/Alignment/CoAlignment.lean": "40c6420b48c707be9596648f428675b786956af82c310f75faf641b43e48e749",
       "formal/Dao/Alignment/CoGovernance.lean": "3bc730a348f750804e351f2a9a9e8f726a35c269cd68eac761f259e525a278f3",
@@ -993,7 +993,7 @@
       "formal/Dao/Core/AdaptiveSerialSync.lean": "2d3f670f3439ebc14c681f377d7b0c5473d6f58344ac80b785e0bbcfedc55061",
       "formal/Dao/Core/Arithmetic.lean": "b2266f6a85abd2717fd8664dffb993609fa66f86e4fc6cc388d1634558d1711f",
       "formal/Dao/Core/AttentionAndCompression.lean": "e242cd47f0c14dcc5cf7128dd76f3ab0867bd2a9fbfe0c91c176ef836ed0143d",
-      "formal/Dao/Core/Basis.lean": "4d562940a6592dc51d49ba9e3a74f9d42624dc9f0c670d8e0922268719f1c201",
+      "formal/Dao/Core/Basis.lean": "06665a6cedd566f07fe0a8cb670ae2e08256a0f9df08be39ee78d31d57fcdfcb",
       "formal/Dao/Core/Boundaries.lean": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510",
       "formal/Dao/Core/CausalCompression.lean": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f",
       "formal/Dao/Core/CausalPosetAndFeedback.lean": "37b53e60542d79f2fd702fa85f355f71e32ad33c15df7b552e9b1bd9af696808",

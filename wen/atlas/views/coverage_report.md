@@ -25,7 +25,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
 - Total edges: **361** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **76**, `instantiates` **60**, `lifts_to` **102**, `dual_of` **8**, `obstructs` **6**, `composes_with` **106**, `counter_regime_of` **3**
+- By type: `refines` **76**, `instantiates` **60**, `lifts_to` **103**, `dual_of` **8**, `obstructs` **6**, `composes_with` **105**, `counter_regime_of` **3**
 - By evidence: `lean_refines` **75**, `lean_import` **195**, `xmod_spine` **60**, `math_dual` **31**
 
 ## Coverage by Rank

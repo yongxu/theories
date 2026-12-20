@@ -2480,18 +2480,18 @@
       "note": "Dao.Core.Basis imports Dao.Core.ScaleUnit and re-exports HorizonAtlas, AtlasLocal, LocalSection, GlobalSection, PairwiseOverlapAgree, twistHolonomyRefutesGlobalSection."
     },
     {
-      "from": "D-CORE-044",
-      "to": "D-CORE-091",
-      "type": "composes_with",
-      "evidence": "lean_import",
-      "note": "Dao.Core.Basis imports Dao.Core.MacroUnit and defines atlasStep := MacroUnit.FramedWeb with delegator macroAtlasGlue."
-    },
-    {
       "from": "D-CORE-091",
       "to": "D-ALN-055",
       "type": "lifts_to",
       "evidence": "lean_import",
       "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.Basis and pulls back five Rank-0/Rank-3 theorems plus six constructive independence witnesses."
+    },
+    {
+      "from": "D-CORE-044",
+      "to": "D-ALN-055",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.BasisPullbacks imports Dao.Core.MacroUnit and defines atlasStep := MacroUnit.FramedWeb with delegator macroAtlasGlue for macroUnitPullback."
     },
     {
       "from": "D-CORE-028",

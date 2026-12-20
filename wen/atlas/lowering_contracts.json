@@ -166,8 +166,8 @@
         "D-CORE-052"
       ],
       "invariants": [
-        "Init-only Rank-0 façade (146 LOC) with zero duplicate structure/inductive declarations and zero @[pillar]/@[refines] tags.",
-        "Re-exports 6 existing independent primitives (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas) alongside 6 one-line abbrev adapters and 10 direct master delegators.",
+        "Init-only Rank-0 façade (117 LOC) with zero duplicate structure/inductive declarations and zero @[pillar]/@[refines] tags.",
+        "Re-exports 6 existing independent primitives (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas) alongside 5 one-line abbrev adapters and 9 direct master delegators.",
         "Strictly zero axioms (#[]) verified via Lean.collectAxioms with no propext, Classical.choice, or Quot.sound."
       ],
       "lean_anchors": [
@@ -176,10 +176,8 @@
         "Dao.Core.Basis.restrictedSplit",
         "Dao.Core.Basis.splitAt",
         "Dao.Core.Basis.detOf",
-        "Dao.Core.Basis.atlasStep",
         "Dao.Core.Basis.restrictedSplitOfPrefixSplit",
-        "Dao.Core.Basis.splitAtIffJointKernel",
-        "Dao.Core.Basis.macroAtlasGlue"
+        "Dao.Core.Basis.splitAtIffJointKernel"
       ],
       "rationale": "Zero-copy façade re-exporting existing Rank-0 primitives and one-line delegation adapters for downstream pullbacks. It belongs honestly to L4_meta_index without fabricating new Classical Chinese glyphs for a structural re-export surface."
     },
@@ -198,11 +196,14 @@
         "D-CORE-044"
       ],
       "invariants": [
-        "Rank-3 zero_axiom_modules verification suite (298 LOC) with strictly #[] axioms and zero .injEq propext.",
-        "Proves 5 non-trivial pullbacks invoking Dao.Core.Basis combinators/delegators: ad1OverlapPullback, landedCatchPullback, snowCrabConcurrentPullback, brakeReviewPullback, and macroUnitPullback.",
+        "Rank-3 zero_axiom_modules verification suite (316 LOC) with strictly #[] axioms and zero .injEq propext.",
+        "Hosts atlasStep (:= Dao.Core.MacroUnit.FramedWeb) and macroAtlasGlue (moved from Dao.Core.Basis so Basis.lean drops Unit/MacroUnit imports).",
+        "Proves 5 non-trivial pullbacks invoking Dao.Core.Basis combinators/delegators: ad1OverlapPullback, landedCatchPullback (direct fisheryDeadline contradiction), snowCrabConcurrentPullback, brakeReviewPullback, and macroUnitPullback.",
         "Includes 6 constructive independence witnesses — one per Basis generator (Process, Closed, Gfp, Lfp, OrderedScale via boolOrScale, HorizonAtlas via mobiusAtlas)."
       ],
       "lean_anchors": [
+        "Dao.Alignment.BasisPullbacks.atlasStep",
+        "Dao.Alignment.BasisPullbacks.macroAtlasGlue",
         "Dao.Alignment.BasisPullbacks.ad1OverlapPullback",
         "Dao.Alignment.BasisPullbacks.landedCatchPullback",
         "Dao.Alignment.BasisPullbacks.snowCrabConcurrentPullback",

@@ -4330,7 +4330,7 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "零副本极小生成基门面",
-      "summary": "Zero-copy Rank-0 façade (146 LOC, Init-only, #[] zero axioms, zero duplicate structure/inductive declarations, zero @[pillar]/@[refines] tags) re-exporting six existing independent primitives (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas) with 6 one-line abbrev adapters and 10 direct master delegators.",
+      "summary": "Zero-copy Rank-0 façade (117 LOC, Init-only, #[] zero axioms, zero duplicate structure/inductive declarations, zero @[pillar]/@[refines] tags) re-exporting six existing independent primitives (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas) with 5 one-line abbrev adapters and 9 direct master delegators.",
       "modules": [
         "Dao.Core.Basis"
       ],
@@ -4340,7 +4340,6 @@
         "Dao.Core.Basis.restrictedSplit",
         "Dao.Core.Basis.splitAt",
         "Dao.Core.Basis.detOf",
-        "Dao.Core.Basis.atlasStep",
         "Dao.Core.Basis.restrictedSplitOfPrefixSplit",
         "Dao.Core.Basis.restrictedSplitRefutesClosedCert",
         "Dao.Core.Basis.restrictedSplitPassesBad",
@@ -4349,8 +4348,7 @@
         "Dao.Core.Basis.splitAtExactIffClosed",
         "Dao.Core.Basis.closedStepReaches",
         "Dao.Core.Basis.orderedScaleCancel",
-        "Dao.Core.Basis.paramIndepWall",
-        "Dao.Core.Basis.macroAtlasGlue"
+        "Dao.Core.Basis.paramIndepWall"
       ],
       "pillar": "none",
       "wall": "none",
@@ -4361,11 +4359,13 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "五条反向收编验证与六项独立性见证",
-      "summary": "Zero-axiom Rank-3 pullback verification suite (298 LOC, #[] zero axioms, zero .injEq propext) proving 5 non-trivial pullbacks through Dao.Core.Basis (ad1OverlapPullback, landedCatchPullback, snowCrabConcurrentPullback, brakeReviewPullback, macroUnitPullback) and 6 constructive independence witnesses covering all six Basis generators (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas).",
+      "summary": "Zero-axiom Rank-3 pullback verification suite (316 LOC, #[] zero axioms, zero .injEq propext) hosting atlasStep and macroAtlasGlue (moved from Dao.Core.Basis), proving 5 non-trivial pullbacks through Dao.Core.Basis (ad1OverlapPullback, landedCatchPullback via direct fisheryDeadline contradiction, snowCrabConcurrentPullback, brakeReviewPullback, macroUnitPullback), and 6 constructive independence witnesses covering all six Basis generators (Process, Closed, Gfp, Lfp, OrderedScale, HorizonAtlas).",
       "modules": [
         "Dao.Alignment.BasisPullbacks"
       ],
       "lean_anchors": [
+        "Dao.Alignment.BasisPullbacks.atlasStep",
+        "Dao.Alignment.BasisPullbacks.macroAtlasGlue",
         "Dao.Alignment.BasisPullbacks.ad1OverlapPullback",
         "Dao.Alignment.BasisPullbacks.landedCatchPullback",
         "Dao.Alignment.BasisPullbacks.snowCrabConcurrentPullback",
