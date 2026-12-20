@@ -130,9 +130,13 @@ class TestPilotV2(unittest.TestCase):
         # Form B must contain zero pending placeholders
         self.assertNotIn(self.builder.PENDING_SKIN_PLACEHOLDER, sheet_b)
         self.assertNotIn(self.builder.PENDING_NANODA_PLACEHOLDER, sheet_b)
-        # Form A Wave 1 has explicit skin placeholders and zero nanoda placeholders
-        self.assertIn(self.builder.PENDING_SKIN_PLACEHOLDER, sheet_a)
+        # Form A Wave 2 STRICT_LIVE has live Shot 1.5 daoli-wen-skin output and zero placeholders
+        self.assertFalse(self.key["placeholder_mode"])
+        self.assertTrue(self.key["classical_dump_provided"])
+        self.assertNotIn(self.builder.PENDING_SKIN_PLACEHOLDER, sheet_a)
         self.assertNotIn(self.builder.PENDING_NANODA_PLACEHOLDER, sheet_a)
+        for title in ("立律曰闭蕴破证。", "立律曰合核极。", "立律曰验过坏。", "立律曰余地至低。"):
+            self.assertIn(title, sheet_a)
         # Every item on both sheets carries symmetric definition card heading
         self.assertEqual(sheet_a.count("### 中性符号定义卡（对称 1–2 行）"), 8)
         self.assertEqual(sheet_b.count("### 中性符号定义卡（对称 1–2 行）"), 8)
