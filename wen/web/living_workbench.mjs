@@ -5,8 +5,6 @@ import {
   TRUST_BADGE_META,
   PLAIN_PRESET_TITLES,
   PLAIN_PRESET_TITLES_EN,
-  PLAIN_PRESET_PROSE_ZH,
-  PLAIN_PRESET_PROSE_EN,
   DROP_REASON_ZH,
   DROP_REASON_EN,
   VERDICT_META,
@@ -21,6 +19,10 @@ import {
   EMPIRICAL_WALLS_EN,
   getOpenMirrorSnippets,
 } from './living_content.mjs';
+import {
+  applyToggleToSketch, comparisonDraft, hasComparisonSeal,
+  matchingToggle, missingComparisonFields, presetDraft,
+} from './living_worker_ops.mjs';
 
 export const LANG_STORAGE_KEY = 'jiandao_living_lang';
 
@@ -75,9 +77,7 @@ function formatWitnessValue(val, isEn = false) {
 
 function renderAssignmentChips(assignment, isEn = false) {
   const grid = el('div', { class: 'lw-chip-grid' });
-  const emptyMsg = isEn
-    ? 'Non-empty satisfiable witness verified'
-    : '存在可成立实例（已通过非空性检验）';
+  const emptyMsg = isEn ? 'No assignments supplied' : '未提供赋值';
   if (!assignment || typeof assignment !== 'object') {
     grid.append(el('span', { class: 'lw-chip' }, emptyMsg));
     return grid;
@@ -144,50 +144,74 @@ export function buildFeedbackEntry({
   };
 }
 
+function renderComparisonStatus(container, result, isEn) {
+  const missing = missingComparisonFields(result.input_snapshot || {});
+  const names = isEn
+    ? { left_prose: 'A text', right_prose: 'B text', left_sketch: 'A skeleton', right_sketch: 'B skeleton' }
+    : { left_prose: '甲侧原句', right_prose: '乙侧原句', left_sketch: '甲侧骨架', right_sketch: '乙侧骨架' };
+  const messages = {
+    incomplete: [`请补上${missing.map((k) => names[k]).join('、')}。本次尚未比较。`,
+      `Fill in ${missing.map((k) => names[k]).join(', ')} before comparing.`],
+    review: ['原句已改，骨架仍是旧版。请逐项核对上方两者的对应，修改骨架或确认对应后再比较。',
+      'The text changed. Its old skeleton is still above. Edit that skeleton or confirm the correspondence before comparing.'],
+    edited: ['草稿已改。核对两边原句和骨架后，可重新比较。',
+      'Draft changed. Review the text and skeletons, then compare again.'],
+    pending: ['正在比较本次的两份骨架…', 'Comparing these two skeletons…'],
+    unavailable: ['本地比较器或所需模块不可用，本次未得出结论。请检查离线资源后重试。',
+      'A local comparison module is unavailable. Check the offline bundle and try again.'],
+    invalid: ['本次没有得到可核对的图和比较结果。请检查骨架或重试。',
+      'Could not obtain graphs and a result for these inputs. Check the skeletons or try again.'],
+    empty: ['未找到可对应的算子。请核对两边骨架里写明了哪些操作。',
+      'No operators could be paired. Check the operations in each skeleton.'],
+    witness: ['未得到能使两边答案不同的完整赋值。请核对反例是否给出了两边条件和守卫所需的值。',
+      'No complete assignment separated these graphs on replay. Check the values needed by each condition and guard.'],
+  };
+  const message = (messages[result.status] || messages.invalid)[isEn ? 1 : 0];
+  container.replaceChildren(el('div', { class: 'lw-epistemic-band is-s2', 'data-comparison-state': result.status || 'invalid' },
+    el('p', { class: 'lw-band-note' }, message)));
+}
+
 export function renderCompareVerdict(container, result, callbacks = {}, lang = 'zh') {
   container.replaceChildren();
   if (!result || typeof result !== 'object') return;
   const isEn = lang === 'en';
-
+  if (result.status !== 'compared' || !result.ok || !result.graphs) {
+    renderComparisonStatus(container, result, isEn);
+    return;
+  }
   const wrap = el('div', { class: 'lw-verdict-wrap', 'data-panel': 'living-compare-verdict' });
   const vKey = String(result.verdict || 'OPEN_LOCUS');
   const vMeta = VERDICT_META[vKey] || VERDICT_META.OPEN_LOCUS;
-  const sketchOrigin = String(result.layer_badges?.prose_to_sketch || result.sketch_origin || 'S2_UNTRUSTED_SKETCH');
-  const isNativeL1 = sketchOrigin === 'L1_NATIVE_WEN';
+  const signed = hasComparisonSeal(result);
+  const checked = result.reviewed === true;
+  const evaluated = result.counterexample_witness && result.skeleton_trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED';
+  const effectiveBadge = signed ? 'VERIFIED_S1_DUAL_KERNEL'
+    : evaluated && result.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED' ? 'COUNTEREXAMPLE_EVAL_VERIFIED' : 'S2_UNTRUSTED_SKETCH';
+  const badgeMeta = TRUST_BADGE_META[effectiveBadge];
 
-  // Strict epistemic enforcement: free prose NEVER receives a top-level VERIFIED_S1_DUAL_KERNEL badge.
-  const rawBadge = String(result.trust_badge || 'S2_UNTRUSTED_SKETCH');
-  const effectiveBadge = (!isNativeL1 && rawBadge === 'VERIFIED_S1_DUAL_KERNEL')
-    ? 'S2_UNTRUSTED_SKETCH'
-    : rawBadge;
-  const badgeMeta = TRUST_BADGE_META[effectiveBadge] || TRUST_BADGE_META.S2_UNTRUSTED_SKETCH;
-  const skeletonBadgeKey = String(result.layer_badges?.skeleton_relation || result.skeleton_trust_badge || rawBadge);
-  const skeletonBadgeMeta = TRUST_BADGE_META[skeletonBadgeKey] || badgeMeta;
-
-  // Band 1: Mapping Layer (strictly separated from skeleton verdict!)
   const mapBand = el('div', {
-    class: `lw-epistemic-band ${isNativeL1 ? 'is-l1' : 'is-s2'}`,
+    class: `lw-epistemic-band ${checked ? 'is-l1' : 'is-s2'}`,
     'data-band': 'mapping-layer',
   });
-  const mapHeader = el('div', { class: 'lw-band-hdr' },
-    el('span', { class: 'lw-band-kicker' }, isEn
-      ? 'Layer 1 · Translating Prose to Operator Skeletons (Always Fallible — Human Check Required)'
-      : '第一层 · 自然语言到条件骨架的翻译（永远可错，须由人核对）'),
-    el('span', { class: `lw-pill ${isNativeL1 ? 'is-ok' : 'is-s2'}` },
-      isNativeL1
-        ? (isEn ? 'Native Formal Skeleton (Human-Audited Input)' : '原生骨架文（已核对形式输入）')
-        : (isEn ? 'Prose Mapping (Human Check Required / 验⊭)' : '自然语言映射（需人核对 / 验⊭）')),
-  );
-  mapBand.append(mapHeader);
-  mapBand.append(el('p', { class: 'lw-band-note' },
-    isNativeL1
-      ? (isEn
-          ? 'Evaluating your audited formal skeletons directly on both independent local kernels (Frozen Rust × Self-Hosted Wen) without prose guesswork; mapping formal symbols back to physical reality still obeys 验 ⊭.'
-          : '当前直接按您核对过的原生骨架文送交两套独立内核（冻结 Rust 核 × 自举文核）复算，不经自然语言猜测；将其对应回现实世界依然受「验 ⊭」约束。')
-      : (isEn
-          ? 'Translating natural language into the skeletons above is always fallible (验 ⊭), so it never wears the top dual-kernel signed badge. Edit either skeleton directly, or check the box above after auditing and click “Compare in Mirror”.'
-          : '把自然语言翻译成上方骨架文永远可能有偏差（受「验 ⊭」约束），因此绝不佩戴最高级独立核签收徽章。您可以直接改写上方骨架文，或核对无误后勾选上方复选框再点击「立即照见同异」。'),
-  ));
+  mapBand.append(el('div', { class: 'lw-band-hdr' },
+    el('span', { class: 'lw-band-kicker' }, isEn ? 'Layer 1 · Text and skeleton' : '第一层 · 原句与骨架的对应'),
+    el('span', { class: `lw-pill ${checked ? 'is-ok' : 'is-s2'}` },
+      checked
+        ? (isEn ? 'Reviewed by the reader' : '读者已核对本版')
+        : (isEn ? 'Prose Mapping (Human Check Required / 验⊭)' : '自然语言映射（需人核对 / 验⊭）'))));
+  const fromExample = result.graphs.origin === 'example';
+  const toggled = Object.values(result.graphs.toggles || {}).some((t) => Object.keys(t).length);
+  const sourceNote = toggled
+    ? (isEn ? 'The example graphs were updated with the selected assumptions. Check how the controls changed the constraints in the audit drawer.'
+      : '本次按拨片改写样例图。请在审计抽屉中核对拨片引入的假设和约束。')
+    : fromExample
+      ? (isEn ? 'Both skeletons match the example. This run uses the graphs supplied by its author.'
+        : '两边骨架与样例逐字相同，本次采用作者给出的两张图。')
+      : (isEn ? 'This run parses both skeletons afresh. An edited skeleton may yield a different graph from the author’s example.'
+        : '本次重新解析两边骨架。解析所得的图可能与作者给的样例图不同。');
+  mapBand.append(el('p', { class: 'lw-band-note' }, sourceNote,
+    isEn ? ' The comparator reads graphs. It cannot confirm what the text means.'
+      : '比较器只读图，原句是否表达了这些条件仍需人判断。'));
   const dropReasons = isEn ? DROP_REASON_EN : DROP_REASON_ZH;
   const formatDroppedItem = (d, side = '') => {
     if (typeof d === 'string') return side ? `${side}: ${d}` : d;
@@ -210,50 +234,68 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
   if (dropped.length) {
     const dropRow = el('div', { class: 'lw-drop-row' },
       el('span', { class: 'lw-drop-label' }, isEn
-        ? 'Omitted prose modifiers (recorded transparently, never silently dropped):'
-        : '未入骨架修饰语（透明留痕，绝不静默丢弃）：'),
+        ? 'Omissions recorded in the graph'
+        : '图中记录的省略项'),
       ...dropped.map((d) => el('span', { class: 'lw-chip is-muted' }, String(d))),
     );
     mapBand.append(dropRow);
   }
   wrap.append(mapBand);
 
-  // Band 2: Structural Skeleton Verdict Layer
+  // Reader review, structural comparison and proof replay answer different questions.
+  const tone = signed || evaluated ? vMeta.tone : 'warn';
   const structBand = el('div', {
-    class: `lw-epistemic-band lw-verdict-card is-${isNativeL1 ? vMeta.tone : 'warn'}`,
+    class: `lw-epistemic-band lw-verdict-card is-${tone}`,
     'data-band': 'skeleton-verdict',
   });
-  const band2Kicker = isNativeL1
-    ? (isEn
-        ? 'Layer 2 · Structural Comparison of Operator Skeletons (Dual-Kernel Signed)'
-        : '第二层 · 条件骨架之间的结构比对（已由两套独立内核复算签收）')
-    : (isEn
-        ? 'Layer 2 · Draft Structural Comparison of Skeletons (Prose Draft Mode · Not Dual-Kernel Signed)'
-        : '第二层 · 条件骨架结构草案比对（自然语言草案模式 · 尚未两套独立内核签收）');
-  const enginePillText = isNativeL1
-    ? (isEn
-        ? (result.engine_label_en || 'Dual-Kernel Signed Locally (1-Bit Tamper Rejected)')
-        : (result.engine_label || '本机两套独立内核已签收（改证明证书 1 比特即拒收）'))
-    : (isEn ? 'Prose Draft Mode · Not Dual-Kernel Signed' : '自然语言草案模式 · 未双核签收');
+  const band2Kicker = isEn ? 'Layer 2 · Comparing the two graphs' : '第二层 · 比较这两张图';
+  const proofLabel = signed
+    ? (isEn ? 'Structural mapping · Dual-Kernel Signed' : '结构映射已由两套独立内核复算签收')
+    : checked
+      ? (isEn ? 'No dual-kernel proof for this comparison' : '本次没有双核复算通过的证明')
+      : (isEn ? 'Prose Draft Mode · Not Dual-Kernel Signed' : '自然语言草案模式 · 未双核签收');
+  const isMapping = vKey === 'OPERATOR_ISOMORPHIC';
+  const heading = isMapping
+    ? (signed ? (isEn ? 'One-to-one operator mapping' : '算子结构一一对应')
+              : (isEn ? 'Candidate operator mapping' : '候选算子对应'))
+    : vKey === 'CO_INSTANTIATES_LAW'
+      ? (isEn ? 'Possible shared law' : '候选共同母律')
+      : vKey === 'STRICT_REFINEMENT'
+        ? (isEn ? 'Possible strict refinement' : '候选严格精化')
+        : (isEn ? vMeta.en : vMeta.zh);
   const verdictTop = el('div', { class: 'lw-verdict-top' },
     el('div', { class: 'lw-verdict-title-row' },
-      el('span', { class: `lw-glyph-seal is-${isNativeL1 ? vMeta.tone : 'warn'}` }, vMeta.glyph),
+      el('span', { class: `lw-glyph-seal is-${tone}` }, signed || evaluated || vKey === 'OPEN_LOCUS' ? vMeta.glyph : '拟'),
       el('div', {},
         el('div', { class: 'lw-band-kicker' }, band2Kicker),
-        el('h3', { class: 'lw-verdict-heading' }, isEn ? vMeta.en : vMeta.zh),
+        el('h3', { class: 'lw-verdict-heading' }, heading),
       ),
     ),
     el('div', { class: 'lw-badge-stack' },
-      el('span', { class: `lw-pill is-${badgeMeta.tone}`, 'data-trust-badge': effectiveBadge }, `[${isEn ? badgeMeta.en : badgeMeta.zh}]`),
-      el('span', { class: `lw-pill ${isNativeL1 ? 'is-ok' : 'is-s2'}` }, enginePillText),
+      el('span', { class: `lw-pill is-${badgeMeta.tone}`, 'data-trust-badge': effectiveBadge },
+        signed ? (isEn ? 'Dual-Kernel Verified · mapping only' : '两套独立内核已验结构映射')
+          : evaluated ? (isEn ? 'Counterexample replayed' : '已代入反例复算')
+            : (isEn ? 'Comparator output' : '比较器输出')),
+      el('span', { class: `lw-pill ${signed ? 'is-ok' : 'is-s2'}` }, proofLabel),
     ),
   );
   structBand.append(verdictTop);
-  if (!isNativeL1 && skeletonBadgeKey !== effectiveBadge) {
-    structBand.append(el('p', { class: 'lw-band-note', 'data-skeleton-badge': skeletonBadgeKey },
-      isEn
-        ? `Skeleton note: if you confirm both skeletons faithfully match the claims, their skeleton-level standing is “${skeletonBadgeMeta.en}” (check the box above to sign on both independent kernels).`
-        : `骨架说明：若您确认上方骨架文准确反映了原意，则这两套骨架本身的结构关系为「${skeletonBadgeMeta.zh}」（勾选上方复选框即可切换为两套独立内核签收）。`));
+  if (isMapping) {
+    const inhabited = Boolean(result.positive_witness?.sigma_a && result.positive_witness?.sigma_b);
+    structBand.append(el('div', {
+      class: 'lw-band-hdr', 'data-inhabitance': inhabited ? 'evaluated' : 'unverified',
+    },
+    el('span', { class: inhabited ? 'lw-pill is-ok' : 'lw-pill is-s2' },
+      inhabited ? (isEn ? 'Both sides have evaluated examples' : '两侧各有可成立的赋值')
+        : (isEn ? 'Satisfiability unverified' : '两侧可成立性未核')),
+    el('span', { class: 'lw-band-note' }, isEn
+      ? 'Matching operators alone cannot establish that the texts mean the same thing.'
+      : '只凭算子对应，不能认定两句同义。')));
+  }
+  if (signed) {
+    structBand.append(el('p', { class: 'lw-trust-explain' },
+      isEn ? 'The proof covers the listed type, role, operator, polarity and edge matches. Check numerical assumptions and strictness separately.'
+        : '证明只覆盖所列类型、角色、算子、极性和边的对应。数值假设和精化是否严格需另核。'));
   }
 
   const openSubcode = result.open_subcode || result.subcode || null;
@@ -267,17 +309,14 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
       ? 'Non-vacuity guard triggered: empty contradictions detected — refused to declare them isomorphic.'
       : '非空性护栏已触发：检测到空壳矛盾，已拒绝把两个自相矛盾误判为同构。'));
   }
-  structBand.append(el('p', { class: 'lw-verdict-summary' }, isEn ? (result.summary_en || vMeta.summary_en) : (result.summary_zh || vMeta.summary)));
-  structBand.append(el('p', { class: 'lw-trust-explain' }, isEn ? badgeMeta.explain_en : badgeMeta.explain));
-
   // Structural evidence details
   const detailGrid = el('div', { class: 'lw-detail-grid' });
   const bio = (isEn && result.bijection_en) ? result.bijection_en : result.bijection;
   if (bio && (bio.carriers?.length || bio.ops?.length)) {
-    const bioCard = el('div', { class: 'lw-mini-card is-ok' },
+    const bioCard = el('div', { class: signed ? 'lw-mini-card is-ok' : 'lw-mini-card' },
       el('div', { class: 'lw-mini-title' }, isEn
-        ? '1-to-1 Causal Role Mapping (Renaming Preserves Structure)'
-        : '角色一一对应表（换名不改因果结构）'),
+        ? 'Role mapping'
+        : '角色对应表'),
     );
     const chips = el('div', { class: 'lw-chip-grid' });
     for (const pair of (bio.carriers || [])) {
@@ -311,12 +350,15 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
     detailGrid.append(posCard);
   }
 
-  if (result.counterexample_witness?.sigma_star) {
+  if (evaluated && result.counterexample_witness?.sigma_star) {
     const ceCard = el('div', { class: 'lw-mini-card is-bad' },
       el('div', { class: 'lw-mini-title' }, isEn
         ? `Separating Counterexample Witness σ* (${result.counterexample_witness.direction || 'SPLIT'})`
         : `分离 / 反例见证 σ*（${result.counterexample_witness.direction || 'SPLIT'}）`),
       renderAssignmentChips(result.counterexample_witness.sigma_star, isEn),
+      el('p', { class: 'lw-mini-text' }, isEn
+        ? `A returns ${result.counterexample_witness.left_val}. B returns ${result.counterexample_witness.right_val}.`
+        : `甲为${result.counterexample_witness.left_val ? '真' : '假'}，乙为${result.counterexample_witness.right_val ? '真' : '假'}。`),
     );
     detailGrid.append(ceCard);
   }
@@ -381,10 +423,10 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
       if (zh.includes('验界') || id.includes('WALL') || id.includes('PREFIX')) return lawEnFallback.L6;
       return zh || id;
     };
-    const lawCard = el('div', { class: 'lw-mini-card is-ok' },
+    const lawCard = el('div', { class: 'lw-mini-card' },
       el('div', { class: 'lw-mini-title' }, isEn
-        ? 'Matched Proven Parent Laws (Zero Hidden Axioms)'
-        : '命中的已证母律（不依赖隐藏公理）'),
+        ? 'Candidate laws reported by the comparator'
+        : '比较器列出的候选母律'),
       el('div', { class: 'lw-chip-grid' }, ...result.matched_laws.map((l) => {
         if (typeof l === 'string') return el('span', { class: 'lw-chip is-accent' }, isEn ? resolveLawLabelEn(l) : l);
         const name = isEn ? resolveLawLabelEn(l) : (l.law_name_zh || l.law_id);
@@ -397,43 +439,22 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
 
   if (detailGrid.childElementCount) structBand.append(detailGrid);
 
-  // Four Shared-Rationality Questions
-  const q4 = result.consensus_4q || {};
-  const rawQ1 = q4.q1_same_or_split || q4.q1 || q4.sameness || '';
-  const q1Val = isEn
-    ? ((rawQ1 && VERDICT_META[rawQ1])
-        ? `${VERDICT_META[rawQ1].en}: ${VERDICT_META[rawQ1].summary_en}`
-        : `${vMeta.en}: ${vMeta.summary_en}`)
-    : ((rawQ1 && VERDICT_META[rawQ1])
-        ? `${VERDICT_META[rawQ1].zh}：${VERDICT_META[rawQ1].summary}`
-        : (rawQ1 || `${vMeta.zh}：${vMeta.summary}`));
-  const q2Val = isEn
-    ? (vKey === 'OPERATOR_ISOMORPHIC'
-        ? 'Settled: key causal conditions are explicitly present in both skeletons.'
-        : vKey === 'STRICT_REFINEMENT'
-          ? 'Asymmetric: one skeleton supplies decisive premises omitted by the other.'
-          : vKey === 'SAME_CORE_SHIFTED_HORIZON'
-            ? 'Horizon-bounded: core dynamics match, but context guard boundaries differ.'
-            : vKey === 'FIBER_SPLIT_HOMONYM'
-              ? 'Split: a hidden variable bifurcates the two situations into incompatible outcomes.'
-              : 'Audit both skeletons above to confirm whether decisive conditions are captured.')
-    : (q4.q2_situation_complete || q4.q2 || q4.completeness || '请核对上方骨架文是否涵盖了决定成败的关键前提。');
-  const q3Val = isEn
-    ? (Array.isArray(q4.q3_missing_or_unvoiced) && q4.q3_missing_or_unvoiced.length
-        ? q4.q3_missing_or_unvoiced.join('; ')
-        : 'No extra structural debts inside these skeletons (real-world application still obeys 验 ⊭).')
-    : (Array.isArray(q4.q3_missing_or_unvoiced)
-        ? (q4.q3_missing_or_unvoiced.length ? q4.q3_missing_or_unvoiced.join('；') : '当前骨架内暂无额外缺口（现实应用仍受 验 ⊭ 约束）。')
-        : (q4.q3 || q4.missing || '若仍有未收窄条件、未发声承受者或外部基准缺口，保持「缺」而不猜填。'));
-  const cleanS1Path = (txt) => String(txt || '-')
-    .replace(/可经\s*daoli-elab\s*Op\s*9\s*转交双微核签收/g, '可由两套独立内核（冻结 Rust 核 × 自举文核）现场签收可重放证明证书')
-    .replace(/双微核/g, '两套独立内核');
-  const cleanS2Path = (txt) => String(txt || '-').replace(/对证伪前提/g, '证伪前提');
-  const q4Val = isEn
-    ? '[Structural] Dual independent local kernels (Frozen Rust × Self-Hosted Wen) replay certificates live | [Empirical] Falsify premises against real-world boundaries (验 ⊭) | [Normative] Value choices stay with those bearing the consequences (独 ⊭).'
-    : ((q4.q4_verification_path && typeof q4.q4_verification_path === 'object')
-        ? `【结构可验】${cleanS1Path(q4.q4_verification_path.s1_structural)} ｜ 【实证待检】${cleanS2Path(q4.q4_verification_path.s2_empirical_falsifier)} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
-        : (q4.q4 || q4.verification_path || '骨架关系交两套独立内核复算；经验判断须实证证伪（验 ⊭）；价值取舍归还承受后果者（独 ⊭ · 律不推愿）。'));
+  // Four questions. Derive scope from the evidence available in this run.
+  const q1Val = heading;
+  const q2Val = isEn ? 'Check the assumptions on each graph against the two original texts.'
+    : '请逐项核对原句中的条件是否进入两张图。';
+  const gaps = result.consensus_4q?.q3_missing_or_unvoiced;
+  const q3Val = Array.isArray(gaps) && gaps.length ? gaps.join(isEn ? ', ' : '、')
+    : isEn ? 'No further gaps were reported. Conditions outside these graphs remain open.'
+      : '比较器未另列缺口。图外还有哪些条件，仍待查。';
+  const q4Val = signed
+    ? (isEn ? 'Inspect the structural goal and its proof below. Test the assumptions separately.'
+      : '可在下方查验结构目标和证明。所借假设仍需另行检验。')
+    : evaluated
+      ? (isEn ? 'Substitute the witness into the two graphs and compare their answers.'
+        : '将上方见证代入两张图，核对各自答案。')
+      : (isEn ? 'Inspect the input graphs below. No proof was replayed successfully for this comparison.'
+        : '可在下方核对两张输入图，本次没有复算通过的证明。');
   const qItems = isEn
     ? [
         ['1 · Same or Split?', q1Val],
@@ -456,13 +477,14 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
   structBand.append(el('div', { class: 'lw-band-kicker lw-mt' }, isEn ? 'Four Questions of Shared Rationality' : '共同理性四问'), qGrid);
 
   // Action Bar: Audit Drawer & 1-Bit Tamper Test
-  const auditOpenLabel = isEn ? 'Show Audit Drawer (Minimal 7-Atom Code & Certificate)' : '展开审计抽屉（七字极简底码与证明证书）';
-  const auditCloseLabel = isEn ? 'Hide Audit Drawer (Minimal 7-Atom Code & Certificate)' : '收起审计抽屉（七字极简底码与证明证书）';
+  const auditOpenLabel = isEn ? 'Inspect inputs and evidence' : '查看本次输入和依据';
+  const auditCloseLabel = isEn ? 'Close audit drawer' : '收起审计抽屉';
   const actionRow = el('div', { class: 'lw-action-row' });
   const auditBtn = el('button', { type: 'button', class: 'quiet', id: 'lw-audit-drawer-btn' }, auditOpenLabel);
   const tamperBtn = el('button', { type: 'button', class: 'quiet lw-tamper-btn', id: 'lw-compare-tamper-btn' },
     isEn ? 'Flip 1 Bit of Proof Certificate' : '一键翻转证明证书 1 比特试毒');
-  actionRow.append(auditBtn, tamperBtn);
+  actionRow.append(auditBtn);
+  if (signed) actionRow.append(tamperBtn);
   structBand.append(actionRow);
 
   const tamperSlot = el('div', { class: 'lw-tamper-slot', id: 'lw-compare-tamper-slot', hidden: true });
@@ -476,10 +498,13 @@ export function renderCompareVerdict(container, result, callbacks = {}, lang = '
       callbacks.onOpenAudit(auditDrawer, result);
     }
   });
-  tamperBtn.addEventListener('click', () => {
+  tamperBtn.addEventListener('click', async () => {
     tamperSlot.hidden = false;
-    if (typeof callbacks.onRunTamper === 'function') {
-      callbacks.onRunTamper(tamperSlot, result);
+    tamperBtn.disabled = true;
+    try {
+      await callbacks.onRunTamper?.(tamperSlot, result);
+    } finally {
+      tamperBtn.disabled = false;
     }
   });
 
@@ -504,8 +529,7 @@ export function renderAuditDrawerContents(drawer, payload, lang = 'zh') {
   const isEn = lang === 'en';
   const box = el('div', { class: 'lw-drawer-inner' });
   box.append(el('div', { class: 'lw-mini-title' }, isEn
-    ? 'Independent Replayable Proof Certificate & Minimal 7-Atom Code'
-    : '可独立重放的证明证书（DCERT）与七字底码视图'));
+    ? 'Input graphs and evidence for this comparison' : '本次比较的输入图与依据'));
 
   const badges = el('div', { class: 'lw-chip-grid' });
   if (payload.dcert_sha256) badges.append(el('span', { class: 'lw-chip is-accent' }, `Certificate SHA-256: ${payload.dcert_sha256.slice(0, 16)}…`));
@@ -530,8 +554,8 @@ export function renderAuditDrawerContents(drawer, payload, lang = 'zh') {
   if (payload.trace_json) {
     box.append(
       el('div', { class: 'lw-mini-sub' }, isEn
-        ? 'Structured Bijection & Witness JSON Receipt:'
-        : '结构与双射 / 反例 JSON 凭证：'),
+        ? 'Comparison record (JSON)'
+        : '本次比较记录（JSON）'),
       el('pre', { class: 'lw-code-pre' }, JSON.stringify(payload.trace_json, null, 2)),
     );
   }
@@ -541,25 +565,23 @@ export function renderAuditDrawerContents(drawer, payload, lang = 'zh') {
 export function renderTamperResultCard(slot, tamperRes, lang = 'zh') {
   slot.replaceChildren();
   const isEn = lang === 'en';
-  const rejected = Boolean(tamperRes?.rejected);
+  const rejected = tamperRes?.rejected === true && tamperRes.agree === true;
   const card = el('div', { class: `lw-tamper-card ${rejected ? 'is-rejected-ok' : 'is-bad'}` },
     el('div', { class: 'lw-band-hdr' },
       el('span', { class: 'lw-mini-title' }, rejected
         ? (isEn ? '1-Bit Tamper Test Passed: Both Independent Kernels Rejected It on the Spot' : '1 比特篡改试毒通过：双核 / 文核已当场拒收')
-        : (isEn ? 'Warning: Tamper Was Not Rejected' : '警告：篡改未被拒收')),
+        : (isEn ? 'Joint rejection unconfirmed' : '未能确认两套内核一致拒收')),
       el('span', { class: `lw-pill ${rejected ? 'is-ok' : 'is-bad'}` }, tamperRes?.code || (rejected ? 'REJECTED' : 'UNEXPECTED_PASS')),
     ),
     el('p', { class: 'lw-band-note' }, (isEn ? tamperRes?.detail_en : tamperRes?.detail)
       || tamperRes?.detail
-      || (isEn
-        ? 'Flipping a single bit in the proof certificate caused immediate checksum rejection on both independent kernels — results cannot be forged by the UI.'
-        : '翻转证书或反例见证中的 1 个比特后，独立核立刻识别校验失效并拒收，证明结果无法被前端伪造。')),
+      || (isEn ? 'No matching replay result.' : '没有对应的复算结果。')),
   );
   if (tamperRes?.rust_code || tamperRes?.wen_code) {
     card.append(el('div', { class: 'lw-chip-grid' },
       el('span', { class: 'lw-chip' }, `${isEn ? 'Frozen Rust Kernel' : '冻结 Rust 核'}: ${tamperRes.rust_code || '-'}`),
       el('span', { class: 'lw-chip' }, `${isEn ? 'Self-Hosted Wen Kernel' : '自举文核'}: ${tamperRes.wen_code || '-'}`),
-      el('span', { class: 'lw-chip is-accent' }, `${isEn ? 'Dual-Kernel Joint Rejection' : '双核一致拒收'}: ${Boolean(tamperRes.agree)}`),
+      el('span', { class: 'lw-chip is-accent' }, `${isEn ? 'Dual-Kernel Joint Rejection' : '双核一致拒收'}: ${rejected}`),
     ));
   }
   slot.append(card);
@@ -899,20 +921,6 @@ export function renderSeedScreen(container, lang = 'zh', onToggleLang = null) {
   container.append(wrap);
 }
 
-function applyToggleToSketch(baseSketch, tg, val) {
-  const s = String(baseSketch || '');
-  if (val === tg.default_value) return s;
-  if (tg.alt_sketch) return tg.alt_sketch;
-  if (tg.key === 'supply') return s.replace(/补\s*\d+/, `补 ${val}`);
-  if (tg.key === 'anchored' && val === 'true') {
-    return s.replace(/飞鸟/g, '铁索').replace(/必\s*飞\(铁索\)\s*则\s*非固着\(铁索\)\s*故\s*非稳。?/, '必 固着(铁索) 而 完好(铁索) 则 稳。');
-  }
-  if (tg.key === 'n_takers' && val === '1') {
-    return s.replace(/境\s*并发境/, '境 单机境').replace(/移境至并发境（并发者>=\d+）。?/, '盖然（于单机境，越并发者>1则复缺）并发者<=1。');
-  }
-  return s;
-}
-
 export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode }) {
   const livingShell = document.querySelector('#living-workbench');
   const auditShell = document.querySelector('#audit-workbench-shell');
@@ -929,7 +937,13 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
   let comparePresets = [...FALLBACK_COMPARE_PRESETS];
   let parentLaws = [...FALLBACK_PARENT_LAWS];
   let currentPreset = comparePresets[0];
-  let activeToggles = {};
+  let initialDraft = null;
+  let reviewedDraft = null;
+  let previousComparison = null;
+  let submittedDraft = null;
+  let comparisonRevision = 0;
+  let draftState = 'edited';
+  let interacted = false;
   let currentChapter = MOTHER_SCRIPTURE_CHAPTERS[0];
   let scriptureSurface = currentLang === 'en' ? 'en' : 'wen';
   let scriptureShowCore7 = false;
@@ -950,19 +964,14 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
       ? golden.vectors.filter((v) => v.category === 'curated_compare' || v.id === 'GV09_vacuity_bot_iso_bot_trap')
       : (Array.isArray(golden?.pairs) ? golden.pairs : []);
     if (rawList.length) {
-      comparePresets = rawList.map((p) => {
-        const fb = FALLBACK_COMPARE_PRESETS.find((x) => x.id === p.id);
-        return {
-          ...(fb || {}),
-          ...p,
-          bijection: p.expected_bijection ?? p.bijection ?? fb?.bijection ?? null,
-          positive_witness: p.expected_positive_witness ?? p.positive_witness ?? fb?.positive_witness ?? null,
-          counterexample_witness: p.expected_counterexample_witness ?? p.counterexample_witness ?? fb?.counterexample_witness ?? null,
-          matched_laws: p.expected_matched_laws ?? p.matched_laws ?? fb?.matched_laws ?? [],
-        };
-      });
-      currentPreset = comparePresets[0];
-      loadComparePreset(currentPreset);
+      comparePresets = rawList;
+      if (!interacted) {
+        loadComparePreset(comparePresets[0]);
+      } else {
+        // A late fetch must never replace a reader's active draft.
+        if (!comparePresets.some((p) => p.id === currentPreset.id)) comparePresets.unshift(currentPreset);
+        renderComparePresets();
+      }
     }
     if (laws && Array.isArray(laws.laws) && laws.laws.length) {
       parentLaws = laws.laws;
@@ -1084,17 +1093,22 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
     if (!toggleBar) return;
     const isEn = currentLang === 'en';
     toggleBar.replaceChildren();
-    const toggles = Array.isArray(currentPreset?.toggles) ? currentPreset.toggles : [];
+    const toggles = (currentPreset?.toggles || []).filter((tg) => {
+      const field = fields[`${tg.target}_sketch`];
+      return field && matchingToggle(currentPreset, tg.target, field.value);
+    });
     if (!toggles.length) {
       toggleBar.hidden = true;
       return;
     }
     toggleBar.hidden = false;
     toggleBar.append(el('span', { class: 'lw-toggle-kicker' }, isEn
-      ? 'Hidden-variable toggles (watch verdict flip live):'
-      : '隐含变量拨片（实时观察裁决翻转）：'));
+      ? 'Change an example assumption' : '改动样例条件'));
     for (const tg of toggles) {
-      const curVal = activeToggles[tg.key] ?? tg.default_value;
+      const key = `${tg.target}_sketch`;
+      const field = fields[key];
+      const actual = matchingToggle(currentPreset, tg.target, field.value);
+      const curVal = Object.keys(actual).length ? actual[tg.key] : tg.default_value;
       const group = el('div', { class: 'lw-toggle-group', 'data-toggle-key': tg.key },
         el('span', { class: 'lw-toggle-label' }, isEn ? (tg.label_en || tg.label_zh) : tg.label_zh),
       );
@@ -1110,12 +1124,10 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
           'data-toggle-val': val,
         }, displayVal);
         btn.addEventListener('click', () => {
-          activeToggles[tg.key] = val;
-          const baseSk = tg.target === 'left' ? (currentPreset.left_sketch || '') : (currentPreset.right_sketch || '');
-          const updatedSk = applyToggleToSketch(baseSk, tg, val);
-          if (tg.target === 'left' && leftSketchEl) leftSketchEl.value = updatedSk;
-          else if (rightSketchEl) rightSketchEl.value = updatedSk;
-          renderHiddenToggles();
+          const changed = applyToggleToSketch(currentPreset[key], tg, val);
+          if (changed === field.value) return;
+          field.value = changed;
+          edited();
           executeCompare();
         });
         group.append(btn);
@@ -1124,22 +1136,25 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
     }
   }
 
-  function applyPresetProseForLang(preset) {
-    if (!preset) return;
-    const localized = currentLang === 'en'
-      ? (PLAIN_PRESET_PROSE_EN[preset.id] || {})
-      : (PLAIN_PRESET_PROSE_ZH[preset.id] || {});
-    if (leftProseEl) leftProseEl.value = localized.left_prose || preset.left_prose || '';
-    if (rightProseEl) rightProseEl.value = localized.right_prose || preset.right_prose || '';
+  const fields = {
+    left_prose: leftProseEl, right_prose: rightProseEl,
+    left_sketch: leftSketchEl, right_sketch: rightSketchEl,
+  };
+
+  function readDraft() {
+    const values = Object.fromEntries(Object.entries(fields).map(([key, node]) => [key, node?.value || '']));
+    return comparisonDraft({ ...values, preset_id: currentPreset?.id });
   }
 
   function loadComparePreset(preset) {
     currentPreset = preset;
-    activeToggles = {};
-    for (const tg of (preset.toggles || [])) activeToggles[tg.key] = tg.default_value;
-    applyPresetProseForLang(preset);
-    if (leftSketchEl) leftSketchEl.value = preset.left_sketch || '';
-    if (rightSketchEl) rightSketchEl.value = preset.right_sketch || '';
+    initialDraft = presetDraft(preset, currentLang);
+    for (const [key, node] of Object.entries(fields)) {
+      if (node) node.value = initialDraft[key];
+    }
+    previousComparison = null;
+    submittedDraft = null;
+    resetReview();
     renderComparePresets();
     renderHiddenToggles();
     executeCompare();
@@ -1161,7 +1176,10 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
         class: `lw-preset-btn ${isSel ? 'is-selected' : ''}`,
         'data-preset-id': p.id,
       }, label);
-      btn.addEventListener('click', () => loadComparePreset(p));
+      btn.addEventListener('click', () => {
+        interacted = true;
+        loadComparePreset(p);
+      });
       return btn;
     };
     for (const p of primaryList) presetStrip.append(makeBtn(p));
@@ -1187,86 +1205,137 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
 
   function mountCompareVerdict(res) {
     if (!compareOutEl || !res) return;
+    const revision = comparisonRevision;
     renderCompareVerdict(compareOutEl, res, {
-      onOpenAudit: async (drawer, r) => {
-        let core7 = r.core7_asm || null;
-        let core7Origin = r.core7_origin || 'skeleton-projection';
-        if (!core7) {
-          try {
-            const c7 = await runWorker({ tab: 'core7_print', input: { source: MOTHER_SCRIPTURE_CHAPTERS[0].wen } });
-            core7 = c7?.core7_asm || c7?.summary || null;
-            core7Origin = c7?.origin || core7Origin;
-          } catch {
-            core7 = currentLang === 'en'
-              ? '(Offline bundle uses equivalent structural receipt when standalone 7-atom printer is absent)'
-              : '（当前离线构建未含独立七字极简底码导出算子，已展示等价结构凭证）';
-          }
-        }
+      onOpenAudit(drawer, r) {
+        const signed = hasComparisonSeal(r);
         renderAuditDrawerContents(drawer, {
-          dcert_sha256: r.dcert_sha256,
-          dcert_bytes: r.dcert_bytes,
-          dual_kernel_agree: r.dual_kernel_agree,
-          core7_asm: core7,
-          core7_origin: core7Origin,
+          ...(signed ? {
+            dcert_sha256: r.dcert_sha256, dcert_bytes: r.dcert_bytes, dual_kernel_agree: true,
+            core7_asm: r.core7_asm, core7_origin: r.core7_origin,
+          } : {}),
           trace_json: {
-            verdict: r.verdict,
-            sketch_origin: r.sketch_origin,
-            trust_badge: r.trust_badge,
-            bijection: r.bijection || null,
-            bijection_raw: r.bijection_raw || null,
-            positive_witness: r.positive_witness || null,
-            counterexample_witness: r.counterexample_witness || null,
-            matched_laws: r.matched_laws || [],
-            dropped_terms: r.dropped_terms || [],
+            schema: r.schema, input: r.input_snapshot, reviewed: r.reviewed,
+            graphs: r.graphs, verdict: r.verdict, open_subcode: r.open_subcode,
+            sketch_origin: r.sketch_origin, trust_badge: r.trust_badge,
+            bijection: r.bijection_raw, positive_witness: r.positive_witness,
+            counterexample_witness: r.counterexample_witness, horizon_delta: r.horizon_delta,
+            matched_laws: r.matched_laws, dropped_terms: r.dropped_terms,
+            s1_obligation_spec: r.s1_obligation_spec,
+            proof: signed ? { origin: r.proof.origin, canonical_s1_wen: r.proof.canonical_s1_wen, dcert_sha256: r.dcert_sha256 } : null,
           },
         }, currentLang);
       },
-      onRunTamper: async (slot, r) => {
+      async onRunTamper(slot, r) {
+        if (revision !== comparisonRevision || !hasComparisonSeal(r)) return;
         slot.replaceChildren(el('p', { class: 'lw-band-note' }, currentLang === 'en'
-          ? 'Flipping 1 bit in the live certificate and replaying on both independent kernels…'
-          : '正在注入 1 比特篡改并送交独立核复算…'));
+          ? 'Replaying the mapping, then changing one bit…' : '正在重验本次映射，再翻转证书中的一位…'));
+        let reply;
         try {
-          const tRes = await runWorker({ tab: 'sitop_tamper', input: { compare_result: r } });
-          renderTamperResultCard(slot, tRes, currentLang);
+          reply = await runWorker({ tab: 'sitop_tamper', input: { compare_result: r } });
         } catch (err) {
-          renderTamperResultCard(slot, { rejected: true, code: 'E-TAMPER-REJECTED', detail: String(err?.message || err) }, currentLang);
+          reply = { rejected: false, code: 'E-REPLAY', detail: String(err?.message || err) };
         }
+        if (revision === comparisonRevision) renderTamperResultCard(slot, reply, currentLang);
       },
     }, currentLang);
   }
 
+  function resetReview() {
+    reviewedDraft = null;
+    if (originToggleEl) originToggleEl.checked = false;
+  }
+
+  function draftStatus(draft) {
+    if (missingComparisonFields(draft).length) return 'incomplete';
+    if (reviewedDraft) return null;
+    const proseChanged = (old) => old && ['left', 'right'].some((side) =>
+      draft[`${side}_sketch`] === old[`${side}_sketch`] && draft[`${side}_prose`] !== old[`${side}_prose`]);
+    if (proseChanged(initialDraft) || (JSON.stringify(draft) !== JSON.stringify(initialDraft)
+        && proseChanged(submittedDraft))) return 'review';
+    return null;
+  }
+
+  function showDraft(state) {
+    if (!compareOutEl) return;
+    const draft = readDraft();
+    const status = state || draftStatus(draft) || 'edited';
+    draftState = status;
+    const isEn = currentLang === 'en';
+    renderComparisonStatus(compareOutEl, { status, input_snapshot: draft }, isEn);
+    // Keep a reviewed version available for inspection, outside the current judgment.
+    if (status === 'review' && previousComparison) {
+      const earlier = previousComparison.input_snapshot;
+      const history = el('details', { class: 'lw-mini-card', 'data-previous-comparison': 'true' },
+        el('summary', {}, isEn ? 'Previous inputs · applies only to that version' : '查看上次输入 · 只适用于旧版'),
+        el('pre', { class: 'lw-code-pre' }, [earlier.left_prose, earlier.left_sketch, earlier.right_prose, earlier.right_sketch].join('\n')));
+      if (hasComparisonSeal(previousComparison)) {
+        history.append(el('p', { class: 'lw-band-note' }, isEn
+          ? `Previous mapping only · certificate ${previousComparison.dcert_sha256}`
+          : `只对应旧版映射的证书 ${previousComparison.dcert_sha256}`));
+      }
+      compareOutEl.append(history);
+    }
+  }
+
+  function edited() {
+    interacted = true;
+    ++comparisonRevision;
+    lastCompareResult = null;
+    resetReview();
+    renderHiddenToggles();
+    showDraft();
+  }
+
   async function executeCompare() {
     if (!compareOutEl) return;
-    const sketchOrigin = originToggleEl?.checked ? 'L1_NATIVE_WEN' : 'S2_UNTRUSTED_SKETCH';
+    const revision = ++comparisonRevision;
+    const draft = readDraft();
+    const snapshot = JSON.stringify(draft);
+    if (JSON.stringify(reviewedDraft) !== snapshot || !originToggleEl?.checked) resetReview();
+    lastCompareResult = null;
+    const status = draftStatus(draft);
+    if (status) {
+      showDraft(status);
+      return;
+    }
+    submittedDraft = draft;
+    showDraft('pending');
     const payload = {
-      preset_id: currentPreset?.id || null,
-      left_prose: leftProseEl?.value || '',
-      right_prose: rightProseEl?.value || '',
-      left_sketch: leftSketchEl?.value || '',
-      right_sketch: rightSketchEl?.value || '',
-      sketch_origin: sketchOrigin,
-      active_toggles: { ...activeToggles },
-      preset_meta: currentPreset,
+      ...draft, reviewed_input: reviewedDraft,
+      sketch_origin: reviewedDraft ? 'L1_NATIVE_WEN' : 'S2_UNTRUSTED_SKETCH',
     };
     let res;
     try {
       res = await runWorker({ tab: 'sitop_compare', input: payload });
-    } catch (err) {
-      res = {
-        verdict: 'OPEN_LOCUS',
-        subcode: 'UNMAPPED_YET',
-        trust_badge: 'S2_UNTRUSTED_SKETCH',
-        sketch_origin: sketchOrigin,
-        summary_zh: `核引擎调用异常：${err?.message || err}`,
-        summary_en: `Kernel invocation error: ${err?.message || err}`,
-      };
+    } catch {
+      res = { status: 'unavailable', input_snapshot: draft };
     }
+    if (revision !== comparisonRevision || snapshot !== JSON.stringify(readDraft())) return;
+    if (JSON.stringify(res?.input_snapshot) !== snapshot || (res.status === 'compared' && res.reviewed !== !!reviewedDraft)) {
+      showDraft('invalid');
+      return;
+    }
+    if (res.status !== 'compared') {
+      showDraft(res.status);
+      return;
+    }
+    if (res.reviewed || !previousComparison?.reviewed) previousComparison = res;
     lastCompareResult = res;
     mountCompareVerdict(res);
   }
 
-  compareRunBtn?.addEventListener('click', executeCompare);
-  originToggleEl?.addEventListener('change', executeCompare);
+  for (const field of Object.values(fields)) field?.addEventListener('input', edited);
+  compareRunBtn?.addEventListener('click', () => {
+    interacted = true;
+    executeCompare();
+  });
+  originToggleEl?.addEventListener('change', () => {
+    interacted = true;
+    const draft = readDraft();
+    reviewedDraft = originToggleEl.checked && !missingComparisonFields(draft).length ? draft : null;
+    executeCompare();
+  });
 
   // Screen 1 Single-Expression Mode
   const singlePresetSel = document.querySelector('#lw-single-preset');
@@ -1335,11 +1404,11 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
       ? 'Flipping 1 bit in the live certificate and replaying on both Frozen Rust and Self-Hosted Wen kernels…'
       : '正在亲手翻转现场证书中的 1 个比特并送交冻结 Rust 核与自举文核复算…'));
     try {
-      const tRes = await runWorker({ tab: 'sitop_tamper', input: {} });
+      const tRes = await runWorker({ tab: 'sitop_tamper', input: { scripture: true } });
       lastScreen2TamperResult = tRes;
       renderTamperResultCard(screen2TamperSlot, tRes, currentLang);
     } catch (err) {
-      const errRes = { rejected: true, code: 'E-TAMPER-REJECTED', detail: String(err?.message || err) };
+      const errRes = { rejected: false, code: 'E-REPLAY', detail: String(err?.message || err) };
       lastScreen2TamperResult = errRes;
       renderTamperResultCard(screen2TamperSlot, errRes, currentLang);
     }
@@ -1535,12 +1604,14 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
     if (syncSurface) {
       scriptureSurface = currentLang === 'en' ? 'en' : 'wen';
     }
-    applyPresetProseForLang(currentPreset);
+    // Translating the interface must not rewrite edits or reuse a confirmation.
+    if (initialDraft && !interacted) loadComparePreset(currentPreset);
     renderParentLawStrip();
     renderComparePresets();
     renderHiddenToggles();
     renderSinglePresetOptions();
     if (lastCompareResult) mountCompareVerdict(lastCompareResult);
+    else if (initialDraft) showDraft(draftState);
     if (lastSingleResult && singleOutEl) renderSingleAbduceCard(singleOutEl, lastSingleResult, currentLang);
     if (lastSelfProofResult && selfProofOut) renderSelfProofTimeline(selfProofOut, lastSelfProofResult, currentLang);
     if (lastScreen2TamperResult && screen2TamperSlot && !screen2TamperSlot.hidden) {

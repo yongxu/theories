@@ -159,6 +159,11 @@ const steps = [
     args: ["--no-maglev", "wen/tests/test_seed_workbench.mjs"],
   },
   {
+    name: "living-reconsider",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_living_reconsider.mjs"],
+  },
+  {
     name: "reading-handoff",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs"],

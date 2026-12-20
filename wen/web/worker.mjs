@@ -3110,13 +3110,13 @@ export async function createHandler(readBytes = null, options = {}) {
           input,
           tryGetModuleInvoker,
           readDistJson: (f) => readDistJson(f, true),
-          handleElab: (src) => handle({ tab: 'elab', input: src }),
           getElab,
           verifyDualMirror,
         });
       case 'sitop_tamper':
         return runSitopTamper({
           input,
+          getElab,
           handleElab: (src) => handle({ tab: 'elab', input: src }),
           verifyDualMirror,
           applyDcertTamper,

@@ -23,7 +23,6 @@ import {
 import {
   REPO_LAYOUT,
   UI_I18N,
-  FALLBACK_COMPARE_PRESETS,
   MOTHER_SCRIPTURE_CHAPTERS,
   getOpenMirrorSnippets,
 } from '../web/living_content.mjs';
@@ -48,12 +47,13 @@ const readDistJson = async (fname) => {
     return null;
   }
 };
-const handler = await createHandler(readDist, { readDistJson });
+const handler = await createHandler(readDist, { readJson: readDistJson });
 
 // 2. Screen 1: Dual-expression comparison, strict S2 vs L1 separation, interactive `若...` toggles, 1-bit tamper
 const goldenDoc = await readDistJson('wenli_sitop_golden_v1.json');
 const gv01 = goldenDoc?.vectors?.find((v) => v.id === 'GV01_jieze_vs_rl_proxy_drain') || null;
-const drainPreset = gv01 || FALLBACK_COMPARE_PRESETS[0];
+assert.ok(gv01, 'Native E2E requires the curated graphs. Missing-engine coverage lives in test_living_reconsider.mjs.');
+const drainPreset = gv01;
 const cmpProse = await handler({
   tab: 'sitop_compare',
   input: {
@@ -93,7 +93,7 @@ assert.equal(cmpL1.dual_kernel_agree, true);
 assert.match(cmpL1.dcert_sha256 ?? '', /^[0-9a-f]{64}$/);
 
 // Interactive `若...` toggle flips verdict live (GV01 supply=4 -> FIBER_SPLIT_HOMONYM; GV03 n_takers=1 -> OPERATOR_ISOMORPHIC)
-if (gv01) {
+{
   const cmpToggleSplit = await handler({
     tab: 'sitop_compare',
     input: {
@@ -109,6 +109,8 @@ if (gv01) {
   assert.equal(cmpToggleSplit.trust_badge, 'S2_UNTRUSTED_SKETCH', 'Prose-derived toggle split must respect S2 ceiling');
   assert.equal(cmpToggleSplit.layer_badges?.skeleton_relation, 'COUNTEREXAMPLE_EVAL_VERIFIED');
   assert.ok(cmpToggleSplit.counterexample_witness?.sigma_star, 'Toggle split emits evaluable σ*');
+  assert.equal(cmpToggleSplit.counterexample_witness.left_val, true);
+  assert.equal(cmpToggleSplit.counterexample_witness.right_val, false);
 
   const cmpToggleSplitL1 = await handler({
     tab: 'sitop_compare',
@@ -138,7 +140,34 @@ if (gv01) {
   });
   assert.equal(cmpHorizon.verdict, 'SAME_CORE_SHIFTED_HORIZON');
   assert.ok(cmpHorizon.horizon_delta, 'Horizon shift reports ΔH');
+  const cmpSame = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv03.id,
+      left_sketch: gv03.left_sketch,
+      right_sketch: gv03.left_sketch,
+      active_toggles: { n_takers: '1' },
+      sketch_origin: 'L1_NATIVE_WEN',
+    },
+  });
+  assert.equal(cmpSame.verdict, 'OPERATOR_ISOMORPHIC');
+  assert.equal(cmpSame.trust_badge, 'S2_UNTRUSTED_SKETCH', 'A checked box cannot promote S2 graph assumptions');
+  assert.equal(cmpSame.horizon_delta, null);
 
+  // The native evaluator collapses a missing variable into false. Neither
+  // a missing B variable nor the omitted A conditions are a counterexample.
+  const gv04 = goldenDoc.vectors.find((v) => v.id === 'GV04_strict_refinement_intact_anchored_chain');
+  const door = '境 场。器 门。者 人。人 抓 门。';
+  for (const pair of [
+    { preset_id: gv04.id, left_sketch: gv04.left_sketch, right_sketch: gv04.right_sketch },
+    { left_sketch: door + '必 甲。', right_sketch: door + '必 乙。' },
+  ]) {
+    const missing = await handler({ tab: 'sitop_compare', input: { ...pair, sketch_origin: 'L1_NATIVE_WEN' } });
+    assert.equal(missing.status, 'witness');
+    assert.equal(missing.verdict, 'OPEN_LOCUS');
+    assert.equal(missing.counterexample_witness, null);
+    assert.equal(missing.dcert_sha256, undefined);
+  }
   const gv09 = goldenDoc.vectors.find((v) => v.id === 'GV09_vacuity_bot_iso_bot_trap');
   const cmpVac = await handler({
     tab: 'sitop_compare',
@@ -154,50 +183,21 @@ if (gv01) {
   assert.equal(cmpVac.verdict, 'OPEN_LOCUS');
   assert.equal(cmpVac.open_subcode, 'VACUOUS_CONFLICT');
   assert.equal(cmpVac.vacuity_rejected, true);
-} else {
-  const cmpToggleSplit = await handler({
-    tab: 'sitop_compare',
-    input: {
-      preset_id: drainPreset.id,
-      left_sketch: drainPreset.left_sketch,
-      right_sketch: drainPreset.toggles[0].alt_sketch,
-      sketch_origin: 'S2_UNTRUSTED_SKETCH',
-      active_toggles: { [drainPreset.toggles[0].key]: drainPreset.toggles[0].values[1] },
-      preset_meta: drainPreset,
-    },
-  });
-  assert.equal(cmpToggleSplit.verdict, 'FIBER_SPLIT_HOMONYM');
-  assert.equal(cmpToggleSplit.trust_badge, 'S2_UNTRUSTED_SKETCH', 'Prose-derived toggle split must respect S2 ceiling');
-  assert.equal(cmpToggleSplit.layer_badges?.skeleton_relation, 'COUNTEREXAMPLE_EVAL_VERIFIED');
-  assert.ok(cmpToggleSplit.counterexample_witness?.sigma_star, 'Toggle split emits evaluable σ*');
-
-  const cmpToggleSplitL1 = await handler({
-    tab: 'sitop_compare',
-    input: {
-      preset_id: gv01.id,
-      left_sketch: gv01.left_sketch,
-      right_sketch: gv01.right_sketch.replace(/补\s*\d+/, '补 4'),
-      sketch_origin: 'L1_NATIVE_WEN',
-      active_toggles: { supply: '4' },
-      preset_meta: gv01,
-    },
-  });
-  assert.equal(cmpToggleSplitL1.verdict, 'FIBER_SPLIT_HOMONYM');
-  assert.equal(cmpToggleSplitL1.trust_badge, 'COUNTEREXAMPLE_EVAL_VERIFIED');
-
-  const cmpToggleHorizon = await handler({
-    tab: 'sitop_compare',
-    input: {
-      preset_id: drainPreset.id,
-      left_sketch: drainPreset.left_sketch,
-      right_sketch: drainPreset.toggles[1].alt_sketch,
-      sketch_origin: 'S2_UNTRUSTED_SKETCH',
-      active_toggles: { [drainPreset.toggles[1].key]: drainPreset.toggles[1].values[1] },
-      preset_meta: drainPreset,
-    },
-  });
-  assert.equal(cmpToggleHorizon.verdict, 'SAME_CORE_SHIFTED_HORIZON');
-  assert.ok(cmpToggleHorizon.horizon_delta, 'Horizon shift reports ΔH');
+  // Removing one final punctuation mark bypassed the curated graph. The
+  // native parser emits zero operators and the sealer accepts an empty map.
+  for (const [left_sketch, right_sketch] of [
+    [gv09.left_sketch.replace(/。$/, ''), gv09.right_sketch], ['。', '。'],
+    ['。', '器 泽。'], ['器 泽。', '。'],
+  ]) {
+    const empty = await handler({
+      tab: 'sitop_compare', input: { preset_id: gv09.id, left_sketch, right_sketch, sketch_origin: 'L1_NATIVE_WEN' },
+    });
+    assert.equal(empty.verdict, 'OPEN_LOCUS');
+    assert.equal(empty.status, 'empty');
+    assert.equal(empty.trust_badge, 'S2_UNTRUSTED_SKETCH');
+    assert.equal(empty.bijection, null);
+    assert.equal(empty.dcert_sha256, undefined);
+  }
 }
 
 // 1-click 1-bit tamper rejection on Screen 1
@@ -207,6 +207,9 @@ assert.equal(tamperOut.agree, true, 'Both kernels must agree on tamper rejection
 assert.equal(tamperOut.rust_code, 'E-CERT-BAD-CHECKSUM');
 assert.equal(tamperOut.wen_code, 'E-CERT-BAD-CHECKSUM');
 console.log('PASS Screen 1: sitop_compare (S2 vs L1 honesty, live 若... toggles, 1-bit dual-kernel tamper rejection)');
+
+const bookTamper = await handler({ tab: 'sitop_tamper', input: { scripture: true } });
+assert.equal(bookTamper.rejected, true, 'Screen 2 still tests its own certificate');
 
 // 3. Screen 2: Live 5-Step Browser Self-Proof (< 3 seconds!) + All 4 《文理母经》 chapters + core7_print
 const selfProof = await handler({
@@ -317,9 +320,10 @@ console.log('PASS Corner Pure-Local Feedback Card + EN/ZH resolveInitialLang + R
     assert.match(t1, /自然语言草案模式 · 未双核签收/);
     assert.doesNotMatch(t1, /本机自举文核 wen-sitop\.wasm/);
     assert.doesNotMatch(t1, /op_drain_lake|catch_obs|op_step_deplete/);
-    assert.match(t1, /异名同实/);
+    assert.match(t1, /候选算子对应/);
+    assert.doesNotMatch(t1, /异名同实/);
     assert.match(t1, /共同理性四问/);
-    assert.match(t1, /一键翻转证明证书 1 比特试毒/);
+    assert.doesNotMatch(t1, /一键翻转证明证书 1 比特试毒/);
     assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换|bools = \{\}|RHETORICAL_MODIFIER|daoli-elab Op 9|对证伪前提/);
 
     // Checked L1 native skeleton mode DOES show the signed dual-kernel header & badge
@@ -327,6 +331,9 @@ console.log('PASS Corner Pure-Local Feedback Card + EN/ZH resolveInitialLang + R
     const t1L1 = collectText(box);
     assert.match(t1L1, /已由两套独立内核复算签收/);
     assert.match(t1L1, /两套独立内核已验/);
+    assert.match(t1L1, /两侧可成立性未核/);
+    assert.doesNotMatch(t1L1, /异名同实/);
+    assert.match(t1L1, /一键翻转证明证书 1 比特试毒/);
 
     renderSelfProofTimeline(box, selfProof);
     assertNoInlineStyle(box);
@@ -369,15 +376,19 @@ console.log('PASS Corner Pure-Local Feedback Card + EN/ZH resolveInitialLang + R
     const t1En = collectText(box);
     assert.match(t1En, /Prose Mapping \(Human Check Required \/ 验⊭\)/);
     assert.match(t1En, /Prose Draft Mode · Not Dual-Kernel Signed/);
-    assert.match(t1En, /Different Names, Same Law/);
+    assert.match(t1En, /Candidate operator mapping/);
+    assert.doesNotMatch(t1En, /Different Names, Same Law/);
     assert.match(t1En, /Four Questions of Shared Rationality/);
-    assert.match(t1En, /Flip 1 Bit of Proof Certificate/);
+    assert.doesNotMatch(t1En, /Flip 1 Bit of Proof Certificate/);
     assert.doesNotMatch(t1En, /op_drain_lake|catch_obs|op_step_deplete|RHETORICAL_MODIFIER/);
 
     renderCompareVerdict(box, cmpL1, {}, 'en');
     const t1L1En = collectText(box);
     assert.match(t1L1En, /Dual-Kernel Signed/);
     assert.match(t1L1En, /Dual-Kernel Verified/);
+    assert.match(t1L1En, /Satisfiability unverified/);
+    assert.doesNotMatch(t1L1En, /Different Names, Same Law/);
+    assert.match(t1L1En, /Flip 1 Bit of Proof Certificate/);
 
     renderSelfProofTimeline(box, selfProof, 'en');
     assertNoInlineStyle(box);

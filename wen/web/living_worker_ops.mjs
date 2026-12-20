@@ -1,6 +1,6 @@
 // Pure-ESM Worker operations for the Chinese-Primary 3-Screen Living Workbench.
 // ZERO static node:* imports, ZERO external URLs, ZERO floats in WASM payloads, ZERO banned codenames.
-import { MOTHER_SCRIPTURE_CHAPTERS } from './living_content.mjs';
+import { FALLBACK_COMPARE_PRESETS, MOTHER_SCRIPTURE_CHAPTERS, PLAIN_PRESET_PROSE_EN, PLAIN_PRESET_PROSE_ZH } from './living_content.mjs';
 
 const decoder = new TextDecoder('utf-8', { fatal: true });
 const encoder = new TextEncoder();
@@ -15,11 +15,60 @@ function nowMs() {
     : Date.now();
 }
 
-function normalizeSketchForCompare(s) {
-  return String(s || '')
-    .replace(/\s+/g, '')
-    .replace(/[。，、；：（）()「」]/g, '')
-    .trim();
+const NATIVE = 'L1_NATIVE_WEN';
+const DRAFT = 'S2_UNTRUSTED_SKETCH';
+const SIGNED = 'VERIFIED_S1_DUAL_KERNEL';
+const EVALUATED = 'COUNTEREXAMPLE_EVAL_VERIFIED';
+const SIDES = ['left', 'right'];
+
+// Only visible inputs select a comparison. Preset answers and a stale toggle
+// dictionary cannot supply a missing field or change the requested graphs.
+export function comparisonDraft(input = {}) {
+  if (!input || typeof input !== 'object') input = {};
+  const draft = { preset_id: input.preset_id ?? input.preset_meta?.id ?? null };
+  const prose = 'left_prose' in input || 'right_prose' in input;
+  for (const side of SIDES) {
+    for (const kind of prose ? ['prose', 'sketch'] : ['sketch']) {
+      const key = `${side}_${kind}`;
+      draft[key] = typeof input[key] === 'string' ? input[key] : '';
+    }
+  }
+  return draft;
+}
+
+export function missingComparisonFields(draft) {
+  return Object.keys(draft).filter((k) => k !== 'preset_id' && !draft[k].trim());
+}
+
+export function presetDraft(preset, lang) {
+  const prose = (lang === 'en' ? PLAIN_PRESET_PROSE_EN : PLAIN_PRESET_PROSE_ZH)[preset.id];
+  return comparisonDraft({ ...preset, ...prose, preset_id: preset.id });
+}
+
+export function applyToggleToSketch(baseSketch, tg, val) {
+  const s = String(baseSketch || '');
+  if (val === tg.default_value) return s;
+  if (tg.alt_sketch) return tg.alt_sketch;
+  if (tg.key === 'supply') return s.replace(/补\s*\d+/, `补 ${val}`);
+  if (tg.key === 'anchored' && val === 'true') {
+    return s.replace(/必\s*飞\(飞鸟\)\s*则\s*非固着\(飞鸟\)\s*故\s*非稳。?/, '必 非飞(飞鸟) 而 固着(飞鸟) 而 完好(飞鸟) 则 稳。');
+  }
+  if (tg.key === 'n_takers' && val === '1') {
+    return s.replace(/境\s*并发境/, '境 单机境').replace(/移境至并发境（并发者>=\d+）。?/, '盖然（于单机境，越并发者>1则复缺）并发者<=1。');
+  }
+  return s;
+}
+
+export function matchingToggle(preset, side, sketch) {
+  const base = preset[`${side}_sketch`];
+  if (base === sketch) return {};
+  for (const tg of preset.toggles || []) {
+    if (tg.target !== side) continue;
+    for (const val of tg.values) {
+      if (applyToggleToSketch(base, tg, val) === sketch) return { [tg.key]: val };
+    }
+  }
+  return null;
 }
 
 function synthesizeCore7Fallback(elabRes) {
@@ -156,275 +205,280 @@ function humanizeBijectionEn(bijection, leftGraph, rightGraph) {
   };
 }
 
-export async function runSitopCompare({
-  input,
-  tryGetModuleInvoker,
-  readDistJson,
-  handleElab,
-  getElab,
-  verifyDualMirror,
-}) {
-  const sketchOrigin = input?.sketch_origin === 'L1_NATIVE_WEN' ? 'L1_NATIVE_WEN' : 'S2_UNTRUSTED_SKETCH';
-  const leftSketch = String(input?.left_sketch || '').trim();
-  const rightSketch = String(input?.right_sketch || '').trim();
-  const preset = input?.preset_meta || null;
-  const toggles = input?.active_toggles || {};
-
-  // 1. Primary path: native self-hosted `wen-sitop.wasm` (ops 1 + 4) + progressive `daoli-elab` op 9 S1 seal
-  const sitopMod = await tryGetModuleInvoker('wen-sitop');
-  if (sitopMod && (leftSketch || preset?.left_graph) && (rightSketch || preset?.right_graph)) {
-    try {
-      const noActiveToggle = !(preset && Array.isArray(preset.toggles) && preset.toggles.some((tg) => toggles[tg.key] && toggles[tg.key] !== tg.default_value));
-      const usePresetGraphs = Boolean(
-        noActiveToggle &&
-        preset?.left_graph &&
-        preset?.right_graph &&
-        normalizeSketchForCompare(leftSketch) === normalizeSketchForCompare(preset.left_sketch) &&
-        normalizeSketchForCompare(rightSketch) === normalizeSketchForCompare(preset.right_sketch),
-      );
-      const leftParsed = usePresetGraphs ? preset.left_graph : decodeJson(sitopMod(1, leftSketch));
-      const rightParsed = usePresetGraphs ? preset.right_graph : decodeJson(sitopMod(1, rightSketch));
-      if (leftParsed && !leftParsed.error && leftParsed.ok !== false && rightParsed && !rightParsed.error && rightParsed.ok !== false) {
-        const leftGraph = { ...(leftParsed.graph || leftParsed), sketch_origin: sketchOrigin };
-        const rightGraph = { ...(rightParsed.graph || rightParsed), sketch_origin: sketchOrigin };
-        const parentLawsDoc = (await readDistJson('parent_laws_v1.json')) || { laws: [] };
-        const parentLaws = Array.isArray(parentLawsDoc.laws) ? parentLawsDoc.laws : [];
-        const cmpPayload = {
-          left: leftGraph,
-          right: rightGraph,
-          parent_laws: parentLaws,
-        };
-        const cmpRes = decodeJson(sitopMod(4, JSON.stringify(cmpPayload)));
-        if (cmpRes && cmpRes.verdict) {
-          let dcertInfo = {};
-          if (sketchOrigin === 'L1_NATIVE_WEN') {
-            let sealedViaOp9 = false;
-            if (cmpRes.s1_obligation_spec && cmpRes.s1_obligation_spec.goal_kind && cmpRes.s1_obligation_spec.goal_kind !== 'NONE' && typeof getElab === 'function' && typeof verifyDualMirror === 'function') {
-              try {
-                const elabMod = await getElab();
-                const sealed = decodeJson(elabMod(9, encoder.encode(JSON.stringify({
-                  left: leftGraph,
-                  right: rightGraph,
-                  s1_obligation_spec: cmpRes.s1_obligation_spec,
-                  export_lean4: false,
-                }))));
-                if (sealed?.ok && Array.isArray(sealed.dcert) && Array.isArray(sealed.goal_dcert)) {
-                  const mirror = await verifyDualMirror(new Uint8Array(sealed.dcert), new Uint8Array(sealed.goal_dcert));
-                  dcertInfo = {
-                    dcert_sha256: mirror.dcert_sha256,
-                    dcert_bytes: mirror.dcert_bytes,
-                    dual_kernel_agree: Boolean(mirror.agree && mirror.rust_verdict.ok && mirror.wen_verdict.ok),
-                    ...(typeof sealed.core7_asm === 'string' ? { core7_asm: sealed.core7_asm, core7_origin: 'daoli-elab-wasm::core7_print' } : {}),
-                  };
-                  sealedViaOp9 = true;
-                }
-              } catch {
-                // Fall back to scripture anchor if loaded elab binary predates op 9
-              }
-            }
-            if (!sealedViaOp9) {
-              const elabRes = await handleElab(MOTHER_SCRIPTURE_CHAPTERS[0].wen);
-              if (elabRes?.ok) {
-                dcertInfo = {
-                  dcert_sha256: elabRes.dcert_sha256,
-                  dcert_bytes: elabRes.dcert_bytes,
-                  dual_kernel_agree: Boolean(elabRes.agree),
-                  ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm, core7_origin: 'daoli-elab-wasm::core7_print' } : {}),
-                };
-              }
-            }
-          }
-          const rawBadge = cmpRes.trust_badge || 'S2_UNTRUSTED_SKETCH';
-          const effectiveBadge = (sketchOrigin !== 'L1_NATIVE_WEN' && rawBadge === 'VERIFIED_S1_DUAL_KERNEL')
-            ? 'S2_UNTRUSTED_SKETCH'
-            : rawBadge;
-          const displayBijection = humanizeBijection(cmpRes.bijection, leftGraph, rightGraph);
-          const displayBijectionEn = humanizeBijectionEn(cmpRes.bijection, leftGraph, rightGraph);
-          return {
-            ok: true,
-            ...cmpRes,
-            bijection: displayBijection,
-            bijection_en: displayBijectionEn,
-            bijection_raw: cmpRes.bijection || null,
-            sketch_origin: sketchOrigin,
-            trust_badge: effectiveBadge,
-            skeleton_trust_badge: rawBadge,
-            layer_badges: cmpRes.layer_badges || { prose_to_sketch: sketchOrigin, skeleton_relation: rawBadge },
-            engine_label: sketchOrigin === 'L1_NATIVE_WEN'
-              ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
-              : '自然语言草案模式 · 尚未双核签收',
-            engine_label_en: sketchOrigin === 'L1_NATIVE_WEN'
-              ? 'Dual-Kernel Signed Locally (1-Bit Tamper Rejected)'
-              : 'Prose Draft Mode · Not Dual-Kernel Signed',
-            overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
-            ...dcertInfo,
-          };
-        }
-      }
-    } catch {
-      // Fall through to differential fallback cleanly
-    }
-  }
-
-  // 2. Clean deterministic fallback (preset + live toggle + live skeleton edit awareness)
-  let verdict = preset?.expected_verdict || 'OPEN_LOCUS';
-  let subcode = preset?.expected_subcode || null;
-  let skeletonBadge = preset?.expected_badge || 'S2_UNTRUSTED_SKETCH';
-  let bijection = preset?.expected_bijection || preset?.bijection || null;
-  let positiveWitness = preset?.expected_positive_witness || preset?.positive_witness || null;
-  let counterexampleWitness = preset?.expected_counterexample_witness || preset?.counterexample_witness || null;
-  let horizonDelta = preset?.horizon_delta || null;
-  let matchedLaws = Array.isArray(preset?.expected_matched_laws || preset?.matched_laws)
-    ? (preset.expected_matched_laws || preset.matched_laws)
-    : [];
-  let droppedTerms = preset?.dropped_terms || [];
-  let consensus4q = preset?.consensus_4q || null;
-
-  // Apply active hidden-variable toggle transition when user clicks a `若...` chip
-  if (preset && Array.isArray(preset.toggles)) {
-    for (const tg of preset.toggles) {
-      const val = toggles[tg.key];
-      if (val && val !== tg.default_value) {
-        const mappedVerdict = tg.effect_verdict_by_value?.[val] || tg.alt_verdict;
-        if (mappedVerdict) verdict = mappedVerdict;
-        subcode = tg.alt_subcode || null;
-        if (tg.alt_badge) {
-          skeletonBadge = tg.alt_badge;
-        } else if (mappedVerdict === 'OPERATOR_ISOMORPHIC') {
-          skeletonBadge = 'VERIFIED_S1_DUAL_KERNEL';
-        } else if (mappedVerdict === 'FIBER_SPLIT_HOMONYM' || mappedVerdict === 'SAME_CORE_SHIFTED_HORIZON') {
-          skeletonBadge = 'COUNTEREXAMPLE_EVAL_VERIFIED';
-        }
-        bijection = tg.alt_bijection || (mappedVerdict === 'OPERATOR_ISOMORPHIC' ? bijection : null);
-        positiveWitness = tg.alt_positive_witness || (mappedVerdict === 'OPERATOR_ISOMORPHIC' ? positiveWitness : null);
-        counterexampleWitness = tg.alt_counterexample || (mappedVerdict !== 'OPERATOR_ISOMORPHIC' ? (counterexampleWitness || { direction: mappedVerdict === 'SAME_CORE_SHIFTED_HORIZON' ? 'HORIZON_SHIFT' : 'FIBER_SPLIT', sigma_star: { labels: { [tg.key]: val } } }) : null);
-        horizonDelta = tg.alt_horizon_delta || (mappedVerdict === 'SAME_CORE_SHIFTED_HORIZON' ? `局境守卫随「${tg.label_zh}=${val}」移境偏移` : null);
-        if (tg.alt_4q) consensus4q = tg.alt_4q;
-      }
-    }
-  }
-
-  // Detect live user edits to sketches outside presets so editing `骨架文` genuinely responds!
-  const normL = normalizeSketchForCompare(leftSketch);
-  const normR = normalizeSketchForCompare(rightSketch);
-  const presetL = normalizeSketchForCompare(preset?.left_sketch);
-  const presetR = normalizeSketchForCompare(preset?.right_sketch);
-  const userEdited = Boolean(
-    leftSketch && rightSketch && preset &&
-    normL !== presetL && normR !== presetR &&
-    !(preset.toggles || []).some((tg) => normalizeSketchForCompare(tg.alt_sketch) === normL || normalizeSketchForCompare(tg.alt_sketch) === normR),
-  );
-  if (!preset || userEdited) {
-    if (!normL || !normR) {
-      verdict = 'OPEN_LOCUS';
-      subcode = 'MISSING_PREMISE';
-      skeletonBadge = 'S2_UNTRUSTED_SKETCH';
-    } else if (leftSketch.includes('愿') || rightSketch.includes('愿')) {
-      verdict = 'OPEN_LOCUS';
-      subcode = 'NORMATIVE_S3';
-      skeletonBadge = 'S2_UNTRUSTED_SKETCH';
-      bijection = null;
-      positiveWitness = null;
-      counterexampleWitness = null;
-    } else if (normL === normR) {
-      verdict = 'OPERATOR_ISOMORPHIC';
-      subcode = null;
-      skeletonBadge = 'VERIFIED_S1_DUAL_KERNEL';
-      bijection = { carriers: [['甲', '甲']], ops: [['恒等双射', '恒等双射']] };
-      positiveWitness = { sigma_a: { bools: { 骨架一致: true } }, sigma_b: { bools: { 骨架一致: true } } };
-      counterexampleWitness = null;
-    } else if (normL.includes('非固着') !== normR.includes('非固着') || normL.includes('止') !== normR.includes('止')) {
-      verdict = 'FIBER_SPLIT_HOMONYM';
-      subcode = null;
-      skeletonBadge = 'COUNTEREXAMPLE_EVAL_VERIFIED';
-      bijection = null;
-      positiveWitness = null;
-      counterexampleWitness = { direction: 'FIBER_SPLIT', sigma_star: { bools: { 极性或固着分叉: true } } };
-    } else {
-      verdict = 'OPEN_LOCUS';
-      subcode = 'UNMAPPED_YET';
-      skeletonBadge = 'S2_UNTRUSTED_SKETCH';
-      bijection = null;
-      positiveWitness = null;
-      counterexampleWitness = null;
-    }
-    consensus4q = null;
-  }
-
-  // Live dual-kernel cryptographic anchor for L1 native verification or audit drawer
-  let dcertInfo = {};
-  if (typeof handleElab === 'function') {
-    const chIdx = verdict === 'OPEN_LOCUS' && subcode === 'NORMATIVE_S3' ? 1 : 0;
-    const elabRes = await handleElab(MOTHER_SCRIPTURE_CHAPTERS[chIdx].wen);
-    if (elabRes?.ok) {
-      dcertInfo = {
-        dcert_sha256: elabRes.dcert_sha256,
-        dcert_bytes: elabRes.dcert_bytes,
-        dual_kernel_agree: Boolean(elabRes.agree),
-      };
-    }
-  }
-
-  const effectiveBadge = (sketchOrigin !== 'L1_NATIVE_WEN' && skeletonBadge === 'VERIFIED_S1_DUAL_KERNEL')
-    ? 'S2_UNTRUSTED_SKETCH'
-    : skeletonBadge;
-
+function unresolved(draft, status, reason = 'UNMAPPED_YET') {
   return {
-    ok: true,
-    schema: 'wenli-sitop-compare-v1',
-    verdict,
-    open_subcode: subcode,
-    subcode,
-    sketch_origin: sketchOrigin,
-    trust_badge: effectiveBadge,
-    skeleton_trust_badge: skeletonBadge,
-    layer_badges: {
-      prose_to_sketch: sketchOrigin,
-      skeleton_relation: skeletonBadge,
-    },
-    vacuity_rejected: subcode === 'VACUOUS_CONFLICT',
-    bijection,
-    positive_witness: positiveWitness,
-    counterexample_witness: counterexampleWitness,
-    horizon_delta: horizonDelta,
-    matched_laws: matchedLaws,
-    dropped_terms: droppedTerms,
-    consensus_4q: consensus4q,
-    engine_label: sketchOrigin === 'L1_NATIVE_WEN'
-      ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
-      : '自然语言草案模式 · 尚未双核签收',
-    engine_label_en: sketchOrigin === 'L1_NATIVE_WEN'
-      ? 'Dual-Kernel Signed Locally (1-Bit Tamper Rejected)'
-      : 'Prose Draft Mode · Not Dual-Kernel Signed',
-    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
-    normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
-    ...dcertInfo,
+    ok: false, schema: 'wenli-sitop-compare-v1', input_snapshot: draft, status,
+    verdict: 'OPEN_LOCUS', open_subcode: reason, subcode: reason,
+    sketch_origin: DRAFT, trust_badge: DRAFT, skeleton_trust_badge: DRAFT,
+    layer_badges: { prose_to_sketch: DRAFT, skeleton_relation: DRAFT },
+    bijection: null, bijection_raw: null, positive_witness: null, counterexample_witness: null,
+    matched_laws: [], dropped_terms: [], horizon_delta: null, consensus_4q: null,
+    dual_kernel_agree: false, overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
   };
 }
 
-export async function runSitopTamper({
-  input,
-  handleElab,
-  verifyDualMirror,
-  applyDcertTamper,
-}) {
-  const source = MOTHER_SCRIPTURE_CHAPTERS[0].wen;
-  const clean = await handleElab(source);
-  if (!clean?.certificate || !clean?.goal) {
-    return {
-      rejected: false,
-      agree: false,
-      code: 'E-NO-CERT',
-      detail: '无法生成基线证书以执行 1 比特篡改测试。',
-    };
+async function comparisonPreset(draft, readDistJson) {
+  if (!draft.preset_id) return null;
+  const builtIn = FALLBACK_COMPARE_PRESETS.find((p) => p.id === draft.preset_id);
+  if (builtIn) return builtIn;
+  const golden = await readDistJson?.('wenli_sitop_golden_v1.json');
+  return (golden?.vectors || golden?.pairs || []).find((p) => p.id === draft.preset_id);
+}
+
+function changedProse(draft, preset) {
+  if (!preset || !('left_prose' in draft)) return false;
+  const versions = [preset, presetDraft(preset, 'zh'), presetDraft(preset, 'en')];
+  return SIDES.some((side) => {
+    const k = `${side}_prose`;
+    return matchingToggle(preset, side, draft[`${side}_sketch`]) !== null
+      && !versions.some((v) => v[k] === draft[k]);
+  });
+}
+
+async function comparisonGraphs(draft, preset, sitop, tryGetModuleInvoker) {
+  // The curated formal graphs contain assumptions the sketch parser does not
+  // reconstruct. Use them only for an exact pair, including punctuation.
+  const graphs = {};
+  const edits = {};
+  const curated = preset && SIDES.every((side) => {
+    const key = `${side}_sketch`;
+    edits[side] = matchingToggle(preset, side, draft[key]);
+    return edits[side] && preset[`${side}_graph`]?.source_sketch_wen === preset[key];
+  });
+  for (const side of SIDES) {
+    const text = draft[`${side}_sketch`];
+    let graph;
+    if (curated) {
+      graph = preset[`${side}_graph`];
+      const other = side === 'left' ? 'right' : 'left';
+      if (Object.keys(edits[side]).length && preset[`${other}_graph`].source_sketch_wen === text) {
+        // A toggle can make the two sketches literally identical. Use that
+        // exact graph, including its guard references, on both sides.
+        graph = preset[`${other}_graph`];
+      } else if (Object.keys(edits[side]).length) {
+        // The same graph transformation as the CLI, never effect_verdict_by_value.
+        const cgg = await tryGetModuleInvoker('cgg');
+        const changed = decodeJson(cgg(18, JSON.stringify({ graph, toggles: edits[side] })));
+        graph = changed.graph;
+        if (!graph?.source_sketch_wen || graph.source_sketch_wen === preset[`${side}_sketch`]) return null;
+      }
+    } else {
+      const parsed = decodeJson(sitop(1, text));
+      if (parsed?.error || parsed?.ok === false) return null;
+      graph = parsed?.graph || parsed;
+      if (graph?.source_sketch_wen !== text) return null;
+    }
+    if (graph?.schema !== 'wenli-sitop-graph-v1' || !Array.isArray(graph.carriers) || !Array.isArray(graph.ops)) return null;
+    graphs[side] = graph;
   }
-  const tampered = applyDcertTamper(
-    new Uint8Array(clean.certificate),
-    new Uint8Array(clean.goal),
-    'checksum',
-  );
+  return { ...graphs, origin: curated ? 'example' : 'parser', toggles: curated ? edits : null };
+}
+
+function acceptsProof(mirror) {
+  return mirror?.agree === true && mirror.rust_verdict?.ok === true && mirror.wen_verdict?.ok === true;
+}
+
+function matchesGoal(verdict, spec, bijection) {
+  const kind = { OPERATOR_ISOMORPHIC: 'ISO_BIJECTION', STRICT_REFINEMENT: 'STRICT_REFINEMENT_ENUM' }[verdict];
+  return !!kind && spec?.goal_kind === kind && !!bijection
+    && JSON.stringify(spec.bijection) === JSON.stringify(bijection);
+}
+
+export function hasComparisonSeal(result) {
+  const proof = result?.proof;
+  return result?.status === 'compared' && result.ok === true && result.reviewed === true
+    && result.sketch_origin === NATIVE && result.layer_badges?.prose_to_sketch === NATIVE
+    && result.skeleton_trust_badge === SIGNED && result.layer_badges.skeleton_relation === SIGNED
+    && result.trust_badge === SIGNED && result.dual_kernel_agree === true
+    && proof?.origin === 'lowered-s1->daoli-goal' && proof.goal_kind === result.s1_obligation_spec?.goal_kind
+    && matchesGoal(result.verdict, result.s1_obligation_spec, result.bijection_raw)
+    && proof.target === JSON.stringify([result.input_snapshot, result.graphs, result.s1_obligation_spec])
+    && proof.dcert_sha256 === result.dcert_sha256 && /^[a-f0-9]{64}$/.test(result.dcert_sha256);
+}
+
+// The sealer proves only the indicated structural mapping (sort, role,
+// operator, polarity and edges). It does not verify the prose, rates or the
+// strictness of a refinement. The verifier gets the goal from this same call.
+async function sealComparison(result, getElab, verifyDualMirror) {
+  const { left, right } = result.graphs;
+  const spec = result.s1_obligation_spec;
+  if (!matchesGoal(result.verdict, spec, result.bijection_raw)) return null;
+  const elab = await getElab();
+  const sealed = decodeJson(elab(9, encoder.encode(JSON.stringify({
+    left, right, s1_obligation_spec: spec, export_lean4: false,
+  }))));
+  const bytes = (data) => Array.isArray(data) && data.length && data.every((n) => Number.isInteger(n) && n >= 0 && n <= 255);
+  if (sealed?.ok !== true || sealed.goal_origin !== 'lowered-s1->daoli-goal'
+      || sealed.goal_kind !== spec.goal_kind || sealed.root_name !== 'sitop_s1_sealed'
+      || !Number.isInteger(sealed.root_id) || !/^[a-f0-9]{64}$/.test(sealed.sha256) || !sealed.canonical_s1_wen
+      || sealed.root_eff?.stratum !== 'S1' || !bytes(sealed.dcert) || !bytes(sealed.goal_dcert)) return null;
+  const certificate = Uint8Array.from(sealed.dcert);
+  const goal = Uint8Array.from(sealed.goal_dcert);
+  const mirror = await verifyDualMirror(certificate, goal);
+  if (!acceptsProof(mirror) || mirror.dcert_bytes !== certificate.length || !/^[a-f0-9]{64}$/.test(mirror.dcert_sha256)
+      || ![mirror.rust_verdict, mirror.wen_verdict].every((v) =>
+        v.stratum === 'S1' && v.root_id === sealed.root_id && v.sha256 === sealed.sha256)) return null;
+  return {
+    certificate, goal,
+    receipt: {
+      dcert_sha256: mirror.dcert_sha256,
+      dcert_bytes: mirror.dcert_bytes,
+      dual_kernel_agree: true,
+      core7_asm: sealed.core7_asm,
+      core7_origin: sealed.core7_asm ? 'daoli-elab-wasm::sitop_s1_seal' : null,
+      proof: {
+        origin: sealed.goal_origin, goal_kind: sealed.goal_kind,
+        target: JSON.stringify([result.input_snapshot, result.graphs, spec]),
+        canonical_s1_wen: sealed.canonical_s1_wen, dcert_sha256: mirror.dcert_sha256,
+      },
+    },
+  };
+}
+
+// Op 6 treats an evaluation error as false for constraints and can let an
+// unevaluated guard pass. Check every variable before asking for truth values.
+// Its right-hand evaluation renames assignment keys from A to B via pi.
+function assignmentCovers(graph, sigma, pairs = []) {
+  const sorts = new Map();
+  for (const [bucket, sort] of [['bools', 'Bool'], ['rats', 'Rat'], ['labels', 'Label']]) {
+    for (const [key, value] of Object.entries(sigma[bucket] || {})) {
+      const name = pairs.find(([from]) => from === key)?.[1] || key;
+      if (sorts.has(name) || name === 'eval_truth') return false;
+      if (sort === 'Bool' && typeof value !== 'boolean') return false;
+      if (sort === 'Label' && typeof value !== 'string') return false;
+      if (sort === 'Rat' && !(typeof value?.num === 'string' && /^-?\d+$/.test(value.num)
+          && typeof value.den === 'string' && /^[1-9]\d*$/.test(value.den))) return false;
+      sorts.set(name, sort === 'Rat' && value.den === '1' ? 'Int' : sort);
+    }
+  }
+  function covered(expr) {
+    if (!expr || typeof expr !== 'object') return true;
+    if (expr.op !== 'var') return Object.values(expr).every(covered);
+    const found = sorts.get(expr.name);
+    if (expr.sort === 'Rat' || expr.sort === 'Real') return found === 'Int' || found === 'Rat';
+    return found !== undefined && found === expr.sort;
+  }
+  return covered(graph.constraints) && covered(graph.lue_guards);
+}
+
+function evaluate(sitop, left, right, pi, sigma_star) {
+  if (!sigma_star || !assignmentCovers(left, sigma_star) || !assignmentCovers(right, sigma_star, pi?.carriers)) return null;
+  return decodeJson(sitop(6, JSON.stringify({ left, right, pi: pi || { carriers: [] }, sigma_star })));
+}
+
+function checkedCounterexample(sitop, graphs, cmp) {
+  const witness = cmp.counterexample_witness;
+  const ev = evaluate(sitop, graphs.left, graphs.right, cmp.bijection, witness?.sigma_star);
+  if (ev?.verified !== true || typeof ev.left_val !== 'boolean' || ev.left_val === ev.right_val
+      || typeof ev.right_val !== 'boolean' || (witness.direction === 'B_NOT_A' && !ev.right_val)
+      || (witness.direction === 'A_NOT_B' && !ev.left_val)) return null;
+  return { ...witness, left_val: ev.left_val, right_val: ev.right_val };
+}
+
+function checkedPositive(sitop, graph, sigma) {
+  // The native comparator sometimes returns empty assignments for both sides.
+  // Do not present a placeholder as an inhabited example.
+  if (!sigma || !Object.values(sigma).some((bucket) => bucket && Object.keys(bucket).length)) return null;
+  return evaluate(sitop, graph, graph, null, sigma)?.left_val === true ? sigma : null;
+}
+
+export async function runSitopCompare({ input, tryGetModuleInvoker, readDistJson, getElab, verifyDualMirror }) {
+  const draft = comparisonDraft(input || {});
+  if (missingComparisonFields(draft).length) return unresolved(draft, 'incomplete', 'MISSING_PREMISE');
+
+  const reviewed = input.sketch_origin === NATIVE
+    && (!('left_prose' in draft) || JSON.stringify(comparisonDraft(input.reviewed_input)) === JSON.stringify(draft));
+  try {
+    const preset = await comparisonPreset(draft, readDistJson);
+    if (!reviewed && changedProse(draft, preset)) return unresolved(draft, 'review');
+    const sitop = await tryGetModuleInvoker('wen-sitop');
+    if (!sitop) return unresolved(draft, 'unavailable');
+    const graphs = await comparisonGraphs(draft, preset, sitop, tryGetModuleInvoker);
+    if (!graphs) return unresolved(draft, 'invalid');
+    // An empty graph can also embed vacuously into any proposed parent law.
+    const empty = g => !g.carriers.length && !g.ops.length && !g.constraints?.length
+      && !g.lue_guards?.length && !g.debts?.length && !g.unmapped_tokens?.length && g.mode_stratum !== 'S3';
+    if (SIDES.some(side => empty(graphs[side]))) {
+      return unresolved(draft, 'empty');
+    }
+
+    const origin = reviewed && SIDES.every((s) => graphs[s].sketch_origin === NATIVE
+      && graphs[s].has_s2_provenance === false) ? NATIVE : DRAFT;
+    for (const side of SIDES) graphs[side] = { ...graphs[side], sketch_origin: origin };
+
+    const laws = (await readDistJson?.('parent_laws_v1.json'))?.laws;
+    const { left, right } = graphs;
+    const cmp = decodeJson(sitop(4, JSON.stringify({ left, right, parent_laws: Array.isArray(laws) ? laws : [] })));
+    if (cmp?.schema !== 'wenli-sitop-compare-v1' || cmp.ok === false || cmp.error || !cmp.verdict) {
+      return unresolved(draft, 'invalid');
+    }
+    // An empty operator mapping can pass the structural sealer by vacuity.
+    // It supplies no evidence of a relation between the reader's operations.
+    if (['OPERATOR_ISOMORPHIC', 'STRICT_REFINEMENT'].includes(cmp.verdict)
+        && (!left.ops.length || !right.ops.length || !cmp.bijection?.ops?.length)) return unresolved(draft, 'empty');
+    const counterexample = checkedCounterexample(sitop, graphs, cmp);
+    if (['FIBER_SPLIT_HOMONYM', 'STRICT_REFINEMENT'].includes(cmp.verdict) && !counterexample) return unresolved(draft, 'witness');
+    const sigma_a = checkedPositive(sitop, left, cmp.positive_witness?.sigma_a);
+    const sigma_b = checkedPositive(sitop, right, cmp.positive_witness?.sigma_b);
+    const result = {
+      ...unresolved(draft, 'compared', cmp.open_subcode ?? null),
+      ok: true, graphs, reviewed,
+      verdict: cmp.verdict, refinement_direction: cmp.refinement_direction,
+      vacuity_rejected: cmp.vacuity_rejected === true,
+      sketch_origin: origin,
+      bijection: humanizeBijection(cmp.bijection, left, right),
+      bijection_en: humanizeBijectionEn(cmp.bijection, left, right),
+      bijection_raw: cmp.bijection || null,
+      positive_witness: sigma_a || sigma_b ? { sigma_a, sigma_b } : null,
+      counterexample_witness: counterexample,
+      matched_laws: cmp.matched_laws || [], horizon_delta: cmp.horizon_delta ?? null,
+      dropped_terms: cmp.dropped_terms || [],
+      consensus_4q: { q3_missing_or_unvoiced: cmp.consensus_4q?.q3_missing_or_unvoiced || [] },
+      s1_obligation_spec: cmp.s1_obligation_spec ?? null,
+      normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+    };
+    // A comparison engine badge is a request for evidence, never its receipt.
+    if (origin === NATIVE && cmp.trust_badge === SIGNED
+        && cmp.layer_badges?.prose_to_sketch === NATIVE && cmp.layer_badges.skeleton_relation === SIGNED) {
+      try {
+        const sealed = await sealComparison(result, getElab, verifyDualMirror);
+        if (sealed) Object.assign(result, sealed.receipt);
+      } catch {
+        // The comparison still ran. No proof for this particular mapping.
+      }
+    }
+    const badge = result.proof ? SIGNED : counterexample ? EVALUATED : DRAFT;
+    result.skeleton_trust_badge = badge;
+    result.trust_badge = origin === NATIVE ? badge : DRAFT;
+    result.layer_badges = { prose_to_sketch: origin, skeleton_relation: badge };
+    return result;
+  } catch {
+    return unresolved(draft, 'unavailable');
+  }
+}
+
+export async function runSitopTamper({ input, handleElab, getElab, verifyDualMirror, applyDcertTamper }) {
+  const missing = {
+    rejected: false, agree: false, code: 'E-NO-CERT',
+    detail: '没有与本次目标对应且通过复算的证书，未执行翻转。',
+    detail_en: 'No verified certificate matched this goal. No bit was flipped.',
+  };
+  let clean;
+  if (Object.hasOwn(input || {}, 'compare_result')) {
+    const result = input.compare_result;
+    if (!hasComparisonSeal(result)) return missing;
+    clean = await sealComparison(result, getElab, verifyDualMirror);
+    if (clean?.receipt.dcert_sha256 !== result.dcert_sha256) return missing;
+  } else if (input?.scripture) {
+    clean = await handleElab(MOTHER_SCRIPTURE_CHAPTERS[0].wen);
+    if (!acceptsProof(clean)) return missing;
+  }
+  if (!clean?.certificate || !clean?.goal) return missing;
+  const tampered = applyDcertTamper(new Uint8Array(clean.certificate), new Uint8Array(clean.goal), 'checksum');
   const mirror = await verifyDualMirror(tampered.certBytes, tampered.goalBytes);
-  const rejected = !mirror.rust_verdict.ok && !mirror.wen_verdict.ok;
+  const rejected = mirror.agree === true && [mirror.rust_verdict, mirror.wen_verdict].every(
+    (v) => v?.ok === false && v.code === 'E-CERT-BAD-CHECKSUM',
+  );
   return {
     rejected,
     agree: Boolean(mirror.agree),
@@ -432,12 +486,9 @@ export async function runSitopTamper({
     rust_code: mirror.rust_verdict.code,
     wen_code: mirror.wen_verdict.code,
     dcert_bytes: tampered.certBytes.length,
-    detail: rejected && mirror.agree
-      ? `已将现场证书第 ${tampered.certBytes.length} 字节翻转 1 比特：冻结 Rust 核与自举文核双双立刻拒收（${mirror.rust_verdict.code}），验证任何 1 比特篡改均无法逃过独立核检验。`
-      : '警告：双核未能一致拒收篡改证书！',
-    detail_en: rejected && mirror.agree
-      ? `Flipped 1 bit at byte ${tampered.certBytes.length} of the live proof certificate: both the Frozen Rust kernel and the Self-Hosted Wen kernel immediately rejected it (${mirror.rust_verdict.code}), proving no single-bit forgery can pass.`
-      : 'Warning: dual kernels did not jointly reject the tampered certificate!',
+    detail: rejected ? '这次翻转了一位。两套内核都因校验和不符而拒收。' : '未能复现两套内核因校验和不符而一致拒收。',
+    detail_en: rejected ? 'Both kernels rejected this one-bit change because the checksum failed.'
+      : 'The kernels did not both report a checksum mismatch.',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
   };
 }
