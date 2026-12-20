@@ -966,7 +966,7 @@
       "formal/Dao/Alignment/Theory/DecentralizedCompat.lean": "c0b9592ef7e44416556079ec6b09bf31438ad1f270e0862a8e5206b8cf78e4d9",
       "formal/Dao/Alignment/Theory/DistinctionGenesis.lean": "0a01cbca9bdcbde07559f61ea9fa06dd6e627bfcb9e81c2a1148259d57482a94",
       "formal/Dao/Alignment/Theory/EndogenousLockIn.lean": "8aacdfdd3870a7461a604bac2cd865878dd8129d52845c8b3eeae96b1b4d4a8f",
-      "formal/Dao/Alignment/Theory/GenerationalHandoff.lean": "662cc825667d701ecbef3b51053a73778bcaac7c70e9057bf765e7d2eb61a2ca",
+      "formal/Dao/Alignment/Theory/GenerationalHandoff.lean": "1f9e2560a75f69a4927f1105922f419276b1a9f89797d131d9e06521ab34553b",
       "formal/Dao/Alignment/Theory/GuardedScalar.lean": "f774ad6d611df04426ac462086d4fb99b500bf32f4b8fb529166516444ee6167",
       "formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean": "934dcb3c527487c5c44fa658f1c43006c12e63406676a397271f909cfc763cbe",
       "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean": "3b569746173f15df6b1d82655e81a4f45d8b8b7c1f10d1fd81d2154c4e9ce50d",

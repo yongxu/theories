@@ -7,7 +7,7 @@
 ## 一、回答了哪些原问与旧有缺口
 
 1. **`Q14`（读法与准则怎样在没有被手工喂给的前提下形成？）：** 对照 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md) 中「停止位过家家」与 [`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 的未预注册对照提案，[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean) 在**不预喂** `realHazard`、先验截止点 `j` 或神谕标签的前提下，仅给学习者粗商 `q : S → Q`、无标签物理余迹 `m : S → M` 与可观测延续成败 `contOk : S → A → Bool`：一面划出三类不可能之墙（内部重写、粗化干预、外置停止位假装思考），一面证出仅当无标签余迹在轨迹失败上分离时才能把商从 `q` 提升至 `(q, m)` 并选出区分探针；且此区分只对当前分裂有效，遇到新正交漂移仍会再失灵（反 `DE-30` 过泛化）。
-2. **`Q15`（为何最后是在 harmony 之中的才能最长久地 stay open？讲理为何需要「被 follow」？）：** 在 [`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 对齐「同 vs 和」单步稳态/非稳态分离之后，[`FollowableHarmony.lean`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean) 接上代际交接 `G₀ → G₁ → … → G_k`（严格只读公开交接制品 `art`，**零访问**前代私有状态 `privKey`），将 [`03-harmony-music-and-living-practice.md`](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148) 的操作条件 `F1–F5` 形式化并与 [`Handoff.Covers`](../../formal/Dao/Core/Kernel/Handoff.lean) 接通，同时诚实证出 `FollowableHarmony` 输掉的三类 `DE-30` 反例场景与 `独 ⊭` 规范防火墙。
+2. **`Q15`（后来者凭什么接得下去？）** [代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)把[共同实践的五个条件](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148)放在同一个过程中。公开材料能告诉后来者当前处于哪种模式。接着能否选出合法行动、储备能否撑到修订完成、下一次交接能否照原定次序发生，各有条件。见[同一份材料，两个不同的时刻](#handoff-order)。
 3. **联合 `Q10 + Q14 + Q15`：** 在 [`q14-q15-genesis-followability-v1`](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md) Exp C 中，把多主体共享生态底线（`Q10`）、无标签漂移余迹提升（`Q14`）与代际公开纤维/余量交接（`Q15`）放入同一 `K = 4`、`G₀ → G₁ → G₂` 公共池压力测试并给出对应失败对照。
 
 ---
@@ -46,34 +46,42 @@
 
 ---
 
-## 三、`Q15` 形式化主干：[`FollowableHarmony.lean`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)
+## 三、Q15 怎样接过前一代的判断
 
-模块头声明 `set_option genInjectivity false`、`set_option autoImplicit false`、`set_option backward.match.sparseCases false`，仅导入 `Dao.Core.*` 与 `Dao.Alignment.{CoAlignment,MultiAgentCoSelection}`，全模块 `351` 项声明通过 `#[]` 零公理且零 `.injEq` 豁免扫查。
+[GenerationalHandoff.lean](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean) 允许前代的私有信息随交接失去。后来者可以读到一份当下的公开记录。以下结论受[严格零公理审计](../../formal/Dao/Test/Axioms.lean)约束。
 
-### 3.1 `F1–F5` 与一般 `N` 声部音差均摊（Part I）
+### 3.1 公开记录中有什么
 
-- **一般 `N` 声部 `F5` 算术定理：**
-  - `minimaxDiscrepancyLowerBound`（[L139](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L139)）：对任意 `2 ≤ N`、总不可消音差 `0 < H`，任何把总音差 `H` 分配到 `N` 个声部的方案 `e : Fin N → Nat`，其最大单声部负担 `voiceMax N e` 必满足 `N * voiceMax N e ≥ H`（上取整极小极大下界 `(H + N - 1) / N`）。
-  - `wolfFifthConcentrationBreachesCap`（[L223](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L223)）：把全部 `H` 集中到单声部（狼五度）必越过极小极大上限 `cap`（当 `cap < H`）。
-  - `balancedCommaPreservesCap`（[L332](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L332)）：按商余均分构造的 `balancedAlloc` 精确落在极小极大上限 `(H + N - 1) / N` 内，全声部共守。
-- **公开交接制品隔离：**
-  - `HarmonyArtifact`（[L425](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L425)）仅暴露前提纤维 `premiseFiber`（`F1`）而**不携带**前代私有键 `privKey`，由 `extractHarmonyArtifactPrivIrrel`（[L456](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L456)）机检证明对 `privKey` 严格无关；`extractHarmonyFaithful`（[L447](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L447)）证明模式切换仍可在公开纤维中忠实读出。
-  - `FollowableHarmony` 结构（[L483](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L483)）编码参数可行性不等式（`floorPos`、`voicesGeTwo`、`commaCapFeasible`、`slackCoversLagRev`、`surplusCoversTax`、`offPeakDeficit`）；在行为层面上，`F1`–`F5` 依次由 `HarmonyArtifact` / `extractHarmonyArtifact`（`F1`）、`harmonyStep` 中围绕 `pendingShift` 触发的 `.revise`（`F2`/`F3`）、`FollowableHarmony` 参数约束（`F4`/`F5` 可行性）与 `harmonyInitState` / `balancedAlloc`（`F5`）共同承担。
+`HarmonyArtifact` 记录代数、当前模式、修订端口是否开放、参数中的余量和各声部的音差。它不含私有键 `privKey`，也不含现有储备或是否正在等待修订。`extractHarmonyArtifactPrivIrrel` 保证只改私有键不会改变这份记录。`extractHarmonyFaithful` 保证读出的模式正是现场的模式。漂移发生后，要重新读取现场。上次留下的材料本身不能预告新模式。
 
-### 3.2 三分法与 `Handoff.Covers` 接通（Part II）
+- **辨明前提与修订（F1–F3）。** `harmonyStep` 要求交接后先修订。修订时从新的公开记录读出模式，用来调整政策。能否做这一步还取决于阶段、端口和储备。
+- **保留余量（F4）。** `FollowableHarmony` 要求盈余足以负担维护和税，余量能覆盖等待与修订成本。每次冲击还要单独通过预算检查。
+- **分摊音差（F5）。** 给定至少两个声部与正的总音差，`minimaxDiscrepancyLowerBound` 限定最大负担至少是平均值向上取整。`wolfFifthConcentrationBreachesCap` 说明全部集中在一个声部何时越界，`balancedCommaPreservesCap` 说明上限不低于这个下界时怎样按商和余数构造可行分配。
 
-| 体制 | 定理与行号 | 行为判别 |
-|---|---|---|
-| `RigidDogma` | `rigidDogmaCollapsesAfterShift`（[L561](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L561)） | 无修订端口，零税收、短期高产，但环境切换后永久跌出 `ViabilityKernel` |
-| `OpaqueSuccess` | `opaqueSuccessFailsHandoffCoverage`（[L657](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L657)） | 前代依赖 `privKey` 而只导出压缩表面分数，碰撞分支上违背 [`Dao.Core.Handoff.Covers`](../../formal/Dao/Core/Kernel/Handoff.lean)（触发 `Handoff.handoffIff` / `Handoff.sensorSeparation`、`Observation.Response.conflict` 与 `FiniteLog.splitPassesBad` / `splitRefutesExactCert`） |
-| `FollowableHarmony` | `followableHarmonyPreservesHandoffViability`（[L926](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L926)） | 满足 `Handoff.Covers`，通过 `Handoff.fromCoverage` / `Handoff.handoffIff` 证明在有界体制漂移与任意有限代际交接 `G₀ → G₁ → … → G_k` 下持续留守 `ViabilityKernel` 且保持 `OpenFuture` |
+<a id="handoff-order"></a>
+### 3.2 同一份材料，两个不同的时刻
 
-### 3.3 `DE-30` 诚实失败场景（Part III）与 `独 ⊭`（Part IV）
+假设系统刚完成一次交接，冲击为零。后继者读到新模式，按它修订。修订前后再各读一次，代数、模式、端口、余量参数与音差都没变。修订前只允许修订。修订后不能立即再修订。这两处连一个共同合法动作都没有。
 
-- `followableTaxLosesStationaryRace`（[L1088](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1088)）：在无漂移、无代际切换的平稳环境里，`RigidDogma` 与 `OpaqueSuccess` 累计净产严格压过支付维护税 `p.tax` 的 `FollowableHarmony`。
-- `followableDefeatedByExcessShock`（[L1176](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1176)）：外生冲击超过余白（`p.slack < shock`）时，`FollowableHarmony` 跌破底线退出 `ViabilityKernel`。
-- `followableDefeatedByEmergencyMobilizationGap`（[L1293](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1293)）：当应急时限窄于听取与修订延迟（`deadline < lagCost + revCost`）时，零滞后预承诺的 `CentralCommand` 存活而分布式 `FollowableHarmony` 经 `Persistence.lateMarginBreach` 失守。
-- `followabilityDoesNotEntailWillingness`（[L1418](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1418)）：实例化 `ParamIndep.notEntails` — 证明代际开放与音差均摊的动力学可行性，**不能**在逻辑上蕴含「应当选择均摊而非把狼五度推给最弱一方」的价值决定。
+`harmonyArtifactCoversMode` 对同一过程上的两种观察证明[覆盖关系](../../formal/Dao/Core/Kernel/Handoff.lean)，能从公开记录恢复当前模式。`harmonyArtifactHidesRevision` 则从任意满足 `HarmonyRecover` 的起点构造了刚才的两步。**辨得出模式，仍然可能选不出下一步。** 只凭当下记录的无记忆规则行不通。记得刚刚修订过，或者能直接看见阶段的人，不受这个反例排除。
+
+| 追问 | 在模型中可复查的根据 |
+| --- | --- |
+| 固守旧政策会怎样 | `rigidDogmaCollapsesAfterShift` 在底线为正、漂移后收入低于维持成本时证明储备最终跌破底线 |
+| 只交出表面分数够吗 | `opaqueSuccessFailsHandoffCoverage` 给出同分异境，既不能恢复模式，也无法凭这个分数共同选对 |
+| 还能恢复吗 | `harmonyStepInvariant` 保住底线和声部上限。`harmonyOpenFuture` 另用开放的修订端口、预算与运营盈余，证明从每个可达态都有路回到可交接状态 |
+| 经历的确实是给定的变化吗 | `harmonyTraceForShifts` 交出合法动作串 `w`，并证明 `shiftsOf w = List.ofFn shifts`。模式、冲击、顺序和重复次数都保留，代数按给定长度增加，末态可再次交接 |
+
+旧接口 `followableHarmonyPreservesHandoffViability` 保留了原来的结论。原证明逐次使用了输入，但调用者只拿到代数增加和恢复保证，无法从返回值查回究竟经历了哪串变化。`harmonySwappedShiftsDistinct` 将两次不同、各自合预算的变化交换顺序。两种走法都能完成两代交接，动作串一定不同，未要求末态不同。
+
+这里的量词是**每一串合预算的变化，各有一条可行轨迹**。每次冲击、等待和修订之和不得超过余量，下一次交接前允许穿插运营补给。若时点完全由外界决定，或必须提前选定一个策略来应付所有后续，还需要新的证明。
+
+### 3.3 哪些条件一改，原结论就不够用
+
+- `followableTaxLosesStationaryRace` 在平稳、净产足以覆盖维持成本与税的场景中给出累计差额。维护税为正时，两种免税安排从第一步起严格领先。
+- `followableDefeatedByExcessShock` 在允许超额冲击的过程中，让冲击超过初始余量，储备一步跌破正底线。
+- `followableDefeatedByEmergencyMobilizationGap` 给出的紧急情形中，截止时间短于等待和修订总时延。零延迟的预承诺能保住底线，耗时的方案来不及。
+- `followabilityDoesNotEntailWillingness` 以[律义之界](../../formal/Dao/Core/Kernel/Boundaries.lean)说明，履行交接和分摊音差在动力学上做得到，仍推不出谁应当愿意接受这种分担。
 
 ---
 

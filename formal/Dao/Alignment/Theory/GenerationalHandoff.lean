@@ -28,10 +28,10 @@ together with honest `DE-30` counter-regimes where `FollowableHarmony` loses and
 
 ## Architecture & Anti-过家家 Discipline
 
-Every separation is derived from **public handoff artifact structure**: at each handoff
-`G_k → G_{k+1}`, the successor `G_{k+1}` sees ONLY the finite public artifact `art` exported
-by `G_k` plus current public observations, with **zero access** to `G_k`'s private state
-`privKey`. Nothing is hardcoded to make harmony always win:
+At each handoff `G_k → G_{k+1}`, the successor has the public artifact exported by `G_k`
+plus current public observations, with no access to `G_k`'s private `privKey`. Revision
+reads the premise fiber **after** the shift. The old artifact alone need not reveal the new
+mode. Whether the system can afford to revise and replenish is a separate question.
 
 1. **Part I — Public Handoff Artifact, Followability (`F1–F5`) & Comma-Sharing Arithmetic:**
    - Exact `#[]` arithmetic `F5` Comma-Sharing theorems (`minimaxDiscrepancyLowerBound`,
@@ -45,10 +45,13 @@ by `G_k` plus current public observations, with **zero access** to `G_k`'s priva
    - `opaqueSuccessFailsHandoffCoverage`: violates `Dao.Core.Kernel.Handoff.Covers` (and
      `Handoff.handoffIff` / `Handoff.sensorSeparation`), triggers `Observation.Response.conflict`
      and `FiniteLog.splitPassesBad` / `FiniteLog.splitRefutesExactCert`.
-   - `followableHarmonyPreservesHandoffViability`: satisfies `Dao.Core.Kernel.Handoff.Covers`, connects
-     to `Handoff.fromCoverage` / `Handoff.handoffIff`, and preserves `ViabilityKernel` and
-     `OpenFuture` across arbitrary finite generational successions `G₀ → G₁ → ... → G_k` under
-     bounded regime shifts.
+   - `harmonyArtifactCoversMode`: the current public artifact determines the current mode.
+     `harmonyArtifactHidesRevision` exhibits two successive states with the same report
+     and disjoint sets of enabled actions.
+   - `harmonyOpenFuture`: the invariant, revision port and operating surplus yield safety
+     and a recovery path from every reachable state.
+   - `harmonyTraceForShifts`: each prescribed finite sequence of budgeted shifts occurs in
+     order on a legal trace ending ready for another handoff.
 3. **Part III — Honest Counter-Regimes Where `FollowableHarmony` Loses (`DE-30`):**
    - `followableTaxLosesStationaryRace`: in a stationary regime without shift/handoff,
      `RigidDogma` and `OpaqueSuccess` strictly dominate `FollowableHarmony` by cumulative
@@ -740,9 +743,14 @@ inductive HarmonyGenAction where
   | handoffShift (newMode : EnvMode) (shock : Nat) : HarmonyGenAction
   | revise : HarmonyGenAction
 
-/-- Generational handoff & shift dynamics for `FollowableHarmony`. Note that in `.revise`,
-`G_{k+1}` sets `policy := (extractHarmonyArtifact p s).premiseFiber` using ONLY the public
-handoff artifact (zero access to `privKey`!). -/
+/-- Read the modes and shocks in execution order, ignoring revision and operating steps. -/
+def shiftsOf : List HarmonyGenAction → List (EnvMode × Nat)
+  | [] => []
+  | .handoffShift m shock :: rest => (m, shock) :: shiftsOf rest
+  | .operate :: rest | .revise :: rest => shiftsOf rest
+
+/-- In `.revise`, the successor reads `extractHarmonyArtifact p s` from the pending,
+post-shift state. Its premise fiber supplies the new policy without reading `privKey`. -/
 def harmonyStep (p : WorldParams) (s : WorldState p.voiceCount)
     (a : HarmonyGenAction) (t : WorldState p.voiceCount) : Prop :=
   let art := extractHarmonyArtifact p s
@@ -856,43 +864,73 @@ theorem harmonyStepInvariant (p : WorldParams) (hH : FollowableHarmony p) :
       exact leSubOfAddLe h1
     exact ⟨⟨hFloor', hCap⟩, hPort, fun _ => rfl, fun hT => absurd hT (Bool.noConfusion)⟩
 
+private theorem harmonyShiftReady (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyRecover p s) (m : EnvMode) (shock : Nat)
+    (hBudget : shock + (p.lagCost + p.revCost) ≤ p.slack) :
+    ∃ t, (harmonyProcess p).step s (.handoffShift m shock) t ∧ HarmonyInv p t ∧
+      t.gen = s.gen + 1 ∧ t.pendingShift = true := by
+  let t := { s with
+    gen := s.gen + 1
+    reserve := s.reserve - shock
+    mode := m
+    privKey := .modeA
+    surfaceScore := policyYield p m s.policy
+    pendingShift := true }
+  have hShift : (harmonyProcess p).step s (.handoffShift m shock) t :=
+    ⟨hs.2.2.1, hs.1, hBudget, rfl⟩
+  exact ⟨t, hShift, harmonyStepInvariant p hH _ _ _ hShift (harmonyRecoverToInv p hs), rfl, rfl⟩
+
+private theorem harmonyRevisePending (p : WorldParams) {s : WorldState p.voiceCount}
+    (hs : HarmonyInv p s) (hP : s.pendingShift = true) :
+    ∃ t, (harmonyProcess p).step s .revise t ∧ t.gen = s.gen ∧ t.pendingShift = false ∧
+      extractHarmonyArtifact p s = extractHarmonyArtifact p t := by
+  let t := { s with
+    reserve := s.reserve - (p.lagCost + p.revCost)
+    policy := (extractHarmonyArtifact p s).premiseFiber
+    surfaceScore := p.peakYield
+    pendingShift := false }
+  exact ⟨t, ⟨hP, hs.2.1, hs.2.2.2 hP, rfl⟩, rfl, rfl, rfl⟩
+
+/-- A recovery prefix can be inserted before any continuation without changing its shifts. -/
+private def RecoveryWithinGeneration (p : WorldParams) (s : WorldState p.voiceCount) : Prop :=
+  ∃ w u, Trace (harmonyProcess p) s w u ∧
+    (∀ tail, shiftsOf (w ++ tail) = shiftsOf tail) ∧
+    u.gen = s.gen ∧ HarmonyRecover p u
+
 private theorem harmonyOperateReplenish (p : WorldParams) (hH : FollowableHarmony p) :
-    ∀ (n : Nat) (s : WorldState p.voiceCount),
-      s.pendingShift = false →
-      s.policy = s.mode →
-      s.revPortOpen = true →
-      voiceMax p.voiceCount s.discrepancy ≤ p.voiceCap →
-      ∃ u, Reach (harmonyProcess p) s u ∧
-        s.reserve + n ≤ u.reserve ∧
-        u.policy = u.mode ∧
-        u.pendingShift = false ∧
-        u.revPortOpen = true ∧
-        voiceMax p.voiceCount u.discrepancy ≤ p.voiceCap ∧
-        u.gen = s.gen
-  | 0, s, hNP, hPol, hPort, hCap =>
-    ⟨s, Reach.refl _ s, Nat.le_refl _, hPol, hNP, hPort, hCap, rfl⟩
-  | n + 1, s, hNP, hPol, hPort, hCap => by
-    let s1 : WorldState p.voiceCount := {
-      gen := s.gen
+    ∀ (n : Nat) (s : WorldState p.voiceCount), HarmonyInv p s →
+      s.pendingShift = false → p.floor + p.slack ≤ s.reserve + n →
+      RecoveryWithinGeneration p s
+  | 0, s, hs, hNP, hBudget =>
+    ⟨[], s, .nil s, fun _ => rfl, rfl, hBudget, hs.2.2.1 hNP, hNP, hs.2.1, hs.1.2⟩
+  | n + 1, s, hs, hNP, hBudget => by
+    let t := { s with
       reserve := s.reserve + p.peakYield - (p.upkeepCost + p.tax)
-      mode := s.mode
-      policy := s.policy
-      privKey := s.privKey
       surfaceScore := p.peakYield
-      pendingShift := false
-      revPortOpen := s.revPortOpen
-      discrepancy := s.discrepancy
-    }
-    have hStep1 : (harmonyProcess p).step s .operate s1 := ⟨hNP, hPol, rfl⟩
-    have hInc : s.reserve + 1 ≤ s1.reserve := harmonyOperateIncreasesReserve p hH s.reserve
-    obtain ⟨u, hReach, hResU, hPolU, hNPU, hPortU, hCapU, hGenU⟩ :=
-      harmonyOperateReplenish p hH n s1 rfl hPol hPort hCap
-    refine ⟨u, (Reach.ofStep hStep1).trans hReach, ?_, hPolU, hNPU, hPortU, hCapU, hGenU⟩
-    calc
-      s.reserve + (n + 1) = (s.reserve + n) + 1 := (Nat.add_assoc s.reserve n 1).symm
-      _ = (s.reserve + 1) + n := Nat.add_right_comm s.reserve n 1
-      _ ≤ s1.reserve + n := Nat.add_le_add_right hInc n
-      _ ≤ u.reserve := hResU
+      pendingShift := false }
+    have hOp : (harmonyProcess p).step s .operate t := ⟨hNP, hs.2.2.1 hNP, rfl⟩
+    have hBudget' : p.floor + p.slack ≤ t.reserve + n := by
+      calc
+        p.floor + p.slack ≤ s.reserve + (n + 1) := hBudget
+        _ = s.reserve + 1 + n := (Nat.add_assoc _ _ _).symm.trans (Nat.add_right_comm _ _ _)
+        _ ≤ t.reserve + n := Nat.add_le_add_right (harmonyOperateIncreasesReserve p hH s.reserve) n
+    obtain ⟨w, u, hTr, hShifts, hGen, hRec⟩ := harmonyOperateReplenish p hH n t
+      (harmonyStepInvariant p hH _ _ _ hOp hs) rfl hBudget'
+    exact ⟨.operate :: w, u, .cons hOp hTr, hShifts, hGen, hRec⟩
+
+/-- The invariant pays for a pending revision. Each subsequent operation adds at least one
+unit, so `p.slack` operations suffice to restore the buffer even from the floor. -/
+private theorem harmonyRestore (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyInv p s) : RecoveryWithinGeneration p s := by
+  have replenish (t : WorldState p.voiceCount) (ht : HarmonyInv p t) (hNP : t.pendingShift = false) :=
+    harmonyOperateReplenish p hH p.slack t ht hNP (Nat.add_le_add_right ht.1.1 p.slack)
+  cases hP : s.pendingShift with
+  | false => exact replenish s hs hP
+  | true =>
+    obtain ⟨t, hRev, hGenT, hNP, _⟩ := harmonyRevisePending p hs hP
+    obtain ⟨w, u, hTr, hShifts, hGen, hRec⟩ :=
+      replenish t (harmonyStepInvariant p hH _ _ _ hRev hs) hNP
+    exact ⟨.revise :: w, u, .cons hRev hTr, hShifts, hGen.trans hGenT, hRec⟩
 
 /-- Canonical initial `FollowableHarmony` state using `balancedAlloc`. -/
 def harmonyInitState (p : WorldParams) (m : EnvMode) : WorldState p.voiceCount where
@@ -912,19 +950,114 @@ theorem harmonyInitRecover (p : WorldParams) (hH : FollowableHarmony p) (m : Env
    (balancedCommaPreservesCap p.voiceCount p.commaTotal p.voiceCap hH.voicesGeTwo
      hH.commaCapFeasible).2.2.2⟩
 
-/-- **Three-Way Separation (3/3) — `FollowableHarmony` Handoff Coverage & Generational Viability (`followableHarmonyPreservesHandoffViability`, `0` axioms):**
-under `FollowableHarmony p`:
-1. `Dao.Core.Kernel.Handoff.Covers` holds at EVERY reachable handoff `X`, connecting to
-   `Handoff.fromCoverage` (`Transfers`) and `Handoff.handoffIff` (all positive recursive
-   guarantees `Gfp (unfoldTest ...)` transfer across the public artifact!);
-2. Starting from ANY `s₀` satisfying `HarmonyRecover p s₀`, `harmonyProcess p` preserves BOTH
-   `ViabilityKernel (harmonyProcess p) (HarmonySafe p) s₀` AND
-   `OpenFuture (harmonyProcess p) (HarmonySafe p) (HarmonyRecover p) s₀`;
-3. Explicit arbitrary finite generational succession `G₀ → G₁ → ... → G_k`: for ANY `k : Nat` and
-   ANY sequence of bounded regime shifts `shifts : Fin k → EnvMode × Nat`
-   (`(shifts i).2 + p.lagCost + p.revCost ≤ p.slack`), there exists a valid trace of
-   `harmonyProcess p` from `s₀` to `s_k` with `s_k.gen = s₀.gen + k` and `HarmonyRecover p s_k`
-   (with every intermediate state along the trace inside `HarmonySafe p`). -/
+/-- For any fixed process, the report of the resulting state exposes its current mode.
+This uses only the projection `premiseFiber`. It gives no budget or rule for choosing actions. -/
+theorem harmonyArtifactCoversMode (p : WorldParams) {A : Type}
+    (P : Process (WorldState p.voiceCount) A) (X : Range (WorldState p.voiceCount)) :
+    Covers (sensor P trueModeObs) (sensor P (extractHarmonyArtifact p)) X :=
+  (sensorIff P trueModeObs (extractHarmonyArtifact p) X).mpr fun _ _ _ _ _ _ hEq =>
+    congrArg HarmonyArtifact.premiseFiber hEq
+
+/-- Even with zero shock, the same report occurs immediately before and after revision.
+No single action is legal at both points. This rules out choosing a legal next action
+from the current artifact alone on all reachable states. A remembered phase can differ. -/
+theorem harmonyArtifactHidesRevision (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyRecover p s) (m : EnvMode) :
+    ∃ t u, (harmonyProcess p).step s (.handoffShift m 0) t ∧
+      (harmonyProcess p).step t .revise u ∧
+      extractHarmonyArtifact p t = extractHarmonyArtifact p u ∧
+      t.pendingShift = true ∧ u.pendingShift = false ∧
+      ∀ a, Enabled (harmonyProcess p) t a → ¬ Enabled (harmonyProcess p) u a := by
+  obtain ⟨t, hShift, ht, _, hPending⟩ := harmonyShiftReady p hH hs m 0
+    (Nat.le_trans (Nat.le_of_eq (Nat.zero_add _)) hH.slackCoversLagRev)
+  obtain ⟨u, hRev, _, hDone, hSame⟩ := harmonyRevisePending p ht hPending
+  refine ⟨t, u, hShift, hRev, hSame, hPending, hDone, ?_⟩
+  rintro a ⟨_, hBefore⟩ ⟨_, hAfter⟩
+  cases a with
+  | operate | handoffShift => exact Bool.noConfusion (hPending.symm.trans hBefore.1)
+  | revise => exact Bool.noConfusion (hDone.symm.trans hAfter.1)
+
+/-- Every reachable state is safe and admits a path back to full handoff readiness. -/
+theorem harmonyOpenFuture (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyRecover p s) :
+    OpenFuture (harmonyProcess p) (HarmonySafe p) (HarmonyRecover p) s := by
+  intro t hReach
+  have ht := (harmonyStepInvariant p hH).reach hReach (harmonyRecoverToInv p hs)
+  obtain ⟨w, u, hTr, _, _, hRec⟩ := harmonyRestore p hH ht
+  exact ⟨ht.1, u, ⟨w, hTr⟩, hRec⟩
+
+-- In this toolchain both List.ofFn_succ and Fin.foldr_succ depend on propext.
+-- Unroll the fold on a common suffix to keep the schedule in the standard List.ofFn API.
+private theorem ofFnCons {α : Type} {k : Nat} (f : Fin (k + 1) → α) :
+    List.ofFn f = f ⟨0, Nat.zero_lt_succ k⟩ :: List.ofFn (fun i => f i.succ) := by
+  have loop (j : Nat) (h : j ≤ k) (xs : List α) :
+      Fin.foldr.loop (k + 1) (fun i ys => f i :: ys) (j + 1) (Nat.succ_le_succ h) xs =
+        f ⟨0, Nat.zero_lt_succ k⟩ :: Fin.foldr.loop k (fun i ys => f i.succ :: ys) j h xs := by
+    induction j generalizing xs with
+    | zero => rfl
+    | succ j ih => exact ih (Nat.le_of_succ_le h) (f ⟨j + 1, Nat.succ_le_succ h⟩ :: xs)
+  exact loop k (Nat.le_refl k) []
+
+/-- Realize the given finite schedule, preserving each mode, shock and position.
+The witness may replenish between shifts. This is existence for each schedule, with no
+claim of an online strategy against an environment that controls the timing of shifts. -/
+theorem harmonyTraceForShifts (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyRecover p s)
+    {k : Nat} (shifts : Fin k → EnvMode × Nat)
+    (hBounds : ∀ i, (shifts i).2 + (p.lagCost + p.revCost) ≤ p.slack) :
+    ∃ w t, Trace (harmonyProcess p) s w t ∧ shiftsOf w = List.ofFn shifts ∧
+      t.gen = s.gen + k ∧ HarmonyRecover p t := by
+  induction k generalizing s with
+  | zero => exact ⟨[], s, .nil s, rfl, rfl, hs⟩
+  | succ k ih =>
+    let first := shifts ⟨0, Nat.zero_lt_succ k⟩
+    obtain ⟨mid, hShift, hMid, hGenMid, _⟩ :=
+      harmonyShiftReady p hH hs first.1 first.2 (hBounds ⟨0, Nat.zero_lt_succ k⟩)
+    obtain ⟨w, u, hTr, hKeep, hGen, hRec⟩ := harmonyRestore p hH hMid
+    obtain ⟨tail, t, hTail, hOrder, hGenT, hRecT⟩ :=
+      ih hRec (fun i => shifts i.succ) (fun i => hBounds i.succ)
+    refine ⟨.handoffShift first.1 first.2 :: (w ++ tail), t,
+      .cons hShift (traceAppendIff.mpr ⟨u, hTr, hTail⟩), ?_, ?_, hRecT⟩
+    · change first :: shiftsOf (w ++ tail) = List.ofFn shifts
+      rw [hKeep, hOrder]
+      exact (ofFnCons shifts).symm
+    · rw [hGenT, hGen, hGenMid]
+      exact (Nat.add_assoc s.gen 1 k).trans (congrArg (s.gen + ·) (Nat.add_comm 1 k))
+
+/-- Both orders of two distinct budgeted shifts satisfy the same two-generation goal
+from the same state. Their action words differ because their shift projections differ. -/
+theorem harmonySwappedShiftsDistinct (p : WorldParams) (hH : FollowableHarmony p)
+    {s : WorldState p.voiceCount} (hs : HarmonyRecover p s)
+    (a b : EnvMode × Nat) (hne : a ≠ b)
+    (ha : a.2 + (p.lagCost + p.revCost) ≤ p.slack)
+    (hb : b.2 + (p.lagCost + p.revCost) ≤ p.slack) :
+    let twoGenerations := fun w =>
+      ∃ t, Trace (harmonyProcess p) s w t ∧ t.gen = s.gen + 2 ∧ HarmonyRecover p t
+    ∃ w v, twoGenerations w ∧ twoGenerations v ∧
+      shiftsOf w = [a, b] ∧ shiftsOf v = [b, a] ∧ w ≠ v := by
+  intro twoGenerations
+  have run (x y : EnvMode × Nat)
+      (hx : x.2 + (p.lagCost + p.revCost) ≤ p.slack)
+      (hy : y.2 + (p.lagCost + p.revCost) ≤ p.slack) :
+      ∃ w, twoGenerations w ∧ shiftsOf w = [x, y] := by
+    let shifts : Fin 2 → EnvMode × Nat := fun i => match i.val with
+      | 0 => x
+      | _ + 1 => y
+    have bounds : ∀ i, (shifts i).2 + (p.lagCost + p.revCost) ≤ p.slack := by
+      rintro ⟨_ | _, _⟩
+      · exact hx
+      · exact hy
+    obtain ⟨w, t, hTr, hOrder, hGen, hRec⟩ := harmonyTraceForShifts p hH hs shifts bounds
+    exact ⟨w, ⟨t, hTr, hGen, hRec⟩, hOrder⟩
+  obtain ⟨w, hw, hAB⟩ := run a b ha hb
+  obtain ⟨v, hv, hBA⟩ := run b a hb ha
+  refine ⟨w, v, hw, hv, hAB, hBA, fun h => hne ?_⟩
+  exact (List.cons.inj (hAB.symm.trans ((congrArg shiftsOf h).trans hBA))).1
+
+/-- **Three-Way Separation (3/3).** The first three clauses transfer observations on
+the identity probe `handoffWorldStep`. The shared response recovers the current mode.
+The last clause uses the dynamics of `harmonyProcess` independently. It retains the
+original generation-count interface. Use `harmonyTraceForShifts` to recover the order. -/
 theorem followableHarmonyPreservesHandoffViability (p : WorldParams) (hH : FollowableHarmony p)
     (start : Range (WorldState p.voiceCount)) :
     let P := handoffWorldStep p.voiceCount
@@ -945,117 +1078,17 @@ theorem followableHarmonyPreservesHandoffViability (p : WorldParams) (hH : Follo
         ∃ w s_k, Trace (harmonyProcess p) s₀ w s_k ∧
           s_k.gen = s₀.gen + k ∧ HarmonyRecover p s_k)) := by
   intro P L R
-  have hCovAll : ∀ X : Range (WorldState p.voiceCount), Covers L R X := fun X =>
-    (sensorIff P trueModeObs (extractHarmonyArtifact p) X).mpr fun _ _ x y _ _ hEq =>
-      congrArg HarmonyArtifact.premiseFiber hEq
   have hCovReach : ∀ X, Reach (histories L) start X → Covers L R X :=
-    fun X _ => hCovAll X
+    fun X _ => harmonyArtifactCoversMode p P X
   refine ⟨hCovReach,
     fun X hReach => fromCoverage L R start hCovReach hReach (fun _ h => h),
     (handoffIff L R start).mpr hCovReach,
     ⟨harmonySuccessorPolicy, fun _ _ => rfl⟩,
     fun s₀ hRec₀ => ?_⟩
-  have hInv := harmonyStepInvariant p hH
-  have hInitInv : HarmonyInv p s₀ := harmonyRecoverToInv p hRec₀
-  have hViab : ViabilityKernel (harmonyProcess p) (HarmonySafe p) s₀ :=
-    fun t hReach => (hInv.reach hReach hInitInv).1
-  have hOpen : OpenFuture (harmonyProcess p) (HarmonySafe p) (HarmonyRecover p) s₀ := by
-    intro t hReach
-    have ⟨⟨hFloorT, hCapT⟩, hPortT, hUnpendT, hPendT⟩ := hInv.reach hReach hInitInv
-    refine ⟨⟨hFloorT, hCapT⟩, ?_⟩
-    cases hP : t.pendingShift with
-    | false =>
-      obtain ⟨u, hRU, hResU, hPolU, hNPU, hPortU, hCapU, _⟩ :=
-        harmonyOperateReplenish p hH p.slack t hP (hUnpendT hP) hPortT hCapT
-      exact ⟨u, hRU, Nat.le_trans (Nat.add_le_add_right hFloorT p.slack) hResU,
-        hPolU, hNPU, hPortU, hCapU⟩
-    | true =>
-      have hHead := hPendT hP
-      let t1 : WorldState p.voiceCount := {
-        gen := t.gen
-        reserve := t.reserve - (p.lagCost + p.revCost)
-        mode := t.mode
-        policy := (extractHarmonyArtifact p t).premiseFiber
-        privKey := t.privKey
-        surfaceScore := p.peakYield
-        pendingShift := false
-        revPortOpen := (extractHarmonyArtifact p t).revPortOpen
-        discrepancy := (extractHarmonyArtifact p t).discrepancy
-      }
-      have hRevStep : (harmonyProcess p).step t .revise t1 := ⟨hP, hPortT, hHead, rfl⟩
-      have hFloor1 : p.floor ≤ t1.reserve :=
-        leSubOfAddLe (Nat.add_comm p.floor (p.lagCost + p.revCost) ▸ hHead)
-      obtain ⟨u, hRU, hResU, hPolU, hNPU, hPortU, hCapU, _⟩ :=
-        harmonyOperateReplenish p hH p.slack t1 rfl rfl hPortT hCapT
-      exact ⟨u, (Reach.ofStep hRevStep).trans hRU,
-        Nat.le_trans (Nat.add_le_add_right hFloor1 p.slack) hResU,
-        hPolU, hNPU, hPortU, hCapU⟩
-  have hChain : ∀ (k : Nat) (s : WorldState p.voiceCount), HarmonyRecover p s →
-      ∀ (shifts : Fin k → EnvMode × Nat),
-      (∀ i : Fin k, (shifts i).2 + (p.lagCost + p.revCost) ≤ p.slack) →
-      ∃ w s_k, Trace (harmonyProcess p) s w s_k ∧
-        s_k.gen = s.gen + k ∧ HarmonyRecover p s_k := by
-    intro k
-    induction k with
-    | zero =>
-      intro s hs _ _
-      exact ⟨[], s, .nil s, (Nat.add_zero s.gen).symm, hs⟩
-    | succ k ih =>
-      intro s hs shifts hBounds
-      let sh0 := shifts ⟨0, Nat.zero_lt_succ k⟩
-      have hB0 : sh0.2 + (p.lagCost + p.revCost) ≤ p.slack :=
-        hBounds ⟨0, Nat.zero_lt_succ k⟩
-      let sMid : WorldState p.voiceCount := {
-        gen := s.gen + 1
-        reserve := s.reserve - sh0.2
-        mode := sh0.1
-        policy := s.policy
-        privKey := .modeA
-        surfaceScore := policyYield p sh0.1 s.policy
-        pendingShift := true
-        revPortOpen := (extractHarmonyArtifact p s).revPortOpen
-        discrepancy := (extractHarmonyArtifact p s).discrepancy
-      }
-      have hShiftStep : (harmonyProcess p).step s (.handoffShift sh0.1 sh0.2) sMid :=
-        ⟨hs.2.2.1, hs.1, hB0, rfl⟩
-      have hHeadMid : p.floor + (p.lagCost + p.revCost) ≤ sMid.reserve := by
-        have h1 : sh0.2 + (p.floor + (p.lagCost + p.revCost)) ≤ s.reserve := by
-          calc
-            sh0.2 + (p.floor + (p.lagCost + p.revCost)) =
-                p.floor + (sh0.2 + (p.lagCost + p.revCost)) := Nat.add_left_comm _ _ _
-            _ ≤ p.floor + p.slack := Nat.add_le_add_left hB0 p.floor
-            _ ≤ s.reserve := hs.1
-        exact leSubOfAddLe h1
-      let sRev : WorldState p.voiceCount := {
-        gen := sMid.gen
-        reserve := sMid.reserve - (p.lagCost + p.revCost)
-        mode := sMid.mode
-        policy := (extractHarmonyArtifact p sMid).premiseFiber
-        privKey := sMid.privKey
-        surfaceScore := p.peakYield
-        pendingShift := false
-        revPortOpen := (extractHarmonyArtifact p sMid).revPortOpen
-        discrepancy := (extractHarmonyArtifact p sMid).discrepancy
-      }
-      have hRevStep : (harmonyProcess p).step sMid .revise sRev :=
-        ⟨rfl, hs.2.2.2.1, hHeadMid, rfl⟩
-      have hFloorRev : p.floor ≤ sRev.reserve :=
-        leSubOfAddLe (Nat.add_comm p.floor (p.lagCost + p.revCost) ▸ hHeadMid)
-      obtain ⟨s1, ⟨wRep, hTrRep⟩, hRes1, hPol1, hNP1, hPort1, hCap1, hGen1⟩ :=
-        harmonyOperateReplenish p hH p.slack sRev rfl rfl hs.2.2.2.1 hs.2.2.2.2
-      have hRec1 : HarmonyRecover p s1 :=
-        ⟨Nat.le_trans (Nat.add_le_add_right hFloorRev p.slack) hRes1, hPol1, hNP1, hPort1, hCap1⟩
-      obtain ⟨wTail, sEnd, hTrTail, hGenEnd, hRecEnd⟩ :=
-        ih s1 hRec1 (fun i => shifts i.succ) (fun i => hBounds i.succ)
-      have hTrOne : Trace (harmonyProcess p) s ([.handoffShift sh0.1 sh0.2, .revise] ++ wRep) s1 :=
-        traceAppendIff.mpr
-          ⟨sRev, .cons hShiftStep (.cons hRevStep (.nil sRev)), hTrRep⟩
-      refine ⟨([.handoffShift sh0.1 sh0.2, .revise] ++ wRep) ++ wTail, sEnd,
-        traceAppendIff.mpr ⟨s1, hTrOne, hTrTail⟩, ?_, hRecEnd⟩
-      rw [hGenEnd, hGen1]
-      change (s.gen + 1) + k = s.gen + (k + 1)
-      exact (Nat.add_assoc s.gen 1 k).trans (congrArg (s.gen + ·) (Nat.add_comm 1 k))
-  exact ⟨hViab, hOpen, fun k shifts hB => hChain k s₀ hRec₀ shifts hB⟩
+  have hOpen := harmonyOpenFuture p hH hRec₀
+  refine ⟨hOpen.toViabilityKernel, hOpen, fun _ shifts hBounds => ?_⟩
+  obtain ⟨w, t, hTr, _, hGen, hRec⟩ := harmonyTraceForShifts p hH hRec₀ shifts hBounds
+  exact ⟨w, t, hTr, hGen, hRec⟩
 
 /-! ## Part III: Honest Counter-Regimes Where `FollowableHarmony` Loses (`DE-30`) -/
 
@@ -1335,8 +1368,8 @@ structure DynamicsBundle where
   harmony : FollowableHarmony params
   initMode : EnvMode
 
-/-- Proposition recording that all dynamical theorems (minimax comma sharing, generational
-handoff coverage, `ViabilityKernel`, and `OpenFuture`) hold for `d : DynamicsBundle`. -/
+/-- The normative argument uses minimax comma sharing, `ViabilityKernel` and `OpenFuture`
+at the initial state. It needs no claim about information transfer. -/
 def DynamicsHolds (d : DynamicsBundle) : Prop :=
   (∀ e : Fin d.params.voiceCount → Nat,
     voiceSum d.params.voiceCount e = d.params.commaTotal →
@@ -1352,16 +1385,14 @@ def DynamicsHolds (d : DynamicsBundle) : Prop :=
 
 theorem dynamicsHoldsOfBundle (d : DynamicsBundle) :
     DynamicsHolds d := by
-  have hPos := followableHarmonyPreservesHandoffViability d.params d.harmony
-    (opaqueHandoffRange d.params)
-  have hVO := hPos.2.2.2.2 (harmonyInitState d.params d.initMode)
+  have hOpen := harmonyOpenFuture d.params d.harmony
     (harmonyInitRecover d.params d.harmony d.initMode)
   refine ⟨fun e hSum hC =>
       (minimaxDiscrepancyLowerBound d.params.voiceCount d.params.commaTotal
         d.harmony.voicesGeTwo hC e hSum).1,
     (balancedCommaPreservesCap d.params.voiceCount d.params.commaTotal d.params.voiceCap
       d.harmony.voicesGeTwo d.harmony.commaCapFeasible).2.2.2,
-    hVO.1, hVO.2.1⟩
+    hOpen.toViabilityKernel, hOpen⟩
 
 /-- Evaluative / volitional choice parameter (`愿`): choosing to follow `F1–F5` and share the
 comma vs offloading the wolf-fifth onto a weak party vs refusing to follow. -/
