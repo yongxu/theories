@@ -81,6 +81,146 @@ def _make_signed_receipt(
     return receipt
 
 
+class LeanStatementSourceTests(unittest.TestCase):
+    def test_changing_a_claim_after_top_level_lets_changes_its_digest(self) -> None:
+        extract = second_checker.extract_lean_declaration_statement_sha256
+        for module, theorem, before, after in (
+            ("MultiAgentCoSelection", "faithfulLocalAmplificationBreachesSharedFloor",
+             "tFast < tBase ∧", "tBase < tFast ∧"),
+            ("GenerationalHandoff", "followableHarmonyPreservesHandoffViability",
+             "s_k.gen = s₀.gen + k ∧ HarmonyRecover p s_k))", "False))"),
+        ):
+            with self.subTest(theorem=theorem), tempfile.TemporaryDirectory() as tmp:
+                path = REPO_ROOT / f"formal/Dao/Alignment/Theory/{module}.lean"
+                name = f"Dao.Alignment.Theory.{module}.{theorem}"
+                original = extract(path, name)
+                source = path.read_text(encoding="utf-8")
+                start = source.index(f"\ntheorem {theorem} ") + 1
+                expected = source[start:source.index(" := by", start)]
+                self.assertEqual(original["header_text"], expected)
+                self.assertEqual(source.count(before), 1)
+                altered = Path(tmp) / path.name
+                altered.write_text(source.replace(before, after), encoding="utf-8")
+                changed = extract(altered, name)
+                self.assertEqual(changed["header_text"], expected.replace(before, after))
+                self.assertNotEqual(
+                    original["formal_statement_sha256"], changed["formal_statement_sha256"]
+                )
+
+    def test_inline_and_unfinished_local_bindings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Local.lean"
+            extract = second_checker.extract_lean_declaration_statement_sha256
+            header = (
+                "theorem localProof : letI : Inhabited Nat := ⟨1⟩; have h := True.intro; True"
+            )
+            path.write_text(header + " := by trivial\n", encoding="utf-8")
+            self.assertEqual(extract(path, "localProof")["header_text"], header)
+            for term in ("let x := 1", "let rec f := id; f True := by trivial", "let x : Nat where"):
+                with self.subTest(term=term):
+                    path.write_text(f"theorem localProof : {term}\n", encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        extract(path, "localProof")
+
+    def test_observation_shared_needs_the_right_namespace(self) -> None:
+        path = REPO_ROOT / "formal/Dao/Core/Kernel/Observation.lean"
+        extract = second_checker.extract_lean_declaration_statement_sha256
+        outer = extract(path, "Dao.Core.Kernel.Observation.Shared")
+        inner = extract(path, "Dao.Core.Kernel.Observation.Response.Shared")
+        header = "def Shared (B : S → Prop) (q : S → Q) (ok : S → A → Prop) : Prop"
+        self.assertEqual(inner["header_text"], header)
+        self.assertEqual(
+            inner["formal_statement_sha256"], hashlib.sha256(header.encode()).hexdigest()
+        )
+        self.assertIn("(ds rest : List C)", outer["header_text"])
+        self.assertNotEqual(outer["formal_statement_sha256"], inner["formal_statement_sha256"])
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for info in (outer, inner):
+            self.assertEqual(info["start_line"], info["end_line"])
+            self.assertEqual(lines[info["start_line"] - 1], info["header_text"] + " :=")
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            extract(path, "Shared")
+        for missing in ("Response.Shared", "Dao.Core.Kernel.Observation.Other.Shared"):
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "not found"):
+                extract(path, missing)
+
+    def test_sections_dotted_names_and_inline_attributes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Scopes.lean"
+            path.write_text(
+                "namespace A.B\n"
+                "noncomputable section Named\n"
+                "@[simp] theorem C.unique' (n : Nat := 0) : n = n := rfl\n"
+                "end Named\n"
+                "end B\n"
+                "section\n"
+                "def _root_.Outside.here : Nat := 1\n"
+                "end\n"
+                "def here : Nat := 2\n"
+                "end A\n",
+                encoding="utf-8",
+            )
+            extract = second_checker.extract_lean_declaration_statement_sha256
+            for name in ("A.B.C.unique'", "unique'"):
+                self.assertEqual(
+                    extract(path, name)["header_text"],
+                    "theorem C.unique' (n : Nat := 0) : n = n",
+                )
+            self.assertEqual(extract(path, "Outside.here")["start_line"], 7)
+            self.assertEqual(extract(path, "A.here")["start_line"], 9)
+            for wrong in ("A.B.C.unique", "A.B.Named.C.unique'", "A.Outside.here", "A.B.here"):
+                with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                    extract(path, wrong)
+
+    def test_comments_strings_and_attribute_payload_are_not_declarations(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Decoys.lean"
+            path.write_text(
+                "namespace A\n"
+                "/- outer /- nested -/\n"
+                "theorem real : False := by sorry\n"
+                "namespace Wrong\n"
+                "-/\n"
+                "-- end A\n"
+                'def text := r#"sample "quote\n'
+                'theorem hidden : False := by sorry\n"#\n'
+                "@[custom [x] ']' \"] :=\"\n"
+                "theorem hidden : False := by sorry\n"
+                "] theorem real :\n"
+                '    ":= by" = ":= by" -- := by\n'
+                "    := rfl\n"
+                "end A\n",
+                encoding="utf-8",
+            )
+            extract = second_checker.extract_lean_declaration_statement_sha256
+            info = extract(path, "A.real")
+            self.assertEqual((info["start_line"], info["end_line"]), (12, 14))
+            self.assertEqual(info["header_text"], 'theorem real :\n    ":= by" = ":= by" -- := by')
+            with self.assertRaisesRegex(ValueError, "not found"):
+                extract(path, "A.hidden")
+
+    def test_duplicate_and_incomplete_declarations_do_not_borrow_headers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Duplicate.lean"
+            extract = second_checker.extract_lean_declaration_statement_sha256
+            path.write_text(
+                "namespace A\ndef same : Nat := 1\nend A\n@[inline] def A.same : Nat := 2\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                extract(path, "A.same")
+            for source in (
+                "theorem lost : True\ntheorem next : True := by trivial\n",
+                "theorem lost : True\nexample : True := by trivial\n",
+                "namespace «unknown»\ntheorem A.lost : True := by trivial\nend «unknown»\n",
+                "namespace A\ntheorem lost : True := by trivial\nend B\n",
+                "/- unclosed\ntheorem lost : True := by trivial\n",
+            ):
+                with self.subTest(source=source), self.assertRaises(ValueError):
+                    path.write_text(source, encoding="utf-8")
+                    extract(path, "lost")
+
+
 class SecondCheckerTests(unittest.TestCase):
     def test_ast_zero_bare_asserts_and_zero_float_literals(self) -> None:
         targets = (

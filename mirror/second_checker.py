@@ -215,10 +215,27 @@ _DETERMINISTIC_REPLAY_EVIDENCE_RE = re.compile(
     r")(?![a-z0-9])",
     re.IGNORECASE,
 )
+_LEAN_NAME = r"[^\W\d][\w'!?]*(?:\.[^\W\d][\w'!?]*)*"
+_LEAN_MASK_TOKEN_RE = re.compile(
+    r'/-|--[^\n]*|@\[|\[|\]|'                  # comments and attribute brackets
+    r"""(?<![\w'])'(?:[^\\'\n]|\\.)'|"""        # character literal, not a name suffix
+    r'r(?P<hashes>#+)".*?"(?P=hashes)|'         # raw string
+    r'"(?:[^"\\]|\\.)*"|"',                     # string or unmatched opening quote
+    re.DOTALL,
+)
+_LEAN_BLOCK_TOKEN_RE = re.compile(r"/-|-/")
+_LEAN_SCOPE_RE = re.compile(
+    r"(?:(?:public|noncomputable|meta)\s+)*(namespace|section|mutual|end)(?:\s+(.+))?"
+)
 _DECL_HEADER_RE = re.compile(
-    r"^(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*"
-    r"(theorem|lemma|def|abbrev|structure|inductive|class|instance|example)\s+"
-    r"([A-Za-z_][A-Za-z0-9_'.]*)\b"
+    r"^(?:(?:private|protected|noncomputable|partial|unsafe|public|nonrec|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|class(?:\s+inductive)?|instance)\s+"
+    rf"({_LEAN_NAME})"
+    r"(?=\.\{|\s|[:({\[⦃]|$)"
+)
+_LEAN_HEADER_TOKEN_RE = re.compile(
+    r":=|(?<!\S)where(?=\s*$)|[()[\]{}⦃⦄]|"
+    r"(?<![\w'.!?])(?P<binding>letI?|haveI?|let_(?:fun|λ|tmp|delayed))(?![\w'!?])"
 )
 
 
@@ -1641,36 +1658,122 @@ def classify_receipt_kind(
     return ReceiptKind.UNVERIFIED_OR_SELF_REPORT
 
 
+def _lean_code_lines(source: str) -> list[str]:
+    """Mask comments, strings and attributes, retaining source coordinates for slicing."""
+    chars = list(source)
+    pos = block = attribute = 0
+    while pos < len(source):
+        # Only nested block delimiters matter inside a comment, even after '--' or '"'.
+        pattern = _LEAN_BLOCK_TOKEN_RE if block else _LEAN_MASK_TOKEN_RE
+        match = pattern.search(source, pos)
+        if match is None:
+            break
+        start = pos if block or attribute else match.start()
+        pos = match.end()
+        token = match.group()
+        if token == "/-":
+            block += 1
+        elif token == "-/":
+            block -= 1
+        elif token == "@[":
+            attribute += 1
+        elif token in ("[", "]"):
+            if not attribute:
+                continue
+            attribute += 1 if token == "[" else -1
+        elif token == '"':
+            raise ValueError("Unterminated Lean string")
+        chars[start:pos] = re.sub(r"[^\n]", " ", source[start:pos])
+    if block or attribute:
+        raise ValueError("Unterminated Lean comment or attribute")
+    return "".join(chars).split("\n")
+
+
+def _lean_declaration_start(code: list[str], name: str, path: Path) -> tuple[int, int]:
+    scopes: list[tuple[str, bool]] = []
+    matches: list[tuple[int, int]] = []
+    target = name.removeprefix("_root_.")
+    for idx, line in enumerate(code):
+        if scope := _LEAN_SCOPE_RE.fullmatch(line.strip()):
+            kind, label = scope.groups()
+            if (kind == "namespace" and not label) or (label and not re.fullmatch(_LEAN_NAME, label)):
+                raise ValueError(f"Unsupported Lean scope in {path}:{idx + 1}")
+            parts = (label or "").split(".")
+            if kind == "end":
+                for part in reversed(parts):
+                    if not scopes or scopes.pop()[0] != part:
+                        raise ValueError(f"Unmatched Lean end in {path}:{idx + 1}")
+            else:
+                # Named sections participate in 'end', but never in declaration names.
+                scopes.extend((part, kind == "namespace") for part in parts)
+            continue
+
+        if decl := _DECL_HEADER_RE.match(line.lstrip()):
+            raw = decl.group(1)
+            if raw.startswith("_root_."):
+                full = raw.removeprefix("_root_.")
+            else:
+                namespace = [part for part, is_namespace in scopes if is_namespace]
+                full = ".".join([*namespace, raw])
+            candidate = full if "." in name else full.rsplit(".", 1)[-1]
+            if candidate == target:
+                matches.append((idx, len(line) - len(line.lstrip())))
+    if not matches:
+        raise ValueError(f"Declaration {name!r} not found in {path}")
+    if len(matches) != 1:
+        raise ValueError(f"Declaration {name!r} is ambiguous in {path}")
+    return matches[0]
+
+
+def _lean_header_end(code: list[str], start: int, path: Path) -> tuple[int, int]:
+    """Skip bracketed assignments and the ':=' of each ordinary local binding."""
+    depth = 0
+    pending_binding = False
+    for idx in range(start, len(code)):
+        line = code[idx]
+        if idx > start and (
+            _DECL_HEADER_RE.match(line.lstrip())
+            or _LEAN_SCOPE_RE.fullmatch(line.strip())
+            or line.lstrip().startswith("example ")
+        ):
+            break
+        for token in _LEAN_HEADER_TOKEN_RE.finditer(line):
+            value = token.group()
+            if value in "([{⦃":
+                depth += 1
+            elif value in ")]}⦄":
+                depth -= 1
+            elif depth == 0 and token.lastgroup == "binding":
+                if pending_binding or re.match(r"\s+rec\b", line[token.end():]):
+                    raise ValueError(f"Unsupported Lean local binding in {path}:{idx + 1}")
+                pending_binding = True
+            elif depth == 0 and pending_binding:
+                if value != ":=":
+                    raise ValueError(f"Missing Lean binding assignment in {path}:{idx + 1}")
+                pending_binding = False
+            elif depth == 0:
+                return idx, token.start() if value == ":=" else token.end()
+    raise ValueError(f"Incomplete Lean header in {path}:{start + 1}")
+
+
 def extract_lean_declaration_statement_sha256(lean_path: Path, declaration_name: str) -> dict[str, Any]:
-    """Extract a Lean declaration's exact signature header and compute its SHA-256."""
-    short_name = declaration_name.strip().split(".")[-1]
-    lines = lean_path.read_text(encoding="utf-8").splitlines()
-    start_idx: int | None = None
-    for idx, line in enumerate(lines):
-        m = _DECL_HEADER_RE.match(line.lstrip())
-        if m and m.group(2) == short_name:
-            start_idx = idx
-            break
-    if start_idx is None:
-        raise ValueError(f"Declaration {declaration_name!r} not found in {lean_path}")
+    """Hash a source header, without Lean elaboration or any claim of type equivalence.
 
-    sig_lines: list[str] = []
-    end_idx = start_idx
-    for idx in range(start_idx, min(len(lines), start_idx + 80)):
-        line = lines[idx]
-        end_idx = idx
-        if ":= by" in line:
-            sig_lines.append(line.split(":= by", 1)[0].rstrip())
-            break
-        if idx > start_idx and " :=" in line:
-            sig_lines.append(line.split(" :=", 1)[0].rstrip())
-            break
-        if line.rstrip().endswith(" where"):
-            sig_lines.append(line.rstrip())
-            break
-        sig_lines.append(line.rstrip())
+    Recognizes line-oriented declarations with ordinary identifiers and a top-level
+    ':=' or final 'where'. Dotted names must match exactly. A bare name is accepted
+    only when unique in this file.
+    """
+    source = lean_path.read_text(encoding="utf-8")
+    lines = source.split("\n")
+    code = _lean_code_lines(source)
+    start_idx, start_col = _lean_declaration_start(code, declaration_name.strip(), lean_path)
+    end_idx, end_col = _lean_header_end(code, start_idx, lean_path)
 
-    header_text = "\n".join(sig_lines).strip()
+    sig_lines = lines[start_idx:end_idx + 1]
+    sig_lines[-1] = sig_lines[-1][:end_col]
+    sig_lines[0] = sig_lines[0][start_col:]
+
+    header_text = "\n".join(line.rstrip() for line in sig_lines).strip()
     stmt_sha = hashlib.sha256(header_text.encode("utf-8")).hexdigest()
     return {
         "declaration": declaration_name,
