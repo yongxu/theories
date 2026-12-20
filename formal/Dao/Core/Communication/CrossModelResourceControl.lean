@@ -66,30 +66,17 @@ theorem domainProcessBackwardSimTrueIff {ActM : Type w} {ActW : Type w}
   ⟨fun h x a x' step s rel => h x a x' trivial step s rel,
    fun h x a x' _ step s rel => h x a x' step s rel⟩
 
-private theorem domainProcessBackwardSimTraceRelated
-    {M : Process S ActM} {W : Process X ActW} {D : X → Prop} {R : S → X → Prop}
-    (hInv : DomainInvariant W D) (hSim : DomainProcessBackwardSim M W D R)
-    {x₀ x : X} {as : List ActW} (tr : Trace W x₀ as x) :
-    D x₀ → ∀ {s₀ : S}, R s₀ x₀ → ∃ s, Reach M s₀ s ∧ R s x ∧ D x := by
-  induction tr with
-  | nil =>
-    intro hD0 s₀ hR0
-    exact ⟨s₀, Reach.refl M s₀, hR0, hD0⟩
-  | @cons y mid _ a _ hStep _ ih =>
-    intro hDy s₀ hR0
-    have hDmid : D mid := hInv y a mid hStep hDy
-    obtain ⟨b, s₁, hMStep, hR1⟩ := hSim y a mid hDy hStep s₀ hR0
-    obtain ⟨s, hReachM, hRs, hDx⟩ := ih hDmid hR1
-    exact ⟨s, Reach.trans (Reach.ofStep hMStep) hReachM, hRs, hDx⟩
-
 theorem domainProcessBackwardSimReachRelated
     {M : Process S ActM} {W : Process X ActW} {D : X → Prop} {R : S → X → Prop}
     (hInv : DomainInvariant W D) (hSim : DomainProcessBackwardSim M W D R)
     {x₀ x : X} (hReach : Reach W x₀ x)
     (hD0 : D x₀) {s₀ : S} (hR0 : R s₀ x₀) :
     ∃ s, Reach M s₀ s ∧ R s x ∧ D x := by
-  obtain ⟨as, tr⟩ := hReach
-  exact domainProcessBackwardSimTraceRelated hInv hSim tr hD0 hR0
+  have inv : Invariant W (fun y => ∃ s, Reach M s₀ s ∧ R s y ∧ D y) := by
+    rintro y a z hStep ⟨s, hReachM, hRel, hD⟩
+    obtain ⟨b, s', hMStep, hRel'⟩ := hSim y a z hD hStep s hRel
+    exact ⟨s', hReachM.trans (Reach.ofStep hMStep), hRel', hInv y a z hStep hD⟩
+  exact inv.reach hReach ⟨s₀, Reach.refl M s₀, hR0, hD0⟩
 
 end BackwardCover
 
@@ -104,30 +91,14 @@ def durationTimedProcess (P : Process S ActM) (stepTime : S → ActM → Nat) :
     Process (S × Nat) ActM where
   step x a y := P.step x.1 a y.1 ∧ y.2 = x.2 + stepTime x.1 a
 
-private theorem unitDurationTimedTraceToTimeEnvelope
-    {P : Process S ActM} {p₀ p : S × Nat} {as : List ActM}
-    (tr : Trace (durationTimedProcess P (fun _ _ => 1)) p₀ as p) :
-    Trace (Dao.Core.Dissipation.TimeEnvelope.timedProcess (fun _ => P)) (p₀.2, p₀.1) as (p.2, p.1) := by
-  induction tr with
-  | nil => exact Trace.nil _
-  | cons hStep _ ih =>
-    exact Trace.cons ⟨hStep.2, hStep.1⟩ ih
-
-private theorem timeEnvelopeTraceToUnitDurationTimed
-    {P : Process S ActM} {q₀ q : Nat × S} {as : List ActM}
-    (tr : Trace (Dao.Core.Dissipation.TimeEnvelope.timedProcess (fun _ => P)) q₀ as q) :
-    Trace (durationTimedProcess P (fun _ _ => 1)) (q₀.2, q₀.1) as (q.2, q.1) := by
-  induction tr with
-  | nil => exact Trace.nil _
-  | cons hStep _ ih =>
-    exact Trace.cons ⟨hStep.2, hStep.1⟩ ih
-
 /-- Unit-step `durationTimedProcess` matches `Dao.Core.Dissipation.TimeEnvelope.timedProcess`. -/
 theorem unitDurationTimedReachIff {P : Process S ActM} {s₀ s : S} {t₀ t : Nat} :
     Reach (durationTimedProcess P (fun _ _ => 1)) (s₀, t₀) (s, t) ↔
-    Reach (Dao.Core.Dissipation.TimeEnvelope.timedProcess (fun _ => P)) (t₀, s₀) (t, s) :=
-  ⟨fun ⟨as, tr⟩ => ⟨as, unitDurationTimedTraceToTimeEnvelope tr⟩,
-   fun ⟨as, tr⟩ => ⟨as, timeEnvelopeTraceToUnitDurationTimed tr⟩⟩
+    Reach (Dao.Core.Dissipation.TimeEnvelope.timedProcess (fun _ => P)) (t₀, s₀) (t, s) := by
+  constructor
+  all_goals
+    refine Reach.map (f := Prod.swap) ?_
+    exact fun _ _ _ h => ⟨h.2, h.1⟩
 
 /-- Kernel equivalence between unit-step `durationTimedProcess` and `TimeEnvelope.timedProcess`. -/
 theorem unitDurationTimedKernelIff {P : Process S ActM} {Safe : S → Prop} {horizon : Nat}
@@ -169,33 +140,6 @@ theorem TimedEnvelopeBackwardSim.ofDominated
     | ⟨b, s', hMStep, hRel'⟩ => ⟨b, s', hMStep, hRel', hDom x a s b hDx hRel⟩
   safePull := hSafe
 
-private theorem timedEnvelopeTraceRelated
-    {M : Process S ActM} {W : Process X ActW}
-    {stepTimeM : S → ActM → Nat} {stepTimeW : X → ActW → Nat}
-    {D : X → Prop} {R : S → X → Prop}
-    {SafeM : S → Prop} {SafeW : X → Prop}
-    (sim : TimedEnvelopeBackwardSim M W stepTimeM stepTimeW D R SafeM SafeW)
-    {p₀ p : X × Nat} {as : List ActW}
-    (tr : Trace (durationTimedProcess W stepTimeW) p₀ as p) :
-    D p₀.1 → ∀ {s₀ : S} {tM₀ : Nat}, R s₀ p₀.1 → p₀.2 ≤ tM₀ →
-      ∃ s tM, Reach (durationTimedProcess M stepTimeM) (s₀, tM₀) (s, tM) ∧
-        R s p.1 ∧ p.2 ≤ tM := by
-  induction tr with
-  | nil =>
-    intro _ s₀ tM₀ hR0 hTime0
-    exact ⟨s₀, tM₀, Reach.refl _ _, hR0, hTime0⟩
-  | @cons y mid _ a _ hStep _ ih =>
-    intro hDy s₀ tM₀ hR0 hTime0
-    have hDmid : D mid.1 := sim.domainInv y.1 a mid.1 hStep.1 hDy
-    obtain ⟨b, s₁, hMStep, hR1, hDurLe⟩ := sim.stepCover y.1 a mid.1 hDy hStep.1 s₀ hR0
-    have hStepM : (durationTimedProcess M stepTimeM).step (s₀, tM₀) b (s₁, tM₀ + stepTimeM s₀ b) :=
-      ⟨hMStep, rfl⟩
-    have hTime1 : mid.2 ≤ tM₀ + stepTimeM s₀ b :=
-      Eq.subst (motive := fun z => z ≤ tM₀ + stepTimeM s₀ b) hStep.2.symm
-        (Nat.add_le_add hTime0 hDurLe)
-    obtain ⟨s, tM, hReachM, hRs, hTimeEnd⟩ := ih hDmid hR1 hTime1
-    exact ⟨s, tM, Reach.trans (Reach.ofStep hStepM) hReachM, hRs, hTimeEnd⟩
-
 /-- **Class 1 Cross-System Time-Envelope Transfer:**
 `TimedEnvelopeBackwardSim` lifts timed `□ (Safe ∧ t ≤ horizon)` from model `M` at `(s₀, tM₀)`
 to world `W` at `(x₀, tW₀)` whenever `D x₀`, `R s₀ x₀`, and `tW₀ ≤ tM₀`. -/
@@ -211,8 +155,20 @@ theorem crossModelTimeEnvelopeTransfersBoxSafe
       (fun p => SafeM p.1 ∧ p.2 ≤ horizon) (s₀, tM₀)) :
     ViabilityKernel (durationTimedProcess W stepTimeW)
       (fun p => SafeW p.1 ∧ p.2 ≤ horizon) (x₀, tW₀) := by
-  rintro ⟨x, tW⟩ ⟨as, tr⟩
-  obtain ⟨s, tM, hReachM, hRsx, hTimeLe⟩ := timedEnvelopeTraceRelated sim tr hDx₀ hRel₀ hTime₀
+  have hInv : DomainInvariant (durationTimedProcess W stepTimeW) (fun p => D p.1) :=
+    fun p a q hStep hD => sim.domainInv p.1 a q.1 hStep.1 hD
+  have hTimed : DomainProcessBackwardSim
+      (durationTimedProcess M stepTimeM) (durationTimedProcess W stepTimeW)
+      (fun p => D p.1) (fun m p => R m.1 p.1 ∧ p.2 ≤ m.2) := by
+    rintro p a q hD hStep ⟨s, t⟩ ⟨hRel, hTime⟩
+    obtain ⟨b, s', hMStep, hRel', hDur⟩ := sim.stepCover p.1 a q.1 hD hStep.1 s hRel
+    refine ⟨b, (s', t + stepTimeM s b), ⟨hMStep, rfl⟩, hRel', ?_⟩
+    rw [hStep.2]
+    exact Nat.add_le_add hTime hDur
+  rintro ⟨x, tW⟩ hReachW
+  obtain ⟨⟨s, tM⟩, hReachM, ⟨hRsx, hTimeLe⟩, _⟩ :=
+    domainProcessBackwardSimReachRelated hInv hTimed hReachW hDx₀
+      (s₀ := (s₀, tM₀)) ⟨hRel₀, hTime₀⟩
   obtain ⟨hSafeM, hHorizM⟩ := hKernM (s, tM) hReachM
   exact ⟨sim.safePull s x hRsx hSafeM, Nat.le_trans hTimeLe hHorizM⟩
 

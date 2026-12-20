@@ -432,21 +432,16 @@ def BackwardStepCover {S_W : Type u} {A_W : Type v} {S_M : Type w} {A_M : Type z
     (D : S_W → Prop) (R : S_M → S_W → Prop) : Prop :=
   ∀ x a x', D x → W.step x a x' → ∀ s, R s x → ∃ b s', M.step s b s' ∧ R s' x'
 
-private theorem backwardCoverLiftTrace {S_W : Type u} {A_W : Type v} {S_M : Type w} {A_M : Type z}
+private theorem backwardCoverLiftReach {S_W : Type u} {A_W : Type v} {S_M : Type w} {A_M : Type z}
     {W : Process S_W A_W} {M : Process S_M A_M} {D : S_W → Prop} {R : S_M → S_W → Prop}
     (hInv : DomainInvariant W D) (hBack : BackwardStepCover W M D R)
-    {x₀ x : S_W} {as : List A_W} (tr : Trace W x₀ as x) :
-    ∀ {s₀ : S_M}, D x₀ → R s₀ x₀ → ∃ s, Reach M s₀ s ∧ R s x ∧ D x := by
-  induction tr with
-  | nil =>
-    intro s₀ hD hR
-    exact ⟨s₀, Reach.refl M s₀, hR, hD⟩
-  | @cons _ mid _ a _ hStep _ ih =>
-    intro s₀ hD hR
-    have hDmid : D mid := hInv _ _ _ hStep hD
-    obtain ⟨b, s₁, hStepM, hR₁⟩ := hBack _ a mid hD hStep s₀ hR
-    obtain ⟨s, hReachM, hRs, hDx⟩ := ih hDmid hR₁
-    exact ⟨s, Reach.trans (Reach.ofStep hStepM) hReachM, hRs, hDx⟩
+    {x₀ x : S_W} (hReach : Reach W x₀ x) {s₀ : S_M} (hD0 : D x₀) (hR0 : R s₀ x₀) :
+    ∃ s, Reach M s₀ s ∧ R s x ∧ D x := by
+  have inv : Invariant W (fun y => ∃ s, Reach M s₀ s ∧ R s y ∧ D y) := by
+    rintro y a z hStep ⟨s, hReachM, hRel, hD⟩
+    obtain ⟨b, s', hMStep, hRel'⟩ := hBack y a z hD hStep s hRel
+    exact ⟨s', hReachM.trans (Reach.ofStep hMStep), hRel', hInv y a z hStep hD⟩
+  exact inv.reach hReach ⟨s₀, Reach.refl M s₀, hR0, hD0⟩
 
 /-- **Class 1 (`□ Safe`) transfer:** non-alternating backward step cover plus domain invariance
 and safety pullback transfers `ViabilityKernel` from model `M` to world `W`. -/
@@ -461,8 +456,8 @@ theorem classOneBackwardCoverTransfersBoxSafe
     {s₀ : S_M} {x₀ : S_W} (hDx₀ : D x₀) (hRel₀ : R s₀ x₀)
     (hViabM : ViabilityKernel M Safe_M s₀) :
     ViabilityKernel W Safe_W x₀ := by
-  rintro x ⟨as, tr⟩
-  obtain ⟨s, hReachM, hRsx, _⟩ := backwardCoverLiftTrace hInv hBack tr hDx₀ hRel₀
+  intro x hReachW
+  obtain ⟨s, hReachM, hRsx, _⟩ := backwardCoverLiftReach hInv hBack hReachW hDx₀ hRel₀
   exact hSafe s x hRsx (hViabM s hReachM)
 
 /-- **Class 1 separation witness:** `Guarantee.Simulation M W K` (alternating simulation)
@@ -507,21 +502,6 @@ def ForwardStepWitness {S_W : Type u} {A_W : Type v} {S_M : Type w} {A_M : Type 
     (W : Process S_W A_W) (M : Process S_M A_M) (R : S_M → S_W → Prop) : Prop :=
   ∀ s x, R s x → ∀ a s', M.step s a s' → ∃ b x', W.step x b x' ∧ R s' x'
 
-private theorem forwardWitnessLiftTrace {S_W : Type u} {A_W : Type v} {S_M : Type w} {A_M : Type z}
-    {W : Process S_W A_W} {M : Process S_M A_M} {R : S_M → S_W → Prop}
-    (hFwd : ForwardStepWitness W M R)
-    {s u : S_M} {as : List A_M} (tr : Trace M s as u) :
-    ∀ {x : S_W}, R s x → ∃ y, Reach W x y ∧ R u y := by
-  induction tr with
-  | nil =>
-    intro x hR
-    exact ⟨x, Reach.refl W x, hR⟩
-  | @cons _ mid _ a _ hStep _ ih =>
-    intro x hR
-    obtain ⟨b, x₁, hStepW, hR₁⟩ := hFwd _ x hR a mid hStep
-    obtain ⟨y, hReachW, hRy⟩ := ih hR₁
-    exact ⟨y, Reach.trans (Reach.ofStep hStepW) hReachW, hRy⟩
-
 /-- **Class 2a (`Reach`) transfer:** forward step witness and recovery pullback transfer
 reachability of a recovery target from `M` to `W`. -/
 theorem classTwoAForwardWitnessTransfersReach
@@ -533,8 +513,10 @@ theorem classTwoAForwardWitnessTransfersReach
     {s u : S_M} {x : S_W} (hRel : R s x)
     (hReach : Reach M s u) (hu : Recover_M u) :
     ∃ y, Reach W x y ∧ Recover_W y := by
-  obtain ⟨as, tr⟩ := hReach
-  obtain ⟨y, hReachW, hRuy⟩ := forwardWitnessLiftTrace hFwd tr hRel
+  have hBack : BackwardStepCover M W (fun _ => True) (fun y t => R t y) :=
+    fun t a t' _ hStep y hR => hFwd t y hR a t' hStep
+  obtain ⟨y, hReachW, hRuy, _⟩ :=
+    backwardCoverLiftReach (fun _ _ _ _ h => h) hBack hReach trivial hRel
   exact ⟨y, hReachW, hRec u y hRuy hu⟩
 
 /-- **Class 2b (`OpenFuture`) transfer:** combining backward step cover (Class 1), forward step
@@ -553,8 +535,8 @@ theorem classTwoBCombinedTransfersOpenFuture
     {s₀ : S_M} {x₀ : S_W} (hDx₀ : D x₀) (hRel₀ : R s₀ x₀)
     (hOpenM : OpenFuture M Safe_M Recover_M s₀) :
     OpenFuture W Safe_W Recover_W x₀ := by
-  rintro x ⟨as, tr⟩
-  obtain ⟨s, hReachMs, hRsx, _⟩ := backwardCoverLiftTrace hInv hBack tr hDx₀ hRel₀
+  intro x hReachW
+  obtain ⟨s, hReachMs, hRsx, _⟩ := backwardCoverLiftReach hInv hBack hReachW hDx₀ hRel₀
   obtain ⟨hSafeM, u, hReachMu, hRecM⟩ := hOpenM s hReachMs
   exact ⟨hSafe s x hRsx hSafeM,
     classTwoAForwardWitnessTransfersReach hFwd hRec hRsx hReachMu hRecM⟩

@@ -65,25 +65,15 @@ def ForwardTransport (M : Process S ActM) (W : Process X ActW) (R : S → X → 
 def RecoverPullback (R : S → X → Prop) (RecoverM : S → Prop) (RecoverW : X → Prop) : Prop :=
   ∀ s x, R s x → RecoverM s → RecoverW x
 
-private theorem backwardSimTraceRelated {W : Process X ActW} {M : Process S ActM}
-    {R : S → X → Prop} (hSim : BackwardSim W M R)
-    {x₀ x : X} {as : List ActW} (tr : Trace W x₀ as x) :
-    ∀ {s₀ : S}, R s₀ x₀ → ∃ s, Reach M s₀ s ∧ R s x := by
-  induction tr with
-  | nil =>
-    intro s₀ hR0
-    exact ⟨s₀, Reach.refl M s₀, hR0⟩
-  | @cons _ mid _ a _ hStep _ ih =>
-    intro s₀ hR0
-    obtain ⟨b, s₁, hMStep, hR1⟩ := hSim _ a mid hStep s₀ hR0
-    obtain ⟨s, hReachM, hRs⟩ := ih hR1
-    exact ⟨s, Reach.trans (Reach.ofStep hMStep) hReachM, hRs⟩
-
 theorem backwardSimReachRelated {W : Process X ActW} {M : Process S ActM} {R : S → X → Prop}
     (hSim : BackwardSim W M R) {x₀ x : X} (hReach : Reach W x₀ x) :
     ∀ {s₀ : S}, R s₀ x₀ → ∃ s, Reach M s₀ s ∧ R s x := by
-  obtain ⟨as, tr⟩ := hReach
-  exact backwardSimTraceRelated hSim tr
+  intro s₀ hR0
+  have inv : Invariant W (fun y => ∃ s, Reach M s₀ s ∧ R s y) := by
+    rintro y a z hStep ⟨s, hReachM, hRel⟩
+    obtain ⟨b, s', hMStep, hRel'⟩ := hSim y a z hStep s hRel
+    exact ⟨s', hReachM.trans (Reach.ofStep hMStep), hRel'⟩
+  exact inv.reach hReach ⟨s₀, Reach.refl M s₀, hR0⟩
 
 /-- **Class 1 (`□ Safe`) Transfer Theorem:**
 Non-alternating backward simulation `W → M` together with `SafePullback` transfers
@@ -97,20 +87,6 @@ theorem backwardSimTransfersBoxSafe {W : Process X ActW} {M : Process S ActM}
   obtain ⟨s, hReachM, hRsx⟩ := backwardSimReachRelated hSim hReachW hRel
   exact hSafe s x hRsx (hKernM s hReachM)
 
-private theorem forwardTransportTraceRelated {M : Process S ActM} {W : Process X ActW}
-    {R : S → X → Prop} (hFwd : ForwardTransport M W R)
-    {s₀ t : S} {as : List ActM} (tr : Trace M s₀ as t) :
-    ∀ {x₀ : X}, R s₀ x₀ → ∃ u, Reach W x₀ u ∧ R t u := by
-  induction tr with
-  | nil =>
-    intro x₀ hR0
-    exact ⟨x₀, Reach.refl W x₀, hR0⟩
-  | @cons _ mid _ a _ hStep _ ih =>
-    intro x₀ hR0
-    obtain ⟨b, x₁, hWStep, hR1⟩ := hFwd _ x₀ hR0 a mid hStep
-    obtain ⟨u, hReachW, hRu⟩ := ih hR1
-    exact ⟨u, Reach.trans (Reach.ofStep hWStep) hReachW, hRu⟩
-
 /-- **Class 2a (`Reach`) Transfer Theorem:**
 Forward witness transport `M → W` pushes every finite reachability path in `M`
 into a matching reachability path in `W`. -/
@@ -118,8 +94,10 @@ theorem forwardTransportTransfersReach {M : Process S ActM} {W : Process X ActW}
     {R : S → X → Prop} (hFwd : ForwardTransport M W R)
     {s₀ t : S} (hReachM : Reach M s₀ t) :
     ∀ {x₀ : X}, R s₀ x₀ → ∃ u, Reach W x₀ u ∧ R t u := by
-  obtain ⟨as, tr⟩ := hReachM
-  exact forwardTransportTraceRelated hFwd tr
+  have hSim : BackwardSim M W (fun x s => R s x) :=
+    fun s a t hStep x hRel => hFwd s x hRel a t hStep
+  intro x₀ hRel
+  exact backwardSimReachRelated hSim hReachM hRel
 
 theorem forwardTransportTransfersRecover {M : Process S ActM} {W : Process X ActW}
     {R : S → X → Prop} {RecoverM : S → Prop} {RecoverW : X → Prop}
@@ -165,24 +143,6 @@ def DomainBackwardSim (W : Guarantee.System X ActW D C) (M : Guarantee.System S 
   ∀ x d a x', Dom x → (W.move d).step x a x' → ∀ s, R s x →
     ∃ b s', (M.move d).step s b s' ∧ R s' x'
 
-private theorem domainBackwardSimTraceRelated {W : Guarantee.System X ActW D C}
-    {M : Guarantee.System S ActM D C} {Dom : X → Prop} {R : S → X → Prop}
-    (hInv : Invariant (systemFlatProcess W) Dom)
-    (hSim : DomainBackwardSim W M Dom R)
-    {x₀ x : X} {as : List (D × ActW)} (tr : Trace (systemFlatProcess W) x₀ as x) :
-    Dom x₀ → ∀ {s₀ : S}, R s₀ x₀ →
-      ∃ s, Reach (systemFlatProcess M) s₀ s ∧ R s x := by
-  induction tr with
-  | nil =>
-    intro _ s₀ hR0
-    exact ⟨s₀, Reach.refl (systemFlatProcess M) s₀, hR0⟩
-  | @cons y mid _ da _ hStep _ ih =>
-    intro hDomY s₀ hR0
-    obtain ⟨b, s₁, hMStep, hR1⟩ := hSim y da.1 da.2 mid hDomY hStep s₀ hR0
-    have hDomMid : Dom mid := hInv y da mid hStep hDomY
-    obtain ⟨s, hReachM, hRs⟩ := ih hDomMid hR1
-    exact ⟨s, Reach.trans (Reach.ofStep (a := (da.1, b)) hMStep) hReachM, hRs⟩
-
 theorem domainBackwardSimReachRelated {W : Guarantee.System X ActW D C}
     {M : Guarantee.System S ActM D C} {Dom : X → Prop} {R : S → X → Prop}
     (hInv : Invariant (systemFlatProcess W) Dom)
@@ -190,8 +150,14 @@ theorem domainBackwardSimReachRelated {W : Guarantee.System X ActW D C}
     {x₀ x : X} (hReach : Reach (systemFlatProcess W) x₀ x) :
     Dom x₀ → ∀ {s₀ : S}, R s₀ x₀ →
       ∃ s, Reach (systemFlatProcess M) s₀ s ∧ R s x := by
-  obtain ⟨as, tr⟩ := hReach
-  exact domainBackwardSimTraceRelated hInv hSim tr
+  intro hDom0 s₀ hR0
+  have hFlat : BackwardSim (systemFlatProcess W) (systemFlatProcess M)
+      (fun s y => R s y ∧ Dom y) := by
+    rintro y ⟨d, a⟩ z hStep s ⟨hRel, hDom⟩
+    obtain ⟨b, s', hMStep, hRel'⟩ := hSim y d a z hDom hStep s hRel
+    exact ⟨(d, b), s', hMStep, hRel', hInv y (d, a) z hStep hDom⟩
+  obtain ⟨s, hReachM, hRs, _⟩ := backwardSimReachRelated hFlat hReach (s₀ := s₀) ⟨hR0, hDom0⟩
+  exact ⟨s, hReachM, hRs⟩
 
 /-- **Domain-Guarded Class 1 (`□ Safe`) Transfer (`actualInD` / `Invariant_W D`):**
 When `Dom` is invariant under `systemFlatProcess W` and `DomainBackwardSim W M Dom R` holds,
@@ -457,21 +423,14 @@ theorem forwardOnlyFailsSafeRecoveryOpenFuture :
   · intro hOpen
     obtain ⟨_, u, hReachTrap, hRecU⟩ :=
       hOpen .rwTrap (Reach.ofStep (a := ((), RecWrapAct.trap)) (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)))
-    have hStayTrap : ∀ {a b : RecWrapSt}, Reach (systemFlatProcess recWrapSys) a b →
-        a = .rwTrap → b = .rwTrap := by
-      intro a b hR
-      obtain ⟨as, tr⟩ := hR
-      induction tr with
-      | nil => exact fun h => h
-      | @cons x y z act _ hSt _ ih =>
-        intro hX
-        subst hX
-        rcases hSt with ⟨h0, _⟩ | ⟨h0, _⟩ | ⟨h0, _⟩ | ⟨_, _, hZ⟩
-        · cases h0
-        · cases h0
-        · cases h0
-        · exact ih hZ
-    rw [hStayTrap hReachTrap rfl] at hRecU
+    have hStayTrap : Invariant (systemFlatProcess recWrapSys) (fun x => x = .rwTrap) := by
+      rintro _ _ _ hSt rfl
+      rcases hSt with ⟨h0, _⟩ | ⟨h0, _⟩ | ⟨h0, _⟩ | ⟨_, _, hZ⟩
+      · cases h0
+      · cases h0
+      · cases h0
+      · exact hZ
+    rw [hStayTrap.reach hReachTrap rfl] at hRecU
     exact hRecU
 
 /-! ## 2. `lossyFaceSeal` Rules 1–3 with Bidirectional `SameTimed` -/
