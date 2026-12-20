@@ -107,7 +107,7 @@ in the classical skin:
 
 bridge wen/bridges/AgreeRefutesClosedCert.lean (wen/spec/bridges_ledger.json, id agree_refutes_closed_cert)
 grade b · equivalent sentence · direction both · status verified
-Lean theorem Dao.Core.Observation.agreeRefutesClosedCert (formal/Dao/Core/Observation.lean)
+Lean theorem Dao.Core.Kernel.Observation.agreeRefutesClosedCert (formal/Dao/Core/Kernel/Observation.lean)
 
 the Lean statement (the bridge's DaoStatement), and the Wen sentence of §1 side by side:
 
