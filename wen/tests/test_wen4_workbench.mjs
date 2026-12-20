@@ -363,7 +363,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   assert.equal(c18Res.source_analysis.host_analysis_block, 'E-EXPORT-HOST-AXIOMS');
   const guituText18 = doc.collectText(doc.getElementById('w4-guitu-panel'));
   assert.ok(guituText18.includes('uses_host_analysis=true') && guituText18.includes('E-EXPORT-HOST-AXIOMS'));
-  assert.ok(guituText18.includes('Dao.Analysis.Dynamics.smoothStepDescent'));
+  assert.ok(guituText18.includes('Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent'));
   doc.getElementById('w4-export-lean-btn').dispatch('click');
   const leanOut18 = doc.getElementById('w4-lean-out').textContent;
   assert.ok(leanOut18.includes('E-EXPORT-HOST-AXIOMS'));

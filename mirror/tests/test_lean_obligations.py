@@ -1305,8 +1305,10 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
         uniform_policy = AutoPolicy()
         for cid, mod_name, decl_name, pol, fallback_decl in specs:
             olean_path = lean_build_root / Path(*mod_name.split(".")).with_suffix(".olean")
-            src_rel = cases_by_id[cid]["source_anchor"].split("#", 1)[0].removeprefix("HEAD:")
-            src_path = REPO_ROOT / src_rel
+            src_path = REPO_ROOT / "formal" / Path(*mod_name.split(".")).with_suffix(".lean")
+            if not src_path.is_file():
+                src_rel = cases_by_id[cid]["source_anchor"].split("#", 1)[0].removeprefix("HEAD:")
+                src_path = REPO_ROOT / src_rel
             self.assertTrue(src_path.is_file(), f"missing source anchor for {cid}: {src_path}")
             sd = compute_source_digest(src_path.read_text(encoding="utf-8"))
             if mod_name != "Dao.Test.Axioms" and olean_path.is_file():
