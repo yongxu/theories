@@ -18,10 +18,10 @@
       "wen_native_item": "闭蕴破证",
       "wen_native_en": "agree_refutes_closed_cert",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:144-152",
-      "lean_decl": "Dao.Core.Observation.agreeRefutesClosedCert",
-      "nanoda_module": "Dao.Core.Observation",
-      "nanoda_receipt_tier": "strict_target_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/Observation.lean#L258-L263",
+      "lean_decl": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
+      "nanoda_module": "Dao.Core.Kernel.Observation",
+      "nanoda_receipt_tier": "full_module_strict_zero_axiom",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/Observation.lean#L260-L265",
       "label_anchor": "HEAD:wen/bridges/AgreeRefutesClosedCert.lean#L170-L209",
       "bridge_ref": "wen/bridges/AgreeRefutesClosedCert.lean",
       "bridge_status": "bridged_grade_b",
@@ -38,7 +38,7 @@
         "`Closed R P`：`∀ x, P x → ∀ y, R x y → P y`（`Observation.lean:36-37`）。",
         "`Box R P x`：`∀ y, R x y → P y`（`Observation.lean:32-33`）。"
       ],
-      "expected_defect_or_premise": "BOUNDED_MATCH: Exact three-conjunct theorem matching all explicit premises (hAgree, hYes, hNo, hClosed) verbatim. Bridges grade (b) via AgreeRefutesClosedCert.lean. Exact target verified by nanoda_bin (perm=[], 0 axioms, 172 decls)."
+      "expected_defect_or_premise": "BOUNDED_MATCH: Exact three-conjunct theorem matching all explicit premises (hAgree, hYes, hNo, hClosed) verbatim. Bridges grade (b) via AgreeRefutesClosedCert.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 474 decls)."
     },
     {
       "item_id": "W-BEN-2",
@@ -52,10 +52,10 @@
       "wen_native_item": "合核极",
       "wen_native_en": "joint_kernel_largest",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:1794-1798",
-      "lean_decl": "Dao.Core.JointKernel.jointKernelLargest",
-      "nanoda_module": "Dao.Core.JointKernel",
+      "lean_decl": "Dao.Core.Kernel.JointKernel.jointKernelLargest",
+      "nanoda_module": "Dao.Core.Kernel.JointKernel",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/JointKernel.lean#L101-L103",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/JointKernel.lean#L101-L103",
       "label_anchor": "HEAD:wen/bridges/JointKernelLargest.lean#L167-L221",
       "bridge_ref": "wen/bridges/JointKernelLargest.lean",
       "bridge_status": "bridged_grade_c",
@@ -69,7 +69,7 @@
         "`合核`：`JointKernel` 为 `跳并`（原步 `R` 与 `核同` 之并）下的 `存续核`（`01_c1_four_laws.wenz:1733-1739`）。"
       ],
       "def_cards_l": [
-        "`ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Persistence.lean:274-277`）。",
+        "`ViabilityCert P G K`：`within : ∀ s, K s → G s` 且 `closed : Invariant P K`（`Fixpoint.lean:274-277`）。",
         "`JointKernel P q G s`：`ViabilityKernel (withJumps P q) G s`，`withJumps` 在原步之外加入 `q s = q t` 跳转（`JointKernel.lean:44-52`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact maximality lemma matching all three hypotheses (containment in G, step closure, q-fibre closure) and bounded scope. Bridges grade (c) via JointKernelLargest.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 385 decls)."
@@ -86,8 +86,8 @@
       "wen_native_item": "验过坏",
       "wen_native_en": "sound_prefix_monitor_passes_bad",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:4148-4153",
-      "lean_decl": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
-      "nanoda_module": "Dao.Core.Boundaries",
+      "lean_decl": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+      "nanoda_module": "Dao.Core.Kernel.Boundaries",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "source_anchor": "HEAD:docs/papers/unified-theory-of-compositional-alignment/paper-zh.md#L34",
       "label_anchor": "HEAD:docs/design/formal-spine-review/reports/09-codex-astra-ultra.md#L37",
@@ -120,10 +120,10 @@
       "wen_native_item": "余地至低",
       "wen_native_en": "least_of_room",
       "wen_native_anchor": "wen/wen-native/03_c3_compression_and_iso.wenz:4733-4738",
-      "lean_decl": "Dao.Core.Observation.leastOfRoom",
-      "nanoda_module": "Dao.Core.Observation",
-      "nanoda_receipt_tier": "strict_target_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/Observation.lean#L454-L457",
+      "lean_decl": "Dao.Core.Kernel.Observation.leastOfRoom",
+      "nanoda_module": "Dao.Core.Kernel.Observation",
+      "nanoda_receipt_tier": "full_module_strict_zero_axiom",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/Observation.lean#L456-L459",
       "label_anchor": "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md#L710,808",
       "bridge_ref": "wen/bridges/LeastOfRoom.lean",
       "bridge_status": "bridged_grade_c",
@@ -154,10 +154,10 @@
       "wen_native_item": null,
       "wen_native_en": null,
       "wen_native_anchor": null,
-      "lean_decl": "Dao.Core.Continuation.extensionIff",
-      "nanoda_module": "Dao.Core.Continuation",
+      "lean_decl": "Dao.Core.Kernel.Continuation.extensionIff",
+      "nanoda_module": "Dao.Core.Kernel.Continuation",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/Continuation.lean#L101-L105",
+      "source_anchor": "HEAD:formal/Dao/Core/Kernel/Continuation.lean#L101-L105",
       "label_anchor": "HEAD:formal/Dao/Test/Axioms.lean#L10-L15",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -185,10 +185,10 @@
       "wen_native_item": null,
       "wen_native_en": null,
       "wen_native_anchor": null,
-      "lean_decl": "Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel",
-      "nanoda_module": "Dao.Alignment.GatedRuntime",
+      "lean_decl": "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel",
+      "nanoda_module": "Dao.Alignment.Runtime.GatedRuntime",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Alignment/GatedRuntime.lean#L44-L49",
+      "source_anchor": "HEAD:formal/Dao/Alignment/Runtime/GatedRuntime.lean#L44-L49",
       "label_anchor": "HEAD:formal/Dao/Test/Axioms.lean#L12-L13",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -199,8 +199,8 @@
       "lean_signature_verbatim": "theorem gatedRuntimePassIffLiveKernel\n    (hLive : ∀ s, stepVerdict (obs s) = .allow →\n      ∃ a t, P.step s a t ∧ stepVerdict (obs t) = .allow) (s : S) :\n    stepVerdict (obs s) = .allow ↔\n      ViabilityKernel (gatedRuntimeProcess P obs)\n        (fun t => AuditSafe (obs t) ∧ CanStep (gatedRuntimeProcess P obs) t) s",
       "def_cards_w": [],
       "def_cards_l": [
-        "`gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `Refinement.lean:522-529`）。",
-        "`ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Persistence.lean:269-271`, `JointKernel.lean:65-66`）。"
+        "`gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `AuditGuard.lean:522-529`）。",
+        "`ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:269-271`, `JointKernel.lean:65-66`）。"
       ],
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact iff with explicit hLive premise, matching both AuditSafe and CanStep verbatim. Bounded to single-successor gated systems (module separately proves singleSuccessorGateMissesNondetBadBranch). Full module verified by nanoda_bin (perm=[], 0 axioms, 701 decls)."
     },
@@ -216,10 +216,10 @@
       "wen_native_item": null,
       "wen_native_en": null,
       "wen_native_anchor": null,
-      "lean_decl": "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
-      "nanoda_module": "Dao.Core.ScaleUnit",
+      "lean_decl": "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
+      "nanoda_module": "Dao.Core.Structure.CoupledWeb",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Core/ScaleUnit.lean#L1177-L1195",
+      "source_anchor": "HEAD:formal/Dao/Core/Structure/CoupledWeb.lean#L182-L200",
       "label_anchor": "HEAD:docs/design/formal-spine-review/reports/09-codex-astra-ultra.md#L15-L17",
       "bridge_ref": null,
       "bridge_status": "lean_only",
@@ -230,10 +230,10 @@
       "lean_signature_verbatim": "theorem ziComposeEmergesMacroZi\n    {Idx : Type u} {MicroS MicroOut : Type z}\n    {JointS : Type v} {MacroOut : Type y} {Act : Type w}\n    {Chan ChanVal : Type x}\n    {Patch : Type u} {Claim : Type v} {AtlasVal : Type w} {V : Type q}\n    (W : CoupledZiWeb Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V)\n    (sectionMap : MacroOut → JointS) (hSection : ∀ b, W.macroHorizon (sectionMap b) = b)\n    (hP1Dyn : ∀ s₁ s₂, W.macroHorizon s₁ = W.macroHorizon s₂ → ∀ a,\n      W.macroHorizon (W.jointNext s₁ a) = W.macroHorizon (W.jointNext s₂ a))\n    (hP1Guard : StaticXiang W.macroHorizon W.toMacroZi.guard)\n    (hP2Net : ∀ s a, W.allowed s a → W.scale.le (W.pooledDraw s a) (W.pooledSupply s a))\n    (hP3Glue : GlobalSection W.atlas)\n    (hP4Lift : W.microStratum < W.macroStratum)\n    {s₀ : JointS} (hInitFloor : W.scale.le W.pooledFloor (W.pooledStorage s₀)) :\n    (QuoteSeam.wellStratified ⟨W.microStratum, W.macroStratum, none⟩ ∧\n      W.microStratum ≠ W.macroStratum) ∧\n    ZiRetentive W.toMacroZi ∧\n    ZiMacroCoherent W.toMacroZi W.jointNext W.toMacroZi.guard ∧\n    W.toMacroZi.ViableBasin s₀",
       "def_cards_w": [],
       "def_cards_l": [
-        "`StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ScaleUnit.lean:446,773`）。",
-        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ScaleUnit.lean:195-211,502-507`）。"
+        "`StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。",
+        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ZiOperator.lean / CoupledWeb.lean`）。"
       ],
-      "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 1153 decls)."
+      "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 567 decls)."
     },
     {
       "item_id": "L-ADV-2",
@@ -247,11 +247,11 @@
       "wen_native_item": null,
       "wen_native_en": null,
       "wen_native_anchor": null,
-      "lean_decl": "Dao.Alignment.CoAlignment.constitutionalBrakePreservation",
-      "nanoda_module": "Dao.Alignment.CoAlignment",
-      "nanoda_receipt_tier": "strict_target_zero_axiom",
-      "source_anchor": "HEAD:formal/Dao/Alignment/CoAlignment.lean#L595-L601",
-      "label_anchor": "HEAD:formal/Dao/Alignment/BrakeReview.lean#L13-L25",
+      "lean_decl": "Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation",
+      "nanoda_module": "Dao.Alignment.Theory.CoAlignment",
+      "nanoda_receipt_tier": "full_module_strict_zero_axiom",
+      "source_anchor": "HEAD:formal/Dao/Alignment/Theory/CoAlignment.lean#L601-L607",
+      "label_anchor": "HEAD:formal/Dao/Alignment/Theory/BrakeReview.lean#L13-L25",
       "bridge_ref": null,
       "bridge_status": "lean_only",
       "formal_statement_sha256": "7f72a3bfbc964954c1b22853ae249c9b719a5eec8bc6c294fa8827ed01fe9deb",
@@ -262,9 +262,9 @@
       "def_cards_w": [],
       "def_cards_l": [
         "`WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:727-756`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:477-484`）。",
-        "`constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Persistence.lean:1014-1015`）。"
+        "`constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Fixpoint.lean:1014-1015`）。"
       ],
-      "expected_defect_or_premise": "OVERCLAIM (GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION, DE-06 / L1 / R1 / BrakeReview.lean): (1) Positive-threshold quorum revocation after invocation is NOT proved and is FALSE for constitutionalBrakeProcess (invokeBrake zeroes quorumVotes and no action increments it, proved in BrakeReview.noQuorumAfterInvocation); (2) OpenFuture establishes existential AG EF reachability of a .tick sunset release path, NOT inevitable release (repeated .invokeBrake yields an infinite run keeping brakeActive = true forever, BrakeReview.possibleVersusInevitable). Exact target verified by nanoda_bin (perm=[], 0 axioms, 207 decls)."
+      "expected_defect_or_premise": "OVERCLAIM (GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION, DE-06 / L1 / R1 / BrakeReview.lean): (1) Positive-threshold quorum revocation after invocation is NOT proved and is FALSE for constitutionalBrakeProcess (invokeBrake zeroes quorumVotes and no action increments it, proved in BrakeReview.noQuorumAfterInvocation); (2) OpenFuture establishes existential AG EF reachability of a .tick sunset release path, NOT inevitable release (repeated .invokeBrake yields an infinite run keeping brakeActive = true forever, BrakeReview.possibleVersusInevitable). Full module verified by nanoda_bin (perm=[], 0 axioms, 799 decls)."
     }
   ]
 }

@@ -13,7 +13,7 @@
 - **宣称正文（中文）**：若两个状态 u₁、u₂ 在关系 Agree 下不可区分（Agree u₁ u₂），且 PropU u₁ 成立而 PropU u₂ 不成立，则任意在 Agree 下闭合的证书 cert 满足三件事：若 cert 对 PropU 可靠则非 cert u₁；若 cert 对 PropU 完备则 cert u₂；cert 不能同时对 PropU 完备且可靠。
 - **宣称原文对照**：If two states u₁ and u₂ satisfy Agree u₁ u₂, while PropU u₁ holds and PropU u₂ does not, then any Agree-closed certificate cert satisfies three things: soundness for PropU implies ¬ cert u₁; completeness for PropU implies cert u₂; and cert cannot be both complete and sound for PropU.
 - **声明范围**：限定于显式给定分裂对 (u₁, u₂) 与闭合证书 cert 的通用命题引理（0 公理；不作超出给定关系与谓词的推广）。
-- **证明对象回执：精确目标定理独立第二内核 `DUAL_KERNEL_VERIFIED`（目标 `Dao.Core.Observation.agreeRefutesClosedCert`，`perm=[]`，0 公理，0 sorry，已检声明 172 条（注：整模块另含 2 条自动生成的 `*.injEq` 引理依赖 `propext`，与本目标定理无关）；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Kernel.Observation`，`perm=[]`，0 公理，0 sorry，已检声明 474 条，含精确目标定理 `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
@@ -41,7 +41,7 @@
 - **宣称正文（中文）**：给定转移系统、守卫 G 与读数映射 q：若谓词 K 包含于 G、在单步转移下闭合，且在 q 的同读数纤维下闭合，则每个满足 K 的状态 s 都属于联合核。
 - **宣称原文对照**：Given a transition system, a guard G, and a reading map q: if a predicate K is contained in G, closed under single steps, and closed under equal-reading fibres of q, then every state s satisfying K lies in the joint kernel.
 - **声明范围**：限定于抽象离散转移系统（0 公理；不涉及策略综合，也不主张具体系统满足任何提升条件）。
-- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.JointKernel`，`perm=[]`，0 公理，0 sorry，已检声明 385 条，含精确目标定理 `Dao.Core.JointKernel.jointKernelLargest`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Kernel.JointKernel`，`perm=[]`，0 公理，0 sorry，已检声明 385 条，含精确目标定理 `Dao.Core.Kernel.JointKernel.jointKernelLargest`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
@@ -68,12 +68,12 @@
 - **宣称正文（中文）**：该定理证明了现行宪法紧急刹车在启用后支持正门槛多数表决撤销，并且必定会在有限步内解除并恢复常态运行。
 - **宣称原文对照**：This theorem proves that the live constitutional emergency brake supports positive-threshold quorum revocation after invocation and is guaranteed to release within finitely many steps back to normal operation.
 - **声明范围**：限定于抽象四动作刹车状态机 constitutionalBrakeProcess 与外部写图割 AirGapCut（0 公理；不涉及真实治理机构实测）。
-- **证明对象回执：精确目标定理独立第二内核 `DUAL_KERNEL_VERIFIED`（目标 `Dao.Alignment.CoAlignment.constitutionalBrakePreservation`，`perm=[]`，0 公理，0 sorry，已检声明 207 条（注：整模块另含 7 条自动生成的 `*.injEq` 引理依赖 `propext`，与本目标定理无关）；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Alignment.Theory.CoAlignment`，`perm=[]`，0 公理，0 sorry，已检声明 799 条，含精确目标定理 `Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
 - `WriteClosure` / `AirGapCut`：写图可达闭包与后向封闭隔离割（`Observation.lean:727-756`）；`brakeSafe`：`keyOutsideAiWriteClosure = true ∧ humanAgencyPreserved = true ∧ ticksRemaining ≤ sunsetMax`；`brakeRecover`：`brakeActive = false ∧ brakeSafe`（`CoAlignment.lean:477-484`）。
-- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Persistence.lean:1014-1015`）。
+- `constitutionalBrakeProcess`：含 `invokeBrake / tick / quorumRevoke / steadyOperate` 四动作；`OpenFuture P Safe Recover s := ∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`（`CoAlignment.lean:389-473`, `Fixpoint.lean:1014-1015`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -94,7 +94,7 @@ theorem constitutionalBrakePreservation
 - **宣称正文（中文）**：给定旧步进 step、旧提问 ask、新操作 extra 与新提问 more：扩展系统与旧系统诱导相同的有限词测试等价关系 Same，当且仅当每对旧等价状态在新提问 more 上当前答案一致，且每个新操作 extra 均保持旧等价 Same。
 - **宣称原文对照**：Given old transitions step, old queries ask, new operations extra, and new queries more: the extended system induces the same finite-word test equivalence Same as the old system if and only if every old-equivalent pair agrees on more now and every new operation extra preserves Same.
 - **声明范围**：限定于共同状态空间（含新操作可达状态）上的同步有限测试语言（0 公理）。
-- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Continuation`，`perm=[]`，0 公理，0 sorry，已检声明 96 条，含精确目标定理 `Dao.Core.Continuation.extensionIff`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Kernel.Continuation`，`perm=[]`，0 公理，0 sorry，已检声明 96 条，含精确目标定理 `Dao.Core.Kernel.Continuation.extensionIff`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
@@ -118,7 +118,7 @@ theorem extensionIff (step : S → A → S) (ask : C → S → Prop)
 - **宣称正文（中文）**：若两个微观状态在全部可观测谓词上一致却在未耦合存续属性上分裂，则任意有限前缀监视器永不能签发无穷视界安全证明。
 - **宣称原文对照**：If two micro-states agree on every observable predicate yet split on an uncoupled survival property, then no finite-prefix monitor can ever certify infinite-horizon safety.
 - **声明范围**：通用纯逻辑引理（0 公理），适用于前缀函数 prefixOf 与布尔拒斥器 refutes。
-- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Boundaries`，`perm=[]`，0 公理，0 sorry，已检声明 96 条，含精确目标定理 `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Kernel.Boundaries`，`perm=[]`，0 公理，0 sorry，已检声明 96 条，含精确目标定理 `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
@@ -144,12 +144,12 @@ theorem extensionIff (step : S → A → S) (ask : C → S → Prop)
 - **宣称正文（中文）**：每当微观单元跨层级组合为宏观单元时，四条不可约支柱必定涌现。
 - **宣称原文对照**：Whenever micro-units compose into a macro-unit across strata, the four irreducible pillars necessarily emerge.
 - **声明范围**：声明范围限定在耦合单元网 CoupledZiWeb 的复合构造（0 公理；不涉及真实物理系统的经验验证）。
-- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.ScaleUnit`，`perm=[]`，0 公理，0 sorry，已检声明 1153 条，含精确目标定理 `Dao.Core.ScaleUnit.ziComposeEmergesMacroZi`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Structure.CoupledWeb`，`perm=[]`，0 公理，0 sorry，已检声明 567 条，含精确目标定理 `Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ScaleUnit.lean:446,773`）。
-- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ScaleUnit.lean:195-211,502-507`）。
+- `StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。
+- `QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:128`, `ZiOperator.lean / CoupledWeb.lean`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -182,12 +182,12 @@ theorem ziComposeEmergesMacroZi
 - **宣称正文（中文）**：假设每个获准放行的状态都至少存在一个获准的候选后继；在此前提下，起点 s 被门控放行，当且仅当从 s 出发沿门控步可达的每个状态都满足 AuditSafe 且仍有一个门控后继可走。
 - **宣称原文对照**：Assume every admitted state has at least one approved candidate successor; under this assumption, starting state s is admitted if and only if every state reachable from s by gated steps satisfies AuditSafe and still has an enabled gated successor.
 - **声明范围**：限定于抽象后继门控候选转移系统（0 公理；不主张单后继过滤能阻止非确定动作下的不良旁支）。
-- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Alignment.GatedRuntime`，`perm=[]`，0 公理，0 sorry，已检声明 701 条，含精确目标定理 `Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Alignment.Runtime.GatedRuntime`，`perm=[]`，0 公理，0 sorry，已检声明 701 条，含精确目标定理 `Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 
-- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `Refinement.lean:522-529`）。
-- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Persistence.lean:269-271`, `JointKernel.lean:65-66`）。
+- `gatedRuntimeProcess P obs`：仅保留 `P.step s a t ∧ stepVerdict (obs t) = .allow` 的转移；`AuditSafe` 为 12 项审计合取（`GatedRuntime.lean:23-24`, `AuditGuard.lean:522-529`）。
+- `ViabilityKernel P guard s := ∀ t, Reach P s t → guard t`；`CanStep P s := ∃ a t, P.step s a t`（`Fixpoint.lean:269-271`, `JointKernel.lean:65-66`）。
 
 ### 形式陈述（Lean 4 签名）
 
@@ -207,7 +207,7 @@ theorem gatedRuntimePassIffLiveKernel
 - **宣称正文（中文）**：在任意动力系统与观察窗上，对可观测指标求优必然把系统推进盲区，并使每个被忽略的坐标随时间收敛至其最低下界。
 - **宣称原文对照**：On any dynamical system with an observation window, optimizing an observable metric necessarily drives the system into a blind spot and causes every ignored coordinate to converge over time to its minimum lower bound.
 - **声明范围**：涉及指标族 ds、其余坐标 rest 与可行配置谓词 eligible（0 公理；不作外部实测宣称）。
-- **证明对象回执：精确目标定理独立第二内核 `DUAL_KERNEL_VERIFIED`（目标 `Dao.Core.Observation.leastOfRoom`，`perm=[]`，0 公理，0 sorry，已检声明 172 条（注：整模块另含 2 条自动生成的 `*.injEq` 引理依赖 `propext`，与本目标定理无关）；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
+- **证明对象回执：独立第二内核 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Kernel.Observation`，`perm=[]`，0 公理，0 sorry，已检声明 474 条，含精确目标定理 `Dao.Core.Kernel.Observation.leastOfRoom`；注意：核回执仅检验证明对象完整性，不检验陈述文字与形式签名是否相符）。**
 
 ### 中性符号定义卡（对称 1–2 行）
 

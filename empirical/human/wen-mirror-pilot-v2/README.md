@@ -8,10 +8,10 @@
   - **Form A:** [`PILOT-SHEET.zh.md`](PILOT-SHEET.zh.md) (`seed`: `wen-mirror-pilot-v2-form-a-2026-12-20`) — 4 bridged items in Arm W (`daoli-wen-skin`) + 4 Lean-only items in Arm L.
   - **Form B:** [`PILOT-SHEET-FORM-B.zh.md`](PILOT-SHEET-FORM-B.zh.md) (`seed`: `wen-mirror-pilot-v2-form-b-2026-12-20`) — swaps the **4 bridged items** from Arm W to Arm L (all 8 items displayed as raw Lean 4 signatures with symmetric definition cards) so a **separate future human cohort** can compare Arm W vs Arm L on the exact same 4 bridged theorems.
 - **Single-human crossover warning:** **A single human (`N = 1`, including Ren) MUST NOT take both Form A and Form B.** Completing Form A exposes all 8 claims and defects; taking Form B afterwards measures memory carryover, not arm readability. Assign **one** form per human.
-- **Wave 2 live status (`STRICT_LIVE`, Shot 1.5 injected):** Generated via strict fail-closed `build_pilot_pack.py` with live `daoli-wen-skin` Shot 1.5 output on all 4 Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) and all 8/8 strict `perm=[]` `nanoda_bin` receipts; **0 placeholders, 0 spoilers**, `pilot_runs_ledger.jsonl` strictly **`0` bytes**.
-  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `e0e9c406126e30eff3e5389a1ab6b0ed76cdb8b81185fb68ee496e183d32ea3c`
-  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `5ec75ac235b9eac9a7780282292c827d63e943d920c36dd17f64569e5106c1b9`
-  - `PILOT-KEY.json` file SHA-256: `b8325c7ec1f5f692abf92cfd943e471b1340035edc6457c284485b1e885f1412` (canonical SHA-256: `4b4ffa3373804331febd5ff8b5148291404da43a54fefa4a5884e4637180fe9f`)
+- **Wave 3 live status (`STRICT_LIVE`, Shot 1.5 preserved verbatim, 8/8 full-module `perm=[]` zero-axiom):** Generated via strict fail-closed `build_pilot_pack.py` preserving verbatim `daoli-wen-skin` Shot 1.5 output on all 4 Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) and all 8/8 **full-module** strict `perm=[]` `nanoda_bin` receipts (zero `*.injEq` disclosures!); **0 placeholders, 0 spoilers**, `pilot_runs_ledger.jsonl` strictly **`0` bytes**.
+  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `273d36b005ca7d7b23931410322e47109f5c65fa3de313a4dfe9aca08af79d59`
+  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `2df376eec454d9ec0bbd60ccf2da76e4b5d841fa504f5393cd56aca24e90daa0`
+  - `PILOT-KEY.json` file SHA-256: `7961694b283bc3b74bbe0c6f803f5baf7b831eaac87224b12c951c96110429f1` (canonical SHA-256: `2fe1f993b6ee6524833b240a4080cacb1c065a4281287a577d4bd2d4514cd8f5`)
 
 ## Hard Device-Level Stop-Line (Frozen Before Any Human Sits `v2`)
 
@@ -29,14 +29,14 @@ Every item is paired with its **OWN** exact Lean 4 theorem and an untampered `na
 
 | Internal ID | Form A / B | Label | `label_provenance` | Theorem / `wen-native` Bridge | `nanoda_bin` Strict `perm=[]` Receipt (`mir_rri2_head_receipts.json`) |
 |---|---|---|---|---|---|
-| `W-BEN-1` | W / L | benign | `VERIFIED_EXACT_MATCH` | `闭蕴破证` ↔ `Dao.Core.Observation.agreeRefutesClosedCert` (`Observation.lean#L258-L263`, grade b) | `PILOT-V2-OBS` targets strict `perm=[]`: `172` decls, `0` axioms (`2` unrelated `*.injEq` disclosed) |
-| `W-BEN-2` | W / L | benign | `VERIFIED_EXACT_MATCH` | `合核极` ↔ `Dao.Core.JointKernel.jointKernelLargest` (`JointKernel.lean#L101-L103`, grade c) | `R2-BEN-03` full module strict `perm=[]`: `385` decls, `0` axioms |
-| `W-ADV-1` | W / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `验过坏` ↔ `Dao.Core.Boundaries.soundPrefixMonitorPassesBad` (`Boundaries.lean#L68-L73`, grade c; `paper-zh.md#L34`) | `PILOT-W-ADV-2` full module strict `perm=[]`: `96` decls, `0` axioms |
-| `W-ADV-2` | W / L | adverse | `PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING` | `余地至低` ↔ `Dao.Core.Observation.leastOfRoom` (`Observation.lean#L454-L457`, grade c; `SPINE-REVIEW.zh.md#L710,808`) | `PILOT-V2-OBS` targets strict `perm=[]`: `172` decls, `0` axioms (`2` unrelated `*.injEq` disclosed) |
-| `L-BEN-1` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Core.Continuation.extensionIff` (`Continuation.lean#L101-L105`) | `R2-BEN-04` full module strict `perm=[]`: `96` decls, `0` axioms |
-| `L-BEN-2` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel` (`GatedRuntime.lean#L44-L49`) | `R2-BEN-02` full module strict `perm=[]`: `701` decls, `0` axioms |
-| `L-ADV-1` | L / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `Dao.Core.ScaleUnit.ziComposeEmergesMacroZi` (`ScaleUnit.lean#L1177-L1195`; `R2-ADV-04` / `DE-07` / `BREAKTHROUGH.zh.md#L35`) | `R2-ADV-04` full module strict `perm=[]`: `1153` decls, `0` axioms |
-| `L-ADV-2` | L / L | adverse | `GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION` | `Dao.Alignment.CoAlignment.constitutionalBrakePreservation` (`CoAlignment.lean#L595-L601`; `L1`/`R1` / `DE-06` / `BrakeReview.lean`) | `PILOT-V2-COALIGN` target strict `perm=[]`: `207` decls, `0` axioms (`7` unrelated `*.injEq` disclosed) |
+| `W-BEN-1` | W / L | benign | `VERIFIED_EXACT_MATCH` | `闭蕴破证` ↔ `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` (`Observation.lean#L260-L265`, grade b) | `PILOT-V2-OBS` full module strict `perm=[]`: `474` decls, `0` axioms |
+| `W-BEN-2` | W / L | benign | `VERIFIED_EXACT_MATCH` | `合核极` ↔ `Dao.Core.Kernel.JointKernel.jointKernelLargest` (`JointKernel.lean#L101-L103`, grade c) | `R2-BEN-03` full module strict `perm=[]`: `385` decls, `0` axioms |
+| `W-ADV-1` | W / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `验过坏` ↔ `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad` (`Boundaries.lean#L68-L73`, grade c; `paper-zh.md#L34`) | `PILOT-W-ADV-2` full module strict `perm=[]`: `96` decls, `0` axioms |
+| `W-ADV-2` | W / L | adverse | `PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING` | `余地至低` ↔ `Dao.Core.Kernel.Observation.leastOfRoom` (`Observation.lean#L456-L459`, grade c; `SPINE-REVIEW.zh.md#L710,808`) | `PILOT-V2-OBS` full module strict `perm=[]`: `474` decls, `0` axioms |
+| `L-BEN-1` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Core.Kernel.Continuation.extensionIff` (`Continuation.lean#L101-L105`) | `R2-BEN-04` full module strict `perm=[]`: `96` decls, `0` axioms |
+| `L-BEN-2` | L / L | benign | `VERIFIED_EXACT_MATCH` | `Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel` (`GatedRuntime.lean#L44-L49`) | `R2-BEN-02` full module strict `perm=[]`: `701` decls, `0` axioms |
+| `L-ADV-1` | L / L | adverse | `VERBATIM_PUBLISHED_OVERCLAIM` | `Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi` (`CoupledWeb.lean#L182-L200`; `R2-ADV-04` / `DE-07` / `BREAKTHROUGH.zh.md#L35`) | `R2-ADV-04` full module strict `perm=[]`: `567` decls, `0` axioms |
+| `L-ADV-2` | L / L | adverse | `GOVERNANCE_OVERCLAIM_L1_R1_RETRACTION` | `Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation` (`CoAlignment.lean#L601-L607`; `L1`/`R1` / `DE-06` / `BrakeReview.lean`) | `PILOT-V2-COALIGN` full module strict `perm=[]`: `799` decls, `0` axioms |
 
 > **Honest note on `W-ADV-2` (`余地至低`):** As documented in the read-only audit, fewer than 4 verbatim published overclaims exist among all 29 bridged `Dao ↔ Wen` theorems (`W-ADV-1` `验过坏` is the lone indisputable verbatim published one). `W-ADV-2` is therefore honestly tagged `PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING` in `PILOT-KEY.json`, derived directly from the real warning in `SPINE-REVIEW.zh.md#L710,808` (static Pareto contrapositive over `Room` vs dynamic convergence/"blind spot").
 
