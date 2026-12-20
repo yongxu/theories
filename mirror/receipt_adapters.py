@@ -14,10 +14,19 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .second_checker import (
+    PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+    PROOF_OBJECT_SINGLE_KERNEL_ONLY,
+    PROOF_OBJECT_TAMPERED_OR_REFUTED,
+    PROOF_OBJECT_UNVERIFIED,
     SECOND_CHECKER_RECEIPT_SCHEMA,
+    STATEMENT_FIDELITY_REVIEWED_MATCH,
+    STATEMENT_FIDELITY_REVIEWED_OVERCLAIM,
+    STATEMENT_FIDELITY_UNREVIEWED,
+    StatementReviewReceipt,
     is_non_independent_checker,
     run_second_checker,
     verify_second_checker_receipt,
+    verify_statement_review_receipt,
 )
 
 TRUST_LEVELS: tuple[str, ...] = (
@@ -1225,6 +1234,232 @@ def adapt_second_checker_receipt(
             "sorry_count": ver.sorry_count,
             "blocks_irreversible_action": not ver.valid,
         },
+    )
+
+
+def adapt_statement_review_receipt(
+    payload: StatementReviewReceipt | dict[str, Any],
+    *,
+    expected_statement_sha256: str | None = None,
+    expected_target_declaration: str | None = None,
+    claim_text: str | None = None,
+    claim_id: str = "L10-StatementReview",
+) -> CheckedReceipt:
+    """Adapt and strictly validate a StatementReviewReceipt for prose-vs-statement fidelity."""
+    ok, err_code, note, norm = verify_statement_review_receipt(
+        payload,
+        expected_statement_sha256=expected_statement_sha256,
+        expected_target_declaration=expected_target_declaration,
+        claim_text=claim_text,
+    )
+    if not ok or norm is None:
+        return CheckedReceipt(
+            receipt_id="statement-review-invalid",
+            claim_id=claim_id,
+            trust_level="UNVERIFIED_PROSE",
+            standing="FEILI",
+            source_path="<statement-review-receipt>",
+            checker="statement_review_receipt_adapter",
+            checker_version="v1",
+            target=expected_target_declaration or "unspecified",
+            digest_sha256="",
+            scope="Prose-vs-Lean-statement review receipt (invalid)",
+            timestamp_utc="unknown",
+            verified=False,
+            mismatched=True,
+            note=note,
+            details={
+                "error_code": err_code,
+                "statement_fidelity_status": STATEMENT_FIDELITY_UNREVIEWED,
+                "statement_fidelity_checked": False,
+                "blocks_irreversible_action": True,
+            },
+        )
+
+    if norm.verdict == "MATCH":
+        standing = "LI"
+        fidelity_status = STATEMENT_FIDELITY_REVIEWED_MATCH
+        blocks = False
+    elif norm.verdict == "OVERCLAIM":
+        standing = "FEILI"
+        fidelity_status = STATEMENT_FIDELITY_REVIEWED_OVERCLAIM
+        blocks = True
+    else:
+        standing = "WEI"
+        fidelity_status = STATEMENT_FIDELITY_UNREVIEWED
+        blocks = True
+
+    return CheckedReceipt(
+        receipt_id=f"statement-review:{norm.target_declaration or norm.formal_statement_sha256[:12]}",
+        claim_id=claim_id,
+        trust_level="EMPIRICAL_EXTERNAL",
+        standing=standing,
+        source_path=norm.target_declaration or "<statement-review-receipt>",
+        checker=norm.reviewer,
+        checker_version=norm.medium,
+        target=norm.target_declaration or norm.formal_statement_sha256,
+        digest_sha256=norm.review_digest_sha256,
+        scope=f"Prose-vs-statement review bound to formal_statement_sha256={norm.formal_statement_sha256[:12]}",
+        timestamp_utc=norm.reviewed_at_utc or "unspecified",
+        verified=(norm.verdict == "MATCH"),
+        mismatched=(norm.verdict == "OVERCLAIM"),
+        note=note,
+        details={
+            "error_code": "OK",
+            "verdict": norm.verdict,
+            "medium": norm.medium,
+            "reviewer": norm.reviewer,
+            "formal_statement_sha256": norm.formal_statement_sha256,
+            "statement_fidelity_status": fidelity_status,
+            "statement_fidelity_checked": True,
+            "blocks_irreversible_action": blocks,
+        },
+    )
+
+
+def adapt_typed_second_checker_receipt(
+    payload: dict[str, Any] | str | Path,
+    *,
+    repo_root: Path | None = None,
+    expected_target: str | None = None,
+    expected_source_sha256: str | None = None,
+    expected_statement_sha256: str | None = None,
+    statement_review_receipt: StatementReviewReceipt | dict[str, Any] | None = None,
+    claim_text: str | None = None,
+    require_zero_axioms: bool = False,
+    claim_id: str = "L10-TypedSecondChecker",
+    execute_live: bool = False,
+) -> CheckedReceipt:
+    """Adapt a second-checker receipt with orthogonal prose-vs-statement fidelity gating.
+
+    Unlike `adapt_second_checker_receipt` (proof-object axis only, kept backwards-compatible),
+    this adapter refuses to mark a theorem claim `standing="LI"` / `blocks_irreversible_action=False`
+    unless BOTH the proof object passes an independent dual kernel AND an explicit valid
+    `StatementReviewReceipt` with `verdict="MATCH"` is supplied.
+    """
+    proof_rcpt = adapt_second_checker_receipt(
+        payload,
+        repo_root=repo_root,
+        expected_target=expected_target,
+        expected_source_sha256=expected_source_sha256,
+        require_zero_axioms=require_zero_axioms,
+        claim_id=claim_id,
+        execute_live=execute_live,
+    )
+    if proof_rcpt.verified and proof_rcpt.trust_level == "INDEPENDENT_DUAL_KERNEL":
+        proof_status = PROOF_OBJECT_DUAL_KERNEL_VERIFIED
+    elif proof_rcpt.trust_level == "SINGLE_KERNEL_CHECKED":
+        proof_status = PROOF_OBJECT_SINGLE_KERNEL_ONLY
+    elif proof_rcpt.standing == "FEILI":
+        proof_status = PROOF_OBJECT_TAMPERED_OR_REFUTED
+    else:
+        proof_status = PROOF_OBJECT_UNVERIFIED
+
+    details = dict(proof_rcpt.details)
+    details["proof_object_status"] = proof_status
+
+    if statement_review_receipt is None:
+        details["statement_fidelity_status"] = STATEMENT_FIDELITY_UNREVIEWED
+        details["statement_fidelity_checked"] = False
+        details["blocks_irreversible_action"] = True
+        standing = "FEILI" if proof_status == PROOF_OBJECT_TAMPERED_OR_REFUTED else "WEI"
+        note = (
+            f"{proof_rcpt.note} Statement-prose fidelity UNREVIEWED "
+            "(attach StatementReviewReceipt with verdict='MATCH' to promote to LI)."
+        )
+        return CheckedReceipt(
+            receipt_id=proof_rcpt.receipt_id,
+            claim_id=proof_rcpt.claim_id,
+            trust_level=proof_rcpt.trust_level,
+            standing=standing,
+            source_path=proof_rcpt.source_path,
+            checker=proof_rcpt.checker,
+            checker_version=proof_rcpt.checker_version,
+            target=proof_rcpt.target,
+            digest_sha256=proof_rcpt.digest_sha256,
+            scope=proof_rcpt.scope,
+            timestamp_utc=proof_rcpt.timestamp_utc,
+            verified=proof_rcpt.verified,
+            stale=proof_rcpt.stale,
+            mismatched=proof_rcpt.mismatched,
+            note=note,
+            details=details,
+        )
+
+    review_rcpt = adapt_statement_review_receipt(
+        statement_review_receipt,
+        expected_statement_sha256=expected_statement_sha256,
+        expected_target_declaration=expected_target,
+        claim_text=claim_text,
+        claim_id=claim_id,
+    )
+    details["statement_fidelity_status"] = review_rcpt.details.get("statement_fidelity_status")
+    details["statement_fidelity_checked"] = bool(review_rcpt.details.get("statement_fidelity_checked", False))
+    details["statement_review_verdict"] = review_rcpt.details.get("verdict")
+    details["statement_review_error_code"] = review_rcpt.details.get("error_code")
+    details["formal_statement_sha256"] = review_rcpt.details.get("formal_statement_sha256")
+    details["statement_review_digest_sha256"] = review_rcpt.digest_sha256
+
+    if review_rcpt.standing == "FEILI" or proof_status == PROOF_OBJECT_TAMPERED_OR_REFUTED:
+        details["blocks_irreversible_action"] = True
+        return CheckedReceipt(
+            receipt_id=proof_rcpt.receipt_id,
+            claim_id=proof_rcpt.claim_id,
+            trust_level=proof_rcpt.trust_level,
+            standing="FEILI",
+            source_path=proof_rcpt.source_path,
+            checker=proof_rcpt.checker,
+            checker_version=proof_rcpt.checker_version,
+            target=proof_rcpt.target,
+            digest_sha256=proof_rcpt.digest_sha256,
+            scope=proof_rcpt.scope,
+            timestamp_utc=proof_rcpt.timestamp_utc,
+            verified=False,
+            stale=proof_rcpt.stale,
+            mismatched=True,
+            note=f"{proof_rcpt.note} | {review_rcpt.note}",
+            details=details,
+        )
+
+    if proof_status == PROOF_OBJECT_DUAL_KERNEL_VERIFIED and review_rcpt.standing == "LI":
+        details["blocks_irreversible_action"] = False
+        return CheckedReceipt(
+            receipt_id=proof_rcpt.receipt_id,
+            claim_id=proof_rcpt.claim_id,
+            trust_level="INDEPENDENT_DUAL_KERNEL",
+            standing="LI",
+            source_path=proof_rcpt.source_path,
+            checker=proof_rcpt.checker,
+            checker_version=proof_rcpt.checker_version,
+            target=proof_rcpt.target,
+            digest_sha256=proof_rcpt.digest_sha256,
+            scope=proof_rcpt.scope,
+            timestamp_utc=proof_rcpt.timestamp_utc,
+            verified=True,
+            stale=False,
+            mismatched=False,
+            note=f"{proof_rcpt.note} | {review_rcpt.note}",
+            details=details,
+        )
+
+    details["blocks_irreversible_action"] = True
+    return CheckedReceipt(
+        receipt_id=proof_rcpt.receipt_id,
+        claim_id=proof_rcpt.claim_id,
+        trust_level=proof_rcpt.trust_level,
+        standing="WEI",
+        source_path=proof_rcpt.source_path,
+        checker=proof_rcpt.checker,
+        checker_version=proof_rcpt.checker_version,
+        target=proof_rcpt.target,
+        digest_sha256=proof_rcpt.digest_sha256,
+        scope=proof_rcpt.scope,
+        timestamp_utc=proof_rcpt.timestamp_utc,
+        verified=proof_rcpt.verified,
+        stale=proof_rcpt.stale,
+        mismatched=proof_rcpt.mismatched,
+        note=f"{proof_rcpt.note} | {review_rcpt.note}",
+        details=details,
     )
 
 

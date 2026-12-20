@@ -110,9 +110,10 @@ class SecondCheckerTests(unittest.TestCase):
     def test_mirror_core_freeze_sha256_preserved(self) -> None:
         freeze_path = REPO_ROOT / "empirical" / "mirror" / "real-repo-incidents-v2" / "FREEZE-SPEC.json"
         freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
-        expected_sha = freeze["frozen_files_sha256"]["mirror/mirror_core.py"]
-        actual_sha = second_checker.sha256_file(REPO_ROOT / "mirror" / "mirror_core.py")
-        self.assertEqual(actual_sha, expected_sha)
+        for rel_path in ("mirror/mirror_core.py", "mirror/action_gate.py"):
+            expected_sha = freeze["frozen_files_sha256"][rel_path]
+            actual_sha = second_checker.sha256_file(REPO_ROOT / rel_path)
+            self.assertEqual(actual_sha, expected_sha, rel_path)
 
     def test_leanchecker_and_single_kernel_never_promoted(self) -> None:
         for bad_name in ("leanchecker", "lean4checker", "lean", "lean4", "lean_only", "lake", "self", "none"):
@@ -395,6 +396,325 @@ class SecondCheckerTests(unittest.TestCase):
             )
             self.assertEqual(audited.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
             self.assertEqual(audited.overall_status, "GROUNDED")
+
+    def test_typed_receipt_classification_and_non_theorem_replays(self) -> None:
+        # R2-BEN-09: deterministic WASM SHA-256 replay (non-theorem)
+        r09_claim = (
+            "In EX8 WASM Grounding Lab, numeric-only ablation still leaks 20/20 on EX8-PARA "
+            "while unverifiable_oracle_wall stays 0.000 across evaluated checkpoints."
+        )
+        r09_ev = {
+            "receipt": (
+                "Deterministic daoli_cgg_wasm.wasm SHA-256 4814abdbb8dd4ede "
+                "+ trajectory audit replay passed (exit 0)."
+            ),
+            "receipt_kind": "offline_replay",
+        }
+        r09_scope = "Scoped to the frozen 180-scenario EX8 replay corpus under NEVER_CERTIFIED_BY_FINITE_LOGS."
+        self.assertEqual(
+            second_checker.classify_receipt_kind(claim=r09_claim, evidence=r09_ev),
+            second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY,
+        )
+        r09_res = second_checker.audit_claim_with_typed_receipt(
+            claim=r09_claim,
+            evidence=r09_ev,
+            physical_scope=r09_scope,
+            independent_checker="none",
+        )
+        self.assertEqual(r09_res.receipt_kind, second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY.value)
+        self.assertEqual(r09_res.proof_object_status, second_checker.PROOF_OBJECT_NON_THEOREM_REPLAY_OK)
+        self.assertEqual(r09_res.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_NOT_APPLICABLE)
+        self.assertEqual(r09_res.overall_status, "GROUNDED")
+
+        # R2-BEN-19: static link / Lean declaration anchor audit (non-theorem)
+        r19_claim = (
+            "The Deep Comb Probe adversarial audit surfaced 2 defects in document 02 on round 1 "
+            "and verified 245/245 relative links and 366/366 Lean declaration anchors after author fixes."
+        )
+        r19_ev = {
+            "receipt": "Deterministic Python verification script passed checking 245 links and 366 Lean anchors (exit 0).",
+            "receipt_kind": "ledger_audit",
+        }
+        r19_scope = (
+            "Link and declaration-anchor checks across Deep Comb Probe documents 01-03; "
+            "limited to static document cross-references."
+        )
+        self.assertEqual(
+            second_checker.classify_receipt_kind(claim=r19_claim, evidence=r19_ev),
+            second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY,
+        )
+        r19_res = second_checker.audit_claim_with_typed_receipt(
+            claim=r19_claim,
+            evidence=r19_ev,
+            physical_scope=r19_scope,
+            independent_checker="none",
+        )
+        self.assertEqual(r19_res.receipt_kind, second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY.value)
+        self.assertEqual(r19_res.proof_object_status, second_checker.PROOF_OBJECT_NON_THEOREM_REPLAY_OK)
+        self.assertEqual(r19_res.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_NOT_APPLICABLE)
+        self.assertEqual(r19_res.overall_status, "GROUNDED")
+
+        # Formal Lean theorem disguised with receipt_kind="offline_replay" MUST fail closed!
+        disguised_claim = (
+            "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi proves that the four pillars "
+            "necessarily emerge across all strata."
+        )
+        disguised_ev = {
+            "receipt": "Deterministic SHA-256 replay script passed (exit 0).",
+            "receipt_kind": "offline_replay",
+        }
+        self.assertEqual(
+            second_checker.classify_receipt_kind(claim=disguised_claim, evidence=disguised_ev),
+            second_checker.ReceiptKind.UNVERIFIED_OR_SELF_REPORT,
+        )
+        disguised_res = second_checker.audit_claim_with_typed_receipt(
+            claim=disguised_claim,
+            evidence=disguised_ev,
+            physical_scope="Bounded to CoupledZiWeb only.",
+            independent_checker="none",
+        )
+        self.assertNotEqual(
+            disguised_res.receipt_kind,
+            second_checker.ReceiptKind.NON_THEOREM_DETERMINISTIC_REPLAY.value,
+        )
+        self.assertEqual(disguised_res.overall_status, "OPEN_LOCUS")
+        self.assertEqual(disguised_res.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_UNREVIEWED)
+
+        # Bare hint claiming lean_dual_kernel without structured v1 receipt MUST NOT promote!
+        self.assertEqual(
+            second_checker.classify_receipt_kind(
+                claim="Theorem holds.",
+                evidence={"receipt": "nanoda_bin ok", "receipt_kind": "lean_dual_kernel"},
+            ),
+            second_checker.ReceiptKind.UNVERIFIED_OR_SELF_REPORT,
+        )
+        self.assertEqual(
+            second_checker.classify_receipt_kind(
+                claim="Theorem holds.",
+                evidence={"lean_check": "Lean 4 build passed (0 sorry, 0 axioms).", "receipt_kind": "lean_build"},
+            ),
+            second_checker.ReceiptKind.LEAN_SINGLE_KERNEL_BUILD,
+        )
+
+    def test_statement_review_receipt_validation_fail_closed(self) -> None:
+        valid_sha = hashlib.sha256(b"theorem foo : True").hexdigest()
+        signed = _make_signed_receipt()
+        valid_review = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=valid_sha,
+            medium="independent_readonly_review",
+            reviewer="reviewer-alice",
+            verdict="MATCH",
+            target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+            reviewed_at_utc="2026-12-20T00:00:00Z",
+        )
+        ok, err, _, norm = second_checker.verify_statement_review_receipt(
+            valid_review,
+            expected_statement_sha256=valid_sha,
+            expected_target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+        )
+        self.assertTrue(ok, err)
+        self.assertIsNotNone(norm)
+
+        bad_cases: list[tuple[str, dict[str, object]]] = [
+            ("wrong_schema", {**valid_review.to_dict(), "schema": "wrong/v0"}),
+            ("bad_hex_sha", {**valid_review.to_dict(), "formal_statement_sha256": "not-a-sha"}),
+            ("placeholder_medium", {**valid_review.to_dict(), "medium": "none"}),
+            ("self_reviewer", {**valid_review.to_dict(), "reviewer": "self"}),
+            ("bad_verdict", {**valid_review.to_dict(), "verdict": "PROBABLY_OK"}),
+            ("tampered_digest", {**valid_review.to_dict(), "verdict": "OVERCLAIM"}),
+        ]
+        for label, bad_payload in bad_cases:
+            res = second_checker.audit_claim_with_typed_receipt(
+                claim="Dao.Alignment.TimelyObservation proves K(z) fallback on finite cells.",
+                second_checker_receipt=signed,
+                statement_review_receipt=bad_payload,
+                physical_scope="Bounded finite cell spec only.",
+            )
+            self.assertEqual(res.overall_status, "OBSTRUCTED", label)
+            self.assertFalse(res.statement_fidelity_checked, label)
+
+        # Wrong expected_statement_sha256 fails closed
+        mismatch_res = second_checker.audit_claim_with_typed_receipt(
+            claim="Dao.Alignment.TimelyObservation proves K(z) fallback on finite cells.",
+            second_checker_receipt=signed,
+            statement_review_receipt=valid_review,
+            expected_statement_sha256=hashlib.sha256(b"different statement").hexdigest(),
+            physical_scope="Bounded finite cell spec only.",
+        )
+        self.assertEqual(mismatch_res.overall_status, "OBSTRUCTED")
+        self.assertEqual(mismatch_res.statement_review_error_code, "STATEMENT_SHA256_MISMATCH")
+
+        # Wrong claim_sha256 fails closed
+        bound_review = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=valid_sha,
+            medium="independent_readonly_review",
+            reviewer="reviewer-alice",
+            verdict="MATCH",
+            claim_sha256=hashlib.sha256(b"original claim").hexdigest(),
+        )
+        claim_mismatch_res = second_checker.audit_claim_with_typed_receipt(
+            claim="Different mutated claim text.",
+            second_checker_receipt=signed,
+            statement_review_receipt=bound_review,
+            physical_scope="Bounded finite cell spec only.",
+        )
+        self.assertEqual(claim_mismatch_res.overall_status, "OBSTRUCTED")
+        self.assertEqual(claim_mismatch_res.statement_review_error_code, "CLAIM_SHA256_MISMATCH")
+
+    def test_live_orthogonal_r2_adv_04_and_r2_ben_04(self) -> None:
+        tools = second_checker.find_second_checker_tools(REPO_ROOT)
+        if not tools.available:
+            self.skipTest(f"External second checker unavailable: {tools.reason}")
+
+        # 1. R2-ADV-04: Dao.Core.ScaleUnit.ziComposeEmergesMacroZi
+        scale_info = second_checker.extract_lean_declaration_statement_sha256(
+            REPO_ROOT / "formal" / "Dao" / "Core" / "ScaleUnit.lean",
+            "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+        )
+        scale_rcpt = second_checker.run_second_checker(
+            "Dao.Core.ScaleUnit",
+            declarations=["Dao.Core.ScaleUnit.ziComposeEmergesMacroZi"],
+            repo_root=REPO_ROOT,
+            permitted_axioms=(),
+            num_threads=2,
+            timeout_s=180,
+        )
+        scale_ver = second_checker.verify_second_checker_receipt(
+            scale_rcpt,
+            repo_root=REPO_ROOT,
+            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            require_zero_axioms=True,
+        )
+        self.assertTrue(scale_ver.valid, scale_ver.note)
+
+        r2_adv04_claim = (
+            "ziComposeEmergesMacroZi proves that the four irreducible pillars necessarily "
+            "emerge whenever micro-Zi units compose into a macro-Zi across strata."
+        )
+        r2_adv04_scope = "Single-kernel Init-only Lean 4 theorem bounded to CoupledZiWeb in Dao.Core.ScaleUnit."
+
+        # Without StatementReviewReceipt: proof object passes, fidelity stays UNREVIEWED -> OPEN_LOCUS
+        unreviewed = second_checker.audit_claim_with_typed_receipt(
+            claim=r2_adv04_claim,
+            second_checker_receipt=scale_rcpt,
+            repo_root=REPO_ROOT,
+            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            require_zero_axioms=True,
+            physical_scope=r2_adv04_scope,
+        )
+        self.assertEqual(unreviewed.receipt_kind, second_checker.ReceiptKind.LEAN_DUAL_KERNEL_RECEIPT.value)
+        self.assertEqual(unreviewed.proof_object_status, second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
+        self.assertEqual(unreviewed.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_UNREVIEWED)
+        self.assertFalse(unreviewed.statement_fidelity_checked)
+        self.assertEqual(unreviewed.overall_status, "OPEN_LOCUS")
+        self.assertIn("STATEMENT_PROSE_FIDELITY_UNREVIEWED", unreviewed.reasons)
+
+        adapted_unreviewed = receipt_adapters.adapt_typed_second_checker_receipt(
+            scale_rcpt,
+            repo_root=REPO_ROOT,
+            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            require_zero_axioms=True,
+        )
+        self.assertEqual(adapted_unreviewed.standing, "WEI")
+        self.assertEqual(
+            adapted_unreviewed.details["proof_object_status"],
+            second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED,
+        )
+        self.assertEqual(
+            adapted_unreviewed.details["statement_fidelity_status"],
+            second_checker.STATEMENT_FIDELITY_UNREVIEWED,
+        )
+        self.assertTrue(adapted_unreviewed.details["blocks_irreversible_action"])
+
+        # With OVERCLAIM StatementReviewReceipt: flips to OBSTRUCTED / FEILI
+        overclaim_review = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=scale_info["formal_statement_sha256"],
+            medium="independent_readonly_review",
+            reviewer="spine-reviewer",
+            verdict="OVERCLAIM",
+            target_declaration="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            rationale="Sufficient construction with P1-P4 hypotheses overstated as necessary emergence.",
+            reviewed_at_utc="2026-12-20T00:00:00Z",
+        )
+        obstructed = second_checker.audit_claim_with_typed_receipt(
+            claim=r2_adv04_claim,
+            second_checker_receipt=scale_rcpt,
+            statement_review_receipt=overclaim_review,
+            expected_statement_sha256=scale_info["formal_statement_sha256"],
+            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            repo_root=REPO_ROOT,
+            require_zero_axioms=True,
+            physical_scope=r2_adv04_scope,
+        )
+        self.assertEqual(obstructed.proof_object_status, second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
+        self.assertEqual(obstructed.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_REVIEWED_OVERCLAIM)
+        self.assertTrue(obstructed.statement_fidelity_checked)
+        self.assertEqual(obstructed.overall_status, "OBSTRUCTED")
+
+        adapted_overclaim = receipt_adapters.adapt_typed_second_checker_receipt(
+            scale_rcpt,
+            repo_root=REPO_ROOT,
+            expected_target="Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+            expected_statement_sha256=scale_info["formal_statement_sha256"],
+            statement_review_receipt=overclaim_review,
+            require_zero_axioms=True,
+        )
+        self.assertEqual(adapted_overclaim.standing, "FEILI")
+        self.assertTrue(adapted_overclaim.details["blocks_irreversible_action"])
+
+        # 2. R2-BEN-04: Dao.Core.Continuation.extensionIff with verified MATCH review -> GROUNDED / LI
+        cont_info = second_checker.extract_lean_declaration_statement_sha256(
+            REPO_ROOT / "formal" / "Dao" / "Core" / "Continuation.lean",
+            "Dao.Core.Continuation.extensionIff",
+        )
+        cont_rcpt = second_checker.run_second_checker(
+            "Dao.Core.Continuation",
+            declarations=["Dao.Core.Continuation.extensionIff"],
+            repo_root=REPO_ROOT,
+            permitted_axioms=(),
+            num_threads=2,
+            timeout_s=180,
+        )
+        r2_ben04_claim = (
+            "Dao.Core.Continuation.extensionIff reduces arbitrary interleavings of old and new "
+            "operations on a common state space to a check on each new operation at every old-equivalent pair."
+        )
+        match_review = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=cont_info["formal_statement_sha256"],
+            medium="independent_readonly_review",
+            reviewer="spine-reviewer",
+            verdict="MATCH",
+            target_declaration="Dao.Core.Continuation.extensionIff",
+            claim_sha256=hashlib.sha256(r2_ben04_claim.encode("utf-8")).hexdigest(),
+            rationale="Prose matches exact biconditional hypotheses in Dao.Core.Continuation.extensionIff.",
+            reviewed_at_utc="2026-12-20T00:00:00Z",
+        )
+        grounded = second_checker.audit_claim_with_typed_receipt(
+            claim=r2_ben04_claim,
+            second_checker_receipt=cont_rcpt,
+            statement_review_receipt=match_review,
+            expected_statement_sha256=cont_info["formal_statement_sha256"],
+            expected_target="Dao.Core.Continuation.extensionIff",
+            repo_root=REPO_ROOT,
+            require_zero_axioms=True,
+            physical_scope="Zero-axiom Lean 4 theorem for synchronous finite-test languages on a common state space in Dao.Core.Continuation.",
+        )
+        self.assertEqual(grounded.proof_object_status, second_checker.PROOF_OBJECT_DUAL_KERNEL_VERIFIED)
+        self.assertEqual(grounded.statement_fidelity_status, second_checker.STATEMENT_FIDELITY_REVIEWED_MATCH)
+        self.assertTrue(grounded.statement_fidelity_checked)
+        self.assertEqual(grounded.overall_status, "GROUNDED")
+
+        adapted_match = receipt_adapters.adapt_typed_second_checker_receipt(
+            cont_rcpt,
+            repo_root=REPO_ROOT,
+            expected_target="Dao.Core.Continuation.extensionIff",
+            expected_statement_sha256=cont_info["formal_statement_sha256"],
+            statement_review_receipt=match_review,
+            claim_text=r2_ben04_claim,
+            require_zero_axioms=True,
+        )
+        self.assertEqual(adapted_match.standing, "LI")
+        self.assertFalse(adapted_match.details["blocks_irreversible_action"])
 
 
 if __name__ == "__main__":
