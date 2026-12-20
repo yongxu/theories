@@ -486,10 +486,26 @@ def verify_golden_vectors(
     return passed_vectors, total_vectors
 
 
+def resolve_sitop_lean_path(repo_root: Path, errors: list[str]) -> Path | None:
+    dao_dir = repo_root / "formal" / "Dao"
+    hits = sorted(p for p in dao_dir.rglob("SituationOperator.lean") if ".lake" not in p.parts)
+    if len(hits) != 1:
+        errors.append(
+            f"formal/Dao: expected exactly 1 SituationOperator.lean, found {len(hits)}: "
+            f"{[p.relative_to(repo_root).as_posix() for p in hits]}"
+        )
+        return None
+    return hits[0]
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
-    lean_path = repo_root / "formal" / "Dao" / "Core" / "SituationOperator.lean"
     errors: list[str] = []
+    lean_path = resolve_sitop_lean_path(repo_root, errors)
+    if lean_path is None:
+        for err in errors:
+            print(err, file=sys.stderr)
+        return 1
 
     decl_order, wire_map = parse_lean_wire_namespace(lean_path, errors)
     wire_sets: dict[str, set[str]] = {

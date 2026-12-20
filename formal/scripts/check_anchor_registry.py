@@ -24,14 +24,20 @@ entry that starts to resolve or is no longer cited is a warning (remove it).
 Rust `#[cfg(test)]` items are not scanned: their strings are test inputs (deliberately malformed
 names included), not production citations.
 
-Resolved theorems/defs under
-`formal/Dao/**` that `formal/Dao/Test/Axioms.lean` does not spot-check with `#print axioms` are
-reported as warnings (`--strict-axioms` turns them into failures). `--write-registry` writes the
-canonical `wen/spec/lean_anchor_registry.json`.
+Resolved theorems/defs under `formal/Dao/**` are checked against the exhaustive
+`Lean.collectAxioms` sweep in `formal/Dao/Test/Axioms.lean` (never faking kernel execution):
+- `kernel_audited`       - only when backed by a fresh `--audit-manifest` matching live SHA-256s;
+- `sweep_covered_static` - covered statically by `Axioms.lean`'s `Lean.collectAxioms` sweep +
+                           rank-barrel/quarantine import;
+- `unregistered`         - not covered by `Axioms.lean` (warning; failure under `--strict-axioms`);
+- `resolved`             - non-`formal/Dao/` Lean declarations (e.g. `wen/proofs/*.lean`).
+
+`--write-registry` writes the canonical `wen/spec/lean_anchor_registry.json`.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -81,7 +87,7 @@ MODIFIERS = r"(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped
 DECL_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*" + MODIFIERS
     + r"(theorem|lemma|def|abbrev|structure|class\s+inductive|class|inductive|axiom|opaque|instance)"
-    + r"\s+(?:\(priority\s*:=[^)]*\)\s*)?([^\s:(\[{⦃]+)"
+    + r"\s+(?:\(priority\s*:=[^)]*\)\s*)?([^\s:(\[{⦃.]+(?:\.(?!\{)[^\s:(\[{⦃.]+)*)(?:\.\{[^}]*\})?"
 )
 NAMESPACE_RE = re.compile(r"^namespace\s+(\S+)")
 SECTION_RE = re.compile(r"^(?:noncomputable\s+)?section\b|^mutual\b")
@@ -89,8 +95,9 @@ END_RE = re.compile(r"^end\b")
 CTOR_RE = re.compile(r"\|\s*(" + IDENT + r")")
 STRUCT_CTOR_RE = re.compile(r"^\s+(" + IDENT + r")\s*::\s*$")
 FIELD_RE = re.compile(r"^\s+(" + IDENT + r"(?:\s+" + IDENT + r")*)\s*(?::=|:|\(|\{|\[|⦃)")
-PRINT_AXIOMS_RE = re.compile(r"#print\s+axioms\s+(\S+)")
+IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.']+)", re.M)
 AXIOM_CHECKED_KINDS = frozenset({"theorem", "lemma", "def", "abbrev"})
+RANK_BARRELS = frozenset({"Dao.Core", "Dao.Analysis", "Dao.Learning", "Dao.Alignment"})
 
 
 def strip_lean_comments(text: str) -> str:
@@ -224,13 +231,15 @@ class LeanIndex:
             return "module", anchor
         decl_hits, ns_hits = set(), set()
         for mod in self.modules:
-            prefix = mod.rpartition(".")[0]
-            if prefix and anchor.startswith(prefix + "."):
-                cand = f"{mod}.{anchor[len(prefix) + 1:]}"
-                if cand in self.decls:
-                    decl_hits.add(cand)
-                elif cand in self.namespaces:
-                    ns_hits.add(cand)
+            parts = mod.split(".")
+            for k in range(1, len(parts)):
+                prefix = ".".join(parts[:k])
+                if anchor.startswith(prefix + "."):
+                    cand = f"{mod}.{anchor[len(prefix) + 1:]}"
+                    if cand in self.decls:
+                        decl_hits.add(cand)
+                    elif cand in self.namespaces:
+                        ns_hits.add(cand)
         # A declaration beats a namespace that merely extends it (`Persistence.OrderedScale` vs
         # `Composition.OrderedScale.iterMapMono`); two candidates of the same rank stay unresolved.
         hits = decl_hits or ns_hits
@@ -297,11 +306,66 @@ def build_index(root: Path) -> LeanIndex:
     return index
 
 
-def axioms_registered(root: Path) -> set[str]:
+def load_sweep_coverage(root: Path) -> tuple[bool, set[str]]:
+    """Inspect `formal/Dao/Test/Axioms.lean` for the exhaustive `Lean.collectAxioms` sweep."""
     path = root / AXIOMS_REL
     if not path.is_file():
-        return set()
-    return set(PRINT_AXIOMS_RE.findall(path.read_text(encoding="utf-8")))
+        return False, set()
+    text = strip_lean_comments(path.read_text(encoding="utf-8", errors="replace"))
+    has_sweep = "Lean.collectAxioms" in text and "getModuleIdxFor?" in text
+    imports = set(IMPORT_RE.findall(text))
+    return has_sweep, imports
+
+
+def load_fresh_audit_manifest(root: Path, manifest_path: Path | None) -> tuple[set[str], bool]:
+    """Return `(fresh_audited_rel_paths, stale_detected)` from an optional audit manifest."""
+    if manifest_path is None or not manifest_path.is_file():
+        return set(), False
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set(), True
+    sources = data.get("sources_sha256", {})
+    if not isinstance(sources, dict) or not sources:
+        return set(), True
+    audited = set(data.get("audited_sources", sources.keys()))
+    fresh: set[str] = set()
+    stale = False
+    for rel, expected_sha in sources.items():
+        if rel not in audited:
+            continue
+        p = root / rel
+        if not p.is_file():
+            stale = True
+            continue
+        actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual_sha == expected_sha:
+            fresh.add(rel)
+        else:
+            stale = True
+    return fresh, stale
+
+
+def _module_of_lean_file(lean_file: str) -> str:
+    if lean_file.startswith("formal/") and lean_file.endswith(".lean"):
+        return ".".join(Path(lean_file[len("formal/") : -len(".lean")]).parts)
+    return ""
+
+
+def _covered_by_sweep(lean_file: str, has_sweep: bool, sweep_imports: set[str]) -> bool:
+    if not has_sweep:
+        return False
+    mod_name = _module_of_lean_file(lean_file)
+    if not mod_name:
+        return False
+    if mod_name in sweep_imports:
+        return True
+    parts = mod_name.split(".")
+    if len(parts) >= 2:
+        barrel = ".".join(parts[:2])
+        if barrel in RANK_BARRELS and barrel in sweep_imports:
+            return True
+    return False
 
 
 def location_key(loc: str) -> tuple[str, int]:
@@ -309,9 +373,10 @@ def location_key(loc: str) -> tuple[str, int]:
     return path, int(line)
 
 
-def check(root: Path) -> dict:
+def check(root: Path, *, audit_manifest: Path | None = None) -> dict:
     index = build_index(root)
-    registered = axioms_registered(root)
+    has_sweep, sweep_imports = load_sweep_coverage(root)
+    fresh_audited, manifest_stale = load_fresh_audit_manifest(root, audit_manifest)
     resolved, unresolved, unregistered, allowlisted, stale = [], [], [], [], []
     cited = scan_consumers(root)
     for anchor, locs in sorted(cited.items()):
@@ -334,6 +399,19 @@ def check(root: Path) -> dict:
             kind, lean_file, lean_line = "module", index.modules[full], 1
         else:
             kind, lean_file, lean_line = "namespace", "", 0
+        if lean_file.startswith("formal/Dao/"):
+            if lean_file in fresh_audited:
+                axiom_status = "kernel_audited"
+                is_reg = True
+            elif _covered_by_sweep(lean_file, has_sweep, sweep_imports):
+                axiom_status = "sweep_covered_static"
+                is_reg = True
+            else:
+                axiom_status = "unregistered"
+                is_reg = False
+        else:
+            axiom_status = "resolved"
+            is_reg = False
         entry = {
             "anchor": anchor,
             "lean_name": full,
@@ -341,11 +419,12 @@ def check(root: Path) -> dict:
             "resolution": resolution,
             "lean_file": lean_file,
             "lean_line": lean_line,
-            "axioms_registered": full in registered,
+            "axioms_registered": is_reg,
+            "axiom_status": axiom_status,
             "consumers": consumers,
         }
         resolved.append(entry)
-        if kind in AXIOM_CHECKED_KINDS and lean_file.startswith("formal/Dao/") and full not in registered:
+        if kind in AXIOM_CHECKED_KINDS and lean_file.startswith("formal/Dao/") and not is_reg:
             unregistered.append(entry)
     return {
         "lean_declarations": len(index.decls),
@@ -354,6 +433,7 @@ def check(root: Path) -> dict:
         "unregistered": unregistered,
         "allowlisted": allowlisted,
         "stale_allowlist": stale + [f"{a} is no longer cited" for a in sorted(ALLOWLIST) if a not in cited],
+        "audit_manifest_stale": manifest_stale,
     }
 
 
@@ -377,25 +457,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--write-registry", action="store_true", help=f"write {REGISTRY_REL}")
     parser.add_argument("--strict-axioms", action="store_true",
-                        help="fail when a cited formal/Dao theorem/def is not spot-checked in Axioms.lean")
+                        help="fail when a cited formal/Dao theorem/def is not covered by Axioms.lean sweep")
+    parser.add_argument("--audit-manifest", type=Path, default=None,
+                        help="optional JSON manifest with sources_sha256 for genuine kernel_audited status")
+    parser.add_argument("--require-fresh-audit", action="store_true",
+                        help="fail if --audit-manifest is missing or stale")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    manifest_path = args.audit_manifest.resolve() if args.audit_manifest else None
 
-    report = check(root)
+    report = check(root, audit_manifest=manifest_path)
     resolved, unresolved, unregistered = report["resolved"], report["unresolved"], report["unregistered"]
     by_resolution: dict[str, int] = defaultdict(int)
+    by_axiom_status: dict[str, int] = defaultdict(int)
     for entry in resolved:
         by_resolution[entry["resolution"]] += 1
+        by_axiom_status[entry["axiom_status"]] += 1
     print(f"anchor-registry: {len(resolved) + len(report['allowlisted']) + len(unresolved)} cited anchors, "
           f"{report['lean_declarations']} Lean declarations indexed")
     print("  resolved: " + ", ".join(f"{k}={v}" for k, v in sorted(by_resolution.items())))
+    print("  axiom_status: " + ", ".join(f"{k}={v}" for k, v in sorted(by_axiom_status.items())))
     for entry in report["allowlisted"]:
         print(f"ALLOWLISTED [{entry['category']}] {entry['anchor']}: {entry['rationale']}")
     for note in report["stale_allowlist"]:
         print(f"WARNING stale allowlist entry: {note}")
+    if args.audit_manifest and report["audit_manifest_stale"]:
+        tag = "ERROR" if args.require_fresh_audit else "WARNING"
+        print(f"{tag} audit manifest is stale or unreadable: {args.audit_manifest}")
     for entry in unregistered:
         tag = "ERROR" if args.strict_axioms else "WARNING"
-        print(f"{tag} not in {AXIOMS_REL}: {entry['lean_name']} ({entry['kind']}, "
+        print(f"{tag} not covered by {AXIOMS_REL} sweep: {entry['lean_name']} ({entry['kind']}, "
               f"{entry['lean_file']}:{entry['lean_line']})")
     if args.write_registry:
         print(f"wrote {write_registry(root, report).relative_to(root).as_posix()}")
@@ -403,7 +494,8 @@ def main(argv: list[str] | None = None) -> int:
     for entry in unresolved:
         print(f"UNRESOLVED {entry['anchor']}  <- {', '.join(entry['consumers'])}")
 
-    failed = bool(unresolved) or (args.strict_axioms and bool(unregistered))
+    stale_fail = args.require_fresh_audit and (manifest_path is None or not manifest_path.is_file() or report["audit_manifest_stale"])
+    failed = bool(unresolved) or (args.strict_axioms and bool(unregistered)) or stale_fail
     print(f"anchor-registry: {'FAIL' if failed else 'PASS'} "
           f"(unresolved={len(unresolved)}, allowlisted={len(report['allowlisted'])}, "
           f"axioms_unregistered={len(unregistered)})")

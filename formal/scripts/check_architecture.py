@@ -6,6 +6,7 @@ Exits 0 on a clean tree, 1 with `file:line: <diagnostic>` lines on any violation
 """
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sys
@@ -382,15 +383,255 @@ def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[li
     return find_module_cycle(core_adj)
 
 
-def main() -> int:
-    formal_dir = Path(__file__).resolve().parents[1]
-    repo_root = formal_dir.parent
+POLICY_ARRAY_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*#\[(.*?)\]\s*$", re.S | re.M)
+CONTRACT_ENTRY_RE = re.compile(
+    r"\{\s*name\s*:=\s*`([A-Za-z0-9_.']+)\s*,\s*maxAxioms\s*:=\s*#\[(.*?)\]\s*\}"
+)
+BARREL_BY_RANK: dict[int, str] = {
+    0: "Dao.Core",
+    1: "Dao.Analysis",
+    2: "Dao.Learning",
+    3: "Dao.Alignment",
+}
+
+
+def parse_policy_spec(axioms_path: Path, errors: list[str]) -> dict[str, object] | None:
+    if not axioms_path.is_file():
+        errors.append("formal/Dao/Test/Axioms.lean:1: missing Axioms.lean")
+        return None
+    text = axioms_path.read_text(encoding="utf-8", errors="replace")
+    start_marker = "-- BEGIN POLICY_SPEC"
+    end_marker = "-- END POLICY_SPEC"
+    i0 = text.find(start_marker)
+    i1 = text.find(end_marker)
+    if i0 < 0 or i1 < 0 or i1 <= i0:
+        errors.append("formal/Dao/Test/Axioms.lean:1: missing BEGIN/END POLICY_SPEC block")
+        return None
+    block = text[i0:i1]
+    parsed: dict[str, object] = {}
+    for m in POLICY_ARRAY_RE.finditer(block):
+        key = m.group(1)
+        body = m.group(2)
+        if key == "declarationContracts":
+            contracts: dict[str, tuple[str, ...]] = {}
+            for cm in CONTRACT_ENTRY_RE.finditer(body):
+                cname = cm.group(1)
+                raw_ax = cm.group(2)
+                axs = tuple(sorted(re.findall(r"`+([A-Za-z0-9_.']+)", raw_ax)))
+                contracts[cname] = axs
+            parsed[key] = contracts
+        else:
+            parsed[key] = set(re.findall(r'"([^"]+)"', body))
+    return parsed
+
+
+def _glob_matches_mod(glob: str, mod_name: str) -> bool:
+    if glob.endswith(".+"):
+        pref = glob[:-2]
+        return mod_name.startswith(pref + ".")
+    return glob == mod_name
+
+
+def check_parity_and_barrels(
+    repo_root: Path,
+    formal_dir: Path,
+    layers: dict,
+    all_adj: dict[str, list[tuple[str, str, int]]],
+    disk_rank_mods: dict[str, str],
+    errors: list[str],
+) -> None:
+    policy = layers.get("policy", {})
+    zero_prefixes = set(policy.get("zero_axiom_prefixes", []))
+    exclude_zero = set(policy.get("exclude_zero_axiom", []))
+    quarantined = set(policy.get("quarantined_modules", []))
+    zero_modules = set(policy.get("zero_axiom_modules", []))
+    legacy_exempt = set(policy.get("legacy_inj_eq_exempt", []))
+    optional_targets = set(policy.get("optional_targets", []))
+    toml_contracts: dict[str, tuple[str, ...]] = {}
+    for c in layers.get("declaration_contracts", []):
+        cname = str(c["name"])
+        toml_contracts[cname] = tuple(sorted(str(a) for a in c.get("max_axioms", [])))
+
+    # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
+    axioms_path = formal_dir / "Dao" / "Test" / "Axioms.lean"
+    spec = parse_policy_spec(axioms_path, errors)
+    if spec is not None:
+        field_map = [
+            ("zeroAxiomPrefixes", zero_prefixes, "zero_axiom_prefixes"),
+            ("excludeZeroAxiom", exclude_zero, "exclude_zero_axiom"),
+            ("quarantinedModules", quarantined, "quarantined_modules"),
+            ("zeroAxiomModules", zero_modules, "zero_axiom_modules"),
+            ("legacyInjEqExempt", legacy_exempt, "legacy_inj_eq_exempt"),
+        ]
+        for lean_key, toml_set, toml_key in field_map:
+            lean_set = spec.get(lean_key)
+            if not isinstance(lean_set, set):
+                errors.append(
+                    f"formal/Dao/Test/Axioms.lean:1: PolicySpec missing field '{lean_key}'"
+                )
+            elif lean_set != toml_set:
+                only_lean = sorted(lean_set - toml_set)
+                only_toml = sorted(toml_set - lean_set)
+                errors.append(
+                    f"formal/Dao/Test/Axioms.lean:1: PolicySpec.{lean_key} drifts from "
+                    f"layers.toml [policy].{toml_key} (only_in_axioms={only_lean}, "
+                    f"only_in_layers={only_toml})"
+                )
+        lean_contracts = spec.get("declarationContracts")
+        if not isinstance(lean_contracts, dict):
+            errors.append(
+                "formal/Dao/Test/Axioms.lean:1: PolicySpec missing 'declarationContracts'"
+            )
+        elif lean_contracts != toml_contracts:
+            only_lean_c = sorted(set(lean_contracts) - set(toml_contracts))
+            only_toml_c = sorted(set(toml_contracts) - set(lean_contracts))
+            mismatched = sorted(
+                k for k in set(lean_contracts) & set(toml_contracts)
+                if lean_contracts[k] != toml_contracts[k]
+            )
+            errors.append(
+                "formal/Dao/Test/Axioms.lean:1: PolicySpec.declarationContracts drifts from "
+                f"layers.toml (only_in_axioms={only_lean_c}, only_in_layers={only_toml_c}, "
+                f"max_axioms_mismatch={mismatched})"
+            )
+
+    # Parity check 2: formal/layers.toml <-> formal/core-isolated/lakefile.toml
+    core_iso_path = formal_dir / "core-isolated" / "lakefile.toml"
+    if not core_iso_path.is_file():
+        errors.append("formal/core-isolated/lakefile.toml:1: missing core-isolated lakefile.toml")
+    else:
+        with core_iso_path.open("rb") as f:
+            core_iso = tomllib.load(f)
+        libs = {lib["name"]: lib for lib in core_iso.get("lean_lib", [])}
+        zero_lib = libs.get("DaoZeroAxiomDomains")
+        if zero_lib is None:
+            errors.append(
+                "formal/core-isolated/lakefile.toml:1: missing lean_lib 'DaoZeroAxiomDomains'"
+            )
+        else:
+            iso_roots = set(zero_lib.get("roots", []))
+            iso_globs = list(zero_lib.get("globs", []))
+            expected_zero_domain_mods = {
+                m for m in disk_rank_mods
+                if not (m == "Dao.Core" or m.startswith("Dao.Core."))
+                and (
+                    m in quarantined
+                    or (
+                        match_prefix(m, list(exclude_zero)) is None
+                        and (
+                            match_prefix(m, list(zero_prefixes)) is not None
+                            or m in zero_modules
+                        )
+                    )
+                )
+            }
+            expected_zero_domain_mods |= zero_modules | quarantined
+            if iso_globs:
+                uncovered = sorted(
+                    m for m in expected_zero_domain_mods
+                    if not any(_glob_matches_mod(g, m) for g in iso_globs)
+                )
+                if uncovered:
+                    errors.append(
+                        f"formal/core-isolated/lakefile.toml:1: DaoZeroAxiomDomains globs miss "
+                        f"zero-axiom modules: {uncovered}"
+                    )
+            elif iso_roots != expected_zero_domain_mods:
+                only_iso = sorted(iso_roots - expected_zero_domain_mods)
+                only_toml = sorted(expected_zero_domain_mods - iso_roots)
+                errors.append(
+                    "formal/core-isolated/lakefile.toml:1: DaoZeroAxiomDomains.roots drifts from "
+                    f"layers.toml (only_in_core_isolated={only_iso}, only_in_layers={only_toml})"
+                )
+
+    # Parity check 3: formal/layers.toml <-> formal/lakefile.toml quarantine isolation
+    lakefile_path = formal_dir / "lakefile.toml"
+    if not lakefile_path.is_file():
+        errors.append("formal/lakefile.toml:1: missing lakefile.toml")
+    else:
+        with lakefile_path.open("rb") as f:
+            lake = tomllib.load(f)
+        libs = {lib["name"]: lib for lib in lake.get("lean_lib", [])}
+        quar_lib = libs.get("DaoQuarantined")
+        quar_roots = set(quar_lib.get("roots", [])) if quar_lib else set()
+        if quar_roots != quarantined:
+            errors.append(
+                f"formal/lakefile.toml:1: DaoQuarantined.roots={sorted(quar_roots)} "
+                f"!= layers.toml quarantined_modules={sorted(quarantined)}"
+            )
+        if "DaoQuarantined" in lake.get("defaultTargets", []):
+            errors.append("formal/lakefile.toml:1: DaoQuarantined must be excluded from defaultTargets")
+        align_lib = libs.get("DaoAlignment")
+        if align_lib is not None:
+            align_globs = list(align_lib.get("globs", []))
+            for q in sorted(quarantined):
+                if any(_glob_matches_mod(g, q) for g in align_globs):
+                    errors.append(
+                        f"formal/lakefile.toml:1: DaoAlignment.globs captures quarantined module '{q}'"
+                    )
+
+    # Disk-to-barrel lock & Axioms.lean coverage check
+    def reachable_from(start: str) -> set[str]:
+        seen: set[str] = set()
+        stack = [start]
+        while stack:
+            cur = stack.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            for nxt, _, _ in all_adj.get(cur, ()):
+                if nxt not in seen:
+                    stack.append(nxt)
+        return seen
+
+    barrel_reach: dict[str, set[str]] = {
+        b: reachable_from(b) for b in BARREL_BY_RANK.values()
+    }
+    axioms_imports = {imp for imp, _, _ in all_adj.get("Dao.Test.Axioms", ())}
+    all_barrel_reach: set[str] = set().union(*barrel_reach.values())
+
+    for q in sorted(quarantined):
+        if q in all_barrel_reach:
+            errors.append(
+                f"formal/layers.toml:1: quarantined module '{q}' must not be reachable from any rank barrel"
+            )
+        if q not in axioms_imports:
+            errors.append(
+                f"formal/Dao/Test/Axioms.lean:1: quarantined module '{q}' must be imported by Axioms.lean"
+            )
+
+    for b in sorted(BARREL_BY_RANK.values()):
+        if b not in axioms_imports:
+            errors.append(
+                f"formal/Dao/Test/Axioms.lean:1: rank barrel '{b}' must be imported by Axioms.lean"
+            )
+
+    for mod_name, rel_path in sorted(disk_rank_mods.items()):
+        if mod_name in BARREL_BY_RANK.values():
+            continue
+        if mod_name in quarantined:
+            continue
+        if mod_name in optional_targets:
+            if mod_name not in axioms_imports:
+                errors.append(
+                    f"{rel_path}:1: optional_target '{mod_name}' must be imported by Axioms.lean"
+                )
+            continue
+        rank_prefix = ".".join(mod_name.split(".")[:2])
+        if rank_prefix in barrel_reach and mod_name not in barrel_reach[rank_prefix]:
+            errors.append(
+                f"{rel_path}:1: disk-to-barrel lock failed: '{mod_name}' is not transitively "
+                f"imported by barrel '{rank_prefix}'"
+            )
+
+
+def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
+    formal_dir = repo_root / "formal"
     layers_path = formal_dir / "layers.toml"
     errors: list[str] = []
 
     if not layers_path.exists():
-        print(f"formal/layers.toml:1: missing layers.toml", file=sys.stderr)
-        return 1
+        return ["formal/layers.toml:1: missing layers.toml"]
 
     with layers_path.open("rb") as f:
         layers = tomllib.load(f)
@@ -398,9 +639,28 @@ def main() -> int:
     meta = layers.get("meta", {})
     phase = int(meta.get("phase", 1))
     bridge_suffixes = list(meta.get("one_way_bridge_suffixes", ["Mechanistic", "Substrate"]))
-    zero_axiom_modules = set(meta.get("zero_axiom_modules", []))
+    policy = layers.get("policy", {})
+    zero_axiom_prefixes = list(policy.get("zero_axiom_prefixes", []))
+    exclude_zero_axiom = list(policy.get("exclude_zero_axiom", []))
+    quarantined_modules = set(policy.get("quarantined_modules", []))
+    # Back-compat fallback for older minimal fixtures using [meta].zero_axiom_modules
+    zero_axiom_modules = set(policy.get("zero_axiom_modules", meta.get("zero_axiom_modules", [])))
     ranks_cfg = layers.get("ranks", [])
     test_prefixes = list(layers.get("test", {}).get("prefixes", ["Dao.Test"]))
+    tools_cfg = layers.get("tools", {})
+    tools_prefixes = list(tools_cfg.get("prefixes", ["Dao.Tools"]))
+    tools_allow_lean = bool(tools_cfg.get("allow_lean_import", True))
+    tools_forbid_from_ranks = bool(tools_cfg.get("forbid_import_from_ranks", True))
+
+    def is_zero_axiom_module(mod: str) -> bool:
+        if mod in quarantined_modules:
+            return True
+        if match_prefix(mod, exclude_zero_axiom) is not None:
+            return False
+        return (
+            mod in zero_axiom_modules
+            or match_prefix(mod, zero_axiom_prefixes) is not None
+        )
 
     prefix_to_rank: dict[str, int] = {}
     rank_cfg_by_num: dict[int, dict] = {}
@@ -445,11 +705,13 @@ def main() -> int:
                     lean_files.append(Path(dirpath) / fname)
 
     all_adj: dict[str, list[tuple[str, str, int]]] = {}
+    disk_rank_mods: dict[str, str] = {}
 
     for lean_file in lean_files:
         rel_path = lean_file.relative_to(repo_root).as_posix()
         mod_name = module_name_from_path(formal_dir, lean_file)
-        is_zero_axiom_mod = mod_name in zero_axiom_modules
+        is_zero_axiom_mod = is_zero_axiom_module(mod_name)
+        is_quarantined_mod = mod_name in quarantined_modules
 
         # Banned wave module path segments
         for seg in mod_name.split("."):
@@ -460,15 +722,18 @@ def main() -> int:
 
         # Classify importer module
         is_test = match_prefix(mod_name, test_prefixes) is not None
+        is_tool = match_prefix(mod_name, tools_prefixes) is not None
         matched_rank_prefix = match_prefix(mod_name, all_rank_prefixes)
         importer_rank: int | None = (
             prefix_to_rank[matched_rank_prefix] if matched_rank_prefix is not None else None
         )
 
-        if not is_test and importer_rank is None:
+        if not is_test and not is_tool and importer_rank is None:
             errors.append(
-                f"{rel_path}:1: module '{mod_name}' is outside configured rank and test prefixes in formal/layers.toml"
+                f"{rel_path}:1: module '{mod_name}' is outside configured rank, test, and tools prefixes in formal/layers.toml"
             )
+        if importer_rank is not None and not is_test and not is_tool:
+            disk_rank_mods[mod_name] = rel_path
 
         all_adj.setdefault(mod_name, [])
 
@@ -493,12 +758,12 @@ def main() -> int:
                 if top not in ALLOWED_TOP_PREFIXES:
                     errors.append(
                         f"{rel_path}:{lineno}: forbidden non-Dao import '{imp}' "
-                        "(only Init, Dao, Mathlib [in non-init_only ranks/Test], and strictly scoped Lean are allowed)"
+                        "(only Init, Dao, Mathlib [in non-init_only ranks/Test/Tools], and strictly scoped Lean are allowed)"
                     )
                     continue
 
                 if top == "Mathlib":
-                    if is_test:
+                    if is_test or is_tool:
                         continue
                     if importer_rank is None:
                         continue
@@ -515,10 +780,12 @@ def main() -> int:
                     continue
 
                 if top == "Lean":
-                    if is_zero_axiom_mod or not (is_test or mod_name in allow_lean_in):
+                    if is_zero_axiom_mod or not (
+                        is_test or (is_tool and tools_allow_lean) or mod_name in allow_lean_in
+                    ):
                         errors.append(
                             f"{rel_path}:{lineno}: forbidden 'Lean' import '{imp}' in '{mod_name}' "
-                            f"(allowed only in {sorted(allow_lean_in)} and Dao.Test.*)"
+                            f"(allowed only in {sorted(allow_lean_in)}, Dao.Test.*, and Dao.Tools.*)"
                         )
                     continue
 
@@ -527,17 +794,31 @@ def main() -> int:
 
                 # top == "Dao"
                 imp_is_test = match_prefix(imp, test_prefixes) is not None
+                imp_is_tool = match_prefix(imp, tools_prefixes) is not None
                 imp_prefix = match_prefix(imp, all_rank_prefixes)
                 imp_rank = prefix_to_rank[imp_prefix] if imp_prefix is not None else None
 
                 all_adj.setdefault(mod_name, []).append((imp, rel_path, lineno))
 
-                if is_test:
+                if is_test or is_tool:
                     continue
 
                 if imp_is_test:
                     errors.append(
                         f"{rel_path}:{lineno}: non-test module '{mod_name}' cannot import test module '{imp}'"
+                    )
+                    continue
+
+                if imp_is_tool and tools_forbid_from_ranks:
+                    errors.append(
+                        f"{rel_path}:{lineno}: rank module '{mod_name}' cannot import tool module '{imp}'"
+                    )
+                    continue
+
+                if imp in quarantined_modules and not is_quarantined_mod:
+                    errors.append(
+                        f"{rel_path}:{lineno}: Tier 1/2 module '{mod_name}' cannot import "
+                        f"Tier 3 quarantined module '{imp}'"
                     )
                     continue
 
@@ -561,7 +842,7 @@ def main() -> int:
                         )
                     else:
                         if is_zero_axiom_mod:
-                            if not (imp_rank == 0 or (imp in zero_axiom_modules and imp_rank <= importer_rank)):
+                            if not (imp_rank == 0 or (is_zero_axiom_module(imp) and imp_rank <= importer_rank)):
                                 errors.append(
                                     f"{rel_path}:{lineno}: zero-axiom module '{mod_name}' cannot import '{imp}' "
                                     "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
@@ -659,12 +940,49 @@ def main() -> int:
             f"{rel_path}:{lineno}: cyclic import in Dao: {' -> '.join(cycle_path)}"
         )
 
+    # 5. 3-way config parity (layers.toml <-> core-isolated <-> Axioms.lean <-> lakefile.toml)
+    #    + disk-to-barrel lock
+    if "policy" in layers:
+        check_parity_and_barrels(repo_root, formal_dir, layers, all_adj, disk_rank_mods, errors)
+
+    # 6. Auto-generated formal/INDEX.md freshness lock
+    if check_index and "policy" in layers:
+        scripts_dir = Path(__file__).resolve().parent
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import sync_formal_docs  # noqa: E402
+
+        index_path = repo_root / sync_formal_docs.INDEX_REL
+        expected_index = sync_formal_docs.generate_index(repo_root)
+        if not index_path.is_file():
+            errors.append(
+                f"{sync_formal_docs.INDEX_REL}:1: missing auto-generated index "
+                "(run sync_formal_docs.py --write)"
+            )
+        elif index_path.read_text(encoding="utf-8") != expected_index:
+            errors.append(
+                f"{sync_formal_docs.INDEX_REL}:1: stale auto-generated index "
+                "(run sync_formal_docs.py --write)"
+            )
+
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--skip-index", action="store_true", help="skip formal/INDEX.md freshness check")
+    args = parser.parse_args(argv)
+    errors = check_repo(args.root.resolve(), check_index=not args.skip_index)
     if errors:
         for err in errors:
             print(err, file=sys.stderr)
         return 1
-
     return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 
 
 if __name__ == "__main__":

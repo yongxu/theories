@@ -43,9 +43,13 @@ end Dao.Core.Persistence
 """
 
 FIXTURE_AXIOMS = """\
+import Dao.Core
 namespace Dao.Test.Axioms
-/-- info: 'Dao.Core.Persistence.neutralPairGfpViability' does not depend on any axioms -/
-#guard_msgs in #print axioms Dao.Core.Persistence.neutralPairGfpViability
+run_cmd do
+  let env ← Lean.getEnv
+  for (n, _) in env.constants do
+    let _ := env.getModuleIdxFor? n
+    let _ ← Lean.collectAxioms n
 end Dao.Test.Axioms
 """
 
@@ -139,6 +143,8 @@ class FixtureTests(unittest.TestCase):
             self.assertEqual((by_anchor[anchor]["kind"], by_anchor[anchor]["resolution"]), (kind, resolution), anchor)
         self.assertEqual(by_anchor["Dao.Core.OrderedScale.le"]["lean_name"], "Dao.Core.Persistence.OrderedScale.le")
         self.assertTrue(by_anchor["Dao.Core.Persistence.neutralPairGfpViability"]["axioms_registered"])
+        self.assertEqual(by_anchor["Dao.Core.Persistence.neutralPairGfpViability"]["axiom_status"], "sweep_covered_static")
+        self.assertEqual(by_anchor["Wen4TraceSoundness.runGlyphSeqAppend"]["axiom_status"], "resolved")
 
     def test_comments_are_not_declarations(self) -> None:
         index = car.build_index(self.root)
@@ -147,12 +153,59 @@ class FixtureTests(unittest.TestCase):
         self.assertNotIn("Dao.Core.Persistence.Phase.deriving", index.decls)
 
     def test_unregistered_def_warns_and_strict_fails(self) -> None:
+        axioms_path = self.root / "formal/Dao/Test/Axioms.lean"
+        axioms_path.write_text("namespace Dao.Test.Axioms\nend Dao.Test.Axioms\n", encoding="utf-8")
         rc, out = run(self.root)
         self.assertEqual(rc, 0)
-        self.assertIn("WARNING not in formal/Dao/Test/Axioms.lean: Dao.Core.Persistence.helper", out)
+        self.assertIn("WARNING not covered by formal/Dao/Test/Axioms.lean sweep: Dao.Core.Persistence.helper", out)
         rc, out = run(self.root, "--strict-axioms")
         self.assertEqual(rc, 1)
-        self.assertIn("ERROR not in formal/Dao/Test/Axioms.lean: Dao.Core.Persistence.helper", out)
+        self.assertIn("ERROR not covered by formal/Dao/Test/Axioms.lean sweep: Dao.Core.Persistence.helper", out)
+
+    def test_multi_segment_module_elided_and_tie_stays_unresolved(self) -> None:
+        nested = self.root / "formal/Dao/Core/Kernel/SubMod.lean"
+        nested.parent.mkdir(parents=True, exist_ok=True)
+        nested.write_text(
+            "namespace Dao.Core.Kernel.SubMod\n"
+            "theorem deepLaw : True := trivial\n"
+            "end Dao.Core.Kernel.SubMod\n",
+            encoding="utf-8",
+        )
+        idx = car.build_index(self.root)
+        self.assertEqual(
+            idx.resolve("Dao.Core.deepLaw"),
+            ("module_elided", "Dao.Core.Kernel.SubMod.deepLaw"),
+        )
+        # Adding a second module with the same trailing symbol makes it ambiguous -> unresolved.
+        twin = self.root / "formal/Dao/Core/Other/Twin.lean"
+        twin.parent.mkdir(parents=True, exist_ok=True)
+        twin.write_text(
+            "namespace Dao.Core.Other.Twin\n"
+            "theorem deepLaw : True := trivial\n"
+            "end Dao.Core.Other.Twin\n",
+            encoding="utf-8",
+        )
+        idx2 = car.build_index(self.root)
+        self.assertIsNone(idx2.resolve("Dao.Core.deepLaw"))
+
+    def test_audit_manifest_fresh_vs_stale(self) -> None:
+        import hashlib
+        lean_rel = "formal/Dao/Core/Persistence.lean"
+        sha = hashlib.sha256((self.root / lean_rel).read_bytes()).hexdigest()
+        manifest = self.root / "audit_manifest.json"
+        manifest.write_text(json.dumps({"sources_sha256": {lean_rel: sha}}), encoding="utf-8")
+        rep = car.check(self.root, audit_manifest=manifest)
+        by_anchor = {e["anchor"]: e for e in rep["resolved"]}
+        self.assertEqual(by_anchor["Dao.Core.Persistence.neutralPairGfpViability"]["axiom_status"], "kernel_audited")
+        self.assertFalse(rep["audit_manifest_stale"])
+        # Tamper manifest digest -> falls back honestly to sweep_covered_static and flags stale.
+        manifest.write_text(json.dumps({"sources_sha256": {lean_rel: "0" * 64}}), encoding="utf-8")
+        rc, out = run(self.root, "--audit-manifest", str(manifest), "--require-fresh-audit")
+        self.assertEqual(rc, 1)
+        self.assertIn("ERROR audit manifest is stale", out)
+        rep2 = car.check(self.root, audit_manifest=manifest)
+        by_anchor2 = {e["anchor"]: e for e in rep2["resolved"]}
+        self.assertEqual(by_anchor2["Dao.Core.Persistence.neutralPairGfpViability"]["axiom_status"], "sweep_covered_static")
 
     def test_tamper_anchor_fails(self) -> None:
         spec = self.root / "wen/spec/fixture.json"
@@ -242,10 +295,12 @@ class RepoTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.index = car.build_index(REPO)
 
-    def test_every_axioms_spot_check_name_is_indexed(self) -> None:
-        names = car.axioms_registered(REPO)
-        self.assertGreater(len(names), 100)
-        self.assertEqual(sorted(n for n in names if n not in self.index.decls), [])
+    def test_axioms_sweep_covers_all_rank_barrels(self) -> None:
+        has_sweep, imports = car.load_sweep_coverage(REPO)
+        self.assertTrue(has_sweep)
+        for barrel in ("Dao.Core", "Dao.Analysis", "Dao.Learning", "Dao.Alignment"):
+            self.assertIn(barrel, imports)
+        self.assertIn("Dao.Alignment.OssCommitSplitBridge", imports)
 
     def test_known_anchors_resolve(self) -> None:
         cases = {
