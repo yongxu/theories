@@ -1,4 +1,7 @@
-# `wen/classical/` — 3-Layer Compositional Wen Discourse Stack
+# `wen/classical/` — 3-Layer Compositional Wen Discourse Stack (**`FROZEN`**)
+
+> **Status: `FROZEN` (no M3 expansion).** Stop-line budgets in [`SEED-CRYSTAL-DIRECTION.zh.md`](SEED-CRYSTAL-DIRECTION.zh.md) were breached; the next real *Wen* trial moves to `wen/crates/daoli-wen-skin/` on real `MIR-RRI-2` theorem pairs.
+> **M2 sheet label:** `ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL` — abbreviation-lookup & syntax check only, NOT a real alignment judgment blind trial.
 
 Zero-dependency (Python 3.11+ stdlib only, safe under `python3 -B -O`), zero-sidecar (`DE-27`) Classical Chinese discourse calculus decoupled across **Layer 0 (理 / Semantics)**, **Layer 1 (文 / Calculus)**, and **Layer 2 (字 / Swappable Codecs)**.
 
@@ -12,7 +15,7 @@ Step-1 mechanical surface files (`14` files: `compiler.py`, `verdict_bridge.py`,
 - **Layer 1 · 文 (Symbol-Independent Calculus & Shared Protocol)**
   - [`discourse/compositional.py`](discourse/compositional.py) — 12-op Kraft-1 compositional kernel (`4*2^-3 + 8*2^-4 = 1/1`), `CompBinaryCodec`, finite `CompWorld` evaluator, 0 CJK chars.
   - [`discourse/semantics.py`](discourse/semantics.py) — shared immutable finite-model semantics (`M_SPLIT`, `M_UNIFORM`, `M_SEP`), wall tags (`S1_LI`, `S2_YAN`, `S3_YUAN`, `U_WEI`), evidence origins.
-  - [`discourse/articulation.py`](discourse/articulation.py) — shared de Bruijn elaboration, wall-separation enforcement (`W1`/`W2`), explicit omission errors, canonical sample streams.
+  - [`discourse/articulation.py`](discourse/articulation.py) — **actively imported by `9` modules (`6` runtime + `3` test modules)** for shared types (`Op`, `LibraryContext`), errors (`WallViolationError`, `UnresolvedOmissionError`), de Bruijn elaboration, wall-separation enforcement (`W1`/`W2`), and M0 helpers; **explicitly frozen pending clean migration** (runtime: `__init__.py`, `blind_trial_m2.py`, `codecs/protocol.py`, `compositional.py`, `idiomatic_parity.py`, `m1_live_bridge.py`; tests: `test_discourse_compositional.py`, `test_discourse_m1.py`, `test_idiomatic_zh.py`).
   - [`discourse/codecs/protocol.py`](discourse/codecs/protocol.py) — `WenCodec` protocol and `check_codec_consistency` auditor (round-trip, determinism, fail-closed parse, slot-group partitioning).
 - **Layer 2 · 字 (Bijective Swappable Codecs)**
   - [`discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py) — bijective bracketless `CompZhCodec` with zero-overlap `DEFAULT_COMP_ZH_TABLE` and `ALT_COMP_ZH_TABLE`.

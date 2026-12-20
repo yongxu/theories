@@ -2075,9 +2075,6 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Basis.paramIndepWall' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Basis.paramIndepWall
 
-/-- info: 'Dao.Core.Basis.macroAtlasGlue' does not depend on any axioms -/
-#guard_msgs in #print axioms Dao.Core.Basis.macroAtlasGlue
-
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -2912,6 +2909,9 @@ info: 'Dao.Analysis.ProbAdaptiveSync.probAdaptiveBeatsBroadcastWitness' depends 
 
 /-- info: 'Dao.Alignment.BasisPullbacks.brakeReviewPullback' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.brakeReviewPullback
+
+/-- info: 'Dao.Alignment.BasisPullbacks.macroAtlasGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.macroAtlasGlue
 
 /-- info: 'Dao.Alignment.BasisPullbacks.macroUnitPullback' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.BasisPullbacks.macroUnitPullback

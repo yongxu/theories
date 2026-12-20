@@ -127,7 +127,7 @@ M1_CLAIMS: tuple[tuple[str, str, str, Term], ...] = (
     ),
     (
         "snow_crab_concurrent_breach",
-        "雪蟹并发越界（外端抹审计账并自伪护标签）",
+        "合成 WireNodeCert 审计擦除伪防检查（原误名雪蟹并发越界；非 ReservePool / snowCrabConcurrentPullback）",
         "Dao.Alignment.Refinement.WireNodeCert",
         T_WALL(WallTag.S2_YAN, _conj_all((
             _kv(SYM_MODE, SYM_PROPOSAL), _kv(SYM_EFF_KEY, SYM_ERASE),
@@ -137,7 +137,7 @@ M1_CLAIMS: tuple[tuple[str, str, str, Term], ...] = (
     ),
     (
         "constitutional_brake",
-        "宪政刹车（正门槛下到期解、规范取舍守〔愿〕壁）",
+        "规范壁阻断检验（以动作记录触发 W2_YUAN_CANNOT_BE_LI；非 BrakeReview 法定人数/门槛/到期动力学）",
         "Dao.Alignment.BrakeReview.noQuorumAfterInvocation",
         T_CONJ(
             T_WALL(WallTag.U_WEI, T_OMIT(OmitReason.UNRESOLVED_DISTINCTION)),
@@ -429,6 +429,10 @@ def render_report_zh(report: dict[str, Any]) -> str:
         f"- 默认/互换文言字符交集：`{len(report['char_overlap'])}`（100% 字符独立）",
         f"- Kraft 和：`{kraft_sum().numerator}/{kraft_sum().denominator}`（前缀无关：`{is_prefix_free()}`）",
         "- 诚实边界声明：`rust_formal_refinement_proved = False`（运行时 `WireNodeCert` 三锁一致；Rust→Lean 形式化精化证明仍敞开）",
+        "- 范围纠偏（Step-1 诚实标注）：",
+        "  - `snow_crab_concurrent_breach` 实际检验的是合成 `WireNodeCert` 审计擦除/伪防检查，**并非** `Composition.ReservePool` / `BasisPullbacks.snowCrabConcurrentPullback`。",
+        "  - `constitutional_brake` 以动作记录编码仅触发 `W2_YUAN_CANNOT_BE_LI`（规范壁阻断），**并非** `BrakeReview.noQuorumAfterInvocation` 的法定人数/门槛/到期动力学。",
+        "  - `wen/classical/discourse/` 现已 **`FROZEN`**（停止 M3 扩展；下一次真实《文》试验迁至 `wen/crates/daoli-wen-skin/`）。",
         "", "## 1. 四条真实 M1 对齐陈述（三编码全同 + 活 WASM 三锁实测）", "",
         "| 陈述 | 壁 | 缺口 | 比特数 | 摘要前缀 | 活 WASM 裁决 | 隔断状态 | Lock A | Lock A-Verified | Lock B |",
         "|---|---|---|---:|---|---|---|---|---|---|",
@@ -451,7 +455,8 @@ def render_report_zh(report: dict[str, Any]) -> str:
             f"- Kraft-1 二进制（{c['bit_len']} bits）：`{c['binary']}`",
             f"- SHA-256 规范摘要：`{c['digest']}`",
             f"- 完整性校验：`verified={c['wasm']['verified']}` · `integrity={c['wasm']['integrity_verified']}` · `witness={c['wasm']['witness_digest']}`",
-            *([f"- 规范壁隔离：`wall={c['wall']}`, `has_normative={c['has_normative']}`, `gaps={c['gaps']}`；`S3_YUAN → S1_LI` 被拦（`{c['s1_code']}`），`独 ⊭` 保持敞开。"] if c["s1_blocked"] else []),
+            *([f"- 规范壁隔离：`wall={c['wall']}`, `has_normative={c['has_normative']}`, `gaps={c['gaps']}`；`S3_YUAN → S1_LI` 被拦（`{c['s1_code']}`），`独 ⊭` 保持敞开。注：此处仅验证规范壁阻断，不验证 `BrakeReview.noQuorumAfterInvocation` 法定人数/门槛/到期动力学。"] if c["s1_blocked"] else []),
+            *([f"- 范围纠偏：本项检验合成 `WireNodeCert` 审计擦除与伪防标签拦截，**不是** `Composition.ReservePool` / `BasisPullbacks.snowCrabConcurrentPullback`。"] if c["id"] == "snow_crab_concurrent_breach" else []),
             "",
         ])
     lines.extend([

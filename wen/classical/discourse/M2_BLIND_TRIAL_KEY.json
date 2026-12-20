@@ -189,5 +189,6 @@
   "schema_version": "wen-m2-blind-trial-v1",
   "shuffle_seed": 20261219,
   "status": "PENDING_REN_BLIND_TRIAL",
-  "trap_count": 3
+  "trap_count": 3,
+  "trial_kind": "ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL"
 }

@@ -1,6 +1,6 @@
-# 文 · M2 盲测答卷（10 题未见自然构式）
+# 文 · M2 缩写查表与语法自检卷（10 题；`ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL`）
 
-> **盲测说明**：本卷共 10 题，题序经固定种子打乱，不含答案或提示。请仅依据每题给出的语境与自然构式文言句作答。
+> **性质声明（`ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL`）**：本卷仅检验缩写查表与语法解析一致性，**并非**真实的对齐判断盲测。本卷共 10 题，题序经固定种子打乱，不含答案或提示。请仅依据每题给出的语境与自然构式文言句作答。
 > 将答案整理为 JSON 对象（例如 `{"BT-01": "A", "BT-02": "B", ...}`），运行以下命令自动评分：
 > `python3 -B -O wen/classical/discourse/blind_trial_m2.py --score <answers.json>`
 

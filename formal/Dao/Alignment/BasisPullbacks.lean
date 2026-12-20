@@ -1,5 +1,6 @@
 import Dao.Core.Basis
 import Dao.Core.LandedCatch
+import Dao.Core.MacroUnit
 import Dao.Core.Composition
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.BrakeReview
@@ -15,7 +16,7 @@ strictly `#[]` axioms, zero `.injEq` `propext`):
    - `ad1OverlapPullback` (`RealHarmSplitBridge` via `restrictedSplitOfPrefixSplit`,
      `restrictedSplitPassesBad`, `restrictedSplitRefutesClosedCert`)
    - `landedCatchPullback` (`LandedCatch` via `splitAt`, `splitAtIffJointKernel`,
-     `splitAtSound`, and `restrictedSplitRefutesClosedCert` on `fisheryDeadline`)
+     `splitAtSound`, and direct `fisheryDeadline` contradiction)
    - `snowCrabConcurrentPullback` (`Composition.ReservePool` / `CoAlignment` via
      `natOrderedScale`, `natOrderedScaleRightCancellative`, `orderedScaleCancel`)
    - `brakeReviewPullback` (`BrakeReview` via `closedIffProcessInvariant`,
@@ -62,7 +63,7 @@ theorem ad1OverlapPullback
 /-- **Pullback 2 (`LandedCatch` Body & Fishery Deadline):**
 Pulls back `LandedCatch.admittedBodyIff` into `Basis.splitAt` (showing the `splitAt` kernel on
 admitted states equals `catchCount · = 4` and is closed under both steps and window fibers), and
-refutes `LandedCatch.Both` when `record false a = record true a` via `Basis.restrictedSplitRefutesClosedCert`. -/
+refutes `LandedCatch.Both` when `record false a = record true a` directly via `fisheryDeadline`. -/
 theorem landedCatchPullback {P : Process Dao.Core.LandedCatch.State Dao.Core.LandedCatch.Act} (h : Between P)
     (x : {s : Dao.Core.LandedCatch.State // Admitted P s})
     {O : Type} [DecidableEq O] (record : Bool → Nat → O) {H a b : Nat}
@@ -78,21 +79,10 @@ theorem landedCatchPullback {P : Process Dao.Core.LandedCatch.State Dao.Core.Lan
     fun y => (splitAtIffJointKernel (admittedUnit P).proc (admittedUnit P).window
       (admittedUnit P).liveGuard y).trans (admittedBodyIff h y)
   have hSnd := splitAtSound (admittedUnit P).proc (admittedUnit P).window (admittedUnit P).liveGuard
-  have hSplit : restrictedSplit (fun w => record w a) (fun _ => True) (fun w => w = false) :=
-    ⟨⟨false, trivial⟩, ⟨true, trivial⟩, hEq, rfl, Bool.noConfusion⟩
   ⟨hBodyIff x,
    fun s hs t hSt => (hBodyIff t).mp (hSnd.1 s ((hBodyIff s).mpr hs) t hSt),
    fun s hs t hFib => (hBodyIff t).mp (hSnd.2.1 s ((hBodyIff s).mpr hs) t hFib),
-   fun hBoth => by
-     have hDiff : record false a ≠ record true a := (fisheryDeadline record lt season).mp hBoth
-     have hCl : Closed (fiberRel (fun w => record w a)) (fun w => w = false) :=
-       fun u hu v hUV => by
-         subst hu
-         cases v with
-         | false => rfl
-         | true => exact absurd hUV hDiff
-     exact restrictedSplitRefutesClosedCert hSplit (fun w => w = false) hCl
-       ⟨fun _ _ hw => hw, fun _ _ hw => hw⟩⟩
+   fun hBoth => absurd hEq ((fisheryDeadline record lt season).mp hBoth)⟩
 
 /-- **Pullback 3 (`ReservePool` / Attention-Commons Concurrent Drain vs. Serialization):**
 Derives single-agent headroom survival and staggered serial preservation directly through
@@ -174,11 +164,39 @@ theorem brakeReviewPullback {s t : ConstitutionalBrakeState}
      Nat.not_le_of_lt (closedStepReaches hClosed hPath hShort) hRevoke.2.1,
    paramIndepWall hInd hEntails hFail⟩
 
+abbrev atlasStep := Dao.Core.MacroUnit.FramedWeb
+
 universe u v w x y z q
 
+/-- Glued macro-unit theorem expressed over `atlasStep` (`MacroUnit.FramedWeb`) and `Basis.splitAt`. -/
+theorem macroAtlasGlue {Idx : Type u} {MicroS MicroOut : Type z} {JointS : Type v}
+    {MacroOut : Type y} {Act : Type w} {Chan ChanVal : Type x} {Patch : Type u}
+    {Claim : Type v} {AtlasVal : Type w} {V : Type q}
+    (W : atlasStep Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V)
+    (hP1 : Dao.Core.MacroUnit.ExactHorizon W)
+    (hP2 : Dao.Core.MacroUnit.PooledBudget W)
+    (hP3 : Dao.Core.MacroUnit.LocalStepsGlue W)
+    (g : MacroOut → Prop) (s : JointS) :
+    (ViabilityKernel (Dao.Core.MacroUnit.macroProcess W)
+        (fun z => (Dao.Core.MacroUnit.macroFloor W z ∧ g z) ∧
+          Dao.Core.JointKernel.CanStep (Dao.Core.MacroUnit.macroProcess W) z)
+        (W.macroHorizon s) ↔
+      Dao.Core.MacroUnit.AboveFloor W s ∧
+        ViabilityKernel (Dao.Core.MacroUnit.gluedProcess W)
+          (fun x => g (W.macroHorizon x)) s) ∧
+    (splitAt (Dao.Core.MacroUnit.gluedProcess W) W.macroHorizon
+        (fun x => (Dao.Core.MacroUnit.AboveFloor W x ∧ g (W.macroHorizon x)) ∧
+          Dao.Core.JointKernel.CanStep (Dao.Core.MacroUnit.gluedProcess W) x) s ↔
+      Dao.Core.MacroUnit.AboveFloor W s ∧
+        ViabilityKernel (Dao.Core.MacroUnit.gluedProcess W)
+          (fun x => g (W.macroHorizon x)) s) :=
+  ⟨Dao.Core.MacroUnit.webMacroKernelExact W hP1 hP2 hP3 g s,
+   (splitAtIffJointKernel (Dao.Core.MacroUnit.gluedProcess W) W.macroHorizon _ s).trans
+     (Dao.Core.MacroUnit.webMacroBody W hP1 hP2 hP3 g s).2⟩
+
 /-- **Pullback 5 (`MacroUnit` Glued Kernel & Fiber-Closed Body):**
-Pulls back `MacroUnit.webMacroKernelExact` and `webMacroBody` through `Basis.macroAtlasGlue`
-on `W : Basis.atlasStep ...`, adding step- and horizon-fiber closure via `Basis.splitAtSound`. -/
+Pulls back `MacroUnit.webMacroKernelExact` and `webMacroBody` through `macroAtlasGlue`
+on `W : atlasStep ...`, adding step- and horizon-fiber closure via `Basis.splitAtSound`. -/
 theorem macroUnitPullback {Idx : Type u} {MicroS MicroOut : Type z} {JointS : Type v}
     {MacroOut : Type y} {Act : Type w} {Chan ChanVal : Type x} {Patch : Type u}
     {Claim : Type v} {AtlasVal : Type w} {V : Type q}

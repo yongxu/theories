@@ -7,8 +7,9 @@
 
 > **诚实边界声明**：
 > - `rust_formal_refinement_proved = False`（运行时三锁一致；Rust→Lean 形式化精化证明仍敞开）
-> - 人工盲测可读性：`PENDING_REN_BLIND_TRIAL`（待 Ren 盲测；机器核验不冒充人类可读性）
-> - Step-1 `compiler.py` / `verdict_bridge.py` 清理：`COMPLETED_IN_M2`
+> - 人工盲测可读性：`PENDING_REN_BLIND_TRIAL`（M2 卷性质：`ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL` — 仅属缩写查表与语法检查，非真实对齐判断盲测）
+> - Step-1 清理与冻结：`COMPLETED_IN_M2`；`wen/classical/discourse/` 已 `FROZEN`（无 M3 扩展）
+> - M1 范围纠偏：`snow_crab_concurrent_breach` 检验合成 `WireNodeCert` 审计擦除/伪防检查（**非** `Composition.ReservePool` / `BasisPullbacks.snowCrabConcurrentPullback`）；`constitutional_brake` 动作记录仅触发 `W2_YUAN_CANNOT_BE_LI` 规范壁阻断（**非** `BrakeReview.noQuorumAfterInvocation` 法定人数/门槛/到期动力学）
 
 ## 1. 三编码并列对照（波兰前缀 vs 自然构式 vs 零重叠互换）
 

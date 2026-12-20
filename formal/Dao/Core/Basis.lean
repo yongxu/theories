@@ -4,9 +4,7 @@ import Dao.Core.Persistence
 import Dao.Core.Boundaries
 import Dao.Core.FiniteLog
 import Dao.Core.JointKernel
-import Dao.Core.Unit
 import Dao.Core.ScaleUnit
-import Dao.Core.MacroUnit
 
 /-!
 # Zero-Copy Minimal Generating Basis (`Dao.Core.Basis`)
@@ -30,7 +28,7 @@ export Dao.Core.Boundaries (ParamIndep)
 export Dao.Core.ScaleUnit (HorizonAtlas AtlasLocal LocalSection GlobalSection
   PairwiseOverlapAgree twistHolonomyRefutesGlobalSection)
 
-universe u v w x y z q
+universe u v w
 
 -- 2. One-line `abbrev` adapters.
 abbrev fiberRel {S : Type u} {O : Type v} (q : S → O) : S → S → Prop := fun x y => q x = q y
@@ -41,7 +39,6 @@ abbrev splitAt {S : Type u} {A : Type v} {O : Type w}
     (P : Process S A) (q : S → O) (G : S → Prop) : S → Prop :=
   kernelOf (fun a b => stepRel P a b ∨ fiberRel q a b) G
 abbrev detOf {S : Type u} {A : Type v} (f : S → A → S) : Process S A := ⟨fun s a t => t = f s a⟩
-abbrev atlasStep := Dao.Core.MacroUnit.FramedWeb
 
 -- 3. Direct master delegators (`#[]` zero axioms).
 
@@ -116,31 +113,5 @@ theorem paramIndepWall {D : Type u} {V : Type v} {law : D → V → Prop}
     (entails : ∀ d v, law d v → Target v) {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
   Dao.Core.Boundaries.ParamIndep.notEntails ind entails fails
-
-/-- Glued macro-unit theorem expressed over `atlasStep` (`MacroUnit.FramedWeb`) and `splitAt`. -/
-theorem macroAtlasGlue {Idx : Type u} {MicroS MicroOut : Type z} {JointS : Type v}
-    {MacroOut : Type y} {Act : Type w} {Chan ChanVal : Type x} {Patch : Type u}
-    {Claim : Type v} {AtlasVal : Type w} {V : Type q}
-    (W : atlasStep Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V)
-    (hP1 : Dao.Core.MacroUnit.ExactHorizon W)
-    (hP2 : Dao.Core.MacroUnit.PooledBudget W)
-    (hP3 : Dao.Core.MacroUnit.LocalStepsGlue W)
-    (g : MacroOut → Prop) (s : JointS) :
-    (ViabilityKernel (Dao.Core.MacroUnit.macroProcess W)
-        (fun z => (Dao.Core.MacroUnit.macroFloor W z ∧ g z) ∧
-          Dao.Core.JointKernel.CanStep (Dao.Core.MacroUnit.macroProcess W) z)
-        (W.macroHorizon s) ↔
-      Dao.Core.MacroUnit.AboveFloor W s ∧
-        ViabilityKernel (Dao.Core.MacroUnit.gluedProcess W)
-          (fun x => g (W.macroHorizon x)) s) ∧
-    (splitAt (Dao.Core.MacroUnit.gluedProcess W) W.macroHorizon
-        (fun x => (Dao.Core.MacroUnit.AboveFloor W x ∧ g (W.macroHorizon x)) ∧
-          Dao.Core.JointKernel.CanStep (Dao.Core.MacroUnit.gluedProcess W) x) s ↔
-      Dao.Core.MacroUnit.AboveFloor W s ∧
-        ViabilityKernel (Dao.Core.MacroUnit.gluedProcess W)
-          (fun x => g (W.macroHorizon x)) s) :=
-  ⟨Dao.Core.MacroUnit.webMacroKernelExact W hP1 hP2 hP3 g s,
-   (splitAtIffJointKernel (Dao.Core.MacroUnit.gluedProcess W) W.macroHorizon _ s).trans
-     (Dao.Core.MacroUnit.webMacroBody W hP1 hP2 hP3 g s).2⟩
 
 end Dao.Core.Basis
