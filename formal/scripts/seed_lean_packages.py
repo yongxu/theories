@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 
 
 def git(directory, *args):
@@ -45,9 +46,19 @@ def seed(source, dest):
     packages = source / ".lake/packages"
     if not packages.is_dir() or packages.is_symlink() or (source / ".lake").is_symlink():
         return False
-    for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+    for name in ("lean-toolchain", "lake-manifest.json"):
         if (source / name).read_bytes() != (dest / name).read_bytes():
             raise ValueError(f"different {name}")
+    src_lf = (source / "lakefile.toml").read_bytes()
+    dst_lf = (dest / "lakefile.toml").read_bytes()
+    if src_lf != dst_lf:
+        try:
+            src_req = tomllib.loads(src_lf.decode("utf-8")).get("require")
+            dst_req = tomllib.loads(dst_lf.decode("utf-8")).get("require")
+        except (UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
+            raise ValueError("different lakefile.toml") from exc
+        if not src_req or src_req != dst_req:
+            raise ValueError("different lakefile.toml")
     manifest = json.loads((dest / "lake-manifest.json").read_text())
     pins = {p["name"]: p["rev"] for p in manifest["packages"] if p["type"] == "git"}
     if manifest["packagesDir"] != ".lake/packages" or len(pins) != len(manifest["packages"]):

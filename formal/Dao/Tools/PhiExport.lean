@@ -1,7 +1,7 @@
 import Lean
 
 /-!
-# Kernel-Backed Declaration & Binder Exporter (`Dao.Test.PhiExport`)
+# Kernel-Backed Declaration & Binder Exporter (`Dao.Tools.PhiExport`)
 
 CLI tool inspecting elaborated Lean 4 declarations directly from the Lean kernel
 environment (`Environment`, `ConstantInfo`, `Expr`, `collectAxioms`,
@@ -9,11 +9,11 @@ environment (`Environment`, `ConstantInfo`, `Expr`, `collectAxioms`,
 deterministic JSON to stdout.
 
 Usage (from `formal/`):
-  ./lakew env lean --run Dao/Test/PhiExport.lean --module <ModuleName> [--prefix <NsPrefix>] [--decl <Name>] [--pretty]
-  ./lakew env lean --run Dao/Test/PhiExport.lean --file <Path> [--prefix <NsPrefix>] [--decl <Name>] [--pretty]
+  ./lakew env lean --run Dao/Tools/PhiExport.lean --module <ModuleName> [--prefix <NsPrefix>] [--decl <Name>] [--pretty]
+  ./lakew env lean --run Dao/Tools/PhiExport.lean --file <Path> [--prefix <NsPrefix>] [--decl <Name>] [--pretty]
 -/
 
-namespace Dao.Test.PhiExport
+namespace Dao.Tools.PhiExport
 
 open Lean
 
@@ -671,7 +671,7 @@ def runMain (args : List String) : IO UInt32 := do
     IO.println (formatOutput payload cfg.pretty)
     return if ok then 0 else 1
 
-end Dao.Test.PhiExport
+end Dao.Tools.PhiExport
 
 def main (args : List String) : IO UInt32 :=
-  Dao.Test.PhiExport.runMain args
+  Dao.Tools.PhiExport.runMain args

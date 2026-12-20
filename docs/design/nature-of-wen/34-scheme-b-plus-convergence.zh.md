@@ -2,7 +2,7 @@
 
 > **日期：** 2026-12-17  
 > **状态：** **Scheme B+ 工程收敛已落地（聚焦单测实跑通过；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING`，`PhiExport.lean` 内核增强余项诚实留账）**  
-> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean)  
+> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean)  
 > **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
 
 ---
@@ -12,7 +12,7 @@
 在 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
 
 1. **`STOP-2 S2-B` 确定性触发（`TRIGGERED`）：**
-   - 计入 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：
+   - 计入 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：
      - 纯引擎 `R_LOC_engine = 1172/185 (~6.33x)`（`> 3/1`）；
      - 引擎 + 靶标综合 `R_SPEC_combined = 1377/309 = 459/103 (~4.45x)`（`> 3/1`）；
      - 即使将 [`common.py`](exp_b2/common.py)（`438 M_LOC` / `181 rule_units`）对称计入双臂，全量规格倍率仍为 `779/245 (~3.17x) > 3/1`，且主口径 `R_AUDIT` 代数上界跌为 `-34136/19055 (~-1.79x)`，任何非负人工工时均无法拉回 `<= 3x`。
@@ -33,7 +33,7 @@
 ### 1. 零手写规格自动清单（Zero-Manual-Spec Auto-Manifest）
 - **核心类型与函数：** `run_phi_export`、`derive_decl_obligation`、`build_auto_manifest`、`derive_manifest_from_lean`、`AutoDeclObligation`、`AutoObligationManifest`、`AutoPolicy`、`verify_auto_obligation`。
 - **工作方式：**
-  1. 直接调用 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)（`--module` 或 `--file`）或加载磁盘上的 JSON 清单（`AutoObligationManifest.load` 强制校验规范 JSON 体的 `manifestSha256`，篡改即抛错拒收）。
+  1. 直接调用 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)（`--module` 或 `--file`）或加载磁盘上的 JSON 清单（`AutoObligationManifest.load` 强制校验规范 JSON 体的 `manifestSha256`，篡改即抛错拒收）。
   2. 直接从内核 JSON 自动推导每条声明的 `declKind`、`elaborated`、`axioms`、`typeHead`、`isRecursive`、全部绑定器 `FVarId`、`unused_explicit_binders`（显式绑定器既不在 `valueUsedFVars` 也不在 `conclusionUsedFVars`）、`higher_order_binders`（`isHigherOrderArrow`）、`inst_implicit_binders`（`isInstImplicit`）、`branch_obligations`（`And` 分支依赖）及 `structure_fields`，**完全消除逐定理手写 `UseDecl` / `KernelObligsSpec`**。
   3. 既支持定理无关的默认闭世界策略（`AutoPolicy`：`axioms == []`、禁未用显式绑定器、禁未许可高阶箭头/类型类合成/递归），也支持与参考自动清单（`reference_manifest`）逐分支、逐结构体字段自动比对，**无需任何人工规则**即可捕获分支漏绑定与结构体缺字段。
 
@@ -64,7 +64,7 @@
 | 配置 / 组件 | `M_LOC`（有效代码行） | 引擎 `M_SPEC`（规则单元） | 逐靶标/逐定理手动 `UseDecl` 规格税 | 说明 |
 |---|---:|---:|---:|---|
 | **`exp_b2` `D-Ledger` 基线**（[`d_ledger.py`](exp_b2/d_ledger.py)） | `185`（含 `common.py` `623`） | `92`（含 `common.py` `273`） | `217`（三靶标） | 缺域绑定、污名门与治理状态机 |
-| **`exp_b2` `D-Phi`**（[`d_phi.py`](exp_b2/d_phi.py) + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)） | `745 + 427 = 1172`（含 `common.py` `1610`） | `305 + 194 = 499` | **`878`**（`305 + 294 + 279`） | **触发 `STOP-2 S2-B`**（`R_LOC_engine = 1172/185 ~ 6.33x`，`R_SPEC_combined = 459/103 ~ 4.45x`） |
+| **`exp_b2` `D-Phi`**（[`d_phi.py`](exp_b2/d_phi.py) + [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)） | `745 + 427 = 1172`（含 `common.py` `1610`） | `305 + 194 = 499` | **`878`**（`305 + 294 + 279`） | **触发 `STOP-2 S2-B`**（`R_LOC_engine = 1172/185 ~ 6.33x`，`R_SPEC_combined = 459/103 ~ 4.45x`） |
 | **Scheme B+ 统一脊梁**（[`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)） | `1556`（含全部 3 层） | `584`（含全部 3 层） | **`0`（零手写 `UseDecl` / `OpenSlot`）** | 共享一次投入；不随定理数 $N$ 线性增长 |
 | └ 其中：基础原语 + 摘要（L1–120） | `65` | — | `0` | `is_strict_bool/int`、SHA-256 |
 | └ 其中：组件 1 自动清单（L121–588） | `409` | — | **`0`** | 替代手写 `KernelObligsSpec` |
@@ -72,7 +72,7 @@
 | └ 其中：组件 3 `SovereignGovernance`（L1021–1556） | `436` | — | `0` | 完整 18 动作状态机（对应 `SovereignGovernance.lean`） |
 | └ 其中：统一评估器 + 审计卡（L1557–1861） | `269` | — | `0` | `evaluate_d_ledger_plus` + `format_ledger_plus_card` |
 | **Scheme B+ 核心非治理子集**（组件 1 + 2 + 评估器，不含 `SovereignGovernance`） | `1120` | — | **`0`** | 低于原 `common.py + d_phi.py`（`438 + 745 = 1183`）且已包含 `d_ledger` 与 `AutoManifest` |
-| **共享 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)** | `427` | `194` | `0` | 跨全仓复用的单一内核导出器 |
+| **共享 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)** | `427` | `194` | `0` | 跨全仓复用的单一内核导出器 |
 | **单测 [`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)** | `705` | `25` | `0` | 覆盖 `13` 类缺陷 + `7` 治理不变量 + AST 卫生 |
 
 > **关键对比：** 在 `exp_b2` 中，每增加 1 个如 `T-B1..3` 的靶标平均增加 `~101 M_LOC` 与 **`~293` 手写规则单元**（`878/3`）；而在 Scheme B+ 下，增加任意数量的新 Lean 定理或模块时，**逐定理手写 `UseDecl` 增量税均为 `0`**（由 `PhiExport.lean` 自动导出并由 SHA-256 清单锁定），仅保留标准 `DomainSpec` 与 `ReceiptRecord` 运行期输入。
@@ -92,5 +92,5 @@
    - *依仓库验证尺度，全量 `./lakew test`、`run_wen4_all.mjs` 及 `cutover_verify.py --with-lean/--with-cargo` 留待阶段末统一运行。*
 2. **诚实留账与尚未覆盖边界：**
    - **人工工时（`M_AUDIT`）：** 仍维持 **`PENDING_REAL_HUMAN_TIMING`**，未编造任何人工审计小时数。
-   - **[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) 上游未修欠账（依未入库底稿 `34-option-a-plus-astra-audit.zh.md#L133`）：** `branchUsedBinders` 目前仍检查结论类型 `body` 而非 `And.intro` 分支证明项，`computeValueUsedFVars` 尚缺投影消减，`exprHasForallE` 尚不展开 `abbrev`，`exprHasRecRef` 对 `.below`/`.brecOn` 后缀与 `let rec` 仍有限制；`mirror/lean_obligations.py` 忠实消费 `PhiExport.lean` 当前输出并在该边界内工作，不宣称超出内核导出能力之外的检查。
+   - **[`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean) 上游未修欠账（依未入库底稿 `34-option-a-plus-astra-audit.zh.md#L133`）：** `branchUsedBinders` 目前仍检查结论类型 `body` 而非 `And.intro` 分支证明项，`computeValueUsedFVars` 尚缺投影消减，`exprHasForallE` 尚不展开 `abbrev`，`exprHasRecRef` 对 `.below`/`.brecOn` 后缀与 `let rec` 仍有限制；`mirror/lean_obligations.py` 忠实消费 `PhiExport.lean` 当前输出并在该边界内工作，不宣称超出内核导出能力之外的检查。
    - **下游接入留待汇合期：** 本轮按边界未修改 `mirror/mirror_core.py`、`mirror/receipt_adapters.py`、`mirror/wen4_bridge.py` 与 `formal/Dao/`；后续与 `L4`/`L10` 汇合时可直接挂载 `evaluate_d_ledger_plus` 与 `SovereignGovernanceGuard`。

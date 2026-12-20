@@ -26,7 +26,7 @@
 3. **`DomainAnchor` 对无 `obligs_specs` 语义的「自洽调包」尚未根治（`CONFIRMED`）：**  
    - [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L165) 强制要求 `expected_type_digest` 匹配 `compute_type_digest(d_obj)`，能拦截「拿着 A 定理摘要去验 B 定理」的调包（如 `TB1-neg-unrelated-anchor-swap`）；但它无法识别「构造规范时自身就把不相干定理的真实摘要填进去」的语义失配：[`targets.py#L360-L363`](exp_b2/targets.py#L360-L363)（`T-B2` `invariant_w_anchor` 绑 `Eq` 定理）、[`targets.py#L503-L506`](exp_b2/targets.py#L503-L506)（`T-B3` `invariant_w_anchor` 绑 `Iff` 定理）及 `exp_d/runner.py#L454-L470` *(已退役)*（`synthCoverOk : A → A`）均仍自洽通过。
 4. **`exp_d/freeze_cutoff_t.py` 冻结目标过时（`CONFIRMED`）：**  
-   - `exp_d` 已迁移至 `exp_b2/`，但 `exp_d/freeze_cutoff_t.py#L32-L86, #L198-L250` 仍写死 `EXP_B_DIR = NATURE_DIR / "exp_b"` 及 `exp_b/targets.py`，`--dry-run` 清单尚未锁住 `exp_b2/*.py` 与 [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)。
+   - `exp_d` 已迁移至 `exp_b2/`，但 `exp_d/freeze_cutoff_t.py#L32-L86, #L198-L250` 仍写死 `EXP_B_DIR = NATURE_DIR / "exp_b"` 及 `exp_b/targets.py`，`--dry-run` 清单尚未锁住 `exp_b2/*.py` 与 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)。
 5. **`exp_d/schema.py` 裸路径 `HEAD` 排除绕过（`CONFIRMED`）：**  
    - `exp_d/schema.py#L435-L444` 对无前缀裸路径（如 `"formal/Dao/Core/Observation.lean"`）调用 `parse_commit_file_anchor(cref, default_commit=unit.intake_commit)`，令 `sha_part == unit.intake_commit`；而 `#L443` 仅对 `sha_part in ("", "HEAD", commit_T.strip())` 触发 `historical_overlap_head_anchor`，导致 `intake_commit` 下的裸引用绕过 `("HEAD", fp)` 拦截；此外 `#L280-L286` 亦漏列 `T-B1` 新增依赖 `formal/Dao/Core/SerialStream.lean`。
 
@@ -40,7 +40,7 @@
 |---|---|---|
 | [`exp_b/cost_counter.py`](exp_b/cost_counter.py) | `5d82a05e53edd7fa861d9f921f45847ee6a71f9f9d8d0a762ba1f68a84b53bfd` | **冻结逐字节未改** |
 | [`exp_b/d_ledger.py`](exp_b/d_ledger.py) | `fb15320020d8a7183c7c9312e04aa53d97088a7367f3581becc87c116ad0def3` | **冻结逐字节未改** |
-| [`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) | `36e39ff9e818d1e51a8a44d22f31daaa86a6b030c34edbc44bdf3ab7c625509d` | 已硬化并编译 |
+| [`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean) | `36e39ff9e818d1e51a8a44d22f31daaa86a6b030c34edbc44bdf3ab7c625509d` | 已硬化并编译 |
 | [`exp_b2/common.py`](exp_b2/common.py) | `702c15cea825589a65c7db4207ab4e166a5e9e31363f92c955242dbccd83fec1` | 与报告一致 |
 | [`exp_b2/d_ledger.py`](exp_b2/d_ledger.py) | `48724b1c9626e3e6820c01796ed01b289d8765f0bea382aedbce5a4469eaaf72` | 与报告一致 |
 | [`exp_b2/d_phi.py`](exp_b2/d_phi.py) | `7b7844b6b18803547fe79ebae7b2cebb16a968f418ffb98e6b879fe4423376ff` | 与报告一致 |
@@ -65,13 +65,13 @@
 
 | 编号 | 状态 | 独立实测核验结论与精确锚点 |
 |---|---|---|
-| **`P0-01`** | **`PARTIAL`** | **核心闭合：** [`PhiExport.lean#L308-L323, #L446-L473`](../../../formal/Dao/Test/PhiExport.lean#L308-L323) `splitTreeWithProof` 精确拆解 `And.intro` 分支证明 FVar（`proofIndices`、`proofBranchesResolved`），[`reduceExprDeep`](../../../formal/Dao/Test/PhiExport.lean#L267-L294) 消减 beta/zeta/`.proj`/`And.left`（实测 `let p := ⟨x,y⟩; p.1` 正确丢弃 `y`），[`d_phi.py#L221-L237`](exp_b2/d_phi.py#L221-L237) 强制分支索引。**残余边界：** ① [`PhiExport.lean#L402`](../../../formal/Dao/Test/PhiExport.lean#L402) 对结论体只跑 `Meta.zetaReduce` 未跑 `reduceExprDeep`（实测 `(fun _u => True) h` 仍留 `h`）；② `reduceExprDeep` 不消减 `And.casesOn`/`match` 解构；③ 非 `And.intro` 引理构造致 `proofBranchesResolved=false`。 |
+| **`P0-01`** | **`PARTIAL`** | **核心闭合：** [`PhiExport.lean#L308-L323, #L446-L473`](../../../formal/Dao/Tools/PhiExport.lean#L308-L323) `splitTreeWithProof` 精确拆解 `And.intro` 分支证明 FVar（`proofIndices`、`proofBranchesResolved`），[`reduceExprDeep`](../../../formal/Dao/Tools/PhiExport.lean#L267-L294) 消减 beta/zeta/`.proj`/`And.left`（实测 `let p := ⟨x,y⟩; p.1` 正确丢弃 `y`），[`d_phi.py#L221-L237`](exp_b2/d_phi.py#L221-L237) 强制分支索引。**残余边界：** ① [`PhiExport.lean#L402`](../../../formal/Dao/Tools/PhiExport.lean#L402) 对结论体只跑 `Meta.zetaReduce` 未跑 `reduceExprDeep`（实测 `(fun _u => True) h` 仍留 `h`）；② `reduceExprDeep` 不消减 `And.casesOn`/`match` 解构；③ 非 `And.intro` 引理构造致 `proofBranchesResolved=false`。 |
 | **`P0-02`** | **`PARTIAL`** | **核心闭合：** [`common.py#L137-L260`](exp_b2/common.py#L137-L260) 实现 7 元 `SemanticKey` 与去易变 `fvar_id` 判等的 `BindingId`，[`compute_type_digest`](exp_b2/common.py#L85-L117) 纳入 `conclusionPretty` 与 `structureFieldTypes`；[`targets.py`](exp_b2/targets.py#L148-L153) 修正全部真实错绑且本节点现场调用 `PhiExport --module` 验明：`tb1_mig=15` (`mig : StageMigration`)、`tb1_actual_in_d=15` (`hDx₀ : D x₀`)、`tb2_actual_in_d=1` (`hInitCap : instLENat.le p.initStock p.regenCap`)、`tb3_actual_in_d=13` (`hCover : ∀ s, ...`)；[`d_ledger.py#L168-L192`](exp_b2/d_ledger.py#L168-L192) 强拒越界 `binder_index=999`。**残余边界：** 对**未**列入 `spec.lean_targets`/`obligs_specs` 且缺席 `export_bundles` 的额外 `open_slots`/回执，[`d_ledger.py#L274-L301`](exp_b2/d_ledger.py#L274-L301) 与 [`d_phi.py#L355-L373`](exp_b2/d_phi.py#L355-L373) 跳过 Lean 绑定校对（本节点 PoC 实测 `UNBUNDLED_EXTRA_SLOT_999` 双臂均过）；另 `d_phi.py#L345-L351` 漏查 `sk.epoch`。 |
 | **`P0-03`** | **`PARTIAL`** | **核心闭合：** [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L165) 强制 64 位 `expected_type_digest`、拒绝非定理/有公理/递归；[`d_phi.py#L323-L325`](exp_b2/d_phi.py#L323-L325) 拒绝空 `obligs_specs`；[`strict_member`](exp_b2/common.py#L47-L59) 闭合 `1 in (True,)`。**残余边界：** `verify_theorem_anchor` 仅校验 `decl_name` 与调用方自带 `expected_type_digest` 自洽（且设 `source_digest=""`），`T-B2` [`targets.py#L360-L363`](exp_b2/targets.py#L360-L363)、`T-B3` [`#L503-L506`](exp_b2/targets.py#L503-L506) 与 `exp_d/runner.py#L454-L470`（`synthCoverOk : A → A`）仍可自洽绑定 `Eq`/`Iff`/`A→A` 作域锚点；`init_pred_name` 仅检非空。 |
 | **`P0-04`** | **`FIXED`** | [`targets.py#L627-L636`](exp_b2/targets.py#L627-L636) 向双臂传入完全同源的 `receipts`、`handoff_table`、`actual_state`、`eval_data_isolated` 与 `export_bundles`；硬化 `D-Ledger` 真实消费 `actual_state`（[`d_ledger.py#L258-L269, #L385-L396`](exp_b2/d_ledger.py#L258-L269)）并对称拦截 `11` 项负例；`D-Phi` 另捕获 `4` 项 `D-TB2` 域规则、`10` 项 `--file` 证明锥及 `5` 项 `UseDecl` 契约，[`run_exp_b2.py#L202`](exp_b2/run_exp_b2.py#L202) 已诚实分列来源。 |
 | **`P0-05`** | **`FIXED`** | [`26-blueprint-v5-final.zh.md#L146`](26-blueprint-v5-final.zh.md#L146) 与 `SerialStream.lean#L710-L753` 保持完全一致。 |
 | **`P1-01`..`P1-03`** | **`FIXED`** | [`26-blueprint-v5-final.zh.md#L115-L124, #L146`](26-blueprint-v5-final.zh.md#L115-L124) 完好未改。 |
-| **`P1-04`** | **`PARTIAL`** | **核心闭合：** `exprHasForallEMeta`（[`PhiExport.lean#L134-L169`](../../../formal/Dao/Test/PhiExport.lean#L134-L169)）展开 `.reducible`/`abbrev`；`isRecursiveWalk`（[`#L184-L217`](../../../formal/Dao/Test/PhiExport.lean#L184-L217)）捕获 `let rec go` 并消除 `.below` 误报；`computeStructureFieldTypes` 导出字段类型；`inspectionErrors` fail-closed 并以退出码 `1` 返回。**残余边界：** 实测确认非 reducible `def` 类型别名（`CB2`）与独立顶层 `private def helperRec`（`wrapHelper`）仍逃逸；`d_phi.py#L243-L245` 未检查结构体字段级高阶箭头。 |
+| **`P1-04`** | **`PARTIAL`** | **核心闭合：** `exprHasForallEMeta`（[`PhiExport.lean#L134-L169`](../../../formal/Dao/Tools/PhiExport.lean#L134-L169)）展开 `.reducible`/`abbrev`；`isRecursiveWalk`（[`#L184-L217`](../../../formal/Dao/Tools/PhiExport.lean#L184-L217)）捕获 `let rec go` 并消除 `.below` 误报；`computeStructureFieldTypes` 导出字段类型；`inspectionErrors` fail-closed 并以退出码 `1` 返回。**残余边界：** 实测确认非 reducible `def` 类型别名（`CB2`）与独立顶层 `private def helperRec`（`wrapHelper`）仍逃逸；`d_phi.py#L243-L245` 未检查结构体字段级高阶箭头。 |
 | **`P1-05`** | **`FIXED`** | [`targets.py#L343-L355`](exp_b2/targets.py#L343-L355) 补齐 `multiSeasonSustainabilityIff` 全 5 项前提；[`#L480`](exp_b2/targets.py#L480) 设 `requires_handoff=True` 并由 [`d_ledger.py#L239-L255, #L397-L416`](exp_b2/d_ledger.py#L239-L255) 强制互校 `evidence_digest`。 |
 | **`P1-06`** | **`PARTIAL`** | **核心闭合：** [`evaluate_d_phi`](exp_b2/d_phi.py#L315-L320, #L495-L504) 首位调用 `evaluate_d_ledger` 并无条件继承 `Inconsistent` / `Refuted` / `BLOCK`，`slot_ref=""` 驳斥双臂同步拦截（`D-Phi ⊇ D-Ledger` 成立）。**轻微残余：** `withdrawn=True` 仍缺独立裁决签名字段。 |
 | **`P1-07`** | **`PARTIAL`** | **核心闭合：** [`cost_counter.py#L400-L438`](exp_b2/cost_counter.py#L400-L438) 同口径合并引擎与靶标，给出 View A / View B 双视角精确分数与 `R_AUDIT` 上界，[`RESULTS.zh.md#L27`](exp_b2/RESULTS.zh.md#L27) 已修正 `P1-09` 错归勘误，Python 全零正则/零浮点/零裸 `assert`。**残余边界：** ① `M_SPEC` 含 AST `decision_points` 与 Lean 词法正则 `rule_units`；② `targets.py` 全文 `949` 有效行 vs 靶标构建器 `410` 行（且 `_tb*_bindings` 计入 `3` 处 `Phi`-only `cache.decl`）；③ `ceil < 0` 未显式截断；④ `M_AUDIT` 仍为 `PENDING_REAL_HUMAN_TIMING`。 |
@@ -118,15 +118,15 @@
 
 ## 六、Option B vs 瘦身版 Option A+（`ΔΦ`）最终收敛建议
 
-1. **确立 Option B（[`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) + [`common.py`](exp_b2/common.py) + 硬化 [`d_ledger.py`](exp_b2/d_ledger.py)）为正式工程主干（`CONDITIONAL-PASS`）：**  
+1. **确立 Option B（[`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean) + [`common.py`](exp_b2/common.py) + 硬化 [`d_ledger.py`](exp_b2/d_ledger.py)）为正式工程主干（`CONDITIONAL-PASS`）：**  
    - 相较上一轮 `34` 审计中的 `5 FIXED / 8 PARTIAL / 4 OPEN`，Option B 主干已在共享底座完成 `SemanticKey`、真实绑定器索引防越界、`conclusionPretty`/`structureFieldTypes` 全摘要、`HandoffTable` 强制互校与 `actual_state` 消费；当前仅余 **1 项非主靶标收口**（对未入 `spec.lean_targets` 的额外回执也在 `d_ledger.py#L274-L301` 拒绝未知声明）与 `PhiExport.lean#L402` 改用 `reduceExprDeep body`。
 2. **维持瘦身 `ΔΦ`（[`d_phi.py`](exp_b2/d_phi.py)，`450 M_LOC`）为「待审可选插件」（`HOLD`，不直接晋升 `M0`）：**  
    - 本轮砍薄 `40%` 且在 `evaluate_d_phi` 首位强继 `evaluate_d_ledger` 后，已解除上一轮 `P0-04` 与 `P1-06` 阻塞；在晋升或启动 `Exp D` 真实采样前，须完成三项收口：  
      1. 闭合 [`d_phi.py#L355-L373`](exp_b2/d_phi.py#L355-L373) 未入表额外 `open_slots` 跳过核验漏洞与 `sk.epoch` 检查；  
-     2. 为 `DomainAnchor` 增加领域谓词/不变量结论校验（不再仅凭 `expected_type_digest` 自洽放行 `Eq`/`Iff`/`A→A`），并在 [`PhiExport.lean#L402`](../../../formal/Dao/Test/PhiExport.lean#L402) 对结论体启用 `reduceExprDeep`；  
+     2. 为 `DomainAnchor` 增加领域谓词/不变量结论校验（不再仅凭 `expected_type_digest` 自洽放行 `Eq`/`Iff`/`A→A`），并在 [`PhiExport.lean#L402`](../../../formal/Dao/Tools/PhiExport.lean#L402) 对结论体启用 `reduceExprDeep`；  
      3. 实测独立人工工时 [`M_AUDIT`](exp_b/M-AUDIT-KIT.zh.md) 以终判 `STOP-2 S2-B`（若在 View A 或 View B 下 `R_AUDIT > 3` 或 `R_comp > 3`，立即按 [`35-option-b-convergence.zh.md`](35-option-b-convergence.zh.md#L88) 整层卸载 `ΔΦ` 并全面退回纯 Option B `D-Ledger`）。
 3. **解冻 `Exp D` 前瞻采样的最小前置清单：**  
-   - 将 `exp_d/freeze_cutoff_t.py` 锁定目标从 `exp_b/` 切换至 `exp_b2/` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean)；修复 `exp_d/schema.py#L435-L444` 裸路径 `HEAD` 排除绕过并补入 `SerialStream.lean`；随后再锁定 `commit_T`。
+   - 将 `exp_d/freeze_cutoff_t.py` 锁定目标从 `exp_b/` 切换至 `exp_b2/` + [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)；修复 `exp_d/schema.py#L435-L444` 裸路径 `HEAD` 排除绕过并补入 `SerialStream.lean`；随后再锁定 `commit_T`。
 
 ---
 
@@ -134,12 +134,12 @@
 
 保留上述 §一–§六审计原貌不变；在正式合入本地 `main` 前，依据 §六第 1–3 条完成全部 4 项可编码残余收口：
 
-1. **[`PhiExport.lean#L402`](../../../formal/Dao/Test/PhiExport.lean#L402)：** 结论体从 `Meta.zetaReduce body` 切换为 `reduceExprDeep body`（实测 `haveConcl` 正确消去死 beta-redex 中的 `h`，`conclusionPretty="True"`、`conclusionUsedFVars=[]`）。
+1. **[`PhiExport.lean#L402`](../../../formal/Dao/Tools/PhiExport.lean#L402)：** 结论体从 `Meta.zetaReduce body` 切换为 `reduceExprDeep body`（实测 `haveConcl` 正确消去死 beta-redex 中的 `h`，`conclusionPretty="True"`、`conclusionUsedFVars=[]`）。
 2. **`exp_b2` 未入表声明与 `sk.epoch` / `DomainAnchor` 校验：**
    - [`d_ledger.py`](exp_b2/d_ledger.py) 对未列入 `spec.lean_targets` 的额外回执直接返回 `receipt_unregistered_lean_decl` 失败；
    - [`d_phi.py`](exp_b2/d_phi.py) 移除 `export_bundles` 自比回退，对未列入 `obligs_specs` 的槽位返回 `slot_unregistered_lean_decl`，补充 `sk.epoch != ledger_spec.expected_epoch` 校验，并在 [`verify_theorem_anchor`](exp_b2/d_phi.py#L145-L176) 强制非空 `required_conclusion_terms` 逐词核验 `conclusionPretty`（[`targets.py`](exp_b2/targets.py) 已为全部真实靶标补齐 `classOneBackwardCoverTransfersBoxSafe`、`fisheryToBayTrajConservation`、`classifyHandoffObservedInconsistentIff` 的 `KernelObligsSpec` 与全数真实结论关键词；`UNBUNDLED_EXTRA_SLOT_999` 现被双臂同步拦截）。
 3. **`exp_d` 锁定与历史排除加固（后于 2026-12-18 随 `Exp D` 退役移出活跃路径，快照留存于 `refs/salvage/retired-exp-d-20261218`）：**
-   - `exp_d/freeze_cutoff_t.py` 新增锁定 `exp_b2/*.py` + [`PhiExport.lean`](../../../formal/Dao/Test/PhiExport.lean) + `exp_b2/RESULTS.zh.md` + `SerialStream.lean`（同时保留 `exp_b/{cost_counter.py, d_ledger.py}` 冻结校验，`locked_file_count = 43`）；
+   - `exp_d/freeze_cutoff_t.py` 新增锁定 `exp_b2/*.py` + [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean) + `exp_b2/RESULTS.zh.md` + `SerialStream.lean`（同时保留 `exp_b/{cost_counter.py, d_ledger.py}` 冻结校验，`locked_file_count = 43`）；
    - `exp_d/schema.py` 修复 `_normalize_rel_repo_path`（取代 `.lstrip("./")`）、补入 `SerialStream.lean`、支持短/长 git SHA 前缀匹配，并对匹配历史锚点的裸路径一律触发 `historical_overlap_head_anchor`；`exp_d/runner.py` `GateDemo.synthCoverOk` 改用 `AdmittedInit x → AdmittedInit x` 并绑 `required_conclusion_terms=("AdmittedInit",)`；`exp_d/test_exp_d_harness.py` 移除 `lean`/`lakew` 静默跳过。
 4. **最终重跑实测刷新：**
    - View A（`27` §3 共享基座）：`R_LOC = 2483/1786 (~1.39x)`、`R_SPEC = 2713/1304 (~2.08x)`、`two_metrics>3x = False`；View B（最坏单计 `PhiExport`）：`R_LOC = 2483/1162 (~2.13x)`、`R_SPEC = 2713/1011 (~2.68x)`，`S2-A: CLEARED`（`36/36`），`S2-B: NOT_TRIGGERED_YET (PENDING_R_AUDIT)`（`M_AUDIT` 仍待真实人工计时，维持 `HOLD` 不提前解冻）。

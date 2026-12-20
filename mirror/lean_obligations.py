@@ -57,7 +57,7 @@ from mirror.sovereign_governance import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FORMAL_DIR = REPO_ROOT / "formal"
-PHI_EXPORT_REL = Path("Dao/Test/PhiExport.lean")
+PHI_EXPORT_REL = Path("Dao/Tools/PhiExport.lean")
 MANIFEST_SCHEMA_VERSION = "scheme-b-plus/v1"
 
 TAINT_S2, TAINT_S3, TAINT_U, TAINT_EFF = 1, 2, 4, 8
@@ -178,7 +178,7 @@ def run_phi_export(
     formal_dir: Path = FORMAL_DIR,
     timeout_sec: int = 120,
 ) -> dict[str, Any]:
-    """Invoke `formal/Dao/Test/PhiExport.lean` via `./lakew` and parse JSON fail-closed."""
+    """Invoke `formal/Dao/Tools/PhiExport.lean` via `./lakew` and parse JSON fail-closed."""
     cmd = ["./lakew", "env", "lean", "--run", str(PHI_EXPORT_REL), *args]
     try:
         proc = subprocess.run(

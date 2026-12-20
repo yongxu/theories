@@ -2,7 +2,7 @@
 
 > **日期：** 2026-12-18（基于 2026-12-17 双轨收敛基线做 Phase 1 诚实吸收压力测试）  
 > **上游依据：** [`34-option-a-plus-astra-audit.zh.md`](../34-option-a-plus-astra-audit.zh.md)、[`35-option-b-convergence.zh.md`](../35-option-b-convergence.zh.md)、[`27-v01b-stop2-cost-spec.zh.md`](../27-v01b-stop2-cost-spec.zh.md)  
-> **内核导出器：** [`formal/Dao/Test/PhiExport.lean`](../../../../formal/Dao/Test/PhiExport.lean)（`624 M_LOC`、`293 rule_units`，未改动）  
+> **内核导出器：** [`formal/Dao/Test/PhiExport.lean`](../../../../formal/Dao/Tools/PhiExport.lean)（`624 M_LOC`、`293 rule_units`，未改动）  
 > **总体结论（诚实汇报，零换壳）：**
 > 1. **诚实吸收边界成立（`36/36` 用例 + `16/16` `unittest` 全通过，无 `eval_domain_rules` 偷渡）：**
 >    - **Group B（`10` 项 `PhiExport.lean` 内核证明锥检查）** 全部吸收进 `M1`（[`d_ledger.py`](d_ledger.py) 的 `LeanKernelTarget` + `_check_kernel_proof_cone` / `verify_lean_export_target`）；
@@ -26,7 +26,7 @@
 | 组件 | 吸收前 `M_LOC` / `SPEC` | 吸收后 `M_LOC` / `SPEC` | 变化与归属说明 |
 |---|---:|---:|---|
 | [`common.py`](common.py) | `593` / `241` | `593` / `241` | 未改动，双臂共享基础设施 |
-| [`PhiExport.lean`](../../../../formal/Dao/Test/PhiExport.lean) | `624` / `293` | `624` / `293` | 未改动，View A 共享基座 / View B 单计 `D-Phi` |
+| [`PhiExport.lean`](../../../../formal/Dao/Tools/PhiExport.lean) | `624` / `293` | `624` / `293` | 未改动，View A 共享基座 / View B 单计 `D-Phi` |
 | [`d_ledger.py`](d_ledger.py) | `372` / `163` | **`538` / `237`** | `+166 M_LOC` / `+74 units`：吸收 Group B 证明锥 + Group C.1–C.3 |
 | [`d_phi.py`](d_phi.py) | `455` / `246` | **`298` / `119`** | `-157 M_LOC (-34.5%)` / `-127 units (-51.6%)`：纯 `ΔΦ_min` |
 | `T-B1..3` `D-Ledger` 构建器 | `197` / `607` | **`318` / `1022`** | `T-B1: 110/360`, `T-B2: 116/351`, `T-B3: 92/311` |
@@ -71,7 +71,7 @@
 |---|---|---|
 | [`exp_b/cost_counter.py`](../exp_b/cost_counter.py) | `5d82a05e53edd7fa861d9f921f45847ee6a71f9f9d8d0a762ba1f68a84b53bfd` | **冻结未改** |
 | [`exp_b/d_ledger.py`](../exp_b/d_ledger.py) | `fb15320020d8a7183c7c9312e04aa53d97088a7367f3581becc87c116ad0def3` | **冻结未改** |
-| [`formal/Dao/Test/PhiExport.lean`](../../../../formal/Dao/Test/PhiExport.lean) | `2fd57091846441044a4d19958d6c877b0650963aefa67d1de82436df57538dc0` | 内核导出未改 |
+| [`formal/Dao/Test/PhiExport.lean`](../../../../formal/Dao/Tools/PhiExport.lean) | `2fd57091846441044a4d19958d6c877b0650963aefa67d1de82436df57538dc0` | 内核导出未改 |
 | [`common.py`](common.py) | `702c15cea825589a65c7db4207ab4e166a5e9e31363f92c955242dbccd83fec1` | 共享基座未改 |
 | [`d_ledger.py`](d_ledger.py) | `d9454ff8dc6cf5e6dc38147da5248fdec1bd57ec660f5165e3569456218f52e3` | 吸收 Group B + C.1–C.3 |
 | [`d_phi.py`](d_phi.py) | `ffcf3643b0c9074365ad572be7b6dbee21868954c0bb07d543d27b76182809fd` | 纯 `ΔΦ_min` |
