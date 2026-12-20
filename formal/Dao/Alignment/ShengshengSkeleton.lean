@@ -1,10 +1,10 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Handoff
-import Dao.Core.LandedCatch
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Handoff
+import Dao.Core.Models.LandedCatch
+import Dao.Core.Kernel.FiniteLog
 
 set_option genInjectivity false
 
@@ -56,12 +56,12 @@ from `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
 
 namespace Dao.Alignment.ShengshengSkeleton
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Handoff
-open Dao.Core.LandedCatch
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Handoff
+open Dao.Core.Models.LandedCatch
 
 universe u v w x y
 
@@ -799,7 +799,7 @@ end PersistentCompatibility
 
 /-! ### `LandedCatch` Witness: Moored-Boat `F_∞` vs Widening, and `V^obs \ W_R` vs Timely Survey -/
 
-/-- Season-4 `Dao.Core.LandedCatch` plant wrapped as a `BoundarySystem`. -/
+/-- Season-4 `Dao.Core.Models.LandedCatch` plant wrapped as a `BoundarySystem`. -/
 def fisheryBoundarySys : BoundarySystem State Act Unit Unit where
   actorWitness := ()
   bearerWitness := ()
@@ -922,7 +922,7 @@ private theorem plantStepFishingIdleFalse {r n : Nat} {t : State}
   obtain ⟨_, hStep⟩ := h
   cases hStep
 
-/-- **Concrete `Dao.Core.LandedCatch` strictness witness:**
+/-- **Concrete `Dao.Core.Models.LandedCatch` strictness witness:**
 1. Before Haul-1 survey (`fisheryMenuChannel`), `fisheryStartCell`:
    - belongs to `obsViable` (`V^obs`),
    - satisfies opening compatibility (`R ⊆ K_{V^obs}`, i.e. `obsPreserves ... (obsViable ...)`),

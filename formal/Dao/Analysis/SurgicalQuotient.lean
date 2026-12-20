@@ -4,7 +4,7 @@ import Dao.Analysis.QuantitativeLift
 
 namespace Dao.Analysis.SurgicalQuotient
 
-open Dao.Analysis.Probability Dao.Analysis.QuantitativeLift Dao.Core.SurgicalIntervention
+open Dao.Analysis.Probability Dao.Analysis.QuantitativeLift Dao.Core.Structure.SurgicalIntervention
 
 variable {S Q Idx Mech : Type*} {Val : Idx → Type*} [Fintype S] [Fintype Q]
 variable (q : S → Q) (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech)

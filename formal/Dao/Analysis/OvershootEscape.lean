@@ -1,12 +1,12 @@
 import Dao.Analysis.Dynamics
 import Dao.Analysis.GeometricIncrement
-import Dao.Core.StorageEscape
+import Dao.Core.Dissipation.StorageEscape
 
 /-! # 二次目标梯度步的范数球逃逸 -/
 
 namespace Dao.Analysis.OvershootEscape
 
-open Dao.Analysis.Operational Dao.Core.Unfolding Dao.Core.Persistence
+open Dao.Analysis.Operational Dao.Core.Kernel.Unfolding Dao.Core.Kernel.Fixpoint
 
 /-- 二次目标的一步更新将范数乘以 `|η * β - 1|`。该因子大于一时，从任一正范数
 初态出发，每个有限半径都有越界时刻，初态也就落在该球的存续核之外。 -/
@@ -25,7 +25,7 @@ theorem overshootNormBallEscape {d : ℕ} {β η : ℝ} (rate : 1 < |η * β - 1
       simp only [step, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
       ring
     rw [eq, eucNormSmul, abs_sub_comm]
-  obtain ⟨⟨t, _, out⟩, escape⟩ := Dao.Core.StorageEscape.uniformIncrementEscape
+  obtain ⟨⟨t, _, out⟩, escape⟩ := Dao.Core.Dissipation.StorageEscape.uniformIncrementEscape
     (P := detProcess step) realOrderedScale (fun w => eucNorm w ≤ R) eucNorm orbit δ R hδ.le
     (fun _ => Reach.ofStep (a := ()) rfl)
     (fun i _ h => (gain _ h).trans_eq (scale (orbit i)).symm)

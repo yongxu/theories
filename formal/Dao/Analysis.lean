@@ -75,7 +75,7 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   joint trajectory and terminal TV bounds), fiber-peeking counterexample
   (`microAdaptivePolicyBreaksMacroBound`), and computable `F5` rational bridge
   (`ratEpsQuotientAdaptiveCheckSound`).
-- `Dao.Analysis.ProbAdaptiveSync`: Rank-1 quantitative lift of `Dao.Core.AdaptiveSerialSync`
+- `Dao.Analysis.ProbAdaptiveSync`: Rank-1 quantitative lift of `Dao.Core.Communication.AdaptiveSerialSync`
   (`StochPeerChannel`, `evalDialogueDist` with broadcast embedding & TV DPI contraction,
   `(d : ℝ) * ε` depth-bounded `DialogueTree` quotient bounds, quantitative Le Cam overlap wall
   `stochasticOverlapDialogueWall`, stochastic XOR `1/2` vs `1 - η` witness

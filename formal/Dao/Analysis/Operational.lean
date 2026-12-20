@@ -1,10 +1,12 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.StorageEscape
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.OrderedScale
+import Dao.Core.Dissipation.StorageEscape
 import Dao.Analysis.GeometricIncrement
-import Dao.Core.Composition
+import Dao.Core.Dissipation.QuasiMetric
+import Dao.Core.Dissipation.ReservePool
 import Dao.Analysis.AffineEnvelope
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
@@ -27,19 +29,19 @@ import Mathlib.Tactic
 
 Rank-1 analytic substrate over `Dao.Core.*` and `Mathlib` (`0 sorryAx`, standard axioms only):
 1. **Real Ordered Scale (`realOrderedScale`, `realOrderedScaleRightCancellative`,
-   `realOrderedScaleInterchange`):** instantiates `Dao.Core.Persistence.OrderedScale ℝ`
+   `realOrderedScaleInterchange`):** instantiates `Dao.Core.Dissipation.OrderedScale.OrderedScale ℝ`
    with right cancellation, four-term interchange, and `Finset` sum correspondence.
 2. **Base-Norm Spaces & Universal DPI (`BaseNormSpace`, `State`, `PositiveUnitMap`,
    `baseSeminormDpi`):** generating positive cones with nonnegative linear trace functionals,
    intrinsic split base seminorm `baseSeminorm`, normalized distance `baseDist`, convex mixing
    contraction, separation counterexample, Hahn–Banach order-unit duality, simplex `ℓ¹` instance,
-   and universal data processing inequality refining `Dao.Core.Composition.dpiScaleComp`.
+   and universal data processing inequality refining `Dao.Core.Dissipation.QuasiMetric.dpiScaleComp`.
 3. **Willems Dissipativity & Quadratic Small-Gain (`WillemsDissipative`, `CyclicNetwork`,
    `quadraticSmallGain`, `dpiIsZeroSupplyDissipativity`):** real-valued open-system dissipativity
-   embedded into `Dao.Core.Persistence.DiscreteDissipative`, arbitrary finite cyclic networks,
+   embedded into `Dao.Core.Dissipation.OrderedScale.DiscreteDissipative`, arbitrary finite cyclic networks,
    the `2`-component quadratic small-gain theorem with sharp `γ₁ * γ₂ > 1` escape counterexample,
    and equivalence between non-expansive DPI and zero-supply pair dissipativity refining
-   `Dao.Core.Persistence.neutralPairInvariant`.
+   `Dao.Core.Dissipation.OrderedScale.neutralPairInvariant`.
 4. **Finite-Dimensional Euclidean Geometry (`eucDot`, `eucSqNorm`, `eucNorm`,
    `orthogonalProjectionTriangleBound`, `welchFrameLowerBound`):** `Fin d → ℝ` inner product
    isometry with `EuclideanSpace ℝ (Fin d)`, orthogonal projection Pythagoras & triangle bounds,
@@ -49,17 +51,19 @@ Rank-1 analytic substrate over `Dao.Core.*` and `Mathlib` (`0 sorryAx`, standard
 namespace Dao.Analysis.Operational
 
 open scoped BigOperators RealInnerProductSpace
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Dissipation.QuasiMetric
+open Dao.Core.Dissipation.ReservePool
 
 universe q u v w z
 
 /-! ## 1. Real Ordered Scale & Core Scale Bridges -/
 
 /-- Canonical real ordered additive scale (`0`, `+`, `≤`) instantiating `OrderedScale ℝ`. -/
-@[refines Dao.Core.Persistence.OrderedScale]
+@[refines Dao.Core.Dissipation.OrderedScale.OrderedScale]
 def realOrderedScale : OrderedScale ℝ where
   zero := 0
   add := (· + ·)
@@ -449,7 +453,7 @@ def PositiveUnitMap.applyState {V₁ : Type u} {V₂ : Type v}
 
 /-- **Universal Base-Seminorm Data Processing Inequality (P2 construction):**
 every positive trace-preserving linear map is non-expansive in the intrinsic split base seminorm. -/
-@[pillar P2 construction, refines Dao.Core.Composition.dpiScaleComp]
+@[pillar P2 construction, refines Dao.Core.Dissipation.QuasiMetric.dpiScaleComp]
 theorem baseSeminormDpi {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
     {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂}
@@ -722,7 +726,7 @@ def WillemsDissipative.toProcess {X : Type u} {U : Type v} {Y : Type w}
     (C : WillemsDissipative X U Y) (allowed : X → U → Prop) : Process X U :=
   ⟨fun x u x' => allowed x u ∧ C.step x u x'⟩
 
-/-- Embed a `WillemsDissipative` system into `Dao.Core.Persistence.DiscreteDissipative`
+/-- Embed a `WillemsDissipative` system into `Dao.Core.Dissipation.OrderedScale.DiscreteDissipative`
 over `realOrderedScale` with `inRate = supplyRate` and `outRate = 0`. -/
 noncomputable def WillemsDissipative.toKernel {X : Type u} {U : Type v} {Y : Type w}
     (C : WillemsDissipative X U Y) :
@@ -818,7 +822,7 @@ noncomputable def CyclicNetwork.totalStorage {ι : Type q} [Fintype ι]
     (N : CyclicNetwork ι) (x : ∀ i, N.X i) : ℝ :=
   ∑ i : ι, N.weight i * (N.comp i).storage (x i)
 
-/-- Embed a `CyclicNetwork` as a `Dao.Core.Persistence.Network` over `realOrderedScale`. -/
+/-- Embed a `CyclicNetwork` as a `Dao.Core.Dissipation.OrderedScale.Network` over `realOrderedScale`. -/
 noncomputable def CyclicNetwork.toKernel {ι : Type q} [Fintype ι] (N : CyclicNetwork ι) :
     Network ℝ realOrderedScale ι (∀ i, N.X i) (∀ i, N.U i) :=
   Network.ofFamily Finset.univ.toList
@@ -1186,7 +1190,7 @@ theorem smallGainGtOneEscapes
     rw [Nat.mul_succ, iterMapSuccApply, iterMapSuccApply]
     dsimp only [gainLoopStep, energy, factor]
     ring
-  obtain ⟨⟨i, path, out⟩, escape⟩ := Dao.Core.StorageEscape.uniformIncrementEscape
+  obtain ⟨⟨i, path, out⟩, escape⟩ := Dao.Core.Dissipation.StorageEscape.uniformIncrementEscape
     (P := crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) realOrderedScale
     (fun x => energy x ≤ R) energy state δ R hδ.le
     (fun i => by simpa only [state, Nat.mul_succ] using (gainLoopRun γ₁ γ₂ x₀).reach (2 * i) 2)
@@ -1218,7 +1222,7 @@ noncomputable def mapPairSystem {V : Type u} [AddCommGroup V] [Module ℝ V]
 /-- **Data-Processing Inequality as Zero-Supply Dissipativity (P2 construction):**
 every family of positive unit endomorphisms forms a zero-supply `WillemsDissipative` pair system
 whose `ε`-distance sublevels are closed under `neutralPairInvariant`. -/
-@[pillar P2 construction, refines Dao.Core.Persistence.neutralPairInvariant]
+@[pillar P2 construction, refines Dao.Core.Dissipation.OrderedScale.neutralPairInvariant]
 theorem dpiIsZeroSupplyDissipativity {V : Type u} [AddCommGroup V] [Module ℝ V]
     {B : BaseNormSpace V} {U : Type v} (Φ : U → PositiveUnitMap B B) :
     ∃ C : WillemsDissipative (V × V) U Unit,

@@ -1,11 +1,12 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.Observation
-import Dao.Core.FiniteLog
-import Dao.Core.Continuation
-import Dao.Core.Boundaries
-import Dao.Core.Composition
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Continuation
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Dissipation.QuasiMetric
 import Dao.Alignment.TimelyObservation
 
 set_option genInjectivity false
@@ -27,14 +28,15 @@ unlabelled physical residue `m : S → M`, and observable continuation signal `c
 
 namespace Dao.Alignment.DistinctionGenesis
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
-open Dao.Core.Observation
-open Dao.Core.FiniteLog
-open Dao.Core.Continuation
-open Dao.Core.Boundaries
-open Dao.Core.Composition
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Continuation
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.QuasiMetric
 open Dao.Alignment.TimelyObservation
 
 universe u v w x y z
@@ -840,7 +842,7 @@ theorem discoveryCostLawParamIndep : ParamIndep discoveryCostLaw :=
   paramIndepOfDynamics DynamicallyDiscoverable
 
 /-- **Value Boundary (`revisionThresholdNotEntailed`, `独 ⊭`):**
-Instantiates `Dao.Core.Boundaries.ParamIndep.notEntails`:
+Instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`:
 dynamical discoverability of a new distinction at cost `c` (`DynamicallyDiscoverable d`) is
 `ParamIndep` of `RevisionChoice` and therefore CANNOT entail paying cost `c` to revise
 (`ChoseToPayRevision`) rather than accepting failure. -/

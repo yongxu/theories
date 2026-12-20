@@ -1,7 +1,7 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -26,7 +26,7 @@ Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning
    (`tvDist ≤ ρ^n * tvDist₀ → 0`) via `Dao.Analysis.Dynamics.dobrushinContraction` (asymptotic
    TV mixing; finite powers `K^n` may still remain full rank), whereas residual identity skip
    preserves exact initial separation across arbitrary depth.
-2. **`singleLayerBigramWall`** (`@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+2. **`singleLayerBigramWall`** (`@[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
    Any **position-blind** softmax readout (`singleLayerPosBlindOut`) maps permutation-equivalent
    contexts `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, inducing
    `FiberSplit` on contextual bigram continuation and refuting every position-blind closed
@@ -54,8 +54,8 @@ namespace Dao.Learning.AttentionAndICL
 
 open scoped BigOperators Topology
 open Classical
-open Dao.Core.Observation
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
@@ -782,18 +782,18 @@ def bigramCtx2 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
   ![c, b, a, b]
 
 /-- **Position-Blind Softmax Permutation Obstruction (`singleLayerBigramWall`, P3 obstruction):**
-refines `Dao.Core.Observation.agreeRefutesClosedCert`:
+refines `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`:
 For any vocabulary size `V ≥ 3`, distinct tokens `a ≠ c`, query `b`, and ANY position-blind
 softmax parameters `(Q, K, Val)` of ANY embedding dimensions `d, d_v`:
 1. `singleLayerPosBlindOut Q K Val (bigramCtx1 a b c) b =
     singleLayerPosBlindOut Q K Val (bigramCtx2 a b c) b` (via `Equiv.swap 0 2`).
 2. `FiberSplit` holds on the bigram successor predicate `ctx ↦ (ctx 2 = c)`.
-3. Every position-blind closed certificate (`Dao.Core.Observation.agreeRefutesClosedCert`) and
+3. Every position-blind closed certificate (`Dao.Core.Kernel.Observation.agreeRefutesClosedCert`) and
    decoder (`fiberSplitRefutesReadsOff`) is refuted, while `twoLayerInductionCopyHead` (which uses
    positional shift `prevTokenShiftLogits`) separates the two contexts (`CE → 0`).
 *Scope note:* the obstruction stems from the absence of positional information in
 `singleLayerPosBlindOut` (permutation invariance), not from having only one layer per se. -/
-@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem singleLayerBigramWall {V d d_v : ℕ} (hV : 3 ≤ V) (a b c : Fin V)
     (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
     (Q K : Fin V → Fin d → ℝ) (Val : Fin V → Fin d_v → ℝ) :
@@ -967,7 +967,7 @@ theorem linearAttentionEqOneStepGd {M d : ℕ} (x : Fin M → Fin d → ℝ) (y 
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Attention Prefix Never Certifies (`finiteAttentionPrefixNeverCertifies`, `验 ⊭`):**
-1-line `Dao.Core.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
+1-line `Dao.Core.Kernel.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
 theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
     let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
     let alwaysValid : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 1
@@ -978,14 +978,14 @@ theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
   intro prefixObs alwaysValid seqBad refutes hSound
   have hAgree : prefixObs (fun _ => 1) = prefixObs seqBad :=
     funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
-  exact ⟨Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
+  exact ⟨Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
       (D := fun _ => True) (Safe := alwaysValid) (T := N) trivial (fun _ => rfl) hAgree
       refutes fun seq _ hs => hSound seq hs,
     fun h => by have := h (N + 1); simp [seqBad] at this⟩
 
 /-- **Attention-Head Equivalence Fails to Entail Counterfactual Orientation
 (`attentionNotEntailsOrientation`, `独 ⊭`):**
-Directly via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
+Directly via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
 theorem attentionNotEntailsOrientation :
     ¬ (∀ (attnEq : Bool) (oriented : Bool), attnEq = true → oriented = true) :=
   ParamIndep.cannotEntail

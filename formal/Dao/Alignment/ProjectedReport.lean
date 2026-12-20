@@ -1,4 +1,4 @@
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 import Dao.Analysis.Operational
 
 /-!
@@ -18,7 +18,7 @@ ball has a closed form, even allowing nonlinear decoders.
 
 namespace Dao.Alignment.ProjectedReport
 
-open Dao.Core.Observation Dao.Analysis.Operational
+open Dao.Core.Kernel.Observation Dao.Analysis.Operational
 
 variable {V : Type*} {G : WriteGraph V} {W : V → Prop} {a : V}
 

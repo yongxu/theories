@@ -1,9 +1,10 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Boundaries
-import Dao.Core.Openness
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Dissipation.ReservePool
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.Openness
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.ActionValue
@@ -20,7 +21,7 @@ import Mathlib.Tactic
 Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
 
 1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
-   refining `Dao.Core.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
+   refining `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
    mother lemma (`privateMonitoringOpensEndogenousDimension`, conditional on a decidable
    `IsCollusiveDist` probe over all of `FinDist (Bool × Bool)`, which stays `unmapped_yet`
    constructively; `monitoredRegimeGenesisWitness`, unconditional on the two-regime family):
@@ -44,11 +45,12 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
 
 namespace Dao.Alignment.CoGovernance
 
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Dissipation.ReservePool
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Probability
 open Dao.Analysis.Synthesis
 open Dao.Alignment.CoAlignment
@@ -88,14 +90,14 @@ def IsCollusiveDist (μ : FinDist (Bool × Bool)) : Prop :=
   μ.w (false, false) + μ.w (true, true) = 1
 
 /-- **Private-Monitoring Fiber-Split Wall (`privateMonitoringFiberSplitWall`, P1 obstruction,
-refines `Dao.Core.Observation.agreeRefutesClosedCert`):**
+refines `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`):**
 1. Public single-channel projection collapses `honestJointDist` and `collusiveJointDist` onto the
    exact same public marginal (`tvDist = 0`), while the full joint distributions are completely
    disjoint (`tvDist = 1`);
 2. Consequently, public coarsening creates a `FiberSplit` on `IsCollusiveDist`, refuting every
-   public-closed collusion certificate via `Dao.Core.Observation.agreeRefutesClosedCert`;
+   public-closed collusion certificate via `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`;
 3. Restoring a private correlation probe separates the two laws with `tvDist = 1`. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem privateMonitoringFiberSplitWall :
     let pubAgree : FinDist (Bool × Bool) → FinDist (Bool × Bool) → Prop :=
       fun μ₁ μ₂ => pushMap publicMarginalProj μ₁ = pushMap publicMarginalProj μ₂
@@ -145,30 +147,30 @@ theorem privateMonitoringFiberSplitWall :
 
 /-- Public-coarsening stage on monitored joint laws: state = joint law, observation = public
 marginal `pushMap publicMarginalProj`, live = `IsCollusiveDist`. -/
-noncomputable def privateMonitoringStage : Dao.Core.Openness.OntologyStage.{0} :=
-  Dao.Core.Openness.obsLiveStage (pushMap publicMarginalProj) IsCollusiveDist
+noncomputable def privateMonitoringStage : Dao.Core.Kernel.Openness.OntologyStage.{0} :=
+  Dao.Core.Kernel.Openness.obsLiveStage (pushMap publicMarginalProj) IsCollusiveDist
 
 /-- The `DynamicFiberSplit` carried by `privateMonitoringFiberSplitWall`, built through
-`Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness` from the wall's triple
+`Dao.Core.Kernel.Openness.DynamicFiberSplit.ofAgreeWitness` from the wall's triple
 (`collusiveJointDist` and `honestJointDist` share the public marginal and split `IsCollusiveDist`).
 The decidable probe over all of `FinDist (Bool × Bool)` is a hypothesis: `IsCollusiveDist` is a real
 equation, and no constructive decision procedure for it is available (`unmapped_yet`). -/
 noncomputable def privateMonitoringSplit (probe : FinDist (Bool × Bool) → Bool)
     (probeSound : ∀ μ, probe μ = true ↔ IsCollusiveDist μ) :
-    Dao.Core.Openness.DynamicFiberSplit privateMonitoringStage :=
-  Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness (O := privateMonitoringStage) PUnit.unit
+    Dao.Core.Kernel.Openness.DynamicFiberSplit privateMonitoringStage :=
+  Dao.Core.Kernel.Openness.DynamicFiberSplit.ofAgreeWitness (O := privateMonitoringStage) PUnit.unit
     probe probeSound (a := collusiveJointDist) (b := honestJointDist)
     privateMonitoringFiberSplitWall.1.symm
     privateMonitoringFiberSplitWall.2.2.2.2.2.1
     privateMonitoringFiberSplitWall.2.2.2.2.1
 
-open Dao.Core.Openness in
+open Dao.Core.Kernel.Openness in
 /-- **Private Monitoring Opens an Endogenous Dimension (`privateMonitoringOpensEndogenousDimension`,
-P1 ⇄ P4, refines `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`):** given any decidable probe
+P1 ⇄ P4, refines `Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness`):** given any decidable probe
 sound for `IsCollusiveDist`, endogenous genesis on the public-coarsening stage breaks
 `SealingConstraint` and separates `collusiveJointDist` from `honestJointDist` — the private
 relational probe *is* the opened monitoring dimension. -/
-@[pillar P4 construction, refines Dao.Core.Openness.endogenousGenesisOfAgreeWitness]
+@[pillar P4 construction, refines Dao.Core.Kernel.Openness.endogenousGenesisOfAgreeWitness]
 theorem privateMonitoringOpensEndogenousDimension (probe : FinDist (Bool × Bool) → Bool)
     (probeSound : ∀ μ, probe μ = true ↔ IsCollusiveDist μ) :
     ¬ SealingConstraint
@@ -188,8 +190,8 @@ noncomputable def monitoredRegimeLaw : Bool → FinDist (Bool × Bool)
   | false => honestJointDist
 
 /-- Public-coarsening stage on the two-regime family. -/
-noncomputable def monitoredRegimeStage : Dao.Core.Openness.OntologyStage.{0} :=
-  Dao.Core.Openness.obsLiveStage (fun r => pushMap publicMarginalProj (monitoredRegimeLaw r))
+noncomputable def monitoredRegimeStage : Dao.Core.Kernel.Openness.OntologyStage.{0} :=
+  Dao.Core.Kernel.Openness.obsLiveStage (fun r => pushMap publicMarginalProj (monitoredRegimeLaw r))
     (fun r => IsCollusiveDist (monitoredRegimeLaw r))
 
 /-- On the two-regime family the regime index is a constructive (`Bool`-valued) probe sound for
@@ -202,14 +204,14 @@ theorem monitoredRegimeProbeSound :
 
 /-- Unconditional `DynamicFiberSplit` on the two-regime family (probe = regime index). -/
 noncomputable def monitoredRegimeSplit :
-    Dao.Core.Openness.DynamicFiberSplit monitoredRegimeStage :=
-  Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness (O := monitoredRegimeStage) PUnit.unit
+    Dao.Core.Kernel.Openness.DynamicFiberSplit monitoredRegimeStage :=
+  Dao.Core.Kernel.Openness.DynamicFiberSplit.ofAgreeWitness (O := monitoredRegimeStage) PUnit.unit
     (fun r => r) monitoredRegimeProbeSound (a := true) (b := false)
     privateMonitoringFiberSplitWall.1.symm
     privateMonitoringFiberSplitWall.2.2.2.2.2.1
     privateMonitoringFiberSplitWall.2.2.2.2.1
 
-open Dao.Core.Openness in
+open Dao.Core.Kernel.Openness in
 /-- **Monitored-Regime Genesis Witness (`monitoredRegimeGenesisWitness`):** with no probe
 hypothesis, endogenous genesis on the two-regime public-coarsening stage breaks `SealingConstraint`
 and separates the collusive regime from the honest one. -/
@@ -997,7 +999,7 @@ end Punishment
 
 section ClassicalDynamicRect
 
-open Dao.Core.Handoff (Range)
+open Dao.Core.Kernel.Handoff (Range)
 open Dao.Alignment.DecentralizedPersistence
 
 /-- Explicit `Classical.choice` selector instantiating `DecentralizedPersistence.ChoiceSelector`

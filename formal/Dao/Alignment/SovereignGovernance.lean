@@ -1,5 +1,5 @@
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
 import Dao.Alignment.BrakeReview
 import Dao.Alignment.ShengshengSkeleton
 
@@ -65,8 +65,8 @@ and external clock fairness (`②-c`):
 
 namespace Dao.Alignment.SovereignGovernance
 
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
 open Dao.Alignment.ShengshengSkeleton
 
 /-! ## 1. State Model & Pure Boolean Predicates (Zero `.injEq` / `propext`) -/
@@ -4747,5 +4747,4 @@ theorem amendObligationAppendOnly (s : V5FullState)
     exact memAppendLeft (markAmendedOblPreservesUnchanged hKeep hMem)
   · intro o hMem hId hNone
     exact memAppendLeft (markAmendedOblMarksTarget hId hNone hMem)
-
 

@@ -1,4 +1,4 @@
-import Dao.Core.AdaptiveSerialSync
+import Dao.Core.Communication.AdaptiveSerialSync
 import Dao.Analysis.Probability
 import Dao.Analysis.QuantitativeLift
 import Dao.Analysis.RationalStochasticSlice
@@ -9,7 +9,7 @@ import Mathlib.Tactic
 /-!
 # Probabilistic Adaptive Multi-Turn Dialogue Sync (`Dao.Analysis.ProbAdaptiveSync`)
 
-Rank-1 quantitative lift of `Dao.Core.AdaptiveSerialSync` into finite Markov distributions and
+Rank-1 quantitative lift of `Dao.Core.Communication.AdaptiveSerialSync` into finite Markov distributions and
 kernels (`0 sorryAx`, standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only,
 domain-free):
 
@@ -37,7 +37,7 @@ domain-free):
    no single-step interactive response can separate report-mediated outcome probabilities by more
    than `δ` (collapsing to `0` at `δ = 0`), and incompatible regimes cannot achieve average
    single-step interactive target probability above `(1 + δ) / 2` (collapsing to `1 / 2` at
-   `δ = 0`), quantitatively lifting `Dao.Core.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync`.
+   `δ = 0`), quantitatively lifting `Dao.Core.Communication.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync`.
 5. **Stochastic XOR Witness (`stochXorPeer`, `probAdaptiveBeatsBroadcastWitness`):**
    Constructive two-regime stochastic XOR peer with report flip error `η` (`0 ≤ η ∧ η ≤ 1 / 2`)
    proving every fixed broadcast sequence yields terminal target probability `1 / 2`, whereas the
@@ -59,7 +59,7 @@ namespace Dao.Analysis.ProbAdaptiveSync
 
 open scoped BigOperators
 open Classical
-open Dao.Core.AdaptiveSerialSync
+open Dao.Core.Communication.AdaptiveSerialSync
 open Dao.Analysis.Probability
 open Dao.Analysis.QuantitativeLift
 open Dao.Analysis.RationalStochasticSlice
@@ -597,7 +597,7 @@ private theorem eventProbEvalTwoStep {S W O : Type*} [Fintype S] [Fintype O]
 
 /-- **Quantitative Overlap Wall (`stochasticOverlapDialogueWall`, P1 obstruction):**
 Quantitative Le Cam / total-variation separation ceiling lifting
-`Dao.Core.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync`. Given two initial state
+`Dao.Core.Communication.AdaptiveSerialSync.overlappingReportBlocksAdaptiveSync`. Given two initial state
 distributions `μ₀, μ₁` and probe action `w : W` with report-marginal distance
 `δ = tvDist (reportMargin ch w μ₀) (reportMargin ch w μ₁)`:
 1. For any report-driven response kernel `resp : FinKernel O Z` and target predicate `ok : Z → Prop`,

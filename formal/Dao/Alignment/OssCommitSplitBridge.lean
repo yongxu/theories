@@ -1,4 +1,4 @@
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.FiniteLog
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -27,7 +27,7 @@ set_option backward.match.sparseCases false
 > a formally verified arithmetic/table witness over a **quarantined** dataset rather than
 > established external-world evidence for `L5 II-B`.
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.FiniteLog` ONLY, `core-isolated`,
+Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.FiniteLog` ONLY, `core-isolated`,
 `set_option genInjectivity false`, zero `.injEq` `propext`) formalization of the **observed
 `SZZ-strict` (`szz_deleted_or_modified`)** Python OSS commit rows verified by
 `empirical/agents/l5-oss-commit-split-v2/verify_l5_oss_v2.py`.
@@ -43,7 +43,7 @@ Across the `27` public Python GHSA commit pairs (`54` commits, `27` unique repos
   `l5_oss_v2_report.json` and excluded from `szzStrictCommits` below so contextual `git blame`
   artifacts are never conflated with direct vulnerability introduction.
 
-## Findings Instantiated in `Dao.Core.FiniteLog`
+## Findings Instantiated in `Dao.Core.Kernel.FiniteLog`
 
 1. **`W0` (CI + diff size band + commit kind):** `PrefixSplit` holds (`9` within-stratum split
    pairs, including a same-repo split in `OSS-PAIR-04` `amiable-dev/llm-council`), so every sound
@@ -64,7 +64,7 @@ enforced field-for-field by `empirical/agents/l5-oss-commit-split-v2/verify_l5_o
 
 namespace Dao.Alignment.OssCommitSplitBridge
 
-open Dao.Core.FiniteLog
+open Dao.Core.Kernel.FiniteLog
 
 /-! ## 1. Pure zero-axiom helpers -/
 
@@ -156,7 +156,7 @@ private def obsW2Harm : OSSObs → Bool
   | .w2 h => h
   | _ => false
 
-/-- Observation map `prefixOf` feeding `Dao.Core.FiniteLog`. -/
+/-- Observation map `prefixOf` feeding `Dao.Core.Kernel.FiniteLog`. -/
 def ossObs : Nat → OSSCommit → OSSObs
   | 0, c => .w0 c.ciGreen c.nonTestPy c.diffBand c.isFixCommit
   | 1, c => .w1 c.ciGreen c.nonTestPy c.diffBand c.isFixCommit

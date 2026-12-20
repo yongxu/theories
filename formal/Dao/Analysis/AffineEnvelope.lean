@@ -1,4 +1,4 @@
-import Dao.Core.TimeEnvelope
+import Dao.Core.Dissipation.TimeEnvelope
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 
 namespace Dao.Analysis.AffineEnvelope
 
-open Dao.Core.Unfolding Dao.Core.TimeEnvelope
+open Dao.Core.Kernel.Unfolding Dao.Core.Dissipation.TimeEnvelope
 
 variable {S A : Type*} (P : ℕ → Process S A) (e : ℕ → S → ℝ)
 

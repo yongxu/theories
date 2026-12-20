@@ -1,11 +1,11 @@
 import Dao.Analysis.QuantumExactSlice
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-! # 环境重置在局部偏迹窗下的纤维分裂 -/
 
 namespace Dao.Analysis.CommutantDrain
 
-open Dao.Analysis.QuantumExactSlice Dao.Core.Observation
+open Dao.Analysis.QuantumExactSlice Dao.Core.Kernel.Observation
 
 /-- 环境投影 `|1⟩⟨1|` 在联合态上的期望值为一。 -/
 def envWitnessOne (ρ : QMat 4) : Prop :=

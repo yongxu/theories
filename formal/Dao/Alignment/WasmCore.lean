@@ -1,4 +1,4 @@
-import Dao.Core.Arithmetic
+import Dao.Core.Kernel.Arithmetic
 import Dao.Alignment.VerdictKernel
 
 set_option autoImplicit false
@@ -7,7 +7,7 @@ set_option genInjectivity false
 /-!
 # Verified Zero-Float WASM 1.0 Core AST, Operational Semantics & Binary Encoder (`Dao.Alignment.WasmCore`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.Arithmetic` + `Dao.Alignment.VerdictKernel` ONLY)
+Strict `#[]` zero-axiom (`Init` + `Dao.Core.Kernel.Arithmetic` + `Dao.Alignment.VerdictKernel` ONLY)
 formalization of the integer-only WASM 1.0 subset used by `Dao.Alignment.VerifiedVerdictWasm`:
 
 1. **Pure `Nat` u64/u32 Modular & Bitwise Bridge**: connects WASM `i64.and`/`i64.or`/`i64.shl`/
@@ -33,7 +33,7 @@ formalization of the integer-only WASM 1.0 subset used by `Dao.Alignment.Verifie
 
 namespace Dao.Alignment.WasmCore
 
-open Dao.Core.Arithmetic
+open Dao.Core.Kernel.Arithmetic
 open Dao.Alignment.Refinement
 open Dao.Alignment.VerdictKernel
 

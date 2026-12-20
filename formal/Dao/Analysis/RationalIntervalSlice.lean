@@ -1,5 +1,5 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 import Dao.Analysis.Probability
 import Dao.Analysis.QuantitativeLift
 import Dao.Analysis.RationalStochasticSlice

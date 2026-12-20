@@ -87,27 +87,10 @@ private def policy : PolicySpec := {
     "Dao.Alignment.UnitFormation"
   ]
   legacyInjEqExempt := #[
-    "Dao.Core.Completion",
-    "Dao.Core.CompoundDynamics",
-    "Dao.Core.Guarantee",
-    "Dao.Core.Handoff",
-    "Dao.Core.LandedCatch",
-    "Dao.Core.MacroUnit",
-    "Dao.Core.SerialStream",
-    "Dao.Core.Witnesses",
     "Dao.Alignment.CompoundingLockIn",
     "Dao.Alignment.MultiSeasonRegen",
     "Dao.Alignment.Refinement",
     "Dao.Learning.RelationalGenesis",
-    "Dao.Core.Arithmetic",
-    "Dao.Core.Composition",
-    "Dao.Core.Openness",
-    "Dao.Core.Persistence",
-    "Dao.Core.SituationOperator",
-    "Dao.Core.SurgicalIntervention",
-    "Dao.Core.Unfolding",
-    "Dao.Core.Unit",
-    "Dao.Core.Observation",
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.TR2SplitBridge"
   ]
@@ -122,23 +105,23 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe, maxAxioms := #[] },
     { name := `Dao.Alignment.ReflectiveAgency.dynamicThreeCutFailureSharpness, maxAxioms := #[] },
     { name := `Dao.Alignment.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect, maxAxioms := #[``Classical.choice] },
-    { name := `Dao.Core.Unfolding.projectionExactIff, maxAxioms := #[] },
-    { name := `Dao.Core.Observation.agreeRefutesClosedCert, maxAxioms := #[] },
-    { name := `Dao.Core.Persistence.gfpFixed, maxAxioms := #[] },
-    { name := `Dao.Core.Persistence.kernelIffGfp, maxAxioms := #[] },
-    { name := `Dao.Core.FiniteLog.splitPassesBad, maxAxioms := #[] },
-    { name := `Dao.Core.FiniteLog.exactRange, maxAxioms := #[] },
-    { name := `Dao.Core.Boundaries.ParamIndep.notEntails, maxAxioms := #[] },
-    { name := `Dao.Core.Boundaries.soundPrefixMonitorPassesBad, maxAxioms := #[] },
-    { name := `Dao.Core.JointKernel.jointKernelIffBestSound, maxAxioms := #[] },
-    { name := `Dao.Core.Unit.Triple.bodyLargest, maxAxioms := #[] },
-    { name := `Dao.Core.Continuation.extensionIff, maxAxioms := #[] },
-    { name := `Dao.Core.Guarantee.transfersIff, maxAxioms := #[] },
-    { name := `Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection, maxAxioms := #[] },
-    { name := `Dao.Core.ScaleUnit.ziComposeEmergesMacroZi, maxAxioms := #[] },
-    { name := `Dao.Core.Openness.gapUnsaid, maxAxioms := #[] },
-    { name := `Dao.Core.Openness.endogenousSigmaGenesis, maxAxioms := #[] },
-    { name := `Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Unfolding.projectionExactIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Observation.agreeRefutesClosedCert, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Fixpoint.gfpFixed, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Fixpoint.kernelIffGfp, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteLog.splitPassesBad, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteLog.exactRange, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.JointKernel.jointKernelIffBestSound, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Unit.Triple.bodyLargest, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Continuation.extensionIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Guarantee.transfersIff, maxAxioms := #[] },
+    { name := `Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection, maxAxioms := #[] },
+    { name := `Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Openness.gapUnsaid, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.Openness.endogenousSigmaGenesis, maxAxioms := #[] },
+    { name := `Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff, maxAxioms := #[] },
     { name := `Dao.Alignment.VerifiedVerdictWasm.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
   ]
 }
@@ -373,6 +356,7 @@ run_cmd do
     return out
   let pillars := collectEntries Dao.Core.Meta.pillarAttr
   let refines := collectEntries Dao.Core.Meta.refinesAttr
+  let analogous := collectEntries Dao.Core.Meta.analogousAttr
   let mut bad : Array String := #[]
 
   -- Pillar checks: P1..P4 non-empty, both roles present, all decls exist
@@ -427,10 +411,19 @@ run_cmd do
       bad := bad.push s!"@[refines] cycle detected reachable from {entry.declName}"
       break
 
+  -- Analogous_to checks: existence and no self-loops (no proof-term dep required)
+  for entry in analogous do
+    unless env.contains entry.declName do
+      bad := bad.push s!"@[analogous_to] source missing: {entry.declName}"
+    unless env.contains entry.targetName do
+      bad := bad.push s!"@[analogous_to] target missing: {entry.targetName}"
+    if entry.declName == entry.targetName then
+      bad := bad.push s!"@[analogous_to] self-loop: {entry.declName}"
+
   unless bad.isEmpty do
     let joined := String.intercalate "\n" bad.toList
     throwError "Pillar/refines validation failed ({bad.size} issue(s)):\n{joined}"
 
-  Lean.logInfo m!"Pillar/refines PASS: {pillars.size} @[pillar], {refines.size} @[refines] (proof_backed={proofBacked}, unbacked_analogy={unbacked})."
+  Lean.logInfo m!"Pillar/refines PASS: {pillars.size} @[pillar], {refines.size} @[refines] (proof_backed={proofBacked}, unbacked_analogy={unbacked}), {analogous.size} @[analogous_to]."
 
 end Dao.Test.Axioms

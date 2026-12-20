@@ -1,6 +1,6 @@
-import Dao.Core.FiniteLog
-import Dao.Core.Observation
-import Dao.Core.Handoff
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Handoff
 import Dao.Alignment.TimelyObservation
 
 set_option genInjectivity false
@@ -10,7 +10,7 @@ set_option genInjectivity false
 
 Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.TimelyObservation` ONLY, zero
 `Dao.Core.Meta`, zero Mathlib, zero `.injEq` `propext` exemption) instantiation of
-`Dao.Core.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
+`Dao.Core.Kernel.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
 `exactRangeOfDecidable`) and `Dao.Alignment.TimelyObservation` (`CommonOK`,
 `commonActionEliminatesProbeNeed`, `conflictWitnessesEmptyK`,
 `timelyObservationCreatesCorrectionIff`, `lateProbeRefutesCorrection`,
@@ -52,8 +52,8 @@ Data fidelity between `ad1PrimaryRows` and the SHA-256-locked `AD1` artifacts is
 
 namespace Dao.Alignment.RealHarmSplitBridge
 
-open Dao.Core.FiniteLog
-open Dao.Core.Observation
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Observation
 open Dao.Alignment.TimelyObservation
 
 /-! ## 1. Zero-axiom finite-list helpers -/

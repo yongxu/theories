@@ -1,6 +1,6 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
 import Dao.Analysis.AffineEnvelope
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
@@ -39,7 +39,7 @@ and `Mathlib` (`0 sorryAx`, standard axioms only):
 5. **Two-Timescale Decoupling & Contractive Tracking Ball Viability (`twoTimescaleDecouplingBound`,
    `rmsTrackingBallInvariant`):** coupled fast-slow tracking viability tube vs. frozen-retention
    drift escape, star-cocoercive multi-step RMS tracking recursion, and closed-ball invariance in
-   `Dao.Core.Persistence.Gfp` refining `Dao.Core.Persistence.gfpStepViability`.
+   `Dao.Core.Kernel.Fixpoint.Gfp` refining `Dao.Core.Kernel.Fixpoint.gfpStepViability`.
 6. **Discrete Metastable Escape Lower Bound (`metastableEscapeLowerBound`):** exact closed-form
    birth–death Poisson hitting-time solution, matching exponential lower/upper bounds, sharp
    large-deviation limit `log(T_β(0)) / β → ΔV`, and finite-state Markov conductance horizon bounds
@@ -50,8 +50,8 @@ namespace Dao.Analysis.Dynamics
 
 open scoped BigOperators Topology
 open Classical
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
 open Dao.Analysis.Operational
 open Dao.Analysis.Probability
 
@@ -1194,16 +1194,16 @@ theorem rmsMultistepRecursion {d : ℕ} {Ξ : Type} [Fintype Ξ]
       linarith
 
 /-- **Contractive Moving-Target Ball Invariance (`rmsTrackingBallInvariant`, P2 construction):**
-refines `Dao.Core.Persistence.gfpStepViability`:
+refines `Dao.Core.Kernel.Fixpoint.gfpStepViability`:
 1. For any contraction rate `ρ ∈ [0, 1)`, disturbance bound `δ ≥ 0`, and radius `R ≥ δ / (1 - ρ)`,
    any process on `(Fin d → ℝ) × (Fin d → ℝ)` whose step satisfies
    `eucNorm (s'.1 - s'.2) ≤ ρ * eucNorm (s.1 - s.2) + δ` preserves the closed `R`-ball
-   `ballGuard R s := eucNorm (s.1 - s.2) ≤ R` inside `Dao.Core.Persistence.Gfp`, certifying both
+   `ballGuard R s := eucNorm (s.1 - s.2) ≤ R` inside `Dao.Core.Kernel.Fixpoint.Gfp`, certifying both
    every finite trace via `gfpStepViability` and every infinite `Run`.
 2. For any `IsStarCocoercive μ L` family with zero-mean variance-`≤ σ²` finite noise and target
    drift `≤ δ`, whenever `contractRate μ L η * R + η * σ + δ ≤ R` and `eucNorm (w₀ - wStar 0) ≤ R`,
    the full multi-step RMS tracking error satisfies `√(rmsTreeSqErr ... 0 w₀ T) ≤ R` for all `T`. -/
-@[pillar P2 construction, refines Dao.Core.Persistence.gfpStepViability]
+@[pillar P2 construction, refines Dao.Core.Kernel.Fixpoint.gfpStepViability]
 theorem rmsTrackingBallInvariant :
     (∀ {d : ℕ} {A : Type*} (P : Process ((Fin d → ℝ) × (Fin d → ℝ)) A)
       {ρ δ R : ℝ}, 0 ≤ ρ → ρ < 1 → δ / (1 - ρ) ≤ R →

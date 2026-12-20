@@ -1,8 +1,8 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -38,17 +38,17 @@ and two-timescale plasticity bounds directly onto `Dao.Core` and `Dao.Analysis`:
    smooth descent regime `0 < η < 2 / L` via `smoothStepDescent`.
 6. `twoTimescaleRetentionTube` (compatibility alias for `Dao.Analysis.Dynamics.twoTimescaleDecouplingBound`):
    fast/slow plasticity tracking vs. frozen-retention drift escape, paired with
-   `finiteResidualPrefixNeverCertifies` (`验 ⊭`, via `Dao.Core.FiniteLog`) and
-   `residualNormNotEntailsOrientation` (`独 ⊭`, via `Dao.Core.Boundaries.ParamIndep`).
+   `finiteResidualPrefixNeverCertifies` (`验 ⊭`, via `Dao.Core.Kernel.FiniteLog`) and
+   `residualNormNotEntailsOrientation` (`独 ⊭`, via `Dao.Core.Kernel.Boundaries.ParamIndep`).
 -/
 
 namespace Dao.Learning.ResidualAndNorm
 
 open scoped BigOperators Topology
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Dynamics
 
@@ -612,15 +612,15 @@ theorem finiteResidualPrefixNeverCertifies (N : ℕ) :
     have hVal : residualPrefixTwin N N = (N : ℝ) + 2 := by simp [residualPrefixTwin]
     rw [hVal, abs_of_pos (by positivity)] at hN
     linarith [Nat.cast_nonneg (α := ℝ) N]
-  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => residualPrefixObs N)
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => residualPrefixObs N)
       (fun _ => True) residualTrajBounded N :=
     ⟨fun _ => (0 : ℝ), residualPrefixTwin N, trivial, trivial, hAgree, hBounded, hUnbounded⟩
   refine ⟨hAgree, hBounded, hUnbounded, ?_, ?_⟩
   · intro refutes hSound
-    exact Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => residualPrefixObs N)
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => residualPrefixObs N)
       (D := fun _ => True) (T := N) trivial hBounded hAgree refutes fun x _ hx => hSound x hx
   · intro cert hClosed ⟨hComp, hSound⟩
-    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
       ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
 /-- Purely dynamical stability law `(η, S) ↦ 0 < η ∧ S < 2 / η`, independent of `v : V`. -/

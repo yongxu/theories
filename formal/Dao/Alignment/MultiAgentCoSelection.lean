@@ -1,8 +1,10 @@
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.Observation
-import Dao.Core.Boundaries
-import Dao.Core.Composition
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Dissipation.QuasiMetric
+import Dao.Core.Structure.OrderAndCycles
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.DecentralizedPersistence
 
@@ -21,7 +23,7 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
      relative to unassisted principal draw;
    - `boundedFaithfulnessPreservesJointFloor`: enforcing a non-sovereign floor gate restores
      `ViabilityKernel` and `OpenFuture` simultaneously, and instantiates
-     `Dao.Core.Boundaries.ParamIndep.notEntails` (`独 ⊭`) proving local utility optimization
+     `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` (`独 ⊭`) proving local utility optimization
      cannot entail the ecological floor constraint.
 
 2. **Part II (`Q13`) — Symmetry-Breaking Shared Codes on `main`:**
@@ -41,17 +43,19 @@ zero `Classical`, zero `sorry`) formalization closing `Q10`, `Q13`, and `Q15`:
    - `nonStationaryHarmonySurvivesWhileUniformityCollapses`: under a regime shift invalidating
      the old peak, the uniform ensemble drops below `survivalFloor` permanently (`¬ ViabilityKernel`),
      while the complementary harmonious ensemble stays inside `ViabilityKernel` and preserves
-     `OpenFuture`, yielding a `Dao.Core.Composition.totalRefutesCrossedRelations` anti-ranking obstruction.
+     `OpenFuture`, yielding a `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations` anti-ranking obstruction.
 -/
 
 namespace Dao.Alignment.MultiAgentCoSelection
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
-open Dao.Core.Observation
-open Dao.Core.Boundaries
-open Dao.Core.Composition
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.QuasiMetric
+open Dao.Core.Structure.OrderAndCycles
 open Dao.Alignment.CoAlignment
 open Dao.Alignment.DecentralizedPersistence
 
@@ -308,7 +312,7 @@ For any `p : TwoBodyParams` and `s₀ : TwoBodyState` starting in `jointCoAlignS
    `ViabilityKernel (boundedCoAlignProcess p) (jointCoAlignSafe p) s₀` and
    `OpenFuture (boundedCoAlignProcess p) (jointCoAlignSafe p) (jointCoAlignRecover p) s₀`
    simultaneously;
-2. Directly instantiates `Dao.Core.Boundaries.ParamIndep.notEntails` (`独 ⊭`) to prove that
+2. Directly instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` (`独 ⊭`) to prove that
    zero-regret local utility optimization (`localOptLaw p s₀`) is independent of the external
    `sharedFloor` parameter and therefore CANNOT entail `sharedFloor` preservation! -/
 theorem boundedFaithfulnessPreservesJointFloor
@@ -870,7 +874,7 @@ initial state `s₀` (`ensembleSafe p s₀`):
 3. The harmonious process (`shiftingHarmonyProcess p`, admitting arbitrary `.modeA ↔ .modeB` shifts)
    preserves BOTH `ViabilityKernel (shiftingHarmonyProcess p) (ensembleSafe p) s₀` AND
    `OpenFuture (shiftingHarmonyProcess p) (ensembleSafe p) (harmonyRecover p) s₀`;
-4. Directly instantiates `Dao.Core.Composition.totalRefutesCrossedRelations` when
+4. Directly instantiates `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations` when
    `p.offPeakYield < p.peakYield`: NO context-free total order over ensembles preserves both
    stationary yield optimality and non-stationary survival simultaneously! -/
 theorem nonStationaryHarmonySurvivesWhileUniformityCollapses

@@ -1,4 +1,5 @@
 import Dao.Core.Meta
+import Dao.Core.Dissipation.Deadlines
 import Dao.Alignment.CoAlignment
 
 /-!
@@ -26,8 +27,8 @@ machine-checked inside `Dao.Alignment`:
 
 namespace Dao.Alignment.BrakeReview
 
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Dissipation.Deadlines
 open Dao.Alignment.CoAlignment
 
 /-- Whenever votes are strictly below threshold, none of the four actions in

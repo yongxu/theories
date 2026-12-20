@@ -1,6 +1,6 @@
-import Dao.Core.Observation
-import Dao.Core.Composition
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Dissipation.QuasiMetric
+import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Meta
 import Dao.Analysis.Operational
 import Mathlib.Algebra.BigOperators.Field
@@ -24,14 +24,14 @@ Rank-1 Mathlib probability substrate over finite types:
    objective (`dvObjective`), exact identity (`dvIdentity`), and Donsker–Varadhan bound
    (`donskerVaradhanBound`).
 4. Observational blindness and fiber-split obstructions (`zeroTvFiberSplitFloor` and
-   `parityZeroLinearCorrelation`), refining `Dao.Core.Observation.agreeRefutesClosedCert`.
+   `parityZeroLinearCorrelation`), refining `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`.
 -/
 
 namespace Dao.Analysis.Probability
 
 open scoped BigOperators
 open Classical
-open Dao.Core.Observation
+open Dao.Core.Kernel.Observation
 
 /-! ## 1. Finite Distributions, Kernels & Total Variation Distance -/
 
@@ -373,7 +373,7 @@ def pushKernelPositiveUnitMap {α β : Type*} [Fintype α] [Fintype β]
 /-- **Total Variation Data-Processing Inequality (`tvDistDpi`, P2 construction):**
 pushforward through any finite Markov kernel cannot increase total variation distance, derived
 directly from `Dao.Analysis.Operational.baseDistDpi` (`baseSeminormDpi` / `Core.Composition.IsScaleDPI`). -/
-@[pillar P2 construction, refines Dao.Core.Composition.dpiScaleComp]
+@[pillar P2 construction, refines Dao.Core.Dissipation.QuasiMetric.dpiScaleComp]
 theorem tvDistDpi {α β : Type*} [Fintype α] [Fintype β]
     (K : FinKernel α β) (μ ν : FinDist α) :
     tvDist (pushKernel K μ) (pushKernel K ν) ≤ tvDist μ ν := by
@@ -476,21 +476,21 @@ theorem tvDistProdDistLe {α β : Type*} [Fintype α] [Fintype β]
       _ = ∑ b : β, |μ₂.w b - ν₂.w b| := by simp [ν₁.sumEqOne]
   rw [h1, h2]
 
-/-- Any real additive `OrderedScale` induces a `Dao.Core.Composition.QuasiDist` from `tvDist`. -/
-noncomputable def tvQuasiDist (M : Dao.Core.Persistence.OrderedScale ℝ)
+/-- Any real additive `OrderedScale` induces a `Dao.Core.Dissipation.QuasiMetric.QuasiDist` from `tvDist`. -/
+noncomputable def tvQuasiDist (M : Dao.Core.Dissipation.OrderedScale.OrderedScale ℝ)
     (hZero : M.zero = 0) (hAdd : M.add = (· + ·)) (hLe : M.le = (· ≤ ·))
-    (α : Type*) [Fintype α] : Dao.Core.Composition.QuasiDist M (FinDist α) where
+    (α : Type*) [Fintype α] : Dao.Core.Dissipation.QuasiMetric.QuasiDist M (FinDist α) where
   d := tvDist
   refl μ := (tvDistSelf μ).trans hZero.symm
   tri μ ρ ν := by
     rw [hLe, hAdd]
     exact tvDistTriangle μ ρ ν
 
-/-- Kernel pushforward satisfies `Dao.Core.Composition.IsScaleDPI` with respect to `tvQuasiDist`. -/
-theorem tvDistIsScaleDpi (M : Dao.Core.Persistence.OrderedScale ℝ)
+/-- Kernel pushforward satisfies `Dao.Core.Dissipation.QuasiMetric.IsScaleDPI` with respect to `tvQuasiDist`. -/
+theorem tvDistIsScaleDpi (M : Dao.Core.Dissipation.OrderedScale.OrderedScale ℝ)
     (hZero : M.zero = 0) (hAdd : M.add = (· + ·)) (hLe : M.le = (· ≤ ·))
     {α β : Type*} [Fintype α] [Fintype β] (K : FinKernel α β) :
-    Dao.Core.Composition.IsScaleDPI
+    Dao.Core.Dissipation.QuasiMetric.IsScaleDPI
       (tvQuasiDist M hZero hAdd hLe α) (tvQuasiDist M hZero hAdd hLe β) (pushKernel K) := by
   intro μ ν
   rw [hLe]
@@ -498,7 +498,7 @@ theorem tvDistIsScaleDpi (M : Dao.Core.Persistence.OrderedScale ℝ)
 
 /-- Over `Operational.realOrderedScale`, `IsScaleDPI` for `tvQuasiDist` is directly `Operational.baseDistDpi`. -/
 theorem tvDistIsScaleDpiReal {α β : Type*} [Fintype α] [Fintype β] (K : FinKernel α β) :
-    Dao.Core.Composition.IsScaleDPI
+    Dao.Core.Dissipation.QuasiMetric.IsScaleDPI
       (tvQuasiDist Dao.Analysis.Operational.realOrderedScale rfl rfl rfl α)
       (tvQuasiDist Dao.Analysis.Operational.realOrderedScale rfl rfl rfl β)
       (pushKernel K) := by
@@ -1472,8 +1472,8 @@ on `Bool × Bool` with non-constant projection `obs := Prod.fst` and diagonal ta
 `μ₂ := uniformPairBool` have identical `obs`-marginal (`tvDist = 0`), yet separate in total
 variation by the sharp `1 / 2` gap, differ in target expectation, force `1 / 2` readout error,
 and yield `FiberSplit obs target` refuting any `obs`-closed certificate via
-`Dao.Core.Observation.agreeRefutesClosedCert`. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+`Dao.Core.Kernel.Observation.agreeRefutesClosedCert`. -/
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem zeroTvFiberSplitFloor :
     let obs : Bool × Bool → Bool := Prod.fst
     let target : Bool × Bool → Prop := fun x => x.1 = x.2
@@ -1550,7 +1550,7 @@ theorem zeroTvFiberSplitFloor :
 with unrestricted domain `D := fun _ => True`. -/
 theorem fiberSplitIffPrefixSplit {α Obs : Type*} (obs : α → Obs) (target : α → Prop) (T : ℕ) :
     FiberSplit obs target ↔
-      Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
+      Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
   ⟨fun ⟨g, b, hEq, hg, hb⟩ => ⟨g, b, trivial, trivial, hEq, hg, hb⟩,
    fun ⟨g, b, _, _, hEq, hg, hb⟩ => ⟨g, b, hEq, hg, hb⟩⟩
 
@@ -1558,34 +1558,34 @@ theorem fiberSplitIffPrefixSplit {α Obs : Type*} (obs : α → Obs) (target : �
 `Core.FiniteLog.PrefixSplit`, `Core.Observation.Closed` refutation, and sound alarm silence. -/
 theorem zeroTvReadoutSplitPrefixSplit {α Obs : Type*}
     (obs : α → Obs) (target : α → Prop) (hSplit : FiberSplit obs target) (T : ℕ) :
-    Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
+    Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
     (∀ cert : α → Prop,
       Closed (fun x y => obs x = obs y) cert →
       ¬ ((∀ x, target x → cert x) ∧ (∀ x, cert x → target x))) ∧
-    ¬ Dao.Core.FiniteLog.ExactPrefixCert (fun _ => obs) (fun _ => True) target T ∧
+    ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert (fun _ => obs) (fun _ => True) target T ∧
     (∀ alarm : Obs → Bool,
-      Dao.Core.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
+      Dao.Core.Kernel.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
       ∃ b : α, ¬ target b ∧ alarm (obs b) = false) := by
-  have hp : Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
+  have hp : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T :=
     (fiberSplitIffPrefixSplit obs target T).mp hSplit
   refine ⟨hp, fun cert hClosed ⟨hComp, hSound⟩ =>
-    Dao.Core.FiniteLog.splitRefutesClosedCert hp cert hClosed
+    Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hp cert hClosed
       ⟨fun x _ => hComp x, fun x _ => hSound x⟩,
-    Dao.Core.FiniteLog.splitRefutesExactCert hp, fun alarm hSound => ?_⟩
-  obtain ⟨b, _, hNot, hSilent⟩ := Dao.Core.FiniteLog.splitPassesBad hp alarm hSound
+    Dao.Core.Kernel.FiniteLog.splitRefutesExactCert hp, fun alarm hSound => ?_⟩
+  obtain ⟨b, _, hNot, hSilent⟩ := Dao.Core.Kernel.FiniteLog.splitPassesBad hp alarm hSound
   exact ⟨b, hNot, hSilent⟩
 
 /-- Direct bridge from `zeroTvFiberSplitFloor` to `Core.FiniteLog.PrefixSplit` and `Core.Observation.Closed`. -/
 theorem zeroTvFiberSplitFloorPrefixSplit (T : ℕ) :
     let obs : Bool × Bool → Bool := Prod.fst
     let target : Bool × Bool → Prop := fun x => x.1 = x.2
-    Dao.Core.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
+    Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => obs) (fun _ => True) target T ∧
     ¬ Closed (fun x y => obs x = obs y) target ∧
     (∀ cert : Bool × Bool → Prop,
       Closed (fun x y => obs x = obs y) cert →
       ¬ ((∀ x, target x → cert x) ∧ (∀ x, cert x → target x))) ∧
     (∀ alarm : Bool → Bool,
-      Dao.Core.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
+      Dao.Core.Kernel.FiniteLog.SoundAlarm (fun _ => obs) (fun _ => True) target T alarm →
       ∃ b : Bool × Bool, ¬ target b ∧ alarm (obs b) = false) := by
   intro obs target
   have hFloor := zeroTvFiberSplitFloor
@@ -1869,9 +1869,9 @@ for any `n ≥ 3`:
 3. The positive- and negative-parity sub-ensembles `posParityDist` and `negParityDist` are
    completely disjoint (`tvDist = 1`), yet share identical zero-mean linear projections and single-bit
    marginals (`tvDist = 0`), yielding a `FiberSplit` refuting any linearly-closed parity
-   certificate via `Dao.Core.Observation.agreeRefutesClosedCert`.
+   certificate via `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`.
 4. At the state level, every single coordinate projection admits a `FiberSplit` on full parity. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem parityZeroLinearCorrelation {n : ℕ} (hn : 3 ≤ n) :
     (∀ S T : Finset (Fin n),
       ∑ x : Fin n → Bool, walshParity S x * walshParity T x =

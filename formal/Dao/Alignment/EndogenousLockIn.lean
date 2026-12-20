@@ -1,7 +1,8 @@
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.FiniteLog
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Boundaries
 import Dao.Alignment.CompoundingLockIn
 
 set_option genInjectivity false
@@ -49,7 +50,7 @@ and finite-prefix monitor blindness:
   `Dao.Alignment.CompoundingLockIn.compoundingTraj` step-for-step with matching `Locked` and
   `endogenousLockHorizon = lockInHorizon`.
 * `winCountMonitorBlindToEndogenousBudget` & `winCountMonitorBlindAtAnyHorizon`: directly
-  instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`, exhibiting two
+  instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`, exhibiting two
   admissible runs of the same `gameProcess p` with identical round-by-round win/loss prefix up to
   `T` (and identical win count up to `T`) — one noise-reversible from symmetric `⟨0, 0⟩` and
   one with hidden initial trial budget past absorption (`ViabilityKernel`) — defeating every
@@ -65,11 +66,12 @@ and finite-prefix monitor blindness:
 
 namespace Dao.Alignment.EndogenousLockIn
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Boundaries
 open Dao.Alignment.CompoundingLockIn
 
 /-! ## 0. Zero-Axiom `Nat` & `Int` Helpers -/
@@ -1613,7 +1615,7 @@ theorem absorbedRunLockedForever (p : TrialGameParams)
   exact ⟨hVK, fun hRev => hRev 0 hLock0⟩
 
 /-- **Finite-Log Blindness to Hidden Endogenous Trial Budget (`winCountMonitorBlindToEndogenousBudget`, `验 ⊭`, P1 obstruction):**
-Directly instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`:
+Directly instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`:
 whenever an admitted class `D` of `gameProcess p` runs contains both `reversibleRun` (starting
 symmetric `⟨0, 0⟩`, noise-reversible) and `absorbedRun` (hidden initial trial budget past
 absorption, permanently in `ViabilityKernel`), at horizon `T` (with `(T + 1) * reward ≤ 2 * noiseBound`

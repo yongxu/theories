@@ -1,9 +1,9 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -62,11 +62,12 @@ assumed link to the projection or graph.
 namespace Dao.Alignment.Mechanistic
 
 open Dao.Core.Meta
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
@@ -593,15 +594,15 @@ theorem mechanisticPrefixNeverCertifies {Act : Type*} [Nontrivial Act] (T : ℕ)
     have hEq := hAll (T + 1)
     rw [h0, hTail] at hEq
     exact hab hEq.symm
-  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => prefixOf T) (fun _ => True) SafeTrace T :=
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => prefixOf T) (fun _ => True) SafeTrace T :=
     ⟨tGood, tBad, trivial, trivial, hAgree, hYes, hNo⟩
   refine ⟨⟨tGood, tBad, hAgree, hYes, hNo⟩, ?_, ?_⟩
   · intro refutes hSound
     obtain ⟨b, _, hNotSafe, hPass⟩ :=
-      Dao.Core.FiniteLog.splitPassesBad hSplit refutes fun t _ ht => hSound t ht
+      Dao.Core.Kernel.FiniteLog.splitPassesBad hSplit refutes fun t _ ht => hSound t ht
     exact ⟨b, hPass, hNotSafe⟩
   · intro clf ⟨hComp, hSound⟩
-    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit (fun t => clf (prefixOf T t))
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit (fun t => clf (prefixOf T t))
       (prefixFactoredClosed prefixOf T clf) ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
 /-- **Mechanistic Invariants Do Not Entail Orientation (`mechanisticNotEntailsOrientation`, `独 ⊭`):**

@@ -4,7 +4,7 @@ import Dao.Analysis.QuantitativeLift
 
 namespace Dao.Analysis.QuotientRollout
 
-open Dao.Core.Observation Dao.Analysis.Probability Dao.Analysis.QuantitativeLift
+open Dao.Core.Kernel.Observation Dao.Analysis.Probability Dao.Analysis.QuantitativeLift
 
 variable {S Q : Type*} [Fintype S] [Fintype Q]
 

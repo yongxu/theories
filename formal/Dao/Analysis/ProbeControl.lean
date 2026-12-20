@@ -1,4 +1,4 @@
-import Dao.Core.ProbeCycle
+import Dao.Core.Communication.ProbeCycle
 import Dao.Analysis.ActionValue
 
 /-!
@@ -14,7 +14,7 @@ Success is equality on the whole line, evaluated before any later update.
 namespace Dao.Analysis.ProbeControl
 
 open Dao.Analysis.Probability Dao.Analysis.ActionValue
-open Dao.Core.ProbeCycle
+open Dao.Core.Communication.ProbeCycle
 open scoped Classical
 
 variable {Y Z : Type*} [Fintype Y] [Fintype Z] {m : ℕ}

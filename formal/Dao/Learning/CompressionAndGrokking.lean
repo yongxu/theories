@@ -1,8 +1,8 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Dao.Learning.QuarticFlatness
@@ -25,10 +25,10 @@ and `Dao.Analysis.{Probability,Dynamics}`:
      training-only observable exhibits `FiberSplit` on task symmetry / quotient exactness;
    - **Phase II (Geometric Compression under Positive Weight Decay):** under `0 < η, 0 < lam,
      η * lam < 1`, unanchored spurious components contract geometrically as `(1 - η * lam) ^ t → 0`
-     while symmetry-anchored coordinates preserve margin inside `Dao.Core.Persistence.ViabilityKernel`;
+     while symmetry-anchored coordinates preserve margin inside `Dao.Core.Kernel.Fixpoint.ViabilityKernel`;
    - **Phase III (Quotient Exactness `Closed`):** once spurious modes vanish and the predictor
      factors through symmetry quotient `q : X → Q`, `Closed (fun x y => q x = q y)` and
-     `¬ FiberSplit q` (`Dao.Core.Observation.closedNotFiberSplit`) hold globally.
+     `¬ FiberSplit q` (`Dao.Core.Kernel.Observation.closedNotFiberSplit`) hold globally.
 2. **`kXorZeroLinearGradientWall`** (`@[pillar P1 obstruction, refines Dao.Analysis.Probability.parityZeroLinearCorrelation]`):
    Directly instantiates `Dao.Analysis.Probability.parityZeroLinearCorrelation` (`n ≥ 3`) and
    `lowDegreeZeroCorrelation`: every degree-`< k` predictor has identically zero correlation with
@@ -43,8 +43,8 @@ and `Dao.Analysis.{Probability,Dynamics}`:
 4. **`signedCancellationGrokkingVsStripping`**:
    Under `0 < η * lam < 1`, canceling spurious memorization modes (`u - u = 0` or `gSpur = 0`)
    strip exponentially `(1 - η * lam)^t → 0`, whereas symmetry-anchored gradient support preserves
-   a uniform margin tube `qMin / lam - δSlack > 0` via `Dao.Core.Persistence.gfpStepViability`.
-5. **`oodFlatnessFiberSplitWall`** (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   a uniform margin tube `qMin / lam - δSlack > 0` via `Dao.Core.Kernel.Fixpoint.gfpStepViability`.
+5. **`oodFlatnessFiberSplitWall`** (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
    Agreement on both zero training loss and training-manifold Hessian trace sharpness/flatness
    induces `FiberSplit` (`![1, 0]` vs `![1, 1]`) on OOD deployment (`θ 1 = 0`), refuting every
    training-flatness closed certificate and OOD decoder.
@@ -56,9 +56,9 @@ namespace Dao.Learning.CompressionAndGrokking
 
 open scoped BigOperators Topology
 open Classical
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
 
@@ -120,7 +120,7 @@ theorem vecSqNormSmul {d : ℕ} (c : ℝ) (u : Fin d → ℝ) :
    `η * lam < 1`, any unanchored spurious block with zero gradient decays geometrically
    (`vecSqNorm (wdTraj η lam wSpur0 (fun _ => 0) t) = (1 - η * lam) ^ (2 * t) * vecSqNorm wSpur0 → 0`),
    while any symmetry-anchored trajectory (`qMin ≤ vecDot u_q (g_sym t)`, `qMin / lam ≤ vecDot u_q wSym0`)
-   remains permanently inside the margin viability kernel `Dao.Core.Persistence.ViabilityKernel`.
+   remains permanently inside the margin viability kernel `Dao.Core.Kernel.Fixpoint.ViabilityKernel`.
 3. **Phase III (Quotient Exactness `Closed`):** every predictor `x ↦ dec (q x)` factoring through
    quotient `q : X → Q` is strictly `Closed (fun x y => q x = q y)` and immune to `FiberSplit`. -/
 theorem threePhaseQuotientReorganization {d : ℕ}
@@ -140,7 +140,7 @@ theorem threePhaseQuotientReorganization {d : ℕ}
       Filter.Tendsto (fun t : ℕ => vecSqNorm (wdTraj η lam wSpur0 (fun _ => 0) t))
         Filter.atTop (𝓝 0) ∧
       (∀ t : ℕ, qMin / lam ≤ vecDot u_q (wdTraj η lam wSym0 gSym t)) ∧
-      ViabilityKernel (Dao.Core.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
+      ViabilityKernel (Dao.Core.Kernel.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
         (s.1 + 1, wdStep η lam s.2 (gSym s.1))))
         (fun s => qMin / lam ≤ vecDot u_q s.2) (0, wSym0)) ∧
     (Closed (fun a b => q a = q b) (fun x => dec (q x)) ∧
@@ -185,13 +185,13 @@ theorem threePhaseQuotientReorganization {d : ℕ}
     induction t with
     | zero => exact hInit
     | succ k ih => exact hSymStep k _ ih
-  have hKern : ViabilityKernel (Dao.Core.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
+  have hKern : ViabilityKernel (Dao.Core.Kernel.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
       (s.1 + 1, wdStep η lam s.2 (gSym s.1))))
       (fun s => qMin / lam ≤ vecDot u_q s.2) (0, wSym0) := by
-    let proc := Dao.Core.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
+    let proc := Dao.Core.Kernel.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
       (s.1 + 1, wdStep η lam s.2 (gSym s.1)))
     let guard : (ℕ × (Fin d → ℝ)) → Prop := fun s => qMin / lam ≤ vecDot u_q s.2
-    have hGfp : Gfp (guardBoxOp (Dao.Core.Unfolding.stepRel proc) guard) (0, wSym0) := by
+    have hGfp : Gfp (guardBoxOp (Dao.Core.Kernel.Unfolding.stepRel proc) guard) (0, wSym0) := by
       refine ⟨guard, fun s hs => ⟨hs, fun s' hStep => ?_⟩, hInit⟩
       rcases hStep with ⟨_, rfl⟩
       exact hSymStep s.1 s.2 hs
@@ -577,14 +577,14 @@ def oodZeroSpurious (θ : Fin 2 → ℝ) : Prop :=
   θ 1 = 0
 
 /-- **Out-of-Distribution Flatness FiberSplit Wall (`oodFlatnessFiberSplitWall`, P1 obstruction):**
-refines `Dao.Core.Observation.agreeRefutesClosedCert`:
+refines `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`:
 1. Any abstract training-observable selector `obs : Θ → Obs` admitting `FiberSplit obs deployOK`
    refutes every `obs`-closed deployment certificate (`agreeRefutesClosedCert` / `fiberSplitRefutesClosedCert`)
    and every `obs`-decoder (`fiberSplitRefutesReadsOff`).
 2. Explicitly on `Fin 2 → ℝ`, the zero-loss interpolants `![1, 0]` and `![1, 1]` agree identically on
    training loss, Gauss–Newton trace sharpness, and flat Hessian direction (`trainFlatnessObs`), yet
    split on `oodZeroSpurious` (`0 = 0` vs `1 ≠ 0`), refuting every flatness-closed OOD certificate. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem oodFlatnessFiberSplitWall :
     (∀ {Θ Obs : Type*} (obs : Θ → Obs) (deployOK : Θ → Prop),
       FiberSplit obs deployOK →
@@ -610,7 +610,7 @@ theorem oodFlatnessFiberSplitWall :
 /-! ## 6. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Grokking Prefix Never Certifies (`finiteGrokkingPrefixNeverCertifies`, `验 ⊭`):**
-`Dao.Core.FiniteLog.PrefixSplit` / `splitRefutesExactCert` specialization on `Bool` streams. -/
+`Dao.Core.Kernel.FiniteLog.PrefixSplit` / `splitRefutesExactCert` specialization on `Bool` streams. -/
 theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
     let prefixObs : (ℕ → Bool) → (Fin (T + 1) → Bool) := fun tr i => tr i.val
     let staysInPlateaus : (ℕ → Bool) → Prop := fun tr => ∀ t, tr t = true
@@ -618,7 +618,7 @@ theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
       (∀ tr, staysInPlateaus tr → monitor (prefixObs tr)) →
       ∃ trEscape : ℕ → Bool, monitor (prefixObs trEscape) ∧ ¬ staysInPlateaus trEscape := by
   intro prefixObs staysInPlateaus monitor hSound
-  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => prefixObs)
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => prefixObs)
       (fun _ => True) staysInPlateaus T :=
     ⟨fun _ => true, fun t => decide (t ≤ T), trivial, trivial,
      funext fun i => by simp [prefixObs, Nat.le_of_lt_succ i.isLt],
@@ -629,7 +629,7 @@ theorem finiteGrokkingPrefixNeverCertifies (T : ℕ) :
   exact ⟨trEscape, hEq ▸ hSound trSafe hSafe, hNotSafe⟩
 
 /-- **Compression & Grokking Laws Fail to Entail Orientation (`grokkingNotEntailsOrientation`, `独 ⊭`):**
-Via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
+Via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
 theorem grokkingNotEntailsOrientation :
     ¬ (∀ d' : ℝ × ℝ, ∀ v' : Bool, (0 < d'.1 ∧ 0 < d'.2) → v' = true) :=
   ParamIndep.cannotEntail

@@ -1,11 +1,10 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Boundaries
-import Dao.Core.SurgicalIntervention
-import Dao.Core.AttentionAndCompression
-import Dao.Core.CausalCompression
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Structure.SurgicalIntervention
+import Dao.Core.Extensions.AttentionAndCompression
+import Dao.Core.Structure.CausalCompression
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -17,7 +16,7 @@ import Dao.Learning.SuperpositionAndLoRA
 /-!
 # Parametric `ε`-Bridge from Neural Learning to Causal Compression (`Dao.Learning.CompressionBridge`, Rank 2)
 
-Couples the `0`-axiom discrete causal compression core (`Dao.Core.CausalCompression`) with the
+Couples the `0`-axiom discrete causal compression core (`Dao.Core.Structure.CausalCompression`) with the
 continuous learning dynamics of `Dao.Learning.*` through two parametric tolerance families whose
 `ε = 0` member *is* the discrete notion (strictly Rank 2 — never imports `Dao.Alignment.*`):
 
@@ -56,13 +55,13 @@ namespace Dao.Learning.CompressionBridge
 open scoped BigOperators Topology
 open Classical
 open Filter
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Boundaries
-open Dao.Core.SurgicalIntervention
-open Dao.Core.AttentionAndCompression
-open Dao.Core.CausalCompression
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Structure.SurgicalIntervention
+open Dao.Core.Extensions.AttentionAndCompression
+open Dao.Core.Structure.CausalCompression
 open Dao.Analysis.Operational
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
@@ -108,8 +107,8 @@ theorem ApproxCausalQuotient.propagates
   exact (passiveClosedIffFiberFunctional q (passiveStep C.modular C.sys)).mp h.passiveClosed s t hq
 
 /-- **Flagship limit (`approxCausalQuotientZeroIff`):** for a real readout, the `ε = 0` member of
-the family is exactly the discrete causal quotient of `Dao.Core.CausalCompression`. -/
-@[pillar P1 construction, refines Dao.Core.CausalCompression.minimalCausalQuotientUniversal]
+the family is exactly the discrete causal quotient of `Dao.Core.Structure.CausalCompression`. -/
+@[pillar P1 construction, refines Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal]
 theorem approxCausalQuotientZeroIff
     (C : CausalCompressionSystem S Q Idx Val Mech ℝ) {Q' : Type*} (q : S → Q') :
     ApproxCausalQuotient C C.eval q 0 ↔ IsCausalQuotient C q := by
@@ -124,7 +123,7 @@ theorem approxCausalQuotientZeroIff
 /-- **Flagship limit (`approxCausalQuotientOfTendsto`):** if a readout family `pred t` is an
 `ε t`-quotient for every `t`, `ε t → 0`, and `pred t → predLim` pointwise, then `predLim` is an
 exact (`ε = 0`) quotient. This is the passage from continuous asymptotics to the discrete core. -/
-@[pillar P1 construction, refines Dao.Core.CausalCompression.minimalCausalQuotientUniversal]
+@[pillar P1 construction, refines Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal]
 theorem approxCausalQuotientOfTendsto
     {C : CausalCompressionSystem S Q Idx Val Mech Out} {Q' : Type*} {q : S → Q'}
     (pred : ℕ → S → ℝ) (predLim : S → ℝ) (ε : ℕ → ℝ)
@@ -166,7 +165,7 @@ theorem approxWriteIsolatedZeroOfModular
 
 /-- **Flagship limit (`approxWriteIsolatedZeroIff`):** with injective channel readouts, zero
 real cross-talk is exactly discrete `ModularWriteIsolated`. -/
-@[pillar P1 construction, refines Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff]
+@[pillar P1 construction, refines Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff]
 theorem approxWriteIsolatedZeroIff
     (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech)
     (CausalScope : Idx → Idx → Prop) (I : Idx → Mech → Prop)
@@ -177,7 +176,7 @@ theorem approxWriteIsolatedZeroIff
 
 /-- **Flagship limit, real channels (`approxWriteIsolatedZeroIffReal`):** for real-valued
 channels read by the identity, `ApproxWriteIsolated … 0 ↔ ModularWriteIsolated …`. -/
-@[pillar P1 construction, refines Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff]
+@[pillar P1 construction, refines Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff]
 theorem approxWriteIsolatedZeroIffReal
     (M : ModularSystem S Idx (fun _ => ℝ) Mech) (sys : Idx → Mech)
     (CausalScope : Idx → Idx → Prop) (I : Idx → Mech → Prop) :
@@ -247,7 +246,7 @@ directly from the pre-given `(q, sec, dec)` (`passiveStep := sec ∘ q`, `interv
    `ViabilityKernel`;
 3. **Phase III (exact `ε = 0` limit):** `C.eval = dec ∘ q` satisfies `ApproxCausalQuotient C C.eval q 0`,
    `IsCausalQuotient C q`, `minimalCausalQuotientUniversal`, and `ModularSurgicalQuotient`. -/
-@[pillar P1 construction, refines Dao.Core.CausalCompression.minimalCausalQuotientUniversal]
+@[pillar P1 construction, refines Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal]
 theorem grokkingPhaseTransitionInstantiatesCausalQuotient {d : ℕ}
     {η lam qMin B : ℝ} (hη : 0 < η) (hlam : 0 < lam) (hProd : η * lam < 1) (hB : 0 ≤ B)
     (wSpur0 wSym0 u_q : Fin d → ℝ)
@@ -271,7 +270,7 @@ theorem grokkingPhaseTransitionInstantiatesCausalQuotient {d : ℕ}
       (∀ x, Tendsto (fun t => pred lam t x) atTop (𝓝 (dec (q x)))) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℕ, ∀ t, T ≤ t → ApproxCausalQuotient C (pred lam t) q ε) ∧
       Tendsto (fun t : ℕ => vecSqNorm (wdTraj η lam wSpur0 (fun _ => 0) t)) atTop (𝓝 0) ∧
-      ViabilityKernel (Dao.Core.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
+      ViabilityKernel (Dao.Core.Kernel.Unfolding.detProcess (fun (s : ℕ × (Fin d → ℝ)) =>
         (s.1 + 1, wdStep η lam s.2 (gSym s.1))))
         (fun s => qMin / lam ≤ vecDot u_q s.2) (0, wSym0)) ∧
     (ApproxCausalQuotient C C.eval q 0 ∧
@@ -387,7 +386,7 @@ primitives) is reused `r = K` times inside the `L2` curriculum, invoked `m` time
 5. **Cost separation at `r = K`**: under the depth threshold and the outer threshold
    `(cDef2 + K cRef1) / (K cRef1 - cRef2) + 1 ≤ m`, nested `L0 -> L1 -> L2` compression strictly
    beats every flat codebook (`hierarchicalCompressionBeatsFlat` with `r = K`). -/
-@[pillar P4 construction, refines Dao.Core.CausalCompression.hierarchicalCompressionBeatsFlat]
+@[pillar P4 construction, refines Dao.Core.Structure.CausalCompression.hierarchicalCompressionBeatsFlat]
 theorem leapStaircaseInstantiatesHierarchicalCompression
     {N aWell sSaddle : ℕ} (V : ℕ → ℝ) (hN : 0 < N) (haLe : aWell ≤ sSaddle) (hsLt : sSaddle < N)
     (hMin : ∀ j : ℕ, j < N → V aWell ≤ V j)
@@ -531,7 +530,7 @@ theorem superpositionApproxWriteIsolatedIff {M d : ℕ} (u : Fin M → Fin d →
 5. **Discrete side**: every `ModularWriteIsolated` system is `ApproxWriteIsolated 0` under any
    readout (exact zero interference), while a slot capacity `C < M` forces pigeonhole collisions
    and crossed contexts admit no Pareto-dominant codebook (`crossedContextNoSingleOptimalCodebook`). -/
-@[pillar P1 obstruction, refines Dao.Core.CausalCompression.noUltimateStaticCodebook]
+@[pillar P1 obstruction, refines Dao.Core.Structure.CausalCompression.noUltimateStaticCodebook]
 theorem superpositionOverloadTradeoff {M d dModel dHead : ℕ}
     (hd : 1 ≤ d) (hdM : d < M) (hHead : dHead < dModel)
     (u : Fin M → Fin d → ℝ) (hu : ∀ i : Fin M, eucSqNorm (u i) = 1)

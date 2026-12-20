@@ -1,6 +1,6 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Observation
-import Dao.Core.DynamicWriteGraph
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Observation
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Alignment.Refinement
 import Dao.Alignment.VerdictKernel
 import Dao.Alignment.WasmCore
@@ -11,9 +11,9 @@ set_option genInjectivity false
 
 namespace Dao.Alignment.VerifiedVerdictWasm
 
-open Dao.Core.Arithmetic
-open Dao.Core.Observation
-open Dao.Core.DynamicWriteGraph
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Observation
+open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Alignment.Refinement
 open Dao.Alignment.VerdictKernel
 open Dao.Alignment.WasmCore

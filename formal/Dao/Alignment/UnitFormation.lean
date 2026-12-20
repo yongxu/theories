@@ -1,14 +1,15 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.FiniteLog
-import Dao.Core.Continuation
-import Dao.Core.Composition
-import Dao.Core.Boundaries
-import Dao.Core.Unit
-import Dao.Core.NumberGenesis
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Continuation
+import Dao.Core.Dissipation.QuasiMetric
+import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.Unit
+import Dao.Core.Number.NumberGenesis
 import Dao.Alignment.TimelyObservation
 import Dao.Alignment.DistinctionGenesis
 
@@ -27,7 +28,7 @@ Rank-3 formalization of Route B:
    interventions (`swapTool`, `swapAgent`, `pauseTick`, `replenishReserve`) derived from the real
    transition functions separate them pairwise. Paired with the step-tagging projection wall
    (`stepTaggingPreservesBlindPolicy`, `openingStepReadoutExpandsControl`) via
-   `Dao.Core.Unfolding.projectedTraceIff`.
+   `Dao.Core.Kernel.Unfolding.projectedTraceIff`.
 2. **§2 Unified `成一 → 失灵 → 破一升维` Closed-Loop Process**: one heterogeneous-item survival
    process carrying `(breeding, juvenile, reserve, deadline, probed, alive)` structure and scalar
    count `totalCount s := s.breeding + s.juvenile`:
@@ -60,7 +61,7 @@ Rank-3 formalization of Route B:
      `¬ sameUnlabeledShape`) that are still `BehEq` under `stockSys`, and connects derived `SameUnit`,
      Phase-1 viability, Phase-2 projected `nonProbeOK` conflict & tree-level certificate obstruction,
      Phase-3 sufficient probe-gated recovery protocol, and Phase-4 unrecoverable barren state in a
-     single `#[]` theorem. (Algebraic/source obstructions live in `Dao.Core.ScaleObstructions` and
+     single `#[]` theorem. (Algebraic/source obstructions live in `Dao.Core.Number.ScaleObstructions` and
      are cross-referenced in the dossier rather than bundled as independent conjuncts.)
 
 ## Honest Scope & `DE-30` Boundary Note
@@ -72,23 +73,25 @@ Rank-3 formalization of Route B:
   observation, resource, and deadline structures. Verifying that an empirical system belongs to the
   declared admissible class, satisfies the specified floors, or uses the right consequence-bearer
   taxonomy remains outside pure deduction.
-- Existing `Dao.Core.Observation` theorems (`Response.sharedIffCommon`, `Response.conflict`,
+- Existing `Dao.Core.Kernel.Observation` theorems (`Response.sharedIffCommon`, `Response.conflict`,
   `agreeRefutesClosedCert`) are reused directly without renaming or redundant aliases.
 -/
 
 namespace Dao.Alignment.UnitFormation
 
-open Dao.Core
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
-open Dao.Core.Continuation
-open Dao.Core.Composition
-open Dao.Core.Boundaries
-open Dao.Core.Unit
-open Dao.Core.JointKernel
+open Dao.Core.Kernel
+open Dao.Core.Number
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Continuation
+open Dao.Core.Dissipation.QuasiMetric
+open Dao.Core.Structure.OrderAndCycles
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Kernel.Unit
+open Dao.Core.Kernel.JointKernel
 open Dao.Alignment.TimelyObservation
 open Dao.Alignment.DistinctionGenesis
 
@@ -1718,7 +1721,7 @@ def stBarren : StockItemState :=
   { mature := .empty, juvenile := treeTwoBase, reserve := 4, deadline := 3, probed := false, alive := true }
 
 /-- **Projection-Level `Stock` Convergence Bridge (`stockUnifiedConvergenceBridge`):**
-Connects `Dao.Core.NumberGenesis` (`Stock TreeTag`, derived `SameUnit`, `stockToNJoin`) into
+Connects `Dao.Core.Number.NumberGenesis` (`Stock TreeTag`, derived `SameUnit`, `stockToNJoin`) into
 `Dao.Alignment.UnitFormation` (Phases 1–4) via the projection `toItemState`:
 1. Under `stockSys`, `LocalOpLaws` derives `SameUnit`; `treeThreeBalanced` and `treeThreeLeft` have
    genuinely distinct *unlabeled* branching shapes (`hasBothBranches` vs `¬ hasBothBranches`,
@@ -1734,7 +1737,7 @@ Connects `Dao.Core.NumberGenesis` (`Stock TreeTag`, derived `SameUnit`, `stockTo
 
 Honest scope note: lifecycle transitions execute in `ItemState` after projection (`toItemState`),
 not as a lifted transition system on `StockItemState`. Algebraic/source obstructions in
-`Dao.Core.ScaleObstructions` are independent results cross-referenced in the dossier rather than
+`Dao.Core.Number.ScaleObstructions` are independent results cross-referenced in the dossier rather than
 bundled here. -/
 theorem stockUnifiedConvergenceBridge :
     -- (1) Derived unitization, genuine unlabeled-shape inequality, & Phase-1 projected viability

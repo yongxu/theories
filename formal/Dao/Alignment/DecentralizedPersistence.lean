@@ -1,6 +1,6 @@
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.Handoff
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Handoff
 import Dao.Alignment.ShengshengSkeleton
 
 set_option genInjectivity false
@@ -55,9 +55,9 @@ coherence (`W_R^decent`) and general dynamic rectangular permission-family closu
 
 namespace Dao.Alignment.DecentralizedPersistence
 
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
-open Dao.Core.Handoff
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Handoff
 open Dao.Alignment.ShengshengSkeleton
 
 universe u v w y z

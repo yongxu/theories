@@ -1,8 +1,8 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Observation
-import Dao.Core.Boundaries
-import Dao.Core.DynamicWriteGraph
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Alignment.Refinement
 import Dao.Alignment.VerdictKernel
 
@@ -45,10 +45,10 @@ Establishes:
 
 namespace Dao.Alignment.ExtractorRefinement
 
-open Dao.Core.Arithmetic
-open Dao.Core.Observation
-open Dao.Core.Boundaries
-open Dao.Core.DynamicWriteGraph
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Alignment.Refinement
 open Dao.Alignment.VerdictKernel
 

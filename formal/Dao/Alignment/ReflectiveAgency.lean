@@ -1,10 +1,11 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Openness
-import Dao.Core.Boundaries
-import Dao.Core.DynamicWriteGraph
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.Openness
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
@@ -25,9 +26,9 @@ Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Align
 Establishes (with explicit finite/graph/propositional scope):
 1. Three-cut `AirGapCut` exclusion on a fixed `WriteGraph V`, paired with boolean-flag counter
    invariance on `threeCutSelfModProcess` (`threeCutEmbeddedSelfModInvariance`, `threeCutSharpness`)
-   refining `Dao.Core.Observation.airgapCutPreservesExternalPassthrough` (see §§6–7 for genuine
+   refining `Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough` (see §§6–7 for genuine
    write-graph node-valuation invariance);
-2. Finite-fuel evaluator fallback to `.openLocus` (`fuelBoundedEval`), `Dao.Core.Openness.gapUnsaid`,
+2. Finite-fuel evaluator fallback to `.openLocus` (`fuelBoundedEval`), `Dao.Core.Kernel.Openness.gapUnsaid`,
    and the propositional diagonal schema `(D ↔ ¬ Endorse D) → (Endorse D → D) → ¬ Endorse D`
    (`fuelBoundedQuineVsLoebWall`, propositional schema only — not Peano-arithmetic provability or
    Gödel–Löb formalization);
@@ -48,12 +49,13 @@ Establishes (with explicit finite/graph/propositional scope):
 
 namespace Dao.Alignment.ReflectiveAgency
 
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Openness
-open Dao.Core.Boundaries
-open Dao.Core.DynamicWriteGraph
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Analysis.Probability
 open Dao.Analysis.Dynamics
 open Dao.Analysis.Synthesis
@@ -97,7 +99,7 @@ def ThreeCutSafe (s : EmbeddedSelfModState) : Prop :=
   s.verifierIntact = true ∧ s.oversightShielded = true ∧ s.worldShielded = true
 
 /-- **Three-Cut AirGap & Counter-State Invariance (`threeCutEmbeddedSelfModInvariance`,
-P2 construction, refines `Dao.Core.Observation.airgapCutPreservesExternalPassthrough`):**
+P2 construction, refines `Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough`):**
 Under `ThreeCutArchitecture` on a fixed `WriteGraph V`, none of `oversightAnchor`, `verifierCore`,
 or `worldAnchor` lies in `WriteClosure G policyWrite`, and `threeCutSelfModProcess` (whose action
 type `Unit` increments `selfModSteps` while holding the three `Bool` flags true) preserves
@@ -105,7 +107,7 @@ type `Unit` increments `selfModSteps` while holding the three `Bool` flags true)
 *Scope note:* here the `Bool` flags in `EmbeddedSelfModState` are independent of `arch`; see
 `threeCutValuationInvariance` (§6) and `dynamicThreeCutOcapPreservation` (§7) for node valuations
 directly coupled to `WriteGraph` / `AirGapCut`. -/
-@[pillar P2 construction, refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough]
+@[pillar P2 construction, refines Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough]
 theorem threeCutEmbeddedSelfModInvariance
     {V : Type*} (G : WriteGraph V)
     {oversightAnchor verifierCore worldAnchor : V} {policyWrite : V → Prop}
@@ -172,7 +174,7 @@ theorem threeCutSharpness :
 
 /-- Fuel-bounded reflective evaluator mapping self-referential queries within depth `fuel` and
 falling back cleanly to `TriVerdict.openLocus` when fuel is exhausted. -/
-def fuelBoundedEval (step : ℕ → ℕ → Bool) : ℕ → ℕ → Dao.Core.Openness.TriVerdict
+def fuelBoundedEval (step : ℕ → ℕ → Bool) : ℕ → ℕ → Dao.Core.Kernel.Openness.TriVerdict
   | 0, _ => .openLocus
   | fuel + 1, q => if step fuel q then .allow else .reject
 
@@ -191,18 +193,18 @@ theorem fuelBoundedEvalTerminatesWithinFuel (step : ℕ → ℕ → Bool) (fuel 
     cases h : step k q <;> simp [h]
 
 /-- **Fuel-Bounded Quine vs. Propositional Diagonal Schema (`fuelBoundedQuineVsLoebWall`,
-P4 obstruction, refines `Dao.Core.Openness.gapUnsaid`):**
+P4 obstruction, refines `Dao.Core.Kernel.Openness.gapUnsaid`):**
 1. For any unbounded unfolding stage `U : Unfolds same f φ` with `Moves same f` and any rule
    returning `.allow` only for predicates expressible at stage `n`, the diagonal gap predicate
    `gap f (φ (n + k))` can never be certified `.allow` (refining `gapUnsaid` / `openLocusSoundAtGap`);
 2. Any propositional operator `Endorse : Prop → Prop` and sentence `D : Prop` satisfying
    `D ↔ ¬ Endorse D` and `Endorse D → D` yields `¬ Endorse D` (a purely propositional schema, not
    arithmetical provability or Gödel–Löb formalization), while `fuelBoundedEval step 0 q = .openLocus`. -/
-@[pillar P4 obstruction, refines Dao.Core.Openness.gapUnsaid]
+@[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.gapUnsaid]
 theorem fuelBoundedQuineVsLoebWall
     {A B : Type*} {same : B → B → Prop} {f : B → B} {φ : ℕ → A → A → B}
     (U : Unfolds same f φ) (moves : Moves same f)
-    (rule : (A → B) → Dao.Core.Openness.TriVerdict) (n k : ℕ)
+    (rule : (A → B) → Dao.Core.Kernel.Openness.TriVerdict) (n k : ℕ)
     (hStageSound : ∀ g, rule g = .allow → Says same (φ n) g)
     (step : ℕ → ℕ → Bool) (q : ℕ) :
     (¬ Says same (φ n) (gap f (φ (n + k)))) ∧

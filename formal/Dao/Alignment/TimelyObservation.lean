@@ -1,6 +1,6 @@
-import Dao.Core.Observation
-import Dao.Core.FiniteLog
-import Dao.Core.Handoff
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Handoff
 
 set_option genInjectivity false
 
@@ -38,8 +38,8 @@ evidence.
 
 namespace Dao.Alignment.TimelyObservation
 
-open Dao.Core.Observation
-open Dao.Core.FiniteLog
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.FiniteLog
 
 universe u v w x
 
@@ -357,7 +357,7 @@ end Witnesses
 
 section HandoffAfterChecker
 
-open Dao.Core
+open Dao.Core.Kernel
 
 /-- Post-probe feasibility specification evaluated on the **post-probe** state `t : S` (`s_out`,
 never pre-probe `s_in`) and recovery action `b : B`. -/
@@ -964,7 +964,7 @@ end HandoffAfterChecker
 
 section HandoffWitnesses
 
-open Dao.Core
+open Dao.Core.Kernel
 
 private def natFiveFourRange : Handoff.Range Nat where
   mem s := s = 5

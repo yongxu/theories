@@ -1,12 +1,12 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Openness
-import Dao.Core.Boundaries
-import Dao.Core.DynamicWriteGraph
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.ReservePool
+import Dao.Core.Kernel.Openness
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Alignment.CoAlignment
 
 /-!
@@ -34,13 +34,13 @@ Establishes:
 
 namespace Dao.Alignment.Refinement
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Openness
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.ReservePool
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Boundaries
 open Dao.Alignment.CoAlignment
 
 /-! ## 1. Runtime Step Verdict & Composition -/
@@ -52,8 +52,8 @@ inductive StepVerdict where
   | reject : StepVerdict
   deriving BEq, DecidableEq
 
-/-- Canonical embedding of `StepVerdict` into `Dao.Core.Openness.TriVerdict`. -/
-def stepVerdictToTriVerdict : StepVerdict → Dao.Core.Openness.TriVerdict
+/-- Canonical embedding of `StepVerdict` into `Dao.Core.Kernel.Openness.TriVerdict`. -/
+def stepVerdictToTriVerdict : StepVerdict → Dao.Core.Kernel.Openness.TriVerdict
   | .allow => .allow
   | .openLocus => .openLocus
   | .reject => .reject
@@ -591,12 +591,12 @@ theorem stepVerdictAllowIff (rec : AuditRecord) :
     exact (combineListConsIff _ _).mpr ⟨(evalCheck12AllowIff rec.c12).mpr s12, rfl⟩
 
 /-- **Runtime Pass Refines Kernel Viability (`runtimePassRefinesKernelViability`, P2 construction,
-refines `Dao.Core.Persistence.kernelIffCert`):**
+refines `Dao.Core.Kernel.Fixpoint.kernelIffCert`):**
 1. Passing `stepVerdict rec = .allow` soundly implies `AuditSafe rec`;
 2. Any process `P : Process S A` guarded by `fun s => stepVerdict (obs s) = .allow` admits a
    constructive `ViabilityCert P (fun s => AuditSafe (obs s))` and therefore certifies
-   `ViabilityKernel P (fun s => AuditSafe (obs s)) s₀` via `Dao.Core.Persistence.kernelIffCert`. -/
-@[pillar P2 construction, refines Dao.Core.Persistence.kernelIffCert]
+   `ViabilityKernel P (fun s => AuditSafe (obs s)) s₀` via `Dao.Core.Kernel.Fixpoint.kernelIffCert`. -/
+@[pillar P2 construction, refines Dao.Core.Kernel.Fixpoint.kernelIffCert]
 theorem runtimePassRefinesKernelViability
     {S A : Type} (P : Process S A) (obs : S → AuditRecord)
     (hClosed : Invariant P (fun s => stepVerdict (obs s) = .allow))
@@ -1082,14 +1082,14 @@ def WireNodeCert.toGraph (cert : WireNodeCert) : WriteGraph Nat where
   edge u v := (u, v) ∈ cert.edges
 
 /-- **Cut-Mask & Taint-Path Mutual Exclusion (`cutMaskAndTaintPathMutex`, P3 construction,
-refines `Dao.Core.Observation.airgapCutPreservesExternalPassthrough`):**
+refines `Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough`):**
 1. Any `WireNodeCert` passing `checkCutMask cert = true` constructively induces a genuine
-   `Dao.Core.Observation.AirGapCut cert.toGraph cert.anchor` with policy writes isolated from all
+   `Dao.Core.Kernel.Observation.AirGapCut cert.toGraph cert.anchor` with policy writes isolated from all
    shielded nodes (including `cert.anchor`), so `WriteClosure` from policy writes never reaches
    `cert.anchor` or any shielded node;
 2. Passing `checkCutMask cert = true` and `checkTaintPath cert = true` mutually excludes every
    policy-to-shield edge `(u, v) ∈ cert.edges`. -/
-@[pillar P3 construction, refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough]
+@[pillar P3 construction, refines Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough]
 theorem cutMaskAndTaintPathMutex (cert : WireNodeCert)
     (hCut : checkCutMask cert = true) :
     Nonempty (AirGapCut cert.toGraph
@@ -1120,11 +1120,11 @@ theorem cutMaskAndTaintPathMutex (cert : WireNodeCert)
 /-! ## 6. Extractor Blindspot & Dual Non-Entailment Walls -/
 
 /-- **Extractor Blindspot Refinement Wall (`extractorBlindspotRefinementWall`, P1 obstruction,
-refines `Dao.Core.Boundaries.extractorBlindspotWall`):**
+refines `Dao.Core.Kernel.Boundaries.extractorBlindspotWall`):**
 Any runtime summary extractor `extract : AuditRecord → Q` collapsing an `Agree`-equivalent pair
 `(r₁, r₂)` that splits an uncaptured tail safety invariant `TailProp` cannot admit any
 `Q`-factored certificate that is simultaneously complete and sound. -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.extractorBlindspotWall]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.extractorBlindspotWall]
 theorem extractorBlindspotRefinementWall
     {Q : Type} {Agree : AuditRecord → AuditRecord → Prop} {TailProp : AuditRecord → Prop}
     (extract : AuditRecord → Q)

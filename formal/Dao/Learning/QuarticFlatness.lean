@@ -1,4 +1,4 @@
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 
 namespace Dao.Learning.QuarticFlatness
 
-open Dao.Core.Observation
+open Dao.Core.Kernel.Observation
 
 noncomputable section
 

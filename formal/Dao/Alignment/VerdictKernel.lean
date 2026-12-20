@@ -1,7 +1,7 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Observation
-import Dao.Core.DynamicWriteGraph
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Observation
+import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Alignment.Refinement
 
 set_option genInjectivity false
@@ -48,9 +48,9 @@ with `formal_runtime_to_lean_refinement_proved = False`.)*
 
 namespace Dao.Alignment.VerdictKernel
 
-open Dao.Core.Arithmetic
-open Dao.Core.Observation
-open Dao.Core.DynamicWriteGraph
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Observation
+open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Alignment.Refinement
 
 /-! ## 1. Pure `Nat` 64-Bit Bitwise Primitives (`#[]` Zero-Axiom) -/
@@ -3087,6 +3087,5 @@ theorem goldenFiftyOneSlotOverflow :
     evalVerdict { actionMode := 0, clauses := List.replicate 51 cleanGoldenClause, rawProposals := [] } = none := rfl
 
 end Dao.Alignment.VerdictKernel
-
 
 

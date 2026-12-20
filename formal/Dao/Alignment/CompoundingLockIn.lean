@@ -1,7 +1,8 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.FiniteLog
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Dissipation.Deadlines
 
 /-!
 # Compounding Lock-In Formation (`Q4`) & Bearer-Return Separation (`Q5`) (`Dao.Alignment.CompoundingLockIn`)
@@ -34,7 +35,7 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
 
 ## Part II — `Q5`: Bearer-Return / Saved Labour (*「所省之力未归于人，则更其法」*)
 1. `aggregateMonitorBlindToBearerLoss` (`验 ⊭`): directly instantiates
-   `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: whenever `0 < floor ≤ initAgency`,
+   `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: whenever `0 < floor ≤ initAgency`,
    `0 < drainStep`, and **both** `returningRegime savings initAgency` and
    `drainingRegime savings initAgency drainStep` are admitted in `D` (sharing **identical
    aggregate-savings prefixes** for all steps `≤ T`, while one satisfies `BearerSafe floor` and the
@@ -47,7 +48,7 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
    feasible iff enacted at `t ≤ revisionDeadline`, failing strictly after the deadline even when a
    bearer-friendly rule exists, while pre-deadline revision preserves bearer agency `≥ revCost`
    forever;
-3. `surplusDoesNotEntailDistribution` (`独 ⊭`): directly instantiates `Dao.Core.Boundaries`
+3. `surplusDoesNotEntailDistribution` (`独 ⊭`): directly instantiates `Dao.Core.Kernel.Boundaries`
    (`paramIndepOfDynamics`, `ParamIndep.admitsRival`, `ParamIndep.cannotEntail`) showing that
    dynamics verifying aggregate efficiency are simultaneously compatible with opposite normative
    valuations (`bearerFirst` vs `aggregateOnly`), so dynamics alone cannot entail distribution norms.
@@ -74,10 +75,11 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
 
 namespace Dao.Alignment.CompoundingLockIn
 
-open Dao.Core.Arithmetic
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Arithmetic
+
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.Deadlines
 
 /-! ## 0. Zero-Axiom `Nat` Ceiling & Division Helpers -/
 
@@ -282,7 +284,7 @@ theorem compoundingLockInIff (p : CompoundingParams) (defectSched : Nat → Bool
     exact Nat.add_le_add_right h2 (t * p.counterStep)
 
 /-- **`Q4` Formation Theorem (`compoundingReachesLockIn`, P2 obstruction):**
-Explicitly contrasting `Dao.Core.Observation.lockedStays` (`DE-05`, which only proves persistence
+Explicitly contrasting `Dao.Core.Kernel.Observation.lockedStays` (`DE-05`, which only proves persistence
 given `Locked` at `t`), starting from a strictly **unlocked** initial state (`¬ Locked p s₀`) with
 a reversible initial edge (`Wins s₀`), whenever reinvestment exceeds counter-capacity growth
 (`p.counterStep < p.reinvest`):
@@ -498,7 +500,7 @@ theorem aggregatePrefixSplit (savings : Nat → Nat) (floor initAgency drainStep
     exact Nat.not_lt_of_le hAt hFloorPos
 
 /-- **`Q5` Blindness Theorem (`aggregateMonitorBlindToBearerLoss`, `验 ⊭`, P1 obstruction):**
-Directly instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`:
+Directly instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`:
 whenever `0 < floor ≤ initAgency`, `0 < drainStep`, and **both** `returningRegime savings initAgency`
 and `drainingRegime savings initAgency drainStep` are admitted in `D`, at **every** horizon `T : Nat`
 every **sound (zero-false-positive) Boolean alarm** (`SoundAlarm aggPrefix D (BearerSafe floor) T alarm`)
@@ -580,7 +582,7 @@ theorem bearerRevisionDeadline (initAgency revCost drain : Nat)
       rw [if_neg hnot]
       exact (hIff t).mpr hBefore
 
-/-! ### `Q5` Dynamics-to-Distribution Firewall (`独 ⊭`, via `Dao.Core.Boundaries`) -/
+/-! ### `Q5` Dynamics-to-Distribution Firewall (`独 ⊭`, via `Dao.Core.Kernel.Boundaries`) -/
 
 /-- Competing normative valuations for evaluating a labour-saving regime:
 * `bearerFirst`: saved labour must return to human bearer agency (*「所省之力归于人」*).
@@ -602,7 +604,7 @@ theorem risingSavingsSatisfiesEfficiency : AggregateEfficiencyLaw risingSavingsT
   fun t => Nat.le_succ t
 
 /-- **`Q5` Evaluative Independence (`surplusDoesNotEntailDistribution`, `独 ⊭`, P1 obstruction):**
-Directly instantiates `Dao.Core.Boundaries` (`paramIndepOfDynamics`, `ParamIndep.admitsRival`,
+Directly instantiates `Dao.Core.Kernel.Boundaries` (`paramIndepOfDynamics`, `ParamIndep.admitsRival`,
 `ParamIndep.cannotEntail`):
 1. Lifting any aggregate-efficiency dynamics law `law : RegimeTraj → Prop` to `(tr, v)` is
    parameter-independent (`ParamIndep`);

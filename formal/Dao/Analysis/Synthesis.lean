@@ -1,7 +1,7 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.JointKernel
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.JointKernel
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Mathlib.Order.FixedPoints
@@ -31,18 +31,18 @@ and `Mathlib` (`0 sorryAx`, standard axioms only):
 4. **Abreu–Pearce–Stacchetti (APS) Self-Generation Fixed-Point Equivalence (`memSelfGenIffPpe`):**
    Knaster–Tarski greatest self-generating set `SelfGenSet`, one-shot deviation principle,
    recursive PPE strategy extraction, and exact fixed-point characterization refining
-   `Dao.Core.Persistence.gfpFixed`.
+   `Dao.Core.Kernel.Fixpoint.gfpFixed`.
 5. **Partial-Observation Belief Synthesis (`winningBeliefIffSafePolicy`):**
    knowledge-game greatest fixed point `WinningBelief`, pure observation-history policy
-   soundness/completeness, closed-loop `Dao.Core.Persistence.ViabilityKernel` / `Gfp` bridge
-   refining `Dao.Core.Persistence.kernelIffGfp`, and finite-state `2 ^ |X|` stabilization.
+   soundness/completeness, closed-loop `Dao.Core.Kernel.Fixpoint.ViabilityKernel` / `Gfp` bridge
+   refining `Dao.Core.Kernel.Fixpoint.kernelIffGfp`, and finite-state `2 ^ |X|` stabilization.
 -/
 
 namespace Dao.Analysis.Synthesis
 
 open scoped BigOperators
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
 open Dao.Analysis.Probability
 
 section StochasticSynthesis
@@ -1906,9 +1906,9 @@ theorem coalitionPpeValuesSelfGenerating {n : ℕ} {A : Fin n → Type} {Y : Typ
   exact gfpGreatest (K := W) (fun _ hu => hW hu) (V []) ⟨[], rfl⟩
 
 /-- **APS Self-Generation Fixed-Point Equivalence (`memSelfGenIffPpe`, P3 construction):**
-refines `Dao.Core.Persistence.gfpFixed`: `v₀ ∈ SelfGenSet G k` if and only if `v₀` is realized
+refines `Dao.Core.Kernel.Fixpoint.gfpFixed`: `v₀ ∈ SelfGenSet G k` if and only if `v₀` is realized
 as the initial return vector of a one-period `k`-strong coalition Public Perfect Equilibrium `(σ, V)`. -/
-@[pillar P3 construction, refines Dao.Core.Persistence.gfpFixed]
+@[pillar P3 construction, refines Dao.Core.Kernel.Fixpoint.gfpFixed]
 theorem memSelfGenIffPpe {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
     (G : PublicSystem n A Y) (k : ℕ+) (v₀ : BoxVec n G.bound) :
@@ -2181,7 +2181,7 @@ theorem synthBeliefMemWinningOfNonempty {X : Type u} {Act : Type v} {Obs : Type 
     have hprevWin : synthBelief G fallback B₀ hist ∈ WinningBelief G := ih hprevNe
     exact (chooseWinningActSpec G fallback hprevWin).2 o hne
 
-/-- Closed-loop `Dao.Core.Unfolding.Process` pairing observation history `List Obs` with state `X`. -/
+/-- Closed-loop `Dao.Core.Kernel.Unfolding.Process` pairing observation history `List Obs` with state `X`. -/
 def closedLoopProcess {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (π : ObsPolicy Obs Act) :
     Process (List Obs × X) Unit where
@@ -2222,10 +2222,10 @@ theorem synthPolicyGuardPreserving {X : Type u} {Act : Type v} {Obs : Type w}
   exact ⟨hg, q.2, hstep.1⟩
 
 /-- **Partial-Observation Belief Synthesis (`winningBeliefIffSafePolicy`, P4 construction):**
-refines `Dao.Core.Persistence.kernelIffGfp`: an initial belief `B₀` lies in the Knaster–Tarski
+refines `Dao.Core.Kernel.Fixpoint.kernelIffGfp`: an initial belief `B₀` lies in the Knaster–Tarski
 greatest fixed point `WinningBelief G` if and only if there exists a pure observation-history
 policy `π : ObsPolicy Obs Act` satisfying `GuardPreserving G B₀ π`. -/
-@[pillar P4 construction, refines Dao.Core.Persistence.kernelIffGfp]
+@[pillar P4 construction, refines Dao.Core.Kernel.Fixpoint.kernelIffGfp]
 theorem winningBeliefIffSafePolicy {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
     B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, GuardPreserving G B₀ π := by
@@ -2295,7 +2295,7 @@ abbrev ObsRunState {X : Type u} {Act : Type v} {Obs : Type w}
     Type (max u w) :=
   { p : List Obs × X // ObsRun G B₀ π p.1 p.2 }
 
-/-- Closed-loop `Dao.Core.Unfolding.Process` restricted to `ObsRunState G B₀ π`. -/
+/-- Closed-loop `Dao.Core.Kernel.Unfolding.Process` restricted to `ObsRunState G B₀ π`. -/
 def obsRunProcess {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act) :
     Process (ObsRunState G B₀ π) Unit where
@@ -2305,7 +2305,7 @@ def obsRunProcess {X : Type u} {Act : Type v} {Obs : Type w}
 def obsRunLiveGuard {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act)
     (s : ObsRunState G B₀ π) : Prop :=
-  G.Guard s.1.2 ∧ Dao.Core.JointKernel.CanStep (obsRunProcess G B₀ π) s
+  G.Guard s.1.2 ∧ Dao.Core.Kernel.JointKernel.CanStep (obsRunProcess G B₀ π) s
 
 private theorem obsRunReachOfObsRun {X : Type u} {Act : Type v} {Obs : Type w}
     {G : ObsTransitionSystem X Act Obs} {B₀ : Set X} {π : ObsPolicy Obs Act}
@@ -2343,7 +2343,7 @@ theorem guardPreservingIffObsRunJointKernel {X : Type u} {Act : Type v} {Obs : T
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) (π : ObsPolicy Obs Act) :
     GuardPreserving G B₀ π ↔
       ∀ x₀ (hx₀ : x₀ ∈ B₀),
-        Dao.Core.JointKernel.JointKernel (obsRunProcess G B₀ π)
+        Dao.Core.Kernel.JointKernel.JointKernel (obsRunProcess G B₀ π)
           (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ := by
   constructor
   · intro hsafe x₀ hx₀
@@ -2354,12 +2354,12 @@ theorem guardPreservingIffObsRunJointKernel {X : Type u} {Act : Type v} {Obs : T
       refine ⟨fun s _ => ?_, fun _ _ _ _ _ => trivial⟩
       obtain ⟨hg, x', hstep⟩ := hsafe s.1.1 s.1.2 s.2
       exact ⟨hg, (), ⟨(s.1.1 ++ [G.obs x'], x'), ObsRun.step s.2 hstep⟩, hstep, rfl⟩
-    have hCl : Dao.Core.Observation.Closed (fun a b => q a = q b) (fun _ => True) :=
+    have hCl : Dao.Core.Kernel.Observation.Closed (fun a b => q a = q b) (fun _ => True) :=
       fun _ _ _ _ => trivial
-    exact Dao.Core.JointKernel.jointKernelLargest cert hCl ⟨([], x₀), ObsRun.init hx₀⟩ trivial
+    exact Dao.Core.Kernel.JointKernel.jointKernelLargest cert hCl ⟨([], x₀), ObsRun.init hx₀⟩ trivial
   · intro hJoint hist x hrun
     obtain ⟨x₀, hx₀, hr⟩ := obsRunReachOfObsRun hrun
-    have hKern := Dao.Core.JointKernel.jointKernelSubKernel
+    have hKern := Dao.Core.Kernel.JointKernel.jointKernelSubKernel
       (obsRunProcess G B₀ π) (fun s => s.1.1) (obsRunLiveGuard G B₀ π) _ (hJoint x₀ hx₀)
     obtain ⟨hg, _, s', hstep, _⟩ := hKern ⟨(hist, x), hrun⟩ hr
     exact ⟨hg, s'.1.2, hstep⟩
@@ -2371,7 +2371,7 @@ theorem winningBeliefIffJointKernel {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
     B₀ ∈ WinningBelief G ↔
       ∃ π : ObsPolicy Obs Act, ∀ x₀ (hx₀ : x₀ ∈ B₀),
-        Dao.Core.JointKernel.JointKernel (obsRunProcess G B₀ π)
+        Dao.Core.Kernel.JointKernel.JointKernel (obsRunProcess G B₀ π)
           (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ :=
   (winningBeliefIffSafePolicy G B₀).trans
     (exists_congr fun π => guardPreservingIffObsRunJointKernel G B₀ π)
@@ -2383,20 +2383,20 @@ theorem winningBeliefIffKnowsAlways {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (B₀ : Set X) :
     B₀ ∈ WinningBelief G ↔
       ∃ π : ObsPolicy Obs Act, ∀ x₀ (hx₀ : x₀ ∈ B₀),
-        Dao.Core.JointKernel.KnowsAlways (obsRunProcess G B₀ π)
+        Dao.Core.Kernel.JointKernel.KnowsAlways (obsRunProcess G B₀ π)
           (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩ := by
   rw [winningBeliefIffJointKernel]
   constructor
   · rintro ⟨π, hJoint⟩
     refine ⟨π, fun x₀ hx₀ => ?_⟩
-    have h4 := Dao.Core.JointKernel.fourLevels (obsRunProcess G B₀ π)
+    have h4 := Dao.Core.Kernel.JointKernel.fourLevels (obsRunProcess G B₀ π)
       (fun s => s.1.1) (obsRunLiveGuard G B₀ π) ⟨([], x₀), ObsRun.init hx₀⟩
     exact h4.2.1 (h4.1 (hJoint x₀ hx₀))
   · rintro ⟨π, hKnows⟩
     refine ⟨π, (guardPreservingIffObsRunJointKernel G B₀ π).mp ?_⟩
     intro hist x hrun
     obtain ⟨x₀, hx₀, hr⟩ := obsRunReachOfObsRun hrun
-    have hKern := (Dao.Core.JointKernel.knowsAlwaysCert (obsRunProcess G B₀ π)
+    have hKern := (Dao.Core.Kernel.JointKernel.knowsAlwaysCert (obsRunProcess G B₀ π)
       (fun s => s.1.1) (obsRunLiveGuard G B₀ π)).1 _ (hKnows x₀ hx₀)
     obtain ⟨hg, _, s', hstep, _⟩ := hKern ⟨(hist, x), hrun⟩ hr
     exact ⟨hg, s'.1.2, hstep⟩
@@ -2413,13 +2413,13 @@ theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w
       let guard := obsRunLiveGuard G B₀ π
       (∀ x₀ (hx₀ : x₀ ∈ B₀),
         let s₀ : ObsRunState G B₀ π := ⟨([], x₀), ObsRun.init hx₀⟩
-        Dao.Core.JointKernel.JointKernel P q guard s₀ ∧
-        ViabilityKernel P (Dao.Core.JointKernel.KnowsAlways P q guard) s₀ ∧
-        Dao.Core.JointKernel.KnowsAlways P q guard s₀ ∧
+        Dao.Core.Kernel.JointKernel.JointKernel P q guard s₀ ∧
+        ViabilityKernel P (Dao.Core.Kernel.JointKernel.KnowsAlways P q guard) s₀ ∧
+        Dao.Core.Kernel.JointKernel.KnowsAlways P q guard s₀ ∧
         ViabilityKernel P guard s₀ ∧
-        ViabilityKernel (Dao.Core.JointKernel.observedProcess P q) (fun _ => True) [] ∧
+        ViabilityKernel (Dao.Core.Kernel.JointKernel.observedProcess P q) (fun _ => True) [] ∧
         ViabilityKernel (closedLoopProcess G π) (fun p => G.Guard p.2) ([], x₀)) ∧
-      Dao.Core.Observation.Closed (fun a b => q a = q b) (ViabilityKernel P guard) := by
+      Dao.Core.Kernel.Observation.Closed (fun a b => q a = q b) (ViabilityKernel P guard) := by
   obtain ⟨π, hJoint⟩ := (winningBeliefIffJointKernel G B₀).mp hB₀
   refine ⟨π, ?_, ?_⟩
   · dsimp only
@@ -2428,12 +2428,12 @@ theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w
     let q : ObsRunState G B₀ π → List Obs := fun s => s.1.1
     let guard := obsRunLiveGuard G B₀ π
     let s₀ : ObsRunState G B₀ π := ⟨([], x₀), ObsRun.init hx₀⟩
-    have hj : Dao.Core.JointKernel.JointKernel P q guard s₀ := hJoint x₀ hx₀
-    have h4 := Dao.Core.JointKernel.fourLevels P q guard s₀
+    have hj : Dao.Core.Kernel.JointKernel.JointKernel P q guard s₀ := hJoint x₀ hx₀
+    have h4 := Dao.Core.Kernel.JointKernel.fourLevels P q guard s₀
     have hvk : ViabilityKernel P guard s₀ :=
-      Dao.Core.JointKernel.jointKernelSubKernel P q guard s₀ hj
-    have hObs : ViabilityKernel (Dao.Core.JointKernel.observedProcess P q) (fun _ => True) [] :=
-      (Dao.Core.JointKernel.jointKernelIffObservedKernel P q (fun _ => True) s₀).mp
+      Dao.Core.Kernel.JointKernel.jointKernelSubKernel P q guard s₀ hj
+    have hObs : ViabilityKernel (Dao.Core.Kernel.JointKernel.observedProcess P q) (fun _ => True) [] :=
+      (Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel P q (fun _ => True) s₀).mp
         (fun _ _ => trivial)
     have hClosedLoop : ViabilityKernel (closedLoopProcess G π) (fun p => G.Guard p.2) ([], x₀) := by
       intro p hr
@@ -2443,7 +2443,7 @@ theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w
         exact obsRunOfClosedLoopTrace tr (ObsRun.init hx₀)
       exact (hsafe p.1 p.2 hrun).1
     exact ⟨hj, h4.1 hj, h4.2.1 (h4.1 hj), hvk, hObs, hClosedLoop⟩
-  · refine (Dao.Core.JointKernel.jointKernelExactIff (obsRunProcess G B₀ π)
+  · refine (Dao.Core.Kernel.JointKernel.jointKernelExactIff (obsRunProcess G B₀ π)
       (fun s => s.1.1) (obsRunLiveGuard G B₀ π)).mp ?_
     intro s _
     have hsafe := (guardPreservingIffObsRunJointKernel G B₀ π).mpr hJoint
@@ -2452,7 +2452,7 @@ theorem winningBeliefJointKernelBridge {X : Type u} {Act : Type v} {Obs : Type w
       refine ⟨fun u _ => ?_, fun _ _ _ _ _ => trivial⟩
       obtain ⟨hg, x', hstep⟩ := hsafe u.1.1 u.1.2 u.2
       exact ⟨hg, (), ⟨(u.1.1 ++ [G.obs x'], x'), ObsRun.step u.2 hstep⟩, hstep, rfl⟩
-    exact Dao.Core.JointKernel.jointKernelLargest cert (fun _ _ _ _ => trivial) s trivial
+    exact Dao.Core.Kernel.JointKernel.jointKernelLargest cert (fun _ _ _ _ => trivial) s trivial
 
 /-! ### Computable Finite-State Belief Stabilization (`≤ 2 ^ |X|` Steps) -/
 

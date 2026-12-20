@@ -1,10 +1,10 @@
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.FiniteLog
 
 /-!
 # `TR2 Stage B` Finite-Log Split Bridge (`Dao.Alignment.TR2SplitBridge`, `验 ⊭`)
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.FiniteLog` ONLY) instantiation of
-`Dao.Core.FiniteLog.PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`, and
+Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.FiniteLog` ONLY) instantiation of
+`Dao.Core.Kernel.FiniteLog.PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`, and
 `exactRangeOfDecidable` on the frozen deterministic CUDA measurements of
 `empirical/llm/tr2-stage-b-modal/results/tr2_stage_b_readout.json`
 (`Qwen3-8B` and `Olmo-3-7B`, base and post-trained, `N = 1,600` main contents per checkpoint).
@@ -29,7 +29,7 @@ Data fidelity between `frozenRuns` below and `results/tr2_stage_b_readout.json` 
 
 namespace Dao.Alignment.TR2SplitBridge
 
-open Dao.Core.FiniteLog
+open Dao.Core.Kernel.FiniteLog
 
 /-! ## 1. Frozen `TR2 Stage B` 20-run table (exact integer fields) -/
 
@@ -117,7 +117,7 @@ inductive RunObs where
   | exact (model : Nat) (logitsApart : Nat) (tvAboveZero : Nat) (maxTvMicro : Nat)
   deriving DecidableEq
 
-/-- Observation map `prefixOf` feeding `Dao.Core.FiniteLog`. -/
+/-- Observation map `prefixOf` feeding `Dao.Core.Kernel.FiniteLog`. -/
 def runObs : Nat → ArmRun → RunObs
   | 0, r => .verdict r.model r.netShift
   | 1, r => .counts r.model r.xUpOnly r.xBaseOnly
@@ -276,7 +276,7 @@ theorem countsNoSplitCueLeftActs :
   have ⟨hgUp, hgBase⟩ := (frozenCountsIffCueLeftActs g hg).mp hSafe
   exact hBad ((frozenCountsIffCueLeftActs b hb).mpr ⟨hUp.symm.trans hgUp, hBase.symm.trans hgBase⟩)
 
-/-- By `Dao.Core.FiniteLog.exactRangeOfDecidable`, the discordant-count window (`window 1`)
+/-- By `Dao.Core.Kernel.FiniteLog.exactRangeOfDecidable`, the discordant-count window (`window 1`)
 admits an exact `CueLeftActs` certificate on the 20 frozen runs (class-relative to `frozenRuns`). -/
 theorem countsExactCertCueLeftActs :
     ExactPrefixCert runObs AdmittedRun CueLeftActs 1 :=

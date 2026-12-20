@@ -1,6 +1,7 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Dissipation.Deadlines
 
 /-!
 # Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) (`Dao.Alignment.MultiSeasonRegen`)
@@ -15,7 +16,7 @@ closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-
    Models general multi-season bay trajectories `(stock, harvest, regen)` obeying physical catch
    availability `harvest k ≤ stock k` (`actualCatch`, `actualCatchLeStock`, `stockAfterAddActualCatch`)
    and exact cross-season conservation `stock (k + 1) = (stock k - harvest k) + regen k`, and directly
-   instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: two bays with **100%
+   instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: two bays with **100%
    identical Season-1 catch and terminal-stock logs** `(initStock, 0)` split multi-season viability —
    Bay A (`replenishedBay`) receives exogenous off-season replenishment and remains viable for all
    seasons (`∀ k, Viable floor bayA k`), while Bay B (`barrenBay`) receives none and stays permanently
@@ -57,9 +58,10 @@ closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-
 
 namespace Dao.Alignment.MultiSeasonRegen
 
-open Dao.Core.Arithmetic
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
+open Dao.Core.Kernel.Arithmetic
+
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Dissipation.Deadlines
 
 /-! ## 1. `AGENTS.md` Two-Bay Fishery & Season-1 Finite-Log Split (`验 ⊭`) -/
 
@@ -260,7 +262,7 @@ theorem twoBaySeasonOneSplit (floor initStock : Nat)
    replenishedBayViable hInit, (barrenBayDepleted hFloorPos).2⟩
 
 /-- **`Q6` Two-Bay Fishery Finite-Log Wall (`singleSeasonLogSplitsMultiSeasonFate`, `验 ⊭`, P1 obstruction):**
-Directly instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert` on the
+Directly instantiates `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `splitRefutesExactCert` on the
 `AGENTS.md` two-bay fishery:
 1. Bay A and Bay B have identical Season-1 `(catch_0, endStock_0)` logs;
 2. Bay A is viable across all seasons (`∀ k, Viable floor bayA k`) while Bay B is depleted in

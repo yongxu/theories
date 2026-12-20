@@ -4,7 +4,7 @@ import Dao.Analysis.Probability
 
 namespace Dao.Analysis.QuotientLaw
 
-open Dao.Analysis.Probability Dao.Core.Observation
+open Dao.Analysis.Probability Dao.Core.Kernel.Observation
 open scoped BigOperators
 
 variable {S Q : Type*} [Fintype Q]

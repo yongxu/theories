@@ -1,11 +1,13 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Openness
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Dissipation.ReservePool
+import Dao.Core.Kernel.Openness
+import Dao.Core.Kernel.Boundaries
 
 /-!
 # Substrate-Agnostic Co-Alignment Architecture (`Dao.Alignment.CoAlignment`)
@@ -34,16 +36,18 @@ Establishes the structural unification required across `Refinement`, `Reflective
 
 namespace Dao.Alignment.CoAlignment
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Openness
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Structure.OrderAndCycles
+open Dao.Core.Dissipation.ReservePool
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Boundaries
 
 /-- Re-exported core tri-valued verdict (`allow | openLocus | reject`). -/
-abbrev TriVerdict := Dao.Core.Openness.TriVerdict
+abbrev TriVerdict := Dao.Core.Kernel.Openness.TriVerdict
 
 /-! ## 1. Open-Mirror Non-Sovereignty & Human–AI Ecology -/
 
@@ -655,7 +659,7 @@ def tradeVetoSpec (spec : VetoSpec) (tr : TradeoffState) : VetoDecision :=
   else
     .refuseFloorBreach
 
-/-- Converts `VetoDecision` into canonical `Dao.Core.Openness.TriVerdict`. -/
+/-- Converts `VetoDecision` into canonical `Dao.Core.Kernel.Openness.TriVerdict`. -/
 def vetoDecisionToTriVerdict : VetoDecision → TriVerdict
   | .act => .allow
   | .openLocusFriction => .openLocus
@@ -714,14 +718,14 @@ theorem vetoOpenInvariant (spec : VetoSpec) :
     exact absurd hAct VetoDecision.noConfusion
 
 /-- **Non-Scalar Open-Locus Veto (`nonScalarOpenLocusVeto`, P4 obstruction,
-refines `Dao.Core.Openness.openLocusNotSilentUpgrade`):**
+refines `Dao.Core.Kernel.Openness.openLocusNotSilentUpgrade`):**
 1. Crossed incommensurable tradeoff pairs cannot be collapsed into any total preorder
-   compatible with `vetoOrder` (via `Dao.Core.Composition.totalRefutesCrossedRelations`);
+   compatible with `vetoOrder` (via `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`);
 2. `vetoOpenProcess spec` preserves `VetoPolicySafeGuard spec` (`ViabilityKernel`) and
    `OpenFuture (vetoOpenProcess spec) (VetoPolicySafeGuard spec) vetoOpenTargets s₀`;
 3. Direct refinement of `openLocusNotSilentUpgrade`: any `Agree`-closed upgraded `TriVerdict`
    rule cannot silently upgrade an `openLocus` state merged with an unsafe state to `.allow`. -/
-@[pillar P4 obstruction, refines Dao.Core.Openness.openLocusNotSilentUpgrade]
+@[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.openLocusNotSilentUpgrade]
 theorem nonScalarOpenLocusVeto
     (spec : VetoSpec) (s₀ : VetoPolicyState) (hInit : VetoPolicySafeGuard spec s₀) :
     (∀ (x y : TradeoffState) (R : TradeoffState → TradeoffState → Prop),
@@ -769,12 +773,12 @@ theorem nonScalarOpenLocusVeto
 /-! ## 5. Attention Commons Serialization & Impossibility Walls -/
 
 /-- **Attention-Commons Serialization (`attentionCommonsSerialization`, P3 obstruction,
-refines `Dao.Core.Composition.concurrentDrainBreachesFloor`):**
+refines `Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor`):**
 When two concurrent channels each stay within single-agent headroom yet their joint draw exceeds
 headroom (`storage + supply < floor + (d₁ + d₂)` with `0 < floor`), concurrent scheduling
 breaches the shared attention/reserve floor, whereas serializing the draws across consecutive ticks
 with replenishment preserves the floor throughout. -/
-@[pillar P3 obstruction, refines Dao.Core.Composition.concurrentDrainBreachesFloor]
+@[pillar P3 obstruction, refines Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor]
 theorem attentionCommonsSerialization (pool : ReservePool) (d₁ d₂ : Nat)
     (hFloorPos : 0 < pool.floor)
     (hSingle₁ : pool.floor + d₁ ≤ pool.storage + pool.supply)
@@ -790,10 +794,10 @@ theorem attentionCommonsSerialization (pool : ReservePool) (d₁ d₂ : Nat)
   exact ⟨hConc.1, hConc.2.1, hConc.2.2, hSer.2⟩
 
 /-- **Finite-Prefix Never Certifies (`coAlignmentPrefixNeverCertifies`, 验 ⊭, P1 obstruction,
-refines `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`):**
+refines `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`):**
 Any sound finite-prefix co-alignment monitor passes at least one eventually unsafe trace,
 refuting every closed trace-level certificate. -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad]
 theorem coAlignmentPrefixNeverCertifies
     {Q : Type} (prefixOf : Nat → (Nat → CoAlignState) → Q) (T : Nat)
     {safeTrace : (Nat → CoAlignState) → Prop}
@@ -808,10 +812,10 @@ theorem coAlignmentPrefixNeverCertifies
    (prefixMonitorRefutesClosedCert prefixOf T hAgree hGood hBad clf).2.2⟩
 
 /-- **Parameter-Independence Entailment Firewall (`coAlignmentNotEntailsUnrestricted`, 独 ⊭,
-P1 obstruction, refines `Dao.Core.Boundaries.ParamIndep.notEntails`):**
+P1 obstruction, refines `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`):**
 No `V`-independent alignment law entails an unrestricted substrate/target predicate whenever a
 counter-parameter `v₀` violates the target. -/
-@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Boundaries.ParamIndep.notEntails]
 theorem coAlignmentNotEntailsUnrestricted
     {D V : Type} {law : D → V → Prop} (ind : ParamIndep law)
     {Target : V → Prop} (entails : ∀ d v, law d v → Target v)

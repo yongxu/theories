@@ -4,7 +4,7 @@ import Dao.Learning.CompressionBridge
 
 namespace Dao.Learning.SurgicalReadout
 
-open Dao.Core.SurgicalIntervention Dao.Learning.CompressionBridge
+open Dao.Core.Structure.SurgicalIntervention Dao.Learning.CompressionBridge
 
 variable {S Q Idx Mech : Type*} {Val Label : Idx → Type*}
 

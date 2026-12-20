@@ -1,12 +1,14 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.StorageEscape
-import Dao.Core.Composition
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
-import Dao.Core.SurgicalIntervention
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.OrderedScale
+import Dao.Core.Dissipation.StorageEscape
+import Dao.Core.Dissipation.QuasiMetric
+import Dao.Core.Dissipation.ReservePool
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Structure.SurgicalIntervention
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.QuotientLaw
@@ -61,12 +63,14 @@ real-world premise correspondence remains outside formal scope.
 namespace Dao.Analysis.QuantitativeLift
 
 open scoped BigOperators
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Boundaries
-open Dao.Core.SurgicalIntervention
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Dissipation.QuasiMetric
+open Dao.Core.Dissipation.ReservePool
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Structure.SurgicalIntervention
 open Dao.Analysis.Operational
 open Dao.Analysis.Probability
 open Dao.Analysis.Synthesis
@@ -1087,7 +1091,7 @@ theorem overExpansionBreaksViabilityCone (s : ViabilityConeState) :
     let state (i : ℕ) := iterMap noiseExpandStep i s
     have count (i : ℕ) (hi : i ≤ breachNoiseSteps s) : (state i).dimCount = s.dimCount + i :=
       (noiseExpandIterFields s i (by omega)).2.2.2.2.2
-    obtain ⟨⟨i, hi, _, out⟩, escape⟩ := Dao.Core.StorageEscape.boundedStorageEscape
+    obtain ⟨⟨i, hi, _, out⟩, escape⟩ := Dao.Core.Dissipation.StorageEscape.boundedStorageEscape
       (P := detProcess noiseExpandStep) realOrderedScale InViabilityCone
       (fun x => (x.dimCount : ℝ)) (fun _ => True) state
       (fun i => ((s.dimCount + i : ℕ) : ℝ)) (fun v => v + 1)
@@ -1566,7 +1570,7 @@ theorem epsqPrefixLateBreak (ε : ℝ) (T : ℕ) :
 
 /-- Explicit `Core.FiniteLog.PrefixSplit` witness for eternal `ε`-quotient residual traces. -/
 theorem epsPrefixSplit (ε : ℝ) (T : ℕ) :
-    Dao.Core.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T := by
+    Dao.Core.Kernel.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T := by
   refine ⟨epsGoodTrace ε, epsLateBreakTrace ε T, trivial, trivial, epsqPrefixLateBreak ε T,
     fun _ => le_rfl, fun hall => ?_⟩
   have h := hall (T + 1)
@@ -1585,17 +1589,17 @@ theorem epsQuotientNeverCertifiesEternal (ε : ℝ) (T : ℕ)
     (hSound : ∀ tr, (∀ t, tr t ≤ ε) → refutes (epsPrefix T tr) = false) :
     ¬ ((∀ tr, (∀ t, tr t ≤ ε) → cert tr) ∧ (∀ tr, cert tr → ∀ t, tr t ≤ ε)) ∧
     refutes (epsPrefix T (epsLateBreakTrace ε T)) = false :=
-  ⟨fun h => Dao.Core.FiniteLog.splitRefutesClosedCert (epsPrefixSplit ε T) cert hClosed
+  ⟨fun h => Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert (epsPrefixSplit ε T) cert hClosed
       ⟨fun x _ => h.1 x, fun x _ => h.2 x⟩,
-   Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := epsPrefix)
+   Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := epsPrefix)
       (D := fun _ => True) (Safe := fun tr => ∀ t, tr t ≤ ε)
       trivial (fun _ => le_rfl) (epsqPrefixLateBreak ε T) refutes (fun tr _ => hSound tr)⟩
 
 /-- Exact range of `T`-prefix certification for `ε`-quotient traces via `Core.FiniteLog.exactRange`. -/
 theorem epsQuotientExactRange (ε : ℝ) (T : ℕ) :
-    Dao.Core.FiniteLog.ExactPrefixCert epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T ↔
-      ¬ Dao.Core.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T :=
-  Dao.Core.FiniteLog.exactRange fun _ _ => Classical.byContradiction
+    Dao.Core.Kernel.FiniteLog.ExactPrefixCert epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T ↔
+      ¬ Dao.Core.Kernel.FiniteLog.PrefixSplit epsPrefix (fun _ => True) (fun tr => ∀ t, tr t ≤ ε) T :=
+  Dao.Core.Kernel.FiniteLog.exactRange fun _ _ => Classical.byContradiction
 
 /-- Descriptive stochastic `ε`-quotient and breakdown-radius law bundle (`EpsQuotientLaw`). -/
 structure EpsQuotientLaw (d : Unit) : Prop where

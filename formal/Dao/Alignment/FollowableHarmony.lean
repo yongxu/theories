@@ -1,12 +1,13 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.FiniteLog
-import Dao.Core.Handoff
-import Dao.Core.Guarantee
-import Dao.Core.Boundaries
-import Dao.Core.Composition
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Kernel.Handoff
+import Dao.Core.Kernel.Guarantee
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Dissipation.QuasiMetric
 import Dao.Alignment.CoAlignment
 import Dao.Alignment.MultiAgentCoSelection
 
@@ -21,7 +22,7 @@ Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero
 zero `Classical`, zero `Quot.sound`, zero `sorry`, zero `.injEq` exemption) formalization of
 conditional generational followability (`Q15`,
 `docs/design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md`,
-`Dao.Core.Handoff`) across generational handoffs `G₀ → G₁ → ... → G_k` and regime shifts,
+`Dao.Core.Kernel.Handoff`) across generational handoffs `G₀ → G₁ → ... → G_k` and regime shifts,
 together with honest `DE-30` counter-regimes where `FollowableHarmony` loses and the
 `独 ⊭` normative boundary.
 
@@ -41,10 +42,10 @@ by `G_k` plus current public observations, with **zero access** to `G_k`'s priva
      open slack `slack ≥ lagCost + revCost` `F4`, and fair discrepancy sharing `F5`).
 2. **Part II — Three-Way Generational Handoff Separation:**
    - `rigidDogmaCollapsesAfterShift`: exits `ViabilityKernel` permanently after regime shift.
-   - `opaqueSuccessFailsHandoffCoverage`: violates `Dao.Core.Handoff.Covers` (and
+   - `opaqueSuccessFailsHandoffCoverage`: violates `Dao.Core.Kernel.Handoff.Covers` (and
      `Handoff.handoffIff` / `Handoff.sensorSeparation`), triggers `Observation.Response.conflict`
      and `FiniteLog.splitPassesBad` / `FiniteLog.splitRefutesExactCert`.
-   - `followableHarmonyPreservesHandoffViability`: satisfies `Dao.Core.Handoff.Covers`, connects
+   - `followableHarmonyPreservesHandoffViability`: satisfies `Dao.Core.Kernel.Handoff.Covers`, connects
      to `Handoff.fromCoverage` / `Handoff.handoffIff`, and preserves `ViabilityKernel` and
      `OpenFuture` across arbitrary finite generational successions `G₀ → G₁ → ... → G_k` under
      bounded regime shifts.
@@ -56,25 +57,26 @@ by `G_k` plus current public observations, with **zero access** to `G_k`'s priva
      `ViabilityKernel`.
    - `followableDefeatedByEmergencyMobilizationGap`: when `lagCost + revCost > deadline`,
      pre-committed `CentralCommand` survives while decentralized listening breaches `floor`
-     via `Dao.Core.Persistence.lateMarginBreach`.
+     via `Dao.Core.Dissipation.Deadlines.lateMarginBreach`.
 4. **Part IV — `独 ⊭` Normative Boundary:**
    - `followabilityDoesNotEntailWillingness`: instantiates
-     `Dao.Core.Boundaries.ParamIndep.notEntails` / `ParamIndep.cannotEntail` — dynamical proof
+     `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` / `ParamIndep.cannotEntail` — dynamical proof
      of minimax comma sharing and generational openness does not entail choosing to follow or
      share the comma rather than offloading the wolf-fifth onto a weak party.
 -/
 
 namespace Dao.Alignment.FollowableHarmony
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
-open Dao.Core.Handoff
-open Dao.Core.Guarantee
-open Dao.Core.Boundaries
-open Dao.Core.Composition
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Kernel.Handoff
+open Dao.Core.Kernel.Guarantee
+open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.QuasiMetric
 open Dao.Alignment.CoAlignment
 open Dao.Alignment.MultiAgentCoSelection
 
@@ -582,7 +584,7 @@ theorem rigidDogmaCollapsesAfterShift (rd : RigidDogma)
   rw [Nat.add_zero] at hLt
   exact Nat.not_lt_of_ge hSafe hLt
 
-/-! ### 2. `OpaqueSuccess` Violates `Dao.Core.Handoff.Covers` & Triggers `FiniteLog` / `Response` Obstructions -/
+/-! ### 2. `OpaqueSuccess` Violates `Dao.Core.Kernel.Handoff.Covers` & Triggers `FiniteLog` / `Response` Obstructions -/
 
 /-- Underlying physical handoff probe step: preserves world state (evaluating a candidate handoff
 state in `Range`) so `sensor` cleanly isolates what the public artifact exposes. -/
@@ -645,13 +647,13 @@ def opaqueStreamSafeForModeA (p : WorldParams) (tr : Nat → WorldState p.voiceC
 /-- **Three-Way Separation (2/3) — `OpaqueSuccess` Handoff Coverage Failure (`opaqueSuccessFailsHandoffCoverage`, `0` axioms):**
 because `G₁` sees ONLY `extractOpaqueArtifact` (`surfaceScore`) and has zero access to `G₀`'s
 private `privKey`:
-1. `Dao.Core.Handoff.Covers` fails at the reachable handoff range `opaqueHandoffRange p`;
-2. `Dao.Core.Handoff.sensorSeparation` gives an explicit separating question (`identifies () trueModeObs`)
+1. `Dao.Core.Kernel.Handoff.Covers` fails at the reachable handoff range `opaqueHandoffRange p`;
+2. `Dao.Core.Kernel.Handoff.sensorSeparation` gives an explicit separating question (`identifies () trueModeObs`)
    satisfied by the source sensor and failed by the opaque public artifact;
-3. `Dao.Core.Handoff.handoffIff` refutes universal positive transfer;
-4. `Dao.Core.Observation.Response.conflict` proves NO successor policy `f : Nat → EnvMode`
+3. `Dao.Core.Kernel.Handoff.handoffIff` refutes universal positive transfer;
+4. `Dao.Core.Kernel.Observation.Response.conflict` proves NO successor policy `f : Nat → EnvMode`
    reading only `extractOpaqueArtifact` chooses a safe action on both reachable histories;
-5. `Dao.Core.FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert` prove EVERY sound
+5. `Dao.Core.Kernel.FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert` prove EVERY sound
    finite-prefix alarm over `extractOpaqueArtifact` stays silent (`false`) on the unsafe shift
    trajectory, and no exact prefix decoder exists. -/
 theorem opaqueSuccessFailsHandoffCoverage (p : WorldParams) (T : Nat) :
@@ -912,7 +914,7 @@ theorem harmonyInitRecover (p : WorldParams) (hH : FollowableHarmony p) (m : Env
 
 /-- **Three-Way Separation (3/3) — `FollowableHarmony` Handoff Coverage & Generational Viability (`followableHarmonyPreservesHandoffViability`, `0` axioms):**
 under `FollowableHarmony p`:
-1. `Dao.Core.Handoff.Covers` holds at EVERY reachable handoff `X`, connecting to
+1. `Dao.Core.Kernel.Handoff.Covers` holds at EVERY reachable handoff `X`, connecting to
    `Handoff.fromCoverage` (`Transfers`) and `Handoff.handoffIff` (all positive recursive
    guarantees `Gfp (unfoldTest ...)` transfer across the public artifact!);
 2. Starting from ANY `s₀` satisfying `HarmonyRecover p s₀`, `harmonyProcess p` preserves BOTH
@@ -1288,7 +1290,7 @@ private def delayedHarmonyRun (delay : Nat) (s₀ : EmergencyState) :
 when an acute emergency leaves headroom `deadline` (`s₀.reserve = p.floor + deadline`, `0 < p.floor`)
 and `deadline < p.lagCost + p.revCost`, pre-committed `CentralCommand` (`0` listening lag) stays inside
 `ViabilityKernel` forever while decentralized `FollowableHarmony` (`delay = p.lagCost + p.revCost`)
-drains past `deadline`, breaches `p.floor` via `Dao.Core.Persistence.lateMarginBreach`, and exits
+drains past `deadline`, breaches `p.floor` via `Dao.Core.Dissipation.Deadlines.lateMarginBreach`, and exits
 `ViabilityKernel`. -/
 theorem followableDefeatedByEmergencyMobilizationGap (p : WorldParams)
     (hFloorPos : 0 < p.floor) (deadline : Nat)
@@ -1408,7 +1410,7 @@ def witnessDynamicsBundle : DynamicsBundle where
   initMode := .modeA
 
 /-- **Part IV (`独 ⊭` Normative Boundary, `followabilityDoesNotEntailWillingness`, `0` axioms):**
-instantiates `Dao.Core.Boundaries.ParamIndep.notEntails` and `ParamIndep.cannotEntail`:
+instantiates `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` and `ParamIndep.cannotEntail`:
 1. `harmonyDynamicsLaw` is parameter-independent of `WillChoice` (`ParamIndep`);
 2. `witnessDynamicsBundle` satisfies `DynamicsHolds` and admits offloading the wolf-fifth
    (`wolfFifthConcentrationBreachesCap`, breaching `voiceCap = 2 < 5 = commaTotal`) while

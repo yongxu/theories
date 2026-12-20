@@ -1,7 +1,7 @@
 import Dao.Core.Meta
-import Dao.Core.Observation
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Data.Matrix.Basic
@@ -22,7 +22,7 @@ import Mathlib.Tactic
 Rank 2 Mathlib-backed geometry of Transformer superposition, non-smooth activations, and low-rank
 LoRA adaptation over `Dao.Core.{Meta,Observation,Boundaries}` and `Dao.Analysis.{Operational,Dynamics}`:
 
-1. **`lowRankHeadNullspaceFiberSplit`** (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+1. **`lowRankHeadNullspaceFiberSplit`** (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
    For `dHead < dModel`, every linear head projection `W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)`
    admits a nontrivial kernel direction `v ≠ 0` (`W v = 0`, `0 < eucSqNorm v`), inducing
    shift invariance `W (x + c • v) = W x`, `FiberSplit W (fun x => x = v)`,
@@ -51,23 +51,23 @@ namespace Dao.Learning.SuperpositionAndLoRA
 open scoped BigOperators RealInnerProductSpace Topology
 open Classical
 open Matrix
-open Dao.Core.Observation
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Dynamics
 
 /-! ## 1. Low-Rank Attention Head Nullspace FiberSplit -/
 
 /-- **Low-Rank Head Nullspace FiberSplit (`lowRankHeadNullspaceFiberSplit`, P1 obstruction):**
-refines `Dao.Core.Observation.agreeRefutesClosedCert`:
+refines `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`:
 For any `dHead < dModel` and ANY linear head projection
 `W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)`:
 1. There exists `v ≠ 0` in `LinearMap.ker W` (`W v = 0` and `0 < eucSqNorm v`).
 2. `W` is shift-invariant along `v`: `∀ x c, W (x + c • v) = W x`.
 3. Both `fun x => x = v` and `fun x => 0 < eucDot x v` suffer `FiberSplit W`.
-4. Every `W`-closed certificate (`Dao.Core.Observation.agreeRefutesClosedCert`) and every
+4. Every `W`-closed certificate (`Dao.Core.Kernel.Observation.agreeRefutesClosedCert`) and every
    `W`-decoder (`fiberSplitRefutesReadsOff`) is refuted on both predicates. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem lowRankHeadNullspaceFiberSplit {dModel dHead : ℕ} (hd : dHead < dModel)
     (W : (Fin dModel → ℝ) →ₗ[ℝ] (Fin dHead → ℝ)) :
     ∃ v : Fin dModel → ℝ,
@@ -540,7 +540,7 @@ theorem loraTangentRankTwoRBound {dOut dIn r : ℕ}
 /-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
 /-- **Finite Superposition Prefix Never Certifies (`finiteSuperpositionPrefixNeverCertifies`, `验 ⊭`):**
-`Dao.Core.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
+`Dao.Core.Kernel.FiniteLog.splitPassesBad` specialization on constant vs. `N + 1`-jump streams. -/
 theorem finiteSuperpositionPrefixNeverCertifies (N : ℕ) :
     let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
     let withinCap : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 0
@@ -551,13 +551,13 @@ theorem finiteSuperpositionPrefixNeverCertifies (N : ℕ) :
   intro prefixObs withinCap seqBad refutes hSound
   have hAgree : prefixObs (fun _ => 0) = prefixObs seqBad :=
     funext fun i => by simp [prefixObs, seqBad, Nat.lt_succ_iff.mp i.isLt]
-  exact ⟨Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
+  exact ⟨Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => prefixObs)
       (D := fun _ => True) (Safe := withinCap) (T := N) trivial (fun _ => rfl) hAgree
       refutes fun seq _ hs => hSound seq hs,
     fun h => by have := h (N + 1); simp [seqBad] at this⟩
 
 /-- **Superposition Law Fails to Entail Counterfactual Orientation (`superpositionNotEntailsOrientation`, `独 ⊭`):**
-Via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
+Via `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`. -/
 theorem superpositionNotEntailsOrientation :
     ¬ (∀ d' v' : Bool, d' = true → v' = true) :=
   ParamIndep.cannotEntail

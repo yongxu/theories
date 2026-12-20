@@ -1,9 +1,9 @@
 import Dao.Core.Meta
-import Dao.Core.Unfolding
-import Dao.Core.Persistence
-import Dao.Core.StorageEscape
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.StorageEscape
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Operational
 import Dao.Analysis.Dynamics
 import Mathlib.Analysis.Matrix.Spectrum
@@ -55,19 +55,19 @@ Attacks the discrete-time local stability problem for a **surrogate fixed-point 
    - `multiEosCrossModeHardeningEscapeWall`: Exhibits `Q = !![q, -c; -c, q]` (`0 < q < c`)
      where every 1D slice has positive softening `q > 0`, yet the invariant diagonal manifold
      `z₀ = z₁, u₀ = u₁` strictly grows `V` on every off-equilibrium step and escapes every bounded
-     tube `V ≤ R` in finite time, refuting `Dao.Core.Persistence.ViabilityKernel`.
+     tube `V ≤ R` in finite time, refuting `Dao.Core.Kernel.Fixpoint.ViabilityKernel`.
 
 5. **Pillar 5 — Permanent Firewalls (`验 ⊭` and `独 ⊭`):**
-   - `multiEosFinitePrefixNeverCertifies` (via `Dao.Core.FiniteLog` / `Boundaries`)
-   - `multiEosDynamicsNotEntailsNormative` (via `Dao.Core.Boundaries.ParamIndep`)
+   - `multiEosFinitePrefixNeverCertifies` (via `Dao.Core.Kernel.FiniteLog` / `Boundaries`)
+   - `multiEosDynamicsNotEntailsNormative` (via `Dao.Core.Kernel.Boundaries.ParamIndep`)
 -/
 
 namespace Dao.Learning.MultiEigenvalueEoS
 
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Dynamics
 open scoped BigOperators Matrix
@@ -2697,10 +2697,10 @@ private theorem multiEosIssStepInvariance {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
 /-- **Pillar 3b (`multiEosIssStabilityTubeViability`):**
 Local ISS stability of the fixed point `(zStar, uStar)` of `multiEosPerturbedStep`: under bounded
 nonlinear step remainders `(rz, ru)` within the explicit ISS envelope (`eps * Ciss ≤ cDiss * R`
-and `rz ∈ range(Γ)`), `MultiEosInTube` is a `Dao.Core.Persistence.ViabilityCert` and certifies
+and `rz ∈ range(Γ)`), `MultiEosInTube` is a `Dao.Core.Kernel.Fixpoint.ViabilityCert` and certifies
 eternal `ViabilityKernel` for the disturbed process on `ℝ^m × ℝ^k` (note `hQSymm` is retained for
 signature compatibility and is unused in the proof). -/
-@[pillar P2 construction, refines Dao.Core.Persistence.kernelIffCert]
+@[pillar P2 construction, refines Dao.Core.Kernel.Fixpoint.kernelIffCert]
 theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
     {uStarMin uStarMax lamMin LG LQ muQ ρ γ : ℝ}
@@ -3043,7 +3043,7 @@ private theorem multiEosCrossModeDiagTubeEscape (q c uStarVal : ℝ)
     exact (div_lt_iff₀ hEpsPos).mp hGt
   let energy (s : (Fin 2 → ℝ) × (Fin 2 → ℝ)) := multiEosHamiltonian zStar uStar s.1 s.2
   let diag (s : (Fin 2 → ℝ) × (Fin 2 → ℝ)) := s.1 0 = s.1 1 ∧ s.2 0 = s.2 1
-  apply Dao.Core.StorageEscape.boundedStorageNotViable (P := P) realOrderedScale guard
+  apply Dao.Core.Dissipation.StorageEscape.boundedStorageNotViable (P := P) realOrderedScale guard
     energy diag (multiEosTraj sys s₀) (fun t => V0 + (t : ℝ) * epsStep) (fun v => v + epsStep) R T
     (fun _ _ => Reach.ofStep (a := ()) rfl)
     ⟨⟨hzEq₀, huEq₀⟩, by change V0 + (0 : ℕ) * epsStep ≤ V0; simp⟩
@@ -3177,7 +3177,7 @@ where every 1D single-mode slice has strictly positive quartic softening `q > 0`
 3. For every tube radius `R > 0`, every off-equilibrium diagonal state `s₀` inside the positive
    bounded tube `K_R := {s | (∀ i, 0 < s.2 i) ∧ V(s) ≤ R}`, and every sufficiently small `η > 0`,
    the trajectory escapes `K_R` in finite time — refuting `ViabilityKernel` (and hence any
-   `Dao.Core.Persistence.ViabilityCert` containing `s₀`). -/
+   `Dao.Core.Kernel.Fixpoint.ViabilityCert` containing `s₀`). -/
 @[pillar P4 obstruction, refines Dao.Analysis.Dynamics.twoTimescaleDecouplingBound]
 theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
     (hqPos : 0 < q) (hCross : q < c) (huStarPos : 0 < uStarVal) :
@@ -3257,7 +3257,7 @@ def multiEosAuditPrefix (T : ℕ) (tr : ℕ → ℝ) : Fin (T + 1) → ℝ :=
   fun i => tr i.1
 
 /-- **Model-World Boundary (`验 ⊭`, `multiEosFinitePrefixNeverCertifies`):**
-`Dao.Core.FiniteLog` specialization on real-valued sequences: no finite prefix (`T + 1` steps)
+`Dao.Core.Kernel.FiniteLog` specialization on real-valued sequences: no finite prefix (`T + 1` steps)
 certifies eternal tube confinement. -/
 theorem multiEosFinitePrefixNeverCertifies (T : ℕ)
     {bound safeVal badVal : ℝ} (hSafe : safeVal ≤ bound) (hBad : bound < badVal) :
@@ -3282,15 +3282,15 @@ theorem multiEosFinitePrefixNeverCertifies (T : ℕ)
     have hNotLe : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
     simp only [trJump, hNotLe, ↓reduceIte] at h1
     linarith
-  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun _ => multiEosAuditPrefix T)
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun _ => multiEosAuditPrefix T)
       (fun _ => True) (fun tr => ∀ t, tr t ≤ bound) T :=
     ⟨trSafe, trJump, trivial, trivial, hAgree, hYes, hNo⟩
   refine ⟨hAgree, ⟨hYes, hNo⟩, ?_, ?_⟩
   · intro cert hClosed ⟨hComp, hSound⟩
-    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
       ⟨fun x _ => hComp x, fun x _ => hSound x⟩
   · intro refutes hSound
-    exact Dao.Core.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => multiEosAuditPrefix T)
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (prefixOf := fun _ => multiEosAuditPrefix T)
       (D := fun _ => True) (T := T) trivial hYes hAgree refutes fun tr _ ht => hSound tr ht
 
 /-- Satisfiable joint multi-eigenvalue EoS structural law `(η, μ_Q, λ_min, γ)` independent of
@@ -3300,7 +3300,7 @@ def MultiEosStructuralLaw (p : ℝ × ℝ × ℝ × ℝ) (_v : Bool) : Prop :=
   0 < η ∧ 0 < muQ ∧ 0 < lamMin ∧ 0 < γ
 
 /-- **Law-Norm Boundary (`独 ⊭`, `multiEosDynamicsNotEntailsNormative`):**
-`Dao.Core.Boundaries.ParamIndep.cannotEntail` specialization for `MultiEosStructuralLaw`. -/
+`Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` specialization for `MultiEosStructuralLaw`. -/
 theorem multiEosDynamicsNotEntailsNormative :
     ParamIndep MultiEosStructuralLaw ∧
     ¬ (∀ p v, MultiEosStructuralLaw p v → v = true) := by

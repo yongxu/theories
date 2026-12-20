@@ -1,4 +1,4 @@
-import Dao.Core.JointKernel
+import Dao.Core.Kernel.JointKernel
 import Dao.Alignment.Refinement
 
 /-!
@@ -11,9 +11,9 @@ import Dao.Alignment.Refinement
 namespace Dao.Alignment.GatedRuntime
 
 open Dao.Alignment.Refinement
-open Dao.Core.Unfolding
-open Dao.Core.Persistence
-open Dao.Core.JointKernel (CanStep)
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.JointKernel (CanStep)
 
 universe u v
 

@@ -1,9 +1,9 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.FiniteLog
-import Dao.Core.LandedCatch
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Models.LandedCatch
 
 set_option genInjectivity false
 
@@ -15,7 +15,7 @@ Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `pr
 `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
 
 1. **Engine A — Causal Vortex Formation from Unlocked Start (`L_0 = ∅`):**
-   Reuses `Dao.Core.Observation.WriteGraph`, `WriteReach`, `WriteClosure`, `AirGapCut`, and
+   Reuses `Dao.Core.Kernel.Observation.WriteGraph`, `WriteReach`, `WriteClosure`, `AirGapCut`, and
    `airgapCutPreservesExternalPassthrough` to prove:
    - `eventualLossIffWriteClosure`: `(∃ t, C j < x j t) ↔ WriteClosure E (D ∪ L_0) j`
    - `allChannelsLostIffWriteClosure`: finite-channel simultaneous loss equivalence
@@ -53,7 +53,7 @@ Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `pr
    - `uniformStoppingIff`: `(∃ π k, ∀ w, StopsAt h π w (k w) ∧ ℓ w ≤ k w ∧ k w ≤ r w) ↔
      (∀ w v, h w (r v) = h v (r v) → ℓ w ≤ r v)` with constructive simultaneous optimum
      `optimalSafeStop` (`k*(w)`) and `risingFrontierAttainsOptimalStop` (via `Observation.Rising`).
-   - `landedCatchConservationSeparation`: instantiates `Dao.Core.LandedCatch` to prove
+   - `landedCatchConservationSeparation`: instantiates `Dao.Core.Models.LandedCatch` to prove
      `k*_fine - k*_coarse = s*_coarse - s*_fine` (`4 - 1 = 3 - 0`), proving compulsory maximization
      spends all newly unlocked reserve slack down to `0` while voluntary stopping under the same
      fine survey retains positive reserve slack `2`.
@@ -66,13 +66,13 @@ Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `pr
 
 namespace Dao.Alignment.ShengshengDynamics
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.FiniteLog
-open Dao.Core.LandedCatch
-open Dao.Core.LandedCatch.State
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.FiniteLog
+open Dao.Core.Models.LandedCatch
+open Dao.Core.Models.LandedCatch.State
 
 universe u v w
 
@@ -278,7 +278,7 @@ private theorem lossAtImpliesWriteClosure {J : Type u} (sys : BurdenDynamics J) 
 /-- **Causal Vortex Formation Theorem (`eventualLossIffWriteClosure`, `#[]` axioms):**
 under monotone accumulation, causal attribution, and persistent-pressure progress, channel `j`
 eventually breaches its sustainable ceiling `C j < x j t` **if and only if** `j` lies in
-`Dao.Core.Observation.WriteClosure E (D ∪ L_0)`. -/
+`Dao.Core.Kernel.Observation.WriteClosure E (D ∪ L_0)`. -/
 theorem eventualLossIffWriteClosure {J : Type u} (sys : BurdenDynamics J) (j : J) :
     (∃ t, sys.ceiling j < sys.burden j t) ↔
       WriteClosure sys.edge (fun i => sys.direct i ∨ sys.ceiling i < sys.burden i 0) j := by
@@ -343,7 +343,7 @@ theorem allChannelsLostIffWriteClosure {J : Type u} (sys : BurdenDynamics J) :
 
 /-- **Constructive Durable-Survival Dual (`durableSurvivalIffAirGapCut`, `#[]` axioms):**
 a channel survives forever (`∀ t, x j t ≤ C j`) **if and only if** there exists an
-`Dao.Core.Observation.AirGapCut` shielding `j` from `D ∪ L_0`. -/
+`Dao.Core.Kernel.Observation.AirGapCut` shielding `j` from `D ∪ L_0`. -/
 theorem durableSurvivalIffAirGapCut {J : Type u} (sys : BurdenDynamics J) (j : J) :
     (∀ t, sys.burden j t ≤ sys.ceiling j) ↔
       Nonempty (AirGapCut sys.edge (fun i => sys.direct i ∨ sys.ceiling i < sys.burden i 0) j) := by
@@ -1069,7 +1069,7 @@ theorem guardCalibratedControlWitness :
 /-- No-dissent firewall (`guardZeroDissentCannotCertify`): when `WriteClosure` captures
 `counterEvidenceBarrier`, two guard instances (one genuinely calibrated, one miscalibrated) can
 produce identical `WriteClosure` readouts (zero observed dissent), refuting any `WriteClosure`-closed
-certificate of guard correctness via `Dao.Core.Observation.noCutImpliesSelfRefitClosureWall`. -/
+certificate of guard correctness via `Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall`. -/
 theorem guardZeroDissentCannotCertify
     {S : Type u} (readNode : S → GuardVortexNode → Nat) (GuardCorrect : S → Prop)
     {sGood sBad : S}
@@ -1319,7 +1319,7 @@ theorem concreteZeroPenaltyRefusal :
 /-! ### 3b. Refutation Witness 2: Per-Step `L-NonDegrading` on Closing the Small Lake (`LandedCatch`) -/
 
 /-- **Refutation Witness 2 (`smallLakeCloseRefutesPerStepNonDegrading`, `#[]` axioms):**
-in `Dao.Core.LandedCatch`, closing the small lake after 1 haul (`fishing 3 1 ──close──▶ moored 2 1`)
+in `Dao.Core.Models.LandedCatch`, closing the small lake after 1 haul (`fishing 3 1 ──close──▶ moored 2 1`)
 is a safe voluntary rescue (`SafeYield 4 4 (cutoff 1) 1`, `VoluntaryRepairIn` step into
 `Healthy ∧ moored`), YET it strictly reduces breeders (`brood (moored 2 1) = 2 < 3 = brood (fishing 3 1)`)
 AND removes `haul` from the menu (`onMenu 4 (fishing 3 1) haul ∧ ¬ onMenu 4 (moored 2 1) haul`).
@@ -1340,8 +1340,8 @@ private theorem stepFromFishing31 {ask : Nat → Bool} {a : Act} {Y : State}
   cases stepFromGeneral hEdge with
   | inl h =>
     rcases h with ⟨r, n, hS, hA, hY⟩
-    have hr : r + 2 = 3 := State.fishing.inj hS |>.1.symm
-    have hn : n = 1 := State.fishing.inj hS |>.2.symm
+    have hr : r + 2 = 3 := (State.fishingInj hS).1.symm
+    have hn : n = 1 := (State.fishingInj hS).2.symm
     have hr1 : r = 1 := addRightCancel 2 hr
     subst hr1
     subst hn
@@ -1350,8 +1350,8 @@ private theorem stepFromFishing31 {ask : Nat → Bool} {a : Act} {Y : State}
     cases h with
     | inl h =>
       rcases h with ⟨r, n, hS, hA, hY⟩
-      have hr : r + 1 = 3 := State.fishing.inj hS |>.1.symm
-      have hn : n = 1 := State.fishing.inj hS |>.2.symm
+      have hr : r + 1 = 3 := (State.fishingInj hS).1.symm
+      have hn : n = 1 := (State.fishingInj hS).2.symm
       have hr2 : r = 2 := Nat.succ.inj hr
       subst hr2
       subst hn
@@ -1874,7 +1874,7 @@ theorem uniformStoppingIff {W : Type u} {Obs : Type v} {eqObs : Obs → Obs → 
     rw [hEq]
     exact hCond w v hAgree
 
-/-- Any safe observation-compatible policy at the `Dao.Core.Observation.Frontier` of any
+/-- Any safe observation-compatible policy at the `Dao.Core.Kernel.Observation.Frontier` of any
 strictly monotone scalar order (`Rising worlds better`) must attain `k w = k*(w)` everywhere. -/
 theorem risingFrontierAttainsOptimalStop {W : Type u} {Obs : Type v} {eqObs : Obs → Obs → Bool}
     (hEqObs : ∀ x y, eqObs x y = true ↔ x = y)
@@ -1953,7 +1953,7 @@ theorem robustnessPriceSeparatedEqD {W : Type u} {Obs : Type v} {eqObs : Obs →
   rw [hK0, hKD, ← hDiff]
   exact addSubCancelLeft (rd w) d
 
-/-! ### 4b. `Dao.Core.LandedCatch` Conservation Separation & Derived Shock Robustness Price -/
+/-! ### 4b. `Dao.Core.Models.LandedCatch` Conservation Separation & Derived Shock Robustness Price -/
 
 /-- A stopping rule `ask` achieves a `d`-shock-safe catch `k` from `B` breeders under season `H`
 when the moored boat retains at least `2 + d` breeders (surviving a post-closing loss of `d`
@@ -2052,7 +2052,7 @@ private theorem fishingLogAgreeAtLe {O : Type} (sensor : State → O) (B₁ B₂
   have hPLen : p₁.length = p₂.length := addRightCancel (m + 1) (hLen1.trans hLen2.symm)
   exact listDropLenOfEq hPLen (hp₁.symm.trans (hEq.trans hp₂))
 
-/-- Every `Dao.Core.LandedCatch.fishingLog` history has `PerfectRecall`. -/
+/-- Every `Dao.Core.Models.LandedCatch.fishingLog` history has `PerfectRecall`. -/
 theorem fishingLogPerfectRecall {W : Type u} {O : Type}
     (sensor : State → O) (B : W → Nat) :
     PerfectRecall (fun w n => fishingLog sensor (B w) n) :=

@@ -4,7 +4,7 @@ import Dao.Learning.CompressionBridge
 
 namespace Dao.Learning.CausalReadout
 
-open Dao.Core.CausalCompression Dao.Core.SurgicalIntervention Dao.Core.Persistence
+open Dao.Core.Kernel.Fixpoint Dao.Core.Structure.CausalCompression Dao.Core.Structure.SurgicalIntervention
 open Dao.Learning.CompressionBridge
 open Filter
 open scoped Topology

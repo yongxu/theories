@@ -1,9 +1,9 @@
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Handoff
-import Dao.Core.LandedCatch
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.Handoff
+import Dao.Core.Models.LandedCatch
 import Dao.Alignment.ShengshengSkeleton
 import Dao.Alignment.ShengshengDynamics
 import Dao.Alignment.TimelyObservation
@@ -45,14 +45,14 @@ and `ShengshengDynamics` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCu
 
 namespace Dao.Alignment.ShengshengBoundary
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Handoff
-open Dao.Core.LandedCatch
-open Dao.Core.LandedCatch.State
-open Dao.Core.LandedCatch.Act
+open Dao.Core.Kernel.Arithmetic
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.Handoff
+open Dao.Core.Models.LandedCatch
+open Dao.Core.Models.LandedCatch.State
+open Dao.Core.Models.LandedCatch.Act
 open Dao.Alignment.ShengshengSkeleton
 open Dao.Alignment.ShengshengDynamics
 open Dao.Alignment.TimelyObservation
@@ -1166,7 +1166,7 @@ structure StopState (W : Type u) : Type u where
   round : Nat
   moored : Bool
 
-/-- Stopping plant as a `BoundarySystem` over `StopState W` and `Dao.Core.LandedCatch.Act`:
+/-- Stopping plant as a `BoundarySystem` over `StopState W` and `Dao.Core.Models.LandedCatch.Act`:
 `floor` requires `round ≤ r world`; `haul` increments `round` while unmoored; `close` moors at
 the current `round`; `idle` keeps a moored state safely stationary. -/
 def stopBoundarySys {W : Type u} (r : W → Nat) :
@@ -1485,7 +1485,7 @@ private theorem eqListTrue {O : Type} {eqO : O → O → Bool}
       rw [(hEqO x x).mpr rfl, (eqListTrue hEqO xs xs).mpr rfl]
       rfl
 
-/-- Embed `StopState W` into `Dao.Core.LandedCatch.State` under initial breeder stock `B`.
+/-- Embed `StopState W` into `Dao.Core.Models.LandedCatch.State` under initial breeder stock `B`.
 Scope note (safe fishing-prefix simulation, NOT unrestricted step/post-closure observation
 isomorphism):
 - `stopBoundarySys` leaves `.haul` enabled whenever `s.moored = false` (even at `s.round = H`,
@@ -1795,7 +1795,7 @@ theorem landedCatchStoppingRunCorrespondence {W : Type u} {O : Type}
     fun _ => rfl, fun _ => rfl,
     fun ask m a y' hStep => (hSim.2.2.2 w (k w)).2.2 ask m a y' hStep⟩
 
-/-- Coupled `Dao.Core.LandedCatch` specialization (`B w ≥ 3 + d`, `r w := natMin H (B w - (3 + d))`)
+/-- Coupled `Dao.Core.Models.LandedCatch` specialization (`B w ≥ 3 + d`, `r w := natMin H (B w - (3 + d))`)
 certifying:
 1. `BestSafeShock H (B w) d (r w)` for every world;
 2. Safe fishing-prefix physical simulation `LandedSafePrefixSim H d B` (`n < r w` `.haul`,

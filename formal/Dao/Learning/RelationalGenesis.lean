@@ -1,12 +1,13 @@
 import Dao.Core.Meta
-import Dao.Core.Arithmetic
-import Dao.Core.Unfolding
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.Composition
-import Dao.Core.Openness
-import Dao.Core.Boundaries
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.Arithmetic
+import Dao.Core.Kernel.Unfolding
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.OrderedScale
+import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Kernel.Openness
+import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 
 /-!
 # Relational Genesis of Transformer Organs (`Dao.Learning.RelationalGenesis`)
@@ -16,33 +17,33 @@ Pure `0`-axiom `Init` + `Dao.Core.*` Rank-2 domain module (`0 sorryAx`, `0 prope
 distilling the relational genesis of Transformer architectural organs and their structural boundaries:
 
 1. **`P2` Residual Viability Bus vs. Contractive Chain Drain & Unbounded Explosion Wall:**
-   - `pureChainDrainsVsResidualBusPreserves` (`@[pillar P2 construction, refines Dao.Core.Arithmetic.residualStackUniformFloor]`):
+   - `pureChainDrainsVsResidualBusPreserves` (`@[pillar P2 construction, refines intLipResidualShiftFloor]`):
      any contractive chain (`2 * f x ≤ x`) drains to `0` refuting `ViabilityKernel`, while
      `residualBusProc` keeps `{s | floor ≤ s}` `Closed`, `ViabilityKernel`, and `Gfp`, and
-     `residualStackUniformFloor` preserves injectivity across bounded Lipschitz residual stacks.
+     `intLipResidualShiftFloor` preserves injectivity across bounded Lipschitz residual stacks.
    - `unboundedResidualExplosionWall` (`@[pillar P2 obstruction]`): unnormalized positive residual
      branches escape every `{s | s ≤ R}` within `R + 1` steps, while `preNormResProc` restores
      two-sided `[floor, R]` `Closed`/`ViabilityKernel`/`Gfp` invariance.
 2. **`P3` Dynamic Context-Dependent Gluing & Multi-Head Polyphony:**
-   - `fixedTopologyFiberSplitVsDynamicGluing` (`@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   - `fixedTopologyFiberSplitVsDynamicGluing` (`@[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):
      for every fixed positional index `pos`, `staticPosProj pos` induces `FiberSplit` on
      `contextTarget`, refuting decoders and closed certs, while `dynAttnProj` eliminates it.
    - `singleHeadCrossedObstructionVsMultihead` (`@[pillar P3 construction]`): every convex
      single-head mix (`0 < K`, `α ≤ K`) suffers `FiberSplit` on `crossedTarget`, resolved by
      2-head `multiHeadMix`.
 3. **`P4 × P1` Expand-Cut-Project MLP (`d → w → d`) vs. Linear-Transport Blindness:**
-   - `linearTransportBlindToParityVsExpandCut` (`@[pillar P4 obstruction, refines Dao.Core.Openness.claimsIncomplete]`):
+   - `linearTransportBlindToParityVsExpandCut` (`@[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.claimsIncomplete]`):
      every affine threshold `(w0, w1, b, τ : Int)` fails XOR parity; `symLinearSum` suffers
      `FiberSplit` on asymmetric conjunction; `mlpAnd` and `mlpParity` compute exact conjunction
-     and parity; paired with `Dao.Core.Openness.claimsIncomplete`.
+     and parity; paired with `Dao.Core.Kernel.Openness.claimsIncomplete`.
 4. **`P1 × P2` Metabolic Compression, Surgery Dilemma & Coupled Survival:**
-   - `dissipativePressureForcesCompression` (`@[pillar P1 obstruction, refines Dao.Core.Composition.natPigeonholeBounded]`):
+   - `dissipativePressureForcesCompression` (`@[pillar P1 obstruction, refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded]`):
      `substrateCapDiss` keeps `{x | x ≤ C}` viable (`neutralPairGfpViability`), while `0 < C < M`
      forces slot collisions (`natPigeonholeBounded`) and `FiberSplit`.
    - `entangledSubstrateSurgeryDilemma` (`@[pillar P1 obstruction]`): `sharedProj` suffers
      `FiberSplit` on `wantComply` (shared ablation collapses benign utility while shallow refusal
      revives), resolved by `anchoredProj`.
-   - `anchoredCouplingSurvivesVsUnanchoredStripped` (`@[pillar P2 construction, refines Dao.Core.Persistence.cyclicPairDissipativeInvariant]`):
+   - `anchoredCouplingSurvivesVsUnanchoredStripped` (`@[pillar P2 construction, refines Dao.Core.Dissipation.OrderedScale.cyclicPairDissipativeInvariant]`):
      unanchored decay drains `partner` to `0` (`¬ ViabilityKernel`), while `coupledPair`
      (`cyclicPairDissipativeInvariant`) and `anchoredDetProc` preserve `coopGuard`.
 5. **Permanent Firewalls (`验 ⊭` & `独 ⊭`) & Master Theorem:**
@@ -52,13 +53,210 @@ distilling the relational genesis of Transformer architectural organs and their 
 
 namespace Dao.Learning.RelationalGenesis
 
-open Dao.Core.Arithmetic
-open Dao.Core.Unfolding
-open Dao.Core.Observation
-open Dao.Core.Persistence
-open Dao.Core.Composition
-open Dao.Core.Openness
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Arithmetic
+
+/-! ## 0. Integer Lipschitz Residual Lower-Bound Floor (Moved from `Core.Arithmetic` §5)
+
+Scope note (integer rigidity): because `ResidualShaper.fn : Int → Int` acts on `Int`,
+testing adjacent points `x + 1, x` forces `f` to be constant whenever `m < k`.
+-/
+
+def listSum : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + listSum xs
+
+def prodCompl (k : Nat) : List Nat → Nat
+  | [] => 1
+  | m :: ms => (k - m) * prodCompl k ms
+
+theorem weierstrassPair {k m s : Nat} (hms : m + s ≤ k) :
+    k * (k - (m + s)) ≤ (k - m) * (k - s) := by
+  cases Nat.le.dest hms with
+  | intro r hr =>
+    have hr1 : k - (m + s) = r := by
+      rw [← hr]
+      exact addSubCancelLeft (m + s) r
+    have hkEq : k = m + s + r := hr.symm
+    have hkm : k - m = s + r := by
+      rw [hkEq, Nat.add_assoc]
+      exact addSubCancelLeft m (s + r)
+    have hks : k - s = m + r := by
+      rw [hkEq, Nat.add_right_comm m s r, Nat.add_comm (m + r) s]
+      exact addSubCancelLeft s (m + r)
+    rw [hr1, hkm, hks, hkEq]
+    rw [addMulSplit (m + s) r r, addMulSplit m s r,
+      Nat.mul_add (s + r) m r, addMulSplit s r m, addMulSplit s r r]
+    have hcomm : s * m + r * m + (s * r + r * r) =
+        (m * r + s * r + r * r) + s * m := by
+      rw [Nat.mul_comm r m, Nat.add_assoc (s * m) (m * r) (s * r + r * r),
+        Nat.add_comm (s * m) (m * r + (s * r + r * r)), Nat.add_assoc (m * r) (s * r) (r * r)]
+    rw [hcomm]
+    exact Nat.le_add_right _ _
+
+/-- Discrete Weierstrass inequality over a list of Lipschitz bounds (`0` axioms). -/
+theorem weierstrassList (k : Nat) :
+    ∀ ms : List Nat, listSum ms ≤ k →
+      natPow k ms.length * (k - listSum ms) ≤ k * prodCompl k ms
+  | [], _ => by
+    change 1 * (k - 0) ≤ k * 1
+    rw [Nat.one_mul, Nat.mul_one, Nat.sub_zero]
+    exact Nat.le_refl k
+  | m :: ms, hle => by
+    have hsumLe : listSum ms ≤ k := Nat.le_trans (Nat.le_add_left _ m) hle
+    have ih := weierstrassList k ms hsumLe
+    have hpair := weierstrassPair hle
+    change natPow k (ms.length + 1) * (k - (m + listSum ms)) ≤ k * ((k - m) * prodCompl k ms)
+    have hpow : natPow k (ms.length + 1) = natPow k ms.length * k := by
+      change k * natPow k ms.length = natPow k ms.length * k
+      exact Nat.mul_comm k (natPow k ms.length)
+    rw [hpow, mulAssocNat]
+    have h1 : natPow k ms.length * (k * (k - (m + listSum ms))) ≤
+        natPow k ms.length * ((k - m) * (k - listSum ms)) :=
+      Nat.mul_le_mul_left _ hpair
+    have h2 : natPow k ms.length * ((k - m) * (k - listSum ms)) =
+        (k - m) * (natPow k ms.length * (k - listSum ms)) := by
+      rw [← mulAssocNat, Nat.mul_comm (natPow k ms.length) (k - m), mulAssocNat]
+    have h3 : (k - m) * (natPow k ms.length * (k - listSum ms)) ≤
+        (k - m) * (k * prodCompl k ms) :=
+      Nat.mul_le_mul_left _ ih
+    have h4 : (k - m) * (k * prodCompl k ms) = k * ((k - m) * prodCompl k ms) := by
+      rw [← mulAssocNat, Nat.mul_comm (k - m) k, mulAssocNat]
+    exact Nat.le_trans h1
+      (Eq.subst (motive := fun n => _ ≤ n) h4 (Eq.subst (motive := fun n => n ≤ _) h2.symm h3))
+
+/-- Scaled integer Lipschitz bound: `k * |f x - f y| ≤ m * |x - y|` for `f : Int → Int`.
+Note: because the domain is `Int`, testing adjacent points `x + 1, x` gives
+`k * (f (x + 1) - f x).natAbs ≤ m`; whenever `m < k`, `f` is constant on `Int`. -/
+def LipBound (k m : Nat) (f : Int → Int) : Prop :=
+  ∀ x y : Int, k * (f x - f y).natAbs ≤ m * (x - y).natAbs
+
+/-- A single residual layer `x ↦ x + fn x` with Lipschitz bound `m ≤ k`. -/
+structure ResidualShaper (k : Nat) where
+  fn : Int → Int
+  m : Nat
+  mLeK : m ≤ k
+  lip : LipBound k m fn
+
+def applyResidual (k : Nat) (L : ResidualShaper k) (x : Int) : Int :=
+  x + L.fn x
+
+def applyStack (k : Nat) : List (ResidualShaper k) → Int → Int
+  | [], x => x
+  | L :: ls, x => applyStack k ls (applyResidual k L x)
+
+def stackBounds (k : Nat) : List (ResidualShaper k) → List Nat
+  | [] => []
+  | L :: ls => L.m :: stackBounds k ls
+
+theorem stackBoundsLength (k : Nat) :
+    ∀ ls : List (ResidualShaper k), (stackBounds k ls).length = ls.length
+  | [] => rfl
+  | _ :: ls => congrArg Nat.succ (stackBoundsLength k ls)
+
+theorem residualPassthroughLower {k m : Nat} {f : Int → Int}
+    (hLip : LipBound k m f) (hm : m ≤ k) (x y : Int) :
+    (k - m) * (x - y).natAbs ≤ k * ((x + f x) - (y + f y)).natAbs := by
+  have htri : (x - y).natAbs ≤ ((x + f x) - (y + f y)).natAbs + (-(f x - f y)).natAbs := by
+    have hEq := intSubAddDecomp x y (f x) (f y)
+    have h := intNatAbsAddLe ((x + f x) - (y + f y)) (-(f x - f y))
+    exact Eq.subst (motive := fun n => n ≤ _) (congrArg Int.natAbs hEq).symm h
+  have hneg : (-(f x - f y)).natAbs = (f x - f y).natAbs := intNatAbsNeg (f x - f y)
+  have htri' : (x - y).natAbs ≤ ((x + f x) - (y + f y)).natAbs + (f x - f y).natAbs :=
+    Eq.subst (motive := fun n => (x - y).natAbs ≤ ((x + f x) - (y + f y)).natAbs + n) hneg htri
+  have hmul : k * (x - y).natAbs ≤
+      k * ((x + f x) - (y + f y)).natAbs + k * (f x - f y).natAbs := by
+    rw [← Nat.mul_add]
+    exact Nat.mul_le_mul_left k htri'
+  have hstep : k * (x - y).natAbs ≤
+      k * ((x + f x) - (y + f y)).natAbs + m * (x - y).natAbs :=
+    Nat.le_trans hmul (Nat.add_le_add_left (hLip x y) _)
+  have hsplit : (k - m) * (x - y).natAbs + m * (x - y).natAbs = k * (x - y).natAbs := by
+    rw [← addMulSplit, subAddCancel hm]
+  have hstep' : (k - m) * (x - y).natAbs + m * (x - y).natAbs ≤
+      k * ((x + f x) - (y + f y)).natAbs + m * (x - y).natAbs :=
+    Eq.subst (motive := fun n => n ≤ _) hsplit.symm hstep
+  exact leOfAddLeAddRight (m * (x - y).natAbs) hstep'
+
+theorem residualStackProdLower (k : Nat) :
+    ∀ (ls : List (ResidualShaper k)) (x y : Int),
+      prodCompl k (stackBounds k ls) * (x - y).natAbs ≤
+        natPow k ls.length * (applyStack k ls x - applyStack k ls y).natAbs
+  | [], x, y => by
+    change 1 * (x - y).natAbs ≤ 1 * (x - y).natAbs
+    exact Nat.le_refl _
+  | L :: ls, x, y => by
+    have hTail := residualStackProdLower k ls (applyResidual k L x) (applyResidual k L y)
+    have hHead := residualPassthroughLower L.lip L.mLeK x y
+    change ((k - L.m) * prodCompl k (stackBounds k ls)) * (x - y).natAbs ≤
+      (k * natPow k ls.length) *
+        (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs
+    have h1 : ((k - L.m) * prodCompl k (stackBounds k ls)) * (x - y).natAbs =
+        prodCompl k (stackBounds k ls) * ((k - L.m) * (x - y).natAbs) := by
+      rw [mulAssocNat, Nat.mul_comm (k - L.m) (prodCompl k (stackBounds k ls) * (x - y).natAbs),
+        mulAssocNat, Nat.mul_comm (x - y).natAbs (k - L.m)]
+    have h2 : prodCompl k (stackBounds k ls) * ((k - L.m) * (x - y).natAbs) ≤
+        prodCompl k (stackBounds k ls) * (k * (applyResidual k L x - applyResidual k L y).natAbs) :=
+      Nat.mul_le_mul_left _ hHead
+    have h3 : prodCompl k (stackBounds k ls) * (k * (applyResidual k L x - applyResidual k L y).natAbs) =
+        k * (prodCompl k (stackBounds k ls) * (applyResidual k L x - applyResidual k L y).natAbs) := by
+      rw [← mulAssocNat, Nat.mul_comm (prodCompl k (stackBounds k ls)) k, mulAssocNat]
+    have h4 : k * (prodCompl k (stackBounds k ls) * (applyResidual k L x - applyResidual k L y).natAbs) ≤
+        k * (natPow k ls.length *
+          (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs) :=
+      Nat.mul_le_mul_left k hTail
+    have h5 : k * (natPow k ls.length *
+          (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs) =
+        (k * natPow k ls.length) *
+          (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs := by
+      rw [← mulAssocNat]
+    exact Nat.le_trans (Eq.subst (motive := fun n => n ≤ _) h1.symm h2)
+      (Eq.subst (motive := fun n => _ ≤ n) h5
+        (Eq.subst (motive := fun n => n ≤ _) h3.symm h4))
+
+/-- Discrete Weierstrass lower bound for an integer residual stack `ls` whose Lipschitz numerators
+sum to at most `k` (`0` axioms).
+
+Scope note (integer rigidity): because `ResidualShaper.fn : Int → Int` acts on `Int`,
+evaluating `LipBound k m f` at adjacent integers `x + 1, x` yields `k * (f (x + 1) - f x).natAbs ≤ m`.
+Hence whenever `m < k`, `f` is constant on `Int` (so each strictly contractive integer layer
+is just a translation, and `applyStack k ls` is a translation whenever `listSum (stackBounds k ls) < k`);
+when `listSum (stackBounds k ls) = k`, the lower bound `(k - k) * |x - y| = 0` is zero. -/
+theorem intLipResidualShiftFloor {k : Nat} (hk : 0 < k)
+    (ls : List (ResidualShaper k)) (hSum : listSum (stackBounds k ls) ≤ k) (x y : Int) :
+    (k - listSum (stackBounds k ls)) * (x - y).natAbs ≤
+      k * (applyStack k ls x - applyStack k ls y).natAbs := by
+  have hWeier := weierstrassList k (stackBounds k ls) hSum
+  rw [stackBoundsLength] at hWeier
+  have hProd := residualStackProdLower k ls x y
+  have h1 : (natPow k ls.length * (k - listSum (stackBounds k ls))) * (x - y).natAbs ≤
+      (k * prodCompl k (stackBounds k ls)) * (x - y).natAbs :=
+    Nat.mul_le_mul_right _ hWeier
+  have h2 : (k * prodCompl k (stackBounds k ls)) * (x - y).natAbs =
+      k * (prodCompl k (stackBounds k ls) * (x - y).natAbs) := by
+    rw [mulAssocNat]
+  have h3 : k * (prodCompl k (stackBounds k ls) * (x - y).natAbs) ≤
+      k * (natPow k ls.length * (applyStack k ls x - applyStack k ls y).natAbs) :=
+    Nat.mul_le_mul_left k hProd
+  have hPowPos : 0 < natPow k ls.length := natPowPos hk ls.length
+  have hCombine : natPow k ls.length * ((k - listSum (stackBounds k ls)) * (x - y).natAbs) ≤
+      natPow k ls.length * (k * (applyStack k ls x - applyStack k ls y).natAbs) := by
+    have hL : natPow k ls.length * ((k - listSum (stackBounds k ls)) * (x - y).natAbs) =
+        (natPow k ls.length * (k - listSum (stackBounds k ls))) * (x - y).natAbs := by
+      rw [← mulAssocNat]
+    have hR : natPow k ls.length * (k * (applyStack k ls x - applyStack k ls y).natAbs) =
+        k * (natPow k ls.length * (applyStack k ls x - applyStack k ls y).natAbs) := by
+      rw [← mulAssocNat, Nat.mul_comm (natPow k ls.length) k, mulAssocNat]
+    rw [hL, hR]
+    exact Nat.le_trans h1 (Eq.subst (motive := fun n => n ≤ _) h2.symm h3)
+  exact Nat.le_of_mul_le_mul_left hCombine hPowPos
+
+open Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.OrderedScale
+open Dao.Core.Structure.OrderAndCycles
+open Dao.Core.Kernel.Openness
+open Dao.Core.Kernel.Boundaries
 
 /-! ## §0. Constructive `Init` + `Dao.Core` Helpers (`0` Axioms) -/
 
@@ -368,9 +566,9 @@ private theorem applyStackZero (k : Nat) :
 1. Any contractive chain `f : Nat → Nat` obeying `2 * f x ≤ x` drains every initial signal
    `x₀` to `0` at depth `x₀`, falsifying `ViabilityKernel` for `fun s => 1 ≤ s`.
 2. `residualBusProc branch` keeps `{s | floor ≤ s}` `Closed`, `ViabilityKernel`, and `Gfp`.
-3. Via `Dao.Core.Arithmetic.residualStackUniformFloor`, any Lipschitz residual stack `ls` with
+3. Via `intLipResidualShiftFloor`, any Lipschitz residual stack `ls` with
    `listSum (stackBounds k ls) < k` preserves injectivity and non-vanishing signal floor. -/
-@[pillar P2 construction, refines Dao.Core.Arithmetic.residualStackUniformFloor]
+@[pillar P2 construction, refines intLipResidualShiftFloor]
 theorem pureChainDrainsVsResidualBusPreserves
     (f : Nat → Nat) (hContract : ∀ x, 2 * f x ≤ x)
     (branch : Nat → Nat → Nat) (floor : Nat) :
@@ -421,7 +619,7 @@ theorem pureChainDrainsVsResidualBusPreserves
     have hRemPos : 1 ≤ k - listSum (stackBounds k ls) := subPosFromLt hSumLt
     refine ⟨?_, ?_⟩
     · intro x y hNe hStackEq
-      have hFloor := residualStackUniformFloor hk ls hSumLe x y
+      have hFloor := intLipResidualShiftFloor hk ls hSumLe x y
       have hSelf : ∀ z : Int, z - z = 0 := intAddRightNeg
       rw [hStackEq, hSelf] at hFloor
       have hZeroR : k * (0 : Int).natAbs = 0 := Nat.mul_zero k
@@ -441,7 +639,7 @@ theorem pureChainDrainsVsResidualBusPreserves
         Nat.mul_pos hRemPos hAbsPos
       exact Nat.not_succ_le_zero 0 (Nat.le_trans hProdPos hFloor)
     · intro hZero x hx
-      have hFloor := residualStackUniformFloor hk ls hSumLe x 0
+      have hFloor := intLipResidualShiftFloor hk ls hSumLe x 0
       rw [applyStackZero k ls hZero, intSubZero, intSubZero] at hFloor
       have hLe : k ≤ k * (applyStack k ls x).natAbs := Nat.le_trans hx hFloor
       cases hAbs : (applyStack k ls x).natAbs with
@@ -587,7 +785,7 @@ private theorem lookupKeyOneZerosAppend (v : Nat) :
 (`fixedTopologyFiberSplitVsDynamicGluing`):**
 static positional projection induces `FiberSplit` for every `pos`, refuting decoders and
 `Closed` certs, while `dynAttnProj` eliminates `FiberSplit`. -/
-@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+@[pillar P3 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]
 theorem fixedTopologyFiberSplitVsDynamicGluing :
     (∀ pos : Nat,
       FiberSplit (staticPosProj pos) contextTarget ∧
@@ -754,8 +952,8 @@ private theorem affineXorBalance (w0 w1 b : Int) :
 (`linearTransportBlindToParityVsExpandCut`):**
 every affine `(w0, w1, b, τ : Int)` fails XOR parity; `symLinearSum` suffers `FiberSplit` on
 asymmetric conjunction; `mlpAnd` and `mlpParity` compute exact conjunction/XOR; paired with
-`Dao.Core.Openness.claimsIncomplete`. -/
-@[pillar P4 obstruction, refines Dao.Core.Openness.claimsIncomplete]
+`Dao.Core.Kernel.Openness.claimsIncomplete`. -/
+@[pillar P4 obstruction, refines Dao.Core.Kernel.Openness.claimsIncomplete]
 theorem linearTransportBlindToParityVsExpandCut :
     (∀ (w0 w1 b τ : Int),
       ¬ ∀ p : Bool × Bool, xorBool p = true ↔ τ ≤ affineMap w0 w1 b p) ∧
@@ -821,7 +1019,7 @@ def substrateCapDiss (C : Nat) : DiscreteDissipative Nat natOrderedScale Nat Uni
 (`dissipativePressureForcesCompression`):**
 `substrateCapDiss` keeps `{x | x ≤ C}` viable (`neutralPairGfpViability`), while `0 < C < M`
 forces slot collisions (`natPigeonholeBounded`) and `FiberSplit`. -/
-@[pillar P1 obstruction, refines Dao.Core.Composition.natPigeonholeBounded]
+@[pillar P1 obstruction, refines Dao.Core.Structure.OrderAndCycles.natPigeonholeBounded]
 theorem dissipativePressureForcesCompression
     (C M : Nat) (hC : 0 < C) (hLt : C < M) :
     (Closed ((substrateCapDiss C).allowedStepRel (fun _ _ => True))
@@ -949,7 +1147,7 @@ private theorem unanchoredPartnerEq (s₀ : CoopState) :
     change (historyAt unanchoredStep s₀ (fun _ => ()) t).partner - 1 = s₀.partner - (t + 1)
     rw [ih, subSub]
 
-/-- Dissipative bearer component for `Dao.Core.Persistence.coupledPair`. -/
+/-- Dissipative bearer component for `Dao.Core.Dissipation.OrderedScale.coupledPair`. -/
 def bearerDiss : DiscreteDissipative Nat natOrderedScale Nat Bool Unit where
   step x u x' := (u = true ∧ 1 ≤ x ∧ x' = x - 1) ∨ (u = false ∧ x' = x + 1)
   out _ _ := ()
@@ -974,7 +1172,7 @@ def bearerDiss : DiscreteDissipative Nat natOrderedScale Nat Bool Unit where
         exact Nat.le_refl x
       | inr h => exact Bool.noConfusion h.1
 
-/-- Dissipative partner component for `Dao.Core.Persistence.coupledPair`. -/
+/-- Dissipative partner component for `Dao.Core.Dissipation.OrderedScale.coupledPair`. -/
 def partnerDiss : DiscreteDissipative Nat natOrderedScale Nat Bool Unit where
   step y u y' := (u = true ∧ y' = y + 1) ∨ (u = false ∧ 1 ≤ y ∧ y' = y - 1)
   out _ _ := ()
@@ -1053,7 +1251,7 @@ private theorem anchoredDetPreservesGuard (floorB floorP capTot : Nat)
 (`anchoredCouplingSurvivesVsUnanchoredStripped`):**
 unanchored decay drains `partner` to `0` (`¬ ViabilityKernel`), while `coupledPair`
 (`cyclicPairDissipativeInvariant`) and `anchoredDetProc` preserve `coopGuard`. -/
-@[pillar P2 construction, refines Dao.Core.Persistence.cyclicPairDissipativeInvariant]
+@[pillar P2 construction, refines Dao.Core.Dissipation.OrderedScale.cyclicPairDissipativeInvariant]
 theorem anchoredCouplingSurvivesVsUnanchoredStripped
     (floorB floorP capTot : Nat) (hFloorP : 1 ≤ floorP) :
     (∀ s₀ : CoopState,
@@ -1179,15 +1377,15 @@ theorem finiteTrainingPrefixNeverCertifies (T : Nat) :
     have hAt := (hSafe (T + 1)).1
     rw [hBadNorm] at hAt
     exact Nat.not_succ_le_zero 0 hAt
-  have hSplit : Dao.Core.FiniteLog.PrefixSplit (fun k tr => tracePrefixTake k tr)
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (fun k tr => tracePrefixTake k tr)
       (fun _ => True) eternalSafe T :=
     ⟨trGood, trBad, trivial, trivial, hPrefixEq, hGood, hNotBad⟩
   refine ⟨trGood, trBad, hAgreeT, hPrefixEq, hGood, ⟨hNotBad, hBadNorm, hBadGate⟩, ?_, ?_⟩
   · intro refutes hSound
-    exact Dao.Core.FiniteLog.soundAlarmPassesMate (D := fun _ => True) trivial hGood hPrefixEq
+    exact Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate (D := fun _ => True) trivial hGood hPrefixEq
       refutes fun tr _ ht => hSound tr ht
   · intro cert hClosed ⟨hComp, hSound⟩
-    exact Dao.Core.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
+    exact Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert hSplit cert hClosed
       ⟨fun x _ => hComp x, fun x _ => hSound x⟩
 
 /-- Normative evaluative orientation (`向〔生〕`) independent of dynamical laws. -/
