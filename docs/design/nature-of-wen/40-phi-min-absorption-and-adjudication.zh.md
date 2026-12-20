@@ -16,7 +16,7 @@
 
 ## 二、形式闭环：`CrossModelTransfer.lean`（`#[]` 零公理）
 
-在 [`formal/Dao/Core/CrossModelTransfer.lean#L209-L276`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L209-L276) 中紧接 `dGuidedBackwardSimTransfersBoxSafe` 导入 `Dao.Core.Handoff` 并落盘以下零公理结论（已登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)）：
+[`CrossModelTransfer`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L179-L245) 用 [`Handoff.Range`](../../../formal/Dao/Core/Kernel/Handoff.lean) 指明交接时要覆盖哪些状态。以下结论由[公理审计](../../../formal/Dao/Test/Axioms.lean)核对。
 
 - **`Grounds {X} (B : Handoff.Range X) (Dom : X → Prop) := ∀ x, B.mem x → Dom x`** 及 **`M1DomTransferCert`**（打包 `Invariant (systemFlatProcess W) Dom ∧ DomainBackwardSim W M Dom R ∧ SafePullback R SafeM SafeW ∧ ViabilityKernel (systemFlatProcess M) SafeM s₀`）。
 - **`groundedTransferSound`**：两行归约至 `dGuidedBackwardSimTransfersBoxSafe`，证得只要 `Grounds B Dom` 且 `B.mem x₀ ∧ R s₀ x₀`，`ViabilityKernel` 安全即从 `M` 搬运至 `W`。
