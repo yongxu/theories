@@ -50,6 +50,7 @@
 
 | 文档 | 语言 | 单一职责 |
 | :--- | :---: | :--- |
+| [**让道理自己表达道理**](design/REASON-IN-USE.zh.md) | 中文 | 从两块门牌出发，允许读者补一行，检验旧判断，再追到一次实际选择。含架构建议与探路复查方法 |
 | [**`LOOP.md`**](LOOP.md) | EN | **对齐诚实核对账本（11 行）**：4 腿核验自检（`formal`/`empirical`/`runnable`/`fidelity`）与敞开欠账 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言与 10 分钟实作入口**：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **7 章形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经 `BestSound` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
