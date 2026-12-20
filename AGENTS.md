@@ -69,8 +69,8 @@
 
 ### 2. 应用定理也是一次辨认
 
-- **模世之界（验 ⊭）。** 若两条容许的轨迹到此刻为止的记录完全相同，此后一条安全、一条不安全，只看这段记录又从不误报的警报就会漏掉危险。在安全性对双重否定稳定的条件下，一个时刻有精确的前缀证书，当且仅当该时刻没有这样的分裂。见 [FiniteLog](formal/Dao/Core/FiniteLog.lean) 的 `splitPassesBad` 与 `exactRange`。现实容许哪些轨迹，要回到现场辨认。
-- **律义之界（独 ⊭）。** 同一套动力学若与彼此冲突的价值取向都相容，[仅凭它推不出该选哪一种](formal/Dao/Core/Boundaries.lean)。谁有权决定、谁能拒绝、谁承担代价，关乎[我们自己的取舍](THEWAY.md)。
+- **模世之界（验 ⊭）。** 若两条容许的轨迹到此刻为止的记录完全相同，此后一条安全、一条不安全，只看这段记录又从不误报的警报就会漏掉危险。在安全性对双重否定稳定的条件下，一个时刻有精确的前缀证书，当且仅当该时刻没有这样的分裂。见 [FiniteLog](formal/Dao/Core/Kernel/FiniteLog.lean) 的 `splitPassesBad` 与 `exactRange`。现实容许哪些轨迹，要回到现场辨认。
+- **律义之界（独 ⊭）。** 同一套动力学若与彼此冲突的价值取向都相容，[仅凭它推不出该选哪一种](formal/Dao/Core/Kernel/Boundaries.lean)。谁有权决定、谁能拒绝、谁承担代价，关乎[我们自己的取舍](THEWAY.md)。
 
 [让数学、实现和经验彼此纠错。](history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md#claims) 程序运行时，原句里哪些区别还会改变结果？模型推出一条预测，哪些实际观察能辨别它与更简单的解释？读数据前预注册，冻结预测和反例条件，保留[全部败绩](empirical/TESTS.zh.md)。用来改进解释的结果，留作发现的来历。改过的解释要取得新的支持，拿它去面对未参与设计的检验。证据若改变了判断，沿着依赖找回那些也要改口的地方。
 
@@ -139,7 +139,7 @@
 3. 查阅历史证明、论文、图谱与 `refs/salvage/*` 时，直接运行 `python3 -B -O history/query.py <关键词>`（如 `--red-cards --limit 10`、`--pieces --grade A`、`--branches kernel0` 或 `--salvage --unique-only`）并翻阅 [history/pieces/](history/pieces/MANIFEST.json) 与 [history/branches/](history/branches/README.md)（因 `history/.ignore` 默认静音，全文检索请用 `rg --no-ignore "<pattern>" history/`；严禁现役代码直接导入或依赖 `history/`）。
 
 - [全景八行地图](docs/README.md) · [对齐诚实核对账本](docs/LOOP.md) · [原问回看与偏题审计](docs/ORIGINAL-QUESTIONS-AUDIT.zh.md) · [历史组件与考古图谱](history/README.md) · [冻结探索档案（2026-12-12–16）](history/explorations/direction-review-20261216/README.md)
-- [数学导读](docs/KERNEL.zh.md) · [第一阶「理」完备性总账](docs/design/FORMAL-COMPLETENESS-LEDGER.zh.md) · [主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md) · [后续同答](formal/Dao/Core/Continuation.lean) · [联合核](formal/Dao/Core/JointKernel.lean) · [单元](formal/Dao/Core/Unit.lean) · [架构检查](formal/scripts/check_architecture.py)
+- [数学导读](docs/KERNEL.zh.md) · [第一阶「理」完备性总账](docs/design/FORMAL-COMPLETENESS-LEDGER.zh.md) · [主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md) · [后续同答](formal/Dao/Core/Kernel/Continuation.lean) · [联合核](formal/Dao/Core/Kernel/JointKernel.lean) · [单元](formal/Dao/Core/Kernel/Unit.lean) · [架构检查](formal/scripts/check_architecture.py)
 - [敞镜与操作温度计](mirror/README.md)（[温度计](mirror/thermometer.py) · [独立检查器可行性](docs/design/thermometer/CHECKER-FEASIBILITY.md)） · [《文4》与 V5 处置矩阵](docs/design/nature-of-wen/30-wen4-vs-v5-disposition.zh.md)
 - [《文》](docs/design/wen-unification/ONE-WEN.zh.md)让人核对写下的那一句。哪些原句还没到核，哪些子句在执行时被略过，见[陈述保真](wen/spec/statement_fidelity_ledger.json)和[执行遗漏](wen/spec/exec_noop_ledger.json)。已有保真不倒退。[与 Lean 的桥](wen/bridges/README.md)说明两边的对应。
 - 历史综合参考：[当前综合](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#synthesis) · [按原问找旧证](history/explorations/direction-review-20261216/CONTINUITY.zh.md#unification) · [全图盘点](history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md) · [因果展开](history/explorations/direction-review-20261216/CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)
