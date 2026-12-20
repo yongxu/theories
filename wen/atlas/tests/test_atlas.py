@@ -1170,10 +1170,12 @@ class Phase4ArchitectureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             atlas, formal = self._make_two_dyn_fixture(root)
-            codecs_dir = atlas.parent / "classical" / "discourse" / "codecs"
-            # Confirm 12-op codec files do not exist in temp dir
-            self.assertFalse((codecs_dir / "comp_zh_codec.py").exists())
-            self.assertFalse((codecs_dir / "idiomatic_zh_codec.py").exists())
+            skin_dir = atlas.parent / "crates" / "daoli-wen-skin"
+            lexer_path = skin_dir / "src" / "classical" / "lexer.rs"
+            notation_path = skin_dir / "notation" / "trunk.tsv"
+            # Confirm daoli-wen-skin source files do not exist in temp dir
+            self.assertFalse(lexer_path.exists())
+            self.assertFalse(notation_path.exists())
             kw_empty = atlas_tool.load_classical_keywords(atlas)
             self.assertIsNone(kw_empty["schema_version"])
             self.assertEqual(kw_empty["keywords"], [])
@@ -1190,18 +1192,24 @@ class Phase4ArchitectureTest(unittest.TestCase):
             self.assertEqual(embedded["classical_keywords"]["keywords"], [])
             self.assertEqual(len(embedded["classical_presets"]), 4)
 
-            # Write a synthetic comp_zh_codec.py with HTML/script chars and a trap statement
-            # to confirm static AST parsing never executes codec code and safely escapes output.
-            codecs_dir.mkdir(parents=True, exist_ok=True)
-            (codecs_dir / "comp_zh_codec.py").write_text(
-                'raise RuntimeError("AST parser must not execute codec")\n'
-                '_DEFAULT_SYM_TOKENS = ((0, "卷"),)\n'
-                'DEFAULT_COMP_ZH_TABLE = CompZhTable(\n'
-                '    name="synthetic-xss",\n'
-                '    op_all="<script>alert(1)</script>",\n'
-                '    wall_tokens=((WallTag.S1_LI, "理"), (WallTag.S2_YAN, "验")),\n'
-                '    sym_tokens=_DEFAULT_SYM_TOKENS,\n'
-                ')\n',
+            # Write synthetic lexer.rs (with comment trap + HTML/script chars) and trunk.tsv
+            # to confirm static read-only parsing ignores comments and safely escapes output.
+            lexer_path.parent.mkdir(parents=True, exist_ok=True)
+            lexer_path.write_text(
+                'pub const CLASSICAL_KEYWORDS: &[(Ck, &str)] = &[\n'
+                '    // (Ck::Ignored, "注释伪词"),\n'
+                '    (Ck::Forall, "凡"),\n'
+                '    (Ck::And, "且"),\n'
+                '    (Ck::Law, "<script>alert(1)</script>"),\n'
+                '];\n',
+                encoding="utf-8",
+            )
+            notation_path.parent.mkdir(parents=True, exist_ok=True)
+            notation_path.write_text(
+                "# comment header\n"
+                "合\t且\t且\t2\t0,1\t-\n"
+                "同\t关系\t同\t3\t1,2\t0=型1\n"
+                "XSS\t关系\t<img src=x>\t2\t0,1\t-\n",
                 encoding="utf-8",
             )
             res2 = atlas_tool.validate_atlas(atlas, formal)
@@ -1211,17 +1219,24 @@ class Phase4ArchitectureTest(unittest.TestCase):
             self.assertIsNotNone(m2)
             self.assertNotIn("<", m2.group(1))
             self.assertNotIn("<script>alert(1)</script>", html2)
+            self.assertNotIn("<img src=x>", html2)
             emb2 = json.loads(m2.group(1))
             kw2 = emb2["classical_keywords"]
-            self.assertEqual(kw2["schema_version"], "discourse-12op-ast-v1")
-            self.assertEqual(kw2["keywords"], sorted(["<script>alert(1)</script>", "卷", "理", "验"]))
-            self.assertEqual(kw2["wenz_ir_mapping"]["卷"], "sym_0")
-            self.assertEqual(kw2["wenz_ir_mapping"]["<script>alert(1)</script>"], "op_all")
+            self.assertEqual(kw2["schema_version"], "daoli-wen-skin-static-v1")
+            self.assertEqual(
+                kw2["keywords"],
+                sorted(["<img src=x>", "<script>alert(1)</script>", "且", "凡", "同"]),
+            )
+            self.assertNotIn("注释伪词", kw2["keywords"])
+            self.assertEqual(kw2["wenz_ir_mapping"]["凡"], "ck_forall")
+            self.assertEqual(kw2["wenz_ir_mapping"]["同"], "notation:同")
+            self.assertEqual(kw2["wenz_ir_mapping"]["<script>alert(1)</script>"], "ck_law")
             by_kw = {b["keyword"]: b for b in kw2["bindings"]}
-            self.assertEqual(by_kw["理"]["wall"], "理")
-            self.assertEqual(by_kw["验"]["wall"], "验")
-            self.assertFalse(by_kw["验"]["allowed_in_s1_proof"])
-            self.assertEqual(by_kw["卷"]["source"], "comp_zh_codec")
+            self.assertEqual(by_kw["凡"]["source"], "daoli_wen_skin_lexer")
+            self.assertEqual(by_kw["且"]["source"], "daoli_wen_skin_lexer")
+            self.assertEqual(by_kw["且"]["styles"], ["lexer", "notation"])
+            self.assertEqual(by_kw["同"]["source"], "daoli_wen_skin_notation")
+            self.assertEqual(by_kw["<img src=x>"]["source"], "daoli_wen_skin_notation")
 
     def test_tab6_classical_preview_markers_and_live_dom_roundtrip(self) -> None:
         res = atlas_tool.validate_atlas(
@@ -1246,17 +1261,16 @@ class Phase4ArchitectureTest(unittest.TestCase):
             "浅近说理体 (sanwen)",
             "经说双层体 (jingshuo)",
             "不在浏览器中运行 Lean 或 WASM",
-            "wen/classical/discourse/m1_live_bridge.py",
-            "wen/classical/discourse/idiomatic_parity.py",
-            "wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md",
-            "wen/classical/discourse/codecs/comp_zh_codec.py",
-            "idiomatic_zh_codec.py",
+            "CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates",
+            "wen/crates/daoli-wen-skin/src/classical/lexer.rs",
+            "wen/crates/daoli-wen-skin/notation/trunk.tsv",
         ):
             self.assertIn(marker, html_out)
         for retired in (
             "verdict" + "_bridge.py",
             "STYLE_" + "COMPARISON.zh.md",
             "keyword_" + "bindings.json",
+            "wen/classical/discourse/",
         ):
             self.assertNotIn(retired, html_out)
 
@@ -1267,11 +1281,11 @@ class Phase4ArchitectureTest(unittest.TestCase):
         ck = embedded["classical_keywords"]
         loaded = atlas_tool.load_classical_keywords(ATLAS_ROOT)
         self.assertEqual(ck, loaded)
-        self.assertEqual(ck["schema_version"], "discourse-12op-ast-v1")
-        self.assertGreater(len(ck["keywords"]), 50)
+        self.assertEqual(ck["schema_version"], "daoli-wen-skin-static-v1")
+        self.assertEqual(len(ck["keywords"]), 58)
         self.assertEqual(ck["keywords"], sorted(set(ck["keywords"])))
         sources = {b["source"] for b in ck["bindings"]}
-        self.assertEqual(sources, {"comp_zh_codec", "idiomatic_zh_codec"})
+        self.assertEqual(sources, {"daoli_wen_skin_lexer", "daoli_wen_skin_notation"})
         preset_ids = [p["id"] for p in embedded["classical_presets"]]
         self.assertEqual(
             preset_ids,

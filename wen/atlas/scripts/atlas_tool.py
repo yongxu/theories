@@ -2,12 +2,12 @@
 """Git-native validator, query engine, and offline renderer for wen/atlas/.
 
 Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
-(zero bare ``assert`` statements). Reads only ``wen/atlas/`` and ``formal/Dao/``.
+(zero bare ``assert`` statements). Reads ``wen/atlas/``, ``formal/Dao/``, and
+(optionally, read-only) ``wen/crates/daoli-wen-skin/`` static tables.
 """
 from __future__ import annotations
 
 import argparse
-import ast
 from collections import Counter, defaultdict, deque
 import html
 import json
@@ -1730,9 +1730,9 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "id": "snow_crab_l3",
         "label": "雪蟹并发违界 (L3 Claim)",
         "channel": "B",
-        "source_ref": "Channel B L3 claim (CLI bridge: wen/classical/discourse/m1_live_bridge.py)",
+        "source_ref": "Channel B L3 claim (CLI: CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates)",
         "wall": "验",
-        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实核验须走零旁路 CLI wen/classical/discourse/m1_live_bridge.py。",
+        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates。",
         "wenz": (
             '境「雪蟹并发违界」〔验〕：\n'
             '设：群额将空，两队并发取之，季末无余。\n'
@@ -1749,7 +1749,7 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "channel": "B",
         "source_ref": "Channel B L3 normative wall (DE-30 separated from 〔理〕)",
         "wall": "愿",
-        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验须走零旁路 CLI wen/classical/discourse/m1_live_bridge.py。",
+        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates。",
         "wenz": (
             '境「宪制刹停」〔愿〕：\n'
             '设：启刹之阈为正，众议难撤，唯期满乃解。\n'
@@ -1761,140 +1761,130 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
 ]
 
 
-_COMP_SCALAR_ROLES: tuple[tuple[str, str, str], ...] = (
-    ("op_all", "op_all", "op"),
-    ("op_ex", "op_ex", "op"),
-    ("op_app", "op_app", "op"),
-    ("op_conj", "op_conj", "op"),
-    ("op_not", "op_not", "op"),
-    ("op_eq", "op_eq", "op"),
-    ("op_step", "op_step", "op"),
-    ("ref_zero", "ref_zero", "ref"),
-    ("ref_one", "ref_one", "ref"),
-    ("ref_ext", "ref_ext", "ref"),
-    ("ref_tick", "ref_tick", "ref"),
-    ("ref_end", "ref_end", "ref"),
-    ("lvl_suffix", "lvl_suffix", "lvl"),
-    ("lvl_ext", "lvl_ext", "lvl"),
-    ("lvl_tick", "lvl_tick", "lvl"),
-    ("lvl_end", "lvl_end", "lvl"),
-    ("omit_ext", "omit_ext", "omit"),
-    ("sym_ext", "sym_ext", "symbol"),
+_CLASSICAL_KEYWORDS_BLOCK_RE = re.compile(
+    r"pub\s+const\s+CLASSICAL_KEYWORDS\s*:\s*&\s*\[\s*\(\s*Ck\s*,\s*&str\s*\)\s*\]\s*=\s*&\s*\[(?P<body>.*?)\]\s*;",
+    re.S,
+)
+_CLASSICAL_KEYWORD_ENTRY_RE = re.compile(
+    r'\(\s*Ck::([A-Za-z_][A-Za-z0-9_]*)\s*,\s*"((?:\\.|[^"\\])*)"\s*\)'
 )
 
-_IDIOM_PARTICLE_FIELDS: tuple[str, ...] = (
-    "forall_scope",
-    "one_marker",
-    "pred_marker",
-    "forall_obj",
-    "same_prefix",
-    "split_conj",
-    "same_conj",
-    "evidential_obs",
-    "guard_prefix",
-    "subj_var",
-    "belong_marker",
-    "make_true",
-    "level_link",
-    "raw_prefix",
-)
 
-_WALL_TAG_META: dict[str, tuple[str, str, bool]] = {
-    "S1_LI": ("理", "S1", True),
-    "S2_YAN": ("验", "S2", False),
-    "S3_YUAN": ("愿", "S3", False),
-    "U_WEI": ("未", "U", False),
-}
-
-
-def _ast_module_assigns(path: Path) -> dict[str, ast.expr]:
-    """Parse top-level simple assignments from a Python file without executing it."""
-    if not path.is_file():
-        return {}
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-    except (OSError, SyntaxError, UnicodeDecodeError):
-        return {}
-    env: dict[str, ast.expr] = {}
-    for stmt in tree.body:
-        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
-            env[stmt.targets[0].id] = stmt.value
-        elif isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name) and stmt.value is not None:
-            env[stmt.target.id] = stmt.value
-    return env
-
-
-def _ast_call_kwargs(node: ast.expr | None) -> dict[str, ast.expr]:
-    if not isinstance(node, ast.Call):
-        return {}
-    return {kw.arg: kw.value for kw in node.keywords if kw.arg is not None}
-
-
-def _ast_str_value(node: ast.expr | None) -> str | None:
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        val = node.value.strip()
-        return val or None
-    return None
-
-
-def _ast_str_seq(node: ast.expr | None) -> list[str]:
-    if node is None:
-        return []
-    try:
-        val = ast.literal_eval(node)
-    except (ValueError, TypeError, SyntaxError):
-        return []
-    if not isinstance(val, (tuple, list)):
-        return []
-    return [item.strip() for item in val if isinstance(item, str) and item.strip()]
-
-
-def _ast_pair_tokens(node: ast.expr | None, env: dict[str, ast.expr]) -> list[tuple[str, str]]:
-    """Extract (key_label, token) pairs from a tuple/list of 2-tuples without eval."""
-    if isinstance(node, ast.Name):
-        node = env.get(node.id)
-    if not isinstance(node, (ast.Tuple, ast.List)):
-        return []
-    out: list[tuple[str, str]] = []
-    for elt in node.elts:
-        if not isinstance(elt, (ast.Tuple, ast.List)) or len(elt.elts) != 2:
-            continue
-        k_node, v_node = elt.elts
-        tok = _ast_str_value(v_node)
-        if not tok:
-            continue
-        if isinstance(k_node, ast.Constant):
-            key_label = str(k_node.value)
-        elif isinstance(k_node, ast.Attribute):
-            key_label = k_node.attr
+def _unescape_rust_str(raw: str) -> str:
+    """Decode basic Rust string escapes without executing code."""
+    out: list[str] = []
+    i = 0
+    n = len(raw)
+    escapes = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", '"': '"', "'": "'", "0": "\0"}
+    while i < n:
+        ch = raw[i]
+        if ch == "\\" and i + 1 < n:
+            nxt = raw[i + 1]
+            out.append(escapes.get(nxt, nxt))
+            i += 2
         else:
-            key_label = ""
-        out.append((key_label, tok))
-    return out
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _strip_rust_line_comments(src: str) -> str:
+    """Strip ``//`` line comments outside double-quoted string literals."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    in_str = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+        elif ch == "/" and nxt == "/":
+            while i < n and src[i] != "\n":
+                i += 1
+        elif ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _parse_rust_classical_keywords(lexer_path: Path) -> list[tuple[str, str]]:
+    """Statically parse ``CLASSICAL_KEYWORDS`` pairs ``(variant, spelling)`` from lexer.rs."""
+    if not lexer_path.is_file():
+        return []
+    try:
+        src = lexer_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    m = _CLASSICAL_KEYWORDS_BLOCK_RE.search(src)
+    if not m:
+        return []
+    body = _strip_rust_line_comments(m.group("body"))
+    pairs: list[tuple[str, str]] = []
+    for em in _CLASSICAL_KEYWORD_ENTRY_RE.finditer(body):
+        variant = em.group(1)
+        spelling = _unescape_rust_str(em.group(2)).strip()
+        if spelling:
+            pairs.append((variant, spelling))
+    return pairs
+
+
+def _parse_trunk_notation_tsv(tsv_path: Path) -> list[tuple[str, str, str]]:
+    """Statically parse ``(item, cls, word)`` rows from notation/trunk.tsv."""
+    if not tsv_path.is_file():
+        return []
+    try:
+        text = tsv_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    rows: list[tuple[str, str, str]] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        cols = [c.strip() for c in line.split("\t")]
+        if len(cols) < 6:
+            continue
+        item, cls, word = cols[0], cols[1], cols[2]
+        if item and cls and word:
+            rows.append((item, cls, word))
+    return rows
 
 
 def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
-    """Load verified 12-op keywords from surviving discourse codec tables via AST.
+    """Load classical keywords statically from Rust ``daoli-wen-skin`` sources.
 
-    Reads ``wen/classical/discourse/codecs/{comp_zh_codec,idiomatic_zh_codec}.py``
-    relative to ``atlas_root`` without importing or executing them. Gracefully
-    returns an empty fallback when absent (e.g. isolated temp-dir tests).
+    Reads ``wen/crates/daoli-wen-skin/src/classical/lexer.rs``
+    (``CLASSICAL_KEYWORDS``) and ``wen/crates/daoli-wen-skin/notation/trunk.tsv``
+    relative to ``atlas_root`` without executing any code. Gracefully returns an
+    empty fallback when absent (e.g. isolated temp-dir fixtures).
     """
-    codecs_dir = atlas_root.parent / "classical" / "discourse" / "codecs"
-    comp_path = codecs_dir / "comp_zh_codec.py"
-    idiom_path = codecs_dir / "idiomatic_zh_codec.py"
+    skin_dir = atlas_root.parent / "crates" / "daoli-wen-skin"
+    lexer_path = skin_dir / "src" / "classical" / "lexer.rs"
+    notation_path = skin_dir / "notation" / "trunk.tsv"
     empty: dict[str, Any] = {
         "schema_version": None,
         "keywords": [],
         "bindings": [],
         "wenz_ir_mapping": {},
     }
-    comp_env = _ast_module_assigns(comp_path)
-    idiom_env = _ast_module_assigns(idiom_path)
-    if not comp_env and not idiom_env:
+    lexer_pairs = _parse_rust_classical_keywords(lexer_path)
+    notation_rows = _parse_trunk_notation_tsv(notation_path)
+    if not lexer_pairs and not notation_rows:
         return empty
 
-    seen: set[str] = set()
+    by_kw: dict[str, dict[str, Any]] = {}
     clean_bindings: list[dict[str, Any]] = []
 
     def _add(
@@ -1902,101 +1892,60 @@ def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
         role: str,
         category: str,
         source: str,
+        sense_id: str,
+        style: str,
         wall: str = "理",
         stratum: str = "S1",
         allowed_in_s1: bool = True,
-        style: str = "comp12",
     ) -> None:
         tok = tok.strip()
-        if not tok or tok in seen:
+        if not tok:
             return
-        seen.add(tok)
-        clean_bindings.append({
+        existing = by_kw.get(tok)
+        if existing is not None:
+            if style not in existing["styles"]:
+                existing["styles"].append(style)
+            return
+        rec: dict[str, Any] = {
             "keyword": tok,
             "role": role,
             "wall": wall,
             "source": source,
-            "sense_id": f"{source}:{role}",
+            "sense_id": sense_id,
             "category": category,
             "stratum": stratum,
-            "status": "active_12op",
+            "status": "active_skin",
             "allowed_in_s1_proof": allowed_in_s1,
             "styles": [style],
-        })
+        }
+        by_kw[tok] = rec
+        clean_bindings.append(rec)
 
-    comp_kwargs = _ast_call_kwargs(comp_env.get("DEFAULT_COMP_ZH_TABLE"))
-    if comp_kwargs:
-        for field_name, role, cat in _COMP_SCALAR_ROLES:
-            tok = _ast_str_value(comp_kwargs.get(field_name))
-            if tok:
-                is_omit = cat == "omit"
-                _add(
-                    tok,
-                    role,
-                    cat,
-                    "comp_zh_codec",
-                    wall="未" if is_omit else "理",
-                    stratum="U" if is_omit else "S1",
-                    allowed_in_s1=not is_omit,
-                    style="comp12",
-                )
-        for idx, tok in enumerate(_ast_str_seq(comp_kwargs.get("digits"))):
-            _add(tok, f"digit_{idx}", "digit", "comp_zh_codec", style="comp12")
-        for tag_name, tok in _ast_pair_tokens(comp_kwargs.get("wall_tokens"), comp_env):
-            wall, stratum, s1_ok = _WALL_TAG_META.get(tag_name, ("未", "U", False))
-            _add(
-                tok,
-                f"wall_{tag_name.lower() or 'unknown'}",
-                "wall",
-                "comp_zh_codec",
-                wall=wall,
-                stratum=stratum,
-                allowed_in_s1=s1_ok,
-                style="comp12",
-            )
-        for omit_id, tok in _ast_pair_tokens(comp_kwargs.get("omit_tokens"), comp_env):
-            _add(
-                tok,
-                f"omit_{omit_id}",
-                "omit",
-                "comp_zh_codec",
-                wall="未",
-                stratum="U",
-                allowed_in_s1=False,
-                style="comp12",
-            )
-        sym_node = comp_kwargs.get("sym_tokens") or comp_env.get("_DEFAULT_SYM_TOKENS")
-        for sym_id, tok in _ast_pair_tokens(sym_node, comp_env):
-            _add(tok, f"sym_{sym_id}", "symbol", "comp_zh_codec", style="comp12")
-    elif "_DEFAULT_SYM_TOKENS" in comp_env:
-        for sym_id, tok in _ast_pair_tokens(comp_env.get("_DEFAULT_SYM_TOKENS"), comp_env):
-            _add(tok, f"sym_{sym_id}", "symbol", "comp_zh_codec", style="comp12")
-
-    idiom_kwargs = _ast_call_kwargs(idiom_env.get("DEFAULT_IDIOMATIC_ZH_TABLE"))
-    for field_name in _IDIOM_PARTICLE_FIELDS:
-        tok = _ast_str_value(idiom_kwargs.get(field_name))
-        if tok:
-            is_guard = field_name == "guard_prefix"
-            _add(
-                tok,
-                field_name,
-                "idiom_particle",
-                "idiomatic_zh_codec",
-                wall="未" if is_guard else "理",
-                stratum="U" if is_guard else "S1",
-                allowed_in_s1=not is_guard,
-                style="idiom12",
-            )
-    if "_M1_DEFAULT_EXTRA_SYMS" in idiom_env:
-        for sym_id, tok in _ast_pair_tokens(idiom_env.get("_M1_DEFAULT_EXTRA_SYMS"), idiom_env):
-            _add(tok, f"m1_sym_{sym_id}", "m1_symbol", "idiomatic_zh_codec", style="idiom12")
+    for variant, tok in lexer_pairs:
+        _add(
+            tok,
+            role=f"ck_{variant.lower()}",
+            category="keyword",
+            source="daoli_wen_skin_lexer",
+            sense_id=f"daoli_wen_skin_lexer:Ck::{variant}",
+            style="lexer",
+        )
+    for item, cls, tok in notation_rows:
+        _add(
+            tok,
+            role=f"notation:{item}",
+            category=f"notation_{cls}",
+            source="daoli_wen_skin_notation",
+            sense_id=f"daoli_wen_skin_notation:{item}:{cls}",
+            style="notation",
+        )
 
     if not clean_bindings:
         return empty
     clean_bindings.sort(key=lambda b: b["keyword"])
     clean_map = {b["keyword"]: b["role"] for b in clean_bindings}
     return {
-        "schema_version": "discourse-12op-ast-v1",
+        "schema_version": "daoli-wen-skin-static-v1",
         "keywords": [b["keyword"] for b in clean_bindings],
         "bindings": clean_bindings,
         "wenz_ir_mapping": clean_map,
@@ -2335,7 +2284,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       </summary>
       <div class="cw-note">
         <b>诚实边界说明：</b>本栏仅执行浏览器端确定性表面升降/排版与字义预警预览，<b>不在浏览器中运行 Lean 或 WASM</b>。
-        真实内核判决校验、惯用语对等验证与对比报告，请使用 CLI 与文档：<code>wen/classical/discourse/m1_live_bridge.py</code>、<code>wen/classical/discourse/idiomatic_parity.py</code> 与 <code>wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md</code>（词表源：<code>wen/classical/discourse/codecs/comp_zh_codec.py</code>、<code>wen/classical/discourse/codecs/idiomatic_zh_codec.py</code>）。
+        真实古典皮肤往返与门禁校验，请运行：<code>CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates</code>（词表源：<code>wen/crates/daoli-wen-skin/src/classical/lexer.rs</code>、<code>wen/crates/daoli-wen-skin/notation/trunk.tsv</code>）。
       </div>
       <div class="cw-controls">
         <div class="cw-group" id="cw-style-toggle">
@@ -3887,7 +3836,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       for (let i = 0; i < stripped.length; i++) {{
         const ch = stripped[i];
         if (!HAZARD_CHARS.has(ch) || seenHaz.has(ch)) continue;
-        // Skip surface keywords bound explicitly in 12-op discourse codecs
+        // Skip surface keywords bound explicitly in daoli-wen-skin
         if (CW_KW_MAP.has(ch)) continue;
         seenHaz.add(ch);
         warns.push({{ level: "yellow", tag: "HAZARD_GLYPH", msg: `文本含跨代混用敏感字「${{ch}}」，若作自由语词请用「…」定界。` }});
@@ -3917,7 +3866,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 
   function cwRenderKeywords(text) {{
     if (!CW_KW_LIST.length) {{
-      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/classical/discourse/codecs/{{comp_zh_codec,idiomatic_zh_codec}}.py（离线精简夹具模式）。</span>`;
+      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/crates/daoli-wen-skin/{{src/classical/lexer.rs,notation/trunk.tsv}}（离线精简夹具模式）。</span>`;
       return;
     }}
     const found = [];
@@ -3963,7 +3912,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         const warns = cwCollectWarnings("l3", [ast.wall], prose, trimmed);
         const previewJson = JSON.stringify({{
           kind: "l3_claim_preview",
-          note: "仅前端结构预览；真实内核核验请运行 wen/classical/discourse/m1_live_bridge.py",
+          note: "仅前端结构预览；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates",
           claim_id: ast.claim_id,
           wall: ast.wall,
           clauses: ast.clauses,

@@ -1,7 +1,7 @@
 # 零副本立核与理／文／字三层共生：方向锚点与极简优雅设计
 
-> **状态：`FROZEN`（Step-1 诚实减法与停机线同步；无 M3 扩展）。**
-> `wen/classical/discourse/` 现已冻结，下一次真实《文》试验迁至 `wen/crates/daoli-wen-skin/`（基于真实 `MIR-RRI-2` 定理对）。
+> **状态：`RETIRED`（2026-12-20 已退役归档至 `refs/salvage/wen-classical-discourse-2026-12-20`；原 `FROZEN` 决定保留）。**
+> `wen/classical/discourse/`（15 文件 / 3,891 Py LOC）及仅测 `discourse/` 的 5 个单测已退役；现役古典皮肤工作位于 Rust `wen/crates/daoli-wen-skin/`。
 >
 > **实际体积 vs 预算 / 硬停机线（Step-1 实测）：**
 > - [`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean)：**`117` LOC**（原 `146`；已移除未使用 `Unit` 与重型 `MacroUnit` 导入，将 `atlasStep`/`macroAtlasGlue` 移入 `BasisPullbacks.lean`；`#[]` 零公理）≤ `150` LOC 预算。
@@ -10,16 +10,16 @@
 > - `wen/classical/tests/`（`5` 个 `.py` 文件）：**`1,772` LOC** — **超 `600` LOC 预算**。
 >
 > **M1 / M2 诚实边界纠偏（Step-1）：**
-> - [`discourse/articulation.py`](discourse/articulation.py) **仍被 `9` 个模块实际导入**（`6` 个运行时模块：`__init__.py`、`blind_trial_m2.py`、`codecs/protocol.py`、`compositional.py`、`idiomatic_parity.py`、`m1_live_bridge.py`；`3` 个测试模块：`test_discourse_compositional.py`、`test_discourse_m1.py`、`test_idiomatic_zh.py`），提供共享类型、错误与 M0 辅助函数，**显式冻结待干净迁移**。
+> - `discourse/articulation.py`（已退役）**当时仍被 `9` 个模块实际导入**（`6` 个运行时模块：`__init__.py`、`blind_trial_m2.py`、`codecs/protocol.py`、`compositional.py`、`idiomatic_parity.py`、`m1_live_bridge.py`；`3` 个测试模块：`test_discourse_compositional.py`、`test_discourse_m1.py`、`test_idiomatic_zh.py`），提供共享类型、错误与 M0 辅助函数，**显式冻结待干净迁移**。
 > - `snow_crab_concurrent_breach` 检验的是合成 `WireNodeCert` 审计擦除/伪防检查，**并非** `Composition.ReservePool` / `BasisPullbacks.snowCrabConcurrentPullback`。
 > - `constitutional_brake` 以动作记录编码仅触发 `W2_YUAN_CANNOT_BE_LI`（规范壁阻断），**并非** `BrakeReview.noQuorumAfterInvocation` 的法定人数/门槛/到期动力学。
 > - M2 盲测卷（`M2_BLIND_TRIAL_SHEET.zh.md`）已诚实标定为 **`ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL`**（缩写查表与语法自检，非真实对齐判断盲测）。
 >
-> **历史落地记录（基于 `main` 的 `f180a85a51`；原蓝图起草于 `dd9d83bdb4`）：**
-> - [`wen/classical/discourse/compositional.py`](discourse/compositional.py)（12 算子 Kraft-1 组合内核，0 汉字，60 个随机 `|S|≥3, |A|≥3` 有限模型校验）
-> - [`wen/classical/discourse/codecs/comp_zh_codec.py`](discourse/codecs/comp_zh_codec.py) 与 [`wen/classical/discourse/codecs/idiomatic_zh_codec.py`](discourse/codecs/idiomatic_zh_codec.py)（默认/零重叠替换字表与参数化自然宏构式双射编解码器）
-> - [`wen/classical/discourse/m1_live_bridge.py`](discourse/m1_live_bridge.py)（零 `; @bridge` 旁路，直连三锁 WASM 并通过 6/6 双路径操作字/比特变异翻转校验；`rust_formal_refinement_proved = False`）
-> - [`wen/classical/discourse/M1_INTEGRATED_REPORT.zh.md`](discourse/M1_INTEGRATED_REPORT.zh.md) 与 [`wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md`](discourse/IDIOMATIC_COMPARISON.zh.md)（字节级确定性报告）
+> **历史落地记录（基于 `main` 的 `f180a85a51`；原蓝图起草于 `dd9d83bdb4`；以下 `discourse/` 文件已归档至 `refs/salvage/wen-classical-discourse-2026-12-20`）：**
+> - `wen/classical/discourse/compositional.py`（12 算子 Kraft-1 组合内核，0 汉字，60 个随机 `|S|≥3, |A|≥3` 有限模型校验）
+> - `wen/classical/discourse/codecs/comp_zh_codec.py` 与 `wen/classical/discourse/codecs/idiomatic_zh_codec.py`（默认/零重叠替换字表与参数化自然宏构式双射编解码器）
+> - `wen/classical/discourse/m1_live_bridge.py`（零 `; @bridge` 旁路，直连三锁 WASM 并通过 6/6 双路径操作字/比特变异翻转校验；`rust_formal_refinement_proved = False`）
+> - `wen/classical/discourse/M1_INTEGRATED_REPORT.zh.md` 与 `wen/classical/discourse/IDIOMATIC_COMPARISON.zh.md`（字节级确定性报告）
 > - Step-1 旧栈（14 个文件）与被取代的 M0 句级枚举文件（7 个文件）已在 M2 退役；`rust_formal_refinement_proved = False`。
 
 ---
