@@ -3,14 +3,15 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Alignment.Refinement
-import Dao.Alignment.VerdictKernel
+import Dao.Alignment.Runtime.AuditGuard
+import Dao.Alignment.Runtime.BitArithmetic
+import Dao.Alignment.Runtime.VerdictKernel
 
 set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Extractor Refinement, Anti-Bleaching Dominance & `DE-30` Synthesis (`Dao.Alignment.ExtractorRefinement`)
+# Extractor Refinement, Anti-Bleaching Dominance & `DE-30` Synthesis (`Dao.Alignment.Runtime.ExtractorRefinement`)
 
 Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel}`
 ONLY; strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `IO`, ZERO `UInt64`, ZERO `deriving`,
@@ -38,19 +39,20 @@ Establishes:
    masks/edges/4 cuts invariant, and NEVER certify `GROUNDED` (`canCertifyGrounded = false`).
 5. **Two-Sided `DE-30` Completeness/Impossibility Synthesis (`de30ExtractorRefinementSynthesis`,
    `concreteNlOmissionBlindspot`)**: explicitly pairs conservative lifting with
-   `Dao.Alignment.Refinement.extractorBlindspotRefinementWall` and `refinementPrefixNeverCertifies`,
+   `Dao.Alignment.Runtime.AuditGuard.extractorBlindspotRefinementWall` and `refinementPrefixNeverCertifies`,
    honestly recording what is proved inside the extracted kernel vs what stays outside formal proof
    (upstream extraction omissions and free-NL semantics).
 -/
 
-namespace Dao.Alignment.ExtractorRefinement
+namespace Dao.Alignment.Runtime.ExtractorRefinement
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Structure.DynamicWriteGraph
-open Dao.Alignment.Refinement
-open Dao.Alignment.VerdictKernel
+open Dao.Alignment.Runtime.AuditGuard
+open Dao.Alignment.Runtime.BitArithmetic
+open Dao.Alignment.Runtime.VerdictKernel
 
 /-! ## 1. Severity Lattices (`verdictLe`, `airgapLe`) -/
 
@@ -2449,7 +2451,7 @@ theorem s2ProposalCannotCertifyGrounded
 
 /-- **Two-Sided `DE-30` Extractor Refinement Synthesis (`de30ExtractorRefinementSynthesis`,
 P1 obstruction + P3 construction, pairs `conservativeRequestRefinement` and
-`s2ProposalCannotLowerVerdict` with `Dao.Alignment.Refinement.extractorBlindspotRefinementWall`):**
+`s2ProposalCannotLowerVerdict` with `Dao.Alignment.Runtime.AuditGuard.extractorBlindspotRefinementWall`):**
 1. **Proved inside the extracted kernel boundary:** conservative request lifting
    (`RequestConservativeLe`) monotonically preserves or raises `evalVerdict` severity (`verdictLe`)
    and never recovers a broken cut (`cutIntact = false`), arbitrary adversarial `rawProposals`
@@ -2460,7 +2462,7 @@ P1 obstruction + P3 construction, pairs `conservativeRequestRefinement` and
    collapsing an `Agree`-equivalent pair `(r₁, r₂)` that splits an uncaptured tail invariant
    `TailProp` (e.g. free-NL semantics or omitted clauses), NO `Q`-factored predicate
    `cert : Q → Prop` can be simultaneously sound and complete for `TailProp`. -/
-@[pillar P1 obstruction, refines Dao.Alignment.Refinement.extractorBlindspotRefinementWall]
+@[pillar P1 obstruction, refines Dao.Alignment.Runtime.AuditGuard.extractorBlindspotRefinementWall]
 theorem de30ExtractorRefinementSynthesis
     (req req' : VerdictRequest)
     (hLen : req.clauses.length ≤ maxClauseSlots)
@@ -2524,4 +2526,4 @@ theorem de30PrefixImpossibilityCompanion
     ¬ ((∀ t, TailProp t → clf (prefixOf T t)) ∧ (∀ t, clf (prefixOf T t) → TailProp t)) :=
   refinementPrefixNeverCertifies prefixOf T hAgree hYes hNo refutes hSound clf
 
-end Dao.Alignment.ExtractorRefinement
+end Dao.Alignment.Runtime.ExtractorRefinement

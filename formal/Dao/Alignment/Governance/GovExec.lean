@@ -1,15 +1,16 @@
-import Dao.Alignment.SovereignGovernance
+import Dao.Alignment.Governance.GovState
+import Dao.Alignment.Governance.GovInvariants
 
 set_option autoImplicit false
 set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Executable Deterministic Stepper & Batch Runner (`Dao.Alignment.SovereignGovernanceExec`)
+# Executable Deterministic Stepper & Batch Runner (`Dao.Alignment.Governance.GovStateExec`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Alignment.SovereignGovernance` ONLY, zero `.injEq` `propext`
+Strict `#[]` zero-axiom (`Init` + `Dao.Alignment.Governance.GovState` ONLY, zero `.injEq` `propext`
 exemption, zero `deriving Repr`, zero `Mathlib`, zero `Classical`, zero `sorry`) executable
-companion to `Dao.Alignment.SovereignGovernance`:
+companion to `Dao.Alignment.Governance.GovState`:
 
 1. **`govStepExec`**: deterministic `GovRuntimeState → GovAction → Option GovRuntimeState`
    covering all 21 constructors of `GovAction`.
@@ -24,9 +25,10 @@ finite differential traces validate sampled scenarios against the formal stepper
 compiler refinement from Rust/Python runtimes remains external.)*
 -/
 
-namespace Dao.Alignment.SovereignGovernanceExec
+namespace Dao.Alignment.Governance.GovExec
 
-open Dao.Alignment.SovereignGovernance
+open Dao.Alignment.Governance.GovState
+open Dao.Alignment.Governance.GovInvariants
 
 /-! ## 1. Pure Boolean Matching Helpers & Constructive Lemmas (`#[]`) -/
 
@@ -686,4 +688,4 @@ theorem govStepExecIff (s : GovRuntimeState) (a : GovAction) (s' : GovRuntimeSta
     govStepExec s a = some s' ↔ govStep s a s' :=
   ⟨govStepExecSound s a s', govStepExecComplete s a s'⟩
 
-end Dao.Alignment.SovereignGovernanceExec
+end Dao.Alignment.Governance.GovExec

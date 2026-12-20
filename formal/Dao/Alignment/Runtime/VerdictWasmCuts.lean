@@ -1,22 +1,29 @@
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Alignment.Refinement
-import Dao.Alignment.VerdictKernel
-import Dao.Alignment.WasmCore
-import Dao.Alignment.VerifiedVerdictWasmScalars
+import Dao.Alignment.Runtime.AuditGuard
+import Dao.Alignment.Runtime.VerdictKernel
+import Dao.Alignment.Runtime.BitArithmetic
+import Dao.Alignment.Runtime.WasmAst
+import Dao.Alignment.Runtime.WasmSemantics
+import Dao.Alignment.Runtime.WasmCodec
+import Dao.Alignment.Runtime.VerdictWasmScalars
 
 set_option autoImplicit false
 set_option genInjectivity false
 
-namespace Dao.Alignment.VerifiedVerdictWasm
+namespace Dao.Alignment.Runtime.VerdictWasmCuts
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Structure.DynamicWriteGraph
-open Dao.Alignment.Refinement
-open Dao.Alignment.VerdictKernel
-open Dao.Alignment.WasmCore
+open Dao.Alignment.Runtime.AuditGuard
+open Dao.Alignment.Runtime.VerdictKernel
+open Dao.Alignment.Runtime.BitArithmetic
+open Dao.Alignment.Runtime.WasmAst
+open Dao.Alignment.Runtime.WasmSemantics
+open Dao.Alignment.Runtime.WasmCodec
+open Dao.Alignment.Runtime.VerdictWasmScalars
 
 def wasmCheckWireCertGuards : List WInstr :=
   [ .localGet 0, .i64Const 64, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [],
@@ -3544,4 +3551,4 @@ theorem execAddUniqueEdgeBodyOk (mod : WModule) (fuel ep u v : Nat)
     exact hTail
 
 
-end Dao.Alignment.VerifiedVerdictWasm
+end Dao.Alignment.Runtime.VerdictWasmCuts

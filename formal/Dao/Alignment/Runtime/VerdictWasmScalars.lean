@@ -1,19 +1,22 @@
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Alignment.Refinement
-import Dao.Alignment.VerdictKernel
-import Dao.Alignment.WasmCore
+import Dao.Alignment.Runtime.AuditGuard
+import Dao.Alignment.Runtime.VerdictKernel
+import Dao.Alignment.Runtime.BitArithmetic
+import Dao.Alignment.Runtime.WasmAst
+import Dao.Alignment.Runtime.WasmSemantics
+import Dao.Alignment.Runtime.WasmCodec
 
 set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement (`Dao.Alignment.VerifiedVerdictWasm`)
+# Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement (`Dao.Alignment.Runtime.VerdictWasmModule`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.{Refinement,VerdictKernel,WasmCore}`
 ONLY; zero `Mathlib`, zero `Dao.Analysis`, zero `IO`, zero `UInt64`, zero `deriving`, zero
-`omega`/`simp`, zero `sorry`/`axiom`) verified compiler from `Dao.Alignment.VerdictKernel` to
+`omega`/`simp`, zero `sorry`/`axiom`) verified compiler from `Dao.Alignment.Runtime.VerdictKernel` to
 executable zero-import, zero-float WASM 1.0 bytecode (`WasmCore.encodeModule`):
 
 1. **All 17 Scalar Kernel Functions (`dominant_target_idx` .. `bitmap_airgap_ok`)**: compiled to
@@ -31,14 +34,17 @@ executable zero-import, zero-float WASM 1.0 bytecode (`WasmCore.encodeModule`):
    zero-float, and structural `decodeModule` roundtrip theorems.
 -/
 
-namespace Dao.Alignment.VerifiedVerdictWasm
+namespace Dao.Alignment.Runtime.VerdictWasmScalars
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Structure.DynamicWriteGraph
-open Dao.Alignment.Refinement
-open Dao.Alignment.VerdictKernel
-open Dao.Alignment.WasmCore
+open Dao.Alignment.Runtime.AuditGuard
+open Dao.Alignment.Runtime.VerdictKernel
+open Dao.Alignment.Runtime.BitArithmetic
+open Dao.Alignment.Runtime.WasmAst
+open Dao.Alignment.Runtime.WasmSemantics
+open Dao.Alignment.Runtime.WasmCodec
 
 /-! ## 1. `#[]` Zero-Axiom Execution & Proof Combinators -/
 
@@ -3217,4 +3223,4 @@ theorem edgePtrLeEnd {ptr n i : Nat} (hi : i < n) :
   exact Nat.add_le_add_left h1 ptr
 
 
-end Dao.Alignment.VerifiedVerdictWasm
+end Dao.Alignment.Runtime.VerdictWasmScalars

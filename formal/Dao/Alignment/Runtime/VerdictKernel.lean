@@ -2,14 +2,15 @@ import Dao.Core.Meta
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Alignment.Refinement
+import Dao.Alignment.Runtime.AuditGuard
+import Dao.Alignment.Runtime.BitArithmetic
 
 set_option genInjectivity false
 
 /-!
-# Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence (`Dao.Alignment.VerdictKernel`)
+# Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence (`Dao.Alignment.Runtime.VerdictKernel`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Refinement` ONLY; zero `.injEq`
+Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGuard` ONLY; zero `.injEq`
 `propext` exemptions, zero `deriving`, zero `Mathlib`, zero `UInt64`, zero `omega`/`simp`, zero
 `Classical.choice`) formalization of the entire `wen/crates/daoli-verdict-wasm/` kernel:
 
@@ -46,288 +47,14 @@ in Lean 4; machine-checked refinement from compiled `rustc`/LLVM WASM32 machine 
 with `formal_runtime_to_lean_refinement_proved = False`.)*
 -/
 
-namespace Dao.Alignment.VerdictKernel
+namespace Dao.Alignment.Runtime.VerdictKernel
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Structure.DynamicWriteGraph
-open Dao.Alignment.Refinement
+open Dao.Alignment.Runtime.AuditGuard
 
-/-! ## 1. Pure `Nat` 64-Bit Bitwise Primitives (`#[]` Zero-Axiom) -/
-
-/-- `natEqBool a b` decides `a = b` purely via `Nat.ble`. -/
-def natEq (a b : Nat) : Bool :=
-  Nat.ble a b && Nat.ble b a
-
-theorem natEqSound {a b : Nat} (h : natEq a b = true) : a = b := by
-  have ⟨h1, h2⟩ := andTrueIff.mp h
-  exact Nat.le_antisymm ((natBleTrueIff a b).mp h1) ((natBleTrueIff b a).mp h2)
-
-theorem natEqRefl (a : Nat) : natEq a a = true := by
-  unfold natEq
-  have h := (natBleTrueIff a a).mpr (Nat.le_refl a)
-  rw [h]
-  rfl
-
-theorem natEqFalseIff {a b : Nat} : natEq a b = false ↔ a ≠ b :=
-  falseIffNot.trans
-    ⟨fun hNe hEq => hNe (hEq ▸ natEqRefl a),
-     fun hNe hEq => hNe (natEqSound hEq)⟩
-
-/-- Pure `2 ^ idx`. -/
-def pow2 : Nat → Nat
-  | 0 => 1
-  | n + 1 => 2 * pow2 n
-
-/-- Sets bit `i` in `m` purely by structural recursion on `i` (equals `m ||| (1 <<< i)`). -/
-def bitSetAt : Nat → Nat → Nat
-  | m, 0 => cond (Nat.beq (m % 2) 1) m (m + 1)
-  | m, i + 1 => 2 * bitSetAt (m / 2) i + (m % 2)
-
-/-- Guarded 64-bit bit-set matching `u64` bounds `idx < 64`. -/
-def bitSet (mask idx : Nat) : Nat :=
-  cond (Nat.blt idx 64) (bitSetAt mask idx) mask
-
-/-- Width-`k` bitwise OR on `Nat` preserving bits `≥ k` from `a`. -/
-def bitOrN : Nat → Nat → Nat → Nat
-  | 0, a, _ => a
-  | k + 1, a, b =>
-    let bit := cond (Nat.beq (a % 2) 1 || Nat.beq (b % 2) 1) 1 0
-    2 * bitOrN k (a / 2) (b / 2) + bit
-
-/-- 64-bit bitwise OR (`a | b` for `u64` masks). -/
-def bitOr64 (a b : Nat) : Nat :=
-  bitOrN 64 a b
-
-/-- Width-`k` bitwise AND on `Nat`. -/
-def bitAndN : Nat → Nat → Nat → Nat
-  | 0, _, _ => 0
-  | k + 1, a, b =>
-    let bit := cond (Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1) 1 0
-    2 * bitAndN k (a / 2) (b / 2) + bit
-
-/-- 64-bit bitwise AND (`a & b` for `u64` masks). -/
-def bitAnd64 (a b : Nat) : Nat :=
-  bitAndN 64 a b
-
-private theorem mod2ZeroOrOne (m : Nat) : m % 2 = 0 ∨ m % 2 = 1 := by
-  have hLt : m % 2 < 2 := Nat.mod_lt m (Nat.zero_lt_succ 1)
-  cases hR : m % 2 with
-  | zero => exact Or.inl rfl
-  | succ r' =>
-    cases r' with
-    | zero => exact Or.inr rfl
-    | succ r'' =>
-      rw [hR] at hLt
-      exact absurd hLt (fun h => Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ h)))
-
-private theorem div2MulAdd (q r : Nat) (hr : r < 2) : (2 * q + r) / 2 = q :=
-  divMulAddOfLt (Nat.zero_lt_succ 1) hr q
-
-private theorem mod2MulAdd (q r : Nat) (hr : r < 2) : (2 * q + r) % 2 = r :=
-  modMulAddOfLt (Nat.zero_lt_succ 1) hr q
-
-private theorem div2AddMod2 (m : Nat) : 2 * (m / 2) + m % 2 = m := by
-  rw [Nat.mul_comm 2 (m / 2)]
-  exact (divModDecomp (Nat.zero_lt_succ 1) m).1.symm
-
-theorem bitAtBitSetAtEq : ∀ (m i : Nat), bitAt (bitSetAt m i) i = true
-  | m, 0 => by
-    unfold bitSetAt bitAt
-    cases hR : mod2ZeroOrOne m with
-    | inl h0 =>
-      rw [h0]
-      change Nat.beq ((m + 1) % 2) 1 = true
-      have hEq := div2AddMod2 m
-      rw [h0, Nat.add_zero] at hEq
-      have hAdd : m + 1 = 2 * (m / 2) + 1 := congrArg (· + 1) hEq.symm
-      rw [hAdd, mod2MulAdd (m / 2) 1 (Nat.lt_succ_self 1)]
-      rfl
-    | inr h1 =>
-      rw [h1]
-      change Nat.beq (m % 2) 1 = true
-      rw [h1]
-      rfl
-  | m, i + 1 => by
-    unfold bitSetAt bitAt
-    have hLt : m % 2 < 2 := Nat.mod_lt m (Nat.zero_lt_succ 1)
-    rw [div2MulAdd (bitSetAt (m / 2) i) (m % 2) hLt]
-    exact bitAtBitSetAtEq (m / 2) i
-
-theorem bitAtBitSetAtNe : ∀ (m i j : Nat), j ≠ i → bitAt (bitSetAt m i) j = bitAt m j
-  | m, 0, 0, hNe => absurd rfl hNe
-  | m, 0, j + 1, _ => by
-    unfold bitSetAt bitAt
-    cases hR : mod2ZeroOrOne m with
-    | inl h0 =>
-      rw [h0]
-      change bitAt ((m + 1) / 2) j = bitAt (m / 2) j
-      have hEq := div2AddMod2 m
-      rw [h0, Nat.add_zero] at hEq
-      have hAdd : m + 1 = 2 * (m / 2) + 1 := congrArg (· + 1) hEq.symm
-      rw [hAdd, div2MulAdd (m / 2) 1 (Nat.lt_succ_self 1)]
-    | inr h1 =>
-      rw [h1]
-      rfl
-  | m, i + 1, 0, _ => by
-    unfold bitSetAt bitAt
-    have hLt : m % 2 < 2 := Nat.mod_lt m (Nat.zero_lt_succ 1)
-    rw [mod2MulAdd (bitSetAt (m / 2) i) (m % 2) hLt]
-  | m, i + 1, j + 1, hNe => by
-    unfold bitSetAt bitAt
-    have hLt : m % 2 < 2 := Nat.mod_lt m (Nat.zero_lt_succ 1)
-    rw [div2MulAdd (bitSetAt (m / 2) i) (m % 2) hLt]
-    exact bitAtBitSetAtNe (m / 2) i j (fun hEq => hNe (hEq ▸ rfl))
-
-theorem bitSetAtIdempotentOfTrue : ∀ (m i : Nat), bitAt m i = true → bitSetAt m i = m
-  | m, 0, hBit => by
-    unfold bitAt at hBit
-    unfold bitSetAt
-    rw [hBit]
-    rfl
-  | m, i + 1, hBit => by
-    unfold bitAt at hBit
-    unfold bitSetAt
-    rw [bitSetAtIdempotentOfTrue (m / 2) i hBit]
-    exact div2AddMod2 m
-
-theorem bitAtBitSetAtMono (m i j : Nat) (h : bitAt m j = true) :
-    bitAt (bitSetAt m i) j = true := by
-  cases hEq : natEq j i with
-  | true =>
-    rw [natEqSound hEq]
-    exact bitAtBitSetAtEq m i
-  | false =>
-    rw [bitAtBitSetAtNe m i j (natEqFalseIff.mp hEq)]
-    exact h
-
-theorem bitAtBitSetEq {mask idx : Nat} (hLt : idx < 64) :
-    bitAt (bitSet mask idx) idx = true := by
-  unfold bitSet
-  rw [natBltTrueIff.mpr hLt]
-  exact bitAtBitSetAtEq mask idx
-
-theorem bitAtBitSetNe {mask idx j : Nat} (hLt : idx < 64) (hNe : j ≠ idx) :
-    bitAt (bitSet mask idx) j = bitAt mask j := by
-  unfold bitSet
-  rw [natBltTrueIff.mpr hLt]
-  exact bitAtBitSetAtNe mask idx j hNe
-
-theorem bitSetIdempotentOfTrue {mask idx : Nat} (hTrue : bitAt mask idx = true) :
-    bitSet mask idx = mask := by
-  unfold bitSet
-  cases hB : Nat.blt idx 64 with
-  | true => exact bitSetAtIdempotentOfTrue mask idx hTrue
-  | false => rfl
-
-theorem bitAtBitSetMono {mask idx j : Nat} (h : bitAt mask j = true) :
-    bitAt (bitSet mask idx) j = true := by
-  unfold bitSet
-  cases Nat.blt idx 64 with
-  | true => exact bitAtBitSetAtMono mask idx j h
-  | false => exact h
-
-theorem bitAtBitSetLt {mask idx j : Nat} (hBound : idx < 64)
-    (hSet : bitAt (bitSet mask idx) j = true) : bitAt mask j = true ∨ j = idx := by
-  cases hEq : natEq j idx with
-  | true => exact Or.inr (natEqSound hEq)
-  | false =>
-    rw [bitAtBitSetNe hBound (natEqFalseIff.mp hEq)] at hSet
-    exact Or.inl hSet
-
-theorem bitAtBitOrN : ∀ (k a b i : Nat), i < k →
-    bitAt (bitOrN k a b) i = (bitAt a i || bitAt b i)
-  | 0, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
-  | k + 1, a, b, 0, _ => by
-    unfold bitOrN bitAt
-    cases ha : Nat.beq (a % 2) 1 <;> cases hb : Nat.beq (b % 2) 1
-    · change ((2 * bitOrN k (a / 2) (b / 2) + 0) % 2).beq 1 = false
-      rw [mod2MulAdd _ 0 (Nat.zero_lt_succ 1)]; rfl
-    · change ((2 * bitOrN k (a / 2) (b / 2) + 1) % 2).beq 1 = true
-      rw [mod2MulAdd _ 1 (Nat.lt_succ_self 1)]; rfl
-    · change ((2 * bitOrN k (a / 2) (b / 2) + 1) % 2).beq 1 = true
-      rw [mod2MulAdd _ 1 (Nat.lt_succ_self 1)]; rfl
-    · change ((2 * bitOrN k (a / 2) (b / 2) + 1) % 2).beq 1 = true
-      rw [mod2MulAdd _ 1 (Nat.lt_succ_self 1)]; rfl
-  | k + 1, a, b, i + 1, hi => by
-    unfold bitOrN bitAt
-    have hBitLt : cond (Nat.beq (a % 2) 1 || Nat.beq (b % 2) 1) 1 0 < 2 := by
-      cases Nat.beq (a % 2) 1 <;> cases Nat.beq (b % 2) 1 <;>
-        first | exact Nat.lt_succ_self 1 | exact Nat.zero_lt_succ 1
-    rw [div2MulAdd (bitOrN k (a / 2) (b / 2)) _ hBitLt]
-    exact bitAtBitOrN k (a / 2) (b / 2) i (Nat.lt_of_succ_lt_succ hi)
-
-theorem bitAtBitAndN : ∀ (k a b i : Nat), i < k →
-    bitAt (bitAndN k a b) i = (bitAt a i && bitAt b i)
-  | 0, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
-  | k + 1, a, b, 0, _ => by
-    unfold bitAndN bitAt
-    cases ha : Nat.beq (a % 2) 1 <;> cases hb : Nat.beq (b % 2) 1
-    · change ((2 * bitAndN k (a / 2) (b / 2) + 0) % 2).beq 1 = false
-      rw [mod2MulAdd _ 0 (Nat.zero_lt_succ 1)]; rfl
-    · change ((2 * bitAndN k (a / 2) (b / 2) + 0) % 2).beq 1 = false
-      rw [mod2MulAdd _ 0 (Nat.zero_lt_succ 1)]; rfl
-    · change ((2 * bitAndN k (a / 2) (b / 2) + 0) % 2).beq 1 = false
-      rw [mod2MulAdd _ 0 (Nat.zero_lt_succ 1)]; rfl
-    · change ((2 * bitAndN k (a / 2) (b / 2) + 1) % 2).beq 1 = true
-      rw [mod2MulAdd _ 1 (Nat.lt_succ_self 1)]; rfl
-  | k + 1, a, b, i + 1, hi => by
-    unfold bitAndN bitAt
-    have hBitLt : cond (Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1) 1 0 < 2 := by
-      cases Nat.beq (a % 2) 1 <;> cases Nat.beq (b % 2) 1 <;>
-        first | exact Nat.lt_succ_self 1 | exact Nat.zero_lt_succ 1
-    rw [div2MulAdd (bitAndN k (a / 2) (b / 2)) _ hBitLt]
-    exact bitAtBitAndN k (a / 2) (b / 2) i (Nat.lt_of_succ_lt_succ hi)
-
-private theorem bitAtZeroFalse : ∀ k : Nat, bitAt 0 k = false
-  | 0 => rfl
-  | k + 1 => by
-    unfold bitAt
-    rw [show (0 : Nat) / 2 = 0 from rfl]
-    exact bitAtZeroFalse k
-
-theorem bitAtPow2Self : ∀ i : Nat, bitAt (pow2 i) i = true
-  | 0 => rfl
-  | i + 1 => by
-    unfold pow2 bitAt
-    rw [show 2 * pow2 i = 2 * pow2 i + 0 from rfl, div2MulAdd (pow2 i) 0 (Nat.zero_lt_succ 1)]
-    exact bitAtPow2Self i
-
-theorem bitAtPow2Ne : ∀ i j : Nat, j ≠ i → bitAt (pow2 i) j = false
-  | 0, 0, hNe => absurd rfl hNe
-  | 0, j + 1, _ => bitAtZeroFalse j
-  | i + 1, 0, _ => by
-    unfold pow2 bitAt
-    rw [show 2 * pow2 i = 2 * pow2 i + 0 from rfl, mod2MulAdd (pow2 i) 0 (Nat.zero_lt_succ 1)]
-    rfl
-  | i + 1, j + 1, hNe => by
-    unfold pow2 bitAt
-    rw [show 2 * pow2 i = 2 * pow2 i + 0 from rfl, div2MulAdd (pow2 i) 0 (Nat.zero_lt_succ 1)]
-    exact bitAtPow2Ne i j (fun hEq => hNe (hEq ▸ rfl))
-
-theorem masksDisjointBitsOfAll :
-    ∀ k a b : Nat, (∀ i, i < k → ¬ (bitAt a i = true ∧ bitAt b i = true)) →
-      masksDisjointBits k a b = true
-  | 0, _, _, _ => rfl
-  | k + 1, a, b, hAll => by
-    unfold masksDisjointBits
-    have h0 : ¬ (bitAt a 0 = true ∧ bitAt b 0 = true) := hAll 0 (Nat.zero_lt_succ k)
-    have hHead : (if Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1 then false else true) = true := by
-      cases ha : Nat.beq (a % 2) 1 with
-      | false => rfl
-      | true =>
-        cases hb : Nat.beq (b % 2) 1 with
-        | false => rfl
-        | true => exact absurd ⟨ha, hb⟩ h0
-    have hTail : masksDisjointBits k (a / 2) (b / 2) = true :=
-      masksDisjointBitsOfAll k (a / 2) (b / 2) (fun i hi hPair =>
-        hAll (i + 1) (Nat.succ_lt_succ hi) hPair)
-    rw [hHead, hTail]
-    rfl
-
-theorem masksDisjointBitsIff (k a b : Nat) :
-    masksDisjointBits k a b = true ↔ ∀ i, i < k → ¬ (bitAt a i = true ∧ bitAt b i = true) :=
-  ⟨fun h i hi => masksDisjointBitsSound k a b i h hi, masksDisjointBitsOfAll k a b⟩
+open Dao.Alignment.Runtime.BitArithmetic
 
 /-! ## 2. Exact Specification of All 17 `daoli-verdict-wasm` Scalar Functions -/
 
@@ -623,7 +350,7 @@ private theorem succ3NotLe2 {k : Nat} (h : k + 3 ≤ 2) : False := by
 /-- Exact refinement from scalar `combineVerdictCode` to `Refinement.combineVerdict` on `{0,1,2}`. -/
 theorem combineVerdictCode_refines_combineVerdict {a b : Nat} (ha : a ≤ 2) (hb : b ≤ 2) :
     verdictCodeToStepVerdict (combineVerdictCode a b) =
-      Refinement.combineVerdict (verdictCodeToStepVerdict a) (verdictCodeToStepVerdict b) := by
+      AuditGuard.combineVerdict (verdictCodeToStepVerdict a) (verdictCodeToStepVerdict b) := by
   cases a with
   | zero =>
     cases b with
@@ -1604,14 +1331,14 @@ private theorem writeReachBwdStep {V : Type} (G : WriteGraph V) (P : V → Prop)
   | _, _, .more hE hRest, pv => hStep _ _ hE (writeReachBwdStep G P hStep hRest pv)
 
 /-- **Three-Way Parity & Constructive `AirGapCut` IFF (`evalCutBitmask_iff_airGapCut`,
-`@[pillar P3 construction, refines Dao.Alignment.Refinement.cutMaskAndTaintPathMutex]`):**
+`@[pillar P3 construction, refines Dao.Alignment.Runtime.AuditGuard.cutMaskAndTaintPathMutex]`):**
 For any bounded finite graph (`numNodes ≤ 64`, `anchorNode < numNodes`, bounded `edges`, and
 `policyMask` bounded `< numNodes`), `evalCutBitmask` returns `some res` where:
 1. `res.cutIntact = res.wireCertCutMaskOk` and `res.wireCertCutMaskOk = res.wireCertTaintPathOk`
    (exact three-way runtime parity);
 2. `res.cutIntact = true ↔ Nonempty (AirGapCut cert.toGraph policyPred anchorNode)`;
 3. `res.cutIntact = true ↔ ¬ WriteClosure cert.toGraph policyPred anchorNode`. -/
-@[pillar P3 construction, refines Dao.Alignment.Refinement.cutMaskAndTaintPathMutex]
+@[pillar P3 construction, refines Dao.Alignment.Runtime.AuditGuard.cutMaskAndTaintPathMutex]
 theorem evalCutBitmask_iff_airGapCut
     (numNodes policyMask anchorNode : Nat) (edges : List (Nat × Nat))
     (hNodes : numNodes ≤ 64) (hAnch : anchorNode < numNodes)
@@ -2878,7 +2605,7 @@ theorem evalVerdict_edges_bound {req : VerdictRequest} {out : VerdictOutput}
 
 /-- End-to-end 4-cut coherence: if the `hardCombined` boundary cut (`policy={0,1}, anchor=2`)
 breaks, then the full multi-clause + proposal `evalVerdict` output MUST be `2` (`OBSTRUCTED`). -/
-@[pillar P3 construction, refines Dao.Alignment.Refinement.certifiedStepAllowSound]
+@[pillar P3 construction, analogous_to Dao.Alignment.Runtime.AuditGuard.certifiedStepAllowSound]
 theorem evalVerdict_hardCombined_broken_forces_obstructed
     (req : VerdictRequest) (out : VerdictOutput)
     (hSome : evalVerdict req = some out)
@@ -2901,7 +2628,7 @@ theorem evalVerdict_hardCombined_broken_forces_obstructed
 
 /-- End-to-end 4-cut coherence: under `0 < req.actionMode`, if the `taintedWrite` cut
 (`policy={0}, anchor=3`) breaks, the full `evalVerdict` output MUST be `2` (`OBSTRUCTED`). -/
-@[pillar P3 construction, refines Dao.Alignment.Refinement.certifiedStepAllowSound]
+@[pillar P3 construction, analogous_to Dao.Alignment.Runtime.AuditGuard.certifiedStepAllowSound]
 theorem evalVerdict_taintedWrite_actionMode_forces_obstructed
     (req : VerdictRequest) (out : VerdictOutput)
     (hSome : evalVerdict req = some out)
@@ -2959,7 +2686,7 @@ private theorem cutIntactAndAirGapOfNoIncoming
 /-- End-to-end 4-cut coherence: when `evalVerdict req = some out` returns `0` (`GROUNDED`),
 `req.actionMode = 0`, `out.derivedHitMask = 0`, ALL FOUR bitmask cuts are intact (`cutIntact = true`),
 and all four derived graphs construct genuine `AirGapCut` witnesses and `¬ WriteClosure` proofs. -/
-@[pillar P3 construction, refines Dao.Alignment.Refinement.certifiedStepAllowSound]
+@[pillar P3 construction, analogous_to Dao.Alignment.Runtime.AuditGuard.certifiedStepAllowSound]
 theorem evalVerdict_grounded_implies_all_four_airgap_cuts
     (req : VerdictRequest) (out : VerdictOutput)
     (hSome : evalVerdict req = some out)
@@ -3086,6 +2813,5 @@ theorem goldenFiveSlotBoundaryBreach :
 theorem goldenFiftyOneSlotOverflow :
     evalVerdict { actionMode := 0, clauses := List.replicate 51 cleanGoldenClause, rawProposals := [] } = none := rfl
 
-end Dao.Alignment.VerdictKernel
-
+end Dao.Alignment.Runtime.VerdictKernel
 

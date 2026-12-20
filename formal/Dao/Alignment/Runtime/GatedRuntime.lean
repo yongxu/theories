@@ -1,5 +1,7 @@
 import Dao.Core.Kernel.JointKernel
-import Dao.Alignment.Refinement
+import Dao.Alignment.Runtime.AuditGuard
+
+set_option genInjectivity false
 
 /-!
 # 后继审计放行的过程
@@ -8,9 +10,9 @@ import Dao.Alignment.Refinement
 若每个放行态都有至少一个获准的候选后继，则每个可达状态都守住审计条件且还能走一步。
 -/
 
-namespace Dao.Alignment.GatedRuntime
+namespace Dao.Alignment.Runtime.GatedRuntime
 
-open Dao.Alignment.Refinement
+open Dao.Alignment.Runtime.AuditGuard
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.JointKernel (CanStep)
@@ -159,4 +161,4 @@ theorem certifiedGatedKernel {S : Type u} {A : Type v}
   intro s a t hStep _
   exact certifiedStepAllowSound (obs t) (hStep.2 t hStep.1)
 
-end Dao.Alignment.GatedRuntime
+end Dao.Alignment.Runtime.GatedRuntime

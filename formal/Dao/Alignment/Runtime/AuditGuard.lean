@@ -7,12 +7,16 @@ import Dao.Core.Dissipation.ReservePool
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.DynamicWriteGraph
-import Dao.Alignment.CoAlignment
+import Dao.Alignment.Theory.CoAlignment
+import Dao.Alignment.Runtime.BitArithmetic
+
+set_option genInjectivity false
+
 
 /-!
-# Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge (`Dao.Alignment.Refinement`)
+# Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge (`Dao.Alignment.Runtime.AuditGuard`)
 
-Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment`
+Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment`
 only; strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `ℝ`, ZERO `Classical.choice`, ZERO
 `deriving Repr`, ZERO `omega`/`simp`).
 
@@ -32,7 +36,7 @@ Establishes:
    `refinementNotEntailsUnrestricted`), and `rfl`-verified golden vectors.
 -/
 
-namespace Dao.Alignment.Refinement
+namespace Dao.Alignment.Runtime.AuditGuard
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -41,7 +45,8 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.ReservePool
 open Dao.Core.Kernel.Openness
 open Dao.Core.Kernel.Boundaries
-open Dao.Alignment.CoAlignment
+open Dao.Alignment.Theory.CoAlignment
+open Dao.Alignment.Runtime.BitArithmetic
 
 /-! ## 1. Runtime Step Verdict & Composition -/
 
@@ -999,33 +1004,6 @@ theorem overflowAndQuantizationWalls :
 
 /-! ## 5. Bitmask `AirGapCut` & Taint-Path Mutex -/
 
-/-- Recursive `i`-th bit extraction on a `Nat` bitmask using only division by 2 (`0` axioms). -/
-def bitAt : Nat → Nat → Bool
-  | m, 0 => Nat.beq (m % 2) 1
-  | m, i + 1 => bitAt (m / 2) i
-
-/-- Checks disjointness of `a` and `b` across indices `< k`. -/
-def masksDisjointBits : Nat → Nat → Nat → Bool
-  | 0, _, _ => true
-  | k + 1, a, b =>
-    (if Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1 then false else true) &&
-    masksDisjointBits k (a / 2) (b / 2)
-
-theorem masksDisjointBitsSound :
-    ∀ k a b i : Nat, masksDisjointBits k a b = true → i < k →
-      ¬ (bitAt a i = true ∧ bitAt b i = true)
-  | 0, _, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
-  | k + 1, a, b, 0, hDisj, _ => by
-    unfold masksDisjointBits at hDisj
-    intro ⟨ha, hb⟩
-    unfold bitAt at ha hb
-    rw [ha, hb] at hDisj
-    exact Bool.noConfusion hDisj
-  | k + 1, a, b, i + 1, hDisj, hi => by
-    unfold masksDisjointBits at hDisj
-    have hTail : masksDisjointBits k (a / 2) (b / 2) = true := (andTrueIff.mp hDisj).2
-    exact masksDisjointBitsSound k (a / 2) (b / 2) i hTail (Nat.lt_of_succ_lt_succ hi)
-
 /-- Binary `DCERT\x01` wire certificate for a finite node write graph with policy and shield masks. -/
 structure WireNodeCert where
   numNodes : Nat
@@ -1635,4 +1613,4 @@ def goldenNextWireCert : WireNodeCert :=
 theorem goldenVectorDynamicTraceCut :
     checkDynamicTraceCut [goldenWireCert, goldenNextWireCert] = true := rfl
 
-end Dao.Alignment.Refinement
+end Dao.Alignment.Runtime.AuditGuard
