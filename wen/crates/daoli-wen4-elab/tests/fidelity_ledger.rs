@@ -1209,7 +1209,12 @@ fn fidelity_class_order() {
 /// while malformed `循至` / unclosed `分` / stray `合归` bodies still fail closed with `E-WEN4-SYNTAX`.
 #[test]
 fn kernel_and_compiler_modules_parse_cleanly() {
-    let root = wen_dir().canonicalize().unwrap();
+    // C-2 retired these fixtures. Only this legacy parser test reads the archive.
+    // The statement ledger still walks active modules and excludes history.
+    let root = wen_dir()
+        .join("history/wen4-archive")
+        .canonicalize()
+        .unwrap();
     let resolver = MapModuleResolver::new();
     let targets = [
         ("wen4-kernel", 6usize, 75usize),
