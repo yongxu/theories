@@ -1,13 +1,13 @@
 # `wen-mirror-pilot-v1` · 十份 AI 身份模拟作答（2026-12-20）
 
-> **含答案。** 本目录的 `tally.md` 和 `fills/` 都写有逐题判定，`tally.md` 还列出 `PILOT-KEY.json` 的金标。
+> **含答案。** 本目录的 `tally.md`、`fills/` 和 `rerun/` 都写有逐题判定，`tally.md` 还列出 `PILOT-KEY.json` 的金标。
 > 若你还打算自己做这份 30 分钟的卷子，先做完再看。
 
 ## 这是什么
 
 - 标注：`AI_PERSONA_SIMULATION_NOT_HUMAN`。十个子代理各按一种读者身份填了同一份卷子，是同一个模型的十次独立上下文，不是十位真人。
 - 没有记入 `pilot_runs_ledger.jsonl`（仍为 0 字节），不改变 `MIR-HW-P1` 的 `PENDING_HUMAN_RUNS`，不能当作「真人可读性」证据。
-- 原卷 `PILOT-SHEET.zh.md` 未改动，SHA-256 仍为 `6853c15744d29cd8982c85f3560cde00d25de3f4a35ea01bc2b068e64a300646`；除本目录（未跟踪、未提交）外，仓库内没有新增或修改任何文件，`../wen-mirror-pilot-v1/` 原样未动。
+- 原卷 `PILOT-SHEET.zh.md` 未改动，SHA-256 仍为 `6853c15744d29cd8982c85f3560cde00d25de3f4a35ea01bc2b068e64a300646`；除本目录外，这两轮作答没有在仓库内新增或修改任何文件，`../wen-mirror-pilot-v1/` 原样未动。
 - 「用时」一栏全部为「不适用」：代理没有可比的真人用时，没有编数字。因此没有跑 `record_pilot_response.py`（它要求整数秒），计分由一段一次性的只读脚本对照金标完成，脚本未入库。
 
 ## 这一轮不是盲测
@@ -61,6 +61,7 @@ Lean 签名：
 
 - `fills/PILOT-SHEET.zh.<身份>.md`：十份填好的整卷副本（原卷正文 + 该身份的作答表 + 读后记，逐字取自各代理写下的作答）。
 - `tally.md`：逐题判定矩阵、每位作答者得分、逐题清晰度，对照 `../wen-mirror-pilot-v1/PILOT-KEY.json` 算出。
+- `rerun/`：同日在另一个会话里用同样十种身份做的重跑（十份作答与汇总），说明见 `rerun/README.md`。
 - 代理读的是原卷的一份只读副本（同 SHA），放在仓库之外；各代理的原始作答文件与汇总脚本没有入库。
 
 身份：`wenyan-a` 先秦两汉训诂学者 · `wenyan-b` 明清算学与西学汉译史学者 · `formal-a` Lean 4 / Mathlib 贡献者 · `formal-b` 数理逻辑与转移系统研究者 · `poet-a` 旧体诗词与骈文诗人 · `poet-b` 现代汉语诗人兼译者 · `phil-a` 先秦名辩学者 · `phil-b` 分析哲学学者 · `arch-a` 编程语言设计者 · `arch-b` 受控自然语言 / 验证工程架构师。
