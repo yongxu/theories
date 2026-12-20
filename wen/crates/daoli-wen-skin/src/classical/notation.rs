@@ -19,18 +19,24 @@
 //! sealed declarations. S0 has no notation productions: candidates stay in the
 //! report until their own form passes the fresh-variable print/read probe.
 
+use alloc::boxed::Box;
 use alloc::collections::{BTreeMap, BTreeSet, VecDeque};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use daoli_wen_li::Xing;
-use daoli_wen_ti::{Body, StoreView};
+use daoli_wen_li::{Level, Xing};
+use daoli_wen_ti::{Body, Reach, Role, StoreView};
 
-use super::lexer::{is_local_name, numeral, numeral_value, reserved_keyword, CLASSICAL_KEYWORDS};
+use super::complete::{complete_item, complete_omit_check, tm_to_ast};
+use super::lexer::{is_local_name, numeral, numeral_value, reserved_keyword, Lexicon, CLASSICAL_KEYWORDS};
+use super::parser::parse_raw_signature;
+use super::printer::candidate_item_signature_with_hook;
 use super::ClassicalError;
+use crate::ast::{Binder, BodyKind, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag};
+use crate::elab::elaborate_unit;
 use crate::table::{NameRef, SkinSideTable};
-use crate::tm::{decode, tick, DNode, Tm, T};
+use crate::tm::{decode, inst_univ, tick, DNode, GRef, Tm, T};
 
 /// The trunk's notation table, hand-written and reviewed (`notation/trunk.tsv`).
 pub const TRUNK_NOTATION: &str = include_str!("../../notation/trunk.tsv");
@@ -324,9 +330,79 @@ impl Notation {
         out
     }
 
+    /// Build a table from already-checked [`Note`] entries.
+    pub fn from_notes(notes: Vec<Note>) -> Self {
+        let mut out = Self::new();
+        for n in notes {
+            out.push(n);
+        }
+        out
+    }
+
+    /// The notation bound to `word` as a relation or operator (at most one by 表四).
+    pub fn rel_or_op(&self, word: &str) -> Option<&Note> {
+        self.by_word(word).find(|n| matches!(n.class, NoteClass::Rel | NoteClass::Op))
+    }
+
+    /// The subject-first role notation bound to `word`, if any.
+    pub fn subj_role(&self, word: &str) -> Option<&Note> {
+        self.by_word(word).find(|n| n.class == NoteClass::Role && n.subject.is_some())
+    }
+
+    /// The head-first (`以…于…`, including default open) role notation for `item`.
+    pub fn head_role(&self, item: &str) -> Option<&Note> {
+        self.entries.iter().find(|n| n.item == item && n.class == NoteClass::Role && n.subject.is_none())
+    }
+
+    /// The possessive notations written with `word` (may hold >1 for same-word).
+    pub fn poss_by_word(&self, word: &str) -> Vec<&Note> {
+        self.of(word, NoteClass::Poss)
+    }
+
+    /// The possessive notation for `item`, if any.
+    pub fn poss_for_item(&self, item: &str) -> Option<&Note> {
+        self.for_item(item, NoteClass::Poss)
+    }
+
+    /// Does `word` stand for a fixed-slot `非` notation?
+    pub fn is_not_word(&self, word: &str) -> Option<&Note> {
+        self.slot(NoteClass::Not).filter(|n| n.word == word)
+    }
+
+    /// Does `word` stand for a fixed-slot `有` notation?
+    pub fn is_exists_word(&self, word: &str) -> Option<&Note> {
+        self.slot(NoteClass::Exists).filter(|n| n.word == word)
+    }
+
     /// Check the authored rows and generated defaults against the entire side
     /// table. Readers and printers take only the runtime table in the report.
+    ///
+    /// Runs the live fresh-variable round-trip probe (`表三` #6) on each
+    /// candidate row: elaborate a fresh-variable declaration -> print with
+    /// S1–S3 (`complete_omit_check`) -> `parse_raw_signature` (A1) ->
+    /// `complete_item` -> `graft` -> `elaborate_unit` -> exact `FaceId`/`RootId`
+    /// equality. Any row that fails stays in [`Admission::provisional`].
     pub fn for_table(src: &str, view: StoreView<'_, Xing>, table: &SkinSideTable) -> Result<Admission, ClassicalError> {
+        Self::for_table_with_probe(src, view, table, probe_note_row)
+    }
+
+    /// Run the live `表三` #6 fresh-variable round-trip probe for one row.
+    pub fn probe_row(row: &Note, view: StoreView<'_, Xing>, table: &SkinSideTable) -> Result<(), String> {
+        probe_note_row_inner(row, view, table)
+    }
+
+    /// As [`Self::for_table`], admitting every candidate row for which `probe`
+    /// returns `true` into [`Admission::runtime`] and keeping the rest in
+    /// [`Admission::provisional`].
+    pub fn for_table_with_probe<F>(
+        src: &str,
+        view: StoreView<'_, Xing>,
+        table: &SkinSideTable,
+        mut probe: F,
+    ) -> Result<Admission, ClassicalError>
+    where
+        F: FnMut(&Note, StoreView<'_, Xing>, &SkinSideTable) -> bool,
+    {
         let mut candidates = Self::parse(src)?;
         let mut univs = BTreeMap::new();
         for u in table.units() {
@@ -343,7 +419,16 @@ impl Notation {
         }
         let overlaps = candidates.check_rows(&univs)?;
         check_declarations(&candidates.entries, view, table)?;
-        Ok(Admission { runtime: Self::new(), provisional: candidates.entries, overlaps })
+        let mut runtime = Self::new();
+        let mut provisional = Vec::new();
+        for row in candidates.entries {
+            if probe(&row, view, table) {
+                runtime.push(row);
+            } else {
+                provisional.push(row);
+            }
+        }
+        Ok(Admission { runtime, provisional, overlaps })
     }
 
     /// Add the default role form (`头以参…于参…`: the declared parameters
@@ -556,6 +641,168 @@ fn split_witness<'a>(
         }
     }
     None
+}
+
+fn probe_note_row(row: &Note, view: StoreView<'_, Xing>, table: &SkinSideTable) -> bool {
+    probe_note_row_inner(row, view, table).is_ok()
+}
+
+fn probe_uses_note(tokens: &[super::lexer::Tok], row: &Note) -> bool {
+    use super::lexer::{Ck, Tok};
+    match row.class {
+        NoteClass::And => tokens.iter().any(|t| matches!(t, Tok::Kw(Ck::And))),
+        NoteClass::Or => tokens.iter().any(|t| matches!(t, Tok::Kw(Ck::Or))),
+        NoteClass::Poss => tokens.windows(2).any(|w| {
+            matches!(&w[0], Tok::Kw(Ck::Poss))
+                && matches!(&w[1], Tok::Note(s) | Tok::Global(s) if s == &row.word)
+        }),
+        NoteClass::Role if row.subject.is_none() => tokens.windows(2).any(|w| {
+            matches!(&w[0], Tok::Global(s) if s == &row.item) && matches!(&w[1], Tok::Kw(Ck::By))
+        }),
+        _ => tokens.iter().any(|t| matches!(t, Tok::Note(s) | Tok::Global(s) if s == &row.word)),
+    }
+}
+
+/// Live `表三` #6 fresh-variable probe for one candidate notation row:
+/// elaborate -> print (S1–S3) -> `parse_raw_signature` (A1) -> `complete_item`
+/// -> `graft` -> `elaborate_unit` -> bit-identical `FaceId` & `RootId`.
+fn probe_note_row_inner(row: &Note, view: StoreView<'_, Xing>, table: &SkinSideTable) -> Result<(), String> {
+    let (face, item_idx, ctor_idx) = match table.lookup(&row.item) {
+        Some(NameRef::Item { face, item }) => (face, item, None),
+        Some(NameRef::Ctor { face, item, ctor }) => (face, item, Some(ctor)),
+        _ => return Err(String::from("not an item or constructor")),
+    };
+    let owner = view.get(face).ok_or_else(|| String::from("owner face missing"))?;
+    let owner_names = table.unit(face).ok_or_else(|| String::from("owner unit names missing"))?;
+    let meta = owner.items().get(item_idx.0 as usize).ok_or_else(|| String::from("item meta missing"))?;
+    if meta.reach != Reach::Out {
+        return Err(String::from("private item cannot be imported by a fresh-variable probe"));
+    }
+    let item_names =
+        owner_names.items.get(item_idx.0 as usize).ok_or_else(|| String::from("item names missing"))?;
+    let nodes = decode(owner.nodes(), owner.imports(), None)?;
+    let univ_count = meta.univ_params as usize;
+    let univs: Vec<String> = (0..univ_count).map(|i| format!("u{}", i)).collect();
+    let ident_levels: Vec<Level> = (0..univ_count).map(|i| Level::Param(i as u16)).collect();
+    let self_ind_name = item_names.name.zh.as_str();
+    let mut ty: T = match ctor_idx {
+        None => nodes.0.get(meta.sig.0 as usize).and_then(|n| n.term().ok()).cloned(),
+        Some(c) => match meta.body {
+            Body::Shown(loc) => match nodes.0.get(loc.0 as usize) {
+                Some(DNode::Ind(ind)) => {
+                    let raw_ct = ind.ctor_tys.get(c as usize).ok_or_else(|| String::from("ctor missing"))?;
+                    let mut steps = 0u64;
+                    let inst = inst_univ(raw_ct, &ident_levels, Some(GRef::Local(item_idx.0)), 0, &mut steps)?;
+                    Some(inst)
+                }
+                _ => None,
+            },
+            _ => None,
+        },
+    }
+    .ok_or_else(|| String::from("declared type missing"))?;
+
+    let mut binder_names = Vec::with_capacity(row.arity + 1);
+    let mut params = Vec::with_capacity(row.arity + 1);
+    for k in 0..row.arity {
+        let Tm::Pi(dom, body) = ty.as_ref() else {
+            return Err(String::from("telescope shorter than row.arity"));
+        };
+        let dom_ast = tm_to_ast(
+            dom,
+            &binder_names,
+            &univs,
+            table,
+            Some(face),
+            ctor_idx.map(|_| (item_idx.0, self_ind_name)),
+        )
+        .map_err(|e| e.to_string())?;
+        let p = format!("p{}", k);
+        params.push(Binder { name: p.clone(), ty: dom_ast });
+        binder_names.push(p);
+        ty = body.clone();
+    }
+    let head = if univ_count == 0 {
+        Term::Ident(row.item.clone())
+    } else {
+        Term::Inst {
+            name: row.item.clone(),
+            levels: univs.iter().map(|u| LevelAst::Param(u.clone())).collect(),
+        }
+    };
+    let app = Term::App {
+        head: Box::new(head),
+        args: (0..row.arity).map(|k| Term::Ident(format!("p{}", k))).collect(),
+    };
+    let decl_ty = if matches!(&*ty, Tm::Sort(_)) {
+        Term::Arrow { doms: alloc::vec![app.clone()], cod: Box::new(app) }
+    } else {
+        let cod_ast = tm_to_ast(
+            &ty,
+            &binder_names,
+            &univs,
+            table,
+            Some(face),
+            ctor_idx.map(|_| (item_idx.0, self_ind_name)),
+        )
+        .map_err(|e| e.to_string())?;
+        let pred_name = String::from("pred");
+        params.push(Binder {
+            name: pred_name.clone(),
+            ty: Term::Arrow { doms: alloc::vec![cod_ast], cod: Box::new(Term::Prop) },
+        });
+        let papp = Term::App { head: Box::new(Term::Ident(pred_name)), args: alloc::vec![app] };
+        Term::Arrow { doms: alloc::vec![papp.clone()], cod: Box::new(papp) }
+    };
+    let decl = DeclAst {
+        reach: Reach::In,
+        role: Role::Lv,
+        body: BodyKind::Posited,
+        name: DualName::new("探针", "Probe"),
+        rec_name: None,
+        univs: univs.clone(),
+        walls: alloc::vec![WallTag::Li],
+        params,
+        ty: decl_ty,
+        ctors: Vec::new(),
+        value: None,
+    };
+    let probe_unit = UnitAst {
+        id: String::from("PROBE-NOTE"),
+        zh_label: String::from("探针"),
+        en_label: String::from("Probe"),
+        stratum: owner_names.stratum,
+        decls: alloc::vec![decl.clone()],
+    };
+    let want = elaborate_unit(view, table, &probe_unit).map_err(|e| e.to_string())?;
+    let single = Notation::from_notes(alloc::vec![row.clone()]);
+    let base_lex = Lexicon::visible(view, table, face, item_idx.0 as usize);
+    let note_lex = base_lex.clone().with_notation(&single);
+    let mut hook = complete_omit_check;
+    let sig = candidate_item_signature_with_hook(
+        view,
+        table,
+        &want.candidate,
+        &want.names,
+        0,
+        &base_lex,
+        &single,
+        &mut hook,
+    )
+    .map_err(|e| e.to_string())?;
+    if !probe_uses_note(&sig.tokens, row) {
+        return Err(format!("printed probe did not use notation `{}` ({}): {}", row.word, row.class.text(), sig.text));
+    }
+    let raw = parse_raw_signature(&sig.text, &note_lex).map_err(|e| e.to_string())?;
+    let (completed, _) = complete_item(&raw, view, table, None, 0).map_err(|e| e.to_string())?;
+    let grafted_decl = completed.graft(&decl).map_err(|e| e.to_string())?;
+    let mut grafted_unit = probe_unit;
+    grafted_unit.decls[0] = grafted_decl;
+    let got = elaborate_unit(view, table, &grafted_unit).map_err(|e| e.to_string())?;
+    if got.names.face != want.names.face || got.names.root != want.names.root {
+        return Err(String::from("face/root mismatch after notation round-trip"));
+    }
+    Ok(())
 }
 
 /// Check the original declaration syntax (including private items), with no

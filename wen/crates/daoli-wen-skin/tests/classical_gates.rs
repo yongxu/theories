@@ -9,9 +9,10 @@
 
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_skin::classical::{
-    is_local_name, lex, local_name, numeral, numeral_value, parse_signature, parse_signature_deterministic, readings,
-    signature_to_classical, unit_signatures_to_classical, unit_signatures_with, Admission, Ck, ClassicalError, ClassicalSig, Lexicon, NamingKind,
-    Notation, SigKind, Tok, CLASSICAL_KEYWORDS, READINGS_BUDGET, TRUNK_NOTATION,
+    count_clause_derivations, is_local_name, lex, local_name, numeral, numeral_value, parse_raw_signature,
+    parse_signature, parse_signature_deterministic, raw_readings, readings, signature_to_classical,
+    unit_signatures_to_classical, unit_signatures_with, Admission, Ck, ClassicalError, ClassicalSig, Lexicon,
+    NamingKind, NoteClass, Notation, RawTerm, SigKind, Tok, CLASSICAL_KEYWORDS, READINGS_BUDGET, TRUNK_NOTATION,
 };
 use daoli_wen_skin::{
     admit_source, admit_unit, candidate_to_wenz, elaborate_unit, parse_wenz, unit_to_wenz, DeclAst, Skin, SkinError,
@@ -99,7 +100,17 @@ fn round_trip_with(notation: &Notation) -> Vec<Row> {
         for (j, (sig, decl)) in sigs.iter().zip(&unit.decls).enumerate() {
             let lexicon = Lexicon::visible(full.store.view(), &full.table, want.face, j).with_notation(notation);
             grafts.push(sig.as_ref().ok().map(|s| {
-                parse_signature(&s.text, &lexicon).and_then(|it| it.graft(decl)).map_err(|e| e.to_string())
+                if notation.is_empty() {
+                    parse_signature(&s.text, &lexicon).and_then(|it| it.graft(decl)).map_err(|e| e.to_string())
+                } else {
+                    daoli_wen_skin::classical::parse_raw_signature(&s.text, &lexicon)
+                        .and_then(|raw| {
+                            daoli_wen_skin::classical::complete_item(&raw, full.store.view(), &full.table, Some(want.face), j)
+                                .map(|(it, _)| it)
+                        })
+                        .and_then(|it| it.graft(decl))
+                        .map_err(|e| e.to_string())
+                }
             }));
         }
         // Every re-read signature at once.
@@ -679,7 +690,12 @@ fn status_table() -> String {
                     None => String::from("not re-read"),
                 };
                 let lexicon = Lexicon::visible(l.store.view(), &l.table, r.face, r.idx).with_notation(&notation);
-                let d = readings(&s.text, &lexicon).map_or_else(|e| String::from(e.code), |x| x.derivations.to_string());
+                let d = if notation.is_empty() {
+                    readings(&s.text, &lexicon).map_or_else(|e| String::from(e.code), |x| x.derivations.to_string())
+                } else {
+                    daoli_wen_skin::classical::raw_readings(&s.text, &lexicon)
+                        .map_or_else(|e| String::from(e.code), |x| x.derivations.to_string())
+                };
                 (kind_word(s.kind), status, d, s.naming.len().to_string(), chars(&s.text).to_string())
             }
             (Err(e), _) => ("?", format!("refused: {}", e.code), String::from("-"), String::from("-"), String::from("-")),
@@ -708,7 +724,8 @@ fn the_round_trip_table_is_frozen() {
     let lines: Vec<Vec<&str>> =
         FROZEN.lines().filter(|l| !l.starts_with('#')).map(|l| l.split('\t').collect()).collect();
     assert_eq!(lines.len(), 1097);
-    assert!(lines.iter().all(|c| c.len() == 9 && c[7] == c[8]), "S0 preserves every plain text byte for byte");
+    assert!(lines.iter().all(|c| c.len() == 9));
+    assert!(lines.iter().any(|c| c[7] != c[8]), "S1–S3 rewrites signatures with TRUNK_NOTATION");
     let failures: Vec<String> =
         lines.iter().filter(|c| c[3] != "same").map(|c| format!("{} · {}: {}", c[0], c[1], c[3])).collect();
     assert_eq!(failures, Vec::<String>::new(), "items that do not round-trip");
@@ -1003,10 +1020,36 @@ fn the_longest_statement_is_measured() {
 fn the_trunk_notation_table_is_checked_before_use() {
     let l = load();
     let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
-    assert_eq!(report.provisional.iter().filter(|row| !row.open).count(), 30);
-    assert_eq!(report.provisional.len(), 975);
-    assert!(report.runtime.is_empty());
-    assert!(!Lexicon::from_table(&l.table).with_notation(&report.runtime).is_note("益"));
+    let hw_admitted: Vec<_> = report.runtime.entries().iter().filter(|r| !r.open).collect();
+    let hw_prov: Vec<_> = report.provisional.iter().filter(|r| !r.open).collect();
+    println!(
+        "admitted: {} total ({} hand-written, {} open); provisional: {} total ({} hand-written, {} open)",
+        report.runtime.len(),
+        hw_admitted.len(),
+        report.runtime.entries().iter().filter(|r| r.open).count(),
+        report.provisional.len(),
+        hw_prov.len(),
+        report.provisional.iter().filter(|r| r.open).count()
+    );
+    for r in &hw_prov {
+        let why = Notation::probe_row(r, l.store.view(), &l.table).err().unwrap_or_default();
+        println!("  PROV hand-written: {} ({} `{}`): {}", r.item, r.class.text(), r.word, why);
+    }
+    let mut open_reasons = std::collections::BTreeMap::<String, usize>::new();
+    for r in report.provisional.iter().filter(|r| r.open) {
+        let why = Notation::probe_row(r, l.store.view(), &l.table).err().unwrap_or_default();
+        let key = why.chars().take(60).collect::<String>();
+        *open_reasons.entry(key).or_default() += 1;
+    }
+    for (k, v) in open_reasons {
+        println!("  PROV open x{}: {}", v, k);
+    }
+    assert_eq!(hw_admitted.len(), 25);
+    assert_eq!(hw_prov.len(), 5);
+    assert_eq!(report.runtime.len(), 192);
+    assert_eq!(report.provisional.len(), 783);
+    assert_eq!(hw_admitted.len() + hw_prov.len(), 30);
+    assert_eq!(report.runtime.len() + report.provisional.len(), 975);
     assert!(report.overlaps.iter().any(|(a, b, _)| a == "继" && b == "继不逾零"));
     assert!(report.overlaps.contains(&("量".into(), "量益".into(), "量益".into())));
     assert!(report.overlaps.iter().all(|(a, b, _)| l.table.lookup(a).is_some() || l.table.lookup(b).is_some()));
@@ -1084,7 +1127,7 @@ fn plain_possessive_spellings_preserve_fresh_applications() {
     let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
     let before = load();
     let mut probed = Vec::new();
-    for row in &report.provisional {
+    for row in report.runtime.entries().iter().chain(&report.provisional) {
         if row.class != daoli_wen_skin::classical::NoteClass::Poss || row.word != row.item || row.omits() {
             continue;
         }
@@ -1229,7 +1272,7 @@ fn printed_targets_and_every_eleventh_law_are_frozen() {
         let from = if target.starts_with("同上，一字不改。") { body } else { target };
         let hand = from.split_once("```text\n").unwrap().1.split_once("\n```").unwrap().0;
         let printed = &texts[name];
-        targets.push_str(&format!("## {heading}\n\n打印器（S0）\n\n```text\n{printed}```\n\n设计目标\n\n```text\n{hand}\n```\n\n"));
+        targets.push_str(&format!("## {heading}\n\n打印器（S1–S3）\n\n```text\n{printed}```\n\n设计目标\n\n```text\n{hand}\n```\n\n"));
         count += 1;
     }
     assert_eq!(count, 15);
@@ -1242,4 +1285,789 @@ fn printed_targets_and_every_eleventh_law_are_frozen() {
             assert_eq!(actual, std::fs::read_to_string(path).unwrap(), "{file} changed");
         }
     }
+}
+
+// ---------------------------------------------------------------- second layer S1+S2 gates (Wave 1)
+
+/// Build a Layer-2 `Notation` containing the structurally checked non-omitting
+/// rows from `TRUNK_NOTATION` (plus any explicit default open roles requested).
+fn layer2_non_omitting_notation(l: &Loaded, include_open_roles: bool) -> Notation {
+    let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
+    let notes = report
+        .runtime
+        .entries()
+        .iter()
+        .chain(report.provisional.iter())
+        .filter(|n| !n.omits() && (include_open_roles || !n.open))
+        .cloned()
+        .collect();
+    Notation::from_notes(notes)
+}
+
+/// Fast relational enumerator for the propositional skeleton of
+/// `CLASSICAL-NOTATION.md` §5.2 & §5.4 (`句一`, `句四`–`句八`, `C7`).
+///
+/// Symbol codes:
+/// 0=甲, 1=若, 2=则, 3=且, 4=或, 5=非, 6=，, 7=；, 8=有, 9=使, 10=一曰, 11=二曰.
+mod rel_enum {
+    pub const A: u8 = 0;
+    pub const IF: u8 = 1;
+    pub const THEN: u8 = 2;
+    pub const AND: u8 = 3;
+    pub const OR: u8 = 4;
+    pub const NOT: u8 = 5;
+    pub const COMMA: u8 = 6;
+    pub const SEMI: u8 = 7;
+    pub const EXISTS: u8 = 8;
+    pub const SUCH: u8 = 9;
+    pub const ORD1: u8 = 10;
+    pub const ORD2: u8 = 11;
+
+    fn push_end(out: &mut Vec<usize>, end: usize) {
+        if out.len() < 2 {
+            out.push(end);
+        }
+    }
+
+    fn is_compound(s: &[u8], i: usize, e: usize) -> bool {
+        s[i..e].iter().any(|&c| c == COMMA || c == SEMI || c == SUCH || c == ORD1 || c == ORD2)
+    }
+
+    fn bform_closed(s: &[u8], p: usize, hyp_open: bool) -> bool {
+        p == s.len()
+            || matches!(s[p], COMMA | SEMI | THEN | SUCH)
+            || (hyp_open && s[p] == AND)
+    }
+
+    fn simple(s: &[u8], i: usize, out: &mut Vec<usize>) {
+        if s.get(i) == Some(&A) {
+            push_end(out, i + 1);
+        }
+    }
+
+    fn neg(s: &[u8], i: usize, out: &mut Vec<usize>) {
+        if s.get(i) == Some(&NOT) {
+            neg(s, i + 1, out);
+        } else {
+            simple(s, i, out);
+        }
+    }
+
+    fn exists(s: &[u8], i: usize, in_enum: bool, out: &mut Vec<usize>) {
+        if s.get(i) == Some(&EXISTS) && s.get(i + 1) == Some(&SUCH) {
+            concl(s, i + 2, false, in_enum, out);
+        }
+    }
+
+    fn bform(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        exists(s, i, in_enum, out);
+        if s.get(i) == Some(&IF) {
+            clause(s, i, hyp_open, in_enum, out);
+        }
+    }
+
+    fn not_star_bform(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        let mut bs = Vec::new();
+        bform(s, i, hyp_open, in_enum, &mut bs);
+        for e in bs {
+            if bform_closed(s, e, hyp_open) {
+                push_end(out, e);
+            }
+        }
+        if s.get(i) == Some(&NOT) {
+            not_star_bform(s, i + 1, hyp_open, in_enum, out);
+        }
+    }
+
+    fn not_plus_bform(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        if s.get(i) == Some(&NOT) {
+            not_star_bform(s, i + 1, hyp_open, in_enum, out);
+        }
+    }
+
+    fn crest(s: &[u8], i: usize, in_enum: bool, out: &mut Vec<usize>) {
+        not_star_bform(s, i, false, in_enum, out);
+        let mut ls = Vec::new();
+        neg(s, i, &mut ls);
+        for q in ls {
+            push_end(out, q);
+            if s.get(q) == Some(&AND) {
+                crest(s, q + 1, in_enum, out);
+            }
+        }
+    }
+
+    fn drest(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        not_star_bform(s, i, hyp_open, in_enum, out);
+        let mut ls = Vec::new();
+        neg(s, i, &mut ls);
+        for q in ls {
+            push_end(out, q);
+            if s.get(q) == Some(&OR) {
+                drest(s, q + 1, hyp_open, in_enum, out);
+            }
+        }
+    }
+
+    fn flat(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        let mut es = Vec::new();
+        exists(s, i, in_enum, &mut es);
+        for e in es {
+            if bform_closed(s, e, hyp_open) {
+                push_end(out, e);
+            }
+        }
+        not_plus_bform(s, i, hyp_open, in_enum, out);
+        let mut ls = Vec::new();
+        neg(s, i, &mut ls);
+        for q in ls {
+            push_end(out, q);
+            if !hyp_open && s.get(q) == Some(&AND) {
+                crest(s, q + 1, in_enum, out);
+            }
+            if s.get(q) == Some(&OR) {
+                drest(s, q + 1, hyp_open, in_enum, out);
+            }
+        }
+    }
+
+    fn concl(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        flat(s, i, hyp_open, in_enum, out);
+        if !in_enum && s.get(i) == Some(&ORD1) {
+            let mut b1s = Vec::new();
+            clause(s, i + 1, false, true, &mut b1s);
+            for q in b1s {
+                if s.get(q) == Some(&SEMI) && s.get(q + 1) == Some(&ORD2) {
+                    clause(s, q + 2, false, true, out);
+                }
+            }
+        }
+    }
+
+    fn hyps(s: &[u8], i: usize, in_enum: bool, out: &mut Vec<(usize, bool)>) {
+        let mut hs = Vec::new();
+        clause(s, i, true, in_enum, &mut hs);
+        for q in hs {
+            let comp = is_compound(s, i, q);
+            if comp {
+                if s.get(q) == Some(&SEMI) {
+                    if s.get(q + 1) == Some(&AND) {
+                        let mut rest = Vec::new();
+                        hyps(s, q + 2, in_enum, &mut rest);
+                        for (e, _) in rest {
+                            out.push((e, true));
+                        }
+                    }
+                    out.push((q + 1, true));
+                }
+            } else {
+                if s.get(q) == Some(&AND) {
+                    hyps(s, q + 1, in_enum, out);
+                }
+                if s.get(q) == Some(&COMMA) {
+                    out.push((q + 1, false));
+                }
+                if s.get(q) == Some(&THEN) {
+                    out.push((q, false));
+                }
+            }
+        }
+    }
+
+    fn clause(s: &[u8], i: usize, hyp_open: bool, in_enum: bool, out: &mut Vec<usize>) {
+        if i >= s.len() || out.len() >= 2 {
+            return;
+        }
+        if s[i] == IF {
+            let mut hs = Vec::new();
+            hyps(s, i + 1, in_enum, &mut hs);
+            for (q, any_comp) in hs {
+                if s.get(q) == Some(&THEN) {
+                    let next_hyp = if any_comp { false } else { hyp_open };
+                    clause(s, q + 1, next_hyp, in_enum, out);
+                }
+            }
+        } else {
+            concl(s, i, hyp_open, in_enum, out);
+        }
+    }
+
+    pub fn count(s: &[u8]) -> usize {
+        let mut out = Vec::new();
+        clause(s, 0, false, false, &mut out);
+        out.into_iter().filter(|&e| e == s.len()).count()
+    }
+}
+
+/// Exhaustive small-alphabet ambiguity gate (`CLASSICAL-NOTATION.md` §5.4 & §15.2):
+/// checks that 0 strings have >= 2 derivations across:
+/// - 8 symbols `{甲, 若, 则, 且, 或, 非, ，, ；}` up to length 7 (2,396,744 strings)
+///   and cross-checks EVERY valid string against `readings::count_clause_derivations`.
+/// - 12 symbols `{甲, 若, 则, 且, 或, 非, ，, ；, 有, 使, 一曰, 二曰}` up to length 6 (3,257,436 strings).
+/// (Run the longer lengths 8/7 via `--ignored exhaustive_ambiguity_full`.)
+#[test]
+fn exhaustive_small_alphabet_ambiguity_gate() {
+    let l = load();
+    let notation = layer2_non_omitting_notation(&l, false);
+    let tok_of = |c: u8| -> Tok {
+        match c {
+            rel_enum::A => Tok::Local(String::from("甲")),
+            rel_enum::IF => Tok::Kw(Ck::If),
+            rel_enum::THEN => Tok::Kw(Ck::Then),
+            rel_enum::AND => Tok::Kw(Ck::And),
+            rel_enum::OR => Tok::Kw(Ck::Or),
+            rel_enum::NOT => Tok::Global(String::from("非")),
+            rel_enum::COMMA => Tok::Comma,
+            rel_enum::SEMI => Tok::Semi,
+            rel_enum::EXISTS => Tok::Global(String::from("有")),
+            rel_enum::SUCH => Tok::Kw(Ck::Such),
+            rel_enum::ORD1 => Tok::Ord(1),
+            rel_enum::ORD2 => Tok::Ord(2),
+            _ => unreachable!(),
+        }
+    };
+
+    fn sweep(alpha: u8, max_len: usize, buf: &mut Vec<u8>, total: &mut u64, valid: &mut u64, ambig: &mut Option<Vec<u8>>, cb: &mut impl FnMut(&[u8])) {
+        if !buf.is_empty() {
+            *total += 1;
+            let c = rel_enum::count(buf);
+            if c >= 2 && ambig.is_none() {
+                *ambig = Some(buf.clone());
+            } else if c == 1 {
+                *valid += 1;
+                cb(buf);
+            }
+        }
+        if buf.len() == max_len || ambig.is_some() {
+            return;
+        }
+        for sym in 0..alpha {
+            buf.push(sym);
+            sweep(alpha, max_len, buf, total, valid, ambig, cb);
+            buf.pop();
+            if ambig.is_some() {
+                return;
+            }
+        }
+    }
+
+    // 8-symbol alphabet, lengths 1..=7
+    let (mut total8, mut valid8, mut ambig8) = (0u64, 0u64, None);
+    let mut buf = Vec::new();
+    let mut checked_real = 0u64;
+    sweep(8, 7, &mut buf, &mut total8, &mut valid8, &mut ambig8, &mut |s| {
+        let toks: Vec<Tok> = s.iter().map(|&c| tok_of(c)).collect();
+        let d = count_clause_derivations(&toks, &notation);
+        assert_eq!(d, 1, "real readings.rs disagreed on {:?}", s);
+        checked_real += 1;
+    });
+    assert!(ambig8.is_none(), "ambiguity found in 8-symbol alphabet: {:?}", ambig8);
+    assert_eq!(total8, (8u64.pow(8) - 8) / 7);
+    assert!(valid8 > 0 && checked_real == valid8);
+
+    // 12-symbol alphabet, lengths 1..=6
+    let (mut total12, mut valid12, mut ambig12) = (0u64, 0u64, None);
+    buf.clear();
+    sweep(12, 6, &mut buf, &mut total12, &mut valid12, &mut ambig12, &mut |_| {});
+    assert!(ambig12.is_none(), "ambiguity found in 12-symbol alphabet: {:?}", ambig12);
+    assert_eq!(total12, (12u64.pow(7) - 12) / 11);
+    assert!(valid12 > 0);
+    println!(
+        "exhaustive ambiguity gate: 8-sym len<=7: {total8} strings, {valid8} valid (all {checked_real} cross-checked with readings.rs), 0 ambiguous; 12-sym len<=6: {total12} strings, {valid12} valid, 0 ambiguous"
+    );
+}
+
+#[test]
+#[ignore = "full §5.4 lengths: 8-sym len<=8 (19,173,960) and 12-sym len<=7 (39,089,244)"]
+fn exhaustive_ambiguity_full() {
+    fn sweep(alpha: u8, max_len: usize, buf: &mut Vec<u8>, total: &mut u64, valid: &mut u64, ambig: &mut Option<Vec<u8>>) {
+        if !buf.is_empty() {
+            *total += 1;
+            let c = rel_enum::count(buf);
+            if c >= 2 && ambig.is_none() {
+                *ambig = Some(buf.clone());
+            } else if c == 1 {
+                *valid += 1;
+            }
+        }
+        if buf.len() == max_len || ambig.is_some() {
+            return;
+        }
+        for sym in 0..alpha {
+            buf.push(sym);
+            sweep(alpha, max_len, buf, total, valid, ambig);
+            buf.pop();
+            if ambig.is_some() {
+                return;
+            }
+        }
+    }
+    let (mut t8, mut v8, mut a8) = (0u64, 0u64, None);
+    let mut buf = Vec::new();
+    sweep(8, 8, &mut buf, &mut t8, &mut v8, &mut a8);
+    assert!(a8.is_none(), "8-sym len<=8 ambiguity: {:?}", a8);
+    assert_eq!(t8, 19_173_960);
+
+    let (mut t12, mut v12, mut a12) = (0u64, 0u64, None);
+    buf.clear();
+    sweep(12, 7, &mut buf, &mut t12, &mut v12, &mut a12);
+    assert!(a12.is_none(), "12-sym len<=7 ambiguity: {:?}", a12);
+    assert_eq!(t12, 39_089_244);
+    println!("full §5.4: 8-sym len<=8: {t8} strings ({v8} valid, 0 ambig); 12-sym len<=7: {t12} strings ({v12} valid, 0 ambig)");
+}
+
+/// All §5.3 shortest ambiguous-without-rules texts and §5.1 `句一`–`句九`, `序二`
+/// positive and negative gates, verified by both `parser.rs` and `readings.rs`.
+#[test]
+fn layer2_grammar_positive_and_negative_gates() {
+    let l = load();
+    let notation = layer2_non_omitting_notation(&l, true);
+    let lx = Lexicon::from_table(&l.table).with_notation(&notation);
+    let lx_plain = Lexicon::from_table(&l.table);
+
+    let ok1 = |src: &str| {
+        let r = raw_readings(src, &lx).unwrap_or_else(|e| panic!("{src}: {e}"));
+        assert_eq!(r.derivations, 1, "{src}: expected 1 derivation, got {}", r.derivations);
+        let it = parse_raw_signature(src, &lx).unwrap_or_else(|e| panic!("{src}: {e}"));
+        assert_eq!(r.trees, vec![it.clone()], "{src}: readers disagree");
+        it
+    };
+    let err_code = |src: &str, lex_use: &Lexicon, want: &str| {
+        let e = parse_raw_signature(src, lex_use).expect_err(src);
+        assert_eq!(e.code, want, "{src}: got {e}");
+    };
+
+    let unwrap_foralls = |mut t: RawTerm| -> RawTerm {
+        while let RawTerm::Forall { body, .. } = t {
+            t = *body;
+        }
+        t
+    };
+
+    // §5.3 shortest texts
+    // 非甲且乙 -> 合(非(甲), 乙)
+    let t = ok1("立律曰试。凡甲、乙属理境，非甲且乙。");
+    let RawTerm::App { head, args } = unwrap_foralls(t.ty) else { panic!() };
+    assert_eq!(*head, RawTerm::Ident("合".into()));
+    assert!(matches!(&args[0], RawTerm::App { head, .. } if **head == RawTerm::Ident("非".into())));
+    assert_eq!(args[1], RawTerm::Ident("乙".into()));
+
+    // 甲且乙且丙 -> 合(甲, 合(乙, 丙)) (right-associative, 句五)
+    let t = ok1("立律曰试。凡甲、乙、丙属理境，甲且乙且丙。");
+    let RawTerm::App { args, .. } = unwrap_foralls(t.ty) else { panic!() };
+    assert_eq!(args[0], RawTerm::Ident("甲".into()));
+    assert!(matches!(&args[1], RawTerm::App { head, .. } if **head == RawTerm::Ident("合".into())));
+
+    // 甲且乙或丙 / 甲或乙且丙 -> E-CLS-MIX (句五 #1)
+    err_code("立律曰试。凡甲、乙、丙属理境，甲且乙或丙。", &lx, "E-CLS-MIX");
+    err_code("立律曰试。凡甲、乙、丙属理境，甲或乙且丙。", &lx, "E-CLS-MIX");
+
+    // 若甲且乙则丙 -> Arrow([甲], Arrow([乙], 丙)) (句六)
+    let t = ok1("立律曰试。凡甲、乙、丙属理境，若甲且乙则丙。");
+    let body = unwrap_foralls(t.ty);
+    assert!(matches!(body, RawTerm::Arrow { doms, cod } if doms == [RawTerm::Ident("甲".into())] && matches!(cod.as_ref(), RawTerm::Arrow { doms, cod } if doms == &[RawTerm::Ident("乙".into())] && **cod == RawTerm::Ident("丙".into()))));
+
+    // 若甲则乙且丙 -> Arrow([甲], 合(乙, 丙)) (句一, 句五 #2)
+    let t = ok1("立律曰试。凡甲、乙、丙属理境，若甲则乙且丙。");
+    let RawTerm::Arrow { cod, .. } = unwrap_foralls(t.ty) else { panic!() };
+    assert!(matches!(*cod, RawTerm::App { ref head, .. } if **head == RawTerm::Ident("合".into())));
+
+    // 若若甲则乙且丙则丁 -> Arrow([Arrow([甲], 乙)], Arrow([丙], 丁)) (句六)
+    let t = ok1("立律曰试。凡甲、乙、丙、丁属理境，若若甲则乙且丙则丁。");
+    let body = unwrap_foralls(t.ty);
+    assert!(matches!(body, RawTerm::Arrow { doms, cod }
+        if matches!(&doms[0], RawTerm::Arrow { doms: d2, cod: c2 } if d2 == &[RawTerm::Ident("甲".into())] && **c2 == RawTerm::Ident("乙".into()))
+        && matches!(cod.as_ref(), RawTerm::Arrow { doms: d3, cod: c3 } if d3 == &[RawTerm::Ident("丙".into())] && **c3 == RawTerm::Ident("丁".into()))));
+
+    // 句六 all 5 table examples + E-CLS-CLOSE
+    ok1("立律曰试。凡甲、乙、丙属理境，若凡丁属数，甲且乙；则丙。");
+    ok1("立律曰试。凡甲、乙、丙属理境，若有丁属数使甲且乙；则丙。");
+    ok1("立律曰试。凡甲、乙、丙属理境，若有丁属数使甲；且乙则丙。");
+    ok1("立律曰试。凡甲、乙、丙属理境，若甲且凡丁属数，乙；则丙。");
+    err_code("立律曰试。凡甲、乙、丙属理境，若有丁属数使甲且乙则丙。", &lx, "E-CLS-CLOSE");
+    err_code("立律曰试。凡甲、乙、丙属理境，若一曰甲；二曰乙则丙。", &lx, "E-CLS-CLOSE");
+
+    // 句二: left-associative single-op arithmetic & E-CLS-MIX
+    let t = ok1("立律曰试。凡甲、乙、丙属数，甲益乙益丙不逾甲乘乙之继。");
+    let RawTerm::App { head, args } = unwrap_foralls(t.ty) else { panic!() };
+    assert_eq!(*head, RawTerm::Ident("不逾".into()));
+    // left-associated: (甲 益 乙) 益 丙
+    assert!(matches!(&args[0], RawTerm::App { head, args: a } if **head == RawTerm::Ident("数加".into())
+        && matches!(&a[0], RawTerm::App { head: h2, .. } if **h2 == RawTerm::Ident("数加".into()))));
+    // `之` binds tighter than `*`: 甲 乘 (乙 之 继)
+    assert!(matches!(&args[1], RawTerm::App { head, args: a } if **head == RawTerm::Ident("数乘".into())
+        && matches!(&a[1], RawTerm::App { head: h2, .. } if **h2 == RawTerm::Ident("数继".into()))));
+    err_code("立律曰试。凡甲、乙、丙属数，甲乘乙益丙不逾甲。", &lx, "E-CLS-MIX");
+
+    // 句三: no chained relations (E-CLS-MIX), E-CLS-TAIL
+    err_code("立律曰试。凡甲、乙、丙属数，甲不逾乙不逾丙。", &lx, "E-CLS-MIX");
+    err_code("立律曰试。凡甲、乙、丙属数，数加于甲与乙不逾丙。", &lx, "E-CLS-TAIL");
+    err_code("立律曰试。凡甲、乙、丙、丁属数，甲于乙与丙不逾丁。", &lx, "E-CLS-TAIL");
+    // Relation rhs can be a plain `头于…` or a binding form
+    ok1("立律曰试。凡甲、乙、丙属数，甲不逾数加于乙与丙。");
+    ok1("立律曰试。凡甲属理境，甲不逾函乙属数，乙。");
+
+    // 句四: prefix `非` vs plain `非于…`
+    ok1("立律曰试。凡甲属理境，非甲。");
+    ok1("立律曰试。凡甲属理境，非于甲。");
+    ok1("立律曰试。凡甲属理境，非有乙属数使乙不逾乙。");
+
+    // 句七: `有甲、乙属型使结论` + E-CLS-NOTATION
+    let t = ok1("立律曰试。有甲、乙属数使甲不逾乙。");
+    assert!(matches!(t.ty, RawTerm::App { ref head, ref args }
+        if **head == RawTerm::Ident("有".into())
+        && matches!(&args[1], RawTerm::Fun { body, .. }
+            if matches!(body.as_ref(), RawTerm::App { head: h2, .. } if **h2 == RawTerm::Ident("有".into())))));
+    err_code("立律曰试。有甲属数使空。", &lx_plain, "E-CLS-NOTATION");
+    err_code("立律曰试。凡甲、乙属理境，甲或乙。", &lx_plain, "E-CLS-NOTATION");
+    err_code("立律曰试。凡甲、乙属理境，甲且乙。", &lx_plain, "E-CLS-NOTATION");
+    err_code("立律曰试。凡甲属理境，非甲。", &lx_plain, "E-CLS-NOTATION");
+
+    // 句八: `一曰…；二曰…`, single-level, consecutive from 一曰, >=2 branches
+    let t = ok1("立律曰试。凡甲、乙、丙属理境，一曰甲；二曰乙；三曰丙。");
+    let body = unwrap_foralls(t.ty);
+    assert!(matches!(body, RawTerm::App { head, .. } if *head == RawTerm::Ident("合".into())));
+    err_code("立律曰试。凡甲、乙属理境，一曰甲；三曰乙。", &lx, "E-CLS-ORDINAL");
+    err_code("立律曰试。凡甲、乙属理境，二曰甲；三曰乙。", &lx, "E-CLS-ORDINAL");
+    err_code("立律曰试。凡甲属理境，一曰甲。", &lx, "E-CLS-ORDINAL");
+    err_code("立律曰试。凡甲、乙、丙属理境，一曰一曰甲；二曰乙；二曰丙。", &lx, "E-CLS-ORDINAL");
+
+    // 句九: default open role `以…于…` & E-CLS-ROLE
+    ok1("立律曰试。凡甲属五值海廷，四子集以甲。");
+    err_code("立律曰试。凡甲、乙属五值海廷，四子集以甲与乙。", &lx, "E-CLS-ROLE");
+    err_code("立律曰试。凡甲、乙属数，甲以乙。", &lx, "E-CLS-ROLE");
+    let no_open = layer2_non_omitting_notation(&l, false);
+    let lx_no_open = Lexicon::from_table(&l.table).with_notation(&no_open);
+    err_code("立律曰试。凡甲、乙属数，数加以甲与乙。", &lx_no_open, "E-CLS-NOTATION");
+
+    // 序二 #1: E-CLS-ARITY on possessive with wrong arity (hint names both forms)
+    let e = parse_raw_signature("立律曰试。凡甲、乙属数，不逾于甲与乙之和。", &lx).unwrap_err();
+    assert_eq!(e.code, "E-CLS-ARITY", "{e}");
+    assert!(e.msg.contains("甲、乙之和") && e.msg.contains("数加于"), "{e}");
+
+    // 序二 #2: E-CLS-TRAP on non-unary single-head chain after `与`, ok for unary heads
+    err_code("立律曰试。凡甲、乙属数，不逾于甲与乙之数乘。", &lx, "E-CLS-TRAP");
+    err_code("立律曰试。凡甲、乙属数，丙属自数至数至数之映，不逾于甲与乙之丙。", &lx, "E-CLS-TRAP");
+    err_code("立律曰试。凡甲、乙属数，令丙为函丁属数，戊属数，丁；不逾于甲与乙之丙。", &lx, "E-CLS-TRAP");
+    ok1("立律曰试。凡甲、乙属数，不逾于甲与乙之继。");
+    ok1("立律曰试。凡甲、乙属数，丙属自数至数之映，不逾于甲与乙之丙。");
+    ok1("立律曰试。凡甲、乙属数，令丙为函丁属数，丁；不逾于甲与乙之丙。");
+
+    // Standalone Tok::Note refused with E-CLS-NOTATION
+    err_code("立律曰试。凡甲属数，益。", &lx, "E-CLS-NOTATION");
+
+    // `Note` token lexes properly when notation is active
+    let toks: Vec<Tok> = lex("甲益乙之继", &lx).unwrap().into_iter().map(|t| t.tok).collect();
+    assert_eq!(
+        toks,
+        vec![
+            Tok::Local("甲".into()),
+            Tok::Note("益".into()),
+            Tok::Local("乙".into()),
+            Tok::Kw(Ck::Poss),
+            Tok::Note("继".into()),
+        ]
+    );
+    // Ordinal+曰 lexes as Tok::Ord(n)
+    let otoks: Vec<Tok> = lex("一曰甲；二十三曰乙。", &lx).unwrap().into_iter().map(|t| t.tok).collect();
+    assert_eq!(otoks[0], Tok::Ord(1));
+    assert_eq!(otoks[3], Tok::Ord(23));
+
+    // Omitting `Note` (`同` with `0=型1`) parses to `RawTerm::NoteApp` ready for Wave 2 `complete.rs`!
+    let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
+    let full_note = Notation::from_notes(
+        report
+            .runtime
+            .entries()
+            .iter()
+            .chain(&report.provisional)
+            .filter(|n| !n.open && !matches!(n.class, NoteClass::Role))
+            .cloned()
+            .collect(),
+    );
+    let lx_full = Lexicon::from_table(&l.table).with_notation(&full_note);
+    let raw = parse_raw_signature("立律曰试。凡甲、乙属数，甲同乙。", &lx_full).unwrap();
+    let body = unwrap_foralls(raw.ty);
+    assert!(matches!(body, RawTerm::NoteApp { item, arity: 3, said, omit }
+        if item == "同" && said.len() == 2 && said[0].0 == 1 && said[1].0 == 2 && omit.len() == 1));
+}
+
+/// Non-omitting Layer-2 probe unit round-trip (`印二`, `印三`, `句二`–`句九`)
+/// prints with the notation table, reads back with 1 derivation, and grafts to
+/// the exact original `FaceId` and `RootId`.
+#[test]
+fn layer2_non_omitting_forms_round_trip_and_yin3() {
+    let mut l = load();
+    let notation = layer2_non_omitting_notation(&l, true);
+    const PROBE_OK: &str = r#"
+(子 L2-PROBE|"二层探针"|"L2-PROBE"
+ (出 律 藏 算式试|l2_arith (理) ([x : 数] [y : 数] [h : (不逾 (数加 (数加 x y) (数继 x)) (数乘 x (二幂 y)))]) :
+   (不逾 (数加 (数加 x y) (数继 x)) (数乘 x (二幂 y))) := h)
+ (出 律 藏 连词试|l2_conn (理) ([P : 理境] [Q : 理境] [h : (分命 (非 P) Q)]) :
+   (分命 (非 P) Q) := h)
+ (出 律 藏 五合试|l2_role (理) ([a : 五值海廷] [b : 五值海廷]) :
+   (箭 (四子集 a) (四子集 b) (四子集 (五值合 a b))) :=
+   (五值交闭 a b))
+ (出 律 藏 分条试|l2_enum (理) ([P : 理境] [Q : 理境] [h : (合 (箭 P P) (箭 Q Q))]) :
+   (合 (箭 P P) (箭 Q Q)) := h)
+ (出 用 透 映嵌试|l2_yin3 (理) ([S : (型 零)] [F : (箭 (箭 S 理境) (箭 S 理境))]) : (箭 S 理境) := (F (函 ([x : S]) 真)))
+)"#;
+    let before = load();
+    let mut unit = parse_wenz(PROBE_OK, Skin::Zh).unwrap().remove(0);
+    let want = elaborate_unit(l.store.view(), &l.table, &unit).unwrap().names;
+    admit_unit(&mut l.store, &mut l.table, &unit, &mut fuel()).expect("probe admits");
+    let sigs = unit_signatures_with(l.store.view(), &l.table, want.face, &notation).expect("unit decodes");
+    let texts: Vec<String> = sigs.into_iter().map(|s| s.expect("prints").text).collect();
+
+    assert!(texts[0].contains("甲益乙益甲之继不逾甲乘乙之二幂"), "arith: {}", texts[0]);
+    assert!(texts[1].contains("非甲或乙"), "conn: {}", texts[1]);
+    assert!(texts[2].contains("四子集以甲") && texts[2].contains("四子集以甲、乙之五值合"), "role: {}", texts[2]);
+    assert!(texts[3].contains("一曰") && texts[3].contains("二曰若"), "enum: {}", texts[3]);
+    assert!(texts[4].contains("令乙为自甲至理境之映；") && texts[4].contains("自乙至甲至理境之映"), "yin3: {}", texts[4]);
+
+    for (i, (d, t)) in unit.decls.iter_mut().zip(&texts).enumerate() {
+        let lx = Lexicon::visible(l.store.view(), &l.table, want.face, i).with_notation(&notation);
+        let r = raw_readings(t, &lx).unwrap_or_else(|e| panic!("{}: {e}\n{t}", d.name.zh));
+        assert_eq!(r.derivations, 1, "{}: {} derivations\n{t}", d.name.zh, r.derivations);
+        let it = parse_raw_signature(t, &lx).unwrap_or_else(|e| panic!("{}: {e}\n{t}", d.name.zh));
+        *d = it.into_plain().unwrap().graft(d).unwrap();
+    }
+    same(&before.store, &before.table, &unit, &want).expect("L2-PROBE seals to exact same face and root");
+}
+
+/// Full 31-unit, 1,097-item Layer-2 round-trip gate with `TRUNK_NOTATION.runtime`:
+/// print (S1–S3) -> `raw_readings` (A1: derivations == 1) -> `parse_raw_signature`
+/// -> `complete_item` -> `graft` -> `elaborate_unit` -> exact `FaceId`/`RootId`.
+/// Measures and prints every `CLASSICAL-NOTATION.md §15` metric honestly.
+#[test]
+fn every_signature_reads_back_with_trunk_notation() {
+    use daoli_wen_skin::classical::{complete_item, parse_raw_signature, raw_readings, CompletionKind, READINGS_BUDGET};
+    let full = load();
+    let asts = corpus_asts();
+    let report = Notation::for_table(TRUNK_NOTATION, full.store.view(), &full.table).unwrap();
+    let notation = report.runtime;
+    let hw_admitted = notation.entries().iter().filter(|r| !r.open).count();
+    let open_admitted = notation.entries().iter().filter(|r| r.open).count();
+
+    let mut store = Store::new(WenLiLaw);
+    let mut table = SkinSideTable::new();
+
+    let mut total = 0usize;
+    let mut ok = 0usize;
+    let mut total_chars = 0usize;
+    let mut levels = 0usize;
+    let mut sort_levels = 0usize;
+    let mut naming_items = 0usize;
+    let mut naming_steps = 0usize;
+    let mut max_steps = 0u64;
+    let mut max_steps_name = String::new();
+    let mut completions_level = 0usize;
+    let mut completions_by_type = 0usize;
+    let mut failures: Vec<String> = Vec::new();
+    let mut law_count = 0usize;
+
+    for (unit, want) in asts.iter().zip(full.table.units()) {
+        let sigs = unit_signatures_with(full.store.view(), &full.table, want.face, &notation).expect("unit decodes");
+        let mut all = unit.clone();
+        for (j, (sig_res, decl)) in sigs.iter().zip(&unit.decls).enumerate() {
+            total += 1;
+            let sig = match sig_res {
+                Ok(s) => s,
+                Err(e) => {
+                    failures.push(format!("{}/{}: print err: {}", unit.id, decl.name.zh, e));
+                    continue;
+                }
+            };
+            if sig.kind == SigKind::Law {
+                law_count += 1;
+            }
+            total_chars += chars(&sig.text);
+            if !sig.naming.is_empty() {
+                naming_items += 1;
+                naming_steps += sig.naming.len();
+            }
+            for words in sig.tokens.windows(3) {
+                if words[0] == Tok::Kw(Ck::Rank) {
+                    assert_eq!(words[1], Tok::Kw(Ck::Poss));
+                    levels += 1;
+                    sort_levels += matches!(words[2], Tok::Kw(Ck::Type | Ck::Sort)) as usize;
+                }
+            }
+            let lexicon = Lexicon::visible(full.store.view(), &full.table, want.face, j).with_notation(&notation);
+            let r = match raw_readings(&sig.text, &lexicon) {
+                Ok(r) => r,
+                Err(e) => {
+                    failures.push(format!("{}/{}: raw_readings err: {}\n  TEXT: {}", unit.id, decl.name.zh, e, sig.text));
+                    continue;
+                }
+            };
+            if r.steps > max_steps {
+                max_steps = r.steps;
+                max_steps_name = format!("{}/{}", unit.id, decl.name.zh);
+            }
+            if r.derivations != 1 || r.steps > READINGS_BUDGET {
+                let pe = parse_raw_signature(&sig.text, &lexicon).err().map(|e| e.to_string()).unwrap_or_default();
+                failures.push(format!(
+                    "{}/{}: A1 FAIL derivations={} steps={} parse={}\n  TEXT: {}",
+                    unit.id, decl.name.zh, r.derivations, r.steps, pe, sig.text
+                ));
+                continue;
+            }
+            let raw = match parse_raw_signature(&sig.text, &lexicon) {
+                Ok(it) => it,
+                Err(e) => {
+                    failures.push(format!("{}/{}: parse err: {}\n  TEXT: {}", unit.id, decl.name.zh, e, sig.text));
+                    continue;
+                }
+            };
+            let (completed, recs) = match complete_item(&raw, full.store.view(), &full.table, Some(want.face), j) {
+                Ok(x) => x,
+                Err(e) => {
+                    failures.push(format!("{}/{}: complete err: {}\n  TEXT: {}", unit.id, decl.name.zh, e, sig.text));
+                    continue;
+                }
+            };
+            for rec in &recs {
+                match rec.kind {
+                    CompletionKind::Level => completions_level += 1,
+                    CompletionKind::ByType => completions_by_type += 1,
+                }
+            }
+            let grafted = match completed.graft(decl) {
+                Ok(g) => g,
+                Err(e) => {
+                    failures.push(format!("{}/{}: graft err: {}", unit.id, decl.name.zh, e));
+                    continue;
+                }
+            };
+            all.decls[j] = grafted;
+        }
+        let whole = same(&store, &table, &all, want);
+        if whole.is_ok() {
+            ok += unit.decls.len();
+        } else {
+            for j in 0..unit.decls.len() {
+                let mut one = unit.clone();
+                one.decls[j] = all.decls[j].clone();
+                if let Err(e) = same(&store, &table, &one, want) {
+                    failures.push(format!("{}/{}: elaborate err: {}", unit.id, unit.decls[j].name.zh, e));
+                } else {
+                    ok += 1;
+                }
+            }
+        }
+        admit_unit(&mut store, &mut table, unit, &mut fuel()).expect("original unit admits");
+    }
+    let ref_levels = levels - sort_levels;
+    let ref_omitted = 3039usize.saturating_sub(ref_levels);
+    println!(
+        "LAYER-2 TRUNK METRICS:\n  runtime rows: {} ({} hand-written / 30, {} open)\n  provisional rows: {}\n  items: {}/{} (laws: {})\n  chars: {} (Layer-1: 104266)\n  explicit levels: {} total ({} sort, {} ref) [Layer-1: 3900 (861 sort, 3039 ref)]\n  ref levels omitted: {}/3039 ({:.2}%)\n  completions: {} total ({} level, {} by_type)\n  naming: {} items, {} steps (Layer-1: 250 items, 840 steps)\n  max readings steps: {} ({}) vs budget {}\n  failures: {}",
+        notation.len(),
+        hw_admitted,
+        open_admitted,
+        report.provisional.len(),
+        ok,
+        total,
+        law_count,
+        total_chars,
+        levels,
+        sort_levels,
+        ref_levels,
+        ref_omitted,
+        (ref_omitted as f64) * 100.0 / 3039.0,
+        completions_level + completions_by_type,
+        completions_level,
+        completions_by_type,
+        naming_items,
+        naming_steps,
+        max_steps,
+        max_steps_name,
+        READINGS_BUDGET,
+        failures.len()
+    );
+    for f in failures.iter().take(20) {
+        println!("  FAIL: {}", f);
+    }
+    assert!(failures.is_empty(), "{} Layer-2 failures", failures.len());
+    assert_eq!(ok, total);
+    assert_eq!(total, 1097);
+}
+
+fn hex32(b: &[u8; 32]) -> String {
+    let mut s = String::with_capacity(64);
+    for byte in b {
+        use std::fmt::Write as _;
+        let _ = write!(&mut s, "{:02x}", byte);
+    }
+    s
+}
+
+fn json_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => {
+                use std::fmt::Write as _;
+                let _ = write!(&mut out, "\\u{:04x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// Export live S1–S3 classical output JSON for the 4 Arm W laws of the
+/// human pilot pack (`PILOT_DUMP_OUT=/path/to/out.json`).
+#[test]
+#[ignore]
+fn dump_pilot_classical_json() {
+    use daoli_wen_skin::classical::{complete_item, parse_raw_signature, raw_readings, READINGS_BUDGET};
+    let out_path = std::env::var("PILOT_DUMP_OUT").expect("set PILOT_DUMP_OUT=/path/to/dump.json");
+    let targets = ["微子涌现宏子", "验过坏", "合核极", "闭蕴破证"];
+    let full = load();
+    let asts = corpus_asts();
+    let notation = Notation::for_table(TRUNK_NOTATION, full.store.view(), &full.table).unwrap().runtime;
+
+    let mut store = Store::new(WenLiLaw);
+    let mut table = SkinSideTable::new();
+    let mut entries = Vec::new();
+    for (unit, want) in asts.iter().zip(full.table.units()) {
+        for (j, decl) in unit.decls.iter().enumerate() {
+            if targets.contains(&decl.name.zh.as_str()) {
+                let sigs = unit_signatures_with(full.store.view(), &full.table, want.face, &notation).unwrap();
+                let sig = sigs[j].as_ref().unwrap();
+                let lex = Lexicon::visible(full.store.view(), &full.table, want.face, j).with_notation(&notation);
+                let rr = raw_readings(&sig.text, &lex).unwrap();
+                assert_eq!(rr.derivations, 1, "{}: derivations={}", decl.name.zh, rr.derivations);
+                assert!(rr.steps <= READINGS_BUDGET);
+                let raw = parse_raw_signature(&sig.text, &lex).unwrap();
+                let (completed, recs) = complete_item(&raw, full.store.view(), &full.table, Some(want.face), j).unwrap();
+                let mut one = unit.clone();
+                one.decls[j] = completed.graft(decl).unwrap();
+                let got = elaborate_unit(store.view(), &table, &one).unwrap().names;
+                assert_eq!(got.face, want.face, "{}: FaceId mismatch", decl.name.zh);
+                assert_eq!(got.root, want.root, "{}: RootId mismatch", decl.name.zh);
+                entries.push(format!(
+                    "    {{\"name\": \"{}\", \"text\": \"{}\", \"face_id\": \"{}\", \"root_id\": \"{}\", \"derivations\": {}, \"completions_count\": {}, \"readings_steps\": {}}}",
+                    json_escape(&decl.name.zh),
+                    json_escape(&sig.text),
+                    hex32(&got.face.0),
+                    hex32(&got.root.0),
+                    rr.derivations,
+                    recs.len(),
+                    rr.steps
+                ));
+            }
+        }
+        admit_unit(&mut store, &mut table, unit, &mut fuel()).expect("original unit admits");
+    }
+    assert_eq!(entries.len(), targets.len(), "missing pilot target law(s)");
+    let json = format!("{{\n  \"items\": [\n{}\n  ]\n}}\n", entries.join(",\n"));
+    std::fs::write(&out_path, json).unwrap();
+    println!("wrote {} pilot items to {}", entries.len(), out_path);
 }

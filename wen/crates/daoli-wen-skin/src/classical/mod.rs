@@ -26,6 +26,7 @@
 //! No brackets, no ASCII, no `->`, `=>`, `:`, `@`; the only marks are
 //! `。，、；`. Grouping comes from particles, fixed order and naming steps.
 
+pub mod complete;
 mod lexer;
 mod notation;
 mod parser;
@@ -35,17 +36,26 @@ mod readings;
 use alloc::string::String;
 use core::fmt;
 
+pub use complete::{
+    complete_item, level_to_ast, CompletionKind, CompletionRecord, RawBinder, RawItem, RawTerm,
+};
+
 pub use lexer::{
     ck_text, is_local_name, lex, local_name, numeral, numeral_value, Ck, Lexicon, Tok, Token, CLASSICAL_KEYWORDS,
     BRANCHES, MAX_LOCAL_NAMES, STEMS,
 };
-pub use parser::{parse_signature, parse_signature_deterministic, ClassicalItem, SigKind, MAX_CLASSICAL_NESTING};
-pub use readings::{readings, Readings, READINGS_BUDGET};
+pub use parser::{
+    parse_raw_signature, parse_raw_signature_deterministic, parse_signature, parse_signature_deterministic,
+    ClassicalItem, SigKind, MAX_CLASSICAL_NESTING,
+};
+pub use readings::{count_clause_derivations, raw_readings, readings, RawReadings, Readings, READINGS_BUDGET};
 pub use notation::{Admission, Note, NoteClass, Notation, Omit, TRUNK_NOTATION};
 pub use printer::{
     render, signature_to_classical, signature_with, unit_signatures_to_classical, unit_signatures_with, ClassicalSig,
     NamingKind,
 };
+#[allow(unused_imports)]
+pub(crate) use printer::{default_omit_check, signature_with_hook, unit_signatures_with_hook, OmitCheck};
 
 /// A refusal of the classical skin. `code` is one of the `E-CLS-…` codes of
 /// `CLASSICAL.md`; `pos` is a byte offset into the text (0 when the refusal

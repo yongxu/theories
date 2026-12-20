@@ -257,6 +257,8 @@ pub enum Tok {
     Local(String),
     /// A canonical numeral.
     Num(u32),
+    /// A canonical ordinal followed by 曰 (`一曰` .. `九十九曰`), rule 词二.
+    Ord(u32),
     /// A word of the notation table that is not a registered name (a short
     /// word such as 继, 益, 单调).
     Note(String),
@@ -476,8 +478,16 @@ pub fn lex(src: &str, lexicon: &Lexicon) -> Result<Vec<Token>, ClassicalError> {
             0
         };
         let nm_len = run(0);
+        let ord_len = if nm_len > 0
+            && rest[nm_len..].starts_with('曰')
+            && numeral_value(&rest[..nm_len]).is_some()
+        {
+            nm_len + '曰'.len_utf8()
+        } else {
+            0
+        };
         let nt_len = lexicon.note_prefixes(rest).into_iter().max().unwrap_or(0);
-        let best = kw_len.max(gl_len).max(lc_len).max(nm_len).max(nt_len);
+        let best = kw_len.max(gl_len).max(lc_len).max(nm_len).max(ord_len).max(nt_len);
         if best == 0 {
             return err("E-CLS-UNKNOWN-WORD", pos, format!("no registered word starts at `{}`", c));
         }
@@ -490,6 +500,7 @@ pub fn lex(src: &str, lexicon: &Lexicon) -> Result<Vec<Token>, ClassicalError> {
                 Tok::Global(String::from(word))
             }
             Some((k, _)) if kw_len == best => Tok::Kw(k),
+            _ if ord_len == best => Tok::Ord(numeral_value(&rest[..nm_len]).unwrap()),
             _ if nt_len == best => Tok::Note(String::from(word)),
             _ if lc_len == best => {
                 if !is_local_name(word) {

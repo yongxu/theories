@@ -30,15 +30,36 @@ use alloc::vec::Vec;
 
 use daoli_wen_li::level::level_is_always_zero;
 use daoli_wen_li::{Level, Xing};
-use daoli_wen_ti::{Body, FaceId, Fuel, ItemMeta, Role, StoreView};
+use daoli_wen_ti::{Body, CandidateZi, FaceId, Fuel, ItemMeta, Role, StoreView};
 
 use super::lexer::{ck_text, lex, local_name, numeral, Ck, Lexicon, Tok};
-use super::notation::Notation;
+use super::notation::{Note, NoteClass, Notation};
 use super::parser::SigKind;
 use super::ClassicalError;
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
 use crate::table::{ItemNames, SkinSideTable, UnitNames};
 use crate::tm::{decode, deeper, has_var, inst_univ, spine, tick, DNode, GRef, Nodes, Tm, R, T};
+
+/// Wave-2 completion hook for the printer (`印一`, `阶二`, `阶三`, `省一`).
+///
+/// Returns `true` when omitting `levels` and/or `note.omit` arguments on an
+/// application of `head` (with full `args`) syntactically recovers the exact
+/// original `levels` and `args`. Wave 1 uses [`default_omit_check`], which
+/// permits emission only when `levels` and `note.omit` are both empty.
+pub(crate) type OmitCheck<'a> =
+    dyn FnMut(&mut Sem<'_>, &mut Vec<Entry>, &T, &[Level], Option<&Note>, &[T]) -> bool + 'a;
+
+/// Default Wave-1 hook: no omitted universe levels or type-directed arguments yet.
+pub(crate) fn default_omit_check(
+    _sem: &mut Sem<'_>,
+    _ctx: &mut Vec<Entry>,
+    _head: &T,
+    levels: &[Level],
+    note: Option<&Note>,
+    _args: &[T],
+) -> bool {
+    levels.is_empty() && note.map_or(true, |n| n.omit.is_empty())
+}
 
 /// What the printer writes: a token, or a line break (layout only).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -98,6 +119,10 @@ fn word(s: &mut String, t: &Tok) {
         Tok::Semi => s.push('；'),
         Tok::Global(n) | Tok::Local(n) | Tok::Decl(n) | Tok::Note(n) => s.push_str(n),
         Tok::Num(n) => s.push_str(&numeral(*n).unwrap_or_default()),
+        Tok::Ord(n) => {
+            s.push_str(&numeral(*n).unwrap_or_default());
+            s.push('曰');
+        }
     }
 }
 
@@ -146,9 +171,9 @@ enum It {
     Abbr(Toks),
 }
 
-/// Does the text of a slot hold a `，` or a `；` of its own?
+/// Does the text of a slot hold a `，`, `；`, `使`, or ordinal `曰` of its own?
 fn compound(ws: &[W]) -> bool {
-    ws.iter().any(|w| *w == COMMA || *w == SEMI)
+    ws.iter().any(|w| matches!(w, W::T(Tok::Comma | Tok::Semi | Tok::Kw(Ck::Such) | Tok::Ord(_))))
 }
 
 /// What closes a slot that a stop closes: `，`, or `；` when the slot holds a
@@ -330,10 +355,12 @@ fn eq_shifted(a: &T, b: &T, k: u32, cutoff: u32, d: u32, steps: &mut u64) -> R<b
     })
 }
 
-struct Cp<'a, 'v> {
+struct Cp<'a, 'v, 'h> {
     table: &'a SkinSideTable,
     unit: &'a UnitNames,
     lex: Lexicon,
+    notation: Notation,
+    omit_check: &'h mut OmitCheck<'h>,
     sem: Sem<'v>,
     /// Types of the binders in scope, for the register choice only.
     ctx: Vec<Entry>,
@@ -346,7 +373,7 @@ struct Cp<'a, 'v> {
     naming: Vec<NamingKind>,
 }
 
-impl<'a, 'v> Cp<'a, 'v> {
+impl<'a, 'v, 'h> Cp<'a, 'v, 'h> {
     // ------------------------------------------------------------ scope
 
     fn depth(&self) -> u32 {
@@ -475,6 +502,681 @@ impl<'a, 'v> Cp<'a, 'v> {
         Ok(self.is_atomic(f)? || self.lookup(f)?.is_some())
     }
 
+    /// The zh name and universe levels of a registered constant/constructor head.
+    fn head_const_info<'b>(&self, h: &'b T) -> Option<(&'a str, &'b [Level])> {
+        match &**h {
+            Tm::Const(g, ls) => self.item_names(*g).ok().map(|n| (n.name.zh.as_str(), &ls[..])),
+            Tm::Ctor(g, c, ls) => self
+                .item_names(*g)
+                .ok()
+                .and_then(|n| n.ctors.get(*c as usize))
+                .map(|cn| (cn.name.zh.as_str(), &ls[..])),
+            Tm::SelfInd => self.self_ind.map(|(_, name, _)| (name, &[][..])),
+            _ => None,
+        }
+    }
+
+    fn note_tok(&self, w: &str) -> W {
+        if self.lex.contains(w) {
+            W::T(Tok::Global(String::from(w)))
+        } else {
+            W::T(Tok::Note(String::from(w)))
+        }
+    }
+
+    fn note_ready(&mut self, h: &T, args: &[T], note: &Note) -> bool {
+        if note.open {
+            if args.len() < note.yi.len() {
+                return false;
+            }
+        } else if args.len() != note.arity {
+            return false;
+        }
+        let ls = match &**h {
+            Tm::Const(_, ls) | Tm::Ctor(_, _, ls) => &ls[..],
+            Tm::SelfInd => &[],
+            _ => return false,
+        };
+        if self.head_const_info(h).is_none() {
+            return false;
+        }
+        (self.omit_check)(&mut self.sem, &mut self.ctx, h, ls, Some(note), args)
+    }
+
+    fn plain_unranked_ready(&mut self, h: &T, args: &[T]) -> bool {
+        let ls = match &**h {
+            Tm::Const(_, ls) | Tm::Ctor(_, _, ls) => &ls[..],
+            _ => return false,
+        };
+        if ls.is_empty() || self.head_const_info(h).is_none() {
+            return false;
+        }
+        (self.omit_check)(&mut self.sem, &mut self.ctx, h, ls, None, args)
+    }
+
+    /// Is `a` a `之` head known to be unary (for `序二` #2 / `E-CLS-TRAP`)?
+    fn known_unary_head(&mut self, h: &T, args: &[T]) -> bool {
+        if let Some((name, _)) = self.head_const_info(h) {
+            if let Some(note) = self.notation.poss_for_item(name).cloned() {
+                if self.note_ready(h, args, &note) && note.said.len() == 1 {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if let Ok(Some(abbr_name)) = self.lookup(h) {
+            let _ = abbr_name;
+            return matches!(&**h, Tm::Lam(_, body) if !matches!(&**body, Tm::Lam(..)));
+        }
+        if let Tm::Var(i) = &**h {
+            let idx = self.ctx.len().checked_sub(*i as usize + 1);
+            if let Some(e) = idx.and_then(|k| self.ctx.get(k)) {
+                let ty = e.ty.clone();
+                if let Tm::Pi(a, b) = &*ty {
+                    if !matches!(&**b, Tm::Pi(..)) && !has_var(b, 0, 0, &mut self.steps).unwrap_or(true) {
+                        return !self.is_prop(a);
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    /// Would emitting `a` as a `之` chain after `与` trigger `E-CLS-TRAP`?
+    fn would_trap_after_with(&mut self, a: &T) -> bool {
+        if self.notation.is_empty() || !matches!(&**a, Tm::App(..)) {
+            return false;
+        }
+        let Ok(None) = self.lookup(a) else {
+            return false;
+        };
+        let (h, args) = spine(a);
+        // Check the outermost application AND recurse down its first-arg chain spine.
+        if let Some((name, _)) = self.head_const_info(&h) {
+            if let Some(note) = self.notation.poss_for_item(name).cloned() {
+                if self.note_ready(&h, &args, &note) {
+                    if note.said.len() == 1 && !self.known_unary_head(&h, &args) {
+                        return true;
+                    }
+                    return note.said.first().map_or(false, |&idx| self.would_trap_after_with(&args[idx]));
+                }
+            }
+        }
+        if args.len() == 1 && !self.known_unary_head(&h, &args) {
+            return true;
+        }
+        args.first().map_or(false, |first| self.would_trap_after_with(first))
+    }
+
+    /// A `之` chain, using a `Poss` notation when active and approved (`印二`).
+    fn layer2_poss_args(&mut self, h: &T, args: &[T]) -> Option<(Note, Vec<T>)> {
+        if self.notation.is_empty() {
+            return None;
+        }
+        let (name, _) = self.head_const_info(h)?;
+        let note = self.notation.poss_for_item(name)?.clone();
+        if !self.note_ready(h, args, &note) {
+            return None;
+        }
+        let said: Vec<T> = note.said.iter().map(|&i| args[i].clone()).collect();
+        Some((note, said))
+    }
+
+    /// Collect a left-associated chain of the SAME infix operator (`句二`).
+    fn op_chain(&mut self, t: &T) -> Option<(Note, Vec<T>)> {
+        if self.notation.is_empty() || !matches!(&**t, Tm::App(..)) {
+            return None;
+        }
+        let (h, args) = spine(t);
+        let (name, _) = self.head_const_info(&h)?;
+        let note = self.notation.for_item(name, NoteClass::Op)?.clone();
+        if !self.note_ready(&h, &args, &note) {
+            return None;
+        }
+        let mut operands = vec![args[note.said[1]].clone()];
+        let mut cur = args[note.said[0]].clone();
+        while let Tm::App(..) = &*cur {
+            let (ch, cargs) = spine(&cur);
+            if let Some((cname, _)) = self.head_const_info(&ch) {
+                if let Some(cn) = self.notation.for_item(cname, NoteClass::Op).cloned() {
+                    if cn.word == note.word && self.note_ready(&ch, &cargs, &cn) {
+                        operands.push(cargs[cn.said[1]].clone());
+                        cur = cargs[cn.said[0]].clone();
+                        continue;
+                    }
+                }
+            }
+            break;
+        }
+        operands.push(cur);
+        operands.reverse();
+        Some((note, operands))
+    }
+
+    fn emit_obj(&mut self, t: &T, d: u32) -> R<Option<Toks>> {
+        if let Some((note, ops)) = self.op_chain(t) {
+            let mut ok = true;
+            for o in &ops {
+                if !self.chainable(o, d)? {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                let mut out = Toks::new();
+                for (i, o) in ops.iter().enumerate() {
+                    if i > 0 {
+                        out.push(self.note_tok(&note.word));
+                    }
+                    out.extend(self.chain(o, d)?);
+                }
+                return Ok(Some(out));
+            }
+        }
+        if self.chainable(t, d)? {
+            return Ok(Some(self.chain(t, d)?));
+        }
+        Ok(None)
+    }
+
+    /// Match a `有…属…使…` existential (`句七`), flattening consecutive same-domain binders.
+    fn match_exists(&mut self, t: &T) -> Option<(T, Vec<T>, T)> {
+        let ex_note = self.notation.slot(NoteClass::Exists)?.clone();
+        let (h, args) = spine(t);
+        let (name, _) = self.head_const_info(&h)?;
+        if name != ex_note.item || !self.note_ready(&h, &args, &ex_note) {
+            return None;
+        }
+        let dom = args[0].clone();
+        let Tm::Lam(lam_dom, body) = &*args[1] else {
+            return None;
+        };
+        if **lam_dom != *dom {
+            return None;
+        }
+        let mut doms = vec![lam_dom.clone()];
+        let mut cur = body.clone();
+        while let Tm::App(..) = &*cur {
+            let (ch, cargs) = spine(&cur);
+            if let Some((cname, _)) = self.head_const_info(&ch) {
+                if cname == ex_note.item && self.note_ready(&ch, &cargs, &ex_note) && *cargs[0] == *dom {
+                    if let Tm::Lam(ld2, b2) = &*cargs[1] {
+                        if **ld2 == *dom {
+                            doms.push(ld2.clone());
+                            cur = b2.clone();
+                            continue;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        Some((dom, doms, cur))
+    }
+
+    /// Match a single `And`/`Or` binary application (`句五`).
+    fn match_bin(&mut self, t: &T, class: NoteClass) -> Option<(T, T)> {
+        let note = self.notation.slot(class)?.clone();
+        if !matches!(&**t, Tm::App(..)) {
+            return None;
+        }
+        let (h, args) = spine(t);
+        let (name, _) = self.head_const_info(&h)?;
+        if name != note.item || !self.note_ready(&h, &args, &note) {
+            return None;
+        }
+        Some((args[0].clone(), args[1].clone()))
+    }
+
+    /// Match a single `非` negation application (`句四`).
+    fn match_not(&mut self, t: &T) -> Option<T> {
+        let note = self.notation.slot(NoteClass::Not)?.clone();
+        if !matches!(&**t, Tm::App(..)) {
+            return None;
+        }
+        let (h, args) = spine(t);
+        let (name, _) = self.head_const_info(&h)?;
+        if name != note.item || !self.note_ready(&h, &args, &note) {
+            return None;
+        }
+        Some(args[0].clone())
+    }
+
+    fn is_bform(&mut self, t: &T) -> R<bool> {
+        if self.clause_level(t)? {
+            return Ok(true);
+        }
+        Ok(self.match_exists(t).is_some())
+    }
+
+    /// Emit `a` as a Layer-2 `simple` sentence (`句三`: relation, subject-first
+    /// role, head-first role, operator expression, or bare chain).
+    fn emit_simple(&mut self, t: &T, in_enum: bool, allow_bform_tail: bool, d: u32) -> R<Option<Toks>> {
+        if self.notation.is_empty() {
+            return Ok(None);
+        }
+        if self.op_chain(t).is_some() {
+            if let Some(toks) = self.emit_obj(t, d)? {
+                return Ok(Some(toks));
+            }
+        }
+        if let Tm::App(..) = &**t {
+            let (h, args) = spine(t);
+            if let Some((name, _)) = self.head_const_info(&h) {
+                // Relation: `左 词 右`.
+                if let Some(rel) = self.notation.for_item(name, NoteClass::Rel).cloned() {
+                    if self.note_ready(&h, &args, &rel) {
+                        let lhs = &args[rel.said[0]];
+                        let rhs = &args[rel.said[1]];
+                        if let Some(lhs_toks) = self.emit_obj(lhs, d)? {
+                            let rhs_toks = if self.is_bform(rhs)? {
+                                if allow_bform_tail {
+                                    Some(self.emit_bform(rhs, in_enum, d)?)
+                                } else {
+                                    None
+                                }
+                            } else if let Some(obj) = self.emit_obj(rhs, d)? {
+                                Some(obj)
+                            } else {
+                                self.emit_app_sentence(rhs, in_enum, allow_bform_tail, d)?
+                            };
+                            if let Some(rhs_toks) = rhs_toks {
+                                if let Some(W::T(Tok::Global(s) | Tok::Local(s) | Tok::Note(s))) = lhs_toks.last() {
+                                    if self.lex.contains(&format!("{}{}", s, rel.word)) {
+                                        return Ok(None);
+                                    }
+                                }
+                                let mut out = lhs_toks;
+                                out.push(self.note_tok(&rel.word));
+                                out.extend(rhs_toks);
+                                return Ok(Some(out));
+                            }
+                        }
+                    }
+                }
+                // Role sentence (subject-first or head-first `以…于…`, `句九`).
+                if let Some(role) = self.notation.for_item(name, NoteClass::Role).cloned() {
+                    if self.note_ready(&h, &args, &role) {
+                        if let Some(toks) = self.emit_role(&h, &args, &role, in_enum, allow_bform_tail, d)? {
+                            return Ok(Some(toks));
+                        }
+                    }
+                }
+                // Possessive (`印二`): emit `甲之列表` / `丙、丁之积` before falling back to `头于参`.
+                if self.layer2_poss_args(&h, &args).is_some() && self.chainable(t, d)? {
+                    return Ok(Some(self.chain(t, d)?));
+                }
+            }
+            if let Some(app) = self.emit_app_sentence(t, in_enum, allow_bform_tail, d)? {
+                return Ok(Some(app));
+            }
+        }
+        // A bare word or `之` chain is also a valid `simple` (`term ::= obj`).
+        if self.chainable(t, d)? {
+            return Ok(Some(self.chain(t, d)?));
+        }
+        Ok(None)
+    }
+
+    fn emit_app_sentence(&mut self, t: &T, in_enum: bool, allow_bform_tail: bool, d: u32) -> R<Option<Toks>> {
+        if !matches!(&**t, Tm::App(..)) {
+            return Ok(None);
+        }
+        let (h, args) = spine(t);
+        if let Some((name, _)) = self.head_const_info(&h) {
+            if let Some(role) = self.notation.for_item(name, NoteClass::Role).cloned() {
+                if role.subject.is_none() && self.note_ready(&h, &args, &role) {
+                    if let Some(toks) = self.emit_role(&h, &args, &role, in_enum, allow_bform_tail, d)? {
+                        return Ok(Some(toks));
+                    }
+                }
+            }
+        }
+        // Plain `头于参` (if unranked or empty levels and all args chainable/tail).
+        if self.word_ready(&h)? {
+            let n = args.len();
+            let mut ok = true;
+            for (i, a) in args.iter().enumerate() {
+                if i + 1 < n {
+                    if !self.chainable(a, d)? || (i > 0 && self.would_trap_after_with(a)) {
+                        ok = false;
+                        break;
+                    }
+                } else if !self.tail_chain(a, n, d)?
+                    && (!allow_bform_tail || (!self.clause_level(a)? && self.match_exists(a).is_none()))
+                {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                let mut out = if self.plain_unranked_ready(&h, &args) {
+                    vec![W::T(Tok::Global(String::from(self.head_const_info(&h).unwrap().0)))]
+                } else {
+                    self.word(&h, d)?
+                };
+                out.push(kw(Ck::At));
+                for (i, a) in args.iter().enumerate() {
+                    if i > 0 {
+                        out.push(kw(Ck::With));
+                    }
+                    if i + 1 < n {
+                        out.extend(self.chain(a, d)?);
+                    } else if self.is_bform(a)? {
+                        out.extend(self.emit_bform(a, in_enum, d)?);
+                    } else {
+                        out.extend(self.tail(a, n, in_enum, d)?);
+                    }
+                }
+                return Ok(Some(out));
+            }
+        }
+        Ok(None)
+    }
+
+    fn emit_role(&mut self, _h: &T, args: &[T], role: &Note, in_enum: bool, allow_bform_tail: bool, d: u32) -> R<Option<Toks>> {
+        let mut out = Toks::new();
+        if let Some(subj_idx) = role.subject {
+            let Some(subj) = self.emit_obj(&args[subj_idx], d)? else {
+                return Ok(None);
+            };
+            // 表四: do not emit `subj + role.word` when the joined spelling is a registered word.
+            if let Some(W::T(Tok::Global(s) | Tok::Local(s) | Tok::Note(s))) = subj.last() {
+                if self.lex.contains(&format!("{}{}", s, role.word)) {
+                    return Ok(None);
+                }
+            }
+            out.extend(subj);
+            out.push(self.note_tok(&role.word));
+        } else {
+            out.push(W::T(Tok::Global(role.item.clone())));
+        }
+        if !role.yi.is_empty() {
+            for &idx in &role.yi {
+                if !self.chainable(&args[idx], d)? {
+                    return Ok(None);
+                }
+            }
+            for (i, &idx) in role.yi.iter().enumerate() {
+                if i > 0 && self.would_trap_after_with(&args[idx]) {
+                    return Ok(None);
+                }
+            }
+            out.push(kw(Ck::By));
+            for (i, &idx) in role.yi.iter().enumerate() {
+                if i > 0 {
+                    out.push(kw(Ck::With));
+                }
+                out.extend(self.chain(&args[idx], d)?);
+            }
+        }
+        let yu_indices: Vec<usize> = if role.open {
+            (role.yi.len()..args.len()).collect()
+        } else {
+            role.yu.clone()
+        };
+        if !yu_indices.is_empty() {
+            let n = yu_indices.len();
+            for (i, &idx) in yu_indices.iter().enumerate() {
+                let a = &args[idx];
+                if i + 1 < n {
+                    if !self.chainable(a, d)? || (i > 0 && self.would_trap_after_with(a)) {
+                        return Ok(None);
+                    }
+                } else if !self.tail_chain(a, n, d)? && (!allow_bform_tail || !self.is_bform(a)?) {
+                    return Ok(None);
+                }
+            }
+            out.push(kw(Ck::At));
+            for (i, &idx) in yu_indices.iter().enumerate() {
+                if i > 0 {
+                    out.push(kw(Ck::With));
+                }
+                let a = &args[idx];
+                if i + 1 < n {
+                    out.extend(self.chain(a, d)?);
+                } else if self.is_bform(a)? {
+                    out.extend(self.emit_bform(a, in_enum, d)?);
+                } else {
+                    out.extend(self.tail(a, n, in_enum, d)?);
+                }
+            }
+        }
+        Ok(Some(out))
+    }
+
+    fn emit_bform(&mut self, t: &T, in_enum: bool, d: u32) -> R<Toks> {
+        if let Some((dom, doms, body)) = self.match_exists(t) {
+            return self.emit_exists(&dom, &doms, &body, in_enum, d);
+        }
+        self.clause_in(t, false, in_enum, d)
+    }
+
+    fn emit_exists(&mut self, dom: &T, doms: &[T], body: &T, in_enum: bool, d: u32) -> R<Toks> {
+        let ex_word = self.notation.slot(NoteClass::Exists).expect("exists note").word.clone();
+        let (bs, bc) = (self.scope.len(), self.ctx.len());
+        let dom_toks = self.inslot(dom, d)?;
+        let mut names = Vec::with_capacity(doms.len());
+        for ld in doms {
+            let n = self.fresh()?;
+            names.push(n.clone());
+            self.push_binder(Some(n), ld, None);
+        }
+        let body_toks = self.emit_concl(body, false, false, in_enum, d)?;
+        self.scope.truncate(bs);
+        self.ctx.truncate(bc);
+        let mut out = vec![W::T(Tok::Global(ex_word))];
+        for (i, n) in names.into_iter().enumerate() {
+            if i > 0 {
+                out.push(PAUSE);
+            }
+            out.push(local(n));
+        }
+        out.push(kw(Ck::Of));
+        out.extend(dom_toks);
+        out.push(kw(Ck::Such));
+        out.extend(body_toks);
+        Ok(out)
+    }
+
+    /// Emit `neg ::= 非 neg | simple` (`句四`).
+    fn emit_neg(&mut self, t: &T, in_enum: bool, allow_bform_tail: bool, d: u32) -> R<Option<Toks>> {
+        if let Some(inner) = self.match_not(t) {
+            if self.match_bin(&inner, NoteClass::And).is_some()
+                || self.match_bin(&inner, NoteClass::Or).is_some()
+            {
+                return Ok(None);
+            }
+            if let Some(it) = self.emit_neg(&inner, in_enum, allow_bform_tail, d)? {
+                let not_note = self.notation.slot(NoteClass::Not).expect("not note");
+                let mut out = vec![W::T(Tok::Global(not_note.word.clone()))];
+                out.extend(it);
+                return Ok(Some(out));
+            }
+            return Ok(None);
+        }
+        if let Some(s) = self.emit_simple(t, in_enum, allow_bform_tail, d)? {
+            return Ok(Some(s));
+        }
+        self.emit_app_sentence(t, in_enum, allow_bform_tail, d)
+    }
+
+    /// Emit a conclusion (`句四`, `句五`, `句七`, `句八`), falling back cleanly to Layer 1.
+    /// When `in_hyp` is `true`, bare `且` is NOT emitted (it would split hypotheses under `句六`).
+    fn emit_concl(&mut self, t: &T, top: bool, in_hyp: bool, in_enum: bool, d: u32) -> R<Toks> {
+        if !self.notation.is_empty() {
+            // `句七`: `有…属…使…`
+            if let Some((dom, doms, body)) = self.match_exists(t) {
+                return self.emit_exists(&dom, &doms, &body, in_enum, d);
+            }
+            // `句八`: `一曰…；二曰…` for top-level right-associated conjunctions with a binding conjunct.
+            if !in_enum && self.notation.slot(NoteClass::And).is_some() {
+                let mut parts = Vec::new();
+                let mut cur = t.clone();
+                while let Some((a, b)) = self.match_bin(&cur, NoteClass::And) {
+                    parts.push(a);
+                    cur = b;
+                }
+                parts.push(cur);
+                if parts.len() >= 2 {
+                    let mut has_bform = false;
+                    for p in &parts {
+                        let inner = self.match_not(p).unwrap_or_else(|| p.clone());
+                        if self.is_bform(&inner)? {
+                            has_bform = true;
+                            break;
+                        }
+                    }
+                    if has_bform {
+                        let mut out = Toks::new();
+                        for (i, p) in parts.iter().enumerate() {
+                            if i > 0 {
+                                out.push(SEMI);
+                                if top {
+                                    out.push(W::Br);
+                                }
+                            }
+                            out.push(W::T(Tok::Ord(i as u32 + 1)));
+                            out.extend(self.clause_in(p, false, true, d)?);
+                        }
+                        return Ok(out);
+                    }
+                }
+            }
+            // `句四`: `非+ bform`
+            if let Some(inner) = self.match_not(t) {
+                if self.is_bform(&inner)? {
+                    let not_note = self.notation.slot(NoteClass::Not).expect("not note");
+                    let mut out = vec![W::T(Tok::Global(not_note.word.clone()))];
+                    out.extend(self.emit_bform(&inner, in_enum, d)?);
+                    return Ok(out);
+                }
+            }
+            // `句五`: right-associated `且` or `或`
+            for (class, kw_tok) in [(NoteClass::And, Ck::And), (NoteClass::Or, Ck::Or)] {
+                if in_hyp && class == NoteClass::And {
+                    continue;
+                }
+                if self.match_bin(t, class).is_some() {
+                    let mut parts = Vec::new();
+                    let mut cur = t.clone();
+                    while let Some((a, b)) = self.match_bin(&cur, class) {
+                        parts.push(a);
+                        cur = b;
+                    }
+                    parts.push(cur);
+                    let mut rendered = Vec::with_capacity(parts.len());
+                    let mut ok = true;
+                    let n = parts.len();
+                    for (i, p) in parts.iter().enumerate() {
+                        if i + 1 < n {
+                            if let Some(r) = self.emit_neg(p, in_enum, false, d)? {
+                                rendered.push(r);
+                            } else {
+                                ok = false;
+                                break;
+                            }
+                        } else if let Some(inner) = self.match_not(p) {
+                            if self.is_bform(&inner)? {
+                                let not_note = self.notation.slot(NoteClass::Not).expect("not note");
+                                let mut out = vec![W::T(Tok::Global(not_note.word.clone()))];
+                                out.extend(self.emit_bform(&inner, in_enum, d)?);
+                                rendered.push(out);
+                            } else if let Some(r) = self.emit_neg(p, in_enum, true, d)? {
+                                rendered.push(r);
+                            } else {
+                                ok = false;
+                                break;
+                            }
+                        } else if self.is_bform(p)? {
+                            rendered.push(self.emit_bform(p, in_enum, d)?);
+                        } else if let Some(r) = self.emit_neg(p, in_enum, true, d)? {
+                            rendered.push(r);
+                        } else {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if ok {
+                        let mut out = Toks::new();
+                        for (i, r) in rendered.into_iter().enumerate() {
+                            if i > 0 {
+                                out.push(kw(kw_tok));
+                            }
+                            out.extend(r);
+                        }
+                        return Ok(out);
+                    }
+                }
+            }
+            if let Some(r) = self.emit_neg(t, in_enum, true, d)? {
+                return Ok(r);
+            }
+        }
+        if self.clause_level(t)? {
+            return self.clause_in(t, false, in_enum, d);
+        }
+        let mut pre = Pre::new();
+        self.prep(t, &mut pre, d)?;
+        let mut out: Toks = pre.into_iter().flatten().collect();
+        out.extend(self.term_in(t, in_enum, d)?);
+        Ok(out)
+    }
+
+    /// Lower free de Bruijn indices `>= cutoff` by `by` (for `pure_arrow` domains,
+    /// which never reference the surrounding anonymous binders).
+    fn shift_down(t: &T, by: u32, cutoff: u32) -> T {
+        if by == 0 {
+            return t.clone();
+        }
+        Rc::new(match &**t {
+            Tm::Var(i) if *i >= cutoff + by => Tm::Var(*i - by),
+            Tm::Var(_) | Tm::Sort(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => {
+                return t.clone();
+            }
+            Tm::App(f, x) => Tm::App(Self::shift_down(f, by, cutoff), Self::shift_down(x, by, cutoff)),
+            Tm::Pi(a, b) => Tm::Pi(Self::shift_down(a, by, cutoff), Self::shift_down(b, by, cutoff + 1)),
+            Tm::Lam(a, b) => Tm::Lam(Self::shift_down(a, by, cutoff), Self::shift_down(b, by, cutoff + 1)),
+            Tm::Fix(a, b) => Tm::Fix(Self::shift_down(a, by, cutoff), Self::shift_down(b, by, cutoff + 1)),
+            Tm::Let(a, v, b) => Tm::Let(
+                Self::shift_down(a, by, cutoff),
+                Self::shift_down(v, by, cutoff),
+                Self::shift_down(b, by, cutoff + 1),
+            ),
+        })
+    }
+
+    /// `印三`: in Layer 2, name any nested `自…至…之映` inside a function type first.
+    fn prep_nested_arrows(&mut self, t: &T, pre: &mut Pre, d: u32) -> R<()> {
+        if self.notation.is_empty() || !matches!(&**t, Tm::Pi(..)) || !self.pure_arrow(t)? {
+            return Ok(());
+        }
+        let (bs, bc) = (self.scope.len(), self.ctx.len());
+        let mut cur = t.clone();
+        let mut depth = 0u32;
+        let mut inner_arrows = Vec::new();
+        while let Tm::Pi(a, b) = &*cur {
+            if self.pure_arrow(a)? {
+                inner_arrows.push(Self::shift_down(a, depth, 0));
+            }
+            self.push_binder(None, a, None);
+            depth += 1;
+            cur = b.clone();
+        }
+        if self.pure_arrow(&cur)? {
+            inner_arrows.push(Self::shift_down(&cur, depth, 0));
+        }
+        self.scope.truncate(bs);
+        self.ctx.truncate(bc);
+        for inner in inner_arrows {
+            if self.lookup(&inner)?.is_none() {
+                self.prep_nested_arrows(&inner, pre, d)?;
+                self.abbreviate(&inner, pre, NamingKind::Clause, d)?;
+            }
+        }
+        Ok(())
+    }
+
     /// Can `a` be said as a `之` chain with the naming steps in scope? A word;
     /// or an application of a word whose first argument is such a chain and
     /// whose other arguments are words.
@@ -487,6 +1189,17 @@ impl<'a, 'v> Cp<'a, 'v> {
             return Ok(false);
         }
         let (h, args) = spine(a);
+        if let Some((_, said)) = self.layer2_poss_args(&h, &args) {
+            if said.is_empty() || !self.chainable(&said[0], d)? {
+                return Ok(false);
+            }
+            for x in &said[1..] {
+                if !self.word_ready(x)? {
+                    return Ok(false);
+                }
+            }
+            return Ok(true);
+        }
         if !self.word_ready(&h)? || !self.chainable(&args[0], d)? {
             return Ok(false);
         }
@@ -650,12 +1363,41 @@ impl<'a, 'v> Cp<'a, 'v> {
     /// A slot of a telescope item: the naming steps it needs (to be written
     /// before the item) and its text.
     fn slot(&mut self, a: &T, d: u32) -> R<(Pre, Toks)> {
+        self.slot_in(a, false, false, d)
+    }
+
+    fn slot_in(&mut self, a: &T, in_hyp: bool, in_enum: bool, d: u32) -> R<(Pre, Toks)> {
         if self.lookup(a)?.is_none() && self.clause_level(a)? {
-            return Ok((Pre::new(), self.clause(a, false, d)?));
+            return Ok((Pre::new(), self.clause_in(a, false, in_enum, d)?));
         }
         let mut pre = Pre::new();
+        self.prep_nested_arrows(a, &mut pre, d)?;
+        if !self.notation.is_empty() && !self.pure_arrow(a)? {
+            if self.lookup(a)?.is_none() {
+                if let Some(toks) = self.try_emit_layer2_slot(a, in_hyp, in_enum, d)? {
+                    return Ok((pre, toks));
+                }
+            }
+        }
         self.prep(a, &mut pre, d)?;
-        Ok((pre, self.term(a, d)?))
+        Ok((pre, self.term_in(a, in_enum, d)?))
+    }
+
+    fn try_emit_layer2_slot(&mut self, a: &T, in_hyp: bool, in_enum: bool, d: u32) -> R<Option<Toks>> {
+        // Avoid Layer-2 sentence emission when `prep` wouldn't have had to name anything
+        // and the term is already a simple word or plain chain.
+        if self.match_exists(a).is_some()
+            || self.match_not(a).is_some()
+            || self.match_bin(a, NoteClass::Or).is_some()
+            || (!in_hyp && self.match_bin(a, NoteClass::And).is_some())
+            || self.op_chain(a).is_some()
+        {
+            return Ok(Some(self.emit_concl(a, false, in_hyp, in_enum, d)?));
+        }
+        if let Some(toks) = self.emit_simple(a, in_enum, true, d)? {
+            return Ok(Some(toks));
+        }
+        Ok(None)
     }
 
     /// A single word: the name of a naming step, or an atom.
@@ -673,6 +1415,16 @@ impl<'a, 'v> Cp<'a, 'v> {
             return self.word(a, d);
         }
         let (h, args) = spine(a);
+        if let Some((note, said)) = self.layer2_poss_args(&h, &args) {
+            let mut out = self.chain(&said[0], d)?;
+            for x in &said[1..] {
+                out.push(PAUSE);
+                out.extend(self.word(x, d)?);
+            }
+            out.push(kw(Ck::Poss));
+            out.push(self.note_tok(&note.word));
+            return Ok(out);
+        }
         if args.is_empty() {
             return Err(String::from("E-CLS-INTERNAL: an argument was not named before use"));
         }
@@ -689,25 +1441,46 @@ impl<'a, 'v> Cp<'a, 'v> {
     /// Is the last of `n` arguments said as a `之` chain? A word always is. In
     /// a list of two or more, an application is whenever it can be, like the
     /// arguments before it. An only argument is when it can be and is an
-    /// object: an only argument that is a proposition is said as a sentence
-    /// (`头于参与参`).
+    /// object (and in Layer 2, obeys `印二` & `序二` #2).
     fn tail_chain(&mut self, a: &T, n: usize, d: u32) -> R<bool> {
-        Ok(self.word_ready(a)? || (self.chainable(a, d)? && (n >= 2 || !self.is_prop(a))))
+        if self.word_ready(a)? {
+            return Ok(true);
+        }
+        if !self.chainable(a, d)? {
+            return Ok(false);
+        }
+        if n >= 2 {
+            return Ok(self.notation.is_empty() || !self.would_trap_after_with(a));
+        }
+        if self.is_prop(a) {
+            return Ok(false);
+        }
+        if !self.notation.is_empty() {
+            let (h, args) = spine(a);
+            if self.layer2_poss_args(&h, &args).is_none() {
+                return Ok(false);
+            }
+        }
+        Ok(true)
     }
 
     /// The last of `n` arguments: anything, to the end of the frame.
-    fn tail(&mut self, a: &T, n: usize, d: u32) -> R<Toks> {
+    fn tail(&mut self, a: &T, n: usize, in_enum: bool, d: u32) -> R<Toks> {
         if self.tail_chain(a, n, d)? {
             self.chain(a, d)
         } else if self.clause_level(a)? {
-            self.clause(a, false, d)
+            self.clause_in(a, false, in_enum, d)
         } else {
-            self.term(a, d)
+            self.term_in(a, in_enum, d)
         }
     }
 
     /// A term in clause position: a word, or `头于参与参…`.
     fn term(&mut self, t: &T, d: u32) -> R<Toks> {
+        self.term_in(t, false, d)
+    }
+
+    fn term_in(&mut self, t: &T, in_enum: bool, d: u32) -> R<Toks> {
         let d = deeper(d)?;
         if let Some(n) = self.lookup(t)? {
             return Ok(vec![local(n)]);
@@ -728,7 +1501,7 @@ impl<'a, 'v> Cp<'a, 'v> {
                     if i + 1 < n {
                         out.extend(self.chain(a, d)?);
                     } else {
-                        out.extend(self.tail(a, n, d)?);
+                        out.extend(self.tail(a, n, in_enum, d)?);
                     }
                 }
                 Ok(out)
@@ -754,7 +1527,7 @@ impl<'a, 'v> Cp<'a, 'v> {
             let n = args.len();
             for (i, a) in args.iter().enumerate() {
                 if i + 1 < n {
-                    self.prep_chain(a, pre, d)?;
+                    self.prep_chain(a, pre, i > 0, d)?;
                 } else if !self.tail_chain(a, n, d)? && !self.clause_level(a)? {
                     self.prep(a, pre, d)?;
                 }
@@ -765,20 +1538,22 @@ impl<'a, 'v> Cp<'a, 'v> {
 
     /// Make the non-final argument `a` sayable as a chain: name its head when
     /// only the head stands in the way, else name `a` whole.
-    fn prep_chain(&mut self, a: &T, pre: &mut Pre, d: u32) -> R<()> {
+    fn prep_chain(&mut self, a: &T, pre: &mut Pre, after_with: bool, d: u32) -> R<()> {
         let d = deeper(d)?;
-        if self.chainable(a, d)? {
+        if self.chainable(a, d)? && !(after_with && self.would_trap_after_with(a)) {
             return Ok(());
         }
-        if let Tm::App(..) = &**a {
-            let (h, args) = spine(a);
-            if !self.word_ready(&h)? {
-                let mut rest = self.chainable(&args[0], d)?;
-                for x in &args[1..] {
-                    rest = rest && self.word_ready(x)?;
-                }
-                if rest {
-                    return self.abbreviate(&h, pre, NamingKind::Head, d);
+        if !after_with || self.notation.is_empty() {
+            if let Tm::App(..) = &**a {
+                let (h, args) = spine(a);
+                if !self.word_ready(&h)? {
+                    let mut rest = self.chainable(&args[0], d)?;
+                    for x in &args[1..] {
+                        rest = rest && self.word_ready(x)?;
+                    }
+                    if rest {
+                        return self.abbreviate(&h, pre, NamingKind::Head, d);
+                    }
                 }
             }
         }
@@ -810,15 +1585,19 @@ impl<'a, 'v> Cp<'a, 'v> {
 
     /// `t` as a clause: binding items, then the conclusion. Its names end with it.
     fn clause(&mut self, t: &T, top: bool, d: u32) -> R<Toks> {
+        self.clause_in(t, top, false, d)
+    }
+
+    fn clause_in(&mut self, t: &T, top: bool, in_enum: bool, d: u32) -> R<Toks> {
         let d = deeper(d)?;
         let (bs, bc) = (self.scope.len(), self.ctx.len());
-        let r = self.clause_(t, top, d);
+        let r = self.clause_(t, top, in_enum, d);
         self.scope.truncate(bs);
         self.ctx.truncate(bc);
         r
     }
 
-    fn clause_(&mut self, t: &T, top: bool, d: u32) -> R<Toks> {
+    fn clause_(&mut self, t: &T, top: bool, in_enum: bool, d: u32) -> R<Toks> {
         let mut its: Vec<It> = Vec::new();
         let mut cur = t.clone();
         loop {
@@ -832,7 +1611,7 @@ impl<'a, 'v> Cp<'a, 'v> {
                         break;
                     }
                     if !dep && self.is_prop(a) {
-                        let (pre, h) = self.slot(a, d)?;
+                        let (pre, h) = self.slot_in(a, true, in_enum, d)?;
                         add_pre(&mut its, pre);
                         let compound = compound(&h);
                         its.push(It::Hyp { h, compound });
@@ -866,10 +1645,14 @@ impl<'a, 'v> Cp<'a, 'v> {
             };
             cur = next;
         }
-        let mut pre = Pre::new();
-        self.prep(&cur, &mut pre, d)?;
-        add_pre(&mut its, pre);
-        let concl = self.term(&cur, d)?;
+        let concl = if self.notation.is_empty() {
+            let mut pre = Pre::new();
+            self.prep(&cur, &mut pre, d)?;
+            add_pre(&mut its, pre);
+            self.term(&cur, d)?
+        } else {
+            self.emit_concl(&cur, top, false, in_enum, d)?
+        };
         Ok(render_items(its, top, Some(concl)))
     }
 
@@ -1039,12 +1822,109 @@ pub fn unit_signatures_to_classical(
 }
 
 /// As [`unit_signatures_to_classical`], in the second layer: with the
-/// notation table `notation` (`CLASSICAL-NOTATION.md`).
+/// notation table `notation` (`CLASSICAL-NOTATION.md`). Layer 1
+/// (`notation.is_empty()`) keeps [`default_omit_check`]; non-empty Layer-2
+/// tables run [`super::complete::complete_omit_check`].
 pub fn unit_signatures_with(
     view: StoreView<'_, Xing>,
     table: &SkinSideTable,
     face: FaceId,
     notation: &Notation,
+) -> Result<Vec<Result<ClassicalSig, ClassicalError>>, ClassicalError> {
+    if notation.is_empty() {
+        let mut hook = default_omit_check;
+        unit_signatures_with_hook(view, table, face, notation, &mut hook)
+    } else {
+        let mut hook = super::complete::complete_omit_check;
+        unit_signatures_with_hook(view, table, face, notation, &mut hook)
+    }
+}
+
+/// Print one item's signature from an uncommitted [`CandidateZi`] (used by
+/// `notation.rs` fresh-variable admission probes).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn candidate_item_signature_with_hook(
+    view: StoreView<'_, Xing>,
+    table: &SkinSideTable,
+    candidate: &CandidateZi<Xing>,
+    unit: &UnitNames,
+    item_idx: usize,
+    base_lex: &Lexicon,
+    notation: &Notation,
+    omit_check: &mut OmitCheck<'_>,
+) -> Result<ClassicalSig, ClassicalError> {
+    let uerr = |msg: &str| ClassicalError { code: "E-CLS-NODE", pos: 0, msg: String::from(msg) };
+    if unit.items.len() != candidate.items().len() {
+        return Err(uerr("the side table and the candidate disagree on the item count"));
+    }
+    let meta = candidate.items().get(item_idx).ok_or_else(|| uerr("candidate item index out of range"))?;
+    let names = unit.items.get(item_idx).ok_or_else(|| uerr("candidate item name missing"))?;
+    let nodes = decode(candidate.nodes(), candidate.imports(), None).map_err(split)?;
+    let mut cp = Cp {
+        table,
+        unit,
+        lex: base_lex.clone().with_notation(notation),
+        notation: Notation::new(),
+        omit_check,
+        sem: Sem::new(view),
+        ctx: Vec::new(),
+        scope: Vec::new(),
+        univs: Vec::new(),
+        self_ind: None,
+        steps: 0,
+        naming: Vec::new(),
+    };
+    cp.notation = cp.lex.notation().clone();
+    for (i, m) in candidate.items().iter().enumerate() {
+        let node = |l: daoli_wen_ti::Local| nodes.0.get(l.0 as usize);
+        let univ = m.univ_params as usize;
+        let sig = match node(m.sig).map(|n| n.term()) {
+            Some(Ok(t)) => t.clone(),
+            _ => return Err(uerr("an item's signature is not a term")),
+        };
+        let opaque = Rc::new(ItemSem { univ, sig: sig.clone(), body: SemBody::Opaque });
+        cp.sem.locals.push(opaque);
+        if let Body::Shown(l) = m.body {
+            let body = match node(l) {
+                Some(DNode::T(t)) => Some(SemBody::Def(t.clone())),
+                Some(DNode::Ind(ind)) => {
+                    cp.sem.ind_sem(GRef::Local(i as u16), univ, ind).ok().map(|s| SemBody::Ind(Rc::new(s)))
+                }
+                None => None,
+            };
+            if let Some(body) = body {
+                cp.sem.locals[i] = Rc::new(ItemSem { univ, sig, body });
+            }
+        }
+    }
+    let (kind, ws) = cp.item(item_idx, meta, &nodes, names).map_err(split)?;
+    let text = layout(&ws);
+    let tokens: Vec<Tok> = ws
+        .into_iter()
+        .filter_map(|w| match w {
+            W::T(t) => Some(t),
+            W::Br => None,
+        })
+        .collect();
+    let again: Vec<Tok> = lex(&text, &cp.lex)?.into_iter().map(|t| t.tok).collect();
+    if again != tokens {
+        return Err(ClassicalError {
+            code: "E-CLS-COLLISION",
+            pos: 0,
+            msg: String::from("the words of the text do not lex back as they were written"),
+        });
+    }
+    Ok(ClassicalSig { name: names.name.zh.clone(), kind, text, tokens, naming: cp.naming.clone() })
+}
+
+/// As [`unit_signatures_with`], with a custom Wave-2 completion hook
+/// (`complete.rs` plugs its recoverability checks here).
+pub(crate) fn unit_signatures_with_hook(
+    view: StoreView<'_, Xing>,
+    table: &SkinSideTable,
+    face: FaceId,
+    notation: &Notation,
+    omit_check: &mut OmitCheck<'_>,
 ) -> Result<Vec<Result<ClassicalSig, ClassicalError>>, ClassicalError> {
     let uerr = |msg: &str| ClassicalError { code: "E-CLS-NODE", pos: 0, msg: String::from(msg) };
     let zi = view.get(face).ok_or_else(|| uerr("the face is not in the store"))?;
@@ -1057,6 +1937,8 @@ pub fn unit_signatures_with(
         table,
         unit,
         lex: Lexicon::new(),
+        notation: Notation::new(),
+        omit_check,
         sem: Sem::new(view),
         ctx: Vec::new(),
         scope: Vec::new(),
@@ -1093,6 +1975,7 @@ pub fn unit_signatures_with(
     for (i, (meta, names)) in zi.items().iter().zip(&unit.items).enumerate() {
         cp.steps = 0;
         cp.lex = Lexicon::visible(view, table, face, i).with_notation(notation);
+        cp.notation = cp.lex.notation().clone();
         let r = cp.item(i, meta, &nodes, names).map_err(split).and_then(|(kind, ws)| {
             let text = layout(&ws);
             let tokens: Vec<Tok> = ws
@@ -1133,12 +2016,29 @@ pub fn signature_with(
     name: &str,
     notation: &Notation,
 ) -> Result<ClassicalSig, ClassicalError> {
+    if notation.is_empty() {
+        let mut hook = default_omit_check;
+        signature_with_hook(view, table, name, notation, &mut hook)
+    } else {
+        let mut hook = super::complete::complete_omit_check;
+        signature_with_hook(view, table, name, notation, &mut hook)
+    }
+}
+
+/// As [`signature_with`], with a custom Wave-2 completion hook.
+pub(crate) fn signature_with_hook(
+    view: StoreView<'_, Xing>,
+    table: &SkinSideTable,
+    name: &str,
+    notation: &Notation,
+    omit_check: &mut OmitCheck<'_>,
+) -> Result<ClassicalSig, ClassicalError> {
     let (face, item) = table.item_by_name(name).ok_or_else(|| ClassicalError {
         code: "E-CLS-NAME",
         pos: 0,
         msg: format!("`{}` names no item", name),
     })?;
-    let mut all = unit_signatures_with(view, table, face, notation)?;
+    let mut all = unit_signatures_with_hook(view, table, face, notation, omit_check)?;
     if (item.0 as usize) < all.len() {
         all.swap_remove(item.0 as usize)
     } else {
