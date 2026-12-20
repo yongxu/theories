@@ -339,7 +339,41 @@ def format_nanoda_status(
     else:
         axioms_txt = "公理项见原始回执"
     checked = rec.get("checked_count") or rec.get("declarations_checked")
+    if type(checked) is not int and isinstance(rec.get("receipt"), dict):
+        rc_checked = rec["receipt"].get("checked_declarations_count")
+        if type(rc_checked) is int:
+            checked = rc_checked
     checked_txt = f"，已检声明 {checked} 条" if type(checked) is int else ""
+    inj_eq_decls = rec.get("inj_eq_declarations")
+    propext_entry = rec.get("full_module_propext_receipt")
+    strict_non_inj_entry = rec.get("non_inj_eq_zero_axiom_receipt")
+    if (
+        isinstance(inj_eq_decls, list)
+        and len(inj_eq_decls) > 0
+        and isinstance(propext_entry, dict)
+        and isinstance(propext_entry.get("receipt"), dict)
+    ):
+        propext_rc = propext_entry["receipt"]
+        full_checked = propext_rc.get("checked_declarations_count")
+        full_decls = propext_rc.get("declarations")
+        perm_list = propext_rc.get("permitted_axioms")
+        perm_txt = (
+            f"perm={perm_list!r}" if isinstance(perm_list, list) else "perm=['propext']"
+        )
+        full_part = f"带 `{perm_txt}` 整模块通过（已检声明 {full_checked} 条）" if type(full_checked) is int else f"带 `{perm_txt}` 整模块通过"
+        non_inj_part = ""
+        if isinstance(strict_non_inj_entry, dict) and isinstance(strict_non_inj_entry.get("receipt"), dict):
+            ni_rc = strict_non_inj_entry["receipt"]
+            ni_checked = ni_rc.get("checked_declarations_count")
+            ni_decls = ni_rc.get("declarations")
+            if isinstance(ni_decls, list) and isinstance(full_decls, list) and type(ni_checked) is int:
+                non_inj_part = f"，非 `*.injEq` 声明（`{len(ni_decls)}/{len(full_decls)}`）在 `perm=[]` 下通过（已检声明 {ni_checked} 条，0 公理）"
+            elif type(ni_checked) is int:
+                non_inj_part = f"，非 `*.injEq` 声明在 `perm=[]` 下通过（已检声明 {ni_checked} 条，0 公理）"
+        return (
+            status,
+            f"证明对象回执：严格整模块 `perm=[]` 未通过（仅因 Lean 自动生成的 {len(inj_eq_decls)} 条 `*.injEq` 引理依赖 `propext`）；{full_part}{non_inj_part}（模块 `{mod}`；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。",
+        )
     if status in ("DUAL_KERNEL_VERIFIED", "PASS", "VERIFIED", "OK"):
         return (
             status,

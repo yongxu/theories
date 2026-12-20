@@ -6,7 +6,7 @@
 - **Ledger status:** [`pilot_runs_ledger.jsonl`](pilot_runs_ledger.jsonl) is strictly **`0` bytes** (`0` real human runs recorded; never fabricate runs).
 - **Deterministic shuffle seed:** `wen-mirror-pilot-v1-2026-12-20` (SHA-256 sort key over `f"{seed}::{item_id}"`).
 - **Blind sheet:** [`PILOT-SHEET.zh.md`](PILOT-SHEET.zh.md) — **Do NOT read this `README.md`, [`PILOT-KEY.json`](PILOT-KEY.json), or [`pilot_spec.json`](pilot_spec.json) before completing the blind sheet.**
-- **Live pack status (strict mode, zero placeholders):** Regenerated via `build_pilot_pack.py --classical-dump ... --nanoda-receipts empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json` from live Rust `daoli-wen-skin` S1–S3 output (1,097/1,097 round-trip, `TRUNK_NOTATION` 192 admitted rows) and live `nanoda_bin` receipts (`PILOT-SHEET.zh.md` SHA-256 `da010c755c223a2e7764f9620fecda5c36774b45778503025a95eb4a4e16388c`, `PILOT-KEY.json` SHA-256 `14e3d8758c5686b7331c648c96a5267ac2912009a9507baf295a1c0b3a38a644`, `0` placeholders, `0` spoilers).
+- **Live pack status (strict mode, zero placeholders):** Regenerated via `build_pilot_pack.py --classical-dump ... --nanoda-receipts empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json` from live Rust `daoli-wen-skin` S1–S3 output (1,097/1,097 round-trip, `TRUNK_NOTATION` 192 admitted rows) and live `nanoda_bin` receipts (`PILOT-SHEET.zh.md` SHA-256 `6853c15744d29cd8982c85f3560cde00d25de3f4a35ea01bc2b068e64a300646`, `PILOT-KEY.json` SHA-256 `dcfcc4a2d21c050c04c62cd36ec5bda472a6562f5ded8e7e798be6bea3755d44`, `0` placeholders, `0` spoilers).
 
 ## Balanced 8-Item Panel (2/2/2/2 Arm × Label)
 

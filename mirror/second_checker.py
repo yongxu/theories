@@ -1392,7 +1392,7 @@ def verify_statement_review_receipt(
 ) -> tuple[bool, str, str, StatementReviewReceipt | None]:
     """Validate a StatementReviewReceipt strictly fail-closed."""
     if isinstance(review, StatementReviewReceipt):
-        raw: dict[str, Any] = asdict(review)
+        raw: dict[str, Any] = review.to_dict()
     elif isinstance(review, dict):
         raw = dict(review)
     else:
@@ -1452,17 +1452,15 @@ def verify_statement_review_receipt(
     if target_decl_raw is not None and not isinstance(target_decl_raw, str):
         return (False, "INVALID_TARGET_DECLARATION", "target_declaration must be a string.", None)
     target_decl = (target_decl_raw or "").strip()
-    if (
-        expected_target_declaration is not None
-        and target_decl
-        and target_decl != expected_target_declaration.strip()
-    ):
-        return (
-            False,
-            "REVIEW_TARGET_MISMATCH",
-            f"Review targets {target_decl!r}, expected {expected_target_declaration!r}.",
-            None,
-        )
+    if expected_target_declaration is not None:
+        exp_decl = expected_target_declaration.strip()
+        if not target_decl or target_decl != exp_decl:
+            return (
+                False,
+                "REVIEW_TARGET_MISMATCH",
+                f"Review targets {target_decl!r}, expected {expected_target_declaration!r}.",
+                None,
+            )
 
     claim_sha_raw = raw.get("claim_sha256")
     if claim_sha_raw is not None and not isinstance(claim_sha_raw, str):
@@ -1507,16 +1505,22 @@ def verify_statement_review_receipt(
         "reviewed_at_utc": reviewed_at,
     }
     expected_digest = compute_statement_review_digest(normalized_dict)
-    if rec_digest:
-        if not _is_sha256_hex(rec_digest):
-            return (False, "INVALID_REVIEW_DIGEST", "review_digest_sha256 must be 64-char lowercase hex.", None)
-        if rec_digest != expected_digest:
-            return (
-                False,
-                "REVIEW_DIGEST_TAMPERED",
-                "StatementReviewReceipt canonical digest mismatch (payload was modified).",
-                None,
-            )
+    if not rec_digest:
+        return (
+            False,
+            "MISSING_REVIEW_DIGEST",
+            "StatementReviewReceipt requires a 64-char lowercase hex review_digest_sha256.",
+            None,
+        )
+    if not _is_sha256_hex(rec_digest):
+        return (False, "INVALID_REVIEW_DIGEST", "review_digest_sha256 must be 64-char lowercase hex.", None)
+    if rec_digest != expected_digest:
+        return (
+            False,
+            "REVIEW_DIGEST_TAMPERED",
+            "StatementReviewReceipt canonical digest mismatch (payload was modified).",
+            None,
+        )
 
     normalized = StatementReviewReceipt(
         formal_statement_sha256=stmt_sha,

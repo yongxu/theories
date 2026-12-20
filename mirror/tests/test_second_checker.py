@@ -522,6 +522,8 @@ class SecondCheckerTests(unittest.TestCase):
             ("self_reviewer", {**valid_review.to_dict(), "reviewer": "self"}),
             ("bad_verdict", {**valid_review.to_dict(), "verdict": "PROBABLY_OK"}),
             ("tampered_digest", {**valid_review.to_dict(), "verdict": "OVERCLAIM"}),
+            ("empty_digest", {**valid_review.to_dict(), "review_digest_sha256": ""}),
+            ("missing_digest", {k: v for k, v in valid_review.to_dict().items() if k != "review_digest_sha256"}),
         ]
         for label, bad_payload in bad_cases:
             res = second_checker.audit_claim_with_typed_receipt(
@@ -532,6 +534,35 @@ class SecondCheckerTests(unittest.TestCase):
             )
             self.assertEqual(res.overall_status, "OBSTRUCTED", label)
             self.assertFalse(res.statement_fidelity_checked, label)
+
+        # Empty/missing digest specifically returns MISSING_REVIEW_DIGEST
+        for empty_payload in (
+            {**valid_review.to_dict(), "review_digest_sha256": ""},
+            {k: v for k, v in valid_review.to_dict().items() if k != "review_digest_sha256"},
+        ):
+            ok_d, err_d, _, norm_d = second_checker.verify_statement_review_receipt(empty_payload)
+            self.assertFalse(ok_d)
+            self.assertEqual(err_d, "MISSING_REVIEW_DIGEST")
+            self.assertIsNone(norm_d)
+
+        # Empty or mismatched target_declaration fails closed when expected_target_declaration is supplied
+        for bad_target in ("", "Dao.Other.wrongDecl"):
+            empty_target_review = second_checker.StatementReviewReceipt(
+                formal_statement_sha256=valid_sha,
+                medium="independent_readonly_review",
+                reviewer="reviewer-alice",
+                verdict="MATCH",
+                target_declaration=bad_target,
+                reviewed_at_utc="2026-12-20T00:00:00Z",
+            )
+            ok_t, err_t, _, norm_t = second_checker.verify_statement_review_receipt(
+                empty_target_review,
+                expected_statement_sha256=valid_sha,
+                expected_target_declaration="Dao.Alignment.TimelyObservation.commonActionEliminatesProbeNeed",
+            )
+            self.assertFalse(ok_t, bad_target)
+            self.assertEqual(err_t, "REVIEW_TARGET_MISMATCH", bad_target)
+            self.assertIsNone(norm_t, bad_target)
 
         # Wrong expected_statement_sha256 fails closed
         mismatch_res = second_checker.audit_claim_with_typed_receipt(

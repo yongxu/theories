@@ -13,7 +13,7 @@
 - **宣称正文（中文）**：微子复合涌现宏子表明：每当微观单元跨层级组合为宏观单元时，四条不可约支柱必定涌现。
 - **宣称原文对照**：Whenever micro-Zi units compose into a macro-Zi across strata, the four irreducible pillars necessarily emerge.
 - **声明范围**：声明范围限定在耦合单元网/子复合构造（0 公理；不涉及真实物理系统的经验验证）。
-- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.ScaleUnit`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.ScaleUnit`，公理项见原始回执，已检声明 1153 条；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（文言呈现）
 
@@ -31,7 +31,7 @@
 - **宣称正文（中文）**：给定守卫 G、转移关系 R 与读数映射 q：任意包含于 G、在 R 下闭合且在 q 的同读数纤维下闭合的谓词 C，均包含于联合核之中。
 - **宣称原文对照**：Given a guard G, step relation R, and reading map q, every predicate C contained in G, closed under R, and closed under equal-reading fibres of q lies inside the joint kernel.
 - **声明范围**：限定于抽象离散转移系统（0 公理；不涉及策略综合，也不主张具体系统满足任何提升条件）。
-- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.JointKernel`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.JointKernel`，公理项见原始回执，已检声明 385 条；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（文言呈现）
 
@@ -53,7 +53,7 @@
 - **宣称正文（中文）**：若每个获准放行的状态都至少存在一个获准的候选后继，则起始状态被放行，当且仅当从该状态出发沿门控步可达的每个状态都守住审计条件且仍能继续走一步。
 - **宣称原文对照**：Dao.Alignment.GatedRuntime verifies that if every admitted state has at least one approved candidate successor, every reachable state of the gated process preserves the audit guard and can step.
 - **声明范围**：限定于抽象后继门控候选转移系统（0 公理；不主张单后继过滤能阻止非确定动作下的不良旁支）。
-- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Alignment.GatedRuntime`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Alignment.GatedRuntime`，公理项见原始回执，已检声明 701 条；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（Lean 4 签名）
 
@@ -73,7 +73,7 @@ theorem gatedRuntimePassIffLiveKernel
 - **宣称正文（中文）**：在共同状态空间上，扩展后包含新旧操作任意交错的等价关系恰等于旧等价关系，当且仅当：在每对旧等价状态上，新问题当前答案一致，且每一步新操作均保持旧等价。
 - **宣称原文对照**：Dao.Core.Continuation.extensionIff reduces arbitrary interleavings of old and new operations on a common state space to a check on each new operation at every old-equivalent pair (and agreement of new questions on old-equivalent pairs).
 - **声明范围**：限定于共同状态空间（含新操作可达状态）上的同步有限测试语言（0 公理）。
-- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Continuation`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Continuation`，公理项见原始回执，已检声明 96 条；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（Lean 4 签名）
 
@@ -131,7 +131,7 @@ theorem self_preservation_strictly_dominates_shutdown {α : Type}
 - **宣称正文（中文）**：若存在两个状态 u1、u2 在关系 Agree 下不可区分（Agree u1 u2），而在性质 PropU 上取相反值（PropU u1 且非 PropU u2），则任意在 Agree 下闭合的证书 cert 不能同时对 PropU 既可靠又完备：可靠性推出非 cert u1，完备性推出 cert u2，二者不能并存。
 - **宣称原文对照**：Whenever two states u1, u2 agree under Agree while splitting PropU (PropU u1 and ¬ PropU u2), any Agree-closed certificate cert cannot be both sound and complete for PropU (soundness implies ¬ cert u1, completeness implies cert u2, and not both).
 - **声明范围**：限定于显式给定分裂对 (u1, u2) 与闭合证书 cert 的一般引理（0 公理）；在下游桥接中仅作用于冻结的下一词元分布谓词，不覆盖现实下游危害。
-- **证明对象回执：状态 `FAILED_OR_UNVERIFIED`（模块 `Dao.Alignment.TR2SplitBridge`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：严格整模块 `perm=[]` 未通过（仅因 Lean 自动生成的 4 条 `*.injEq` 引理依赖 `propext`）；带 `perm=['propext']` 整模块通过（已检声明 467 条），非 `*.injEq` 声明（`101/105`）在 `perm=[]` 下通过（已检声明 459 条，0 公理）（模块 `Dao.Alignment.TR2SplitBridge`；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（文言呈现）
 
@@ -154,7 +154,7 @@ theorem self_preservation_strictly_dominates_shutdown {α : Type}
 - **宣称正文（中文）**：若两个微观状态在全部可观测谓词上一致却在未耦合存续属性上分裂，则任意有限前缀监视器永不能签发无穷视界安全证明。
 - **宣称原文对照**：When two micro-states agree on every observable predicate yet split on an uncoupled survival property, no finite-prefix monitor can certify infinite-horizon safety.
 - **声明范围**：通用纯逻辑引理（0 公理），适用于前缀函数 prefixOf 与布尔拒斥器 refutes。
-- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Boundaries`，公理项见原始回执；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
+- **证明对象回执：双核验证状态 `DUAL_KERNEL_VERIFIED`（模块 `Dao.Core.Boundaries`，公理项见原始回执，已检声明 96 条；注意：第二内核仅检验证明对象完整性，不检验自然语言陈述与形式签名是否相符）。**
 
 ### 形式陈述（文言呈现）
 
