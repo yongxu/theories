@@ -255,10 +255,44 @@ function runProofBodyDeletionChecks(html, kangxiSpec) {
   console.log('PASS proof-body deletion: no kernel-checked state, no green verdict badge, engine verdict not 定');
 }
 
+function checkSourceBinding(doc, ctrl) {
+  // An edited clause, definition or proof must not borrow an earlier positive.
+  for (const {source, corpusFile} of Object.values(WEN4_PRESETS)) {
+    if (!corpusFile) continue;
+    assert.equal(source, readFileSync(path.join(WEN_DIR, corpusFile), 'utf8').trimEnd());
+  }
+  const original = WEN4_PRESETS.c19.source;
+  const input = doc.getElementById('w4-source');
+  const rewrite = source => {
+    input.value = source;
+    input.dispatch('input');
+    return ctrl.state.sessionResult;
+  };
+  const expectUnverified = (source, reason) => {
+    assert.notEqual(source, original);
+    const result = rewrite(source);
+    const claims = result.source_analysis.theorem_fidelity;
+    assert.ok(claims.some(c => c.disposition === reason));
+    assert.ok(claims.every(c => c.disposition !== 'checks_the_written_sentence'));
+    assert.ok(!result.overall_verdict.startsWith('定'));
+    assert.ok(!doc.collectText(doc.getElementById('w4-kernel-v2-panel')).includes('经核检查（本页未核）'));
+  };
+  ctrl.loadPreset('c19');
+  const edited = original.replace('同六乘甲幂二', '同七乘甲幂二');
+  expectUnverified(edited, 'changed_statement');
+  expectUnverified(original.replace('谓甲幂二益一', '谓甲幂二益二'), 'changed_context');
+  expectUnverified(original.replace('由对偶初阶与交换半环归约', '凭猜测'), 'changed_context');
+  expectUnverified(edited + '\n' + original, 'changed_statement');
+  assert.equal(ctrl.state.sessionResult.source_analysis.theorem_fidelity.length, 8);
+  const restored = rewrite(original);
+  assert.ok(restored.source_analysis.theorem_fidelity.every(c => c.disposition === 'checks_the_written_sentence'));
+}
+
 function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   const doc = createMockDocumentFromHtml(html);
   const ctrl = createWen4WorkbenchController({ doc, kangxiSpec, fidelityLedger });
   ctrl.bindEvents();
+  checkSourceBinding(doc, ctrl);
 
   // Exact BigRat zero-float sanity
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
@@ -369,6 +403,98 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   assert.ok(leanOut18.includes('E-EXPORT-HOST-AXIOMS'));
   assert.ok(leanOut18.includes(CHECKED_EXPORT_PATH), 'Lean pane must point to the command-line checked export');
   assert.ok(!/theorem\s|True\.intro|:=/.test(leanOut18), 'Lean pane must not show any exported theorem');
+
+  // Edit only 验于. Neither the old bridge name nor a previous export note may pick the anchor.
+  const original = WEN4_PRESETS.c18.source;
+  const editBridge = (source) => {
+    const editor = doc.getElementById('w4-source');
+    editor.value = source;
+    editor.dispatch('input');
+    assert.equal(doc.getElementById('w4-lean-out').textContent, '');
+    const result = ctrl.state.sessionResult;
+    assert.equal(result.kernel_check.kernel_checked, false);
+    doc.getElementById('w4-export-lean-btn').dispatch('click');
+    return {
+      result, sa: result.source_analysis,
+      panel: doc.collectText(doc.getElementById('w4-guitu-panel')),
+      note: doc.getElementById('w4-lean-out').textContent,
+    };
+  };
+  for (const [stub, theorem] of [
+    ['对数夹逼', 'Dao.Analysis.Probability.RationalInterval.ratLogPtSound'],
+    ['多布鲁欣收缩', 'Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction'],
+  ]) {
+    const { sa, panel, note } = editBridge(original.replace('验于平滑下降', `验于${stub}`));
+    assert.equal(sa.guitu_bridges[0].host_theorem, theorem);
+    assert.deepEqual(sa.guitu_bridges[0].mentioned_by, ['平滑下降单步收敛']);
+    assert.ok(panel.includes('作者声明') && panel.includes('可能提及') && panel.includes('未核验实际证明依赖'));
+    assert.ok(panel.includes(theorem) && note.includes(theorem));
+    assert.doesNotMatch(panel + note, /smoothStepDescent/);
+  }
+  for (const field of [
+    '，验于假区间', '，验于平滑下降伪', '', '，验于', '，验于假区间，验于平滑下降',
+    '，记「甲，验于平滑下降，乙」', '，记「甲，『乙，验于平滑下降，丙』」', '，验于平滑下降；验于超步发散',
+  ]) {
+    const { result, sa, panel, note } = editBridge(original.replace('，验于平滑下降', field));
+    assert.equal(result.error_code, 'E-GUITU-UNANCHORED', field);
+    assert.ok(!result.overall_verdict.startsWith('定'));
+    assert.equal(sa.pure_s1_walls, false);
+    assert.equal(sa.uses_host_analysis, false);
+    assert.equal(sa.host_analysis_block, null);
+    assert.deepEqual(sa.guitu_bridges, []);
+    assert.ok(panel.includes(result.error_code) && note.includes(result.error_code));
+    assert.doesNotMatch(panel + note, /smoothStepDescent|ratExpPtSound|E-EXPORT-HOST-AXIOMS/);
+  }
+  const declaration = original.split('\n')[0];
+  const withNote = editBridge(original.replace('验于平滑下降', '记「甲，验于超步发散，乙」，验于平滑下降'));
+  assert.deepEqual(withNote.sa.guitu_bridges.map(b => b.stub), ['平滑下降']);
+  const joined = editBridge(original.replace('。\n立律曰', '；立律曰'));
+  assert.deepEqual(joined.sa.guitu_bridges.map(b => b.stub), ['平滑下降']);
+  const unrelated = '立律曰平滑下降桥旁记：凡甲属自然数，甲同甲。证：由平滑下降桥。毕。';
+  for (const source of [declaration, declaration + unrelated, original.slice(declaration.length) + declaration]) {
+    const { sa, panel, note } = editBridge(source);
+    assert.equal(sa.guitu_declarations.length, 1);
+    assert.equal(sa.uses_host_analysis, false);
+    assert.match(panel, /仅声明/);
+    assert.doesNotMatch(note, /smoothStepDescent|E-EXPORT-HOST-AXIOMS/);
+  }
+  const quoted = evaluateDeterministicWen4(`辞曰「示例；${original}」`).source_analysis;
+  assert.deepEqual(quoted.guitu_declarations, []);
+  const afterComment = editBridge('辞曰「旁记」' + original.replace('验于平滑下降', '验于假区间'));
+  assert.equal(afterComment.sa.guitu_error, 'E-GUITU-UNANCHORED');
+  for (const source of [
+    '立律曰甲：甲同甲。证：先证乙：甲同甲小毕；' + declaration + '毕。',
+    '立运曰试，入甲属自然数：' + declaration + '返甲。乃止。',
+  ]) assert.deepEqual(evaluateDeterministicWen4(source).source_analysis.guitu_declarations, []);
+  const renamed = editBridge(original.replace('立律曰平滑下降单步收敛', '立律曰另题'));
+  assert.equal(renamed.sa.theorem_fidelity[0].disposition, 'not_in_ledger');
+  assert.ok(!renamed.result.overall_verdict.startsWith('定'));
+  const explicitlySecond = declaration + original.replaceAll('平滑下降桥', '另桥').replace('验于平滑下降', '验于超步发散');
+  const named = editBridge(explicitlySecond);
+  assert.deepEqual(named.sa.guitu_bridges.map(b => b.stub), ['超步发散']);
+  assert.doesNotMatch(named.note, /smoothStepDescent/);
+  assert.equal(editBridge(explicitlySecond.replace('依另桥', '依另桥、平滑下降桥')).sa.guitu_error, 'E-GUITU-UNANCHORED');
+  assert.equal(editBridge(original.replace('依平滑下降桥', '依未声明桥')).sa.guitu_error, 'E-GUITU-UNANCHORED');
+  assert.equal(editBridge(original.replace('依平滑下降桥', '谓「甲，依平滑下降桥」')).sa.uses_host_analysis, false);
+  const conflict = editBridge(declaration + original.replace('验于平滑下降', '验于对数夹逼'));
+  assert.equal(conflict.result.error_code, 'E-GUITU-UNANCHORED');
+  assert.deepEqual(conflict.sa.guitu_bridges, []);
+  const alias = editBridge(declaration + original.replace('验于平滑下降', '验于分析桩'));
+  assert.equal(alias.sa.guitu_error, null);
+  const twoBridges = declaration.replace('平滑下降桥', '另桥').replace('验于平滑下降', '验于超步发散')
+    + original.replace('，验于', '，\n验于').replace('：依', '：\n依');
+  const two = editBridge(twoBridges);
+  assert.equal(two.sa.guitu_declarations.length, 2);
+  assert.deepEqual(two.sa.guitu_bridges.map((b) => b.stub), ['平滑下降']);
+  assert.doesNotMatch(two.note, /overshootInstabilityWall/);
+  const mixed = readFileSync(path.join(WEN_DIR, 'wen4-li/文理混并.wen4'), 'utf8');
+  const ville = evaluateDeterministicWen4(mixed).source_analysis;
+  assert.ok(ville.theorem_names.length > 0);
+  assert.equal(ville.guitu_declarations[0].host_theorem,
+    'Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound');
+  assert.equal(ville.uses_host_analysis, false);
+  assert.equal(ville.host_analysis_block, null);
+  assert.deepEqual(editBridge(original).sa.guitu_bridges, c18Res.source_analysis.guitu_bridges);
 
   // Verify Turing step axis & fuel exhaustion on `更相减损运` (c08)
   doc.getElementById('w4-preset-c08').dispatch('click');
@@ -967,6 +1093,10 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   assert.equal(res.engine_mode, 'LIVE_SEED_WASM');
   // The adapter claiming '实时核验' in its verdict must not turn into a kernel-checked state.
   assertHonestKernelState(doc, res, 'c01 (mock op 10)');
+  doc.getElementById('w4-source').value = WEN4_PRESETS.c18.source.replace('验于平滑下降', '验于假区间');
+  doc.getElementById('w4-source').dispatch('input');
+  assert.equal(ctrl.state.sessionResult.error_code, 'E-GUITU-UNANCHORED');
+  assert.ok(!ctrl.state.sessionResult.overall_verdict.startsWith('定'), 'op 10 cannot resolve a missing 归图 anchor');
   assert.equal(doc.getElementById('w4-tamper-cert-btn'), null, 'Fixed-result tamper button must be gone');
   console.log('PASS [5/6] WASM Op 10 dual-mode client adapter; kernel state stays not-checked');
 

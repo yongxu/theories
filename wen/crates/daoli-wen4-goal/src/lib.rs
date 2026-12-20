@@ -11,6 +11,7 @@
 //! - Exports shared 30-line stateless `pub mod universe_head` (`E-WALL4-STRATA` on `v >= n`).
 //! - Emits native `"DGOAL\x02"` `GoalFrameV2` frames directly verifiable against `"DCERT\x02"` bundles
 //!   via `daoli_kernel_v2::verify_dcert_v2` / `verify_dcert_v2_against_goal`.
+//!   For a 归图 template, use [`verify_guitu_anchor`] to bind the opaque constants to their host.
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -113,6 +114,52 @@ pub fn decode_wen4_module_with_resolver(
     resolver: &dyn ModuleResolver,
 ) -> Result<Wen4GoalReport, Wen4GoalError> {
     compiler::GoalCompiler::new()?.compile_source_with_resolver(source, resolver)
+}
+
+/// Replay the historical 归图 template against its source declarations. DGOAL alone
+/// carries an opaque proposition id, which can stay identical when 验于 changes.
+/// This checks the anchor and its witness. The written sentence remains unformalised.
+pub fn verify_guitu_anchor(
+    source: &str,
+    resolver: &dyn ModuleResolver,
+    name: &str,
+    cert: &[u8],
+    budget: &mut daoli_kernel_v2::KernelBudget,
+) -> Result<daoli_kernel_v2::VerifiedCertV2, Wen4GoalError> {
+    use daoli_kernel_v2::{dcert::verify_dcert_v2_against_goal_with, DeclKindV2, Term};
+
+    let (report, bindings) = compiler::GoalCompiler::new()?.compile_for_replay(source, resolver)?;
+    let mut goals = report.all_goal_frames.iter().filter(|(n, _)| n == name);
+    let mismatch = |why| Wen4GoalError::new("E-CERT-ROOT-MISMATCH", why);
+    let (Some((_, goal)), None) = (goals.next(), goals.next()) else {
+        return Err(mismatch("missing or ambiguous theorem name"));
+    };
+    let Term::Const(prop, _) = &goal.expected_ty else {
+        return Err(mismatch("not a 归图 proposition"));
+    };
+    verify_dcert_v2_against_goal_with(cert, goal, budget, |env, _| {
+        let root = env
+            .get(goal.root_id)
+            .ok_or_else(|| mismatch("missing theorem"))?;
+        let DeclKindV2::Theorem {
+            proof: Term::Const(witness, _),
+        } = &root.kind
+        else {
+            return Err(mismatch("not a direct 归图 witness"));
+        };
+        for id in [*prop, *witness] {
+            let decl = bindings
+                .source_env
+                .get(id)
+                .ok_or_else(|| mismatch("missing 归图 declaration"))?;
+            if !matches!(decl.kind, DeclKindV2::HostAnalysisBridge { .. })
+                || env.get(id) != Some(decl)
+            {
+                return Err(mismatch("归图 anchor differs from source"));
+            }
+        }
+        Ok(())
+    })
 }
 
 /// Encode the root Track A `立律曰` of a Wen 4.0 module into native `"DGOAL\x02"` bytes.

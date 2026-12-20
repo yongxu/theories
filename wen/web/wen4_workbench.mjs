@@ -108,7 +108,7 @@ const CANON_05_OPS = Object.freeze({
   '逼': { sig: 'adaptiveBracketCompare(lhs, rhs)', anchor: 'Dao.Analysis.Probability.RationalInterval.intervalOverlapNotSepWitness', roots: ['ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
   '指': { sig: 'ratExpInterval : RatInterval -> RatInterval', anchor: 'Dao.Analysis.Probability.RationalInterval.ratExpIntervalSound', roots: ['ScaleRoot'], pol: '⊕', rank: 1 },
   '取对': { sig: 'ratLogInterval (0 < lo) -> RatInterval', anchor: 'Dao.Analysis.Probability.RationalInterval.ratLogIntervalSound', roots: ['ScaleRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
-  '归图': { sig: 'HostAnalysisBridge (Dao.Analysis.*)', anchor: 'Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent', roots: ['EnvRoot', 'TaintRoot'], pol: '◇', rank: 1 },
+  '归图': { sig: 'HostAnalysisBridge (Dao.Analysis.*)', anchor: 'Dao.Analysis', roots: ['EnvRoot', 'TaintRoot'], pol: '◇', rank: 1 },
   '所': { sig: 'ImAdj(f : X -> Y) -> I × 临 push', anchor: 'Dao.Core.Kernel.Observation', roots: ['EnvRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
   '者': { sig: 'ComprehendFiber {x // P x} -> I × 临 push', anchor: 'Dao.Core.Modal', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 1 },
   '使': { sig: 'DoEffect(t := v) -> CausalRoot ⊗ WriteFootprint', anchor: 'Dao.Core.Structure.CausalPoset', roots: ['CausalRoot', 'GoalRoot'], pol: '⚡', rank: 1 },
@@ -330,6 +330,7 @@ export const WEN4_PRESETS = Object.freeze({
   c19: {
     id: 'c19',
     title: '复合链式导',
+    corpusFile: 'tests/wen4_corpus/19_general_composite_diff_chain.wen4',
     genre: '体裁五·通用复合微分与混偏导可换',
     source: [
       '立定曰内函，入甲属自然数，谓甲幂二益一。',
@@ -628,7 +629,56 @@ export function scanSyntaxGuards(source) {
   return issues;
 }
 
-function extractStructuralDeclarations(source) {
+// Wen 4 preview only. A known 验于 names an anchor, not a proof of the written sentence.
+const GUITU_ANCHORS = new Map([
+  [['平滑下降', '分析桩', '实分析桥'], 'Dao.Analysis.Dynamics.DescentAndInvariance', 'smoothStepDescent'],
+  [['超步发散'], 'Dao.Analysis.Dynamics.DescentAndInvariance', 'overshootInstabilityWall'],
+  [['多布鲁欣收缩'], 'Dao.Analysis.Dynamics.ContractionAndTracking', 'dobrushinContraction'],
+  [['离散格朗沃尔'], 'Dao.Analysis.Dynamics.ContractionAndTracking', 'discreteGronwallLe'],
+  [['有理指数夹逼', '有理区间夹逼', '有理散度夹逼'], 'Dao.Analysis.Probability.RationalInterval', 'ratExpPtSound'],
+  [['对数夹逼'], 'Dao.Analysis.Probability.RationalInterval', 'ratLogPtSound'],
+  [['全变差界', '概率全变差桥'], 'Dao.Analysis.Probability.Divergences', 'tvDistPushKernelDobrushin'],
+  [['操作范空间桥'], 'Dao.Analysis.Geometry.BaseNorm', 'BaseNormSpace.baseDistTriangle'],
+  [['有理超鞅维尔界定理'], 'Dao.Analysis.Probability.RationalStochastic', 'ratSupermartingaleVilleBound'],
+].flatMap(([stubs, module, theorem]) => stubs.map((stub) => [
+  stub, { host_module: module, host_theorem: `${module}.${theorem}` },
+])));
+
+// A quoted example cannot introduce an anchor, a clause or a second name.
+function splitUnquoted(text, marks) {
+  const clauses = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '「' || ch === '『') depth++;
+    if (ch === '」' || ch === '』') depth = Math.max(0, depth - 1);
+    if (!depth && marks.includes(ch)) {
+      clauses.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  clauses.push(text.slice(start).trim());
+  return clauses;
+}
+
+// Read explicit 依 clauses, never a word which merely occurs in the conclusion.
+function namedBridge(goal, declarations) {
+  if (!declarations.length) return null;
+  const clauses = splitUnquoted(goal.trim().replace(/。$/u, ''), '，；');
+  let selected = null;
+  for (const part of clauses.filter(c => c.startsWith('依'))) {
+    for (const name of splitUnquoted(part.slice(1), '、')) {
+      const ref = declarations.find(b => b.name === name) ?? declarations.find(b => b.stub === name);
+      if (!ref?.host_theorem || (selected && selected.host_theorem !== ref.host_theorem)) {
+        return {error: '请在「依」后点明已声明的桥名，且同一目标只能指向一项宿主定理。'};
+      }
+      selected ??= ref;
+    }
+  }
+  return selected;
+}
+
+function extractStructuralDeclarations(source, syntaxIssues) {
   const env = {
     polyDomains: [], // { name, paramLevel }
     fixedDomains: new Map(), // name -> { name, fields: string[] }
@@ -638,6 +688,8 @@ function extractStructuralDeclarations(source) {
     yuLedgers: new Map(), // yu_name -> { yu_name, source_domain, target_domain, preserved_qi, discarded_lieyun, lax_slack, dim_map, composed_from }
     yuApplications: [], // { target_entity, yu_name, source_entity }
     theorems: new Map(), // name -> { name, goal, citesExec }
+    statements: [], // Preserve occurrences even when a later theorem reuses the name.
+    guituDeclarations: [],
     execDecls: new Map(), // name -> { name, params, promotedToYong }
     stageOpens: [], // { name, text, hasTwist, s2Parked, promotedS1 }
     chronicles: [],
@@ -654,8 +706,10 @@ function extractStructuralDeclarations(source) {
     return c;
   };
 
-  // Split top-level sentences on `。` / `\n` (respecting `「…」`), then expand `;`-separated `立…`/`令…` sub-clauses
-  const rawSentences = [];
+  // Quoted examples (including their semicolons) cannot introduce declarations.
+  // As in the Rust lexers, an unquoted ； starts a new sentence only before a top-level head.
+  const topHead = /^\s*(?:立(?:通域|定域|型|映|境|喻|定|律|运|开维|纪年)曰|归图曰|辞曰|闻曰|愿曰|处上格理)/u;
+  const clauses = [];
   let buf = '';
   let qDepth = 0;
   let startOff = 0;
@@ -663,29 +717,26 @@ function extractStructuralDeclarations(source) {
     const ch = source[i];
     if (ch === '「' || ch === '『') qDepth += 1;
     if (ch === '」' || ch === '』') qDepth = Math.max(0, qDepth - 1);
-    buf += ch;
-    if (qDepth === 0 && (ch === '。' || ch === '\n')) {
-      if (buf.trim()) rawSentences.push({ text: buf, start: startOff, end: i + 1 });
+    const splitArm = ch === '；' && !/^\s*(立型曰|立律曰)/u.test(buf) && topHead.test(source.slice(i + 1));
+    const splitLine = ch === '\n' && !/^\s*(归图曰|立律曰)/u.test(buf);
+    if (!splitArm || qDepth > 0) buf += ch;
+    const closeNote = (ch === '」' || ch === '』') && /^\s*辞曰/u.test(buf);
+    if (qDepth === 0 && (ch === '。' || splitLine || splitArm || closeNote)) {
+      if (buf.trim()) clauses.push({ text: buf, start: startOff });
       buf = '';
       startOff = i + 1;
     }
   }
-  if (buf.trim()) rawSentences.push({ text: buf, start: startOff, end: source.length });
+  if (buf.trim()) clauses.push({ text: buf, start: startOff });
 
-  const clauses = [];
-  for (const sent of rawSentences) {
-    const st = sent.text.trim();
-    if (st.startsWith('立型曰')) {
-      clauses.push(sent);
-    } else {
-      for (const part of st.split('；')) {
-        if (part.trim()) clauses.push({ text: part.trim(), start: sent.start, end: sent.end });
-      }
-    }
-  }
-
+  let bodyEnd = null;
   for (const cl of clauses) {
     const t = cl.text.trim();
+    if (bodyEnd || /^证\s*：/u.test(t)) {
+      bodyEnd ??= /(^|[^小])毕。$/u;
+      if (bodyEnd.test(t)) bodyEnd = null;
+      continue;
+    }
     if (t.startsWith('立通域曰')) {
       const name = registerSym(t.slice(4).split(/[，。]/)[0]);
       if (name) env.polyDomains.push({ name, paramLevel: env.polyDomains.length });
@@ -802,14 +853,30 @@ function extractStructuralDeclarations(source) {
         });
       }
     } else if (t.startsWith('立运曰')) {
+      if (!t.endsWith('乃止。')) bodyEnd = /乃止。$/u;
       const header = t.slice(3).split('：')[0];
       const name = registerSym(header.split('，')[0]);
       if (name) env.execDecls.set(name, { name, promotedToYong: false });
+    } else if (t.startsWith('归图曰')) {
+      const [name, ...parts] = splitUnquoted(t.slice(3).replace(/。$/u, ''), '，');
+      const stubs = parts.filter((p) => p.startsWith('验于')).map((p) => p.slice(2).trim());
+      const stub = stubs.join('、');
+      const anchor = name && stubs.length === 1 && GUITU_ANCHORS.get(stub);
+      const prior = env.guituDeclarations.find((b) => b.name === name);
+      const conflict = prior && anchor && prior.host_theorem !== anchor.host_theorem;
+      if (!anchor || conflict) {
+        syntaxIssues.push({
+          offset: cl.start + cl.text.indexOf(t), token: '归图曰', code: 'E-GUITU-UNANCHORED',
+          hint: conflict ? `同名归图「${name}」指向不同宿主定理`
+            : `归图须写桥名和唯一可识别的验于桩。当前为「${name || '缺桥名'}」验于「${stub || '缺桩'}」`,
+        });
+      }
+      env.guituDeclarations.push({ name, stub, ...anchor, mentioned_by: [] });
     } else if (t.startsWith('立律曰')) {
       const rest = t.slice(3);
-      const [namePart, goalRest = ''] = rest.split('：');
+      const [namePart, ...goalParts] = rest.split('：');
       const name = registerSym(namePart);
-      const goal = goalRest.split('。证')[0];
+      const goal = goalParts.join('：');
       if (goal.includes('升格为用')) {
         for (const [en, ed] of env.execDecls.entries()) {
           if (goal.includes(en)) ed.promotedToYong = true;
@@ -821,7 +888,16 @@ function extractStructuralDeclarations(source) {
           citesExec = en;
         }
       }
-      if (name) env.theorems.set(name, { name, goal, citesExec });
+      if (name) {
+        env.theorems.set(name, { name, goal, citesExec });
+        env.statements.push({ name, source: t });
+        // Only already declared bridges can be named in this goal. Titles, commentary
+        // and proof bodies provide no evidence of a HostAnalysisBridge route.
+        const bridge = namedBridge(goal, env.guituDeclarations);
+        if (bridge?.error) syntaxIssues.push({offset: cl.start + cl.text.indexOf(t),
+          token: '立律曰', code: 'E-GUITU-UNANCHORED', hint: bridge.error});
+        else if (bridge) bridge.mentioned_by.push(name);
+      }
     } else if (t.startsWith('立开维曰')) {
       const rest = t.slice(4).replace(/。$/, '');
       const parts = rest.split('，').map((s) => s.trim()).filter(Boolean);
@@ -1371,7 +1447,8 @@ export function evaluateDeterministicWen4(source, options = {}) {
   const runtimeRefines = Array.isArray(options.runtimeRefines) ? options.runtimeRefines : [];
   const turingArgs = options.turingArgs ?? { argA: 48, argB: 18, maxFuel: 32 };
   const syntaxIssues = scanSyntaxGuards(source);
-  const env = extractStructuralDeclarations(source);
+  const env = extractStructuralDeclarations(source, syntaxIssues);
+  const guituError = syntaxIssues.find((issue) => issue.code === 'E-GUITU-UNANCHORED')?.code ?? null;
   const rawTokens = tokenizeWen4Source(source, env);
 
   // Split raw tokens by clause_idx to support clause-aware structural evaluation
@@ -2347,7 +2424,9 @@ export function evaluateDeterministicWen4(source, options = {}) {
   // Compute document-level verdict. No kernel runs in the browser: the result carries
   // the JS/seed analysis (`source_analysis`) and an explicit `kernel_check` that says so.
   let overallVerdict = '定';
-  if (globalErrorCode === 'E-WEN4-PRONOUN-AMBIG') {
+  if (globalErrorCode === 'E-GUITU-UNANCHORED') {
+    overallVerdict = '未（归图未锚定）';
+  } else if (globalErrorCode === 'E-WEN4-PRONOUN-AMBIG') {
     overallVerdict = '缺';
   } else if (globalErrorCode || syntaxIssues.length > 0) {
     overallVerdict = '悖';
@@ -2369,30 +2448,12 @@ export function evaluateDeterministicWen4(source, options = {}) {
   // nothing about whether a sentence is formalised (see annotateStatementFidelity).
   const pureS1Walls = (env.theorems.size > 0 || env.stageOpens.some((s) => s.promotedS1))
     && isPureS1(activeTaint) && !globalErrorCode && syntaxIssues.length === 0;
-  const thmNames = [...env.theorems.keys(), ...env.stageOpens.filter((s) => s.promotedS1).map((s) => s.name)];
-  const guituBridges = [];
-  for (const rawLine of String(source ?? '').split('\n')) {
-    const trimmed = rawLine.trim();
-    if (trimmed.startsWith('归图曰')) {
-      const rest = trimmed.slice(3);
-      let bName = '';
-      let bStub = '';
-      rest.split('，').forEach((part, idx) => {
-        const p = part.trim().replace(/。$/u, '').trim();
-        if (idx === 0) bName = p;
-        else if (p.startsWith('验于')) bStub = p.slice(2).replace(/。$/u, '').trim();
-      });
-      const hostInfo = bStub.includes('指数') || bStub.includes('区间') || bStub.includes('散度')
-        ? { module: 'Dao.Analysis.Probability.RationalInterval', theorem: 'Dao.Analysis.Probability.RationalInterval.ratExpPtSound' }
-        : { module: 'Dao.Analysis.Dynamics.DescentAndInvariance', theorem: 'Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent' };
-      if (bName && bStub) {
-        guituBridges.push({ name: bName, stub: bStub, host_module: hostInfo.module, host_theorem: hostInfo.theorem });
-      }
-    }
-  }
-  const usesHostAnalysis = guituBridges.length > 0 && env.theorems.size > 0 && guituBridges.some(
-    (b) => source.includes(b.name) || source.includes(b.stub),
-  );
+  const statements = [...env.statements, ...env.stageOpens.filter(s => s.promotedS1)
+    .map(s => ({ name: s.name, source: s.text }))];
+  const reference = Object.values(WEN4_PRESETS).find(p => p.corpusFile && p.source === source);
+  const guituBridges = guituError ? [] : env.guituDeclarations.filter((b) => b.mentioned_by.length > 0);
+  // Compatibility flag for possible mentions in source, never a checked dependency cone.
+  const usesHostAnalysis = guituBridges.length > 0;
   const f7Report = evaluateF7CalculusPanel(null, source);
 
   return {
@@ -2429,15 +2490,19 @@ export function evaluateDeterministicWen4(source, options = {}) {
     // Analysis done here, in JS, on the source text: which track the text falls in,
     // which theorems it names, whether 归图 host bridges appear. Not a proof check.
     source_analysis: {
-      semantic_track: hasTuring && env.theorems.size === 0
+      semantic_track: guituError ? '归图未锚定' : hasTuring && env.theorems.size === 0
         ? 'Track B (Turing Exec Eff)'
         : (usesHostAnalysis
-            ? 'Track A (HostAnalysisBridge 归图)'
+            ? 'Track A (立律目标可能提及归图)'
             : (isPureS1(activeTaint) && env.theorems.size > 0 ? 'Track A (Pure 理 [S1])' : 'Track C / Conditional Guarded')),
-      theorem_names: thmNames,
+      theorem_names: statements.map(s => s.name),
+      statements,
+      corpus_file: reference?.corpusFile ?? null,
       pure_s1_walls: pureS1Walls && !usesHostAnalysis,
       uses_host_analysis: usesHostAnalysis,
       host_analysis_block: usesHostAnalysis ? 'E-EXPORT-HOST-AXIOMS' : null,
+      guitu_error: guituError,
+      guitu_declarations: env.guituDeclarations,
       guitu_bridges: guituBridges,
     },
     kernel_check: KERNEL_CHECK_NOT_RUN,
@@ -2804,11 +2869,14 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
 // Statement fidelity (wen/spec/statement_fidelity_ledger.json). The checked path
 // (`cargo test -p daoli-wen4-elab`) reports a theorem whose kernel certificate checks a template
 // or a tautological skeleton as "not yet formalised". This page runs no elaborator, so it reads
-// that verdict from the ledger by theorem name and never shows 定 over it.
+// the historical verdict for the exact statement. A positive additionally
+// needs the full reference source, including the definitions and proof.
 // ---------------------------------------------------------------------------
 
 export const FIDELITY_LABELS = Object.freeze({
-  checks_the_written_sentence: '台账：所写之句经核检查（本页未核）',
+  checks_the_written_sentence: '台账所录原稿的这一句经核检查（本页未核）',
+  changed_statement: '同名异句（本句未经检查）',
+  changed_context: '台账有同句，本稿上下文未经检查',
   not_yet_formalised: '尚未形式化',
   not_in_ledger: '不在台账（未经检查）',
   ledger_not_loaded: '台账未载（未经检查）',
@@ -2821,39 +2889,45 @@ export function indexStatementFidelity(ledger) {
     for (const [key, row] of Object.entries(entry?.theorems ?? {})) {
       const name = key.replace(/#\d+$/u, '');
       if (!byName.has(name)) byName.set(name, []);
-      byName.get(name).push({ file, key, disposition: row.disposition });
+      byName.get(name).push({ file, key, source: row.source, disposition: row.disposition });
     }
   }
   return byName;
 }
 
 /**
- * Attach, per theorem name of the source analysis, the ledger's disposition. A name the ledger
- * lists as not_yet_formalised anywhere reads 尚未形式化 (conservative: the page cannot tell
- * which file the text came from). If any theorem of the source is not yet formalised, an
- * engine verdict 定 is replaced: the engine's own word stays in `engine_verdict`.
+ * Names locate candidates. Only an exact clause can inherit a ledger entry.
+ * A spelling match alone cannot bind the definitions in a different file.
  */
 export function annotateStatementFidelity(res, ledger) {
   const sa = res?.source_analysis;
   if (!sa) return res;
   const index = ledger ? indexStatementFidelity(ledger) : null;
-  const theoremFidelity = sa.theorem_names.map((name) => {
+  const theoremFidelity = sa.theorem_names.map((name, i) => {
     let disposition = 'ledger_not_loaded';
     if (index) {
       const rows = index.get(name) ?? [];
+      const clause = sa.statements?.[i]?.source;
+      const matches = rows.filter(r => typeof clause === 'string' && r.source === clause);
       if (rows.length === 0) disposition = 'not_in_ledger';
-      else if (rows.some((r) => r.disposition === 'not_yet_formalised')) disposition = 'not_yet_formalised';
-      else disposition = 'checks_the_written_sentence';
+      else if (!matches.length) disposition = 'changed_statement';
+      else if (matches.some(r => r.disposition === 'not_yet_formalised')) disposition = 'not_yet_formalised';
+      else if (sa.corpus_file && matches.some(r => r.file === sa.corpus_file
+        && r.disposition === 'checks_the_written_sentence')) disposition = 'checks_the_written_sentence';
+      else disposition = 'changed_context';
     }
     return { name, disposition, label_zh: FIDELITY_LABELS[disposition] };
   });
   const unformalised = theoremFidelity.filter((t) => t.disposition === 'not_yet_formalised').map((t) => t.name);
   const verdict = String(res.overall_verdict ?? '');
-  const overrides = unformalised.length > 0 && verdict.startsWith('定');
+  const changed = theoremFidelity.filter(t => t.disposition.startsWith('changed_')
+    || t.disposition === 'not_in_ledger').map(t => t.name);
+  const caution = unformalised.length ? `尚未形式化（台账：${unformalised.join('、')}）`
+    : changed.length ? `本稿未经检查（${changed.join('、')}）` : '';
   return {
     ...res,
     engine_verdict: res.overall_verdict,
-    overall_verdict: overrides ? `尚未形式化（台账：${unformalised.join('、')}）` : res.overall_verdict,
+    overall_verdict: caution && verdict.startsWith('定') ? caution : res.overall_verdict,
     source_analysis: { ...sa, theorem_fidelity: theoremFidelity },
   };
 }
@@ -2864,7 +2938,8 @@ export function evaluateWen4Session(source, options = {}) {
 
 function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-live', runtimeRefines = [], turingArgs } = {}) {
   const det = evaluateDeterministicWen4(source, { runtimeRefines, turingArgs });
-  if (typeof callOp !== 'function') {
+  // Seed frames do not resolve the 验于 anchor and cannot clear an unresolved declaration.
+  if (typeof callOp !== 'function' || det.source_analysis.guitu_error) {
     return det;
   }
   try {
@@ -4637,7 +4712,7 @@ export function createWen4WorkbenchController({
             `判词 (非核检查): ${res.overall_verdict}${res.engine_verdict !== undefined && res.engine_verdict !== res.overall_verdict ? ` · 引擎原判 ${res.engine_verdict}` : ''}${res.error_code ? ` [${res.error_code}]` : ''}\n` +
             `语义轨 (JS 源文分析): ${sa.semantic_track}\n` +
             `定理名: ${sa.theorem_names.length > 0 ? sa.theorem_names.join(', ') : '(无)'}\n` +
-            `四壁 (只言壁，不言成立): ${sa.pure_s1_walls ? '纯理 S1' : (sa.uses_host_analysis ? `含归图宿主桥 [${sa.host_analysis_block}]` : '含 S2/S3/U/Eff 或无定理')}\n` +
+            `四壁 (只言壁，不言成立): ${sa.guitu_error ? '归图未锚定' : sa.pure_s1_walls ? '纯理 S1' : (sa.uses_host_analysis ? '目标可能提及归图宿主桥' : '含 S2/S3/U/Eff 或无定理')}\n` +
             `形式化 (保真台账): ${(sa.theorem_fidelity ?? []).length > 0 ? sa.theorem_fidelity.map((t) => `${t.name} ${t.label_zh}`).join('; ') : '(无定理)'}`,
         ),
       );
@@ -4669,33 +4744,22 @@ export function createWen4WorkbenchController({
     const guituBox = getEl('w4-guitu-panel');
     if (guituBox) {
       guituBox.replaceChildren();
-      const cert = res.source_analysis;
-      if (cert.uses_host_analysis && cert.guitu_bridges?.length > 0) {
-        const bLines = cert.guitu_bridges.map((b) => `${b.name} -> ${b.host_theorem}`).join('；');
-        guituBox.append(
-          el(
-            doc,
-            'div',
-            { class: 'w4-badge is-warn' },
-            `归图溯源: uses_host_analysis=true · ${cert.host_analysis_block}`,
-          ),
-          el(
-            doc,
-            'div',
-            { class: 'w4-kv-row' },
-            `宿主锚点: ${bLines}\n` +
-              `P-GUITU-HONEST: 归图宿主桥不属零公理导出；带宿主锚点的导出见 ${CHECKED_EXPORT_PATH}`,
-          ),
-        );
-      } else {
-        guituBox.append(
-          el(
-            doc,
-            'div',
-            { class: 'w4-kv-row' },
-            `归图溯源: uses_host_analysis=false (当前无 Rank-1 宿主桥梁传染)`,
-          ),
-        );
+      const sa = res.source_analysis;
+      const summary = sa.guitu_error
+        ? `归图未锚定 [${sa.guitu_error}]`
+        : `目标中可能提及宿主桥 · uses_host_analysis=${sa.uses_host_analysis}`;
+      guituBox.append(el(doc, 'div', { class: 'w4-kv-row' }, `${summary}。仅据源文，未核验实际证明依赖。`));
+      for (const b of sa.guitu_declarations) {
+        const mention = sa.guitu_error ? '归图未锚定，暂停关联' : b.mentioned_by.length
+          ? `可能提及此桥的立律目标「${b.mentioned_by.join('、')}」`
+          : '仅声明，后续立律目标未见提及';
+        guituBox.append(el(doc, 'div', { class: 'w4-kv-row' },
+          `作者声明「${b.name || '缺桥名'}」验于「${b.stub || '缺桩'}」\n` +
+          (b.host_theorem ? `${b.host_theorem}\n${mention}` : '未找到唯一宿主锚点')));
+      }
+      if (sa.uses_host_analysis) {
+        guituBox.append(el(doc, 'div', { class: 'w4-badge is-warn' },
+          `若证明依赖宿主桥，零公理导出将受阻 [${sa.host_analysis_block}]。核查路径见 ${CHECKED_EXPORT_PATH}`));
       }
     }
 
@@ -5046,6 +5110,11 @@ export function createWen4WorkbenchController({
   function runEvaluation() {
     if (state.isComposing) return state.sessionResult;
     const source = getEl('w4-source')?.value ?? '';
+    const exportNote = getEl('w4-lean-out');
+    if (exportNote) {
+      exportNote.hidden = true;
+      exportNote.textContent = '';
+    }
     state.walkState = null;
     state.sessionResult = evaluateWen4Session(source, {
       callOp,
@@ -5262,9 +5331,11 @@ export function createWen4WorkbenchController({
       if (!out || !state.sessionResult) return;
       out.hidden = false;
       const sa = state.sessionResult.source_analysis;
-      const hostNote = sa.uses_host_analysis
-        ? `\n[${sa.host_analysis_block}] 此篇引归图宿主桥 (${sa.guitu_bridges.map((b) => b.host_theorem).join(', ')})，不属零公理导出。`
-        : '';
+      const hostNote = sa.guitu_error ? `\n[${sa.guitu_error}] 归图未锚定。`
+        : sa.uses_host_analysis
+          ? `\n立律目标可能提及宿主桥 (${sa.guitu_bridges.map((b) => b.host_theorem).join(', ')})。` +
+              `若证明实际依赖此桥，零公理导出将受阻 [${sa.host_analysis_block}]。`
+          : '';
       out.textContent = `本页不产出 Lean 导出；经核检查的导出由命令行路径产出：${CHECKED_EXPORT_PATH} / `
         + `This page does not export Lean; the checked export is produced by the command-line path (${CHECKED_EXPORT_PATH}).${hostNote}`;
     });

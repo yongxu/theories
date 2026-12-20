@@ -187,10 +187,12 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests, BTreeSet<String>) {
     assert!(!files.is_empty(), "no active .wen4 files found under {}", root.display());
 
     let mut resolver = MapModuleResolver::new();
+    let mut goal_resolver = daoli_wen4_goal::MapModuleResolver::new();
     let mut sources = BTreeMap::new();
     for rel in &files {
         let src = fs::read_to_string(root.join(rel)).unwrap();
         let stem = Path::new(rel).file_stem().unwrap().to_string_lossy().into_owned();
+        goal_resolver.insert(stem.clone(), src.clone());
         resolver.insert(stem, src.clone());
         sources.insert(rel.clone(), src);
     }
@@ -239,6 +241,18 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests, BTreeSet<String>) {
                         n += 1;
                     }
                     let unresolved = matches!(t.status, StatementStatus::NotYetFormalised { .. });
+                    // A historical template still owes the declared anchor. This replay
+                    // cannot promote the written sentence or add a checked digest.
+                    if t.route == daoli_wen4_elab::TheoremRoute::HostAnalysisBridge {
+                        daoli_wen4_goal::verify_guitu_anchor(
+                            src,
+                            &goal_resolver,
+                            &name,
+                            &t.status.certificate().dcert_v2_bytes,
+                            &mut daoli_kernel_v2::KernelBudget::default(),
+                        )
+                        .unwrap_or_else(|e| panic!("{rel} :: {key}: {e:?}"));
+                    }
                     if !unresolved {
                         let c = t.status.certificate();
                         // The ordinary certificate comparison uses the total function. For a

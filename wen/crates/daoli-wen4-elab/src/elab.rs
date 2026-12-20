@@ -46,7 +46,7 @@ use crate::module_loader::{
 };
 use crate::tactic_engine::{prove_with_tactics, PriorTheorem};
 use crate::error::Wen4ElabError;
-use crate::parser::{parse_module, parse_proof_steps, parse_typed_binders_into};
+use crate::parser::{parse_module, parse_proof_steps, parse_typed_binders_into, split_unquoted};
 use crate::precond_eval::OpenPrecondSlab;
 use crate::prelude::{
     and_conj, and_ty, apps, bool_ty, dint, dsrat, eq_refl, eq_ty, install_srat_lemmas_v2,
@@ -147,7 +147,7 @@ pub enum TheoremRoute {
     /// Route 6: retentive-safety trajectory induction over a `自然数` record; receives only the
     /// record, so neither the written statement nor its steps reach the kernel term.
     RetentiveSafe,
-    /// Route 6b: the goal names a `归图` host bridge; the kernel goal is the bridge's anchored
+    /// The goal names a `归图` host bridge; the kernel goal is the bridge's anchored
     /// proposition constant, proved by its witness constant.
     HostAnalysisBridge,
     /// Positive-decrement loop. The complete source and claim determine the
@@ -811,7 +811,17 @@ impl Elaborator {
                         "归图曰 requires both bridge name and 验于<stub>",
                     ));
                 }
-                let (host_module, host_theorem, axiom_profile) = resolve_guitu_anchor(&stub);
+                let (host_module, host_theorem, axiom_profile) = resolve_guitu_anchor(&stub)?;
+                if let Some((_, prior, _, _)) =
+                    self.host_bridge_entries.iter().find(|(n, ..)| n == &name)
+                {
+                    if resolve_guitu_anchor(prior)?.1 != host_theorem {
+                        return Err(Wen4ElabError::new(
+                            "E-GUITU-UNANCHORED",
+                            format!("conflicting 归图 anchors for {name}"),
+                        ));
+                    }
+                }
                 let prop_id = self.alloc_id();
                 self.push_checked(DeclInputV2::HostAnalysisBridge {
                     id: prop_id,
@@ -849,7 +859,7 @@ impl Elaborator {
                     wall_taint: WallTaint::pure_s1(),
                     verdict: EpistemicVerdict::Ding,
                     account_tag: "Δ变",
-                    note: format!("host bridge {} -> {}.{}", name, host_module, host_theorem),
+                    note: format!("host bridge {} -> {}", name, host_theorem),
                     sub_frames: Vec::new(),
                 });
             }
@@ -3518,6 +3528,45 @@ impl Elaborator {
         )
     }
 
+    /// Read explicit 依 clauses in order. Only one host theorem can supply this template.
+    fn guitu_witness(&self, goal: &str) -> Result<Option<(ConstId, ConstId)>, Wen4ElabError> {
+        let entries = &self.host_bridge_entries;
+        if entries.is_empty() {
+            return Ok(None);
+        }
+        let mut chosen = None;
+        for clause in split_unquoted(goal, "，；") {
+            let Some(names) = clause.trim().strip_prefix('依') else {
+                continue;
+            };
+            for key in split_unquoted(names, "、").map(str::trim) {
+                let named = entries.iter().any(|e| e.0 == key);
+                let Some((_, stub, prop, wit)) =
+                    entries
+                        .iter()
+                        .find(|e| if named { e.0 == key } else { e.1 == key })
+                else {
+                    return Err(Wen4ElabError::new(
+                        "E-GUITU-UNANCHORED",
+                        format!("unknown 归图 reference 依{key}"),
+                    ));
+                };
+                let host = resolve_guitu_anchor(stub)?.1;
+                if let Some((prior, _, _)) = chosen {
+                    if prior != host {
+                        return Err(Wen4ElabError::new(
+                            "E-GUITU-UNANCHORED",
+                            "multiple host theorems in one 归图 goal",
+                        ));
+                    }
+                } else {
+                    chosen = Some((host, *prop, *wit));
+                }
+            }
+        }
+        Ok(chosen.map(|(_, prop, wit)| (prop, wit)))
+    }
+
     /// Synthesize genuine zero-axiom μCIC `(level_params, constraints, taint, stratum, ty, proof)`
     /// strictly from declared structures (records, ADTs, morphisms, Wall-4 seams, F5 distributions)
     /// and the validated proof steps.
@@ -3591,6 +3640,19 @@ impl Elaborator {
                 Term::quote(seam.meta_rank, seam.object_rank, inner_ty),
                 Term::quote(seam.meta_rank, seam.object_rank, inner_proof),
                 inner_route,
+            ));
+        }
+
+        // A citation such as 依全变差界桥 selects its declared host before the F5 template.
+        if let Some((prop_id, wit_id)) = self.guitu_witness(goal_clause)? {
+            return Ok((
+                0,
+                vec![],
+                WallTaint::pure_s1(),
+                None,
+                Term::const_simple(prop_id),
+                Term::const_simple(wit_id),
+                TheoremRoute::HostAnalysisBridge,
             ));
         }
 
@@ -3683,24 +3745,6 @@ impl Elaborator {
                     }
                 }
             }
-        }
-
-        // Route 6b: `归图 v2` (`HostAnalysisBridge`, anchored to Rank-1 Dao.Analysis.*)
-        if let Some((_, _, prop_id, wit_id)) = self
-            .host_bridge_entries
-            .iter()
-            .find(|(bn, bs, _, _)| goal_clause.contains(bn) || goal_clause.contains(bs))
-            .cloned()
-        {
-            return Ok((
-                0,
-                vec![],
-                WallTaint::pure_s1(),
-                None,
-                Term::const_simple(prop_id),
-                Term::const_simple(wit_id),
-                TheoremRoute::HostAnalysisBridge,
-            ));
         }
 
         // Route 7: General M3 relational theorem with real carrier binders + connective skeleton
@@ -6667,8 +6711,10 @@ fn is_f7_interval_goal(goal_clause: &str) -> bool {
         || (goal_clause.contains("夹逼") && goal_clause.contains("取对"))
 }
 
-fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str) {
-    match stub.trim() {
+fn resolve_guitu_anchor(
+    stub: &str,
+) -> Result<(&'static str, &'static str, &'static str), Wen4ElabError> {
+    Ok(match stub.trim() {
         "平滑下降" | "分析桩" | "实分析桥" => (
             "Dao.Analysis.Dynamics.DescentAndInvariance",
             "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
@@ -6709,12 +6755,18 @@ fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str
             "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle",
             "mathlib_classical_standard",
         ),
-        _ => (
-            "Dao.Analysis.Dynamics.DescentAndInvariance",
-            "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
+        "有理超鞅维尔界定理" => (
+            "Dao.Analysis.Probability.RationalStochastic",
+            "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
             "mathlib_classical_standard",
         ),
-    }
+        _ => {
+            return Err(Wen4ElabError::new(
+                "E-GUITU-UNANCHORED",
+                format!("unknown 归图 anchor 验于{stub}"),
+            ));
+        }
+    })
 }
 
 /// Top-level convenience entry: elaborate & kernel-verify a Wen 4.0 module natively on `daoli-kernel-v2`.

@@ -138,16 +138,24 @@ fn parse_sentence(s: &str) -> Result<TopDecl, Wen4ElabError> {
 
     if let Some(rest) = s.strip_prefix("归图曰") {
         let mut name = String::new();
-        let mut stub = String::new();
-        for (idx, part) in rest.split('，').enumerate() {
+        let mut stub = None;
+        for (idx, part) in split_unquoted(rest, "，").enumerate() {
             let p = part.trim();
             if idx == 0 {
                 name = String::from(p);
             } else if let Some(st) = p.strip_prefix("验于") {
-                stub = String::from(st.trim());
+                if stub.replace(String::from(st.trim())).is_some() {
+                    return Err(Wen4ElabError::new(
+                        "E-GUITU-UNANCHORED",
+                        "归图曰 requires a single 验于<stub>",
+                    ));
+                }
             }
         }
-        return Ok(TopDecl::HostBridge { name, stub });
+        return Ok(TopDecl::HostBridge {
+            name,
+            stub: stub.unwrap_or_default(),
+        });
     }
 
     if let Some(rest) = s.strip_prefix("立纪年曰") {
@@ -667,23 +675,19 @@ fn is_exec_branch_clause_head(t: &str) -> bool {
     false
 }
 
-fn split_exec_commas(seg: &str) -> Vec<&str> {
-    let mut out = Vec::new();
-    let mut start = 0usize;
+pub(crate) fn split_unquoted<'a>(
+    seg: &'a str,
+    marks: &'static str,
+) -> impl Iterator<Item = &'a str> {
     let mut q_depth = 0usize;
-    for (idx, ch) in seg.char_indices() {
+    seg.split(move |ch| {
         match ch {
             '「' | '『' => q_depth += 1,
             '」' | '』' => q_depth = q_depth.saturating_sub(1),
-            '，' if q_depth == 0 => {
-                out.push(&seg[start..idx]);
-                start = idx + ch.len_utf8();
-            }
             _ => {}
         }
-    }
-    out.push(&seg[start..]);
-    out
+        q_depth == 0 && marks.contains(ch)
+    })
 }
 
 fn parse_exec_flat_stmt(seg: &str, stmts: &mut Vec<ExecStmt>) {
@@ -691,7 +695,7 @@ fn parse_exec_flat_stmt(seg: &str, stmts: &mut Vec<ExecStmt>) {
     if seg.is_empty() || seg.starts_with("辞曰") {
         return;
     }
-    for piece in split_exec_commas(seg) {
+    for piece in split_unquoted(seg, "，") {
         let p = piece.trim();
         if let Some(after) = p.strip_prefix('令') {
             if let Some((var, expr)) = split_once_outside_quotes(after, "为") {

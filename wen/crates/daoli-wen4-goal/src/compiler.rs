@@ -562,22 +562,39 @@ impl GoalCompiler {
         }
         if let Some(rest) = s.strip_prefix("归图曰") {
             let mut name = String::new();
-            let mut stub = String::new();
-            for (idx, part) in rest.split('，').enumerate() {
-                let p = part.trim().trim_end_matches('。').trim();
+            let mut stub = None;
+            for (idx, part) in split_unquoted(rest, "，").enumerate() {
+                let p = part.trim();
                 if idx == 0 {
                     name = String::from(p);
                 } else if let Some(st) = p.strip_prefix("验于") {
-                    stub = String::from(st.trim().trim_end_matches('。').trim());
+                    if stub.is_some() {
+                        return Err(Wen4GoalError::new(
+                            "E-GUITU-UNANCHORED",
+                            "归图曰 requires a single 验于<stub>",
+                        ));
+                    }
+                    stub = Some(String::from(st.trim()));
                 }
             }
+            let stub = stub.unwrap_or_default();
             if name.is_empty() || stub.is_empty() {
                 return Err(Wen4GoalError::new(
                     "E-GUITU-UNANCHORED",
                     "归图曰 requires both bridge name and 验于<stub>",
                 ));
             }
-            let (host_module, host_theorem, axiom_profile) = resolve_guitu_anchor(&stub);
+            let (host_module, host_theorem, axiom_profile) = resolve_guitu_anchor(&stub)?;
+            if let Some((_, prior, _, _)) =
+                self.host_bridge_entries.iter().find(|(n, ..)| n == &name)
+            {
+                if resolve_guitu_anchor(prior)?.1 != host_theorem {
+                    return Err(Wen4GoalError::new(
+                        "E-GUITU-UNANCHORED",
+                        format!("conflicting 归图 anchors for {name}"),
+                    ));
+                }
+            }
             let prop_id = self.alloc_id();
             self.env.add_decl(
                 DeclInputV2::HostAnalysisBridge {
@@ -2182,6 +2199,44 @@ impl GoalCompiler {
         self.emit_checked_stage_open_goal_frame(&name, root_id, taint, expected_ty)
     }
 
+    /// Resolve only the names after an unquoted clause-initial 依, never words in 必得.
+    fn guitu_proposition(&self, goal: &str) -> Result<Option<ConstId>, Wen4GoalError> {
+        if self.host_bridge_entries.is_empty() {
+            return Ok(None);
+        }
+        let clauses = split_unquoted(goal, "，；");
+        let mut selected = None;
+        for names in clauses.filter_map(|c| c.trim().strip_prefix('依')) {
+            for name in split_unquoted(names, "、").map(str::trim) {
+                // Duplicate names already agree on the host. A literal stub can
+                // identify a bridge only when no declared name takes precedence.
+                let entries = &self.host_bridge_entries;
+                let (_, stub, prop, _) = entries
+                    .iter()
+                    .find(|e| e.0 == name)
+                    .or_else(|| entries.iter().find(|e| e.1 == name))
+                    .ok_or_else(|| {
+                        Wen4GoalError::new(
+                            "E-GUITU-UNANCHORED",
+                            format!("unknown 归图 reference 依{name}"),
+                        )
+                    })?;
+                let host = resolve_guitu_anchor(stub)?.1;
+                match selected {
+                    Some((other, _)) if other != host => {
+                        return Err(Wen4GoalError::new(
+                            "E-GUITU-UNANCHORED",
+                            "multiple host theorems in one 归图 goal",
+                        ));
+                    }
+                    None => selected = Some((host, *prop)),
+                    _ => {}
+                }
+            }
+        }
+        Ok(selected.map(|(_, prop)| prop))
+    }
+
     /// Lower goal clause deterministically into `expected_ty : Prop` (100% proof-body-independent!).
     fn build_goal_type(
         &mut self,
@@ -2226,6 +2281,11 @@ impl GoalCompiler {
                 WallTaint::pure_s1(),
                 Term::quote(seam.meta_rank, seam.object_rank, inner),
             ));
+        }
+
+        // Explicit 归图 citations precede text-based templates such as 全变差.
+        if let Some(prop_id) = self.guitu_proposition(goal_clause)? {
+            return Ok((0, WallTaint::pure_s1(), Term::const_simple(prop_id)));
         }
 
         // 2. F5 exact rational stochastic TV theorem (`C14`)
@@ -2298,15 +2358,6 @@ impl GoalCompiler {
                     }
                 }
             }
-        }
-
-        // 6b. `归图 v2` (`HostAnalysisBridge`, verified pure-S1 bridge anchoring Rank-1 Dao.Analysis.*)
-        if let Some((_, _, prop_id, _)) = self
-            .host_bridge_entries
-            .iter()
-            .find(|(bn, bs, _, _)| goal_clause.contains(bn) || goal_clause.contains(bs))
-        {
-            return Ok((0, WallTaint::pure_s1(), Term::const_simple(*prop_id)));
         }
 
         // 7. General M3 relational theorem: real declared carrier binders + logical skeleton
@@ -3582,8 +3633,22 @@ fn is_f7_interval_goal(goal_clause: &str) -> bool {
         || (goal_clause.contains("夹逼") && goal_clause.contains("取对"))
 }
 
-fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str) {
-    match stub.trim() {
+fn split_unquoted<'a>(text: &'a str, marks: &'static str) -> impl Iterator<Item = &'a str> {
+    let mut depth = 0usize;
+    text.split(move |ch| {
+        match ch {
+            '「' | '『' => depth += 1,
+            '」' | '』' => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+        depth == 0 && marks.contains(ch)
+    })
+}
+
+fn resolve_guitu_anchor(
+    stub: &str,
+) -> Result<(&'static str, &'static str, &'static str), Wen4GoalError> {
+    Ok(match stub.trim() {
         "平滑下降" | "分析桩" | "实分析桥" => (
             "Dao.Analysis.Dynamics.DescentAndInvariance",
             "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
@@ -3624,12 +3689,44 @@ fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str
             "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseDistTriangle",
             "mathlib_classical_standard",
         ),
-        _ => (
-            "Dao.Analysis.Dynamics.DescentAndInvariance",
-            "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
+        "有理超鞅维尔界定理" => (
+            "Dao.Analysis.Probability.RationalStochastic",
+            "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
             "mathlib_classical_standard",
         ),
+        _ => {
+            return Err(Wen4GoalError::new(
+                "E-GUITU-UNANCHORED",
+                format!("unknown 归图 anchor 验于{stub}"),
+            ));
+        }
+    })
+}
+
+// DGOAL records only the proposition id. Inspect this independent resolver before lowering.
+#[cfg(test)]
+#[test]
+fn guitu_anchor_matches_the_exact_stub() {
+    for (stub, expected) in [
+        (
+            "对数夹逼",
+            "Dao.Analysis.Probability.RationalInterval.ratLogPtSound",
+        ),
+        (
+            "多布鲁欣收缩",
+            "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
+        ),
+        (
+            "有理超鞅维尔界定理",
+            "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
+        ),
+    ] {
+        assert_eq!(resolve_guitu_anchor(stub).unwrap().1, expected);
     }
+    assert_eq!(
+        resolve_guitu_anchor("假区间").unwrap_err().code,
+        "E-GUITU-UNANCHORED"
+    );
 }
 
 fn parse_poly_domain_header(rest: &str) -> Result<(String, Vec<(String, String)>), Wen4GoalError> {

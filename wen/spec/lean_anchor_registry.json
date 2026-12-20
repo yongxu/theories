@@ -359,9 +359,7 @@
         "wen/crates/daoli-kernel-v2-wasm/src/lib.rs:230",
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:31",
         "wen/crates/daoli-wen4-elab/src/elab.rs:289",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:2838",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:3688",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:2303",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:2848",
         "wen/spec/compression_tree_v1.json:814",
         "wen/spec/native_def_graph_audit.json:784",
         "wen/spec/native_def_graph_audit.json:861",
@@ -431,10 +429,12 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6683",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6688",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3598",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3603"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6729",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6734",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3663",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3668",
+        "wen/web/wen4_workbench.mjs:636",
+        "wen/web/wen4_workbench.mjs:637"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/ContractionAndTracking.lean",
@@ -447,8 +447,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6689",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3604",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6735",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3669",
         "wen/spec/guitu_registry.json:147"
       ],
       "kind": "theorem",
@@ -462,8 +462,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6684",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3599",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6730",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3664",
         "wen/spec/guitu_registry.json:146"
       ],
       "kind": "theorem",
@@ -503,14 +503,13 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6673",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6678",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6713",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3588",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3593",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3628",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6719",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6724",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3653",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3658",
         "wen/spec/guitu_registry.json:142",
-        "wen/web/wen4_workbench.mjs:2387"
+        "wen/web/wen4_workbench.mjs:634",
+        "wen/web/wen4_workbench.mjs:635"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/DescentAndInvariance.lean",
@@ -523,8 +522,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6679",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3594",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6725",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3659",
         "wen/spec/guitu_registry.json:145"
       ],
       "kind": "theorem",
@@ -538,13 +537,9 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6674",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6714",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3589",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3629",
-        "wen/spec/guitu_registry.json:144",
-        "wen/web/wen4_workbench.mjs:111",
-        "wen/web/wen4_workbench.mjs:2387"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6720",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3654",
+        "wen/spec/guitu_registry.json:144"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Dynamics/DescentAndInvariance.lean",
@@ -570,9 +565,10 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6708",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3623",
-        "wen/spec/guitu_registry.json:119"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6754",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3688",
+        "wen/spec/guitu_registry.json:119",
+        "wen/web/wen4_workbench.mjs:641"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Geometry/BaseNorm.lean",
@@ -598,8 +594,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6709",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3624",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6755",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3689",
         "wen/spec/guitu_registry.json:122"
       ],
       "kind": "theorem",
@@ -727,9 +723,10 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6703",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3618",
-        "wen/spec/guitu_registry.json:130"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6749",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3683",
+        "wen/spec/guitu_registry.json:130",
+        "wen/web/wen4_workbench.mjs:640"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Probability/Divergences.lean",
@@ -755,8 +752,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6704",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3619",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6750",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3684",
         "wen/spec/guitu_registry.json:132"
       ],
       "kind": "theorem",
@@ -771,13 +768,14 @@
       "axioms_registered": true,
       "consumers": [
         "wen/crates/daoli-seed/src/interval_f7.rs:3",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6693",
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6698",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3608",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3613",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6739",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6744",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3673",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3678",
         "wen/spec/guitu_registry.json:182",
         "wen/spec/native_def_graph_audit.json:881",
-        "wen/web/wen4_workbench.mjs:2386"
+        "wen/web/wen4_workbench.mjs:638",
+        "wen/web/wen4_workbench.mjs:639"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
@@ -914,10 +912,9 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6694",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3609",
-        "wen/spec/guitu_registry.json:187",
-        "wen/web/wen4_workbench.mjs:2386"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6740",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3674",
+        "wen/spec/guitu_registry.json:187"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
@@ -971,8 +968,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen4-elab/src/elab.rs:6699",
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3614",
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6745",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3679",
         "wen/spec/guitu_registry.json:188"
       ],
       "kind": "theorem",
@@ -987,7 +984,10 @@
       "axioms_registered": true,
       "consumers": [
         "wen/crates/daoli-seed/src/stoch_f5.rs:3",
-        "wen/spec/native_def_graph_audit.json:901"
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6759",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3693",
+        "wen/spec/native_def_graph_audit.json:901",
+        "wen/web/wen4_workbench.mjs:642"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
@@ -1064,6 +1064,20 @@
       "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
       "lean_line": 317,
       "lean_name": "Dao.Analysis.Probability.RationalStochastic.ratProdDist",
+      "resolution": "exact"
+    },
+    {
+      "anchor": "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/crates/daoli-wen4-elab/src/elab.rs:6760",
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3694"
+      ],
+      "kind": "theorem",
+      "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
+      "lean_line": 522,
+      "lean_name": "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
       "resolution": "exact"
     },
     {
@@ -2025,8 +2039,8 @@
         "wen/crates/daoli-seed/src/endogenous_genesis.rs:437",
         "wen/spec/compression_tree_v1.json:716",
         "wen/spec/wen_core_dao_map_v1.json:1486",
-        "wen/web/wen4_workbench.mjs:3074",
-        "wen/web/wen4_workbench.mjs:4310"
+        "wen/web/wen4_workbench.mjs:3149",
+        "wen/web/wen4_workbench.mjs:4385"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/AttentionAndCompression.lean",
@@ -2116,8 +2130,8 @@
         "wen/crates/daoli-seed/src/endogenous_genesis.rs:475",
         "wen/spec/split_witness_v1.json:18",
         "wen/spec/wen_core_dao_map_v1.json:1534",
-        "wen/web/wen4_workbench.mjs:3108",
-        "wen/web/wen4_workbench.mjs:4301"
+        "wen/web/wen4_workbench.mjs:3183",
+        "wen/web/wen4_workbench.mjs:4376"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/AttentionAndCompression.lean",
@@ -2257,8 +2271,8 @@
         "wen/bridge/analysis_wen4_bridge.py:33",
         "wen/crates/daoli-seed/src/endogenous_genesis.rs:488",
         "wen/spec/split_witness_v1.json:19",
-        "wen/web/wen4_workbench.mjs:3136",
-        "wen/web/wen4_workbench.mjs:4291"
+        "wen/web/wen4_workbench.mjs:3211",
+        "wen/web/wen4_workbench.mjs:4366"
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Extensions/AttentionAndCompression.lean",
@@ -2637,8 +2651,8 @@
         "wen/spec/compound_dynamics_v1.json:676",
         "wen/spec/compound_dynamics_v1.json:688",
         "wen/spec/compound_dynamics_v1.json:712",
-        "wen/web/wen4_workbench.mjs:3687",
-        "wen/web/wen4_workbench.mjs:3700"
+        "wen/web/wen4_workbench.mjs:3762",
+        "wen/web/wen4_workbench.mjs:3775"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/CompoundDynamics.lean",
@@ -2828,7 +2842,7 @@
         "wen/crates/daoli-seed/src/yu_functor.rs:1453",
         "wen/spec/compression_tree_v1.json:645",
         "wen/spec/wen_core_dao_map_v1.json:948",
-        "wen/web/wen4_workbench.mjs:3520"
+        "wen/web/wen4_workbench.mjs:3595"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/IntersubjectiveField.lean",
@@ -2968,7 +2982,7 @@
         "wen/crates/daoli-seed/src/yu_functor.rs:1446",
         "wen/spec/compression_tree_v1.json:647",
         "wen/spec/wen_core_dao_map_v1.json:972",
-        "wen/web/wen4_workbench.mjs:3514"
+        "wen/web/wen4_workbench.mjs:3589"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/IntersubjectiveField.lean",
@@ -2998,7 +3012,7 @@
         "wen/crates/daoli-seed/src/yu_functor.rs:1460",
         "wen/spec/compression_tree_v1.json:648",
         "wen/spec/wen_core_dao_map_v1.json:960",
-        "wen/web/wen4_workbench.mjs:3525"
+        "wen/web/wen4_workbench.mjs:3600"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Extensions/IntersubjectiveField.lean",
@@ -4032,7 +4046,7 @@
         "wen/web/wen4_workbench.mjs:112",
         "wen/web/wen4_workbench.mjs:117",
         "wen/web/wen4_workbench.mjs:119",
-        "wen/web/wen4_workbench.mjs:1080"
+        "wen/web/wen4_workbench.mjs:1156"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
@@ -4111,7 +4125,7 @@
         "wen/spec/compression_tree_v1.json:268",
         "wen/spec/split_witness_v1.json:17",
         "wen/spec/wen_core_dao_map_v1.json:168",
-        "wen/web/wen4_workbench.mjs:3509"
+        "wen/web/wen4_workbench.mjs:3584"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
@@ -4441,7 +4455,7 @@
         "wen/spec/compression_tree_v1.json:441",
         "wen/spec/compression_tree_v1.json:669",
         "wen/spec/wen_core_dao_map_v1.json:20",
-        "wen/web/wen4_workbench.mjs:4291"
+        "wen/web/wen4_workbench.mjs:4366"
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
@@ -5076,7 +5090,7 @@
         "wen/spec/wen4_canon_05.json:165",
         "wen/web/wen4_workbench.mjs:70",
         "wen/web/wen4_workbench.mjs:94",
-        "wen/web/wen4_workbench.mjs:1091"
+        "wen/web/wen4_workbench.mjs:1167"
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Dissipation/OrderedScale.lean",
@@ -5568,7 +5582,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/crates/daoli-seed/src/ops/mod.rs:893",
-        "wen/web/wen4_workbench.mjs:2298"
+        "wen/web/wen4_workbench.mjs:2375"
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Structure/CoveringAndGluing.lean",
@@ -5582,7 +5596,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/crates/daoli-kernel-v2/src/precond.rs:4",
-        "wen/web/wen4_workbench.mjs:1069"
+        "wen/web/wen4_workbench.mjs:1145"
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Structure/CoveringAndGluing.lean",
@@ -5670,7 +5684,7 @@
         "wen/spec/compression_tree_v1.json:391",
         "wen/spec/wen_core_dao_map_v1.json:428",
         "wen/spec/wen_core_dao_map_v1.json:450",
-        "wen/web/wen4_workbench.mjs:3503"
+        "wen/web/wen4_workbench.mjs:3578"
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Structure/CoveringAndGluing.lean",
@@ -6825,7 +6839,7 @@
       "axiom_status": "resolved",
       "axioms_registered": false,
       "consumers": [
-        "wen/web/wen4_workbench.mjs:2298"
+        "wen/web/wen4_workbench.mjs:2375"
       ],
       "kind": "inductive",
       "lean_file": "wen/proofs/Wen4TraceSoundness.lean",
@@ -6881,7 +6895,7 @@
         "wen/spec/wen4_canon_05.json:527",
         "wen/web/wen4_workbench.mjs:88",
         "wen/web/wen4_workbench.mjs:89",
-        "wen/web/wen4_workbench.mjs:1739"
+        "wen/web/wen4_workbench.mjs:1816"
       ],
       "kind": "theorem",
       "lean_file": "wen/proofs/Wen4TraceSoundness.lean",

@@ -396,6 +396,247 @@ fn c18_guitu_smooth_descent_bridge() {
     assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
 }
 
+#[test]
+fn c18_guitu_edits_select_the_declared_anchor_or_fail_closed() {
+    use daoli_wen4_goal::{verify_guitu_anchor, NoopModuleResolver};
+
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let original = elaborate_wen4_module(&src).unwrap();
+    let old_cert = &original.theorems[0].status.certificate().dcert_v2_bytes;
+    for (stub, expected) in [
+        (
+            "对数夹逼",
+            "Dao.Analysis.Probability.RationalInterval.ratLogPtSound",
+        ),
+        (
+            "多布鲁欣收缩",
+            "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
+        ),
+        (
+            "平滑下降",
+            "Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent",
+        ),
+    ] {
+        // Only edit 验于. The bridge name and the written sentence still say 平滑下降.
+        let edited = src.replace("验于平滑下降", &format!("验于{stub}"));
+        let goal = daoli_wen4_goal::decode_wen4_module(&edited).unwrap();
+        let report = elaborate_wen4_module(&edited).unwrap();
+        let thm = &report.theorems[0];
+        assert!(matches!(
+            thm.status,
+            StatementStatus::NotYetFormalised { .. }
+        ));
+        assert!(thm.uses_host_analysis && !thm.pure_badge);
+        // Reproduce the false acceptance. DGOAL alone names only an opaque proposition.
+        let mut budget = KernelBudget::default();
+        verify_dcert_v2(old_cert, &goal.all_goal_v2_bytes[0].1, &mut budget).unwrap();
+        let replay = verify_guitu_anchor(
+            &edited,
+            &NoopModuleResolver,
+            &thm.name,
+            old_cert,
+            &mut budget,
+        );
+        if stub != "平滑下降" {
+            assert_eq!(replay.unwrap_err().code, "E-CERT-ROOT-MISMATCH", "{stub}");
+        } else {
+            replay.unwrap();
+        }
+        let cert = verify_guitu_anchor(
+            &edited,
+            &NoopModuleResolver,
+            &thm.name,
+            &thm.status.certificate().dcert_v2_bytes,
+            &mut budget,
+        )
+        .unwrap();
+        let export =
+            daoli_kernel_v2::export_v2_with_analysis_imports(&cert.env, cert.root_id, &mut budget)
+                .unwrap();
+        assert!(export.contains(&format!("@{expected}")), "{stub}");
+        assert_eq!(
+            export.contains("@Dao.Analysis.Dynamics.DescentAndInvariance.smoothStepDescent"),
+            stub == "平滑下降"
+        );
+    }
+    for field in [
+        "验于假区间",
+        "验于平滑下降伪",
+        "",
+        "验于",
+        "验于假区间，验于平滑下降",
+        "记「甲，验于平滑下降，乙」",
+        "记「甲，『乙，验于平滑下降，丙』」",
+        "验于平滑下降；验于超步发散",
+    ] {
+        let edited = src.replace("验于平滑下降", field);
+        let e = elaborate_wen4_module(&edited).unwrap_err();
+        let g = daoli_wen4_goal::decode_wen4_module(&edited).unwrap_err();
+        assert_eq!(e.code, "E-GUITU-UNANCHORED", "{field}");
+        assert_eq!(g.code, e.code, "{field}");
+    }
+    let decl = src.lines().next().unwrap();
+    let noted = src.replace("验于平滑下降", "记「甲，验于超步发散，乙」，验于平滑下降");
+    elaborate_wen4_module(&noted).unwrap();
+    daoli_wen4_goal::decode_wen4_module(&noted).unwrap();
+    let conflict = format!("{decl}\n{}", src.replace("验于平滑下降", "验于对数夹逼"));
+    let alias = format!("{decl}\n{}", src.replace("验于平滑下降", "验于分析桩"));
+    assert_eq!(
+        elaborate_wen4_module(&conflict).unwrap_err().code,
+        "E-GUITU-UNANCHORED"
+    );
+    assert_eq!(
+        daoli_wen4_goal::decode_wen4_module(&conflict)
+            .unwrap_err()
+            .code,
+        "E-GUITU-UNANCHORED"
+    );
+    elaborate_wen4_module(&alias).unwrap();
+    daoli_wen4_goal::decode_wen4_module(&alias).unwrap();
+}
+
+#[test]
+fn c18_guitu_explicit_target_controls_replay_with_two_bridges() {
+    use daoli_wen4_goal::{decode_wen4_module, verify_guitu_anchor, NoopModuleResolver};
+
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let (decl, body) = src.split_once('\n').unwrap();
+    let first = format!("{decl}\n归图曰另桥，隶理，寄宿主，验于超步发散。\n{body}");
+    let second = first.replace("依平滑下降桥", "依另桥");
+    let original = second.replace("验于超步发散", "验于平滑下降");
+    let replay = |source: &str, bytes: &[u8]| {
+        verify_guitu_anchor(
+            source,
+            &NoopModuleResolver,
+            "平滑下降单步收敛",
+            bytes,
+            &mut KernelBudget::default(),
+        )
+    };
+    let template = |source: &str| {
+        let report = elaborate_wen4_module(source).unwrap();
+        let thm = &report.theorems[0];
+        assert!(matches!(
+            thm.status,
+            StatementStatus::NotYetFormalised { .. }
+        ));
+        let cert = thm.status.certificate();
+        let verified = replay(source, &cert.dcert_v2_bytes).unwrap();
+        let export = daoli_kernel_v2::export_v2_with_analysis_imports(
+            &verified.env,
+            verified.root_id,
+            &mut KernelBudget::default(),
+        )
+        .unwrap();
+        (cert.dcert_v2_bytes.clone(), export)
+    };
+
+    // Same declarations, only change 依. Neither the conclusion nor the proof text chooses.
+    let (first_cert, first_export) = template(&first);
+    let (second_cert, second_export) = template(&second);
+    assert!(first_export.contains(".smoothStepDescent"));
+    assert!(second_export.contains(".overshootInstabilityWall"));
+    assert!(!second_export.contains(".smoothStepDescent"));
+    assert!(replay(&second, &first_cert).is_err());
+    assert!(replay(&first, &second_cert).is_err());
+
+    // Same goal 依另桥，必得平滑下降. Only edit the second declaration's 验于.
+    // If the conclusion selected the first bridge, the old certificate would still pass.
+    let (old_cert, _) = template(&original);
+    assert_eq!(
+        decode_wen4_module(&original).unwrap().goal_frame,
+        decode_wen4_module(&second).unwrap().goal_frame
+    );
+    assert_eq!(
+        replay(&second, &old_cert).unwrap_err().code,
+        "E-CERT-ROOT-MISMATCH"
+    );
+    replay(&original, &old_cert).unwrap();
+
+    for edited in [
+        second.replace("归图曰平滑下降桥", "归图曰桥"),
+        second.replace("另桥", "平滑下降"), // exact name outranks the other bridge's stub
+        second.replace("另桥", "全变差界桥"), // explicit 依 outranks a thematic keyword
+        second.replace("依另桥", "依超步发散"),
+        second.replace("依另桥", "依另桥，记「甲，依平滑下降桥，乙」"),
+    ] {
+        assert!(
+            template(&edited).1.contains(".overshootInstabilityWall"),
+            "{edited}"
+        );
+    }
+    for refs in [
+        "依另桥、平滑下降桥",
+        "依另桥，依平滑下降桥",
+        "依另桥伪",
+        "依",
+        "依另桥、",
+    ] {
+        let ambiguous = second.replace("依另桥", refs);
+        assert_eq!(
+            elaborate_wen4_module(&ambiguous).unwrap_err().code,
+            "E-GUITU-UNANCHORED",
+            "{refs}"
+        );
+        assert_eq!(
+            decode_wen4_module(&ambiguous).unwrap_err().code,
+            "E-GUITU-UNANCHORED",
+            "{refs}"
+        );
+    }
+}
+
+#[test]
+fn c18_guitu_replay_checks_the_witness_even_when_the_proposition_is_unchanged() {
+    use daoli_kernel_v2::{decode_dcert_v2, encode_dcert_v2};
+    use daoli_wen4_goal::{verify_guitu_anchor, NoopModuleResolver};
+
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let report = elaborate_wen4_module(&src).unwrap();
+    let thm = &report.theorems[0];
+    let cert = thm.status.certificate();
+    let mut budget = KernelBudget::default();
+    let (mut bundle, _) = decode_dcert_v2(&cert.dcert_v2_bytes, &mut budget).unwrap();
+    let witness = bundle
+        .decls
+        .iter_mut()
+        .find_map(|d| match d {
+            DeclInputV2::HostAnalysisBridge {
+                ty: Term::Const(..),
+                host_theorem,
+                ..
+            } => Some(host_theorem),
+            _ => None,
+        })
+        .unwrap();
+    *witness = "Dao.Analysis.Dynamics.DescentAndInvariance.overshootInstabilityWall".into();
+    let changed = encode_dcert_v2(&bundle, &mut budget).unwrap();
+    verify_dcert_v2(&changed, &cert.dgoal_v2_bytes, &mut budget).unwrap();
+    let err = verify_guitu_anchor(&src, &NoopModuleResolver, &thm.name, &changed, &mut budget)
+        .unwrap_err();
+    assert_eq!(err.code, "E-CERT-ROOT-MISMATCH");
+}
+
+#[test]
+fn guitu_ville_declaration_does_not_affect_earlier_theorems() {
+    let src = include_str!("../../../wen4-li/文理混并.wen4");
+    let report = elaborate_wen4_module(src).unwrap();
+    let goals = daoli_wen4_goal::decode_wen4_module(src).unwrap();
+    assert_eq!(goals.all_goal_frames.len(), report.theorems.len());
+    assert!(!report.theorems.is_empty());
+    assert!(report.theorems.iter().all(|t| !t.uses_host_analysis));
+    let anchors: Vec<_> = report
+        .all_decls
+        .iter()
+        .filter_map(|decl| match decl {
+            DeclInputV2::HostAnalysisBridge { host_theorem, .. } => Some(host_theorem.as_str()),
+            _ => None,
+        })
+        .collect();
+    let ville = "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound";
+    assert_eq!(anchors, [ville, ville]); // opaque proposition and witness
+}
+
 /// The source-facing host-axiom path (`lean4_export_error == E-EXPORT-HOST-AXIOMS` with an
 /// `analysis_lean4_source`, set in `finalize_and_verify_theorem` for a sentence that checks the
 /// written sentence) has no test, because no honest `.wen4` fixture reaches it today: the only
