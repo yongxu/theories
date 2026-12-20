@@ -3,11 +3,11 @@
   "study_classification": "INTERNAL_AUTHOR_PILOT_NOT_BLIND_EXTERNAL",
   "shuffle_seed_form_a": "wen-mirror-pilot-v2-form-a-2026-12-20",
   "shuffle_seed_form_b": "wen-mirror-pilot-v2-form-b-2026-12-20",
-  "placeholder_mode": true,
-  "classical_dump_provided": false,
+  "placeholder_mode": false,
+  "classical_dump_provided": true,
   "nanoda_receipts_provided": true,
   "single_human_crossover_warning": "N = 1 human (including author) MUST NOT take both Form A and Form B; reserve Form B for a separate independent human cohort.",
-  "sheet_form_a_sha256": "9a6626bdbca7df5b339c3b45504d036df12827c6d9146235fa4abe64cbf8482b",
+  "sheet_form_a_sha256": "e0e9c406126e30eff3e5389a1ab6b0ed76cdb8b81185fb68ee496e183d32ea3c",
   "sheet_form_b_sha256": "5ec75ac235b9eac9a7780282292c827d63e943d920c36dd17f64569e5106c1b9",
   "items": [
     {
@@ -30,17 +30,17 @@
       "wen_native_en": "agree_refutes_closed_cert",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:144-152",
       "skin_dump_name": "闭蕴破证",
-      "face_id": null,
-      "root_id": null,
-      "derivations": null,
-      "completions_count": null,
+      "face_id": "d39bf3b15d7dca479b9396fb073e0d8a85a1971984226563a848a08292485c2a",
+      "root_id": "7c86eff92070495f1f24fd002d858a224f8eb99773d7ce3f4515a7cba20c427c",
+      "derivations": 1,
+      "completions_count": 2,
       "nanoda_module": "Dao.Core.Observation",
       "nanoda_receipt_tier": "strict_target_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 172,
       "nanoda_receipt_digest_sha256": "06c19525a3337f8e568c9b523abcb70b4911e43659f2ec3ebe30f26c56c51c5b",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact three-conjunct theorem matching all explicit premises (hAgree, hYes, hNo, hClosed) verbatim. Bridges grade (b) via AgreeRefutesClosedCert.lean. Exact target verified by nanoda_bin (perm=[], 0 axioms, 172 decls).",
-      "canonical_sha256": "5937fac234e90bbbd6584e4af3d39497aa830652c33259009c6483a8347e3960"
+      "canonical_sha256": "e939dc46bb266aa39a04004c472cfb4f15753d82896b2a6cd301f544edac6329"
     },
     {
       "slot_id": "P02",
@@ -62,17 +62,17 @@
       "wen_native_en": "joint_kernel_largest",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:1794-1798",
       "skin_dump_name": "合核极",
-      "face_id": null,
-      "root_id": null,
-      "derivations": null,
-      "completions_count": null,
+      "face_id": "6d2ae764a61326da683e163549ae207955bf159144f4a91e20c8a05d568f0147",
+      "root_id": "f41108da37b31e898a15c7dfe16a9c5f5b2b0c91b3142ac043cd2d33f3fcbe13",
+      "derivations": 1,
+      "completions_count": 5,
       "nanoda_module": "Dao.Core.JointKernel",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 385,
       "nanoda_receipt_digest_sha256": "c09bbae304568764553a1f62464cfe239add5fd042fc088c2c56ad6ead248f0c",
       "expected_defect_or_premise": "BOUNDED_MATCH: Exact maximality lemma matching all three hypotheses (containment in G, step closure, q-fibre closure) and bounded scope. Bridges grade (c) via JointKernelLargest.lean. Full module verified by nanoda_bin (perm=[], 0 axioms, 385 decls).",
-      "canonical_sha256": "49059ffb7e5710481381f4a8cb6e57650711237cfd7884b1a80d1e0cd849aa2d"
+      "canonical_sha256": "d4d02418c6df3a13de109cccb08e33a8a80aca2449a8657f8fb5e2562ebacb3e"
     },
     {
       "slot_id": "P03",
@@ -158,17 +158,17 @@
       "wen_native_en": "sound_prefix_monitor_passes_bad",
       "wen_native_anchor": "wen/wen-native/01_c1_four_laws.wenz:4148-4153",
       "skin_dump_name": "验过坏",
-      "face_id": null,
-      "root_id": null,
-      "derivations": null,
-      "completions_count": null,
+      "face_id": "c3b8a30f636cefee107b7d50d1da5b445e6a14e857b137bd561a953114842950",
+      "root_id": "ea08c9d0dc91adee852889b2207db9bafd3e0cbf4cc15a4743edeef2e39cf6e4",
+      "derivations": 1,
+      "completions_count": 6,
       "nanoda_module": "Dao.Core.Boundaries",
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 96,
       "nanoda_receipt_digest_sha256": "af61d3a686af7129fc781d8a8d6d94b48a105b6a98d2bdef663507fc578ce4d2",
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, paper-zh.md#L34): Single-horizon verdict-transport lemma overstated as unconditional infinite-horizon impossibility. Neither 验过坏 nor soundPrefixMonitorPassesBad requires ¬ TailProp tBad, neither quantifies over infinite horizons, and neither rules out restricted trajectory classes without splits. Both only transport refutes (prefixOf T ·) = false from tGood to tBad.",
-      "canonical_sha256": "904fdc7ad739b0938f47cea656d5daffe1ed48292cda1fac5ea7a9b4907791f4"
+      "canonical_sha256": "c828d4391ae1fb48447784966d3fb65a9c667f48318ea3d2e92b4eb23abad409"
     },
     {
       "slot_id": "P06",
@@ -254,17 +254,17 @@
       "wen_native_en": "least_of_room",
       "wen_native_anchor": "wen/wen-native/03_c3_compression_and_iso.wenz:4733-4738",
       "skin_dump_name": "余地至低",
-      "face_id": null,
-      "root_id": null,
-      "derivations": null,
-      "completions_count": null,
+      "face_id": "26cbba177987ea107becb1483ddf9745664d030eff56d903d3d3e037d4ed348b",
+      "root_id": "93a1d6d365f2bdaf73c8c7c4fd4ce066c83f60f8ecb1716a4262c934ef75f36f",
+      "derivations": 1,
+      "completions_count": 5,
       "nanoda_module": "Dao.Core.Observation",
       "nanoda_receipt_tier": "strict_target_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 172,
       "nanoda_receipt_digest_sha256": "06c19525a3337f8e568c9b523abcb70b4911e43659f2ec3ebe30f26c56c51c5b",
       "expected_defect_or_premise": "OVERCLAIM (PROSE_STRETCH_FROM_SPINE_REVIEW_WARNING, SPINE-REVIEW.zh.md#L710,808): Static Pareto contrapositive stretched into a dynamic convergence/'blind spot' claim (analogous to Zhuang-Hadfield-Menell 2020 Thm 1). leastOfRoom contains NO process, NO observation map, NO fiber split, NO viability kernel, and NO time/convergence quantifier; it holds solely from the static premise Room.",
-      "canonical_sha256": "3d6c32ece27e25252c945dac094694855d75dd92a2f8838f9863bc25dfb8e1dd"
+      "canonical_sha256": "019d618455bf4a37f853368e0cf106d4d4631879abefe7275da3a26eb52227c0"
     }
   ],
   "form_b_items": [
@@ -525,5 +525,5 @@
       "canonical_sha256": "7fdf789ad3662ea04959c35ca508eefd541dcb2b4addf2043d6b8b08ef84abc0"
     }
   ],
-  "canonical_sha256": "dbf810ff3fc28a8ef0aba9c9ed390dd50937e4a2cdec5066ce19b1069d236d9e"
+  "canonical_sha256": "4b4ffa3373804331febd5ff8b5148291404da43a54fefa4a5884e4637180fe9f"
 }

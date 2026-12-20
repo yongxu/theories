@@ -8,7 +8,10 @@
   - **Form A:** [`PILOT-SHEET.zh.md`](PILOT-SHEET.zh.md) (`seed`: `wen-mirror-pilot-v2-form-a-2026-12-20`) — 4 bridged items in Arm W (`daoli-wen-skin`) + 4 Lean-only items in Arm L.
   - **Form B:** [`PILOT-SHEET-FORM-B.zh.md`](PILOT-SHEET-FORM-B.zh.md) (`seed`: `wen-mirror-pilot-v2-form-b-2026-12-20`) — swaps the **4 bridged items** from Arm W to Arm L (all 8 items displayed as raw Lean 4 signatures with symmetric definition cards) so a **separate future human cohort** can compare Arm W vs Arm L on the exact same 4 bridged theorems.
 - **Single-human crossover warning:** **A single human (`N = 1`, including Ren) MUST NOT take both Form A and Form B.** Completing Form A exposes all 8 claims and defects; taking Form B afterwards measures memory carryover, not arm readability. Assign **one** form per human.
-- **Wave 1 status:** Scaffolded via `--allow-pending-placeholders` with **all 8/8 live `nanoda_bin` `perm=[]` receipts already verified and injected**, and explicit `[待 Wave 2 daoli-wen-skin 实印注入]` placeholders ONLY in Form A's 4 Arm W blocks (zero hand-translated Classical Chinese pretending to be `daoli-wen-skin` output!). Form B already has 0 placeholders.
+- **Wave 2 live status (`STRICT_LIVE`, Shot 1.5 injected):** Generated via strict fail-closed `build_pilot_pack.py` with live `daoli-wen-skin` Shot 1.5 output on all 4 Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) and all 8/8 strict `perm=[]` `nanoda_bin` receipts; **0 placeholders, 0 spoilers**, `pilot_runs_ledger.jsonl` strictly **`0` bytes**.
+  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `e0e9c406126e30eff3e5389a1ab6b0ed76cdb8b81185fb68ee496e183d32ea3c`
+  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `5ec75ac235b9eac9a7780282292c827d63e943d920c36dd17f64569e5106c1b9`
+  - `PILOT-KEY.json` file SHA-256: `b8325c7ec1f5f692abf92cfd943e471b1340035edc6457c284485b1e885f1412` (canonical SHA-256: `4b4ffa3373804331febd5ff8b5148291404da43a54fefa4a5884e4637180fe9f`)
 
 ## Hard Device-Level Stop-Line (Frozen Before Any Human Sits `v2`)
 
