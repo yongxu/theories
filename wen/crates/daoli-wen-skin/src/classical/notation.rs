@@ -747,12 +747,21 @@ fn probe_note_row_inner(row: &Note, view: StoreView<'_, Xing>, table: &SkinSideT
         )
         .map_err(|e| e.to_string())?;
         let pred_name = String::from("pred");
+        let val_name = String::from("probe_val");
         params.push(Binder {
             name: pred_name.clone(),
-            ty: Term::Arrow { doms: alloc::vec![cod_ast], cod: Box::new(Term::Prop) },
+            ty: Term::Arrow { doms: alloc::vec![cod_ast.clone()], cod: Box::new(Term::Prop) },
         });
-        let papp = Term::App { head: Box::new(Term::Ident(pred_name)), args: alloc::vec![app] };
-        Term::Arrow { doms: alloc::vec![papp.clone()], cod: Box::new(papp) }
+        let papp = Term::App {
+            head: Box::new(Term::Ident(pred_name)),
+            args: alloc::vec![Term::Ident(val_name.clone())],
+        };
+        Term::Let {
+            name: val_name,
+            ty: Box::new(cod_ast),
+            val: Box::new(app),
+            body: Box::new(Term::Arrow { doms: alloc::vec![papp.clone()], cod: Box::new(papp) }),
+        }
     };
     let decl = DeclAst {
         reach: Reach::In,

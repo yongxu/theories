@@ -13,6 +13,7 @@
 //! lockstep by [`super::readings::raw_readings`] under rule A1.
 
 use alloc::boxed::Box;
+use alloc::collections::BTreeSet;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec;
@@ -125,6 +126,7 @@ struct P<'a> {
     i: usize,
     end: usize,
     scope: Vec<(String, Kind)>,
+    used: BTreeSet<String>,
     depth: u32,
 }
 
@@ -283,15 +285,26 @@ impl<'a> P<'a> {
         }
     }
 
-    /// A local name that is not in scope yet.
+    /// A local name that is not in scope yet (and under Layer 2, not already
+    /// used earlier in the current `.` sentence, `名一`).
     fn fresh_local(&mut self) -> R<String> {
         match self.peek() {
             Some(Tok::Local(n)) => {
                 if self.lookup(n).is_some() {
                     return self.err("E-CLS-SHADOW", format!("`{}` is already in scope; a name is bound once", n));
                 }
+                if !self.notation.is_empty() && self.used.contains(n) {
+                    return self.err(
+                        "E-CLS-REUSE",
+                        format!("`{}` was already bound earlier in this sentence (rule 名一)", n),
+                    );
+                }
+                let n = n.clone();
+                if !self.notation.is_empty() {
+                    self.used.insert(n.clone());
+                }
                 self.i += 1;
-                Ok(n.clone())
+                Ok(n)
             }
             Some(Tok::Global(n)) => {
                 self.err("E-CLS-SHADOW", format!("`{}` is a registered name and cannot be bound", n))
@@ -1287,6 +1300,7 @@ impl<'a> P<'a> {
         let mut rec_name = None;
         if kind == SigKind::Ind {
             while self.eat(&Tok::Kw(Ck::Ctor)) {
+                self.used.clear();
                 let c = self.decl_name()?;
                 self.expect(Tok::Comma)?;
                 self.expect_kw(Ck::Of)?;
@@ -1333,7 +1347,15 @@ pub fn parse_raw_signature(src: &str, lexicon: &Lexicon) -> Result<RawItem, Clas
 /// The deterministic Layer-2 reader alone (for gate comparisons).
 pub fn parse_raw_signature_deterministic(src: &str, lexicon: &Lexicon) -> Result<RawItem, ClassicalError> {
     let toks = lex(src, lexicon)?;
-    let mut p = P { toks: &toks, notation: lexicon.notation(), i: 0, end: src.len(), scope: Vec::new(), depth: 0 };
+    let mut p = P {
+        toks: &toks,
+        notation: lexicon.notation(),
+        i: 0,
+        end: src.len(),
+        scope: Vec::new(),
+        used: BTreeSet::new(),
+        depth: 0,
+    };
     p.item()
 }
 

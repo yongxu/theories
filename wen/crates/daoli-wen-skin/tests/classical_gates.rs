@@ -1044,10 +1044,10 @@ fn the_trunk_notation_table_is_checked_before_use() {
     for (k, v) in open_reasons {
         println!("  PROV open x{}: {}", v, k);
     }
-    assert_eq!(hw_admitted.len(), 25);
-    assert_eq!(hw_prov.len(), 5);
-    assert_eq!(report.runtime.len(), 192);
-    assert_eq!(report.provisional.len(), 783);
+    assert_eq!(hw_admitted.len(), 30);
+    assert_eq!(hw_prov.len(), 0);
+    assert_eq!(report.runtime.len(), 957);
+    assert_eq!(report.provisional.len(), 18);
     assert_eq!(hw_admitted.len() + hw_prov.len(), 30);
     assert_eq!(report.runtime.len() + report.provisional.len(), 975);
     assert!(report.overlaps.iter().any(|(a, b, _)| a == "继" && b == "继不逾零"));
@@ -1732,6 +1732,30 @@ fn layer2_grammar_positive_and_negative_gates() {
     err_code("立律曰试。凡甲属理境，一曰甲。", &lx, "E-CLS-ORDINAL");
     err_code("立律曰试。凡甲、乙、丙属理境，一曰一曰甲；二曰乙；二曰丙。", &lx, "E-CLS-ORDINAL");
 
+    // 名一 (S5): under Layer 2, sibling reuse within the same `.` sentence is refused
+    // with `E-CLS-REUSE` (deterministic) and 0 derivations (all-readings).
+    for reused in [
+        "立律曰试。一曰凡甲属理境，甲；二曰凡甲属理境，甲。",
+        "立律曰试。凡甲属理境，令乙为凡丙属理境，丙；凡丙属理境，甲。",
+        "立律曰试。有甲属数使空；且有甲属数使空。",
+        "立律曰试。凡甲属理境，若凡乙属理境，乙；且凡乙属理境，乙；则甲。",
+        "立律曰试。一曰令甲为凡乙属理境，乙；空；二曰令甲为凡丙属理境，丙；空。",
+    ] {
+        // Use valid top-level forms for `E-CLS-REUSE` (for the 3rd case, `有` inside `一曰`/`二曰`).
+        let src = if reused.contains("；且有") {
+            "立律曰试。一曰有甲属数使空；二曰有甲属数使空。"
+        } else {
+            reused
+        };
+        err_code(src, &lx, "E-CLS-REUSE");
+        let rr = raw_readings(src, &lx).unwrap();
+        assert_eq!(rr.derivations, 0, "{src}: expected 0 derivations under 名一, got {}", rr.derivations);
+    }
+    // Under Layer 1, sibling reuse across closed frames remains legal (no regression).
+    assert!(parse_raw_signature("立律曰试。凡甲属理境，令乙为凡丙属理境，丙；若凡丙属理境，丙；则甲。", &lx_plain).is_ok());
+    // Distinct `.` sentences in an `Ind` may reuse names from a previous constructor sentence.
+    ok1("立型曰试型。属零阶之型。其构曰试甲，属凡甲属理境，试型。其构曰试乙，属凡甲属理境，试型。其归曰试归。");
+
     // 句九: default open role `以…于…` & E-CLS-ROLE
     ok1("立律曰试。凡甲属五值海廷，四子集以甲。");
     err_code("立律曰试。凡甲、乙属五值海廷，四子集以甲与乙。", &lx, "E-CLS-ROLE");
@@ -1823,7 +1847,8 @@ fn layer2_non_omitting_forms_round_trip_and_yin3() {
     assert!(texts[1].contains("非甲或乙"), "conn: {}", texts[1]);
     assert!(texts[2].contains("四子集以甲") && texts[2].contains("四子集以甲、乙之五值合"), "role: {}", texts[2]);
     assert!(texts[3].contains("一曰") && texts[3].contains("二曰若"), "enum: {}", texts[3]);
-    assert!(texts[4].contains("令乙为自甲至理境之映；") && texts[4].contains("自乙至甲至理境之映"), "yin3: {}", texts[4]);
+    // 名二 (S5): `入乙` is allocated before printing its type, so the inner `令` naming step is `丙`.
+    assert!(texts[4].contains("令丙为自甲至理境之映；") && texts[4].contains("入乙属自丙至甲至理境之映"), "yin3: {}", texts[4]);
 
     for (i, (d, t)) in unit.decls.iter_mut().zip(&texts).enumerate() {
         let lx = Lexicon::visible(l.store.view(), &l.table, want.face, i).with_notation(&notation);
@@ -2028,7 +2053,7 @@ fn json_escape(s: &str) -> String {
 fn dump_pilot_classical_json() {
     use daoli_wen_skin::classical::{complete_item, parse_raw_signature, raw_readings, READINGS_BUDGET};
     let out_path = std::env::var("PILOT_DUMP_OUT").expect("set PILOT_DUMP_OUT=/path/to/dump.json");
-    let targets = ["微子涌现宏子", "验过坏", "合核极", "闭蕴破证"];
+    let targets = ["闭蕴破证", "合核极", "验过坏", "余地至低", "达升判", "微子涌现宏子"];
     let full = load();
     let asts = corpus_asts();
     let notation = Notation::for_table(TRUNK_NOTATION, full.store.view(), &full.table).unwrap().runtime;

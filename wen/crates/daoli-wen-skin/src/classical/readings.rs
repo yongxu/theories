@@ -15,6 +15,7 @@
 //! budget is refused too: fail closed.
 
 use alloc::boxed::Box;
+use alloc::collections::BTreeSet;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec;
@@ -73,6 +74,7 @@ struct CInfo {
 }
 
 type Sc = Vec<(String, K)>;
+type Used = BTreeSet<String>;
 
 #[derive(Clone)]
 enum It {
@@ -384,7 +386,7 @@ impl<'a> E<'a> {
     }
 
     /// Every `有` existential prefix token starting at `i` (only when followed by a fresh local).
-    fn exists_prefix_at(&self, i: usize, sc: &Sc) -> Vec<(&'a Note, usize)> {
+    fn exists_prefix_at(&self, i: usize, sc: &Sc, used: &Used) -> Vec<(&'a Note, usize)> {
         let mut out = Vec::new();
         let Some(ws) = self.words.get(i) else {
             return out;
@@ -392,7 +394,7 @@ impl<'a> E<'a> {
         for (w, e) in ws {
             if let Tok::Global(name) = w {
                 if let Some(note) = self.notation.is_exists_word(name) {
-                    if !self.fresh(*e, sc).is_empty() {
+                    if !self.fresh(*e, sc, used).is_empty() {
                         out.push((note, *e));
                     }
                 }
@@ -401,12 +403,12 @@ impl<'a> E<'a> {
         out
     }
 
-    fn starts_bform(&self, i: usize, sc: &Sc) -> bool {
+    fn starts_bform(&self, i: usize, sc: &Sc, used: &Used) -> bool {
         let kw_bform = self
             .ws(i)
             .iter()
             .any(|(w, _)| matches!(w, Tok::Kw(Ck::Forall | Ck::Fun | Ck::If | Ck::Let | Ck::Abbr)));
-        kw_bform || !self.exists_prefix_at(i, sc).is_empty()
+        kw_bform || !self.exists_prefix_at(i, sc, used).is_empty()
     }
 
     // ------------------------------------------------------------ levels
@@ -475,7 +477,16 @@ impl<'a> E<'a> {
 
     // ------------------------------------------------------------ terms
 
-    fn atom(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<((RawTerm, Bk), usize)> {
+    fn track(&self, used: &Used, n: &str) -> Used {
+        if self.notation.is_empty() {
+            return Used::new();
+        }
+        let mut u = used.clone();
+        u.insert(String::from(n));
+        u
+    }
+
+    fn atom(&mut self, i: usize, sc: &Sc, used: &Used, d: u32) -> Vec<((RawTerm, Bk), Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
@@ -483,46 +494,54 @@ impl<'a> E<'a> {
         let mut ranked = false;
         for (w, e) in self.ws(i) {
             match w {
-                Tok::Global(n) => out.push(((RawTerm::Ident(n.clone()), Bk::Global(n)), e)),
+                Tok::Global(n) => out.push(((RawTerm::Ident(n.clone()), Bk::Global(n)), used.clone(), e)),
                 Tok::Local(n) => match lookup(sc, &n).cloned() {
-                    Some(K::Bound { .. }) => out.push(((RawTerm::Ident(n), Bk::Other), e)),
-                    Some(K::Abbr { term, .. }) => out.push(((term, Bk::Other), e)),
+                    Some(K::Bound { .. }) => out.push(((RawTerm::Ident(n), Bk::Other), used.clone(), e)),
+                    Some(K::Abbr { term, .. }) => out.push(((term, Bk::Other), used.clone(), e)),
                     Some(K::Level) => ranked = true,
                     None => {}
                 },
-                Tok::Kw(Ck::Prop) => out.push(((RawTerm::Prop, Bk::Other), e)),
+                Tok::Kw(Ck::Prop) => out.push(((RawTerm::Prop, Bk::Other), used.clone(), e)),
                 Tok::Kw(Ck::Zero | Ck::Succ | Ck::Max | Ck::IMax) | Tok::Num(_) => ranked = true,
                 Tok::Kw(Ck::From) => {
-                    for (c, p) in self.clause(e, sc, false, false, d + 1) {
-                        self.fn_type(p, vec![c], sc, d, &mut out);
+                    for (c, u1, p) in self.clause(e, sc, used, false, false, d + 1) {
+                        self.fn_type(p, vec![c], sc, &u1, d, &mut out);
                     }
                 }
                 _ => {}
             }
         }
         if ranked {
-            out.extend(self.ranked(i, sc, d).into_iter().map(|(t, e)| ((t, Bk::Other), e)));
+            out.extend(self.ranked(i, sc, d).into_iter().map(|(t, e)| ((t, Bk::Other), used.clone(), e)));
         }
         out
     }
 
     /// After `自D`: `至C` then either `之映` or another `至`.
-    fn fn_type(&mut self, p: usize, doms: Vec<RawTerm>, sc: &Sc, d: u32, out: &mut Vec<((RawTerm, Bk), usize)>) {
+    fn fn_type(
+        &mut self,
+        p: usize,
+        doms: Vec<RawTerm>,
+        sc: &Sc,
+        used: &Used,
+        d: u32,
+        out: &mut Vec<((RawTerm, Bk), Used, usize)>,
+    ) {
         let Some(q) = self.kw(p, Ck::To) else {
             return;
         };
-        for (c, r) in self.clause(q, sc, false, false, d + 1) {
+        for (c, u1, r) in self.clause(q, sc, used, false, false, d + 1) {
             if let Some(t) = self.kw(r, Ck::Poss).and_then(|s| self.kw(s, Ck::Map)) {
-                out.push(((RawTerm::Arrow { doms: doms.clone(), cod: Box::new(c.clone()) }, Bk::Other), t));
+                out.push(((RawTerm::Arrow { doms: doms.clone(), cod: Box::new(c.clone()) }, Bk::Other), u1.clone(), t));
             }
             let mut more = doms.clone();
             more.push(c);
-            self.fn_type(r, more, sc, d + 1, out);
+            self.fn_type(r, more, sc, &u1, d + 1, out);
         }
     }
 
     /// Every head valid right after `之` given the argument list `args`.
-    fn poss_head(&mut self, q: usize, args: &[RawTerm], sc: &Sc, d: u32) -> Vec<((RawTerm, bool), usize)> {
+    fn poss_head(&mut self, q: usize, args: &[RawTerm], sc: &Sc, used: &Used, d: u32) -> Vec<((RawTerm, bool), Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
@@ -534,7 +553,7 @@ impl<'a> E<'a> {
                         if args.len() == note.said.len() {
                             let said: Vec<(usize, RawTerm)> =
                                 note.said.iter().copied().zip(args.iter().cloned()).collect();
-                            out.push(((make_note_app(note, said), note.said.len() == 1), r));
+                            out.push(((make_note_app(note, said), note.said.len() == 1), used.clone(), r));
                         }
                     }
                 }
@@ -543,31 +562,31 @@ impl<'a> E<'a> {
                         if args.len() == note.said.len() {
                             let said: Vec<(usize, RawTerm)> =
                                 note.said.iter().copied().zip(args.iter().cloned()).collect();
-                            out.push(((make_note_app(note, said), note.said.len() == 1), r));
+                            out.push(((make_note_app(note, said), note.said.len() == 1), used.clone(), r));
                         }
                     } else {
-                        out.push(((RawTerm::App { head: Box::new(RawTerm::Ident(n)), args: args.to_vec() }, false), r));
+                        out.push(((RawTerm::App { head: Box::new(RawTerm::Ident(n)), args: args.to_vec() }, false), used.clone(), r));
                     }
                 }
                 Tok::Local(n) => match lookup(sc, &n).cloned() {
                     Some(K::Bound { unary }) => {
-                        out.push(((RawTerm::App { head: Box::new(RawTerm::Ident(n)), args: args.to_vec() }, unary), r));
+                        out.push(((RawTerm::App { head: Box::new(RawTerm::Ident(n)), args: args.to_vec() }, unary), used.clone(), r));
                     }
                     Some(K::Abbr { term, unary }) => {
-                        out.push(((RawTerm::App { head: Box::new(term), args: args.to_vec() }, unary), r));
+                        out.push(((RawTerm::App { head: Box::new(term), args: args.to_vec() }, unary), used.clone(), r));
                     }
                     _ => {}
                 },
                 Tok::Kw(Ck::Prop) => {
-                    out.push(((RawTerm::App { head: Box::new(RawTerm::Prop), args: args.to_vec() }, false), r));
+                    out.push(((RawTerm::App { head: Box::new(RawTerm::Prop), args: args.to_vec() }, false), used.clone(), r));
                 }
                 Tok::Kw(Ck::From) => {
                     let mut fns = Vec::new();
-                    for (c, p) in self.clause(r, sc, false, false, d + 1) {
-                        self.fn_type(p, vec![c], sc, d, &mut fns);
+                    for (c, u1, p) in self.clause(r, sc, used, false, false, d + 1) {
+                        self.fn_type(p, vec![c], sc, &u1, d, &mut fns);
                     }
-                    for ((f, _), end) in fns {
-                        out.push(((RawTerm::App { head: Box::new(f), args: args.to_vec() }, false), end));
+                    for ((f, _), u2, end) in fns {
+                        out.push(((RawTerm::App { head: Box::new(f), args: args.to_vec() }, false), u2, end));
                     }
                 }
                 _ => {}
@@ -575,20 +594,20 @@ impl<'a> E<'a> {
         }
         // Ranked heads (`甲阶之名`) after `之`: plain Layer-1 application (`表六` #1).
         for (f, r) in self.ranked(q, sc, d) {
-            out.push(((RawTerm::App { head: Box::new(f), args: args.to_vec() }, false), r));
+            out.push(((RawTerm::App { head: Box::new(f), args: args.to_vec() }, false), used.clone(), r));
         }
         out
     }
 
     /// Every chain that starts at `i` (T5 / 序二), with `CInfo`.
-    fn chain(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<((RawTerm, CInfo), usize)> {
+    fn chain(&mut self, i: usize, sc: &Sc, used: &Used, d: u32) -> Vec<((RawTerm, CInfo), Used, usize)> {
         let mut out = Vec::new();
-        let mut todo: Vec<(Vec<RawTerm>, bool, Bk, bool, bool, bool, usize)> = self
-            .atom(i, sc, d + 1)
+        let mut todo: Vec<(Vec<RawTerm>, bool, Bk, bool, bool, bool, Used, usize)> = self
+            .atom(i, sc, used, d + 1)
             .into_iter()
-            .map(|((a, bk), e)| (vec![a], true, bk, false, false, true, e))
+            .map(|((a, bk), u, e)| (vec![a], true, bk, false, false, true, u, e))
             .collect();
-        while let Some((list, bare, bk, seen_poss, is_single, single_unary, p)) = todo.pop() {
+        while let Some((list, bare, bk, seen_poss, is_single, single_unary, u, p)) = todo.pop() {
             if !self.tick() {
                 return out;
             }
@@ -599,11 +618,11 @@ impl<'a> E<'a> {
                     is_single_head_chain: is_single,
                     single_head_unary: single_unary,
                 };
-                out.push(((list[0].clone(), info), p));
+                out.push(((list[0].clone(), info), u.clone(), p));
             }
             if let Some(q) = self.kw(p, Ck::Poss) {
                 let first_len = list.len();
-                for ((app, unary), r) in self.poss_head(q, &list, sc, d + 1) {
+                for ((app, unary), u2, r) in self.poss_head(q, &list, sc, &u, d + 1) {
                     let (new_is_single, new_single_unary) = if !seen_poss {
                         if first_len == 1 {
                             (true, unary)
@@ -613,56 +632,56 @@ impl<'a> E<'a> {
                     } else {
                         (is_single, single_unary)
                     };
-                    todo.push((vec![app], false, Bk::Other, true, new_is_single, new_single_unary, r));
+                    todo.push((vec![app], false, Bk::Other, true, new_is_single, new_single_unary, u2, r));
                 }
             }
             if let Some(q) = self.at(p, &Tok::Pause) {
-                for ((a, _), r) in self.atom(q, sc, d + 1) {
+                for ((a, _), u2, r) in self.atom(q, sc, &u, d + 1) {
                     let mut v = list.clone();
                     v.push(a);
-                    todo.push((v, false, Bk::Other, seen_poss, is_single, single_unary, r));
+                    todo.push((v, false, Bk::Other, seen_poss, is_single, single_unary, u2, r));
                 }
             }
         }
         out
     }
 
-    fn chain_arg(&mut self, i: usize, sc: &Sc, after_with: bool, d: u32) -> Vec<(RawTerm, usize)> {
-        self.chain(i, sc, d)
+    fn chain_arg(&mut self, i: usize, sc: &Sc, used: &Used, after_with: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
+        self.chain(i, sc, used, d)
             .into_iter()
-            .filter(|((_, info), _)| {
+            .filter(|((_, info), _, _)| {
                 !(after_with && !self.notation.is_empty() && info.is_single_head_chain && !info.single_head_unary)
             })
-            .map(|((t, _), e)| (t, e))
+            .map(|((t, _), u, e)| (t, u, e))
             .collect()
     }
 
     /// `obj ::= chain ( OP chain )*` (`句二`, single operator, left-associative).
-    fn obj(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<((RawTerm, CInfo, bool), usize)> {
+    fn obj(&mut self, i: usize, sc: &Sc, used: &Used, d: u32) -> Vec<((RawTerm, CInfo, bool), Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        let mut todo: Vec<(RawTerm, CInfo, Option<String>, usize)> = Vec::new();
-        for ((lhs, info), p) in self.chain(i, sc, d + 1) {
-            out.push(((lhs.clone(), info.clone(), false), p));
+        let mut todo: Vec<(RawTerm, CInfo, Option<String>, Used, usize)> = Vec::new();
+        for ((lhs, info), u1, p) in self.chain(i, sc, used, d + 1) {
+            out.push(((lhs.clone(), info.clone(), false), u1.clone(), p));
             for (op, q) in self.op_at(p) {
-                for ((rhs, _), r) in self.chain(q, sc, d + 1) {
+                for ((rhs, _), u2, r) in self.chain(q, sc, &u1, d + 1) {
                     let app = make_note_app(op, vec![(op.said[0], lhs.clone()), (op.said[1], rhs)]);
-                    todo.push((app, CInfo { bare: false, head_kind: Bk::Other, is_single_head_chain: false, single_head_unary: true }, Some(op.word.clone()), r));
+                    todo.push((app, CInfo { bare: false, head_kind: Bk::Other, is_single_head_chain: false, single_head_unary: true }, Some(op.word.clone()), u2, r));
                 }
             }
         }
-        while let Some((lhs, info, op_word, p)) = todo.pop() {
+        while let Some((lhs, info, op_word, u1, p)) = todo.pop() {
             if !self.tick() {
                 return out;
             }
-            out.push(((lhs.clone(), info.clone(), true), p));
+            out.push(((lhs.clone(), info.clone(), true), u1.clone(), p));
             for (op, q) in self.op_at(p) {
                 if op_word.as_deref() == Some(op.word.as_str()) {
-                    for ((rhs, _), r) in self.chain(q, sc, d + 1) {
+                    for ((rhs, _), u2, r) in self.chain(q, sc, &u1, d + 1) {
                         let app = make_note_app(op, vec![(op.said[0], lhs.clone()), (op.said[1], rhs)]);
-                        todo.push((app, info.clone(), op_word.clone(), r));
+                        todo.push((app, info.clone(), op_word.clone(), u2, r));
                     }
                 }
             }
@@ -671,31 +690,43 @@ impl<'a> E<'a> {
     }
 
     /// `yi_args ::= chain ( 与 chain )*`
-    fn yi_args(&mut self, p: usize, sc: &Sc, prior: Vec<RawTerm>, after_with: bool, d: u32, out: &mut Vec<(Vec<RawTerm>, usize)>) {
+    #[allow(clippy::too_many_arguments)]
+    fn yi_args(
+        &mut self,
+        p: usize,
+        sc: &Sc,
+        used: &Used,
+        prior: Vec<RawTerm>,
+        after_with: bool,
+        d: u32,
+        out: &mut Vec<(Vec<RawTerm>, Used, usize)>,
+    ) {
         if self.deep(d) || !self.tick() {
             return;
         }
-        for (a, q) in self.chain_arg(p, sc, after_with, d + 1) {
+        for (a, u1, q) in self.chain_arg(p, sc, used, after_with, d + 1) {
             let mut v = prior.clone();
             v.push(a);
-            out.push((v.clone(), q));
+            out.push((v.clone(), u1.clone(), q));
             if let Some(r) = self.kw(q, Ck::With) {
-                self.yi_args(r, sc, v, true, d + 1, out);
+                self.yi_args(r, sc, &u1, v, true, d + 1, out);
             }
         }
     }
 
     /// `args ::= ( chain 与 )* last`
+    #[allow(clippy::too_many_arguments)]
     fn args(
         &mut self,
         p: usize,
         prior: Vec<RawTerm>,
         after_with: bool,
         sc: &Sc,
+        used: &Used,
         hyp_open: bool,
         in_enum: bool,
         d: u32,
-        out: &mut Vec<(Vec<RawTerm>, usize)>,
+        out: &mut Vec<(Vec<RawTerm>, Used, usize)>,
     ) {
         if self.deep(d) || !self.tick() {
             return;
@@ -705,46 +736,56 @@ impl<'a> E<'a> {
             v.push(a);
             v
         };
-        if self.starts_bform(p, sc) {
-            for (c, q) in self.bform(p, sc, hyp_open, in_enum, d + 1) {
+        if self.starts_bform(p, sc, used) {
+            for (c, u1, q) in self.bform(p, sc, used, hyp_open, in_enum, d + 1) {
                 if self.bform_closed(q, hyp_open) {
-                    out.push((app(c), q));
+                    out.push((app(c), u1, q));
                 }
             }
         }
-        for (a, applied, q) in self.last_term(p, after_with, sc, hyp_open, in_enum, d + 1) {
+        for (a, applied, u1, q) in self.last_term(p, after_with, sc, used, hyp_open, in_enum, d + 1) {
             let v = app(a);
-            out.push((v.clone(), q));
+            out.push((v.clone(), u1.clone(), q));
             if !applied {
                 if let Some(r) = self.kw(q, Ck::With) {
-                    self.args(r, v, true, sc, hyp_open, in_enum, d + 1, out);
+                    self.args(r, v, true, sc, &u1, hyp_open, in_enum, d + 1, out);
                 }
             }
         }
     }
 
     /// `last_term`: `chain | NAME 以 … | word 于 …`
-    fn last_term(&mut self, i: usize, after_with: bool, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, bool, usize)> {
+    #[allow(clippy::too_many_arguments)]
+    fn last_term(
+        &mut self,
+        i: usize,
+        after_with: bool,
+        sc: &Sc,
+        used: &Used,
+        hyp_open: bool,
+        in_enum: bool,
+        d: u32,
+    ) -> Vec<(RawTerm, bool, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for ((h, info), j) in self.chain(i, sc, d + 1) {
+        for ((h, info), u1, j) in self.chain(i, sc, used, d + 1) {
             if after_with && !self.notation.is_empty() && info.is_single_head_chain && !info.single_head_unary {
                 continue;
             }
-            out.push((h.clone(), false, j));
+            out.push((h.clone(), false, u1.clone(), j));
             if info.bare {
                 if let Some(k) = self.kw(j, Ck::At) {
                     let mut ys = Vec::new();
-                    self.args(k, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut ys);
-                    for (vs, end) in ys {
-                        out.push((RawTerm::App { head: Box::new(h.clone()), args: vs }, true, end));
+                    self.args(k, Vec::new(), false, sc, &u1, hyp_open, in_enum, d + 1, &mut ys);
+                    for (vs, u2, end) in ys {
+                        out.push((RawTerm::App { head: Box::new(h.clone()), args: vs }, true, u2, end));
                     }
                 }
                 if let Some(k) = self.kw(j, Ck::By) {
-                    for (t, end) in self.role_head_after_by(k, &info.head_kind, sc, hyp_open, in_enum, d + 1) {
-                        out.push((t, true, end));
+                    for (t, u2, end) in self.role_head_after_by(k, &info.head_kind, sc, &u1, hyp_open, in_enum, d + 1) {
+                        out.push((t, true, u2, end));
                     }
                 }
             }
@@ -752,15 +793,17 @@ impl<'a> E<'a> {
         out
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn role_head_after_by(
         &mut self,
         k: usize,
         head_kind: &Bk,
         sc: &Sc,
+        used: &Used,
         hyp_open: bool,
         in_enum: bool,
         d: u32,
-    ) -> Vec<(RawTerm, usize)> {
+    ) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         let Bk::Global(name) = head_kind else {
             return out;
@@ -769,29 +812,29 @@ impl<'a> E<'a> {
             return out;
         };
         let mut yis = Vec::new();
-        self.yi_args(k, sc, Vec::new(), false, d + 1, &mut yis);
-        for (yi_args, q) in yis {
+        self.yi_args(k, sc, used, Vec::new(), false, d + 1, &mut yis);
+        for (yi_args, u1, q) in yis {
             if yi_args.len() != note.yi.len() {
                 continue;
             }
             if note.open {
-                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(note.item.clone())), args: yi_args.clone() }, q));
+                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(note.item.clone())), args: yi_args.clone() }, u1.clone(), q));
                 if let Some(r) = self.kw(q, Ck::At) {
                     let mut yus = Vec::new();
-                    self.args(r, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut yus);
-                    for (yu_args, end) in yus {
+                    self.args(r, Vec::new(), false, sc, &u1, hyp_open, in_enum, d + 1, &mut yus);
+                    for (yu_args, u2, end) in yus {
                         let mut args = yi_args.clone();
                         args.extend(yu_args);
-                        out.push((RawTerm::App { head: Box::new(RawTerm::Ident(note.item.clone())), args }, end));
+                        out.push((RawTerm::App { head: Box::new(RawTerm::Ident(note.item.clone())), args }, u2, end));
                     }
                 }
             } else if note.yu.is_empty() {
                 let said: Vec<(usize, RawTerm)> = note.yi.iter().copied().zip(yi_args).collect();
-                out.push((make_note_app(note, said), q));
+                out.push((make_note_app(note, said), u1, q));
             } else if let Some(r) = self.kw(q, Ck::At) {
                 let mut yus = Vec::new();
-                self.args(r, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut yus);
-                for (yu_args, end) in yus {
+                self.args(r, Vec::new(), false, sc, &u1, hyp_open, in_enum, d + 1, &mut yus);
+                for (yu_args, u2, end) in yus {
                     if yu_args.len() == note.yu.len() {
                         let mut said = Vec::with_capacity(yi_args.len() + yu_args.len());
                         for (idx, a) in note.yi.iter().copied().zip(&yi_args) {
@@ -800,7 +843,7 @@ impl<'a> E<'a> {
                         for (idx, a) in note.yu.iter().copied().zip(yu_args) {
                             said.push((idx, a));
                         }
-                        out.push((make_note_app(note, said), end));
+                        out.push((make_note_app(note, said), u2, end));
                     }
                 }
             }
@@ -809,30 +852,30 @@ impl<'a> E<'a> {
     }
 
     /// `robj ::= obj | NAME 以 … | word 于 … | bform` (`句三`).
-    fn robj(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn robj(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        if self.starts_bform(i, sc) {
-            for (c, q) in self.bform(i, sc, hyp_open, in_enum, d + 1) {
+        if self.starts_bform(i, sc, used) {
+            for (c, u1, q) in self.bform(i, sc, used, hyp_open, in_enum, d + 1) {
                 if self.bform_closed(q, hyp_open) {
-                    out.push((c, q));
+                    out.push((c, u1, q));
                 }
             }
         }
-        for ((rhs, info, has_op), j) in self.obj(i, sc, d + 1) {
-            out.push((rhs.clone(), j));
+        for ((rhs, info, has_op), u1, j) in self.obj(i, sc, used, d + 1) {
+            out.push((rhs.clone(), u1.clone(), j));
             if !has_op && info.bare {
                 if let Some(k) = self.kw(j, Ck::At) {
                     let mut ys = Vec::new();
-                    self.args(k, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut ys);
-                    for (vs, end) in ys {
-                        out.push((RawTerm::App { head: Box::new(rhs.clone()), args: vs }, end));
+                    self.args(k, Vec::new(), false, sc, &u1, hyp_open, in_enum, d + 1, &mut ys);
+                    for (vs, u2, end) in ys {
+                        out.push((RawTerm::App { head: Box::new(rhs.clone()), args: vs }, u2, end));
                     }
                 }
                 if let Some(k) = self.kw(j, Ck::By) {
-                    out.extend(self.role_head_after_by(k, &info.head_kind, sc, hyp_open, in_enum, d + 1));
+                    out.extend(self.role_head_after_by(k, &info.head_kind, sc, &u1, hyp_open, in_enum, d + 1));
                 }
             }
         }
@@ -840,55 +883,55 @@ impl<'a> E<'a> {
     }
 
     /// `simple ::= obj REL robj | obj PRED … | term` (`句三`).
-    fn simple(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn simple(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for ((lhs, info, has_op), j) in self.obj(i, sc, d + 1) {
+        for ((lhs, info, has_op), u1, j) in self.obj(i, sc, used, d + 1) {
             // Bare chain or operator expression
-            out.push((lhs.clone(), j));
+            out.push((lhs.clone(), u1.clone(), j));
             // `word 于 args` or `NAME 以 …`
             if !has_op && info.bare {
                 if let Some(k) = self.kw(j, Ck::At) {
                     let mut ys = Vec::new();
-                    self.args(k, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut ys);
-                    for (vs, end) in ys {
-                        out.push((RawTerm::App { head: Box::new(lhs.clone()), args: vs }, end));
+                    self.args(k, Vec::new(), false, sc, &u1, hyp_open, in_enum, d + 1, &mut ys);
+                    for (vs, u2, end) in ys {
+                        out.push((RawTerm::App { head: Box::new(lhs.clone()), args: vs }, u2, end));
                     }
                 }
                 if let Some(k) = self.kw(j, Ck::By) {
-                    out.extend(self.role_head_after_by(k, &info.head_kind, sc, hyp_open, in_enum, d + 1));
+                    out.extend(self.role_head_after_by(k, &info.head_kind, sc, &u1, hyp_open, in_enum, d + 1));
                 }
             }
             // `obj REL robj`
             for (rel, q) in self.rel_at(j) {
-                for (rhs, end) in self.robj(q, sc, hyp_open, in_enum, d + 1) {
-                    out.push((make_note_app(rel, vec![(rel.said[0], lhs.clone()), (rel.said[1], rhs)]), end));
+                for (rhs, u2, end) in self.robj(q, sc, &u1, hyp_open, in_enum, d + 1) {
+                    out.push((make_note_app(rel, vec![(rel.said[0], lhs.clone()), (rel.said[1], rhs)]), u2, end));
                 }
             }
             // `obj PRED (以…)? (于…)?`
             for (pred, q) in self.pred_at(j) {
                 let subj = pred.subject.expect("subject role");
-                let mut yi_opts: Vec<(Vec<RawTerm>, usize)> = Vec::new();
+                let mut yi_opts: Vec<(Vec<RawTerm>, Used, usize)> = Vec::new();
                 if pred.yi.is_empty() {
-                    yi_opts.push((Vec::new(), q));
+                    yi_opts.push((Vec::new(), u1.clone(), q));
                 } else if let Some(k) = self.kw(q, Ck::By) {
                     let mut tmp = Vec::new();
-                    self.yi_args(k, sc, Vec::new(), false, d + 1, &mut tmp);
-                    yi_opts = tmp.into_iter().filter(|(v, _)| v.len() == pred.yi.len()).collect();
+                    self.yi_args(k, sc, &u1, Vec::new(), false, d + 1, &mut tmp);
+                    yi_opts = tmp.into_iter().filter(|(v, _, _)| v.len() == pred.yi.len()).collect();
                 }
-                for (yi_args, r) in yi_opts {
+                for (yi_args, u2, r) in yi_opts {
                     if pred.yu.is_empty() {
                         let mut said = vec![(subj, lhs.clone())];
                         for (idx, a) in pred.yi.iter().copied().zip(yi_args) {
                             said.push((idx, a));
                         }
-                        out.push((make_note_app(pred, said), r));
+                        out.push((make_note_app(pred, said), u2, r));
                     } else if let Some(s) = self.kw(r, Ck::At) {
                         let mut yus = Vec::new();
-                        self.args(s, Vec::new(), false, sc, hyp_open, in_enum, d + 1, &mut yus);
-                        for (yu_args, end) in yus {
+                        self.args(s, Vec::new(), false, sc, &u2, hyp_open, in_enum, d + 1, &mut yus);
+                        for (yu_args, u3, end) in yus {
                             if yu_args.len() == pred.yu.len() {
                                 let mut said = vec![(subj, lhs.clone())];
                                 for (idx, a) in pred.yi.iter().copied().zip(&yi_args) {
@@ -897,7 +940,7 @@ impl<'a> E<'a> {
                                 for (idx, a) in pred.yu.iter().copied().zip(yu_args) {
                                     said.push((idx, a));
                                 }
-                                out.push((make_note_app(pred, said), end));
+                                out.push((make_note_app(pred, said), u3, end));
                             }
                         }
                     }
@@ -910,31 +953,32 @@ impl<'a> E<'a> {
     // ------------------------------------------------------------ Layer-2 connectives & quantifiers
 
     /// `exists ::= 有 LOCAL ( 、 LOCAL )* 属 clause 使 concl` (`句七`).
-    fn exists(&mut self, i: usize, sc: &Sc, _hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn exists(&mut self, i: usize, sc: &Sc, used: &Used, _hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for (ex_note, e) in self.exists_prefix_at(i, sc) {
-            let mut named: Vec<(Vec<String>, usize)> = Vec::new();
-            let mut todo: Vec<(Vec<String>, usize)> = vec![(Vec::new(), e)];
-            while let Some((ns, p)) = todo.pop() {
-                for (n, q) in self.fresh(p, sc) {
+        for (ex_note, e) in self.exists_prefix_at(i, sc, used) {
+            let mut named: Vec<(Vec<String>, Used, usize)> = Vec::new();
+            let mut todo: Vec<(Vec<String>, Used, usize)> = vec![(Vec::new(), used.clone(), e)];
+            while let Some((ns, u_cur, p)) = todo.pop() {
+                for (n, q) in self.fresh(p, sc, &u_cur) {
                     if ns.contains(&n) {
                         continue;
                     }
+                    let u_next = self.track(&u_cur, &n);
                     let mut v = ns.clone();
                     v.push(n);
                     if let Some(r) = self.kw(q, Ck::Of) {
-                        named.push((v.clone(), r));
+                        named.push((v.clone(), u_next.clone(), r));
                     }
                     if let Some(r) = self.at(q, &Tok::Pause) {
-                        todo.push((v, r));
+                        todo.push((v, u_next, r));
                     }
                 }
             }
-            for (ns, r) in named {
-                for (dom, s) in self.clause(r, sc, false, in_enum, d + 1) {
+            for (ns, u1, r) in named {
+                for (dom, u2, s) in self.clause(r, sc, &u1, false, in_enum, d + 1) {
                     let Some(t) = self.kw(s, Ck::Such) else {
                         continue;
                     };
@@ -943,7 +987,7 @@ impl<'a> E<'a> {
                     for n in &ns {
                         sc2.push((n.clone(), K::Bound { unary }));
                     }
-                    for (body, end) in self.clause(t, &sc2, false, in_enum, d + 1) {
+                    for (body, u3, end) in self.clause(t, &sc2, &u2, false, in_enum, d + 1) {
                         let folded = ns.iter().rev().fold(body, |acc, name| RawTerm::App {
                             head: Box::new(RawTerm::Ident(ex_note.item.clone())),
                             args: vec![
@@ -954,7 +998,7 @@ impl<'a> E<'a> {
                                 },
                             ],
                         });
-                        out.push((folded, end));
+                        out.push((folded, u3, end));
                     }
                 }
             }
@@ -962,73 +1006,74 @@ impl<'a> E<'a> {
         out
     }
 
-    fn bform(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
-        let mut out = self.exists(i, sc, hyp_open, in_enum, d);
+    fn bform(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
+        let mut out = self.exists(i, sc, used, hyp_open, in_enum, d);
         if self.ws(i).iter().any(|(w, _)| matches!(w, Tok::Kw(Ck::Forall | Ck::Fun | Ck::If | Ck::Let | Ck::Abbr))) {
-            out.extend(self.clause(i, sc, hyp_open, in_enum, d));
+            out.extend(self.clause(i, sc, used, hyp_open, in_enum, d));
         }
         out
     }
 
     /// `neg ::= 非 neg | simple` (`句四`).
-    fn neg(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn neg(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
         for (not_note, e) in self.not_prefix_at(i) {
-            for (inner, end) in self.neg(e, sc, hyp_open, in_enum, d + 1) {
-                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, end));
+            for (inner, u1, end) in self.neg(e, sc, used, hyp_open, in_enum, d + 1) {
+                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, u1, end));
             }
         }
-        out.extend(self.simple(i, sc, hyp_open, in_enum, d + 1));
+        out.extend(self.simple(i, sc, used, hyp_open, in_enum, d + 1));
         out
     }
 
     /// `非* bform` (closed at frame end).
-    fn not_star_bform(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn not_star_bform(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for (b, end) in self.bform(i, sc, hyp_open, in_enum, d + 1) {
+        for (b, u1, end) in self.bform(i, sc, used, hyp_open, in_enum, d + 1) {
             if self.bform_closed(end, hyp_open) {
-                out.push((b, end));
+                out.push((b, u1, end));
             }
         }
         for (not_note, e) in self.not_prefix_at(i) {
-            for (inner, end) in self.not_star_bform(e, sc, hyp_open, in_enum, d + 1) {
-                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, end));
+            for (inner, u1, end) in self.not_star_bform(e, sc, used, hyp_open, in_enum, d + 1) {
+                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, u1, end));
             }
         }
         out
     }
 
     /// `非+ bform` (closed at frame end).
-    fn not_plus_bform(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn not_plus_bform(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
         for (not_note, e) in self.not_prefix_at(i) {
-            for (inner, end) in self.not_star_bform(e, sc, hyp_open, in_enum, d + 1) {
-                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, end));
+            for (inner, u1, end) in self.not_star_bform(e, sc, used, hyp_open, in_enum, d + 1) {
+                out.push((RawTerm::App { head: Box::new(RawTerm::Ident(not_note.item.clone())), args: vec![inner] }, u1, end));
             }
         }
         out
     }
 
     /// `crest ::= neg ( 且 crest )? | 非* bform` (only when `hyp_open == false`).
-    fn crest(&mut self, i: usize, sc: &Sc, in_enum: bool, and_item: &str, d: u32) -> Vec<(RawTerm, usize)> {
-        let mut out = self.not_star_bform(i, sc, false, in_enum, d + 1);
+    #[allow(clippy::too_many_arguments)]
+    fn crest(&mut self, i: usize, sc: &Sc, used: &Used, in_enum: bool, and_item: &str, d: u32) -> Vec<(RawTerm, Used, usize)> {
+        let mut out = self.not_star_bform(i, sc, used, false, in_enum, d + 1);
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for (lhs, q) in self.neg(i, sc, false, in_enum, d + 1) {
-            out.push((lhs.clone(), q));
+        for (lhs, u1, q) in self.neg(i, sc, used, false, in_enum, d + 1) {
+            out.push((lhs.clone(), u1.clone(), q));
             if let Some(r) = self.kw(q, Ck::And) {
-                for (rhs, end) in self.crest(r, sc, in_enum, and_item, d + 1) {
-                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(and_item))), args: vec![lhs.clone(), rhs] }, end));
+                for (rhs, u2, end) in self.crest(r, sc, &u1, in_enum, and_item, d + 1) {
+                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(and_item))), args: vec![lhs.clone(), rhs] }, u2, end));
                 }
             }
         }
@@ -1036,16 +1081,17 @@ impl<'a> E<'a> {
     }
 
     /// `drest ::= neg ( 或 drest )? | 非* bform`.
-    fn drest(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, or_item: &str, d: u32) -> Vec<(RawTerm, usize)> {
-        let mut out = self.not_star_bform(i, sc, hyp_open, in_enum, d + 1);
+    #[allow(clippy::too_many_arguments)]
+    fn drest(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, or_item: &str, d: u32) -> Vec<(RawTerm, Used, usize)> {
+        let mut out = self.not_star_bform(i, sc, used, hyp_open, in_enum, d + 1);
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for (lhs, q) in self.neg(i, sc, hyp_open, in_enum, d + 1) {
-            out.push((lhs.clone(), q));
+        for (lhs, u1, q) in self.neg(i, sc, used, hyp_open, in_enum, d + 1) {
+            out.push((lhs.clone(), u1.clone(), q));
             if let Some(r) = self.kw(q, Ck::Or) {
-                for (rhs, end) in self.drest(r, sc, hyp_open, in_enum, or_item, d + 1) {
-                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(or_item))), args: vec![lhs.clone(), rhs] }, end));
+                for (rhs, u2, end) in self.drest(r, sc, &u1, hyp_open, in_enum, or_item, d + 1) {
+                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(or_item))), args: vec![lhs.clone(), rhs] }, u2, end));
                 }
             }
         }
@@ -1053,31 +1099,31 @@ impl<'a> E<'a> {
     }
 
     /// `flat ::= neg ( 且 crest | 或 drest )? | 非+ bform | exists`.
-    fn flat(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn flat(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
         }
-        for (ex, end) in self.exists(i, sc, hyp_open, in_enum, d + 1) {
+        for (ex, u1, end) in self.exists(i, sc, used, hyp_open, in_enum, d + 1) {
             if self.bform_closed(end, hyp_open) {
-                out.push((ex, end));
+                out.push((ex, u1, end));
             }
         }
-        out.extend(self.not_plus_bform(i, sc, hyp_open, in_enum, d + 1));
+        out.extend(self.not_plus_bform(i, sc, used, hyp_open, in_enum, d + 1));
         let and_item = self.notation.slot(NoteClass::And).map(|n| n.item.clone());
         let or_item = self.notation.slot(NoteClass::Or).map(|n| n.item.clone());
-        for (lhs, q) in self.neg(i, sc, hyp_open, in_enum, d + 1) {
-            out.push((lhs.clone(), q));
+        for (lhs, u1, q) in self.neg(i, sc, used, hyp_open, in_enum, d + 1) {
+            out.push((lhs.clone(), u1.clone(), q));
             if !hyp_open {
                 if let (Some(item), Some(r)) = (and_item.as_deref(), self.kw(q, Ck::And)) {
-                    for (rhs, end) in self.crest(r, sc, in_enum, item, d + 1) {
-                        out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(item))), args: vec![lhs.clone(), rhs] }, end));
+                    for (rhs, u2, end) in self.crest(r, sc, &u1, in_enum, item, d + 1) {
+                        out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(item))), args: vec![lhs.clone(), rhs] }, u2, end));
                     }
                 }
             }
             if let (Some(item), Some(r)) = (or_item.as_deref(), self.kw(q, Ck::Or)) {
-                for (rhs, end) in self.drest(r, sc, hyp_open, in_enum, item, d + 1) {
-                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(item))), args: vec![lhs.clone(), rhs] }, end));
+                for (rhs, u2, end) in self.drest(r, sc, &u1, hyp_open, in_enum, item, d + 1) {
+                    out.push((RawTerm::App { head: Box::new(RawTerm::Ident(String::from(item))), args: vec![lhs.clone(), rhs] }, u2, end));
                 }
             }
         }
@@ -1085,14 +1131,14 @@ impl<'a> E<'a> {
     }
 
     /// `concl ::= flat | enum` (`句八`).
-    fn concl(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
-        let mut out = self.flat(i, sc, hyp_open, in_enum, d);
+    fn concl(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
+        let mut out = self.flat(i, sc, used, hyp_open, in_enum, d);
         if !in_enum {
             if let Some(and_note) = self.notation.slot(NoteClass::And) {
                 let and_item = and_note.item.clone();
                 for (n, e) in self.ord(i) {
                     if n == 1 {
-                        self.enum_rest(e, sc, 2, Vec::new(), &and_item, d + 1, &mut out);
+                        self.enum_rest(e, sc, used, 2, Vec::new(), &and_item, d + 1, &mut out);
                     }
                 }
             }
@@ -1100,29 +1146,31 @@ impl<'a> E<'a> {
         out
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn enum_rest(
         &mut self,
         p: usize,
         sc: &Sc,
+        used: &Used,
         next_ord: u32,
         acc: Vec<RawTerm>,
         and_item: &str,
         d: u32,
-        out: &mut Vec<(RawTerm, usize)>,
+        out: &mut Vec<(RawTerm, Used, usize)>,
     ) {
         if self.deep(d) || !self.tick() {
             return;
         }
-        for (b, q) in self.clause(p, sc, false, true, d + 1) {
+        for (b, u1, q) in self.clause(p, sc, used, false, true, d + 1) {
             let mut v = acc.clone();
             v.push(b);
             if v.len() >= 2 {
-                out.push((fold_binary_right(and_item, &v), q));
+                out.push((fold_binary_right(and_item, &v), u1.clone(), q));
             }
             if let Some(r) = self.at(q, &Tok::Semi) {
                 for (m, s) in self.ord(r) {
                     if m == next_ord {
-                        self.enum_rest(s, sc, next_ord + 1, v.clone(), and_item, d + 1, out);
+                        self.enum_rest(s, sc, &u1, next_ord + 1, v.clone(), and_item, d + 1, out);
                     }
                 }
             }
@@ -1131,10 +1179,10 @@ impl<'a> E<'a> {
 
     // ------------------------------------------------------------ clauses
 
-    fn slot(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<((RawTerm, bool), usize)> {
-        self.clause(i, sc, hyp_open, in_enum, d)
+    fn slot(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<((RawTerm, bool), Used, usize)> {
+        self.clause(i, sc, used, hyp_open, in_enum, d)
             .into_iter()
-            .map(|(t, e)| ((t, self.compound(i, e)), e))
+            .map(|(t, u, e)| ((t, self.compound(i, e)), u, e))
             .collect()
     }
 
@@ -1142,11 +1190,11 @@ impl<'a> E<'a> {
         self.at(p, if compound { &Tok::Semi } else { &Tok::Comma })
     }
 
-    fn fresh(&self, i: usize, sc: &Sc) -> Vec<(String, usize)> {
+    fn fresh(&self, i: usize, sc: &Sc, used: &Used) -> Vec<(String, usize)> {
         let mut out = Vec::new();
         for (w, e) in self.ws(i) {
             if let Tok::Local(n) = w {
-                if lookup(sc, &n).is_none() {
+                if lookup(sc, &n).is_none() && (self.notation.is_empty() || !used.contains(&n)) {
                     out.push((n, e));
                 }
             }
@@ -1154,29 +1202,39 @@ impl<'a> E<'a> {
         out
     }
 
-    fn groups(&mut self, i: usize, sc: &Sc, acc: Vec<(String, RawTerm)>, d: u32, out: &mut Vec<(Vec<(String, RawTerm)>, Sc, usize)>) {
+    #[allow(clippy::too_many_arguments)]
+    fn groups(
+        &mut self,
+        i: usize,
+        sc: &Sc,
+        used: &Used,
+        acc: Vec<(String, RawTerm)>,
+        d: u32,
+        out: &mut Vec<(Vec<(String, RawTerm)>, Sc, Used, usize)>,
+    ) {
         if self.deep(d) || !self.tick() {
             return;
         }
-        let mut named: Vec<(Vec<String>, usize)> = Vec::new();
-        let mut todo: Vec<(Vec<String>, usize)> = vec![(Vec::new(), i)];
-        while let Some((ns, p)) = todo.pop() {
-            for (n, e) in self.fresh(p, sc) {
+        let mut named: Vec<(Vec<String>, Used, usize)> = Vec::new();
+        let mut todo: Vec<(Vec<String>, Used, usize)> = vec![(Vec::new(), used.clone(), i)];
+        while let Some((ns, u_cur, p)) = todo.pop() {
+            for (n, e) in self.fresh(p, sc, &u_cur) {
                 if ns.contains(&n) {
                     continue;
                 }
+                let u_next = self.track(&u_cur, &n);
                 let mut v = ns.clone();
                 v.push(n);
                 if let Some(q) = self.kw(e, Ck::Of) {
-                    named.push((v.clone(), q));
+                    named.push((v.clone(), u_next.clone(), q));
                 }
                 if let Some(q) = self.at(e, &Tok::Pause) {
-                    todo.push((v, q));
+                    todo.push((v, u_next, q));
                 }
             }
         }
-        for (ns, q) in named {
-            for ((ty, comp), r) in self.slot(q, sc, false, false, d + 1) {
+        for (ns, u1, q) in named {
+            for ((ty, comp), u2, r) in self.slot(q, sc, &u1, false, false, d + 1) {
                 let Some(s) = self.close(comp, r) else {
                     continue;
                 };
@@ -1187,59 +1245,70 @@ impl<'a> E<'a> {
                     sc2.push((n.clone(), K::Bound { unary }));
                     acc2.push((n.clone(), ty.clone()));
                 }
-                out.push((acc2.clone(), sc2.clone(), s));
-                self.groups(s, &sc2, acc2, d + 1, out);
+                out.push((acc2.clone(), sc2.clone(), u2.clone(), s));
+                self.groups(s, &sc2, &u2, acc2, d + 1, out);
             }
         }
     }
 
     /// `若H且H…` (C3, C7, `句六`).
-    fn hyps(&mut self, p: usize, sc: &Sc, acc: Vec<RawTerm>, in_enum: bool, d: u32, out: &mut Vec<(Vec<RawTerm>, bool, usize)>) {
+    #[allow(clippy::too_many_arguments)]
+    fn hyps(
+        &mut self,
+        p: usize,
+        sc: &Sc,
+        used: &Used,
+        acc: Vec<RawTerm>,
+        in_enum: bool,
+        d: u32,
+        out: &mut Vec<(Vec<RawTerm>, bool, Used, usize)>,
+    ) {
         if self.deep(d) || !self.tick() {
             return;
         }
-        for ((h, comp), q) in self.slot(p, sc, true, in_enum, d + 1) {
+        for ((h, comp), u1, q) in self.slot(p, sc, used, true, in_enum, d + 1) {
             let mut acc2 = acc.clone();
             acc2.push(h);
             if comp {
                 if let Some(r) = self.at(q, &Tok::Semi) {
                     if let Some(s) = self.kw(r, Ck::And) {
-                        self.hyps(s, sc, acc2.clone(), in_enum, d + 1, out);
+                        self.hyps(s, sc, &u1, acc2.clone(), in_enum, d + 1, out);
                     }
-                    out.push((acc2, true, r));
+                    out.push((acc2, true, u1, r));
                 }
             } else {
                 if let Some(s) = self.kw(q, Ck::And) {
-                    self.hyps(s, sc, acc2.clone(), in_enum, d + 1, out);
+                    self.hyps(s, sc, &u1, acc2.clone(), in_enum, d + 1, out);
                 }
                 if let Some(s) = self.at(q, &Tok::Comma) {
-                    out.push((acc2.clone(), false, s));
+                    out.push((acc2.clone(), false, u1.clone(), s));
                 }
                 if self.kw(q, Ck::Then).is_some() {
-                    out.push((acc2, false, q));
+                    out.push((acc2, false, u1, q));
                 }
             }
         }
     }
 
-    fn abbr(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<(String, RawTerm, usize)> {
+    fn abbr(&mut self, i: usize, sc: &Sc, used: &Used, d: u32) -> Vec<(String, RawTerm, Used, usize)> {
         let mut out = Vec::new();
-        for (n, q1) in self.fresh(i, sc) {
+        for (n, q1) in self.fresh(i, sc, used) {
             let Some(q2) = self.kw(q1, Ck::As) else {
                 continue;
             };
-            for (t, q3) in self.clause(q2, sc, false, false, d + 1) {
+            let u1 = self.track(used, &n);
+            for (t, u2, q3) in self.clause(q2, sc, &u1, false, false, d + 1) {
                 if let Some(q4) = self.at(q3, &Tok::Semi) {
-                    out.push((n.clone(), t, q4));
+                    out.push((n.clone(), t, u2, q4));
                 }
             }
         }
         out
     }
 
-    fn clause(&mut self, i: usize, sc: &Sc, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, usize)> {
+    fn clause(&mut self, i: usize, sc: &Sc, used: &Used, hyp_open: bool, in_enum: bool, d: u32) -> Vec<(RawTerm, Used, usize)> {
         let mut out = Vec::new();
-        self.clause_rest(i, sc, &[], false, hyp_open, in_enum, d, &mut out);
+        self.clause_rest(i, sc, used, &[], false, hyp_open, in_enum, d, &mut out);
         out
     }
 
@@ -1248,12 +1317,13 @@ impl<'a> E<'a> {
         &mut self,
         p: usize,
         sc: &Sc,
+        used: &Used,
         items: &[It],
         need_then: bool,
         hyp_open: bool,
         in_enum: bool,
         d: u32,
-        out: &mut Vec<(RawTerm, usize)>,
+        out: &mut Vec<(RawTerm, Used, usize)>,
     ) {
         if self.deep(d) || !self.tick() {
             return;
@@ -1262,60 +1332,61 @@ impl<'a> E<'a> {
             match w {
                 Tok::Kw(k @ (Ck::Forall | Ck::Fun)) => {
                     let mut gs = Vec::new();
-                    self.groups(e, sc, Vec::new(), d + 1, &mut gs);
-                    for (g, sc2, q) in gs {
+                    self.groups(e, sc, used, Vec::new(), d + 1, &mut gs);
+                    for (g, sc2, u2, q) in gs {
                         let mut it2 = items.to_vec();
                         it2.extend(g.into_iter().map(|(n, t)| if k == Ck::Fun { It::Lam(n, t) } else { It::Pi(n, t) }));
-                        self.clause_rest(q, &sc2, &it2, false, false, in_enum, d + 1, out);
+                        self.clause_rest(q, &sc2, &u2, &it2, false, false, in_enum, d + 1, out);
                     }
                 }
                 Tok::Kw(Ck::If) => {
                     let mut hs = Vec::new();
-                    self.hyps(e, sc, Vec::new(), in_enum, d + 1, &mut hs);
-                    for (h, any_comp, q) in hs {
+                    self.hyps(e, sc, used, Vec::new(), in_enum, d + 1, &mut hs);
+                    for (h, any_comp, u2, q) in hs {
                         let mut it2 = items.to_vec();
                         it2.extend(h.into_iter().map(It::Hyp));
                         let next_hyp = if any_comp { false } else { hyp_open };
-                        self.clause_rest(q, sc, &it2, true, next_hyp, in_enum, d + 1, out);
+                        self.clause_rest(q, sc, &u2, &it2, true, next_hyp, in_enum, d + 1, out);
                     }
                 }
                 Tok::Kw(Ck::Let) => {
-                    for (n, q1) in self.fresh(e, sc) {
+                    for (n, q1) in self.fresh(e, sc, used) {
                         let Some(q2) = self.kw(q1, Ck::Of) else {
                             continue;
                         };
-                        for (ty, q3) in self.clause(q2, sc, false, false, d + 1) {
+                        let u1 = self.track(used, &n);
+                        for (ty, u2, q3) in self.clause(q2, sc, &u1, false, false, d + 1) {
                             let Some(q4) = self.kw(q3, Ck::As) else {
                                 continue;
                             };
-                            for ((v, comp), q5) in self.slot(q4, sc, false, false, d + 1) {
+                            for ((v, comp), u3, q5) in self.slot(q4, sc, &u2, false, false, d + 1) {
                                 if let Some(q6) = self.close(comp, q5) {
                                     let unary = is_unary_arrow(&ty);
                                     let mut it2 = items.to_vec();
                                     it2.push(It::Let(n.clone(), ty.clone(), v));
-                                    self.clause_rest(q6, &with(sc, &n, K::Bound { unary }), &it2, false, false, in_enum, d + 1, out);
+                                    self.clause_rest(q6, &with(sc, &n, K::Bound { unary }), &u3, &it2, false, false, in_enum, d + 1, out);
                                 }
                             }
                         }
                     }
                 }
                 Tok::Kw(Ck::Abbr) => {
-                    for (n, t, q) in self.abbr(e, sc, d) {
+                    for (n, t, u2, q) in self.abbr(e, sc, used, d) {
                         let unary = is_unary_fun(&t);
-                        self.clause_rest(q, &with(sc, &n, K::Abbr { term: t, unary }), items, need_then, false, in_enum, d + 1, out);
+                        self.clause_rest(q, &with(sc, &n, K::Abbr { term: t, unary }), &u2, items, need_then, false, in_enum, d + 1, out);
                     }
                 }
                 Tok::Kw(Ck::Then) if need_then => {
-                    for (c, q) in self.clause(e, sc, hyp_open, in_enum, d + 1) {
-                        out.push((fold(items, c), q));
+                    for (c, u2, q) in self.clause(e, sc, used, hyp_open, in_enum, d + 1) {
+                        out.push((fold(items, c), u2, q));
                     }
                 }
                 _ => {}
             }
         }
         if !need_then {
-            for (t, q) in self.concl(p, sc, hyp_open, in_enum, d + 1) {
-                out.push((fold(items, t), q));
+            for (t, u2, q) in self.concl(p, sc, used, hyp_open, in_enum, d + 1) {
+                out.push((fold(items, t), u2, q));
             }
         }
     }
@@ -1335,12 +1406,13 @@ impl<'a> E<'a> {
         let Some(q) = self.kw(p, Ck::Univs) else {
             return out;
         };
+        let empty = Used::new();
         let mut todo: Vec<(Vec<String>, Sc, usize)> = vec![(Vec::new(), Sc::new(), q)];
         while let Some((us, sc, r)) = todo.pop() {
             if !self.tick() {
                 break;
             }
-            for (n, e) in self.fresh(r, &sc) {
+            for (n, e) in self.fresh(r, &sc, &empty) {
                 let mut v = us.clone();
                 v.push(n.clone());
                 let sc2 = with(&sc, &n, K::Level);
@@ -1355,7 +1427,7 @@ impl<'a> E<'a> {
         out
     }
 
-    fn params(&mut self, p: usize, sc: &Sc, acc: Vec<RawBinder>, out: &mut Vec<(Vec<RawBinder>, Sc, usize)>) {
+    fn params(&mut self, p: usize, sc: &Sc, used: &Used, acc: Vec<RawBinder>, out: &mut Vec<(Vec<RawBinder>, Sc, Used, usize)>) {
         if !self.tick() {
             return;
         }
@@ -1363,20 +1435,20 @@ impl<'a> E<'a> {
             match w {
                 Tok::Kw(Ck::Param) => {
                     let mut gs = Vec::new();
-                    self.groups(e, sc, Vec::new(), 1, &mut gs);
-                    for (g, sc2, q) in gs {
+                    self.groups(e, sc, used, Vec::new(), 1, &mut gs);
+                    for (g, sc2, u2, q) in gs {
                         let mut a2 = acc.clone();
                         a2.extend(g.into_iter().map(|(name, ty)| RawBinder { name, ty }));
-                        self.params(q, &sc2, a2, out);
+                        self.params(q, &sc2, &u2, a2, out);
                     }
                 }
                 Tok::Kw(Ck::Abbr) => {
-                    for (n, t, q) in self.abbr(e, sc, 1) {
+                    for (n, t, u2, q) in self.abbr(e, sc, used, 1) {
                         let unary = is_unary_fun(&t);
-                        self.params(q, &with(sc, &n, K::Abbr { term: t, unary }), acc.clone(), out);
+                        self.params(q, &with(sc, &n, K::Abbr { term: t, unary }), &u2, acc.clone(), out);
                     }
                 }
-                Tok::Kw(Ck::Of) => out.push((acc.clone(), sc.clone(), e)),
+                Tok::Kw(Ck::Of) => out.push((acc.clone(), sc.clone(), used.clone(), e)),
                 _ => {}
             }
         }
@@ -1404,7 +1476,8 @@ impl<'a> E<'a> {
             let Some(q2) = self.at(q, &Tok::Comma).and_then(|q1| self.kw(q1, Ck::Of)) else {
                 return;
             };
-            for (t, q3) in self.clause(q2, sc, false, false, 1) {
+            let empty = Used::new();
+            for (t, _, q3) in self.clause(q2, sc, &empty, false, false, 1) {
                 if let Some(q4) = self.at(q3, &Tok::Stop) {
                     let mut a2 = acc.clone();
                     a2.push((c.clone(), t));
@@ -1417,6 +1490,7 @@ impl<'a> E<'a> {
     fn item(&mut self) -> Vec<RawItem> {
         let mut out = Vec::new();
         let n = self.cs.len();
+        let empty = Used::new();
         for (w, e) in self.ws(0) {
             let kind = match w {
                 Tok::Kw(Ck::Law) => SigKind::Law,
@@ -1433,12 +1507,12 @@ impl<'a> E<'a> {
             for (univs, sc, p) in self.univs(q) {
                 let mut heads = Vec::new();
                 if kind == SigKind::Law {
-                    heads.push((Vec::new(), sc.clone(), p));
+                    heads.push((Vec::new(), sc.clone(), empty.clone(), p));
                 } else {
-                    self.params(p, &sc, Vec::new(), &mut heads);
+                    self.params(p, &sc, &empty, Vec::new(), &mut heads);
                 }
-                for (params, sc2, r) in heads {
-                    for (ty, s) in self.clause(r, &sc2, false, false, 1) {
+                for (params, sc2, u1, r) in heads {
+                    for (ty, _, s) in self.clause(r, &sc2, &u1, false, false, 1) {
                         let Some(t) = self.at(s, &Tok::Stop) else {
                             continue;
                         };
@@ -1515,6 +1589,7 @@ pub fn readings(src: &str, lexicon: &Lexicon) -> Result<Readings, ClassicalError
 pub fn count_clause_derivations(toks: &[Tok], notation: &Notation) -> usize {
     let mut e = E::from_tokens(toks, notation);
     let sc: Sc = vec![(String::from("甲"), K::Bound { unary: false })];
+    let used = Used::new();
     let n = toks.len();
-    e.clause(0, &sc, false, false, 1).into_iter().filter(|(_, end)| *end == n).count()
+    e.clause(0, &sc, &used, false, false, 1).into_iter().filter(|(_, _, end)| *end == n).count()
 }
