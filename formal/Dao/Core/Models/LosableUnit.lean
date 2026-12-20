@@ -44,7 +44,8 @@ The seed is `high`.
    joint kernel; separating them needs a state that knows now and steps into the blind fibre, which
    `JointKernel.fourSeparates` and `JointKernel.sixSeparates` already supply.
 6. The unit is not `AsWhole`: `ebb` and `lull` read alike, `ebb` steps to the reading `empty`, and
-   `lull` has no step to it (`poolNotAsWhole`).
+   `lull` has no step to it (`poolNotAsWhole`). The outer live kernel still recovers the body
+   (`poolOuterExact`). A final variation changes one edge to test why this can happen.
 
 Five states are the fewest for these facts with a strict blind gap: the body needs two distinct
 states with one reading, and `ebb` (doomed but live), `dry` (guard lost) and `lull` (persists,
@@ -336,5 +337,61 @@ theorem poolNotAsWhole : ¬ poolUnit.AsWhole :=
     | ⟨.ebb, st, _⟩ => nomatch st
     | ⟨.lull, st, _⟩ => nomatch st
     | ⟨.dry, st, _⟩ => nomatch st
+
+/-- The original pool needs no exact matching of labelled steps to recover its body. -/
+theorem poolOuterExact (s : Pool) :
+    poolUnit.body s ↔ poolUnit.outerLive (· ≠ .empty) (look s) := by
+  refine (poolUnit.outerExactIff (· ≠ Look.empty) filledReadable).mpr ?_ s
+  intro t h
+  cases t with
+  | high => exact ⟨(), .low, PoolStep.fall⟩
+  | low => exact ⟨(), .high, PoolStep.rise⟩
+  | ebb => exact ⟨(), .low, PoolStep.recover⟩
+  | lull => exact ⟨(), .high, PoolStep.resume⟩
+  | dry => exact False.elim ((h _ (Reach.refl _ _)).1 rfl)
+
+/-- Replace `lull → high` by `ebb → lull`. Now the very same reading can hide a
+stop one step later. It was already rejected because `ebb` can drain. The graph
+stays weakly connected and the body still contains the seed. -/
+theorem exactDespiteHiddenStop :
+    let T : Triple Pool Unit Look :=
+      ⟨⟨fun s a t => s ≠ .lull ∧ (pool.step s a t ∨ (s = .ebb ∧ t = .lull))⟩, look, filled⟩
+    (∀ s, T.body s ↔ T.outerLive (· ≠ .empty) (look s)) ∧
+      T.body .high ∧ (∀ s, Linked T.proc .high s) ∧
+      ¬ Closed (fun a b => look a = look b) (CanStep T.proc) := by
+  intro T
+  have running : Pool.ebb ≠ .lull := fun e => Pool.noConfusion e
+  have drain : T.proc.step .ebb () .dry := ⟨running, .inl PoolStep.drain⟩
+  have stop : T.proc.step .ebb () .lull := ⟨running, .inr ⟨rfl, rfl⟩⟩
+  have can : ∀ s, steady s → CanStep T.proc s := by
+    intro s hs
+    obtain ⟨a, t, st⟩ := (steadyCert.1.within _ hs).2
+    exact ⟨a, t, fun e => Eq.subst (motive := steady) e hs, .inl st⟩
+  refine ⟨(T.outerExactIff (· ≠ Look.empty) filledReadable).mpr ?_, ?_, ?_, ?_⟩
+  · intro t h
+    have loss : T.outer.step .waning () .empty := ⟨.ebb, .dry, rfl, drain, rfl⟩
+    cases t with
+    | high | low => exact can _ trivial
+    | ebb | lull => exact False.elim ((h _ (Reach.ofStep loss)).1 rfl)
+    | dry => exact False.elim ((h _ (Reach.refl _ _)).1 rfl)
+  · refine T.bodyLargest (K := steady)
+      ⟨fun t h => ⟨(steadyCert.1.within _ h).1, can t h⟩, ?_⟩ steadyCert.2 .high trivial
+    rintro t a u ⟨_, st | ⟨rfl, _⟩⟩ h
+    · exact steadyCert.1.closed t a u st h
+    · exact False.elim h
+  · have low : Linked T.proc .high .low :=
+      .fwd (a := ()) .refl ⟨fun e => Pool.noConfusion e, .inl PoolStep.fall⟩
+    have ebb : Linked T.proc .high .ebb :=
+      .bwd (a := ()) low ⟨running, .inl PoolStep.recover⟩
+    intro s
+    cases s with
+    | high => exact .refl
+    | low => exact low
+    | ebb => exact ebb
+    | lull => exact .fwd ebb stop
+    | dry => exact .fwd ebb drain
+  · intro closed
+    obtain ⟨_, _, st⟩ := closed .ebb ⟨(), .dry, drain⟩ .lull rfl
+    exact st.1 rfl
 
 end Dao.Core.Models.LosableUnit

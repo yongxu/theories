@@ -4776,7 +4776,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 68,
+      "lean_line": 81,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.bodyCert",
       "resolution": "exact"
     },
@@ -4790,7 +4790,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 81,
+      "lean_line": 121,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.bodyIffOuter",
       "resolution": "exact"
     },
@@ -4805,7 +4805,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 74,
+      "lean_line": 87,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.bodyLargest",
       "resolution": "exact"
     },
@@ -4818,7 +4818,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 45,
+      "lean_line": 46,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.liveGuard",
       "resolution": "exact"
     },
@@ -4831,7 +4831,7 @@
       ],
       "kind": "field",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 60,
+      "lean_line": 61,
       "lean_name": "Dao.Core.Kernel.Unit.ZiCore.alive",
       "resolution": "exact"
     },
@@ -4858,7 +4858,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 206,
+      "lean_line": 207,
       "lean_name": "Dao.Core.Models.LosableUnit.dryNotLive",
       "resolution": "exact"
     },
@@ -4871,7 +4871,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 202,
+      "lean_line": 203,
       "lean_name": "Dao.Core.Models.LosableUnit.ebbDoomed",
       "resolution": "exact"
     },
@@ -4884,7 +4884,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 137,
+      "lean_line": 138,
       "lean_name": "Dao.Core.Models.LosableUnit.filledReadable",
       "resolution": "exact"
     },
@@ -4899,7 +4899,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 157,
+      "lean_line": 158,
       "lean_name": "Dao.Core.Models.LosableUnit.persistsCert",
       "resolution": "exact"
     },
@@ -4913,7 +4913,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 324,
+      "lean_line": 325,
       "lean_name": "Dao.Core.Models.LosableUnit.poolBlindGap",
       "resolution": "exact"
     },
@@ -4926,7 +4926,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 223,
+      "lean_line": 224,
       "lean_name": "Dao.Core.Models.LosableUnit.poolBodyIff",
       "resolution": "exact"
     },
@@ -4940,7 +4940,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 274,
+      "lean_line": 275,
       "lean_name": "Dao.Core.Models.LosableUnit.poolBodyStrict",
       "resolution": "exact"
     },
@@ -4953,7 +4953,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 294,
+      "lean_line": 295,
       "lean_name": "Dao.Core.Models.LosableUnit.poolGuardLost",
       "resolution": "exact"
     },
@@ -4966,7 +4966,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 210,
+      "lean_line": 211,
       "lean_name": "Dao.Core.Models.LosableUnit.poolKernelIff",
       "resolution": "exact"
     },
@@ -4980,7 +4980,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 301,
+      "lean_line": 302,
       "lean_name": "Dao.Core.Models.LosableUnit.poolLevels",
       "resolution": "exact"
     },
@@ -4993,7 +4993,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 148,
+      "lean_line": 149,
       "lean_name": "Dao.Core.Models.LosableUnit.poolLinked",
       "resolution": "exact"
     },
@@ -5006,7 +5006,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 332,
+      "lean_line": 333,
       "lean_name": "Dao.Core.Models.LosableUnit.poolNotAsWhole",
       "resolution": "exact"
     },
@@ -5020,7 +5020,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 267,
+      "lean_line": 268,
       "lean_name": "Dao.Core.Models.LosableUnit.poolRunsForever",
       "resolution": "exact"
     },
@@ -5033,7 +5033,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 285,
+      "lean_line": 286,
       "lean_name": "Dao.Core.Models.LosableUnit.poolWindowLossy",
       "resolution": "exact"
     },
@@ -5046,7 +5046,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 254,
+      "lean_line": 255,
       "lean_name": "Dao.Core.Models.LosableUnit.seedSteady",
       "resolution": "exact"
     },
@@ -5062,7 +5062,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Models/LosableUnit.lean",
-      "lean_line": 173,
+      "lean_line": 174,
       "lean_name": "Dao.Core.Models.LosableUnit.steadyCert",
       "resolution": "exact"
     },

@@ -76,12 +76,7 @@ exactly the readings of the steps of `P` from `s` under `a`, for every `s` and `
 theorem fiberLiftIffObservedExact (P : Process S A) (q : S → O) :
     FiberLift P q ↔
       ∀ s a z, (observedProcess P q).step (q s) a z ↔ ∃ t, P.step s a t ∧ q t = z :=
-  ⟨fun hL s a _ =>
-     ⟨fun ⟨r, t, hr, hStep, hz⟩ =>
-        match hL s r hr.symm a t hStep with
-        | ⟨s', hs', e⟩ => ⟨s', hs', e.trans hz⟩,
-      fun ⟨t, hStep, hz⟩ => ⟨s, t, rfl, hStep, hz⟩⟩,
-   fun h s t e a t' hStep => (h s a (q t')).mp ⟨t, t', e.symm, hStep, rfl⟩⟩
+  liftIffExactStep P q
 
 /-- Under `FiberLift P q`, for a guard closed under the fibres of `q`, the invariance kernel and
 the joint kernel are equivalent. -/

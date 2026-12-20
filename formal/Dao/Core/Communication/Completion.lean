@@ -1,5 +1,4 @@
 import Dao.Core.Models.LosableUnit
-import Dao.Core.Structure.MacroUnit
 
 set_option genInjectivity false
 
@@ -97,7 +96,7 @@ example {O : Type _} (q : Subtype B → O) :
     FiberLift (segmentProcess P R) q ↔
       ∀ x ks z, Trace (observedProcess (segmentProcess P R) q) (q x) ks z ↔
         ∃ y, Trace (segmentProcess P R) x ks y ∧ q y = z :=
-  (Dao.Core.Structure.MacroUnit.fiberLiftIffObservedExact _ q).trans localExactIffTraceExact
+  (liftIffExactStep _ q).trans localExactIffTraceExact
 
 /-- 活核要求每个可达状态都守线且至少有一步。 -/
 abbrev Live (P : Process S A) (G : S → Prop) := ViabilityKernel P (fun s => G s ∧ CanStep P s)
@@ -380,11 +379,10 @@ private theorem readsSteady (x : Subtype steady) : boundaryUnit.window x = .stea
   | high | low => rfl
   | ebb | lull | dry => exact False.elim hs
 
-private theorem cycleWhole : boundaryUnit.AsWhole := fun x _ _ _ t _ =>
-  ⟨x, ⟨_, cycleFragment x⟩, (readsSteady x).trans (readsSteady t).symm⟩
-
+/-- 每个相位都有一段完整周期可走，已经足够。 -/
 example (x : Subtype steady) : boundaryUnit.body x ↔ Live upperUnit.proc upperUnit.guard (look x.val) :=
-  boundaryUnit.bodyIffOuter upperUnit.guard (fun y => filledReadable y.val) cycleWhole x
+  (boundaryUnit.outerExactIff upperUnit.guard (fun y => filledReadable y.val)).mpr
+    (fun y _ => ⟨(), y, [(), ()], cycleFragment y⟩) x
 
 /-- 按原窗拉回整周期单元的身，在原池上恰选出高低两个稳定相位。 -/
 theorem upperBodyIffSteady (s : Pool) : upperUnit.body (look s) ↔ steady s := by

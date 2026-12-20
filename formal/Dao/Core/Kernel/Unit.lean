@@ -10,8 +10,9 @@ A `Triple` is a process, a window and a guard. Its `body` is the joint kernel
 process: the largest set inside that live guard closed under the triple's steps and under the
 fibres of its window. A `ZiCore` is a triple together with one state in its body. `Triple.AsWhole`
 is the separate condition that states with equal reading have, under each action, steps to equal
-readings; under it and a guard read through the window, the body is the pull-back of the live
-kernel of the observed process (`Triple.bodyIffOuter`).
+readings. For a guard read through the window, the outer live kernel recovers the body exactly
+when each state it accepts can actually step (`Triple.outerExactIff`). Matching every labelled
+step suffices for this (`Triple.bodyIffOuter`).
 
 These are definitions over the standard theory of knowledge and time on a transition system,
 formalised with strictly `#[]` axioms; no new mathematics is claimed. The body speaks only of
@@ -63,6 +64,18 @@ structure ZiCore (S : Type u) (A : Type v) (O : Type w) extends Triple S A O whe
 def Triple.AsWhole (T : Triple S A O) : Prop :=
   FiberLift T.proc T.window
 
+/-- `FiberLift P q` holds if and only if the steps of the observed process from `q s` under `a` are
+exactly the readings of the steps of `P` from `s` under `a`, for every `s` and `a`. -/
+theorem liftIffExactStep (P : Process S A) (q : S → O) :
+    FiberLift P q ↔
+      ∀ s a z, (observedProcess P q).step (q s) a z ↔ ∃ t, P.step s a t ∧ q t = z :=
+  ⟨fun hL s a _ =>
+     ⟨fun ⟨r, t, hr, hStep, hz⟩ =>
+        match hL s r hr.symm a t hStep with
+        | ⟨s', hs', e⟩ => ⟨s', hs', e.trans hz⟩,
+      fun ⟨t, hStep, hz⟩ => ⟨s, t, rfl, hStep, hz⟩⟩,
+   fun h s t e a t' hStep => (h s a (q t')).mp ⟨t, t', e.symm, hStep, rfl⟩⟩
+
 /-- The body lies in the live guard, is preserved by the steps of `T.proc`, and is closed under
 the fibres of `T.window`. -/
 theorem Triple.bodyCert (T : Triple S A O) :
@@ -76,16 +89,42 @@ theorem Triple.bodyLargest (T : Triple S A O) {K : S → Prop}
     (hCl : Closed (fun a b => T.window a = T.window b) K) : ∀ s, K s → T.body s :=
   jointKernelLargest cert hCl
 
+/-- Readings from which every reachable reading satisfies the displayed guard and can step. -/
+abbrev Triple.outerLive (T : Triple S A O) (g : O → Prop) : O → Prop :=
+  ViabilityKernel T.outer (fun r => g r ∧ CanStep T.outer r)
+
+/-- Going out needs only the forward implication for the guard. -/
+theorem Triple.bodyToOuter (T : Triple S A O) (g : O → Prop)
+    (hG : ∀ a, T.guard a → g (T.window a)) (s : S) :
+    T.body s → T.outerLive g (T.window s) :=
+  fun h => jointLiveToObservedLive T.proc T.window g s
+    (ViabilityKernel.mono (guard := T.liveGuard) (fun a ha => ⟨hG a ha.1, ha.2⟩) h)
+
+/-- With a readable guard, check progress only where the outer live kernel accepts.
+No condition is needed on the other fibres. -/
+theorem Triple.outerExactIff (T : Triple S A O) (g : O → Prop)
+    (hG : ∀ a, T.guard a ↔ g (T.window a)) :
+    (∀ s, T.body s ↔ T.outerLive g (T.window s)) ↔
+      ∀ s, T.outerLive g (T.window s) → CanStep T.proc s := by
+  constructor
+  · exact fun agree s live => (T.bodyCert.1.within s ((agree s).mpr live)).2
+  · intro progress s
+    have cert := kernelCert T.outer (fun r => g r ∧ CanStep T.outer r)
+    refine ⟨T.bodyToOuter g (fun t => (hG t).mp) s, T.bodyLargest
+      (K := fun t => T.outerLive g (T.window t)) ⟨?_, ?_⟩ ?_ s⟩
+    · exact fun t h => ⟨(hG t).mpr (cert.within _ h).1, progress t h⟩
+    · exact fun t a u step h => cert.closed _ a _ ⟨t, u, rfl, step, rfl⟩ h
+    · exact fun _ h _ e => Eq.subst (motive := T.outerLive g) e h
+
 /-- If `T.AsWhole` holds and the guard is `g` read through the window, then `s` is in the body if
 and only if `T.window s` is in the invariance kernel of "`g` and can step" for `T.outer`. -/
 theorem Triple.bodyIffOuter (T : Triple S A O) (g : O → Prop)
     (hG : ∀ a, T.guard a ↔ g (T.window a)) (hI : T.AsWhole) (s : S) :
     T.body s ↔
       ViabilityKernel T.outer (fun r => g r ∧ CanStep T.outer r) (T.window s) :=
-  (jointKernelCongr T.proc T.window
-     (G := T.liveGuard) (G' := fun a => g (T.window a) ∧ CanStep T.proc a)
-     (fun a => ⟨fun ha => ⟨(hG a).mp ha.1, ha.2⟩, fun ha => ⟨(hG a).mpr ha.1, ha.2⟩⟩) s).trans
-    (jointLiveIffObservedLive T.proc T.window g (canStepClosedOfFiberLift hI) s)
+  (T.outerExactIff g hG).mpr (fun t h =>
+    (canStepObservedIff T.proc T.window (canStepClosedOfFiberLift hI) t).mpr
+      (h _ (Reach.refl _ _)).2) s
 
 end Core
 
