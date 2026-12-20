@@ -50,9 +50,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo --json
 
 # 9. Native M2/M3 Wen workbench (daoli-wen-m0 / wen_m0: draft untrusted S2, refresh receipts, run presets)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror wen check --preset snow-crab --json
+
+# 10. Replay the earlier reader on the current rows. Add --json for machine-readable output.
+python3 -B -m mirror reading --input-json wen/web/reading-doors.json
 ```
 
 ---
+
+[Edit the cases](../docs/design/REASON-IN-USE.zh.md#try) in the local workbench and replace the sample path with the exported file. The `reading` command rebuilds both readers from the inputs. A conflicting pair is decisive within that table. A working table lookup still leaves the external evidence at `UNMAPPED_YET`. Replay uses the original signals, even if they can no longer be obtained.
 
 ## 日常 MCP 接入 · Daily MCP Integration
 

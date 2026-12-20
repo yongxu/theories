@@ -9,7 +9,7 @@
 
 | 目录 / 文档 | 入口文档 | 职责与现役锚点 |
 | :--- | :--- | :--- |
-| **让道理自己表达道理** | [从两块门牌到一次交接](REASON-IN-USE.zh.md) | 已确认的方向、第五行反例与局部改造建议。可执行探路保留在独立分支 |
+| **让道理自己表达道理** | [从两块门牌到一次交接](REASON-IN-USE.zh.md) | [亲手补一行](REASON-IN-USE.zh.md#try)，检查旧牌、消息与行动的区别。含可重放的两版输入和投票交接证明 |
 | **`shengsheng-boundary/`** | [`README.zh.md`](shengsheng-boundary/README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) · [`UNIFICATION-ARCHITECTURE.zh.md`](shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](shengsheng-boundary/WEN-BRIDGE-MAP.zh.md) | **生生不息之界（v2.0 核心架构与统一核）**：对应零公理形式化 [`CompatCore.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean) · [`VortexAndRepair.lean`](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean) · [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) |
 | **`CLOCK-FAIRNESS-AND-SUNSET.zh.md`** | [`CLOCK-FAIRNESS-AND-SUNSET.zh.md`](CLOCK-FAIRNESS-AND-SUNSET.zh.md) | **外部时钟公平性与日落必然释放**：三计数器解耦与 `#[]` 零公理 `fairClockSunsetInevitable` / `boundedFairSunsetDeadline`（[`GovFairness.lean`](../../formal/Dao/Alignment/Governance/GovFairness.lean)） |
 | **`l4-lock-a-decoupling.zh.md`** | [`l4-lock-a-decoupling.zh.md`](l4-lock-a-decoupling.zh.md) | **`L4` Lock A 解耦规格**：独立 `#![no_std]` WASM32 微核 [`daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 与 [`AuditGuard.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 对齐 |

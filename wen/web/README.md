@@ -11,6 +11,10 @@
 
 ## 本地运行 · Local Quickstart
 
+**想先试两块门牌？** 在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`，打开 `http://127.0.0.1:8787/reading.html`。只需静态文件。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
+
+The [editable reading table](reading.html) works without WASM. Start the server above, add a case, choose the signals available to the observer, then export both versions. Run `python3 -B -m mirror reading --input-json wen/web/reading-doors.json` on the sample or substitute your exported file. To replay with Lean as well, see [ReadingFromWen](../bridges/README.md).
+
 On a fresh clone, build the local WebAssembly bundles once from source using the authoritative Dual-WASM bootstrap (matching `.github/workflows/ci.yml`; the frozen micro-kernel `wen/web/dist/daoli_kernel_wasm.wasm` is tracked verbatim in Git and preserved untouched):
 
 ```bash
@@ -51,7 +55,7 @@ node --no-maglev wen/web/copy_wasm.mjs
 ## 主工作台三屏 · Three Primary Screens
 
 1. **`一 · 问境与同异之镜` (Ask & Compare — Situation Mirror)**  
-   Compare two everyday, classical, or technical statements side by side, inspect the guarded situation-operator refinement verdict (`OPERATOR_ISOMORPHIC`, `SAME_CORE_SHIFTED_HORIZON`, `STRICT_REFINEMENT`, `FIBER_SPLIT_HOMONYM`, `CO_INSTANTIATES_LAW`, or `OPEN_LOCUS`), toggle horizon premises live, and verify 1-bit tamper rejection directly in the browser.
+   Compare two graphs and inspect their sources. Editing either side retires the current result. If only the wording changed, review its link to the skeleton before comparing again. A kernel check covers the structural mapping. Satisfiability and the meaning of the original sentences need separate evidence.
 2. **`二 · 自证之经` (Self-Verifying Canon)**  
    Inspect the six open, data-driven parent laws (`观盲`, `存耗`, `合阻`, `展开`, `缝环`, `验界`), verify the self-hosted zero-import/zero-float `wen-sitop.wasm` module, and cross-check proof certificates against the frozen micro-kernel `daoli_kernel_wasm.wasm`.
 3. **`三 · 立言 · 实证 · 敞镜` (Orientation, Empirical Record & Open Mirror)**  
