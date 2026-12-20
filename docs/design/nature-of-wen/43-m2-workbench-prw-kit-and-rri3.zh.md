@@ -34,7 +34,7 @@
 
 ## 三、双会话合流：`L5` `AD1` 真实执行伤害分裂桥接入原生《文》第三域
 
-在并入 [`RealHarmSplitBridge.lean`](../../../formal/Dao/Alignment/RealHarmSplitBridge.lean)（`120` 行冻结 `AD1` 银行代理轨迹、`#[]` 零公理）与 [`l5-real-harm-split-v1`](../../../empirical/agents/l5-real-harm-split-v1/RESULTS.md) 后，已完成两条主线的实质接通（未改任何冻结文件）：
+在并入 [`RealHarmSplitBridge.lean`](../../../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean)（`120` 行冻结 `AD1` 银行代理轨迹、`#[]` 零公理）与 [`l5-real-harm-split-v1`](../../../empirical/agents/l5-real-harm-split-v1/RESULTS.md) 后，已完成两条主线的实质接通（未改任何冻结文件）：
 
 1. **温度计与刷新器接入：** [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 新增 `adapt_ad1_real_harm_replay`（校全 4 份冻结 `AD1` 文件 SHA-256 及 `71/37/12` 三纤维 + Lean `120` 行一致）与 `"ad1-real-harm-replay"` 包注册；[`mirror/m2_refresher.py`](../../../mirror/m2_refresher.py) 新增 `refresh_ad1_real_harm_receipt`（`non_overlap_allow` 判 `verified`，`overlap_allow_overclaim` 判 `refuted` `1/5`，漂移转 `stale`）。
 2. **原生《文》第三域 `.wenz` 与工作台预设：** 新增 [`m2_ad1_overlap_overclaim.wenz`](../../../wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_overlap_overclaim.wenz) → [`m2_ad1_non_overlap_allow.wenz`](../../../wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_non_overlap_allow.wenz)，[`mirror/wen_workbench.py`](../../../mirror/wen_workbench.py)、`mirror wen check`、`mirror wen refresh --target ad1-real-harm`、`mirror_wen_check` MCP 及 Web UI 均已接入 `ad1-overlap-overclaim`（`ReopenedQue` `rc=2`）与 `ad1-non-overlap-allow`（`GroundedDing` `rc=0`）预设并实跑过 `wen_m0 evolve` 演化闭环。

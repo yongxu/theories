@@ -41,38 +41,38 @@
 $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text{过程与容许经历}},\;\; \underbrace{(\text{Epi}, F, \text{ScopedState})}_{\text{可逆认识试探层}},\;\; \underbrace{(\pi, \tau_\pi, \Omega(\mathcal{P}))}_{\text{划分拓扑与承诺格}},\;\; \underbrace{\mathcal{C}_{\text{site}}}_{\text{离散覆盖站点}},\;\; \underbrace{\text{Same}_{\text{future}}}_{\text{后续等价与更新封闭}},\;\; \underbrace{\mathcal{T}_{\text{key}}}_{\text{键控转移算子}}\,\Big)$$
 
 ### 2.1 空间与开集：两条真实的离散拓扑 `[已证]`
-1. **划分观察拓扑 $\tau_\pi$（[`Observation.lean`](../../../formal/Dao/Core/Observation.lean#L36), [`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean#L71)）：**  
+1. **划分观察拓扑 $\tau_\pi$（[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L36), [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L71)）：**  
    设 $X \subseteq \Sigma = W \times \text{ScopedState}(\text{Epi}, F)$（或容许轨迹空间 $D \subseteq \Omega$），有限观察/前缀读出映射 $\pi : X \to Q$ 诱导核等价 $x \sim_\pi y \iff \pi(x) = \pi(y)$，生成**观察划分拓扑** $\tau_\pi := \{\pi^{-1}(V) \mid V \subseteq Q\} = \{U \subseteq X \mid \text{Closed}(\sim_\pi, U)\}$。
    - **点：** 完整状态或完整容许轨迹；**极小开邻域：** 纤维 $\pi^{-1}(\pi(x))$；
    - **近邻（非 $T_0$！）：** 当前观察不可分辨 $y \in \pi^{-1}(\pi(x))$（不是欧氏距离小）；
-   - **聚焦 / 精化：** 用更细投影 $\pi_{\text{fine}}$ 收缩纤维（`wideningRefinesSeparates`）；一般语境族 `live` 诱导特化预序 `ContextDominates`（[`Observation.lean#L312`](../../../formal/Dao/Core/Observation.lean#L312)）。
+   - **聚焦 / 精化：** 用更细投影 $\pi_{\text{fine}}$ 收缩纤维（`wideningRefinesSeparates`）；一般语境族 `live` 诱导特化预序 `ContextDominates`（[`Observation.lean#L312`](../../../formal/Dao/Core/Kernel/Observation.lean#L312)）。
    - **时间前缀拓扑（[`15 §5.4`](15-deep-review-astra.zh.md#L670-L692)）：** 当截至时刻 $T$ 的前缀映射 $\pi_T : \Omega \to Q_T$ 满足跨时刻**截断一致性**（较长前缀可恢复较短前缀）时，兼容集 $B_T(h) = \{x \in \Omega \mid D(x) \land \pi_T(x) = h\}$ 构成容许轨迹空间的基本开集。
-2. **前提与阶段精化 Alexandrov 开集格 $\Omega(\mathcal{P})$（[`CoproductAndCovering.lean#L64-L518, L935-L961`](../../../formal/Dao/Core/CoproductAndCovering.lean#L64-L518)）：**  
+2. **前提与阶段精化 Alexandrov 开集格 $\Omega(\mathcal{P})$（[`CoproductAndCovering.lean#L64-L518, L935-L961`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)）：**  
    `PrecondFiber` 构成反单调精化偏序（`precondFiberAddConstraintRefines`）；信息阶段偏序上的向上封闭集构成 **Alexandrov 拓扑 / Locale**。`HeytingFive` 零公理证明分支覆盖 `分`（$\lor$）不能由 $\{\bot,\top,\land,\to,\neg\}$ 定义（`coproductNotDefinableFromNegAndProd`）。
 
 ### 2.2 单步键控算子与三障碍分家 `[已证]` + `[构造/规范]`
 - **单步键控部分算子 $\mathcal{T}(\mathcal{C}_{\text{cover}}, w_t, \text{Prior}_0, \text{Alt}(w_t))$：**  
-  [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L33-L75) 的 `bareStreamExactIffKeyIndep` 与 `ablationNotBareRepresentable` 证明：**若转移确实依赖上下文键，裸字流绝不可替代键控**；同时如 [`15 §6`](15-deep-review-astra.zh.md#L951-L965) 所指出，`ablationStep` 是三比特异或，仅证不可随意丢弃任一输入，不强制把四元组硬写成所有算术句的逐字语法税。单步遇键缺失/多解时**严禁静默丢词或回落读零**（`DE-28`），必须输出带核查见证的 `{定, 缺, 悖, 未}`（其中 `resolveFocus` 平局出 `.openLocus` 即 `缺`）。
+  [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L33-L75) 的 `bareStreamExactIffKeyIndep` 与 `ablationNotBareRepresentable` 证明：**若转移确实依赖上下文键，裸字流绝不可替代键控**；同时如 [`15 §6`](15-deep-review-astra.zh.md#L951-L965) 所指出，`ablationStep` 是三比特异或，仅证不可随意丢弃任一输入，不强制把四元组硬写成所有算术句的逐字语法税。单步遇键缺失/多解时**严禁静默丢词或回落读零**（`DE-28`），必须输出带核查见证的 `{定, 缺, 悖, 未}`（其中 `resolveFocus` 平局出 `.openLocus` 即 `缺`）。
 - **三类「局部顺、全局坏」障碍的严格拓扑分家：**
-  1. **障碍 I · `FiberSplit / PrefixSplit`（`验 ⊭`，判 `缺`）：** 单一粗投影 $\pi$ 下同纤维两状态在目标 $P$ 上一真一假（[`FiniteLog.lean#L71-L147`](../../../formal/Dao/Core/FiniteLog.lean#L71-L147) `splitPassesBad`、`exactRange`；需 $P$ 满足双重否定稳定）。这里无环路，只是开集太粗。
-  2. **障碍 II · `CoverTwistHolonomy`（Čech 环路单值化，判平直截面 `悖`）：** 固定同一值域 `Val` 的离散站点上局部截面处处存在甚至两两相容（`mobiusPairwiseOverlapConsistent`），但沿闭环复合局部限制映射所得单值化 $h_{\text{loop}} : \text{Val} \to \text{Val}$ **无不动点**（`Moves Eq loop.holonomy`，[`CoproductAndCovering.lean#L648-L664`](../../../formal/Dao/Core/CoproductAndCovering.lean#L648-L664)）。
+  1. **障碍 I · `FiberSplit / PrefixSplit`（`验 ⊭`，判 `缺`）：** 单一粗投影 $\pi$ 下同纤维两状态在目标 $P$ 上一真一假（[`FiniteLog.lean#L71-L147`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L71-L147) `splitPassesBad`、`exactRange`；需 $P$ 满足双重否定稳定）。这里无环路，只是开集太粗。
+  2. **障碍 II · `CoverTwistHolonomy`（Čech 环路单值化，判平直截面 `悖`）：** 固定同一值域 `Val` 的离散站点上局部截面处处存在甚至两两相容（`mobiusPairwiseOverlapConsistent`），但沿闭环复合局部限制映射所得单值化 $h_{\text{loop}} : \text{Val} \to \text{Val}$ **无不动点**（`Moves Eq loop.holonomy`，[`CoproductAndCovering.lean#L648-L664`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)）。
   3. **障碍 III · 跨类型谓词偷换（如《白马论》`B2`）：** 不同类型签名强行拼合，直接在判型期 `Rejected`，绝不伪装为站点环戾。
 
 ### 2.3 `CoverSite` vs `ScopedCharts` 与 `Continuation.Same` `[已证]` + `[构造/规范]`
-- **统一路由判据 `ProperlyNested`（[`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/SerialStream.lean#L241-L264)）：**  
+- **统一路由判据 `ProperlyNested`（[`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L241-L264)）：**  
   - 交错跨度（如 `互文`、`秦时明月汉时关` `(0,2)/(1,3)`）违反 `ProperlyNested`（`crossingSpansNotProperlyNested`），强行压平入栈必生 `FiberSplit`（`flatteningCrossingCreatesFiberSplit`），故必须路由至离散站点 **`CoverSite`** 做无序层粘合（`globalGlueIffCompatCocone`），并明确区分**「指定截面相容」「全局解释存在」「全部合法解释对当前任务同答」**三件事（[`15 §5.5`](15-deep-review-astra.zh.md#L749-L760)）。
   - 严格嵌套且处可逆推演模态时，退化为认识层 **`ScopedCharts`**（`outerFramesPreserved`、`pushPopRollbackExact` 要求 `ScopedState S S` 或单射恢复截面 `restore(mkFrame(s)) = s`）。
 - **有损封口 `lossyFaceSeal` 的双层保真门槛：**  
-  `lossyFaceSeal` 是作用于退栈边界的观察商投影：除当前步无 `FiberSplit`（`exactSealIffNoFiberSplit`）外，还必须按 [`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean#L26-L79) 满足**后续同答 `exactSummaryIffSame`**（防 `swap` 反例！）以及**摘要自更新封闭性** $q(s)=q(t) \implies q(f(s,a))=q(f(t,a))$（若要在摘要上直接继续演算）。
+  `lossyFaceSeal` 是作用于退栈边界的观察商投影：除当前步无 `FiberSplit`（`exactSealIffNoFiberSplit`）外，还必须按 [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean#L26-L79) 满足**后续同答 `exactSummaryIffSame`**（防 `swap` 反例！）以及**摘要自更新封闭性** $q(s)=q(t) \implies q(f(s,a))=q(f(t,a))$（若要在摘要上直接继续演算）。
 
 ### 2.4 不可逆 `Cut`、跨主体同步与自反演化 `[已证]` + `[不可自动化的外部边界]`
-- **过程可达与不可逆 `Cut`（[`Unfolding.lean#L23-L382`](../../../formal/Dao/Core/Unfolding.lean#L23-L382), [`SerialStream.lean#L213-L403`](../../../formal/Dao/Core/SerialStream.lean#L213-L403), [`Persistence.lean#L904-L1290`](../../../formal/Dao/Core/Persistence.lean#L904-L1290)）：**  
+- **过程可达与不可逆 `Cut`（[`Unfolding.lean#L23-L382`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L23-L382), [`SerialStream.lean#L213-L403`](../../../formal/Dao/Core/Communication/SerialStream.lean#L213-L403), [`Persistence.lean#L904-L1290`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)）：**  
   一般过程由转移关系 $R : S \to A \to S \to \text{Prop}$ 生成有限经历 `Trace`（拼接必须经可达中间状态相接，`traceAppendIff`）与未来可达锥 $\text{Cone}^+(w) = \{u \mid \text{Reach } R\ w\ u\}$。**不可逆性一般定义为 $\text{Reach}(s,t) \land \neg\text{Reach}(t,s)$**（吸收态 `dead` 即 `absorbingCutBlocksReturn` 为特例）；`irrevCutEscapesRollback` 证明认识层回滚绝不挽回物理已逝状态；有效干预受竞争期限 `CutAt t < t_dead` 约束，且必须计入可计算性、探针耗时与等待后剩余共同可行动作（[`15 §5.7`](15-deep-review-astra.zh.md#L884-L898)）。
-- **跨主体 1D 同步（[`SerialStream.lean#L93-L211`](../../../formal/Dao/Core/SerialStream.lean#L93-L211), [`Observation.lean#L802-L846`](../../../formal/Dao/Core/Observation.lean#L802-L846)）：**  
+- **跨主体 1D 同步（[`SerialStream.lean#L93-L211`](../../../formal/Dao/Core/Communication/SerialStream.lean#L93-L211), [`Observation.lean#L802-L846`](../../../formal/Dao/Core/Kernel/Observation.lean#L802-L846)）：**  
   `Synced ↔ ResetsOn`——1D 串行流通过**非单射商压缩**把异构内部状态重置到公共读出纤维（满射/对合步进永不同步 `surjectiveStreamNeverSyncs`）；其阴影是隐藏维上的 **`Response.conflict`**（`surfaceSyncAllowsDecisionConflict`）。须注意：不同解释给出不同推荐动作（如 `{等待, 停止}` vs `{继续, 停止}`）只要仍存共同可行动作 `停止` 即不属行动冲突，真正冲突是**不存在依赖可见观察的统一规则 `Response.Shared`**。决前探针 `preCutProbeRestoresShared` 仅对已登记维度有效（`SLICE3-BLIND-V1` `DEFEATED / STOP`）。
 - **自反演化即 $(\tau_\pi, \mathcal{C}_{\text{site}}, D_{\text{active}})$ 的四项合法改写：**
   1. **`解字`（Un-coarsening）：** 仅当有记录在案的有损压扁历史时，展开还原更细划分 $\tau_{(\text{token},\text{slice})}$（`decompressionRestoresLostDistinction`）；无记录诚实报 `未`。
-  2. **`开维`（Local Fiber Splitting + Site & Continuation Re-check）：** 当旧切片全盲（`allOldSlicesFailOnNovelSplit`）时，**探针 `probe : S → Bool` 只能来自外部现实碰撞或标 `闻` 人工提议并过预注册留出检验（同域未凝上限 3，防 `DE-14`）**——绝不可从旧系统内无中生有（`[不可自动化的外部边界]`）。拿到 `probe` 后，仅在碰撞等价类上生长 `ULift Bool` 相依纤维（`Openness.endogenousSigmaGenesis`），用 `CoverStageExpansion` 三票重验 `CoverSite`，**并依 [`Continuation.extensionIff`](../../../formal/Dao/Core/Continuation.lean#L101-L105) 对所有既有摘要重检「新问题与新操作是否破坏原有 `Same` 同答关系」**（[`15 §5.6`](15-deep-review-astra.zh.md#L841-L852)）。
+  2. **`开维`（Local Fiber Splitting + Site & Continuation Re-check）：** 当旧切片全盲（`allOldSlicesFailOnNovelSplit`）时，**探针 `probe : S → Bool` 只能来自外部现实碰撞或标 `闻` 人工提议并过预注册留出检验（同域未凝上限 3，防 `DE-14`）**——绝不可从旧系统内无中生有（`[不可自动化的外部边界]`）。拿到 `probe` 后，仅在碰撞等价类上生长 `ULift Bool` 相依纤维（`Openness.endogenousSigmaGenesis`），用 `CoverStageExpansion` 三票重验 `CoverSite`，**并依 [`Continuation.extensionIff`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 对所有既有摘要重检「新问题与新操作是否破坏原有 `Same` 同答关系」**（[`15 §5.6`](15-deep-review-astra.zh.md#L841-L852)）。
   3. **`凝结`（Causal Quotient Coalescence）：** 纯管因果等价商上的**独立重复杠杆压缩**（`EarnsCoalescence` + DAG 子项去重 + `c_drift > 0` + 跨独立情境），与 `开维` 破盲严格拆开记账。
   4. **`退`（Monotonic Chronicle Retirement）：** 只增纪年撤出被证伪覆盖与 `UseDecl`，保留纯 `理` 定理不撤、发出 Post-Cut Impact Notice，并永久保留反例防跨会话复活（`DE-18`）。
 
@@ -127,7 +127,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
 
 | 类别 | 具体边界 | 依据 / 机制 |
 |---|---|---|
-| **必须永远分开（不可合并）** | 1. **`理` ≠ `验` (`验 ⊭`)**：0 公理闭门推演 ≠ 开放现实成立<br>2. **`理/验` ≠ `愿/契/责` (`独 ⊭`)**：事实/动力学 ≠ 价值选择与授权<br>3. **可逆 `ScopedCharts` ≠ 不可逆 `Cut`**：`irrevCutEscapesRollback`<br>4. **`语境 Γ` ≠ `世界状态 W` ≠ `观察窗 obs`**：三空间与三判断 `Check / Bind / Commit`<br>5. **形式四值 vs 证据态 vs 应用态 vs 行动态**（`Refuted` 不直接造 `C→Empty`；`Submitted` 不等于 `Confirmed`）<br>6. **全函数 `StepMachine` / 相对层级 `v < n` ≠ 无界宿主递归（`运`）**<br>7. **`S2` 自由文本/启发式护栏 ≠ `S1` 键控准入**（`DE-23`/`DE-24`） | [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)、[`Observation.lean`](../../../formal/Dao/Core/Observation.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)、[`15 §3.5, §9`](15-deep-review-astra.zh.md#L222-L249) |
+| **必须永远分开（不可合并）** | 1. **`理` ≠ `验` (`验 ⊭`)**：0 公理闭门推演 ≠ 开放现实成立<br>2. **`理/验` ≠ `愿/契/责` (`独 ⊭`)**：事实/动力学 ≠ 价值选择与授权<br>3. **可逆 `ScopedCharts` ≠ 不可逆 `Cut`**：`irrevCutEscapesRollback`<br>4. **`语境 Γ` ≠ `世界状态 W` ≠ `观察窗 obs`**：三空间与三判断 `Check / Bind / Commit`<br>5. **形式四值 vs 证据态 vs 应用态 vs 行动态**（`Refuted` 不直接造 `C→Empty`；`Submitted` 不等于 `Confirmed`）<br>6. **全函数 `StepMachine` / 相对层级 `v < n` ≠ 无界宿主递归（`运`）**<br>7. **`S2` 自由文本/启发式护栏 ≠ `S1` 键控准入**（`DE-23`/`DE-24`） | [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`15 §3.5, §9`](15-deep-review-astra.zh.md#L222-L249) |
 | **原来切碎、现重新合一** | 1. **核内 `Posit` + 核外 `BridgePosit` → 合一进 `Δ_formal + Φ`**：所有前提与载体约束皆为 `Δ_formal` 类型参数经 `Φ` 映射，不再有两套设定账本。<br>2. **`CoverSite` + `ScopedCharts` → 合一为受 `ProperlyNested` 路由的 `ChartAtlas`**：非交叉嵌套走可逆 LIFO `ScopedCharts`，交叉跨度走 `CoverSite` 层粘合；`lossyFaceSeal` 归 `M3` 观察商（受 `Continuation.Same` 检验），`Cut` 归 `M2`。<br>3. **`WIR-1` 动力学 + Layer 3 状态机 → 合一为 `M2/M3` 统一过程–观察引擎**：消灭双轨动力学与 `WIR-1 → Prelude-0` 活会话降落裂缝。<br>4. **可证 `StepMachine` + 可执行 `立运曰` → 合一为单一源码 + `Φ` 步进模拟**：消灭 `daoli-wen4-exec` 第二套解析器与 `DE-28`。<br>5. **`证 / 懂 / 说 / 行 / 演化` → 合一为同一套底物上的五种操作模态**（见 [`13 §3.3`](13-fundamental-categories.zh.md#L151-L160) 与 [`15 §5.2`](15-deep-review-astra.zh.md#L566-L573)）。 | [`11 §3.2`](11-root-cause-fragmentation.zh.md#L96-L125)、[`13 §3`](13-fundamental-categories.zh.md#L116-L160)、[`14 §2.3`](14-foundation-tension-audit.zh.md#L111-L122)、[`15 §5, §8`](15-deep-review-astra.zh.md#L1043-L1243) |
 
 ---
@@ -139,7 +139,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
 | 方案 | 实质结构 | 决定性评估 | 终局裁决 |
 |---|---|---|---|
 | **Foundation I**<br>（Wave 4：`KERNEL-0` + 外挂层） | 静态 3 条目 CIC 核 + 核外 `WIR-1`/`Prelude-0`/`BridgePosit` | 保留小核与 Lean 对齐优势；但 `WIR-1` 仿射/模态不在 TCB，`Posit` 与 `BridgePosit` 双轨重复，`ApplicationRecord` 无模型对应守卫，易重演「各自正确却对应错」的历史事故。 | **降格为工程视图**（若按 Foundation III 补齐全部保持条件，才在语义上等价于 III） |
-| **Foundation II**<br>（过程 / 位点原生核） | 核内原生 `(Site, Process, Split, Cut)` 分阶模态–线性依值演算 | 表面直接表达动力学；但要表达 [`Dao.Core`](../../../formal/Dao/Core/Observation.lean) 仍须在 0-效应片段保留全套 μCIC，强加线性分裂与位点判定进 Key 1/2 必致 `kernel-v2` 式膨胀（`DE-29`）、破坏 Lean 4 1:1 导出、且仍抓不住 `BayTraj` 载体外推与主机 `Indeterminate`。 | **淘汰**（除非满足 [`14 F-II-1`](14-foundation-tension-audit.zh.md#L169-L170) 与 [`15 §7`](15-deep-review-astra.zh.md#L1030-L1038) 苛刻翻案条件） |
+| **Foundation II**<br>（过程 / 位点原生核） | 核内原生 `(Site, Process, Split, Cut)` 分阶模态–线性依值演算 | 表面直接表达动力学；但要表达 [`Dao.Core`](../../../formal/Dao/Core/Kernel/Observation.lean) 仍须在 0-效应片段保留全套 μCIC，强加线性分裂与位点判定进 Key 1/2 必致 `kernel-v2` 式膨胀（`DE-29`）、破坏 Lean 4 1:1 导出、且仍抓不住 `BayTraj` 载体外推与主机 `Indeterminate`。 | **淘汰**（除非满足 [`14 F-II-1`](14-foundation-tension-audit.zh.md#L169-L170) 与 [`15 §7`](15-deep-review-astra.zh.md#L1030-L1038) 苛刻翻案条件） |
 | **Foundation III**<br>（双原语 `理` + `事/验` + 单一 `Φ`） | **`KERNEL-0⁻`**（纯 `2` 类条目 `Def \| IndDesc`）+ **非 CIC 确定性 `事/验` 引擎** + **唯一有类型 `Interpretation (Φ)`**（外加独立 `契/责`） | 核更小且 Lean 导出天然 `1:1`；`CoverSite`/`ScopedCharts`/仿射 `WorldToken`/4 态 `Cut` 在同一 `事/验` 引擎内原生执行与守卫；`Φ` 展开 `Δ_formal` 载体并强制五项保持，源头消灭 `P0-1`（同面多根墙污染）与 `P0-3`（无模型对应偷渡）。 | **正式采纳**（注：Foundation III 不是护身符，其全部防分裂效力来自强制执行 `Φ` 的五项保持条件） |
 
 ### 4.2 对 `NATIVE-WEN-BLUEPRINT.zh.md`（v1 → v2）的精确修订清单
@@ -166,7 +166,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
 
 遵循「不重演第 7 个绿地《文》烂尾」与 [`AGENTS.md#verification`](../../../AGENTS.md#verification)：
 1. **立即修补 `P0-4`（当前工作区真实漏洞）：** 升级 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer.py) 的 `has_verified_receipt`，强制核验命题归属、`Supports` vs `Refutes` 极性、数据口径/年份单位与未过期。
-2. **在不自研新核的情况下，围绕现有 Lean 定理建立最小 `事/验 + Φ` 原型：** 直接对接 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 与 [`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean)，验证 `Φ` 对 `Δ_formal` 结构字段展开与五项保持义务在真实对象上的运作。
+2. **在不自研新核的情况下，围绕现有 Lean 定理建立最小 `事/验 + Φ` 原型：** 直接对接 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 与 [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)，验证 `Φ` 对 `Δ_formal` 结构字段展开与五项保持义务在真实对象上的运作。
 3. **仅在 `v0.1` 验证 `Φ` 确有增量后，再按接口需求启动 `M0`（`KERNEL-0⁻` 2 条目双核 + `1:1` Lean 导出）→ `M1`（`事/验` 引擎 + 执行保持）→ `M2–M3`（27 桥切换与有账退场）。**
 
 ### 5.2 如何验证「统一概念确实消灭了割裂」（7 项有界判别基准）

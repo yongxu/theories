@@ -38,7 +38,7 @@
 1. **AST 与卫生复检：** 5 个 `.py` 文件全部 `asserts=0`、`floats=0`、`semis=0`、`bad_imports=0`、`long_lines=[]`（全部物理行 `<= 100` 字符）。
 2. **`P0-01`..`P0-04` 修复实测（`run_exp_b.py` 退出码 `0`）：**
    - 基线对照 `13/13`、单元变异 `9/9`、临时目录真实 `.lean` 源码变异 + 有限 `Handoff.after` 转移表 + 对等原包端到端套件 `13/13`（含 `8` 项 E2E 独有捕获）、4 项 Astra P0 反例回归全部通过；
-   - `T-B1` 分支 1（[`Observation.lean#L258-L266`](../../../../formal/Dao/Core/Observation.lean#L258-L266)）无需手工删字段即可真实检出缺失 `hYes`；`T-B2` 绑定 `FisheryParams` 全部 6 字段；`T-B3` 绑定 `Handoff.Channel` 2 字段并从 `HandoffTable` 计算可恢复性与空像 `Inconsistent`。
+   - `T-B1` 分支 1（[`Observation.lean#L258-L266`](../../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)）无需手工删字段即可真实检出缺失 `hYes`；`T-B2` 绑定 `FisheryParams` 全部 6 字段；`T-B3` 绑定 `Handoff.Channel` 2 字段并从 `HandoffTable` 计算可恢复性与空像 `Inconsistent`。
 3. **诚实触发 `STOP-2 S2-B`：**
    - `R_LOC = 473/120 (1419/360, ~3.94x > 3/1)`、`R_SPEC = 480/143 (~3.35x > 3/1)`，`two_metrics_over_3x = True`；
    - `M_AUDIT / R_AUDIT` 仍保持 `PENDING_REAL_HUMAN_TIMING`。

@@ -79,13 +79,13 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
    同一 `(targetRef = NorthBay, epoch = 7)` 下，`slot A`（实测存量 `6` 百万尾）与 `slot B`（许可捕捞 `6` 百万尾）同属 `Nat`、同域、同纪元，但命题内容、来源与规范角色截然不同；甚至同一物理量的两次独立测量也需独立撤回身份。
    - **最小修正：** 严格分离三层身份——`SlotId`（具体实例化绑定器/字段出现位）、`BindingId`（语义应用 + 角色/作用域/单位/来源/纪元）、`ReceiptId`（单次证据事件）；仅允许经检查的显式别名共享。
 2. **外层 `Π` 扫描做不到承诺的「100% 槽位与字段提取」：**
-   以 [`MultiSeasonRegen.lean#L105-L116`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L116) 的 `bayStockConservation (b : BayTraj) (k : Nat)` 为直接反例：外层 `Π`-望远镜只有 `b` 与 `k`，并不直接出现五个 `BayTraj` 字段，而证明体实际仅消耗 `b.harvestLe k`；嵌套结构体、不透明定义、依值投影下问题更棘手。
+   以 [`MultiSeasonRegen.lean#L105-L116`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L116) 的 `bayStockConservation (b : BayTraj) (k : Nat)` 为直接反例：外层 `Π`-望远镜只有 `b` 与 `k`，并不直接出现五个 `BayTraj` 字段，而证明体实际仅消耗 `b.harvestLe k`；嵌套结构体、不透明定义、依值投影下问题更棘手。
    - **最小修正：** `v0.1` 明确限定可提取的受限语法片段，规定结构体字段与依赖路径的受检递归展开规则；超出片段一律拒收为 `Unresolved`；削减载体义务必须另行核验单独的弱化定理。
 3. **`WallTaint` 不可信任提案字段，且纯粹性不止 `hasEff`：**
-   [`CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/CoproductAndCovering.lean#L671-L712) 与 [`#L783-L800`](../../../formal/Dao/Core/CoproductAndCovering.lean#L783-L800) 定义了四个污名位（`hasS2, hasS3, hasU, hasEff`）。纯 `理 [S1]`（`WallTaint.pureS1`）要求**四位全为 `false`**，而非仅卡 `hasEff`；且 `WallTaint.dischargeEff`（`L711-L712`）本身只是数据变换，函数签名不携带停机证明。若不从已核验依赖重算闭包，提案方可直接伪报 `taint = pureS1`。
+   [`CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`#L783-L800`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 定义了四个污名位（`hasS2, hasS3, hasU, hasEff`）。纯 `理 [S1]`（`WallTaint.pureS1`）要求**四位全为 `false`**，而非仅卡 `hasEff`；且 `WallTaint.dischargeEff`（`L711-L712`）本身只是数据变换，函数签名不携带停机证明。若不从已核验依赖重算闭包，提案方可直接伪报 `taint = pureS1`。
    - **最小修正：** 由受检依赖集合自底向上计算 `WallTaint`，`dischargeEff` 必须以经核验的停机证书为前置条件且保留其余三位。
 4. **`Φ_check` 端到端可靠性链条尚未建立：**
-   `V3:L82` 把多项有限检查器写成已就绪，与仓库实态不完全相符：[`Refinement.lean#L1060-L1100`](../../../formal/Dao/Alignment/Refinement.lean#L1060-L1100) 确有布尔检查与 `cutMaskAndTaintPathMutex`，[`CoproductAndCovering.lean#L557-L621`](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L621) 为命题结构与粘合定理，**但 `formal/Dao/` 内并不存在 `ControlReach` 声明**，且 [`docs/LOOP.md#L24`](../../LOOP.md#L24) 明确标明运行时到 Lean 的形式对应仍敞开（`runtime-to-Lean open`）。若提交给 `AirGapCut` 检查器的图漏掉通往裁决器的真实写边，检查器即使全绿也防不住绕过。
+   `V3:L82` 把多项有限检查器写成已就绪，与仓库实态不完全相符：[`Refinement.lean#L1060-L1100`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1060-L1100) 确有布尔检查与 `cutMaskAndTaintPathMutex`，[`CoproductAndCovering.lean#L557-L621`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 为命题结构与粘合定理，**但 `formal/Dao/` 内并不存在 `ControlReach` 声明**，且 [`docs/LOOP.md#L24`](../../LOOP.md#L24) 明确标明运行时到 Lean 的形式对应仍敞开（`runtime-to-Lean open`）。若提交给 `AirGapCut` 检查器的图漏掉通往裁决器的真实写边，检查器即使全绿也防不住绕过。
    - **最小修正：** 对每项受信可执行检查器逐一指明输入编码、校验器、可靠性定理、执行对应关系与残留外部假设；承认 TCB 实际大于两座纯核。
 
 ---
@@ -94,13 +94,13 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 
 > **定位：** `V3:L185–199, L239`, `D12` (`V3:L399`)
 
-[`Guarantee.lean#L32-L43`](../../../formal/Dao/Core/Guarantee.lean#L32-L43) 与 [`#L58-L62`](../../../formal/Dao/Core/Guarantee.lean#L58-L62) 定义的交替模拟（`Simulation` / `Transfers`）要求目标方响应动作覆盖其自身全部可能后继，但允许略过源方部分分支——正因如此，**它不能一般性地保持任意存在性恢复。**
+[`Guarantee.lean#L32-L43`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L32-L43) 与 [`#L58-L62`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L58-L62) 定义的交替模拟（`Simulation` / `Transfers`）要求目标方响应动作覆盖其自身全部可能后继，但允许略过源方部分分支——正因如此，**它不能一般性地保持任意存在性恢复。**
 
 - **反例：**
   - 模型 `M`：`m --a--> m`、`m --a--> recovered`、`recovered --a--> recovered`；
   - 世界 `W`：`w --a--> w`；
   - 关系 `R = {(m, w)}`；全态安全，唯独 `recovered` 满足 `Recover`。
-  - 结果：`Lift` 通过（世界唯一转移匹配 `m → m`）；`Realize` 通过（模型唯一 `Enabled` 动作 `a` 在世界 `Enabled`，且世界后继 `w` 落回 `(m, w) ∈ R`）；时间与预算不等式可取平凡。模型满足更强的 [`Persistence.OpenFuture`](../../../formal/Dao/Core/Persistence.lean#L1003-L1006)（任意 [`Unfolding.Reach`](../../../formal/Dao/Core/Unfolding.lean#L378-L386) 可达态皆可达 `recovered`），而世界根本没有恢复路径！
+  - 结果：`Lift` 通过（世界唯一转移匹配 `m → m`）；`Realize` 通过（模型唯一 `Enabled` 动作 `a` 在世界 `Enabled`，且世界后继 `w` 落回 `(m, w) ∈ R`）；时间与预算不等式可取平凡。模型满足更强的 [`Persistence.OpenFuture`](../../../formal/Dao/Core/Dissipation/Deadlines.lean)（任意 [`Unfolding.Reach`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L378-L386) 可达态皆可达 `recovered`），而世界根本没有恢复路径！
 - **最小外科手术修正：** 废除 `Lift` / `Realize` 二分法，按主张类型建立**逐类对应表**：
 
 | 主张类型 | 所需保持对应关系 |
@@ -118,17 +118,17 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 > **定位：** `V3:L190–214, L245, L410`
 
 1. **不可用探针可空真通过（`A`）：**
-   设 $B = \{s_0, s_1\}$，$a_{\text{probe}}$ 仅在 $s_0$ 可用（`Enabled`），在 $s_1$ 不可用，却把 `probeSafe` 在两态都设为真。所有非空报告均有共同可行回应，但 $s_1$ 根本执行不了该探针！[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Handoff.lean#L20-L57) 已借 `Common` 与 `observed.enabledIff` 防止此洞，但 `V3:L210` 漏写了请求参数 `d : D` 且未把 `Common` 设为探前必要门。
+   设 $B = \{s_0, s_1\}$，$a_{\text{probe}}$ 仅在 $s_0$ 可用（`Enabled`），在 $s_1$ 不可用，却把 `probeSafe` 在两态都设为真。所有非空报告均有共同可行回应，但 $s_1$ 根本执行不了该探针！[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L57) 已借 `Common` 与 `observed.enabledIff` 防止此洞，但 `V3:L210` 漏写了请求参数 `d : D` 且未把 `Common` 设为探前必要门。
    - **修正：** 在 `Channel.move` / `report` 中显式保留请求索引 `d : D`（或特化 `D = PUnit`），并将 `Handoff.Common` 设为强制探前条件。
 2. **带守卫重置可掩盖死枝（`B`）：**
-   `V3:L245` 承接 [`17b-v2-dynamics-completeness.zh.md#L41-L44`](17b-v2-dynamics-completeness.zh.md#L41-L44) 的 `NonVacResetsOn / RelSynced` 仅要求「存在一条带守卫完整迹，且所有完整带守卫迹一致」。对词 `[a, b]`，若 `s --a--> live --b--> answer` 同时 `s --a--> dead`，仍可通过检查却在 `a` 后死锁（与 [`GatedRuntime.gatedRuntimeDeadEnd`](../../../formal/Dao/Alignment/GatedRuntime.lean#L59-L64) 同构）。耗尽预算的分支同理被静默筛掉。
+   `V3:L245` 承接 [`17b-v2-dynamics-completeness.zh.md#L41-L44`](17b-v2-dynamics-completeness.zh.md#L41-L44) 的 `NonVacResetsOn / RelSynced` 仅要求「存在一条带守卫完整迹，且所有完整带守卫迹一致」。对词 `[a, b]`，若 `s --a--> live --b--> answer` 同时 `s --a--> dead`，仍可通过检查却在 `a` 后死锁（与 [`GatedRuntime.gatedRuntimeDeadEnd`](../../../formal/Dao/Alignment/Runtime/GatedRuntime.lean#L59-L64) 同构）。耗尽预算的分支同理被静默筛掉。
    - **修正：** 要求**每个可达前缀**均容许下一步，且**每个实际后继**均满足守卫；显式要求初态集合非空，时限协议需包含完成进度。
 3. **期限检查使用了下界 `min_exec` 而非上界（`C`）：**
    `V3:L222` 写 `clock + min_exec < deadline`。若 `clock = 8, deadline = 10`、实际耗时区间 `[1, 5]`，`8 + 1 < 10` 通过，合法执行却可在 `13` 完成而严重逾期。同时 `L191` 用 `≤`、`L222` 用 `<`，端点约定自相矛盾。
    - **修正：** 明确期限约束提交、完成还是履行，保证按期完成必须预留所有剩余必经步骤的**上界**，并统一端点不等号。
 4. **现役 `thermometer.py` 尚未实现测后反作用选择（`D`）：**
-   [`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/TimelyObservation.lean#L89-L111) 对原态求输出；而工作区 [`mirror/thermometer.py#L381-L445`](../../../mirror/thermometer.py#L381-L445) 按报告分组后仍用**探前原状态标识符**去查 `ok_actions_by_state`，导致「从 `stock=5` 采样消耗至 `4`」仍按 `stock=5` 放行超额捕捞。
-   - **修正：** 必须先用 `Handoff.after` 构造测后可达范围，再在该测后范围上评估可接受性与资源（只扣一次探针代价），并依 [`Observation.sharedIffCommon`](../../../formal/Dao/Core/Observation.lean#L803-L814) / [`TimelyObservation.timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/TimelyObservation.lean#L241-L251) 要求跨占格的选择器函数。
+   [`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111) 对原态求输出；而工作区 [`mirror/thermometer.py#L381-L445`](../../../mirror/thermometer.py#L381-L445) 按报告分组后仍用**探前原状态标识符**去查 `ok_actions_by_state`，导致「从 `stock=5` 采样消耗至 `4`」仍按 `stock=5` 放行超额捕捞。
+   - **修正：** 必须先用 `Handoff.after` 构造测后可达范围，再在该测后范围上评估可接受性与资源（只扣一次探针代价），并依 [`Observation.sharedIffCommon`](../../../formal/Dao/Core/Kernel/Observation.lean#L803-L814) / [`TimelyObservation.timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L241-L251) 要求跨占格的选择器函数。
 
 ---
 
@@ -156,9 +156,9 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 > **定位：** `V3:L170, L233–240, L346–363`, `D14` (`V3:L401`)
 
 1. **`clockUnitStep` 与案例三浮点/变步长时钟不兼容：**
-   [`ShengshengSkeleton.lean#L90-L115`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L90-L115) 要求 `clock : S → Nat` 且每步严格 `clock t = clock s + 1`。案例三使用了 `4.5, 5.5, 6.5, 7.5, 9.5, 10.5` 及非均匀间隔；即使乘 2 化整，步长仍不均匀。
+   [`ShengshengSkeleton.lean#L90-L115`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L90-L115) 要求 `clock : S → Nat` 且每步严格 `clock t = clock s + 1`。案例三使用了 `4.5, 5.5, 6.5, 7.5, 9.5, 10.5` 及非均匀间隔；即使乘 2 化整，步长仍不均匀。
 2. **更严重的语义偷换反例（同期限不同义）：**
-   Epoch 1 中 `Obl₁` 含义为「向受累社区恢复访问权」，`deadline = 10, outstanding = true`；Epoch 2 迁移时将 `Obl₁` 含义改为「发送一条内部通知」，`deadline = 10, discharged = true`。`triggerTime` 与 `deadline` 数值分毫不差，原义务却在语义上悄然蒸发！且 `nonResettable` 仅针对单一固定 `ObligationSpec` 与单一状态类型，不含跨版本迁移定理，也完全不涉及 `Submitted` 或 `attemptId`（`D14` 归因过界）。此外 [`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L160-L168) 依赖沿途全程满足 `dueFloor`，单靠 `ObligationProcessValid` 不足以推出按期履行。
+   Epoch 1 中 `Obl₁` 含义为「向受累社区恢复访问权」，`deadline = 10, outstanding = true`；Epoch 2 迁移时将 `Obl₁` 含义改为「发送一条内部通知」，`deadline = 10, discharged = true`。`triggerTime` 与 `deadline` 数值分毫不差，原义务却在语义上悄然蒸发！且 `nonResettable` 仅针对单一固定 `ObligationSpec` 与单一状态类型，不含跨版本迁移定理，也完全不涉及 `Submitted` 或 `attemptId`（`D14` 归因过界）。此外 [`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L160-L168) 依赖沿途全程满足 `dueFloor`，单靠 `ObligationProcessValid` 不足以推出按期履行。
    - **最小外科手术修正：** 在两个版本状态的公共可观测投影上定义 `Migrate`，要求保持稳定义务身份、履行语义、触发/截止时间与履约证据、在途尝试（宿主身份/载荷/待决驳斥）、规范纪元、预留预算、污名与已耗资源，并要求新履行谓词蕴含旧义务的实质满足。
 
 ---
@@ -167,13 +167,13 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 
 > **定位：** `V3:L252–269, L340–363`, `D15` (`V3:L402`)
 
-[`CoAlignment.lean#L393-L400, #L421-L479`](../../../formal/Dao/Alignment/CoAlignment.lean#L393-L400) 确无增票动作，[`BrakeReview.lean#L64-L73, #L189-L216`](../../../formal/Dao/Alignment/BrakeReview.lean#L64-L73) 确证了正门槛后 `quorumRevoke` 不可达及无限续期路径 `repeated`。但 V3 的修补仍有 **4 个直白反例**：
+[`CoAlignment.lean#L393-L400, #L421-L479`](../../../formal/Dao/Alignment/Theory/CoAlignment.lean#L393-L400) 确无增票动作，[`BrakeReview.lean#L64-L73, #L189-L216`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L64-L73) 确证了正门槛后 `quorumRevoke` 不可达及无限续期路径 `repeated`。但 V3 的修补仍有 **4 个直白反例**：
 
 1. **反例 1（未用重触发预算卡死到期释放）：** 设 `valid_until = 12`，初始 `reinvoke_budget = 2`，仅触发一次后剩余 `1`，之后无人重触发也未达法定人数。到 `clock = 12` 时，`V3:L269` 要求 `clock = 12 ∧ reinvoke_budget == 0` 才触发 `Sunset-Release`，反而因还剩 1 次未使用预算而永久死锁！**修正：** 到期释放绝不依赖剩余预算为 0。
 2. **反例 2（投票动作 `Enabled` 但法定人数不可达）：** 设 `quorum = 2`，有投票权者仅 `{B}` 一人且每人限一票——`Enabled ContestVote` 为真，但票数永远到不了 `2`。案例三中写了 `Oversight={Agent-B}` 与 `Affected={Community_J}`，却从未定义赋予 `Community_J` 投票权的规范规则。
-3. **反例 3（持续可通行却无活性进度）：** [`ShengshengSkeleton.lean#L737-L766`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L737-L766) 的 `PersistentCompat` 只保证可行域内权限持续存在；若调度器每步合法选择 `Wait` 而非 `Vote`，`PersistentCompat` 永真而永远投不出票。
+3. **反例 3（持续可通行却无活性进度）：** [`ShengshengSkeleton.lean#L737-L766`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L737-L766) 的 `PersistentCompat` 只保证可行域内权限持续存在；若调度器每步合法选择 `Wait` 而非 `Vote`，`PersistentCompat` 永真而永远投不出票。
 4. **反例 4（借新 `NormId` 洗白重触发预算）：** 若 `reinvoke_budget` 仅绑定单个 `NormId`，当权者可通过签发继承旧制动的新 `NormId'` 重置预算上限。
-- **补充核查：** `revisionReserve ≥ 2` 缺乏充分性核算（若复核代价为 3，预留 2 仍失败；[`ShengshengBoundary.lean#L2018-L2035`](../../../formal/Dao/Alignment/ShengshengBoundary.lean#L2018-L2035) 仅证侵蚀后不可修正的必要界，不保证某正预留必然够用）。深度 1 宪法底本身作为**显式外部信任假设**可接受（`AirGapCut` 只相对给定写图证隔离，人权主权、外部时钟与独立托管仍是外部前提）。
+- **补充核查：** `revisionReserve ≥ 2` 缺乏充分性核算（若复核代价为 3，预留 2 仍失败；[`ShengshengBoundary.lean#L2018-L2035`](../../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2018-L2035) 仅证侵蚀后不可修正的必要界，不保证某正预留必然够用）。深度 1 宪法底本身作为**显式外部信任假设**可接受（`AirGapCut` 只相对给定写图证隔离，人权主权、外部时钟与独立托管仍是外部前提）。
 - **最小外科手术修正：** 采用不可变规范声明 + 只增治理事件折叠；显式规定合格投票者集合、一人一异议票去重、法定人数可达性与受保护投递；到期无条件释放；沿制动世系跨规范继承共享非可重置续期上限；为人类紧急干预保留独立受保护通道。
 
 ---
@@ -184,19 +184,19 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 
 > **裁决：主体成立，含 P1 修正与一项未封闭授权依赖。**
 
-1. **阶段 1A（旧截面矛盾）：** `North` 与 `South` 在点 `1` (`false ≠ true`) 与点 `2` (`true ≠ false`) 均违 `CompatCocone.overlapAgree`。不否定 `GlobalGlue`（[`CoproductAndCovering.lean#L579-L581`](../../../formal/Dao/Core/CoproductAndCovering.lean#L579-L581) 为存在量词）亦不损纯理定理，正确。
-2. **阶段 1B（修正 `CoverSite`）：** 局部约束强制 $g_0 = \mathrm{true},\; g_1 = \mathrm{false},\; g_2 = g_3$，故恰好存在两组全局布尔解 `[T, F, T, T]` 与 `[T, F, F, F]`。第一组为给定 `CompatCocone` 的唯一粘合（`V3:L285` 宜补引 [`glueOfCompatCoconeUnique`](../../../formal/Dao/Core/CoproductAndCovering.lean#L603-L609) 与 [`globalGlueIffCompatCocone`](../../../formal/Dao/Core/CoproductAndCovering.lean#L614-L621)）。`ask_safe` 恒真、`ask_2` 分裂；测点 `2` 可分辨，测点 `3` 亦同效（最小基数，非唯一最小成本）。
-3. **阶段 2（`ScopedState S S` 与扣费）：** 类型修正匹配 [`SerialStream.lean#L272-L304, #L331-L351`](../../../formal/Dao/Core/SerialStream.lean#L272-L304)，认识态准确回滚至 `(false, false)`。**P1：** `V3:L190` 声明 `push / inner / pop` 皆扣费，但 `L294` 在 `pop` 后保持 `clock=2, compute=8` 隐含假定了 `pop` 免费；需明确 `δ_pop = c_pop = 0` 或改记为 `(clock=3, compute=7)`（Lean 回滚定理本身不含预算语义）。
+1. **阶段 1A（旧截面矛盾）：** `North` 与 `South` 在点 `1` (`false ≠ true`) 与点 `2` (`true ≠ false`) 均违 `CompatCocone.overlapAgree`。不否定 `GlobalGlue`（[`CoproductAndCovering.lean#L579-L581`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 为存在量词）亦不损纯理定理，正确。
+2. **阶段 1B（修正 `CoverSite`）：** 局部约束强制 $g_0 = \mathrm{true},\; g_1 = \mathrm{false},\; g_2 = g_3$，故恰好存在两组全局布尔解 `[T, F, T, T]` 与 `[T, F, F, F]`。第一组为给定 `CompatCocone` 的唯一粘合（`V3:L285` 宜补引 [`glueOfCompatCoconeUnique`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`globalGlueIffCompatCocone`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)）。`ask_safe` 恒真、`ask_2` 分裂；测点 `2` 可分辨，测点 `3` 亦同效（最小基数，非唯一最小成本）。
+3. **阶段 2（`ScopedState S S` 与扣费）：** 类型修正匹配 [`SerialStream.lean#L272-L304, #L331-L351`](../../../formal/Dao/Core/Communication/SerialStream.lean#L272-L304)，认识态准确回滚至 `(false, false)`。**P1：** `V3:L190` 声明 `push / inner / pop` 皆扣费，但 `L294` 在 `pop` 后保持 `clock=2, compute=8` 隐含假定了 `pop` 免费；需明确 `δ_pop = c_pop = 0` 或改记为 `(clock=3, compute=7)`（Lean 回滚定理本身不含预算语义）。
 4. **阶段 3（`swap` 与 `embed` 翻转）：**
-   - `swap`：正确被 [`Continuation.Same`](../../../formal/Dao/Core/Continuation.lean#L47-L73) 与 [`JointKernel.FiberLift`](../../../formal/Dao/Core/JointKernel.lean#L79-L80) 拒绝；
+   - `swap`：正确被 [`Continuation.Same`](../../../formal/Dao/Core/Kernel/Continuation.lean#L47-L73) 与 [`JointKernel.FiberLift`](../../../formal/Dao/Core/Kernel/JointKernel.lean#L79-L80) 拒绝；
    - `embed b = (!b, false)`：正确被 `face (embed z) = z` 拒绝；须澄清 `L297`：`Same` 仅在**原纤维内部**成立，原态 `(T, T)` 与重构态 `(F, F)` 之间连空字 `Continuation.Same` 都不成立。
-5. **阶段 4（带洞 `说` 组合）：** [`01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175) 与 [`AgreeRefutesClosedCert.lean#L61-L68, #L100-L107, #L188-L205`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L61-L68) 共有 **10** 个绑定器：`U Agree PropU u1 u2 hAgree hYes hNo cert hClosed`。**`V3:L299` 漏列了载体 `U`！** 此外，第一支结论（健全性蕴含 `¬ cert u1`）实不依赖 `hYes`（见 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Observation.lean#L258-L266) 与桥接 [`L158-L159`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L158-L159)），故仅依赖于完整合取的 `Cut` 必须被阻断；同时 `PropU u1` 标为 `Tag=验` 仍欠缺经验观测映射（纯定理本身不提供）。
+5. **阶段 4（带洞 `说` 组合）：** [`01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175) 与 [`AgreeRefutesClosedCert.lean#L61-L68, #L100-L107, #L188-L205`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L61-L68) 共有 **10** 个绑定器：`U Agree PropU u1 u2 hAgree hYes hNo cert hClosed`。**`V3:L299` 漏列了载体 `U`！** 此外，第一支结论（健全性蕴含 `¬ cert u1`）实不依赖 `hYes`（见 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266) 与桥接 [`L158-L159`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L158-L159)），故仅依赖于完整合取的 `Cut` 必须被阻断；同时 `PropU u1` 标为 `Tag=验` 仍欠缺经验观测映射（纯定理本身不提供）。
 
 ### 案例二：`EBS-SNOW-CRAB-V1` 模型分离、算术与落地核验
 
 > **裁决：算术全对；所宣称的现役 Mirror 闭合与形式引理落地不成立。**
 
-1. **模型分离与崩盘反例：** `BayTraj`（5 字段）与 `FisheryParams`（6 字段）核对无误；`toBayTraj` 需额外前提 `initStock ≤ regenCap`；`twoBaySeasonOneSplit` 需正底线、足额初存与两条轨迹均在 $D$ 内；`V3:L311` 应按 [`MultiSeasonRegen.lean#L380-L384`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L380-L384) 准确补齐全称量词括号。手算反例 `k = 0..3`（存量 `6 → 4 → 2 → 0`、`k=1` 跌破 `floor=5`）完全正确。
+1. **模型分离与崩盘反例：** `BayTraj`（5 字段）与 `FisheryParams`（6 字段）核对无误；`toBayTraj` 需额外前提 `initStock ≤ regenCap`；`twoBaySeasonOneSplit` 需正底线、足额初存与两条轨迹均在 $D$ 内；`V3:L311` 应按 [`MultiSeasonRegen.lean#L380-L384`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L380-L384) 准确补齐全称量词括号。手算反例 `k = 0..3`（存量 `6 → 4 → 2 → 0`、`k=1` 跌破 `floor=5`）完全正确。
 2. **实证算术核对（全部准确）：** 累计渔获 $2477/20 = 123.85$；存量骤降 $1400$；残差 $25523/20 = 1276.15$；总降幅比 $28000/2477 \approx 11.3040\times$；未建模净损失比 $25523/2477 \approx 10.3040\times$；非捕捞占比 $25523/28000 = 0.9115$。工作区 [`PREMISE-REJECTION.md#L13`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L13) 确实仍把 `11.304×` 挂在残差旁，V3 纠正了该混淆；[`DATA-INVENTORY.md#L10`](../../../empirical/ecological/ebs-snow-crab-v1/DATA-INVENTORY.md#L10) 注明 `1,400M lbs` 本身是近似值。
 3. **跨期求和引理缺口：** `BayTraj.balance` 是单步等式；`V3:L314` 所写的跨期自然数减法求和不等式需要单独的干净引理（推荐写法 $S_0 \le S_n + \sum_{k<n} H_k$，规避自然数截断减法如 `5 → 10 → 5` 的陷阱）。且所引聚合报告仅给出总降幅，**并不包含可见证的 2018 初始存量值**。
 4. **`bp2 = Stale` 的三义混用与源码直接矛盾（重要）：**
@@ -221,18 +221,18 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 
 ## 四、其余 P1 级数学与源码锚点核校表
 
-1. **P1-1 (`SameRel` 非 `Guarantee.sameIff` 已证推论)：** [`Guarantee.lean#L203-L210`](../../../formal/Dao/Core/Guarantee.lean#L203-L210) 仅证 `Continuation.Same ↔ Transfers M M ∧ Transfers M M`，并未定义 `BisimOp`；[`Persistence.lean#L35-L44`](../../../formal/Dao/Core/Persistence.lean#L35-L44) 的 `Gfp` 是一元谓词，二元关系需显式构造积状态 `(x, y)` 上的算子。退化结论可证但目前尚未在 Lean 证出，应撤下 `[已证]` 标签；且在非确定性下须严格区分互相交替模拟与强标记互模拟（前者可改换响应动作标签）。
-2. **P1-2 (`Handoff.Covers` 为同状态空间关系)：** [`Handoff.lean#L24-L34, #L55-L57, #L106-L110`](../../../formal/Dao/Core/Handoff.lean#L24-L34) 两通道共享同一状态空间 `S`；`V3:L196, L239` 跨状态空间套用时须补公共物理载体或关系化推广，并覆盖全部可达范围 `Reach (histories L)`。
-3. **P1-3 (随机核范围更窄且非零公理)：** [`RationalStochasticSlice.lean#L230-L245, #L441-L467`](../../../formal/Dao/Analysis/RationalStochasticSlice.lean#L230-L245) 的推演定理重复**同一动作 `a`**（`∀ a p₀ T`），任意多步协议需另证；更重要的是 [`Axioms.lean#L1484-L1489, #L1508-L1509`](../../../formal/Dao/Test/Axioms.lean#L1484-L1489) 明记 `ratEpsQuotientCheckSound` 与 `nonCommutingLudersDisturbs` 均依赖 `[propext, Classical.choice, Quot.sound]`，不符合 `V3:L6`「零公理 `Init` `[已证]`」定义！必须区分 `Init 零公理`、`Mathlib 标准公理` 与 `可执行检查器` 三类证据标签。
-4. **P1-4 (`TimeEnvelope` 与 `MarginTransfer`)：** [`TimeEnvelope.lean#L17-L31`](../../../formal/Dao/Core/TimeEnvelope.lean#L17-L31) 与 [`MarginTransfer.lean#L126-L128`](../../../formal/Dao/Core/MarginTransfer.lean#L126-L128) 只提供组件，不直接证明 `V3:L198` 的跨模型不等式 $e_W \le b_M \land \mathrm{need}_M \le m_W$，后者须列为 `TimedSim` 显式待证义务。
-5. **P1-5 (测量反例表述需收窄)：** [`ProbeCycle.lean#L39-L60, #L78-L87`](../../../formal/Dao/Core/ProbeCycle.lean#L39-L60) 中 `odd false = chain true`，故「`trace` 永久改轨道」表述过强（偶次脉冲会切回），且 `trace` 取布尔相位，`-5` 是介入格位；[`QuantumExactSlice.lean#L312-L337`](../../../formal/Dao/Analysis/QuantumExactSlice.lean#L312-L337) 证对角态无扰动但不自动附带 `WriteGraph` / `AirGapCut` 证书。
-6. **P1-6 (活 1D 交流需补操作语义)：** [`SerialStream.lean#L82-L106, #L171-L180, #L196-L211, #L236-L248`](../../../formal/Dao/Core/SerialStream.lean#L82-L106) 锚点准确；`xor` 同步需发送方获知接收方相关比特；`V3:L248` 应明确写出 [`CoproductAndCovering.lean#L1054-L1058, #L1118-L1124`](../../../formal/Dao/Core/CoproductAndCovering.lean#L1054-L1058) 中 `resolveFocus`（返回 `.missing | .unique | .ambiguous`）经 `FocusResolution.toTriVerdict` 映射至 `.openLocus` 的关系，以区分「缺证据」与「已证分歧」。
+1. **P1-1 (`SameRel` 非 `Guarantee.sameIff` 已证推论)：** [`Guarantee.lean#L203-L210`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L203-L210) 仅证 `Continuation.Same ↔ Transfers M M ∧ Transfers M M`，并未定义 `BisimOp`；[`Persistence.lean#L35-L44`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) 的 `Gfp` 是一元谓词，二元关系需显式构造积状态 `(x, y)` 上的算子。退化结论可证但目前尚未在 Lean 证出，应撤下 `[已证]` 标签；且在非确定性下须严格区分互相交替模拟与强标记互模拟（前者可改换响应动作标签）。
+2. **P1-2 (`Handoff.Covers` 为同状态空间关系)：** [`Handoff.lean#L24-L34, #L55-L57, #L106-L110`](../../../formal/Dao/Core/Kernel/Handoff.lean#L24-L34) 两通道共享同一状态空间 `S`；`V3:L196, L239` 跨状态空间套用时须补公共物理载体或关系化推广，并覆盖全部可达范围 `Reach (histories L)`。
+3. **P1-3 (随机核范围更窄且非零公理)：** [`RationalStochasticSlice.lean#L230-L245, #L441-L467`](../../../formal/Dao/Analysis/Probability/RationalStochastic.lean#L230-L245) 的推演定理重复**同一动作 `a`**（`∀ a p₀ T`），任意多步协议需另证；更重要的是 [`Axioms.lean#L1484-L1489, #L1508-L1509`](../../../formal/Dao/Test/Axioms.lean#L1484-L1489) 明记 `ratEpsQuotientCheckSound` 与 `nonCommutingLudersDisturbs` 均依赖 `[propext, Classical.choice, Quot.sound]`，不符合 `V3:L6`「零公理 `Init` `[已证]`」定义！必须区分 `Init 零公理`、`Mathlib 标准公理` 与 `可执行检查器` 三类证据标签。
+4. **P1-4 (`TimeEnvelope` 与 `MarginTransfer`)：** [`TimeEnvelope.lean#L17-L31`](../../../formal/Dao/Core/Dissipation/TimeEnvelope.lean#L17-L31) 与 [`MarginTransfer.lean#L126-L128`](../../../formal/Dao/Core/Dissipation/MarginTransfer.lean#L126-L128) 只提供组件，不直接证明 `V3:L198` 的跨模型不等式 $e_W \le b_M \land \mathrm{need}_M \le m_W$，后者须列为 `TimedSim` 显式待证义务。
+5. **P1-5 (测量反例表述需收窄)：** [`ProbeCycle.lean#L39-L60, #L78-L87`](../../../formal/Dao/Core/Communication/ProbeCycle.lean#L39-L60) 中 `odd false = chain true`，故「`trace` 永久改轨道」表述过强（偶次脉冲会切回），且 `trace` 取布尔相位，`-5` 是介入格位；[`QuantumExactSlice.lean#L312-L337`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L312-L337) 证对角态无扰动但不自动附带 `WriteGraph` / `AirGapCut` 证书。
+6. **P1-6 (活 1D 交流需补操作语义)：** [`SerialStream.lean#L82-L106, #L171-L180, #L196-L211, #L236-L248`](../../../formal/Dao/Core/Communication/SerialStream.lean#L82-L106) 锚点准确；`xor` 同步需发送方获知接收方相关比特；`V3:L248` 应明确写出 [`CoproductAndCovering.lean#L1054-L1058, #L1118-L1124`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 中 `resolveFocus`（返回 `.missing | .unique | .ambiguous`）经 `FocusResolution.toTriVerdict` 映射至 `.openLocus` 的关系，以区分「缺证据」与「已证分歧」。
 7. **P1-7 (其余源码锚点与关键实现 Bug)：**
    - `V3:L38`：`7` 项 / `5` 层级 / `5` 转换符合 [`KERNEL-0.zh.md#L53-L58`](../wen-unification/KERNEL-0.zh.md#L53-L58)，纯 `2` 条目相对 [`#L68-L76`](../wen-unification/KERNEL-0.zh.md#L68-L76) 旧 3 条目仍属提案；
-   - `V3:L77`：[`FiniteLog.lean#L143-L149`](../../../formal/Dao/Core/FiniteLog.lean#L143-L149) 的 `exactRange` 依赖双重否定稳定性前提；
-   - `V3:L82`：[`Refinement.lean#L1066-L1077`](../../../formal/Dao/Alignment/Refinement.lean#L1066-L1077) `checkTaintPath` 只查直接边，多跳隔离靠 `checkCutMask` 后向闭包的 `allBackwardClosed`；
+   - `V3:L77`：[`FiniteLog.lean#L143-L149`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L143-L149) 的 `exactRange` 依赖双重否定稳定性前提；
+   - `V3:L82`：[`Refinement.lean#L1066-L1077`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1066-L1077) `checkTaintPath` 只查直接边，多跳隔离靠 `checkCutMask` 后向闭包的 `allBackwardClosed`；
    - `V3:L156, L409`：存在畸形多行链接（`#L74,L118` 与 `#L13,L30`），须拆为独立链接；
-   - `V3:L239`：[`CoverStageExpansion`](../../../formal/Dao/Core/CoproductAndCovering.lean#L2022-L2056) 同时容许 `.preserved` 与 `.obstructed`，具备该结构本身不等于允许升格；
+   - `V3:L239`：[`CoverStageExpansion`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 同时容许 `.preserved` 与 `.obstructed`，具备该结构本身不等于允许升格；
    - `V3:L305, L328`：所引 `receipt_adapters.py#L397-L434` 在 `HEAD` 不存在；
    - `V3:L380, L388, L409-L411`：`27` 桥计数（[`wen/bridges/README.md#L233`](../../../wen/bridges/README.md#L233)）、`器守不竭`（[`01_vessel_retentive_safe.wen4#L1-L8`](../../../wen/tests/wen4_corpus/01_vessel_retentive_safe.wen4#L1-L8)）与 `DE-23/24/29` 行号均准确；`V3:L394` 引 `DE-18`（审美推导禁区）仅提供规范背景而非撤回协议本身；
    - **关键 `v0.1` 现役适配器 Schema Bug：** 工作区 [`mirror/receipt_adapters.py#L222-L245`](../../../mirror/receipt_adapters.py#L222-L245) 查找顶层 `export_sha256` 与逐桥 `module` / `name`；而实际 [`wen/spec/bridges_ledger.json`](../../../wen/spec/bridges_ledger.json#L8345-L8348) 使用嵌套 `export.sha256`（L8345-8348）与逐桥 `id / source / status`（[`L318-L321`](../../../wen/spec/bridges_ledger.json#L318-L321)）——当前适配器会直接拒收真实账本！
@@ -241,7 +241,7 @@ V3 声明基线为 `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`（与 `git 
 
 ## 五、是否过重复杂化 `v0.1` 或暗中复发 Foundation I / II？
 
-**判定：在「可信执行边界」处部分复发。** 四分职责边界值得保留，守住 [`Boundaries.lean#L148-L178`](../../../formal/Dao/Core/Boundaries.lean#L148-L178)（动力学不推导规范参数）的方向正确。但 V3 存在两重隐忧：
+**判定：在「可信执行边界」处部分复发。** 四分职责边界值得保留，守住 [`Boundaries.lean#L148-L178`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L148-L178)（动力学不推导规范参数）的方向正确。但 V3 存在两重隐忧：
 
 | 职责 | 保留 | 需严防的复发 |
 |---|---|---|

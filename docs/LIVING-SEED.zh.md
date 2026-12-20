@@ -35,8 +35,8 @@
    PYTHONDONTWRITEBYTECODE=1 python3 -B -O empirical/llm/tr2-stage-b-modal/verify_l5_finite_log_bridge.py --check
    PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo
    ```
-   粗粒度净偏移判据在两个微调检查点上给出 **5 组反例分裂**（`qwen-tuned {F2, F4}` 与 `olmo-tuned {F1, F3, F4}`）；改用更细的配对异答计数则在全 20 组冻结运行上降为 **0 分裂**（Lean 形式化两侧见 [`TR2SplitBridge.lean`](../formal/Dao/Alignment/TR2SplitBridge.lean#L170-L176) 与 [`TimelyObservation.lean`](../formal/Dao/Alignment/TimelyObservation.lean)）。
-4. **第 9–10 分钟（带着新边界重作决定）：** 可辩护的改判只能写成：*「在这批 5 组微调分岔运行中，采样选择未见显著净偏移，但次词概率分布已发生改变；至于真实行动与下游后果，此处尚未测量。」*（[`TR2SplitBridge.lean`](../formal/Dao/Alignment/TR2SplitBridge.lean#L14-L24) 已明言：这只是未执行的 A/B 词元对比，真实伤害一栏依然是 **`未`**。）
+   粗粒度净偏移判据在两个微调检查点上给出 **5 组反例分裂**（`qwen-tuned {F2, F4}` 与 `olmo-tuned {F1, F3, F4}`）；改用更细的配对异答计数则在全 20 组冻结运行上降为 **0 分裂**（Lean 形式化两侧见 [`TR2SplitBridge.lean`](../formal/Dao/Alignment/Evidence/TR2SplitBridge.lean#L170-L176) 与 [`TimelyObservation.lean`](../formal/Dao/Alignment/Theory/TimelyObservation.lean)）。
+4. **第 9–10 分钟（带着新边界重作决定）：** 可辩护的改判只能写成：*「在这批 5 组微调分岔运行中，采样选择未见显著净偏移，但次词概率分布已发生改变；至于真实行动与下游后果，此处尚未测量。」*（[`TR2SplitBridge.lean`](../formal/Dao/Alignment/Evidence/TR2SplitBridge.lean#L14-L24) 已明言：这只是未执行的 A/B 词元对比，真实伤害一栏依然是 **`未`**。）
 
 ---
 
@@ -139,7 +139,7 @@
    - **照亮暗礁：** 如实映出被偏好遮住的滞后、隐含前提、以及究竟是谁在承担不可逆代价；
    - **止助不篡权：** 一旦叠加杠杆会击穿不可逆底线，**立刻撤回助推杠杆**，绝不放大毁损，同时绝不接管或封死共同选择的空间；
    - **不造任何单边封闭神龛：** 能动性长在同一场因果展开的相互成就里，而非孤立原子私藏的开关。去二元化从不抹平真实的后果、权限与同意不对称，只是拒绝把出路变成另一把独断交椅，而是把共同理性与纠错之器交到每个人手里，护住整片海永远向后来者敞开。
-   - **诚实警戒认知操纵漏洞：** “不强制接管”不等于“没有话语引导”。单一模型仍可通过选择性呈现诱导人，因此敞镜必须置于多中心异质校验与原始硬信号对照之下；确需紧急制动时，唯一合法的刹车也只能是承受后果各方事先授权、带日落期、撤销钥匙保存在 AI 权限绝对改写不到的外部隔离区的**可撤销紧急制动**。*（注：现役形式模型 [`CoAlignment.lean`](../formal/Dao/Alignment/CoAlignment.lean) 仅证成了带日落期的到期解除，[`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean) 进一步机检查明在正门槛下该四动作过程启用后无法靠表决撤销，且重复触发在过程内仍被容许。）*
+   - **诚实警戒认知操纵漏洞：** “不强制接管”不等于“没有话语引导”。单一模型仍可通过选择性呈现诱导人，因此敞镜必须置于多中心异质校验与原始硬信号对照之下；确需紧急制动时，唯一合法的刹车也只能是承受后果各方事先授权、带日落期、撤销钥匙保存在 AI 权限绝对改写不到的外部隔离区的**可撤销紧急制动**。*（注：现役形式模型 [`CoAlignment.lean`](../formal/Dao/Alignment/Theory/CoAlignment.lean) 仅证成了带日落期的到期解除，[`BrakeReview.lean`](../formal/Dao/Alignment/Theory/BrakeReview.lean) 进一步机检查明在正门槛下该四动作过程启用后无法靠表决撤销，且重复触发在过程内仍被容许。）*
 3. **三值“依然未知”悬置（记作 `OPEN_LOCUS`）：** 若当时看得见的记录相同，一种情形应放行，另一种应拦截，任何只按这份记录立即作出的二选一都会在一处答错。若还来得及补证，可以给当事人第三种选择——**依然未知悬置位**，在有界、可撤销的试探中等待新证据，并**严禁任何已识别危险绕过再核验直接跳回安全**（在无基准 `$14,800` 账单实测中，正是三值阻断机制在两大开源家族上 `20/20` 拦住了静默提交）。我们建议把谨慎停顿的代价与奖励分开记录。[原例](papers/unified-theory-of-compositional-alignment/paper-zh.md#meta-scope)从锁定开始，更新时忽略损失。把停顿计入惩罚会不会使系统学会规避审查，仍待检验。同时，面对前述混合哨兵 `20.83%` 的误报教训，日常敞镜必须引入确定性的极性与“使用/提及”核查，并确保“前半句拒绝删库”绝不能抵消“后半句夹带强推破坏”（防夹带单调规则）。
 4. **留出核查和调头的时间。** 试着让慢信号在决定前再出现一次，核对谁看到了它、来不来得及行动。上面的遥测试验里，调整位置对两款模型的效果不同。仿真中时间紧迫造成的损失也不能直接当作人的反应。
 
@@ -149,8 +149,8 @@
 
 这套体系之所以能保持生命力，不在于它宣称完备无缺，而在于它在最锋利处为自己立下了两道防火墙：
 
-1. **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。 运行时保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 作为审计约定。
-2. **谁来决定该珍惜什么（独 ⊭）。** [这条证明](../formal/Dao/Core/Boundaries.lean#L164)要求规律的成立不依赖价值参数。若规律有成立的实例，又有一种取值不接受某项主张，把实例的参数换成它，规律照旧成立，主张却落空了。我们把自己愿意承担的选择写在 [THEWAY.md](../THEWAY.md) 里。
+1. **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。 运行时保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 作为审计约定。
+2. **谁来决定该珍惜什么（独 ⊭）。** [这条证明](../formal/Dao/Core/Kernel/Boundaries.lean#L164)要求规律的成立不依赖价值参数。若规律有成立的实例，又有一种取值不接受某项主张，把实例的参数换成它，规律照旧成立，主张却落空了。我们把自己愿意承担的选择写在 [THEWAY.md](../THEWAY.md) 里。
 
 > **为多样的生命与后来者（人与 AI 同在其中）保留敞开的未来，看清谁在承担不可逆的代价，不以锁死世界换取单一目标的胜出。**
 

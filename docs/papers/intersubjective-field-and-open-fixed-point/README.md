@@ -2,7 +2,7 @@
 
 > **中文主稿：** [`paper-zh.md`](paper-zh.md) · **English Companion:** [`paper-en.md`](paper-en.md)  
 > **机检引用清单：** [`citations.json`](citations.json) · **独立核查脚本：** [`verify_citations.py`](verify_citations.py)  
-> **Rank-0 零公理核心：** [`formal/Dao/Core/IntersubjectiveField.lean`](../../../formal/Dao/Core/IntersubjectiveField.lean)（`Init`-only · `set_option genInjectivity false` · `67` 公开 / `82` 含私有全常量 `collectAxioms == []`，零例外 · `0` 警告）
+> **Rank-0 零公理核心：** [`formal/Dao/Core/IntersubjectiveField.lean`](../../../formal/Dao/Core/Extensions/IntersubjectiveField.lean)（`Init`-only · `set_option genInjectivity false` · `67` 公开 / `82` 含私有全常量 `collectAxioms == []`，零例外 · `0` 警告）
 
 ---
 

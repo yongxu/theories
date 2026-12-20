@@ -2,7 +2,7 @@
 
 > **状态：意见稿，全部是论证，没有跑任何东西。** 2026-12-11，基于 `main` 的 `4fa5d0b9d0`。写给协调线与 `KERNEL-0` 的规划，由它们决定采纳、改写或否决；这一页放在移植线自己的目录里，可以整篇搬走。
 > **来历。** Ren（12-11）：「我们要的是一个动力学，这个动力学在一定程度上也是这个语法，也是这个 program，也是这个 language，可以被 interpreted、executed，可以被 reasoned、explained。」他的观察是：`.wen4`、`.wenc`、`.wenz` 仍是几种语法，不是一个完整的动力学。
-> **读过的：** [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md) 第 0、3、4、5、6 节，[`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md) 第 0 节与 M5，[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) 第 1、2、7 至 10 节，[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md) 第 1、2 节，[`Dao.Core.Unit`](../../../formal/Dao/Core/Unit.lean) 的开头。没有读 `SPEC-0` 和规划的其余部分，所以下面有可能重复了那里已定的事。
+> **读过的：** [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md) 第 0、3、4、5、6 节，[`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md) 第 0 节与 M5，[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) 第 1、2、7 至 10 节，[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md) 第 1、2 节，[`Dao.Core.Unit`](../../../formal/Dao/Core/Kernel/Unit.lean) 的开头。没有读 `SPEC-0` 和规划的其余部分，所以下面有可能重复了那里已定的事。
 
 > **用字（12-11 晚，Ren 定；由统一线补记）。** 本页的「走」定为 `动`，「封」定为 `成`（反方向是 `展`）；两种东西叫 `波`（怎么动）与 `粒`（窗分辨出来的那一个），在波里守得住的粒是 `子`。正文保留写时的用字。并入规划的方式见 [`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md) 第 2 节 C9。
 

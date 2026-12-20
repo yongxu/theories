@@ -29,7 +29,7 @@
 4. **稀疏 `OpenSlot` 继承与 fail-closed 验证：**
    - `resolve_slot` 确定性继承 `UseDecl` 默认键并应用全部稀疏覆写（`override_target_ref`、`override_epoch`、`override_scope`、`override_unit`、`override_source`、`override_tag`、`taint_flags`、`eff_termination_proved`），解析为完整 7 元组 `BindingId` `(target_ref, epoch, role, scope, unit, source, slot_ty)`、校验 `tag in {"验", "愿", "闻"}` 与 `WallTaint`，且 `parse_restricted_obligs` 强制校验 7 元组唯一性（重复 `BindingId` 阻断）。
    - 四类禁用 AST 节点（`HigherOrderCallback`、`UnknownPred`、`TypeclassBlackbox`、`RecursiveUnexpanded`）在 `Obligs.kind` 顶层与 `Obligs.expr_kinds` 中均实测 fail-closed 判为 `Incomplete`。
-5. **Wave 9 Lean 锚点核实：** `T-B2` 新增 [`MultiSeasonRegen.lean#L132`](../../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L132) `bayMultiSeasonConservation`（登记于 [`Axioms.lean#L2027-L2028`](../../../../formal/Dao/Test/Axioms.lean#L2027-L2028)），`T-B3` 新增 [`TimelyObservation.lean#L694`](../../../../formal/Dao/Alignment/TimelyObservation.lean#L694) `handoffPostCheckbIff`（登记于 [`Axioms.lean#L2097-L2098`](../../../../formal/Dao/Test/Axioms.lean#L2097-L2098)），均经 `D-Ledger` 与 `D-Phi` 双臂实际校验。
+5. **Wave 9 Lean 锚点核实：** `T-B2` 新增 [`MultiSeasonRegen.lean#L132`](../../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132) `bayMultiSeasonConservation`（登记于 [`Axioms.lean#L2027-L2028`](../../../../formal/Dao/Test/Axioms.lean#L2027-L2028)），`T-B3` 新增 [`TimelyObservation.lean#L694`](../../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L694) `handoffPostCheckbIff`（登记于 [`Axioms.lean#L2097-L2098`](../../../../formal/Dao/Test/Axioms.lean#L2097-L2098)），均经 `D-Ledger` 与 `D-Phi` 双臂实际校验。
 
 ---
 

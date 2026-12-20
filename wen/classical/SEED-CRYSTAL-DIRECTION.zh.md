@@ -4,8 +4,8 @@
 > `wen/classical/discourse/`（15 文件 / 3,891 Py LOC）及仅测 `discourse/` 的 5 个单测已退役；现役古典皮肤工作位于 Rust `wen/crates/daoli-wen-skin/`。
 >
 > **实际体积 vs 预算 / 硬停机线（Step-1 实测）：**
-> - [`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean)：**`117` LOC**（原 `146`；已移除未使用 `Unit` 与重型 `MacroUnit` 导入，将 `atlasStep`/`macroAtlasGlue` 移入 `BasisPullbacks.lean`；`#[]` 零公理）≤ `150` LOC 预算。
-> - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../formal/Dao/Alignment/BasisPullbacks.lean)：**`316` LOC**（原 `298`；`#[]` 零公理；`landedCatchPullback` 已改为直接 `fisheryDeadline` 归谬）。其中 **`snowCrabConcurrentPullback` 实测 `50` LOC**（第 `91–140` 行）— **超 `30` LOC 硬顶**。
+> - [`formal/Dao/Core/Basis.lean`](../../history/pieces/formal-retired/2026-12/Basis.lean)：**`117` LOC**（原 `146`；已移除未使用 `Unit` 与重型 `MacroUnit` 导入，将 `atlasStep`/`macroAtlasGlue` 移入 `BasisPullbacks.lean`；`#[]` 零公理）≤ `150` LOC 预算。
+> - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../history/pieces/formal-retired/2026-12/BasisPullbacks.lean)：**`316` LOC**（原 `298`；`#[]` 零公理；`landedCatchPullback` 已改为直接 `fisheryDeadline` 归谬）。其中 **`snowCrabConcurrentPullback` 实测 `50` LOC**（第 `91–140` 行）— **超 `30` LOC 硬顶**。
 > - `wen/classical/discourse/` 运行时（`11` 个 `.py` 文件）：**`3,891` LOC**（`__init__.py` 78 · `articulation.py` 638 · `blind_trial_m2.py` 314 · `codecs/__init__.py` 18 · `codecs/comp_zh_codec.py` 228 · `codecs/idiomatic_zh_codec.py` 443 · `codecs/protocol.py` 203 · `compositional.py` 641 · `idiomatic_parity.py` 259 · `m1_live_bridge.py` 505 · `semantics.py` 564）— **超 `1,500` LOC 预算与 `2,000` LOC 硬停机线**。
 > - `wen/classical/tests/`（`5` 个 `.py` 文件）：**`1,772` LOC** — **超 `600` LOC 预算**。
 >
@@ -49,12 +49,12 @@
 
 | # | 既有 Lean 声明 | 角色 | 「删一即塌」独立性见证 |
 |---|---|---|---|
-| 1 | `Unfolding.Process`（[Unfolding.lean](../../formal/Dao/Core/Unfolding.lean#L24)） | 带标迁移 `S → A → S → Prop` | 删之则 `Trace`/`Enabled`、`localExactIffTraceExact`、`productProcess`、`BrakeReview.releaseTraceRequiresTick` 塌缩 |
-| 2 | `Observation.Closed`（[Observation.lean](../../formal/Dao/Core/Observation.lean#L36)） | 模态不变性（经 `Box`） | 删之则 `agreeRefutesClosedCert`、`ParamIndep.notEntails`、`FiniteLog.splitPassesBad`、`AirGapCut` 塌缩 |
-| 3 | `Persistence.Gfp`（[Persistence.lean](../../formal/Dao/Core/Persistence.lean#L43)） | 最大后不动点（`BestSound`/`ViabilityKernel`） | 删之则 `ViabilityKernel`、`JointKernel`、`Triple.body`、`Continuation.sameIffBestSound`、`ScaleTube.certifiesGfp` 塌缩 |
-| 4 | `Persistence.Lfp`（[Persistence.lean](../../formal/Dao/Core/Persistence.lean#L98)） | 最小前不动点（`#[]` 构造性独立于 `Gfp`） | 删之则 `lfpBoxNonrecurrent`、`lfpBoxNotGfpDiamond`、`orderedScaleTimesLfp` 塌缩 |
-| 5 | `Persistence.OrderedScale`（[Persistence.lean](../../formal/Dao/Core/Persistence.lean#L336)） | 有序可加幺半群（含 `Interchange`/`RightCancellative`） | 删之则 `DiscreteDissipative`、`QuasiDist`/`VSimulation`、`CommMonoid`（`le := Eq`）、`concurrentDrainBreachesFloor` 塌缩 |
-| 6 | `ScaleUnit.HorizonAtlas`（[ScaleUnit.lean](../../formal/Dao/Core/ScaleUnit.lean#L756)） | 多片覆盖与和乐/粘合 | 删之则 `GlobalSection`/`PairwiseOverlapAgree` 与 Möbius 三环阻障（`MacroUnit.lean:246`）塌缩 |
+| 1 | `Unfolding.Process`（[Unfolding.lean](../../formal/Dao/Core/Kernel/Unfolding.lean#L24)） | 带标迁移 `S → A → S → Prop` | 删之则 `Trace`/`Enabled`、`localExactIffTraceExact`、`productProcess`、`BrakeReview.releaseTraceRequiresTick` 塌缩 |
+| 2 | `Observation.Closed`（[Observation.lean](../../formal/Dao/Core/Kernel/Observation.lean#L36)） | 模态不变性（经 `Box`） | 删之则 `agreeRefutesClosedCert`、`ParamIndep.notEntails`、`FiniteLog.splitPassesBad`、`AirGapCut` 塌缩 |
+| 3 | `Persistence.Gfp`（[Persistence.lean](../../formal/Dao/Core/Kernel/Fixpoint.lean)） | 最大后不动点（`BestSound`/`ViabilityKernel`） | 删之则 `ViabilityKernel`、`JointKernel`、`Triple.body`、`Continuation.sameIffBestSound`、`ScaleTube.certifiesGfp` 塌缩 |
+| 4 | `Persistence.Lfp`（[Persistence.lean](../../formal/Dao/Core/Kernel/Fixpoint.lean)） | 最小前不动点（`#[]` 构造性独立于 `Gfp`） | 删之则 `lfpBoxNonrecurrent`、`lfpBoxNotGfpDiamond`、`orderedScaleTimesLfp` 塌缩 |
+| 5 | `Persistence.OrderedScale`（[Persistence.lean](../../formal/Dao/Core/Kernel/Fixpoint.lean)） | 有序可加幺半群（含 `Interchange`/`RightCancellative`） | 删之则 `DiscreteDissipative`、`QuasiDist`/`VSimulation`、`CommMonoid`（`le := Eq`）、`concurrentDrainBreachesFloor` 塌缩 |
+| 6 | `ScaleUnit.HorizonAtlas`（[ScaleUnit.lean](../../formal/Dao/Core/Structure/CoupledWeb.lean)） | 多片覆盖与和乐/粘合 | 删之则 `GlobalSection`/`PairwiseOverlapAgree` 与 Möbius 三环阻障（`MacroUnit.lean:246`）塌缩 |
 
 - **降级为派生组合子（不占基本符号位）**：`PrefixSplit`/`FiniteLog`（子类型 `{x // D x}` 上的 `Closed`）、`ParamIndep`（`paramIndepIffClosed`）、`JointKernel`/`KnowsAlways`/`Triple.body`/`Continuation.Same`（`BestSound` 的不同 `R`）、`Unread`（`unreadIffFiberLift`）、`WriteGraph`/`AirGapCut`（`Closed + EdgeReach`）、`CommMonoid`（`le := Eq` 特例）、`CutAt`/`NoReturnAt`、`OpenFuture`（`Reach`）、`PaidFromMargin`。
 - **需靠一行 `abbrev` 消弭的既有签名摩擦**：`Process`（关系）vs `detProcess`/函数步；`Boundaries` 固定 `D := True` vs `FiniteLog` 子类型 `{x // D x}`；`localExactIffTraceExact` / `Unread` / `FiberLift` / `AsWhole` / `ExactHorizon` 多套纤维提升别名；四份重复传递闭包（`WriteReach`、`EdgeReach`、`relClosure`、`Reach`）；`CoupledZiWeb` 与 `HorizonAtlas` 解耦（以 `MacroUnit.FramedWeb` 粘合）。

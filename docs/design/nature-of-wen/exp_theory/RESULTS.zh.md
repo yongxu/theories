@@ -1,6 +1,6 @@
 # `exp_theory` 实证记录：无神谕算子生成与高维 1D 聚焦对齐
 
-本目录以纯 Python 3 标准库实现（零 `float` 字面量、零裸 `assert`、零分号、行宽 $\le 100$、零外部依赖），直接对 [OperatorGenesis.lean](../../../../formal/Dao/Core/OperatorGenesis.lean) 给出的两块深水区核心命题执行可证伪检验。
+本目录以纯 Python 3 标准库实现（零 `float` 字面量、零裸 `assert`、零分号、行宽 $\le 100$、零外部依赖），直接对 [OperatorGenesis.lean](../../../../formal/Dao/Core/Communication/OperatorGenesis.lean) 给出的两块深水区核心命题执行可证伪检验。
 通过 AST 自检强制确认：`run_m_genesis` 严禁读取 `env.states` 与 `env.unsafe_states`（纯黑箱 rollout + 可观测 `halted` 前缀剪枝）；E2 采用独立随机私有初态，无反转作弊初始化。
 
 ## 运行命令

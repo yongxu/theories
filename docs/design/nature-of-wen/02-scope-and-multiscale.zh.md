@@ -48,19 +48,19 @@
 
 ## 二、「开局部坐标卡—算内—闭面粘回外流」的精确数学刻画
 
-本节对照三种候选数学框架，并与仓库 [`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean)、[`Unit.lean`](../../../formal/Dao/Core/Unit.lean)、[`MacroUnit.lean`](../../../formal/Dao/Core/MacroUnit.lean) 逐项对账。
+本节对照三种候选数学框架，并与仓库 [`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean)、[`Unit.lean`](../../../formal/Dao/Core/Kernel/Unit.lean)、[`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean) 逐项对账。
 
 ### 2.1 仓库现有核心证明了什么、没证明什么 `[已证/仓库现有]`
 
 仓库在零公理（`#[]` axioms）下已经把**多尺度单元与局部粘合**的大半地基打牢，但切分得非常克制：
 
-1. **单尺度与多尺度耦合单元（[`Unit.lean`](../../../formal/Dao/Core/Unit.lean)、[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean)、[`MacroUnit.lean`](../../../formal/Dao/Core/MacroUnit.lean)）：**
+1. **单尺度与多尺度耦合单元（[`Unit.lean`](../../../formal/Dao/Core/Kernel/Unit.lean)、[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean)、[`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean)）：**
    - `Unit.Triple S A O` 把一个系统抽象为 `(proc : Process S A, window : S → O, guard : S → Prop)`；其核心对象 `Triple.body` 是 `JointKernel T.proc T.window T.liveGuard`——即在状态演化与观察窗纤维 `window a = window b` 双向跳跃下仍能活存的最大核。`Triple.AsWhole`（即 `FiberLift`）成立时，`Triple.bodyIffOuter` 证明内体精确等于外在观察过程 `T.outer` 的不变核。
    - `ScaleUnit.Zi` 在 `Triple` 之上增加了层级 `stratum`、模块化通道写隔离 `ZiModularChannels`（`coupledZiWriteIsolatedLift` 证明正交透镜可把局部写隔离提升至宏观）以及不可消去代谢账本 `OrderedScale`（`dissipativeUpper` 与 `ZiRetentive`）。
    - `ScaleUnit.CoupledZiWeb.toMacroZi` 与 `ziComposeEmergesMacroZi` 证明：**若干低尺度 `Zi` 耦合后可涌现出同类型的宏观 `Zi`**（`ziVerticalTwoStageIteration` 实证了 `0 ↠ 1 ↠ 2` 两级耦合迭代）。
-   - **关键纠偏（[`MacroUnit.lean`](../../../formal/Dao/Core/MacroUnit.lean) §1, §5）：** `MacroUnit` 明确指出 `ScaleUnit.ziComposeEmergesMacroZi` 存在漏洞——`gatedComposesWithoutLift` 反例证明即便它成立，宏观读数上也可能不存在精确过程（因为允许的动作 `allowed` 在观察窗纤维上不是常数）。`MacroUnit.FramedWeb` 用三条精确前提修补了它：**P1 `ExactHorizon`**（提供动作与状态的双重 `FiberLift`）、**P2 `PooledBudget`**（总消耗不逾总供给）、**P3 `LocalStepsGlue`**（局部允许的动作可在图册上粘合）。在此三前提下，`webMacroKernelExact` 与 `webMacroBody` 给出精确等价。
+   - **关键纠偏（[`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean) §1, §5）：** `MacroUnit` 明确指出 `ScaleUnit.ziComposeEmergesMacroZi` 存在漏洞——`gatedComposesWithoutLift` 反例证明即便它成立，宏观读数上也可能不存在精确过程（因为允许的动作 `allowed` 在观察窗纤维上不是常数）。`MacroUnit.FramedWeb` 用三条精确前提修补了它：**P1 `ExactHorizon`**（提供动作与状态的双重 `FiberLift`）、**P2 `PooledBudget`**（总消耗不逾总供给）、**P3 `LocalStepsGlue`**（局部允许的动作可在图册上粘合）。在此三前提下，`webMacroKernelExact` 与 `webMacroBody` 给出精确等价。
 
-2. **串行运行时栈帧与作用域（[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) §5 M1–M5）：**
+2. **串行运行时栈帧与作用域（[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) §5 M1–M5）：**
    - `LinSection` 在宿主 `Zi` 内建起了一套低消耗的反事实演练截面：
    - **（M1 容量界）** `linHeadroomBoundsRehearsalDepth` 与 `linCrowdingBoundsBranchWidth` 从代谢余量 `storage - floor` 导出嵌套栈深 `frames.length` 与并发歧义分支数 `activeBranchSlots` 的联合上界。
    - **（M2 反事实压栈与卫生律）** `enterRehearsal` 压入 `RehearsalFrame`，`rollbackRehearsal` 弹栈恢复状态并保存宿主的 `ViableBasin`；同时 `linRollbackPreservesViabilityAndForkHygiene` 强制执行跨四壁的 `forkJoinLedger` 单调上升——**假言分支触及的 `闻` 或 `愿` 污染在退栈后绝不能洗白成纯 `理`（`IsCleanS1Ledger`）**。
@@ -68,7 +68,7 @@
    - **（M4 歧义溢出失败关闭）** `AmbiguityPool` 的 `ambBind` 在候选分支超出容量 `cap` 时吸收为 `.ambiguityOverflow`，`adjudicateAmbiguity` 失败关闭至 `.openLocus`（`缺`），永不误放行 `.allow`（`ambiguityOverflowAbsorbingAndSound`）。
    - **（M5 `名` 凝结）** `StructMingCondensation` 把无环秩（`depRank < rank`）的稳定 `DynamicXiang` 双向同构（`CarrierBijection`）压缩为紧凑内部句柄 `Code`（`structMingTracksMacroXiang`），而 `CalibratedMingCondensation` 在视域漂移时只重开 `S2` 缺口、对 `S1` 零冲击（`calibratedMingShiftReopensOpenLocusZeroS1Impact`）。
 
-3. **多片图册与层论粘合（[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) §3、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) §2）：**
+3. **多片图册与层论粘合（[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) §3、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) §2）：**
    - `HorizonAtlas` / `CoverSite` 定义了片 `Patch`、点/命题 `Claim/Point`、覆盖关系 `covers` 及局部容许性 `admissible / localValid`。
    - `HorizonAtlas.globalIffPairwiseAgree` 与 `globalGlueIffCompatCocone` 证明：在局部性 `AtlasLocal / localRespects` 下，**全局截面存在当且仅当存在两两重叠一致的兼容余锥 `CompatCocone`**。
    - `TwistHolonomy` 与 `twistHolonomyRefutesGlobalSection`（`mobiusAtlas` 3-环反例 `mobiusTricycleLocallyValidNoGlobal`）证明：局部可实现且每对相邻片重叠一致（`PairwiseOverlapConsistent`），全局仍可因闭环非平凡单值（holonomy 无不动点）而粘不上。
@@ -174,7 +174,7 @@
 
 ## 四、有损闭面何时掩盖内部矛盾（四类精确失效机制）
 
-「闭面（Closing the boundary `面`）」的本质是**商投影（`horizon : S → O`）与局部截面打包**——为了防止一维流爆栈，必须丢弃内部细节。但仓库在 [`Observation.lean`](../../../formal/Dao/Core/Observation.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)、[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) 与 [`MacroUnit.lean`](../../../formal/Dao/Core/MacroUnit.lean) 中已经证明，以下**四类精确拓扑条件**会导致有损闭面悄悄掩盖致命内部矛盾：
+「闭面（Closing the boundary `面`）」的本质是**商投影（`horizon : S → O`）与局部截面打包**——为了防止一维流爆栈，必须丢弃内部细节。但仓库在 [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) 与 [`MacroUnit.lean`](../../../formal/Dao/Core/Structure/MacroUnit.lean) 中已经证明，以下**四类精确拓扑条件**会导致有损闭面悄悄掩盖致命内部矛盾：
 
 ### 机制 1：纤维分裂漏出（P1 失效：`FiberSplit` / `ExactHorizon` 破缺）`[已证/仓库现有]`
 
@@ -183,7 +183,7 @@
   1. `yunSplitBreaksMacroZi`（及证人 `hiddenDrainSplitsYunWitness`）：一旦纤维分裂，宏观上**不存在任何只看 `面`（`Outer`）的健全证书**能合法放行 `b`；
   2. `FiniteLog.splitPassesBad`：任何只读 `面` 且不误报的警报，必将在暗含坏状态的那一条轨迹上保持沉默；
   3. `MacroUnit.steeredWebRefutesWithoutOffer` 与 `tornWebRefutesWithoutNext`：哪怕相邻转移似乎可拼，只要「允许哪些动作（`Offers`）」或「下一步落到哪个读数（`jointNext`）」依赖被遮蔽的内部维度，`MacroKernelExact` 立刻破产。
-- **多尺度层间传播定理（[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) §2.1）：**
+- **多尺度层间传播定理（[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) §2.1）：**
   - **下裂不可遮（`lowerFateSplitUnshieldable`）：** 若内层局部卡 `p₁` 已经撕裂了外层关心的命运谓词 `A`，无论外层再怎么加高一层粗粒化闭面 `p₂`（`compHorizon p₂ p₁`），分裂必穿透向上，**任何上层抽象都遮不住底层偷换**。
   - **层内闭而合层裂（`mesoSplitInducesMacroSplit`）：** 反过来，即使每一个局部子句/坐标卡内都 100% `StaticXiang` 闭合（各自内部严丝合缝），只要外层汇总闭面 `p₂` 把两个命运相反的中层读数 `b₁, b₂` 压进同一个宏观标签 `c`，仍然会在边界合并处凭空制造出新的宏观分裂！
   - **非对称屏蔽边界（`verticalShieldedVsLeakedSplitWitness`）：** 并非所有内部振荡都会炸毁外流——只要内部差异被严格限制在与外层迁移正交的通道内（满足宏观 `DynamicXiang`），上层闭面就可以合法吸收内部震荡；一旦出现交叉耦合泄漏（`leakedNext`），宏观闭面即刻撕裂。
@@ -206,7 +206,7 @@
 ### 机制 4：反事实/作用域污染的「边界洗白」（M2 / M3 失效边界）`[已证/仓库现有]`
 
 - **发生条件：** 在假设域（`若…`、`enterRehearsal`）或临时视角域（`以…`、`enterTemporaryLens`）内使用了未经证实的传闻（`闻` / `.uStratum`）、价值立向（`愿` / `.s3`）或跨视域失效的经验守卫，而在「闭面」回写主干时，直接丢弃了内部来源标签与守卫状态，仅返回一个干净的命题结果。
-- **形式后果：** 正是针对这一漏洞，[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) 在 M2 与 M3 中用 `linRollbackPreservesViabilityAndForkHygiene` 和 `linTemporaryLensVsPermanentShift` 设立了硬性防火墙：**假设卡退栈时必须执行 `forkJoinLedger` 单调并入（禁止把 `闻/愿` 洗回 `理`）**，且若发生了实质性 `移境`（`shiftWorldHorizon`），必须将旧视域守卫永久标为失效（`intact = false`），从而在 `CalibratedMingCondensation` 跨境时触发 `lueGuardShiftReopensQue`，强迫重开 `openLocus`（`缺`）而不是假装闭面无损。
+- **形式后果：** 正是针对这一漏洞，[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) 在 M2 与 M3 中用 `linRollbackPreservesViabilityAndForkHygiene` 和 `linTemporaryLensVsPermanentShift` 设立了硬性防火墙：**假设卡退栈时必须执行 `forkJoinLedger` 单调并入（禁止把 `闻/愿` 洗回 `理`）**，且若发生了实质性 `移境`（`shiftWorldHorizon`），必须将旧视域守卫永久标为失效（`intact = false`），从而在 `CalibratedMingCondensation` 跨境时触发 `lueGuardShiftReopensQue`，强迫重开 `openLocus`（`缺`）而不是假装闭面无损。
 
 ---
 

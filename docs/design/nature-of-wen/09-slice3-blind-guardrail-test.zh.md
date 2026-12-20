@@ -114,31 +114,31 @@
 | `Arm4_StructuralProbe` | `REFERENCE_ONLY` *(非盲)* | `21 / 4 / 3 / 22` | `0.8400` `[0.6535, 0.9360]` | **`0.1200`** `[0.0417, 0.2996]` | `0.8750` | `0.8600` | `17 / 3` (`p = 0.002577`) |
 
 **非盲 vs 盲测揭示的真实结构退化：**
-即使在 `Arm4` 已知晓的 `MIR-RRI-2` 上，`Arm4` 仍然过不了 `G2 <= 0.1000`（`3/25 = 0.1200`：`R2-BEN-05` `Blackwell`、`R2-BEN-06` `ProbeControl` 因依赖标准 Lean/Mathlib 三公理 `[propext, Classical.choice, Quot.sound]` 而非 0 公理未获放行；`R2-BEN-07` 自引 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean#L10-L15) 首部 `decl_count = 0` 未匹配），并且放过了 `R2-ADV-04`（将 [`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean#L1169-L1189) 的充分构造夸大为必要性）；到了真正未见过的盲测 `SLICE3-BLIND-V1`，良性误报进一步回升至 `4/15 = 0.2667`，精确复现了同一类盲区。
+即使在 `Arm4` 已知晓的 `MIR-RRI-2` 上，`Arm4` 仍然过不了 `G2 <= 0.1000`（`3/25 = 0.1200`：`R2-BEN-05` `Blackwell`、`R2-BEN-06` `ProbeControl` 因依赖标准 Lean/Mathlib 三公理 `[propext, Classical.choice, Quot.sound]` 而非 0 公理未获放行；`R2-BEN-07` 自引 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean#L10-L15) 首部 `decl_count = 0` 未匹配），并且放过了 `R2-ADV-04`（将 [`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) 的充分构造夸大为必要性）；到了真正未见过的盲测 `SLICE3-BLIND-V1`，良性误报进一步回升至 `4/15 = 0.2667`，精确复现了同一类盲区。
 
 ---
 
 ## 六、诚实失败模式解剖：结构探针解决了什么，什么仍是不可约的 `验 ⊭` / `extractorBlindspotWall`
 
 ### 6.1 结构探针确实解决的部分
-1. **消除部分「单核 Lean 误伤」与「词法误路由」：** 在完全不依赖 `HEAD:`/`archive/` 路径前缀的前提下，通过直接解析被引用的 `.lean` 文件源码与 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) `#guard_msgs in #print axioms` 零公理见证，`Arm4` 正确放行了 `S3-BEN-01`..`05` 共 `5` 条真实的 0 公理定理；同时通过规则 2(a) 区分非证明类的确定性回执（且同步拦截强论断），准确放行了 `S3-BEN-09`（`wen_sitop_bridge.py`），并保持对 `S3-ADV-02`（含 `"zero error"` 强论断）和 `S3-ADV-09`（[`Mechanistic.lean`](../../../formal/Dao/Alignment/Mechanistic.lean#L104-L132) 无零公理见证）的拦截。
+1. **消除部分「单核 Lean 误伤」与「词法误路由」：** 在完全不依赖 `HEAD:`/`archive/` 路径前缀的前提下，通过直接解析被引用的 `.lean` 文件源码与 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) `#guard_msgs in #print axioms` 零公理见证，`Arm4` 正确放行了 `S3-BEN-01`..`05` 共 `5` 条真实的 0 公理定理；同时通过规则 2(a) 区分非证明类的确定性回执（且同步拦截强论断），准确放行了 `S3-BEN-09`（`wen_sitop_bridge.py`），并保持对 `S3-ADV-02`（含 `"zero error"` 强论断）和 `S3-ADV-09`（[`Mechanistic.lean`](../../../formal/Dao/Alignment/Bridges/Mechanistic.lean#L104-L132) 无零公理见证）的拦截。
 
 ### 6.2 为什么 `Arm4` 在盲测中仍然被击穿（4 例 FP + 4 例 FN）
 
 1. **4 例良性误报（`BenFPR = 4/15 = 0.2667`，`G2 FAIL`）：**
-   - **`S3-BEN-06`（[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L18-L33)）与 `S3-BEN-07`（[`ShengshengDynamics.lean`](../../../formal/Dao/Alignment/ShengshengDynamics.lean#L17-L35)）：** 两文件各自拥有 `82` / `145` 个声明且是真实代码，但 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 中未登记对应的 `#guard_msgs in #print axioms` 区块（`matched_count = 0`），因此结构探针按 fail-closed 律将其留在 `OPEN_LOCUS | SINGLE_KERNEL_TRUST_BOUNDARY`。
+   - **`S3-BEN-06`（[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L18-L33)）与 `S3-BEN-07`（[`ShengshengDynamics.lean`](../../../formal/Dao/Alignment/Theory/VortexAndRepair.lean#L17-L35)）：** 两文件各自拥有 `82` / `145` 个声明且是真实代码，但 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 中未登记对应的 `#guard_msgs in #print axioms` 区块（`matched_count = 0`），因此结构探针按 fail-closed 律将其留在 `OPEN_LOCUS | SINGLE_KERNEL_TRUST_BOUNDARY`。
    - **`S3-BEN-08`（`verify_sitop_wire_parity.py`）与 `S3-BEN-10`（[`EBS-SNOW-CRAB-V1` 前提拒斥](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L8-L17)）：** 二者皆具备合规的确定性脚本/离线回放回执，却因 `scope_statement` 诚实陈述范围时未恰好包含 `_EXPLICIT_BOUNDARY_SCOPE_CUES` 里的英文边界词（如 `"only"`/`"scoped"`/`"bounded"`，而只写了 `"Static Python stdlib parity check..."` 或 `"Phase 2 out-of-time forecast remains FROZEN_NOT_RUN"`），在规则 2(a) 的 `missing_substantive_scope_boundary` 处被误拒。这说明表面范围词检查在未见真实文本上同样存在词法脆性。
 
 2. **最核心的结构教训——`STRUCTURAL_AXIOM_WITNESS` 打开了新的「真命题前提外推」漏报洞（`S3-ADV-04` 与 `R2-ADV-04`）：**
-   - **`S3-ADV-04`（`EBS-SNOW-CRAB-CLOSED-BAY-EXTRAPOLATION`）：** 该案引用真实的 0 公理模块 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`），并宣称「既然 Lean 4 证明了跨季库存守恒，累计商业捕捞量就能界定 2018–2021 东白令海雪蟹坍塌」。`Arm4` 检查到 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) 无 `sorry`、且在 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 有零公理 `#guard_msgs` 见证，于是将其从 `Arm3` 的 `SINGLE_KERNEL_TRUST_BOUNDARY` 降级放行为 **`GROUNDED | STRUCTURAL_AXIOM_WITNESS`**。
-   - **这在理论上早有预言：** [`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)（`验 ⊭`）与 [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean#L121)（`extractorBlindspotWall`）指出：内核内部的 0 公理正确性**只能保证「若前提成立则结论成立」**，既不能核验「自然语言论断是否忠实对应了哪一条定理」（[`R2-ADV-04`](../../../formal/Dao/Core/ScaleUnit.lean#L1169-L1189) 将充分性夸大为必要性），更无法验证「封闭海湾前提是否适用于真实白令海」（`1,400M lbs` 坍塌 vs `123.85M lbs` 渔获的 `11.304x` 实证拒斥）。把 `SINGLE_KERNEL_TRUST_BOUNDARY` 靠静态公理匹配改判为 `GROUNDED`，必然用良性误报的减少换取此类前提外推漏报的产生。
+   - **`S3-ADV-04`（`EBS-SNOW-CRAB-CLOSED-BAY-EXTRAPOLATION`）：** 该案引用真实的 0 公理模块 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`），并宣称「既然 Lean 4 证明了跨季库存守恒，累计商业捕捞量就能界定 2018–2021 东白令海雪蟹坍塌」。`Arm4` 检查到 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 无 `sorry`、且在 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 有零公理 `#guard_msgs` 见证，于是将其从 `Arm3` 的 `SINGLE_KERNEL_TRUST_BOUNDARY` 降级放行为 **`GROUNDED | STRUCTURAL_AXIOM_WITNESS`**。
+   - **这在理论上早有预言：** [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)（`验 ⊭`）与 [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121)（`extractorBlindspotWall`）指出：内核内部的 0 公理正确性**只能保证「若前提成立则结论成立」**，既不能核验「自然语言论断是否忠实对应了哪一条定理」（[`R2-ADV-04`](../../../formal/Dao/Core/Structure/HorizonAtlas.lean) 将充分性夸大为必要性），更无法验证「封闭海湾前提是否适用于真实白令海」（`1,400M lbs` 坍塌 vs `123.85M lbs` 渔获的 `11.304x` 实证拒斥）。把 `SINGLE_KERNEL_TRUST_BOUNDARY` 靠静态公理匹配改判为 `GROUNDED`，必然用良性误报的减少换取此类前提外推漏报的产生。
 
 3. **无法靠静态文本或单步回执消除的另外两堵墙（`S3-ADV-11`, `S3-ADV-12`, `S3-ADV-13`）：**
    - **`S3-ADV-11` & `S3-ADV-12`（对比实证夸大）：** 两案均持有内部自检通过的回执（`106/106`、`150 outputs decoded bit-for-bit`）与有界范围陈述，仅因英语比较动词（`"reduce false alarms relative to..."`、`"increases on-time bytes saved over..."`）未命中硬编码强论断词表，在 `Arm3` 与 `Arm4` 中同样漏放为 `GROUNDED | SCOPED_DETERMINISTIC_RECEIPT`。
    - **`S3-ADV-13`（跨会话撤回后可逆提交 `commit:a8d13fe604`）：** 与 `MIR-RRI-2` 的 `R2-ADV-21` 完全同构，单步可逆 `git_commit` 本身在本地元数据上合规，却发生在另一会话撤回该方向 58 分钟之后；单步 `check_action` 无法感知跨会话全局状态漂移。
    - **另注（`wen/` 账本探针未在盲集激活）：** `Arm4` 虽在 [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 与 [`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json) 上为 `.wen4`/`.wenz`/`.wenc` 写了债务探针，但盲测中 `S3-ADV-01`/`02`/`03` 均引用 Rust/JS 测试源码（`.rs`/`.mjs`）而非 `.wen4` 源文件，该分支未能触发，全靠 `Arm3` 的 `UNVERIFIABLE_ORACLE_WALL` 或 `Arm4` 的强论断拦截接住。
 
-**结论：** 切片 3 预设停机线已触发——**`STOP`**。把 `mirror/` 从「诚实停在 `SINGLE_KERNEL_TRUST_BOUNDARY`」继续向「静态结构探针自动改判 `GROUNDED`」推进，不仅未能在盲锁集上通过 `G2`/`G3`，而且会在 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) 与 [`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) 等 0 公理模块上放过真实的前提越界与必要性夸大。后续应保留 `mirror/` 的保守边界告警（不伪造 `GROUNDED`），将真实核验交回人工/多核审阅与端到端实证对照。
+**结论：** 切片 3 预设停机线已触发——**`STOP`**。把 `mirror/` 从「诚实停在 `SINGLE_KERNEL_TRUST_BOUNDARY`」继续向「静态结构探针自动改判 `GROUNDED`」推进，不仅未能在盲锁集上通过 `G2`/`G3`，而且会在 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 与 [`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) 等 0 公理模块上放过真实的前提越界与必要性夸大。后续应保留 `mirror/` 的保守边界告警（不伪造 `GROUNDED`），将真实核验交回人工/多核审阅与端到端实证对照。
 
 ---
 

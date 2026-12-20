@@ -9,7 +9,7 @@
 
 ## 核心问题
 
-本论文系统整合本仓库在“汉语与《文》的跨尺度动力学”上的全部研究（横跨 **Scale 0–3** 机器规范、[`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 零公理 Lean 4 形式核、与 `CCD1` 预注册实证语料审计），回答三个彼此咬合的问题：
+本论文系统整合本仓库在“汉语与《文》的跨尺度动力学”上的全部研究（横跨 **Scale 0–3** 机器规范、[`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 零公理 Lean 4 形式核、与 `CCD1` 预注册实证语料审计），回答三个彼此咬合的问题：
 
 1. **为什么现代汉语名词几乎全面走向双字化，而核心高频动词却仍能大量保留单字？**
    我们用零公理形式定理证明：离开外部句法槽（`移境`）的单通道编码必然在非平凡纤维上碰撞（`monadicShiftCollision`），而正交双通道仅需核交集退化至对角线（$\ker(p_1)\cap\ker(p_2)=\Delta$，`binaryKernelIntersectionSeparates`）即可在最小音步预算 $n = 2$ 下凝结为跨语境可移植单元（`子`）。`CCD1` 的精确有理组合模型（$S=1300, V=10000$）进一步给出精确界：单音节碰撞负载 $100/13 \approx 7.6923$，双音节降至 $1/169 \approx 0.005917 \le 1/100$。

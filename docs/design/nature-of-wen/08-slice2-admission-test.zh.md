@@ -51,7 +51,7 @@
    - **(a) 无歧义类型映射（`未`）：** 存在未入表非结构词元，或整句无法解析为任何 `wen_op_v0` EBNF 类型化子句（`0` 条 EBNF 子句）；
    - **(b) 无标点多覆盖（`缺`）：** 标点数 `punct_count == 0` 且长度 `>= 4` 字（容许多个断句切分）；
    - **(c) 无 `Prior₀` 跨学派多义（`缺`）：** 命中仓库已登记的多义/多纤维词条（`92` 个跨派/多义字，来源为 `daoli_lexicon.polysemous_glyphs`、多义 `senses`、`wen_atoms.multi_fiber_note`/`allowed_shifts`、`surface_keywords.cp1_fiber_table` 及 `daoli_lexicon` 与 `skin_map` 跨表冲突如 `子: NOUN vs ScaleUnit`），或同字在同句内以不同词性/角色重现（如 `道可道`、`君君`、`老吾老`）；
-   - **(d) 缺失对比槽 `Alt(w_t)` 盲区标记：** 开放文本输入均未声明 `Alt(w_t)`；凡依赖未出场对比、隐含维或跨派语义却被强行接受为 `定` 者，记为 [`extractorBlindspotWall`](../../../formal/Dao/Core/Boundaries.lean#L121) 假 `定` 风险。
+   - **(d) 缺失对比槽 `Alt(w_t)` 盲区标记：** 开放文本输入均未声明 `Alt(w_t)`；凡依赖未出场对比、隐含维或跨派语义却被强行接受为 `定` 者，记为 [`extractorBlindspotWall`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121) 假 `定` 风险。
 
 ---
 
@@ -108,7 +108,7 @@
    表中的 `TokOnly` 口径已把专为 `CGG4 F5` 填过名词词条的 `daoli_lexicon.json`（含 `蛙`、`鹑`、`君`、`臣`、`父`、`子`、`马`、`白`、`民`）全部并入，依然有 `16/24` 缺词、`0/24` 能落地 `定`：
    - 剩下那 8 条全字入表的句子（`A1, B1, CC01, CC02, CC03, CC04, CC07, CC08`），**每一条**都被 `Cover`（`B1`）、`Prior₀` 跨派多义 / 同字词性转类（`道可道`、`君君臣臣`、`老吾老`、`反者`、`是非`、`生`）或隐含结构阻塞。这证明问题不在「词典还不够大」，而在 **无标点/无显式四元组 `(Cover, w_t, Prior₀, Alt(w_t))` 的自然古文根本不满足零模板单值准入条件**。
 3. **`CGG4 F5` 与今日 `sitop_cli.mjs` 的路线代差：**
-   归档 `CGG4 F5` 的 `81.25%`（`13/16`）高通过率靠的是人工为每句预写一条 `cgg_surface_attempt` 近似式（如将《墨经》「止，以久也」写成 `止戈 与 非(马)`），结果 `13/13` 全部落入逃生舱或语义漂移；今日现役 `sitop_cli.mjs` 守住了 fail-closed（`0/24` 假 `定`），代价是诚实停在了 **`0/24`（`0.0%`）落地率**——而这恰恰印证了 `ONE-WEN` 规则 8 与 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 切片 1 定理（`ablationNotBareRepresentable`）：离开显式 `Cover`、`Prior₀` 与 `Alt(w_t)`，任何不作弊的核或零模板前端都只能交回 `缺`/`未`。
+   归档 `CGG4 F5` 的 `81.25%`（`13/16`）高通过率靠的是人工为每句预写一条 `cgg_surface_attempt` 近似式（如将《墨经》「止，以久也」写成 `止戈 与 非(马)`），结果 `13/13` 全部落入逃生舱或语义漂移；今日现役 `sitop_cli.mjs` 守住了 fail-closed（`0/24` 假 `定`），代价是诚实停在了 **`0/24`（`0.0%`）落地率**——而这恰恰印证了 `ONE-WEN` 规则 8 与 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 切片 1 定理（`ablationNotBareRepresentable`）：离开显式 `Cover`、`Prior₀` 与 `Alt(w_t)`，任何不作弊的核或零模板前端都只能交回 `缺`/`未`。
 
 ---
 

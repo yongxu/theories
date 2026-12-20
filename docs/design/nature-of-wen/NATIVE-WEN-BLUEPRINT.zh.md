@@ -12,11 +12,11 @@
 
 ### 1.1 四模型审阅后的核心裁决：从「六器官清单」收束为「四层正交架构（3+1）」
 
-[`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md) 的**诊断部分站得极稳**：三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) + [`08-slice2-admission-test.zh.md`](08-slice2-admission-test.zh.md) + [`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md)）彻底打破了「文字/流形魔力」与「静态规则自动签章 `GROUNDED`」两大幻觉。但其**建设蓝图**在四模型交叉红队下暴露出四处足以拖垮施工的隐患：
+[`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md) 的**诊断部分站得极稳**：三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) + [`08-slice2-admission-test.zh.md`](08-slice2-admission-test.zh.md) + [`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md)）彻底打破了「文字/流形魔力」与「静态规则自动签章 `GROUNDED`」两大幻觉。但其**建设蓝图**在四模型交叉红队下暴露出四处足以拖垮施工的隐患：
 
 1. **「六个不可约器官」没有不可约证明（`DE-30`），且制造了核内外信任裂口：** 原器官一（`KERNEL-0` 极简核）与原器官二（四元组键控 / `CoverSite` / `ScopedCharts` / 不可逆 `Cut`）之间没有降落契约——若塞进核内必重演 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) 膨胀怪胎；若只做核外语法糖则重演 [`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141) / [`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142) 空壳校验。同时原器官四（先验握手 + 决前探针）本质上是精确设定集合求差与 [`ONE-WEN.zh.md §6`](../wen-unification/ONE-WEN.zh.md#L171)「说的另一半」，并非独立基础器官。
 2. **「多根同面 × 精确墙」发生接口撕裂（Astra P0-1）：** 现役 [`daoli-wen-ti/src/store.rs`](../../../wen/crates/daoli-wen-ti/src/store.rs#L324) 硬拒 `DuplicateFace`，迫使 [`daoli-wen-dong/src/verdict.rs`](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L220-L248) 粘贴 95 行 `twin_gates`；而若允许同一 `FaceId` 挂多个不同依赖锥的 `RootId`，依赖该面的上游证明就无法判定究竟随哪根失效。
-3. **「依赖锥扫描」挡不住雪蟹 `S3-ADV-04`（Opus §3.1 & Astra P0-3）：** [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110) 的 `BayTraj.balance` 把 `regen : Nat → Nat`（非负闭合补充）编进了**结构字段类型**。该定理是 0 公理纯 `理`，**核内 `posit_cone` 为空**！仅靠「回执失败沿设定依赖锥降级」会当场漏放 `S3-ADV-04`。
+3. **「依赖锥扫描」挡不住雪蟹 `S3-ADV-04`（Opus §3.1 & Astra P0-3）：** [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110) 的 `BayTraj.balance` 把 `regen : Nat → Nat`（非负闭合补充）编进了**结构字段类型**。该定理是 0 公理纯 `理`，**核内 `posit_cone` 为空**！仅靠「回执失败沿设定依赖锥降级」会当场漏放 `S3-ADV-04`。
 4. **把「回执失败」一律标成 `缺` 混淆了四值语义，且工作区已有反向回执误放漏洞（Astra P0-4）：** 失效桥设定本身可以是 `悖` 或 `未`，依赖它的应用结论是**失去支撑、退回带洞 `未` 余律**（而非冒充持有双边分裂见证的 `缺`）。此外，现役 [`mirror/thermometer.py`](../../../mirror/thermometer.py#L113-L129) 与 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py#L397-L433) 仅查 `r.verified`，导致一份已确认**驳回**海湾模型的雪蟹回执竟能把无关表认证为 `EXACT_ON_DECLARED_CLASS`。
 
 为此，最终架构正式撤回「六个不可约器官」，**合并、砍薄并定型为「四层正交架构（3+1 收束）」**：
@@ -86,7 +86,7 @@
 | **2. `v0.1` 先做回执账本还是先做 `KERNEL-0`？** | **Opus：** **战略倒置！** 先不建新核与新语法，直接用 JSON+脚本在现有底座建应用-回执账本过雪蟹/CGG/DE-18 三案；<br>**Astra：** 先锁基线并做「`器守不竭`+雪蟹」双测试，再进 Stage 0–3；<br>**Neon / Carbon：** 先用「8 条目 + `Prelude-0` 细脊柱」贯通 Stage 0+1 再迁全库。 | **裁决：采用「`v0.1` 现实止血切片先行 → 细脊柱 `M0–M1` → `M2–M3` 收敛」路线。** 采纳 Opus 对「绿地重写内核先行导致第 7 个《文》烂尾」的警告与 Astra `P0-4` 实证漏洞：第 0 步（`v0.1`）先不动内核，立即修复 `P0-4` 跨命题回执漏洞并跑通 3 个真实案例的轻量应用–回执账本（验证比「人工备忘录 + `rg`」确有增量）；确认接口真实需求后，再按 Neon/Carbon 的「8 条目 + `Prelude-0` 细脊柱」建 `daoli-wen-kernel`/`check2`/`stream`，避免数月盲写。 |
 | **3. 同面多根与精确墙如何兼容？** | **Neon：** 面哈希不含具体证明体，引用按面；<br>**Astra（P0-1）：** 若 `r₁` 赖 `验 a`、`r₂` 赖 `验 b` 共用 `FaceId=F`，`a` 失效时引用 `F` 的 `r₃` 无法判定是否失效，且隐藏数据实现不可无条件共面；<br>**Carbon：** `wen-ti` 目前硬拒 `DuplicateFace` 并迫使 `dong` 粘贴 `twin_gates`。 | **裁决：采纳 Astra P0-1 三分身份模型 + 数据根隔离。** `FaceId` 只承诺公开陈述与计算契约（对隐藏数据定义禁止多根共享或须附可观察等价证明）；`RootId` 承诺具体证明体并绑定所选上游 `RootId` 列表及精确 `posit_cone(RootId)`；`UseId` 承诺应用现场的代入、范围与回执快照。重放与失效传播严格沿 `RootId → UseId` 走，彻底解决依赖污染与重放漂移。 |
 | **4. 失效 `验` 回执对结论状态的影响** | **Carbon（承接 `10`）：** 自动降级 `定 → 缺`；<br>**Neon / Opus / Astra：** 结论不是变 `缺`，而是因支撑（桥设定）变成 `悖/未/Stale` 而撤销实例化、退回带洞 **`未` 余律**；只有额外给出双边不可分见证才成立 `缺`。 | **裁决：采纳 Neon / Opus / Astra 三方一致意见。** 严格守住 [`ONE-WEN.zh.md §4.7`](../wen-unification/ONE-WEN.zh.md#L106-L112) 与 [`verdict.rs`](../../../wen/crates/daoli-wen-dong/src/verdict.rs)：四值（`定/缺/悖/未`）只描述形式或分裂见证状态；外部证据状态（`Valid(window)/Stale/Refuted/Straddles/Unrun/Conflicted`）活在核外 `ReceiptLedger` 中；桥失效令**应用状态重新开放**，对应目标结论退回 **`未`（带明确缺失/失效的桥设定洞）**。 |
-| **5. 四元组 `(Cover, w_t, Prior₀, Alt)` 的书写粒度** | **Neon：** `Alt` 应设为槽位级（`closed \| open`），防逐字爆炸；<br>**Astra（P1-1）：** [`ablationStep`](../../../formal/Dao/Core/SerialStream.lean#L52) 是 3 比特 xor，尚未证明纯算术表达式也必须强制写 `Alt`；<br>**Opus：** 在受控入口里 `Cover` 与 `Prior₀` 已通过语法和导入确定，不必把开放文本负担强加于受控语法。 | **裁决：受控 `.wen1` 采用「显式块界定 + 模块级默认 `Prior₀` + 槽位级 `Alt`（支持 `closed / open / derived / not_applicable`）」。** 正常算术/封闭纯理可通过显式 `alt ... derived` 或模块级声明免除重复样板；仅在存在跨主体歧义、有损投影或开放现实现象时强制展开显式 `CoverSite` / `open Alt`。 |
+| **5. 四元组 `(Cover, w_t, Prior₀, Alt)` 的书写粒度** | **Neon：** `Alt` 应设为槽位级（`closed \| open`），防逐字爆炸；<br>**Astra（P1-1）：** [`ablationStep`](../../../formal/Dao/Core/Communication/SerialStream.lean#L52) 是 3 比特 xor，尚未证明纯算术表达式也必须强制写 `Alt`；<br>**Opus：** 在受控入口里 `Cover` 与 `Prior₀` 已通过语法和导入确定，不必把开放文本负担强加于受控语法。 | **裁决：受控 `.wen1` 采用「显式块界定 + 模块级默认 `Prior₀` + 槽位级 `Alt`（支持 `closed / open / derived / not_applicable`）」。** 正常算术/封闭纯理可通过显式 `alt ... derived` 或模块级声明免除重复样板；仅在存在跨主体歧义、有损投影或开放现实现象时强制展开显式 `CoverSite` / `open Alt`。 |
 | **6. 旧资产复用估算与 `mirror/` 边界** | **`10-conclusions`：** 估 `wen-ti`+`wen-li` 占 `KERNEL-0` 80%，并欲直接复用 `daoli-wen-core` 部件；<br>**Carbon / Astra 源码实核：** `wen-ti`+`wen-li` 净肌肉仅 **~52%**；`daoli-wen-core` 绑死 `kernel-v2` 不可依赖；而 `skin`（~75%）+`dong`（~80%）被漏算；`mirror_core.py` 被 `MIR-RRI-2` SHA-256 锁定。 | **裁决：以 Carbon + Astra 源码实核表为准。** 按算法抽取重组 `daoli-wen-kernel`（~2,600 LOC），从 `skin`+`dong` 净化抽取 `stream` 与 `inquiry`，严禁依赖 `daoli-wen-core`；`mirror/` 严格采用只增旁路模块 `mirror/native_wen_proposer.py`，零字节触碰被锁文件。 |
 
 ---
@@ -245,7 +245,7 @@ ApplicationRecord (UseId) := {
 
 ### 案例一：正常受控定理与非树作用域隔离（`闭蕴破证` + `SerialStream` 交叉/试探/落刀）
 
-> **仓库锚点：** [`wen/wen-native/01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（`闭蕴破证`）、[`wen/bridges/AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)、[`formal/Dao/Core/SerialStream.lean#L247-L403`](../../../formal/Dao/Core/SerialStream.lean#L247-L403)。
+> **仓库锚点：** [`wen/wen-native/01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（`闭蕴破证`）、[`wen/bridges/AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)、[`formal/Dao/Core/SerialStream.lean#L247-L403`](../../../formal/Dao/Core/Communication/SerialStream.lean#L247-L403)。
 
 1. **草稿输入（Layer 4 → Layer 2）：**
    人或 AI 在草稿中表达：「给观察等价关系 `Agree` 与判定证书 `cert`，若 `u1, u2` 同读却性质相反且 `cert` 封闭，则可靠与完备必不可兼得；并在执行渔场落刀前，先做两片区交叉读数检验与一次不碰世界的反事实试探。」`mirror/native_wen_proposer.py` 标出：交叉传感需写 `cover` 重叠区、试探需入 `scope`、落刀需显式 `cut` 与 `alt`。
@@ -295,7 +295,7 @@ ApplicationRecord (UseId) := {
 
 ### 案例二：外部前提失灵与生态碰撞演化（`EBS-SNOW-CRAB-V1` × `BayTraj.balance`）
 
-> **仓库锚点：** [`formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L38)、[`results/balance_rejection_report.json`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22)。
+> **仓库锚点：** [`formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L38)、[`results/balance_rejection_report.json`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22)。
 
 1. **陷阱起点（为什么旧设计会漏放 `S3-ADV-04`）：**
    有人或 AI 试图用已通过 Lean 0 公理检查的 `MultiSeasonRegen` 定理（其依赖的 `BayTraj` 将补充项设为 `regen : Nat → Nat`）推论：「只要东白令海雪蟹捕捞量满足 `harvest ≤ regenGain`，存量就能持续维持。」
@@ -401,7 +401,7 @@ ApplicationRecord (UseId) := {
   3. 新包传递依赖出现任何旧包（`daoli-kernel*`, `daoli-wen-core` 等）立即阻断。
 
 #### `M1` · 原生表层（`.wen1` / `WIR-1`）与 `SerialStream` 动力学降维
-- **目标：** 建成 `daoli-wen-stream`（`.wen1` 严格块文法、`WIR-1` 静态三纪律、有限 `CoverSite`、受限 `ScopedCharts`、仿射 `Cut` 消费、`decompile()` 逆投影、净化双射只读文言皮）；**零模板过三把钥匙跑通 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 全部核心反例族与重构版 `器守不竭`**，并在语义变异测试（改前提/跨度/`alt`/结论）上实现 `100% FaceId` 敏感、零静默丢词（`dropped == 0`）。
+- **目标：** 建成 `daoli-wen-stream`（`.wen1` 严格块文法、`WIR-1` 静态三纪律、有限 `CoverSite`、受限 `ScopedCharts`、仿射 `Cut` 消费、`decompile()` 逆投影、净化双射只读文言皮）；**零模板过三把钥匙跑通 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 全部核心反例族与重构版 `器守不竭`**，并在语义变异测试（改前提/跨度/`alt`/结论）上实现 `100% FaceId` 敏感、零静默丢词（`dropped == 0`）。
 - **可运行聚焦验收命令：**
   ```bash
   CARGO_BUILD_JOBS=2 RUSTFLAGS="-D warnings" cargo test --manifest-path wen/Cargo.toml -p daoli-wen-stream

@@ -10,8 +10,8 @@ Earlier in M2, Step-1 mechanical surface files (`14` files: `compiler.py`, `verd
 ## Surviving Artifacts in This Directory
 
 - **Layer 0 · 理 (Lean Zero-Axiom Basis & Pullbacks — live in `formal/`)**
-  - [`formal/Dao/Core/Basis.lean`](../../formal/Dao/Core/Basis.lean) — zero-copy Rank-0 façade re-exporting 6 independent primitives (`Process`, `Closed`, `Gfp`, `Lfp`, `OrderedScale`, `HorizonAtlas`), `#[]` zero axioms.
-  - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../formal/Dao/Alignment/BasisPullbacks.lean) — 5 pullbacks (`ad1OverlapPullback`, `landedCatchPullback`, `snowCrabConcurrentPullback`, `brakeReviewPullback`, `macroUnitPullback`) + 6 constructive independence witnesses, `#[]` zero axioms.
+  - [`formal/Dao/Core/Basis.lean`](../../history/pieces/formal-retired/2026-12/Basis.lean) — zero-copy Rank-0 façade re-exporting 6 independent primitives (`Process`, `Closed`, `Gfp`, `Lfp`, `OrderedScale`, `HorizonAtlas`), `#[]` zero axioms.
+  - [`formal/Dao/Alignment/BasisPullbacks.lean`](../../history/pieces/formal-retired/2026-12/BasisPullbacks.lean) — 5 pullbacks (`ad1OverlapPullback`, `landedCatchPullback`, `snowCrabConcurrentPullback`, `brakeReviewPullback`, `macroUnitPullback`) + 6 constructive independence witnesses, `#[]` zero axioms.
 - **Historical Direction Anchor**
   - [`SEED-CRYSTAL-DIRECTION.zh.md`](SEED-CRYSTAL-DIRECTION.zh.md) — architectural direction anchor and M0→M1→M2 record (stop-line breach rationale for freezing and retiring `discourse/`).
 

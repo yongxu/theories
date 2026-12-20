@@ -33,7 +33,7 @@
 - **锚点：** [`exp_b/d_phi.py#L247-L277`](exp_b/d_phi.py#L247-L277)（`extract_obligs_from_lean`）、[`27-v01b-stop2-cost-spec.zh.md#L28-L39`](27-v01b-stop2-cost-spec.zh.md#L28-L39)、[`exp_b/RESULTS.zh.md#L36-L44`](exp_b/RESULTS.zh.md#L36-L44)
 - **问题与反例：** `extract_obligs_from_lean` 计算 `all_used = set().union(*(info.type_tokens | info.body_tokens for info in infos))`，再以 `aliases.get(b, b) in all_used` 判定 `proof_used`：
   1. **类型签名即可满足证明使用：** 绑定器只要在自身类型签名（`type_tokens`）出现即算入 `proof_used`，即使证明体完全未引用；
-  2. **跨声明词符污染：** 将多个声明的词符取并集——[`exp_b/targets.py#L135-L143`](exp_b/targets.py#L135-L143) 将 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Observation.lean#L258-L266)（`agreeRefutesClosedCert` 第一分支不用 `hYes`，仅第二/三分支使用）与 [`AgreeRefutesClosedCert.lean#L100-L107`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L100-L107)（`DaoStatement` 本身含 `DaoEntry.hYes`）合并提取，即使分支 1 完全漏用 `hYes` 也无法识别分支真实依赖；
+  2. **跨声明词符污染：** 将多个声明的词符取并集——[`exp_b/targets.py#L135-L143`](exp_b/targets.py#L135-L143) 将 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)（`agreeRefutesClosedCert` 第一分支不用 `hYes`，仅第二/三分支使用）与 [`AgreeRefutesClosedCert.lean#L100-L107`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L100-L107)（`DaoStatement` 本身含 `DaoEntry.hYes`）合并提取，即使分支 1 完全漏用 `hYes` 也无法识别分支真实依赖；
   3. **局部遮蔽与字符串盲区：** 无法区分局部 `let` 遮蔽或字符串字面量中的同名文本；
   4. **`FiniteStruct` 取用调用者参数：** `binders` 直接取入参 `slot_roles`，而非结构体真实提取字段。
 - **涉及红牌：** [`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)、[`DE-19`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L117)、[`DE-29`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L143)；违反 [`27-v01b-stop2-cost-spec.zh.md#L30`](27-v01b-stop2-cost-spec.zh.md#L30)（禁止退回自由文本正则/启发式）。
@@ -60,7 +60,7 @@
 - **最小修复：** 保留现有 Python 对象变异作单元测试；新增从变异 Lean 源码与同源原始输入出发的端到端对照实验并独立裁定。在完成重测前，报告状态应改为 **`S2-A: UNVERIFIED`**（不断言真实独有捕获为 0，仅撤回已清零声明）。
 
 #### `P0-05` · Lean `StageMigration` 定理范围小于 V5 §2.6 五项守恒声明
-- **锚点：** [`formal/Dao/Core/SerialStream.lean#L710-L753`](../../../formal/Dao/Core/SerialStream.lean#L710-L753)（`StageMigration`, `migratePreservesSafetyAndNoSilentDischarge`）、[`26-blueprint-v5-final.zh.md#L144-L147`](26-blueprint-v5-final.zh.md#L144-L147)
+- **锚点：** [`formal/Dao/Core/SerialStream.lean#L710-L753`](../../../formal/Dao/Core/Communication/SerialStream.lean#L710-L753)（`StageMigration`, `migratePreservesSafetyAndNoSilentDischarge`）、[`26-blueprint-v5-final.zh.md#L144-L147`](26-blueprint-v5-final.zh.md#L144-L147)
 - **问题：** V5 §2.6 将「五项可判定条件（守恒律 `[已证 · Init 零公理]`）」直接锚定至 `StageMigration` 与 `migratePreservesSafetyAndNoSilentDischarge`，但 Lean 结构仅含 `domainInv`、`stepCover`、`noSilentDischarge` 三个字段：
   - `noSilentDischarge : ∀ o x, D₂ x → discharged₁ o (π x) = false → discharged₂ o x = false` 本身是**输入假设**，定理第二合取直接返回它（`#L744`）；
   - 五项条件中（① 排空 `LocallyQueued`、② `OblId`/`triggerTime`/`deadline`/`semanticSpecDigest` 不变、③ `Outstanding` 保持合法可达动作、④ `ExecNorm`/`BrakeRecord`/`contestations`/`pendingActions`/`worldNodes`/`revisionReserve` 全守恒、⑤ 制动约束与治理授权），除共享 `Obl` 类型及作为前提给出的半条 `noSilentDischarge` 外均未建模；
@@ -72,7 +72,7 @@
 ### P1 — 实质建模、核验与治理缺口
 
 #### `P1-01` · `Class 1/2` 搬运定理成立，但「三者缺一不可」必要性与进度被说强
-- **锚点：** [`SerialStream.lean#L423-L463`](../../../formal/Dao/Core/SerialStream.lean#L423-L463)、[`#L503-L535`](../../../formal/Dao/Core/SerialStream.lean#L503-L535)、[`#L540-L596`](../../../formal/Dao/Core/SerialStream.lean#L540-L596)；[`Persistence.lean#L269-L271`](../../../formal/Dao/Core/Persistence.lean#L269-L271)、[`#L1003-L1006`](../../../formal/Dao/Core/Persistence.lean#L1003-L1006)；[`Unfolding.lean#L379-L386`](../../../formal/Dao/Core/Unfolding.lean#L379-L386)；[`26-blueprint-v5-final.zh.md#L115-L117`](26-blueprint-v5-final.zh.md#L115-L117)
+- **锚点：** [`SerialStream.lean#L423-L463`](../../../formal/Dao/Core/Communication/SerialStream.lean#L423-L463)、[`#L503-L535`](../../../formal/Dao/Core/Communication/SerialStream.lean#L503-L535)、[`#L540-L596`](../../../formal/Dao/Core/Communication/SerialStream.lean#L540-L596)；[`Persistence.lean#L269-L271`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`#L1003-L1006`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)；[`Unfolding.lean#L379-L386`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L379-L386)；[`26-blueprint-v5-final.zh.md#L115-L117`](26-blueprint-v5-final.zh.md#L115-L117)
 - **核验与边界：**
   - `BackwardStepCover` 在无 `R s x` 处空真，但 `classOneBackwardCoverTransfersBoxSafe` 与 `classTwoBCombinedTransfersOpenFuture` 具备 `hRel₀ : R s₀ x₀`、`hDx₀`、`hInv` 与逐步提升，对从 `(s₀, x₀)` 出发的有限轨迹**无空真漏洞**；但未自动证明全局允许初态覆盖，亦未建模时间/资源支配。
   - `ForwardStepWitness` 允许回应动作 `b` 依赖已选定的 `s'`，适用于存在路径搬运，不等价于先于结果选择的控制策略。
@@ -80,16 +80,16 @@
 - **最小修复：** 改称「已证的一组联合充分条件」，并视需要补充 `Safe_W` 恒真但落入不可恢复吸收态的分离见证。
 
 #### `P1-02` · `SameTimed` 证明正确，但参照独立性、时间可观察性与 `swap` 命名需补正
-- **锚点：** [`SerialStream.lean#L313-L315`](../../../formal/Dao/Core/SerialStream.lean#L313-L315)、[`#L605-L680`](../../../formal/Dao/Core/SerialStream.lean#L605-L680)、[`#L685-L698`](../../../formal/Dao/Core/SerialStream.lean#L685-L698)；[`Guarantee.lean#L32-L46`](../../../formal/Dao/Core/Guarantee.lean#L32-L46)、[`#L59-L80`](../../../formal/Dao/Core/Guarantee.lean#L59-L80)、[`#L101-L103`](../../../formal/Dao/Core/Guarantee.lean#L101-L103)、[`#L208-L210`](../../../formal/Dao/Core/Guarantee.lean#L208-L210)；[`CrossModelTransfer.lean#L377-L403`](../../../formal/Dao/Core/CrossModelTransfer.lean#L377-L403)；[`26-blueprint-v5-final.zh.md#L122-L124`](26-blueprint-v5-final.zh.md#L122-L124)
+- **锚点：** [`SerialStream.lean#L313-L315`](../../../formal/Dao/Core/Communication/SerialStream.lean#L313-L315)、[`#L605-L680`](../../../formal/Dao/Core/Communication/SerialStream.lean#L605-L680)、[`#L685-L698`](../../../formal/Dao/Core/Communication/SerialStream.lean#L685-L698)；[`Guarantee.lean#L32-L46`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L32-L46)、[`#L59-L80`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L59-L80)、[`#L101-L103`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L101-L103)、[`#L208-L210`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L208-L210)；[`CrossModelTransfer.lean#L377-L403`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L377-L403)；[`26-blueprint-v5-final.zh.md#L122-L124`](26-blueprint-v5-final.zh.md#L122-L124)
 - **要点：**
   - `lossyFaceSealRule2PreservesTests` 的 `hResp` 要求对所有 `a, b` 沿单向 `Transfers sys_out sys_out a b` 保持 `P` 单调（全局前提，强于只对当前一对 `SameTimed` 状态相等）；
   - `sealFn` 与 `idealUnseal` 均为任意函数、无独立性/无损性约束，`SameTimed` 不强制 `System.ask` 观察时钟/期限/预算；
   - `lossyFaceSealRule3CrossSpaceTransfers` 中 `Reach_in` 为任意谓词，取恒假即空真；
-  - **`lossyFaceSealSwapCounterexample`（`#L685-L698`）实际构造的是 `t = s` 自环与 `1 ≤ 5` vs `1 ≤ 0` 期限反例，未执行 `swap` 转移**（真正的 `.swap` 反例位于 [`CrossModelTransfer.lean#L378-L407`](../../../formal/Dao/Core/CrossModelTransfer.lean#L378-L407) 的 `selfRefEmbedFailsOuterSwap`）。
+  - **`lossyFaceSealSwapCounterexample`（`#L685-L698`）实际构造的是 `t = s` 自环与 `1 ≤ 5` vs `1 ≤ 0` 期限反例，未执行 `swap` 转移**（真正的 `.swap` 反例位于 [`CrossModelTransfer.lean#L378-L407`](../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L378-L407) 的 `selfRefEmbedFailsOuterSwap`）。
 - **最小修复：** 明确独立参照、时间可观察性与可达域非空为应用端外部义务；修正 `swap` 反例锚点引用。
 
 #### `P1-03` · `RegenBayState` 仅是静态信息揭示见证，非动态再生或义务履约过程
-- **锚点：** [`SerialStream.lean#L757-L820`](../../../formal/Dao/Core/SerialStream.lean#L757-L820)；[`Observation.lean#L32-L37`](../../../formal/Dao/Core/Observation.lean#L32-L37)、[`#L103-L104`](../../../formal/Dao/Core/Observation.lean#L103-L104)
+- **锚点：** [`SerialStream.lean#L757-L820`](../../../formal/Dao/Core/Communication/SerialStream.lean#L757-L820)；[`Observation.lean#L32-L37`](../../../formal/Dao/Core/Kernel/Observation.lean#L32-L37)、[`#L103-L104`](../../../formal/Dao/Core/Kernel/Observation.lean#L103-L104)
 - **核验：** `RegenBayState` 强制 `regenMatch : regen = bay.2`，`P₁.step s () t := t.2 = s.2 ∧ t.1 = !s.2`，`P₂.step` 复用 `P₁.step`，`discharged₁ := s.2`、`discharged₂ := x.regen`。因此 `bay.2`、`regen` 与履约真值在每一步均恒定不变，`obs₂` 只是直接暴露隐藏的第二坐标，`Closed` 仅由 `regenMatch` 推出。
 - **最小修复：** 将其精确限定为「静态观测细化消除既有 `FiberSplit` 的见证」（守 [`DE-05`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89)、[`DE-09`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L93)、[`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)）。
 
@@ -103,7 +103,7 @@
 - **最小修复：** 接入 Lean 结构化 AST/elaboration 导出，补充同名 `namespace`、遮蔽、字符串字面量、真实高阶类型变异测试。
 
 #### `P1-05` · `T-B2`、`T-B3` 槽位别名缺少对应证明绑定，空像未保留独立 `Inconsistent` 分支
-- **锚点：** [`exp_b/targets.py#L146-L191`](exp_b/targets.py#L146-L191)、[`#L461-L467`](exp_b/targets.py#L461-L467)；[`MultiSeasonRegen.lean#L132-L133`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L132-L133)、[`#L168-L173`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L168-L173)、[`#L451-L455`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L451-L455)、[`#L500-L504`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L500-L504)、[`#L537-L542`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L537-L542)；[`TimelyObservation.lean#L694-L706`](../../../formal/Dao/Alignment/TimelyObservation.lean#L694-L706)、[`#L804-L814`](../../../formal/Dao/Alignment/TimelyObservation.lean#L804-L814)
+- **锚点：** [`exp_b/targets.py#L146-L191`](exp_b/targets.py#L146-L191)、[`#L461-L467`](exp_b/targets.py#L461-L467)；[`MultiSeasonRegen.lean#L132-L133`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132-L133)、[`#L168-L173`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L168-L173)、[`#L451-L455`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L451-L455)、[`#L500-L504`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L500-L504)、[`#L537-L542`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L537-L542)；[`TimelyObservation.lean#L694-L706`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L694-L706)、[`#L804-L814`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L804-L814)
 - **问题：** `T-B2` 将 `cumRegen_zero` 别名映射至一般含外源补充的 `cumRegen`（零补充引理实为 `bayMultiSeasonZeroRegenEq`），且 5 槽未覆盖 `multiSeasonSustainabilityIff` 全部 positivity/corridor 前提与 `actualCatch` 区分；`T-B3` 直接在输入中写死 `all_branches_recoverable=True` 而非由 `Handoff.after` 计算，且空像用例预期 `Reopened(Refuted, 6)` 未保留 `classifyHandoffObserved` 的独立 `.inconsistent` 合取归因。
 - **最小修复：** 将槽位绑定具体命题/布尔判定器输出回执，保留空像的独立 `Inconsistent` 状态。
 
@@ -148,9 +148,9 @@
 #### `P2-01` · V5 §2.3 / §2.6 与相关章节的锚点及基线文本漂移
 - **独立核验结果：**
   1. [`26-blueprint-v5-final.zh.md#L120`](26-blueprint-v5-final.zh.md#L120)（Class 5 公理链接错误）：正文引 [`Axioms.lean#L1485-L1489`](../../../formal/Dao/Test/Axioms.lean#L1485-L1489) 实为 `CrossModelTransfer` 条目；`ratEpsQuotientCheckSound` 实际位于 **[`Axioms.lean#L1634-L1639`](../../../formal/Dao/Test/Axioms.lean#L1634-L1639)**（`[propext, Classical.choice, Quot.sound]`）。
-  2. [`26-blueprint-v5-final.zh.md#L115`](26-blueprint-v5-final.zh.md#L115)：[`TimeEnvelope.lean#L17-L31`](../../../formal/Dao/Core/TimeEnvelope.lean#L17-L31)（`timedProcess`/`envelopeCert`）与 [`MarginTransfer.lean#L126-L128`](../../../formal/Dao/Core/MarginTransfer.lean#L126-L128)（`PaidFromMargin` 定义）为单系统构造，应标注不直接支撑跨系统资源支配。
-  3. [`26-blueprint-v5-final.zh.md#L119`](26-blueprint-v5-final.zh.md#L119)：[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L160-L168) 除 `hDue` 外，还依赖 `hValid : ObligationProcessValid`（[`#L108-L115`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L108-L115)，含 `nonResettable` 与 `dischargedStable`）及 `hOut0`；[`rankedExecPromotesToTotal`](../../../formal/Dao/Core/CoproductAndCovering.lean#L914-L921) 起始签名为 L914（`#L913` 为 `@[pillar P2 construction]`）。
-  4. [`26-blueprint-v5-final.zh.md#L5`](26-blueprint-v5-final.zh.md#L5)、[`#L204`](26-blueprint-v5-final.zh.md#L204) 与 [`#L166`](26-blueprint-v5-final.zh.md#L166) 跨章节基线漂移：现行磁盘上 12 条 `SerialStream` 新定理已登记于 [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474) 并由 [`Core.lean#L42`](../../../formal/Dao/Core.lean#L42) 导出；`MultiSeasonRegen` 跨季守恒引理（[`#L132-L173`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L132-L173)、[`#L528-L542`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L528-L542)）已落地且 `multiSeasonSustainabilityIff` 已下移至 [`#L451-L455`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L451-L455)。
+  2. [`26-blueprint-v5-final.zh.md#L115`](26-blueprint-v5-final.zh.md#L115)：[`TimeEnvelope.lean#L17-L31`](../../../formal/Dao/Core/Dissipation/TimeEnvelope.lean#L17-L31)（`timedProcess`/`envelopeCert`）与 [`MarginTransfer.lean#L126-L128`](../../../formal/Dao/Core/Dissipation/MarginTransfer.lean#L126-L128)（`PaidFromMargin` 定义）为单系统构造，应标注不直接支撑跨系统资源支配。
+  3. [`26-blueprint-v5-final.zh.md#L119`](26-blueprint-v5-final.zh.md#L119)：[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L160-L168) 除 `hDue` 外，还依赖 `hValid : ObligationProcessValid`（[`#L108-L115`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L108-L115)，含 `nonResettable` 与 `dischargedStable`）及 `hOut0`；[`rankedExecPromotesToTotal`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 起始签名为 L914（`#L913` 为 `@[pillar P2 construction]`）。
+  4. [`26-blueprint-v5-final.zh.md#L5`](26-blueprint-v5-final.zh.md#L5)、[`#L204`](26-blueprint-v5-final.zh.md#L204) 与 [`#L166`](26-blueprint-v5-final.zh.md#L166) 跨章节基线漂移：现行磁盘上 12 条 `SerialStream` 新定理已登记于 [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474) 并由 [`Core.lean#L42`](../../../formal/Dao/Core.lean#L42) 导出；`MultiSeasonRegen` 跨季守恒引理（[`#L132-L173`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132-L173)、[`#L528-L542`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L528-L542)）已落地且 `multiSeasonSustainabilityIff` 已下移至 [`#L451-L455`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L451-L455)。
 
 #### `P2-02` · Exp C 的「62 项 PASS」不宜解释为 62 个独立断言
 - **锚点：** [`exp_c/verify_v5_fsm.py#L186-L228`](exp_c/verify_v5_fsm.py#L186-L228)、[`#L231-L271`](exp_c/verify_v5_fsm.py#L231-L271)、[`#L286-L293`](exp_c/verify_v5_fsm.py#L286-L293)；[`exp_c/README.zh.md#L20-L27`](exp_c/README.zh.md#L20-L27)、[`#L39-L44`](exp_c/README.zh.md#L39-L44)
@@ -161,7 +161,7 @@
 
 ## 三、四项目标逐项核验总结
 
-### 目标一：12 条新 `#[]` Lean 定理（[`SerialStream.lean#L418-L822`](../../../formal/Dao/Core/SerialStream.lean#L418-L822) & [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474)）
+### 目标一：12 条新 `#[]` Lean 定理（[`SerialStream.lean#L418-L822`](../../../formal/Dao/Core/Communication/SerialStream.lean#L418-L822) & [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474)）
 
 | 定理符号 | `SerialStream.lean` 行号 | `Axioms.lean` 登记行号 | 独立红队审阅结论 |
 |---|---:|---:|---|

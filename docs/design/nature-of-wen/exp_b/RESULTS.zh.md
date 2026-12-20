@@ -35,7 +35,7 @@
 1. **闭合 `P0-01` + `P1-04`（真实 Lean 提取器去伪存真，[`d_phi.py`](d_phi.py)）：**
    - `_strip_lean_comments` 在保留引号边界与行对齐的同时剥离字符串字面量内部字符（`"hYes"` / `"sorry"` 不再污染标识符或误报）；
    - `_find_lean_decl_slice` 跟踪 `namespace` / `section` / `end` 栈与声明行缩进边界，准确区分同名不同命名空间（如 `NsA.target` vs `NsB.target`），防止吞入同缩进后续声明；
-   - `extract_obligs_from_lean` 彻底删除跨声明 `type_tokens | body_tokens` 并集：`ForallTelescope` 的 `proof_used` 严格只取目标声明证明体自由词符（含 `let`/`have`/`fun`/`intro` 局域遮蔽处理），并支持结论分支提取（如 [`Observation.lean#L258-L266`](../../../../formal/Dao/Core/Observation.lean#L258-L266) `branch_index=1` 实测缺少 `hYes`）；`FiniteStruct` 的 `binders` 严格取解析到的 `structure` 字段（`T-B2` 覆盖 `FisheryParams` 全部 6 字段，`T-B3` 覆盖 `Handoff.Channel` `move`/`report`）；拒绝高阶回调箭头（如 `(cb : (Nat → Nat) → Nat)`）、`[...]` 类型类黑箱、自递归 `def` 及元编程构造（`MetaM`、`TacticM`、`CoreM`、`native_decide`、`sorryAx` 等）。
+   - `extract_obligs_from_lean` 彻底删除跨声明 `type_tokens | body_tokens` 并集：`ForallTelescope` 的 `proof_used` 严格只取目标声明证明体自由词符（含 `let`/`have`/`fun`/`intro` 局域遮蔽处理），并支持结论分支提取（如 [`Observation.lean#L258-L266`](../../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266) `branch_index=1` 实测缺少 `hYes`）；`FiniteStruct` 的 `binders` 严格取解析到的 `structure` 字段（`T-B2` 覆盖 `FisheryParams` 全部 6 字段，`T-B3` 覆盖 `Handoff.Channel` `move`/`report`）；拒绝高阶回调箭头（如 `(cb : (Nat → Nat) → Nat)`）、`[...]` 类型类黑箱、自递归 `def` 及元编程构造（`MetaM`、`TacticM`、`CoreM`、`native_decide`、`sorryAx` 等）。
 2. **闭合 `P0-02` + `P1-05` + `P1-06`（槽位回执严格绑定与 V5 支配，[`d_phi.py`](d_phi.py)、[`targets.py`](targets.py)）：**
    - 删除 `fold_slot_receipts` 中 `rec.slot_ref == ""` 主回执广播分支；每个槽位（含 `actualInD`）必须由专用回执以 `rec.slot_ref == slot.slot_id` 且匹配 `target_ref` / `unit` / `window` 满足；
    - `parse_restricted_obligs` 拒绝重复 `slot_id` 与缺失 `actual_in_d_slot_id`；
@@ -62,7 +62,7 @@
 | **`D-Phi` 引擎（白名单）** | [`d_phi.py`](d_phi.py) | `983` | 含全量 Lean 解析、四重门与污名引擎 |
 | **靶标构造（白名单）** | `build_ledger_tb1..3` vs `build_phi_tb1..3` | `94` (`22+38+34`) vs `76` (`21+23+32`) 增量 | 共计 `D-Phi` 适配 `170`（`43+61+66`） |
 | **未入白名单 Python 全量** | [`targets.py`](targets.py) 全文件 / [`run_exp_b.py`](run_exp_b.py) 全文件 | `888`（含 `eval_handoff_table` `32`、`run_e2e_lean_mutation_suite` `204`） / `448` | 包含双臂对照数据集、单测变异、E2E 变异与回归 |
-| **共享 Lean 引理增量** | [`MultiSeasonRegen.lean`](../../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L114-L188)（`L114-188` + `L520-559`）<br>[`TimelyObservation.lean`](../../../../formal/Dao/Alignment/TimelyObservation.lean#L358-L961)（`L358-961` `HandoffAfterChecker`） | `48 + 23 = 71` 行<br>`523` 行 | 两臂共享基座定理，共 `594` 非注释 Lean 行 |
+| **共享 Lean 引理增量** | [`MultiSeasonRegen.lean`](../../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L114-L188)（`L114-188` + `L520-559`）<br>[`TimelyObservation.lean`](../../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L358-L961)（`L358-961` `HandoffAfterChecker`） | `48 + 23 = 71` 行<br>`523` 行 | 两臂共享基座定理，共 `594` 非注释 Lean 行 |
 
 | 文件 | v4 实测 SHA-256（`shasum -a 256`） | 冻结状态 |
 |---|---|---|

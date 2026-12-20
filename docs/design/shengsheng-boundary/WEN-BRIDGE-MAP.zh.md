@@ -43,7 +43,7 @@
    - 结构比较：[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L1183) 的 `守框算|guardBoxOp` 仅含 `guard x ∧ Box R K x`，**缺少** $W_R$ 中的无阻塞存在分支 `∃ a, K_Z(X, a)` 与权利覆盖分支 `∀ a, R(X, a) → K_Z(X, a)`（也不同于 $V^{\mathrm{obs}}$ 的算子 $\Phi_\emptyset(Z)(X) := H^\#(X) \land \exists a,\, K_Z(X, a)$）；`W_R` 是带动作与权利约束的实质性推广。
    - 相近分离实例（非 `LandedCatch`）：[`02_c2_emergence_and_genesis.wenz`](../../../wen/wen-native/02_c2_emergence_and_genesis.wenz#L1481-L1585) `池核判|pool_kernel_iff` / `池身判|pool_body_iff` / `池层|pool_levels`（五态池分离 `ViabilityKernel` 与 `JointKernel`）；[`03_c3_compression_and_iso.wenz`](../../../wen/wen-native/03_c3_compression_and_iso.wenz#L3022) `双钟|monitor_plant_early_saves_vs_blind_collapse`。
 2. **`persistentCompatibilityIff` 抽象等价（$W_R(X) \iff \exists$ 含 $X$ 且配备无阻塞 `Perm` 的区域）与 $W_R \subseteq V^{\mathrm{obs}}$** — **`(b)` 组合可推**：
-   - $W_R$ 即 [`Dao.Core.Persistence.Gfp`](../../../formal/Dao/Core/Persistence.lean#L43) 作用在单调算子 $\Phi_R(Z)(X) := H^\#(X) \land (\exists a,\, K_Z(X, a)) \land (\forall a,\, R(X, a) \to K_Z(X, a))$ 上；其“无阻塞 `Perm` 区域存在性”由 `大极展`/`大极敛`（`GfpFixed.daoFromWenPair`）与令 `Perm(Y, a) := W_R(Y) ∧ K_{W_R}(Y, a)`（反之 `Q(Y) := ∃ a, Perm(Y, a)`）组合得证，$W_R \subseteq V^{\mathrm{obs}}$ 则由忘却 `∀ a, R → ...` 分支后对 $\Phi_\emptyset(Z)(X) := H^\#(X) \land (\exists a,\, K_Z(X, a))$ 使用 `Persistence.gfpMono` 得到。
+   - $W_R$ 即 [`Dao.Core.Persistence.Gfp`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) 作用在单调算子 $\Phi_R(Z)(X) := H^\#(X) \land (\exists a,\, K_Z(X, a)) \land (\forall a,\, R(X, a) \to K_Z(X, a))$ 上；其“无阻塞 `Perm` 区域存在性”由 `大极展`/`大极敛`（`GfpFixed.daoFromWenPair`）与令 `Perm(Y, a) := W_R(Y) ∧ K_{W_R}(Y, a)`（反之 `Q(Y) := ∃ a, Perm(Y, a)`）组合得证，$W_R \subseteq V^{\mathrm{obs}}$ 则由忘却 `∀ a, R → ...` 分支后对 $\Phi_\emptyset(Z)(X) := H^\#(X) \land (\exists a,\, K_Z(X, a))$ 使用 `Persistence.gfpMono` 得到。
 3. **`LandedCatch` 中 $V^{\mathrm{obs}} \setminus W_R$ 见证与不可重置截止期 $H_b^{\mathrm{due}}$** — **`(c)` 原语缺失**：
    - 缺失原语：`Dao.Core.LandedCatch` 渔业归纳态与步骤（`State := fishing | moored`、`Act := haul | close | idle`、`brood`/`catchCount`/`ledger`/`Healthy`）及带不可静默重置触发时刻 $d_b$ 的履行义务 $H_b^{\mathrm{due}}(s) := \operatorname{Discharged}_b(s) \lor (\operatorname{Outstanding}_b(s) \land \operatorname{clock}(s) < d_b)$（配 `clock` 严格前进与未履行时 $d_b$ 不增的转移有效律）。
 
@@ -62,9 +62,9 @@
    - [`04_c4_complete_tree.wenz`](../../../wen/wen-native/04_c4_complete_tree.wenz#L77-L286)：`小增益存|cyclic_small_gain_bounded`、`逾一逃逸|cyclic_gain_gt_one_escapes`、`小增益界|discrete_small_gain_uniform_bound`、`框足交换|framed_disjoint_footprints_commute`（均为 2-节点特殊动力学或 1-步无跨写交换，非任意有向图 `WriteClosure`）。
    - [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L1596-L1608) `关闭包|rel_closure` 与 `闭包即迹|closure_step_iff_reach`、[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L2564) `模步写隔|modular_step_write_isolated`、[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L4257) `写隔属迁|write_isolated_shu_transfers_closed`。
 2. **`noCutImpliesSelfRefitClosureWall` 与 `airgapCutPreservesExternalPassthrough`** — **`(b)` 组合可推**：
-   - `Observation.noCutImpliesSelfRefitClosureWall`（[`Observation.lean`](../../../formal/Dao/Core/Observation.lean#L778-L788)）本身就是 `agreeRefutesClosedCert`（即已桥接的 `闭蕴破证`）在 `Agree a b := ∀ v, WriteClosure G policyWrite v → readNode a v = readNode b v` 上的直接应用；`AirGapCut → ¬ WriteClosure` 亦直接是沿逆边用 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L58) `闭守迹|closed_implies_reach_invariant`（在 `WriteReach` 归约上做归纳）。
+   - `Observation.noCutImpliesSelfRefitClosureWall`（[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L778-L788)）本身就是 `agreeRefutesClosedCert`（即已桥接的 `闭蕴破证`）在 `Agree a b := ∀ v, WriteClosure G policyWrite v → readNode a v = readNode b v` 上的直接应用；`AirGapCut → ¬ WriteClosure` 亦直接是沿逆边用 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L58) `闭守迹|closed_implies_reach_invariant`（在 `WriteReach` 归约上做归纳）。
 3. **`WriteGraph` / `WriteReach` / `WriteClosure` / `AirGapCut` 与通道负担漩涡形成/对偶充要定理** — **`(c)` 原语缺失**：
-   - 缺失原语：[`Dao.Core.Observation` §6](../../../formal/Dao/Core/Observation.lean#L709-L788) 的整组写传播图构造（`WriteGraph`、`WriteReach`、`WriteClosure`、`AirGapCut`）均未进入 `wen/wen-native/*.wenz`；且 `x_j(t)` 的三条一般操作假设（单调、因果归因、持续压力进展）与 `(∃ t, L_t(j)) ↔ WriteClosure(E, D ∪ L_0, j)`、`L_0 = ∅` 匹配 `E = ∅` 对照组反事实分离（`∃ j, WriteClosure E D j ∧ ¬ D j`）、以及构造性逆方向 `(∀ t, x_j(t) ≤ C_j) ↔ Nonempty (AirGapCut E S j)`（需采用 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/ProjectedReport.lean#L63-L73) 的 `shielded i := i = anchor ∨ WriteReach G i anchor` 零公理构造）均未收入纯语料。
+   - 缺失原语：[`Dao.Core.Observation` §6](../../../formal/Dao/Core/Kernel/Observation.lean#L709-L788) 的整组写传播图构造（`WriteGraph`、`WriteReach`、`WriteClosure`、`AirGapCut`）均未进入 `wen/wen-native/*.wenz`；且 `x_j(t)` 的三条一般操作假设（单调、因果归因、持续压力进展）与 `(∃ t, L_t(j)) ↔ WriteClosure(E, D ∪ L_0, j)`、`L_0 = ∅` 匹配 `E = ∅` 对照组反事实分离（`∃ j, WriteClosure E D j ∧ ¬ D j`）、以及构造性逆方向 `(∀ t, x_j(t) ≤ C_j) ↔ Nonempty (AirGapCut E S j)`（需采用 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/Quantitative/ProjectedReport.lean#L63-L73) 的 `shielded i := i = anchor ∨ WriteReach G i anchor` 零公理构造）均未收入纯语料。
 
 #### 族 5：`voluntaryRepairPreservesCapability`（下半部 §3.2）
 1. **预警救主线、`AG EF` 开放未来与锚定耦合保底线** — **`(a)` 特殊模型先行覆盖**：
@@ -100,7 +100,7 @@
 
 ### 2.1 草案一：耦合通道导出 `ObsNext` + $H_b^{\mathrm{due}}$ + $W_R$ 持久兼容（对应 Half I §2.1 & §2.4）
 
-此处严格仿照 [`Dao.Core.Handoff.observed`](../../../formal/Dao/Core/Handoff.lean#L30-L40)，**禁止**将 `CommonEn` 与 `ObsNext` 设为两个彼此无关的黑箱参数（否则取 `CommonEn := True`、`ObsNext := False` 会令 `K_Z` 空真），而是统一由底层物理跃迁 `step : S → A → S → Prop` 与观测报告 `report : S → A → S → Obs` **导出**，同时把不可重置截止期 `H_b^due` 与时钟单调有效律显式写入边界：
+此处严格仿照 [`Dao.Core.Handoff.observed`](../../../formal/Dao/Core/Kernel/Handoff.lean#L30-L40)，**禁止**将 `CommonEn` 与 `ObsNext` 设为两个彼此无关的黑箱参数（否则取 `CommonEn := True`、`ObsNext := False` 会令 `K_Z` 空真），而是统一由底层物理跃迁 `step : S → A → S → Prop` 与观测报告 `report : S → A → S → Obs` **导出**，同时把不可重置截止期 `H_b^due` 与时钟单调有效律显式写入边界：
 
 ```lisp
 ; --- 1. 非空物理信息单元 Range S（对应 Dao.Core.Handoff.Range）---
@@ -275,7 +275,7 @@
 ```
 **要点核对**：
 - 明确带入**匹配无边对照组 `xNoEdge`**：两者共用同一直接压力 `D`、同一容量阈值 `C`、同一初始状态 `hInitEq`（`x i 0 = xNoEdge i 0`）且同在完全未锁初态 `L_0 = ∅`（`hUnlocked`），仅将传播边置空 `(函 ([_ _]) 空)`，从而证出通道 $j$ 上“反馈诱导的额外捕获”**当且仅当** `WriteClosure E D j ∧ ¬ D j`；存在真漩涡即见证 `∃ j, WriteClosure E D j ∧ ¬ D j`（免疫 `DE-05`）。一般含初始锁定集合 `L_0 ≠ ∅` 时的 `WriteClosure E (D ∪ L_0)` 刻画仍作为常规情形保留，此处特化 `L_0 = ∅` 专门用于建立与无边对照组的匹配分离。
-- 对 `AirGapCut` 正向（`∀ t, x j t ≤ C j → Nonempty (AirGapCut E D j)`），按 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/ProjectedReport.lean#L63-L73) 取 `shielded i := ((@ 同 (升 u)) J i j) ∨ WriteReach J E i j`，零经典公理即可构造完成。
+- 对 `AirGapCut` 正向（`∀ t, x j t ≤ C j → Nonempty (AirGapCut E D j)`），按 [`ProjectedReport.lean`](../../../formal/Dao/Alignment/Quantitative/ProjectedReport.lean#L63-L73) 取 `shielded i := ((@ 同 (升 u)) J i j) ∨ WriteReach J E i j`，零经典公理即可构造完成。
 
 ### 2.3 草案三：无循环、显式停机与阈值策略构造 `uniformStoppingIff`（对应 Half II §3.3）
 
@@ -399,7 +399,7 @@
 
 #### 轨 B（`stable_list.json` `native_counterpart` 诚实界定：为什么 `ParamIndep.notEntails` 不能直接强塞进 `WenBridges.Guard.runC`）
 - **不膨胀 `NativeCorpus.lean` 的现有资产**：`WenCone.param_indep_not_entails`（[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L4078)）与 `WenCone.monitor_plant_early_saves_vs_blind_collapse`（[`03_c3_compression_and_iso.wenz`](../../../wen/wen-native/03_c3_compression_and_iso.wenz#L3022)）**均已在当前 `NativeCorpus.lean` 中**。
-- **在现行桥检查器 [`Common.lean`](../../../wen/bridges/Common.lean#L880) 下的诚实结论**：[`Dao.Core.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Boundaries.lean#L174) 签名为 `ParamIndep law → (∀ d v, law d v → Target v) → ¬ Target v₀ → ¬ law d v`，而 `独不推义`（`01_c1_four_laws.wenz:4078`）给的是前提 `hHolds : law d v1`、结论 `(¬ ∀ x y, law x y → Target y) ∧ <两条独立 Bool 见证>`。依据 [`WenBridges.Guard.runC`](../../../wen/bridges/Common.lean#L880) 与 [`结论叶非空检查`](../../../wen/bridges/Common.lean#L989-L999)：
+- **在现行桥检查器 [`Common.lean`](../../../wen/bridges/Common.lean#L880) 下的诚实结论**：[`Dao.Core.Boundaries.ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L174) 签名为 `ParamIndep law → (∀ d v, law d v → Target v) → ¬ Target v₀ → ¬ law d v`，而 `独不推义`（`01_c1_four_laws.wenz:4078`）给的是前提 `hHolds : law d v1`、结论 `(¬ ∀ x y, law x y → Target y) ∧ <两条独立 Bool 见证>`。依据 [`WenBridges.Guard.runC`](../../../wen/bridges/Common.lean#L880) 与 [`结论叶非空检查`](../../../wen/bridges/Common.lean#L989-L999)：
   1. 每一条 Dao 前提都必须由 Wen 望远镜推出胶合定理 `∀ Wen telescope, DaoEntry (σ …)`——但 Wen 望远镜里**没有** `entails : ∀ d v, law d v → Target v`；
   2. 结论胶合的**每一个** Wen 结论叶都必须实际使用 Dao 结论——但 `独不推义` 中的两条独立 `Bool` 见证叶与 `¬ law d v` 无关。
 - 因此，`ParamIndep.notEntails` 在 [`stable_list.json`](../../../wen/bridges/stable_list.json#L38-L40) 中**保持 `native_counterpart` 才是诚实的**；若要打通其双向或从 `Dao` 证明到 `Wen` 形式，应放到允许独立构造辅助 Bool 见证且不受 `runC` 逐叶/全前提合约限制的 `wen/proofs/`（与轨 A 并行，零膨胀、不碰 `bridges_ledger.json`），除非未来额外在 `.wenz` 中新增一条严格匹配 `ParamIndep.notEntails` 签名的纯律再行重建 `NativeCorpus.lean`。
@@ -421,7 +421,7 @@
 1. **三类闭包的数学结构角色与表示边界不同（与 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L67) 警告一致）**（并非声称形式上互相不可编码，而是各自的归纳/代数约束与不变式不同，不应强行并作单一闭包原语）：
    - **认知纤维（`核同` / `焦蕴` / `HistAgree`）** 是由观测映射诱导的**对称**等价关系，而多主体去中心化兼容中的 **`Rect_q` 是关系上的矩形闭包算子**（并非对称等价关系）；
    - **因果写拓扑（`WriteGraph` / `WriteClosure` / `AirGapCut`）** 是**有向**因果传写结构，其绝缘切 `AirGapCut` 保护的是下游锚点不被上游政策写触及（向后封闭），若强行压平为无向对称纤维就会丢失上下游因果角色；
-   - **规范参数独立性与不可逆时钟**：[`Boundaries.ParamIndep`](../../../formal/Dao/Core/Boundaries.lean#L151-L156) 在形式上确可写成关于第一坐标的模态闭包（已由 `参无关即闭|param_indep_iff_closed` 桥接），但**选择哪个 `Target` / `ℓ(w)` / `DueFloor` 作为硬底线**属于规范抉择（`独 ⊭`），且 `H_b^due` 的严格前进时钟 `clock s < clock t` 与未履行不延期的截止期 `deadline b t ≤ deadline b s` 属于**不可逆时序约束**，不能还原为静态纤维闭合。
+   - **规范参数独立性与不可逆时钟**：[`Boundaries.ParamIndep`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L151-L156) 在形式上确可写成关于第一坐标的模态闭包（已由 `参无关即闭|param_indep_iff_closed` 桥接），但**选择哪个 `Target` / `ℓ(w)` / `DueFloor` 作为硬底线**属于规范抉择（`独 ⊭`），且 `H_b^due` 的严格前进时钟 `clock s < clock t` 与未履行不延期的截止期 `deadline b t ≤ deadline b s` 属于**不可逆时序约束**，不能还原为静态纤维闭合。
 2. **`.wen4` 古典散文表层与 `.wenz` 内核层之间的表示落差**：
    - [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 显示 `.wen4` 当前 **148/256（57.8%）落入 `RelationalSkeleton` 恒真骨架、24/256 走模板替换**；依赖配置（`Profile A`）、高阶 `Gfp`（`W_R`）与归纳簇（`WriteReach`）目前只有 `.wenz` 内核语料能无损承载，`.wen4` 自动展开器尚未打通。
 3. **“证理（`理`）”与“立运执行（`动` / `立运曰`）”之间的工程保真落差**：

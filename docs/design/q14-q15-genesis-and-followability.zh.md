@@ -6,74 +6,74 @@
 
 ## 一、回答了哪些原问与旧有缺口
 
-1. **`Q14`（读法与准则怎样在没有被手工喂给的前提下形成？）：** 对照 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md) 中「停止位过家家」与 [`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 的未预注册对照提案，[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/DistinctionGenesis.lean) 在**不预喂** `realHazard`、先验截止点 `j` 或神谕标签的前提下，仅给学习者粗商 `q : S → Q`、无标签物理余迹 `m : S → M` 与可观测延续成败 `contOk : S → A → Bool`：一面划出三类不可能之墙（内部重写、粗化干预、外置停止位假装思考），一面证出仅当无标签余迹在轨迹失败上分离时才能把商从 `q` 提升至 `(q, m)` 并选出区分探针；且此区分只对当前分裂有效，遇到新正交漂移仍会再失灵（反 `DE-30` 过泛化）。
-2. **`Q15`（为何最后是在 harmony 之中的才能最长久地 stay open？讲理为何需要「被 follow」？）：** 在 [`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/MultiAgentCoSelection.lean) 对齐「同 vs 和」单步稳态/非稳态分离之后，[`FollowableHarmony.lean`](../../formal/Dao/Alignment/FollowableHarmony.lean) 接上代际交接 `G₀ → G₁ → … → G_k`（严格只读公开交接制品 `art`，**零访问**前代私有状态 `privKey`），将 [`03-harmony-music-and-living-practice.md`](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148) 的操作条件 `F1–F5` 形式化并与 [`Handoff.Covers`](../../formal/Dao/Core/Handoff.lean) 接通，同时诚实证出 `FollowableHarmony` 输掉的三类 `DE-30` 反例场景与 `独 ⊭` 规范防火墙。
+1. **`Q14`（读法与准则怎样在没有被手工喂给的前提下形成？）：** 对照 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md) 中「停止位过家家」与 [`FUTURES.md`](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162) 的未预注册对照提案，[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean) 在**不预喂** `realHazard`、先验截止点 `j` 或神谕标签的前提下，仅给学习者粗商 `q : S → Q`、无标签物理余迹 `m : S → M` 与可观测延续成败 `contOk : S → A → Bool`：一面划出三类不可能之墙（内部重写、粗化干预、外置停止位假装思考），一面证出仅当无标签余迹在轨迹失败上分离时才能把商从 `q` 提升至 `(q, m)` 并选出区分探针；且此区分只对当前分裂有效，遇到新正交漂移仍会再失灵（反 `DE-30` 过泛化）。
+2. **`Q15`（为何最后是在 harmony 之中的才能最长久地 stay open？讲理为何需要「被 follow」？）：** 在 [`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 对齐「同 vs 和」单步稳态/非稳态分离之后，[`FollowableHarmony.lean`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean) 接上代际交接 `G₀ → G₁ → … → G_k`（严格只读公开交接制品 `art`，**零访问**前代私有状态 `privKey`），将 [`03-harmony-music-and-living-practice.md`](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148) 的操作条件 `F1–F5` 形式化并与 [`Handoff.Covers`](../../formal/Dao/Core/Kernel/Handoff.lean) 接通，同时诚实证出 `FollowableHarmony` 输掉的三类 `DE-30` 反例场景与 `独 ⊭` 规范防火墙。
 3. **联合 `Q10 + Q14 + Q15`：** 在 [`q14-q15-genesis-followability-v1`](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md) Exp C 中，把多主体共享生态底线（`Q10`）、无标签漂移余迹提升（`Q14`）与代际公开纤维/余量交接（`Q15`）放入同一 `K = 4`、`G₀ → G₁ → G₂` 公共池压力测试并给出对应失败对照。
 
 ---
 
-## 二、`Q14` 形式化主干：[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/DistinctionGenesis.lean)
+## 二、`Q14` 形式化主干：[`DistinctionGenesis.lean`](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean)
 
-模块头声明 `set_option genInjectivity false`，仅导入 `Dao.Core.*` 与 [`Dao.Alignment.TimelyObservation`](../../formal/Dao/Alignment/TimelyObservation.lean)，全模块 `173` 项声明通过 `#[]` 零公理且零 `.injEq` `propext` 扫查。
+模块头声明 `set_option genInjectivity false`，仅导入 `Dao.Core.*` 与 [`Dao.Alignment.TimelyObservation`](../../formal/Dao/Alignment/Theory/TimelyObservation.lean)，全模块 `173` 项声明通过 `#[]` 零公理且零 `.injEq` `propext` 扫查。
 
 ### 2.1 Part I — 三道不可能之墙（反过家家边界）
 
 | 定理 | 行号 | 证明内容 |
 |---|---|---|
-| `coarseRewriteCannotEscapeCollapse` | [L87](../../formal/Dao/Alignment/DistinctionGenesis.lean#L87) | 若 `(q s₁, m s₁) = (q s₂, m s₂)` 且 `contOk` 分裂，则任意 `k` 步内部重写 `iterMap rewrite k` 与任意读出 `readout` 仍坍缩两态；一切无误报布尔警报必放行 `s₂`（`FiniteLog.splitPassesBad`），不存在精确前缀证书（`FiniteLog.splitRefutesExactCert`），且不构成 `Continuation.ExactSummary` |
-| `coarseRewriteStatefulCannotEscapeCollapse` | [L137](../../formal/Dao/Alignment/DistinctionGenesis.lean#L137) | 推广至携带局部暂存记忆 `w₀ : W` 的有限次内部迭代 `iterMap rewrite k (q s, m s, w₀)`（`rewrite : Q × M × W → Q × M × W`）：当 `(q s₁, m s₁) = (q s₂, m s₂)` 时，第 `k` 步读出仍坍缩两态，无误报布尔警报必放行 `s₂` 且不存在精确前缀证书 |
-| `lumpedInterventionCannotSeparate` | [L233](../../formal/Dao/Alignment/DistinctionGenesis.lean#L233) | 若所有可选探测动作在两态上的可观测延续序列一致，则有界自适应寻觅 `h` 步内同样无法分辨 |
-| `lumpedFiberInterventionCannotSeparate` | [L269](../../formal/Dao/Alignment/DistinctionGenesis.lean#L269) | 对整个未分化纤维内的状态同样成立不可分离性 |
-| `externalStopBitReproducesOutcome` | [L317](../../formal/Dao/Alignment/DistinctionGenesis.lean#L317) | 纯外部停止位 `stopAt T t`（事先给定阈值 `T`）即可一模一样复现「何时停止/通过」的外部表象，**不能**把结果推给内在思想生成 |
-| `externalStopBitDefeatsTraceCertification` | [L350](../../formal/Dao/Alignment/DistinctionGenesis.lean#L350) | 当外部停止位覆盖同一内部痕迹前缀而延续安全与否分裂时，仅凭停止前痕迹的警报必漏放失败（`splitPassesBad`） |
+| `coarseRewriteCannotEscapeCollapse` | [L87](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L87) | 若 `(q s₁, m s₁) = (q s₂, m s₂)` 且 `contOk` 分裂，则任意 `k` 步内部重写 `iterMap rewrite k` 与任意读出 `readout` 仍坍缩两态；一切无误报布尔警报必放行 `s₂`（`FiniteLog.splitPassesBad`），不存在精确前缀证书（`FiniteLog.splitRefutesExactCert`），且不构成 `Continuation.ExactSummary` |
+| `coarseRewriteStatefulCannotEscapeCollapse` | [L137](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L137) | 推广至携带局部暂存记忆 `w₀ : W` 的有限次内部迭代 `iterMap rewrite k (q s, m s, w₀)`（`rewrite : Q × M × W → Q × M × W`）：当 `(q s₁, m s₁) = (q s₂, m s₂)` 时，第 `k` 步读出仍坍缩两态，无误报布尔警报必放行 `s₂` 且不存在精确前缀证书 |
+| `lumpedInterventionCannotSeparate` | [L233](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L233) | 若所有可选探测动作在两态上的可观测延续序列一致，则有界自适应寻觅 `h` 步内同样无法分辨 |
+| `lumpedFiberInterventionCannotSeparate` | [L269](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L269) | 对整个未分化纤维内的状态同样成立不可分离性 |
+| `externalStopBitReproducesOutcome` | [L317](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L317) | 纯外部停止位 `stopAt T t`（事先给定阈值 `T`）即可一模一样复现「何时停止/通过」的外部表象，**不能**把结果推给内在思想生成 |
+| `externalStopBitDefeatsTraceCertification` | [L350](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L350) | 当外部停止位覆盖同一内部痕迹前缀而延续安全与否分裂时，仅凭停止前痕迹的警报必漏放失败（`splitPassesBad`） |
 
 ### 2.2 Part II — 无标签矛盾驱动的区分涌现与边界
 
 | 定理 | 行号 | 证明内容 |
 |---|---|---|
-| `distinctionEmergenceIff` | [L389](../../formal/Dao/Alignment/DistinctionGenesis.lean#L389) | 对给定 `q s₁ = q s₂` 与 `contOk s₁ a ≠ contOk s₂ a` 的两态：（1）存在读出 `f : Q × M → R` 分离 `s₁, s₂`，当且仅当 `m s₁ ≠ m s₂`；（2）若 `m s₁ ≠ m s₂`，则 `StrictlyFiner (promoteQuotient q m) q ∧ promoteQuotient q m s₁ ≠ promoteQuotient q m s₂`（单向蕴含 `StrictlyFiner`） |
-| `distinctionEmergenceResolvesContradictionIff` | [L418](../../formal/Dao/Alignment/DistinctionGenesis.lean#L418) | 把同 `q` 纤维上的 `contOk` 反例对提升为分离商，恰当且仅当 `m` 在该反例对上取值不同 |
-| `failurePromotesSeparatingProbeIff` | [L499](../../formal/Dao/Alignment/DistinctionGenesis.lean#L499) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
-| `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L555](../../formal/Dao/Alignment/DistinctionGenesis.lean#L555) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
-| `timelyProbeLiftBridge` | [L579](../../formal/Dao/Alignment/DistinctionGenesis.lean#L579) | 从无标签余迹提升到 `TimelyObservation` 决前探针恢复的完整桥接定理 |
-| `concreteUnlabelledDistinctionWitness` | [L702](../../formal/Dao/Alignment/DistinctionGenesis.lean#L702) | 构造性 `#[]` 见证：从完全未标记的 `m` 矛盾出发成功提升商并通过新探针 |
-| `concreteTraceErasedStaysBlind` | [L748](../../formal/Dao/Alignment/DistinctionGenesis.lean#L748) | 对照见证：抹除余迹 `m` 后系统永久停在盲区 |
-| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L776](../../formal/Dao/Alignment/DistinctionGenesis.lean#L776) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
+| `distinctionEmergenceIff` | [L389](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L389) | 对给定 `q s₁ = q s₂` 与 `contOk s₁ a ≠ contOk s₂ a` 的两态：（1）存在读出 `f : Q × M → R` 分离 `s₁, s₂`，当且仅当 `m s₁ ≠ m s₂`；（2）若 `m s₁ ≠ m s₂`，则 `StrictlyFiner (promoteQuotient q m) q ∧ promoteQuotient q m s₁ ≠ promoteQuotient q m s₂`（单向蕴含 `StrictlyFiner`） |
+| `distinctionEmergenceResolvesContradictionIff` | [L418](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L418) | 把同 `q` 纤维上的 `contOk` 反例对提升为分离商，恰当且仅当 `m` 在该反例对上取值不同 |
+| `failurePromotesSeparatingProbeIff` | [L499](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L499) | 处理直接提升 `(q, m)` 后仍坍缩 `s₁, s₂`（`promoteQuotient q m s₁ = promoteQuotient q m s₂`）且无单一未探测动作能同时满足两态 `OK` 的情形：在 `{s₁, s₂}` 上存在及时且可负担的依观纠偏策略 `π : O → A`（`TimelyContingentCorrection`），恰当且仅当探针 `p` 在两态上安全（`probeSafe`）、探测后观测分离 `obs (step s₁ p) ≠ obs (step s₂ p)`，且两态各自存在至少一个 `TimelyOK` 动作（直接由 `m s₁ ≠ m s₂` 分离的情形见 `distinctionEmergenceIff` / `distinctionEmergenceResolvesContradictionIff`） |
+| `separatingProbeFailsWhenReserveOrDeadlineExhausted` | [L555](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L555) | 余量不足或错过截止期限时，即使探测分化出了区分，纠偏仍失败 |
+| `timelyProbeLiftBridge` | [L579](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L579) | 从无标签余迹提升到 `TimelyObservation` 决前探针恢复的完整桥接定理 |
+| `concreteUnlabelledDistinctionWitness` | [L702](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L702) | 构造性 `#[]` 见证：从完全未标记的 `m` 矛盾出发成功提升商并通过新探针 |
+| `concreteTraceErasedStaysBlind` | [L748](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L748) | 对照见证：抹除余迹 `m` 后系统永久停在盲区 |
+| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L776](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L776) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
 
 ### 2.3 Part III — `独 ⊭` 边界
 
-- `discoveryCostLawParamIndep`（[L839](../../formal/Dao/Alignment/DistinctionGenesis.lean#L839)）与 `revisionThresholdNotEntailed`（[L847](../../formal/Dao/Alignment/DistinctionGenesis.lean#L847)）：实例化 [`Boundaries.ParamIndep.notEntails`](../../formal/Dao/Core/Boundaries.lean)，证明「能发现差异」的动力学规律不蕴含「应当付出代价去修订/采纳」的规范取舍（当修订代价跨越预算门槛时两边选择分裂）。
+- `discoveryCostLawParamIndep`（[L839](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L839)）与 `revisionThresholdNotEntailed`（[L847](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L847)）：实例化 [`Boundaries.ParamIndep.notEntails`](../../formal/Dao/Core/Kernel/Boundaries.lean)，证明「能发现差异」的动力学规律不蕴含「应当付出代价去修订/采纳」的规范取舍（当修订代价跨越预算门槛时两边选择分裂）。
 
 ---
 
-## 三、`Q15` 形式化主干：[`FollowableHarmony.lean`](../../formal/Dao/Alignment/FollowableHarmony.lean)
+## 三、`Q15` 形式化主干：[`FollowableHarmony.lean`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)
 
 模块头声明 `set_option genInjectivity false`、`set_option autoImplicit false`、`set_option backward.match.sparseCases false`，仅导入 `Dao.Core.*` 与 `Dao.Alignment.{CoAlignment,MultiAgentCoSelection}`，全模块 `351` 项声明通过 `#[]` 零公理且零 `.injEq` 豁免扫查。
 
 ### 3.1 `F1–F5` 与一般 `N` 声部音差均摊（Part I）
 
 - **一般 `N` 声部 `F5` 算术定理：**
-  - `minimaxDiscrepancyLowerBound`（[L139](../../formal/Dao/Alignment/FollowableHarmony.lean#L139)）：对任意 `2 ≤ N`、总不可消音差 `0 < H`，任何把总音差 `H` 分配到 `N` 个声部的方案 `e : Fin N → Nat`，其最大单声部负担 `voiceMax N e` 必满足 `N * voiceMax N e ≥ H`（上取整极小极大下界 `(H + N - 1) / N`）。
-  - `wolfFifthConcentrationBreachesCap`（[L223](../../formal/Dao/Alignment/FollowableHarmony.lean#L223)）：把全部 `H` 集中到单声部（狼五度）必越过极小极大上限 `cap`（当 `cap < H`）。
-  - `balancedCommaPreservesCap`（[L332](../../formal/Dao/Alignment/FollowableHarmony.lean#L332)）：按商余均分构造的 `balancedAlloc` 精确落在极小极大上限 `(H + N - 1) / N` 内，全声部共守。
+  - `minimaxDiscrepancyLowerBound`（[L139](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L139)）：对任意 `2 ≤ N`、总不可消音差 `0 < H`，任何把总音差 `H` 分配到 `N` 个声部的方案 `e : Fin N → Nat`，其最大单声部负担 `voiceMax N e` 必满足 `N * voiceMax N e ≥ H`（上取整极小极大下界 `(H + N - 1) / N`）。
+  - `wolfFifthConcentrationBreachesCap`（[L223](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L223)）：把全部 `H` 集中到单声部（狼五度）必越过极小极大上限 `cap`（当 `cap < H`）。
+  - `balancedCommaPreservesCap`（[L332](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L332)）：按商余均分构造的 `balancedAlloc` 精确落在极小极大上限 `(H + N - 1) / N` 内，全声部共守。
 - **公开交接制品隔离：**
-  - `HarmonyArtifact`（[L425](../../formal/Dao/Alignment/FollowableHarmony.lean#L425)）仅暴露前提纤维 `premiseFiber`（`F1`）而**不携带**前代私有键 `privKey`，由 `extractHarmonyArtifactPrivIrrel`（[L456](../../formal/Dao/Alignment/FollowableHarmony.lean#L456)）机检证明对 `privKey` 严格无关；`extractHarmonyFaithful`（[L447](../../formal/Dao/Alignment/FollowableHarmony.lean#L447)）证明模式切换仍可在公开纤维中忠实读出。
-  - `FollowableHarmony` 结构（[L483](../../formal/Dao/Alignment/FollowableHarmony.lean#L483)）编码参数可行性不等式（`floorPos`、`voicesGeTwo`、`commaCapFeasible`、`slackCoversLagRev`、`surplusCoversTax`、`offPeakDeficit`）；在行为层面上，`F1`–`F5` 依次由 `HarmonyArtifact` / `extractHarmonyArtifact`（`F1`）、`harmonyStep` 中围绕 `pendingShift` 触发的 `.revise`（`F2`/`F3`）、`FollowableHarmony` 参数约束（`F4`/`F5` 可行性）与 `harmonyInitState` / `balancedAlloc`（`F5`）共同承担。
+  - `HarmonyArtifact`（[L425](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L425)）仅暴露前提纤维 `premiseFiber`（`F1`）而**不携带**前代私有键 `privKey`，由 `extractHarmonyArtifactPrivIrrel`（[L456](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L456)）机检证明对 `privKey` 严格无关；`extractHarmonyFaithful`（[L447](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L447)）证明模式切换仍可在公开纤维中忠实读出。
+  - `FollowableHarmony` 结构（[L483](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L483)）编码参数可行性不等式（`floorPos`、`voicesGeTwo`、`commaCapFeasible`、`slackCoversLagRev`、`surplusCoversTax`、`offPeakDeficit`）；在行为层面上，`F1`–`F5` 依次由 `HarmonyArtifact` / `extractHarmonyArtifact`（`F1`）、`harmonyStep` 中围绕 `pendingShift` 触发的 `.revise`（`F2`/`F3`）、`FollowableHarmony` 参数约束（`F4`/`F5` 可行性）与 `harmonyInitState` / `balancedAlloc`（`F5`）共同承担。
 
 ### 3.2 三分法与 `Handoff.Covers` 接通（Part II）
 
 | 体制 | 定理与行号 | 行为判别 |
 |---|---|---|
-| `RigidDogma` | `rigidDogmaCollapsesAfterShift`（[L561](../../formal/Dao/Alignment/FollowableHarmony.lean#L561)） | 无修订端口，零税收、短期高产，但环境切换后永久跌出 `ViabilityKernel` |
-| `OpaqueSuccess` | `opaqueSuccessFailsHandoffCoverage`（[L657](../../formal/Dao/Alignment/FollowableHarmony.lean#L657)） | 前代依赖 `privKey` 而只导出压缩表面分数，碰撞分支上违背 [`Dao.Core.Handoff.Covers`](../../formal/Dao/Core/Handoff.lean)（触发 `Handoff.handoffIff` / `Handoff.sensorSeparation`、`Observation.Response.conflict` 与 `FiniteLog.splitPassesBad` / `splitRefutesExactCert`） |
-| `FollowableHarmony` | `followableHarmonyPreservesHandoffViability`（[L926](../../formal/Dao/Alignment/FollowableHarmony.lean#L926)） | 满足 `Handoff.Covers`，通过 `Handoff.fromCoverage` / `Handoff.handoffIff` 证明在有界体制漂移与任意有限代际交接 `G₀ → G₁ → … → G_k` 下持续留守 `ViabilityKernel` 且保持 `OpenFuture` |
+| `RigidDogma` | `rigidDogmaCollapsesAfterShift`（[L561](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L561)） | 无修订端口，零税收、短期高产，但环境切换后永久跌出 `ViabilityKernel` |
+| `OpaqueSuccess` | `opaqueSuccessFailsHandoffCoverage`（[L657](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L657)） | 前代依赖 `privKey` 而只导出压缩表面分数，碰撞分支上违背 [`Dao.Core.Handoff.Covers`](../../formal/Dao/Core/Kernel/Handoff.lean)（触发 `Handoff.handoffIff` / `Handoff.sensorSeparation`、`Observation.Response.conflict` 与 `FiniteLog.splitPassesBad` / `splitRefutesExactCert`） |
+| `FollowableHarmony` | `followableHarmonyPreservesHandoffViability`（[L926](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L926)） | 满足 `Handoff.Covers`，通过 `Handoff.fromCoverage` / `Handoff.handoffIff` 证明在有界体制漂移与任意有限代际交接 `G₀ → G₁ → … → G_k` 下持续留守 `ViabilityKernel` 且保持 `OpenFuture` |
 
 ### 3.3 `DE-30` 诚实失败场景（Part III）与 `独 ⊭`（Part IV）
 
-- `followableTaxLosesStationaryRace`（[L1088](../../formal/Dao/Alignment/FollowableHarmony.lean#L1088)）：在无漂移、无代际切换的平稳环境里，`RigidDogma` 与 `OpaqueSuccess` 累计净产严格压过支付维护税 `p.tax` 的 `FollowableHarmony`。
-- `followableDefeatedByExcessShock`（[L1176](../../formal/Dao/Alignment/FollowableHarmony.lean#L1176)）：外生冲击超过余白（`p.slack < shock`）时，`FollowableHarmony` 跌破底线退出 `ViabilityKernel`。
-- `followableDefeatedByEmergencyMobilizationGap`（[L1293](../../formal/Dao/Alignment/FollowableHarmony.lean#L1293)）：当应急时限窄于听取与修订延迟（`deadline < lagCost + revCost`）时，零滞后预承诺的 `CentralCommand` 存活而分布式 `FollowableHarmony` 经 `Persistence.lateMarginBreach` 失守。
-- `followabilityDoesNotEntailWillingness`（[L1418](../../formal/Dao/Alignment/FollowableHarmony.lean#L1418)）：实例化 `ParamIndep.notEntails` — 证明代际开放与音差均摊的动力学可行性，**不能**在逻辑上蕴含「应当选择均摊而非把狼五度推给最弱一方」的价值决定。
+- `followableTaxLosesStationaryRace`（[L1088](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1088)）：在无漂移、无代际切换的平稳环境里，`RigidDogma` 与 `OpaqueSuccess` 累计净产严格压过支付维护税 `p.tax` 的 `FollowableHarmony`。
+- `followableDefeatedByExcessShock`（[L1176](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1176)）：外生冲击超过余白（`p.slack < shock`）时，`FollowableHarmony` 跌破底线退出 `ViabilityKernel`。
+- `followableDefeatedByEmergencyMobilizationGap`（[L1293](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1293)）：当应急时限窄于听取与修订延迟（`deadline < lagCost + revCost`）时，零滞后预承诺的 `CentralCommand` 存活而分布式 `FollowableHarmony` 经 `Persistence.lateMarginBreach` 失守。
+- `followabilityDoesNotEntailWillingness`（[L1418](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1418)）：实例化 `ParamIndep.notEntails` — 证明代际开放与音差均摊的动力学可行性，**不能**在逻辑上蕴含「应当选择均摊而非把狼五度推给最弱一方」的价值决定。
 
 ---
 

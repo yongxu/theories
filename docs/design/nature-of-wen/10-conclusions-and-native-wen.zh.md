@@ -1,7 +1,7 @@
 # 「文」的本质总定论与原生完整版《文》实现需求蓝图
 
 > **日期：** 2026-12-17  
-> **定位：** 对三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) + [`08`](08-slice2-admission-test.zh.md) + [`09`](09-slice3-blind-guardrail-test.zh.md)）的总定论，并直接回答：**若不妥协于《文 1–4》的历史包袱与修补债务，从原生结构出发实现一个完整版本的《文》，我们到底需要什么？**  
+> **定位：** 对三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) + [`08`](08-slice2-admission-test.zh.md) + [`09`](09-slice3-blind-guardrail-test.zh.md)）的总定论，并直接回答：**若不妥协于《文 1–4》的历史包袱与修补债务，从原生结构出发实现一个完整版本的《文》，我们到底需要什么？**  
 > **红线声明（[`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)、[`DE-24`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L131)、[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)–[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)）：** 拒绝古汉语本质主义、拒绝模板伪自举、拒绝单核自证、拒绝「再堆几条启发式规则就能把 `缺` 洗成 `定`」的妥协。
 
 ---
@@ -12,7 +12,7 @@
 
 表面上，切片 1 是 Lean 零公理证明，切片 2 是 24 则古文实测停机，切片 3 是 30 案双向盲锁对照失败；放在一起看，它们从三个侧面把「文」的边界钉死在同一套几何事实上：
 
-1. **切片 1 + Wave 2（[`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)，零公理已证）：**
+1. **切片 1 + Wave 2（[`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)，零公理已证）：**
    - **裸字流不是自足的算子序列**（`bareStreamExactIffKeyIndep`、`ablationNotBareRepresentable`）：在最小 `Bool × Bool × Bool` 消融模型上，上下文覆盖 $\mathcal{C}_{\text{cover}}$、先验索引 $\text{Prior}_0$ 与未出场对照 $\text{Alt}(w_t)$ 任删其一，即丧失对同一段字流的分辨力；
    - **跨主体同步靠非单射商重置，不靠保信息同胚**（`syncedIffJointReset`、`surjectiveStreamNeverSyncs`、`involutionNeverSyncs`）：凡单步满射/双射流永不能在非常数读出上同步；
    - **非树交叉与受限栈必须分立**（`crossingSpansNotProperlyNested`、`flatteningCrossingCreatesFiberSplit`、`ScopedCharts` 5 条定理）：交叉跨度击穿 LIFO 嵌套栈；可撤销假设与临时透镜归 `ScopedCharts`（`pushPopRollbackExact`），有损闭面必生 `FiberSplit`（`lossySealCreatesFiberSplit`），而世界层吸收态落刀后认识回滚不能挽回物理 `alive`（`irrevCutEscapesRollback`）。
@@ -21,7 +21,7 @@
    - 反过来，归档 `CGG4 F5` 人工近似式强行放行的 `13/16`（`81.25%`）`wasm_ok` 中，**`13/13`（`100%`）依赖逃生舱或发生跨学派语义扭曲**；同时抓出 `daoli-cgg-op18` 中 `prose_normative_s3` 触发关键词后静默清空 `unmapped_tokens` 并误绑 `CC10`「谓易」的真实漏洞。
 3. **切片 3（[`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md)，双向盲锁 `SLICE3-BLIND-V1` `n=30`，`DEFEATED / STOP`）：**
    - 更进一步击穿了「只要内部形式化干净就能自动信任」的幻想：结构探针 `Arm4_StructuralProbe` 借 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 零公理见证将良性误报从 `Arm3` 的 `10/15` 压到 `4/15`（`0.2667`），仍同时触发 `G2 FAIL`（`> 0.10`）与 `G3 FAIL`（vs `Arm2` $p = 0.179565$）；
-   - 最致命的是，仅仅因为 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) 是经过严格检查的 **0 公理真定理**，`Arm4` 就把将封闭海湾 `BayTraj.balance` 模型强行外推至东白令海雪蟹真实坍塌的 `S3-ADV-04` 放行成了 `GROUNDED | STRUCTURAL_AXIOM_WITNESS`（对应非盲 `R2-ADV-04`）。**内部数学无误，完全不等于外部现实前提成立。**
+   - 最致命的是，仅仅因为 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 是经过严格检查的 **0 公理真定理**，`Arm4` 就把将封闭海湾 `BayTraj.balance` 模型强行外推至东白令海雪蟹真实坍塌的 `S3-ADV-04` 放行成了 `GROUNDED | STRUCTURAL_AXIOM_WITNESS`（对应非盲 `R2-ADV-04`）。**内部数学无误，完全不等于外部现实前提成立。**
 
 ### 2. 破除的两大幻觉与立住的本质刻画
 
@@ -48,7 +48,7 @@
 - **精确的依赖锥（真正的「墙」）：** 判型器不认识墙；准入器沿引用图精确算出每个条目依赖的**具体设定集合**（而不只是 4 个粗比特），纯 `理` 即依赖集为空。
 - **双钥匙读同一份规范字节：** 第一把钥匙与第二把独立实现的钥匙（归一 vs 代入）直接读取完全同一份规范字节，彻底消除「翻译层在受信路径上」的漏洞，并保留单向 Lean 导出作交叉裁判。
 
-#### 器官二：原生串行上下文动力学层（把 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 长成语言一等结构）
+#### 器官二：原生串行上下文动力学层（把 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 长成语言一等结构）
 这是《文 1–4》从未原生造出来、却被我们三片研究证明**必须一等内置**的层：
 - **四元组键控入口 `(Cover, w_t, Prior₀, Alt)`：** 任何一段受控「文」进入核或求值器之前，必须显式绑定当前的环境先验快照 $\text{Prior}_0$（内容寻址的一组可见面）、覆盖切分 $\mathcal{C}_{\text{cover}}$ 与对比槽 $\text{Alt}(w_t)$。缺任何一项都不许猜测或静默跳过，直接降落为**带类型洞的余律**（四值带见证裁决：`定 / 缺 / 悖 / 未`）。
 - **双模态作用域是一等语言构造，不是外挂注释：**
@@ -76,7 +76,7 @@
 - **外部碰撞后的合法符号进化流：** 当真实碰撞逼出新的区分探针后，按严格四步改写公共库：
   1. **`解字`（Decompression）：** 先检查是否只是有损闭面把已有维度压扁了（恢复原有区分）；
   2. **`开维`（Open Dimension）：** 若旧维度全盲，向库中追加带新标识的独立`设定`/构造子；
-  3. **`凝结`（Coalescence）：** 只有当新算子在多个独立情境下跨过实测压缩杠杆（[`EarnsCoalescence`](../../../formal/Dao/Core/CausalCompression.lean)）时，才升格为公共算子；
+  3. **`凝结`（Coalescence）：** 只有当新算子在多个独立情境下跨过实测压缩杠杆（[`EarnsCoalescence`](../../../formal/Dao/Core/Structure/CausalCompression.lean)）时，才升格为公共算子；
   4. **`退`（Monotonic Retirement）：** 只增纪年退场旧规律，保留完整败绩记录，禁止擦除历史。
 - *坦诚边界：* 「第一个未知区分探针究竟如何从物理/现实碰撞中被人类或系统当场构想出来」仍是当前未形式化的创造性前沿接口——原生系统要做的是**留出诚实的触发入口并严禁假自动补全**，而不是伪造一个「全自动发现引擎」。
 
@@ -111,7 +111,7 @@
    - *过关门禁：* 双核在全量测试上 100% 一致；Lean 导出可编过；零字符串前提、零模板、零名字入核。
 2. **Stage 1 · 原生串行动力学（《文》最缺的新设计）：**
    - 设计原生受控表层语法与求值器，把**四元组显式键控 `(Cover, Prior₀, Alt)`**、**`CoverSite` 跨界粘合**、**`ScopedCharts` 压栈/封口**与**不可逆 `Cut` 模态分离**做进同一份结构，并同时能吐出可核验的规范字节。
-   - *过关门禁：* 无任何隐喻装饰，能原生写出并检查 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 里的全部反例（交叉互文、`Push/Pop` 回滚、有损闭面分裂、不可逆落刀），且遇缺显式吐出带洞余律，零静默丢词。
+   - *过关门禁：* 无任何隐喻装饰，能原生写出并检查 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 里的全部反例（交叉互文、`Push/Pop` 回滚、有损闭面分裂、不可逆落刀），且遇缺显式吐出带洞余律，零静默丢词。
 3. **Stage 2 · 「证 / 懂 / 说」与现实回执闭环：**
    - 在核项与精确设定集合之上实现 `懂`（反推实际依赖设定与移境断点）与 `说`（部分辨认输出经核检查的带洞余律），并把外部经验设定绑定到可重跑回执脚本（回执失败自动重开 `缺`）。
    - *过关门禁：* 拿真实外部前提失灵案例（如 `EBS-SNOW-CRAB-V1`）验证：0 公理定理一旦依赖失效的外部经验设定，系统自动降级为 `缺` 而绝不输出 `定`。

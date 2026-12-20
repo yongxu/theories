@@ -2,7 +2,7 @@
 
 > **日期：** 2026-12-17  
 > **状态：** **Scheme B+ 工程收敛已落地（聚焦单测实跑通过；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING`，`PhiExport.lean` 内核增强余项诚实留账）**  
-> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean)  
+> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean)  
 > **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
 
 ---
@@ -22,7 +22,7 @@
    - 但与此同时，这 **`13` 类缺陷本身代表了真实的工程与形式化失效模式**（域逃逸 `actual_state ∉ D`、通用前提顶替 `actual_in_d`、无证 `discharge_eff`、隐式类型强转 `"false"` / `1 == True`、未知污名位 `16`、跨声明弃用变量、`let` 遮蔽、分支缺失依赖、高阶回调、`instImplicit` 合成黑箱、递归定义、结构体缺字段）。
 3. **收敛判断（Scheme B+）：**
    - **砍掉**：逐定理手写 `UseDecl` / `KernelObligsSpec` / `OpenSlot` / `dep_edges` 规格税（由 `878` 降为 **`0`**）。
-   - **保留并下沉**：用 `PhiExport.lean` 自动生成 SHA-256 校验的**零手写规格清单（Auto-Manifest）**，并将 `exp_b2` 验证有价值的 6 项通用运行期不变量直接吸收进 **`D-Ledger+`**，再与 [`SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean) 的 18 动作确定性状态机对齐接通。
+   - **保留并下沉**：用 `PhiExport.lean` 自动生成 SHA-256 校验的**零手写规格清单（Auto-Manifest）**，并将 `exp_b2` 验证有价值的 6 项通用运行期不变量直接吸收进 **`D-Ledger+`**，再与 [`SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean) 的 18 动作确定性状态机对齐接通。
 
 ---
 
@@ -46,7 +46,7 @@
 6. **兼容 [`mirror/cards.py`](../../../mirror/cards.py) 的审计卡渲染：** `DLedgerPlusVerdict.format_card()` 与 `format_ledger_plus_card()` 直接复用 [`mirror/cards.py`](../../../mirror/cards.py) 的 `CERTIFICATION_FIREWALL` 与 `NORMATIVE_FIREWALL`，输出冷静 6 行 `定·内核 / 境·域门 / 缺·阻断 / 探·治理 / 守界` 决策卡。
 
 ### 3. `SovereignGovernance` 运行期状态机守卫
-`SovereignGovernanceGuard` 与 `gov_step` 逐动作严格对应 [`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean) 的 18 个 `GovAction` 与 7 项 `#[]` 通用定理：
+`SovereignGovernanceGuard` 与 `gov_step` 逐动作严格对应 [`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean) 的 18 个 `GovAction` 与 7 项 `#[]` 通用定理：
 1. **`clockPumpingImmunity`：** 任意被拒绝动作（`fenceReject`、`confirmReject`、`invokeBrakeReject`、`migrateReject`、前置失败或非严格标量参数）写零字段，`clock' = clock`、`seq' = seq`；仅提交动作推进 `clock + 1, seq + 1`。
 2. **`lineageAuditMonotonicity`：** `lineage_ancestry`、`cleared_taints` 与 `audit_debts` 只增不减，永不被 `reconciliationCut` 或 `migrate` 抹除。
 3. **`reconciliationDeadlockSeparation`：** 区别账本现役依赖 `active_deps` 与单调谱系 `lineage_ancestry`；`reconciliationCut` 拒绝含 `taint_set ∪ cleared_taints` 污名的依赖，并在切换至干净新依赖 `new_use_id` 时将污名移入 `cleared_taints`、恢复 `v5_fence_enabled() == True`。
@@ -86,7 +86,7 @@
    - `python3 -B -m unittest mirror.tests.test_lean_obligations -v`：实测 **`11/11` 全通过**（`Ran 11 tests`），涵盖：
      - 真实 Lean 4.30.0-rc2 内核实跑：`Dao.Core.Arithmetic.addLeftCancel`（`--module`）与 `PosAlphaRename.lean` / `NegTypedLetShadow.lean`（`--file`）自动清单导出、SHA-256 存档加载与篡改拒收；
      - `exp_b2` 全部 **`13` 类缺陷**（`6` 项 `D-Ledger+` 域/污名/严格布尔/停机锚点缺陷 + `7` 项零手写规则内核结构缺陷）与双臂对等校验（伪造摘要、精确 `Fraction` 失配、非空/空 `slot_ref` 驳斥回执、`HandoffTable` 空像）；
-     - [`SovereignGovernance.lean`](../../../formal/Dao/Alignment/SovereignGovernance.lean) 全部 **`7` 项不变量**；
+     - [`SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean) 全部 **`7` 项不变量**；
      - `mirror/cards.py` 6 行审计卡兼容性；
      - AST 卫生检查：`bare_asserts=0`、`float_literals=0`、`semicolons=0`、`long_lines=()`（`mirror/lean_obligations.py` 与 `mirror/tests/test_lean_obligations.py` 均通过）。
    - *依仓库验证尺度，全量 `./lakew test`、`run_wen4_all.mjs` 及 `cutover_verify.py --with-lean/--with-cargo` 留待阶段末统一运行。*

@@ -3,7 +3,7 @@
 **副题：** 划清已证数学边界、实证挫败记录与三处不可化约的真开放缺口  
 **状态标识：** 本文是 Paper 5 桥梁综合专论（[`what-is-intelligence-and-why-neural-networks-work`](../what-is-intelligence-and-why-neural-networks-work/paper-zh.md)）的姊妹前沿篇；全篇严格分离 `[已证 / Proved (0-axiom)]`、`[已证 / Proved (Mathlib)]`、`[已测 / Empirical]`、`[论证 / Argument]`、`[条件 / 开放]` 与 `[立场 独 ⊭]`。
 
-> **核心主旨：** 一个理论有多真实，不取决于它能讲出多少圆融故事，而取决于它有多清楚自己**到底在哪里停住**。在前五篇工作打通了“复合动态—注意压缩—场象不动点—无常共化—神经网络架构起源”的主干之后，摆在智能科学面前的**三处硬骨头**并非微末细节，而是本质性的开放前沿：**（一）物理世界为何本身可压缩与可组合**；**（二）生物连续可塑性何以受限且第一人称感质不可从第三人称功能律导出**；**（三）真实非凸优化轨道、标度律指数、以及自然语言外化思维链（CoT）的忠实边界**。本文在 [`Dao.Core.AdaptiveHorizons`](../../../formal/Dao/Core/AdaptiveHorizons.lean) 对三者各自给出精确零公理分水岭后，原样暴露全部实证败绩，把真正尚未解决的部分光明磊落地留在 `[条件 / 开放]` 区。
+> **核心主旨：** 一个理论有多真实，不取决于它能讲出多少圆融故事，而取决于它有多清楚自己**到底在哪里停住**。在前五篇工作打通了“复合动态—注意压缩—场象不动点—无常共化—神经网络架构起源”的主干之后，摆在智能科学面前的**三处硬骨头**并非微末细节，而是本质性的开放前沿：**（一）物理世界为何本身可压缩与可组合**；**（二）生物连续可塑性何以受限且第一人称感质不可从第三人称功能律导出**；**（三）真实非凸优化轨道、标度律指数、以及自然语言外化思维链（CoT）的忠实边界**。本文在 [`Dao.Core.AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean) 对三者各自给出精确零公理分水岭后，原样暴露全部实证败绩，把真正尚未解决的部分光明磊落地留在 `[条件 / 开放]` 区。
 
 ---
 
@@ -11,9 +11,9 @@
 
 本文逐一剖析当前智能理论中最容易被伪装成“已经解决”的三大真正缺口：
 
-1. **第一前沿（第 1 节）：物理世界的可压缩先验。** 由 [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L281)、[`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L337) 与 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L369) 可证，若无结构约束，任何样本外泛化皆与瞎猜无异；而只要具备局域可组合性与对称等变性（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L500)、[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L524)），样本复杂度立现指数塌缩。但 [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L547) 证明**有限样本本身永远无法替“宇宙始终可压缩”签发证书**——包括宇宙低熵初始条件（Past Hypothesis）与局域规范先验在内，均属 `[条件 / 开放]` 物理背景条件，并与实证 `WL-B123 B1`（全视野收缩遭否决）及 `EMP1-E2 3-XOR` 分叉呼应。
-2. **第二前沿（第 2 节）：生物连续可塑性与第一人称 `Qualia ⊭` 边界。** [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L731) 形式确立了“慢状态冻结终会耗尽宿主”与“持续耦合在体共化保住 `Gfp`”的精确分离；然而跨入真实生物学后，合成神经桥接实验虽能定位失败机制（`N1–N4` `4/6`、`N5–N7` `4/7`、`N8–N10` `3/6`），在真实人类生理数据集上却录得 [`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) **`0/5 PASS, 5/5 DEFEATED`** 与 [`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) **`2/2 VOID`**，且真人协同工作台 [`HVW1`](../../../empirical/human/human-validation-workbench/README.md) 尚有 `0` 次真实运行。更深一层，[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L805) 与 [`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L840) 严格证明：任何外部行为等价与满足 `ParamIndep` 的功能定律，**在逻辑上永不蕴涵第一人称感质或伦理地位**，必须经显式桥接公设或公开规范承诺（[`THEWAY.md`](../../../THEWAY.md)）才能落定。
-3. **第三前沿（第 3 节）：非凸全局优化、标度律与外化思维链（CoT）。** [`boundedDepthDagParityWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1007) 与 [`boundedHopCausalChainWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1124) 钉死固定深度电路的刚性壁垒，而 [`externalizedScratchpadLiftsFixedDepth`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1190) 与 [`faithfulScratchpadQuotientIff`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1245) 给出外化符号递推抬升有效深度至任意步的充要条件——同时 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1256) 立刻指出一旦中间符号成为有损摘要，递推忠实性随之崩塌。结合 `MEOS1`（`6/7` 与 **`A4 DEFEATED`**）及真实 LLM `EX3-H1`（0.5B–32B 跨尺度幂律不变性 **`DEFEATED`**，Spearman `ρ = 0.028571`），本文清晰列出真实深度非凸轨迹定理与标度律微观来源仍待填补的缺口。
+1. **第一前沿（第 1 节）：物理世界的可压缩先验。** 由 [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L281)、[`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L337) 与 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L369) 可证，若无结构约束，任何样本外泛化皆与瞎猜无异；而只要具备局域可组合性与对称等变性（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L500)、[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L524)），样本复杂度立现指数塌缩。但 [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L547) 证明**有限样本本身永远无法替“宇宙始终可压缩”签发证书**——包括宇宙低熵初始条件（Past Hypothesis）与局域规范先验在内，均属 `[条件 / 开放]` 物理背景条件，并与实证 `WL-B123 B1`（全视野收缩遭否决）及 `EMP1-E2 3-XOR` 分叉呼应。
+2. **第二前沿（第 2 节）：生物连续可塑性与第一人称 `Qualia ⊭` 边界。** [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L731) 形式确立了“慢状态冻结终会耗尽宿主”与“持续耦合在体共化保住 `Gfp`”的精确分离；然而跨入真实生物学后，合成神经桥接实验虽能定位失败机制（`N1–N4` `4/6`、`N5–N7` `4/7`、`N8–N10` `3/6`），在真实人类生理数据集上却录得 [`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) **`0/5 PASS, 5/5 DEFEATED`** 与 [`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) **`2/2 VOID`**，且真人协同工作台 [`HVW1`](../../../empirical/human/human-validation-workbench/README.md) 尚有 `0` 次真实运行。更深一层，[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L805) 与 [`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L840) 严格证明：任何外部行为等价与满足 `ParamIndep` 的功能定律，**在逻辑上永不蕴涵第一人称感质或伦理地位**，必须经显式桥接公设或公开规范承诺（[`THEWAY.md`](../../../THEWAY.md)）才能落定。
+3. **第三前沿（第 3 节）：非凸全局优化、标度律与外化思维链（CoT）。** [`boundedDepthDagParityWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1007) 与 [`boundedHopCausalChainWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1124) 钉死固定深度电路的刚性壁垒，而 [`externalizedScratchpadLiftsFixedDepth`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1190) 与 [`faithfulScratchpadQuotientIff`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1245) 给出外化符号递推抬升有效深度至任意步的充要条件——同时 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1256) 立刻指出一旦中间符号成为有损摘要，递推忠实性随之崩塌。结合 `MEOS1`（`6/7` 与 **`A4 DEFEATED`**）及真实 LLM `EX3-H1`（0.5B–32B 跨尺度幂律不变性 **`DEFEATED`**，Spearman `ρ = 0.028571`），本文清晰列出真实深度非凸轨迹定理与标度律微观来源仍待填补的缺口。
 
 ---
 
@@ -22,11 +22,11 @@
 ### 1.1 已证数学边界 `[已证 / Proved]`
 
 * **无免费午餐与密码学混淆的彻底盲区 `[0-axiom]`：**
-  [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L281) 表明，只要对未观测点 `u` 施加翻转对合 `flipAt u`，观测摘要 `obsSeen` 完全不变而真相彻底颠倒；而 [`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L337)（连同 `3`-bit 构造见证 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L369)）进一步说明：在强混淆单步动力学下，连宏观层面的一步商更新规则都根本不存在。
+  [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L281) 表明，只要对未观测点 `u` 施加翻转对合 `flipAt u`，观测摘要 `obsSeen` 完全不变而真相彻底颠倒；而 [`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L337)（连同 `3`-bit 构造见证 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L369)）进一步说明：在强混淆单步动力学下，连宏观层面的一步商更新规则都根本不存在。
 * **可组合性与对称性的指数红利 `[0-axiom]`：**
-  一旦世界满足局域加性/可分结构（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L500)），只需 $n$ 条正交探测即可锁死全部 $2^n$ 个二元组合输入（指数级超越观测数 $n$）；一旦满足群等变性（[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L524)），单锚观测即可覆盖整条对称轨道。连续分析侧 [`conditionalSpacetimeWindow3Plus1`](../../../formal/Dao/Analysis/Operational.lean#L1827) 与 [`ehrenfestRadialStabilityDichotomy`](../../../formal/Dao/Analysis/Operational.lean#L1723) 亦仅是在给定维度与微分结构前提下的条件结果。
+  一旦世界满足局域加性/可分结构（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L500)），只需 $n$ 条正交探测即可锁死全部 $2^n$ 个二元组合输入（指数级超越观测数 $n$）；一旦满足群等变性（[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L524)），单锚观测即可覆盖整条对称轨道。连续分析侧 [`conditionalSpacetimeWindow3Plus1`](../../../formal/Dao/Analysis/Geometry/EuclideanProjection.lean) 与 [`ehrenfestRadialStabilityDichotomy`](../../../formal/Dao/Analysis/Geometry/EuclideanProjection.lean) 亦仅是在给定维度与微分结构前提下的条件结果。
 * **可压缩先验的自证不可能 `[0-axiom]`：**
-  [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L547) 用同一翻转机制直接证明：**哪怕观测序列截至当前呈现完美的局域低秩压缩律，下一位未见坐标 `u` 仍可随时打破一切先验假设**；任何只读有限历史的先验认证器都会给出假肯定。
+  [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L547) 用同一翻转机制直接证明：**哪怕观测序列截至当前呈现完美的局域低秩压缩律，下一位未见坐标 `u` 仍可随时打破一切先验假设**；任何只读有限历史的先验认证器都会给出假肯定。
 
 ### 1.2 实证对照与败绩边界 `[已测 / Empirical]`
 
@@ -45,9 +45,9 @@
 ### 2.1 已证结构分离 `[已证 / Proved (0-axiom)]`
 
 * **慢冻结退化 vs. 在体共化：**
-  [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L731)（及见证 [`embodiedVsFrozenWitness`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L785)）在不引入任何连续微积分假定下就证出一条铁律：如果系统慢参数长期冻结不变，即便快上下文通道能在容量上界 `fastCap` 内次次选出步最优修正，随着世界状态逐拍前移，总会在有限步 `tDead` 越过容忍界把宿主储备耗尽至 `0`；唯有允许慢变量在安全代谢边界内实时耦合共化（`embodiedUpdateProc`），才守得住非平凡 `ViabilityKernel` 与 `Gfp`。
+  [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L731)（及见证 [`embodiedVsFrozenWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L785)）在不引入任何连续微积分假定下就证出一条铁律：如果系统慢参数长期冻结不变，即便快上下文通道能在容量上界 `fastCap` 内次次选出步最优修正，随着世界状态逐拍前移，总会在有限步 `tDead` 越过容忍界把宿主储备耗尽至 `0`；唯有允许慢变量在安全代谢边界内实时耦合共化（`embodiedUpdateProc`），才守得住非平凡 `ViabilityKernel` 与 `Gfp`。
 * **功能规律永远推不出内部主观状态（`Qualia ⊭`）：**
-  [`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L805) 证明，只要一对系统在外显观测 `extObs` 下行为一致却在内部状态谓词 `InternalPred` 上相反，一切依赖外显特征的抽取器 `extract` 与判定器都不可能将内部状态区分无误；[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L840) 与反模型见证 [`behavioralTwinIndepWitness`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L859) 进一步证明：**任何满足 `ParamIndep` 的功能或因果稳态律 `funcLaw`，在缺少显式认知/伦理桥接公设时，永远逻辑独立于第一人称感质或主观受苦判定！**
+  [`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L805) 证明，只要一对系统在外显观测 `extObs` 下行为一致却在内部状态谓词 `InternalPred` 上相反，一切依赖外显特征的抽取器 `extract` 与判定器都不可能将内部状态区分无误；[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L840) 与反模型见证 [`behavioralTwinIndepWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L859) 进一步证明：**任何满足 `ParamIndep` 的功能或因果稳态律 `funcLaw`，在缺少显式认知/伦理桥接公设时，永远逻辑独立于第一人称感质或主观受苦判定！**
 
 ### 2.2 合成顺手 vs. 真实生理数据的剧烈摩擦 `[已测 / Empirical]`
 
@@ -62,7 +62,7 @@
 ### 2.3 真正开放的前沿问题 `[条件 / 开放]`
 
 1. **生物学本地可塑性信用分配之谜：** 生物皮层没有全局反向传播误差总线，如何仅靠局部脉冲时间依赖可塑性（STDP）、多巴胺/去甲肾上腺素调质三因子规则、星形胶质稳态与睡眠重放，在真实高噪高维一生尺度中既不停适应又免于 `EMP1-E3` 所揭露的那种简单模型拟合失灵？
-2. **第三人称功能同构 $\not\Rightarrow$ 第一人称现象感质（`独 ⊭`）：** 若未来人工神经网络做到与人类在所有外显行为上完全不可分辨，纯功能数学也仍不能推出其“内部体验到了痛苦或意义”（[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L840)）。对未来生命与心智保持敞开、计入不可逆伤害代价，必须作为公开、可责的规范承诺写在 [`THEWAY.md`](../../../THEWAY.md) `[立场 独 ⊭]`，而非借科学公式偷渡权威。
+2. **第三人称功能同构 $\not\Rightarrow$ 第一人称现象感质（`独 ⊭`）：** 若未来人工神经网络做到与人类在所有外显行为上完全不可分辨，纯功能数学也仍不能推出其“内部体验到了痛苦或意义”（[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L840)）。对未来生命与心智保持敞开、计入不可逆伤害代价，必须作为公开、可责的规范承诺写在 [`THEWAY.md`](../../../THEWAY.md) `[立场 独 ⊭]`，而非借科学公式偷渡权威。
 
 ---
 
@@ -71,11 +71,11 @@
 ### 3.1 已证构造与壁垒 `[已证 / Proved]`
 
 * **固定深度硬件壁垒 `[0-axiom]`：**
-  [`boundedDepthDagParityWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1007) 证明任何深度为 $D$ 的二元扇入前馈电路在宽度 $N > 2^D$ 的全局奇偶校验面前必然留下未读线并产生 `FiberSplit`；[`boundedHopCausalChainWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1124) 证明任何 $H$ 跳局域查表在 $H+1$ 步间接指针追迹前全体崩溃。
+  [`boundedDepthDagParityWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1007) 证明任何深度为 $D$ 的二元扇入前馈电路在宽度 $N > 2^D$ 的全局奇偶校验面前必然留下未读线并产生 `FiberSplit`；[`boundedHopCausalChainWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1124) 证明任何 $H$ 跳局域查表在 $H+1$ 步间接指针追迹前全体崩溃。
 * **外化思维链（CoT）何以能、又何时失效 `[0-axiom]`：**
-  [`externalizedScratchpadLiftsFixedDepth`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1190) 用最简洁的深度-1 单步单元 `oneStepXorDag` 与单跳规则，证明只要每一步把中间状态写回外化可读符号暂存器再喂入下一步，就可以对**任意输入宽度 $N$ 与任意深度 $K$** 精确消去全部前端壁垒！[`faithfulScratchpadQuotientIff`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1245) 给出压缩草稿符号保持忠实的**充要条件（当且仅当商投影无单步转移分裂）**；而 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1256) 立刻亮出反面：**只要外化符号表征出现了有损折叠，`CoT` 的多步推理立即塌穿，不再代表底层真实因果链。**
+  [`externalizedScratchpadLiftsFixedDepth`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1190) 用最简洁的深度-1 单步单元 `oneStepXorDag` 与单跳规则，证明只要每一步把中间状态写回外化可读符号暂存器再喂入下一步，就可以对**任意输入宽度 $N$ 与任意深度 $K$** 精确消去全部前端壁垒！[`faithfulScratchpadQuotientIff`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1245) 给出压缩草稿符号保持忠实的**充要条件（当且仅当商投影无单步转移分裂）**；而 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1256) 立刻亮出反面：**只要外化符号表征出现了有损折叠，`CoT` 的多步推理立即塌穿，不再代表底层真实因果链。**
 * **局部稳定性管与多模态逃逸 `[Mathlib]`：**
-  [`multiEosLcpIffConeProjection`](../../../formal/Dao/Learning/MultiEigenvalueEoS.lean#L419) 与 [`multiEosIssStabilityTubeViability`](../../../formal/Dao/Learning/MultiEigenvalueEoS.lean#L2691) 刻画了 EoS 局部稳定管内的离散收缩与存续，[`twoTimescaleRetentionTube`](../../../formal/Dao/Learning/ResidualAndNorm.lean#L561)、[`linearAttentionEqOneStepGd`](../../../formal/Dao/Learning/AttentionAndICL.lean#L891)、[`loraTangentRankTwoRBound`](../../../formal/Dao/Learning/SuperpositionAndLoRA.lean#L477)、[`kXorZeroLinearGradientWall`](../../../formal/Dao/Learning/CompressionAndGrokking.lean#L221) 与 [`oodFlatnessFiberSplitWall`](../../../formal/Dao/Learning/CompressionAndGrokking.lean#L587) 拼出了多块高精度局部机械拼图；但 [`multiEosCrossModeHardeningEscapeWall`](../../../formal/Dao/Learning/MultiEigenvalueEoS.lean#L3169) 也正面证明正定一维软化条件管不住跨模态交叉硬化引发的有限步逃逸。
+  [`multiEosLcpIffConeProjection`](../../../formal/Dao/Learning/Neural/EoSConeProjection.lean) 与 [`multiEosIssStabilityTubeViability`](../../../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 刻画了 EoS 局部稳定管内的离散收缩与存续，[`twoTimescaleRetentionTube`](../../../formal/Dao/Learning/Neural/ResidualAndNorm.lean#L561)、[`linearAttentionEqOneStepGd`](../../../formal/Dao/Learning/Neural/AttentionAndICL.lean#L891)、[`loraTangentRankTwoRBound`](../../../formal/Dao/Learning/Neural/SuperpositionAndLoRA.lean#L477)、[`kXorZeroLinearGradientWall`](../../../formal/Dao/Learning/Neural/CompressionAndGrokking.lean#L221) 与 [`oodFlatnessFiberSplitWall`](../../../formal/Dao/Learning/Neural/CompressionAndGrokking.lean#L587) 拼出了多块高精度局部机械拼图；但 [`multiEosCrossModeHardeningEscapeWall`](../../../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 也正面证明正定一维软化条件管不住跨模态交叉硬化引发的有限步逃逸。
 
 ### 3.2 实证对照与标度律警钟 `[已测 / Empirical]`
 
@@ -87,7 +87,7 @@
 
 1. **全局非凸轨道。** 局部稳定结果还不能从随机初始化推出实际训练会进入某个低秩区域，也不能保证进入以后一直保持成绩。`EMP1-E2` 的首次达标与末次得分说明应把抵达和保持分开检验。
 2. **神经标度律指数 `L(N, D)` 的第一性原理推导：** 尽管经验幂律广泛存在，其指数如何从真实语料的幂律概念分布、局域可组合图谱结构与多模态 Hessian 谱联合精确推得——尤其面对 `EX3-H1` 在特定结构壁指标上尺度不变性坍塌的实测反例——仍高度开放。
-3. **有损自然语言 CoT 下的忠实性保障：** `externalizedScratchpadLiftsFixedDepth` 依赖精确无损状态符号写入；而在自然语言大型模型中，思维链 token 是有损语义摘要，随时可能落入 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1256) 或事后合理化（unfaithful CoT）的盲区，如何在线鉴别“真因果递推草稿”与“流利装饰文本”仍是前沿核心难题。
+3. **有损自然语言 CoT 下的忠实性保障：** `externalizedScratchpadLiftsFixedDepth` 依赖精确无损状态符号写入；而在自然语言大型模型中，思维链 token 是有损语义摘要，随时可能落入 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1256) 或事后合理化（unfaithful CoT）的盲区，如何在线鉴别“真因果递推草稿”与“流利装饰文本”仍是前沿核心难题。
 
 ---
 
@@ -95,6 +95,6 @@
 
 把全系列六篇专论收束到同一块界碑前：
 
-- [`finiteAdaptiveHistoryNeverCertifies`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1270)（同 [`finiteGrokkingPrefixNeverCertifies`](../../../formal/Dao/Learning/CompressionAndGrokking.lean#L614)）定格 **`验 ⊭`**：任何已知理论与有限成功日志都只能标注当下尚未反驳边界（`NEVER_CERTIFIED_BY_FINITE_LOGS`），无法封闭未来世界的可变性与未知偏移。
-- [`adaptiveArchitectureNotEntailsNormativeWay`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L1283) 定格 **`独 ⊭`**：无论我们把可压缩性、具身稳态还是外部思维链研究到多深，纯动力学定理永远推不出人类或主体应当珍视什么。
+- [`finiteAdaptiveHistoryNeverCertifies`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1270)（同 [`finiteGrokkingPrefixNeverCertifies`](../../../formal/Dao/Learning/Neural/CompressionAndGrokking.lean#L614)）定格 **`验 ⊭`**：任何已知理论与有限成功日志都只能标注当下尚未反驳边界（`NEVER_CERTIFIED_BY_FINITE_LOGS`），无法封闭未来世界的可变性与未知偏移。
+- [`adaptiveArchitectureNotEntailsNormativeWay`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1283) 定格 **`独 ⊭`**：无论我们把可压缩性、具身稳态还是外部思维链研究到多深，纯动力学定理永远推不出人类或主体应当珍视什么。
 - 所有向着生命、未来与不可逆代价敞开的规范选择，如实交由公开立场 [`THEWAY.md`](../../../THEWAY.md) 承接；而科学本身的任务，就是**在每一处已知机制后面插上已证定理与实证坐标，在每一处真正未知前老实写下 `[条件 / 开放]`，继续往前走。**

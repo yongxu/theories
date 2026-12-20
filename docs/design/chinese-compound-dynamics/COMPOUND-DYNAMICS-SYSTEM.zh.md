@@ -1,6 +1,6 @@
 # 汉语复合词动力学与跨尺度「子」凝结系统（四尺度阶梯 · `n=2` 最小移境闭包 · 五项反打体检）
 
-> **定位与档案锚点：** 本设计总纲与机器单一事实源 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 严格对齐，并在零公理 Lean 4 模块 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean)（`Init`-only、`#[]` 公理）中完成五项核心定理簇的机器核验。全文上承 [`RADICAL-OPERATOR-SYSTEM.zh.md`](../radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md)（尺度 0：偏旁⊗右文）与 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json)（尺度 1：单字多槽），下接 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 与 [`wenli_sitop_v1.json`](../../../wen/spec/wenli_sitop_v1.json)（尺度 3：《文 4》境算子与微核），并与 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) 及 [`mirror/README.md`](../../../mirror/README.md) 保持认识论同频。
+> **定位与档案锚点：** 本设计总纲与机器单一事实源 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 严格对齐，并在零公理 Lean 4 模块 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理）中完成五项核心定理簇的机器核验。全文上承 [`RADICAL-OPERATOR-SYSTEM.zh.md`](../radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md)（尺度 0：偏旁⊗右文）与 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json)（尺度 1：单字多槽），下接 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 与 [`wenli_sitop_v1.json`](../../../wen/spec/wenli_sitop_v1.json)（尺度 3：《文 4》境算子与微核），并与 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) 及 [`mirror/README.md`](../../../mirror/README.md) 保持认识论同频。
 >
 > **三条硬认识论铁壁（遵循 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2 与 [`THEWAY.md`](../../../THEWAY.md)）：**
 > 1. **只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）：** 本体系与 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 仅供前端离线工作台悬停结构透视、教学对照与 [`mirror/`](../../../mirror/README.md) 只读启发提醒使用，**严禁进入 `daoli-wen4-goal`、`daoli-wen4-elab`、`daoli-seed`、`daoli-kernel`、`wen4-kernel` 或 `wen_witness_replay.py` 的词法解析与证明裁决**。
@@ -55,7 +55,7 @@ flowchart LR
 
 ### 2.1 `n = 1` 的宿命：`monadicShiftCollision` 与敞纤维困境
 
-在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 中，我们用一个无领域假设的 `ShiftReadout` 模型刻画了单通道称名的内在困境 `[模内已证]`：
+在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 中，我们用一个无领域假设的 `ShiftReadout` 模型刻画了单通道称名的内在困境 `[模内已证]`：
 
 - 若存在一种单通道编码 `encode : S → Code`，只要它把两个在外部目标读数 `target` 上不同的状态 $s_1, s_2$ 压进同一个码字（`R.encode s₁ = R.encode s₂` 且 `R.target s₁ ≠ R.target s₂`），则**不存在任何脱离语境的解码器 `decode : Code → Val` 能正确还原状态**，且任何封闭于 `encode` 等价类的证书都会被当场证伪（`monadicShiftCollision`）。
 - 放回汉语单字：**「道」「理」「机」「生」「工」** 本身都是极其多产的纤维束。单独抛出一枚单音节“道”，在“说/路/法/道理/轨道/道士”之间根本无法脱境自持。若要强行用单音节区别万物，就只能无限扩张音位库存或被迫依赖外部长句语境搀扶——前者撞破 `P2` 发音与记忆分辨极限，后者在**移境**（跨句、独立名词化、标题/术语抽取）时即刻崩裂。
@@ -96,7 +96,7 @@ flowchart LR
 
 ## 第三编 · 反打我方动力学五项体检总账（Reverse Stress-Test Ledger）
 
-这趟研究最锋利的收获，不是“用玄学去包装汉语”，而是**拿汉语复合词的真实构造规律反过来当探针，逼出了我方原有形式动力学模型里的五处盲区与缺口**。五项体检现已全部落入 [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/CompoundDynamics.lean)，`0` 公理机检通过：
+这趟研究最锋利的收获，不是“用玄学去包装汉语”，而是**拿汉语复合词的真实构造规律反过来当探针，逼出了我方原有形式动力学模型里的五处盲区与缺口**。五项体检现已全部落入 [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)，`0` 公理机检通过：
 
 ```mermaid
 flowchart TB
@@ -155,5 +155,5 @@ flowchart TB
 ## 附录 · 机器单一事实源与机检索引
 
 - **机器单一事实源：** [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)（`schema_version: "wen-compound-dynamics-v1"`，零浮点、零宿主机路径、`readonly_ui_lens_only: true`、`never_enters_kernel_or_solver: true`）
-- **Lean 4 零公理形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/CompoundDynamics.lean)（`Init`-only、`#[]` 公理，覆盖 `RST-01` 至 `RST-05` 全部 10+ 条核心定理与有限见证）
+- **Lean 4 零公理形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理，覆盖 `RST-01` 至 `RST-05` 全部 10+ 条核心定理与有限见证）
 - **规范校验入口：** `python3 -B -O wen/spec/verify_wen4_spec.py`（核验全 `wen/spec/` 目录零宿主机路径泄露与全部 JSON 语法及核心契约完整）

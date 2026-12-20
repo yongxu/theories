@@ -61,17 +61,17 @@
 审阅者在为每靶标计时 `H_review` 时，逐项核对以下实质要点：
 
 ### `T-B1`：`AgreeRefutesClosedCert`（10 绑定器跨核桥）
-- [ ] 对照 [`Observation.lean`](../../../../formal/Dao/Core/Observation.lean)（`agreeRefutesClosedCert`）与 [`AgreeRefutesClosedCert.lean`](../../../../wen/bridges/AgreeRefutesClosedCert.lean)（`DaoStatement`），核实 10 个望远镜参数是否真实存在、且首分支未用 `hYes` 的依赖锥缺口在 [`targets.py`](targets.py) 中未靠硬编码绕过；
+- [ ] 对照 [`Observation.lean`](../../../../formal/Dao/Core/Kernel/Observation.lean)（`agreeRefutesClosedCert`）与 [`AgreeRefutesClosedCert.lean`](../../../../wen/bridges/AgreeRefutesClosedCert.lean)（`DaoStatement`），核实 10 个望远镜参数是否真实存在、且首分支未用 `hYes` 的依赖锥缺口在 [`targets.py`](targets.py) 中未靠硬编码绕过；
 - [ ] 核对 `T-B1-neg-higher-order-ast` 与 `M-4-neg-unused-hNo` 是否真由 `parse_restricted_obligs` / `extract_obligs_from_lean` 拦截；
 - [ ] 核对 `OpenSlot` 7 元组 `BindingId` 字段（`target_ref`、`window`、`slot_role`、`domain_tag`、`unit`、`source_doc`、`slot_ty`）与 [`d_ledger.py`](d_ledger.py) 回执严格匹配。
 
 ### `T-B2`：`BayTraj` vs `FisheryParams`（多季渔业与雪蟹口径边界）
-- [ ] 对照 [`MultiSeasonRegen.lean`](../../../../formal/Dao/Alignment/MultiSeasonRegen.lean)（`FisheryParams`、`BayTraj`、`multiSeasonSustainabilityIff`、`bayMultiSeasonConservation`），确认开放轨迹外源补充 `cumRegen = 0` 前提被显式绑定，而非隐含假定；
+- [ ] 对照 [`MultiSeasonRegen.lean`](../../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)（`FisheryParams`、`BayTraj`、`multiSeasonSustainabilityIff`、`bayMultiSeasonConservation`），确认开放轨迹外源补充 `cumRegen = 0` 前提被显式绑定，而非隐含假定；
 - [ ] 核对 `floor > 0`（封堵 `floor = 0` 空真）、`season_harvest` 时间窗 `2018-2021` 与单位 `million_lbs` 一致性；
 - [ ] 核对 `actualInD`（`tb2_actual_in_d`）确实要求独立且 `PreReg < Receipt` 的现态实测回执（对照 `M-6-neg-actualInD-narrow`、`M-7-neg-unit-mismatch`）。
 
 ### `T-B3`：有限 `Handoff.Channel`（主动扰动探针与测后恢复）
-- [ ] 对照 [`Handoff.lean`](../../../../formal/Dao/Core/Handoff.lean)（`after`）与 [`TimelyObservation.lean`](../../../../formal/Dao/Alignment/TimelyObservation.lean)（`ProbeSpec`、`TimelyOK`、`handoffPostCheckbIff`），确认探针消耗存量（`5 -> 4`）被 `tb3_post_stock` 显式检查而非沿用探前 `s' = s`；
+- [ ] 对照 [`Handoff.lean`](../../../../formal/Dao/Core/Kernel/Handoff.lean)（`after`）与 [`TimelyObservation.lean`](../../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)（`ProbeSpec`、`TimelyOK`、`handoffPostCheckbIff`），确认探针消耗存量（`5 -> 4`）被 `tb3_post_stock` 显式检查而非沿用探前 `s' = s`；
 - [ ] 确认分支绝境（`o2` 无恢复动作）在探前即被 `all_branches_recoverable == True` 阻断；
 - [ ] 确认空像报告 `B'_o = empty` 触发 `Reopened(Refuted)` 而非放行或误判为单纯物理证伪；
 - [ ] 确认 `depEdges` 上的 `WallTaint` 传播（`M-8-neg-walltaint-refute`）与 `antiCircularity`（`M-5-neg-depdag-cycle`）真实生效。

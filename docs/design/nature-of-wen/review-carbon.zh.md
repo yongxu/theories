@@ -124,7 +124,7 @@
 | 器官 / 目标能力 | 现役代码来源 | 净复用率 | 可直接提取的干净结构 | 必须切除的耦合/腐坏 | 需全新编写的部分（`0%` 现成） |
 |---|---|---:|---|---|---|
 | **器官一：极小受信双核 + Lean 导出** | `daoli-wen-ti` + `daoli-wen-li`（迁入新包） | **`~52%`** (`~2,080` 行) | `Sha256`, `Fuel`, `Numbering`, `Lin`, `Level`, `nbe` (`Val`/`Clo`/`Edge<Cut>`/`reap`), `check`/`infer`, `Tel`/`iota`, `probe` | 单元级 `Zi`/`ItemIdx`、单根 `DuplicateFace`、无 `PositId`、5 比特粗墙与 `ImportOfWen`、`Fix`/`Role`/`Reach`/`stratum`/`MdlEntry`、字面 `SelfInd` 扫描 | 自足规范字节 `encode/decode`、3 条目格式（含描述式 `IndDesc`、`PositId`、精确 `posit_cone`、同面多根）、**净室第二检查器（Key 2）**、共享图 `opaque`+抽象前提 Lean 导出器 |
-| **器官二：原生串行动力学层（`SerialStream`）** | 仅 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 形式规格 | **`0%`** (Rust) | Lean 侧 0 公理规格定理作语义靶 | 严禁复用 `cgg` `prose_s2` 或 `.wen4` 骨架解析器 | **100% 新建：** 四元组 `(Cover, w_t, Prior₀, Alt)` 显式绑定表层与求值器、`CoverSite` 交叠粘合/环戾显影、`ScopedCharts` 有损闭面字段守卫、`Cut` 不可逆模态类型隔离 |
+| **器官二：原生串行动力学层（`SerialStream`）** | 仅 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 形式规格 | **`0%`** (Rust) | Lean 侧 0 公理规格定理作语义靶 | 严禁复用 `cgg` `prose_s2` 或 `.wen4` 骨架解析器 | **100% 新建：** 四元组 `(Cover, w_t, Prior₀, Alt)` 显式绑定表层与求值器、`CoverSite` 交叠粘合/环戾显影、`ScopedCharts` 有损闭面字段守卫、`Cut` 不可逆模态类型隔离 |
 | **器官三：受控活皮与「证/懂/说」** | `daoli-wen-skin` + `daoli-wen-dong`（净化迁入） | **`~78%`** (`~6,700` 行) | `.wenz` 解析/打印、`SkinSideTable`、`classical` 唯一读法签名皮、`Pool::rebind`、`usage`/`shift`/`recognize`/`situation`/`proofs`/`speak`/`verdict` | `skin` 全局自增归纳 `tag` 与私有 `engine.rs`；`dong` 95 行粘贴门 `twin_gates` 与 `ItemAt`/`Reach::In` 地板；**严禁依赖 `daoli-wen-core`** | 单条目 `FaceId` 侧表 + `UnitManifest`、受控无括号动力学句式（对接器官二）、补齐 `shift` 两处 `NotYet` |
 | **器官四：跨主体同步与决前探针** | `SerialStream.lean` + `thermometer.py` 局部思想 | **`~10%`** | `probe_observation_split` 离散分裂核查思路 | 废除连续伪度量 $\prod\lambda_k$ 与未知维万能探针幻想 | **90% 新建：** `Prior₀` 集合哈希握手协议（失配即停在先验分岔）、不可逆 `Cut` 前已知敏感维极小正交区分探针生成器（`验路`） |
 | **器官五：现实回执绑定与「演化回来」** | `coalesce.rs` 纯数学 + `receipt_adapters.py` | **`~15%`** | 整数 `EarnsCoalescence` + `zeroLeverageAlias`、`CheckedReceipt` SHA-256 校验 | 切断 `daoli-wen-core` / `kernel-v2`（尤其废弃假三票 `StageOpenCert`）、修复 DAG 重复计数与 `c_drift=0` 硬编码 | **85% 新建：** `验` `PositId` ↔ 可重跑外部回执锚点表、回执失败/过期自动重开 `定 → 缺`、库内真类型三票 `解字 → 开维 → 凝结(+c_drift) → 退` 闭环 |
@@ -236,7 +236,7 @@ mirror/
 #### `M1` · 原生串行动力学：受控表层与 `SerialStream` 一等降维器（`daoli-wen-stream`）
 
 - **模块边界与精确职责：**
-  1. 在 `wen/wen-k0/` 标准库中用纯 `KERNEL-0` 条目定义 `CoverSite`、`CompatCocone`、`ScopedState`、`ChartOp`、`LossyFace` 与 `WorldCut`（与 [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 逐构造子对齐）。
+  1. 在 `wen/wen-k0/` 标准库中用纯 `KERNEL-0` 条目定义 `CoverSite`、`CompatCocone`、`ScopedState`、`ChartOp`、`LossyFace` 与 `WorldCut`（与 [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 逐构造子对齐）。
   2. `daoli-wen-stream`：
      - `keyed_quad.rs`：任何受控「文」片段入口强制绑定显式四元组 `(Cover, w_t, Prior₀, Alt)`；缺任一槽位或无标点多读法（`classical_skin` `readings != 1`）**零猜测、零模板兜底**，直接生成经双核检查的带洞余律（`未` / `缺`）；
      - `cover_site.rs`：处理流水句共指、互文交叉跨度 `(0,2)/(1,3)` 与多片区粘合；检测到 `CoverTwistHolonomy` 环戾时立即输出冲突见证并阻断封口；

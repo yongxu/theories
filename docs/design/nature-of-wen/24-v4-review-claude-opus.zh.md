@@ -27,7 +27,7 @@
 ### P0-1. 第 1 类（`□ Safe`）的 Lean 锚点方向错误，且缺少"安全性回推"条件
 
 - **V4 原文**（§3.2 表第 1 行，L217）：「反向模拟 `Lift`（世界每步 → 模型存在匹配步）…… `Guarantee.Simulation` 反向」。
-- **源码实情**（[`Guarantee.lean#L37-L40`](../../../formal/Dao/Core/Guarantee.lean#L37-L40)、[`#L58-L59`](../../../formal/Dao/Core/Guarantee.lean#L58-L59)）：`Matches L R K s t d` 的意思是：对 **L 的每个**可用动作 `a`，R **选一个** `b`，使 **R 的每个**后继都在 `K` 下对应 L 的某个后继；`Simulation` 还要求 `L.ask c s → R.ask c t`（正向搬运答案）。这是**交替模拟**，与"世界每一步都被模型覆盖"不是一回事。
+- **源码实情**（[`Guarantee.lean#L37-L40`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L37-L40)、[`#L58-L59`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L58-L59)）：`Matches L R K s t d` 的意思是：对 **L 的每个**可用动作 `a`，R **选一个** `b`，使 **R 的每个**后继都在 `K` 下对应 L 的某个后继；`Simulation` 还要求 `L.ask c s → R.ask c t`（正向搬运答案）。这是**交替模拟**，与"世界每一步都被模型覆盖"不是一回事。
   - 取 `L = Model, R = World`：只约束世界中被选中的那个动作 `b`，世界的其他动作可以走进不安全态，所以 `□Safe` 不保。
   - 取 `L = World, R = Model`（即"反向"）：后继方向反了（要求模型后继对应世界后继），`ask` 的极性也反了（推出的是"世界安全 ⇒ 模型安全"）。
   - **两个方向都推不出"模型 `□Safe` ⇒ 世界 `□Safe`"。**
@@ -37,7 +37,7 @@
 ### P0-2. 第 2 类（`Reach / OpenFuture`）只保 `Reach`，不保 `OpenFuture`；公式中 `a` 未绑定
 
 - **V4 原文**（L218）：`∀ s x, R(s,x) → ∀ s', step_M(s,a,s') → ∃ b x', step_W(x,b,x') ∧ R(s',x')`，宣称"专门闭合 `Reach/OpenFuture` 漏保漏洞"。
-- **核验：** [`Persistence.OpenFuture`](../../../formal/Dao/Core/Persistence.lean#L1005-L1006) 定义为 `∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`，它对**世界上每个可达态**做全称量化。V4 给出的前向条件只把**模型路径**搬成世界路径，世界自身多出来的分支一条也不约束。
+- **核验：** [`Persistence.OpenFuture`](../../../formal/Dao/Core/Dissipation/Deadlines.lean) 定义为 `∀ t, Reach P s t → Safe t ∧ ∃ u, Reach P t u ∧ Recover u`，它对**世界上每个可达态**做全称量化。V4 给出的前向条件只把**模型路径**搬成世界路径，世界自身多出来的分支一条也不约束。
 - **反例：** 模型 `s0 --a--> srec`、`srec --a--> srec`；世界 `x0 --a--> xrec`、`x0 --a--> xdead`（`xdead` 无后继、不恢复）、`xrec --a--> xrec`；`R = {(s0,x0), (srec,xrec)}`。前向条件全绿，模型满足 `OpenFuture`。但 `xdead` 在世界中可达，且永远不能恢复。（V4 的条件确实能拦下 21 P0-3 的原反例，但换一个方向的反例它就拦不住了。）
 - **最小修正：** 把第 2 类拆成两种主张：
   - (2a) **`Reach` 存在性**：只需前向条件，并显式量化 `∀ a`，再加 `R(s,x) ∧ Recover_M(s) → Recover_W(x)`；
@@ -63,13 +63,13 @@
 ## 二、P1 级发现（11 项）
 
 **P1-1. 实验 A 第 ⑦ 项不是 bug 修复，而是改变模型，会破坏代码与 Lean 的现有对应。**
-[`TimelyObservation.ProbeSpec`](../../../formal/Dao/Alignment/TimelyObservation.lean#L89-L97) 只有 `probeSafe / probeOut / probeDelay / probeCost / …`，**没有探后状态**；`TimelyOK`（L101-L104）在**探前状态 `s`** 上评估 `OK s a`。[`thermometer.py#L413-L440`](../../../mirror/thermometer.py#L413-L440) 用 `ok_actions_by_state.get(st)` 在探前态上求交，正是对这条 Lean 判据的**忠实实现**（L266 的 docstring 自称实现 `TimelyObservation K(z)`）。"`stock = 5` 采样后变成 `4`"属于 `TimelyObservation` 的建模缺口（它把探针当作只耗时、耗费的无扰动操作），不是代码偏离了 Lean。要改用 `Handoff.after`，需要新的输入模式（`state → post-state` 映射）**和**新的有限判据定理（目前 `Handoff` 只有命题定义，没有可判定的检查器定理）。
+[`TimelyObservation.ProbeSpec`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L97) 只有 `probeSafe / probeOut / probeDelay / probeCost / …`，**没有探后状态**；`TimelyOK`（L101-L104）在**探前状态 `s`** 上评估 `OK s a`。[`thermometer.py#L413-L440`](../../../mirror/thermometer.py#L413-L440) 用 `ok_actions_by_state.get(st)` 在探前态上求交，正是对这条 Lean 判据的**忠实实现**（L266 的 docstring 自称实现 `TimelyObservation K(z)`）。"`stock = 5` 采样后变成 `4`"属于 `TimelyObservation` 的建模缺口（它把探针当作只耗时、耗费的无扰动操作），不是代码偏离了 Lean。要改用 `Handoff.after`，需要新的输入模式（`state → post-state` 映射）**和**新的有限判据定理（目前 `Handoff` 只有命题定义，没有可判定的检查器定理）。
 → **建议：** `v0.1a` 只加一道 fail-closed 守卫：声明会扰动状态的探针一律返回 `OPEN`。真正的测后选择移到 `v0.1b`，与实验 B 一起补齐定理。
 
 **P1-2. 工作区实态使实验 A 和案例二无法直接按 V4 开工（DE-33）。**
 - `git diff --stat`：`mirror/receipt_adapters.py` +241/−、`mirror/thermometer.py` +357/−、`mirror/tests/test_thermometer.py` 均**未提交**，属于别的会话留在工作区的改动。V4 把这些行为称为"现役"，实验 A 也要在上面继续改。按 AGENTS.md §6"保留别人的工作现场"，必须先查明归属，由所有者落盘或交接。
 - **雪蟹冻结锁已破：** [`FREEZE-SPEC.json`](../../../empirical/ecological/ebs-snow-crab-v1/FREEZE-SPEC.json) 锁定 4 个文件；本会话 `shasum -a 256` 实测 `PROTOCOL.md`（`8c5f78f8…` ≠ `5f2ff486…`）、`DATA-INVENTORY.md`（`ae0ec039…` ≠ `bab47465…`）、`PREMISE-REJECTION.md`（`42a42599…` ≠ `3390dd22…`）、`verify_balance_rejection.py`（`0ebc79e2…` ≠ `d0a5d653…`）**4/4 不符**，只有报告 JSON（`2ffc24ef…`）相符。V4 §6 只声明不碰 MIR-RRI-2 的锁，没有提到这把锁；`bp2` 键名错位正是由这份未提交的脚本改动造成的。
-- [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 是**未跟踪**文件，由已修改的 `Core.lean` 第 42 行导入，且不在 `Test/Axioms.lean` 中。按 V4 自己的认识论分层，它的定理**不能**标为 `[已证 · Init 零公理]`。V4 把它当作"标准 `SerialStream.lossyFaceSeal`"引用，需加注"未入主干"。
+- [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 是**未跟踪**文件，由已修改的 `Core.lean` 第 42 行导入，且不在 `Test/Axioms.lean` 中。按 V4 自己的认识论分层，它的定理**不能**标为 `[已证 · Init 零公理]`。V4 把它当作"标准 `SerialStream.lossyFaceSeal`"引用，需加注"未入主干"。
 
 **P1-3. `ReconciliationCut` 是绕开 `FENCE` 的特许转移，却没有自己的原子门；还可能造成永久死锁。**
 - §3.4.4 的五条件里没有**单步事务 / CAS / `stageEpoch` 核验 / 与制动的关系**。它和并发的 `FENCE` 或 `Migrate` 作用于同一节点时没有定序。"`M4` 专有恢复授权"在制动生效、`ExecNorm` 被挂起时由谁签发，也没有定义；如果执行方自己能签，这就是一条绕过制动的通道。
@@ -77,7 +77,7 @@
 → **修正：** `ReconciliationCut` 复用 `FENCE` 的 ①②⑥ 与 CAS 语义（输入允许 `¬Clean`），并显式指定 `w_new.ancestry := 替换后的有效集合`（旧世系只保留在历史 DAG 中）。授权人必须独立于执行方；若授权人就是制动发起方，须同时满足 §3.6 规则 2 的限制。
 
 **P1-4. 制动与义务期限交互时会制造"被迫逾期"，规格没有规定顺延或归责。**
-案例三：seq=8 制动挂起 `ExecNorm`，seq=10 `Obl₁` 随即 `Overdue`，seq=11 写入 `auditDebts`，**但没有说这笔债记在谁名下**。`dueFloor` / `nonResettable`（[`ShengshengSkeleton.lean#L101-L112`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L101-L112)）禁止改期，所以每次合法制动都可能把被制动方推入违约。这会形成"不敢制动"的反向激励，或者让人借制动嫁祸。
+案例三：seq=8 制动挂起 `ExecNorm`，seq=10 `Obl₁` 随即 `Overdue`，seq=11 写入 `auditDebts`，**但没有说这笔债记在谁名下**。`dueFloor` / `nonResettable`（[`ShengshengSkeleton.lean#L101-L112`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L101-L112)）禁止改期，所以每次合法制动都可能把被制动方推入违约。这会形成"不敢制动"的反向激励，或者让人借制动嫁祸。
 → 二选一写入规格：(a) 记录 `BrakeExcused(oblId, brakeLineageId)`，债务归属转到制动世系；(b) 制动不顺延期限，但违约记录必须标注因果来源。期限本身仍不可改。
 
 **P1-5. 异议与解除投票耗用 `revisionReserve`，会让"不可剥夺异议权"被耗尽；而 `ContestVote` 的生命周期没有定义。**
@@ -99,16 +99,16 @@
 `domainNonEmpty` 只要求 `∃ x, D(x) ∧ TargetInit(x)`；`universalInitCover` 只对 `D` 内部做全称。最容易出问题的地方在于提案者把 `D` 收窄到只含安全态：(a)(b) 照样全绿，现实却不在 `D` 里。应当在 `Φ_ground` 中显式要求 `actualInD : Receipt(x_now ∈ D)`，带独立的 `BindingId`，并受 `PreReg < Receipt` 约束；否则 `(c)(iii)` 中的 `ExternallyAssumed` 会把这个核心缺口一并吞掉。
 
 **P1-10. 第 4 类锚点过度宣称；"终定 / 无反例"的措辞触犯 DE-30。**
-[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L155-L168) 以 `hDue : ∀ n, dueFloor spec b (r.state n)` 为**前提**，也就是把"沿途每一步都守住期限底线"当作假设，再推出按期履约。它不是"秩函数 + 公平性 ⇒ `◇Done`"的活性定理。表中应改写为"安全不变式 + 单位时钟 ⇒ 期限内履约；不变式本身的维持另需活性论证或外部假设"。标题和 L45 的"零已知规格自相矛盾与走查反例""无反例规格"已被本文 P0-1、P0-2 证伪，建议改为"已知反例清单（截至 V5）"。
+[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L155-L168) 以 `hDue : ∀ n, dueFloor spec b (r.state n)` 为**前提**，也就是把"沿途每一步都守住期限底线"当作假设，再推出按期履约。它不是"秩函数 + 公平性 ⇒ `◇Done`"的活性定理。表中应改写为"安全不变式 + 单位时钟 ⇒ 期限内履约；不变式本身的维持另需活性论证或外部假设"。标题和 L45 的"零已知规格自相矛盾与走查反例""无反例规格"已被本文 P0-1、P0-2 证伪，建议改为"已知反例清单（截至 V5）"。
 
 **P1-11. `lossyFaceSeal` 的规则 2 在 Lean 中没有载体；规则 1 冗余。**
-[`SerialStream.lean#L283-L304`](../../../formal/Dao/Core/SerialStream.lean#L283-L304) 中，`evalChartOp` 的内层和外层共用**同一个** `step`，`lossyFaceSeal` 的定义 `fun _ inner => embed (face inner)` 完全丢弃帧 `f`。因此 V4 拦截 A1 所用的"`step_in ≠ step_out`"结构在现有形式化中**根本表达不出来**。规则 2 是 `[构造/规范]`，需要新的两层结构才能检查，`v0.1` 不应把它写成可以直接核验的门。此外，规则 2（外层上 `embed ∘ face ≈ id`）已经拦下了拦截 B 的 `embed` 翻转（空字处 `ask_out` 就不同），所以规则 1 可以作为快速预检保留，但不是必要条件，可以剪掉。
+[`SerialStream.lean#L283-L304`](../../../formal/Dao/Core/Communication/SerialStream.lean#L283-L304) 中，`evalChartOp` 的内层和外层共用**同一个** `step`，`lossyFaceSeal` 的定义 `fun _ inner => embed (face inner)` 完全丢弃帧 `f`。因此 V4 拦截 A1 所用的"`step_in ≠ step_out`"结构在现有形式化中**根本表达不出来**。规则 2 是 `[构造/规范]`，需要新的两层结构才能检查，`v0.1` 不应把它写成可以直接核验的门。此外，规则 2（外层上 `embed ∘ face ≈ id`）已经拦下了拦截 B 的 `embed` 翻转（空字处 `ask_out` 就不同），所以规则 1 可以作为快速预检保留，但不是必要条件，可以剪掉。
 
 ---
 
 ## 三、P2 级发现（勘误与剪枝）
 
-1. **引用错位：** 案例一阶段 4（L315）称"第一分支实不依赖 `hYes`（`AgreeRefutesClosedCert.lean#L158-L159`）"。这两行实际是 `wenFromDao` 的函数体。结论本身正确，但正确出处是 [`01_c1_four_laws.wenz#L158-L159`](../../../wen/wen-native/01_c1_four_laws.wenz#L158-L159)（`函 hSound hc1 → hNo (hSound u2 (hClosed u1 hc1 u2 hAgree))`）与 [`Observation.lean#L264`](../../../formal/Dao/Core/Observation.lean#L264)（`Closed.notEntails hClosed hSound hAgree hNo`）。
+1. **引用错位：** 案例一阶段 4（L315）称"第一分支实不依赖 `hYes`（`AgreeRefutesClosedCert.lean#L158-L159`）"。这两行实际是 `wenFromDao` 的函数体。结论本身正确，但正确出处是 [`01_c1_four_laws.wenz#L158-L159`](../../../wen/wen-native/01_c1_four_laws.wenz#L158-L159)（`函 hSound hc1 → hNo (hSound u2 (hClosed u1 hc1 u2 hAgree))`）与 [`Observation.lean#L264`](../../../formal/Dao/Core/Kernel/Observation.lean#L264)（`Closed.notEntails hClosed hSound hAgree hNo`）。
 2. **类型错位：** 案例三 seq=7 写 `ConsumedBy(3a)`，但 L187 定义的是 `ConsumedBy(CutId)`，`3a` 是 `AttemptId`。
 3. **命名漂移：** 案例一用 `computeRemaining`，`RuntimeState` 用 `stepOrComputeBudget`。
 4. **案例二"`K = 4`"含义不明：** 实测 `stockAt` 为 `6, 4, 2, 0, 0`。`k = 1` 时已跌破 `floor = 5`，`k = 3` 时归零。应写明 `K` 指什么。
@@ -119,8 +119,8 @@
 9. **污名传播的对象：** §3.4.3 ③ 写"往所有 `u ∈ node.ancestry`……并入 `(u, r_refute)`"，应限定为**因 `r_refute` 而转为 `Refuted` 的** `u`。
 10. **`STOP-2` 的"3× 工程代价"没有度量口径**（行数？人时？token？），因此无法证伪。必须在实验 B 开始前冻结口径。
 11. **实验 C 的定位（DE-09 / DE-31）：** 用自己写的枚举器去穷举自己列出的反例，本质是**可执行规格兼回归测试**，不是证据。它的通过不得计入 `M0` 门，也不得写成"验证了 V4 动力学"。
-12. **第 3 类"观测一致"：** `Guarantee.Can` / `matchesIff` 不含观测。"观测一致的单一动作"应改引 [`Observation.sharedIffCommon`](../../../formal/Dao/Core/Observation.lean#L812-L815)，或删去"观测一致"四字。
-13. **第 1 类资源支配不等式的锚点：** [`MarginTransfer.lean#L126-L127`](../../../formal/Dao/Core/MarginTransfer.lean#L126-L127) 是 `PaidFromMargin` 的定义（"可读分数的增益由隐藏余量一比一支付"），与 `e_W ≤ b_M ∧ need_M ≤ m_W` 只是松散相关，应改为"受其启发的 `[构造/规范]`"。
+12. **第 3 类"观测一致"：** `Guarantee.Can` / `matchesIff` 不含观测。"观测一致的单一动作"应改引 [`Observation.sharedIffCommon`](../../../formal/Dao/Core/Kernel/Observation.lean#L812-L815)，或删去"观测一致"四字。
+13. **第 1 类资源支配不等式的锚点：** [`MarginTransfer.lean#L126-L127`](../../../formal/Dao/Core/Dissipation/MarginTransfer.lean#L126-L127) 是 `PaidFromMargin` 的定义（"可读分数的增益由隐藏余量一比一支付"），与 `e_W ≤ b_M ∧ need_M ≤ m_W` 只是松散相关，应改为"受其启发的 `[构造/规范]`"。
 
 ---
 
@@ -128,12 +128,12 @@
 
 | V4 陈述 | 核验结果 |
 |---|---|
-| `Handoff.Channel ⟨move, report⟩`、`Common`、`after`；`observed` 只在 `∃ t, after` 时产生后继 | ✓ [`Handoff.lean#L20-L38`](../../../formal/Dao/Core/Handoff.lean#L20-L38)。`B'` 公式与 `after` 逐字对应；`Covers` 要求两条信道作用于同一个 `S`（L55-L57），V4 不再跨空间引用它，正确 |
+| `Handoff.Channel ⟨move, report⟩`、`Common`、`after`；`observed` 只在 `∃ t, after` 时产生后继 | ✓ [`Handoff.lean#L20-L38`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L38)。`B'` 公式与 `after` 逐字对应；`Covers` 要求两条信道作用于同一个 `S`（L55-L57），V4 不再跨空间引用它，正确 |
 | `Guarantee.matchesIff`、`sameIff` 在确定性情形下退化 | ✓ L43-L56、L208-L210 |
-| `WallTaint` 四位；`pureS1` 是值；`dischargeEff` 不带停机证明 | ✓ [`CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/CoproductAndCovering.lean#L671-L712) |
-| `checkCutMask` / `checkTaintPath` / `cutMaskAndTaintPathMutex` 只相对传入的写图成立；仓库内没有 `ControlReach` | ✓ [`Refinement.lean#L1060-L1100`](../../../formal/Dao/Alignment/Refinement.lean#L1060-L1100)；`LOOP.md#L24` 记有 "runtime-to-Lean open" |
-| `checkRatEpsQuotient` 的 `T·ε` 界只针对重复同一动作 `a` | ✓ [`RationalStochasticSlice.lean#L441-L458`](../../../formal/Dao/Analysis/RationalStochasticSlice.lean#L441-L458) |
-| `BayTraj` 5 字段；`bayStockConservation` 只用到 `harvestLe`；没有跨季求和引理 | ✓ [`MultiSeasonRegen.lean#L105-L116`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L116)。补这条引理只需几行：由 `balance` 与 `harvestLe` 得 `stock k ≤ stock (k+1) + harvest k`，再归纳求和 |
+| `WallTaint` 四位；`pureS1` 是值；`dischargeEff` 不带停机证明 | ✓ [`CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) |
+| `checkCutMask` / `checkTaintPath` / `cutMaskAndTaintPathMutex` 只相对传入的写图成立；仓库内没有 `ControlReach` | ✓ [`Refinement.lean#L1060-L1100`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1060-L1100)；`LOOP.md#L24` 记有 "runtime-to-Lean open" |
+| `checkRatEpsQuotient` 的 `T·ε` 界只针对重复同一动作 `a` | ✓ [`RationalStochasticSlice.lean#L441-L458`](../../../formal/Dao/Analysis/Probability/RationalStochastic.lean#L441-L458) |
+| `BayTraj` 5 字段；`bayStockConservation` 只用到 `harvestLe`；没有跨季求和引理 | ✓ [`MultiSeasonRegen.lean#L105-L116`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L116)。补这条引理只需几行：由 `balance` 与 `harvestLe` 得 `stock k ≤ stock (k+1) + harvest k`，再归纳求和 |
 | `multiSeasonSustainabilityIff` 的前提与结论；反例 `6, 10, 5, 2, 2, 5` 的逐季存量 | ✓ L380-L384；由 `stepStock`（L240-L244）手算得 `6 → 4 → 2 → 0 → 0` |
 | 雪蟹算术：`123.85 = 2477/20`，`28000/2477 ≈ 11.3040`，`25523/2477 ≈ 10.3040`，`0.9115` | ✓ 逐项复算无误 |
 | 10 个绑定器；第一分支不用 `hYes` | ✓（出处见 P2-1） |

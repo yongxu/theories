@@ -2,7 +2,7 @@
 
 > **审阅者：** Gemini 4 Neon (High)（独立只读审阅，未读其他审阅稿）  
 > **日期：** 2026-12-17  
-> **审阅对象：** [`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md)（对照 [`SYNTHESIS.zh.md`](SYNTHESIS.zh.md)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md)、[`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md)、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)、[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 及现役 `wen/crates/daoli-wen-{ti,li,dong}` 代码实况）  
+> **审阅对象：** [`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md)（对照 [`SYNTHESIS.zh.md`](SYNTHESIS.zh.md)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md)、[`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md)、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 及现役 `wen/crates/daoli-wen-{ti,li,dong}` 代码实况）  
 > **审阅聚焦：** 端到端架构可行性、Stage 1 原生表层语法与类型化 IR 设计、不把翻译层放进受信路径的 `KERNEL-0` 降落方案、以及 Stage 0 / Stage 1 的硬验收测试与停机线。  
 > **红线遵守：** 严格遵守 [`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)、[`DE-24`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L131)、[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)–[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145) 与 [`AGENTS.md`](../../../AGENTS.md#when-to-continue)。
 
@@ -28,17 +28,17 @@
 - **必要修补：** 必须明确 **「核不变、动力学入标准库 `Prelude-0` + 静态模态在 `WIR-1` 检查 + 轨迹/见证进核项」** 的三段式降落契约（详见第 二、三 节）。
 
 ### 2. `Cut` 不可逆性在非线性的 `KERNEL-0` 中无法单靠类型系统阻止「世界状态复用」
-- **代码与数学事实：** [`KERNEL-0`](../wen-unification/KERNEL-0.zh.md#L55-L58) 是标准直觉主义依赖类型论（μCIC），**不是线性/仿射类型论**；变量可以自由复制和丢弃。在 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L388-L403) 的 `irrevCutEscapesRollback` 中，`World` 不被回滚是因为 `modalChartStep` 构造上只改写积类型 `World × ScopedState Epi F` 的第二分量。
+- **代码与数学事实：** [`KERNEL-0`](../wen-unification/KERNEL-0.zh.md#L55-L58) 是标准直觉主义依赖类型论（μCIC），**不是线性/仿射类型论**；变量可以自由复制和丢弃。在 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L388-L403) 的 `irrevCutEscapesRollback` 中，`World` 不被回滚是因为 `modalChartStep` 构造上只改写积类型 `World × ScopedState Epi F` 的第二分量。
 - **工程漏洞：** 如果在 Stage 1 语言里把 `Cut` 仅仅实现成普通函数 `cut : World → Action → World`，用户完全可以保存落刀前的 `w0 : World`，执行 `w1 := cut w0 act` 后继续引用 `w0`，在语言层面伪造「物理回滚」。
 - **必要修补：** 必须采用**三层联防**：(a) `WIR-1` 静态检查层对 `WorldToken` 实施**仿射单次消费**且硬禁止在 `ScopedCharts` 块内出现 `Cut`；(b) 降落到 `KERNEL-0` 时固化为显式只增轨迹 `Trace P w0 acts w_end`（核验证世界步进与认识栈正交）；(c) 宿主运行时硬禁止在 [`Store::lin()`](../../../wen/crates/daoli-wen-ti/src/store.rs#L568-L578) 试探覆盖层内触发任何外部 `Cut` 副作用。
 
 ### 3. `Alt(w_t)` 逐词强制绑定会导致「不可写」或「伪填充过家家」
-- **问题所在：** [`10 §1 器官二`](10-conclusions-and-native-wen.zh.md#L53) 要求每段受控文进入核前显式绑定 `(Cover, w_t, Prior₀, Alt(w_t))`，缺一项就降落为带洞余律。在 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L51-L68) 的最小见证中，`Alt` 只是一个 `Bool`；但落到真实语句上，`Alt(w_t)` 若被误解为**每个字元都必须手写对比集合**，会导致书写爆炸，逼出「填个假单元素集合过关」的新型过家家。
+- **问题所在：** [`10 §1 器官二`](10-conclusions-and-native-wen.zh.md#L53) 要求每段受控文进入核前显式绑定 `(Cover, w_t, Prior₀, Alt(w_t))`，缺一项就降落为带洞余律。在 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L51-L68) 的最小见证中，`Alt` 只是一个 `Bool`；但落到真实语句上，`Alt(w_t)` 若被误解为**每个字元都必须手写对比集合**，会导致书写爆炸，逼出「填个假单元素集合过关」的新型过家家。
 - **必要修补：** `Alt` 的本质是**槽位级（paradigmatic slot）而非逐字级**，且必须一等区分 **`closed`（有限封闭枚举归纳族，支持穷尽消去）** 与 **`open`（开放未穷尽域，天然携带 `验` 设定标记，禁止静默宣称穷尽）**。
 
 ### 4. `CoverSite` 与 `ScopedCharts` 的交叉嵌套边界未定义，且粘合判定不可判定
 - **问题所在：** [`10`](10-conclusions-and-native-wen.zh.md#L55-L56) 并列要求 `CoverSite`（非树交叉粘合）和 `ScopedCharts`（LIFO 压栈/封口），但未规定两者嵌套时的合法性：
-  - 若允许 `CoverSite` 的跨度穿过一个未封口的 `PushChart` 边界把外层节点和内层反事实假设粘在一起，`outerFramesPreserved`（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L323-L328)）会被直接击穿；
+  - 若允许 `CoverSite` 的跨度穿过一个未封口的 `PushChart` 边界把外层节点和内层反事实假设粘在一起，`outerFramesPreserved`（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L323-L328)）会被直接击穿；
   - 蓝图要求「出现 `CoverTwistHolonomy` 环戾时立即显影冲突并阻断封口」，但在一般依赖类型论里「判定是否存在 `CompatCocone`」是**不可判定的**。
 - **必要修补：** (a) **分层嵌套纪律：** `CoverSite` 只能粘合**已封口的片区面（sealed face）**，禁止跨越未关闭的 `PushChart` 帧；`ScopedCharts` 只能在单个片区内部或整体已封口状态上开启。(b) **三分结果：** 重叠区边界投影若定义等价（def-eq）则自动通过；否则必须显式给出 `glue` 见证项（`定`）或环戾反驳项 `→ 空`（`悖`），缺失见证时诚实落为带洞余律（`未`）。
 
@@ -270,7 +270,7 @@ chart SeasonDecision (w0 : World, epi0 : ScopedState (Prod Bool Bool) Bool)
 | `alt ... open` | 载体类型 + 一条显式 `Posit(验, open_id)` | 任何宣称「遍历完所有原因」的证明必然在 `PositSet` 中暴露 `open_id` | 堵死「把开放现实当封闭集合」的隐性外推 |
 | 键控步进 `(Cover, w_t, Prior₀, Alt)` | 对 `Prelude-0` `runUnder` 显式传入键三元组实参 `(cover_val, prior_key, alt_key)` | 核检查转移函数类型确实接受并使用了键参数 | 绝不把四元组擦除成裸 `List W` |
 | `CoverSite` + `overlap` | `Prelude-0` 归纳记录 `CoverSite` + 显式 `CompatCocone` 见证（或 `→ 空` 反驳，或带洞 `Π` 余律） | 核检查每个重叠区的相等见证或环戾反驳 | 缺粘合证明时绝不静默跳过，必产出 `Π h_glue` 洞 |
-| `ScopedCharts` (`push/pop`) | `Prelude-0` 的 `ScopedState / ChartOp / evalChartOp / runInner / rollbackSeal / lossyFaceSeal` 项 | 核直接归约并验证回滚等式或 `FiberSplit` 分裂见证 | 与 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L267-L405) 保持 1-to-1 可架桥同构 |
+| `ScopedCharts` (`push/pop`) | `Prelude-0` 的 `ScopedState / ChartOp / evalChartOp / runInner / rollbackSeal / lossyFaceSeal` 项 | 核直接归约并验证回滚等式或 `FiberSplit` 分裂见证 | 与 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L267-L405) 保持 1-to-1 可架桥同构 |
 | 不可逆 `Cut` | `Prelude-0` `Process World Act` + 显式只增轨迹 `Trace P w0 acts w_end` 与 `World × ScopedState` 分层项 | 核检查 `World` 确沿 `P.step` 前进且认识 `pop` 不触碰 `World` 分量 | 仿射句柄由 `WIR-1` 静检 + 宿主禁 `Store::lin()` 外溢兜底，核内只验纯轨迹 |
 | 四值裁决 `定 / 缺 / 悖 / 未` | `定`: `C`；`悖`: `C → 空`；`缺`: `FiberSplit` 或双边反驳对；`未`: `Π (h₁:T₁)…(hₖ:Tₖ). C` | **四种裁决（含 `未` 余律）全部是闭合的 `KERNEL-0` 条目**，由核验完返回 `(FaceId, RootId, PositSet)` | 彻底消灭模板兜底与无检查占位符 |
 

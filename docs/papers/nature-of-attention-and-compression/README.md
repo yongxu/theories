@@ -2,7 +2,7 @@
 
 > **主稿：** [`paper-zh.md`](paper-zh.md) · **English Companion:** [`paper-en.md`](paper-en.md)  
 > **机检声明清单：** [`citations.json`](citations.json) · **独立核查脚本：** [`verify_citations.py`](verify_citations.py)  
-> **Rank-0 零公理核心：** [`formal/Dao/Core/AttentionAndCompression.lean`](../../../formal/Dao/Core/AttentionAndCompression.lean)（`Init`-only · `set_option genInjectivity false` · `148` 公开（`208` 含私有与辅助项）常量全量 `collectAxioms == []`，零例外 · `0` 警告）
+> **Rank-0 零公理核心：** [`formal/Dao/Core/AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean)（`Init`-only · `set_option genInjectivity false` · `148` 公开（`208` 含私有与辅助项）常量全量 `collectAxioms == []`，零例外 · `0` 警告）
 
 ---
 

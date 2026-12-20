@@ -32,7 +32,7 @@
 | **Morse 理论临界点** | [`README.zh.md`](README.zh.md#L48)、[`04`](04-classical-text-anatomy.zh.md#L109) | 条件分岔点或布尔翻转（如 `可` 从助动词变为谓词） | 没有光滑函数 $f: M \to \mathbb{R}$、没有非退化 Hessian、没有指标定理；只是「断句位置改变语法分支」。 |
 | **Grothendieck 纤维化（Fibration）** | [`02`](02-scope-and-multiscale.zh.md#L99-L106) | 集合论逆像 `p⁻¹(b)`（`YunPreimage`）、存在象 `pushforwardPred` 与有限图册 `CompatCocone` | 未定义笛卡尔态射（Cartesian morphism）、劈分（cleavage）或 Beck-Chevalley 条件；拿范畴论重词包装普通纤维切片。 |
 | **虚词「拓扑手术算子」** | [`02`](02-scope-and-multiscale.zh.md#L30-L45) | 集合理解 `{s // P s}`（`者`）、通道寻址（`于`）、条件分支（`则`） | 把 `filter` / `Σ`-类型和 `if-then` 叫做「拓扑手术」，且单字多义击穿固定映射（例如 `以` 在 `作师说以贻之` 是不可逆目的，不是可回退的 `enterTemporaryLens`）。 |
-| **把 `白马非马` 叫「莫比乌斯和乐扭曲」** | [`01`](01-minimal-math-model.zh.md#L118-L129)、[`02`](02-scope-and-multiscale.zh.md#L198)、[`04`](04-classical-text-anatomy.zh.md#L115-L132) | 同一符号 `非` 在内涵相等（`色 ≠ 形`）与外延包含（`White ∧ Horse ⊈ Horse`）间的**类型混淆/偷换** | [`ScaleUnit.mobiusAtlas`](../../../formal/Dao/Core/ScaleUnit.lean#L930) 是统一 `Bool` 值域上闭环链无不动点；而 `白马非马` 并无闭环变量赋值矛盾，在带类型核里第 4 步直接报**类型错**而非 `TwistHolonomy`！ |
+| **把 `白马非马` 叫「莫比乌斯和乐扭曲」** | [`01`](01-minimal-math-model.zh.md#L118-L129)、[`02`](02-scope-and-multiscale.zh.md#L198)、[`04`](04-classical-text-anatomy.zh.md#L115-L132) | 同一符号 `非` 在内涵相等（`色 ≠ 形`）与外延包含（`White ∧ Horse ⊈ Horse`）间的**类型混淆/偷换** | [`ScaleUnit.mobiusAtlas`](../../../formal/Dao/Core/Structure/HorizonAtlas.lean) 是统一 `Bool` 值域上闭环链无不动点；而 `白马非马` 并无闭环变量赋值矛盾，在带类型核里第 4 步直接报**类型错**而非 `TwistHolonomy`！ |
 
 ### 2.2 分轨「过家家」病灶深挖
 
@@ -51,7 +51,7 @@
    - **越界声明（触及 `DE-30` 红线）：** Line 22 声称「仓库现有 `0` 公理形式化已经把『演化回来』的**几乎全部**几何与因果部件拆解并证出」。而 `05` 自己在 §7 诚实承认：**探针怎么被发现的（`cachedInattentionSplit` 的输入 `probe`）完全未形式化**、Rust 微核 `daoli-kernel-v2` 的 `StageOpenCert` 第 2/3 票只验 `Pi/App` 语法形不验语义、自然语言演化的 `c_drift` 无法无作弊量化。把「已知探针之后的合法升维证明」与「尚未解决的发现问题 + 未落地的核门禁」画成一张 `Stage A → B → C → D` 全闭环流程图，是把局部零件当成完整引擎。
    - **过度类比：** 案例 1 把复数域 $\mathbb{C} \cong \mathbb{R}[X]/(X^2+1)$ 硬说成 `endogenousSigmaGenesis`（后者是**仅在冲突等价类 `inSplitClass` 上生长 `ULift Bool`、其余保持 `PUnit` 的局部纤维扩张**，而 $\mathbb{C}$ 是全局将整个实域扩张为二维代数封闭域）；案例 4 将 `AdaptiveHorizons` 的固定深度奇偶壁（`3-XOR`）与 `DE-26` 里 LLM LoRA 低秩线性消融导致的共轭反冲混为一谈。
 6. **[`06`](06-neural-and-wen-bridge.zh.md)：玩具几何到全尺寸 LLM 的外推余威，以及 `ONE-WEN` 方案 D 过度乐观**  
-   - **LLM 隐流形对应外推风险：** 尽管 `06` 在 §1.1 最右栏诚实列出 `EX3-H1`（`ρ=0.028571` 否决）、`EX4-H1`（SNR `<1.25` 否决）和 `E2b_H1`（`3-XOR` `0.6683 < 0.85` 否决），仍在总结中把 Transformer 注意力头直接对应到「动态 `CoverSite` 覆盖粘合」——而 [`AttentionAndICL.lean#L891`](../../../formal/Dao/Learning/AttentionAndICL.lean#L891) 证出的 `linearAttentionEqOneStepGd` 是**线性关联记忆的一步平方风险梯度下降**，根本不做 `CompatCocone` 重叠一致性校验。
+   - **LLM 隐流形对应外推风险：** 尽管 `06` 在 §1.1 最右栏诚实列出 `EX3-H1`（`ρ=0.028571` 否决）、`EX4-H1`（SNR `<1.25` 否决）和 `E2b_H1`（`3-XOR` `0.6683 < 0.85` 否决），仍在总结中把 Transformer 注意力头直接对应到「动态 `CoverSite` 覆盖粘合」——而 [`AttentionAndICL.lean#L891`](../../../formal/Dao/Learning/Neural/AttentionAndICL.lean#L891) 证出的 `linearAttentionEqOneStepGd` 是**线性关联记忆的一步平方风险梯度下降**，根本不做 `CompatCocone` 重叠一致性校验。
    - **方案 D 缺乏实证底座却占「目标演化态」高地：** `06` 力推的方案 D（`ONE-WEN` 带洞核 + 神经提议器）目前**尚未实施**，其依赖的 `wen4` 栈仍有 `172/256` 非保真旧债（`DE-27`）和 `24.71%` 核子句丢弃（`DE-28`）；而仓内唯一跑了实测的方案 C（`mirror/ × wen/`）刚在 `MIR-RRI-2 v3` 上以 `BenFPR 0.3600`、`p=0.122078` 败给 `Arm2_ProvenanceOnly`（`DE-24` 红线仍在发烫）。
 
 ---

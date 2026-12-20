@@ -1,7 +1,7 @@
 # 《文》的最小正交元范畴体系：全仓切分审计、统一本体与五锚点压力测试
 
 > **所属批次：** Wave 5 · 第一性原理元范畴独立推导（严格独立完成：未阅读同批 `11`、`12`、`14`、`15` 号文档）  
-> **参考基线：** [`AGENTS.md`](../../../AGENTS.md)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md)、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)、[`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md)、[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)、[`Observation.lean`](../../../formal/Dao/Core/Observation.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean) 与红牌登记簿 [`DE-23`–`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130-L145)  
+> **参考基线：** [`AGENTS.md`](../../../AGENTS.md)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md)、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)、[`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) 与红牌登记簿 [`DE-23`–`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130-L145)  
 > **证据地位标注：** `[Dao 已证]`（仓内无公理 Lean 定理）、`[读码·已核]`（直接读源码或 JSON 账本核实）、`[实证锚点]`（仓内实测/原典记录）、`[构造/推演]`（第一性原理推导）、`[可证伪/开放]`（待后续实测检验或可推翻条件）。
 
 ---
@@ -12,11 +12,11 @@
 
 | 编号 | 元范畴 | 核心定义（回答什么原问题） | 在系统中的最小承载 | 绝不可合并的对象（隔离铁证） |
 |---|---|---|---|---|
-| **C1** | **理式 (`Form`)** | 什么推导仅凭构造与转换规则成立？ | `KERNEL-0` 的 7 项 / 5 层级 / 5 转换 / `Def`（含「律」）与严正性 `IndDesc` | ≠ `C4` 设定（[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean) `验 ⊭` / `独 ⊭`）；≠ `C2` 表层图册（`M1-STOP-2`） |
-| **C2** | **境域 (`Context-Atlas`)** | 当下可逆地持有何种前提、导入先验与片区覆盖？ | `Γ` 望远镜、`Prior₀`、统一图册 `ChartAtlas`（含 `CoverSite` 与 `ScopedCharts`） | ≠ `C3` 观窗（`语境 ≠ 观察窗`）；≠ `C5` 世行（[`SerialStream.lean#L391`](../../../formal/Dao/Core/SerialStream.lean#L391) `irrevCutEscapesRollback`） |
-| **C3** | **观窗 (`Window`)** | 哪个商投影遮蔽了哪些差异、还缺什么、能否下判？ | 商映射 `obs : S → Q`、`Alt` 备选空间、有损封口 `lossyFaceSeal`、带见证四值裁决 `{定, 缺, 悖, 未}` | ≠ `C2` 境域（[`Observation.lean#L117`](../../../formal/Dao/Core/Observation.lean#L117) `closedIffNotFiberSplit`）；≠ `C6` 外证回执态 |
+| **C1** | **理式 (`Form`)** | 什么推导仅凭构造与转换规则成立？ | `KERNEL-0` 的 7 项 / 5 层级 / 5 转换 / `Def`（含「律」）与严正性 `IndDesc` | ≠ `C4` 设定（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) `验 ⊭` / `独 ⊭`）；≠ `C2` 表层图册（`M1-STOP-2`） |
+| **C2** | **境域 (`Context-Atlas`)** | 当下可逆地持有何种前提、导入先验与片区覆盖？ | `Γ` 望远镜、`Prior₀`、统一图册 `ChartAtlas`（含 `CoverSite` 与 `ScopedCharts`） | ≠ `C3` 观窗（`语境 ≠ 观察窗`）；≠ `C5` 世行（[`SerialStream.lean#L391`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391) `irrevCutEscapesRollback`） |
+| **C3** | **观窗 (`Window`)** | 哪个商投影遮蔽了哪些差异、还缺什么、能否下判？ | 商映射 `obs : S → Q`、`Alt` 备选空间、有损封口 `lossyFaceSeal`、带见证四值裁决 `{定, 缺, 悖, 未}` | ≠ `C2` 境域（[`Observation.lean#L117`](../../../formal/Dao/Core/Kernel/Observation.lean#L117) `closedIffNotFiberSplit`）；≠ `C6` 外证回执态 |
 | **C4** | **设定 (`Posit`)** | 哪条非推导的开放承诺正在支撑结论或世界绑定？ | 统一 `(PositId, Tag ∈ {验, 愿, 闻}, Pred)`（**合一流内 `Posit` 与桥接 `BridgePosit`**） | ≠ `C1` 理式（`理 ≠ 验 ≠ 愿`）；≠ `C6` 外证（一个 `Posit` 可对应 `0`/冲突/驳斥回执） |
-| **C5** | **世行 (`World-Cut`)** | 哪个不可逆的现实对象被绑定或被不可逆地改变了？ | `WorldToken`（仿射单次消费）、`ApplicationRecord (UseId)`、四态 `Cut` 协议 | ≠ `C2` 境域（`可逆推演 ≠ 不可逆落刀`，[`SerialStream.lean#L225`](../../../formal/Dao/Core/SerialStream.lean#L225)） |
+| **C5** | **世行 (`World-Cut`)** | 哪个不可逆的现实对象被绑定或被不可逆地改变了？ | `WorldToken`（仿射单次消费）、`ApplicationRecord (UseId)`、四态 `Cut` 协议 | ≠ `C2` 境域（`可逆推演 ≠ 不可逆落刀`，[`SerialStream.lean#L225`](../../../formal/Dao/Core/Communication/SerialStream.lean#L225)） |
 | **C6** | **外证 (`Receipt`)** | 外部观测或宿主运行究竟支持、模糊还是驳斥某条 `验` 设定？ | `RealityReceipt`（`Supports / Refutes / Straddles / Conflict / Unrun`、口径/单位/有效窗）与 `S2/S1` 适配器 | ≠ `C3` 形式四值（驳回桥设定不让纯理变 `缺`）；≠ `C4` 设定本身（堵死 `P0-4`） |
 
 **三条横贯全系统的结构纪律（不是第 7 个元范畴，而是跨越 `C1`–`C6` 的不变量）：**
@@ -49,8 +49,8 @@
   - **最深洞见（完全保留）：** `ONE-WEN` 最早指出「不要强行合一语境、世界状态与观察窗」，并严格分清了 `缺`（有双边分裂或缺失中介见证）与 `未`（未搜到或尚缺义务，即 `unmapped_yet`）。
   - **现实断层：** ① 彼时仓库尚未落地统一机制，导致 `daoli-wen4-elab`（[`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json)：`172/256` 骨架/模板）、`daoli-wen4-exec`（[`parser.rs#L967`](../../../wen/history/wen4-archive/daoli-wen4-exec/src/parser.rs#L967) 静默丢句）与 `daoli-wen-dong` 各自为政；② `ONE-WEN §2` 对「世界状态」「观察窗」尚未展开 `ApplicationRecord` 与非二值 `Receipt` 的闭环接口。
 
-### 1.3 `SerialStream` 切分（[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)）
-- **现有切分：** 四元组键控 `(Cover, w, Prior₀, Alt)`（[`ablationStep`](../../../formal/Dao/Core/SerialStream.lean#L52-L75)）；`ContractiveSync`（`Synced ↔ 联合商重置`，单射/双射步进永不同步）；`FalseConsensusAndCuts`（表面 `Prod.fst` 假共识 vs 决前探针 `preCutProbeRestoresShared` vs 吸收态 `irrevCutEscapesRollback`）；`CrossingVsStack`（`Span`、`ProperlyNested`、交叉 `(0,2)/(1,3)` 击穿栈嵌套并诱发 `FiberSplit`）；`ScopedCharts`（`ScopedState`、`ChartOp{inner, push, pop}`、`rollbackSeal` vs `lossyFaceSeal`）。
+### 1.3 `SerialStream` 切分（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)）
+- **现有切分：** 四元组键控 `(Cover, w, Prior₀, Alt)`（[`ablationStep`](../../../formal/Dao/Core/Communication/SerialStream.lean#L52-L75)）；`ContractiveSync`（`Synced ↔ 联合商重置`，单射/双射步进永不同步）；`FalseConsensusAndCuts`（表面 `Prod.fst` 假共识 vs 决前探针 `preCutProbeRestoresShared` vs 吸收态 `irrevCutEscapesRollback`）；`CrossingVsStack`（`Span`、`ProperlyNested`、交叉 `(0,2)/(1,3)` 击穿栈嵌套并诱发 `FiberSplit`）；`ScopedCharts`（`ScopedState`、`ChartOp{inner, push, pop}`、`rollbackSeal` vs `lossyFaceSeal`）。
 - **审计结论：**
   - **不可替代的定理锚点（`[Dao 已证]` `#[]` 公理）：** `irrevCutEscapesRollback` 证明了可逆试探栈与不可逆世界落刀不可合一；`crossingSpansNotProperlyNested` 与 `flatteningCrossingCreatesFiberSplit` 证明了树状栈无法覆盖交叉绑定；`lossySealCreatesFiberSplit` 证明了有损封口必生纤维分裂。
   - **表层过载风险（[`review-opus §2.2`](review-opus.zh.md#L42-L50)、[`review-astra`](review-astra.zh.md#L562)）：** `ablationStep` 把 `cover, prior, alt` 写成 3 个 `xor` 比特，仅证了「步进依赖哪个键就得传哪个键」（`bareStreamExactIffKeyIndep`），并未证明受控表层语法必须把四元组逐句硬塞成 4 项样板。在我们的体系里，`(Cover, Prior₀, Alt)` 被还原为正交元范畴上的坐标投影，而非强加于所有算术表达式的语法税。
@@ -91,10 +91,10 @@
 
 | 不可合并边界 | 仓内定理 / 源码实证见证 | 若强行合并会发生什么致命故障 |
 |---|---|---|
-| **`C1 理式` ≠ `C4 设定` (`理 ≠ 验 ≠ 愿`)** | [`FiniteLog.exactRange`](../../../formal/Dao/Core/FiniteLog.lean#L143) / [`Boundaries.agreeRefutesExactClassifier`](../../../formal/Dao/Core/Boundaries.lean#L49)（`验 ⊭`）；[`ParamIndep.notEntails`](../../../formal/Dao/Core/Boundaries.lean#L174)（`独 ⊭`） | 混淆「模型内 0 公理推演」与「开放未来成立 / 价值最优」，正是 [`ONE-WEN §3 L90`](../wen-unification/ONE-WEN.zh.md#L90) 误标墙及雪蟹 `S3-ADV-04` 漏放的根源 |
-| **`C2 境域` ≠ `C5 世行` (`可逆推演 ≠ 不可逆落刀`)** | [`SerialStream.pushPopRollbackExact`](../../../formal/Dao/Core/SerialStream.lean#L347) vs [`irrevCutEscapesRollback`](../../../formal/Dao/Core/SerialStream.lean#L391)（`absorbingCutBlocksReturn`） | 在 `scope` 反事实推演中执行现实动作，或以为认识论回滚能恢复已枯竭的真实鱼群/雪蟹存量 |
-| **`C2 境域` ≠ `C3 观窗` (`语境 ≠ 观察窗`)** | [`Observation.closedIffNotFiberSplit`](../../../formal/Dao/Core/Observation.lean#L117)、[`wideningRefinesSeparates`](../../../formal/Dao/Core/Observation.lean#L287)、[`Boundaries.extractorBlindspotWall`](../../../formal/Dao/Core/Boundaries.lean#L121) | 把「观察窗口太粗导致的不可分辨分裂（`缺`）」误判为「还没补充某个前提（`未`）」，且丢失 `Alt` 缺席对比信号（`B4`） |
-| **`C3 观窗` ≠ `C5 世行` (`观察商 ≠ 世界变更`)** | [`SerialStream.surfaceSyncAllowsDecisionConflict`](../../../formal/Dao/Core/SerialStream.lean#L202)、`samplingDeadlineInstance` | 混淆「此刻还能看见什么」与「在截止期限前是否已经执行不可逆提交」 |
+| **`C1 理式` ≠ `C4 设定` (`理 ≠ 验 ≠ 愿`)** | [`FiniteLog.exactRange`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L143) / [`Boundaries.agreeRefutesExactClassifier`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L49)（`验 ⊭`）；[`ParamIndep.notEntails`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L174)（`独 ⊭`） | 混淆「模型内 0 公理推演」与「开放未来成立 / 价值最优」，正是 [`ONE-WEN §3 L90`](../wen-unification/ONE-WEN.zh.md#L90) 误标墙及雪蟹 `S3-ADV-04` 漏放的根源 |
+| **`C2 境域` ≠ `C5 世行` (`可逆推演 ≠ 不可逆落刀`)** | [`SerialStream.pushPopRollbackExact`](../../../formal/Dao/Core/Communication/SerialStream.lean#L347) vs [`irrevCutEscapesRollback`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391)（`absorbingCutBlocksReturn`） | 在 `scope` 反事实推演中执行现实动作，或以为认识论回滚能恢复已枯竭的真实鱼群/雪蟹存量 |
+| **`C2 境域` ≠ `C3 观窗` (`语境 ≠ 观察窗`)** | [`Observation.closedIffNotFiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L117)、[`wideningRefinesSeparates`](../../../formal/Dao/Core/Kernel/Observation.lean#L287)、[`Boundaries.extractorBlindspotWall`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121) | 把「观察窗口太粗导致的不可分辨分裂（`缺`）」误判为「还没补充某个前提（`未`）」，且丢失 `Alt` 缺席对比信号（`B4`） |
+| **`C3 观窗` ≠ `C5 世行` (`观察商 ≠ 世界变更`)** | [`SerialStream.surfaceSyncAllowsDecisionConflict`](../../../formal/Dao/Core/Communication/SerialStream.lean#L202)、`samplingDeadlineInstance` | 混淆「此刻还能看见什么」与「在截止期限前是否已经执行不可逆提交」 |
 | **`C4 设定` ≠ `C6 外证` (`Posit ≠ Receipt`)** | [`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119) & [`receipt_adapters.py#L414-L426`](../../../mirror/receipt_adapters.py#L414-L426)（Astra `P0-4` 实证） | 把「脚本可重跑且 `verified=true`（但极性为 `Refutes` 驳回雪蟹）」当成「前提为真」，跨命题误签 `EXACT_ON_DECLARED_CLASS`；或把桥被驳斥误标成定理 `缺` |
 | **`C1 理式` ≠ `C2 境域` (`核内演算 ≠ 表层图册`)** | [`KERNEL-0 §2.1`](../wen-unification/KERNEL-0.zh.md#L53)、[`NATIVE-WEN-BLUEPRINT` `M1-STOP-2`](NATIVE-WEN-BLUEPRINT.zh.md#L413) | 若把 `CoverSite` / `ScopedCharts` / `Prior₀` 塞进受信核，将重演 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) `9,084` 行膨胀与非均匀归纳漏洞（[`DE-29`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L143)） |
 
@@ -118,7 +118,7 @@
 ### 3.1 为何 `Posit` 与 `BridgePosit` 会分裂？如何统一？
 
 - **病灶诊断（`[读码·已核]`）：**  
-  在 [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md#L155) 中，`Posit` 被定义为「库内条目中的自由带标假定」，其典型场景是一条定理由 `axiom / posit` 起步；而 [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110) 把封闭非负假设 `regen : Nat → Nat` 编码进结构体字段类型 `BayTraj`，使定理成为 **0 公理纯 `理`**（核内 `posit_cone = ∅`）。  
+  在 [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md#L155) 中，`Posit` 被定义为「库内条目中的自由带标假定」，其典型场景是一条定理由 `axiom / posit` 起步；而 [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110) 把封闭非负假设 `regen : Nat → Nat` 编码进结构体字段类型 `BayTraj`，使定理成为 **0 公理纯 `理`**（核内 `posit_cone = ∅`）。  
   [`10-conclusions`](10-conclusions-and-native-wen.zh.md#L75) 仅扫描核内 `posit_cone`，因而对雪蟹 `S3-ADV-04` 完全盲视；Wave 4（[`review-opus §3.1`](review-opus.zh.md#L63-L77)、[`NATIVE-WEN-BLUEPRINT §3.3`](NATIVE-WEN-BLUEPRINT.zh.md#L175-L192)）为堵此洞在 Layer 3 增设 `BridgePosit`，却保留了「核内 `Posit` vs 核外 `BridgePosit`」的两套命名与两套数据表错觉。
 - **第一性原理统一（`[构造/推演]`）：**  
   `KERNEL-0 §4` 早已点破：**「设定和前提是同一样东西的开与闭」**。
@@ -129,9 +129,9 @@
 ### 3.2 为何 `Cover` 与 `Scope` 会分裂？如何统一而不破坏正交性？
 
 - **病灶诊断（`[读码·已核]`）：**  
-  在 [`02-scope-and-multiscale.zh.md`](02-scope-and-multiscale.zh.md#L216) 与 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean#L233-L405) 中，存在两套看起来平行且摩擦的机制：处理交叉绑定（`互文`）与多断句的 **`CoverSite`**，以及处理局部试探回滚的 **`ScopedCharts`**（`push/inner/pop`）。[`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md#L43) 尖锐指出：Wave 2 把两者并排焊死，却给不出何时压栈、何时开交叠片的调度判据；而在四元组 `(Cover, w_t, Prior₀, Alt)` 中，`Cover` 又成了孤立的外部输入键。
+  在 [`02-scope-and-multiscale.zh.md`](02-scope-and-multiscale.zh.md#L216) 与 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L233-L405) 中，存在两套看起来平行且摩擦的机制：处理交叉绑定（`互文`）与多断句的 **`CoverSite`**，以及处理局部试探回滚的 **`ScopedCharts`**（`push/inner/pop`）。[`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md#L43) 尖锐指出：Wave 2 把两者并排焊死，却给不出何时压栈、何时开交叠片的调度判据；而在四元组 `(Cover, w_t, Prior₀, Alt)` 中，`Cover` 又成了孤立的外部输入键。
 - **第一性原理统一（`[Dao 已证]` + `[构造/推演]`）：**  
-  [`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/SerialStream.lean#L241-L264) 已经给出了精确的数学分水岭——**`ProperlyNested a b`**（两跨度不交或严格真嵌套）：
+  [`SerialStream.lean#L241-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L241-L264) 已经给出了精确的数学分水岭——**`ProperlyNested a b`**（两跨度不交或严格真嵌套）：
   1. **`Scope` 不是独立于 `Cover` 的另一个宇宙，而是 `ChartAtlas` 在「跨度满足 `ProperlyNested` 且处于可逆推演模态（`Rehearsal`）」时的树状 LIFO 特化。** 在此特化下，`CoverSite` 的重叠粘合退化为 `pushPopRollbackExact`（保存外栈并在退出时精确还原）。
   2. **一旦跨度违反 `ProperlyNested`（如交叉跨度 `(0,2)` 与 `(1,3)`，`crossingSpansNotProperlyNested`），强行压平为单个 `Scope` 必诱导 `FiberSplit`（`flatteningCrossingCreatesFiberSplit`）**；此时 `ChartAtlas` 机械路由至一般 **`CoverSite` 重叠图册**，要求显式给出 `CompatCocone` 粘合见证（否则输出 `缺` 或 `悖` 或 `?h_glue`）。
   3. **把误焊进 `Scope` 的另外两件事剥回各自元范畴：**
@@ -165,7 +165,7 @@
 
 ### 4.1 锚点 (a)：`闭蕴破证`（纯逻辑）
 
-- **仓内锚点（`[读码·已核]` + `[Dao 已证]`）：** [`wen/wen-native/01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（`agree_refutes_closed_cert`）、[`wen/bridges/AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)、[`Observation.lean#L258-L266`](../../../formal/Dao/Core/Observation.lean#L258-L266)（`agreeRefutesClosedCert`）。
+- **仓内锚点（`[读码·已核]` + `[Dao 已证]`）：** [`wen/wen-native/01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（`agree_refutes_closed_cert`）、[`wen/bridges/AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)、[`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)（`agreeRefutesClosedCert`）。
 - **六元体系拆解与通过验证：**
   1. **`C1 理式`：** `闭蕴破证` 是一条 `Def`（`transparent = false`, `ty : Sort(Zero)` = 「律」），其望远镜 `Γ` 显式列出 `(U, Agree, PropU, u1, u2, hAgree, hYes, hNo, cert, hClosed)`，构造三合取证明项。
   2. **`C4 设定`：** `posit_cone = ∅`（纯 `理`）。虽然命题内容谈论观察等价 `Agree` 与证书 `cert`，但**墙标签标记的是认识论依赖来源而非主题词**——六元模型从结构上禁止重演 [`ONE-WEN §3 L90`](../wen-unification/ONE-WEN.zh.md#L90) 把「`验不推常` / `独不推义`」误标成 `验/愿` 墙的错误。
@@ -174,7 +174,7 @@
 
 ### 4.2 锚点 (b)：`民可使由之不可使知之`（无标点多覆盖）
 
-- **仓内锚点（`[实证锚点]` + `[Dao 已证]`）：** [`04-classical-text-anatomy.zh.md#L96-L112`](04-classical-text-anatomy.zh.md#L96-L112)（对抗例 `B1`）、[`FiniteLog.lean#L71-L102`](../../../formal/Dao/Core/FiniteLog.lean#L71-L102)（`PrefixSplit` / `splitPassesBad`）。
+- **仓内锚点（`[实证锚点]` + `[Dao 已证]`）：** [`04-classical-text-anatomy.zh.md#L96-L112`](04-classical-text-anatomy.zh.md#L96-L112)（对抗例 `B1`）、[`FiniteLog.lean#L71-L102`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L71-L102)（`PrefixSplit` / `splitPassesBad`）。
 - **六元体系拆解与通过验证：**
   1. **`S2` 原始字流 ≠ `C1`：** 10 字无标点序列本身只是非信任 `S2` 输入（进入 `mirror/native_wen_proposer.py`），绝不直接进 `KERNEL-0` 强行定型。
   2. **`C2 境域` 显影互斥覆盖：** 同一字流合法诱导两套不兼容的 `Cover` 切分：
@@ -185,7 +185,7 @@
 
 ### 4.3 锚点 (c)：`秦时明月汉时关`（交叉绑定 / `互文`）
 
-- **仓内锚点（`[构造/推演]` + `[Dao 已证]`）：** [`02-scope-and-multiscale.zh.md#L131-L135`](02-scope-and-multiscale.zh.md#L131-L135)、[`SerialStream.lean#L235-L264`](../../../formal/Dao/Core/SerialStream.lean#L235-L264)（`Span`、`ProperlyNested`、`crossingSpansNotProperlyNested`、`flatteningCrossingCreatesFiberSplit`）。
+- **仓内锚点（`[构造/推演]` + `[Dao 已证]`）：** [`02-scope-and-multiscale.zh.md#L131-L135`](02-scope-and-multiscale.zh.md#L131-L135)、[`SerialStream.lean#L235-L264`](../../../formal/Dao/Core/Communication/SerialStream.lean#L235-L264)（`Span`、`ProperlyNested`、`crossingSpansNotProperlyNested`、`flatteningCrossingCreatesFiberSplit`）。
 - **六元体系拆解与通过验证：**
   1. **为什么单树 `Scope` 必败：** 若按相邻字序强切成两棵互斥树 `[秦时 明月]` 与 `[汉时 关]`，语义退化为错误的字面拼凑；若把语义依赖写成交叉跨度 `(0, 2)`（`秦时—汉时`）与 `(1, 3)`（`明月—关`），`crossingSpansNotProperlyNested` 直接证伪了 `ProperlyNested`，而压平为单层统一作用域又会触发 `flatteningCrossingCreatesFiberSplit`（`C3` 爆发 `缺`）。
   2. **统一 `C2 境域`（`ChartAtlas`）的无缝路由：** 由于跨度不满足 `ProperlyNested`，`C2` **自动不走 LIFO `Scope` 栈**，而是切入一般 **`CoverSite` 交叠图册**：建立时间维片区 `U_time = [秦时, 汉时]` 与物象维片区 `U_obj = [明月, 关]`（或交叉跨度 `[0..2]` 与 `[1..3]` 的笛卡尔乘积重叠域），经 `CompatCocone` 粘合为直积语义 `(秦时 ⊕ 汉时) × (明月 ⊕ 关)`。
@@ -193,7 +193,7 @@
 
 ### 4.4 锚点 (d)：`EBS-SNOW-CRAB`（`BayTraj.balance` 0 公理纯定理 vs `11.304×` 现实崩盘）
 
-- **仓内锚点（`[Dao 已证]` + `[实证锚点]` + `[读码·已核]`）：** [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py)、[`receipt_adapters.py#L397-L434`](../../../mirror/receipt_adapters.py#L397-L434)、[`thermometer.py#L113-L129`](../../../mirror/thermometer.py#L113-L129)。
+- **仓内锚点（`[Dao 已证]` + `[实证锚点]` + `[读码·已核]`）：** [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py)、[`receipt_adapters.py#L397-L434`](../../../mirror/receipt_adapters.py#L397-L434)、[`thermometer.py#L113-L129`](../../../mirror/thermometer.py#L113-L129)。
 - **为什么旧方案漏放、六元体系如何一次性击穿：**
   1. **`C1 理式` 纹丝不动：** `MultiSeasonRegen` 把非负闭合补充 `regen : Nat → Nat` 写进了结构体 `BayTraj` 的字段类型，因此是 **0 公理纯 `理`**（`posit_cone = ∅`）。现实生态崩溃**没有推翻**这条条件定理，它在 `C1` 中依然是 `定`（[`PREMISE-REJECTION.md#L16`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L16)）。
   2. **`C5 世行` + `C4 设定` 强制显影载体偷渡洞（封死 `S3-ADV-04`）：** 任何声称「`MultiSeasonRegen` 适用于 `EBS 2018–2021`」的世界论断，在 `C5` 中必须建立 `ApplicationRecord (UseId)`，把隐含在 `Nat` 载体里的边界全部显式登记为统一的 **`C4 · 设定`**：

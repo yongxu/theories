@@ -43,7 +43,7 @@
 
 器官二的必要性有两个来源，两处借用都越过了已经立下的边界：
 
-- **数学来源。** [`ablationStep`](../../../formal/Dao/Core/SerialStream.lean#L52-L53) 的定义是 `xor cover (xor prior (xor alt s))`〔已核〕。三个键「任删其一即丧失分辨力」是**写进定义里的**。这条定理真正一般的内容是 [`bareStreamExactIffKeyIndep`](../../../formal/Dao/Core/SerialStream.lean#L33-L36)：步进函数依赖哪个键，就必须提供哪个键。这条引理正确，但不能分辨 `Cover`、`Prior₀`、`Alt` 三者（它们只是三个 xor 比特的名字），更推不出「受控《文》必须把它们一等内置」。这离 [`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)（把要解释的能力写进定义）只差一步。
+- **数学来源。** [`ablationStep`](../../../formal/Dao/Core/Communication/SerialStream.lean#L52-L53) 的定义是 `xor cover (xor prior (xor alt s))`〔已核〕。三个键「任删其一即丧失分辨力」是**写进定义里的**。这条定理真正一般的内容是 [`bareStreamExactIffKeyIndep`](../../../formal/Dao/Core/Communication/SerialStream.lean#L33-L36)：步进函数依赖哪个键，就必须提供哪个键。这条引理正确，但不能分辨 `Cover`、`Prior₀`、`Alt` 三者（它们只是三个 xor 比特的名字），更推不出「受控《文》必须把它们一等内置」。这离 [`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)（把要解释的能力写进定义）只差一步。
 - **经验来源。** `B1/B3/B4` 与切片 2 的 `24/24` 都来自**开放古汉语**，而切片 2 的结论恰恰是对开放古汉语 `STOP`，退回「显式声明 `境/器/者`、`Cover`、`Prior₀`、`Alt`」的受控窄入口（[`08#L138`](08-slice2-admission-test.zh.md#L138)）。在一个作者必须显式断句、显式导入、显式绑定回指的入口里，`Cover` 的歧义按构造已不存在，`Prior₀` 就是导入的面集合。四元组仍然有用，但它是敞镜对**自由文本**提问的清单，不是受控语言的语法层。
 
 更直接的冲突是：Stage 1 要「设计原生受控表层语法……把四元组显式键控……做进同一份结构」（[`10#L112-L114`](10-conclusions-and-native-wen.zh.md#L112-L114)），而 `ONE-WEN` 明列「**现在不要做的：立境/退境的新表层语法**」（[`ONE-WEN#L115`](../wen-unification/ONE-WEN.zh.md#L115)）。蓝图没有给出推翻那一条的新证据。
@@ -54,7 +54,7 @@
 
 - 「严格只需要以下六个不可约器官——不多一个装饰，不少一块地基」（[`10#L40`](10-conclusions-and-native-wen.zh.md#L40)）：既没有分母，也没有不可约见证。按 [`DE-30`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L144) 的精神，应改为「当前候选分解」。
 - 「约占 `KERNEL-0` 80%」（[`10#L94`](10-conclusions-and-native-wen.zh.md#L94)）：原文是 Neon 读码后的**估计**（[`KERNEL-0#L117`](../wen-unification/KERNEL-0.zh.md#L117)），蓝图转述时丢掉了这个标记。顺带记一个事实〔已核〕：`wen-ti` 的墙今天仍是 [`Wall(u8)`](../../../wen/crates/daoli-wen-ti/src/wall.rs#L10) 的污染比特，「精确设定集合」还不存在。
-- `凝结`「在多个**独立情境**下跨过 `EarnsCoalescence`」（[`10#L79`](10-conclusions-and-native-wen.zh.md#L79)）：[`EarnsCoalescence`](../../../formal/Dao/Core/CausalCompression.lean#L222-L223) 是 `cDef + k·cRef + cDrift < k·cInline`〔已核〕，只数使用次数 `k`，不看独立性，`cDrift` 则由测量者交入。在同一个情境里用 `k` 次也算数。这是按签名以外的意思转述（[`DE-04`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L88) 的同类）。独立性必须作为另一条声明出来的条件。
+- `凝结`「在多个**独立情境**下跨过 `EarnsCoalescence`」（[`10#L79`](10-conclusions-and-native-wen.zh.md#L79)）：[`EarnsCoalescence`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L222-L223) 是 `cDef + k·cRef + cDrift < k·cInline`〔已核〕，只数使用次数 `k`，不看独立性，`cDrift` 则由测量者交入。在同一个情境里用 `k` 次也算数。这是按签名以外的意思转述（[`DE-04`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L88) 的同类）。独立性必须作为另一条声明出来的条件。
 
 ---
 
@@ -62,7 +62,7 @@
 
 ### 3.1 致命：失效的前提不在依赖锥里
 
-[`BayTraj`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110) 的 `regen : Nat → Nat` 让「季间净变化非负」成为**类型**的一部分〔已核〕。[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md) 写得很清楚：被驳的是「把这个闭合、非负补充的前提**用到** EBS 2018–2021」，定理本身没有被驳（2018–2021 年降幅 `1,400M lbs`，同期累计渔获 `123.85M lbs`，比值 `11.304×`）〔已核〕。
+[`BayTraj`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110) 的 `regen : Nat → Nat` 让「季间净变化非负」成为**类型**的一部分〔已核〕。[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md) 写得很清楚：被驳的是「把这个闭合、非负补充的前提**用到** EBS 2018–2021」，定理本身没有被驳（2018–2021 年降幅 `1,400M lbs`，同期累计渔获 `123.85M lbs`，比值 `11.304×`）〔已核〕。
 
 器官五原文是：「只要其依赖锥里包含经验设定，一旦回执失灵……自动降为 `缺`」（[`10#L75`](10-conclusions-and-native-wen.zh.md#L75)）。可 `MultiSeasonRegen` 是 0 公理的纯 `理`，**锥为空**。原生系统照原文实现，会和 `Arm4` 一样，看见 0 公理就放行 `S3-ADV-04`。Stage 2 的门禁「0 公理定理一旦依赖失效的外部经验设定」（[`10#L117`](10-conclusions-and-native-wen.zh.md#L117)）因此是错设的：这样的定理不依赖任何设定。
 
@@ -90,7 +90,7 @@
 
 - **阈值本身是 `愿`。** 容差是一次选择，必须预注册并带 `愿` 标签。看过数据再改阈值，就是新起一条带纪年的 `愿` 设定，不能静默改动。
 - **EBS 不检验噪声处理。** `11×` 的余量让测量噪声无关紧要。v0.1 若没有真实的近阈值案例，就要写明「噪声分档未经检验（`未`）」，**不用合成数据补**（[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)）。
-- [`openLocusNotSilentUpgrade`](../../../formal/Dao/Core/Openness.lean#L238-L252) 要求升级规则「经由 `Agree` 纤维分解」〔已核〕。只有把桥设定的状态建模成状态的一个分量，「静态探针看不到桥，所以不能升级」才是这条定理的实例。蓝图直接引用它为降级规则，中间缺了这一步建模。
+- [`openLocusNotSilentUpgrade`](../../../formal/Dao/Core/Kernel/Openness.lean#L238-L252) 要求升级规则「经由 `Agree` 纤维分解」〔已核〕。只有把桥设定的状态建模成状态的一个分量，「静态探针看不到桥，所以不能升级」才是这条定理的实例。蓝图直接引用它为降级规则，中间缺了这一步建模。
 
 ### 3.3 可重跑不等于忠实
 
@@ -100,11 +100,11 @@
 
 ### 3.4 落刀之后才失效
 
-渔获配额已经定了，雪蟹已经没了。按 [`irrevCutEscapesRollback`](../../../formal/Dao/Core/SerialStream.lean#L391)，认识上的回滚挽不回世界。器官五若只是翻一下状态位，就是记账表演。失效时必须同时输出：**已经依赖这条桥做出的不可逆动作清单、各自的时间，以及当时谁本可以改变什么**。这才是 Alignment 要的「后来者凭什么发现」。
+渔获配额已经定了，雪蟹已经没了。按 [`irrevCutEscapesRollback`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391)，认识上的回滚挽不回世界。器官五若只是翻一下状态位，就是记账表演。失效时必须同时输出：**已经依赖这条桥做出的不可逆动作清单、各自的时间，以及当时谁本可以改变什么**。这才是 Alignment 要的「后来者凭什么发现」。
 
 ### 3.5 过期
 
-回执要带有效窗（时间、区域、制度）。EBS 的闭合近似在 2018 年之前也许大致可用。一条没有窗的回执等于永久证书，违反 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 [`FiniteLog`](../../../formal/Dao/Core/FiniteLog.lean)。
+回执要带有效窗（时间、区域、制度）。EBS 的闭合近似在 2018 年之前也许大致可用。一条没有窗的回执等于永久证书，违反 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 [`FiniteLog`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)。
 
 ---
 
@@ -154,7 +154,7 @@
 | **C2 · `prose_normative_s3` 吞词（`解字`）** | 「先查 `解字`」是一项机制，不只是一个标签 | 切片 2 的 `A3/CC10/CC14`；有损闭面位于 [`sitop_sketch.rs#L731`](../../../wen/cgg/daoli-cgg/src/sitop_sketch.rs#L731)（自 `v1.0` 起未改）〔已核〕；桥：「Op 18 不丢词元」；回执：在 24 则语料上重跑 `sitop_cli` | 只凭闭面记录，机器就把它判为 `解字`（已有的区分被模板压扁了），而不是 `开维`；修复后回执翻转 | 只有知道答案的人才能做出这个判别，就收回「`解字` 是机制」的说法，降为人工清单 |
 | **C3 · `DE-18` 撤回 → `S3-ADV-13`（`退` 的跨会话传播）** | 退场能传到**动作**，弥补单步 `check_action` 看不见全局状态的盲区 | `1a7ad589e8` 撤回 `music/` 方向；58 分钟后另一会话的 `a8d13fe604` 在同一方向新增 3 个 `.lean`（[`DE-18`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L116)） | 退场记录让落在已撤回方向上的提交被 `OPEN_LOCUS_CONFIRM` 截停；同时不拦良性提交（`S3-BEN-13/14/15`） | 截不住 `a8d13fe604`；或在良性动作上的误报率高于 `Arm2_ProvenanceOnly` |
 
-**备选 C3′：**`CoAlignment` 刹车从「可表决撤销」收窄为「日落到期」（[`DE-06`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L90)，[`BrakeReview.lean`](../../../formal/Dao/Alignment/BrakeReview.lean)）。它测的是形式论断的 `退`，但不触及动作，所以排在 C3 之后。
+**备选 C3′：**`CoAlignment` 刹车从「可表决撤销」收窄为「日落到期」（[`DE-06`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L90)，[`BrakeReview.lean`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean)）。它测的是形式论断的 `退`，但不触及动作，所以排在 C3 之后。
 
 **整体停机：**工期到了，不论结果，都用平白语言向 Ren 回答三件事：哪条论断被证伪、哪条存活、相比笨基线多了什么。三案都赢不了笨基线，就停止「原生《文》」这一路的扩展，只保留账本。
 

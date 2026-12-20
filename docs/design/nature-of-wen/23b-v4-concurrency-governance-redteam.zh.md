@@ -1,6 +1,6 @@
 # V4 蓝图并发、拓扑与治理语义对抗红队审计报告
 
-> **审计对象：** [`22-blueprint-v4.zh.md`](22-blueprint-v4.zh.md)（只读对照 [`BrakeReview.lean`](../../../formal/Dao/Alignment/BrakeReview.lean)、[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean)、[`Handoff.lean`](../../../formal/Dao/Core/Handoff.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Refinement.lean)）  
+> **审计对象：** [`22-blueprint-v4.zh.md`](22-blueprint-v4.zh.md)（只读对照 [`BrakeReview.lean`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean)、[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean)、[`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean)）  
 > **审计范围：**（1）`FENCE` / `WorldNode` / `ReconciliationCut`；（2）`Migrate` / `clockUnitStep` / `ScopedCharts` / `Channel`；（3）案例三（`seq=0..12`）逐拍不变式；（4）`ExecNorm × BrakeRecord` 治理。  
 > **总评结论：** V4 成功清除了 V3 的多处显性自相矛盾，但在为修补 V3 而新引入的 **正交 `WorldNode`、`ReconciliationCut`、跨代 `Migrate`、锁存 `suspendedByBrake` 与全序列计数规则** 中，仍存在 **8 项 P0 级规格漏洞/自相矛盾**、**6 项 P1 级裂痕** 与 **3 项 P2 级边缘隐患**；在 `v0.1` 实验 C（有界交错浏览器）运行前必须在 V5 中收口。
 
@@ -105,7 +105,7 @@
 
 ### `[P0-4]` `ScopedCharts` 入口组合守卫失效与 `clockUnitStep` 直接冲突
 
-**定位：** [`22-blueprint-v4.zh.md#L202, L226, L278, L304-L306`](22-blueprint-v4.zh.md#L202) · [`ShengshengSkeleton.lean#L110`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L110)
+**定位：** [`22-blueprint-v4.zh.md#L202, L226, L278, L304-L306`](22-blueprint-v4.zh.md#L202) · [`ShengshengSkeleton.lean#L110`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L110)
 
 **漏洞机理与反例：**
 1. **入口一次性守卫防不住并发推进与多步 `inner`：**
@@ -113,7 +113,7 @@
    - **并发推进反例：** `Agent-A` 于 `clock=0, deadline=8` 通过守卫（`0 + 1+1+1+1+1+2 = 7 ≤ 8`）进入 `push`（`clock=1`）；在 `Agent-A` 执行 `inner` 期间，`Agent-B` 提交两笔账本/治理事件使全局 `clock` 推进至 `4`；`Agent-A` 退出 `pop` 时 `clock=5`，此时剩余必需步骤耗时 `1+1+2 = 4` 导致 `5 + 4 = 9 > 8 = deadline`！`Agent-A` 已不可逆消耗 `computeBudget` 与时间，最终被 `FENCE ⑤` 拦截，形成可被他方节奏触发的**预算耗尽 DoS**。
    - **嵌套/多步反例：** `ScopedCharts` 规则未限制 `inner` 只能走 1 步或禁止嵌套 `push`，若 `inner` 走 2 步以上，单次静态 `δ_inner` 上界即失效。
 2. **与 `clockUnitStep` 的硬冲突：**
-   §3.5(1)（L278）与 `ObligationProcessValid.clockUnitStep`（[`ShengshengSkeleton.lean#L110`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L110)）要求**每一次**状态转移严格满足 `clock' = clock + 1`。然而 L226 允许 `pop`「显式标为 `0` 费用元操作」，且案例一（L305）设 **`δ_exec = 2`**（单步执行跨 2 拍）！
+   §3.5(1)（L278）与 `ObligationProcessValid.clockUnitStep`（[`ShengshengSkeleton.lean#L110`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L110)）要求**每一次**状态转移严格满足 `clock' = clock + 1`。然而 L226 允许 `pop`「显式标为 `0` 费用元操作」，且案例一（L305）设 **`δ_exec = 2`**（单步执行跨 2 拍）！
    - 若 `exec` 单步使 `clock' = clock + 2`，则直接违背 `clockUnitStep`（破坏 `runClockExact` 与 `dueFloorForcesDischargeByDeadline`）；
    - 若 `0` 费用 `pop` 修改了 `epistemicStates` 却不加 `clock`，同样违背「每次持久转移 `clock' = clock + 1`」（除非明确将多步微观动作拆解为原子单位步，并禁止 `0` 时钟持久转移）。
 
@@ -121,7 +121,7 @@
 
 ### `[P1-3]` `Handoff.Channel.move` 主动探针缺失 `FENCE`/幂等边界，并发下可误触发 `ModelRefuted (悖)`
 
-**定位：** [`22-blueprint-v4.zh.md#L68, L235-L241`](22-blueprint-v4.zh.md#L68) · [`Handoff.lean#L24-L34`](../../../formal/Dao/Core/Handoff.lean#L24-L34)
+**定位：** [`22-blueprint-v4.zh.md#L68, L235-L241`](22-blueprint-v4.zh.md#L68) · [`Handoff.lean#L24-L34`](../../../formal/Dao/Core/Kernel/Handoff.lean#L24-L34)
 
 1. §2.1 M2（L68）把 `Handoff.Channel.move` 归入**写世界主动探针（模态 2B）**，与 `Cut` 并列；但全文从未规定 `Channel.move` 是否须过 `FENCE`、是否锁定 `WorldNode.availability := LockedBy(...)`、是否在 `WorldHistoryDAG` 上产生边：
    - **若不过 `FENCE`/不加锁：** 并发 `Cut`（或两次重放的 `Channel.move`）在探针执行期间改变了物理世界状态，导致报告 $o$ 与探前信念 $B$ 经 `M₂.move d` 的前推像 $B'(B, d, a_{\text{probe}}, o) = \emptyset$，按 L240 **直接错误触发 `ModelRefuted (悖)`** 并冻结全部下游 `Cut`（并发误杀）；且探针超时重放将执行两次非幂等写世界扰动。
@@ -164,10 +164,10 @@
 
 ### `[P0-7]` `reinvokeBudget` 跨世系永久不可恢复耗尽陷阱（一次性制动）
 
-**定位：** [`22-blueprint-v4.zh.md#L70, L290, L344, L362, L374`](22-blueprint-v4.zh.md#L70) · [`BrakeReview.lean#L21-L24`](../../../formal/Dao/Alignment/BrakeReview.lean#L21-L24)
+**定位：** [`22-blueprint-v4.zh.md#L70, L290, L344, L362, L374`](22-blueprint-v4.zh.md#L70) · [`BrakeReview.lean#L21-L24`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L21-L24)
 
 **漏洞机理：**
-[`BrakeReview.lean#L21-L24`](../../../formal/Dao/Alignment/BrakeReview.lean#L21-L24) 指出的漏洞是「**单次制动事件激活期间**可无限重复 `.invokeBrake` 推迟日落」。V4 规则 3（L290）为堵死借新 `NormId'` 洗白续期上限，把 `reinvokeBudget` 绑死在不可重置的 `BrakeLineageId` 上且跨 `NormId` / `Migrate` 继承，却**未区分「激活态续期（extend while active）」与「经 `ReconciliationCut` + 人类重授权后的新一轮事故独立制动（new incident after full release）」**。
+[`BrakeReview.lean#L21-L24`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L21-L24) 指出的漏洞是「**单次制动事件激活期间**可无限重复 `.invokeBrake` 推迟日落」。V4 规则 3（L290）为堵死借新 `NormId'` 洗白续期上限，把 `reinvokeBudget` 绑死在不可重置的 `BrakeLineageId` 上且跨 `NormId` / `Migrate` 继承，却**未区分「激活态续期（extend while active）」与「经 `ReconciliationCut` + 人类重授权后的新一轮事故独立制动（new incident after full release）」**。
 
 **反例轨迹：**
 1. `seq=0`: `BrakeRecord(lineageId = "L_brake_1", reinvokeBudget = 1)`；

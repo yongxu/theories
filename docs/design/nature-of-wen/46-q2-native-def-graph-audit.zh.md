@@ -45,10 +45,10 @@
 - **内部 `Dao.*` 导入边：** `600` 条，未解析导入 `0` 条。
 - **环检测：** 自环 `0`、多节点 SCC `0`，严格无环（`is_acyclic = true`）。
 - **零 `Dao.*` 导入根基元（`5` 份）：**
-  - **纯 `Init` 根（零 `Dao.*` / 零 `Lean` / 零 `Mathlib` 显式导入，`2` 份）：** [`Dao.Core.Arithmetic`](../../../formal/Dao/Core/Arithmetic.lean)、[`Dao.Core.LocalDependence`](../../../formal/Dao/Core/LocalDependence.lean)；
+  - **纯 `Init` 根（零 `Dao.*` / 零 `Lean` / 零 `Mathlib` 显式导入，`2` 份）：** [`Dao.Core.Arithmetic`](../../../formal/Dao/Core/Kernel/Arithmetic.lean)、[`Dao.Core.LocalDependence`](../../../formal/Dao/Core/Communication/LocalDependence.lean)；
   - **`Lean` 元编程根（`1` 份）：** [`Dao.Core.Meta`](../../../formal/Dao/Core/Meta.lean)；
-  - **`Mathlib` 分析根（`2` 份）：** [`Dao.Analysis.GeometricIncrement`](../../../formal/Dao/Analysis/GeometricIncrement.lean)、[`Dao.Analysis.ReadBudget`](../../../formal/Dao/Analysis/ReadBudget.lean)。
-- **模块 `RankedDef` 深度：** 含桶模块 `16` 层（`0..15`，`max_rank = 15`，最深为 `Dao.Analysis`）；仅计 `110` 份叶子模块时 `15` 层（`0..14`，`max_rank = 14`，最深为 [`Dao.Analysis.CommutantDrain`](../../../formal/Dao/Analysis/CommutantDrain.lean) 与 [`Dao.Analysis.ProbAdaptiveSync`](../../../formal/Dao/Analysis/ProbAdaptiveSync.lean)）。各类别区间：`Core [0..11]`、`Analysis [0..15]`、`Learning [3..13]`、`Alignment [5..12]`。
+  - **`Mathlib` 分析根（`2` 份）：** [`Dao.Analysis.GeometricIncrement`](../../../formal/Dao/Analysis/Dynamics/Envelopes.lean)、[`Dao.Analysis.ReadBudget`](../../../formal/Dao/Analysis/Decision/ReadBudget.lean)。
+- **模块 `RankedDef` 深度：** 含桶模块 `16` 层（`0..15`，`max_rank = 15`，最深为 `Dao.Analysis`）；仅计 `110` 份叶子模块时 `15` 层（`0..14`，`max_rank = 14`，最深为 [`Dao.Analysis.CommutantDrain`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean) 与 [`Dao.Analysis.ProbAdaptiveSync`](../../../formal/Dao/Analysis/Quotients/ProbAdaptiveSync.lean)）。各类别区间：`Core [0..11]`、`Analysis [0..15]`、`Learning [3..13]`、`Alignment [5..12]`。
 
 ---
 

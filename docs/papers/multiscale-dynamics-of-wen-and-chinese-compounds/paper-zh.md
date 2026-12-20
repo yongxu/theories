@@ -1,7 +1,7 @@
 # 从亚字部首到双字成「子」与自证《文》：汉语符号系统的跨尺度动力学与形式反向体检
 
 > **认识论地位与阅读声明（遵循 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2 与 [`THEWAY.md`](../../../THEWAY.md)）：**
-> 本文系统整合汉语符号系统的四重尺度动力学与自证形式语言《文 4.0》，严格区分五类命题地位：**`[模内已证]`**（Lean 4 `v4.30.0-rc2` `Init`-only 零公理核心 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 及同级核模块机检通过，`#print axioms` 严格为 `[]`）、**`[实测]`**（`CCD1` 预注册离线语料审计 `N = 210`，含主动纳入之反例控制组与如实 **`DEFEATED`** 之 `H6` 判决）、**`[论证]`**（结构同构与机制推演）、**`[开放]`**（历时语言演化与人类理解实验 `HVW1` 前沿）以及 **`【立】`**（公开规范立场，独立置于 [`THEWAY.md`](../../../THEWAY.md)）。全文严守两道永久边界：**`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`，有限词例永远不能替整个自然语言或未来新词签发永恒完备证书）与 **`独 ⊭`**（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`，词汇与动力学结构永不推出“应当如何选择”）。**诚实是地板，不是目标。**
+> 本文系统整合汉语符号系统的四重尺度动力学与自证形式语言《文 4.0》，严格区分五类命题地位：**`[模内已证]`**（Lean 4 `v4.30.0-rc2` `Init`-only 零公理核心 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 及同级核模块机检通过，`#print axioms` 严格为 `[]`）、**`[实测]`**（`CCD1` 预注册离线语料审计 `N = 210`，含主动纳入之反例控制组与如实 **`DEFEATED`** 之 `H6` 判决）、**`[论证]`**（结构同构与机制推演）、**`[开放]`**（历时语言演化与人类理解实验 `HVW1` 前沿）以及 **`【立】`**（公开规范立场，独立置于 [`THEWAY.md`](../../../THEWAY.md)）。全文严守两道永久边界：**`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`，有限词例永远不能替整个自然语言或未来新词签发永恒完备证书）与 **`独 ⊭`**（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`，词汇与动力学结构永不推出“应当如何选择”）。**诚实是地板，不是目标。**
 
 ---
 
@@ -9,13 +9,13 @@
 
 汉语在三千余年的演进中形成了一条极罕见的跨尺度自组织符号链：从**亚字二维张量（部首 ⊗ 同源右文）**，到**依赖句法槽的敞算子单字**，再到**以两个有意义语素耦合凝结而成的双音节名词（`子`）**，直至以《文 4.0》为代表的**无括号可自证古典关系演算**。本文做两件相互咬合的事：
 
-1. **正面解释双音节名词的动力学必然性：** 结合上古汉语语音简化带来的信道压力与“名词必须跨语境可移植（**`移境不裂`**）”的结构约束，我们证明单通道编码在非平凡纤维上必遭碰撞与证书失效（[`monadicShiftCollision`](../../../formal/Dao/Core/CompoundDynamics.lean#L69)），而正交双通道仅需核交集退化至对角线即可在任意移境下无损分离目标（[`binaryKernelIntersectionSeparates`](../../../formal/Dao/Core/CompoundDynamics.lean#L89)）。在均匀地址简化基线模型下（普通话带调音节 $S = 1300$，目标便携名词词库 $V = 10000$）：单音节碰撞负载为 $100/13 \approx 7.6923$，而 **$n = 2$ 是清除 $\le 1/100$ 碰撞阈值（$1/169 \approx 0.005917$）同时守住单音步工作记忆预算的最小音节长度**。
-2. **用汉语双字词反打我们自己的形式动力学：** 拿真实双字词构词法去检验 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) 与 [`LIVING-SEED.zh.md`](../../LIVING-SEED.zh.md) 的原有“情境收窄”叙事，立刻暴露出五处理论缺口与偏差。我们逐一将其升格为 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 中的五组 `0`-公理 Lean 4 定理/引理簇，并以预注册语料审计 **`CCD1`**（`N = 210`）实测检视：
+1. **正面解释双音节名词的动力学必然性：** 结合上古汉语语音简化带来的信道压力与“名词必须跨语境可移植（**`移境不裂`**）”的结构约束，我们证明单通道编码在非平凡纤维上必遭碰撞与证书失效（[`monadicShiftCollision`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L69)），而正交双通道仅需核交集退化至对角线即可在任意移境下无损分离目标（[`binaryKernelIntersectionSeparates`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L89)）。在均匀地址简化基线模型下（普通话带调音节 $S = 1300$，目标便携名词词库 $V = 10000$）：单音节碰撞负载为 $100/13 \approx 7.6923$，而 **$n = 2$ 是清除 $\le 1/100$ 碰撞阈值（$1/169 \approx 0.005917$）同时守住单音步工作记忆预算的最小音节长度**。
+2. **用汉语双字词反打我们自己的形式动力学：** 拿真实双字词构词法去检验 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) 与 [`LIVING-SEED.zh.md`](../../LIVING-SEED.zh.md) 的原有“情境收窄”叙事，立刻暴露出五处理论缺口与偏差。我们逐一将其升格为 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 中的五组 `0`-公理 Lean 4 定理/引理簇，并以预注册语料审计 **`CCD1`**（`N = 210`）实测检视：
    - **纯偏正收窄不足：** `CCD1` 可组合核心（`S1 ∪ S3 ∪ S4`）中仅 **`20/104`（`19.23%`）** 属纯偏正限定，其余依赖同义互镜、两极张维、共轭双相循环、冲突升维、偏义护伴与过程凝结（`H2 PASS`）；
    - **`AB ≠ BA` 序敏不可交换性：** 可逆双音节对中 **`24/30`（`80.00%`）** 呈非对称语义/体貌/所指分化（覆盖基域-切面、过程-吸引子、干预-涌现与词化漂移四轴，`H3 PASS`）；
-   - **极性张成（`∨`）与共轭双相（`Gfp`）异于逻辑否定 `非`：** 证明交集收窄（`∧`）与并集张成（`∨`）的格包含分离，以及单极耗竭 vs. 共轭双相常驻 `Gfp`（[`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/CompoundDynamics.lean#L280)）与“逻辑否定不生共轭回补步”（[`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/CompoundDynamics.lean#L349)）；
-   - **互克冲突借域升维：** 将 `矛盾 / 危机` 等并存撕裂接入 `endogenousSigmaGenesis`，证明冲突重投影自动生成新坐标轴而不扰动无关稳态（[`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L382)）；
-   - **黑箱致盲与非对称护伴的张力：** 证明词化封箱隐藏内部漂移且使 `unpack` 无法无损还原（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)），而更粗糙的伴生域框可在主槽同音混叠下与降质主信号联合精确恢复（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L507)）。
+   - **极性张成（`∨`）与共轭双相（`Gfp`）异于逻辑否定 `非`：** 证明交集收窄（`∧`）与并集张成（`∨`）的格包含分离，以及单极耗竭 vs. 共轭双相常驻 `Gfp`（[`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L280)）与“逻辑否定不生共轭回补步”（[`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L349)）；
+   - **互克冲突借域升维：** 将 `矛盾 / 危机` 等并存撕裂接入 `endogenousSigmaGenesis`，证明冲突重投影自动生成新坐标轴而不扰动无关稳态（[`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L382)）；
+   - **黑箱致盲与非对称护伴的张力：** 证明词化封箱隐藏内部漂移且使 `unpack` 无法无损还原（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L442)），而更粗糙的伴生域框可在主槽同音混叠下与降质主信号联合精确恢复（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L507)）。
 
 最后，预注册反确认偏误控制假说 **`H6`**（“95% 以上现代双音节词可线性组合拆解”）在 `CCD1` 上被如实证伪（**`DEFEATED`**：`S1` 预注册反偏误配额中不可拆 `15/60 = 25.00%`，`S1–S4` 总不可拆 `21/180 = 11.67%`）。这一诚实败绩与形式致盲定理共同把双字动力学严格锁定在**只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）**之内，为 [`mirror/`](../../../mirror/README.md) 自然语言敞镜与《文 4.0》[`wen/`](../../../wen/README.md) 划清永不僭越的界线。
 
@@ -56,7 +56,7 @@ flowchart TB
 | 尺度层级 | 结构名称 | 单一事实源（SSOT） | 核心载体与量化规格 | 动力学机制 | 认识论硬限 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **Scale 0** | **亚字构形**（`部首 ⊗ 右文`） | [`kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) | `214` 部首（`75` Tier A / `125` Tier B / `14` Tier C）· `28` 同源右文 · `91` 正典与种子字 | 义符选定 `6` 大因果承载域，右文携抽象结构象投射入字（“字 = 宀 + 子”） | `14` 组隶变混并（如肉月/月亮、左阜/右邑、玉/王）与假借约定，绝不可入核自动拆字 |
-| **Scale 1** | **单字多槽**（`敞算子纤维`） | [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) | `28` 枚高频多义字 × `19` 句法槽 | 单字作为“敞纤维”，靠句子内的句法槽位（如 `CondHead` / `RelPred` / `BearerSlot`）定锚消歧 | 脱离句法槽即遭 [`monadicShiftCollision`](../../../formal/Dao/Core/CompoundDynamics.lean#L69) |
+| **Scale 1** | **单字多槽**（`敞算子纤维`） | [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) | `28` 枚高频多义字 × `19` 句法槽 | 单字作为“敞纤维”，靠句子内的句法槽位（如 `CondHead` / `RelPred` / `BearerSlot`）定锚消歧 | 脱离句法槽即遭 [`monadicShiftCollision`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L69) |
 | **Scale 2** | **双字成子**（`最小可移植复合单元`） | [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) | 有序对 `(A, B) ∈ HeadedPair` · `7` 组合机制 + `1` 非组合残留桶 · `4` 序敏轴 | 以 $n = 2$ 正交通道核交集达成**移境不裂**，从敞算子凝聚为独立名词态「子」 | `H6` 反偏误配额含 `25.00%` 非组合名词；`blackBoxSealBlindsInternalDrift` 警示词化封箱致盲 |
 | **Scale 3** | **成语与《文 4.0》**（`境算子与零公理自证核`） | [`wenli_sitop_v1.json`](../../../wen/spec/wenli_sitop_v1.json) · [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) | `16` 纯 `L0` 原子 + `2` `L0+` 随机双子 + `3` 因果序（Wave 1）+ `5` 演算 + `5` 量子 + `5` 壁（`理·验·愿·闻·运`） | 无西方括号五律、`FullGlyphDelta`、`daoli-kernel-v2` 零公理验签与 `OpenDimExtension` 开维 | 严禁自由汉语词典入 `S1`，未知词项一律吐 `缺` |
 
@@ -81,11 +81,11 @@ flowchart TB
 
 这把我们直接带到了一个可形式化的信息几何问题：**一个系统要靠多个粗粒度窗口协同实现“跨语境无损解码”，最小需要几层？**
 
-我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 中用无领域假设的数学模型证成了三条相互咬合的零公理声明 `[模内已证]`：
+我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 中用无领域假设的数学模型证成了三条相互咬合的零公理声明 `[模内已证]`：
 
-1. **单通道移境碰撞定理（[`monadicShiftCollision`](../../../formal/Dao/Core/CompoundDynamics.lean#L69)）：** 对任意 `ShiftReadout` 模型，只要单通道编码 `encode : S → Code` 合并了两个在目标意义 `target` 上不同的状态（`R.encode s₁ = R.encode s₂` 且 `R.target s₁ ≠ R.target s₂`），则**不存在任何脱离语境的全局解码器 `decode : Code → Val`**，且任何在 `encode` 上封闭的判定证书都无法兼顾健全与完备（细化自 [`Observation.agreeRefutesClosedCert`](../../../formal/Dao/Core/Observation.lean#L258)）。
-2. **双通道核交集分离引理（[`binaryKernelIntersectionSeparates`](../../../formal/Dao/Core/CompoundDynamics.lean#L89)）：** 只要两个通道 $p_1 : S \to Q_1$ 与 $p_2 : S \to Q_2$ 的核交集退化至对角线（$\forall x, y,\; p_1(x) = p_1(y) \land p_2(x) = p_2(y) \implies x = y$），配对编码 $(p_1, p_2)$ 即成单射并唯一确定一切目标读数（细化自 [`Observation.wideningRefinesSeparates`](../../../formal/Dao/Core/Observation.lean#L287)）。
-3. **$n=2$ 有限最小性见证（[`binaryMinimalityWitness`](../../../formal/Dao/Core/CompoundDynamics.lean#L133)）：** 在四态载体 `QuadState` 上，鸽巢原理保证**一切单比特通道必发生碰撞且绝无左逆解码器**；而正交双通道 `(quadChanA, quadChanB)` **各自单独都折叠了 2 元盲区纤维**，配对后却具备精确左逆 `quadDecode`。
+1. **单通道移境碰撞定理（[`monadicShiftCollision`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L69)）：** 对任意 `ShiftReadout` 模型，只要单通道编码 `encode : S → Code` 合并了两个在目标意义 `target` 上不同的状态（`R.encode s₁ = R.encode s₂` 且 `R.target s₁ ≠ R.target s₂`），则**不存在任何脱离语境的全局解码器 `decode : Code → Val`**，且任何在 `encode` 上封闭的判定证书都无法兼顾健全与完备（细化自 [`Observation.agreeRefutesClosedCert`](../../../formal/Dao/Core/Kernel/Observation.lean#L258)）。
+2. **双通道核交集分离引理（[`binaryKernelIntersectionSeparates`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L89)）：** 只要两个通道 $p_1 : S \to Q_1$ 与 $p_2 : S \to Q_2$ 的核交集退化至对角线（$\forall x, y,\; p_1(x) = p_1(y) \land p_2(x) = p_2(y) \implies x = y$），配对编码 $(p_1, p_2)$ 即成单射并唯一确定一切目标读数（细化自 [`Observation.wideningRefinesSeparates`](../../../formal/Dao/Core/Kernel/Observation.lean#L287)）。
+3. **$n=2$ 有限最小性见证（[`binaryMinimalityWitness`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L133)）：** 在四态载体 `QuadState` 上，鸽巢原理保证**一切单比特通道必发生碰撞且绝无左逆解码器**；而正交双通道 `(quadChanA, quadChanB)` **各自单独都折叠了 2 元盲区纤维**，配对后却具备精确左逆 `quadDecode`。
 
 再把这条离散最小性界落回现代汉语语音信道与工作记忆预算的简化数量级模型（`P1 × P2` 权衡）：按标准普通话带调音节数 $S = 1300$、目标可独立便携名词词库 $V = 10000$ 均匀分布基线、以及单音节平均碰撞负载阈值 $\le 1/100$ 计算（详见 [`CCD1 results.json`](../../../empirical/linguistic/chinese-compound-dynamics/results.json#L18-L78)）：
 
@@ -107,7 +107,7 @@ flowchart TB
 
 ### 4.1 体检一（`RST-01`）：从单窗盲区到双通道便携最小闭包（补足 `ScaleUnit` 的移植阈值）
 
-在旧叙事里，[`Observation.lean`](../../../formal/Dao/Core/Observation.lean) 证明了单观察窗会产生商盲 [`FiberSplit`](../../../formal/Dao/Core/Observation.lean#L103)，[`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) 证明了稳态 `子` 与不裂 `蕴` 等价（[`ziCoherenceIffYunNoSplit`](../../../formal/Dao/Core/ScaleUnit.lean#L521)），[`SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean) 证成了情境算子复合单调收窄（[`situationNarrowComp`](../../../formal/Dao/Core/SituationOperator.lean#L583)）。但三者之间缺了一座桥：**为什么“一个敞算子”必须经过 $n=2$ 双元复合才能成为可移植的“名词之子”？**
+在旧叙事里，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) 证明了单观察窗会产生商盲 [`FiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L103)，[`ScaleUnit.lean`](../../../formal/Dao/Core/Structure/CoupledWeb.lean) 证明了稳态 `子` 与不裂 `蕴` 等价（[`ziCoherenceIffYunNoSplit`](../../../formal/Dao/Core/Structure/ZiOperator.lean)），[`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) 证成了情境算子复合单调收窄（[`situationNarrowComp`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L583)）。但三者之间缺了一座桥：**为什么“一个敞算子”必须经过 $n=2$ 双元复合才能成为可移植的“名词之子”？**
 
 双字词（尤其是**同义互镜复指**如 `道路、思想、朋友` 与**偏正限定**如 `水杯、手机`）迫使我们补出了第 3.2 节的三条定理（`monadicShiftCollision`、`binaryKernelIntersectionSeparates`、`binaryMinimalityWitness`）：正是在 `Scale 1`（依赖句法槽的敞字）向 `Scale 2`（跨语境独立的 `子`）跃迁时，$n=2$ 的双重独立约束成了抗移境坍缩的最低门槛。
 
@@ -123,8 +123,8 @@ flowchart TB
 4. **词化历史漂移轴（`lexicalDrift`）：** 如 `故事/事故`、`计算/算计`、`带领/领带`、`上海/海上`、`子孙/孙子` 在历史演化中固化漂白到完全分叉的载体域。
 
 为此，我们在 `Dao.Core.CompoundDynamics` 中证成了两条 `0`-公理定理 `[模内已证]`：
-- [`symmetricProductBlindToOrder`](../../../formal/Dao/Core/CompoundDynamics.lean#L177)：证明任何满足可交换条件 `sym x y = sym y x` 的组合汇总，都必抹平 `(a, b)` 与 `(b, a)` 的差异，从而无法支撑任何区分字序的解码器；
-- [`headedCompositionSeparatesSwap`](../../../formal/Dao/Core/CompoundDynamics.lean#L201)：在 `AsymmetryKind`（`baseSlice | processAttractor | interventionEmergence`）上赋予两两不等价的操作语义 [`evalHeadedAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L190)，证明三条轴两两可分且每条轴都在 `(false, true)` 与 `(true, false)` 上严格分离字序，而对称汇总必将其坍缩。
+- [`symmetricProductBlindToOrder`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L177)：证明任何满足可交换条件 `sym x y = sym y x` 的组合汇总，都必抹平 `(a, b)` 与 `(b, a)` 的差异，从而无法支撑任何区分字序的解码器；
+- [`headedCompositionSeparatesSwap`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L201)：在 `AsymmetryKind`（`baseSlice | processAttractor | interventionEmergence`）上赋予两两不等价的操作语义 [`evalHeadedAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L190)，证明三条轴两两可分且每条轴都在 `(false, true)` 与 `(true, false)` 上严格分离字序，而对称汇总必将其坍缩。
 
 ### 4.3 体检三（`RST-03`）：我们过度偏重“收窄（`∧`）”，漏掉了“两极张成新域（`∨`）”与“正性共轭入 `Gfp`”
 
@@ -134,9 +134,9 @@ flowchart TB
 - **第二类是“共轭双相存续环（`polar_viable_cycle`）”：** `呼吸`、`吞吐`、`吐纳`、`买卖`、`收支`、`开关`、`生生`。更有意思的是，**连我们自己给四柱起名时，也成对使用了正反对偶复合词——`观盲`（极性张维）、`存耗`（共轭存续平衡）、`合阻`（冲突重投）、`展开`（过程凝结）！** 在旧框架里，`非`（`~P := P -> False`）是构造性逻辑排斥，`量` 是单向非负消耗序。但“呼”不是“非吸”，只有 `呼` 没有 `吸` 系统会在有限步内窒息归零；只有把两个都带正性操作的共轭相位交替接通，系统才能守住存续带！
 
 这一体检直接在 `Dao.Core.CompoundDynamics` 逼出三条 `0`-公理引理/定理 `[模内已证]`：
-- [`narrowingAndSpanningDuality`](../../../formal/Dao/Core/CompoundDynamics.lean#L220)：形式化两条初等格包含关系与严格见证分离——交集缩并（`P x ∧ Q x`）恒落回 `P` 和 `Q` 之内，而并集张成（`P x ∨ Q x`）在双极互有独立见证时严格大于任一单极；
-- [`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/CompoundDynamics.lean#L280)：证明无补单极耗散轨迹 `monopolarStep` 必在 `r + 1` 步归零，而共轭双相转移 `conjugateStep` 常驻最大不动点存续核 `Gfp(guardBoxOp)` 且在一切有限步 `t : Nat` 守住 `r ≤ level`（直接细化 [`Persistence.neutralPairGfpViability`](../../../formal/Dao/Core/Persistence.lean#L615)）；
-- [`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/CompoundDynamics.lean#L349)：以双模型语义不可推定理证死——即便两个相位系统 `deadNegSystem` 与 `liveConjugateSystem` 在 `active` 和逻辑否定 `¬ active` 上**逐点完全同真**，只有拥有正性回补跃迁 `returnStep false true` 的共轭系统能重返活性，故任何仅由 `(active, ¬ active)` 决定的谓词都绝对推不出共轭存续环！
+- [`narrowingAndSpanningDuality`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L220)：形式化两条初等格包含关系与严格见证分离——交集缩并（`P x ∧ Q x`）恒落回 `P` 和 `Q` 之内，而并集张成（`P x ∨ Q x`）在双极互有独立见证时严格大于任一单极；
+- [`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L280)：证明无补单极耗散轨迹 `monopolarStep` 必在 `r + 1` 步归零，而共轭双相转移 `conjugateStep` 常驻最大不动点存续核 `Gfp(guardBoxOp)` 且在一切有限步 `t : Nat` 守住 `r ≤ level`（直接细化 [`Persistence.neutralPairGfpViability`](../../../formal/Dao/Core/Dissipation/OrderedScale.lean)）；
+- [`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L349)：以双模型语义不可推定理证死——即便两个相位系统 `deadNegSystem` 与 `liveConjugateSystem` 在 `active` 和逻辑否定 `¬ active` 上**逐点完全同真**，只有拥有正性回补跃迁 `returnStep false true` 的共轭系统能重返活性，故任何仅由 `(active, ¬ active)` 决定的谓词都绝对推不出共轭存续环！
 
 ### 4.4 体检四（`RST-04`）：遇到互克张力词，不只是报 `悖 (⊥)`，而是借冲突触发“开维”
 
@@ -144,16 +144,16 @@ flowchart TB
 
 这暴露了一个结构洞察：当两个原先在同一粗糙观察窗里打架的状态无法平息时，强行不换窗只会导致震荡或假 `⊥`；正确的出路是**把冲突见证本身当成引信，内生出一条正交新轴**，把原本挤在一起的张力摊开到更高维纤维上去。
 
-结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Openness.endogenousSigmaGenesis`](../../../formal/Dao/Core/Openness.lean#L665)，我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 证成了：
-- [`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L382) 与有限见证 [`conflictAxisWitness`](../../../formal/Dao/Core/CompoundDynamics.lean#L421) `[模内已证]`：只要粗窗 `O.obs` 将矛盾双极（`poleSharp`, `poleShield`）混为同像而活性探针将二者切开，冲突重投影 `ConflictReprojection` 就自动诱导一个合法的 `OpenDimExtension`（满足保守嵌入 `sectionEq` 与打破封壳 `breaksSealing`），仅在冲突等价类上生长出新纤维坐标 `ULift Bool`，而让不相关的稳态载体 `unrelatedStable` 纹丝不动地留在 `PUnit` 上！
+结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Openness.endogenousSigmaGenesis`](../../../formal/Dao/Core/Kernel/Openness.lean#L665)，我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 证成了：
+- [`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L382) 与有限见证 [`conflictAxisWitness`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L421) `[模内已证]`：只要粗窗 `O.obs` 将矛盾双极（`poleSharp`, `poleShield`）混为同像而活性探针将二者切开，冲突重投影 `ConflictReprojection` 就自动诱导一个合法的 `OpenDimExtension`（满足保守嵌入 `sectionEq` 与打破封壳 `breaksSealing`），仅在冲突等价类上生长出新纤维坐标 `ULift Bool`，而让不相关的稳态载体 `unrelatedStable` 纹丝不动地留在 `PUnit` 上！
 
 ### 4.5 体检五（`RST-05`）：词化黑箱致盲 vs. 非对称粗糙域框的混叠消歧双面性
 
 双字词还有生命周期。刚创制时，`经济`（经世济民）等词的内部连线清晰可见；高频使用后，大脑为了省认知能耗（`P2`）把 `(A, B)` 打包封壳成单一黑箱标签——此时人谈“经济”会忘掉“济民”，谈“齐同”会忘掉“抹杀异”。同时，汉语里又存在一批**偏义复词**（`忘记` 偏 `忘`、`动静` 偏 `动`、`国家` 偏 `国`、`干净` 偏 `净`、`窗户` 偏 `窗`）：其中一字在现时指称中几乎不再充当独立核心，为何历经千年没有被砍掉？
 
-我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 证成了这枚硬币的两面 `[模内已证]`（同时诚实区分“词内非对称域框消歧”与现代历史漂白结果）：
-1. **黑箱封壳致盲（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)）：** 将内部对 `(a, b)` 压入不透明商 `CompositeSeal` 后，任何只读封装外壳的下游证书都会对内部偏离（`(a, b₁)` 健康 vs `(a, b₂)` 溃败）彻底失明，且任何 `unpack` 解码器都绝对无法再无损反演复原 `pack`（必须改用未封箱的透明窗口，即日常敞镜的“探蕴”）；
-2. **非对称粗糙域框消歧（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L507)）：** 设无噪主信号 `exactPrimary` 本身即可无损分辨三态 `FrameItem`（`targetA, distractorB, neutralC`），此时伴生域框 `domainFrame`（仅粗分 `targetA -> true`，把 `distractorB` 与 `neutralC` 合并为 `false`）在无噪时冗余；但当主信号因同音/噪声退化为 `noisyPrimary`（将 `targetA` 与 `distractorB` 撞在一起）时，单独无力分辨的粗伴生框与退化主信号联立 `(noisyPrimary s, domainFrame s)` 竟能 **`100%` 无损恢复原态 `some s`**！这比对称重复编码更贴近“伴生字提供大类域框防止主字同音混叠”的机理。
+我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 证成了这枚硬币的两面 `[模内已证]`（同时诚实区分“词内非对称域框消歧”与现代历史漂白结果）：
+1. **黑箱封壳致盲（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L442)）：** 将内部对 `(a, b)` 压入不透明商 `CompositeSeal` 后，任何只读封装外壳的下游证书都会对内部偏离（`(a, b₁)` 健康 vs `(a, b₂)` 溃败）彻底失明，且任何 `unpack` 解码器都绝对无法再无损反演复原 `pack`（必须改用未封箱的透明窗口，即日常敞镜的“探蕴”）；
+2. **非对称粗糙域框消歧（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L507)）：** 设无噪主信号 `exactPrimary` 本身即可无损分辨三态 `FrameItem`（`targetA, distractorB, neutralC`），此时伴生域框 `domainFrame`（仅粗分 `targetA -> true`，把 `distractorB` 与 `neutralC` 合并为 `false`）在无噪时冗余；但当主信号因同音/噪声退化为 `noisyPrimary`（将 `targetA` 与 `distractorB` 撞在一起）时，单独无力分辨的粗伴生框与退化主信号联立 `(noisyPrimary s, domainFrame s)` 竟能 **`100%` 无损恢复原态 `some s`**！这比对称重复编码更贴近“伴生字提供大类域框防止主字同音混叠”的机理。
 
 ---
 
@@ -187,7 +187,7 @@ flowchart TB
 1. **为什么《文 4.0》`L0` 必须坚守单字正典，而 `L1` 却长出了双字概念族？**
    在 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md#L55-L68) 中，我们曾竭力把核心词压缩为单字正典，结果正文叙事一离开受控句法槽，立刻自然写回 **`同蕴 / 闭蕴 / 裂蕴 / 探蕴 / 微子 / 大子 / 环贯 / 环阻 / 环戾 / 齐同 / 生生`** 等双字词；而在 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 里，Wave 1–2 新进算子也出现了 **`互饲 / 对易 / 扰测 / 换位 / 序守 / 溯复`**。
    本文第 4 节的五项体检把这层张力彻底讲透了：
-   - **`L0` 原子（`16` 纯本元 + `2` 随机双子 + 五壁 `理·验·愿·闻·运`）** 必须保持**零黑箱裸单字**（反 [`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)），依靠 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) 显式句法槽消歧；
+   - **`L0` 原子（`16` 纯本元 + `2` 随机双子 + 五壁 `理·验·愿·闻·运`）** 必须保持**零黑箱裸单字**（反 [`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean#L442)），依靠 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) 显式句法槽消歧；
    - **`L1` 跨语境概念（`S4` 24 词）** 则天然涌现为**可移植的双字 `子`**，但必须在文档与工作台透视镜中永远保留透明展开索引（“探蕴”），禁止将 `齐同`、`同蕴` 误当成不可追问内部前提的神秘黑箱。
 2. **对日常敞镜 [`mirror/`](../../../mirror/README.md) 的拟议无侵入启发增益 `[拟议 / 论证]`：**
    *（注：[`mirror/`](../../../mirror/README.md) 当前代码尚未在运行时加载 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)；以下为基于本文机制的拟议增强方向。）* 在严格遵守防火墙（零改写 `daoli-wen4-*` / `daoli-seed` / `daoli-kernel` / `wen4-kernel`）的前提下，[`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 未来可为敞镜处理自由汉语对话提供四项只读警示线索：
@@ -204,7 +204,7 @@ flowchart TB
 
 1. **模世之界（`验 ⊭` · `NEVER_CERTIFIED_BY_FINITE_LOGS`）：** `CCD1` 仅审计了 `N = 210` 条现代汉语样本。它足以干净地证伪 `H6` 并检验样本内结构分布，但绝不宣称穷尽现代汉语词库（更遑论方言、古汉语与未来新词）。同时，`S5` 同音字数的估算明确以 3,500 常用字《现代汉语常用字表》同声调常见汉字口径为准，属于有明确限定范围的实证指标。
 2. **律义之界（`独 ⊭` · `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）：** 无论从语音碰撞界推出 $n = 2$ 的高效性，还是在形式模型里证成共轭双相入 `Gfp`、复调和而不齐同，这些纯粹动力学与语言统计规律**永远推不出任何规范性命令**（如“语言应当如何改革”或“人类应当选择何种价值”）。选择保持差异敞开、护住未来可听见性，永远属于 [`THEWAY.md`](../../../THEWAY.md) 的自由立向 **`【立】`**。
-3. **形式核验证范围的精确声明：** [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 的全部 `293` 个环境常量已在 `formal/core-isolated`（`Init`-only 零 Mathlib 核心）中编译通过，经 `Lean.collectAxioms` 全扫描确认全部非 `.injEq` 常量依赖公理为严格空集 `#[]`（`.injEq` 仅容 `propext`），且 `check_architecture.py` 全绿；[`Dao.Test.Axioms`](../../../formal/Dao/Test/Axioms.lean) 已同步接入 `10` 条定理 + `2` 项构造定义（共 `12` 项核心声明）的 `#guard_msgs in #print axioms` 回归锚点（受当前宿主机高 swap 水位限制，本工作树未从头拉起 Mathlib 全量编译）。
+3. **形式核验证范围的精确声明：** [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 的全部 `293` 个环境常量已在 `formal/core-isolated`（`Init`-only 零 Mathlib 核心）中编译通过，经 `Lean.collectAxioms` 全扫描确认全部非 `.injEq` 常量依赖公理为严格空集 `#[]`（`.injEq` 仅容 `propext`），且 `check_architecture.py` 全绿；[`Dao.Test.Axioms`](../../../formal/Dao/Test/Axioms.lean) 已同步接入 `10` 条定理 + `2` 项构造定义（共 `12` 项核心声明）的 `#guard_msgs in #print axioms` 回归锚点（受当前宿主机高 swap 水位限制，本工作树未从头拉起 Mathlib 全量编译）。
 4. **两条真实开放前沿 `[开放]`：**
    - 历史上由古汉语单音节向近代汉语双音节跃迁的真实历时语料转折率（需要大规模断代语料库预注册检验，当前停留在共时机理与小样本实证）；
    - 将 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 的只读悬停透视与 [`wen4_workbench.html`](../../../wen/web/wen4_workbench.html) 及外部真人理解实验 **`HVW1`**（当前真人独立运行数仍为 `0`）对接，实测这类结构透视究竟能否降低人类在 60 秒理解门槛上的认知摩擦，还是反而增加干扰。
@@ -219,7 +219,7 @@ flowchart TB
 
 ## 附录 · 机检锚点与可复算入口总表
 
-- **零公理 Lean 4 形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/CompoundDynamics.lean) · [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) · [`formal/Dao/Test/Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)
+- **零公理 Lean 4 形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) · [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) · [`formal/Dao/Test/Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)
 - **四尺度规范与架构档案：** [`wen/spec/kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) · [`wen/spec/slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) · [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) · [`wen/spec/wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) · [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md)
 - **预注册实证语料审计（`CCD1`）：** [`PROTOCOL.md`](../../../empirical/linguistic/chinese-compound-dynamics/PROTOCOL.md) · [`corpus_compounds_v1.json`](../../../empirical/linguistic/chinese-compound-dynamics/corpus_compounds_v1.json) · [`run_audit.py`](../../../empirical/linguistic/chinese-compound-dynamics/run_audit.py) · [`results.json`](../../../empirical/linguistic/chinese-compound-dynamics/results.json) · [`RESULTS.md`](../../../empirical/linguistic/chinese-compound-dynamics/RESULTS.md)
 - **机检声明清单与脚本：** [`citations.json`](citations.json) · [`verify_citations.py`](verify_citations.py)

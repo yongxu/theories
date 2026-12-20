@@ -17,8 +17,8 @@
 |---|---|---|
 | **1. `Φ` 验证悖论** | `Φ` 承担五项保持义务，却未说清**谁核验 `Φ`**：交给 `M1` 则把 `M2/M3` 逼回 CIC（退化为 Foundation I）；交给非受信脚本则重开 `DE-27`/`P0-2`/`P0-3` | 将 `Φ` 严格分解为 **`Φ = Φ_ref ∘ Φ_ground`**：`Φ_ref`（形式模型间精化与载体展开）由 `M1` 核验；`S1` 确定性槽位提取器从 `Φ_ref` AST 强制对齐 `100%` 义务槽；`Φ_ground`（现实口径/代码回放/回执）由 `S1 ReceiptAdapter` 与显式 `Bridge` 承诺审计 |
 | **2. `KERNEL-0⁻` 切除 `Posit/Wall`** | 从 `KERNEL-0` 砍掉 `Posit` 后，单一闭合律内部靠 de Bruijn 变量不塌缩，但**跨定理隔离陈述在 α-等价下会坍缩**，且 `Φ` 实际上秘密重建了 `C4 设定` | 明确裁决：**保留 `KERNEL-0⁻` 纯 `2` 条目**；`说` 的扣除法不破，但必须将 **`AssumptionId + Tag ∈ {验, 愿, 闻}` 显式立为 `Φ` 的开放槽位代数（即 `C4` 的核外显式化）**，禁止只删不记 |
-| **3. `M2` vs `M3` 与测量反作用** | v2 把 `obs : S → Q` 设为纯被动读出、把 `ScopedCharts` 设为不触碰 `World`；遇到主动探针改写世界（[`ProbeCycle.lean`](../../../formal/Dao/Core/ProbeCycle.lean) `trace` / `write`）时，拆分当场断裂 | 保留 `M2/M3` 正交，但立三条耦合铁律：① 零变更 `obs` 归 `M3`，**一切变更世界的主动探针均是 `M2` 动作 `a_probe`**（走 `WorldToken` 与可逆性登记）；② **`M2 × M3` 前推滤波律** $B'(B,a,z)$；③ 探针前必须通过**探后区分 + 探后 `Response.Shared` + 期限 + `AirGapCut`/`WriteClosure`** 耦合门 |
-| **4. 活的一维串行流与人机交互聚焦** | v2 §3.1 压缩了 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 符号转换、[`resolveFocus`](16-unified-picture-and-blueprint-v2.zh.md#L54)、`Synced ↔ ResetsOn` 与 [`mirror/`](../../../mirror/README.md) 交互聚焦闭环，使其在 `M2/M3/Φ/S2` 间无家可归 | 不增设第 5 范畴：在 `M2` 中明分**可逆认识流模式（`Process Σ_lang Sym`）**与**不可逆落刀模式**；将跨主体通信落于 `M2 × M3` 乘积商重置；把 `mirror/ → S1 M3 验路 → Φ 填槽 / M2 探针 → M4 授权` 确立为标准**人机交互聚焦闭环** |
+| **3. `M2` vs `M3` 与测量反作用** | v2 把 `obs : S → Q` 设为纯被动读出、把 `ScopedCharts` 设为不触碰 `World`；遇到主动探针改写世界（[`ProbeCycle.lean`](../../../formal/Dao/Core/Communication/ProbeCycle.lean) `trace` / `write`）时，拆分当场断裂 | 保留 `M2/M3` 正交，但立三条耦合铁律：① 零变更 `obs` 归 `M3`，**一切变更世界的主动探针均是 `M2` 动作 `a_probe`**（走 `WorldToken` 与可逆性登记）；② **`M2 × M3` 前推滤波律** $B'(B,a,z)$；③ 探针前必须通过**探后区分 + 探后 `Response.Shared` + 期限 + `AirGapCut`/`WriteClosure`** 耦合门 |
+| **4. 活的一维串行流与人机交互聚焦** | v2 §3.1 压缩了 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 符号转换、[`resolveFocus`](16-unified-picture-and-blueprint-v2.zh.md#L54)、`Synced ↔ ResetsOn` 与 [`mirror/`](../../../mirror/README.md) 交互聚焦闭环，使其在 `M2/M3/Φ/S2` 间无家可归 | 不增设第 5 范畴：在 `M2` 中明分**可逆认识流模式（`Process Σ_lang Sym`）**与**不可逆落刀模式**；将跨主体通信落于 `M2 × M3` 乘积商重置；把 `mirror/ → S1 M3 验路 → Φ 填槽 / M2 探针 → M4 授权` 确立为标准**人机交互聚焦闭环** |
 
 ---
 
@@ -29,12 +29,12 @@
 [`16`](16-unified-picture-and-blueprint-v2.zh.md#L85-L88) 与 [`15 §8`](15-deep-review-astra.zh.md#L1091-L1199) 规定单一型化接口 `Φ` 强制履行五项保持义务（① 前提代入、② 步进模拟 `(I, J)`、③ 观察保持、④ 结论搬运、⑤ 历史与后续范围 `FiniteLog + Continuation.Same`）。若追问**「由谁检查这五项保持确实成立？」**，v2 原文陷入两难死角：
 
 1. **角 A（若由 `M1 = KERNEL-0⁻` 核验全部 `Φ`）：**  
-   为了在 `KERNEL-0⁻` 内判型 `I(x,s) ∧ T(x,u,x') ∧ J(u,a) ⇒ ∃ s', R(s,a,s') ∧ I(x',s')`（[`15 §8.2`](15-deep-review-astra.zh.md#L1152-L1154)），目标侧模型 $W = (X, U, T, o, D)$ 及其 `CoverSite`、仿射 `WorldToken`、4 态 `Cut`、宿主执行步和外部回执**必须先全部编码成 `M1` 内部的 CIC 归纳族与项**。这会立即迫使 `事/验` 通过非受信降落器回流 `Prelude-0` 项，**将 Foundation III 完整坍缩回 Foundation I**（重演 `WIR-1` TCB 绕过与 `S1-STOP-1` 礼仪税）；更糟的是，物理海湾（如白令海雪蟹 2018–2021）在 CIC 中根本没有先验数学项，若把测量结果写成核内公理即直接违背 `验 ⊭`（[`FiniteLog.exactRange`](../../../formal/Dao/Core/FiniteLog.lean#L143-L147)）。
+   为了在 `KERNEL-0⁻` 内判型 `I(x,s) ∧ T(x,u,x') ∧ J(u,a) ⇒ ∃ s', R(s,a,s') ∧ I(x',s')`（[`15 §8.2`](15-deep-review-astra.zh.md#L1152-L1154)），目标侧模型 $W = (X, U, T, o, D)$ 及其 `CoverSite`、仿射 `WorldToken`、4 态 `Cut`、宿主执行步和外部回执**必须先全部编码成 `M1` 内部的 CIC 归纳族与项**。这会立即迫使 `事/验` 通过非受信降落器回流 `Prelude-0` 项，**将 Foundation III 完整坍缩回 Foundation I**（重演 `WIR-1` TCB 绕过与 `S1-STOP-1` 礼仪税）；更糟的是，物理海湾（如白令海雪蟹 2018–2021）在 CIC 中根本没有先验数学项，若把测量结果写成核内公理即直接违背 `验 ⊭`（[`FiniteLog.exactRange`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L143-L147)）。
 2. **角 B（若由核外非受信脚本检查 `Φ`）：**  
    若五项保持只是一段 Python/Rust 校验器或 JSON 填写表，它就退化为换壳的 `ApplicationRecord` / [`daoli-wen4-elab`](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L3552) / [`daoli-wen4-exec`](../../../wen/history/wen4-archive/daoli-wen4-exec/src/parser.rs#L967)：非受信代码既可能漏掉 `broodMin + harvest ≤ initStock`（如 v1 案例二把一般 `BayTraj` 错接到 `FisheryParams`，[`15 §4.2`](15-deep-review-astra.zh.md#L404-L470)），也可能像 [`daoli-wen-core/src/elab.rs`](14-foundation-tension-audit.zh.md#L43) 那样自产 `expected_ty`（`P0-2`）或静默丢句（[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141) / [`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142)），或像 [`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119) 那样仅凭 `verified=true` 跨命题放行（`P0-4`）。
 
 **病灶根因：** [`15 §8.1`](15-deep-review-astra.zh.md#L1103-L1114) 与 v2 把两种完全不同性质的目标混装进了同一个字母 $W$：
-- **形式/可执行规格模型 $W_{\text{spec}}$**（例如 `FisheryParams`、[`ScopedState`](../../../formal/Dao/Core/SerialStream.lean#L272)、全函数 `StepMachine`）；
+- **形式/可执行规格模型 $W_{\text{spec}}$**（例如 `FisheryParams`、[`ScopedState`](../../../formal/Dao/Core/Communication/SerialStream.lean#L272)、全函数 `StepMachine`）；
 - **外部物理世界或宿主黑盒 $W_{\text{world}}$**（例如 NOAA 2018–2021 拖网调查生物量、真实 WASM/网络宿主调用）。
 
 ### 1.2 非循环精确分解：`Φ = Φ_ref ∘ Φ_ground` `[构造/裁决]`
@@ -56,7 +56,7 @@
 $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyps}(\Delta_{\text{spec}}) \to \Big(\sigma_{\text{prem}} \;\land\; \mathrm{Sim}_{I,J} \;\land\; \mathrm{ObsPres} \;\land\; \mathrm{ClaimTrans} \;\land\; \mathrm{ContBounds}\Big) \to Q_{\text{spec}}(\Delta_{\text{spec}})$$
 
 * **它为什么不让 Foundation III 退化回 Foundation I？**  
-  因为 `M1` 内**完全没有** `Cut` 4 态协议、仿射 `WorldToken`、运行时 `ReceiptLedger` 或调度器！`M1` 仅在纯 `Def | IndDesc` 中核验**两个静态数学模型**（例如 `BayTraj` 与 `FisheryParams`，[`MultiSeasonRegen.lean#L429-L447`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L429-L447) 的 `toBayTraj` 就是现成的 `M1` 级函数）之间的蕴含与模拟关系。一切与物理世界或宿主执行相关的前提（如 `stock, harvest, broodMin + harvest ≤ initStock`、`D_spec` 容许类）全留在 `Φ_ref` 的**最外层 `Π`-望远镜 $\Delta_{\text{spec}}$** 上，绝不伪造关闭。
+  因为 `M1` 内**完全没有** `Cut` 4 态协议、仿射 `WorldToken`、运行时 `ReceiptLedger` 或调度器！`M1` 仅在纯 `Def | IndDesc` 中核验**两个静态数学模型**（例如 `BayTraj` 与 `FisheryParams`，[`MultiSeasonRegen.lean#L429-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L429-L447) 的 `toBayTraj` 就是现成的 `M1` 级函数）之间的蕴含与模拟关系。一切与物理世界或宿主执行相关的前提（如 `stock, harvest, broodMin + harvest ≤ initStock`、`D_spec` 容许类）全留在 `Φ_ref` 的**最外层 `Π`-望远镜 $\Delta_{\text{spec}}$** 上，绝不伪造关闭。
 * **源陈述保真门（封 `DE-27`/`P0-2`）：** 提交 `M1` 的 `Φ_ref` 字节必须过独立 `decompile()` 逆投影 + 语义变异测试，确保 `Q_spec` 与 $\Delta_{\text{spec}}$ 忠实对应作者所写目标主张，杜绝证明器自产 `expected_ty`。
 
 #### 第二半：`Φ_ground`（现实测量对齐、代码回放与 `Bridge` 承诺）—— **由 `S1` 确定性核验器 + 可重放回执审计**
@@ -75,10 +75,10 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 | `Φ` 义务（来自 `16` & `15 §8.2`） | `Φ_ref` 承担部分（**`M1` 双核证明，零世界公理**） | `Φ_ground` 承担部分（**`S1` 槽提取 + 回执/执行回放审计**） |
 |---|---|---|
 | **① 前提代入** | 验证 $\sigma_{\text{prem}} : \Delta_{\text{spec}} \to \Delta_{\text{formal}}$ 良型，并展开 `Δ_formal` 透明 `structure` 字段（如 `BayTraj` 五字段） | `Obligs(Φ_ref)` 机械提取 $\Delta_{\text{spec}}$ 全槽位，强制 `100%` 绑定 `UseDecl` 槽与 `{验,愿,闻}` 来源，缺一槽即退 `未` |
-| **② 步进模拟 `(I, J)`** | 证明 $I(x,s)\land R_{\text{spec}}(x,u,x')\land J(u,a)\Rightarrow \exists s', R_M(s,a,s')\land I(x',s')$（确定性情形用 [`SerialStream.Bridge`](../../../formal/Dao/Core/SerialStream.lean#L110-L113)） | 对可执行代码：核验 `dropped == 0` 且宿主运行迹与 $R_{\text{spec}}$ 步步一致（`C09`）；对物理世界：外部过程是否满足 $R_{\text{spec}}$ 记为受回执检视的 `验` 槽 |
+| **② 步进模拟 `(I, J)`** | 证明 $I(x,s)\land R_{\text{spec}}(x,u,x')\land J(u,a)\Rightarrow \exists s', R_M(s,a,s')\land I(x',s')$（确定性情形用 [`SerialStream.Bridge`](../../../formal/Dao/Core/Communication/SerialStream.lean#L110-L113)） | 对可执行代码：核验 `dropped == 0` 且宿主运行迹与 $R_{\text{spec}}$ 步步一致（`C09`）；对物理世界：外部过程是否满足 $R_{\text{spec}}$ 记为受回执检视的 `验` 槽 |
 | **③ 观察保持** | 证明 $I(x,s)\Rightarrow q_M(s) = d(q_{\text{spec}}(x))$（或声明兼容区间关系），禁止使用模型外隐蔽信息 | 核验传感器/ETL 解码器 $o_{\text{world}} \mapsto q_{\text{spec}}(x)$ 的单位、历年 vs 渔季口径、缺失值与独立标定回执 |
 | **④ 结论搬运** | 证明 $I(x,s)\land P_M(s)\Rightarrow Q_{\text{spec}}(x)$（**直接阻止**缺 `broodMin+harvest≤initStock` 时从 `BayTraj` 跳到 `FisheryParams` 可持续性） | 将 $Q_{\text{spec}}(x)$ 锚定到具体 `WorldTarget` 与 `M4` 预注册容差/目标阈值（`愿`） |
-| **⑤ 历史/后续边界** | 证明在 $(R_{\text{spec}}, q_{\text{spec}}, D_{\text{spec}}, \text{ask}_{\text{spec}})$ 上满足 `FiniteLog.exactRange` 与 [`Continuation.exactSummaryIffSame`](../../../formal/Dao/Core/Continuation.lean#L77-L79) + 摘要自更新封闭性 | 审计现实轨迹是否越出 $D_{\text{spec}}$、`ValidityWindow` 是否过期；一旦 `开维` 新增问题/操作，触发 [`Continuation.extensionIff`](../../../formal/Dao/Core/Continuation.lean#L101-L105) 重验旧 `UseDecl` |
+| **⑤ 历史/后续边界** | 证明在 $(R_{\text{spec}}, q_{\text{spec}}, D_{\text{spec}}, \text{ask}_{\text{spec}})$ 上满足 `FiniteLog.exactRange` 与 [`Continuation.exactSummaryIffSame`](../../../formal/Dao/Core/Kernel/Continuation.lean#L77-L79) + 摘要自更新封闭性 | 审计现实轨迹是否越出 $D_{\text{spec}}$、`ValidityWindow` 是否过期；一旦 `开维` 新增问题/操作，触发 [`Continuation.extensionIff`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 重验旧 `UseDecl` |
 
 ### 1.4 为什么此分解做到「零缺口、零循环」？
 
@@ -143,14 +143,14 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 
 ## 三、`M2 (事/流)` vs `M3 (验)` 在测量反作用下的断裂诊断与耦合律
 
-### 3.1 问题现场：[`ProbeCycle.lean`](../../../formal/Dao/Core/ProbeCycle.lean) 如何击穿“纯被动观测”假设
+### 3.1 问题现场：[`ProbeCycle.lean`](../../../formal/Dao/Core/Communication/ProbeCycle.lean) 如何击穿“纯被动观测”假设
 
 在 [`16 §2.1`](16-unified-picture-and-blueprint-v2.zh.md#L44-L48) 与 [`§3.1`](16-unified-picture-and-blueprint-v2.zh.md#L115-L116) 中：
 - `M2` 负责 `(S, A, R)`、`Trace`、可逆栈 `ScopedCharts` 与不可逆 `Cut`；
 - `M3` 负责 `obs : S → Q`、`CoverSite`、`FiniteLog`、`Continuation.Same` 与 `RealityReceipt`；
-- 其隐含模型是 [`SerialStream.lean#L307-L310`](../../../formal/Dao/Core/SerialStream.lean#L307-L310) 的 **`modalChartStep`**（只改 `ScopedState Epi F`，原封不动保留 `World`）与 [`Observation.lean#L31-L119`](../../../formal/Dao/Core/Observation.lean#L31-L119) 的**无副作用纯读出 `q : S → Q`**。同时，[`16 §2.2/§2.4`](16-unified-picture-and-blueprint-v2.zh.md#L69-L71) 又把决前探针 `验路` 算作 `M3` 在 `CutAt t < t_dead` 前的查验动作。
+- 其隐含模型是 [`SerialStream.lean#L307-L310`](../../../formal/Dao/Core/Communication/SerialStream.lean#L307-L310) 的 **`modalChartStep`**（只改 `ScopedState Epi F`，原封不动保留 `World`）与 [`Observation.lean#L31-L119`](../../../formal/Dao/Core/Kernel/Observation.lean#L31-L119) 的**无副作用纯读出 `q : S → Q`**。同时，[`16 §2.2/§2.4`](16-unified-picture-and-blueprint-v2.zh.md#L69-L71) 又把决前探针 `验路` 算作 `M3` 在 `CutAt t < t_dead` 前的查验动作。
 
-现在将 [`formal/Dao/Core/ProbeCycle.lean`](../../../formal/Dao/Core/ProbeCycle.lean) 放上测试台（`[Dao 已证]` `#[]` 公理）：
+现在将 [`formal/Dao/Core/ProbeCycle.lean`](../../../formal/Dao/Core/Communication/ProbeCycle.lean) 放上测试台（`[Dao 已证]` `#[]` 公理）：
 1. **初始隐状态与被动全盲（L18–36）：** `chain false = sites [0,1,6,9]` 与 `chain true = sites [-1,2,7,8]` 在规则 `step` 下形成周期 2 轨道；定理 `passive` 证明在允许读出点 `-3` 与 `4` 上，对任意时刻 $t$ 恒有 `evolve (chain b) t (-3) = false ∧ evolve (chain b) t 4 = false`。**纯 `M3` 被动观测永不分叉，必然停在 `FiberSplit`（`缺`）。**
 2. **主动探针写入造成不可消除的物理反作用（L39–88）：** 必须在时刻 `0` 向世界写入一次激发态 `-5`：`trace b := evolve (fun i => (i == -5) || chain b i)`。于是：
    - **获得可分辨性（`readOdd`, L78–80）：** 在奇数拍 `2*k+1`，`trace b (2*k+1) (-3) = b`（`M3` 读出成功区分 `b`）；
@@ -163,7 +163,7 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 
 1. **裂缝 A（探针逃逸 `WorldToken` 与 `Rehearsal` 禁 `Cut`）：** 若系统把“探针读取”划归 `M3`，那么在 `ScopedCharts` 排练块里触发 `ProbeCycle.trace` 或消耗性传感器，就会绕过 `M2` 的仿射 `WorldToken` 与不可逆准入门禁，把物理写操作伪装成“只是看了一眼”。
 2. **裂缝 B（在过期状态上做信念滤波）：** 探针执行后，世界已从 $s_0 = \text{chain } b$ 转移至 $s_1 = \text{odd } b$。若 `M3` 直接把读出 $z = b$ 交回给探前信念集合 $\{ \text{chain } \mathrm{false}, \text{chain } \mathrm{true} \}$ 而不是探后像集合 $\{ \text{odd } \mathrm{false}, \text{odd } \mathrm{true} \}$，后续规划 `write d` 的前置状态就完全错了（在 `ProbeCycle` 里，`write` 作用对象是 `trace b (2*k+1)`，不是 `chain b`）。
-3. **裂缝 C（期限与恢复空间被探针自身消耗）：** 探针自身耗时 $\Delta t$ 且改变可达锥 $\mathrm{Cone}^+(s_1)$。被动观测不缩减可达集合，而主动探针完全可能把系统推进再也来不及补救或无法回到原初态的分支（违反 [`irrevCutEscapesRollback`](../../../formal/Dao/Core/SerialStream.lean#L391-L403) 的 `Reach` 对称性）。
+3. **裂缝 C（期限与恢复空间被探针自身消耗）：** 探针自身耗时 $\Delta t$ 且改变可达锥 $\mathrm{Cone}^+(s_1)$。被动观测不缩减可达集合，而主动探针完全可能把系统推进再也来不及补救或无法回到原初态的分支（违反 [`irrevCutEscapesRollback`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391-L403) 的 `Reach` 对称性）。
 
 ### 3.2 保持 `M2` 与 `M3` 一致而不合并的精确耦合律 `[构造/裁决]`
 
@@ -176,12 +176,12 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
    当信念集合为 $B \subseteq S$（或相容轨迹前缀开集 $B_T(h)$），执行一次（主动或空）`M2` 步进 $a$ 并紧接 `M3` 读出 `obs(s') = z` 后，新信念**必须**同时经由 `M2` 转移像与 `M3` 观测纤维更新：
    $$B'(B, a, z) \;:=\; \big\{\, s' \in S \;\big|\; (\exists s \in B,\; R(s, a, s')) \;\land\; \mathrm{obs}(s') = z \,\big\}$$
    （对应 [`ONE-WEN §6 L188`](../wen-unification/ONE-WEN.zh.md#L188) 的 `beliefNext = 走一步能到的 ∩ 新读数的纤维`）。  
-   *在 [`ProbeCycle`](../../../formal/Dao/Core/ProbeCycle.lean#L39-L95) 上的精确核对：* $B_0 = \{\text{chain } \mathrm{false}, \text{chain } \mathrm{true}\}$ 经 $a_{\text{probe}} = (\text{light }(-5) \text{ 演化 } 2k+1 \text{ 拍})$ 映成 $\{\text{odd } \mathrm{false}, \text{odd } \mathrm{true}\}$，再与 $\mathrm{obs}(s') = s'(-3) = z$ 求交，得到单点信念 $\{\text{odd } z\}$——既精确识出 $b=z$，又把后续 `write d` 的真实基态锁定在 $\text{odd } z$ 而非 $\text{chain } z$。
+   *在 [`ProbeCycle`](../../../formal/Dao/Core/Communication/ProbeCycle.lean#L39-L95) 上的精确核对：* $B_0 = \{\text{chain } \mathrm{false}, \text{chain } \mathrm{true}\}$ 经 $a_{\text{probe}} = (\text{light }(-5) \text{ 演化 } 2k+1 \text{ 拍})$ 映成 $\{\text{odd } \mathrm{false}, \text{odd } \mathrm{true}\}$，再与 $\mathrm{obs}(s') = s'(-3) = z$ 求交，得到单点信念 $\{\text{odd } z\}$——既精确识出 $b=z$，又把后续 `write d` 的真实基态锁定在 $\text{odd } z$ 而非 $\text{chain } z$。
 3. **定律 III · 探前联合可行性与隔离门（Pre-Probe Viability & `AirGapCut`）：**
    `说` 在 `Cut` 前提议任何主动探针 $a_{\text{probe}}$ 时，`M2 × M3` 必须联合校验三条：
    - **探后可分性：** 在 $R(B, a_{\text{probe}})$ 的像上，`obs` 确能分离目标分裂谓词（即存在不同结果 $z_1 \neq z_2$ 分开原分裂对，如 `readOdd false k ≠ readOdd true k`）；
-   - **探后可行动作存在性与期限余量：** 执行 $a_{\text{probe}}$ 消耗时长 $\Delta t$ 后，剩余时间 $t_{\text{now}} + \Delta t < t_{\text{dead}}$ 内，对每条可能读出结果 $z$，探后信念 $B'(B, a_{\text{probe}}, z)$ 上**仍存在统一可行动作**（即 [`Observation.Response.Shared`](../../../formal/Dao/Core/Observation.lean#L807-L808) 成立，且仍存在成功延续，如 `ProbeCycle` 中 `write b (odd b)` 仍能满足 `Success b k b` 达成 `completedOrbit`）；
-   - **因果隔离或显式声明反作用：** 若该探针自称「只读观察不改变判定靶标」（如基准评测或审计探针），必须在 `Φ_ref` 中证出 [`Observation.AirGapCut`](../../../formal/Dao/Core/Observation.lean#L751-L775)（从探针写节点 `policyWrite` 到目标锚点 `anchor` 无 `WriteReach` 路径）；若存在写路径（如 `ProbeCycle` 的 `-5 → -3`），则严禁声称「无扰动被动观察」，必须在 `Φ` 显式按定律 II 走前推滤波。
+   - **探后可行动作存在性与期限余量：** 执行 $a_{\text{probe}}$ 消耗时长 $\Delta t$ 后，剩余时间 $t_{\text{now}} + \Delta t < t_{\text{dead}}$ 内，对每条可能读出结果 $z$，探后信念 $B'(B, a_{\text{probe}}, z)$ 上**仍存在统一可行动作**（即 [`Observation.Response.Shared`](../../../formal/Dao/Core/Kernel/Observation.lean#L807-L808) 成立，且仍存在成功延续，如 `ProbeCycle` 中 `write b (odd b)` 仍能满足 `Success b k b` 达成 `completedOrbit`）；
+   - **因果隔离或显式声明反作用：** 若该探针自称「只读观察不改变判定靶标」（如基准评测或审计探针），必须在 `Φ_ref` 中证出 [`Observation.AirGapCut`](../../../formal/Dao/Core/Kernel/Observation.lean#L751-L775)（从探针写节点 `policyWrite` 到目标锚点 `anchor` 无 `WriteReach` 路径）；若存在写路径（如 `ProbeCycle` 的 `-5 → -3`），则严禁声称「无扰动被动观察」，必须在 `Φ` 显式按定律 II 走前推滤波。
 
 ---
 
@@ -191,7 +191,7 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 
 对照仓库已有核心结构与 v2 [`16 §3.1`](16-unified-picture-and-blueprint-v2.zh.md#L112-L124) 的元范畴表，可以清晰看到一处严重的**表达重心偏移与碎片化**：
 
-1. [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 研究的是**受上下文键控的一维串行符号步进流**（`runUnder step k s ws`、`Synced ↔ ResetsOn`、`surjectiveStreamNeverSyncs`、`surfaceSyncAllowsDecisionConflict`、`CrossingVsStack`、`ScopedCharts`）；
+1. [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 研究的是**受上下文键控的一维串行符号步进流**（`runUnder step k s ws`、`Synced ↔ ResetsOn`、`surjectiveStreamNeverSyncs`、`surfaceSyncAllowsDecisionConflict`、`CrossingVsStack`、`ScopedCharts`）；
 2. [`ONE-WEN §1, §2, §5, §6`](../wen-unification/ONE-WEN.zh.md#L40-L215) 与 [`16 L54`](16-unified-picture-and-blueprint-v2.zh.md#L54) 中的**在线聚焦动力学**（沿话语步进更新境 `Γ`/信念、三份焦点栈 `临`、[`resolveFocus`](16-unified-picture-and-blueprint-v2.zh.md#L54) 平局报 `.openLocus`、`说` 输出帕累托前沿与最粗 `验路` 探针）；
 3. [`mirror/`](../../../mirror/README.md) 的实时人机协同接口（[`mirror_core.py`](../../../mirror/mirror_core.py) 的 `mirror_reflect` / `mirror_verify_sketch`、[`thermometer.py`](../../../mirror/thermometer.py) 的分裂/期限/选择器 `K(z)` 探针、[`wen4_bridge.py`](../../../mirror/wen4_bridge.py) 的双 WASM 无回声降落）。
 
@@ -206,15 +206,15 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 **不需要增设第 5 个元范畴（守 [`DE-30`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L144) 与 [`13 §5`](13-fundamental-categories.zh.md#L228) 极简原则）**。活的一维串行语言变换与人机交互聚焦动力学，本就是 **`M2` 双模态 + `M3` 焦点商读出 + `Φ` 槽绑定 + `M4` 选择 + `S2/S1` 边界** 上的一个标准闭环。建议对 v2 §3.1 作如下精确补全：
 
 #### 1. 一维串行符号变换流 = `M2`「可逆认识流模式」 × `M3`「覆盖/焦点商」
-将 **`M2` 的 `Process (S, A, R)` 明确划分为两个严格隔离的模态**（正合 [`SerialStream.lean#L307-L310`](../../../formal/Dao/Core/SerialStream.lean#L307-L310) `World × ScopedState Epi F` 的双层本体）：
+将 **`M2` 的 `Process (S, A, R)` 明确划分为两个严格隔离的模态**（正合 [`SerialStream.lean#L307-L310`](../../../formal/Dao/Core/Communication/SerialStream.lean#L307-L310) `World × ScopedState Epi F` 的双层本体）：
 - **模态 2A · 可逆认识与一维符号流（`Process Σ_lang Sym`，无 `WorldToken`）：**  
   状态为 $\Sigma_{\text{lang}} = (\text{Epi},\; \text{ScopedState}(\text{Epi}, F),\; \mathcal{C}_{\text{active}},\; \text{Prior}_0,\; \text{FocusStack}\text{（临）})$，输入动作即一维离散词元/子句流 `ws : List Sym`（或交互对话轮次）。每步读入一个词元 `w_t` 并结合键 `(Cover, Prior₀, Alt)` 转移认识态（`ablationNotBareRepresentable` 证不可去键）；跨度满足 `ProperlyNested` 时走 LIFO `ScopedCharts`，交叉（如 `互文`）时路由至 `M3` `CoverSite` 粘合；出现多解平局时 `resolveFocus` 在 `M3` 中直接输出 `.openLocus`（`缺`），严禁静默选边（`DE-28`）。
 - **模态 2B · 不可逆世界落刀（`Process World CutAct`，消耗 `WorldToken`）：**  
   即 v2 原文描述的宿主 `4` 态 `Cut` 与物理变更，严禁在模态 2A 的 `scope` 内部触发。
 
 #### 2. 跨主体语言同步（人–AI 沟通）= 乘积状态 `Σ_human × Σ_AI` 上的 `M2 × M3` 商重置
-[`SerialStream.lean#L87-L205`](../../../formal/Dao/Core/SerialStream.lean#L87-L205) 揭示的跨主体通信动力学，正落在这对直积上，不引入任何新范畴：
-- **真正有效沟通（`Synced ↔ ResetsOn`）：** 串行消息流 `ws` 将人（$\Sigma_H$）与 AI（$\Sigma_A$）在任务相关读出商 $q_{\text{task}}$ 上重置到同一纤维（`syncedIffJointReset`）。[`surjectiveStreamNeverSyncs`](../../../formal/Dao/Core/SerialStream.lean#L171-L180) 证明：纯双射/无损复读（`toggleStep`）永远不能把异构双方拉入共识；**语言之所以能同步，正因为有损商投影丢弃了与任务无关的私有差异**，但同时必须受 [`Continuation.exactSummaryIffSame`](../../../formal/Dao/Core/Continuation.lean#L77-L79) 约束，确保不丢掉未来任务关键区别。
+[`SerialStream.lean#L87-L205`](../../../formal/Dao/Core/Communication/SerialStream.lean#L87-L205) 揭示的跨主体通信动力学，正落在这对直积上，不引入任何新范畴：
+- **真正有效沟通（`Synced ↔ ResetsOn`）：** 串行消息流 `ws` 将人（$\Sigma_H$）与 AI（$\Sigma_A$）在任务相关读出商 $q_{\text{task}}$ 上重置到同一纤维（`syncedIffJointReset`）。[`surjectiveStreamNeverSyncs`](../../../formal/Dao/Core/Communication/SerialStream.lean#L171-L180) 证明：纯双射/无损复读（`toggleStep`）永远不能把异构双方拉入共识；**语言之所以能同步，正因为有损商投影丢弃了与任务无关的私有差异**，但同时必须受 [`Continuation.exactSummaryIffSame`](../../../formal/Dao/Core/Kernel/Continuation.lean#L77-L79) 约束，确保不丢掉未来任务关键区别。
 - **口号假同步陷阱（`surfaceSyncAllowsDecisionConflict`）：** 若双方只在粗糙表层标签（`Prod.fst`，如口头都说「安全/已验证」）达成 `Synced`，而隐藏维（`Prod.snd`，如 `P0-4` 极性、雪蟹繁殖门槛、`DE-28` 丢弃子句）仍分裂，表层同步恰恰掩盖行动冲突。
 
 #### 3. 人机交互聚焦动力学 = `mirror/` (`S2`) ↔ `说/thermometer` (`S1 M3`) ↔ `Φ` ↔ `M4/M2` 闭环
@@ -253,8 +253,8 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 
 1. **修订 `16 §3.1`（`Φ` 行）与示意图：** 明写 `Φ = Φ_ref ∘ Φ_ground`，注明 `Φ_ref` 在 `M1` 内核验形式模型间精化与结构体展开，`S1 Obligs(Φ_ref)` 从 `M1` AST 机械提取开放槽并强制 `100%` 绑定 `Φ_ground`（受 `S1 ReceiptAdapter` 与 `C09` 执行回放双校验）。
 2. **修订 `16 §3.1` & `§4.2`（`KERNEL-0⁻` 去 `Posit` 后果）：** 保留 `KERNEL-0⁻` 纯 `2` 条目，但在 `Φ` 契约中显式立名 **`OpenSlot = (SlotId, Tag ∈ {验,愿,闻}, Ty, TargetRef)`** 作为跨陈述/跨步骤开放假设的唯一身份承载体，防止 α-等价合并与标签丢失。
-3. **修订 `16 §2.1 / §3.1`（`M2/M3` 测量反作用）：** 明文禁止把写世界/耗资源的探针算作 `M3` 被动 `obs`；写入 §3.2 的**测量算子归属分离律 + `M2 × M3` 前推滤波律 $B'(B,a,z)$ + 探前 `Response.Shared` & `AirGapCut` 联合门**（以 [`ProbeCycle.lean`](../../../formal/Dao/Core/ProbeCycle.lean) 为标准基准用例）。
-4. **修订 `16 §3.1`（`M2` 表述与 `mirror/` 角色）：** 在 `M2` 中明分**模态 2A（可逆认识与 1D 符号流 `Process Σ_lang Sym`）**与**模态 2B（不可逆世界 `Cut`）**；把 `mirror/ + 说` 明确纳入 §2/§3 为「人机交互聚焦闭环」，补足 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) `Synced ↔ ResetsOn` 与 `resolveFocus` 的工程落点。
+3. **修订 `16 §2.1 / §3.1`（`M2/M3` 测量反作用）：** 明文禁止把写世界/耗资源的探针算作 `M3` 被动 `obs`；写入 §3.2 的**测量算子归属分离律 + `M2 × M3` 前推滤波律 $B'(B,a,z)$ + 探前 `Response.Shared` & `AirGapCut` 联合门**（以 [`ProbeCycle.lean`](../../../formal/Dao/Core/Communication/ProbeCycle.lean) 为标准基准用例）。
+4. **修订 `16 §3.1`（`M2` 表述与 `mirror/` 角色）：** 在 `M2` 中明分**模态 2A（可逆认识与 1D 符号流 `Process Σ_lang Sym`）**与**模态 2B（不可逆世界 `Cut`）**；把 `mirror/ + 说` 明确纳入 §2/§3 为「人机交互聚焦闭环」，补足 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) `Synced ↔ ResetsOn` 与 `resolveFocus` 的工程落点。
 5. **补充有界判别基准（接续 `16 §5.2` `D1–D7`）：** 建议在 `D1–D7` 之后增加两项接缝判别：**D8（`ProbeCycle` 反作用基准）**——必须拒绝把 `trace (-5)` 当无副作用读出，正确将后续 `write d` 的前提状态更新为 `odd b` 并识别错写导致的 `wrongSpreads`；**D9（开放假设身份基准）**——两条同型不同来源观测 `obs_north : Nat` 与 `obs_south : Nat` 在跨定理 `说` 组合时不得因 α-等价撞成同一 `SlotId`。
 
 ### 5.2 可证伪与停机条件（`[可证伪/开放]`，遵守 [`AGENTS.md`](../../../AGENTS.md#when-to-continue) & [`DE-14`/`DE-24`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L105)）
@@ -269,6 +269,6 @@ $$\vdash_{M1} \Phi_{\text{ref}} : \Pi (\Delta_{\text{spec}}),\; \mathrm{ModelHyp
 
 - **设计蓝图与综述：** [`16-unified-picture-and-blueprint-v2.zh.md`](16-unified-picture-and-blueprint-v2.zh.md)、[`13-fundamental-categories.zh.md`](13-fundamental-categories.zh.md)、[`14-foundation-tension-audit.zh.md`](14-foundation-tension-audit.zh.md)、[`15-deep-review-astra.zh.md`](15-deep-review-astra.zh.md)、[`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md)、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)。
 - **治理与历史账本：** [`AGENTS.md`](../../../AGENTS.md)、[`docs/LOOP.md`](../../LOOP.md)、[`dead-ends-and-retractions.zh.md`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-33`）。
-- **零公理 Lean 源码（直读符号与行号）：** [`ProbeCycle.lean`](../../../formal/Dao/Core/ProbeCycle.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)、[`Observation.lean`](../../../formal/Dao/Core/Observation.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)、[`Unfolding.lean`](../../../formal/Dao/Core/Unfolding.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean)、[`Openness.lean`](../../../formal/Dao/Core/Openness.lean)、[`LocalRegeneration.lean`](../../../formal/Dao/Core/LocalRegeneration.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L99-L110,L379-L448)。
+- **零公理 Lean 源码（直读符号与行号）：** [`ProbeCycle.lean`](../../../formal/Dao/Core/Communication/ProbeCycle.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)、[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`Unfolding.lean`](../../../formal/Dao/Core/Kernel/Unfolding.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)、[`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean)、[`LocalRegeneration.lean`](../../../formal/Dao/Core/Communication/LocalRegeneration.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L110,L379-L448)。
 - **Mirror 与适配器源码：** [`mirror/README.md`](../../../mirror/README.md)、[`mirror/mirror_core.py`](../../../mirror/mirror_core.py#L1-L120)、[`mirror/thermometer.py`](../../../mirror/thermometer.py#L1-L150)、[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py#L390-L435)。
 - **隔离与只读声明：** 全程严格未读取 `17b-v2-dynamics-completeness.zh.md` 与 `18-v2-review-astra.zh.md`；未新建 `.lean` 或修改他文/代码；未运行构建/测试；未执行 `git add` / `git commit`。

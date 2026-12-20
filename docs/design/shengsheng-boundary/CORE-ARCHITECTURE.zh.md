@@ -27,7 +27,7 @@ v2.0 把「边界兼容骨架（静态/运营精确性）」与「三大活的�
 | **善恶迭代** | 持续实践下承受者有效能力集 $\mathcal{R}_b(X, e)$ 的演变与壳层侵蚀 | 下半部 §3.1 |
 | **真正的漩涡** | 初始无锁条件下，因早期纠错通道丧失经因果反馈引发的额外捕获 $\operatorname{WriteClosure}(E, D) \setminus D$ | 下半部 §3.1 |
 | **生生之灯** | 自愿、非标量、**可出错**且容许有限过渡代价的恢复与拓界策略（B1–B4） | 下半部 §3.2 |
-| **生生不息** | 不仅暂时补回容量，而且通过 [`AirGapCut`](../../../formal/Dao/Core/Observation.lean#L709-L774) 截断再捕获路径，使已恢复能力能留给后来者 | 下半部 §3.2 |
+| **生生不息** | 不仅暂时补回容量，而且通过 [`AirGapCut`](../../../formal/Dao/Core/Kernel/Observation.lean#L709-L774) 截断再捕获路径，使已恢复能力能留给后来者 | 下半部 §3.2 |
 | **防灯塔成为主权者** | 对守界者/校准者施加完全同构的 4 步因果捕获检验 + **G1–G6** 有效可推翻义务 | 上半部 §2.5 & §3.1 |
 | **与强制最大化的分野** | 同等物理/信息下精确可达产出定理 `uniformStoppingIff` 与 $k^*_{\mathrm{fine}} - k^*_{\mathrm{coarse}} = s^*_{\mathrm{coarse}} - s^*_{\mathrm{fine}}$ | 下半部 §3.3 |
 
@@ -38,7 +38,7 @@ v2.0 把「边界兼容骨架（静态/运营精确性）」与「三大活的�
 ### 2.1 共享基础接口 & P0-1 最终封口（选项保护 vs. 不可重置履行义务）
 
 1. **行动者 $I$ 与承受者 $B$ 独立索引（多对多部分代表关系）**：行动者也可以同时是承受者；缺席者、后代与生态必须作为独立索引 $b : B$ 存在（要求 $I, B, A_i$ 非空 inhabited，堵死空集真空证）。
-2. **显式分离可控动作与独立/环境不确定性**：绝不用单一 `∃ a : Profile A` 假装某一方统管包括守界者、环境冲击和其他人在内的全部动作；控制判据按 [`Guarantee.Can`](../../../formal/Dao/Core/Guarantee.lean#L32-L33) 对自身可控动作取 $\exists a$、对独立他者与环境后继取 $\forall t$。
+2. **显式分离可控动作与独立/环境不确定性**：绝不用单一 `∃ a : Profile A` 假装某一方统管包括守界者、环境冲击和其他人在内的全部动作；控制判据按 [`Guarantee.Can`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L32-L33) 对自身可控动作取 $\exists a$、对独立他者与环境后继取 $\forall t$。
 3. **状态 $S$ 显式承载演变中的历史、权限、观测与登记表**：防止 `DE-01` 用无记忆谓词评估随时间变化的权限与观测结构。
 4. **P0-1 最终封口（会移动的截止期不是截止期）**：  
    即便采用第一轮改出的 `CanRestore` 或**滚动式** `TimelyRestore`，在一个「`waiting` 可无限 `wait` 或 `1` 步 `restore`」的系统中，无限重复 `wait` 依然永远满足 `CanRestore` 与滚动 `1` 步 `TimelyRestore`，**永久剥夺依然合法发生**！  
@@ -54,7 +54,7 @@ V &= \nu X.\ H \land \exists a\,(\operatorname{On}(s, a) \land \Box_a X),\\
 L_{\mathrm{adv}} &= \mu X.\ \neg H \lor \bigl(\operatorname{CanStep} \land \forall a,\ \operatorname{On}(s, a) \to \Diamond_a X\bigr),\\
 L_{\mathrm{all}} &= \mu X.\ \neg H \lor \bigl(\operatorname{CanStep} \land \Box X\bigr).
 \end{aligned}$$
-- **仅宣称单向构造蕴涵（[`Persistence.lean`](../../../formal/Dao/Core/Persistence.lean#L197) 模式）**：
+- **仅宣称单向构造蕴涵（[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) 模式）**：
   $$L_{\mathrm{all}} \Longrightarrow L_{\mathrm{adv}} \Longrightarrow \neg V, \qquad L_{\mathrm{all}} \Longrightarrow \neg \operatorname{Avoid}$$
 - 严禁把 $L_{\mathrm{adv}}$ 宣称为 $\neg V$ 的构造性等价补集（在分叉 `{safe, bad}` 反例中这会隐含排中律 `¬¬ p → p`）。
 - 丧失保证控制 $L_{\mathrm{adv}}$ 未必永久持续（有利环境结果可能重开控制），也不必必定导致显害；$T_C < T_B$ 是具体动力学上的见证现象，由各案例在明确轨迹与有界前提下单独确立。
@@ -62,7 +62,7 @@ L_{\mathrm{all}} &= \mu X.\ \neg H \lor \bigl(\operatorname{CanStep} \land \Box 
 ### 2.3 保菜单信息态自由深度塔（P0-3 最终封口）
 
 **P0-3 回归修复（不能靠删除菜单制造自由）**：  
-设信息单元 $X$ 含两态 $s, t$：`Rest` 在两态都安全；`Explore` 在 $s$ 使能但越界、在 $t$ 被禁用。若先经 [`Handoff.observed`](../../../formal/Dao/Core/Handoff.lean#L30) 取公共可用动作再建自由塔，`Explore` 会被悄悄删掉，仅量化 `Rest` 的塔就会把 $F_\infty^{\mathrm{obs}}(X)$ 认证为永久自由——哪怕实处状态 $s$ 连 $F_1^{\mathrm{phys}}(s)$ 都过不了！
+设信息单元 $X$ 含两态 $s, t$：`Rest` 在两态都安全；`Explore` 在 $s$ 使能但越界、在 $t$ 被禁用。若先经 [`Handoff.observed`](../../../formal/Dao/Core/Kernel/Handoff.lean#L30) 取公共可用动作再建自由塔，`Explore` 会被悄悄删掉，仅量化 `Rest` 的塔就会把 $F_\infty^{\mathrm{obs}}(X)$ 认证为永久自由——哪怕实处状态 $s$ 连 $F_1^{\mathrm{phys}}(s)$ 都过不了！
 
 **唯一干净的修正**：在施加信息限制**之前**，先冻结该信息单元内任一相容态上使能的常规动作集 $O_X(a) := \exists s \in X,\ \operatorname{OrdinaryEnabled}(s, a)$；再令运营可控可保前驱为：
 $$K_Z(X, a) := \operatorname{CommonEnabled}(X, a) \land \forall Y,\ \operatorname{Next}(X, a, Y) \to Z(Y)$$
@@ -79,16 +79,16 @@ $$W_R := \nu Z.\ H^\#(X) \land \bigl(\exists a,\ K_Z(X, a)\bigr) \land \forall a
 （其中 $H^\#(X)$ 指已占范围 $X$ 内每个物理态均满足硬底线 $H$）。
 
 - **构造性定理（持久兼容刻画）**：$W_R(X)$ 成立，当且仅当存在一个包含 $X$、配备了无阻塞许可关系的区域，在该区域内① 全程保底线、② 包含全部独立要求的自由动作、③ 一切许可动作的所有后继仍留在该区域内。且 $W_R \subseteq V^{\mathrm{obs}}$ 严格成立。
-- **现役 [`LandedCatch`](../../../formal/Dao/Core/LandedCatch.lean#L349) 严格见证**：第 4 季起始观测态同时属于 $V^{\mathrm{obs}}$ 且满足开局点态兼容（两湖此时皆可安全捕一网或收船），却**不属于 $W_R$**（一网后大湖仍要求捕捞自由、小湖却必须收船）；直到第一网后完成一次及时普查，该观测态才进入（更精细信息接口下的）持久兼容域。
+- **现役 [`LandedCatch`](../../../formal/Dao/Core/Models/LandedCatch.lean#L349) 严格见证**：第 4 季起始观测态同时属于 $V^{\mathrm{obs}}$ 且满足开局点态兼容（两湖此时皆可安全捕一网或收船），却**不属于 $W_R$**（一网后大湖仍要求捕捞自由、小湖却必须收船）；直到第一网后完成一次及时普查，该观测态才进入（更精细信息接口下的）持久兼容域。
 - **多主体无阻塞分散兼容**：为排除空乘积真空解，对由 $q = (q_i)$ 观测到的历史与动作关系 $R(h, a)$，定义可观测矩形包 $\operatorname{Rect}_q(R)(h, a) := \forall i,\ \exists h' a',\ R(h', a') \land q_i(h') = q_i(h) \land a'_i = a_i$。存在无阻塞去中心化乘积许可族保住 $R$ 且落入联合安全关系 $J$ 内，**当且仅当**：
   $$\exists D,\ \bigl(\forall h\,\exists a,\ D(h, a)\bigr) \land \operatorname{Rect}_q(R \cup D) \subseteq J.$$
 
 ### 2.5 占格观测表达、防监控护眼与非主权守界义务（P0-6、P0-7）
 
-- **完备占格观测与动作优先秩序**：每个已占信息单元 $\operatorname{Cell}(D, \text{obs}, z)$ 显式记录其**相容物理区档案 + 正见证 + 已排除区**（不再遗漏 `{Slip, Doomed}` 混合非自由格），将 `OPEN_LOCUS` 细分为 `witnessed_ambiguity | insufficient_evidence | checker_unavailable | normative_disagreement`；决策时先查拟议动作（或公共安全退路）是否在 $K(z)$ 与 $W_R$ 内，绝不一刀切「雾中禁一切不可逆动作」（两湖模型中小湖收船本身就是不可逆救生动作）；可逆试探须在剩余截止期与预算内具备**同一观测兼容的条件恢复策略**（[`TimelyObservation`](../../../formal/Dao/Alignment/TimelyObservation.lean)），并将多次小试的累积消耗记入状态；越界后须有止损/撤离/救济语义而非一律瘫痪。
-- **防监控 `EpistemicFloor`**：撤回对 [`Openness.SealingConstraint`](../../../formal/Dao/Core/Openness.lean#L281-L309) 的误用；仅保护「特定可质疑、与裁决相关且可在需要前通过等效渠道取得的关键区分」，并将**隐私、删除权与拒绝权**显式列为受平等保护的承受者条件 $F_b$。
+- **完备占格观测与动作优先秩序**：每个已占信息单元 $\operatorname{Cell}(D, \text{obs}, z)$ 显式记录其**相容物理区档案 + 正见证 + 已排除区**（不再遗漏 `{Slip, Doomed}` 混合非自由格），将 `OPEN_LOCUS` 细分为 `witnessed_ambiguity | insufficient_evidence | checker_unavailable | normative_disagreement`；决策时先查拟议动作（或公共安全退路）是否在 $K(z)$ 与 $W_R$ 内，绝不一刀切「雾中禁一切不可逆动作」（两湖模型中小湖收船本身就是不可逆救生动作）；可逆试探须在剩余截止期与预算内具备**同一观测兼容的条件恢复策略**（[`TimelyObservation`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)），并将多次小试的累积消耗记入状态；越界后须有止损/撤离/救济语义而非一律瘫痪。
+- **防监控 `EpistemicFloor`**：撤回对 [`Openness.SealingConstraint`](../../../formal/Dao/Core/Kernel/Openness.lean#L281-L309) 的误用；仅保护「特定可质疑、与裁决相关且可在需要前通过等效渠道取得的关键区分」，并将**隐私、删除权与拒绝权**显式列为受平等保护的承受者条件 $F_b$。
 - **守界者非主权义务（G1–G6）**：G1（无守界反事实下的摩擦与隐私入账）、G2（独立窄授权理由）、G3（从实际因果影响导出的 `AirGapCut`）、G4（有效恢复承受者能动性的实质放权，排除 `D` 步锁 + `1` 步放的循环）、G5（承受者受自身真实观测历史约束的对抗复议策略 `BearerRevisable`）、G6（守界开销不耗尽复议预算及六条义务的联合可行性检验）。
-- **构造性 vs. 可执行双栏契约（P0-7）**：命题层严守 `#[]` 零公理点态 `↔`（避开 `funext` / `propext`；`¬ V → L_adv` 不作构造等价；无稳定性的无分裂逆命题不取；集收缩与严格比较均以显式构造见证表述）；执行层另要求有限列表、可判定比较、显式燃料/降度量与具体策略选择器（如 [`timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/TimelyObservation.lean#L237-L265)）。
+- **构造性 vs. 可执行双栏契约（P0-7）**：命题层严守 `#[]` 零公理点态 `↔`（避开 `funext` / `propext`；`¬ V → L_adv` 不作构造等价；无稳定性的无分裂逆命题不取；集收缩与严格比较均以显式构造见证表述）；执行层另要求有限列表、可判定比较、显式燃料/降度量与具体策略选择器（如 [`timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L237-L265)）。
 
 ---
 
@@ -106,7 +106,7 @@ $$\mathcal{R}_b(X, e) := \exists \sigma_b,\ \operatorname{AuthorizedLocal}(\sigm
 真正区分**一阶消耗**与**二阶漩涡**的，是**因果问题**：
 > **早期纠错能力的丧失，是否引发了原本不会发生的后续能力丧失？**
 
-**第三步：因果漩涡形成定理（直接复用 [`Observation.WriteGraph` / `WriteClosure` / `AirGapCut`](../../../formal/Dao/Core/Observation.lean#L709-L774)）**  
+**第三步：因果漩涡形成定理（直接复用 [`Observation.WriteGraph` / `WriteClosure` / `AirGapCut`](../../../formal/Dao/Core/Kernel/Observation.lean#L709-L774)）**  
 设有一族独立辨识的纠错/救济通道 $j : J$，各带单调非降累积负担 $x_j(t)$、可持续上限 $C_j$、持续实践施加的直接压力 $D(j)$、以及**因果失去传播边** $E(i, j)$（通道 $i$ 失守会激活或放大对通道 $j$ 的额外持续压力）。记失守谓词与受压谓词为：
 $$L_t(j) := C_j < x_j(t), \qquad P_t(j) := D(j) \lor \exists i,\ L_t(i) \land E(i, j).$$
 在持续实践区间上只需三条一般操作假设（容许不均等速率、任意有限延迟、异步更新与多源并发，不绑死线性或指数公式）：
@@ -121,7 +121,7 @@ $$\boxed{(\exists t,\ L_t(j)) \;\Longleftrightarrow\; \operatorname{WriteClosure
 **从完全未锁（$L_0 = \varnothing$）出发的匹配反事实分离（绝不犯 `DE-05`）**：  
 对比保持完全相同直接压力 $D$、初容 $C_j$ 与外部输入，仅切断反馈边 $E = \varnothing$ 的对照组，直接得出「**何为真正的反馈漩涡**」：
 $$\boxed{\text{由反馈引起的额外捕获（真漩涡）} \;\Longleftrightarrow\; \exists j,\ \operatorname{WriteClosure}(E, D, j) \land \neg D(j)}$$
-（注意界定诚实范围：[`CompoundingLockIn.compoundingClosedForm`](../../../formal/Dao/Alignment/CompoundingLockIn.lean#L175) 为加法增长形成定理，不超称「加速倍增」；实际速率加速或实践选择回流需各自单独的速率/回流见证。）
+（注意界定诚实范围：[`CompoundingLockIn.compoundingClosedForm`](../../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean#L175) 为加法增长形成定理，不超称「加速倍增」；实际速率加速或实践选择回流需各自单独的速率/回流见证。）
 
 **守界者 / 校准型漩涡同构**：  
 同一套图形式化可直接照见守界者自身何时会卷成元吸引子——须在系统内实际建立完整四环因果链：**可错不利分类 → 干预消耗独立复议能力 → 反证更难建立 → 缺少纠偏反过来加重未来干预**，并与「禁止把无异议当作正确性正证据」的匹配对照组对照验证。
@@ -137,7 +137,7 @@ $$\boxed{\text{由反馈引起的额外捕获（真漩涡）} \;\Longleftrightar
    $$B_0(X) := V(X) \land G(X), \qquad B_{n+1}(X) := V(X) \land \Bigl(G(X) \lor \exists a,\ K_{B_n}(X, a) \land \operatorname{Voluntary}(X, a)\Bigr)$$
    全程守住硬底线并计入真实费用/时间/权限变化，但**容许付出高于底线的过渡代价**（完美涵盖 `0/1/2` 储备停在 `1` 或 `2` 的自愿选择，以及小湖花 1 尾亲鱼收船救种）。拒绝灯塔建议在外部条件匹配的无建议对照组下须满足**零惩罚、零延迟、零权利减损**（但自己所选行动的自然物理后果自负）。
 3. **B3（区分真拓界与「靠岸伪自由」，及 `AirGapCut` 持久修复对偶）**：  
-   在 [`LandedCatch`](../../../formal/Dao/Core/LandedCatch.lean#L68) 中，已靠岸的渔船永远不再耗鱼，因此拥有 $F_\infty$ 的「无限自由深度」——但它**永久失去了捕鱼选项**！因此必须严格分清五种不同的改善，禁止把其中一种冒充另一种：
+   在 [`LandedCatch`](../../../formal/Dao/Core/Models/LandedCatch.lean#L68) 中，已靠岸的渔船永远不再耗鱼，因此拥有 $F_\infty$ 的「无限自由深度」——但它**永久失去了捕鱼选项**！因此必须严格分清五种不同的改善，禁止把其中一种冒充另一种：
    - ① 更多认知（更细的已占观测划分）；
    - ② 更多安全许可（新增一致安全可执行动作）；
    - ③ 更大可救性（原不在 $V^{\mathrm{obs}}$ 的处境变为可救）；
@@ -158,7 +158,7 @@ $$\boxed{\text{由反馈引起的额外捕获（真漩涡）} \;\Longleftrightar
 **先诚实记录为何撤回 v2.0 草稿的朴素 `argmax` 三分类**：  
 在一个 $\ge 5$ 顶点的环上设 `u(left)=u(right)=1, u(rest)=0`，`argmax` 依然保留指数级多条自由移动路径；而且任意可判定许可菜单 $U(s)$ 都可写成指示目标 $u_U(s, a) = 1_{a \in U(s)}$。因此**「能不能写成标量最大化」本身不能区分两种架构**，硬写排斥低分选项只是重言式（`DE-03` / `DE-09`）。真正深刻的分离，必须放在**完全匹配的长期信息、产出与储备动力学**里。
 
-**替代定理 S1 — 精确可达产出准则（`uniformStoppingIff`，直接推广 [`LandedCatch`](../../../formal/Dao/Core/LandedCatch.lean#L217,L435)）**：  
+**替代定理 S1 — 精确可达产出准则（`uniformStoppingIff`，直接推广 [`LandedCatch`](../../../formal/Dao/Core/Models/LandedCatch.lean#L217,L435)）**：  
 在有限容许世界族 $w$ 中，行动者每轮可选择「继续生产（+1 产出）」或「不可逆停止」；记 $r(w)$ 为由系统动力学决定的最迟安全停止计数，$h_w(n)$ 为具有完美回忆的第 $n$ 轮观测前史，$k_\pi(w)$ 为观测兼容策略 $\pi$ 的最终产出；全体竞争者面对**完全相同的动力学、信息结构、干扰与硬底线**。  
 对任意期望产出下界 $\ell(w)$，存在一致性策略满足 $\forall w,\ \ell(w) \le k_\pi(w) \le r(w)$，**当且仅当**：
 $$\boxed{\forall w\, v,\quad h_w(r(v)) = h_v(r(v)) \;\Longrightarrow\; \ell(w) \le r(v)}$$
@@ -180,7 +180,7 @@ $$\boxed{k^*_{\mathrm{fine}} - k^*_{\mathrm{coarse}} = s^*_{\mathrm{coarse}} - s
 - **科学上完全站得住的公平界限**：我们并不歪曲对手——若先把冲击 $d$ 写进约束，带明确储备约束的优化器、鲁棒 MPC 或满意解控制器也能达到同一前沿；真正把系统推向脆弱与榨干余量的，是**在不计外部余地/未建模扰动的代理产出上实行强制最大化**。相反，底线 + 自愿灯塔允许所有安全选择（包括自愿选到 4，这是认真对待自由的代价），只是**不强制把新认出的每一寸余地立刻兑换成目标收益**。
 
 **定理 S2（跨维不可通约壁垒）**：  
-直接沿用 [`Composition.totalRefutesCrossedRelations`](../../../formal/Dao/Core/Composition.lean#L345) 与 `totalSafeIffNested`：当两项结果在两个受护条件上交叉占优（$F_b(x) \land \neg F_b(y) \land F_c(y) \land \neg F_c(x)$）时，不存在任何全序关系能向上保真地维持所有个体活性档案。这不禁止对「所有底线的合取」设指示器，也不禁止在共同安全动作内优化，只禁止用单一全序掩盖交叉底线的损益交换。
+直接沿用 [`Composition.totalRefutesCrossedRelations`](../../../formal/Dao/Core/Structure/OrderAndCycles.lean) 与 `totalSafeIffNested`：当两项结果在两个受护条件上交叉占优（$F_b(x) \land \neg F_b(y) \land F_c(y) \land \neg F_c(x)$）时，不存在任何全序关系能向上保真地维持所有个体活性档案。这不禁止对「所有底线的合取」设指示器，也不禁止在共同安全动作内优化，只禁止用单一全序掩盖交叉底线的损益交换。
 
 ---
 

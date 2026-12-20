@@ -29,7 +29,7 @@
 - [`08-slice2-admission-test.zh.md`](./08-slice2-admission-test.zh.md)
 - [`09-slice3-blind-guardrail-test.zh.md`](./09-slice3-blind-guardrail-test.zh.md)
 - [`10-conclusions-and-native-wen.zh.md`](./10-conclusions-and-native-wen.zh.md)
-- [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)
+- [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)
 
 [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean)、[`formal/Dao/Test/Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)、部分雪蟹实证文件和 `mirror/` 文件也存在未提交修改。下文区分已提交代码与工作区代码。
 
@@ -42,7 +42,7 @@
 | 09 | [`09-slice3-blind-guardrail-test.zh.md`](./09-slice3-blind-guardrail-test.zh.md) |
 | K0 | [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md) |
 | ONE | [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) |
-| SS | [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) |
+| SS | [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) |
 | DE | [`dead-ends-and-retractions.zh.md`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) |
 
 已阅读指定材料，检查四个 Rust crate 的实际结构、关键实现、相关测试、桥接、门禁及现实回执路径。未读取任何被排除的评审稿或蓝图文件。
@@ -186,7 +186,7 @@ replay(originalSource, bindingEvidence) = committedStatement
 
 这是必要条件，但它抓不住切片 3 最重要的失败。
 
-[`formal/Dao/Alignment/MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110)：
+[`formal/Dao/Alignment/MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)：
 
 ```lean
 structure BayTraj where
@@ -308,7 +308,7 @@ has_verified_receipt = any(
 
 ### 四元组的必要性尚未证明
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L27-L49) 的 `bareStreamExactIffKeyIndep` 成立于：
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L27-L49) 的 `bareStreamExactIffKeyIndep` 成立于：
 
 - 固定状态类型 `S`。
 - 固定字类型 `W`。
@@ -317,7 +317,7 @@ has_verified_receipt = any(
 
 它没有排除把键加入状态、扩充词元、由前文确定键，或者仅在任务相关投影上要求一致。
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L52-L75) 的消融函数为三个布尔值和状态的 XOR。
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L52-L75) 的消融函数为三个布尔值和状态的 XOR。
 
 这里甚至存在一个立刻可见的压缩：
 
@@ -336,7 +336,7 @@ step(b, s) = b XOR s
 
 ### 非单射重置也没有得到一般必要性证明
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L87-L107) 的 `Synced` 对双方所有初态的笛卡尔积量化。[`SS`](../../../formal/Dao/Core/SerialStream.lean#L155-L180) 排除的是满射转移与非常数读出下的全初态同步。
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L87-L107) 的 `Synced` 对双方所有初态的笛卡尔积量化。[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L155-L180) 排除的是满射转移与非常数读出下的全初态同步。
 
 举一个数学反例。令：
 
@@ -348,13 +348,13 @@ q(n) = (n = 0)
 
 一步之后所有初态读出均为假，`step` 始终单射。
 
-因此，必须分清非满射的状态转移、复合读出的信息损失以及双方实际经历的同步。[`SS`](../../../formal/Dao/Core/SerialStream.lean#L93) 的结论是共同读出重置，不能进一步推出状态转移必须非单射。
+因此，必须分清非满射的状态转移、复合读出的信息损失以及双方实际经历的同步。[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L93) 的结论是共同读出重置，不能进一步推出状态转移必须非单射。
 
 [`10`](./10-conclusions-and-native-wen.zh.md#L70) 的先验哈希相等也既不充分，又不必要。两人拥有同一组面，仍可选择不同根、不同绑定、不同目标与不同历史。多一个完全无关的库条目，也不应该阻止双方对当前问题达成一致。
 
 ### 有损封口不必导致指定命题分裂
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L355-L360) 的 `lossySealCreatesFiberSplit` 已经要求提供：
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L355-L360) 的 `lossySealCreatesFiberSplit` 已经要求提供：
 
 ```text
 face(s₁) = face(s₂)
@@ -366,15 +366,15 @@ P(s₁)
 
 例如投影 `(x,y) ↦ x` 丢掉了 `y`，却完全保留任何只依赖 `x` 的命题。
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L383-L386) 的 `exactSealIffNoFiberSplit` 还显式要求 `P` 可判定。它没有给出任意空间上自动搜索所有反例的算法。
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L383-L386) 的 `exactSealIffNoFiberSplit` 还显式要求 `P` 可判定。它没有给出任意空间上自动搜索所有反例的算法。
 
 ### 交叉与不可逆性有类似限制
 
-- [`SS`](../../../formal/Dao/Core/SerialStream.lean#L244-L254) 证明指定两个跨度不符合嵌套关系。
-- [`SS`](../../../formal/Dao/Core/SerialStream.lean#L257-L263) 使用常值投影证明分裂，尚未证明所有栈加索引、图引用或其他编码均不能表达交叉。
-- [`SS`](../../../formal/Dao/Core/SerialStream.lean#L288-L290) 对空栈 `pop` 直接返回原状态。若照搬为语言解释器，会重演 `DE-28` 的静默忽略。
-- [`SS`](../../../formal/Dao/Core/SerialStream.lean#L331-L351) 的精确恢复要求恢复函数满足左逆条件。
-- [`SS`](../../../formal/Dao/Core/SerialStream.lean#L391-L403) 已经假设世界落入不同于 `alive` 的吸收态。没有实现外部提交、崩溃恢复、重复执行或授权撤销。
+- [`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L244-L254) 证明指定两个跨度不符合嵌套关系。
+- [`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L257-L263) 使用常值投影证明分裂，尚未证明所有栈加索引、图引用或其他编码均不能表达交叉。
+- [`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L288-L290) 对空栈 `pop` 直接返回原状态。若照搬为语言解释器，会重演 `DE-28` 的静默忽略。
+- [`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L331-L351) 的精确恢复要求恢复函数满足左逆条件。
+- [`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391-L403) 已经假设世界落入不同于 `alive` 的吸收态。没有实现外部提交、崩溃恢复、重复执行或授权撤销。
 
 **这些都是有用的规格靶，与完整运行时之间仍缺少精化证明。**
 
@@ -424,7 +424,7 @@ P(s₁)
 | 已有两个符合已知条件但结论相反的实例 | 缺 |
 | 已找到反驳目标的适格反例 | 悖 |
 
-[`formal/Dao/Core/Openness.lean`](../../../formal/Dao/Core/Openness.lean#L238-L257) 的 `openLocusNotSilentUpgrade` 说明在具有反状态且判断规则满足相应可靠性和封闭条件时不能升级为允许。它没有证明回执失效会自动构造一对分裂见证。
+[`formal/Dao/Core/Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean#L238-L257) 的 `openLocusNotSilentUpgrade` 说明在具有反状态且判断规则满足相应可靠性和封闭条件时不能升级为允许。它没有证明回执失效会自动构造一对分裂见证。
 
 现有 Rust 代码反而保留了更好的边界。[`wen/crates/daoli-wen-dong/src/verdict.rs`](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L321-L353)（及 [L379–L416](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L379-L416)、[L568–L599](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L568-L599)）区分 `Wei`、`Que` 与 `Bei`，并允许无法构造余律时 `Residue.law = None`。
 
@@ -504,7 +504,7 @@ P(s₁)
 
 最后一点直接说明 [`10`](./10-conclusions-and-native-wen.zh.md#L95) 的「纯 S1 导出可直接纳入」需要撤回。
 
-此外，[`formal/Dao/Core/CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean#L205-L223) 的 `EarnsCoalescence` 包含 `driftCost`。现有 Rust 指标主要比较 `def_cost + uses` 与展开成本。不能直接宣称它已实现完整的数学准则，更不能由压缩收益推出多个现实处境里的独立验证。
+此外，[`formal/Dao/Core/CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L205-L223) 的 `EarnsCoalescence` 包含 `driftCost`。现有 Rust 指标主要比较 `def_cost + uses` 与展开成本。不能直接宣称它已实现完整的数学准则，更不能由压缩收益推出多个现实处境里的独立验证。
 
 ## 4. `daoli-kernel-v2`
 
@@ -628,7 +628,7 @@ Unknown(obligation)
 
 ## 3. `CoverSite` 先做有限、可判定的版本
 
-直接依据 [`formal/Dao/Core/CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L576)：
+直接依据 [`formal/Dao/Core/CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)：
 
 ```text
 CoverSite
@@ -654,13 +654,13 @@ CompatCocone
 | `localValid` | 有限约束语言，或由核检查的证明项 |
 | `overlapAgree` | 重叠位置逐项核验的一致性证据 |
 
-[`globalGlueIffCompatCocone`](../../../formal/Dao/Core/CoproductAndCovering.lean#L614-L621) 给出存在性等价。[`glueOfCompatCoconeUnique`](../../../formal/Dao/Core/CoproductAndCovering.lean#L604-L609) 的唯一性针对给定局部截面及其限制条件。
+[`globalGlueIffCompatCocone`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 给出存在性等价。[`glueOfCompatCoconeUnique`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 的唯一性针对给定局部截面及其限制条件。
 
 **存在一种粘合，不代表只有一种解释。**
 
 例如两个片区都允许共享变量取 0 或 1，那么全局取 0 与全局取 1 都成立。这两种解释若导致不同动作，就必须交回分裂见证。
 
-[`coverTwistHolonomyRefutesGlue`](../../../formal/Dao/Core/CoproductAndCovering.lean#L661-L664) 只给出环戾足以否定全局粘合，没有给出反向完备性。
+[`coverTwistHolonomyRefutesGlue`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 只给出环戾足以否定全局粘合，没有给出反向完备性。
 
 因此求解器应当返回：
 
@@ -675,7 +675,7 @@ Unknown(remainingObligations)
 
 ## 4. `ScopedCharts` 必须限制可执行操作
 
-[`SS`](../../../formal/Dao/Core/SerialStream.lean#L277-L290) 的 `ChartOp` 允许携带任意函数。它是数学研究接口，直接序列化或直接交给外部调用者都会破坏可审计性。
+[`SS`](../../../formal/Dao/Core/Communication/SerialStream.lean#L277-L290) 的 `ChartOp` 允许携带任意函数。它是数学研究接口，直接序列化或直接交给外部调用者都会破坏可审计性。
 
 实际 IR 应使用有限操作：
 
@@ -1181,5 +1181,5 @@ python3 -B -O wen/scripts/cutover_verify.py --static-only
    - `git show main:mirror/receipt_adapters.py`（L273–L290）与 `git show main:mirror/thermometer.py`（L105–L114、L382–L388）确如所述；
    - 当前工作区 [`mirror/receipt_adapters.py#L397-L433`](../../../mirror/receipt_adapters.py#L397-L433) 与 [`mirror/thermometer.py#L113-L129`](../../../mirror/thermometer.py#L113-L129)（及 [`L539-L554`](../../../mirror/thermometer.py#L539-L554)、[`L608-L622`](../../../mirror/thermometer.py#L608-L622)）确仅核对 `r.verified and not r.stale and not r.mismatched and r.trust_level in (...)`，未校对回执命题归属、支持/驳回方向及行覆盖；
    - 工作区 [`verify_balance_rejection.py#L32-L38`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L32-L38) 确使用 `"2018"`..`"2021"` 键，而 [`results/balance_rejection_report.json#L17-L22`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22) 仍保留 `"2017/18"`..`"2020/21"` 键；[`verify_balance_rejection.py#L107-L120`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L107-L120) 做全表与冻结哈希相等校验，而适配器仅核对总量与比例字段。
-5. **P1-1 / P1-2 / P1-3：** 实核 [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)、[`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L105-L110)、[`Openness.lean#L238-L257`](../../../formal/Dao/Core/Openness.lean#L238-L257)、[`wenli_abduce.rs#L698-L701`](../../../wen/cgg/daoli-cgg/src/wenli_abduce.rs#L698-L701)（直接触发词确含 `"生生"`）、[`sitop_sketch.rs#L711-L752`](../../../wen/cgg/daoli-cgg/src/sitop_sketch.rs#L711-L752)（第 750 行传入 `Vec::new()` 给 `unmapped_tokens`、第 751 行传入 `dropped`）、以及 [`08`](./08-slice2-admission-test.zh.md#L121) 与 [`09`](./09-slice3-blind-guardrail-test.zh.md#L151-L155) 复现命令指向会话目录 `scratch/` 脚本，均与报告一致。
+5. **P1-1 / P1-2 / P1-3：** 实核 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)、[`Openness.lean#L238-L257`](../../../formal/Dao/Core/Kernel/Openness.lean#L238-L257)、[`wenli_abduce.rs#L698-L701`](../../../wen/cgg/daoli-cgg/src/wenli_abduce.rs#L698-L701)（直接触发词确含 `"生生"`）、[`sitop_sketch.rs#L711-L752`](../../../wen/cgg/daoli-cgg/src/sitop_sketch.rs#L711-L752)（第 750 行传入 `Vec::new()` 给 `unmapped_tokens`、第 751 行传入 `dropped`）、以及 [`08`](./08-slice2-admission-test.zh.md#L121) 与 [`09`](./09-slice3-blind-guardrail-test.zh.md#L151-L155) 复现命令指向会话目录 `scratch/` 脚本，均与报告一致。
 6. **复用表、基线数字与门禁路径：** 实核 [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/src/store.rs)、[`daoli-wen-li`](../../../wen/crates/daoli-wen-li/src/nbe.rs)、[`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/lean_export.rs)、[`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/env.rs)、[`statement_fidelity_ledger.json#L2371-L2380`](../../../wen/spec/statement_fidelity_ledger.json#L2371-L2380)（`84 / 172 / 148 / 24`）、[`exec_noop_ledger.json#L5-L15`](../../../wen/spec/exec_noop_ledger.json#L5-L15)（`368 / 4038`、`482`）、[`native_corpus_e2e.rs#L33-L36`](../../../wen/crates/daoli-wen-referee/tests/native_corpus_e2e.rs#L33-L36)（`31 / 1097 / 541 / 539`）、[`cutover_verify.py#L167-L175`](../../../wen/scripts/cutover_verify.py#L167-L175)（及 [L2437–L2456](../../../wen/scripts/cutover_verify.py#L2437-L2456) 执行 `-p daoli-cgg`）及 [`verify_bridges.py#L41-L45`](../../../wen/bridges/verify_bridges.py#L41-L45)（及 [L433–L456](../../../wen/bridges/verify_bridges.py#L433-L456)）均完全属实。

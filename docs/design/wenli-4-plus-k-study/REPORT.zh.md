@@ -57,7 +57,7 @@ flowchart TB
 
 ### 1.2 16 候选单字碰撞实检与淘汰裁定 `[proved]`（实仓核验）+`[argued]`
 
-基于 [`01-k-character-study.md`](./01-k-character-study.md) 与本报告独立重跑的程序化全仓扫描（覆盖 `daoli-glyph-dag.json` (`archive/v1-final:theories/becoming/results/data/daoli-glyph-dag.json`) 全 26 节、`DAOLI-GLYPH-ATLAS.zh.md` (`archive/v1-final:theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md`)、`DAOLI-WISDOM-LEXICON.zh.md` (`archive/v1-final:theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md`)、`WENLI-CORE.zh.md` (`archive/v1-final:theories/becoming/daoli/WENLI-CORE.zh.md`)、全部 `spec/*.json`、`WenLi/*.lean`、外部主仓 [`formal/Dao/Core/`](../../../formal/Dao/Core/SituationOperator.lean) 与 `spec/wen_op_v0.json` (`archive/v1-final:spec/wen_op_v0.json`) 以及 Rust/Python 编译器），16 个候选字（12 提名 + 4 零冲突黑马）终审分级如下：
+基于 [`01-k-character-study.md`](./01-k-character-study.md) 与本报告独立重跑的程序化全仓扫描（覆盖 `daoli-glyph-dag.json` (`archive/v1-final:theories/becoming/results/data/daoli-glyph-dag.json`) 全 26 节、`DAOLI-GLYPH-ATLAS.zh.md` (`archive/v1-final:theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md`)、`DAOLI-WISDOM-LEXICON.zh.md` (`archive/v1-final:theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md`)、`WENLI-CORE.zh.md` (`archive/v1-final:theories/becoming/daoli/WENLI-CORE.zh.md`)、全部 `spec/*.json`、`WenLi/*.lean`、外部主仓 [`formal/Dao/Core/`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) 与 `spec/wen_op_v0.json` (`archive/v1-final:spec/wen_op_v0.json`) 以及 Rust/Python 编译器），16 个候选字（12 提名 + 4 零冲突黑马）终审分级如下：
 
 | 梯队 | 候选字 | 独立复核碰撞状态 | 核心评判与留汰理由 |
 | :---: | :---: | :--- | :--- |
@@ -118,7 +118,7 @@ flowchart TB
    | :---: | :--- | :--- |
    | **`Inv-1`** | 纤维化良型 + `DefEnv` 严格无环偏序（`E_CIRCULAR_DISCHARGE`） | `WenLi/UCICDerivation.lean:59-135` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean#L59-L135`) · `fiber_ir.rs` (`archive/v1-final:daoli-wasm/crates/daoli-elab/src/fiber_ir.rs`) |
    | **`Inv-2`** | `RefinesView` 逆变保持 `LueV`/`DingV` + 闭系统 `IsScaleDPI` | `WenLi/Laws.lean:309` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean#L309`) · `PositiveUnitMap.baseDist_dpi` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L643`) |
-   | **`Inv-3`** | 移境越界重开 `S2 LueGuard` 为 `QueV`，零伤 `S1` | `WenLi/Laws.lean:336` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean#L336`) · [`lueGuardShiftReopensQue`](../../../formal/Dao/Core/SituationOperator.lean#L499) |
+   | **`Inv-3`** | 移境越界重开 `S2 LueGuard` 为 `QueV`，零伤 `S1` | `WenLi/Laws.lean:336` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean#L336`) · [`lueGuardShiftReopensQue`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L499) |
    | **`Inv-4`** | 沿 `动` 余代数步推的 `StepRetired` + `Footprint` 级联收回（免假 `⊥`） | `WenLi/Laws.lean:375-391` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean#L375-L391`) |
    | **`Inv-5`** | `ModularSystem` 上的分离逻辑 Frame Rule（`¬CausalScope` 旁道不变） | `SurgicalIntervention.lean:71-137` (`refs/salvage/20261210-pre-v1-0415:experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/SurgicalIntervention.lean#L71-L137`) |
    | **`Inv-6`** | `OrderedScale` 蓄存不等式 + 离散单位 `一`/阿基米德良基有限步枯竭 | `DissipativeOpen.lean:131` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean#L131`) |
@@ -239,7 +239,7 @@ flowchart TB
 - **`Becoming.Kernel.*`（`0`-ax 数学母核）** → 由 `量`（`DissipativeOpen.OrderedScale`）、`境/衡`（`Modal`）、`格`（`Diagonal`）及 **Lift 1 $\mathcal{C}_{\mathrm{Cost}}$**（`Enriched.QuasiDist/VSimulation`）原位承接；
 - **`WenLi`（10 模块 `228` 定理 `0`-ax）+ `ScaleRenormalization.SurgicalIntervention`（`0`-ax）** → 直接充当本体层 $\mathcal{O}$ 的现成机检实现（将 `WENLI-CORE` §6.2 `app` 改为 `投`，留 `施` 专司 `ModularSystem`）；
 - **`CrossScaleUnification.EpsilonQuotient` + `OperationalSpace.Base`（Mathlib `3`-ax）** → 精确落位为 **Lift 2 外环 $\mathcal{C}_\varepsilon$**，以 `eps_zero_recovers_exact_quotient` 无损接榫，经 `spec/guitu_registry.json` (`archive/v1-final:spec/guitu_registry.json`) 隔离于 `DCERT\x01` 之外；
-- **活 `main` `DAO1` [`formal/Dao/Core/SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean)（`0`-ax）** → 双向合流：吸收其已证的**非空见证防 $\bot\cong\bot$ 护栏**与 **4 级 `TrustBadge`**，同时补齐 `Inv-4` `退`、`Inv-5` `施`、`P3` `HorizonAtlas` 与无括号 `临` 前端；
+- **活 `main` `DAO1` [`formal/Dao/Core/SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean)（`0`-ax）** → 双向合流：吸收其已证的**非空见证防 $\bot\cong\bot$ 护栏**与 **4 级 `TrustBadge`**，同时补齐 `Inv-4` `退`、`Inv-5` `施`、`P3` `HorizonAtlas` 与无括号 `临` 前端；
 - **`spec/wen_op_v0.json` (`archive/v1-final:spec/wen_op_v0.json`) + `lexer.wen` (`archive/v1-final:daoli-wasm/wen-compiler/lexer.wen`) + `daoli-elab::fiber_ir` (`archive/v1-final:daoli-wasm/crates/daoli-elab/src/fiber_ir.rs`)** → 原位演进为 `wen-op-v1`（去括号/去 ASCII 算符、接入 `临₁/临₂`、保持冻结 `daoli-kernel` v1.1 `0` 字节改动与唯一 `SealGate`），顺势清空 `wen_author.py` 与 `wenli_kernel.py` 的硬编码故事匹配器。
 
 ---

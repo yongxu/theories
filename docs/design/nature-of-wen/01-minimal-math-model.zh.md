@@ -19,11 +19,11 @@
 从 [`README.zh.md`](./README.zh.md) 第二节与问题一出发，若一个数学结构仅能描述静态句法树、或仅能描述平滑双射变换，就会在「文」的关键现象上失效。最小模型必须同时容纳以下六种不可彼此化约的机制（后文第三节将用反例证明删去其中任何核心项都会崩溃）：
 
 1. **序敏感的域聚焦（Order-Sensitive Focusing）：** 算子流 $(w_1, w_2, \dots, w_T)$ 按顺序作用于当前允许域，一般**不可交换**（$w_1 \cdot w_2 \neq w_2 \cdot w_1$），能收缩可行域并更新指代焦点。
-2. **商压缩与纤维分裂（Quotient Compression & `FiberSplit`）：** 1D 串行表达必然把高维状态 $S$ 通过非单射投影 $\pi : S \to Q$ 压入有限表面记录，从而制造「表面字流同、底层真值反」的纤维分裂（`[已证/仓库现有]` [`Observation.FiberSplit`](../../../formal/Dao/Core/Observation.lean#L103-L124)）。
-3. **局部相容但全局粘合失败（Local-vs-Global Gluing Obstruction）：** 相邻片区（断句/子句/局部视域）可以各自满足局部规则并两两衔接，却在绕行闭合时因前提暗移而无法粘成全局截面（`[已证/仓库现有]` [`CoproductAndCovering.CoverSite`](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L665)）。
+2. **商压缩与纤维分裂（Quotient Compression & `FiberSplit`）：** 1D 串行表达必然把高维状态 $S$ 通过非单射投影 $\pi : S \to Q$ 压入有限表面记录，从而制造「表面字流同、底层真值反」的纤维分裂（`[已证/仓库现有]` [`Observation.FiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L103-L124)）。
+3. **局部相容但全局粘合失败（Local-vs-Global Gluing Obstruction）：** 相邻片区（断句/子句/局部视域）可以各自满足局部规则并两两衔接，却在绕行闭合时因前提暗移而无法粘成全局截面（`[已证/仓库现有]` [`CoproductAndCovering.CoverSite`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)）。
 4. **局部坐标卡压栈与边界收口（Chart Push/Pop & Scope Closure）：** 应对嵌套与跨尺度结构（换行、缩进、子句嵌套、虚词收口）时，需要压入局部坐标卡并在退栈时将内部细节商压为对外接口「面」，同时支持零回指的确定性栈解析。
 5. **可逆认知窄化 vs. 不可逆现实落刀（Reversible Epistemic Narrowing vs. Irreversible Commit Cuts）：** 推演阶段对「当前可能集合（信念）」的窄化在退出假设作用域时可回退；一旦跨入执行/现实决策（`落刀`），世界状态发生不可逆跃迁，部分未来可达锥永久关闭。
-6. **非空洞性与四墙隔离（Non-Vacuity & Epistemic Wall Segregation）：** 动力学结构本身不能偷渡价值规范（`独 ⊭`）或跳过有限观察盲区（`验 ⊭`），且必须显式记录经验假设、价值立向、传闻与未证停机执行污染（`[已证/仓库现有]` [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean#L49-L228)、[`WallTaint`](../../../formal/Dao/Core/CoproductAndCovering.lean#L671-L700)）。
+6. **非空洞性与四墙隔离（Non-Vacuity & Epistemic Wall Segregation）：** 动力学结构本身不能偷渡价值规范（`独 ⊭`）或跳过有限观察盲区（`验 ⊭`），且必须显式记录经验假设、价值立向、传闻与未证停机执行污染（`[已证/仓库现有]` [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L49-L228)、[`WallTaint`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)）。
 
 ---
 
@@ -39,24 +39,24 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 
 各分量精确定义如下：
 1. **底层世界与观察窗 $(S, P_{\text{world}}, \pi : S \to Q)$：**
-   - $P_{\text{world}} : \text{Process}(S, A_{\text{act}})$（对应 [`Unfolding.Process`](../../../formal/Dao/Core/Unfolding.lean#L24-L25)）刻画现实/执行层不可逆状态迁移；
+   - $P_{\text{world}} : \text{Process}(S, A_{\text{act}})$（对应 [`Unfolding.Process`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L24-L25)）刻画现实/执行层不可逆状态迁移；
    - $\pi : S \to Q$ 是观察商映射，定义纤维等效 $s_1 \sim_\pi s_2 \iff \pi(s_1) = \pi(s_2)$。
 2. **认知信念与可回退作用域 $(\mathcal{B}, \Gamma_{\text{ctx}}, \text{Stack}_{\text{chart}})$：**
    - 当前认知前沿（belief）是状态空间上的允许子集/谓词 $B \in \mathcal{B} \subseteq (S \to \text{Prop})$（等价于当前「境」中尚未被排除的世界状态）；
    - $\text{Stack}_{\text{chart}}$ 是有限深度的局部坐标卡栈（受 `QuoteSeam` 类深度约束），每帧保存进入时的 $(\Gamma_k, B_k^{\text{entry}}, \text{Focus}_k)$。
-3. **1D 串行算子集 $\mathcal{O}$：** 每个字/句/算子 $w \in \mathcal{O}$ 是四类受前置条件 [`PrecondFiber`](../../../formal/Dao/Core/CoproductAndCovering.lean#L935-L968) 门控的偏态射之一：
+3. **1D 串行算子集 $\mathcal{O}$：** 每个字/句/算子 $w \in \mathcal{O}$ 是四类受前置条件 [`PrecondFiber`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 门控的偏态射之一：
    - **认知窄化算子（Epistemic Narrow / Filter）：** 仅在满足 `pre` 时更新 $B \mapsto B \cap \Phi_w$ 并更新有序焦点栈 `FocusStack`（不改变世界状态 $s \in S$，在未提交前可随退栈或假设撤销而回退）；
    - **商压缩与拓扑重整算子（Quotient / Phase Jump）：** 通过伴随/子空间映射（如 `者`/`所` 的 $\Sigma$-子类型压缩与象域映射）将局部对象折叠或触发分支分裂；
    - **压栈与收口算子（Push / Pop-Seal）：** `Push(U)` 保存当前 $(B, \Gamma_{\text{ctx}})$ 进入局部坐标卡；`Pop(face)` 将卡内局部推演结果以公开边界条件 `face : PrecondFiber` 写回外层 $B$ 与 $\Gamma_{\text{ctx}}$，同时丢弃卡内私有中间变量（实现作用域收口）；
    - **现实落刀算子（Irreversible Commit Cut）：** 消耗操作代价并将认知探索转化为 $P_{\text{world}}$ 上的真实动作 $a \in A_{\text{act}}$（对应 `hasEff = true` 或 `WriteGraph` 写入），使可达集不可逆收缩（存在 $s'$ 使 $\neg \text{Reach}(P_{\text{world}}, s', s)$）。
-4. **覆盖与粘合层 $\mathcal{C}_{\text{site}}$：** 一段长文本/多子句流在分段集合 $\text{Patch}$ 上诱导出 [`CoverSite Patch Point Val`](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L563)。串行推演要能声称全局一致（「讲道理」），不仅需要每个分段 $k$ 内部有效（`CoverChartSection`），还必须存在重叠一致的 `CompatCocone` 从而构成全局截面 `GlobalGlue`（`globalGlueIffCompatCocone`）。
+4. **覆盖与粘合层 $\mathcal{C}_{\text{site}}$：** 一段长文本/多子句流在分段集合 $\text{Patch}$ 上诱导出 [`CoverSite Patch Point Val`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)。串行推演要能声称全局一致（「讲道理」），不仅需要每个分段 $k$ 内部有效（`CoverChartSection`），还必须存在重叠一致的 `CompatCocone` 从而构成全局截面 `GlobalGlue`（`globalGlueIffCompatCocone`）。
 5. **认知墙与非空洞标记 $\text{Wall}$：** 独立四位格 `WallTaint`（`hasS2 验`, `hasS3 愿`, `hasU 闻`, `hasEff 运`），沿算子复合单调取并（`WallTaint.join`），禁止未经解除的 taint 伪装成纯 `理 [S1]`。
 
 ---
 
 ### 候选 M2：幺半群 / 索引范畴算子流（Monoidal / Indexed-Categorical Operator Stream）`[构造/推演]`
 
-**核心思想：** 将串行字符流建模为自由对称幺半范畴（或带索引的依赖上下文范畴 $\mathbf{Ctx}$）中的态射复合：上下文 $\Gamma$ 为对象，语句 $p : \Gamma_1 \to \Gamma_2$ 为态射，比兴/跨领域迁移为松弛函子 [`YuLaxFunctor`](../../../formal/Dao/Core/CoproductAndCovering.lean#L1903-L1940)，换行缩进为闭笛卡尔/幺半括弧（nested boxes / string diagrams），判断形式即为 `境 Γ ⊢ 路 p ：结论 C`。
+**核心思想：** 将串行字符流建模为自由对称幺半范畴（或带索引的依赖上下文范畴 $\mathbf{Ctx}$）中的态射复合：上下文 $\Gamma$ 为对象，语句 $p : \Gamma_1 \to \Gamma_2$ 为态射，比兴/跨领域迁移为松弛函子 [`YuLaxFunctor`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)，换行缩进为闭笛卡尔/幺半括弧（nested boxes / string diagrams），判断形式即为 `境 Γ ⊢ 路 p ：结论 C`。
 
 **优缺点分析：**
 - **强项：** 静态证明检查（`证`）、跨领域不变量松弛复合（`yuCompose`）与依赖类型替换（`PrecondFiber.pullback`）极其优雅。
@@ -69,7 +69,7 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 
 ### 候选 M3：序/拓扑空间上的余代数与动态认知逻辑（Coalgebraic / DEL Dynamics on Preordered Spaces）`[构造/推演]`
 
-**核心思想：** 把「境」视为预序或 Alexandroff 拓扑空间 $(S, \le)$（上闭集为可容许区域），把每个词/算子建模为动态认知逻辑（DEL）的动作模型（Action Model）或余代数迁移 $S \to \mathcal{P}(O \times S)$：聚焦 = 公开宣告/事件更新缩小可达认知集；商等效 = 余代数互模拟 / [`Continuation.Same`](../../../formal/Dao/Core/Continuation.lean#L31-L79)；虚词 = 模态修正算子。
+**核心思想：** 把「境」视为预序或 Alexandroff 拓扑空间 $(S, \le)$（上闭集为可容许区域），把每个词/算子建模为动态认知逻辑（DEL）的动作模型（Action Model）或余代数迁移 $S \to \mathcal{P}(O \times S)$：聚焦 = 公开宣告/事件更新缩小可达认知集；商等效 = 余代数互模拟 / [`Continuation.Same`](../../../formal/Dao/Core/Kernel/Continuation.lean#L31-L79)；虚词 = 模态修正算子。
 
 **优缺点分析：**
 - **强项：** 极擅长刻画「光滑聚焦（信念集单调缩小）」「多主体同期望/观察不可区分性」以及「有限字后等价类收束（`sameIffBestSound`）」。
@@ -107,7 +107,7 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 1. **商压缩非单射破坏同胚性：**  
    一句极简文言（如仅断言表层特征「显为壹」，即筛选 $a = 1$ 并沿 $\pi$ 输出公开总结），将信念集从 $S$ 压缩为 $\{(1,0), (1,1)\}$，再经投影 $\pi$ 折叠到单个表面记号 $q = 1 \in Q$。
    - 映射 $\pi : \{(1,0), (1,1)\} \to \{1\}$ 满足 $2 \mapsto 1$，**非单射**，因此绝非同胚（甚至不是双射）。
-   - 更关键的是，它在 $q = 1$ 上制造了精确的 [`FiberSplit`](../../../formal/Dao/Core/Observation.lean#L103)：$\pi(1,0) = \pi(1,1) = 1$，但 $\text{Safe}(1,1)$ 为真而 $\neg\text{Safe}(1,0)$。若强行把算子限制为同胚（保信息双射），就既不能表示信息压缩，也无法产生 `FiberSplit`（对应 [`FiniteLog.splitPassesBad`](../../../formal/Dao/Core/FiniteLog.lean#L96-L102)：任何只读 $q$ 的不误报警报必然漏放 $(1,0)$）。
+   - 更关键的是，它在 $q = 1$ 上制造了精确的 [`FiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L103)：$\pi(1,0) = \pi(1,1) = 1$，但 $\text{Safe}(1,1)$ 为真而 $\neg\text{Safe}(1,0)$。若强行把算子限制为同胚（保信息双射），就既不能表示信息压缩，也无法产生 `FiberSplit`（对应 [`FiniteLog.splitPassesBad`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L96-L102)：任何只读 $q$ 的不误报警报必然漏放 $(1,0)$）。
 2. **不可逆落刀破坏可逆性：**  
    设落刀动作 $\text{cut}$ 在满足 $a=1$ 时将系统写入不可恢复的耗竭态 $s_{\text{dead}}$（$P_{\text{world}}.\text{step}\,(1, b)\,\text{cut}\,s_{\text{dead}}$，且对任意动作 $u$ 无 $\text{step}\,s_{\text{dead}}\,u\,(1,b)$）。落刀后可达状态空间基数从 $4$ 坍缩至 $1$（$\neg\text{Reach}\,P_{\text{world}}\,s_{\text{dead}}\,(1,1)$），不存在逆算子将其复原。**任何纯同胚群或纯可逆群作用模型在此完全失效。**
 
@@ -115,7 +115,7 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 
 ### 反例 2：朴素平坦状态转移系统 / 纯余代数在「局部顺滑、全局粘不上」上必败 `[反例/未定]`
 
-**场景：** 构造一个 3 句首尾相接的无标点流水句（直接实例化 [`CoproductAndCovering.CoverSite`](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L665) 与 [`ScaleUnit.mobiusAtlas`](../../../formal/Dao/Core/ScaleUnit.lean#L930-L1029)）：
+**场景：** 构造一个 3 句首尾相接的无标点流水句（直接实例化 [`CoproductAndCovering.CoverSite`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`ScaleUnit.mobiusAtlas`](../../../formal/Dao/Core/Structure/HorizonAtlas.lean)）：
 - 设点集 $\text{Point} = \{x_0, x_1, x_2\}$（三个句中指代位置），取值空间 $\text{Val} = \{\text{true}, \text{false}\}$（例如命题极性或指代角色），片区覆盖 $\text{Patch} = \{U_0, U_1, U_2\}$：
   - $U_0$ 覆盖 $\{x_0, x_1\}$，局部合法条件 $\text{localValid}(U_0, s) \iff s(x_0) = s(x_1)$；
   - $U_1$ 覆盖 $\{x_1, x_2\}$，局部合法条件 $\text{localValid}(U_1, s) \iff s(x_1) = s(x_2)$；
@@ -126,20 +126,20 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
   - 对 $U_2$ 存在局部截面 $s_2(x_2)=\text{T}, s_2(x_0)=\text{F}$。
 - **验证全局必败：**
   - 在**朴素平坦状态转移系统** $(S, \text{step})$ 中，若判定器仅顺序核验相邻两步的局部相容性（$U_0$ 过、$U_1$ 过、$U_2$ 过），每一步都有合法局部状态转移，系统会放行整段话；
-  - 然而在 `CoverSite` 中，若存在全局截面 $g : \text{Point} \to \text{Val}$ 满足全部三个片区，则需 $g(x_0) = g(x_1) = g(x_2) \neq g(x_0)$，矛盾！这就是一条显式的 [`CoverTwistHolonomy`](../../../formal/Dao/Core/CoproductAndCovering.lean#L654-L664)（`环戾`），由 `coverTwistHolonomyRefutesGlue` 证伪 `GlobalGlue`。**缺少 `CoverSite` 重叠粘合判据（`CompatCocone`）的平坦转移模型无法区分「步步局部顺滑」与「绕环前提偷换」。**
+  - 然而在 `CoverSite` 中，若存在全局截面 $g : \text{Point} \to \text{Val}$ 满足全部三个片区，则需 $g(x_0) = g(x_1) = g(x_2) \neq g(x_0)$，矛盾！这就是一条显式的 [`CoverTwistHolonomy`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)（`环戾`），由 `coverTwistHolonomyRefutesGlue` 证伪 `GlobalGlue`。**缺少 `CoverSite` 重叠粘合判据（`CompatCocone`）的平坦转移模型无法区分「步步局部顺滑」与「绕环前提偷换」。**
 
 ---
 
 ### 反例 3：可交换约束交集（如裸 `SitOp.narrow`）在「词序敏感」与「压栈零回指」上必败 `[反例/未定]`
 
-**场景：** 考虑文言中依赖算子出现顺序的最小片段，涉及两个基础算子（对照 [`CoproductAndCovering.FocusResolution`](../../../formal/Dao/Core/CoproductAndCovering.lean#L1047-L1125)）：
+**场景：** 考虑文言中依赖算子出现顺序的最小片段，涉及两个基础算子（对照 [`CoproductAndCovering.FocusResolution`](../../../formal/Dao/Core/WenSemantics/FocusCombinators.lean)）：
 - 算子 $w_A$（实词引入主格）：在当前焦点栈 `临` 压入实体 `君`（`FocusEntry`，域为 `Agent`）；
 - 算子 $w_B$（代词/动宾连接如「使之」）：从当前焦点栈顶按类型匹配查找受事（`resolveFocus`）。
 - **真实现象的非交换性：**
   - 序列 $[w_A, w_B]$：先压入 `君`，再由 $w_B$ 调用 `resolveFocus` 命中唯一最高层候选，返回 `FocusResolution.unique`（`定`）；
   - 序列 $[w_B, w_A]$：在栈为空（或仅有无关外层元素）时先执行 $w_B$，返回 `FocusResolution.missing`（`缺`），即使后面再出现 $w_A$ 也无法回溯补救前面的未绑定引用。
 - **裸 `SitOp.narrow` 为何失效：**  
-  在 [`SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean#L554-L593) 中，`(op₁.narrow op₂).admits H σ` 定义为 `op₁.phiS1 σ ∧ op₂.phiS1 σ ∧ H σ ∧ (∀ g ∈ op₁.gammaS2 ++ op₂.gammaS2, ...)`。因为逻辑合取 `∧` 与列表成员关系对 `++` **完全可交换**，所以对任意 `σ` 和 `H`，恒有：
+  在 [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L554-L593) 中，`(op₁.narrow op₂).admits H σ` 定义为 `op₁.phiS1 σ ∧ op₂.phiS1 σ ∧ H σ ∧ (∀ g ∈ op₁.gammaS2 ++ op₂.gammaS2, ...)`。因为逻辑合取 `∧` 与列表成员关系对 `++` **完全可交换**，所以对任意 `σ` 和 `H`，恒有：
   $$(op_1.\text{narrow}\;op_2).\text{admits}\;H\;\sigma \iff (op_2.\text{narrow}\;op_1).\text{admits}\;H\;\sigma$$
   **即纯集合交/合取窄化对算子顺序盲视**，无法刻画 1D 串行流中「先立境/先入栈，后指代/后收口」的顺序依赖与栈作用域边界。
 
@@ -165,12 +165,12 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 
 | 模块 | `[已证/仓库现有]` 已提供的核心结构与定理 | 对 M1 (SFCTS) 支撑了什么 | 对照「文之动力学」的精确缺口 |
 |---|---|---|---|
-| [`SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean) | `SitOp`（`phiS1`, `gammaS2`, `deltaOpen`, `mu`, `seam`, `badge`, `costLedger`）、`LueGuard`、`lueGuardShiftReopensQue`、`SitOp.narrow`（`situationNarrowComp`）、`SitOp.toProcess`（`narrowStepRefines`）、`QuoteSeam.wellStratified`、`epistemicClamp` | 提供了单步情境窄化算子的类型结构、经验作用域边界 `LueGuard` 越界重开 `缺`（`openLocus`）的构造性定理、以及 Wall-4 深度检查 `QuoteSeam` | **缺口 A1：** `SitOp.narrow` 对 `phiS1` 与 `gammaS2` 可交换，不是有序串行复合；<br>**缺口 A2：** `SitCost.retracted` 只是静态计数字段，无「可逆撤销 vs 不可逆落刀」法则；`QuoteSeam` 无动态压栈/出栈状态转换 |
-| [`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) | `HeytingFive`（`coproductNotDefinableFromNegAndProd`）、`CoverSite`（`globalGlueIffCompatCocone`, `coverTwistHolonomyRefutesGlue`）、`WallTaint`、`StepMachine`（`rankedExecPromotesToTotal`）、`PrecondFiber`/`PartialOp`/`CompCompat`、`FocusEntry`/`resolveFocus`（`focusResolveUniqueIff`）、虚词组合子（`suoPatientImage`, `ZheCarrier`, `causativeLiftDo`, `yiBindMediatorRestoresComp`）、`YuLaxFunctor`（`yuCompose`）、`CoverStageExpansion` | 支撑了最丰富的静态组件：局部-全局粘合与环戾（`CoverSite`）、4-bit 认知墙隔离（`WallTaint`）、无限可细化前置纤维（`PrecondFiber`）、四路拼接兼容（`CompCompat`）、零回指焦点栈解析（`resolveFocus`）、虚词代数切片与 `喻` 松弛函子 | **缺口 B1：** `CoverSite` 预设了静态全覆盖函数 `chartOf : Point → Patch`，无「无标点字流实时增量断句与重覆盖」机制；<br>**缺口 B2：** `resolveFocus` 是对静态列表的扫描，未接成随字流逐步 `push/pop/reweight` 的状态转移律；<br>**缺口 B3：** `suo`/`zhe`/`shi`/`yi` 各自孤立成定理，缺乏统一的非交换串行复合代数 |
-| [`Observation.lean`](../../../formal/Dao/Core/Observation.lean) | `Box`/`Closed`、`FiberSplit`（`closedIffNotFiberSplit`, `fiberSplitIffNotClosed`）、`Frontier`（`optimumEndsBeyond`）、双层节律 `paced`/`Locked`（`lockedStays`）、`WriteGraph`/`AirGapCut`（`airgapCutPreservesExternalPassthrough`）、`Response.Shared`（`sharedIffDecode`） | 为 M1 提供精确的不可区分纤维总线（`FiberSplit`）、多维隐含底部耗竭边界（`optimumEndsBeyond`）、写影响隔离切割（`AirGapCut`）及从商记录解码可行动作的充要判据（`sharedIffDecode`） | **缺口 C1：** `lockedStays` 刻画了双层规则自锁，但仅支持单调升序锁死，尚未与可退栈认知区隔；<br>**缺口 C2：** 未包含零公理版本的串行信念滤波算子（`beliefNext` 目前按 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L188) 处于引入 Mathlib 的 `Dao.Analysis.Synthesis` 中，尚未下沉至零公理 `Dao.Core`） |
-| [`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean) | `PrefixSplit`、`ExactPrefixCert`、`SoundAlarm`、`splitPassesBad`、`exactRange`（`ExactPrefixCert ↔ ¬ PrefixSplit` 需双重否定稳定前提，`noSplitConverseIsClassical`）、`neverCertified` | 精确刻画有限字流前缀（`T`-prefix）对高维轨迹分类的 `验 ⊭` 硬边界：凡表面字流在 $T$ 步重合而未来走向相反，任何不误报警报必漏放坏轨迹 | 仅处理固定前缀截断 `prefixOf T`，未直接建模动态压栈收口（如折叠内部迹后保留什么边界信息以消除前缀分裂） |
-| [`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean) | `after`（左折叠有限词 `k.1.foldl step s`）、`Same`、`sameIffBestSound`、`exactSummaryIffSame`、`extendStep`/`extensionIff` | 提供了 1D 有限动作词流作用于状态空间的**有序**代数样板（`foldl` 非交换）以及扩展新算子/新问题时保留旧区分的充要判据（`extensionIff`） | 仅基于**全定义确定性**单步函数 `step : S → A → S` 与静态问答 `ask : C → S → Prop`，没有前置条件偏态射（`PartialOp`）、没有 `CoverSite` 重叠约束、也没有栈帧作用域 |
-| [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean) | `agreeRefutesExactClassifier`、`soundPrefixMonitorPassesBad`、`extractorBlindspotWall`、`ParamIndep`（`paramIndepIffClosed`, `ParamIndep.notEntails`, `ParamIndep.entailsIffUniversal`） | 牢牢钉死「模世之界 `验 ⊭`」与「律义之界 `独 ⊭`」两条防火墙：证明「行文/动力学之『道』」对价值参数独立时，永远推不出价值取向之「道」 | 属于边界定理层，本身不负责构造动力学正演 |
+| [`SituationOperator.lean`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean) | `SitOp`（`phiS1`, `gammaS2`, `deltaOpen`, `mu`, `seam`, `badge`, `costLedger`）、`LueGuard`、`lueGuardShiftReopensQue`、`SitOp.narrow`（`situationNarrowComp`）、`SitOp.toProcess`（`narrowStepRefines`）、`QuoteSeam.wellStratified`、`epistemicClamp` | 提供了单步情境窄化算子的类型结构、经验作用域边界 `LueGuard` 越界重开 `缺`（`openLocus`）的构造性定理、以及 Wall-4 深度检查 `QuoteSeam` | **缺口 A1：** `SitOp.narrow` 对 `phiS1` 与 `gammaS2` 可交换，不是有序串行复合；<br>**缺口 A2：** `SitCost.retracted` 只是静态计数字段，无「可逆撤销 vs 不可逆落刀」法则；`QuoteSeam` 无动态压栈/出栈状态转换 |
+| [`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) | `HeytingFive`（`coproductNotDefinableFromNegAndProd`）、`CoverSite`（`globalGlueIffCompatCocone`, `coverTwistHolonomyRefutesGlue`）、`WallTaint`、`StepMachine`（`rankedExecPromotesToTotal`）、`PrecondFiber`/`PartialOp`/`CompCompat`、`FocusEntry`/`resolveFocus`（`focusResolveUniqueIff`）、虚词组合子（`suoPatientImage`, `ZheCarrier`, `causativeLiftDo`, `yiBindMediatorRestoresComp`）、`YuLaxFunctor`（`yuCompose`）、`CoverStageExpansion` | 支撑了最丰富的静态组件：局部-全局粘合与环戾（`CoverSite`）、4-bit 认知墙隔离（`WallTaint`）、无限可细化前置纤维（`PrecondFiber`）、四路拼接兼容（`CompCompat`）、零回指焦点栈解析（`resolveFocus`）、虚词代数切片与 `喻` 松弛函子 | **缺口 B1：** `CoverSite` 预设了静态全覆盖函数 `chartOf : Point → Patch`，无「无标点字流实时增量断句与重覆盖」机制；<br>**缺口 B2：** `resolveFocus` 是对静态列表的扫描，未接成随字流逐步 `push/pop/reweight` 的状态转移律；<br>**缺口 B3：** `suo`/`zhe`/`shi`/`yi` 各自孤立成定理，缺乏统一的非交换串行复合代数 |
+| [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) | `Box`/`Closed`、`FiberSplit`（`closedIffNotFiberSplit`, `fiberSplitIffNotClosed`）、`Frontier`（`optimumEndsBeyond`）、双层节律 `paced`/`Locked`（`lockedStays`）、`WriteGraph`/`AirGapCut`（`airgapCutPreservesExternalPassthrough`）、`Response.Shared`（`sharedIffDecode`） | 为 M1 提供精确的不可区分纤维总线（`FiberSplit`）、多维隐含底部耗竭边界（`optimumEndsBeyond`）、写影响隔离切割（`AirGapCut`）及从商记录解码可行动作的充要判据（`sharedIffDecode`） | **缺口 C1：** `lockedStays` 刻画了双层规则自锁，但仅支持单调升序锁死，尚未与可退栈认知区隔；<br>**缺口 C2：** 未包含零公理版本的串行信念滤波算子（`beliefNext` 目前按 [`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L188) 处于引入 Mathlib 的 `Dao.Analysis.Synthesis` 中，尚未下沉至零公理 `Dao.Core`） |
+| [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) | `PrefixSplit`、`ExactPrefixCert`、`SoundAlarm`、`splitPassesBad`、`exactRange`（`ExactPrefixCert ↔ ¬ PrefixSplit` 需双重否定稳定前提，`noSplitConverseIsClassical`）、`neverCertified` | 精确刻画有限字流前缀（`T`-prefix）对高维轨迹分类的 `验 ⊭` 硬边界：凡表面字流在 $T$ 步重合而未来走向相反，任何不误报警报必漏放坏轨迹 | 仅处理固定前缀截断 `prefixOf T`，未直接建模动态压栈收口（如折叠内部迹后保留什么边界信息以消除前缀分裂） |
+| [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean) | `after`（左折叠有限词 `k.1.foldl step s`）、`Same`、`sameIffBestSound`、`exactSummaryIffSame`、`extendStep`/`extensionIff` | 提供了 1D 有限动作词流作用于状态空间的**有序**代数样板（`foldl` 非交换）以及扩展新算子/新问题时保留旧区分的充要判据（`extensionIff`） | 仅基于**全定义确定性**单步函数 `step : S → A → S` 与静态问答 `ask : C → S → Prop`，没有前置条件偏态射（`PartialOp`）、没有 `CoverSite` 重叠约束、也没有栈帧作用域 |
+| [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) | `agreeRefutesExactClassifier`、`soundPrefixMonitorPassesBad`、`extractorBlindspotWall`、`ParamIndep`（`paramIndepIffClosed`, `ParamIndep.notEntails`, `ParamIndep.entailsIffUniversal`） | 牢牢钉死「模世之界 `验 ⊭`」与「律义之界 `独 ⊭`」两条防火墙：证明「行文/动力学之『道』」对价值参数独立时，永远推不出价值取向之「道」 | 属于边界定理层，本身不负责构造动力学正演 |
 
 ---
 
@@ -178,7 +178,7 @@ $$\mathcal{M}_{\text{SFCTS}} = \Big((S, P_{\text{world}}, \pi : S \to Q),\; (\Ga
 
 综合上表，仓库在静态原件（`CoverSite`、`PrecondFiber`、`FiberSplit`、`WallTaint`、`ParamIndep`、`FiniteLog`）上已经完成了大部分零件，但要闭合问题一所问的「1D 串行算子流动力学」，仍有 **5 个真实缺口**（而非虚构缺口）：
 
-1. **缺口 1（有序算子复合律 vs. 无序合取窄化）：** 把 [`Continuation.after`](../../../formal/Dao/Core/Continuation.lean#L27-L28) 的有序折叠范式与 [`SituationOperator.SitOp`](../../../formal/Dao/Core/SituationOperator.lean#L467-L476) / [`PrecondFiber`](../../../formal/Dao/Core/CoproductAndCovering.lean#L935-L968) 结合，把目前尚留在 `Dao.Analysis.Synthesis` 的经典信念更新下沉为零公理核心里的**非交换串行信念-焦点转移算子**。
+1. **缺口 1（有序算子复合律 vs. 无序合取窄化）：** 把 [`Continuation.after`](../../../formal/Dao/Core/Kernel/Continuation.lean#L27-L28) 的有序折叠范式与 [`SituationOperator.SitOp`](../../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L467-L476) / [`PrecondFiber`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 结合，把目前尚留在 `Dao.Analysis.Synthesis` 的经典信念更新下沉为零公理核心里的**非交换串行信念-焦点转移算子**。
 2. **缺口 2（坐标卡压栈与 `面` 收口算子）：** 为 `FocusEntry` + `QuoteSeam` 补全 `PushChart` 与 `PopSealFace` 的小步语义与帧隔离定理——证明卡内私有步骤在出栈时可安全商压为公开 `PrecondFiber` 而不泄露内部绑定。
 3. **缺口 3（可逆认知窄化 vs. 不可逆落刀的分级隔离）：** 在同一条串行流中形式区分「不改变 $S$、随 `Pop/Abort` 可退的 $\mathcal{B}$ 窄化」与「执行 $P_{\text{world}}$ 且满足可达非对称（及 `hasEff` / `WriteGraph` 不可撤销写）的落刀切割」，取代目前仅作计数用的 `SitCost.retracted`。
 4. **缺口 4（增量动态断句覆盖与环戾触发重分段）：** 将静态 `CoverSite` 推广为沿串行流逐步生成的覆盖前缀，允许在检测到 `CoverTwistHolonomy` 时显式触发**断句重覆盖（re-segmentation）**而非只能整体拒绝。

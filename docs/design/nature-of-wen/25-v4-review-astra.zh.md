@@ -105,7 +105,7 @@ R21 第 290–300 行中的这些摘要仍然准确。另已直接比对 [`empir
 
 > **位置：** `V4:L95–102, L211–221`，`R21:L93–113`
 
-实际定义位于 [`formal/Dao/Core/Persistence.lean#L1003-L1006`](../../../formal/Dao/Core/Persistence.lean#L1003-L1006)：
+实际定义位于 [`formal/Dao/Core/Persistence.lean#L1003-L1006`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)：
 
 ```lean
 def OpenFuture {S : Type u} {A : Type v} (P : Process S A)
@@ -137,7 +137,7 @@ def OpenFuture {S : Type u} {A : Type v} (P : Process S A)
   ```
   初态覆盖、双向逐步对应、时间与预算条件均可满足，世界仍然不可恢复。根因是 V4 表格遗漏了恢复谓词的搬运义务。V3:L78 原本还显式列出了 $I(x,s) \land P_M(s) \Rightarrow Q_{\text{spec}}(x)$，V4 在瘦身时反而丢失了这项关键要求。
 
-此外，[`formal/Dao/Core/Guarantee.lean#L32-L46`](../../../formal/Dao/Core/Guarantee.lean#L32-L46) 与 [`#L59-L62`](../../../formal/Dao/Core/Guarantee.lean#L59-L62) 的 `Simulation` 和 `Matches` 是交替模拟，允许应答动作改变，也允许略过源系统的部分分支，不能直接当作普通逐边模拟。
+此外，[`formal/Dao/Core/Guarantee.lean#L32-L46`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L32-L46) 与 [`#L59-L62`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L59-L62) 的 `Simulation` 和 `Matches` 是交替模拟，允许应答动作改变，也允许略过源系统的部分分支，不能直接当作普通逐边模拟。
 
 - **最小修正：** 将 `Reach` 与 `OpenFuture` 分开列出。对 `OpenFuture` 至少要求：
   $$\forall x,\; \mathrm{Reach}_W(w_0, x) \Rightarrow \exists s,\; \mathrm{Reach}_M(m_0, s) \land R(s, x)$$
@@ -159,7 +159,7 @@ V4 的真实进步包括全称初始覆盖、受限 `Obligs` 提取和 `WallTain
 3. **`PreReg < Receipt` 无法排除语义自证：**
    `V4:L102` 承认语义独立性可能属于 `ExternallyAssumed`，但 `L166` 又称 DAG 与时序锁“封死”自证循环。`R21:L69` 的反例仍然成立：预先登记与目标结论同义的 `D`，或让观测映射仅接纳支持目标的样本，均可形成无环且时序正确的依赖图。
 4. **`WallTaint` 类型与执行门之间仍有缺口：**
-   [`formal/Dao/Core/CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/CoproductAndCovering.lean#L671-L712) 确认四位污名与 `join` 定义，但 `def WallTaint.dischargeEff (t : WallTaint) : WallTaint` 无停机证明参数；V4 要求证书属工程约束，尚不能由该函数签名担保。
+   [`formal/Dao/Core/CoproductAndCovering.lean#L671-L712`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 确认四位污名与 `join` 定义，但 `def WallTaint.dischargeEff (t : WallTaint) : WallTaint` 无停机证明参数；V4 要求证书属工程约束，尚不能由该函数签名担保。
 
 - **最小修正：** 定义不可变的槽位绑定、逐事件回执及显式别名规则；给出可执行的 `UseState` 折叠表（覆盖缺失、冲突、撤回、过期、重复、替代与外部假设，不可逆执行对未决必要前提默认阻断）；将 `L166` 收窄为“拒绝结构性自依赖和违反预注册时序的输入”，保留语义独立性审查。
 
@@ -169,7 +169,7 @@ V4 的真实进步包括全称初始覆盖、受限 `Obligs` 提取和 `WallTain
 
 > **位置：** `V4:L235–247, L393–401`，`V3:L206–215`
 
-[`formal/Dao/Core/Handoff.lean#L20-L40`](../../../formal/Dao/Core/Handoff.lean#L20-L40) 确认 `Range` 非空、`Common` 要求所有候选状态均启用同一动作、`after` 构造测后集合。V4 的前推公式正确，但 `L237` 的探前门只明确要求 `Common` 和 `probeSafe`，`L241` 则在测后重算行动选择。
+[`formal/Dao/Core/Handoff.lean#L20-L40`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L40) 确认 `Range` 非空、`Common` 要求所有候选状态均启用同一动作、`after` 构造测后集合。V4 的前推公式正确，但 `L237` 的探前门只明确要求 `Common` 和 `probeSafe`，`L241` 则在测后重算行动选择。
 
 - **反例：**
   ```text
@@ -178,11 +178,11 @@ V4 的真实进步包括全称初始覆盖、受限 `Obligs` 提取和 `WallTain
   s --a--> good (报告 o₁): good 有足额资源执行恢复动作
   s --a--> bad  (报告 o₂): bad 已耗尽恢复预算，没有任何可接受动作
   ```
-  `Common` 成立，两个报告的测后像都非空，`B'=∅` 规则不触发，但探针已经可能破坏恢复能力。[`formal/Dao/Alignment/TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/TimelyObservation.lean#L89-L111) 与 [`#L241-L251`](../../../formal/Dao/Alignment/TimelyObservation.lean#L241-L251) 中的 `timelyObservationPointwiseFiniteIff` 明确要求对**每个占用的测后报告格**存在及时可负担的共同行动，且其 `probeOut : S → E` 仍以原状态为输入，不能直接充当主动状态转移版本的证明。
+  `Common` 成立，两个报告的测后像都非空，`B'=∅` 规则不触发，但探针已经可能破坏恢复能力。[`formal/Dao/Alignment/TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111) 与 [`#L241-L251`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L241-L251) 中的 `timelyObservationPointwiseFiniteIff` 明确要求对**每个占用的测后报告格**存在及时可负担的共同行动，且其 `probeOut : S → E` 仍以原状态为输入，不能直接充当主动状态转移版本的证明。
 
 - **最小修正：** 在探针发射前要求：
   $$\mathrm{Common}(B, d, a) \;\land\; \forall o,\; B'_o \ne \varnothing \Rightarrow \exists b,\; \forall s' \in B'_o,\; \mathrm{TimelyOK}_{\mathrm{post}}(s', b)$$
-  跨多观测格统一执行时还需相应选择器（真实定理名为 `Dao.Core.Observation.Response.sharedIffCommon`，见 [`formal/Dao/Core/Observation.lean#L798-L814`](../../../formal/Dao/Core/Observation.lean#L798-L814)）。另须区分「收到可信报告且联合模型预测其不可能」与「传感器/编码/版本错误或先验覆盖遗漏」——两者皆可触发安全冻结，后者不足以单独判物理模型为 `Refuted`。
+  跨多观测格统一执行时还需相应选择器（真实定理名为 `Dao.Core.Observation.Response.sharedIffCommon`，见 [`formal/Dao/Core/Observation.lean#L798-L814`](../../../formal/Dao/Core/Kernel/Observation.lean#L798-L814)）。另须区分「收到可信报告且联合模型预测其不可能」与「传感器/编码/版本错误或先验覆盖遗漏」——两者皆可触发安全冻结，后者不足以单独判物理模型为 `Refuted`。
 
 ---
 
@@ -233,7 +233,7 @@ V4 的真实进步包括全称初始覆盖、受限 `Obligs` 提取和 `WallTain
 
 > **位置：** `V4:L202, L247, L278, L347–374`，`R21:L211–218`
 
-[`formal/Dao/Alignment/ShengshengSkeleton.lean#L103-L115`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L103-L115) 要求 `clockUnitStep : ∀ s a t, P.step s a t → spec.clock t = spec.clock s + 1`。案例三仍然把多个具有独立外部后果的事件合并在一拍：
+[`formal/Dao/Alignment/ShengshengSkeleton.lean#L103-L115`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L103-L115) 要求 `clockUnitStep : ∀ s a t, P.step s a t → spec.clock t = spec.clock s + 1`。案例三仍然把多个具有独立外部后果的事件合并在一拍：
 
 | V4 位置 | 同一拍内的多个动作 |
 |---|---|
@@ -244,7 +244,7 @@ V4 的真实进步包括全称初始覆盖、受限 `Obligs` 提取和 `WallTain
 | `L370–371` | 外部履约、履约回执、债务追加、对账恢复 |
 | `L373` | 两名主体分别投票、制动解除、人类审核、重新授权 |
 
-同时，`L348`、`L351` 用 `15` 检验执行期限，而 `L341` 的 `Obl₁.deadline = 10`，`L343` 的 `ExecNorm.validUntil = 15`，未说明动作期限为何等于授权有效期、动作与 `Obl₁` 关系及 `max_downstream` 取值。此外，[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L160-L168) 需要全程满足 `hDue : ∀ n, dueFloor spec b (r.state n)`；案例三在 `clock=10` 主动展示了 `dueFloor` 不成立，只能作违约检测反例走查，不能作及时履约定理实例。
+同时，`L348`、`L351` 用 `15` 检验执行期限，而 `L341` 的 `Obl₁.deadline = 10`，`L343` 的 `ExecNorm.validUntil = 15`，未说明动作期限为何等于授权有效期、动作与 `Obl₁` 关系及 `max_downstream` 取值。此外，[`dueFloorForcesDischargeByDeadline`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L160-L168) 需要全程满足 `hDue : ∀ n, dueFloor spec b (r.state n)`；案例三在 `clock=10` 主动展示了 `dueFloor` 不成立，只能作违约检测反例走查，不能作及时履约定理实例。
 
 - **最小修正：** 建立独立的账本顺序、持久逻辑步和外部时间语义，逐个展开案例三持久事件并重算预算和期限；保留一条按期履行轨迹和一条逾期补救轨迹，分别说明适用定理。
 
@@ -259,7 +259,7 @@ V4 摘要称“保语义履行等价”，正文规定的却是单向蕴含 $\ma
 - **反例 A（永久不可履行）：** 新版本令 $\mathrm{discharged}_{k+1}(x) := \mathrm{False}$，上述蕴含恒真，即使旧版本存在可行履约路径，新版本也可永久禁止履约。
 - **反例 B（公共投影隐藏差异）：** 若公共投影仅保留义务编号、触发时间、截止时间和履行布尔值，丢掉受益主体、访问资源或履约证据，就无法分辨“恢复社区访问”和“发送内部通知”。`V4:L365` 声称恶意迁移会被拦截，但未给出必然拒绝的可检查关系。
 
-此外，V3:L239–241 的旧尝试语义、跨模型交接、非空栈版本隔离及混代 `Cut` 禁令在 V4 迁移三条件中未完整保留；[`formal/Dao/Core/Continuation.lean#L101-L105`](../../../formal/Dao/Core/Continuation.lean#L101-L105) 的 `extensionIff` 仅处理固定状态载体上的确定性扩展，不能直接推出跨结构迁移正确性。
+此外，V3:L239–241 的旧尝试语义、跨模型交接、非空栈版本隔离及混代 `Cut` 禁令在 V4 迁移三条件中未完整保留；[`formal/Dao/Core/Continuation.lean#L101-L105`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 的 `extensionIff` 仅处理固定状态载体上的确定性扩展，不能直接推出跨结构迁移正确性。
 
 - **最小修正：** 固定必须保留的观察与履约谓词，禁止自由选择可丢信息的公共投影；保持已履约事实及证据，对未履行义务保留实际可履行路径或显式报告受阻；保留宿主身份、尝试原语义、治理授权、已耗预算、栈和版本引用；区分单向精化与双向等价主张。
 
@@ -273,7 +273,7 @@ V4 正确修复了“有剩余重触发预算就不能日落”的问题并引�
 
 1. **静态人数不能保证有效人数：** `L289` 要求 $|revokers| \ge quorum > 0$。若 `revokers = {A, B}`, `quorum = 2`, `A` 为制动发起者而无资格投票，静态条件通过但实际仅 1 人可投；即便排除发起者，仍需检查通知送达、预算与剩余时间。
 2. **案例三的正常解除路径与日落同时发生：** `clock=8` 激活、`activeUntil=12`、`clock=11` 完成对账、`clock=12` 两人投票解除。而 `L288` 规定 `clock ≥ activeUntil` 无条件日落——允许投票时制动已到期，且严格按持久转移递增一拍根本容不下两次独立投票。
-3. **`ContestVote` 没有解除规则：** `L368` 称异议票“锁死任何常规 `Cut` 或 `Revoke` 放行”，`L373` 随即正常 `RevokeVote`，全文未定义异议被解决、驳回或撤销的转移及独立主体/证据要求。[`formal/Dao/Alignment/BrakeReview.lean#L64-L73`](../../../formal/Dao/Alignment/BrakeReview.lean#L64-L73) 与 [`#L198-L213`](../../../formal/Dao/Alignment/BrakeReview.lean#L198-L213) 已证旧 `constitutionalBrakeProcess` 正门槛不可达且有无限重触发运行；V4 新协议尚无相应新证明。
+3. **`ContestVote` 没有解除规则：** `L368` 称异议票“锁死任何常规 `Cut` 或 `Revoke` 放行”，`L373` 随即正常 `RevokeVote`，全文未定义异议被解决、驳回或撤销的转移及独立主体/证据要求。[`formal/Dao/Alignment/BrakeReview.lean#L64-L73`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L64-L73) 与 [`#L198-L213`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L198-L213) 已证旧 `constitutionalBrakeProcess` 正门槛不可达且有无限重触发运行；V4 新协议尚无相应新证明。
 
 - **最小修正：** 构造时间分离的两条轨迹（`clock < activeUntil` 前合法定人数解除 vs 无人投票由独立时钟触发日落且 AI 授权保持挂起）；补全无资格、丢通知、异议未决、预算不足、跨轮重放负例；若逻辑时钟只随持久转移前进，停机时日落可能永远不到，须说明可信独立时钟推进机制或收窄为条件保证。
 
@@ -320,15 +320,15 @@ g3_pass = (
 ## 三、P1 — 重要架构缺口与实验严谨性
 
 1. **P1-01（`SameTimed` 仍可能丢失动作身份及资源差异）：**
-   [`formal/Dao/Core/Guarantee.lean#L37-L46`](../../../formal/Dao/Core/Guarantee.lean#L37-L46) 允许以不同响应动作 `b` 实现同一请求，仅观察结果的双向 `Transfers` 不能区分“受授权操作”与“越权但同结果操作”。[`Guarantee.sameIff`](../../../formal/Dao/Core/Guarantee.lean#L202-L210) 将动作编码为请求并用于确定性系统；`TimedState := Nat × Nat × S` 中单个 `Nat` 预算值也不足以自动表示 `stepOrComputeBudget` 与 `revisionReserve` 两维，需给出投影与支配条件（[`pushPopRollbackExact`](../../../formal/Dao/Core/SerialStream.lean#L345-L351) 仅管认识态与栈）。
+   [`formal/Dao/Core/Guarantee.lean#L37-L46`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L37-L46) 允许以不同响应动作 `b` 实现同一请求，仅观察结果的双向 `Transfers` 不能区分“受授权操作”与“越权但同结果操作”。[`Guarantee.sameIff`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L202-L210) 将动作编码为请求并用于确定性系统；`TimedState := Nat × Nat × S` 中单个 `Nat` 预算值也不足以自动表示 `stepOrComputeBudget` 与 `revisionReserve` 两维，需给出投影与支配条件（[`pushPopRollbackExact`](../../../formal/Dao/Core/Communication/SerialStream.lean#L345-L351) 仅管认识态与栈）。
 2. **P1-02（`lossyFaceSeal` 的理想恢复态仍未定义）：**
    `V4:L230` 要求与“理想无损恢复态”比较，但未定义如何从 `(f, s_in)` 构造该无损态（若也用 `embed (face s_in)` 会退化为自反性）；外帧依赖还应覆盖未来 `step_out` 使用的字段，不能只看当下 `ask_out`。（`V4` 的 `swap` 与翻转 `embed` 手算反例本身成立。）
 3. **P1-03（带守卫重置尚缺最终同答及固定词语义）：**
-   `V4:L242–243` 增加了全前缀进度约束，解决了 R21 的死枝反例，但未明确：① 真前缀能否执行指定下一步符号；② 全部合法终态是否同答；③ 空词/终止词/不可继续态处理；④ 自适应协议与固定广播词判据区别。对照 [`SerialStream.lean#L82-L98`](../../../formal/Dao/Core/SerialStream.lean#L82-L98)（`ResetsOn`、`Synced`、`syncedIffJointReset`）与 [`GatedRuntime.lean#L57-L64`](../../../formal/Dao/Alignment/GatedRuntime.lean#L57-L64)（后者仅证可走性守卫与审计安全分离，不能替代完整重置定理）。
+   `V4:L242–243` 增加了全前缀进度约束，解决了 R21 的死枝反例，但未明确：① 真前缀能否执行指定下一步符号；② 全部合法终态是否同答；③ 空词/终止词/不可继续态处理；④ 自适应协议与固定广播词判据区别。对照 [`SerialStream.lean#L82-L98`](../../../formal/Dao/Core/Communication/SerialStream.lean#L82-L98)（`ResetsOn`、`Synced`、`syncedIffJointReset`）与 [`GatedRuntime.lean#L57-L64`](../../../formal/Dao/Alignment/Runtime/GatedRuntime.lean#L57-L64)（后者仅证可走性守卫与审计安全分离，不能替代完整重置定理）。
 4. **P1-04（活一维交流的 V3 审阅意见被删节，尚未解决）：**
-   `R21:L229` 要求说明发送者信息获取及焦点解析与认识态的关系。`V4` 仅保留 `Send/Receive/Correct/Challenge` 名称而无操作语义；[`CoproductAndCovering.lean#L1054-L1058`](../../../formal/Dao/Core/CoproductAndCovering.lean#L1054-L1058) 与 [`#L1118-L1124`](../../../formal/Dao/Core/CoproductAndCovering.lean#L1118-L1124) 中 `FocusResolution.toTriVerdict` 把 `.missing` 和 `.ambiguous` 均投影至 `.openLocus`，证据层仍须依 [`AGENTS.md#L75`](../../../AGENTS.md#L75) 保留「缺证据」与「已证分歧」之别。建议显式延期。
+   `R21:L229` 要求说明发送者信息获取及焦点解析与认识态的关系。`V4` 仅保留 `Send/Receive/Correct/Challenge` 名称而无操作语义；[`CoproductAndCovering.lean#L1054-L1058`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`#L1118-L1124`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 中 `FocusResolution.toTriVerdict` 把 `.missing` 和 `.ambiguous` 均投影至 `.openLocus`，证据层仍须依 [`AGENTS.md#L75`](../../../AGENTS.md#L75) 保留「缺证据」与「已证分歧」之别。建议显式延期。
 5. **P1-05（雪蟹案例的量词和证据强度仍需修正）：**
-   [`MultiSeasonRegen.lean#L380-L384`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L380-L384) 结论为 `(∀ k : Nat, p.floor ≤ stockAt p k) ↔ (p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain)`。`V4:L323` **再次漏掉全称量词外侧括号**（`R21:L199` 已指出）——若把 `↔` 包在 `∀ k` 内，`V4:L324` 自己的例子在 `k=0` 即推翻该表述。另[`DATA-INVENTORY.md#L10-L22`](../../../empirical/ecological/ebs-snow-crab-v1/DATA-INVENTORY.md#L10-L22) 明记调查降幅为近似值、捕捞为日历年 retained landings，条件性驳斥还须明确调查降幅下界超对应窗口捕获上界，且不单独识别死亡机制或零捕捞反事实。（算术 $28000/2477 \approx 11.3040$、$25523/2477 \approx 10.3040$ 复核准确，工作区 [`PREMISE-REJECTION.md#L13`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L13) 仍将 `11.304×` 置於残差旁。）
+   [`MultiSeasonRegen.lean#L380-L384`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L380-L384) 结论为 `(∀ k : Nat, p.floor ≤ stockAt p k) ↔ (p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain)`。`V4:L323` **再次漏掉全称量词外侧括号**（`R21:L199` 已指出）——若把 `↔` 包在 `∀ k` 内，`V4:L324` 自己的例子在 `k=0` 即推翻该表述。另[`DATA-INVENTORY.md#L10-L22`](../../../empirical/ecological/ebs-snow-crab-v1/DATA-INVENTORY.md#L10-L22) 明记调查降幅为近似值、捕捞为日历年 retained landings，条件性驳斥还须明确调查降幅下界超对应窗口捕获上界，且不单独识别死亡机制或零捕捞反事实。（算术 $28000/2477 \approx 11.3040$、$25523/2477 \approx 10.3040$ 复核准确，工作区 [`PREMISE-REJECTION.md#L13`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L13) 仍将 `11.304×` 置於残差旁。）
 6. **P1-06（雪蟹制品存在两层独立不一致）：**
    工作区 [`verify_balance_rejection.py#L32-L37`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L32-L37) 用 `"2018".."2021"`，[`balance_rejection_report.json#L17-L22`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22) 用 `"2017/18".."2020/21"`，同时 [`FREEZE-SPEC.json#L3-L11`](../../../empirical/ecological/ebs-snow-crab-v1/FREEZE-SPEC.json#L3-L11) 仍锁定已提交版四文件哈希（`check_all()` 位于 `L107–118`）。实验 A 应分别报告制品完整性不匹配、数据窗口解释未闭合、算术复算与命题适用性，而不应靠重生成 `FREEZE-SPEC` 掩盖；且 [`PROTOCOL.md#L1-L12`](../../../empirical/ecological/ebs-snow-crab-v1/PROTOCOL.md#L1-L12) 明记 Phase 1 为回顾性核算，勿将后补 `bp1–bp5` 写成原实验预冻结预测。
 7. **P1-07（桥账本修复不能停在字段改名）：**
@@ -358,7 +358,7 @@ g3_pass = (
 | `V4:L237` | `move d = id` 是简写，实际类型为 `Process S A` | 写成所有允许转移均满足 `s' = s` |
 | `V4:L241` | `Observation.sharedIffCommon` 缺少 `Response` 命名空间 | 改为 `Dao.Core.Observation.Response.sharedIffCommon` |
 | `V4:L247` | `ObligationSpec.dueFloor` 与实际声明位置不同 | 使用 `Dao.Alignment.ShengshengSkeleton.dueFloor` |
-| `V4:L315` | [`AgreeRefutesClosedCert.lean#L158-L159`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L158-L159) 仅开始构造完整证明，不直接证明首分支不用 `hYes` | 改引 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Observation.lean#L258-L266) 与 [`bridges_ledger.json#L322-L354`](../../../wen/spec/bridges_ledger.json#L322-L354) |
+| `V4:L315` | [`AgreeRefutesClosedCert.lean#L158-L159`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L158-L159) 仅开始构造完整证明，不直接证明首分支不用 `hYes` | 改引 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266) 与 [`bridges_ledger.json#L322-L354`](../../../wen/spec/bridges_ledger.json#L322-L354) |
 | `V4:L389, L391–405` | “前两项可并行”与阶段顺序、依赖关系表述不统一 | 明确哪些工作只共享接口，哪些需要 A 的产物 |
 | `V4:L415` | “永久冻结”与凭新证据重开原则存在张力 | 改为当前证据下停止，另列可改变裁决的条件 |
 | `V4:L417` | 单态信念失败就直接升格为因果前缀集 | 先检查状态是否漏掉必要的历史摘要 |
@@ -428,7 +428,7 @@ g3_pass = (
 
 ### 6.2 R21 的七项 P1 & R20 的六项 P0
 
-- **R21 P1：** `P1-1` 大体解决（仍需限定双向 `Transfers` 可观察意义）；`P1-2` 原类型错已修（异构交接完整保持条件待补）；**`P1-3` 已解决**（[`RationalStochasticSlice.lean#L441-L467`](../../../formal/Dao/Analysis/RationalStochasticSlice.lean#L441-L467) 确限固定动作，[`Axioms.lean#L961-L962`](../../../formal/Dao/Test/Axioms.lean#L961-L962)、[`#L1484-L1509`](../../../formal/Dao/Test/Axioms.lean#L1484-L1509)、[`#L1989-L2016`](../../../formal/Dao/Test/Axioms.lean#L1989-L2016) 分级核对准确）；**`P1-4` 已解决到规格层**；`P1-5` 删过强叙述；`P1-6` 延期或遗漏；`P1-7` 部分解决。
+- **R21 P1：** `P1-1` 大体解决（仍需限定双向 `Transfers` 可观察意义）；`P1-2` 原类型错已修（异构交接完整保持条件待补）；**`P1-3` 已解决**（[`RationalStochasticSlice.lean#L441-L467`](../../../formal/Dao/Analysis/Probability/RationalStochastic.lean#L441-L467) 确限固定动作，[`Axioms.lean#L961-L962`](../../../formal/Dao/Test/Axioms.lean#L961-L962)、[`#L1484-L1509`](../../../formal/Dao/Test/Axioms.lean#L1484-L1509)、[`#L1989-L2016`](../../../formal/Dao/Test/Axioms.lean#L1989-L2016) 分级核对准确）；**`P1-4` 已解决到规格层**；`P1-5` 删过强叙述；`P1-6` 延期或遗漏；`P1-7` 部分解决。
 - **R20 P0：** **`P0-A` 原问题解决**；`P0-B` 部分解决（整数化完成，事件压缩仍在）；`P0-C` 部分解决（外部入账时序正确，治理解除仍冲突）；`P0-D` 原 `swap`/翻转反例解决（理想恢复态待定义）；`P0-E` 原语法缺失已修（语义独立性与错误归因仍开放）；**`P0-F` 已解决**（V4 诚实承认 `mirror/` 尚未修复）。
 - **三条案例终判：** 案例一 **主体通过，局部需修**；案例二 **算术通过，应用有条件，形式桥未完成**（量词括号与冻结制品待修）；案例三 **不通过**（未形成满足自身并发、时钟、投票和履约合同的完整轨迹）。
 
@@ -512,4 +512,4 @@ g3_pass = (
    - 实读确认 [`run_real_incidents_v2.py#L29-L30, L89-L97, L336-L371, L432-L451`](../../../empirical/mirror/real-repo-incidents-v2/run_real_incidents_v2.py#L432-L451) 仅调用 `audit_ai_claim` / `check_action` 且 `g3_pass` 要求 `len(solo_wins_ids) > len(solo_losses_ids)`；独立复算 `exact_mcnemar_two_sided(18, 9) = 0.12207812070846558`、`exact_mcnemar_two_sided(0, 6) = 0.03125`、`exact_mcnemar_two_sided(5, 0) = 0.0625`。
 3. **`wen/`、`formal/Dao/` 与规范账本复核：**
    - 实读解析 [`wen/spec/bridges_ledger.json`](../../../wen/spec/bridges_ledger.json#L318-L354) 确认 `schema = "wen-bridges-ledger/v3"`、27 个唯一桥 ID、13 项 `dao_sources_sha256`、`dao_toolchain` 与 4 种状态计数（3 / 6 / 16 / 2）；实读 [`statement_fidelity_ledger.json#L2371-L2379`](../../../wen/spec/statement_fidelity_ledger.json#L2371-L2379)（`84`, `172`, `148`, `24`, `files_failed=9`）与 [`exec_noop_ledger.json#L4-L52`](../../../wen/spec/exec_noop_ledger.json#L4-L52)（`368/4038`, `482`, `194/785`, `174/3230`, `compile_errors=1`）均吻合；
-   - 实读确认 [`Persistence.lean#L1003-L1006`](../../../formal/Dao/Core/Persistence.lean#L1003-L1006)、[`Guarantee.lean#L32-L62, L202-L210`](../../../formal/Dao/Core/Guarantee.lean#L32-L62)、[`CoproductAndCovering.lean#L671-L712, L1054-L1058, L1118-L1124`](../../../formal/Dao/Core/CoproductAndCovering.lean#L671-L712)、[`Handoff.lean#L20-L40`](../../../formal/Dao/Core/Handoff.lean#L20-L40)、[`TimelyObservation.lean#L89-L111, L241-L251`](../../../formal/Dao/Alignment/TimelyObservation.lean#L89-L111)、[`Observation.lean#L258-L266, L798-L814`](../../../formal/Dao/Core/Observation.lean#L258-L266)、[`ShengshengSkeleton.lean#L103-L115, L160-L168`](../../../formal/Dao/Alignment/ShengshengSkeleton.lean#L103-L115)、[`Continuation.lean#L101-L105`](../../../formal/Dao/Core/Continuation.lean#L101-L105)、[`BrakeReview.lean#L64-L73, L198-L213`](../../../formal/Dao/Alignment/BrakeReview.lean#L64-L73)、[`SerialStream.lean#L82-L98, L345-L351`](../../../formal/Dao/Core/SerialStream.lean#L82-L98)、[`GatedRuntime.lean#L57-L64`](../../../formal/Dao/Alignment/GatedRuntime.lean#L57-L64)、[`MultiSeasonRegen.lean#L105-L116, L182-L189, L380-L384, L429-L447`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L380-L384)、[`Axioms.lean#L961-L962, L1484-L1509, L1989-L2016`](../../../formal/Dao/Test/Axioms.lean#L1484-L1509)、[`RationalStochasticSlice.lean#L441-L467`](../../../formal/Dao/Analysis/RationalStochasticSlice.lean#L441-L467)、[`cutover_verify.py#L718-L737, L2215-L2258`](../../../wen/scripts/cutover_verify.py#L2215-L2258) 与 [`run_wen4_all.mjs#L243-L247`](../../../wen/tests/run_wen4_all.mjs#L243-L247) 全部吻合。
+   - 实读确认 [`Persistence.lean#L1003-L1006`](../../../formal/Dao/Core/Kernel/Fixpoint.lean)、[`Guarantee.lean#L32-L62, L202-L210`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L32-L62)、[`CoproductAndCovering.lean#L671-L712, L1054-L1058, L1118-L1124`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)、[`Handoff.lean#L20-L40`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L40)、[`TimelyObservation.lean#L89-L111, L241-L251`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111)、[`Observation.lean#L258-L266, L798-L814`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)、[`ShengshengSkeleton.lean#L103-L115, L160-L168`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L103-L115)、[`Continuation.lean#L101-L105`](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105)、[`BrakeReview.lean#L64-L73, L198-L213`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean#L64-L73)、[`SerialStream.lean#L82-L98, L345-L351`](../../../formal/Dao/Core/Communication/SerialStream.lean#L82-L98)、[`GatedRuntime.lean#L57-L64`](../../../formal/Dao/Alignment/Runtime/GatedRuntime.lean#L57-L64)、[`MultiSeasonRegen.lean#L105-L116, L182-L189, L380-L384, L429-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L380-L384)、[`Axioms.lean#L961-L962, L1484-L1509, L1989-L2016`](../../../formal/Dao/Test/Axioms.lean#L1484-L1509)、[`RationalStochasticSlice.lean#L441-L467`](../../../formal/Dao/Analysis/Probability/RationalStochastic.lean#L441-L467)、[`cutover_verify.py#L718-L737, L2215-L2258`](../../../wen/scripts/cutover_verify.py#L2215-L2258) 与 [`run_wen4_all.mjs#L243-L247`](../../../wen/tests/run_wen4_all.mjs#L243-L247) 全部吻合。

@@ -21,9 +21,9 @@
 
 | 靶标 ID | 靶标名称与冻结源码锚点 | 拟捕获的典型解释/边界缺陷 |
 |---|---|---|
-| **`T-B1`** | **`AgreeRefutesClosedCert`（10 绑定器跨核桥）**<br>[`AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)（`WenStatement` `#L61-L73`、`DaoStatement` `#L100-L112`、`daoFromWen`/`wenFromDao` `#L147-L165`）、[`01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（首分支不用 `hYes` 见 `#L158-L159`）、[`Observation.lean#L258-L266`](../../../formal/Dao/Core/Observation.lean#L258-L266) | 10 个全称绑定器中 `hYes` 在首分支未进入依赖锥；跨桥变量重命名/弱化、或错把 `agreeRefutesClosedCert` 用于未闭合/错域谓词时的槽位失配与 `WallTaint` 传播 |
-| **`T-B2`** | **`BayTraj` vs `FisheryParams`（多季渔业与雪蟹口径边界）**<br>[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean)（`BayTraj` `#L105-L116`、`FisheryParams` `#L230-L237`、`multiSeasonSustainabilityIff` `#L380-L384`、`toBayTraj` `#L429-L447`）及本章 §5.1 新增跨季求和引理 | `FisheryParams`（封闭内生 brood 阈值）与 `BayTraj`（开放外源 `regen`） trajectory class 混淆、`floor = 0` 空真、`season_harvest` 日历年/渔季窗口错位及 `actualInD` 缺失导致的域逃逸 |
-| **`T-B3`** | **有限 `Handoff.Channel`（主动扰动探针与测后恢复）**<br>[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Handoff.lean#L20-L57)（`Range`/`Channel`/`Common`/`after`/`Covers`）、[`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/TimelyObservation.lean#L89-L111)（`ProbeSpec`/`TimelyOK`）及本章 §5.2 新增有限 `Handoff.after` 引理，对接 [`thermometer.py#L381-L505`](../../../mirror/thermometer.py#L381-L505) | 把探后状态改变（如存量 `5 → 4`）的探针误当只读 `s' = s`、探前某报告分支进入无恢复动作绝境（[`25` P0-03](25-v4-review-astra.zh.md#L174-L185)）、以及 `B'_o = ∅` 错判为纯物理模型证伪而非 `Inconsistent (悖)` |
+| **`T-B1`** | **`AgreeRefutesClosedCert`（10 绑定器跨核桥）**<br>[`AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)（`WenStatement` `#L61-L73`、`DaoStatement` `#L100-L112`、`daoFromWen`/`wenFromDao` `#L147-L165`）、[`01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（首分支不用 `hYes` 见 `#L158-L159`）、[`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266) | 10 个全称绑定器中 `hYes` 在首分支未进入依赖锥；跨桥变量重命名/弱化、或错把 `agreeRefutesClosedCert` 用于未闭合/错域谓词时的槽位失配与 `WallTaint` 传播 |
+| **`T-B2`** | **`BayTraj` vs `FisheryParams`（多季渔业与雪蟹口径边界）**<br>[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)（`BayTraj` `#L105-L116`、`FisheryParams` `#L230-L237`、`multiSeasonSustainabilityIff` `#L380-L384`、`toBayTraj` `#L429-L447`）及本章 §5.1 新增跨季求和引理 | `FisheryParams`（封闭内生 brood 阈值）与 `BayTraj`（开放外源 `regen`） trajectory class 混淆、`floor = 0` 空真、`season_harvest` 日历年/渔季窗口错位及 `actualInD` 缺失导致的域逃逸 |
+| **`T-B3`** | **有限 `Handoff.Channel`（主动扰动探针与测后恢复）**<br>[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L57)（`Range`/`Channel`/`Common`/`after`/`Covers`）、[`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111)（`ProbeSpec`/`TimelyOK`）及本章 §5.2 新增有限 `Handoff.after` 引理，对接 [`thermometer.py#L381-L505`](../../../mirror/thermometer.py#L381-L505) | 把探后状态改变（如存量 `5 → 4`）的探针误当只读 `s' = s`、探前某报告分支进入无恢复动作绝境（[`25` P0-03](25-v4-review-astra.zh.md#L174-L185)）、以及 `B'_o = ∅` 错判为纯物理模型证伪而非 `Inconsistent (悖)` |
 
 ### 2.1 受限 `Obligs` 语法与拒收规则（闭合 [`25` P1-10](25-v4-review-astra.zh.md#L341)）
 
@@ -103,18 +103,18 @@
 
 ### 5.1 `MultiSeasonRegen` 跨季存量求和引理（靶标 `T-B2`）
 
-1. **待补精确形式化内容（写入 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) 并登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)）：**
+1. **待补精确形式化内容（写入 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 并登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)）：**
    - 对任意 `b : BayTraj`（满足 `harvestLe : ∀ k, b.harvest k ≤ b.stock k` 与 `balance : ∀ k, b.stock (k + 1) = (b.stock k - b.harvest k) + b.regen k`），定义前 `n` 季累计捕捞量 `cumHarvest b n : Nat`（递归求和 $\sum_{k<n} b.\mathrm{harvest}\,k$）与累计外源补充 `cumRegen b n : Nat`（$\sum_{k<n} b.\mathrm{regen}\,k$），证明精确守恒等式与封闭上限不等式：
      - **一般带补充恒等式：** `b.stock 0 + cumRegen b n = b.stock n + cumHarvest b n`（从而立即推出 `b.stock 0 ≤ b.stock n + cumHarvest b n` 与 `cumRegen b n = 0 → b.stock 0 = b.stock n + cumHarvest b n`）；
      - **无补充 / `toBayTraj` 联立推论：** 当且仅当给定非负/零外源补充上界时，可将多季实测降幅 `b.stock 0 - b.stock n` 与累计真实登陆捕捞 `cumHarvest b n` 对账，直接桥接至雪蟹条件性驳斥的算术口径（明确：若 `cumRegen b n` 未知或非零，单凭 `b.stock 0 - b.stock n > cumHarvest b n` 不单独识别死亡机制或零捕捞反事实）。
 2. **机器与逻辑证伪标准（触发任一条即判该引理 `FALSIFIED / BLOCKED`）：**
    - **公理污染：** `./lakew build Dao.Alignment.MultiSeasonRegen Dao.Test.Axioms` 显示引入任何超出 `Init` 的公理（包括 `Classical.choice`、`propext`、`Quot.sound`、`sorryAx`），未守住 `#[]` 零公理标准；
    - **方向或空真退化：** 定理仅对 `stock 0 = 0` 或仅对固定常数季数（如 `n = 1`）成立，或漏掉 `cumRegen b n` 却暗中依赖 `regen k = 0` 假定而未作为显式前提写出；
-   - **无法接通 `FisheryParams`：** 未能证明通过 [`toBayTraj`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L429-L447) 诱导的轨迹满足同一跨季守恒引理（且捕捞量严格为已登陆实捕 `actualCatch`，而非未兑现需求 `p.harvest`）。
+   - **无法接通 `FisheryParams`：** 未能证明通过 [`toBayTraj`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L429-L447) 诱导的轨迹满足同一跨季守恒引理（且捕捞量严格为已登陆实捕 `actualCatch`，而非未兑现需求 `p.harvest`）。
 
 ### 5.2 `Handoff.after` 有限检查引理与测后执行衔接（靶标 `T-B3`）
 
-1. **待补精确形式化内容（扩展 [`Handoff.lean`](../../../formal/Dao/Core/Handoff.lean) 或 [`TimelyObservation.lean`](../../../formal/Dao/Alignment/TimelyObservation.lean) 并登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)）：**
+1. **待补精确形式化内容（扩展 [`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean) 或 [`TimelyObservation.lean`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean) 并登记入 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)）：**
    - 针对有限枚举型状态集 `states : List S`、有限候选动作 `menu : List A`、有限可能报告 `reports : List O`、主动扰动信道 `ch : Handoff.Channel S D A O`、以及带有执行后状态依赖及时限/预算扣减的测后可行谓词 `TimelyOK_post (ch : Channel S D A O) (d : D) (a : A) (s_in s_out : S) (b : B) : Prop`：
    - 证明有限可判定等价定理（`#[]` 零公理）：在给定布尔判定器（`eqS`, `eqO`, `stepb`, `okPostb` 等）与覆盖假定 `hCover`、`hMenu`、`hReports` 下，**全分支测后及时可恢复策略存在性**
      $$\mathrm{Common}(X, d, a_{\text{probe}}) \;\land\; \mathrm{probeSafe}(X, a_{\text{probe}}) \;\land\; \Big(\forall o,\; (\exists t,\; \mathrm{after}\,ch\,X\,d\,a_{\text{probe}}\,o\,t) \implies \exists b \in \mathrm{menu},\; \forall t,\; \mathrm{after}\,ch\,X\,d\,a_{\text{probe}}\,o\,t \implies \mathrm{TimelyOK}_{\mathrm{post}}\,\dots\,t\,b\Big)$$

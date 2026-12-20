@@ -1,14 +1,14 @@
 # ②-c：外部时钟公平性、三计数器解耦与 `sunset` 必然释放（正式规格与零公理证明底理）
 
-> **所属仓库**：`Dao.Alignment.SovereignGovernance`（[`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean)）· 验收注册：[`Axioms.lean`](../../formal/Dao/Test/Axioms.lean)  
+> **所属仓库**：`Dao.Alignment.SovereignGovernance`（[`SovereignGovernance.lean`](../../formal/Dao/Alignment/Governance/GovState.lean)）· 验收注册：[`Axioms.lean`](../../formal/Dao/Test/Axioms.lean)  
 > **严格级别**：`#[]` 零公理（仅依赖 `Init` + `Dao.Core.*` + `Dao.Alignment.{BrakeReview,ShengshengSkeleton}`，禁用 `propext`、`.injEq` 例外、`Classical`、`omega`、`decide`、`sorry`；全部 19 分支布尔分类函数均逐一穷举构造子、禁用产生 `._sparseCasesOn` 的通配 `_` 模式匹配，策略级仅 `humanSovereigntyBoundary` 在 `cases a` 后以 `| _ =>` 复用统一定理且全模块已获 `#[]` 验证）  
-> **对齐定位**：对偶收口 [`BrakeReview.lean`](../../formal/Dao/Alignment/BrakeReview.lean) 与 [`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean) 之间的结构性张力，并接入 [`ShengshengSkeleton.lean`](../../formal/Dao/Alignment/ShengshengSkeleton.lean) 的 `ObligationProcessValid` / `dueFloor` 时钟骨架。
+> **对齐定位**：对偶收口 [`BrakeReview.lean`](../../formal/Dao/Alignment/Theory/BrakeReview.lean) 与 [`SovereignGovernance.lean`](../../formal/Dao/Alignment/Governance/GovState.lean) 之间的结构性张力，并接入 [`ShengshengSkeleton.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean) 的 `ObligationProcessValid` / `dueFloor` 时钟骨架。
 
 ---
 
 ## 1. 问题起源：两把锁、两条饥饿路与两个隐蔽实现漏洞
 
-将 [`BrakeReview.lean`](../../formal/Dao/Alignment/BrakeReview.lean) 与 [`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean) 并列检视时，会暴露出一组深层对偶张力，以及原先单计数器模型中的两个实现缺陷：
+将 [`BrakeReview.lean`](../../formal/Dao/Alignment/Theory/BrakeReview.lean) 与 [`SovereignGovernance.lean`](../../formal/Dao/Alignment/Governance/GovState.lean) 并列检视时，会暴露出一组深层对偶张力，以及原先单计数器模型中的两个实现缺陷：
 
 1. **对偶张力**：
    - `BrakeReview` 允许无限次重新 `.invokeBrake` 导致永远不达 `.released`；`SovereignGovernance` 通过 `reinvokeBudget` 封死了有限次再触发的上限。
@@ -23,7 +23,7 @@
 
 ## 2. 三计数器解耦与 `clockPumpingImmunity` 三分法
 
-为根治上述两类漏洞，[`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean) 将时间与进度拆解为严格正交的三枚计数器：
+为根治上述两类漏洞，[`SovereignGovernance.lean`](../../formal/Dao/Alignment/Governance/GovState.lean) 将时间与进度拆解为严格正交的三枚计数器：
 
 | 计数器 | 定义域 | 推进源 | 语义 |
 | :--- | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ $$\forall N,\ (\forall m \ge N,\ \mathrm{Enabled}(s_m, a)) \to \exists m \ge N,\
 
 并在 `reinvokeBudget > 0` 时试图推动释放，证明会卡在无法从无穷后缀是否仍会出现 `.invokeBrake`（改写 `untilClock`）中先判定「是否存在某个 `N` 使此后永远使能」（经典等价成立，但构造性方向无法直接消去）。
 
-[`SovereignGovernance.lean`](../../formal/Dao/Alignment/SovereignGovernance.lean) 直接采用构造性更强（构造性蕴含普通弱公平性）的正向析取公平性：
+[`SovereignGovernance.lean`](../../formal/Dao/Alignment/Governance/GovState.lean) 直接采用构造性更强（构造性蕴含普通弱公平性）的正向析取公平性：
 
 - **`ClockProgress r`**：`∀ T : Nat, ∃ n : Nat, T ≤ (r.state n).clock`
 - **`PosWeakFair P r a`**：`∀ N : Nat, ∃ m : Nat, N ≤ m ∧ (r.act m = a ∨ ¬ Enabled P (r.state m) a)`
@@ -105,7 +105,7 @@ $$k \le n + \bigl(P \cdot (u - \mathrm{clock}_n) + \Delta + 1\bigr) + \mathrm{bu
 
 ## 6. 与 `ShengshengSkeleton.dueFloor` / `ObligationProcessValid` 的耦合接口
 
-经 [`govOblSpec`](../../formal/Dao/Alignment/SovereignGovernance.lean)（具体实例化 `ShengshengSkeleton.ObligationSpec GovRuntimeState Nat`，绑定 `clock := GovRuntimeState.clock` 与账本 `oblState?` 上的 `outstanding` / `discharged` / `deadline`）直接接通 [`ShengshengSkeleton.lean`](../../formal/Dao/Alignment/ShengshengSkeleton.lean)：
+经 [`govOblSpec`](../../formal/Dao/Alignment/Governance/GovFairness.lean)（具体实例化 `ShengshengSkeleton.ObligationSpec GovRuntimeState Nat`，绑定 `clock := GovRuntimeState.clock` 与账本 `oblState?` 上的 `outstanding` / `discharged` / `deadline`）直接接通 [`ShengshengSkeleton.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean)：
 
 - **`dueFloorVsBrakeSuspensionObstruction`**：
   1. 完整 `govProcess` 对任何满足 `v.clock = GovRuntimeState.clock` 的规范皆 **不能** 满足 `ShengshengSkeleton.ObligationProcessValid v govProcess`（内部/拒绝算子保持 `clock` 不变违背 `clockUnitStep`，且 `.amendObligation` 会改写 `deadline` 违背 `nonResettable`）；

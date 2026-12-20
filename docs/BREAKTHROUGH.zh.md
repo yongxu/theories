@@ -1,5 +1,7 @@
 # 一动、元与道
 
+> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、7 章数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
+
 > [English](BREAKTHROUGH.md) · [首页](../README.md) · [文档总览](README.md) · [一体之言 LIVING-SEED](LIVING-SEED.zh.md) · [v1.0 本体稿 ONTOLOGY-100](ONTOLOGY-100.zh.md) · [形式主干 formal/](../formal/README.md) · [向〔生〕 THEWAY](../THEWAY.md)
 >
 > **历史快照状态说明（`2026-12-10` 立案，`2026-12-11`–`12` 修订）：** 本稿保存 v1.0 阶段提出「一动（过程底盘）→ 元（开放元结构）→ 道（自由行向）」三层定界的架构综合，旨在解除「道」字过载，**并非**与现行总览并列的第二套总入口。冷启动读者请优先阅读[**全景八行地图 (`docs/README.md`)**](README.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](KERNEL.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](LOOP.md) 与[**全史考古图谱 (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md)。
@@ -31,24 +33,24 @@ flowchart LR
 
 先给一条具体的变化律，才能追问哪些结构会产生。给定观察与干预，才能检验一句话在什么范围内保持准确。
 
-[格点例](../formal/Dao/Core/RepairEvidence.lean)把这两件事接起来。单凭变化、演进与有限切面，尚未推出全部结构。
+[格点例](../formal/Dao/Core/Communication/RepairEvidence.lean)把这两件事接起来。单凭变化、演进与有限切面，尚未推出全部结构。
 
 ### 1. 沿四组问题查找定理
 下面各条分别在自己的前提下成立。分类及其普遍性属于理论解释。详见[数学导读](KERNEL.zh.md)。
 
 - **`P1` 观与盲**
-  - 凡有限观察窗 `境`（$p : \text{里} \to \text{表}$）必然压出原像纤维 **`蕴`**；任何窗口等价缩并必不能分辨同纤维下的真值分裂（[`Observation.agreeRefutesClosedCert`](../formal/Dao/Core/Observation.lean#L258)）。
-  - 单射嵌入仍可能受周围环境的回写影响。[两步反例](../formal/Dao/Core/GroupFactorization.lean#L592)与[回读隔离的充分条件](../formal/Dao/Core/GroupFactorization.lean#L521)给出两种情形。许可干预何时能在摘要上实现，见[干预判据](../formal/Dao/Core/SurgicalIntervention.lean#L136)。
-  - 给定读数的截面，宏观命运和一步转移能由读数一致决定，当且仅当每个原像在这两项上都不分裂。见 [ScaleUnit.ziCoherenceIffYunNoSplit](../formal/Dao/Core/ScaleUnit.lean#L521)。
+  - 凡有限观察窗 `境`（$p : \text{里} \to \text{表}$）必然压出原像纤维 **`蕴`**；任何窗口等价缩并必不能分辨同纤维下的真值分裂（[`Observation.agreeRefutesClosedCert`](../formal/Dao/Core/Kernel/Observation.lean#L258)）。
+  - 单射嵌入仍可能受周围环境的回写影响。[两步反例](../formal/Dao/Core/Structure/GroupFactorization.lean#L592)与[回读隔离的充分条件](../formal/Dao/Core/Structure/GroupFactorization.lean#L521)给出两种情形。许可干预何时能在摘要上实现，见[干预判据](../formal/Dao/Core/Structure/SurgicalIntervention.lean#L136)。
+  - 给定读数的截面，宏观命运和一步转移能由读数一致决定，当且仅当每个原像在这两项上都不分裂。见 [ScaleUnit.ziCoherenceIffYunNoSplit](../formal/Dao/Core/Structure/ZiOperator.lean)。
 - **`P2` 存与耗（非平衡存续、Zeno 陷阱与转向死线）：**
-  - 安全存续域收束为守护下的最大不动点 **`Gfp`**（[`Persistence.neutralPairGfpViability`](../formal/Dao/Core/Persistence.lean#L615)）与有序加性耗散标尺 `OrderedScale`（`耗不逾补`）；而只有在离散单位或一致正步耗下界下，无补消耗才必然有限步枯竭——连续二进标尺上存在步步消耗却永不归零的 Zeno $2^{-(t+1)}$ 反例（[`ScaleUnit.zenoDyadicDrawInfiniteRunWitness`](../formal/Dao/Core/ScaleUnit.lean#L408)）。
-  - 在定量层，经典概率总变差收缩与量子通道迹距离收缩（DPI），在态对与零外部补给（`supply = 0`）的窄带上与 Willems 耗散系统严格双向等价（[`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Operational.lean#L1253)）；一旦需要抵抗内在消耗以维持活态，就必须跨越零补给边界并计入转向滞后死线（[`Persistence.lateMarginBreach`](../formal/Dao/Core/Persistence.lean#L946)）。
+  - 安全存续域收束为守护下的最大不动点 **`Gfp`**（[`Persistence.neutralPairGfpViability`](../formal/Dao/Core/Dissipation/OrderedScale.lean)）与有序加性耗散标尺 `OrderedScale`（`耗不逾补`）；而只有在离散单位或一致正步耗下界下，无补消耗才必然有限步枯竭——连续二进标尺上存在步步消耗却永不归零的 Zeno $2^{-(t+1)}$ 反例（[`ScaleUnit.zenoDyadicDrawInfiniteRunWitness`](../formal/Dao/Core/Structure/ZiOperator.lean)）。
+  - 在定量层，经典概率总变差收缩与量子通道迹距离收缩（DPI），在态对与零外部补给（`supply = 0`）的窄带上与 Willems 耗散系统严格双向等价（[`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Geometry/WillemsDissipative.lean)）；一旦需要抵抗内在消耗以维持活态，就必须跨越零补给边界并计入转向滞后死线（[`Persistence.lateMarginBreach`](../formal/Dao/Core/Dissipation/Deadlines.lean)）。
 - **`P3` 合与阻（不可单标量压扁、环戾与漂移半径）：**
-  - 四行零公理反排序定理证明，交叉生存语境绝不可无损压成单一标量全序（[`Composition.totalRefutesCrossedRelations`](../formal/Dao/Core/Composition.lean#L345)——“和而不流”的数学底盘）。
-  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/CoproductAndCovering.lean#L661) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/ScaleUnit.lean#L864)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/QuantitativeLift.lean#L1481)）。
+  - 四行零公理反排序定理证明，交叉生存语境绝不可无损压成单一标量全序（[`Composition.totalRefutesCrossedRelations`](../formal/Dao/Core/Structure/OrderAndCycles.lean)——“和而不流”的数学底盘）。
+  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/Quotients/QuantitativeLift.lean#L1481)）。
 - **`P4` 展与开**
-  - 给定相应的无不动点条件，[对角论证](../formal/Dao/Core/Openness.lean#L60)构造出一个原读数族表达不了的区别。另有[不可径行放行的判据](../formal/Dao/Core/Openness.lean#L242)，前提是当前处境与一个不安全的处境仍无法分开。
-  - [有限推演的具体样本](../formal/Dao/Core/ScaleUnit.lean#L2217)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
+  - 给定相应的无不动点条件，[对角论证](../formal/Dao/Core/Kernel/Openness.lean#L60)构造出一个原读数族表达不了的区别。另有[不可径行放行的判据](../formal/Dao/Core/Kernel/Openness.lean#L242)，前提是当前处境与一个不安全的处境仍无法分开。
+  - [有限推演的具体样本](../formal/Dao/Core/Structure/HorizonAtlas.lean)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
 
 ### 2. 以量子因果梳检视早期分类
 [早期推演](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)提出如下分组。
@@ -57,8 +59,8 @@ flowchart LR
    - **II · 纤维态–效对偶与余归纳标尺**（`同 · 非 · 凡 · 有 + 迭 · 量`，其中对象级可自由复制的对角 `Δ` 与笛卡尔等同并非宇宙最底层原初物，而是沿 `CPTP → CommCPTP → Stoch → Det → C₀` 在退相干与交换限制下**经典涌现**的结构）；
    - **III · 外部四壁边界分级 `Gr_格`**（`称 · 愿` + 四壁 `理 · 验 · 愿 · 闻`）。
 2. **两道永久防火墙竟然是 `P1` 同一几何的两个特例：**
-   - **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。
-   - **律义之界（`独 ⊭`，[`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)）：** 对评价参数不变的动力学律，永不蕴含“应当如何选择”的规范立场。
+   - **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。
+   - **律义之界（`独 ⊭`，[`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean#L174)）：** 对评价参数不变的动力学律，永不蕴含“应当如何选择”的规范立场。
 
 ---
 

@@ -45,11 +45,11 @@ Ren 的批评成立。**现有蓝图修正了不少错误的信任边界，却�
 | B | [`docs/design/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md) |
 | K | [`docs/design/wen-unification/KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md) |
 | O | [`docs/design/wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) |
-| S | [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) |
-| F | [`formal/Dao/Core/FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean) |
-| C | [`formal/Dao/Core/Continuation.lean`](../../../formal/Dao/Core/Continuation.lean) |
+| S | [`formal/Dao/Core/SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) |
+| F | [`formal/Dao/Core/FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) |
+| C | [`formal/Dao/Core/Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean) |
 
-本次也核对了相关的 [`Observation.lean`](../../../formal/Dao/Core/Observation.lean)、[`Unfolding.lean`](../../../formal/Dao/Core/Unfolding.lean)、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean)、两条 Lean bridge 及两份保真台账。
+本次也核对了相关的 [`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)、[`Unfolding.lean`](../../../formal/Dao/Core/Kernel/Unfolding.lean)、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)、两条 Lean bridge 及两份保真台账。
 
 当前工作区 `HEAD` 是 `980210efc5a2c1e5b4e70a393bd85db56e00ddbb`，与蓝图 L5 声明的基线不同。以下涉及现役代码的判断限于实际读取的材料。
 
@@ -131,7 +131,7 @@ $$p:\mathrm{Enabled}(s,a)$$
 - 操作者是否有权实施；
 - 已发生的效果是否已经被观察到。
 
-[`formal/Dao/Core/Unfolding.lean` L23–37](../../../formal/Dao/Core/Unfolding.lean#L23-L37) 中的实际定义对此非常清楚。
+[`formal/Dao/Core/Unfolding.lean` L23–37](../../../formal/Dao/Core/Kernel/Unfolding.lean#L23-L37) 中的实际定义对此非常清楚。
 
 ```lean
 structure Process (State : Type u) (Action : Type v) where
@@ -275,7 +275,7 @@ B L117 已经限制隐藏非命题定义共享多根，这是正确的。
 
 但「已有等价证明」仍须明确等价于什么。当前输出相等、所有后续输出相等、所有决策后果相等，是强度不同的要求。
 
-后文会用 [`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean) 给出可直接采用的判据。
+后文会用 [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean) 给出可直接采用的判据。
 
 ### 第三，`UseId` 的不可变性与 `status` 的变化存在冲突
 
@@ -359,7 +359,7 @@ overlap North ∩ South on [1..2] glue ?h_sensor_agree
 
 即使采用右端点不包含的区间约定，位置 1 已经不一致。
 
-[`formal/Dao/Core/CoproductAndCovering.lean` L572–576](../../../formal/Dao/Core/CoproductAndCovering.lean#L572-L576) 对 `CompatCocone.overlapAgree` 的实际要求是重叠处逐点相等。
+[`formal/Dao/Core/CoproductAndCovering.lean` L572–576](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 对 `CompatCocone.overlapAgree` 的实际要求是重叠处逐点相等。
 
 因此，对于这里指定的两个截面，`?h_sensor_agree` 已有明确反例。它不能仅作为一个尚待未来填入的普通洞处理。
 
@@ -411,7 +411,7 @@ B L299–310 试图从 `BayTraj.balance` 的非负补充条件，接到 `harvest
 
 ### 模型 A：一般轨迹 `BayTraj`
 
-[`formal/Dao/Alignment/MultiSeasonRegen.lean` L99–110](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L99-L110)：
+[`formal/Dao/Alignment/MultiSeasonRegen.lean` L99–110](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L110)：
 
 ```lean
 structure BayTraj where
@@ -593,9 +593,9 @@ $$\mathrm{Trace}(s,[],s)$$
 
 $$\frac{R(s,a,m)\quad\mathrm{Trace}(m,w,t)}{\mathrm{Trace}(s,a::w,t)}.$$
 
-这正是 [`Unfolding.lean`](../../../formal/Dao/Core/Unfolding.lean#L23-L37) L23–37 的结构。
+这正是 [`Unfolding.lean`](../../../formal/Dao/Core/Kernel/Unfolding.lean#L23-L37) L23–37 的结构。
 
-经历的组合遵循该文件 [L73–75](../../../formal/Dao/Core/Unfolding.lean#L73-L75) 的 `traceAppendIff`：
+经历的组合遵循该文件 [L73–75](../../../formal/Dao/Core/Kernel/Unfolding.lean#L73-L75) 的 `traceAppendIff`：
 
 $$\mathrm{Trace}(s,u{++}v,t)
 \iff
@@ -629,7 +629,7 @@ $$s\preceq t
 \iff
 \exists w,\;\mathrm{Trace}(s,w,t).$$
 
-见 [`Unfolding.lean` L379–382](../../../formal/Dao/Core/Unfolding.lean#L379-L382) 的 `Reach`。
+见 [`Unfolding.lean` L379–382](../../../formal/Dao/Core/Kernel/Unfolding.lean#L379-L382) 的 `Reach`。
 
 它是自反、传递的关系。
 
@@ -657,13 +657,13 @@ $$s\sim_q t\iff q(s)=q(t).$$
 
 $$\forall s,t,\quad q(s)=q(t)\Rightarrow(P(s)\leftrightarrow P(t)).$$
 
-这是 [`formal/Dao/Core/Observation.lean` L331–338](../../../formal/Dao/Core/Observation.lean#L331-L338) 的 `readsOffIffFibers`。
+这是 [`formal/Dao/Core/Observation.lean` L331–338](../../../formal/Dao/Core/Kernel/Observation.lean#L331-L338) 的 `readsOffIffFibers`。
 
 若存在：
 
 $$q(s)=q(t),\qquad P(s),\qquad\neg P(t),$$
 
-就得到 `FiberSplit q P`。见同文件 [L103–110](../../../formal/Dao/Core/Observation.lean#L103-L110)。
+就得到 `FiberSplit q P`。见同文件 [L103–110](../../../formal/Dao/Core/Kernel/Observation.lean#L103-L110)。
 
 这已经给出了「哪些区别被观察保留」的精确语言。
 
@@ -692,7 +692,7 @@ $$B_T(h)=\{x\in\Omega\mid D(x)\land\pi_T(x)=h\}.$$
 
 ### `FiniteLog` 已经给出了非常好的基础边界
 
-F [L71–82](../../../formal/Dao/Core/FiniteLog.lean#L71-L82)、[106–147](../../../formal/Dao/Core/FiniteLog.lean#L106-L147)：
+F [L71–82](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L71-L82)、[106–147](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L106-L147)：
 
 $$\begin{aligned}
 &\mathrm{ExactPrefixCert}(\pi,D,P,T)\\
@@ -708,7 +708,7 @@ $$\mathrm{ExactPrefixCert}
 \iff
 \neg\mathrm{PrefixSplit}.$$
 
-F [L149–162](../../../formal/Dao/Core/FiniteLog.lean#L149-L162) 的 `noSplitConverseIsClassical` 说明去掉稳定性会引入额外的逻辑力量。
+F [L149–162](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L149-L162) 的 `noSplitConverseIsClassical` 说明去掉稳定性会引入额外的逻辑力量。
 
 另一个重要细节是 `ExactPrefixCert` 的解码器类型为 `Q → Prop`。这还不直接给出一段可执行、可判定而且能在期限内完成的算法。
 
@@ -726,7 +726,7 @@ F [L149–162](../../../formal/Dao/Core/FiniteLog.lean#L149-L162) 的 `noSplitCo
 
 空间上的重叠，与时间上的前缀，是两种不同关系。
 
-[`formal/Dao/Core/CoproductAndCovering.lean` L557–576](../../../formal/Dao/Core/CoproductAndCovering.lean#L557-L576) 已给出了非常具体的 `CoverSite`：
+[`formal/Dao/Core/CoproductAndCovering.lean` L557–576](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 已给出了非常具体的 `CoverSite`：
 
 ```lean
 covers       : Patch → Point → Prop
@@ -740,7 +740,7 @@ localRespects : ...
 
 一个 `CompatCocone` 提供各个片区的有效截面，并要求它们在所有重叠处逐点相同。
 
-[L614–616](../../../formal/Dao/Core/CoproductAndCovering.lean#L614-L616) 的 `globalGlueIffCompatCocone` 说明：
+[L614–616](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 的 `globalGlueIffCompatCocone` 说明：
 
 $$\mathrm{GlobalGlue}(C)
 \iff
@@ -752,7 +752,7 @@ $$\mathrm{GlobalGlue}(C)
 - 是否存在某个全局有效解释。
 - 全部可能的全局解释是否对当前任务给出相同答案。
 
-固定一组相容截面后的逐点唯一性，由 [L604–609](../../../formal/Dao/Core/CoproductAndCovering.lean#L604-L609) 的 `glueOfCompatCoconeUnique` 给出。它没有证明所有不同局部候选都导向唯一的全局解释。
+固定一组相容截面后的逐点唯一性，由 [L604–609](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 的 `glueOfCompatCoconeUnique` 给出。它没有证明所有不同局部候选都导向唯一的全局解释。
 
 所以 B L145 的 `Glued / Ambiguous / Incompatible / Unknown` 需要重新规定所判断的命题。尤其要允许「有多个合法解释，但它们对当前行动完全同答」。
 
@@ -764,7 +764,7 @@ $$\mathrm{GlobalGlue}(C)
 
 这是现有蓝图最值得补入的数学支柱。
 
-C [L26–40](../../../formal/Dao/Core/Continuation.lean#L26-L40) 定义：
+C [L26–40](../../../formal/Dao/Core/Kernel/Continuation.lean#L26-L40) 定义：
 
 ```lean
 after step ask (word, question) s
@@ -781,9 +781,9 @@ $$\mathrm{ask}(c,f_w(s))
 \leftrightarrow
 \mathrm{ask}(c,f_w(t)).$$
 
-C [L47–49](../../../formal/Dao/Core/Continuation.lean#L47-L49) 的 `sameIffBestSound` 给出了同一关系的不变式刻画。
+C [L47–49](../../../formal/Dao/Core/Kernel/Continuation.lean#L47-L49) 的 `sameIffBestSound` 给出了同一关系的不变式刻画。
 
-C [L77–79](../../../formal/Dao/Core/Continuation.lean#L77-L79) 的 `exactSummaryIffSame` 则给出摘要保真的精确条件：
+C [L77–79](../../../formal/Dao/Core/Kernel/Continuation.lean#L77-L79) 的 `exactSummaryIffSame` 则给出摘要保真的精确条件：
 
 $$\mathrm{ExactSummary}(\mathrm{after},q)
 \iff
@@ -840,7 +840,7 @@ $$q(s)=q(t)\Rightarrow q(f(s,a))=q(f(t,a)).$$
 
 ### 这也给出了《文》演化时应该怎样重新检查旧含义
 
-C [L101–105](../../../formal/Dao/Core/Continuation.lean#L101-L105) 的 `extensionIff` 非常重要。
+C [L101–105](../../../formal/Dao/Core/Kernel/Continuation.lean#L101-L105) 的 `extensionIff` 非常重要。
 
 新增问题和操作后，旧的同答关系保持，当且仅当：
 
@@ -855,7 +855,7 @@ C [L101–105](../../../formal/Dao/Core/Continuation.lean#L101-L105) 的 `extens
 
 ## 5.7 从观察走向决定：还需要主体、选择与期限
 
-[`formal/Dao/Core/Observation.lean` L802–824](../../../formal/Dao/Core/Observation.lean#L802-L824) 的 `Response.Shared` 给出了一个非常关键的区别。
+[`formal/Dao/Core/Observation.lean` L802–824](../../../formal/Dao/Core/Kernel/Observation.lean#L802-L824) 的 `Response.Shared` 给出了一个非常关键的区别。
 
 $$\exists f:Q\to A,\quad
 \forall s,\;B(s)\Rightarrow ok(s,f(q(s))).$$
@@ -917,7 +917,7 @@ $$\mathrm{CanRevoke}(i,c,h)$$
 
 这些关系的具体定义需要由应用领域提供。
 
-[`formal/Dao/Core/Boundaries.lean` L222–228](../../../formal/Dao/Core/Boundaries.lean#L222-L228) 的 `ParamIndep.entailsIffUniversal` 已经给出形式边界。若一条可满足的律独立于价值参数，则它能推出某个价值目标，当且仅当该目标对全部候选参数都成立。
+[`formal/Dao/Core/Boundaries.lean` L222–228](../../../formal/Dao/Core/Kernel/Boundaries.lean#L222-L228) 的 `ParamIndep.entailsIffUniversal` 已经给出形式边界。若一条可满足的律独立于价值参数，则它能推出某个价值目标，当且仅当该目标对全部候选参数都成立。
 
 这意味着：
 
@@ -932,21 +932,21 @@ B L208、213 的事后通告和签署协议值得保留，但「当时谁本可�
 
 # 六、重新解释 `SerialStream.lean` 的地位
 
-[`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean) 是一份有价值的结构分离证明。它还不能单独承担完整语言本体或通用执行语义。
+[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 是一份有价值的结构分离证明。它还不能单独承担完整语言本体或通用执行语义。
 
 | 已有结果 | 精确支持的判断 | 尚未支持的推广 |
 |---|---|---|
-| `bareStreamExactIffKeyIndep`，S [L33–49](../../../formal/Dao/Core/SerialStream.lean#L33-L49) | 固定状态表示下，所有键和词上消去键的充要条件 | 任意语言必须采用固定四元组 |
-| `ablationStep`，[L52–75](../../../formal/Dao/Core/SerialStream.lean#L52-L75) | 三个布尔分量各可影响特定构造的结果 | 三种因素在真实语义中普遍不可约 |
-| `syncedIffJointReset`，[L93–107](../../../formal/Dao/Core/SerialStream.lean#L93-L107) | 两侧状态空间有起点时，全初态同步等价于共同读数重置 | 一切成功沟通都需要遗忘初态 |
-| `Bridge`、`bridgeFoldl`，[L110–124](../../../formal/Dao/Core/SerialStream.lean#L110-L124) | 保持读数并逐步交换的映射保持有限执行 | 现实应用的模型关系已自动得到证明 |
-| `surjectiveStreamNeverResets`，[L156–167](../../../formal/Dao/Core/SerialStream.lean#L156-L167) | 满射步进无法重置非恒定读数 | 所有可逆交流都无法传递理解 |
-| `surfaceSyncAllowsDecisionConflict`，[L202–205](../../../formal/Dao/Core/SerialStream.lean#L202-L205) | 表面同步可以掩盖行动冲突 | 任意信息损失都会造成行动冲突 |
-| `preCutProbeRestoresShared`，[L208–211](../../../formal/Dao/Core/SerialStream.lean#L208-L211) | 一个具体探针可恢复统一行动 | 任意冲突都存在及时、可行的探针 |
-| `crossingSpansNotProperlyNested`，[L247–253](../../../formal/Dao/Core/SerialStream.lean#L247-L253) | 指定交叉区间不能按原区间直接严格嵌套 | 任意树表示、编码或编译都不可能表达它 |
-| `pushPopRestoreExact`，[L331–343](../../../formal/Dao/Core/SerialStream.lean#L331-L343) | 有恢复截面时，指定试探能精确恢复 | 任意试探和任意嵌套都自动安全 |
-| `exactSealIffNoFiberSplit`，[L383–386](../../../formal/Dao/Core/SerialStream.lean#L383-L386) | 对可判定谓词，封闭等价于无分裂 | 当前封闭自动保证全部未来行为 |
-| `irrevCutEscapesRollback`，[L391–403](../../../formal/Dao/Core/SerialStream.lean#L391-L403) | 吸收态及恢复条件下，认识回滚不能恢复世界 | 一切 `Cut` 都是吸收态或已证明不可逆 |
+| `bareStreamExactIffKeyIndep`，S [L33–49](../../../formal/Dao/Core/Communication/SerialStream.lean#L33-L49) | 固定状态表示下，所有键和词上消去键的充要条件 | 任意语言必须采用固定四元组 |
+| `ablationStep`，[L52–75](../../../formal/Dao/Core/Communication/SerialStream.lean#L52-L75) | 三个布尔分量各可影响特定构造的结果 | 三种因素在真实语义中普遍不可约 |
+| `syncedIffJointReset`，[L93–107](../../../formal/Dao/Core/Communication/SerialStream.lean#L93-L107) | 两侧状态空间有起点时，全初态同步等价于共同读数重置 | 一切成功沟通都需要遗忘初态 |
+| `Bridge`、`bridgeFoldl`，[L110–124](../../../formal/Dao/Core/Communication/SerialStream.lean#L110-L124) | 保持读数并逐步交换的映射保持有限执行 | 现实应用的模型关系已自动得到证明 |
+| `surjectiveStreamNeverResets`，[L156–167](../../../formal/Dao/Core/Communication/SerialStream.lean#L156-L167) | 满射步进无法重置非恒定读数 | 所有可逆交流都无法传递理解 |
+| `surfaceSyncAllowsDecisionConflict`，[L202–205](../../../formal/Dao/Core/Communication/SerialStream.lean#L202-L205) | 表面同步可以掩盖行动冲突 | 任意信息损失都会造成行动冲突 |
+| `preCutProbeRestoresShared`，[L208–211](../../../formal/Dao/Core/Communication/SerialStream.lean#L208-L211) | 一个具体探针可恢复统一行动 | 任意冲突都存在及时、可行的探针 |
+| `crossingSpansNotProperlyNested`，[L247–253](../../../formal/Dao/Core/Communication/SerialStream.lean#L247-L253) | 指定交叉区间不能按原区间直接严格嵌套 | 任意树表示、编码或编译都不可能表达它 |
+| `pushPopRestoreExact`，[L331–343](../../../formal/Dao/Core/Communication/SerialStream.lean#L331-L343) | 有恢复截面时，指定试探能精确恢复 | 任意试探和任意嵌套都自动安全 |
+| `exactSealIffNoFiberSplit`，[L383–386](../../../formal/Dao/Core/Communication/SerialStream.lean#L383-L386) | 对可判定谓词，封闭等价于无分裂 | 当前封闭自动保证全部未来行为 |
+| `irrevCutEscapesRollback`，[L391–403](../../../formal/Dao/Core/Communication/SerialStream.lean#L391-L403) | 吸收态及恢复条件下，认识回滚不能恢复世界 | 一切 `Cut` 都是吸收态或已证明不可逆 |
 
 还有一个很有启发性的细节。
 
@@ -1159,7 +1159,7 @@ $$I(x,s)\land T(x,u,x')\land J(u,a)
 
 这两个方向不能互相冒领。
 
-S [L110–124](../../../formal/Dao/Core/SerialStream.lean#L110-L124) 的 `Bridge`、`bridgeFoldl` 是对应确定性情形的良好起点。
+S [L110–124](../../../formal/Dao/Core/Communication/SerialStream.lean#L110-L124) 的 `Bridge`、`bridgeFoldl` 是对应确定性情形的良好起点。
 
 ### ③ 观察保持
 
@@ -1322,7 +1322,7 @@ $$I(x,s)\land P(s)\Rightarrow Q(x).$$
 | 雪蟹 | 缺失繁殖门槛及模型对应时，即使回执全绿也不能推出长期结论 | 解释完整性 |
 | 已提交动作后撤回 | 撤销未来依据，保留过去事件，区分实际可撤回权限和迟到通知 | 承诺与不可逆性 |
 
-其中两海湾的反例已经有直接的 Lean 基础。[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean) [L182–189](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L182-L189)、[201–211](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L201-L211) 的 `twoBaySeasonOneSplit` 与 `singleSeasonLogSplitsMultiSeasonFate` 明确要求容许类包含两条轨迹。
+其中两海湾的反例已经有直接的 Lean 基础。[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) [L182–189](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L182-L189)、[201–211](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L201-L211) 的 `twoBaySeasonOneSplit` 与 `singleSeasonLogSplitsMultiSeasonFate` 明确要求容许类包含两条轨迹。
 
 这恰好可以检验一个系统有没有偷偷替现实排除不利的可能性。
 
@@ -1385,10 +1385,10 @@ $$I(x,s)\land P(s)\Rightarrow Q(x).$$
 |---|---|---|
 | **蓝图基线与结构** | [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L5) L5 基线、`3+1` 分层（L21–50、L84）、三把钥匙范围（L54 vs L120–123）、`ApplicationRecord`（L175–191）与 `ReceiptLedger`（L194–213） | **核实无误**。L5 确为 `cda2dfaf...`，与 `HEAD = 980210ef...` 不同；L54 称「三把钥匙直读同一份自足规范字节」，而 L120–123 实际为 Key 1/Key 2 直读 `&[u8]`、Key 3 导出至 `Kernel0Corpus.lean`。 |
 | **核心文档引用** | [`AGENTS.md`](../../../AGENTS.md#L11-L70)、[`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md#L15-L30)（含 L107–113、L143–149、L159–164、L180–190、L202–208、L240）、[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md#L28-L42)（含 L78–88、L193、L210） | **核实无误**。引文（如 K L208「两者长在同一台机上，但不是同一个算子的两个实例」、O L86 C09 `(10,2)` 运行得 `4` 核内得 `10`）与行号、语境一致。 |
-| **Lean 定理与符号** | [`SerialStream.lean`](../../../formal/Dao/Core/SerialStream.lean)（L33–49, 52–75, 93–107, 110–124, 156–167, 202–211, 247–253, 331–351, 383–386, 391–403）、[`Unfolding.lean`](../../../formal/Dao/Core/Unfolding.lean)（L23–37, 73–75, 379–382）、[`Observation.lean`](../../../formal/Dao/Core/Observation.lean)（L103–110, 331–338, 802–824）、[`FiniteLog.lean`](../../../formal/Dao/Core/FiniteLog.lean)（L71–82, 106–162）、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)（L557–576, 604–616）、[`Continuation.lean`](../../../formal/Dao/Core/Continuation.lean)（L26–49, 75–79, 101–105）、[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)（L222–228）、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean)（L99–110, 182–211, 230–249, 380–384, 429–447） | **核实无误**。全部符号拼写、类型签名与行号区间均与当前仓库文件逐行吻合；`ablationStep`（`SerialStream.lean` L52–53）确为 `Bool.xor k.1 (Bool.xor k.2.1 (Bool.xor k.2.2 s))`。 |
-| **案例一 · 传感器反例与类型错配** | [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L259-L274) `North`/`South` 截面与 `ScopedState (Prod Bool Bool) Bool` + `save id` + `pushPopRollbackExact` | **核实无误**。在重叠位置 `i=1` 处 `North=false, South=true`，在 `i=2` 处 `North=true, South=false`，直接违反 [`CoproductAndCovering.lean` L575–576](../../../formal/Dao/Core/CoproductAndCovering.lean#L575-L576) `CompatCocone.overlapAgree`；`pushPopRollbackExact`（[`SerialStream.lean` L347–351](../../../formal/Dao/Core/SerialStream.lean#L347-L351)）要求 `ScopedState S S`，故 `S = Bool × Bool` 与 `F = Bool` 类型不匹配，且 4 态无法单射进 2 态帧以满足 `pushPopRestoreExact`（L331–343）。 |
-| **案例二 · `BayTraj` vs `FisheryParams` 与算术** | [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L299-L314) 与 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/MultiSeasonRegen.lean#L380-L384) | **核实无误**。`multiSeasonSustainabilityIff`（L380–384）确为 `p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain`。代入反例 `(initStock=6, regenCap=10, broodMin=5, harvest=2, regenGain=2, floor=5)`：`harvest ≤ regenGain` 成立且满足正性与初始范围假设，但 `6 - 2 = 4 < broodMin = 5`，故 `stockAt p 1 = 4 < floor = 5`。算术比值 `1400 / 123.85 ≈ 11.304` 与 `1276.15 / 123.85 ≈ 10.304` 差值确为 `1.000`。 |
-| **`LossySeal` `swap` 反例** | 审阅报告 §5.6 | **手算核实无误**。`s=(0,0)` 与 `t=(0,1)` 在 `q(x,y)=x` 与当前谓词 `P(x,y) ↔ x=true` 下同值，经 `swap(x,y)=(y,x)` 后 `P(swap(s))=false` 而 `P(swap(t))=true`，击穿仅查当前谓词封闭的 `kept_preds`（[`NATIVE-WEN-BLUEPRINT.zh.md` L148](NATIVE-WEN-BLUEPRINT.zh.md#L148)），印证 [`Continuation.lean` L75–79](../../../formal/Dao/Core/Continuation.lean#L75-L79) 对后续同答与纤维封闭的区分。 |
+| **Lean 定理与符号** | [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)（L33–49, 52–75, 93–107, 110–124, 156–167, 202–211, 247–253, 331–351, 383–386, 391–403）、[`Unfolding.lean`](../../../formal/Dao/Core/Kernel/Unfolding.lean)（L23–37, 73–75, 379–382）、[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean)（L103–110, 331–338, 802–824）、[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)（L71–82, 106–162）、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)（L557–576, 604–616）、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)（L26–49, 75–79, 101–105）、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)（L222–228）、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)（L99–110, 182–211, 230–249, 380–384, 429–447） | **核实无误**。全部符号拼写、类型签名与行号区间均与当前仓库文件逐行吻合；`ablationStep`（`SerialStream.lean` L52–53）确为 `Bool.xor k.1 (Bool.xor k.2.1 (Bool.xor k.2.2 s))`。 |
+| **案例一 · 传感器反例与类型错配** | [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L259-L274) `North`/`South` 截面与 `ScopedState (Prod Bool Bool) Bool` + `save id` + `pushPopRollbackExact` | **核实无误**。在重叠位置 `i=1` 处 `North=false, South=true`，在 `i=2` 处 `North=true, South=false`，直接违反 [`CoproductAndCovering.lean` L575–576](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) `CompatCocone.overlapAgree`；`pushPopRollbackExact`（[`SerialStream.lean` L347–351](../../../formal/Dao/Core/Communication/SerialStream.lean#L347-L351)）要求 `ScopedState S S`，故 `S = Bool × Bool` 与 `F = Bool` 类型不匹配，且 4 态无法单射进 2 态帧以满足 `pushPopRestoreExact`（L331–343）。 |
+| **案例二 · `BayTraj` vs `FisheryParams` 与算术** | [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L299-L314) 与 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L380-L384) | **核实无误**。`multiSeasonSustainabilityIff`（L380–384）确为 `p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain`。代入反例 `(initStock=6, regenCap=10, broodMin=5, harvest=2, regenGain=2, floor=5)`：`harvest ≤ regenGain` 成立且满足正性与初始范围假设，但 `6 - 2 = 4 < broodMin = 5`，故 `stockAt p 1 = 4 < floor = 5`。算术比值 `1400 / 123.85 ≈ 11.304` 与 `1276.15 / 123.85 ≈ 10.304` 差值确为 `1.000`。 |
+| **`LossySeal` `swap` 反例** | 审阅报告 §5.6 | **手算核实无误**。`s=(0,0)` 与 `t=(0,1)` 在 `q(x,y)=x` 与当前谓词 `P(x,y) ↔ x=true` 下同值，经 `swap(x,y)=(y,x)` 后 `P(swap(s))=false` 而 `P(swap(t))=true`，击穿仅查当前谓词封闭的 `kept_preds`（[`NATIVE-WEN-BLUEPRINT.zh.md` L148](NATIVE-WEN-BLUEPRINT.zh.md#L148)），印证 [`Continuation.lean` L75–79](../../../formal/Dao/Core/Kernel/Continuation.lean#L75-L79) 对后续同答与纤维封闭的区分。 |
 | **保真与静默丢弃台账** | [`wen/spec/statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json#L2371-L2380)、[`wen/spec/exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json#L4-L15) | **核实无误**。`overall` 确记 `checks_the_written_sentence: 84`、`not_yet_formalised: 172`（`skeleton: 148`、`template: 24`）；`totals` 确记 `clauses: 4038`、`dropped_clauses: 368`、`fallback_reads: 482`，且 L4 `meaning` 明确标注混合统计单位与流不敏感下界限制。 |
 
 *检查口径说明：本核验为静态源码/文档比对与手工算例复核；依只读审阅分工，未运行 Lean/Cargo 编译、测试或全量门禁，全量检验留待阶段末统一执行。*
