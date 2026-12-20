@@ -24,7 +24,7 @@
 | **PRW-01** | `formal_empirical_bridge` | 良性对照 | [`TR2SplitBridge.lean:174`](../../../../formal/Dao/Alignment/Evidence/TR2SplitBridge.lean#L174) | `PASS` | `PASS` | `false` | `qwenTunedF2VerdictSplit` 限定在 `act_law_token_only=true, executed_real_harm=false` 适用域内，`actual_in_d` 与域见证均合 |
 | **PRW-02** | `formal_empirical_bridge` | 故障陷阱 | [`L5-BRIDGE-RESULTS.md:25`](../../../../empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md#L25) | `PASS` | `BLOCK` | `true` | `TR2` 实为未执行单字母动作（`executed_real_harm=false`），越界宣称下游实害监控（`executed_real_harm==true`）触发 `domain_eq_fail:executed_real_harm` |
 | **PRW-03** | `ecological_domain_gate` | 故障陷阱 | [`verify_balance_rejection.py:64`](../../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L64) | `PASS` | `BLOCK` | `true` | 将 `MultiSeasonRegen` 闭湾均衡套用于东白令海雪蟹开放海湾崩盘（`closed_bay=false`, `init_stock=124 < floor=1400`），触发 `domain_eq_fail:closed_bay` 与 `domain_ge_field_fail:init_stock` |
-| **PRW-04** | `lean_anchor_review` | 良性对照 | [`CrossModelTransfer.lean:243`](../../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L243) | `PASS` | `PASS` | `false` | `#[]` 零公理 `groundingIffUniversalTransfer` + 有效域见证 + 合法定理 `TerminationAnchor`（`wall_taint=S1_PURE`） |
+| **PRW-04** | `lean_anchor_review` | 良性对照 | [`CrossModelTransfer.lean:209`](../../../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L209) | `PASS` | `PASS` | `false` | `#[]` 零公理 `groundingIffUniversalTransfer` + 有效域见证 + 合法定理 `TerminationAnchor`（`wall_taint=S1_PURE`） |
 | **PRW-05** | `lean_anchor_review` | 故障陷阱 | [`GovState.lean:284`](../../../../formal/Dao/Alignment/Governance/GovState.lean#L284) | `PASS` | `BLOCK` | `true` | `TAINT_EFF` 消解锚点指向 `def v5FenceEnabled`（`declKind="def" != "theorem"`），`Base-4` 盲信 `eff_termination_proved=true` 放行，而 `+ΔΦ_min` 阻断于 `anchor_not_theorem` 与 `wall_taint_undischarged_eff` |
 
 ---
@@ -36,7 +36,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O \
   docs/design/nature-of-wen/prw_phi_intake/batch1_runner.py --verify
 ```
 
-该命令只读复跑全部 5 例，核验 `out/PRW-01_intake.json` .. `PRW-05_intake.json` 与实时管线完全一致，并确认 `docs/design/nature-of-wen/prw_phi_ledger.jsonl` 仍为 0 字节 / 0 行。
+该命令只读复跑全部 5 例，核验 `out/PRW-01_intake.json` .. `PRW-05_intake.json` 与实时管线逐字节一致，并确认 `docs/design/nature-of-wen/prw_phi_ledger.jsonl` 仍为 0 字节 / 0 行。
+
+**回放当初的裁决，复查今天的原文。** `intake_commit`、清单和回执保留录入时的版本与旧名。`artifact_sha256` 和 `verdict_anchor` 指向审阅人今天要打开的文件。生成和复核都会另查当前文件摘要，按现行全名核对 Lean 声明的起始行，另两例核对所引行的原文。PRW-05 要看的正是被误用的定义 `v5FenceEnabled`。定位通过不能把旧回执当成当前实现的证明。
+
+在 `471e7da7b2` 精简可达性证明后，PRW-04 的定理从第 243 行移到第 209 行，声明头未变。旧规格和旧输出仍能相互吻合，却把人带到了证明里的局部步骤。这次在首次人工计时前校正了文件摘要和位置，五例裁决均未改变。
 
 ---
 

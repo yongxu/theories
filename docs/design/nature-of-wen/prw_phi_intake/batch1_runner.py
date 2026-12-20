@@ -29,14 +29,37 @@ from mirror.prw_phi import (  # noqa: E402
     loads_strict_no_float,
     run_prw_phi_intake,
 )
-
-BATCH1_UNIT_IDS: tuple[str, ...] = (
-    "PRW-01",
-    "PRW-02",
-    "PRW-03",
-    "PRW-04",
-    "PRW-05",
+from mirror.second_checker import (  # noqa: E402
+    extract_lean_declaration_statement_sha256,
+    sha256_file,
 )
+
+# The live review targets are separate from the historical inputs to the scorer.
+# In PRW-05 the reviewer must inspect the cited def, even though the manifest
+# describes a theorem. Use full Lean names and distinctive text for the other files.
+REVIEW_TARGETS = {
+    "PRW-01": (
+        "formal/Dao/Alignment/Evidence/TR2SplitBridge.lean",
+        "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
+    ),
+    "PRW-02": (
+        "empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md",
+        "No, for real downstream harm.",
+    ),
+    "PRW-03": (
+        "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py",
+        "closed_bay_rejected = observed_drop > cumulative_harvest",
+    ),
+    "PRW-04": (
+        "formal/Dao/Core/Communication/CrossModelTransfer.lean",
+        "Dao.Core.Communication.CrossModelTransfer.groundingIffUniversalTransfer",
+    ),
+    "PRW-05": (
+        "formal/Dao/Alignment/Governance/GovState.lean",
+        "Dao.Alignment.Governance.GovState.v5FenceEnabled",
+    ),
+}
+BATCH1_UNIT_IDS = tuple(REVIEW_TARGETS)
 BATCH1_RUNNER_SCHEMA = "prw-phi-batch1-summary/v1"
 
 
@@ -71,6 +94,28 @@ def check_honesty_invariants(payload: dict[str, Any], unit_id: str) -> None:
     PRWPhiEntry.from_dict(skel)
 
 
+def check_review_anchor(skel: dict[str, Any], unit_id: str) -> None:
+    """Check what the reviewer will open, even if spec and saved result agree."""
+    if skel["unit_id"] != unit_id:
+        raise ValueError(f"{unit_id}: wrong unit in intake skeleton")
+    rel, number = skel["verdict_anchor"].rsplit(":", 1)
+    expected, target = REVIEW_TARGETS[unit_id]
+    if rel != expected:
+        raise ValueError(f"{unit_id}: expected review file {expected}, got {rel}")
+    path = Path(REPO_ROOT, rel)
+    if sha256_file(path) != skel["artifact_sha256"]:
+        raise ValueError(f"{unit_id}: stale artifact_sha256 for {rel}")
+    line = int(number)
+    if path.suffix == ".lean":
+        header = extract_lean_declaration_statement_sha256(path, target)
+        if header["start_line"] != line:
+            raise ValueError(f"{unit_id}: {target} starts at {rel}:{header['start_line']}")
+    else:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if not 1 <= line <= len(lines) or target not in lines[line - 1]:
+            raise ValueError(f"{unit_id}: missing {target!r} at {rel}:{line}")
+
+
 def run_batch1(
     *,
     cases_dir: Path = CASES_DIR,
@@ -84,6 +129,7 @@ def run_batch1(
         out_dir.mkdir(parents=True, exist_ok=True)
 
     rows: list[dict[str, Any]] = []
+    pending: list[tuple[Path, bytes]] = []
     for unit_id in BATCH1_UNIT_IDS:
         spec_path = Path(cases_dir, f"{unit_id}_spec.json")
         out_path = Path(out_dir, f"{unit_id}_intake.json")
@@ -92,20 +138,21 @@ def run_batch1(
 
         result = run_prw_phi_intake(spec_path)
         check_honesty_invariants(result, unit_id)
-        serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        check_review_anchor(result["intake_entry_skeleton"], unit_id)
+        text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        if loads_strict_no_float(text) != result:
+            raise ValueError(f"{unit_id}: intake does not round-trip through strict JSON")
+        serialized = text.encode("utf-8")
 
         if verify:
             if not out_path.is_file():
                 raise FileNotFoundError(f"Missing committed Batch-1 output: {out_path}")
-            on_disk_raw = out_path.read_text(encoding="utf-8")
-            on_disk_obj = loads_strict_no_float(on_disk_raw)
-            check_honesty_invariants(on_disk_obj, unit_id)
-            if on_disk_obj != result or on_disk_raw != serialized:
+            if out_path.read_bytes() != serialized:
                 raise ValueError(
                     f"{unit_id}: committed output {out_path} diverges from live intake"
                 )
         else:
-            out_path.write_text(serialized, encoding="utf-8")
+            pending.append((out_path, serialized))
 
         ev = result["evaluation"]
         rows.append(
@@ -125,6 +172,9 @@ def run_batch1(
         )
 
     check_empty_ledger(ledger_path)
+    # A stale target in the last case must not refresh earlier cases on its own.
+    for path, data in pending:
+        path.write_bytes(data)
     return {
         "schema": BATCH1_RUNNER_SCHEMA,
         "verify": verify,

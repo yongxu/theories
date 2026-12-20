@@ -10,7 +10,10 @@ from __future__ import annotations
 import ast
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
 
 from mirror.prw_phi import (
@@ -183,6 +186,51 @@ class PRWPhiIntakeKitTests(unittest.TestCase):
         self.assertEqual(summary["ledger_lines"], 0)
         self.assertEqual(runner.main(["--verify"]), 0)
         self.assertEqual(DEFAULT_PRW_PHI_LEDGER.read_bytes(), b"")
+
+    def test_matching_spec_and_output_cannot_hide_a_stale_source(self) -> None:
+        runner = _load_batch1_runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = shutil.copytree(CASES_DIR, Path(tmp, "cases"))
+            out = shutil.copytree(OUT_DIR, Path(tmp, "out"))
+            source = Path(cases, "PRW-04_spec.json")
+            saved = Path(out, "PRW-04_intake.json")
+            original = loads_strict_no_float(source.read_text(encoding="utf-8"))
+            path, line = original["verdict_anchor"].rsplit(":", 1)
+            # The runner itself names the theorem. Reading that mention proves nothing.
+            target = runner.REVIEW_TARGETS["PRW-04"][1]
+            lines = RUNNER_PATH.read_text(encoding="utf-8").splitlines()
+            mention = next(i for i, s in enumerate(lines, 1) if target in s)
+            wrong_file = {
+                "verdict_anchor": f"{RUNNER_PATH.relative_to(REPO_ROOT)}:{mention}",
+                "artifact_sha256": hashlib.sha256(RUNNER_PATH.read_bytes()).hexdigest(),
+            }
+            for change, error in (
+                ({"artifact_sha256": "0" * 64}, "stale artifact_sha256"),
+                ({"verdict_anchor": f"{path}:{int(line) + 1}"}, "starts at"),
+                (wrong_file, "expected review file"),
+            ):
+                with self.subTest(error=error):
+                    data = {**original, **change}
+                    source.write_text(json.dumps(data), encoding="utf-8")
+                    result = run_prw_phi_intake(source)
+                    text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+                    saved.write_text(text, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        runner.run_batch1(cases_dir=cases, out_dir=out, verify=True)
+                    fresh = Path(tmp, "fresh")
+                    with self.assertRaisesRegex(ValueError, error):
+                        runner.run_batch1(cases_dir=cases, out_dir=fresh)
+                    self.assertEqual(list(fresh.glob("*.json")), [])
+
+    def test_verify_compares_bytes_before_newline_normalization(self) -> None:
+        runner = _load_batch1_runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "out")
+            runner.run_batch1(out_dir=out)
+            saved = Path(out, "PRW-01_intake.json")
+            saved.write_bytes(saved.read_bytes().replace(b"\n", b"\r\n"))
+            with self.assertRaisesRegex(ValueError, "diverges from live intake"):
+                runner.run_batch1(out_dir=out, verify=True)
 
 
 if __name__ == "__main__":
