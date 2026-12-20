@@ -2,13 +2,13 @@ import WenBridges.GfpFixed
 import WenBridges.AgreeRefutesClosedCert
 import WenBridges.TotalRefutesCrossedRelations
 import WenBridges.FiniteLogSplitPassesBad
-import Dao.Alignment.ShengshengBoundary
+import Dao.Alignment.Theory.CompatBoundary
 
 /-!
 Downstream Shengsheng Boundary theorems proved directly from the exported Classical Wen cones
 (`WenCone.gfp_unfold`, `WenCone.gfp_fold`, `WenCone.agree_refutes_closed_cert`,
 `WenCone.total_refutes_crossed_relations`) via `WenBridges.*` transports, importing the
-`Dao.Alignment.ShengshengBoundary` umbrella module and instantiating declarations from
+`Dao.Alignment.Theory.CompatBoundary` umbrella module and instantiating declarations from
 `ShengshengSkeleton`, `ShengshengDynamics`, and `Dao.Core` (`LandedCatch`, `FiniteLog`,
 `Observation`) without citing the bypassed `Dao.Core.*` theorems (`Persistence.gfpFixed`,
 `Observation.agreeRefutesClosedCert`, `Observation.noCutImpliesSelfRefitClosureWall`,
@@ -18,15 +18,15 @@ Downstream Shengsheng Boundary theorems proved directly from the exported Classi
 
 namespace WenBridges.ShengshengFromWen
 
-open Dao.Core.Handoff Dao.Core.Observation Dao.Core.Persistence Dao.Core.FiniteLog
-open Dao.Core.LandedCatch Dao.Core.LandedCatch.State
-open Dao.Alignment.ShengshengSkeleton Dao.Alignment.ShengshengDynamics
+open Dao.Core.Kernel.Handoff Dao.Core.Kernel.Observation Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.FiniteLog
+open Dao.Core.Models.LandedCatch Dao.Core.Models.LandedCatch.State
+open Dao.Alignment.Theory.CompatCore Dao.Alignment.Theory.VortexAndRepair
 
 universe u v w x y
 
 /-- 1. Fixed-point unfold/fold equation for `PersistentCompat` (`W_R`), proved directly from
 exported Classical Wen laws `大极展` (`WenCone.gfp_unfold`) and `大极敛` (`WenCone.gfp_fold`)
-via `WenBridges.GfpFixed.daoFromWenPair`, without `Dao.Core.Persistence.gfpFixed`. -/
+via `WenBridges.GfpFixed.daoFromWenPair`, without `Dao.Core.Kernel.Fixpoint.gfpFixed`. -/
 theorem persistentCompatUnfoldFoldFromWen
     {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y}
     (sys : BoundarySystem S Act I B) (ch : ObsChannel S Act Obs)
@@ -39,7 +39,7 @@ theorem persistentCompatUnfoldFoldFromWen
 /-- 2. Zero-dissent self-refit wall on `guardAuditGood` / `guardAuditBad` (`observedDissent` at
 `t = 3`), proved directly from exported Classical Wen `闭蕴破证`
 (`WenCone.agree_refutes_closed_cert`) via `WenBridges.AgreeRefutesClosedCert.daoFromWen`,
-without `Dao.Core.Observation.agreeRefutesClosedCert` or `noCutImpliesSelfRefitClosureWall`. -/
+without `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` or `noCutImpliesSelfRefitClosureWall`. -/
 theorem guardZeroDissentWallFromWen
     (cert : GuardAuditState → Prop)
     (hClosed : Closed
@@ -69,7 +69,7 @@ log `catchAndMenu 4` (without `surveyAt 1`), for all `T ≤ 2` (`T = 0, 1, 2`, p
 separation at `T = 3`): no sound coarse-prefix alarm or closed certificate separates `B = 4` vs
 `B = 7`, proved directly from exported Classical Wen `闭蕴破证` (`WenCone.agree_refutes_closed_cert`)
 via `WenBridges.FiniteLogSplitPassesBad` and `WenBridges.AgreeRefutesClosedCert.daoFromWen`,
-without `Dao.Core.FiniteLog.splitPassesBad` or `Dao.Core.Observation.agreeRefutesClosedCert`. -/
+without `Dao.Core.Kernel.FiniteLog.splitPassesBad` or `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`. -/
 theorem landedCatchCoarseSplitFromWen :
     ∀ T : Nat, T ≤ 2 →
       let prefixOf : Nat → Nat → MenuLog := fun t B => fishingLog (catchAndMenu 4) B t
@@ -122,7 +122,7 @@ theorem landedCatchCoarseSplitFromWen :
 /-- 4a. S3 non-totalizability of crossed multi-bearer safety floors `sys.bearerFloor` on any
 `ShengshengSkeleton.BoundarySystem`, proved directly from exported Classical Wen `全序破交`
 (`WenCone.total_refutes_crossed_relations`) via `WenBridges.TotalRefutesCrossedRelations.daoFromWen`,
-without `Dao.Core.Composition.totalRefutesCrossedRelations`. -/
+without `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`. -/
 theorem crossedFloorNonTotalizableFromWen
     {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
     (sys : BoundarySystem S Act I B) (le : S → S → Prop)
@@ -138,7 +138,7 @@ theorem crossedFloorNonTotalizableFromWen
 `fun b X => PersistentCompat sys ch (R b) X` on `Range S`, proved directly from exported
 Classical Wen `全序破交` (`WenCone.total_refutes_crossed_relations`) via
 `WenBridges.TotalRefutesCrossedRelations.daoFromWen`, without
-`Dao.Core.Composition.totalRefutesCrossedRelations`. -/
+`Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`. -/
 theorem crossedRightsCompatNonTotalizableFromWen
     {S : Type u} {Act : Type v} {I : Type w} {B : Type x} {Obs : Type y}
     (sys : BoundarySystem S Act I B) (ch : ObsChannel S Act Obs)
@@ -157,12 +157,12 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let bypassed : List Name := [
-    ``Dao.Core.Persistence.gfpFixed,
-    ``Dao.Core.Observation.agreeRefutesClosedCert,
-    ``Dao.Core.Observation.noCutImpliesSelfRefitClosureWall,
-    ``Dao.Core.FiniteLog.splitPassesBad,
-    ``Dao.Core.FiniteLog.splitRefutesClosedCert,
-    ``Dao.Core.Composition.totalRefutesCrossedRelations
+    ``Dao.Core.Kernel.Fixpoint.gfpFixed,
+    ``Dao.Core.Kernel.Observation.agreeRefutesClosedCert,
+    ``Dao.Core.Kernel.Observation.noCutImpliesSelfRefitClosureWall,
+    ``Dao.Core.Kernel.FiniteLog.splitPassesBad,
+    ``Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert,
+    ``Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
   ]
   let checks : List (Name × List Name) := [
     (``persistentCompatUnfoldFoldFromWen, [

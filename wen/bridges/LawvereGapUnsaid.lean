@@ -1,14 +1,14 @@
 import WenBridges.Common
 
 /-!
-# Bridge: 展隙 `lawvere_gap_unsaid` ↔ `Dao.Core.Openness.gapUnsaid`
+# Bridge: 展隙 `lawvere_gap_unsaid` ↔ `Dao.Core.Kernel.Openness.gapUnsaid`
 
 Grade (b), entry-wise equivalent sentence (see `wen/bridges/README.md`).
 
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-OPEN` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into
 `WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.lawvere_gap_unsaid`.
-Dao side: `formal/Dao/Core/Openness.lean`.
+Dao side: `formal/Dao/Core/Kernel/Openness.lean`.
 
 Telescope (both sides, same order): `A B same f hMoves psi` (Dao: `A B same f moves ψ`). The Wen
 law writes out what Dao names: its premise is `∀ b, ¬ same b (f b)` (Dao `Moves same f`), its
@@ -53,11 +53,11 @@ theorem wenStatementIsExport : WenStatement.{u, v} :=
 namespace DaoEntry
 
 def moves (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B) : Prop :=
-  Dao.Core.Openness.Moves same f
+  Dao.Core.Kernel.Openness.Moves same f
 
 def conclusion (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B) (ψ : A → A → B) :
     Prop :=
-  ¬ Dao.Core.Openness.Says same ψ (Dao.Core.Openness.gap f ψ)
+  ¬ Dao.Core.Kernel.Openness.Says same ψ (Dao.Core.Kernel.Openness.gap f ψ)
 
 end DaoEntry
 
@@ -66,7 +66,7 @@ def DaoStatement.{w₁, w₂} : Prop :=
     DaoEntry.moves A B same f → ∀ (ψ : A → A → B), DaoEntry.conclusion A B same f ψ
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Openness.gapUnsaid
+  @Dao.Core.Kernel.Openness.gapUnsaid
 
 /-! ## 4. Entry-wise equivalence (uses neither theorem; checked by the guard below) -/
 
@@ -97,7 +97,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 theorem wenFromDao : WenStatement.{u, v} :=
   fun A B same f hMoves psi =>
     (conclusionIff A B same f psi).mpr
-      (Dao.Core.Openness.gapUnsaid ((hMovesIff A B same f).mp hMoves) psi)
+      (Dao.Core.Kernel.Openness.gapUnsaid ((hMovesIff A B same f).mp hMoves) psi)
 
 /-! ## 7. The entry correspondence, as data -/
 
@@ -110,8 +110,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.lawvere_gap_unsaid
-  daoThm := ``Dao.Core.Openness.gapUnsaid
-  daoFile := "formal/Dao/Core/Openness.lean"
+  daoThm := ``Dao.Core.Kernel.Openness.gapUnsaid
+  daoFile := "formal/Dao/Core/Kernel/Openness.lean"
   -- the cone has no `And`; the conclusion is one leaf
   wenAnd := ``And
   wenAndIntro := ``And.intro

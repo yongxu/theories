@@ -1,10 +1,10 @@
 import WenBridges.Export.NativeCorpus
-import Dao.Core.Observation
-import Dao.Core.Persistence
-import Dao.Core.JointKernel
-import Dao.Core.Openness
-import Dao.Core.Composition
-import Dao.Core.ScaleUnit
+import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.JointKernel
+import Dao.Core.Kernel.Openness
+import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Structure.HorizonAtlas
 import Lean
 
 /-!
@@ -83,12 +83,12 @@ theorem existsBridge {α : Sort u} {E : (α → Prop) → Prop} (hE : ∀ p, E p
   iffTrans (hE p) (existsCongr h)
 
 /-- The Knaster–Tarski `Gfp` of a cone (`∃ K, PostFixed F K ∧ K x`, written with the cone's own
-`Exists` and `And`) is `Dao.Core.Persistence.Gfp`. The cone's `PostFixed` is unfolded by the caller
-(its body is `Dao.Core.Persistence.PostFixed`'s, `∀ x, K x → F K x`). -/
+`Exists` and `And`) is `Dao.Core.Kernel.Fixpoint.Gfp`. The cone's `PostFixed` is unfolded by the caller
+(its body is `Dao.Core.Kernel.Fixpoint.PostFixed`'s, `∀ x, K x → F K x`). -/
 theorem gfpBridge {S : Type u} (F : (S → Prop) → S → Prop) {A : Prop → Prop → Prop}
     {E : ((S → Prop) → Prop) → Prop} (hA : ∀ a b, A a b ↔ (a ∧ b)) (hE : ∀ p, E p ↔ ∃ K, p K)
     (x : S) :
-    E (fun K => A (∀ y, K y → F K y) (K x)) ↔ Dao.Core.Persistence.Gfp F x :=
+    E (fun K => A (∀ y, K y → F K y) (K x)) ↔ Dao.Core.Kernel.Fixpoint.Gfp F x :=
   existsBridge hE (fun K => hA (∀ y, K y → F K y) (K x))
 
 /-- Pointwise inclusion both ways between a cone's `Gfp` and Dao's, as the monotonicity premise
@@ -116,14 +116,14 @@ theorem andIff (a b : Prop) : WenCone.agree_refutes_closed_cert.DaoliKernelV2Exp
    fun h => And.rec (motive := fun _ => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b)
       (fun x y => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.intro a b x y) h⟩
 
-/-- Wen 框 `Box` is `Dao.Core.Observation.Box`. -/
+/-- Wen 框 `Box` is `Dao.Core.Kernel.Observation.Box`. -/
 theorem boxIff {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) :
-    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Observation.Box R P x :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Kernel.Observation.Box R P x :=
   ⟨fun h y hxy => h y hxy, fun h y hxy => h y hxy⟩
 
-/-- Wen 闭 `Closed` is `Dao.Core.Observation.Closed`. -/
+/-- Wen 闭 `Closed` is `Dao.Core.Kernel.Observation.Closed`. -/
 theorem closedIff {S : Type u} (R : S → S → Prop) (P : S → Prop) :
-    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Observation.Closed R P :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Kernel.Observation.Closed R P :=
   ⟨fun h x hx => (boxIff R P x).mp (h x hx), fun h x hx => (boxIff R P x).mpr (h x hx)⟩
 
 /-- Congruence form of `notIff`. -/
@@ -140,8 +140,8 @@ def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False, ``False, ``falseIff),
   (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not, ``Not, ``notIff),
   (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And, ``And, ``andIff),
-  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box, ``Dao.Core.Observation.Box, ``boxIff),
-  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed, ``Dao.Core.Observation.Closed, ``closedIff)]
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box, ``Dao.Core.Kernel.Observation.Box, ``boxIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed, ``Dao.Core.Kernel.Observation.Closed, ``closedIff)]
 
 /-- Congruence helpers used by the entry-wise equivalences (also axiom-checked). -/
 def helpers : List Lean.Name := [``notBridge, ``andBridge]
@@ -192,9 +192,9 @@ theorem existsIff {α : Sort u} (p : α → Prop) :
    fun h => Exists.rec (motive := fun _ => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists α p)
       (fun x hx => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
 
-/-- Wen 展隙算 `diag_gap` is `Dao.Core.Openness.gap` (the same body, `f (ψ x x)`). -/
+/-- Wen 展隙算 `diag_gap` is `Dao.Core.Kernel.Openness.gap` (the same body, `f (ψ x x)`). -/
 theorem diagGapEq {A : Type u} {B : Type v} (f : B → B) (ψ : A → A → B) (x : A) :
-    WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap A B f ψ x = Dao.Core.Openness.gap f ψ x :=
+    WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap A B f ψ x = Dao.Core.Kernel.Openness.gap f ψ x :=
   Eq.refl (f (ψ x x))
 
 /-- Rewriting the right argument of a relation along an equation (`Eq.rec`, no `propext`). -/
@@ -206,7 +206,7 @@ def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.False, ``False, ``falseIff),
   (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Not, ``Not, ``notIff),
   (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
-  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap, ``Dao.Core.Openness.gap, ``diagGapEq)]
+  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap, ``Dao.Core.Kernel.Openness.gap, ``diagGapEq)]
 
 end LawvereGap
 
@@ -227,21 +227,21 @@ theorem existsIff {α : Sort u} (p : α → Prop) :
    fun h => Exists.rec (motive := fun _ => WenCone.gfp_unfold.DaoliKernelV2Export.Exists α p)
       (fun x hx => WenCone.gfp_unfold.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
 
-/-- Wen 单调算子 `MonotoneOp` is `Dao.Core.Persistence.MonotoneOp` (the same body). -/
+/-- Wen 单调算子 `MonotoneOp` is `Dao.Core.Kernel.Fixpoint.MonotoneOp` (the same body). -/
 theorem monoIff {S : Type u} (F : (S → Prop) → S → Prop) :
-    WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Persistence.MonotoneOp F :=
+    WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Kernel.Fixpoint.MonotoneOp F :=
   iffRefl (∀ P Q : S → Prop, (∀ x, P x → Q x) → ∀ x, F P x → F Q x)
 
-/-- Wen 大极 `Gfp` is `Dao.Core.Persistence.Gfp`. -/
+/-- Wen 大极 `Gfp` is `Dao.Core.Kernel.Fixpoint.Gfp`. -/
 theorem gfpIff {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
-    WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Persistence.Gfp F x :=
+    WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Kernel.Fixpoint.Gfp F x :=
   gfpBridge F andIff (existsIff (α := S → Prop)) x
 
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``WenCone.gfp_unfold.DaoliKernelV2Export.And, ``And, ``andIff),
   (``WenCone.gfp_unfold.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
-  (``WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Persistence.MonotoneOp, ``monoIff),
-  (``WenCone.gfp_unfold.DaoliKernelV2Export.Gfp, ``Dao.Core.Persistence.Gfp, ``gfpIff)]
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Kernel.Fixpoint.MonotoneOp, ``monoIff),
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.Gfp, ``Dao.Core.Kernel.Fixpoint.Gfp, ``gfpIff)]
 
 end GfpUnfold
 
@@ -261,18 +261,18 @@ theorem existsIff {α : Sort u} (p : α → Prop) :
       (fun x hx => WenCone.gfp_fold.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
 
 theorem monoIff {S : Type u} (F : (S → Prop) → S → Prop) :
-    WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Persistence.MonotoneOp F :=
+    WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Kernel.Fixpoint.MonotoneOp F :=
   iffRefl (∀ P Q : S → Prop, (∀ x, P x → Q x) → ∀ x, F P x → F Q x)
 
 theorem gfpIff {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
-    WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Persistence.Gfp F x :=
+    WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Kernel.Fixpoint.Gfp F x :=
   gfpBridge F andIff (existsIff (α := S → Prop)) x
 
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
   (``WenCone.gfp_fold.DaoliKernelV2Export.And, ``And, ``andIff),
   (``WenCone.gfp_fold.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
-  (``WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Persistence.MonotoneOp, ``monoIff),
-  (``WenCone.gfp_fold.DaoliKernelV2Export.Gfp, ``Dao.Core.Persistence.Gfp, ``gfpIff)]
+  (``WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Kernel.Fixpoint.MonotoneOp, ``monoIff),
+  (``WenCone.gfp_fold.DaoliKernelV2Export.Gfp, ``Dao.Core.Kernel.Fixpoint.Gfp, ``gfpIff)]
 
 end GfpFold
 
@@ -326,7 +326,7 @@ namespace PathReading
 
 universe w
 
-open Dao.Core.Unfolding
+open Dao.Core.Kernel.Unfolding
 
 structure Rules {S : Type u} (edge path : S → S → Prop) : Prop where
   nil : ∀ x, path x x
@@ -370,17 +370,17 @@ theorem reachIff {S : Type u} {A : Type v} {P : Process S A}
 /-- A step or a jump has a labelled witness: `some a` for a process step and `none` for
 equality of the readings. -/
 theorem jumpStep {S : Type u} {A : Type v} {O : Type w} (P : Process S A) (q : S → O) (x y : S) :
-    ((∃ a, P.step x a y) ∨ q x = q y) ↔ ∃ a, (Dao.Core.JointKernel.withJumps P q).step x a y :=
-  ⟨fun h => Or.rec (motive := fun _ => ∃ a, (Dao.Core.JointKernel.withJumps P q).step x a y)
+    ((∃ a, P.step x a y) ∨ q x = q y) ↔ ∃ a, (Dao.Core.Kernel.JointKernel.withJumps P q).step x a y :=
+  ⟨fun h => Or.rec (motive := fun _ => ∃ a, (Dao.Core.Kernel.JointKernel.withJumps P q).step x a y)
       (fun ⟨a, edge⟩ => ⟨some a, edge⟩) (fun same => ⟨none, same⟩) h,
    fun ⟨a, h⟩ => Option.rec
-      (motive := fun a => (Dao.Core.JointKernel.withJumps P q).step x a y →
+      (motive := fun a => (Dao.Core.Kernel.JointKernel.withJumps P q).step x a y →
         (∃ a, P.step x a y) ∨ q x = q y)
       Or.inr (fun a edge => Or.inl ⟨a, edge⟩) a h⟩
 
 theorem kernelIff {S : Type u} {A : Type v} {P : Process S A} {path : S → S → Prop}
     (reach : ∀ x y, path x y ↔ Reach P x y) {G H : S → Prop} (guard : ∀ x, G x ↔ H x)
-    (s : S) : (∀ t, path s t → G t) ↔ Dao.Core.Persistence.ViabilityKernel P H s :=
+    (s : S) : (∀ t, path s t → G t) ↔ Dao.Core.Kernel.Fixpoint.ViabilityKernel P H s :=
   ⟨fun h t p => (guard t).mp (h t ((reach s t).mpr p)),
    fun h t p => (guard t).mpr (h t ((reach s t).mp p))⟩
 
@@ -741,7 +741,7 @@ def checkTransport (n stmt avoid : Lean.Name) (uses : List Lean.Name) : MetaM Un
 /-- The vocabulary of the two bridged statements: every constant reachable from the types of the
 two theorems (through types and values), together with the constructors of every inductive type
 met on the way (and what they reach). A theorem in here is part of what the statements *mean*
-(for instance `eq_of_heq` inside the compiled match of `Dao.Core.ScaleUnit.HolonomyChain.holonomy`,
+(for instance `eq_of_heq` inside the compiled match of `Dao.Core.Structure.HorizonAtlas.HolonomyChain.holonomy`,
 which the type of `TwistHolonomy.mk` mentions), not a proof the bridge leans on. -/
 partial def vocabulary (env : Environment) (thms : List Lean.Name) : NameSet := Id.run do
   let mut seen : NameSet := {}

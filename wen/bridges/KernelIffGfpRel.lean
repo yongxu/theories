@@ -1,14 +1,14 @@
 import WenBridges.Common
-import Dao.Core.Persistence
+import Dao.Core.Kernel.Fixpoint
 
 /-!
-存核即极 and `Dao.Core.Persistence.kernelIffGfp`. The binary relation R is the step of a process
+存核即极 and `Dao.Core.Kernel.Fixpoint.kernelIffGfp`. The binary relation R is the step of a process
 with one action. Each direction uses the corresponding Dao implication.
 -/
 
 namespace WenBridges.KernelIffGfpRel
 
-open WenBridges Dao.Core.Persistence Dao.Core.Unfolding
+open WenBridges Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.Unfolding
 
 noncomputable section
 universe u v w
@@ -85,7 +85,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion S A P guard s
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Persistence.kernelIffGfp
+  @Dao.Core.Kernel.Fixpoint.kernelIffGfp
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -109,7 +109,7 @@ theorem conclusionGlue (S : Type u) (R : S → S → Prop) (G : S → Prop) (s :
 
 theorem wenFromDao : WenStatement.{u} :=
   fun S R G s => conclusionGlue S R G s
-    (@Dao.Core.Persistence.kernelIffGfp (σS S R G s) (σA S R G s) (σP S R G s) (σguard S R G s) (σs S R G s))
+    (@Dao.Core.Kernel.Fixpoint.kernelIffGfp (σS S R G s) (σA S R G s) (σP S R G s) (σguard S R G s) (σs S R G s))
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -119,9 +119,9 @@ def spec : Spec where
   wenUnit := "C2-PERSIST"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Persistence.lean"
+  daoFile := "formal/Dao/Core/Kernel/Fixpoint.lean"
   wenThm := ``WenCone.kernel_iff_gfp_rel.DaoliKernelV2Export.kernel_iff_gfp_rel
-  daoThm := ``Dao.Core.Persistence.kernelIffGfp
+  daoThm := ``Dao.Core.Kernel.Fixpoint.kernelIffGfp
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

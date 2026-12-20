@@ -64,4 +64,4 @@
 在本目录用有原历史的本地 Git、Python 3.14 和仓库指定的 Lean 串行执行。只看费用分组可运行 `python3 -B -O limits.py`。要核原判和证明，用 `bash check.sh`。要连 32 对全部从旧程序重做、逐字节比账，用 `bash check.sh --repeat` 即可。
 
 - [冻结约定](PLAN.zh.md) 为 `59dc64b424`。[订单](orders.py)和[独立判分](judge_orders.py)为 `4179eb4d63`。[逐段账](accounts.jsonl)和[原判](result.json)为 `b97f870590`。每行一个起点，`orders` 先按谁续做，`second` 和 `third` 引用同一行的 `legs`。已停者仍指向最后一段。原判 `groups` 的 L、R 表示谁续做，0、1 表示搭档继续、改接。每格均列个人得失。
-- [复算与导出](limits.py)把已有的 114 份完整账交给 [Lean](Expense.lean)。`g` 指提供方，`u、v` 指接新者继续、改接。费用沿用 [PC1 的定价边界](../../../paid-concepts/Price.lean)与[执行判据](../../../paid-concepts/CheckPrice.lean)，同一记录能否共同行动接到 [Response](../../../../../formal/Dao/Core/Observation.lean)。四张表各自核对上限和再加一格，证明对所有非负整数总额的充要条件。选入哪些账、双方谁负责哪部分以及浮点学习到整数账的转换由程序核对。
+- [复算与导出](limits.py)把已有的 114 份完整账交给 [Lean](Expense.lean)。`g` 指提供方，`u、v` 指接新者继续、改接。费用沿用 [PC1 的定价边界](../../../paid-concepts/Price.lean)与[执行判据](../../../paid-concepts/CheckPrice.lean)，同一记录能否共同行动接到 [Response](../../../../../formal/Dao/Core/Kernel/Observation.lean)。四张表各自核对上限和再加一格，证明对所有非负整数总额的充要条件。选入哪些账、双方谁负责哪部分以及浮点学习到整数账的转换由程序核对。

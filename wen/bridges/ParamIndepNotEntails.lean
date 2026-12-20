@@ -1,27 +1,27 @@
 import WenBridges.Common
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Boundaries
 
 /-!
-# Bridge & Bidirectional Transport: 独不推义 `param_indep_not_entails` ↔ `Dao.Core.Boundaries.ParamIndep.notEntails`
+# Bridge & Bidirectional Transport: 独不推义 `param_indep_not_entails` ↔ `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`
 
 1. **Registered grade-(c) instance (`param_indep_not_entails`)**:
    Bridges `WenCone.param_indep_not_entails.DaoliKernelV2Export.param_indep_not_entails` (`C2-FIREWALL`)
-   to `Dao.Core.Boundaries.ParamIndep.notEntails` (`formal/Dao/Core/Boundaries.lean`).
+   to `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` (`formal/Dao/Core/Kernel/Boundaries.lean`).
    - **Contraposition**: `ParamIndep.notEntails` takes `entails : ∀ d v, law d v → Target v` and
      concludes `¬ law d v`, whereas `param_indep_not_entails` takes `hHolds : law d v1` and
-     concludes `¬ (∀ x y, law x y → Target y)` (matching `Dao.Core.Boundaries.ParamIndep.cannotEntail`).
+     concludes `¬ (∀ x y, law x y → Target y)` (matching `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail`).
      We specialize `Dao`'s `law` carrier to `σlaw d' v' := law d' v' ∧ ∀ x y, law x y → Target y`:
      `indGlue` lifts `hInd` across the constant conjunct, `entailsGlue` unpacks the conjunct,
      `notEntails` refutes `σlaw d v1`, and `conclusionGlue` applies `hHolds` to derive
      `WNot (∀ x y, law x y → Target y)`.
    - **Second witness conjunct (honest scope)**: the Wen law's conclusion also carries a concrete
      `Bool` witness `(WParamIndep WBool WBool (fun _ _ => WTrue)) ∧ WNot (∀ _ b, WTrue → b = true)`
-     which has no counterpart in `Dao.Core.Boundaries.ParamIndep.notEntails`. `conclusionGlue`
+     which has no counterpart in `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`. `conclusionGlue`
      proves that witness constructively and honestly without fabricating any vacuous dependency on
      the `Dao` conclusion; `wenAnd := ``And` treats the Wen conclusion as one leaf `"·"` so the
      non-vacuity check verifies real use of `DaoEntry.conclusion` on the conclusion as a whole.
 2. **Reverse transport (`notEntailsFromWen : DaoStatement`)**:
-   Derives `Dao.Core.Boundaries.ParamIndep.notEntails` directly from the first conjunct of
+   Derives `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` directly from the first conjunct of
    `WenCone.param_indep_not_entails.DaoliKernelV2Export.param_indep_not_entails`, checked by
    `Guard.checkTransport` and `Guard.reach` with zero `Dao.*` theorems and `#[]` axioms.
 -/
@@ -29,7 +29,7 @@ import Dao.Core.Boundaries
 namespace WenBridges.ParamIndepNotEntails
 
 open WenBridges
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Boundaries
 
 noncomputable section
 universe u v w
@@ -112,7 +112,7 @@ def DaoStatement.{i, j} : Prop :=
         DaoEntry.conclusion D V law d v
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Boundaries.ParamIndep.notEntails
+  @Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
 
 /-! ### Substitutions and glue over the Wen telescope -/
 
@@ -177,7 +177,7 @@ theorem conclusionGlue (D : Type u) (V : Type v) (law : D → V → Prop) (hInd 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun D V law hInd Target v0 hFails d v1 hHolds =>
     conclusionGlue D V law hInd Target v0 hFails d v1 hHolds
-      (@Dao.Core.Boundaries.ParamIndep.notEntails
+      (@Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
         (σD D V law hInd Target v0 hFails d v1 hHolds)
         (σV D V law hInd Target v0 hFails d v1 hHolds)
         (σlaw D V law hInd Target v0 hFails d v1 hHolds)
@@ -189,7 +189,7 @@ theorem wenFromDao : WenStatement.{u, v} :=
         (σd D V law hInd Target v0 hFails d v1 hHolds)
         (σv D V law hInd Target v0 hFails d v1 hHolds))
 
-/-- Constructive reverse transport: `Dao.Core.Boundaries.ParamIndep.notEntails` derived directly
+/-- Constructive reverse transport: `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` derived directly
 from the first conjunct of `WenCone.param_indep_not_entails`, with zero `Dao.*` theorems and `#[]` axioms. -/
 theorem notEntailsFromWen : DaoStatement.{u, v} :=
   fun D V law ind Target entails v₀ fails d v =>
@@ -201,7 +201,7 @@ theorem notEntailsFromWen : DaoStatement.{u, v} :=
       falseIff.mp (hCannot entails)
 
 #eval WenBridges.Guard.checkTransport ``notEntailsFromWen ``DaoStatement
-  ``Dao.Core.Boundaries.ParamIndep.notEntails
+  ``Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
   [``WenCone.param_indep_not_entails.DaoliKernelV2Export.param_indep_not_entails]
 
 open Lean in
@@ -220,9 +220,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Boundaries.lean"
+  daoFile := "formal/Dao/Core/Kernel/Boundaries.lean"
   wenThm := ``WenCone.param_indep_not_entails.DaoliKernelV2Export.param_indep_not_entails
-  daoThm := ``Dao.Core.Boundaries.ParamIndep.notEntails
+  daoThm := ``Dao.Core.Kernel.Boundaries.ParamIndep.notEntails
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

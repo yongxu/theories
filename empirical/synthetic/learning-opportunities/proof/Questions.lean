@@ -1,4 +1,4 @@
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-! Which distinctions can the questions actually asked certify?
   A missing message contributes no equation. Model it as (none,none)
@@ -6,7 +6,7 @@ import Dao.Core.Observation
 set_option autoImplicit false
 
 namespace Asked
-open Dao.Core.Observation
+open Dao.Core.Kernel.Observation
 variable {X : Type}
 
 abbrev Item (X : Type) := Option X

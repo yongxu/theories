@@ -1,12 +1,12 @@
 import WenBridges.Common
 
 /-!
-# Bridge: 闭蕴破证 `agree_refutes_closed_cert` ↔ `Dao.Core.Observation.agreeRefutesClosedCert`
+# Bridge: 闭蕴破证 `agree_refutes_closed_cert` ↔ `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`
 
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-HORIZON` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), as exported by the native referee into
 `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`.
-Dao side: `formal/Dao/Core/Observation.lean`.
+Dao side: `formal/Dao/Core/Kernel/Observation.lean`.
 
 Telescope (both sides, same order): `U Agree PropU u1 u2 hAgree hYes hNo cert hClosed`;
 conclusion: three conjuncts (sound ⇒ ¬ cert u1; complete ⇒ cert u2; not both).
@@ -87,7 +87,7 @@ def hNo (U : Type u) (_Agree : U → U → Prop) (PropU : U → Prop) (_u1 u2 : 
 
 def hClosed (U : Type u) (Agree : U → U → Prop) (_PropU : U → Prop) (_u1 _u2 : U)
     (cert : U → Prop) : Prop :=
-  Dao.Core.Observation.Closed Agree cert
+  Dao.Core.Kernel.Observation.Closed Agree cert
 
 def conclusion (U : Type u) (_Agree : U → U → Prop) (PropU : U → Prop) (u1 u2 : U)
     (cert : U → Prop) : Prop :=
@@ -106,10 +106,10 @@ def DaoStatement.{w} : Prop :=
     DaoEntry.hClosed U Agree PropU u1 u2 cert →
     DaoEntry.conclusion U Agree PropU u1 u2 cert
 
-example : DaoStatement.{u} := @Dao.Core.Observation.agreeRefutesClosedCert.{u}
+example : DaoStatement.{u} := @Dao.Core.Kernel.Observation.agreeRefutesClosedCert.{u}
 
 theorem daoStatementIsDao : DaoStatement.{u} :=
-  @Dao.Core.Observation.agreeRefutesClosedCert
+  @Dao.Core.Kernel.Observation.agreeRefutesClosedCert
 
 /-! ## 4. Entry-wise equivalence (uses neither theorem; checked by the guard below) -/
 
@@ -157,7 +157,7 @@ theorem daoFromWen : DaoStatement.{u} :=
 theorem wenFromDao : WenStatement.{u} :=
   fun U Agree PropU u1 u2 hAgree hYes hNo cert hClosed =>
     (conclusionIff U Agree PropU u1 u2 cert).mpr
-      (Dao.Core.Observation.agreeRefutesClosedCert
+      (Dao.Core.Kernel.Observation.agreeRefutesClosedCert
         ((hAgreeIff U Agree PropU u1 u2).mp hAgree)
         ((hYesIff U Agree PropU u1 u2).mp hYes)
         ((hNoIff U Agree PropU u1 u2).mp hNo)
@@ -175,8 +175,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert
-  daoThm := ``Dao.Core.Observation.agreeRefutesClosedCert
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoThm := ``Dao.Core.Kernel.Observation.agreeRefutesClosedCert
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenAnd := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And
   wenAndIntro := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.intro
   wenAndLeft := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.and_left

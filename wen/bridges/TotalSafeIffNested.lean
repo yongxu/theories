@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Composition
+import Dao.Core.Structure.OrderAndCycles
 
 /-!
-全安即嵌 and `Dao.Core.Composition.totalSafeIffNested`. The order witness is rebuilt with the same
+全安即嵌 and `Dao.Core.Structure.OrderAndCycles.totalSafeIffNested`. The order witness is rebuilt with the same
 relation, reflexivity and transitivity. Totality and nestedness use the disjunction bridge.
 -/
 
 namespace WenBridges.TotalSafeIffNested
 
 open WenBridges
-open Dao.Core.Composition
+open Dao.Core.Structure.OrderAndCycles
 
 noncomputable section
 universe u v w
@@ -74,7 +74,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion C S live
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Composition.totalSafeIffNested
+  @Dao.Core.Structure.OrderAndCycles.totalSafeIffNested
 
 theorem conclusionIff (C : Type u) (S : Type v) (live : C → S → Prop) :
     WenEntry.conclusion C S live ↔ DaoEntry.conclusion C S live :=
@@ -86,7 +86,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun C S live => (conclusionIff C S live).mpr
-    (@Dao.Core.Composition.totalSafeIffNested C S live)
+    (@Dao.Core.Structure.OrderAndCycles.totalSafeIffNested C S live)
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -96,9 +96,9 @@ def spec : Spec where
   wenUnit := "C5-ATTN-COMP"
   wenFile := "wen/wen-native/03_c3_compression_and_iso.wenz"
   wenCoreFile := "wen/wen-core/03_c3_compression_and_iso.wenc"
-  daoFile := "formal/Dao/Core/Composition.lean"
+  daoFile := "formal/Dao/Core/Structure/OrderAndCycles.lean"
   wenThm := ``WenCone.total_safe_iff_nested.DaoliKernelV2Export.total_safe_iff_nested
-  daoThm := ``Dao.Core.Composition.totalSafeIffNested
+  daoThm := ``Dao.Core.Structure.OrderAndCycles.totalSafeIffNested
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

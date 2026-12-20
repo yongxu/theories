@@ -1,8 +1,8 @@
 import WenBridges.Common
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Boundaries
 
 /-!
-验过坏 and `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`. Convert the time and the two Boolean
+验过坏 and `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`. Convert the time and the two Boolean
 verdicts by their constructors. The soundness premise and the final negative verdict use the
 same time.
 -/
@@ -10,7 +10,7 @@ same time.
 namespace WenBridges.SoundPrefixMonitorPassesBad
 
 open WenBridges
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Boundaries
 
 noncomputable section
 universe u v w
@@ -102,7 +102,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion Tr Q prefixOf T tBad refutes
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Boundaries.soundPrefixMonitorPassesBad
+  @Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -177,7 +177,7 @@ theorem conclusionGlue (Tr : Type u) (Q : Type v) (prefixOf : WNat → Tr → Q)
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound => conclusionGlue Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound
-    (@Dao.Core.Boundaries.soundPrefixMonitorPassesBad (σTr Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
+    (@Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad (σTr Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
     (σQ Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
     (σprefixOf Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
     (σT Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
@@ -197,9 +197,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Boundaries.lean"
+  daoFile := "formal/Dao/Core/Kernel/Boundaries.lean"
   wenThm := ``WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.sound_prefix_monitor_passes_bad
-  daoThm := ``Dao.Core.Boundaries.soundPrefixMonitorPassesBad
+  daoThm := ``Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

@@ -185,11 +185,11 @@ class TestL5FiniteLogBridge(unittest.TestCase):
         self.assertIn("named content index", joined)
 
     def test_lean_bridge_matches_readout_and_is_zero_axiom_clean(self) -> None:
-        self.assertTrue(V.LEAN.is_file(), "formal/Dao/Alignment/TR2SplitBridge.lean missing")
+        self.assertTrue(V.LEAN.is_file(), "formal/Dao/Alignment/Evidence/TR2SplitBridge.lean missing")
         self.assertTrue(self.report["lean_table_matches_readout"])
         src = V.LEAN.read_text(encoding="utf-8")
         imports = re.findall(r"^\s*import\s+(.+)$", src, re.M)
-        self.assertEqual(imports, ["Dao.Core.FiniteLog"])
+        self.assertEqual(imports, ["Dao.Core.Kernel.FiniteLog"])
         # Strip Lean comments before scanning for forbidden proof-escape keywords
         no_block = re.sub(r"/-.*?-/", "", src, flags=re.S)
         scrubbed = re.sub(r"--[^\n]*", "", no_block)

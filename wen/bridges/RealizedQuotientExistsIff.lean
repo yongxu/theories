@@ -1,8 +1,8 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-实商判 and `Dao.Core.Observation.realizedQuotientExistsIff`. The section law is transported before
+实商判 and `Dao.Core.Kernel.Observation.realizedQuotientExistsIff`. The section law is transported before
 applying the quotient theorem in either direction.
 -/
 
@@ -71,7 +71,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion S Q A next q
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.Observation.realizedQuotientExistsIff
+  @Dao.Core.Kernel.Observation.realizedQuotientExistsIff
 
 theorem hBackIff (S : Type u) (Q : Type v) (q : S → Q) (sectionMap : Q → S) :
     WenEntry.hBack S Q q sectionMap ↔ DaoEntry.hBack S Q q sectionMap :=
@@ -88,7 +88,7 @@ theorem daoFromWen : DaoStatement.{u, v, w} :=
 
 theorem wenFromDao : WenStatement.{u, v, w} :=
   fun S Q A next q sectionMap hBack => (conclusionIff S Q A next q).mpr
-    (@Dao.Core.Observation.realizedQuotientExistsIff S Q A next q sectionMap ((hBackIff S Q q sectionMap).mp hBack))
+    (@Dao.Core.Kernel.Observation.realizedQuotientExistsIff S Q A next q sectionMap ((hBackIff S Q q sectionMap).mp hBack))
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -98,9 +98,9 @@ def spec : Spec where
   wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.realized_quotient_exists_iff.DaoliKernelV2Export.realized_quotient_exists_iff
-  daoThm := ``Dao.Core.Observation.realizedQuotientExistsIff
+  daoThm := ``Dao.Core.Kernel.Observation.realizedQuotientExistsIff
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

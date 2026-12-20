@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Boundaries
 
 /-!
-参无关蕴判 and `Dao.Core.Boundaries.ParamIndep.entailsIffUniversal`. Parameter independence and the
+参无关蕴判 and `Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal`. Parameter independence and the
 holding witness have identical proof types after unfolding.
 -/
 
 namespace WenBridges.ParamIndepEntailsIffUniversal
 
 open WenBridges
-open Dao.Core.Boundaries
+open Dao.Core.Kernel.Boundaries
 
 noncomputable section
 universe u v w
@@ -68,7 +68,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion D V law Target
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Boundaries.ParamIndep.entailsIffUniversal
+  @Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
 
 theorem indIff (D : Type u) (V : Type v) (law : D → V → Prop) :
     WenEntry.ind D V law ↔ DaoEntry.ind D V law :=
@@ -88,7 +88,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun D V law ind Target d v1 holds => (conclusionIff D V law Target).mpr
-    (@Dao.Core.Boundaries.ParamIndep.entailsIffUniversal D V law ((indIff D V law).mp ind) Target d v1 ((holdsIff D V law d v1).mp holds))
+    (@Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal D V law ((indIff D V law).mp ind) Target d v1 ((holdsIff D V law d v1).mp holds))
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -98,9 +98,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Boundaries.lean"
+  daoFile := "formal/Dao/Core/Kernel/Boundaries.lean"
   wenThm := ``WenCone.param_indep_entails_iff_universal.DaoliKernelV2Export.param_indep_entails_iff_universal
-  daoThm := ``Dao.Core.Boundaries.ParamIndep.entailsIffUniversal
+  daoThm := ``Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

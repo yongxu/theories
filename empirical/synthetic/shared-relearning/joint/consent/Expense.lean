@@ -1,11 +1,11 @@
 import CheckPrice
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-! Work with completed, fixed bills. The additional fee is reserved twice,
 before the two ordinary rebuilds. A copy and a shared service may have
 different base prices. The recorded limits are verified independently. -/
 namespace Consent
-open PaidConcepts Dao.Core.Observation
+open PaidConcepts Dao.Core.Kernel.Observation
 
 structure Account where
   bills : List Bill

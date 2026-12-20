@@ -1,7 +1,7 @@
 import WenBridges.Common
 
 /-!
-# Bridge: 展不归 `unfolds_never_returns` ← `Dao.Core.Openness.Unfolds.neverReturns`
+# Bridge: 展不归 `unfolds_never_returns` ← `Dao.Core.Kernel.Openness.Unfolds.neverReturns`
 
 Grade (c), **instance** (see `wen/bridges/README.md`). Translates the stage index `WNat` ↔ `Nat`
 by constructors (`toNat`/`fromNat`) and reconciles the Wen stage expression `k + (n + 1)` with
@@ -9,13 +9,13 @@ Dao's `n + 1 + k` constructively via `WNat.rec` and `Eq.rec`.
 
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-OPEN` (`wen/wen-core/01_c1_four_laws.wenc`),
 exported into `WenCone.unfolds_never_returns.DaoliKernelV2Export.unfolds_never_returns`.
-Dao side: `formal/Dao/Core/Openness.lean`.
+Dao side: `formal/Dao/Core/Kernel/Openness.lean`.
 -/
 
 namespace WenBridges.UnfoldsNeverReturns
 
 open WenBridges
-open Dao.Core.Openness
+open Dao.Core.Kernel.Openness
 
 noncomputable section
 universe u v
@@ -124,7 +124,7 @@ def DaoStatement.{i, j} : Prop :=
       ∀ (n k : Nat), DaoEntry.conclusion A B same φ n k
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Openness.Unfolds.neverReturns
+  @Dao.Core.Kernel.Openness.Unfolds.neverReturns
 
 /-! ### Substitutions and glue over the Wen telescope -/
 
@@ -197,7 +197,7 @@ theorem conclusionGlue (A : Type u) (B : Type v) (same : B → B → Prop) (f : 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun A B same f hMoves phi U n k =>
     conclusionGlue A B same f hMoves phi U n k
-      (@Dao.Core.Openness.Unfolds.neverReturns
+      (@Dao.Core.Kernel.Openness.Unfolds.neverReturns
         (σA A B same f hMoves phi U n k)
         (σB A B same f hMoves phi U n k)
         (σsame A B same f hMoves phi U n k)
@@ -208,7 +208,7 @@ theorem wenFromDao : WenStatement.{u, v} :=
         (σn A B same f hMoves phi U n k)
         (σk A B same f hMoves phi U n k))
 
-/-- Constructive reverse transport: `Dao.Core.Openness.Unfolds.neverReturns` derived directly
+/-- Constructive reverse transport: `Dao.Core.Kernel.Openness.Unfolds.neverReturns` derived directly
 from `WenCone.unfolds_never_returns` with zero `Dao.*` theorems and `#[]` axioms. -/
 theorem neverReturnsFromWen : DaoStatement.{u, v} :=
   fun A B same f φ U moves n k =>
@@ -242,7 +242,7 @@ theorem neverReturnsFromWen : DaoStatement.{u, v} :=
             (Eq.rec (motive := fun x _ => x = toNat (fromNat n)) (Eq.refl (toNat (fromNat n))) (natBack n)))
 
 #eval WenBridges.Guard.checkTransport ``neverReturnsFromWen ``DaoStatement
-  ``Dao.Core.Openness.Unfolds.neverReturns
+  ``Dao.Core.Kernel.Openness.Unfolds.neverReturns
   [``WenCone.unfolds_never_returns.DaoliKernelV2Export.unfolds_never_returns]
 
 open Lean in
@@ -261,9 +261,9 @@ def spec : Spec where
   wenUnit := "C2-OPEN"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Openness.lean"
+  daoFile := "formal/Dao/Core/Kernel/Openness.lean"
   wenThm := ``WenCone.unfolds_never_returns.DaoliKernelV2Export.unfolds_never_returns
-  daoThm := ``Dao.Core.Openness.Unfolds.neverReturns
+  daoThm := ``Dao.Core.Kernel.Openness.Unfolds.neverReturns
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

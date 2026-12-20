@@ -1,5 +1,5 @@
 import WenBridges.ExactSummaryIffFibers
-import Dao.Core.LocalRegeneration
+import Dao.Core.Communication.LocalRegeneration
 
 /-!
 Use the transported Wen law 精摘判 on two seeds of the same local update.
@@ -8,7 +8,7 @@ What one word can answer depends on which questions the reader may ask.
 
 namespace WenBridges.RepairFromWen
 
-open Dao.Core.LocalRegeneration Dao.Core.Observation
+open Dao.Core.Communication.LocalRegeneration Dao.Core.Kernel.Observation
 open WenBridges.ExactSummaryIffFibers (daoFromWen)
 
 abbrev Reading := Nat × (Bool × Bool × Bool × Bool)
@@ -89,9 +89,9 @@ run_cmd do
     let deps := Guard.reach env n
     unless deps.contains ``WenCone.exact_summary_iff_fibers.DaoliKernelV2Export.exact_summary_iff_fibers do
       throwError "{n} does not use the exported Wen law"
-    if n == ``permissionIff && !deps.contains ``Dao.Core.Observation.Response.sharedIffDecode then
+    if n == ``permissionIff && !deps.contains ``Dao.Core.Kernel.Observation.Response.sharedIffDecode then
       throwError "{n} does not use the common response theorem"
-    if deps.contains ``Dao.Core.Observation.exactSummaryIffFibers then
+    if deps.contains ``Dao.Core.Kernel.Observation.exactSummaryIffFibers then
       throwError "{n} uses the Dao proof"
 
 #print axioms oneWord

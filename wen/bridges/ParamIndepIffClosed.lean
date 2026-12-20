@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Boundaries
 
 /-!
-参无关即闭 and `Dao.Core.Boundaries.paramIndepIffClosed`. Pair construction and projections identify
+参无关即闭 and `Dao.Core.Kernel.Boundaries.paramIndepIffClosed`. Pair construction and projections identify
 the two fibre-closure predicates.
 -/
 
 namespace WenBridges.ParamIndepIffClosed
 
-open WenBridges Dao.Core.Observation
-open Dao.Core.Boundaries
+open WenBridges Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
 
 noncomputable section
 universe u v w
@@ -67,7 +67,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion D V law
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Boundaries.paramIndepIffClosed
+  @Dao.Core.Kernel.Boundaries.paramIndepIffClosed
 
 theorem conclusionIff (D : Type u) (V : Type v) (law : D → V → Prop) :
     WenEntry.conclusion D V law ↔ DaoEntry.conclusion D V law :=
@@ -79,7 +79,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun D V law => (conclusionIff D V law).mpr
-    (@Dao.Core.Boundaries.paramIndepIffClosed D V law)
+    (@Dao.Core.Kernel.Boundaries.paramIndepIffClosed D V law)
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -89,9 +89,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Boundaries.lean"
+  daoFile := "formal/Dao/Core/Kernel/Boundaries.lean"
   wenThm := ``WenCone.param_indep_iff_closed.DaoliKernelV2Export.param_indep_iff_closed
-  daoThm := ``Dao.Core.Boundaries.paramIndepIffClosed
+  daoThm := ``Dao.Core.Kernel.Boundaries.paramIndepIffClosed
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

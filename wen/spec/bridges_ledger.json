@@ -105,12 +105,12 @@
             "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And"
           },
           {
-            "lean_or_dao": "Dao.Core.Observation.Box",
+            "lean_or_dao": "Dao.Core.Kernel.Observation.Box",
             "theorem": "WenBridges.C1ObsP1.boxIff",
             "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box"
           },
           {
-            "lean_or_dao": "Dao.Core.Observation.Closed",
+            "lean_or_dao": "Dao.Core.Kernel.Observation.Closed",
             "theorem": "WenBridges.C1ObsP1.closedIff",
             "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed"
           }
@@ -146,9 +146,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.agreeRefutesClosedCert",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "entries": [
         {
@@ -502,9 +502,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.closedIffNotFiberSplit",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.closedIffNotFiberSplit",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "dao_entries": [
         {
@@ -729,9 +729,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.exactSummaryIffFibers",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.exactSummaryIffFibers",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "entries": [
         {
@@ -1024,9 +1024,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/FiniteLog.lean",
-        "name": "Dao.Core.FiniteLog.splitPassesBad",
-        "source_sha256": "f31003459cf7ca4faf6e5d44e11d40c7809c9f9031cf19c08f719c3695953585"
+        "file": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
+        "source_sha256": "74df4963eace1141869a6f1d7b5d7d3e14aa60e53b02e333c8be09ca75325505"
       },
       "dao_entries": [
         {
@@ -1332,22 +1332,22 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Reach",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
             "theorem": "WenBridges.FourLevels.reachIff",
             "wen": "WenCone.four_levels.DaoliKernelV2Export.Trace"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.JointKernel",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.JointKernel",
             "theorem": "WenBridges.FourLevels.jointIff",
             "wen": "WenCone.four_levels.DaoliKernelV2Export.JointKernel"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.KnowsAlways",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.KnowsAlways",
             "theorem": "WenBridges.FourLevels.knowsIff",
             "wen": "WenCone.four_levels.DaoliKernelV2Export.KnowsAlways"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.ViabilityKernel",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.ViabilityKernel",
             "theorem": "WenBridges.FourLevels.kernelIff",
             "wen": "WenCone.four_levels.DaoliKernelV2Export.ViabilityKernel"
           }
@@ -1425,9 +1425,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/JointKernel.lean",
-        "name": "Dao.Core.JointKernel.fourLevels",
-        "source_sha256": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25"
+        "file": "formal/Dao/Core/Kernel/JointKernel.lean",
+        "name": "Dao.Core.Kernel.JointKernel.fourLevels",
+        "source_sha256": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c"
       },
       "dao_entries": [
         {
@@ -1730,12 +1730,12 @@
             "wen": "WenCone.gfp_fold.DaoliKernelV2Export.Exists"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.MonotoneOp",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.MonotoneOp",
             "theorem": "WenBridges.GfpFold.monoIff",
             "wen": "WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.Gfp",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.Gfp",
             "theorem": "WenBridges.GfpFold.gfpIff",
             "wen": "WenCone.gfp_fold.DaoliKernelV2Export.Gfp"
           }
@@ -1801,9 +1801,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Persistence.lean",
-        "name": "Dao.Core.Persistence.gfpFixed",
-        "source_sha256": "3fb389b081feccaa47913b77b63c57befa1504f3e17b3561a49ebb5b1acd0666"
+        "file": "formal/Dao/Core/Kernel/Fixpoint.lean",
+        "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
+        "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
       "dao_entries": [
         {
@@ -2074,12 +2074,12 @@
             "wen": "WenCone.gfp_unfold.DaoliKernelV2Export.Exists"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.MonotoneOp",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.MonotoneOp",
             "theorem": "WenBridges.GfpUnfold.monoIff",
             "wen": "WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.Gfp",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.Gfp",
             "theorem": "WenBridges.GfpUnfold.gfpIff",
             "wen": "WenCone.gfp_unfold.DaoliKernelV2Export.Gfp"
           }
@@ -2145,9 +2145,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Persistence.lean",
-        "name": "Dao.Core.Persistence.gfpFixed",
-        "source_sha256": "3fb389b081feccaa47913b77b63c57befa1504f3e17b3561a49ebb5b1acd0666"
+        "file": "formal/Dao/Core/Kernel/Fixpoint.lean",
+        "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
+        "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
       "dao_entries": [
         {
@@ -2390,7 +2390,7 @@
             "wen": "WenCone.joint_kernel_largest.DaoliKernelV2Export.Eq"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.JointKernel",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.JointKernel",
             "theorem": "WenBridges.JointKernelLargest.jointIff",
             "wen": "WenCone.joint_kernel_largest.DaoliKernelV2Export.JointKernel"
           }
@@ -2479,9 +2479,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/JointKernel.lean",
-        "name": "Dao.Core.JointKernel.jointKernelLargest",
-        "source_sha256": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25"
+        "file": "formal/Dao/Core/Kernel/JointKernel.lean",
+        "name": "Dao.Core.Kernel.JointKernel.jointKernelLargest",
+        "source_sha256": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c"
       },
       "dao_entries": [
         {
@@ -2791,17 +2791,17 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Reach",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
             "theorem": "WenBridges.KernelIffCert.reachIff",
             "wen": "WenCone.kernel_iff_cert.DaoliKernelV2Export.Trace"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.ViabilityKernel",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.ViabilityKernel",
             "theorem": "WenBridges.KernelIffCert.kernelIff",
             "wen": "WenCone.kernel_iff_cert.DaoliKernelV2Export.ViabilityKernel"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.ViabilityCert",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.ViabilityCert",
             "theorem": "WenBridges.KernelIffCert.certIff",
             "wen": "WenCone.kernel_iff_cert.DaoliKernelV2Export.ViabilityCert"
           }
@@ -2865,9 +2865,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Persistence.lean",
-        "name": "Dao.Core.Persistence.kernelIffCert",
-        "source_sha256": "3fb389b081feccaa47913b77b63c57befa1504f3e17b3561a49ebb5b1acd0666"
+        "file": "formal/Dao/Core/Kernel/Fixpoint.lean",
+        "name": "Dao.Core.Kernel.Fixpoint.kernelIffCert",
+        "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
       "dao_entries": [
         {
@@ -3063,17 +3063,17 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Reach",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
             "theorem": "WenBridges.KernelIffGfpRel.reachIff",
             "wen": "WenCone.kernel_iff_gfp_rel.DaoliKernelV2Export.Trace"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.ViabilityKernel",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.ViabilityKernel",
             "theorem": "WenBridges.KernelIffGfpRel.kernelIff",
             "wen": "WenCone.kernel_iff_gfp_rel.DaoliKernelV2Export.ViabilityKernel"
           },
           {
-            "lean_or_dao": "Dao.Core.Persistence.Gfp",
+            "lean_or_dao": "Dao.Core.Kernel.Fixpoint.Gfp",
             "theorem": "WenBridges.KernelIffGfpRel.witnessIff",
             "wen": "WenCone.kernel_iff_gfp_rel.DaoliKernelV2Export.Gfp"
           }
@@ -3137,9 +3137,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Persistence.lean",
-        "name": "Dao.Core.Persistence.kernelIffGfp",
-        "source_sha256": "3fb389b081feccaa47913b77b63c57befa1504f3e17b3561a49ebb5b1acd0666"
+        "file": "formal/Dao/Core/Kernel/Fixpoint.lean",
+        "name": "Dao.Core.Kernel.Fixpoint.kernelIffGfp",
+        "source_sha256": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1"
       },
       "dao_entries": [
         {
@@ -3339,22 +3339,22 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Reach",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
             "theorem": "WenBridges.KnowsAlwaysIsJointIff.reachIff",
             "wen": "WenCone.knows_always_is_joint_iff.DaoliKernelV2Export.Trace"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.RecallLift",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.RecallLift",
             "theorem": "WenBridges.KnowsAlwaysIsJointIff.recallIff",
             "wen": "WenCone.knows_always_is_joint_iff.DaoliKernelV2Export.RecallLift"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.JointKernel",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.JointKernel",
             "theorem": "WenBridges.KnowsAlwaysIsJointIff.jointIff",
             "wen": "WenCone.knows_always_is_joint_iff.DaoliKernelV2Export.JointKernel"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.KnowsAlways",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.KnowsAlways",
             "theorem": "WenBridges.KnowsAlwaysIsJointIff.knowsIff",
             "wen": "WenCone.knows_always_is_joint_iff.DaoliKernelV2Export.KnowsAlways"
           }
@@ -3418,9 +3418,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/JointKernel.lean",
-        "name": "Dao.Core.JointKernel.knowsAlwaysIsJointIff",
-        "source_sha256": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25"
+        "file": "formal/Dao/Core/Kernel/JointKernel.lean",
+        "name": "Dao.Core.Kernel.JointKernel.knowsAlwaysIsJointIff",
+        "source_sha256": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c"
       },
       "dao_entries": [
         {
@@ -3683,7 +3683,7 @@
             "wen": "WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists"
           },
           {
-            "lean_or_dao": "Dao.Core.Openness.gap",
+            "lean_or_dao": "Dao.Core.Kernel.Openness.gap",
             "theorem": "WenBridges.LawvereGap.diagGapEq",
             "wen": "WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap"
           }
@@ -3723,9 +3723,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Openness.lean",
-        "name": "Dao.Core.Openness.gapUnsaid",
-        "source_sha256": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37"
+        "file": "formal/Dao/Core/Kernel/Openness.lean",
+        "name": "Dao.Core.Kernel.Openness.gapUnsaid",
+        "source_sha256": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8"
       },
       "entries": [
         {
@@ -3948,7 +3948,7 @@
             "wen": "WenCone.least_of_room.DaoliKernelV2Export.list_mem"
           },
           {
-            "lean_or_dao": "Dao.Core.Observation.Exceeds",
+            "lean_or_dao": "Dao.Core.Kernel.Observation.Exceeds",
             "theorem": "WenBridges.LeastOfRoom.exceedsIff",
             "wen": "WenCone.least_of_room.DaoliKernelV2Export.Exceeds"
           }
@@ -4023,9 +4023,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.leastOfRoom",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.leastOfRoom",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "dao_entries": [
         {
@@ -4309,7 +4309,7 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Trace",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Trace",
             "theorem": "WenBridges.LocalExactIffTraceExact.traceIff",
             "wen": "WenCone.local_exact_iff_trace_exact.DaoliKernelV2Export.LTrace"
           },
@@ -4390,9 +4390,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Unfolding.lean",
-        "name": "Dao.Core.Unfolding.localExactIffTraceExact",
-        "source_sha256": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff"
+        "file": "formal/Dao/Core/Kernel/Unfolding.lean",
+        "name": "Dao.Core.Kernel.Unfolding.localExactIffTraceExact",
+        "source_sha256": "7975b10ab72663ea576ab112931d0528ae2b07ca1255c013ae23d9f70a065536"
       },
       "dao_entries": [
         {
@@ -4704,12 +4704,12 @@
             "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.Exists"
           },
           {
-            "lean_or_dao": "Dao.Core.CausalCompression.CausalEquiv",
+            "lean_or_dao": "Dao.Core.Structure.CausalCompression.CausalEquiv",
             "theorem": "WenBridges.MinimalCausalQuotientUniversal.causalEquivIff",
             "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.CausalEquiv"
           },
           {
-            "lean_or_dao": "Dao.Core.CausalCompression.IsCausalQuotient",
+            "lean_or_dao": "Dao.Core.Structure.CausalCompression.IsCausalQuotient",
             "theorem": "WenBridges.MinimalCausalQuotientUniversal.isCausalQuotientIff",
             "wen": "WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.IsCausalQuotient"
           }
@@ -4816,9 +4816,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/CausalCompression.lean",
-        "name": "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
-        "source_sha256": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f"
+        "file": "formal/Dao/Core/Structure/CausalCompression.lean",
+        "name": "Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal",
+        "source_sha256": "dd919461d04082ca1afe4fea2729bbbfb89f31e6ea404add0692779fc3f2db2d"
       },
       "dao_entries": [
         {
@@ -5162,7 +5162,7 @@
             "wen": "WenCone.optima_lack_iff_bounded.DaoliKernelV2Export.list_mem"
           },
           {
-            "lean_or_dao": "Dao.Core.Observation.Exceeds",
+            "lean_or_dao": "Dao.Core.Kernel.Observation.Exceeds",
             "theorem": "WenBridges.OptimaLackIffBounded.exceedsIff",
             "wen": "WenCone.optima_lack_iff_bounded.DaoliKernelV2Export.Exceeds"
           }
@@ -5235,9 +5235,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.optimaLackIffBounded",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.optimaLackIffBounded",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "dao_entries": [
         {
@@ -5494,9 +5494,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Boundaries.lean",
-        "name": "Dao.Core.Boundaries.ParamIndep.entailsIffUniversal",
-        "source_sha256": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510"
+        "file": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal",
+        "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
       "entries": [
         {
@@ -5715,7 +5715,7 @@
             "wen": "WenCone.param_indep_iff_closed.DaoliKernelV2Export.Eq"
           },
           {
-            "lean_or_dao": "Dao.Core.Observation.Closed",
+            "lean_or_dao": "Dao.Core.Kernel.Observation.Closed",
             "theorem": "WenBridges.ParamIndepIffClosed.pairsClosed",
             "wen": "WenCone.param_indep_iff_closed.DaoliKernelV2Export.Closed"
           }
@@ -5739,9 +5739,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Boundaries.lean",
-        "name": "Dao.Core.Boundaries.paramIndepIffClosed",
-        "source_sha256": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510"
+        "file": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.paramIndepIffClosed",
+        "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
       "entries": [
         {
@@ -5946,7 +5946,7 @@
             "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.And"
           },
           {
-            "lean_or_dao": "Dao.Core.Boundaries.ParamIndep",
+            "lean_or_dao": "Dao.Core.Kernel.Boundaries.ParamIndep",
             "theorem": "WenBridges.ParamIndepNotEntails.paramIndepIff",
             "wen": "WenCone.param_indep_not_entails.DaoliKernelV2Export.ParamIndep"
           }
@@ -6031,9 +6031,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Boundaries.lean",
-        "name": "Dao.Core.Boundaries.ParamIndep.notEntails",
-        "source_sha256": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510"
+        "file": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
+        "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
       "dao_entries": [
         {
@@ -6392,9 +6392,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Boundaries.lean",
-        "name": "Dao.Core.Boundaries.prefixFactoredClosed",
-        "source_sha256": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510"
+        "file": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
+        "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
       "dao_entries": [
         {
@@ -6592,7 +6592,7 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Trace",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Trace",
             "theorem": "WenBridges.ProjectionExactIff.traceIff",
             "wen": "WenCone.projection_exact_iff.DaoliKernelV2Export.LTrace"
           },
@@ -6673,9 +6673,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Unfolding.lean",
-        "name": "Dao.Core.Unfolding.projectionExactIff",
-        "source_sha256": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff"
+        "file": "formal/Dao/Core/Kernel/Unfolding.lean",
+        "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
+        "source_sha256": "7975b10ab72663ea576ab112931d0528ae2b07ca1255c013ae23d9f70a065536"
       },
       "dao_entries": [
         {
@@ -6896,7 +6896,7 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unfolding.Reach",
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
             "theorem": "WenBridges.ReachLiftIffReadableKernelsClosed.reachIff",
             "wen": "WenCone.reach_lift_iff_readable_kernels_closed.DaoliKernelV2Export.Trace"
           },
@@ -6906,7 +6906,7 @@
             "wen": "WenCone.reach_lift_iff_readable_kernels_closed.DaoliKernelV2Export.Eq"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.ReachLift",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.ReachLift",
             "theorem": "WenBridges.ReachLiftIffReadableKernelsClosed.liftIff",
             "wen": "WenCone.reach_lift_iff_readable_kernels_closed.DaoliKernelV2Export.ReachLift"
           }
@@ -6970,9 +6970,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/JointKernel.lean",
-        "name": "Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed",
-        "source_sha256": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25"
+        "file": "formal/Dao/Core/Kernel/JointKernel.lean",
+        "name": "Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed",
+        "source_sha256": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c"
       },
       "dao_entries": [
         {
@@ -7190,9 +7190,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.readsOffIffFibers",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.readsOffIffFibers",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "entries": [
         {
@@ -7387,9 +7387,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Observation.lean",
-        "name": "Dao.Core.Observation.realizedQuotientExistsIff",
-        "source_sha256": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476"
+        "file": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.realizedQuotientExistsIff",
+        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
       },
       "entries": [
         {
@@ -7730,9 +7730,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Boundaries.lean",
-        "name": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
-        "source_sha256": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510"
+        "file": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
+        "source_sha256": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520"
       },
       "dao_entries": [
         {
@@ -8149,9 +8149,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Composition.lean",
-        "name": "Dao.Core.Composition.totalRefutesCrossedRelations",
-        "source_sha256": "fceb1db786562df67161609a70ce08fcff8ec1c7a26923a273b8cb0bdcb957d4"
+        "file": "formal/Dao/Core/Structure/OrderAndCycles.lean",
+        "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
+        "source_sha256": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0"
       },
       "entries": [
         {
@@ -8438,7 +8438,7 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Composition.TotalPreorder",
+            "lean_or_dao": "Dao.Core.Structure.OrderAndCycles.TotalPreorder",
             "theorem": "WenBridges.TotalSafeIffNested.orderIff",
             "wen": "WenCone.total_safe_iff_nested.DaoliKernelV2Export.TotalPreorder"
           },
@@ -8472,9 +8472,9 @@
         "relation": "equivalent sentence"
       },
       "dao": {
-        "file": "formal/Dao/Core/Composition.lean",
-        "name": "Dao.Core.Composition.totalSafeIffNested",
-        "source_sha256": "fceb1db786562df67161609a70ce08fcff8ec1c7a26923a273b8cb0bdcb957d4"
+        "file": "formal/Dao/Core/Structure/OrderAndCycles.lean",
+        "name": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
+        "source_sha256": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0"
       },
       "entries": [
         {
@@ -8644,12 +8644,12 @@
       "bridge_theorems": {
         "1_data_bridges": [
           {
-            "lean_or_dao": "Dao.Core.Unit.Triple.liveGuard",
+            "lean_or_dao": "Dao.Core.Kernel.Unit.Triple.liveGuard",
             "theorem": "WenBridges.TripleBodyLargest.liveIff",
             "wen": "WenCone.triple_body_largest.DaoliKernelV2Export.triple_live_guard"
           },
           {
-            "lean_or_dao": "Dao.Core.JointKernel.JointKernel",
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.JointKernel",
             "theorem": "WenBridges.TripleBodyLargest.jointIff",
             "wen": "WenCone.triple_body_largest.DaoliKernelV2Export.JointKernel"
           }
@@ -8724,9 +8724,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Unit.lean",
-        "name": "Dao.Core.Unit.Triple.bodyLargest",
-        "source_sha256": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af"
+        "file": "formal/Dao/Core/Kernel/Unit.lean",
+        "name": "Dao.Core.Kernel.Unit.Triple.bodyLargest",
+        "source_sha256": "6a0734e899eefeafe63d43d78666d69839ea199b92ead469bc28e8f8a379603c"
       },
       "dao_entries": [
         {
@@ -9169,14 +9169,14 @@
             "dao_binder": "tw",
             "dao_index": 4,
             "substitution": "WenBridges.TwistHolonomyRefutesGlobalSection.σtw",
-            "term": "{ base := CoverSite.cover_site_a,\n  loop :=\n    Dao.Core.ScaleUnit.HolonomyChain.cons (step CoverSite.cover_site_a)\n      (Dao.Core.ScaleUnit.HolonomyChain.cons (step CoverSite.cover_site_b)\n        (Dao.Core.ScaleUnit.HolonomyChain.cons (step CoverSite.cover_site_c)\n          (Dao.Core.ScaleUnit.HolonomyChain.nil CoverSite.cover_site_a))),\n  noFixpoint := noFix }"
+            "term": "{ base := CoverSite.cover_site_a,\n  loop :=\n    Dao.Core.Structure.HorizonAtlas.HolonomyChain.cons (step CoverSite.cover_site_a)\n      (Dao.Core.Structure.HorizonAtlas.HolonomyChain.cons (step CoverSite.cover_site_b)\n        (Dao.Core.Structure.HorizonAtlas.HolonomyChain.cons (step CoverSite.cover_site_c)\n          (Dao.Core.Structure.HorizonAtlas.HolonomyChain.nil CoverSite.cover_site_a))),\n  noFixpoint := noFix }"
           }
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/ScaleUnit.lean",
-        "name": "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection",
-        "source_sha256": "58574921683122763dcd66e63405fb53ac50a8538b42b62d04a5efd2e3cd8f9c"
+        "file": "formal/Dao/Core/Structure/HorizonAtlas.lean",
+        "name": "Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection",
+        "source_sha256": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6"
       },
       "dao_entries": [
         {
@@ -9407,12 +9407,12 @@
             "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Nat"
           },
           {
-            "lean_or_dao": "Dao.Core.Openness.Says",
+            "lean_or_dao": "Dao.Core.Kernel.Openness.Says",
             "theorem": "WenBridges.UnfoldsNeverReturns.saysIff",
             "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.Says"
           },
           {
-            "lean_or_dao": "Dao.Core.Openness.gap",
+            "lean_or_dao": "Dao.Core.Kernel.Openness.gap",
             "theorem": "WenBridges.UnfoldsNeverReturns.diagGapEq",
             "wen": "WenCone.unfolds_never_returns.DaoliKernelV2Export.diag_gap"
           }
@@ -9497,9 +9497,9 @@
         ]
       },
       "dao": {
-        "file": "formal/Dao/Core/Openness.lean",
-        "name": "Dao.Core.Openness.Unfolds.neverReturns",
-        "source_sha256": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37"
+        "file": "formal/Dao/Core/Kernel/Openness.lean",
+        "name": "Dao.Core.Kernel.Openness.Unfolds.neverReturns",
+        "source_sha256": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8"
       },
       "dao_entries": [
         {
@@ -9718,23 +9718,27 @@
     }
   ],
   "dao_sources_sha256": {
-    "formal/Dao/Core/Arithmetic.lean": "b2266f6a85abd2717fd8664dffb993609fa66f86e4fc6cc388d1634558d1711f",
-    "formal/Dao/Core/AttentionAndCompression.lean": "e242cd47f0c14dcc5cf7128dd76f3ab0867bd2a9fbfe0c91c176ef836ed0143d",
-    "formal/Dao/Core/Boundaries.lean": "8e9bc9864c4708d2d224a5533b5b21f562a208c515a8c0e9ab209ef990576510",
-    "formal/Dao/Core/CausalCompression.lean": "8fd693be373ba0e7bfb22202f720e27b2d398339622026d766003ae2a12e2c1f",
-    "formal/Dao/Core/Composition.lean": "fceb1db786562df67161609a70ce08fcff8ec1c7a26923a273b8cb0bdcb957d4",
-    "formal/Dao/Core/Continuation.lean": "d901f919124337071efe66e516f860fa0bd7546d748fcf621774fb691ea43c3f",
-    "formal/Dao/Core/FiniteLog.lean": "f31003459cf7ca4faf6e5d44e11d40c7809c9f9031cf19c08f719c3695953585",
-    "formal/Dao/Core/JointKernel.lean": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25",
-    "formal/Dao/Core/Meta.lean": "0609832d368331adf501701265c093743e624bb5338e57707ff7e3cd8015d6a3",
-    "formal/Dao/Core/Observation.lean": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476",
-    "formal/Dao/Core/Openness.lean": "6c50f080618221d62446a1d7693c1bf6741d1075c5668fef829657e68d0e0c37",
-    "formal/Dao/Core/Persistence.lean": "3fb389b081feccaa47913b77b63c57befa1504f3e17b3561a49ebb5b1acd0666",
-    "formal/Dao/Core/ScaleUnit.lean": "58574921683122763dcd66e63405fb53ac50a8538b42b62d04a5efd2e3cd8f9c",
-    "formal/Dao/Core/SituationOperator.lean": "0deddef1184d1980c3124ba3415331d21615c30f1bfaa5b7095621e7f6fc9e16",
-    "formal/Dao/Core/SurgicalIntervention.lean": "31d0bdabc6ce1eb71b414a402d1443137f8cebc8cf9c6b5f201071f063473fb7",
-    "formal/Dao/Core/Unfolding.lean": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff",
-    "formal/Dao/Core/Unit.lean": "0263ddad7d9563c3230f64c66465f2855f357d3a408fa7a2028fda6fe48dc4af"
+    "formal/Dao/Core/Dissipation/Deadlines.lean": "7b4ccbb2231f87034d4bbb838d78983e4a1436c61107b30abf147026a600ad10",
+    "formal/Dao/Core/Dissipation/OrderedScale.lean": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b",
+    "formal/Dao/Core/Extensions/AttentionAndCompression.lean": "6be4e8dc32bcbc597e583b2aa6074d447ffb54c8eec97e7a5770eeee351cf12b",
+    "formal/Dao/Core/Kernel/Arithmetic.lean": "d38830406cc31d5d07ae58dbe2adc8feeae22e511ffa6520c13b4d158bef809b",
+    "formal/Dao/Core/Kernel/Boundaries.lean": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520",
+    "formal/Dao/Core/Kernel/Continuation.lean": "4f7fd06d1538e952465609f833df58feb7d02b598aa6254901b09bb525c367e3",
+    "formal/Dao/Core/Kernel/FiniteLog.lean": "74df4963eace1141869a6f1d7b5d7d3e14aa60e53b02e333c8be09ca75325505",
+    "formal/Dao/Core/Kernel/Fixpoint.lean": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1",
+    "formal/Dao/Core/Kernel/JointKernel.lean": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c",
+    "formal/Dao/Core/Kernel/Observation.lean": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a",
+    "formal/Dao/Core/Kernel/Openness.lean": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8",
+    "formal/Dao/Core/Kernel/Unfolding.lean": "7975b10ab72663ea576ab112931d0528ae2b07ca1255c013ae23d9f70a065536",
+    "formal/Dao/Core/Kernel/Unit.lean": "6a0734e899eefeafe63d43d78666d69839ea199b92ead469bc28e8f8a379603c",
+    "formal/Dao/Core/Meta.lean": "1b864290888077506cef76141023b061395e05fcb3ff154bb7c043f417c52a77",
+    "formal/Dao/Core/Structure/CausalCompression.lean": "dd919461d04082ca1afe4fea2729bbbfb89f31e6ea404add0692779fc3f2db2d",
+    "formal/Dao/Core/Structure/CoupledWeb.lean": "7f518cffee81ac7b96417ebcf175596b23cf01349226b2201d01df8cca78d48e",
+    "formal/Dao/Core/Structure/HorizonAtlas.lean": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6",
+    "formal/Dao/Core/Structure/OrderAndCycles.lean": "543bc1b0164bcf4bc19a810f41b0333049107c36581d1665e0053d22aa66ceb0",
+    "formal/Dao/Core/Structure/SurgicalIntervention.lean": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463",
+    "formal/Dao/Core/Structure/ZiOperator.lean": "6afca37112151ecd18d3b303162236a823526fb4d45b0b3be066cf7556a07811",
+    "formal/Dao/Core/WenSemantics/SituationOperator.lean": "11fb9ea4c908c3f20f09232e5f1272dbed0090ad400a0d6345b063c5fb925cda"
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
@@ -9759,7 +9763,7 @@
       "bridges": [
         "agree_refutes_closed_cert"
       ],
-      "dao": "Dao.Core.Observation.agreeRefutesClosedCert",
+      "dao": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
       "outcome": "bridged"
     },
     {
@@ -9776,7 +9780,7 @@
       "bridges": [
         "closed_iff_not_fiber_split"
       ],
-      "dao": "Dao.Core.Observation.closedIffNotFiberSplit",
+      "dao": "Dao.Core.Kernel.Observation.closedIffNotFiberSplit",
       "outcome": "bridged"
     },
     {
@@ -9793,7 +9797,7 @@
       "bridges": [
         "reads_off_iff_fibers"
       ],
-      "dao": "Dao.Core.Observation.readsOffIffFibers",
+      "dao": "Dao.Core.Kernel.Observation.readsOffIffFibers",
       "outcome": "bridged"
     },
     {
@@ -9810,7 +9814,7 @@
       "bridges": [
         "exact_summary_iff_fibers"
       ],
-      "dao": "Dao.Core.Observation.exactSummaryIffFibers",
+      "dao": "Dao.Core.Kernel.Observation.exactSummaryIffFibers",
       "outcome": "bridged"
     },
     {
@@ -9827,7 +9831,7 @@
       "bridges": [
         "realized_quotient_exists_iff"
       ],
-      "dao": "Dao.Core.Observation.realizedQuotientExistsIff",
+      "dao": "Dao.Core.Kernel.Observation.realizedQuotientExistsIff",
       "outcome": "bridged"
     },
     {
@@ -9844,7 +9848,7 @@
       "bridges": [
         "least_of_room"
       ],
-      "dao": "Dao.Core.Observation.leastOfRoom",
+      "dao": "Dao.Core.Kernel.Observation.leastOfRoom",
       "outcome": "bridged"
     },
     {
@@ -9861,7 +9865,7 @@
       "bridges": [
         "optima_lack_iff_bounded"
       ],
-      "dao": "Dao.Core.Observation.optimaLackIffBounded",
+      "dao": "Dao.Core.Kernel.Observation.optimaLackIffBounded",
       "outcome": "bridged"
     },
     {
@@ -9878,7 +9882,7 @@
       "bridges": [
         "projection_exact_iff"
       ],
-      "dao": "Dao.Core.Unfolding.projectionExactIff",
+      "dao": "Dao.Core.Kernel.Unfolding.projectionExactIff",
       "outcome": "bridged"
     },
     {
@@ -9895,7 +9899,7 @@
       "bridges": [
         "local_exact_iff_trace_exact"
       ],
-      "dao": "Dao.Core.Unfolding.localExactIffTraceExact",
+      "dao": "Dao.Core.Kernel.Unfolding.localExactIffTraceExact",
       "outcome": "bridged"
     },
     {
@@ -9912,7 +9916,7 @@
       "bridges": [
         "kernel_iff_gfp_rel"
       ],
-      "dao": "Dao.Core.Persistence.kernelIffGfp",
+      "dao": "Dao.Core.Kernel.Fixpoint.kernelIffGfp",
       "outcome": "bridged"
     },
     {
@@ -9929,7 +9933,7 @@
       "bridges": [
         "kernel_iff_cert"
       ],
-      "dao": "Dao.Core.Persistence.kernelIffCert",
+      "dao": "Dao.Core.Kernel.Fixpoint.kernelIffCert",
       "outcome": "bridged"
     },
     {
@@ -9955,7 +9959,7 @@
         "gfp_unfold",
         "gfp_fold"
       ],
-      "dao": "Dao.Core.Persistence.gfpFixed",
+      "dao": "Dao.Core.Kernel.Fixpoint.gfpFixed",
       "note": "each Wen law is one direction of the Dao Iff (grade c, weakening); GfpFixed.daoFromWenPair derives the Dao theorem from the two together",
       "outcome": "bridged"
     },
@@ -9973,7 +9977,7 @@
       "bridges": [
         "param_indep_entails_iff_universal"
       ],
-      "dao": "Dao.Core.Boundaries.ParamIndep.entailsIffUniversal",
+      "dao": "Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal",
       "outcome": "bridged"
     },
     {
@@ -9990,7 +9994,7 @@
       "bridges": [
         "param_indep_not_entails"
       ],
-      "dao": "Dao.Core.Boundaries.ParamIndep.notEntails",
+      "dao": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
       "outcome": "bridged"
     },
     {
@@ -10007,7 +10011,7 @@
       "bridges": [
         "prefix_factored_closed"
       ],
-      "dao": "Dao.Core.Boundaries.prefixFactoredClosed",
+      "dao": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
       "outcome": "bridged"
     },
     {
@@ -10024,7 +10028,7 @@
       "bridges": [
         "param_indep_iff_closed"
       ],
-      "dao": "Dao.Core.Boundaries.paramIndepIffClosed",
+      "dao": "Dao.Core.Kernel.Boundaries.paramIndepIffClosed",
       "outcome": "bridged"
     },
     {
@@ -10041,7 +10045,7 @@
       "bridges": [
         "sound_prefix_monitor_passes_bad"
       ],
-      "dao": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
+      "dao": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
       "outcome": "bridged"
     },
     {
@@ -10058,7 +10062,7 @@
       "bridges": [
         "total_refutes_crossed_relations"
       ],
-      "dao": "Dao.Core.Composition.totalRefutesCrossedRelations",
+      "dao": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
       "outcome": "bridged"
     },
     {
@@ -10075,7 +10079,7 @@
       "bridges": [
         "total_safe_iff_nested"
       ],
-      "dao": "Dao.Core.Composition.totalSafeIffNested",
+      "dao": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
       "outcome": "bridged"
     },
     {
@@ -10092,7 +10096,7 @@
       "bridges": [
         "lawvere_gap_unsaid"
       ],
-      "dao": "Dao.Core.Openness.gapUnsaid",
+      "dao": "Dao.Core.Kernel.Openness.gapUnsaid",
       "outcome": "bridged"
     },
     {
@@ -10109,7 +10113,7 @@
       "bridges": [
         "unfolds_never_returns"
       ],
-      "dao": "Dao.Core.Openness.Unfolds.neverReturns",
+      "dao": "Dao.Core.Kernel.Openness.Unfolds.neverReturns",
       "outcome": "bridged"
     },
     {
@@ -10126,7 +10130,7 @@
       "bridges": [
         "cover_mobius_holonomy_refutes_global"
       ],
-      "dao": "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection",
+      "dao": "Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection",
       "outcome": "bridged"
     },
     {
@@ -10143,7 +10147,7 @@
       "bridges": [
         "minimal_causal_quotient_universal"
       ],
-      "dao": "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
+      "dao": "Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal",
       "outcome": "bridged"
     }
   ]

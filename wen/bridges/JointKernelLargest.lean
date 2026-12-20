@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.JointKernel
+import Dao.Core.Kernel.JointKernel
 
 /-!
-合核极 and `Dao.Core.JointKernel.jointKernelLargest`. The unlabelled relation R is the step of the
+合核极 and `Dao.Core.Kernel.JointKernel.jointKernelLargest`. The unlabelled relation R is the step of the
 single-action process. The Dao certificate packages containment and closure.
 -/
 
 namespace WenBridges.JointKernelLargest
 
-open WenBridges Dao.Core.Persistence Dao.Core.Observation Dao.Core.Unfolding
-open Dao.Core.JointKernel
+open WenBridges Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.Observation Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.JointKernel
 
 noncomputable section
 universe u v w
@@ -43,7 +43,7 @@ theorem jointIff {S : Type u} {O : Type w} {A : Type v}
     (R : S → S → Prop) (P : Process S A) (q : S → O)
     (edges : ∀ x y, R x y ↔ ∃ a, P.step x a y) {G H : S → Prop}
     (guards : ∀ x, G x ↔ H x) (s : S) : WJointKernel S O R q G s ↔
-      Dao.Core.JointKernel.JointKernel P q H s := by
+      Dao.Core.Kernel.JointKernel.JointKernel P q H s := by
   apply PathReading.kernelIff (PathReading.reachIff (pathRules (WWithJumps S O R q)) _) guards
   intro x y
   exact iffTrans (orReading (edges x y) (eqIff (q x) (q y))) (PathReading.jumpStep P q x y)
@@ -98,7 +98,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion S A O P q G s
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.JointKernel.jointKernelLargest
+  @Dao.Core.Kernel.JointKernel.jointKernelLargest
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -157,7 +157,7 @@ theorem conclusionGlue (S : Type u) (O : Type w) (R : S → S → Prop) (q : S �
 
 theorem wenFromDao : WenStatement.{u, w} :=
   fun S O R q G C hW hCl hF s hs => conclusionGlue S O R q G C hW hCl hF s hs
-    (@Dao.Core.JointKernel.jointKernelLargest (σS S O R q G C hW hCl hF s hs) (σA S O R q G C hW hCl hF s hs) (σO S O R q G C hW hCl hF s hs)
+    (@Dao.Core.Kernel.JointKernel.jointKernelLargest (σS S O R q G C hW hCl hF s hs) (σA S O R q G C hW hCl hF s hs) (σO S O R q G C hW hCl hF s hs)
     (σP S O R q G C hW hCl hF s hs) (σq S O R q G C hW hCl hF s hs) (σG S O R q G C hW hCl hF s hs)
     (σK S O R q G C hW hCl hF s hs) (certGlue S O R q G C hW hCl hF s hs)
     (hClGlue S O R q G C hW hCl hF s hs) (σs S O R q G C hW hCl hF s hs)
@@ -171,9 +171,9 @@ def spec : Spec where
   wenUnit := "C2-JOINT"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/JointKernel.lean"
+  daoFile := "formal/Dao/Core/Kernel/JointKernel.lean"
   wenThm := ``WenCone.joint_kernel_largest.DaoliKernelV2Export.joint_kernel_largest
-  daoThm := ``Dao.Core.JointKernel.jointKernelLargest
+  daoThm := ``Dao.Core.Kernel.JointKernel.jointKernelLargest
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

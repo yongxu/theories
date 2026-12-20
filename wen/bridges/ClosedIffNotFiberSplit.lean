@@ -1,14 +1,14 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-闭即不裂 and `Dao.Core.Observation.closedIffNotFiberSplit`. The Dao decision procedure is obtained
+闭即不裂 and `Dao.Core.Kernel.Observation.closedIffNotFiberSplit`. The Dao decision procedure is obtained
 by eliminating each Wen decision, including its negative witness.
 -/
 
 namespace WenBridges.ClosedIffNotFiberSplit
 
-open WenBridges Dao.Core.Observation
+open WenBridges Dao.Core.Kernel.Observation
 
 noncomputable section
 universe u v w
@@ -72,7 +72,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion S₁ S₂ proj P
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Observation.closedIffNotFiberSplit
+  @Dao.Core.Kernel.Observation.closedIffNotFiberSplit
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -101,7 +101,7 @@ theorem conclusionGlue (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 �
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun S1 S2 proj P decP => conclusionGlue S1 S2 proj P decP
-    (@Dao.Core.Observation.closedIffNotFiberSplit (σS₁ S1 S2 proj P decP) (σS₂ S1 S2 proj P decP) (σproj S1 S2 proj P decP) (σP S1 S2 proj P decP)
+    (@Dao.Core.Kernel.Observation.closedIffNotFiberSplit (σS₁ S1 S2 proj P decP) (σS₂ S1 S2 proj P decP) (σproj S1 S2 proj P decP) (σP S1 S2 proj P decP)
     (σdecP S1 S2 proj P decP))
 
 open WenBridges.Guard in
@@ -112,9 +112,9 @@ def spec : Spec where
   wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.closed_iff_not_fiber_split.DaoliKernelV2Export.closed_iff_not_fiber_split
-  daoThm := ``Dao.Core.Observation.closedIffNotFiberSplit
+  daoThm := ``Dao.Core.Kernel.Observation.closedIffNotFiberSplit
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

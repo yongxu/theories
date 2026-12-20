@@ -309,13 +309,32 @@ def check_wen_source(rec):
              + ", the bridge records " + str(recorded))
 
 
+LEGACY_SPINE_MODULE_MAP = (
+    ("Dao.Core.Observation.", "Dao.Core.Kernel.Observation."),
+    ("Dao.Core.Unfolding.", "Dao.Core.Kernel.Unfolding."),
+    ("Dao.Core.Persistence.", "Dao.Core.Kernel.Fixpoint."),
+    ("Dao.Core.Boundaries.", "Dao.Core.Kernel.Boundaries."),
+    ("Dao.Core.Composition.", "Dao.Core.Structure.OrderAndCycles."),
+    ("Dao.Core.Openness.", "Dao.Core.Kernel.Openness."),
+    ("Dao.Core.ScaleUnit.", "Dao.Core.Structure.HorizonAtlas."),
+    ("Dao.Core.CausalCompression.", "Dao.Core.Structure.CausalCompression."),
+)
+
+
+def _normalize_spine_name(name):
+    for old_prefix, new_prefix in LEGACY_SPINE_MODULE_MAP:
+        if name.startswith(old_prefix):
+            return new_prefix + name[len(old_prefix):]
+    return name
+
+
 def spine_reading(dao_name):
     if not SPINE_EXTRACT.exists():
         print("spine extract: " + str(SPINE_EXTRACT.relative_to(REPO)) + " not found; not compared")
         return None
     data = json.loads(SPINE_EXTRACT.read_text(encoding="utf-8"))
     for law in data.get("laws", []):
-        if law.get("name") == dao_name and law.get("kind") == "theorem":
+        if _normalize_spine_name(law.get("name", "")) == dao_name and law.get("kind") == "theorem":
             unused = [t["name"] for t in law["telescope"]
                       if t["sort"] == "premise" and t["status"] == "unused"]
             leaves = [(c["path"], sorted(c["premises_used"])) for c in law["conjuncts"]]
@@ -344,7 +363,7 @@ def check_stable_list(records, require_fresh=False):
         fail("stable_list.json: a Dao theorem has two rows")
     if SPINE_EXTRACT.exists():
         data = json.loads(SPINE_EXTRACT.read_text(encoding="utf-8"))
-        extract = sorted(l["name"] for l in data.get("laws", []) if l.get("kind") == "theorem")
+        extract = sorted(_normalize_spine_name(l["name"]) for l in data.get("laws", []) if l.get("kind") == "theorem")
         if sorted(names) != extract:
             fail("stable_list.json lists " + str(sorted(set(names) ^ set(extract)))
                  + " differently from " + str(SPINE_EXTRACT.relative_to(REPO)))

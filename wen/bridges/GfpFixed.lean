@@ -1,7 +1,7 @@
 import WenBridges.Common
 
 /-!
-# Bridges: 大极展 `gfp_unfold`, 大极敛 `gfp_fold` → `Dao.Core.Persistence.gfpFixed`
+# Bridges: 大极展 `gfp_unfold`, 大极敛 `gfp_fold` → `Dao.Core.Kernel.Fixpoint.gfpFixed`
 
 Grade (c), **weakening** (see "Grades of correspondence" in `wen/bridges/README.md`). The Dao
 theorem is the fixed-point equation as one `Iff`:
@@ -22,7 +22,7 @@ transport check; not a grade of its own).
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-PERSIST` (same laws in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into `WenCone.gfp_unfold` and `WenCone.gfp_fold`,
 each with its own `MonotoneOp`, `Gfp`, `And`, `Exists` (data bridges `GfpUnfold.*`, `GfpFold.*`).
-Dao side: `formal/Dao/Core/Persistence.lean`.
+Dao side: `formal/Dao/Core/Kernel/Fixpoint.lean`.
 -/
 
 namespace WenBridges.GfpFixed
@@ -38,10 +38,10 @@ set_option linter.unusedVariables false
 namespace DaoEntry
 
 def hMono (S : Type u) (F : (S → Prop) → S → Prop) : Prop :=
-  Dao.Core.Persistence.MonotoneOp F
+  Dao.Core.Kernel.Fixpoint.MonotoneOp F
 
 def conclusion (S : Type u) (F : (S → Prop) → S → Prop) (x : S) : Prop :=
-  Dao.Core.Persistence.Gfp F x ↔ F (Dao.Core.Persistence.Gfp F) x
+  Dao.Core.Kernel.Fixpoint.Gfp F x ↔ F (Dao.Core.Kernel.Fixpoint.Gfp F) x
 
 end DaoEntry
 
@@ -49,7 +49,7 @@ def DaoStatement.{w} : Prop :=
   ∀ (S : Type w) (F : (S → Prop) → S → Prop), DaoEntry.hMono S F → ∀ (x : S), DaoEntry.conclusion S F x
 
 theorem daoStatementIsDao : DaoStatement.{u} :=
-  @Dao.Core.Persistence.gfpFixed
+  @Dao.Core.Kernel.Fixpoint.gfpFixed
 
 /-! ## 大极展 `gfp_unfold`: the `→` direction -/
 
@@ -98,7 +98,7 @@ theorem conclusionGlue (S : Type u) (F : (S → Prop) → S → Prop) (hMono : W
     (hx : WenEntry.hx S F x)
     (h : DaoEntry.conclusion S F x) :
     WenEntry.conclusion S F x :=
-  hMono (Dao.Core.Persistence.Gfp F) (WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F)
+  hMono (Dao.Core.Kernel.Fixpoint.Gfp F) (WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F)
     (fun y hy => (gfpIff F y).mpr hy) x (h.mp ((gfpIff F x).mp hx))
 
 
@@ -107,7 +107,7 @@ theorem conclusionGlue (S : Type u) (F : (S → Prop) → S → Prop) (hMono : W
 theorem wenFromDao : WenStatement.{u} :=
   fun S F hMono x hx =>
     conclusionGlue S F hMono x hx
-      (@Dao.Core.Persistence.gfpFixed (σS S F hMono x hx) (σF S F hMono x hx)
+      (@Dao.Core.Kernel.Fixpoint.gfpFixed (σS S F hMono x hx) (σF S F hMono x hx)
         (hMonoGlue S F hMono x hx) (σx S F hMono x hx))
 
 open WenBridges.Guard in
@@ -119,8 +119,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold
-  daoThm := ``Dao.Core.Persistence.gfpFixed
-  daoFile := "formal/Dao/Core/Persistence.lean"
+  daoThm := ``Dao.Core.Kernel.Fixpoint.gfpFixed
+  daoFile := "formal/Dao/Core/Kernel/Fixpoint.lean"
   wenAnd := ``WenCone.gfp_unfold.DaoliKernelV2Export.And
   wenAndIntro := ``WenCone.gfp_unfold.DaoliKernelV2Export.And.intro
   wenAndLeft := ``WenCone.gfp_unfold.DaoliKernelV2Export.and_left
@@ -201,14 +201,14 @@ theorem conclusionGlue (S : Type u) (F : (S → Prop) → S → Prop) (hMono : W
     (h : DaoEntry.conclusion S F x) :
     WenEntry.conclusion S F x :=
   (gfpIff F x).mpr
-    (h.mpr (hMono (WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F) (Dao.Core.Persistence.Gfp F)
+    (h.mpr (hMono (WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F) (Dao.Core.Kernel.Fixpoint.Gfp F)
       (fun y hy => (gfpIff F y).mp hy) x hfx))
 
 
 theorem wenFromDao : WenStatement.{u} :=
   fun S F hMono x hfx =>
     conclusionGlue S F hMono x hfx
-      (@Dao.Core.Persistence.gfpFixed (σS S F hMono x hfx) (σF S F hMono x hfx)
+      (@Dao.Core.Kernel.Fixpoint.gfpFixed (σS S F hMono x hfx) (σF S F hMono x hfx)
         (hMonoGlue S F hMono x hfx) (σx S F hMono x hfx))
 
 open WenBridges.Guard in
@@ -220,8 +220,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold
-  daoThm := ``Dao.Core.Persistence.gfpFixed
-  daoFile := "formal/Dao/Core/Persistence.lean"
+  daoThm := ``Dao.Core.Kernel.Fixpoint.gfpFixed
+  daoFile := "formal/Dao/Core/Kernel/Fixpoint.lean"
   wenAnd := ``WenCone.gfp_fold.DaoliKernelV2Export.And
   wenAndIntro := ``WenCone.gfp_fold.DaoliKernelV2Export.And.intro
   wenAndLeft := ``WenCone.gfp_fold.DaoliKernelV2Export.and_left
@@ -265,17 +265,17 @@ both Wen laws (each from its own cone) and not the Dao theorem. -/
 theorem daoFromWenPair : DaoStatement.{u} :=
   fun S F hMono x =>
     ⟨fun hx =>
-      hMono (WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F) (Dao.Core.Persistence.Gfp F)
+      hMono (WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F) (Dao.Core.Kernel.Fixpoint.Gfp F)
         (fun y hy => (GfpUnfold.gfpIff F y).mp hy) x
         (WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold S F ((GfpUnfold.monoIff F).mpr hMono) x
           ((GfpUnfold.gfpIff F x).mpr hx)),
      fun hfx =>
       (GfpFold.gfpIff F x).mp
         (WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold S F ((GfpFold.monoIff F).mpr hMono) x
-          (hMono (Dao.Core.Persistence.Gfp F) (WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F)
+          (hMono (Dao.Core.Kernel.Fixpoint.Gfp F) (WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F)
             (fun y hy => (GfpFold.gfpIff F y).mpr hy) x hfx))⟩
 
-#eval WenBridges.Guard.checkTransport ``daoFromWenPair ``DaoStatement ``Dao.Core.Persistence.gfpFixed
+#eval WenBridges.Guard.checkTransport ``daoFromWenPair ``DaoStatement ``Dao.Core.Kernel.Fixpoint.gfpFixed
   [``WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold, ``WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold]
 
 #print axioms GfpUnfold.andIff

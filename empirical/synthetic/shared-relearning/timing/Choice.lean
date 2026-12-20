@@ -1,4 +1,4 @@
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
 First feasible offer in the retrospective timing replay. Each test reads one
@@ -99,7 +99,7 @@ theorem forced {book : List Entry} {policy : Quote → Bool}
   have pass : keeps r (policy r.quote) = true := List.all_eq_true.mp ok r member
   cases v <;> cases eq : policy r.quote <;> simp [eq] at pass lost ⊢ <;> simp [pass] at lost
 
-open Dao.Core.Observation.Response
+open Dao.Core.Kernel.Observation.Response
 
 /-- A retrospective outcome. It is never part of the borrower's quote. -/
 def joint (r : Entry) := r.repaid && r.agreeS == 90 && r.agreeT == 90

@@ -1,6 +1,6 @@
 import Stake
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Order.Ring.Rat
@@ -15,7 +15,7 @@ do not hold the successor's action or wealth fixed when a sign changes.
 No premise here identifies a simulated payoff from a real report.
 -/
 namespace Reopening
-open Dao.Core.Observation.Response
+open Dao.Core.Kernel.Observation.Response
 
 /-- Matching the informed payoff with a coarser record means finding a
 single maximizer on each fibre. Unattainable answers have zero mass. -/
@@ -302,12 +302,12 @@ two rules. Apply the general observation criterion to the question
 Logical determination does not give the participant a learned decoder. -/
 theorem replayCriterion {W : Type} (S : ℤ) (hs : 0 < S)
     (actual other : ℕ → List ℤ → ℤ) (seen would : W → ℕ → ℤ) (n : ℕ) :
-    Dao.Core.Observation.ExactSummary
+    Dao.Core.Kernel.Observation.ExactSummary
         (fun target w => journal S other (would w) n = target)
         (fun w => journal S actual (seen w) n) ↔
       ∀ u v, (∀ i, i < n → actual i (journal S actual (seen u) i) = 0 ∨ seen u i = seen v i) →
              ∀ i, i < n → other i (journal S other (would u) i) = 0 ∨ would u i = would v i := by
-  rw [Dao.Core.Observation.exactSummaryIffFibers]
+  rw [Dao.Core.Kernel.Observation.exactSummaryIffFibers]
   constructor
   · intro h u v same
     have eq := h u v ((sameHistory S hs actual _ _ n).mpr same)

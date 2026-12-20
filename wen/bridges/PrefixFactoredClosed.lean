@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Boundaries
+import Dao.Core.Kernel.Boundaries
 
 /-!
-前缀闭 and `Dao.Core.Boundaries.prefixFactoredClosed`. Translate the time and precompose the prefix
+前缀闭 and `Dao.Core.Kernel.Boundaries.prefixFactoredClosed`. Translate the time and precompose the prefix
 function with the inverse natural-number conversion.
 -/
 
 namespace WenBridges.PrefixFactoredClosed
 
-open WenBridges Dao.Core.Observation
-open Dao.Core.Boundaries
+open WenBridges Dao.Core.Kernel.Observation
+open Dao.Core.Kernel.Boundaries
 
 noncomputable section
 universe u v w
@@ -58,7 +58,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion Tr Q prefixOf T clf
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Boundaries.prefixFactoredClosed
+  @Dao.Core.Kernel.Boundaries.prefixFactoredClosed
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -83,7 +83,7 @@ theorem conclusionGlue (Tr : Type u) (Q : Type v) (prefixOf : WNat → Tr → Q)
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun Tr Q prefixOf T clf => conclusionGlue Tr Q prefixOf T clf
-    (@Dao.Core.Boundaries.prefixFactoredClosed (σTr Tr Q prefixOf T clf) (σQ Tr Q prefixOf T clf) (σprefixOf Tr Q prefixOf T clf)
+    (@Dao.Core.Kernel.Boundaries.prefixFactoredClosed (σTr Tr Q prefixOf T clf) (σQ Tr Q prefixOf T clf) (σprefixOf Tr Q prefixOf T clf)
     (σT Tr Q prefixOf T clf) (σclf Tr Q prefixOf T clf))
 
 open WenBridges.Guard in
@@ -94,9 +94,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Boundaries.lean"
+  daoFile := "formal/Dao/Core/Kernel/Boundaries.lean"
   wenThm := ``WenCone.prefix_factored_closed.DaoliKernelV2Export.prefix_factored_closed
-  daoThm := ``Dao.Core.Boundaries.prefixFactoredClosed
+  daoThm := ``Dao.Core.Kernel.Boundaries.prefixFactoredClosed
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

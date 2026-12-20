@@ -1,42 +1,42 @@
 import WenBridges.Common
-import Dao.Core.FiniteLog
+import Dao.Core.Kernel.FiniteLog
 
 /-!
-# Bridge & Bidirectional Transport (`Chain II`): 《文》 (`闭蕴破证`, `验过坏`, `读出判`) ↔ `Dao.Core.FiniteLog`
+# Bridge & Bidirectional Transport (`Chain II`): 《文》 (`闭蕴破证`, `验过坏`, `读出判`) ↔ `Dao.Core.Kernel.FiniteLog`
 
 Closes `Chain II` between the native Wen corpus (`wen/wen-native/01_c1_four_laws.wenz`, units
-`C2-HORIZON` and `C2-FIREWALL`) and `Dao.Core.FiniteLog` (`formal/Dao/Core/FiniteLog.lean`), with
+`C2-HORIZON` and `C2-FIREWALL`) and `Dao.Core.Kernel.FiniteLog` (`formal/Dao/Core/Kernel/FiniteLog.lean`), with
 strictly `#[]` axioms:
 
 1. **Registered grade-(c) instance bridge (`finite_log_split_passes_bad`)**:
-   `验过坏` (`sound_prefix_monitor_passes_bad`) ← `Dao.Core.FiniteLog.splitPassesBad`, substituting
+   `验过坏` (`sound_prefix_monitor_passes_bad`) ← `Dao.Core.Kernel.FiniteLog.splitPassesBad`, substituting
    the two-point tagged carrier `ULift.{u} Bool` (`⟨true⟩`'s prefixes from `tGood`, `⟨false⟩`'s
    prefixes from `tBad`, `D := fun _ => True`, `Safe ⟨b⟩ := if b then TailProp tGood else False` —
    constructing the Boolean unsafe witness `⟨false⟩` directly rather than importing unsafety of the
    original `tBad`, since `验过坏` has no `¬ TailProp tBad` premise). Checked by
    `WenBridges.Guard.run` and recorded in `wen/spec/bridges_ledger.json` (hash-locking
-   `formal/Dao/Core/FiniteLog.lean`).
+   `formal/Dao/Core/Kernel/FiniteLog.lean`).
 2. **Constructive `FiniteLog` theorems transported directly from exported Wen cones** (checked by
    `WenBridges.Guard.checkTransport` and `Guard.reach` to depend on the exported Wen theorems,
    exclude all `Dao.*` theorems while retaining `Dao.*` definitions in the target types, and use
    `#[]` axioms):
-   - `splitPassesBadFromWen : DaoStatement` (`Dao.Core.FiniteLog.splitPassesBad` from leaf `21` of
+   - `splitPassesBadFromWen : DaoStatement` (`Dao.Core.Kernel.FiniteLog.splitPassesBad` from leaf `21` of
      `闭蕴破证` `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`);
    - `splitRefutesClosedCertFromWen : DaoSplitRefutesClosedCertStatement`
-     (`Dao.Core.FiniteLog.splitRefutesClosedCert` from leaf `22` of `闭蕴破证` on `{x // D x}`);
+     (`Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert` from leaf `22` of `闭蕴破证` on `{x // D x}`);
    - `exactCertIffFibersFromWen : DaoExactCertIffFibersStatement`
-     (`Dao.Core.FiniteLog.exactCertIffFibers` from `读出判`
+     (`Dao.Core.Kernel.FiniteLog.exactCertIffFibers` from `读出判`
      `WenCone.reads_off_iff_fibers.DaoliKernelV2Export.reads_off_iff_fibers` on `{x // D x}`).
 
 ## Honest Scope Note (`exactRange` converse)
 
-The unconditional constructive theorems of `Dao.Core.FiniteLog` (`splitPassesBad`,
+The unconditional constructive theorems of `Dao.Core.Kernel.FiniteLog` (`splitPassesBad`,
 `splitRefutesClosedCert`, `exactCertIffFibers`, `splitRefutesExactCert`) are covered by the
 Wen-native laws `闭蕴破证`, `验过坏`, and `读出判`. The right-to-left converse of
-`Dao.Core.FiniteLog.exactRange` (`noSplitGivesExactPrefixCert`) is also constructive (`#[]` axioms)
+`Dao.Core.Kernel.FiniteLog.exactRange` (`noSplitGivesExactPrefixCert`) is also constructive (`#[]` axioms)
 *given* its explicit double-negation stability premise `∀ x, D x → ¬ ¬ Safe x → Safe x` (whereas the
 unrestricted converse without that stability premise implies classical double-negation elimination by
-`Dao.Core.FiniteLog.noSplitConverseIsClassical`), and has no counterpart in the Wen-native corpus.
+`Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical`), and has no counterpart in the Wen-native corpus.
 -/
 
 namespace WenBridges.FiniteLogSplitPassesBad
@@ -83,7 +83,7 @@ theorem falseVerdict (b : WBool) : WEq WBool b WBool.false ↔ toBool b = false 
            True.intro h))
      (fun _ => WEq.refl WBool WBool.false) b⟩
 
-/-! ## 1. Registered Grade-(c) Instance Bridge: `验过坏` ← `Dao.Core.FiniteLog.splitPassesBad` -/
+/-! ## 1. Registered Grade-(c) Instance Bridge: `验过坏` ← `Dao.Core.Kernel.FiniteLog.splitPassesBad` -/
 
 namespace WenEntry
 
@@ -118,11 +118,11 @@ namespace DaoEntry
 
 def hSplit (Tr : Type u) (Q : Type v) (prefixOf : Nat → Tr → Q) (D Safe : Tr → Prop)
     (T : Nat) : Prop :=
-  Dao.Core.FiniteLog.PrefixSplit prefixOf D Safe T
+  Dao.Core.Kernel.FiniteLog.PrefixSplit prefixOf D Safe T
 
 def hSound (Tr : Type u) (Q : Type v) (prefixOf : Nat → Tr → Q) (D Safe : Tr → Prop) (T : Nat)
     (alarm : Q → Bool) : Prop :=
-  Dao.Core.FiniteLog.SoundAlarm prefixOf D Safe T alarm
+  Dao.Core.Kernel.FiniteLog.SoundAlarm prefixOf D Safe T alarm
 
 def conclusion (Tr : Type u) (Q : Type v) (prefixOf : Nat → Tr → Q) (D Safe : Tr → Prop) (T : Nat)
     (alarm : Q → Bool) : Prop :=
@@ -137,7 +137,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion Tr Q prefixOf D Safe T alarm
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.FiniteLog.splitPassesBad
+  @Dao.Core.Kernel.FiniteLog.splitPassesBad
 
 /-! ### Substitutions and glue over the Wen telescope -/
 
@@ -264,7 +264,7 @@ theorem conclusionGlue (Tr : Type u) (Q : Type v) (prefixOf : WNat → Tr → Q)
 theorem wenFromDao : WenStatement.{u, v} :=
   fun Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound =>
     conclusionGlue Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound
-      (@Dao.Core.FiniteLog.splitPassesBad
+      (@Dao.Core.Kernel.FiniteLog.splitPassesBad
         (σTr Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
         (σQ Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
         (σprefixOf Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound)
@@ -283,9 +283,9 @@ def spec : Spec where
   wenUnit := "C2-FIREWALL"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/FiniteLog.lean"
+  daoFile := "formal/Dao/Core/Kernel/FiniteLog.lean"
   wenThm := ``WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.sound_prefix_monitor_passes_bad
-  daoThm := ``Dao.Core.FiniteLog.splitPassesBad
+  daoThm := ``Dao.Core.Kernel.FiniteLog.splitPassesBad
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
@@ -333,14 +333,14 @@ def spec : Spec where
 
 #eval WenBridges.Guard.run spec `WenBridges.FiniteLogSplitPassesBad
 
-/-! ## 2. Reverse Transports: Constructive `Dao.Core.FiniteLog` Directly From Exported Wen Cones
+/-! ## 2. Reverse Transports: Constructive `Dao.Core.Kernel.FiniteLog` Directly From Exported Wen Cones
 
 Analogue of `GfpFixed.daoFromWenPair` and `RepairFromWen`: derives the constructive core of
-`Dao.Core.FiniteLog` (`splitPassesBad`, `splitRefutesClosedCert`, `exactCertIffFibers`) directly
+`Dao.Core.Kernel.FiniteLog` (`splitPassesBad`, `splitRefutesClosedCert`, `exactCertIffFibers`) directly
 from the exported Wen laws `闭蕴破证` (`agree_refutes_closed_cert`) and `读出判`
 (`reads_off_iff_fibers`), using zero `Dao.*` theorems and `#[]` axioms. -/
 
-/-- `Dao.Core.FiniteLog.splitPassesBad` transported directly from leaf `21` (second conjunct) of
+/-- `Dao.Core.Kernel.FiniteLog.splitPassesBad` transported directly from leaf `21` (second conjunct) of
 the exported Wen law `闭蕴破证` (`agree_refutes_closed_cert`), at `PropU x := D x ∧ Safe x` and
 `cert x := alarm (prefixOf T x) = false`. -/
 theorem splitPassesBadFromWen : DaoStatement.{u, v} :=
@@ -362,14 +362,14 @@ theorem splitPassesBadFromWen : DaoStatement.{u, v} :=
 
 def DaoSplitRefutesClosedCertStatement.{i, j} : Prop :=
   ∀ (Tr : Type i) (Q : Type j) (prefixOf : Nat → Tr → Q) (D Safe : Tr → Prop) (T : Nat)
-    (hSplit : Dao.Core.FiniteLog.PrefixSplit prefixOf D Safe T) (cert : Tr → Prop)
-    (hClosed : Dao.Core.Observation.Closed (fun a b => prefixOf T a = prefixOf T b) cert),
+    (hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit prefixOf D Safe T) (cert : Tr → Prop)
+    (hClosed : Dao.Core.Kernel.Observation.Closed (fun a b => prefixOf T a = prefixOf T b) cert),
     ¬ ((∀ x, D x → Safe x → cert x) ∧ (∀ x, D x → cert x → Safe x))
 
 theorem daoSplitRefutesClosedCertIsDao : DaoSplitRefutesClosedCertStatement.{u, v} :=
-  @Dao.Core.FiniteLog.splitRefutesClosedCert
+  @Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert
 
-/-- `Dao.Core.FiniteLog.splitRefutesClosedCert` transported directly from leaf `22` (third conjunct)
+/-- `Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert` transported directly from leaf `22` (third conjunct)
 of the exported Wen law `闭蕴破证` (`agree_refutes_closed_cert`) on the admitted subtype `{x // D x}`. -/
 theorem splitRefutesClosedCertFromWen : DaoSplitRefutesClosedCertStatement.{u, v} :=
   fun Tr Q prefixOf D Safe T hSplit cert hClosed =>
@@ -423,13 +423,13 @@ private theorem roBiIff {a b c d : Prop} (ac : a ↔ c) (bd : b ↔ d) :
 
 def DaoExactCertIffFibersStatement.{i, j} : Prop :=
   ∀ (Tr : Type i) (Q : Type j) (prefixOf : Nat → Tr → Q) (D Safe : Tr → Prop) (T : Nat),
-    Dao.Core.FiniteLog.ExactPrefixCert prefixOf D Safe T ↔
+    Dao.Core.Kernel.FiniteLog.ExactPrefixCert prefixOf D Safe T ↔
       ∀ x y, D x → D y → prefixOf T x = prefixOf T y → (Safe x ↔ Safe y)
 
 theorem daoExactCertIffFibersIsDao : DaoExactCertIffFibersStatement.{u, v} :=
-  @Dao.Core.FiniteLog.exactCertIffFibers
+  @Dao.Core.Kernel.FiniteLog.exactCertIffFibers
 
-/-- `Dao.Core.FiniteLog.exactCertIffFibers` transported directly from the exported Wen law `读出判`
+/-- `Dao.Core.Kernel.FiniteLog.exactCertIffFibers` transported directly from the exported Wen law `读出判`
 (`reads_off_iff_fibers`) on the admitted subtype `{x // D x}`. -/
 theorem exactCertIffFibersFromWen : DaoExactCertIffFibersStatement.{u, v} :=
   fun Tr Q prefixOf D Safe T =>
@@ -452,15 +452,15 @@ theorem exactCertIffFibersFromWen : DaoExactCertIffFibersStatement.{u, v} :=
        | ⟨d, hd⟩ => ⟨d, fun x hx => hd ⟨x, hx⟩⟩⟩
 
 #eval WenBridges.Guard.checkTransport ``splitPassesBadFromWen ``DaoStatement
-  ``Dao.Core.FiniteLog.splitPassesBad
+  ``Dao.Core.Kernel.FiniteLog.splitPassesBad
   [``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert]
 
 #eval WenBridges.Guard.checkTransport ``splitRefutesClosedCertFromWen
-  ``DaoSplitRefutesClosedCertStatement ``Dao.Core.FiniteLog.splitRefutesClosedCert
+  ``DaoSplitRefutesClosedCertStatement ``Dao.Core.Kernel.FiniteLog.splitRefutesClosedCert
   [``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert]
 
 #eval WenBridges.Guard.checkTransport ``exactCertIffFibersFromWen
-  ``DaoExactCertIffFibersStatement ``Dao.Core.FiniteLog.exactCertIffFibers
+  ``DaoExactCertIffFibersStatement ``Dao.Core.Kernel.FiniteLog.exactCertIffFibers
   [``WenCone.reads_off_iff_fibers.DaoliKernelV2Export.reads_off_iff_fibers]
 
 open Lean in

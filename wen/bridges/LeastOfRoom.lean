@@ -1,14 +1,14 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-余地至低 and `Dao.Core.Observation.leastOfRoom`. Translate both lists and the allocation pointwise.
+余地至低 and `Dao.Core.Kernel.Observation.leastOfRoom`. Translate both lists and the allocation pointwise.
 Eligibility carries a Wen witness and the order compares all matching representatives.
 -/
 
 namespace WenBridges.LeastOfRoom
 
-open WenBridges Dao.Core.Observation
+open WenBridges Dao.Core.Kernel.Observation
 
 noncomputable section
 universe u v w
@@ -196,7 +196,7 @@ def DaoStatement.{i} : Prop :=
     DaoEntry.conclusion C rest eligible o
 
 theorem daoStatementIsDao : DaoStatement.{u} :=
-  @Dao.Core.Observation.leastOfRoom
+  @Dao.Core.Kernel.Observation.leastOfRoom
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -258,7 +258,7 @@ theorem conclusionGlue (C : Type u) (ds : WList C) (rest : WList C) (eligible : 
 
 theorem wenFromDao : WenStatement.{u} :=
   fun C ds rest eligible better rising room o optimum => conclusionGlue C ds rest eligible better rising room o optimum
-    (@Dao.Core.Observation.leastOfRoom (σC C ds rest eligible better rising room o optimum)
+    (@Dao.Core.Kernel.Observation.leastOfRoom (σC C ds rest eligible better rising room o optimum)
     (σds C ds rest eligible better rising room o optimum)
     (σrest C ds rest eligible better rising room o optimum)
     (σeligible C ds rest eligible better rising room o optimum)
@@ -276,9 +276,9 @@ def spec : Spec where
   wenUnit := "C5-ATTN-COMP"
   wenFile := "wen/wen-native/03_c3_compression_and_iso.wenz"
   wenCoreFile := "wen/wen-core/03_c3_compression_and_iso.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.least_of_room.DaoliKernelV2Export.least_of_room
-  daoThm := ``Dao.Core.Observation.leastOfRoom
+  daoThm := ``Dao.Core.Kernel.Observation.leastOfRoom
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

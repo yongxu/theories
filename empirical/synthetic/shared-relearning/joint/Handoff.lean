@@ -13,7 +13,7 @@ that the floating point learner has been formalized.
 -/
 namespace PaidConcepts.Handoff
 
-open Dao.Core.Observation
+open Dao.Core.Kernel.Observation
 open WenBridges.ExactSummaryIffFibers (daoFromWen)
 
 structure Desk where
@@ -211,7 +211,7 @@ run_cmd do
             ``WenCone.exact_summary_iff_fibers.DaoliKernelV2Export.exact_summary_iff_fibers] do
     unless deps.contains n do
       throwError "missing proof dependency: {n}"
-  if deps.contains ``Dao.Core.Observation.exactSummaryIffFibers then
+  if deps.contains ``Dao.Core.Kernel.Observation.exactSummaryIffFibers then
     throwError "the exported Wen proof has been bypassed"
 
 #print axioms paid

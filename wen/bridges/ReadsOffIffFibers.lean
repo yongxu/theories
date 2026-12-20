@@ -1,8 +1,8 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-读出判 and `Dao.Core.Observation.readsOffIffFibers`. The decoder and the fibre test use the same
+读出判 and `Dao.Core.Kernel.Observation.readsOffIffFibers`. The decoder and the fibre test use the same
 carriers in both transports.
 -/
 
@@ -63,7 +63,7 @@ def DaoStatement.{i, j} : Prop :=
     DaoEntry.conclusion S Q q P
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Observation.readsOffIffFibers
+  @Dao.Core.Kernel.Observation.readsOffIffFibers
 
 theorem conclusionIff (S : Type u) (Q : Type v) (q : S → Q) (P : S → Prop) :
     WenEntry.conclusion S Q q P ↔ DaoEntry.conclusion S Q q P :=
@@ -77,7 +77,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 
 theorem wenFromDao : WenStatement.{u, v} :=
   fun S Q q P => (conclusionIff S Q q P).mpr
-    (@Dao.Core.Observation.readsOffIffFibers S Q q P)
+    (@Dao.Core.Kernel.Observation.readsOffIffFibers S Q q P)
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -87,9 +87,9 @@ def spec : Spec where
   wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.reads_off_iff_fibers.DaoliKernelV2Export.reads_off_iff_fibers
-  daoThm := ``Dao.Core.Observation.readsOffIffFibers
+  daoThm := ``Dao.Core.Kernel.Observation.readsOffIffFibers
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

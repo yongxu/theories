@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parity verifier between Lean `Dao.Core.SituationOperator.Wire` and SitOp JSON specs.
+"""Parity verifier between Lean `Dao.Core.WenSemantics.SituationOperator.Wire` and SitOp JSON specs.
 
 Pure Python 3 standard library only, `EXACT_LEAN=0`, `PYTHONDONTWRITEBYTECODE=1`,
 100% `-O` safe (zero bare `assert` statements; errors are accumulated explicitly).
@@ -538,7 +538,8 @@ def main() -> int:
     status = "PASS" if not errors else "FAIL"
 
     print(f"sitop-wire-parity: {status}")
-    print(f"  lean_wire_source: formal/Dao/Core/SituationOperator.lean ({len(decl_order)}/{len(EXPECTED_WIRE_FUNCTIONS)} Wire functions)")
+    lean_rel = lean_path.relative_to(repo_root).as_posix()
+    print(f"  lean_wire_source: {lean_rel} ({len(decl_order)}/{len(EXPECTED_WIRE_FUNCTIONS)} Wire functions)")
     print(f"  wire_enum_counts: {wire_counts_str}")
     print(f"  schema_spec:      {schema_rel} ($defs enums matched: {matched_defs}/{len(SCHEMA_DEF_TO_WIRE)})")
     print(f"  parent_laws:      {parent_rel} (seed laws: {seed_law_count}/{len(wire_map.get('seedLawWire', []))})")

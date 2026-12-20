@@ -1,14 +1,14 @@
 import WenBridges.Common
-import Dao.Core.Unfolding
+import Dao.Core.Kernel.Unfolding
 
 /-!
-局精判 and `Dao.Core.Unfolding.localExactIffTraceExact`. Use the two labelled step functions as
+局精判 and `Dao.Core.Kernel.Unfolding.localExactIffTraceExact`. Use the two labelled step functions as
 process records. Conversion preserves the whole action list and both endpoints.
 -/
 
 namespace WenBridges.LocalExactIffTraceExact
 
-open WenBridges Dao.Core.Unfolding
+open WenBridges Dao.Core.Kernel.Unfolding
 
 noncomputable section
 universe u v w
@@ -123,7 +123,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion State Action Other P Q q
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.Unfolding.localExactIffTraceExact
+  @Dao.Core.Kernel.Unfolding.localExactIffTraceExact
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -160,7 +160,7 @@ theorem conclusionGlue (S : Type u) (A : Type v) (O : Type w) (LP : S → A → 
 
 theorem wenFromDao : WenStatement.{u, v, w} :=
   fun S A O LP LQ q => conclusionGlue S A O LP LQ q
-    (@Dao.Core.Unfolding.localExactIffTraceExact (σState S A O LP LQ q) (σAction S A O LP LQ q) (σOther S A O LP LQ q) (σP S A O LP LQ q)
+    (@Dao.Core.Kernel.Unfolding.localExactIffTraceExact (σState S A O LP LQ q) (σAction S A O LP LQ q) (σOther S A O LP LQ q) (σP S A O LP LQ q)
     (σQ S A O LP LQ q) (σq S A O LP LQ q))
 
 open WenBridges.Guard in
@@ -171,9 +171,9 @@ def spec : Spec where
   wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Unfolding.lean"
+  daoFile := "formal/Dao/Core/Kernel/Unfolding.lean"
   wenThm := ``WenCone.local_exact_iff_trace_exact.DaoliKernelV2Export.local_exact_iff_trace_exact
-  daoThm := ``Dao.Core.Unfolding.localExactIffTraceExact
+  daoThm := ``Dao.Core.Kernel.Unfolding.localExactIffTraceExact
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

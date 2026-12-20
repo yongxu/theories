@@ -1,7 +1,7 @@
 import WenBridges.Common
 
 /-!
-# Bridge: 环戾拒全局 `cover_mobius_holonomy_refutes_global` → `Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection`
+# Bridge: 环戾拒全局 `cover_mobius_holonomy_refutes_global` → `Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection`
 
 Grade (c), **instance** (see "Grades of correspondence" in `wen/bridges/README.md`). The Dao theorem
 says that any horizon atlas with a closed transport loop whose monodromy has no fixed point has no
@@ -20,7 +20,7 @@ twist (`莫比乌斯扭`, identity on two overlaps and the flip on the third) ha
 What is specialised: the atlas, the loop and the value type are fixed; the Dao theorem's
 arbitrary-loop, arbitrary-atlas generality is not used. Wen side: `wen/wen-native/01_c1_four_laws.wenz`,
 unit `C2-COVER` (same law in `wen/wen-core/01_c1_four_laws.wenc`), exported into
-`WenCone.cover_mobius_holonomy_refutes_global`. Dao side: `formal/Dao/Core/ScaleUnit.lean`.
+`WenCone.cover_mobius_holonomy_refutes_global`. Dao side: `formal/Dao/Core/Structure/HorizonAtlas.lean`.
 -/
 
 namespace WenBridges.TwistHolonomyRefutesGlobalSection
@@ -55,18 +55,18 @@ theorem wenStatementIsExport : WenStatement :=
 namespace DaoEntry
 
 def conclusion (Patch : Type u) (Claim : Type v) (Val : Type w)
-    (A : Dao.Core.ScaleUnit.HorizonAtlas Patch Claim Val) (tw : Dao.Core.ScaleUnit.TwistHolonomy A) :
+    (A : Dao.Core.Structure.HorizonAtlas.HorizonAtlas Patch Claim Val) (tw : Dao.Core.Structure.HorizonAtlas.TwistHolonomy A) :
     Prop :=
-  ¬ Dao.Core.ScaleUnit.GlobalSection A
+  ¬ Dao.Core.Structure.HorizonAtlas.GlobalSection A
 
 end DaoEntry
 
 def DaoStatement.{a, b, c} : Prop :=
-  ∀ (Patch : Type a) (Claim : Type b) (Val : Type c) (A : Dao.Core.ScaleUnit.HorizonAtlas Patch Claim Val)
-    (tw : Dao.Core.ScaleUnit.TwistHolonomy A), DaoEntry.conclusion Patch Claim Val A tw
+  ∀ (Patch : Type a) (Claim : Type b) (Val : Type c) (A : Dao.Core.Structure.HorizonAtlas.HorizonAtlas Patch Claim Val)
+    (tw : Dao.Core.Structure.HorizonAtlas.TwistHolonomy A), DaoEntry.conclusion Patch Claim Val A tw
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection
+  @Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection
 
 /-! ## 4. The substitution and the glue (use neither theorem) -/
 
@@ -91,7 +91,7 @@ def σVal : Type := WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Ex
 
 /-- The Möbius cover as a Dao horizon atlas: patch `i` covers `i` and its successor and admits `g`
 iff `g` crosses the overlap `i → cover_next i` by the Wen transport (`覆全`, read at `i`). -/
-def σA : Dao.Core.ScaleUnit.HorizonAtlas CoverSite CoverSite
+def σA : Dao.Core.Structure.HorizonAtlas.HorizonAtlas CoverSite CoverSite
     WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Bool where
   covers i c := c = i ∨ c = cover_next i
   admissible i g :=
@@ -100,7 +100,7 @@ def σA : Dao.Core.ScaleUnit.HorizonAtlas CoverSite CoverSite
       (g (cover_next i)) (bool_xor (mobius_twist i) (g i))
 
 /-- The transport step across the overlap `i → cover_next i`. -/
-def step (i : CoverSite) : Dao.Core.ScaleUnit.TransportStep σA i (cover_next i) where
+def step (i : CoverSite) : Dao.Core.Structure.HorizonAtlas.TransportStep σA i (cover_next i) where
   patch := i
   covSrc := Or.inl (Eq.refl i)
   covDst := Or.inr (Eq.refl (cover_next i))
@@ -108,7 +108,7 @@ def step (i : CoverSite) : Dao.Core.ScaleUnit.TransportStep σA i (cover_next i)
   preserves := fun g h => (eqIff _ _).mp h
 
 /-- The loop `a → b → c → a`; its monodromy is `bool_neg`, which has no fixed point. -/
-def σtw : Dao.Core.ScaleUnit.TwistHolonomy σA where
+def σtw : Dao.Core.Structure.HorizonAtlas.TwistHolonomy σA where
   base := CoverSite.cover_site_a
   loop := .cons (step CoverSite.cover_site_a) (.cons (step CoverSite.cover_site_b)
     (.cons (step CoverSite.cover_site_c) (.nil CoverSite.cover_site_a)))
@@ -121,13 +121,13 @@ of `σA` (the same equations, patch by patch). -/
 theorem conclusionGlue (h : DaoEntry.conclusion σPatch σClaim σVal σA σtw) : WenEntry.conclusion :=
   fun hw => falseIff.mpr
     (h (WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists.rec
-      (motive := fun _ => Dao.Core.ScaleUnit.GlobalSection σA)
+      (motive := fun _ => Dao.Core.Structure.HorizonAtlas.GlobalSection σA)
       (fun g hg => Exists.intro g (fun k => hg k)) hw))
 
 /-! ## 5. One transport: the Wen law from the Dao theorem at the substitution -/
 
 theorem wenFromDao : WenStatement :=
-  conclusionGlue (@Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection σPatch σClaim σVal σA σtw)
+  conclusionGlue (@Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection σPatch σClaim σVal σA σtw)
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -138,8 +138,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.cover_mobius_holonomy_refutes_global
-  daoThm := ``Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection
-  daoFile := "formal/Dao/Core/ScaleUnit.lean"
+  daoThm := ``Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection
+  daoFile := "formal/Dao/Core/Structure/HorizonAtlas.lean"
   -- the cone has no `And`; the conclusion is one leaf
   wenAnd := ``And
   wenAndIntro := ``And.intro

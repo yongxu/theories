@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-优缺判 and `Dao.Core.Observation.optimaLackIffBounded`. Predicates on allocations keep their
+优缺判 and `Dao.Core.Kernel.Observation.optimaLackIffBounded`. Predicates on allocations keep their
 original witness through pointwise conversion. Room, rising orders and optimality transport in
 both directions over these witnesses.
 -/
 
 namespace WenBridges.OptimaLackIffBounded
 
-open WenBridges Dao.Core.Observation
+open WenBridges Dao.Core.Kernel.Observation
 
 noncomputable section
 universe u v w
@@ -241,7 +241,7 @@ def DaoStatement.{i} : Prop :=
     DaoEntry.conclusion C ds rest c B acceptable
 
 theorem daoStatementIsDao : DaoStatement.{u} :=
-  @Dao.Core.Observation.optimaLackIffBounded
+  @Dao.Core.Kernel.Observation.optimaLackIffBounded
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -279,7 +279,7 @@ theorem conclusionGlue (C : Type u) (ds : WList C) (rest : WList C) (c : C) (mem
 
 theorem wenFromDao : WenStatement.{u} :=
   fun C ds rest c mem B acceptable => conclusionGlue C ds rest c mem B acceptable
-    (@Dao.Core.Observation.optimaLackIffBounded (σC C ds rest c mem B acceptable) (σds C ds rest c mem B acceptable)
+    (@Dao.Core.Kernel.Observation.optimaLackIffBounded (σC C ds rest c mem B acceptable) (σds C ds rest c mem B acceptable)
     (σrest C ds rest c mem B acceptable) (σc C ds rest c mem B acceptable)
     (memGlue C ds rest c mem B acceptable) (σB C ds rest c mem B acceptable)
     (σacceptable C ds rest c mem B acceptable))
@@ -292,9 +292,9 @@ def spec : Spec where
   wenUnit := "C5-ATTN-COMP"
   wenFile := "wen/wen-native/03_c3_compression_and_iso.wenz"
   wenCoreFile := "wen/wen-core/03_c3_compression_and_iso.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.optima_lack_iff_bounded.DaoliKernelV2Export.optima_lack_iff_bounded
-  daoThm := ``Dao.Core.Observation.optimaLackIffBounded
+  daoThm := ``Dao.Core.Kernel.Observation.optimaLackIffBounded
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

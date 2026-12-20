@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.JointKernel
+import Dao.Core.Kernel.JointKernel
 
 /-!
-达升判 and `Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed`. The only process action
+达升判 and `Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed`. The only process action
 witnesses the binary edge R. Both implications preserve the same observable predicate.
 -/
 
 namespace WenBridges.ReachLiftIffReadableKernelsClosed
 
-open WenBridges Dao.Core.Persistence Dao.Core.Observation Dao.Core.Unfolding
-open Dao.Core.JointKernel
+open WenBridges Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.Observation Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.JointKernel
 
 noncomputable section
 universe u v w
@@ -90,7 +90,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion S A O P q
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed
+  @Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -117,7 +117,7 @@ theorem conclusionGlue (S : Type u) (O : Type w) (R : S → S → Prop) (q : S �
 
 theorem wenFromDao : WenStatement.{u, w} :=
   fun S O R q => conclusionGlue S O R q
-    (@Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed (σS S O R q) (σA S O R q) (σO S O R q) (σP S O R q) (σq S O R q))
+    (@Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed (σS S O R q) (σA S O R q) (σO S O R q) (σP S O R q) (σq S O R q))
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -127,9 +127,9 @@ def spec : Spec where
   wenUnit := "C2-JOINT"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/JointKernel.lean"
+  daoFile := "formal/Dao/Core/Kernel/JointKernel.lean"
   wenThm := ``WenCone.reach_lift_iff_readable_kernels_closed.DaoliKernelV2Export.reach_lift_iff_readable_kernels_closed
-  daoThm := ``Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed
+  daoThm := ``Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

@@ -1,14 +1,14 @@
 import WenBridges.Common
 
 /-!
-# Bridge: 全序破交 `total_refutes_crossed_relations` ↔ `Dao.Core.Composition.totalRefutesCrossedRelations`
+# Bridge: 全序破交 `total_refutes_crossed_relations` ↔ `Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations`
 
 Grade (b), entry-wise equivalent sentence (as `AgreeRefutesClosedCert`, see `wen/bridges/README.md`).
 
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-COVER` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into
 `WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.total_refutes_crossed_relations`.
-Dao side: `formal/Dao/Core/Composition.lean`.
+Dao side: `formal/Dao/Core/Structure/OrderAndCycles.lean`.
 
 Telescope (both sides, same order): `C S live le hTotal c d a b hCA hCnB hDB hDnA`; conclusion: no
 relation `le` preserves liveness in every context. Wen's own `Or`, `Not`, `False` are bridged by
@@ -105,7 +105,7 @@ def DaoStatement.{w₁, w₂} : Prop :=
     DaoEntry.conclusion C S live le
 
 theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Composition.totalRefutesCrossedRelations
+  @Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
 
 /-! ## 4. Entry-wise equivalence (uses neither theorem; checked by the guard below) -/
 
@@ -145,7 +145,7 @@ theorem daoFromWen : DaoStatement.{u, v} :=
 theorem wenFromDao : WenStatement.{u, v} :=
   fun C S live le hTotal c d a b hCA hCnB hDB hDnA =>
     (conclusionIff C S live le).mpr
-      (Dao.Core.Composition.totalRefutesCrossedRelations live le ((hTotalIff C S live le).mp hTotal)
+      (Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations live le ((hTotalIff C S live le).mp hTotal)
         ((hCAIff C S live le c d a b).mp hCA) ((hCnBIff C S live le c d a b).mp hCnB)
         ((hDBIff C S live le c d a b).mp hDB) ((hDnAIff C S live le c d a b).mp hDnA))
 
@@ -160,8 +160,8 @@ def spec : Spec where
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.total_refutes_crossed_relations
-  daoThm := ``Dao.Core.Composition.totalRefutesCrossedRelations
-  daoFile := "formal/Dao/Core/Composition.lean"
+  daoThm := ``Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
+  daoFile := "formal/Dao/Core/Structure/OrderAndCycles.lean"
   -- the cone has no `And`; the conclusion is one leaf, so these names are never matched
   wenAnd := ``And
   wenAndIntro := ``And.intro

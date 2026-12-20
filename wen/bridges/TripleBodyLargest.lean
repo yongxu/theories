@@ -1,15 +1,15 @@
 import WenBridges.Common
-import Dao.Core.Unit
+import Dao.Core.Kernel.Unit
 
 /-!
-身极 and `Dao.Core.Unit.Triple.bodyLargest`. Build the Dao triple from the three Wen projections.
+身极 and `Dao.Core.Kernel.Unit.Triple.bodyLargest`. Build the Dao triple from the three Wen projections.
 Containment and step closure form its viability certificate.
 -/
 
 namespace WenBridges.TripleBodyLargest
 
-open WenBridges Dao.Core.Persistence Dao.Core.Observation Dao.Core.Unfolding
-open Dao.Core.Unit
+open WenBridges Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.Observation Dao.Core.Kernel.Unfolding
+open Dao.Core.Kernel.Unit
 
 noncomputable section
 universe u v w
@@ -46,7 +46,7 @@ theorem jointIff {S : Type u} {O : Type w} {A : Type v}
     (R : S → S → Prop) (P : Process S A) (q : S → O)
     (edges : ∀ x y, R x y ↔ ∃ a, P.step x a y) {G H : S → Prop}
     (guards : ∀ x, G x ↔ H x) (s : S) : WJointKernel S O R q G s ↔
-      Dao.Core.JointKernel.JointKernel P q H s := by
+      Dao.Core.Kernel.JointKernel.JointKernel P q H s := by
   apply PathReading.kernelIff (PathReading.reachIff (pathRules (WWithJumps S O R q)) _) guards
   intro x y
   exact iffTrans (orReading (edges x y) (eqIff (q x) (q y))) (PathReading.jumpStep P q x y)
@@ -62,15 +62,15 @@ private theorem pairIff {a b c d : Prop} (ac : a ↔ c) (bd : b ↔ d) :
    fun h => WAnd.intro _ _ (ac.mpr h.1) (bd.mpr h.2)⟩
 
 private def tripleOf {S : Type u} {A : Type v} {O : Type w} (T : WTriple S A O) :
-    Dao.Core.Unit.Triple S A O :=
+    Dao.Core.Kernel.Unit.Triple S A O :=
   ⟨⟨WTripleProc S A O T⟩, WTripleWindow S A O T, WTripleGuard S A O T⟩
 
 theorem liveIff {S : Type u} {A : Type v} {O : Type w} (T : WTriple S A O) (x : S) :
     WTripleLiveGuard S A O T x ↔ (tripleOf T).liveGuard x := by
   apply pairIff (iffRefl _)
   constructor
-  · exact fun h => WExists.rec (motive := fun _ => Dao.Core.JointKernel.CanStep (tripleOf T).proc x)
-      (fun y ha => WExists.rec (motive := fun _ => Dao.Core.JointKernel.CanStep (tripleOf T).proc x)
+  · exact fun h => WExists.rec (motive := fun _ => Dao.Core.Kernel.JointKernel.CanStep (tripleOf T).proc x)
+      (fun y ha => WExists.rec (motive := fun _ => Dao.Core.Kernel.JointKernel.CanStep (tripleOf T).proc x)
         (fun a e => ⟨a, y, e⟩) ha) h
   · exact fun ⟨a, y, he⟩ => WExists.intro _ _ y (WExists.intro _ _ a he)
 
@@ -124,7 +124,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion S A O T s
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.Unit.Triple.bodyLargest
+  @Dao.Core.Kernel.Unit.Triple.bodyLargest
 
 /-! The substitutions and glue take the full Wen telescope. -/
 
@@ -177,7 +177,7 @@ theorem conclusionGlue (S : Type u) (A : Type v) (O : Type w) (T : WTriple S A O
 
 theorem wenFromDao : WenStatement.{u, v, w} :=
   fun S A O T C hW hCl hF s hs => conclusionGlue S A O T C hW hCl hF s hs
-    (@Dao.Core.Unit.Triple.bodyLargest (σS S A O T C hW hCl hF s hs) (σA S A O T C hW hCl hF s hs) (σO S A O T C hW hCl hF s hs)
+    (@Dao.Core.Kernel.Unit.Triple.bodyLargest (σS S A O T C hW hCl hF s hs) (σA S A O T C hW hCl hF s hs) (σO S A O T C hW hCl hF s hs)
     (σT S A O T C hW hCl hF s hs) (σK S A O T C hW hCl hF s hs) (certGlue S A O T C hW hCl hF s hs)
     (hClGlue S A O T C hW hCl hF s hs) (σs S A O T C hW hCl hF s hs) (hsGlue S A O T C hW hCl hF s hs))
 
@@ -189,9 +189,9 @@ def spec : Spec where
   wenUnit := "C3-UNIT"
   wenFile := "wen/wen-native/02_c2_emergence_and_genesis.wenz"
   wenCoreFile := "wen/wen-core/02_c2_emergence_and_genesis.wenc"
-  daoFile := "formal/Dao/Core/Unit.lean"
+  daoFile := "formal/Dao/Core/Kernel/Unit.lean"
   wenThm := ``WenCone.triple_body_largest.DaoliKernelV2Export.triple_body_largest
-  daoThm := ``Dao.Core.Unit.Triple.bodyLargest
+  daoThm := ``Dao.Core.Kernel.Unit.Triple.bodyLargest
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport
@@ -230,8 +230,8 @@ def spec : Spec where
   daoFromWen := .anonymous
   wenFromDao := ``wenFromDao
   dataBridges := [
-    (``WTripleLiveGuard, ``Dao.Core.Unit.Triple.liveGuard, ``liveIff),
-    (``WJointKernel, ``Dao.Core.JointKernel.JointKernel, ``jointIff)]
+    (``WTripleLiveGuard, ``Dao.Core.Kernel.Unit.Triple.liveGuard, ``liveIff),
+    (``WJointKernel, ``Dao.Core.Kernel.JointKernel.JointKernel, ``jointIff)]
   helpers := []
 
 #eval WenBridges.Guard.run spec `WenBridges.TripleBodyLargest

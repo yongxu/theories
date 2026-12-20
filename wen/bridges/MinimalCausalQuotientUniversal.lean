@@ -1,8 +1,8 @@
 import WenBridges.Common
-import Dao.Core.CausalCompression
+import Dao.Core.Structure.CausalCompression
 
 /-!
-# Bridge: 极小因果商 `minimal_causal_quotient_universal` ← `Dao.Core.CausalCompression.minimalCausalQuotientUniversal`
+# Bridge: 极小因果商 `minimal_causal_quotient_universal` ← `Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal`
 
 Grade (c), **instance** at `Type 0` (see `wen/bridges/README.md`). Packages the Wen passive step
 `st : S → S` and surgical map `dos : I → S → S` into a single-channel `CausalCompressionSystem`
@@ -14,14 +14,14 @@ with `Idx := Unit`, `Val := fun _ => Unit`, `Mech := Option I` (`none` = passive
 Wen side: `wen/wen-native/03_c3_compression_and_iso.wenz`, unit `C5-ATTN-COMP`
 (`wen/wen-core/03_c3_compression_and_iso.wenc`), exported into
 `WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.minimal_causal_quotient_universal`.
-Dao side: `formal/Dao/Core/CausalCompression.lean`.
+Dao side: `formal/Dao/Core/Structure/CausalCompression.lean`.
 -/
 
 namespace WenBridges.MinimalCausalQuotientUniversal
 
 open WenBridges
-open Dao.Core.CausalCompression
-open Dao.Core.SurgicalIntervention
+open Dao.Core.Structure.CausalCompression
+open Dao.Core.Structure.SurgicalIntervention
 
 noncomputable section
 set_option linter.unusedVariables false
@@ -264,7 +264,7 @@ def conclusion {S : Type u} {Q : Type x} {Idx : Type v} {Val : Idx → Type w} {
       (∀ s, qMin s = factor (q s)) ∧
       (∀ g : Q' → QMin, (∀ s, qMin s = g (q s)) → ∀ k, g k = factor k)) ∧
   (∀ {Q' : Type x'} (q : S → Q') {reps : List S} {ys : List Q'},
-    IsCausalQuotient C q → Dao.Core.Arithmetic.DistinctUnder (CausalEquiv C) reps →
+    IsCausalQuotient C q → Dao.Core.Kernel.Arithmetic.DistinctUnder (CausalEquiv C) reps →
     (∀ s, s ∈ reps → q s ∈ ys) →
     reps.length ≤ ys.length)
 
@@ -279,7 +279,7 @@ def DaoStatement.{i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈} : Prop :=
 
 theorem daoStatementIsDao :
     DaoStatement.{u₁, u₂, u₃, u₄, u₅, u₆, u₇, u₈} :=
-  @Dao.Core.CausalCompression.minimalCausalQuotientUniversal
+  @Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal
 
 /-! ### Substitutions and glue over the Wen telescope -/
 
@@ -369,7 +369,7 @@ theorem conclusionGlue (S Out I : Type) (ev : S → Out) (st : S → S) (dos : I
 theorem wenFromDao : WenStatement :=
   fun S Out I ev st dos QMin qMin hReal =>
     conclusionGlue S Out I ev st dos QMin qMin hReal
-      (@Dao.Core.CausalCompression.minimalCausalQuotientUniversal.{0, 0, 0, 0, 0, 0, 0, 0}
+      (@Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal.{0, 0, 0, 0, 0, 0, 0, 0}
         (σS S Out I ev st dos QMin qMin hReal)
         (σQ S Out I ev st dos QMin qMin hReal)
         (σIdx S Out I ev st dos QMin qMin hReal)
@@ -390,9 +390,9 @@ def spec : Spec where
   wenUnit := "C5-ATTN-COMP"
   wenFile := "wen/wen-native/03_c3_compression_and_iso.wenz"
   wenCoreFile := "wen/wen-core/03_c3_compression_and_iso.wenc"
-  daoFile := "formal/Dao/Core/CausalCompression.lean"
+  daoFile := "formal/Dao/Core/Structure/CausalCompression.lean"
   wenThm := ``WenCone.minimal_causal_quotient_universal.DaoliKernelV2Export.minimal_causal_quotient_universal
-  daoThm := ``Dao.Core.CausalCompression.minimalCausalQuotientUniversal
+  daoThm := ``Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

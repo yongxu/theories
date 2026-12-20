@@ -1,14 +1,14 @@
 import WenBridges.Common
-import Dao.Core.Observation
+import Dao.Core.Kernel.Observation
 
 /-!
-精摘判 and `Dao.Core.Observation.exactSummaryIffFibers`. Both sides quantify over all contexts and
+精摘判 and `Dao.Core.Kernel.Observation.exactSummaryIffFibers`. Both sides quantify over all contexts and
 the same decoding function.
 -/
 
 namespace WenBridges.ExactSummaryIffFibers
 
-open WenBridges Dao.Core.Observation
+open WenBridges Dao.Core.Kernel.Observation
 
 noncomputable section
 universe u v w
@@ -64,7 +64,7 @@ def DaoStatement.{i, j, k} : Prop :=
     DaoEntry.conclusion C S Q live q
 
 theorem daoStatementIsDao : DaoStatement.{u, v, w} :=
-  @Dao.Core.Observation.exactSummaryIffFibers
+  @Dao.Core.Kernel.Observation.exactSummaryIffFibers
 
 theorem conclusionIff (C : Type u) (S : Type v) (Q : Type w) (live : C → S → Prop) (q : S → Q) :
     WenEntry.conclusion C S Q live q ↔ DaoEntry.conclusion C S Q live q :=
@@ -79,7 +79,7 @@ theorem daoFromWen : DaoStatement.{u, v, w} :=
 
 theorem wenFromDao : WenStatement.{u, v, w} :=
   fun C S Q live q => (conclusionIff C S Q live q).mpr
-    (@Dao.Core.Observation.exactSummaryIffFibers C S Q live q)
+    (@Dao.Core.Kernel.Observation.exactSummaryIffFibers C S Q live q)
 
 open WenBridges.Guard in
 def spec : Spec where
@@ -89,9 +89,9 @@ def spec : Spec where
   wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  daoFile := "formal/Dao/Core/Observation.lean"
+  daoFile := "formal/Dao/Core/Kernel/Observation.lean"
   wenThm := ``WenCone.exact_summary_iff_fibers.DaoliKernelV2Export.exact_summary_iff_fibers
-  daoThm := ``Dao.Core.Observation.exactSummaryIffFibers
+  daoThm := ``Dao.Core.Kernel.Observation.exactSummaryIffFibers
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

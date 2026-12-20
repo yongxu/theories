@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 READOUT = HERE / "results" / "tr2_stage_b_readout.json"
 LEDGER = HERE / "results" / "daoli_trajectory_ledger.json"
 REPORT = HERE / "results" / "l5_bridge_report.json"
-LEAN = HERE.parents[2] / "formal" / "Dao" / "Alignment" / "TR2SplitBridge.lean"
+LEAN = HERE.parents[2] / "formal" / "Dao" / "Alignment" / "Evidence" / "TR2SplitBridge.lean"
 
 N = 1600
 CHECKPOINTS = ("qwen-base", "qwen-tuned", "olmo-base", "olmo-tuned")
