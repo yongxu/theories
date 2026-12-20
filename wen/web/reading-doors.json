@@ -1,0 +1,37 @@
+{
+  "schema": "dao-reading-v1",
+  "before": {
+    "question": "推着婴儿车，现在能进店吗？",
+    "observer": "门口的顾客",
+    "scope": "东门只有台阶，西门有坡道。只考虑下表三种情形，忽略其他障碍。",
+    "columns": [
+      {"id":"east","label":"东门开"},
+      {"id":"west","label":"西门开"},
+      {"id":"ramp","label":"坡道可用"}
+    ],
+    "visible": ["east","west"],
+    "rows": [
+      {"id":"closed","label":"两门都关","values":{"east":false,"west":false,"ramp":true},"answer":false},
+      {"id":"east_only","label":"只开东门","values":{"east":true,"west":false,"ramp":true},"answer":false},
+      {"id":"both","label":"两门都开","values":{"east":true,"west":true,"ramp":true},"answer":true}
+    ]
+  },
+  "current": {
+    "question": "推着婴儿车，现在能进店吗？",
+    "observer": "门口的顾客",
+    "scope": "东门只有台阶，西门有坡道。西门可以单开，坡道有时封修。忽略其他障碍。",
+    "columns": [
+      {"id":"east","label":"东门开"},
+      {"id":"west","label":"西门开"},
+      {"id":"ramp","label":"坡道可用"}
+    ],
+    "visible": ["east","west"],
+    "rows": [
+      {"id":"closed","label":"两门都关","values":{"east":false,"west":false,"ramp":true},"answer":false},
+      {"id":"east_only","label":"只开东门","values":{"east":true,"west":false,"ramp":true},"answer":false},
+      {"id":"both","label":"两门都开","values":{"east":true,"west":true,"ramp":true},"answer":true},
+      {"id":"west_only","label":"只开西门","values":{"east":false,"west":true,"ramp":true},"answer":true},
+      {"id":"repair","label":"双开，坡道封修","values":{"east":true,"west":true,"ramp":false},"answer":false}
+    ]
+  }
+}

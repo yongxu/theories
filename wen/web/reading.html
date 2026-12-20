@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>见道 · 换一处，再看</title>
+  <link rel="stylesheet" href="./reading.css">
+  <script type="module" src="./reading_workbench.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a id="home" href="./"><span lang="zh">见道</span><span id="back">活文工作台</span></a>
+    <div class="tools">
+      <button id="lang" type="button" disabled>EN</button>
+      <button id="open" type="button">打开文件</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="save" class="primary" type="button" disabled>导出两版</button>
+    </div>
+  </div>
+</header>
+<div id="message" role="status" class="wrap"></div>
+<main class="wrap" hidden>
+  <div class="bar topic">
+    <div id="samples" class="tools"></div>
+    <button id="undo" type="button">撤销</button>
+  </div>
+  <section aria-labelledby="question" class="intro">
+    <div class="bar">
+      <h1 id="question"></h1>
+      <button id="edit" type="button">改问题和条件</button>
+    </div>
+    <p id="context"></p>
+  </section>
+  <div class="spread">
+    <section class="sheet" aria-labelledby="cases">
+      <div class="bar">
+        <h2 id="cases">哪些情形可能发生？</h2>
+        <button type="button" id="new-column">＋ 加一列</button>
+      </div>
+      <div id="signals"></div>
+      <div id="rows" class="scroll"></div>
+      <div class="bar below">
+        <button type="button" id="add">＋ 补一行</button>
+        <small id="help"></small>
+      </div>
+      <div id="delta"></div>
+    </section>
+    <aside aria-live="polite" aria-atomic="true" id="answer"></aside>
+  </div>
+  <section class="carry">
+    <details id="past">
+      <summary id="previous">查看原表和旧读法</summary>
+      <div id="original"></div>
+    </details>
+    <button id="pin" type="button">用当前表作为下一次的原表</button>
+  </section>
+  <details class="handoff">
+    <summary id="handoff-title">怎样让另一个人复查？</summary>
+    <div id="instructions"></div>
+  </details>
+  <footer id="limits"></footer>
+</main>
+<dialog id="editor">
+  <form method="dialog">
+    <h2 id="edit-title"></h2>
+    <div id="fields"></div>
+    <p id="edit-hint"></p>
+    <p id="invalid" role="alert"></p>
+    <div class="tools">
+      <button id="remove" type="button"></button>
+      <button id="cancel" type="button">取消</button>
+      <button id="apply" class="primary" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+<noscript>请在本地浏览器开启 JavaScript，或在终端使用 Mirror 复查两版记录。</noscript>
+</body>
+</html>
