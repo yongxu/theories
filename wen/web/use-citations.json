@@ -1,0 +1,93 @@
+{
+  "schema": "wen-claim-v1",
+  "sentence": "只要「声明头未变」，就「旧位置仍能定位到声明」。",
+  "meaning": "旧位置仍能定位到声明",
+  "binding": {
+    "question": "接手人还能在原文件的原行找到所引声明吗？",
+    "observer": "准备沿用旧引文的人",
+    "scope": "沿用 44091d2067 的两处引文。按全名、原路径、起始行与声明头核对。只查原文件和已知迁入文件。声明头相同不保证定义体、证明或含义相同。",
+    "columns": [
+      "header"
+    ],
+    "action": null
+  },
+  "bundle": {
+    "schema": "dao-reading-v1",
+    "before": {
+      "question": "接手人还能在原文件的原行找到所引声明吗？",
+      "observer": "准备沿用旧引文的人",
+      "scope": "沿用 44091d2067 的两处引文。按全名、原路径、起始行与声明头核对。只查原文件和已知迁入文件。声明头相同不保证定义体、证明或含义相同。",
+      "columns": [
+        {
+          "id": "header",
+          "label": "声明头未变"
+        },
+        {
+          "id": "file",
+          "label": "原文件未变"
+        }
+      ],
+      "visible": [
+        "header"
+      ],
+      "rows": [
+        {
+          "id": "quote",
+          "label": "formal/Dao/Core/WenSemantics/SituationOperator.lean:129 · wellStratified",
+          "values": {
+            "header": true,
+            "file": true
+          },
+          "answer": true
+        },
+        {
+          "id": "transfer",
+          "label": "formal/Dao/Core/Communication/CrossModelTransfer.lean:209 · groundingIffUniversalTransfer",
+          "values": {
+            "header": true,
+            "file": true
+          },
+          "answer": true
+        }
+      ]
+    },
+    "current": {
+      "question": "接手人还能在原文件的原行找到所引声明吗？",
+      "observer": "准备沿用旧引文的人",
+      "scope": "沿用 44091d2067 的两处引文。按全名、原路径、起始行与声明头核对。只查原文件和已知迁入文件。声明头相同不保证定义体、证明或含义相同。",
+      "columns": [
+        {
+          "id": "header",
+          "label": "声明头未变"
+        },
+        {
+          "id": "file",
+          "label": "原文件未变"
+        }
+      ],
+      "visible": [
+        "header"
+      ],
+      "rows": [
+        {
+          "id": "quote",
+          "label": "formal/Dao/Core/WenSemantics/SituationOperator.lean:129 · wellStratified",
+          "values": {
+            "header": true,
+            "file": false
+          },
+          "answer": false
+        },
+        {
+          "id": "transfer",
+          "label": "formal/Dao/Core/Communication/CrossModelTransfer.lean:209 · groundingIffUniversalTransfer",
+          "values": {
+            "header": true,
+            "file": true
+          },
+          "answer": true
+        }
+      ]
+    }
+  }
+}
