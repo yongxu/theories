@@ -50,6 +50,8 @@ def difference(current, ref):
     out = Counter()
     for a, b in zip(current, ref, strict=True):
         out["switch"] += a.choice != b.choice
+        if min(a.bit, b.bit) >= 0:
+            out[f"{b.bit}_to_{a.bit}"] += 1
         out["gain"] += a.bit == 1 and b.bit != 1
         out["loss"] += a.bit != 1 and b.bit == 1
         out["restored"] += a.bit != -1 and b.bit == -1
