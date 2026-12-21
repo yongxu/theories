@@ -7,6 +7,7 @@ import {parseJson} from './reading.mjs';
 
 export const examples = new Map([
   ['citations', 'use-citations.json'],
+  ['brake', 'revision-brake.json'],
   ['pickup', 'reading-pickup.json'],
   ['deleted', 'reading-pickup.json'],
   ['adapter', 'response-adapter.json'],
@@ -14,7 +15,7 @@ export const examples = new Map([
 
 export function examplePair(id, source) {
   let record, later;
-  if (id === 'citations') {
+  if (id === 'citations' || id === 'brake') {
     record = parseClaimRecord(source);
     later = record;
   } else if (id === 'deleted') {

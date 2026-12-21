@@ -17,6 +17,8 @@
 
 **用之前再查一次。** 在[使用前复核](http://127.0.0.1:8787/use.html)看两处真实引文，试着只停下移位的一处。再看[删去的反例](http://127.0.0.1:8787/use.html?example=deleted)，取回五行原稿。也可以选本机清单和新材料，见[复算方法和适用范围](../../docs/design/CONCERN-AND-REVISION.zh.md#at-use)。
 
+**回到《原问审计》。** [独 ⊭ 当年指向哪里？](http://127.0.0.1:8787/citations.html) 选择一处，展开旧行号在新版中的内容，勾选后可下载 Markdown 摘录。再试[票数够就能撤销吗？](http://127.0.0.1:8787/revision.html?example=brake) 先留下初判，再看 Lean 算出的四行。见[历史原件、勘误与复算](../../docs/design/CONCERN-AND-REVISION.zh.md#named-citations)。
+
 **试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
 
 **两句话都说得通，怎样分清？** 展开「两种说法，怎样才能分清？」。让乙句也选「只要」，多勾「已到站」。先放到原表试想，再看现表哪一行有了答案。新建时也可「分步写」，由你选定条件和方向。[取件对照](../examples/in-use/README.md#claim)一步步说明怎样试。

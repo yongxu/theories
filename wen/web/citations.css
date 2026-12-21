@@ -1,0 +1,51 @@
+header a {font-size: 14px; text-decoration: none}
+header a:hover {text-decoration: underline}
+.desk {grid-template-columns: minmax(280px, 31%) minmax(0, 1fr)}
+aside {position: sticky; top: 14px; overflow: hidden}
+.switch {padding: 17px 18px 14px; border-bottom: 1px solid var(--line)}
+select {width: 100%; margin-top: 9px; padding: 8px; color: var(--leaf); background: #f6faf7}
+#items {overflow-y: auto; max-height: min(65vh, 715px); scrollbar-width: thin}
+#items button {display: block; width: 100%; text-align: left; padding: 11px 18px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; overflow-wrap: anywhere}
+#items button[aria-current=true] {background: var(--mist); box-shadow: inset 4px 0 var(--leaf); color: var(--leaf)}
+#items button:focus-visible {outline-offset: -4px}
+#items small, #items span {display: block}
+small, #items small {color: var(--muted); font-size: 12px}
+#items .special small {color: var(--rust)}
+#small {display: none}
+.top {border-radius: 18px 18px 0 0; background: linear-gradient(130deg, #eef8f3, #fafcf9)}
+#title {margin-bottom: 4px; font-size: clamp(23px,2vw,30px)}
+.pick {font-size: 14px; cursor: pointer; white-space: nowrap}
+input {accent-color: var(--leaf)}
+.sources {display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 17px 0 14px}
+.sources>div {padding: 11px 13px; border-radius: 10px; background: #ffffffc7; border: 1px solid var(--line)}
+.sources span {color: var(--muted); font-size: 12px}
+.sources strong {display: block; font-size: 18px; color: var(--leaf)}
+.sources small {display: block; line-height: 1.5; margin-top: 4px}
+#headers small {display: block; margin-top: 15px}
+#headers pre, #landed, #git {margin: 6px 0 0; border-radius: 10px; font: 13px/1.65 ui-monospace, Menlo, monospace; background: #f4f6f3; padding: 13px 15px; white-space: pre-wrap; overflow-wrap: anywhere}
+#headers mark {box-decoration-break: clone; color: var(--ink); background: #ddf0e3}
+#headers .before mark {background: #ffe4ce}
+#verdict {color: var(--leaf)}
+#verdict.changed {color: var(--rust)}
+summary {color: var(--leaf); font-size: 14px}
+footer {overflow-wrap: anywhere}
+#total {font-size: 13px}
+@media(max-width: 850px) {
+  .desk {grid-template-columns: minmax(0,1fr)}
+  aside {position: static; padding: 12px 15px 15px}
+  .switch {display: flex; align-items: center; justify-content: space-between; padding: 0; border: 0}
+  .switch select {max-width: 53%; margin-top: 0}
+  #items {display: none}
+  #small {display: block}
+  .sources {gap: 8px}
+  .sources>div {padding: 9px}
+  .sources span {display: block}
+  .line {flex-wrap: wrap; gap: 5px}
+  .pick {font-size: 13px}
+  #headers pre {font-size: 12px}
+}
+@media(max-width: 520px) {
+  .sources {grid-template-columns: 1fr}
+  .sources strong {font-size: 16px}
+  .switch select {font-size: 13px}
+}

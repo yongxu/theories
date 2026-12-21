@@ -69,7 +69,7 @@
 | [**`BREAKTHROUGH.zh.md`**](BREAKTHROUGH.zh.md) · [**`BREAKTHROUGH.md`**](BREAKTHROUGH.md) | 中文 · EN | 2026-12-10 里程碑综合快照：一动、元、道的早期分工与前提 |
 | [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | 2026-12-10 v1.0 早期本体综合稿（保存四律、子与蕴的早期阐述） |
 | [**`REVIEW-2026-12-11.md`**](REVIEW-2026-12-11.md) | EN | 2026-12-11 切仓期代码库审阅与复现记录快照 |
-| [**`ORIGINAL-QUESTIONS-AUDIT.zh.md`**](ORIGINAL-QUESTIONS-AUDIT.zh.md) | 中文 | 2026-12-16 原问回看与偏题审计基线（对照早期原问与现役主干/实证落差） |
+| [**`ORIGINAL-QUESTIONS-AUDIT.zh.md`**](ORIGINAL-QUESTIONS-AUDIT.zh.md) | 中文 | 2026-12-16 原问回看与偏题审计基线（对照早期原问与现役主干/实证落差）。另见[引文今昔对照](design/CONCERN-AND-REVISION.zh.md#named-citations)与[Q10 表决撤销勘误](design/CONCERN-AND-REVISION.zh.md#quorum-correction) |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | 多特征值 EoS 锥投影与亚矫顽稳定管专题说明（对应 `Dao.Learning.Neural.EoS*`） |
 
 ---

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原问的引文 · 文</title>
+  <link rel="stylesheet" href="./revision.css">
+  <link rel="stylesheet" href="./citations.css">
+  <script type="module" src="./citations.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><b>文</b>原问的引文</div>
+    <a href="./use.html" target="_blank" rel="noopener">使用前复核 ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>旧文指的，还是同一句吗？</h1>
+        <p id="count" role="status">正在对照《原问审计》中的引文…</p></div>
+      <div class="tools">
+        <button id="clear" class="link" disabled>清空选择</button>
+        <button id="save" class="solid" disabled>下载摘录</button>
+      </div>
+    </div>
+    <noscript>请在本机开启 JavaScript。</noscript>
+    <div id="reader" class="desk" hidden>
+      <aside class="paper">
+        <div class="switch">
+          <div class="line"><label for="which">原文目录</label><span id="total"></span></div>
+          <select id="which"></select>
+        </div>
+        <div id="items" aria-label="按文中次序选择引文"></div>
+        <select id="small" aria-label="选择一处引文"></select>
+      </aside>
+      <article class="paper">
+        <section class="top">
+          <div class="line"><span class="label" id="position"></span>
+            <label class="pick"><input id="pick" type="checkbox">加入摘录</label></div>
+          <h2 id="title"></h2>
+          <p id="reason"></p>
+          <div class="sources">
+            <div><span id="was"></span><strong id="wasLine"></strong><small id="wasPath"></small></div>
+            <div><span id="now"></span><strong id="nowLine"></strong><small id="nowPath"></small></div>
+          </div>
+          <details id="jump"><summary id="jumpTitle"></summary><pre id="landed"></pre></details>
+        </section>
+        <section>
+          <h3 id="verdict"></h3>
+          <p id="explain"></p>
+          <div id="headers"></div>
+          <details id="commands">
+            <summary>从仓库根目录查原件</summary>
+            <pre id="git"></pre>
+            <p>取文中所据版本的声明，再按新版的模块名查同一模块内的名字。两版都只截取声明头。结构体字段、定义体与证明须另读。</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <footer>另有一条用行号区间作证的判断，超出了上面的单行范围。<a href="./revision.html?example=brake" target="_blank" rel="noopener">票数够就能撤销吗？试着改一句 ↗</a></footer>
+    <footer>两份固定源码快照。原文按当时基线保存。摘录仅含勾选的引文，清空选择不会撤销已经下载的副本。<br>
+      重查工作树可在仓库根运行 <code>python3 -B wen/bridges/replay_audit_citations.py --live</code>。</footer>
+  </main>
+</body>
+</html>

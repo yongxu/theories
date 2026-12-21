@@ -231,6 +231,9 @@ function render(resetEditor = false) {
     + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
   $('sentence').textContent = current.record.sentence;
   $('note').textContent = example === 'vote' && current.record.bundle.current.question === '能解除刹车并重新授权吗？' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
+  if (example === 'brake' && round && current.record.bundle.current.question === '在给定初态，规则允许下一步按表决撤销刹车吗？') {
+    $('note').textContent = '这里问任选的初态。按原制动规则实际启用后会清零票数，正门槛下没有再投票的步骤。本页三席只能生成练习清单。';
+  }
   showTable(current);
   if (!state) {
     // On handover, remove the last reader's words even from collapsed panels.
@@ -460,4 +463,4 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
   }
 });
 const initial = new URLSearchParams(location.search).get('example');
-guard(() => choose(['prw', 'vote'].includes(initial) ? initial : 'pickup'))();
+guard(() => choose(['prw', 'vote', 'brake'].includes(initial) ? initial : 'pickup'))();

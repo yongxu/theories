@@ -1,0 +1,111 @@
+{
+  "schema": "wen-claim-v1",
+  "sentence": "只要「票数达标」，就「允许表决撤销」。",
+  "meaning": "允许表决撤销",
+  "binding": {
+    "question": "在给定初态，规则允许下一步按表决撤销刹车吗？",
+    "observer": "只能看到票数的接手人",
+    "scope": "复查《原问审计》Q10 的任意初态说法。刹车处于开启状态，门槛、倒计时和上限均为一，人的行动能力标志为真。原表只取安全初态，现表放宽到相同数值下的四种初态。这四行不表示启用后能够到达。",
+    "columns": [
+      "quorum"
+    ],
+    "action": null
+  },
+  "bundle": {
+    "schema": "dao-reading-v1",
+    "before": {
+      "question": "在给定初态，规则允许下一步按表决撤销刹车吗？",
+      "observer": "只能看到票数的接手人",
+      "scope": "复查《原问审计》Q10 的任意初态说法。刹车处于开启状态，门槛、倒计时和上限均为一，人的行动能力标志为真。原表只取安全初态，现表放宽到相同数值下的四种初态。这四行不表示启用后能够到达。",
+      "visible": [
+        "quorum"
+      ],
+      "columns": [
+        {
+          "id": "quorum",
+          "label": "票数达标"
+        },
+        {
+          "id": "isolated",
+          "label": "钥匙在 AI 可写范围之外"
+        }
+      ],
+      "rows": [
+        {
+          "id": "v0k1",
+          "label": "0 票，钥匙隔离标志为真",
+          "values": {
+            "quorum": false,
+            "isolated": true
+          },
+          "answer": false
+        },
+        {
+          "id": "v1k1",
+          "label": "1 票，钥匙隔离标志为真",
+          "values": {
+            "quorum": true,
+            "isolated": true
+          },
+          "answer": true
+        }
+      ]
+    },
+    "current": {
+      "question": "在给定初态，规则允许下一步按表决撤销刹车吗？",
+      "observer": "只能看到票数的接手人",
+      "scope": "复查《原问审计》Q10 的任意初态说法。刹车处于开启状态，门槛、倒计时和上限均为一，人的行动能力标志为真。原表只取安全初态，现表放宽到相同数值下的四种初态。这四行不表示启用后能够到达。",
+      "visible": [
+        "quorum"
+      ],
+      "columns": [
+        {
+          "id": "quorum",
+          "label": "票数达标"
+        },
+        {
+          "id": "isolated",
+          "label": "钥匙在 AI 可写范围之外"
+        }
+      ],
+      "rows": [
+        {
+          "id": "v0k0",
+          "label": "0 票，钥匙隔离标志为假",
+          "values": {
+            "quorum": false,
+            "isolated": false
+          },
+          "answer": false
+        },
+        {
+          "id": "v0k1",
+          "label": "0 票，钥匙隔离标志为真",
+          "values": {
+            "quorum": false,
+            "isolated": true
+          },
+          "answer": false
+        },
+        {
+          "id": "v1k0",
+          "label": "1 票，钥匙隔离标志为假",
+          "values": {
+            "quorum": true,
+            "isolated": false
+          },
+          "answer": false
+        },
+        {
+          "id": "v1k1",
+          "label": "1 票，钥匙隔离标志为真",
+          "values": {
+            "quorum": true,
+            "isolated": true
+          },
+          "answer": true
+        }
+      ]
+    }
+  }
+}

@@ -189,12 +189,14 @@ const steps = [
     name: "use-review",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_use_review.mjs",
-      "wen/tests/test_use_review_cli.mjs", "wen/tests/test_use_review_handoff.mjs"],
+      "wen/tests/test_use_review_cli.mjs", "wen/tests/test_use_review_handoff.mjs",
+      "wen/tests/test_citation_copy.mjs", "wen/tests/test_audit_brake.mjs"],
   },
   {
     name: "use-review-sources",
     cmd: py,
-    args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage"],
+    args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage",
+      "wen.tests.test_named_links", "wen.tests.test_audit_citations"],
   },
   {
     name: "revision-vote",
