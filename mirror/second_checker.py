@@ -335,7 +335,7 @@ def is_independent_lean_checker(name: str | None) -> bool:
 
 
 def _canonical_receipt_payload(receipt: dict[str, Any]) -> dict[str, Any]:
-    return {
+    payload = {
         "schema": receipt.get("schema"),
         "checker": receipt.get("checker"),
         "checker_version": receipt.get("checker_version"),
@@ -355,6 +355,10 @@ def _canonical_receipt_payload(receipt: dict[str, Any]) -> dict[str, Any]:
         "returncode": receipt.get("returncode"),
         "stdout_summary": receipt.get("stdout_summary"),
     }
+    # Old v1 receipts bind the target file alone. Never infer a closure for them.
+    if "current_tree_inputs" in receipt:
+        payload["current_tree_inputs"] = receipt["current_tree_inputs"]
+    return payload
 
 
 def compute_receipt_digest(receipt: dict[str, Any]) -> str:
@@ -468,9 +472,12 @@ def find_second_checker_tools(
     )
 
 
-def inspect_ndjson_export(ndjson_path: Path) -> dict[str, Any]:
-    """Stream-parse a `lean4export` NDJSON file for metadata, exported axioms, and declaration counts."""
+def inspect_ndjson_export(
+    ndjson_path: Path, *, required_declarations: Sequence[str] = (),
+) -> dict[str, Any]:
+    """Require actual theorem/definition records for any requested ordinary Lean names."""
     names: dict[int, str] = {0: ""}
+    missing = set(required_declarations)
     meta: dict[str, Any] = {}
     axioms_observed: set[str] = set()
     sorry_in_names = False
@@ -491,9 +498,20 @@ def inspect_ndjson_export(ndjson_path: Path) -> dict[str, Any]:
                 continue
             if "in" in obj and isinstance(obj["in"], int):
                 idx = obj["in"]
+                if required_declarations:
+                    part = obj.get("str", obj.get("num"))
+                    pre = part.get("pre") if isinstance(part, dict) else None
+                    if (len(obj) != 2 or not _is_strict_int(idx) or idx <= 0 or idx in names
+                            or not _is_strict_int(pre) or pre not in names
+                            or ("str" in obj and not isinstance(part.get("str"), str))
+                            or ("num" in obj and not _is_strict_int(part.get("i")))):
+                        raise ValueError(f"Invalid export name index on line {line_count}")
                 if "str" in obj and isinstance(obj["str"], dict):
                     pre_idx = obj["str"].get("pre", 0)
                     seg = str(obj["str"].get("str", ""))
+                    # A single quoted component «A.b» is distinct from A.b.
+                    if required_declarations and ("." in seg or not seg):
+                        seg = f"«{seg}»"
                     prefix = names.get(pre_idx, "")
                     full_name = f"{prefix}.{seg}" if prefix else seg
                     names[idx] = full_name
@@ -512,12 +530,17 @@ def inspect_ndjson_export(ndjson_path: Path) -> dict[str, Any]:
                 axioms_observed.add(ax_name)
             elif any(k in obj for k in ("def", "thm", "opaque", "quot")):
                 decl_count += 1
+                decl = obj.get("thm", obj.get("def"))
+                if len(obj) == 1 and isinstance(decl, dict) and _is_strict_int(decl.get("name")):
+                    missing.discard(names.get(decl["name"], ""))
             elif "inductive" in obj and isinstance(obj["inductive"], dict):
                 ind = obj["inductive"]
                 decl_count += len(ind.get("types") or [])
                 decl_count += len(ind.get("ctors") or [])
                 decl_count += len(ind.get("recs") or [])
 
+    if missing:
+        raise ValueError(f"Missing theorem/definition in export: {sorted(missing)}")
     return {
         "meta": meta,
         "line_count": line_count,
@@ -529,6 +552,84 @@ def inspect_ndjson_export(ndjson_path: Path) -> dict[str, Any]:
 
 def _module_source_rel(module_name: str) -> str:
     return "formal/" + "/".join(module_name.split(".")) + ".lean"
+
+
+def _current_tree_inputs(root: Path, module: str, declarations: Sequence[str]) -> dict[str, str]:
+    """Portable SHA-256 map for ordinary Dao imports, checked against Lake at export time."""
+    # The optional live check uses the same static reader as the architecture check.
+    # A receipt from another checkout never determines which Python code to load.
+    from formal.scripts.lean_source import dao_imports
+
+    if not declarations or not module.startswith("Dao.") or not _MODULE_NAME_RE.fullmatch(module):
+        raise ValueError("Current-tree checks require a Dao module and explicit declarations")
+    files = {
+        f"formal/{name}": sha256_file(root / "formal" / name)
+        for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
+    }
+    todo = [module]
+    while todo:
+        name = todo.pop()
+        rel = _module_source_rel(name)
+        if rel in files:
+            continue
+        src = root / rel
+        if src.resolve() != src:
+            raise ValueError(f"Expected a local source: {rel}")
+        data = src.read_bytes()
+        files[rel] = hashlib.sha256(data).hexdigest()
+        source = data.decode("utf-8")
+        if name == module:
+            lines = _lean_code_lines(source)
+            for decl in declarations:
+                if "." not in decl or not re.fullmatch(_LEAN_NAME, decl):
+                    raise ValueError(f"Expected a qualified declaration name: {decl!r}")
+                _lean_declaration_start(lines, decl, src)
+        for dependency in dao_imports(source):
+            if not _MODULE_NAME_RE.fullmatch(dependency):
+                raise ValueError(f"Unsupported Dao module: {dependency}")
+            todo.append(dependency)
+    return files
+
+
+def _check_current_build(
+    formal: Path, module: str, inputs: dict[str, str], lake: Path, timeout_s: int,
+) -> dict[str, str]:
+    """Ask Lake to check source freshness, then restrict export to its local Dao artifacts."""
+    build = formal / ".lake" / "build"
+    lib = build / "lib" / "lean"
+    env = dict(os.environ)
+    env.pop("LEAN_PATH", None)
+    env.pop("LEAN_SYSROOT", None)
+    env["ELAN_TOOLCHAIN"] = (formal / "lean-toolchain").read_text(encoding="utf-8").strip()
+    check = subprocess.run(
+        [str(lake), "--offline", "--no-build", "--rehash", "build", module],
+        cwd=str(formal), env=env, capture_output=True, text=True, timeout=timeout_s, check=False,
+    )
+    if check.returncode:
+        raise ValueError(f"Lake requires a fresh build of {module}: {check.stdout}{check.stderr}")
+    setup_path = (build / "ir" / Path(*module.split("."))).with_suffix(".setup.json")
+    setup = json.loads(setup_path.read_text(encoding="utf-8"))
+    expected = {}
+    for rel in inputs:
+        if not rel.endswith(".lean"):
+            continue
+        src = Path(rel).relative_to("formal")
+        name = ".".join(src.with_suffix("").parts)
+        art = lib / src.with_suffix(".olean")
+        if art.resolve() != art or not art.is_file():
+            raise ValueError(f"Expected a local compiled module: {name}")
+        # Lake rehashes the actual artifact above. Check the root output too,
+        # since a root has no downstream import whose trace would notice drift.
+        trace = json.loads(art.with_suffix(".trace").read_text(encoding="utf-8"))
+        actual = art.with_suffix(".olean.hash").read_text(encoding="utf-8").strip()
+        if trace.get("outputs", {}).get("o") != [actual + ".olean"]:
+            raise ValueError(f"Compiled output differs from Lake trace: {name}")
+        if name != module:
+            expected[name] = [str(art)]
+    if setup.get("name") != module or setup.get("importArts") != expected:
+        raise ValueError(f"Compiled import paths differ from the current Dao closure: {module}")
+    env["LEAN_PATH"] = str(lib)
+    return env
 
 
 def _validate_permitted_axioms(permitted_axioms: Sequence[str]) -> tuple[str, ...]:
@@ -552,7 +653,9 @@ def _list_module_declarations(
     module_name: str,
     *,
     timeout_s: int = 120,
+    export_env: dict[str, str] | None = None,
 ) -> list[str]:
+    """List names owned by the module, including when a namespace spans files."""
     lean_src = (
         "import Lean\n"
         "open Lean\n"
@@ -573,9 +676,14 @@ def _list_module_declarations(
         tf.write(lean_src)
         script_path = Path(tf.name)
     try:
+        # Current-tree exports run with only the verified local library on LEAN_PATH.
+        # Lake's default environment can add other libraries ahead of that path.
+        lean = ([str(lake_bin.with_name("lean"))] if export_env is not None
+                else [str(lake_bin), "env", "lean"])
         proc = subprocess.run(
-            [str(lake_bin), "env", "lean", "--run", str(script_path), module_name],
+            [*lean, "--run", str(script_path), module_name],
             cwd=str(formal_dir),
+            env=export_env,
             capture_output=True,
             text=True,
             timeout=timeout_s,
@@ -622,8 +730,13 @@ def run_second_checker(
     num_threads: int = 4,
     stack_size_bytes: int = 67108864,
     timeout_s: int = 180,
+    require_current_tree: bool = False,
+    save_export: Path | None = None,
 ) -> dict[str, Any]:
-    """Run `lean4export` + `nanoda_bin` live on `module_name` and return a bound JSON receipt."""
+    """Run lean4export + nanoda. Current-tree mode needs named zero-axiom Dao
+    targets and a prior local Lake build. It refuses mismatches with ValueError.
+    Pass a new save_export path to retain the checked proof stream for replay.
+    """
     mod = str(module_name).strip()
     if not mod or not _MODULE_NAME_RE.fullmatch(mod):
         raise ValueError(f"Invalid Lean module name: {module_name!r}")
@@ -641,6 +754,14 @@ def run_second_checker(
     if not source_file.is_file():
         raise FileNotFoundError(f"Lean source file not found: {source_file}")
     source_sha = sha256_file(source_file)
+
+    if require_current_tree:
+        if (permitted or not declarations or isinstance(declarations, str)
+                or any(not isinstance(d, str) or not d.strip() for d in declarations)):
+            raise ValueError("Current-tree checks require explicit declarations and no permitted axioms")
+        if formal_dir is not None and Path(formal_dir).resolve() != root / "formal":
+            raise ValueError("Current-tree checks cannot use another formal_dir")
+        formal_dir = root / "formal"  # Disable the automatic main-worktree fallback.
 
     tools = find_second_checker_tools(
         root,
@@ -707,16 +828,32 @@ def run_second_checker(
     if not decl_list:
         raise ValueError(f"No declarations resolved for module {mod!r}")
 
+    export_env = None
+    if require_current_tree:
+        inputs = _current_tree_inputs(root, mod, decl_list)
+        export_env = _check_current_build(tools.formal_dir, mod, inputs, tools.lake_bin, timeout_s)
+        # Source text and an export can both mention an imported declaration.
+        # Check actual ownership in the exact environment used for export.
+        owned = _list_module_declarations(
+            tools.lake_bin, tools.formal_dir, mod, timeout_s=timeout_s, export_env=export_env,
+        )
+        missing = sorted(set(decl_list).difference(owned))
+        if missing:
+            raise ValueError(f"Declarations not owned by compiled module {mod}: {missing}")
+
     with tempfile.TemporaryDirectory(prefix="open_mirror_nanoda_") as tmpdir:
         tmp = Path(tmpdir)
         ndjson_path = tmp / "export.ndjson"
         cfg_path = tmp / "nanoda.json"
 
-        exp_cmd = [str(tools.lake_bin), "env", str(tools.lean4export_bin), mod, "--", *decl_list]
+        exp_cmd = [str(tools.lean4export_bin), mod, "--", *decl_list]
+        if not require_current_tree:
+            exp_cmd = [str(tools.lake_bin), "env", *exp_cmd]
         with ndjson_path.open("wb") as out_fh:
             exp_proc = subprocess.run(
                 exp_cmd,
                 cwd=str(tools.formal_dir),
+                env=export_env,
                 stdout=out_fh,
                 stderr=subprocess.PIPE,
                 timeout=timeout_s,
@@ -749,11 +886,18 @@ def run_second_checker(
             }
 
         export_sha = sha256_file(ndjson_path)
-        inspected = inspect_ndjson_export(ndjson_path)
+        inspected = inspect_ndjson_export(
+            ndjson_path, required_declarations=decl_list if require_current_tree else (),
+        )
         meta = inspected["meta"]
         exporter_meta = meta.get("exporter") if isinstance(meta.get("exporter"), dict) else {}
         format_meta = meta.get("format") if isinstance(meta.get("format"), dict) else {}
         lean_meta = meta.get("lean") if isinstance(meta.get("lean"), dict) else {}
+        if export_env is not None and (
+            export_env["ELAN_TOOLCHAIN"] != f"leanprover/lean4:v{lean_meta.get('version')}"
+            or not str(format_meta.get("version")).startswith(EXPECTED_EXPORT_FORMAT_MAJOR_MINOR)
+        ):
+            raise ValueError("Export format or Lean toolchain differs from current-tree requirements")
 
         cfg_payload = {
             "export_file_path": str(ndjson_path),
@@ -806,6 +950,15 @@ def run_second_checker(
             "stderr_summary": stderr_s,
             "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
+        if require_current_tree:
+            if inputs != _current_tree_inputs(root, mod, decl_list) or inputs[source_rel] != source_sha:
+                raise ValueError("Current-tree inputs changed during export")
+            if nan_proc.returncode == 0 and checked_count != inspected["declaration_blocks"]:
+                raise ValueError("nanoda checked count differs from exported declaration count")
+            receipt["current_tree_inputs"] = inputs
+        if save_export is not None and nan_proc.returncode == 0:
+            with ndjson_path.open("rb") as stream, save_export.open("xb") as output:
+                shutil.copyfileobj(stream, output)
         receipt["receipt_digest_sha256"] = compute_receipt_digest(receipt)
         return receipt
 
@@ -814,16 +967,7 @@ def _target_matches(receipt_target: str, declarations: tuple[str, ...], expected
     exp = expected_target.strip()
     if not exp or exp == "unspecified":
         return False
-    if receipt_target == exp:
-        return True
-    if exp in declarations:
-        return True
-    # Allow module-level receipt to certify a declaration strictly under that module's namespace,
-    # e.g., target="Dao.Alignment.Theory.TimelyObservation" for expected="Dao.Alignment.Theory.TimelyObservation.foo",
-    # ONLY when declarations are empty? No: require explicit declaration membership if declarations listed,
-    # or exact module prefix match if expected_target is `<module>.<decl>` and declarations non-empty?
-    # Fail closed unless expected_target is in declarations or equals receipt_target!
-    return False
+    return receipt_target == exp or exp in declarations
 
 
 def verify_second_checker_receipt(
@@ -835,8 +979,11 @@ def verify_second_checker_receipt(
     expected_export_sha256: str | None = None,
     require_zero_axioms: bool = False,
     ndjson_path: Path | None = None,
+    require_current_tree: bool = False,
 ) -> SecondCheckerVerification:
-    """Strictly validate a second-checker receipt against digest, axiom, target, and freshness rules."""
+    """Check the receipt. require_current_tree also needs repo_root and the live runner's
+    closure binding. Pass ndjson_path to independently re-check the exported declarations.
+    """
     if not isinstance(receipt, dict):
         return SecondCheckerVerification(
             valid=False,
@@ -1016,7 +1163,11 @@ def verify_second_checker_receipt(
                 independent=True,
             )
 
-    if require_zero_axioms and (observed or permitted):
+    bound = "current_tree_inputs" in receipt
+    if (require_current_tree and not bound) or (bound and repo_root is None):
+        return _fail("MISSING_CURRENT_TREE", "Need repo_root and a current-tree receipt.",
+                     mismatched=True, independent=True)
+    if (require_zero_axioms and (observed or permitted)) or (bound and (raw_obs or raw_perm)):
         return _fail(
             "AXIOMS_NOT_EMPTY",
             f"Zero-axiom contract violated: observed={list(observed)}, permitted={list(permitted)}.",
@@ -1024,7 +1175,11 @@ def verify_second_checker_receipt(
             independent=True,
         )
 
-    if expected_target is not None and not _target_matches(target, declarations, expected_target):
+    # Named checks are a subset. They cannot certify their entire parent module.
+    if expected_target is not None and (
+        not _target_matches(target, declarations, expected_target)
+        or (bound and expected_target.strip() not in declarations)
+    ):
         return _fail(
             "TARGET_MISMATCH",
             f"Receipt target {target!r} / declarations do not match expected target {expected_target!r}.",
@@ -1049,7 +1204,18 @@ def verify_second_checker_receipt(
         )
 
     if repo_root is not None:
-        disk_source = Path(repo_root).resolve() / source_path
+        root = Path(repo_root).resolve()
+        if bound:
+            try:
+                inputs = _current_tree_inputs(root, target, declarations)
+                toolchain = (root / "formal/lean-toolchain").read_text(encoding="utf-8").strip()
+                if (source_path != _module_source_rel(target) or inputs != receipt["current_tree_inputs"]
+                        or toolchain != f"leanprover/lean4:v{receipt.get('lean_version')}"
+                        or not str(receipt.get("format_version")).startswith(EXPECTED_EXPORT_FORMAT_MAJOR_MINOR)):
+                    raise ValueError("Dao source closure or toolchain inputs differ")
+            except (OSError, ValueError) as exc:
+                return _fail("CURRENT_TREE_MISMATCH", str(exc), stale=True, independent=True)
+        disk_source = root / source_path
         if not disk_source.is_file():
             return _fail(
                 "SOURCE_MISSING_ON_DISK",
@@ -1081,6 +1247,17 @@ def verify_second_checker_receipt(
                 mismatched=True,
                 independent=True,
             )
+        if bound:
+            try:
+                inspected = inspect_ndjson_export(ndjson_path, required_declarations=declarations)
+                meta = inspected["meta"]
+                if (meta["lean"]["version"] != receipt.get("lean_version")
+                        or meta["format"]["version"] != receipt.get("format_version")
+                        or inspected["declaration_blocks"] != checked_count
+                        or inspected["axioms_observed"] or inspected["sorry_in_names"]):
+                    raise ValueError("Export metadata, declaration count or axioms differ from receipt")
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                return _fail("EXPORT_CONTENT_MISMATCH", str(exc), mismatched=True, independent=True)
 
     return SecondCheckerVerification(
         valid=True,
@@ -1785,6 +1962,26 @@ def extract_lean_declaration_statement_sha256(lean_path: Path, declaration_name:
     }
 
 
+def current_review_issue(
+    root: Path | None, source_path: str, declarations: Sequence[str],
+    name: str, statement_sha: str, *, claim_text: str | None, claim_sha: str,
+) -> tuple[str, str] | None:
+    """Keep the reviewed source header and the proof-object subset on the same declaration."""
+    if not name or name not in declarations:
+        return "REVIEW_TARGET_MISMATCH", "The reviewed declaration is outside the checked targets."
+    if root is None:
+        return "MISSING_CURRENT_TREE", "Reading a current source header requires the repository root."
+    try:
+        actual = extract_lean_declaration_statement_sha256(Path(root) / source_path, name)
+    except (ValueError, OSError) as exc:
+        return "REVIEW_HEADER_UNAVAILABLE", str(exc)
+    if statement_sha != actual["formal_statement_sha256"]:
+        return "STATEMENT_SHA256_MISMATCH", "The review does not cover the current declaration header."
+    if claim_text is not None and not claim_sha:
+        return "MISSING_CLAIM_SHA256", "The review does not identify the prose being audited."
+    return None
+
+
 def _reconcile_base_audit(
     base_res: ClaimAuditResult,
     *,
@@ -1914,6 +2111,15 @@ def audit_claim_with_typed_receipt(
         )
         if sc_ver is not None and sc_ver.valid:
             proof_status = PROOF_OBJECT_DUAL_KERNEL_VERIFIED
+            if review_valid and review_norm and receipt_obj and "current_tree_inputs" in receipt_obj:
+                issue = current_review_issue(
+                    repo_root, sc_ver.source_path, sc_ver.declarations,
+                    review_norm.target_declaration, review_norm.formal_statement_sha256,
+                    claim_text=claim, claim_sha=review_norm.claim_sha256,
+                )
+                if issue:
+                    review_valid = False
+                    review_err, review_note = issue
         elif sc_ver is not None and sc_ver.error_code == "NON_INDEPENDENT_CHECKER":
             proof_status = PROOF_OBJECT_SINGLE_KERNEL_ONLY
         elif sc_ver is not None and (sc_ver.tampered or sc_ver.error_code in _HARD_TAMPER_OR_REFUTE_CODES):

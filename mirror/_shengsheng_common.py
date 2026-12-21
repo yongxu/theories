@@ -17,6 +17,7 @@ from .receipt_adapters import (
     STANDING_LABELS_ZH,
     CheckedReceipt,
     load_receipts_from_bundle,
+    optional_binding as _normalize_optional_binding_str,
 )
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -756,35 +757,6 @@ def _aggregate_standing(sub_standings: Sequence[str]) -> str:
     return "WEI"
 
 
-def _normalize_optional_binding_str(
-    container: dict[str, Any],
-    keys: Sequence[str],
-) -> tuple[str | None, list[str]]:
-    """Extract optional non-empty string binding across alias keys."""
-    values: dict[str, str] = {}
-    errors: list[str] = []
-    for key in keys:
-        if key not in container or container[key] is None:
-            continue
-        raw = container[key]
-        if not isinstance(raw, str):
-            errors.append(f"{key}:not_str")
-            continue
-        norm = raw.strip()
-        if not norm or norm == "unspecified":
-            errors.append(f"{key}:empty_or_unspecified")
-            continue
-        values[key] = norm
-    if errors:
-        return None, errors
-    unique_vals = set(values.values())
-    if len(unique_vals) > 1:
-        return None, [f"conflicting:{','.join(sorted(values.keys()))}"]
-    if len(unique_vals) == 1:
-        return next(iter(unique_vals)), []
-    return None, []
-
-
 def _receipt_matches_binding(
     rec: CheckedReceipt,
     *,
@@ -792,14 +764,8 @@ def _receipt_matches_binding(
     expected_claim_id: str | None = None,
 ) -> bool:
     """Check whether a CheckedReceipt binds to optional expected_target and/or claim_id."""
-    if expected_target is not None:
-        r_target = (rec.target or "").strip()
-        if not r_target or r_target == "unspecified":
-            return False
-        if r_target != expected_target and not (
-            "." in r_target and expected_target.startswith(r_target + ".")
-        ):
-            return False
+    if expected_target is not None and not rec.matches_target(expected_target):
+        return False
     if expected_claim_id is not None:
         r_claim = (rec.claim_id or "").strip()
         if not r_claim or r_claim != expected_claim_id:
@@ -940,7 +906,7 @@ def _evaluate_evidence_bundle(
                 )
 
         spec_bound = True
-        if binding_errors:
+        if binding_errors or (rec.details.get("named_only") and spec_target is None):
             spec_bound = False
         elif spec_target is not None or spec_claim_id is not None:
             spec_bound = _receipt_matches_binding(

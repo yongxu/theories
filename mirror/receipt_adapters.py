@@ -7,7 +7,7 @@ Zero bare `assert` statements; zero floating-point literals.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +23,7 @@ from .second_checker import (
     STATEMENT_FIDELITY_REVIEWED_OVERCLAIM,
     STATEMENT_FIDELITY_UNREVIEWED,
     StatementReviewReceipt,
+    current_review_issue,
     is_non_independent_checker,
     run_second_checker,
     verify_second_checker_receipt,
@@ -79,6 +80,47 @@ class CheckedReceipt:
         data = asdict(self)
         data["standing_label_zh"] = STANDING_LABELS_ZH.get(self.standing, self.standing)
         return data
+
+    def matches_target(self, expected: str) -> bool:
+        """Named checks cover only listed declarations, narrowed by any explicit target."""
+        target = (self.target or "").strip()
+        if self.details.get("named_only") is True:
+            names = self.details.get("declarations")
+            return (isinstance(names, list) and expected in names
+                    and target in ("unspecified", expected))
+        # Existing module-level receipts retain their namespace matching rule.
+        return bool(target and target != "unspecified" and (
+            target == expected or ("." in target and expected.startswith(target + "."))
+        ))
+
+
+def optional_binding(
+    container: dict[str, Any],
+    keys: Sequence[str],
+) -> tuple[str | None, list[str]]:
+    """Extract optional non-empty string binding across alias keys."""
+    values: dict[str, str] = {}
+    errors: list[str] = []
+    for key in keys:
+        if key not in container or container[key] is None:
+            continue
+        raw = container[key]
+        if not isinstance(raw, str):
+            errors.append(f"{key}:not_str")
+            continue
+        norm = raw.strip()
+        if not norm or norm == "unspecified":
+            errors.append(f"{key}:empty_or_unspecified")
+            continue
+        values[key] = norm
+    if errors:
+        return None, errors
+    unique_vals = set(values.values())
+    if len(unique_vals) > 1:
+        return None, [f"conflicting:{','.join(sorted(values.keys()))}"]
+    if len(unique_vals) == 1:
+        return next(iter(unique_vals)), []
+    return None, []
 
 
 def _sha256_file(path: Path) -> str:
@@ -1060,16 +1102,36 @@ def adapt_second_checker_receipt(
     expected_target: str | None = None,
     expected_source_sha256: str | None = None,
     require_zero_axioms: bool = False,
+    require_current_tree: bool = False,
     claim_id: str = "L10-SecondChecker",
     execute_live: bool = False,
 ) -> CheckedReceipt:
-    """Adapt and cryptographically verify a real independent second-kernel Lean receipt.
+    """Check the receipt contents and optional local evidence, without authenticating an issuer.
 
     Static boolean/string self-reports without a canonical `open-mirror-second-checker-receipt/v1`
     receipt (or live execution when `execute_live=True`) are NEVER promoted to
     `INDEPENDENT_DUAL_KERNEL`. `leanchecker` / `lean` / `self` are strictly rejected as
     non-independent (`SINGLE_KERNEL_CHECKED` or `UNVERIFIED_PROSE`).
     """
+    spec = payload if isinstance(payload, dict) else {}
+    requested = spec.get("require_current_tree", False)
+    if not isinstance(require_current_tree, bool) or not isinstance(requested, bool):
+        return replace(
+            adapt_reported_evidence(spec, default_claim_id=claim_id),
+            mismatched=True, note="require_current_tree must be a boolean.",
+            details={"error_code": "INVALID_REQUIRE_CURRENT_TREE", "blocks_irreversible_action": True},
+        )
+    # A wrapper cannot relax the caller's requirement, or vice versa.
+    require_current_tree = require_current_tree or requested
+    expected_target, errors = optional_binding(
+        {**spec, "caller": expected_target}, ("caller", "expected_target", "theorem_target"),
+    )
+    if errors:
+        return replace(
+            adapt_reported_evidence(spec, default_claim_id=claim_id),
+            mismatched=True, note="expected_target must be a single consistent string.",
+            details={"error_code": "INVALID_EXPECTED_TARGET", "blocks_irreversible_action": True},
+        )
     receipt_obj: dict[str, Any] | None = None
     source_label = "second_checker_receipt"
     ndjson_path: Path | None = None
@@ -1139,6 +1201,7 @@ def adapt_second_checker_receipt(
                 nanoda_bin=payload.get("nanoda_bin"),
                 lean4export_bin=payload.get("lean4export_bin"),
                 permitted_axioms=perm_seq,
+                require_current_tree=require_current_tree,
             )
         else:
             return adapt_reported_evidence(payload, default_claim_id=claim_id)
@@ -1155,6 +1218,7 @@ def adapt_second_checker_receipt(
         expected_target=expected_target,
         expected_source_sha256=expected_source_sha256,
         require_zero_axioms=require_zero_axioms,
+        require_current_tree=require_current_tree,
         ndjson_path=ndjson_path,
     )
 
@@ -1206,6 +1270,16 @@ def adapt_second_checker_receipt(
         if ver.valid
         else f"Second-checker receipt failed verification ({ver.error_code})"
     )
+    target = ver.target or "unspecified"
+    named_only = "current_tree_inputs" in receipt_obj
+    if ver.valid and expected_target is not None:
+        target = expected_target.strip()
+        named_only = named_only or target != ver.target
+    elif named_only:
+        target = ver.declarations[0] if len(ver.declarations) == 1 else "unspecified"
+    if ver.valid and named_only:
+        covered = ver.declarations if target == "unspecified" else (target,)
+        scope_desc += f". Covers only {', '.join(covered)}."
 
     return CheckedReceipt(
         receipt_id=receipt_id,
@@ -1215,7 +1289,7 @@ def adapt_second_checker_receipt(
         source_path=resolved_source,
         checker=ver.checker,
         checker_version=ver.checker_version or "unknown",
-        target=ver.target or "unspecified",
+        target=target,
         digest_sha256=ver.receipt_digest_sha256,
         scope=scope_desc,
         timestamp_utc=ts,
@@ -1225,6 +1299,9 @@ def adapt_second_checker_receipt(
         note=ver.note,
         details={
             "error_code": ver.error_code,
+            "module": ver.target,
+            "named_only": named_only,
+            "current_tree": "current_tree_inputs" in receipt_obj,
             "source_sha256": ver.source_sha256,
             "export_sha256": ver.export_sha256,
             "declarations": list(ver.declarations),
@@ -1310,6 +1387,7 @@ def adapt_statement_review_receipt(
             "medium": norm.medium,
             "reviewer": norm.reviewer,
             "formal_statement_sha256": norm.formal_statement_sha256,
+            "claim_sha256": norm.claim_sha256,
             "statement_fidelity_status": fidelity_status,
             "statement_fidelity_checked": True,
             "blocks_irreversible_action": blocks,
@@ -1327,6 +1405,7 @@ def adapt_typed_second_checker_receipt(
     statement_review_receipt: StatementReviewReceipt | dict[str, Any] | None = None,
     claim_text: str | None = None,
     require_zero_axioms: bool = False,
+    require_current_tree: bool = False,
     claim_id: str = "L10-TypedSecondChecker",
     execute_live: bool = False,
 ) -> CheckedReceipt:
@@ -1343,6 +1422,7 @@ def adapt_typed_second_checker_receipt(
         expected_target=expected_target,
         expected_source_sha256=expected_source_sha256,
         require_zero_axioms=require_zero_axioms,
+        require_current_tree=require_current_tree,
         claim_id=claim_id,
         execute_live=execute_live,
     )
@@ -1399,6 +1479,33 @@ def adapt_typed_second_checker_receipt(
     details["statement_review_error_code"] = review_rcpt.details.get("error_code")
     details["formal_statement_sha256"] = review_rcpt.details.get("formal_statement_sha256")
     details["statement_review_digest_sha256"] = review_rcpt.digest_sha256
+
+    # One review of a member of a named set cannot authorize the other members.
+    if proof_rcpt.verified and details.get("named_only") and review_rcpt.details.get("error_code") == "OK":
+        issue = None
+        if not proof_rcpt.matches_target(review_rcpt.target):
+            issue = ("REVIEW_TARGET_MISMATCH", "The reviewed declaration is outside the checked target.")
+        elif details.get("current_tree"):
+            issue = current_review_issue(
+                repo_root, proof_rcpt.source_path, details["declarations"], review_rcpt.target,
+                details["formal_statement_sha256"], claim_text=claim_text,
+                claim_sha=review_rcpt.details["claim_sha256"],
+            )
+        if issue:
+            code, note = issue
+            details.update(
+                statement_fidelity_status=STATEMENT_FIDELITY_UNREVIEWED,
+                statement_fidelity_checked=False, statement_review_error_code=code,
+                blocks_irreversible_action=True,
+            )
+            return replace(
+                proof_rcpt, standing="WEI", verified=False, mismatched=True, details=details, note=note,
+            )
+        if proof_rcpt.target != review_rcpt.target:
+            proof_rcpt = replace(
+                proof_rcpt, target=review_rcpt.target,
+                scope=f"{proof_rcpt.scope} Statement review covers only {review_rcpt.target}.",
+            )
 
     if review_rcpt.standing == "FEILI" or proof_status == PROOF_OBJECT_TAMPERED_OR_REFUTED:
         details["blocks_irreversible_action"] = True
@@ -1500,19 +1607,8 @@ def load_receipts_from_bundle(
         elif isinstance(item, dict):
             if item.get("adapter") == "dual_wasm_live":
                 out.append(adapt_dual_wasm_result(item, execute_live=True))
-            elif item.get("adapter") == "second_checker_live":
-                out.append(
-                    adapt_second_checker_receipt(
-                        item,
-                        repo_root=repo_root,
-                        expected_target=item.get("expected_target"),
-                        expected_source_sha256=item.get("expected_source_sha256"),
-                        require_zero_axioms=bool(item.get("require_zero_axioms", False)),
-                        execute_live=True,
-                    )
-                )
             elif (
-                item.get("adapter") == "second_checker"
+                item.get("adapter") in ("second_checker", "second_checker_live")
                 or item.get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA
                 or (isinstance(item.get("receipt"), dict) and item["receipt"].get("schema") == SECOND_CHECKER_RECEIPT_SCHEMA)
             ):
@@ -1523,7 +1619,8 @@ def load_receipts_from_bundle(
                         expected_target=item.get("expected_target"),
                         expected_source_sha256=item.get("expected_source_sha256"),
                         require_zero_axioms=bool(item.get("require_zero_axioms", False)),
-                        execute_live=False,
+                        require_current_tree=item.get("require_current_tree", False),
+                        execute_live=item.get("adapter") == "second_checker_live",
                     )
                 )
             elif item.get("adapter") == "tr2-l5-replay":

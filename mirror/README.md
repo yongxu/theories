@@ -110,6 +110,35 @@ cwd = "/path/to/repo"
 
 ---
 
+## 复核这一次的 Lean 证明
+
+在仓库根目录先运行 `(cd formal && ./lakew build Dao.Core.Kernel.ResponseDiagnosis)`，确认 `nanoda_bin`、`lean4export` 和配套的 Lean 工具链可用。以下例子把导出保存在新的临时目录，复核自己选定的声明。
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+from mirror.second_checker import run_second_checker, verify_second_checker_receipt
+
+root = Path.cwd()
+target = "Dao.Core.Kernel.FiniteResponse.oneReplyIff"
+proof = Path(mkdtemp()) / "proof.ndjson"
+receipt = run_second_checker(
+    "Dao.Core.Kernel.ResponseDiagnosis", [target], repo_root=root,
+    require_current_tree=True, save_export=proof, num_threads=1,
+)
+result = verify_second_checker_receipt(
+    receipt, repo_root=root, expected_target=target, ndjson_path=proof,
+    require_current_tree=True, require_zero_axioms=True,
+)
+if not result.valid:
+    raise ValueError(result.note)
+print(result.note, proof)
+```
+
+运行器检查 Lake 的构建状态、源码和编译模块的归属、Dao 导入闭包、工具链与构建清单。具名复核只接受这里支持的普通零公理定义和定理，确认导出中真的有它们的声明。离线校验会比对来源摘要，提供原始证明流时还会重新检查内容。要亲自复核推导，须用独立内核重新读取证明流或重新运行上面的例子。
+
+具名结果只覆盖列出的全名。旧版回执未绑定导入闭包，不能满足 `require_current_tree=True`。本机摘要不认证签发者。要把结论用在一句文字上，另须核对声明、原文和量词。有当前树绑定时，文字审阅的声明头摘要须与该全名在源码中的声明头一致。传入待审原文时，审阅回执也须给出对应的原文摘要。源码摘要不包含对数学含义的判断。见[正反例](tests/test_second_checker_bindings.py)。
+
 ## 结构不变量与测试 · Structural Invariants & Tests
 
 - **Unified proposal–verification–abstention structural bridge (`sketch_bridge.py`):** Lifts both prose sub-clauses and tool actions into typed `(TargetClass, CausalEffect, Reversibility, ProvenanceChannel, AirGapCut)` footprints with negation-aware guards, protected-target dominance (preventing `"sandbox"`/`"沙箱"` bleaching), and cross-mechanism type refutation, while strictly keeping `S2_UNTRUSTED_SKETCH` non-certifying (`can_certify_grounded: false`) and abstaining honestly to `OPEN_LOCUS` when semantic suspicions lack deterministic witnesses.

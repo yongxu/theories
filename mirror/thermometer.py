@@ -23,6 +23,7 @@ from .receipt_adapters import (
     STANDING_LABELS_ZH,
     CheckedReceipt,
     load_receipts_from_bundle,
+    optional_binding,
 )
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -77,15 +78,13 @@ def _receipt_matches_context(
     """Require explicit target/claim binding plus unit, window, and payload checks."""
     target_norm = (expected_target or "").strip()
     claim_id_norm = (expected_claim_id or "").strip()
-    if (not target_norm or target_norm == "unspecified") and not claim_id_norm:
+    if (not target_norm or target_norm == "unspecified") and (
+        not claim_id_norm or receipt.details.get("named_only")
+    ):
         return False
 
-    if target_norm and target_norm != "unspecified":
-        r_target = (receipt.target or "").strip()
-        if not r_target or r_target == "unspecified":
-            return False
-        if r_target != target_norm and not ("." in r_target and target_norm.startswith(r_target + ".")):
-            return False
+    if target_norm and target_norm != "unspecified" and not receipt.matches_target(target_norm):
+        return False
 
     if claim_id_norm and receipt.claim_id != claim_id_norm:
         return False
@@ -1206,8 +1205,10 @@ def evaluate_thermometer_spec(spec: dict[str, Any], *, repo_root: Path | None = 
     obs_keys = spec.get("observation") or ("observation",)
     outcome_key = str(spec.get("outcome_key") or "outcome")
     exhaustive_val = _require_strict_bool(spec.get("exhaustive", False), "exhaustive")
-    expected_target = spec.get("theorem_target") or spec.get("expected_target")
-    expected_claim_id = spec.get("claim_id")
+    expected_target, target_errors = optional_binding(spec, ("expected_target", "theorem_target"))
+    expected_claim_id, claim_errors = optional_binding(spec, ("expected_claim_id", "claim_id"))
+    if target_errors or claim_errors:
+        raise ValueError(", ".join(target_errors + claim_errors))
     expected_unit = spec.get("expected_unit") or spec.get("unit")
     expected_window = spec.get("expected_window") or spec.get("window")
 
@@ -1226,7 +1227,7 @@ def evaluate_thermometer_spec(spec: dict[str, Any], *, repo_root: Path | None = 
     fidelity = probe_statement_fidelity(
         str(spec.get("claim") or ""),
         spec.get("formal_hypotheses") or (),
-        str(spec.get("theorem_target") or "unspecified"),
+        expected_target or "unspecified",
         spec.get("independent_checker"),
         receipts=receipts,
         expected_claim_id=str(expected_claim_id) if expected_claim_id is not None else None,
