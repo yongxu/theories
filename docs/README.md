@@ -53,6 +53,7 @@
 | [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](design/CONCERN-AND-REVISION.zh.md#review)，到[真正要用时重新查证](design/CONCERN-AND-REVISION.zh.md#at-use) |
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |
 | [**谁是「我们」，共同的未来有多长？**](design/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
+| [**当我们说「受到了损害」，这个「我们」是谁？**](design/SITUATED-SELF.zh.md) | 中文 | 两港都守约，同一个人却能一直等。无我、无常、相依怎样改变一次判断？ |
 | [**接手时，哪一句值得问？**](design/ONE-REPLY.zh.md) | 中文 | 从四条赛程看哪些消息可以省，哪一句的代价会让下一代失守 |
 | [**今天的选择，给后来者留下什么？**](design/MATHEMATICAL-DIRECTION.zh.md) | 中文 | 七条线合看一个数学问题。何时能共用一种做法，何时需要更多消息，何时只有分工才行？ |
 | [**让道理自己表达道理**](design/REASON-IN-USE.zh.md) | 中文 | [补一行，换一个条件](design/REASON-IN-USE.zh.md#try)。同一份文件交给网页、Mirror 和 Lean 重放，追到下一次选择 |
