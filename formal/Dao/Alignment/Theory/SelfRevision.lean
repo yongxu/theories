@@ -62,9 +62,8 @@ def step (q : X) (b : Bool) (old : X → Bool) (x : X) : Bool :=
   if Scope p q b x then b else old x
 
 /-- Newest first. Replaying a log requires no further replies. -/
-def replay : List (X × Bool) → (X → Bool) → X → Bool
-  | [], old => old
-  | (q, b) :: rest, old => step p q b (replay rest old)
+def replay (log : List (X × Bool)) (old : X → Bool) : X → Bool :=
+  log.foldr (fun t current => step p t.1 t.2 current) old
 
 def answers (f : X → Bool) (qs : List X) : List (X × Bool) :=
   qs.map fun q => (q, f q)
@@ -188,12 +187,17 @@ theorem replayIff (hf : Rising p f) (qs : List X) (x : X) :
 
 /-- Traverse the menu from the right. Consult f only when replays from
 opposite initial rules disagree. Store the question and its actual reply. -/
-def inquire (p : Preorder X) [DecidableRel p.le] (f : X → Bool) : List X → List (X × Bool)
-  | [] => []
-  | q :: rest =>
-    let log := inquire p f rest
+def inquire (p : Preorder X) [DecidableRel p.le] (f : X → Bool)
+    (menu : List X) : List (X × Bool) :=
+  menu.foldr (fun q log =>
     if replay p log (fun _ => false) q = replay p log (fun _ => true) q
-    then log else (q, f q) :: log
+    then log else (q, f q) :: log) []
+
+private theorem inquireCons (f : X → Bool) (q : X) (rest : List X) :
+    inquire p f (q :: rest) =
+      (if replay p (inquire p f rest) (fun _ => false) q =
+          replay p (inquire p f rest) (fun _ => true) q
+       then inquire p f rest else (q, f q) :: inquire p f rest) := rfl
 
 theorem inquireSettles (hf : Rising p f) (menu : List X) :
     ∃ qs, inquire p f menu = answers f qs ∧ ∀ x, x ∈ menu → Settled p f qs x := by
@@ -201,10 +205,7 @@ theorem inquireSettles (hf : Rising p f) (menu : List X) :
   | nil => exact ⟨[], rfl, fun _ h => nomatch h⟩
   | cons a as ih =>
     obtain ⟨qs, he, ih⟩ := ih
-    change ∃ rs, (if replay p (inquire p f as) (fun _ => false) a =
-      replay p (inquire p f as) (fun _ => true) a then inquire p f as
-      else (a, f a) :: inquire p f as) = answers f rs ∧ _
-    rw [he]
+    rw [inquireCons, he]
     by_cases heq : revise p f qs (fun _ => false) a = revise p f qs (fun _ => true) a
     · refine ⟨qs, if_pos heq, ?_⟩
       intro x hx
@@ -269,9 +270,9 @@ theorem alwaysFits (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu :
     obtain ⟨g, qs, hg, he, hfit, repeatLog⟩ := ih
     by_cases hs : revise p g qs (fun _ => false) a = revise p g qs (fun _ => true) a
     · refine ⟨g, qs, hg, ?_, hfit, ?_⟩
-      · rw [inquire, he]; exact if_pos hs
+      · rw [inquireCons, he]; exact if_pos hs
       · intro h hh
-        rw [inquire, repeatLog h hh]
+        rw [inquireCons, repeatLog h hh]
         exact if_pos hs
     · let k := revise p g qs (fun _ => f a)
       have hk : Fits g qs k := fitsRevised hg qs _
@@ -283,7 +284,7 @@ theorem alwaysFits (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu :
         change (a, k a) :: answers k qs = _
         rw [ha, sameAnswers hk]
       refine ⟨k, a :: qs, reviseRising g qs (g := fun _ => f a) (fun _ e => e), ?_, ?_, ?_⟩
-      · rw [eq, inquire, he]; exact if_neg hs
+      · rw [eq, inquireCons, he]; exact if_neg hs
       · intro z hz
         cases hz with
         | head => exact ha.symm
@@ -291,7 +292,7 @@ theorem alwaysFits (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu :
       · intro h hh
         have keep : Fits g qs h := fun z hz => (hh z (.tail a hz)).trans (hk z hz)
         have fresh : h a = f a := (hh a (.head qs)).trans ha
-        rw [eq, inquire, repeatLog h keep]
+        rw [eq, inquireCons, repeatLog h keep]
         exact (if_neg hs).trans (congrArg (fun b => (a,b) :: answers g qs) fresh)
 
 theorem indistinguishable (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu : List X) :
