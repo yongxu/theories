@@ -7,13 +7,11 @@ import subprocess
 import unittest
 
 if __package__:
-    from .discover import ROOT, columns, fit, mirror_reply, offer
+    from .discover import ROOT, columns, fit, mirror_reply, offer, tickets
     from .learn import Conflict, Inquiry, Matching, applies, normalized, orient, space, transpose
-    from .discover import tickets
 else:
-    from discover import ROOT, columns, fit, mirror_reply, offer
+    from discover import ROOT, columns, fit, mirror_reply, offer, tickets
     from learn import Conflict, Inquiry, Matching, applies, normalized, orient, space, transpose
-    from discover import tickets
 
 
 def snapshot(name="rehearsal", phase="current"):
@@ -125,7 +123,7 @@ class Discovery(unittest.TestCase):
         self.assertFalse(enough((7,)))
         self.assertTrue(enough(unanimous))
         with self.assertRaises(Conflict):
-            for q in study.copy_probe():
+            for q in study.audit():
                 study.hear(q, tickets(q))
         with self.assertRaises(Conflict):
             study.word()
@@ -149,6 +147,41 @@ class Discovery(unittest.TestCase):
             fails.hear((7,), False)
         with self.assertRaises(Conflict):
             fails.reopen()
+
+    def test_reuse_audit_catches_a_selective_duplicate(self):
+        def alternate(m):
+            return any(c & 1 for c in m) or sum(bool(c & 2) for c in m) >= 2
+        old = fit(Inquiry(2), alternate)
+        self.assertEqual(old.word(), ((1,),))
+        for m in [(3,), (3, 3), (3, 3, 3)]:
+            self.assertEqual(old.predict(m), alternate(m))
+        self.assertEqual(old.audit(), ((2, 2, 2),))
+        with self.assertRaises(Conflict):
+            for m in old.audit():
+                old.hear(m, alternate(m))
+        revised = fit(old.reopen(), alternate)
+        self.assertEqual(revised.word(), Matching(2, ((1,), (2, 2))))
+        for m in revised.space.tables:
+            self.assertEqual(revised.predict(m), alternate(m))
+
+    def test_audit_sufficient_and_every_query_needed(self):
+        # For every old rule, replay all but one check under the weaker order.
+        # The omitted answer must still have two possible completions.
+        menus = space(3).tables
+        for yes in all_positive_sets():
+            old = fit(Inquiry(3), lambda m: menus.index(normalized(3, m)) in yes)
+            checks = old.audit()
+            for skip in (None, *checks):
+                new = Inquiry(3, distinct=True)
+                for m, reply in old.log:
+                    new.hear(m, reply)
+                for m in checks:
+                    if m != skip:
+                        new.hear(m, old.predict(m))
+                if skip is None:
+                    self.assertIsNone(new.ask())
+                else:
+                    self.assertIsNone(new.predict(skip))
 
     def test_rejection_and_constants(self):
         study = Inquiry(2)

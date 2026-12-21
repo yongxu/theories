@@ -177,18 +177,24 @@ class Inquiry:
         else:
             self.no |= self.space.below[i]
 
-    def copy_probe(self, width: int | None = None) -> tuple[Menu, ...]:
-        """Challenge free reuse separately. One versus n indistinguishable options.
+    def audit(self) -> tuple[Menu, ...]:
+        """Exactly the additional checks needed against injective-only competitors.
 
-        Compare both even if one answer is already implied. This is a
-        falsification opportunity, not a completeness test for preservation.
+        If the old prediction is right, minimal successes and maximal failures
+        settle everything. Flipping just one of these answers also preserves
+        the weaker order, so no other check can substitute for it.
         """
-        self._check()
-        copies = self.n if width is None else min(width, self.n)
-        if copies < 2:
-            return ()
-        one = ((1 << self.n) - 1,)
-        return tuple(m for m in (one, one * copies) if not any(q == m for q, _ in self.log))
+        if self.distinct or self.n > 3:
+            raise ValueError("the reuse audit needs one to three positions")
+        word = self.word()
+        weaker = Inquiry(self.n, distinct=True)
+        for m, result in self.log:
+            weaker.hear(m, result)
+        s = weaker.space
+        positive = sum(1 << i for i, m in enumerate(s.tables) if applies(word, m))
+        missing = s.all & ~(weaker.yes | weaker.no)
+        return tuple(s.tables[i] for i in bits(missing)
+                     if s.below[i] & positive == 1 << i or s.above[i] & ~positive == 1 << i)
 
     def _read(self, positive):
         choices = self.space.generators(positive)

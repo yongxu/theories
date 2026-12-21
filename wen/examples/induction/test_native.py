@@ -5,15 +5,13 @@ import subprocess
 import unittest
 
 if __package__:
-    from .discover import fit, mirror_reply
+    from .discover import fit, mirror_reply, tickets
     from .learn import Conflict, Inquiry
-    from .discover import tickets
     from .native import emit, emit_choices
     from .test_learn import snapshot
 else:
-    from discover import fit, mirror_reply
+    from discover import fit, mirror_reply, tickets
     from learn import Conflict, Inquiry
-    from discover import tickets
     from native import emit, emit_choices
     from test_learn import snapshot
 

@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .learn import Conflict, Inquiry, Matching, Menu, Word, applies, bits, orient
+    from .learn import Conflict, Inquiry, Menu, Word, applies, bits, orient
     from .native import emit_choices
 else:
-    from learn import Conflict, Inquiry, Matching, Menu, Word, applies, bits, orient
+    from learn import Conflict, Inquiry, Menu, Word, applies, bits, orient
     from native import emit_choices
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--snapshot", choices=("before", "current"), default="current")
     parser.add_argument("--width", type=int, help="每问最多给几项选择")
     parser.add_argument("--reuse", type=Path, help="从另一份表的 before 学一个旧字并尝试复用")
-    parser.add_argument("--check-copies", action="store_true", help="再核对相同选项增至每处一份时回答会不会变")
+    parser.add_argument("--audit", action="store_true", help="一至三处，复核不同选项能否合用的假设")
     parser.add_argument("--axes", action="store_true", help="另查交换匿名方阵两轴后能否分辨，仅三处")
     parser.add_argument("--native", action="store_true", help="将唯一结果的原生《文》写到标准输出")
     args = parser.parse_args()
@@ -106,7 +106,7 @@ def main():
         n = args.ask
         say("每行列出各选项能满足的位置，用 / 隔开。问整个安排能否办到。")
         say("先假设每个旧选项都能换成不差的一个时，成功不会变为失败。")
-        say("这暂时容许多个旧选项换成同一个。")
+        say("这暂时容许多个旧选项换成同一个。复核时仍按自己原来的约定回答。")
 
         def reply(menu):
             say(display(menu), "  能办到吗？输入 1 或 0")
@@ -132,6 +132,8 @@ def main():
     if not 1 <= n <= 4 or (args.width is not None and args.width < 1):
         parser.error("支持一至四个位置，每问至少有一个选项。")
 
+    if args.audit and (n > 3 or args.width is not None):
+        parser.error("--audit 要求最多三个位置，且能给足三个选项。")
     if args.axes:
         if n != 3 or args.ask or args.width is not None:
             parser.error("--axes 只用于三个位置的完整自动试问。")
@@ -139,7 +141,8 @@ def main():
         say("匿名方阵另试", len(log), "问，仍可行的选项方向",
             ["行" if flip else "列" for flip in readings])
         for flip, error in conflicts:
-            say("排除按" + ("行" if flip else "列") + "取选项", error)
+            say("排除按" + ("行" if flip else "列") + "取选项",
+                display(error.accepted), "可，但", display(error.refused), "不可")
         if False not in readings:
             raise SystemExit("表的原方向与答复不相容。")
     trial = fit(Inquiry(n), reply, args.width)
@@ -157,19 +160,18 @@ def main():
             raise SystemExit("未定，未生成定义。")
         return
 
-    if args.check_copies or args.tickets:
+    if args.audit or args.tickets:
         say("复核前的读法", describe(trial.word()))
-        questions = trial.copy_probe(args.width)
-        if not questions:
-            say("没有可追加的份数对照。")
+        questions = trial.audit()
+        say("需复核", len(questions), "个边界，遇到首次冲突即停止使用旧字。")
         for table in questions:
             result = reply(table)
-            say("复核份数", display(table), "→", "可" if result else "不可")
+            say("复核边界", display(table), "→", "可" if result else "不可")
             try:
                 trial.hear(table, result)
             except Conflict as exc:
                 say(f"{display(exc.accepted)} 可，但 {display(exc.refused)} 不可。原假设失效。")
-                if n > 3 or args.width is not None or not (args.ask or args.tickets):
+                if not (args.ask or args.tickets):
                     raise SystemExit("未生成定义。") from None
                 say("保留全部答复，改为不同选项必须各有一份替代。限一至三项。")
                 try:
@@ -180,7 +182,7 @@ def main():
                 learned = revised.word()
                 say("沿用", len(trial.log), "次，追加", len(revised.log) - len(trial.log), "次。")
                 say("同一方案的各组要用不同份。")
-                say(" 或 ".join(" 且 ".join("一份供" + group(mask) for mask in plan)
+                say(" 或 ".join(" 且 ".join("一份供" + group(mask) if mask else "任一份" for mask in plan)
                                for plan in learned.choices) or "恒不可")
                 if args.native:
                     print(emit_choices(n, learned), end="")
