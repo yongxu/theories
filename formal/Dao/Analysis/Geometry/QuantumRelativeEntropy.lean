@@ -118,12 +118,22 @@ theorem kadisonSchwarz {ι m n : Type*} [Fintype ι]
   rwa [sub_add_cancel, ← Φ.adjointConjTranspose] at gram
 
 open scoped MatrixOrder in
+/-- The expectation of a positive effect on any positive, possibly subnormalized, state. -/
 private theorem traceMulNonneg {n : Type*} [Fintype n] [DecidableEq n]
     {A B : Matrix n n ℂ} (hA : A.PosSemidef) (hB : B.PosSemidef) :
     0 ≤ (A * B).trace.re := by
   obtain ⟨L, hL⟩ := CStarAlgebra.nonneg_iff_eq_mul_star_self.mp hA.nonneg
   rw [hL, Matrix.star_eq_conjTranspose, Matrix.mul_assoc, Matrix.trace_mul_comm]
   exact (Complex.nonneg_iff.mp (hB.conjTranspose_mul_mul_same L).trace_nonneg).1
+
+open scoped MatrixOrder in
+/-- An effect reads a mass between zero and the trace, also before normalization. -/
+theorem readBounds {n : Type*} [Fintype n] [DecidableEq n]
+    {X M : Matrix n n ℂ} (hX : X.PosSemidef)
+    (hM : M ∈ Set.Icc 0 1) : 0 ≤ (M * X).trace.re ∧ (M * X).trace.re ≤ X.trace.re := by
+  have h := traceMulNonneg (Matrix.le_iff.mp hM.2) hX
+  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re] at h
+  exact ⟨traceMulNonneg (Matrix.nonneg_iff_posSemidef.mp hM.1) hX, sub_nonneg.mp h⟩
 
 theorem traceKadisonSchwarzLeft {ι m n : Type*} [Fintype ι]
     [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
