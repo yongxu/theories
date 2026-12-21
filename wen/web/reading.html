@@ -29,7 +29,10 @@
   <section aria-labelledby="question" class="intro">
     <div class="bar">
       <h1 id="question"></h1>
-      <button id="edit" type="button">改问题和条件</button>
+      <div class="tools">
+        <button id="edit" type="button">改问题和条件</button>
+        <button id="compare" type="button">换个问法</button>
+      </div>
     </div>
     <p id="context"></p>
   </section>
@@ -37,7 +40,10 @@
     <section class="sheet" aria-labelledby="cases">
       <div class="bar">
         <h2 id="cases">哪些情形可能发生？</h2>
-        <button type="button" id="new-column">＋ 加一列</button>
+        <div class="tools">
+          <button type="button" id="new-column">＋ 加一列</button>
+          <button type="button" id="new-action" hidden>＋ 加选项</button>
+        </div>
       </div>
       <div id="signals"></div>
       <div id="rows" class="scroll"></div>

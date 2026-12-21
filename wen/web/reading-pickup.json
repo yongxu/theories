@@ -1,0 +1,29 @@
+{
+  "schema": "dao-reading-v1",
+  "before": {
+    "question": "我现在能从柜里取出包裹吗？",
+    "observer": "收到通知的人",
+    "scope": "原话是「包裹到了，今天就能取吗？」这里只问此刻能否自助取件。若旧码过期，下午能补发，现在与今天就会有不同答案。",
+    "columns": [{"id":"here","label":"已到站"},{"id":"valid","label":"码有效"},{"id":"ready","label":"柜机可用"}],
+    "visible": ["valid"],
+    "rows": [
+      {"id":"route","label":"途中，未发码","values":{"here":false,"valid":false,"ready":true},"answer":false},
+      {"id":"pickup","label":"到站，可取","values":{"here":true,"valid":true,"ready":true},"answer":true},
+      {"id":"expired","label":"旧码过期","values":{"here":true,"valid":false,"ready":true},"answer":false}
+    ]
+  },
+  "current": {
+    "question": "我现在能从柜里取出包裹吗？",
+    "observer": "收到通知的人",
+    "scope": "原话是「包裹到了，今天就能取吗？」这里只问此刻能否自助取件。若旧码过期，下午能补发，现在与今天就会有不同答案。",
+    "columns": [{"id":"here","label":"已到站"},{"id":"valid","label":"码有效"},{"id":"ready","label":"柜机可用"}],
+    "visible": ["valid"],
+    "rows": [
+      {"id":"route","label":"途中，未发码","values":{"here":false,"valid":false,"ready":true},"answer":false},
+      {"id":"pickup","label":"到站，可取","values":{"here":true,"valid":true,"ready":true},"answer":true},
+      {"id":"expired","label":"旧码过期","values":{"here":true,"valid":false,"ready":true},"answer":false},
+      {"id":"early","label":"先发码，件未到","values":{"here":false,"valid":true,"ready":true},"answer":false},
+      {"id":"down","label":"柜机停用","values":{"here":true,"valid":true,"ready":false},"answer":false}
+    ]
+  }
+}

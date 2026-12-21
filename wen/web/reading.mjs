@@ -19,7 +19,7 @@ function text(value, path) {
     && !/[\uD800-\uDFFF]/u.test(value) && [...value].length <= 500, path);
 }
 
-function entries(items, limit, keys, path) {
+export function entries(items, limit, keys, path) {
   requireInput(Array.isArray(items) && items.length && items.length <= limit, path);
   const ids = new Set();
   for (const [i, item] of items.entries()) {
@@ -33,23 +33,34 @@ function entries(items, limit, keys, path) {
   return ids;
 }
 
-function validate(snapshot, path) {
-  fields(snapshot, ['question', 'observer', 'scope', 'columns', 'visible', 'rows'], path);
+const isFlag = x => x === null || typeof x === 'boolean';
+
+export function checkFlags(values, ids, path) {
+  fields(values, [...ids], path);
+  requireInput(Object.values(values).every(isFlag), path);
+}
+
+export function checkTable(snapshot, path, result, extra = []) {
+  fields(snapshot, ['question', 'observer', 'scope', 'columns', 'visible', 'rows', ...extra], path);
   for (const key of ['question', 'observer', 'scope']) text(snapshot[key], path + '.' + key);
   const columns = entries(snapshot.columns, maxColumns, ['id', 'label'], path + '.columns');
   const { visible, rows } = snapshot;
-  requireInput(Array.isArray(visible) && visible.every(id => columns.has(id))
+  requireInput(Array.isArray(visible) && visible.length <= columns.size && [...visible].every(id => columns.has(id))
     && visible.length === new Set(visible).size, path + '.visible');
-  entries(rows, maxRows, ['id', 'label', 'values', 'answer'], path + '.rows');
+  entries(rows, maxRows, ['id', 'label', 'values', result], path + '.rows');
   for (const [i, row] of rows.entries()) {
-    const here = path + '.rows[' + i + ']';
-    fields(row.values, [...columns], here + '.values');
-    requireInput([row.answer, ...Object.values(row.values)]
-      .every(x => x === null || typeof x === 'boolean'), here);
+    checkFlags(row.values, columns, path + '.rows[' + i + '].values');
   }
 }
 
-function validateBundle(bundle) {
+function validate(snapshot, path) {
+  checkTable(snapshot, path, 'answer');
+  for (const [i, row] of snapshot.rows.entries()) {
+    requireInput(isFlag(row.answer), path + '.rows[' + i + ']');
+  }
+}
+
+export function checkBundle(bundle, schema, validate) {
   fields(bundle, ['schema', 'before', 'current'], 'bundle');
   requireInput(bundle.schema === schema, 'schema');
   validate(bundle.before, 'before');
@@ -57,10 +68,10 @@ function validateBundle(bundle) {
   return bundle;
 }
 
-export function parseBundle(source) {
+export function parseJson(source) {
   requireInput(typeof source === 'string' && new TextEncoder().encode(source).length <= maxBytes,
     'file size (1 MiB)');
-  const bundle = validateBundle(JSON.parse(source));
+  const bundle = JSON.parse(source);
   // JSON.parse silently overwrites duplicate keys. In valid JSON each colon
   // outside a string introduces exactly one member, even with escaped keys.
   function members(json) {
@@ -74,18 +85,26 @@ export function parseBundle(source) {
   return bundle;
 }
 
-export function serializeBundle(bundle) {
-  const json = JSON.stringify(validateBundle(bundle));
+export function serializeJson(bundle) {
+  const json = JSON.stringify(bundle);
   requireInput(new TextEncoder().encode(json).length <= maxBytes, 'file size (1 MiB)');
   return json;
 }
 
-function record(row, visible) {
+export function parseBundle(source) {
+  return checkBundle(parseJson(source), schema, validate);
+}
+
+export function serializeBundle(bundle) {
+  return serializeJson(checkBundle(bundle, schema, validate));
+}
+
+export function record(row, visible) {
   const seen = visible.map(key => Object.hasOwn(row.values, key) ? row.values[key] : null);
   return seen.some(x => x == null) ? null : seen;
 }
 
-const keyOf = seen => seen.map(Number).join('');
+export const keyOf = seen => seen.map(Number).join('');
 
 // Mirror and Lean choose the first conflicting yes, then its first no.
 // Multiple rows with exactly the same record are intentionally retained.
@@ -131,7 +150,7 @@ function replay(before, current, rule) {
 }
 
 export function evaluate(bundle) {
-  const {before, current} = validateBundle(bundle);
+  const {before, current} = checkBundle(bundle, schema, validate);
   const old = solve(before);
   return {
     before: old, current: solve(current),

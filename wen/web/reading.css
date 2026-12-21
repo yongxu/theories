@@ -125,3 +125,12 @@ dialog .tools { justify-content: flex-end; margin-top: 1rem }
   aside { display: block }
   .options { border: 0; border-top: 1px solid var(--line) }
 }
+.cell { padding: .75rem 0; border-bottom: 1px solid var(--line) }
+.cell:last-child { border-bottom: 0; padding-bottom: 0 }
+.cell .link { display: block; color: #edd69b; font-size: .92rem }
+.rejections { padding-left: 1.25rem; margin: .55rem 0 0; font-size: .93rem; overflow-wrap: anywhere }
+.blocked h2, .rejections { color: var(--clay) }
+.contrast { color: var(--jade) }
+#context, #original p { white-space: pre-wrap }
+#answer { overflow-wrap: anywhere }
+#instructions pre { overflow-x: auto }
