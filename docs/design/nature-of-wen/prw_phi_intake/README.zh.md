@@ -48,6 +48,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O \
 
 > **独立审阅约束：** `reviewer_id` 必须不同于 `author_id`（默认骨架中 `"author_id": "prw-phi-kit"`，`"reviewer_id": "ren"`）。只有真实人审后将 `timing_verified_human` 改为 `true` 并填入实测整数分钟（`t_setup_min`、`t_triage_base_min`、`t_triage_phi_min`）以及 `real_catch_delta`（`-1` / `0` / `1`）与 `benign_fp`（`false` / `true`），才可写入账本。
 
+对 `PRW-01` 至 `PRW-05`，[写入入口](../../../../mirror/prw_phi.py) 在追加前与批跑共用 `check_review_anchor`。原件摘要或定位失配、尚未确认真人计时，`record` 都返回 2，账本保持原样。请重新打开原件，核对变化是否影响裁决及本次计时，再决定能否采用。程序不会代改定位，也无法从一项声明得知谁真正完成了复核。读回以往记录时按当时的依据保留，其他编号仍按通用规则处理。
+
 ### 1. 查看当前空账本状态
 
 ```bash

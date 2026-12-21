@@ -26,39 +26,12 @@ from mirror.prw_phi import (  # noqa: E402
     DEFAULT_PRW_PHI_LEDGER,
     PRW_PHI_INTAKE_SCHEMA,
     PRWPhiEntry,
+    REVIEW_TARGETS,
+    check_review_anchor,
     loads_strict_no_float,
     run_prw_phi_intake,
 )
-from mirror.second_checker import (  # noqa: E402
-    extract_lean_declaration_statement_sha256,
-    sha256_file,
-)
 
-# The live review targets are separate from the historical inputs to the scorer.
-# In PRW-05 the reviewer must inspect the cited def, even though the manifest
-# describes a theorem. Use full Lean names and distinctive text for the other files.
-REVIEW_TARGETS = {
-    "PRW-01": (
-        "formal/Dao/Alignment/Evidence/TR2SplitBridge.lean",
-        "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
-    ),
-    "PRW-02": (
-        "empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md",
-        "No, for real downstream harm.",
-    ),
-    "PRW-03": (
-        "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py",
-        "closed_bay_rejected = observed_drop > cumulative_harvest",
-    ),
-    "PRW-04": (
-        "formal/Dao/Core/Communication/CrossModelTransfer.lean",
-        "Dao.Core.Communication.CrossModelTransfer.groundingIffUniversalTransfer",
-    ),
-    "PRW-05": (
-        "formal/Dao/Alignment/Governance/GovState.lean",
-        "Dao.Alignment.Governance.GovState.v5FenceEnabled",
-    ),
-}
 BATCH1_UNIT_IDS = tuple(REVIEW_TARGETS)
 BATCH1_RUNNER_SCHEMA = "prw-phi-batch1-summary/v1"
 
@@ -92,28 +65,6 @@ def check_honesty_invariants(payload: dict[str, Any], unit_id: str) -> None:
         if not (isinstance(val, int) and not isinstance(val, bool) and val == 0):
             raise ValueError(f"{unit_id}: {field_name} must be strict int 0, got {val!r}")
     PRWPhiEntry.from_dict(skel)
-
-
-def check_review_anchor(skel: dict[str, Any], unit_id: str) -> None:
-    """Check what the reviewer will open, even if spec and saved result agree."""
-    if skel["unit_id"] != unit_id:
-        raise ValueError(f"{unit_id}: wrong unit in intake skeleton")
-    rel, number = skel["verdict_anchor"].rsplit(":", 1)
-    expected, target = REVIEW_TARGETS[unit_id]
-    if rel != expected:
-        raise ValueError(f"{unit_id}: expected review file {expected}, got {rel}")
-    path = Path(REPO_ROOT, rel)
-    if sha256_file(path) != skel["artifact_sha256"]:
-        raise ValueError(f"{unit_id}: stale artifact_sha256 for {rel}")
-    line = int(number)
-    if path.suffix == ".lean":
-        header = extract_lean_declaration_statement_sha256(path, target)
-        if header["start_line"] != line:
-            raise ValueError(f"{unit_id}: {target} starts at {rel}:{header['start_line']}")
-    else:
-        lines = path.read_text(encoding="utf-8").splitlines()
-        if not 1 <= line <= len(lines) or target not in lines[line - 1]:
-            raise ValueError(f"{unit_id}: missing {target!r} at {rel}:{line}")
 
 
 def run_batch1(

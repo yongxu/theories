@@ -8,19 +8,24 @@ max line length <= 100 chars.
 from __future__ import annotations
 
 import ast
+from contextlib import redirect_stderr
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
 
+from mirror import cli
 from mirror.prw_phi import (
     DEFAULT_PRW_PHI_LEDGER,
     PRW_PHI_INTAKE_SCHEMA,
     PRWPhiEntry,
+    append_prw_phi_entry,
     loads_strict_no_float,
+    read_prw_phi_ledger,
     run_prw_phi_intake,
 )
 
@@ -196,13 +201,14 @@ class PRWPhiIntakeKitTests(unittest.TestCase):
             saved = Path(out, "PRW-04_intake.json")
             original = loads_strict_no_float(source.read_text(encoding="utf-8"))
             path, line = original["verdict_anchor"].rsplit(":", 1)
-            # The runner itself names the theorem. Reading that mention proves nothing.
+            # The registry names the theorem. Reading that mention proves nothing.
             target = runner.REVIEW_TARGETS["PRW-04"][1]
-            lines = RUNNER_PATH.read_text(encoding="utf-8").splitlines()
+            registry = Path(REPO_ROOT, "mirror", "prw_phi.py")
+            lines = registry.read_text(encoding="utf-8").splitlines()
             mention = next(i for i, s in enumerate(lines, 1) if target in s)
             wrong_file = {
-                "verdict_anchor": f"{RUNNER_PATH.relative_to(REPO_ROOT)}:{mention}",
-                "artifact_sha256": hashlib.sha256(RUNNER_PATH.read_bytes()).hexdigest(),
+                "verdict_anchor": f"{registry.relative_to(REPO_ROOT)}:{mention}",
+                "artifact_sha256": hashlib.sha256(registry.read_bytes()).hexdigest(),
             }
             for change, error in (
                 ({"artifact_sha256": "0" * 64}, "stale artifact_sha256"),
@@ -221,6 +227,64 @@ class PRWPhiIntakeKitTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, error):
                         runner.run_batch1(cases_dir=cases, out_dir=fresh)
                     self.assertEqual(list(fresh.glob("*.json")), [])
+
+    def test_record_rechecks_the_review_before_writing(self) -> None:
+        # Fixture values only. Neither timings nor names here are human observations.
+        def fixture(unit_id: str) -> dict:
+            source = Path(OUT_DIR, f"{unit_id}_intake.json")
+            return {
+                **json.loads(source.read_text(encoding="utf-8"))["intake_entry_skeleton"],
+                "reviewer_id": "test-only",
+                "timing_verified_human": True,
+                "t_setup_min": 1,
+                "t_triage_base_min": 2,
+                "t_triage_phi_min": 1,
+            }
+
+        current = fixture("PRW-04")
+        path, number = current["verdict_anchor"].rsplit(":", 1)
+        # The stale review in 2c0b3cb232^ still pointed to the old theorem header.
+        old = {
+            **current,
+            "verdict_anchor": f"{path}:243",
+            "artifact_sha256": "9606a323aeece2d22d968b48de31d5bcfb946e0762b78411b19826b6e42b649e",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp, "ledger.jsonl")
+            entry = Path(tmp, "old.json")
+            entry.write_text(json.dumps(old), encoding="utf-8")
+            errors = io.StringIO()
+            with redirect_stderr(errors):
+                rc = cli.main([
+                    "prw-phi", "record", "--ledger", str(ledger), "--entry-json", str(entry)
+                ])
+            self.assertEqual(rc, 2)
+            self.assertIn("stale artifact_sha256", errors.getvalue())
+            self.assertIn(f"{path}:243", errors.getvalue())
+            self.assertFalse(ledger.exists())
+
+            append_prw_phi_entry(ledger, fixture("PRW-01"))
+            before = ledger.read_bytes()
+            bad_line = 243 if number != "243" else 244
+            for change, error in (
+                ({"verdict_anchor": f"{path}:{bad_line}"}, f"starts at {path}:{number}"),
+                ({"artifact_sha256": old["artifact_sha256"]}, "stale artifact_sha256"),
+                ({"timing_verified_human": False}, "real human timing required"),
+            ):
+                with self.subTest(error=error):
+                    obj = PRWPhiEntry.from_dict({**current, **change})
+                    with self.assertRaises(ValueError) as caught:
+                        append_prw_phi_entry(ledger, obj)
+                    self.assertIn(error, str(caught.exception))
+                    self.assertEqual(ledger.read_bytes(), before)
+            append_prw_phi_entry(ledger, current)
+            ids = [row.unit_id for row in read_prw_phi_ledger(ledger)]
+            self.assertEqual(ids, ["PRW-01", "PRW-04"])
+
+            historical = Path(tmp, "archive.jsonl")
+            historical.write_text(json.dumps(old) + "\n", encoding="utf-8")
+            self.assertEqual(read_prw_phi_ledger(historical)[0].to_dict(), old)
+        self.assertEqual(DEFAULT_PRW_PHI_LEDGER.read_bytes(), b"")
 
     def test_verify_compares_bytes_before_newline_normalization(self) -> None:
         runner = _load_batch1_runner()

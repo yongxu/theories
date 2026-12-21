@@ -26,6 +26,7 @@ from .lean_obligations import (
     TerminationAnchor,
     evaluate_delta_phi_min,
 )
+from .second_checker import extract_lean_declaration_statement_sha256, sha256_file
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PRW_PHI_LEDGER = Path(
@@ -35,6 +36,32 @@ DEFAULT_PRW_PHI_LEDGER = Path(
     "nature-of-wen",
     "prw_phi_ledger.jsonl",
 )
+
+# The live review targets are separate from the historical inputs to the scorer.
+# In PRW-05 the reviewer must inspect the cited def, even though the manifest
+# describes a theorem. Use full Lean names and distinctive text for the other files.
+REVIEW_TARGETS = {
+    "PRW-01": (
+        "formal/Dao/Alignment/Evidence/TR2SplitBridge.lean",
+        "Dao.Alignment.Evidence.TR2SplitBridge.qwenTunedF2VerdictSplit",
+    ),
+    "PRW-02": (
+        "empirical/llm/tr2-stage-b-modal/L5-BRIDGE-RESULTS.md",
+        "No, for real downstream harm.",
+    ),
+    "PRW-03": (
+        "empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py",
+        "closed_bay_rejected = observed_drop > cumulative_harvest",
+    ),
+    "PRW-04": (
+        "formal/Dao/Core/Communication/CrossModelTransfer.lean",
+        "Dao.Core.Communication.CrossModelTransfer.groundingIffUniversalTransfer",
+    ),
+    "PRW-05": (
+        "formal/Dao/Alignment/Governance/GovState.lean",
+        "Dao.Alignment.Governance.GovState.v5FenceEnabled",
+    ),
+}
 
 PRW_PHI_ENTRY_SCHEMA = "prw-phi-entry/v1"
 PRW_PHI_ADJUDICATION_SCHEMA = "prw-phi-adjudication/v1"
@@ -286,6 +313,32 @@ def read_prw_phi_ledger(ledger_path: str | Path) -> list[PRWPhiEntry]:
     return entries
 
 
+def check_review_anchor(skel: dict[str, Any], unit_id: str) -> None:
+    """Resolve a Batch-1 target against today's source, never retarget a saved review."""
+    if skel["unit_id"] != unit_id:
+        raise ValueError(f"{unit_id}: wrong unit in intake skeleton")
+    expected, target = REVIEW_TARGETS[unit_id]
+    rel, number = skel["verdict_anchor"].rsplit(":", 1)
+    if rel != expected:
+        raise ValueError(f"{unit_id}: expected review file {expected}, got {rel}")
+    path = Path(REPO_ROOT, rel)
+    line = int(number)
+    problems = []
+    if path.suffix == ".lean":
+        header = extract_lean_declaration_statement_sha256(path, target)
+        if header["start_line"] != line:
+            problems.append(f"{target} starts at {rel}:{header['start_line']}")
+    else:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if not 1 <= line <= len(lines) or target not in lines[line - 1]:
+            problems.append(f"missing {target!r}")
+    if sha256_file(path) != skel["artifact_sha256"]:
+        problems.append("stale artifact_sha256")
+    if problems:
+        detail = ", ".join(problems)
+        raise ValueError(f"{unit_id}: review {rel}:{line} again ({detail})")
+
+
 def append_prw_phi_entry(
     ledger_path: str | Path,
     entry: PRWPhiEntry | dict[str, Any],
@@ -305,14 +358,19 @@ def append_prw_phi_entry(
         for prior in existing:
             if prior.unit_id == entry_obj.unit_id:
                 raise ValueError(f"Duplicate unit_id: {entry_obj.unit_id!r}")
-    else:
-        path.parent.mkdir(parents=True, exist_ok=True)
 
     payload = entry_obj.to_dict()
+    # Only a *new* Batch-1 observation needs a live review target. Reading an
+    # older record must not depend on subsequent edits to the reviewed file.
+    if entry_obj.unit_id in REVIEW_TARGETS:
+        check_review_anchor(payload, entry_obj.unit_id)
+        if not entry_obj.timing_verified_human:
+            raise ValueError(f"{entry_obj.unit_id}: real human timing required before record")
     _assert_no_float_obj(payload)
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     loads_strict_no_float(serialized)
 
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(serialized + "\n")
     return entry_obj
