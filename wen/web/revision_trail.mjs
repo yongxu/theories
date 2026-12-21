@@ -1,3 +1,4 @@
+import {el, save} from './page_elements.mjs';
 import {compareClaims} from './revision_claims.mjs';
 import {review} from './revision_session.mjs';
 import {inquiryNote, inquirySummary} from './inquiry_view.mjs';
@@ -6,12 +7,6 @@ import {serializeJson} from './reading.mjs';
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const topics = {reason: '判断的根据', kept: '要保住的事', next: '下一步', reopen: '什么会让判断改变'};
 export const keys = Object.keys(topics);
-
-function el(tag, value) {
-  const node = document.createElement(tag);
-  if (value !== undefined) node.textContent = value;
-  return node;
-}
 
 function reflectionNote(note, version, edition) {
   const details = el('details');
@@ -23,7 +18,7 @@ function reflectionNote(note, version, edition) {
   return details;
 }
 
-export function showTrail(target, rounds, saveClaim) {
+export function showTrail(target, rounds) {
   target.replaceChildren();
   const current = rounds.length - 1;
   rounds.forEach((r, i) => {
@@ -53,7 +48,7 @@ export function showTrail(target, rounds, saveClaim) {
       const line = el('p', '稿 ' + (j + 1) + ' · ' + kind[report.kind]
         + (hinted ? ' · 已请求提示' : '') + (reflection ? '' : ' · 未留自述') + '　' + record.sentence);
       const b = el('button', '另存单句');
-      b.onclick = () => saveClaim(text, 'claim-' + (i + 1) + '-' + (j + 1));
+      b.onclick = () => save(text, 'claim-' + (i + 1) + '-' + (j + 1) + '.json');
       b.className = 'link';
       line.append(b);
       details.append(line);

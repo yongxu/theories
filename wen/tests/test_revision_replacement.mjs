@@ -20,7 +20,12 @@ async function page(t, example = 'pickup') {
   const downloads = [];
   const node = () => ({
     children: [], dataset: {}, value: '',
-    append(...xs) { this.children.push(...xs); },
+    append(...xs) {
+      for (const x of xs) {
+        if (typeof x === 'string') this.textContent = (this.textContent ?? '') + x;
+        else this.children.push(x);
+      }
+    },
     prepend(x) { this.children.unshift(x); },
     replaceChildren(...xs) { this.children = xs; },
     setAttribute(k, v) { this[k] = v; },

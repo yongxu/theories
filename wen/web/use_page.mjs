@@ -1,3 +1,4 @@
+import {save} from './page_elements.mjs';
 import {nextStep, prepareUse} from './use_review.mjs';
 import {examples, examplePair} from './use_examples.mjs';
 import {choiceKind, orderViews} from './choice_order.mjs';
@@ -28,14 +29,6 @@ function node(tag, text, cls) {
   if (text !== undefined) el.textContent = text;
   if (cls) el.className = cls;
   return el;
-}
-function download(text, name) {
-  const url = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
-  const link = node('a');
-  link.download = name + '.json';
-  link.href = url;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 function judgment(report, id) {
   if (!report.rows.some(row => row.id === id)) return node('td', '未列');
@@ -148,7 +141,7 @@ function showGaps(r) {
       const line = node('div', undefined, 'line');
       const b = node('button', '取回这份原稿');
       b.onclick = () => {
-        if (current === r) download(serializeJson(history[round - 1].versions[version - 1].claim), 'prior-' + key);
+        if (current === r) save(serializeJson(history[round - 1].versions[version - 1].claim), 'prior-' + key + '.json');
       };
       line.append(node('strong', '第 ' + round + ' 轮 · 第 ' + version + ' 稿'), b);
       const block = node('div');
@@ -244,8 +237,8 @@ async function load(id) {
 for (const tab of tabs) tab.onclick = () => load(tab.dataset.case);
 for (const field of ['issued', 'evidenceFile']) $(field).onchange = () => load('mine');
 $('filter').onchange = showRows;
-$('export').onclick = () => current?.replayText && download(current.replayText, 'recheck');
-$('old').onclick = () => current && download(current.reviewText, 'review-list');
-$('fresh').onclick = () => current && download(current.evidenceText, 'evidence');
+$('export').onclick = () => current?.replayText && save(current.replayText, 'recheck.json');
+$('old').onclick = () => current && save(current.reviewText, 'review-list.json');
+$('fresh').onclick = () => current && save(current.evidenceText, 'evidence.json');
 const requested = new URLSearchParams(location.search).get('example');
 load(examples.has(requested) || requested === 'mine' ? requested : 'citations');

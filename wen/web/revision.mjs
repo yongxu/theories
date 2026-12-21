@@ -1,3 +1,4 @@
+import {el, save} from './page_elements.mjs';
 import {verifiedRepair} from './claim_repair.mjs';
 import {recordOf, sampleClaim, reviseClaim as suggest} from './claim_draft.mjs';
 import {repairs} from './claim_logic.mjs';
@@ -14,11 +15,6 @@ import {maxBytes, serializeJson} from './reading.mjs';
 import {itemLabel} from './reading_edits.mjs';
 
 const $ = id => document.getElementById(id);
-function el(tag, value) {
-  const node = document.createElement(tag);
-  if (value !== undefined) node.textContent = value;
-  return node;
-}
 function button(label, run) {
   const b = el('button', label);
   b.onclick = guard(run);
@@ -36,14 +32,6 @@ function guard(run) {
     }
   };
 }
-function download(text, name, extension = '.json') {
-  const a = el('a');
-  a.href = URL.createObjectURL(new Blob([text], {type: extension === '.json' ? 'application/json' : 'text/plain;charset=utf-8'}));
-  a.download = name + extension;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-}
-
 let history = [], inheritedPauses = [], round = null, source, example, loading, savedState;
 let priorRecord, importedRecord, checking, issuance;
 const examples = document.querySelectorAll('[data-example]');
@@ -253,7 +241,7 @@ function render(resetEditor = false) {
   showConsent(state);
   showProjection(state);
   $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
-  showTrail($('trail'), [...history, round], download);
+  showTrail($('trail'), [...history, round]);
   syncDraft();
 }
 
@@ -522,11 +510,11 @@ $('revise').onclick = guard(() => {
   if (!dirty()) throw new Error('原话尚未改变。');
   update({type: 'reconsider', text: reviseClaim(currentText(), sentence)});
 });
-$('single').onclick = guard(() => download(currentText(), 'claim'));
-$('save').onclick = guard(() => download(archive(), 'review-history'));
-$('prior').onclick = guard(() => download(priorRecord, 'prior-history'));
+$('single').onclick = guard(() => save(currentText(), 'claim.json'));
+$('save').onclick = guard(() => save(archive(), 'review-history.json'));
+$('prior').onclick = guard(() => save(priorRecord, 'prior-history.json'));
 $('execute').onclick = guard(() => {
-  download(savedState.list ? archive() : update({type: 'execute'}), 'review-list');
+  save(savedState.list ? archive() : update({type: 'execute'}), 'review-list.json');
 });
 $('next').onclick = guard(() => load(archive(), example, true));
 $('open').onclick = () => $('file').click();
@@ -589,14 +577,14 @@ $('separate-matter').onclick = guard(() => {
   if (priorRecord && !window.confirm('另开后，本页无法再取回先前未并入的记录。已另存那一份吗？')) return;
   const backup = archive();
   const {text} = loading;
-  download(backup, 'original-review');
+  save(backup, 'original-review.json');
   load(text);
   priorRecord = backup;
 });
 $('proof').onclick = guard(() => {
   if (!round || dirty() || reflectionDirty()) throw new Error('请先确认本稿。');
   const {consent, current} = savedState;
-  download(reviewWenz(consent, current.report.kind === 'holds'), 'review', '.wenz');
+  save(reviewWenz(consent, current.report.kind === 'holds'), 'review.wenz');
 });
 const initial = new URLSearchParams(location.search).get('example');
 guard(() => choose(['prw', 'vote', 'brake'].includes(initial) ? initial : 'pickup'))();
