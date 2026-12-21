@@ -41,6 +41,7 @@ import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
 import Dao.Alignment.Theory.InquiryBoundary
 import Dao.Alignment.Theory.AcquiredReading
+import Dao.Alignment.Theory.ContextualChoice
 import Dao.Alignment.Theory.MutualReading
 import Dao.Alignment.Theory.Revision
 import Dao.Alignment.Theory.InquiryRenewal
@@ -79,6 +80,7 @@ import Dao.Alignment.Quantitative.CoGovernance
 import Dao.Alignment.Quantitative.ReflectiveAgency
 import Dao.Alignment.Quantitative.ProjectedReport
 import Dao.Alignment.Quantitative.ContactHistory
+import Dao.Alignment.Quantitative.ContextualProgress
 
 -- Sole One-Way Mechanistic Bridge (`Mathlib` 3-axiom; imports `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
