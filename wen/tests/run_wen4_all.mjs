@@ -194,7 +194,12 @@ const steps = [
       "wen/tests/test_trace_distinction.mjs", "wen/tests/test_trace_examples.mjs",
       "wen/tests/test_word_actions.mjs", "wen/tests/test_word_basis.mjs",
       "wen/tests/test_word_classes.mjs", "wen/tests/test_word_form.mjs",
-      "wen/tests/test_word_sentence.mjs", "wen/tests/test_word_wenz.mjs"],
+      "wen/tests/test_word_sentence.mjs", "wen/tests/test_word_wenz.mjs",
+      "wen/tests/test_letter_book.mjs", "wen/tests/test_letter_check.mjs",
+      "wen/tests/test_letter_file.mjs", "wen/tests/test_letter_lift.mjs",
+      "wen/tests/test_letter_native.mjs", "wen/tests/test_letter_pen.mjs",
+      "wen/tests/test_letter_proof.mjs", "wen/tests/test_letter_script.mjs",
+      "wen/tests/test_letter_short.mjs", "wen/tests/test_letter_text.mjs"],
   },
   {
     name: "revision-handoff",
