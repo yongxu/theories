@@ -26,6 +26,7 @@
 pub mod bundle;
 pub mod counterexample;
 pub mod elab_bridge;
+pub mod grammar_runtime;
 pub mod json;
 pub mod lexer;
 pub mod notation;
@@ -47,6 +48,14 @@ pub use counterexample::{
     WitnessPayload, ALL_FAMILIES,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
+pub use grammar_runtime::{
+    collect_bootstrap_names, emit_drift_witness_gwen, wenz_surface_keywords, CausalRole,
+    CollisionReport, CollisionSource, DriftFinding, DriftReport, DriftStatus, DriftStep, ExactRat,
+    ExcludedPragmaticScope, FocusEntry, FocusOrigin, FocusResolution, FocusStack, FrameValidation,
+    GradableDriftTracker, GradableVerdict, GrammarCollision, GrammarFamily, GrammarPrimitiveEntry,
+    RoleBinding, RoleSlotSpec, ScaleObservation, SingleCharGrammarRegistry, SitOpRoleFrame,
+    ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES, GENERAL_PARSER_RESERVED_KEYWORDS,
+};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
     EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart, MixfixTemplate,
