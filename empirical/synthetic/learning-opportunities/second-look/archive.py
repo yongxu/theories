@@ -50,3 +50,20 @@ def first_packet():
 
 if __name__ == "__main__":
     first_packet()
+
+
+def second_packet():
+    import second_draft
+    from replay import cases, play
+
+    for i, (_, qs) in enumerate(cases()):
+        for k, site in enumerate("PO"):
+            free, costly = [], []
+            trace = play(qs, site, second_draft)
+            for t, q in enumerate(qs[:15]):
+                old, a, b = q.triple
+                changes = [(sum(old) != sum(x), (old[0] > old[1]) != (x[0] > x[1]))
+                           for x in (a, b)]
+                if any(c != o for c, o in changes):
+                    (costly if (True, True) in changes else free).append(t)
+            print(2*i+k+1, free, costly, [t for t, row in enumerate(trace) if row.received >= 0])
