@@ -121,7 +121,10 @@ function showResult(r) {
     }
   }
   if (report.support.length) tell('仍有 ' + report.support.length + ' 行条件与结果同真。');
-  if (!r.blockers.length) tell('所列情形里未见反例或待核行。采用前请再确认材料来源和行动权限。');
+  if (!r.blockers.length) {
+    tell('所列情形里未见反例或待核行。采用前请再确认材料来源和行动权限。');
+    if (report.support.length < table.rows.length) tell('其余行没有反驳原话。要在具体一行采取行动，还需核对该行条件和结果。');
+  }
 }
 function showGaps(r) {
   $('gaps').hidden = !r.pastGaps.length;
@@ -158,6 +161,16 @@ function show(id, r) {
   $('candidate').querySelector('h3').textContent = r.sentenceChanged ? '新材料另写了一句' : '新材料的用词或语境有变化';
   $('other').textContent = r.candidate.record.sentence + '　单独核对新句，' + verdict[r.candidate.report.kind]
     + '。它的结果不能代替原话的判定。';
+  $('prior').hidden = !r.reflection;
+  $('prior').open = false;
+  $('note').replaceChildren();
+  if (r.reflection) {
+    for (const [key, label] of Object.entries({reason: '当时的理由', kept: '仍要保留', next: '打算做的事', reopen: '何时再查'})) {
+      const line = node('p');
+      line.append(node('strong', label + '　'), document.createTextNode(r.reflection[key]));
+      $('note').append(line);
+    }
+  }
   $('filter').checked = false;
   $('evidence').hidden = !r.replay;
   $('direction').textContent = '“同真”指条件和结果都成立。旧清单记录这些行，原话则须逐行核对。';

@@ -4,6 +4,7 @@ header a:hover {text-decoration: underline}
 h2#sentence {font-size: clamp(22px, 2vw, 28px)}
 .line {flex-wrap: wrap}
 details {font-size: 14px; color: var(--muted)}
+#note {white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink)}
 #files {display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px}
 #files div {min-width: 0; flex: 1 1 300px}
 input[type=file] {display: block; width: 100%; margin-top: 7px; font-size: 14px}

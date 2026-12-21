@@ -16,7 +16,10 @@ function coverageGaps(history, {record, rule}, retained) {
     for (const [j, {claim}] of round.versions.entries()) {
       const {bundle, meaning} = claim, prior = bundle.current;
       if (!prior.rows.some(r => !retained.has(r.id))
-          || bundle.schema !== record.bundle.schema || meaning !== record.meaning
+          || bundle.schema !== record.bundle.schema
+          // A truth table has one interpreted answer. An action table
+          // contains outcomes for *every* action, even if this draft chose another.
+          || (rule.action === null && meaning !== record.meaning)
           || ['observer', 'question', 'scope'].some(k => prior[k] !== last[k])) continue;
       let bound;
       try { bound = resolveClaim({...record, bundle}); }
@@ -41,7 +44,10 @@ export function prepareUse(reviewText, evidenceText) {
 
   const {before: original, after: candidate, contextChanged, sentenceChanged,
     factsChanged, visibilityChanged} = compareClaims(oldText, evidenceText);
-  const inputs = {oldText, freshText: evidenceText, oldList, original, candidate,
+  // A stated plan belongs to exactly one draft. It has no bearing on
+  // the evidence, the votes, or what the previous reader actually did.
+  const reflection = history.at(-1).versions.at(-1).reflection ?? null;
+  const inputs = {oldText, freshText: evidenceText, oldList, original, candidate, reflection,
     contextChanged, sentenceChanged, factsChanged, visibilityChanged};
 
   if (contextChanged) {

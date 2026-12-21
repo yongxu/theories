@@ -186,6 +186,17 @@ const steps = [
       "wen/tests/test_revision_session.mjs", "wen/tests/test_revision_replacement.mjs"],
   },
   {
+    name: "use-review",
+    cmd: nodeBin,
+    args: ["--no-maglev", "--test", "wen/tests/test_use_review.mjs",
+      "wen/tests/test_use_review_cli.mjs", "wen/tests/test_use_review_handoff.mjs"],
+  },
+  {
+    name: "use-review-sources",
+    cmd: py,
+    args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage"],
+  },
+  {
     name: "revision-vote",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_vote_replay.mjs"],

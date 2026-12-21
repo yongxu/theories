@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {orderViews} from '../web/choice_order.mjs';
-import {serializeClaim} from '../web/claim_record.mjs';
+import {parseClaimRecord, serializeClaim} from '../web/claim_record.mjs';
 import {begin, change, handoff, receive, review} from '../web/revision_session.mjs';
 import {prepareUse} from '../web/use_review.mjs';
 
@@ -116,4 +116,59 @@ test('乙已删去反例，丙收到同一缩表，仍须追到每行最后出�
   const reversed = prepareUse(send(claim(short, needed)), claim(short));
   assert.deepEqual(reversed.pastGaps.map(g => g.kind), ['other', 'other']);
   assert.deepEqual(prepareUse(file, claim(short, needed)).pastGaps, third.pastGaps);
+});
+
+test('只展示出清单那一稿的自述，不能用自述抵消反例或带到待核稿', () => {
+  const data = parseClaimRecord(readFileSync(new URL('../web/use-citations.json', import.meta.url), 'utf8'));
+  const {schema, before} = data.bundle;
+  const old = serializeClaim({...data, bundle: {schema, before, current: before}});
+  const note = {reason: '声明头没变', kept: '两条', next: '照原行摘录', reopen: '有人异议时'};
+  const draft = change(begin(old, '接受', '沿用两条', 1), {type: 'reflect', reflection: note});
+  const run = v => prepareUse(handoff([issue(v, '甲')]), serializeClaim(data));
+  const first = run(draft);
+  assert.deepEqual(first.reflection, note);
+  assert.deepEqual(first.replay.report.counterexamples, ['quote']);
+  assert.deepEqual(receive(first.replayText).history, []);
+  assert.equal(run(amend(draft, old)).reflection, null);
+  const next = {...note, next: '先看原文件'};
+  const second = run(change(amend(draft, old), {type: 'reflect', reflection: next}));
+  assert.deepEqual(second.reflection, next);
+  assert.equal(second.replayText, first.replayText);
+});
+
+test('前稿选早上也记录了中午能否参加，换行动后仍要追到缺席的丙', () => {
+  const {schema, before, current} = sample('response-rehearsal.json');
+  const claim = (table, meaning, label) => serializeClaim({schema: 'wen-claim-v1', meaning,
+    sentence: '只要「早上能排练」，就能选「' + label + '」。',
+    bundle: {schema, before, current: {...table, visible: ['early']}}});
+  const noon = claim(before, 'noon', '中午');
+  const run = table => {
+    const original = begin(claim(table, 'morning', '早上'), '接受', '订早场', 1);
+    const stated = change(original, {type: 'reflect',
+      reflection: {reason: '早场可行', kept: '名单甲乙', next: '问中午', reopen: '再有人来'}});
+    return prepareUse(handoff([issue(amend(stated, noon), '乙')]), noon);
+  };
+  const result = run(current);
+  assert.equal(result.disposition, 'holds');
+  assert.equal(result.reflection, null);
+  assert.deepEqual(result.lost, []);
+  assert.deepEqual(result.blockers, ['history']);
+  assert.deepEqual(result.pastGaps, [{round: 1, version: 1, id: 'c', label: '名单丙', kind: 'refuted'}]);
+  const changed = structuredClone(current);
+  changed.actions.find(a => a.id === 'noon').label = '午后';
+  assert.deepEqual(run(changed).pastGaps, []);
+});
+
+test('声明头和原位置都失效，整句可成立，但本条引文没有获得支持', () => {
+  const data = parseClaimRecord(readFileSync(new URL('../web/use-citations.json', import.meta.url), 'utf8'));
+  const {schema, before, current} = data.bundle;
+  const old = serializeClaim({...data, bundle: {schema, before, current: before}});
+  const file = handoff([issue(begin(old, '接受', '沿用引文', 1), '甲')]);
+  const row = current.rows.find(r => r.id === 'quote');
+  row.values.header = false;
+  assert.equal(row.answer, false);
+  const result = prepareUse(file, serializeClaim(data));
+  assert.deepEqual(result.blockers, []);
+  assert.equal(result.disposition, 'holds');
+  assert.deepEqual(result.replay.report.support, ['transfer']);
 });

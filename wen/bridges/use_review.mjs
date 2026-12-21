@@ -45,7 +45,7 @@ function main() {
   const writable = replay && !pastGaps.length;
   if (out && writable) publish(out, replayText);
   console.log(JSON.stringify({
-    scope: '只按两份文件的现表复核清单原话。时序由调用人指定，不验证材料新旧、身份或授权。',
+    scope: '按两份文件的现表复核原话，另查同语境历稿中消失的行。时序由调用人指定，不验证材料新旧、身份或授权。',
     disposition, blockers, checkRows: oldList.checkRows,
     original: describe(original, 'review.current'),
     candidate: describe(candidate, 'evidence.current'),
