@@ -344,15 +344,15 @@ theorem ticketsIff (rows : List (Ticket × Ticket))
         h (separates s ms ((congrArg send (left.trans e)).trans right.symm))
       exact (decide_eq_false h).trans (decide_eq_false ne).symm
 
+-- Use the constructive list decision only in this section.
+attribute [local instance high] decideMember
+
 -- Three alternatives cannot all be named by a single yes/no message.
 def tickets : List (Nat × Nat) := [(0, 0), (1, 1), (0, 1), (0, 2), (1, 2)]
 theorem twoMessagesFail (send : Nat → Bool) :
     ¬ SplitsAll tickets [false, true] matchesTicket (fun s => (s.1, send s.2)) := by
   intro split
-  have possible : ∀ s ∈ tickets, (s.1, s.1) ∈ tickets := by
-    unfold tickets
-    repeat' refine List.forall_mem_cons.mpr ⟨?_, ?_⟩
-    all_goals first | exact .head _ | exact .tail _ (.head _) | intro _ m; cases m
+  have possible : ∀ s ∈ tickets, (s.1, s.1) ∈ tickets := by decide
   have separate := (ticketsIff tickets possible send).mp split
   have ab : send 0 ≠ send 1 := fun eq =>
     Nat.noConfusion (separate (0, 1) (.tail _ (.tail _ (.head _))) eq)
@@ -373,11 +373,7 @@ theorem threeMessagesSuffice :
       ∀ s ∈ tickets, ∃ m ∈ [0, 1, 2], send s.2 = some m ∧ reportWorks s m := by
   apply (oneReplyIff tickets [0, 1, 2] Prod.snd Prod.fst
     (fun s _ => matchesTicket s) (fun m x => decide (x = m))).mpr
-  have listed : ∀ s ∈ tickets, s.2 ∈ [0, 1, 2] := by
-    unfold tickets
-    repeat' refine List.forall_mem_cons.mpr ⟨?_, ?_⟩
-    all_goals first | exact .head _ | exact .tail _ (.head _)
-                    | exact .tail _ (.tail _ (.head _)) | intro _ m; cases m
+  have listed : ∀ s ∈ tickets, s.2 ∈ [0, 1, 2] := by decide
   intro b
   apply b.mustSplit
   rintro _ ⟨s, ms, rfl⟩
@@ -386,6 +382,14 @@ theorem threeMessagesSuffice :
 #guard match solve tickets [0, 1, 2] reportWorks Prod.snd with
   | .rule .. => true
   | _ => false
+
+-- The library sweep skips test clients. Both proofs would still compile
+-- if default list membership silently reintroduced its standard axioms.
+run_cmd do
+  for decl in [``twoMessagesFail, ``threeMessagesSuffice] do
+    let deps ← Lean.collectAxioms decl
+    unless deps.isEmpty do
+      throwError "Unexpected client axioms in {decl}: {deps}"
 
 end Tickets
 

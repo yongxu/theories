@@ -40,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
-from formal.scripts.lean_source import dao_imports  # noqa: E402
+from formal.scripts.lean_source import dao_closure, dao_imports  # noqa: E402
 EXPORT = HERE / "export" / "NativeCorpus.lean"
 LEDGER = REPO / "wen" / "spec" / "bridges_ledger.json"
 SPINE_EXTRACT = REPO / "docs" / "design" / "formal-spine-review" / "extract" / "stable-laws.json"
@@ -105,21 +105,6 @@ def check_outputs(formal, toolchain, roots):
     cmd = ["lake", "+" + toolchain, "--offline", "--no-build", "--no-cache", "--rehash", "build", *targets]
     if subprocess.run(cmd, cwd=formal, stdout=sys.stderr).returncode:
         raise ValueError("missing or stale Dao outputs. In formal/ run ./lakew build " + " ".join(targets))
-
-
-def dao_closure(formal, roots):
-    """The `import Dao.*` closure of the given modules, read from the sources in `formal`."""
-    seen, todo = set(), list(roots)
-    while todo:
-        m = todo.pop()
-        if m in seen:
-            continue
-        seen.add(m)
-        src = formal / Path(*m.split(".")).with_suffix(".lean")
-        if not src.exists():
-            fail("Dao module " + m + " not found under " + str(formal))
-        todo.extend(dao_imports(src.read_text(encoding="utf-8")))
-    return sorted(seen)
 
 
 def check_dao_fresh(formal, modules):
@@ -638,4 +623,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as exc:
+        fail(str(exc))

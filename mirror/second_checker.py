@@ -594,42 +594,14 @@ def _current_tree_inputs(root: Path, module: str, declarations: Sequence[str]) -
 def _check_current_build(
     formal: Path, module: str, inputs: dict[str, str], lake: Path, timeout_s: int,
 ) -> dict[str, str]:
-    """Ask Lake to check source freshness, then restrict export to its local Dao artifacts."""
-    build = formal / ".lake" / "build"
-    lib = build / "lib" / "lean"
-    env = dict(os.environ)
-    env.pop("LEAN_PATH", None)
-    env.pop("LEAN_SYSROOT", None)
-    env["ELAN_TOOLCHAIN"] = (formal / "lean-toolchain").read_text(encoding="utf-8").strip()
-    check = subprocess.run(
-        [str(lake), "--offline", "--no-build", "--rehash", "build", module],
-        cwd=str(formal), env=env, capture_output=True, text=True, timeout=timeout_s, check=False,
+    from formal.scripts.lean_build import checked_dao_env
+
+    closure = (".".join(Path(rel).relative_to("formal").with_suffix("").parts)
+               for rel in inputs if rel.endswith(".lean"))
+    return checked_dao_env(
+        formal, module, closure, lake=lake, timeout_s=timeout_s,
+        toolchain=(formal / "lean-toolchain").read_text(encoding="utf-8").strip(),
     )
-    if check.returncode:
-        raise ValueError(f"Lake requires a fresh build of {module}: {check.stdout}{check.stderr}")
-    setup_path = (build / "ir" / Path(*module.split("."))).with_suffix(".setup.json")
-    setup = json.loads(setup_path.read_text(encoding="utf-8"))
-    expected = {}
-    for rel in inputs:
-        if not rel.endswith(".lean"):
-            continue
-        src = Path(rel).relative_to("formal")
-        name = ".".join(src.with_suffix("").parts)
-        art = lib / src.with_suffix(".olean")
-        if art.resolve() != art or not art.is_file():
-            raise ValueError(f"Expected a local compiled module: {name}")
-        # Lake rehashes the actual artifact above. Check the root output too,
-        # since a root has no downstream import whose trace would notice drift.
-        trace = json.loads(art.with_suffix(".trace").read_text(encoding="utf-8"))
-        actual = art.with_suffix(".olean.hash").read_text(encoding="utf-8").strip()
-        if trace.get("outputs", {}).get("o") != [actual + ".olean"]:
-            raise ValueError(f"Compiled output differs from Lake trace: {name}")
-        if name != module:
-            expected[name] = [str(art)]
-    if setup.get("name") != module or setup.get("importArts") != expected:
-        raise ValueError(f"Compiled import paths differ from the current Dao closure: {module}")
-    env["LEAN_PATH"] = str(lib)
-    return env
 
 
 def _validate_permitted_axioms(permitted_axioms: Sequence[str]) -> tuple[str, ...]:

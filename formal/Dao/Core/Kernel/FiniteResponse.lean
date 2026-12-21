@@ -42,6 +42,14 @@ def findOrRefute (p : S → Prop) [∀ s, Decidable (p s)] :
           | head => exact h
           | tail _ mt => exact no _ mt⟩
 
+/-- Decide list membership by the same witness search, inheriting only the
+axioms of the supplied equality test. Opt in locally, e.g.
+`attribute [local instance high] decideMember` inside a section. -/
+@[implicit_reducible] def decideMember [DecidableEq S] (s : S) (xs : List S) : Decidable (s ∈ xs) :=
+  match findOrRefute (fun t => t = s) xs with
+  | .inl hit => .isTrue (hit.property.2 ▸ hit.property.1)
+  | .inr miss => .isFalse (fun h => miss.down s h rfl)
+
 variable {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E}
 
 /-- A report actually represented in this table. -/
@@ -388,11 +396,7 @@ theorem sharp [DecidableEq A] (acts : List A) (distinct : acts.Nodup) :
   constructor
   · exact fun ⟨a, mem, h⟩ => h a mem rfl
   · intro sub shorter
-    -- Search for a matching row directly to avoid importing propext through List membership.
-    letI : ∀ a, Decidable (a ∈ sub) := fun a =>
-      match findOrRefute (fun s => s = a) sub with
-      | .inl ⟨_, m, eq⟩ => .isTrue (eq ▸ m)
-      | .inr ⟨no⟩ => .isFalse (fun m => no a m rfl)
+    letI : ∀ a, Decidable (a ∈ sub) := fun a => decideMember a sub
     apply (diagonal acts sub).mpr
     cases findOrRefute (fun a => a ∉ sub) acts with
     | inl hit => exact ⟨hit.val, hit.property⟩

@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from formal.scripts.lean_build import checked_dao_env  # noqa: E402
+from formal.scripts.lean_source import dao_closure  # noqa: E402
 from mirror.sovereign_governance import (  # noqa: E402
     Availability,
     BrakeState,
@@ -43,8 +46,7 @@ from mirror.sovereign_governance import (  # noqa: E402
     v5_fence_enabled,
 )
 
-CORE_ISOLATED_LEAN_LIB = ROOT / "formal" / "core-isolated" / ".lake" / "build" / "lib" / "lean"
-MAIN_LEAN_LIB = ROOT / "formal" / ".lake" / "build" / "lib" / "lean"
+GOV_EXEC = "Dao.Alignment.Governance.GovExec"
 
 _LEAN_BATCH_DRIVER_SOURCE = r"""import Dao.Alignment.Governance.GovExec
 
@@ -1298,22 +1300,27 @@ def serialize_batch(scenarios: list[tuple[str, list[str]]]) -> str:
 
 
 def _find_lean_cmd_and_env() -> tuple[list[str], dict[str, str]]:
-    lean_cmd = ["lean"]
-    if not subprocess.run(["which", "lean"], capture_output=True, text=True, check=False).stdout.strip():
-        elan_lean = pathlib.Path.home() / ".elan" / "bin" / "lean"
-        if elan_lean.exists():
-            lean_cmd = [str(elan_lean)]
-    env = dict(os.environ)
-    rel_olean = pathlib.Path("Dao") / "Alignment" / "Governance" / "GovExec.olean"
-    if (CORE_ISOLATED_LEAN_LIB / rel_olean).exists():
-        env["LEAN_PATH"] = str(CORE_ISOLATED_LEAN_LIB)
-    elif (MAIN_LEAN_LIB / rel_olean).exists():
-        env["LEAN_PATH"] = str(MAIN_LEAN_LIB)
-    else:
-        raise RuntimeError(
-            "Compiled GovExec.olean not found; run `./formal/lakew build Dao.Alignment.Governance.GovExec`"
-        )
-    return lean_cmd, env
+    """Use one complete local build. A lone GovExec.olean may be left by a prior build."""
+    formal = ROOT / "formal"
+    toolchain = (formal / "lean-toolchain").read_text(encoding="utf-8").strip()
+    closure = dao_closure(formal, [GOV_EXEC])
+    elan = pathlib.Path.home() / ".elan" / "bin"
+    lake = pathlib.Path(shutil.which("lake") or elan / "lake")
+    lean = shutil.which("lean") or str(elan / "lean")
+    failures = []
+    for project in (formal / "core-isolated", formal):
+        if not (project / ".lake" / "build").is_dir():
+            continue
+        try:
+            env = checked_dao_env(project, GOV_EXEC, closure, toolchain=toolchain, lake=lake)
+        except (OSError, ValueError) as error:
+            failures.append(f"{project.name}: {error}")
+            continue
+        return [lean], env
+    details = "\n".join(failures)
+    raise RuntimeError(
+        f"No current local {GOV_EXEC} build. Run ./formal/lakew build {GOV_EXEC}\n{details}"
+    )
 
 
 def _find_or_build_rust_driver() -> pathlib.Path:

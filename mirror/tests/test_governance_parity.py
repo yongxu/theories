@@ -7,9 +7,12 @@ from __future__ import annotations
 
 import ast
 import io
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import tokenize
 import unittest
+from unittest.mock import patch
 
 from mirror import lean_obligations as lo
 from mirror import sovereign_governance as sg
@@ -128,6 +131,63 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
         self.assertTrue(guard.step(sg.GovAction("clockTick")).accepted)
         self.assertEqual(guard.state.clock, 1)
         self.assertEqual(guard.state.seq, 4)
+
+    def test_partial_or_stale_core_build_cannot_mask_a_current_main_build(self) -> None:
+        # Reproduce a rebuild with GovExec present but CoAlignment still missing.
+        # Even if Lake reports success, never mix artifacts between projects.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            formal = root / "formal"
+            isolated = formal / "core-isolated"
+            head = Path("Dao/Alignment/Governance/GovExec")
+            dep = Path("Dao/Alignment/Theory/CoAlignment")
+            for module in (head, dep):
+                (formal / module).parent.mkdir(parents=True)
+            (formal / "lean-toolchain").write_text("pinned")
+            (formal / head.with_suffix(".lean")).write_text(
+                "import Dao.Alignment.Theory.CoAlignment\n"
+            )
+            (formal / dep.with_suffix(".lean")).write_text("def ready := true\n")
+
+            def build(project: Path) -> Path:
+                output = project / ".lake/build"
+                lib = output / "lib/lean"
+                for module in (head, dep):
+                    art = lib / module
+                    art.parent.mkdir(parents=True)
+                    art.with_suffix(".olean").write_bytes(b"object")
+                    art.with_suffix(".olean.hash").write_text("abc")
+                    art.with_suffix(".trace").write_text('{"outputs":{"o":["abc.olean"]}}')
+                setup = output / "ir" / head.with_suffix(".setup.json")
+                setup.parent.mkdir(parents=True)
+                imports = {"Dao.Alignment.Theory.CoAlignment": [
+                    str(lib / dep.with_suffix(".olean"))
+                ]}
+                setup.write_text(json.dumps({"name": vgp.GOV_EXEC, "importArts": imports}))
+                return lib
+
+            first = build(isolated)
+            second = build(formal)
+            missing = first / dep.with_suffix(".olean")
+            missing.unlink()
+            with patch.object(vgp, "ROOT", root), patch.object(vgp.subprocess, "run") as run:
+                run.return_value.returncode = 0
+                _, env = vgp._find_lean_cmd_and_env()
+                self.assertEqual(env["LEAN_PATH"], str(second))
+                self.assertEqual(env["ELAN_TOOLCHAIN"], "pinned")
+                self.assertIn("--no-build", run.call_args.args[0])
+                self.assertIn("--rehash", run.call_args.args[0])
+                (second / head.with_suffix(".olean.hash")).write_text("def")
+                with self.assertRaisesRegex(RuntimeError, "No current local"):
+                    vgp._find_lean_cmd_and_env()
+                missing.write_bytes(b"object")
+                _, env = vgp._find_lean_cmd_and_env()
+                self.assertEqual(env["LEAN_PATH"], str(first))
+
+                # A stale binary must never take the place of missing source.
+                (formal / dep.with_suffix(".lean")).unlink()
+                with self.assertRaisesRegex(ValueError, "CoAlignment"):
+                    vgp._find_lean_cmd_and_env()
 
     def test_three_way_lean_rust_python_differential_parity(self) -> None:
         ok, summary = vgp.run_parity_check()

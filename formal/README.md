@@ -40,6 +40,8 @@ Two print rooms each have two slots. Where should the one extra slot go? At load
 
 Import [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) for this problem. The calls below share the first four arguments, `states menu ok see`. Supply decidable acceptability and equality of readings.
 
+If acceptability uses list membership, `by decide` can introduce `propext` and `Quot.sound` through the default instance. In a zero-axiom section, use `attribute [local instance high] Dao.Core.Kernel.FiniteResponse.decideMember` as in the [ticket example](Dao/Test/ResponseClient.lean). This search inherits the dependencies of your equality test. It leaves instance selection elsewhere unchanged.
+
 | What you need | Entry point | What the caller receives |
 |---|---|---|
 | Decide at one reading | `ask states menu ok see z` | `pick` with membership and a guarantee for every matching row, `blocked` with a checkable obstruction, or `unseen` |
