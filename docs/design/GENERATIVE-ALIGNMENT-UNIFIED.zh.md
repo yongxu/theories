@@ -101,17 +101,17 @@
 
 - **真实主干锚点**：
   - `packages/sdk/src/surfaces/value-view-binding.ts`：`valueViewBinding(entry, ...views)` 从已发现的 `Yi` 提取纯声明式只读契约 `{ binds: { familyId }, uses }`，**不携带目标 UID 也不携带任何访问权限**；接收方通过 `matchValueViews(theirEntry, binding)` 在不执行任何 View 的前提下检查兼容性。当所选 View 均出自同一声明家族 `familyId` 时，该绑定可无缝迁移到该接口的其他独立实现上。
-  - `packages/sdk/src/agents/live.ts` 与 `docs/sdk/live-agents.md`（及 `6329f3125d`）：`enhanced.send(text, { commandId, signal })` 与 `enhanced.admissionReceipt({ commandId })` 强制把原始意图与 `commandId` 绑定，并严格区分「发送前本地拒绝（`before_dispatch`）」与「断线重连后结局未知（必须按原 `commandId` 查回执）」。
+  - `packages/std/src/agent/live-conversation.ts`（`@bonfire/std/agent`）与 `docs/sdk/live-agents.md`（配合 `packages/sdk/src/agents/live.ts` 中的 `LiveConnection` / `LiveSession` / `createLiveHost` / `liveAgent` 原语，及 `6329f3125d`）：`liveConversation` 提供的 `enhanced.send(text, { commandId, signal })` 与 `enhanced.admissionReceipt({ commandId })` 强制把原始意图与 `commandId` 绑定，并严格区分「发送前本地拒绝（`before_dispatch`）」与「断线重连后结局未知（必须按原 `commandId` 查回执）」。
   - `docs/sdk/agents.md`：`capabilityTool({ action, bind, capabilities })` 在输入边界校验封闭对象、阻断模型伪造坐标，且返回纯惰性数据（扣留活句柄与 bearer 密钥，交由命令收据裁定已提交事实）。
 - **理论对应**：这正是 **`ChannelDominance` Regime B（等价容量严格支配）**与 **`calmPrefixBlindness`（`验 ⊭` 前缀分裂防线）**在软件协议上的落地——不靠把全量内部状态或上帝权限塞进单一通道（那既越权又违反隐私，见 [`RECOGNIZING-REASONS.zh.md#L179`](RECOGNIZING-REASONS.zh.md#L179)），而是用**最小且可迁移的声明式对比集**（`familyId` 视图绑定、不可伪造的 `commandId` 边界）保住后来者与另一个读端独立核对「到底发生了什么」的能力，防止重连或换端后出现前缀同貌而结局分裂的静默错误。
 
 ### 5.2 拒斥宿主/浏览器泄漏进核心 SDK：`openLocalSpeech` 的环境边界诊断
 
-- **真实主干审计事实**：在 Bonfire `main`（`6329f3125d` / `8292b726d6`）中，`packages/sdk/src/agents/index.ts:10` 直接公开导出了 `openLocalSpeech`（同步冻结在 `packages/sdk/public-api-snapshot.json:128`），而其实现 `packages/sdk/src/agents/live-speech.ts` 直接读取浏览器全局对象 `globalThis.SpeechRecognition` / `webkitSpeechRecognition` 与 `browser.speechSynthesis`，且维护模块级 `WeakMap<RecognitionFactory, () => void>` 抢占同一浏览器识别器；`manifold/packages/client/bonfire-runtime/src/live.ts` 再从 `@bonfire/sdk/agents` 转出它。
+- **真实主干审计事实**：在 Bonfire `main`（`6329f3125d` / `8292b726d6`）中，`packages/sdk/src/agents/index.ts:10` 直接公开导出了 `openLocalSpeech`（同步冻结在 `packages/sdk/public-api-snapshot.json:128`），而其实现 `packages/sdk/src/agents/live-speech.ts` 在运行时读取浏览器全局对象 `globalThis.SpeechRecognition` / `webkitSpeechRecognition` 与 `browser.speechSynthesis`，且维护模块级 `WeakMap<RecognitionFactory, () => void>` 抢占同一浏览器识别器（即便后续提交在 `live-speech.ts` 内部把浏览器语音 DOM 类型做了局部化以兼容 Node 侧编译，`openLocalSpeech` 本身仍留在 `@bonfire/sdk/agents` 公共导出面上）；`manifold/packages/client/bonfire-runtime/src/live.ts` 再从 `@bonfire/sdk/agents` 转出它。
 - **理论对应**：对照 **`BudgetedOptions.envRestrictionBreaksKeepsAndTransfer`** 与 **`ChannelDominance` Regime C**：把仅在单一宿主环境（浏览器 Web Speech DOM）里成立的适配器直接放进核心 `@bonfire/sdk/agents` 公共契约，相当于把受限环境 `EnvFull`（浏览器标签页）暗中写成核心协议的前提。结果是：
   1. **破坏跨宿主迁移性**：Node 服务、CLI、原生 Manifold 宿主与无头 Agent 宿主被迫背负浏览器特定 API 的认知与版本面；
   2. **把宿主实现细节与核心通信原语混为一谈**：`LiveConnection` 接口（抽象的实时双向会话边界）属于核心 SDK，但 Web Speech 浏览器驱动属于具体客户端宿主适配器。
-- **具体架构建议**：保持 `@bonfire/sdk/agents` 只导出宿主无关的 `LiveConnection` / `createLiveHost` / `liveConversation` / `capabilityTool` 契约；将 `openLocalSpeech` 迁出 `@bonfire/sdk/agents`，下沉到独立的浏览器宿主适配器包（如 `@bonfire/browser-live` 或 Manifold 浏览器运行时 `manifold/packages/client/bonfire-runtime`），通过依赖反转注入 `LiveConnection`。这不损失浏览器体验，却彻底守住核心 SDK 的可移植边界。
+- **具体架构建议**：保持 `@bonfire/sdk/agents` 只导出宿主无关的 `LiveConnection` / `createLiveHost` / `liveAgent` / `capabilityTool` 契约（并将 `liveConversation` 继续留在其现役归属 `@bonfire/std/agent`）；将 `openLocalSpeech` 迁出 `@bonfire/sdk/agents`，下沉到独立的浏览器宿主适配器包（如 `@bonfire/browser-live` 或 Manifold 浏览器运行时 `manifold/packages/client/bonfire-runtime`），通过依赖反转注入 `LiveConnection`。这不损失浏览器体验，却彻底守住核心 SDK 的可移植边界。
 
 ### 5.3 避免单极锁死与尊重维护上限：多 Provider、可替换 Surface 与 Manifold 独立包
 
