@@ -1,4 +1,3 @@
-import Dao.Alignment.Theory.LocalOverwrite
 import Dao.Alignment.Theory.PhasedCopy
 import Dao.Alignment.Theory.FormedSwitch
 import Dao.Alignment.Theory.ChangeEvidence
@@ -24,7 +23,6 @@ exclusive receipt, not one private route per cue.
 namespace Dao.Alignment.Theory.SharedPulse
 
 open LocalPairing (Splits parity)
-open LocalOverwrite (Copy)
 open SwitchCapacity (Rule phased)
 
 variable {S : Type}
@@ -114,8 +112,7 @@ theorem paritySplits {budget : Nat → Prop}
 /-- The lower bound allows arbitrary fixed local processing of the entire
 count. The upper bound uses a single toggling bit during preparation. -/
 theorem budgetIff (budget : Nat → Prop) :
-    (∃ m : Copy Nat, m.Copies (Possible budget)) ↔ ∀ n, budget n → parity n = true := by
-  refine (LocalOverwrite.copiesIff _).trans ?_
+    (∃ pick, Splits (Possible budget) pick) ↔ ∀ n, budget n → parity n = true := by
   constructor
   · rintro ⟨pick,sp⟩ n permitted
     cases eq : parity n with
@@ -245,7 +242,6 @@ proved independently of the one-bit copy lower bound. -/
 theorem retrainIff (budget : Nat → Prop) :
     (∃ pick, Retrains phased (Possible budget) pick) ↔ ∀ n, budget n → parity n = true := by
   refine Iff.trans ?_ (budgetIff budget)
-  refine Iff.trans ?_ (LocalOverwrite.copiesIff _).symm
   constructor
   · rintro ⟨f,h⟩
     exact ⟨f,(retrainsIff _ _).mp h⟩
@@ -304,6 +300,11 @@ theorem support {H : Type} (pair : H → H → Prop) :
     exact ⟨f,(retrainsIff _ _).mpr h⟩
   · rintro ⟨f,h⟩
     exact ⟨f,(retrainsIff _ _).mp h⟩
+
+theorem copyBudgetIff (budget : Nat → Prop) :
+    (∃ m : PhasedCopy.Copy Nat, m.Copies (Possible budget)) ↔
+      ∀ n, budget n → parity n = true :=
+  (support _).trans (retrainIff budget)
 
 theorem finiteSupport {H : Type} [DecidableEq H] (pair : H → H → Prop)
     (edges : List (H × H)) (cover : ∀ a b, pair a b ↔ (a,b) ∈ edges) :
