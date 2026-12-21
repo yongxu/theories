@@ -166,7 +166,8 @@ const steps = [
   {
     name: "reading-handoff",
     cmd: nodeBin,
-    args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs", "wen/tests/test_reading_edits.mjs", "wen/tests/test_response.mjs"],
+    args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs", "wen/tests/test_reading_edits.mjs", "wen/tests/test_response.mjs",
+      "wen/tests/test_choice_order.mjs", "wen/tests/test_choice_words.mjs", "wen/tests/test_choice_time.mjs"],
   },
   {
     name: "claim-handoff",
@@ -183,7 +184,7 @@ const steps = [
   {
     name: "response-bridge-contract",
     cmd: py,
-    args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/tests", "-p", "test_response_bridge.py"],
+    args: ["-B", "-O", "-m", "unittest", "wen.tests.test_response_bridge", "wen.tests.test_order_bridge"],
   },
   {
     name: "wen4-workbench-e2e",
@@ -255,7 +256,7 @@ const steps = [
     name: "claim-kernels",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "--test-concurrency=1",
-      "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs"],
+      "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs", "wen/tests/test_choice_wenz.mjs"],
   },
   {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
