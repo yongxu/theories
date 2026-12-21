@@ -64,6 +64,20 @@ class NoticeTests(unittest.TestCase):
             self.assertEqual(pairs["ask-final"]["switch"], 0)
             self.assertEqual(pairs["all-ask"]["newly_unique"], 0)
 
+    def test_which_possibility_was_lost(self):
+        # Review after scoring. Restrict attention to just the two sampled sites.
+        lost = []
+        draft_unsure = 0
+        for seed in notice.BATCHES["new"]:
+            for site in "PO":
+                draft, final, _, _ = notice.column(seed, site).values()
+                self.assertEqual(len(set(final.rules) & set("CO")), 1)
+                draft_unsure += len(set(draft.rules) & set("CO")) > 1
+                if final.found > draft.found and draft.unique and not final.unique:
+                    lost.append((draft.rules, final.rules))
+        self.assertEqual(draft_unsure, 2)
+        self.assertCountEqual(lost, [("C", "CL")] + [("O", "OL")] * 31)
+
     def test_postage_can_displace_a_later_reply(self):
         draft, final, ask, all_mail = notice.column(6220027, "O").values()
         self.assertEqual([x.rules for x in (draft, final, ask, all_mail)], ["O", "OL", "O", "OL"])
