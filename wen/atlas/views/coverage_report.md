@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **196/196**
+- Leaf Lean modules covered: **198/198**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1476/1476**
+- Lean anchors verified: **1482/1482**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -113,6 +113,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ScopeOfService` | Alignment | `zero` | `D-ALN-011` | 3 |
+| `Dao.Alignment.Theory.SelfRevision` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SharedAttention` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.SharedSwitch` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
@@ -137,6 +138,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.ReadBudget` | Analysis | `mathlib` | `D-ANAL-012` | 4 |
 | `Dao.Analysis.Decision.SequentialDetection` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-027`, `D-ANAL-028`, `D-ANAL-029`, `D-ANAL-030`, `D-XMOD-003`, `D-XMOD-007` | 24 |
 | `Dao.Analysis.Decision.TimelyReply` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
+| `Dao.Analysis.Decision.UpperSets` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Dynamics.ContractionAndTracking` | Analysis | `mathlib` | `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 12 |
 | `Dao.Analysis.Dynamics.DescentAndInvariance` | Analysis | `mathlib` | `D-ANAL-003`, `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 23 |
 | `Dao.Analysis.Dynamics.EntropyBalance` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
