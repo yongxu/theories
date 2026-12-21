@@ -50,7 +50,7 @@
 
 | 文档 | 语言 | 单一职责 |
 | :--- | :---: | :--- |
-| [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](design/CONCERN-AND-REVISION.zh.md#review)，到[真正要用时重新查证](design/CONCERN-AND-REVISION.zh.md#at-use)，再看[两份示范都做不到时还能接出什么](design/CONCERN-AND-REVISION.zh.md#choice-examples) |
+| [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](design/CONCERN-AND-REVISION.zh.md#review)，到[真正要用时重新查证](design/CONCERN-AND-REVISION.zh.md#at-use)，再看[两份示范都做不到时还能接出什么](design/CONCERN-AND-REVISION.zh.md#choice-examples)，以及[只听成否还要问什么](design/CONCERN-AND-REVISION.zh.md#binary-feedback) |
 | [**消息没有透露答案，为什么能改变结局？**](design/INFORMATION-AND-TIME.zh.md) | 中文 | 从 KL 散度与多元，到[预告的价值](design/INFORMATION-AND-TIME.zh.md#timing)、[相位](design/INFORMATION-AND-TIME.zh.md#waves)、[熵增](design/INFORMATION-AND-TIME.zh.md#arrow)和 27 处引文的交接 |
 | [**理性怎样在彼此之间生出来？**](design/REASON-AND-SIGNALS.zh.md) | 中文 | 从两次路过如何改变以后谁还肯走，到[市民回复](../empirical/human/kampala-reports/README.zh.md)、[取件重放](../empirical/agents/signal-reception/README.zh.md)与[反馈干预](../formal/Dao/Alignment/Theory/SignalResponse.lean)。为何有来有回仍会一起走偏？ |
 | [**我们办到了，后来的人还等得到吗？**](design/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](design/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。[看见第二个人，究竟改了什么？](design/FIVE-QUESTIONS.zh.md#scope)含 Lean 证明和两位 AI 的试读 |
