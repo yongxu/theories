@@ -512,6 +512,15 @@ fn close_chapter(
     Ok(())
 }
 
+/// Check the native declarations of a complete manuscript and its English
+/// replay. This checks the supplied terms, not their relation to prose.
+pub fn check_native(source: &str) -> Read<(String, String, String)> {
+    if source.len() > 1 << 20 || source.contains('\0') {
+        return Err("请用不含空字符、至多 1 MiB 的原生联稿。".into());
+    }
+    seal::seal(source)
+}
+
 /// Build each chapter from the preceding text. New patterns elaborate to
 /// propositions and proved laws. No extension adds a trusted instruction.
 pub fn check(source: &str) -> Read<Page> {

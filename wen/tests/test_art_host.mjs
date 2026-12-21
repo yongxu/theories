@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {trial} from '../web/art_order.mjs';
-import {reader,manuscript,reopen,comparison,continueBook} from '../web/art_host.mjs';
+import {reader,manuscript,reopen,comparison,continueBook,liftBook} from '../web/art_host.mjs';
 import {fromLetters} from '../web/art_letters.mjs';
-import {compile} from '../web/letter_book.mjs';
+import {compile,worked} from '../web/letter_book.mjs';
 import {buildForm} from '../web/word_form.mjs';
 import {nativeBook} from '../web/letter_file.mjs';
 
@@ -168,4 +168,81 @@ if(wasm) test('整篇互换两个同义记号的名字，核稿相同仍不足�
   const tail='续篇曰验数。有二法焉，一曰增，一曰倍。增者，益其一也。倍者，自加也。今有一，增夹倍夹恒，得几何？';
   const run=p=>continueBook(reopen(manuscript(p),check),tail,check).readings.at(-1).title;
   assert.deepEqual([run(a),run(b)],['施行　得 13','施行　得 9']);
+});
+
+if(wasm) test('同一续篇须用原稿的数法。已经知道得数也不许借用默认的加一',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const [head,tail]=prose('carry').split('续篇曰');
+  const p=continueBook(reopen(manuscript(check(head)),check),'续篇曰'+tail,check);
+  assert.deepEqual(p.readings.filter(r=>r.title.startsWith('施行')).map(r=>r.title),['施行　得 5','施行　得 5']);
+  assert.match(p.zh,/所得6 \(理\) \(\) : 数 := \(数法0 所从6\)/u);
+  assert.throws(()=>continueBook(check(head),'续篇曰'+tail.replace('得几何？','得四。'),check),/实得 5/u);
+});
+
+if(wasm) test('旧清空只能说明原处。换成任意法再问，保留两种词表原稿和反例',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const ask='续篇曰换用。问曰，凡 f、g、h 皆为法，收(f,h) 与收(g,h)同功乎？';
+  const pages=[];
+  for(const stage of [1,2]){
+    const old=nativeBook(compile(buildForm(4,stage),worked));
+    const p=liftBook(old,check);
+    assert.equal(p.link.face.split('\n')[0],check.native(old).face);
+    assert.match(p.link.zh,/核回填笔稿收.*术收.*书收/u);
+    assert.match(p.link.zh,/核回填词态收.*术收.*新字收/u);
+    const q=continueBook(reopen(manuscript(p),check),ask,check);
+    assert.match(q.readings.at(-1).title,/有反例/u);
+    assert.deepEqual(reopen(manuscript(q),check),q);
+    // In elab.rs an inductive tag counts earlier inductives in the table.
+    // Compare the counterexample with a fresh run in the *same* context.
+    assert.equal(check.native(q.link.zh).root,q.link.root);
+    assert.notEqual(q.link.face.split('\n').at(-2),q.face.split('\n').at(-1));
+    pages.push(p);
+  }
+  assert.equal(pages[0].zh,pages[1].zh);
+  assert.notEqual(pages[0].link.face,pages[1].link.face);
+  assert.match(comparison(...pages),/原词表/u);
+});
+
+if(wasm) test('只改叠、重写清空、删除证明、错接原稿都不应当绿。按位改名无碍',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const old=nativeBook(compile(buildForm(4,2),worked));
+  const p=liftBook(old,check);
+  const renamed=p.source.replace('凡甲、乙皆为法，先甲而后乙','凡乙、甲皆为法，先乙而后甲');
+  assert.notEqual(p.source,renamed);
+  const q=liftBook(old,check,renamed);
+  assert.equal(p.link.root,q.link.root);
+  assert.match(q.bindings.at(-1),/第2位回填「清空」/u);
+  for(const [before,after,why] of [
+    ['先甲而后甲，谓之叠','依次行甲、甲、甲，谓之叠',/核回填笔稿叠/u],
+    ['先甲而后乙，谓之收','依次行甲、乙、乙，谓之收',/核回填笔稿收/u],
+    ['先甲而后乙，谓之收','先乙而后甲，谓之收',/核回填笔稿收/u],
+  ]){
+    const s=p.source.replace(before,after);
+    assert.ok(check(s).zh);
+    assert.throws(()=>liftBook(old,check,s),why);
+  }
+  const packet=manuscript(p);
+  assert.throws(()=>reopen(packet.replace(/^.*核回填词态收.*$/mu,''),check),/重写/u);
+  assert.throws(()=>reopen(packet.replace('(笔清空 (笔参甲 纸))','(笔参甲 纸)'),check),/重写/u);
+  assert.throws(()=>continueBook({...p,link:{...p.link,root:p.link.root+'0'}},'续篇曰验。问曰，凡甲为法，叠(甲) = 甲乎？',check),/联稿/u);
+});
+
+if(wasm) test('同一固定动作间接出现两次。原稿的书写函数、执行函数和英文回读都要核验',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const old=nativeBook(compile(buildForm(2,0),'封（步）＝步，清空。\n双封（左，右）＝封（右），封（左）。\n换（步）＝双封（追加东，步）。'));
+  const p=liftBook(old,check);
+  assert.match(p.link.zh,/核回填词态换.*术换 词态 位甲 清空 追加东 原/u);
+  assert.match(p.link.zh,/核回填笔稿换.*术换 笔稿 位甲 笔清空 笔追加东 原/u);
+  assert.throws(()=>check.native(p.link.zh.replace('术换 笔稿 位甲 笔清空 笔追加东','术换 笔稿 位甲 笔追加东 笔清空')),/核回填笔稿换/u);
+});
+
+if(wasm) test('另写一篇接原稿。只换末步，原表第三问和第五问的证据各有用处',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const p=liftBook(nativeBook(compile(buildForm(4,2),worked)),check);
+  const another=readFileSync(new URL('../examples/in-use/end_action.wenz',import.meta.url),'utf8');
+  const text=manuscript(p)+another;
+  const book=check.native(text);
+  assert.ok(book.root.startsWith(p.link.root+'\n'));
+  assert.throws(()=>check.native(text.replace('左路 撤掉末项 起点','左路 清空 起点')),/撤后见东/u);
+  assert.throws(()=>check.native(text.replaceAll('路 清空 表','路 撤掉末项 表')),/清空同归/u);
 });

@@ -1,11 +1,21 @@
 //! Native and browser hosts use the very same reader and kernel.
-use daoli_wen_skin::classical::art::check;
+use daoli_wen_skin::classical::art::{check, check_native};
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
     use std::io::{self, Read};
     let mut source = String::new();
     io::stdin().read_to_string(&mut source).expect("UTF-8");
+    let mode = std::env::args().nth(1);
+    if mode.as_deref() == Some("--native") {
+        let (english, face, root) = check_native(&source).unwrap_or_else(|msg| {
+            eprintln!("{msg}");
+            std::process::exit(1)
+        });
+        eprintln!("Face {face}\nRoot {root}");
+        print!("{english}");
+        return;
+    }
     let page = check(&source).unwrap_or_else(|msg| {
         eprintln!("{msg}");
         std::process::exit(1)
@@ -14,11 +24,11 @@ fn main() {
         eprintln!("第{}句　{}\n{}", r.sentence, r.title, r.detail);
     }
     eprintln!("Face {}\nRoot {}", page.face, page.root);
-    match std::env::args().nth(1).as_deref() {
+    match mode.as_deref() {
         Some("--en") => print!("{}", page.english),
         None => print!("{}", page.chinese),
         _ => {
-            eprintln!("wen_art [--en] < page.txt");
+            eprintln!("wen_art [--en] < page.txt 或 wen_art --native < book.wenz");
             std::process::exit(2)
         }
     }
@@ -42,11 +52,24 @@ mod browser {
     #[no_mangle]
     pub extern "C" fn art_push_byte(byte: u8) {
         INPUT.with_borrow_mut(|s| {
-            if s.len() <= 16384 {
+            if s.len() <= 1 << 20 {
                 s.push(byte)
             }
         });
     }
+    #[no_mangle]
+    pub extern "C" fn art_check_native() -> usize {
+        let result = INPUT.with_borrow(|s| {
+            std::str::from_utf8(s)
+                .map_err(|_| String::from("请用 UTF-8。"))
+                .and_then(super::check_native)
+        });
+        output(match result {
+            Err(msg) => format!("error\0{msg}"),
+            Ok((en, face, root)) => format!("ok\0{en}\0{face}\0{root}"),
+        })
+    }
+
     // NUL never occurs in an accepted page. Avoid a second parser or
     // serialization dependency; the host copies the bytes before reentry.
     #[no_mangle]
@@ -66,6 +89,10 @@ mod browser {
                 parts.join("\0")
             }
         };
+        output(text)
+    }
+
+    fn output(text: String) -> usize {
         OUTPUT.with_borrow_mut(|out| {
             *out = text.into_bytes();
             out.len()

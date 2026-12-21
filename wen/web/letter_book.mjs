@@ -11,6 +11,7 @@ import {scope} from './word_study.mjs';
 
 export const reserved = [...actions,...questions,'不动','填东','填西'];
 export const ref = (name,...args) => ({name,args});
+export const worked = '两东＝追加东，追加东。\n两西＝追加西，追加西。\n叠（甲）＝甲，甲。\n四东＝叠（两东）。\n收（甲）＝甲，清空。\n两东 和 叠（追加东） 同用吗？\n两西 和 叠（追加西） 同用吗？\n四东 和 只填东 同用吗？\n叠（四东） 和 叠（只填东） 同用吗？\n收（四东） 和 收（只填东） 同用吗？';
 export const sample = '两东＝追加东，追加东。\n两西＝追加西，追加西。\n两东 和 追加东 同用吗？';
 const fail = message=>{ throw new Error(message); };
 

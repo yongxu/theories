@@ -1,6 +1,6 @@
 import {liftLaw} from './letter_lift.mjs';
 import {el,grid,save} from './page_elements.mjs';
-import {compile,sample,steps,marks,explain,revision,note,sameInk,ref,extend} from './letter_book.mjs';
+import {compile,sample,worked as demo,steps,marks,explain,revision,note,sameInk,ref,extend} from './letter_book.mjs';
 import {extract,fillWord,shortcut} from './letter_moves.mjs';
 import {readNative,nativeBook,secondBook} from './letter_file.mjs';
 import {isName,printClaim,printDef} from './letter_text.mjs';
@@ -13,7 +13,6 @@ const set = (id,value)=>{ $(id).textContent=value; };
 const draft = $('draft'), history = [];
 const stageButtons = [...$('stages').children];
 const labAt = (n,s)=>buildForm(Number(n),s);
-const demo = '两东＝追加东，追加东。\n两西＝追加西，追加西。\n叠（甲）＝甲，甲。\n四东＝叠（两东）。\n收（甲）＝甲，清空。\n两东 和 叠（追加东） 同用吗？\n两西 和 叠（追加西） 同用吗？\n四东 和 只填东 同用吗？\n叠（四东） 和 叠（只填东） 同用吗？\n收（四东） 和 收（只填东） 同用吗？';
 let lab=labAt(4,1),current,prior,base,source,editing=false,pinned=false,dirty=false,last,version=0;
 let customName=false;
 const group = (node,items,preferred)=>{

@@ -10,6 +10,9 @@ use crate::{
 
 const BOOTSTRAP: &str = include_str!("../../../../../wen-native/00_c0_bootstrap.wenz");
 pub(super) const MAX_UNITS: usize = 4;
+// Up to four editable chapters, plus a source vocabulary and a final
+// chapter checking the substitution back into that vocabulary.
+const MAX_NATIVE: usize = MAX_UNITS + 2;
 
 struct UnitSeal {
     id: String,
@@ -23,9 +26,9 @@ fn read(source: &str, skin: Skin) -> Result<(String, Vec<UnitSeal>), String> {
         Skin::En => "英文回读稿",
     };
     let units = parse_wenz(source, skin).map_err(|e| format!("{edition}未通过核验，{e}"))?;
-    if !(1..=MAX_UNITS).contains(&units.len()) {
+    if !(1..=MAX_NATIVE).contains(&units.len()) {
         return Err(format!(
-            "{edition}须有 1 至 {MAX_UNITS} 篇，实际读到 {} 篇。",
+            "{edition}须有 1 至 {MAX_NATIVE} 篇，实际读到 {} 篇。",
             units.len()
         ));
     }
