@@ -18,6 +18,7 @@ import Dao.Analysis.Dynamics.Envelopes
 import Dao.Analysis.Dynamics.DescentAndInvariance
 import Dao.Analysis.Dynamics.ContractionAndTracking
 import Dao.Analysis.Dynamics.FeedbackWeight
+import Dao.Analysis.Dynamics.ReciprocalResponse
 import Dao.Analysis.Dynamics.WalkFeedback
 import Dao.Analysis.Dynamics.MetastabilityAndFlux
 import Dao.Analysis.Dynamics.EntropyBalance
