@@ -24,6 +24,7 @@
 //!    verification (`回填核对`)**.
 
 pub mod bundle;
+pub mod counterexample;
 pub mod elab_bridge;
 pub mod json;
 pub mod lexer;
@@ -37,6 +38,13 @@ pub use bundle::{
     compare_independent_authors, BundleComparison, ConceptSplitReport, DefinitionComparison,
     DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, IndependentAuthorComparison,
     ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, VerifiedChapter,
+};
+pub use counterexample::{
+    emit_gwen, emit_lean, search_with_stats, synthesize, synthesize_all, synthesize_with_max_n,
+    BrokenDiscreteNoetherWitness, CounterexampleFamily, LeakyCarrierExpansionWitness,
+    NonCommutingGeneratorsWitness, NonSymmetricMonoidOrbitWitness,
+    PrefixSplitMonitorFailureWitness, SearchBounds, SearchOutcome, SynthesizedCounterexample,
+    WitnessPayload, ALL_FAMILIES,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
