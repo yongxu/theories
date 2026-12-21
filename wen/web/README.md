@@ -27,6 +27,8 @@
 
 **同一条理，怎样用文言、数学和英文写？** 在[一义数书](http://127.0.0.1:8787/art.html)对读两稿，倒转 ∘ 的约定，看哪两问会改判。此页需[构建本地读写核](../crates/daoli-wen-skin/ART.zh.md#本机复算)。
 
+**两个人拿到同一份字义，能各自决定怎样读吗？** 打开[句读之辨](http://127.0.0.1:8787/art.html?example=reading)。先看「连先」和「夹先」怎样读同一句，再从「字义」亲自续写。见[定读、问读和一处会改变旧证的括号](../crates/daoli-wen-skin/ART.zh.md#reading)。
+
 **能不能自己造一句话、一种推法？** 在[自立句法](http://127.0.0.1:8787/art.html?example=rules)读「乙能消甲」，接写下一篇，再把前提拿掉。看原证在哪一步停住，能否找到反例。见[句式、推式及跨篇核验](../crates/daoli-wen-skin/ART.zh.md#rules)。
 
 **复之又复，所得之法还能再用吗？** 从[原文四句](http://127.0.0.1:8787/art.html?example=make)另起续稿。点「两读」交换复与参的定义，或到「留空」把 □ 挪到另一边。见[写法与两篇核验](../crates/daoli-wen-skin/ART.zh.md#make)。

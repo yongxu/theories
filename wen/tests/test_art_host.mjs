@@ -118,3 +118,39 @@ if(wasm) test('作者所定句法和推式可带到续篇，拿掉第一步的�
   assert.throws(()=>reopen(manuscript(book).replace('(律推1 境 法0 法1 前提)','前提'),check),/重写/u);
   assert.match(check(prose('commute')).zh,/律易重/u);
 });
+
+if(wasm) test('定读能改变续篇，问读不代人决定，换手仍从原稿重造',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const a=check(prose('read')), b=check(prose('read_alt'));
+  assert.match(a.readings.at(-1).title,/得 5$/u);
+  assert.match(b.readings.at(-1).title,/得 6$/u);
+  assert.notEqual(a.face.split('\n')[0],b.face.split('\n')[0]);
+  assert.deepEqual(reopen(manuscript(a),check),a);
+  assert.throws(()=>reopen(manuscript(a).replace('(甲连乙)夹丙','甲连(乙夹丙)'),check),/重写/u);
+  assert.match(check(prose('five')).readings[2].detail,/右取第3读/u);
+  const same=prose('same');
+  assert.match(check(same).zh,/核断1/u);
+  assert.throws(()=>check(same.replace(/^定读.*$/mu,'')),/尚未约定/u);
+
+  const src=prose('bracket');
+  const extend=s=>continueBook(continueBook(reopen(manuscript(check(s)),check),prose('consequence'),check),prose('book'),check);
+  assert.match(extend(src).zh,/律八消/u);
+  const left=src.replace('甲夹(乙夹丙)','(甲夹乙)夹丙');
+  assert.match(check(left).readings.at(-1).title,/3 ≠ 2/u);
+  assert.throws(()=>extend(left),/推导首尾/u);
+  assert.match(extend(left.replace('甲夹恒夹恒','甲夹(恒夹恒)')).zh,/律八消/u);
+});
+
+if(wasm) test('只交字义，两个续篇能各自约定读法',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const dictionary=check(prose('lexicon'));
+  assert.match(dictionary.zh,/字联2/u);
+  assert.doesNotMatch(dictionary.zh,/读法1/u);
+  for(const [name,value] of [['read','5'],['read_alt','6']]){
+    const text=prose(name);
+    const tail=text.slice(text.indexOf('定读「'));
+    const next=continueBook(reopen(manuscript(dictionary),check),'续篇曰定次。\n'+tail,check);
+    assert.ok(next.readings.at(-1).title.endsWith('得 '+value));
+    assert.throws(()=>continueBook(dictionary,tail.slice(tail.indexOf('续篇曰')),check),/尚未约定/u);
+  }
+});

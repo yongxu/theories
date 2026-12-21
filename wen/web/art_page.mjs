@@ -6,10 +6,12 @@ import {trial} from './art_order.mjs';
 const example=new URLSearchParams(location.search).get('example');
 const orderMode=example==='order', makeMode=example==='make';
 const rulesMode=example==='rules';
-const samples=rulesMode?{rules:'消迹',infer:'合书',commute:'易位'}:makeMode?{make:'原文',iterate:'合书',levels:'两读',slot:'留空'}:
+const readingMode=example==='reading';
+const samples=readingMode?{read:'连先',read_alt:'夹先',five:'五读',same:'同归',bracket:'造复',lexicon:'字义'}:
+  rulesMode?{rules:'消迹',infer:'合书',commute:'易位'}:makeMode?{make:'原文',iterate:'合书',levels:'两读',slot:'留空'}:
   orderMode?{order:'增倍',altered:'分段',notation:'合书'}:{classic:'文言',mixed:'合书',new:'造字'};
 const files=Object.keys(samples);
-let continuation,dispute;
+let continuation,dispute,lexicon,chapters;
 const $=id=>document.getElementById(id);
 const editor=$('source');
 const drafts=[];
@@ -55,7 +57,14 @@ function show(verified){
   const other=active===drafts[0]?parallel:drafts[0];
   if(other && (active===drafts[0]||active===parallel)){
     const result=el('p',null,'compare');
-    try {result.textContent='与「'+other.label+'」对读　'+comparison(page,check(other.text));}
+    try {
+      const otherPage=check(other.text);
+      const last=otherPage.readings.at(-1);
+      result.textContent='与「'+other.label+'」对读　'+comparison(page,otherPage);
+      if(readingMode&&last?.title.startsWith('施行')&&last.detail.includes('依约读作')){
+        result.textContent='另稿「'+other.label+'」　'+last.detail.split('依约读作　').at(-1)+'，'+last.title.slice(3);
+      }
+    }
     catch {result.textContent='「'+other.label+'」尚未核过，暂不对读。';}
     $('out').append(result);
   }
@@ -71,17 +80,20 @@ function show(verified){
     btn.onclick=()=>select(sentence,title.startsWith('律成')?3:1);
     bar.append(el('b',title),btn);
     entry.append(bar,el('p',detail));
-    const group=index<last?previous:['立法','本篇记法'].includes(title)?vocabulary:$('out');
+    const keep=readingMode&&(title==='定读'||title==='各读同功'||title.startsWith('有反例')||detail.includes('依约读作'));
+    const earlier=index<last||(readingMode&&index===last);
+    const group=keep?$('out'):earlier?previous:['立法','本篇记法'].includes(title)?vocabulary:$('out');
     group.append(entry);
   }
   if(vocabulary.childElementCount>1){
     vocabulary.open=!$('out').querySelector('.entry');
     $('out').append(vocabulary);
   }
-  if(last>=0) $('out').append(previous);
+  if(previous.childElementCount>1) $('out').append(previous);
   $('compare-orders').hidden=!orderMode||!drafts.slice(0,3).includes(active);
   if(makeMode) suggest();
   if(rulesMode) suggestRules();
+  if(readingMode) suggestReading();
   $('handoff').hidden=false;
   $('ids').textContent=page.face.split('\n').map((id,i)=>
     '第 '+(i+1)+' 篇　陈述与公开定义 · FaceId\n'+id+'\n含证明 · RootId\n'+page.root.split('\n')[i]).join('\n\n');
@@ -113,17 +125,59 @@ function follow(text,label,verified){
     $('source').scrollIntoView({block:'nearest'});
   }
 }
+function offer(prompt,label,action){
+  $('resume').hidden=false;
+  $('suggestion').textContent=prompt;
+  $('extend').textContent=label;
+  $('extend').onclick=action;
+}
+function alternative(label,action){
+  $('challenge').hidden=false;
+  $('challenge').textContent=label;
+  $('challenge').onclick=action;
+}
+function suggestReading(){
+  const src=page.source.trimEnd();
+  if(src===lexicon){
+    const resume=i=>{
+      const chapter=chapters[i];
+      try {
+        const book=continueBook(page,chapter,check);
+        follow(book.source,i?'夹先续稿':'连先续稿',book);
+      }catch(e){message('notice',e.message,true);}
+    };
+    offer('这篇只给两字定了意思。把同一篇交给两个人，各自续写读法，再用同一句算一遍。','续定「连」先',()=>resume(0));
+    alternative('续定「夹」先',()=>resume(1));
+    return;
+  }
+  const rule=src.match(/定读「甲连乙夹丙」，如「(?:\(甲连乙\)夹丙|甲连\(乙夹丙\))」。/u)?.[0];
+  const trial='今有一，增夹恒连倍，得几何？';
+  if(rule&&src.endsWith(trial)){
+    const both='问读曰，凡 f、g 皆为法，f 夹 恒 连 g，各读同功乎？';
+    offer('把上篇的约定改成一问，两种断法总会得到同一个结果吗？','并列两读',()=>
+      follow(src.replace(rule,both).replace(trial,'今有一，增夹(恒连倍)，得几何？\n今有一，(增夹恒)连倍，得几何？'),'并读'));
+    const via='「甲倒乙」者，先乙而后甲也。\n定读「甲连乙倒丙」，如「(甲连乙)倒丙」。\n定读「甲倒乙夹丙」，如「(甲倒乙)夹丙」。';
+    alternative('借「倒」另定两约',()=>follow(src.replace(rule,via),'相承'));
+  }
+  const left='(甲夹乙)夹丙', right='甲夹(乙夹丙)';
+  if(src.includes('定读「甲夹乙夹丙」')&&src.includes('甲夹恒夹恒，谓之复。')&&!src.includes('续篇曰')){
+    const flipped=src.includes(right)?src.replace(right,left):src.replace(left,right);
+    offer('把「复」交给下一篇。若是换边先合，原来的证明还走得通吗？','接写两消与八消',()=>{
+      const book=src+'\n\n'+continuation;
+      follow(book,'用复');
+      if(!page&&$('notice').textContent.includes('推导首尾')){
+        offer('保留这条读法。只在定义「复」时明写括号，让它仍做两次，再验同一份证明。','只改「复」的定义',()=>
+          follow(book.replace('甲夹恒夹恒，谓之复。','甲夹(恒夹恒)，谓之复。'),'补正'));
+      }
+    });
+    if(flipped!==src) alternative('换边先合',()=>follow(flipped,'换边'));
+  }
+}
 function suggestRules(){
   const original=page.source.trimEnd();
   const premise='若 g 能消 f，则 ';
   const end=continuation.trimEnd();
   const rest=original.slice(0,-end.length).trimEnd();
-  const offer=(prompt,label,action)=>{
-    $('resume').hidden=false;
-    $('suggestion').textContent=prompt;
-    $('extend').textContent=label;
-    $('extend').onclick=action;
-  };
   if(original.endsWith(end)){
     offer('去掉「若 g 能消 f」，这条推法还能用吗？也可保留原证，另起一篇追问结论。','另篇追问',()=>follow(original+'\n\n'+dispute,'辨消'));
     $('challenge').hidden=false;
@@ -158,7 +212,7 @@ function verify(){
 function choose(d,accepted){
   active=d;
   editor.value=d.text;
-  if(rulesMode) editor.rows=Math.min(14,Math.max(8,d.text.trim().split('\n').length));
+  if(rulesMode||readingMode) editor.rows=Math.min(14,Math.max(8,d.text.trim().split('\n').length));
   if(makeMode) editor.rows=Math.max(6,Math.min(14,d.text.trim().split('\n').length+1));
   for(const item of drafts) item.btn.setAttribute('aria-pressed',String(d===item));
   $('omitted').textContent=d.notes;
@@ -260,7 +314,16 @@ function compareTrials(){
 }
 
 async function start(){
-  if(rulesMode){
+  if(readingMode){
+    document.title='句读之辨 · 文';
+    document.body.classList.add('rules');
+    $('readings').href='./art.html';
+    $('readings').textContent='读相承';
+    document.querySelector('h1').textContent='句读之辨';
+    document.querySelector('.heading p').textContent='「连」行甲、乙。「夹」行甲、乙、甲。只移动上篇的一对括号，下篇的「增夹恒连倍」会得几何？';
+    const parts=await Promise.all(['consequence','book'].map(async n=>(await asset('./art_'+n+'.txt')).text()));
+    continuation=parts.map(s=>s.trimEnd()).join('\n\n');
+  }else if(rulesMode){
     document.title='自立句法 · 文';
     document.body.classList.add('rules');
     $('rules').href='./art.html';
@@ -290,6 +353,10 @@ async function start(){
   }
   const examples=await Promise.all(files.map(async name=>
     (await asset('./art_'+name+'.txt')).text()));
+  if(readingMode){
+    lexicon=examples[files.indexOf('lexicon')].trimEnd();
+    chapters=examples.slice(0,2).map(text=>'续篇曰定次。\n'+text.slice(text.indexOf('定读「')));
+  }
   files.forEach((name,i)=>add(samples[name],examples[i]));
   wire();
   choose(drafts[0]);

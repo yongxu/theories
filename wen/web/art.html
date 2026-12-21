@@ -12,7 +12,7 @@
 <body>
 <header><nav class="wrap bar">
   <a class="brand" href="./across.html"><span>文</span>同字异用</a>
-  <div class="tools"><a id="rules" href="./art.html?example=rules" target="_blank" rel="noopener">读消迹</a><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
+  <div class="tools"><a id="readings" href="./art.html?example=reading" target="_blank" rel="noopener">句读之辨</a><a id="rules" href="./art.html?example=rules" target="_blank" rel="noopener">读消迹</a><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
 </nav></header>
 <main class="wrap">
   <noscript>需要 JavaScript 和 WebAssembly 在本机核对正文。</noscript>
@@ -41,13 +41,15 @@
       </section>
       <details id="how"><summary>写法小引　怎样自定一字？</summary>
         <p>本篇谈的「法」，能把一物变为同类的一物。可以是数到数，也可以是灯态到灯态。「恒」原样返回。两法「同功」，指任取起点，最后所得都相同。</p>
-        <p>正文逐句以「。」或「？」收尾。先立法，再给它约定写法。用甲、乙标出可替换的位置。记号只在本篇后文有效。</p>
+        <p>正文逐句以「。」或「？」收尾。先立法，再给它约定写法。用甲、乙标出可替换的位置。记号可用于本稿的后文及续篇。</p>
         <pre>凡甲为法，先甲而后甲，谓之叠。
 「再行甲」者，甲之叠也。
 「甲²」者，再行甲也。
 问曰，凡 f 为法，f² 与 f 同功乎？</pre>
         <button id="add">把这四句添在篇末</button>
-        <p>「甲、乙之继」也可写成「继(甲,乙)」。连用中缀时请加括号。后缀记号先读，起首的「先…而后…」最后合。英文中缀与字母名之间留空格。</p>
+        <p>「甲、乙之继」也可写成「继(甲,乙)」。连用中缀时请加括号，或先定读。后缀记号先读，起首的「先…而后…」最后合。英文中缀与字母名之间留空格。</p>
+        <p>「定读」只给原式加一对括号。若写 定读「甲连乙夹丙」，如「(甲连乙)夹丙」。就约定两字相遇先合「连」，换序仍然如此，先后也可传递。同一字连用可另定从哪边先合。明写的括号优先。</p>
+        <p>想试别的断法，写 问读曰，凡 f、g 皆为法，f 连 g 倒 f 连 g，各读同功乎？先定义这些记号。括号外可连写二至四个中缀记号。只变动这一层，逐一比对，问过不会替后文作决定。</p>
         <p>要立律，用「律曰某。」起句，接「凡…，若…，则…。」。前提适用于每个起点。接着写「证曰，甲，得…，得乙。」或用等号连接各步。每步至多换一处。若展开就相同，可写「证曰，展之。」</p>
         <p>「句曰」为一句话约定含义。例如 句曰「〔乙〕能消〔甲〕」，即「先甲而后乙 = 乙」。〔甲〕、〔乙〕、〔丙〕标出一至三处空位，可调换次序。下文可以问「问曰，凡 f 为法，恒能消 f 乎？」。若有两种读法，请用圆括号标明实参。</p>
         <p>「推曰」把一条已证的律，或几步相连的推导，教给后来人。例如 推曰「倍〔甲〕而以〔乙〕消之」，据两消(甲,乙)。再用时写 证曰，依「倍 f 而以 g 消之」。还要往下推，可接 ，再依「倍复(f)而以 g 消之」。每一步需要的前提必须与上一步的结论对上。</p>

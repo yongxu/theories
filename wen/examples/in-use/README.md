@@ -58,6 +58,10 @@
 
 [第一篇](../../web/art_rules.txt)写下「乙能消甲」的含义，再证两消。[第二篇](../../web/art_book.txt)用前篇的推法造出四消，再证八消。[第三篇](../../web/art_dispute.txt)把条件去掉，当作疑问重新查。可在[自立句法](http://127.0.0.1:8787/art.html?example=rules)从原稿逐篇接着写，或读[证明和断句的边界](../../crates/daoli-wen-skin/ART.zh.md#rules)。
 
+## 改一处句读，后面哪一句要改？
+
+到[句读之辨](http://127.0.0.1:8787/art.html?example=reading)，选「造复」，换边先合，再接写两消与八消。留着新读法，只改一个定义，能让旧证再用吗？[原稿与复算](../../crates/daoli-wen-skin/ART.zh.md#reading)另有一问，两端都得十二，为什么中间一读得十？
+
 ## 复之又复，所得之法还能再用吗？
 
 在[原文](http://127.0.0.1:8787/art.html?example=make)续写四句，先把增一变成进四，再把进四变成进八。[另一篇](again.wenz)借前篇的名字，证明两条路各进十六，又把「复」用到灯上。把「复」改成只做一次，哪句还成立？见[两种读法和换篇复算](../../crates/daoli-wen-skin/ART.zh.md#make)。
