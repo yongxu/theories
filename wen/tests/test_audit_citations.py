@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from mirror import choice, response
 from wen.bridges import replay_audit_citations as audit
 
 
@@ -52,6 +53,18 @@ class AuditReplay(unittest.TestCase):
         self.link = self.link.replace('#L2', '#L3')
         with self.assertRaisesRegex(ValueError, '原声明'):
             audit.replay(self.root)
+
+    def test_relocating_every_citation_can_hide_the_loss_of_a_choice(self):
+        bundle = audit.citation_choices(json.loads(audit.WIRE.read_bytes()))
+        replay = response.evaluate(bundle)['replay']
+        self.assertEqual(len(replay), 27)
+        self.assertTrue(all(r['output'] == 'reread' and r['status'] == 'correct' for r in replay))
+        result = choice.compare(bundle)
+        self.assertEqual(result['kind'], 'lost')
+        self.assertIn('l108_c77', result['lost']['rows'])
+        self.assertEqual(result['restore'], {'kind': 'try', 'sets': [['changed']]})
+        bundle['current']['visible'].append('changed')
+        self.assertEqual(choice.compare(bundle)['kind'], 'same')
 
     def test_brake_rows_use_each_lean_result_and_preserve_unknown_order_as_an_error(self):
         rows = ['000', '010', '100', '111']

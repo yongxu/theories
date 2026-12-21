@@ -56,6 +56,9 @@ python3 -B -m mirror reading --input-json wen/web/reading-doors.json
 
 # 11. Find choices shared by all cases with the same visible readings.
 python3 -B -m mirror response --input-json wen/web/response-rehearsal.json
+
+# 12. Could the next reader still make each of the old choices?
+python3 -B -m mirror response --choices --input-json wen/web/response-adapter.json
 ```
 
 ---
@@ -67,6 +70,12 @@ The [rehearsal example](../wen/web/response-rehearsal.json) uses `dao-response-v
 - `rule` gives a common action for each observed group. Replay uses the first guaranteed action in the old menu order and abstains on unseen readings.
 - `blocked` identifies a row with no action or a group with a counterexample for every action. A single row ruling out all actions suffices even when its reading is missing.
 - `pending` leaves the decision open. The check does not search all completions of missing readings. Within a group of complete readings, `lower` lists guaranteed options and `upper` lists those still possible given the filled cells.
+
+With `response --choices`, keep the same question, observer, scope, cases and actions. Match cases and actions by ID and label. Each reader can use a new rule, but must choose the same action wherever their visible readings match. The check compares **all complete assignments of actions to cases**. The ordinary `response` replay checks a single old rule. A rule can fail when a signal flips even if the reader can learn a replacement that makes every old choice. Conversely, the first choice can still work when alternatives disappear.
+
+- `lost` and `gained` each report whether a difference exists. A witness includes a complete policy and one rejected case or two cases that now look alike. `same` includes two empty sets. `mixed` keeps losses and gains separate.
+- Each blank action entry can vary independently across both tables. If this affects a direction, its `exists` is null. Missing visible readings or mismatched cases leave the comparison open.
+- On a definite loss, `restore` tries to preserve **all guaranteed old choices** by adding fully recorded columns to the current readings. `--json` includes every inclusion-minimal set when this works. Availability, cost, permission and external meaning need independent checks. [Replay 27 historical citations and try a shorter handoff](../docs/design/CONCERN-AND-REVISION.zh.md#keep-choices).
 
 The operational thermometer uses its own input format. A missing or null entry in `ok_actions_by_state` leaves that state’s list unknown. An explicit empty list rules out all options for that state. A probe can change which states matter, so the check runs again on the reported successors.
 

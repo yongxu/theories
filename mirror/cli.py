@@ -290,6 +290,9 @@ def build_parser() -> argparse.ArgumentParser:
         handoff = sub.add_parser(name, help=description)
         handoff.add_argument("--input-json", required=True, help=f"UTF-8 dao-{name}-v1 handoff file.")
         handoff.add_argument("--json", action="store_true", dest="as_json")
+        if name == "response":
+            handoff.add_argument("--choices", action="store_true",
+                                 help="Compare all feasible ways to choose on the same cases and actions.")
 
     # prw-phi (PRW-Phi lightweight adjudication harness for delta-phi-min)
     p_prw = sub.add_parser(
@@ -972,11 +975,17 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
 def _cmd_handoff(args: argparse.Namespace) -> int:
     module = reading if args.command == "reading" else response
     bundle = module.load_bundle(args.input_json)
-    result = module.evaluate(bundle)
+    if args.command == "response" and args.choices:
+        from . import choice
+        result = choice.compare(bundle)
+        report = choice.format_report
+    else:
+        result = module.evaluate(bundle)
+        report = module.format_report
     if args.as_json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(module.format_report(bundle, result))
+        print(report(bundle, result))
     return 0
 
 

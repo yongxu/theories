@@ -147,10 +147,33 @@ def brake_claim(readings):
                             current=dict(**table, rows=rows)))
 
 
+def citation_choices(data):
+    """Counterfactual handoff. Both sides must locate the citation in the new file.
+
+    Compare header text only. Neither choice licenses reuse of a theorem.
+    """
+    rows = []
+    for item in data['items']:
+        old, new = item['before'], item['after']
+        changed = old['header'] != new['header']
+        rows.append(dict(id=f"l{item['line']}_c{item['column']}", label=item['label'],
+                         values=dict(moved=old['line'] != new['line'], changed=changed),
+                         ok=dict(reread=True, copy=not changed)))
+    table = dict(question='核对新位置时，声明头文字能直接照录旧版吗？', observer='摘录者',
+                 scope=f"{data['before']} → {data['after']}。只凭前人核实过的差异选查法。"
+                       '都要核对新位置。只比较提取后的声明头文字，不推断语义或总成本。',
+                 columns=[dict(id='moved', label='起始行变了'), dict(id='changed', label='声明头文字变了')],
+                 actions=[dict(id='reread', label='重新读取新版'), dict(id='copy', label='照录旧声明头')],
+                 rows=rows)
+    return dict(schema='dao-response-v1', before=dict(**table, visible=['moved', 'changed']),
+                current=dict(**table, visible=['moved']))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--emit', action='store_true', help='输出固定版本的对照材料')
+    group.add_argument('--emit-choices', action='store_true', help='以两版引文试算只传行号变化会失去哪些选法')
     group.add_argument('--live', action='store_true', help='另查工作树原件与所载版本是否还相符')
     group.add_argument('--lean', action='store_true', help='另用现行 Lean 类型重建旧版敞镜定理')
     group.add_argument('--emit-brake', action='store_true', help='从现行 Lean 复算 Q10 并输出单句材料')
@@ -167,6 +190,9 @@ def main():
         if WIRE.read_bytes() != wire.encode('utf-8'):
             print('原件与所载材料有出入，请复查，暂不沿用。', file=sys.stderr)
             return 1
+        if args.emit_choices:
+            print(json.dumps(citation_choices(data), ensure_ascii=False, indent=2))
+            return 0
         if args.lean or args.emit_brake:
             with redirect_stdout(sys.stderr):
                 brake = replay_mirror(data)
