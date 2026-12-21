@@ -1,5 +1,7 @@
 # `wen-mirror-pilot-v2` — Zero-Confound 8-Item Blind Theorem-Claim Review Pilot
 
+> **Maintenance Freeze & 14-Day Decision Clock (`2026-12-22 → 2027-01-05`):** Maintenance on this kit is **frozen** as of `2026-12-22` (no further refreshes, spec churn, or AI-persona fills). By `2027-01-05`, either Ren runs `1–3` real human sittings (one form per human) OR archive this kit to `history/retired-protocols/` and demote `daoli-wen-skin` to `non-evidential` for `L10`.
+
 > **Study Classification:** `INTERNAL_AUTHOR_PILOT_NOT_BLIND_EXTERNAL`  
 > Supersedes `wen-mirror-pilot-v1` (left **100% untouched** to preserve SHA-256 digests and prior citations) with zero receipt mismatches, zero `*.injEq` confounding, zero `SINGLE_KERNEL_ONLY` confounding, strict bilingual claim parity, symmetric 1–2 line neutral definition cards on **both** arms, and an explicit Form A / Form B crossover design for bridged items. It is **not** a clinically blinded external human study.
 

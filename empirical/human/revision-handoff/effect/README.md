@@ -1,24 +1,4 @@
-# 乙已经发出撤回，清单还会列他的名字吗？
+# `revision-handoff/effect` (Retired)
 
-**现有网页上，两个副本不能互相撤票。** [打开文件](../../../../wen/web/revision.mjs)会把来件作为历史，开始独立的一轮。即使把撤回后的副本送回去，也没有把这张票并入原轮的入口。
-
-**假如加上投递入口，乙也可能仍列名。** 沿用[取件末稿与两席门槛](../../../../docs/design/CONCERN-AND-REVISION.zh.md#review)。[对照脚本](effect.test.mjs)用发端副本给乙的表态编号，自行将已到的事件并入原轮，交给[原计票规则](../../../../wen/web/revision_consent.mjs)。用[原会话](../../../../wen/web/revision_session.mjs)的 `change` 尝试生成一次，再用 `handoff` 和 `receive` 重读核对。甲乙刚够两席时，乙沉默、撤回在途、撤回丢失这三次，立即生成的交接文件逐字相同，都列甲乙。
-
-唯一改动是尝试生成前让出一次执行机会（`await Promise.resolve()`）。下表的一拍指投递回调让出一次，零拍表示已收到。格中列的是清单上的席位。
-
-| 乙第 1 号同意后发生的事 | 立即尝试 | 等一拍再试 |
-|---|---|---|
-| 沉默，或第 2 号撤回丢失 | 甲乙 | 甲乙 |
-| 撤回零拍 | 未生成 | 未生成 |
-| 撤回一拍 | 甲乙 | 未生成 |
-| 撤回两拍 | 甲乙 | 甲乙 |
-| 撤回一拍，丙也已同意 | 甲乙丙 | 甲丙 |
-| 撤回零拍，第 3 号重新同意一拍 | 未生成 | 甲乙 |
-
-撤回赶在生成前被采纳，乙才从名单上消失。甲丙足票时照样生成。重投先到，旧撤回后到，仍计第 3 号。尝试失败后还能续收，生成后再送则被拒绝，不能追改这次清单。
-
-**等多久才够？** 假定要求既按时列出所有仍同意者，又尊重截止前发出的撤回。若送达没有上界，在任何有限截止时刻，都可能有一张撤回还在途。此时收端记录和乙始终沉默完全一样，前者应去名，后者应保留。单靠收端记录无法同时保证两项要求。约定以收到为准会改变乙的权利。若以发出为准，就要另找能确认截至何时已收齐的根据，或允许未决。
-
-另排一个只在原定时刻取一次清单的回调。乙沉默时，两份最终文件逐字相同，等一拍却让这个回调当时取空。它只取 `list`。即使 `list` 为空，接手者仍能打开记录独立复查。清单去名也不会抹去历史中的旧票。没有测量人的等候负担。
-
-在仓库根运行 `node --no-maglev --test empirical/human/revision-handoff/effect/effect.test.mjs`。这里信任同稿、席位和发出序号。延迟、丢失和取件时机由脚本指定，一拍仅覆盖排在续行前的微任务。没有网络时限保证，未启动[真人交接观察](../README.md)。
+Archived intact (`2026-12-22`) at [`history/retired-protocols/revision-handoff/effect/`](../../../../history/retired-protocols/revision-handoff/effect/README.md).
+Kept as a link-preserving tombstone for `docs/design/CONCERN-AND-REVISION.zh.md`; do not add new files here.

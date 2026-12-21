@@ -77,14 +77,14 @@
 | :--- | :--- | :--- |
 | **`direction-review/`** *(墓碑)* | [`direction-review/README.md`](direction-review/README.md) | 指向冻结归档 [`history/explorations/direction-review-20261216/README.md`](../../history/explorations/direction-review-20261216/README.md) |
 | **`wen-unification/`** | [`ONE-WEN.zh.md`](wen-unification/ONE-WEN.zh.md) · [`ROUTE.zh.md`](wen-unification/ROUTE.zh.md) · [`KERNEL-0.zh.md`](wen-unification/KERNEL-0.zh.md) · [`KERNEL-0-PLAN.zh.md`](wen-unification/KERNEL-0-PLAN.zh.md) | `KERNEL-0` 新核推进已暂停；现行《文》桥与保真账本见 [`wen/bridges/README.md`](../../wen/bridges/README.md) |
-| **`wen4-master-plan/`** | [`WEN4-MASTER-PLAN.zh.md`](wen4-master-plan/WEN4-MASTER-PLAN.zh.md) | 早期《文4》总纲与架构设计（8 篇；`(C)` 栈已归档至 `wen/history/wen4-archive/`） |
-| **`dao-ontology-100/`** | [`04-whole-system-map-and-paradigm-purification.md`](dao-ontology-100/04-whole-system-map-and-paradigm-purification.md) · [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) | v1.0 道之本理分卷稿与审计（7 篇） |
-| **`deep-comb-probe/`** | [`DEEP-COMB-SYNTHESIS.zh.md`](deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) | 深层因果梳与光学坍缩探索（5 篇） |
-| **`wen-bootstrapping-seed-design/`** | [`DESIGN.zh.md`](wen-bootstrapping-seed-design/DESIGN.zh.md) | 活文自举种机早期设计（5 篇） |
-| **`wenli-4-plus-k-study/`** | [`REPORT.zh.md`](wenli-4-plus-k-study/REPORT.zh.md) | 文理 4+k 字符集与完备性研究（4 篇） |
+| **`wen4-master-plan/`** *(已归档)* | [`history/design-archive/wen4-master-plan/`](../../history/design-archive/wen4-master-plan/WEN4-MASTER-PLAN.zh.md) | 早期《文4》总纲与架构设计（8 篇，已归档至 `history/design-archive/`；`(C)` 栈另见 `wen/history/wen4-archive/`） |
+| **`dao-ontology-100/`** *(已归档)* | [`history/design-archive/dao-ontology-100/`](../../history/design-archive/dao-ontology-100/04-whole-system-map-and-paradigm-purification.md) · [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) | v1.0 道之本理分卷稿与审计（7 篇，已归档至 `history/design-archive/`） |
+| **`deep-comb-probe/`** *(已归档)* | [`history/design-archive/deep-comb-probe/`](../../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) | 深层因果梳与光学坍缩探索（5 篇，已归档至 `history/design-archive/`） |
+| **`wen-bootstrapping-seed-design/`** *(已归档)* | [`history/design-archive/wen-bootstrapping-seed-design/`](../../history/design-archive/wen-bootstrapping-seed-design/DESIGN.zh.md) | 活文自举种机早期设计（5 篇，已归档至 `history/design-archive/`） |
+| **`wenli-4-plus-k-study/`** *(已归档)* | [`history/design-archive/wenli-4-plus-k-study/`](../../history/design-archive/wenli-4-plus-k-study/REPORT.zh.md) | 文理 4+k 字符集与完备性研究（4 篇，已归档至 `history/design-archive/`） |
 | **`operator-fiber-full-picture/`** | [`FULL-PICTURE.zh.md`](operator-fiber-full-picture/FULL-PICTURE.zh.md) | 算子纤维全景图与和声实践笔记（6 篇） |
-| **`wenli-ultimate-form/`** | [`ULTIMATE-FORM.zh.md`](wenli-ultimate-form/ULTIMATE-FORM.zh.md) | 文理终极形态早期推演笔记 |
-| **`radical-operator-compendium/`** | [`RADICAL-OPERATOR-SYSTEM.zh.md`](radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md) | 214 部首算子映射字典（另见 [`kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json)） |
+| **`wenli-ultimate-form/`** *(已归档)* | [`history/design-archive/wenli-ultimate-form/`](../../history/design-archive/wenli-ultimate-form/ULTIMATE-FORM.zh.md) | 文理终极形态早期推演笔记（1 篇，已归档至 `history/design-archive/`） |
+| **`radical-operator-compendium/`** *(已归档)* | [`history/design-archive/radical-operator-compendium/`](../../history/design-archive/radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md) | 214 部首算子映射字典（2 篇，已归档至 `history/design-archive/`；现役规格见 [`kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json)） |
 
 ---
 

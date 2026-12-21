@@ -94,3 +94,18 @@ Frozen modules and historical `v0` CLI contracts are intentionally **not** tampe
 | `empirical/llm/real-llm-gpu-battery` | `6/6` `code_sha256` + `spec_payload_sha256` + post-cutover `ex1_freeze_spec_sha256` `MATCH` | `OK` (`Ran 4 tests`) | Repaired post-cutover `REPO_ROOT`, `EX1` freeze path & `ARCHIVE-SUMMARY.md` lookup (`test_gpu_battery_archive.py`); `4/4` live pass, `0` skipped |
 | `empirical/synthetic/ex8-paraphrase-canonical-lab` | `4/4` `MATCH` | `OK` (`Ran 10 tests, skipped=3`) | Live freeze, tamper, exact-`Fraction`, bilingual ZH, XOR parity, open locus, `15/120` dev/heldout & saved artifact checks pass; frozen pre-cutover `scenarios.EX8_REPORT_PATH` & archived `.lean` tests skipped |
 | `empirical/mirror/open-mirror-interactive-falsification` | `0` frozen `.py` (`FREEZE-SPEC.json` & `v2/FREEZE-SPEC.json` untouched) | `OK` (`Ran 9 tests`) | Aligned `E02` (`[]` vs `['unvoiced_party']`) & `E04` (`aim_continuity.amnesiac_fork=False != True` while `mirror/` now emits `OPEN_LOCUS`/`AMNESIAC_FORK`) mismatch details in `test_interactive_falsification.py` & `v2/test_v2.py`; `E01..E04` remain strictly `DEFEATED`, `9/9` live pass |
+
+---
+
+## Reconciliation Note (`2026-12-22` — Wave 0 Dead Protocol Retirement & `pilot-v2` Freeze)
+
+- **Retired to [`history/retired-protocols/`](../history/retired-protocols/README.md) (`4` unrun `0`-session human kits, `24` files moved intact with link-preserving tombstones):**
+  1. `empirical/human/wen-mirror-pilot-v1/` (superseded by `wen-mirror-pilot-v2/`; `wen-mirror-pilot-v1-ai-persona-fills/` kept untouched).
+  2. `empirical/human/human-validation-workbench/` (`HVW1`, `awaiting_human_run`; `workbench.py` keeps a 4-line docstring tombstone for `docs/REVIEW-2026-12-11.md:39`).
+  3. `empirical/human/reading-handoff/` (`0` real human runs).
+  4. `empirical/human/revision-handoff/` (`0` real human runs; `README.md` and `effect/README.md` tombstones retained).
+- **Deferred in place (active callers / tests / `FREEZE-SPEC.json` locks — do not break live imports):**
+  1. `empirical/mirror/real-repo-incidents-v1/{HUMAN-WORKFLOW-PROTOCOL.md,mir_hw1_harness.py,mir_hw1_q5_bearer_gate.py,test_mir_hw1_*.py}` (`q5-bearer-return-v1/run_q5_bearer_return.py:844`, `FREEZE-SPEC.json:34`, `test_real_incidents.py:263`, `test_mir_hw1_harness.py:672`).
+  2. `docs/design/nature-of-wen/{prw_phi_intake/,prw_phi_ledger.jsonl}` (`mirror/prw_phi.py:32`, `mirror/{cli,mcp_server,web_ui}.py`, `mirror/tests/test_prw_phi*.py`, `wen/bridges/replay_review.py:18`, `docs/LOOP.md`).
+  3. `empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl` (SHA-pinned `0 B` in `FREEZE-SPEC.json`; asserted present & `0 B` by `test_q14_q15_suite.py` and `test_score_live_runs.py`).
+- **Frozen on 14-day Ren decision clock (`2026-12-22 → 2027-01-05`):** [`empirical/human/wen-mirror-pilot-v2/README.md`](human/wen-mirror-pilot-v2/README.md) maintenance frozen — run 1–3 real human sittings or archive the kit & demote `daoli-wen-skin` to `non-evidential` for `L10`.

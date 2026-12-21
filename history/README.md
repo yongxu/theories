@@ -90,6 +90,13 @@ Retired `formal/Dao/` wrappers and stitched conjunction bundles (`RET-01` `Dao.C
 
 For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,355` `refs/salvage/*` snapshots, **651** unique, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 
+### Wave 0 Archived Design Dossiers & Retired Protocols (`2026-12-22`)
+
+Kept outside `history/pieces/` and `history/explorations/` (so pinned manifests and `INVENTORY.json` stay untouched) and covered by [`history/.ignore`](.ignore):
+
+- [**Archived `(C)` Design Dossiers (`design-archive/README.md`)**](design-archive/README.md) — `7` superseded `docs/design/` subdirs (`32` files moved intact: `wen4-master-plan`, `dao-ontology-100`, `deep-comb-probe`, `wen-bootstrapping-seed-design`, `wenli-4-plus-k-study`, `wenli-ultimate-form`, `radical-operator-compendium`).
+- [**Retired 0-Run / 0-Byte Protocol Kits (`retired-protocols/README.md`)**](retired-protocols/README.md) — `4` retired `empirical/human/` kits (`24` files moved intact: `wen-mirror-pilot-v1`, `human-validation-workbench`, `reading-handoff`, `revision-handoff`); active-caller targets (`mir_hw1_*`, `prw_phi_*`, `q14-q15` `live_runs_ledger.jsonl`) remain in place and are explicitly listed there.
+
 ---
 
 ## 3. Strict Non-Dependency & Anti-Borrowed-Prestige Rules
