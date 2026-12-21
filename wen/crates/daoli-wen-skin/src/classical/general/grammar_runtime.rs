@@ -290,11 +290,11 @@ impl GradableVerdict {
         }
     }
 
-    /// Projection onto `SituationOperator.TriVerdict` (`allow`/`refute`/`openLocus`).
+    /// Projection onto `Dao.Core.Kernel.Openness.TriVerdict` (`allow`/`reject`/`openLocus`).
     pub const fn to_tri_verdict(self) -> &'static str {
         match self {
             Self::Ding => "allow",
-            Self::Bei => "refute",
+            Self::Bei => "reject",
             Self::Que | Self::Wei => "openLocus",
         }
     }
@@ -1162,6 +1162,8 @@ impl GradableDriftTracker {
 /// Rational witness values are rank-compressed into a minimal finite order
 /// (`数零`/`数继 数零` or 2-point `标点`) so arbitrarily large or negative
 /// `ExactRat` coordinates always compile cleanly under `MAX_PARSE_DEPTH`.
+/// For `MonotoneContradiction`, assumes `x_verdict.monotone_rank() > y_verdict.monotone_rank()`
+/// (guaranteed by [`GradableDriftTracker::analyze`]).
 pub fn emit_drift_witness_gwen(finding: &DriftFinding) -> Option<String> {
     let header = "\
 // 由 daoli_wen_skin::classical::general::grammar_runtime 自动生成（纯「理」壁，零公设，双语同核）。

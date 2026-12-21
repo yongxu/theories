@@ -203,6 +203,10 @@ fn gradable_drift_tracker_and_emitted_gwen_witnesses() {
     let inv_rep = inv.analyze(None);
     assert_eq!(inv_rep.status, DriftStatus::BandInversion);
     assert_eq!(inv_rep.verdict, GradableVerdict::Bei);
+    assert_eq!(inv_rep.verdict.to_tri_verdict(), "reject");
+    assert_eq!(GradableVerdict::Ding.to_tri_verdict(), "allow");
+    assert_eq!(GradableVerdict::Que.to_tri_verdict(), "openLocus");
+    assert_eq!(GradableVerdict::Wei.to_tri_verdict(), "openLocus");
     assert_pure_li_dual_edition_gwen(inv_rep.witness_gwen.as_deref().unwrap(), "BandInversion");
 
     // 3. MonotoneContradiction (`x <= y` yet `Ding -> Bei`) + pure-理 dual-edition .gwen witness
