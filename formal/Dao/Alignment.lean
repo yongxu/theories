@@ -28,6 +28,7 @@ import Dao.Alignment.Theory.DialogueTime
 import Dao.Alignment.Theory.StandpointReports
 import Dao.Alignment.Theory.SilentAudit
 import Dao.Alignment.Theory.ChangingEnds
+import Dao.Alignment.Theory.SelfRevision
 import Dao.Alignment.Theory.OpenDuties
 import Dao.Alignment.Theory.Retry
 import Dao.Alignment.Theory.ScopeOfService
