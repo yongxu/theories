@@ -222,6 +222,116 @@ theorem fromLog (hf : Rising p f) (menu : List X) (hx : x ∈ menu) (old : X →
   rw [he]
   exact (settledIffRevised hf qs x).mp (h x hx) old
 
+/-- Even inconsistent records admit a simpler implementation of the
+skip test. Check only whether any recorded answer covers this case. -/
+theorem skipIff (p : Preorder X) [DecidableRel p.le] (log : List (X × Bool)) (x : X) :
+    replay p log (fun _ => false) x = replay p log (fun _ => true) x ↔
+    ∃ t, t ∈ log ∧ Scope p t.1 t.2 x := by
+  induction log with
+  | nil =>
+    constructor
+    · intro h; exact False.elim (Bool.noConfusion h)
+    · rintro ⟨_, h, _⟩; cases h
+  | cons a as ih =>
+    obtain ⟨q,b⟩ := a
+    change (if Scope p q b x then b else _) = (if Scope p q b x then b else _) ↔ _
+    by_cases hs : Scope p q b x
+    · rw [if_pos hs, if_pos hs]
+      exact ⟨fun _ => ⟨_, .head _, hs⟩, fun _ => rfl⟩
+    · rw [if_neg hs, if_neg hs]
+      constructor
+      · intro he
+        obtain ⟨z,hz,hu⟩ := ih.mp he
+        exact ⟨z, .tail _ hz, hu⟩
+      · rintro ⟨z,hz,hu⟩
+        cases hz with
+        | head => exact False.elim (hs hu)
+        | tail _ ht => exact ih.mpr ⟨z,ht,hu⟩
+
+omit [DecidableRel p.le] in
+private theorem sameAnswers (h : Fits f qs g) : answers g qs = answers f qs := by
+  induction qs with
+  | nil => rfl
+  | cons a as ih =>
+    change (a,g a) :: answers g as = (a,f a) :: answers f as
+    rw [h a (.head _), ih (fun z hz => h z (.tail a hz))]
+
+/-- No assumption on the actual replies. For every finite menu there is
+a rising rule giving exactly the same log. Even which questions get asked
+is reproduced. The witness may depend on the menu and its order. -/
+theorem alwaysFits (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu : List X) :
+    ∃ g qs, Rising p g ∧ inquire p f menu = answers g qs ∧ Fits g qs f ∧
+      ∀ h, Fits g qs h → inquire p h menu = answers g qs := by
+  induction menu with
+  | nil => exact ⟨fun _ => false, [], fun _ e => e, rfl, (fun _ h => nomatch h), fun _ _ => rfl⟩
+  | cons a as ih =>
+    obtain ⟨g, qs, hg, he, hfit, repeatLog⟩ := ih
+    by_cases hs : revise p g qs (fun _ => false) a = revise p g qs (fun _ => true) a
+    · refine ⟨g, qs, hg, ?_, hfit, ?_⟩
+      · rw [inquire, he]; exact if_pos hs
+      · intro h hh
+        rw [inquire, repeatLog h hh]
+        exact if_pos hs
+    · let k := revise p g qs (fun _ => f a)
+      have hk : Fits g qs k := fitsRevised hg qs _
+      have ha : k a = f a := by
+        cases coverageOrRetention p g qs a with
+        | inl hc => exact False.elim (hs ((replayIff hg qs a).mpr (settledOfCovered hg hc)))
+        | inr hu => exact hu _
+      have eq : answers k (a :: qs) = (a, f a) :: answers g qs := by
+        change (a, k a) :: answers k qs = _
+        rw [ha, sameAnswers hk]
+      refine ⟨k, a :: qs, reviseRising g qs (g := fun _ => f a) (fun _ e => e), ?_, ?_, ?_⟩
+      · rw [eq, inquire, he]; exact if_neg hs
+      · intro z hz
+        cases hz with
+        | head => exact ha.symm
+        | tail _ ht => exact (hfit z ht).trans (hk z ht).symm
+      · intro h hh
+        have keep : Fits g qs h := fun z hz => (hh z (.tail a hz)).trans (hk z hz)
+        have fresh : h a = f a := (hh a (.head qs)).trans ha
+        rw [eq, inquire, repeatLog h keep]
+        exact (if_neg hs).trans (congrArg (fun b => (a,b) :: answers g qs) fresh)
+
+theorem indistinguishable (p : Preorder X) [DecidableRel p.le] (f : X → Bool) (menu : List X) :
+    ∃ g, Rising p g ∧ inquire p g menu = inquire p f menu := by
+  obtain ⟨g, _, hg, he, _, same⟩ := alwaysFits p f menu
+  exact ⟨g, hg, (same g (fun _ _ => rfl)).trans he.symm⟩
+
+omit [DecidableRel p.le] in
+private theorem recorded (g : X → Bool) (h : x ∈ qs) : (x, g x) ∈ answers g qs := by
+  induction h with
+  | head => exact .head _
+  | tail _ _ ih => exact .tail _ ih
+
+/-- Any single unasked case in the menu could be the sole exception.
+An audit omitting it cannot guarantee detection against arbitrary rules. -/
+theorem skippedException [DecidableEq X] (hf : Rising p f) (menu : List X)
+    (hx : x ∈ menu) (skip : ∀ b, (x, b) ∉ inquire p f menu) :
+    ∃ bad, (∀ y, y ≠ x → bad y = f y) ∧ bad x ≠ f x ∧
+      inquire p bad menu = inquire p f menu ∧ ¬ Rising p bad := by
+  let bad := fun y => if y = x then !(f x) else f y
+  have off (y : X) (hy : y ≠ x) : bad y = f y := if_neg hy
+  have atX : bad x ≠ f x := by
+    unfold bad
+    rw [if_pos rfl]
+    cases f x <;> decide
+  obtain ⟨g, qs, _, he, hfit, same⟩ := alwaysFits p f menu
+  have hbad : Fits g qs bad := by
+    intro y hy
+    have hne : y ≠ x := by
+      intro e
+      subst y
+      apply skip (g x)
+      rw [he]
+      exact recorded g hy
+    exact (off y hne).trans (hfit y hy)
+  have eq := (same bad hbad).trans he.symm
+  refine ⟨bad, off, atX, eq, fun hb => atX ?_⟩
+  have h := fromLog hb menu hx (fun _ => false)
+  rw [eq] at h
+  exact h.symm.trans (fromLog hf menu hx _)
+
 /-- An answer changes precisely where the trials settle it against
 the initial disposition. -/
 theorem changedIff (hf : Rising p f) (qs : List X) (old : X → Bool) (x : X) :
