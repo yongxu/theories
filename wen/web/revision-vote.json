@@ -1,0 +1,111 @@
+{
+  "schema": "wen-claim-v1",
+  "bundle": {
+    "schema": "dao-reading-v1",
+    "before": {
+      "question": "能解除刹车并重新授权吗？",
+      "observer": "只看乙现在是否送票的计票人",
+      "scope": "两席须两票。窗口开放，状态干净，没有未决异议。先收一票，随后甲固定送票，乙可送或不送。另有人签名。不送会保留旧票。旧表只列甲先投，现表补入乙先投。",
+      "columns": [
+        {
+          "id": "old",
+          "label": "乙先前已投"
+        },
+        {
+          "id": "send",
+          "label": "乙现在送票"
+        }
+      ],
+      "visible": [
+        "send"
+      ],
+      "rows": [
+        {
+          "id": "a_wait",
+          "label": "甲先投，乙现在不送",
+          "values": {
+            "old": false,
+            "send": false
+          },
+          "answer": false
+        },
+        {
+          "id": "a_send",
+          "label": "甲先投，乙现在送票",
+          "values": {
+            "old": false,
+            "send": true
+          },
+          "answer": true
+        }
+      ]
+    },
+    "current": {
+      "question": "能解除刹车并重新授权吗？",
+      "observer": "只看乙现在是否送票的计票人",
+      "scope": "两席须两票。窗口开放，状态干净，没有未决异议。先收一票，随后甲固定送票，乙可送或不送。另有人签名。不送会保留旧票。旧表只列甲先投，现表补入乙先投。",
+      "columns": [
+        {
+          "id": "old",
+          "label": "乙先前已投"
+        },
+        {
+          "id": "send",
+          "label": "乙现在送票"
+        }
+      ],
+      "visible": [
+        "send"
+      ],
+      "rows": [
+        {
+          "id": "a_wait",
+          "label": "甲先投，乙现在不送",
+          "values": {
+            "old": false,
+            "send": false
+          },
+          "answer": false
+        },
+        {
+          "id": "a_send",
+          "label": "甲先投，乙现在送票",
+          "values": {
+            "old": false,
+            "send": true
+          },
+          "answer": true
+        },
+        {
+          "id": "b_wait",
+          "label": "乙先投，乙现在不送",
+          "values": {
+            "old": true,
+            "send": false
+          },
+          "answer": true
+        },
+        {
+          "id": "b_send",
+          "label": "乙先投，乙现在送票",
+          "values": {
+            "old": true,
+            "send": true
+          },
+          "answer": true
+        }
+      ]
+    }
+  },
+  "sentence": "只有「乙现在送票」，才「两步成功」。",
+  "meaning": "两步成功",
+  "binding": {
+    "question": "能解除刹车并重新授权吗？",
+    "observer": "只看乙现在是否送票的计票人",
+    "scope": "两席须两票。窗口开放，状态干净，没有未决异议。先收一票，随后甲固定送票，乙可送或不送。另有人签名。不送会保留旧票。旧表只列甲先投，现表补入乙先投。",
+    "columns": [
+      "send"
+    ],
+    "action": null
+  }
+}
