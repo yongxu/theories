@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>同一个字，换个地方用 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./across.css">
+  <script type="module" src="./across_page.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap bar">
+  <a class="brand" href="./letters.html"><span>文</span>用字写字</a>
+  <div class="tools"><a href="#whole">查所有写法</a><a href="#method">用法造法</a><a href="#next">接续</a></div>
+</nav></header>
+<main class="wrap">
+  <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+  <div class="eyebrow">同一个字，换个地方用</div>
+  <h1>写法能带走，道理也能吗？</h1>
+  <p class="lead">原例在四格预约表里，连写四个东和只填一个东，读首末都一样。把它们交给节拍器，换成三拍、四拍各走一遍。</p>
+  <div class="bar intake">
+    <div class="tools"><span id="scope"></span><button class="link" id="read">看原稿</button></div>
+    <div class="tools"><button id="open">接一份 .wenz</button><input type="file" id="file" accept=".wenz" hidden>
+      <button id="reset" class="link">原例</button><button id="undo" class="link">退回</button></div>
+  </div>
+  <div id="original" hidden><pre id="text"></pre>
+    <small>在「用字写字」可以编辑原稿，写好后把原生正文带回来。换用时保留原笔画和左右两式。</small>
+  </div>
+  <p id="msg" role="status"></p>
+  <div class="tools" id="worlds" role="group" aria-label="选择新用途"></div>
+  <p id="rule"></p>
+  <section class="experiment">
+    <div class="bar controls">
+      <label>哪一问 <select id="which"></select></label>
+      <label>从哪里开始 <select id="start"></select></label>
+    </div>
+    <h2 id="title"></h2>
+    <div id="pair"></div>
+    <p id="sound" role="status"></p>
+    <p id="judgment" aria-live="polite"></p>
+    <button id="counter" class="link">换到能分开的起点</button>
+    <details><summary>逐个起点核对</summary><div class="scroll" id="rows" tabindex="0"></div></details>
+    <details id="mapping"><summary>每一笔怎样译？动手改一次</summary>
+      <p>每行从左往右做，最多四步。删到空行表示明确译成“不动”。改译法会改变题意，不能据此替原来的译法作证。</p>
+      <div id="map"></div>
+      <button id="restore">恢复这一处的默认译法</button>
+      <div id="matrix" class="scroll" tabindex="0"></div>
+    </details>
+  </section>
+  <section id="whole">
+    <div class="eyebrow">从手头几问推到未写的句子</div>
+    <h2 id="count"></h2>
+    <div id="all"></div>
+    <div id="answers"></div>
+    <div id="reason"></div>
+    <div class="tools"><button class="primary" id="write">把新反例写回原稿，再问一次</button><span id="why"></span></div>
+    <details><summary>有限张表，怎么查任意长的写法？</summary>
+      <p>从“不动”开始，逐步在末尾加一笔。记下从所有原起点各自走到哪里，这一整列结果叫作这串动作的作用。作用相同的两串再同加一笔，作用仍相同。</p>
+      <p>每见一种旧作用，先记下译后在所有新起点的结果。再见这种旧作用，若新结果有一处不同，就拿两条路做反例。若所有作用都看过，再加任何一笔也不会产生新作用，就已涵盖所有有限的旧动作串。</p>
+      <p>另有一种借证明的办法。先试着给每个旧词态找到对应的新状态。如果每一步做完都还对应，原稿中对所有旧词态的证明便能沿这条对应传下去。要传到全部新起点，每一个都得有来源。没有这样的对应，某一条结论仍可能在新处另证。</p>
+    </details>
+  </section>
+  <section id="method">
+    <div class="eyebrow">再放开一层</div>
+    <h2>把一种造字的方法，交给另一种方法</h2>
+    <p>如果展开以后只剩空位，就可以暂时忘掉预约表。把“叠”用于加一，会加两次。再把“叠”本身当作一步，用它把加一变成加二，再把加二变成加四。</p>
+    <label for="formula" class="caption">试写一个新方法，把它也放回原稿</label>
+    <div class="tools formula">
+      <input id="formula" maxlength="500" value="三叠（甲）＝叠（甲），甲。" spellcheck="false">
+      <button id="add" class="primary">添入这个字</button>
+    </div>
+    <p id="result" role="status"></p>
+    <div id="methods"></div>
+    <small>每个字都可在原生稿里另行调用。这里最多展示十二个数例，外层最多重复八次，示范数到三十二为止。</small>
+    <details><summary>哪些字还需要原来的动作？</summary><div id="fixed"></div></details>
+    <div id="slots"></div>
+    <button id="beyond">试试旧律全能带走，换填新动作却失效</button>
+  </section>
+  <section id="next">
+    <div class="eyebrow">交给下一人</div>
+    <h2>让下一人换一种译法再试</h2>
+    <p>换用稿保留原字、动作用法、原生证明和具体反例。用本页「接一份 .wenz」重开。下载原稿可以回到<a href="./letters.html">用字写字</a>继续造字。</p>
+    <div class="tools"><button id="save" class="primary">换用稿 .wenz</button><button id="base">原稿 .wenz</button><button id="note">带走这次判断 .txt</button></div>
+    <small>只读本页和「用字写字」的规范原生正文。网页检查有限作用并重写文件，原生证明要另交给《文》核。使用自定译法时，请说明为什么这样译。</small>
+    <details><summary>看原生《文》怎样换用这篇稿</summary><pre id="source"></pre></details>
+  </section>
+  <footer>只在本机操作。换例子前请另存需要的稿件。这里的节拍、卡片和灯都是给定规则下的例子。</footer>
+</main>
+</body>
+</html>
