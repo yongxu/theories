@@ -20,6 +20,9 @@ import Dao.Alignment.Theory.OneShotInquiry
 import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
+import Dao.Alignment.Theory.HiddenWiring
+import Dao.Alignment.Theory.SharedSwitch
+import Dao.Alignment.Theory.AnonymousFeedback
 import Dao.Alignment.Theory.UnaskedResponse
 import Dao.Alignment.Theory.Perspective
 import Dao.Alignment.Theory.Dialogue
@@ -71,6 +74,7 @@ import Dao.Alignment.Evidence.RealHarmSplitBridge
 import Dao.Alignment.Quantitative.CoGovernance
 import Dao.Alignment.Quantitative.ReflectiveAgency
 import Dao.Alignment.Quantitative.ProjectedReport
+import Dao.Alignment.Quantitative.ContactHistory
 
 -- Sole One-Way Mechanistic Bridge (`Mathlib` 3-axiom; imports `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
