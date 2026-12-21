@@ -1,0 +1,416 @@
+篇 DAO-CANON-01-KERNEL-LAWS 「一谱·核之律（观盲、闭核、展隙与续接）」 「DaoCanon01KernelLaws」。
+
+// 通用逻辑记号与优先级（零领域硬编码，零公设，纯「理」壁）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ∨。
+定读 ∨ 右结合。
+定读 ∨ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// 通用辅助：内核可计算 `数判同` 证不同自然数不等（零公设）
+律曰 核判异则不等|ck_nat_ne_of_beq_false (m : 数) (n : 数) (h : 数判同 m n = 假然) :
+  ¬ (m = n)
+  证 :=
+    λ (heq : m = n) =>
+      真异假
+        ((@ 同传 1) 然否 真然 (数判同 m n) 假然
+          ((@ 同对 1) 然否 (数判同 m n) 真然 (同则判真 m n heq))
+          h)。
+
+// ============================================================
+// 一、模态框、闭合性与不可分辨总线（Observation）
+// ============================================================
+
+定义 核框|CkBox 设阶 u
+  (S : Type u) (R : S → S → 理境) (P : S → 理境) (x : S) : 理境 :=
+  ∀ (y : S), R x y → P y。
+
+定义 核闭|CkClosed 设阶 u
+  (S : Type u) (R : S → S → 理境) (P : S → 理境) : 理境 :=
+  ∀ (x : S), P x → (@ 核框 u) S R P x。
+
+定义 核纤维裂|CkFiberSplit 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境) : 理境 :=
+  ∃ (x : S1) (y : S1), (proj x = proj y) ∧ (P x ∧ (¬ (P y)))。
+
+// 1. 闭蕴破证（对应 Dao.Core.Kernel.Observation.agreeRefutesClosedCert）
+//    若两态在 Agree 下不可分辨，且真值对 PropU 相反，则任一 Agree-闭合证书：
+//    (1) 若可靠，必拒真态 u1；(2) 若完备，必收假态 u2；(3) 绝不可能既完备又可靠。
+律曰 闭蕴破证|ck_agree_refutes_closed_cert 设阶 u
+  (U : Type u) (Agree : U → U → 理境) (PropU : U → 理境)
+  (u1 : U) (u2 : U)
+  (hAgree : Agree u1 u2) (hYes : PropU u1) (hNo : ¬ (PropU u2))
+  (cert : U → 理境) (hClosed : (@ 核闭 u) U Agree cert) :
+  ((∀ (w : U), cert w → PropU w) → ¬ (cert u1)) ∧
+  (((∀ (w : U), PropU w → cert w) → cert u2) ∧
+   (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w))))
+  证 :=
+    合立
+      ((∀ (w : U), cert w → PropU w) → ¬ (cert u1))
+      (((∀ (w : U), PropU w → cert w) → cert u2) ∧
+       (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w))))
+      (λ (hSound : ∀ (w : U), cert w → PropU w) (hc1 : cert u1) =>
+        hNo (hSound u2 (hClosed u1 hc1 u2 hAgree)))
+      (合立
+        ((∀ (w : U), PropU w → cert w) → cert u2)
+        (¬ ((∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w)))
+        (λ (hComp : ∀ (w : U), PropU w → cert w) =>
+          hClosed u1 (hComp u1 hYes) u2 hAgree)
+        (λ (hPair : (∀ (w : U), PropU w → cert w) ∧ (∀ (w : U), cert w → PropU w)) =>
+          拆 hPair 得 (hComp, hSound);
+          hNo (hSound u2 (hClosed u1 (hComp u1 hYes) u2 hAgree))))。
+
+// 2. 读出判 / 纤维无裂始可闭（对应 Dao.Core.Kernel.Observation.closedIffNotFiberSplit）
+//    在谓词 P 构造性可判的前提下，P 对 proj-纤维闭合，当且仅当 P 不分裂任何 proj-纤维。
+律曰 纤维无裂始可闭|ck_closed_iff_not_fiber_split 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境)
+  (decP : ∀ (s : S1), 可判 (P s)) :
+  (@ 核闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P ↔
+  (¬ ((@ 核纤维裂 u v) S1 S2 proj P))
+  证 :=
+    合立
+      ((@ 核闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P →
+       ¬ ((@ 核纤维裂 u v) S1 S2 proj P))
+      ((¬ ((@ 核纤维裂 u v) S1 S2 proj P)) →
+       (@ 核闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P)
+      (λ (hClosed : (@ 核闭 u) S1 (λ (x : S1) (y : S1) => proj x = proj y) P)
+         (hSplit : (@ 核纤维裂 u v) S1 S2 proj P) =>
+        拆 hSplit 得 (x, y, hEq, hx, hny);
+        hny (hClosed x hx y hEq))
+      (λ (hNo : ¬ ((@ 核纤维裂 u v) S1 S2 proj P))
+         (x : S1) (hx : P x) (y : S1) (hEq : proj x = proj y) =>
+        析 (decP y) 归 (λ (_ : 可判 (P y)) => P y) {
+          | 可判是 (hy) => hy
+          | 可判非 (hny) =>
+            空消命 (P y)
+              (hNo
+                ((@ 有立 (升 u)) S1
+                  (λ (x0 : S1) => ∃ (y0 : S1), (proj x0 = proj y0) ∧ (P x0 ∧ (¬ (P y0))))
+                  x
+                  ((@ 有立 (升 u)) S1
+                    (λ (y0 : S1) => (proj x = proj y0) ∧ (P x ∧ (¬ (P y0))))
+                    y
+                    (合立 (proj x = proj y) (P x ∧ (¬ (P y))) hEq
+                      (合立 (P x) (¬ (P y)) hx hny)))))
+        })。
+
+// 读出判别名定理：同一命题的简洁正向推论（纤维分裂直接推翻读出器）
+律曰 读出判|ck_split_refutes_reads_off 设阶 u v
+  (S1 : Type u) (S2 : Type v) (proj : S1 → S2) (P : S1 → 理境)
+  (hSplit : (@ 核纤维裂 u v) S1 S2 proj P) :
+  ¬ (∃ (d : S2 → 理境), ∀ (s : S1), P s ↔ d (proj s))
+  证 :=
+    λ (hRead : ∃ (d : S2 → 理境), ∀ (s : S1), P s ↔ d (proj s)) =>
+      拆 hRead 得 (d, hd);
+      拆 hSplit 得 (x, y, hEq, hx, hny);
+      hny
+        (合右 (P y → d (proj y)) (d (proj y) → P y) (hd y)
+          ((@ 同延 (升 v)) S2 d (proj x) (proj y) hEq
+            (合左 (P x → d (proj x)) (d (proj x) → P x) (hd x) hx)))。
+
+// ============================================================
+// 二、非直谓 Knaster–Tarski 最大不动点展敛（Fixpoint）
+// ============================================================
+
+定义 核单调算|CkMonotoneOp 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境),
+    (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 核后不动|CkPostFixed 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (K : S → 理境) : 理境 :=
+  ∀ (x : S), K x → F K x。
+
+// 理境 闭于全称，此处直接按内核规约用 (@ 有立 (升 u)) 构造非直谓 Gfp（零公设）
+定义 核大极|CkGfp 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (x : S) : 理境 :=
+  ∃ (K : S → 理境), (@ 核后不动 u) S F K ∧ K x。
+
+律曰 核大极最大|ck_gfp_greatest 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境)) (K : S → 理境)
+  (hPost : (@ 核后不动 u) S F K) :
+  ∀ (x : S), K x → (@ 核大极 u) S F x
+  证 :=
+    λ (x : S) (hx : K x) =>
+      (@ 有立 (升 u)) (S → 理境)
+        (λ (K0 : S → 理境) => (@ 核后不动 u) S F K0 ∧ K0 x)
+        K
+        (合立 ((@ 核后不动 u) S F K) (K x) hPost hx)。
+
+律曰 核大极展|ck_gfp_unfold 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境))
+  (hMono : (@ 核单调算 u) S F) :
+  (@ 核后不动 u) S F ((@ 核大极 u) S F)
+  证 :=
+    λ (x : S) (hx : (@ 核大极 u) S F x) =>
+      拆 hx 得 (K, hPost, hKx);
+      hMono K ((@ 核大极 u) S F)
+        ((@ 核大极最大 u) S F K hPost)
+        x (hPost x hKx)。
+
+律曰 核大极敛|ck_gfp_fold 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境))
+  (hMono : (@ 核单调算 u) S F) :
+  ∀ (x : S), F ((@ 核大极 u) S F) x → (@ 核大极 u) S F x
+  证 :=
+    λ (x : S) (hfx : F ((@ 核大极 u) S F) x) =>
+      (@ 有立 (升 u)) (S → 理境)
+        (λ (K0 : S → 理境) => (@ 核后不动 u) S F K0 ∧ K0 x)
+        (F ((@ 核大极 u) S F))
+        (合立
+          ((@ 核后不动 u) S F (F ((@ 核大极 u) S F)))
+          (F ((@ 核大极 u) S F) x)
+          (λ (y : S) (hy : F ((@ 核大极 u) S F) y) =>
+            hMono ((@ 核大极 u) S F) (F ((@ 核大极 u) S F))
+              ((@ 核大极展 u) S F hMono) y hy)
+          hfx)。
+
+// 3. 大极展敛（对应 Dao.Core.Kernel.Fixpoint.gfpFixed，零公设）
+律曰 大极展敛|ck_gfp_unfold_fold 设阶 u
+  (S : Type u) (F : (S → 理境) → (S → 理境))
+  (hMono : (@ 核单调算 u) S F)
+  (x : S) :
+  (@ 核大极 u) S F x ↔ F ((@ 核大极 u) S F) x
+  证 :=
+    合立
+      ((@ 核大极 u) S F x → F ((@ 核大极 u) S F) x)
+      (F ((@ 核大极 u) S F) x → (@ 核大极 u) S F x)
+      ((@ 核大极展 u) S F hMono x)
+      ((@ 核大极敛 u) S F hMono x)。
+
+// ============================================================
+// 三、二不推：模世之界（验 ⊭）与律义之界（独 ⊭）（Boundaries）
+// ============================================================
+
+定义 核前缀裂|CkPrefixSplit 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ (g : Tr) (b : Tr),
+    D g ∧ (D b ∧ ((prefixOf T g = prefixOf T b) ∧ (Safe g ∧ (¬ (Safe b)))))。
+
+定义 核无误警报|CkSoundAlarm 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) (alarm : Q → 然否) : 理境 :=
+  ∀ (x : Tr), D x → Safe x → alarm (prefixOf T x) = 假然。
+
+// 4. 验不推常 / 前缀分裂漏坏轨（对应 FiniteLog.splitPassesBad / Boundaries.soundPrefixMonitorPassesBad）
+律曰 验不推常|ck_prefix_split_leaks_bad 设阶 u v
+  (Tr : Type u) (Q : Type v) (prefixOf : 数 → Tr → Q)
+  (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+  (hSplit : (@ 核前缀裂 u v) Tr Q prefixOf D Safe T)
+  (alarm : Q → 然否)
+  (hSound : (@ 核无误警报 u v) Tr Q prefixOf D Safe T alarm) :
+  ∃ (b : Tr), D b ∧ ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+  证 :=
+    拆 hSplit 得 (g, b, hg, hb, hEq, hSafe, hBad);
+    (@ 有立 (升 u)) Tr
+      (λ (b0 : Tr) => D b0 ∧ ((¬ (Safe b0)) ∧ (alarm (prefixOf T b0) = 假然)))
+      b
+      (合立 (D b) ((¬ (Safe b)) ∧ (alarm (prefixOf T b) = 假然))
+        hb
+        (合立 (¬ (Safe b)) (alarm (prefixOf T b) = 假然)
+          hBad
+          ((@ 同延 (升 v)) Q (λ (q : Q) => alarm q = 假然)
+            (prefixOf T g) (prefixOf T b) hEq (hSound g hg hSafe))))。
+
+// 5. 独不推义（对应 Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail）
+定义 核参独|CkParamIndep 设阶 u v
+  (D : Type u) (V : Type v) (law : D → V → 理境) : 理境 :=
+  ∀ (d : D) (v : V) (v' : V), law d v → law d v'。
+
+律曰 独不推义|ck_normative_non_entailment 设阶 u v
+  (D : Type u) (V : Type v) (law : D → V → 理境) (Target : V → 理境)
+  (hInd : (@ 核参独 u v) D V law)
+  (d : D) (v : V) (v0 : V)
+  (hHolds : law d v) (hFails : ¬ (Target v0)) :
+  ¬ (∀ (d' : D) (v' : V), law d' v' → Target v')
+  证 :=
+    λ (hEntails : ∀ (d' : D) (v' : V), law d' v' → Target v') =>
+      hFails (hEntails d v0 (hInd d v v0 hHolds))。
+
+// 边界反例：若撤去 `核参独`（动力学与价值耦合），则可推出 Target（对应 independentNecessaryCountermodel）
+定义 耦律|ck_coupled_law (_u : 一元) (v : 然否) : 理境 := v = 真然。
+定义 耦标|CkCoupledTarget (v : 然否) : 理境 := v = 真然。
+
+律曰 耦律可推义反例|ck_coupled_law_entails_counterexample :
+  (耦律 一元立 真然) ∧
+  ((¬ (耦标 假然)) ∧
+   (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v))
+  证 :=
+    合立
+      (耦律 一元立 真然)
+      ((¬ (耦标 假然)) ∧ (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v))
+      (同反(真然))
+      (合立
+        (¬ (耦标 假然))
+        (∀ (d : 一元) (v : 然否), 耦律 d v → 耦标 v)
+        (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+        (λ (_d : 一元) (_v : 然否) (h : _v = 真然) => h))。
+
+// ============================================================
+// 四、Lawvere 对角隙与开放展开不归（Openness）
+// ============================================================
+
+定义 核言及|CkSays 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (psi : A → A → B) (g : A → B) : 理境 :=
+  ∃ (a : A), ∀ (x : A), same (psi a x) (g x)。
+
+定义 核对角隙|ck_gap 设阶 u v
+  (A : Type u) (B : Type v) (f : B → B) (psi : A → A → B) (x : A) : B :=
+  f (psi x x)。
+
+定义 核无定|CkMoves 设阶 v
+  (B : Type v) (same : B → B → 理境) (f : B → B) : 理境 :=
+  ∀ (b : B), ¬ (same b (f b))。
+
+// 6. 展隙（对应 Dao.Core.Kernel.Openness.gapUnsaid）
+律曰 展隙|ck_lawvere_gap_unsaid 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (hMoves : (@ 核无定 v) B same f) (psi : A → A → B) :
+  ¬ ((@ 核言及 u v) A B same psi ((@ 核对角隙 u v) A B f psi))
+  证 :=
+    λ (hSays : (@ 核言及 u v) A B same psi ((@ 核对角隙 u v) A B f psi)) =>
+      拆 hSays 得 (a, ha);
+      hMoves (psi a a) (ha a)。
+
+// 命题特化：任何 A-索引谓词族都不能说出自身的否定对角谓词
+律曰 非无定点|ck_moves_not : (@ 核无定 0) 理境 (λ (P : 理境) (Q : 理境) => P ↔ Q) 非
+  证 :=
+    λ (P : 理境) (h : P ↔ (¬ P)) =>
+      拆 h 得 (hLR, hRL);
+      (λ (np : ¬ P) => np (hRL np)) (λ (p : P) => hLR p p)。
+
+// 7. 展不归（构造性算术版：任意 k、n，k + (n + 1) ≠ k）
+律曰 展不归|ck_unfolds_never_returns (k : 数) (n : 数) :
+  ¬ (数加 k (数继 n) = k)
+  证 :=
+    λ (h : 数加 k (数继 n) = k) =>
+      继不自逾 k
+        (逾传 (数继 k) (数继 (数加 k n)) k
+          (继保逾 k (数加 k n) (逾加右 k n))
+          (等得逾 (数继 (数加 k n)) k
+            (同传(同对(加继右 k n), h))))。
+
+// 开放对角展开结构与完整版不归定理（对应 Dao.Core.Kernel.Openness.Unfolds.neverReturns）
+定义 核展开|CkUnfolds 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B) : 理境 :=
+  (∀ (n : 数) (g : A → B),
+    (@ 核言及 u v) A B same (phi n) g → (@ 核言及 u v) A B same (phi (数继 n)) g) ∧
+  (∀ (n : 数),
+    (@ 核言及 u v) A B same (phi (数继 n)) ((@ 核对角隙 u v) A B f (phi n)))。
+
+律曰 核展开保域|ck_unfolds_keeps_on 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B)
+  (hU : (@ 核展开 u v) A B same f phi)
+  (g : A → B) (n : 数) (k : 数) :
+  (@ 核言及 u v) A B same (phi n) g → (@ 核言及 u v) A B same (phi (数加 n k)) g
+  证 :=
+    拆 hU 得 (hKeeps, _hChases);
+    (@ 数归 0)
+      (λ (j : 数) =>
+        (@ 核言及 u v) A B same (phi n) g → (@ 核言及 u v) A B same (phi (数加 n j)) g)
+      (λ (h : (@ 核言及 u v) A B same (phi n) g) =>
+        同延(λ (m : 数) => (@ 核言及 u v) A B same (phi m) g,
+          同对(加零右 n), h))
+      (λ (j : 数)
+         (ih : (@ 核言及 u v) A B same (phi n) g → (@ 核言及 u v) A B same (phi (数加 n j)) g)
+         (h : (@ 核言及 u v) A B same (phi n) g) =>
+        同延(λ (m : 数) => (@ 核言及 u v) A B same (phi m) g,
+          同对(加继右 n j), hKeeps (数加 n j) g (ih h)))
+      k。
+
+律曰 对角展不归|ck_diagonal_unfolds_never_returns 设阶 u v
+  (A : Type u) (B : Type v) (same : B → B → 理境) (f : B → B)
+  (phi : 数 → A → A → B)
+  (hU : (@ 核展开 u v) A B same f phi)
+  (hMoves : (@ 核无定 v) B same f)
+  (n : 数) (k : 数) :
+  ¬ (∀ (g : A → B),
+      (@ 核言及 u v) A B same (phi (数加 (数继 n) k)) g →
+      (@ 核言及 u v) A B same (phi n) g)
+  证 :=
+    λ (hBack : ∀ (g : A → B),
+        (@ 核言及 u v) A B same (phi (数加 (数继 n) k)) g →
+        (@ 核言及 u v) A B same (phi n) g) =>
+      拆 hU 得 (hKeeps, hChases);
+      (@ 展隙 u v) A B same f hMoves (phi n)
+        (hBack ((@ 核对角隙 u v) A B f (phi n))
+          ((@ 核展开保域 u v) A B same f phi
+          (合立
+            ((∀ (m : 数) (g : A → B),
+              (@ 核言及 u v) A B same (phi m) g → (@ 核言及 u v) A B same (phi (数继 m)) g))
+            ((∀ (m : 数),
+              (@ 核言及 u v) A B same (phi (数继 m)) ((@ 核对角隙 u v) A B f (phi m))))
+            hKeeps hChases)
+            ((@ 核对角隙 u v) A B f (phi n)) (数继 n) k (hChases n)))。
+
+// ============================================================
+// 五、续接分岔见证（Continuation 边界反例）
+// ============================================================
+
+// 三态模型：甲态与乙态在空词即时问 `now` 上完全同值（均为真然），
+// 但在后续动作 `转` 之后（续接目标改变），甲态转入终安（答真），乙态转入终危（答假）。
+立型 续态|CkContState 归 续态归|CkContState.rec : Type 0
+  | 构 甲始|CkContState.sA : 续态
+  | 构 乙始|CkContState.sB : 续态
+  | 构 终危|CkContState.bad : 续态。
+
+定义 续步|ck_cont_step (s : 续态) : 续态 :=
+  析 s 归 (λ (_ : 续态) => 续态) {
+    | 甲始 () => 甲始
+    | 乙始 () => 终危
+    | 终危 () => 终危
+  }。
+
+// 当前前缀观察：把甲始、乙始都看作「暂时良好」（真然）
+定义 现观|ck_cont_now (s : 续态) : 然否 :=
+  析 s 归 (λ (_ : 续态) => 然否) {
+    | 甲始 () => 真然
+    | 乙始 () => 真然
+    | 终危 () => 假然
+  }。
+
+// 延后一拍后的目标：要求一步之后仍处于「良好」
+定义 续安|CkContSafeNext (s : 续态) : 理境 :=
+  现观 (续步 s) = 真然。
+
+// 8. 续接分岔见证（边界反例）：
+//    同一当前前缀读数 `现观 甲始 = 现观 乙始`（即时目标同答），
+//    但延至一步续接后，甲始安全、乙始失败；因此任何只看现观的判定器都无法同时答对续接目标。
+律曰 续接分岔见证|ck_continuation_handoff_split_witness :
+  (现观 甲始 = 现观 乙始) ∧
+  ((续安 甲始) ∧
+   ((¬ (续安 乙始)) ∧
+    (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))))
+  证 :=
+    合立
+      (现观 甲始 = 现观 乙始)
+      ((续安 甲始) ∧
+       ((¬ (续安 乙始)) ∧
+        (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))))
+      (同反(真然))
+      (合立
+        (续安 甲始)
+        ((¬ (续安 乙始)) ∧
+         (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s))))
+        (同反(真然))
+        (合立
+          (¬ (续安 乙始))
+          (¬ (∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)))
+          (λ (h : 假然 = 真然) => 真异假 (同对(h)))
+          (λ (hCert : ∃ (clf : 然否 → 理境), ∀ (s : 续态), 续安 s ↔ clf (现观 s)) =>
+            拆 hCert 得 (clf, hClf);
+            (λ (hBad : 假然 = 真然) => 真异假 (同对(hBad)))
+              (合右 (续安 乙始 → clf (现观 乙始)) (clf (现观 乙始) → 续安 乙始) (hClf 乙始)
+                (同延(clf, 同反(真然),
+                  合左 (续安 甲始 → clf (现观 甲始)) (clf (现观 甲始) → 续安 甲始)
+                    (hClf 甲始) (同反(真然))))))))。
