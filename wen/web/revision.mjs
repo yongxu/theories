@@ -5,7 +5,8 @@ import {parseClaim} from './claim_parse.mjs';
 import {serializeClaim} from './claim_record.mjs';
 import {explainClaim} from './claim_words.mjs';
 import {compareClaims, inspectClaim, reviseClaim} from './revision_claims.mjs';
-import {begin, change, decisions, handoff, receive, review} from './revision_session.mjs';
+import {inquiryNote, inquirySummary, showInquiry} from './inquiry_view.mjs';
+import {begin, beginInquiry, change, decisions, handoff, receive, review} from './revision_session.mjs';
 import {maxBytes, serializeJson} from './reading.mjs';
 import {itemLabel} from './reading_edits.mjs';
 
@@ -40,7 +41,7 @@ function download(text, name) {
 }
 
 let history = [], round = null, source, example, loading, savedState;
-let priorRecord;
+let priorRecord, checking;
 const examples = document.querySelectorAll('[data-example]');
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
@@ -181,6 +182,18 @@ function showTrail() {
     details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
       (list ? '已生成清单' : '未执行')));
     details.append(el('p', '初判为「' + r.first.decision + '」。原定行动为「' + r.first.action + '」。'));
+    if (r.first.inquiry) {
+      const note = inquiryNote(r.first, claims[0].record.bundle.current);
+      if (i !== history.length || claims.length > 1) {
+        const view = el('details');
+        view.append(el('summary', '只用这次自查的读数再算'));
+        view.ontoggle = () => {
+          if (view.open && view.children.length === 1) view.append(inquirySummary(r.first, claims[0]));
+        };
+        note.append(view);
+      }
+      details.append(note);
+    }
     const last = r.versions.at(-1).reflection;
     details.append(el('p', last ? '末稿写下的下一步是「' + last.next + '」。' : '末稿未写下一步。'));
     claims.forEach(({record, report}, j) => {
@@ -218,6 +231,12 @@ function showTrail() {
 function render(resetEditor = false) {
   const state = savedState = round && review(round);
   const current = state ? state.current : inspectClaim(source);
+  $('limits').hidden = true;
+  $('limits').replaceChildren();
+  if (round?.first.inquiry && round.versions.length === 1) {
+    $('limits').append(inquirySummary(round.first, state.claims[0]));
+    $('limits').hidden = false;
+  }
   $('desk').hidden = false;
   $('save').disabled = !round;
   $('single').hidden = !round;
@@ -228,7 +247,7 @@ function render(resetEditor = false) {
   $('version').textContent = '第 ' + (history.length + 1) + ' 轮　/　'
     + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
   $('sentence').textContent = current.record.sentence;
-  $('note').textContent = example === 'vote' && current.record.bundle.current.question === '能解除刹车并重新授权吗？' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
+  $('note').textContent = example === 'vote' && round && current.record.bundle.current.question === '能解除刹车并重新授权吗？' ? '表内的旧票不可撤回。页面上的三席只决定是否生成练习清单。' : '';
   if (example === 'brake' && round && current.record.bundle.current.question === '在给定初态，规则允许下一步按表决撤销刹车吗？') {
     $('note').textContent = '这里问任选的初态。按原制动规则实际启用后会清零票数，正门槛下没有再投票的步骤。本页三席只能生成练习清单。';
   }
@@ -316,7 +335,12 @@ $('undo').onclick = () => {
   syncDraft();
 };
 
-function update(command) {
+function setExample(id) {
+  example = id;
+  for (const b of examples) b.setAttribute('aria-pressed', String(b.dataset.example === id));
+}
+
+function update(command, replaced = false) {
   if (loading?.id === 'replacement' && command.type === 'execute') {
     throw new Error('正在读取新材料，暂不能生成清单。');
   }
@@ -334,6 +358,9 @@ function update(command) {
     if (!error.message.includes('1 MiB')) throw error;
     throw new Error('这一步连同给已同意席位预留的撤回空间会超过 1 MiB。原记录已保留，请精简自述或另存末稿接续。');
   }
+  // The same question can now have different rules. Drop the old caption
+  // only after a replacement has passed validation and fits in the archive.
+  if (replaced) setExample(undefined);
   round = next;
   // A new draft supersedes the read. A withdrawal stays in this draft's history.
   if (command.type === 'reconsider') loading = null;
@@ -356,17 +383,17 @@ function load(input, id, passing = false) {
     throw new Error('再加一轮会超过 1 MiB。本轮已保留。请用「导出记录」保存完整记录，再用「下载此稿」只把末稿单句交给下一人。');
   }
   if (passing && priorRecord && !window.confirm('另起一轮前的记录没有并入本轮。换人后本页将无法再取回那份副本。要继续吗？取消后可先另存前轮记录。')) return;
-  $('commit').disabled = full;
+  clearInquiry();
+  $('inspect').disabled = $('commit').disabled = full;
   $('capacity').hidden = !full;
   priorRecord = null;
   loading = null;
   history = next.history;
-  example = id;
+  setExample(id);
   source = next.text;
   round = null;
   $('open').disabled = false;
   $('start').reset();
-  for (const b of examples) b.setAttribute('aria-pressed', String(b.dataset.example === id));
   render();
   window.scrollTo(0, 0);
 }
@@ -380,6 +407,7 @@ async function choose(id) {
   if (ticket === loading && previous === round) load(input, id);
 }
 function canLeave() {
+  if (checking) return window.confirm('换材料会放弃本次自查和初判。仍要切换吗？');
   if (reflectionDirty()) throw new Error('请先保存本稿自述或放弃这次修改。');
   if (priorRecord) return window.confirm('切换会清空本轮和未并入的前轮记录。要继续吗？取消后可分别导出两份记录。');
   return !(round || history.length || $('action').value)
@@ -388,31 +416,101 @@ function canLeave() {
 for (const b of examples) b.onclick = guard(() => {
   if (canLeave()) return choose(b.dataset.example);
 });
-for (const decision of decisions) {
-  const label = el('label'), radio = el('input');
-  radio.type = 'radio';
-  radio.required = true;
-  radio.name = 'decision';
-  radio.value = decision;
-  label.append(radio, el('span', decision));
-  $('choices').append(label);
-}
-$('start').onsubmit = guard(event => {
-  event.preventDefault();
-  const next = begin(source, new FormData($('start')).get('decision'), $('action').value.trim(),
-    Number($('quorum').value));
-  const fresh = event.submitter === $('fresh');
-  if (!fits(fresh ? [next] : [...history, next])) {
-    if (!history.length || fresh) throw new Error('单独保存本轮也超过 1 MiB。请缩短行动说明或先精简原材料。');
-    $('capacity').hidden = false;
-    throw new Error('本次初判加入记录后超过 1 MiB。请缩短行动说明，或只用末稿另起一轮。');
+for (const group of ['choices', 'secondChoices']) {
+  for (const decision of decisions) {
+    const label = el('label'), radio = el('input');
+    radio.type = 'radio';
+    radio.required = true;
+    radio.name = 'decision';
+    radio.value = decision;
+    label.append(radio, el('span', decision));
+    $(group).append(label);
   }
+}
+
+function clearInquiry() {
+  checking = null;
+  $('inquiry').hidden = true;
+  $('inquiry').reset();
+  $('firstWords').textContent = $('openedCount').textContent = '';
+}
+
+function startInquiry(first, quorum, fresh) {
+  // Do not start a round or expose a verdict until the reader explicitly ends
+  // this stage. In particular, no hints, imported trail, optional votes or
+  // old row labels are rendered. Another in-flight import can no longer win.
+  const {record, rule} = inspectClaim(source);
+  const table = record.bundle.current;
+  const session = checking = {first, quorum, fresh, opened: []};
+  loading = null;
+  $('start').hidden = true;
+  $('inquiry').hidden = false;
+  $('table-title').textContent = '选择要查看的行';
+  $('visibility').textContent = '按需展开一行，查看这件事的其余读数和结果。行名暂不显示。';
+  $('firstWords').textContent = '初判「' + first.decision + '」，原拟行动「' + first.action + '」。';
+  const count = () => {
+    $('openedCount').textContent = '已展开 ' + session.opened.length + ' / ' + table.rows.length + ' 行';
+  };
+  count();
+  showInquiry($('evidence'), table, rule, parseClaim(record.sentence).outcome, session.opened, id => {
+    if (checking !== session || session.opened.includes(id)) return false;
+    session.opened.push(id);
+    count();
+    return true;
+  });
+  window.scrollTo(0, 0);
+}
+
+function enterRound(next, fresh) {
   if (fresh) {
     priorRecord = archive();
     history = [];
   }
+  loading = null;
+  clearInquiry();
   round = next;
   render(true);
+}
+
+$('start').onsubmit = guard(event => {
+  event.preventDefault();
+  if (round || checking) return;
+  const first = {decision: new FormData($('start')).get('decision'), action: $('action').value.trim()};
+  const quorum = Number($('quorum').value);
+  const fresh = event.submitter === $('fresh') || event.submitter === $('fresh-inspect');
+  const own = event.submitter === $('inspect') || event.submitter === $('fresh-inspect');
+  // Reserve enough space for opening every row even if no response is given.
+  const next = own ? beginInquiry(source, first.decision, first.action, quorum,
+    {opened: inspectClaim(source).record.bundle.current.rows.map(r => r.id), response: null})
+    : begin(source, first.decision, first.action, quorum);
+  if (!fits(fresh ? [next] : [...history, next])) {
+    if (!history.length || fresh) throw new Error('本轮记录会超过 1 MiB。请缩短行动说明或先精简原材料。');
+    $('capacity').hidden = false;
+    throw new Error('本次初判加入记录后超过 1 MiB。请缩短行动说明，或只用末稿另起一轮。');
+  }
+  if (own) startInquiry(first, quorum, fresh);
+  else enterRound(next, fresh);
+});
+
+function finishInquiry(response) {
+  if (!checking) return;
+  const {first, quorum, fresh, opened} = checking;
+  const next = beginInquiry(source, first.decision, first.action, quorum, {opened, response});
+  if (!fits(fresh ? [next] : [...history, next])) {
+    throw new Error('加入说明后记录超过 1 MiB。已保留展开的材料，请缩短说明，或只记录展开的行。');
+  }
+  enterRound(next, fresh);
+  $('result').scrollIntoView({block: 'nearest'});
+}
+$('inquiry').onsubmit = guard(event => {
+  event.preventDefault();
+  finishInquiry({decision: new FormData($('inquiry')).get('decision'),
+    reason: $('basis').value.trim(), action: $('intention').value.trim()});
+});
+$('skip').onclick = guard(() => {
+  if (($('basis').value || $('intention').value || new FormData($('inquiry')).get('decision'))
+      && !window.confirm('本次补写的判断和打算不会保存。仍要只记展开的行吗？')) return;
+  finishInquiry(null);
 });
 $('hint').onclick = guard(() => update({type: 'hint'}));
 $('revise').onclick = guard(() => {
@@ -457,7 +555,7 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
     if (canLeave()) load(text);
   } else {
     if (dirty()) throw new Error('请先保存新稿或放弃修改。');
-    update({type: 'reconsider', text});
+    update({type: 'reconsider', text}, true);
   }
 });
 const initial = new URLSearchParams(location.search).get('example');

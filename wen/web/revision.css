@@ -61,11 +61,11 @@ tr.counter, .warning, #error {background: var(--peach); color: var(--rust)}
 #unsaved {color: var(--rust); background: var(--peach); margin-bottom: 10px}
 #suggestions button {max-width: 100%; overflow-wrap: anywhere; text-align: left}
 #note, .pad>p:last-child, #editing>p {font-size: 13px; margin-top: 14px}
-#choices {display: flex; gap: 6px; margin: 19px 0}
-#choices label {position: relative; cursor: pointer; flex: 1}
-#choices input {opacity: 0; position: absolute}
-#choices span {display: block; text-align: center; font-weight: 520; font-size: 14px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 8px}
-#choices input:checked + span {color: var(--leaf); background: var(--mist); border-color: var(--leaf)}
+:is(#choices, #secondChoices) {display: flex; gap: 6px; margin: 19px 0}
+:is(#choices, #secondChoices) label {position: relative; cursor: pointer; flex: 1}
+:is(#choices, #secondChoices) input {opacity: 0; position: absolute}
+:is(#choices, #secondChoices) span {display: block; text-align: center; font-weight: 520; font-size: 14px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 8px}
+:is(#choices, #secondChoices) input:checked + span {color: var(--leaf); background: var(--mist); border-color: var(--leaf)}
 select, textarea {display: block; width: 100%; padding: 10px 12px; margin: 9px 0; background: #fcfdfa}
 textarea {resize: vertical}
 #start>label {display: block; margin-top: 20px; font-size: 14px}
@@ -120,3 +120,19 @@ footer a {display: inline-block; margin-left: 8px}
 @media(max-width: 480px) {
   nav[aria-label="选择例子"] button {white-space: nowrap; font-size: 12px}
 }
+button.own {color: var(--leaf); border-color: #8db8ab; background: #f1faf6; font-weight: 600}
+#inquiry #openedCount {font-size: 13px; color: var(--leaf); margin-top: 9px}
+#inquiry textarea {margin-bottom: 12px}
+#evidence td button {padding: 4px 13px; color: var(--leaf); border-color: #accac2}
+#evidence td span {font-weight: normal; color: var(--muted); font-size: 13px}
+#evidence .opened td {background: #f4f8f6; text-align: left; font-size: 14px; font-weight: 450; color: var(--ink)}
+#limits strong {display: block; color: var(--leaf); margin-top: 11px}
+#limits .differs, #trail .own-reading {background: var(--mist)}
+#trail .own-reading .differs {background: white}
+#limits tr>td:last-child {font-weight: normal}
+#limits td:first-child, #limits th:first-child {min-width: 98px}
+#limits td:last-child {white-space: nowrap}
+#limits details {font-size: 14px}
+#limits div>p:last-child {font-size: 13px; margin-top: 12px}
+#trail .own-reading {padding: 10px; margin: 8px 0; border-radius: 8px; white-space: pre-wrap}
+#trail .own-reading strong {color: var(--leaf); font-size: 13px}

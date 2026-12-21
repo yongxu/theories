@@ -21,7 +21,7 @@
   <main class="wrap">
     <div class="intro">
       <div><h1>换个人，还能改对吗？</h1>
-        <p>先留下自己的判断，再看反例。改完原话，试试谁还能改变下一步。</p></div>
+        <p>先留下自己的判断。可以亲手查几行材料，再看程序的判断。</p></div>
       <nav aria-label="选择例子">
         <button data-example="pickup">自助取件</button>
         <button data-example="prw">引文移位</button>
@@ -44,6 +44,7 @@
           <div id="result" hidden aria-live="polite"></div>
           <p id="visibility"></p><p id="note"></p>
         </section>
+        <section id="limits" hidden></section>
         <section id="editing" hidden>
           <div class="line"><label for="revision">试着改一句</label><button class="link" id="hint">给我提示</button></div>
           <div id="suggestions" hidden></div>
@@ -88,12 +89,28 @@
             <option value="2">至少两席</option>
             <option value="3">三席一致</option>
           </select>
-          <button class="solid full" type="submit" id="commit">记下初判，查看复核结果</button>
+          <button class="full own" type="submit" id="inspect">记下初判，先自己查</button>
+          <button class="solid full" type="submit" id="commit">记下初判，直接看结果</button>
           <div id="capacity" hidden>
             <p class="warning">加上本轮会超过 1 MiB。也可只用末稿和表中材料重新开始。新记录不含前轮，原文件不变，记下初判后可另存前轮记录。</p>
-            <button class="full" type="submit" id="fresh">记下初判，只用末稿另起一轮</button>
+            <button class="full own" type="submit" id="fresh-inspect">只用末稿，先自己查</button>
+            <button class="full" type="submit" id="fresh">只用末稿，直接看结果</button>
           </div>
-          <p>记下初判后，才可回看前人的自述。初判和提示会写入记录。刷新前请先导出，重新打开时旧表态仅供回看。</p>
+          <p>自己查时暂不显示程序判断和前人自述。导出会保留展开的行与填写的内容。换人后旧表态仅供回看。</p>
+        </form>
+        <form class="paper pad" id="inquiry" autocomplete="off" hidden>
+          <span class="label">先自己查</span>
+          <h2>你现在怎么看？</h2>
+          <p id="firstWords"></p>
+          <p id="openedCount" role="status"></p>
+          <div id="secondChoices"></div>
+          <label for="basis">你的根据是什么？</label>
+          <textarea id="basis" rows="2" required maxlength="500" placeholder="也可以写还缺什么。"></textarea>
+          <label for="intention">接下来你打算怎么做？</label>
+          <textarea id="intention" rows="2" required maxlength="500"></textarea>
+          <button class="solid full" type="submit" id="finish">记下判断，再看结果</button>
+          <button class="full" type="button" id="skip">只记展开的行，直接看结果</button>
+          <p>这一段会随交接记录导出。展开材料仅供事后复查，不改变当时能看见的条件。</p>
         </form>
         <section class="paper pad" id="approval" hidden>
           <span class="label">交给下一人</span>
@@ -112,7 +129,7 @@
         </section>
       </aside>
     </div>
-    <footer>所列情形以外，结论仍待核对。清单只供复查，不会发送文件或写入真人账本。<a href="./reading.html?example=pickup&amp;lang=zh&amp;claim=1">用自己的材料写一句 ↗</a>　<a href="./use.html?example=mine" target="_blank" rel="noopener">拿新材料复核旧清单 ↗</a></footer>
+    <footer>所列情形以外，结论仍待核对。清单只供复查，不会发送文件或写入真人账本。<a href="./write.html" target="_blank" rel="noopener">用自己的材料写一句 ↗</a>　<a href="./use.html?example=mine" target="_blank" rel="noopener">拿新材料复核旧清单 ↗</a></footer>
   </main>
 </body>
 </html>

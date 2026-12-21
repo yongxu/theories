@@ -190,7 +190,8 @@ const steps = [
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_revision_claims.mjs",
       "wen/tests/test_revision_consent.mjs", "wen/tests/test_revision_contrasts.mjs",
-      "wen/tests/test_revision_session.mjs", "wen/tests/test_revision_replacement.mjs"],
+      "wen/tests/test_revision_session.mjs", "wen/tests/test_revision_replacement.mjs",
+      "wen/tests/test_inquiry_session.mjs", "wen/tests/test_inquiry_limits.mjs"],
   },
   {
     name: "use-review",

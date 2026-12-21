@@ -14,7 +14,8 @@ down.label = '柜机恢复';
 const replacement = serializeClaim({schema: 'wen-claim-v1', bundle, sentence, meaning: '现在能取件'});
 
 // Mount the page handlers, retaining just the controls, seat buttons and downloaded blobs.
-async function desk(t) {
+const twoSeats = readFileSync(new URL('../web/revision-vote.json', import.meta.url), 'utf8');
+async function page(t, example = 'pickup') {
   const downloads = [];
   const node = () => ({
     children: [], dataset: {}, value: '',
@@ -24,22 +25,27 @@ async function desk(t) {
     setAttribute(k, v) { this[k] = v; },
     querySelectorAll() { return this.children.flatMap(row => row.children).filter(b => b.dataset.positive === 'true'); },
     click() { if (this.download) downloads.push(resolveObjectURL(this.href)); },
-    reset() {}, scrollIntoView() {},
+    reset() {}, scrollIntoView() {}, focus() {}, after(child) { this.following = child; },
   });
   const controls = {};
   const $ = id => controls[id] ??= node();
   $('reflection-form').elements = {namedItem: key => $('note-' + key)};
   globalThis.document = {createElement: node, getElementById: $, querySelectorAll: () => []};
-  globalThis.location = {search: ''};
+  globalThis.location = {search: '?example=' + example};
   globalThis.window = {addEventListener() {}, scrollTo() {}, confirm: () => false};
   t.after(() => { delete globalThis.document; delete globalThis.location; delete globalThis.window; });
-  t.mock.method(globalThis, 'fetch', async () => new Response(pickup));
+  t.mock.method(globalThis, 'fetch', async () => new Response(example === 'pickup' ? pickup : twoSeats));
   t.mock.method(globalThis, 'FormData', function () { this.get = () => '接受'; });
   t.mock.method(globalThis, 'setTimeout', fn => fn()); // Revoke URLs after capture, without a 30 s timer.
   await import('../web/revision.mjs?case=' + encodeURIComponent(t.name));
   await new Promise(resolve => setImmediate(resolve));
   $('action').value = '通知取件';
   $('quorum').value = '2';
+  return {$, downloads};
+}
+
+async function desk(t) {
+  const {$, downloads} = await page(t);
   await $('start').onsubmit({preventDefault() {}});
   $('revision').value = sentence;
   $('revision').oninput();
@@ -245,4 +251,56 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   window.confirm = () => true;
   await $('next').onclick();
   assert.equal($('start').hidden, false);
+});
+
+test('先自查只展开所选行，记录捆在首稿，换人前清空判断与比较表', async t => {
+  const {$, downloads} = await page(t);
+  await $('start').onsubmit({preventDefault() {}, submitter: $('inspect')});
+  const rows = $('evidence').children.slice(1);
+  rows[3].children.at(-1).children[0].onclick();
+  assert.equal(rows.filter(row => row.following).length, 1);
+  assert.equal(rows[3].following.className, 'opened');
+  assert.ok(rows.every(row => row.className !== 'counter'));
+  assert.equal(rows[3].children[0].textContent, '第 4 行');
+  assert.ok($('result').hidden && $('editing').hidden && $('past').hidden && $('limits').hidden);
+  assert.equal($('save').disabled, true);
+  $('basis').value = '柜机能用，件还没到。';
+  $('intention').value = '先等到站';
+  await $('inquiry').onsubmit({preventDefault() {}});
+  assert.equal($('limits').hidden, false);
+  assert.equal($('result').hidden, false);
+  await $('save').onclick();
+  const record = receive(await downloads.at(-1).text()).history[0];
+  assert.deepEqual(record.first.inquiry, {
+    opened: ['early'], response: {decision: '接受', reason: '柜机能用，件还没到。', action: '先等到站'},
+  });
+  await $('next').onclick();
+  assert.equal($('firstWords').textContent, '');
+  for (const id of ['limits', 'result', 'trail', 'suggestions']) assert.deepEqual($(id).children, []);
+  assert.ok($('start').hidden === false && $('past').hidden);
+});
+
+test('同问换表后不再套用旧票不可撤回的示例说明，换人也不恢复', async t => {
+  const {$, downloads} = await page(t, 'vote');
+  const begin = () => $('start').onsubmit({preventDefault() {}});
+  const replace = async text => {
+    $('replacement').files = [new File([text], 'other.json')];
+    await $('replacement').onchange();
+  };
+  assert.equal($('note').textContent, '');
+  await begin();
+  await replace('{}');
+  assert.match($('note').textContent, /旧票不可撤回/);
+  const claim = JSON.parse(twoSeats);
+  claim.bundle.current.scope = claim.binding.scope = '乙不送会撤回旧票。';
+  claim.bundle.current.rows.find(r => r.id === 'b_wait').answer = false;
+  await replace(JSON.stringify(claim));
+  assert.equal($('error').hidden, true);
+  assert.equal($('note').textContent, '');
+  await $('save').onclick();
+  assert.equal(review(receive(await downloads.at(-1).text()).history[0]).current.report.kind, 'holds');
+  await $('next').onclick();
+  assert.equal($('note').textContent, '');
+  await begin();
+  assert.equal($('note').textContent, '');
 });
