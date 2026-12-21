@@ -1,3 +1,13 @@
+/- STATUS 2026-12-21: RETRACTED as evidence of role formation; kept as a checked
+finite lemma.
+What is proved: an injective self-map of a finite list is onto (`onto`, `full`). If an
+injective recoding of the 4 x 4 board is followed by two local maps whose joint kernel
+is "erase one bit", exactly one local map is injective (`split`).
+Mathematical kernel: pigeonhole on 16 points with no spare codeword.
+The general finite fact `onto` is correct and reusable. The role-formation reading built
+on `split` (see PhasedCopy) is retracted because it collapses with one extra state.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Init
 
 set_option genInjectivity false

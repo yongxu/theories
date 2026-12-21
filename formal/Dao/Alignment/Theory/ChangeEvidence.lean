@@ -1,3 +1,16 @@
+/- STATUS 2026-12-21: RETRACTED as a general identifiability result; kept as a checked
+finite example.
+What is proved: two hand-picked rules (4-state `phased`, 3-state `marked`) agree on every
+old-wire reading after 010 (`oldWire`). After reversal, 000 separates them
+(`threeZeros`). One extra old-wire 0 defeats every two-trial adaptive test
+(`adaptiveTwo`). `repair` relearns for `phased` (`relearn`), and `marked` never recovers
+job 0 (`noReturn`).
+Mathematical kernel: exhaustive cases on a 2-bit summary of the extra run. The noisy-record
+KL formula in the learning-to-change paper is not formalized here.
+Idea worth keeping: probing after a shift can separate rules that no passive record before
+it can. Its general form belongs to Dao.Analysis.Decision (FutureEvidence, Blackwell).
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.SwitchCapacity
 
 set_option genInjectivity false

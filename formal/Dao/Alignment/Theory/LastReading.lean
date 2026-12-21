@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: RETRACTED as evidence of role formation; kept as a checked
+finite example.
+What is proved: for the LocalOverwrite copy read only at a prescribed deadline on a fixed
+unknown wire, three-colourability suffices at times 1 to 3 (`early`, `twoIff`,
+`threeIff`). From time 4 on, two-colourability is necessary (`laterIff`).
+See also `triangleBoundary`.
+Fragility: the cliff between times 3 and 4 is a property of 1-bit carriers and of this one
+receiver rule. It says nothing general about timing and roles. This is the last link of
+the DE-11 micro-variant chain. Do not extend it.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.LocalOverwrite
 
 set_option genInjectivity false

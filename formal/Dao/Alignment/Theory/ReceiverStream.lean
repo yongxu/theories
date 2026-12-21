@@ -1,3 +1,12 @@
+/- STATUS 2026-12-21: RETRACTED as evidence; kept as a checked helper.
+What is proved: when the bench may choose job and wiring afresh on every round, every
+finite list of (tray, score) reports occurs for the 1-bit "miss sets the used cell"
+receiver (`realizes`, `faithfulIff`).
+Role: only a reachability helper for LocalOverwrite and LastReading. It relies on
+per-job adversarial rewiring. Those two modules are retracted as evidence of role
+formation, and this helper carries no claim of its own.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.PhasedStream
 
 set_option genInjectivity false

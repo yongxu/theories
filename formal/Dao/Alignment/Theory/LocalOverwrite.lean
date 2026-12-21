@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: RETRACTED as evidence of role formation; kept as a checked
+finite example.
+What is proved: copying the sticky 2-bit receiver table onto two 1-bit carriers that run
+one program is possible for all allowed pairs iff the pair graph is two-colourable
+(`copiesIff`, `twoIff`, `finiteIff`). Broadcasting the tool just used makes even a
+triangle work (`extraReport`).
+Fragility: zero slack. Four answers must fill exactly two 1-bit carriers (`unique`).
+Give each carrier one spare bit and the argument no longer applies. The module is part of
+a micro-variant chain (ReceiverStream, LocalOverwrite, LastReading), the DE-11 pattern.
+Do not extend this chain. See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.LocalPairing
 import Dao.Alignment.Theory.PairReadout
 import Dao.Alignment.Theory.ReceiverStream

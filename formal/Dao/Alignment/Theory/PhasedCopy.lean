@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: RETRACTED as evidence of role formation; kept as a checked
+finite example.
+What is proved: with per-job rewiring allowed, a copy of the 4-state phased receiver on
+two 4-state carriers exists for all allowed pairs iff the pair graph is two-colourable
+(`copiesIff`, via `distinguish`, `Copies.splits`).
+Fragility: zero slack. The proof needs all 16 joint states reachable at times 6 and 7,
+which turns the encoding into a bijection of a 4 x 4 board (`PairErasure.full`). With 5
+states per carrier, or without per-job adversarial rewiring, that bijection fails, and so
+does the conclusion that exactly one carrier is injective.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.PairErasure
 import Dao.Alignment.Theory.PhasedStream
 import Dao.Alignment.Theory.LocalPairing

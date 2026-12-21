@@ -1,3 +1,15 @@
+/- STATUS 2026-12-21: NARROWED to a minimal worked example.
+What is proved: a per-cell leaky integrator with r in [0.32, 0.34], threshold in
+[1.07, 1.10] and drain in [0, 1/8] is soundly abstracted by a 3-band x output machine
+(`localStep`, `tracksStep`, `allRuns`). On that machine 010 learns (`learns`), the first
+success matters (`firstContactMatters`), one fair stream misses forever (`allMiss`) and
+10010 relearns after reversal (`relearns`).
+Mathematical kernel: interval arithmetic on a narrow, hand-chosen parameter window that
+makes the script 010 work. There is no noise and no trade-off or convergence law.
+Reusable: the technique of proving a real-valued update sound for a finite abstraction.
+Do not cite this as a general result on eligibility traces or plasticity. The rebuilt
+question is tracked in docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.HiddenWiring
 import Dao.Alignment.Theory.TrayLearning
 import Mathlib.Data.Real.Basic

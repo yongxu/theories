@@ -1,3 +1,16 @@
+/- STATUS 2026-12-21: NARROWED to its literal combinatorial content; the role-formation
+reading is RETRACTED.
+What is proved: two identical unary counters fed by exclusive pulses (each pulse reaches
+exactly one carrier, unseen pulses are invisible) end in different states for every split
+iff every allowed total is odd (`budgetIff`, `forced`). `support` and `finiteSupport`
+connect PhasedCopy and FormedSwitch to the same two-colouring criterion. `sameWork` shows
+the old fixed-address program reproduces every ordinary report.
+Fragility: needs noiseless, strictly exclusive delivery. An even total, one dropped or
+shared pulse, or any noise breaks the iff. The default explanation of symmetry breaking
+(initial asymmetry plus private noise at a symmetric saddle) is neither addressed nor beaten.
+Do not cite this as an account of how roles form. The rebuilt question is tracked in
+docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.PhasedCopy
 import Dao.Alignment.Theory.FormedSwitch
 import Dao.Alignment.Theory.ChangeEvidence

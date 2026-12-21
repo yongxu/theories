@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: NARROWED to a minimal worked example.
+What is proved: a common Boolean rule separates every allowed pair iff the pair graph has
+no odd closed walk (`Splits.noOdd`, `finiteIff`). Given a complete finite edge list the
+rule is constructed (`pickFor`). Also `triangle` and `oddTotal`.
+Mathematical kernel: the textbook bipartite (two-colouring) criterion.
+Limits: `pickFor` reads the designer's complete edge list. Nothing here says carriers
+obtain that list or the rule. Only two symmetric roles are treated.
+Shape worth keeping: a role split exists iff the conflict graph can be coloured with the
+available palette. For k roles this is graph k-colouring, NP-hard to decide for k >= 3.
+Successor work is tracked in docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Init
 
 set_option genInjectivity false

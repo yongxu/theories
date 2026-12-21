@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: RETRACTED as a formation result; kept as a checked finite example.
+What is proved: with the vote gate `responds := pick h == (ref ^^ cue)`, and with
+non-responders contributing a fixed 0 to an OR, retraining after reversal works iff `pick`
+separates every allowed pair (`blocked`, `necessary`, `retrainsIff`). Split carriers
+reproduce the fixed-address program exactly (`simulation`, `sameReport`).
+Premise in the definition: if two carriers share a `pick`, one cue has no responder and
+reads 0. So the gate already encodes the two-colouring requirement (DE-03/DE-10 pattern).
+The converse does not transfer to a coordinator, to carriers that change class, or to any
+gate where non-responders do not contribute a fixed 0.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.SwitchCapacity
 
 set_option genInjectivity false

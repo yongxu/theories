@@ -4,6 +4,14 @@
 
 2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#next) · [续篇，两处都听见了，为什么能分开改？](../how-roles-form/paper-zh.md)
 
+> **2026-12-21 收窄说明。** 复核后保留三样：第一节和第八节提出的问题，以及第七节对 Sayegh 等数据的负结果。第二至六节的定理在各自的模型里成立。但这些模型都固定了来件 `010`，只有两只盘，每格两位，规则确定且没有噪声。因此**不能把它们当作关于可塑性、局部归功或重学能力的一般结论引用**。
+>
+> - 四态下界会随前提变化。第四节末已经给出，推迟期限或让两人分工，三态就够。
+> - [ContactHistory](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 的参数窗是为跑通 `010` 挑出来的，很窄，例如保留比例只在 0.32 到 0.34 之间。
+> - [ChangeEvidence](../../../formal/Dao/Alignment/Theory/ChangeEvidence.lean) 只比较了两种手选的规则，正文中带记录误差的 KL 式也没有形式化。
+>
+> 各 Lean 文件开头已标明收窄或撤回。重建后的问题与结果见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#change)。
+
 ## 摘要
 
 两个工人一起办成了一件事。收工时查表，两人的做法一格都没改。下一件办砸了，只有乙改。再下一件又办砸了，这回只有甲改。至此两人配合好了。若抽掉最初那次成功，改动的次序就消失了。

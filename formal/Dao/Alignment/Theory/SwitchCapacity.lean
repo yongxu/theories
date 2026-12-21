@@ -1,3 +1,15 @@
+/- STATUS 2026-12-21: NARROWED to a minimal worked example.
+What is proved: four identical cells run one deterministic local rule that sees only
+(contact, common score). Learning after the fixed job script 010, plus keeping *some*
+route back after one permanent wire reversal, forces two states per output value that
+answer the same contact-and-miss differently (`capacity`). Two 4-state rules attain it.
+Mathematical kernel: a pigeonhole count on Bool outputs along one hard-coded 3-job script.
+Fragility: the number 4 depends on the script and the symmetry. Delaying the deadline
+(01011) or giving the two workers different roles lowers it to 3 states
+(learning-to-change paper, section 4). Noise and extra outputs are untested.
+Do not cite this as a general states-per-site law for plasticity. The rebuilt question
+is tracked in docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.HiddenWiring
 
 set_option genInjectivity false

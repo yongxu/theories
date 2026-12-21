@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: NARROWED to a minimal worked example.
+What is proved: two 1-bit carriers can jointly store a 2-bit answer for every allowed
+pair of histories (and support local flips) iff the pair graph is 3-colourable
+(`losslessIff`, `flipsIff`).
+Mathematical kernel: a lossless bit must split the four answers 2+2. Up to complement
+there are exactly three such splits (x, y, x xor y), so they act as three colours.
+Fragility: the number 3 is an accident of zero slack (four answers, two 1-bit carriers).
+With a spare state per carrier the palette changes and this iff no longer holds as
+stated. The surviving shape is "lossless pair code iff the conflict graph is colourable
+by the available split functionals". See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Init
 
 set_option genInjectivity false
