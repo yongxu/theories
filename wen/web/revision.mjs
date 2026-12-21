@@ -221,6 +221,7 @@ function syncDraft() {
   const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '没有同真行'};
   $('status').textContent = list ? '已生成清单' : reading ? '正在读取新材料，仍可撤回'
     : unavailable[current.report.kind] ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
+  $('open').disabled = reading;
   $('unsaved').hidden = !pending;
   $('revise').disabled = !pending;
   for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = pending;
@@ -263,6 +264,7 @@ function load(input, id) {
   example = id;
   source = next.text;
   round = null;
+  $('open').disabled = false;
   $('start').reset();
   for (const b of examples) b.setAttribute('aria-pressed', String(b.dataset.example === id));
   render();
@@ -320,6 +322,9 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
   const file = $(id).files[0];
   $(id).value = '';
   if (!file) return;
+  if (id === 'file' && loading?.id === 'replacement') {
+    throw new Error('正在读取新材料，请稍后再打开其他文件。');
+  }
   const ticket = startLoad(id), previous = round;
   let text;
   try {

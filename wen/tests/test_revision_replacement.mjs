@@ -30,7 +30,7 @@ async function desk(t) {
   const $ = id => controls[id] ??= node();
   globalThis.document = {createElement: node, getElementById: $, querySelectorAll: () => []};
   globalThis.location = {search: ''};
-  globalThis.window = {scrollTo() {}};
+  globalThis.window = {scrollTo() {}, confirm: () => false};
   t.after(() => { delete globalThis.document; delete globalThis.location; delete globalThis.window; });
   t.mock.method(globalThis, 'fetch', async () => new Response(pickup));
   t.mock.method(globalThis, 'FormData', function () { this.get = () => '接受'; });
@@ -154,4 +154,24 @@ test('手动保存另一稿后，迟到的文件不覆盖新稿', async t => {
   assert.equal(consent.version, 3);
   assert.equal(current.record.sentence, manual);
   assert.equal(current.report.kind, 'refuted');
+});
+
+test('普通打开不能打断待决复核，换人后可再次打开文件', async t => {
+  const {$, select, saved} = await desk(t);
+  const pending = select();
+  $('file').files = [new File([replacement], 'other.json')];
+  await $('file').onchange();
+  assert.equal($('execute').disabled, true);
+  assert.equal($('open').disabled, true);
+  await pending.finish();
+  assert.equal($('open').disabled, false);
+  assert.equal(review(await saved()).consent.version, 3);
+
+  const slow = select();
+  assert.equal($('open').disabled, true);
+  assert.equal($('next').disabled, false);
+  await $('next').onclick();
+  await slow.finish();
+  assert.equal($('open').disabled, false);
+  assert.equal($('start').hidden, false);
 });
