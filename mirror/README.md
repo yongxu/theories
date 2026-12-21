@@ -111,6 +111,35 @@ PY
 
 An optional action ID such as `copy` requests a recombination. If it fails, the first accepted example, when available, supplies a fallback. This separate revision can only keep or revert each proposed action. Add `--json` for individual objections and rules compiled using the current readings. See [the proof, limits and replay](../docs/design/CONCERN-AND-REVISION.zh.md#choice-examples).
 
+<a id="replies"></a>
+## 对方只说能或不能，下一次问什么？
+
+`mirror replies` 不接收对方的读数表。它取一份完整原表 `before`、一份原表可行的退路 `base`、一串按实际提问顺序留下的答复 `replies`。先确认退路，再问整份提议。下面复算[同一批引文](../docs/design/CONCERN-AND-REVISION.zh.md#binary-feedback)。只给全重读获准、两份旧示范都被拒的记录。看敞镜接下来选哪一问。
+
+```sh
+record=$(mktemp)
+python3 -B - > "$record" <<'PY'
+import json
+from mirror.replies import evaluate
+from wen.bridges.replay_audit_citations import WIRE, citation_choices
+
+source = citation_choices(json.loads(WIRE.read_bytes()))["before"]
+base = {r["id"]: "reread" for r in source["rows"]}
+packet = dict(schema="dao-replies-v1", before=source, base=base, replies=[])
+for answer in (True, False, False):
+    proposal = evaluate(packet)["next"]
+    packet["replies"].append(dict(policy=proposal, accepted=answer))
+print(json.dumps(packet))
+PY
+python3 -B -m mirror replies --input-json "$record"
+python3 -B -m mirror replies --input-json "$record" --json
+```
+
+- 实际接手从空的 `replies` 开始。每次把 JSON 输出中 `next` 的完整内容作为 `policy`，和对方给出的布尔值 `accepted` 一起追加为一条记录。缺答时停在原处。若退路被拒，另找退路，不能就此判定没有共同选法。
+- 退路获准后，缺答时 `alternatives` 给出两种能解释此前全部答复的表。每组 `rows` 必须从 `allowed` 中同选一个动作。`ifNo` 恰好表示当下在所有相容表中都办得到的选法，共 `guaranteed` 种。`ifYes` 另外允许这次提议。两者都不表示已经收到了回信。
+- `ready` 时用 `examples` 取出一组覆盖全部共同选法的示范。若有 `crossCheck`，可把两项直接获准的改动合试一次，用同样的格式再记一条。合试被拒，程序撤回按组推断的结果，列出曾获准的 `confirmed` 与被拒的 `rejected`。通过一次也不能证明所有组都独立。`asked` 与 `worstExtra` 均不含确认退路和可选合试。
+- 同一份记录内须保持情形、含义、答复者和许可不变。程序只比对每行的动作编号，无法核实这些前提或时效。若存在跨组预算，或人的判断随提问改变，请单独审查原件。回放文件上限 1 MiB。长过程可在确认退路后直接用 [`inquire(before, base, ask)`](replies.py)，回调收到一份完整提议并返回 `True`、`False` 或 `None`。最坏问数可能随组数指数增长。
+
 ## 一份证据值不值得留到下一次？
 
 [两次决定的有限计算](information.py)用整数和分数给出最优期望收益。先写下现场、早到的消息、晚到的消息的联合分布。只做一次决定用 `static_value`，须提前承诺且承诺不改变报告用 `online_value`。如果保存、取样等动作改变后来还能看到什么，就给 `controlled_value` 每个动作下的联合分布。它们须有相同的现场与早期消息分布。事后按实际动作分组，未必能得到这些干预分布。

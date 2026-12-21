@@ -7,16 +7,19 @@ from pathlib import Path
 from .reading import Object, _boolean_map, _entries, _fields, _load_json, _table
 
 
+def _validate_table(snapshot: Object, key: str) -> None:
+    _table(snapshot, key, "ok", "actions")
+    actions = _entries(snapshot["actions"], f"{key}.actions", 12, {"id", "label"})
+    for index, row in enumerate(snapshot["rows"]):
+        _boolean_map(row["ok"], actions, f"{key}.rows[{index}].ok")
+
+
 def _validate(bundle: Object) -> None:
     _fields(bundle, {"schema", "before", "current"}, "bundle")
     if bundle["schema"] != "dao-response-v1":
         raise ValueError("expected schema dao-response-v1")
     for key in ("before", "current"):
-        snapshot = bundle[key]
-        _table(snapshot, key, "ok", "actions")
-        actions = _entries(snapshot["actions"], f"{key}.actions", 12, {"id", "label"})
-        for index, row in enumerate(snapshot["rows"]):
-            _boolean_map(row["ok"], actions, f"{key}.rows[{index}].ok")
+        _validate_table(bundle[key], key)
 
 
 def load_bundle(path: str | Path) -> Object:

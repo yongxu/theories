@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from mirror import choice, choice_examples, response
+from mirror import choice, choice_examples, replies, response
 from wen.bridges import replay_audit_citations as audit
 
 
@@ -131,6 +131,74 @@ class AuditReplay(unittest.TestCase):
         self.assertEqual(expensive['common']['total'], 4)
         self.assertTrue(all(rereads(p) <= 22 for p in expensive['examples']))
         self.assertEqual(rereads(expensive['combined']['policy']), 27)
+
+    def test_only_yes_or_no_identifies_what_the_old_examples_miss(self):
+        table = audit.citation_choices(json.loads(audit.WIRE.read_bytes()))['before']
+        base = {r['id']: 'reread' for r in table['rows']}
+        packet = dict(schema='dao-replies-v1', before=table, base=base, replies=[])
+        for columns, answers, total in [
+            (['moved', 'changed'], [True, True], 4),
+            (['moved'], [False, True], 2),
+            (['changed'], [False, False, True], 2),
+            ([], [False, False, False], 1),
+        ]:
+            packet['replies'] = [dict(policy=base, accepted=True)]
+            for i, expected in enumerate(answers):
+                next_plan = replies.evaluate(packet)['next']
+                selected = {key for key, action in next_plan.items() if action == 'copy'}
+                self.assertEqual(len(selected), [21, 5, 26][i])
+                # The recipient alone gets the projection. Send back one bit.
+                rule = {}
+                ok = True
+                for row in table['rows']:
+                    action = next_plan[row['id']]
+                    reading = tuple(row['values'][col] for col in columns)
+                    if not row['ok'][action] or rule.setdefault(reading, action) != action:
+                        ok = False
+                self.assertIs(ok, expected)
+                packet['replies'].append(dict(policy=next_plan, accepted=ok))
+            learned = replies.evaluate(packet)
+            self.assertEqual(learned['asked'], len(answers))
+            self.assertEqual(learned['worstExtra'], 3)
+            self.assertEqual(learned['total'], total)
+            self.assertEqual(learned['direct'], 1 + sum(answers))
+            if total == 4:
+                # Separate authority to copy up to 21 headers per batch would
+                # give the exact same replies but refuse the untested combination.
+                probe = learned['crossCheck']
+                self.assertEqual(list(probe.values()).count('copy'), 26)
+                for accepted in (False, True):
+                    check = packet['replies'] + [dict(policy=probe, accepted=accepted)]
+                    result = replies.evaluate({**packet, 'replies': check})
+                    if accepted:
+                        self.assertEqual(result['direct'], 4)
+                        self.assertTrue(result['crossCheckPassed'])
+                    else:
+                        self.assertEqual(result['kind'], 'contradicted')
+                        self.assertNotIn('total', result)
+                        self.assertEqual(result['confirmed'], [r['policy'] for r in check[:-1]])
+            else:
+                self.assertIsNone(learned['crossCheck'])
+
+    def test_only_dropping_columns_needs_two_adaptive_questions(self):
+        # An extra premise from this replay. No permission changes or new groupings.
+        bundle = audit.citation_choices(json.loads(audit.WIRE.read_bytes()))
+        old = choice_examples.exercise(bundle, 'copy')
+        five, twenty_one = old['examples']
+        both = old['combined']['policy']
+        receiver = bundle['current']
+        found = {}
+        for visible in (['moved', 'changed'], ['moved'], ['changed'], []):
+            receiver['visible'] = visible
+
+            def permits(plan):
+                return choice_examples._try(plan, receiver)['kind'] == 'accepted'
+
+            first = permits(five)
+            second = permits(twenty_one if first else both)
+            found[first, second] = visible
+        self.assertEqual(found, {(True, True): ['moved', 'changed'], (True, False): ['moved'],
+                                 (False, True): ['changed'], (False, False): []})
 
     def test_brake_rows_use_each_lean_result_and_preserve_unknown_order_as_an_error(self):
         rows = ['000', '010', '100', '111']

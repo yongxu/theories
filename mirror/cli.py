@@ -286,6 +286,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name, description in (
         ("reading", "Check two finite tables and replay the original reader on the new cases."),
         ("response", "Find common actions for each observation and replay the original choices."),
+        ("replies", "Recover shared choices from a source table and yes/no replies to complete plans."),
     ):
         handoff = sub.add_parser(name, help=description)
         handoff.add_argument("--input-json", required=True, help=f"UTF-8 dao-{name}-v1 handoff file.")
@@ -977,7 +978,10 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
 
 
 def _cmd_handoff(args: argparse.Namespace) -> int:
-    module = reading if args.command == "reading" else response
+    if args.command == "replies":
+        from . import replies as module
+    else:
+        module = reading if args.command == "reading" else response
     bundle = module.load_bundle(args.input_json)
     if args.command == "response" and args.examples is not None:
         from . import choice_examples
@@ -1544,7 +1548,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_audit_claim(args)
         if args.command == "thermometer":
             return _cmd_thermometer(args)
-        if args.command in ("reading", "response"):
+        if args.command in ("reading", "response", "replies"):
             return _cmd_handoff(args)
         if args.command == "prw-phi":
             return _cmd_prw_phi(args)
