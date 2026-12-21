@@ -1,6 +1,7 @@
 import {assessClaim} from './claim_logic.mjs';
 import {mountOrigin} from './writing_origin.mjs';
 import {editRecord} from './writing_changes.mjs';
+import {makeMethod, serializeMethod} from './method_record.mjs';
 import {libraryClaim} from './inquiry_plan.mjs';
 import {inquiryPanel} from './inquiry_panel.mjs';
 import {story} from './writing_story.mjs';
@@ -15,6 +16,7 @@ const $ = id => document.getElementById(id);
 const modes = {if: '只要…就…', onlyIf: '只有…才…', iff: '当且仅当'};
 const stack = [];
 const excluded = new Set();
+let methodName = '';
 let current, selected, dirty = false, generation = 0;
 const notify = text => { $('notice').textContent = text; };
 function el(tag, cls, ...content) {
@@ -49,6 +51,7 @@ function start(record = null, source = '') {
   generation++;
   stack.length = 0;
   excluded.clear();
+  methodName = '';
   $('ask').open = false;
   $('ask-body').replaceChildren();
   current = record;
@@ -207,9 +210,34 @@ function render() {
   updateInquiry();
 }
 
+function nameMethod(host, permitted) {
+  const name = el('input'), message = el('p');
+  name.id = 'method-name';
+  name.type = 'text';
+  name.placeholder = '给问法取个名字';
+  name.value = methodName;
+  name.setAttribute('aria-label', '问法的名字');
+  name.oninput = () => { touched(); methodName = name.value; message.textContent = ''; };
+  message.setAttribute('role', 'status');
+  const link = el('a', '', '打开问法，换一件事再用 ↗');
+  link.href = './method.html';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  const save = button('下载问法文件', () => {
+    try {
+      const method = makeMethod(name.value, current, permitted);
+      download(serializeMethod(method), 'application/json', 'method.json');
+      message.textContent = '请确认问法文件已存好。换一件事时，用「打开问法」选这个文件。';
+    } catch (err) { message.textContent = err.message; }
+  }, 'primary');
+  host.append(el('details', 'name-method', el('summary', '', '把这套问法取名留给下一人'),
+    el('p', '', '保存推荐的问法和每一处分支，包括原话、两版材料和这里勾选的可问范围。试改的顺序和试答不写入。'),
+    el('div', 'tools', name, save), message, link));
+}
+
 function updateInquiry() {
   if (current && $('ask').open) {
-    inquiryPanel($('ask-body'), current, excluded, {el, button, focus, download});
+    inquiryPanel($('ask-body'), current, excluded, {el, button, focus, download, nameMethod});
   } else {
     $('ask-body').replaceChildren();
   }
