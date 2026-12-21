@@ -2,6 +2,8 @@
 import argparse
 import ast
 import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -15,7 +17,23 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEX
     os.environ[key]="1"
 
 
-def run(*args, cwd=HOME, stdout=None):
+def frozen_copy(folder):
+    """Restore only the link relocated in 01f718150f. Do not change archived training sources."""
+    plan = Path("inward/PLAN.zh.md")
+    source = (HOME / plan).read_bytes()
+    original = source.replace(b"history/explorations/direction-review-20261216/learning-history/",
+                              b"docs/design/direction-review/learning-history/", 1)
+    expected = json.loads((HOME / "fits/fit.json").read_text())["sources"]["PLAN.zh.md"]
+    if hashlib.sha256(original).hexdigest() != expected:
+        raise ValueError("changed preregistration")
+    target = shutil.copytree(HOME, folder, ignore=shutil.ignore_patterns("__pycache__"))
+    (target / plan).write_bytes(original)
+    return target
+
+
+def run(*args, cwd=None, stdout=None):
+    if cwd is None:
+        cwd = HOME
     print("checking", *args[:2], flush=True)
     if stdout:
         with stdout.open("xb") as f:
@@ -117,6 +135,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     with TemporaryDirectory(prefix="learning-opportunities-") as folder:
         tmp=Path(folder)
+        HOME = frozen_copy(tmp / "snapshot")
         local(tmp)
         if args.replay:
             replay(tmp)
