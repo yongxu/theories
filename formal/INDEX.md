@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `250`
-- Axiom tiers: `167` strict `#[]`, `0` legacy `.injEq` exempt, `74` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `152` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `254`
+- Axiom tiers: `170` strict `#[]`, `0` legacy `.injEq` exempt, `75` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `92` `spine`, `154` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -95,11 +95,14 @@
 | [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
+| [`Dao.Core.WenSemantics.CoreKernelMeta`](Dao/Core/WenSemantics/CoreKernelMeta.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.DifferentialRing`](Dao/Core/WenSemantics/DifferentialRing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.FocusCombinators`](Dao/Core/WenSemantics/FocusCombinators.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
@@ -130,6 +133,7 @@
 | [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.SymmetryFlowBridge`](Dao/Analysis/Dynamics/SymmetryFlowBridge.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |

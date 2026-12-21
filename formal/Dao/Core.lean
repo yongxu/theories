@@ -13,6 +13,7 @@ import Dao.Core.Number.NumberGenesis
 import Dao.Core.Number.ScaleObstructions
 import Dao.Core.Number.StockInitiality
 import Dao.Core.Number.ZeroBoundary
+import Dao.Core.WenSemantics.CoreKernelMeta
 import Dao.Core.WenSemantics.DifferentialRing
 import Dao.Core.WenSemantics.FocusCombinators
 import Dao.Core.WenSemantics.RehearsalAndMing
