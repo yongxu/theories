@@ -140,6 +140,37 @@ python3 -B -m mirror replies --input-json "$record" --json
 - `ready` 时用 `examples` 取出一组覆盖全部共同选法的示范。若有 `crossCheck`，可把两项直接获准的改动合试一次，用同样的格式再记一条。合试被拒，程序撤回按组推断的结果，列出曾获准的 `confirmed` 与被拒的 `rejected`。通过一次也不能证明所有组都独立。`asked` 与 `worstExtra` 均不含确认退路和可选合试。
 - 同一份记录内须保持情形、含义、答复者和许可不变。程序只比对每行的动作编号，无法核实这些前提或时效。若存在跨组预算，或人的判断随提问改变，请单独审查原件。回放文件上限 1 MiB。长过程可在确认退路后直接用 [`inquire(before, base, ask)`](replies.py)，回调收到一份完整提议并返回 `True`、`False` 或 `None`。最坏问数可能随组数指数增长。
 
+<a id="inquiry"></a>
+## 问过就会改变原件，还能查清吗？
+
+原件起初可能空白，也可能仅在甲或乙处有标记。每次跳过一处，检查其余位置。第一次检查后原件作废，此后永远答「空」。在仓库根试下面的例子。
+
+```sh
+record=$(mktemp)
+cat > "$record" <<'JSON'
+{
+  "schema": "dao-inquiry-v1",
+  "question": "原件起初没有标记吗？",
+  "initial": {"clear": true, "a": false, "b": false},
+  "states": {
+    "clear": {"skip_a": [["空", "spent"]], "skip_b": [["空", "spent"]]},
+    "a":     {"skip_a": [["空", "spent"]], "skip_b": [["有", "spent"]]},
+    "b":     {"skip_a": [["有", "spent"]], "skip_b": [["空", "spent"]]},
+    "spent": {"skip_a": [["空", "spent"]], "skip_b": [["空", "spent"]]}
+  }
+}
+JSON
+python3 -B -m mirror inquiry --input-json "$record"
+python3 -B -m mirror inquiry --input-json "$record" --json
+```
+
+此例只要答「有」，就能判原问为否。答「空」后，再也分不开空白与恰好漏查的标记。若事先确认甲处不可能有标记，删去 `initial` 中的 `"a": false` 一项再试，跳过甲就能保证判清。
+
+- `initial` 给出候选和**起初**的真假。每个状态须列同一组操作，每个操作至少一个「可见答复、操作后状态」对。拒答、超时、失去权限等后果须明写。同答的分支会合并，同一后继仍可带着相反的初始判断。
+- `possible` 时，`depth` 是最少能保证的最坏问数。`nodes` 从 0 开始，按 `ask` 和 `follow` 查到 `answer`。`first` 逐个列首问的最坏总问数，不能保证的为 `null`。
+- `blocked` 时，`trap` 给每一问列一条仍可能分不清的答复及后继编号。`pairwise` 另查预先缩到任一对相反候选时，是否每对都有办法。`evidence` 分别列能确证「是」或「否」的一条最短记录，空对象表示两种答案都无从确证。能遇到一条记录，和能保证得到它，分开看。
+- [实现](inquiry.py)默认最多展开 4096 个信息状态。主问题超限报 `unknown`，仅逐对复核超限则 `pairwise` 为 `null`。详见[判据与适用范围](../docs/design/INQUIRY-BOUNDARY.zh.md#finite)和[独立小表对照](tests/test_inquiry.py)。模型是否漏掉现场的问法或后果，要另查。
+
 ## 一份证据值不值得留到下一次？
 
 [两次决定的有限计算](information.py)用整数和分数给出最优期望收益。先写下现场、早到的消息、晚到的消息的联合分布。只做一次决定用 `static_value`，须提前承诺且承诺不改变报告用 `online_value`。如果保存、取样等动作改变后来还能看到什么，就给 `controlled_value` 每个动作下的联合分布。它们须有相同的现场与早期消息分布。事后按实际动作分组，未必能得到这些干预分布。
