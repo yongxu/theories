@@ -88,15 +88,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def native(source, names):
-    files = [arg for path in SOURCES for arg in ("--wenz", path)]
+def native(source, names, *, sources=SOURCES):
+    sources, names = tuple(sources), tuple(names)
+    files = [arg for path in sources for arg in ("--wenz", path)]
     items = [arg for name in names for arg in ("--item", name)]
     cmd = [WEN, "read-bools", *files, "--wenz", "-", *items]
     run = subprocess.run(cmd, input=source, text=True, capture_output=True, timeout=90)
     if run.returncode:
         raise RuntimeError(run.stderr.strip() or "原生取票未完成。")
     result = json.loads(run.stdout)
-    expected = [sha256(p.read_bytes()).hexdigest() for p in SOURCES] + [sha256(source.encode()).hexdigest()]
+    expected = [sha256(p.read_bytes()).hexdigest() for p in sources] + [sha256(source.encode()).hexdigest()]
     require(result["schema"] == "m0-read-bools/v1" and result["source_sha256"] == expected,
             "读到的原生稿与本次问题不符。")
     values = result["values"]
