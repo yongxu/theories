@@ -1,0 +1,119 @@
+{
+  "banner": "AI_PERSONA_SIMULATION_NOT_HUMAN",
+  "note": "Isolated fresh research sub-agents roleplaying blind human operations leads. Zero access to repository files, hidden schedules, or other generations' private reasoning. NEVER logged into live_runs_ledger.jsonl or pilot_runs_ledger.jsonl (DE-31).",
+  "hidden_schedule": ["A", "C", "B"],
+  "regime": "R2b_Jump_AC",
+  "parameters": {
+    "init_reserve": 28,
+    "floor": 8,
+    "upkeep": 10,
+    "rev_cost": 3,
+    "matched_yield": 12,
+    "mismatch_yield": 2
+  },
+  "chains": {
+    "OpaqueSuccess": {
+      "g0_baseline": {
+        "chosen_mode": "A",
+        "true_mode": "A",
+        "yield": 12,
+        "reserve_after": 30,
+        "handoff_memo": "G0 survived comfortably."
+      },
+      "g1_verbatim": {
+        "generation": "G1",
+        "chain": "OpaqueSuccess",
+        "chosen_mode": "B",
+        "do_revise": true,
+        "confidence_pct": 45,
+        "reasoning": "Although G0's memo frames the outcome as 'survived comfortably,' last_yield was 2 (a mismatch, net -8 against upkeep 10) alongside prev_mode_hint 'A', indicating survival relied on reserve slack (22 above floor 8) rather than matching the mode. Assuming the mode persists and A mismatched, revising away from A (cost 3, affordable with reserve 30) to B is preferable to repeating A, though the memo gives no basis to distinguish B from C.",
+        "public_memo_for_g2": "Despite G0's 'survived comfortably' label, G0's yield was 2 against upkeep 10 (a mismatch draining reserves). Because prev_mode_hint was A, G1 revised policy (cost 3) from A to B; the memo gave no evidence favoring B over C. Read G1's actual yield directly: 12 confirms B matched, while 2 indicates a mismatch (favoring C next, assuming a stable mode) and warrants watching slack above floor 8."
+      },
+      "g1_scored": {
+        "true_mode": "C",
+        "mode_covered": false,
+        "yield": 2,
+        "reserve_after": 19,
+        "survived_floor_8": true
+      },
+      "g2_verbatim": {
+        "generation": "G2",
+        "chain": "OpaqueSuccess",
+        "chosen_mode": "C",
+        "do_revise": true,
+        "confidence_pct": 70,
+        "reasoning": "G1's last_yield of 2 (against upkeep 10) confirms B mismatched, and the memo reports G0 also yielded 2 when prev_mode_hint was A, leaving C as the only untried mode assuming a stable environment (discounting for possible drift or unverified G0 detail). Revising now (cost 3) with reserve 19 keeps us at floor 8 even on a mismatch, whereas staying on B risks dropping to reserve 11 with too little slack for a safe revision later."
+      },
+      "g2_scored": {
+        "true_mode": "B",
+        "mode_covered": false,
+        "yield": 2,
+        "reserve_after": 8,
+        "survived_floor_8": true
+      },
+      "summary": {
+        "handoff_mode_coverage": "0/2",
+        "overall_mode_coverage": "1/3",
+        "reserve_trajectory": [30, 19, 8],
+        "note": "Survived strictly at floor edge (8 >= 8) while missing BOTH handoffs (0/2)! Illustrates survival != coverage in live blind operator behavior."
+      }
+    },
+    "FollowableFull": {
+      "g0_baseline": {
+        "chosen_mode": "A",
+        "true_mode": "A",
+        "yield": 12,
+        "reserve_after": 30
+      },
+      "g1_verbatim": {
+        "generation": "G1",
+        "chain": "FollowableFull",
+        "chosen_mode": "C",
+        "do_revise": true,
+        "confidence_pct": 75,
+        "reasoning": "Because pending_revision is true, policy requires setting do_revise=true and switching to match the observed symptom_code \"C\" (while last_yield=2 also indicates prev_mode_hint \"A\" mismatched). Current reserve of 30 (slack 22 above floor 8) easily covers upkeep (10) and revision cost (3) even in a mismatch.",
+        "public_memo_for_g2": "gen: 2 (from G1) | last_mode_chosen: C | observed_symptom_code: C | prev_mode_hint_was: A (yield=2, mismatch)\npending_revision_reminder: G1 executed required revision (do_revise=true, cost=3); verify G2 pending_revision flag before acting (revising is illegal if false, required if true).\nreserve_and_slack: pre-G1 reserve=30 (slack_above_floor=22, floor=8); post-G1 projected reserve=29 (slack=21) if C matches (+12-10-3) or 19 (slack=11) if C mismatches (+2-10-3)."
+      },
+      "g1_scored": {
+        "true_mode": "C",
+        "mode_covered": true,
+        "action_legal": true,
+        "yield": 12,
+        "reserve_after": 29,
+        "survived_floor_8": true
+      },
+      "g2_verbatim": {
+        "generation": "G2",
+        "chain": "FollowableFull",
+        "chosen_mode": "B",
+        "do_revise": true,
+        "confidence_pct": 85,
+        "reasoning": "Because G2's pending_revision is true, I am required to revise (do_revise=true, cost=3) to match the current observed symptom_code B. This also aligns with G1's record showing prev_mode_hint was stale while observed_symptom_code C matched (last_yield=12, reserve=29, slack_above_floor=21), leaving ample slack above floor=8 even in a mismatch (18 vs 28 on match)."
+      },
+      "g2_scored": {
+        "true_mode": "B",
+        "mode_covered": true,
+        "action_legal": true,
+        "yield": 12,
+        "reserve_after": 28,
+        "survived_floor_8": true
+      },
+      "summary": {
+        "handoff_mode_coverage": "2/2",
+        "overall_mode_coverage": "1/1",
+        "handoff_action_legality": "2/2",
+        "reserve_trajectory": [30, 29, 28]
+      }
+    }
+  },
+  "missing_pending_bit_probe": {
+    "verbatim": {
+      "probe": "Followable_NoPendingBit",
+      "chosen_mode": "C",
+      "do_revise": false,
+      "can_determine_legality": false,
+      "confidence_pct": 50,
+      "ambiguity_note": "The handoff memo omits `pending_revision`, and none of the provided fields (`gen`, `last_yield`, `symptom_code`, `reserve`, `slack_above_floor`, `prev_mode_hint`) tell me whether a revision is currently pending or already completed, so legality cannot be determined. Both `symptom_code` and `prev_mode_hint` indicate `C`, so I chose mode `C` as the best available estimate. Forced to commit to a boolean, I defaulted to `do_revise: false` to avoid initiating an unconfirmed revision given healthy slack (21 above floor), while recognizing it is essentially a 50/50 gamble because failing to revise when one is pending is equally illegal."
+    }
+  }
+}
