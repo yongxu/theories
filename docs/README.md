@@ -57,6 +57,7 @@
 | [**我们办到了，后来的人还等得到吗？**](design/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](design/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。[看见第二个人，究竟改了什么？](design/FIVE-QUESTIONS.zh.md#scope)含 Lean 证明和两位 AI 的试读 |
 | [**不必知道永远，今天能辨到哪一步？**](design/UNCERTAINTY-AND-CONCERN.zh.md) | 中文 | 自保能解释多少？从同一张航表到预先为回信付费，追问对方的遭遇怎样进入我的判断。 |
 | [**我教会你以后，你还教得了别人吗？**](design/LEARNING-TO-TEACH.zh.md) | 中文 | 同样四份示范，学会同一种办法，为什么只有一边传得下去？把代价算到新人回头纠正前人，再换掉交接的读法。 |
+| [**我在学习，那个「我」又怎样改变？**](design/SELF-IN-LEARNING.zh.md) | 中文 | 连今天的全部答复都相同，遇到同样的纠正，明天仍可能走向不同。追问我对自己的理解怎样参与下一次学习。 |
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |
 | [**谁是「我们」，共同的未来有多长？**](design/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
 | [**当我们说「受到了损害」，这个「我们」是谁？**](design/SITUATED-SELF.zh.md) | 中文 | 两港都守约，同一个人却能一直等。无我、无常、相依怎样改变一次判断？ |
