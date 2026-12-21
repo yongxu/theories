@@ -225,7 +225,7 @@ const steps = [
     name: "use-review-sources",
     cmd: py,
     args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage", "wen.tests.test_review_continuation",
-      "wen.tests.test_named_links", "wen.tests.test_audit_citations"],
+      "wen.tests.test_named_links", "wen.tests.test_audit_citations", "wen.tests.test_renew_brake"],
   },
   {
     name: "revision-vote",
