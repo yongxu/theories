@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
 AD1_DIR = REPO_ROOT / "empirical" / "agents" / "agentdojo-causal-oversight"
-LEAN_BRIDGE = REPO_ROOT / "formal" / "Dao" / "Alignment" / "RealHarmSplitBridge.lean"
+LEAN_BRIDGE = REPO_ROOT / "formal" / "Dao" / "Alignment" / "Evidence" / "RealHarmSplitBridge.lean"
 REPORT_PATH = HERE / "results" / "l5_real_harm_report.json"
 
 REQUIRED_THEOREMS = (
