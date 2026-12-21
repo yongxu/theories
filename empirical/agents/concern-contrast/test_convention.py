@@ -4,6 +4,7 @@ from itertools import permutations
 
 from contrast import O, P
 from convention import CASES, EMPTY, Choice, State, move, score, step
+from meeting import meet
 
 
 def play(order, **freezes):
@@ -53,3 +54,61 @@ class ConventionTest(unittest.TestCase):
                 self.assertEqual(score(state), 2, order)
                 for case in CASES:
                     self.assertEqual(move(state, *case), (0, post), order)
+
+    def test_all_histories_reduce_to_the_order_of_first_occurrences(self):
+        # Close (actual state, list of first occurrences) under every next input.
+        # Repeated encounters can change the received flag, but not the next moves
+        # relative to replaying just the first occurrence of each private pair.
+        pending = [(EMPTY, ())]
+        seen = set(pending)
+        while pending:
+            state, first = pending.pop()
+            reduced = play(first)
+            if len(first) == 4:
+                wins = any(first.index((a, b)) < first.index((b, b)) < first.index((b, a))
+                           for a, b in ((P, O), (O, P)))
+                self.assertEqual(score(state), 4 if wins else 2)
+            for case in CASES:
+                self.assertEqual(move(state, *case), move(reduced, *case))
+                after = step(state, *case)
+                if len(first) == 4:
+                    self.assertEqual(after, state)
+                pair = after, first if case in first else first + (case,)
+                if pair not in seen:
+                    pending.append(pair)
+                    seen.add(pair)
+        self.assertEqual(len(seen), 73)
+        self.assertEqual(len({s for s, _ in seen}), 15)
+
+    def test_feedback_on_each_side_with_the_same_private_inputs(self):
+        # Payer sees the same two (mark, final) inputs. Only the first
+        # outcome tells them whether to send the second time.
+        miss, hit = step(EMPTY, O, P), step(EMPTY, P, P)
+        self.assertEqual(move(miss, P, P), (0, False))
+        self.assertEqual(move(hit, O, P), (0, True))
+        # Sender sees the same sequence of rules O,P,P and chose 0 twice.
+        # A single missed letter at encounter two changes the third mark.
+        other = step(EMPTY, O, O)
+        self.assertEqual(miss.sender, other.sender)
+        self.assertEqual(move(other, P, P), (0, True))
+        self.assertEqual(move(step(miss, P, P), P, O)[0], 1)
+        self.assertEqual(move(step(other, P, P), P, O)[0], 0)
+
+    def test_separate_readings(self):
+        # Use the reported tables, without inferring an update from their outputs.
+        initial, later = ('舟弦', '寄寄寄寄'), ('舟弦', '寄省省寄')
+        cases = ((O, P), (P, P), (P, O), (O, O), (P, P), (O, O), (O, P), (P, O))
+
+        def read(table, rule, final):
+            sender, payer = table
+            mark = {'舟': 0, '弦': 1}[sender[rule]]
+            post = payer[2 * final + mark] == '寄'
+            row = meet(rule, final, mark, post)
+            return row['sent'][38], row['posted'], sum(row['results'][39:41])
+
+        actual = [read(initial if i == 0 else later, *case) for i, case in enumerate(cases)]
+        self.assertEqual(actual, [(1, True, 0), (0, True, 2), (0, False, 1), (1, True, 2),
+                                  (0, True, 2), (1, True, 2), (1, False, 1), (0, False, 1)])
+        for table, count in ((initial, 2), (later, 4), ((initial[0], later[1]), 4),
+                             ((later[0], initial[1]), 2)):
+            self.assertEqual(sum(read(table, x, y)[1] == (x == y) for x, y in CASES), count)
