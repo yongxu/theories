@@ -99,7 +99,7 @@ theorem usefulIffReadable (mark : Bool → Bool) :
 
 </details>
 
-它只核对固定读数的等价。学习过程、三种结局和修订界限靠上述有限推导和 Python 复算。与[两人轮流照抄同一叫法](../../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L440)不同，这里问一种差异能否改变另一个人下一次做的事。
+它只核对固定读数的等价。学习过程、三种结局和修订界限靠上述有限推导和 Python 复算。旧题研究[两人轮流照抄同一叫法](../../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean#L474)，这里问一种差异能否改变另一个人下一次做的事。
 
 这里停。我们给了两人辨认自己处境、记住经历、愿意试寄和重新分号的能力。尚未解释这些能力本身怎样形成。要再试，先找一处原本无人指定该看哪道题的交接。若固定看第 38 题或按列举顺序配对仍能重现，就不能凭成功声称发现了表达的办法。
 
