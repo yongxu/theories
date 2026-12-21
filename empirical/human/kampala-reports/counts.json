@@ -1,0 +1,96 @@
+{
+  "rows": 6883,
+  "usable_rows": 5770,
+  "repeated_cells": 805,
+  "mixed_cells": 228,
+  "all_sources": {
+    "sources": 1064,
+    "cells": 5826,
+    "usable": 5153,
+    "first_no": {
+      "total": 147,
+      "once": 103,
+      "continued_same": 22,
+      "later_other": 22
+    },
+    "first_yes": {
+      "total": 917,
+      "once": 137,
+      "continued_same": 465,
+      "later_other": 315
+    },
+    "no_before_first_yes": {
+      "1": 19,
+      "2": 3,
+      "none": 125
+    },
+    "filters": [
+      {
+        "k": 1,
+        "tails": 44,
+        "sources_lost": 22,
+        "hidden": 103,
+        "usable_lost": 54
+      },
+      {
+        "k": 2,
+        "tails": 11,
+        "sources_lost": 3,
+        "hidden": 20,
+        "usable_lost": 4
+      },
+      {
+        "k": 3,
+        "tails": 4,
+        "sources_lost": 0,
+        "hidden": 8,
+        "usable_lost": 0
+      }
+    ]
+  },
+  "no_repeated_cells": {
+    "sources": 594,
+    "cells": 2445,
+    "usable": 2133,
+    "first_no": {
+      "total": 115,
+      "once": 86,
+      "continued_same": 15,
+      "later_other": 14
+    },
+    "first_yes": {
+      "total": 479,
+      "once": 117,
+      "continued_same": 235,
+      "later_other": 127
+    },
+    "no_before_first_yes": {
+      "1": 11,
+      "2": 3,
+      "none": 101
+    },
+    "filters": [
+      {
+        "k": 1,
+        "tails": 29,
+        "sources_lost": 14,
+        "hidden": 58,
+        "usable_lost": 31
+      },
+      {
+        "k": 2,
+        "tails": 7,
+        "sources_lost": 3,
+        "hidden": 13,
+        "usable_lost": 4
+      },
+      {
+        "k": 3,
+        "tails": 1,
+        "sources_lost": 0,
+        "hidden": 5,
+        "usable_lost": 0
+      }
+    ]
+  }
+}
