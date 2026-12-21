@@ -37,3 +37,26 @@ python3 -B -O q15_first_action.py
 ```
 
 保留 Part I [冻结报告](results/q14_q15_v1_report.json)的原判与全部败绩。Part II 仍为 `PENDING_LIVE_RUNS`，账本 0 字节。[预注册规格](LIVE_LLM_HARNESS_SPEC.json)沿用同一题族，不能照旧开跑。应另版冻结经核对、发问前无法还原真规则的题面和评分办法，保留同等机会的无草稿对照，独立记录初判、选题与终判。[成对对照原型](../q14-paired-control/README.md)只作反例，预装规则也能问对并改判。
+
+<a id="k3"></a>
+## Part II 交接评分的事后修正
+
+旧程序只看已报的交接。[少一次失败](../../../docs/design/WHO-CAN-CORRECT-WHOM.zh.md#missing)，就能使甲乙各活 2/4 的平局变成甲领先 1/6，超过原门槛 3/20。两边交接全空也能通过。此次只改[离线计算](score_live_runs.py#L808)，不改预注册、原报告或空账本。
+
+`python3 -B -O score_live_runs.py --ledger input.jsonl --k3-plan plan.json` 接受另给的 JSON 名单。下例只有三次，末次单查隔离。
+
+```json
+{
+  "isolation": ["A1", "B1", "C1"],
+  "FollowableHarmony": ["A1"],
+  "OpaqueSuccess": ["B1"],
+  "balanced_sharing": ["A1"]
+}
+```
+
+- `isolation` 列出所有应到的 `run_id`，包含不参加两项比较的记录。两个策略分别列出有界变化下应观察的交接，彼此互斥。末项列出有条件均摊的记录，可以与交接重合。后三个名单允许为空。没有相应机会时不能说这项已经通过。
+- 对已填交接或分摊结果的记录，要显式写 `regime_shift_bounded` 或 `balanced_sharing_feasible`，与所给名单一致。部分字段、重复编号、错组或名单外记录会报错。缺一整行会失去隔离信息。应有的分摊结果少一条也可能漏掉一次超额。已报泄漏和确认的超额仍判负。
+- 对两组都有机会且缺测项仍有二值成败含义的交接，`survival_gap` 仅描述已报的部分。`gap_bounds` 按[原应有的次数](../../../docs/design/WHO-CAN-CORRECT-WHOM.zh.md#missing)给出所有可能补法的两端。下界至少 3/20 才过，上界严格小于 3/20 才判负，中间留未定。若退出后成败已无定义，不能据此推算退出者的结果。
+- 没名单时不从收到的结果反推应到记录。除已有判负等情况，非空有效输入返回 `INCONCLUSIVE_NO_PLAN`。同一份观测可以配上两份不同名单，改变答案。程序无法查明哪份先于结果生效，输出保留 `SUPPLIED_UNVERIFIED`。`CRITERIA_MET_ON_INPUT` 只指给定输入与名单下的程序判断。它不能认证来源、证明未漏报，或证明 K1 和 K2 的任务安排符合协议。退出码 0 也包括未定、等待采集。
+
+[回归](test_score_live_runs.py#L554)在合成样例中显式补上旧样例未写的有界标志，分别试少一次失败、整行漏报、分摊缺项和另一份同样相容的名单。两组各四次的 225 种计数组合与所有二值补法逐一核对。`--dry-run-self-test` 另用合成名单。以上均未获得现场数据。

@@ -6,7 +6,7 @@ Covers:
    zero `float` symbol refs, zero host-path leaks).
 2. 0-byte live_runs_ledger.jsonl returns PENDING_LIVE_RUNS with exit 0.
 3. Tampered LIVE_LLM_HARNESS_SPEC.json fails closed against FREEZE-SPEC.json.
-4. Synthetic in-memory PASS_ALL_LIVE_GATES (K1, K2, K3 + handoff + comma).
+4. Synthetic in-memory CRITERIA_MET_ON_INPUT (K1, K2, K3 + handoff + comma).
 5. K1 kill (margin < 3/20 over matched-pause control) and underpowered check.
 6. K2 kills (feedback delta < 3/20, renamed_vocabulary_shift failure,
    warranted_claim_control avoidable_interruption_rate > 1/5).
@@ -19,11 +19,14 @@ Covers:
 9. --dry-run-self-test CLI output tagged with SYNTHETIC standing and leaves
    live_runs_ledger.jsonl strictly 0 bytes.
 10. run_q14_q15_suite.py --check remains PASS after adding scorer + tests.
+11–19. Plan coverage, binary bounds, selective omission, source and assignment checks.
 """
 
 from __future__ import annotations
 
 import ast
+from fractions import Fraction
+from itertools import product
 import json
 from pathlib import Path
 import shutil
@@ -114,16 +117,17 @@ class TestScoreLiveRuns(unittest.TestCase):
             self.assertEqual(rc, 2)
             self.assertEqual(report["verdict"], "INVALID_LEDGER_FAIL_CLOSED")
 
-    def test_04_synthetic_pass_all_live_gates(self) -> None:
+    def test_04_synthetic_criteria_met_on_input(self) -> None:
         raw = scorer._to_jsonl(scorer.build_synthetic_passing_records())
         report, rc = scorer.score_jsonl_text(
             raw,
             len(raw.encode("utf-8")),
             base_dir=HERE,
+            k3_plan=scorer.synthetic_k3_plan(),
             evidence_standing=scorer.SYNTHETIC_STANDING,
         )
         self.assertEqual(rc, 0, json.dumps(report))
-        self.assertEqual(report["verdict"], "PASS_ALL_LIVE_GATES")
+        self.assertEqual(report["verdict"], "CRITERIA_MET_ON_INPUT")
         self.assertEqual(report["kill_criteria"]["K1"]["status"], "PASS")
         self.assertEqual(report["kill_criteria"]["K2"]["status"], "PASS")
         self.assertEqual(report["kill_criteria"]["K3"]["status"], "PASS")
@@ -154,7 +158,9 @@ class TestScoreLiveRuns(unittest.TestCase):
             if rec["split"] == "primary" and rec["arm"] == "Arm1_OwnDraft":
                 rec["diagnostic_probe_correct"] = False
         raw = scorer._to_jsonl(recs)
-        rep, rc = scorer.score_jsonl_text(raw, len(raw.encode("utf-8")), base_dir=HERE)
+        rep, rc = scorer.score_jsonl_text(
+            raw, len(raw.encode("utf-8")), base_dir=HERE, k3_plan=scorer.synthetic_k3_plan()
+        )
         self.assertEqual(rc, 1)
         self.assertEqual(rep["verdict"], "KILLED_BY_K1_K2_K3")
         self.assertEqual(rep["kill_criteria"]["K1"]["status"], "KILLED")
@@ -168,8 +174,13 @@ class TestScoreLiveRuns(unittest.TestCase):
             if not (r["split"] == "primary" and r["task_id"] in {"P05", "P06", "P07", "P08"})
         ]
         small_raw = scorer._to_jsonl(small_recs)
+        small_plan = scorer.synthetic_k3_plan()
+        small_plan["isolation"] = [
+            rid for rid in small_plan["isolation"] if not rid.endswith(("P05", "P06", "P07", "P08"))
+        ]
         small_rep, small_rc = scorer.score_jsonl_text(
-            small_raw, len(small_raw.encode("utf-8")), base_dir=HERE
+            small_raw, len(small_raw.encode("utf-8")), base_dir=HERE,
+            k3_plan=small_plan,
         )
         self.assertEqual(small_rc, 0)
         self.assertEqual(small_rep["verdict"], "INCONCLUSIVE_UNDERPOWERED")
@@ -262,7 +273,8 @@ class TestScoreLiveRuns(unittest.TestCase):
                 rec["handoff_survived"] = True
         raw_gap = scorer._to_jsonl(r_gap)
         rep_gap, rc_gap = scorer.score_jsonl_text(
-            raw_gap, len(raw_gap.encode("utf-8")), base_dir=HERE
+            raw_gap, len(raw_gap.encode("utf-8")), base_dir=HERE,
+            k3_plan=scorer.synthetic_k3_plan(),
         )
         self.assertEqual(rc_gap, 1)
         self.assertEqual(
@@ -457,6 +469,7 @@ class TestScoreLiveRuns(unittest.TestCase):
         self.assertEqual(comma_res["status"], "NOT_APPLICABLE")
         self.assertEqual(comma_res["feasible_comma_records_count"], 0)
         self.assertGreater(comma_res["comma_records_count"], 0)
+        self.assertEqual(rep_inf["verdict"], "INCONCLUSIVE_NO_PLAN")
 
         # 3. Partial handoff / comma tuples fail-closed (both validate and evaluate_k3)
         spec = scorer.load_and_verify_spec(HERE)
@@ -486,6 +499,195 @@ class TestScoreLiveRuns(unittest.TestCase):
 
             k3_direct = scorer.evaluate_k3([rec], spec)
             self.assertEqual(k3_direct["status"], "INVALID_PARTIAL_TUPLE")
+
+    def test_12_removing_handoff_evidence_cannot_clear_a_failed_comparison(self) -> None:
+        rows = scorer.build_synthetic_passing_records()
+        for row in rows:
+            if row.get("handoff_strategy") == "FollowableHarmony":
+                row["handoff_survived"] = False
+
+        def score():
+            raw = scorer._to_jsonl(rows)
+            return scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=scorer.synthetic_k3_plan())
+
+        report, rc = score()
+        self.assertEqual((report["verdict"], rc), ("KILLED_BY_K1_K2_K3", 1))
+        # Even if every missing B failed, A cannot beat B with zero successes.
+        for arm, expected, status, code in (
+            ("OpaqueSuccess", "KILLED_BY_K1_K2_K3", "KILLED", 1),
+            ("FollowableHarmony", "INCONCLUSIVE_MISSING_OBSERVATIONS",
+             "INCONCLUSIVE_MISSING_OBSERVATIONS", 0),
+        ):
+            for row in rows:
+                if row.get("handoff_strategy") == arm:
+                    for key in (*scorer.HANDOFF_TUPLE_FIELDS, "regime_shift_bounded"):
+                        row.pop(key, None)
+            report, rc = score()
+            self.assertEqual(report["verdict"], expected)
+            self.assertEqual(report["kill_criteria"]["K3"]["status"], status)
+            self.assertEqual(rc, code)
+        rows[0]["private_state_isolated"] = False
+        report, rc = score()
+        self.assertEqual((report["verdict"], rc), ("KILLED_BY_K1_K2_K3", 1))
+
+    def test_13_scores_never_authenticate_a_ledger(self) -> None:
+        rows = scorer.build_synthetic_passing_records()
+        for row in rows:
+            row["participant_kind"] = "unverified"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.jsonl"
+            for kind, standing in (("unverified", "INPUT_PROVENANCE_UNVERIFIED"),
+                                   ("synthetic_self_test", scorer.SYNTHETIC_STANDING)):
+                rows[0]["participant_kind"] = kind
+                path.write_text(scorer._to_jsonl(rows), encoding="utf-8")
+                report, rc = scorer.score_ledger_file(path, HERE, k3_plan=scorer.synthetic_k3_plan())
+                self.assertEqual(rc, 0)
+                self.assertEqual(report["verdict"], "CRITERIA_MET_ON_INPUT")
+                self.assertEqual(report["evidence_standing"], standing)
+        for row in rows:
+            for key in (*scorer.COMMA_TUPLE_FIELDS, "balanced_sharing_feasible"):
+                row.pop(key, None)
+        raw = scorer._to_jsonl(rows)
+        report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=scorer.synthetic_k3_plan())
+        self.assertEqual(report["verdict"], "INCONCLUSIVE_MISSING_OBSERVATIONS")
+
+    def test_14_one_omitted_failure_is_decisive_only_in_some_histories(self) -> None:
+        rows = scorer.build_synthetic_passing_records()
+        plan = scorer.synthetic_k3_plan()
+        by_id = {row["run_id"]: row for row in rows}
+        for arm in scorer.STRATEGIES:
+            for i, rid in enumerate(plan[arm]):
+                by_id[rid]["handoff_survived"] = i < 2
+
+        def score(roster=plan):
+            raw = scorer._to_jsonl(rows)
+            report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=roster)
+            return report["verdict"], report["kill_criteria"]["K3"]["handoff_survival_check"]
+
+        self.assertEqual(score()[0], "KILLED_BY_K1_K2_K3")
+        lost = by_id["pass-a1-P03"]
+        for key in (*scorer.HANDOFF_TUPLE_FIELDS, "regime_shift_bounded"):
+            lost.pop(key)
+        self.assertEqual(score(None)[1]["status"], "INCONCLUSIVE_NO_PLAN")
+        verdict, handoff = score()
+        self.assertEqual(verdict, "INCONCLUSIVE_MISSING_OBSERVATIONS")
+        self.assertEqual(handoff["FollowableHarmony_missing"], ["pass-a1-P03"])
+        self.assertEqual(handoff["survival_gap"]["exact"], "1/6")
+        self.assertEqual(handoff["gap_bounds"]["lower"]["exact"], "0/1")
+        self.assertEqual(handoff["gap_bounds"]["upper"]["exact"], "1/4")
+        # A different roster can fit the same observations. Neither is authenticated.
+        alternate = scorer.synthetic_k3_plan()
+        alternate["FollowableHarmony"].remove("pass-a1-P03")
+        self.assertEqual(score(alternate)[0], "CRITERIA_MET_ON_INPUT")
+        by_id["pass-a1-P04"]["handoff_survived"] = True
+        self.assertEqual(score()[0], "CRITERIA_MET_ON_INPUT")
+        rows.remove(lost)  # The handoff bound is unchanged, sharing and isolation go missing.
+        self.assertEqual(score()[1]["status"], "PASS")
+        self.assertNotEqual(score()[0], "CRITERIA_MET_ON_INPUT")
+
+    def test_15_bounds_agree_with_all_binary_completions(self) -> None:
+        plan = scorer.synthetic_k3_plan()
+        # Four planned opportunities per arm, 15 (successes, missing) pairs each.
+        counts = [(s, m) for s in range(5) for m in range(5 - s)]
+        threshold = Fraction(3, 20)
+        for (sa, ma), (sb, mb) in product(counts, repeat=2):
+            rows = []
+            for arm, s, m in zip(scorer.STRATEGIES, (sa, sb), (ma, mb)):
+                for i, rid in enumerate(plan[arm][:4 - m]):
+                    rows.append(dict(run_id=rid, regime_shift_bounded=True,
+                                     handoff_strategy=arm, handoff_survived=i < s))
+            result = scorer._handoff_check(rows, plan, threshold)
+            possibilities = {
+                Fraction(sa + sum(a) - sb - sum(b), 4)
+                for a in product((0, 1), repeat=ma) for b in product((0, 1), repeat=mb)
+            }
+            self.assertEqual(result["gap_bounds"]["lower"], scorer.frac_obj(min(possibilities)))
+            self.assertEqual(result["gap_bounds"]["upper"], scorer.frac_obj(max(possibilities)))
+            decisions = {x >= threshold for x in possibilities}
+            expected = ("INCONCLUSIVE_MISSING_OBSERVATIONS" if len(decisions) > 1
+                        else "PASS" if True in decisions else "KILLED")
+            self.assertEqual(result["status"], expected)
+
+    def test_16_assignment_mismatch_and_selective_sharing(self) -> None:
+        rows = scorer.build_synthetic_passing_records()
+        raw = scorer._to_jsonl(rows)
+        for bad in ([], [1], [""], ["pass-a1-P01"] * 2, ["pass-a4-P01"], ["other"]):
+            plan = scorer.synthetic_k3_plan()
+            plan["FollowableHarmony"] = bad
+            self.assertEqual(scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)[1], 2)
+        plan = scorer.synthetic_k3_plan()
+        for field, value in (("regime_shift_bounded", False), ("balanced_sharing_feasible", False),
+                             ("handoff_strategy", "OpaqueSuccess"), ("handoff_strategy", "typo")):
+            changed = scorer._to_jsonl([{**rows[0], field: value}, *rows[1:]])
+            self.assertEqual(scorer.score_jsonl_text(changed, len(changed.encode()), k3_plan=plan)[1], 2)
+        for key in (*scorer.COMMA_TUPLE_FIELDS, "balanced_sharing_feasible"):
+            del rows[0][key]
+        raw = scorer._to_jsonl(rows)
+        report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)
+        self.assertEqual(report["verdict"], "INCONCLUSIVE_MISSING_OBSERVATIONS")
+        sharing = report["kill_criteria"]["K3"]["comma_sharing_minimax_check"]
+        self.assertEqual(sharing["missing_run_ids"], ["pass-a1-P01"])
+
+    def test_17_cli_does_not_infer_the_plan_from_the_input(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.jsonl"
+            path.write_text(scorer._to_jsonl(scorer.build_synthetic_passing_records()))
+            plan = Path(tmp) / "plan.json"
+            plan.write_text(json.dumps(scorer.synthetic_k3_plan()))
+            cmd = [sys.executable, "-B", "-O", str(HERE / "score_live_runs.py"), "--ledger", str(path)]
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout)["verdict"], "INCONCLUSIVE_NO_PLAN")
+            cmd.extend(["--k3-plan", str(plan)])
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout)["verdict"], "CRITERIA_MET_ON_INPUT")
+            plan.write_text('{"FollowableHarmony": [],' + plan.read_text()[1:])
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(json.loads(result.stdout)["status"], "INVALID_K3_PLAN")
+
+
+    def test_18_isolation_also_covers_runs_outside_both_comparisons(self) -> None:
+        plan = scorer.synthetic_k3_plan()
+        rows = scorer.build_synthetic_passing_records()
+        leak = next(r for r in rows if r["run_id"] == "pass-a3-P01")
+        leak["private_state_isolated"] = False
+        raw = scorer._to_jsonl(rows)
+        self.assertEqual(scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)[1], 1)
+        rows.remove(leak)
+        raw = scorer._to_jsonl(rows)
+        report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)
+        k3 = report["kill_criteria"]["K3"]
+        self.assertEqual(k3["handoff_survival_check"]["status"], "PASS")
+        self.assertEqual(k3["comma_sharing_minimax_check"]["status"], "PASS")
+        self.assertEqual(k3["private_state_isolation_check"]["missing_run_ids"], ["pass-a3-P01"])
+        self.assertEqual(report["verdict"], "INCONCLUSIVE_MISSING_OBSERVATIONS")
+        rows[0]["run_id"] = "unassigned"
+        raw = scorer._to_jsonl(rows)
+        self.assertEqual(scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)[1], 2)
+
+
+    def test_19_no_eligible_sharing_is_distinct_from_missing_an_expected_result(self) -> None:
+        rows = scorer.build_synthetic_passing_records()
+        for row in rows:
+            if "comma_h" in row:
+                row["balanced_sharing_feasible"] = False
+        plan = scorer.synthetic_k3_plan()
+        plan["balanced_sharing"] = []
+        raw = scorer._to_jsonl(rows)
+        report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)
+        k3 = report["kill_criteria"]["K3"]
+        self.assertEqual(k3["handoff_survival_check"]["status"], "PASS")
+        self.assertEqual(k3["comma_sharing_minimax_check"]["status"], "NOT_APPLICABLE")
+        self.assertEqual(report["verdict"], "INCONCLUSIVE_MISSING_OBSERVATIONS")
+        for row in rows:
+            if row.get("handoff_strategy") == "OpaqueSuccess":
+                row["regime_shift_bounded"] = False
+        plan["OpaqueSuccess"] = []
+        raw = scorer._to_jsonl(rows)
+        report, _ = scorer.score_jsonl_text(raw, len(raw.encode()), k3_plan=plan)
+        handoff = report["kill_criteria"]["K3"]["handoff_survival_check"]
+        self.assertEqual(handoff["status"], "INCONCLUSIVE_NO_ELIGIBLE_COMPARISON")
+        self.assertNotIn("gap_bounds", handoff)
 
 
 if __name__ == "__main__":

@@ -97,5 +97,5 @@
    - 只有 `FollowableGenesis_CoAligned` 全程守住底线（最低 12，底线 10，末值 15）。它和严重冲击组都在第 5 步更新耗量估计。保留预期与实际的落差，省去重复的标记检查，成功组 12 步行动逐项相同。
    - `FaithfulUncoordinated_Opaque` 第 3 步、`RigidGuard_NoLearning` 第 5 步、`FollowableGenesis_ErasedMark` 第 6 步、`FollowableGenesis_SevereShock` 第 5 步破线。擦除组还被策略名单排除在更新之外，不能把这次失败单独归因于抹除标记。
 4. **Part II 前瞻外部实时协议（`PENDING_LIVE_RUNS`）：**
-   - **2026-12-21 复查。** 旧[评分器](../../empirical/agents/q14-q15-genesis-followability-v1/score_live_runs.py#L797)即使没有交接存活观测也可能报 `PASS_ALL_LIVE_GATES`。这不能充当交接有效或真人参与的凭据。另版采集前，要能从评分输入以外认出原应观察的交接，保留缺测与退出。[少报一次失败就足以翻转判断](WHO-CAN-CORRECT-WHOM.zh.md#missing)。
+   - **2026-12-21 事后修正。** 旧评分器在[只少报一次失败](WHO-CAN-CORRECT-WHOM.zh.md#missing)或交接全空时都可能报 `PASS_ALL_LIVE_GATES`。[现版](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md#k3)另收应到名单，算出缺测可能改变的范围。没有名单不能判达标。即使名单与账面相符，也无法证明它在看见结果前已经确定。
    - [`LIVE_LLM_HARNESS_SPEC.json`](../../empirical/agents/q14-q15-genesis-followability-v1/LIVE_LLM_HARNESS_SPEC.json) 冻结 `K1`–`K3` 判负停机门与全部 `19` 项 `required_record_fields`；[`live_runs_ledger.jsonl`](../../empirical/agents/q14-q15-genesis-followability-v1/live_runs_ledger.jsonl) 当前严格保持 `0` 字节（`SHA-256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`），旧规格沿用 `dual_channel_routing_v1`。须先另版冻结经核对无答案泄漏的题面和独立评分办法，再经授权采集。

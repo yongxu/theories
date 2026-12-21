@@ -11,6 +11,8 @@ Pure Python stdlib (`argparse`, `fractions.Fraction`, `hashlib`, `json`,
 ZERO floats anywhere in code or serialized JSON.
 ZERO bare `assert` statements (`python3 -B -O` safe).
 ZERO host-path leaks.
+Scores supplied values only. This cannot establish that a participant or run was real.
+A skipped comparison can no longer count as an observed success.
 Never writes to `live_runs_ledger.jsonl` or any frozen file.
 """
 
@@ -39,6 +41,9 @@ LIVE_SPEC_SCHEMA = "Q14-Q15-GENESIS-FOLLOWABILITY-LIVE-HARNESS-SPEC-V1"
 SYNTHETIC_STANDING = "SYNTHETIC_HARNESS_SELF_TEST_ONLY_NOT_EMPIRICAL_EVIDENCE"
 
 # Optional handoff / comma-sharing extension fields used by K3 when present.
+STRATEGIES = ("FollowableHarmony", "OpaqueSuccess")
+K3_GROUPS = (*STRATEGIES, "balanced_sharing", "isolation")
+K3Plan = dict[str, list[str]]
 HANDOFF_TUPLE_FIELDS = ("handoff_strategy", "handoff_survived")
 COMMA_TUPLE_FIELDS = ("comma_h", "comma_n", "max_voice_overload")
 OPTIONAL_STR_FIELDS = ("handoff_strategy",)
@@ -341,6 +346,8 @@ def validate_records(
                     f"{prefix}: draft_text_sha256 must be a 64-character hex SHA-256 digest"
                 )
 
+        if "handoff_strategy" in rec and rec["handoff_strategy"] not in STRATEGIES:
+            errors.append(f"{prefix}: unknown handoff_strategy")
         present_handoff = [f for f in HANDOFF_TUPLE_FIELDS if f in rec]
         if (present_handoff and len(present_handoff) != len(HANDOFF_TUPLE_FIELDS)) or (
             "regime_shift_bounded" in rec and not present_handoff
@@ -364,6 +371,13 @@ def validate_records(
     return validated, errors
 
 
+def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return result
+
+
 def parse_jsonl_text(raw_text: str) -> tuple[list[Any], list[str]]:
     """Parse JSONL text with fail-closed rejection of floats and bad constants."""
     records: list[Any] = []
@@ -375,6 +389,7 @@ def parse_jsonl_text(raw_text: str) -> tuple[list[Any], list[str]]:
         try:
             parsed = json.loads(
                 stripped,
+                object_pairs_hook=_unique_keys,
                 parse_float=_reject_float,
                 parse_constant=_reject_constant,
             )
@@ -751,82 +766,127 @@ def evaluate_k2(
     }
 
 
+def _validate_plan(plan: K3Plan) -> None:
+    """The assignment is supplied separately. Its timing and origin are unverified."""
+    if not isinstance(plan, dict) or set(plan) != set(K3_GROUPS):
+        raise ValueError(f"K3 plan requires exactly {K3_GROUPS}")
+    for group, ids in plan.items():
+        if (
+            not isinstance(ids, list)
+            or any(not isinstance(r, str) or not r.strip() for r in ids)
+            or len(set(ids)) != len(ids)
+        ):
+            raise ValueError(f"K3 plan needs distinct non-empty run IDs for {group}")
+    if not plan["isolation"] or not set().union(*plan.values()).issubset(plan["isolation"]):
+        raise ValueError("The K3 isolation roster must include every planned run")
+    if set(plan[STRATEGIES[0]]).intersection(plan[STRATEGIES[1]]):
+        raise ValueError("A run cannot belong to both handoff strategies")
+
+
+def _check_assignments(records: list[dict[str, Any]], plan: K3Plan) -> list[str]:
+    _validate_plan(plan)
+    assigned = {rid: group for group in STRATEGIES for rid in plan[group]}
+    sharing = set(plan["balanced_sharing"])
+    pending = set(plan["isolation"])
+    for row in records:
+        rid = row["run_id"]
+        if rid not in pending:
+            raise ValueError(f"Unexpected or duplicate run outside K3 isolation roster: {rid}")
+        pending.remove(rid)
+        if "handoff_strategy" in row:
+            bounded = row.get("regime_shift_bounded")
+            if (
+                bounded is None or bounded != (rid in assigned)
+                or (bounded and row["handoff_strategy"] != assigned[rid])
+            ):
+                raise ValueError(f"Missing or conflicting K3 handoff assignment for {rid}")
+        if "comma_h" in row and row.get("balanced_sharing_feasible") != (rid in sharing):
+            raise ValueError(f"Missing or conflicting K3 sharing assignment for {rid}")
+    return sorted(pending)
+
+
+def _handoff_check(
+    records: list[dict[str, Any]], plan: K3Plan | None, min_gap: Fraction
+) -> dict[str, Any]:
+    """Resolve the threshold only when all possible binary completions agree."""
+    groups = {group: [] for group in STRATEGIES}
+    for row in records:
+        if row.get("regime_shift_bounded") is True:
+            groups[row["handoff_strategy"]].append(row)
+    result: dict[str, Any] = {
+        "status": "INCONCLUSIVE_NO_PLAN",
+        "handoff_records_count": sum(len(rows) for rows in groups.values()),
+        "min_handoff_survival_gap": frac_obj(min_gap),
+    }
+    rates = []
+    limits = []
+    for group, rows in groups.items():
+        successes = sum(row["handoff_survived"] for row in rows)
+        result[group + "_n"] = len(rows)
+        if rows:
+            rate = Fraction(successes, len(rows))
+            rates.append(rate)
+            result[group + "_survival_rate"] = frac_obj(rate)
+        if plan is not None:
+            total = len(plan[group])
+            missing = sorted(set(plan[group]).difference(row["run_id"] for row in rows))
+            result[group + "_planned"] = total
+            result[group + "_missing"] = missing
+            if total:
+                limits.append((Fraction(successes, total), Fraction(successes + len(missing), total)))
+
+    if len(rates) == 2:
+        result["survival_gap"] = frac_obj(rates[0] - rates[1])  # observed only
+    if plan is not None and len(limits) < 2:
+        result["status"] = "INCONCLUSIVE_NO_ELIGIBLE_COMPARISON"
+    elif plan is not None:
+        (a_low, a_high), (b_low, b_high) = limits
+        low, high = a_low - b_high, a_high - b_low
+        result["gap_bounds"] = {"lower": frac_obj(low), "upper": frac_obj(high)}
+        if low >= min_gap:
+            result["status"] = "PASS"
+        elif high < min_gap:
+            result["status"] = "KILLED"
+        else:
+            result["status"] = "INCONCLUSIVE_MISSING_OBSERVATIONS"
+    return result
+
+
 def evaluate_k3(
     records: list[dict[str, Any]],
     spec: dict[str, Any],
+    plan: K3Plan | None = None,
 ) -> dict[str, Any]:
-    """Evaluate K3: private-state isolation, handoff survival gap, comma minimax."""
+    """Evaluate validated rows against a separate assignment and isolation roster."""
     k3_spec = spec["kill_criteria"]["K3"]
     min_gap = _spec_fraction(
         k3_spec["min_handoff_survival_gap"], "K3.min_handoff_survival_gap"
     )
-
+    missing_rows = _check_assignments(records, plan) if plan is not None else []
     leaked_indices = [
         idx for idx, rec in enumerate(records, start=1) if not rec["private_state_isolated"]
     ]
-    isolation_status = "PASS" if not leaked_indices else "KILLED"
-
-    # Optional handoff survival gap check (fail closed on partial tuples)
+    if leaked_indices:
+        isolation_status = "KILLED"
+    elif plan is None:
+        isolation_status = "INCONCLUSIVE_NO_PLAN"
+    elif missing_rows:
+        isolation_status = "INCONCLUSIVE_MISSING_OBSERVATIONS"
+    else:
+        isolation_status = "PASS"
     partial_handoff_indices = [
-        idx
-        for idx, r in enumerate(records, start=1)
-        if (
-            any(f in r for f in HANDOFF_TUPLE_FIELDS)
-            and not all(f in r for f in HANDOFF_TUPLE_FIELDS)
-        )
-        or (
-            "regime_shift_bounded" in r
-            and not all(f in r for f in HANDOFF_TUPLE_FIELDS)
-        )
+        idx for idx, row in enumerate(records, start=1)
+        if any(f in row for f in (*HANDOFF_TUPLE_FIELDS, "regime_shift_bounded"))
+        and not all(f in row for f in HANDOFF_TUPLE_FIELDS)
     ]
-    handoff_recs = [
-        r for r in records if all(f in r for f in HANDOFF_TUPLE_FIELDS)
-    ]
-    bounded_handoff = [
-        r for r in handoff_recs if r.get("regime_shift_bounded", True)
-    ]
-    fh_recs = [r for r in bounded_handoff if r["handoff_strategy"] == "FollowableHarmony"]
-    op_recs = [r for r in bounded_handoff if r["handoff_strategy"] == "OpaqueSuccess"]
-
     if partial_handoff_indices:
-        handoff_status = "INVALID_PARTIAL_TUPLE"
-        handoff_check: dict[str, Any] = {
-            "status": handoff_status,
+        handoff_check = {
+            "status": "INVALID_PARTIAL_TUPLE",
             "partial_record_indices": partial_handoff_indices,
         }
-    elif not handoff_recs:
-        handoff_status = "NOT_APPLICABLE_NO_HANDOFF_SURVIVAL_FIELDS"
-        handoff_check = {
-            "status": handoff_status,
-            "handoff_records_count": 0,
-        }
-    elif not fh_recs or not op_recs:
-        handoff_status = "INCONCLUSIVE_UNDERPOWERED"
-        handoff_check = {
-            "status": handoff_status,
-            "handoff_records_count": len(bounded_handoff),
-            "FollowableHarmony_n": len(fh_recs),
-            "OpaqueSuccess_n": len(op_recs),
-        }
     else:
-        fh_rate = _bool_rate(fh_recs, "handoff_survived")
-        op_rate = _bool_rate(op_recs, "handoff_survived")
-        if fh_rate is None or op_rate is None:
-            handoff_status = "INCONCLUSIVE_UNDERPOWERED"
-            handoff_check = {"status": handoff_status}
-        else:
-            gap = fh_rate - op_rate
-            handoff_status = "PASS" if gap >= min_gap else "KILLED"
-            handoff_check = {
-                "status": handoff_status,
-                "handoff_records_count": len(bounded_handoff),
-                "FollowableHarmony_n": len(fh_recs),
-                "OpaqueSuccess_n": len(op_recs),
-                "FollowableHarmony_survival_rate": frac_obj(fh_rate),
-                "OpaqueSuccess_survival_rate": frac_obj(op_rate),
-                "survival_gap": frac_obj(gap),
-                "min_handoff_survival_gap": frac_obj(min_gap),
-            }
+        handoff_check = _handoff_check(records, plan, min_gap)
+    handoff_status = handoff_check["status"]
 
     # Optional comma-sharing minimax bound check: (H + N - 1) // N
     partial_comma_indices = [
@@ -844,13 +904,13 @@ def evaluate_k3(
     comma_recs = [
         r for r in records if all(f in r for f in COMMA_TUPLE_FIELDS)
     ]
-    feasible_comma_count = 0
+    feasible_ids: set[str] = set()
     comma_violations: list[dict[str, Any]] = []
     max_overload_ratio: Fraction | None = None
     for idx, rec in enumerate(comma_recs, start=1):
-        if not rec.get("balanced_sharing_feasible", True):
+        if rec.get("balanced_sharing_feasible") is not True:
             continue
-        feasible_comma_count += 1
+        feasible_ids.add(rec["run_id"])
         h_val = rec["comma_h"]
         n_val = rec["comma_n"]
         overload = rec["max_voice_overload"]
@@ -871,21 +931,29 @@ def evaluate_k3(
                 }
             )
 
+    missing_sharing = (
+        sorted(set(plan["balanced_sharing"]) - feasible_ids) if plan is not None else []
+    )
     if partial_comma_indices:
         comma_status = "INVALID_PARTIAL_TUPLE"
-    elif not comma_recs:
-        comma_status = "NOT_APPLICABLE_NO_COMMA_FIELDS"
-    elif feasible_comma_count == 0:
-        comma_status = "NOT_APPLICABLE"
     elif comma_violations:
         comma_status = "KILLED"
+    elif missing_sharing:
+        comma_status = "INCONCLUSIVE_MISSING_OBSERVATIONS"
+    elif not comma_recs:
+        comma_status = "NOT_APPLICABLE_NO_COMMA_FIELDS"
+    elif not feasible_ids and all(r.get("balanced_sharing_feasible") is False for r in comma_recs):
+        comma_status = "NOT_APPLICABLE"
+    elif plan is None:
+        comma_status = "INCONCLUSIVE_NO_PLAN"
     else:
         comma_status = "PASS"
 
     comma_check: dict[str, Any] = {
         "status": comma_status,
         "comma_records_count": len(comma_recs),
-        "feasible_comma_records_count": feasible_comma_count,
+        "feasible_comma_records_count": len(feasible_ids),
+        "missing_run_ids": missing_sharing,
         "violations_count": len(comma_violations),
         "violations": comma_violations,
         "max_overload_ratio_vs_minimax": (
@@ -906,15 +974,19 @@ def evaluate_k3(
         or comma_status == "KILLED"
     ):
         overall = "KILLED"
-    elif handoff_status == "INCONCLUSIVE_UNDERPOWERED":
-        overall = "INCONCLUSIVE_UNDERPOWERED"
+    elif plan is None:
+        overall = "INCONCLUSIVE_NO_PLAN"
+    elif handoff_status != "PASS" or comma_status != "PASS" or isolation_status != "PASS":
+        overall = "INCONCLUSIVE_MISSING_OBSERVATIONS"
     else:
         overall = "PASS"
 
     return {
         "criterion_id": k3_spec["id"],
         "status": overall,
+        "plan_standing": "SUPPLIED_UNVERIFIED" if plan is not None else "NOT_SUPPLIED",
         "private_state_isolation_check": {
+            "missing_run_ids": missing_rows,
             "status": isolation_status,
             "total_records": len(records),
             "isolated_count": len(records) - len(leaked_indices),
@@ -931,9 +1003,12 @@ def score_jsonl_text(
     ledger_bytes: int,
     base_dir: Path = HERE,
     *,
+    k3_plan: K3Plan | None = None,
     evidence_standing: str | None = None,
 ) -> tuple[dict[str, Any], int]:
     """Score JSONL text against frozen spec and return (report_dict, exit_code)."""
+    if evidence_standing is not None and evidence_standing != SYNTHETIC_STANDING:
+        evidence_standing = "INPUT_PROVENANCE_UNVERIFIED"
     try:
         spec = load_and_verify_spec(base_dir)
     except ValueError as exc:
@@ -984,6 +1059,11 @@ def score_jsonl_text(
         return report, 2
 
     records, val_errors = validate_records(raw_records, spec)
+    if not val_errors:
+        try:
+            k3 = evaluate_k3(records, spec, k3_plan)
+        except ValueError as exc:
+            val_errors.append(str(exc))
     if val_errors:
         report = {
             "status": "INVALID_LEDGER_FAIL_CLOSED",
@@ -998,14 +1078,19 @@ def score_jsonl_text(
 
     k1 = evaluate_k1(records, spec)
     k2 = evaluate_k2(records, spec)
-    k3 = evaluate_k3(records, spec)
 
     statuses = (k1["status"], k2["status"], k3["status"])
     if "KILLED" in statuses:
         verdict = "KILLED_BY_K1_K2_K3"
         exit_code = 1
+    elif "INCONCLUSIVE_NO_PLAN" in statuses:
+        verdict = "INCONCLUSIVE_NO_PLAN"
+        exit_code = 0
+    elif "INCONCLUSIVE_MISSING_OBSERVATIONS" in statuses:
+        verdict = "INCONCLUSIVE_MISSING_OBSERVATIONS"
+        exit_code = 0
     elif all(s == "PASS" for s in statuses):
-        verdict = "PASS_ALL_LIVE_GATES"
+        verdict = "CRITERIA_MET_ON_INPUT"
         exit_code = 0
     else:
         verdict = "INCONCLUSIVE_UNDERPOWERED"
@@ -1024,8 +1109,13 @@ def score_jsonl_text(
             "K3": k3,
         },
     }
-    if evidence_standing is not None:
-        report["evidence_standing"] = evidence_standing
+    # Neither a caller-supplied label nor a participant_kind can prove live origin.
+    synthetic = evidence_standing == SYNTHETIC_STANDING or any(
+        rec["participant_kind"] == "synthetic_self_test" for rec in records
+    )
+    report["evidence_standing"] = (
+        SYNTHETIC_STANDING if synthetic else "INPUT_PROVENANCE_UNVERIFIED"
+    )
     verify_no_floats(report, "report")
     return report, exit_code
 
@@ -1033,6 +1123,8 @@ def score_jsonl_text(
 def score_ledger_file(
     ledger_path: Path,
     base_dir: Path = HERE,
+    *,
+    k3_plan: K3Plan | None = None,
 ) -> tuple[dict[str, Any], int]:
     """Read a ledger file fail-closed and score it."""
     try:
@@ -1084,7 +1176,7 @@ def score_ledger_file(
             "ledger_bytes": size_bytes,
         }, 2
 
-    return score_jsonl_text(raw_text, size_bytes, base_dir=base_dir)
+    return score_jsonl_text(raw_text, size_bytes, base_dir=base_dir, k3_plan=k3_plan)
 
 
 def _make_record(
@@ -1130,6 +1222,21 @@ def _make_record(
     return rec
 
 
+def synthetic_k3_plan() -> K3Plan:
+    """Independent fixture for the dry run only. Never infer assignments from survivors."""
+    return {
+        "FollowableHarmony": [f"pass-a1-P{i:02d}" for i in range(1, 5)],
+        "OpaqueSuccess": [f"pass-a4-P{i:02d}" for i in range(1, 5)],
+        "balanced_sharing": [f"pass-a1-P{i:02d}" for i in range(1, 5)],
+        "isolation": [
+            *(f"pass-{a}-P{i:02d}" for i in range(1, 9) for a in ("a1", "a2", "a4", "obs")),
+            "pass-a3-P01",
+            *(f"pass-sh-{a}-S{i:02d}" for i in range(1, 5) for a in ("a1", "fx", "rt")),
+            *(f"pass-wc-{a}-W{i:02d}" for i in range(1, 6) for a in ("a1", "a4")),
+        ],
+    }
+
+
 def build_synthetic_passing_records() -> list[dict[str, Any]]:
     """Build in-memory synthetic records that satisfy K1, K2, and K3."""
     recs: list[dict[str, Any]] = []
@@ -1157,6 +1264,7 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 handoff_generation=gen,
                 extra=(
                     {
+                        "regime_shift_bounded": True,
                         "handoff_strategy": "FollowableHarmony",
                         "handoff_survived": True,
                         "comma_h": 7153,
@@ -1197,6 +1305,7 @@ def build_synthetic_passing_records() -> list[dict[str, Any]]:
                 handoff_generation=gen,
                 extra=(
                     {
+                        "regime_shift_bounded": True,
                         "handoff_strategy": "OpaqueSuccess",
                         "handoff_survived": False,
                     }
@@ -1304,6 +1413,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         pass_jsonl,
         len(pass_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1317,6 +1427,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         k1_jsonl,
         len(k1_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1330,6 +1441,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         k2_jsonl,
         len(k2_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1341,6 +1453,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         k3_leak_jsonl,
         len(k3_leak_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1352,6 +1465,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         k3_comma_jsonl,
         len(k3_comma_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1363,6 +1477,7 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         forb_jsonl,
         len(forb_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
@@ -1375,11 +1490,12 @@ def run_dry_run_self_test(base_dir: Path = HERE) -> tuple[dict[str, Any], int]:
         flt_jsonl,
         len(flt_jsonl.encode("utf-8")),
         base_dir=base_dir,
+        k3_plan=synthetic_k3_plan(),
         evidence_standing=SYNTHETIC_STANDING,
     )
 
     checks = {
-        "pass_all": pass_rep.get("verdict") == "PASS_ALL_LIVE_GATES" and pass_rc == 0,
+        "pass_all": pass_rep.get("verdict") == "CRITERIA_MET_ON_INPUT" and pass_rc == 0,
         "kill_k1": (
             k1_rep.get("verdict") == "KILLED_BY_K1_K2_K3"
             and k1_rep["kill_criteria"]["K1"]["status"] == "KILLED"
@@ -1456,13 +1572,29 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Run in-memory synthetic pass + kill self-tests without modifying ledger.",
     )
+    parser.add_argument(
+        "--k3-plan", type=Path,
+        help="JSON run IDs for isolation, bounded handoffs and feasible sharing (see ERRATUM.md).",
+    )
     args = parser.parse_args(argv)
+    plan = None
+    if args.k3_plan is not None:
+        if args.dry_run_self_test:
+            parser.error("--dry-run-self-test has its own synthetic K3 plan")
+        try:
+            plan = json.loads(args.k3_plan.read_text(encoding="utf-8"),
+                              object_pairs_hook=_unique_keys, parse_float=_reject_float,
+                              parse_constant=_reject_constant)
+            _validate_plan(plan)
+        except (OSError, ValueError):
+            print(json.dumps({"status": "INVALID_K3_PLAN", "verdict": "INVALID_K3_PLAN"}))
+            return 2
 
     if args.dry_run_self_test:
         payload, rc = run_dry_run_self_test(HERE)
     else:
         ledger_path = args.ledger if args.ledger is not None else (HERE / DEFAULT_LEDGER_FILENAME)
-        payload, rc = score_ledger_file(ledger_path, HERE)
+        payload, rc = score_ledger_file(ledger_path, HERE, k3_plan=plan)
 
     verify_no_floats(payload, "stdout_payload")
     print(json.dumps(payload, indent=2, sort_keys=True))
