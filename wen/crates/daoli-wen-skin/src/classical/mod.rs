@@ -26,9 +26,11 @@
 //! For signatures: no brackets, no ASCII, no `->`, `=>`, `:`, `@`; the only marks are
 //! `。，、；`. Grouping comes from particles, fixed order and naming steps.
 
-/// Authored definitions, pointwise equations and proofs for self-maps.
+/// Authored definitions, pointwise equations and proofs for self-maps (Stage-0 frozen prototype).
 pub mod art;
 pub mod complete;
+/// General full-dependent-type formal Classical Chinese authoring & self-extension layer.
+pub mod general;
 mod lexer;
 mod notation;
 mod parser;

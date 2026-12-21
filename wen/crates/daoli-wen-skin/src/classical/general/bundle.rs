@@ -1,0 +1,221 @@
+//! Intent-Preserving Handoff Bundle (`GeneralBundle`), Surface-Drift Detector
+//! (`compare_bundles`, catching G2: identical `FaceId`/`RootId` yet divergent
+//! surface conventions/continuations), and Independent-Author Definition
+//! Comparison (`compare_definitions`, realizing G7).
+
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use daoli_wen_ti::{FaceId, RootId};
+
+use super::elab_bridge::{probe_definition_equivalence, FillBackReport, GeneralError, GeneralSession};
+use super::notation::NotationSnapshot;
+use super::precedence::PrecedenceSnapshot;
+
+/// One grouping entry inspected by `问读`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadingEntry {
+    pub index: usize,
+    pub grouping: String,
+    pub class_id: usize,
+    pub term_repr: String,
+}
+
+/// One kernel definitional equivalence class of groupings found by `问读`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadingClass {
+    pub class_id: usize,
+    pub representative: String,
+    pub groupings: Vec<String>,
+}
+
+/// Complete kernel-checked report of a `问读` interrogation.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadingReport {
+    pub total_groupings: usize,
+    pub all_equivalent: bool,
+    pub classes: Vec<ReadingClass>,
+    pub entries: Vec<ReadingEntry>,
+}
+
+/// Snapshot of a derived inference rule (`推曰`).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct DerivedRuleSnapshot {
+    pub name: String,
+    pub theorem: String,
+    pub params: Vec<String>,
+    pub expansion: Option<String>,
+}
+
+/// One kernel-admitted, dual-edition-verified chapter inside a [`GeneralBundle`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VerifiedChapter {
+    pub id: String,
+    pub zh_label: String,
+    pub en_label: String,
+    pub face: FaceId,
+    pub root: RootId,
+    pub face_hex: String,
+    pub root_hex: String,
+    pub canonical_zh_wenz: String,
+    pub canonical_en_wenz: String,
+    pub dual_edition_verified: bool,
+    pub readings: Vec<ReadingReport>,
+    pub fill_backs: Vec<FillBackReport>,
+    pub verbatim_chapter_source: String,
+    pub notations_after: Vec<NotationSnapshot>,
+    pub precedence_after: PrecedenceSnapshot,
+}
+
+/// Complete intent-preserving handoff bundle emitted by the general Wen compiler.
+///
+/// Carries BOTH the kernel identities (`FaceId`, `RootId`, canonical ZH/EN
+/// `.wenz`) AND the verbatim human source + active surface conventions
+/// (notations, mixfix templates, precedence DAG, derived rules) so a successor
+/// can audit whether two kernel-identical handoffs silently diverged in surface
+/// meaning or continuation behavior (G2).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GeneralBundle {
+    pub verbatim_source: String,
+    pub chapters: Vec<VerifiedChapter>,
+    pub active_notations: Vec<NotationSnapshot>,
+    pub active_precedence: PrecedenceSnapshot,
+    pub active_derived_rules: Vec<DerivedRuleSnapshot>,
+}
+
+/// Itemized comparison between two [`GeneralBundle`]s.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BundleComparison {
+    pub same_chapter_count: bool,
+    pub same_faces: bool,
+    pub same_roots: bool,
+    pub surface_conventions_equal: bool,
+    /// True when both bundles produce bit-identical `FaceId` & `RootId` for every
+    /// chapter YET carry divergent surface conventions (notations, precedence,
+    /// derived rules, or per-chapter convention snapshots) — the G2 hazard!
+    pub kernel_identical_but_surface_divergent: bool,
+    pub notation_diffs: Vec<String>,
+    pub precedence_diffs: Vec<String>,
+    pub rule_diffs: Vec<String>,
+    pub source_differs: bool,
+}
+
+/// Compare two verified [`GeneralBundle`]s to detect silent surface-convention
+/// drift even when `FaceId` and `RootId` are bit-identical (G2).
+pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison {
+    let same_chapter_count = a.chapters.len() == b.chapters.len();
+    let same_faces = same_chapter_count
+        && a.chapters.iter().zip(&b.chapters).all(|(x, y)| x.face == y.face);
+    let same_roots = same_chapter_count
+        && a.chapters.iter().zip(&b.chapters).all(|(x, y)| x.root == y.root);
+
+    let mut notation_diffs = Vec::new();
+    for n in &a.active_notations {
+        if !b.active_notations.contains(n) {
+            notation_diffs.push(format!("仅甲稿含记法: [{}] {} := {}", n.kind, n.surface, n.expansion));
+        }
+    }
+    for n in &b.active_notations {
+        if !a.active_notations.contains(n) {
+            notation_diffs.push(format!("仅乙稿含记法: [{}] {} := {}", n.kind, n.surface, n.expansion));
+        }
+    }
+
+    let mut precedence_diffs = Vec::new();
+    for e in &a.active_precedence.edges {
+        if !b.active_precedence.edges.contains(e) {
+            precedence_diffs.push(format!("仅甲稿含定读: {} 先于 {}", e.tighter, e.looser));
+        }
+    }
+    for e in &b.active_precedence.edges {
+        if !a.active_precedence.edges.contains(e) {
+            precedence_diffs.push(format!("仅乙稿含定读: {} 先于 {}", e.tighter, e.looser));
+        }
+    }
+    for (op, assoc) in &a.active_precedence.assoc {
+        if !b.active_precedence.assoc.contains(&(op.clone(), *assoc)) {
+            precedence_diffs.push(format!("仅甲稿含结合性: {} {}", op, assoc.label_zh()));
+        }
+    }
+    for (op, assoc) in &b.active_precedence.assoc {
+        if !a.active_precedence.assoc.contains(&(op.clone(), *assoc)) {
+            precedence_diffs.push(format!("仅乙稿含结合性: {} {}", op, assoc.label_zh()));
+        }
+    }
+
+    let mut rule_diffs = Vec::new();
+    for r in &a.active_derived_rules {
+        if !b.active_derived_rules.contains(r) {
+            rule_diffs.push(format!("仅甲稿含推法: {} 依 {}", r.name, r.theorem));
+        }
+    }
+    for r in &b.active_derived_rules {
+        if !a.active_derived_rules.contains(r) {
+            rule_diffs.push(format!("仅乙稿含推法: {} 依 {}", r.name, r.theorem));
+        }
+    }
+
+    let per_chapter_conventions_equal = same_chapter_count
+        && a.chapters.iter().zip(&b.chapters).all(|(x, y)| {
+            x.notations_after == y.notations_after && x.precedence_after == y.precedence_after
+        });
+
+    let surface_conventions_equal = notation_diffs.is_empty()
+        && precedence_diffs.is_empty()
+        && rule_diffs.is_empty()
+        && per_chapter_conventions_equal;
+
+    let kernel_identical_but_surface_divergent =
+        same_faces && same_roots && !surface_conventions_equal;
+
+    BundleComparison {
+        same_chapter_count,
+        same_faces,
+        same_roots,
+        surface_conventions_equal,
+        kernel_identical_but_surface_divergent,
+        notation_diffs,
+        precedence_diffs,
+        rule_diffs,
+        source_differs: a.verbatim_source != b.verbatim_source,
+    }
+}
+
+/// Three-way epistemic verdict when comparing two independently authored definitions (G7).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum EquivalenceVerdict {
+    /// Proved definitionally equal for ALL inputs by `WenLiLaw` (`Eq.refl`).
+    DefinitionallyEquivalent,
+    /// Separated by a concrete witness input where `lhs` and `rhs` diverge in the kernel.
+    WitnessedDivergence {
+        witness: String,
+        lhs_whnf: String,
+        rhs_whnf: String,
+    },
+    /// Agreed on every tested sample input, yet NOT proved definitionally equal everywhere
+    /// (explicitly refuses to conflate finite sample agreement with universal equivalence!).
+    AgreedOnSamplesOnly {
+        tested_count: usize,
+    },
+}
+
+/// Result of comparing two definitions in a session (G7).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DefinitionComparison {
+    pub name_a: String,
+    pub name_b: String,
+    pub verdict: EquivalenceVerdict,
+}
+
+/// Compare two definitions `name_a` and `name_b` in `session` (G7):
+/// distinguishes universal definitional equivalence, witnessed divergence, and
+/// sample-only agreement.
+pub fn compare_definitions(
+    session: &GeneralSession,
+    name_a: &str,
+    name_b: &str,
+    sample_arg_lists: &[Vec<&str>],
+) -> Result<DefinitionComparison, GeneralError> {
+    probe_definition_equivalence(session, name_a, name_b, sample_arg_lists)
+}

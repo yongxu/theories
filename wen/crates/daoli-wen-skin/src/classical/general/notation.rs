@@ -1,0 +1,857 @@
+//! General author-defined notations (`记法`) and arbitrary-arity mixfix
+//! sentence templates (`句曰`), expanding to arbitrary dependent-type [`GenTerm`]s.
+//!
+//! Features:
+//! - Prefix (`前缀`), infix (`中缀`), postfix (`后缀`), and arbitrary-arity
+//!   mixfix templates (`句曰 「lit0 〔p0〕 lit1 〔p1〕 ...」 := template`).
+//! - Arbitrary argument reordering and repeated slot usage.
+//! - Type/level/context omission markers (`省型(e)`, `省阶(e)`, `省境(T)`) inside
+//!   any template body, resolved against `daoli_wen_skin::engine::Sem`.
+//! - Capture-avoiding template instantiation (alpha-renames bound variables in a
+//!   template body whenever they would capture free variables of an argument).
+//! - Non-retroactive snapshotting: earlier chapters/declarations are never
+//!   rewritten by later notations.
+//! - Rule A1 strict ambiguity refusal: duplicate operator roles or overlapping
+//!   mixfix matches are refused with explicit diagnostics.
+
+use alloc::boxed::Box;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::format;
+use alloc::string::String;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use crate::ast::LevelAst;
+
+/// Surface level expression before `省阶(...)` completion.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum GenLevel {
+    Concrete(LevelAst),
+    Succ(Box<GenLevel>),
+    Max(Box<GenLevel>, Box<GenLevel>),
+    IMax(Box<GenLevel>, Box<GenLevel>),
+    /// `省阶(e)`: infer universe `u` where `type_of(e) : Sort u`.
+    InferOf(Box<GenTerm>),
+    /// `省型阶(T)`: infer universe `u` where `T : Sort u`.
+    InferSortOf(Box<GenTerm>),
+}
+
+/// Binder in a [`GenTerm`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GenBinder {
+    pub name: String,
+    pub ty: GenTerm,
+}
+
+/// Match arm in a [`GenTerm`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GenArm {
+    pub ctor: String,
+    pub binders: Vec<String>,
+    pub body: GenTerm,
+}
+
+/// A step in an equational proof chain (`步证`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct EqStep {
+    pub rhs: GenTerm,
+    pub justification: GenTerm,
+}
+
+/// General dependent-type surface term (extends `crate::ast::Term` with
+/// template slots, omission markers, equational chains, and derived rule calls).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum GenTerm {
+    Prop,
+    Type(GenLevel),
+    Sort(GenLevel),
+    Ident(String),
+    /// Placeholder slot inside a notation/mixfix template body.
+    Slot(String),
+    /// `(@ name l...)`.
+    Inst {
+        name: String,
+        levels: Vec<GenLevel>,
+    },
+    Arrow {
+        doms: Vec<GenTerm>,
+        cod: Box<GenTerm>,
+    },
+    Forall {
+        binders: Vec<GenBinder>,
+        body: Box<GenTerm>,
+    },
+    Fun {
+        binders: Vec<GenBinder>,
+        body: Box<GenTerm>,
+    },
+    App {
+        head: Box<GenTerm>,
+        args: Vec<GenTerm>,
+    },
+    Let {
+        name: String,
+        ty: Box<GenTerm>,
+        val: Box<GenTerm>,
+        body: Box<GenTerm>,
+    },
+    Match {
+        scrutinee: Box<GenTerm>,
+        motive: Box<GenTerm>,
+        arms: Vec<GenArm>,
+    },
+    Fix {
+        name: String,
+        ty: Box<GenTerm>,
+        body: Box<GenTerm>,
+    },
+    /// `省型(e)`: recover the inferred type of `e`.
+    InferType(Box<GenTerm>),
+    /// `省境(T)`: recover the unique local binder in scope whose type equals `T`.
+    InferCtx(Box<GenTerm>),
+    /// `步证`: `起 e0 = e1 由 pf1 = e2 由 pf2 止`.
+    EqChain {
+        start: Box<GenTerm>,
+        steps: Vec<EqStep>,
+    },
+    /// `推 rule(arg1, arg2, ...)`: derived inference rule call.
+    RuleCall {
+        rule: String,
+        args: Vec<GenTerm>,
+    },
+}
+
+/// Fixity of a single-operator notation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Fixity {
+    Prefix,
+    Infix,
+    Postfix,
+}
+
+impl Fixity {
+    pub fn label_zh(self) -> &'static str {
+        match self {
+            Fixity::Prefix => "前缀",
+            Fixity::Infix => "中缀",
+            Fixity::Postfix => "后缀",
+        }
+    }
+}
+
+/// One prefix, infix, or postfix notation rule.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct OpNotation {
+    pub fixity: Fixity,
+    pub symbol: String,
+    /// Slot names in surface order (1 for Prefix/Postfix, 2 for Infix).
+    pub slots: Vec<String>,
+    /// Expansion template (may reference `GenTerm::Slot(...)`).
+    pub body: GenTerm,
+}
+
+/// One element of a mixfix sentence template pattern.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum MixfixPart {
+    /// Literal keyword/symbol token(s) that must match verbatim.
+    Lit(String),
+    /// Named expression hole `〔name〕`.
+    Hole(String),
+}
+
+/// One general mixfix sentence template (`句曰 「...」 := body`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MixfixTemplate {
+    pub raw_pattern: String,
+    pub parts: Vec<MixfixPart>,
+    pub slots: Vec<String>,
+    pub body: GenTerm,
+}
+
+/// Canonical snapshot of a notation for bundle archival and divergence detection.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct NotationSnapshot {
+    pub kind: String,
+    pub surface: String,
+    pub expansion: String,
+}
+
+/// Notation table error.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NotationError {
+    pub code: &'static str,
+    pub msg: String,
+}
+
+impl NotationError {
+    fn new(code: &'static str, msg: impl Into<String>) -> Self {
+        Self { code, msg: msg.into() }
+    }
+}
+
+/// Active author-defined notations & mixfix templates, persisted across chapters.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct NotationTable {
+    prefix: BTreeMap<String, OpNotation>,
+    infix: BTreeMap<String, OpNotation>,
+    postfix: BTreeMap<String, OpNotation>,
+    mixfix: Vec<MixfixTemplate>,
+    /// All custom symbolic tokens (for longest-match lexing).
+    symbols: BTreeSet<String>,
+}
+
+impl NotationTable {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn extra_symbols(&self) -> &BTreeSet<String> {
+        &self.symbols
+    }
+
+    pub fn get_prefix(&self, sym: &str) -> Option<&OpNotation> {
+        self.prefix.get(sym)
+    }
+
+    pub fn get_infix(&self, sym: &str) -> Option<&OpNotation> {
+        self.infix.get(sym)
+    }
+
+    pub fn get_postfix(&self, sym: &str) -> Option<&OpNotation> {
+        self.postfix.get(sym)
+    }
+
+    pub fn has_infix(&self, sym: &str) -> bool {
+        self.infix.contains_key(sym)
+    }
+
+    pub fn mixfix_templates(&self) -> &[MixfixTemplate] {
+        &self.mixfix
+    }
+
+    /// Register a prefix, infix, or postfix notation.
+    pub fn add_op(&mut self, note: OpNotation) -> Result<(), NotationError> {
+        if note.symbol.is_empty() {
+            return Err(NotationError::new("E-GEN-NOTE", "记法符号不能为空"));
+        }
+        let expected_slots = match note.fixity {
+            Fixity::Prefix | Fixity::Postfix => 1,
+            Fixity::Infix => 2,
+        };
+        if note.slots.len() != expected_slots {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!(
+                    "{}记法「{}」需要 {} 个占位符，实际给了 {} 个",
+                    note.fixity.label_zh(),
+                    note.symbol,
+                    expected_slots,
+                    note.slots.len()
+                ),
+            ));
+        }
+        // Check duplicate slot names.
+        if note.slots.len() == 2 && note.slots[0] == note.slots[1] {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!("记法「{}」的两个占位符不能同名（「{}」）", note.symbol, note.slots[0]),
+            ));
+        }
+        // Check that all slots referenced in body are declared.
+        let mut refs = BTreeSet::new();
+        collect_slots(&note.body, &mut refs);
+        for r in &refs {
+            if !note.slots.contains(r) {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE",
+                    format!("记法「{}」展开式引用了未声明的占位符「{}」", note.symbol, r),
+                ));
+            }
+        }
+        // Refuse duplicate registration in the same fixity, or infix+postfix conflict.
+        match note.fixity {
+            Fixity::Prefix => {
+                if self.prefix.contains_key(&note.symbol) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE-CONFLICT",
+                        format!("前缀记法「{}」已定义，不得重复声明", note.symbol),
+                    ));
+                }
+                self.symbols.insert(note.symbol.clone());
+                self.prefix.insert(note.symbol.clone(), note);
+            }
+            Fixity::Infix => {
+                if self.infix.contains_key(&note.symbol) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE-CONFLICT",
+                        format!("中缀记法「{}」已定义，不得重复声明", note.symbol),
+                    ));
+                }
+                if self.postfix.contains_key(&note.symbol) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE-CONFLICT",
+                        format!("符号「{}」已作后缀记法，不得再作中缀记法（防断句歧义）", note.symbol),
+                    ));
+                }
+                self.symbols.insert(note.symbol.clone());
+                self.infix.insert(note.symbol.clone(), note);
+            }
+            Fixity::Postfix => {
+                if self.postfix.contains_key(&note.symbol) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE-CONFLICT",
+                        format!("后缀记法「{}」已定义，不得重复声明", note.symbol),
+                    ));
+                }
+                if self.infix.contains_key(&note.symbol) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE-CONFLICT",
+                        format!("符号「{}」已作中缀记法，不得再作后缀记法（防断句歧义）", note.symbol),
+                    ));
+                }
+                self.symbols.insert(note.symbol.clone());
+                self.postfix.insert(note.symbol.clone(), note);
+            }
+        }
+        Ok(())
+    }
+
+    /// Register a general mixfix sentence template (`句曰`).
+    pub fn add_mixfix(&mut self, tmpl: MixfixTemplate) -> Result<(), NotationError> {
+        if tmpl.slots.is_empty() {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!("句式「{}」至少须含一个〔占位符〕", tmpl.raw_pattern),
+            ));
+        }
+        // Require at least one literal token so the mixfix is syntactically anchored.
+        let has_lit = tmpl.parts.iter().any(|p| matches!(p, MixfixPart::Lit(_)));
+        if !has_lit {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!("句式「{}」须包含至少一个固定词/记号以锚定句式", tmpl.raw_pattern),
+            ));
+        }
+        // Forbid two adjacent holes with no separator literal between them (always ambiguous).
+        if tmpl.parts.windows(2).any(|w| matches!(w, [MixfixPart::Hole(_), MixfixPart::Hole(_)])) {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!("句式「{}」中两个〔占位符〕不得直接相邻（缺乏分隔词必生歧义）", tmpl.raw_pattern),
+            ));
+        }
+        // Check duplicate slot names.
+        let mut seen = BTreeSet::new();
+        for s in &tmpl.slots {
+            if !seen.insert(s.clone()) {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE",
+                    format!("句式「{}」中占位符「{}」重复出现", tmpl.raw_pattern, s),
+                ));
+            }
+        }
+        // Check body slot references.
+        let mut refs = BTreeSet::new();
+        collect_slots(&tmpl.body, &mut refs);
+        for r in &refs {
+            if !seen.contains(r) {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE",
+                    format!("句式「{}」展开式引用了未声明的占位符「{}」", tmpl.raw_pattern, r),
+                ));
+            }
+        }
+        // Refuse structurally identical skeleton (same sequence of literals & hole positions).
+        let skel = mixfix_skeleton(&tmpl.parts);
+        for existing in &self.mixfix {
+            if mixfix_skeleton(&existing.parts) == skel {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE-CONFLICT",
+                    format!(
+                        "句式「{}」与已有句式「{}」骨架相同（规则 A1 禁止重叠句式）",
+                        tmpl.raw_pattern, existing.raw_pattern
+                    ),
+                ));
+            }
+        }
+        for p in &tmpl.parts {
+            if let MixfixPart::Lit(lit) = p {
+                self.symbols.insert(lit.clone());
+            }
+        }
+        self.mixfix.push(tmpl);
+        Ok(())
+    }
+
+    /// Snapshot all active notations in deterministic canonical order.
+    pub fn snapshot(&self) -> Vec<NotationSnapshot> {
+        let mut out = Vec::new();
+        for n in self.prefix.values() {
+            out.push(NotationSnapshot {
+                kind: String::from("前缀"),
+                surface: format!("{} 〔{}〕", n.symbol, n.slots[0]),
+                expansion: fmt_gen_term(&n.body),
+            });
+        }
+        for n in self.infix.values() {
+            out.push(NotationSnapshot {
+                kind: String::from("中缀"),
+                surface: format!("〔{}〕 {} 〔{}〕", n.slots[0], n.symbol, n.slots[1]),
+                expansion: fmt_gen_term(&n.body),
+            });
+        }
+        for n in self.postfix.values() {
+            out.push(NotationSnapshot {
+                kind: String::from("后缀"),
+                surface: format!("〔{}〕 {}", n.slots[0], n.symbol),
+                expansion: fmt_gen_term(&n.body),
+            });
+        }
+        for m in &self.mixfix {
+            out.push(NotationSnapshot {
+                kind: String::from("句式"),
+                surface: m.raw_pattern.clone(),
+                expansion: fmt_gen_term(&m.body),
+            });
+        }
+        out.sort();
+        out
+    }
+}
+
+fn mixfix_skeleton(parts: &[MixfixPart]) -> Vec<Option<&str>> {
+    parts
+        .iter()
+        .map(|p| match p {
+            MixfixPart::Lit(s) => Some(s.as_str()),
+            MixfixPart::Hole(_) => None,
+        })
+        .collect()
+}
+
+/// Collect all `GenTerm::Slot` names referenced in `t`.
+pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
+    match t {
+        GenTerm::Prop | GenTerm::Ident(_) => {}
+        GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
+        GenTerm::Slot(s) => {
+            out.insert(s.clone());
+        }
+        GenTerm::Inst { levels, .. } => {
+            for l in levels {
+                collect_level_slots(l, out);
+            }
+        }
+        GenTerm::Arrow { doms, cod } => {
+            for d in doms {
+                collect_slots(d, out);
+            }
+            collect_slots(cod, out);
+        }
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            for b in binders {
+                collect_slots(&b.ty, out);
+            }
+            collect_slots(body, out);
+        }
+        GenTerm::App { head, args } => {
+            collect_slots(head, out);
+            for a in args {
+                collect_slots(a, out);
+            }
+        }
+        GenTerm::Let { ty, val, body, .. } => {
+            collect_slots(ty, out);
+            collect_slots(val, out);
+            collect_slots(body, out);
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            collect_slots(scrutinee, out);
+            collect_slots(motive, out);
+            for arm in arms {
+                collect_slots(&arm.body, out);
+            }
+        }
+        GenTerm::Fix { ty, body, .. } => {
+            collect_slots(ty, out);
+            collect_slots(body, out);
+        }
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) => collect_slots(e, out),
+        GenTerm::EqChain { start, steps } => {
+            collect_slots(start, out);
+            for st in steps {
+                collect_slots(&st.rhs, out);
+                collect_slots(&st.justification, out);
+            }
+        }
+        GenTerm::RuleCall { args, .. } => {
+            for a in args {
+                collect_slots(a, out);
+            }
+        }
+    }
+}
+
+fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
+    match l {
+        GenLevel::Concrete(_) => {}
+        GenLevel::Succ(a) => collect_level_slots(a, out),
+        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
+            collect_level_slots(a, out);
+            collect_level_slots(b, out);
+        }
+        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => collect_slots(e, out),
+    }
+}
+
+/// Collect all free identifier names in `t` (for capture-avoiding substitution).
+fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+    match t {
+        GenTerm::Prop | GenTerm::Slot(_) => {}
+        GenTerm::Type(l) | GenTerm::Sort(l) => free_idents_level(l, bound, out),
+        GenTerm::Ident(s) => {
+            if !bound.contains(s) {
+                out.insert(s.clone());
+            }
+        }
+        GenTerm::Inst { name, levels } => {
+            if !bound.contains(name) {
+                out.insert(name.clone());
+            }
+            for l in levels {
+                free_idents_level(l, bound, out);
+            }
+        }
+        GenTerm::Arrow { doms, cod } => {
+            for d in doms {
+                free_idents(d, bound, out);
+            }
+            free_idents(cod, bound, out);
+        }
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            let mut b2 = bound.clone();
+            for b in binders {
+                free_idents(&b.ty, &b2, out);
+                b2.insert(b.name.clone());
+            }
+            free_idents(body, &b2, out);
+        }
+        GenTerm::App { head, args } => {
+            free_idents(head, bound, out);
+            for a in args {
+                free_idents(a, bound, out);
+            }
+        }
+        GenTerm::Let { name, ty, val, body } => {
+            free_idents(ty, bound, out);
+            free_idents(val, bound, out);
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            free_idents(body, &b2, out);
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            free_idents(scrutinee, bound, out);
+            free_idents(motive, bound, out);
+            for arm in arms {
+                let mut b2 = bound.clone();
+                for bn in &arm.binders {
+                    b2.insert(bn.clone());
+                }
+                free_idents(&arm.body, &b2, out);
+            }
+        }
+        GenTerm::Fix { name, ty, body } => {
+            free_idents(ty, bound, out);
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            free_idents(body, &b2, out);
+        }
+        GenTerm::InferType(e) | GenTerm::InferCtx(e) => free_idents(e, bound, out),
+        GenTerm::EqChain { start, steps } => {
+            free_idents(start, bound, out);
+            for st in steps {
+                free_idents(&st.rhs, bound, out);
+                free_idents(&st.justification, bound, out);
+            }
+        }
+        GenTerm::RuleCall { args, .. } => {
+            for a in args {
+                free_idents(a, bound, out);
+            }
+        }
+    }
+}
+
+fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+    match l {
+        GenLevel::Concrete(_) => {}
+        GenLevel::Succ(a) => free_idents_level(a, bound, out),
+        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
+            free_idents_level(a, bound, out);
+            free_idents_level(b, bound, out);
+        }
+        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => free_idents(e, bound, out),
+    }
+}
+
+fn fresh_name(base: &str, avoid: &BTreeSet<String>) -> String {
+    let mut k = 0u32;
+    loop {
+        let cand = format!("{base}_g{k}");
+        if !avoid.contains(&cand) {
+            return cand;
+        }
+        k += 1;
+    }
+}
+
+/// Capture-avoiding instantiation of `GenTerm::Slot(k)` using `env`.
+pub fn instantiate_template(
+    template: &GenTerm,
+    env: &BTreeMap<String, GenTerm>,
+) -> GenTerm {
+    let mut avoid = BTreeSet::new();
+    let empty = BTreeSet::new();
+    for v in env.values() {
+        free_idents(v, &empty, &mut avoid);
+    }
+    free_idents(template, &empty, &mut avoid);
+    let mut renames = BTreeMap::new();
+    subst_slots(template, env, &mut renames, &mut avoid)
+}
+
+fn subst_slots_level(
+    l: &GenLevel,
+    env: &BTreeMap<String, GenTerm>,
+    renames: &mut BTreeMap<String, String>,
+    avoid: &mut BTreeSet<String>,
+) -> GenLevel {
+    match l {
+        GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
+        GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, env, renames, avoid))),
+        GenLevel::Max(a, b) => GenLevel::Max(
+            Box::new(subst_slots_level(a, env, renames, avoid)),
+            Box::new(subst_slots_level(b, env, renames, avoid)),
+        ),
+        GenLevel::IMax(a, b) => GenLevel::IMax(
+            Box::new(subst_slots_level(a, env, renames, avoid)),
+            Box::new(subst_slots_level(b, env, renames, avoid)),
+        ),
+        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(subst_slots(e, env, renames, avoid))),
+        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(subst_slots(e, env, renames, avoid))),
+    }
+}
+
+fn subst_slots(
+    t: &GenTerm,
+    env: &BTreeMap<String, GenTerm>,
+    renames: &mut BTreeMap<String, String>,
+    avoid: &mut BTreeSet<String>,
+) -> GenTerm {
+    match t {
+        GenTerm::Prop => GenTerm::Prop,
+        GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, renames, avoid)),
+        GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, renames, avoid)),
+        GenTerm::Ident(s) => GenTerm::Ident(renames.get(s).cloned().unwrap_or_else(|| s.clone())),
+        GenTerm::Slot(s) => env.get(s).cloned().unwrap_or_else(|| GenTerm::Slot(s.clone())),
+        GenTerm::Inst { name, levels } => GenTerm::Inst {
+            name: renames.get(name).cloned().unwrap_or_else(|| name.clone()),
+            levels: levels.iter().map(|l| subst_slots_level(l, env, renames, avoid)).collect(),
+        },
+        GenTerm::Arrow { doms, cod } => GenTerm::Arrow {
+            doms: doms.iter().map(|d| subst_slots(d, env, renames, avoid)).collect(),
+            cod: Box::new(subst_slots(cod, env, renames, avoid)),
+        },
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            let is_pi = matches!(t, GenTerm::Forall { .. });
+            let saved = renames.clone();
+            let mut new_binders = Vec::with_capacity(binders.len());
+            for b in binders {
+                let ty = subst_slots(&b.ty, env, renames, avoid);
+                let new_name = if avoid.contains(&b.name) {
+                    let f = fresh_name(&b.name, avoid);
+                    avoid.insert(f.clone());
+                    renames.insert(b.name.clone(), f.clone());
+                    f
+                } else {
+                    avoid.insert(b.name.clone());
+                    renames.remove(&b.name);
+                    b.name.clone()
+                };
+                new_binders.push(GenBinder { name: new_name, ty });
+            }
+            let new_body = Box::new(subst_slots(body, env, renames, avoid));
+            *renames = saved;
+            if is_pi {
+                GenTerm::Forall { binders: new_binders, body: new_body }
+            } else {
+                GenTerm::Fun { binders: new_binders, body: new_body }
+            }
+        }
+        GenTerm::App { head, args } => GenTerm::App {
+            head: Box::new(subst_slots(head, env, renames, avoid)),
+            args: args.iter().map(|a| subst_slots(a, env, renames, avoid)).collect(),
+        },
+        GenTerm::Let { name, ty, val, body } => {
+            let ty = Box::new(subst_slots(ty, env, renames, avoid));
+            let val = Box::new(subst_slots(val, env, renames, avoid));
+            let saved = renames.clone();
+            let new_name = if avoid.contains(name) {
+                let f = fresh_name(name, avoid);
+                avoid.insert(f.clone());
+                renames.insert(name.clone(), f.clone());
+                f
+            } else {
+                avoid.insert(name.clone());
+                renames.remove(name);
+                name.clone()
+            };
+            let body = Box::new(subst_slots(body, env, renames, avoid));
+            *renames = saved;
+            GenTerm::Let { name: new_name, ty, val, body }
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            let scrutinee = Box::new(subst_slots(scrutinee, env, renames, avoid));
+            let motive = Box::new(subst_slots(motive, env, renames, avoid));
+            let mut new_arms = Vec::with_capacity(arms.len());
+            for arm in arms {
+                let saved = renames.clone();
+                let mut new_bs = Vec::with_capacity(arm.binders.len());
+                for bn in &arm.binders {
+                    let nb = if avoid.contains(bn) {
+                        let f = fresh_name(bn, avoid);
+                        avoid.insert(f.clone());
+                        renames.insert(bn.clone(), f.clone());
+                        f
+                    } else {
+                        avoid.insert(bn.clone());
+                        renames.remove(bn);
+                        bn.clone()
+                    };
+                    new_bs.push(nb);
+                }
+                let body = subst_slots(&arm.body, env, renames, avoid);
+                *renames = saved;
+                new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, body });
+            }
+            GenTerm::Match { scrutinee, motive, arms: new_arms }
+        }
+        GenTerm::Fix { name, ty, body } => {
+            let ty = Box::new(subst_slots(ty, env, renames, avoid));
+            let saved = renames.clone();
+            let new_name = if avoid.contains(name) {
+                let f = fresh_name(name, avoid);
+                avoid.insert(f.clone());
+                renames.insert(name.clone(), f.clone());
+                f
+            } else {
+                avoid.insert(name.clone());
+                renames.remove(name);
+                name.clone()
+            };
+            let body = Box::new(subst_slots(body, env, renames, avoid));
+            *renames = saved;
+            GenTerm::Fix { name: new_name, ty, body }
+        }
+        GenTerm::InferType(e) => GenTerm::InferType(Box::new(subst_slots(e, env, renames, avoid))),
+        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(subst_slots(e, env, renames, avoid))),
+        GenTerm::EqChain { start, steps } => GenTerm::EqChain {
+            start: Box::new(subst_slots(start, env, renames, avoid)),
+            steps: steps
+                .iter()
+                .map(|st| EqStep {
+                    rhs: subst_slots(&st.rhs, env, renames, avoid),
+                    justification: subst_slots(&st.justification, env, renames, avoid),
+                })
+                .collect(),
+        },
+        GenTerm::RuleCall { rule, args } => GenTerm::RuleCall {
+            rule: rule.clone(),
+            args: args.iter().map(|a| subst_slots(a, env, renames, avoid)).collect(),
+        },
+    }
+}
+
+/// Canonical deterministic display of a [`GenLevel`].
+pub fn fmt_gen_level(l: &GenLevel) -> String {
+    match l {
+        GenLevel::Concrete(LevelAst::Zero) => String::from("0"),
+        GenLevel::Concrete(LevelAst::Lit(n)) => format!("{n}"),
+        GenLevel::Concrete(LevelAst::Succ(a)) => format!("(succ {})", fmt_gen_level(&GenLevel::Concrete((**a).clone()))),
+        GenLevel::Concrete(LevelAst::Max(a, b)) => format!(
+            "(max {} {})",
+            fmt_gen_level(&GenLevel::Concrete((**a).clone())),
+            fmt_gen_level(&GenLevel::Concrete((**b).clone()))
+        ),
+        GenLevel::Concrete(LevelAst::IMax(a, b)) => format!(
+            "(imax {} {})",
+            fmt_gen_level(&GenLevel::Concrete((**a).clone())),
+            fmt_gen_level(&GenLevel::Concrete((**b).clone()))
+        ),
+        GenLevel::Concrete(LevelAst::Param(p)) => p.clone(),
+        GenLevel::Succ(a) => format!("(succ {})", fmt_gen_level(a)),
+        GenLevel::Max(a, b) => format!("(max {} {})", fmt_gen_level(a), fmt_gen_level(b)),
+        GenLevel::IMax(a, b) => format!("(imax {} {})", fmt_gen_level(a), fmt_gen_level(b)),
+        GenLevel::InferOf(e) => format!("省阶({})", fmt_gen_term(e)),
+        GenLevel::InferSortOf(e) => format!("省型阶({})", fmt_gen_term(e)),
+    }
+}
+
+/// Canonical deterministic display of a [`GenTerm`] (for snapshots & diagnostics).
+pub fn fmt_gen_term(t: &GenTerm) -> String {
+    match t {
+        GenTerm::Prop => String::from("Prop"),
+        GenTerm::Type(l) => format!("(Type {})", fmt_gen_level(l)),
+        GenTerm::Sort(l) => format!("(Sort {})", fmt_gen_level(l)),
+        GenTerm::Ident(s) => s.clone(),
+        GenTerm::Slot(s) => format!("〔{s}〕"),
+        GenTerm::Inst { name, levels } => {
+            let ls: Vec<String> = levels.iter().map(fmt_gen_level).collect();
+            format!("(@ {} {})", name, ls.join(" "))
+        }
+        GenTerm::Arrow { doms, cod } => {
+            let mut ps: Vec<String> = doms.iter().map(fmt_gen_term).collect();
+            ps.push(fmt_gen_term(cod));
+            format!("({})", ps.join(" → "))
+        }
+        GenTerm::Forall { binders, body } => {
+            let bs: Vec<String> = binders.iter().map(|b| format!("({} : {})", b.name, fmt_gen_term(&b.ty))).collect();
+            format!("(∀ {}, {})", bs.join(" "), fmt_gen_term(body))
+        }
+        GenTerm::Fun { binders, body } => {
+            let bs: Vec<String> = binders.iter().map(|b| format!("({} : {})", b.name, fmt_gen_term(&b.ty))).collect();
+            format!("(λ {} => {})", bs.join(" "), fmt_gen_term(body))
+        }
+        GenTerm::App { head, args } => {
+            let mut ps = vec![fmt_gen_term(head)];
+            ps.extend(args.iter().map(fmt_gen_term));
+            format!("({})", ps.join(" "))
+        }
+        GenTerm::Let { name, ty, val, body } => {
+            format!("(let {} : {} := {} in {})", name, fmt_gen_term(ty), fmt_gen_term(val), fmt_gen_term(body))
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            let as_: Vec<String> = arms
+                .iter()
+                .map(|a| format!("| {} ({}) => {}", a.ctor, a.binders.join(" "), fmt_gen_term(&a.body)))
+                .collect();
+            format!("(match {} : {} {{ {} }})", fmt_gen_term(scrutinee), fmt_gen_term(motive), as_.join(" "))
+        }
+        GenTerm::Fix { name, ty, body } => {
+            format!("(fix ({} : {}) => {})", name, fmt_gen_term(ty), fmt_gen_term(body))
+        }
+        GenTerm::InferType(e) => format!("省型({})", fmt_gen_term(e)),
+        GenTerm::InferCtx(e) => format!("省境({})", fmt_gen_term(e)),
+        GenTerm::EqChain { start, steps } => {
+            let mut s = format!("步证[{}", fmt_gen_term(start));
+            for st in steps {
+                s.push_str(&format!(" = {} 由 {}", fmt_gen_term(&st.rhs), fmt_gen_term(&st.justification)));
+            }
+            s.push(']');
+            s
+        }
+        GenTerm::RuleCall { rule, args } => {
+            let ps: Vec<String> = args.iter().map(fmt_gen_term).collect();
+            format!("推 {}({})", rule, ps.join(", "))
+        }
+    }
+}
