@@ -171,6 +171,33 @@ python3 -B -m mirror inquiry --input-json "$record" --json
 - `blocked` 时，`trap` 给每一问列一条仍可能分不清的答复及后继编号。`pairwise` 另查预先缩到任一对相反候选时，是否每对都有办法。`evidence` 分别列能确证「是」或「否」的一条最短记录，空对象表示两种答案都无从确证。能遇到一条记录，和能保证得到它，分开看。
 - [实现](inquiry.py)默认最多展开 4096 个信息状态。主问题超限报 `unknown`，仅逐对复核超限则 `pairwise` 为 `null`。详见[判据与适用范围](../docs/design/INQUIRY-BOUNDARY.zh.md#finite)和[独立小表对照](tests/test_inquiry.py)。模型是否漏掉现场的问法或后果，要另查。
 
+<a id="renewal"></a>
+## 答完这一题，下一题还能查吗？
+
+从仓库根生成一张有限表。默认三组仪器的接线不变，一次同时读三组，最多同一组任意误报。第一题有两份电，交接补一份。`open` 可直接看到答案，但会毁掉仪器。试试改为每题重接，再改变补给。
+
+```sh
+record=$(mktemp)
+python3 -B -m mirror.calibration > "$record"
+python3 -B -m mirror renewal --input-json "$record"
+python3 -B -m mirror.calibration --rewire > "$record"
+python3 -B -m mirror renewal --input-json "$record"
+python3 -B -m mirror.calibration --rewire --refill 2 > "$record"
+python3 -B -m mirror renewal --input-json "$record"
+```
+
+[另一例](../wen/bridges/renew_brake.py)沿用《文》Q10 的四种初态。现题已知不能撤销。假设接手者以后能看两列，却失去查询原规则的途径。把 `--keep-source` 或 `--monotone` 加在生成命令后，比较保留原件或另给票数单调性时，交接前还要不要问。也可用 `--only quorum` 让后来人只能看到票数。
+
+```sh
+python3 -B -m wen.bridges.renew_brake > "$record"
+python3 -B -m mirror renewal --input-json "$record" --json
+```
+
+- `dao-renewal-v1` 沿用[单题格式](#inquiry)的 `question`、`initial`、`states`，另加 `handoff`。每个状态都要列出正确提交后的所有「可见消息、下一状态、新题真假」三元组，例如 `{"spent":[["新件","spent",false],["新件","spent",true]]}` 表示仪器已坏，新件的真假依然都可能。同一消息下合并可能性。问中保留旧题真假，提交后才换新题。接手者须能接续旧信息状态，单给上一题答案未必够。
+- `once` 是只求答对本题的最少最坏问数，办不到为 `null`。`renewable` 表示可以持续作答，`depth` 为保持此保证的首轮最少最坏问数。`limited` 的 `rounds` 是最多保证多少轮，`depth` 为 `null`。`first` 逐一报告先问各项后能保多少轮。轮数为 `null` 表示不限轮次。展开超过 4096 个信息状态返回 `unknown`。
+- 复核策略从 `nodes[0]` 开始。按 `ask` 发问，沿 `probes[问法][收到的答复]` 找下一编号。按 `answer` 提交后，沿 `handoff[收到的消息]` 换题。轮数保证相同的问答步上 `level` 严格下降。若后继可保更多轮，会按更高保证重算，不能把有限节点的 `level` 当成整条路径的问数上限。保零轮时没有保证做法。
+- `possible` 供核对同一公开记录背后仍有哪些「状态、真假」组合，实际行动者看不到哪一项为真。此处假设表已包含所有影响未来的条件，所有列出的后果均按最坏情况处理。详见[数学判据、反例和原件](../docs/design/RENEWING-INQUIRY.zh.md)及[逐节点检验](tests/test_renewal.py)。
+
 ## 一份证据值不值得留到下一次？
 
 [两次决定的有限计算](information.py)用整数和分数给出最优期望收益。先写下现场、早到的消息、晚到的消息的联合分布。只做一次决定用 `static_value`，须提前承诺且承诺不改变报告用 `online_value`。如果保存、取样等动作改变后来还能看到什么，就给 `controlled_value` 每个动作下的联合分布。它们须有相同的现场与早期消息分布。事后按实际动作分组，未必能得到这些干预分布。

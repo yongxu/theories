@@ -17,10 +17,14 @@ Belief = frozenset[tuple[str, bool]]
 Edges = dict[str, dict[str, Belief]]
 
 
-def _validate(packet: Object) -> None:
-    _fields(packet, {"schema", "question", "initial", "states"}, "packet")
-    if packet["schema"] != "dao-inquiry-v1":
-        raise ValueError("expected dao-inquiry-v1")
+def _validate(packet: Object, *, renewal: bool = False) -> None:
+    fields = {"schema", "question", "initial", "states"}
+    if renewal:
+        fields.add("handoff")
+    _fields(packet, fields, "packet")
+    schema = "dao-renewal-v1" if renewal else "dao-inquiry-v1"
+    if packet["schema"] != schema:
+        raise ValueError(f"expected {schema}")
     _text(packet["question"], "question")
     states, initial = packet["states"], packet["initial"]
 
@@ -100,14 +104,14 @@ def _evidence(root: Belief, graph: dict[Belief, Edges]) -> Object:
     return result
 
 
-def _rank(graph: dict[Belief, Edges]) -> dict[Belief, int]:
-    """Backward breadth-first search. One action must cover ALL of its replies."""
+def _rank(graph: dict[Belief, Edges], goals: set[Belief] | None = None) -> dict[Belief, int]:
+    """Cover ALL replies to one action. Explicit goals may still have outgoing edges."""
     parents = defaultdict(list)
     missing = {}
-    rank = {}
+    if goals is None:
+        goals = {b for b, actions in graph.items() if not actions}
+    rank = {b: 0 for b in graph if b in goals}
     for b, actions in graph.items():
-        if not actions:
-            rank[b] = 0
         for action, replies in actions.items():
             missing[b, action] = len(replies)
             for child in replies.values():
