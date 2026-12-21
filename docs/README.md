@@ -59,6 +59,7 @@
 | [**我教会你以后，你还教得了别人吗？**](design/LEARNING-TO-TEACH.zh.md) | 中文 | 同样四份示范，学会同一种办法，为什么只有一边传得下去？把代价算到新人回头纠正前人，再换掉交接的读法。 |
 | [**我在学习，那个「我」又怎样改变？**](design/SELF-IN-LEARNING.zh.md) | 中文 | 连今天的全部答复都相同，遇到同样的纠正，明天仍可能走向不同。追问我对自己的理解怎样参与下一次学习。 |
 | [**连我也在变，凭什么说我变得更好了？**](design/WHEN-I-CHANGE.zh.md) | 中文 | 从相反的习惯重学，找出还缺根据的判断。再问两代人都认可的改进会漏掉谁的损失。 |
+| [**这一回查清了，下一回还靠什么求真？**](design/RENEWING-INQUIRY.zh.md) | 中文 | 从校准和共同失实，到[下一人最少得接到什么](design/RENEWING-INQUIRY.zh.md#renew)，再回到 Q10 的勘误 |
 | [**在什么意义上，越过认知边界就无法求真？**](design/INQUIRY-BOUNDARY.zh.md) | 中文 | 两句话都留下了，暂缓时最新的是哪一句？从一次性原件追到[有限记录完全相同，可学性却相反](design/INQUIRY-BOUNDARY.zh.md#model) |
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |
 | [**谁是「我们」，共同的未来有多长？**](design/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
