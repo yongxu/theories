@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **208/208**
+- Leaf Lean modules covered: **213/213**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1511/1511**
+- Lean anchors verified: **1525/1525**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -57,6 +57,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 |---|---|---|---|---:|
 | `Dao.Alignment.Bridges.Mechanistic` | Alignment | `mathlib` | `D-ALN-035`, `D-ALN-039`, `D-ALN-040`, `D-ALN-041`, `D-ALN-042`, `D-XMOD-007` | 19 |
 | `Dao.Alignment.Evidence.RealHarmSplitBridge` | Alignment | `zero` | `D-ALN-037`, `D-XMOD-008` | 5 |
+| `Dao.Alignment.Evidence.SeasonReward` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Evidence.TR2SplitBridge` | Alignment | `zero` | `D-ALN-036`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Governance.GovExec` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.Governance.GovFairness` | Alignment | `zero` | `D-ALN-022`, `D-ALN-046`, `D-ALN-047`, `D-ALN-048` | 11 |
@@ -68,6 +69,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.OssCommitSplitBridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
 | `Dao.Alignment.Quantitative.ContactHistory` | Alignment | `mathlib` | `D-ALN-003` | 19 |
+| `Dao.Alignment.Quantitative.ContextualProgress` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
 | `Dao.Alignment.Runtime.AuditGuard` | Alignment | `zero` | `D-ALN-024`, `D-ALN-025`, `D-XMOD-010` | 18 |
@@ -89,6 +91,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.CompatBoundary` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 5 |
 | `Dao.Alignment.Theory.CompatCore` | Alignment | `zero` | `D-ALN-007`, `D-ALN-008`, `D-ALN-050`, `D-ALN-051` | 13 |
 | `Dao.Alignment.Theory.CompoundingLockIn` | Alignment | `zero` | `D-ALN-004`, `D-XMOD-009` | 29 |
+| `Dao.Alignment.Theory.ContextualChoice` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.DecentralizedCellWitnesses` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.DecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.Dialogue` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -105,6 +108,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.JointInquiry` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LearnedReading` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.Lineage` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.MutualReading` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -112,6 +116,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.OpenDuties` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Perspective` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.RecoveryTime` | Alignment | `zero` | `D-ALN-006` | 12 |
 | `Dao.Alignment.Theory.Retry` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
