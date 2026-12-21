@@ -30,11 +30,13 @@ pub mod lexer;
 pub mod notation;
 pub mod parser;
 pub mod precedence;
+pub mod printer;
 
 pub use bundle::{
-    compare_bundles, compare_definitions, BundleComparison, DefinitionComparison,
-    DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, ReadingClass, ReadingEntry,
-    ReadingReport, VerifiedChapter,
+    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
+    compare_independent_authors, BundleComparison, ConceptSplitReport, DefinitionComparison,
+    DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, IndependentAuthorComparison,
+    ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, VerifiedChapter,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
@@ -46,6 +48,9 @@ pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stm
 pub use precedence::{
     enumerate_all_groupings, Assoc, GroupTree, PrecEdge, PrecError, PrecTable, PrecedenceSnapshot,
     MAX_ASK_CHAIN_OPS,
+};
+pub use printer::{
+    render_chapter_readable, render_decl_readable, render_term_readable, render_unit_readable,
 };
 
 /// Compile a single general Wen document against the standard Wen C0 bootstrap.

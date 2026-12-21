@@ -185,12 +185,18 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
 }
 
 /// Four-way epistemic verdict when comparing two independently authored definitions (G7):
-/// distinguishes universal proof (`定`), witnessed constructor divergence (`悖`),
-/// unreduced/opaque undecidability (`未`), and finite sample agreement only.
+/// distinguishes universal proof (`定`, definitional or propositional theorem),
+/// witnessed constructor divergence (`悖`), unreduced/opaque/no-sample undecidability
+/// (`未`), and finite sample agreement only.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum EquivalenceVerdict {
     /// Proved definitionally equal for ALL inputs by `WenLiLaw` (`Eq.refl`).
     DefinitionallyEquivalent,
+    /// Proved propositionally equal for ALL inputs by a kernel-admitted, non-posited
+    /// theorem checked by `WenLiLaw`.
+    PropositionallyEquivalent {
+        proof_theorem: String,
+    },
     /// Separated by a concrete witness input where `lhs` and `rhs` reduce to
     /// genuinely distinct constructors in the kernel.
     WitnessedDivergence {
@@ -198,15 +204,17 @@ pub enum EquivalenceVerdict {
         lhs_whnf: String,
         rhs_whnf: String,
     },
-    /// At a well-typed sample input, `lhs` and `rhs` are neither definitionally
-    /// equal nor separated by distinct constructors (e.g. opaque/hidden or stuck terms).
+    /// At a well-typed sample input (or when no sample was supplied and universal
+    /// proof was not found), `lhs` and `rhs` are neither proved equal nor
+    /// separated by distinct constructors.
     Unresolved {
         sample: String,
         lhs_whnf: String,
         rhs_whnf: String,
     },
-    /// Agreed on every tested sample input, yet NOT proved definitionally equal everywhere
-    /// (explicitly refuses to conflate finite sample agreement with universal equivalence!).
+    /// Agreed on every tested sample input (`tested_count >= 1`), yet NOT proved
+    /// equal everywhere (explicitly refuses to conflate finite sample agreement
+    /// with universal equivalence!).
     AgreedOnSamplesOnly {
         tested_count: usize,
     },
@@ -220,14 +228,110 @@ pub struct DefinitionComparison {
     pub verdict: EquivalenceVerdict,
 }
 
+/// Result of comparing two genuinely independent author documents (even when
+/// both declare the exact same symbol name, e.g. `倍`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct IndependentAuthorComparison {
+    pub bundle_a: GeneralBundle,
+    pub bundle_b: GeneralBundle,
+    pub bundle_comparison: BundleComparison,
+    pub definition_comparison: DefinitionComparison,
+}
+
+/// One observation check inside a Turn-13 concept-splitting report (`词义分化`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SplitObservationCheck {
+    pub observation_name: String,
+    pub obs_under_a: String,
+    pub obs_under_b: String,
+    pub verdict: EquivalenceVerdict,
+}
+
+/// Result of testing whether two candidate refinements of an older word are
+/// forced apart by kernel-checked observations (Turn 13: "原来用来描述世界的词本身需要被改变").
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ConceptSplitReport {
+    pub candidate_a: String,
+    pub candidate_b: String,
+    pub observations: Vec<SplitObservationCheck>,
+    /// True iff at least one observation yields `WitnessedDivergence`.
+    pub forced_split: bool,
+}
+
 /// Compare two definitions `name_a` and `name_b` in `session` (G7):
-/// distinguishes universal definitional equivalence, witnessed divergence, and
-/// sample-only agreement.
+/// distinguishes universal definitional equivalence, witnessed divergence,
+/// unresolved/no-sample cases, and finite sample-only agreement.
 pub fn compare_definitions(
     session: &GeneralSession,
     name_a: &str,
     name_b: &str,
     sample_arg_lists: &[Vec<&str>],
 ) -> Result<DefinitionComparison, GeneralError> {
-    probe_definition_equivalence(session, name_a, name_b, sample_arg_lists)
+    probe_definition_equivalence(session, name_a, name_b, None, sample_arg_lists)
+}
+
+/// Compare two definitions `name_a` and `name_b` in `session`, optionally
+/// verifying a proved (non-posited) theorem `proof_thm` establishing universal
+/// propositional equality when `Eq.refl` does not suffice.
+pub fn compare_definitions_with_proof(
+    session: &GeneralSession,
+    name_a: &str,
+    name_b: &str,
+    proof_thm: Option<&str>,
+    sample_arg_lists: &[Vec<&str>],
+) -> Result<DefinitionComparison, GeneralError> {
+    probe_definition_equivalence(session, name_a, name_b, proof_thm, sample_arg_lists)
+}
+
+/// Compare two independently authored documents where each author may reuse the
+/// exact same symbol names (e.g. both define `倍`). Admits both corpora into a
+/// collision-free joint session with capture-avoiding renaming (`甲__`/`乙__`),
+/// optionally checks a bridging equivalence proof chapter, and runs G7 comparison.
+pub fn compare_independent_authors(
+    author_a_src: &str,
+    author_b_src: &str,
+    symbol_a: &str,
+    symbol_b: &str,
+    sample_arg_lists: &[Vec<&str>],
+    equiv_proof_chapter: Option<(&str, &str)>,
+) -> Result<IndependentAuthorComparison, GeneralError> {
+    super::elab_bridge::run_compare_independent_authors(
+        author_a_src,
+        author_b_src,
+        symbol_a,
+        symbol_b,
+        sample_arg_lists,
+        equiv_proof_chapter,
+    )
+}
+
+/// Test whether two candidate refinements `candidate_a` and `candidate_b` are
+/// separated by kernel-checked observation pairs `(label, obs_a, obs_b, samples)`.
+pub fn analyze_concept_split(
+    session: &GeneralSession,
+    candidate_a: &str,
+    candidate_b: &str,
+    observations: &[(&str, &str, &str, Vec<Vec<&str>>)],
+) -> Result<ConceptSplitReport, GeneralError> {
+    let mut checks = Vec::with_capacity(observations.len());
+    let mut forced_split = false;
+    for (label, obs_a, obs_b, samples) in observations {
+        let sample_refs: Vec<Vec<&str>> = samples.iter().map(|v| v.iter().copied().collect()).collect();
+        let cmp = probe_definition_equivalence(session, obs_a, obs_b, None, &sample_refs)?;
+        if matches!(cmp.verdict, EquivalenceVerdict::WitnessedDivergence { .. }) {
+            forced_split = true;
+        }
+        checks.push(SplitObservationCheck {
+            observation_name: String::from(*label),
+            obs_under_a: String::from(*obs_a),
+            obs_under_b: String::from(*obs_b),
+            verdict: cmp.verdict,
+        });
+    }
+    Ok(ConceptSplitReport {
+        candidate_a: String::from(candidate_a),
+        candidate_b: String::from(candidate_b),
+        observations: checks,
+        forced_split,
+    })
 }

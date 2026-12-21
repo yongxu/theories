@@ -9,7 +9,8 @@
 //! `FaceId`/`RootId` verification.
 
 use daoli_wen_skin::classical::general::{
-    compare_bundles, compare_definitions, compile_chapters, compile_document, EquivalenceVerdict,
+    analyze_concept_split, compare_bundles, compare_definitions, compare_independent_authors,
+    compile_chapters, compile_document, render_chapter_readable, EquivalenceVerdict,
     GeneralSession,
 };
 
@@ -821,4 +822,381 @@ fn general_bundle_json_is_deterministic_and_detects_g2_surface_hash_drift() {
     assert!(cmp_json.contains("\"same_roots\":true"));
     assert!(cmp_json.contains("\"kernel_identical_but_surface_divergent\":true"));
     assert!(cmp_json.contains("\"surface_conventions_equal\":false"));
+}
+
+// ============================================================================
+// Trial Stone 4: Takeover Audit Regressions (All 5 Bugs + New Capabilities)
+// ============================================================================
+
+#[test]
+fn regression_unused_slots_refused_in_notation_mixfix_and_derived_rule() {
+    // 1. Exact Codex repro: `推曰` declaring unused 4th param `d` MUST be rejected!
+    let unused_rule_param = r#"
+篇 REG-RULE-UNUSED 「推法漏参必拒」 「RuleUnusedParam」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+记法 中缀 〔a〕 + 〔b〕 := 数加 〔a〕 〔b〕。
+定读 + 左结合。
+定读 + 先于 =。
+律曰 加重排|add_re (a : 数) (b : 数) (c : 数) : (a + b) + c = (a + c) + b
+  证以步：
+    起 (a + b) + c
+    = a + (b + c) 由 加结 a b c
+    = a + (c + b) 由 (@ 同映 1 1) 数 数 (数加 a) (b + c) (c + b) (加换 b c)
+    = (a + c) + b 由 (@ 同对 1) 数 ((a + c) + b) (a + (c + b)) (加结 a c b)
+  止。
+推曰 用重排 依 加重排 (a, b, c, d) := 加重排 〔a〕 〔b〕 〔c〕。
+"#;
+    let err = compile_document(unused_rule_param).unwrap_err();
+    assert_eq!(err.code, "E-GEN-RULE");
+    assert!(err.msg.contains("未使用"), "unexpected msg: {err}");
+
+    // 2. `推曰` with param list and no `:=` expansion body MUST be rejected!
+    let rule_params_no_body = r#"
+篇 REG-RULE-NOBODY 「推法有参无体必拒」 「RuleParamsNoBody」。
+推曰 空体推 依 加换 (a, b)。
+"#;
+    assert_eq!(compile_document(rule_params_no_body).unwrap_err().code, "E-GEN-RULE");
+
+    // 3. `记法` declaring unused slot `b` MUST be rejected!
+    let unused_infix_slot = r#"
+篇 REG-NOTE-UNUSED 「记法漏槽必拒」 「NotationUnusedSlot」。
+记法 中缀 〔a〕 ⊘ 〔b〕 := 〔a〕。
+"#;
+    let err_note = compile_document(unused_infix_slot).unwrap_err();
+    assert_eq!(err_note.code, "E-GEN-NOTE");
+    assert!(err_note.msg.contains("未使用"), "unexpected msg: {err_note}");
+
+    // 4. `句曰` declaring unused slot `y` MUST be rejected!
+    let unused_mixfix_slot = r#"
+篇 REG-MIXFIX-UNUSED 「句式漏槽必拒」 「MixfixUnusedSlot」。
+句曰 「取 〔x〕 忽略 〔y〕」 := 〔x〕。
+"#;
+    let err_mf = compile_document(unused_mixfix_slot).unwrap_err();
+    assert_eq!(err_mf.code, "E-GEN-NOTE");
+    assert!(err_mf.msg.contains("未使用"), "unexpected msg: {err_mf}");
+}
+
+#[test]
+fn regression_single_step_eq_chain_checks_rhs() {
+    // A single-step `步证` with a bogus `= 9` MUST be rejected by WenLiLaw!
+    let bogus = r#"
+篇 REG-EQCHAIN-BAD 「单步步证伪右式必拒」 「SingleStepEqChainBad」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+律曰 假步证|bad_step : 1 = 1
+  证以步：
+    起 1 = 9 由 (@ 同反 1) 数 1
+  止。
+"#;
+    let err = compile_document(bogus).unwrap_err();
+    assert_eq!(err.code, "E-GEN-KERNEL", "bogus single-step rhs MUST be rejected: {err}");
+
+    // Valid single-step `步证` MUST still pass cleanly.
+    let good = r#"
+篇 REG-EQCHAIN-OK 「单步步证正例」 「SingleStepEqChainOk」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+律曰 真步证|good_step : 1 = 1
+  证以步：
+    起 1 = 1 由 (@ 同反 1) 数 1
+  止。
+"#;
+    compile_document(good).expect("valid single-step EqChain must pass");
+}
+
+#[test]
+fn regression_failed_compile_never_pollutes_session() {
+    // Exact Codex repro: failing doc defines `＋` then references unbound ident.
+    let mut session = GeneralSession::with_bootstrap().unwrap();
+    let fail = "篇 TEST-A 「前」 「Prev」。记法 中缀 〔a〕 ＋ 〔b〕 := 数加 〔a〕 〔b〕。定义 试|try_unknown (x : 数) : 数 := 从未定义过的项。";
+    let tail = "篇 TEST-B 「后」 「Post」。定义 试二|try_post (x : 数) : 数 := x ＋ 2。";
+
+    assert_eq!(session.compile(fail).unwrap_err().code, "E-GEN-UNBOUND");
+    assert!(session.notations().extra_symbols().is_empty(), "failed doc must roll back notations");
+    assert!(session.chapters().is_empty(), "failed doc must not seal any chapter");
+    let err_after = session.compile(tail).unwrap_err();
+    assert_eq!(err_after.code, "E-GEN-SYNTAX", "rolled-back session must reject leaked `＋`: {err_after}");
+
+    // Multi-chapter rollback: ch1 succeeds & seals, ch2 fails -> ch1 MUST also roll back!
+    let mut sess2 = GeneralSession::with_bootstrap().unwrap();
+    let multi_fail = r#"
+篇 MC-A 「先成」 「FirstOk」。
+定义 仅前篇|only_ch1 : 数 := 42。
+续篇 MC-B 「后败」 「SecondFail」。
+定义 坏|bad_ch2 : 数 := 不存在。
+"#;
+    assert_eq!(sess2.compile(multi_fail).unwrap_err().code, "E-GEN-UNBOUND");
+    assert!(sess2.chapters().is_empty(), "multi-chapter failure must roll back ch1 as well");
+    let use_ch1 = "篇 MC-C 「查漏」 「LeakCheck」。定义 试|try_leak : 数 := 仅前篇。";
+    assert_eq!(sess2.compile(use_ch1).unwrap_err().code, "E-GEN-UNBOUND");
+}
+
+#[test]
+fn regression_match_real_recursor_lowering_in_sem() {
+    // `Shown` recursive defs using `析` must lower via real `Tm::Rec` (not Fix/Sort(0) placeholders),
+    // enabling nested matches and `省型`/`省阶` inference across them!
+    let doc = r#"
+篇 REG-MATCH-REC 「析真归约」 「RealMatchRecursor」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+定义 减一|my_pred (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k _ih) => k
+  }。
+定义 减二|my_pred2 (n : 数) : 数 :=
+  析 (减一 n) 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k _ih) => k
+  }。
+律曰 减二核|pred2_check : 减二 5 = 3 证 := (@ 同反 1) 数 3。
+律曰 嵌套析核|nested_check : (析 (减一 3) 归 (λ (_ : 数) => 数) { | 数零 () => 9 | 数继 (k _ih) => k }) = 1
+  证 := (@ 同反 1) 数 1。
+"#;
+    let bundle = compile_document(doc).expect("real recursor lowering must handle Shown Match defs & nested Match");
+    assert!(bundle.chapters[0].dual_edition_verified);
+}
+
+#[test]
+fn regression_g7_independent_authors_same_name_poly_and_prop_equiv() {
+    // 1. Two genuinely independent documents BOTH defining `定义 倍|dbl ...`!
+    let author_a = r#"
+篇 AUTH-A 「甲稿倍」 「AuthorADbl」。
+定义 倍|dbl (n : 数) : 数 := 数加 n n。
+"#;
+    let author_b = r#"
+篇 AUTH-B 「乙稿倍」 「AuthorBDbl」。
+定义 倍|dbl (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k _ih) =>
+      析 k 归 (λ (_ : 数) => 数) {
+        | 数零 () => 0
+        | 数继 (m _ih2) => 数加 (数继 (数继 m)) (数继 (数继 m))
+      }
+  }。
+"#;
+    // 0 samples -> MUST report `Unresolved`, NOT `AgreedOnSamplesOnly { tested_count: 0 }`!
+    let zero_samples = compare_independent_authors(author_a, author_b, "倍", "倍", &[], None).unwrap();
+    assert!(
+        matches!(zero_samples.definition_comparison.verdict, EquivalenceVerdict::Unresolved { .. }),
+        "0 samples must yield Unresolved, got {:?}",
+        zero_samples.definition_comparison.verdict
+    );
+
+    // Samples 0 and 2 -> AgreedOnSamplesOnly { tested_count: 2 }
+    let two_samples =
+        compare_independent_authors(author_a, author_b, "倍", "倍", &[vec!["0"], vec!["2"]], None).unwrap();
+    assert_eq!(
+        two_samples.definition_comparison.verdict,
+        EquivalenceVerdict::AgreedOnSamplesOnly { tested_count: 2 }
+    );
+
+    // Adding sample 1 -> WitnessedDivergence!
+    let div = compare_independent_authors(
+        author_a,
+        author_b,
+        "倍",
+        "倍",
+        &[vec!["0"], vec!["2"], vec!["1"]],
+        None,
+    )
+    .unwrap();
+    assert!(matches!(
+        div.definition_comparison.verdict,
+        EquivalenceVerdict::WitnessedDivergence { ref witness, .. } if witness == "1"
+    ));
+
+    // 2. Universe-polymorphic functions compared across two independent authors!
+    let poly_a = r#"
+篇 POLY-A 「甲恒」 「PolyA」。
+定义 恒|my_id 设阶 u (T : Type u) (x : T) : T := x。
+"#;
+    let poly_b = r#"
+篇 POLY-B 「乙恒」 「PolyB」。
+定义 恒|my_id 设阶 u (T : Type u) (x : T) : T := (y : T) ↦ y x。
+"#;
+    // Simpler beta-equivalent definition for poly_b:
+    let poly_b_clean = r#"
+篇 POLY-B 「乙恒」 「PolyB」。
+定义 恒|my_id 设阶 u (T : Type u) (x : T) : T := ((y : T) ↦ y) x。
+"#;
+    let _ = poly_b;
+    let poly_cmp =
+        compare_independent_authors(poly_a, poly_b_clean, "恒", "恒", &[], None).unwrap();
+    assert_eq!(
+        poly_cmp.definition_comparison.verdict,
+        EquivalenceVerdict::DefinitionallyEquivalent
+    );
+
+    // 3. Propositional equivalence (`加零` vs `恒数`, NOT `Eq.refl`, proved via `加零右`!)
+    let prop_a = r#"
+篇 PROP-A 「加零」 「AddZero」。
+定义 加零|f (n : 数) : 数 := 数加 n 0。
+"#;
+    let prop_b = r#"
+篇 PROP-B 「恒数」 「NatId」。
+定义 加零|f (n : 数) : 数 := n。
+"#;
+    let bridge = r#"
+篇 BRIDGE 「证相等」 「BridgeProof」。
+律曰 同证|same_pf (n : 数) : (@ 同 1) 数 (甲__加零 n) (乙__加零 n) 证 := 加零右 n。
+"#;
+    let prop_cmp =
+        compare_independent_authors(prop_a, prop_b, "加零", "加零", &[], Some((bridge, "同证")))
+            .unwrap();
+    assert_eq!(
+        prop_cmp.definition_comparison.verdict,
+        EquivalenceVerdict::PropositionallyEquivalent { proof_theorem: String::from("同证") }
+    );
+    assert!(prop_cmp.definition_comparison.to_json().contains("\"subkind\":\"PropositionallyEquivalent\""));
+}
+
+#[test]
+fn regression_g5_abstract_idempotent_fillback_and_turn13_concept_split() {
+    // Part A: Universe-polymorphic fill-back + concrete list `clear_all` vs `drop_last`!
+    // Part B: Turn-13 concept split: `填` splits into `追加` (append) vs `只填` (overwrite).
+    //         `读首项` witnesses divergence (forces split), `读末项` does NOT split!
+    let doc = r#"
+篇 G5-T13 「真回填与词义分化」 「FillBackAndConceptSplit」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+
+立型 列|Lst 归 列归|Lst.rec 设阶 u (α : Type u) : Type u
+  | 构 空列|Lst.nil : (@ 列 u) α
+  | 构 接列|Lst.cons (hd : α) (tl : (@ 列 u) α) : (@ 列 u) α。
+
+// Universe-polymorphic original & generalized fill-back
+定义 原清|orig_clr 设阶 u (α : Type u) (xs : (@ 列 u) α) : (@ 列 u) α := (@ 空列 u) α。
+定义 泛末|gen_end 设阶 u (α : Type u) (end_op : (@ 列 u) α → (@ 列 u) α) (xs : (@ 列 u) α) : (@ 列 u) α := end_op xs。
+回填核对 原清 依 泛末 ((@ 空列 0) 数) 于 (xs : (@ 列 0) 数) 名 泛清核。
+
+// Note: concrete `clear_all` is idempotent, while `drop_last` distinguishes `[1,1,1,1]` from `[1]`!
+定义 撤末|drop_last (xs : (@ 列 0) 数) : (@ 列 0) 数 :=
+  析 xs 归 (λ (_ : (@ 列 0) 数) => (@ 列 0) 数) {
+    | 空列 () => (@ 空列 0) 数
+    | 接列 (h t _ih) =>
+      析 t 归 (λ (_ : (@ 列 0) 数) => (@ 列 0) 数) {
+        | 空列 () => (@ 空列 0) 数
+        | 接列 (h2 t2 _ih2) => (@ 接列 0) 数 h ((@ 接列 0) 数 h2 t2)
+      }
+  }。
+定义 四一|four_ones : (@ 列 0) 数 :=
+  (@ 接列 0) 数 1 ((@ 接列 0) 数 1 ((@ 接列 0) 数 1 ((@ 接列 0) 数 1 ((@ 空列 0) 数))))。
+定义 一一|one_one : (@ 列 0) 数 := (@ 接列 0) 数 1 ((@ 空列 0) 数)。
+定义 清四一|clr_four : (@ 列 0) 数 := 恒清 四一。
+定义 清一一|clr_one : (@ 列 0) 数 := 恒清 一一。
+定义 撤四一|drop_four : (@ 列 0) 数 := 撤末 四一。
+定义 撤一一|drop_one : (@ 列 0) 数 := 撤末 一一。
+
+// Turn 13: refine `填` into `追加` (append) vs `只填` (overwrite)
+定义 追加|append_item (x : 数) (xs : (@ 列 0) 数) : (@ 列 0) 数 := (@ 接列 0) 数 x xs。
+定义 只填|overwrite_item (x : 数) (_xs : (@ 列 0) 数) : (@ 列 0) 数 := (@ 接列 0) 数 x ((@ 空列 0) 数)。
+
+定义 首项|head_or_zero (xs : (@ 列 0) 数) : 数 :=
+  析 xs 归 (λ (_ : (@ 列 0) 数) => 数) {
+    | 空列 () => 0
+    | 接列 (h _t _ih) => h
+  }。
+定义 末项|last_or_zero (xs : (@ 列 0) 数) : 数 :=
+  析 xs 归 (λ (_ : (@ 列 0) 数) => 数) {
+    | 空列 () => 0
+    | 接列 (h t ih) =>
+      析 t 归 (λ (_ : (@ 列 0) 数) => 数) {
+        | 空列 () => h
+        | 接列 (_h2 _t2 _ih2) => ih
+      }
+  }。
+
+// After filling `西(1)` then `东(2)` (i.e. `op 2 (op 1 [])`):
+//   - `读末项` (oldest item, bottom of stack) gives `1` for append vs `2` for overwrite -> DIVERGES!
+//   - `读首项` (newest item, top of stack) gives `2` for BOTH -> AGREES!
+定义 末_追加|obs_last_append (x : 数) (y : 数) : 数 := 末项 (追加 y (追加 x ((@ 空列 0) 数)))。
+定义 末_只填|obs_last_overwrite (x : 数) (y : 数) : 数 := 末项 (只填 y (只填 x ((@ 空列 0) 数)))。
+定义 首_追加|obs_head_append (x : 数) (y : 数) : 数 := 首项 (追加 y (追加 x ((@ 空列 0) 数)))。
+定义 首_只填|obs_head_overwrite (x : 数) (y : 数) : 数 := 首项 (只填 y (只填 x ((@ 空列 0) 数)))。
+"#;
+    // Note: in `原清 依 泛末`, `泛末` takes `(α, end_op, xs)` — verify fill-back passes via explicit `回填核对` below!
+    let doc_clean = doc.replace(
+        "回填核对 原清 依 泛末 ((@ 空列 0) 数) 于 (xs : (@ 列 0) 数) 名 泛清核。",
+        "定义 原清零|orig_clr0 (xs : (@ 列 0) 数) : (@ 列 0) 数 := (@ 空列 0) 数。\n\
+         定义 泛末零|gen_end0 (end_op : (@ 列 0) 数 → (@ 列 0) 数) (xs : (@ 列 0) 数) : (@ 列 0) 数 := end_op xs。\n\
+         定义 恒清|const_clr (_xs : (@ 列 0) 数) : (@ 列 0) 数 := (@ 空列 0) 数。\n\
+         回填核对 原清零 依 泛末零 (恒清)。\n\
+         // Universe-polymorphic fill-back:\n\
+         定义 泛恒|poly_gen 设阶 u (α : Type u) (x : α) : α := ((y : α) ↦ y) x。\n\
+         定义 原恒|poly_orig 设阶 u (α : Type u) (x : α) : α := x。\n\
+         回填核对 原恒 依 泛恒 ()。"
+    );
+
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let bundle = sess.compile(&doc_clean).expect("G5 + Turn-13 doc must compile");
+    assert_eq!(bundle.chapters[0].fill_backs.len(), 2);
+    assert!(bundle.chapters[0].fill_backs.iter().all(|fb| fb.verified));
+
+    // Verify `恒清` equates `四一` & `一一`, while `撤末` separates them (G5 end-action boundary)!
+    let clr_cmp = compare_definitions(&sess, "清四一", "清一一", &[]).unwrap();
+    assert_eq!(clr_cmp.verdict, EquivalenceVerdict::DefinitionallyEquivalent);
+    let drop_cmp = compare_definitions(&sess, "撤四一", "撤一一", &[vec![]]).unwrap();
+    assert!(
+        matches!(drop_cmp.verdict, EquivalenceVerdict::WitnessedDivergence { .. }),
+        "drop_last must separate [1,1,1,1] from [1], got {:?}",
+        drop_cmp.verdict
+    );
+
+    // Check Turn-13 concept split using real WenLiLaw kernel!
+    let report = analyze_concept_split(
+        &sess,
+        "追加",
+        "只填",
+        &[
+            ("读首项", "首_追加", "首_只填", vec![]),
+            ("读末项", "末_追加", "末_只填", vec![vec!["1", "2"]]),
+        ],
+    )
+    .unwrap();
+    assert!(report.forced_split, "读末项 must force splitting 追加 vs 只填");
+    assert_eq!(report.observations[0].verdict, EquivalenceVerdict::DefinitionallyEquivalent);
+    assert!(matches!(
+        report.observations[1].verdict,
+        EquivalenceVerdict::WitnessedDivergence { ref witness, .. } if witness == "1, 2"
+    ));
+
+    // Verify abstract smuggled double-step is rejected even under non-idempotent abstract `end_op`
+    let bad_double = r#"
+篇 G5-DOUBLE 「抽象双清必拒」 「AbstractDoubleStepRejected」。
+立型 列|Lst 归 列归|Lst.rec 设阶 u (α : Type u) : Type u
+  | 构 空|Lst.nil : (@ 列 u) α
+  | 构 接|Lst.cons (hd : α) (tl : (@ 列 u) α) : (@ 列 u) α。
+定义 原收|orig (end_op : (@ 列 0) 数 → (@ 列 0) 数) (xs : (@ 列 0) 数) : (@ 列 0) 数 := end_op xs。
+定义 偷双|bad (end_op : (@ 列 0) 数 → (@ 列 0) 数) (xs : (@ 列 0) 数) : (@ 列 0) 数 := end_op (end_op xs)。
+回填核对 原收 依 偷双 ()。
+"#;
+    assert_eq!(compile_document(bad_double).unwrap_err().code, "E-GEN-KERNEL");
+}
+
+#[test]
+fn regression_readable_destructuring_finite_log_and_surface_printer() {
+    let src = include_str!("../../../examples/general/finite_log_readable.gwen");
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let bundle = sess
+        .compile(src)
+        .expect("readable FiniteLog using `拆 ... 得` must compile and pass dual-edition");
+    assert_eq!(bundle.chapters.len(), 1);
+    let ch = &bundle.chapters[0];
+    assert!(ch.dual_edition_verified);
+    assert!(ch.canonical_en_wenz.contains("splitPassesBad"));
+    assert!(ch.canonical_en_wenz.contains("splitRefutesExactCert"));
+
+    let readable = render_chapter_readable(ch, sess.notations(), sess.prec())
+        .expect("readable surface printer must succeed");
+    assert!(readable.contains("定义 前缀分裂"));
+    assert!(readable.contains("律曰 分裂纵险轨"));
+    assert!(readable.contains("∀"));
+    assert!(readable.contains("∃"));
+    assert!(readable.contains("="));
+    assert!(readable.contains("∧"));
+    assert!(readable.contains("→"));
+    assert!(!readable.contains("(出 律"), "readable print must NOT be raw S-expression .wenz");
 }

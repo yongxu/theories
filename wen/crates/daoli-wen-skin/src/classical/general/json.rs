@@ -503,6 +503,16 @@ impl DefinitionComparison {
                 w.push_key(&mut first, "subkind");
                 w.push_str("DefinitionallyEquivalent");
             }
+            EquivalenceVerdict::PropositionallyEquivalent { proof_theorem } => {
+                w.push_key(&mut first, "verdict");
+                w.push_str("DING");
+                w.push_key(&mut first, "verdict_zh");
+                w.push_str("定");
+                w.push_key(&mut first, "subkind");
+                w.push_str("PropositionallyEquivalent");
+                w.push_key(&mut first, "proof_theorem");
+                w.push_str(proof_theorem);
+            }
             EquivalenceVerdict::WitnessedDivergence {
                 witness,
                 lhs_whnf,

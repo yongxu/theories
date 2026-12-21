@@ -464,6 +464,10 @@ fn collect_idents(t: &GenTerm, out: &mut BTreeSet<String>) {
                 collect_idents(a, out);
             }
         }
+        GenTerm::Unpack { scrutinee, body, .. } => {
+            collect_idents(scrutinee, out);
+            collect_idents(body, out);
+        }
         GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) | GenTerm::Inst { .. } => {}
     }
 }
@@ -1348,6 +1352,33 @@ impl<'a> Parser<'a> {
             }
             return Ok(c);
         }
+        if self.eat_ident("拆") || self.eat_ident("unpack") {
+            let scrutinee = self.parse_unpack_scrutinee(stops)?;
+            if !self.eat_ident("得") && !self.eat_ident("as") {
+                return self.err("E-GEN-SYNTAX", "拆/unpack 后须写「得 (a, b, ...)」");
+            }
+            self.expect(&GenTok::LParen, "`(`")?;
+            let mut binders = Vec::new();
+            while !self.at(&GenTok::RParen) {
+                binders.push(self.expect_ident("拆解绑定名")?);
+                if !self.eat(&GenTok::Comma) && !self.eat(&GenTok::Pause) {
+                    // allow space-separated binders too
+                }
+            }
+            self.expect(&GenTok::RParen, "`)`")?;
+            if binders.len() < 2 {
+                return self.err("E-GEN-SYNTAX", "拆/unpack 至少须绑定两个名字（如 `(a, b)`）");
+            }
+            if !self.eat(&GenTok::Semi) && !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
+                self.eat(&GenTok::Comma);
+            }
+            let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+            return Ok(GenTerm::Unpack {
+                scrutinee: Box::new(scrutinee),
+                binders,
+                body: Box::new(body),
+            });
+        }
 
         // Dependent arrow or maps-to shorthand: `(x : A) → B` or `(x : A) ↦ body`
         if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
@@ -1410,6 +1441,35 @@ impl<'a> Parser<'a> {
         }
 
         self.parse_arrow_expr(stops, stop_idents, stop_syms)
+    }
+
+    /// Parse the scrutinee of `拆 <scrutinee> 得 (a, b, ...)` by slicing tokens
+    /// strictly up to the matching top-level `得` / `as` token so juxtaposition
+    /// application never swallows `得` as an argument.
+    fn parse_unpack_scrutinee(&mut self, stops: &[GenTok]) -> R<GenTerm> {
+        let start = self.i;
+        let end = self.find_span_end(stops, &["得", "as"], &[]);
+        if start >= end {
+            return self.err("E-GEN-SYNTAX", "拆/unpack 后缺少待拆解对象");
+        }
+        let mut sub = Parser {
+            src: self.src,
+            base_offset: self.base_offset,
+            toks: &self.toks[..end],
+            i: start,
+            notations: self.notations,
+            prec: self.prec,
+            known_words: self.known_words,
+            active_univs: self.active_univs.clone(),
+            depth: self.depth + 1,
+            allow_slots: self.allow_slots,
+        };
+        let scrut = sub.parse_expr_bounded(&[], &[], &[])?;
+        if sub.i != end {
+            return self.err("E-GEN-SYNTAX", "拆/unpack 待拆解对象未完整解析");
+        }
+        self.i = end;
+        Ok(scrut)
     }
 
     /// Find the token index where the current expression span terminates at top-level delimiter depth 0.

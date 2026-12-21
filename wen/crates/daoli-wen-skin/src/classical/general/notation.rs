@@ -60,6 +60,8 @@ pub struct EqStep {
 
 /// General dependent-type surface term (extends `crate::ast::Term` with
 /// template slots, omission markers, equational chains, and derived rule calls).
+/// Support `GenTerm::Unpack` (`拆 s 得 (a, b, ...); body`) as readable general
+/// destructuring sugar over any single-constructor 2-field non-recursive inductive.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum GenTerm {
     Prop,
@@ -118,6 +120,13 @@ pub enum GenTerm {
     RuleCall {
         rule: String,
         args: Vec<GenTerm>,
+    },
+    /// `拆 e 得 (a, b, ...); body`: readable nested destructuring over any
+    /// single-constructor, 2-field, non-recursive inductive (`合`/`有`/`积`/custom).
+    Unpack {
+        scrutinee: Box<GenTerm>,
+        binders: Vec<String>,
+        body: Box<GenTerm>,
     },
 }
 
@@ -221,6 +230,18 @@ impl NotationTable {
         self.postfix.get(sym)
     }
 
+    pub fn prefix_ops(&self) -> impl Iterator<Item = &OpNotation> {
+        self.prefix.values()
+    }
+
+    pub fn infix_ops(&self) -> impl Iterator<Item = &OpNotation> {
+        self.infix.values()
+    }
+
+    pub fn postfix_ops(&self) -> impl Iterator<Item = &OpNotation> {
+        self.postfix.values()
+    }
+
     pub fn has_infix(&self, sym: &str) -> bool {
         self.infix.contains_key(sym)
     }
@@ -265,6 +286,18 @@ impl NotationTable {
                 return Err(NotationError::new(
                     "E-GEN-NOTE",
                     format!("记法「{}」展开式引用了未声明的占位符「{}」", note.symbol, r),
+                ));
+            }
+        }
+        // Check that every declared slot is actually used in body (zero silent drops).
+        for s in &note.slots {
+            if !refs.contains(s) {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE",
+                    format!(
+                        "记法「{}」声明了占位符「{}」，但在展开式中未使用（禁止静默忽略参数）",
+                        note.symbol, s
+                    ),
                 ));
             }
         }
@@ -357,6 +390,18 @@ impl NotationTable {
                 return Err(NotationError::new(
                     "E-GEN-NOTE",
                     format!("句式「{}」展开式引用了未声明的占位符「{}」", tmpl.raw_pattern, r),
+                ));
+            }
+        }
+        // Check that every declared slot is actually used in body (zero silent drops).
+        for s in &tmpl.slots {
+            if !refs.contains(s) {
+                return Err(NotationError::new(
+                    "E-GEN-NOTE",
+                    format!(
+                        "句式「{}」声明了占位符「{}」，但在展开式中未使用（禁止静默忽略参数）",
+                        tmpl.raw_pattern, s
+                    ),
                 ));
             }
         }
@@ -488,6 +533,10 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
                 collect_slots(a, out);
             }
         }
+        GenTerm::Unpack { scrutinee, body, .. } => {
+            collect_slots(scrutinee, out);
+            collect_slots(body, out);
+        }
     }
 }
 
@@ -577,6 +626,14 @@ fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut BTreeSet<String>
             for a in args {
                 free_idents(a, bound, out);
             }
+        }
+        GenTerm::Unpack { scrutinee, binders, body } => {
+            free_idents(scrutinee, bound, out);
+            let mut inner = bound.clone();
+            for b in binders {
+                inner.insert(b.clone());
+            }
+            free_idents(body, &inner, out);
         }
     }
 }
@@ -768,6 +825,27 @@ fn subst_slots(
             rule: rule.clone(),
             args: args.iter().map(|a| subst_slots(a, env, renames, avoid)).collect(),
         },
+        GenTerm::Unpack { scrutinee, binders, body } => {
+            let scrutinee = Box::new(subst_slots(scrutinee, env, renames, avoid));
+            let saved = renames.clone();
+            let mut new_bs = Vec::with_capacity(binders.len());
+            for bn in binders {
+                let nb = if avoid.contains(bn) {
+                    let f = fresh_name(bn, avoid);
+                    avoid.insert(f.clone());
+                    renames.insert(bn.clone(), f.clone());
+                    f
+                } else {
+                    avoid.insert(bn.clone());
+                    renames.remove(bn);
+                    bn.clone()
+                };
+                new_bs.push(nb);
+            }
+            let body = Box::new(subst_slots(body, env, renames, avoid));
+            *renames = saved;
+            GenTerm::Unpack { scrutinee, binders: new_bs, body }
+        }
     }
 }
 
@@ -852,6 +930,9 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::RuleCall { rule, args } => {
             let ps: Vec<String> = args.iter().map(fmt_gen_term).collect();
             format!("推 {}({})", rule, ps.join(", "))
+        }
+        GenTerm::Unpack { scrutinee, binders, body } => {
+            format!("拆 {} 得 ({}) ; {}", fmt_gen_term(scrutinee), binders.join(", "), fmt_gen_term(body))
         }
     }
 }

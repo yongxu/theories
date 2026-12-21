@@ -190,7 +190,63 @@ impl GeneralSession {
 
     /// Compile and admit one or more chapters in `src`, persisting all
     /// definitions, notations, precedence rules, and derived rules into `self`.
+    /// Fully transactional: if any statement or seal fails, `self` is rolled
+    /// back cleanly so failed drafts can never pollute subsequent compiles.
     pub fn compile(&mut self, src: &str) -> R<GeneralBundle> {
+        let saved_notations = self.notations.clone();
+        let saved_prec = self.prec.clone();
+        let saved_rules = self.derived_rules.clone();
+        let saved_words = self.known_words.clone();
+        let saved_chapters_len = self.chapters.len();
+        let saved_verbatim_len = self.verbatim_sources.len();
+        let saved_fb = self.fillback_counter;
+        let mut store_touched = false;
+
+        let res = self.compile_inner(src, &mut store_touched);
+        if let Err(e) = res {
+            self.notations = saved_notations;
+            self.prec = saved_prec;
+            self.derived_rules = saved_rules;
+            self.known_words = saved_words;
+            self.fillback_counter = saved_fb;
+            self.verbatim_sources.truncate(saved_verbatim_len);
+            if store_touched || self.chapters.len() > saved_chapters_len {
+                self.chapters.truncate(saved_chapters_len);
+                if let Err(rb_err) = self.rebuild_store_from_chapters() {
+                    return Err(GeneralError::new(
+                        "E-GEN-ROLLBACK",
+                        e.pos,
+                        format!("编译失败 ({})，且回滚核库失败 ({})", e.msg, rb_err.msg),
+                    ));
+                }
+            }
+            return Err(e);
+        }
+        res
+    }
+
+    fn rebuild_store_from_chapters(&mut self) -> R<()> {
+        let mut store = Store::new(WenLiLaw);
+        let mut table = SkinSideTable::new();
+        let mut fuel = Fuel::new(STEP_BUDGET);
+        if self.with_bootstrap {
+            admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel)
+                .map_err(|e| GeneralError::new("E-GEN-ROLLBACK", 0, format!("回滚基础库失败: {e}")))?;
+        }
+        for ch in &self.chapters {
+            let units = parse_wenz(&ch.canonical_zh_wenz, Skin::Zh)
+                .map_err(|e| GeneralError::new("E-GEN-ROLLBACK", 0, format!("回滚解析失败: {e}")))?;
+            for u in units {
+                admit_unit(&mut store, &mut table, &u, &mut fuel)
+                    .map_err(|e| GeneralError::new("E-GEN-ROLLBACK", 0, format!("回滚入库失败: {e}")))?;
+            }
+        }
+        self.store = store;
+        self.table = table;
+        Ok(())
+    }
+
+    fn compile_inner(&mut self, src: &str, store_touched: &mut bool) -> R<GeneralBundle> {
         let stmts_raw = split_statements(src)?;
         self.verbatim_sources.push(String::from(src));
 
@@ -201,6 +257,7 @@ impl GeneralSession {
             match stmt {
                 Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation } => {
                     if let Some(prev) = draft.take() {
+                        *store_touched = true;
                         self.seal_chapter(prev)?;
                     }
                     if is_continuation && self.chapters.is_empty() {
@@ -243,6 +300,7 @@ impl GeneralSession {
         }
 
         if let Some(last) = draft.take() {
+            *store_touched = true;
             self.seal_chapter(last)?;
         }
 
@@ -580,6 +638,18 @@ impl GeneralSession {
                     ));
                 }
             }
+            for p in &params {
+                if !used_slots.contains(p.as_str()) {
+                    return Err(GeneralError::new(
+                        "E-GEN-RULE",
+                        pos,
+                        format!(
+                            "推法「{}」声明了参数「{}」，但在展开式中未使用（禁止静默忽略参数）",
+                            name, p
+                        ),
+                    ));
+                }
+            }
             let mut refs = BTreeSet::new();
             collect_term_refs(b, &mut refs);
             if !refs.contains(&theorem_dual.zh) && !refs.contains(&theorem_dual.en) {
@@ -604,6 +674,12 @@ impl GeneralSession {
                     ));
                 }
             }
+        } else if !params.is_empty() {
+            return Err(GeneralError::new(
+                "E-GEN-RULE",
+                pos,
+                format!("推法「{}」声明了参数列表却未给出 `:=` 展开式（禁止静默忽略参数）", name),
+            ));
         }
 
         self.derived_rules.insert(
@@ -902,7 +978,8 @@ impl GeneralSession {
             .unwrap_or_else(|| format!("fillback_{}_{}", idx, self.chapters.len() + 1));
 
         let mut l = self.build_lowerer(prior_decls)?;
-        let univs: Vec<String> = Vec::new();
+        let (orig_univs, gen_univs) = l.resolve_fillback_univs(&orig_name, &gen_name, pos)?;
+        let univs: Vec<String> = (0..orig_univs).map(|i| format!("u{i}")).collect();
         let mut sc = LowerScope::default();
         let mut ast_params = Vec::new();
 
@@ -948,18 +1025,38 @@ impl GeneralSession {
             orig_call_tms.push(p_tm);
         }
 
-        let lhs_ast = if arg_asts.is_empty() {
+        let lvl_params: Vec<LevelAst> = univs.iter().map(|u| LevelAst::Param(u.clone())).collect();
+        let gen_head_ast = if gen_univs > 0 {
+            Term::Inst { name: gen_name.clone(), levels: lvl_params.clone() }
+        } else {
             Term::Ident(gen_name.clone())
-        } else {
-            Term::App { head: Box::new(Term::Ident(gen_name.clone())), args: arg_asts }
         };
-        let rhs_ast = if orig_call_args.is_empty() {
-            Term::Ident(orig_name.clone())
+        let orig_head_ast = if orig_univs > 0 {
+            Term::Inst { name: orig_name.clone(), levels: lvl_params.clone() }
         } else {
-            Term::App { head: Box::new(Term::Ident(orig_name.clone())), args: orig_call_args }
+            Term::Ident(orig_name.clone())
         };
 
-        let gen_head_tm = l.lower_ident(&univs, None, &sc, &gen_name, pos)?;
+        let lhs_ast = if arg_asts.is_empty() {
+            gen_head_ast.clone()
+        } else {
+            Term::App { head: Box::new(gen_head_ast), args: arg_asts }
+        };
+        let rhs_ast = if orig_call_args.is_empty() {
+            orig_head_ast
+        } else {
+            Term::App { head: Box::new(orig_head_ast), args: orig_call_args }
+        };
+
+        let gen_head_tm = if gen_univs > 0 {
+            let gen_tg = l.resolve(&gen_name).ok_or_else(|| {
+                GeneralError::new("E-GEN-FILLBACK", pos, format!("未找到声明「{}」", gen_name))
+            })?;
+            let ls = (0..gen_univs).map(|i| Level::Param(i as u16)).collect();
+            l.build_target(&gen_name, gen_tg, Some(ls), pos)?
+        } else {
+            l.lower_ident(&univs, None, &sc, &gen_name, pos)?
+        };
         let lhs_tm = apps(gen_head_tm, &arg_tms);
         let ret_ty_tm = l
             .sem
@@ -1294,10 +1391,10 @@ impl<'v> Lowerer<'v> {
             let ty = self.ast_to_tm(&decl.univs, None, &mut sc, &decl.ty)?;
             let sig_t = wrap_pi(&ptys, ty);
             let sem_body = match (&decl.value, decl.body) {
-                (Some(v), BodyKind::Shown) if !term_contains_match(v) => {
-                    let vtm = self.ast_to_tm(&decl.univs, None, &mut sc, v)?;
-                    SemBody::Def(wrap_lam(&ptys, vtm))
-                }
+                (Some(v), BodyKind::Shown) => match self.ast_to_tm(&decl.univs, None, &mut sc, v) {
+                    Ok(vtm) => SemBody::Def(wrap_lam(&ptys, vtm)),
+                    Err(_) => SemBody::Opaque,
+                },
                 _ => SemBody::Opaque,
             };
             self.sem.locals.push(Rc::new(ItemSem {
@@ -1339,6 +1436,33 @@ impl<'v> Lowerer<'v> {
                 .clone()),
             _ => Err(GeneralError::new("E-GEN-ELAB", pos, format!("未找到声明「{}」", name))),
         }
+    }
+
+    fn resolve_item_univ_count(&mut self, name: &str, pos: usize) -> R<usize> {
+        match self.resolve(name) {
+            Some(LocalTarget::Item(g)) => Ok(self
+                .sem
+                .item(g)
+                .map_err(|e| GeneralError::new("E-GEN-ELAB", pos, e))?
+                .univ),
+            _ => Err(GeneralError::new("E-GEN-ELAB", pos, format!("未找到声明「{}」", name))),
+        }
+    }
+
+    fn resolve_fillback_univs(&mut self, orig_name: &str, gen_name: &str, pos: usize) -> R<(usize, usize)> {
+        let ou = self.resolve_item_univ_count(orig_name, pos)?;
+        let gu = self.resolve_item_univ_count(gen_name, pos)?;
+        if gu != 0 && gu != ou {
+            return Err(GeneralError::new(
+                "E-GEN-FILLBACK",
+                pos,
+                format!(
+                    "回填核对宇宙阶参数个数不匹配：「{}」需 {} 个，「{}」需 {} 个",
+                    orig_name, ou, gen_name, gu
+                ),
+            ));
+        }
+        Ok((ou, gu))
     }
 
     fn eval_level_ast(&self, univs: &[String], l: &LevelAst, pos: usize) -> R<Level> {
@@ -1588,113 +1712,11 @@ impl<'v> Lowerer<'v> {
             GenTerm::Match { scrutinee, motive, arms } => {
                 let (sa, s_tm) = self.lower_term(univs, self_ind, sc, scrutinee, pos)?;
                 let (ma, m_tm) = self.lower_term(univs, self_ind, sc, motive, pos)?;
-                let sty = self
-                    .sem
-                    .infer(&mut sc.ctx, &s_tm, 0)
-                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let w = self
-                    .sem
-                    .whnf(&sc.ctx, &sty)
-                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let (h, sargs) = spine(&w);
-                let Tm::Const(g, ls) = &*h else {
-                    return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
-                };
-                let (g, ls) = (*g, ls.clone());
-                let info = self
-                    .sem
-                    .ind(g)
-                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let (p, m) = (info.params, info.indices);
-                let params_tm = sargs[..p.min(sargs.len())].to_vec();
-                let idx_tm = sargs[p.min(sargs.len())..].to_vec();
-
-                let mut ast_arms = Vec::with_capacity(arms.len());
-                for arm in arms {
-                    let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&arm.ctor) else {
-                        return Err(GeneralError::new(
-                            "E-GEN-MATCH",
-                            pos,
-                            format!("「{}」不是构造子", arm.ctor),
-                        ));
-                    };
-                    if cg != g {
-                        return Err(GeneralError::new(
-                            "E-GEN-MATCH",
-                            pos,
-                            format!("「{}」不是被析归纳类型的构造子", arm.ctor),
-                        ));
-                    }
-                    let cs = &info.ctors[ci as usize];
-                    let nf = cs.fields;
-                    let mut cur = self
-                        .sem
-                        .ctor_type(g, ci, &ls)
-                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                    for pa in &params_tm {
-                        let cw = self
-                            .sem
-                            .whnf(&sc.ctx, &cur)
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        let Tm::Pi(_, b) = &*cw else { break };
-                        cur = crate::tm::inst(b, pa, self.sem.steps())
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                    }
-                    let mut doms = Vec::with_capacity(arm.binders.len());
-                    for f in 0..nf {
-                        let cw = self
-                            .sem
-                            .whnf(&sc.ctx, &cur)
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        let Tm::Pi(a, b) = &*cw else { break };
-                        doms.push(a.clone());
-                        if let Some(bn) = arm.binders.get(f) {
-                            sc.push(bn, a.clone());
-                        }
-                        cur = b.clone();
-                    }
-                    for (r, &(j, k)) in cs.rec.iter().enumerate() {
-                        let lift = (nf - j + r) as u32;
-                        let fty = shift(&doms[j], lift, 0, 0, self.sem.steps())
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        let (bdoms, idx) = self
-                            .sem
-                            .field_telescope(&mut sc.ctx, &fty, k, p)
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        let k32 = k as u32;
-                        let mut target = shift(&m_tm, (nf + r) as u32 + k32, 0, 0, self.sem.steps())
-                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        target = apps(target, &idx);
-                        let mut fb = mk(Tm::Var((nf - 1 - j + r) as u32 + k32));
-                        for b in 0..k32 {
-                            fb = app(fb, mk(Tm::Var(k32 - 1 - b)));
-                        }
-                        let ih = wrap_pi(&bdoms, app(target, fb));
-                        doms.push(ih.clone());
-                        if let Some(bn) = arm.binders.get(nf + r) {
-                            sc.push(bn, ih);
-                        }
-                    }
-                    let res = self.lower_term(univs, self_ind, sc, &arm.body, pos);
-                    sc.pop(doms.len());
-                    let (ba, _) = res?;
-                    ast_arms.push(Arm {
-                        ctor: arm.ctor.clone(),
-                        binders: arm.binders.clone(),
-                        body: ba,
-                    });
-                }
-                // Compute resulting type `motive indices scrutinee` for Sem tracking.
-                let mut res_args = idx_tm;
-                res_args.push(s_tm.clone());
-                let res_tm = apps(m_tm.clone(), &res_args);
-                // Note: `elaborate_unit` compiles `Term::Match` into the exact recursor term!
-                let _ = m;
+                let (ast_arms, rec_tm) =
+                    self.lower_match_gen(univs, self_ind, sc, &s_tm, &m_tm, arms, pos)?;
                 Ok((
                     Term::Match { scrutinee: Box::new(sa), motive: Box::new(ma), arms: ast_arms },
-                    // For subsequent `Sem::infer`, return a term whose type is `motive indices scrutinee`
-                    // (specifically a Fix placeholder only used for type inference if nested inside another `省型`).
-                    mk(Tm::Fix(res_tm, mk(Tm::Var(0)))),
+                    rec_tm,
                 ))
             }
             GenTerm::InferType(e) => {
@@ -1762,13 +1784,40 @@ impl<'v> Lowerer<'v> {
                 let mut acc_ast: Option<Term> = None;
                 let mut acc_tm: Option<T> = None;
 
+                let eq_target = self.resolve("同").ok_or_else(|| {
+                    GeneralError::new("E-GEN-EQCHAIN", pos, "步证需要「同」(Eq) 在作用域内")
+                })?;
+
                 for st in steps {
                     let (rhs_ast, rhs_tm) = self.lower_term(univs, self_ind, sc, &st.rhs, pos)?;
                     let (pf_ast, pf_tm) = self.lower_term(univs, self_ind, sc, &st.justification, pos)?;
                     match acc_ast {
                         None => {
-                            acc_ast = Some(pf_ast);
-                            acc_tm = Some(pf_tm);
+                            // Explicitly annotate step 0 with `e0 = rhs_0` so a single-step
+                            // `步证` NEVER silently ignores `start` or `rhs`!
+                            let step0_eq_ty_ast = Term::App {
+                                head: Box::new(Term::Inst {
+                                    name: String::from("同"),
+                                    levels: vec![lvl_ast.clone()],
+                                }),
+                                args: vec![ty_ast.clone(), e0_ast.clone(), rhs_ast.clone()],
+                            };
+                            let checked_pf_ast = Term::Let {
+                                name: String::from("_步零"),
+                                ty: Box::new(step0_eq_ty_ast),
+                                val: Box::new(pf_ast),
+                                body: Box::new(Term::Ident(String::from("_步零"))),
+                            };
+                            let eq_head_tm = self.build_target(
+                                "同",
+                                eq_target,
+                                Some(vec![sort_lvl.clone()]),
+                                pos,
+                            )?;
+                            let step0_eq_ty_tm = apps(eq_head_tm, &[ty_tm.clone(), e0_tm.clone(), rhs_tm]);
+                            let checked_pf_tm = mk(Tm::Let(step0_eq_ty_tm, pf_tm, mk(Tm::Var(0))));
+                            acc_ast = Some(checked_pf_ast);
+                            acc_tm = Some(checked_pf_tm);
                         }
                         Some(prev_pf_ast) => {
                             let trans_head = Term::Inst {
@@ -1839,7 +1888,189 @@ impl<'v> Lowerer<'v> {
                     self.lower_term(univs, self_ind, sc, &call, pos)
                 }
             }
+            GenTerm::Unpack { scrutinee, binders, body } => {
+                self.lower_unpack(univs, self_ind, sc, scrutinee, binders, body, pos)
+            }
         }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_unpack(
+        &mut self,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        scrutinee: &GenTerm,
+        binders: &[String],
+        body: &GenTerm,
+        pos: usize,
+    ) -> R<(Term, T)> {
+        if binders.len() < 2 {
+            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要两个绑定名"));
+        }
+        let (sa, s_tm) = self.lower_term(univs, self_ind, sc, scrutinee, pos)?;
+        let sty = self
+            .sem
+            .infer(&mut sc.ctx, &s_tm, 0)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解对象推断类型失败: {e}")))?;
+        let sw = self
+            .sem
+            .whnf(&sc.ctx, &sty)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+        let (h, sargs) = spine(&sw);
+        let Tm::Const(g, ls) = &*h else {
+            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解对象不是归纳类型"));
+        };
+        let (g, ls) = (*g, ls.clone());
+        let info = self
+            .sem
+            .ind(g)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+        if info.ctors.len() != 1 || info.ctors[0].fields != 2 || !info.ctors[0].rec.is_empty() {
+            return Err(GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                "「拆 … 得 (a, b)」仅适用于单构造子、双字段、非递归的归纳类型（如 合/有/积）",
+            ));
+        }
+        let p = info.params;
+        if sargs.len() != p + info.indices || info.indices != 0 {
+            return Err(GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                "「拆 … 得」暂不支持带索引的归纳类型，请改用显式「析 … 归」",
+            ));
+        }
+        let params_tm = sargs[..p].to_vec();
+        let ctor_name = self.resolve_gref_name(g, Some(0), false, pos)?;
+
+        let mut cur = self
+            .sem
+            .ctor_type(g, 0, &ls)
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+        for pa in &params_tm {
+            let cw = self
+                .sem
+                .whnf(&sc.ctx, &cur)
+                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+            let Tm::Pi(_, b) = &*cw else {
+                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子参数缺失"));
+            };
+            cur = crate::tm::inst(b, pa, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+        }
+        let b0_name = binders[0].clone();
+        let (b1_name, inner_res) = if binders.len() == 2 {
+            let b1_n = binders[1].clone();
+            let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+            let Tm::Pi(dom0, b0) = &*cw0 else {
+                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
+            };
+            let dom0 = dom0.clone();
+            sc.push(&b0_name, dom0.clone());
+            let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
+                sc.pop(1);
+                GeneralError::new("E-GEN-UNPACK", pos, e)
+            })?;
+            let Tm::Pi(dom1, _) = &*cw1 else {
+                sc.pop(1);
+                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
+            };
+            let dom1 = dom1.clone();
+            sc.push(&b1_n, dom1.clone());
+            let r = self.lower_term(univs, self_ind, sc, body, pos);
+            let b_ty_res = r.and_then(|(ba, bt)| {
+                let bty = self
+                    .sem
+                    .infer(&mut sc.ctx, &bt, 0)
+                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                let bty = self.sem.whnf(&sc.ctx, &bty).unwrap_or(bty);
+                Ok((ba, bt, bty, dom0, dom1))
+            });
+            sc.pop(2);
+            (b1_n, b_ty_res)
+        } else {
+            let mut avoid = sc.names.clone();
+            avoid.push(b0_name.clone());
+            for b in &binders[1..] {
+                avoid.push(b.clone());
+            }
+            let tmp_name = fresh_local_ident(&avoid);
+            let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+            let Tm::Pi(dom0, b0) = &*cw0 else {
+                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
+            };
+            let dom0 = dom0.clone();
+            sc.push(&b0_name, dom0.clone());
+            let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
+                sc.pop(1);
+                GeneralError::new("E-GEN-UNPACK", pos, e)
+            })?;
+            let Tm::Pi(dom1, _) = &*cw1 else {
+                sc.pop(1);
+                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
+            };
+            let dom1 = dom1.clone();
+            sc.push(&tmp_name, dom1.clone());
+            let next_scrut = GenTerm::Ident(tmp_name.clone());
+            let r = self.lower_unpack(univs, self_ind, sc, &next_scrut, &binders[1..], body, pos);
+            let b_ty_res = r.and_then(|(ba, bt)| {
+                let bty = self
+                    .sem
+                    .infer(&mut sc.ctx, &bt, 0)
+                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                let bty = self.sem.whnf(&sc.ctx, &bty).unwrap_or(bty);
+                Ok((ba, bt, bty, dom0, dom1))
+            });
+            sc.pop(2);
+            (tmp_name, b_ty_res)
+        };
+        let (body_ast, body_tm, inner_ty, dom0, dom1) = inner_res?;
+
+        // Check non-dependency of the motive return type on the two unpacked binders!
+        if has_var(&inner_ty, 0, 0, self.sem.steps()).unwrap_or(true)
+            || has_var(&inner_ty, 1, 0, self.sem.steps()).unwrap_or(true)
+        {
+            return Err(GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                format!(
+                    "拆解结果的结论类型依赖于被拆出的内部变量 ({} / {})，请改用显式「析 … 归」给出依赖动机",
+                    b0_name, b1_name
+                ),
+            ));
+        }
+        let outer_ty = unshift(&inner_ty, 2, 0, 0, self.sem.steps())
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
+        let sty_ast = self.tm_to_ast(&sty, &sc.names, univs, pos)?;
+        let outer_ty_ast = self.tm_to_ast(&outer_ty, &sc.names, univs, pos)?;
+
+        let motive_ast = Term::Fun {
+            binders: vec![Binder { name: String::from("_"), ty: sty_ast }],
+            body: Box::new(outer_ty_ast),
+        };
+        let m_tm = mk(Tm::Lam(sty.clone(), shift(&outer_ty, 1, 0, 0, self.sem.steps())
+            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?));
+
+        // Build `rec params m_tm (λ b0 b1 => body_tm) s_tm` using `prepare_match`.
+        let (_, _, _, _, _, rec_ls) = self.prepare_match(sc, &s_tm, &m_tm, pos)?;
+        let minor = wrap_lam(&[dom0, dom1], body_tm);
+        let mut all = params_tm;
+        all.push(m_tm);
+        all.push(minor);
+        all.push(s_tm);
+        let rec_tm = apps(mk(Tm::Rec(g, rec_ls)), &all);
+
+        let match_ast = Term::Match {
+            scrutinee: Box::new(sa),
+            motive: Box::new(motive_ast),
+            arms: vec![Arm {
+                ctor: ctor_name,
+                binders: vec![b0_name, b1_name],
+                body: body_ast,
+            }],
+        };
+        Ok((match_ast, rec_tm))
     }
 
     fn ast_to_tm(
@@ -1913,8 +2144,296 @@ impl<'v> Lowerer<'v> {
                 sc.pop(1);
                 Ok(mk(Tm::Fix(tt, bt?)))
             }
-            Term::Match { .. } => Ok(mk(Tm::Sort(Level::Zero))),
+            Term::Match { scrutinee, motive, arms } => {
+                let s_tm = self.ast_to_tm(univs, self_ind, sc, scrutinee)?;
+                let m_tm = self.ast_to_tm(univs, self_ind, sc, motive)?;
+                self.lower_match_ast(univs, self_ind, sc, &s_tm, &m_tm, arms, 0)
+            }
         }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_match_gen(
+        &mut self,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        s_tm: &T,
+        m_tm: &T,
+        arms: &[super::notation::GenArm],
+        pos: usize,
+    ) -> R<(Vec<Arm>, T)> {
+        let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, s_tm, m_tm, pos)?;
+        let (p, nc) = (info.params, info.ctors.len());
+        let mut by_ctor: Vec<Option<usize>> = vec![None; nc];
+        for (idx, arm) in arms.iter().enumerate() {
+            let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&arm.ctor) else {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「{}」不是构造子", arm.ctor),
+                ));
+            };
+            if cg != g {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「{}」不是被析归纳类型的构造子", arm.ctor),
+                ));
+            }
+            if by_ctor[ci as usize].replace(idx).is_some() {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「析」中构造子「{}」重复分支", arm.ctor),
+                ));
+            }
+        }
+        let mut minors: Vec<Option<T>> = vec![None; nc];
+        let mut ast_arms = Vec::with_capacity(arms.len());
+        for (ci, maybe_idx) in by_ctor.iter().enumerate() {
+            let Some(orig_idx) = maybe_idx else {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「析」缺少第 {} 个构造子分支", ci),
+                ));
+            };
+            let arm = &arms[*orig_idx];
+            let cs = &info.ctors[ci];
+            let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, m_tm, cs, p, &arm.binders, pos)?;
+            let res = self.lower_term(univs, self_ind, sc, &arm.body, pos);
+            sc.pop(doms.len());
+            let (ba, bt) = res?;
+            minors[ci] = Some(wrap_lam(&doms, bt));
+            ast_arms.push(Arm {
+                ctor: arm.ctor.clone(),
+                binders: arm.binders.clone(),
+                body: ba,
+            });
+        }
+        let mut all = params_tm;
+        all.push(m_tm.clone());
+        for m in minors {
+            all.push(m.unwrap());
+        }
+        all.extend(idx_tm);
+        all.push(s_tm.clone());
+        Ok((ast_arms, apps(mk(Tm::Rec(g, rec_ls)), &all)))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_match_ast(
+        &mut self,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        s_tm: &T,
+        m_tm: &T,
+        arms: &[Arm],
+        pos: usize,
+    ) -> R<T> {
+        let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, s_tm, m_tm, pos)?;
+        let (p, nc) = (info.params, info.ctors.len());
+        let mut by_ctor: Vec<Option<&Arm>> = vec![None; nc];
+        for arm in arms {
+            let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&arm.ctor) else {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「{}」不是构造子", arm.ctor),
+                ));
+            };
+            if cg != g {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「{}」不是被析归纳类型的构造子", arm.ctor),
+                ));
+            }
+            if by_ctor[ci as usize].replace(arm).is_some() {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「析」中构造子「{}」重复分支", arm.ctor),
+                ));
+            }
+        }
+        let mut minors = Vec::with_capacity(nc);
+        for (ci, arm_opt) in by_ctor.iter().enumerate() {
+            let arm = arm_opt.ok_or_else(|| {
+                GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少第 {} 个构造子分支", ci))
+            })?;
+            let cs = &info.ctors[ci];
+            let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, m_tm, cs, p, &arm.binders, pos)?;
+            let res = self.ast_to_tm(univs, self_ind, sc, &arm.body);
+            sc.pop(doms.len());
+            let bt = res?;
+            minors.push(wrap_lam(&doms, bt));
+        }
+        let mut all = params_tm;
+        all.push(m_tm.clone());
+        all.extend(minors);
+        all.extend(idx_tm);
+        all.push(s_tm.clone());
+        Ok(apps(mk(Tm::Rec(g, rec_ls)), &all))
+    }
+
+    fn prepare_match(
+        &mut self,
+        sc: &mut LowerScope,
+        s_tm: &T,
+        m_tm: &T,
+        pos: usize,
+    ) -> R<(GRef, Rc<[Level]>, Rc<crate::engine::IndSem>, Vec<T>, Vec<T>, Rc<[Level]>)> {
+        let sty = self
+            .sem
+            .infer(&mut sc.ctx, s_tm, 0)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let w = self
+            .sem
+            .whnf(&sc.ctx, &sty)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let (h, sargs) = spine(&w);
+        let Tm::Const(g, ls) = &*h else {
+            return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
+        };
+        let (g, ls) = (*g, ls.clone());
+        let info = self
+            .sem
+            .ind(g)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let (p, m) = (info.params, info.indices);
+        if sargs.len() != p + m {
+            return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象类型未完全应用"));
+        }
+        let params_tm = sargs[..p].to_vec();
+        let idx_tm = sargs[p..].to_vec();
+
+        // Infer motive sort level: `Π indices, Π major, Sort lvl`.
+        let mty = self
+            .sem
+            .infer(&mut sc.ctx, m_tm, 0)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let base = sc.ctx.len();
+        let mut t = mty;
+        let mut ok = true;
+        for _ in 0..=m {
+            let mw = self
+                .sem
+                .whnf(&sc.ctx, &t)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            match &*mw {
+                Tm::Pi(a, b) => {
+                    sc.ctx.push(Entry { ty: a.clone(), val: None });
+                    t = b.clone();
+                }
+                _ => {
+                    ok = false;
+                    break;
+                }
+            }
+        }
+        let lvl_res = if ok { self.sem.whnf(&sc.ctx, &t) } else { Ok(t) };
+        sc.ctx.truncate(base);
+        let lvl_tm = lvl_res.map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let lvl = match (ok, &*lvl_tm) {
+            (true, Tm::Sort(l)) => l.clone(),
+            _ => {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    "析之「归」(motive) 须为从索引及被析项映向某个界/理境的函数",
+                ));
+            }
+        };
+        let rec_ls: Rc<[Level]> = if info.large {
+            let mut v = vec![lvl];
+            v.extend(ls.iter().cloned());
+            v.into()
+        } else {
+            ls.clone()
+        };
+        Ok((g, ls, info, params_tm, idx_tm, rec_ls))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn push_match_arm_binders(
+        &mut self,
+        sc: &mut LowerScope,
+        g: GRef,
+        ci: u16,
+        ls: &[Level],
+        params_tm: &[T],
+        m_tm: &T,
+        cs: &crate::engine::CtorSem,
+        p: usize,
+        binders: &[String],
+        pos: usize,
+    ) -> R<Vec<T>> {
+        let nf = cs.fields;
+        let nr = cs.rec.len();
+        if binders.len() != nf + nr {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!(
+                    "「析」分支绑定了 {} 个名字，实际需要 {} 个字段与 {} 个归纳假设",
+                    binders.len(),
+                    nf,
+                    nr
+                ),
+            ));
+        }
+        let mut cur = self
+            .sem
+            .ctor_type(g, ci, ls)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        for pa in params_tm {
+            let cw = self
+                .sem
+                .whnf(&sc.ctx, &cur)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let Tm::Pi(_, b) = &*cw else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "构造子参数缺失"));
+            };
+            cur = crate::tm::inst(b, pa, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        }
+        let mut doms = Vec::with_capacity(nf + nr);
+        for f in 0..nf {
+            let cw = self
+                .sem
+                .whnf(&sc.ctx, &cur)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let Tm::Pi(a, b) = &*cw else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "构造子字段缺失"));
+            };
+            doms.push(a.clone());
+            sc.push(&binders[f], a.clone());
+            cur = b.clone();
+        }
+        for (r, &(j, k)) in cs.rec.iter().enumerate() {
+            let lift = (nf - j + r) as u32;
+            let fty = shift(&doms[j], lift, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let (bdoms, idx) = self
+                .sem
+                .field_telescope(&mut sc.ctx, &fty, k, p)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let k32 = k as u32;
+            let mut target = shift(m_tm, (nf + r) as u32 + k32, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            target = apps(target, &idx);
+            let mut fb = mk(Tm::Var((nf - 1 - j + r) as u32 + k32));
+            for b in 0..k32 {
+                fb = app(fb, mk(Tm::Var(k32 - 1 - b)));
+            }
+            let ih = wrap_pi(&bdoms, app(target, fb));
+            doms.push(ih.clone());
+            sc.push(&binders[nf + r], ih);
+        }
+        Ok(doms)
     }
 
     /// Convert a kernel `T` back into a surface `Term` (supporting both external
@@ -2102,22 +2621,72 @@ pub(crate) fn fmt_ast_term(t: &Term) -> String {
     }
 }
 
+fn unshift(t: &T, by: u32, cutoff: u32, d: u32, steps: &mut u64) -> Result<T, String> {
+    let d = deeper(d)?;
+    tick(steps)?;
+    Ok(match &**t {
+        Tm::Var(i) if *i >= cutoff => {
+            if *i < cutoff + by {
+                return Err(format!("unshift underflow: var {} < cutoff {} + by {}", i, cutoff, by));
+            }
+            mk(Tm::Var(i - by))
+        }
+        Tm::Var(_) | Tm::Sort(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => t.clone(),
+        Tm::App(f, a) => mk(Tm::App(
+            unshift(f, by, cutoff, d, steps)?,
+            unshift(a, by, cutoff, d, steps)?,
+        )),
+        Tm::Pi(a, b) => mk(Tm::Pi(
+            unshift(a, by, cutoff, d, steps)?,
+            unshift(b, by, cutoff + 1, d, steps)?,
+        )),
+        Tm::Lam(a, b) => mk(Tm::Lam(
+            unshift(a, by, cutoff, d, steps)?,
+            unshift(b, by, cutoff + 1, d, steps)?,
+        )),
+        Tm::Let(a, v, b) => mk(Tm::Let(
+            unshift(a, by, cutoff, d, steps)?,
+            unshift(v, by, cutoff, d, steps)?,
+            unshift(b, by, cutoff + 1, d, steps)?,
+        )),
+        Tm::Fix(a, b) => mk(Tm::Fix(
+            unshift(a, by, cutoff, d, steps)?,
+            unshift(b, by, cutoff + 1, d, steps)?,
+        )),
+    })
+}
+
 /// Evaluate whether two admitted items `name_a` and `name_b` in `session` are:
 /// - definitionally equal everywhere (kernel `Eq.refl`),
-/// - witnessed divergent on one of `sample_arg_lists`, or
-/// - agreed on all tested sample inputs only (not definitionally equal everywhere).
+/// - propositionally equal everywhere (verified non-posited `proof_thm`),
+/// - witnessed divergent on one of `sample_arg_lists`,
+/// - unresolved (at an opaque/stuck sample or when no sample was given), or
+/// - agreed on all tested sample inputs only (`tested_count >= 1`).
 pub(crate) fn probe_definition_equivalence(
     session: &GeneralSession,
     name_a: &str,
     name_b: &str,
+    proof_thm: Option<&str>,
     sample_arg_lists: &[Vec<&str>],
 ) -> R<super::bundle::DefinitionComparison> {
     let mut l = Lowerer::new(session.store().view(), session.table(), session.derived_rules());
+    let univ_a = l.resolve_item_univ_count(name_a, 0)?;
+    let univ_b = l.resolve_item_univ_count(name_b, 0)?;
+    if univ_a != univ_b {
+        return Err(GeneralError::new(
+            "E-GEN-CMP",
+            0,
+            format!(
+                "待比较的两项「{}」与「{}」宇宙阶参数个数不匹配（{} vs {}）",
+                name_a, name_b, univ_a, univ_b
+            ),
+        ));
+    }
+    let univs: Vec<String> = (0..univ_a).map(|i| format!("u{i}")).collect();
+    let lvl_params: Vec<LevelAst> = univs.iter().map(|u| LevelAst::Param(u.clone())).collect();
     let sig_a = l.resolve_item_sig(name_a, 0)?;
-    let _sig_b = l.resolve_item_sig(name_b, 0)?;
 
     // Build universally quantified parameters matching `name_a`'s signature.
-    let univs: Vec<String> = Vec::new();
     let mut sc = LowerScope::default();
     let mut params = Vec::new();
     let mut cur = sig_a;
@@ -2131,16 +2700,26 @@ pub(crate) fn probe_definition_equivalence(
         k += 1;
     }
 
+    let head_a = if univ_a > 0 {
+        Term::Inst { name: String::from(name_a), levels: lvl_params.clone() }
+    } else {
+        Term::Ident(String::from(name_a))
+    };
+    let head_b = if univ_b > 0 {
+        Term::Inst { name: String::from(name_b), levels: lvl_params.clone() }
+    } else {
+        Term::Ident(String::from(name_b))
+    };
     let call_args: Vec<Term> = params.iter().map(|p| Term::Ident(p.name.clone())).collect();
     let lhs = if call_args.is_empty() {
-        Term::Ident(String::from(name_a))
+        head_a.clone()
     } else {
-        Term::App { head: Box::new(Term::Ident(String::from(name_a))), args: call_args.clone() }
+        Term::App { head: Box::new(head_a.clone()), args: call_args.clone() }
     };
     let rhs = if call_args.is_empty() {
-        Term::Ident(String::from(name_b))
+        head_b.clone()
     } else {
-        Term::App { head: Box::new(Term::Ident(String::from(name_b))), args: call_args }
+        Term::App { head: Box::new(head_b.clone()), args: call_args.clone() }
     };
     let lhs_tm = l.ast_to_tm(&univs, None, &mut sc, &lhs)?;
     let ret_ty_tm = l
@@ -2175,13 +2754,103 @@ pub(crate) fn probe_definition_equivalence(
         });
     }
 
+    // 1b. If caller supplied a propositional equivalence proof theorem, verify that it
+    // is a genuine proved (non-Posited) theorem proving `∀ params, lhs = rhs` in `WenLiLaw`.
+    if let Some(thm_name) = proof_thm {
+        if session.is_posited_item(&[], thm_name) {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!("等价证明「{}」系无证公设（立），不得用于证明两项等价", thm_name),
+            ));
+        }
+        let thm_univs = l.resolve_item_univ_count(thm_name, 0).map_err(|_| {
+            GeneralError::new("E-GEN-CMP", 0, format!("未找到等价证明定理「{}」", thm_name))
+        })?;
+        if thm_univs != univ_a {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!(
+                    "等价证明「{}」的宇宙阶参数个数不匹配（需 {}，实为 {}）",
+                    thm_name, univ_a, thm_univs
+                ),
+            ));
+        }
+        let thm_head = if thm_univs > 0 {
+            Term::Inst { name: String::from(thm_name), levels: lvl_params.clone() }
+        } else {
+            Term::Ident(String::from(thm_name))
+        };
+        let thm_call = if call_args.is_empty() {
+            thm_head
+        } else {
+            Term::App { head: Box::new(thm_head), args: call_args.clone() }
+        };
+        let eq_ty = Term::App {
+            head: Box::new(Term::Inst { name: String::from("同"), levels: vec![ret_lvl_ast.clone()] }),
+            args: vec![ret_ty_ast.clone(), lhs.clone(), rhs.clone()],
+        };
+        let probe_unit = UnitAst {
+            id: String::from("__CMP_PROP_EQ__"),
+            zh_label: String::from("辨同证"),
+            en_label: String::from("CmpPropEq"),
+            stratum: None,
+            decls: vec![DeclAst {
+                reach: Reach::In,
+                role: Role::Lv,
+                body: BodyKind::Hidden,
+                name: DualName::new("__辨同核", "__cmp_prop_probe"),
+                rec_name: None,
+                univs: univs.clone(),
+                walls: vec![WallTag::Li],
+                params: params.clone(),
+                ty: eq_ty,
+                ctors: Vec::new(),
+                value: Some(thm_call),
+            }],
+        };
+        let elab = elaborate_unit(session.store().view(), session.table(), &probe_unit).map_err(|e| {
+            GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!("等价证明「{}」无法应用于待比较的两项: {e}", thm_name),
+            )
+        })?;
+        let mut fuel = Fuel::new(STEP_BUDGET);
+        <WenLiLaw as Law<Xing>>::admit(&WenLiLaw, &session.store().view(), &elab.candidate, &mut fuel)
+            .map_err(|e| {
+                GeneralError::new(
+                    "E-GEN-CMP",
+                    0,
+                    format!("等价证明「{}」未通过内核核验: {:?}", thm_name, e),
+                )
+            })?;
+        return Ok(super::bundle::DefinitionComparison {
+            name_a: String::from(name_a),
+            name_b: String::from(name_b),
+            verdict: super::bundle::EquivalenceVerdict::PropositionallyEquivalent {
+                proof_theorem: String::from(thm_name),
+            },
+        });
+    }
+
     // 2. Test concrete sample inputs:
+    //    - Universe-polymorphic functions require concrete type arguments; skip only if empty.
     //    - Reject ill-typed samples with `Err(E-GEN-CMP)` (never conflate type errors with divergence!)
     //    - Only report `WitnessedDivergence` when WHNF separates distinct constructors;
     //      otherwise report `Unresolved` (preserving 定/悖/未 epistemic discipline).
     let mut tested = 0usize;
     let mut unresolved: Option<(String, String, String)> = None;
+    let sample_univs: Vec<String> = Vec::new();
     for sample in sample_arg_lists {
+        if univ_a > 0 {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                "宇宙多态定义暂不支持按无阶样例试算；请改用 `compare_definitions_with_proof` 给出全称证明",
+            ));
+        }
         if sample.len() != params.len() {
             return Err(GeneralError::new(
                 "E-GEN-CMP",
@@ -2200,7 +2869,7 @@ pub(crate) fn probe_definition_equivalence(
                 return Err(GeneralError::new("E-GEN-CMP", 0, "样例参数解析失败"));
             };
             let mut empty_sc = LowerScope::default();
-            let (ast, _) = l.lower_term(&univs, None, &mut empty_sc, &gt, 0)?;
+            let (ast, _) = l.lower_term(&sample_univs, None, &mut empty_sc, &gt, 0)?;
             s_args.push(ast);
         }
         let s_lhs = if s_args.is_empty() {
@@ -2214,8 +2883,8 @@ pub(crate) fn probe_definition_equivalence(
             Term::App { head: Box::new(Term::Ident(String::from(name_b))), args: s_args }
         };
         let mut empty_sc = LowerScope::default();
-        let sl_tm = l.ast_to_tm(&univs, None, &mut empty_sc, &s_lhs)?;
-        let sr_tm = l.ast_to_tm(&univs, None, &mut empty_sc, &s_rhs)?;
+        let sl_tm = l.ast_to_tm(&sample_univs, None, &mut empty_sc, &s_lhs)?;
+        let sr_tm = l.ast_to_tm(&sample_univs, None, &mut empty_sc, &s_rhs)?;
         let sty = l
             .sem
             .infer(&mut empty_sc.ctx, &sl_tm, 0)
@@ -2224,13 +2893,13 @@ pub(crate) fn probe_definition_equivalence(
             .sem
             .sort_of(&mut empty_sc.ctx, &sty)
             .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
-        let sty_ast = l.tm_to_ast(&sty, &empty_sc.names, &univs, 0)?;
-        let slvl_ast = level_to_ast(&slvl, &univs)
+        let sty_ast = l.tm_to_ast(&sty, &empty_sc.names, &sample_univs, 0)?;
+        let slvl_ast = level_to_ast(&slvl, &sample_univs)
             .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
 
         // Validate that BOTH applications are individually well-typed in `WenLiLaw`!
-        let lhs_ok = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_lhs);
-        let rhs_ok = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_rhs, &s_rhs);
+        let lhs_ok = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_lhs);
+        let rhs_ok = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_rhs, &s_rhs);
         if !lhs_ok || !rhs_ok {
             return Err(GeneralError::new(
                 "E-GEN-CMP",
@@ -2239,18 +2908,18 @@ pub(crate) fn probe_definition_equivalence(
             ));
         }
 
-        let agrees = session.kernel_def_eq_probe(&[], &univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_rhs);
+        let agrees = session.kernel_def_eq_probe(&[], &sample_univs, &[], &slvl_ast, &sty_ast, &s_lhs, &s_rhs);
         if !agrees {
             let l_nf = l
                 .sem
                 .whnf(&empty_sc.ctx, &sl_tm)
-                .and_then(|w| l.tm_to_ast(&w, &empty_sc.names, &univs, 0).map_err(|e| e.msg))
+                .and_then(|w| l.tm_to_ast(&w, &empty_sc.names, &sample_univs, 0).map_err(|e| e.msg))
                 .map(|a| fmt_ast_term(&a))
                 .unwrap_or_else(|_| fmt_ast_term(&s_lhs));
             let r_nf = l
                 .sem
                 .whnf(&empty_sc.ctx, &sr_tm)
-                .and_then(|w| l.tm_to_ast(&w, &empty_sc.names, &univs, 0).map_err(|e| e.msg))
+                .and_then(|w| l.tm_to_ast(&w, &empty_sc.names, &sample_univs, 0).map_err(|e| e.msg))
                 .map(|a| fmt_ast_term(&a))
                 .unwrap_or_else(|_| fmt_ast_term(&s_rhs));
             if ctors_definitely_distinct(&mut l.sem, &empty_sc.ctx, &sl_tm, &sr_tm, 0) {
@@ -2284,6 +2953,19 @@ pub(crate) fn probe_definition_equivalence(
         });
     }
 
+    // Zero samples tested is NEVER "agreed on samples" — honestly report `Unresolved` (未)!
+    if tested == 0 {
+        return Ok(super::bundle::DefinitionComparison {
+            name_a: String::from(name_a),
+            name_b: String::from(name_b),
+            verdict: super::bundle::EquivalenceVerdict::Unresolved {
+                sample: String::from("<未提供样例>"),
+                lhs_whnf: fmt_ast_term(&lhs),
+                rhs_whnf: fmt_ast_term(&rhs),
+            },
+        });
+    }
+
     Ok(super::bundle::DefinitionComparison {
         name_a: String::from(name_a),
         name_b: String::from(name_b),
@@ -2291,8 +2973,318 @@ pub(crate) fn probe_definition_equivalence(
     })
 }
 
+/// Compile two genuinely independent documents into fresh sessions, compute their
+/// bundle diff, admit both into a collision-free joint session using capture-avoiding
+/// renaming (`甲__`/`乙__`, so BOTH authors may declare `倍`!), optionally admit a
+/// bridging proof chapter, and execute G7 definition comparison.
+pub(crate) fn run_compare_independent_authors(
+    author_a_src: &str,
+    author_b_src: &str,
+    symbol_a: &str,
+    symbol_b: &str,
+    sample_arg_lists: &[Vec<&str>],
+    equiv_proof_chapter: Option<(&str, &str)>,
+) -> R<super::bundle::IndependentAuthorComparison> {
+    let bundle_a = super::compile_document(author_a_src)?;
+    let bundle_b = super::compile_document(author_b_src)?;
+    let bundle_comparison = super::bundle::compare_bundles(&bundle_a, &bundle_b);
+
+    let mut joint = GeneralSession::with_bootstrap()?;
+    let bootstrap_names: BTreeSet<String> = joint.table.all_names().map(String::from).collect();
+
+    let (units_a, map_a) = load_and_rename_corpus(&bundle_a, "甲__", "authorA__", "A-", &bootstrap_names)?;
+    let (units_b, map_b) = load_and_rename_corpus(&bundle_b, "乙__", "authorB__", "B-", &bootstrap_names)?;
+
+    let mut fuel = Fuel::new(STEP_BUDGET);
+    for u in units_a {
+        let receipt = admit_unit(&mut joint.store, &mut joint.table, &u, &mut fuel)
+            .map_err(|e| GeneralError::new("E-GEN-CMP", 0, format!("并入甲稿单元「{}」失败: {e}", u.id)))?;
+        record_unit_words(&mut joint.known_words, &u);
+        push_admitted_chapter(&mut joint, u, receipt.face)?;
+    }
+    for u in units_b {
+        let receipt = admit_unit(&mut joint.store, &mut joint.table, &u, &mut fuel)
+            .map_err(|e| GeneralError::new("E-GEN-CMP", 0, format!("并入乙稿单元「{}」失败: {e}", u.id)))?;
+        record_unit_words(&mut joint.known_words, &u);
+        push_admitted_chapter(&mut joint, u, receipt.face)?;
+    }
+
+    let mapped_a = map_a.get(symbol_a).cloned().ok_or_else(|| {
+        GeneralError::new("E-GEN-CMP", 0, format!("甲稿中未找到声明「{}」", symbol_a))
+    })?;
+    let mapped_b = map_b.get(symbol_b).cloned().ok_or_else(|| {
+        GeneralError::new("E-GEN-CMP", 0, format!("乙稿中未找到声明「{}」", symbol_b))
+    })?;
+
+    let proof_thm = if let Some((proof_src, thm_name)) = equiv_proof_chapter {
+        joint.compile(proof_src)?;
+        Some(thm_name)
+    } else {
+        None
+    };
+
+    let definition_comparison =
+        probe_definition_equivalence(&joint, &mapped_a, &mapped_b, proof_thm, sample_arg_lists)?;
+
+    Ok(super::bundle::IndependentAuthorComparison {
+        bundle_a,
+        bundle_b,
+        bundle_comparison,
+        definition_comparison,
+    })
+}
+
+fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, face: FaceId) -> R<()> {
+    let zi = session
+        .store
+        .get(face)
+        .ok_or_else(|| GeneralError::new("E-GEN-CMP", 0, "并入单元后无法读回"))?;
+    let canonical_zh_wenz = zi_to_wenz(&session.table, zi, Skin::Zh)
+        .map_err(|e| GeneralError::new("E-GEN-PRINT", 0, format!("无法印出中文 .wenz: {e}")))?;
+    let canonical_en_wenz = zi_to_wenz(&session.table, zi, Skin::En)
+        .map_err(|e| GeneralError::new("E-GEN-PRINT", 0, format!("无法印出英文 .wenz: {e}")))?;
+    let root = zi.root();
+    session.chapters.push(VerifiedChapter {
+        id: u.id,
+        zh_label: u.zh_label,
+        en_label: u.en_label,
+        face,
+        root,
+        face_hex: hex_32(&face.0),
+        root_hex: hex_32(&root.0),
+        wall_bits: zi.wall().bits(),
+        stratum: zi.stratum(),
+        canonical_zh_wenz,
+        canonical_en_wenz,
+        dual_edition_verified: true,
+        readings: Vec::new(),
+        fill_backs: Vec::new(),
+        verbatim_chapter_source: String::new(),
+        notations_after: session.notations.snapshot(),
+        precedence_after: session.prec.snapshot(),
+    });
+    Ok(())
+}
+
+fn record_unit_words(words: &mut BTreeSet<String>, unit: &UnitAst) {
+    for d in &unit.decls {
+        words.insert(d.name.zh.clone());
+        words.insert(d.name.en.clone());
+        if let Some(r) = &d.rec_name {
+            words.insert(r.zh.clone());
+            words.insert(r.en.clone());
+        }
+        for c in &d.ctors {
+            words.insert(c.name.zh.clone());
+            words.insert(c.name.en.clone());
+        }
+    }
+}
+
+fn load_and_rename_corpus(
+    bundle: &GeneralBundle,
+    zh_prefix: &str,
+    en_prefix: &str,
+    id_prefix: &str,
+    bootstrap_names: &BTreeSet<String>,
+) -> R<(Vec<UnitAst>, BTreeMap<String, String>)> {
+    let mut parsed_units = Vec::new();
+    let mut rename_map = BTreeMap::new();
+    for ch in &bundle.chapters {
+        let units = parse_wenz(&ch.canonical_zh_wenz, Skin::Zh)
+            .map_err(|e| GeneralError::new("E-GEN-CMP", 0, format!("解析独立来稿失败: {e}")))?;
+        for u in units {
+            for d in &u.decls {
+                if !bootstrap_names.contains(&d.name.zh) {
+                    rename_map.insert(d.name.zh.clone(), format!("{zh_prefix}{}", d.name.zh));
+                }
+                if d.name.en != d.name.zh && !bootstrap_names.contains(&d.name.en) {
+                    rename_map.insert(d.name.en.clone(), format!("{en_prefix}{}", d.name.en));
+                }
+                if let Some(r) = &d.rec_name {
+                    if !bootstrap_names.contains(&r.zh) {
+                        rename_map.insert(r.zh.clone(), format!("{zh_prefix}{}", r.zh));
+                    }
+                    if r.en != r.zh && !bootstrap_names.contains(&r.en) {
+                        rename_map.insert(r.en.clone(), format!("{en_prefix}{}", r.en));
+                    }
+                }
+                for c in &d.ctors {
+                    if !bootstrap_names.contains(&c.name.zh) {
+                        rename_map.insert(c.name.zh.clone(), format!("{zh_prefix}{}", c.name.zh));
+                    }
+                    if c.name.en != c.name.zh && !bootstrap_names.contains(&c.name.en) {
+                        rename_map.insert(c.name.en.clone(), format!("{en_prefix}{}", c.name.en));
+                    }
+                }
+            }
+            parsed_units.push(u);
+        }
+    }
+    let renamed = parsed_units
+        .into_iter()
+        .map(|u| rename_unit_ast(u, id_prefix, zh_prefix, en_prefix, &rename_map))
+        .collect();
+    Ok((renamed, rename_map))
+}
+
+fn rename_dual(d: DualName, zh_prefix: &str, en_prefix: &str, map: &BTreeMap<String, String>) -> DualName {
+    DualName {
+        zh: map.get(&d.zh).cloned().unwrap_or_else(|| format!("{zh_prefix}{}", d.zh)),
+        en: map.get(&d.en).cloned().unwrap_or_else(|| format!("{en_prefix}{}", d.en)),
+    }
+}
+
+fn rename_unit_ast(
+    unit: UnitAst,
+    id_prefix: &str,
+    zh_prefix: &str,
+    en_prefix: &str,
+    map: &BTreeMap<String, String>,
+) -> UnitAst {
+    let decls = unit
+        .decls
+        .into_iter()
+        .map(|d| {
+            let mut bound = BTreeSet::new();
+            let params = d
+                .params
+                .into_iter()
+                .map(|b| {
+                    let ty = rename_term_ast(b.ty, &bound, map);
+                    bound.insert(b.name.clone());
+                    Binder { name: b.name, ty }
+                })
+                .collect();
+            let ty = rename_term_ast(d.ty, &bound, map);
+            let ctors = d
+                .ctors
+                .into_iter()
+                .map(|c| {
+                    let mut cbound = bound.clone();
+                    let fields = c
+                        .fields
+                        .into_iter()
+                        .map(|f| {
+                            let fty = rename_term_ast(f.ty, &cbound, map);
+                            cbound.insert(f.name.clone());
+                            Binder { name: f.name, ty: fty }
+                        })
+                        .collect();
+                    let ret = rename_term_ast(c.ret, &cbound, map);
+                    CtorAst { name: rename_dual(c.name, zh_prefix, en_prefix, map), fields, ret }
+                })
+                .collect();
+            let value = d.value.map(|v| rename_term_ast(v, &bound, map));
+            DeclAst {
+                reach: d.reach,
+                role: d.role,
+                body: d.body,
+                name: rename_dual(d.name, zh_prefix, en_prefix, map),
+                rec_name: d.rec_name.map(|r| rename_dual(r, zh_prefix, en_prefix, map)),
+                univs: d.univs,
+                walls: d.walls,
+                params,
+                ty,
+                ctors,
+                value,
+            }
+        })
+        .collect();
+    UnitAst {
+        id: format!("{id_prefix}{}", unit.id),
+        zh_label: format!("{zh_prefix}{}", unit.zh_label),
+        en_label: format!("{en_prefix}{}", unit.en_label),
+        stratum: unit.stratum,
+        decls,
+    }
+}
+
+fn rename_term_ast(t: Term, bound: &BTreeSet<String>, map: &BTreeMap<String, String>) -> Term {
+    match t {
+        Term::Prop | Term::Type(_) | Term::Sort(_) => t,
+        Term::Ident(s) => {
+            if bound.contains(&s) {
+                Term::Ident(s)
+            } else {
+                Term::Ident(map.get(&s).cloned().unwrap_or(s))
+            }
+        }
+        Term::Inst { name, levels } => {
+            let n = if bound.contains(&name) {
+                name
+            } else {
+                map.get(&name).cloned().unwrap_or(name)
+            };
+            Term::Inst { name: n, levels }
+        }
+        Term::Arrow { doms, cod } => Term::Arrow {
+            doms: doms.into_iter().map(|d| rename_term_ast(d, bound, map)).collect(),
+            cod: Box::new(rename_term_ast(*cod, bound, map)),
+        },
+        Term::Forall { binders, body } => {
+            let mut b2 = bound.clone();
+            let new_bs = binders
+                .into_iter()
+                .map(|b| {
+                    let ty = rename_term_ast(b.ty, &b2, map);
+                    b2.insert(b.name.clone());
+                    Binder { name: b.name, ty }
+                })
+                .collect();
+            Term::Forall { binders: new_bs, body: Box::new(rename_term_ast(*body, &b2, map)) }
+        }
+        Term::Fun { binders, body } => {
+            let mut b2 = bound.clone();
+            let new_bs = binders
+                .into_iter()
+                .map(|b| {
+                    let ty = rename_term_ast(b.ty, &b2, map);
+                    b2.insert(b.name.clone());
+                    Binder { name: b.name, ty }
+                })
+                .collect();
+            Term::Fun { binders: new_bs, body: Box::new(rename_term_ast(*body, &b2, map)) }
+        }
+        Term::App { head, args } => Term::App {
+            head: Box::new(rename_term_ast(*head, bound, map)),
+            args: args.into_iter().map(|a| rename_term_ast(a, bound, map)).collect(),
+        },
+        Term::Let { name, ty, val, body } => {
+            let ty = Box::new(rename_term_ast(*ty, bound, map));
+            let val = Box::new(rename_term_ast(*val, bound, map));
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            Term::Let { name, ty, val, body: Box::new(rename_term_ast(*body, &b2, map)) }
+        }
+        Term::Fix { name, ty, body } => {
+            let ty = Box::new(rename_term_ast(*ty, bound, map));
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            Term::Fix { name, ty, body: Box::new(rename_term_ast(*body, &b2, map)) }
+        }
+        Term::Match { scrutinee, motive, arms } => {
+            let scrutinee = Box::new(rename_term_ast(*scrutinee, bound, map));
+            let motive = Box::new(rename_term_ast(*motive, bound, map));
+            let arms = arms
+                .into_iter()
+                .map(|a| {
+                    let mut b2 = bound.clone();
+                    for bn in &a.binders {
+                        b2.insert(bn.clone());
+                    }
+                    let ctor = map.get(&a.ctor).cloned().unwrap_or(a.ctor);
+                    Arm { ctor, binders: a.binders, body: rename_term_ast(a.body, &b2, map) }
+                })
+                .collect();
+            Term::Match { scrutinee, motive, arms }
+        }
+    }
+}
+
 /// Recursively check whether two closed terms reduce via WHNF to distinct
-/// constructors of the same inductive type (genuine constructive separation).
+/// constructors of the same **non-Prop** inductive type (genuine constructive
+/// separation, respecting proof irrelevance for `Prop`-valued inductives).
 fn ctors_definitely_distinct(
     sem: &mut Sem<'_>,
     ctx: &[Entry],
@@ -2302,6 +3294,13 @@ fn ctors_definitely_distinct(
 ) -> bool {
     if depth >= 64 {
         return false;
+    }
+    if let Ok(ty_a) = sem.infer(&mut ctx.to_vec(), a, 0) {
+        if let Ok(lvl) = sem.sort_of(&mut ctx.to_vec(), &ty_a) {
+            if level_is_always_zero(&lvl, &mut Fuel::new(1 << 16)).unwrap_or(false) {
+                return false;
+            }
+        }
     }
     let (Ok(wa), Ok(wb)) = (sem.whnf(ctx, a), sem.whnf(ctx, b)) else {
         return false;
@@ -2322,22 +3321,6 @@ fn ctors_definitely_distinct(
             false
         }
         _ => false,
-    }
-}
-
-fn term_contains_match(t: &Term) -> bool {
-    match t {
-        Term::Match { .. } => true,
-        Term::Arrow { doms, cod } => doms.iter().any(term_contains_match) || term_contains_match(cod),
-        Term::Forall { binders, body } | Term::Fun { binders, body } => {
-            binders.iter().any(|b| term_contains_match(&b.ty)) || term_contains_match(body)
-        }
-        Term::App { head, args } => term_contains_match(head) || args.iter().any(term_contains_match),
-        Term::Let { ty, val, body, .. } => {
-            term_contains_match(ty) || term_contains_match(val) || term_contains_match(body)
-        }
-        Term::Fix { ty, body, .. } => term_contains_match(ty) || term_contains_match(body),
-        Term::Prop | Term::Type(_) | Term::Sort(_) | Term::Ident(_) | Term::Inst { .. } => false,
     }
 }
 
@@ -2399,6 +3382,10 @@ fn collect_term_refs(t: &GenTerm, out: &mut BTreeSet<String>) {
             for a in args {
                 collect_term_refs(a, out);
             }
+        }
+        GenTerm::Unpack { scrutinee, body, .. } => {
+            collect_term_refs(scrutinee, out);
+            collect_term_refs(body, out);
         }
         GenTerm::Prop | GenTerm::Slot(_) => {}
     }
