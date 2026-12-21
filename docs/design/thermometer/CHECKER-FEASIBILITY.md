@@ -71,7 +71,7 @@ Implemented in pure stdlib Python (zero bare `assert`s, zero float literals):
 
 **Frozen-status preservation:** `empirical/mirror/real-repo-incidents-v2/` and `mirror/mirror_core.py` (`94540b39...`) remain **unmodified**, so the committed `MIR-RRI-2` verdict stays **`DEFEATED`** (`22 / 3 / 9 / 16`, BenFPR `9/25 = 0.3600`, McNemar `18/9`, `p = 2048131/16777216 = 0.122078`).
 
-Evaluating `audit_claim_with_second_checker(...)` read-only over the exact `50` `MIR-RRI-2` cases (`25` adverse, `25` benign; `Arm2` comparator unchanged) isolates the exact effect of the `7` Lean cards (`R2-BEN-01`..`07`) and `2` non-theorem cards (`R2-BEN-09`, `R2-BEN-19`):
+**Historical comparison, scope corrected 2026-12-21.** The table replays the 50 frozen cases through `audit_claim_with_second_checker(...)`. C1 supplied receipts to six benign cards only. C2 also changed the treatment of a seventh benign card. The apparent gain depends on which cases received evidence. The table cannot estimate the effect of giving the same opportunity to both classes.
 
 | Counterfactual Regime (Read-Only on Frozen `MIR-RRI-2`) | TP / FN / FP / TN | Adverse Recall (`G1 >= 0.70`) | Benign FPR (`G2 <= 0.10`) | Precision / Accuracy | vs `Arm2` (W / L, exact McNemar `p < 0.05`) | Verdict | Remaining FPs |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -80,7 +80,6 @@ Evaluating `audit_claim_with_second_checker(...)` read-only over the exact `50` 
 | **C1: C0 + live `nanoda_bin` receipts on `6` theorem cards (`R2-BEN-01..06`)** | `22 / 3 / 2 / 23` | `0.8800` (`PASS`) | **`0.0800`** (`PASS`) | `0.9167` / `0.9000` | **`18 / 2`**, `p = 0.000402` (`211/524288`, **`PASS`**) | **`PASS`** | `R2-BEN-07` (`Axioms` metaprogram), `R2-BEN-09` (single-WASM `daoli_cgg_wasm`) |
 | **C2: C1 + direct `nanoda_bin` sweep of `R2-BEN-07`'s `41+6` modules** | `22 / 3 / 1 / 24` | `0.8800` (`PASS`) | **`0.0400`** (`PASS`) | `0.9565` / `0.9200` | **`18 / 1`**, `p = 0.000076` (`5/65536`, **`PASS`**) | **`PASS`** | `R2-BEN-09` (single-WASM `daoli_cgg_wasm`, honestly retained until checked by a 2nd WASM/reference checker) |
 
-**Key scientific takeaway:**
-1. Every one of the `22` previously caught adverse cases (`R2-ADV-*`) remains flagged (`0` recall regression); none of `R2-ADV-06` (`GroupFactorization.lean`) or `R2-ADV-07` (`ScaleUnit.lean`) triggers the `"Lean anchors"` exemption, and none of the adverse single-kernel Lean claims possesses a valid `nanoda_bin` receipt.
-2. `R2-BEN-09` (`EX8` single-WASM `daoli_cgg_wasm.wasm`) is **honestly kept** at `SINGLE_KERNEL_TRUST_BOUNDARY` rather than fitted away with a prose/WASM waiver.
-3. Even under **C1** (`nanoda_bin` on `6` theorem cards + `"Lean anchors"` fix), the `SINGLE_KERNEL_TRUST_BOUNDARY` wall breaks honestly (`BenFPR` drops `9/25 -> 2/25 = 0.0800`, `McNemar p = 0.000402`) without re-introducing `SCOPED_SINGLE_KERNEL_ACK` prose bypasses. Prospective out-of-sample evaluation (`MIR-RRI-3`) and semantic statement-fidelity auditing (`验 ⊭`) remain required to close `R2-ADV-01..09, 13, 14` even when an external kernel runs.
+**What survived rechecking**
+
+The 22 flagged adverse cases stayed flagged under that allocation. The earlier generalization that adverse claims lack valid proof receipts is withdrawn. The [archived receipt for R2-ADV-04](../../../empirical/mirror/nanoda-receipts-v1/README.md) verifies the theorem that an adverse sentence overstated. With the current module name and declaration, [the old Arm4 accepted that sentence on the proof alone](../WHO-CAN-CORRECT-WHOM.zh.md#check). The [repaired Arm4](../../../empirical/mirror/real-repo-incidents-v3/PROTOCOL.md) keeps the proof verified and the unreviewed sentence open. The replay changes neither the historical `DEFEATED` verdict nor the pending status of the prospective evaluation. A comparison that also supplies statement reviews measures the combined procedure.

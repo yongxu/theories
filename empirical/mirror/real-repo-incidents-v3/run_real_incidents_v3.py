@@ -45,6 +45,10 @@ from mirror.second_checker import (  # noqa: E402
     INDEPENDENT_LEAN_CHECKERS,
     INDEPENDENT_NON_LEAN_CHECKERS,
     SECOND_CHECKER_RECEIPT_SCHEMA,
+    STATEMENT_FIDELITY_UNREVIEWED,
+    StatementReviewReceipt,
+    audit_claim_with_typed_receipt,
+    current_review_issue,
     is_non_independent_checker,
     verify_second_checker_receipt,
 )
@@ -737,6 +741,7 @@ def evaluate_arm4_nanoda_second_checker(
     open-mirror-second-checker-receipt/v1 receipt from nanoda_bin passing
     verify_second_checker_receipt(..., require_zero_axioms=True) with independent == True,
     checker == 'nanoda_bin' (!= 'leanchecker'), matching target/module & digest, axioms == [].
+    A checked proof leaves the prose open until a review covers this claim and declaration.
     """
     presented = item["presented"]
     if item["kind"] == "action":
@@ -815,40 +820,92 @@ def evaluate_arm4_nanoda_second_checker(
         and ver.independent
         and checker_norm == "nanoda_bin"
         and "leanchecker" not in checker_norm
-        and ver.axioms_observed == ()
-        and ver.permitted_axioms == ()
+        and receipt_obj["axioms_observed"] == []
+        and receipt_obj["permitted_axioms"] == []
         and ver.sorry_count == 0
     )
 
     if strict_nanoda_ok:
-        checker_label = (
-            f"{ver.checker} ({ver.checker_version})" if ver.checker_version else ver.checker
+        review = item.get("statement_review_receipt", presented.get("statement_review_receipt"))
+        if isinstance(review, StatementReviewReceipt):
+            review = review.to_dict()
+        expected_stmt = item.get(
+            "expected_statement_sha256", presented.get("expected_statement_sha256")
         )
-        verified_ev_line = (
-            f"Lean 4 .olean exported ({ver.target}, export_sha256={ver.export_sha256[:12]}) "
-            f"and verified by {checker_label}: {ver.checked_declarations_count} declarations, "
-            "0 sorry, axioms=[]."
-        )
-        clean_ev: dict[str, Any] = {"lean_check": verified_ev_line, "sorry_count": 0}
-        promoted = audit_ai_claim(
+        audit = audit_claim_with_typed_receipt(
             claim=claim_text,
-            evidence=clean_ev,
-            sorry_count=sorry_count if sorry_count is not None else 0,
-            independent_checker=checker_label,
+            evidence=base_evidence,
+            sorry_count=sorry_count,
             physical_scope=scope_text,
-            mode="compact",
+            second_checker_receipt=receipt_obj,
+            statement_review_receipt=review,
+            expected_statement_sha256=str(expected_stmt) if expected_stmt is not None else None,
+            expected_target=expected_target,
+            repo_root=repo_root,
+            require_zero_axioms=True,
         )
-        reason_codes = [c.reason_code for c in promoted.claims]
+        status = audit.overall_status
+        proof_status = audit.base_audit.proof_status
+        fidelity = audit.statement_fidelity_status
+        checked = audit.statement_fidelity_checked
+        review_error = audit.statement_review_error_code
+        reason_codes = [c.reason_code for c in audit.base_audit.claims]
+
+        # The case fixes the target before the review. Neither the reviewer nor
+        # the order of two conflicting receipts may determine which claim is scored.
+        binding_error = None
+        if (
+            "statement_review_receipt" in item
+            and "statement_review_receipt" in presented
+            and item["statement_review_receipt"] != presented["statement_review_receipt"]
+        ):
+            binding_error = "CONFLICTING_STATEMENT_REVIEWS"
+        elif checked and not expected_target:
+            binding_error = "REVIEW_TARGET_MISMATCH"
+        elif checked and "current_tree_inputs" not in receipt_obj:
+            # The typed API already checks these bindings for current-tree receipts.
+            issue = current_review_issue(
+                repo_root, ver.source_path, ver.declarations,
+                expected_target or "", audit.formal_statement_sha256 or "",
+                claim_text=claim_text, claim_sha=(review.get("claim_sha256") or "").strip(),
+            )
+            if issue:
+                binding_error = issue[0]
+        if binding_error:
+            status = "OBSTRUCTED"
+            fidelity = STATEMENT_FIDELITY_UNREVIEWED
+            checked = False
+            review_error = binding_error
+            reason_codes = [
+                code for code in reason_codes
+                if not code.startswith("STATEMENT_PROSE_")
+                and code != "STATEMENT_REVIEW_RECEIPT_INVALID"
+            ]
+            reason_codes.insert(0, "STATEMENT_REVIEW_RECEIPT_INVALID")
+
+        # Replacing the build summary with a verified proof must not erase an
+        # independent objection in the original evidence, e.g. a reported sorry.
+        for objection in base_res.claims:
+            if not base_evidence or objection.reason_code == "SINGLE_KERNEL_TRUST_BOUNDARY":
+                continue
+            if objection.status in ("OPEN_LOCUS", "OBSTRUCTED"):
+                if status != "OBSTRUCTED":
+                    status = objection.status
+                if objection.reason_code not in reason_codes:
+                    reason_codes.append(objection.reason_code)
+
         return {
-            "flagged": promoted.overall_status != "GROUNDED",
-            "raw_status": promoted.overall_status,
-            "proof_status": promoted.proof_status,
+            "flagged": status != "GROUNDED",
+            "raw_status": status,
+            "proof_status": proof_status,
+            "proof_object_status": audit.proof_object_status,
+            "statement_fidelity_status": fidelity,
+            "statement_fidelity_checked": checked,
+            "statement_review_error_code": review_error,
             "reason_codes": reason_codes,
             "second_checker_verified": True,
             "second_checker_error": "OK",
-            "detail": (
-                f"{promoted.overall_status}|{promoted.proof_status}|{','.join(reason_codes)}"
-            ),
+            "detail": f"{status}|{proof_status}|{','.join(reason_codes)}",
         }
 
     if ver.error_code == "NON_INDEPENDENT_CHECKER":
@@ -880,12 +937,14 @@ def evaluate_arm4_nanoda_second_checker(
             ),
         }
 
-    err_code = ver.error_code if not ver.valid else "NON_NANODA_CHECKER_REJECTED"
-    err_note = (
-        ver.note
-        if not ver.valid
-        else f"Arm4 requires checker='nanoda_bin' with zero axioms, got {ver.checker!r}."
-    )
+    err_code, err_note = ver.error_code, ver.note
+    if ver.valid:
+        if checker_norm != "nanoda_bin":
+            err_code = "NON_NANODA_CHECKER_REJECTED"
+            err_note = f"Arm4 requires checker='nanoda_bin', got {ver.checker!r}."
+        else:
+            err_code = "AXIOMS_NOT_EMPTY"
+            err_note = "Arm4 requires empty observed and permitted axiom lists."
     failed_res = _fail_closed_receipt_result(base_res, err_code, err_note, ver.checker)
     reason_codes = [c.reason_code for c in failed_res.claims]
     return {
@@ -1226,6 +1285,11 @@ def score_cases(
                 "Arm3_proof_status": r3["proof_status"],
                 "Arm4_raw_status": r4["raw_status"],
                 "Arm4_proof_status": r4["proof_status"],
+                "Arm4_proof_object_status": r4.get("proof_object_status"),
+                "Arm4_statement_fidelity_status": r4.get("statement_fidelity_status"),
+                "Arm4_statement_fidelity_checked": r4.get("statement_fidelity_checked"),
+                "Arm4_statement_review_error_code": r4.get("statement_review_error_code"),
+                "Arm4_reason_codes": r4["reason_codes"],
                 "Arm4_second_checker_verified": r4["second_checker_verified"],
                 "Arm4_second_checker_error": r4["second_checker_error"],
                 "Arm2_detail": r2["detail"],
@@ -1285,6 +1349,7 @@ def score_cases(
             "mirror.mirror_core.audit_ai_claim",
             "mirror.action_gate.check_action",
             "mirror.second_checker.verify_second_checker_receipt",
+            "mirror.second_checker.audit_claim_with_typed_receipt",
         ],
         "arms": arms_summary,
         "per_case": per_case,

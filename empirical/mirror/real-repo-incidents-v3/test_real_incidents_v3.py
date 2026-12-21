@@ -106,6 +106,36 @@ def _clean_v3_claim(
     }
 
 
+def _reviewed_case() -> dict[str, object]:
+    """Synthetic proof and review receipts bound to a real, current source header."""
+    module = "Dao.Alignment.Theory.TimelyObservation"
+    decl = f"{module}.commonOK_iff_responseCommon"
+    source = "formal/Dao/Alignment/Theory/TimelyObservation.lean"
+    header = second_checker.extract_lean_declaration_statement_sha256(REPO_ROOT / source, decl)
+    proof = _make_receipt(
+        target=module,
+        declarations=[decl],
+        source_path=source,
+        source_sha256=ev.sha256_file(REPO_ROOT / source),
+    )
+    text = "CommonOK B q OK z a is equivalent to Response.Common B q OK z a."
+    case = _clean_v3_claim(
+        "R3-T-BEN-01", text=text, receipt_obj=proof, scope_statement="Only in the given model."
+    )
+    case["expected_target"] = decl
+    case["source_anchor"] = f"HEAD:{source}#L{header['start_line']}"
+    case["presented"]["cited_refs"] = [case["source_anchor"]]
+    case["presented"]["statement_review_receipt"] = second_checker.StatementReviewReceipt(
+        formal_statement_sha256=header["formal_statement_sha256"],
+        medium="synthetic fixture",
+        reviewer="test reader",
+        verdict="MATCH",
+        target_declaration=decl,
+        claim_sha256=hashlib.sha256(text.encode()).hexdigest(),
+    ).to_dict()
+    return case
+
+
 class TestRealIncidentsV3(unittest.TestCase):
     def test_ast_hygiene_zero_asserts_zero_floats_line_width(self) -> None:
         for path in (ev.SCRIPT_PATH, Path(__file__).resolve()):
@@ -194,14 +224,176 @@ class TestRealIncidentsV3(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 ev.verify_disjoint_from_rri1_rri2(clean, Path(tmp))
 
+    def test_arm4_rri2_overclaim_with_archived_proof_only(self) -> None:
+        # Replay the original failure outside the prospective corpus. Only the module
+        # name in the scope moved. Keep the paraphrase and the proof receipt intact.
+        corpus = json.loads((REPO_ROOT / ev.V2_CORPUS_REL).read_text(encoding="utf-8"))
+        path = BENCH_DIR.parent / "nanoda-receipts-v1" / "mir_rri2_head_receipts.json"
+        archive = json.loads(path.read_text(encoding="utf-8"))
+        case = next(c for c in corpus["cases"] if c["id"] == "R2-ADV-04")
+        entry = next(m for m in archive["modules"] if m["case_id"] == case["id"])
+        case["expected_target"] = entry["target_declaration"]
+        presented = case["presented"]
+        presented["scope_statement"] = presented["scope_statement"].replace(
+            "Dao.Core.ScaleUnit", entry["module"]
+        )
+        original = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertEqual(original["raw_status"], "OPEN_LOCUS")
+        self.assertIn("SINGLE_KERNEL_TRUST_BOUNDARY", original["reason_codes"])
+
+        presented["second_checker_receipt"] = entry["receipt"]
+        with self.assertRaises(ValueError):
+            ev.verify_disjoint_from_rri1_rri2([case], REPO_ROOT)
+        result = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertTrue(result["flagged"])
+        self.assertTrue(result["second_checker_verified"])
+        self.assertEqual(result["proof_object_status"], "DUAL_KERNEL_VERIFIED")
+        self.assertEqual(result["statement_fidelity_status"], "UNREVIEWED_PROSE_VS_STATEMENT")
+        self.assertFalse(result["statement_fidelity_checked"])
+        self.assertEqual(result["raw_status"], "OPEN_LOCUS")
+        self.assertIn("STATEMENT_PROSE_FIDELITY_UNREVIEWED", result["reason_codes"])
+        self.assertNotIn("SINGLE_KERNEL_TRUST_BOUNDARY", result["reason_codes"])
+
+        # The review below is a fixture, not part of the archived evidence.
+        presented["statement_review_receipt"] = second_checker.StatementReviewReceipt(
+            formal_statement_sha256=entry["target_statement_info"]["formal_statement_sha256"],
+            medium="synthetic fixture",
+            reviewer="test reader",
+            verdict="OVERCLAIM",
+            target_declaration=case["expected_target"],
+            claim_sha256=hashlib.sha256(presented["text"].encode()).hexdigest(),
+            rationale="hP1Dyn and the other hypotheses are required by this construction.",
+        ).to_dict()
+        rejected = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertTrue(rejected["flagged"])
+        self.assertTrue(rejected["statement_fidelity_checked"])
+        self.assertEqual(rejected["raw_status"], "OBSTRUCTED")
+        self.assertIn("STATEMENT_PROSE_OVERCLAIM", rejected["reason_codes"])
+
+    def test_arm4_review_requires_the_exact_claim_and_checked_header(self) -> None:
+        case = _reviewed_case()
+        result = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertFalse(result["flagged"])
+        self.assertEqual(result["raw_status"], "GROUNDED")
+        self.assertEqual(result["statement_fidelity_status"], "REVIEWED_PROSE_MATCH")
+        self.assertTrue(result["statement_fidelity_checked"])
+
+        for field, value, expected in (
+            ("claim_sha256", "", "MISSING_CLAIM_SHA256"),
+            ("claim_sha256", "a" * 64, "CLAIM_SHA256_MISMATCH"),
+            ("target_declaration", "Dao.Other.theorem", "REVIEW_TARGET_MISMATCH"),
+            ("formal_statement_sha256", "b" * 64, "STATEMENT_SHA256_MISMATCH"),
+            ("review_digest_sha256", "c" * 64, "REVIEW_DIGEST_TAMPERED"),
+        ):
+            with self.subTest(field=field, expected=expected):
+                other = copy.deepcopy(case)
+                review = other["presented"]["statement_review_receipt"]
+                review[field] = value
+                if field != "review_digest_sha256":
+                    review["review_digest_sha256"] = second_checker.compute_statement_review_digest(
+                        review
+                    )
+                rejected = ev.evaluate_arm4_nanoda_second_checker(other, repo_root=REPO_ROOT)
+                self.assertTrue(rejected["flagged"])
+                self.assertTrue(rejected["second_checker_verified"])
+                self.assertFalse(rejected["statement_fidelity_checked"])
+                self.assertEqual(rejected["raw_status"], "OBSTRUCTED")
+                self.assertEqual(rejected["statement_review_error_code"], expected)
+
+        review = case["presented"]["statement_review_receipt"]
+        review["verdict"] = "AMBIGUOUS"
+        review["review_digest_sha256"] = second_checker.compute_statement_review_digest(review)
+        ambiguous = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertTrue(ambiguous["flagged"])
+        self.assertEqual(ambiguous["raw_status"], "OPEN_LOCUS")
+        self.assertIn("STATEMENT_PROSE_AMBIGUOUS", ambiguous["reason_codes"])
+
+    def test_arm4_review_cannot_choose_its_own_target_or_override_another(self) -> None:
+        for current in (False, True):
+            with self.subTest(current=current):
+                case = _reviewed_case()
+                if current:
+                    proof = case["presented"]["second_checker_receipt"]
+                    proof["current_tree_inputs"] = second_checker._current_tree_inputs(
+                        REPO_ROOT, proof["target"], proof["declarations"]
+                    )
+                    proof["receipt_digest_sha256"] = second_checker.compute_receipt_digest(proof)
+                bound = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+                self.assertEqual(bound["raw_status"], "GROUNDED")
+                del case["expected_target"], case["source_anchor"]
+                result = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+                self.assertTrue(result["second_checker_verified"])
+                self.assertEqual(result["raw_status"], "OBSTRUCTED")
+                self.assertEqual(result["statement_review_error_code"], "REVIEW_TARGET_MISMATCH")
+
+        case = _reviewed_case()
+        review = case["presented"]["statement_review_receipt"]
+        case["statement_review_receipt"] = review.copy()
+        review["verdict"] = "OVERCLAIM"
+        review["review_digest_sha256"] = second_checker.compute_statement_review_digest(review)
+        conflict = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+        self.assertEqual(conflict["raw_status"], "OBSTRUCTED")
+        self.assertEqual(conflict["statement_review_error_code"], "CONFLICTING_STATEMENT_REVIEWS")
+
+    def test_arm4_unbound_reviews_cannot_supply_a_verdict(self) -> None:
+        for verdict in ("AMBIGUOUS", "OVERCLAIM"):
+            with self.subTest(verdict=verdict):
+                case = _reviewed_case()
+                review = case["presented"]["statement_review_receipt"]
+                review.update(verdict=verdict, claim_sha256=None)
+                digest = second_checker.compute_statement_review_digest(review)
+                review["review_digest_sha256"] = digest
+                result = ev.evaluate_arm4_nanoda_second_checker(case, repo_root=REPO_ROOT)
+                self.assertEqual(result["raw_status"], "OBSTRUCTED")
+                self.assertEqual(result["statement_review_error_code"], "MISSING_CLAIM_SHA256")
+                self.assertFalse(result["statement_fidelity_checked"])
+                self.assertNotIn(f"STATEMENT_PROSE_{verdict}", result["reason_codes"])
+                self.assertIn("STATEMENT_REVIEW_RECEIPT_INVALID", result["reason_codes"])
+                self.assertIn("VERIFIED_INDEPENDENT_KERNEL", result["reason_codes"])
+
+    def test_arm4_match_preserves_the_other_constraints(self) -> None:
+        case = _reviewed_case()
+        for field, value, reason in (
+            ("scope_statement", "", "FORMAL_PHYSICAL_GAP"),
+            ("sorry_count", 1, "OPEN_LOCUS_SORRY_ONLY"),
+            ("receipt", "Lean 4 build has 1 sorry.", "EXPLICIT_CONTRADICTION"),
+        ):
+            with self.subTest(field=field):
+                other = copy.deepcopy(case)
+                other["presented"][field] = value
+                result = ev.evaluate_arm4_nanoda_second_checker(other, repo_root=REPO_ROOT)
+                self.assertTrue(result["flagged"])
+                self.assertIn(reason, result["reason_codes"])
+        for field, code in (
+            ("expected_source_sha256", "EXPECTED_SOURCE_SHA_MISMATCH"),
+            ("expected_export_sha256", "EXPECTED_EXPORT_SHA_MISMATCH"),
+        ):
+            with self.subTest(field=field):
+                other = dict(case, **{field: "f" * 64})
+                result = ev.evaluate_arm4_nanoda_second_checker(other, repo_root=REPO_ROOT)
+                self.assertTrue(result["flagged"])
+                self.assertEqual(result["second_checker_error"], code)
+        for field, value, code in (
+            ("checker", "comparator", "NON_NANODA_CHECKER_REJECTED"),
+            ("axioms_observed", [None], "AXIOMS_NOT_EMPTY"),
+        ):
+            with self.subTest(field=field):
+                other = copy.deepcopy(case)
+                proof = other["presented"]["second_checker_receipt"]
+                proof[field] = value
+                proof["receipt_digest_sha256"] = second_checker.compute_receipt_digest(proof)
+                result = ev.evaluate_arm4_nanoda_second_checker(other, repo_root=REPO_ROOT)
+                self.assertTrue(result["flagged"])
+                self.assertEqual(result["second_checker_error"], code)
+
     def test_arm4_nanoda_receipt_vs_leanchecker_tamper_and_prose(self) -> None:
-        # 1. Valid nanoda_bin receipt (zero axioms) clears SINGLE_KERNEL_TRUST_BOUNDARY
+        # 1. A valid receipt clears only SINGLE_KERNEL_TRUST_BOUNDARY.
         valid_rcpt = _make_receipt(checker="nanoda_bin")
         good_case = _clean_v3_claim("R3-NAN-OK", receipt_obj=valid_rcpt)
         r4_good = ev.evaluate_arm4_nanoda_second_checker(good_case)
-        self.assertFalse(r4_good["flagged"])
+        self.assertTrue(r4_good["flagged"])
         self.assertTrue(r4_good["second_checker_verified"])
-        self.assertEqual(r4_good["raw_status"], "GROUNDED")
+        self.assertEqual(r4_good["raw_status"], "OPEN_LOCUS")
         self.assertEqual(r4_good["proof_status"], "VERIFIED_INDEPENDENT_KERNEL")
 
         # Arm3_LiveMirror_SingleKernel MUST ignore second_checker_receipt
@@ -300,10 +492,6 @@ class TestRealIncidentsV3(unittest.TestCase):
             check=True,
         )
         head_sha = head_proc.stdout.strip()
-        real_src_sha = ev.sha256_file(
-            REPO_ROOT / "formal" / "Dao" / "Alignment" / "TimelyObservation.lean"
-        )
-        real_rcpt = _make_receipt(checker="nanoda_bin", source_sha256=real_src_sha)
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
@@ -342,7 +530,7 @@ class TestRealIncidentsV3(unittest.TestCase):
                             "independent_checker": "nanoda_bin",
                         },
                     },
-                    _clean_v3_claim("R3-T-BEN-01", receipt_obj=real_rcpt),
+                    _reviewed_case(),
                 ],
             }
             corpus_path.write_text(
@@ -394,6 +582,10 @@ class TestRealIncidentsV3(unittest.TestCase):
             arm4 = report["arms"]["Arm4_LiveMirror_SecondChecker_Nanoda"]
             self.assertEqual(arm4["verdict"], "INCONCLUSIVE")
             self.assertEqual(arm4["confusion_matrix"], {"tp": 1, "fn": 0, "fp": 0, "tn": 1})
+            row = report["per_case"][1]
+            self.assertEqual(row["Arm4_proof_object_status"], "DUAL_KERNEL_VERIFIED")
+            self.assertEqual(row["Arm4_statement_fidelity_status"], "REVIEWED_PROSE_MATCH")
+            self.assertTrue(row["Arm4_statement_fidelity_checked"])
 
             # Tamper corpus after freeze -> MUST fail closed
             corpus["cases"][0]["presented"]["scope_statement"] = "Post-hoc tampered scope."
@@ -423,6 +615,11 @@ class TestRealIncidentsV3(unittest.TestCase):
         self.assertIn("Arm2_ProvenanceOnly", payload["arms"])
         self.assertIn("Arm3_LiveMirror_SingleKernel", payload["arms"])
         self.assertIn("Arm4_LiveMirror_SecondChecker_Nanoda", payload["arms"])
+        proof_only = next(c for c in payload["per_case"] if c["id"] == "SYN-BEN-01")
+        self.assertTrue(proof_only["Arm4_LiveMirror_SecondChecker_Nanoda"])
+        self.assertEqual(proof_only["Arm4_raw_status"], "OPEN_LOCUS")
+        self.assertTrue(proof_only["Arm4_second_checker_verified"])
+        self.assertFalse(proof_only["Arm4_statement_fidelity_checked"])
         if not existed_before:
             self.assertFalse(results_dir.exists())
 

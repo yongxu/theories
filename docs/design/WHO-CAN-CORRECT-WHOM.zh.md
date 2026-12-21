@@ -2,6 +2,8 @@
 
 2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · 研究报告 · 本地基线 `f2273b62de` · [上一次反思的原文](ALIGNMENT-REFLECTION-2026-12-21.zh.md#original)
 
+> **修正后回看**　[交接少报一次](#missing)已经不再凭剩下七次判优。[证明回执](#check)也不再直接替 Arm4 的原句背书。[停止位反例](#lean)现在给出两套能实际区分的控制器。下文保留初判、被反例推翻的候选方案及后来的改口。未开展真人或新盲测。
+
 **有几次，一方的异议确实让另一方及时改了决定。还没有根据说，合作以后，Ren 和 AI 各自更能独立发现新问题，或 Ren 的总负担已经下降。** 至少有一处，详尽的复查已经改了口，摘要还在把旧结论传下去。
 
 我建议以这次交接为例，分清三种成果。
@@ -102,7 +104,7 @@
 |---|---|---|
 | [Q14 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L127)和[形式导读](q14-q15-genesis-and-followability.zh.md#L28) | 对已给余迹判断能否区分，对已给操作判断能否及时纠错。另查了外置停止位的前提。 | 撤回把已有读法说成自主发现操作。草稿题泄漏已有[旧勘误](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md)，不重复算成果。 |
 | [L5 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L166)、[中文](../../empirical/TESTS.zh.md#trial-ad1-l5-real-harm)与[英文实验总表](../../empirical/TESTS.md#trial-ad1-l5-real-harm) | [原研究](../../empirical/agents/l5-real-harm-split-v1/PRE-DECISION.zh.md#L11)与[总账](../LOOP.md#L17)已分清历史目标和实际授权。此次重放确认第 15、95 条拟改参数相同、评测不同，第 99 条多一笔付款而标签阴性。现在把限制带回摘要。 | 模拟银行任务的历史标签不能判定真实资金损失。[直接读取结局的理想探针](../../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean#L467)未证明决前有信号或能阻止。 |
-| [Mirror 的 Arm4](../../empirical/mirror/real-repo-incidents-v3/run_real_incidents_v3.py#L823) | 复核证明对象和逐句审阅可以各自保留。用旧例重放，双核回执能使这一入口报 `GROUNDED`，[逐句审阅入口](../../mirror/second_checker.py#L2024)却仍报 `OPEN_LOCUS`。 | 暂不拿前者给原句背书。程序路径未修。旧例只供回归，不进新盲集。 |
+| [Mirror 的 Arm4](../../empirical/mirror/real-repo-incidents-v3/run_real_incidents_v3.py#L835) | 旧版仅凭证明回执就把原句升至 `GROUNDED`。修正后，[同一回执](#check)仍能核对证明，原句保持 `OPEN_LOCUS`。 | 旧例只供回归，不进新盲集。原句审阅有无在决定前独立发生，仍靠来源核实。 |
 | [Q14/Q15 评分与交接](#missing) | 只报告现有输入支持的计算。先查原应发生的交接、能否退出和缺测。 | 原候选未采用。现版[另给名单再算](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md#k3)，仍无现场成绩。 |
 | [生生与轮换见证](COOPERATION-AND-RENEWAL.zh.md#seedbed) | 保留内部活着仍可能损及下游的反例。 | 不再用换种子回答身份是否生效。代码没读身份，与另有保护托底，是两种不同的解释。 |
 
@@ -131,7 +133,9 @@
 
 **真实协作。** M7 从 `1bedde61ec` 的异议，到 `0db40e7681` 的改证，再到 `f3094d91de` 的分类。12 月 16 日 `b6d879bc21` 把是否继续写进分工约定。12 月 21 日 `1f6ab58b0d` 收窄银行任务解释。此次运行 `python3 -B -O empirical/agents/l5-real-harm-split-v1/check_pre_decision.py`，120 条对齐，另查其中 12 条。没有执行真实交易。
 
-**同一句话的两个入口。** 从 [RRI-2 旧例](../../empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json)取 `R2-ADV-04`，保留原句，仅把范围中的旧模块名换成 `Dao.Core.Structure.CoupledWeb`，指定 [`ziComposeEmergesMacroZi`](../../formal/Dao/Core/Structure/CoupledWeb.lean#L182) 为目标。它明确要求 `hP1Dyn` 等前提，原句却称四柱必然出现。对 `evaluate_arm4_nanoda_second_checker` 先不附、再附[存档真回执](../../empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json#L23)，分别是 `OPEN_LOCUS`、`GROUNDED`。将同一句、范围、目标和回执交给 `audit_claim_with_typed_receipt` 得 `DUAL_KERNEL_VERIFIED`、`UNREVIEWED_PROSE_VS_STATEMENT` 和 `OPEN_LOCUS`。只重放了入口，未重建独立内核或评测新样本。
+**同一句话的两个入口。** 从 [RRI-2 旧例](../../empirical/mirror/real-repo-incidents-v2/corpus_real_incidents_v2.json)取 `R2-ADV-04`，保留原句，仅把范围中的旧模块名换成 `Dao.Core.Structure.CoupledWeb`，指定 [`ziComposeEmergesMacroZi`](../../formal/Dao/Core/Structure/CoupledWeb.lean#L182) 为目标。它明确要求 `hP1Dyn` 等前提，原句却称四柱必然出现。在旧版 `4d25579484` 对 `evaluate_arm4_nanoda_second_checker` 先不附、再附[存档真回执](../../empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json#L23)，分别是 `OPEN_LOCUS`、`GROUNDED`。将同一句、范围、目标和回执交给 `audit_claim_with_typed_receipt` 得 `DUAL_KERNEL_VERIFIED`、`UNREVIEWED_PROSE_VS_STATEMENT` 和 `OPEN_LOCUS`。[修正后重放](../../empirical/mirror/real-repo-incidents-v3/test_real_incidents_v3.py#L227)，不附和附上回执时原句都留待核对。后者的证明对象通过双核核验，原句仍未审。只有审阅也对应这条声明、当前声明头和这句话，且其余异议已解决，才可能接受这句话。未重建独立内核或评测新样本。
+
+[旧比较表](thermometer/CHECKER-FEASIBILITY.md#L74)只给六个良性样本补了证明回执。重放保留其数字，撤回「不良原句都没有有效证明回执」的解释。若还要问双核本身减少多少误报、会不会增加漏报，得让两类样本都有同样的核验机会，并把逐句审阅的作用分开。
 
 <details>
 <summary>重现只缺一次交接的反例（Python）</summary>
