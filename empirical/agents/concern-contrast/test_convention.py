@@ -1,6 +1,7 @@
 import unittest
 from collections import Counter
 from itertools import permutations
+from unittest.mock import patch
 
 from contrast import O, P
 from convention import CASES, EMPTY, Choice, State, move, score, step
@@ -93,6 +94,48 @@ class ConventionTest(unittest.TestCase):
         self.assertEqual(move(other, P, P), (0, True))
         self.assertEqual(move(step(miss, P, P), P, O)[0], 1)
         self.assertEqual(move(step(other, P, P), P, O)[0], 0)
+
+    def test_payer_history_hides_effect_of_refusal_at_second_meeting(self):
+        a = ((1, 0), (0, 0), (1, 0), (0, 1), (1, 1))
+        b = ((1, 0), (1, 0), (0, 0), (0, 1), (1, 1))
+
+        def payer_history(order):
+            state = EMPTY
+            for rule, final in order:
+                row = meet(rule, final, *move(state, rule, final))
+                # Missing candidates and the other party's receipt are private.
+                seen = tuple(None if hit is None else (j, hit)
+                             for j, hit in zip(row["sent"], row["results"], strict=True))
+                state = step(state, rule, final)
+                yield final, seen, row["posted"], row["left"], state.payer
+
+        self.assertEqual(list(payer_history(a)), list(payer_history(b)))
+        self.assertNotEqual(play(a[:2]).sender, play(b[:2]).sender)
+        # Same joint state suffices for every common continuation of the original rule.
+        self.assertEqual(play(a[:3]), play(b[:3]))
+
+        def post_second(order, expected_hits):
+            prior = play(order[:1])
+            mark, post = move(prior, *order[1])
+            self.assertFalse(post)
+            letter = meet(*order[1], mark, True)
+            self.assertTrue(letter["posted"])
+            self.assertEqual(sum(letter["results"][39:41]), expected_hits)
+            with patch("convention.move", return_value=(mark, True)):
+                state = step(prior, *order[1])
+            self.assertEqual(state.payer, prior.payer)
+            for case in order[2:]:
+                state = step(state, *case)
+            return state
+
+        good, locked = play(a), post_second(a, 2)
+        self.assertEqual(play(b), good)
+        self.assertEqual(post_second(b, 0), good)
+        self.assertEqual(score(good), 4)
+        for case in CASES:
+            self.assertEqual(move(locked, *case), (0, False))
+            self.assertEqual(step(locked, *case), locked)
+            self.assertEqual(step(good, *case), good)
 
     def test_separate_readings(self):
         # Use the reported tables, without inferring an update from their outputs.

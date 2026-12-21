@@ -1,7 +1,8 @@
 """Exhaustive closure under arbitrary repeats, not a fixed sample of schedules."""
 import unittest
-from itertools import product
+from itertools import permutations, product
 
+from meeting import meet
 from convention import CASES, EMPTY, State, move, reopen, revised_step, score, split_collision, step
 
 
@@ -30,6 +31,75 @@ def after_coverage(states):
 
 
 class ReopenTest(unittest.TestCase):
+    def test_last_receipt_selects_a_code_whenever_the_sender_can_repair(self):
+        # Keep one bit, initialized arbitrarily. The payer continues learning,
+        # never reopening a closed cell. No private final is read by the sender.
+        def advance(pair, rule, final):
+            state, last = pair
+            mark, post = move(state, rule, final)
+            got = meet(rule, final, mark, post)["receipt"] is not None
+            return step(state, rule, final), rule if mark == 0 and got else last
+
+        histories = closure([(EMPTY, 0), (EMPTY, 1)], advance)
+        self.assertEqual(len(histories), 18)
+        for state, last in histories:
+            possible = set()
+            for code in CASES:  # Includes both constant tables.
+                sender = tuple(c._replace(mark=m) for c, m in zip(state.sender, code))
+                outcomes = set()
+                for order in permutations(CASES):
+                    current = State(sender, state.payer)
+                    for case in order:
+                        current = step(current, *case, freeze_sender=True)
+                    outcomes.add(score(current))
+                if outcomes == {4}:
+                    possible.add(code)
+            self.assertEqual(bool(possible), not {(0, 0), (0, 1)} <= state.payer)
+            if possible:
+                self.assertIn((last, 1 - last), possible)
+
+    def test_equal_suffixes_require_opposite_repairs(self):
+        def prefix(cases):
+            state = EMPTY
+            receipts = []
+            for rule, final in cases:
+                mark, post = move(state, rule, final)
+                receipts.append(meet(rule, final, mark, post)["receipt"])
+                state = step(state, rule, final)
+            return state, receipts
+
+        # The tempting prefix 01,11 has a refusal, not two receipts.
+        self.assertEqual(prefix(((0, 1), (1, 1)))[1], [0, None])
+        a, ra = prefix(((0, 0), (1, 0)))
+        b, rb = prefix(((1, 1), (0, 1)))
+        # 10,01 instead closes both, indistinguishable to the sender from B.
+        both, also = prefix(((1, 0), (0, 1)))
+        self.assertEqual(also, rb)
+        self.assertEqual(both.sender, b.sender)
+        self.assertEqual(both.payer, {(0, 0), (0, 1)})
+        self.assertEqual(ra, rb)
+        self.assertEqual(ra, [0, 0])
+        self.assertEqual(a.sender, b.sender)
+        self.assertEqual((a.payer, b.payer), ({(0, 0)}, {(0, 1)}))
+        # Each repeat gives the sender rule 0, mark 0 and silence. Neither
+        # state changes, so the common observed suffix can be arbitrarily long.
+        for state, final in ((a, 0), (b, 1)):
+            self.assertEqual(move(state, 0, final), (0, False))
+            self.assertEqual(step(state, 0, final), state)
+
+        # Even a probe before fixing the table can use up the last chance.
+        # At 01, mark zero seals both zero cells in A. Mark one seals the
+        # remaining way to post at final one in B. Neither permits a bijection.
+        for state, mark, blocked in ((a, 0, {(0, 0), (0, 1)}),
+                                     (b, 1, {(0, 1), (1, 1)})):
+            probe = (state.sender[0]._replace(mark=mark), state.sender[1])
+            after = step(State(probe, state.payer), 0, 1, freeze_sender=True)
+            self.assertEqual(after.payer, blocked)
+            for code in CASES:
+                table = tuple(c._replace(mark=m) for c, m in zip(probe, code))
+                self.assertTrue(any((table[x].mark, x) in blocked for x in (0, 1))
+                                or code[0] == code[1])
+
     def test_from_the_original_dead_end(self):
         # Start at an actual failed history, without resetting either memory.
         s = EMPTY
