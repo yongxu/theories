@@ -36,7 +36,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O \
   docs/design/nature-of-wen/prw_phi_intake/batch1_runner.py --verify
 ```
 
-该命令只读复跑全部 5 例，核验 `out/PRW-01_intake.json` .. `PRW-05_intake.json` 与实时管线逐字节一致，并确认 `docs/design/nature-of-wen/prw_phi_ledger.jsonl` 仍为 0 字节 / 0 行。
+这是首次人审前的准备检查。`--verify` 只读复跑全部 5 例，核验 `out/PRW-01_intake.json` .. `PRW-05_intake.json` 与实时管线逐字节一致，并确认 `docs/design/nature-of-wen/prw_phi_ledger.jsonl` 仍为 0 字节 / 0 行。这份仓内样本始终留空，实际审阅进度请查下节的独立本地账本。
 
 **回放当初的裁决，复查今天的原文。** `intake_commit`、清单和回执保留录入时的版本与旧名。`artifact_sha256` 和 `verdict_anchor` 指向审阅人今天要打开的文件。生成和复核都会另查当前文件摘要，按现行全名核对 Lean 声明的起始行，另两例核对所引行的原文。PRW-05 要看的正是被误用的定义 `v5FenceEnabled`。定位通过不能把旧回执当成当前实现的证明。
 
@@ -50,11 +50,17 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O \
 
 对 `PRW-01` 至 `PRW-05`，[写入入口](../../../../mirror/prw_phi.py) 在追加前与批跑共用 `check_review_anchor`。原件摘要或定位失配、尚未确认真人计时，`record` 都返回 2，账本保持原样。请重新打开原件，核对变化是否影响裁决及本次计时，再决定能否采用。程序不会代改定位，也无法从一项声明得知谁真正完成了复核。读回以往记录时按当时的依据保留，其他编号仍按通用规则处理。
 
-### 1. 查看当前空账本状态
+新增编号不得含首尾空白。旧账本按原文读取，追加时会去掉旧编号两端的空白再查重。
+
+### 1. 准备仓库外的本地账本并查看状态
+
+后续命令在同一终端执行。再次准备时复用原账本，保留已有记录。
 
 ```bash
+ledger="$HOME/.local/state/theories/prw_phi_ledger.jsonl"
+[ -e "$ledger" ] || (umask 077 && mkdir -p "$(dirname "$ledger")" && touch "$ledger")
 python3 -B -O -m mirror prw-phi status \
-  --ledger docs/design/nature-of-wen/prw_phi_ledger.jsonl
+  --ledger "${ledger:?请先执行第 1 步}"
 ```
 
 ### 2. 提取骨架并填入实测人工计时后逐条入账（示例以 `PRW-01` 为例，共 5 条）
@@ -77,7 +83,7 @@ entry.update({
 })
 print(json.dumps(entry, ensure_ascii=False))
 ' | python3 -B -O -m mirror prw-phi record \
-  --ledger docs/design/nature-of-wen/prw_phi_ledger.jsonl \
+  --ledger "${ledger:?请先执行第 1 步}" \
   --entry-json - --json
 ```
 
@@ -87,7 +93,7 @@ print(json.dumps(entry, ensure_ascii=False))
 
 ```bash
 python3 -B -O -m mirror prw-phi status \
-  --ledger docs/design/nature-of-wen/prw_phi_ledger.jsonl --json
+  --ledger "${ledger:?请先执行第 1 步}" --json
 ```
 
 当 `n_scored == 5` 时，`adjudicate_prw_phi_ledger` 会自动执行 `N = 5` 早停门槛判定：

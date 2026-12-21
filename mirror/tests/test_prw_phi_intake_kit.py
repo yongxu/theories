@@ -286,6 +286,26 @@ class PRWPhiIntakeKitTests(unittest.TestCase):
             self.assertEqual(read_prw_phi_ledger(historical)[0].to_dict(), old)
         self.assertEqual(DEFAULT_PRW_PHI_LEDGER.read_bytes(), b"")
 
+    def test_new_unit_ids_cannot_use_padding_to_escape_review_or_repeat_history(self) -> None:
+        source = Path(OUT_DIR, "PRW-04_intake.json")
+        skel = json.loads(source.read_text(encoding="utf-8"))["intake_entry_skeleton"]
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp, "ledger.jsonl")
+            for unit_id in ("PRW-04 ", "\tPRW-04", "PRW-04\u3000", " other"):
+                with self.subTest(unit_id=unit_id):
+                    padded = {**skel, "unit_id": unit_id, "artifact_sha256": "0" * 64}
+                    with self.assertRaisesRegex(ValueError, "whitespace"):
+                        append_prw_phi_entry(ledger, padded)
+                    self.assertFalse(ledger.exists())
+
+            previous = {**skel, "unit_id": "PRW-04 "}
+            original = (json.dumps(previous) + "\n").encode()
+            ledger.write_bytes(original)
+            self.assertEqual(read_prw_phi_ledger(ledger)[0].unit_id, "PRW-04 ")
+            with self.assertRaisesRegex(ValueError, "Duplicate unit_id"):
+                append_prw_phi_entry(ledger, PRWPhiEntry.from_dict(skel))
+            self.assertEqual(ledger.read_bytes(), original)
+
     def test_verify_compares_bytes_before_newline_normalization(self) -> None:
         runner = _load_batch1_runner()
         with tempfile.TemporaryDirectory() as tmp:

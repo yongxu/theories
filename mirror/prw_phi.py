@@ -352,12 +352,15 @@ def append_prw_phi_entry(
     else:
         raise ValueError("entry must be a PRWPhiEntry or dict")
 
+    if entry_obj.unit_id != entry_obj.unit_id.strip():
+        raise ValueError("unit_id must have no leading or trailing whitespace")
     path = Path(ledger_path)
     if path.exists():
         existing = read_prw_phi_ledger(path)
         for prior in existing:
-            if prior.unit_id == entry_obj.unit_id:
-                raise ValueError(f"Duplicate unit_id: {entry_obj.unit_id!r}")
+            # Preserve historical IDs on read, including any surrounding whitespace.
+            if prior.unit_id.strip() == entry_obj.unit_id:
+                raise ValueError(f"Duplicate unit_id: {prior.unit_id!r}")
 
     payload = entry_obj.to_dict()
     # Only a *new* Batch-1 observation needs a live review target. Reading an
