@@ -183,7 +183,9 @@ const steps = [
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_writing_phrase.mjs", "wen/tests/test_writing_changes.mjs",
       "wen/tests/test_writing_question.mjs", "wen/tests/test_writing_conditions.mjs", "wen/tests/test_writing_story.mjs", "wen/tests/test_writing_focus.mjs",
-      "wen/tests/test_writing_roundtrip.mjs"],
+      "wen/tests/test_writing_roundtrip.mjs", "wen/tests/test_inquiry_plan.mjs", "wen/tests/test_inquiry_tree.mjs",
+      "wen/tests/test_inquiry_fixed.mjs", "wen/tests/test_inquiry_oracle.mjs", "wen/tests/test_inquiry_replay.mjs",
+      "wen/tests/test_inquiry_note.mjs"],
   },
   {
     name: "revision-handoff",
