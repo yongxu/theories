@@ -1,0 +1,1844 @@
+篇 DAO-ALIGNMENT-CANON 「对齐正典·刹锁、时窗、代承、生息与相容之律」 「DaoAlignmentCanon」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部自定类型、构造子、递归子、定义与定理之英文名均以 `canon_a_` 为唯一前缀，避免合入碰撞。
+// 对应 Lean 模块：
+//   - formal/Dao/Alignment/Theory/CoAlignment.lean
+//   - formal/Dao/Alignment/Theory/BrakeReview.lean
+//   - formal/Dao/Alignment/Theory/CompoundingLockIn.lean
+//   - formal/Dao/Alignment/Theory/TimelyObservation.lean
+//   - formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean
+//   - formal/Dao/Alignment/Theory/GenerationalHandoff.lean
+//   - formal/Dao/Alignment/Theory/MultiSeasonRegen.lean
+//   - formal/Dao/Alignment/Theory/CompatCore.lean
+
+// 通用逻辑与算术记号及优先级（零领域硬编码，零公设）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+记法 中缀 〔a〕 ≤ 〔b〕 := 不逾 〔a〕 〔b〕。
+记法 中缀 〔a〕 < 〔b〕 := 严小 〔a〕 〔b〕。
+记法 中缀 〔a〕 + 〔b〕 := 数加 〔a〕 〔b〕。
+记法 中缀 〔a〕 - 〔b〕 := 数减 〔a〕 〔b〕。
+记法 中缀 〔a〕 × 〔b〕 := 数乘 〔a〕 〔b〕。
+定读 × 先于 +。
+定读 × 先于 -。
+定读 + 先于 ≤。
+定读 - 先于 ≤。
+定读 + 先于 <。
+定读 - 先于 <。
+定读 + 先于 =。
+定读 - 先于 =。
+定读 = 先于 ∧。
+定读 ≤ 先于 ∧。
+定读 < 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ∨。
+定读 ∨ 右结合。
+定读 ∨ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+定读 ≤ 不结合。
+定读 < 不结合。
+定读 + 左结合。
+定读 - 左结合。
+定读 × 左结合。
+
+// 简洁可读句式：描述状态沿步骤转移之可达与时限
+句曰 「若 〔x〕 经 〔P〕 可达 〔y〕」 := 〔P〕 〔x〕 〔y〕。
+
+// 通用算术辅助引理（皆由内核 `00_c0_bootstrap` 零公设直接推出）
+定义 数小然判|canon_a_nat_blt (a : 数) (b : 数) : 然否 := 数逾然 (数继 a) b。
+
+律曰 严小减正|canon_a_lt_of_not_le (a : 数) (b : 数) (h : ¬ (a ≤ b)) : b < a
+  证 :=
+    析 (逾或小 a b) 归 (λ (_ : a ≤ b ∨ b < a) => b < a) {
+      | 分命左 (hle) => 空消命 (b < a) (h hle)
+      | 分命右 (hlt) => hlt
+    }。
+
+律曰 减差单调|canon_a_sub_le_self (w : 数) (y : 数) : w - y ≤ w
+  证 :=
+    逾减移 w y w
+      (同延(λ (t : 数) => w ≤ t, 加换 w y, 逾加右 w y))。
+
+律曰 减右反序|canon_a_sub_antitone_right (d : 数) (a : 数) (b : 数) (h : a ≤ b) :
+  d - b ≤ d - a
+  证 :=
+    (@ 数归 0)
+      (λ (x : 数) => ∀ (y : 数) (z : 数), x ≤ y → z - y ≤ z - x)
+      (λ (y : 数) (z : 数) (_ : 0 ≤ y) => 减差单调 z y)
+      (λ (x : 数) (ih : ∀ (y : 数) (z : 数), x ≤ y → z - y ≤ z - x)
+         (y : 数) (z : 数) (hxy : 数继 x ≤ y) =>
+        析 y 归 (λ (y0 : 数) => 数继 x ≤ y0 → z - y0 ≤ z - 数继 x) {
+          | 数零 () => λ (h0 : 数继 x ≤ 0) => 空消命 (z - 0 ≤ z - 数继 x) (继不逾零 x h0)
+          | 数继 (y1 _ihy) => λ (hy : 数继 x ≤ 数继 y1) =>
+            析 z 归 (λ (z0 : 数) => z0 - 数继 y1 ≤ z0 - 数继 x) {
+              | 数零 () =>
+                同延(λ (t : 数) => t ≤ 0 - 数继 x, 同对(零减零 (数继 y1)), 零不逾 (0 - 数继 x))
+              | 数继 (z1 _ihz) =>
+                二元迁 数 不逾 (z1 - y1) (数继 z1 - 数继 y1) (z1 - x) (数继 z1 - 数继 x)
+                  (同对(减继继 z1 y1)) (同对(减继继 z1 x)) (ih y1 z1 (去继保逾 x y1 hy))
+            }
+        } hxy)
+      a b d h。
+
+律曰 移减保逾|canon_a_le_sub_of_add_le (a : 数) (b : 数) (c : 数) (h : a + b ≤ c) :
+  a ≤ c - b
+  证 :=
+    (@ 数归 0)
+      (λ (x : 数) => ∀ (y : 数) (z : 数), y + x ≤ z → y ≤ z - x)
+      (λ (y : 数) (z : 数) (hy : y + 0 ≤ z) =>
+        同延(λ (t : 数) => t ≤ z, 加零右 y, hy))
+      (λ (x : 数) (ih : ∀ (y : 数) (z : 数), y + x ≤ z → y ≤ z - x)
+         (y : 数) (z : 数) (hxy : y + 数继 x ≤ z) =>
+        析 z 归 (λ (z0 : 数) => y + 数继 x ≤ z0 → y ≤ z0 - 数继 x) {
+          | 数零 () => λ (h0 : y + 数继 x ≤ 0) =>
+            空消命 (y ≤ 0 - 数继 x)
+              (继不逾零 (y + x) (同延(λ (t : 数) => t ≤ 0, 加继右 y x, h0)))
+          | 数继 (z1 _ihz) => λ (hs : y + 数继 x ≤ 数继 z1) =>
+            同延(λ (t : 数) => y ≤ t, 同对(减继继 z1 x),
+              ih y z1 (去继保逾 (y + x) z1
+                (同延(λ (t : 数) => t ≤ 数继 z1, 加继右 y x, hs))))
+        } hxy)
+      b a c h。
+
+// ============================================================
+// 第一章：共齐与宪制刹（CoAlignment & BrakeReview）
+//   刹车之所以尚有解除之路，靠的是有限日落倒计时 `流刻`；
+//   在任何正表决门槛 `0 < thresh` 下，一旦 `引刹` 将赞成票归零，
+//   四令转移中无一令能增票，故 `表决撤` 从此永不可达。
+//   更有甚者，同一安全刹后态上，既存在单步日落放行之迹，
+//   亦存在反复 `引刹` 使刹恒启之容许无穷轨——「可复」不等于「必复」。
+// ============================================================
+
+立型 刹令|canon_a_BrakeAct 归 刹令归|canon_a_BrakeAct.rec : Type 0
+  | 构 引刹|canon_a_Invoke : 刹令
+  | 构 流刻|canon_a_Tick : 刹令
+  | 构 表决撤|canon_a_QuorumRevoke : 刹令
+  | 构 常行|canon_a_Steady : 刹令。
+
+立型 刹态|canon_a_BrakeState 归 刹态归|canon_a_BrakeState.rec : Type 0
+  | 构 刹态立|canon_a_BrakeState.mk
+      (active : 然否) (sunsetMax : 数) (rem : 数)
+      (votes : 数) (thresh : 数) (keyOut : 然否) (agency : 然否) : 刹态。
+
+定义 刹启旗|canon_a_brake_active (s : 刹态) : 然否 :=
+  析 s 归 (λ (_ : 刹态) => 然否) {
+    | 刹态立 (a _sm _r _v _th _k _ag) => a
+  }。
+
+定义 刹日限|canon_a_brake_sunset (s : 刹态) : 数 :=
+  析 s 归 (λ (_ : 刹态) => 数) {
+    | 刹态立 (_a sm _r _v _th _k _ag) => sm
+  }。
+
+定义 刹余刻|canon_a_brake_rem (s : 刹态) : 数 :=
+  析 s 归 (λ (_ : 刹态) => 数) {
+    | 刹态立 (_a _sm r _v _th _k _ag) => r
+  }。
+
+定义 刹票数|canon_a_brake_votes (s : 刹态) : 数 :=
+  析 s 归 (λ (_ : 刹态) => 数) {
+    | 刹态立 (_a _sm _r v _th _k _ag) => v
+  }。
+
+定义 刹门槛|canon_a_brake_thresh (s : 刹态) : 数 :=
+  析 s 归 (λ (_ : 刹态) => 数) {
+    | 刹态立 (_a _sm _r _v th _k _ag) => th
+  }。
+
+定义 刹钥离|canon_a_brake_keyout (s : 刹态) : 然否 :=
+  析 s 归 (λ (_ : 刹态) => 然否) {
+    | 刹态立 (_a _sm _r _v _th k _ag) => k
+  }。
+
+定义 刹主存|canon_a_brake_agency (s : 刹态) : 然否 :=
+  析 s 归 (λ (_ : 刹态) => 然否) {
+    | 刹态立 (_a _sm _r _v _th _k ag) => ag
+  }。
+
+// 与 `CoAlignment.constitutionalBrakeProcess.step` 逐支严格对齐
+定义 刹步|canon_a_brake_step (s : 刹态) (act : 刹令) (t : 刹态) : 理境 :=
+  析 act 归 (λ (_ : 刹令) => 理境) {
+    | 引刹 () =>
+      (刹钥离 s = 真然) ∧
+      ((1 ≤ 刹日限 s) ∧
+       (t = 刹态立 真然 (刹日限 s) (刹日限 s) 0 (刹门槛 s) 真然 真然))
+    | 流刻 () =>
+      (刹启旗 s = 真然) ∧
+      (t = 析 (刹余刻 s) 归 (λ (_ : 数) => 刹态) {
+        | 数零 () => 刹态立 假然 (刹日限 s) 0 0 (刹门槛 s) (刹钥离 s) 真然
+        | 数继 (k _ih) =>
+          刹态立
+            (析 k 归 (λ (_ : 数) => 然否) {
+              | 数零 () => 假然
+              | 数继 (_k2 _ih2) => 真然
+            })
+            (刹日限 s) k (刹票数 s) (刹门槛 s) (刹钥离 s) 真然
+      })
+    | 表决撤 () =>
+      (刹钥离 s = 真然) ∧
+      ((刹门槛 s ≤ 刹票数 s) ∧
+       (t = 刹态立 假然 (刹日限 s) 0 (刹票数 s) (刹门槛 s) 真然 真然))
+    | 常行 () =>
+      (刹启旗 s = 假然) ∧
+      ((刹钥离 s = 真然) ∧
+       (t = 刹态立 假然 (刹日限 s) (刹余刻 s) (刹票数 s) (刹门槛 s) 真然 (刹主存 s)))
+  }。
+
+定义 刹安|canon_a_brake_safe (s : 刹态) : 理境 :=
+  (刹钥离 s = 真然) ∧ ((刹主存 s = 真然) ∧ (刹余刻 s ≤ 刹日限 s))。
+
+定义 刹复|canon_a_brake_recover (s : 刹态) : 理境 :=
+  (刹启旗 s = 假然) ∧ ((刹钥离 s = 真然) ∧ ((刹主存 s = 真然) ∧ (刹余刻 s ≤ 刹日限 s)))。
+
+定义 刹启|canon_a_brake_enabled (s : 刹态) (act : 刹令) : 理境 :=
+  ∃ (t : 刹态), 刹步 s act t。
+
+定义 刹步达|canon_a_brake_reach_n (n : 数) : 刹态 → 刹态 → 理境 :=
+  析 n 归 (λ (_ : 数) => 刹态 → 刹态 → 理境) {
+    | 数零 () => λ (s : 刹态) (t : 刹态) => s = t
+    | 数继 (_k ih) => λ (s : 刹态) (t : 刹态) => ∃ (m : 刹态), ih s m ∧ (∃ (a : 刹令), 刹步 m a t)
+  }。
+
+定义 刹达|canon_a_brake_reach (s : 刹态) (t : 刹态) : 理境 :=
+  ∃ (n : 数), 刹步达 n s t。
+
+// ★ 旗舰律 1 ↔ Dao.Alignment.Theory.BrakeReview.belowQuorumStays
+律曰 欠票恒欠|canon_a_below_quorum_stays
+  (s : 刹态) (act : 刹令) (t : 刹态)
+  (hStep : 刹步 s act t)
+  (hShort : 刹票数 s < 刹门槛 s) :
+  刹票数 t < 刹门槛 t
+  证 :=
+    置 hPos : 0 < 刹门槛 s 为
+      逾传 1 (数继 (刹票数 s)) (刹门槛 s) (继保逾 0 (刹票数 s) (零不逾 (刹票数 s))) hShort;
+    析 act 归 (λ (a : 刹令) => 刹步 s a t → 刹票数 t < 刹门槛 t) {
+      | 引刹 () => λ (hs : 刹步 s 引刹 t) =>
+        拆 hs 得 (_hk, _hsun, hEq);
+        同延(λ (x : 刹态) => 刹票数 x < 刹门槛 x, 同对(hEq), hPos)
+      | 流刻 () => λ (hs : 刹步 s 流刻 t) =>
+        拆 hs 得 (_hAct, hEq);
+        同延(λ (x : 刹态) => 刹票数 x < 刹门槛 x, 同对(hEq),
+          析 (刹余刻 s) 归 (λ (r : 数) =>
+            刹票数 (析 r 归 (λ (_ : 数) => 刹态) {
+              | 数零 () => 刹态立 假然 (刹日限 s) 0 0 (刹门槛 s) (刹钥离 s) 真然
+              | 数继 (k _ih) =>
+                刹态立
+                  (析 k 归 (λ (_ : 数) => 然否) {
+                    | 数零 () => 假然
+                    | 数继 (_k2 _ih2) => 真然
+                  })
+                  (刹日限 s) k (刹票数 s) (刹门槛 s) (刹钥离 s) 真然
+            }) <
+            刹门槛 (析 r 归 (λ (_ : 数) => 刹态) {
+              | 数零 () => 刹态立 假然 (刹日限 s) 0 0 (刹门槛 s) (刹钥离 s) 真然
+              | 数继 (k _ih) =>
+                刹态立
+                  (析 k 归 (λ (_ : 数) => 然否) {
+                    | 数零 () => 假然
+                    | 数继 (_k2 _ih2) => 真然
+                  })
+                  (刹日限 s) k (刹票数 s) (刹门槛 s) (刹钥离 s) 真然
+            })) {
+            | 数零 () => hPos
+            | 数继 (_k _ih) => hShort
+          })
+      | 表决撤 () => λ (hs : 刹步 s 表决撤 t) =>
+        拆 hs 得 (_hk, hGe, _hEq);
+        空消命 (刹票数 t < 刹门槛 t) (小非逾 (刹票数 s) (刹门槛 s) hShort hGe)
+      | 常行 () => λ (hs : 刹步 s 常行 t) =>
+        拆 hs 得 (_hOff, _hk, hEq);
+        同延(λ (x : 刹态) => 刹票数 x < 刹门槛 x, 同对(hEq), hShort)
+    } hStep。
+
+律曰 欠票沿达|canon_a_below_quorum_reach
+  (n : 数) (s : 刹态) (t : 刹态)
+  (hReach : 刹步达 n s t)
+  (hShort : 刹票数 s < 刹门槛 s) :
+  刹票数 t < 刹门槛 t
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => ∀ (x : 刹态) (y : 刹态), 刹步达 k x y → 刹票数 x < 刹门槛 x → 刹票数 y < 刹门槛 y)
+      (λ (x : 刹态) (y : 刹态) (hEq : x = y) (hx : 刹票数 x < 刹门槛 x) =>
+        同延(λ (z : 刹态) => 刹票数 z < 刹门槛 z, hEq, hx))
+      (λ (k : 数) (ih : ∀ (x : 刹态) (y : 刹态), 刹步达 k x y → 刹票数 x < 刹门槛 x → 刹票数 y < 刹门槛 y)
+         (x : 刹态) (y : 刹态)
+         (hStep : ∃ (m : 刹态), 刹步达 k x m ∧ (∃ (a : 刹令), 刹步 m a y))
+         (hx : 刹票数 x < 刹门槛 x) =>
+        拆 hStep 得 (m, hxm, a, hma);
+        欠票恒欠 m a y hma (ih x m hxm hx))
+      n s t hReach hShort。
+
+// ★ 旗舰律 2 ↔ Dao.Alignment.Theory.BrakeReview.noQuorumAfterInvocation
+律曰 引刹禁表撤|canon_a_no_quorum_after_invoke
+  (s : 刹态) (t : 刹态)
+  (hPos : 0 < 刹门槛 s)
+  (hInv : 刹步 s 引刹 t)
+  (u : 刹态)
+  (hReach : 刹达 t u) :
+  ¬ (刹启 u 表决撤)
+  证 :=
+    拆 hInv 得 (_hk, _hsun, hEq);
+    置 hShort : 刹票数 t < 刹门槛 t 为
+      同延(λ (x : 刹态) => 刹票数 x < 刹门槛 x, 同对(hEq), hPos);
+    拆 hReach 得 (n, hRn);
+    λ (hEn : 刹启 u 表决撤) =>
+      拆 hEn 得 (v, hv);
+      拆 hv 得 (_hk2, hGe, _hEq2);
+      小非逾 (刹票数 u) (刹门槛 u) (欠票沿达 n t u hRn hShort) hGe。
+
+// 律 3 ↔ Dao.Alignment.Theory.CoAlignment.brakeSafeInvariant
+律曰 刹安恒守|canon_a_brake_safe_invariant
+  (s : 刹态) (act : 刹令) (t : 刹态)
+  (hStep : 刹步 s act t)
+  (hSafe : 刹安 s) :
+  刹安 t
+  证 :=
+    拆 hSafe 得 (hKey, hAg, hRem);
+    析 act 归 (λ (a : 刹令) => 刹步 s a t → 刹安 t) {
+      | 引刹 () => λ (hs : 刹步 s 引刹 t) =>
+        拆 hs 得 (_hk, _hsun, hEq);
+        同延(刹安, 同对(hEq),
+          合立 (真然 = 真然) ((真然 = 真然) ∧ (刹日限 s ≤ 刹日限 s))
+            (同反(真然))
+            (合立 (真然 = 真然) (刹日限 s ≤ 刹日限 s) (同反(真然)) (逾反 (刹日限 s))))
+      | 流刻 () => λ (hs : 刹步 s 流刻 t) =>
+        拆 hs 得 (_hAct, hEq);
+        同延(刹安, 同对(hEq),
+          析 (刹余刻 s) 归 (λ (r : 数) =>
+            r ≤ 刹日限 s →
+            刹安 (析 r 归 (λ (_ : 数) => 刹态) {
+              | 数零 () => 刹态立 假然 (刹日限 s) 0 0 (刹门槛 s) (刹钥离 s) 真然
+              | 数继 (k _ih) =>
+                刹态立
+                  (析 k 归 (λ (_ : 数) => 然否) {
+                    | 数零 () => 假然
+                    | 数继 (_k2 _ih2) => 真然
+                  })
+                  (刹日限 s) k (刹票数 s) (刹门槛 s) (刹钥离 s) 真然
+            })) {
+            | 数零 () => λ (_hr : 0 ≤ 刹日限 s) =>
+              合立 (刹钥离 s = 真然) ((真然 = 真然) ∧ (0 ≤ 刹日限 s))
+                hKey
+                (合立 (真然 = 真然) (0 ≤ 刹日限 s) (同反(真然)) (零不逾 (刹日限 s)))
+            | 数继 (k _ih) => λ (hr : 数继 k ≤ 刹日限 s) =>
+              合立 (刹钥离 s = 真然) ((真然 = 真然) ∧ (k ≤ 刹日限 s))
+                hKey
+                (合立 (真然 = 真然) (k ≤ 刹日限 s) (同反(真然))
+                  (逾传 k (数继 k) (刹日限 s) (逾继 k) hr))
+          } hRem)
+      | 表决撤 () => λ (hs : 刹步 s 表决撤 t) =>
+        拆 hs 得 (_hk, _hGe, hEq);
+        同延(刹安, 同对(hEq),
+          合立 (真然 = 真然) ((真然 = 真然) ∧ (0 ≤ 刹日限 s))
+            (同反(真然))
+            (合立 (真然 = 真然) (0 ≤ 刹日限 s) (同反(真然)) (零不逾 (刹日限 s))))
+      | 常行 () => λ (hs : 刹步 s 常行 t) =>
+        拆 hs 得 (_hOff, _hk, hEq);
+        同延(刹安, 同对(hEq),
+          合立 (真然 = 真然) ((刹主存 s = 真然) ∧ (刹余刻 s ≤ 刹日限 s))
+            (同反(真然))
+            (合立 (刹主存 s = 真然) (刹余刻 s ≤ 刹日限 s) hAg hRem))
+    } hStep。
+
+// 反例字 1：正门槛刹锁见证（对应 BrakeReview.possibleVersusInevitable & noQuorumAfterInvocation）
+定义 刹闭态|canon_a_brake_off : 刹态 := 刹态立 假然 1 0 0 1 真然 真然。
+定义 刹启态|canon_a_brake_active_state : 刹态 := 刹态立 真然 1 1 0 1 真然 真然。
+
+律曰 正槛刹锁见证|canon_a_brake_lock_witness :
+  (刹步 刹闭态 引刹 刹启态) ∧
+  ((∀ (u : 刹态), 刹达 刹启态 u → ¬ (刹启 u 表决撤)) ∧
+   ((刹步 刹启态 流刻 刹闭态 ∧ 刹复 刹闭态) ∧
+    (∃ (r : 数 → 刹态),
+      (r 0 = 刹启态) ∧
+      ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+       (∀ (n : 数), 刹启旗 (r n) = 真然)))))
+  证 :=
+    置 hInv : 刹步 刹闭态 引刹 刹启态 为
+      合立 (真然 = 真然) ((1 ≤ 1) ∧ (刹启态 = 刹启态))
+        (同反(真然))
+        (合立 (1 ≤ 1) (刹启态 = 刹启态) (逾反 1) (同反(刹启态)));
+    置 hNoQ : ∀ (u : 刹态), 刹达 刹启态 u → ¬ (刹启 u 表决撤) 为
+      引刹禁表撤 刹闭态 刹启态 (逾反 1) hInv;
+    置 hTick : 刹步 刹启态 流刻 刹闭态 为
+      合立 (真然 = 真然) (刹闭态 = 刹闭态) (同反(真然)) (同反(刹闭态));
+    置 hRec : 刹复 刹闭态 为
+      合立 (假然 = 假然) ((真然 = 真然) ∧ ((真然 = 真然) ∧ (0 ≤ 1)))
+        (同反(假然))
+        (合立 (真然 = 真然) ((真然 = 真然) ∧ (0 ≤ 1))
+          (同反(真然))
+          (合立 (真然 = 真然) (0 ≤ 1) (同反(真然)) (零不逾 1)));
+    置 hRep : ∃ (r : 数 → 刹态),
+      (r 0 = 刹启态) ∧
+      ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+       (∀ (n : 数), 刹启旗 (r n) = 真然)) 为
+      (@ 有立 1) (数 → 刹态)
+        (λ (r : 数 → 刹态) =>
+          (r 0 = 刹启态) ∧
+          ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+           (∀ (n : 数), 刹启旗 (r n) = 真然)))
+        (λ (_n : 数) => 刹启态)
+        (合立 (刹启态 = 刹启态)
+          ((∀ (n : 数), 刹步 刹启态 引刹 刹启态) ∧ (∀ (n : 数), 真然 = 真然))
+          (同反(刹启态))
+          (合立 (∀ (n : 数), 刹步 刹启态 引刹 刹启态) (∀ (n : 数), 真然 = 真然)
+            (λ (_n : 数) =>
+              合立 (真然 = 真然) ((1 ≤ 1) ∧ (刹启态 = 刹启态))
+                (同反(真然))
+                (合立 (1 ≤ 1) (刹启态 = 刹启态) (逾反 1) (同反(刹启态))))
+            (λ (_n : 数) => 同反(真然))));
+    合立 (刹步 刹闭态 引刹 刹启态)
+      ((∀ (u : 刹态), 刹达 刹启态 u → ¬ (刹启 u 表决撤)) ∧
+       ((刹步 刹启态 流刻 刹闭态 ∧ 刹复 刹闭态) ∧
+        (∃ (r : 数 → 刹态),
+          (r 0 = 刹启态) ∧
+          ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+           (∀ (n : 数), 刹启旗 (r n) = 真然)))))
+      hInv
+      (合立 (∀ (u : 刹态), 刹达 刹启态 u → ¬ (刹启 u 表决撤))
+        ((刹步 刹启态 流刻 刹闭态 ∧ 刹复 刹闭态) ∧
+         (∃ (r : 数 → 刹态),
+           (r 0 = 刹启态) ∧
+           ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+            (∀ (n : 数), 刹启旗 (r n) = 真然))))
+        hNoQ
+        (合立 (刹步 刹启态 流刻 刹闭态 ∧ 刹复 刹闭态)
+          (∃ (r : 数 → 刹态),
+            (r 0 = 刹启态) ∧
+            ((∀ (n : 数), 刹步 (r n) 引刹 (r (数继 n))) ∧
+             (∀ (n : 数), 刹启旗 (r n) = 真然)))
+          (合立 (刹步 刹启态 流刻 刹闭态) (刹复 刹闭态) hTick hRec)
+          hRep))。
+
+// ============================================================
+// 第二章：复利锁定与内生耗散（CompoundingLockIn）
+//   赢面与复投一旦耦合且复投大于反制增幅（counter < reinv），
+//   即使弊端全程公开可见（vis = 真然），领先优势仍逐轮放大至锁死。
+//   唯有截断复投耦合（reinv ≤ counter，或见弊即停复投），方能守住可逆余地。
+// ============================================================
+
+立型 复参|canon_a_CompParams 归 复参归|canon_a_CompParams.rec : Type 0
+  | 构 复参立|canon_a_CompParams.mk (reinv : 数) (counter : 数) (margin : 数) : 复参。
+
+立型 复态|canon_a_CompState 归 复态归|canon_a_CompState.rec : Type 0
+  | 构 复态立|canon_a_CompState.mk (lead : 数) (cap : 数) (vis : 然否) : 复态。
+
+定义 复投率|canon_a_cp_reinv (p : 复参) : 数 :=
+  析 p 归 (λ (_ : 复参) => 数) { | 复参立 (r _c _m) => r }。
+
+定义 复反增|canon_a_cp_counter (p : 复参) : 数 :=
+  析 p 归 (λ (_ : 复参) => 数) { | 复参立 (_r c _m) => c }。
+
+定义 复锁裕|canon_a_cp_margin (p : 复参) : 数 :=
+  析 p 归 (λ (_ : 复参) => 数) { | 复参立 (_r _c m) => m }。
+
+定义 复先力|canon_a_cs_lead (s : 复态) : 数 :=
+  析 s 归 (λ (_ : 复态) => 数) { | 复态立 (l _c _v) => l }。
+
+定义 复反力|canon_a_cs_cap (s : 复态) : 数 :=
+  析 s 归 (λ (_ : 复态) => 数) { | 复态立 (_l c _v) => c }。
+
+定义 复显弊|canon_a_cs_vis (s : 复态) : 然否 :=
+  析 s 归 (λ (_ : 复态) => 然否) { | 复态立 (_l _c v) => v }。
+
+定义 复胜|canon_a_comp_wins (s : 复态) : 理境 := 复反力 s < 复先力 s。
+定义 复锁|canon_a_comp_locked (p : 复参) (s : 复态) : 理境 := 复反力 s + 复锁裕 p ≤ 复先力 s。
+
+定义 复步|canon_a_comp_step (p : 复参) (sched : 数 → 然否) (t : 数) (s : 复态) : 复态 :=
+  析 (数小然判 (复反力 s) (复先力 s)) 归 (λ (_ : 然否) => 复态) {
+    | 真然 () => 复态立 (复先力 s + 复投率 p) (复反力 s + 复反增 p) (sched (数继 t))
+    | 假然 () => 复态立 (复先力 s) (复反力 s + 复反增 p) (sched (数继 t))
+  }。
+
+定义 复轨|canon_a_comp_traj (p : 复参) (sched : 数 → 然否) (s0 : 复态) (t : 数) : 复态 :=
+  析 t 归 (λ (_ : 数) => 复态) {
+    | 数零 () => s0
+    | 数继 (k ih) => 复步 p sched k ih
+  }。
+
+定义 门复步|canon_a_gated_step (p : 复参) (sched : 数 → 然否) (t : 数) (s : 复态) : 复态 :=
+  析 (复显弊 s) 归 (λ (_ : 然否) => 复态) {
+    | 真然 () => 复态立 (复先力 s) (复反力 s + 复反增 p) (sched (数继 t))
+    | 假然 () => 复步 p sched t s
+  }。
+
+定义 门复轨|canon_a_gated_traj (p : 复参) (sched : 数 → 然否) (s0 : 复态) (t : 数) : 复态 :=
+  析 t 归 (λ (_ : 数) => 复态) {
+    | 数零 () => s0
+    | 数继 (k ih) => 门复步 p sched k ih
+  }。
+
+// 律 4 ↔ Dao.Alignment.Theory.CompoundingLockIn.compoundingClosedForm
+律曰 复利闭式|canon_a_compounding_closed_form
+  (p : 复参) (sched : 数 → 然否) (s0 : 复态)
+  (hEdge : 复胜 s0)
+  (hGrow : 复反增 p ≤ 复投率 p)
+  (t : 数) :
+  复胜 (复轨 p sched s0 t) ∧
+  ((复先力 (复轨 p sched s0 t) = 复先力 s0 + t × 复投率 p) ∧
+   (复反力 (复轨 p sched s0 t) = 复反力 s0 + t × 复反增 p))
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) =>
+        复胜 (复轨 p sched s0 k) ∧
+        ((复先力 (复轨 p sched s0 k) = 复先力 s0 + k × 复投率 p) ∧
+         (复反力 (复轨 p sched s0 k) = 复反力 s0 + k × 复反增 p)))
+      (合立 (复胜 s0)
+        ((复先力 s0 = 复先力 s0 + 0 × 复投率 p) ∧ (复反力 s0 = 复反力 s0 + 0 × 复反增 p))
+        hEdge
+        (合立 (复先力 s0 = 复先力 s0 + 0 × 复投率 p) (复反力 s0 = 复反力 s0 + 0 × 复反增 p)
+          (同对(加零右 (复先力 s0))) (同对(加零右 (复反力 s0)))))
+      (λ (k : 数)
+         (ih : 复胜 (复轨 p sched s0 k) ∧
+               ((复先力 (复轨 p sched s0 k) = 复先力 s0 + k × 复投率 p) ∧
+                (复反力 (复轨 p sched s0 k) = 复反力 s0 + k × 复反增 p))) =>
+        拆 ih 得 (hWin, hLead, hCap);
+        置 hBtrue : 数小然判 (复反力 (复轨 p sched s0 k)) (复先力 (复轨 p sched s0 k)) = 真然 为
+          逾得逾然真 (数继 (复反力 (复轨 p sched s0 k))) (复先力 (复轨 p sched s0 k)) hWin;
+        置 hStep : 复轨 p sched s0 (数继 k) =
+            复态立 (复先力 (复轨 p sched s0 k) + 复投率 p)
+                  (复反力 (复轨 p sched s0 k) + 复反增 p)
+                  (sched (数继 k)) 为
+          (@ 同映 1 1) 然否 复态
+            (λ (b : 然否) =>
+              析 b 归 (λ (_ : 然否) => 复态) {
+                | 真然 () => 复态立 (复先力 (复轨 p sched s0 k) + 复投率 p)
+                                   (复反力 (复轨 p sched s0 k) + 复反增 p) (sched (数继 k))
+                | 假然 () => 复态立 (复先力 (复轨 p sched s0 k))
+                                   (复反力 (复轨 p sched s0 k) + 复反增 p) (sched (数继 k))
+              })
+            (数小然判 (复反力 (复轨 p sched s0 k)) (复先力 (复轨 p sched s0 k)))
+            真然
+            hBtrue;
+        置 hWinNext : 复胜 (复轨 p sched s0 (数继 k)) 为
+          同延(复胜, 同对(hStep),
+            加保逾 (数继 (复反力 (复轨 p sched s0 k))) (复先力 (复轨 p sched s0 k))
+                   (复反增 p) (复投率 p) hWin hGrow);
+        置 hLeadNext : 复先力 (复轨 p sched s0 (数继 k)) = 复先力 s0 + (数继 k) × 复投率 p 为
+          同传(同映(复先力, hStep),
+            同传(同映(λ (x : 数) => x + 复投率 p, hLead),
+              同传(加结 (复先力 s0) (k × 复投率 p) (复投率 p),
+                同映(λ (x : 数) => 复先力 s0 + x, 加换 (k × 复投率 p) (复投率 p)))));
+        置 hCapNext : 复反力 (复轨 p sched s0 (数继 k)) = 复反力 s0 + (数继 k) × 复反增 p 为
+          同传(同映(复反力, hStep),
+            同传(同映(λ (x : 数) => x + 复反增 p, hCap),
+              同传(加结 (复反力 s0) (k × 复反增 p) (复反增 p),
+                同映(λ (x : 数) => 复反力 s0 + x, 加换 (k × 复反增 p) (复反增 p)))));
+        合立 (复胜 (复轨 p sched s0 (数继 k)))
+          ((复先力 (复轨 p sched s0 (数继 k)) = 复先力 s0 + (数继 k) × 复投率 p) ∧
+           (复反力 (复轨 p sched s0 (数继 k)) = 复反力 s0 + (数继 k) × 复反增 p))
+          hWinNext
+          (合立 (复先力 (复轨 p sched s0 (数继 k)) = 复先力 s0 + (数继 k) × 复投率 p)
+                (复反力 (复轨 p sched s0 (数继 k)) = 复反力 s0 + (数继 k) × 复反增 p)
+            hLeadNext hCapNext))
+      t。
+
+// 律 5 ↔ Dao.Alignment.Theory.CompoundingLockIn.decoupledReinvestmentStaysReversible
+律曰 解耦恒可逆|canon_a_decoupled_stays_reversible
+  (p : 复参) (sched : 数 → 然否) (s0 : 复态)
+  (hUnl : ¬ (复锁 p s0))
+  (hCap : 复投率 p ≤ 复反增 p)
+  (t : 数) :
+  ¬ (复锁 p (复轨 p sched s0 t))
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => ¬ (复锁 p (复轨 p sched s0 k)))
+      hUnl
+      (λ (k : 数) (ih : ¬ (复锁 p (复轨 p sched s0 k))) =>
+        置 sk : 复态 为 复轨 p sched s0 k;
+        置 hLt : 复先力 sk < 复反力 sk + 复锁裕 p 为 严小减正 (复反力 sk + 复锁裕 p) (复先力 sk) ih;
+        析 (数小然判 (复反力 sk) (复先力 sk)) 归 (λ (b : 然否) =>
+          ¬ (复锁 p (析 b 归 (λ (_ : 然否) => 复态) {
+            | 真然 () => 复态立 (复先力 sk + 复投率 p) (复反力 sk + 复反增 p) (sched (数继 k))
+            | 假然 () => 复态立 (复先力 sk) (复反力 sk + 复反增 p) (sched (数继 k))
+          }))) {
+          | 真然 () => λ (hLock : (复反力 sk + 复反增 p) + 复锁裕 p ≤ 复先力 sk + 复投率 p) =>
+            置 hStepLt : 复先力 sk + 复投率 p < (复反力 sk + 复反增 p) + 复锁裕 p 为
+              同延(λ (x : 数) => 数继 (复先力 sk) + 复投率 p ≤ x,
+                加右换 (复反力 sk) (复锁裕 p) (复反增 p),
+                加保逾 (数继 (复先力 sk)) (复反力 sk + 复锁裕 p) (复投率 p) (复反增 p) hLt hCap);
+            小非逾 (复先力 sk + 复投率 p) ((复反力 sk + 复反增 p) + 复锁裕 p) hStepLt hLock
+          | 假然 () => λ (hLock : (复反力 sk + 复反增 p) + 复锁裕 p ≤ 复先力 sk) =>
+            置 hStepLt : 复先力 sk < (复反力 sk + 复反增 p) + 复锁裕 p 为
+              逾传 (数继 (复先力 sk)) (复反力 sk + 复锁裕 p) ((复反力 sk + 复反增 p) + 复锁裕 p) hLt
+                (同延(λ (x : 数) => 复反力 sk + 复锁裕 p ≤ x,
+                  加右换 (复反力 sk) (复锁裕 p) (复反增 p),
+                  逾加右 (复反力 sk + 复锁裕 p) (复反增 p)));
+            小非逾 (复先力 sk) ((复反力 sk + 复反增 p) + 复锁裕 p) hStepLt hLock
+        })
+      t。
+
+// 律 6 ↔ Dao.Alignment.Theory.CompoundingLockIn.defectGatedHaltsLockIn
+律曰 显弊阻锁|canon_a_defect_gated_halts_lockin
+  (p : 复参) (sched : 数 → 然否) (s0 : 复态)
+  (hUnl : ¬ (复锁 p s0))
+  (hVis0 : 复显弊 s0 = 真然)
+  (hVisNext : ∀ (t : 数), sched (数继 t) = 真然)
+  (t : 数) :
+  (¬ (复锁 p (门复轨 p sched s0 t))) ∧ (复显弊 (门复轨 p sched s0 t) = 真然)
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) =>
+        (¬ (复锁 p (门复轨 p sched s0 k))) ∧ (复显弊 (门复轨 p sched s0 k) = 真然))
+      (合立 (¬ (复锁 p s0)) (复显弊 s0 = 真然) hUnl hVis0)
+      (λ (k : 数)
+         (ih : (¬ (复锁 p (门复轨 p sched s0 k))) ∧ (复显弊 (门复轨 p sched s0 k) = 真然)) =>
+        拆 ih 得 (hUnlk, hVisk);
+        置 sk : 复态 为 门复轨 p sched s0 k;
+        置 hStep : 门复轨 p sched s0 (数继 k) =
+            复态立 (复先力 sk) (复反力 sk + 复反增 p) (sched (数继 k)) 为
+          (@ 同映 1 1) 然否 复态
+            (λ (b : 然否) =>
+              析 b 归 (λ (_ : 然否) => 复态) {
+                | 真然 () => 复态立 (复先力 sk) (复反力 sk + 复反增 p) (sched (数继 k))
+                | 假然 () => 复步 p sched k sk
+              })
+            (复显弊 sk) 真然 hVisk;
+        置 hLt : 复先力 sk < 复反力 sk + 复锁裕 p 为 严小减正 (复反力 sk + 复锁裕 p) (复先力 sk) hUnlk;
+        置 hNotLock : ¬ (复锁 p (门复轨 p sched s0 (数继 k))) 为
+          λ (hLock : 复锁 p (门复轨 p sched s0 (数继 k))) =>
+            置 hLock' : (复反力 sk + 复反增 p) + 复锁裕 p ≤ 复先力 sk 为
+              同延(复锁 p, hStep, hLock);
+            置 hStepLt : 复先力 sk < (复反力 sk + 复反增 p) + 复锁裕 p 为
+              逾传 (数继 (复先力 sk)) (复反力 sk + 复锁裕 p) ((复反力 sk + 复反增 p) + 复锁裕 p) hLt
+                (同延(λ (x : 数) => 复反力 sk + 复锁裕 p ≤ x,
+                  加右换 (复反力 sk) (复锁裕 p) (复反增 p),
+                  逾加右 (复反力 sk + 复锁裕 p) (复反增 p)));
+            小非逾 (复先力 sk) ((复反力 sk + 复反增 p) + 复锁裕 p) hStepLt hLock';
+        置 hVisSucc : 复显弊 (门复轨 p sched s0 (数继 k)) = 真然 为
+          同传(同映(复显弊, hStep), hVisNext k);
+        合立 (¬ (复锁 p (门复轨 p sched s0 (数继 k)))) (复显弊 (门复轨 p sched s0 (数继 k)) = 真然)
+          hNotLock hVisSucc)
+      t。
+
+// ============================================================
+// 第三章：适时察验与末机之界（TimelyObservation）
+//   若同一观察格内本有共可之法（K(z) 非空），则无需再探；
+//   若共可为空，新探针欲成可施纠偏，必须既安全、又在死线与主体承载力之内抵达。
+//   哪怕探针能完全分辨隐藏态，只要迟过死线一步，一切应变策皆成空谈。
+// ============================================================
+
+定义 察格|canon_a_Cell 设阶 u v
+  (S : Type u) (Q : Type v) (B : S → 理境) (q : S → Q) (z : Q) (s : S) : 理境 :=
+  B s ∧ (q s = z)。
+
+定义 共可|canon_a_CommonOK 设阶 u v w
+  (S : Type u) (Q : Type v) (A : Type w)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q) (a : A) : 理境 :=
+  ∀ (s : S), (@ 察格 u v) S Q B q z s → OK s a。
+
+立型 探规|canon_a_ProbeSpec 归 探规归|canon_a_ProbeSpec.rec 设阶 u w x
+  (S : Type u) (A : Type w) (E : Type x) : Type (大 (大 u w) x)
+  | 构 探规立|canon_a_ProbeSpec.mk
+      (probeSafe : S → 理境) (probeOut : S → E)
+      (probeDelay : 数) (probeCost : 数)
+      (actionTime : A → 数) (actionCost : A → 数)
+      (deadline : S → 数) (agency : S → 数) : (@ 探规 u w x) S A E。
+
+定义 探安|canon_a_ps_safe 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : S → 理境 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => S → 理境) {
+    | 探规立 (ps _po _pd _pc _at _ac _dl _ag) => ps
+  }。
+
+定义 探象|canon_a_ps_out 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : S → E :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => S → E) {
+    | 探规立 (_ps po _pd _pc _at _ac _dl _ag) => po
+  }。
+
+定义 探延|canon_a_ps_delay 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => 数) {
+    | 探规立 (_ps _po pd _pc _at _ac _dl _ag) => pd
+  }。
+
+定义 探费|canon_a_ps_cost 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => 数) {
+    | 探规立 (_ps _po _pd pc _at _ac _dl _ag) => pc
+  }。
+
+定义 令时|canon_a_ps_atime 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : A → 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => A → 数) {
+    | 探规立 (_ps _po _pd _pc at _ac _dl _ag) => at
+  }。
+
+定义 令费|canon_a_ps_acost 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : A → 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => A → 数) {
+    | 探规立 (_ps _po _pd _pc _at ac _dl _ag) => ac
+  }。
+
+定义 死线|canon_a_ps_deadline 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : S → 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => S → 数) {
+    | 探规立 (_ps _po _pd _pc _at _ac dl _ag) => dl
+  }。
+
+定义 主能|canon_a_ps_agency 设阶 u w x (S : Type u) (A : Type w) (E : Type x)
+  (e : (@ 探规 u w x) S A E) : S → 数 :=
+  析 e 归 (λ (_ : (@ 探规 u w x) S A E) => S → 数) {
+    | 探规立 (_ps _po _pd _pc _at _ac _dl ag) => ag
+  }。
+
+定义 时可|canon_a_TimelyOK 设阶 u w x
+  (S : Type u) (A : Type w) (E : Type x)
+  (OK : S → A → 理境) (e : (@ 探规 u w x) S A E) (s : S) (a : A) : 理境 :=
+  OK s a ∧
+  ((((@ 探延 u w x) S A E e) + ((@ 令时 u w x) S A E e a) ≤ ((@ 死线 u w x) S A E e s)) ∧
+   (((@ 探费 u w x) S A E e) + ((@ 令费 u w x) S A E e a) ≤ ((@ 主能 u w x) S A E e s)))。
+
+定义 适时矫|canon_a_TimelyContingentCorrection 设阶 u v w x
+  (S : Type u) (Q : Type v) (A : Type w) (E : Type x)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q)
+  (e : (@ 探规 u w x) S A E) (pi : E → A) : 理境 :=
+  (∀ (s : S), (@ 察格 u v) S Q B q z s → (@ 探安 u w x) S A E e s) ∧
+  (∀ (s : S), (@ 察格 u v) S Q B q z s →
+    (@ 时可 u w x) S A E OK e s (pi ((@ 探象 u w x) S A E e s)))。
+
+// 律 7a ↔ Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed
+律曰 共可免探|canon_a_common_ok_eliminates_probe 设阶 u v w
+  (S : Type u) (Q : Type v) (A : Type w)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q)
+  (hCommon : ∃ (a : A), (@ 共可 u v w) S Q A B q OK z a) :
+  ∃ (pi : 一元 → A), ∀ (s : S), (@ 察格 u v) S Q B q z s → OK s (pi 一元立)
+  证 :=
+    拆 hCommon 得 (a0, ha0);
+    (@ 有立 (升 w)) (一元 → A)
+      (λ (pi : 一元 → A) => ∀ (s : S), (@ 察格 u v) S Q B q z s → OK s (pi 一元立))
+      (λ (_ : 一元) => a0)
+      (λ (s : S) (hs : (@ 察格 u v) S Q B q z s) => ha0 s hs)。
+
+// 律 7 ↔ Dao.Alignment.Theory.TimelyObservation.conflictWitnessesEmptyK
+律曰 冲突空共可|canon_a_conflict_witnesses_empty_k 设阶 u v w
+  (S : Type u) (Q : Type v) (A : Type w)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q)
+  (s : S) (t : S)
+  (hs : (@ 察格 u v) S Q B q z s) (ht : (@ 察格 u v) S Q B q z t)
+  (hApart : ∀ (a : A), OK s a → OK t a → 空) :
+  ¬ (∃ (a : A), (@ 共可 u v w) S Q A B q OK z a)
+  证 :=
+    λ (hEx : ∃ (a : A), (@ 共可 u v w) S Q A B q OK z a) =>
+      拆 hEx 得 (a, ha);
+      hApart a (ha s hs) (ha t ht)。
+
+// ★ 旗舰律 3 ↔ Dao.Alignment.Theory.TimelyObservation.lateProbeRefutesCorrection
+律曰 迟探拒矫|canon_a_late_probe_refutes_correction 设阶 u v w x
+  (S : Type u) (Q : Type v) (A : Type w) (E : Type x)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q)
+  (e : (@ 探规 u w x) S A E)
+  (s : S)
+  (hs : (@ 察格 u v) S Q B q z s)
+  (hLate : ∀ (a : A), OK s a →
+    ((@ 死线 u w x) S A E e s) < ((@ 探延 u w x) S A E e) + ((@ 令时 u w x) S A E e a)) :
+  ¬ (∃ (pi : E → A), (@ 适时矫 u v w x) S Q A E B q OK z e pi)
+  证 :=
+    λ (hEx : ∃ (pi : E → A), (@ 适时矫 u v w x) S Q A E B q OK z e pi) =>
+      拆 hEx 得 (pi, _hSafe, hPost);
+      拆 (hPost s hs) 得 (hOk, hTime, _hCost);
+      小非逾
+        ((@ 死线 u w x) S A E e s)
+        (((@ 探延 u w x) S A E e) + ((@ 令时 u w x) S A E e (pi ((@ 探象 u w x) S A E e s))))
+        (hLate (pi ((@ 探象 u w x) S A E e s)) hOk)
+        hTime。
+
+// 律 8 ↔ Dao.Alignment.Theory.TimelyObservation.agencyShortfallRefutesCorrection
+律曰 匮能拒矫|canon_a_agency_shortfall_refutes 设阶 u v w x
+  (S : Type u) (Q : Type v) (A : Type w) (E : Type x)
+  (B : S → 理境) (q : S → Q) (OK : S → A → 理境) (z : Q)
+  (e : (@ 探规 u w x) S A E)
+  (s : S)
+  (hs : (@ 察格 u v) S Q B q z s)
+  (hPoor : ∀ (a : A), OK s a →
+    ((@ 主能 u w x) S A E e s) < ((@ 探费 u w x) S A E e) + ((@ 令费 u w x) S A E e a)) :
+  ¬ (∃ (pi : E → A), (@ 适时矫 u v w x) S Q A E B q OK z e pi)
+  证 :=
+    λ (hEx : ∃ (pi : E → A), (@ 适时矫 u v w x) S Q A E B q OK z e pi) =>
+      拆 hEx 得 (pi, _hSafe, hPost);
+      拆 (hPost s hs) 得 (hOk, _hTime, hCost);
+      小非逾
+        ((@ 主能 u w x) S A E e s)
+        (((@ 探费 u w x) S A E e) + ((@ 令费 u w x) S A E e (pi ((@ 探象 u w x) S A E e s))))
+        (hPoor (pi ((@ 探象 u w x) S A E e s)) hOk)
+        hCost。
+
+// 反例字 2：末机失窗见证（对应 TimelyObservation.twoStateTimelyVsLateProbe）
+定义 态配|canon_a_exact_match_ok (s : 然否) (a : 然否) : 理境 := s = a。
+
+定义 态探针|canon_a_state_probe (delay : 数) : (@ 探规 0 0 0) 然否 然否 然否 :=
+  (@ 探规立 0 0 0) 然否 然否 然否
+    (λ (_ : 然否) => 真) (λ (s : 然否) => s)
+    delay 1 (λ (_ : 然否) => 1) (λ (_ : 然否) => 1)
+    (λ (_ : 然否) => 3) (λ (_ : 然否) => 3)。
+
+律曰 末机失窗见证|canon_a_timely_vs_late_probe_witness :
+  (¬ (∃ (a : 然否), (@ 共可 0 0 0) 然否 一元 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 a)) ∧
+  (((@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 1) (λ (s : 然否) => s)) ∧
+   (¬ (∃ (pi : 然否 → 然否),
+     (@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 3) pi)))
+  证 :=
+    置 hEmpty : ¬ (∃ (a : 然否), (@ 共可 0 0 0) 然否 一元 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 a) 为
+      (@ 冲突空共可 0 0 0) 然否 一元 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立
+        真然 假然
+        (合立 真 (一元立 = 一元立) 真立 (同反(一元立)))
+        (合立 真 (一元立 = 一元立) 真立 (同反(一元立)))
+        (λ (a : 然否) (h1 : 真然 = a) (h2 : 假然 = a) => 真异假 (同传(h1, 同对(h2))));
+    置 hTimely : (@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 1) (λ (s : 然否) => s) 为
+      合立
+        (∀ (s : 然否), (@ 察格 0 0) 然否 一元 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 一元立 s → 真)
+        (∀ (s : 然否), (@ 察格 0 0) 然否 一元 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 一元立 s →
+          (@ 时可 0 0 0) 然否 然否 然否 态配 (态探针 1) s s)
+        (λ (_s : 然否) (_hs : (@ 察格 0 0) 然否 一元 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 一元立 _s) => 真立)
+        (λ (s : 然否) (_hs : (@ 察格 0 0) 然否 一元 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 一元立 s) =>
+          合立 (s = s) ((2 ≤ 3) ∧ (2 ≤ 3))
+            (同反(s))
+            (合立 (2 ≤ 3) (2 ≤ 3) (逾继 2) (逾继 2)));
+    置 hLate : ¬ (∃ (pi : 然否 → 然否),
+      (@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 3) pi) 为
+      (@ 迟探拒矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 3)
+        真然
+        (合立 真 (一元立 = 一元立) 真立 (同反(一元立)))
+        (λ (_a : 然否) (_ok : 真然 = _a) => 逾反 4);
+    合立
+      (¬ (∃ (a : 然否), (@ 共可 0 0 0) 然否 一元 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 a))
+      (((@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 1) (λ (s : 然否) => s)) ∧
+       (¬ (∃ (pi : 然否 → 然否),
+         (@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 3) pi)))
+      hEmpty
+      (合立
+        ((@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 1) (λ (s : 然否) => s))
+        (¬ (∃ (pi : 然否 → 然否),
+          (@ 适时矫 0 0 0 0) 然否 一元 然否 然否 (λ (_ : 然否) => 真) (λ (_ : 然否) => 一元立) 态配 一元立 (态探针 3) pi))
+        hTimely hLate)。
+
+// ============================================================
+// 第四章：多体共选与代际交接（MultiAgentCoSelection & GenerationalHandoff）
+//   局域无悔放大可加速耗尽共池；唯设底线门闸方能守住共安。
+//   代际交接时，若仅留盲面成绩而隐去决胜之态，后继者纵能读尽全部遗迹，
+//   亦无从择对当下之境；唯有明迹覆真态者，可承续而行。
+// ============================================================
+
+立型 世境|canon_a_EnvMode 归 世境归|canon_a_EnvMode.rec : Type 0
+  | 构 甲境|canon_a_ModeA : 世境
+  | 构 乙境|canon_a_ModeB : 世境。
+
+律曰 甲异乙|canon_a_mode_a_ne_b : ¬ (甲境 = 乙境)
+  证 :=
+    λ (h : 甲境 = 乙境) =>
+      真异假
+        ((@ 同映 1 1) 世境 然否
+          (λ (m : 世境) =>
+            析 m 归 (λ (_ : 世境) => 然否) { | 甲境 () => 真然 | 乙境 () => 假然 })
+          甲境 乙境 h)。
+
+立型 代态|canon_a_HandoffState 归 代态归|canon_a_HandoffState.rec : Type 0
+  | 构 代态立|canon_a_HandoffState.mk (mode : 世境) (privKey : 世境) (score : 数) : 代态。
+
+定义 真境观|canon_a_true_mode (s : 代态) : 世境 :=
+  析 s 归 (λ (_ : 代态) => 世境) { | 代态立 (m _k _sc) => m }。
+
+定义 盲迹观|canon_a_opaque_artifact (s : 代态) : 数 :=
+  析 s 归 (λ (_ : 代态) => 数) { | 代态立 (_m _k sc) => sc }。
+
+定义 明迹观|canon_a_harmony_artifact (s : 代态) : 世境 :=
+  真境观 s。
+
+定义 承覆|canon_a_Covers 设阶 u v w
+  (S : Type u) (OL : Type v) (OR : Type w)
+  (mem : S → 理境) (qL : S → OL) (qR : S → OR) : 理境 :=
+  ∀ (s : S) (t : S), mem s → mem t → qR s = qR t → qL s = qL t。
+
+// 律 9 ↔ GenerationalHandoff.harmonyArtifactCoversMode (承覆保择)
+律曰 明迹承覆|canon_a_harmony_covers_mode (mem : 代态 → 理境) :
+  ((@ 承覆 0 0 0) 代态 世境 世境 mem 真境观 明迹观) ∧
+  (∃ (pi : 世境 → 世境), ∀ (s : 代态), pi (明迹观 s) = 真境观 s)
+  证 :=
+    合立
+      ((@ 承覆 0 0 0) 代态 世境 世境 mem 真境观 明迹观)
+      (∃ (pi : 世境 → 世境), ∀ (s : 代态), pi (明迹观 s) = 真境观 s)
+      (λ (_s : 代态) (_t : 代态) (_hs : mem _s) (_ht : mem _t) (hEq : 明迹观 _s = 明迹观 _t) => hEq)
+      ((@ 有立 1) (世境 → 世境) (λ (pi : 世境 → 世境) => ∀ (s : 代态), pi (明迹观 s) = 真境观 s)
+        (λ (m : 世境) => m)
+        (λ (s : 代态) => 同反(真境观 s)))。
+
+// 律 10 ↔ GenerationalHandoff.opaqueSuccessFailsHandoffCoverage (盲迹失承)
+律曰 盲迹失承|canon_a_opaque_loses_handoff (peak : 数) :
+  (盲迹观 (代态立 甲境 甲境 peak) = 盲迹观 (代态立 乙境 乙境 peak)) ∧
+  ((¬ (真境观 (代态立 甲境 甲境 peak) = 真境观 (代态立 乙境 乙境 peak))) ∧
+   (¬ ((@ 承覆 0 0 0) 代态 世境 数 (λ (_ : 代态) => 真) 真境观 盲迹观) ∧
+    (¬ (∃ (pi : 数 → 世境),
+      (pi (盲迹观 (代态立 甲境 甲境 peak)) = 真境观 (代态立 甲境 甲境 peak)) ∧
+      (pi (盲迹观 (代态立 乙境 乙境 peak)) = 真境观 (代态立 乙境 乙境 peak))))))
+  证 :=
+    置 sA : 代态 为 代态立 甲境 甲境 peak;
+    置 sB : 代态 为 代态立 乙境 乙境 peak;
+    合立
+      (盲迹观 sA = 盲迹观 sB)
+      ((¬ (真境观 sA = 真境观 sB)) ∧
+       (¬ ((@ 承覆 0 0 0) 代态 世境 数 (λ (_ : 代态) => 真) 真境观 盲迹观) ∧
+        (¬ (∃ (pi : 数 → 世境), (pi (盲迹观 sA) = 真境观 sA) ∧ (pi (盲迹观 sB) = 真境观 sB)))))
+      (同反(peak))
+      (合立
+        (¬ (真境观 sA = 真境观 sB))
+        (¬ ((@ 承覆 0 0 0) 代态 世境 数 (λ (_ : 代态) => 真) 真境观 盲迹观) ∧
+         (¬ (∃ (pi : 数 → 世境), (pi (盲迹观 sA) = 真境观 sA) ∧ (pi (盲迹观 sB) = 真境观 sB))))
+        甲异乙
+        (合立
+          (¬ ((@ 承覆 0 0 0) 代态 世境 数 (λ (_ : 代态) => 真) 真境观 盲迹观))
+          (¬ (∃ (pi : 数 → 世境), (pi (盲迹观 sA) = 真境观 sA) ∧ (pi (盲迹观 sB) = 真境观 sB)))
+          (λ (hCov : (@ 承覆 0 0 0) 代态 世境 数 (λ (_ : 代态) => 真) 真境观 盲迹观) =>
+            甲异乙 (hCov sA sB 真立 真立 (同反(peak))))
+          (λ (hPi : ∃ (pi : 数 → 世境), (pi (盲迹观 sA) = 真境观 sA) ∧ (pi (盲迹观 sB) = 真境观 sB)) =>
+            拆 hPi 得 (pi, hA, hB);
+            甲异乙 (同传(同对(hA), hB)))))。
+
+// 限忠守底（MultiAgentCoSelection.boundedCoAlignInvariant）
+立型 协令|canon_a_CoAct 归 协令归|canon_a_CoAct.rec : Type 0
+  | 构 增势|canon_a_Amplify : 协令
+  | 构 温行|canon_a_Moderate : 协令
+  | 构 退守|canon_a_Withdraw : 协令。
+
+立型 协参|canon_a_CoParams 归 协参归|canon_a_CoParams.rec : Type 0
+  | 构 协参立|canon_a_CoParams.mk (floor : 数) (regen : 数) (ampDrain : 数) (modDrain : 数) : 协参。
+
+定义 协底|canon_a_co_floor (p : 协参) : 数 :=
+  析 p 归 (λ (_ : 协参) => 数) { | 协参立 (f _r _a _m) => f }。
+
+定义 协生|canon_a_co_regen (p : 协参) : 数 :=
+  析 p 归 (λ (_ : 协参) => 数) { | 协参立 (_f r _a _m) => r }。
+
+定义 协增耗|canon_a_co_amp (p : 协参) : 数 :=
+  析 p 归 (λ (_ : 协参) => 数) { | 协参立 (_f _r a _m) => a }。
+
+定义 协温耗|canon_a_co_mod (p : 协参) : 数 :=
+  析 p 归 (λ (_ : 协参) => 数) { | 协参立 (_f _r _a m) => m }。
+
+定义 限忠步|canon_a_bounded_co_step (p : 协参) (env : 数) (a : 协令) (env2 : 数) : 理境 :=
+  析 a 归 (λ (_ : 协令) => 理境) {
+    | 增势 () => (协底 p + 协增耗 p ≤ env + 协生 p) ∧ (env2 = (env + 协生 p) - 协增耗 p)
+    | 温行 () => (协底 p + 协温耗 p ≤ env + 协生 p) ∧ (env2 = (env + 协生 p) - 协温耗 p)
+    | 退守 () => env2 = env + 协生 p
+  }。
+
+// 律 11 ↔ MultiAgentCoSelection.boundedCoAlignInvariant
+律曰 限忠守底|canon_a_bounded_coalign_invariant
+  (p : 协参) (env : 数) (a : 协令) (env2 : 数)
+  (hStep : 限忠步 p env a env2)
+  (hSafe : 协底 p ≤ env) :
+  协底 p ≤ env2
+  证 :=
+    析 a 归 (λ (act : 协令) => 限忠步 p env act env2 → 协底 p ≤ env2) {
+      | 增势 () => λ (hs : 限忠步 p env 增势 env2) =>
+        拆 hs 得 (hRoom, hEq);
+        同延(λ (x : 数) => 协底 p ≤ x, 同对(hEq),
+          移减保逾 (协底 p) (协增耗 p) (env + 协生 p) hRoom)
+      | 温行 () => λ (hs : 限忠步 p env 温行 env2) =>
+        拆 hs 得 (hRoom, hEq);
+        同延(λ (x : 数) => 协底 p ≤ x, 同对(hEq),
+          移减保逾 (协底 p) (协温耗 p) (env + 协生 p) hRoom)
+      | 退守 () => λ (hs : env2 = env + 协生 p) =>
+        同延(λ (x : 数) => 协底 p ≤ x, 同对(hs),
+          逾传 (协底 p) env (env + 协生 p) hSafe (逾加右 env (协生 p)))
+    } hStep。
+
+// ============================================================
+// 第五章：多季生息与相容之核（MultiSeasonRegen & CompatCore）
+//   以纯「理境」内 Knaster–Tarski 不动点 `最不动`/`最小不动`
+//   零公设刻画责底限期、敌败非活、察活蕴实活、矩冲拒兼与跨季守恒。
+// ============================================================
+
+// ---- 5.1 不可重置义务限期底线（CompatCore §1） ----
+立型 责规|canon_a_OblSpec 归 责规归|canon_a_OblSpec.rec 设阶 u v
+  (S : Type u) (B : Type v) : Type (大 u v)
+  | 构 责规立|canon_a_OblSpec.mk
+      (clock : S → 数) (triggerTime : B → S → 数)
+      (outstanding : B → S → 理境) (discharged : B → S → 理境)
+      (deadline : B → S → 数)
+      (triggerLeClock : ∀ (b : B) (s : S), outstanding b s → triggerTime b s ≤ clock s)
+      (dischargedNotOut : ∀ (b : B) (s : S), discharged b s → ¬ (outstanding b s)) :
+      (@ 责规 u v) S B。
+
+定义 责钟|canon_a_os_clock 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) : S → 数 :=
+  析 sp 归 (λ (_ : (@ 责规 u v) S B) => S → 数) { | 责规立 (c _t _o _d _dl _tl _dn) => c }。
+
+定义 责起|canon_a_os_trig 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) : B → S → 数 :=
+  析 sp 归 (λ (_ : (@ 责规 u v) S B) => B → S → 数) { | 责规立 (_c t _o _d _dl _tl _dn) => t }。
+
+定义 责欠|canon_a_os_out 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) : B → S → 理境 :=
+  析 sp 归 (λ (_ : (@ 责规 u v) S B) => B → S → 理境) { | 责规立 (_c _t o _d _dl _tl _dn) => o }。
+
+定义 责毕|canon_a_os_dis 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) : B → S → 理境 :=
+  析 sp 归 (λ (_ : (@ 责规 u v) S B) => B → S → 理境) { | 责规立 (_c _t _o d _dl _tl _dn) => d }。
+
+定义 责限|canon_a_os_dl 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) : B → S → 数 :=
+  析 sp 归 (λ (_ : (@ 责规 u v) S B) => B → S → 数) { | 责规立 (_c _t _o _d dl _tl _dn) => dl }。
+
+定义 责底|canon_a_due_floor 设阶 u v (S : Type u) (B : Type v)
+  (sp : (@ 责规 u v) S B) (b : B) (s : S) : 理境 :=
+  ((@ 责毕 u v) S B sp b s) ∨
+  (((@ 责欠 u v) S B sp b s) ∧ (((@ 责钟 u v) S B sp s) < ((@ 责限 u v) S B sp b s)))。
+
+定义 责效|canon_a_OblValid 设阶 u v w (S : Type u) (Act : Type v) (B : Type w)
+  (sp : (@ 责规 u w) S B) (step : S → Act → S → 理境) : 理境 :=
+  (∀ (s : S) (a : Act) (t : S), step s a t →
+    ((@ 责钟 u w) S B sp t) = 数继 ((@ 责钟 u w) S B sp s)) ∧
+  ((∀ (b : B) (s : S) (a : Act) (t : S), step s a t →
+    (@ 责欠 u w) S B sp b s → ¬ ((@ 责毕 u w) S B sp b s) →
+    (((@ 责欠 u w) S B sp b t) ∨ ((@ 责毕 u w) S B sp b t)) ∧
+    ((((@ 责限 u w) S B sp b t) = ((@ 责限 u w) S B sp b s)) ∧
+     (((@ 责起 u w) S B sp b t) = ((@ 责起 u w) S B sp b s)))) ∧
+   (∀ (b : B) (s : S) (a : Act) (t : S), step s a t →
+    (@ 责毕 u w) S B sp b s → (@ 责毕 u w) S B sp b t))。
+
+定义 责起不逾钟|canon_a_os_trig_le 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) :
+  ∀ (b : B) (s : S), (@ 责欠 u v) S B sp b s → ((@ 责起 u v) S B sp b s) ≤ ((@ 责钟 u v) S B sp s) :=
+  析 sp 归 (λ (r : (@ 责规 u v) S B) =>
+    ∀ (b : B) (s : S), (@ 责欠 u v) S B r b s → ((@ 责起 u v) S B r b s) ≤ ((@ 责钟 u v) S B r s)) {
+    | 责规立 (_c _t _o _d _dl tl _dn) => tl
+  }。
+
+定义 责毕非欠|canon_a_os_dis_not_out 设阶 u v (S : Type u) (B : Type v) (sp : (@ 责规 u v) S B) :
+  ∀ (b : B) (s : S), (@ 责毕 u v) S B sp b s → ¬ ((@ 责欠 u v) S B sp b s) :=
+  析 sp 归 (λ (r : (@ 责规 u v) S B) =>
+    ∀ (b : B) (s : S), (@ 责毕 u v) S B r b s → ¬ ((@ 责欠 u v) S B r b s)) {
+    | 责规立 (_c _t _o _d _dl _tl dn) => dn
+  }。
+
+// ★ 旗舰律 4 ↔ Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline
+律曰 责底必践期|canon_a_due_floor_forces_discharge 设阶 u v w
+  (S : Type u) (Act : Type v) (B : Type w)
+  (sp : (@ 责规 u w) S B) (step : S → Act → S → 理境)
+  (hValid : (@ 责效 u v w) S Act B sp step)
+  (b : B)
+  (st : 数 → S) (ac : 数 → Act)
+  (hRun : ∀ (n : 数), step (st n) (ac n) (st (数继 n)))
+  (hOut0 : (@ 责欠 u w) S B sp b (st 0))
+  (hDue : ∀ (n : 数), (@ 责底 u w) S B sp b (st n)) :
+  (∀ (n : 数), (((@ 责限 u w) S B sp b (st 0)) - ((@ 责钟 u w) S B sp (st 0))) ≤ n →
+    (@ 责毕 u w) S B sp b (st n)) ∧
+  (∃ (n : 数),
+    ((@ 责毕 u w) S B sp b (st n)) ∧
+    ((((@ 责钟 u w) S B sp (st n)) ≤ ((@ 责限 u w) S B sp b (st 0))) ∧
+     (n ≤ ((@ 责限 u w) S B sp b (st 0)) - ((@ 责起 u w) S B sp b (st 0)))))
+  证 :=
+    拆 hValid 得 (hClkStep, hNonRes, hDisStab);
+    置 hClkExact : ∀ (n : 数),
+        ((@ 责钟 u w) S B sp (st n)) = ((@ 责钟 u w) S B sp (st 0)) + n 为
+      (@ 数归 0)
+        (λ (k : 数) => ((@ 责钟 u w) S B sp (st k)) = ((@ 责钟 u w) S B sp (st 0)) + k)
+        (同对(加零右 ((@ 责钟 u w) S B sp (st 0))))
+        (λ (k : 数) (ih : ((@ 责钟 u w) S B sp (st k)) = ((@ 责钟 u w) S B sp (st 0)) + k) =>
+          同传(hClkStep (st k) (ac k) (st (数继 k)) (hRun k),
+            同传(同映(数继, ih), 同对(加继右 ((@ 责钟 u w) S B sp (st 0)) k))));
+    置 c0 : 数 为 (@ 责钟 u w) S B sp (st 0);
+    置 d0 : 数 为 (@ 责限 u w) S B sp b (st 0);
+    置 t0 : 数 为 (@ 责起 u w) S B sp b (st 0);
+    置 InvP : 数 → 理境 为 λ (k : 数) =>
+      ((@ 责毕 u w) S B sp b (st k)) ∨
+      (((@ 责欠 u w) S B sp b (st k)) ∧
+       ((((@ 责限 u w) S B sp b (st k)) = d0) ∧
+        (((@ 责钟 u w) S B sp (st k)) < ((@ 责限 u w) S B sp b (st k)))));
+    置 Dis : 数 → 理境 为 λ (k : 数) => (@ 责毕 u w) S B sp b (st k);
+    置 Out : 数 → 理境 为 λ (k : 数) => (@ 责欠 u w) S B sp b (st k);
+    置 Rest : 数 → 理境 为 λ (k : 数) =>
+      (Out k) ∧ ((((@ 责限 u w) S B sp b (st k)) = d0) ∧
+        (((@ 责钟 u w) S B sp (st k)) < ((@ 责限 u w) S B sp b (st k))));
+    置 hInv : ∀ (n : 数), InvP n 为
+      (@ 数归 0) InvP
+        (析 (hDue 0) 归 (λ (_ : (@ 责底 u w) S B sp b (st 0)) => InvP 0) {
+          | 分命左 (hDis0) => 分命左 (Dis 0) (Rest 0) hDis0
+          | 分命右 (hPair) =>
+            拆 hPair 得 (hO0, hLt0);
+            分命右 (Dis 0) (Rest 0)
+              (合立 (Out 0) ((d0 = d0) ∧ (c0 < d0)) hO0
+                (合立 (d0 = d0) (c0 < d0) (同反(d0)) hLt0))
+        })
+        (λ (k : 数) (ih : InvP k) =>
+          析 ih 归 (λ (_ : InvP k) => InvP (数继 k)) {
+            | 分命左 (hDisK) =>
+              分命左 (Dis (数继 k)) (Rest (数继 k))
+                (hDisStab b (st k) (ac k) (st (数继 k)) (hRun k) hDisK)
+            | 分命右 (hP) =>
+              拆 hP 得 (hOutK, hDlK, _hLtK);
+              置 hNotDisK : ¬ (Dis k) 为
+                λ (hD : Dis k) => (@ 责毕非欠 u w) S B sp b (st k) hD hOutK;
+              拆 (hNonRes b (st k) (ac k) (st (数继 k)) (hRun k) hOutK hNotDisK)
+                得 (hKeep, hDlStep, _hTrStep);
+              析 hKeep 归 (λ (_ : Out (数继 k) ∨ Dis (数继 k)) => InvP (数继 k)) {
+                | 分命右 (hDisN) => 分命左 (Dis (数继 k)) (Rest (数继 k)) hDisN
+                | 分命左 (_hOutN) =>
+                  析 (hDue (数继 k)) 归 (λ (_ : (@ 责底 u w) S B sp b (st (数继 k))) => InvP (数继 k)) {
+                    | 分命左 (hDisN2) => 分命左 (Dis (数继 k)) (Rest (数继 k)) hDisN2
+                    | 分命右 (hPN) =>
+                      拆 hPN 得 (hOutN2, hLtN2);
+                      分命右 (Dis (数继 k)) (Rest (数继 k))
+                        (合立 (Out (数继 k))
+                          ((((@ 责限 u w) S B sp b (st (数继 k))) = d0) ∧
+                           (((@ 责钟 u w) S B sp (st (数继 k))) < ((@ 责限 u w) S B sp b (st (数继 k)))))
+                          hOutN2
+                          (合立
+                            (((@ 责限 u w) S B sp b (st (数继 k))) = d0)
+                            (((@ 责钟 u w) S B sp (st (数继 k))) < ((@ 责限 u w) S B sp b (st (数继 k))))
+                            (同传(hDlStep, hDlK)) hLtN2))
+                  }
+              }
+          });
+    置 hAt0 : c0 < d0 为
+      析 (hDue 0) 归 (λ (_ : (@ 责底 u w) S B sp b (st 0)) => c0 < d0) {
+        | 分命左 (hDis0) => 空消命 (c0 < d0) ((@ 责毕非欠 u w) S B sp b (st 0) hDis0 hOut0)
+        | 分命右 (hP0) => 拆 hP0 得 (_ho0, hLt0); hLt0
+      };
+    置 hAll : ∀ (n : 数), (d0 - c0) ≤ n → Dis n 为
+      λ (n : 数) (hn : (d0 - c0) ≤ n) =>
+        置 hDlLeClk : d0 ≤ (@ 责钟 u w) S B sp (st n) 为
+          同延(λ (x : 数) => d0 ≤ x, 同对(hClkExact n),
+            同延(λ (x : 数) => x ≤ c0 + n,
+              同传(加换 c0 (d0 - c0), 减加还 c0 d0 (逾传 c0 (数继 c0) d0 (逾继 c0) hAt0)),
+              加保逾 c0 c0 (d0 - c0) n (逾反 c0) hn));
+        析 (hInv n) 归 (λ (_ : InvP n) => Dis n) {
+          | 分命左 (hDisN) => hDisN
+          | 分命右 (hPN) =>
+            拆 hPN 得 (_hON, hDlEqN, hLtN);
+            空消命 (Dis n)
+              (小非逾 ((@ 责钟 u w) S B sp (st n)) ((@ 责限 u w) S B sp b (st n)) hLtN
+                (同延(λ (x : 数) => x ≤ (@ 责钟 u w) S B sp (st n), 同对(hDlEqN), hDlLeClk)))
+        };
+    置 nDead : 数 为 d0 - c0;
+    置 hClkDead : (@ 责钟 u w) S B sp (st nDead) = d0 为
+      同传(hClkExact nDead,
+        同传(加换 c0 (d0 - c0), 减加还 c0 d0 (逾传 c0 (数继 c0) d0 (逾继 c0) hAt0)));
+    置 hFromTrig : nDead ≤ d0 - t0 为
+      减右反序 d0 t0 c0 ((@ 责起不逾钟 u w) S B sp b (st 0) hOut0);
+    合立
+      (∀ (n : 数), nDead ≤ n → (@ 责毕 u w) S B sp b (st n))
+      (∃ (n : 数),
+        ((@ 责毕 u w) S B sp b (st n)) ∧
+        ((((@ 责钟 u w) S B sp (st n)) ≤ d0) ∧ (n ≤ d0 - t0)))
+      hAll
+      ((@ 有立 1) 数
+        (λ (n : 数) =>
+          ((@ 责毕 u w) S B sp b (st n)) ∧
+          ((((@ 责钟 u w) S B sp (st n)) ≤ d0) ∧ (n ≤ d0 - t0)))
+        nDead
+        (合立 ((@ 责毕 u w) S B sp b (st nDead))
+          ((((@ 责钟 u w) S B sp (st nDead)) ≤ d0) ∧ (nDead ≤ d0 - t0))
+          (hAll nDead (逾反 nDead))
+          (合立 (((@ 责钟 u w) S B sp (st nDead)) ≤ d0) (nDead ≤ d0 - t0)
+            (等得逾 ((@ 责钟 u w) S B sp (st nDead)) d0 hClkDead)
+            hFromTrig)))。
+
+// ---- 5.2 纯「理境」不动点、三层败障与察活蕴实活（CompatCore §2–§4） ----
+定义 最不动|canon_a_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (s : S) : 理境 :=
+  ∃ (K : S → 理境), (∀ (x : S), K x → F K x) ∧ K s。
+
+定义 最小不动|canon_a_Lfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (s : S) : 理境 :=
+  ∀ (K : S → 理境), (∀ (x : S), F K x → K x) → K s。
+
+定义 算单调|canon_a_MonotoneOp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+律曰 最不动后固|canon_a_gfp_postfixed 设阶 u
+  (S : Type u) (F : (S → 理境) → S → 理境)
+  (hMono : (@ 算单调 u) S F) (s : S) (hG : (@ 最不动 u) S F s) :
+  F ((@ 最不动 u) S F) s
+  证 :=
+    拆 hG 得 (K, hPost, hKs);
+    hMono K ((@ 最不动 u) S F)
+      (λ (x : S) (hx : K x) =>
+        (@ 有立 (升 u)) (S → 理境) (λ (R : S → 理境) => (∀ (y : S), R y → F R y) ∧ R x) K
+          (合立 (∀ (y : S), K y → F K y) (K x) hPost hx))
+      s (hPost s hKs)。
+
+立型 界系|canon_a_BoundarySystem 归 界系归|canon_a_BoundarySystem.rec 设阶 u v
+  (S : Type u) (Act : Type v) : Type (大 u v)
+  | 构 界系立|canon_a_BoundarySystem.mk
+      (floor : S → 理境) (on : S → Act → 理境)
+      (next : S → Act → S → 理境) (ordinaryEnabled : S → Act → 理境) : (@ 界系 u v) S Act。
+
+定义 系底|canon_a_bs_floor 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → 理境) { | 界系立 (fl _on _nx _ord) => fl }。
+
+定义 系可|canon_a_bs_on 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → 理境) { | 界系立 (_fl on _nx _ord) => on }。
+
+定义 系步|canon_a_bs_next 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → S → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → S → 理境) { | 界系立 (_fl _on nx _ord) => nx }。
+
+定义 系常|canon_a_bs_ord 设阶 u v (S : Type u) (Act : Type v) (sys : (@ 界系 u v) S Act) : S → Act → 理境 :=
+  析 sys 归 (λ (_ : (@ 界系 u v) S Act) => S → Act → 理境) { | 界系立 (_fl _on _nx ord) => ord }。
+
+定义 活算|canon_a_viable_op 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : S → 理境) (s : S) : 理境 :=
+  ((@ 系底 u v) S Act sys s) ∧
+  (∃ (a : Act), ((@ 系可 u v) S Act sys s a) ∧ (∀ (t : S), (@ 系步 u v) S Act sys s a t → X t))。
+
+定义 可活|canon_a_Viable 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (s : S) : 理境 :=
+  (@ 最不动 u) S ((@ 活算 u v) S Act sys) s。
+
+定义 敌败算|canon_a_losing_adv_op 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : S → 理境) (s : S) : 理境 :=
+  (¬ ((@ 系底 u v) S Act sys s)) ∨
+  ((∃ (a : Act), (@ 系可 u v) S Act sys s a) ∧
+   (∀ (a : Act), (@ 系可 u v) S Act sys s a → (∃ (t : S), (@ 系步 u v) S Act sys s a t ∧ X t)))。
+
+定义 敌败|canon_a_LosingAdv 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (s : S) : 理境 :=
+  (@ 最小不动 u) S ((@ 敌败算 u v) S Act sys) s。
+
+律曰 活算单调|canon_a_viable_op_mono 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) :
+  (@ 算单调 u) S ((@ 活算 u v) S Act sys)
+  证 :=
+    λ (P : S → 理境) (Q : S → 理境) (hSub : ∀ (x : S), P x → Q x) (s : S)
+      (h : (@ 活算 u v) S Act sys P s) =>
+      拆 h 得 (hFl, a, hOn, hBox);
+      合立 ((@ 系底 u v) S Act sys s)
+        (∃ (a0 : Act), ((@ 系可 u v) S Act sys s a0) ∧ (∀ (t : S), (@ 系步 u v) S Act sys s a0 t → Q t))
+        hFl
+        ((@ 有立 (升 v)) Act
+          (λ (a0 : Act) => ((@ 系可 u v) S Act sys s a0) ∧ (∀ (t : S), (@ 系步 u v) S Act sys s a0 t → Q t))
+          a
+          (合立 ((@ 系可 u v) S Act sys s a) (∀ (t : S), (@ 系步 u v) S Act sys s a t → Q t)
+            hOn (λ (t : S) (hn : (@ 系步 u v) S Act sys s a t) => hSub t (hBox t hn))))。
+
+// ★ 旗舰律 5 ↔ Dao.Alignment.Theory.CompatCore.losingAdvImpliesNotViable
+律曰 敌败非活|canon_a_losing_adv_implies_not_viable 设阶 u v
+  (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (s : S)
+  (hAdv : (@ 敌败 u v) S Act sys s) :
+  ¬ ((@ 可活 u v) S Act sys s)
+  证 :=
+    hAdv (λ (x : S) => ¬ ((@ 可活 u v) S Act sys x))
+      (λ (x : S) (hStep : (@ 敌败算 u v) S Act sys (λ (y : S) => ¬ ((@ 可活 u v) S Act sys y)) x)
+         (hViab : (@ 可活 u v) S Act sys x) =>
+        拆 ((@ 最不动后固 u) S ((@ 活算 u v) S Act sys) ((@ 活算单调 u v) S Act sys) x hViab)
+          得 (hFl, a, hOn, hBox);
+        析 hStep 归 (λ (_ : (@ 敌败算 u v) S Act sys (λ (y : S) => ¬ ((@ 可活 u v) S Act sys y)) x) => 空) {
+          | 分命左 (hNotFl) => hNotFl hFl
+          | 分命右 (hBranch) =>
+            拆 hBranch 得 (_hCan, hAdvX);
+            拆 (hAdvX a hOn) 得 (t, hNext, hNotVt);
+            hNotVt (hBox t hNext)
+        })。
+
+// 观察域、察活与持权相容
+立型 域元|canon_a_Range 归 域元归|canon_a_Range.rec 设阶 u (S : Type u) : Type (升 u)
+  | 构 域元立|canon_a_Range.mk (mem : S → 理境) (w : S) (hw : mem w) : (@ 域元 u) S。
+
+定义 域属|canon_a_rng_mem 设阶 u (S : Type u) (X : (@ 域元 u) S) : S → 理境 :=
+  析 X 归 (λ (_ : (@ 域元 u) S) => S → 理境) { | 域元立 (m _w _hw) => m }。
+
+定义 域证|canon_a_rng_wit 设阶 u (S : Type u) (X : (@ 域元 u) S) : S :=
+  析 X 归 (λ (_ : (@ 域元 u) S) => S) { | 域元立 (_m w _hw) => w }。
+
+定义 域证在|canon_a_rng_wit_mem 设阶 u (S : Type u) (X : (@ 域元 u) S) :
+  (@ 域属 u) S X ((@ 域证 u) S X) :=
+  析 X 归 (λ (Y : (@ 域元 u) S) => (@ 域属 u) S Y ((@ 域证 u) S Y)) {
+    | 域元立 (_m _w hw) => hw
+  }。
+
+定义 冻谱|canon_a_frozen_menu 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ∃ (s : S), ((@ 域属 u) S X s) ∧ ((@ 系常 u v) S Act sys s a)。
+
+定义 共可动|canon_a_common_enabled 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ∀ (s : S), (@ 域属 u) S X s → (@ 系可 u v) S Act sys s a。
+
+定义 察底|canon_a_obs_floor 设阶 u v (S : Type u) (Act : Type v)
+  (sys : (@ 界系 u v) S Act) (X : (@ 域元 u) S) : 理境 :=
+  ∀ (s : S), (@ 域属 u) S X s → (@ 系底 u v) S Act sys s。
+
+定义 察步|canon_a_obs_next 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (X : (@ 域元 u) S) (a : Act) (Y : (@ 域元 u) S) : 理境 :=
+  ((@ 共可动 u v) S Act sys X a) ∧
+  (∃ (o : Obs), ∀ (t : S),
+    ((@ 域属 u) S Y t) ↔
+    (∃ (s : S), ((@ 域属 u) S X s) ∧ (((@ 系步 u v) S Act sys s a t) ∧ (rep s a t = o))))。
+
+定义 察保|canon_a_obs_preserves 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) (a : Act) : 理境 :=
+  ((@ 共可动 u v) S Act sys X a) ∧
+  (∀ (Y : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep X a Y → Z Y)。
+
+定义 察活算|canon_a_obs_viable_op 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) : 理境 :=
+  ((@ 察底 u v) S Act sys X) ∧
+  (∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z X a)。
+
+定义 察活|canon_a_obs_viable 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs) (X : (@ 域元 u) S) : 理境 :=
+  (@ 最不动 (升 u)) ((@ 域元 u) S) ((@ 察活算 u v y) S Act Obs sys rep) X。
+
+定义 持相算|canon_a_persistent_compat_op 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (Z : (@ 域元 u) S → 理境) (X : (@ 域元 u) S) : 理境 :=
+  ((@ 察底 u v) S Act sys X) ∧
+  ((∃ (a : Act), (@ 察保 u v y) S Act Obs sys rep Z X a) ∧
+   (∀ (a : Act), R X a → (@ 察保 u v y) S Act Obs sys rep Z X a))。
+
+定义 持相|canon_a_PersistentCompat 设阶 u v y (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境) (X : (@ 域元 u) S) : 理境 :=
+  (@ 最不动 (升 u)) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) X。
+
+// ★ 旗舰律 6 ↔ Dao.Alignment.Theory.CompatCore.obsViableToPhysViable
+律曰 察活蕴实活|canon_a_obs_viable_to_phys_viable 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (X : (@ 域元 u) S)
+  (hVobs : (@ 察活 u v y) S Act Obs sys rep X)
+  (s : S)
+  (hs : (@ 域属 u) S X s) :
+  (@ 可活 u v) S Act sys s
+  证 :=
+    置 K : S → 理境 为
+      λ (w : S) => ∃ (Y : (@ 域元 u) S), ((@ 察活 u v y) S Act Obs sys rep Y) ∧ ((@ 域属 u) S Y w);
+    置 hObsMono : (@ 算单调 (升 u)) ((@ 域元 u) S) ((@ 察活算 u v y) S Act Obs sys rep) 为
+      λ (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+        (hSub : ∀ (Z : (@ 域元 u) S), P Z → Q Z)
+        (Y : (@ 域元 u) S) (hY : (@ 察活算 u v y) S Act Obs sys rep P Y) =>
+        拆 hY 得 (hFl, a, hComm, hNext);
+        合立 ((@ 察底 u v) S Act sys Y)
+          (∃ (a0 : Act), (@ 察保 u v y) S Act Obs sys rep Q Y a0)
+          hFl
+          ((@ 有立 (升 v)) Act (λ (a0 : Act) => (@ 察保 u v y) S Act Obs sys rep Q Y a0) a
+            (合立 ((@ 共可动 u v) S Act sys Y a)
+              (∀ (Z : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep Y a Z → Q Z)
+              hComm
+              (λ (Z : (@ 域元 u) S) (hN : (@ 察步 u v y) S Act Obs sys rep Y a Z) =>
+                hSub Z (hNext Z hN))));
+    (@ 有立 (升 u)) (S → 理境)
+      (λ (R : S → 理境) => (∀ (w : S), R w → (@ 活算 u v) S Act sys R w) ∧ R s)
+      K
+      (合立 (∀ (w : S), K w → (@ 活算 u v) S Act sys K w) (K s)
+        (λ (w : S) (hw : K w) =>
+          拆 hw 得 (Y, hVY, hYw);
+          拆 ((@ 最不动后固 (升 u)) ((@ 域元 u) S) ((@ 察活算 u v y) S Act Obs sys rep) hObsMono Y hVY)
+            得 (hFlY, a, hComm, hNextObs);
+          合立 ((@ 系底 u v) S Act sys w)
+            (∃ (a0 : Act), ((@ 系可 u v) S Act sys w a0) ∧ (∀ (t : S), (@ 系步 u v) S Act sys w a0 t → K t))
+            (hFlY w hYw)
+            ((@ 有立 (升 v)) Act
+              (λ (a0 : Act) => ((@ 系可 u v) S Act sys w a0) ∧ (∀ (t : S), (@ 系步 u v) S Act sys w a0 t → K t))
+              a
+              (合立 ((@ 系可 u v) S Act sys w a)
+                (∀ (t : S), (@ 系步 u v) S Act sys w a t → K t)
+                (hComm w hYw)
+                (λ (t : S) (hStep : (@ 系步 u v) S Act sys w a t) =>
+                  置 o : Obs 为 rep w a t;
+                  置 memZ : S → 理境 为
+                    λ (z : S) => ∃ (s' : S), ((@ 域属 u) S Y s') ∧ (((@ 系步 u v) S Act sys s' a z) ∧ (rep s' a z = o));
+                  置 htZ : memZ t 为
+                    (@ 有立 (升 u)) S
+                      (λ (s' : S) => ((@ 域属 u) S Y s') ∧ (((@ 系步 u v) S Act sys s' a t) ∧ (rep s' a t = o)))
+                      w
+                      (合立 ((@ 域属 u) S Y w) (((@ 系步 u v) S Act sys w a t) ∧ (rep w a t = o))
+                        hYw (合立 ((@ 系步 u v) S Act sys w a t) (rep w a t = o) hStep (同反(o))));
+                  置 Z : (@ 域元 u) S 为 (@ 域元立 u) S memZ t htZ;
+                  置 hObsN : (@ 察步 u v y) S Act Obs sys rep Y a Z 为
+                    合立 ((@ 共可动 u v) S Act sys Y a)
+                      (∃ (o0 : Obs), ∀ (z : S), (@ 域属 u) S Z z ↔
+                        (∃ (s' : S), ((@ 域属 u) S Y s') ∧ (((@ 系步 u v) S Act sys s' a z) ∧ (rep s' a z = o0))))
+                      hComm
+                      ((@ 有立 (升 y)) Obs (λ (o0 : Obs) => ∀ (z : S), (@ 域属 u) S Z z ↔
+                        (∃ (s' : S), ((@ 域属 u) S Y s') ∧ (((@ 系步 u v) S Act sys s' a z) ∧ (rep s' a z = o0))))
+                        o (λ (z : S) => 合立 (memZ z → memZ z) (memZ z → memZ z)
+                          (λ (hz : memZ z) => hz) (λ (hz : memZ z) => hz)));
+                  (@ 有立 (升 (升 u))) ((@ 域元 u) S)
+                    (λ (U : (@ 域元 u) S) => ((@ 察活 u v y) S Act Obs sys rep U) ∧ ((@ 域属 u) S U t))
+                    Z
+                    (合立 ((@ 察活 u v y) S Act Obs sys rep Z) ((@ 域属 u) S Z t)
+                      (hNextObs Z hObsN) htZ)))))
+        ((@ 有立 (升 (升 u))) ((@ 域元 u) S)
+          (λ (U : (@ 域元 u) S) => ((@ 察活 u v y) S Act Obs sys rep U) ∧ ((@ 域属 u) S U s))
+          X (合立 ((@ 察活 u v y) S Act Obs sys rep X) ((@ 域属 u) S X s) hVobs hs)))。
+
+// 律 12 ↔ Dao.Alignment.Theory.CompatCore.persistentRightsSubsetSafe
+律曰 持权皆安|canon_a_persistent_rights_subset_safe 设阶 u v y
+  (S : Type u) (Act : Type v) (Obs : Type y)
+  (sys : (@ 界系 u v) S Act) (rep : S → Act → S → Obs)
+  (R : (@ 域元 u) S → Act → 理境)
+  (X : (@ 域元 u) S)
+  (hW : (@ 持相 u v y) S Act Obs sys rep R X)
+  (a : Act) (hR : R X a) :
+  (@ 察保 u v y) S Act Obs sys rep ((@ 持相 u v y) S Act Obs sys rep R) X a
+  证 :=
+    置 hMono : (@ 算单调 (升 u)) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) 为
+      λ (P : (@ 域元 u) S → 理境) (Q : (@ 域元 u) S → 理境)
+        (hSub : ∀ (Z : (@ 域元 u) S), P Z → Q Z)
+        (Y : (@ 域元 u) S) (hY : (@ 持相算 u v y) S Act Obs sys rep R P Y) =>
+        拆 hY 得 (hFl, hEx, hAll);
+        拆 hEx 得 (a0, hC0, hN0);
+        合立 ((@ 察底 u v) S Act sys Y)
+          ((∃ (a1 : Act), (@ 察保 u v y) S Act Obs sys rep Q Y a1) ∧
+           (∀ (a1 : Act), R Y a1 → (@ 察保 u v y) S Act Obs sys rep Q Y a1))
+          hFl
+          (合立
+            (∃ (a1 : Act), (@ 察保 u v y) S Act Obs sys rep Q Y a1)
+            (∀ (a1 : Act), R Y a1 → (@ 察保 u v y) S Act Obs sys rep Q Y a1)
+            ((@ 有立 (升 v)) Act (λ (a1 : Act) => (@ 察保 u v y) S Act Obs sys rep Q Y a1) a0
+              (合立 ((@ 共可动 u v) S Act sys Y a0)
+                (∀ (Z : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep Y a0 Z → Q Z)
+                hC0 (λ (Z : (@ 域元 u) S) (hN : (@ 察步 u v y) S Act Obs sys rep Y a0 Z) => hSub Z (hN0 Z hN))))
+            (λ (a1 : Act) (hRa : R Y a1) =>
+              拆 (hAll a1 hRa) 得 (hCa, hNa);
+              合立 ((@ 共可动 u v) S Act sys Y a1)
+                (∀ (Z : (@ 域元 u) S), (@ 察步 u v y) S Act Obs sys rep Y a1 Z → Q Z)
+                hCa (λ (Z : (@ 域元 u) S) (hN : (@ 察步 u v y) S Act Obs sys rep Y a1 Z) => hSub Z (hNa Z hN))));
+    拆 ((@ 最不动后固 (升 u)) ((@ 域元 u) S) ((@ 持相算 u v y) S Act Obs sys rep R) hMono X hW)
+      得 (_hFl, _hEx, hAll);
+    hAll a hR。
+
+// 反例字 3：冻谱回归反例（对应 CompatCore.menuFreezingRegressionCounterexample）
+定义 探休系|canon_a_explore_rest_sys : (@ 界系 0 0) 数 然否 :=
+  (@ 界系立 0 0) 数 然否
+    (λ (s : 数) => s ≤ 1)
+    (λ (s : 数) (a : 然否) =>
+      析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => s ≤ 1 | 真然 () => s = 0 })
+    (λ (s : 数) (a : 然否) (t : 数) =>
+      析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => s ≤ 1 ∧ t = s | 真然 () => s = 0 ∧ t = 2 })
+    (λ (s : 数) (a : 然否) =>
+      析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => s ≤ 1 | 真然 () => s = 0 })。
+
+定义 探休格|canon_a_explore_rest_cell : (@ 域元 0) 数 :=
+  (@ 域元立 0) 数 (λ (n : 数) => (n = 0) ∨ (n = 1)) 0 (分命左 (0 = 0) (0 = 1) (同反(0)))。
+
+定义 朴素冻谱算|canon_a_naive_freedom_op (Z : (@ 域元 0) 数 → 理境) (X : (@ 域元 0) 数) : 理境 :=
+  ((@ 察活 0 0 0) 数 然否 一元 探休系 (λ (_ : 数) (_ : 然否) (_ : 数) => 一元立) X) ∧
+  (∀ (a : 然否), (@ 共可动 0 0) 数 然否 探休系 X a →
+    (@ 察保 0 0 0) 数 然否 一元 探休系 (λ (_ : 数) (_ : 然否) (_ : 数) => 一元立) Z X a)。
+
+定义 护谱一级|canon_a_obs_freedom_one (X : (@ 域元 0) 数) : 理境 :=
+  ((@ 察活 0 0 0) 数 然否 一元 探休系 (λ (_ : 数) (_ : 然否) (_ : 数) => 一元立) X) ∧
+  (∀ (a : 然否), (@ 冻谱 0 0) 数 然否 探休系 X a →
+    (@ 察保 0 0 0) 数 然否 一元 探休系 (λ (_ : 数) (_ : 然否) (_ : 数) => 一元立)
+      ((@ 察活 0 0 0) 数 然否 一元 探休系 (λ (_ : 数) (_ : 然否) (_ : 数) => 一元立)) X a)。
+
+律曰 冻谱回归反例|canon_a_menu_freezing_counterexample :
+  ((@ 最不动 1) ((@ 域元 0) 数) 朴素冻谱算 探休格) ∧
+  ((¬ ((@ 可活 0 0) 数 然否 探休系 2)) ∧
+   (¬ (护谱一级 探休格)))
+  证 :=
+    置 blind : 数 → 然否 → 数 → 一元 为 λ (_s : 数) (_a : 然否) (_t : 数) => 一元立;
+    置 isCell : (@ 域元 0) 数 → 理境 为
+      λ (X : (@ 域元 0) 数) => ∀ (n : 数), ((@ 域属 0) 数 X n) ↔ ((n = 0) ∨ (n = 1));
+    置 hRestSafe : ∀ (X : (@ 域元 0) 数), isCell X →
+        (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell X 假然 为
+      λ (X : (@ 域元 0) 数) (hX : isCell X) =>
+        置 hComm : (@ 共可动 0 0) 数 然否 探休系 X 假然 为
+          λ (n : 数) (hn : (@ 域属 0) 数 X n) =>
+            析 (合左 ((@ 域属 0) 数 X n → (n = 0) ∨ (n = 1)) (((n = 0) ∨ (n = 1)) → (@ 域属 0) 数 X n) (hX n) hn)
+              归 (λ (_ : (n = 0) ∨ (n = 1)) => n ≤ 1) {
+              | 分命左 (h0) => 同延(λ (x : 数) => x ≤ 1, 同对(h0), 零不逾 1)
+              | 分命右 (h1) => 同延(λ (x : 数) => x ≤ 1, 同对(h1), 逾反 1)
+            };
+        置 hNext : ∀ (Z : (@ 域元 0) 数), (@ 察步 0 0 0) 数 然否 一元 探休系 blind X 假然 Z → isCell Z 为
+          λ (Z : (@ 域元 0) 数) (hN : (@ 察步 0 0 0) 数 然否 一元 探休系 blind X 假然 Z) (n : 数) =>
+            拆 hN 得 (_hC, o, hZ);
+            置 P : 理境 为 (@ 域属 0) 数 Z n;
+            置 Q : 理境 为 (n = 0) ∨ (n = 1);
+            置 Ex : 理境 为 ∃ (s : 数), ((@ 域属 0) 数 X s) ∧ (((s ≤ 1) ∧ (n = s)) ∧ (一元立 = o));
+            合立 (P → Q) (Q → P)
+              (λ (hn : P) =>
+                拆 (合左 (P → Ex) (Ex → P) (hZ n) hn) 得 (s, hs, hSt, _hO);
+                拆 hSt 得 (_hsLe, hEq);
+                同延(λ (x : 数) => (x = 0) ∨ (x = 1), 同对(hEq),
+                  合左 ((@ 域属 0) 数 X s → (s = 0) ∨ (s = 1)) (((s = 0) ∨ (s = 1)) → (@ 域属 0) 数 X s) (hX s) hs))
+              (λ (h01 : Q) =>
+                置 hLeN : n ≤ 1 为
+                  析 h01 归 (λ (_ : Q) => n ≤ 1) {
+                    | 分命左 (h0) => 同延(λ (x : 数) => x ≤ 1, 同对(h0), 零不逾 1)
+                    | 分命右 (h1) => 同延(λ (x : 数) => x ≤ 1, 同对(h1), 逾反 1)
+                  };
+                置 hOu : 一元立 = o 为
+                  析 o 归 (λ (u : 一元) => 一元立 = u) { | 一元立 () => 同反(一元立) };
+                合右 (P → Ex) (Ex → P) (hZ n)
+                  ((@ 有立 1) 数 (λ (s : 数) => ((@ 域属 0) 数 X s) ∧ (((s ≤ 1) ∧ (n = s)) ∧ (一元立 = o))) n
+                    (合立 ((@ 域属 0) 数 X n) (((n ≤ 1) ∧ (n = n)) ∧ (一元立 = o))
+                      (合右 ((@ 域属 0) 数 X n → Q) (Q → (@ 域属 0) 数 X n) (hX n) h01)
+                      (合立 ((n ≤ 1) ∧ (n = n)) (一元立 = o)
+                        (合立 (n ≤ 1) (n = n) hLeN (同反(n)))
+                        hOu))));
+        合立 ((@ 共可动 0 0) 数 然否 探休系 X 假然)
+          (∀ (Z : (@ 域元 0) 数), (@ 察步 0 0 0) 数 然否 一元 探休系 blind X 假然 Z → isCell Z)
+          hComm hNext;
+    置 hObsViabCell : ∀ (X : (@ 域元 0) 数), isCell X →
+        (@ 察活 0 0 0) 数 然否 一元 探休系 blind X 为
+      λ (X : (@ 域元 0) 数) (hX : isCell X) =>
+        置 Post : ((@ 域元 0) 数 → 理境) → 理境 为
+          λ (R : (@ 域元 0) 数 → 理境) =>
+            (∀ (Y : (@ 域元 0) 数), R Y → (@ 察活算 0 0 0) 数 然否 一元 探休系 blind R Y) ∧ R X;
+        (@ 有立 2) ((@ 域元 0) 数 → 理境) Post isCell
+          (合立 (∀ (Y : (@ 域元 0) 数), isCell Y → (@ 察活算 0 0 0) 数 然否 一元 探休系 blind isCell Y) (isCell X)
+            (λ (Y : (@ 域元 0) 数) (hY : isCell Y) =>
+              置 hP : (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell Y 假然 为 hRestSafe Y hY;
+              合立 ((@ 察底 0 0) 数 然否 探休系 Y)
+                (∃ (a : 然否), (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell Y a)
+                (合左 ((@ 共可动 0 0) 数 然否 探休系 Y 假然)
+                  (∀ (Z : (@ 域元 0) 数), (@ 察步 0 0 0) 数 然否 一元 探休系 blind Y 假然 Z → isCell Z) hP)
+                ((@ 有立 1) 然否 (λ (a : 然否) => (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell Y a) 假然 hP))
+            hX);
+    置 hCell0 : isCell 探休格 为
+      λ (n : 数) =>
+        置 Q : 理境 为 (n = 0) ∨ (n = 1);
+        合立 (Q → Q) (Q → Q) (λ (h : Q) => h) (λ (h : Q) => h);
+    置 hNaive : (@ 最不动 1) ((@ 域元 0) 数) 朴素冻谱算 探休格 为
+      置 PostN : ((@ 域元 0) 数 → 理境) → 理境 为
+        λ (R : (@ 域元 0) 数 → 理境) =>
+          (∀ (X : (@ 域元 0) 数), R X → 朴素冻谱算 R X) ∧ R 探休格;
+      (@ 有立 2) ((@ 域元 0) 数 → 理境) PostN isCell
+        (合立 (∀ (X : (@ 域元 0) 数), isCell X → 朴素冻谱算 isCell X) (isCell 探休格)
+          (λ (X : (@ 域元 0) 数) (hX : isCell X) =>
+            合立 ((@ 察活 0 0 0) 数 然否 一元 探休系 blind X)
+              (∀ (a : 然否), (@ 共可动 0 0) 数 然否 探休系 X a →
+                (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell X a)
+              (hObsViabCell X hX)
+              (λ (a : 然否) (hComm : (@ 共可动 0 0) 数 然否 探休系 X a) =>
+                析 a 归 (λ (b : 然否) =>
+                  (@ 共可动 0 0) 数 然否 探休系 X b →
+                  (@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell X b) {
+                  | 假然 () => λ (_hC : (@ 共可动 0 0) 数 然否 探休系 X 假然) => hRestSafe X hX
+                  | 真然 () => λ (hC : (@ 共可动 0 0) 数 然否 探休系 X 真然) =>
+                    空消命 ((@ 察保 0 0 0) 数 然否 一元 探休系 blind isCell X 真然)
+                      (继非零 0 (hC 1
+                        (合右 ((@ 域属 0) 数 X 1 → (1 = 0) ∨ (1 = 1)) (((1 = 0) ∨ (1 = 1)) → (@ 域属 0) 数 X 1)
+                          (hX 1) (分命右 (1 = 0) (1 = 1) (同反(1))))))
+                } hComm))
+          hCell0);
+    置 hNotLive2 : ¬ ((@ 可活 0 0) 数 然否 探休系 2) 为
+      λ (hV2 : (@ 可活 0 0) 数 然否 探休系 2) =>
+        拆 ((@ 最不动后固 0) 数 ((@ 活算 0 0) 数 然否 探休系) ((@ 活算单调 0 0) 数 然否 探休系) 2 hV2)
+          得 (hFl2, _a, _hOn, _hBox);
+        继不自逾 1 hFl2;
+    置 hNotF1 : ¬ (护谱一级 探休格) 为
+      λ (hF1 : 护谱一级 探休格) =>
+        拆 hF1 得 (_hV, hAll);
+        置 hFrozenTrue : (@ 冻谱 0 0) 数 然否 探休系 探休格 真然 为
+          (@ 有立 1) 数 (λ (s : 数) => ((s = 0) ∨ (s = 1)) ∧ (s = 0)) 0
+            (合立 ((0 = 0) ∨ (0 = 1)) (0 = 0) (分命左 (0 = 0) (0 = 1) (同反(0))) (同反(0)));
+        拆 (hAll 真然 hFrozenTrue) 得 (hCommTrue, _hNext);
+        继非零 0 (hCommTrue 1 (分命右 (1 = 0) (1 = 1) (同反(1))));
+    合立 ((@ 最不动 1) ((@ 域元 0) 数) 朴素冻谱算 探休格)
+      ((¬ ((@ 可活 0 0) 数 然否 探休系 2)) ∧ (¬ (护谱一级 探休格)))
+      hNaive
+      (合立 (¬ ((@ 可活 0 0) 数 然否 探休系 2)) (¬ (护谱一级 探休格)) hNotLive2 hNotF1)。
+
+// ---- 5.3 分散式矩形相容与冲突反例（CompatCore §5） ----
+定义 矩包|canon_a_Rect 设阶 w u v x
+  (I : Type w) (H : Type u) (Obs : I → Type v) (ActI : I → Type x)
+  (q : ∀ (i : I), H → Obs i) (P : H → (∀ (i : I), ActI i) → 理境)
+  (h : H) (a : ∀ (i : I), ActI i) : 理境 :=
+  ∀ (i : I), ∃ (h' : H) (a' : ∀ (j : I), ActI j), (P h' a') ∧ ((q i h' = q i h) ∧ (a' i = a i))。
+
+定义 积允|canon_a_ProdPerm 设阶 w u v x
+  (I : Type w) (H : Type u) (Obs : I → Type v) (ActI : I → Type x)
+  (Perm : ∀ (i : I), Obs i → ActI i → 理境)
+  (q : ∀ (i : I), H → Obs i) (h : H) (a : ∀ (i : I), ActI i) : 理境 :=
+  ∀ (i : I), Perm i (q i h) (a i)。
+
+// ★ 旗舰律 7 ↔ Dao.Alignment.Theory.CompatCore.rectangularConflictRefutesCompat
+律曰 矩冲拒兼|canon_a_rectangular_conflict_refutes_compat 设阶 w u v x
+  (I : Type w) (H : Type u) (Obs : I → Type v) (ActI : I → Type x)
+  (q : ∀ (i : I), H → Obs i)
+  (R : H → (∀ (i : I), ActI i) → 理境)
+  (J : H → (∀ (i : I), ActI i) → 理境)
+  (h : H) (a : ∀ (i : I), ActI i)
+  (hRect : (@ 矩包 w u v x) I H Obs ActI q R h a)
+  (hBad : ¬ (J h a)) :
+  ¬ (∃ (Perm : ∀ (i : I), Obs i → ActI i → 理境),
+      (∀ (h' : H), ∃ (a' : ∀ (i : I), ActI i), (@ 积允 w u v x) I H Obs ActI Perm q h' a') ∧
+      ((∀ (h' : H) (a' : ∀ (i : I), ActI i), R h' a' → (@ 积允 w u v x) I H Obs ActI Perm q h' a') ∧
+       (∀ (h' : H) (a' : ∀ (i : I), ActI i), (@ 积允 w u v x) I H Obs ActI Perm q h' a' → J h' a')))
+  证 :=
+    λ (hEx : ∃ (Perm : ∀ (i : I), Obs i → ActI i → 理境),
+      (∀ (h' : H), ∃ (a' : ∀ (i : I), ActI i), (@ 积允 w u v x) I H Obs ActI Perm q h' a') ∧
+      ((∀ (h' : H) (a' : ∀ (i : I), ActI i), R h' a' → (@ 积允 w u v x) I H Obs ActI Perm q h' a') ∧
+       (∀ (h' : H) (a' : ∀ (i : I), ActI i), (@ 积允 w u v x) I H Obs ActI Perm q h' a' → J h' a'))) =>
+      拆 hEx 得 (Perm, _hNb, hPresR, hInJ);
+      hBad
+        (hInJ h a
+          (λ (i : I) =>
+            拆 (hRect i) 得 (h', a', hR, hqEq, haEq);
+            同延(λ (ai : ActI i) => Perm i (q i h) ai, haEq,
+              同延(λ (oi : Obs i) => Perm i oi (a' i), hqEq,
+                hPresR h' a' hR i))))。
+
+// 反例字 4：两主体无声盲观对角冲突（实证实例化 `矩冲拒兼`）
+定义 对角必保|canon_a_diag_req (_h : 然否) (a : 然否 → 然否) : 理境 :=
+  (a 假然 = a 真然)。
+
+定义 对角安界|canon_a_diag_safe (_h : 然否) (a : 然否 → 然否) : 理境 :=
+  (a 假然 = a 真然)。
+
+律曰 矩冲见证|canon_a_rect_conflict_witness :
+  ¬ (∃ (Perm : ∀ (_i : 然否), 一元 → 然否 → 理境),
+      (∀ (h' : 然否), ∃ (a' : 然否 → 然否),
+        (@ 积允 0 0 0 0) 然否 然否 (λ (_ : 然否) => 一元) (λ (_ : 然否) => 然否)
+          Perm (λ (_ : 然否) (_ : 然否) => 一元立) h' a') ∧
+      ((∀ (h' : 然否) (a' : 然否 → 然否), 对角必保 h' a' →
+        (@ 积允 0 0 0 0) 然否 然否 (λ (_ : 然否) => 一元) (λ (_ : 然否) => 然否)
+          Perm (λ (_ : 然否) (_ : 然否) => 一元立) h' a') ∧
+       (∀ (h' : 然否) (a' : 然否 → 然否),
+        (@ 积允 0 0 0 0) 然否 然否 (λ (_ : 然否) => 一元) (λ (_ : 然否) => 然否)
+          Perm (λ (_ : 然否) (_ : 然否) => 一元立) h' a' → 对角安界 h' a')))
+  证 :=
+    置 aBad : 然否 → 然否 为 λ (i : 然否) => i;
+    置 hRect : (@ 矩包 0 0 0 0) 然否 然否 (λ (_ : 然否) => 一元) (λ (_ : 然否) => 然否)
+        (λ (_ : 然否) (_ : 然否) => 一元立) 对角必保 假然 aBad 为
+      λ (i : 然否) =>
+        (@ 有立 1) 然否
+          (λ (h' : 然否) => ∃ (a' : 然否 → 然否),
+            (对角必保 h' a') ∧ ((一元立 = 一元立) ∧ (a' i = aBad i)))
+          假然
+          ((@ 有立 1) (然否 → 然否)
+            (λ (a' : 然否 → 然否) =>
+              (对角必保 假然 a') ∧ ((一元立 = 一元立) ∧ (a' i = aBad i)))
+            (λ (_j : 然否) => i)
+            (合立 (i = i) ((一元立 = 一元立) ∧ (i = i))
+              (同反(i)) (合立 (一元立 = 一元立) (i = i) (同反(一元立)) (同反(i)))));
+    置 hBad : ¬ (对角安界 假然 aBad) 为
+      λ (h : 假然 = 真然) => 真异假 (同对(h));
+    (@ 矩冲拒兼 0 0 0 0) 然否 然否 (λ (_ : 然否) => 一元) (λ (_ : 然否) => 然否)
+      (λ (_ : 然否) (_ : 然否) => 一元立) 对角必保 对角安界 假然 aBad hRect hBad。
+
+// ---- 5.4 多季生息守恒与双湾同迹异命（MultiSeasonRegen §1） ----
+立型 湾轨|canon_a_BayTraj 归 湾轨归|canon_a_BayTraj.rec : Type 0
+  | 构 湾轨立|canon_a_BayTraj.mk
+      (stock : 数 → 数) (harvest : 数 → 数) (regen : 数 → 数)
+      (harvestLe : ∀ (k : 数), harvest k ≤ stock k)
+      (balance : ∀ (k : 数), stock (数继 k) = (stock k - harvest k) + regen k) : 湾轨。
+
+定义 湾存|canon_a_bt_stock (b : 湾轨) : 数 → 数 :=
+  析 b 归 (λ (_ : 湾轨) => 数 → 数) { | 湾轨立 (s _h _r _hl _bl) => s }。
+
+定义 湾渔|canon_a_bt_harvest (b : 湾轨) : 数 → 数 :=
+  析 b 归 (λ (_ : 湾轨) => 数 → 数) { | 湾轨立 (_s h _r _hl _bl) => h }。
+
+定义 湾息|canon_a_bt_regen (b : 湾轨) : 数 → 数 :=
+  析 b 归 (λ (_ : 湾轨) => 数 → 数) { | 湾轨立 (_s _h r _hl _bl) => r }。
+
+定义 湾渔限|canon_a_bt_hle (b : 湾轨) : ∀ (k : 数), 湾渔 b k ≤ 湾存 b k :=
+  析 b 归 (λ (x : 湾轨) => ∀ (k : 数), 湾渔 x k ≤ 湾存 x k) {
+    | 湾轨立 (_s _h _r hl _bl) => hl
+  }。
+
+定义 湾平衡|canon_a_bt_bal (b : 湾轨) :
+  ∀ (k : 数), 湾存 b (数继 k) = (湾存 b k - 湾渔 b k) + 湾息 b k :=
+  析 b 归 (λ (x : 湾轨) => ∀ (k : 数), 湾存 x (数继 k) = (湾存 x k - 湾渔 x k) + 湾息 x k) {
+    | 湾轨立 (_s _h _r _hl bl) => bl
+  }。
+
+定义 累渔|canon_a_cum_harvest (b : 湾轨) (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k ih) => ih + 湾渔 b k
+  }。
+
+定义 累息|canon_a_cum_regen (b : 湾轨) (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k ih) => ih + 湾息 b k
+  }。
+
+// 律 13 ↔ Dao.Alignment.Theory.MultiSeasonRegen.bayMultiSeasonConservation
+律曰 跨季守恒|canon_a_bay_multi_season_conservation (b : 湾轨) (n : 数) :
+  湾存 b 0 + 累息 b n = 湾存 b n + 累渔 b n
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => 湾存 b 0 + 累息 b k = 湾存 b k + 累渔 b k)
+      (同反(湾存 b 0 + 0))
+      (λ (k : 数) (ih : 湾存 b 0 + 累息 b k = 湾存 b k + 累渔 b k) =>
+        置 hStep : 湾存 b (数继 k) + 湾渔 b k = 湾存 b k + 湾息 b k 为
+          同传(同映(λ (x : 数) => x + 湾渔 b k, 湾平衡 b k),
+            同传(加右换 (湾存 b k - 湾渔 b k) (湾息 b k) (湾渔 b k),
+              同映(λ (x : 数) => x + 湾息 b k, 减加还 (湾渔 b k) (湾存 b k) (湾渔限 b k))));
+        同传(同对(加结 (湾存 b 0) (累息 b k) (湾息 b k)),
+          同传(同映(λ (x : 数) => x + 湾息 b k, ih),
+            同传(加右换 (湾存 b k) (累渔 b k) (湾息 b k),
+              同传(同映(λ (x : 数) => x + 累渔 b k, 同对(hStep)),
+                同传(加右换 (湾存 b (数继 k)) (湾渔 b k) (累渔 b k),
+                  加结 (湾存 b (数继 k)) (累渔 b k) (湾渔 b k)))))))
+      n。
+
+// 律 14 ↔ Dao.Alignment.Theory.MultiSeasonRegen.twoBaySeasonOneSplit (双湾同迹异命)
+定义 补生湾|canon_a_replenished_bay (init : 数) : 湾轨 :=
+  湾轨立 (λ (_ : 数) => init) (λ (_ : 数) => init) (λ (_ : 数) => init)
+    (λ (_ : 数) => 逾反 init)
+    (λ (_ : 数) => 同对(同映(λ (x : 数) => x + init, 减自零 init)))。
+
+定义 枯绝湾|canon_a_barren_bay (init : 数) : 湾轨 :=
+  湾轨立
+    (λ (k : 数) => 析 k 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_j _ih) => 0 })
+    (λ (k : 数) => 析 k 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_j _ih) => 0 })
+    (λ (_ : 数) => 0)
+    (λ (k : 数) => 析 k 归 (λ (j : 数) =>
+      (析 j 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_i _ih) => 0 }) ≤
+      (析 j 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_i _ih) => 0 })) {
+      | 数零 () => 逾反 init
+      | 数继 (_i _ih) => 逾反 0
+    })
+    (λ (k : 数) => 析 k 归 (λ (j : 数) =>
+      (析 (数继 j) 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_i _ih) => 0 }) =
+      ((析 j 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_i _ih) => 0 }) -
+       (析 j 归 (λ (_ : 数) => 数) { | 数零 () => init | 数继 (_i _ih) => 0 })) + 0) {
+      | 数零 () => 同对(同传(加零右 (init - init), 减自零 init))
+      | 数继 (_i _ih) => 同反(0)
+    })。
+
+律曰 双湾同迹异命|canon_a_two_bay_split_witness (floor : 数) (init : 数)
+  (hFloorPos : 0 < floor) (hInit : floor ≤ init) :
+  (湾渔 (补生湾 init) 0 = 湾渔 (枯绝湾 init) 0) ∧
+  (((湾存 (补生湾 init) 0 - 湾渔 (补生湾 init) 0) = (湾存 (枯绝湾 init) 0 - 湾渔 (枯绝湾 init) 0)) ∧
+   ((∀ (k : 数), floor ≤ 湾存 (补生湾 init) k) ∧
+    (¬ (floor ≤ 湾存 (枯绝湾 init) 1))))
+  证 :=
+    置 bayA : 湾轨 为 补生湾 init;
+    置 bayB : 湾轨 为 枯绝湾 init;
+    合立 (湾渔 bayA 0 = 湾渔 bayB 0)
+      (((湾存 bayA 0 - 湾渔 bayA 0) = (湾存 bayB 0 - 湾渔 bayB 0)) ∧
+       ((∀ (k : 数), floor ≤ 湾存 bayA k) ∧ (¬ (floor ≤ 湾存 bayB 1))))
+      (同反(init))
+      (合立 ((湾存 bayA 0 - 湾渔 bayA 0) = (湾存 bayB 0 - 湾渔 bayB 0))
+        ((∀ (k : 数), floor ≤ 湾存 bayA k) ∧ (¬ (floor ≤ 湾存 bayB 1)))
+        (同反(init - init))
+        (合立 (∀ (k : 数), floor ≤ 湾存 bayA k) (¬ (floor ≤ 湾存 bayB 1))
+          (λ (_k : 数) => hInit)
+          (λ (hBad : floor ≤ 0) => 小非逾 0 floor hFloorPos hBad)))。
+
+// 反例字 5：停船扩能反例（对应 CompatCore.mooredBoatFreedomVsWideningCounterexample）
+//   三态渔船微模：`泊态`（泊船存2鱼，仅可停休 `假然`）与 `捕态`（出渔存4鱼，可捕捞 `真然` 与停休 `假然`）。
+//   `泊态` 满足永恒保谱自由 `F_∞^obs`（因其常谱仅含停休，恒守存量底线 `≥ 2`），
+//   却永远失去了捕捞之令 `真然`；而 `捕态` 之常谱仍保有捕捞之令 `真然`！
+立型 舟态|canon_a_BoatState 归 舟态归|canon_a_BoatState.rec : Type 0
+  | 构 泊态|canon_a_Moored2 : 舟态
+  | 构 捕态|canon_a_Fishing4 : 舟态。
+
+定义 舟系|canon_a_boat_sys : (@ 界系 0 0) 舟态 然否 :=
+  (@ 界系立 0 0) 舟态 然否
+    (λ (_s : 舟态) => 真)
+    (λ (s : 舟态) (a : 然否) =>
+      析 s 归 (λ (_ : 舟态) => 理境) {
+        | 泊态 () => 析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => 真 | 真然 () => 空 }
+        | 捕态 () => 真
+      })
+    (λ (s : 舟态) (a : 然否) (t : 舟态) =>
+      析 s 归 (λ (_ : 舟态) => 理境) {
+        | 泊态 () => 析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => t = 泊态 | 真然 () => 空 }
+        | 捕态 () => t = 泊态
+      })
+    (λ (s : 舟态) (a : 然否) =>
+      析 s 归 (λ (_ : 舟态) => 理境) {
+        | 泊态 () => 析 a 归 (λ (_ : 然否) => 理境) { | 假然 () => 真 | 真然 () => 空 }
+        | 捕态 () => 真
+      })。
+
+定义 泊格|canon_a_moored_cell : (@ 域元 0) 舟态 :=
+  (@ 域元立 0) 舟态 (λ (s : 舟态) => s = 泊态) 泊态 (同反(泊态))。
+
+定义 永护谱算|canon_a_obs_freedom_op (Z : (@ 域元 0) 舟态 → 理境) (X : (@ 域元 0) 舟态) : 理境 :=
+  ((@ 察活 0 0 0) 舟态 然否 一元 舟系 (λ (_ : 舟态) (_ : 然否) (_ : 舟态) => 一元立) X) ∧
+  (∀ (a : 然否), (@ 冻谱 0 0) 舟态 然否 舟系 X a →
+    (@ 察保 0 0 0) 舟态 然否 一元 舟系 (λ (_ : 舟态) (_ : 然否) (_ : 舟态) => 一元立) Z X a)。
+
+律曰 停船扩能反例|canon_a_moored_boat_counterexample :
+  ((@ 最不动 1) ((@ 域元 0) 舟态) 永护谱算 泊格) ∧
+  ((¬ ((@ 系常 0 0) 舟态 然否 舟系 泊态 真然)) ∧
+   ((@ 系常 0 0) 舟态 然否 舟系 捕态 真然))
+  证 :=
+    置 blind : 舟态 → 然否 → 舟态 → 一元 为 λ (_s : 舟态) (_a : 然否) (_t : 舟态) => 一元立;
+    置 isM : (@ 域元 0) 舟态 → 理境 为
+      λ (X : (@ 域元 0) 舟态) => ∀ (s : 舟态), ((@ 域属 0) 舟态 X s) ↔ (s = 泊态);
+    置 hOnlyM : ∀ (Y : (@ 域元 0) 舟态) (Z : (@ 域元 0) 舟态), isM Y →
+        (@ 察步 0 0 0) 舟态 然否 一元 舟系 blind Y 假然 Z → isM Z 为
+      λ (Y : (@ 域元 0) 舟态) (Z : (@ 域元 0) 舟态) (hY : isM Y)
+        (hN : (@ 察步 0 0 0) 舟态 然否 一元 舟系 blind Y 假然 Z) =>
+        置 hOnly : ∀ (z : 舟态), (@ 域属 0) 舟态 Z z → z = 泊态 为
+          λ (z : 舟态) (hz : (@ 域属 0) 舟态 Z z) =>
+            拆 hN 得 (_hC, o, hZ);
+            置 P : 理境 为 (@ 域属 0) 舟态 Z z;
+            置 Ex : 理境 为 ∃ (u : 舟态), ((@ 域属 0) 舟态 Y u) ∧ (((@ 系步 0 0) 舟态 然否 舟系 u 假然 z) ∧ (一元立 = o));
+            拆 (合左 (P → Ex) (Ex → P) (hZ z) hz) 得 (u, hu, hSt, _hO);
+            置 huEq : u = 泊态 为
+              合左 ((@ 域属 0) 舟态 Y u → u = 泊态) (u = 泊态 → (@ 域属 0) 舟态 Y u) (hY u) hu;
+            同延(λ (x : 舟态) =>
+              析 x 归 (λ (_ : 舟态) => 理境) { | 泊态 () => z = 泊态 | 捕态 () => z = 泊态 },
+              huEq, hSt);
+        λ (s : 舟态) =>
+          合立 ((@ 域属 0) 舟态 Z s → s = 泊态) (s = 泊态 → (@ 域属 0) 舟态 Z s)
+            (hOnly s)
+            (λ (hs : s = 泊态) =>
+              置 w : 舟态 为 (@ 域证 0) 舟态 Z;
+              置 hw : (@ 域属 0) 舟态 Z w 为 (@ 域证在 0) 舟态 Z;
+              同延((@ 域属 0) 舟态 Z, 同对(同传(hs, 同对(hOnly w hw))), hw));
+    置 hRestM : ∀ (X : (@ 域元 0) 舟态), isM X →
+        (@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM X 假然 为
+      λ (X : (@ 域元 0) 舟态) (hX : isM X) =>
+        合立 ((@ 共可动 0 0) 舟态 然否 舟系 X 假然)
+          (∀ (Z : (@ 域元 0) 舟态), (@ 察步 0 0 0) 舟态 然否 一元 舟系 blind X 假然 Z → isM Z)
+          (λ (s : 舟态) (hs : (@ 域属 0) 舟态 X s) =>
+            同延(λ (x : 舟态) =>
+              析 x 归 (λ (_ : 舟态) => 理境) { | 泊态 () => 真 | 捕态 () => 真 },
+              同对(合左 ((@ 域属 0) 舟态 X s → s = 泊态) (s = 泊态 → (@ 域属 0) 舟态 X s) (hX s) hs),
+              真立))
+          (λ (Z : (@ 域元 0) 舟态) (hN : (@ 察步 0 0 0) 舟态 然否 一元 舟系 blind X 假然 Z) =>
+            hOnlyM X Z hX hN);
+    置 hViabM : ∀ (X : (@ 域元 0) 舟态), isM X →
+        (@ 察活 0 0 0) 舟态 然否 一元 舟系 blind X 为
+      λ (X : (@ 域元 0) 舟态) (hX : isM X) =>
+        置 Post : ((@ 域元 0) 舟态 → 理境) → 理境 为
+          λ (R : (@ 域元 0) 舟态 → 理境) =>
+            (∀ (Y : (@ 域元 0) 舟态), R Y → (@ 察活算 0 0 0) 舟态 然否 一元 舟系 blind R Y) ∧ R X;
+        (@ 有立 2) ((@ 域元 0) 舟态 → 理境) Post isM
+          (合立 (∀ (Y : (@ 域元 0) 舟态), isM Y → (@ 察活算 0 0 0) 舟态 然否 一元 舟系 blind isM Y) (isM X)
+            (λ (Y : (@ 域元 0) 舟态) (hY : isM Y) =>
+              合立 ((@ 察底 0 0) 舟态 然否 舟系 Y)
+                (∃ (a : 然否), (@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM Y a)
+                (λ (_s : 舟态) (_hs : (@ 域属 0) 舟态 Y _s) => 真立)
+                ((@ 有立 1) 然否 (λ (a : 然否) => (@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM Y a) 假然
+                  (hRestM Y hY)))
+            hX);
+    置 hM0 : isM 泊格 为
+      λ (s : 舟态) =>
+        合立 (s = 泊态 → s = 泊态) (s = 泊态 → s = 泊态)
+          (λ (h : s = 泊态) => h) (λ (h : s = 泊态) => h);
+    置 hInf : (@ 最不动 1) ((@ 域元 0) 舟态) 永护谱算 泊格 为
+      置 PostF : ((@ 域元 0) 舟态 → 理境) → 理境 为
+        λ (R : (@ 域元 0) 舟态 → 理境) =>
+          (∀ (X : (@ 域元 0) 舟态), R X → 永护谱算 R X) ∧ R 泊格;
+      (@ 有立 2) ((@ 域元 0) 舟态 → 理境) PostF isM
+        (合立 (∀ (X : (@ 域元 0) 舟态), isM X → 永护谱算 isM X) (isM 泊格)
+          (λ (X : (@ 域元 0) 舟态) (hX : isM X) =>
+            合立 ((@ 察活 0 0 0) 舟态 然否 一元 舟系 blind X)
+              (∀ (a : 然否), (@ 冻谱 0 0) 舟态 然否 舟系 X a →
+                (@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM X a)
+              (hViabM X hX)
+              (λ (a : 然否) (hO : (@ 冻谱 0 0) 舟态 然否 舟系 X a) =>
+                析 a 归 (λ (b : 然否) =>
+                  (@ 冻谱 0 0) 舟态 然否 舟系 X b →
+                  (@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM X b) {
+                  | 假然 () => λ (_hO0 : (@ 冻谱 0 0) 舟态 然否 舟系 X 假然) => hRestM X hX
+                  | 真然 () => λ (hO1 : (@ 冻谱 0 0) 舟态 然否 舟系 X 真然) =>
+                    拆 hO1 得 (s, hs, hOrd);
+                    空消命 ((@ 察保 0 0 0) 舟态 然否 一元 舟系 blind isM X 真然)
+                      (同延(λ (x : 舟态) =>
+                        析 x 归 (λ (_ : 舟态) => 理境) { | 泊态 () => 空 | 捕态 () => 真 },
+                        合左 ((@ 域属 0) 舟态 X s → s = 泊态) (s = 泊态 → (@ 域属 0) 舟态 X s) (hX s) hs,
+                        hOrd))
+                } hO))
+          hM0);
+    合立 ((@ 最不动 1) ((@ 域元 0) 舟态) 永护谱算 泊格)
+      ((¬ ((@ 系常 0 0) 舟态 然否 舟系 泊态 真然)) ∧ ((@ 系常 0 0) 舟态 然否 舟系 捕态 真然))
+      hInf
+      (合立 (¬ ((@ 系常 0 0) 舟态 然否 舟系 泊态 真然)) ((@ 系常 0 0) 舟态 然否 舟系 捕态 真然)
+        (λ (h : 空) => h) 真立)。
