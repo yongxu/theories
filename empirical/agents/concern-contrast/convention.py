@@ -40,6 +40,25 @@ def step(state, rule, final, *, freeze_sender=False, freeze_payer=False):
     return State(sender, payer)
 
 
+def split_collision(sender, rule):
+    """Sender alone: two receipts for the same mark need not mean it was useful."""
+    if sender == (Choice(0, True),) * 2:
+        return sender[:rule] + (Choice(1, False),) + sender[rule + 1:]
+    return sender
+
+
+def reopen(payer, mark):
+    """Payer alone: on seeing 1, retry 0 only if both contexts had ruled it out."""
+    closed = {(0, 0), (0, 1)}
+    return payer - closed if mark == 1 and closed <= payer else payer
+
+
+def revised_step(state, rule, final):
+    sender = split_collision(state.sender, rule)
+    payer = reopen(state.payer, sender[rule].mark)
+    return step(State(sender, payer), rule, final)
+
+
 CASES = tuple(product((0, 1), repeat=2))
 
 
