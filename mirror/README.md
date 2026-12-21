@@ -111,6 +111,16 @@ PY
 
 An optional action ID such as `copy` requests a recombination. If it fails, the first accepted example, when available, supplies a fallback. This separate revision can only keep or revert each proposed action. Add `--json` for individual objections and rules compiled using the current readings. See [the proof, limits and replay](../docs/design/CONCERN-AND-REVISION.zh.md#choice-examples).
 
+## 一份证据值不值得留到下一次？
+
+[两次决定的有限计算](information.py)用整数和分数给出最优期望收益。先写下现场、早到的消息、晚到的消息的联合分布。只做一次决定用 `static_value`，须提前承诺且承诺不改变报告用 `online_value`。如果保存、取样等动作改变后来还能看到什么，就给 `controlled_value` 每个动作下的联合分布。它们须有相同的现场与早期消息分布。事后按实际动作分组，未必能得到这些干预分布。
+
+[重放](tests/test_information.py)既有预告、三灯和换题的反例，也有同一笔保存费换用途后结论反过来的三词例。概率与收益逐项精确核对，取对数的数值另用近似比较。可在仓库根运行以下命令。
+
+```bash
+python3 -B -m unittest discover -s mirror/tests -p test_information.py
+```
+
 ## 日常 MCP 接入 · Daily MCP Integration
 
 `mirror/mcp_server.py` speaks pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).
