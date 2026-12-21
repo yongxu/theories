@@ -1,0 +1,1522 @@
+{
+  "bridges": [
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.hEqvGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.hGuardGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaG"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaSys"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaActA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaP"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaGuard"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EquivPreservesSafety.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EquivPreservesSafety.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.detProc"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.mkSys"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.traceSnoc"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.iterStepReach"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.stepPreservesViability"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EquivPreservesSafety.eqIff",
+            "wen": "WenCone.equiv_preserves_safety.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EquivPreservesSafety.andIff",
+            "wen": "WenCone.equiv_preserves_safety.DaoliKernelV2Export.And"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.detProc",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.mkSys",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.traceSnoc",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.iterStepReach",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.stepPreservesViability"
+        ],
+        "2_wen_statement": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.hEqvGlue",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.hGuardGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaG",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaS",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaA",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaSys",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaActA",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaP",
+          "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaGuard"
+        ],
+        "5_transports": {
+          "dao_from_wen": null,
+          "wen_from_dao": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "wen_from_dao",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "deterministic one-action Process X Unit from step, CarrierGroupSys from GroupAction; iter_step embedded as Reach",
+        "substitution": [
+          {
+            "dao_binder": "G",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaG",
+            "term": "G"
+          },
+          {
+            "dao_binder": "S",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaS",
+            "term": "X"
+          },
+          {
+            "dao_binder": "A",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaA",
+            "term": "Unit"
+          },
+          {
+            "dao_binder": "sys",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaSys",
+            "term": "mkSys G X mul e inv act hGA"
+          },
+          {
+            "dao_binder": "actA",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaActA",
+            "term": "fun x x_1 => ()"
+          },
+          {
+            "dao_binder": "P",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaP",
+            "term": "detProc X step"
+          },
+          {
+            "dao_binder": "guard",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.TransformInfoBridge.EquivPreservesSafetyBridge.sigmaGuard",
+            "term": "Safe"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/TransformDynamicsBridge.lean",
+        "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
+        "source_sha256": "093072453f4d8dfcb15bb042d9efe63ed042ff460d2792c65d29fb58a408f36c"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": false,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [
+          "#6",
+          "#9",
+          "#10",
+          "#11",
+          "#13"
+        ],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "equiv_preserves_safety",
+      "print_axioms_clean": 6,
+      "source": "wen/bridges/general/TransformInfoBridge.lean",
+      "status": "verified (grade c, instance; direction wen_from_dao)",
+      "wen": {
+        "exported_as": "WenCone.equiv_preserves_safety.DaoliKernelV2Export.equiv_preserves_safety",
+        "file": "wen/examples/general/group_dynamics_bridge.gwen",
+        "name_en": "equiv_preserves_safety",
+        "name_zh": "等变保活",
+        "unit": "DAO-GROUP-DYNAMICS-BRIDGE"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaB"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natMaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natMaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natImaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.natImaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.xingLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.xingLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.xingLevelRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxSuccRight.evalLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ImaxSuccRight.eqIff",
+            "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.ImaxSuccRight.natLeftInv",
+            "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "theorem": "WenBridges.General.ImaxSuccRight.xingLevelLeftInv",
+            "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.XingLevel"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "theorem": "WenBridges.General.ImaxSuccRight.evalLevelToDao",
+            "wen": "WenCone.imax_succ_right.DaoliKernelV2Export.eval_level"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.ImaxSuccRight.natToDao",
+          "WenBridges.General.ImaxSuccRight.natFromDao",
+          "WenBridges.General.ImaxSuccRight.natLeftInv",
+          "WenBridges.General.ImaxSuccRight.natRightInv",
+          "WenBridges.General.ImaxSuccRight.natMaxToDao",
+          "WenBridges.General.ImaxSuccRight.natMaxFromDao",
+          "WenBridges.General.ImaxSuccRight.natImaxToDao",
+          "WenBridges.General.ImaxSuccRight.natImaxFromDao",
+          "WenBridges.General.ImaxSuccRight.xingLevelToDao",
+          "WenBridges.General.ImaxSuccRight.xingLevelFromDao",
+          "WenBridges.General.ImaxSuccRight.xingLevelLeftInv",
+          "WenBridges.General.ImaxSuccRight.xingLevelRightInv",
+          "WenBridges.General.ImaxSuccRight.evalLevelToDao",
+          "WenBridges.General.ImaxSuccRight.evalLevelFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaA",
+          "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaB"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "constructive Nat/XingLevel bijections; Dao LevelEq quantifies over valuations val",
+        "substitution": [
+          {
+            "dao_binder": "a",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaA",
+            "term": "xingLevelToDao a"
+          },
+          {
+            "dao_binder": "b",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.XingLevelBridge.ImaxSuccRightBridge.sigmaB",
+            "term": "xingLevelToDao b"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
+        "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "imax_succ_right",
+      "print_axioms_clean": 20,
+      "source": "wen/bridges/general/XingLevelBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.imax_succ_right.DaoliKernelV2Export.imax_succ_right",
+        "file": "wen/examples/general/xing_dependent_and_noether_laws.gwen",
+        "name_en": "imax_succ_right",
+        "name_zh": "限阶升右律",
+        "unit": "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natMaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natMaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natImaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.natImaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.xingLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.xingLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.xingLevelRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.ImaxZeroRight.evalLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.ImaxZeroRight.eqIff",
+            "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.ImaxZeroRight.natLeftInv",
+            "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "theorem": "WenBridges.General.ImaxZeroRight.xingLevelLeftInv",
+            "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.XingLevel"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "theorem": "WenBridges.General.ImaxZeroRight.evalLevelToDao",
+            "wen": "WenCone.imax_zero_right.DaoliKernelV2Export.eval_level"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.ImaxZeroRight.natToDao",
+          "WenBridges.General.ImaxZeroRight.natFromDao",
+          "WenBridges.General.ImaxZeroRight.natLeftInv",
+          "WenBridges.General.ImaxZeroRight.natRightInv",
+          "WenBridges.General.ImaxZeroRight.natMaxToDao",
+          "WenBridges.General.ImaxZeroRight.natMaxFromDao",
+          "WenBridges.General.ImaxZeroRight.natImaxToDao",
+          "WenBridges.General.ImaxZeroRight.natImaxFromDao",
+          "WenBridges.General.ImaxZeroRight.xingLevelToDao",
+          "WenBridges.General.ImaxZeroRight.xingLevelFromDao",
+          "WenBridges.General.ImaxZeroRight.xingLevelLeftInv",
+          "WenBridges.General.ImaxZeroRight.xingLevelRightInv",
+          "WenBridges.General.ImaxZeroRight.evalLevelToDao",
+          "WenBridges.General.ImaxZeroRight.evalLevelFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.sigmaA"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "constructive Nat/XingLevel bijections; Dao LevelEq quantifies over valuations val",
+        "substitution": [
+          {
+            "dao_binder": "a",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.XingLevelBridge.ImaxZeroRightBridge.sigmaA",
+            "term": "xingLevelToDao a"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
+        "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "imax_zero_right",
+      "print_axioms_clean": 20,
+      "source": "wen/bridges/general/XingLevelBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.imax_zero_right.DaoliKernelV2Export.imax_zero_right",
+        "file": "wen/examples/general/xing_dependent_and_noether_laws.gwen",
+        "name_en": "imax_zero_right",
+        "name_zh": "限阶零右律",
+        "unit": "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaVal"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaSub"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.instLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natMaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natMaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natImaxToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.natImaxFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.xingLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.xingLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.xingLevelRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.evalLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.evalLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.evalLevelCongrDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.evalLevelCongrWen"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.instLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelEval.instLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.InstLevelEval.eqIff",
+            "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.InstLevelEval.natLeftInv",
+            "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "theorem": "WenBridges.General.InstLevelEval.xingLevelLeftInv",
+            "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.XingLevel"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.evalLevel",
+            "theorem": "WenBridges.General.InstLevelEval.evalLevelToDao",
+            "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.eval_level"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.instLevel",
+            "theorem": "WenBridges.General.InstLevelEval.instLevelToDao",
+            "wen": "WenCone.inst_level_eval.DaoliKernelV2Export.inst_level"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.InstLevelEval.natToDao",
+          "WenBridges.General.InstLevelEval.natFromDao",
+          "WenBridges.General.InstLevelEval.natLeftInv",
+          "WenBridges.General.InstLevelEval.natRightInv",
+          "WenBridges.General.InstLevelEval.natMaxToDao",
+          "WenBridges.General.InstLevelEval.natMaxFromDao",
+          "WenBridges.General.InstLevelEval.natImaxToDao",
+          "WenBridges.General.InstLevelEval.natImaxFromDao",
+          "WenBridges.General.InstLevelEval.xingLevelToDao",
+          "WenBridges.General.InstLevelEval.xingLevelFromDao",
+          "WenBridges.General.InstLevelEval.xingLevelLeftInv",
+          "WenBridges.General.InstLevelEval.xingLevelRightInv",
+          "WenBridges.General.InstLevelEval.evalLevelToDao",
+          "WenBridges.General.InstLevelEval.evalLevelFromDao",
+          "WenBridges.General.InstLevelEval.evalLevelCongrDao",
+          "WenBridges.General.InstLevelEval.evalLevelCongrWen",
+          "WenBridges.General.InstLevelEval.instLevelToDao",
+          "WenBridges.General.InstLevelEval.instLevelFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaVal",
+          "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaSub",
+          "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaL"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "constructive Nat/XingLevel bijections (no funext needed via evalLevelCongr)",
+        "substitution": [
+          {
+            "dao_binder": "val",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaVal",
+            "term": "fun n => natToDao (v (natFromDao n))"
+          },
+          {
+            "dao_binder": "sub",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaSub",
+            "term": "fun n => xingLevelToDao (s (natFromDao n))"
+          },
+          {
+            "dao_binder": "l",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.XingLevelBridge.InstLevelEvalBridge.sigmaL",
+            "term": "xingLevelToDao l"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
+        "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "inst_level_eval",
+      "print_axioms_clean": 20,
+      "source": "wen/bridges/general/XingLevelBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.inst_level_eval.DaoliKernelV2Export.inst_level_eval",
+        "file": "wen/examples/general/xing_dependent_and_noether_laws.gwen",
+        "name_en": "inst_level_eval",
+        "name_zh": "阶代换保值律",
+        "unit": "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.sigmaL"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.instLevelIdToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.xingLevelToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.xingLevelFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.xingLevelLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.xingLevelRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.instLevelIdToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.InstLevelId.instLevelIdFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.InstLevelId.eqIff",
+            "wen": "WenCone.inst_level_id.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.InstLevelId.natLeftInv",
+            "wen": "WenCone.inst_level_id.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.XingLevel",
+            "theorem": "WenBridges.General.InstLevelId.xingLevelLeftInv",
+            "wen": "WenCone.inst_level_id.DaoliKernelV2Export.XingLevel"
+          },
+          {
+            "lean_or_dao": "Dao.Core.WenSemantics.XingDependentMeta.instLevel",
+            "theorem": "WenBridges.General.InstLevelId.instLevelIdToDao",
+            "wen": "WenCone.inst_level_id.DaoliKernelV2Export.inst_level"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.InstLevelId.natToDao",
+          "WenBridges.General.InstLevelId.natFromDao",
+          "WenBridges.General.InstLevelId.natLeftInv",
+          "WenBridges.General.InstLevelId.natRightInv",
+          "WenBridges.General.InstLevelId.xingLevelToDao",
+          "WenBridges.General.InstLevelId.xingLevelFromDao",
+          "WenBridges.General.InstLevelId.xingLevelLeftInv",
+          "WenBridges.General.InstLevelId.xingLevelRightInv",
+          "WenBridges.General.InstLevelId.instLevelIdToDao",
+          "WenBridges.General.InstLevelId.instLevelIdFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.XingLevelBridge.InstLevelIdBridge.sigmaL"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "constructive Nat/XingLevel bijections",
+        "substitution": [
+          {
+            "dao_binder": "l",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.XingLevelBridge.InstLevelIdBridge.sigmaL",
+            "term": "xingLevelToDao l"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
+        "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
+        "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "inst_level_id",
+      "print_axioms_clean": 20,
+      "source": "wen/bridges/general/XingLevelBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.inst_level_id.DaoliKernelV2Export.inst_level_id",
+        "file": "wen/examples/general/xing_dependent_and_noether_laws.gwen",
+        "name_en": "inst_level_id",
+        "name_zh": "阶代换恒等律",
+        "unit": "DAO-XING-DEPENDENT-AND-NOETHER-LAWS"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaM"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaMA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitRefl.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitRefl.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitRefl.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.mkMonoidAction"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.unpackMonoidAction"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.MonoidOrbitRefl.eqIff",
+            "wen": "WenCone.monoid_orbit_refl.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.MonoidOrbitRefl.andIff",
+            "wen": "WenCone.monoid_orbit_refl.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.MonoidOrbitRefl.existsIff",
+            "wen": "WenCone.monoid_orbit_refl.DaoliKernelV2Export.Exists"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.mkMonoidAction",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.unpackMonoidAction"
+        ],
+        "2_wen_statement": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaM",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaS",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaMA",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaX"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "unpacked Wen MonoidAction hypothesis packaged into Dao MonoidAction structure (bidirectional)",
+        "substitution": [
+          {
+            "dao_binder": "M",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaM",
+            "term": "M"
+          },
+          {
+            "dao_binder": "S",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaS",
+            "term": "X"
+          },
+          {
+            "dao_binder": "ma",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaMA",
+            "term": "mkMonoidAction M X mul e act hMA"
+          },
+          {
+            "dao_binder": "s",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitReflBridge.sigmaX",
+            "term": "x"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/UnifiedDynamicsBus.lean",
+        "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
+        "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "monoid_orbit_refl",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/OpenCarrierMonoidBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.monoid_orbit_refl.DaoliKernelV2Export.monoid_orbit_refl",
+        "file": "wen/examples/general/open_carrier_and_monoid.gwen",
+        "name_en": "monoid_orbit_refl",
+        "name_zh": "幺轨自反",
+        "unit": "DAO-OPEN-CARRIER-AND-MONOID"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.h1Glue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.h2Glue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaM"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaMA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaZ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitTrans.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitTrans.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.MonoidOrbitTrans.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.mkMonoidAction"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.unpackMonoidAction"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.MonoidOrbitTrans.eqIff",
+            "wen": "WenCone.monoid_orbit_trans.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.MonoidOrbitTrans.andIff",
+            "wen": "WenCone.monoid_orbit_trans.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.MonoidOrbitTrans.existsIff",
+            "wen": "WenCone.monoid_orbit_trans.DaoliKernelV2Export.Exists"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.mkMonoidAction",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.unpackMonoidAction"
+        ],
+        "2_wen_statement": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.h1Glue",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.h2Glue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaM",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaS",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaMA",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaX",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaY",
+          "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaZ"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "unpacked Wen MonoidAction hypothesis packaged into Dao MonoidAction structure (bidirectional)",
+        "substitution": [
+          {
+            "dao_binder": "M",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaM",
+            "term": "M"
+          },
+          {
+            "dao_binder": "S",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaS",
+            "term": "X"
+          },
+          {
+            "dao_binder": "ma",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaMA",
+            "term": "mkMonoidAction M X mul e act hMA"
+          },
+          {
+            "dao_binder": "s",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaX",
+            "term": "x"
+          },
+          {
+            "dao_binder": "t",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaY",
+            "term": "y"
+          },
+          {
+            "dao_binder": "u",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.OpenCarrierMonoidBridge.MonoidOrbitTransBridge.sigmaZ",
+            "term": "z"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/UnifiedDynamicsBus.lean",
+        "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
+        "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
+      },
+      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "monoid_orbit_trans",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/OpenCarrierMonoidBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.monoid_orbit_trans.DaoliKernelV2Export.monoid_orbit_trans",
+        "file": "wen/examples/general/open_carrier_and_monoid.gwen",
+        "name_en": "monoid_orbit_trans",
+        "name_zh": "幺轨传递",
+        "unit": "DAO-OPEN-CARRIER-AND-MONOID"
+      }
+    }
+  ],
+  "dao_sources_sha256": {
+    "formal/Dao/Core/Communication/CrossModelTransfer.lean": "99247c4574811ec0af276f193154a5595bf9072c300b81c777a5e68bfb5bef80",
+    "formal/Dao/Core/Dissipation/Deadlines.lean": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054",
+    "formal/Dao/Core/Dissipation/OrderedScale.lean": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b",
+    "formal/Dao/Core/Kernel/Arithmetic.lean": "d38830406cc31d5d07ae58dbe2adc8feeae22e511ffa6520c13b4d158bef809b",
+    "formal/Dao/Core/Kernel/Boundaries.lean": "3ebcbe85e0ff9b87508f88ab2d66746bb1f7a5712623a1802d90f4bb23033520",
+    "formal/Dao/Core/Kernel/Continuation.lean": "4f7fd06d1538e952465609f833df58feb7d02b598aa6254901b09bb525c367e3",
+    "formal/Dao/Core/Kernel/FiniteLog.lean": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f",
+    "formal/Dao/Core/Kernel/Fixpoint.lean": "a4c617141ced874b1dd8b8c85c466f01eb6cab0dee5704c638a2f8a6bb7cbfe1",
+    "formal/Dao/Core/Kernel/Guarantee.lean": "8180e8a22748b7511f5c6b067c09a601565fed8f06657594cf0bcee64f6164a2",
+    "formal/Dao/Core/Kernel/Handoff.lean": "63eafc8e816fc602cb08a807fb303db0ef3ffbab2960a42c898ff571fcbfc394",
+    "formal/Dao/Core/Kernel/JointKernel.lean": "d53bb350155dc189e9e7c491aa7312a400779875ceaef1b765674841bdde3e9c",
+    "formal/Dao/Core/Kernel/Observation.lean": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a",
+    "formal/Dao/Core/Kernel/Openness.lean": "338bae2289aaec8e7c75644eb0244cb18f4fb4f3e0eeca2bad0817f7a13e90a8",
+    "formal/Dao/Core/Kernel/Unfolding.lean": "7975b10ab72663ea576ab112931d0528ae2b07ca1255c013ae23d9f70a065536",
+    "formal/Dao/Core/Kernel/Unit.lean": "15487cac2fc8710c2387ad2e51c7033e39e0e234900fd0b9900bec49252ffd2d",
+    "formal/Dao/Core/Meta.lean": "60b05f26a16656c072a7f874026e33d01bed4fd7f440891979dc267933e4e69b",
+    "formal/Dao/Core/Structure/Carrier.lean": "f1d72884278353b0707705f63c6da74a985e41c02468c246f0bf0734f849e60e",
+    "formal/Dao/Core/Structure/GroupFactorization.lean": "2328da23c3a93f935567f901fedb51e45f5b3323a8d4d822d7395965a3f4fde6",
+    "formal/Dao/Core/Structure/SelfReferenceBoundary.lean": "0ceb039f22aff42e50e19530240ad7c99b17e6f6689b3e682bdcf8f299b40403",
+    "formal/Dao/Core/Structure/SurgicalIntervention.lean": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463",
+    "formal/Dao/Core/Structure/TransformDynamicsBridge.lean": "093072453f4d8dfcb15bb042d9efe63ed042ff460d2792c65d29fb58a408f36c",
+    "formal/Dao/Core/Structure/UnifiedDynamicsBus.lean": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb",
+    "formal/Dao/Core/WenSemantics/XingDependentMeta.lean": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
+  },
+  "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "export": {
+    "cones": 183,
+    "path": "wen/bridges/general/export/GeneralCorpus.lean",
+    "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
+    "sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4"
+  },
+  "note": "written by wen/bridges/general/verify_general_bridges.py",
+  "schema": "wen-general-bridges-ledger/v1"
+}
