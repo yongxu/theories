@@ -39,17 +39,23 @@
 
 ## 2. Experiment B (`Q15` Generational Handoff `G0 -> G1 -> G2 -> G3` & Comma-Sharing)
 
-- **Verdict:** `PASS_Q15_HANDOFF_SEPARATION_AND_COUNTER_REGIMES_VERIFIED`
-- **Strict Handoff Isolation:** Every strategy records `private_state_leaked = false` across all `3` generational handoffs (`G0 -> G1 -> G2 -> G3`).
+- **Frozen runner verdict:** `PASS_Q15_HANDOFF_SEPARATION_AND_COUNTER_REGIMES_VERIFIED`
+- Every strategy records `private_state_leaked = false`. The check only looks for a `priv_mode` key in the initial artifact. Even `R1_Stationary_NoHandoff` executes three handoffs at steps 4, 8 and 12.
 
 ### 2.1 Regimes `R1`–`R3` (`init_reserve = 20`, `survival_floor = 8`, `horizon = 16`)
 
 | Regime | `RigidDogma` (`Final`, `Min`, `Breach`) | `OpaqueSuccess` (`Final`, `Min`, `Breach`) | `FollowableHarmony` (`Final`, `Min`, `Breach`) | `CentralCommand` (`Final`, `Min`, `Breach`) | Honest Verdict |
 |---|---|---|---|---|---|
 | `R1_Stationary_NoHandoff` | **`84`**, `20`, none (`1/1`) | **`84`**, `20`, none (`1/1`) | `52`, `20`, none (`1/1`) | `68`, `20`, none (`1/1`) | **`FollowableHarmony` loses on net yield** (`-32` vs `Rigid`) |
-| `R2_Handoff_Plus_RegimeShift` | `0`, `0`, **`t=12`** (`0/1`) | `0`, `0`, **`t=12`** (`0/1`) | **`32`**, **`18`**, **none (`1/1`)** | `0`, `0`, `t=9` (`0/1`) | **`FollowableHarmony` survives `1/1`**; `Opaque` fails `Handoff.Covers` |
+| `R2_Handoff_Plus_RegimeShift` | `0`, `0`, **`t=12`** (`0/1`) | `0`, `0`, **`t=12`** (`0/1`) | **`32`**, **`18`**, **none (`1/1`)** | `0`, `0`, `t=9` (`0/1`) | **`FollowableHarmony` survives `1/1`**, fixed-A `Opaque` fails to survive |
 | `R3a_ExcessShock` (`shock = 10 > slack = 6`) | `0`, `0`, `t=9` (`0/1`) | — | `14`, `0`, **`t=9` (`0/1`)** | — | **`FollowableHarmony` DEFEATED by excess shock** |
 | `R3b_TightDeadline` (`deadline = 2 < 4`) | — | — | `0`, `0`, **`t=5` (`0/1`)** | **`68`**, **`20`**, **none (`1/1`)** | **`FollowableHarmony` DEFEATED**; **`CentralCommand` survives** |
+
+**Post hoc check of the first decision.** [Replay the frozen B runs](q15_first_action.py) with `python3 -B -O q15_first_action.py` from this directory. Across R1 and R2, with the schedule and regime label withheld, G1 sees the same artifact and reserve history (20, 22, 24, 26, 28) before step 4. Matching the current mode requires A in R1 and B in R2. Both choose A and both survive, with reserves of 30 and 20 after that step. This rules out guaranteed first-action matching from those inputs across the pair. It leaves survival possible.
+
+On R2 alone the old premises A, B, C occur once each at handoff. A retrospective lookup A→B, B→C, C→C recovers all three current modes. [The runner](run_q14_q15_suite.py) copies the old premise, then reads `true_mode` directly when low yield triggers an affordable revision. It sets `followable_covers_holds` to `survived`. We withdraw the inference from survival to the [protocol’s](PROTOCOL.md) coverage claim. The run leaves open how G1 could obtain the correction from public yield alone. For `OpaqueSuccess`, the same R2 schedule runs twice. A switch fixes the choice at A in one branch and supplies `true_mode` in the other. The survival difference alone cannot establish a coverage failure.
+
+In [GenerationalHandoff.lean](../../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean), `harmonyArtifactCoversMode` projects the **current** mode from the report. The older premise in this experiment lacks that guarantee. The theorem stands.
 
 ### 2.2 Regime `R4_CommaSharing_NVoices` (`N in {2,3,5,12}`, `H in {7,13,7153}`)
 
