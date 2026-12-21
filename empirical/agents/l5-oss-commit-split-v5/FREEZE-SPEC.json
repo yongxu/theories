@@ -1,0 +1,9 @@
+{
+  "files_sha256": {
+    "PROTOCOL.md": "5194bd67c8a589f2aaa80e1d3107e47a12a721c7faecb5ecd265428264b5beb7",
+    "ast_risk_extractor_v5.py": "b1a3ca279062881344105c3b37a241ade52f69e1cfc14644970e524ee8238dc6",
+    "oss_commit_pairs_blind_v5.json": "f173527198d494eae4f0127341d67f1323dab9b41e04cb50cb853e7d41465963",
+    "verify_l5_oss_v5.py": "b24e7a480b7a3b8dfa61074d918bf8e48f899524b61040eec882d88025574ac9"
+  },
+  "schema": "L5-OSS-COMMIT-SPLIT-V5-FREEZE-SPEC"
+}
