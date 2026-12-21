@@ -1,6 +1,9 @@
 import {reader,manuscript,reopen,comparison} from './art_host.mjs';
 import {fromLetters} from './art_letters.mjs';
 
+import {trial} from './art_order.mjs';
+
+const orderMode=new URLSearchParams(location.search).get('example')==='order';
 const $=id=>document.getElementById(id);
 const editor=$('source');
 const drafts=[];
@@ -11,6 +14,8 @@ function message(id,text,error=false){
 }
 function clear(text){
   page=null;
+  $('compare-orders').hidden=true;
+  $('trials').replaceChildren();
   $('out').replaceChildren();
   $('handoff').hidden=true;
   $('native').textContent=$('ids').textContent='';
@@ -39,8 +44,9 @@ function el(tag,text,cls){
 function show(verified){
   clear('已核对全篇 · 中文与英文原生稿同证');
   page=verified;
-  const other=active===drafts[0]?drafts[1]:drafts[0];
-  if(other && (active===drafts[0]||active===drafts[1])){
+  const parallel=drafts[orderMode?2:1];
+  const other=active===drafts[0]?parallel:drafts[0];
+  if(other && (active===drafts[0]||active===parallel)){
     const result=el('p',null,'compare');
     try {result.textContent='与「'+other.label+'」对读　'+comparison(page,check(other.text));}
     catch {result.textContent='「'+other.label+'」尚未核过，暂不对读。';}
@@ -61,6 +67,7 @@ function show(verified){
     vocabulary.open=!$('out').querySelector('.entry');
     $('out').append(vocabulary);
   }
+  $('compare-orders').hidden=!orderMode||!drafts.slice(0,3).includes(active);
   $('handoff').hidden=false;
   $('ids').textContent='陈述与公开定义 · FaceId\n'+page.face+'\n整篇含证明 · RootId\n'+page.root;
   $('native').textContent=page.zh;
@@ -115,7 +122,7 @@ function wire(){
     editor.value=editor.value.replace(/「(乙 ∘ 甲|甲 ∘ 乙)」/u,(_,sign)=>sign.startsWith('乙')?'「甲 ∘ 乙」':'「乙 ∘ 甲」');
     edited();
     verify();
-    if(page) message('notice','只倒转了 ∘ 的约定。对照最后两问，再点一次可复原。');
+    if(page) message('notice','只倒转了 ∘ 的约定。再点一次可复原。');
   };
   $('add').onclick=()=>{
     editor.value=editor.value.trimEnd()+'\n'+$('how').querySelector('pre').textContent;
@@ -157,10 +164,40 @@ async function asset(path){
   if(!r.ok) throw new Error(path+' 尚未准备好。');
   return r;
 }
+function compareTrials(){
+  const out=$('trials');
+  out.replaceChildren();
+  const n=Number($('n').value);
+  try {
+    const pages=drafts.slice(0,2).map(d=>check(trial(d.text,n)));
+    for(const [i,p] of pages.entries()){
+      const entry=el('div');
+      const btn=el('button',drafts[i].label+' ↗','link');
+      btn.onclick=()=>choose(add('试稿 '+(drafts.length-2),p.source),p);
+      entry.append(btn);
+      for(const line of p.readings.slice(-2)) entry.append(el('p',line.detail.split('\n')[0]));
+      out.append(entry);
+    }
+  } catch(e) {out.textContent=e.message;}
+}
+
 async function start(){
-  const examples=await Promise.all(['classic','mixed','new'].map(async name=>
+  if(orderMode){
+    document.title='易其次 · 文';
+    $('other').href='./art.html';
+    $('other').textContent='读相承';
+    document.querySelector('h1').textContent='易其次';
+    document.querySelector('.heading p').textContent='同从三起，先增而后倍，得八。易其次，得七。两种次序，果真从哪个数起都不同吗？';
+    editor.rows=8;
+    for(let i=0;i<=8;i++) $('n').append(new Option(i,i));
+    $('n').value='1';
+    $('n').onchange=()=>$('trials').replaceChildren();
+    $('try').onclick=compareTrials;
+  }
+  const files=orderMode?['order','altered','notation']:['classic','mixed','new'];
+  const examples=await Promise.all(files.map(async name=>
     (await asset('./art_'+name+'.txt')).text()));
-  ['文言','合书','造字'].forEach((label,i)=>add(label,examples[i]));
+  (orderMode?['增倍','分段','合书']:['文言','合书','造字']).forEach((label,i)=>add(label,examples[i]));
   wire();
   choose(drafts[0]);
   try {check=await reader(await (await asset('./wen_art.wasm')).arrayBuffer());}

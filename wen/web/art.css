@@ -41,3 +41,15 @@ details {margin-top:.85rem}
   #tabs button{padding:.44rem .48rem}#source{font-size:1rem}
   .wrap{width:94%}.left,.right{padding:1rem}.heading{margin:0 .5rem 1.2rem}
 }
+
+.heading p {max-width:28em}
+#compare-orders {margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--edge)}
+#compare-orders h2 {font-size:1.16rem}
+#compare-orders p {margin-top:.4rem;font-size:.92rem}
+#trials:not(:empty) {display:grid;grid-template-columns:1fr 1fr;margin-top:.8rem;gap:.7rem}
+#trials div {background:var(--paper);padding:.5rem 1rem .8rem}
+#trials div p {color:var(--ink);font:1.07rem/1.55 var(--serif)}
+@media(max-width:480px){
+  #trials:not(:empty) {grid-template-columns:1fr}
+  header .tools {gap:.52rem;font-size:.86rem}
+}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {trial} from '../web/art_order.mjs';
 import {reader,manuscript,reopen,comparison} from '../web/art_host.mjs';
 import {fromLetters} from '../web/art_letters.mjs';
 import {compile} from '../web/letter_book.mjs';
@@ -43,4 +44,34 @@ if(wasm) test('浏览器用的实际核读两份原稿、原生换手、错接�
   assert.match(read(get('new')).zh,/律三叠/);
   const book=compile(buildForm(2,0),'长（步）＝'+'步，'.repeat(15)+'步。');
   assert.match(read(fromLetters(nativeBook(book)).text).zh,/展长/);
+});
+
+
+const prose=name=>readFileSync(new URL('../web/art_'+name+'.txt',import.meta.url),'utf8');
+test('另起试稿只取列名与定义，调换起数不改原稿的断言',()=>{
+  const source=prose('order');
+  const t=trial(source,1);
+  assert.ok(t.startsWith(source.slice(0,source.indexOf('今有'))));
+  assert.match(t,/今有1，先增而后倍，得几何？\n易其次，得几何？/u);
+  assert.doesNotMatch(t,/得八|故二法|凡数/u);
+  assert.throws(()=>trial('今有三，得三。',1));
+  assert.throws(()=>trial(source,1.5));
+  assert.throws(()=>trial(source,9));
+  assert.match(trial('有二法焉，一曰inc，一曰double。inc者，益其二也。double者，自加也。',4),/先inc而后double/);
+});
+
+if(wasm) test('增倍、合书、分段都用浏览器核。换法后，旧证和旧问不能一起沿用',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const old=check(prose('order')), change=check(prose('altered'));
+  assert.equal(old.root,check(prose('notation')).root);
+  assert.notEqual(old.root,change.root);
+  assert.match(old.zh,/恒异7/u);
+  assert.match(change.zh,/非恒异7/u);
+  const outcomes=(key,n)=>check(trial(prose(key),n)).readings.slice(-2).map(r=>r.detail);
+  assert.deepEqual(outcomes('order',3),outcomes('altered',3));
+  assert.notDeepEqual(outcomes('order',1),outcomes('altered',1));
+  assert.deepEqual(reopen(manuscript(old),check),old);
+  assert.throws(()=>reopen(manuscript(old).replace('倍者，自加','倍者，不足二则益其二，余则自加'),check),/重写/);
+  assert.throws(()=>check(prose('order').replace('易其次','以其所得，增')),/实得 9/);
+  assert.equal(check(prose('classic')).root,check(prose('mixed')).root);
 });
