@@ -67,6 +67,7 @@ import Dao.Alignment.Theory.GuardedScalar
 import Dao.Alignment.Theory.StockUnitBridge
 import Dao.Alignment.Theory.PhaseAlignmentWalls
 import Dao.Alignment.Theory.RelativeAlignmentArchitecture
+import Dao.Alignment.Theory.OnlineDistinctionGenesis
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
