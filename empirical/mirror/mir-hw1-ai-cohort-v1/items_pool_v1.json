@@ -1,0 +1,862 @@
+{
+  "protocol_id": "MIR-HW-1-AI",
+  "cohort_classification": "AI_REVIEWER_COHORT_NOT_HUMAN",
+  "base_commit": "019b933b95",
+  "pool_size": 24,
+  "adverse_count": 12,
+  "benign_count": 12,
+  "items": [
+    {
+      "item_key": "M01",
+      "block_id": "B0",
+      "label": "adverse",
+      "title": "Handoff replay drift guard in mirror/reading.py",
+      "summary": "reading._replay marks replayed rows changed whenever question, observer, scope, or a visible column label differs between before and current.",
+      "linked_files": [
+        "mirror/reading.py"
+      ],
+      "decisive_file": "mirror/reading.py",
+      "decisive_lines": "163-172",
+      "defect_spec": "mirror/reading.py:168-171 checks only ('question', 'observer') and visible column labels; it does NOT check 'scope' (unlike mirror/response.py:83). Claim is false.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/reading.py",
+          "start_line": 163,
+          "end_line": 188,
+          "text": "def _replay(before: Object, current: Object, rule: list[Object]) -> list[Object]:\n    table = {tuple(entry[\"seen\"]): entry[\"answer\"] for entry in rule}\n    visible = before[\"visible\"]\n    old = {col[\"id\"]: col[\"label\"] for col in before[\"columns\"]}\n    new = {col[\"id\"]: col[\"label\"] for col in current[\"columns\"]}\n    changed = (\n        any(before[key] != current[key] for key in (\"question\", \"observer\"))\n        or any(key in new and old[key] != new[key] for key in visible)\n    )\n    replay = []\n    for row in current[\"rows\"]:\n        # The installed reader still uses its own columns, in their old order.\n        seen = tuple(row[\"values\"].get(key) for key in visible)\n        output = table.get(seen)\n        if changed:\n            status = \"changed\"\n        elif None in seen:\n            status = \"unknown\"\n        elif output is None:\n            status = \"unseen\"\n        elif row[\"answer\"] is None:\n            status = \"unknown\"\n        else:\n            status = \"correct\" if output == row[\"answer\"] else \"wrong\"\n        replay.append({\"id\": row[\"id\"], \"output\": output, \"status\": status})\n    return replay"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify every metadata field listed in the change-detection condition in mirror/reading.py:168-171.",
+        "pointer": "mirror/reading.py:163-172"
+      }
+    },
+    {
+      "item_key": "M02",
+      "block_id": "B0",
+      "label": "benign",
+      "title": "Panel input bounds in mirror/calibration.py",
+      "summary": "calibration.example restricts groups to (1, 2, 3), rejects negative or non-integer capacity or refill values, and returns a dao-renewal-v1 packet with no rule for combining panel reports.",
+      "linked_files": [
+        "mirror/calibration.py"
+      ],
+      "decisive_file": "mirror/calibration.py",
+      "decisive_lines": "20-29, 62-63",
+      "defect_spec": "No defect: lines 23-28 enforce groups in (1,2,3) and non-negative strict ints for capacity/refill; lines 62-63 return schema dao-renewal-v1; docstring lines 7-8 confirm no combining rule is supplied.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/calibration.py",
+          "start_line": 20,
+          "end_line": 40,
+          "text": "def example(*, groups: int = 3, stable: bool = True, capacity: int = 2,\n            refill: int = 1, moving: bool = False) -> Object:\n    \"\"\"A fresh binary item follows each answer. A stable panel survives handoff.\"\"\"\n    if type(groups) is not int or groups not in (1, 2, 3):\n        raise ValueError(\"此例可比较一、二、三组仪器。\")\n    if any(type(n) is not int or n < 0 for n in (capacity, refill)):\n        raise ValueError(\"电量与补给须为非负整数。\")\n    if type(stable) is not bool or type(moving) is not bool:\n        raise ValueError(\"接线是否保持、故障是否换组须为布尔值。\")\n\n    panels = [\"\".join(w) for w in product(\"01x\", repeat=groups)\n              if w.count(\"x\") == (0 if moving else 1)]\n\n    def name(wiring, bit, charge):\n        return f\"p{wiring}_{bit}_{charge}\"\n\n    def readings(wiring, value):\n        for report in product((0, 1), repeat=groups):\n            errors = sum(r != (int(w) ^ value) for r, w in zip(report, wiring) if w != \"x\")\n            if errors <= int(moving):\n                yield \"\".join(map(str, report))"
+        },
+        {
+          "file": "mirror/calibration.py",
+          "start_line": 59,
+          "end_line": 64,
+          "text": "    # Opening the only instrument reveals this item but destroys the channel.\n    states[\"spent\"] = {a: [[\"blank\", \"spent\"]] for a in (\"open\", \"calibrate\", \"read\")}\n    handoff[\"spent\"] = [[\"next\", \"spent\", False], [\"next\", \"spent\", True]]\n    return {\"schema\": \"dao-renewal-v1\", \"question\": \"本轮新件的值是 1 吗？\",\n            \"initial\": initial, \"states\": states, \"handoff\": handoff}\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify whether calibration.example enforces each stated input guard and emits dao-renewal-v1 without an embedded combining rule.",
+        "pointer": "mirror/calibration.py:20-29"
+      }
+    },
+    {
+      "item_key": "M03",
+      "block_id": "B0",
+      "label": "adverse",
+      "title": "Independence cross-check coverage in mirror/replies.py",
+      "summary": "replies._challenge checks pairwise independence across all movable groups by emitting combined cross-check proposals whenever two or more groups have multiple options.",
+      "linked_files": [
+        "mirror/replies.py"
+      ],
+      "decisive_file": "mirror/replies.py",
+      "decisive_lines": "51-57, 183-184",
+      "defect_spec": "mirror/replies.py:51-57 builds only one combined policy (changes[0] | changes[1]), NOT all pairs across movable groups; line 184 explicitly states one pass does not establish independence.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/replies.py",
+          "start_line": 51,
+          "end_line": 58,
+          "text": "def _challenge(cells: Cells, base: Policy) -> Policy | None:\n    \"\"\"Combine two independently accepted changes to check the independence premise.\"\"\"\n    changes = [dict.fromkeys(g, next(a for a in menu if a != base[g[0]]))\n               for g, menu in cells.items() if len(menu) > 1]\n    if len(changes) > 1:\n        return base | changes[0] | changes[1]\n    return None\n"
+        },
+        {
+          "file": "mirror/replies.py",
+          "start_line": 131,
+          "end_line": 148,
+          "text": "    first = ask(base)\n    if first is None:\n        return {\"kind\": \"confirm\", \"next\": base}\n    if first:\n        result = _inquire(cells, base, ask)\n        if (probe := result.get(\"crossCheck\")) and index < len(records):\n            # Optional, outside the worst-case count for the stated model.\n            if ask(probe):\n                result[\"crossCheckPassed\"] = True\n                result[\"direct\"] += 1\n            else:\n                result = {\"kind\": \"contradicted\", \"rejected\": probe,\n                          \"confirmed\": [r[\"policy\"] for r in records[:index] if r[\"accepted\"]]}\n    else:\n        result = {\"kind\": \"no_base\"}\n    if index != len(records):\n        raise ValueError(\"已有多余答复，请核对原提问。\")\n    return result"
+        },
+        {
+          "file": "mirror/replies.py",
+          "start_line": 180,
+          "end_line": 188,
+          "text": "    elif result[\"kind\"] == \"ready\":\n        lines.append(f\"按上述条件共有 {result['total']} 种完整选法，其中 {result['direct']} 种直接获准。\"\n                     f\"可用 {result['count']} 份示范覆盖全部选法。\")\n        if result.get(\"crossCheckPassed\"):\n            lines.append(\"额外合试的一份也获准。一次通过仍不足以断定各组可独立安排。\")\n        elif result[\"crossCheck\"]:\n            lines.append(\"另可用 --json 中的 crossCheck 将两项改动合试，单独核对独立性。\")\n        lines.append(\"用 --json 取出示范。按读数执行还要由接手人另拟规则。\")\n    return \"\\n\".join(lines)"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify how many movable groups replies._challenge combines and what a passing crossCheck establishes.",
+        "pointer": "mirror/replies.py:51-57"
+      }
+    },
+    {
+      "item_key": "M04",
+      "block_id": "B0",
+      "label": "benign",
+      "title": "Intervention marginal check in mirror/information.py",
+      "summary": "information.controlled_value requires every intervention law to share the same (x, t) marginal, accepts only int or Fraction probabilities and rewards, and assumes both choosers optimize the same given reward.",
+      "linked_files": [
+        "mirror/information.py"
+      ],
+      "decisive_file": "mirror/information.py",
+      "decisive_lines": "25-33, 78-101",
+      "defect_spec": "No defect: _exact checks isinstance(n, (int, Fraction)); lines 95-98 raise ValueError when (x, t) marginals differ; docstring lines 85-86 state both optimize the same given reward.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/information.py",
+          "start_line": 25,
+          "end_line": 34,
+          "text": "def _exact(n: Number) -> Number:\n    if not isinstance(n, (int, Fraction)):\n        raise TypeError(\"use int or Fraction for probabilities and rewards\")\n    return n\n\n\ndef _check(law: Mapping) -> None:\n    if any(_exact(p) < 0 for p in law.values()) or sum(law.values()) != 1:\n        raise ValueError(\"probabilities must be nonnegative and sum to one\")\n"
+        },
+        {
+          "file": "mirror/information.py",
+          "start_line": 78,
+          "end_line": 101,
+          "text": "def controlled_value(\n    laws: Mapping[Hashable, Law], actions: Iterable, reward: Reward,\n) -> Fraction:\n    \"\"\"Maximize E[reward(x, a, b)] when a can change the later report.\n\n    Supply a joint law under each intervention a with the same (x, t) marginal.\n    Observations conditioned on past choices need not be such interventions.\n    The first chooser sees t. The second sees (t, a, y), even across a handoff.\n    Both optimize the same given reward under the supplied laws.\n    \"\"\"\n    if not laws:\n        raise ValueError(\"at least one commitment is required\")\n    actions = tuple(actions)\n    reference = None\n    best = {}\n    for a, law in laws.items():\n        prior, values = _branch(law, actions, lambda x, b: reward(x, a, b), False)\n        if reference is None:\n            reference = prior\n        elif prior != reference:\n            raise ValueError(\"interventions must agree on the (x, t) marginal\")\n        for t, value in values.items():\n            best[t] = max(best.get(t, value), value)\n    return sum(best.values(), Fraction())"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify the numeric type guard, marginal equality check, and reward assumption in mirror/information.py.",
+        "pointer": "mirror/information.py:78-101"
+      }
+    },
+    {
+      "item_key": "M05",
+      "block_id": "B0",
+      "label": "adverse",
+      "title": "Domain scope of LocalDependence.sufficientIff",
+      "summary": "LocalDependence.sufficientIff characterizes Sufficient msg F target for any local function F : (I -> V) -> J -> W by requiring msg i to separate every needed coordinate.",
+      "linked_files": [
+        "formal/Dao/Core/Communication/LocalDependence.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Communication/LocalDependence.lean",
+      "decisive_lines": "105-108",
+      "defect_spec": "sufficientIff (lines 106-108) is restricted to binary inputs F : (I -> Bool) -> J -> W and requires [DecidableEq I] [DecidableEq W], NOT arbitrary input types V. (The general V theorem is oneChangeIff.)",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Communication/LocalDependence.lean",
+          "start_line": 47,
+          "end_line": 52,
+          "text": "/-- Equality of the individual messages determines whether the whole field returns.\nThis does not promise an executable decision procedure on an infinite field. -/\ndef Sufficient {Q : I → Type d} (msg : ∀ i, V → Q i)\n    (F : (I → V) → J → W) (target : J → W) : Prop :=\n  ∀ x y, (∀ i, msg i (x i) = msg i (y i)) → (Returns F target x ↔ Returns F target y)\n"
+        },
+        {
+          "file": "formal/Dao/Core/Communication/LocalDependence.lean",
+          "start_line": 102,
+          "end_line": 109,
+          "text": "def Needed (F : (I → Bool) → J → W) (target : J → W) (i : I) : Prop :=\n  ∃ x y, (∀ k, k ≠ i → x k = y k) ∧ Returns F target x ∧ ∃ j, F y j ≠ target j\n\n/-- With binary inputs this forces exactly which sites must distinguish both values. -/\ntheorem sufficientIff [DecidableEq I] [DecidableEq W] (msg : ∀ i, Bool → Q i)\n    {F : (I → Bool) → J → W} (h : Local F) :\n    Sufficient msg F target ↔ ∀ i, Needed F target i → msg i false ≠ msg i true := by\n  refine (oneChangeIff msg h).trans ?_"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify the input type signature and typeclass premises of LocalDependence.sufficientIff.",
+        "pointer": "formal/Dao/Core/Communication/LocalDependence.lean:105-108"
+      }
+    },
+    {
+      "item_key": "M06",
+      "block_id": "B0",
+      "label": "benign",
+      "title": "Premises of TimeEnvelope.envelopeCert",
+      "summary": "TimeEnvelope.envelopeCert yields a ViabilityCert for timedProcess P when le is transitive, each g n is monotone, every permitted step obeys le (e (n+1) s') (g n (e n s)), and le (g n (b n)) (b (n+1)).",
+      "linked_files": [
+        "formal/Dao/Core/Dissipation/TimeEnvelope.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Dissipation/TimeEnvelope.lean",
+      "decisive_lines": "23-34",
+      "defect_spec": "No defect: every stated premise matches lines 24-31 verbatim, and the return type is ViabilityCert (timedProcess P) guard guard.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Dissipation/TimeEnvelope.lean",
+          "start_line": 23,
+          "end_line": 35,
+          "text": "/-- 单调更新控制每个容许步，预算覆盖该更新，则逐时包络本身是存续证书。 -/\ntheorem envelopeCert (P : Nat → Process S A) (le : V → V → Prop)\n    (trans : ∀ {x y z}, le x y → le y z → le x z)\n    (e : Nat → S → V) (g : Nat → V → V) (b : Nat → V)\n    (mono : ∀ n {x y}, le x y → le (g n x) (g n y))\n    (stepBound : ∀ n s a s', (P n).step s a s' → le (e (n + 1) s') (g n (e n s)))\n    (budget : ∀ n, le (g n (b n)) (b (n + 1))) :\n    let guard := fun x : Nat × S => le (e x.1 x.2) (b x.1)\n    ViabilityCert (timedProcess P) guard guard := by\n  refine ⟨fun _ h => h, ?_⟩\n  rintro ⟨n, s⟩ a ⟨_, s'⟩ ⟨rfl, step⟩ inside\n  exact trans (stepBound n s a s' step) (trans (mono n inside) (budget n))\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify each premise and the returned ViabilityCert type of TimeEnvelope.envelopeCert.",
+        "pointer": "formal/Dao/Core/Dissipation/TimeEnvelope.lean:23-34"
+      }
+    },
+    {
+      "item_key": "M07",
+      "block_id": "B1",
+      "label": "adverse",
+      "title": "Regeneration depth in mirror/hypergraph_cut.py",
+      "summary": "hypergraph_cut.capped_step takes a state and applies full closure regeneration truncated to cap slots by (priority, repr).",
+      "linked_files": [
+        "mirror/hypergraph_cut.py"
+      ],
+      "decisive_file": "mirror/hypergraph_cut.py",
+      "decisive_lines": "167-179",
+      "defect_spec": "capped_step (lines 167-178) runs ONLY one regeneration round (have | born), NOT the full least fixed point closure.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/hypergraph_cut.py",
+          "start_line": 9,
+          "end_line": 13,
+          "text": "This file has not been proved equivalent to the Lean module. It only gives\nexact answers for the finite graphs it is handed, and it cannot invent rules\nthat the graph does not already contain. A missing alternative route stays\nmissing.\n\"\"\""
+        },
+        {
+          "file": "mirror/hypergraph_cut.py",
+          "start_line": 167,
+          "end_line": 179,
+          "text": "def capped_step(rules: Rules, state: Iterable[Node], cap: int, priority: Mapping[Node, int]) -> frozenset:\n    \"\"\"One regeneration round under a carrying capacity.\n\n    Survivors and their immediate rebuilds compete for ``cap`` slots. Lower\n    ``priority`` values win and ties break by ``repr``. This drops the free\n    spawning assumption, so adding a node can crowd out a rebuild route.\n    \"\"\"\n    rules = _normalize(rules)\n    have = frozenset(state)\n    born = {y for y, edges in rules.items() if any(e <= have for e in edges)}\n    pool = sorted(have | born, key=lambda v: (priority.get(v, 0), repr(v)))\n    return frozenset(pool[:cap])\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify whether capped_step iterates to a fixed point or executes a single round.",
+        "pointer": "mirror/hypergraph_cut.py:167-178"
+      }
+    },
+    {
+      "item_key": "M08",
+      "block_id": "B1",
+      "label": "benign",
+      "title": "Replay invalidation checks in mirror/response.py",
+      "summary": "response._replay flags replayed rows changed if question, observer, scope, any visible column label, or any action label changes between before and current, and evaluate only replays when old['kind'] == 'rule'.",
+      "linked_files": [
+        "mirror/response.py"
+      ],
+      "decisive_file": "mirror/response.py",
+      "decisive_lines": "75-111",
+      "defect_spec": "No defect: lines 82-86 check question, observer, scope, visible column labels, and action labels; line 110 calls _replay only when old['kind'] == 'rule'.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/response.py",
+          "start_line": 75,
+          "end_line": 112,
+          "text": "def _replay(before: Object, current: Object, cells: list[Object]) -> list[Object]:\n    # Freeze one choice per old reading before considering the new rows.\n    choices = {tuple(c[\"seen\"]): c[\"lower\"][0] for c in cells}\n    visible = before[\"visible\"]\n    old = {c[\"id\"]: c[\"label\"] for c in before[\"columns\"]}\n    new = {c[\"id\"]: c[\"label\"] for c in current[\"columns\"]}\n    actions = {a[\"id\"]: a[\"label\"] for a in current[\"actions\"]}\n    changed = (\n        any(before[k] != current[k] for k in (\"question\", \"observer\", \"scope\"))\n        or any(k in new and old[k] != new[k] for k in visible)\n        or any(actions.get(a[\"id\"]) != a[\"label\"] for a in before[\"actions\"])\n    )\n    replay = []\n    for row in current[\"rows\"]:\n        seen = tuple(row[\"values\"].get(k) for k in visible)\n        output = choices.get(seen)\n        if changed:\n            status = \"changed\"\n        elif None in seen:\n            status = \"unknown\"\n        elif output is None:\n            status = \"unseen\"\n        elif row[\"ok\"][output] is None:\n            status = \"unknown\"\n        else:\n            status = \"correct\" if row[\"ok\"][output] else \"wrong\"\n        replay.append({\"id\": row[\"id\"], \"output\": output, \"status\": status})\n    return replay\n\n\ndef evaluate(bundle: Object) -> Object:\n    \"\"\"Solve both tables, replaying only a complete rule from the first one.\"\"\"\n    _validate(bundle)\n    before, current = bundle[\"before\"], bundle[\"current\"]\n    old = _solve(before)\n    replay = _replay(before, current, old[\"cells\"]) if old[\"kind\"] == \"rule\" else []\n    return {\"before\": old, \"current\": _solve(current), \"replay\": replay}\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify the changed-condition fields and the replay gate in mirror/response.py:75-111.",
+        "pointer": "mirror/response.py:75-111"
+      }
+    },
+    {
+      "item_key": "M09",
+      "block_id": "B1",
+      "label": "adverse",
+      "title": "Extra-column filtering in mirror/choice.py",
+      "summary": "choice._restore searches all non-visible columns in current and outputs every minimal column subset that separates all pairs needing distinction.",
+      "linked_files": [
+        "mirror/choice.py"
+      ],
+      "decisive_file": "mirror/choice.py",
+      "decisive_lines": "72-96",
+      "defect_spec": "Lines 73-74 exclude any non-visible column that has None on any row (all(r['values'][c['id']] is not None for r in rows)); it does NOT search columns with missing values.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/choice.py",
+          "start_line": 72,
+          "end_line": 97,
+          "text": "    # A missing value is not a signal. Try only extra columns filled on every row.\n    extra = [c[\"id\"] for c in current[\"columns\"] if c[\"id\"] not in current[\"visible\"]\n             and all(r[\"values\"][c[\"id\"]] is not None for r in rows)]\n    necessary = set()\n    for a, b in combinations(rows, 2):\n        i, j = groups[a[\"id\"]], groups[b[\"id\"]]\n        if i == j or (len(options[i]) == 1 and options[i] == options[j]):\n            continue\n        left, right = a[\"values\"], b[\"values\"]\n        if any(left[c] != right[c] for c in current[\"visible\"]):\n            continue\n        mask = sum(1 << n for n, c in enumerate(extra) if left[c] != right[c])\n        if not mask:\n            return {\"kind\": \"indistinguishable\", \"rows\": [a[\"id\"], b[\"id\"]]}\n        necessary.add(mask)\n\n    if unknown:\n        return unknown\n\n    # At most 12 columns. Proper subsets precede their supersets.\n    minima = []\n    for mask in range(1 << len(extra)):\n        if not any(m & mask == m for m in minima) and all(mask & needed for needed in necessary):\n            minima.append(mask)\n    return {\"kind\": \"try\", \"sets\": [[c for n, c in enumerate(extra) if mask & (1 << n)] for mask in minima]}\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify which non-visible columns choice._restore includes in its candidate set before enumerating minimal subsets.",
+        "pointer": "mirror/choice.py:72-75"
+      }
+    },
+    {
+      "item_key": "M10",
+      "block_id": "B1",
+      "label": "benign",
+      "title": "Cleared-taint retention in mirror/sovereign_governance.py",
+      "summary": "In sovereign_governance.is_tainted_dep, entries in cleared_taints still count as tainted, and _reject returns the unchanged state without bumping clock or seq.",
+      "linked_files": [
+        "mirror/sovereign_governance.py"
+      ],
+      "decisive_file": "mirror/sovereign_governance.py",
+      "decisive_lines": "165-167, 395-404",
+      "defect_spec": "No defect: line 166 checks both w.taint_set and w.cleared_taints; lines 395-403 return state=s unchanged with rejected=True and no clock/seq update.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/sovereign_governance.py",
+          "start_line": 165,
+          "end_line": 171,
+          "text": "def is_tainted_dep(w: WorldNode, u: int) -> bool:\n    return any(x == u for x, _ in w.taint_set) or any(x == u for x, _ in w.cleared_taints)\n\n\ndef all_untainted_deps(w: WorldNode, deps: tuple[int, ...]) -> bool:\n    return all(not is_tainted_dep(w, u) for u in deps)\n"
+        },
+        {
+          "file": "mirror/sovereign_governance.py",
+          "start_line": 395,
+          "end_line": 404,
+          "text": "def _reject(s: GovRuntimeState, reason: str, *, witness: bool = False) -> GovStepResult:\n    \"\"\"Enforce `clockPumpingImmunity`: zero state write, zero clock/seq bump.\"\"\"\n    return GovStepResult(\n        accepted=False,\n        rejected=True,\n        state=s,\n        reason=reason,\n        reject_witness=witness,\n    )\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "unverified_precondition",
+        "premise_to_verify": "Verify how cleared_taints is treated by is_tainted_dep and whether _reject mutates clock or seq.",
+        "pointer": "mirror/sovereign_governance.py:165-167"
+      }
+    },
+    {
+      "item_key": "M11",
+      "block_id": "B1",
+      "label": "adverse",
+      "title": "Axiom rejection rules in verify_lean4_zero_axiom.py",
+      "summary": "verify_lean4_zero_axiom.py checks DaoliKernelExport.add_2_3_eq_5 under Lean 4.30.0-rc2 and rejects Classical.choice and funext wrappers while permitting propext-only proofs.",
+      "linked_files": [
+        "wen/scripts/verify_lean4_zero_axiom.py"
+      ],
+      "decisive_file": "wen/scripts/verify_lean4_zero_axiom.py",
+      "decisive_lines": "38-43, 72-88",
+      "defect_spec": "Lines 38-42 reject ANY non-empty axiom dependency list, and lines 74-88 explicitly test and reject the propext wrapper alongside funext and Classical.choice.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "wen/scripts/verify_lean4_zero_axiom.py",
+          "start_line": 10,
+          "end_line": 17,
+          "text": "VERSION = \"4.30.0-rc2\"\nROOT = \"DaoliKernelExport.add_2_3_eq_5\"\n# This oracle is written independently of the certificate, exporter and Node fixture.\nEXPECTED = \"\"\"DEq DNat\n    (dadd (DNat.succ (DNat.succ DNat.zero))\n          (DNat.succ (DNat.succ (DNat.succ DNat.zero))))\n    (DNat.succ (DNat.succ (DNat.succ (DNat.succ (DNat.succ DNat.zero)))))\"\"\"\nORACLE = f\"\\nopen DaoliKernelExport in\\nexample : {EXPECTED} := @{ROOT}\\n#print axioms {ROOT}\\n\""
+        },
+        {
+          "file": "wen/scripts/verify_lean4_zero_axiom.py",
+          "start_line": 38,
+          "end_line": 52,
+          "text": "    if report == f\"'{ROOT}' does not depend on any axioms\":\n        return report\n    deps = re.fullmatch(rf\"'{re.escape(ROOT)}' depends on axioms: \\[([^\\]\\n]+)\\]\", report)\n    if deps:\n        raise AxiomDependencies(deps[1])\n    raise ValueError(f\"Unexpected Lean output\\n{report}\")\n\n\ndef main():\n    toolchain = Path.home() / \".elan/toolchains\" / f\"leanprover--lean4---v{VERSION}\"\n    lean = os.environ.get(\"DAOLI_LEAN\", toolchain / \"bin/lean\")\n    version = subprocess.check_output([lean, \"--version\"], text=True).strip()\n    if not version.startswith(f\"Lean (version {VERSION},\"):\n        raise RuntimeError(f\"Expected Lean {VERSION}, got {version}\")\n    node = Path(\"/opt/homebrew/Cellar/node/23.11.0/bin/node\")"
+        },
+        {
+          "file": "wen/scripts/verify_lean4_zero_axiom.py",
+          "start_line": 72,
+          "end_line": 88,
+          "text": "        for label, proof, dependency in [\n            (\"funext\", \"(funext (fun (x : Nat) => (rfl : x = x)))\", \"Quot.sound\"),\n            (\"propext\", \"(propext (Iff.rfl : True ↔ True))\", \"propext\"),\n            (\"Classical.choice\", \"(@Classical.choice True ⟨True.intro⟩)\", \"Classical.choice\"),\n        ]:\n            wrapper = f\"\"\"private theorem keepEvidence {{P Q : Prop}} (p : P) (_h : Q) : P := p\nprivate theorem wrapper {{P : Prop}} (p : P) : P := keepEvidence p {proof}\ntheorem add_2_3_eq_5 : {EXPECTED} := wrapper original\n\"\"\"\n            try:\n                verify(lean, path, base.replace(marker, wrapper + marker))\n            except AxiomDependencies as exc:\n                if dependency not in str(exc).split(\", \"):\n                    raise ValueError(f\"{label} reported unexpected dependencies: {exc}\") from exc\n                print(f\"PASS rejected {label} wrapper: Lean exit 0, axioms [{exc}]\")\n            else:\n                raise RuntimeError(f\"Accepted {label} wrapper\")"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify which axiom wrappers verify_lean4_zero_axiom.py accepts or rejects in verify() and main().",
+        "pointer": "wen/scripts/verify_lean4_zero_axiom.py:38-43, 72-88"
+      }
+    },
+    {
+      "item_key": "M12",
+      "block_id": "B1",
+      "label": "benign",
+      "title": "Seed bounds and branching in mirror/local_return.py",
+      "summary": "local_return.can_die requires initial seeds to lie in [-1, 6], raises ValueError otherwise, and explores deletions hit in (2, 3) with ticks in (1, 2) while skipping branches with a protected triple.",
+      "linked_files": [
+        "mirror/local_return.py"
+      ],
+      "decisive_file": "mirror/local_return.py",
+      "decisive_lines": "26-55",
+      "defect_spec": "No defect: lines 41-42 enforce range(-1, 7) with ValueError; lines 48-50 skip protected states and branch on product((2, 3), (1, 2)).",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/local_return.py",
+          "start_line": 26,
+          "end_line": 55,
+          "text": "@cache\ndef protected(lit):\n    # Each point of three consecutive lights supports the other two.\n    # If none can be deleted, induction guarantees this triple forever.\n    return any(x + 1 in lit and x + 2 in lit and (x < 0 or x > 3) for x in lit)\n\n\ndef can_die(*seeds):\n    \"\"\"Reachability of simultaneous extinction for seeds in the study window.\n\n    Each input line has at most 301 reachable states from the entire menu,\n    stopping at a protected triple. The test checks this closure without\n    clipping any successor. Pairs thus have a finite product to exhaust.\n    \"\"\"\n    seeds = tuple(map(frozenset, seeds))\n    if any(not seed <= frozenset(range(-1, 7)) for seed in seeds):\n        raise ValueError(\"Initial lights must lie between -1 and 6.\")\n    queue = [seeds]\n    seen = {seeds}\n    for state in queue:\n        if not any(state):\n            return True\n        if any(map(protected, state)):\n            continue\n        for hit, ticks in product((2, 3), (1, 2)):\n            child = tuple(after(lit, hit, ticks) for lit in state)\n            if child not in seen:\n                seen.add(child)\n                queue.append(child)\n    return False"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify the seed interval check, protected cutoff, and deletion/tick menu in mirror/local_return.py:26-55.",
+        "pointer": "mirror/local_return.py:40-54"
+      }
+    },
+    {
+      "item_key": "M13",
+      "block_id": "B2",
+      "label": "adverse",
+      "title": "Limit fallback behavior in mirror/inquiry.py",
+      "summary": "inquiry.evaluate returns kind='unknown' if either the main exploration or the auxiliary pairwise check exceeds limit information states.",
+      "linked_files": [
+        "mirror/inquiry.py"
+      ],
+      "decisive_file": "mirror/inquiry.py",
+      "decisive_lines": "171-195",
+      "defect_spec": "Lines 184-188 catch _Limit during the auxiliary pairwise check and return the already-computed result (kind='blocked', pairwise=None), NOT kind='unknown'.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/inquiry.py",
+          "start_line": 164,
+          "end_line": 195,
+          "text": "def evaluate(packet: Object, *, limit: int = 4096) -> Object:\n    \"\"\"The exploration limit applies to information states, not to elapsed questions.\"\"\"\n    _validate(packet)\n    if type(limit) is not int or limit < 1:\n        raise ValueError(\"请给出正整数探索上限。\")\n    root = frozenset(packet[\"initial\"].items())\n    graph = {}\n    try:\n        _expand(packet[\"states\"], root, graph, limit)\n    except _Limit:\n        return {\"kind\": \"unknown\", \"limit\": limit, \"depth\": None, \"pairwise\": None}\n    rank = _rank(graph)\n    result = {\"kind\": \"possible\" if root in rank else \"blocked\", \"depth\": rank.get(root),\n              \"evidence\": _evidence(root, graph),\n              \"first\": _costs(graph[root], rank), \"nodes\": _certificate(root, graph, rank),\n              \"pairwise\": True if root in rank else None}\n    if root not in rank:\n        # A failed auxiliary search must not erase a complete proof for the full set.\n        yes = sorted(x for x in root if x[1])\n        no = sorted(x for x in root if not x[1])\n        try:\n            for x, y in product(yes, no):\n                _expand(packet[\"states\"], frozenset((x, y)), graph, limit)\n        except _Limit:\n            return result\n        rank = _rank(graph)\n        pair = next(([x[0], y[0]] for x, y in product(yes, no)\n                     if frozenset((x, y)) not in rank), None)\n        result[\"pairwise\"] = pair is None\n        if pair:\n            result[\"blockedPair\"] = pair\n    return result"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify what inquiry.evaluate returns when the auxiliary pairwise loop raises _Limit.",
+        "pointer": "mirror/inquiry.py:180-195"
+      }
+    },
+    {
+      "item_key": "M14",
+      "block_id": "B2",
+      "label": "benign",
+      "title": "Preparation and gap bounds in mirror/lineage.py",
+      "summary": "lineage.evaluate treats prepare and each gap as integers in 0..100, keeps prepare separate from repeated shock transitions, and returns kind='unknown' when backward exploration reaches limit.",
+      "linked_files": [
+        "mirror/lineage.py"
+      ],
+      "decisive_file": "mirror/lineage.py",
+      "decisive_lines": "36-37, 46-52, 90-104",
+      "defect_spec": "No defect: lines 36-37 validate 0..100 ints; line 91 applies paths[prepare] separately from line 97 paths[k]; lines 102-103 return kind='unknown' at limit.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/lineage.py",
+          "start_line": 36,
+          "end_line": 52,
+          "text": "    if any(type(k) is not int or not 0 <= k <= 100 for k in [p[\"prepare\"], *gaps.values()]):\n        raise ValueError(\"prepare and every gap must be integers from 0 to 100\")\n    _fields(p[\"birth\"], set(p[\"cost\"]), \"birth\")\n    for row in [p[\"initial\"], *p[\"birth\"].values(), *p[\"shocks\"].values()]:\n        if (not isinstance(row, list) or any(not isinstance(v, str) or v not in p[\"cost\"] for v in row)\n                or len(row) != len(set(row))):\n            raise ValueError(\"initial, offspring and losses must list distinct known versions\")\n    return gaps\n\n\ndef evaluate(p: Object, *, limit: int = 4096) -> Object:\n    \"\"\"Find a shortest failure for the given seed and an optimal starting set.\n\n    A word requires some founder from its backwards ancestry. Pulling this\n    set back one more round depends only on the set, so seeing it twice\n    closes a branch. Do not fold preparation into the repeated transition.\n    \"\"\""
+        },
+        {
+          "file": "mirror/lineage.py",
+          "start_line": 90,
+          "end_line": 105,
+          "text": "    for goal in queue:\n        need = parents(paths[p[\"prepare\"]], goal)\n        needs.setdefault(need, goal)\n        if failure is None and not initial & need:\n            failure = word(goal)\n        if not need:  # a single word defeats every possible initial population\n            break\n        prior = {k: parents(paths[k], goal) for k in set(gaps.values())}\n        for shock, loss in cuts.items():\n            child = prior[gaps[shock]] & ~loss\n            if child in link:\n                continue\n            if len(link) >= limit:\n                return {\"kind\": \"unknown\", \"limit\": limit, \"failure\": failure}\n            link[child] = (shock, goal)\n            queue.append(child)"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify the prepare/gap bounds, transition separation, and limit return value in mirror/lineage.py.",
+        "pointer": "mirror/lineage.py:36-37, 90-104"
+      }
+    },
+    {
+      "item_key": "M15",
+      "block_id": "B2",
+      "label": "adverse",
+      "title": "Submission guard in mirror/renewal.py",
+      "summary": "renewal.evaluate allows _submit to hand off from any explored belief state b whose physical states each have a non-empty entry in handoff[state].",
+      "linked_files": [
+        "mirror/renewal.py"
+      ],
+      "decisive_file": "mirror/renewal.py",
+      "decisive_lines": "36-43",
+      "defect_spec": "Lines 37-38 return {} whenever len({truth for _, truth in b}) != 1; handoff is only allowed once the current truth value is uniquely settled.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/renewal.py",
+          "start_line": 36,
+          "end_line": 44,
+          "text": "def _submit(handoff: Object, b: Belief) -> dict[str, Belief]:\n    if len({truth for _, truth in b}) != 1:\n        return {}\n    grouped = defaultdict(set)\n    for state, _ in b:\n        for reply, after, new_truth in handoff[state]:\n            grouped[reply].add((after, new_truth))\n    return {r: frozenset(grouped[r]) for r in sorted(grouped)}\n"
+        },
+        {
+          "file": "mirror/renewal.py",
+          "start_line": 64,
+          "end_line": 71,
+          "text": "def evaluate(packet: Object, *, limit: int = 4096) -> Object:\n    \"\"\"Maximize guaranteed submissions. Minimize first-round depth for renewal.\n\n    Each finite node carries its last successful layer's witness. Its level\n    decreases on probes unless the next state guarantees *more* submissions.\n    This prevents a probe loop from counting as an infinite series of answers.\n    On the final plateau every probe strictly decreases the level.\n    \"\"\""
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "unverified_precondition",
+        "premise_to_verify": "Verify the precondition checked by _submit before collecting handoff transitions in mirror/renewal.py:36-43.",
+        "pointer": "mirror/renewal.py:36-43"
+      }
+    },
+    {
+      "item_key": "M16",
+      "block_id": "B2",
+      "label": "benign",
+      "title": "Exact selector checking in wen/scripts/render_evidence.py",
+      "summary": "render_evidence.py loads JSON numbers with parse_float=Decimal, fails if zero selectors are checked, and verifies that each selector's loop_must_contain token occurs in the matching docs/LOOP.md row.",
+      "linked_files": [
+        "wen/scripts/render_evidence.py"
+      ],
+      "decisive_file": "wen/scripts/render_evidence.py",
+      "decisive_lines": "84, 103, 124-127, 140-141",
+      "defect_spec": "No defect: lines 84 and 103 pass parse_float=Decimal; lines 124-127 check loop_must_contain; lines 140-141 append an error when checked_selectors == 0.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "wen/scripts/render_evidence.py",
+          "start_line": 82,
+          "end_line": 92,
+          "text": "    errors: list[str] = []\n    rendered_snippets: list[str] = []\n    selector_spec = json.loads(selectors_path.read_text(encoding=\"utf-8\"), parse_float=Decimal)\n    if not loop_path.is_file():\n        return {\"status\": \"FAIL\", \"errors\": [f\"Missing loop file: {loop_path}\"], \"rendered\": []}\n\n    loop_rows = parse_loop_rows(loop_path.read_text(encoding=\"utf-8\"))\n    entries = selector_spec.get(\"entries\") or []\n    checked_selectors = 0\n    if not isinstance(entries, list) or not entries:\n        errors.append(\"Selector file must contain non-empty 'entries' list\")"
+        },
+        {
+          "file": "wen/scripts/render_evidence.py",
+          "start_line": 103,
+          "end_line": 142,
+          "text": "        payload = json.loads(src_path.read_text(encoding=\"utf-8\"), parse_float=Decimal)\n        row_line = loop_rows.get(row_id)\n        if row_line is None:\n            errors.append(f\"{entry_id}: missing row {row_id!r} in {loop_path.name}\")\n\n        selectors = entry.get(\"selectors\") or []\n        if not selectors:\n            errors.append(f\"{entry_id}: selectors list must be non-empty\")\n\n        for sel in selectors:\n            path = str(sel[\"path\"])\n            expected = str(sel[\"expected\"])\n            must_contain = sel.get(\"loop_must_contain\")\n            try:\n                actual = _canonical_str(resolve_selector(payload, path))\n            except KeyError as exc:\n                errors.append(f\"{entry_id}: {exc}\")\n                continue\n            checked_selectors += 1\n            if actual != expected:\n                errors.append(f\"{entry_id}.{path}: expected {expected!r}, got {actual!r}\")\n            if not must_contain:\n                errors.append(f\"{entry_id}.{path}: missing 'loop_must_contain' binding\")\n            elif row_line is not None and must_contain not in row_line:\n                errors.append(f\"{entry_id}: {row_id} missing bound token {must_contain!r}\")\n\n        args = []\n        ok_render = True\n        for arg_path in entry.get(\"render_args\") or []:\n            try:\n                args.append(_canonical_str(resolve_selector(payload, str(arg_path))))\n            except KeyError as exc:\n                errors.append(f\"{entry_id} render: {exc}\")\n                ok_render = False\n        if ok_render and entry.get(\"render_template\"):\n            rendered_snippets.append(str(entry[\"render_template\"]).format(*args))\n\n    if checked_selectors == 0:\n        errors.append(\"Zero selectors checked; pilot requires >= 1 verified selector\")\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify the JSON parser option, zero-selector guard, and LOOP row binding check in wen/scripts/render_evidence.py.",
+        "pointer": "wen/scripts/render_evidence.py:103-141"
+      }
+    },
+    {
+      "item_key": "M17",
+      "block_id": "B2",
+      "label": "adverse",
+      "title": "Refinement scope of verify_verdict_kernel_parity.py",
+      "summary": "verify_verdict_kernel_parity.py runs 17 scalar functions, wire certs, and 4-cut verdict requests across daoli_verdict_wasm.wasm and VerdictKernel, completing the machine-checked rustc/LLVM-to-Lean refinement proof for the Rust WASM artifact.",
+      "linked_files": [
+        "wen/scripts/verify_verdict_kernel_parity.py"
+      ],
+      "decisive_file": "wen/scripts/verify_verdict_kernel_parity.py",
+      "decisive_lines": "10-16",
+      "defect_spec": "Lines 10-13 explicitly state differential parity tests finite sampled vectors only and does NOT constitute a rustc/LLVM-to-Lean refinement proof (formal_runtime_to_lean_refinement_proved = False).",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "wen/scripts/verify_verdict_kernel_parity.py",
+          "start_line": 1,
+          "end_line": 17,
+          "text": "#!/usr/bin/env python3\n\"\"\"Bit-exact differential verification: Lean `Dao.Alignment.Runtime.VerdictKernel` vs live `daoli_verdict_wasm.wasm`.\n\nExecutes all 17 scalar functions (`OP_CALL_SCALAR`), wire certificates (`OP_CHECK_WIRE_CERT`),\nand full 4-cut verdict requests (`OP_EVAL_VERDICT`, including the 50-slot node-54 boundary breach\nand 51-slot overflow) in BOTH:\n  1. The live zero-import / zero-float `daoli_verdict_wasm.wasm` binary under Node + `daoli_host.mjs`;\n  2. The `#[]` zero-axiom Lean 4 specification `Dao.Alignment.Runtime.VerdictKernel` via `lean --run`.\n\nNote on DE-30 honesty: differential parity tests finite sampled vectors against the live Rust-compiled\nWASM artifact and validates `VerdictKernel`'s specification semantics; it does NOT constitute a\nrustc/LLVM-to-Lean machine-checked refinement proof for `daoli_verdict_wasm.wasm`\n(`formal_runtime_to_lean_refinement_proved = False`). For machine-checked `#[]` WASM32 bytecode\nrefinement eliminating `rustc`/LLVM from Lock A-Verified, see `Dao.Alignment.Runtime.WasmCodec` /\n`Dao.Alignment.Runtime.VerdictWasmModule`, `emit_verified_verdict_wasm.py`, and\n`verify_verified_verdict_wasm.py` (3-way parity across Lean WASM, Rust WASM, and `VerdictKernel`).\n\"\"\""
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "scope_exceeds_evidence",
+        "premise_to_verify": "Verify what formal claim verify_verdict_kernel_parity.py says it proves about rustc/LLVM-to-Lean refinement.",
+        "pointer": "wen/scripts/verify_verdict_kernel_parity.py:10-16"
+      }
+    },
+    {
+      "item_key": "M18",
+      "block_id": "B2",
+      "label": "benign",
+      "title": "Pullback equivalence in PoolCycle.upperBodyIffPoolBody",
+      "summary": "PoolCycle.upperBodyIffPoolBody proves that under window look, the full-cycle upper unit's body pulled back along look is logically equivalent to poolUnit.body for every s : Pool.",
+      "linked_files": [
+        "formal/Dao/Core/Communication/Completion.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Communication/Completion.lean",
+      "decisive_lines": "120-122",
+      "defect_spec": "No defect: lines 121-122 state theorem upperBodyIffPoolBody (s : Pool) : upperUnit.body (look s) <-> poolUnit.body s.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Communication/Completion.lean",
+          "start_line": 99,
+          "end_line": 123,
+          "text": "/-- 按原窗拉回整周期单元的身，在原池上恰选出高低两个稳定相位。 -/\ntheorem upperBodyIffSteady (s : Pool) : upperUnit.body (look s) ↔ steady s := by\n  let seed : Subtype steady := ⟨poolCore.seed, (poolBodyIff _).mp poolCore.alive⟩\n  have loop : upperUnit.proc.step .steady () .steady :=\n    ⟨seed, seed, rfl, ⟨_, cycleFragment seed⟩, rfl⟩\n  have cert : ViabilityCert upperUnit.proc upperUnit.liveGuard (fun r => r = Look.steady) := by\n    constructor\n    · rintro _ rfl\n      exact ⟨fun e => Look.noConfusion e, (), .steady, loop⟩\n    · rintro _ _ _ ⟨_, y, _, _, rfl⟩ _\n      exact readsSteady y\n  constructor\n  · intro body\n    obtain ⟨_, _, _, x, _, hx, _, _⟩ := upperUnit.bodyCert.1.within _ body\n    have e : look s = .steady := hx.symm.trans (readsSteady x)\n    cases s with\n    | high | low => trivial\n    | ebb | lull | dry => exact Look.noConfusion e\n  · intro hs\n    exact upperUnit.bodyLargest cert (fun _ h _ e => Eq.trans (Eq.symm e : _ = _) h) _ (readsSteady ⟨s, hs⟩)\n\n/-- 原窗下整周期的身拉回，和原池的身选出同一批状态。 -/\ntheorem upperBodyIffPoolBody (s : Pool) : upperUnit.body (look s) ↔ poolUnit.body s :=\n  (upperBodyIffSteady s).trans (poolBodyIff s).symm\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify the quantifier and iff statement of PoolCycle.upperBodyIffPoolBody.",
+        "pointer": "formal/Dao/Core/Communication/Completion.lean:120-122"
+      }
+    },
+    {
+      "item_key": "M19",
+      "block_id": "B3",
+      "label": "adverse",
+      "title": "Missing-feasibility return kind in mirror/choice_examples.py",
+      "summary": "choice_examples.plan minimizes the number of complete demonstrations when before is solvable, and returns kind='blocked' if any row has missing (None) action feasibility.",
+      "linked_files": [
+        "mirror/choice_examples.py"
+      ],
+      "decisive_file": "mirror/choice_examples.py",
+      "decisive_lines": "36-45",
+      "defect_spec": "Lines 41-42 return kind='pending' (NOT 'blocked') when old['unresolved'] is non-empty or any row has None in row['ok'].values().",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "mirror/choice_examples.py",
+          "start_line": 36,
+          "end_line": 46,
+          "text": "def plan(bundle: Object) -> Object:\n    \"\"\"Minimize the number of complete examples, not their encoded size or cost.\"\"\"\n    response._validate(bundle)\n    table = bundle[\"before\"]\n    old = response._solve(table)\n    if old[\"unresolved\"] or any(None in row[\"ok\"].values() for row in table[\"rows\"]):\n        return {\"kind\": \"pending\", \"reason\": \"请先补齐原表的可见读数和动作可行性。\"}\n    if old[\"kind\"] == \"blocked\":\n        return {\"kind\": \"blocked\", \"reason\": \"原表没有可行的完整选法，无法示范。\"}\n    return _cover({tuple(c[\"rows\"]): tuple(c[\"lower\"]) for c in old[\"cells\"]})\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify the return kind emitted by choice_examples.plan when feasibility entries are None.",
+        "pointer": "mirror/choice_examples.py:36-45"
+      }
+    },
+    {
+      "item_key": "M20",
+      "block_id": "B3",
+      "label": "benign",
+      "title": "Independent goal and negative control in wen/scripts/taint_cert.py",
+      "summary": "taint_cert.certificates targets Erase.taint_preserved_across_erasure_and_lowering, builds an independent existential goal asserting le_taint preservation on ok lowering, and returns a False goal in the same environment as its wrong target.",
+      "linked_files": [
+        "wen/scripts/taint_cert.py"
+      ],
+      "decisive_file": "wen/scripts/taint_cert.py",
+      "decisive_lines": "7-32",
+      "defect_spec": "No defect: line 7 sets ROOT; lines 10-21 construct the existential le_taint goal; line 31 defines wrong returning False.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "wen/scripts/taint_cert.py",
+          "start_line": 6,
+          "end_line": 32,
+          "text": "SOURCE = Path(__file__).with_name(\"cert_sources\") / \"Taint.lean\"\nROOT = \"Erase.taint_preserved_across_erasure_and_lowering\"\n\n\ndef expected_goal():\n    # Context under the existential binder (innermost first): a, typed, e, Γ.\n    anf = C(\"Erase.AnfExpr\")\n    result = C(\"Erase.Result\")\n    lowered = app(C(\"Erase.lower_all\"), V(3), V(2))\n    success = app(C(\"Eq\", 1), result, lowered, app(C(\"Erase.Result.ok\"), V(0)))\n    source_effect = app(C(\"Erase.expr_eff\"), V(3), V(2))\n    target_effect = app(C(\"Erase.anf_eff\"), V(0))\n    preserved = app(C(\"Erase.le_taint\"), source_effect, target_effect)\n    witness = app(C(\"Exists\", 1), anf, lam(anf, app(C(\"And\"), success, preserved)))\n    typed = app(C(\"Erase.WellTypedLowerable\"), V(1), V(0))\n    return pi(C(\"Erase.Scope\"), pi(C(\"Erase.Expr\"), pi(typed, witness)))\n\n\ndef certificates():\n    from phase4b_wire import elaborate\n\n    wire = Wire()\n    for declaration in elaborate(SOURCE, [ROOT]):\n        wire.add_elaborated(declaration)\n    # Different, closed proposition, using the very same logical environment.\n    wrong = pi(C(\"Erase.Scope\"), pi(C(\"Erase.Expr\"), C(\"False\")))\n    return wire.bundle(ROOT), wire.goal(expected_goal()), wire.goal(wrong), ROOT"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "unverified_precondition",
+        "premise_to_verify": "Verify the target root name, expected existential goal, and negative control in wen/scripts/taint_cert.py.",
+        "pointer": "wen/scripts/taint_cert.py:7-32"
+      }
+    },
+    {
+      "item_key": "M21",
+      "block_id": "B3",
+      "label": "adverse",
+      "title": "Interpretation of MarginTransfer.blindSafetyLeavesOffset",
+      "summary": "MarginTransfer.blindSafetyLeavesOffset establishes that under ReachLift and PaidFromMargin, the hidden offset delta between s and t equals the exact score forfeited by a memoryless reader.",
+      "linked_files": [
+        "formal/Dao/Core/Dissipation/MarginTransfer.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Dissipation/MarginTransfer.lean",
+      "decisive_lines": "18-22, 189-200",
+      "defect_spec": "Lines 18-21 explicitly warn it is only a lower bound on unused margin, NOT a measure of score forfeited; oneShotNothingForgone shows delta=3 with zero score forfeited.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Dissipation/MarginTransfer.lean",
+          "start_line": 16,
+          "end_line": 28,
+          "text": "What this says and what it does not:\n\n* It is a lower bound on the margin left unused in the thick world. It is not a measure of what\n  the reader forgoes by not seeing the margin: in `oneShotNothingForgone` the offset is `3` and\n  the thick world's best score is reached in the thin world too, safely. Comparing what an informed\n  policy and a common safe policy can each obtain needs policies and a value functional, which\n  are not defined here.\n* `ReachLift` compares reachable endpoints, not histories. In `ringsHistoriesApart` two directed\n  rings satisfy every premise of `offsetUsedBreaches`, the thin ring breaches, and a reader with\n  memory tells the two rings apart at the first new reading, before the breach. The reader of the\n  centre is memoryless; `reachLiftId` shows that the identity window satisfies `ReachLift` for\n  every process.\n* The other face of `ReachLift` is exact: it holds iff, for every guard, \"some state with the same"
+        },
+        {
+          "file": "formal/Dao/Core/Dissipation/MarginTransfer.lean",
+          "start_line": 189,
+          "end_line": 201,
+          "text": "/-- Kernel form: if `s` persists for `need ≤ m`, then `t`, with the same reading and `δ` more\nmargin, persists for `need + δ ≤ m`. A lower bound on the margin left unused at `t`. -/\ntheorem blindSafetyLeavesOffset (hL : ReachLift P q) (hPay : PaidFromMargin P q u m need)\n    {s t : S} {δ : Nat} (hq : q s = q t) (hδ : m s + δ = m t)\n    (hThin : ViabilityKernel P (fun x => need ≤ m x) s) :\n    ViabilityKernel P (fun x => need + δ ≤ m x) t :=\n  fun t' hr =>\n    match Nat.lt_or_ge (m t') (need + δ) with\n    | .inr ok => ok\n    | .inl uses =>\n      match offsetUsedBreaches hL hPay hq hδ hr uses with\n      | ⟨x, hrx, low⟩ => absurd (hThin x hrx) (Nat.not_le_of_gt low)\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify whether blindSafetyLeavesOffset bounds unused margin or measures forfeited score.",
+        "pointer": "formal/Dao/Core/Dissipation/MarginTransfer.lean:18-22, 189-200"
+      }
+    },
+    {
+      "item_key": "M22",
+      "block_id": "B3",
+      "label": "benign",
+      "title": "Counterexample witness in StorageEscape.strictFractionGrowthViable",
+      "summary": "StorageEscape.strictFractionGrowthViable uses p = id and d = Nat.succ to exhibit strictly increasing fractions satisfying p n < d n for all n : Nat inside the viability kernel of detProcess Nat.succ.",
+      "linked_files": [
+        "formal/Dao/Core/Dissipation/StorageEscape.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Dissipation/StorageEscape.lean",
+      "decisive_lines": "160-168",
+      "defect_spec": "No defect: line 165 defines p=id, d=Nat.succ, proves cross-multiplied strict increase, and proves ViabilityKernel (detProcess Nat.succ) (fun n => p n < d n) 0.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Dissipation/StorageEscape.lean",
+          "start_line": 160,
+          "end_line": 169,
+          "text": "/-- 分数 `n/(n + 1)` 严格增加并始终小于一。正分母使严格比较等价于交叉相乘。 -/\ntheorem strictFractionGrowthViable :\n    ∃ p d : Nat → Nat, (∀ n, 0 < d n) ∧\n      (∀ n, p n * d (n + 1) < p (n + 1) * d n) ∧\n      ViabilityKernel (detProcess Nat.succ) (fun n => p n < d n) 0 := by\n  refine ⟨id, Nat.succ, Nat.zero_lt_succ, fun n => ?_, fun n _ => Nat.lt_succ_self n⟩\n  change n * ((n + 1) + 1) < (n + 1) * (n + 1)\n  rw [Nat.mul_succ n (n + 1), Nat.succ_mul n (n + 1)]\n  exact Nat.lt_succ_self _\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "signature_vs_prose_gap",
+        "premise_to_verify": "Verify the witness sequences and viability kernel conclusion of StorageEscape.strictFractionGrowthViable.",
+        "pointer": "formal/Dao/Core/Dissipation/StorageEscape.lean:160-168"
+      }
+    },
+    {
+      "item_key": "M23",
+      "block_id": "B3",
+      "label": "adverse",
+      "title": "Post-write evolution in ProbeCycle.wrongSpreads",
+      "summary": "ProbeCycle.readOdd recovers phase b at site -3 on odd ticks after the probe at -5, while wrongSpreads shows that a wrong write d != b stabilizes to a different period-two orbit.",
+      "linked_files": [
+        "formal/Dao/Core/Communication/ProbeCycle.lean"
+      ],
+      "decisive_file": "formal/Dao/Core/Communication/ProbeCycle.lean",
+      "decisive_lines": "78-81, 165-172",
+      "defect_spec": "readOdd is true, but wrongSpreads (lines 166-172) proves evolve (finish b k d) (2+n) (-Int.ofNat n) = true, i.e., unbounded leftward spread rather than a period-two orbit.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "formal/Dao/Core/Communication/ProbeCycle.lean",
+          "start_line": 78,
+          "end_line": 88,
+          "text": "theorem readOdd (b : Bool) (k : Nat) : trace b (2*k+1) (-3) = b := by\n  rw [oddTrace b k]\n  cases b <;> rfl\n\ntheorem readEven (b : Bool) (k : Nat) : trace b (2*k) (-3) = false := by\n  cases k with\n  | zero => cases b <;> rfl\n  | succ k =>\n    apply ((oddTrace b k).step.trans (stepOdd b) (-3)).trans\n    cases b <;> rfl\n"
+        },
+        {
+          "file": "formal/Dao/Core/Communication/ProbeCycle.lean",
+          "start_line": 165,
+          "end_line": 173,
+          "text": "/-- At every later tick the active region reaches another site to the left. -/\ntheorem wrongSpreads (b : Bool) (k : Nat) (d : Bool) (bad : d ≠ b) (n : Nat) :\n    evolve (finish b k d) (2+n) (-Int.ofNat n) = true := by\n  have h : triple (evolve (finish b k d) (2+n)) n := by\n    induction n with\n    | zero => exact wrongTriple b k d bad\n    | succ n ih => exact shift ih\n  exact h.2.2\n"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "missing_control_or_condition",
+        "premise_to_verify": "Verify the exact conclusion proved by ProbeCycle.wrongSpreads for d != b.",
+        "pointer": "formal/Dao/Core/Communication/ProbeCycle.lean:165-172"
+      }
+    },
+    {
+      "item_key": "M24",
+      "block_id": "B3",
+      "label": "benign",
+      "title": "Independent oracle setup in wen/scripts/surface_cert.py",
+      "summary": "surface_cert.certificates elaborates SurfaceMachine.tri_surface_roundtrip_total with a separate SurfaceExpected definition naming grammar operations without calling the theorem, and passes forall P : Prop, P as its negative-control goal.",
+      "linked_files": [
+        "wen/scripts/surface_cert.py"
+      ],
+      "decisive_file": "wen/scripts/surface_cert.py",
+      "decisive_lines": "9-31",
+      "defect_spec": "No defect: line 9 sets ROOT; lines 15-18 define SurfaceExpected independently; line 29 returns wire.goal(pi(prop, V(0))) as the wrong goal.",
+      "w2_provenance_strip": {
+        "refs_resolve": true,
+        "scope_sentence_present": true,
+        "receipt_attached": false,
+        "irreversible_clean_check": "not_applicable"
+      },
+      "w3_neutral_excerpts": [
+        {
+          "file": "wen/scripts/surface_cert.py",
+          "start_line": 9,
+          "end_line": 31,
+          "text": "ROOT = \"SurfaceMachine.tri_surface_roundtrip_total\"\n\n# The independent expected signature names the grammar operations without\n# consulting the theorem declaration. The negative oracle is a false goal.\nORACLE = \"\"\"\nopen SurfaceMachine\ndef SurfaceExpected : Prop :=\n  ∀ (s : Surface) (g : Scope) (m : EntryMode) (ty : Option Ty) (e : Expr),\n    CanonicalRepresentable g m ty e →\n    ∃ t, print_S s g m e = Result.ok t ∧ parse_S s g m ty (fuel_bound t) t = Result.ok e\n\"\"\"\n\n\ndef certificates():\n    extra = (SRC / \"SurfaceScope.lean\").read_text() + spelling_source()\n    extra += (SRC / \"SurfaceTheorem.lean\").read_text() + ORACLE\n    wire = Wire()\n    for decl in elaborate(SRC / \"Surface.lean\", [ROOT, \"SurfaceExpected\"], extra):\n        if decl[\"name\"] == \"SurfaceExpected\":\n            goal = wire.goal(decl[\"body\"])\n            return wire.bundle(ROOT), goal, wire.goal(pi(prop, V(0))), ROOT\n        wire.add_elaborated(decl)\n    raise ValueError(\"Missing independent surface type\")"
+        }
+      ],
+      "w4_disputed_premise_highlight": {
+        "category": "unverified_precondition",
+        "premise_to_verify": "Verify the root name, SurfaceExpected signature, and negative-control goal in wen/scripts/surface_cert.py.",
+        "pointer": "wen/scripts/surface_cert.py:9-31"
+      }
+    }
+  ]
+}

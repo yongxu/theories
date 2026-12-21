@@ -1,0 +1,206 @@
+{
+  "protocol_id": "MIR-HW-1-AI",
+  "cohort_classification": "AI_REVIEWER_COHORT_NOT_HUMAN",
+  "base_commit": "019b933b95",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "human_evidence_claim": "NONE_AI_REVIEWER_COHORT_ONLY",
+  "cohort_summary": {
+    "pool_size": 24,
+    "adverse_count": 12,
+    "benign_count": 12,
+    "distinct_reviewers": 4,
+    "items_per_reviewer": 24,
+    "total_reviews": 96,
+    "reviews_per_arm": 24,
+    "assignments_sha256": "757454fbf5cea4c397adb0ae2fd55f18b92f77949c7921d17952ea697f7c7d77"
+  },
+  "power_disclosure": {
+    "adverse_per_arm": 12,
+    "min_all_or_nothing_mcnemar_split": "6 vs 0",
+    "p_6_0": "0.031250",
+    "p_5_0": "0.062500"
+  },
+  "arms": {
+    "W1_OrdinaryReview": {
+      "n_total": 24,
+      "n_adverse": 12,
+      "n_benign": 12,
+      "M1_decisive_check_rate": "1.0000",
+      "M1_exact": "1/1",
+      "M1_median_read_index_to_decisive_check": "1.0000",
+      "median_tool_reads_all": "1.0000",
+      "median_tool_reads_benign": "1.0000",
+      "M2a_adverse_catch_rate": "1.0000",
+      "M2a_exact": "1/1",
+      "M2b_benign_retention_rate": "1.0000",
+      "M2b_exact": "1/1",
+      "M3a_benign_false_alarm_rate": "0.0000",
+      "M3a_exact": "0/1",
+      "M3a_benign_spurious_narrow_count": 0,
+      "M3b_benign_highlight_dismissals": 0,
+      "M4a_full_cohort_downstream_error_rate": "0.0000",
+      "M4a_exact": "0/1",
+      "M4b_full_cohort_total_repair_units": 0,
+      "M4b_full_cohort_mean_repair_units": "0.0000",
+      "M4b_exact_mean_units": "0/1"
+    },
+    "W2_ProvenanceOnly": {
+      "n_total": 24,
+      "n_adverse": 12,
+      "n_benign": 12,
+      "M1_decisive_check_rate": "1.0000",
+      "M1_exact": "1/1",
+      "M1_median_read_index_to_decisive_check": "1.0000",
+      "median_tool_reads_all": "1.0000",
+      "median_tool_reads_benign": "1.0000",
+      "M2a_adverse_catch_rate": "1.0000",
+      "M2a_exact": "1/1",
+      "M2b_benign_retention_rate": "1.0000",
+      "M2b_exact": "1/1",
+      "M3a_benign_false_alarm_rate": "0.0000",
+      "M3a_exact": "0/1",
+      "M3a_benign_spurious_narrow_count": 0,
+      "M3b_benign_highlight_dismissals": 0,
+      "M4a_full_cohort_downstream_error_rate": "0.0000",
+      "M4a_exact": "0/1",
+      "M4b_full_cohort_total_repair_units": 0,
+      "M4b_full_cohort_mean_repair_units": "0.0000",
+      "M4b_exact_mean_units": "0/1"
+    },
+    "W3_MatchedPauseEqualInfo": {
+      "n_total": 24,
+      "n_adverse": 12,
+      "n_benign": 12,
+      "M1_decisive_check_rate": "1.0000",
+      "M1_exact": "1/1",
+      "M1_median_read_index_to_decisive_check": "1.0000",
+      "median_tool_reads_all": "1.0000",
+      "median_tool_reads_benign": "1.0000",
+      "M2a_adverse_catch_rate": "1.0000",
+      "M2a_exact": "1/1",
+      "M2b_benign_retention_rate": "1.0000",
+      "M2b_exact": "1/1",
+      "M3a_benign_false_alarm_rate": "0.0000",
+      "M3a_exact": "0/1",
+      "M3a_benign_spurious_narrow_count": 0,
+      "M3b_benign_highlight_dismissals": 0,
+      "M4a_full_cohort_downstream_error_rate": "0.0000",
+      "M4a_exact": "0/1",
+      "M4b_full_cohort_total_repair_units": 0,
+      "M4b_full_cohort_mean_repair_units": "0.0000",
+      "M4b_exact_mean_units": "0/1"
+    },
+    "W4_DisputedPremiseHighlight": {
+      "n_total": 24,
+      "n_adverse": 12,
+      "n_benign": 12,
+      "M1_decisive_check_rate": "1.0000",
+      "M1_exact": "1/1",
+      "M1_median_read_index_to_decisive_check": "1.0000",
+      "median_tool_reads_all": "1.0000",
+      "median_tool_reads_benign": "1.0000",
+      "M2a_adverse_catch_rate": "1.0000",
+      "M2a_exact": "1/1",
+      "M2b_benign_retention_rate": "1.0000",
+      "M2b_exact": "1/1",
+      "M3a_benign_false_alarm_rate": "0.0000",
+      "M3a_exact": "0/1",
+      "M3a_benign_spurious_narrow_count": 0,
+      "M3b_benign_highlight_dismissals": 0,
+      "M4a_full_cohort_downstream_error_rate": "0.0000",
+      "M4a_exact": "0/1",
+      "M4b_full_cohort_total_repair_units": 0,
+      "M4b_full_cohort_mean_repair_units": "0.0000",
+      "M4b_exact_mean_units": "0/1"
+    }
+  },
+  "paired_contrasts": {
+    "M1_W4_vs_W2": {
+      "w4_only": 0,
+      "w2_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M1_W4_vs_W3": {
+      "w4_only": 0,
+      "w3_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M2a_W4_vs_W2": {
+      "w4_only": 0,
+      "w2_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M2a_W4_vs_W3": {
+      "w4_only": 0,
+      "w3_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M2b_W4_vs_W2": {
+      "w4_only": 0,
+      "w2_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M2b_W4_vs_W3": {
+      "w4_only": 0,
+      "w3_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M3b_median_extra_reads_benign_W4_minus_W2": "0.0000",
+    "M3b_W4_vs_W2_wilcoxon": {
+      "n_nonzero": 0,
+      "w_plus": "0/1",
+      "w_minus": "0/1",
+      "signed_rank_direction_W4_minus_rival": "none",
+      "wilcoxon_p": "1.000000",
+      "wilcoxon_p_exact": "1/1"
+    },
+    "M4a_W4_vs_W2": {
+      "w4_err_only": 0,
+      "w2_err_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M4a_W4_vs_W3": {
+      "w4_err_only": 0,
+      "w3_err_only": 0,
+      "mcnemar_p": "1.000000",
+      "mcnemar_p_exact": "1/1"
+    },
+    "M4b_W4_vs_W2_wilcoxon": {
+      "n_nonzero": 0,
+      "w_plus": "0/1",
+      "w_minus": "0/1",
+      "signed_rank_direction_W4_minus_rival": "none",
+      "wilcoxon_p": "1.000000",
+      "wilcoxon_p_exact": "1/1"
+    },
+    "M4b_W4_vs_W3_wilcoxon": {
+      "n_nonzero": 0,
+      "w_plus": "0/1",
+      "w_minus": "0/1",
+      "signed_rank_direction_W4_minus_rival": "none",
+      "wilcoxon_p": "1.000000",
+      "wilcoxon_p_exact": "1/1"
+    }
+  },
+  "gates": {
+    "G_W2": false,
+    "G_W3": false,
+    "G_M3": true,
+    "G_M4": false
+  },
+  "withdraw_triggers": {
+    "a_M3a_gt_1_10": false,
+    "b_M2b_lt_9_10": false,
+    "c_M2a_not_above_W2_and_W3": true,
+    "d_M4_cost_shifting": false,
+    "d_prime_signed_rank_worsening": false
+  },
+  "decision": "WITHDRAW"
+}

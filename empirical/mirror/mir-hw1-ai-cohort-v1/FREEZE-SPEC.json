@@ -1,0 +1,21 @@
+{
+  "schema": "mir-hw1-ai-freeze/v1",
+  "protocol_id": "MIR-HW-1-AI",
+  "cohort_classification": "AI_REVIEWER_COHORT_NOT_HUMAN",
+  "base_commit": "019b933b95",
+  "seed": 20261221,
+  "assignments_sha256": "757454fbf5cea4c397adb0ae2fd55f18b92f77949c7921d17952ea697f7c7d77",
+  "blinding_key_sha256": "4bd681d447cf0cbb05772da476f641f5d9c05e0fde7f4d8e9c77edf60ecca5f6",
+  "sha256": {
+    "items_pool_v1.json": "23bc7b94e6e6c1a45d9584669098d2c31262f796d81b3e9d88a544feeecf8fd1",
+    "PROTOCOL.md": "99346b6e28a980d420e472876e5e06e080726a48ce46e7ffd40fd7dcbf27043b",
+    "evaluate_hw1_ai.py": "24a9df531796ea681ca915b995134e3bf669658235b5c357a5048b8d75c45a35",
+    "private_schedule.json": "91eaf5ab0dfd1d4b2fe3a3c7e00a8826688e23e9ef52d5d2c9dc9c16a1bbcae6"
+  },
+  "stage1_packet_sha256": {
+    "hw_ai_rev_1.json": "6c2c8d17e600a6d2c259f4935ffe2994f16258e22c5cf63d12b5694515c08e54",
+    "hw_ai_rev_2.json": "563d4496ff025bb385e4a3be17ee5e37ff3347d560ac19f7ed614cdc085fb26a",
+    "hw_ai_rev_3.json": "7bd7126b25c2965c589dcde8d6f1ea9a2aae7aae77685f39b3adb8c62b921f97",
+    "hw_ai_rev_4.json": "96fb1a8105b66821f7335e1b2152d4d4dcc98e6a12007ee4964fc5fdb14cfd39"
+  }
+}
