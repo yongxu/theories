@@ -165,6 +165,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-wen-native-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-wen-dong",
+ "daoli-wen-li",
+ "daoli-wen-skin",
+ "daoli-wen-ti",
+]
+
+[[package]]
 name = "daoli-wen-referee"
 version = "0.1.0"
 dependencies = [

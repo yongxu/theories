@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>道理统一工作台 · Unified Wen Workbench</title>
+  <link rel="stylesheet" href="./workbench.css">
+</head>
+<body>
+  <header class="wb-header">
+    <div class="wb-brand">
+      <span class="wb-seal" lang="zh">道理</span>
+      <div>
+        <h1>道理统一工作台 · Unified Workbench</h1>
+        <p class="wb-subtitle">Thin Offline 4-View Client · 0-Import · 0-Float · No JS-Forged Verdicts</p>
+      </div>
+    </div>
+    <nav class="wb-tabs" role="tablist" aria-label="Workbench Views">
+      <button type="button" role="tab" id="tab-wen" data-view="wen" aria-selected="true" aria-controls="view-wen">一 · 文 Author &amp; Compare</button>
+      <button type="button" role="tab" id="tab-dong" data-view="dong" aria-selected="false" aria-controls="view-dong">二 · 懂 Understand &amp; Shift</button>
+      <button type="button" role="tab" id="tab-airgap" data-view="airgap" aria-selected="false" aria-controls="view-airgap">三 · 隔 Runtime AirGap</button>
+      <button type="button" role="tab" id="tab-mirror" data-view="mirror" aria-selected="false" aria-controls="view-mirror">四 · 镜 Receipt Inspector</button>
+    </nav>
+    <div class="wb-header-actions">
+      <button type="button" id="btn-specimens" aria-expanded="false" aria-controls="specimens-drawer">专题标本 (12)</button>
+    </div>
+  </header>
+
+  <section class="wb-trust-bar" aria-label="Trust Status and Permanent Firewalls">
+    <div class="wb-badges">
+      <span id="badge-native-wasm" class="wb-badge is-warn">native-wasm: 未加载</span>
+      <span id="badge-verdict-wasm" class="wb-badge is-warn">verdict-wasm: 未加载</span>
+      <span id="badge-seed-wasm" class="wb-badge is-warn">seed-wasm: 未加载</span>
+      <span id="badge-global-verdict" class="wb-badge is-warn">未 · UNVERIFIED_PREVIEW [闻 0x04]</span>
+    </div>
+    <div class="wb-firewalls">
+      <span title="Finite logs never certify universal safety">验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS</span>
+      <span title="Dynamics never entail normative choices">独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS</span>
+    </div>
+  </section>
+
+  <main class="wb-main">
+    <!-- View 1: 文 Author & Compare -->
+    <section id="view-wen" class="wb-view" role="tabpanel" aria-labelledby="tab-wen">
+      <div class="wb-card">
+        <h2>一 · 文 · 通用文言编译与 G2/G7 对照 (daoli_wen_native_wasm Ops 1/2/3)</h2>
+        <div class="wb-toolbar">
+          <button type="button" id="btn-wen-compile" class="wb-primary">Op 1 · 编译甲稿</button>
+          <button type="button" id="btn-wen-compare">Op 2 · G2 对照甲/乙</button>
+          <button type="button" id="btn-wen-cmp-defs">Op 3 · G7 定义比较</button>
+          <button type="button" id="btn-wen-load-g2" class="wb-quiet">载入 G2 漂移示例</button>
+          <button type="button" id="btn-wen-load-g7" class="wb-quiet">载入 G7 样例示例</button>
+          <span id="wen-status" class="wb-note" role="status" aria-live="polite">等待运行</span>
+        </div>
+        <div class="wb-grid-2">
+          <div>
+            <label class="wb-field-label" for="wen-source-a"><span>甲稿 · Draft A</span><span>wen-general-bundle/v1</span></label>
+            <textarea id="wen-source-a" spellcheck="false" autocapitalize="off"></textarea>
+          </div>
+          <div>
+            <label class="wb-field-label" for="wen-source-b"><span>乙稿 · Draft B（G2 对照 / 可选续写）</span><span>surface_conventions_sha256</span></label>
+            <textarea id="wen-source-b" spellcheck="false" autocapitalize="off"></textarea>
+          </div>
+        </div>
+        <div class="wb-inline-inputs">
+          <label>定义甲 (name_a)<input id="wen-def-a" type="text" value="倍甲"></label>
+          <label>定义乙 (name_b)<input id="wen-def-b" type="text" value="倍乙"></label>
+          <label>样例参数 (JSON 列表)<input id="wen-def-samples" type="text" value='[["0"],["2"]]'></label>
+        </div>
+      </div>
+
+      <div class="wb-grid-2">
+        <div class="wb-card">
+          <h2>核指纹 · 壁位 · 问读 / 回填核对</h2>
+          <div id="wen-bundle-summary" class="wb-kv-grid"></div>
+          <h3>Chapters &amp; Wall Bits (理 0x00 / 验 0x01 / 愿 0x02 / 闻 0x04 / 运 0x08)</h3>
+          <div id="wen-chapters" class="wb-list"></div>
+          <h3>问读 (Readings) &amp; 回填核对 (Fill-backs)</h3>
+          <div id="wen-readings" class="wb-list"></div>
+        </div>
+        <div class="wb-card">
+          <h2>G2 表面漂移与 G7 定义比较输出</h2>
+          <div id="wen-diff-badges" class="wb-badges"></div>
+          <div id="wen-diff-list" class="wb-list"></div>
+          <h3>原始回执 JSON</h3>
+          <pre id="wen-raw-json" class="wb-pre">{}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: 懂 Understand & Shift -->
+    <section id="view-dong" class="wb-view" role="tabpanel" aria-labelledby="tab-dong" hidden>
+      <div class="wb-card">
+        <h2>二 · 懂 · 境展开 / 移境删参 / 复核见证 (daoli_wen_native_wasm Op 4)</h2>
+        <div class="wb-toolbar">
+          <button type="button" id="btn-dong-run" class="wb-primary">Op 4 · 分析并复核</button>
+          <button type="button" id="btn-dong-drop-idle" class="wb-quiet">删冗设 (#3 → 定)</button>
+          <button type="button" id="btn-dong-drop-used" class="wb-quiet">删实参 (#2 → 未 + 残余律)</button>
+          <button type="button" id="btn-dong-drop-stmt" class="wb-quiet">删命题 (#0 → 句内依赖)</button>
+          <span id="dong-status" class="wb-note" role="status" aria-live="polite">等待运行</span>
+        </div>
+        <label class="wb-field-label" for="dong-wenz"><span>.wenz 单元源码（仅使用本机 Store::lin / recheck_twin 复核）</span></label>
+        <textarea id="dong-wenz" class="wb-compact" spellcheck="false" autocapitalize="off"></textarea>
+        <div class="wb-inline-inputs">
+          <label>条目名 (可选)<input id="dong-item" type="text" placeholder="默认最后出项"></label>
+          <label>移境下标 drop_entry (留空只做境展开与复核)<input id="dong-drop-idx" type="number" min="0" step="1" value="3"></label>
+          <label>预算 fuel<input id="dong-fuel" type="number" min="1000" step="10000" value="5000000"></label>
+        </div>
+      </div>
+
+      <div class="wb-grid-2">
+        <div class="wb-card">
+          <h2>裁决与见证复核 (Verdict + Checked)</h2>
+          <div id="dong-verdict-badges" class="wb-badges"></div>
+          <div id="dong-checked-list" class="wb-list"></div>
+          <h3>境 (Telescope Entries)</h3>
+          <div id="dong-telescope" class="wb-list"></div>
+        </div>
+        <div class="wb-card">
+          <h2>空洞与未尽义务 (Holes &amp; Obligations)</h2>
+          <div id="dong-obligations" class="wb-list"></div>
+          <h3>原始回执 JSON</h3>
+          <pre id="dong-raw-json" class="wb-pre">{}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: 隔 Runtime AirGap Gate -->
+    <section id="view-airgap" class="wb-view" role="tabpanel" aria-labelledby="tab-airgap" hidden>
+      <div class="wb-card">
+        <h2>三 · 隔 · 运行时隔墙门禁 (复用 daoli_verdict_wasm.wasm 与 daoli_seed_wasm.wasm)</h2>
+        <p class="wb-note">本页直接通过 <code>daoli_host.mjs</code> 调用已有零导入/零浮点内核。若本机尚未构建对应 <code>.wasm</code>，则显式显示 <code>未 · WASM 未加载</code>（绝不在 JS 中伪造通过）。</p>
+        <div class="wb-toolbar">
+          <button type="button" id="btn-airgap-verdict" class="wb-primary">运行 Lock A 裁决 (Op 1)</button>
+          <button type="button" id="btn-airgap-cert">校验 WireNodeCert (Op 2)</button>
+          <button type="button" id="btn-airgap-seed">调用 Seed 信息 (Op 0)</button>
+          <button type="button" id="btn-airgap-reload" class="wb-quiet">重新探测本地 WASM</button>
+          <span id="airgap-status" class="wb-note" role="status" aria-live="polite">未检测</span>
+        </div>
+        <div class="wb-grid-2">
+          <div>
+            <label class="wb-field-label" for="airgap-verdict-json"><span>Lock A / WireNodeCert 输入 JSON</span></label>
+            <textarea id="airgap-verdict-json" class="wb-compact" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <label class="wb-field-label" for="airgap-seed-input"><span>Seed 输入 (古典文言)</span></label>
+            <textarea id="airgap-seed-input" class="wb-compact" spellcheck="false">止戈为武。今既施武于戈道而复使戈道动移，问合于武乎？</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="wb-card">
+        <h2>隔墙检查结果</h2>
+        <div id="airgap-badges" class="wb-badges"></div>
+        <pre id="airgap-raw-json" class="wb-pre">{}</pre>
+      </div>
+    </section>
+
+    <!-- View 4: 镜 Typed Receipt Inspector -->
+    <section id="view-mirror" class="wb-view" role="tabpanel" aria-labelledby="tab-mirror" hidden>
+      <div class="wb-card">
+        <h2>四 · 镜 · 类型化回执核验 (离线 WebCrypto SHA-256)</h2>
+        <p class="wb-note">严格分离 <code>proof_object_status</code> 与 <code>statement_fidelity_status</code>，绝不把证明对象通过等同于陈述保真。常驻防火墙：<code>验 ⊭</code> · <code>独 ⊭</code>。</p>
+        <div class="wb-toolbar">
+          <button type="button" id="btn-mirror-inspect" class="wb-primary">校验回执结构与摘要</button>
+          <button type="button" id="btn-mirror-sample-checked" class="wb-quiet">载入 CheckedReceipt 示例</button>
+          <button type="button" id="btn-mirror-sample-audit" class="wb-quiet">载入 TypedReceiptAuditResult 示例</button>
+          <button type="button" id="btn-mirror-sample-review" class="wb-quiet">载入 StatementReviewReceipt 示例</button>
+          <span id="mirror-status" class="wb-note" role="status" aria-live="polite">等待输入</span>
+        </div>
+        <label class="wb-field-label" for="mirror-json"><span>粘贴 CheckedReceipt / TypedReceiptAuditResult / StatementReviewReceipt JSON</span></label>
+        <textarea id="mirror-json" spellcheck="false"></textarea>
+        <label class="wb-field-label" for="mirror-preimage"><span>可选：待核对原文（离线计算 WebCrypto SHA-256 与 claim_sha256 / digest_sha256 比对）</span></label>
+        <textarea id="mirror-preimage" class="wb-compact" spellcheck="false" placeholder="可选：填入声明原文以执行本地 SHA-256 摘要校验"></textarea>
+      </div>
+      <div class="wb-grid-2">
+        <div class="wb-card">
+          <h2>正交双轴 · 裁决 · 四位壁位</h2>
+          <div id="mirror-badges" class="wb-badges"></div>
+          <div id="mirror-axes" class="wb-kv-grid"></div>
+        </div>
+        <div class="wb-card">
+          <h2>SHA-256 核对详情与常驻防火墙</h2>
+          <div id="mirror-checks" class="wb-list"></div>
+          <div class="wb-row is-warn">验 ⊭ · 有限日志/样例一致永远不能认证全称安全 (NEVER_CERTIFIED_BY_FINITE_LOGS)</div>
+          <div class="wb-row is-warn">独 ⊭ · 动力学结论永远不能推出规范取舍 (NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="specimens-drawer" class="wb-drawer" aria-label="Read-only Specimens Drawer" hidden>
+    <div class="wb-drawer-head">
+      <h2>专题标本 · 12 个冻结单题演示（只读原样链接，未作修改）</h2>
+      <button type="button" id="btn-specimens-close">关闭</button>
+    </div>
+    <div id="specimens-grid" class="wb-specimens"></div>
+  </aside>
+
+  <footer class="wb-footer">
+    <span>本地纯离线 · Zero CDN · Zero External Fonts · Zero JS-Forged GROUNDED/定</span>
+    <span><a href="./index.html">主工作台 (index.html)</a> · <a href="./wen4_workbench.html">运轨预览</a> · <a href="./seed_workbench.html">文理活镜</a> · <a href="./README.md">README</a></span>
+  </footer>
+
+  <script type="module" src="./workbench.mjs"></script>
+</body>
+</html>

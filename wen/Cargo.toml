@@ -22,6 +22,7 @@ members = [
     "crates/daoli-wen-referee",
     "crates/daoli-wen-dong",
     "crates/daoli-wen-m0",
+    "crates/daoli-wen-native-wasm",
     "crates/daoli-seed",
     "crates/daoli-seed-wasm",
     "crates/daoli-verdict-wasm",

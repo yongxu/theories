@@ -1,0 +1,15 @@
+[package]
+name = "daoli-wen-native-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-import, zero-float no_std wasm32 host wrapper over native daoli-wen-skin (general compiler) and daoli-wen-dong (telescope/shift/verdict recheck)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }
+daoli-wen-dong = { path = "../daoli-wen-dong" }
