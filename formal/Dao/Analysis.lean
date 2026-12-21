@@ -8,6 +8,8 @@ import Dao.Analysis.Probability.RationalInterval
 import Dao.Analysis.Dynamics.Envelopes
 import Dao.Analysis.Dynamics.DescentAndInvariance
 import Dao.Analysis.Dynamics.ContractionAndTracking
+import Dao.Analysis.Dynamics.FeedbackWeight
+import Dao.Analysis.Dynamics.WalkFeedback
 import Dao.Analysis.Dynamics.MetastabilityAndFlux
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge

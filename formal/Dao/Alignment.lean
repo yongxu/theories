@@ -17,6 +17,11 @@ import Dao.Alignment.Theory.HandoffReports
 import Dao.Alignment.Theory.DistinctionGenesis
 import Dao.Alignment.Theory.Discernment
 import Dao.Alignment.Theory.SignalResponse
+import Dao.Alignment.Theory.TrayLearning
+import Dao.Alignment.Theory.UnaskedResponse
+import Dao.Alignment.Theory.SilentAudit
+import Dao.Alignment.Theory.ChangingEnds
+import Dao.Alignment.Theory.OpenDuties
 import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
 import Dao.Alignment.Theory.Revision
