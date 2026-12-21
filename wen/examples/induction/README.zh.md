@@ -108,3 +108,34 @@ python3 -B wen/examples/induction/handoff.py --boards X Y --revoke A2 --policy |
 运行 `python3 -B wen/examples/induction/inspect_reuse.py`。观察[旧学习器](learn.py)什么时候第一次推出某张表的答案。原来只留了推得哪些表，程序按原来从左往右的顺序重建一份逐列替换见证。旧答是可，就找这条见证实际合用了列的位置。旧答是不可，另试能合回去的复列。按列数再按位码排序，先排定问题，再让双方作答。候选数只计未问过的表，换序视为相同。
 
 [检查](test_inspect_reuse.py)包含两人始终同答却同时推翻旧推断、双向问题漏掉的分歧，以及在三列以内穷举仍分不开的对手。[从旧推断到新问的范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#challenge)。
+
+<a id="revise"></a>
+## 从反例读回新的合用条件
+
+从仓库根目录运行。第一行重走原来的七次同答、第八次反答，再分辨八种合用方式和删去资格的后果。最后给另一位只收问答的人一组例子。第二行把同一做法用在两张同面的乙票上。
+
+```sh
+python3 -B wen/examples/induction/revise.py
+python3 -B wen/examples/induction/revise.py --second
+python3 -B wen/examples/induction/revise.py --ask 2 --audit
+```
+
+`--ask 2` 让你自己决定甲、乙两行的规则。每个 `/` 隔开一张票，`无` 是一张谁也不能用的票。可就答 1，不可答 0。先按自己选的办法答完整题，试试「有甲且没有空票」。只问尚未推出的题时，怎样回答都会得到一种看起来自洽的解释。`--audit` 接着把其余小表也问一遍，发现矛盾会交还两张表和代入位置。全程假定换列同答。
+
+### 用《文》作答，再读回学得的字
+
+以下需要本工作树的 `wen_m0`。若尚未构建，在仓库根运行 `cargo build --locked --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0`。
+
+```sh
+python3 -B wen/examples/induction/revise.py --native |
+  wen/target/debug/wen_m0 read-bools --wenz wen/examples/induction/take.wenz --wenz - \
+    --item 准5 --item 准7 --item 准11 --item 准16
+python3 -B wen/examples/induction/revise.py --take 借取取
+python3 -B wen/examples/induction/revise.py --take 取取取
+python3 -B wen/examples/induction/revise.py --take 取取借
+node --no-maglev wen/tests/run_wen4_all.mjs --only ticket-repair
+```
+
+第一条从实际问答生成 `分票新字`。`准` 从零起数，所选第 6、8、12、17 问应答真、假、真、真。`--take` 让甲乙丙按给出的次序取或借。输出的四列新题按 [`LARGER`](revise.py) 排列。最后再用三张专票试一次丙的第四次请求。给 `--take` 加 `--native` 时，标准输出里的 `准0` 到 `准6` 是这七张四列表。
+
+[学习时的推论与猜测](collision.py) · [原生生成器](collision_native.py) · [重问与传授检验](test_collision.py) · [改动原生定义再读](test_collision_native.py) · [小表定理](../../proofs/SmallWitness.lean) · [研究记录](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#repair) · [为什么有时教八例，有时教四例](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#teach)
