@@ -34,12 +34,13 @@ private def isExcludedOrTool (modStr : String) : Bool :=
   matchesPrefix modStr "Dao.Tools"
 
 private def isBarrelModule (modStr : String) : Bool :=
+  modStr == "Dao.Core.Kernel" || modStr == "Dao.Core.Spine" ||
   modStr == "Dao.Core" || modStr == "Dao.Analysis" ||
   modStr == "Dao.Learning" || modStr == "Dao.Alignment"
 
 private def classifyModule (policy : PolicySpec) (modStr : String) : Except String PolicyTier :=
   let isQuar := policy.quarantinedModules.any (· == modStr)
-  let isMeta := policy.excludeZeroAxiom.any (matchesPrefix modStr)
+  let isMeta := policy.excludeZeroAxiom.contains modStr
   let isZero := !isMeta && policy.zeroAxiomPrefixes.any (matchesPrefix modStr)
   let isStdDomain :=
     !isQuar && !isMeta && !isZero &&
@@ -70,6 +71,10 @@ The production driver and the small, deliberately failing modules use this same 
 def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
   let env ← Lean.getEnv
   let modNames := env.header.moduleNames
+  let owner (n : Lean.Name) : Lean.Name :=
+    match env.getModuleIdxFor? n with
+    | some idx => modNames[idx.toNat]!
+    | none => env.mainModule
   let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut modCounts : Lean.NameMap Nat := {}
   let mut seenMods : Lean.NameSet := {}
@@ -91,10 +96,7 @@ def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
 
   -- Single-pass sweep over ALL constants (private, auto-gen, ctor, recursor, aux, opaque)
   for (n, info) in env.constants do
-    let modName : Lean.Name :=
-      match env.getModuleIdxFor? n with
-      | some idx => modNames[idx.toNat]!
-      | none => env.mainModule
+    let modName := owner n
     let modStr := modName.toString
     if isExcludedOrTool modStr then continue
     let prevCount := (modCounts.find? modName).getD 0
@@ -123,10 +125,10 @@ def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
           tierStd := tierStd + 1
           if axioms.any (fun ax => !stdAxioms.contains ax) then
             bad := bad.push s!"Non-standard axiom in {modName} ({n}): [{fmtAxioms axioms}]"
-      -- Dao.Core.Meta isolation check across Dao.Core.* (excl. Dao.Core.Meta.*)
-      if matchesPrefix modStr "Dao.Core" && !matchesPrefix modStr "Dao.Core.Meta" then
+      -- The exception belongs to one source module, independent of namespace.
+      if matchesPrefix modStr "Dao.Core" && !policy.excludeZeroAxiom.contains modStr then
         let checkExpr (e : Lean.Expr) : Bool :=
-          e.getUsedConstants.any (fun u => matchesPrefix u.toString "Dao.Core.Meta")
+          e.getUsedConstants.any (fun u => policy.excludeZeroAxiom.contains (owner u).toString)
         let leaksType := checkExpr info.type
         let leaksVal := match info.value? (allowOpaque := true) with
           | some v => checkExpr v
@@ -165,5 +167,56 @@ def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
     throwError "Dao.Test.Axioms audit failed ({bad.size} issue(s)):\n{joined}"
 
   Lean.logInfo m!"Dao.Test.Axioms sweep PASS: strictZero={tierStrict}, legacyInjEq=0 (zero exemptions!), quarantined={tierQuar}, meta={tierMeta}, stdAxioms={tierStd}, contracts={policy.declarationContracts.size}, modules={seenMods.toList.length}."
+
+/-- Collect constants in value expressions. Ignore binder annotations, and
+substitute lets and immediate lambda applications before visiting arguments.
+This checks syntactic use, not logical indispensability. -/
+private def termRefs (v : Lean.Expr) : Lean.NameSet := Id.run do
+  let mut todo := [v]
+  let mut seen : Lean.ExprSet := {}
+  let mut names : Lean.NameSet := {}
+  while !todo.isEmpty do
+    let e :: tail := todo | break
+    todo := tail
+    if seen.contains e then continue
+    seen := seen.insert e
+    match e with
+    | .const n _ => names := names.insert n
+    | .app f a =>
+      -- Reduce the whole application before deciding which arguments survive.
+      match e.getAppFn.consumeMData with
+      | .lam .. => todo := e.headBeta :: todo
+      | .letE _ _ val b _ => todo := Lean.mkAppN (b.instantiate1 val) e.getAppArgs :: todo
+      | _ => todo := f :: a :: todo
+    | .lam _ _ b _ | .mdata _ b => todo := b :: todo
+    | .proj type _ b =>
+      names := names.insert type
+      todo := b :: todo
+    | .letE _ _ val b _ => todo := b.instantiate1 val :: todo
+    | _ => pure ()
+  return names
+
+/-- Follow only bodies of Dao declarations, never their declared types.
+Constructing a value uses its inductive type even when the body names only
+the constructor. No inference about uniqueness or minimal assumptions. -/
+def valueDependsOn (env : Lean.Environment) (root target : Lean.Name) : Bool := Id.run do
+  let mut stack := [root]
+  let mut visited : Lean.NameSet := {}
+  while !stack.isEmpty do
+    let cur :: rest := stack | break
+    stack := rest
+    if visited.contains cur then continue
+    visited := visited.insert cur
+    if let some info := env.find? cur then
+      if let .ctorInfo ctor := info then
+        if ctor.induct == target then return true
+      if let some v := info.value? (allowOpaque := true) then
+        for u in termRefs v do
+          if u == target then return true
+          let owner := match env.getModuleIdxFor? u with
+            | some idx => env.header.moduleNames[idx.toNat]!
+            | none => Lean.privateToUserName u
+          if (`Dao).isPrefixOf owner && !visited.contains u then stack := u :: stack
+  return false
 
 end Dao.Test.Audit

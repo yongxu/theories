@@ -21,7 +21,7 @@ Mathlib-backed `Dao.Learning`/`Dao.Alignment`, and `Dao.Core.Meta`, plus
    in Mathlib-backed modules and public spine APIs.
 4. `Dao.Core.Meta` isolation check, structured `@[pillar]`/`@[refines]`/`@[analogous_to]`
    validation (acyclicity, existence, coverage), and **strict** enforcement that every
-   `@[refines]` carries a direct or transitive proof-term dependency on its target.
+   `@[refines]` uses its target through declaration bodies. A mention in a signature is insufficient.
 
 NOTE: `PolicySpec` intentionally avoids `IO.FS.readFile` so Lake `.olean` caching stays sound;
 `formal/scripts/check_architecture.py` enforces 3-way mechanical parity between
@@ -76,6 +76,15 @@ private def policy : PolicySpec := {
     { name := `Dao.Core.Kernel.Openness.gapUnsaid, maxAxioms := #[] },
     { name := `Dao.Core.Kernel.Openness.endogenousSigmaGenesis, maxAxioms := #[] },
     { name := `Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.repairIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.onDemandIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.supplementIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.repairableIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.yesNoIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.oneReplyIff, maxAxioms := #[] },
+    { name := `Dao.Core.Kernel.FiniteResponse.diagnose, maxAxioms := #[] },
+    { name := `Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff, maxAxioms := #[] },
+    { name := `Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect, maxAxioms := #[] },
     { name := `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports, maxAxioms := #[] }
   ]
 }
@@ -84,32 +93,6 @@ run_cmd Dao.Test.Audit.audit policy
 -- END POLICY_SPEC
 
 /-! ## Structured `@[pillar]` / `@[refines]` / `@[analogous_to]` Verification -/
-
-private partial def collectTransitiveDeps (env : Lean.Environment) (root : Lean.Name)
-    (target : Lean.Name) : Bool := Id.run do
-  let mut stack : List Lean.Name := [root]
-  let mut visited : Lean.NameSet := {}
-  while true do
-    match stack with
-    | [] => return false
-    | cur :: rest =>
-      stack := rest
-      if cur == target then
-        return true
-      if visited.contains cur then
-        continue
-      visited := visited.insert cur
-      if let some info := env.find? cur then
-        if let some v := info.value? (allowOpaque := true) then
-          for u in v.getUsedConstants do
-            if u == target then return true
-            if !visited.contains u && u.toString.startsWith "Dao." then
-              stack := u :: stack
-        for u in info.type.getUsedConstants do
-          if u == target then return true
-          if !visited.contains u && u.toString.startsWith "Dao." then
-            stack := u :: stack
-  return false
 
 private partial def refinesHasCycle (adj : Lean.NameMap (Array Lean.Name))
     (node : Lean.Name) (v d : Lean.NameSet) : (Bool × Lean.NameSet × Lean.NameSet) := Id.run do
@@ -176,7 +159,7 @@ run_cmd do
       bad := bad.push s!"@[refines] self-loop: {entry.declName}"
     let cur := (adj.find? entry.declName).getD #[]
     adj := adj.insert entry.declName (cur.push entry.targetName)
-    if collectTransitiveDeps env entry.declName entry.targetName then
+    if Dao.Test.Audit.valueDependsOn env entry.declName entry.targetName then
       proofBacked := proofBacked + 1
     else
       unbacked := unbacked + 1

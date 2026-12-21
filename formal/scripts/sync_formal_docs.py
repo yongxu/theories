@@ -16,6 +16,11 @@ import tomllib
 from collections import defaultdict
 from pathlib import Path
 
+if __package__:
+    from .check_anchor_registry import LeanIndex
+else:
+    from check_anchor_registry import LeanIndex
+
 INDEX_REL = "formal/INDEX.md"
 LAYERS_REL = "formal/layers.toml"
 BRIDGES_LEDGER_REL = "wen/spec/bridges_ledger.json"
@@ -50,15 +55,6 @@ def _load_pin_tags(repo_root: Path) -> tuple[set[str], set[str]]:
                 if isinstance(entry, dict) and isinstance(entry.get("source_path"), str):
                     pilot_paths.add(entry["source_path"])
     return bridge_paths, pilot_paths
-
-
-def _decl_module_of(decl_name: str, mod_set: set[str]) -> str:
-    parts = decl_name.split(".")
-    for k in range(len(parts) - 1, 0, -1):
-        cand = ".".join(parts[:k])
-        if cand in mod_set:
-            return cand
-    return ".".join(parts[:-1])
 
 
 def generate_index(repo_root: Path) -> str:
@@ -98,16 +94,16 @@ def generate_index(repo_root: Path) -> str:
                     lean_files.append(Path(dirpath) / fname)
 
     records: list[dict[str, object]] = []
-    mod_names: set[str] = set()
-    for path in lean_files:
-        rel_formal = path.relative_to(formal_dir).with_suffix("")
-        mod_names.add(".".join(rel_formal.parts))
-
-    contracts_by_mod: dict[str, list[dict[str, object]]] = defaultdict(list)
-    for c in contracts:
-        cname = str(c["name"])
-        cmod = _decl_module_of(cname, mod_names)
-        contracts_by_mod[cmod].append(c)
+    # A declaration may keep its namespace when its implementation moves.
+    # Link a contract to the defining file, not the longest module-like prefix.
+    index = LeanIndex()
+    for path in sorted(lean_files):
+        index.parse_file(repo_root, path)
+    contracts_by_file: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for contract in contracts:
+        source = index.decls.get(contract["name"])
+        if source:
+            contracts_by_file[source[1]].append(contract)
 
     for path in sorted(lean_files):
         rel_repo = path.relative_to(repo_root).as_posix()
@@ -134,12 +130,12 @@ def generate_index(repo_root: Path) -> str:
             rnum, rname = rank_by_prefix[rp]
             rank_label = f"R{rnum} {rname}"
             sort_rank = rnum
-            # Barrels have 2 parts (Dao.Core); flat leaves have 3 parts (Dao.Core.Unit).
-            sub_ns = "(barrel)" if len(parts) == 2 else ("(flat)" if len(parts) == 3 else parts[2])
+            barrel = len(parts) == 2 or mod_name in index.barrels
+            sub_ns = "(barrel)" if barrel else ("(flat)" if len(parts) == 3 else parts[2])
             if mod_name in quarantined:
                 ax_tier = "0-ax strict (quarantined)"
                 life_tier = "quarantined"
-            elif _match_prefix(mod_name, exclude_zero) is not None:
+            elif mod_name in exclude_zero:
                 ax_tier = "Meta (std 3-ax)"
                 life_tier = prefix_tiers.get(_match_prefix(mod_name, list(prefix_tiers.keys())) or "", "extension")
             elif (
@@ -160,7 +156,7 @@ def generate_index(repo_root: Path) -> str:
             ax_tier = "UNCLASSIFIED"
             life_tier = "unknown"
 
-        mod_contracts = contracts_by_mod.get(mod_name, [])
+        mod_contracts = contracts_by_file.get(rel_repo, [])
         if mod_contracts:
             by_kind: dict[str, int] = defaultdict(int)
             for c in mod_contracts:
@@ -252,7 +248,10 @@ def generate_index(repo_root: Path) -> str:
     for c in contracts:
         max_ax = c.get("max_axioms", [])
         max_str = "`#[]`" if not max_ax else "`[" + ", ".join(str(a) for a in max_ax) + "]`"
-        lines.append(f"| `{c['name']}` | {max_str} | `{c.get('kind', '')}` |")
+        label = f"`{c['name']}`"
+        if source := index.decls.get(c["name"]):
+            label = f"[{label}]({source[1].removeprefix('formal/')})"
+        lines.append(f"| {label} | {max_str} | `{c.get('kind', '')}` |")
 
     lines.append("")
     return "\n".join(lines)

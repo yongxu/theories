@@ -14,6 +14,12 @@ import tomllib
 from itertools import zip_longest
 from pathlib import Path
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from lean_source import DAO_TARGET_PREFIXES, import_lines, scrub_lean_comments_and_strings  # noqa: E402
+
 WAVE_SEGMENT_RE = re.compile(
     r"(Frontier|Deep|Grand|Unification|Tier|Item\d|CFP\d|Closure|Remaining|V2)"
 )
@@ -23,7 +29,6 @@ README_BANNED_WAVE_RE = re.compile(
 SESSION_PREFIX_RE = re.compile(r"^[a-z]{2,5}\d*_")
 CORE_FORBIDDEN_RE = re.compile(r"\b(sorry|admit|axiom|native_decide|unsafe)\b")
 CORE_REPR_RE = re.compile(r"\bderiving\b[^\n]*\bRepr\b")
-IMPORT_LINE_RE = re.compile(r"^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(.+)$")
 
 THEWAY_LEAN_LINK_RE = re.compile(r"\.lean\b", re.IGNORECASE)
 THEWAY_IDENT_RE = re.compile(r"\b(?:Becoming|Dao)\.")
@@ -93,106 +98,6 @@ def split_ident_subtokens(ident: str) -> list[str]:
         for seg in CAMEL_SUBTOKEN_RE.findall(part):
             subtokens.append(seg.lower())
     return subtokens
-
-
-def _is_ident_char(ch: str) -> bool:
-    return ch.isalnum() or ch in ("_", "'")
-
-
-def scrub_lean_comments_and_strings(text: str) -> str:
-    """Strip Lean line `-- ...`, nested `/- ... -/`, and `"..."` strings while preserving line numbers."""
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_line_comment = False
-    in_string = False
-
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-
-        if in_line_comment:
-            if ch == "\n":
-                in_line_comment = False
-                out.append("\n")
-            else:
-                out.append(" ")
-            i += 1
-            continue
-
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out.append("  ")
-                i += 2
-            elif ch == "-" and nxt == "/":
-                block_depth -= 1
-                out.append("  ")
-                i += 2
-            elif ch == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-            continue
-
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                if nxt == "\n":
-                    out.append(" \n")
-                else:
-                    out.append("  ")
-                i += 2
-            elif ch == '"':
-                in_string = False
-                out.append(" ")
-                i += 1
-            elif ch == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-            continue
-
-        # Normal state
-        if ch == "-" and nxt == "-":
-            in_line_comment = True
-            out.append("  ")
-            i += 2
-            continue
-
-        if ch == "/" and nxt == "-":
-            block_depth = 1
-            out.append("  ")
-            i += 2
-            continue
-
-        if ch == '"':
-            in_string = True
-            out.append(" ")
-            i += 1
-            continue
-
-        # Handle char literals `'...'` when `'` is not a prime on an identifier
-        if ch == "'" and (i == 0 or not _is_ident_char(text[i - 1])):
-            # Check escaped char literal like `'\n'`, `'\"'`, `'\''`, `'\\'`
-            if nxt == "\\" and i + 3 < n and text[i + 3] == "'":
-                out.append("    ")
-                i += 4
-                continue
-            # Check single char literal like `'a'`, `'"'`
-            if i + 2 < n and nxt not in ("'", "\\", "\n") and text[i + 2] == "'":
-                out.append("   ")
-                i += 3
-                continue
-
-        out.append(ch)
-        i += 1
-
-    return "".join(out)
 
 
 def strip_lean_attributes(scrubbed: str) -> str:
@@ -384,12 +289,7 @@ def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[li
     return find_module_cycle(core_adj)
 
 
-BARREL_BY_RANK: dict[int, str] = {
-    0: "Dao.Core",
-    1: "Dao.Analysis",
-    2: "Dao.Learning",
-    3: "Dao.Alignment",
-}
+BARREL_BY_RANK = dict(enumerate(DAO_TARGET_PREFIXES))
 
 
 def render_policy_spec(layers: dict) -> str:
@@ -414,6 +314,8 @@ def render_policy_spec(layers: dict) -> str:
     policy = layers["policy"]
     if not isinstance(policy, dict):
         raise ValueError("expected a [policy] table")
+    if not isinstance(policy.get("prefix_tiers", {}), dict):
+        raise ValueError("expected a [policy.prefix_tiers] table")
     lines = ["private def policy : PolicySpec := {"]
     for lean_key, toml_key in (
         ("zeroAxiomPrefixes", "zero_axiom_prefixes"),
@@ -487,11 +389,11 @@ def _glob_matches_mod(glob: str, mod_name: str) -> bool:
 
 
 def check_parity_and_barrels(
-    repo_root: Path,
     formal_dir: Path,
     layers: dict,
     all_adj: dict[str, list[tuple[str, str, int]]],
     disk_rank_mods: dict[str, str],
+    rank_zero: set[str],
     errors: list[str],
 ) -> None:
     policy = layers.get("policy", {})
@@ -533,7 +435,7 @@ def check_parity_and_barrels(
                 and (
                     m in quarantined
                     or (
-                        match_prefix(m, list(exclude_zero)) is None
+                        m not in exclude_zero
                         and (
                             match_prefix(m, list(zero_prefixes)) is not None
                             or m in zero_modules
@@ -603,6 +505,38 @@ def check_parity_and_barrels(
     barrel_reach: dict[str, set[str]] = {
         b: reachable_from(b) for b in BARREL_BY_RANK.values()
     }
+
+    # Both smaller Core entry points have exact Dao import closures. The full
+    # rank barrel remains subject to the disk-to-barrel check below.
+    kernel, spine, meta = "Dao.Core.Kernel", "Dao.Core.Spine", "Dao.Core.Meta"
+    tiers = policy.get("prefix_tiers", {})
+    tier_prefixes = list(tiers)
+    kernel_modules = {mod for mod in disk_rank_mods if mod.startswith(kernel + ".")} | {kernel}
+    spine_modules = {meta}
+    for mod in sorted(rank_zero - {BARREL_BY_RANK[0]}):
+        tier = tiers.get(match_prefix(mod, tier_prefixes))
+        if tier == "spine":
+            spine_modules.add(mod)
+        elif mod == spine or mod in kernel_modules:
+            errors.append(f"formal/layers.toml:1: prefix_tiers must classify '{mod}' as 'spine'")
+        elif tier not in ("extension", "quarantined"):
+            errors.append(f"formal/layers.toml:1: invalid prefix_tiers classification {tier!r} for '{mod}'")
+
+    for required in (kernel, spine, meta):
+        if required not in rank_zero:
+            errors.append(f"formal/layers.toml:1: missing required Core module '{required}' in rank 0")
+    for barrel, expected in ((kernel, kernel_modules | {meta}), (spine, spine_modules)):
+        if barrel not in rank_zero:
+            continue
+        actual = reachable_from(barrel)
+        for missing in sorted(expected - actual):
+            errors.append(f"{disk_rank_mods[barrel]}:1: barrel '{barrel}' does not reach '{missing}'")
+        # Point to the edge that crosses the boundary, even deep in the DAG.
+        for src in sorted(actual & expected):
+            for dep, path, line in all_adj.get(src, ()):
+                if dep not in expected:
+                    errors.append(f"{path}:{line}: '{src}' imports '{dep}' outside barrel '{barrel}'")
+
     axioms_imports = {imp for imp, _, _ in all_adj.get("Dao.Test.Axioms", ())}
     all_barrel_reach: set[str] = set().union(*barrel_reach.values())
 
@@ -680,7 +614,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
     def is_zero_axiom_module(mod: str) -> bool:
         if mod in quarantined_modules:
             return True
-        if match_prefix(mod, exclude_zero_axiom) is not None:
+        if mod in exclude_zero_axiom:
             return False
         return (
             mod in zero_axiom_modules
@@ -731,6 +665,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
 
     all_adj: dict[str, list[tuple[str, str, int]]] = {}
     disk_rank_mods: dict[str, str] = {}
+    rank_zero: set[str] = set()
 
     for lean_file in lean_files:
         rel_path = lean_file.relative_to(repo_root).as_posix()
@@ -759,6 +694,8 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
             )
         if importer_rank is not None and not is_test and not is_tool:
             disk_rank_mods[mod_name] = rel_path
+            if importer_rank == 0:
+                rank_zero.add(mod_name)
 
         all_adj.setdefault(mod_name, [])
 
@@ -766,18 +703,9 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
         scrubbed = scrub_lean_comments_and_strings(raw_text)
 
         # Parse and validate imports
-        for lineno, line in enumerate(scrubbed.splitlines(), start=1):
-            stripped = line.strip()
-            if not stripped:
-                continue
-            m = IMPORT_LINE_RE.match(stripped)
-            if not m:
-                continue
-            rest = m.group(1)
-            for token in rest.split():
-                if token == "all":
-                    continue
-                imp = token
+        imports_by_line = import_lines(scrubbed)
+        for lineno, imports in imports_by_line.items():
+            for imp in imports:
                 top = imp.split(".")[0]
 
                 if top not in ALLOWED_TOP_PREFIXES:
@@ -941,11 +869,9 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
 
         # Domain-free hygiene check for Dao.Analysis* (identifiers, types, fields, comments/docstrings)
         if is_analysis_file:
-            scrubbed_lines = scrubbed.splitlines()
             raw_lines = raw_text.splitlines()
             for lineno, raw_line in enumerate(raw_lines, start=1):
-                scrub_line = scrubbed_lines[lineno - 1] if lineno - 1 < len(scrubbed_lines) else ""
-                if IMPORT_LINE_RE.match(scrub_line.strip()):
+                if lineno in imports_by_line:
                     continue
                 for tok_match in WORD_TOKEN_RE.finditer(raw_line):
                     ident = tok_match.group(0)
@@ -970,13 +896,10 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
     if expected_policy is not None:
         # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
         check_policy_spec(axioms_path, expected_policy, errors)
-        check_parity_and_barrels(repo_root, formal_dir, layers, all_adj, disk_rank_mods, errors)
+        check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
 
     # 6. Auto-generated formal/INDEX.md freshness lock
     if check_index and expected_policy is not None:
-        scripts_dir = Path(__file__).resolve().parent
-        if str(scripts_dir) not in sys.path:
-            sys.path.insert(0, str(scripts_dir))
         import sync_formal_docs  # noqa: E402
 
         index_path = repo_root / sync_formal_docs.INDEX_REL

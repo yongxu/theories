@@ -43,6 +43,9 @@ optional_targets = []
 
 [policy.prefix_tiers]
 "Dao.Core" = "spine"
+"Dao.Core.Meta" = "extension"
+"Dao.Core.Models" = "extension"
+"Dao.Core.Models.Light" = "spine"
 "Dao.Alignment.Theory" = "spine"
 "Dao.Alignment.QuarMod" = "quarantined"
 
@@ -137,7 +140,13 @@ globs = ["Dao.Core", "Dao.Core.+"]
 name = "DaoZeroAxiomDomains"
 roots = ["Dao.Alignment.QuarMod", "Dao.Alignment.Theory.Sub"]
 """,
-        "formal/Dao/Core.lean": "import Dao.Core.Leaf\n",
+        "formal/Dao/Core.lean": "import Dao.Core.Spine\nimport Dao.Core.Models.Extra\n",
+        "formal/Dao/Core/Spine.lean": "import Dao.Core.Kernel\nimport Dao.Core.Leaf\nimport Dao.Core.Models.Light\n",
+        "formal/Dao/Core/Kernel.lean": "import Dao.Core.Kernel.Base\n",
+        "formal/Dao/Core/Kernel/Base.lean": "import Dao.Core.Meta\n",
+        "formal/Dao/Core/Meta.lean": "import Lean\n",
+        "formal/Dao/Core/Models/Extra.lean": "-- extension\n",
+        "formal/Dao/Core/Models/Light.lean": "-- nested spine override\n",
         "formal/Dao/Core/Leaf.lean": "namespace Dao.Core.Leaf\ntheorem okThm : True := trivial\nend Dao.Core.Leaf\n",
         "formal/Dao/Analysis.lean": "-- empty barrel\n",
         "formal/Dao/Learning.lean": "-- empty barrel\n",
@@ -190,6 +199,91 @@ class AxiomAuditNegativeTests(unittest.TestCase):
     def test_baseline_fixture_passes(self) -> None:
         errs = arch.check_repo(self.root, check_index=False)
         self.assertEqual(errs, [], "\n".join(errs))
+
+    def test_header_keeps_duplicate_names_and_ignores_literal_imports(self) -> None:
+        src = (
+            "module prelude public meta import«Dao».Core.Leaf import Dao.«Core».Leaf\n"
+            "meta import all /- nested /- import Fake -/ -/\n  Dao.Core.«Models».Light\n"
+            "def «name with import Fake» := '\"'\n"
+            'def msg := "quoted \\\" import Fake" -- import Fake\n'
+            'def raw := r#"quote " import Fake"#\n'
+        )
+        cleaned = arch.scrub_lean_comments_and_strings(src)
+        self.assertEqual(len(cleaned), len(src))
+        self.assertEqual(arch.import_lines(cleaned), {
+            1: ["Dao.Core.Leaf", "Dao.Core.Leaf"],
+            3: ["Dao.Core.Models.Light"],
+        })
+
+    def test_core_entry_points_required_even_with_stale_imports(self) -> None:
+        for module in ("Kernel", "Spine", "Meta"):
+            with self.subTest(module=module):
+                path = self.root / f"formal/Dao/Core/{module}.lean"
+                source = path.read_text(encoding="utf-8")
+                path.unlink()
+                errs = arch.check_repo(self.root, check_index=False)
+                path.write_text(source, encoding="utf-8")
+                self.assertTrue(any(f"missing required Core module 'Dao.Core.{module}'" in e for e in errs), errs)
+
+    def test_full_barrel_cannot_mask_missing_light_modules(self) -> None:
+        core = self.root / "formal/Dao/Core"
+        (core / "Kernel.lean").write_text("import Dao.Core.Meta\n", encoding="utf-8")
+        (core / "Spine.lean").write_text(
+            "import Dao.Core.Kernel\nimport Dao.Core.Kernel.Base\nimport Dao.Core.Leaf\n", encoding="utf-8"
+        )
+        with core.with_suffix(".lean").open("a", encoding="utf-8") as f:
+            f.write("import Dao.Core.Models.Light\n")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertEqual(len(errs), 2, errs)
+        self.assertIn("'Dao.Core.Kernel' does not reach 'Dao.Core.Kernel.Base'", errs[0])
+        self.assertIn("'Dao.Core.Spine' does not reach 'Dao.Core.Models.Light'", errs[1])
+
+    def test_core_transitive_leaks_point_to_the_crossing_edges(self) -> None:
+        core = self.root / "formal/Dao/Core"
+        (core / "Kernel/Base.lean").write_text(
+            "import Dao.Core.Meta import Dao.Core.Leaf\n", encoding="utf-8"
+        )
+        (core / "Leaf.lean").write_text(
+            "module\n/- import Dao.Core -/\nmeta import all /- split -/\n  Dao.Core.«Models».Extra\n",
+            encoding="utf-8",
+        )
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertEqual(len(errs), 2, errs)
+        self.assertIn("Kernel/Base.lean:1:", errs[0])
+        self.assertIn("imports 'Dao.Core.Leaf' outside barrel 'Dao.Core.Kernel'", errs[0])
+        self.assertIn("Leaf.lean:4:", errs[1])
+        self.assertIn("imports 'Dao.Core.Models.Extra' outside barrel 'Dao.Core.Spine'", errs[1])
+
+    def test_core_entry_point_cycle_fails_even_when_closure_matches(self) -> None:
+        base = self.root / "formal/Dao/Core/Kernel/Base.lean"
+        base.write_text("import Dao.Core.Meta\nimport\n Dao.Core.Kernel\n", encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        cycle = "cyclic import in Dao: Dao.Core.Kernel -> Dao.Core.Kernel.Base -> Dao.Core.Kernel"
+        self.assertTrue(any(cycle in e for e in errs), errs)
+
+    def test_kernel_tier_cannot_silently_exclude_a_leaf(self) -> None:
+        path = self.root / "formal/layers.toml"
+        source = path.read_text(encoding="utf-8")
+        override = '[policy.prefix_tiers]\n"Dao.Core.Kernel.Base" = "extension"'
+        path.write_text(source.replace("[policy.prefix_tiers]", override), encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("prefix_tiers must classify 'Dao.Core.Kernel.Base' as 'spine'" in e for e in errs), errs)
+
+    def test_spine_uses_rank_zero_and_only_the_exact_meta_exception(self) -> None:
+        path = self.root / "formal/layers.toml"
+        source = path.read_text(encoding="utf-8")
+        source = source.replace('prefixes = ["Dao.Core"]', 'prefixes = ["Dao.Core", "Dao.Other"]')
+        source = source.replace("[policy.prefix_tiers]", '[policy.prefix_tiers]\n"Dao.Other" = "spine"')
+        path.write_text(source, encoding="utf-8")
+        (self.root / "formal/Dao/Other.lean").write_text("-- rank zero\n", encoding="utf-8")
+        core = self.root / "formal/Dao/Core"
+        (core / "Meta").mkdir()
+        (core / "Meta/Extra.lean").write_text("-- extension\n", encoding="utf-8")
+        with (core / "Spine.lean").open("a", encoding="utf-8") as f:
+            f.write("import Dao.Core.Meta.Extra\n")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("'Dao.Core.Spine' does not reach 'Dao.Other'" in e for e in errs), errs)
+        self.assertTrue(any("imports 'Dao.Core.Meta.Extra' outside barrel 'Dao.Core.Spine'" in e for e in errs), errs)
 
     # 1. Unregistered .lean file on disk fails disk-to-barrel lock.
     def test_01_unregistered_lean_on_disk_fails(self) -> None:
@@ -310,6 +404,7 @@ class AxiomAuditNegativeTests(unittest.TestCase):
         for source, field in (
             ("policy = false", "[policy]"),
             ("[[policy]]", "[policy]"),
+            ("[policy]\nprefix_tiers = false", "[policy.prefix_tiers]"),
             ("[policy]\nzero_axiom_prefixes = 7", "zero_axiom_prefixes"),
             ("[policy]\n[declaration_contracts]", "declaration_contracts"),
             ("[policy]\n[[declaration_contracts]]\nmax_axioms = []", "missing name in [[declaration_contracts]]"),
@@ -387,12 +482,12 @@ class LeanAuditTests(unittest.TestCase):
     def audit(self, body: str, *, rank: str = "Core", name: str | None = None,
               allowed: tuple[str, ...] = (), error: str | None = None) -> None:
         # A real import exercises getModuleIdxFor? even for private and generated names.
-        path = self.root / f"Dao/{rank}/Fixture.lean"
+        path = self.root / f"Dao/{rank.replace('.', '/')}/Fixture.lean"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body + "\n", encoding="utf-8")
         self.compile_module(self.root, path)
         policy = arch.render_policy_spec({
-            "policy": {"zero_axiom_prefixes": ["Dao.Core"]},
+            "policy": {"zero_axiom_prefixes": ["Dao.Core"], "exclude_zero_axiom": ["Dao.Core.Meta"]},
             "declaration_contracts": [{"name": name, "max_axioms": list(allowed)}] if name else [],
         })
         driver = (
@@ -407,6 +502,52 @@ class LeanAuditTests(unittest.TestCase):
         else:
             self.assertNotEqual(proc.returncode, 0, output)
             self.assertIn(error, output)
+
+    def test_dependency_uses_values_not_signatures_or_discarded_terms(self) -> None:
+        driver = """import Dao.Test.Audit
+namespace Dao.Example
+def target : Nat := 17
+def direct := target
+def via := direct
+private def bridge := target
+def withPrivate := bridge
+def mentioned (_ : target = target) := true
+def discarded : Nat := let spare := target; 2
+def ignored : Nat := (fun _ : Nat => 2) target
+def ignoredTwo : Nat := (fun _ _ : Nat => 2) 0 target
+def ignoredViaLet : Nat := (let f := fun _ _ : Nat => 2; f) 0 target
+structure Label where
+  value : Nat
+def constructed : Label := ⟨0⟩
+def throughType (_ : Label) := 0
+run_cmd do
+  let env ← Lean.getEnv
+  for src in [``direct, ``via, ``withPrivate] do
+    unless Dao.Test.Audit.valueDependsOn env src ``target do
+      throwError "lost a genuine body dependency in {src}"
+  for src in [``mentioned, ``discarded, ``ignored, ``ignoredTwo, ``ignoredViaLet] do
+    if Dao.Test.Audit.valueDependsOn env src ``target then
+      throwError "counted a mention or unused value in {src}"
+  unless Dao.Test.Audit.valueDependsOn env ``constructed ``Label do
+    throwError "missed an actual constructor"
+  if Dao.Test.Audit.valueDependsOn env ``throughType ``Label then
+    throwError "a binder type is not a construction"
+end Dao.Example
+"""
+        proc = self.lean("--stdin", source=driver)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_meta_ownership_is_independent_of_namespace(self) -> None:
+        path = self.root / "Dao/Core/Meta.lean"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("namespace Outside\ndef tool : Nat := 0\nend Outside\n", encoding="utf-8")
+        self.compile_module(self.root, path)
+        self.audit("import Dao.Core.Meta\ndef consumer := Outside.tool",
+                   error="Dao.Core.Meta leak in Dao.Core.Fixture (consumer)")
+
+    def test_meta_is_one_module_not_a_subtree(self) -> None:
+        self.audit("theorem extra : True = True := propext Iff.rfl", rank="Core.Meta",
+                   error="Strict-#[] violation in Dao.Core.Meta.Fixture (extra)")
 
     def test_classical_choice_leak_fails(self) -> None:
         self.audit("noncomputable def badClassical : Nat := Classical.choice ⟨0⟩",

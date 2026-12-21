@@ -6,10 +6,8 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
-import Dao.Core.WenSemantics.SituationOperator
+import Dao.Core.Structure.Carrier
 import Dao.Core.Structure.SurgicalIntervention
-import Dao.Core.Structure.CoupledWeb
-import Dao.Core.Extensions.AttentionAndCompression
 import Dao.Core.Kernel.Continuation
 
 set_option genInjectivity false
@@ -19,7 +17,7 @@ set_option genInjectivity false
 
 Pure `0`-axiom (`Init` + `Dao.Core.*` only) mathematical core of causal compression,
 reusing `Dao.Core.{Arithmetic, Unfolding, Observation, Persistence, Composition, Openness,
-Boundaries, SituationOperator, SurgicalIntervention, AttentionAndCompression}` without duplication:
+Boundaries, Carrier, SurgicalIntervention, OrderAndCycles}` without duplication:
 
 1. **`CausalCompressionSystem` & `CompressionPoint`:**
    Bundles carrier, passive and surgical dynamics (`ModularSystem`, `doStep`, `passiveStep`),
@@ -71,7 +69,6 @@ open Dao.Core.Kernel.Openness
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.WenSemantics.SituationOperator
 open Dao.Core.Structure.SurgicalIntervention
-open Dao.Core.Extensions.AttentionAndCompression
 
 universe u v w z q x u' v' w' q' x'
 
@@ -450,7 +447,7 @@ Whenever `L1` earns net reuse inside `L2` (`cDef1 + b + r * cRef1 < r * b`) and 
 reuse across the `m` top-level invocations (`cDef2 + r * cRef1 + m * cRef2 < m * (r * cRef1)`),
 2-level nested compression (`L0 -> L1 -> L2`) achieves strictly lower total cost than **every**
 flat 1-level codebook strategy (`uncompressedL0`, `flatL1Only`, `flatL2Only`). -/
-@[pillar P2 construction, analogous_to Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi]
+@[pillar P2 construction, analogous_to Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi (deferred)]
 theorem hierarchicalCompressionBeatsFlat (b r m cDef1 cRef1 cDef2 cRef2 : Nat)
     (hInner : cDef1 + b + r * cRef1 < r * b)
     (hOuter : cDef2 + r * cRef1 + m * cRef2 < m * (r * cRef1)) :
@@ -583,7 +580,7 @@ extensional `stepOf` and `override`, avoiding `funext`):
 4. Description/metabolic costs (`codebookCost`, `evalStepCost`, `compressedStepCost`) are invariant;
 5. Cross-context Pareto optimality (`ParetoBetter` and `Frontier`) is invariant under codebook
    relabelling `σCB : CarrierBijection CB CB'`. -/
-@[pillar P1 construction, analogous_to Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv]
+@[pillar P1 construction, analogous_to Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv (deferred)]
 theorem alphaRepresentationInvariance
     {S : Type u} {Q : Type x} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z} {Out : Type q}
     {S' : Type u'} {Q' : Type x'} {Idx' : Type v'} {Out' : Type q'}
@@ -963,7 +960,7 @@ theorem crossedContextNoSingleOptimalCodebook :
 /-! ## 7. Mother Theorem 5: No Ultimate Static Codebook (`P1` + `P4` + `验 ⊭`) -/
 
 /-- **Mother Theorem 5 (`noUltimateStaticCodebook`, P4 obstruction, `0` axioms):**
-Combining `P1` pigeonhole (`pigeonholeForcesLossyCompression`), `P4` Lawvere diagonal
+Combining `P1` pigeonhole (`natPigeonholeBounded`), `P4` Lawvere diagonal
 (`gapUnsaid`, `claimsIncomplete`, `indexedStockUnheld`, `Unfolds.neverReturns`), and `验 ⊭`
 (`soundPrefixMonitorPassesBad`), no finite static codebook over an open world can avoid blindspots:
 1. **`P1` Pigeonhole Loss**: any finite codebook capacity `C < M` forces collisions `code i = code j`
@@ -1008,10 +1005,11 @@ theorem noUltimateStaticCodebook :
         ¬ SealingConstraint (endogenousSigmaGenesis split inSplitClass hIn).base) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro C M hLt code hBound
-    rcases pigeonholeForcesLossyCompression C M hLt code hBound with ⟨i, j, hij, _, hEq⟩
+    obtain ⟨i, j, hij, hj, hEq⟩ := natPigeonholeBounded C code
+      (fun i hi => hBound i (Nat.lt_of_le_of_lt hi hLt))
     have hSplit : FiberSplit code (fun k => k = i) :=
       ⟨i, j, hEq, rfl, fun h => Nat.ne_of_lt hij h.symm⟩
-    exact ⟨i, j, hij, ‹_›, hEq, hSplit, fun cert hClosed =>
+    exact ⟨i, j, hij, Nat.lt_of_le_of_lt hj hLt, hEq, hSplit, fun cert hClosed =>
       fiberSplitRefutesClosedCert hSplit cert hClosed⟩
   · intro _ _ _ _ moves ψ
     exact gapUnsaid moves ψ

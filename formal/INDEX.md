@@ -8,10 +8,10 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `150`
-- Axiom tiers: `105` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
-- External pins: `10` `pilot-v2 frozen`, `21` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `28`
+- Total `.lean` files under `formal/Dao/`: `155`
+- Axiom tiers: `110` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
+- External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
+- Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -24,8 +24,10 @@
 | Module | Rank | Sub-namespace | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Core`](Dao/Core.lean) | R0 Core | (barrel) | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Kernel`](Dao/Core/Kernel.lean) | R0 Core | (barrel) | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Spine`](Dao/Core/Spine.lean) | R0 Core | (barrel) | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.AdaptiveSerialSync`](Dao/Core/Communication/AdaptiveSerialSync.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Core.Communication.Completion`](Dao/Core/Communication/Completion.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Communication.Completion`](Dao/Core/Communication/Completion.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.CrossModelResourceControl`](Dao/Core/Communication/CrossModelResourceControl.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.LocalDependence`](Dao/Core/Communication/LocalDependence.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
@@ -34,6 +36,7 @@
 | [`Dao.Core.Communication.OperatorGenesis`](Dao/Core/Communication/OperatorGenesis.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.ProbeCycle`](Dao/Core/Communication/ProbeCycle.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | R0 Core | Communication | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Dissipation.MarginTransfer`](Dao/Core/Dissipation/MarginTransfer.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | — |
@@ -43,7 +46,7 @@
 | [`Dao.Core.Dissipation.StorageEscape`](Dao/Core/Dissipation/StorageEscape.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Dissipation.TimeEnvelope`](Dao/Core/Dissipation/TimeEnvelope.lean) | R0 Core | Dissipation | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Extensions.AdaptiveHorizons`](Dao/Core/Extensions/AdaptiveHorizons.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Extensions.AttentionAndCompression`](Dao/Core/Extensions/AttentionAndCompression.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | `bridge-pinned` |
+| [`Dao.Core.Extensions.AttentionAndCompression`](Dao/Core/Extensions/AttentionAndCompression.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Extensions.CompoundDynamics`](Dao/Core/Extensions/CompoundDynamics.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Extensions.ImpermanentBecoming`](Dao/Core/Extensions/ImpermanentBecoming.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Extensions.IntersubjectiveField`](Dao/Core/Extensions/IntersubjectiveField.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
@@ -53,13 +56,14 @@
 | [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | — |
 | [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | — |
 | [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |
+| [`Dao.Core.Kernel.ResponseDiagnosis`](Dao/Core/Kernel/ResponseDiagnosis.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 5× `spine_api` | spine | — |
 | [`Dao.Core.Kernel.Unfolding`](Dao/Core/Kernel/Unfolding.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Kernel.Unit`](Dao/Core/Kernel/Unit.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
 | [`Dao.Core.Meta`](Dao/Core/Meta.lean) | R0 Core | (flat) | Meta (std 3-ax) | — | extension | `bridge-pinned` |
@@ -74,9 +78,10 @@
 | [`Dao.Core.Number.ScaleObstructions`](Dao/Core/Number/ScaleObstructions.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Number.StockInitiality`](Dao/Core/Number/StockInitiality.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Number.ZeroBoundary`](Dao/Core/Number/ZeroBoundary.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.Carrier`](Dao/Core/Structure/Carrier.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.CausalCompression`](Dao/Core/Structure/CausalCompression.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
+| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
@@ -90,7 +95,7 @@
 | [`Dao.Core.WenSemantics.DifferentialRing`](Dao/Core/WenSemantics/DifferentialRing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.FocusCombinators`](Dao/Core/WenSemantics/FocusCombinators.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | `bridge-pinned` |
+| [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | R0 Core | WenSemantics | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Analysis`](Dao/Analysis.lean) | R1 Analysis | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
@@ -133,7 +138,7 @@
 | [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
-| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | 2× `spine_api` | spine | — |
 | [`Dao.Alignment.OssCommitSplitBridge`](Dao/Alignment/OssCommitSplitBridge.lean) | R3 Systemic | (flat) | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | R3 Systemic | Quantitative | Mathlib 3-ax | — | spine | — |
@@ -178,31 +183,40 @@
 
 | Declaration | Max Axioms | Kind |
 |---|---|---|
-| `Dao.Analysis.Quotients.QuantitativeLift.boolScale` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.Quotients.QuantitativeLift.discreteDist` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.Quotients.QuantitativeLift.pullDist` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Alignment.Quantitative.ReflectiveAgency.threeCutValuationInvariance` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutOcapPreservation` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness` | `#[]` | `mathlib_zero_axiom` |
-| `Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect` | `[Classical.choice]` | `mathlib_classical_only` |
-| `Dao.Core.Kernel.Unfolding.projectionExactIff` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Observation.agreeRefutesClosedCert` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Fixpoint.gfpFixed` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Fixpoint.kernelIffGfp` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.FiniteLog.splitPassesBad` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.FiniteLog.exactRange` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.JointKernel.jointKernelIffBestSound` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Unit.Triple.bodyLargest` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Continuation.extensionIff` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Guarantee.transfersIff` | `#[]` | `spine_api` |
-| `Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection` | `#[]` | `spine_api` |
-| `Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Openness.gapUnsaid` | `#[]` | `spine_api` |
-| `Dao.Core.Kernel.Openness.endogenousSigmaGenesis` | `#[]` | `spine_api` |
-| `Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff` | `#[]` | `spine_api` |
-| `Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports` | `#[]` | `spine_api` |
+| [`Dao.Analysis.Quotients.QuantitativeLift.boolScale`](Dao/Analysis/Quotients/QuantitativeLift.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Analysis.Quotients.QuantitativeLift.discreteDist`](Dao/Analysis/Quotients/QuantitativeLift.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Analysis.Quotients.QuantitativeLift.pullDist`](Dao/Analysis/Quotients/QuantitativeLift.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Analysis.Quotients.QuantitativeLift.liftOneConservativeEmbedding`](Dao/Analysis/Quotients/QuantitativeLift.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Analysis.Quotients.QuantitativeLift.liftOnePullbackNatural`](Dao/Analysis/Quotients/QuantitativeLift.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency.threeCutValuationInvariance`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutOcapPreservation`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
+| [`Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect`](Dao/Alignment/Quantitative/CoGovernance.lean) | `[Classical.choice]` | `mathlib_classical_only` |
+| [`Dao.Core.Kernel.Unfolding.projectionExactIff`](Dao/Core/Kernel/Unfolding.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Observation.agreeRefutesClosedCert`](Dao/Core/Kernel/Observation.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Fixpoint.gfpFixed`](Dao/Core/Kernel/Fixpoint.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Fixpoint.kernelIffGfp`](Dao/Core/Kernel/Fixpoint.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteLog.splitPassesBad`](Dao/Core/Kernel/FiniteLog.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteLog.exactRange`](Dao/Core/Kernel/FiniteLog.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](Dao/Core/Kernel/Boundaries.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`](Dao/Core/Kernel/Boundaries.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.JointKernel.jointKernelIffBestSound`](Dao/Core/Kernel/JointKernel.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Unit.Triple.bodyLargest`](Dao/Core/Kernel/Unit.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Continuation.extensionIff`](Dao/Core/Kernel/Continuation.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Guarantee.transfersIff`](Dao/Core/Kernel/Guarantee.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection`](Dao/Core/Structure/HorizonAtlas.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi`](Dao/Core/Structure/CoupledWeb.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Openness.gapUnsaid`](Dao/Core/Kernel/Openness.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.Openness.endogenousSigmaGenesis`](Dao/Core/Kernel/Openness.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff`](Dao/Core/Structure/SurgicalIntervention.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.repairIff`](Dao/Core/Kernel/FiniteResponse.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.onDemandIff`](Dao/Core/Kernel/FiniteResponse.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.supplementIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.repairableIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.yesNoIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.oneReplyIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
+| [`Dao.Core.Kernel.FiniteResponse.diagnose`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |

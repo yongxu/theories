@@ -15,6 +15,7 @@ zero_axiom_prefixes = [
   "Dao.Alignment.Runtime",
   "Dao.Alignment.Evidence",
 ]
+# Exact module names only. No descendant inherits this exception.
 exclude_zero_axiom = ["Dao.Core.Meta"]
 # Tier-3 path-stable quarantine: strict #[] zero-axiom, excluded from default rank barrels
 # and DaoAlignment globs, imported only by DaoQuarantined / Dao.Test.Axioms.
@@ -26,6 +27,9 @@ optional_targets = []
 "Dao.Core.Dissipation" = "spine"
 "Dao.Core.Structure" = "spine"
 "Dao.Core.Communication" = "spine"
+# Legacy entry also exports the pool model. Its general theory lives in Segments.
+"Dao.Core.Communication.Completion" = "extension"
+"Dao.Core.Spine" = "spine"
 "Dao.Core.Models" = "extension"
 "Dao.Core.Number" = "extension"
 "Dao.Core.WenSemantics" = "extension"
@@ -187,6 +191,51 @@ kind = "spine_api"
 
 [[declaration_contracts]]
 name = "Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.repairIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.onDemandIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.supplementIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.repairableIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.yesNoIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.oneReplyIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Core.Kernel.FiniteResponse.diagnose"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect"
 max_axioms = []
 kind = "spine_api"
 

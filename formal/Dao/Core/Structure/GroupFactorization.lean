@@ -3,7 +3,7 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.OrderedScale
 import Dao.Core.Kernel.Boundaries
-import Dao.Core.WenSemantics.SituationOperator
+import Dao.Core.Structure.Carrier
 import Dao.Core.Structure.SurgicalIntervention
 
 set_option genInjectivity false
@@ -12,7 +12,7 @@ set_option genInjectivity false
 # Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations (`Dao.Core.Structure.GroupFactorization`)
 
 Distilled from `WenLi.GroupFactorization`, reusing `Dao.Core.{Observation, Persistence, Boundaries,
-SituationOperator, SurgicalIntervention}` directly (`0` axioms, `Init`-only; no `Quot`, no
+Carrier, SurgicalIntervention}` directly (`0` axioms, `Init`-only; no `Quot`, no
 `funext`, no `Classical.choice`).
 
 Terminology follows the zero-legacy canon (`04c`): `域` for carrier space $X$, `群` for symmetry

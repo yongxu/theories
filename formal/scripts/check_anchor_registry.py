@@ -45,9 +45,11 @@ from collections import defaultdict
 from pathlib import Path
 
 if __package__:
-    from .check_architecture import invokes_audit, scrub_lean_comments_and_strings
+    from .check_architecture import invokes_audit
+    from .lean_source import DAO_TARGET_PREFIXES, import_lines, reexports, scrub_lean_comments_and_strings
 else:
-    from check_architecture import invokes_audit, scrub_lean_comments_and_strings
+    from check_architecture import invokes_audit
+    from lean_source import DAO_TARGET_PREFIXES, import_lines, reexports, scrub_lean_comments_and_strings
 
 CONSUMER_GLOBS: tuple[str, ...] = (
     "wen/spec/*.json",
@@ -100,45 +102,8 @@ END_RE = re.compile(r"^end\b")
 CTOR_RE = re.compile(r"\|\s*(" + IDENT + r")")
 STRUCT_CTOR_RE = re.compile(r"^\s+(" + IDENT + r")\s*::\s*$")
 FIELD_RE = re.compile(r"^\s+(" + IDENT + r"(?:\s+" + IDENT + r")*)\s*(?::=|:|\(|\{|\[|⦃)")
-IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.']+)", re.M)
 AXIOM_CHECKED_KINDS = frozenset({"theorem", "lemma", "def", "abbrev"})
-RANK_BARRELS = frozenset({"Dao.Core", "Dao.Analysis", "Dao.Learning", "Dao.Alignment"})
-
-
-def strip_lean_comments(text: str) -> str:
-    """Blank out `--` and nested `/- -/` comments (docstrings included), keeping newlines."""
-    out: list[str] = []
-    i, n, depth, in_str = 0, len(text), 0, False
-    while i < n:
-        ch, nxt = text[i], text[i + 1] if i + 1 < n else ""
-        if depth:
-            if ch == "/" and nxt == "-":
-                depth, i = depth + 1, i + 2
-                out.append("  ")
-            elif ch == "-" and nxt == "/":
-                depth, i = depth - 1, i + 2
-                out.append("  ")
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif in_str:
-            out.append(text[i : i + 2] if ch == "\\" else ch)
-            i += 2 if ch == "\\" else 1
-            in_str = ch != '"'
-        elif ch == '"':
-            in_str = True
-            out.append(ch)
-            i += 1
-        elif ch == "/" and nxt == "-":
-            depth, i = 1, i + 2
-            out.append("  ")
-        elif ch == "-" and nxt == "-":
-            j = text.find("\n", i)
-            i = n if j < 0 else j
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
+RANK_BARRELS = frozenset(DAO_TARGET_PREFIXES)
 
 
 def module_name(root: Path, path: Path) -> str:
@@ -154,6 +119,7 @@ class LeanIndex:
         self.decls: dict[str, tuple[str, str, int]] = {}
         self.modules: dict[str, str] = {}  # module name -> file
         self.namespaces: set[str] = set()
+        self.barrels: set[str] = set()
 
     def add(self, name: str, kind: str, rel: str, line: int) -> None:
         self.decls.setdefault(name, (kind, rel, line))
@@ -163,8 +129,13 @@ class LeanIndex:
 
     def parse_file(self, root: Path, path: Path) -> None:
         rel = path.relative_to(root).as_posix()
-        self.modules[module_name(root, path)] = rel
-        lines = strip_lean_comments(path.read_text(encoding="utf-8")).splitlines()
+        mod = module_name(root, path)
+        self.modules[mod] = rel
+        cleaned = scrub_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+        if reexports(cleaned):
+            self.barrels.add(mod)
+            return
+        lines = cleaned.splitlines()
         stack: list[list[str]] = []  # namespace frames; sections/mutual push []
         body: tuple[str, str] | None = None  # ("fields"|"ctors", owner) while inside a decl body
         seen_where, field_indent = False, -1
@@ -235,7 +206,8 @@ class LeanIndex:
         if anchor in self.modules or anchor in self.namespaces:
             return "module", anchor
         decl_hits, ns_hits = set(), set()
-        for mod in self.modules:
+        # A new import-only entry cannot make an obsolete namespace valid.
+        for mod in self.modules.keys() - self.barrels:
             parts = mod.split(".")
             for k in range(1, len(parts)):
                 prefix = ".".join(parts[:k])
@@ -317,7 +289,7 @@ def load_sweep_coverage(root: Path) -> tuple[bool, set[str]]:
     if not path.is_file() or not audit.is_file():
         return False, set()
     text = scrub_lean_comments_and_strings(path.read_text(encoding="utf-8", errors="replace"))
-    imports = set(IMPORT_RE.findall(text))
+    imports = {mod for names in import_lines(text).values() for mod in names}
     body = scrub_lean_comments_and_strings(audit.read_text(encoding="utf-8", errors="replace"))
     has_sweep = (
         "Dao.Test.Audit" in imports

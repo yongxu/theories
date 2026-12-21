@@ -76,7 +76,9 @@ private def parsePillarRole (stx : Lean.Ident) : Lean.AttrM PillarRole :=
 
 syntax (name := pillar) "pillar" ppSpace ident ppSpace ident : attr
 syntax (name := refines) "refines" ppSpace ident : attr
-syntax (name := analogous_to) "analogous_to" ppSpace ident : attr
+-- A cross-module analogy may point outside a lightweight import.
+-- Only the full audit can check that target. Proof links always resolve here.
+syntax (name := analogous_to) "analogous_to" ppSpace ident (ppSpace "(deferred)")? : attr
 
 /-- Attribute tagging flagship theorems with their pillar (`P1`–`P4`) and role. -/
 initialize pillarAttr : Lean.ParametricAttribute PillarEntry ←
@@ -112,10 +114,15 @@ initialize analogousAttr : Lean.ParametricAttribute AnalogousEntry ←
     descr := "Record a structural/conceptual analogy to a target theorem (no proof-term dependency required)."
     getParam := fun declName stx => do
       match stx with
+      | `(attr| analogous_to $target:ident (deferred)) =>
+        let targetName := target.getId
+        unless (`Dao).isPrefixOf targetName do
+          throwErrorAt target "a deferred analogy needs a fully qualified Dao name"
+        return { declName, targetName }
       | `(attr| analogous_to $target:ident) =>
         let targetName ← Lean.Elab.realizeGlobalConstNoOverloadWithInfo target
         return { declName, targetName }
-      | _ => throwError "invalid @[analogous_to] attribute syntax; expected @[analogous_to <ident>]"
+      | _ => throwError "invalid @[analogous_to] attribute syntax; expected @[analogous_to <ident>] or @[analogous_to <Dao.name> (deferred)]"
   }
 
 private def collectParamEntries {α : Type} [Inhabited α]

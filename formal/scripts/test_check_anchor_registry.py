@@ -182,6 +182,22 @@ class FixtureTests(unittest.TestCase):
         check.unlink()
         self.assertFalse(car.load_sweep_coverage(self.root)[0])
 
+    def test_import_only_module_cannot_resurrect_an_old_namespace(self) -> None:
+        core = self.root / "formal/Dao/Core"
+        base = core / "Kernel"
+        base.mkdir(exist_ok=True)
+        (base / "Read.lean").write_text(
+            "namespace Dao.Core.Kernel.Read\ntheorem answer : True := trivial\nend Dao.Core.Kernel.Read\n",
+            encoding="utf-8",
+        )
+        (core / "Kernel.lean").write_text(
+            "/- imports only -/\nimport Dao.Core.Kernel.Read\n", encoding="utf-8",
+        )
+        index = car.build_index(self.root)
+        self.assertEqual(index.resolve("Dao.Core.Kernel"), ("module", "Dao.Core.Kernel"))
+        self.assertEqual(index.resolve("Dao.Core.answer"), ("module_elided", "Dao.Core.Kernel.Read.answer"))
+        self.assertIsNone(index.resolve("Dao.Core.Read.answer"))
+
     def test_multi_segment_module_elided_and_tie_stays_unresolved(self) -> None:
         nested = self.root / "formal/Dao/Core/Kernel/SubMod.lean"
         nested.parent.mkdir(parents=True, exist_ok=True)

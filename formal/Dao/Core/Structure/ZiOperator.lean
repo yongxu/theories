@@ -5,7 +5,6 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.OrderedScale
 import Dao.Core.Kernel.Openness
-import Dao.Core.WenSemantics.SituationOperator
 
 set_option genInjectivity false
 
@@ -27,7 +26,6 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.OrderedScale
 open Dao.Core.Kernel.Openness
-open Dao.Core.WenSemantics.SituationOperator
 
 universe u v w x y z q
 

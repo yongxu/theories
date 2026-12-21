@@ -38,19 +38,26 @@ The first three checks use one lookup table. The third gets no answer because th
 
 Two print rooms each have two slots. Where should the one extra slot go? At loads `(3, 2)` and `(2, 3)`, even the sum **and** the peak agree, but the extra slot must go to opposite rooms. On the [five rows in this example](Dao/Test/ResponseClient.lean), knowing the northern count alone suffices. Try adding `(3, 3)`. Now even the whole record cannot make five slots enough.
 
-Import [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) for this problem. All three calls use the same first four arguments, `states menu ok see`. Supply decidable acceptability and equality of readings.
+Import [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) for this problem. The calls below share the first four arguments, `states menu ok see`. Supply decidable acceptability and equality of readings.
 
 | What you need | Entry point | What the caller receives |
 |---|---|---|
 | Decide at one reading | `ask states menu ok see z` | `pick` with membership and a guarantee for every matching row, `blocked` with a checkable obstruction, or `unseen` |
 | Test a proposed signal on all rows | `solve states menu ok see` | A blocked report or a reusable partial reader with a proof of `CorrectAt` for every input |
 | Already proved `SplitsAll` | `rule states menu ok see proof z` | The answer at `z` and its proof, without checking unrelated reports |
+| Find out what could fix a failure | [`diagnose states menu ok see`](Dao/Core/Kernel/ResponseDiagnosis.lean) | Import `Dao.Core.Kernel.ResponseDiagnosis`. Get a rule, a row rejecting every action, or an inclusion-minimal conflict and evidence that each row has an action |
 
 Use `reply.obstruction?` to carry the failing rows to another proposed signal. Keep the table, menu and acceptance test fixed. A replacement signal must separate at least one pair in **each** obstruction across the whole table. An extra message that keeps the original reading need only split the remaining conflicts. A blocked menu can omit a useful action.
+
+On failure, `diagnose` checks the entire table for an impossible row before recommending a change of information. Each row retained by `Obstruction.shrink` rules out an action acceptable to all the other retained rows. Another conflict may be shorter. Use `supplementIff` to test all remaining conflicts. For a yes/no question, `yesNoIff` reduces the test to pairs.
+
+Who knows enough to send the message? With access to a whole row, `repairableIff` bounds the number of messages by the menu length when every row is feasible. With partial access, use [`oneReplyIff`](../docs/design/ONE-REPLY.zh.md#one-reply). Fix how the receiver acts on a message and a local reading, then run `solve` with messages as the menu and the sender's own observation as `see`. [`twoMessagesFail`](Dao/Test/ResponseClient.lean) shows why a yes/no decision can require three messages.
 
 For decisions with a deadline, pass `TimelyOK ok probe` as the acceptance test. On rows with one fixed old reading, use `probe.probeOut` as the signal. Across different old readings, use `fun s => (read s, probe.probeOut s)` if the decision maker retains both. Otherwise a constant extra message could erase an already useful distinction. The test checks delay and cost. You still need permission to make the observation. See [the three-door example](Dao/Test/ResponseClient.lean) and [the timing criterion](Dao/Alignment/Theory/TimelyObservation.lean).
 
 ### Using the SDK from another Lake project
+
+Choose [`Dao.Core.Kernel`](Dao/Core/Kernel.lean) for the basic constructions, [`Dao.Core.Spine`](Dao/Core/Spine.lean) to include dissipation, structure and communication, or [`Dao.Core`](Dao/Core.lean) for the complete rank including models and language semantics. The [architecture check](scripts/check_architecture.py) checks both smaller import closures against [the layer policy](layers.toml). Both still load Lean via the attribute provider `Dao.Core.Meta`. Its axiom exception covers only that file.
 
 Use [the same toolchain](lean-toolchain). In a project beside `theories`, add this dependency to `lakefile.toml` and import just the modules you use.
 
@@ -116,7 +123,9 @@ Use `./formal/lakew` from the repository root or `./lakew` inside `formal/`. On 
 
 ## 4. Which guarantee do you need?
 
-Use `P1`–`P4` to find related results. Follow the links for the full hypotheses. Import the module you use directly. For example, [`Completion`](Dao/Core/Communication/Completion.lean) now depends only on the pool model. Clients of [`MacroUnit`](Dao/Core/Structure/MacroUnit.lean) should import it explicitly.
+Use `P1`–`P4` to find related results. [The audit](Dao/Test/Audit.lean) follows declaration bodies for `@[refines]`, including constructors and private helpers. This checks syntactic use after reducing local lets and direct lambda applications. A signature alone does not count. Logical necessity needs a separate argument. A deferred `@[analogous_to]` names a comparison outside the import closure. The [full audit](Dao/Test/Axioms.lean) checks that it resolves.
+
+Import the module you use directly. [`Segments`](Dao/Core/Communication/Segments.lean) contains the general handoff theory under the original `Completion` namespace. [`Completion`](Dao/Core/Communication/Completion.lean) also loads the pool example. [`Carrier`](Dao/Core/Structure/Carrier.lean) keeps the old `WenSemantics.SituationOperator` names. For other language operators, import [`SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) explicitly. If you rely on [`MacroUnit`](Dao/Core/Structure/MacroUnit.lean) or [`AttentionAndCompression`](Dao/Core/Extensions/AttentionAndCompression.lean), import that module too.
 
 [`FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) now defines `streamPrefix T x` without importing the deadline model. For `tracePrefix x T`, import [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) directly. Both expressions reduce to the same list. If you use [`OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean), import that module directly as well.
 

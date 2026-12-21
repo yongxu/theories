@@ -9,7 +9,7 @@ import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.Openness
 import Dao.Core.Structure.ZiOperator
 import Dao.Core.Structure.HorizonAtlas
-import Dao.Core.WenSemantics.SituationOperator
+import Dao.Core.Structure.Carrier
 
 set_option genInjectivity false
 
