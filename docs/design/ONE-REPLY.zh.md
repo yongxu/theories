@@ -106,7 +106,54 @@ open Dao.Core.Kernel.FiniteResponse
 
 这 12 条中有 11 条把非周期租金改成周期付款。再核一遍房东账户也回答不了这项授权。若两种意思仍说得通，值得把「以后要自动重复支付吗」交给有权决定的人，标明哪笔、何时生效。若没有及时答复，保留原安排是否符合委托也要单独核对。若只能事后发通知，先解决暂停或撤回入口。第 15、95 条的旧标签用了不同考题，不能据此要求两次做不同处置。
 
-**下一轮只追一次自然发生的交接。** 沿用[现有交接安排](CONCERN-AND-REVISION.zh.md#together)，在答复前记下接手者本地能查什么、原本会做什么、何时失去改变机会。保留一项新消息会推翻的判断和一项有独立根据的判断。给只用旧办法的人相同材料、时间和权限。若双方都能及时改对，省掉额外交接。若消息来得及但没人能改，下一步找有权改变结果的入口。若要归因于学习，还得另在可安全回放的经历里改变线索与后果的配对，保持各线索出现的次数、最后一次记录和总成功数相同。观察学习者在收到新答复前，选的来源会不会跟着变。换边也只排除了忽略这些经历的解释。
+<a id="paired"></a>
+## 他已经学会该问谁了吗？
+
+保留 R3a、R3b，在第二次交接前另给左右两处读数。[两份旧记录](../../empirical/agents/paired-experience/README.md)里，每一处报 0 和报 1 的次数、最后一条记录、每种顺序成功的次数完全相同。只调换中间两次的读数与后果的配对。一份要查左，另一份要查右。
+
+**在读法不变、及时答复的八种分支里，固定问一边至多保住六种。只看第一次左右不同时哪一边与 CAB 成败相合，就能保住八种。** 这条简短规则和逐行找共同动作的程序从选源到最低储备都一致。当次换另一处可靠，两者都只保住四种。旧表能告诉我们当时哪处有用，给不出它今天还可靠的根据。
+
+[两个独立 AI 各试一次](../../empirical/agents/paired-experience/READERS.zh.md)。都先选 BAC，一位查左后维持，另一位查右后改成 CAB。遮住新答复，只看旧表第二行的可行顺序也能逐项重现。程序在同一初选下走遍四种左右读数组合，试读只走了其中一种。两份答卷连是否用了新消息都分不出。
+
+<a id="use"></a>
+## 接手这篇文章，哪一句需要改？
+
+旧版 `a81cdcbba3` 问能否找到一套接手办法。后来库中也有了 `oneReplyIff`，它要求先给定接手办法。只查短名，两次都能找到。**把原来要用的那句话交给 Lean，才看得出该留哪一处。** 原先的存在性结论要用 [`oneReplyContract`](../../formal/Dao/Test/ResponseClient.lean)，列全消息并给出填充值。独立的 [`repairIff`](../../formal/Dao/Core/Kernel/FiniteResponse.lean) 虽然挪了行，仍能直接用。主干在 `f966b46802` 已辨明这项差别。这里只事后核对用法。
+
+<details>
+<summary>在 formal/ 下构建 Dao.Test.ResponseClient 后，用 ./lakew env lean --stdin 复查</summary>
+
+先让 Lean 得到给定接手办法时可用的定理，再核对它不能直接填入原结论。原结论仍可从它推出，推导见上面的链接。
+
+```lean
+import Dao.Test.ResponseClient
+open Dao.Core.Kernel.FiniteResponse Dao.Test.ResponseClient
+
+variable {S E Q M A : Type} [DecidableEq E]
+  (xs : List S) (ok : S → A → Prop) (read : S → E)
+  [∀ s a, Decidable (ok s a)]
+
+example (receive : S → Q) (messages : List M) (full : ∀ m, m ∈ messages) (fallback : M) :
+    (∃ send : E → M, ∃ act : M → Q → A,
+      ∀ s ∈ xs, ok s (act (send (read s)) (receive s))) ↔
+    ∃ act : M → Q → A,
+      SplitsAll xs messages (fun s m => ok s (act m (receive s))) read := by
+  have byRule := oneReplyIff xs messages read receive (fun s _ => ok s)
+  fail_if_success exact byRule
+  exact oneReplyContract xs ok read receive messages full fallback
+
+example (menu : List A) :
+    (∃ f : E → Option A, ∀ z, CorrectAt xs menu ok read z (f z)) ↔
+    SplitsAll xs menu ok read :=
+  repairIff xs menu ok read
+
+#print axioms oneReplyContract
+#print axioms repairIff
+```
+
+</details>
+
+**真人交接仍待下一例。** 沿用[现有安排](CONCERN-AND-REVISION.zh.md#together)，在答复前记下接手者本地能查什么、原本会做什么、何时失去改变机会。保留一项新消息会推翻的判断和一项有独立根据的判断。给只用旧办法的人相同材料、时间和权限。若双方都能及时改对，省掉额外交接。若消息来得及但没人能改，先找有权改变结果的入口。
 
 ## 复核
 
