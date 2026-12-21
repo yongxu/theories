@@ -49,8 +49,11 @@ In `Dissipation.Deadlines`, `noGreenLightFromAgreement` applies `soundAlarmPasse
 each earlier horizon. It also interprets the silent alarm as an undecided monitor verdict.
 Whether there is still time to intervene requires separate hypotheses about the process.
 
-Everything here is the standard observation that a prefix-reading decoder is constant on prefix
-fibres, formalised with strictly `#[]` axioms; the content is in stating the range exactly.
+Sections 1–4 apply the fact that a prefix-reading decoder is constant on prefix fibres.
+Section 5 allows revisions without a deadline. A diagonal argument rules out eventual
+correctness for some questions even with full prefix memory. Section 6 characterises
+which questions admit such a rule by two numbered families of refutable hypotheses.
+All proofs use strictly `#[]` axioms.
 -/
 
 namespace Dao.Core.Kernel.FiniteLog
@@ -344,5 +347,274 @@ example : type_of% @Dao.Core.Kernel.Boundaries.prefixMonitorRefutesClosedCert.{u
         ⟨clf, fun x _ => ⟨hComplete x, hSound x⟩⟩⟩
 
 end Boundaries
+
+/-! ## 5. Revisable guesses with no deadline
+
+An alarm is a `true` reading. The same rule reads each successive prefix.
+It need never announce that its last mistake is behind it. -/
+
+def EventuallyCorrect (guess : List Bool → Bool) (P : (Nat → Bool) → Prop)
+    (x : Nat → Bool) : Prop :=
+  ∃ N, ∀ t, N ≤ t → (guess (streamPrefix t x) = true ↔ P x)
+
+def NeverAlarm (x : Nat → Bool) : Prop := ∀ t, x t = false
+
+def EventuallyQuiet (x : Nat → Bool) : Prop := ∃ N, ∀ t, N ≤ t → x t = false
+
+/-- Even on the silent stream, every prefix still admits a later alarm. -/
+theorem neverAlarmSplit (T : Nat) :
+    PrefixSplit streamPrefix (fun _ => True) NeverAlarm T :=
+  ⟨fun _ => false, late false true T, trivial, trivial,
+   streamPrefixEqOfAgree fun i le => (lateAgrees false true T i le).symm, fun _ => rfl,
+   fun h => Bool.noConfusion ((lateAfter false true T).symm.trans (h (T + 1)))⟩
+
+def quietSoFar (xs : List Bool) : Bool := !(xs.any id)
+
+private theorem heardAlarm : ∀ xs : List Bool, xs.any id = true ↔ true ∈ xs
+  | [] => ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+  | _ :: xs => orTrueIff.trans
+      ((or_congr ⟨Eq.symm, Eq.symm⟩ (heardAlarm xs)).trans memConsIff.symm)
+
+/-- On each stream the exact condition for convergence is explicit. The rule
+uses only the prefix. Asserting the right side for all streams would assume
+the limited principle of omniscience (LPO). -/
+theorem quietSoFarCorrectIff (x : Nat → Bool) :
+    EventuallyCorrect quietSoFar NeverAlarm x ↔ NeverAlarm x ∨ ∃ t, x t = true := by
+  constructor
+  · rintro ⟨N, correct⟩
+    cases e : (streamPrefix N x).any id with
+    | false => exact .inl ((correct N (Nat.le_refl _)).mp (notTrueIff.mpr e))
+    | true =>
+      obtain ⟨t, _, on⟩ := memMapIff.mp ((heardAlarm _).mp e)
+      exact .inr ⟨t, on⟩
+  · rintro (silent | ⟨n, on⟩)
+    · refine ⟨0, fun t _ => ⟨fun _ => silent, fun _ => notTrueIff.mpr (falseIffNot.mpr ?_)⟩⟩
+      intro heard
+      obtain ⟨i, _, alarm⟩ := memMapIff.mp ((heardAlarm _).mp heard)
+      exact falseIffNot.mp (silent i) alarm
+    · refine ⟨n, fun t le => ⟨?_, fun silent => absurd on (falseIffNot.mp (silent n))⟩⟩
+      intro quiet
+      have mem := memStepsOfBetween (t + 1) 0 n (Nat.zero_le n)
+        (Nat.lt_of_lt_of_le (Nat.lt_succ_of_le le) (Nat.le_of_eq (Nat.zero_add (t + 1)).symm))
+      exact absurd ((heardAlarm _).mpr (memMapIff.mpr ⟨n, mem, on⟩))
+        (falseIffNot.mp (notTrueIff.mp quiet))
+
+/-- Fix the rule first. The resulting single stream starts silent and
+records each guess as its next reading. Stage n fixes positions 0 through n. -/
+private theorem nextIsGuess (guess : List Bool → Bool) :
+    ∃ x, ∀ t, x (t + 1) = guess (streamPrefix t x) := by
+  let stage : Nat → Nat → Bool := Nat.rec (motive := fun _ => Nat → Bool)
+    (fun _ => false) (fun n prev i => if i ≤ n then prev i else guess (streamPrefix n prev))
+  let x := fun i => stage i i
+  have fixed (n : Nat) : ∀ i, i ≤ n → stage n i = x i := by
+    induction n with
+    | zero =>
+      intro i le
+      cases Nat.eq_zero_of_le_zero le
+      rfl
+    | succ n ih =>
+      intro i le
+      cases Nat.lt_or_eq_of_le le with
+      | inl lt =>
+        change (if i ≤ n then stage n i else guess (streamPrefix n (stage n))) = x i
+        rw [itePos' (Nat.le_of_lt_succ lt)]
+        exact ih i (Nat.le_of_lt_succ lt)
+      | inr eq => cases eq; rfl
+  refine ⟨x, fun t => ?_⟩
+  change (if t + 1 ≤ t then stage t (t + 1) else guess (streamPrefix t (stage t))) = _
+  rw [iteNeg' (Nat.not_succ_le_self t)]
+  exact congrArg guess (streamPrefixEqOfAgree (fixed t))
+
+/-- For a property accepting every eventually silent stream and rejecting
+every eventually continuous alarm, no rule converges correctly on all streams.
+Intermediate patterns are unrestricted. The counterstream may depend on the rule. -/
+theorem defeatsGuessOfOppositeTails {P : (Nat → Bool) → Prop}
+    (tails : ∀ x b, (∃ N, ∀ t, N ≤ t → x t = b) → (P x ↔ b = false))
+    (guess : List Bool → Bool) : ∃ x, ¬ EventuallyCorrect guess P x := by
+  obtain ⟨x, next⟩ := nextIsGuess guess
+  refine ⟨x, ?_⟩
+  rintro ⟨N, correct⟩
+  have now := correct N (Nat.le_refl _)
+  have tail : ∃ K, ∀ t, K ≤ t → x t = guess (streamPrefix N x) := by
+    refine ⟨N + 1, ?_⟩
+    intro t le
+    cases t with
+    | zero => exact absurd le (Nat.not_succ_le_zero _)
+    | succ t => exact (next t).trans (boolEqOfIff
+        ((correct t (Nat.le_of_succ_le_succ le)).trans now.symm))
+  have wrong (b : Bool) (h : b = true ↔ b = false) : False := by
+    cases b with
+    | false => exact Bool.noConfusion (h.mpr rfl)
+    | true => exact Bool.noConfusion (h.mp rfl)
+  exact wrong _ (now.trans (tails x _ tail))
+
+/-- Changing "never an alarm" to "eventually no more alarms" defeats even
+revisable guesses with unlimited time and complete prefix memory. -/
+theorem eventuallyQuietDefeatsGuess (guess : List Bool → Bool) :
+    ∃ x, ¬ EventuallyCorrect guess EventuallyQuiet x := by
+  apply defeatsGuessOfOppositeTails _ guess
+  rintro x b ⟨N, tail⟩
+  constructor
+  · rintro ⟨K, silent⟩
+    exact (tail (N + K) (Nat.le_add_right _ _)).symm.trans
+      (silent (N + K) (Nat.le_add_left _ _))
+  · exact fun e => ⟨N, fun t le => (tail t le).trans e⟩
+
+/-! ## 6. When can a revisable rule eventually get every stream right? -/
+
+/-- Each proposed answer has hypotheses numbered from zero. A test returns
+`true` while that hypothesis survives the prefix. -/
+abbrev PrefixTests := Bool → Nat → List Bool → Bool
+
+def PermanentRejection (test : PrefixTests) : Prop :=
+  ∀ b k x s t, s ≤ t → test b k (streamPrefix s x) = false →
+    test b k (streamPrefix t x) = false
+
+/-- Some fixed hypothesis for the correct answer survives forever. Each
+hypothesis for the other answer has its own finite refutation. The witness
+`b` belongs to the proof for this stream and is never given to the rule. -/
+def SeparatesAnswers (test : PrefixTests) (P : (Nat → Bool) → Prop) (x : Nat → Bool) : Prop :=
+  ∃ b : Bool, (b = true ↔ P x) ∧
+    (∃ k, ∀ t, test b k (streamPrefix t x) = true) ∧
+    ∀ j, ∃ t, test (!b) j (streamPrefix t x) = false
+
+private theorem prefixLength (x : Nat → Bool) (t : Nat) : (streamPrefix t x).length = t + 1 := by
+  have len (n s : Nat) : (steps s n).length = n := by
+    induction n generalizing s with
+    | zero => rfl
+    | succ n ih => exact congrArg Nat.succ (ih (s + 1))
+  exact (lengthMap x _).trans (len _ _)
+
+private theorem earlierPrefix (x : Nat → Bool) {i t : Nat} (le : i ≤ t) :
+    (streamPrefix t x).take (i + 1) = streamPrefix i x := by
+  have take (s n m : Nat) (h : n ≤ m) :
+      ((steps s m).map x).take n = (steps s n).map x := by
+    induction n generalizing s m with
+    | zero => rfl
+    | succ n ih =>
+      cases m with
+      | zero => exact absurd h (Nat.not_succ_le_zero _)
+      | succ m => exact congrArg (List.cons (x s)) (ih (s + 1) m (Nat.le_of_succ_le_succ h))
+  exact take 0 _ _ (Nat.succ_le_succ le)
+
+private theorem allBelow (f : Nat → Bool) :
+    ∀ n, (upto n).all f = true ↔ ∀ i, i < n → f i = true
+  | 0 => ⟨fun _ _ lt => absurd lt (Nat.not_lt_zero _), fun _ => rfl⟩
+  | n + 1 => andTrueIff.trans
+    ⟨fun h i lt => match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ lt) with
+      | .inl earlier => (allBelow f n).mp h.2 i earlier
+      | .inr eq => eq.symm ▸ h.1,
+     fun h => ⟨h n (Nat.lt_succ_self _),
+       (allBelow f n).mpr fun i lt => h i (Nat.lt_succ_of_lt lt)⟩⟩
+
+/-- Hypothesis k for answer b says the rule always answers b from time k.
+Check every prediction already due, including any earlier disproof. -/
+def testsFromGuess (guess : List Bool → Bool) : PrefixTests :=
+  fun b k xs => (upto xs.length).all fun i =>
+    if k ≤ i then boolEq (guess (xs.take (i + 1))) b else true
+
+theorem testsFromGuessIff (guess : List Bool → Bool) (b : Bool) (k t : Nat) (x : Nat → Bool) :
+    testsFromGuess guess b k (streamPrefix t x) = true ↔
+      ∀ i, k ≤ i → i ≤ t → guess (streamPrefix i x) = b := by
+  unfold testsFromGuess
+  rw [prefixLength]
+  refine (allBelow _ _).trans ⟨?_, ?_⟩
+  · intro all i ki le
+    have hit := all i (Nat.lt_succ_of_le le)
+    rw [itePos' ki, earlierPrefix x le] at hit
+    exact (boolEqTrueIff _ _).mp hit
+  · intro all i lt
+    cases Nat.lt_or_ge i k with
+    | inl early => exact iteNeg' (Nat.not_le_of_gt early)
+    | inr ki =>
+      have le := Nat.le_of_lt_succ lt
+      rw [itePos' ki, earlierPrefix x le]
+      exact (boolEqTrueIff _ _).mpr (all i ki le)
+
+private def firstLive : Nat → (Bool → Nat → Bool) → Bool
+  | 0, _ => false
+  | n + 1, live => cond (live true 0 || live false 0) (live true 0)
+      (firstLive n (fun b j => live b (j + 1)))
+
+private theorem firstLiveWins (n k : Nat) (live : Bool → Nat → Bool) (b : Bool)
+    (lt : k < n) (hit : live b k = true) (out : ∀ j, j ≤ k → live (!b) j = false) :
+    firstLive n live = b := by
+  induction n generalizing k live with
+  | zero => exact absurd lt (Nat.not_lt_zero _)
+  | succ n ih =>
+    have gone := out 0 (Nat.zero_le _)
+    cases here : live b 0 with
+    | true =>
+      cases b with
+      | false => rw [firstLive, here, show live true 0 = false from gone]; rfl
+      | true => rw [firstLive, here]; rfl
+    | false =>
+      cases k with
+      | zero => exact absurd hit (falseIffNot.mp here)
+      | succ k =>
+        have tail := ih k (fun c j => live c (j + 1)) (Nat.lt_of_succ_lt_succ lt) hit
+          (fun j le => out (j + 1) (Nat.succ_le_succ le))
+        cases b with
+        | false => rw [firstLive, here, show live true 0 = false from gone]; exact tail
+        | true => rw [firstLive, here, show live false 0 = false from gone]; exact tail
+
+/-- Search only indices below the observed length. Prefer true on a tie
+and fall back to false if none survive. Neither convention matters in the limit. -/
+def guessFromTests (test : PrefixTests) (xs : List Bool) : Bool :=
+  firstLive xs.length (fun b j => test b j xs)
+
+theorem guessFromTestsCorrect {test : PrefixTests} (permanent : PermanentRejection test)
+    {P : (Nat → Bool) → Prop} {x : Nat → Bool} (sep : SeparatesAnswers test P x) :
+    EventuallyCorrect (guessFromTests test) P x := by
+  obtain ⟨b, truth, ⟨k, survives⟩, fails⟩ := sep
+  -- Only the finitely many rivals through k need a common rejection time.
+  have bound (m : Nat) : ∃ N, ∀ j, j < m → test (!b) j (streamPrefix N x) = false := by
+    induction m with
+    | zero => exact ⟨0, fun _ lt => absurd lt (Nat.not_lt_zero _)⟩
+    | succ m ih =>
+      obtain ⟨s, prev⟩ := ih
+      obtain ⟨t, last⟩ := fails m
+      refine ⟨natMax s t, fun j lt => ?_⟩
+      cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ lt) with
+      | inl earlier => exact permanent _ _ _ _ _ (leNatMaxLeft s t) (prev j earlier)
+      | inr eq => cases eq; exact permanent _ _ _ _ _ (leNatMaxRight s t) last
+  obtain ⟨N, rejected⟩ := bound (k + 1)
+  refine ⟨natMax k N, fun t le => ?_⟩
+  have kt := Nat.le_trans (leNatMaxLeft k N) le
+  have nt := Nat.le_trans (leNatMaxRight k N) le
+  have win := firstLiveWins (t + 1) k (fun c j => test c j (streamPrefix t x)) b
+    (Nat.lt_succ_of_le kt) (survives t)
+    (fun j jk => permanent _ _ _ N t nt (rejected j (Nat.lt_succ_of_le jk)))
+  unfold guessFromTests
+  rw [prefixLength, win]
+  exact truth
+
+/-- Exact range for one revisable rule on the admitted streams. Neither
+direction assumes a decision procedure for P or a bound on the last mistake. -/
+theorem eventuallyCorrectIffRefutable (D P : (Nat → Bool) → Prop) :
+    (∃ guess, ∀ x, D x → EventuallyCorrect guess P x) ↔
+      ∃ test, PermanentRejection test ∧ ∀ x, D x → SeparatesAnswers test P x := by
+  constructor
+  · rintro ⟨guess, correct⟩
+    refine ⟨testsFromGuess guess, ?_, ?_⟩
+    · intro b k x s t le dead
+      apply falseIffNot.mpr
+      intro live
+      exact falseIffNot.mp dead ((testsFromGuessIff _ _ _ _ _).mpr fun i ki is =>
+        (testsFromGuessIff _ _ _ _ _).mp live i ki (Nat.le_trans is le))
+    · intro x hx
+      obtain ⟨N, right⟩ := correct x hx
+      let b := guess (streamPrefix N x)
+      have truth := right N (Nat.le_refl _)
+      have steady (i) (le : N ≤ i) : guess (streamPrefix i x) = b :=
+        boolEqOfIff ((right i le).trans truth.symm)
+      refine ⟨b, truth, ⟨N, fun t => (testsFromGuessIff _ _ _ _ _).mpr
+        (fun i le _ => steady i le)⟩, fun j => ⟨natMax N j, falseIffNot.mpr ?_⟩⟩
+      intro live
+      have opposite := (testsFromGuessIff _ _ _ _ _).mp live _ (leNatMaxRight N j) (Nat.le_refl _)
+      have bad : b = !b := (steady _ (leNatMaxLeft N j)).symm.trans opposite
+      exact (show ∀ a : Bool, a ≠ !a from fun a => by cases a <;> exact Bool.noConfusion) b bad
+  · rintro ⟨test, permanent, separates⟩
+    exact ⟨guessFromTests test, fun x hx => guessFromTestsCorrect permanent (separates x hx)⟩
 
 end Dao.Core.Kernel.FiniteLog

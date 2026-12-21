@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `201`
-- Axiom tiers: `134` strict `#[]`, `0` legacy `.injEq` exempt, `58` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `203`
+- Axiom tiers: `136` strict `#[]`, `0` legacy `.injEq` exempt, `58` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -195,11 +195,13 @@
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.InquiryBoundary`](Dao/Alignment/Theory/InquiryBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MutualReading`](Dao/Alignment/Theory/MutualReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |

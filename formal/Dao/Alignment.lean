@@ -16,6 +16,7 @@ import Dao.Alignment.Theory.OnlineHandoff
 import Dao.Alignment.Theory.HandoffReports
 import Dao.Alignment.Theory.DistinctionGenesis
 import Dao.Alignment.Theory.Discernment
+import Dao.Alignment.Theory.OneShotInquiry
 import Dao.Alignment.Theory.SignalResponse
 import Dao.Alignment.Theory.TrayLearning
 import Dao.Alignment.Theory.LearnedReading
@@ -32,6 +33,7 @@ import Dao.Alignment.Theory.Retry
 import Dao.Alignment.Theory.ScopeOfService
 import Dao.Alignment.Theory.LastChance
 import Dao.Alignment.Theory.ReviewDepth
+import Dao.Alignment.Theory.InquiryBoundary
 import Dao.Alignment.Theory.MutualReading
 import Dao.Alignment.Theory.Revision
 import Dao.Alignment.Theory.UnitFormation
