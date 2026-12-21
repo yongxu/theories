@@ -129,16 +129,21 @@ export function showTrail(target, rounds, comparison) {
       }
       if (reflection) {
         const earlier = r.versions[j].earlierReflections ?? [];
-        earlier.forEach((note, k) => details.append(reflectionNote(note, j + 1, '自述第 ' + (k + 1) + ' 次保存', text, comparison)));
-        details.append(reflectionNote(reflection, j + 1, earlier.length ? '最新自述' : '本轮读者的自述', text, comparison));
+        earlier.forEach((note, k) => details.append(reflectionNote(note, j + 1, '本稿留存自述第 ' + (k + 1) + ' 份', text, comparison)));
+        const latest = earlier.length ? '最新自述（本稿留存第 ' + (earlier.length + 1) + ' 份）' : '本轮读者的自述（本稿仅留这一份）';
+        details.append(reflectionNote(reflection, j + 1, latest, text, comparison));
       }
     });
     const inherited = r.events[0].paused;
-    if (inherited) details.append(el('p', '接手时仍在暂缓的席位为' + inherited.join('、') + '。'));
+    if (inherited) details.append(el('p', '接手时仍在暂缓的席位为' + inherited.join('、') + '。'
+      + (i === 0 ? '本包未记原暂缓时的自述次数。' : '')));
     const steps = r.events.slice(1).map((e, index) => {
-      if (e.type === 'pause' || e.type === 'resume') {
-        return '稿 ' + e.version + ' ' + e.actor + (e.type === 'pause' ? '暂缓生成' : '解除暂缓');
+      if (e.type === 'pause') {
+        const note = !Object.hasOwn(e, 'reflectionCount') ? '当时自述次数未知'
+          : e.reflectionCount === 0 ? '当时本稿尚无已保存自述' : '当时最新为本稿留存自述第 ' + e.reflectionCount + ' 份';
+        return '稿 ' + e.version + ' ' + e.actor + '暂缓生成（' + note + '）';
       }
+      if (e.type === 'resume') return '稿 ' + e.version + ' ' + e.actor + '解除暂缓';
       if (e.type === 'execute') return '生成清单';
       if (e.type === 'reconsider') return '改至稿 ' + e.version;
       const late = consent.ignored.has(index + 1);

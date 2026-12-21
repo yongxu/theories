@@ -186,6 +186,13 @@ test('只展示出清单那一稿的自述，不能用自述抵消反例或带�
   assert.deepEqual(changed.reflection, next);
   assert.deepEqual(changed.replay.report.counterexamples, ['quote']);
   assert.equal(second.replayText, first.replayText);
+
+  // Knowing which note was current at the pause does not change the issued
+  // sentence, the independent replay or the evidence available in a detached claim.
+  const waiting = change(draft, {type: 'pause', actor: '丙'});
+  const revised = change(waiting, {type: 'reflect', reflection: next});
+  assert.throws(() => run(revised), /暂缓/);
+  assert.deepEqual(run(change(revised, {type: 'resume', actor: '丙'})), changed);
 });
 
 test('前稿选早上也记录了中午能否参加，换行动后仍要追到缺席的丙', () => {

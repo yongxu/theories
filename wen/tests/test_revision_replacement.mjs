@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {serializeClaim} from '../web/claim_record.mjs';
 import {inspectClaim, reviseClaim} from '../web/revision_claims.mjs';
-import {change, receive, review} from '../web/revision_session.mjs';
+import {begin, change, handoff, issueReview, receive, review} from '../web/revision_session.mjs';
 
 const pickup = readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8');
 const sentence = '只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。';
@@ -195,6 +195,8 @@ test('读取新材料时不把自述移到另一稿，仍可撤回', async t => 
   for (const [key, value] of Object.entries(note)) $('note-' + key).value = value;
   $('reflection-form').oninput();
   assert.ok($('execute').disabled && $('replace').disabled);
+  await request($, '丙暂缓');
+  assert.match(words($('trail')), /丙暂缓生成（当时本稿尚无已保存自述）/);
   await vote('乙撤回');
   assert.equal($('note-next').value, note.next);
   await $('reflection-form').onsubmit({preventDefault() {}});
@@ -208,6 +210,7 @@ test('读取新材料时不把自述移到另一稿，仍可撤回', async t => 
   const {versions, events} = await saved();
   assert.deepEqual(versions[1].reflection, note);
   assert.ok(!Object.hasOwn(versions[2], 'reflection'));
+  assert.equal(events.find(e => e.type === 'pause').reflectionCount, 0);
   assert.equal(events.at(-2).type, 'withdraw');
 });
 
@@ -254,6 +257,7 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   await $('skip').onclick();
   assert.equal($('prior').hidden, false);
   assert.equal($('separate').hidden, false);
+  assert.match(words($('trail')), /本包未记原暂缓时的自述次数/);
   $('separate').open = true;
   $('separate').ontoggle();
   const prior = $('separate-trail');
@@ -341,6 +345,77 @@ test('取件交接先独查，按需复核前次自述。删掉反例行会改�
   assert.match(words(trail), /语境、条件或结果有变/);
   assert.doesNotMatch(words(trail), /当前已保存稿 ·/);
   assert.doesNotMatch(words(trail), /放入编辑框/);
+});
+
+test('取件交接只调换补写和暂缓的次序。旧包同文，新包能查到暂缓时的那一句', async t => {
+  const {$, downloads} = await page(t, 'handoff');
+  window.confirm = () => true;
+  async function inspect(packet, expected) {
+    if (packet) {
+      $('file').files = [new File([packet], 'pickup.json')];
+      await $('file').onchange();
+    }
+    $('action').value = '核对取件条件';
+    await $('start').onsubmit({preventDefault() {}, submitter: $('inspect')});
+    assert.equal($('inquiry').hidden, false);
+    assert.deepEqual($('trail').children, []);
+    assert.ok($('past').hidden && $('approval').hidden);
+    await $('skip').onclick();
+    assert.equal($('error').hidden, true, $('error').textContent);
+    assert.match(words($('trail')), expected);
+    await $('save').onclick();
+    const {history, paused} = receive(await downloads.pop().text());
+    assert.deepEqual(paused, ['丙']);
+    assert.deepEqual(review(history[1]).consent.active, []);
+    return handoff([history[0]]);
+  }
+
+  // Use the page's own pickupHandoff as the source of both drafts and both notes.
+  const original = await inspect(null, /丙暂缓生成（当时最新为本稿留存自述第 1 份）/);
+  const [{first, versions, events}] = receive(original).history;
+  let r = begin(JSON.stringify(versions[0].claim), first.decision, first.action, events[0].quorum);
+  r = change(r, {type: 'reconsider', text: JSON.stringify(versions[1].claim)});
+  for (const actor of ['甲', '乙']) r = change(r, {type: 'endorse', actor});
+  r = change(r, {type: 'reflect', reflection: versions[1].earlierReflections[0]});
+  const pause = x => change(x, {type: 'pause', actor: '丙'});
+  const complete = x => change(x, {type: 'reflect', reflection: versions[1].reflection});
+  const early = complete(pause(r)), late = pause(complete(r));
+  assert.equal(handoff([early]), original);
+  assert.notEqual(handoff([late]), original);
+  assert.equal(await inspect(handoff([late]), /丙暂缓生成（当时最新为本稿留存自述第 2 份）/), handoff([late]));
+
+  function atPause(packet) {
+    const {history: [round], text} = receive(packet);
+    const {reflectionCount} = round.events.find(e => e.type === 'pause');
+    const {earlierReflections, reflection} = round.versions[1];
+    const current = [...earlierReflections, reflection][reflectionCount - 1];
+    return inspectClaim(reviseClaim(text, current.next)).report;
+  }
+  function legacy(packet) {
+    const {schema, list} = JSON.parse(packet);
+    assert.equal(schema, 'wen-review-v6');
+    const {history} = receive(packet);
+    delete history[0].events.find(e => e.type === 'pause').reflectionCount;
+    return JSON.stringify({schema: 'wen-review-v5', list, rounds: history});
+  }
+  const old = legacy(original);
+  assert.equal(await inspect(old, /丙暂缓生成（当时自述次数未知）/), old);
+  const [unmarked] = receive(old).history;
+  const again = pause(change(unmarked, {type: 'resume', actor: '丙'}));
+  const [mixed] = receive(handoff([again])).history;
+  assert.deepEqual(mixed.events.slice(0, unmarked.events.length), unmarked.events);
+  assert.equal(mixed.events.at(-1).reflectionCount, 2);
+  const resume = x => change(x, {type: 'resume', actor: '丙'});
+  const issue = x => issueReview([resume(x)]).text;
+  // This question is specific to the pause. Moving the second note
+  // across the release instead leaves even the new packet unchanged.
+  assert.equal(issue(early), issueReview([complete(resume(pause(r)))]).text);
+  for (const [a, b] of [[original, handoff([late])], [issue(early), issue(late)]]) {
+    assert.equal(legacy(a), legacy(b));
+    assert.deepEqual(atPause(a).counterexamples, ['early']);
+    assert.equal(atPause(b).kind, 'holds');
+    assert.deepEqual(review(receive(a).history[0]).list, review(receive(b).history[0]).list);
+  }
 });
 
 test('待核行被删也须说明，不能将缩表当成补齐证据', async t => {
@@ -444,12 +519,13 @@ for (const wait of [false, true]) {
       await $('execute').onclick();
     }
     assert.equal(downloads.length, 1);
-    const {list, rounds} = JSON.parse(await downloads[0].text());
+    const {history: [round]} = receive(await downloads[0].text());
+    const {list} = review(round);
     assert.equal(list.version, 2);
     assert.deepEqual(list.actors, ['甲', '乙']);
     assert.match($('seat-rule').textContent, /不能追改/);
     assert.equal($('pause-panel').hidden, true);
-    assert.deepEqual(rounds[0].events.slice(4).map(e => e.type), wait ? ['pause', 'resume', 'execute'] : ['execute']);
+    assert.deepEqual(round.events.slice(4).map(e => e.type), wait ? ['pause', 'resume', 'execute'] : ['execute']);
   });
 }
 
@@ -517,7 +593,9 @@ test('只差一条乙暂缓。收到旧副本的人仍能靠甲丙生成，收�
   await request($, '乙暂缓');
   const later = await saved();
   const newFile = await downloads.pop().text();
-  assert.deepEqual(later, {...earlier, events: [...earlier.events, {type: 'pause', actor: '乙', version: 2}]});
+  assert.deepEqual(later, {...earlier,
+    events: [...earlier.events, {type: 'pause', actor: '乙', version: 2, reflectionCount: 0}]});
+  assert.match(words($('trail')), /乙暂缓生成（当时本稿尚无已保存自述）/);
   window.confirm = () => true;
   for (const [text, wait] of [[oldFile, false], [newFile, true]]) {
     $('file').files = [new File([text], 'review.json')];

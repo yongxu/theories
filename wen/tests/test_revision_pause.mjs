@@ -19,7 +19,7 @@ const execute = round => change(round, {type: 'execute'});
 
 test('换稿清票，足票仍等原席逐一解除暂缓，收件时重算清单', () => {
   const waiting = pause(pause(pair(start()), '丙'), '甲');
-  assert.deepEqual(waiting.events.at(-1), {type: 'pause', actor: '甲', version: 1});
+  assert.deepEqual(waiting.events.at(-1), {type: 'pause', actor: '甲', version: 1, reflectionCount: 0});
   assert.throws(() => change(waiting, {type: 'resume', actor: '甲', seq: 1}));
   const nextText = reviseClaim(text, '只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。');
   const next = change(waiting, {type: 'reconsider', text: nextText});
@@ -31,7 +31,7 @@ test('换稿清票，足票仍等原席逐一解除暂缓，收件时重算清�
   assert.deepEqual(released.events.at(-1), {type: 'resume', actor: '丙', version: 2});
   const done = execute(released);
   const wire = handoff([done]);
-  assert.equal(JSON.parse(wire).schema, 'wen-review-v4');
+  assert.equal(JSON.parse(wire).schema, 'wen-review-v6');
   assert.deepEqual(receive(wire), {text: nextText, history: [done], paused: []});
   assert.deepEqual(JSON.parse(wire).list.actors, ['甲', '乙']);
   for (const edit of [
@@ -57,7 +57,7 @@ test('每轮逐席核对未解除的暂缓，自查不接旧票，交接不得�
   assert.deepEqual(second.events[0].paused, ['甲', '丙']);
   const history = [...incoming.history, resume(second, '甲')];
   const wire = handoff(history);
-  assert.equal(JSON.parse(wire).schema, 'wen-review-v4');
+  assert.equal(JSON.parse(wire).schema, 'wen-review-v6');
   const next = receive(wire);
   assert.deepEqual(next.paused, ['丙']);
   assert.equal(handoff(next.history), wire);
@@ -74,7 +74,15 @@ test('每轮逐席核对未解除的暂缓，自查不接旧票，交接不得�
   assert.throws(() => receive(JSON.stringify(broken)), /上一轮/);
 });
 
-test('单句与旧交接无暂缓，只有含暂缓记录的文件才用第四版', () => {
+test('旧暂缓可保留在前轮。第一次记下自述位置之后，后轮不能退回缺失位置', () => {
+  const counted = resume(pause(start(), '甲'), '甲');
+  const legacy = structuredClone(counted);
+  delete legacy.events[1].reflectionCount;
+  assert.deepEqual(receive(handoff([legacy, counted])).history, [legacy, counted]);
+  assert.throws(() => handoff([counted, legacy]), /后续暂缓/);
+});
+
+test('单句与旧交接无暂缓，只有继承的暂缓时仍用第四版', () => {
   assert.deepEqual(receive(text), {text, history: [], paused: []});
   const legacy = start([]);
   assert.equal(Object.hasOwn(legacy.events[0], 'paused'), false);

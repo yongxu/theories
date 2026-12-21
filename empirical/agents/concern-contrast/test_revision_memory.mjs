@@ -40,6 +40,8 @@ function latestOnly(packet) {
   assert.equal(draft.earlierReflections.length, 1);
   assert.equal(draft.reflection.next, full);
   delete draft.earlierReflections;
+  // Reconstruct the former wire format, before pause-to-note links.
+  for (const e of first.events) delete e.reflectionCount;
   return save(first);
 }
 
@@ -76,8 +78,10 @@ test('同稿改写后仍能查回前次遗漏，只留末次自述则两份整�
     assert.equal(legacy, latestOnly(b[key]));
     assert.equal(JSON.parse(legacy).schema, 'wen-review-v4');
     assert.equal(checkFirstNote(legacy).kind, 'holds');
+    assert.deepEqual([legacy, a[key], b[key]].map(text => Buffer.byteLength(text)),
+      key === 'after' ? [5001, 5248, 5266] : [5425, 5672, 5690]);
     for (const path of paths) {
-      assert.equal(JSON.parse(path[key]).schema, 'wen-review-v5');
+      assert.equal(JSON.parse(path[key]).schema, 'wen-review-v6');
       assert.ok(Buffer.byteLength(path[key]) > Buffer.byteLength(legacy));
     }
   }

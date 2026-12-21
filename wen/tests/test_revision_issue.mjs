@@ -88,8 +88,8 @@ test('剩 180 字节时甲丙能撤票，旧包能生成，但乙不能暂缓并
   assert.equal(issueWindow(history).status, 'issued');
 });
 
-test('剩 195 字节可选择生成或任一席单独暂缓，少一字节不放行', () => {
-  const rounds = withSpace(195);
+test('剩 190 字节可选择生成或任一席单独暂缓，少一字节不放行', () => {
+  const rounds = withSpace(190);
   const [previous, last] = rounds;
   assert.equal(issueWindow(rounds).status, 'ready');
   assert.equal(issueReview(rounds).text, reserve([previous, execute(last)]));
@@ -108,9 +108,9 @@ test('剩 195 字节可选择生成或任一席单独暂缓，少一字节不放
 });
 
 test('同意序号从 1 改成 9 时记录等长，但撤回要为序号 10 多留一字节', () => {
-  const [previous, last] = withSpace(195);
+  const [previous, last] = withSpace(190);
   last.events[1].seq = 9;
-  assert.equal(bytes([previous, last]), maxBytes - 195);
+  assert.equal(bytes([previous, last]), maxBytes - 190);
   assert.throws(() => reserve([previous, pause(last, '甲')]), /file size/);
   assert.equal(issueWindow([previous, last]).status, 'no-room-to-pause');
 });
@@ -140,9 +140,9 @@ test('本稿仍有效的同意用尽序号时，留足字节也无法撤回', ()
 });
 
 test('乙暂缓再解除，甲丙仍足票。按已存记录，能否立即再暂缓且仍可撤票和解除', () => {
-  // Stay in the same round. Each pause and resume adds 87 bytes in this fixture.
+  // Stay in the same round. Each pause and resume adds 82 bytes in this fixture.
   for (const cycles of [1, 2]) {
-    const limit = 195 + 87 * cycles;
+    const limit = 190 + 82 * cycles;
     const [previous, first] = withSpace(limit);
     for (const extra of ['', 'x']) {
       const old = {...previous, first: {...previous.first, action: previous.first.action + extra}};
@@ -154,7 +154,7 @@ test('乙暂缓再解除，甲丙仍足票。按已存记录，能否立即再�
         reserve([old, waiting]);
         last = change(waiting, {type: 'resume', actor: '乙'});
         assert.deepEqual(review(last), review(first));
-        assert.equal(maxBytes - bytes([old, last]), limit - extra.length - 87 * (i + 1));
+        assert.equal(maxBytes - bytes([old, last]), limit - extra.length - 82 * (i + 1));
       }
       if (extra) {
         assert.throws(() => reserve([old, pause(last, '乙')]), /file size/);
@@ -167,7 +167,7 @@ test('乙暂缓再解除，甲丙仍足票。按已存记录，能否立即再�
         assert.deepEqual(change(last, {type: 'hint'}), last);
       }
       const rounds = [old, last];
-      assert.equal(maxBytes - bytes(rounds), 195);
+      assert.equal(maxBytes - bytes(rounds), 190);
       reserve([old, pause(last, '乙')]);
       const {text} = issueReview(rounds);
       assert.equal(Buffer.byteLength(text) - bytes(rounds), 151);

@@ -67,6 +67,9 @@ export function replayConsent(events) {
   checkQuorum(quorum);
 
   let version = 1, executed = null;
+  // Old pauses have no count. Once recorded, counts cannot go backwards
+  // within a draft, even when another seat is the next one to pause.
+  let lastCount = null;
   const latest = Object.fromEntries(seats.map(actor => [actor, 0]));
   const endorsements = new Set(), seen = new Map(), ignored = new Set();
   const pauses = inherited ? inheritedPauses(events[0].paused) : new Set();
@@ -93,10 +96,20 @@ export function replayConsent(events) {
       if (type === 'endorse') endorsements.add(actor);
       else endorsements.delete(actor);
     } else if (type === 'pause' || type === 'resume') {
-      fields(event, 'actor');
+      const counted = type === 'pause' && Object.hasOwn(event, 'reflectionCount');
+      fields(event, 'actor', ...(counted ? ['reflectionCount'] : []));
       if (!seats.includes(actor)) throw new TypeError('请核对暂缓席位。');
       if (event.version !== version) throw new Error('只能在当前版提出或解除暂缓。');
       if (type === 'pause') {
+        if (counted) {
+          const count = event.reflectionCount;
+          if (!Number.isSafeInteger(count) || count < (lastCount ?? 0)) {
+            throw new TypeError('暂缓时的本稿自述次数须为非负整数，且不能倒退。');
+          }
+          lastCount = count;
+        } else if (lastCount !== null) {
+          throw new TypeError('后续暂缓缺少本稿自述次数。');
+        }
         if (pauses.has(actor)) throw new Error('该席已提出暂缓。');
         pauses.add(actor);
       } else if (!pauses.delete(actor)) {
@@ -106,6 +119,7 @@ export function replayConsent(events) {
       fields(event);
       if (event.version !== version + 1) throw new Error('改判须另起紧接的下一版。');
       version = event.version;
+      if (lastCount !== null) lastCount = 0;
       // Votes apply to one draft. A pause lasts until its seat lifts it.
       endorsements.clear();
       for (const seat of seats) latest[seat] = 0;

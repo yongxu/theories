@@ -26,6 +26,10 @@ function sameReflection(a, b) {
   return reflectionKeys.every(key => a[key] === b[key]);
 }
 
+function reflectionCount(draft) {
+  return draft.reflection ? 1 + (draft.earlierReflections?.length ?? 0) : 0;
+}
+
 function checkReflection(note) {
   fields(note, reflectionKeys);
   if (!reflectionKeys.every(key => validNote(note[key]))) {
@@ -105,6 +109,12 @@ export function review(round) {
     throw new TypeError('原话与表态的版本数不符。');
   }
   const claims = versions.map(checkDraft);
+  for (const e of events) {
+    if (e.type === 'pause' && Object.hasOwn(e, 'reflectionCount')
+        && e.reflectionCount > reflectionCount(versions[e.version - 1])) {
+      throw new TypeError('暂缓时的自述次数超过了该稿保存的份数。');
+    }
+  }
   if (hasInquiry) checkInquiry(first.inquiry, claims[0].record.bundle.current);
   const current = claims.at(-1);
   const {record, report} = current;
@@ -164,7 +174,9 @@ export function change(round, command) {
     events.push(ballot(consent, type, actor));
   } else if (type === 'pause' || type === 'resume') {
     fields(command, ['type', 'actor']);
-    events.push({type, actor, version: v});
+    const event = {type, actor, version: v};
+    if (type === 'pause') event.reflectionCount = reflectionCount(versions[v - 1]);
+    events.push(event);
   } else throw new TypeError('没有这项操作。');
   const next = {...round, versions, events};
   review(next);
@@ -177,6 +189,8 @@ function encodeArchive(rounds, reserveWithdrawals = false) {
   if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
   let previous, list, consent;
   let hasEarlier = false, hasPause = false, hasInquiry = false, hasReflection = false;
+  let hasCount = false;
+  const packed = [];
   for (const round of rounds) {
     const result = review(round);
     // A new file can start from the last draft of a full archive. Within
@@ -190,26 +204,39 @@ function encodeArchive(rounds, reserveWithdrawals = false) {
     hasInquiry ||= Object.hasOwn(round.first, 'inquiry');
     hasReflection ||= round.versions.some(v => Object.hasOwn(v, 'reflection'));
     hasEarlier ||= round.versions.some(v => Object.hasOwn(v, 'earlierReflections'));
+    // A v6 pause with a one-digit count saves five bytes over the old
+    // event. Even the largest count in 1 MiB fits without displacing a
+    // pause, withdrawal or release. Legacy events remain an unmarked prefix.
+    const events = round.events.map(e => {
+      if (e.type !== 'pause') return e;
+      if (!Object.hasOwn(e, 'reflectionCount')) {
+        if (hasCount) throw new TypeError('后续暂缓缺少本稿自述次数。');
+        return e;
+      }
+      hasCount = true;
+      return {pause: e.actor, version: e.version, count: e.reflectionCount};
+    });
+    packed.push({...round, events});
     const first = serializeJson(round.versions[0].claim);
     if (previous && first !== previous) throw new Error('接手的原话或材料与上一轮末稿不符。');
     previous = serializeJson(round.versions.at(-1).claim);
     list = result.list;
     consent = result.consent;
   }
-  const schema = hasEarlier ? 'wen-review-v5' : hasPause ? 'wen-review-v4'
+  const schema = hasCount ? 'wen-review-v6' : hasEarlier ? 'wen-review-v5' : hasPause ? 'wen-review-v4'
     : hasInquiry ? 'wen-review-v3' : hasReflection ? 'wen-review-v2' : 'wen-review-v1';
   // Withdrawals and releases do not change each other's size or sequence.
   // Reserve space for both, in any order, without writing either to the file.
   const {active, paused, version} = consent;
   if (reserveWithdrawals && !list && (active.length || paused.length)) {
     if (exhaustedSeat(consent)) throw new Error('表态序号已用尽，无法预留撤回。');
-    const last = rounds.at(-1);
+    const last = packed.at(-1);
     const events = last.events.concat(
       active.map(actor => ballot(consent, 'withdraw', actor)),
       paused.map(actor => ({type: 'resume', actor, version})));
-    serializeJson({schema, list, rounds: [...rounds.slice(0, -1), {...last, events}]});
+    serializeJson({schema, list, rounds: [...packed.slice(0, -1), {...last, events}]});
   }
-  return {schema, list, paused, text: serializeJson({schema, list, rounds})};
+  return {schema, list, paused, text: serializeJson({schema, list, rounds: packed})};
 }
 
 export function handoff(rounds, {reserveWithdrawals = false} = {}) {
@@ -286,6 +313,16 @@ export function issueReview(rounds) {
   return {round, text};
 }
 
+function unpackEvent(event) {
+  if (Object.hasOwn(event ?? {}, 'pause')) {
+    fields(event, ['pause', 'version', 'count']);
+    return {type: 'pause', actor: event.pause, version: event.version, reflectionCount: event.count};
+  }
+  // The expanded shape is internal only. An old pause remains unknown.
+  if (Object.hasOwn(event ?? {}, 'reflectionCount')) throw new TypeError('请核对暂缓时的自述记录格式。');
+  return event;
+}
+
 export function receive(text) {
   const data = parseJson(text);
   if (data?.schema === 'wen-claim-v1') {
@@ -293,8 +330,13 @@ export function receive(text) {
     return {text: serializeJson(data), history: [], paused: []};
   }
   fields(data, ['schema', 'list', 'rounds']);
-  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3', 'wen-review-v4', 'wen-review-v5'].includes(data.schema)) {
+  if (!['wen-review-v1', 'wen-review-v2', 'wen-review-v3', 'wen-review-v4', 'wen-review-v5', 'wen-review-v6'].includes(data.schema)) {
     throw new TypeError('请打开单句文件或交接记录。');
+  }
+  if (Array.isArray(data.rounds)) {
+    for (const round of data.rounds) {
+      if (Array.isArray(round?.events)) round.events = round.events.map(unpackEvent);
+    }
   }
   const {schema, list: expected, paused} = encodeArchive(data.rounds);
   if (schema !== data.schema) throw new TypeError('交接文件版本与暂缓、自查或自述记录不符。');

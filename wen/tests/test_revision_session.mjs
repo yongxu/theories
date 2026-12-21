@@ -142,6 +142,49 @@ test('旧自述须逐条合法、相邻有别且有末次自述，格式核对�
   assert.deepEqual(review(edited), review(execute(first)));
 });
 
+test('暂缓只数本稿已经保存的自述，跨席不倒退，换稿从零开始', () => {
+  const pause = (r, actor) => change(r, {type: 'pause', actor});
+  const start = endorse(begin(usable, '接受', '查件', 1), '甲');
+  assert.throws(() => change(start, {type: 'pause', actor: '丙', reflectionCount: 1}));
+  const none = pause(start, '丙');
+  const once = pause(reflect(reflect(none)), '乙');
+  const twice = pause(reflect(once, {...note, next: '查到站记录'}), '甲');
+  const released = change(twice, {type: 'resume', actor: '丙'});
+  const next = pause(change(released, {type: 'reconsider', text: arrived}), '丙');
+  const wire = handoff([next], {reserveWithdrawals: true});
+  const [round] = receive(wire).history;
+  const pauses = round.events.filter(e => e.type === 'pause');
+  assert.deepEqual(pauses.map(e => [e.version, e.reflectionCount]), [[1, 0], [1, 1], [1, 2], [2, 0]]);
+  assert.equal(handoff([round]), wire);
+
+  const edit = f => {
+    const data = JSON.parse(wire);
+    const [r] = data.rounds;
+    f(r.events.filter(e => Object.hasOwn(e, 'pause')), r.events, data);
+    return JSON.stringify(data);
+  };
+  const rejected = alter => {
+    const malformed = edit(alter);
+    assert.throws(() => receive(malformed));
+  };
+  for (const value of [null, '1', false, -1, 0.5, 3]) rejected(p => { p[1].count = value; });
+  for (const alter of [
+    p => { p[0].count = 2; }, // Both counts exist but their order is impossible.
+    p => { p[3].count = 1; }, // Only the earlier draft has a first note.
+    p => { delete p[1].count; },
+    p => { p[1].actor = '丙'; },
+    (p, events) => { events[events.indexOf(p[1])] = {type: 'pause', actor: '乙', version: 1}; },
+    (p, events) => { events[events.indexOf(p[1])] = pauses[1]; }, // Expanded shape is internal only.
+    (_, events) => { events.find(e => e.type === 'resume').reflectionCount = 2; },
+    (_, events) => { events.find(e => e.type === 'endorse').reflectionCount = 0; },
+    (_, events, data) => { data.schema = 'wen-review-v5'; },
+  ]) rejected(alter);
+
+  // A consistent alternative chronology is possible. The file cannot authenticate it.
+  const [other] = receive(edit(p => { p[1].count = 2; })).history;
+  assert.deepEqual(review(other).consent, review(round).consent);
+});
+
 test('双轮往返保留同一稿的两种行动，接手人独立初判且不继承票', () => {
   const text = reviseClaim(initial, '只有「码有效」，才「现在能取件」。');
   const first = execute(endorse(reflect(begin(text, '接受', '立即出门', 1)), '甲'));
