@@ -20,6 +20,7 @@
 | **体验与比较** | [听见一句「停一下」，我们知道了什么？](EXPERIENCE-AND-EVIDENCE.zh.md) | [两次定义的困难](EXPERIENCE-AND-EVIDENCE.zh.md#attempt) · [同值与降幅的充要条件](EXPERIENCE-AND-EVIDENCE.zh.md#ordinal) · [何时能决定谁先发船](EXPERIENCE-AND-EVIDENCE.zh.md#return) |
 | **心智与情绪吸引子** | [心智、善恶与情绪吸引子，我们已经走到哪里？](MIND-ATTRACTORS-HISTORY.zh.md) | [关切怎样学来](MIND-ATTRACTORS-HISTORY.zh.md#learn) · [九族和吸引域](MIND-ATTRACTORS-HISTORY.zh.md#basin) · [神经网络与人体数据](MIND-ATTRACTORS-HISTORY.zh.md#network) · [切仓前原件](MIND-ATTRACTORS-HISTORY.zh.md#sources) |
 | **疼痛与情境学习** | [当世界和预想不同，什么在痛，什么在学？](COGNITION-AND-PAIN.zh.md) | [脑回路](COGNITION-AND-PAIN.zh.md#brain) · [贝叶斯与 Markov](COGNITION-AND-PAIN.zh.md#belief) · [元吸引子](COGNITION-AND-PAIN.zh.md#meta) · [报告沉默](COGNITION-AND-PAIN.zh.md#silence) · [复原](COGNITION-AND-PAIN.zh.md#read) |
+| **相互作用与他心** | [两个人都在改变，怎样知道自己懂了对方？](MIND-IN-RELATION.zh.md) | [关系图](MIND-IN-RELATION.zh.md#web) · [他心新证](MIND-IN-RELATION.zh.md#tom) · [情绪与防御](MIND-IN-RELATION.zh.md#drives) · [恶、饿与元吸引子](MIND-IN-RELATION.zh.md#meta) · [形式化复原](MIND-IN-RELATION.zh.md#sources) |
 | **从失败里找问题** | [接手时，哪一句值得问？](ONE-REPLY.zh.md) | Q15 四条赛程里的固定轮换、一次答复及其代价。用敞镜和 Lean 核对同一行动表 |
 | **长期数学主线建议** | [今天的选择，给后来者留下什么？](MATHEMATICAL-DIRECTION.zh.md) | 从分票、渔场和取件交接，推到撤项、重查、改变优先权与共同执行的条件 |
 | **生生与共同选择** | [生生之界，也有平常的位置](BEING-AND-POSSIBILITY.zh.md) | 局部表合成与重复履约的 Lean 判据、轮值与两港的复算、暂缓后的恢复路径。总余量与各人机会分别判断 |

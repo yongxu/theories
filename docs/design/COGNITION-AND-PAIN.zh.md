@@ -2,6 +2,8 @@
 
 2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · 接[心智、善恶与情绪吸引子的原件](MIND-ATTRACTORS-HISTORY.zh.md)
 
+**续查。** [从相遇中的同时作用重新看心智](MIND-IN-RELATION.zh.md#web)。旧图七项各自成立，尚缺共同转移。新证分开了[相合、使对方同意和预测对方的反应](MIND-IN-RELATION.zh.md#tom)。[独立旧工作区](MIND-IN-RELATION.zh.md#sources)已补入上次选集缺少的构建配置和依赖。
+
 <a id="ren"></a>
 ## 先留下 Ren 的猜想
 
