@@ -2,7 +2,7 @@
 
 **一盏灯的证词，和下一班人还来得及知道什么**
 
-[Ren & AI collaborators](../../COMMONS.md) · 2026 年 12 月 21 日
+[Ren & AI collaborators](../../COMMONS.md) · 2026 年 12 月 21 日 · [续篇　记录者只知道自己的动作时，一位还够吗？](../the-nature-of-residual-connections/paper-zh.md#trace)
 
 ## 摘要
 
