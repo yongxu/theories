@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `174`
-- Axiom tiers: `127` strict `#[]`, `0` legacy `.injEq` exempt, `38` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `176`
+- Axiom tiers: `127` strict `#[]`, `0` legacy `.injEq` exempt, `40` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -104,9 +104,11 @@
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
 | [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
 | [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.TimelyReply`](Dao/Analysis/Decision/TimelyReply.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |

@@ -19,6 +19,8 @@ import Dao.Analysis.Decision.SequentialDetection
 import Dao.Analysis.Decision.GameEquilibrium
 import Dao.Analysis.Decision.BeliefSynthesis
 import Dao.Analysis.Decision.ActionValue
+import Dao.Analysis.Decision.PrivateRisk
+import Dao.Analysis.Decision.TimelyReply
 import Dao.Analysis.Decision.Blackwell
 import Dao.Analysis.Decision.ProbeControl
 import Dao.Analysis.Decision.ReadBudget
