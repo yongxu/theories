@@ -151,4 +151,21 @@ $$
 - **归一化 × 残差（`Exp 3A`，8 维正交干扰子空间，$L\in\{4,8,12\}$，10 种子）**：接续并清理 `pt2-revisit` 的流形外探针问题。在 $L=12$、第一阶段主任务准确率打平（`0.9692` vs `0.9701`）时，冻结主干后的流形内因果遮蔽准确率上 `PreNorm_Residual` 胜过无归一化 `Unconstrained_ResNet`（`0.8430` vs `0.7994`，`+4.36 pp`，`10/10` 种子全胜，Wilcoxon $p=0.000977$，主任务附带翻转仅 `0.0069` vs `0.0052`，**`F3A2 SUPPORTED`**），亦胜过 `PostNorm_Residual`（`0.7519`，`+9.11 pp`，`F3A1 PRENORM_BETTER`）；无残差 `Plain_NormMLP` 将 8 维干扰彻底抹平（`R²_mlp = -0.0043`，遮蔽 `0.4989`，`plain_erasure CONFIRMED`）；全部架构 `DE-22` `readable_not_controllable = False`。
 - **注意力饱和与「静默遗忘」（`AttentionAndICL` §6 + `Exp 3B`）**：在已有 softmax 饱和理论（非新数学）上，[AttentionAndICL](../../formal/Dao/Learning/Neural/AttentionAndICL.lean) 的 `singleWinnerAttentionGradBound`、`singleWinnerWakeupStepBound` 与 `singleWinnerDiscreteGDWakeupWall` 在**单胜者主导**前提下给出离散梯度下降唤醒步数下界 $e^{\beta\Delta_T}\ge e^{\beta\Delta_0}-T\eta\beta^2 C_n$。但端到端 2 层因果 Transformer 实证（`Exp 3B`，两阶段，Phase B 含 0% 稀有规则，10 种子）对「纯路由静默遗忘」**诚实判负（`silent_forgetting DEFEATED`）**：第 1800 步时稀有规则准确率由 `0.9990` 跌至 `0.0008`（`DE-17: 4/5111/0/5`），因果移植 Phase A 注意力权重仅拉回至 `0.0035`（`+0.0027`，$p=0.0328$；中段第 600 步峰值仅 `+0.1184`，`B2_temp` 拉回 `6.98%`），说明端到端训练中下游 `W_V`/MLP 覆盖已将旧回路一并抹除，而非单纯「信息完好却未被注意」。
 
-> **总检视（不扩壳停机线）。** 上述重建表明：把原问放回连续、有噪声的真实数学与训练网络后，既有立得住的边界（`Exp 3A` 的 Pre-Norm×残差保留与 `Exp 2` 的横向失稳阈值 $\gamma_c$），也有必须当场收回的过强设想（`Exp 1` 持续反转不胜 L2、`Exp 2` 分化不自动抗干扰、`Exp 3B` 端到端遗忘并非纯路由饥饿）。下一步若继续，仅在 Ren 明确决断并审清与对齐主线的优先级后进行。
+> **总检视（不扩壳停机线）。** 上述重建表明：把原问放回连续、有噪声的真实数学与训练网络后，既有立得住的边界（`Exp 3A` 的 Pre-Norm×残差保留与 `Exp 2` 的横向失稳阈值 $\gamma_c$），也有必须当场收回的过强设想（`Exp 1` 持续反转不胜 L2、`Exp 2` 分化不自动抗干扰、`Exp 3B` 端到端遗忘并非纯路由饥饿）。
+
+<a id="closure"></a>
+## 阶段收口与保留线索（2026-12-21）
+
+经 Ren 确认，本轮「重新发现基本概念」基础探路按**方案 1 干净收口**：
+
+- **本轮收口**：第四、五轮旧玩具的 16 个 Lean 文件与两篇旧稿已按保留原问、明示收窄或撤回的原则完成标注（零删文件），三条已知连续理论的 Mathlib 形式化（[EligibilitySNR](../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)、[SymmetrySplitting](../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)、[AttentionAndICL](../../formal/Dao/Learning/Neural/AttentionAndICL.lean) §6）与四项冻结确定性 CPU 检验（[rediscovering-rigor-v1](../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)）已并入本地 `main`，且不记入 [`docs/LOOP.md`](../LOOP.md) 对齐主账。研究重心正式转回尚未关闭的对齐主线债务（`L5` II-B、`L10`、`L11`）。
+- **明确关闭、不再续做的四条 `DE-14` 局部修补路线**：
+  1. 不为 `Exp 3B` 补写事后「双时间尺度静默遗忘」补丁（第 300/600 步记录已表明下游 `W_V`/MLP 覆盖从早期起即占主导）；
+  2. 不重跑 50 轮切换的 `Exp 1` 合成持续学习基准（仅复现已有 Dohare 2024 / Lyle 2023 文献，不回答新问题）；
+  3. 不再对 `Exp 3A` 做额外的 `load_digits` 宽深扫描；
+  4. 不开 `T7.1`（Feedback Alignment）或 Superposition/Welch 的新 Lean 扩壳证明。
+
+以下两条非玩具的后续线索**只作留档备查**，未经 Ren 另行授权不启动：
+
+- **保留线索 A（原方案 2 · 真实大模型 `L9` 机理桥，需付费 GPU 授权）**：复用 `empirical/llm/shared-latent-anchored-erasure-v2` 框架，在开源预训练模型（`Qwen2.5` / `OLMo-2`）的 LoRA 安全拒答退化过程中，检验预训练权重的惯性是否使早段存在真实的「注意力路由抢救窗」（对比 `Exp 3B` 从零训练时的同步 `W_V`/MLP 擦除）。证伪门槛：在任意检查点 $t\in\{50,100,200,500\}$ 移植基座注意力权重后，若拒答恢复 `< +0.20` 或不胜过推理期温度缩放 `B2_temp` 与随机注意力头移植对照，即判 `DEFEATED` 并停手。预算估计 `~$3–$8 USD`，须先获 Ren 明确支出授权。
+- **保留线索 B（原方案 3 · `$0` 单次广播标量无监督门控检验 + 2 分钟无穷小 $\gamma_c(\rho)$ 核对）**：纯纸笔加本地确定性 CPU（`≤ 30 min`，**不写新 Lean**），直面 `Exp 2 F5b` 与 `Exp 3B` 共同揭出的「对称破缺 $\neq$ 模块化梯度隔离」缺口。检验在无任务标签、纯广播标量反馈下，无监督输入门控能否避免塌缩到单一专家并在 `F5b` 局部偏移保持上胜过 `common_np` / `B1_L2`；同时以无穷小离散度增长率核对 `Exp 2` 中 $\rho$ 轴有限振幅偏移。证伪门槛：若门控塌缩为单专家，或 Regime B 保持率未能较 `common_np` / `B1_L2` 提升 `≥ +0.05`（$p<0.01$，10 种子），即判 `DEFEATED` 并一次停手，不计入 `docs/LOOP.md`。
