@@ -50,7 +50,7 @@
 
 | 文档 | 语言 | 单一职责 |
 | :--- | :---: | :--- |
-| [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再看这次帮助留给后来者什么 |
+| [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](design/CONCERN-AND-REVISION.zh.md#review) |
 | [**接手时，哪一句值得问？**](design/ONE-REPLY.zh.md) | 中文 | 从四条赛程看哪些消息可以省，哪一句的代价会让下一代失守 |
 | [**让道理自己表达道理**](design/REASON-IN-USE.zh.md) | 中文 | [补一行，换一个条件](design/REASON-IN-USE.zh.md#try)。同一份文件交给网页、Mirror 和 Lean 重放，追到下一次选择 |
 | [**`LOOP.md`**](LOOP.md) | EN | **对齐诚实核对账本（11 行）**：4 腿核验自检（`formal`/`empirical`/`runnable`/`fidelity`）与敞开欠账 |

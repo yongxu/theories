@@ -13,6 +13,8 @@
 
 **想先试两块门牌？** 在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`，打开 `http://127.0.0.1:8787/reading.html`。只需静态文件。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
+**让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判，再看取件反例、一次真实引文移位或两席旧票。试试乙撤回后重送旧票，再让甲丙独立同意。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
+
 **试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
 
 **看消息早到一分钟有什么用。** 打开 `http://127.0.0.1:8787/reading.html?example=rehearsal&order=1&lang=zh`。同一张表可以逐行各选、事先统一选，或按早晚两种次序选择。另试 `?example=adapter&order=1&lang=zh`，电脑与投影仪两端都得清楚。见[四种问法与复核](../examples/in-use/README.md#order)。
