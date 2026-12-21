@@ -1,0 +1,37 @@
+{
+  "schema": "dao-reading-v1",
+  "before": {
+    "question": "孔子对这位原问者的答复赞成立刻照做吗？",
+    "observer": "能对照《论语·先进》本章原答和复述的读者",
+    "scope": "只取公西华复述的两条答语。字面列仅看所录答语。原问者与答案均按全文人工标注。",
+    "columns": [
+      {"id":"act","label":"所录答语含「聞斯行之」"},
+      {"id":"family","label":"所录答语含「父兄」"},
+      {"id":"qiu","label":"原问者为求（冉有）"},
+      {"id":"quote","label":"本处是公西华复述"}
+    ],
+    "visible": ["act"],
+    "rows": [
+      {"id":"quote_you","label":"公西华引给由的答语「有父兄在」","values":{"act":false,"family":true,"qiu":false,"quote":true},"answer":false},
+      {"id":"quote_qiu","label":"公西华引给求的答语「聞斯行之」","values":{"act":true,"family":false,"qiu":true,"quote":true},"answer":true}
+    ]
+  },
+  "current": {
+    "question": "孔子对这位原问者的答复赞成立刻照做吗？",
+    "observer": "能对照《论语·先进》本章原答和复述的读者",
+    "scope": "并入两条原答，共四处文字，仍是同两次问答。字面列仅看所录答语。原问者与答案均按全文人工标注。",
+    "columns": [
+      {"id":"act","label":"所录答语含「聞斯行之」"},
+      {"id":"family","label":"所录答语含「父兄」"},
+      {"id":"qiu","label":"原问者为求（冉有）"},
+      {"id":"quote","label":"本处是公西华复述"}
+    ],
+    "visible": ["act"],
+    "rows": [
+      {"id":"quote_you","label":"公西华引给由的答语「有父兄在」","values":{"act":false,"family":true,"qiu":false,"quote":true},"answer":false},
+      {"id":"quote_qiu","label":"公西华引给求的答语「聞斯行之」","values":{"act":true,"family":false,"qiu":true,"quote":true},"answer":true},
+      {"id":"direct_you","label":"答子路「有父兄在，如之何其聞斯行之？」","values":{"act":true,"family":true,"qiu":false,"quote":false},"answer":false},
+      {"id":"direct_qiu","label":"答冉有「聞斯行之。」","values":{"act":true,"family":false,"qiu":true,"quote":false},"answer":true}
+    ]
+  }
+}

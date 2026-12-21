@@ -42,9 +42,9 @@ $$\tau_\pi := \big\{\,\pi^{-1}(V) \;\big|\; V \subseteq Q\,\big\} = \big\{\,U \s
 | 拓扑概念 | 在 $\tau_\pi$ 中的精确数学定义 | 在「文」中的操作咬合力（能算什么、挡住什么） |
 |---|---|---|
 | **点（Point）** | 完整状态 $x \in X$ 或容许运行轨迹 $r \in D$ | 一次真实发生或待判定的完整处境（通常不能被 1D 字流完整写尽） |
-| **开邻域（Open Neighborhood）** | 包含 $x$ 的 $\tau_\pi$-开集 $U = \pi^{-1}(V)$；极小开邻域即**纤维** $\text{Nbd}_\pi(x) = \pi^{-1}(\pi(x))$ | 任何仅读取表面投影 $\pi(x)$ 即可稳定判定真假的肯定性条件/证书（`readsOffIffFibers`，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L331) `[已证]`） |
+| **开邻域（Open Neighborhood）** | 包含 $x$ 的 $\tau_\pi$-开集 $U = \pi^{-1}(V)$；极小开邻域即**纤维** $\text{Nbd}_\pi(x) = \pi^{-1}(\pi(x))$ | 仅读取表面投影 $\pi(x)$ 即可在命题层精确表达的条件，是否可计算另问（`readsOffIffFibers`，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L331) `[已证]`） |
 | **近邻 / 不可分性（Nearness）** | $y \in \text{Nbd}_\pi(x)$，即 $\forall U \in \tau_\pi,\; x \in U \implies y \in U$（记为 $x \sim_\pi y$） | **绝非 $\mathbb{R}^n$ 中的欧氏距离小！** 而是**当前观察窗无法分辨**：$\tau_\pi$ 一般**非 $T_0$**，同纤维内的两个不同真实处境 $x \neq y$ 在所有 $\pi$-闭证书下行为完全一致 |
-| **精化 / 聚焦（Refinement / Focusing）** | 用更细投影 $\pi_{\text{fine}}$ 替代 $\pi_{\text{coarse}}$（满足 $\pi_{\text{fine}}(x)=\pi_{\text{fine}}(y) \Rightarrow \pi_{\text{coarse}}(x)=\pi_{\text{coarse}}(y)$） | 拓扑严格变细 $\tau_{\text{coarse}} \subseteq \tau_{\text{fine}}$，极小开邻域收缩 $\pi_{\text{fine}}^{-1}(\pi_{\text{fine}}(x)) \subseteq \pi_{\text{coarse}}^{-1}(\pi_{\text{coarse}}(x))$，从而切开原纤维（`wideningRefinesSeparates`，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L287) `[已证]`） |
+| **精化 / 聚焦（Refinement / Focusing）** | 用更细投影 $\pi_{\text{fine}}$ 替代 $\pi_{\text{coarse}}$（满足 $\pi_{\text{fine}}(x)=\pi_{\text{fine}}(y) \Rightarrow \pi_{\text{coarse}}(x)=\pi_{\text{coarse}}(y)$） | 拓扑包含 $\tau_{\text{coarse}} \subseteq \tau_{\text{fine}}$，极小开邻域收缩 $\pi_{\text{fine}}^{-1}(\pi_{\text{fine}}(x)) \subseteq \pi_{\text{coarse}}^{-1}(\pi_{\text{coarse}}(x))$。重复旧读数时可取等号。若旧窗有一对同读异答、新窗能精确读出该问题，则这一对被分开，拓扑才可据此判为严格变细。见[《先进》的四处答语](../WEN-COMPOSITION.zh.md#topology)（`wideningRefinesSeparates`，[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L287) `[已证]`） |
 
 ### 1.2 第二枚拓扑：承诺与前提精化偏序上的 Alexandrov 开集格（Locale）`[已证]`
 
