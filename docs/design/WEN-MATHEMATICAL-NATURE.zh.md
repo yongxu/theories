@@ -263,7 +263,7 @@ Ren 追问，掌握与不能掌握之间可能有一道流动的边界。知道�
 
 因此也能逐步检查有没有把原来的机会丢掉。在同一棵树上，每次所选的操作，都须让当时每个仍有机会的来历，在它实际给出的答复之后依然有机会。还没判清而仍有机会就不能停。必要性来自接下去的成功路径。充分性来自期限，到零次时还称得上有机会，就只可能已经查清。若让目标变成「最后说对现在还能不能查」，把机会全用掉再答不能就可能交差。核对时要留下行动**前**的问题与机会。
 
-[用原生《文》、逐号分配和敞镜复算](../../wen/examples/induction/test_collision_boundary.py)。运行 `python3 -B -m unittest discover -s wen/examples/induction -p 'test_collision_boundary.py'`。原生核只判四次领票有路可走。Python 另列三步的实际路径，从各条可见答复分组算出 D，再由[敞镜](../../mirror/inquiry.py)检验接手者能否保证认出它。一般论证是纸笔推导。
+[用原生《文》、逐号分配和敞镜复算](../../wen/examples/induction/test_collision_boundary.py)。运行 `python3 -B -m unittest discover -s wen/examples/induction -p 'test_collision_boundary.py'`。这次复算中原生核只判四次领票有路可走。Python 另列三步的实际路径，从各条可见答复分组算出 D，再由[敞镜](../../mirror/inquiry.py)检验接手者能否保证认出它。后来用 [Lean 与原生《文》核对保住原有机会的判据](KEEPING-INQUIRY-OPEN.zh.md#certificate)，并回到交接程序查[所有解释都赞同时怎样揭出漏项](KEEPING-INQUIRY-OPEN.zh.md#gap)。
 
 这给「智慧」留下一项可以追问的表现。一个人能否在还来得及时，分清自己是缺了一条消息、缺了一次机会，还是把别人的处境排除在了想象之外？弄清原事、让丙领票、给后来者保留复查机会，可能需要不同的第一步。何者值得先做，代价由谁承担，还有谁能指出我们漏掉了一种可能，需要回到当事人那里。模型列不全时，连[自己是否已经越界](INQUIRY-BOUNDARY.zh.md#model)也可能未定。
 

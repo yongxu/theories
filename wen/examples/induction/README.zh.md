@@ -139,3 +139,17 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only ticket-repair
 第一条从实际问答生成 `分票新字`。`准` 从零起数，所选第 6、8、12、17 问应答真、假、真、真。`--take` 让甲乙丙按给出的次序取或借。输出的四列新题按 [`LARGER`](revise.py) 排列。最后再用三张专票试一次丙的第四次请求。给 `--take` 加 `--native` 时，标准输出里的 `准0` 到 `准6` 是这七张四列表。
 
 [学习时的推论与猜测](collision.py) · [原生生成器](collision_native.py) · [重问与传授检验](test_collision.py) · [改动原生定义再读](test_collision_native.py) · [小表定理](../../proofs/SmallWitness.lean) · [研究记录](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#repair) · [为什么有时教八例，有时教四例](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#teach)
+
+<a id="open"></a>
+## 来得及查什么，怎样揭出漏掉的一种经过？
+
+在仓库根运行。第一行只需 Python 和支持 `--no-maglev` 的 Node。第二行还需要上面构建的 `wen_m0` 和 `formal/` 指定的 Lean。
+
+```sh
+python3 -B wen/examples/induction/keep_open.py
+node --no-maglev wen/tests/run_wen4_all.mjs --only inquiry-opportunity
+```
+
+先看两次投票和两柜领件的期限，再看[取件重放](replay_pause.mjs)。最后三条经过有完全相同的末包。先不给程序中间一条，它从另两条挑出要合看的两份稿子，再让三条分别给出实际读数。只有 `PARB` 推翻旧清单。
+
+[《文》的尽查判](opportunity.wenz) · [Lean 的逐步判据](../../proofs/InquiryOpportunity.lean) · [查法与期限](keep_open.py) · [怎样保留原件](retain_originals.py) · [研究结论与前提](../../../docs/design/KEEPING-INQUIRY-OPEN.zh.md)
