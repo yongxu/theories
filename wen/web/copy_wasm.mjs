@@ -179,6 +179,7 @@ async function preserveOrCopyKernel(){
  await copy('daoli_kernel_wasm',release,false);
 }
 for(const name of ['daoli_core_wasm','daoli_stage0_wasm','daoli_elab_wasm','daoli_smt_wasm','daoli_cgg_wasm','daoli_seed_wasm','daoli_verdict_wasm'])await copy(name,release,false);
+await copy('daoli_wen_native_wasm',release,true);
 await preserveOrCopyKernel();
 await copy('wen-stage2',phase4b,true);
 await copyWenKernel();

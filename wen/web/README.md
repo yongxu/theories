@@ -4,6 +4,7 @@
 > **An offline, zero-import, zero-float, zero-telemetry browser workbench for structural comparison, self-hosted verification, and 1-bit tamper rejection.**
 
 - **Default landing view (`ZH / EN` live toggle):** a calm **3-Screen Living Workbench** designed for direct inspection without specialist jargon.
+- **Thin Offline 4-View Unified Workbench ([`workbench.html`](workbench.html)):** unifies **文** Author & Compare (`daoli_wen_native_wasm` Ops 1/2/3), **懂** Understand & Shift (`daoli_wen_native_wasm` Op 4), **隔** Runtime AirGap (`daoli_verdict_wasm` + `daoli_seed_wasm`), and **镜** Typed Receipt Inspector (offline WebCrypto SHA-256), with a read-only drawer linking all 12 frozen single-topic demos untouched.
 - **Specialist Audit Workbench (top-right toggle):** preserves all 9 low-level proof, elaboration, SMT, monitoring, live compiler, semantic abduction, and Rosetta tabs behind a single toggle.
 - **Two permanent firewalls:** `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
 

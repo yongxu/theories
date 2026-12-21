@@ -1,0 +1,216 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  instantiateBufferModule,
+  scanZeroFloatWasm,
+  validateContractModule,
+} from '../runtime/daoli_host.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const wenRoot = path.resolve(__dirname, '..');
+
+const candidates = [
+  path.join(wenRoot, 'target/wasm32-unknown-unknown/release/daoli_wen_native_wasm.wasm'),
+  path.join(wenRoot, 'web/dist/daoli_wen_native_wasm.wasm'),
+];
+const wasmPath = candidates.find((p) => existsSync(p));
+assert.ok(
+  wasmPath,
+  `Missing daoli_wen_native_wasm.wasm (checked ${candidates.join(', ')})`,
+);
+
+const wasmBytes = new Uint8Array(readFileSync(wasmPath));
+assert.ok(wasmBytes.length > 0, 'WASM binary must be non-empty');
+
+// Strict 0-import / 0-float / 4-export buffer ABI contract via daoli_host.mjs
+scanZeroFloatWasm(wasmBytes, 'daoli_wen_native_wasm.wasm');
+await validateContractModule(wasmBytes, {
+  label: 'daoli_wen_native_wasm.wasm',
+  strictExports: true,
+});
+const invoke = await instantiateBufferModule(wasmBytes, {
+  label: 'daoli_wen_native_wasm.wasm',
+  strictExports: true,
+});
+const decoder = new TextDecoder('utf-8', { fatal: true });
+
+function callJson(op, payload) {
+  const input = typeof payload === 'string' ? payload : JSON.stringify(payload);
+  const out = invoke(op, input);
+  assert.ok(out.length > 0, `Op ${op} returned empty buffer`);
+  return JSON.parse(decoder.decode(out));
+}
+
+// Op 0: info
+const info = callJson(0, '');
+assert.equal(info.ok, true);
+assert.equal(info.kernel, 'daoli-wen-native-wasm');
+assert.equal(info.zero_imports, true);
+assert.equal(info.zero_floats, true);
+
+// Op 1: compile_general (real general Classical Chinese input)
+const draftA = `
+篇 G2-CH1 「二联」 「TwoOps」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+定义 联法|sandwich (f : 数 → 数) (g : 数 → 数) : 数 → 数 := (x : 数) ↦ f (g (f x))。
+记法 中缀 〔f〕 夹 〔g〕 := 联法 〔f〕 〔g〕。
+记法 中缀 〔f〕 绕 〔g〕 := 联法 〔f〕 〔g〕。
+定读 夹 左结合。
+定读 绕 右结合。
+定读 夹 先于 =。
+定读 绕 先于 =。
+`;
+const draftB = `
+篇 G2-CH1 「二联」 「TwoOps」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+定义 联法|sandwich (f : 数 → 数) (g : 数 → 数) : 数 → 数 := (x : 数) ↦ f (g (f x))。
+记法 中缀 〔f〕 夹 〔g〕 := 联法 〔f〕 〔g〕。
+记法 中缀 〔f〕 绕 〔g〕 := 联法 〔f〕 〔g〕。
+定读 夹 右结合。
+定读 绕 左结合。
+定读 夹 先于 =。
+定读 绕 先于 =。
+`;
+
+const bundle = callJson(1, { source: draftA });
+assert.equal(bundle.ok, true, JSON.stringify(bundle));
+assert.equal(bundle.schema, 'wen-general-bundle/v1');
+assert.match(bundle.surface_conventions_sha256, /^[0-9a-f]{64}$/);
+assert.match(bundle.verbatim_source_sha256, /^[0-9a-f]{64}$/);
+assert.ok(Array.isArray(bundle.chapters) && bundle.chapters.length === 1);
+const ch = bundle.chapters[0];
+assert.match(ch.face_hex, /^[0-9a-f]{64}$/);
+assert.match(ch.root_hex, /^[0-9a-f]{64}$/);
+assert.equal(typeof ch.wall_bits, 'number');
+assert.equal(ch.wall_bits & 0xf0, 0, 'upper 4 wall bits must stay clear');
+assert.equal(ch.dual_edition_verified, true);
+
+// Op 2: compare_bundles (G2 drift even when FaceId & RootId match)
+const cmp = callJson(2, { source_a: draftA, source_b: draftB });
+assert.equal(cmp.ok, true, JSON.stringify(cmp));
+assert.equal(cmp.schema, 'wen-bundle-comparison/v1');
+assert.equal(cmp.same_faces, true);
+assert.equal(cmp.same_roots, true);
+assert.equal(cmp.surface_conventions_equal, false);
+assert.equal(cmp.kernel_identical_but_surface_divergent, true);
+assert.ok(Array.isArray(cmp.precedence_diffs) && cmp.precedence_diffs.length > 0);
+assert.notEqual(cmp.surface_conventions_sha256_a, cmp.surface_conventions_sha256_b);
+
+// Op 3: compare_definitions (AgreedOnSamplesOnly -> "WEI", never "DING" or "QUE")
+const g7Doc = `
+篇 G7-CMP 「两人各造一字辨同异」 「CompareIndependentDefs」。
+定义 倍甲|dbl_a (n : 数) : 数 := 数加 n n。
+定义 倍甲同|dbl_a2 (n : 数) : 数 := 数加 n n。
+定义 倍乙|dbl_b (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (k _ih) =>
+      析 k 归 (λ (_ : 数) => 数) {
+        | 数零 () => 0
+        | 数继 (m _ih2) => 数加 (数继 (数继 m)) (数继 (数继 m))
+      }
+  }。
+`;
+const defSample = callJson(3, {
+  source_a: g7Doc,
+  name_a: '倍甲',
+  name_b: '倍乙',
+  samples: [['0'], ['2']],
+});
+assert.equal(defSample.ok, true, JSON.stringify(defSample));
+assert.equal(defSample.schema, 'wen-def-comparison/v1');
+assert.equal(defSample.verdict, 'WEI');
+assert.equal(defSample.verdict_zh, '未');
+assert.equal(defSample.subkind, 'AgreedOnSamplesOnly');
+assert.equal(defSample.tested_count, 2);
+
+const defEq = callJson(3, {
+  source_a: g7Doc,
+  name_a: '倍甲',
+  name_b: '倍甲同',
+  samples: [],
+});
+assert.equal(defEq.ok, true);
+assert.equal(defEq.verdict, 'DING');
+assert.equal(defEq.subkind, 'DefinitionallyEquivalent');
+
+const defDiv = callJson(3, {
+  source_a: g7Doc,
+  name_a: '倍甲',
+  name_b: '倍乙',
+  samples: [['0'], ['2'], ['1']],
+});
+assert.equal(defDiv.ok, true);
+assert.equal(defDiv.verdict, 'BEI');
+assert.equal(defDiv.subkind, 'WitnessedDivergence');
+assert.equal(defDiv.witness, '1');
+
+// Op 4: dong_ask_recheck (4-state Verdict + Checked + obligations)
+const wenz = `(子 DONG-S1|"懂移一"|"DONG-S1"
+(出 律 藏 冗设|redundant_premise (理)
+  ([P : 理境] [Q : 理境] [hp : P] [hq : Q]) : P := hp)
+)`;
+
+const dongIdle = callJson(4, { wenz_source: wenz, drop_entry: 3, fuel: 5000000 });
+assert.equal(dongIdle.ok, true, JSON.stringify(dongIdle));
+assert.equal(dongIdle.schema, 'wen-dong-report/v1');
+assert.equal(dongIdle.verdict, 'DING');
+assert.equal(dongIdle.verdict_zh, '定');
+assert.equal(dongIdle.recheck_ok, true);
+assert.equal(dongIdle.drop.class, 'Unused');
+assert.ok(Array.isArray(dongIdle.checked) && dongIdle.checked.length === 1);
+assert.match(dongIdle.checked[0].face_hex, /^[0-9a-f]{64}$/);
+assert.match(dongIdle.checked[0].root_hex, /^[0-9a-f]{64}$/);
+assert.equal(typeof dongIdle.checked[0].wall_bits, 'number');
+assert.equal(typeof dongIdle.checked[0].held, 'boolean');
+
+const dongUsed = callJson(4, { wenz_source: wenz, drop_entry: 2, fuel: 5000000 });
+assert.equal(dongUsed.ok, true, JSON.stringify(dongUsed));
+assert.equal(dongUsed.verdict, 'WEI');
+assert.equal(dongUsed.verdict_zh, '未');
+assert.equal(dongUsed.recheck_ok, true);
+assert.equal(dongUsed.drop.class, 'ProofOnly');
+assert.ok(dongUsed.drop.hole_count >= 1);
+assert.ok(Array.isArray(dongUsed.obligations) && dongUsed.obligations.length >= 1);
+assert.ok(Array.isArray(dongUsed.checked) && dongUsed.checked.length === 1, 'residual law witness checked');
+
+const dongStmt = callJson(4, { wenz_source: wenz, drop_entry: 0, fuel: 5000000 });
+assert.equal(dongStmt.ok, true, JSON.stringify(dongStmt));
+assert.equal(dongStmt.verdict, 'WEI');
+assert.equal(dongStmt.drop.class, 'InStatement');
+assert.ok(dongStmt.obligations.length >= 1);
+
+// Static checks on workbench.{html,mjs,css}
+const wbHtml = readFileSync(path.join(wenRoot, 'web/workbench.html'), 'utf8');
+const wbMjs = readFileSync(path.join(wenRoot, 'web/workbench.mjs'), 'utf8');
+const wbCss = readFileSync(path.join(wenRoot, 'web/workbench.css'), 'utf8');
+
+for (const [name, src] of [
+  ['workbench.html', wbHtml],
+  ['workbench.mjs', wbMjs],
+  ['workbench.css', wbCss],
+]) {
+  assert.doesNotMatch(src, /https?:\/\//i, `${name} must not reference external URLs`);
+}
+assert.doesNotMatch(wbMjs, /\binnerHTML\b|\bouterHTML\b|document\.write/i, 'workbench.mjs must not use unsafe DOM sinks');
+assert.doesNotMatch(
+  wbMjs,
+  /return\s+['"]GROUNDED['"]|:\s*['"]GROUNDED['"]|return\s+['"]定['"]|\|\|\s*['"]定['"]|\|\|\s*['"]GROUNDED['"]/,
+  'workbench.mjs must not contain hardcoded GROUNDED/定 fallback',
+);
+assert.match(wbMjs, /UNVERIFIED_PREVIEW/, 'workbench.mjs must default to explicit UNVERIFIED_PREVIEW');
+assert.match(wbMjs, /WASM 未加载/, 'workbench.mjs must show WASM 未加载 when absent');
+for (const slug of [
+  'reading', 'revision', 'use', 'citations', 'write', 'method',
+  'reason', 'trace', 'words', 'letters', 'across', 'art',
+]) {
+  assert.match(wbMjs, new RegExp(`slug:\\s*'${slug}'`), `specimens drawer missing ${slug}`);
+}
+
+console.log(
+  `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..4 + static UI checks OK`,
+);
