@@ -57,7 +57,7 @@ def answer (log : List (Reply X)) (x y : X) : Option Bool :=
 
 variable {log : List (Reply X)} {x y : X} {f : X → Bool}
 
-private theorem rootStep (e : Reply X) (log : List (Reply X)) (x : X) :
+theorem rootStep (e : Reply X) (log : List (Reply X)) (x : X) :
     root (e :: log) x =
       if root log x = root log e.left then root log e.right else root log x := by
   rw [root, learned]
