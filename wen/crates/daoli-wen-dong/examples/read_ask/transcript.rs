@@ -144,7 +144,7 @@ fn wall_name(w: Wall) -> String {
         return String::from("理 (empty)");
     }
     let mut s = Vec::new();
-    for (bit, k) in [(Wall::YAN, "验"), (Wall::YUAN, "愿"), (Wall::WEN, "闻"), (Wall::YUN, "运"), (Wall::GUI, "归")] {
+    for (bit, k) in [(Wall::YAN, "验"), (Wall::YUAN, "愿"), (Wall::WEN, "闻"), (Wall::YUN, "运")] {
         if w.contains(bit) {
             s.push(k);
         }

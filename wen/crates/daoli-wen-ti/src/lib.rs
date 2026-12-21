@@ -8,7 +8,7 @@
 //!   (`face_len .. total`, hidden bodies and `In` items). The face hash depends
 //!   only on the face band, so editing a hidden proof changes the root and never
 //!   the face.
-//! * [`Wall`] is the five-bit epistemic taint lattice (验 愿 闻 运 归); it only
+//! * [`Wall`] is the four-bit epistemic taint lattice (验 愿 闻 运); it only
 //!   joins, never subtracts.
 //! * [`Store`] admits candidates through structural gates and then a pluggable
 //!   [`Law`]; [`Lin`] is a scoped rehearsal overlay that cannot leak into the
@@ -49,8 +49,8 @@ pub mod yun;
 
 pub use node::{Body, ItemMeta, Node, Reach, Role};
 pub use store::{
-    CommitError, Delta, EpochState, Law, Lin, MdlEntry, Receipt, ReplayError, Store, StoreView,
-    TanView, Zi,
+    check_ning_gates, CommitError, Delta, EpochState, Law, Lin, MdlEntry, Receipt, ReplayError,
+    Store, StoreView, TanView, Zi,
 };
 pub use types::{
     Addr, BudgetExhausted, FaceId, Fuel, Import, ImportIdx, ItemIdx, LawId, Local, RootId, TiError,

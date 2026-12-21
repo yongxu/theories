@@ -101,7 +101,7 @@ pub enum BodyKind {
     Posited,
 }
 
-/// 理 · 验 · 愿 · 闻 · 运 · 归.
+/// 理 · 验 · 愿 · 闻 · 运.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WallTag {
     Li,
@@ -109,7 +109,6 @@ pub enum WallTag {
     Yuan,
     Wen,
     Yun,
-    Gui,
 }
 
 impl WallTag {
@@ -120,7 +119,6 @@ impl WallTag {
             WallTag::Yuan => Wall::YUAN,
             WallTag::Wen => Wall::WEN,
             WallTag::Yun => Wall::YUN,
-            WallTag::Gui => Wall::GUI,
         }
     }
 }

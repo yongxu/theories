@@ -380,11 +380,14 @@ pub(crate) fn json_candidate_summary(c: &CandidateAnswerSummary) -> String {
         .iter()
         .map(|(a, f)| json_receipt_failure(*a, f))
         .collect();
+    let (wire_verdict, wire_verdict_zh) = c.grounded_verdict.wire_verdict_pair();
     format!(
-        "{{\"index\":{},\"verdict_name\":{},\"grounded_verdict\":{},\"pure_li\":{},\"matched_posits\":[{}],\"missing_indices\":[{}],\"used_posits\":[{}],\"used_cone\":[{}],\"failed_items\":[{}]}}",
+        "{{\"index\":{},\"verdict_name\":{},\"grounded_verdict\":{},\"wire_verdict\":{},\"wire_verdict_zh\":{},\"pure_li\":{},\"matched_posits\":[{}],\"missing_indices\":[{}],\"used_posits\":[{}],\"used_cone\":[{}],\"failed_items\":[{}]}}",
         c.index,
         json_str(&c.verdict_name),
         json_str(verdict_tag(&c.grounded_verdict)),
+        json_str(wire_verdict),
+        json_str(wire_verdict_zh),
         c.pure_li,
         matched.join(","),
         missing.join(","),
@@ -408,9 +411,6 @@ pub(crate) fn wall_label_list(bits: u8) -> Vec<&'static str> {
     }
     if (bits & Wall::YUN.bits()) != 0 {
         out.push("运");
-    }
-    if (bits & Wall::GUI.bits()) != 0 {
-        out.push("归");
     }
     if (bits & Wall::WEN.bits()) != 0 {
         out.push("闻");

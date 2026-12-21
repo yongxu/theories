@@ -709,7 +709,7 @@ fn golden_g7_independent_authors_definition_comparison() {
     // (c) Adding input `1` exposes the real constructor divergence (`数继(数继(数零))` vs `数零`)!
     let diverged =
         compare_definitions(&session, "倍甲", "倍乙", &[vec!["0"], vec!["2"], vec!["1"]]).unwrap();
-    match diverged.verdict {
+    match &diverged.verdict {
         EquivalenceVerdict::WitnessedDivergence { witness, .. } => {
             assert_eq!(witness, "1");
         }
@@ -726,10 +726,99 @@ fn golden_g7_independent_authors_definition_comparison() {
 
     // (f) BUG-3: Opaque/hidden defs do not reduce to distinct constructors -> `Unresolved` (未), NEVER false `WitnessedDivergence`!
     let stuck = compare_definitions(&session, "隐甲", "隐乙", &[vec!["1"]]).unwrap();
-    match stuck.verdict {
+    match &stuck.verdict {
         EquivalenceVerdict::Unresolved { sample, .. } => {
             assert_eq!(sample, "1");
         }
         other => panic!("expected Unresolved for opaque defs, got {:?}", other),
     }
+
+    // (g) JSON serialization maps verdicts cleanly: `AgreedOnSamplesOnly` and `Unresolved` -> `WEI`,
+    // `DefinitionallyEquivalent` -> `DING`, `WitnessedDivergence` -> `BEI`.
+    let eq_json = eq_res.to_json();
+    assert!(eq_json.contains("\"schema\":\"wen-def-comparison/v1\""));
+    assert!(eq_json.contains("\"verdict\":\"DING\""));
+    assert!(eq_json.contains("\"subkind\":\"DefinitionallyEquivalent\""));
+
+    let sample_json = sample_only.to_json();
+    assert!(sample_json.contains("\"verdict\":\"WEI\""));
+    assert!(sample_json.contains("\"verdict_zh\":\"未\""));
+    assert!(sample_json.contains("\"subkind\":\"AgreedOnSamplesOnly\""));
+    assert!(sample_json.contains("\"tested_count\":2"));
+    assert!(!sample_json.contains("\"verdict\":\"DING\""));
+    assert!(!sample_json.contains("\"verdict\":\"QUE\""));
+
+    let div_json = diverged.to_json();
+    assert!(div_json.contains("\"verdict\":\"BEI\""));
+    assert!(div_json.contains("\"subkind\":\"WitnessedDivergence\""));
+
+    let stuck_json = stuck.to_json();
+    assert!(stuck_json.contains("\"verdict\":\"WEI\""));
+    assert!(stuck_json.contains("\"subkind\":\"Unresolved\""));
+}
+
+#[test]
+fn general_bundle_json_is_deterministic_and_detects_g2_surface_hash_drift() {
+    let draft_a = r#"
+篇 JSON-G2 「二联」 「TwoOps」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+定义 联法|sandwich (f : 数 → 数) (g : 数 → 数) : 数 → 数 := (x : 数) ↦ f (g (f x))。
+记法 中缀 〔f〕 夹 〔g〕 := 联法 〔f〕 〔g〕。
+记法 中缀 〔f〕 绕 〔g〕 := 联法 〔f〕 〔g〕。
+定读 夹 左结合。
+定读 绕 右结合。
+定读 夹 先于 =。
+定读 绕 先于 =。
+"#;
+    let draft_b = r#"
+篇 JSON-G2 「二联」 「TwoOps」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+定义 联法|sandwich (f : 数 → 数) (g : 数 → 数) : 数 → 数 := (x : 数) ↦ f (g (f x))。
+记法 中缀 〔f〕 夹 〔g〕 := 联法 〔f〕 〔g〕。
+记法 中缀 〔f〕 绕 〔g〕 := 联法 〔f〕 〔g〕。
+定读 夹 右结合。
+定读 绕 左结合。
+定读 夹 先于 =。
+定读 绕 先于 =。
+"#;
+
+    let bundle_a1 = compile_document(draft_a).unwrap();
+    let bundle_a2 = compile_document(draft_a).unwrap();
+    let bundle_b = compile_document(draft_b).unwrap();
+
+    // Determinism & schema fields
+    let json_a1 = bundle_a1.to_json();
+    let json_a2 = bundle_a2.to_json();
+    assert_eq!(json_a1, json_a2, "GeneralBundle::to_json must be byte-deterministic");
+    assert!(json_a1.starts_with('{') && json_a1.ends_with('}'));
+    assert!(json_a1.contains("\"schema\":\"wen-general-bundle/v1\""));
+    assert!(json_a1.contains("\"surface_conventions_sha256\":\""));
+    assert!(json_a1.contains("\"verbatim_source_sha256\":\""));
+    assert!(json_a1.contains("\"wall_bits\":0"));
+    assert!(json_a1.contains("\"stratum\":0"));
+    assert!(json_a1.contains("\"dual_edition_verified\":true"));
+
+    // G2: Identical kernel FaceId/RootId, DIFFERENT surface_conventions_sha256!
+    assert_eq!(bundle_a1.chapters[0].face, bundle_b.chapters[0].face);
+    assert_eq!(bundle_a1.chapters[0].root, bundle_b.chapters[0].root);
+    assert_ne!(
+        bundle_a1.surface_conventions_sha256(),
+        bundle_b.surface_conventions_sha256(),
+        "G2 associativity swap MUST change surface_conventions_sha256"
+    );
+    assert_eq!(
+        bundle_a1.surface_conventions_sha256(),
+        bundle_a2.surface_conventions_sha256()
+    );
+
+    // BundleComparison JSON
+    let cmp = compare_bundles(&bundle_a1, &bundle_b);
+    let cmp_json = cmp.to_json();
+    assert!(cmp_json.contains("\"schema\":\"wen-bundle-comparison/v1\""));
+    assert!(cmp_json.contains("\"same_faces\":true"));
+    assert!(cmp_json.contains("\"same_roots\":true"));
+    assert!(cmp_json.contains("\"kernel_identical_but_surface_divergent\":true"));
+    assert!(cmp_json.contains("\"surface_conventions_equal\":false"));
 }

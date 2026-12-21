@@ -417,7 +417,6 @@ impl<'a> P<'a> {
                 (Kw::WallYuan, WallTag::Yuan),
                 (Kw::WallWen, WallTag::Wen),
                 (Kw::WallYun, WallTag::Yun),
-                (Kw::WallGui, WallTag::Gui),
             ]
             .iter()
             .find(|(k, _)| is_kw(w, *k, sk))

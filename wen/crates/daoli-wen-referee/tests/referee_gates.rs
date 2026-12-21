@@ -913,7 +913,7 @@ fn user_unit(dep: FaceId) -> CandidateZi<Xing> {
 #[test]
 fn non_li_walls_are_refused_directly_and_transitively() {
     let mut st = St::new(WenLiLaw);
-    for wall in [Wall::YAN, Wall::YUAN, Wall::GUI, Wall::YUN] {
+    for wall in [Wall::YAN, Wall::YUAN, Wall::YUN] {
         let u = commit(&mut st, walled_unit(wall));
         let want = RefereeError::NotPureLi { face: u, item: ItemIdx(1), wall };
         assert_eq!(referee_verify_zi(&st, u, ItemIdx(0), None).unwrap_err(), want);

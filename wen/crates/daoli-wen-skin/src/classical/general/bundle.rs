@@ -58,6 +58,8 @@ pub struct VerifiedChapter {
     pub root: RootId,
     pub face_hex: String,
     pub root_hex: String,
+    pub wall_bits: u8,
+    pub stratum: u16,
     pub canonical_zh_wenz: String,
     pub canonical_en_wenz: String,
     pub dual_edition_verified: bool,

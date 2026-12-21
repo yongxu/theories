@@ -161,7 +161,7 @@ pub fn measure() -> [String; 2] {
         .to_string_pretty(),
         obj([("schema", text("wen-kernel-migration-legacy-v1")),
             ("names_guide", text("[zh, en]")),
-            ("wall_bits", text("0 = 理; 1 = 验; 2 = 愿; 4 = 闻; 8 = 运; 16 = 归. Combine bits for joined walls.")),
+            ("wall_bits", text("0 = 理; 1 = 验; 2 = 愿; 4 = 闻; 8 = 运. Combine bits for joined walls.")),
             ("items", J::Arr(m.rows))])
             .to_string_pretty(),
     ]

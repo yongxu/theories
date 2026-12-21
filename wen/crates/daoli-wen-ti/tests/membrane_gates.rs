@@ -435,10 +435,10 @@ fn tan_exposes_only_the_face_and_in_items_cannot_be_imported() {
 
 #[test]
 fn wall_lattice_is_join_only_and_fail_closed() {
-    for raw in [0x20u8, 0x40, 0x80, 0xE0, 0xFF, 0x21] {
+    for raw in [0x10u8, 0x20, 0x40, 0x80, 0xF0, 0xFF, 0x11, 0x21] {
         assert_eq!(Wall::from_raw(raw), Err(TiError::WallUpperBits(raw)));
     }
-    for raw in 0..=0x1Fu8 {
+    for raw in 0..=0x0Fu8 {
         assert_eq!(Wall::from_raw(raw).unwrap().bits(), raw);
     }
     let yan_yuan = Wall::YAN.join(Wall::YUAN);
@@ -447,10 +447,10 @@ fn wall_lattice_is_join_only_and_fail_closed() {
     assert!(!yan_yuan.le(Wall::YAN));
     assert!(!Wall::WEN.le(Wall::YUN));
     assert!(yan_yuan.contains(Wall::YUAN));
-    assert!(!yan_yuan.contains(Wall::GUI));
-    assert!(Wall::LI.is_pure_li() && !Wall::GUI.is_pure_li());
+    assert!(!yan_yuan.contains(Wall::YUN));
+    assert!(Wall::LI.is_pure_li() && !Wall::YUN.is_pure_li());
     assert_eq!(Wall::YAN.join(Wall::YAN), Wall::YAN);
-    let bits = [Wall::YAN, Wall::YUAN, Wall::WEN, Wall::YUN, Wall::GUI];
+    let bits = [Wall::YAN, Wall::YUAN, Wall::WEN, Wall::YUN];
     for (i, a) in bits.iter().enumerate() {
         for (j, b) in bits.iter().enumerate() {
             assert_eq!(a.le(*b), i == j, "bits are orthogonal");
@@ -514,7 +514,7 @@ fn wall_gates() {
         Err(E::TaintDropped { item: i0, inferred: Wall::YAN, declared: Wall::LI })
     );
     assert!(try_put(&mut st, user(60, yan, i0, Wall::YAN, 0)).is_ok());
-    assert!(try_put(&mut st, user(62, yan, i0, Wall::YAN.join(Wall::GUI), 0)).is_ok());
+    assert!(try_put(&mut st, user(62, yan, i0, Wall::YAN.join(Wall::YUAN), 0)).is_ok());
 
     let mut y = Yun::new();
     let k = y.add_import(yan, i0);
@@ -529,10 +529,10 @@ fn wall_gates() {
     );
 
     // Taint through two hops and a joined wall.
-    let gui = put(&mut st, &plain(80, Wall::GUI, 0));
+    let yuan = put(&mut st, &plain(80, Wall::YUAN, 0));
     let mut y = Yun::new();
     let k1 = y.add_import(yan, i0);
-    let k2 = y.add_import(gui, i0);
+    let k2 = y.add_import(yuan, i0);
     let a = y.push_node(T::Imp(k1));
     let b = y.push_node(T::Imp(k2));
     let ab = y.push_node(T::App(a, b));
@@ -540,7 +540,7 @@ fn wall_gates() {
     y.add_item(meta(top, Body::Shown(ab), Role::Ti, Reach::Out, Wall::YAN, 0));
     assert_eq!(
         try_put(&mut st, seal(y)),
-        Err(E::TaintDropped { item: i0, inferred: Wall::YAN.join(Wall::GUI), declared: Wall::YAN })
+        Err(E::TaintDropped { item: i0, inferred: Wall::YAN.join(Wall::YUAN), declared: Wall::YAN })
     );
 }
 
