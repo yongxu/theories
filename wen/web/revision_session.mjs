@@ -1,7 +1,7 @@
 // A round is one reader's local exercise. Imported rounds stay as history.
 // Open pauses carry over. Votes, hints and answers do not.
-import {inspectClaim} from './revision_claims.mjs';
-import {replayConsent} from './revision_consent.mjs';
+import {inspectClaim, reviewScope} from './revision_claims.mjs';
+import {replayConsent, seats} from './revision_consent.mjs';
 import {parseJson, serializeJson} from './reading.mjs';
 
 export const decisions = ['接受', '怀疑', '还不确定'];
@@ -120,6 +120,10 @@ export function review(round) {
   return {claims, current, consent, list, ready: supported && consent.ready};
 }
 
+function exhaustedSeat({active, latest}) {
+  return active.find(actor => !Number.isSafeInteger(latest[actor] + 1));
+}
+
 function ballot(consent, type, actor) {
   return {type, actor, version: consent.version, seq: consent.latest[actor] + 1};
 }
@@ -143,6 +147,10 @@ export function change(round, command) {
       versions[v - 1] = updated;
     }
   } else if (type === 'reconsider') {
+    if (consent.paused.length && command.sameMatter !== true
+        && reviewScope(serializeJson(versions.at(-1).claim), text).changed) {
+      throw new Error('仍有暂缓，请先确认新材料是否仍属同一件事。');
+    }
     versions.push(version(text));
     events.push({type, version: v + 1});
   } else if (type === 'redeliver') {
@@ -194,6 +202,7 @@ function encodeArchive(rounds, reserveWithdrawals = false) {
   // Reserve space for both, in any order, without writing either to the file.
   const {active, paused, version} = consent;
   if (reserveWithdrawals && !list && (active.length || paused.length)) {
+    if (exhaustedSeat(consent)) throw new Error('表态序号已用尽，无法预留撤回。');
     const last = rounds.at(-1);
     const events = last.events.concat(
       active.map(actor => ballot(consent, 'withdraw', actor)),
@@ -204,7 +213,77 @@ function encodeArchive(rounds, reserveWithdrawals = false) {
 }
 
 export function handoff(rounds, {reserveWithdrawals = false} = {}) {
+  // All new lists, including ones made by directly appending execute,
+  // must pass the same check. Only receive replays historical lists.
+  const last = Array.isArray(rounds) && rounds.at(-1);
+  if (Array.isArray(last?.events) && last.events.at(-1)?.type === 'execute') {
+    review(last);
+    const previous = {...last, events: last.events.slice(0, -1)};
+    return issueReview([...rounds.slice(0, -1), previous]).text;
+  }
   return encodeArchive(rounds, reserveWithdrawals).text;
+}
+
+// A new list needs two alternatives from the same saved state. Replaying
+// an old list does not retroactively claim this opportunity existed.
+function tryArchive(rounds, reserve = false) {
+  try {
+    return encodeArchive(rounds, reserve).text;
+  } catch (error) {
+    if (error instanceof TypeError && error.message === 'Invalid file size (1 MiB)') return null;
+    throw error;
+  }
+}
+
+// Preview only unissued edits. Issuance must also check the alternative.
+export function fits(rounds) {
+  if (rounds.at(-1)?.events.at(-1)?.type === 'execute') throw new Error('请用生成入口核对清单。');
+  return tryArchive(rounds, true) !== null;
+}
+
+function checkIssue(rounds) {
+  if (!Array.isArray(rounds) || !rounds.length) throw new TypeError('交接记录为空。');
+  const last = rounds.at(-1);
+  const {ready, consent, list} = review(last);
+  if (list) return {status: 'issued', reason: '清单已经生成。请另开一轮复查。'};
+  if (!ready) {
+    const reason = consent.paused.length ? '仍有席位要求暂缓生成复核清单。'
+      : consent.active.length < consent.quorum ? '当前版同意的席位还不够。'
+      : '现表不足以支持清单中的原话。';
+    return {status: 'blocked', reason};
+  }
+  // A hand-edited ballot may leave no valid next sequence number even
+  // when a reservation would fit in bytes.
+  const exhausted = exhaustedSeat(consent);
+  if (exhausted) return {status: 'no-withdrawal', reason: exhausted + '的序号已用尽，无法撤回同意，不能生成清单。'};
+
+  const history = rounds.slice(0, -1);
+  const round = change(last, {type: 'execute'});
+  const text = tryArchive([...history, round]);
+  if (text === null) return {status: 'no-room-to-issue', reason: '生成清单后交接记录会超过 1 MiB。'};
+
+  // With no pauses open, every seat can pause. The only size difference
+  // is its name in pause and resume. Try the longest encoded name once,
+  // keeping every ballot (including that seat's own vote) withdrawable.
+  const encoder = new TextEncoder();
+  const size = actor => encoder.encode(JSON.stringify(actor)).length;
+  const actor = seats.reduce((a, b) => size(a) >= size(b) ? a : b);
+  const paused = change(last, {type: 'pause', actor});
+  if (tryArchive([...history, paused], true) === null) {
+    return {status: 'no-room-to-pause', reason: '交接记录余量不足以再记一次暂缓并预留撤回和解除的空间，不能生成清单。'};
+  }
+  return {status: 'ready', reason: '', round, text};
+}
+
+export function issueWindow(rounds) {
+  const {status, reason} = checkIssue(rounds);
+  return {status, reason};
+}
+
+export function issueReview(rounds) {
+  const {status, reason, round, text} = checkIssue(rounds);
+  if (status !== 'ready') throw new Error(reason);
+  return {round, text};
 }
 
 export function receive(text) {

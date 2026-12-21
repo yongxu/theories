@@ -2,7 +2,7 @@
 // decision for a user-supplied table or fill in a reader's response.
 import {parseClaimRecord, serializeClaim} from './claim_record.mjs';
 import {recordOf, sampleClaim} from './claim_draft.mjs';
-import {begin, change, handoff} from './revision_session.mjs';
+import {begin, change, issueReview} from './revision_session.mjs';
 import {parseJson} from './reading.mjs';
 
 export const examples = new Map([
@@ -26,7 +26,7 @@ export function examplePair(id, source) {
     let next = begin(full, '还不确定', '演示第二轮，删去两条记录再交接。', 1);
     next = change(next, {type: 'reconsider', text: reduced});
     next = change(next, {type: 'endorse', actor: '乙'});
-    return {reviewText: handoff([first, change(next, {type: 'execute'})]), evidenceText: reduced};
+    return {reviewText: issueReview([first, next]).text, evidenceText: reduced};
   } else if (id === 'pickup') {
     record = recordOf(parseJson(source), sampleClaim('pickup'));
     later = {...record, sentence: '只有「码有效」，才「现在能取件」。'};
@@ -44,5 +44,5 @@ export function examplePair(id, source) {
   const old = serializeClaim({...record, bundle: {schema, before, current: before}});
   let round = begin(old, '接受', '公开演示用的模拟清单，供下一人复查。', 2);
   for (const actor of ['甲', '乙']) round = change(round, {type: 'endorse', actor});
-  return {reviewText: handoff([change(round, {type: 'execute'})]), evidenceText: serializeClaim(later)};
+  return {reviewText: issueReview([round]).text, evidenceText: serializeClaim(later)};
 }

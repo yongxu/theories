@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {serializeClaim} from '../web/claim_record.mjs';
 import {maxBytes} from '../web/reading.mjs';
-import {issueReview, issueWindow} from '../web/revision_issue.mjs';
-import {begin, change, handoff, receive, review} from '../web/revision_session.mjs';
+import {begin, change, handoff, issueReview, issueWindow, receive, review} from '../web/revision_session.mjs';
 
 const row = {id: 'r', label: 'r', values: {x: true}, answer: true};
 function claim(rows = [row], question = 'q') {
@@ -75,13 +74,17 @@ test('剩 180 字节时甲丙能撤票，旧包能生成，但乙不能暂缓并
   const [previous, last] = rounds;
   assert.equal(Buffer.byteLength(reserve(rounds)), maxBytes - 180);
   assert.equal(bytes([previous, withdraw(last)]), maxBytes - 180 + 108);
-  const old = handoff([previous, execute(last)]);
+  // Construct the original v1 receipt without going through today's issuer.
+  const done = execute(last);
+  const old = JSON.stringify({schema: 'wen-review-v1', list: review(done).list, rounds: [previous, done]});
   assert.equal(Buffer.byteLength(old), maxBytes - 180 + 151);
   assert.throws(() => reserve([previous, pause(last, '乙')]), /file size/);
   assert.equal(review(last).ready, true);
   refused(rounds, 'no-room-to-pause', /暂缓/);
+  assert.throws(() => reserve([previous, execute(last)]), /暂缓/);
   const {history} = receive(old);
-  assert.equal(handoff(history), old);
+  assert.deepEqual(history, [previous, done]);
+  assert.throws(() => handoff(history), /暂缓/);
   assert.equal(issueWindow(history).status, 'issued');
 });
 
@@ -89,7 +92,7 @@ test('剩 195 字节可选择生成或任一席单独暂缓，少一字节不放
   const rounds = withSpace(195);
   const [previous, last] = rounds;
   assert.equal(issueWindow(rounds).status, 'ready');
-  assert.equal(issueReview(rounds).text, handoff([previous, execute(last)]));
+  assert.equal(issueReview(rounds).text, reserve([previous, execute(last)]));
   for (const actor of ['甲', '乙', '丙']) {
     const waiting = pause(last, actor);
     reserve([previous, waiting]);
@@ -121,7 +124,8 @@ test('清单更大时按含转义和多字节问句的实物判断生成余量',
 test('本稿仍有效的同意用尽序号时，留足字节也无法撤回', () => {
   const last = pair(start(tiny));
   last.events[1].seq = Number.MAX_SAFE_INTEGER;
-  const rounds = receive(reserve([last])).history;
+  assert.throws(() => reserve([last]), /序号/);
+  const rounds = receive(handoff([last])).history;
   assert.throws(() => withdraw(rounds[0]), /序号/);
   refused(rounds, 'no-withdrawal', /序号/);
   const fresh = change(last, {type: 'reconsider', text: tiny});
