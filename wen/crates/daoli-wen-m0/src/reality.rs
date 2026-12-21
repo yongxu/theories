@@ -18,13 +18,13 @@ use alloc::vec::Vec;
 use daoli_wen_dong::situation::{ask, support, Answer};
 use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{
-    telescope, Checked, DongError, ItemAt, Limits, Pool, Refusal, Situation, Split, Verdict,
-    WenStore,
+    telescope, Checked, DongError, EntryKind, ItemAt, Limits, Pool, Refusal, Situation, Split,
+    Verdict, WenStore,
 };
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_skin::{admit_source, unit_to_wenz, Skin, SkinError, SkinSideTable};
 use daoli_wen_ti::sha256::Sha256;
-use daoli_wen_ti::{Body, EpochState, FaceId, Fuel, Store, Wall};
+use daoli_wen_ti::{Body, EpochState, FaceId, Fuel, RootId, Store, Wall};
 
 use crate::focusing::prior_hash_of_items;
 
@@ -236,10 +236,27 @@ pub struct CandidateAnswerSummary {
     pub failed_items: Vec<(ItemAt, ReceiptFailure)>,
 }
 
+/// Occurrences in this reading of one checked term, never a necessity claim.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BinderExplanation {
+    /// Zero-based position in the telescope, independent of display names.
+    pub index: usize,
+    /// Only declaration parameters have names in the skin's side table.
+    pub name: Option<String>,
+    pub kind: EntryKind,
+    /// Later entries whose types mention this entry.
+    pub in_types: Vec<usize>,
+    pub in_conclusion: bool,
+    /// None for a posit or an entry beyond the body's leading lambdas.
+    pub body_occurrences: Option<usize>,
+}
+
 /// Detailed kernel & skin inspection for a single resolved item in [`GroundedStore`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ItemExplanation {
     pub item_at: ItemAt,
+    /// Root of the admitted unit containing this item, including hidden bodies.
+    pub root: RootId,
     pub unit_id: Option<String>,
     pub name_zh: Option<String>,
     pub name_en: Option<String>,
@@ -248,10 +265,37 @@ pub struct ItemExplanation {
     pub stratum: u16,
     pub retired: bool,
     pub heir_face: Option<FaceId>,
+    /// None when the default reading skips an inductive declaration.
+    pub split: Option<Split>,
     pub telescope_len: usize,
+    pub binders: Vec<BinderExplanation>,
+    /// Legacy v1 Usage::unused result, including potentially unbound entries.
+    /// Use [`Self::uncited_binders`] when reporting actual non-use.
     pub unused_binders: Vec<usize>,
     pub wenz_zh: String,
     pub wenz_en: String,
+}
+
+impl ItemExplanation {
+    /// Entries checked in all three places and cited in none of them.
+    pub fn uncited_binders(&self) -> Vec<usize> {
+        self.binders
+            .iter()
+            .filter(|b| {
+                b.body_occurrences == Some(0) && b.in_types.is_empty() && !b.in_conclusion
+            })
+            .map(|b| b.index)
+            .collect()
+    }
+
+    /// Posited or not explicitly bound. Statement occurrences remain observable.
+    pub fn unknown_body_binders(&self) -> Vec<usize> {
+        self.binders
+            .iter()
+            .filter(|b| b.body_occurrences.is_none())
+            .map(|b| b.index)
+            .collect()
+    }
 }
 
 /// Integrated M0 store coupling `daoli-wen-ti`/`li`/`dong`/`skin` with reality receipt anchors.
@@ -520,48 +564,53 @@ impl GroundedStore {
         fuel: &mut Fuel,
     ) -> Result<ItemExplanation, RealityError> {
         let item_at = self.resolve(item_name)?;
-        let (wall_bits, pure_li, stratum, retired, heir_face, is_ind) = {
-            let zi = self
-                .store
-                .get(item_at.face)
-                .ok_or(DongError::UnknownItem(item_at))?;
-            let meta = zi
-                .items()
-                .get(item_at.item.0 as usize)
-                .ok_or(DongError::UnknownItem(item_at))?;
-            let (retired, heir_face) = match zi.epoch() {
-                EpochState::Active => (false, None),
-                EpochState::Retired { heir } => (true, heir),
-            };
-            let is_ind = matches!(
-                meta.body,
-                Body::Shown(b) if matches!(zi.nodes().get(b.0 as usize), Some(Xing::Ind { .. }))
-            );
-            (
-                meta.wall.bits(),
-                meta.wall.is_pure_li(),
-                meta.stratum,
-                retired,
-                heir_face,
-                is_ind,
-            )
+        let zi = self.store.get(item_at.face).ok_or(DongError::UnknownItem(item_at))?;
+        let meta = zi
+            .items()
+            .get(item_at.item.0 as usize)
+            .ok_or(DongError::UnknownItem(item_at))?;
+        let (retired, heir_face) = match zi.epoch() {
+            EpochState::Active => (false, None),
+            EpochState::Retired { heir } => (true, heir),
         };
+        let is_ind = matches!(
+            meta.body,
+            Body::Shown(b) if matches!(zi.nodes().get(b.0 as usize), Some(Xing::Ind { .. }))
+        );
 
         let unit_id = self.names.unit(item_at.face).map(|u| u.id.clone());
-        let (name_zh, name_en) = match self.names.item_names(item_at.face, item_at.item) {
+        let names = self.names.item_names(item_at.face, item_at.item);
+        let (name_zh, name_en) = match names {
             Some(inames) => (Some(inames.name.zh.clone()), Some(inames.name.en.clone())),
             None => (None, None),
         };
 
-        let (unused_binders, telescope_len) = if split_at.is_none() && is_ind {
-            (Vec::new(), 0)
-        } else {
-            let split = match split_at {
-                Some(n) => Split::At(n),
-                None => Split::Maximal,
-            };
+        let split = match split_at {
+            Some(n) => Some(Split::At(n)),
+            None if is_ind => None,
+            None => Some(Split::Maximal),
+        };
+        let (unused_binders, binders) = if let Some(split) = split {
             let u = usage(self.store.view(), &mut self.pool, item_at, split, fuel)?;
-            (u.unused(), u.telescope.len())
+            let unused = u.unused();
+            let binders = u
+                .uses
+                .into_iter()
+                .map(|entry| {
+                    let index = entry.entry;
+                    BinderExplanation {
+                        index,
+                        name: names.and_then(|n| n.params.get(index)).cloned(),
+                        kind: u.telescope.entries[index].kind,
+                        in_types: entry.in_types,
+                        in_conclusion: entry.in_conclusion,
+                        body_occurrences: (index < u.bound).then_some(entry.sites.len()),
+                    }
+                })
+                .collect();
+            (unused, binders)
+        } else {
+            (Vec::new(), Vec::new())
         };
 
         let wenz_zh = unit_to_wenz(self.store.view(), &self.names, item_at.face, Skin::Zh)?;
@@ -569,15 +618,18 @@ impl GroundedStore {
 
         Ok(ItemExplanation {
             item_at,
+            root: zi.root(),
             unit_id,
             name_zh,
             name_en,
-            wall_bits,
-            pure_li,
-            stratum,
+            wall_bits: meta.wall.bits(),
+            pure_li: meta.wall.is_pure_li(),
+            stratum: meta.stratum,
             retired,
             heir_face,
-            telescope_len,
+            split,
+            telescope_len: binders.len(),
+            binders,
             unused_binders,
             wenz_zh,
             wenz_en,

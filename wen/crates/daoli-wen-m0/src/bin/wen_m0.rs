@@ -11,6 +11,8 @@ mod cmd_core;
 mod cmd_m3;
 #[path = "wen_m0/cmd_workspace.rs"]
 mod cmd_workspace;
+#[path = "wen_m0/explain.rs"]
+mod explain;
 #[path = "wen_m0/fixtures.rs"]
 mod fixtures;
 

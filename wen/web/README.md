@@ -13,6 +13,13 @@
 
 **想先试两块门牌？** 在仓库根运行 `node --no-maglev wen/web/serve_local.mjs`，打开 `http://127.0.0.1:8787/reading.html`。只需静态文件。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
+还可在 [换一处，再看](reading.html) 里试这两句。
+
+- **自助取件**（`?example=pickup`）先只看码。件还没到、柜机停用，码都可能有效。按提示补上读数，再点「换个问法」，改问「今天关门前能取吗？」。假设下午能补码，把「旧码过期」这一行填成「是」，对比同一行原先的「否」。
+- **订排练时间**（`?example=rehearsal`）先看早、中、晚分别被哪份名单排除。点「＋ 早上能排练」，看甲、丙怎样共用早上。这个办法要在订场前就能问到可靠的回答。把当前表留作对照，再加只在晚上有空的名单丁，填「早上能排练」为「否」。旧选择中午在丁上失败，改订晚上能同时照顾乙和丁。
+
+点「自己提问」或「自己选行动」，先存原话，再改清楚谁在何时需要知道什么。每次「换个问法」都会把当前表留作原表，清空新问题的答案。要保留更早的对照，请先导出。另有[两句对应的《文》证明](../examples/in-use/README.md)，由人写出各自的前提。
+
 The [editable reading table](reading.html) works without WASM. Start the server above, add a case, choose the signals available to the observer, then export both versions. Run `python3 -B -m mirror reading --input-json wen/web/reading-doors.json` on the sample or substitute your exported file. To replay with Lean as well, see [ReadingFromWen](../bridges/README.md).
 
 On a fresh clone, build the local WebAssembly bundles once from source using the authoritative Dual-WASM bootstrap (matching `.github/workflows/ci.yml`; the frozen micro-kernel `wen/web/dist/daoli_kernel_wasm.wasm` is tracked verbatim in Git and preserved untouched):

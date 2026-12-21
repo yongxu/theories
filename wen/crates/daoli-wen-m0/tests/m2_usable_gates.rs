@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use daoli_wen_dong::{EntryKind, Split};
 use daoli_wen_m0::{
     hex32_lower, parse_domain_bundle_json, parse_evolution_proposal_json, parse_receipt_json,
     ActualState, DomainOp, DomainRule, DomainSpec, DomainVal, EmpiricalReceipt, GroundedStore,
@@ -335,6 +336,157 @@ fn inspect_law_candidates_and_explain_item_full_visibility() {
     let exp_yan = gs.explain_item("甲", None, &mut fuel).unwrap();
     assert!(!exp_yan.pure_li);
     assert_ne!(exp_yan.wall_bits, 0);
+}
+
+const TWO_PROOFS: &str = r#"(子 同题|"两条路"|"Two proofs"
+  (出 律 藏 取证|choose (理) ([命题 : 理境] [甲证 : 命题] [乙证 : 命题]) : 命题 := 甲证))"#;
+
+#[test]
+fn explain_distinguishes_same_face_roots_and_prefixes() {
+    let read = |src: &str, split| {
+        let mut gs = GroundedStore::new();
+        let mut fuel = Fuel::new(1_000_000);
+        gs.admit_wenz(src, Skin::Zh, &mut fuel).unwrap();
+        let exp = gs.explain_item("choose", split, &mut fuel).unwrap();
+        assert_eq!(exp.root, gs.store.get(exp.item_at.face).unwrap().root());
+        exp
+    };
+    let a = read(TWO_PROOFS, Some(3));
+    let b = read(&TWO_PROOFS.replace(":= 甲证", ":= 乙证"), Some(3));
+    assert_eq!(a.item_at, b.item_at);
+    assert_ne!(a.root, b.root);
+    assert_eq!(a.unused_binders, [2]);
+    assert_eq!(b.unused_binders, [1]);
+    assert_eq!(a.uncited_binders(), [2]);
+    assert_eq!(b.uncited_binders(), [1]);
+    assert_eq!(a.binders[0].in_types, [1, 2]);
+    assert!(a.binders[0].in_conclusion);
+    assert_eq!(a.binders[0].body_occurrences, Some(0));
+    assert_eq!(a.binders[1].name.as_deref(), Some("甲证"));
+    assert_eq!(a.binders[1].kind, EntryKind::Hypothesis);
+    assert_eq!(a.binders[1].body_occurrences, Some(1));
+    assert_eq!(b.binders[1].body_occurrences, Some(0));
+    assert_eq!(b.binders[2].body_occurrences, Some(1));
+
+    let short = read(TWO_PROOFS, Some(2));
+    assert_eq!(short.root, a.root);
+    assert_eq!(short.split, Some(Split::At(2)));
+    assert!(short.unused_binders.is_empty());
+    assert_eq!(short.binders.len(), 2);
+    assert_eq!(short.binders[0].in_types, [1]);
+    let renamed = read(&TWO_PROOFS.replace("甲证", "另一名"), None);
+    assert_eq!(renamed.root, a.root);
+    assert_eq!(renamed.split, Some(Split::Maximal));
+    assert_eq!(renamed.binders[1].name.as_deref(), Some("另一名"));
+}
+
+#[test]
+fn explain_missing_body_and_eta_short_are_not_zero_occurrences() {
+    let src = r#"(子 边界
+        (出 用 立 假设 (验) ([P : 理境] [h : P]) : P)
+        (出 律 藏 原样 (理) ([P : 理境] [f : (箭 P P)]) : (箭 P P) := f))"#;
+    let mut gs = GroundedStore::new();
+    let mut fuel = Fuel::new(1_000_000);
+    gs.admit_wenz(src, Skin::Zh, &mut fuel).unwrap();
+    let posit = gs.explain_item("假设", None, &mut fuel).unwrap();
+    assert!(posit.binders.iter().all(|b| b.body_occurrences.is_none()));
+    assert_eq!(posit.unknown_body_binders(), [0, 1]);
+    assert!(posit.uncited_binders().is_empty());
+    let short = gs.explain_item("原样", None, &mut fuel).unwrap();
+    assert_eq!(short.binders[1].body_occurrences, Some(1));
+    assert_eq!(short.binders[2].name, None);
+    assert_eq!(short.binders[2].body_occurrences, None);
+    assert_eq!(short.unused_binders, [2]); // v1 compatibility only
+    assert_eq!(short.unknown_body_binders(), [2]);
+    assert!(short.uncited_binders().is_empty());
+
+    let dir = unique_temp_dir("eta_short");
+    fs::write(dir.join("short.wenz"), src).unwrap();
+    for flag in ["--json", "--render"] {
+        let mut cmd = Command::new(wen_m0_bin());
+        cmd.current_dir(&dir).args([
+            "explain", "--no-bootstrap", "--wenz", "short.wenz", "--item", "原样", flag,
+        ]);
+        if flag == "--render" {
+            cmd.arg("en");
+        }
+        let out = cmd.output().unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let text = String::from_utf8(out.stdout).unwrap();
+        if flag == "--json" {
+            assert!(text.contains(r#""unused_binders_legacy":true"#));
+            assert!(text.contains(r#""uncited_binders":[],"unknown_body_binders":[2]"#));
+            assert!(text.contains(r#""body_occurrences":null"#));
+        } else {
+            assert!(text.contains("body_occurrences=unknown"));
+            assert!(text.contains("Legacy unused_binders"));
+        }
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn cli_explain_anchors_spans_to_admitted_bytes_and_replays_workspace() {
+    let dir = unique_temp_dir("explain");
+    let src = format!("; 取证 甲证 乙证\r\n{TWO_PROOFS}\r\n");
+    fs::write(dir.join("a.wenz"), &src).unwrap();
+    let hash = hex32_lower(&Sha256::digest(src.as_bytes()));
+    let mut ws = WorkspaceManifest::new(false);
+    ws.sources.push(WorkspaceSource {
+        path: "a.wenz".into(),
+        sha256_hex: hash.clone(),
+        skin: Skin::Zh,
+    });
+    fs::write(dir.join("ws.json"), ws.to_json()).unwrap();
+    let explain = |args: &[&str]| {
+        let out = Command::new(wen_m0_bin())
+            .current_dir(&dir)
+            .args(["explain", "--item", "choose", "--no-bootstrap"])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        String::from_utf8(out.stdout).unwrap()
+    };
+    let direct = explain(&["--wenz", "a.wenz", "--split", "3", "--json"]);
+    let replay = explain(&["--workspace", "ws.json", "--split", "3", "--json"]);
+    assert!(direct.contains(r#""origin":"--wenz[0]""#));
+    assert_eq!(direct.replace("--wenz[0]", "workspace.sources[0]"), replay);
+    assert!(direct.contains(&format!(r#""sha256_hex":"{hash}""#)));
+    let pos = src.rfind("甲证").unwrap();
+    assert!(direct.contains(&format!(r#""value":[{pos},{}]"#, pos + "甲证".len())));
+    assert!(direct.contains(r#""split_mode":"explicit","split":3"#));
+    assert!(direct.contains(r#""unused_binders":[2]"#));
+    let text = explain(&["--wenz", "a.wenz", "--render", "zh"]);
+    assert!(text.contains("乙证") && text.contains("本次未见引用"));
+    assert!(text.contains("不能据此断定"));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn cli_type_mismatch_points_only_to_an_unambiguous_declaration() {
+    let pickup = include_str!("../../../examples/in-use/pickup.wenz");
+    let wrong = pickup.replace("到站证甲 验码证 可用证", "到站证甲 验码证 验码证");
+    let dir = unique_temp_dir("wrong_proof");
+    let reject = |src: &str| {
+        fs::write(dir.join("bad.wenz"), src).unwrap();
+        let out = Command::new(wen_m0_bin())
+            .current_dir(&dir)
+            .args(["explain", "--wenz", "bad.wenz", "--item", "现在可领之证"])
+            .output()
+            .unwrap();
+        assert_eq!(out.status.code(), Some(1));
+        let text = String::from_utf8(out.stderr).unwrap();
+        assert!(text.contains("TypeMismatch"));
+        text
+    };
+    let text = reject(&wrong);
+    assert!(text.contains("第 3 行的声明「现在可领之证|pickup_now」"));
+    assert!(text.contains("正文从第 8 行开始"));
+    assert!(text.contains("实参") && text.contains("前提"));
+    let ambiguous = reject(&format!("{wrong}\n{wrong}"));
+    assert!(!ambiguous.contains("原文第"));
+    fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

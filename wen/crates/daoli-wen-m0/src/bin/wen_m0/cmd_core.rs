@@ -19,6 +19,7 @@ use super::cli_parse::{
     read_path_or_stdin, store_path_for_workspace, verdict_tag, wall_label_list,
     write_workspace_manifest, RenderSkin, SbMode,
 };
+use super::explain;
 use super::fixtures::{BOOTSTRAP_LOGIC, CLOSED_BAY_WENZ, OPEN_BAY_EVOLVED_WENZ};
 
 pub(crate) fn cmd_check_receipt(args: &[String]) -> i32 {
@@ -708,6 +709,7 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
         skin,
         no_bootstrap,
         &receipts,
+        None,
     ) {
         Ok(e) => e,
         Err(e) => {
@@ -992,7 +994,14 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
         return 1;
     };
 
-    let mut engine = match load_engine(workspace.as_deref(), &wenz_files, skin, no_bootstrap, &[]) {
+    let mut engine = match load_engine(
+        workspace.as_deref(),
+        &wenz_files,
+        skin,
+        no_bootstrap,
+        &[],
+        Some(&item),
+    ) {
         Ok(e) => e,
         Err(e) => {
             eprintln!("error: {e}");
@@ -1004,14 +1013,22 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
         Ok(e) => e,
         Err(e) => {
             eprintln!("error: explain_item failed: {e:?}");
+            if let daoli_wen_m0::RealityError::Dong(
+                daoli_wen_dong::DongError::SplitBeyond { asked, available },
+            ) = e {
+                eprintln!("「{item}」只有 {available} 项可列入前提。请把 --split {asked} 改为 0 至 {available}，或省略 --split。");
+            }
             return 1;
         }
     };
 
+    let Some(source) = engine.explain_source else {
+        eprintln!("error: missing source location for `{item}`");
+        return 1;
+    };
     let walls = wall_label_list(exp.wall_bits);
     if json_out {
         let wall_labels_json: Vec<String> = walls.iter().map(|s| json_str(s)).collect();
-        let unused_json: Vec<String> = exp.unused_binders.iter().map(|u| u.to_string()).collect();
         let unit_id_json = exp
             .unit_id
             .as_deref()
@@ -1042,7 +1059,7 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
             "null".to_string()
         };
         println!(
-            "{{\"schema\":\"m0-explain-result/v1\",\"item\":{},\"item_at\":{},\"unit_id\":{unit_id_json},\"name_zh\":{zh_json},\"name_en\":{en_json},\"wall_bits\":{},\"wall_labels\":[{}],\"pure_li\":{},\"stratum\":{},\"retired\":{},\"heir_face_hex\":{heir_json},\"telescope_len\":{},\"unused_binders\":[{}],\"wenz_zh\":{wenz_zh_json},\"wenz_en\":{wenz_en_json}}}",
+            "{{\"schema\":\"m0-explain-result/v1\",\"item\":{},\"item_at\":{},\"unit_id\":{unit_id_json},\"name_zh\":{zh_json},\"name_en\":{en_json},\"wall_bits\":{},\"wall_labels\":[{}],\"pure_li\":{},\"stratum\":{},\"retired\":{},\"heir_face_hex\":{heir_json},\"telescope_len\":{},{},\"wenz_zh\":{wenz_zh_json},\"wenz_en\":{wenz_en_json}}}",
             json_str(&item),
             json_item_at(exp.item_at),
             exp.wall_bits,
@@ -1051,10 +1068,11 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
             exp.stratum,
             exp.retired,
             exp.telescope_len,
-            unused_json.join(",")
+            explain::json_fields(&exp, &source)
         );
     } else {
         println!("item={item}");
+        explain::print_reading(&exp, &source, render);
         println!(
             "item_at={}:{}",
             hex32_lower(&exp.item_at.face.0),
@@ -1078,7 +1096,7 @@ pub(crate) fn cmd_explain(args: &[String]) -> i32 {
             println!("heir_face_hex={}", hex32_lower(&heir.0));
         }
         println!("telescope_len={}", exp.telescope_len);
-        println!("unused_binders={:?}", exp.unused_binders);
+        explain::print_identity(&exp, &source);
         if matches!(render, RenderSkin::Zh | RenderSkin::Both) {
             println!("--- wenz_zh ---\n{}", exp.wenz_zh);
         }
@@ -1287,6 +1305,7 @@ pub(crate) fn cmd_evolve(args: &[String]) -> i32 {
         skin,
         no_bootstrap,
         &receipts,
+        None,
     ) {
         Ok(e) => e,
         Err(e) => {

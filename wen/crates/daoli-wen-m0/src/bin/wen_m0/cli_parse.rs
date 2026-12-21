@@ -14,6 +14,7 @@ use daoli_wen_m0::{
     WorkspaceManifest,
 };
 
+use super::explain::{type_mismatch_hint, Source};
 use super::fixtures::BOOTSTRAP_LOGIC;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -33,6 +34,7 @@ pub(crate) struct LoadedEngine {
     pub(crate) gs: GroundedStore,
     pub(crate) fuel: Fuel,
     pub(crate) workspace: Option<(PathBuf, WorkspaceManifest)>,
+    pub(crate) explain_source: Option<Source>,
 }
 
 pub(crate) fn hex32(bytes: &[u8; 32]) -> String {
@@ -140,10 +142,14 @@ pub(crate) fn load_engine(
     skin: Skin,
     no_bootstrap: bool,
     cli_receipts: &[(String, PathBuf)],
+    explain_item: Option<&str>,
 ) -> Result<LoadedEngine, String> {
     let mut gs = GroundedStore::new();
     let mut fuel = Fuel::new(200_000_000);
     let mut loaded_ws = None;
+    let mut explain_source = None;
+    let admitted_item =
+        |gs: &GroundedStore| explain_item.filter(|s| gs.names.item_by_name(s).is_some());
 
     if let Some(ws_path) = workspace_path {
         let ws = load_workspace_manifest(ws_path)?;
@@ -184,6 +190,16 @@ pub(crate) fn load_engine(
         effective_ws
             .replay_into(&mut gs, bootstrap_arg, &source_refs, &mut fuel)
             .map_err(|e| format!("failed to replay workspace `{}`: {e:?}", ws_path.display()))?;
+
+        if let Some(item) = admitted_item(&gs) {
+            for (i, (entry, src)) in ws.sources.iter().zip(source_refs).enumerate() {
+                explain_source =
+                    Source::find(src, entry.skin, item, &format!("workspace.sources[{i}]"))?;
+                if explain_source.is_some() {
+                    break;
+                }
+            }
+        }
 
         for rc in &ws.receipts {
             let resolved = resolve_ws_entry_path(ws_path, &rc.path);
@@ -227,11 +243,25 @@ pub(crate) fn load_engine(
             .map_err(|e| format!("failed to admit bootstrap logic: {e:?}"))?;
     }
 
-    for path in wenz_files {
+    // Before the explicit --wenz files, any remaining registered name came from bootstrap.
+    if let Some(item) = admitted_item(&gs).filter(|_| explain_source.is_none()) {
+        explain_source = Source::find(BOOTSTRAP_LOGIC, Skin::Zh, item, "bootstrap")?;
+    }
+
+    for (i, path) in wenz_files.iter().enumerate() {
         let src = fs::read_to_string(path)
             .map_err(|e| format!("failed to read `{}`: {e}", path.display()))?;
-        gs.admit_wenz(&src, skin, &mut fuel)
-            .map_err(|e| format!("failed to admit `{}`: {e:?}", path.display()))?;
+        gs.admit_wenz(&src, skin, &mut fuel).map_err(|e| {
+            let mut msg = format!("failed to admit `{}`: {e:?}", path.display());
+            if let Some(hint) = type_mismatch_hint(&src, skin, &e) {
+                msg.push('\n');
+                msg.push_str(&hint);
+            }
+            msg
+        })?;
+        if let Some(item) = admitted_item(&gs).filter(|_| explain_source.is_none()) {
+            explain_source = Source::find(&src, skin, item, &format!("--wenz[{i}]"))?;
+        }
     }
 
     for (item_name, rpath) in cli_receipts {
@@ -255,6 +285,7 @@ pub(crate) fn load_engine(
         gs,
         fuel,
         workspace: loaded_ws,
+        explain_source,
     })
 }
 

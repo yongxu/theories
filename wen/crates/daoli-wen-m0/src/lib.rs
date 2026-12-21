@@ -50,7 +50,7 @@ pub use governance::{
     GovStepResult, PendingAttempt, ReceiptToken, GOVERNANCE_SCHEMA,
 };
 pub use reality::{
-    ActualState, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,
+    ActualState, BinderExplanation, CandidateAnswerSummary, DomainOp, DomainRule, DomainSpec, DomainVal,
     DomainWitness, EmpiricalReceipt, GroundedStore, GroundedVerdict, ItemExplanation, RealityError,
     ReceiptFailure,
 };
