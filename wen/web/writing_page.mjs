@@ -1,6 +1,8 @@
 import {assessClaim} from './claim_logic.mjs';
 import {mountOrigin} from './writing_origin.mjs';
 import {editRecord} from './writing_changes.mjs';
+import {libraryClaim} from './inquiry_plan.mjs';
+import {inquiryPanel} from './inquiry_panel.mjs';
 import {story} from './writing_story.mjs';
 import {firstCounterexample, showFocus} from './writing_focus.mjs';
 import {comparisonPanel} from './claim_compare.mjs';
@@ -12,6 +14,7 @@ import {maxBytes, maxColumns, maxRows, parseBundle, schema} from './reading.mjs'
 const $ = id => document.getElementById(id);
 const modes = {if: '只要…就…', onlyIf: '只有…才…', iff: '当且仅当'};
 const stack = [];
+const excluded = new Set();
 let current, selected, dirty = false, generation = 0;
 const notify = text => { $('notice').textContent = text; };
 function el(tag, cls, ...content) {
@@ -45,6 +48,9 @@ function start(record = null, source = '') {
   }
   generation++;
   stack.length = 0;
+  excluded.clear();
+  $('ask').open = false;
+  $('ask-body').replaceChildren();
   current = record;
   dirty = false;
   notify('');
@@ -198,7 +204,17 @@ function render() {
   $('compare').replaceChildren(comparisonPanel({bundle, draft: current, apply: (_, other) => replace(other),
     el, button, focusRow: focus}, rule, modes));
   $('story').textContent = story(current);
+  updateInquiry();
 }
+
+function updateInquiry() {
+  if (current && $('ask').open) {
+    inquiryPanel($('ask-body'), current, excluded, {el, button, focus, download});
+  } else {
+    $('ask-body').replaceChildren();
+  }
+}
+$('ask').ontoggle = updateInquiry;
 
 function download(value, type, filename) {
   const a = el('a');
@@ -262,9 +278,16 @@ async function example(id) {
     {sentence: '只要「录音灯亮着」，就「能录下演出」。', meaning: '能录下演出'});
 }
 function openExample(id) {
+  if (id === 'library') {
+    if (!mayReplace()) return;
+    start(libraryClaim(), '试例 · 取书');
+    $('ask').open = true;
+    if (location.hash === '#ask') $('ask').scrollIntoView({block: 'start'});
+    return;
+  }
   openRecord(() => example(id), id === 'studio' ? '试例 · 录音' : '试例 · 取件');
 }
 start();
 for (const button of document.querySelectorAll('[data-example]')) button.onclick = () => openExample(button.dataset.example);
 const id = new URLSearchParams(location.search).get('example');
-if (['studio', 'pickup'].includes(id)) openExample(id);
+if (['studio', 'pickup', 'library'].includes(id)) openExample(id);
