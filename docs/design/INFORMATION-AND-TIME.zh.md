@@ -425,6 +425,8 @@ $$
 
 **能再次接触什么？** [QuantumRelativeEntropy](../../formal/Dao/Analysis/Geometry/QuantumRelativeEntropy.lean)证明支撑条件下同一 Kraus 信道的相对熵单调性。谱重叠给出一对经典分布，重现指定态对的量子相对熵。这对分布依赖两态，不能就此认定存在同一台测量仪读得它们。[ContactEcho](../../formal/Dao/Analysis/Geometry/ContactEcho.lean)对正负两种初相逐个制备。各自首遇后两局部态、互信息和收支相同。留原联合态再遇能读出正负，换成同边缘的独立浴则丢失。若先把两种制备等权混合，再算首遇的互信息与收支，两项都变成零。这与逐次保留关联后能复原所选初相相容。
 
+**复原相位能否认出仪器？** 对同一条路保留同一个伙伴，换两种仪器制备。[`PathDuality`](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L245) 给出整张屏幕一样、猜路能力相反的一对。[`ContactControl`](../../formal/Dao/Analysis/Geometry/ContactControl.lean#L337) 中，同一套零转角实验能复原路的初相，却读不出仪器的这个差别。允许转动仪器后，端口概率的最大差随可用转角上升，见[控制代价与取等实验](QUANTUM-AND-RECONTACT.zh.md#control)。
+
 **相同功率留下什么？** [FourierReadout](../../formal/Dao/Analysis/Dynamics/FourierReadout.lean)接回切仓前 `G/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean` 的有限支撑界。非零信号的时、频支撑大小之积至少为 $N$。单脉冲取等，移位的归一化频谱均匀，`eightSlots` 仍把是否按期读到分开。[PhaseResponse](../../formal/Dao/Analysis/Dynamics/PhaseResponse.lean)把第三节三音推广到整数频率 $n,n+m,n+2m$、$0<m<n$，证明平方驱动下频率 $m$ 的振子整秒末读数及相位条件。读数为归一化机械能的两倍。原信号经全体正整数线性振子的末能量读数仍不足，未据此断言耳朵怎样耦合或产生美感。
 
 **收发能告诉我们有几个方向？** [SignalDimension](../../formal/Dao/Analysis/Geometry/SignalDimension.lean)接回[双向收发检验](../../history/explorations/direction-review-20261216/propagation/dimension/CUTS.zh.md)。平直、一个时间坐标、空间为有限维实内积空间，允许逐一另选测试事件。对固定事件的任意子集都能分别只向该子集送达和只从该子集收取，最大事件数恰为可用空间维数加一。装置都限在子空间，只读得子空间的答案。没有从有限次实测推出宇宙维数。

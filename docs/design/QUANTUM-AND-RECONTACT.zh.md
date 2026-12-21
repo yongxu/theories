@@ -1,10 +1,26 @@
 # 双缝的条纹消失以后，世界还记得什么？
 
-2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [原问](#roots) · [双缝](#slits) · [再次接触](#echo) · [控制代价](#control) · [玻恩律与复数](#why) · [波函数的实在性](#pbr) · [原件](#sources)
+2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [现役证明](#lean) · [原问](#roots) · [双缝](#slits) · [再次接触](#echo) · [控制代价](#control) · [玻恩律与复数](#why) · [波函数的实在性](#pbr) · [论文线索](#papers) · [原件](#sources)
 
 **一次落点很局部，许多这样的落点恰好可以排成干涉条纹。** 真正与完整条纹不相容的，是能把两条路径完全分开的记录。更奇妙的是，条纹完全消失，手边那台仪器却可能根本没记下路径。它记得的是这一次该把亮条纹放在哪里。
 
 我们曾经把仪器、环境、记忆和读数的人都放进所研究的世界。这样做已经能解释一部分经典记录怎样出现，还能算出在谁手里、经过哪次相遇，原本看不见的区别又会显现。**一张分布怎样形成、为什么一次只经历一个确定结果、为什么自然采用这套概率律，仍是三个不同的问题。** 前一问有了相当具体的回答，后两问没有因此解决。
+
+<a id="lean"></a>
+### 从原问到现役证明
+
+12 月 21 日，Ren 把几个旧问题放回一起。一次点击和一整幅条纹怎样同时成立？把观察者也放进世界以后，究竟比教科书多解释了什么？这次把能在同一套定义里逐步核对的部分接回 [`Dao.Analysis`](../../formal/Dao/Analysis.lean)，保留旧稿和改判的缘由，供以后分篇写作。
+
+| 沿原问往下走 | 现役 Lean 中可复用的一步 | 还要给什么根据 |
+|---|---|---|
+| 什么实验能定出方向的维数？ | [`ReturnDimension.Test.dimension`](../../formal/Dao/Analysis/Geometry/ReturnDimension.lean#L108) 与 [`possible`](../../formal/Dao/Analysis/Geometry/ReturnDimension.lean#L185) 给出限制和三维见证。 | 有限维实内积空间、可做的翻转与旋转、等权混合的稳定性和严格反差。 |
+| 只从计数能走到哪里？ | [`CarrierReadout.bornOfReturn`](../../formal/Dao/Analysis/Geometry/CarrierReadout.lean#L368) 先选一套共同坐标，再给每种合格的计数唯一效应。[`densityBijective`](../../formal/Dao/Analysis/Geometry/CarrierReadout.lean#L295) 把归一标签与现役量子比特态一一对应。 | 标签可取整个锥，计数对合并可加，介于零和总量之间。 |
+| 条纹究竟排斥什么记录？ | [`PathDuality.interference`](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L40)、[`duality` 与 `countDuality`](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L132) 从振幅、混态和条件作用算到每个二元读数。[`recordSplit`](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L245) 让整张屏幕同答，猜路能力却不同。 | 两条路径和仪器怎样组合、传播振幅和条件作用仍要给定。 |
+| 同一个世界，换一次接触能问出什么？ | [`ContactEcho.recovered` 与 `erased`](../../formal/Dao/Analysis/Geometry/ContactEcho.lean#L120) 比较保留原配对和更换仪器。[`ContactControl.blind`](../../formal/Dao/Analysis/Geometry/ContactControl.lean#L295)、[`best`、`recoverTest` 与 `phaseEcho`](../../formal/Dao/Analysis/Geometry/ContactControl.lean#L337) 区分恢复原相位与辨认仪器。 | 能控制哪一侧、预排哪些门、如何计算转角和读数。 |
+| 去相干后是否已有一个结果？ | [`RecordedOutcome.recorded`](../../formal/Dao/Analysis/Geometry/RecordedOutcome.lean#L87) 给可读记录的取等条件。[`ludersGap` 与 `resetCounterexample`](../../formal/Dao/Analysis/Geometry/RecordedOutcome.lean#L159) 对照保留与复位。 | 结果标签、仪器和正概率条件。没有从未读态选出这一个结果。 |
+| 独立制备究竟花在哪里？ | [`PreparationOverlap.nCopyBound`](../../formal/Dao/Analysis/Probability/PreparationOverlap.lean#L96) 给有限模型任意份数的界。[`CorrelatedPreparation.tableBorn`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L63) 从旧射线算回整张表。[`sharp`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L256) 和 [`binarySharp`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L308) 比较两种最小代价。 | 排除表、对所有输入相同的随机响应、允许改变哪些单份分布。取等只针对指定的两份联合测量。 |
+
+这些证明共用 [`BaseNorm.State`](../../formal/Dao/Analysis/Geometry/BaseNorm.lean)、[`DensityState` 和 `KrausChannel`](../../formal/Dao/Analysis/Geometry/QuantumRelativeEntropy.lean)、[`FinDist`](../../formal/Dao/Analysis/Probability/Divergences.lean) 与 [`FinKernel`](../../formal/Dao/Analysis/Probability/Divergences.lean#L123)。制备独立性是另一条论证。它从测量表出发，检验哪些底层解释容得下这张表。其余量子动力学并不随表一起推出。
 
 <a id="roots"></a>
 ## 一　找回原问，也找回改口的地方
@@ -35,7 +51,7 @@ p_+(\phi)=\frac{1+\operatorname{Re}(e^{i\phi}c)}2,\quad
 V=|c|,\quad D=\tfrac12\|\omega_0-\omega_1\|_1 .
 $$
 
-[Englert 不等式](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.77.2154)给出 $V^2+D^2\le1$。纯初态时等号来自两个纯态的迹距离公式。混合初态可以添一个参考系统做纯化，再舍掉参考，区分能力只会下降。两路等先验，最优猜路成功率是 $(1+D)/2$。旧 Lean 证明了上界，最优测量的普遍可达性可对照 [Holevo–Helstrom 定理](https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf)。
+[Englert 不等式](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.77.2154)给出 $V^2+D^2\le1$。纯初态时等号来自两个纯态的迹距离公式。混合初态可以添一个参考系统做纯化，再舍掉参考，区分能力只会下降。两路等先验，最优猜路成功率是 $(1+D)/2$。现役 Lean 从混态和每个二元效应 $M$ 的正性出发，证明 $V^2+|\operatorname{tr}(M\omega_0)-\operatorname{tr}(M\omega_1)|^2\le1$。在[实 XZ 圆盘](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L227)上还证明了最大值与取等测量。一般维数的最优测量可达性可对照 [Holevo–Helstrom 定理](https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf)。
 
 <a id="echo"></a>
 ## 三　让两种解释走到第二次相遇
@@ -59,7 +75,7 @@ $$
 <a id="control"></a>
 ## 四　我们今天能多问一步什么？
 
-这次把问题换成**仅凭路这一侧，能不能查明第一次相遇时仪器究竟有没有能力记路？** 上节的反做 CZ 能找回输入相位，对两种仪器却都成功，因而答不了这一次。下面是本次纸笔推导，借用[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean#L64)的证明方法，尚未在 Lean 中实现。
+这次把问题换成**仅凭路这一侧，能不能查明第一次相遇时仪器究竟有没有能力记路？** 上节的反做 CZ 能找回输入相位，对两种仪器却都成功，因而答不了这一次。最初的纸笔推导已接入[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean#L64)和[仪器控制](../../formal/Dao/Analysis/Geometry/ContactControl.lean)。先看物理操作，再列出 Lean 覆盖的范围。
 
 令路的初态仍为 $|+\rangle$，初始仪器态为 $\omega(v,d)=(I+vZ+dX)/2$，$v,d\ge0$，$v^2+d^2\le1$。$X,Y,Z$ 是泡利矩阵。条件态之差为 $dX$，因而 $D=d$，而 $c=v$。固定 $v$，从 $d=0$ 到 $\sqrt{1-v^2}$，整条干涉曲线都相同。等幅输入后仪器边缘也是同一个 $(I+vZ)/2$。即使分别把两边的局部态都测全，也不能选定 $d$。
 
@@ -84,12 +100,20 @@ $$
 
 **取等。** 令 $\theta=\min\{B,\pi/2\}$。路上做 Hadamard 门，仪器转 $-\theta$，随后再做 CZ，读路的 $X$。将这个读数倒推到首遇后，测的是 $Z_S\otimes(Z_E\cos\theta+X_E\sin\theta)$，均值为 $d\sin\theta$。两种正端口的概率差恰好取等。若规定只能在最后一次 CZ 之后转仪器，读路便仍然无效。若允许直接读仪器或只报筛选后的子样本，问题也变了。
 
+**哪些步骤已由 Lean 连起来？** `phaseEcho` 先固定一套零成本实验，然后对两种路的输入和所有盘内仪器态都得到旧 `ContactEcho` 的正端口概率。`blind` 使用 `sameOfClosed`，在不混合仪器两扇区时，每串分扇区等距操作之后，任意读数阈值都不能区别 $d$。在后一问里，固定 $v$ 和同一对初始路向量。每个扇区可以各做等距操作，仪器可转动，门串有限且预定，末端只取一个路侧二元事件。
+
+[`pullbackEffect` 与 `portBorn`](../../formal/Dao/Analysis/Geometry/ContactControl.lean#L235) 把如此获得的读数拉回首遇前，证明它是合法效应，作用于第三节同一枚仪器的 `PathDuality.detector`。`separationLe` 适用于任意实内积空间，包括以实坐标表示的路及辅助。`best` 在两个实坐标上达到上界。恢复原相位时沿用正负基，CZ 在仪器为 1 的扇区交换两轴。辨认仪器时先做 Hadamard，CZ 在该扇区给第二轴翻相。`recoverTest` 证明转到 $\pi/2$ 时，路侧正端口重现的是未翻相那一路的仪器 $X$ 正端概率。由一般反馈过程到上述等距表示的扩张、由多结果记录到最优事件的归并仍是纸笔步骤。
+
+这个区别在带符号的参数下看得更清楚。取 $v=0$ 和 $d=1,-1$，两台仪器猜路都必对，只是答案的正负标签相反。转够 $\pi/2$，又能把两种制备分得一清二楚。前者由 $|d|$ 决定，后者由 $|d_1-d_0|$ 决定。取 $d\ge0$ 才能把这一段上的制备差直接读成猜路能力之差。
+
 这条界限刻画了一套特定控制条件。与[量子可观测性](https://arxiv.org/abs/quant-ph/0307127)、[固定环境基与经典记忆](https://arxiv.org/abs/2412.01998)、[有限环境访问下的量子擦除](https://arxiv.org/abs/1410.2313)有近邻。不能据此宣称新物理。即使首遇后额外对路做一次不读结果的 $Z$ 投影，上述 $Z_S\otimes X_E$ 仍能保留。这个诊断单独也不能判定坍缩。
 
 <a id="why"></a>
 ## 五　离「为什么偏偏是量子」还差在哪里？
 
 **从退相干到一个结果。** [CFP2 的五个步骤](../../history/pieces/physics-and-quantum/papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md#L197)把换坐标、只看子系统、压去非对角项、给定结果后更新、写成宏观报告分开。对完备正交投影采用 Lüders 更新，且结果 $k$ 的概率 $p_k>0$ 时，不读结果的状态与已知 $k$ 的条件态相距 $1-p_k$（迹距离）。原因是其他分量都在正交子空间，未读态还给它们合计 $1-p_k$ 的权重。即便已去尽相干，等概率两结果时这段距离仍有 $1/2$。条件更新用到了「已知 $k$」。把它当作唯一结果的来历，就把所问的事提前借走了。参阅[退相干和测量问题综述](https://arxiv.org/abs/quant-ph/0312059)。
+
+[现役仪器证明](../../formal/Dao/Analysis/Geometry/RecordedOutcome.lean#L72)只要求有限个结果，每个结果由一个 Kraus 算子给出。任何输出二元效应所见的差都至多是 $1-p_k$。只要输出还留有能把第 $k$ 支与其余各支分开的标志，就能达到这个差。若先记下 0 或 1 再把输出一律复位为 0，结果仍可各占一半，未读输出和给定任一结果的输出却相同。可拿来问下一问的记录留在了哪里，决定了这次论证能走多远。
 
 **从一个观察者到几个观察者。** 旧代码 `ProjectionTaxonomy.lean` 第 362–378 行把三种诠释做成三个标签，操作律没有读取标签。它只能说明同一组预测选不出额外的名字。[CFP4](../../history/pieces/physics-and-quantum/papers/multi-observer-local-friendliness/paper-en.md#L65)较强的一步是让朋友的记忆也参与后续干涉，算出一组固定测量下，记录的可辨度怎样限制联合相关。其阈值只管指定测量。[局域友好性定理](https://arxiv.org/abs/1907.05607)约束在观察者尺度上仍可控制量子演化时，哪些关于事件绝对性、局域性和选择的前提能一起留住。它并未替我们选出唯一应放弃的那条。
 
@@ -99,6 +123,10 @@ $$
 
 1. [CFP6 有限维证明](../../history/pieces/physics-and-quantum/papers/beyond-copenhagen-ontic-foundations/paper-en.md#L133)从复矩阵的全体效应 $0\le E\le I$ 出发。每个效应有单一的概率，非负、归一，和仍是效应时可加。于是有唯一密度矩阵 $\rho$ 给出 $\Pr(E)=\operatorname{tr}(\rho E)$。仅给二维锐投影和补余可加时，旧包有非玻恩反例。对照 [Busch 的结果](https://arxiv.org/abs/quant-ph/9909073)。这一路固定了效应，求态。
 2. 切仓后的[返回实验](../../history/explorations/direction-review-20261216/propagation/carriers/README.zh.md#return)把一件东西送出去再收回来，与旧伙伴联合检验。方向空间、足够的旋转、让每个输入平均方向清零的随机操作与替换在回访时相差至多 $\epsilon$，以及直通和替换接受率满足 $3p>8(q+\epsilon)$，合起来才选出三维方向球。再给[整个锥上的可加有界计数](../../history/explorations/direction-review-20261216/propagation/carriers/README.zh.md#effect)，可用二阶复厄米矩阵表示并得到唯一效应。这一路固定标签表示，求效应。方向的三维不能直接当成物理空间的三维。计数形式也没有指定复合系统如何组成。
+
+**为什么要有旧伙伴？** 若直通和替换的接受率单靠同一个本地计数给出，便有 $p=f(1,u), q=f(1,0)$。可加性给 $p+f(1,-u)=2q$，因而 $p\le2q$，与上面的严格反差冲突。[`excludesLocalCount`](../../formal/Dao/Analysis/Geometry/CarrierReadout.lean#L354) 排掉的是这套本地解释，还不能断言一定用到了纠缠。若想从返回检验继续推出收发维数，[`signalCapacity`](../../formal/Dao/Analysis/Geometry/ReturnDimension.lean#L140) 还要求平直传播律用的是同一个方向空间。
+
+严格不等号也有来历。作为纸笔反例，取五维，程序只有直通、替换和保一根单位轴而反转其正交补的旋转。局部作用为 $F$，令接受率为 $(3+\operatorname{tr}F)/8$，三类值依次为 $1,3/8,0$。迹的线性保证平均局部作用清零时与替换同答，却恰好有 $3p=8q$。在 `Test.Steering` 的这组控制下，若允许等号就会把五维也放进来。
 
 **从复合规则到复数。** [CFP5](../../history/pieces/physics-and-quantum/papers/causal-flux-and-quantum-uniqueness/paper-en.md#L155)在另一组局域层析、特定态与效应的自对偶配对及归一化条件下选出三维。排除某些超量子关联也没有把所有其他理论排尽。[Renou 等的网络](https://www.nature.com/articles/s41586-021-04160-4)与 [Barrios Hita 等的实数表述](https://arxiv.org/abs/2503.17307)值得一起读，给复合系统用什么规则会改变结论。问题由此收紧到「什么独立制备和重逢操作迫使我们采用这种复合规则」。[已有信息论重构](https://arxiv.org/abs/1011.6451)也明确加入纯化等条件。
 
@@ -118,7 +146,7 @@ $$
 旧 `RelaxedPBR.lean` 第 1553–1563 行给精确表的下界 $w^2\le4\delta$。第 2171–2185 行名为「Sharp Converse」的见证在 $w=1/2$ 时给出 $\delta\le1/4$。核对第 1485–1495、1786–1789、1820–1822 行，模型没有要求保边缘，旧例的 $11$ 行把两边各自取公共值的概率从 $1/2$ 变成 $1/4$。旧实验脚本另有保边缘的整表例子和 $1/16$ 的算术阈值，后者只计算搬移量和对角错误和。还要看整个响应能否同时做到。
 
 <a id="sharp"></a>
-### 这次补的手推，保留两边各自分布也能取等
+### 保留两边各自分布也能取等
 
 固定 $w\in[0,1]$，允许选择有限底层状态空间和分布。只要求上述两种制备、两份、这一张联合测量表，同时要求 $J_x$ 有指定的两个边缘。对任意误差上限 $\varepsilon\ge0$，
 
@@ -136,7 +164,31 @@ $$
 
 给定第一张公共牌，异或是置换。只有双公共块偏离独立，质量为 $w^2$，且 $\mathrm{TV}(T_x,U)=1/4$。所以 $\delta=tw^2/4$，每行实际误差为 $(1-t)w^2/4$。选满足误差上限的最小 $t$ 即可，$w=0$ 直接独立。特别是 $w=1/2$ 且要精确复现全部十六格时，最小偏离为 **$1/16$**。
 
-这也能由两个各自只知道本地输入的制备端实现。共同随机源预给均匀两位 $R$ 和独立的 $N\sim tT_{00}+(1-t)U$。两边若发公共牌，分别写 $R\oplus(b_1,0)$ 和 $R\oplus(0,b_2)\oplus N$。不需通信。代价是制备端共享了随机源。这里的 $w$ 衡量发出来的牌。若把共同原因也写入完整底层状态，重叠需要重算。$\delta$ 属于模型内部，不能靠统计这十六格直接读出。
+[`tradeoff`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L216) 逐行证明两个代价，[`budgets` 与 `sharp`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L235) 在同一组前提下给出最小值及其可达性。更一般地，若有 $n$ 份和 $m$ 个输出，每个输出至少被一种输入禁止，[`nCopyBound`](../../formal/Dao/Analysis/Probability/PreparationOverlap.lean#L96) 给出 $w^n\le m(\delta+\varepsilon)$。这条下界并不需要保边缘。[`independentExclusion`](../../formal/Dao/Analysis/Probability/PreparationOverlap.lean#L143) 另从两边缘已知、每行底层互信息为零和四个禁格推出 $w=0$。
+
+**局部实施的纸笔构造。** 这也能由两个各自只知道本地输入的制备端实现。共同随机源预给均匀两位 $R$ 和独立的 $N\sim tT_{00}+(1-t)U$。两边若发公共牌，分别写 $R\oplus(b_1,0)$ 和 $R\oplus(0,b_2)\oplus N$。不需通信。代价是制备端共享了随机源。这里的 $w$ 衡量发出来的牌。若把共同原因也写入完整底层状态，重叠需要重算。$\delta$ 属于模型内部，不能靠统计这十六格直接读出。
+
+<a id="fixed"></a>
+### 重叠量一样，能否照搬同一个最小值？
+
+先定 $w$，再挑状态空间和两种单份分布，最后要求联合律严格保留所挑的边缘。若提前固定单份分布，下界仍在，达到下界的自由可能已经失去。以下三行都取 $w=1/2,\ \varepsilon=0$，都要精确复现十六格。
+
+| 单份分布的选择 | 最小 $\delta$ | 根据 |
+|---|---:|---|
+| 沿用 CFP6，一张公共牌 $C$ 和各自一张私牌 $P_b$，两种牌各半 | $1/2$ | 下段纸笔证明 |
+| 只有两种牌，单份分布固定为 $(3/4,1/4)$ 和 $(1/4,3/4)$ | $1/8$ | [`binaryOverlap` 与 `binarySharp`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L283) |
+| 允许重选有限分布，上面的六种牌已足够 | $1/16$ | [`halfOverlapExact`](../../formal/Dao/Analysis/Probability/CorrelatedPreparation.lean#L270) |
+
+**旧牌为什么要付八倍？** 旧 `PBRTheorem.lean` 第 809–811 行的两种分布都把一半放在同一个 $C$ 上。若沿用三种牌，只把公共概率放宽为 $w$，保边缘使第 $x$ 行按双公、公私、私公、双私的四格只能是
+
+$$
+(s_x,\ w-s_x,\ w-s_x,\ 1-2w+s_x),\qquad
+\max(0,2w-1)\le s_x\le w .
+$$
+
+它与独立积的总变差为 $2|s_x-w^2|$。共同响应在 $(C,C)$ 处总有一个输出 $x$ 的概率至少为 $1/4$。这个输出恰是第 $x$ 行禁格，故 $s_x/4\le\varepsilon$。因此可行必须有 $4\varepsilon\ge\max(0,2w-1)$。满足时，每行同取 $s=\min(w^2,4\varepsilon)$，双公均匀答，单私照旧翻已知位，双私按目标行答。输出为 $(1-s)T_x+sU$，误差 $s/4$。所以条件也充分，最小代价为 $2\max(0,w^2-4\varepsilon)$。在旧例 $w=1/2$ 且精确时，至少一行根本不能发双公。把公共牌细分后，联合数字可以避开禁格，仍允许发双公。差别就发生在这里。
+
+**二元反例。** 固定两种牌的分布时，保行和列的改变量只能是两正两负、绝对值均为 $a$ 的棋盘格。每个独立积的每格至少为 $1/16$。选定同一角，共同响应在该角总要给某个 $x$ 正概率，故第 $x$ 行必须把这一角清零。于是 $\delta\ge2a\ge1/8$。给第 $x$ 行发牌时采用双翻输入的目标行，响应将收到的两位同时翻转，正好取等。这个反例连同取等均已机检。
 
 <a id="more"></a>
 ### 加什么问题会改变结论？
@@ -164,12 +216,27 @@ $$
 
 **同一构造不能无限复制。** 取 $w>0$，让 $n$ 个来源都输入 0，要求任意两张都按同一 $t=1$ 的联合律发牌。公共牌 00 记 $f=1$，公共牌 11 记 $-1$，其余记零。则 $\mathbb Ef=0$、$\mathbb Ef^2=w/2$、$\mathbb Ef_i f_j=-w^2/4$。求和的方差非负强迫 $n\le1+2/w$。这只排除了这一套发牌法的任意扩展。在有限个来源中后来才决定配哪一对，若允许更换底层分布和响应，最优代价仍待另求。
 
+**换发牌法也有一道限制，以下为纸笔证明。** 至多 $M$ 种牌，$w>0$，输入任意 $n$ 位串后先联合发牌，每张边缘是本地相应的 $\mu_b$，再选任意 $i<j$，按此顺序交给同一个响应。若每一对都精确复现目标且到独立积的总变差至多 $w^2/4$，则 $\lfloor n/2\rfloor\le M^2/w^2$。
+
+固定一对和其余输入。每个牌对 $u$ 必有某个输出 $x$ 概率为正，故 $J_x(u)=0$。于是 $\sum_x[Q_x(u)-J_x(u)]_+\ge\min_x Q_x(u)$。对 $u$ 求和，左边最多 $w^2$，右边恰为 $w^2$，所以逐点相等。挑一张牌 $\lambda$，使 $p=\mu_0(\lambda), q=\mu_1(\lambda)$ 都至少为 $w/M$。在 $(\lambda,\lambda)$ 恰有一行被禁，其余三行的质量都至少为各自独立积。禁行只由共同响应决定。
+
+若禁 $00$ 或 $11$，全输入该位时最多出现一张 $\lambda$，故 $np\le1$ 或 $nq\le1$。若禁 $01$，把前 $2m$ 位排成 $m=\lfloor n/2\rfloor$ 个 $10$ 块。每块双 $\lambda$ 概率至少 $pq$，两块却不能同时如此，否则先块的 0 与后块的 1 构成禁对。故 $mpq\le1$。禁 $10$ 时反排即可。若先挑配对、允许响应读取来源编号或让牌组随 $n$ 增长，这个证明不再排除扩展。
+
 <a id="sources"></a>
 ## 七　停在什么地方，怎样接手
 
 先保留两种相互制约的认识。**让观察者回到同一个世界里**，能把「看不见了」追问到哪种关联、哪个操作、哪一次相遇。**只说万物彼此关联**，不能代替独立性、混合律、读数规则和能做哪些控制的物理根据。过早把两者合成一个世界观，反而会抹掉这次最有用的两个区别。
 
 若只继续一件事，我会保留第四节两种会给出相同条纹的装置，给两者同一套校准误差和可用控制。先问实际可达的读数区间还分不分开。再去实测，需要在读数前确定装置、误差和失败条件。若在这组控制下，普通随机翻相模型就能逐项重现全部记录，就停下用这些记录证明量子特有机制的尝试。已知[有限访问与恢复的研究](https://arxiv.org/abs/2611.26368)及[相关制备研究](https://arxiv.org/abs/1412.0669)已经走过一段。这里不以文献检索未遇到相同式子来主张首创。
+
+<a id="papers"></a>
+### 留给以后分篇写作的三个问题
+
+1. **一张相同的屏幕，下一次接触能问出多少？** 从 CFP3 的反例进入第三、四节。把 `ContactEcho` 找回的相位、`PathDuality` 所能读的路径、`ContactControl` 所辨认的仪器分开，按同一预算写出上界和达到它的实验。一个反驳应放进正文。只看取等端口，预抽均值为 $d$ 的随机符号 $R$，再以 $(1+R\sin\theta)/2$ 报正，逐个角度都能给出同样的边缘概率。再多扫几个角也排除不了它。要区分机制，得先明确这个替代解释对多次干预和联合记录的预测。
+2. **制备的重叠有多大，和重叠部分怎样组成，是同一个问题吗？** 从 CFP6 的原例与 CFP8 的下界之间的空档进入第六节。主结果是整表的误差曲线，紧接三种分布的反例，再问配对能否推迟。要谈更广泛的实在性解释，须重新计入共同随机源、单体读数和连续测量。先核查已有相关制备和可扩展性文献中的等价结果。
+3. **带着伙伴的返回检验，离玻恩规则还有几步？** 从第五节的本地计数矛盾开始，再看方向数、全锥计数和二阶矩阵表示。五维临界例应当与三维见证并列。下一项真正会改变结论的工作，是解释哪些可实现的制备和合并操作保证全锥可用，以及同一套标签为什么足以预测所有这些计数。若同标签的两种制备在某个允许的测试上分开，就得先修正标签。
+
+目前接回来的是上表所列论证。多观察者的指定测量、由全体效应求态的另一条玻恩证明、一般可测空间上的 PBR 和坍缩率的物理标定，仍沿各自旧稿和原件核对。每篇的优先权、实验可行性和解释范围分开判断。[共同署名与来源](../COMMONS.md)随文保留。
 
 ### 怎样读回没有解包的原件
 
@@ -192,4 +259,15 @@ git show "archive/v1-final:$L/quantum-frontier-foundations/QuantumFrontierFounda
 | CFP7–9 | `$L/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean` 500–507、上面放松独立的证明 1412–1414、1485–1563、1786–1822、2171–2185。`drafts/2026-12-07-cfp9-quantum-frontiers/CFP9-UNIFIED-FRONTIERS-SYNTHESIS.zh.md` 21 回顾前一轮，随后的场论工作另问 |
 | 实验范围 | `experiments/quantum-frontier-foundations-lab/` 下的 `relaxed_pbr_lab.py` 171–226、300–334 与 `quantitative_firewall_csl_lab.py` 1–13 |
 
-**本次核对。** 对 CFP1–8 的八份历史校验记录逐项比过，所列 40 个 Lean 模块的源码摘要均与标签内文件一致。旧记录标为通过，未重编。第四节从四阶矩阵直接算了六组 $(v,d)$ 在 0 至 90 度各整数角度的取等方案，共 546 项。第六节从原基向量另算目标表，对 $w,t$ 各取 $0,1/8,\ldots,1$ 和四种输入，以有理数核对 324 行的归一化、边缘、制备总变差与整行预测误差。以上是模型内复算。两项新推导及额外测量的边界均为纸笔论证，未作 Lean 机检或物理实验。
+**本次核对。** 对 CFP1–8 的八份历史校验记录逐项比过，所列 40 个 Lean 模块的源码摘要均与标签内文件一致。旧记录标为通过，未重编。第四节从四阶矩阵直接算了六组 $(v,d)$ 在 0 至 90 度各整数角度的取等方案，共 546 项。第六节从原基向量另算目标表，对 $w,t$ 各取 $0,1/8,\ldots,1$ 和四种输入，以有理数核对 324 行的归一化、边缘、制备总变差与整行预测误差。这些模型内复算的数值没有用来代替证明。
+
+**迁回后的核对。** 在同一版现役定义上聚焦构建七个新模块及其量子相对熵依赖。对这些模块的公开定理和新增 `KrausChannel.readBounds` 共 77 项逐项执行 `#print axioms`，所见仅 `propext`、`Classical.choice`、`Quot.sound`。现役模块不从历史目录导入。复算入口如下，先在 `formal/` 下执行。
+
+```sh
+./lakew build Dao.Analysis.Geometry.ReturnDimension Dao.Analysis.Geometry.CarrierReadout \
+  Dao.Analysis.Geometry.RecordedOutcome Dao.Analysis.Geometry.PathDuality \
+  Dao.Analysis.Geometry.ContactControl Dao.Analysis.Probability.PreparationOverlap \
+  Dao.Analysis.Probability.CorrelatedPreparation
+```
+
+反馈扩张、五维临界例、三标签的误差曲线、局部发牌、额外测量的充分范围和有限牌组的扩展限制仍属纸笔论证。以上均未作新的物理实验。
