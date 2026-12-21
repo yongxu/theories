@@ -633,7 +633,8 @@ class WenWorkbenchCliMcpWebTests(unittest.TestCase):
                 )
                 with self.assertRaises(urllib.error.HTTPError) as ctx:
                     urllib.request.urlopen(bad_req, timeout=5)
-                self.assertEqual(ctx.exception.code, 400)
+                with ctx.exception as response:
+                    self.assertEqual(response.code, 400)
         finally:
             server.shutdown()
             server.server_close()
