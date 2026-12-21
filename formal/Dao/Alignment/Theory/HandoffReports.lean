@@ -139,7 +139,7 @@ private theorem delayedWitness (h : FollowableHarmony p) (s : WorldState p.voice
       exact ⟨.operate :: w, congrArg Nat.succ len, .cons op (start ▸ run)⟩
     exact ⟨⟨s, i.now, rs, extend i hi⟩, ⟨s, j.now, rs, extend j hj⟩, rfl, rfl, eq, ha, hb⟩
 
-private theorem necessary (h : FollowableHarmony p) {save : HarmonyArtifact p.voiceCount → M}
+private theorem requiredByPairs (h : FollowableHarmony p) {save : HarmonyArtifact p.voiceCount → M}
     (same : Determines p k save) : k = 1 ∧ Separates p save := by
   cases k with
   | zero =>
@@ -212,12 +212,18 @@ private theorem determined (h : FollowableHarmony p) {save : HarmonyArtifact p.v
   obtain ⟨read, good⟩ := (canRead h k save).mp ok
   exact fun i j e => (good i).symm.trans ((congrArg read e).trans (good j))
 
+/-- Refuting a proposal requires no equality test on messages. In particular
+`ok.necessary h` applies when `save = id` and the entire earlier report survives. -/
+theorem Recovers.necessary {save : HarmonyArtifact p.voiceCount → M}
+    (ok : Recovers p k save) (h : FollowableHarmony p) : k = 1 ∧ Separates p save :=
+  requiredByPairs h (determined h ok)
+
 /-- Necessary and sufficient for *any* fixed encoding of the old public report.
 The number of completed actions between observations is fixed in advance. -/
 theorem recoversIff (h : FollowableHarmony p) [DecidableEq M] (gap : Nat)
     (save : HarmonyArtifact p.voiceCount → M) :
     Recovers p gap save ↔ gap = 1 ∧ Separates p save := by
-  refine ⟨fun ok => necessary h (determined h ok), ?_⟩
+  refine ⟨fun ok => ok.necessary h, ?_⟩
   rintro ⟨rfl, sep⟩
   exact (canRead h 1 save).mpr ⟨changed save, changedCorrect sep⟩
 
@@ -233,7 +239,7 @@ theorem twoRowsIff (h : FollowableHarmony p) [DecidableEq M] (gap : Nat)
       (fun x _ y _ => determined h ok x y)
   · intro check
     apply (recoversIff h gap save).mpr
-    apply necessary h
+    apply requiredByPairs h
     intro i j eq
     exact (yesNoIff [i, j] (fun w => w.now.pendingShift) _).mp (check i j)
       i (.head _) j (.tail _ (.head _)) eq
@@ -310,7 +316,7 @@ theorem oneBitIff (h : FollowableHarmony p) (gap : Nat) :
 theorem silenceFails (h : FollowableHarmony p) (gap : Nat) :
     ¬ Recovers p gap (fun _ => ()) := by
   intro ok
-  have sep : Separates p (fun _ => ()) := (necessary h (determined h ok)).2
+  have sep : Separates p (fun _ => ()) := (ok.necessary h).2
   obtain ⟨_, _, _, trace, _⟩ := missedMiddle h (harmonyInitRecover p h .modeA) .modeA
   obtain ⟨_, shift, _⟩ := traceConsIff.mp trace
   exact sep (initial p .modeA) shift rfl
