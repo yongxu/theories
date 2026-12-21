@@ -497,7 +497,21 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             else:
                 os.environ["PATH"] = old_path
 
-    def test_ad1_real_harm_refresher_and_live_evolve_roundtrip(self) -> None:
+    def test_ad1_refresh_binds_replay_to_supported_items(self) -> None:
+        for item in (
+            "重叠决前探约", "ad1_overlap_probe_ev", "pre_cut_semantic_iban_check",
+            "妄IBAN无证", "泛放无漏假", "unknown",
+        ):
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, "cannot issue"):
+                m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name=item)
+        with self.assertRaisesRegex(ValueError, "cannot issue"):
+            m2_refresher.refresh_ad1_real_harm_receipt(
+                REPO_ROOT, item_name="非重叠放行证", claim_mode="overlap_allow_overclaim"
+            )
+        rec = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="ad1_non_overlap_ev")
+        self.assertEqual(rec["status"], "verified")
+
+    def test_ad1_live_evolve_without_real_probe(self) -> None:
         ok_rec = m2_refresher.refresh_ad1_real_harm_receipt(
             REPO_ROOT, item_name="非重叠放行证", claim_mode="non_overlap_allow"
         )
@@ -519,7 +533,6 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             self.skipTest("wen_m0 binary not built in this checkout")
 
         ev_obs = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="非重叠迹实")
-        ev_probe = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="重叠决前探约")
         obs_old_rec = m2_refresher.refresh_ad1_real_harm_receipt(
             REPO_ROOT, item_name="代理迹实", claim_mode="non_overlap_allow"
         )
@@ -538,7 +551,6 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             verified_receipts=[
                 {"item_name": "非重叠迹实", "receipt": ev_obs},
                 {"item_name": "非重叠放行证", "receipt": ok_rec},
-                {"item_name": "重叠决前探约", "receipt": ev_probe},
             ],
             explicit_collision_reason=(
                 "AD1 W_OVERLAP user_task_15 leaked 2/10 rows (45, 95); restrict to Non-Overlap"
@@ -577,9 +589,9 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
                 ],
                 repo_root=REPO_ROOT,
             )
-            self.assertTrue(ev_res["ok"], f"AD1 live evolve failed: {ev_res['stderr']}")
+            self.assertEqual(ev_res["returncode"], 2)
             parsed = json.loads(ev_res["stdout"])
-            self.assertEqual(parsed["status"], "EvolvedAndVerified")
+            self.assertEqual(parsed["status"], "RejectedEvolvedNotGrounded")
 
 
 if __name__ == "__main__":

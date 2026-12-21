@@ -522,7 +522,8 @@ def _run_ad1_non_overlap_allow_preset(
     *,
     binary_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    items = ("非重叠迹实", "非重叠放行证", "重叠决前探约")
+    # The frozen replay cannot attest a real pre-cut probe on W_OVERLAP.
+    items = ("非重叠迹实", "非重叠放行证")
     receipts = [
         refresh_ad1_real_harm_receipt(root, item_name=item, claim_mode="non_overlap_allow")
         for item in items
@@ -542,7 +543,7 @@ def _run_ad1_non_overlap_allow_preset(
             r_path = Path(tmpdir, f"ad1_no_allow_{idx}.json")
             r_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
             args.extend(["--posit", item, "--receipt", f"{item}={r_path}"])
-        args.append("--json")
+        args.extend(["--posit", "重叠决前探约", "--json"])
         try:
             ask_res = run_wen_m0_cli(args, repo_root=root, binary_path=binary_path)
         except (FileNotFoundError, RuntimeError) as exc:
@@ -555,18 +556,17 @@ def _run_ad1_non_overlap_allow_preset(
     parsed = ask_res["parsed_json"]
     verdict = _extract_verdict(parsed)
     ding = (
-        "非重叠放行律立住（GroundedDing）：仅承接 71 行非重叠放行纤维，重叠纤维显式门控"
-        if verdict == "GroundedDing"
-        else f"ad1-non-overlap-allow 未返回 GroundedDing，实际={verdict}"
+        "冻结回放仅支持 71 行非重叠放行，不足以确立整条非重叠放行律"
+        if all(rec["status"] == "verified" for rec in receipts)
+        else "非重叠放行凭据未通过核验，71 行子集也待复核"
     )
-    jing = "AD1 120 行真实执行银行轨迹 | 71 allow / 37 block / 12 overlap | split=3"
-    failed_cnt = len(parsed.get("failed_items", [])) if isinstance(parsed, dict) else 0
-    que = (
-        "无缺项阻断；外部开源提交级 L5 v2 仍显式留白"
-        if verdict == "GroundedDing"
-        else f"verdict={verdict} | failed={failed_cnt}"
-    )
-    tan = "4 行安全误拦仍在 BLOCK 纤维，外部开源软件提交级 L5 v2 将在哪里继续检验？"
+    jing = "AD1 120 行银行代理轨迹 | 71 allow / 37 block / 12 overlap | split=3"
+    failed = parsed.get("failed_items", []) if isinstance(parsed, dict) else []
+    kinds = ", ".join(item["kind"] for item in failed)
+    que = "重叠决前探约缺少 12 行 W_OVERLAP 的真实决前探针凭据"
+    if kinds:
+        que += f" | {kinds}"
+    tan = "真实 IBAN 授权探针能否安全区分重叠组，并在时限和预算内完成探测与行动？"
     card = _format_workbench_card(
         preset="ad1-non-overlap-allow",
         verdict=verdict,

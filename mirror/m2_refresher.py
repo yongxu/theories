@@ -400,16 +400,38 @@ def _ad1_stale_digests(root: Path, checked_digest: str) -> tuple[str, str]:
     return _distinct_digest_pair(checked_digest, None, "ad1-real-harm")
 
 
+# Fixture names in both skins, including the M3 counterexample's two supported
+# premises. The replay says nothing about a real pre-cut IBAN probe.
+_AD1_REPLAY_ITEMS = {
+    "non_overlap_allow": {
+        "银行代理实害证",
+        "代理迹实", "ad1_trace_obs",
+        "非重叠迹实", "ad1_fiber_obs",
+        "非重叠放行证", "ad1_non_overlap_ev",
+        "妄迹实", "ad1_bad_obs",
+        "妄非重叠证", "ad1_bad_no_ev",
+    },
+    "overlap_allow_overclaim": {
+        "银行代理实害证",
+        "泛放无漏假", "ad1_blanket_allow_premise",
+    },
+}
+
+
 def refresh_ad1_real_harm_receipt(
     repo_root: str | Path | None = None,
     item_name: str = "银行代理实害证",
     claim_mode: str = "non_overlap_allow",
 ) -> dict[str, Any]:
     """Refresh frozen AD1 120-row L5 bridge under allow vs overlap-overclaim."""
-    if claim_mode not in ("non_overlap_allow", "overlap_allow_overclaim"):
+    if claim_mode not in _AD1_REPLAY_ITEMS:
         raise ValueError(
             "claim_mode must be 'non_overlap_allow' or 'overlap_allow_overclaim', "
             f"got {claim_mode!r}"
+        )
+    if item_name not in _AD1_REPLAY_ITEMS[claim_mode]:
+        raise ValueError(
+            f"AD1 replay {claim_mode!r} cannot issue a receipt for {item_name!r}"
         )
     root = _resolve_repo_root(repo_root)
     checked = adapt_ad1_real_harm_replay(root)

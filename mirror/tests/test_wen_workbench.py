@@ -145,7 +145,7 @@ class WenWorkbenchPresetsTests(unittest.TestCase):
             over = wen_check_preset("tr2-overclaim", REPO_ROOT)
             split = wen_check_preset("tr2-act-split", REPO_ROOT)
             ad1_over = wen_check_preset("ad1-overlap-overclaim", REPO_ROOT)
-            ad1_ok = wen_check_preset("ad1-non-overlap-allow", REPO_ROOT)
+            ad1_partial = wen_check_preset("ad1-non-overlap-allow", REPO_ROOT)
         finally:
             if old_path is None:
                 os.environ.pop("PATH", None)
@@ -178,10 +178,21 @@ class WenWorkbenchPresetsTests(unittest.TestCase):
         self.assertEqual(ad1_over["verdict"], "ReopenedQue")
         self.assertEqual(ad1_over["wen_m0_returncode"], 2)
         self.assertEqual(ad1_over["receipts"][1]["residual_exact"], "1/5")
-        self.assertEqual(ad1_ok["verdict"], "GroundedDing")
-        self.assertEqual(ad1_ok["wen_m0_returncode"], 0)
+        self.assertEqual(ad1_partial["verdict"], "ReopenedQue")
+        self.assertEqual(ad1_partial["wen_m0_returncode"], 2)
+        self.assertEqual(
+            [(r["item_name"], r["status"]) for r in ad1_partial["receipts"]],
+            [("非重叠迹实", "verified"), ("非重叠放行证", "verified")],
+        )
+        result = ad1_partial["wen_m0_result"]
+        matched = result["candidates"][0]["matched_posits"]
+        probe = next(p["item"] for p in matched if p["name"] == "重叠决前探约")
+        self.assertEqual(result["failed_items"], [{"kind": "MissingReceipt", "item": probe}])
+        self.assertIn("仅支持 71 行非重叠放行", ad1_partial["card"])
+        self.assertIn("重叠决前探约缺少", ad1_partial["card"])
+        self.assertNotIn("GroundedDing", ad1_partial["card"])
         self.assertFalse(_contains_float_obj(ad1_over))
-        self.assertFalse(_contains_float_obj(ad1_ok))
+        self.assertFalse(_contains_float_obj(ad1_partial))
         self.assertEqual(split["verdict"], "GroundedDing")
         self.assertEqual(split["wen_m0_returncode"], 0)
         self.assertEqual(len(split["receipts"]), 3)
@@ -527,7 +538,7 @@ class WenWorkbenchCliMcpWebTests(unittest.TestCase):
             ("tr2-overclaim", "ReopenedQue"),
             ("tr2-act-split", "GroundedDing"),
             ("ad1-overlap-overclaim", "ReopenedQue"),
-            ("ad1-non-overlap-allow", "GroundedDing"),
+            ("ad1-non-overlap-allow", "ReopenedQue"),
         ):
             resp = handle_rpc_request(
                 {
