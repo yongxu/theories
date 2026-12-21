@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import {sampleClaim} from '../web/claim_draft.mjs';
+import {parseClaimRecord, serializeClaim} from '../web/claim_record.mjs';
+import {reviseClaim} from '../web/revision_claims.mjs';
+import {begin, change, handoff, receive, review} from '../web/revision_session.mjs';
+
+const bundle = JSON.parse(readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8'));
+const initial = serializeClaim({schema: 'wen-claim-v1', bundle, ...sampleClaim('pickup')});
+const arrived = reviseClaim(initial, '只要「码有效」且「已到站」，就「现在能取件」。');
+const usable = reviseClaim(arrived, '只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。');
+const endorse = (round, actor) => change(round, {type: 'endorse', actor});
+const execute = round => change(round, {type: 'execute'});
+
+test('两席门槛下撤回影响清单，但不取消独立同意。保存后照原件重算', () => {
+  const round = begin(usable, '接受', '通知取件', 2);
+  const pair = endorse(endorse(round, '甲'), '乙');
+  const withdraw = r => change(r, {type: 'withdraw', actor: '乙'});
+  assert.equal(review(pair).ready, true);
+  assert.throws(() => execute(withdraw(pair)), /席位/);
+  const done = execute(withdraw(endorse(pair, '丙')));
+  const {text, history} = receive(handoff([done]));
+  assert.equal(text, usable);
+  assert.deepEqual(history, [done]);
+  const {question, scope} = bundle.current;
+  assert.deepEqual(review(history[0]).list, {
+    version: 1, actors: ['甲', '丙'], question, scope,
+    sentence: parseClaimRecord(usable).sentence, checkRows: ['pickup'],
+  });
+  assert.throws(() => withdraw(history[0]), /已经生成/);
+});
+
+test('三席全同意仍不能凭反例、未决或空真生成清单', () => {
+  for (const [kind, answer] of [['refuted', false], ['pending', null], ['vacuous', true]]) {
+    const claim = parseClaimRecord(usable);
+    const row = claim.bundle.current.rows.find(r => r.id === 'pickup');
+    row.answer = answer;
+    if (kind === 'vacuous') row.values.ready = false;
+    const start = begin(serializeClaim(claim), '接受', '通知取件', 3);
+    const round = ['甲', '乙', '丙'].reduce(endorse, start);
+    const result = review(round);
+    assert.equal(result.current.report.kind, kind);
+    assert.equal(result.consent.ready, true);
+    assert.equal(result.ready, false);
+    assert.throws(() => execute(round), /不足以支持/);
+    assert.equal(JSON.parse(handoff([round])).list, null);
+  }
+});
+
+test('原话不变，改表后须重新取得同意', () => {
+  const prior = endorse(begin(usable, '接受', '通知取件', 1), '甲');
+  const claim = parseClaimRecord(usable);
+  const row = claim.bundle.current.rows.find(r => r.id === 'down');
+  row.values.ready = row.answer = true;
+  row.label = '柜机恢复';
+  const next = change(prior, {type: 'reconsider', text: serializeClaim(claim)});
+  assert.deepEqual(review(next).consent.active, []);
+  assert.throws(() => execute(next), /席位/);
+  assert.deepEqual(review(execute(endorse(next, '乙'))).list.checkRows, ['pickup', 'down']);
+});
+
+test('第三人推翻第二人的修订，保留历次初判，拒收断开的交接与不一致的清单', () => {
+  const first = change(begin(receive(initial).text, '接受', '通知取件', 1), {type: 'hint'});
+  const one = receive(handoff([first]));
+  const second = begin(one.text, '怀疑', '核实是否已到站', 1);
+  assert.deepEqual(review(second).current.report.counterexamples, ['early', 'down']);
+  const revised = change(second, {type: 'reconsider', text: arrived});
+  const two = receive(handoff([...one.history, endorse(revised, '乙')]));
+  const third = begin(two.text, '还不确定', '询问柜机状态', 1);
+  assert.equal(third.versions[0].hinted, false);
+  assert.deepEqual(review(third).consent.active, []);
+  assert.deepEqual(review(third).current.report.counterexamples, ['down']);
+  const corrected = change(third, {type: 'reconsider', text: usable});
+  const done = execute(endorse(corrected, '丙'));
+  const saved = handoff([...two.history, done]);
+  const reopened = receive(saved);
+  assert.equal(reopened.text, usable);
+  assert.deepEqual(reopened.history.map(r => r.first), [first.first, second.first, third.first]);
+  assert.throws(() => handoff([first, done]), /上一轮/);
+  const wire = JSON.parse(saved);
+  wire.list.checkRows.push('down');
+  assert.throws(() => receive(JSON.stringify(wire)), /清单/);
+});
