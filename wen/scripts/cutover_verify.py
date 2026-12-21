@@ -1321,6 +1321,8 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
 
     rows_parsed, violations, table_errors = _parse_loop_table_consistency(loop_text)
     errors.extend(table_errors)
+    propagation_errors = _check_loop_erratum_propagation(root, loop_text)
+    errors.extend(propagation_errors)
 
     return {
         "ok": len(errors) == 0,
@@ -1331,13 +1333,109 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
         "rows_parsed": rows_parsed,
         "consistency_violations_count": len(violations),
         "consistency_violations": violations[:20],
+        "propagation_errors": propagation_errors[:20],
         "errors": errors,
     }
 
 
+LOOP_QUALIFICATION_RE: re.Pattern[str] = re.compile(
+    r"\b(?:quarantined|defeated|contested|partial|open|erratum|falsified)\b",
+    re.IGNORECASE,
+)
+LOOP_DEFEATED_REPORT_RE: re.Pattern[str] = re.compile(
+    r"(?:verdict|headline|scoreboard|overall|status|kill rule)[^\n]{0,120}\bDEFEATED\b",
+    re.IGNORECASE,
+)
+LOOP_MD_LINK_RE: re.Pattern[str] = re.compile(r"\[[^\]]*\]\(([^)#?]+)(?:[?#][^)]*)?\)")
+
+
+def _load_quarantined_lean_paths(root: Path) -> set[str]:
+    layers_path = root / "formal" / "layers.toml"
+    if not layers_path.is_file():
+        return set()
+    try:
+        with layers_path.open("rb") as f:
+            data = tomllib.load(f)
+    except (OSError, ValueError):
+        return set()
+    mods = data.get("policy", {}).get("quarantined_modules", [])
+    if not isinstance(mods, list):
+        return set()
+    return {
+        "formal/" + str(m).replace(".", "/") + ".lean"
+        for m in mods
+        if isinstance(m, str) and m.strip()
+    }
+
+
+def _check_loop_erratum_propagation(root: Path, loop_text: str) -> list[str]:
+    """Ensure every docs/LOOP.md row linking to a quarantined module, ERRATUM.md,
+    or DEFEATED RESULTS report carries an explicit honest qualification."""
+    errors: list[str] = []
+    quarantined_paths = _load_quarantined_lean_paths(root)
+    loop_dir = (root / "docs").resolve()
+    in_active = False
+    in_fence = False
+    seen_header = False
+
+    for lineno, raw_line in enumerate(loop_text.splitlines(), 1):
+        stripped = raw_line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if stripped.startswith("## "):
+            in_active = bool(re.match(r"^##\s+Active Alignment Loop\b", stripped))
+            seen_header = False
+            continue
+        if not in_active or "|" not in stripped:
+            continue
+        body = stripped.strip("|")
+        cells = [c.strip() for c in body.split("|")]
+        if len(cells) != EXPECTED_LOOP_COLUMNS:
+            continue
+        if not seen_header:
+            seen_header = True
+            continue
+        if all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells):
+            continue
+        m_row = re.match(r"^(l\d+)(?:\s*\([^()]+\))?$", _norm_md_cell(cells[0]))
+        if not m_row:
+            continue
+        row_id = m_row.group(1).upper()
+
+        triggers: list[str] = []
+        for target in LOOP_MD_LINK_RE.findall(raw_line):
+            resolved = (loop_dir / target).resolve()
+            try:
+                rel = resolved.relative_to(root).as_posix()
+            except ValueError:
+                continue
+            if not resolved.is_file():
+                continue
+            if rel in quarantined_paths:
+                triggers.append(f"quarantined:{rel}")
+            elif resolved.name.lower().startswith("erratum") and resolved.suffix.lower() == ".md":
+                triggers.append(f"erratum:{rel}")
+            elif resolved.name.startswith("RESULTS") and resolved.suffix.lower() == ".md":
+                txt = resolved.read_text(encoding="utf-8", errors="replace")
+                if LOOP_DEFEATED_REPORT_RE.search(txt):
+                    triggers.append(f"defeated:{rel}")
+
+        if triggers:
+            visible = re.sub(r"\]\([^)]+\)", "]", raw_line)
+            if not LOOP_QUALIFICATION_RE.search(visible):
+                errors.append(
+                    f"docs/LOOP.md line {lineno} ({row_id}): links to {triggers} "
+                    "without an explicit qualification (quarantined/DEFEATED/contested/partial/open/erratum/falsified)"
+                )
+    return errors
+
+
 VALID_RED_CARD_STATUSES: frozenset[str] = frozenset({"standing", "narrowed", "resolved"})
 EXPECTED_RED_CARD_IDS: frozenset[str] = frozenset(f"DE-{i:02d}" for i in range(1, 34))
-RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
 
 
 def validate_keys_toml(
@@ -1425,9 +1523,10 @@ def validate_keys_toml(
 
 
 def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]:
-    """Validate that every DE-01..DE-33 red card carries a valid status and non-empty status_as_of."""
+    """Validate contiguous monotonic DE-01..DE-N (N >= 33) red cards with valid status & status_as_of."""
     errs: list[str] = []
     seen_red_cards: set[str] = set()
+    ordered_nums: list[int] = []
     for idx, it in enumerate(items):
         if not isinstance(it, dict):
             errs.append(f"{source_label} items[{idx}] is not a JSON object")
@@ -1435,7 +1534,11 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
         it_id = str(it.get("id") or "").strip()
         st = it.get("status")
         if RED_CARD_ID_PATTERN.fullmatch(it_id):
+            num = int(it_id.split("-", 1)[1])
+            if it_id in seen_red_cards:
+                errs.append(f"{source_label} duplicate red card id {it_id}")
             seen_red_cards.add(it_id)
+            ordered_nums.append(num)
             if not isinstance(st, str) or st not in VALID_RED_CARD_STATUSES:
                 errs.append(
                     f"{source_label} red card {it_id} invalid/missing status {st!r} "
@@ -1456,6 +1559,13 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
         errs.append(
             f"{source_label} missing required numbered red card(s): {missing_rc[:10]}"
         )
+    if ordered_nums:
+        expected_nums = list(range(1, len(seen_red_cards) + 1))
+        if ordered_nums != expected_nums:
+            errs.append(
+                f"{source_label} red card IDs must be contiguous monotonic DE-01..DE-{len(seen_red_cards):02d} "
+                f"(got {len(ordered_nums)} entries, first={ordered_nums[0]}, last={ordered_nums[-1]})"
+            )
     return errs
 
 
@@ -1930,8 +2040,9 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/atlas.json: {exc}")
 
-    # 6b. Verify history/archaeology/data/dead_ends.json carries valid status & status_as_of on all DE-01..DE-33
+    # 6b. Verify dead_ends.json and dead-ends-and-retractions.zh.md share contiguous monotonic DE-01..DE-N (N >= 33)
     dead_ends_path = hist_dir / "archaeology" / "data" / "dead_ends.json"
+    dead_ends_md_path = hist_dir / "archaeology" / "ledgers" / "dead-ends-and-retractions.zh.md"
     if not dead_ends_path.is_file() or dead_ends_path.is_symlink():
         errors.append("missing or symlinked history/archaeology/data/dead_ends.json")
     else:
@@ -1941,6 +2052,24 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                 errors.append("history/archaeology/data/dead_ends.json must be a JSON object with 'items' list")
             else:
                 errors.extend(validate_red_card_statuses(dedata["items"], "dead_ends.json"))
+                json_ids = [
+                    str(it.get("id") or "").strip()
+                    for it in dedata["items"]
+                    if isinstance(it, dict) and RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
+                ]
+                if not dead_ends_md_path.is_file() or dead_ends_md_path.is_symlink():
+                    errors.append("missing or symlinked history/archaeology/ledgers/dead-ends-and-retractions.zh.md")
+                else:
+                    md_ids = re.findall(
+                        r"^\|\s*\*\*(DE-\d{2,})\*\*\s*\|",
+                        dead_ends_md_path.read_text(encoding="utf-8"),
+                        re.MULTILINE,
+                    )
+                    if md_ids != json_ids:
+                        errors.append(
+                            f"dead-ends-and-retractions.zh.md IDs ({len(md_ids)}) drift from "
+                            f"dead_ends.json ({len(json_ids)})"
+                        )
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/dead_ends.json: {exc}")
 

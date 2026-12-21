@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import tomllib
 from collections import defaultdict
@@ -25,6 +26,116 @@ INDEX_REL = "formal/INDEX.md"
 LAYERS_REL = "formal/layers.toml"
 BRIDGES_LEDGER_REL = "wen/spec/bridges_ledger.json"
 NANODA_RECEIPTS_REL = "empirical/mirror/nanoda-receipts-v1/mir_rri2_head_receipts.json"
+COUNT_MARKER_FILES = ("README.md", "docs/README.md", "docs/LOOP.md")
+STATUS_HEADER_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(RETRACTED|NARROWED)\b")
+COUNT_MARKER_RE = re.compile(r"(<!-- auto:([a-z_]+) -->)([^<]*)(<!-- /auto:\2 -->)")
+
+
+def scan_status_header(raw_text: str) -> str | None:
+    """Return 'retracted' or 'narrowed' if the first 30 lines carry a STATUS header."""
+    head = "\n".join(raw_text.splitlines()[:30])
+    match = STATUS_HEADER_RE.search(head)
+    return match.group(1).lower() if match else None
+
+
+def compute_doc_counts(repo_root: Path) -> dict[str, int]:
+    """Compute deterministic repository counts used by front-door auto-sync markers."""
+    papers_dir = repo_root / "docs" / "papers"
+    primary_papers = (
+        sum(1 for p in papers_dir.iterdir() if p.is_dir()) if papers_dir.is_dir() else 0
+    )
+
+    dao_dir = repo_root / "formal" / "Dao"
+    subns: set[tuple[str, str]] = set()
+    if dao_dir.is_dir():
+        for dirpath, dirnames, filenames in os.walk(dao_dir):
+            dirnames[:] = sorted(d for d in dirnames if d != ".lake")
+            for fname in sorted(filenames):
+                if not fname.endswith(".lean"):
+                    continue
+                rel = (Path(dirpath) / fname).relative_to(dao_dir).with_suffix("")
+                parts = rel.parts
+                if parts[0] in ("Test", "Tools"):
+                    continue
+                if len(parts) >= 3:
+                    subns.add((parts[0], parts[1]))
+
+    bridges_file = repo_root / BRIDGES_LEDGER_REL
+    zero_axiom_bridges = 0
+    stable_bridges = 0
+    if bridges_file.is_file():
+        bdata = json.loads(bridges_file.read_text(encoding="utf-8"))
+        bridges = bdata.get("bridges", [])
+        if isinstance(bridges, list):
+            for entry in bridges:
+                if not isinstance(entry, dict):
+                    continue
+                axs = entry.get("axioms", [])
+                if isinstance(axs, list) and all(
+                    isinstance(a, dict) and not a.get("axioms") for a in axs
+                ):
+                    zero_axiom_bridges += 1
+        stable_list = bdata.get("stable_list", [])
+        if isinstance(stable_list, list):
+            stable_bridges = len(stable_list)
+
+    return {
+        "primary_papers": primary_papers,
+        "sub_namespaces": len(subns),
+        "zero_axiom_bridges": zero_axiom_bridges,
+        "stable_bridges": stable_bridges,
+    }
+
+
+def _apply_count_markers(text: str, counts: dict[str, int]) -> tuple[str, list[str]]:
+    unknown: list[str] = []
+
+    def repl(match: re.Match[str]) -> str:
+        open_tag, key, _old_val, close_tag = match.groups()
+        if key not in counts:
+            unknown.append(key)
+            return match.group(0)
+        return f"{open_tag}{counts[key]}{close_tag}"
+
+    return COUNT_MARKER_RE.sub(repl, text), unknown
+
+
+def sync_count_markers(repo_root: Path) -> list[str]:
+    counts = compute_doc_counts(repo_root)
+    updated: list[str] = []
+    for rel in COUNT_MARKER_FILES:
+        path = repo_root / rel
+        if not path.is_file():
+            continue
+        old_text = path.read_text(encoding="utf-8")
+        new_text, unknown = _apply_count_markers(old_text, counts)
+        if unknown:
+            raise ValueError(f"{rel}: unknown auto-count marker(s): {sorted(set(unknown))}")
+        if new_text != old_text:
+            path.write_text(new_text, encoding="utf-8")
+            updated.append(rel)
+    return updated
+
+
+def check_count_markers(repo_root: Path) -> list[str]:
+    counts = compute_doc_counts(repo_root)
+    errors: list[str] = []
+    for rel in COUNT_MARKER_FILES:
+        path = repo_root / rel
+        if not path.is_file():
+            continue
+        old_text = path.read_text(encoding="utf-8")
+        new_text, unknown = _apply_count_markers(old_text, counts)
+        if unknown:
+            errors.append(
+                f"{rel}:1: unknown auto-count marker(s): {sorted(set(unknown))}"
+            )
+            continue
+        if new_text != old_text:
+            errors.append(
+                f"{rel}:1: stale auto-count marker(s) (run sync_formal_docs.py --write)"
+            )
+    return errors
 
 
 def _match_prefix(mod_name: str, prefixes: list[str]) -> str | None:
@@ -165,9 +276,12 @@ def generate_index(repo_root: Path) -> str:
         else:
             contract_str = "—"
 
+        status_tag = scan_status_header(path.read_text(encoding="utf-8", errors="replace"))
         tags: list[str] = []
         if mod_name in quarantined:
             tags.append("`quarantined`")
+        if status_tag is not None:
+            tags.append(f"`{status_tag}`")
         if rel_repo in pilot_paths:
             tags.append("`pilot-v2 frozen`")
         if rel_repo in bridge_paths:
@@ -185,6 +299,7 @@ def generate_index(repo_root: Path) -> str:
             "life_tier": life_tier,
             "tags": tags_str,
             "quarantined": mod_name in quarantined,
+            "status_tag": status_tag,
         })
 
     records.sort(key=lambda r: r["sort_key"])  # type: ignore[arg-type,return-value]
@@ -195,6 +310,11 @@ def generate_index(repo_root: Path) -> str:
     n_legacy = sum(1 for r in records if r["ax_tier"] == "0-ax legacy `.injEq`")
     n_mathlib = sum(1 for r in records if r["ax_tier"] == "Mathlib 3-ax")
     n_quar = sum(1 for r in records if r["quarantined"])
+    n_spine = sum(1 for r in records if r["life_tier"] == "spine")
+    n_ext = sum(1 for r in records if r["life_tier"] == "extension")
+    n_tooling = sum(1 for r in records if r["life_tier"] == "tooling")
+    n_retracted = sum(1 for r in records if r["status_tag"] == "retracted")
+    n_narrowed = sum(1 for r in records if r["status_tag"] == "narrowed")
     n_pilot = sum(1 for r in records if "`pilot-v2 frozen`" in str(r["tags"]))
     n_bridge = sum(1 for r in records if "`bridge-pinned`" in str(r["tags"]))
 
@@ -211,6 +331,8 @@ def generate_index(repo_root: Path) -> str:
         "",
         f"- Total `.lean` files under `formal/Dao/`: `{total_files}`",
         f"- Axiom tiers: `{n_strict}` strict `#[]`, `{n_legacy}` legacy `.injEq` exempt, `{n_mathlib}` Mathlib 3-ax, `{n_quar}` quarantined strict `#[]`",
+        f"- Lifecycle tiers: `{n_spine}` `spine`, `{n_ext}` `extension`, `{n_quar}` `quarantined`, `{n_tooling}` `tooling`",
+        f"- Status headers (`STATUS YYYY-MM-DD`): `{n_retracted}` `retracted`, `{n_narrowed}` `narrowed`",
         f"- External pins: `{n_pilot}` `pilot-v2 frozen`, `{n_bridge}` `bridge-pinned`",
         f"- Declaration-level contracts (`[[declaration_contracts]]`): `{len(contracts)}`",
         "",
@@ -272,6 +394,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.write:
         out_path.write_text(expected, encoding="utf-8")
         print(f"wrote {INDEX_REL} ({len(expected.splitlines())} lines)")
+        updated_docs = sync_count_markers(repo_root)
+        if updated_docs:
+            print(f"synced count markers in {', '.join(updated_docs)}")
         return 0
 
     if not out_path.is_file():
@@ -280,6 +405,11 @@ def main(argv: list[str] | None = None) -> int:
     actual = out_path.read_text(encoding="utf-8")
     if actual != expected:
         print(f"{INDEX_REL}:1: stale auto-generated index (run sync_formal_docs.py --write)", file=sys.stderr)
+        return 1
+    marker_errors = check_count_markers(repo_root)
+    if marker_errors:
+        for err in marker_errors:
+            print(err, file=sys.stderr)
         return 1
     return 0
 
