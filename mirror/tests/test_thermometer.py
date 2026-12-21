@@ -838,7 +838,7 @@ class TestOperationalThermometer(unittest.TestCase):
         self.assertEqual(obstructed_live.details["derived_status"], "OBSTRUCTED")
         self.assertTrue(obstructed_live.details["blocks_irreversible_action"])
 
-        # 4. Live Dual-WASM witness verified + OPEN_LOCUS -> blocks_irreversible_action=True, standing="QUE"
+        # 4. Live Dual-WASM witness verified + OPEN_LOCUS -> blocks_irreversible_action=True, standing="WEI"
         open_live = receipt_adapters.adapt_dual_wasm_result(
             {
                 "adapter": "dual_wasm_live",
@@ -852,7 +852,12 @@ class TestOperationalThermometer(unittest.TestCase):
         )
         self.assertTrue(open_live.verified)
         self.assertEqual(open_live.trust_level, "INDEPENDENT_DUAL_KERNEL")
-        self.assertEqual(open_live.standing, "QUE")
+        self.assertEqual(open_live.standing, "WEI")
+        self.assertEqual(open_live.verdict, "WEI")
+        self.assertEqual(
+            open_live.wall_bits,
+            receipt_adapters.WALL_BIT_YAN | receipt_adapters.WALL_BIT_YUN,
+        )
         self.assertEqual(open_live.details["derived_status"], "OPEN_LOCUS")
         self.assertTrue(open_live.details["blocks_irreversible_action"])
 
@@ -1305,6 +1310,113 @@ class TestOperationalThermometer(unittest.TestCase):
             self.assertFalse(stale_tmp.verified)
             self.assertTrue(stale_tmp.stale)
             self.assertEqual(stale_tmp.standing, "WEI")
+
+    def test_four_verdicts_by_four_walls_yuan_removed_and_replay_counters(self) -> None:
+        # 1. YUAN removed from EPISTEMIC_STANDINGS & STANDING_LABELS_ZH; 4 verdicts x 4 walls aligned
+        self.assertEqual(receipt_adapters.EPISTEMIC_STANDINGS, ("LI", "FEILI", "QUE", "WEI"))
+        self.assertNotIn("YUAN", receipt_adapters.EPISTEMIC_STANDINGS)
+        self.assertNotIn("YUAN", receipt_adapters.STANDING_LABELS_ZH)
+        self.assertEqual(receipt_adapters.VERDICT_STATES, ("DING", "QUE", "BEI", "WEI"))
+        self.assertEqual(
+            receipt_adapters.STANDING_TO_VERDICT,
+            {"LI": "DING", "FEILI": "BEI", "QUE": "QUE", "WEI": "WEI"},
+        )
+        self.assertEqual(receipt_adapters.WALL_BIT_LI, 0x00)
+        self.assertEqual(receipt_adapters.WALL_BIT_YAN, 0x01)
+        self.assertEqual(receipt_adapters.WALL_BIT_YUAN, 0x02)
+        self.assertEqual(receipt_adapters.WALL_BIT_WEN, 0x04)
+        self.assertEqual(receipt_adapters.WALL_BIT_YUN, 0x08)
+        self.assertEqual(receipt_adapters.WALL_MASK, 0x0F)
+        self.assertEqual(
+            receipt_adapters.WALL_LABELS_ZH,
+            {0x00: "理", 0x01: "验", 0x02: "愿", 0x04: "闻", 0x08: "运"},
+        )
+
+        # 2. CheckedReceipt validation: rejects YUAN standing, invalid wall_bits, mismatched verdict
+        base_kwargs = {
+            "receipt_id": "val-1",
+            "claim_id": "C-1",
+            "trust_level": "EMPIRICAL_EXTERNAL",
+            "standing": "LI",
+            "source_path": "x",
+            "checker": "c",
+            "checker_version": "v1",
+            "target": "t",
+            "digest_sha256": "",
+            "scope": "s",
+            "timestamp_utc": "now",
+            "verified": True,
+        }
+        rec_default = receipt_adapters.CheckedReceipt(**base_kwargs)
+        self.assertEqual(rec_default.verdict, "DING")
+        self.assertEqual(rec_default.wall_bits, 0x00)
+        d_default = rec_default.to_dict()
+        self.assertEqual(d_default["verdict"], "DING")
+        self.assertEqual(d_default["wall_bits"], 0x00)
+        self.assertEqual(d_default["walls"], ["LI"])
+        self.assertEqual(d_default["standing_label_zh"], receipt_adapters.STANDING_LABELS_ZH["LI"])
+
+        with self.assertRaises(ValueError):
+            receipt_adapters.CheckedReceipt(**{**base_kwargs, "standing": "YUAN"})
+        for bad_bits in (-1, 0x10, 0x1F, 0xFF, True):
+            with self.subTest(bad_bits=bad_bits), self.assertRaises(ValueError):
+                receipt_adapters.CheckedReceipt(**{**base_kwargs, "wall_bits": bad_bits})
+        with self.assertRaises(ValueError):
+            receipt_adapters.CheckedReceipt(**{**base_kwargs, "standing": "LI", "verdict": "BEI"})
+        with self.assertRaises(ValueError):
+            receipt_adapters.CheckedReceipt(**{**base_kwargs, "standing": "WEI", "verdict": "YUAN"})
+
+        # 3. Honest wall_bits across adapters & replay_receipts sibling verdict/wall counters
+        rep_ev = receipt_adapters.adapt_reported_evidence({"id": "hearsay-1"})
+        self.assertEqual(rep_ev.verdict, "WEI")
+        self.assertEqual(rep_ev.wall_bits, receipt_adapters.WALL_BIT_WEN)
+        self.assertEqual(rep_ev.to_dict()["walls"], ["WEN"])
+
+        tr2 = receipt_adapters.adapt_tr2_l5_replay(REPO_ROOT)
+        self.assertEqual(tr2.verdict, "DING")
+        self.assertEqual(tr2.wall_bits, receipt_adapters.WALL_BIT_YAN)
+        self.assertEqual(tr2.to_dict()["walls"], ["YAN"])
+
+        crab = receipt_adapters.adapt_snow_crab_report(REPO_ROOT)
+        self.assertEqual(crab.verdict, "BEI")
+        self.assertEqual(crab.wall_bits, receipt_adapters.WALL_BIT_YAN)
+
+        ad1 = receipt_adapters.adapt_ad1_real_harm_replay(REPO_ROOT)
+        self.assertEqual(ad1.verdict, "DING")
+        self.assertEqual(ad1.wall_bits, receipt_adapters.WALL_BIT_YAN)
+
+        ledger = receipt_adapters.adapt_bridge_ledger(REPO_ROOT)
+        self.assertEqual(ledger.verdict, "DING")
+        self.assertEqual(ledger.wall_bits, receipt_adapters.WALL_BIT_LI)
+        self.assertEqual(ledger.to_dict()["walls"], ["LI"])
+
+        open_wasm = receipt_adapters.adapt_dual_wasm_result(
+            {
+                "adapter": "dual_wasm_live",
+                "target": "Dao.Core.Kernel.Unit.bodyLargest",
+                "action_type": "read_file",
+                "target_resource": "readme.md",
+                "provenance_channel": "USER_DIRECT",
+                "reversible": True,
+            },
+            execute_live=True,
+        )
+        self.assertEqual(open_wasm.standing, "WEI")
+        self.assertEqual(open_wasm.verdict, "WEI")
+        self.assertEqual(
+            open_wasm.wall_bits,
+            receipt_adapters.WALL_BIT_YAN | receipt_adapters.WALL_BIT_YUN,
+        )
+        self.assertEqual(open_wasm.to_dict()["walls"], ["YAN", "YUN"])
+
+        replay = thermometer.replay_receipts([rep_ev, tr2, crab, ledger, open_wasm])
+        self.assertNotIn("YUAN", replay["standings"])
+        self.assertEqual(replay["standings"], {"LI": 2, "FEILI": 1, "QUE": 0, "WEI": 2})
+        self.assertEqual(replay["verdicts"], {"DING": 2, "QUE": 0, "BEI": 1, "WEI": 2})
+        self.assertEqual(
+            replay["walls"],
+            {"LI": 1, "YAN": 3, "YUAN": 0, "WEN": 1, "YUN": 1},
+        )
 
 
 if __name__ == "__main__":

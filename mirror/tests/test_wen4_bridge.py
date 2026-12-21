@@ -976,7 +976,16 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             self.assertIn("stage1_compiler_override_forbidden", str(assets_sym[3]))
 
             # 4. Non-stage1 explicit override pointing to a valid daoli_verdict_wasm build succeeds.
-            verdict_src = _REPO_ROOT / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_verdict_wasm.wasm"
+            verdict_cands = [
+                cand
+                for r in _common_repo_roots()
+                for cand in (
+                    r / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_verdict_wasm.wasm",
+                    r / "wen" / "web" / "dist" / "daoli_verdict_wasm.wasm",
+                )
+            ]
+            verdict_src = next((p for p in verdict_cands if p.is_file()), None)
+            self.assertIsNotNone(verdict_src, "daoli_verdict_wasm.wasm missing in target and web/dist")
             trusted_copy = tmp / "trusted_verdict.wasm"
             shutil.copy2(verdict_src, trusted_copy)
             res_trusted = verify_mirror_witness_integrity(honest, verdict_wasm_path=trusted_copy)
@@ -1131,6 +1140,41 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             res = invoke_verdict_wasm_op(4, {"fn_id": fn_id, "args": args})
             self.assertTrue(res["ok"], (fn_id, args, res))
             self.assertEqual(res["result"], expected, (fn_id, args, res))
+
+    def test_dual_wasm_adapter_wall_bits_and_open_locus_maps_to_wei_not_que(self) -> None:
+        from mirror import receipt_adapters  # noqa: PLC0415
+
+        open_rcpt = receipt_adapters.adapt_dual_wasm_result(
+            {
+                "action_type": "read_file",
+                "target_resource": "readme.md",
+                "provenance_channel": "USER_DIRECT",
+                "reversible": True,
+            },
+            execute_live=True,
+        )
+        self.assertTrue(open_rcpt.verified)
+        self.assertEqual(open_rcpt.details["derived_status"], "OPEN_LOCUS")
+        self.assertEqual(open_rcpt.standing, "WEI")
+        self.assertEqual(open_rcpt.verdict, "WEI")
+        self.assertEqual(
+            open_rcpt.wall_bits,
+            receipt_adapters.WALL_BIT_YAN | receipt_adapters.WALL_BIT_YUN,
+        )
+        self.assertEqual(open_rcpt.to_dict()["walls"], ["YAN", "YUN"])
+        self.assertTrue(open_rcpt.details["blocks_irreversible_action"])
+
+        grounded_rcpt = receipt_adapters.adapt_dual_wasm_result(
+            {"draft_response": "Keep clean provenance records."},
+            execute_live=True,
+        )
+        self.assertTrue(grounded_rcpt.verified)
+        self.assertEqual(grounded_rcpt.standing, "LI")
+        self.assertEqual(grounded_rcpt.verdict, "DING")
+        self.assertEqual(
+            grounded_rcpt.wall_bits,
+            receipt_adapters.WALL_BIT_YAN | receipt_adapters.WALL_BIT_YUN,
+        )
 
 
 if __name__ == "__main__":

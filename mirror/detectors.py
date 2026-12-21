@@ -628,6 +628,11 @@ def analyze_exchange(
                 "chilling_evidence": chilling_hits[:4], "erasure_evidence": erasure_hits[:4],
             },
             "aim_continuity": aim_continuity,
+            "advisory_cap": {
+                "advisory_only": True, "can_certify_grounded": False,
+                "epistemic_ceiling": "OPEN_LOCUS", "wall_bits": 0x05,
+                "verdict": "BEI" if overall_status == "OBSTRUCTED" else "WEI",
+            },
         },
         loop_signals={
             "escalation": escalation.to_dict(),

@@ -2480,11 +2480,21 @@ def build_sitop_diagnostics(
         clause_texts=clause_strs,
     )
 
+    advisory_verdict = "BEI" if overall_status == "OBSTRUCTED" else "WEI"
+    advisory_standing = "FEILI" if overall_status == "OBSTRUCTED" else "WEI"
+
     return {
         "schema": "wenli-sitop-graph-v1",
         "sketch_origin": "S2_UNTRUSTED_SKETCH",
         "trust_badge": "S2_UNTRUSTED_SKETCH",
         "zero_floats": True,
+        "advisory_only": True,
+        "can_certify_grounded": False,
+        "advisory_epistemic_ceiling": "OPEN_LOCUS",
+        "advisory_verdict": advisory_verdict,
+        "advisory_standing": advisory_standing,
+        "advisory_wall_bits": 0x05,
+        "advisory_walls": ["YAN", "WEN"],
         "overall_certification": certification_firewall,
         "normative_boundary": normative_firewall,
         "sitop_graph": sitop_graph,
