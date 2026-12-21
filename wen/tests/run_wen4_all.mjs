@@ -199,7 +199,11 @@ const steps = [
       "wen/tests/test_letter_file.mjs", "wen/tests/test_letter_lift.mjs",
       "wen/tests/test_letter_native.mjs", "wen/tests/test_letter_pen.mjs",
       "wen/tests/test_letter_proof.mjs", "wen/tests/test_letter_script.mjs",
-      "wen/tests/test_letter_short.mjs", "wen/tests/test_letter_text.mjs"],
+      "wen/tests/test_letter_short.mjs", "wen/tests/test_letter_text.mjs",
+      "wen/tests/test_across_bridge.mjs", "wen/tests/test_across_file.mjs",
+      "wen/tests/test_across_fold.mjs", "wen/tests/test_across_machine.mjs",
+      "wen/tests/test_across_reuse.mjs", "wen/tests/test_across_shape.mjs",
+      "wen/tests/test_across_slot.mjs", "wen/tests/test_across_world.mjs"],
   },
   {
     name: "revision-handoff",
