@@ -17,11 +17,11 @@
 
 **想先试两块门牌？** 打开 `http://127.0.0.1:8787/reading.html`。[动手补一行](../../docs/design/REASON-IN-USE.zh.md#try)，把两版记录带到下一位读者手里。
 
-**让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判，再看取件反例、一次真实引文移位或两席旧票。试试乙撤回后重送旧票，再让甲丙独立同意。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
+**让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判。选「先自己查」，逐行展开材料，写下判断再看反例。或直接看取件、一次真实引文移位或两席旧票的结果。试试乙撤回后重送旧票，再让甲丙独立同意。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
 
 **用之前再查一次。** 在[使用前复核](http://127.0.0.1:8787/use.html)看两处真实引文，试着只停下移位的一处。再看[删去的反例](http://127.0.0.1:8787/use.html?example=deleted)，取回五行原稿。也可以选本机清单和新材料，见[复算方法和适用范围](../../docs/design/CONCERN-AND-REVISION.zh.md#at-use)。
 
-**回到《原问审计》。** [独 ⊭ 当年指向哪里？](http://127.0.0.1:8787/citations.html) 选择一处，展开旧行号在新版中的内容，勾选后可下载 Markdown 摘录。再试[票数够就能撤销吗？](http://127.0.0.1:8787/revision.html?example=brake) 先留下初判，再看 Lean 算出的四行。见[历史原件、勘误与复算](../../docs/design/CONCERN-AND-REVISION.zh.md#named-citations)。
+**回到《原问审计》。** [独 ⊭ 当年指向哪里？](http://127.0.0.1:8787/citations.html) 选择一处，展开旧行号在新版中的内容，勾选后可下载 Markdown 摘录。再试[票数够就能撤销吗？](http://127.0.0.1:8787/revision.html?example=brake) 分别只展开第 4 行或第 3 行，[看看哪些读数足以推翻原句](../../docs/design/CONCERN-AND-REVISION.zh.md#before-verdict)。见[历史原件、勘误与复算](../../docs/design/CONCERN-AND-REVISION.zh.md#named-citations)。
 
 **试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
 
