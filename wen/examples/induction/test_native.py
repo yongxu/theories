@@ -6,12 +6,14 @@ import unittest
 
 if __package__:
     from .discover import fit, mirror_reply
-    from .learn import Inquiry
+    from .learn import Conflict, Inquiry
+    from .discover import tickets
     from .native import emit, emit_choices
     from .test_learn import snapshot
 else:
     from discover import fit, mirror_reply
-    from learn import Inquiry
+    from learn import Conflict, Inquiry
+    from discover import tickets
     from native import emit, emit_choices
     from test_learn import snapshot
 
@@ -78,6 +80,15 @@ class Kernel(unittest.TestCase):
         self.check(source + USE, "可用")
         swapped = source.replace("(R b1) (R b2)", "(R b2) (R b1)")
         self.check(swapped + USE, "可用", reject="use")
+
+    def test_ticket_repair(self):
+        trial = fit(Inquiry(3), tickets)
+        with self.assertRaises(Conflict):
+            trial.hear((7,), tickets((7,)))
+        source = emit_choices(3, fit(trial.reopen(), tickets).word())
+        for a, b in [(0, 1), (1, 2), (0, 2)]:
+            self.assertIn(f"(非 ((@ 同 1) A x{a} x{b}))", source)
+        self.check(source, "联用")
 
     def test_transfer_between_tables(self):
         prior = fit(Inquiry(2), mirror_reply(snapshot("rehearsal", "before"))).word()

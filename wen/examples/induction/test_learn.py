@@ -8,10 +8,12 @@ import unittest
 
 if __package__:
     from .discover import ROOT, columns, fit, mirror_reply, offer
-    from .learn import Conflict, Inquiry, applies, normalized, orient, space, transpose
+    from .learn import Conflict, Inquiry, Matching, applies, normalized, orient, space, transpose
+    from .discover import tickets
 else:
     from discover import ROOT, columns, fit, mirror_reply, offer
-    from learn import Conflict, Inquiry, applies, normalized, orient, space, transpose
+    from learn import Conflict, Inquiry, Matching, applies, normalized, orient, space, transpose
+    from discover import tickets
 
 
 def snapshot(name="rehearsal", phase="current"):
@@ -117,14 +119,36 @@ class Discovery(unittest.TestCase):
         def enough(m):
             return any(all((x >> j) & 1 for j, x in enumerate(alloc))
                        for alloc in itertools.permutations(m, 3))
-        study = fit(Inquiry(3), enough)
+        study = fit(Inquiry(3), tickets)
         self.assertEqual(study.word(), ((3, 5, 6),))
         self.assertEqual(study.predict((7,)), study.predict(unanimous))
         self.assertFalse(enough((7,)))
         self.assertTrue(enough(unanimous))
         with self.assertRaises(Conflict):
             for q in study.copy_probe():
-                study.hear(q, enough(q))
+                study.hear(q, tickets(q))
+        with self.assertRaises(Conflict):
+            study.word()
+        revised = study.reopen()
+        self.assertEqual(study.log, revised.log)
+        self.assertEqual(len(revised.log), 8)
+        fit(revised, tickets)
+        self.assertEqual(len(revised.log), len(dict(revised.log)))
+        self.assertEqual(revised.word(), Matching(3, ((1, 2, 4),)))
+        for width in range(1, 4):
+            for m in itertools.product(range(8), repeat=width):
+                self.assertEqual(tickets(m), enough(m))
+                self.assertEqual(applies(revised.word(), m), enough(m))
+                self.assertEqual(revised.predict(m), enough(m))
+        with self.assertRaises(ValueError):
+            applies(revised.word(), (7,) * 4)
+        # A stronger table was rejected. Neither order can explain this.
+        fails = Inquiry(3)
+        fails.hear((1,), True)
+        with self.assertRaises(Conflict):
+            fails.hear((7,), False)
+        with self.assertRaises(Conflict):
+            fails.reopen()
 
     def test_rejection_and_constants(self):
         study = Inquiry(2)

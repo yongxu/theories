@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .learn import Conflict, Inquiry, Menu, Word, applies, bits, orient
+    from .learn import Conflict, Inquiry, Matching, Menu, Word, applies, bits, orient
     from .native import emit_choices
 else:
-    from learn import Conflict, Inquiry, Menu, Word, applies, bits, orient
+    from learn import Conflict, Inquiry, Matching, Menu, Word, applies, bits, orient
     from native import emit_choices
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -57,6 +57,14 @@ def mirror_reply(snapshot):
     return answer
 
 
+def tickets(menu: Menu) -> bool:
+    """Independent responder. Each of three people needs their own ticket."""
+    served = {0}
+    for col in menu:
+        served |= {used | (1 << row) for used in served for row in bits(col)}
+    return 7 in served
+
+
 def group(mask):
     return "".join("甲乙丙丁"[i] for i in bits(mask)) or "无"
 
@@ -73,6 +81,7 @@ def display(menu):
 def main():
     parser = argparse.ArgumentParser(description="只凭匿名选项的整题答复，反推哪些位置要共用见证。")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tickets", action="store_true", help="复现分票失败，重用原答复再推导")
     mode.add_argument("--ask", type=int, choices=range(1, 5), help="自己答题，给出位置数")
     mode.add_argument("--source", type=Path, default=ROOT / "wen/web/response-rehearsal.json",
                       help="已有的 dao-response-v1 完整表。使用其读数设置进行假设改表")
@@ -87,10 +96,17 @@ def main():
     def say(*text):
         print(*text, file=sys.stderr if args.native else sys.stdout)
 
-    if args.ask:
+    if args.reuse and (args.tickets or args.ask):
+        parser.error("--reuse 只与自动读表一起用。")
+    if args.tickets:
+        if args.width is not None or args.axes:
+            parser.error("--tickets 使用一到三列的完整问题。")
+        n, reply = 3, tickets
+    elif args.ask:
         n = args.ask
         say("每行列出各选项能满足的位置，用 / 隔开。问整个安排能否办到。")
-        say("请遵守这个条件，给每个旧选项一项至少一样好的替代，原来能办到的仍能办到。")
+        say("先假设每个旧选项都能换成不差的一个时，成功不会变为失败。")
+        say("这暂时容许多个旧选项换成同一个。")
 
         def reply(menu):
             say(display(menu), "  能办到吗？输入 1 或 0")
@@ -141,7 +157,8 @@ def main():
             raise SystemExit("未定，未生成定义。")
         return
 
-    if args.check_copies:
+    if args.check_copies or args.tickets:
+        say("复核前的读法", describe(trial.word()))
         questions = trial.copy_probe(args.width)
         if not questions:
             say("没有可追加的份数对照。")
@@ -151,20 +168,33 @@ def main():
             try:
                 trial.hear(table, result)
             except Conflict as exc:
-                raise SystemExit(f"{display(exc.accepted)} 可，但 {display(exc.refused)} 不可。"
-                                 "原假设失效，未生成定义。") from None
+                say(f"{display(exc.accepted)} 可，但 {display(exc.refused)} 不可。原假设失效。")
+                if n > 3 or args.width is not None or not (args.ask or args.tickets):
+                    raise SystemExit("未生成定义。") from None
+                say("保留全部答复，改为不同选项必须各有一份替代。限一至三项。")
+                try:
+                    revised = trial.reopen()
+                    fit(revised, reply)
+                except Conflict as newer:
+                    raise SystemExit(f"新假设仍冲突 {newer}，未生成定义。") from None
+                learned = revised.word()
+                say("沿用", len(trial.log), "次，追加", len(revised.log) - len(trial.log), "次。")
+                say("同一方案的各组要用不同份。")
+                say(" 或 ".join(" 且 ".join("一份供" + group(mask) for mask in plan)
+                               for plan in learned.choices) or "恒不可")
+                if args.native:
+                    print(emit_choices(n, learned), end="")
+                return
 
     word = trial.word()
     say("在保序假设下，唯一的极小表示为", describe(word))
-    if not args.ask:
+    if not args.ask and not args.tickets:
         prediction = applies(word, original)
         say("用回原表", display(original), "→", "可" if prediction else "不可")
         if prediction != reply(original):
             raise SystemExit("原表推翻了假设，未生成定义。")
     earlier = None
     if args.reuse:
-        if args.ask:
-            parser.error("--reuse 仅用于自动试问。")
         prior = load_bundle(args.reuse)["before"]
         m = len(prior["rows"])
         if m > 4 or any(r["values"][k] is None for r in prior["rows"] for k in prior["visible"]):

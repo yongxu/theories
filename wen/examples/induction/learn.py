@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import combinations_with_replacement, permutations, product
 from typing import Iterable
 
 Menu = tuple[int, ...]
@@ -14,25 +15,44 @@ Word = tuple[Menu, ...]
 
 
 def bits(mask: int):
+    if mask < 0:
+        raise ValueError("negative mask")
     while mask:
         low = mask & -mask
         yield low.bit_length() - 1
         mask ^= low
 
 
-def covers(table: Menu, need: Menu) -> bool:
-    """Each required group has some common witness. Witnesses need not differ."""
+def covers(table: Menu, need: Menu, *, distinct=False) -> bool:
+    """Require distinct option indices only when testing the revised premise."""
+    if distinct:
+        return any(all(c & g == g for c, g in zip(chosen, need))
+                   for chosen in permutations(table, len(need)))
     return all(any(col & group == group for col in table) for group in need)
 
 
-def applies(word: Word, table: Menu) -> bool:
+@dataclass(frozen=True)
+class Matching:
+    """A distinct witness for every occurrence. Never coerce this to a reusable word."""
+    n: int
+    choices: Word
+
+
+def applies(word: Word | Matching, table: Menu) -> bool:
+    if isinstance(word, Matching):
+        menu = normalized(word.n, table, distinct=True)
+        return any(covers(menu, need, distinct=True) for need in word.choices)
     return any(covers(table, need) for need in word)
 
 
-def normalized(n: int, columns: Iterable[int]) -> Menu:
+def normalized(n: int, columns: Iterable[int], *, distinct=False) -> Menu:
     columns = tuple(columns)
     if not columns or any(type(c) is not int or not 0 <= c < 1 << n for c in columns):
         raise ValueError("expected a nonempty table of complete n-bit columns")
+    if distinct:
+        if len(columns) > 3:
+            raise ValueError("revised model requires at most three options")
+        return tuple(sorted(columns))
     # At least one option is always available. An all-zero table represents
     # the empty list of requirements when used as a generator.
     kept = set(columns) - {0}
@@ -55,20 +75,26 @@ class Space:
                      if (self.below[i] & positive) == 1 << i)
 
 
-@lru_cache(maxsize=4)
-def space(n: int) -> Space:
+@lru_cache(maxsize=7, typed=True)
+def space(n: int, *, distinct=False) -> Space:
     if type(n) is not int or not 1 <= n <= 4:
         raise ValueError("exhaustive discovery supports 1 to 4 predicate inputs")
     # Enumerate the possible observations, without enumerating programs.
-    menus: list[Menu] = [()]
-    for mask in range(1, 1 << n):
-        menus += [m + (mask,) for m in menus if all(c & mask != c for c in m)]
+    if distinct:
+        if n > 3:
+            raise ValueError("revised model supports at most three positions")
+        menus = [m for k in range(1, 4)
+                 for m in combinations_with_replacement(range(1 << n), k)]
+    else:
+        menus = [()]
+        for mask in range(1, 1 << n):
+            menus += [m + (mask,) for m in menus if all(c & mask != c for c in m)]
     tables = tuple(sorted(menus, key=lambda m: (len(m), m)))
     above = [0] * len(tables)
     below = [0] * len(tables)
     for i, need in enumerate(tables):
         for j, offer in enumerate(tables):
-            if covers(offer, need):
+            if covers(offer, need, distinct=distinct):
                 above[i] |= 1 << j
                 below[j] |= 1 << i
     return Space(tables, tuple(below), tuple(above))
@@ -98,8 +124,9 @@ class Inquiry:
     A conflict invalidates this inquiry. To change an answer replay the revised
     history, rather than silently dropping the inconvenient record.
     """
-    def __init__(self, n: int):
-        self.space = space(n)
+    def __init__(self, n: int, *, distinct=False):
+        self.distinct = distinct
+        self.space = space(n, distinct=True) if distinct else space(n)
         self.n = n
         self.yes = self.no = 0
         self.log: list[tuple[Menu, bool]] = []
@@ -111,12 +138,24 @@ class Inquiry:
 
     def predict(self, menu: Menu) -> bool | None:
         self._check()
-        bit = 1 << self.space.tables.index(normalized(self.n, menu))
+        bit = 1 << self._index(menu)
         if self.yes & bit:
             return True
         if self.no & bit:
             return False
         return None
+
+    def _index(self, menu):
+        return self.space.tables.index(normalized(self.n, menu, distinct=self.distinct))
+
+    def reopen(self) -> Inquiry:
+        """Retry the recorded collision with injective substitutions, no new labels."""
+        if self.distinct or self.conflict is None:
+            raise ValueError("requires a witnessed failure of the reuse assumption")
+        revised = Inquiry(self.n, distinct=True)
+        for menu, result in self.log:
+            revised.hear(menu, result)
+        return revised
 
     def hear(self, menu: Menu, answer: bool):
         if type(answer) is not bool:
@@ -126,12 +165,13 @@ class Inquiry:
         if old is not None and answer != old:
             for other, flag in self.log:
                 good, bad = (menu, other) if answer else (other, menu)
-                if flag != answer and covers(bad, good):
+                if flag != answer and covers(bad, good, distinct=self.distinct):
+                    self.log.append((menu, answer))
                     self.conflict = Conflict(good, bad)
                     raise self.conflict
             raise RuntimeError("missing source for an implied answer")
         self.log.append((menu, answer))
-        i = self.space.tables.index(normalized(self.n, menu))
+        i = self._index(menu)
         if answer:
             self.yes |= self.space.above[i]
         else:
@@ -150,16 +190,19 @@ class Inquiry:
         one = ((1 << self.n) - 1,)
         return tuple(m for m in (one, one * copies) if not any(q == m for q, _ in self.log))
 
-    def bounds(self) -> tuple[Word, Word]:
-        self._check()
-        return (self.space.generators(self.yes),
-                self.space.generators(self.space.all ^ self.no))
+    def _read(self, positive):
+        choices = self.space.generators(positive)
+        return Matching(self.n, choices) if self.distinct else choices
 
-    def word(self) -> Word:
+    def bounds(self) -> tuple[Word | Matching, Word | Matching]:
+        self._check()
+        return self._read(self.yes), self._read(self.space.all ^ self.no)
+
+    def word(self) -> Word | Matching:
         self._check()
         if (self.yes | self.no) != self.space.all:
             raise ValueError("underdetermined: inspect bounds() and ask again")
-        return self.space.generators(self.yes)
+        return self._read(self.yes)
 
     def ask(self, width: int | None = None, *, fixed: bool = False) -> Menu | None:
         """Choose a still open question. None at a width need not mean unique."""
@@ -180,7 +223,7 @@ class Inquiry:
 
         if fixed:
             i = allowed[0]
-        elif self.n <= 3:
+        elif self.n <= 3 and not self.distinct:
             _, i = _minimax(self.n, sum(1 << i for i in allowed))
         else:
             i = max(allowed, key=score)
@@ -200,8 +243,6 @@ def orient(reply):
     were columns. True means they were rows. A shared transcript can still
     leave both readings possible.
     """
-    from itertools import product
-
     readings = {False: Inquiry(3), True: Inquiry(3)}
     log, conflicts = [], []
     while readings:

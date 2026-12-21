@@ -3,6 +3,11 @@ from __future__ import annotations
 
 from itertools import product
 
+if __package__:
+    from .learn import Matching, Word
+else:
+    from learn import Matching, Word
+
 
 def _join(terms, op="合", empty="真"):
     if not terms:
@@ -114,14 +119,31 @@ def _reuse(earlier, predicates, body):
 """
 
 
-def emit_choices(n: int, choices: tuple[tuple[int, ...], ...], *, earlier=None) -> str:
+def _separate(n, masks):
+    if not 1 <= len(masks) <= 3 or any(type(m) is not int or not 0 <= m < 1 << n for m in masks):
+        raise ValueError("invalid matching requirements")
+    facts = [f"(P{j} x{i})" for i, mask in enumerate(masks) for j in range(n) if mask & (1 << j)]
+    facts += [f"(非 ((@ 同 1) A x{i} x{j}))" for j in range(len(masks)) for i in range(j)]
+    body = _join(facts)
+    for i in reversed(range(len(masks))):
+        body = f"((@ 有 1) A (函 ([x{i} : A]) {body}))"
+    return body
+
+
+def emit_choices(n: int, choices: Word | Matching, *, earlier=None) -> str:
     """Disjoin alternative block families. No choices is false, ((),) is true."""
     if type(n) is not int or not 1 <= n <= 6:
         raise ValueError("expected 1 to 6 predicate slots")
     predicates = [f"P{i}" for i in range(n)]
     params = _signature(predicates)
-    families = [_blocks(n, masks, predicates) for masks in choices]
-    body = _body(families)
+    if isinstance(choices, Matching):
+        if earlier or choices.n != n or n > 3:
+            raise ValueError("incompatible matching interface")
+        families = []
+        body = _join([_separate(n, m) for m in choices.choices], "分命", "空")
+    else:
+        families = [_blocks(n, masks, predicates) for masks in choices]
+        body = _body(families)
     reuse = _reuse(earlier, predicates, body) if earlier else ""
     law = ""
     if len(families) == 1:
