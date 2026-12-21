@@ -333,6 +333,12 @@ const steps = [
     extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
   },
   {
+    name: "ticket-repair",
+    cmd: py,
+    args: ["-B", "-m", "unittest", "discover", "-s", "wen/examples/induction", "-p", "test_collision*.py"],
+    extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
+  },
+  {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
     // uses is reported unused, or if a check registered outside these gates lost a file.
     name: "retirement-inventory",
