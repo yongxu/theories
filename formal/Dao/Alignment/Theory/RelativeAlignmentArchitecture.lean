@@ -96,6 +96,16 @@ plus the `threeWayAlignmentFork` flagship theorem.
   `CodePair`, `TriAgentNet`, and the discrete processes in `MultiAgentCoSelection`). They do
   **not** claim empirical verification on real LLMs, humans, or deployed organizations, and they do
   **not** close `docs/LOOP.md` `L5`, `L10`, `L11`, or `Q14`.
+- **Two-Layer Governance Boundary (Non-Sovereign Coordination vs. Shared Conservation Accounting):**
+  `RelativeAlignmentArchitecture` establishes that convention, orientation, and coordination layers
+  need no permanent sovereign center; it does **not** claim that finite shared ecological/resource
+  floors (`Dao.Alignment.Theory.ConcurrentHandoffBounds` §2 `Q10`) survive without a transparent
+  shared aggregate conservation constraint (`sharedFloor + totalDraw ≤ env + regen`). Hard
+  conservation accounting is a transparent budget/physics gate, not a value-choosing sovereign.
+- **Channel Transmission vs. Epistemic Genesis:** Interface/handoff bounds
+  (`ConcurrentHandoffBounds` §§4–5) characterize what state bits a channel must preserve once
+  sensed; they do **not** explain zero-prompt autonomous discovery of novel failure dimensions
+  (`Q14` / `Dao.Alignment.Theory.OnlineDistinctionGenesis`).
 - **Compiler-generated `SizeOf` caveat:** Data inductives declared in this file (`PairingEdge`,
   `RelAct`, `TriVertex`, `TriEdge`, `TriAgentNet`, `GroupTurnState`) and in transitive imports keep
   Lean `v4.30.0-rc2` defaults `genSizeOf` / `genSizeOfSpec` (`true`), so compiler-generated

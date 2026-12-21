@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `266`
-- Axiom tiers: `177` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `165` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `267`
+- Axiom tiers: `178` strict `#[]`, `0` legacy `.injEq` exempt, `80` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `166` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -224,6 +224,7 @@
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CompatCore`](Dao/Alignment/Theory/CompatCore.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ConcurrentHandoffBounds`](Dao/Alignment/Theory/ConcurrentHandoffBounds.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | 6× `spine_api` | spine | — |
 | [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |

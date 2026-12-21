@@ -72,7 +72,15 @@
 
 ---
 
-## 5. Verification Commands
+## 5. Architectural Boundary Honesty (3 Red Lines)
+
+1. **Channel Transmission ≠ Autonomous Discovery:** Exp 2 (`Q15_BlindHandoff_v2`) and Exp 3 (`ExpC_TrueMark_v2`) verify what state bits a handoff/interface channel must preserve *once sensed* (`symptom_code`, `pending_revision`, `residue_mark`); they do **not** explain zero-prompt autonomous discovery of novel failure dimensions (that lives strictly in `Q14` / `empirical/agents/q14-genesis-v2/`).
+2. **Non-Sovereign Coordination ≠ Zero Shared Conservation Accounting:** `RelativeAlignmentArchitecture.lean` shows that convention, orientation, and coordination layers require no permanent sovereign center; it does **not** claim finite shared resource/ecological floors (`ConcurrentHandoffBounds.lean` §2 `Q10`) survive without a transparent shared aggregate conservation constraint (`sharedFloor + totalDraw ≤ env + regen`).
+3. **Model & Replay vs. External Reality (`DE-30` / `DE-31`):** Controlled exact-arithmetic suites and `AI_PERSONA_SIMULATION_NOT_HUMAN` rehearsals cannot substitute for external multi-LLM API trials or real-human institution evaluations.
+
+---
+
+## 6. Verification Commands
 
 ```bash
 python3 -B -O empirical/agents/l11-deplayhouse-v2/run_l11_v2_suite.py --check
