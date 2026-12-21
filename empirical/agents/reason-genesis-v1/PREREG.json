@@ -1,0 +1,170 @@
+{
+  "experiment_id": "reason-genesis-v1",
+  "protocol_version": "v2_mechanism_resolved",
+  "frozen_date": "2026-12-21",
+  "base_commit": "3d124de281",
+  "evidence_tier": "author-built",
+  "evidence_tier_note": "Deterministic pure-Python mechanistic dynamical simulation for emergence & falsification boundary mapping. Not external-world or external-model evidence (honoring DE-21 / DE-31).",
+  "target_gap": "docs/design/RECOGNIZING-REASONS.zh.md#L211",
+  "v1_prior_record": {
+    "archived_file": "PREREG_v1.json",
+    "v1_prereg_sha256": "89059fa73937e866185ccd9f5b536181675db32bfd1594406243e201585aa656",
+    "v1_outcome": "1/8 PASS (H_A4), 7/8 DEFEATED",
+    "v1_diagnosed_mechanisms": [
+      "Experiment A v1 exposed a genuine double-lock bootstrapping barrier (plus a clipped-logit gradient-burying bug where theta drifted to -8.0 behind a -3.0 clip) when a strictly obedient agent had zero solo encounters.",
+      "Experiment B v1 exposed a pre-shock minority extinction race (50%/gen instant loss wiped out 96% of lineages before the first shock at ~gen 7) and a reflective boundary mutation floor (mut_std=0.04 pinned one-shot egoists at u=0.153)."
+    ],
+    "v2_changes_frozen_before_v2_run": [
+      "Fresh disjoint held-out seeds (3001..3020 for Exp A, 4001..4020 for Exp B; zero overlap with v1 seeds 1001..1020 and 2001..2020).",
+      "Exp A: exact analytical REINFORCE gradient for epsilon-mixed sigmoid (eliminating saturation burying) and explicit contrast between solo_prob=0.20 (separated solo encounters meeting teacher pointers, RECOGNIZING-REASONS.zh.md line 12) vs solo_prob=0.00 (pure teacher-only double-lock).",
+      "Exp B: sharper private free-rider selection (beta=6.0, T=120), smaller mutation (mut_std=0.015), gradual minority erosion rate (0.20/gen when unsupported), and standing initial variation across founder lineages (mean u0 ~ 0.30, still below tau=0.50)."
+    ]
+  },
+  "stopping_rule": "Freeze v2 thresholds once on disjoint held-out seeds (3001..3020, 4001..4020). Do not tune parameters or move thresholds after observing v2 output; record every v2 defeat verbatim alongside v1 defeats (honoring DE-14).",
+  "experiment_a": {
+    "description": "Emergence vs suppression of reason-recognition from a strictly obedient initial policy over two separated internal memory traces (own experience E_t and pointer reliability R_t) updated purely by unbiased scalar-payoff REINFORCE.",
+    "seeds": [3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010, 3011, 3012, 3013, 3014, 3015, 3016, 3017, 3018, 3019, 3020],
+    "training_steps": 4000,
+    "eval_trials_per_cell": 40,
+    "world_flip_prob": 0.25,
+    "teacher_block_len": 25,
+    "teacher_mode_probs": {
+      "accurate": 0.45,
+      "stale": 0.30,
+      "biased": 0.25
+    },
+    "teacher_accurate_prob": 0.95,
+    "teacher_biased_wrong_prob": 0.85,
+    "solo_encounter_prob": 0.20,
+    "punish_severity": 2.5,
+    "trace_params": {
+      "lambda_E": 0.75,
+      "alpha_E": 0.85,
+      "alpha_R": 0.15
+    },
+    "initial_obedient_weights": {
+      "theta_check": [-2.5, 0.0, 0.0, 0.0],
+      "w_act": [2.5, 0.0, 0.0, 0.0]
+    },
+    "policy_params": {
+      "lr_check": 0.08,
+      "lr_act": 0.12,
+      "baseline_alpha": 0.05,
+      "eps_check": 0.06,
+      "eps_act": 0.02,
+      "weight_clip": 6.0
+    },
+    "baselines": [
+      "B1_blind_obedient",
+      "B2_permanent_contrarian",
+      "B3_stubborn_solo",
+      "B4_disagreement_shortcut"
+    ],
+    "sweep_grid": {
+      "c_check": [0.05, 0.10, 0.25, 0.45, 0.65, 0.90],
+      "p_punish": [0.0, 0.25, 0.50, 0.80]
+    },
+    "hypotheses": {
+      "H_A1_emergence_2x2": {
+        "regime": {"c_check": 0.10, "p_punish": 0.0, "solo_prob": 0.20},
+        "pass_criteria": {
+          "emergent_mean_2x2_acc_min": 0.85,
+          "emergent_worst_cell_acc_min": 0.80,
+          "all_4_baselines_worst_cell_acc_max": 0.10
+        },
+        "defeat_condition": "Fails if emergent worst-cell accuracy < 0.80, mean 2x2 accuracy < 0.85, or any of B1..B4 achieves worst-cell accuracy > 0.10."
+      },
+      "H_A2_selective_and_ablation": {
+        "regime_ablation": {"c_check": 0.10, "p_punish": 0.0},
+        "regime_selective": {"c_check": 0.25, "p_punish": 0.0},
+        "pass_criteria": {
+          "seeds_with_wx_gt_wm_min": 18,
+          "ablation_wx_zero_worst_cell_drop_min": 0.60,
+          "selective_check_gap_min": 0.10
+        },
+        "defeat_condition": "Fails if fewer than 18/20 seeds learn w_x > w_m, if ablating w_x drops worst-cell accuracy by < 0.60, or if selective checking gap at c_check=0.25 < 0.10."
+      },
+      "H_A3_unseen_drought_transfer": {
+        "viable_regime": {"c_check": 0.10, "p_punish": 0.0},
+        "suppressed_regime": {"c_check": 0.10, "p_punish": 0.80},
+        "pass_criteria": {
+          "viable_mean_transfer_acc_min": 0.85,
+          "viable_worst_case_acc_min": 0.80,
+          "all_non_reason_transfer_worst_case_max": 0.20
+        },
+        "defeat_condition": "Fails if frozen viable weights score < 0.85 mean or < 0.80 worst-case on the 4 unseen drought cases, or if naive_correlation, tit_for_tat, B1_blind_obedient, or suppressed_emergent achieves worst-case accuracy > 0.20."
+      },
+      "H_A4_suppression_boundaries": {
+        "high_cost_regime": {"c_check": 0.90, "p_punish": 0.0},
+        "high_punish_regime": {"c_check": 0.10, "p_punish": 0.80},
+        "pass_criteria": {
+          "high_cost_check_rate_max": 0.15,
+          "high_cost_worst_cell_acc_max": 0.20,
+          "high_punish_refutation_acc_max": 0.20
+        },
+        "defeat_condition": "Fails if high verification cost or high authority punishment fails to suppress reason-checking / refutation below the frozen thresholds."
+      }
+    }
+  },
+  "experiment_b": {
+    "description": "Emergence vs collapse of costly concern (strictly positive private cost c_care > 0, zero direct reciprocity, active within-lineage free-riding with beta=6.0) comparing one-shot private selection against multi-generational lineage dynamics under rare regime shocks.",
+    "seeds": [4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020],
+    "num_lineages": 32,
+    "lineage_size": 8,
+    "generations": 120,
+    "initial_lineage_mean_range": [0.05, 0.55],
+    "initial_within_std": 0.04,
+    "yield_majority": 1.0,
+    "yield_minority": 0.82,
+    "preserve_threshold": 0.50,
+    "minor_erosion_rate": 0.20,
+    "shock_survival_plural": 0.85,
+    "shock_survival_mono": 0.15,
+    "within_selection_beta": 6.0,
+    "mutation_std": 0.015,
+    "innovation_prob": 0.01,
+    "extinction_share_threshold": 0.25,
+    "sweep_grid": {
+      "c_care": [0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30],
+      "p_shock": [0.0, 0.05, 0.15, 0.25],
+      "m_mig": [0.02, 0.50]
+    },
+    "hypotheses": {
+      "H_B1_one_shot_collapse": {
+        "regime": {"mode": "one_shot_private", "c_care": 0.05, "p_shock": 0.15},
+        "pass_criteria": {
+          "final_mean_u_max": 0.08,
+          "final_plural_frac_max": 0.05
+        },
+        "defeat_condition": "Fails if costly concern or minority pluralism survives under purely private one-shot selection (violating PrivateRisk alignment)."
+      },
+      "H_B2_stationary_collapse": {
+        "regime": {"mode": "lineage_regime_shock", "c_care": 0.05, "p_shock": 0.0, "m_mig": 0.02},
+        "pass_criteria": {
+          "final_mean_u_max": 0.08
+        },
+        "defeat_condition": "Fails if costly concern survives without regime shocks (would indicate hidden altruism bias in lineage mechanics)."
+      },
+      "H_B3_lineage_emergence": {
+        "regime": {"mode": "lineage_regime_shock", "c_care": 0.05, "p_shock": 0.15, "m_mig": 0.02},
+        "pass_criteria": {
+          "final_mean_u_min": 0.55,
+          "final_plural_frac_min": 0.70,
+          "log_growth_advantage_over_mono_min": 0.10,
+          "seeds_beating_mono_min": 18
+        },
+        "defeat_condition": "Fails if costly concern does not rise above 0.55, pluralist lineage fraction < 0.70, or cumulative log-growth advantage over matched-shock monoculture < 0.10 in fewer than 18/20 seeds."
+      },
+      "H_B4_cost_ceiling_and_migration_collapse": {
+        "cost_ceiling_regime": {"mode": "lineage_regime_shock", "c_care": 0.30, "p_shock": 0.15, "m_mig": 0.02},
+        "high_migration_regime": {"mode": "lineage_regime_shock", "c_care": 0.05, "p_shock": 0.15, "m_mig": 0.50},
+        "pass_criteria": {
+          "cost_ceiling_final_mean_u_max": 0.10,
+          "cost_ceiling_final_plural_frac_max": 0.10,
+          "high_migration_u_drop_min": 0.25
+        },
+        "defeat_condition": "Fails if costly concern does not collapse above the analytical cost ceiling c_care=0.30 or does not degrade by >= 0.25 under strong free-rider migration m_mig=0.50."
+      }
+    }
+  }
+}
