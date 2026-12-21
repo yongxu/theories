@@ -1,0 +1,512 @@
+篇 DAO-IDEAL-WEN-PRELUDE 「理想文言·语法动力学导言与单字基元」 「DaoIdealWenPrelude」。
+
+// 纯「理」壁（wall_bits == 0），零无证公设，双语同核（dual_edition_verified == true）。
+// 覆盖 11 族语法—动力学映射之单字基元（避开内核保留字 `析`、`界` 及基础库字
+// `同`/`合`/`分`/`积`/`有`/`空`/`真`/`非`/`然`/`数`/`量` 与句末止符 `于`）：
+//   1. 名/载体：体、境、窗、垣（不占 `界`）
+//   2. 动/收窄：动、流、轨
+//   3. 格/角色：以、自、至（`于` 仅作 `句曰` 模板虚词）
+//   4. 使/干预：使
+//   5. 名物化/切片：所、者
+//   6. 条件/语境：延
+//   7. 时体/视界：限、余、竭
+//   8. 情态/判态：定、悖、缺、未
+//   9. 话题/回指：临、其
+//  10. 语序/歧义：交
+//  11. 多义/词辨：辨（不占 `析`）
+//  以及变化/守恒/括/破/生成/扩载：变、衡、括、破、生、扩。
+
+// 通用逻辑记号与读法优先级
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+记法 中缀 〔a〕 ≤ 〔b〕 := 不逾 〔a〕 〔b〕。
+定读 = 先于 ∧。
+定读 ≤ 先于 ∧。
+定读 ∧ 先于 ∨。
+定读 ∨ 先于 ↔。
+定读 ∧ 右结合。
+定读 ∨ 右结合。
+定读 = 不结合。
+定读 ≤ 不结合。
+定读 ↔ 不结合。
+
+// 通用辅助：不同自然数不等（零公设）
+律曰 判异不等|iwp_nat_ne_of_beq_false (m : 数) (n : 数) (h : 数判同 m n = 假然) :
+  ¬ (m = n)
+  证 :=
+    λ (heq : m = n) =>
+      真异假
+        ((@ 同传 1) 然否 真然 (数判同 m n) 假然
+          ((@ 同对 1) 然否 (数判同 m n) 真然 (同则判真 m n heq))
+          h)。
+
+// ============================================================
+// 第一部分：十一族单字基元定义（零保留字冲突）
+// ============================================================
+
+// 第 1 族（名/载体）：体、境、窗、垣
+定义 体|iwp_carrier 设阶 u (X : Type u) : Type u := X。
+定义 境|iwp_context 设阶 u (X : Type u) : Type u := X → 理境。
+定义 窗|iwp_window 设阶 u v (X : Type u) (Q : Type v) (obs : X → Q) : X → Q := obs。
+定义 垣|iwp_boundary 设阶 u (X : Type u) (inReg : X → 理境) (step : X → X) (x : X) : 理境 :=
+  inReg x ∧ (¬ (inReg (step x)))。
+
+// 第 2 族（动/收窄与演化）：动、流、轨、变、衡、括、破、生、扩
+定义 动|iwp_narrow 设阶 u (X : Type u) (ctx : X → 理境) (guard : X → 理境) (x : X) : 理境 :=
+  ctx x ∧ guard x。
+
+定义 轨|iwp_traj 设阶 u (X : Type u) (step : X → X) (x : X) (n : 数) : X :=
+  析 n 归 (λ (_ : 数) => X) {
+    | 数零 () => x
+    | 数继 (_k ih) => step ih
+  }。
+
+定义 流|iwp_flow 设阶 u (X : Type u) (R : X → X → 理境) (n : 数) : X → X → 理境 :=
+  析 n 归 (λ (_ : 数) => X → X → 理境) {
+    | 数零 () => λ (s : X) (t : X) => s = t
+    | 数继 (_k ih) => λ (s : X) (t : X) => ∃ (m : X), ih s m ∧ R m t
+  }。
+
+定义 变|iwp_step_rel 设阶 u (X : Type u) (step : X → X) (s : X) (t : X) : 理境 :=
+  step s = t。
+
+定义 衡|iwp_invariant 设阶 u (X : Type u) (step : X → X) (P : X → 理境) : 理境 :=
+  ∀ (x : X), P x → P (step x)。
+
+定义 括|iwp_enclosed 设阶 u (X : Type u) (step : X → X) (P : X → 理境) (x : X) : 理境 :=
+  ∀ (n : 数), P ((@ 轨 u) X step x n)。
+
+定义 破|iwp_broken 设阶 u (X : Type u) (step : X → X) (P : X → 理境) (x : X) : 理境 :=
+  ∃ (n : 数), ¬ (P ((@ 轨 u) X step x n))。
+
+定义 生|iwp_generates 设阶 u (X : Type u) (step : X → X) (P : X → 理境) (x : X) (y : X) : 理境 :=
+  (¬ (P x)) ∧ (step x = y ∧ P y)。
+
+定义 扩|iwp_expands 设阶 u v
+  (X : Type u) (Y : Type v) (embed : X → Y)
+  (stepX : X → X) (stepY : Y → Y) : 理境 :=
+  ∀ (x : X), stepY (embed x) = embed (stepX x)。
+
+// 第 3 族（格/角色）：格位枚举与自/以/至角色绑定
+立型 格位|IwpRole 归 格位归|IwpRole.rec : Type 0
+  | 构 格以|IwpRole.tool : 格位
+  | 构 格受|IwpRole.recipient : 格位
+  | 构 格源|IwpRole.source : 格位
+  | 构 格至|IwpRole.target : 格位。
+
+定义 自|iwp_from 设阶 u (X : Type u) (src : X) : X := src。
+定义 以|iwp_via 设阶 u v (X : Type u) (Y : Type v) (tool : X → Y) (x : X) : Y := tool x。
+定义 至|iwp_to 设阶 u (X : Type u) (dst : X) : X := dst。
+
+// 第 4 族（使/因果干预）：在指定目标态覆写转移
+定义 使|iwp_intervene
+  (step : 数 → 数) (target : 数) (override : 数) (s : 数) : 数 :=
+  析 (数判同 s target) 归 (λ (_ : 然否) => 数) {
+    | 真然 () => override
+    | 假然 () => step s
+  }。
+
+// 第 5 族（名物化/切片）：所（像集）与者（依赖子类型切片）
+定义 所|iwp_suo 设阶 u v (X : Type u) (Y : Type v) (f : X → Y) (P : X → 理境) (y : Y) : 理境 :=
+  ∃ (x : X), P x ∧ f x = y。
+
+// 者切片：以 (X : Type u) 上谓词 P : X → 理境 取依积子体
+立型 者|IwpZhe 归 者归|IwpZhe.rec 设阶 u (X : Type u) (P : X → 理境) : Type u
+  | 构 者立|IwpZhe.mk (val : X) (ok : P val) : (@ 者 u) X P。
+
+定义 者值|iwp_zhe_val 设阶 u (X : Type u) (P : X → 理境) (z : (@ 者 u) X P) : X :=
+  析 z 归 (λ (_ : (@ 者 u) X P) => X) {
+    | 者立 (x _hx) => x
+  }。
+
+定义 者证|iwp_zhe_ok 设阶 u (X : Type u) (P : X → 理境) (z : (@ 者 u) X P) :
+  P ((@ 者值 u) X P z) :=
+  析 z 归 (λ (w : (@ 者 u) X P) => P ((@ 者值 u) X P w)) {
+    | 者立 (_x hx) => hx
+  }。
+
+// 第 6 族（条件/语境扩展）：延
+定义 延|iwp_extend 设阶 u (X : Type u) (ctx : X → 理境) (extra : X → 理境) (x : X) : 理境 :=
+  ctx x ∧ extra x。
+
+// 第 7 族（时体/视界）：限、余、竭
+定义 限|iwp_horizon 设阶 u (X : Type u) (step : X → X) (P : X → 理境) (H : 数) (x : X) : 理境 :=
+  ∀ (k : 数), k ≤ H → P ((@ 轨 u) X step x k)。
+
+定义 余|iwp_margin (cap : 数) (used : 数) : 理境 := used ≤ cap。
+定义 竭|iwp_exhausted (cap : 数) (used : 数) : 理境 := 严小 cap used。
+
+// 第 8 族（情态/四态判）：定、悖、缺、未
+立型 判态|IwpVerdict 归 判态归|IwpVerdict.rec : Type 0
+  | 构 判定|IwpVerdict.ding : 判态
+  | 构 判悖|IwpVerdict.bei : 判态
+  | 构 判缺|IwpVerdict.que : 判态
+  | 构 判未|IwpVerdict.wei : 判态。
+
+// 第 9 族（话题焦点/回指）：临（焦点条目）与 其（零猜测消歧）
+立型 临|IwpFocusEntry 归 临归|IwpFocusEntry.rec : Type 0
+  | 构 临立|IwpFocusEntry.mk (ident : 数) (domain : 数) (depth : 数) (weight : 数) : 临。
+
+定义 临号|iwp_focus_id (e : 临) : 数 :=
+  析 e 归 (λ (_ : 临) => 数) { | 临立 (i _d _dp _w) => i }。
+
+定义 临深|iwp_focus_depth (e : 临) : 数 :=
+  析 e 归 (λ (_ : 临) => 数) { | 临立 (_i _d dp _w) => dp }。
+
+定义 临权|iwp_focus_weight (e : 临) : 数 :=
+  析 e 归 (λ (_ : 临) => 数) { | 临立 (_i _d _dp w) => w }。
+
+// 字典序严格优先：深度大者胜；深度同则权重高者胜
+定义 临先然|iwp_focus_gt_bool (a : 临) (b : 临) : 然否 :=
+  析 (数逾然 (临深 a) (临深 b)) 归 (λ (_ : 然否) => 然否) {
+    | 真然 () =>
+      析 (数判同 (临深 a) (临深 b)) 归 (λ (_ : 然否) => 然否) {
+        | 真然 () => 然反 (数逾然 (临权 a) (临权 b))
+        | 假然 () => 假然
+      }
+    | 假然 () => 真然
+  }。
+
+立型 其果|IwpFocusRes 归 其果归|IwpFocusRes.rec : Type 0
+  | 构 其独|IwpFocusRes.unique (entry : 临) : 其果
+  | 构 其空|IwpFocusRes.missing : 其果
+  | 构 其歧|IwpFocusRes.ambiguous (e1 : 临) (e2 : 临) : 其果。
+
+定义 其判|iwp_focus_verdict (r : 其果) : 判态 :=
+  析 r 归 (λ (_ : 其果) => 判态) {
+    | 其独 (_e) => 判定
+    | 其空 () => 判缺
+    | 其歧 (_e1 _e2) => 判缺
+  }。
+
+// 双候选零猜测消歧：仅当一方严格高于另一方时判独，同 (depth, weight) 平手必归歧义（缺）
+定义 其|iwp_resolve_qi_pair (a : 临) (b : 临) : 其果 :=
+  析 (临先然 a b) 归 (λ (_ : 然否) => 其果) {
+    | 真然 () => 其独 a
+    | 假然 () =>
+      析 (临先然 b a) 归 (λ (_ : 然否) => 其果) {
+        | 真然 () => 其独 b
+        | 假然 () => 其歧 a b
+      }
+  }。
+
+// 第 10 族（语序/歧义）：交（算子换序）
+定义 交|iwp_swap_comp (f : 数 → 数) (g : 数 → 数) (x : 数) : 数 := g (f x)。
+
+// 第 11 族（多义/词辨）：辨（词表分裂，不占 `析`）
+立型 辨|IwpVocabSplit 归 辨归|IwpVocabSplit.rec : Type 0
+  | 构 辨立|IwpVocabSplit.mk (tag : 数) (senseA : 数) (senseB : 数) : 辨。
+
+定义 辨甲|iwp_sense_a (s : 辨) : 数 :=
+  析 s 归 (λ (_ : 辨) => 数) { | 辨立 (_t a _b) => a }。
+
+定义 辨乙|iwp_sense_b (s : 辨) : 数 :=
+  析 s 归 (λ (_ : 辨) => 数) { | 辨立 (_t _a b) => b }。
+
+// 复合句式模板（展示 `句曰` 多槽混缀读法）
+句曰 「〔x〕 处于 〔ctx〕 而受 〔g〕」 := (@ 动 0) 数 〔ctx〕 〔g〕 〔x〕。
+句曰 「自 〔src〕 经 〔f〕 以 〔h〕 至 〔dst〕」 := (〔h〕 (〔f〕 〔src〕)) = 〔dst〕。
+句曰 「若 〔P〕 则 〔Q〕 于 〔x〕」 := 〔P〕 〔x〕 → 〔Q〕 〔x〕。
+
+// ============================================================
+// 第二部分：六条主定理与真实见证（零占位、零公设）
+// ============================================================
+
+// 1. 动合保境：复合两次情境收窄等价于合取收窄，且必保原境
+律曰 动合保境|iwp_narrow_comp_preserves_ctx 设阶 u
+  (X : Type u) (ctx : X → 理境) (g1 : X → 理境) (g2 : X → 理境) (x : X) :
+  ((@ 动 u) X ((@ 动 u) X ctx g1) g2 x ↔ (@ 动 u) X ctx (λ (z : X) => g1 z ∧ g2 z) x) ∧
+  ((@ 动 u) X ((@ 动 u) X ctx g1) g2 x → ctx x)
+  证 :=
+    合立
+      ((@ 动 u) X ((@ 动 u) X ctx g1) g2 x ↔ (@ 动 u) X ctx (λ (z : X) => g1 z ∧ g2 z) x)
+      ((@ 动 u) X ((@ 动 u) X ctx g1) g2 x → ctx x)
+      (合立
+        ((ctx x ∧ g1 x) ∧ g2 x → ctx x ∧ (g1 x ∧ g2 x))
+        (ctx x ∧ (g1 x ∧ g2 x) → (ctx x ∧ g1 x) ∧ g2 x)
+        (λ (h : (ctx x ∧ g1 x) ∧ g2 x) =>
+          拆 h 得 (hcg, hg2);
+          拆 hcg 得 (hctx, hg1);
+          合立 (ctx x) (g1 x ∧ g2 x) hctx (合立 (g1 x) (g2 x) hg1 hg2))
+        (λ (h : ctx x ∧ (g1 x ∧ g2 x)) =>
+          拆 h 得 (hctx, h12);
+          拆 h12 得 (hg1, hg2);
+          合立 (ctx x ∧ g1 x) (g2 x) (合立 (ctx x) (g1 x) hctx hg1) hg2))
+      (λ (h : (ctx x ∧ g1 x) ∧ g2 x) =>
+        拆 h 得 (hcg, _hg2);
+        拆 hcg 得 (hctx, _hg1);
+        hctx)。
+
+// 2. 所像保等变：等变映射下 `所`-像与单步前推严格交换
+律曰 所像保等变|iwp_suo_image_equivariant 设阶 u v
+  (X : Type u) (Y : Type v)
+  (f : X → X) (g : Y → Y) (h : X → Y)
+  (hEquiv : ∀ (x : X), h (f x) = g (h x))
+  (P : X → 理境) (y : Y) :
+  (@ 所 v v) Y Y g ((@ 所 u v) X Y h P) y ↔
+  (@ 所 u v) X Y h ((@ 所 u u) X X f P) y
+  证 :=
+    合立
+      ((@ 所 v v) Y Y g ((@ 所 u v) X Y h P) y →
+       (@ 所 u v) X Y h ((@ 所 u u) X X f P) y)
+      ((@ 所 u v) X Y h ((@ 所 u u) X X f P) y →
+       (@ 所 v v) Y Y g ((@ 所 u v) X Y h P) y)
+      (λ (hL : ∃ (y0 : Y), (∃ (x : X), P x ∧ h x = y0) ∧ g y0 = y) =>
+        拆 hL 得 (y0, hy0, hgy0);
+        拆 hy0 得 (x, hx, hhx);
+        (@ 有立 (升 u)) X
+          (λ (x1 : X) => (∃ (x0 : X), P x0 ∧ f x0 = x1) ∧ h x1 = y)
+          (f x)
+          (合立
+            (∃ (x0 : X), P x0 ∧ f x0 = f x)
+            (h (f x) = y)
+            ((@ 有立 (升 u)) X
+              (λ (x0 : X) => P x0 ∧ f x0 = f x)
+              x
+              (合立 (P x) (f x = f x) hx (同反(f x))))
+            (同传(hEquiv x, 同传(同映(g, hhx), hgy0)))))
+      (λ (hR : ∃ (x1 : X), (∃ (x0 : X), P x0 ∧ f x0 = x1) ∧ h x1 = y) =>
+        拆 hR 得 (x1, hx1, hhx1);
+        拆 hx1 得 (x0, hx0, hfx0);
+        (@ 有立 (升 v)) Y
+          (λ (y0 : Y) => (∃ (x : X), P x ∧ h x = y0) ∧ g y0 = y)
+          (h x0)
+          (合立
+            (∃ (x : X), P x ∧ h x = h x0)
+            (g (h x0) = y)
+            ((@ 有立 (升 u)) X
+              (λ (x : X) => P x ∧ h x = h x0)
+              x0
+              (合立 (P x0) (h x0 = h x0) hx0 (同反(h x0))))
+            (同传(同对(hEquiv x0), 同传(同映(h, hfx0), hhx1)))))。
+
+// 3. 者切片保闭：守恒谓词 P 上的 `者` 子体闭合于提升步，且全轨投影与原步交换
+定义 者步|iwp_zhe_step 设阶 u
+  (X : Type u) (step : X → X) (P : X → 理境)
+  (hInv : (@ 衡 u) X step P)
+  (z : (@ 者 u) X P) : (@ 者 u) X P :=
+  (@ 者立 u) X P (step ((@ 者值 u) X P z)) (hInv ((@ 者值 u) X P z) ((@ 者证 u) X P z))。
+
+律曰 者切片保闭|iwp_zhe_slice_closed 设阶 u
+  (X : Type u) (step : X → X) (P : X → 理境)
+  (hInv : (@ 衡 u) X step P)
+  (z : (@ 者 u) X P) (n : 数) :
+  ((@ 者值 u) X P ((@ 轨 u) ((@ 者 u) X P) ((@ 者步 u) X step P hInv) z n) =
+   (@ 轨 u) X step ((@ 者值 u) X P z) n) ∧
+  P ((@ 轨 u) X step ((@ 者值 u) X P z) n)
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) =>
+        ((@ 者值 u) X P ((@ 轨 u) ((@ 者 u) X P) ((@ 者步 u) X step P hInv) z k) =
+         (@ 轨 u) X step ((@ 者值 u) X P z) k) ∧
+        P ((@ 轨 u) X step ((@ 者值 u) X P z) k))
+      (合立
+        ((@ 者值 u) X P z = (@ 者值 u) X P z)
+        (P ((@ 者值 u) X P z))
+        (同反((@ 者值 u) X P z))
+        ((@ 者证 u) X P z))
+      (λ (k : 数)
+         (ih :
+           ((@ 者值 u) X P ((@ 轨 u) ((@ 者 u) X P) ((@ 者步 u) X step P hInv) z k) =
+            (@ 轨 u) X step ((@ 者值 u) X P z) k) ∧
+           P ((@ 轨 u) X step ((@ 者值 u) X P z) k)) =>
+        拆 ih 得 (hEq, hPk);
+        合立
+          (step ((@ 者值 u) X P ((@ 轨 u) ((@ 者 u) X P) ((@ 者步 u) X step P hInv) z k)) =
+           step ((@ 轨 u) X step ((@ 者值 u) X P z) k))
+          (P (step ((@ 轨 u) X step ((@ 者值 u) X P z) k)))
+          (同映(step, hEq))
+          (hInv ((@ 轨 u) X step ((@ 者值 u) X P z) k) hPk))
+      n。
+
+// 4. 使改轨见证：自然稳态恒为 0（守恒），`使` 干预在 0 处改往 1 后 1 步破旧衡
+定义 稳步|iwp_const_zero (_s : 数) : 数 := 0。
+定义 零衡|iwp_is_zero (s : 数) : 理境 := s = 0。
+定义 改步|iwp_intervened_step : 数 → 数 := 使 稳步 0 1。
+
+律曰 使改轨见证|iwp_causative_redirects_traj :
+  (@ 衡 0) 数 稳步 零衡 ∧
+  ((@ 括 0) 数 稳步 零衡 0 ∧
+   ((@ 轨 0) 数 改步 0 1 = 1 ∧
+    ((¬ ((@ 轨 0) 数 改步 0 1 = (@ 轨 0) 数 稳步 0 1)) ∧
+     (@ 破 0) 数 改步 零衡 0)))
+  证 :=
+    合立
+      ((@ 衡 0) 数 稳步 零衡)
+      ((@ 括 0) 数 稳步 零衡 0 ∧
+       ((@ 轨 0) 数 改步 0 1 = 1 ∧
+        ((¬ ((@ 轨 0) 数 改步 0 1 = (@ 轨 0) 数 稳步 0 1)) ∧
+         (@ 破 0) 数 改步 零衡 0)))
+      (λ (_x : 数) (_hx : 零衡 _x) => 同反(0))
+      (合立
+        ((@ 括 0) 数 稳步 零衡 0)
+        ((@ 轨 0) 数 改步 0 1 = 1 ∧
+         ((¬ ((@ 轨 0) 数 改步 0 1 = (@ 轨 0) 数 稳步 0 1)) ∧
+          (@ 破 0) 数 改步 零衡 0))
+        (λ (n : 数) =>
+          析 n 归 (λ (k : 数) => (@ 轨 0) 数 稳步 0 k = 0) {
+            | 数零 () => 同反(0)
+            | 数继 (_j _ih) => 同反(0)
+          })
+        (合立
+          ((@ 轨 0) 数 改步 0 1 = 1)
+          ((¬ ((@ 轨 0) 数 改步 0 1 = (@ 轨 0) 数 稳步 0 1)) ∧
+           (@ 破 0) 数 改步 零衡 0)
+          (同反(1))
+          (合立
+            (¬ ((@ 轨 0) 数 改步 0 1 = (@ 轨 0) 数 稳步 0 1))
+            ((@ 破 0) 数 改步 零衡 0)
+            (判异不等 1 0 (同反(假然)))
+            ((@ 有立 1) 数 (λ (n : 数) => ¬ (零衡 ((@ 轨 0) 数 改步 0 n))) 1
+              (判异不等 1 0 (同反(假然)))))))。
+
+// 5. 其歧归缺：同 (depth, weight) 平手必判歧义且归 `缺`（绝不瞎猜）
+定义 焦甲|iwp_entry_a : 临 := 临立 1 0 1 3。
+定义 焦乙|iwp_entry_b : 临 := 临立 2 0 1 3。
+定义 焦高|iwp_entry_hi : 临 := 临立 1 0 1 4。
+
+定义 是定态|iwp_is_ding (v : 判态) : 然否 :=
+  析 v 归 (λ (_ : 判态) => 然否) {
+    | 判定 () => 真然
+    | 判悖 () => 假然
+    | 判缺 () => 假然
+    | 判未 () => 假然
+  }。
+
+律曰 其歧归缺|iwp_ambiguous_anaphora_que :
+  其 焦甲 焦乙 = 其歧 焦甲 焦乙 ∧
+  (其判 (其 焦甲 焦乙) = 判缺 ∧ ¬ (其判 (其 焦甲 焦乙) = 判定))
+  证 :=
+    合立
+      (其 焦甲 焦乙 = 其歧 焦甲 焦乙)
+      (其判 (其 焦甲 焦乙) = 判缺 ∧ ¬ (其判 (其 焦甲 焦乙) = 判定))
+      (同反(其歧 焦甲 焦乙))
+      (合立
+        (其判 (其 焦甲 焦乙) = 判缺)
+        (¬ (其判 (其 焦甲 焦乙) = 判定))
+        (同反(判缺))
+        (λ (h : 判缺 = 判定) =>
+          真异假 (同对(同映(是定态, h)))))。
+
+律曰 其独归定|iwp_unique_anaphora_ding :
+  其 焦高 焦乙 = 其独 焦高 ∧ 其判 (其 焦高 焦乙) = 判定
+  证 :=
+    合立
+      (其 焦高 焦乙 = 其独 焦高)
+      (其判 (其 焦高 焦乙) = 判定)
+      (同反(其独 焦高))
+      (同反(判定))。
+
+// 6. 扩载破旧衡：旧域上守恒且新旧守卫严格等价，但扩载漏边往新态即刻破旧衡
+立型 旧域|IwpOldDom 归 旧域归|IwpOldDom.rec : Type 0
+  | 构 旧内|IwpOldDom.inner : 旧域。
+
+立型 扩域|IwpExpDom 归 扩域归|IwpExpDom.rec : Type 0
+  | 构 嵌内|IwpExpDom.old (x : 旧域) : 扩域
+  | 构 新外|IwpExpDom.outer : 扩域。
+
+定义 扩域标|iwp_is_inner (s : 扩域) : 然否 :=
+  析 s 归 (λ (_ : 扩域) => 然否) {
+    | 嵌内 (_x) => 真然
+    | 新外 () => 假然
+  }。
+
+定义 旧演|iwp_old_step (x : 旧域) : 旧域 := x。
+定义 旧守|iwp_old_guard (x : 旧域) : 理境 := x = 旧内。
+
+定义 扩演|iwp_exp_step (s : 扩域) : 扩域 :=
+  析 s 归 (λ (_ : 扩域) => 扩域) {
+    | 嵌内 (_x) => 新外
+    | 新外 () => 嵌内 旧内
+  }。
+
+定义 扩守|iwp_exp_guard (s : 扩域) : 理境 := s = 嵌内 旧内。
+
+律曰 扩载破旧衡|iwp_expansion_breaks_old_inv :
+  (@ 衡 0) 旧域 旧演 旧守 ∧
+  ((∀ (x : 旧域), 扩守 (嵌内 x) ↔ 旧守 x) ∧
+   ((@ 括 0) 旧域 旧演 旧守 旧内 ∧
+    (@ 破 0) 扩域 扩演 扩守 (嵌内 旧内)))
+  证 :=
+    合立
+      ((@ 衡 0) 旧域 旧演 旧守)
+      ((∀ (x : 旧域), 扩守 (嵌内 x) ↔ 旧守 x) ∧
+       ((@ 括 0) 旧域 旧演 旧守 旧内 ∧
+        (@ 破 0) 扩域 扩演 扩守 (嵌内 旧内)))
+      (λ (x : 旧域) (hx : 旧守 x) => hx)
+      (合立
+        (∀ (x : 旧域), 扩守 (嵌内 x) ↔ 旧守 x)
+        ((@ 括 0) 旧域 旧演 旧守 旧内 ∧
+         (@ 破 0) 扩域 扩演 扩守 (嵌内 旧内))
+        (λ (x : 旧域) =>
+          析 x 归 (λ (a : 旧域) => 扩守 (嵌内 a) ↔ 旧守 a) {
+            | 旧内 () =>
+              合立
+                (扩守 (嵌内 旧内) → 旧守 旧内)
+                (旧守 旧内 → 扩守 (嵌内 旧内))
+                (λ (_h : 扩守 (嵌内 旧内)) => 同反(旧内))
+                (λ (_h : 旧守 旧内) => 同反(嵌内 旧内))
+          })
+        (合立
+          ((@ 括 0) 旧域 旧演 旧守 旧内)
+          ((@ 破 0) 扩域 扩演 扩守 (嵌内 旧内))
+          (λ (n : 数) =>
+            析 n 归 (λ (k : 数) => (@ 轨 0) 旧域 旧演 旧内 k = 旧内) {
+              | 数零 () => 同反(旧内)
+              | 数继 (_j ih) => ih
+            })
+          ((@ 有立 1) 数
+            (λ (n : 数) => ¬ (扩守 ((@ 轨 0) 扩域 扩演 (嵌内 旧内) n)))
+            1
+            (λ (h : 新外 = 嵌内 旧内) =>
+              真异假 (同对(同映(扩域标, h)))))))。
+
+// 7. 语序换序与词辨补充见证（第 10、11 族）
+律曰 交序异果见证|iwp_order_swap_changes_result :
+  ¬ (交 (λ (n : 数) => 数继 n) (λ (n : 数) => 数乘 2 n) 1 =
+     交 (λ (n : 数) => 数乘 2 n) (λ (n : 数) => 数继 n) 1)
+  证 :=
+    判异不等 4 3 (同反(假然))。
+
+律曰 辨词异义见证|iwp_vocab_split_separates :
+  ¬ (辨甲 (辨立 0 1 2) = 辨乙 (辨立 0 1 2))
+  证 :=
+    判异不等 1 2 (同反(假然))。
+
+// ============================================================
+// 第三部分：单字组合衍生复合字与 `推曰` 推导规则
+// ============================================================
+
+// 复合字 1：守动 = 守恒语境上的情境收窄
+定义 守动|iwp_guard_narrow 设阶 u
+  (X : Type u) (step : X → X) (P : X → 理境) (g : X → 理境) (x : X) : 理境 :=
+  (@ 衡 u) X step P ∧ (@ 动 u) X P g x。
+
+// 复合字 2：移垣 = 沿轨道追踪的边界谓词
+定义 移垣|iwp_moving_boundary 设阶 u
+  (X : Type u) (inReg : X → 理境) (step : X → X) (n : 数) (x : X) : 理境 :=
+  (@ 垣 u) X inReg step ((@ 轨 u) X step x n)。
+
+// 由 `动合保境` 推出 `守动保境`，并注册为内核核验 `推曰` 规则
+律曰 守动保境|iwp_guard_narrow_preserves_ctx
+  (ctx : 数 → 理境) (g1 : 数 → 理境) (g2 : 数 → 理境) (x : 数)
+  (h : (@ 动 0) 数 ((@ 动 0) 数 ctx g1) g2 x) :
+  ctx x
+  证 :=
+    合右
+      ((@ 动 0) 数 ((@ 动 0) 数 ctx g1) g2 x ↔ (@ 动 0) 数 ctx (λ (z : 数) => g1 z ∧ g2 z) x)
+      ((@ 动 0) 数 ((@ 动 0) 数 ctx g1) g2 x → ctx x)
+      ((@ 动合保境 0) 数 ctx g1 g2 x)
+      h。
+
+推曰 推守动保境 依 守动保境 (ctx, g1, g2, x, h) :=
+  守动保境 〔ctx〕 〔g1〕 〔g2〕 〔x〕 〔h〕。
+
+律曰 守动合演|iwp_guard_narrow_step_demo (x : 数)
+  (h : (x 处于 (λ (z : 数) => z = z) 而受 (λ (z : 数) => 0 ≤ z)) ∧ 0 ≤ x) :
+  x = x
+  证 :=
+    推 推守动保境((λ (z : 数) => z = z), (λ (z : 数) => 0 ≤ z), (λ (z : 数) => 0 ≤ z), x, h)。
