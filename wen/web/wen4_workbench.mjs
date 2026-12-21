@@ -8,6 +8,8 @@
 
 import { instantiateBufferModule, scanZeroFloatWasm } from '../runtime/daoli_host.mjs';
 
+import { withExecution, withoutExecution } from './wen4_execution.mjs';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
 
@@ -175,7 +177,8 @@ export const WEN4_PRESETS = Object.freeze({
   c08: {
     id: 'c08',
     title: '更相减损运',
-    genre: '体裁三·图灵完备执行',
+    genre: '体裁三·更相减损预览',
+    corpusFile: 'tests/wen4_corpus/08_turing_gcd_subtractive.wen4',
     source: [
       '立运曰更相减损求等数，入甲数、乙数、限燃皆属自然数：',
       '  令左器为甲数，令右器为乙数，令余燃为限燃；',
@@ -189,6 +192,20 @@ export const WEN4_PRESETS = Object.freeze({
       '    或余燃同零且左器异右器，返缺；',
       '    或左器同右器，返左器；',
       '    合归。乃止。',
+    ].join('\n'),
+  },
+  c09: {
+    id: 'c09',
+    title: '算器历步',
+    genre: '体裁三·正耗计步预览',
+    corpusFile: 'tests/wen4_corpus/09_ranked_exec_promote_yong.wen4',
+    source: [
+      '立运曰算器历步，入初储、定耗皆属自然数：',
+      '  令现储为初储，令步数为零；',
+      '  循至现储不逾定耗乃止：易现储为现储损定耗，易步数为继步数；',
+      '  返步数。乃止。',
+      '立律曰带良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器历步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。',
+      '证：由定耗逾零，于每循步算得后现储严损于前现储，由良基秩升格律，得必停且合证升格为用。毕。',
     ].join('\n'),
   },
   c10: {
@@ -690,7 +707,8 @@ function extractStructuralDeclarations(source, syntaxIssues) {
     theorems: new Map(), // name -> { name, goal, citesExec }
     statements: [], // Preserve occurrences even when a later theorem reuses the name.
     guituDeclarations: [],
-    execDecls: new Map(), // name -> { name, params, promotedToYong }
+    execDecls: new Map(),
+    execNames: [], // Keep occurrences. Repeated names cannot silently select one body.
     stageOpens: [], // { name, text, hasTwist, s2Parked, promotedS1 }
     chronicles: [],
     stances: [],
@@ -856,6 +874,7 @@ function extractStructuralDeclarations(source, syntaxIssues) {
       if (!t.endsWith('乃止。')) bodyEnd = /乃止。$/u;
       const header = t.slice(3).split('：')[0];
       const name = registerSym(header.split('，')[0]);
+      env.execNames.push(name);
       if (name) env.execDecls.set(name, { name, promotedToYong: false });
     } else if (t.startsWith('归图曰')) {
       const [name, ...parts] = splitUnquoted(t.slice(3).replace(/。$/u, ''), '，');
@@ -1304,66 +1323,12 @@ function tokenizeWen4Source(source, env) {
   return tokens;
 }
 
-export function simulateTuringSubtractiveGcd(argA = 48, argB = 18, maxFuel = 32) {
-  let left = Math.max(0, Math.trunc(Number(argA) || 0));
-  let right = Math.max(0, Math.trunc(Number(argB) || 0));
-  let fuel = Math.max(0, Math.trunc(Number(maxFuel) || 0));
-  const frames = [
-    {
-      tick: 0,
-      left,
-      right,
-      fuel,
-      branch: '初态绑定：令左器为甲数，右器为乙数，余燃为限燃',
-      status: 'RUNNING',
-      verdict: '待步进',
-    },
-  ];
-  let stride = 1;
-  const checkpoints = [{ slot: 0, tick: 0, left, right, fuel, digest: fnv1a64Hex(`0:${left}:${right}:${fuel}`) }];
-
-  let tick = 0;
-  while (left !== right && fuel > 0 && tick < 4096) {
-    tick += 1;
-    fuel -= 1;
-    let branch = '';
-    if (left > right) {
-      const prev = left;
-      left -= right;
-      branch = `左器逾右器 (${prev} > ${right}) -> 易左器为 ${left}`;
-    } else {
-      const prev = right;
-      right -= left;
-      branch = `右器逾左器 (${prev} > ${left}) -> 易右器为 ${right}`;
-    }
-    const done = left === right || fuel === 0;
-    const status = done ? (left === right ? 'HALTED_VALUE' : 'FUEL_EXHAUSTED_QUE') : 'RUNNING';
-    const verdict = left === right ? `返左器 = ${left} (等数)` : (fuel === 0 ? '燃尽 fail-closed 返缺' : '循步推进中');
-    frames.push({ tick, left, right, fuel, branch, status, verdict });
-
-    if (tick % stride === 0) {
-      checkpoints.push({
-        slot: checkpoints.length,
-        tick,
-        left,
-        right,
-        fuel,
-        digest: fnv1a64Hex(`${tick}:${left}:${right}:${fuel}`),
-      });
-      if (checkpoints.length > 256) {
-        const compacted = checkpoints.filter((_, idx) => idx % 2 === 0);
-        checkpoints.length = 0;
-        checkpoints.push(...compacted);
-        stride *= 2;
-      }
-    }
-  }
-  if (frames.length === 1) {
-    frames[0].status = left === right ? 'HALTED_VALUE' : 'FUEL_EXHAUSTED_QUE';
-    frames[0].verdict = left === right ? `返左器 = ${left}` : '燃尽返缺';
-  }
-  return { argA, argB, maxFuel, stride, frames, checkpoints };
-}
+// Strict offline scope. Whitespace at file boundaries is immaterial. Any
+// other edit needs the Seed reader, including changes to the return clause.
+const offlineExamples = new Map([
+  [WEN4_PRESETS.c08.source, { name: '更相减损求等数', kind: 'subtractive_gcd', params: ['甲数', '乙数', '限燃'], arity: 3 }],
+  [WEN4_PRESETS.c09.source, { name: '算器历步', kind: 'step_countdown', params: ['初储', '定耗'], arity: 2 }],
+]);
 
 function computeF5CoinComparison() {
   const indep = [
@@ -1444,8 +1409,12 @@ function commitSealedDelta(preRoots, declaredFootprint, slotUpdates) {
 }
 
 export function evaluateDeterministicWen4(source, options = {}) {
+  const analysis = analyzeWen4Source(source, options);
+  return withExecution(analysis, options.turingArgs, { example: offlineExamples.get(source.trim()) });
+}
+
+function analyzeWen4Source(source, options) {
   const runtimeRefines = Array.isArray(options.runtimeRefines) ? options.runtimeRefines : [];
-  const turingArgs = options.turingArgs ?? { argA: 48, argB: 18, maxFuel: 32 };
   const syntaxIssues = scanSyntaxGuards(source);
   const env = extractStructuralDeclarations(source, syntaxIssues);
   const guituError = syntaxIssues.find((issue) => issue.code === 'E-GUITU-UNANCHORED')?.code ?? null;
@@ -1472,8 +1441,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
   let fiberSplitWitness = null;
   const hasStochF5 = source.includes('混') && source.includes('并');
   const f5Report = hasStochF5 ? computeF5CoinComparison() : null;
-  const hasTuring = env.execDecls.size > 0;
-  const turingTrace = hasTuring ? simulateTuringSubtractiveGcd(turingArgs.argA, turingArgs.argB, turingArgs.maxFuel) : null;
+  const hasTuring = env.execNames.length > 0;
 
   // Live `I × 临` FocusStack & `立喻曰` Dual-Ledger tracking
   let focusStack = [];
@@ -1716,7 +1684,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
     } else if (g === '立运曰' || (g === '运' && clauseText.includes('隶运'))) {
       activeTaint = joinWallTaint(activeTaint, makeWallTaint({ has_eff: true }));
       mutatedRoots.push('LedgerRoot', 'TaintRoot');
-      slotUpdates.LedgerRoot = `登记 Track B 图灵执行体 (${turingTrace?.frames.length ?? 1} 步轨迹，对数检查点步距=${turingTrace?.stride ?? 1})`;
+      slotUpdates.LedgerRoot = '登记执行声明，运行情况见运轨';
       slotUpdates.TaintRoot = `四壁格位: [${wallLabels(activeTaint).join('·')}] (单向停机屏障激活)`;
       polarity = '◇';
       changeNotes.push('引擎登记 ExecDecl [Eff]（JS 模拟描述，非核检查），未补良基秩证明前严禁入理 [S1]');
@@ -2430,9 +2398,6 @@ export function evaluateDeterministicWen4(source, options = {}) {
     overallVerdict = '缺';
   } else if (globalErrorCode || syntaxIssues.length > 0) {
     overallVerdict = '悖';
-  } else if (hasTuring && env.theorems.size === 0) {
-    const lastFrame = turingTrace.frames[turingTrace.frames.length - 1];
-    overallVerdict = lastFrame.status === 'HALTED_VALUE' ? '定 (运轨停机得值)' : '缺 (运轨燃尽)';
   } else if (env.chronicles.length > 0 && env.theorems.size === 0) {
     overallVerdict = holonomyLoop?.twisted ? '闭 (验账) · 环戾留缺' : '闭';
   } else if (transitions.some((t) => t.delta_phi.verdict === '逾') && env.theorems.size === 0) {
@@ -2474,7 +2439,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
     fiber_split_witness: fiberSplitWitness,
     f5_report: f5Report,
     f7_report: f7Report,
-    turing_trace: turingTrace,
+    turing_trace: null,
     error_codes: globalErrorCode ? [globalErrorCode] : [],
     focus_stack_summary: {
       final_stack: focusStack.map((f) => ({ ...f })),
@@ -2490,6 +2455,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
     // Analysis done here, in JS, on the source text: which track the text falls in,
     // which theorems it names, whether 归图 host bridges appear. Not a proof check.
     source_analysis: {
+      exec_names: env.execNames,
       semantic_track: guituError ? '归图未锚定' : hasTuring && env.theorems.size === 0
         ? 'Track B (Turing Exec Eff)'
         : (usesHostAnalysis
@@ -2937,11 +2903,11 @@ export function evaluateWen4Session(source, options = {}) {
 }
 
 function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-live', runtimeRefines = [], turingArgs } = {}) {
-  const det = evaluateDeterministicWen4(source, { runtimeRefines, turingArgs });
+  if (typeof callOp !== 'function') return evaluateDeterministicWen4(source, { runtimeRefines, turingArgs });
+  const det = analyzeWen4Source(source, { runtimeRefines });
+  const hasExec = det.source_analysis.exec_names.length > 0;
   // Seed frames do not resolve the 验于 anchor and cannot clear an unresolved declaration.
-  if (typeof callOp !== 'function' || det.source_analysis.guitu_error) {
-    return det;
-  }
+  if (det.source_analysis.guitu_error) return hasExec ? withoutExecution(det, det.error_code) : det;
   try {
     const wasmRes = callOp(10, {
       session_id: sessionId,
@@ -2949,6 +2915,9 @@ function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-li
       source,
       canon: CANON_VERSION,
     });
+    if (hasExec && (!wasmRes?.ok || wasmRes.error || wasmRes.error_code)) {
+      return withoutExecution(det, wasmRes?.error_code || 'E-EXEC-SESSION');
+    }
     if (wasmRes && !wasmRes.error) {
       const wasmSteps = Array.isArray(wasmRes.frames)
         ? wasmRes.frames
@@ -2959,45 +2928,6 @@ function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-li
         ? wasmSteps.map((wf, idx) => normalizeWasmFrame(wf, idx, det.transitions[Math.min(idx, Math.max(0, det.transitions.length - 1))]))
         : det.transitions;
       const topTaint = wasmRes.wall_taint ? makeWallTaint(wasmRes.wall_taint) : det.wall_taint;
-      let turingTrace = det.turing_trace;
-      if (Array.isArray(wasmRes.turing_execs) && wasmRes.turing_execs.length > 0 && turingArgs) {
-        try {
-          const run13 = callOp(13, {
-            session_id: sessionId,
-            args: [turingArgs.argA ?? 48, turingArgs.argB ?? 18, turingArgs.maxFuel ?? 32],
-            fuel_steps: Math.max(1, Number(turingArgs.maxFuel ?? 32)),
-          });
-          if (run13 && run13.ok && typeof run13.ticks_executed === 'number') {
-            const wasmFrames = [];
-            for (let t = 0; t <= Math.min(run13.ticks_executed, 256); t += 1) {
-              const s12 = callOp(12, { session_id: sessionId, target_tick: t });
-              const regs = s12?.state?.registers ?? {};
-              const st = s12?.state?.status ?? 'Running';
-              wasmFrames.push({
-                tick: t,
-                left: regs['左器'] ?? 0,
-                right: regs['右器'] ?? 0,
-                fuel: regs['余燃'] ?? s12?.state?.fuel_remaining ?? 0,
-                branch: `WASM Op 12 重放帧 (last_glyph=${s12?.state?.last_glyph ?? '循'}, replayed=${s12?.replayed_steps ?? 0})`,
-                status: st === 'Halted' ? 'HALTED_VALUE' : st,
-                verdict: s12?.state?.return_value != null ? `返 = ${s12.state.return_value}` : `状态: ${st}`,
-              });
-            }
-            if (wasmFrames.length > 0) {
-              turingTrace = {
-                argA: turingArgs.argA ?? 48,
-                argB: turingArgs.argB ?? 18,
-                maxFuel: turingArgs.maxFuel ?? 32,
-                stride: run13.checkpoint_stride ?? 1,
-                frames: wasmFrames,
-                checkpoints: det.turing_trace?.checkpoints ?? [],
-              };
-            }
-          }
-        } catch {
-          // Keep deterministic Turing trace on partial Op 12/13
-        }
-      }
       const liveCombEvents = Array.isArray(wasmRes.combinator_focus_events) && wasmRes.combinator_focus_events.length > 0
         ? wasmRes.combinator_focus_events
         : det.focus_stack_summary.combinator_events;
@@ -3011,7 +2941,7 @@ function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-li
         ? wasmRes.error_codes
         : det.error_codes;
 
-      return {
+      return withExecution({
         ...det,
         canon_version: wasmRes.canon_version ?? det.canon_version,
         engine_mode: 'LIVE_SEED_WASM',
@@ -3024,7 +2954,6 @@ function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-li
           ? wasmRes.first_unreasonable_idx
           : det.first_unreasonable_idx,
         transitions: mergedTransitions,
-        turing_trace: turingTrace,
         f7_report: evaluateF7CalculusPanel(callOp, source),
         focus_stack_summary: {
           ...det.focus_stack_summary,
@@ -3036,9 +2965,10 @@ function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-li
           boundary_violations: liveYuViolations,
           queries: det.yu_ledger.queries,
         },
-      };
+      }, turingArgs, { live: { callOp, sessionId, response: wasmRes } });
     }
   } catch {
+    if (hasExec) return withoutExecution(det, 'E-EXEC-SESSION');
     try {
       const op8 = callOp(8, { source });
       if (op8 && !op8.error) {
@@ -4085,7 +4015,6 @@ export function createWen4WorkbenchController({
     focusedCompoundWord: null,
     walkState: null,
     turingTick: 0,
-    turingArgs: { argA: 48, argB: 18, maxFuel: 32 },
     runtimeRefines: [],
     kangxiSpec,
     slotAtlasSpec,
@@ -4145,8 +4074,8 @@ export function createWen4WorkbenchController({
     }
     const eEl = getEl('w4-badge-engine');
     if (eEl) {
-      eEl.className = res.engine_mode.startsWith('LIVE') ? 'w4-badge is-ok' : 'w4-badge is-info';
-      eEl.textContent = res.engine_mode;
+      eEl.className = res.execution_error ? 'w4-badge is-warn' : res.engine_mode.startsWith('LIVE') ? 'w4-badge is-ok' : 'w4-badge is-info';
+      eEl.textContent = res.execution_error ? `${res.engine_mode} · 运轨不可用` : res.engine_mode;
     }
     const rEl = getEl('w4-badge-route');
     if (rEl) {
@@ -4832,6 +4761,17 @@ export function createWen4WorkbenchController({
       }
     }
 
+    const params = res.execution_params ?? [];
+    for (const [i, key] of ['a', 'b', 'fuel'].entries()) {
+      const label = getEl(`w4-name-${key}`);
+      if (label) label.textContent = params[i] ?? ['参数一', '参数二', '限燃'][i];
+      const field = getEl(key === 'fuel' ? 'w4-turing-fuel' : `w4-turing-arg-${key}`);
+      if (field) field.disabled = !params[i];
+    }
+    for (const key of ['prev', 'next', 'slider']) {
+      const control = getEl(`w4-turing-${key}`);
+      if (control) control.disabled = !res.turing_trace;
+    }
     const tSlider = getEl('w4-turing-slider');
     const tRegBox = getEl('w4-turing-registers');
     if (tRegBox) {
@@ -4841,7 +4781,17 @@ export function createWen4WorkbenchController({
           tSlider.setAttribute('max', '0');
           tSlider.value = '0';
         }
-        tRegBox.append(el(doc, 'div', { class: 'w4-kv-row' }, '图灵步进轴 (运)：载入含「立运曰…乃止」语料即可交互拖曳对数检查点步进帧。'));
+        const reason = {
+          'E-EXEC-UNSUPPORTED': '未执行。请选择一个支持的程序。离线 JS 只认更相减损与算器历步的完整原例。',
+          'E-EXEC-DESCRIPTOR': '未执行。运声明与引擎描述不符，请核对正文和 Seed 版本。',
+          'E-EXEC-ARGUMENTS': '未执行。参数须为 0 至 999999 的整数，预览步数为 1 至 4096。',
+          'E-RANK-PRECONDITION': '未执行。请核对参数，计步时定耗须大于零。',
+          'E-EXEC-REPLAY': '重放失败，已撤下整条轨迹。',
+        }[res.execution_error];
+        const message = res.execution_error
+          ? `${reason ?? '未取得完整运轨，请核对原文和 Seed 版本。'}（${res.execution_error}）`
+          : '可选「运·更相减损运」或「运·算器历步」查看每一步。';
+        tRegBox.append(el(doc, 'div', { class: 'w4-kv-row' }, message));
       } else {
         const frames = res.turing_trace.frames;
         const maxTick = Math.max(0, frames.length - 1);
@@ -4852,17 +4802,15 @@ export function createWen4WorkbenchController({
           tSlider.value = String(clampedTick);
         }
         const fr = frames[clampedTick];
-        tRegBox.append(
-          el(
-            doc,
-            'div',
-            { class: 'w4-kv-row' },
-            `步进帧 t = ${fr.tick} / ${maxTick} · 状态: ${fr.status}\n` +
-              `寄存器: 左器 = ${fr.left} · 右器 = ${fr.right} · 余燃 = ${fr.fuel}\n` +
-              `本步动作: ${fr.branch}\n` +
-              `裁决: ${fr.verdict} · 对数检查点槽数: ${res.turing_trace.checkpoints.length}/256 (步距 S=${res.turing_trace.stride})`,
-          ),
-        );
+        const trace = res.turing_trace;
+        const registers = Object.entries(fr.registers).map(([key, value]) => `${key} = ${value}`);
+        const summary = [
+          `${trace.name} · ${trace.engine} · 步进帧 ${fr.tick} / ${maxTick}`,
+          registers.join(' · '),
+          `${fr.branch} · ${fr.verdict}`,
+        ];
+        if (trace.checkpoints) summary.push(`检查点 ${trace.checkpoints.length} 个，步距 ${trace.stride}`);
+        tRegBox.append(el(doc, 'div', { class: 'w4-kv-row' }, summary.join('\n')));
       }
     }
   }
@@ -5116,10 +5064,18 @@ export function createWen4WorkbenchController({
       exportNote.textContent = '';
     }
     state.walkState = null;
+    const argument = key => {
+      const field = getEl(`w4-turing-${key}`);
+      if (!field) return undefined;
+      return field.value === '' ? NaN : Number(field.value);
+    };
     state.sessionResult = evaluateWen4Session(source, {
       callOp,
       runtimeRefines: state.runtimeRefines,
-      turingArgs: state.turingArgs,
+      turingArgs: {
+        argA: argument('arg-a'), argB: argument('arg-b'),
+        fuelLimit: argument('fuel'), maxFuel: argument('budget'),
+      },
       fidelityLedger: state.fidelityLedger,
     });
     const total = state.sessionResult.transitions.length;
@@ -5146,6 +5102,13 @@ export function createWen4WorkbenchController({
     state.runtimeRefines = [];
     const srcEl = getEl('w4-source');
     if (srcEl) srcEl.value = preset.source;
+    if (presetId === 'c08' || presetId === 'c09') {
+      const pair = presetId === 'c09' ? [10, 2] : [48, 18];
+      for (const [key, value] of Object.entries({ 'arg-a': pair[0], 'arg-b': pair[1], fuel: 32, budget: 32 })) {
+        const field = getEl(`w4-turing-${key}`);
+        if (field) field.value = String(value);
+      }
+    }
     for (const key of Object.keys(WEN4_PRESETS)) {
       const btn = getEl(`w4-preset-${key}`);
       if (btn) btn.setAttribute('aria-pressed', String(key === presetId));
@@ -5351,14 +5314,10 @@ export function createWen4WorkbenchController({
       renderTopRightVerification(state.sessionResult);
     });
 
-    getEl('w4-turing-exec-btn')?.addEventListener('click', () => {
-      state.turingArgs = {
-        argA: Number(getEl('w4-turing-arg-a')?.value ?? 48),
-        argB: Number(getEl('w4-turing-arg-b')?.value ?? 18),
-        maxFuel: Number(getEl('w4-turing-fuel')?.value ?? 32),
-      };
-      runEvaluation();
-    });
+    getEl('w4-turing-exec-btn')?.addEventListener('click', runEvaluation);
+    for (const key of ['arg-a', 'arg-b', 'fuel', 'budget']) {
+      getEl(`w4-turing-${key}`)?.addEventListener('input', runEvaluation);
+    }
     getEl('w4-turing-prev')?.addEventListener('click', () => {
       state.turingTick = Math.max(0, state.turingTick - 1);
       if (state.sessionResult) renderBottomRightChronicleAndTuring(state.sessionResult);
@@ -5426,14 +5385,18 @@ async function bootBrowser() {
   if (!document.getElementById('w4-source')) return;
 
   let callOp = null;
+  let moduleFound = false;
   try {
     const resp = await fetch('./dist/daoli_seed_wasm.wasm');
     if (resp.ok) {
+      moduleFound = true;
       const bytes = new Uint8Array(await resp.arrayBuffer());
       callOp = await createWasmClient(bytes);
     }
   } catch {
-    // Graceful offline deterministic controller fallback when WASM binary is absent
+    // Only use offline examples if Seed is absent. A broken binary must
+    // surface an error instead of silently running a different interpreter.
+    if (moduleFound) callOp = () => ({ ok: false, error: true, error_code: 'E-EXEC-MODULE' });
   }
 
   const kangxiSpec = await tryFetchJson([

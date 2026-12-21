@@ -13,6 +13,7 @@ import {
   createWasmClient,
   createWen4WorkbenchController,
   evaluateDeterministicWen4,
+  evaluateWen4Session,
   evaluateDriftEscalationLadder,
   evaluateIntersubjectiveMirror,
   lookupReadOnlyCompoundLens,
@@ -114,7 +115,7 @@ function createMockDocumentFromHtml(htmlText) {
     n.setAttribute('id', id);
     if (id === 'w4-turing-arg-a') n.value = '48';
     if (id === 'w4-turing-arg-b') n.value = '18';
-    if (id === 'w4-turing-fuel') n.value = '32';
+    if (id === 'w4-turing-fuel' || id === 'w4-turing-budget') n.value = '32';
   }
 
   return {
@@ -132,11 +133,12 @@ function runStaticPurityAndCspChecks() {
   const html = readFileSync(path.join(WEB_DIR, 'wen4_workbench.html'), 'utf8');
   const css = readFileSync(path.join(WEB_DIR, 'wen4_workbench.css'), 'utf8');
   const mjs = readFileSync(path.join(WEB_DIR, 'wen4_workbench.mjs'), 'utf8');
+  const execution = readFileSync(path.join(WEB_DIR, 'wen4_execution.mjs'), 'utf8');
   const selfTest = readFileSync(THIS_FILE, 'utf8');
 
   // 0. No fabricated kernel artefacts in the page source (REVIEW-2026-12-11, Wen 4 workbench row)
   for (const banned of ['True.intro', 'kernel_v2_cert', 'cert_bundle_digest', 'tamperTestActive', 'w4-tamper-cert-btn']) {
-    assert.ok(!mjs.includes(banned) && !html.includes(banned), `wen4 workbench must not contain ${banned}`);
+    assert.ok([mjs, execution, html].every(text => !text.includes(banned)), `wen4 workbench must not contain ${banned}`);
   }
 
   // 1. Strict CSP directives
@@ -155,17 +157,20 @@ function runStaticPurityAndCspChecks() {
 
   // 2. Zero DOM HTML-injection APIs, zero inline styles, zero eval
   const domSinkRe = new RegExp(['inner', 'HTML|outer', 'HTML|insertAdjacent', 'HTML|document\\.write'].join(''));
-  assert.ok(!domSinkRe.test(mjs), 'Forbidden HTML injection sink found in wen4_workbench.mjs');
+  for (const script of [mjs, execution]) {
+    assert.ok(!domSinkRe.test(script), 'Forbidden HTML injection sink found in workbench script');
+    assert.ok(!/\beval\s*\(|\bnew\s+Function\b/.test(script), 'Forbidden dynamic code evaluation in workbench script');
+    assert.ok(!/\.style\b|setAttribute\s*\(\s*['"]style['"]/.test(script), 'Inline styles forbidden in workbench script');
+  }
   assert.ok(!domSinkRe.test(html), 'Forbidden HTML injection sink found in wen4_workbench.html');
-  assert.ok(!/\beval\s*\(|\bnew\s+Function\b/.test(mjs), 'Forbidden dynamic code evaluation in wen4_workbench.mjs');
   assert.ok(!/\bstyle\s*=/.test(html), 'Inline style= attribute forbidden in wen4_workbench.html');
-  assert.ok(!/\.style\b|setAttribute\s*\(\s*['"]style['"]/.test(mjs), 'Inline style manipulation forbidden in wen4_workbench.mjs');
 
   // 3. Zero external URLs, zero local home-directory host paths, zero legacy story words, zero bit-golf residue
   for (const [label, content] of [
     ['wen4_workbench.html', html],
     ['wen4_workbench.css', css],
     ['wen4_workbench.mjs', mjs],
+    ['wen4_execution.mjs', execution],
     ['test_wen4_workbench.mjs', selfTest],
   ]) {
     for (const badPath of BANNED_HOST_PREFIXES) {
@@ -180,6 +185,7 @@ function runStaticPurityAndCspChecks() {
     ['wen4_workbench.html', html],
     ['wen4_workbench.css', css],
     ['wen4_workbench.mjs', mjs],
+    ['wen4_execution.mjs', execution],
   ]) {
     for (const sw of BANNED_LEGACY_STORY_WORDS) {
       assert.ok(!content.includes(sw), `${label} contains banned legacy story word '${sw}'`);
@@ -298,7 +304,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 17 presets
+  // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 18 presets
   // `verdictSub` is what the page shows given the statement-fidelity ledger: a preset with a
   // sentence the checked path reports as not yet formalised never reads 定, whatever the
   // engine says (`engineSub`). `pureS1` is about walls only; `fidelity` is the ledger's word.
@@ -309,6 +315,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
     { id: 'c01', title: '器守不竭', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
     { id: 'c05', title: '理二述理一', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
     { id: 'c08', title: '更相减损运', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
+    { id: 'c09', title: '算器历步', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [CHK] },
     { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', engineSub: '闭', pureS1: false, fidelity: [] },
     { id: 'c11', title: '寒驿共炉', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
     { id: 'c13', title: '拿之五态', verdictSub: '五态完备', engineSub: '五态完备', pureS1: false, fidelity: [] },
@@ -616,7 +623,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
     'Wave 2 c21 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
   );
 
-  console.log('PASS [2/6] 5 genres + Wave 1/2/3 + Diff (14 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
+  console.log('PASS [2/6] 5 genres + Wave 1/2/3 + Diff (18 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
 }
 
 function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
@@ -1070,6 +1077,162 @@ function runIntersubjectiveMirrorChecks(html, kangxiSpec) {
   console.log('PASS [Wave3] Intersubjective multi-agent mirror calibration (all 4 regimes & DOM integration)');
 }
 
+// Reproduce both wrong answers through the same client and controls as the page.
+function checkProgramPreview(html, callOp) {
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, callOp });
+  ctrl.bindEvents();
+  const field = key => doc.getElementById('w4-turing-' + key);
+  const text = () => doc.collectText(field('registers'));
+  const run = () => {
+    field('exec-btn').dispatch('click');
+    return ctrl.state.sessionResult;
+  };
+  const edit = source => {
+    const editor = doc.getElementById('w4-source');
+    editor.value = source;
+    editor.dispatch('input');
+    return ctrl.state.sessionResult;
+  };
+  const gcd = ctrl.loadPreset('c08');
+  assert.deepEqual(gcd.turing_trace?.args, [48, 18, 32]);
+  assert.equal(gcd.turing_trace.frames.at(-1).return_value, '6');
+  assert.equal(gcd.turing_trace.engine, callOp ? 'Seed WASM' : 'JS 原例');
+  const renamed = edit(WEN4_PRESETS.c08.source.replaceAll('左器', '西器').replaceAll('甲数', '甲值'));
+  if (callOp) {
+    assert.equal(renamed.turing_trace?.frames.at(-1).return_value, '6');
+    assert.equal(doc.getElementById('w4-name-a').textContent, '甲值');
+    assert.match(text(), /西器 = 6/);
+    assert.doesNotMatch(text(), /左器/);
+  } else {
+    assertUnavailable(renamed, 'E-EXEC-UNSUPPORTED');
+  }
+  const changed = edit(WEN4_PRESETS.c08.source.replace('返左器', '返零'));
+  assertUnavailable(changed);
+  assert.match(text(), /未执行|未取得/);
+  assert.doesNotMatch(text(), /返 = 6/);
+  assert.equal(field('slider').disabled, true);
+  assertUnavailable(edit(WEN4_PRESETS.c08.source.repeat(2)));
+
+  // Source fuel is program input. A shorter preview budget merely suspends.
+  ctrl.loadPreset('c08');
+  field('budget').value = '1';
+  assert.equal(run().turing_trace.frames.at(-1).status, 'SuspendedCheckpoint');
+  field('budget').value = '32';
+  field('fuel').value = '1';
+  assert.equal(run().turing_trace.frames.at(-1).return_value, '缺');
+  field('fuel').value = '4';
+  field('budget').value = '4';
+  assert.equal(run().turing_trace.frames.at(-1).return_value, '6');
+
+  const count = ctrl.loadPreset('c09');
+  assert.equal(field('fuel').disabled, true);
+  assert.equal(doc.getElementById('w4-name-b').textContent, '定耗');
+  assert.deepEqual(count.turing_trace?.args, [10, 2]);
+  assert.equal(count.turing_trace.frames.at(-1).return_value, '4');
+  assert.match(text(), /步数 = 4/);
+  assert.match(text(), /现储 = 2/);
+  assert.doesNotMatch(text(), /左器|右器/);
+  field('slider').value = '1';
+  field('slider').dispatch('input');
+  assert.match(text(), /现储 = 8/);
+  field('arg-b').value = '0';
+  assertUnavailable(run(), 'E-RANK-PRECONDITION');
+  assert.doesNotMatch(text(), /步数 = 4/);
+  if (callOp) {
+    // Without the promotion, zero drain can run but cannot return a value here.
+    const raw = edit(WEN4_PRESETS.c09.source.split('立律曰')[0]);
+    assert.equal(raw.turing_trace?.frames.at(-1).status, 'SuspendedCheckpoint');
+    assert.equal(raw.turing_trace.frames.at(-1).registers.现储, 10);
+    ctrl.loadPreset('c09');
+  }
+  field('arg-b').value = '';
+  assertUnavailable(run(), 'E-EXEC-ARGUMENTS');
+  field('arg-a').value = '302';
+  field('arg-b').value = '1';
+  field('budget').value = '310';
+  const long = run().turing_trace;
+  assert.equal(long.frames.at(-1).return_value, '301');
+  assert.equal(long.frames.at(-1).tick, 302);
+  if (callOp) assert.ok(long.checkpoints.length < long.frames.length);
+  const changedCount = edit(WEN4_PRESETS.c09.source.replace('返步数', '返现储'));
+  assertUnavailable(changedCount);
+  if (callOp) {
+    assert.match(changedCount.overall_verdict, /^悖/);
+    assert.ok(changedCount.error_codes.includes('E-EXEC-UNSUPPORTED'));
+    assert.ok(changedCount.error_codes.includes('E-TOTALITY-LEAK'));
+  }
+  console.log(`PASS ${callOp ? 'WASM' : 'offline'} program previews: return edits, independent budgets, registers, long replay`);
+}
+
+function assertUnavailable(result, code) {
+  assert.equal(result.turing_trace, null);
+  assert.ok(result.execution_error);
+  assert.doesNotMatch(result.overall_verdict, /^定/);
+  if (code) assert.equal(result.execution_error, code);
+}
+
+function checkSessionFailures() {
+  const errors = ['E-EXEC-UNSUPPORTED', 'E-TOTALITY-LEAK'];
+  const rejected = evaluateWen4Session(WEN4_PRESETS.c09.source.replace('返步数', '返现储'), {
+    callOp: (op, req) => ({
+      ok: true, session_id: req.session_id, verdict: '悖（升格）', error_codes: errors,
+      turing_execs: [{ name: '算器历步', kind: 'unsupported' }],
+    }),
+  });
+  assertUnavailable(rejected, 'E-EXEC-UNSUPPORTED');
+  assert.equal(rejected.overall_verdict, '悖（升格）');
+  assert.deepEqual(rejected.error_codes, errors);
+  const source = WEN4_PRESETS.c08.source;
+  for (const onOpen of [
+    () => { throw new Error('missing module'); },
+    () => ({ ok: false, error_code: 'SESSION_NOT_FOUND' }),
+    // The previous binary exposes no kind or arity. Never run the old heuristic.
+    req => ({
+      ok: true, session_id: req.session_id,
+      turing_execs: [{ name: '更相减损求等数', params: ['甲数', '乙数', '限燃'] }],
+    }),
+  ]) {
+    const ops = [];
+    assertUnavailable(evaluateWen4Session(source, { callOp: (op, req) => {
+      ops.push(op);
+      return op === 10 ? onOpen(req) : {};
+    } }));
+    assert.ok(!ops.includes(13));
+  }
+}
+
+function checkReplayFailures(callOp) {
+  const source = WEN4_PRESETS.c09.source;
+  const attempts = [];
+  const run = modify => evaluateWen4Session(source, {
+    turingArgs: { argA: 10, argB: 2, maxFuel: 32 },
+    callOp(op, req) {
+      if (op === 13) attempts.push(req);
+      return modify(op, req, callOp(op, req));
+    },
+  });
+  const rejected = run((op, req, response) => op === 13
+    ? { ok: false, error_code: 'E-RANK-PRECONDITION' } : response);
+  assertUnavailable(rejected, 'E-RANK-PRECONDITION');
+  assert.deepEqual(attempts[0].args, [10, 2]);
+  assert.equal(attempts[0].fuel_steps, 32);
+  assertUnavailable(run((op, req, response) => op === 13
+    ? { ...response, state: null } : response), 'E-EXEC-RUN');
+  assertUnavailable(run((op, req, response) => op === 12 && req.target_tick === 2
+    ? { ...response, exec_name: '别器' } : response), 'E-EXEC-REPLAY');
+  assertUnavailable(run((op, req, response) => {
+    if (op === 12 && req.target_tick === 2) delete response.state.registers.现储;
+    return response;
+  }), 'E-EXEC-REPLAY');
+  assertUnavailable(run((op, req, response) => op === 12 && req.target_tick === 5
+    ? { ...response, state: { ...response.state, return_value: '2' } } : response), 'E-EXEC-REPLAY');
+  assertUnavailable(run((op, req, response) => {
+    if (op === 12) throw new Error('replay interrupted');
+    return response;
+  }), 'E-EXEC-CALL');
+}
+
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   // 1. Mock WASM Op 10 adapter verification
   const doc = createMockDocumentFromHtml(html);
@@ -1101,13 +1264,15 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   console.log('PASS [5/6] WASM Op 10 dual-mode client adapter; kernel state stays not-checked');
 
   // 2. Optional live WASM binary verification if `daoli_seed_wasm.wasm` is already present
-  const wasmPath = SEED_WASM_CANDIDATES.find((p) => existsSync(p));
+  const wasmPath = process.env.WEN4_SEED_WASM || SEED_WASM_CANDIDATES.find((p) => existsSync(p));
   if (!wasmPath) {
     console.log('PASS [6/6] Live daoli_seed_wasm.wasm not yet built in dist/target; deterministic 05 engine fallback verified');
     return;
   }
   const bytes = new Uint8Array(readFileSync(wasmPath));
   const liveCallOp = await createWasmClient(bytes);
+  checkProgramPreview(html, liveCallOp);
+  checkReplayFailures(liveCallOp);
   const liveDoc = createMockDocumentFromHtml(html);
   const liveCtrl = createWen4WorkbenchController({ doc: liveDoc, callOp: liveCallOp, kangxiSpec });
   liveCtrl.bindEvents();
@@ -1183,7 +1348,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 17-preset E2E + F7/归图/Diff + 开维 + Op17/18 + FocusStack/Yu + ZoomSpan verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 18-preset E2E + F7/归图/Diff + 开维 + Op17/18 + FocusStack/Yu + ZoomSpan verified`);
 }
 
 async function main() {
@@ -1192,6 +1357,8 @@ async function main() {
   const slotAtlasSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'slot_fiber_atlas.json'), 'utf8'));
   const compoundSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'compound_dynamics_v1.json'), 'utf8'));
   const fidelityLedger = JSON.parse(readFileSync(path.join(SPEC_DIR, 'statement_fidelity_ledger.json'), 'utf8'));
+  checkProgramPreview(html, null);
+  checkSessionFailures();
   runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger);
   runFidelityLedgerAbsentCheck(html, kangxiSpec);
   runProofBodyDeletionChecks(html, kangxiSpec);

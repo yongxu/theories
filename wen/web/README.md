@@ -107,6 +107,15 @@ Click the top-right toggle to inspect all 9 specialist tabs:
 
 ### Zero-Story `04c` Seed Workbench ([`seed_workbench.html`](seed_workbench.html)) & Wen 4.0 Workbench ([`wen4_workbench.html`](wen4_workbench.html))
 
+打开[运轨预览](http://127.0.0.1:8787/wen4_workbench.html)，选「运·算器历步」，输入 10 和 2。现储从 10 到 8、6、4、2，最后一步返回 4。预览步数改为 4 时应暂停，改为 5 时才见返回值。换「运·更相减损运」，48、18、32 返回 6。把「返左器」改为「返零」，应明确拒绝预览。程序的限燃耗尽可能返回「缺」，预览步数用尽只表示还没看完。
+
+纯 JavaScript 只认这两份原例。Seed 另能识别限定格式的改名，内部缩进也参与识别。旧二进制缺少程序说明时请在仓库根重新构建，刷新页面。[接口与证明范围](../README.md#countdown)。
+
+```sh
+cargo build --locked --manifest-path wen/Cargo.toml -p daoli-seed-wasm --release --target wasm32-unknown-unknown
+cp wen/target/wasm32-unknown-unknown/release/daoli_seed_wasm.wasm wen/web/dist/
+```
+
 Coexists cleanly alongside the default 3-Screen Living Workbench (`index.html` / `living_workbench.mjs` untouched). Served at `http://127.0.0.1:8787/seed_workbench.html` under the same strict zero-external-URL CSP (`0` `innerHTML`, `0` inline styles, `0` hardcoded story rules), powered by `daoli_seed_wasm.wasm` (`277,600 B`, `0` imports, `0` floats, `canon_version: "04c-first-principles"` — refreshed by `node --no-maglev wen/web/copy_wasm.mjs` while keeping frozen `daoli_kernel_wasm.wasm` untouched), and paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py) (`205` LOC), `0`-TCB exact-`Fraction` replayer [`../referee-py/wen_witness_replay.py`](../referee-py/wen_witness_replay.py) (`197` LOC), and standalone `0`-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean) (`72` theorems, `282/282` `[]`). Bracketless Wen 4.0 inspection is served alongside at [`wen4_workbench.html`](wen4_workbench.html).
 
 ### 诚实双账本与 Phase C-1/C-2 引擎切换 · Honest Ledgers & Phase C-1/C-2 Engine Transition

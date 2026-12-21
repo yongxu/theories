@@ -83,27 +83,12 @@ pub struct ExecDeclSpec {
 }
 
 impl ExecDeclSpec {
-    // The live view recognizes the loop shape. Proof checking stays in the kernel.
-    fn countdown_names(&self) -> Option<(String, String)> {
-        let (params, name, body) = (self.params.as_slice(), &self.name, &self.body);
-        if name.is_empty()
-            || !name
-                .chars()
-                .all(|ch| ('\u{4e00}'..='\u{9fff}').contains(&ch))
-        {
-            return None;
-        }
-        let [n, c] = params else { return None };
-        let mut parts = body
-            .trim()
-            .strip_suffix("乃止。")?
-            .split('；')
-            .map(str::trim);
-        let init = parts.next()?;
-        let (x, rest) = init.strip_prefix('令')?.split_once('为')?;
-        let (_, counter) = rest.split_once("，令")?;
-        let k = counter.strip_suffix("为零")?;
-        let vars = [n.as_str(), c.as_str(), x, k];
+    // In particular, the branch parser looks for 循至 inside the arm text.
+    fn contains_control_word(name: &str) -> bool {
+        name.contains("循至") || name.contains("乃止") || name.contains("合归")
+    }
+
+    fn check_names(&self, vars: &[&str], counter: Option<usize>) -> Option<()> {
         for (i, var) in vars.iter().enumerate() {
             // A variable must not parse as a literal, operator, or the return marker 缺.
             let ident = *var;
@@ -118,16 +103,17 @@ impl ExecDeclSpec {
                     | "空字列"
                     | "空序阵"
                     | "取堆顶"
-            ) || ident.contains("位与")
+            ) || Self::contains_control_word(ident)
+                || ident.contains("位与")
                 || ident.contains("左移")
                 || ident.contains("右移")
                 || (ident.contains('余')
-                    && (i == 3
+                    && (Some(i) == counter
                         || !ident.starts_with('余')
                         || ident.chars().skip(1).any(|x| x == '余')))
                 || var.is_empty()
                 || vars[..i].contains(var)
-                || *var == name
+                || *var == self.name
                 || var.chars().any(|ch| {
                     !('\u{4e00}'..='\u{9fff}').contains(&ch)
                         || "零一二两三四五六七八九十百千万亿继损益为不逾或且同异以于之乘除非"
@@ -137,18 +123,81 @@ impl ExecDeclSpec {
                 return None;
             }
         }
-        if init != format!("令{x}为{n}，令{k}为零")
-            || parts.next()? != format!("循至{x}不逾{c}乃止：易{x}为{x}损{c}，易{k}为继{k}")
-            || parts.next()? != format!("返{k}。")
-            || parts.next().is_some()
+        Some(())
+    }
+
+    // A preview is available only for these *complete* loop shapes. Bind names
+    // at the initializers and check every subsequent use through the return.
+    // The enclosing declaration must also have the exact natural-number header.
+    fn preview_kind(&self) -> Option<TuringProgramKind> {
+        if self.name.is_empty()
+            || Self::contains_control_word(&self.name)
+            || !self.name.chars().all(|ch| ('\u{4e00}'..='\u{9fff}').contains(&ch))
         {
             return None;
         }
-        Some((x.into(), k.into()))
+        // A newline after 乃止： starts an indented block. Trimming each
+        // clause separately could move an assignment or branch out of it.
+        let body = self.body.trim().replace("\r\n", "\n");
+        let (init, _) = body.split_once('；')?;
+        let mut locals = init.split('，').map(|binding| {
+            binding.strip_prefix('令')?.split_once('为').map(|(local, _)| local)
+        });
+        let x = locals.next()??;
+        let (kind, expected) = match self.params.as_slice() {
+            [n] => {
+                self.check_names(&[n, x], None)?;
+                (
+                    TuringProgramKind::UnboundedIncrement { cur: x.into() },
+                    format!("令{x}为{n}；
+  循至{x}同零乃止：易{x}为继{x}；
+  返{x}。乃止。"),
+                )
+            }
+            [n, c] => {
+                let k = locals.next()??;
+                self.check_names(&[n, c, x, k], Some(3))?;
+                (
+                    TuringProgramKind::StepCountdown {
+                        cur: x.into(),
+                        drain: c.clone(),
+                        steps: k.into(),
+                    },
+                    format!("令{x}为{n}，令{k}为零；
+  循至{x}不逾{c}乃止：易{x}为{x}损{c}，易{k}为继{k}；
+  返{k}。乃止。"),
+                )
+            }
+            [a, b, limit] => {
+                let y = locals.next()??;
+                let f = locals.next()??;
+                self.check_names(&[a, b, limit, x, y, f], None)?;
+                (
+                    TuringProgramKind::SubtractiveGcd {
+                        left: x.into(),
+                        right: y.into(),
+                        fuel: f.into(),
+                    },
+                    format!("令{x}为{a}，令{y}为{b}，令{f}为{limit}；
+  循至{x}同{y}或{f}同零乃止：
+    易{f}为{f}损一；
+    分{x}与{y}之大小：
+      或{x}逾{y}，易{x}为{x}损{y}；
+      或{y}逾{x}，易{y}为{y}损{x}；
+      合归；
+  分{f}同零或逾零：
+    或{f}同零且{x}异{y}，返缺；
+    或{x}同{y}，返{x}；
+    合归。乃止。"),
+                )
+            }
+            _ => return None,
+        };
+        (body == expected).then_some(kind)
     }
 
     fn matches_countdown(&self, prop: &str) -> bool {
-        let Some((cur, _)) = self.countdown_names() else {
+        let Some(TuringProgramKind::StepCountdown { cur, .. }) = self.preview_kind() else {
             return false;
         };
         let [n, c] = self.params.as_slice() else {
@@ -214,43 +263,47 @@ pub enum TuringProgramKind {
     UnboundedIncrement { cur: String },
 }
 
-impl TuringExecSession {
-    pub fn new(spec: &ExecDeclSpec, args: &[i64], fuel_limit: u64) -> Self {
-        let mut regs = BTreeMap::new();
-        for (i, p) in spec.params.iter().enumerate() {
-            regs.insert(p.clone(), *args.get(i).unwrap_or(&0));
+impl TuringProgramKind {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::SubtractiveGcd { .. } => "subtractive_gcd",
+            Self::StepCountdown { .. } => "step_countdown",
+            Self::UnboundedIncrement { .. } => "unbounded_increment",
         }
+    }
+}
 
-        let kind = if let Some((cur, steps)) = spec.countdown_names() {
-            let init = *args.first().unwrap_or(&10);
-            let drain = *args.get(1).unwrap_or(&2);
-            regs.insert(cur.clone(), init);
-            regs.insert(spec.params[1].clone(), drain);
-            regs.insert(steps.clone(), 0);
-            TuringProgramKind::StepCountdown {
-                cur,
-                drain: spec.params[1].clone(),
-                steps,
+impl TuringExecSession {
+    /// Create a session only for a supported loop and complete natural-number
+    /// arguments. Missing inputs have no implicit example values.
+    pub fn new(spec: &ExecDeclSpec, args: &[i64], fuel_limit: u64) -> Result<Self, &'static str> {
+        let kind = spec.preview_kind().ok_or("E-EXEC-UNSUPPORTED")?;
+        if spec.promoted_to_yong && !matches!(args, [n, c] if *n >= 0 && *c > 0) {
+            return Err("E-RANK-PRECONDITION");
+        }
+        if args.len() != spec.params.len() || args.iter().any(|n| *n < 0)
+            || (matches!(kind, TuringProgramKind::UnboundedIncrement { .. })
+                && args[0].checked_add_unsigned(fuel_limit).is_none())
+            || (matches!(kind, TuringProgramKind::StepCountdown { .. })
+                && args[1] == 0 && fuel_limit > i64::MAX as u64)
+        {
+            return Err("E-EXEC-ARGUMENTS");
+        }
+        let mut regs: BTreeMap<_, _> = spec.params.iter().cloned().zip(args.iter().copied()).collect();
+        match &kind {
+            TuringProgramKind::SubtractiveGcd { left, right, fuel } => {
+                regs.insert(left.clone(), args[0]);
+                regs.insert(right.clone(), args[1]);
+                regs.insert(fuel.clone(), args[2]);
             }
-        } else if spec.body.contains("左器") && spec.body.contains("右器") {
-            let a = *args.first().unwrap_or(&48);
-            let b = *args.get(1).unwrap_or(&18);
-            let lim = *args.get(2).unwrap_or(&(fuel_limit as i64));
-            regs.insert(String::from("左器"), a);
-            regs.insert(String::from("右器"), b);
-            regs.insert(String::from("余燃"), lim);
-            TuringProgramKind::SubtractiveGcd {
-                left: String::from("左器"),
-                right: String::from("右器"),
-                fuel: String::from("余燃"),
+            TuringProgramKind::StepCountdown { cur, steps, .. } => {
+                regs.insert(cur.clone(), args[0]);
+                regs.insert(steps.clone(), 0);
             }
-        } else {
-            let init = *args.first().unwrap_or(&1);
-            regs.insert(String::from("现值"), init);
-            TuringProgramKind::UnboundedIncrement {
-                cur: String::from("现值"),
+            TuringProgramKind::UnboundedIncrement { cur } => {
+                regs.insert(cur.clone(), args[0]);
             }
-        };
+        }
 
         let initial_state = TuringMachineState {
             tick: 0,
@@ -264,14 +317,14 @@ impl TuringExecSession {
             tick: 0,
             state: initial_state.clone(),
         }];
-        Self {
+        Ok(Self {
             exec_name: spec.name.clone(),
             kind,
             initial_state: initial_state.clone(),
             current: initial_state,
             checkpoints,
             stride: 1,
-        }
+        })
     }
 
     fn step_one_state(kind: &TuringProgramKind, st: &mut TuringMachineState) {
@@ -280,8 +333,6 @@ impl TuringExecSession {
         }
         if st.fuel_remaining == 0 {
             st.status = TuringStatus::FuelExhausted;
-            st.return_value = Some(String::from("缺"));
-            st.last_glyph = String::from("缺");
             return;
         }
         st.tick += 1;
@@ -314,6 +365,10 @@ impl TuringExecSession {
                         st.status = TuringStatus::Halted;
                         st.return_value = Some(format!("{}", nl));
                         st.last_glyph = String::from("返");
+                    } else if rem == 1 {
+                        st.status = TuringStatus::FuelExhausted;
+                        st.return_value = Some(String::from("缺"));
+                        st.last_glyph = String::from("缺");
                     }
                 }
             }
@@ -387,6 +442,11 @@ impl TuringExecSession {
                 TuringStatus::Halted | TuringStatus::FuelExhausted
             )
         {
+            if self.current.fuel_remaining == 0 {
+                // Only the program's own 限燃 can produce 返缺. Exhausting
+                // the preview allowance leaves the execution suspended.
+                break;
+            }
             Self::step_one_state(&self.kind, &mut self.current);
             executed += 1;
             self.maybe_record_checkpoint();
@@ -399,10 +459,12 @@ impl TuringExecSession {
 
     /// Deterministically replay from the nearest preceding checkpoint `c <= target_tick`.
     pub fn scrub_to_tick(&self, target_tick: u64) -> (TuringMachineState, u64) {
-        let clamped = target_tick.min(self.current.tick);
+        if target_tick >= self.current.tick {
+            return (self.current.clone(), 0);
+        }
         let mut base_cp = &self.checkpoints[0];
         for cp in &self.checkpoints {
-            if cp.tick <= clamped {
+            if cp.tick <= target_tick {
                 base_cp = cp;
             } else {
                 break;
@@ -410,7 +472,7 @@ impl TuringExecSession {
         }
         let mut st = base_cp.state.clone();
         let mut replayed = 0u64;
-        while st.tick < clamped
+        while st.tick < target_tick
             && !matches!(st.status, TuringStatus::Halted | TuringStatus::FuelExhausted)
         {
             Self::step_one_state(&self.kind, &mut st);
@@ -442,6 +504,14 @@ impl TuringExecSession {
     }
 }
 
+fn exec_error(code: &str) -> Vec<u8> {
+    json::stringify(&V::object(&[
+        ("ok", V::Bool(false)),
+        ("error_code", V::from(code)),
+    ]))
+    .into_bytes()
+}
+
 /// Persistent Wen 4.0 live session workspace.
 pub struct SessionWorkspace {
     pub session_id: String,
@@ -451,12 +521,32 @@ pub struct SessionWorkspace {
     pub clause_cache: Vec<ClauseCacheEntry>,
     pub clause_cache_hits: u64,
     pub exec_decls: BTreeMap<String, ExecDeclSpec>,
+    // Recognition never creates a trace. Only Op 13 with actual inputs does.
+    preview_kinds: BTreeMap<String, TuringProgramKind>,
     pub turing_sessions: BTreeMap<String, TuringExecSession>,
     pub error_codes: Vec<String>,
     pub first_unreasonable_idx: Option<usize>,
 }
 
 impl SessionWorkspace {
+    // A declaration can be known to the parser yet have no executable preview.
+    // Never select a different declaration just because it is runnable.
+    fn exec_name(&self, req: &V) -> Result<String, &'static str> {
+        let name = match req.get("exec_name") {
+            Some(V::String(name)) => name,
+            Some(_) => return Err("E-EXEC-ARGUMENTS"),
+            None if self.exec_decls.len() > 1 => return Err("E-EXEC-AMBIGUOUS"),
+            None => self.exec_decls.keys().next().ok_or("TURING_SESSION_NOT_FOUND")?,
+        };
+        if !self.exec_decls.contains_key(name) {
+            return Err("TURING_SESSION_NOT_FOUND");
+        }
+        if !self.preview_kinds.contains_key(name) {
+            return Err("E-EXEC-UNSUPPORTED");
+        }
+        Ok(name.clone())
+    }
+
     pub fn new(session_id: impl Into<String>) -> Self {
         Self {
             session_id: session_id.into(),
@@ -466,6 +556,7 @@ impl SessionWorkspace {
             clause_cache: Vec::new(),
             clause_cache_hits: 0,
             exec_decls: BTreeMap::new(),
+            preview_kinds: BTreeMap::new(),
             turing_sessions: BTreeMap::new(),
             error_codes: Vec::new(),
             first_unreasonable_idx: None,
@@ -563,7 +654,6 @@ fn split_wen4_statements(source: &str) -> Vec<StatementSlice> {
         if rest.starts_with("立运曰") {
             let mut cur = start;
             let mut quote_depth = 0usize;
-            let mut loop_depth = 0usize;
             while cur < bytes.len() {
                 let tail = &source[cur..];
                 if tail.starts_with('「') {
@@ -576,21 +666,11 @@ fn split_wen4_statements(source: &str) -> Vec<StatementSlice> {
                     cur += '」'.len_utf8();
                     continue;
                 }
-                if quote_depth == 0 {
-                    if tail.starts_with("循至") {
-                        loop_depth += 1;
-                        cur += "循至".len();
-                        continue;
-                    }
-                    if tail.starts_with("乃止：") && loop_depth > 0 {
-                        loop_depth -= 1;
-                        cur += "乃止：".len();
-                        continue;
-                    }
-                    if tail.starts_with("乃止。") && loop_depth == 0 {
-                        cur += "乃止。".len();
-                        break;
-                    }
+                // Like the elab lexer, only 乃止。 ends the declaration.
+                // A 循至 inside a rejected name must not swallow the next one.
+                if quote_depth == 0 && tail.starts_with("乃止。") {
+                    cur += "乃止。".len();
+                    break;
                 }
                 let ch = tail.chars().next().unwrap();
                 cur += ch.len_utf8();
@@ -901,6 +981,9 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
         && stmts.len() == ws.clause_cache.len()
         && opts.valuations.is_empty()
         && opts.yuan_forbids.is_empty()
+        // Op 13 appended execution frames to the slab. Reloading source
+        // must also discard those frames and their Op 12 checkpoints.
+        && ws.turing_sessions.is_empty()
         && !ws.slab.view().frames().is_empty();
 
     if exact_hit {
@@ -918,6 +1001,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
     ws.slab.reset_to_initial();
     ws.clause_cache.clear();
     ws.exec_decls.clear();
+    ws.preview_kinds.clear();
     ws.turing_sessions.clear();
     ws.error_codes.clear();
     ws.first_unreasonable_idx = None;
@@ -1330,10 +1414,10 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 .map(|x| trim_end_punct(x).to_string())
                 .filter(|x| !x.is_empty())
                 .collect();
-            if !ws.exec_decls.contains_key(&name)
-                && params.len() == 2
-                && head == format!("{name}，入{}、{}皆属自然数", params[0], params[1])
-            {
+            let suffix = if params.len() == 1 { "属自然数" } else { "皆属自然数" };
+            let header_ok = !ws.exec_decls.contains_key(&name)
+                && head == format!("{name}，入{}{suffix}", params.join("、"));
+            if header_ok && params.len() == 2 {
                 rank_headers.insert(name.clone());
             } else {
                 rank_headers.remove(&name);
@@ -1344,9 +1428,13 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 body: body.to_string(),
                 promoted_to_yong: false,
             };
-            let t_sess = TuringExecSession::new(&spec, &[], opts.fuel_quantum);
+            ws.preview_kinds.remove(&name);
+            let kind = spec.preview_kind().filter(|_| header_ok);
+            let supported = kind.is_some();
+            if let Some(kind) = kind {
+                ws.preview_kinds.insert(name.clone(), kind);
+            }
             ws.exec_decls.insert(name.clone(), spec);
-            ws.turing_sessions.insert(name.clone(), t_sess);
             write_syms.insert(name.clone());
 
             run_action(
@@ -1356,13 +1444,17 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     span,
                     added_taint: WallTaint::eff(),
                     discharge_eff: false,
-                    error_code: None,
-                    verdict: EpistemicVerdict::Ding,
+                    error_code: (!supported).then(|| String::from("E-EXEC-UNSUPPORTED")),
+                    verdict: if supported { EpistemicVerdict::Ding } else { EpistemicVerdict::Que },
                     yuan_stance: None,
                     chronicle: Some(ChronicleRecord {
                         epoch: active_epoch.clone(),
                         source: name.clone(),
-                        text: format!("登记 Track B 图灵执行体 {}", name),
+                        text: if supported {
+                            format!("登记 Track B 图灵执行体 {}", name)
+                        } else {
+                            format!("未执行「{}」，当前预览不支持此写法", name)
+                        },
                         wall: WallTaint::eff(),
                     }),
                 },
@@ -1376,7 +1468,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         exec_name: name,
                         tick: 0,
                         fuel_remaining: opts.fuel_quantum,
-                        status: String::from("Registered"),
+                        status: String::from(if supported { "Registered" } else { "Unsupported" }),
                     },
                 },
             );
@@ -3363,7 +3455,10 @@ fn handle_lilu(
         } else {
             // Never run a simulated countdown for an unrecognised promotion.
             if let Some(exec_name) = cited_exec.filter(|_| prop_s.contains("升格为用")) {
-                ws.turing_sessions.remove(&exec_name);
+                ws.preview_kinds.remove(&exec_name);
+                if let Some(decl) = ws.exec_decls.get_mut(&exec_name) {
+                    decl.promoted_to_yong = false;
+                }
             }
             run_action(
                 ws,
@@ -3623,6 +3718,9 @@ impl SeedEngine {
             .map(|e| {
                 V::object(&[
                     ("name", V::String(e.name.clone())),
+                    ("arity", V::number(e.params.len())),
+                    ("kind", V::from(ws.preview_kinds.get(&e.name)
+                        .map_or("unsupported", TuringProgramKind::as_str))),
                     ("promoted_to_yong", V::Bool(e.promoted_to_yong)),
                     (
                         "params",
@@ -3725,30 +3823,23 @@ impl SeedEngine {
 
     /// `Op 12`: `scrub_turing_tick` — logarithmic checkpoint replay to arbitrary `target_tick`.
     fn op12_scrub_turing_tick(&mut self, session_id: &str, req: &V) -> Vec<u8> {
-        let target_tick = req
-            .get("target_tick")
-            .and_then(|v| v.usize().ok())
-            .unwrap_or(0) as u64;
-        let exec_name_req = req.str("exec_name").map(|s| s.to_string());
-
+        let target_tick = match req.get("target_tick").map(V::usize).transpose() {
+            Ok(tick) => tick.unwrap_or(0) as u64,
+            Err(_) => return exec_error("E-EXEC-ARGUMENTS"),
+        };
         let Some(ws) = self.sessions.get(session_id) else {
-            return json::stringify(&V::object(&[
-                ("ok", V::Bool(false)),
-                ("error_code", V::from("SESSION_NOT_FOUND")),
-            ]))
-            .into_bytes();
+            return exec_error("SESSION_NOT_FOUND");
         };
-        let ts = match exec_name_req {
-            Some(ref name) => ws.turing_sessions.get(name),
-            None => ws.turing_sessions.values().next(),
+        let name = match ws.exec_name(req) {
+            Ok(name) => name,
+            Err(code) => return exec_error(code),
         };
-        let Some(ts) = ts else {
-            return json::stringify(&V::object(&[
-                ("ok", V::Bool(false)),
-                ("error_code", V::from("TURING_SESSION_NOT_FOUND")),
-            ]))
-            .into_bytes();
+        let Some(ts) = ws.turing_sessions.get(&name) else {
+            return exec_error("TURING_SESSION_NOT_FOUND");
         };
+        if target_tick > ts.current.tick {
+            return exec_error("E-EXEC-TICK-RANGE");
+        }
         let (state, replayed_steps) = ts.scrub_to_tick(target_tick);
         json::stringify(&V::object(&[
             ("ok", V::Bool(true)),
@@ -3765,75 +3856,58 @@ impl SeedEngine {
 
     /// `Op 13`: `step_turing_quantum` — advance Track B `立运曰` machine with bounded fuel & checkpoints.
     fn op13_step_turing_quantum(&mut self, session_id: &str, req: &V) -> Vec<u8> {
-        let fuel_steps = req
-            .get("fuel_steps")
-            .and_then(|v| v.usize().ok())
-            .map(|n| n as u64)
-            .unwrap_or(DEFAULT_FUEL_QUANTUM);
-        let exec_name_req = req.str("exec_name").map(|s| s.to_string());
-        let args: Vec<i64> = req
-            .list("args")
-            .iter()
-            .filter_map(|v| match v {
-                V::Number(s) => s.parse::<i64>().ok(),
-                V::String(s) => s.parse::<i64>().ok(),
-                _ => None,
-            })
-            .collect();
-
-        let ws = self.get_or_create_session(session_id);
-        let target_name = match exec_name_req {
-            Some(n) => n,
-            None => match ws.turing_sessions.keys().next().cloned() {
-                Some(n) => n,
-                None => {
-                    return json::stringify(&V::object(&[
-                        ("ok", V::Bool(false)),
-                        ("error_code", V::from("TURING_SESSION_NOT_FOUND")),
-                    ]))
-                    .into_bytes();
-                }
-            },
+        let fuel_steps = match req.get("fuel_steps").map(V::usize).transpose() {
+            Ok(Some(steps)) => steps as u64,
+            Ok(None) => DEFAULT_FUEL_QUANTUM,
+            Err(_) => return exec_error("E-EXEC-ARGUMENTS"),
         };
-
-        if !ws.turing_sessions.contains_key(&target_name) {
-            return json::stringify(&V::object(&[
-                ("ok", V::Bool(false)),
-                ("error_code", V::from("TURING_SESSION_NOT_FOUND")),
-            ]))
-            .into_bytes();
-        }
-        if ws
-            .exec_decls
-            .get(&target_name)
-            .is_some_and(|f| f.promoted_to_yong)
-            && !req.list("args").is_empty()
-            && (req.list("args").len() != 2 || args.len() != 2 || args[0] < 0 || args[1] <= 0)
-        {
-            return json::stringify(&V::object(&[
-                ("ok", V::Bool(false)),
-                ("error_code", V::from("E-RANK-PRECONDITION")),
-            ]))
-            .into_bytes();
-        }
-        if !args.is_empty() {
-            if let Some(spec) = ws.exec_decls.get(&target_name).cloned() {
-                ws.turing_sessions.insert(
-                    target_name.clone(),
-                    TuringExecSession::new(&spec, &args, fuel_steps.max(DEFAULT_FUEL_QUANTUM)),
-                );
+        let Some(ws) = self.sessions.get_mut(session_id) else {
+            return exec_error("SESSION_NOT_FOUND");
+        };
+        let target_name = match ws.exec_name(req) {
+            Ok(name) => name,
+            Err(code) => return exec_error(code),
+        };
+        let spec = &ws.exec_decls[&target_name];
+        // Omitting args resumes a suspended session. A supplied list (including
+        // an empty one) is a new call and must match the complete signature.
+        if let Some(raw) = req.get("args") {
+            let invalid = if spec.promoted_to_yong {
+                "E-RANK-PRECONDITION"
+            } else {
+                "E-EXEC-ARGUMENTS"
+            };
+            let Ok(values) = raw.array() else { return exec_error(invalid) };
+            if values.len() != spec.params.len() {
+                return exec_error(invalid);
             }
+            let mut args = Vec::with_capacity(values.len());
+            for value in values {
+                let number = match value {
+                    V::Number(s) | V::String(s) => s.parse::<i64>().ok(),
+                    _ => None,
+                };
+                let Some(n) = number.filter(|n| *n >= 0) else { return exec_error(invalid) };
+                args.push(n);
+            }
+            let limit = fuel_steps.max(DEFAULT_FUEL_QUANTUM);
+            let session = match TuringExecSession::new(spec, &args, limit) {
+                Ok(session) => session,
+                Err(code) => return exec_error(code),
+            };
+            ws.turing_sessions.insert(target_name.clone(), session);
         }
         let Some(ts) = ws.turing_sessions.get_mut(&target_name) else {
-            return json::stringify(&V::object(&[
-                ("ok", V::Bool(false)),
-                ("error_code", V::from("TURING_SESSION_NOT_FOUND")),
-            ]))
-            .into_bytes();
+            return exec_error("E-EXEC-ARGUMENTS");
         };
+        if ts.current.status == TuringStatus::SuspendedCheckpoint && ts.current.fuel_remaining == 0 {
+            return exec_error("E-EXEC-PREVIEW-LIMIT");
+        }
         let executed = ts.step_quantum(fuel_steps);
         let cur_json = TuringExecSession::state_to_json(&ts.current);
-        let ckpts = ts.checkpoints.len();
+        let kind = ts.kind.as_str();
+        let checkpoints: Vec<V> = ts.checkpoints.iter()
+            .map(|cp| V::Number(cp.tick.to_string())).collect();
         let stride = ts.stride;
         let tick = ts.current.tick;
         let rem = ts.current.fuel_remaining;
@@ -3859,7 +3933,9 @@ impl SeedEngine {
             ("session_id", V::String(session_id.to_string())),
             ("exec_name", V::String(target_name)),
             ("ticks_executed", V::Number(format!("{}", executed))),
-            ("checkpoint_count", V::number(ckpts)),
+            ("kind", V::from(kind)),
+            ("checkpoint_count", V::number(checkpoints.len())),
+            ("checkpoint_ticks", V::Array(checkpoints)),
             ("checkpoint_stride", V::Number(format!("{}", stride))),
             ("state", cur_json),
         ]))
@@ -5358,7 +5434,7 @@ fn compute_overall_verdict(frames: &[FullGlyphDelta], error_codes: &[String]) ->
     }) {
         return EpistemicVerdict::Bei;
     }
-    if error_codes.iter().any(|c| c == "E-WEN4-PRONOUN-AMBIG") {
+    if error_codes.iter().any(|c| c == "E-WEN4-PRONOUN-AMBIG" || c == "E-EXEC-UNSUPPORTED") {
         return EpistemicVerdict::Que;
     }
     if frames.is_empty() {

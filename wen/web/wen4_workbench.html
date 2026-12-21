@@ -20,6 +20,7 @@
       <button type="button" id="w4-preset-c01" data-preset="c01" aria-pressed="true">理·器守不竭</button>
       <button type="button" id="w4-preset-c05" data-preset="c05" aria-pressed="false">述·理二述理一</button>
       <button type="button" id="w4-preset-c08" data-preset="c08" aria-pressed="false">运·更相减损运</button>
+      <button type="button" id="w4-preset-c09" data-preset="c09" aria-pressed="false">运·算器历步</button>
       <button type="button" id="w4-preset-c10" data-preset="c10" aria-pressed="false">史·长平绝粮纪</button>
       <button type="button" id="w4-preset-c11" data-preset="c11" aria-pressed="false">叙·寒驿共炉</button>
       <button type="button" id="w4-preset-c13" data-preset="c13" aria-pressed="false">Φ·拿之五态</button>
@@ -215,14 +216,15 @@
       <div class="w4-quad-bottomright">
         <section class="w4-card" aria-label="右下：纪年账本(退)与图灵步进轴(运)">
           <div class="w4-card-head">
-            <h2>④ 纪年账本 (退/临) · 图灵对数检查点步进轴 (运)</h2>
+            <h2>④ 纪年账本 (退/临) · 运轨预览（单个程序）</h2>
           </div>
           <div id="w4-chronicle-ledger" class="w4-list"></div>
           <div id="w4-turing-stepper" class="w4-turing-box">
             <div class="w4-turing-inputs">
-              <label for="w4-turing-arg-a">甲数 <input id="w4-turing-arg-a" type="number" min="0" max="999999" value="48"></label>
-              <label for="w4-turing-arg-b">乙数 <input id="w4-turing-arg-b" type="number" min="0" max="999999" value="18"></label>
-              <label for="w4-turing-fuel">限燃 <input id="w4-turing-fuel" type="number" min="1" max="4096" value="32"></label>
+              <label for="w4-turing-arg-a"><span id="w4-name-a">参数一</span> <input id="w4-turing-arg-a" type="number" min="0" max="999999" value="48"></label>
+              <label for="w4-turing-arg-b"><span id="w4-name-b">参数二</span> <input id="w4-turing-arg-b" type="number" min="0" max="999999" value="18"></label>
+              <label for="w4-turing-fuel"><span id="w4-name-fuel">限燃</span> <input id="w4-turing-fuel" type="number" min="0" max="999999" value="32"></label>
+              <label for="w4-turing-budget">预览步数 <input id="w4-turing-budget" type="number" min="1" max="4096" value="32"></label>
               <button type="button" id="w4-turing-exec-btn" class="w4-quiet">重算运轨</button>
             </div>
             <div class="w4-scrubber-row">
@@ -230,7 +232,7 @@
               <input id="w4-turing-slider" type="range" min="0" max="0" step="1" value="0" aria-label="图灵步进滑块">
               <button type="button" id="w4-turing-next" class="w4-quiet">进步 ▶</button>
             </div>
-            <div id="w4-turing-registers" class="w4-list"></div>
+            <div id="w4-turing-registers" class="w4-list" role="status"></div>
           </div>
         </section>
 

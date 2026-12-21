@@ -2110,11 +2110,28 @@ fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
             "{:?}",
             view.list("error_codes")
         );
+        let decl = &view.list("turing_execs")[0];
+        assert_eq!(decl.str("kind"), Some("step_countdown"));
+        assert_eq!(decl.get("arity"), Some(&V::number(2)));
+        let wrong = call_engine(&mut eng, 13, &V::object(&[
+            ("session_id", V::from("rank")),
+            ("args", V::Array(vec![V::number(10), V::number(2), V::number(32)])),
+        ]));
+        assert_eq!(wrong.str("error_code"), Some("E-RANK-PRECONDITION"));
         let result = run(&mut eng, "10", "2");
         assert_eq!(
             result.get("state").and_then(|s| s.str("return_value")),
             Some("4")
         );
+        // Reloading the same source must drop Op 13 frames, checkpoints and resume state.
+        let reloaded = edit(&mut eng, &text);
+        assert_eq!(reloaded.get("frame_count"), view.get("frame_count"));
+        assert_eq!(reloaded.get("state_digest64"), view.get("state_digest64"));
+        let same_session = V::object(&[("session_id", V::from("rank"))]);
+        let scrub = call_engine(&mut eng, 12, &same_session);
+        assert_eq!(scrub.str("error_code"), Some("TURING_SESSION_NOT_FOUND"));
+        let resume = call_engine(&mut eng, 13, &same_session);
+        assert_eq!(resume.str("error_code"), Some("E-EXEC-ARGUMENTS"));
         for (n, c) in [("10", "0"), ("-1", "1"), ("10", "-2"), ("1", "oops")] {
             assert_eq!(
                 run(&mut eng, n, c).str("error_code"),
@@ -2132,7 +2149,7 @@ fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
             );
             assert_eq!(
                 run(&mut eng, "10", "2").str("error_code"),
-                Some("TURING_SESSION_NOT_FOUND")
+                Some("E-EXEC-UNSUPPORTED")
             );
         }
     }
@@ -2147,4 +2164,146 @@ fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
         );
     }
     assert_eq!(eff(&edit(&mut eng, src)), Some(V::Bool(false)));
+}
+
+#[test]
+fn preview_checks_the_entire_body_and_binds_the_requested_program() {
+    let gcd = include_str!("../../../tests/wen4_corpus/08_turing_gcd_subtractive.wen4");
+    let increment = include_str!("../../../tests/wen4_corpus/07_cross_wall_totality_leak.wen4");
+    let mut eng = SeedEngine::new();
+    let edit = |eng: &mut SeedEngine, text: &str| {
+        call_engine(eng, 10, &V::object(&[("text", V::from(text))]))
+    };
+    let args = V::Array(vec![V::number(48), V::number(18), V::number(32)]);
+    let call = V::object(&[("args", args.clone())]);
+    let renamed = gcd.replace("左器", "左值").replace("右器", "右值").replace("限燃", "上限");
+    let crlf = gcd.replace('\n', "\r\n");
+    for src in [gcd, &renamed, &crlf] {
+        let view = edit(&mut eng, src);
+        let decl = &view.list("turing_execs")[0];
+        assert_eq!(decl.str("kind"), Some("subtractive_gcd"));
+        assert_eq!(decl.get("arity"), Some(&V::number(3)));
+        let result = call_engine(&mut eng, 13, &call);
+        assert_eq!(result.at("state").unwrap().str("return_value"), Some("6"));
+    }
+    for (old, new) in [
+        ("    分左器与右器之大小", "  分左器与右器之大小"),
+        ("乃止：\n    易余燃", "乃止：易余燃"),
+        ("左器", "循至甲"),
+        ("限燃", "乙乃止"),
+        ("更相减损求等数", "循至算器"),
+        ("返左器", "返零"),
+        ("返缺", "返左器"),
+        ("左器损右器", "左器益右器"),
+        ("令右器为乙数", "令右器为甲数"),
+        ("左器同右器或余燃同零", "左器同右器且余燃同零"),
+        ("易余燃为余燃损一；", "易余燃为余燃损一；另行；"),
+        ("皆属自然数", "皆属整数"),
+        ("余燃", "左器"),
+        ("乃止。", ""),
+    ] {
+        let view = edit(&mut eng, &gcd.replace(old, new));
+        assert_eq!(view.list("turing_execs")[0].str("kind"), Some("unsupported"), "{old}");
+        assert!(view.list("error_codes").contains(&V::from("E-EXEC-UNSUPPORTED")));
+        for op in [12, 13] {
+            let reply = call_engine(&mut eng, op, &call);
+            assert_eq!(reply.str("error_code"), Some("E-EXEC-UNSUPPORTED"), "{old}");
+            assert!(reply.get("state").is_none());
+        }
+    }
+    // A rejected loop keyword in a binder must not consume the next declaration.
+    let invalid = gcd.replace("右器", "循至甲");
+    let view = edit(&mut eng, &format!("{invalid}{increment}"));
+    assert_eq!(view.list("turing_execs").len(), 2);
+    let named = V::object(&[
+        ("exec_name", V::from("无界探步")),
+        ("args", V::Array(vec![V::number(0)])),
+    ]);
+    assert_eq!(call_engine(&mut eng, 13, &named).at("state").unwrap().str("return_value"), Some("0"));
+    edit(&mut eng, &format!("{gcd}{gcd}"));
+    assert_eq!(call_engine(&mut eng, 13, &call).str("error_code"), Some("E-EXEC-UNSUPPORTED"));
+    edit(&mut eng, &format!("{gcd}{increment}"));
+    for op in [12, 13] {
+        assert_eq!(call_engine(&mut eng, op, &call).str("error_code"), Some("E-EXEC-AMBIGUOUS"));
+    }
+    let named = V::object(&[("exec_name", V::from("更相减损求等数")), ("args", args)]);
+    assert_eq!(call_engine(&mut eng, 13, &named).at("state").unwrap().str("return_value"), Some("6"));
+    let view = edit(&mut eng, increment);
+    assert_eq!(view.list("turing_execs")[0].str("kind"), Some("unbounded_increment"));
+    let run = |eng: &mut SeedEngine, arg: usize| {
+        call_engine(eng, 13, &V::object(&[
+            ("args", V::Array(vec![V::number(arg)])), ("fuel_steps", V::number(2)),
+        ]))
+    };
+    assert_eq!(run(&mut eng, 0).at("state").unwrap().str("return_value"), Some("0"));
+    let result = run(&mut eng, 1);
+    let state = result.at("state").unwrap();
+    assert_eq!(state.str("status"), Some("SuspendedCheckpoint"));
+    assert_eq!(state.at("registers").unwrap().get("现值"), Some(&V::number(3)));
+    edit(&mut eng, &increment.replace("继现值", "零"));
+    assert_eq!(run(&mut eng, 1).str("error_code"), Some("E-EXEC-UNSUPPORTED"));
+}
+
+#[test]
+fn preview_keeps_program_fuel_separate_from_quantum_and_rejects_bad_inputs() {
+    let mut eng = SeedEngine::new();
+    let src = include_str!("../../../tests/wen4_corpus/08_turing_gcd_subtractive.wen4");
+    call_engine(&mut eng, 10, &V::object(&[("text", V::from(src))]));
+    let empty = V::object(&[]);
+    assert_eq!(call_engine(&mut eng, 13, &empty).str("error_code"), Some("E-EXEC-ARGUMENTS"));
+    assert_eq!(call_engine(&mut eng, 12, &empty).str("error_code"), Some("TURING_SESSION_NOT_FOUND"));
+    let run = |eng: &mut SeedEngine, fuel, quantum| call_engine(
+        eng, 13, &V::object(&[
+            ("args", V::Array(vec![V::number(48), V::number(18), V::number(fuel)])),
+            ("fuel_steps", V::number(quantum)),
+        ]),
+    );
+    let limited = run(&mut eng, 2, 32);
+    assert_eq!(limited.get("ticks_executed"), Some(&V::number(2)));
+    assert_eq!(limited.at("state").unwrap().str("return_value"), Some("缺"));
+    let paused = run(&mut eng, 4, 2);
+    assert_eq!(paused.at("state").unwrap().str("status"), Some("SuspendedCheckpoint"));
+    assert_eq!(paused.list("checkpoint_ticks"), &[V::number(0), V::number(1), V::number(2)]);
+    for bad in [
+        V::from("bad"),
+        V::Array(vec![]),
+        V::Array(vec![V::number(1), V::number(2)]),
+        V::Array(vec![V::number(1), V::number(2), V::from("-1")]),
+        V::Array(vec![V::number(1), V::from("abc"), V::number(2), V::number(3)]),
+    ] {
+        let result = call_engine(&mut eng, 13, &V::object(&[("args", bad)]));
+        assert_eq!(result.str("error_code"), Some("E-EXEC-ARGUMENTS"));
+        assert!(result.get("state").is_none());
+    }
+    let scrub = call_engine(&mut eng, 12, &V::object(&[("target_tick", V::number(2))]));
+    assert_eq!(scrub.get("state"), paused.get("state"));
+    let resumed = call_engine(&mut eng, 13, &V::object(&[("fuel_steps", V::number(2))]));
+    let state = resumed.at("state").unwrap();
+    assert_eq!(state.str("return_value"), Some("6"));
+    assert_eq!(state.at("registers").unwrap().get("余燃"), Some(&V::number(0)));
+    assert_eq!(state, run(&mut eng, 4, 4).at("state").unwrap());
+    let future = call_engine(&mut eng, 12, &V::object(&[("target_tick", V::number(5))]));
+    assert_eq!(future.str("error_code"), Some("E-EXEC-TICK-RANGE"));
+    assert!(future.get("state").is_none());
+
+    // With a zero operand the positive side stays unchanged. The program
+    // still has fuel after the preview runs out, so there is no 返缺.
+    let long = call_engine(&mut eng, 13, &V::object(&[
+        ("args", V::Array(vec![V::number(1), V::number(0), V::number(5000)])),
+        ("fuel_steps", V::number(4095)),
+    ]));
+    assert_eq!(long.at("state").unwrap().str("status"), Some("SuspendedCheckpoint"));
+    let end = call_engine(&mut eng, 13, &V::object(&[("fuel_steps", V::number(2))]));
+    assert_eq!(end.at("state").unwrap().str("status"), Some("SuspendedCheckpoint"));
+    assert_eq!(end.get("ticks_executed"), Some(&V::number(1)));
+    let limit = call_engine(&mut eng, 13, &empty);
+    assert_eq!(limit.str("error_code"), Some("E-EXEC-PREVIEW-LIMIT"));
+    assert!(limit.get("state").is_none());
+    let meta = include_str!("../../../wen4-meta/停机升格可靠.wen4");
+    let view = call_engine(&mut eng, 10, &V::object(&[("text", V::from(meta))]));
+    assert_eq!(view.list("turing_execs")[0].str("kind"), Some("step_countdown"));
+    let result = call_engine(&mut eng, 13, &V::object(&[
+        ("args", V::Array(vec![V::number(10), V::number(2)])),
+    ]));
+    assert_eq!(result.at("state").unwrap().str("return_value"), Some("4"));
 }
