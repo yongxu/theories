@@ -68,6 +68,7 @@ import Dao.Alignment.Theory.StockUnitBridge
 import Dao.Alignment.Theory.PhaseAlignmentWalls
 import Dao.Alignment.Theory.RelativeAlignmentArchitecture
 import Dao.Alignment.Theory.OnlineDistinctionGenesis
+import Dao.Alignment.Theory.ConcurrentHandoffBounds
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
