@@ -45,6 +45,8 @@ import Dao.Alignment.Theory.ContextualChoice
 import Dao.Alignment.Theory.MutualReading
 import Dao.Alignment.Theory.Revision
 import Dao.Alignment.Theory.InquiryRenewal
+import Dao.Alignment.Theory.Lineage
+import Dao.Alignment.Theory.RecoveryTime
 import Dao.Alignment.Theory.UnitFormation
 import Dao.Alignment.Theory.GuardedScalar
 import Dao.Alignment.Theory.StockUnitBridge
