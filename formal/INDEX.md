@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `254`
-- Axiom tiers: `170` strict `#[]`, `0` legacy `.injEq` exempt, `75` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `92` `spine`, `154` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `257`
+- Axiom tiers: `172` strict `#[]`, `0` legacy `.injEq` exempt, `76` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `156` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -99,6 +99,7 @@
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `bridge-pinned` |
+| [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.ZiOperator`](Dao/Core/Structure/ZiOperator.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
@@ -142,6 +143,7 @@
 | [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.MultiBodyChirality`](Dao/Analysis/Geometry/MultiBodyChirality.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.PathDuality`](Dao/Analysis/Geometry/PathDuality.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
@@ -254,6 +256,7 @@
 | [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
 | [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
 | [`Dao.Alignment.Theory.RecoveryTime`](Dao/Alignment/Theory/RecoveryTime.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
