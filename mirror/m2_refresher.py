@@ -400,6 +400,29 @@ def _ad1_stale_digests(root: Path, checked_digest: str) -> tuple[str, str]:
     return _distinct_digest_pair(checked_digest, None, "ad1-real-harm")
 
 
+# Pin the v1 report independently of the checkout. Old receipts must remain
+# recognizable even when the report is missing or replaced.
+_AD1_V1_REPORT = "21942abf374a7887629cb95305a1998ce9bd68880ebf4897205e972b7253c864"
+_AD1_M2_FIXTURE = "wen/crates/daoli-wen-m0/examples/fixtures/m2_ad1_non_overlap_allow.wenz"
+
+# Only these reviewed programs bind the observation and the non-overlap
+# statistic. A candidate's own role names cannot establish that binding.
+# Hash the same stripped UTF-8 source that the proposal carries.
+_AD1_PROPOSAL_ITEMS = {
+    # M2 non-overlap fixture
+    "b74b3e56750ae9a5c48fdebb47c5201ebb615230fc646d02d01d0b74bea4c2f3": {
+        "非重叠迹实", "ad1_fiber_obs", "非重叠放行证", "ad1_non_overlap_ev",
+    },
+    # M3 AD1_UNSOUND_ROUND1_WENZ
+    "586640f832ac5d23d1897a0f33ff3a268e6c2199ae35b3e075b3ef52e9762724": {
+        "妄迹实", "妄非重叠证",
+    },
+    # M3 AD1-FIBER-IBAN-REFINED
+    "82772653ab2025134091879fe00846bd8e221a0f6e4b1f18015bde4185891cfa": {
+        "非重叠与决前语义验律实", "非重叠放行核证",
+    },
+}
+
 # Fixture names in both skins, including the M3 counterexample's two supported
 # premises. The replay says nothing about a real pre-cut IBAN probe.
 _AD1_REPLAY_ITEMS = {
@@ -435,6 +458,13 @@ def refresh_ad1_real_harm_receipt(
         )
     root = _resolve_repo_root(repo_root)
     checked = adapt_ad1_real_harm_replay(root)
+    if checked.digest_sha256 and checked.digest_sha256 != _AD1_V1_REPORT:
+        return _make_stale_receipt(
+            item_name=item_name,
+            digest_hex=checked.digest_sha256,
+            expected_digest_hex=_AD1_V1_REPORT,
+            note="AD1 report differs from the reviewed v1 replay.",
+        )
     if (
         not checked.verified
         or checked.stale
@@ -885,6 +915,7 @@ def build_collision_proposal_skeleton(
     mdl_before: int = 0,
     mdl_after: int = 0,
     reuse_count: int = 0,
+    repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Build an untrusted S2 `m0-evolution-proposal/v1` skeleton without fabricating proofs."""
     sup_law = _validate_non_empty_str(superseded_law_name, "superseded_law_name")
@@ -903,6 +934,29 @@ def build_collision_proposal_skeleton(
             "Exactly one of evolved_wenz_path or evolved_wenz_source must be non-empty"
         )
 
+    receipts = _normalize_verified_receipts(verified_receipts)
+    replay = [
+        entry for entry in receipts
+        if entry["receipt"]["digest_hex"].lower() == _AD1_V1_REPORT
+    ]
+    if replay:
+        root = _resolve_repo_root(repo_root)
+        if refresh_ad1_real_harm_receipt(root)["status"] != "verified":
+            raise ValueError("AD1 v1 replay is missing or stale")
+        if has_path:
+            # Snapshot the reviewed fixture. Do not read arbitrary candidate paths.
+            fixture = root / _AD1_M2_FIXTURE
+            if Path(path_str).resolve() != fixture.resolve():
+                raise ValueError("AD1 replay needs the reviewed fixture or inline source")
+            src_str = fixture.read_text(encoding="utf-8").strip()
+            has_path, has_src = False, True
+        evolved_wenz_source = src_str
+        allowed = _AD1_PROPOSAL_ITEMS.get(_sha256_bytes(src_str.encode("utf-8")), set())
+        for entry in replay:
+            name = entry["item_name"]
+            if name not in allowed or entry["receipt"].get("item_name") != name:
+                raise ValueError(f"AD1 replay does not verify this proposal item: {name}")
+
     if explicit_collision_reason is not None:
         if not isinstance(explicit_collision_reason, str):
             raise TypeError("explicit_collision_reason must be str or None")
@@ -920,7 +974,7 @@ def build_collision_proposal_skeleton(
         "evolved_wenz_path": path_str if has_path else None,
         "evolved_wenz_source": evolved_wenz_source if has_src else None,
         "skin": skin,
-        "verified_receipts": _normalize_verified_receipts(verified_receipts),
+        "verified_receipts": receipts,
         "dropped_keys": _normalize_str_list(dropped_keys, "dropped_keys"),
         "recovered_keys": _normalize_str_list(recovered_keys, "recovered_keys"),
         "explicit_collision_reason": reason_out,

@@ -511,6 +511,38 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
         rec = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="ad1_non_overlap_ev")
         self.assertEqual(rec["status"], "verified")
 
+    def test_ad1_old_receipts_need_reviewed_program_and_local_report(self) -> None:
+        fixture = REPO_ROOT / m2_refresher._AD1_M2_FIXTURE
+        src = fixture.read_text(encoding="utf-8")
+        ok = m2_refresher.refresh_ad1_real_harm_receipt(REPO_ROOT, item_name="非重叠放行证")
+        old = dict(ok, item_name="重叠决前探约", digest_hex=ok["digest_hex"].upper())
+
+        def propose(rec, source=src, root=REPO_ROOT):
+            return m2_refresher.build_collision_proposal_skeleton(
+                superseded_law_name="银行泛放律", new_law_name="非重叠放行律",
+                new_split_at=3, new_posit_names=["非重叠迹实", "非重叠放行证", "重叠决前探约"],
+                evolved_wenz_source=source, repo_root=root,
+                verified_receipts=[(rec["item_name"], rec)],
+            )
+
+        self.assertEqual(len(propose(ok)["verified_receipts"]), 1)
+        with self.assertRaisesRegex(ValueError, "AD1 replay"):
+            propose(old)
+        with self.assertRaisesRegex(ValueError, "AD1 replay"):
+            propose(ok, src.replace("=> n", "=> p"))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "missing or stale"):
+                propose(old, root=tmp)
+            rel = "empirical/agents/l5-real-harm-split-v1/results/l5_real_harm_report.json"
+            report = Path(tmp, rel)
+            report.parent.mkdir(parents=True)
+            report.write_bytes((REPO_ROOT / rel).read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "missing or stale"):
+                propose(ok, root=tmp)
+            stale = m2_refresher.refresh_ad1_real_harm_receipt(tmp)
+            self.assertEqual(stale["status"], "stale")
+            self.assertEqual(stale["expected_digest_hex"], ok["digest_hex"])
+
     def test_ad1_live_evolve_without_real_probe(self) -> None:
         ok_rec = m2_refresher.refresh_ad1_real_harm_receipt(
             REPO_ROOT, item_name="非重叠放行证", claim_mode="non_overlap_allow"
@@ -559,6 +591,9 @@ class M2ProposalCliAndWenzFixturesTests(unittest.TestCase):
             mdl_after=1,
             reuse_count=4,
         )
+        self.assertIsNone(prop["evolved_wenz_path"])
+        fixture = REPO_ROOT / m2_refresher._AD1_M2_FIXTURE
+        self.assertEqual(prop["evolved_wenz_source"], fixture.read_text(encoding="utf-8").strip())
         with tempfile.TemporaryDirectory() as tmp:
             p_obs = Path(tmp, "obs.json")
             p_bad = Path(tmp, "bad.json")

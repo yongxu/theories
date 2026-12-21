@@ -29,7 +29,6 @@ import re
 import tempfile
 from typing import Any, Callable, NoReturn, Protocol, Sequence, runtime_checkable
 
-from .receipt_adapters import adapt_ad1_real_harm_replay
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .m2_refresher import (
     M0_EVOLUTION_PROPOSAL_SCHEMA,
@@ -574,7 +573,10 @@ def propose_narrowed_evolution(
     mdl_before: int = 12,
     mdl_after: int = 4,
     split_hint: int | None = None,
-    verified_receipts: Sequence[dict[str, Any] | tuple[str, dict[str, Any]]] | None = None,
+    verified_receipts: (
+        Sequence[dict[str, Any] | tuple[str, dict[str, Any]]] | dict[str, Any] | None
+    ) = None,
+    repo_root: str | Path | None = None,
     predicates: Sequence[dict[str, Any] | tuple[str, ...]] | None = None,
 ) -> dict[str, Any]:
     """Propose an untrusted S2 narrowed `.wenz` + `m0-evolution-proposal/v1` after ReopenedQue."""
@@ -643,6 +645,7 @@ def propose_narrowed_evolution(
         evolved_wenz_source=synthesized_wenz,
         skin="zh",
         verified_receipts=resolved_ver,
+        repo_root=repo_root,
         dropped_keys=rec_keys,
         recovered_keys=rec_keys,
         explicit_collision_reason=reason,
@@ -686,7 +689,6 @@ def _resolve_verified_receipts(
     ),
     posit_names: Sequence[str],
     predicate_keys: Sequence[str] = (),
-    repo_root: str | Path | None = None,
 ) -> list[dict[str, Any]]:
     if verified_receipts is None:
         return []
@@ -702,31 +704,6 @@ def _resolve_verified_receipts(
         if idx < len(predicate_keys):
             role_map[predicate_keys[idx]] = pname
 
-    # Scope by resolved posit, never by the alias or editable item_name / note.
-    # The frozen AD1 report covers the observation and non-overlap statistic.
-    # Raw .wenz has no predicate binding. No adapter currently checks the
-    # pre-cut IBAN obligation, so leave that posit for M0 to report ungrounded.
-    def scoped(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        if not entries:
-            return entries
-        root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
-        replay = adapt_ad1_real_harm_replay(root)
-        predicates = dict(zip(posit_names[1:], predicate_keys))
-        allowed = {name for name, key in predicates.items() if key == "non_overlap_allow"}
-        if predicate_keys:
-            allowed.add(posit_names[0])
-        result = []
-        for entry in entries:
-            name = entry["item_name"]
-            if predicates.get(name) == "pre_cut_semantic_iban_check":
-                continue
-            digest = str(entry["receipt"].get("digest_hex", "")).lower()
-            if digest and digest == replay.digest_sha256:
-                if not replay.verified or name not in allowed:
-                    continue
-            result.append(entry)
-        return result
-
     posit_set = set(posit_names)
     if isinstance(verified_receipts, dict):
         resolved: list[dict[str, Any]] = []
@@ -740,7 +717,7 @@ def _resolve_verified_receipts(
             elif rec_copy.get("item_name") is None:
                 rec_copy["item_name"] = target_name
             resolved.append({"item_name": target_name, "receipt": rec_copy})
-        return scoped(resolved)
+        return resolved
     if isinstance(verified_receipts, (str, bytes)) or not isinstance(verified_receipts, Sequence):
         raise TypeError("verified_receipts must be a sequence or dict")
     out: list[dict[str, Any]] = []
@@ -765,7 +742,7 @@ def _resolve_verified_receipts(
         elif rec_copy.get("item_name") in (None, raw_key) and target_name != raw_key:
             rec_copy["item_name"] = target_name
         out.append({"item_name": target_name, "receipt": rec_copy})
-    return scoped(out)
+    return out
 
 
 def _format_receipt_cli_arg(entry: str | tuple[str, str | Path]) -> str:
@@ -830,6 +807,8 @@ def run_propose_and_evolve(
         mdl_after=mdl_after,
         split_hint=split_hint,
         predicates=predicates,
+        verified_receipts=verified_receipts,
+        repo_root=repo_root,
     )
     if not prop_res.get("ok"):
         return {
@@ -851,12 +830,6 @@ def run_propose_and_evolve(
     if skin not in ("zh", "en"):
         raise ValueError(f"skin must be 'zh' or 'en', got {skin!r}")
 
-    posit_names: list[str] = prop_res["new_posit_names"]
-    pred_keys: list[str] = prop_res.get("predicate_keys", [])
-    resolved_ver_recs = _resolve_verified_receipts(
-        verified_receipts, posit_names, pred_keys, repo_root
-    )
-
     workdir_path = Path(workdir).resolve()
     workdir_path.mkdir(parents=True, exist_ok=True)
     slug = _SAFE_SLUG_RE.sub("_", new_unit_id.lower()).strip("_") or "narrowed_evolution"
@@ -865,23 +838,10 @@ def run_propose_and_evolve(
 
     evolved_wenz_path.write_text(prop_res["wenz_source"], encoding="utf-8")
 
-    disk_proposal = build_collision_proposal_skeleton(
-        superseded_law_name=prop_res["old_law"],
-        new_law_name=prop_res["new_law_zh"],
-        new_split_at=prop_res["split_hint"],
-        new_posit_names=posit_names,
-        evolved_wenz_path=evolved_wenz_path.name,
-        skin=skin,
-        verified_receipts=resolved_ver_recs,
-        dropped_keys=prop_res["recovered_keys"],
-        recovered_keys=prop_res["recovered_keys"],
-        explicit_collision_reason=prop_res["proposal"]["explicit_collision_reason"],
-        mdl_before=prop_res["mdl_before"],
-        mdl_after=prop_res["mdl_after"],
-        reuse_count=prop_res["reuse_count"],
+    disk_proposal = dict(prop_res["proposal"])
+    disk_proposal.update(
+        evolved_wenz_source=None, evolved_wenz_path=evolved_wenz_path.name, skin=skin,
     )
-    disk_proposal["schema"] = M0_EVOLUTION_PROPOSAL_SCHEMA
-    disk_proposal["untrusted_source"] = True
     proposal_path.write_text(
         json.dumps(disk_proposal, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -1091,17 +1051,13 @@ def _sanitize_candidate_to_proposal(
             mdl_after=cand.get("mdl_after", 4),
             split_hint=cand.get("split_hint"),
             predicates=cand.get("predicates"),
+            verified_receipts=cand.get("verified_receipts"),
+            repo_root=repo_root,
         )
         if not prop_res.get("ok"):
             raise ValueError(f"{cand_id}: synthesis failed ({prop_res.get('error')})")
         wenz_src = sanitize_untrusted_wenz_source(prop_res["wenz_source"], f"{cand_id}.wenz")
-        posit_names = prop_res["new_posit_names"]
-        pred_keys = prop_res.get("predicate_keys", [])
-        ver_recs = _resolve_verified_receipts(
-            cand.get("verified_receipts"), posit_names, pred_keys, repo_root
-        )
         proposal = dict(prop_res["proposal"])
-        proposal["verified_receipts"] = ver_recs
         proposal["untrusted_source"] = True
         return {
             "candidate_id": cand_id,
@@ -1142,9 +1098,7 @@ def _sanitize_candidate_to_proposal(
         _validate_nonempty_text(p, f"{cand_id}.new_posit_names[{idx}]")
         for idx, p in enumerate(raw_posits)
     ]
-    resolved_ver = _resolve_verified_receipts(
-        cand.get("verified_receipts"), posit_names, repo_root=repo_root
-    )
+    resolved_ver = _resolve_verified_receipts(cand.get("verified_receipts"), posit_names)
     dropped_keys = cand.get("dropped_keys")
     recovered_keys = cand.get("recovered_keys")
     if dropped_keys is None and recovered_keys is not None:
@@ -1160,6 +1114,7 @@ def _sanitize_candidate_to_proposal(
         evolved_wenz_source=wenz_src,
         skin=skin,
         verified_receipts=resolved_ver,
+        repo_root=repo_root,
         dropped_keys=dropped_keys or (),
         recovered_keys=recovered_keys or (),
         explicit_collision_reason=cand.get("explicit_collision_reason"),

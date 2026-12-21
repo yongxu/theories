@@ -25,7 +25,7 @@
 
 ### 3. 原生《文》M3 可用闭环与 CLI/工作台模块化
 - **代码模块化：** 将 `2,752` 行单体 [`wen_m0.rs`](../../../wen/crates/daoli-wen-m0/src/bin/wen_m0.rs) 拆分为 `68` 行清晰入口 + `5` 个功能子模块；将 [`wen_workbench.py`](../../../mirror/wen_workbench.py)（`1,642 → 970` 行）中的 M3 编排迁至 [`wen_workbench_m3.py`](../../../mirror/wen_workbench_m3.py)（完整保留既有公开导出与兼容层）。
-- **可插拔不可信提议器 + 有限轮碰撞演化闭环：** [`mirror/m3_proposer.py`](../../../mirror/m3_proposer.py) 支持 `N >= 2` 义务结构化窄化、`CandidateProposer` 协议及 `run_bounded_evolution_loop`（硬锁 `"untrusted_source": true`、零浮点、零裸 `assert`、完整保留被 `daoli-wen-referee` 拒收的候选失败记录），并在 [`test_m3_real_scenarios.py`](../../../mirror/tests/test_m3_real_scenarios.py) 通过 `AD1` `W_OVERLAP` 与 `SovereignGovernance` 和解两条零 mock 实机闭环（及 `mirror wen evolve-loop` CLI）。
+- **可插拔不可信提议器 + 有限轮碰撞演化闭环：** [`mirror/m3_proposer.py`](../../../mirror/m3_proposer.py) 支持 `N >= 2` 义务结构化窄化、`CandidateProposer` 协议及 `run_bounded_evolution_loop`（硬锁 `"untrusted_source": true`、零浮点、零裸 `assert`、完整保留被 `daoli-wen-referee` 拒收的候选失败记录），并在 [`test_m3_real_scenarios.py`](../../../mirror/tests/test_m3_real_scenarios.py) 实跑两条路径及 `mirror wen evolve-loop`。治理和解例通过。撤回 `AD1` 第二轮成功的解释，原方案把[同一份回放](43-m2-workbench-prw-kit-and-rri3.zh.md)当成决前 IBAN 探针。两轮现均缺证，返回 `WEI`，旧律保留。敞镜组装提案时按已复核的程序与前提限制这份 v1 报告的用途。其他来源的凭据仍须独立核实。
 
 ### 4. 零 GPU 实证收口（`Q4`、`Q5`、纯元数据 `L5 OSS v2` 与 11 项旧实证离线健康）
 - **Q4（[`empirical/agents/q4-compounding-lockin-v1/`](../../../empirical/agents/q4-compounding-lockin-v1/RESULTS.md)）：** `94/94` 冻结哈希完整；Leg A（728 周比特币矿池）以 `14/14` 回落驳回单调永锁（`PREMISE_REJECTED_AND_DEFEATED`），Leg B（WalkSAT 内生算力）`12/12` 从未锁初态形成锁定同时击穿 3 项前提并反哺 `CompoundingLockIn` Part III / `EndogenousLockIn`。

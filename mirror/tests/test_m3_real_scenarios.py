@@ -167,6 +167,27 @@ class M3GeneralizedProposerTests(unittest.TestCase):
             load_candidates_payload(bad_float_obj)
 
 
+    def test_replay_scope_is_independent_of_candidate_keys(self) -> None:
+        ask = {"verdict": "ReopenedQue", "failed_items": [{"kind": "RefutedReceipt"}]}
+        spec = dict(
+            wenz_source=AD1_COARSE_NON_OVERLAP_WENZ,
+            old_law="NonOverlapOnly", new_unit_id="ROLE-SWAP",
+            new_law_zh="错配律", new_law_en="misbound_law",
+            predicates=(
+                ("non_overlap_allow", "决前IBAN核", "iban_check"),
+                ("pre_cut_semantic_iban_check", "另核", "other_check"),
+            ),
+        )
+        replay = refresh_ad1_real_harm_receipt(REPO_ROOT)
+        with self.assertRaisesRegex(ValueError, "AD1 replay"):
+            propose_narrowed_evolution(ask, **spec, verified_receipts={"base": replay})
+        # Unrelated evidence is still forwarded, without certifying its truth.
+        independent = dict(replay, digest_hex="f" * 64, note="independent test fixture")
+        prop = propose_narrowed_evolution(ask, **spec, verified_receipts={"guard": independent})
+        entries = prop["proposal"]["verified_receipts"]
+        self.assertEqual([r["item_name"] for r in entries], [prop["new_posit_names"][2]])
+
+
 class M3LiveRealScenariosTests(unittest.TestCase):
     def test_scenario1_ad1_w_overlap_fiber_refinement_live_end_to_end(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -322,15 +343,10 @@ class M3LiveRealScenariosTests(unittest.TestCase):
             self.assertEqual(loop_res["rejections"][0]["round"], 1)
             self.assertEqual(loop_res["rejections"][0]["status"], "EvolveError")
             self.assertEqual(loop_res["rejections"][1]["round"], 2)
-            self.assertEqual(
-                loop_res["rejections"][1]["status"], "RejectedEvolvedNotGrounded"
-            )
-            raw_path = Path(loop_res["rejections"][1]["proposal_path"])
-            self.assertEqual(json.loads(raw_path.read_text())["verified_receipts"], [])
-            last = loop_res["rejections"][2]
-            self.assertEqual(last["status"], "RejectedEvolvedNotGrounded")
-            prop = json.loads(Path(last["proposal_path"]).read_text(encoding="utf-8"))
-            self.assertEqual(len(prop["verified_receipts"]), 2)
+            for rejection in loop_res["rejections"][1:]:
+                self.assertEqual(rejection["status"], "RejectedSanitization")
+                self.assertIn("AD1 replay", rejection["reason"])
+                self.assertIsNone(rejection["proposal_path"])
             self.assertEqual(ws_path.read_bytes(), before)
             self.assertIn("DE-30", loop_res["de30_note"])
             self.assertEqual(loop_res["overall_certification"], CERTIFICATION_FIREWALL)
@@ -421,10 +437,14 @@ class M3LiveRealScenariosTests(unittest.TestCase):
             self.assertEqual(sc1["evolve_loop_result"]["rejection_count"], 2)
             self.assertEqual(sc1["workspace_status"]["retirements_count"], 0)
             self.assertEqual(sc1["workspace_status"]["evolutions_count"], 0)
-            self.assertEqual(
-                sc1["evolve_loop_result"]["rejections"][1]["status"],
-                "RejectedEvolvedNotGrounded",
-            )
+            for rejected in sc1["evolve_loop_result"]["rejections"]:
+                self.assertEqual(rejected["status"], "RejectedEvolvedNotGrounded")
+                path = Path(rejected["proposal_path"])
+                prop = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    [r["item_name"] for r in prop["verified_receipts"]],
+                    prop["new_posit_names"][:2],
+                )
             self.assertEqual(sc1["workspace_status"]["overall_status"], "OK")
 
             for preset in ("ad1-overlap-split", "governance-reconciliation"):
@@ -570,7 +590,8 @@ class M3LiveRealScenariosTests(unittest.TestCase):
             self.assertFalse(cout["ok"])
             self.assertIsNone(cout["admitted_round"])
             self.assertEqual(cout["rejection_count"], 2)
-            self.assertEqual(cout["rejections"][1]["status"], "RejectedEvolvedNotGrounded")
+            self.assertEqual(cout["rejections"][1]["status"], "RejectedSanitization")
+            self.assertIn("AD1 replay", cout["rejections"][1]["reason"])
             self.assertEqual(DE30_PROPOSAL_NOTE, cout["de30_note"])
 
 

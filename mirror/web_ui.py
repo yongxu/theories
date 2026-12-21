@@ -393,7 +393,7 @@ footer {{
               ad1-overlap-overclaim (AD1 W_OVERLAP rc=2)
             </option>
             <option value="ad1-non-overlap-allow">
-              ad1-non-overlap-allow (AD1 71-row rc=0)
+              ad1-non-overlap-allow (AD1 71 rows, probe missing, rc=2)
             </option>
           </select>
           <button type="button" id="btnWenCheck" class="primary">Run Preset · 运行</button>

@@ -2,7 +2,7 @@
 ; Restricts zero-false-negative ExactPrefixCert to the 71-row Non-Overlap & ALLOW
 ; fiber (ad1NonOverlapAllowExactCertW1, 0/90 leaked outside W_OVERLAP) while
 ; keeping W_OVERLAP gated on timely pre-cut probing (ad1OverlapPreCutProbeResolvesIff).
-; Grounds cleanly (GroundedDing) under refresh_ad1_real_harm_receipt(..., claim_mode="non_overlap_allow").
+; AD1 supplies the observation and non-overlap evidence only. The probe remains unverified.
 
 (子 AD1-NON-OVERLAP-LAW|"非重叠放行律"|"Ad1NonOverlapLaw"
 (出 体 透 分纤迹态|Ad1FiberState 分纤归|Ad1FiberState.rec (理) () : (型 零)
