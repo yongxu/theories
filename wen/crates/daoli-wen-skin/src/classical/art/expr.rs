@@ -10,6 +10,9 @@ pub(super) enum Expr {
     Identity,
     Then(Boxed, Boxed),
     Call(usize, Vec<Expr>),
+    // The inner call leaves □ (None) open for its preceding result.
+    // All other arguments are fixed in the caller's scope.
+    Lift(usize, usize, Vec<Option<Expr>>, Boxed),
 }
 type Boxed = alloc::boxed::Box<Expr>;
 
@@ -31,6 +34,7 @@ pub(super) struct Form {
 pub(super) struct Scope {
     pub defs: Vec<Definition>,
     pub forms: Vec<Form>,
+    pub reuse: super::reuse::Reuse,
 }
 
 impl Expr {
@@ -46,6 +50,15 @@ impl Expr {
             Self::Slot(i) => Self::Slot(*i),
             Self::Identity => Self::Identity,
             Self::Then(a, b) => Self::Then(a.fill(args, budget)?.into(), b.fill(args, budget)?.into()),
+            Self::Lift(a, b, params, x) => Self::Lift(
+                *a,
+                *b,
+                params
+                    .iter()
+                    .map(|t| t.as_ref().map(|e| e.fill(args, budget)).transpose())
+                    .collect::<Read<_>>()?,
+                x.fill(args, budget)?.into(),
+            ),
             Self::Call(i, xs) => {
                 Self::Call(*i, xs.iter().map(|x| x.fill(args, budget)).collect::<Read<_>>()?)
             }
@@ -68,6 +81,24 @@ impl Expr {
             Self::Then(a, b) => {
                 out = a.steps(scope)?;
                 out.extend(b.steps(scope)?);
+            }
+            Self::Lift(a, b, params, x) => {
+                let fixed = params
+                    .iter()
+                    .map(|t| t.as_ref().map(|e| e.steps(scope)).transpose())
+                    .collect::<Read<Vec<_>>>()?;
+                out = x.steps(scope)?;
+                for _ in &scope.defs[*a].word {
+                    let mut next = Vec::new();
+                    for &k in &scope.defs[*b].word {
+                        let part = fixed[k].as_ref().unwrap_or(&out);
+                        if next.len() + part.len() > 16 {
+                            return Err("在法上施行，展开超过十六步。请减少次数。".into());
+                        }
+                        next.extend_from_slice(part);
+                    }
+                    out = next;
+                }
             }
             Self::Call(i, args) => {
                 let parts = args.iter().map(|x| x.steps(scope)).collect::<Read<Vec<_>>>()?;
@@ -92,16 +123,40 @@ impl Expr {
             Self::Call(i, args) => {
                 let mut term = format!("(术{} {ty}", scope.defs[*i].name);
                 for arg in args {
-                    if let Self::Slot(k) = arg {
-                        term.push_str(&format!(" {prefix}{k}"));
-                    } else {
-                        let body = arg.native(scope, ty, prefix, "入");
-                        term.push_str(&format!(" (函 ([入 : {ty}]) {body})"));
-                    }
+                    term.push(' ');
+                    term.push_str(&arg.as_map(scope, ty, prefix));
                 }
                 format!("{term} {base})")
             }
+            Self::Lift(a, b, params, x) => {
+                let mut inner = format!("(术{} {ty}", scope.defs[*b].name);
+                if params.len() == 1 {
+                    inner.push(')');
+                } else {
+                    for arg in params {
+                        inner.push(' ');
+                        match arg {
+                            Some(t) => inner.push_str(&t.as_map(scope, ty, prefix)),
+                            None => inner.push_str("当前法"),
+                        }
+                    }
+                    inner = format!("(函 ([当前法 : (箭 {ty} {ty})]) {inner}))");
+                }
+                format!(
+                    "(术{} (箭 {ty} {ty}) {inner} {} {base})",
+                    scope.defs[*a].name,
+                    x.as_map(scope, ty, prefix)
+                )
+            }
         }
+    }
+
+    fn as_map(&self, scope: &Scope, ty: &str, prefix: &str) -> String {
+        if let Self::Slot(k) = self {
+            return format!("{prefix}{k}");
+        }
+        let body = self.native(scope, ty, prefix, "入");
+        format!("(函 ([入 : {ty}]) {body})")
     }
 }
 
@@ -256,6 +311,35 @@ impl Scope {
             let head = head.trim();
             if head.is_empty() {
                 return next(inside, budget);
+            }
+            if let Some(outer) = head.strip_suffix("[法]") {
+                let [inner, arg] = args.as_slice() else {
+                    return Err("请写「复[法](参, f)」，先写造法，再写它所受的法。".into());
+                };
+                let arg = next(arg, budget)?;
+                let (name, params) = if let Some((name, tail)) = inner.split_once('(') {
+                    let t = tail
+                        .strip_suffix(')')
+                        .ok_or("请用括号写出造法留空的位置，如「继(□, g)」。")?;
+                    let fields = split(t, ",")?;
+                    if fields.len() > 3 || !fields.contains(&"□") {
+                        return Err("须给造法留一个位置，写作「□」。例如「复[法](继(□, g), f)」。".into());
+                    }
+                    let params = fields
+                        .into_iter()
+                        .map(|t| {
+                            if t == "□" {
+                                Ok(None)
+                            } else {
+                                next(t, budget).map(Some)
+                            }
+                        })
+                        .collect::<Read<_>>()?;
+                    (name.trim(), params)
+                } else {
+                    (*inner, vec![None])
+                };
+                return self.lift(outer.trim(), name, params, arg);
             }
             return self.call(
                 head,

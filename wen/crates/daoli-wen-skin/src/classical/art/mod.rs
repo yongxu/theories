@@ -2,9 +2,11 @@
 mod expr;
 mod gap;
 mod ground;
+mod make;
 mod number;
 mod order;
 mod proof;
+mod reuse;
 mod seal;
 mod witness;
 
@@ -87,6 +89,10 @@ fn bind<'a>(scope: &Scope, s: &'a str) -> Read<(Vec<&'a str>, &'a str)> {
 
 impl Scope {
     fn occupied(&self, name: &str) -> bool {
+        self.general_name(name) || self.reuse.occupied(name)
+    }
+
+    fn general_name(&self, name: &str) -> bool {
         self.defs.iter().any(|d| d.name == name)
             || self
                 .forms
@@ -95,12 +101,16 @@ impl Scope {
     }
 
     fn definition(&mut self, s: &str) -> Read<(String, String)> {
+        let (slots, body) = bind(self, s)?;
+        let (rhs, name) = body.rsplit_once("，谓之").ok_or("请在做法后写「，谓之某」。")?;
+        let term = self.read(rhs, &slots)?;
+        self.register(name.trim(), &slots, term)
+    }
+
+    fn register(&mut self, name: &str, slots: &[&str], term: Expr) -> Read<(String, String)> {
         if self.defs.len() >= 12 {
             return Err("每篇至多十二个定义。".into());
         }
-        let (slots, body) = bind(self, s)?;
-        let (rhs, name) = body.rsplit_once("，谓之").ok_or("请在做法后写「，谓之某」。")?;
-        let name = name.trim();
         if !expr::name(name)
             || self.occupied(name)
             || slots.contains(&name)
@@ -110,10 +120,9 @@ impl Scope {
                 "「{name}」不宜作新法名。请另取一个未占用的名字，避开甲、乙、丙、恒。"
             ));
         }
-        let term = self.read(rhs, &slots)?;
         let word = term.word(self)?;
-        used(&word, &slots)?;
-        let args = parameters(&slots);
+        used(&word, slots)?;
+        let args = parameters(slots);
         let body = term.native(self, "境", "法", "原");
         let calls = (0..slots.len()).map(|k| format!(" 法{k}")).collect::<String>();
         let flat = proof::apply(&word, "原");
@@ -130,9 +139,9 @@ impl Scope {
                 "{}({}) 施于 {}，得 {}。\n依次施行　{}",
                 name,
                 slots.join(", "),
-                point(&slots),
-                explain(&word, &slots),
-                rows(&word, &slots)
+                point(slots),
+                explain(&word, slots),
+                rows(&word, slots)
             ),
         ))
     }
@@ -357,7 +366,11 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
     };
     let (x, left) = path(&goal.left);
     let (y, right) = path(&goal.right);
-    let mut detail = format!("取下列各法，从 0 出发。\n左　{left}\n右　{right}\n");
+    let mut detail = format!(
+        "左行 {} 步，右行 {} 步。取下列各法，从 0 出发。\n左　{left}\n右　{right}\n",
+        goal.left.len(),
+        goal.right.len()
+    );
     for (k, n) in slots.iter().enumerate() {
         let pairs = table
             .iter()
@@ -385,13 +398,14 @@ pub fn check(source: &str) -> Read<Page> {
         .map(str::trim)
         .collect::<Vec<_>>();
     let (title, mut cursor) = match sentences.first() {
+        Some(s) if s.starts_with("凡法，") => ("论复", 0),
         Some(s) if s.starts_with("有二法焉") => ("论次", 0),
         Some(s) => (
             s.strip_prefix("篇曰")
                 .and_then(|s| s.strip_suffix('。'))
                 .map(str::trim)
                 .filter(|n| expr::name(n))
-                .ok_or("第1句　请从「篇曰相承。」或「有二法焉，…」写起。")?,
+                .ok_or("第1句　请从「篇曰相承。」「凡法，…」或「有二法焉，…」写起。")?,
             1,
         ),
         None => return Err("第1句　请先写篇名或列出二法。".into()),
@@ -415,7 +429,14 @@ pub fn check(source: &str) -> Read<Page> {
             if let Some(ctx) = order.as_mut() {
                 return ctx.read(&scope, s, sentence);
             }
+            if !s.contains("，谓之") && ["今有", "所得之法", "名之曰"].iter().any(|k| s.starts_with(k))
+            {
+                return scope.read_reuse(s, sentence);
+            }
             if s.starts_with("有二法焉") {
+                if scope.reuse.started() {
+                    return Err("「有二法焉」另立一对数法，请另起一篇。".into());
+                }
                 let (ctx, intro) = order::Order::begin(s, &scope)?;
                 order = Some(ctx);
                 return Ok(intro);
@@ -449,14 +470,17 @@ pub fn check(source: &str) -> Read<Page> {
                 let (native, detail) = law(&scope, n, statement, proof)?;
                 return Ok((native, format!("律成　{n}"), detail));
             }
-            if s.starts_with('凡') {
-                let (native, detail) = scope.definition(s)?;
+            if s.starts_with('凡') || s.contains("，谓之") {
+                let (native, detail) = scope.make(s)?;
                 return Ok((native, "立法".into(), detail));
             }
             Err("未识此句。请用「凡」「律曰」「问曰」起句，或用「」约定记法。".into())
         })()
         .map_err(|msg| format!("第{sentence}句　{msg}"))?;
-        let (native, title, detail) = read;
+        let (native, title, mut detail) = read;
+        if s.contains('□') {
+            detail.push_str("\n同一对括号里的 □ 都填本轮的法，下一轮改填本轮所得。");
+        }
         if !native.is_empty() {
             declarations += 1;
             chinese.push_str(&native);
