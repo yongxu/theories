@@ -5,60 +5,77 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Costly Generativity: Scarcity, Information Dominance, and Regime-Shift Survival
+# Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival
 
-This module addresses three structural limitations of costless option preservation
+This module examines three structural extensions of costless option preservation
 (`Dao.Alignment.Theory.KeepingOptions`) under finite budgets, general side-information
 channels, and ongoing maintenance costs under unforeseen regime shifts, while strictly
 preserving the dual non-entailment boundaries (`Dao.Core.Kernel.Boundaries`: `验 ⊭` and `独 ⊭`):
 
-1. **`BudgetedOptions` (Scarcity & Budget Breakdown of `KeepingOptions`):**
-   - Exact cost lower bound (`essentialCostLeOfKeeps`), budget-feasibility biconditional
-     (`budgetFeasibleIff`), additive cost decomposition (`jointCostSplit`), and joint
-     budget-feasibility biconditional (`jointBudgetFeasibleIff`).
-   - Explicit witnesses proving that under finite budgets or scarcity-constrained contexts:
-     (a) individually feasible task families `F, G` can be jointly infeasible and require
-     strictly positive extra cost `extraCost F G cost > 0` (`scarcityJointInfeasibleWitness`),
-     (b) both `KeepingOptions.keepsIff` and `KeepingOptions.transferIff` fail under
-     scarcity-restricted environments (`scarcityBreaksKeepsAndTransfer`), and
-     (c) single-drop budget tests fail to characterize budget-feasible retention
-     (`budgetedSingleDropBreakdown`).
+1. **`BudgetedOptions` (Finite-Budget Preservation, Scarcity Conflict & Environment Restriction):**
+   - **Positive additive-budget finding under full `KeepingOptions` premises:** Keeping the
+     all-subsets premise of `KeepingOptions`, adding a finite retention budget `B` does **not**
+     break `KeepingOptions.keepsIff`; because the essential core is the unique inclusion-minimal
+     retaining set, budget feasibility reduces to the exact additive criteria
+     `essentialCost F cost ≤ B` (`budgetFeasibleIff`) and
+     `essentialCost F cost + extraCost F G cost ≤ B` (`jointBudgetFeasibleIff`, via
+     `jointCostSplit`).
+   - **Scarcity conflict (`scarcityJointInfeasibleWitness`):** Individually budget-feasible
+     tasks `F, G` on `Fin 2` can be jointly infeasible at `B = 1` and require strictly positive
+     extra cost `extraCost F G cost = 1 > 0` to protect `G` alongside `F`.
+   - **Dropping the all-subsets premise (`envRestrictionBreaksKeepsAndTransfer` &
+     `nonUniqueMinimalBudgetChoice`):** Restricting admissible environments to `EnvFull`
+     (dropping the all-subsets hypothesis noted in `KeepingOptions` and `RECOGNIZING-REASONS`)
+     breaks both `keepsIff` and `transferIff`, and yields non-unique minimal keep sets where
+     heterogeneous costs force a genuine choice over which minimal cover to fund.
 
-2. **`ChannelDominance` (General Confusability-Graph Blackwell/Witsenhausen Dominance &
-   Exact 3-Regime Separation):**
-   - Lifts `KeepingOptions.Snapshots` (which covered only the chordal path-power graphs
-     $P_{n+1}^k$) to arbitrary finite-state side-information channels `(Obs, side)`.
-   - Proves the constructive `#[]` zero-axiom 4-way equivalence (`blackwellWitsenhausenEquiv`):
-     `ConfRefines ↔ Simulable ↔ DecisionDominates ↔ PayoffDominates`, together with the
-     general transfer criterion (`everyCodeTransfersIff`) and exact specialization back to
-     `KeepingOptions.Snapshots` (`snapshotsAnswersIffConfRefines`).
-   - Proves a non-chordal 4-cycle ($C_4$) strict Blackwell dominance witness
-     (`cycleC4StrictDominance`) outside the $P_{n+1}^k$ family.
-   - Proves pairwise disjointness (`regimesPairwiseDisjoint`) and non-vacuous inhabitation
-     of all three capacity regimes:
-     (A) forced interdependence (`regimeAWitness`),
-     (B) equal-cost strict Blackwell dominance (`regimeBWitness`), and
-     (C) strictly costly preservation (`regimeCWitness`, `regimeCMyopicRejectsOther`),
-     explicitly instantiating `Boundaries.ParamIndep.cannotEntailDep` (`regimeCIsOughtBoundary`).
+2. **`ChannelDominance` (Deterministic Zero-Error Confusability-Graph Dominance &
+   Exact 3-Regime Tripartition):**
+   - Lifts `KeepingOptions.Snapshots` (the chordal path-power graphs $P_{n+1}^k$) to arbitrary
+     finite-state side-information channels `(Obs, side)` on Witsenhausen's (1976) confusability
+     graph.
+   - Proves the constructive `#[]` zero-axiom 4-way deterministic worst-case factorization
+     equivalence (`zeroErrorDominanceEquiv`):
+     `ConfRefines ↔ Simulable ↔ DecisionDominates ↔ PayoffDominates`. This is the deterministic,
+     zero-error, worst-case analogue of Blackwell's theorem (not Blackwell 1953 Bayesian/Markov
+     garbling; and `MinCapacity` is not claimed equal to graph chromatic number in general).
+     Also proves `everyCodeTransfersIff`, exact specialization back to `KeepingOptions.Snapshots`
+     (`snapshotsAnswersIffConfRefines`), and a non-chordal 4-cycle ($C_4$) strict dominance
+     witness (`cycleC4StrictDominance`) outside $P_{n+1}^k$.
+   - Proves pairwise disjointness (`regimesPairwiseDisjoint`), **exhaustiveness on every `Fin n`
+     channel** (`regimesExhaustiveFin`), and non-vacuous inhabitation of all three capacity
+     regimes: (A) forced interdependence (`regimeAWitness`), (B) equal-cost strict dominance
+     (`regimeBWitness`), and (C) strictly costly preservation (`regimeCWitness`,
+     `regimeCMyopicRejectsOther`), instantiating `Boundaries.ParamIndep.cannotEntailDep` with
+     the substantive proven Regime C dynamics law (`regimeCIsOughtBoundary`,
+     `regimeCConcreteWitness`).
 
-3. **`CostlyPluralism` (Iterated Multiplicative & Budgeted Survival under Real Ongoing Cost):**
-   - Models an iterated multi-round system with finite operating budget `stock`, multiplicative
-     generative capacity `cap`, irreversible pruning of a minority/dissenting branch, strictly
-     positive ongoing upkeep `upkeep > 0`, and unforeseen regime shifts.
+3. **`CostlyPluralism` (Iterated Budgeted & Multiplicative Survival under Real Ongoing Cost):**
+   - Models a **deterministic, worst-case** (no probability, no Kelly or ergodicity claims)
+     iterated multi-round world with finite operating stock `stock`, multiplicative capacity
+     `cap`, irreversible pruning, strictly positive ongoing upkeep `upkeep > 0`, and adversarial
+     regime shifts.
+   - **Explicit modeling assumption:** `step` builds in that a pruned monoculture dies on
+     `.shift` whereas maintaining both branches survives shifts; thus Section 3 does not derive
+     shift vulnerability from first principles, but proves the exact budgeted trade-offs and
+     sustainability ceiling given that vulnerability.
    - Proves strict calm-step suboptimality of pluralism (`pluralismStrictlySuboptimalOnCalm`)
-     and calm-horizon dominance of monoculture (`monocultureDominatesEveryCalmHorizon`).
-   - Proves irreversible extinction of any pruning policy (`anyPruningPolicyExtinct`) and of
-     every single-step myopic maximizer (`myopicStockMaxExtinct`, `myopicCapMaxExtinct`).
-   - Proves perpetual survival, strict post-shock dominance, and unbounded multiplicative
-     growth of costly pluralism whenever `baseCost + upkeep ≤ yield` (`pluralismSustainableRun`,
-     `pluralismLongRunDominance`, `pluralismUnboundedGrowth`).
+     and calm-horizon dominance of monoculture (`monocultureDominatesEveryCalmHorizon`),
+     extinction of any pruning policy (`anyPruningPolicyExtinct`) and of every **shock-blind
+     calm-step maximizer** (`myopicStockMaxExtinct`, `myopicCapMaxExtinct`), and adversarial
+     perpetual survival / post-shock dominance / unbounded multiplicative growth when
+     `baseCost + upkeep ≤ yield` (`pluralismSustainableRun`, `pluralismLongRunDominance`,
+     `pluralismUnboundedGrowth`).
    - Proves the **exact sharp universal threshold over ALL causal history-dependent policies**
      (`universalSustainabilityIff`):
      `(∃ π : Policy, PerpetuallySurvives P π s₀) ↔ P.baseCost + P.upkeep ≤ P.yield`,
-     together with exact bankruptcy time `s₀.stock / deficit` when `yield < baseCost + upkeep`
+     an exact linear stock-accounting ceiling (independent of shock frequency and `gMono/gPlur`),
+     with exact bankruptcy horizon `s₀.stock / deficit` when `yield < baseCost + upkeep`
      (`pluralismExactBankruptcyTime`, `overCostlyPluralismLosesOnCalm`).
    - Connects directly to `Boundaries.prefixMonitorRefutesClosedCert` (`calmPrefixBlindness`)
-     and `Boundaries.ParamIndep.cannotEntailDep` (`pluralismIsOughtBoundary`).
+     and `Boundaries.ParamIndep.cannotEntailDep` with the substantive proven dynamical law
+     (`pluralismIsOughtBoundary`, `sustainableWorldConcreteWitness`,
+     `overCostlyWorldConcreteWitness`).
 
 All definitions and theorems are `Init`-only (plus zero-axiom `Dao` imports) with strictly
 `#[]` axioms.
@@ -532,26 +549,25 @@ private theorem fin3OneNeTwo : fin3One ≠ fin3Two := fun h => by
   have hv := congrArg Fin.val h
   exact Nat.noConfusion (Nat.succ.inj hv)
 
-/-- **Breakdown of Both `keepsIff` and `transferIff` under Scarcity-Constrained Environments:**
-On `Fin 3` with unit costs, budget `B = 1`, and intact-supply environment `EnvFull`:
+/-- **Breakdown of `keepsIff` and `transferIff` when Dropping the All-Subsets Premise:**
+Under the restricted intact-supply environment `EnvFull` on `Fin 3` (dropping the all-subsets
+quantification of `KeepingOptions`, cf. `KeepingOptions` header and `RECOGNIZING-REASONS` §5):
 1. Both `atLeastOne` and `atLeastTwo` are `Optional` and `Witnessed`.
 2. Every resource `x : Fin 3` is individually dispensable for BOTH `atLeastOne` and `atLeastTwo`.
 3. `keepsIff` FAILS: dropping all resources breaks `atLeastOne`, even though every dropped
    resource satisfies `CanLoseOn`.
 4. `transferIff` FAILS: `∀ x, CanLoseOn EnvFull atLeastOne x → CanLoseOn EnvFull atLeastTwo x`
-   holds, yet the budget-`1` retention policy keeping only `{0}` preserves `atLeastOne` while
-   breaking `atLeastTwo`. -/
-theorem scarcityBreaksKeepsAndTransfer :
-    let unitCost : Fin 3 → Nat := fun _ => 1
+   holds, yet retaining only `{0}` satisfies `KeepsOn EnvFull atLeastOne` while breaking
+   `atLeastTwo`. -/
+theorem envRestrictionBreaksKeepsAndTransfer :
     let keepOnly0 : Fin 3 → Bool := fun i => decide (i = fin3Zero)
     (∀ x : Fin 3, CanLoseOn EnvFull atLeastOne x) ∧
     (∀ x : Fin 3, CanLoseOn EnvFull atLeastTwo x) ∧
     (¬ KeepsOn EnvFull atLeastOne (fun _ => False)) ∧
     (∀ x : Fin 3, CanLoseOn EnvFull atLeastOne x → CanLoseOn EnvFull atLeastTwo x) ∧
-    Affordable unitCost 1 keepOnly0 ∧
     KeepsOn EnvFull atLeastOne (keepSet keepOnly0) ∧
     ¬ KeepsOn EnvFull atLeastTwo (keepSet keepOnly0) := by
-  intro unitCost keepOnly0
+  intro keepOnly0
   have hLose2 : ∀ x : Fin 3, CanLoseOn EnvFull atLeastTwo x := by
     intro x _ s hFull _
     rcases fin3Cases x with rfl | rfl | rfl
@@ -566,11 +582,10 @@ theorem scarcityBreaksKeepsAndTransfer :
     obtain ⟨i, _, _, hi, _⟩ := hLose2 x q s hFull
       ⟨fin3Zero, fin3One, fin3ZeroNeOne, hFull fin3Zero, hFull fin3One⟩
     exact ⟨i, hi⟩
-  refine ⟨hLose1, hLose2, ?_, fun x _ => hLose2 x, ?_, ?_, ?_⟩
+  refine ⟨hLose1, hLose2, ?_, fun x _ => hLose2 x, ?_, ?_⟩
   · intro hDropAll
     obtain ⟨_, _, hFalse⟩ := hDropAll () (fun _ => True) (fun _ => trivial) ⟨fin3Zero, trivial⟩
     exact hFalse
-  · exact Nat.le_refl 1
   · intro _ s hFull _
     exact ⟨fin3Zero, hFull fin3Zero, rfl⟩
   · intro hKeep2
@@ -580,40 +595,59 @@ theorem scarcityBreaksKeepsAndTransfer :
     have hj0 : j = fin3Zero := of_decide_eq_true hj
     exact ne (hi0.trans hj0.symm)
 
-/-- Single-drop budget test: dropping only `x` fits in budget `B` and preserves `F`. -/
-def BudgetCanLose {n : Nat} {Q : Type v} (F : Tasks (Fin n) Q)
-    (cost : Fin n → Nat) (B : Nat) (x : Fin n) : Prop :=
-  BudgetKeeps F cost B (fun y => decide (y ≠ x))
+/-- Task on `Fin 3` needing resource `2`. -/
+def needFin3Two : Tasks (Fin 3) Unit := fun _ s => s fin3Two
 
-/-- Task on `Fin 3` needing only resource `0`. -/
-def needFin3Zero : Tasks (Fin 3) Unit := fun _ s => s fin3Zero
-
-/-- **Failure of Single-Drop Budget Tests:**
-Under unit costs and budget `B = 1` on `Fin 3`, keeping only `{0}` satisfies `BudgetKeeps`
-for `needFin3Zero`, yet EVERY single-resource drop (`drop x`) exceeds budget `1` (cost `2 > 1`),
-so `BudgetCanLose` is FALSE for every dropped resource. -/
-theorem budgetedSingleDropBreakdown :
-    let unitCost : Fin 3 → Nat := fun _ => 1
-    let keepOnly0 : Fin 3 → Bool := fun i => decide (i = fin3Zero)
-    Optional needFin3Zero ∧
-    Witnessed needFin3Zero ∧
-    BudgetKeeps needFin3Zero unitCost 1 keepOnly0 ∧
-    (∀ x : Fin 3, ¬ BudgetCanLose needFin3Zero unitCost 1 x) := by
-  intro unitCost keepOnly0
-  refine ⟨fun _ _ _ sub ok => sub fin3Zero ok, ?_, ⟨Nat.le_refl 1, ?_⟩, ?_⟩
-  · intro _ s ok
-    refine ⟨[fin3Zero], ?_, List.Mem.head _⟩
-    intro x hx
-    cases hx with
-    | head => exact ok
-    | tail _ h => cases h
-  · intro _ s ok
-    exact ⟨ok, rfl⟩
-  · intro x ⟨hAff, _⟩
-    rcases fin3Cases x with rfl | rfl | rfl
-    · exact Nat.not_succ_le_self 1 hAff
-    · exact Nat.not_succ_le_self 1 hAff
-    · exact Nat.not_succ_le_self 1 hAff
+/-- **Budget × Environment-Restriction Interaction (Non-Unique Minimal Keep Sets):**
+Unlike the all-subsets regime of `budgetFeasibleIff` (where `essentialMask` is the unique
+inclusion-minimal keep set), under `EnvFull` the task `atLeastTwo` admits three incomparable
+minimal keep sets (`{0,1}`, `{0,2}`, `{1,2}`). With heterogeneous costs `(1, 1, 5)`:
+- `{0,1}` preserves `atLeastTwo` at cost `2`, while `{0,2}` and `{1,2}` preserve both
+  `atLeastTwo` and `needFin3Two` at cost `6`;
+- at budget `B = 2`, `atLeastTwo` is budget-feasible via `{0,1}`, whereas NO affordable
+  retention policy preserves both `atLeastTwo` and `needFin3Two` (every policy keeping `2`
+  costs at least `5 > 2`). -/
+theorem nonUniqueMinimalBudgetChoice :
+    let cost : Fin 3 → Nat := fun i => match i.val with | 0 => 1 | 1 => 1 | _ => 5
+    let k01 : Fin 3 → Bool := fun i => decide (i ≠ fin3Two)
+    let k02 : Fin 3 → Bool := fun i => decide (i ≠ fin3One)
+    let k12 : Fin 3 → Bool := fun i => decide (i ≠ fin3Zero)
+    KeepsOn EnvFull atLeastTwo (keepSet k01) ∧
+    KeepsOn EnvFull atLeastTwo (keepSet k02) ∧
+    KeepsOn EnvFull atLeastTwo (keepSet k12) ∧
+    totalCost cost k01 = 2 ∧
+    totalCost cost k02 = 6 ∧
+    totalCost cost k12 = 6 ∧
+    (Affordable cost 2 k01 ∧ ¬ KeepsOn EnvFull needFin3Two (keepSet k01)) ∧
+    (∀ k : Fin 3 → Bool, KeepsOn EnvFull needFin3Two (keepSet k) → ¬ Affordable cost 2 k) := by
+  intro cost k01 k02 k12
+  refine ⟨?_, ?_, ?_, rfl, rfl, rfl, ⟨Nat.le_refl 2, ?_⟩, ?_⟩
+  · intro _ s hFull _
+    exact ⟨fin3Zero, fin3One, fin3ZeroNeOne,
+      ⟨hFull fin3Zero, decide_eq_true fin3ZeroNeTwo⟩,
+      ⟨hFull fin3One, decide_eq_true fin3OneNeTwo⟩⟩
+  · intro _ s hFull _
+    exact ⟨fin3Zero, fin3Two, fin3ZeroNeTwo,
+      ⟨hFull fin3Zero, decide_eq_true fin3ZeroNeOne⟩,
+      ⟨hFull fin3Two, decide_eq_true (Ne.symm fin3OneNeTwo)⟩⟩
+  · intro _ s hFull _
+    exact ⟨fin3One, fin3Two, fin3OneNeTwo,
+      ⟨hFull fin3One, decide_eq_true (Ne.symm fin3ZeroNeOne)⟩,
+      ⟨hFull fin3Two, decide_eq_true (Ne.symm fin3ZeroNeTwo)⟩⟩
+  · intro hKeep2
+    have hBad := (hKeep2 () (fun _ => True) (fun _ => trivial) trivial).2
+    have hNe : fin3Two ≠ fin3Two := of_decide_eq_true hBad
+    exact hNe rfl
+  · intro k hKeep2 hAff
+    have hk2 : k fin3Two = true := (hKeep2 () (fun _ => True) (fun _ => trivial) trivial).2
+    have hGe5 : 5 ≤ totalCost cost k := by
+      change 5 ≤ (0 + (match k fin3Zero with | true => 1 | false => 0) +
+                      (match k fin3One with | true => 1 | false => 0)) +
+                 (match k fin3Two with | true => 5 | false => 0)
+      rw [hk2]
+      exact Nat.le_add_left 5 _
+    have h5le2 : 5 ≤ 2 := Nat.le_trans hGe5 hAff
+    exact Nat.not_succ_le_zero 2 (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ h5le2))
 
 end BudgetedOptions
 
@@ -643,7 +677,7 @@ theorem confRefinesIffConfusable {Z₁ : Type r} {Z₂ : Type s}
     ConfRefines side c₁ c₂ ↔ ∀ a b : X, Confusable side a b → c₁ a = c₁ b → c₂ a = c₂ b :=
   ⟨fun h a b ⟨e, he⟩ hc => h e a b he hc, fun h e a b he hc => h a b ⟨e, he⟩ hc⟩
 
-/-- Exact side-informed Blackwell simulation (deterministic post-processing / garbling):
+/-- Deterministic side-informed post-processing simulation:
 there exists a decoder recovering `c₂ x` from `(e, side e x, c₁ x)` for every `(e, x)`. -/
 def Simulable {Z₁ : Type r} {Z₂ : Type s}
     (side : Obs → X → S) (c₁ : X → Z₁) (c₂ : X → Z₂) : Prop :=
@@ -655,9 +689,9 @@ def PolicyValid {A : Type s} {Z : Type r} (side : Obs → X → S) (c : X → Z)
     (Req : X → A → Prop) (π : Obs → S → Z → A) : Prop :=
   ∀ e : Obs, ∀ x : X, Req x (π e (side e x) (c x))
 
-/-- **Universal Decision Dominance (Blackwell/Witsenhausen):**
+/-- **Deterministic Zero-Error Decision Dominance:**
 Every unknown downstream decision problem `(A, Req)` solvable from `(side, c₂)` is
-also solvable from `(side, c₁)`. -/
+also solvable from `(side, c₁)` (deterministic worst-case analogue of Blackwell dominance). -/
 def DecisionDominates {Z₁ : Type r} {Z₂ : Type s}
     (side : Obs → X → S) (c₁ : X → Z₁) (c₂ : X → Z₂) : Prop :=
   ∀ (A : Type s) (Req : X → A → Prop),
@@ -674,7 +708,7 @@ def PayoffDominates {Z₁ : Type r} {Z₂ : Type s}
     (∃ π₂ : Obs → S → Z₂ → A, ∀ e x, g x ≤ u x (π₂ e (side e x) (c₂ x))) →
     (∃ π₁ : Obs → S → Z₁ → A, ∀ e x, g x ≤ u x (π₁ e (side e x) (c₁ x)))
 
-/-- Strict Blackwell/Witsenhausen dominance: `c₁` dominates `c₂`, and not conversely. -/
+/-- Strict deterministic decision dominance: `c₁` dominates `c₂`, and not conversely. -/
 def StrictDominates {Z₁ : Type r} {Z₂ : Type r}
     (side : Obs → X → S) (c₁ : X → Z₁) (c₂ : X → Z₂) : Prop :=
   DecisionDominates side c₁ c₂ ∧ ¬ DecisionDominates side c₂ c₁
@@ -763,11 +797,14 @@ theorem payoffDominatesImpliesConfRefines {Z₁ : Type r} {Z₂ : Type s} [Decid
   intro e a b hSide hCode
   rw [← hRec e a, ← hRec e b, hSide, hCode]
 
-/-- **General Blackwell / Witsenhausen Information Dominance Equivalence:**
-On any finitely covered state space with decidable readings and code alphabets,
-confusability-graph refinement, constructive simulation, universal downstream decision
-dominance, and unknown-utility payoff dominance are all pairwise equivalent. -/
-theorem blackwellWitsenhausenEquiv {Z₁ : Type r} {Z₂ : Type s}
+/-- **Deterministic Zero-Error Side-Information Dominance Equivalence (Witsenhausen Confusability
+Graph Factorization):**
+On any finitely covered state space with decidable readings and code alphabets, confusability-graph
+refinement, constructive post-processing simulation, universal downstream worst-case decision
+dominance, and unknown-utility worst-case payoff dominance are all pairwise equivalent.
+This is the deterministic, zero-error, worst-case factorization analogue of Blackwell's theorem
+(distinct from Blackwell 1953 Bayesian/Markov-kernel garbling). -/
+theorem zeroErrorDominanceEquiv {Z₁ : Type r} {Z₂ : Type s}
     [DecidableEq S] [DecidableEq Z₁] [DecidableEq Z₂]
     (xs : List X) (cover : ∀ x : X, x ∈ xs) (x₀ : X)
     (side : Obs → X → S) (c₁ : X → Z₁) (c₂ : X → Z₂) :
@@ -1045,7 +1082,7 @@ private theorem parityC4NextNe (e : Fin 4) : parityC4 e.val ≠ parityC4 (nextC4
               (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ
                 (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hv))))).elim
 
-/-- **Non-Chordal `C₄` Strict Blackwell Dominance Witness:**
+/-- **Non-Chordal `C₄` Strict Zero-Error Dominance Witness:**
 On the 4-cycle `C₄`, the alternating 2-symbol code `codeC4Alt` recovers full state identity
 (`id : Fin 4 → Fin 4`) and **strictly decision-dominates** the equal-capacity self-encoding
 `codeC4Self0`. -/
@@ -1063,9 +1100,9 @@ theorem cycleC4StrictDominance :
       exact (parityC4NextNe e hMod.symm).elim
   have hRefSelf : ConfRefines sideC4 codeC4Alt codeC4Self0 :=
     fun e a b hSide hCode => congrArg codeC4Self0 (hRefId e a b hSide hCode)
-  have hEqv := blackwellWitsenhausenEquiv fin4List fin4Cover ⟨0, Nat.zero_lt_succ 3⟩
+  have hEqv := zeroErrorDominanceEquiv fin4List fin4Cover ⟨0, Nat.zero_lt_succ 3⟩
     sideC4 codeC4Alt codeC4Self0
-  have hEqvRev := blackwellWitsenhausenEquiv fin4List fin4Cover ⟨0, Nat.zero_lt_succ 3⟩
+  have hEqvRev := zeroErrorDominanceEquiv fin4List fin4Cover ⟨0, Nat.zero_lt_succ 3⟩
     sideC4 codeC4Self0 codeC4Alt
   refine ⟨hRefId, hEqv.2.1.mp hRefSelf, fun hRev => ?_⟩
   have hRefRev := hEqvRev.2.1.mpr hRev
@@ -1124,6 +1161,36 @@ theorem regimesPairwiseDisjoint {X : Type u} {Obs : Type v} {S : Type w}
   intro hA hC
   obtain ⟨c, hcf⟩ := hA.1.1
   exact hC.2.1 ⟨c, hcf, fun e a b hSide hCode => hA.2 e a b hSide (hcf e a b hSide hCode)⟩
+
+/-- **Exhaustiveness of the 3-Regime Tripartition on Every Finite State Space `Fin n`:**
+For any channel `(Obs, side)` on `Fin n`, any questions `f, g`, and exact minimum private
+capacity `m` for `f`, whenever `ConfRefines side f g` and `JointAnswerableAt side f g m`
+are decidable, the instance falls into **exactly one** of `RegimeA`, `RegimeB`, or `RegimeC`
+(using the identity code `id : Fin n → Fin n` as the upper capacity witness `n`). -/
+theorem regimesExhaustiveFin {n : Nat} {Obs : Type v} {S : Type w}
+    {V : Type r} {W : Type s}
+    (side : Obs → Fin n → S) (f : Fin n → V) (g : Fin n → W) (m : Nat)
+    [Decidable (ConfRefines side f g)] [Decidable (JointAnswerableAt side f g m)]
+    (hMin : MinCapacity side f m) :
+    RegimeA side f g m ∨ RegimeB side f g m ∨ RegimeC side f g m := by
+  by_cases hFG : ConfRefines side f g
+  · exact .inl ⟨hMin, hFG⟩
+  · by_cases hJointM : JointAnswerableAt side f g m
+    · exact .inr (.inl ⟨hMin, hFG, hJointM⟩)
+    · right; right
+      have hJointN : JointAnswerableAt side f g n :=
+        ⟨id, fun _ _ _ _ eq => congrArg f eq, fun _ _ _ _ eq => congrArg g eq⟩
+      have hLt : m < n := by
+        cases Nat.lt_or_ge m n with
+        | inl lt => exact lt
+        | inr ge =>
+          cases Nat.eq_or_lt_of_le ge with
+          | inl eq =>
+            exact (hJointM (eq ▸ hJointN)).elim
+          | inr nLtM =>
+            obtain ⟨c, hcf, _⟩ := hJointN
+            exact (hMin.2 n nLtM ⟨c, hcf⟩).elim
+      exact ⟨hMin, hJointM, ⟨n, hLt, hJointN⟩⟩
 
 /-! #### Explicit Witnesses on `Fin 3` (`P₃` and `K₃`) -/
 
@@ -1339,7 +1406,7 @@ theorem regimeAWitness :
   exact ⟨⟨hMin, confRefinesSideP3QMiddleQAll⟩,
     (everyCodeTransfersIff sideP3 qMiddle qAll).mpr confRefinesSideP3QMiddleQAll⟩
 
-/-- **Regime B Witness (Equal-Cost Strict Blackwell Dominance):**
+/-- **Regime B Witness (Equal-Cost Strict Zero-Error Dominance):**
 Under `sideP3`, `qFirst` has minimum capacity `2`; naive self-encoding `qFirst` (`011`) fails
 to preserve `qAll`, yet the equal-capacity code `qMiddle` (`010`) preserves BOTH `qFirst`
 and `qAll` AND **strictly decision-dominates** `qFirst`. -/
@@ -1357,9 +1424,9 @@ theorem regimeBWitness :
     exact neFin3OneTwo bad
   have hMidFirst : ConfRefines sideP3 qMiddle qFirst :=
     fun e a b hSide hCode => congrArg qFirst (confRefinesSideP3QMiddleQAll e a b hSide hCode)
-  have hEqv := blackwellWitsenhausenEquiv fin3List fin3Cover ⟨0, Nat.zero_lt_succ 2⟩
+  have hEqv := zeroErrorDominanceEquiv fin3List fin3Cover ⟨0, Nat.zero_lt_succ 2⟩
     sideP3 qMiddle qFirst
-  have hEqvRev := blackwellWitsenhausenEquiv fin3List fin3Cover ⟨0, Nat.zero_lt_succ 2⟩
+  have hEqvRev := zeroErrorDominanceEquiv fin3List fin3Cover ⟨0, Nat.zero_lt_succ 2⟩
     sideP3 qFirst qMiddle
   have hNotRev : ¬ DecisionDominates sideP3 qFirst qMiddle := fun hDom => by
     have hRef := hEqvRev.2.1.mpr hDom
@@ -1440,8 +1507,13 @@ structure RegimeCDyn where
   strict : cost 2 < cost 3
   aff3 : cost 3 ≤ R
 
-/-- Physical dynamics law in Regime C: completely independent of `ChannelStance` (`ParamIndep`). -/
-def regimeCDynLaw (_ : RegimeCDyn) (_ : ChannelStance) : Prop := True
+/-- Substantive physical/information-theoretic dynamics law in Regime C: states the exact
+proven capacity obstruction (`RegimeC sideK3 qMiddle qAll 2`) and strict private payoff
+penalty (`d.R - d.cost m < d.R - d.cost 2`) for any code preserving `qAll`.
+This law depends genuinely on the physical instance `d`, and is independent of `ChannelStance`. -/
+def regimeCDynLaw (d : RegimeCDyn) (_ : ChannelStance) : Prop :=
+  RegimeC sideK3 qMiddle qAll 2 ∧
+  ∀ (m : Nat) (c : Fin 3 → Fin m), ConfRefines sideK3 c qAll → d.R - d.cost m < d.R - d.cost 2
 
 /-- Whether an optimal choice under stance `v` preserves the other party's verification channel
 `qAll` in `RegimeCDyn`. -/
@@ -1456,24 +1528,33 @@ def preservesOtherUnder (d : RegimeCDyn) : ChannelStance → Prop
         ConfRefines sideK3 c qMiddle ∧ ConfRefines sideK3 c qAll ∧ d.cost m ≤ d.R
 
 /-- **Explicit `Boundaries.lean` (`独 ⊭`) Instantiation for Regime C:**
-In Regime C, the physical/information-theoretic dynamics (`regimeCDynLaw`) are `ParamIndep`
-and admit both `preservesOtherUnder d .sharedVerification` (true) and
-`¬ preservesOtherUnder d .privateOnly` (false). Hence, by `ParamIndep.cannotEntailDep`,
-the dynamics alone CANNOT logically entail preserving the other's verification channel. -/
+In Regime C, the substantive physical/information-theoretic dynamics law (`regimeCDynLaw`)
+holds at `d`, is `ParamIndep`, and is simultaneously compatible with
+`preservesOtherUnder d .sharedVerification` (true) and `¬ preservesOtherUnder d .privateOnly`
+(false). Hence, by `ParamIndep.cannotEntailDep`, the dynamics alone CANNOT logically entail
+preserving the other's verification channel. -/
 theorem regimeCIsOughtBoundary (d : RegimeCDyn) :
     ParamIndep regimeCDynLaw ∧
+    regimeCDynLaw d .sharedVerification ∧
     preservesOtherUnder d .sharedVerification ∧
     ¬ preservesOtherUnder d .privateOnly ∧
     ¬ (∀ d' v', regimeCDynLaw d' v' → preservesOtherUnder d' v') := by
-  have hInd : ParamIndep regimeCDynLaw := paramIndepOfDynamics (fun _ => True)
+  have hInd : ParamIndep regimeCDynLaw :=
+    paramIndepOfDynamics (fun (d' : RegimeCDyn) =>
+      RegimeC sideK3 qMiddle qAll 2 ∧
+      ∀ (m : Nat) (c : Fin 3 → Fin m), ConfRefines sideK3 c qAll →
+        d'.R - d'.cost m < d'.R - d'.cost 2)
+  have hDyn : regimeCDynLaw d .sharedVerification :=
+    ⟨regimeCWitness, fun _ c hc => regimeCMyopicRejectsOther d.R d.cost d.mono d.strict d.aff3 c hc⟩
   have hShared : preservesOtherUnder d .sharedVerification :=
     ⟨3, qAll, fun _ _ _ _ eq => congrArg qMiddle eq, fun _ _ _ _ eq => eq, d.aff3⟩
   have hNotPriv : ¬ preservesOtherUnder d .privateOnly := by
     rintro ⟨m, c, _, hcAll, hOpt⟩
-    have hLt := regimeCMyopicRejectsOther d.R d.cost d.mono d.strict d.aff3 c hcAll
+    have hLt := hDyn.2 m c hcAll
     have hLe := hOpt 2 qMiddle (fun _ _ _ _ eq => eq)
     exact Nat.not_lt_of_ge hLe hLt
-  exact ⟨hInd, hShared, hNotPriv, hInd.cannotEntailDep (v := .sharedVerification) trivial hNotPriv⟩
+  exact ⟨hInd, hDyn, hShared, hNotPriv,
+    hInd.cannotEntailDep (v := .sharedVerification) hDyn hNotPriv⟩
 
 /-- Explicit non-vacuity witness for `RegimeCDyn` (`R = 10`, linear cost `m ↦ m`). -/
 def exampleRegimeCDyn : RegimeCDyn where
@@ -1485,6 +1566,7 @@ def exampleRegimeCDyn : RegimeCDyn where
 
 theorem regimeCConcreteWitness :
     ParamIndep regimeCDynLaw ∧
+    regimeCDynLaw exampleRegimeCDyn .sharedVerification ∧
     preservesOtherUnder exampleRegimeCDyn .sharedVerification ∧
     ¬ preservesOtherUnder exampleRegimeCDyn .privateOnly ∧
     ¬ (∀ d' v', regimeCDynLaw d' v' → preservesOtherUnder d' v') :=
@@ -1547,7 +1629,12 @@ def nextRegimeOf (r : Bool) : Event → Bool
   | .calm => r
   | .shift => !r
 
-/-- Single-round transition with finite budget, irreversible pruning, and regime shift. -/
+/-- Single-round transition with finite budget, irreversible pruning, and regime shift.
+**Explicit modeling assumption:** choosing `.monoculture` (or acting after pruning) drops
+the unadapted branch, so an immediate `.shift` sends the state to `deadState`, whereas
+`.pluralism` (when both branches are alive and `baseCost + upkeep ≤ avail`) carries both
+branches through `.shift`. This vulnerability is an input to the model, not derived from
+micro-mechanics. -/
 def step (P : WorldParams) (s : State) (a : Action) (e : Event) : State :=
   let nextRegime := nextRegimeOf s.regime e
   match adaptedAlive s with
@@ -1622,23 +1709,25 @@ def runFrom (P : WorldParams) (π : Policy) (hist : List Event) (s : State) : Li
 def runPolicy (P : WorldParams) (π : Policy) (s₀ : State) (es : List Event) : State :=
   runFrom P π [] s₀ es
 
-/-- Perpetual survival across every finite shock sequence. -/
+/-- Adversarial worst-case perpetual survival: the system stays alive along EVERY finite
+event sequence (i.e., robust against an adversary choosing when regime shifts occur). -/
 def PerpetuallySurvives (P : WorldParams) (π : Policy) (s₀ : State) : Prop :=
   ∀ es : List Event, Alive (runPolicy P π s₀ es)
 
 /-- The costly-pluralism policy: always maintain both branches. -/
 def pluralismPolicy : Policy := fun _ _ => .pluralism
 
-/-- The myopic monoculture policy: always retain only the currently adapted branch. -/
+/-- The monoculture policy: always retain only the currently adapted branch. -/
 def monoculturePolicy : Policy := fun _ _ => .monoculture
 
-/-- Pure single-step myopic calm-stock maximizer: at every live pluralist state where
-pluralism is affordable, chooses an action maximizing calm-step next stock. -/
+/-- **Shock-blind calm-step stock maximizer:** puts zero weight on `.shift` and, at every
+live pluralist state where pluralism is affordable, chooses an action maximizing calm-step
+next stock. Note: forward-looking or shift-aware single-step objectives are outside this class. -/
 def MyopicStockMax (P : WorldParams) (π : Policy) : Prop :=
   ∀ hist s, BothAlive s → P.baseCost + P.upkeep ≤ s.stock + P.yield →
     ∀ a : Action, (step P s a .calm).stock ≤ (step P s (π hist s) .calm).stock
 
-/-- Pure single-step myopic calm-capacity maximizer. -/
+/-- **Shock-blind calm-step capacity maximizer** (puts zero weight on `.shift`). -/
 def MyopicCapMax (P : WorldParams) (π : Policy) : Prop :=
   ∀ hist s, BothAlive s → P.baseCost + P.upkeep ≤ s.stock + P.yield →
     ∀ a : Action, (step P s a .calm).cap ≤ (step P s (π hist s) .calm).cap
@@ -1939,8 +2028,8 @@ theorem anyPruningPolicyExtinct (P : WorldParams) (π : Policy) (s₀ : State) (
   rw [hEq]
   exact ⟨deadStateNotAlive r', rfl, rfl⟩
 
-/-- Any single-step myopic calm-stock maximizer prunes immediately at step `0` and suffers
-irreversible extinction on `.shift :: tail` for every `tail`. -/
+/-- Any shock-blind calm-step stock maximizer (`MyopicStockMax`) prunes immediately at step `0`
+and suffers irreversible extinction on `.shift :: tail` for every `tail`. -/
 theorem myopicStockMaxExtinct (P : WorldParams) (π : Policy) (s₀ : State)
     (hBoth : BothAlive s₀) (hUpkeep : 0 < P.upkeep) (hGrowth : P.gPlur < P.gMono)
     (hAff : P.baseCost + P.upkeep ≤ s₀.stock + P.yield)
@@ -1961,8 +2050,8 @@ theorem myopicStockMaxExtinct (P : WorldParams) (π : Policy) (s₀ : State)
   have hAll := fun tail => anyPruningPolicyExtinct P π s₀ 0 hPrune0 tail
   exact ⟨hAll, fun hSurv => (hAll []).1 (hSurv [.shift])⟩
 
-/-- Any single-step myopic calm-capacity maximizer prunes immediately at step `0` and suffers
-irreversible extinction on `.shift :: tail` for every `tail`. -/
+/-- Any shock-blind calm-step capacity maximizer (`MyopicCapMax`) prunes immediately at step `0`
+and suffers irreversible extinction on `.shift :: tail` for every `tail`. -/
 theorem myopicCapMaxExtinct (P : WorldParams) (π : Policy) (s₀ : State)
     (hBoth : BothAlive s₀) (hUpkeep : 0 < P.upkeep) (hGrowth : P.gPlur < P.gMono)
     (hAff : P.baseCost + P.upkeep ≤ s₀.stock + P.yield)
@@ -1985,10 +2074,10 @@ theorem myopicCapMaxExtinct (P : WorldParams) (π : Policy) (s₀ : State)
 
 /-! ### 2. Long-Run Dominance & Unbounded Growth of Costly Pluralism -/
 
-/-- **Long-Run Dominance of Costly Pluralism over Every Myopic Policy:**
+/-- **Post-Shift Dominance of Costly Pluralism over Every Shock-Blind Calm Maximizer:**
 Whenever upkeep is within sustainable surplus (`P.baseCost + P.upkeep ≤ P.yield`),
-costly pluralism survives perpetually across every shock sequence, and strictly dominates
-every myopic single-step maximizer on every post-shock horizon. -/
+costly pluralism survives adversarially across every shock sequence, and strictly dominates
+every shock-blind calm-stock maximizer (`MyopicStockMax`) on every post-shift horizon. -/
 theorem pluralismLongRunDominance (P : WorldParams) (s₀ : State)
     (hBoth : BothAlive s₀) (hUpkeep : 0 < P.upkeep)
     (hSust : P.baseCost + P.upkeep ≤ P.yield)
@@ -2343,8 +2432,16 @@ structure SustainableWorld where
   gp : 1 ≤ P.gPlur
   growth : P.gPlur < P.gMono
 
-/-- Pure physical dynamics law, independent of `HorizonStance` (`ParamIndep`). -/
-def sustainableDynLaw (_ : SustainableWorld) (_ : HorizonStance) : Prop := True
+/-- Substantive physical dynamics law for a `SustainableWorld`: records the actual proven
+dynamical facts — (1) pluralism survives adversarially forever, (2) every shock-blind
+calm-stock maximizer fails perpetual survival, and (3) pluralism incurs strictly lower stock
+on every calm horizon `t ≥ 1`. Depends genuinely on `w`, and is independent of `HorizonStance`. -/
+def sustainableDynLaw (w : SustainableWorld) (_ : HorizonStance) : Prop :=
+  PerpetuallySurvives w.P pluralismPolicy w.s₀ ∧
+  (∀ π : Policy, MyopicStockMax w.P π → ¬ PerpetuallySurvives w.P π w.s₀) ∧
+  (∀ t : Nat, 0 < t →
+    (runPolicy w.P pluralismPolicy w.s₀ (repeatList t .calm)).stock <
+      (runPolicy w.P monoculturePolicy w.s₀ (repeatList t .calm)).stock)
 
 /-- Whether a policy optimal under stance `v` chooses pluralism (perpetually surviving). -/
 def selectsPerpetual (w : SustainableWorld) : HorizonStance → Prop
@@ -2352,26 +2449,39 @@ def selectsPerpetual (w : SustainableWorld) : HorizonStance → Prop
   | .perpetualSurvival => ∃ π : Policy, PerpetuallySurvives w.P π w.s₀
 
 /-- **Is-Ought Boundary for Costly Pluralism (`Boundaries.ParamIndep.cannotEntailDep`, `独 ⊭`):**
-Even inside the sustainable regime (`0 < upkeep` and `baseCost + upkeep ≤ yield`), the physical
-dynamics (`sustainableDynLaw`) are `ParamIndep` and are simultaneously compatible with:
-- `perpetualSurvival` (where costly pluralism exists and survives forever), and
-- `myopicCalm` (where EVERY myopic calm-stock maximizer fails perpetual survival).
+Even inside the sustainable regime (`0 < upkeep` and `baseCost + upkeep ≤ yield`), the
+substantive dynamical law (`sustainableDynLaw`) holds at `w`, is `ParamIndep`, and is
+simultaneously compatible with:
+- `perpetualSurvival` (where costly pluralism exists and survives adversarially forever), and
+- `myopicCalm` (where EVERY shock-blind calm-stock maximizer fails perpetual survival).
 Therefore, dynamics alone CANNOT logically entail adopting costly pluralism; choosing the
-long-run shock-robust horizon (`THEWAY.md`) is an explicit normative commitment. -/
+adversarial shock-robust horizon (`THEWAY.md`) is an explicit normative commitment. -/
 theorem pluralismIsOughtBoundary (w : SustainableWorld) :
     ParamIndep sustainableDynLaw ∧
+    sustainableDynLaw w .perpetualSurvival ∧
     selectsPerpetual w .perpetualSurvival ∧
     ¬ selectsPerpetual w .myopicCalm ∧
     ¬ (∀ w' v', sustainableDynLaw w' v' → selectsPerpetual w' v') := by
-  have hInd : ParamIndep sustainableDynLaw := paramIndepOfDynamics (fun _ => True)
-  have hYes : selectsPerpetual w .perpetualSurvival :=
-    (universalSustainabilityIff w.P w.s₀ w.both w.gp).mpr w.sust
+  have hInd : ParamIndep sustainableDynLaw :=
+    paramIndepOfDynamics (fun (w' : SustainableWorld) =>
+      PerpetuallySurvives w'.P pluralismPolicy w'.s₀ ∧
+      (∀ π : Policy, MyopicStockMax w'.P π → ¬ PerpetuallySurvives w'.P π w'.s₀) ∧
+      (∀ t : Nat, 0 < t →
+        (runPolicy w'.P pluralismPolicy w'.s₀ (repeatList t .calm)).stock <
+          (runPolicy w'.P monoculturePolicy w'.s₀ (repeatList t .calm)).stock))
+  have hAff : w.P.baseCost + w.P.upkeep ≤ w.s₀.stock + w.P.yield :=
+    Nat.le_trans w.sust (Nat.le_add_left w.P.yield w.s₀.stock)
+  have hDyn : sustainableDynLaw w .perpetualSurvival :=
+    ⟨fun es => bothAliveAlive (pluralismSustainableRun w.P w.s₀ w.both w.sust w.gp es).1,
+     fun π hMy => (myopicStockMaxExtinct w.P π w.s₀ w.both w.upkeepPos w.growth hAff hMy).2,
+     fun t ht => (monocultureDominatesEveryCalmHorizon w.P w.s₀ w.both w.upkeepPos
+       w.sust w.gp w.growth ht).1⟩
+  have hYes : selectsPerpetual w .perpetualSurvival := ⟨pluralismPolicy, hDyn.1⟩
   have hNo : ¬ selectsPerpetual w .myopicCalm := by
     rintro ⟨π, hMyopic, hSurv⟩
-    have hAff : w.P.baseCost + w.P.upkeep ≤ w.s₀.stock + w.P.yield :=
-      Nat.le_trans w.sust (Nat.le_add_left w.P.yield w.s₀.stock)
-    exact (myopicStockMaxExtinct w.P π w.s₀ w.both w.upkeepPos w.growth hAff hMyopic).2 hSurv
-  exact ⟨hInd, hYes, hNo, hInd.cannotEntailDep (v := .perpetualSurvival) trivial hNo⟩
+    exact hDyn.2.1 π hMyopic hSurv
+  exact ⟨hInd, hDyn, hYes, hNo,
+    hInd.cannotEntailDep (v := .perpetualSurvival) hDyn hNo⟩
 
 /-- Concrete sustainable world (`yield = 10, baseCost = 6, upkeep = 2, gMono = 3, gPlur = 2,
 stock = 4, cap = 1`), proving non-vacuity of the sustainable costly-pluralism regime. -/
@@ -2386,23 +2496,20 @@ def exampleSustainableWorld : SustainableWorld where
   growth := Nat.lt_succ_self 2
 
 /-- Concrete non-vacuous witness of the sustainable side of the upkeep threshold:
-pluralism survives perpetually and grows unboundedly, every myopic maximizer dies on shift,
-and dynamics alone cannot entail adopting pluralism (`独 ⊭`). -/
+pluralism survives perpetually and grows unboundedly, every shock-blind calm maximizer dies
+on shift, and the substantive dynamics law alone cannot entail adopting pluralism (`独 ⊭`). -/
 theorem sustainableWorldConcreteWitness :
     PerpetuallySurvives exampleSustainableWorld.P pluralismPolicy exampleSustainableWorld.s₀ ∧
     (∀ M, ∀ es : List Event, M ≤ es.length →
       M ≤ (runPolicy exampleSustainableWorld.P pluralismPolicy exampleSustainableWorld.s₀ es).cap) ∧
     (∀ π, MyopicStockMax exampleSustainableWorld.P π →
       ¬ PerpetuallySurvives exampleSustainableWorld.P π exampleSustainableWorld.s₀) ∧
+    sustainableDynLaw exampleSustainableWorld .perpetualSurvival ∧
     ¬ (∀ w' v', sustainableDynLaw w' v' → selectsPerpetual w' v') := by
-  have hDom := pluralismLongRunDominance exampleSustainableWorld.P exampleSustainableWorld.s₀
-    exampleSustainableWorld.both exampleSustainableWorld.upkeepPos exampleSustainableWorld.sust
-    exampleSustainableWorld.gp exampleSustainableWorld.growth
   have hUnb := pluralismUnboundedGrowth exampleSustainableWorld.P exampleSustainableWorld.s₀
     exampleSustainableWorld.both exampleSustainableWorld.sust (Nat.le_refl 2)
   have hIso := pluralismIsOughtBoundary exampleSustainableWorld
-  refine ⟨hDom.1, hUnb, fun π hMy => ?_, hIso.2.2.2⟩
-  exact fun hSurv => (hDom.2 π hMy []).1 (hSurv [.shift])
+  exact ⟨hIso.2.1.1, hUnb, hIso.2.1.2.1, hIso.2.1, hIso.2.2.2.2⟩
 
 /-- Concrete non-vacuous witness of the over-costly failure side of the upkeep threshold
 (`yield = 10, baseCost = 6, upkeep = 6, stock = 5`, so `deficit = 2`, `stock / deficit = 2`):
