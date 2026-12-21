@@ -8,9 +8,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `244`
-- Axiom tiers: `164` strict `#[]`, `0` legacy `.injEq` exempt, `71` Mathlib 3-ax, `1` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `146` `extension`, `1` `quarantined`, `7` `tooling`
+- Total `.lean` files under `formal/Dao/`: `250`
+- Axiom tiers: `167` strict `#[]`, `0` legacy `.injEq` exempt, `74` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `152` `extension`, `1` `quarantined`, `7` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
@@ -74,6 +74,8 @@
 | [`Dao.Core.Models.LivingUnit`](Dao/Core/Models/LivingUnit.lean) | R0 Core | Models | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Models.LosableUnit`](Dao/Core/Models/LosableUnit.lean) | R0 Core | Models | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Models.Witnesses`](Dao/Core/Models/Witnesses.lean) | R0 Core | Models | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Number.ComplexAlgebra`](Dao/Core/Number/ComplexAlgebra.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Number.ComplexGenesis`](Dao/Core/Number/ComplexGenesis.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Number.CounterMachine`](Dao/Core/Number/CounterMachine.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Number.ModalFixpoint`](Dao/Core/Number/ModalFixpoint.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Number.NumberArithmetic`](Dao/Core/Number/NumberArithmetic.lean) | R0 Core | Number | 0-ax strict `#[]` | — | extension | — |
@@ -131,6 +133,8 @@
 | [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.CarrierReadout`](Dao/Analysis/Geometry/CarrierReadout.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.ComplexGenesisBridge`](Dao/Analysis/Geometry/ComplexGenesisBridge.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.ComplexNecessity`](Dao/Analysis/Geometry/ComplexNecessity.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ContactControl`](Dao/Analysis/Geometry/ContactControl.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
@@ -139,6 +143,7 @@
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.RecordedOutcome`](Dao/Analysis/Geometry/RecordedOutcome.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.RenouNetwork`](Dao/Analysis/Geometry/RenouNetwork.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | extension | — |
@@ -240,6 +245,7 @@
 | [`Dao.Alignment.Theory.PairErasure`](Dao/Alignment/Theory/PairErasure.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
 | [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `narrowed` |
 | [`Dao.Alignment.Theory.Perspective`](Dao/Alignment/Theory/Perspective.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.PhasedCopy`](Dao/Alignment/Theory/PhasedCopy.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
 | [`Dao.Alignment.Theory.PhasedStream`](Dao/Alignment/Theory/PhasedStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
 | [`Dao.Alignment.Theory.ReceiverStream`](Dao/Alignment/Theory/ReceiverStream.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | extension | `retracted` |
