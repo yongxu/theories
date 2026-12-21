@@ -33,6 +33,7 @@
 | **相互作用与他心** | [两个人都在改变，怎样知道自己懂了对方？](MIND-IN-RELATION.zh.md) | [重新看这次相遇](MIND-IN-RELATION.zh.md#web) · [他心新证](MIND-IN-RELATION.zh.md#tom) · [情绪与防御](MIND-IN-RELATION.zh.md#drives) · [恶、饿与元吸引子](MIND-IN-RELATION.zh.md#meta) · [形式化复原](MIND-IN-RELATION.zh.md#sources) |
 | **心智与对齐的完备性** | [当对方可以不回答，我们还能及时照顾到谁？](MIND-COMPLETENESS.zh.md) | [行动期限](MIND-COMPLETENESS.zh.md#time) · [对话与拒答](MIND-COMPLETENESS.zh.md#read) · [退出与改组](MIND-COMPLETENESS.zh.md#voice) · [互知深度](MIND-COMPLETENESS.zh.md#depth) · [反馈归宿](MIND-COMPLETENESS.zh.md#cycle) · [历史接续](MIND-COMPLETENESS.zh.md#map) |
 | **心智如何形成** | [当我一直在想同一个问题，究竟是什么延续了下来？](MIND-GENESIS.zh.md) | [撤回旧图的理由](MIND-GENESIS.zh.md#ren) · [从接触到选择](MIND-GENESIS.zh.md#emergence) · [持续时间的反例](MIND-GENESIS.zh.md#duration) · [身体与他人](MIND-GENESIS.zh.md#body) · [自我与情绪](MIND-GENESIS.zh.md#self) · [对齐](MIND-GENESIS.zh.md#alignment) |
+| **良知、无我与生生** | [别人只点了一下，我怎么自己就看出了道理？](RECOGNIZING-REASONS.zh.md) | [自己辨理](RECOGNIZING-REASONS.zh.md#recognition) · [儿童研究](RECOGNIZING-REASONS.zh.md#children) · [两稿重放](RECOGNIZING-REASONS.zh.md#packet) · [两条充要条件](RECOGNIZING-REASONS.zh.md#theorem) · [共同体](RECOGNIZING-REASONS.zh.md#support) · [无我](RECOGNIZING-REASONS.zh.md#world) |
 | **从失败里找问题** | [接手时，哪一句值得问？](ONE-REPLY.zh.md) | Q15 四条赛程里的固定轮换、一次答复及其代价。用敞镜和 Lean 核对同一行动表 |
 | **长期数学主线建议** | [今天的选择，给后来者留下什么？](MATHEMATICAL-DIRECTION.zh.md) | 从分票、渔场和取件交接，推到撤项、重查、改变优先权与共同执行的条件 |
 | **生生与共同选择** | [生生之界，也有平常的位置](BEING-AND-POSSIBILITY.zh.md) | 局部表合成与重复履约的 Lean 判据、轮值与两港的复算、暂缓后的恢复路径。总余量与各人机会分别判断 |

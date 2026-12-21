@@ -1,6 +1,6 @@
 # 当我一直在想同一个问题，究竟是什么延续了下来？
 
-2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [从前一次相遇说起](MIND-IN-RELATION.zh.md#web) · [已有证明的范围](MIND-COMPLETENESS.zh.md#map)
+2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [从前一次相遇说起](MIND-IN-RELATION.zh.md#web) · [已有证明的范围](MIND-COMPLETENESS.zh.md#map) · [从认识自己的变化到辨认道理](RECOGNIZING-REASONS.zh.md#recognition)
 
 <a id="ren"></a>
 ## 先记下这次改问
