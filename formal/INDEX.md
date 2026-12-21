@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `241`
-- Axiom tiers: `163` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `243`
+- Axiom tiers: `163` strict `#[]`, `0` legacy `.injEq` exempt, `71` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
 
@@ -115,6 +115,7 @@
 | [`Dao.Analysis.Decision.UpperSets`](Dao/Analysis/Decision/UpperSets.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.EligibilitySNR`](Dao/Analysis/Dynamics/EligibilitySNR.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.EntropyBalance`](Dao/Analysis/Dynamics/EntropyBalance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.FeedbackWeight`](Dao/Analysis/Dynamics/FeedbackWeight.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
@@ -162,6 +163,7 @@
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
+| [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | R2 Domains | Neural | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Evidence.RealHarmSplitBridge`](Dao/Alignment/Evidence/RealHarmSplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
