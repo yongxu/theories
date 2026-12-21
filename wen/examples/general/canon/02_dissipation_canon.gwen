@@ -1,0 +1,900 @@
+篇 DAO-DISSIPATION-CANON 「耗散之典·竞时截点、余量迁渡与有界逃逸」 「DaoDissipationCanon」。
+
+// 纯「理」壁（wall_bits == 0），零未证公设，全证无缺，双语同核（dual_edition_verified == true）。
+// 本篇系统整理 Dao.Core.Dissipation 七大模块之核心定理与边界反例见证：
+//   - Deadlines：竞时截点（CutAt）、余量守底充要条件、逾耗破底律、不归点（NoReturnAt）
+//   - MarginTransfer & ReservePool：出核无路、共池并发破底、错峰串行守底与小湖枯竭见证
+//   - StorageEscape：有界储能逃逸、定增不永活律、定增逃逸见证与真分递增永活对照
+//   - TimeEnvelope, OrderedScale & QuasiMetric：逐时包络证与定尺收缩次水平证
+
+// ============================================================
+// 零、通用记法、优先级与自然句式（零领域硬编码，零公设）
+// ============================================================
+
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+记法 中缀 〔a〕 + 〔b〕 := 数加 〔a〕 〔b〕。
+记法 中缀 〔a〕 - 〔b〕 := 数减 〔a〕 〔b〕。
+记法 中缀 〔a〕 × 〔b〕 := 数乘 〔a〕 〔b〕。
+记法 中缀 〔a〕 ≤ 〔b〕 := 不逾 〔a〕 〔b〕。
+记法 中缀 〔a〕 < 〔b〕 := 严小 〔a〕 〔b〕。
+
+定读 × 先于 +。
+定读 × 先于 -。
+定读 + 先于 ≤。
+定读 - 先于 ≤。
+定读 + 先于 <。
+定读 - 先于 <。
+定读 + 先于 =。
+定读 - 先于 =。
+定读 ≤ 先于 ∧。
+定读 < 先于 ∧。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 ∧ 先于 ∨。
+定读 ∨ 右结合。
+定读 ∨ 先于 ↔。
+定读 ↔ 不结合。
+定读 = 不结合。
+定读 ≤ 不结合。
+定读 < 不结合。
+定读 + 左结合。
+定读 - 左结合。
+定读 × 左结合。
+
+句曰 「守底 〔floor〕 于 〔reserve〕 耗 〔d〕」 := 〔floor〕 ≤ 〔reserve〕 - 〔d〕。
+句曰 「破底 〔floor〕 于 〔reserve〕 耗 〔d〕」 := 〔reserve〕 - 〔d〕 < 〔floor〕。
+
+// ============================================================
+// 一、第一章 · 竞时截点与不可逆之阈（Deadlines）
+//   何谓「为时已晚」？若某可恢复性谓词随时间单调递减（AntitoneNat），
+//   且首次失效之步为 N（CutAt Rec N），则一切早于 N 之步皆可挽回，
+//   凡及 N 或逾 N 之步皆无回天之力。此截点 N 若存在，则必唯一。
+// ============================================================
+
+定义 降序谓|canon_d_AntitoneNat (Rec : 数 → 理境) : 理境 :=
+  ∀ (m : 数) (n : 数), m ≤ n → Rec n → Rec m。
+
+定义 增序函数|canon_d_MonotoneNat (f : 数 → 数) : 理境 :=
+  ∀ (m : 数) (n : 数), m ≤ n → f m ≤ f n。
+
+定义 截点|canon_d_CutAt (Rec : 数 → 理境) (N : 数) : 理境 :=
+  (¬ (Rec N)) ∧ (∀ (n : 数), n < N → Rec n)。
+
+定义 前同|canon_d_AgreeUpTo 设阶 v
+  (C : Type v) (l : 数 → C → 数) (l' : 数 → C → 数) (t : 数) : 理境 :=
+  ∀ (s : 数), s ≤ t → ∀ (c : C), l s c = l' s c。
+
+定义 可回|canon_d_Recoverable 设阶 v
+  (C : Type v)
+  (feasible : (数 → C → 数) → 理境)
+  (keeps : (数 → C → 数) → 理境)
+  (l : 数 → C → 数) (N : 数) : 理境 :=
+  ∃ (l' : 数 → C → 数),
+    feasible l' ∧ ((@ 前同 v) C l' l N ∧ keeps l')。
+
+定义 不归点|canon_d_NoReturnAt 设阶 v
+  (C : Type v)
+  (feasible : (数 → C → 数) → 理境)
+  (keeps : (数 → C → 数) → 理境)
+  (l : 数 → C → 数) (N : 数) : 理境 :=
+  截点 (λ (n : 数) => (@ 可回 v) C feasible keeps l n) N。
+
+// 1. [旗舰 #1 ↔ Dao.Core.Dissipation.Deadlines.CutAt.iffLt]
+//    截点充要律：在反单调性下，时刻 n 仍可恢复，当且仅当 n 严格早于截点 N。
+律曰 截点充要|canon_d_cut_at_iff_lt
+  (Rec : 数 → 理境) (hAnti : 降序谓 Rec) (N : 数)
+  (hCut : 截点 Rec N) (n : 数) :
+  Rec n ↔ n < N
+  证 :=
+    拆 hCut 得 (hNotN, hBefore);
+    合立 (Rec n → n < N) (n < N → Rec n)
+      (λ (hRec : Rec n) =>
+        析 (逾或小 N n) 归 (λ (_ : (N ≤ n) ∨ (n < N)) => n < N) {
+          | 分命左 (hGe) => 空消命 (n < N) (hNotN (hAnti N n hGe hRec))
+          | 分命右 (hLt) => hLt
+        })
+      (hBefore n)。
+
+// 由旗舰 #1 派生「及时转向充要」推理规则（对应 CutAt.turnInTimeIff）
+推曰 及时转向充要 依 截点充要 (Rec, hAnti, N, hCut, t, d) :=
+  截点充要 〔Rec〕 〔hAnti〕 〔N〕 〔hCut〕 (〔t〕 + 〔d〕)。
+
+// 2. [旗舰 #2 ↔ Dao.Core.Dissipation.Deadlines.CutAt.unique]
+//    截点唯一律：同一可恢复性谓词不可能有两个不同的首次失效时刻。
+律曰 截点唯一|canon_d_cut_at_unique
+  (Rec : 数 → 理境) (N : 数) (N' : 数)
+  (hCut : 截点 Rec N) (hCut' : 截点 Rec N') :
+  N = N'
+  证 :=
+    拆 hCut 得 (hNotN, hBefore);
+    拆 hCut' 得 (hNotN', hBefore');
+    析 (逾或小 N N') 归 (λ (_ : (N ≤ N') ∨ (N' < N)) => N = N') {
+      | 分命左 (hLe) =>
+        析 (数判分 N N') 归 (λ (_ : (N = N') ∨ (¬ (N = N'))) => N = N') {
+          | 分命左 (hEq) => hEq
+          | 分命右 (hNe) =>
+            空消命 (N = N')
+              (hNotN (hBefore' N (小继异则小 N N' (继保逾 N N' hLe) hNe)))
+        }
+      | 分命右 (hLt) =>
+        空消命 (N = N') (hNotN' (hBefore N' hLt))
+    }。
+
+// 3. [↔ Dao.Core.Dissipation.Deadlines.CutAt.lateTurnFails]
+//    逾时转向必败：若在时刻 t 发现并在延迟 δ 后方得转向，而 t + δ 已达或逾越截点 N，则恢复必败。
+律曰 逾时转向必败|canon_d_cut_at_late_turn_fails
+  (Rec : 数 → 理境) (hAnti : 降序谓 Rec) (N : 数)
+  (hCut : 截点 Rec N) (t : 数) (d : 数) (hLate : N ≤ t + d) :
+  ¬ (Rec (t + d))
+  证 :=
+    λ (hRec : Rec (t + d)) =>
+      小非逾 (t + d) N
+        (合左 (Rec (t + d) → t + d < N) (t + d < N → Rec (t + d))
+          (截点充要 Rec hAnti N hCut (t + d)) hRec)
+        hLate。
+
+// 4. [↔ Dao.Core.Dissipation.Deadlines.reserveMarginViableIff]
+//    余量守底充要律：若底线 floor > 0 且初蓄 reserve ≥ floor，则耗去 d 后仍不破底，
+//    当且仅当总耗损 d 不超过可耗裕度 (reserve - floor)。
+律曰 余量守底充要|canon_d_reserve_margin_viable_iff
+  (floor : 数) (reserve : 数) (d : 数)
+  (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) :
+  (守底 floor 于 reserve 耗 d) ↔ d ≤ reserve - floor
+  证 :=
+    合立
+      (floor ≤ reserve - d → d ≤ reserve - floor)
+      (d ≤ reserve - floor → floor ≤ reserve - d)
+      (λ (hHold : floor ≤ reserve - d) =>
+        置 hDLe : d ≤ reserve 为
+          析 (逾或小 d reserve) 归 (λ (_ : (d ≤ reserve) ∨ (reserve < d)) => d ≤ reserve) {
+            | 分命左 (hOk) => hOk
+            | 分命右 (hGt) =>
+              拆 hGt 得 (k, hk);
+              置 hSubEq : reserve - d = 0 为
+                同传(
+                  同映(λ (x : 数) => reserve - x,
+                    同传(
+                      同对(hk),
+                      加换 (数继 reserve) k)),
+                  同传(
+                    同映(λ (x : 数) => reserve - x,
+                      加继右 k reserve),
+                    减尽 reserve (数继 k)));
+              空消命 (d ≤ reserve)
+                (继不逾零 0
+                  (逾传 1 floor 0 hPosFloor
+                    (同延(λ (z : 数) => floor ≤ z, hSubEq, hHold))))
+          };
+        逾右消 d (reserve - floor) floor
+          (二元迁 数 不逾
+            (floor + d) (d + floor)
+            reserve ((reserve - floor) + floor)
+            (加换 floor d)
+            (同对(减加还 floor reserve hInit))
+            (二元迁 数 不逾
+              (floor + d) (floor + d)
+              ((reserve - d) + d) reserve
+              (同反(floor + d))
+              (减加还 d reserve hDLe)
+              (加保逾 floor (reserve - d) d d hHold (逾反 d)))))
+      (λ (hWithin : d ≤ reserve - floor) =>
+        置 hSumLe : floor + d ≤ reserve 为
+          二元迁 数 不逾
+            (d + floor) (floor + d)
+            ((reserve - floor) + floor) reserve
+            (加换 d floor)
+            (减加还 floor reserve hInit)
+            (加保逾 d (reserve - floor) floor floor hWithin (逾反 floor));
+        置 hDLe : d ≤ reserve 为
+          逾传 d (floor + d) reserve
+            (同延(λ (z : 数) => d ≤ z, 加换 d floor, 逾加右 d floor))
+            hSumLe;
+        逾右消 floor (reserve - d) d
+          (二元迁 数 不逾
+            (floor + d) (floor + d)
+            reserve ((reserve - d) + d)
+            (同反(floor + d))
+            (同对(减加还 d reserve hDLe))
+            hSumLe))。
+
+// 5. [旗舰 #3 ↔ Dao.Core.Dissipation.Deadlines.lateMarginBreach]
+//    逾耗破底律：当总耗损 d 严格超出可耗裕度 (reserve - floor)，余蓄必严格跌破正底线 floor。
+律曰 逾耗破底律|canon_d_late_margin_breach
+  (floor : 数) (reserve : 数) (d : 数)
+  (hPosFloor : 0 < floor) (hInit : floor ≤ reserve)
+  (hTooLate : reserve - floor < d) :
+  破底 floor 于 reserve 耗 d
+  证 :=
+    析 (逾或小 floor (reserve - d))
+      归 (λ (_ : (floor ≤ reserve - d) ∨ (reserve - d < floor)) => reserve - d < floor) {
+      | 分命左 (hGe) =>
+        空消命 (reserve - d < floor)
+          (小非逾 (reserve - floor) d hTooLate
+            (合左
+              (floor ≤ reserve - d → d ≤ reserve - floor)
+              (d ≤ reserve - floor → floor ≤ reserve - d)
+              (余量守底充要 floor reserve d hPosFloor hInit)
+              hGe))
+      | 分命右 (hLt) => hLt
+    }。
+
+// 6. [↔ Dao.Core.Dissipation.Deadlines.monotoneDrainAntitone]
+//    单耗则余量反单：累积耗损函数单调不减，则「未超裕度」谓词必随时间反单调。
+律曰 单耗则余量反单|canon_d_monotone_drain_antitone
+  (drain : 数 → 数) (hMono : 增序函数 drain) (headroom : 数) :
+  降序谓 (λ (t : 数) => drain t ≤ headroom)
+  证 :=
+    λ (m : 数) (n : 数) (hLe : m ≤ n) (hHold : drain n ≤ headroom) =>
+      逾传 (drain m) (drain n) headroom (hMono m n hLe) hHold。
+
+// 7. [↔ Dao.Core.Dissipation.Deadlines.Recoverable.earlier]
+//    可回必可先回：若轨迹在较晚时刻 N 仍可挽回，则于任意更早时刻 n ≤ N 亦必可挽回。
+律曰 可回必可先回|canon_d_recoverable_earlier 设阶 v
+  (C : Type v)
+  (feasible : (数 → C → 数) → 理境)
+  (keeps : (数 → C → 数) → 理境)
+  (l : 数 → C → 数) (N : 数)
+  (hRec : (@ 可回 v) C feasible keeps l N)
+  (n : 数) (hLe : n ≤ N) :
+  (@ 可回 v) C feasible keeps l n
+  证 :=
+    拆 hRec 得 (l', hFeas, hAgree, hKeep);
+    (@ 有立 (升 v)) (数 → C → 数)
+      (λ (w : 数 → C → 数) => feasible w ∧ ((@ 前同 v) C w l n ∧ keeps w))
+      l'
+      (合立 (feasible l') ((@ 前同 v) C l' l n ∧ keeps l')
+        hFeas
+        (合立 ((@ 前同 v) C l' l n) (keeps l')
+          (λ (s : 数) (hS : s ≤ n) (c : C) =>
+            hAgree s (逾传 s n N hS hLe) c)
+          hKeep))。
+
+// 8. [旗舰 #4 ↔ Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff]
+//    不归点充要律：轨迹 l 在不归点 N 之外永无挽回之可能，在此之前皆有可行改道之机。
+律曰 不归点充要|canon_d_no_return_at_recoverable_iff 设阶 v
+  (C : Type v)
+  (feasible : (数 → C → 数) → 理境)
+  (keeps : (数 → C → 数) → 理境)
+  (l : 数 → C → 数) (N : 数)
+  (hPoint : (@ 不归点 v) C feasible keeps l N) (n : 数) :
+  (@ 可回 v) C feasible keeps l n ↔ n < N
+  证 :=
+    截点充要
+      (λ (k : 数) => (@ 可回 v) C feasible keeps l k)
+      (λ (a : 数) (b : 数) (hLe : a ≤ b) (hRec : (@ 可回 v) C feasible keeps l b) =>
+        (@ 可回必可先回 v) C feasible keeps l b hRec a hLe)
+      N hPoint n。
+
+// 9. [边界反例字 #1] 逾时失回见证：
+//    构造具体窗口可回谓词 Rec t := (t < 3)（截点 N = 3），在 t = 1, δ = 2 时 t + δ = 3 ≥ N 必败；
+//    同时在正底线 floor = 2, 初蓄 reserve = 5, 耗损 d = 4 下，裕度 5 - 4 = 1 < 2 破底。
+定义 窗回谓|canon_d_window_rec (t : 数) : 理境 := t < 3。
+
+律曰 逾时失回见证|canon_d_late_turn_breach_witness :
+  (截点 窗回谓 3) ∧
+  (¬ (窗回谓 (1 + 2))) ∧ (破底 2 于 5 耗 4)
+  证 :=
+    置 hAnti : 降序谓 窗回谓 为
+      λ (m : 数) (n : 数) (hLe : m ≤ n) (hLt : n < 3) =>
+        逾传 (数继 m) (数继 n) 3 (继保逾 m n hLe) hLt;
+    置 hCut : 截点 窗回谓 3 为
+      合立 (¬ (3 < 3)) (∀ (n : 数), n < 3 → n < 3)
+        (继不自逾 3)
+        (λ (n : 数) (h : n < 3) => h);
+    合立 (截点 窗回谓 3) ((¬ (窗回谓 (1 + 2))) ∧ (5 - 4 < 2))
+      hCut
+      (合立 (¬ (窗回谓 (1 + 2))) (5 - 4 < 2)
+        (逾时转向必败 窗回谓 hAnti 3 hCut 1 2 (逾反 3))
+        (逾耗破底律 2 5 4
+          ((@ 有立 1) 数 (λ (k : 数) => 1 + k = 2) 1 (同反(2)))
+          ((@ 有立 1) 数 (λ (k : 数) => 2 + k = 5) 3 (同反(5)))
+          ((@ 有立 1) 数 (λ (k : 数) => (数继 (5 - 2)) + k = 4) 0 (同反(4)))))。
+
+// ============================================================
+// 二、第二章 · 余量迁渡与共池枯竭（MarginTransfer & ReservePool）
+//   一旦置身存续核（ViabilityKernel），一切可达后继皆仍在核内，无径可出。
+//   而在共享蓄水池中，两方各自单步取水皆未破底，并不保证并发齐取亦能守底；
+//   唯错峰串行并予逐期补给，方得保底线长存。
+// ============================================================
+
+定义 过程|canon_d_Process 设阶 u v (S : Type u) (A : Type v) : Type (大 u v) :=
+  S → A → S → 理境。
+
+定义 确过程|canon_d_det_process 设阶 u (S : Type u) (f : S → S) :
+  (@ 过程 u 0) S 一元 :=
+  λ (s : S) (_a : 一元) (t : S) => t = f s。
+
+定义 步达|canon_d_ReachN 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) (n : 数) : S → S → 理境 :=
+  析 n 归 (λ (_ : 数) => S → S → 理境) {
+    | 数零 () => λ (s : S) (t : S) => s = t
+    | 数继 (_k ih) => λ (s : S) (t : S) =>
+      ∃ (m : S), ih s m ∧ (∃ (a : A), P m a t)
+  }。
+
+定义 轨达|canon_d_Reach 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) (s : S) (t : S) : 理境 :=
+  ∃ (n : 数), (@ 步达 u v) S A P n s t。
+
+定义 永活核|canon_d_ViabilityKernel 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A)
+  (G : S → 理境) (s : S) : 理境 :=
+  ∀ (t : S), (@ 轨达 u v) S A P s t → G t。
+
+定义 存证|canon_d_ViabilityCert 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A)
+  (G : S → 理境) (K : S → 理境) : 理境 :=
+  (∀ (s : S), K s → G s) ∧
+  (∀ (s : S) (a : A) (t : S), P s a t → K s → K t)。
+
+// 可达性反身与传递（纯结构归纳，供出核无路与有界逃逸共用）
+定义 步达拼|canon_d_reachn_trans 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A)
+  (n1 : 数) (n2 : 数) :
+  ∀ (s : S) (m : S) (t : S),
+    (@ 步达 u v) S A P n1 s m →
+    (@ 步达 u v) S A P n2 m t →
+    (@ 步达 u v) S A P (n2 + n1) s t :=
+  (@ 数归 0)
+    (λ (k : 数) =>
+      ∀ (s : S) (m : S) (t : S),
+        (@ 步达 u v) S A P n1 s m →
+        (@ 步达 u v) S A P k m t →
+        (@ 步达 u v) S A P (k + n1) s t)
+    (λ (s : S) (m : S) (t : S)
+       (h1 : (@ 步达 u v) S A P n1 s m) (h2 : m = t) =>
+      同延(λ (z : S) => (@ 步达 u v) S A P n1 s z, h2, h1))
+    (λ (k : 数)
+       (ih : ∀ (s : S) (m : S) (t : S),
+         (@ 步达 u v) S A P n1 s m →
+         (@ 步达 u v) S A P k m t →
+         (@ 步达 u v) S A P (k + n1) s t)
+       (s : S) (m : S) (t : S)
+       (h1 : (@ 步达 u v) S A P n1 s m)
+       (h2 : ∃ (w : S), (@ 步达 u v) S A P k m w ∧ (∃ (a : A), P w a t)) =>
+      拆 h2 得 (w, hw, hStep);
+      (@ 有立 (升 u)) S
+        (λ (z : S) => (@ 步达 u v) S A P (k + n1) s z ∧ (∃ (a : A), P z a t))
+        w
+        (合立 ((@ 步达 u v) S A P (k + n1) s w) (∃ (a : A), P w a t)
+          (ih s m w h1 hw) hStep))
+    n2。
+
+定义 轨达拼|canon_d_reach_trans 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A)
+  (s : S) (m : S) (t : S)
+  (h1 : (@ 轨达 u v) S A P s m)
+  (h2 : (@ 轨达 u v) S A P m t) :
+  (@ 轨达 u v) S A P s t :=
+  拆 h1 得 (n1, hn1);
+  拆 h2 得 (n2, hn2);
+  (@ 有立 1) 数 (λ (n : 数) => (@ 步达 u v) S A P n s t)
+    (n2 + n1)
+    ((@ 步达拼 u v) S A P n1 n2 s m t hn1 hn2)。
+
+// 10. [↔ Dao.Core.Dissipation.MarginTransfer.noExit]
+//     出核无路：凡自不变存续核内出发，任一可达后继状态亦必仍处该存续核内。
+律曰 出核无路|canon_d_no_exit 设阶 u v
+  (S : Type u) (A : Type v) (P : (@ 过程 u v) S A)
+  (G : S → 理境) (s : S) (t : S)
+  (hs : (@ 永活核 u v) S A P G s)
+  (hReach : (@ 轨达 u v) S A P s t) :
+  (@ 永活核 u v) S A P G t
+  证 :=
+    λ (x : S) (hx : (@ 轨达 u v) S A P t x) =>
+      hs x ((@ 轨达拼 u v) S A P s t x hReach hx)。
+
+// 蓄池单步、并发、串行与多步轨迹（直接对应 Dao.Core.Dissipation.ReservePool）
+定义 池步|canon_d_pool_step (supply : 数) (d : 数) (res : 数) : 数 :=
+  (res + supply) - d。
+
+定义 并池步|canon_d_pool_concurrent_step
+  (storage : 数) (supply : 数) (d1 : 数) (d2 : 数) : 数 :=
+  池步 supply (d1 + d2) storage。
+
+定义 序池步|canon_d_pool_serial_step
+  (storage : 数) (supply : 数) (d1 : 数) (d2 : 数) : 数 :=
+  池步 supply d2 (池步 supply d1 storage)。
+
+定义 序池轨|canon_d_pool_serial_trace
+  (storage : 数) (supply : 数) (sched : 数 → 数) (t : 数) : 数 :=
+  析 t 归 (λ (_ : 数) => 数) {
+    | 数零 () => storage
+    | 数继 (k ih) => 池步 supply (sched k) ih
+  }。
+
+// 单步守底辅助（零公设）
+定义 单步守底|canon_d_pool_single_step_preserves_floor
+  (storage : 数) (floor : 数) (supply : 数) (d : 数)
+  (hSingle : floor + d ≤ storage + supply) :
+  floor ≤ 池步 supply d storage :=
+  置 hDLe : d ≤ storage + supply 为
+    逾传 d (floor + d) (storage + supply)
+      (同延(λ (z : 数) => d ≤ z, 加换 d floor, 逾加右 d floor))
+      hSingle;
+  逾右消 floor ((storage + supply) - d) d
+    (二元迁 数 不逾
+      (floor + d) (floor + d)
+      (storage + supply) (((storage + supply) - d) + d)
+      (同反(floor + d))
+      (同对(减加还 d (storage + supply) hDLe))
+      hSingle)。
+
+// 11. [旗舰 #5 ↔ Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor]
+//     并池破底律：若单方各自取水皆可守底，而并发合取超出单期总裕度，则并发必破底线。
+律曰 并池破底律|canon_d_concurrent_drain_breaches_floor
+  (storage : 数) (floor : 数) (supply : 数) (d1 : 数) (d2 : 数)
+  (hFloorPos : 0 < floor)
+  (hSingle1 : floor + d1 ≤ storage + supply)
+  (hSingle2 : floor + d2 ≤ storage + supply)
+  (hConcExceeds : storage + supply < floor + (d1 + d2)) :
+  (floor ≤ 池步 supply d1 storage) ∧
+  ((floor ≤ 池步 supply d2 storage) ∧
+   (并池步 storage supply d1 d2 < floor))
+  证 :=
+    合立
+      (floor ≤ 池步 supply d1 storage)
+      ((floor ≤ 池步 supply d2 storage) ∧ (并池步 storage supply d1 d2 < floor))
+      (单步守底 storage floor supply d1 hSingle1)
+      (合立
+        (floor ≤ 池步 supply d2 storage)
+        (并池步 storage supply d1 d2 < floor)
+        (单步守底 storage floor supply d2 hSingle2)
+        (析 (逾或小 floor (并池步 storage supply d1 d2))
+          归 (λ (_ : (floor ≤ 并池步 storage supply d1 d2) ∨
+                     (并池步 storage supply d1 d2 < floor)) =>
+                并池步 storage supply d1 d2 < floor) {
+          | 分命左 (hGe) =>
+            置 hDLe : d1 + d2 ≤ storage + supply 为
+              析 (逾或小 (d1 + d2) (storage + supply))
+                归 (λ (_ : (d1 + d2 ≤ storage + supply) ∨
+                           (storage + supply < d1 + d2)) =>
+                      d1 + d2 ≤ storage + supply) {
+                | 分命左 (hOk) => hOk
+                | 分命右 (hGt) =>
+                  拆 hGt 得 (k, hk);
+                  置 hZero : 并池步 storage supply d1 d2 = 0 为
+                    同传(
+                      同映(λ (x : 数) => (storage + supply) - x,
+                        同传(同对(hk), 加换 (数继 (storage + supply)) k)),
+                      同传(
+                        同映(λ (x : 数) => (storage + supply) - x,
+                          加继右 k (storage + supply)),
+                        减尽 (storage + supply) (数继 k)));
+                  空消命 (d1 + d2 ≤ storage + supply)
+                    (继不逾零 0
+                      (逾传 1 floor 0 hFloorPos
+                        (同延(λ (z : 数) => floor ≤ z, hZero, hGe))))
+              };
+            置 hBad : floor + (d1 + d2) ≤ storage + supply 为
+              二元迁 数 不逾
+                (floor + (d1 + d2)) (floor + (d1 + d2))
+                (并池步 storage supply d1 d2 + (d1 + d2)) (storage + supply)
+                (同反(floor + (d1 + d2)))
+                (减加还 (d1 + d2) (storage + supply) hDLe)
+                (加保逾 floor (并池步 storage supply d1 d2) (d1 + d2) (d1 + d2)
+                  hGe (逾反 (d1 + d2)));
+            空消命 (并池步 storage supply d1 d2 < floor)
+              (小非逾 (storage + supply) (floor + (d1 + d2)) hConcExceeds hBad)
+          | 分命右 (hLt) => hLt
+        }))。
+
+// 12. [↔ Dao.Core.Dissipation.ReservePool.serialSchedulePreservesFloor]
+//     序池守底律：将两次取水错开两期并各享一期补给，只要总裕度足容双方，中间与终局皆守底。
+律曰 序池守底律|canon_d_serial_schedule_preserves_floor
+  (storage : 数) (floor : 数) (supply : 数) (d1 : 数) (d2 : 数)
+  (hSingle1 : floor + d1 ≤ storage + supply)
+  (hSerialRoom : floor + (d1 + d2) ≤ storage + (supply + supply)) :
+  (floor ≤ 池步 supply d1 storage) ∧
+  (floor ≤ 序池步 storage supply d1 d2)
+  证 :=
+    置 hStep1 : floor ≤ 池步 supply d1 storage 为
+      单步守底 storage floor supply d1 hSingle1;
+    置 hD1Le : d1 ≤ storage + supply 为
+      逾传 d1 (floor + d1) (storage + supply)
+        (同延(λ (z : 数) => d1 ≤ z, 加换 d1 floor, 逾加右 d1 floor))
+        hSingle1;
+    置 hMid : (floor + d2) + d1 ≤ (池步 supply d1 storage + supply) + d1 为
+      二元迁 数 不逾
+        (floor + (d1 + d2)) ((floor + d2) + d1)
+        (storage + (supply + supply)) ((池步 supply d1 storage + supply) + d1)
+        (同传(
+          同映(λ (x : 数) => floor + x, 加换 d1 d2),
+          同对(加结 floor d2 d1)))
+        (同传(
+          同对(加结 storage supply supply),
+          同传(
+            同映(λ (x : 数) => x + supply,
+              同对(减加还 d1 (storage + supply) hD1Le)),
+            加右换 (池步 supply d1 storage) d1 supply)))
+        hSerialRoom;
+    合立
+      (floor ≤ 池步 supply d1 storage)
+      (floor ≤ 序池步 storage supply d1 d2)
+      hStep1
+      (单步守底 (池步 supply d1 storage) floor supply d2
+        (逾右消 (floor + d2) (池步 supply d1 storage + supply) d1 hMid))。
+
+// 13. [↔ Dao.Core.Dissipation.ReservePool.serialTracePreservesFloor]
+//     序轨常守底：若初蓄不低于底线，且每期取水不超过当期补给，则任意时刻蓄量恒守底线。
+律曰 序轨常守底|canon_d_serial_trace_preserves_floor
+  (storage : 数) (floor : 数) (supply : 数) (sched : 数 → 数)
+  (hInit : floor ≤ storage)
+  (hReplenished : ∀ (t : 数), sched t ≤ supply) :
+  ∀ (t : 数), floor ≤ 序池轨 storage supply sched t
+  证 :=
+    (@ 数归 0)
+      (λ (t : 数) => floor ≤ 序池轨 storage supply sched t)
+      hInit
+      (λ (t : 数) (ih : floor ≤ 序池轨 storage supply sched t) =>
+        单步守底 (序池轨 storage supply sched t) floor supply (sched t)
+          (加保逾 floor (序池轨 storage supply sched t) (sched t) supply
+            ih (hReplenished t)))。
+
+// 14. [边界反例字 #2] 小湖枯竭见证（两网捕尽亲鱼 vs 错峰休渔保种）：
+//     小湖初有 4 尾，亲鱼底线 2 尾，每期繁育补给 2 尾；两网分别捕 3 尾与 2 尾。
+//     单下任一网皆尚余至少一对亲鱼；然同期并下两网则余量跌破 2 尾而绝种；
+//     若错峰分两期下网并予休渔补给，则两期之后亲鱼仍安然存留。
+律曰 小湖枯竭见证|canon_d_small_lake_depletion_witness :
+  (2 ≤ 池步 2 3 4) ∧
+  ((2 ≤ 池步 2 2 4) ∧
+   ((并池步 4 2 3 2 < 2) ∧
+    (2 ≤ 序池步 4 2 3 2)))
+  证 :=
+    拆 (并池破底律 4 2 2 3 2
+      ((@ 有立 1) 数 (λ (k : 数) => 1 + k = 2) 1 (同反(2)))
+      ((@ 有立 1) 数 (λ (k : 数) => 5 + k = 6) 1 (同反(6)))
+      ((@ 有立 1) 数 (λ (k : 数) => 4 + k = 6) 2 (同反(6)))
+      ((@ 有立 1) 数 (λ (k : 数) => 7 + k = 7) 0 (同反(7))))
+      得 (hS1, hS2, hConc);
+    拆 (序池守底律 4 2 2 3 2
+      ((@ 有立 1) 数 (λ (k : 数) => 5 + k = 6) 1 (同反(6)))
+      ((@ 有立 1) 数 (λ (k : 数) => 7 + k = 8) 1 (同反(8))))
+      得 (_hS1b, hSerial);
+    合立 (2 ≤ 池步 2 3 4) ((2 ≤ 池步 2 2 4) ∧ ((并池步 4 2 3 2 < 2) ∧ (2 ≤ 序池步 4 2 3 2)))
+      hS1
+      (合立 (2 ≤ 池步 2 2 4) ((并池步 4 2 3 2 < 2) ∧ (2 ≤ 序池步 4 2 3 2))
+        hS2
+        (合立 (并池步 4 2 3 2 < 2) (2 ≤ 序池步 4 2 3 2)
+          hConc hSerial))。
+
+// ============================================================
+// 三、第三章 · 有界储能逃逸与真分递增对照（StorageEscape）
+//   若守卫域内之储能有统一上界 bound，而每步皆至少增加同一单调增益 grow
+//   （尤其定额增量 δ），有限步后递推下界必越 bound，故初态绝不在永活核内。
+//   与之相对，严格递增未必越界：真分序列 n/(n+1) 步步严格增涨，却恒小于 1 而永活。
+// ============================================================
+
+定义 增量级|canon_d_increment_level 设阶 w
+  (V : Type w) (M : (@ 量 w) V) (base : V) (d : V) (n : 数) : V :=
+  析 n 归 (λ (_ : 数) => V) {
+    | 数零 () => base
+    | 数继 (_k ih) => (@ 量益 w) V M ih d
+  }。
+
+// 15. [↔ Dao.Core.Dissipation.StorageEscape.boundedStorageNotViable]
+//     有界储能不永活：沿可达采样列若储能依单调函数推进且第 N 步下界越界，则起点失活。
+律曰 有界储能不永活|canon_d_bounded_storage_not_viable 设阶 u v w
+  (S : Type u) (A : Type v) (V : Type w)
+  (P : (@ 过程 u v) S A) (M : (@ 量 w) V)
+  (guard : S → 理境) (storage : S → V) (side : S → 理境)
+  (state : 数 → S) (level : 数 → V) (grow : V → V) (bound : V) (N : 数)
+  (hSeg : ∀ (i : 数), i < N → (@ 轨达 u v) S A P (state i) (state (数继 i)))
+  (hStart : side (state 0) ∧ (@ 量序 w) V M (level 0) (storage (state 0)))
+  (hMono : ∀ (a : V) (b : V), (@ 量序 w) V M a b → (@ 量序 w) V M (grow a) (grow b))
+  (hClock : ∀ (i : 数), level (数继 i) = grow (level i))
+  (hGain : ∀ (i : 数), i < N → guard (state i) → side (state i) →
+    (@ 量序 w) V M (level i) (storage (state i)) →
+    side (state (数继 i)) ∧
+    (@ 量序 w) V M (grow (storage (state i))) (storage (state (数继 i))))
+  (hCap : ∀ (i : 数), i ≤ N → guard (state i) →
+    (@ 量序 w) V M (storage (state i)) bound)
+  (hBreach : ¬ ((@ 量序 w) V M (level N) bound)) :
+  ¬ ((@ 永活核 u v) S A P guard (state 0))
+  证 :=
+    λ (hKept : (@ 永活核 u v) S A P guard (state 0)) =>
+      置 hReach : ∀ (i : 数), i ≤ N → (@ 轨达 u v) S A P (state 0) (state i) 为
+        (@ 数归 0)
+          (λ (i : 数) => i ≤ N → (@ 轨达 u v) S A P (state 0) (state i))
+          (λ (_h : 0 ≤ N) =>
+            (@ 有立 1) 数 (λ (n : 数) => (@ 步达 u v) S A P n (state 0) (state 0))
+              0 (同反(state 0)))
+          (λ (i : 数) (ih : i ≤ N → (@ 轨达 u v) S A P (state 0) (state i))
+             (hSi : 数继 i ≤ N) =>
+            (@ 轨达拼 u v) S A P (state 0) (state i) (state (数继 i))
+              (ih (逾传 i (数继 i) N (逾继 i) hSi))
+              (hSeg i hSi));
+      置 hProg : ∀ (i : 数), i ≤ N →
+          side (state i) ∧ (@ 量序 w) V M (level i) (storage (state i)) 为
+        (@ 数归 0)
+          (λ (i : 数) =>
+            i ≤ N → side (state i) ∧ (@ 量序 w) V M (level i) (storage (state i)))
+          (λ (_h : 0 ≤ N) => hStart)
+          (λ (i : 数)
+             (ih : i ≤ N →
+               side (state i) ∧ (@ 量序 w) V M (level i) (storage (state i)))
+             (hSi : 数继 i ≤ N) =>
+            置 hPrev : i ≤ N 为 逾传 i (数继 i) N (逾继 i) hSi;
+            拆 (ih hPrev) 得 (hs, hv);
+            拆 (hGain i hSi (hKept (state i) (hReach i hPrev)) hs hv) 得 (hs', hInc);
+            合立 (side (state (数继 i)))
+              ((@ 量序 w) V M (level (数继 i)) (storage (state (数继 i))))
+              hs'
+              (同延(λ (z : V) => (@ 量序 w) V M z (storage (state (数继 i))),
+                同对(hClock i),
+                (@ 量序传 w) V M (grow (level i)) (grow (storage (state i))) (storage (state (数继 i)))
+                  (hMono (level i) (storage (state i)) hv) hInc)));
+      拆 (hProg N (逾反 N)) 得 (_hsN, hvN);
+      hBreach
+        ((@ 量序传 w) V M (level N) (storage (state N)) bound
+          hvN (hCap N (逾反 N) (hKept (state N) (hReach N (逾反 N)))))。
+
+// 16. [旗舰 #6 ↔ Dao.Core.Dissipation.StorageEscape.detUniformIncrementNotViable]
+//     定增不永活律：确定更新 f 在守卫域内每步至少增加 δ，且有限次累加可越 bound，
+//     则初态 s₀ 必在永活核之外（无需守卫可判定）。
+律曰 定增不永活律|canon_d_det_uniform_increment_not_viable 设阶 u w
+  (S : Type u) (V : Type w) (M : (@ 量 w) V)
+  (f : S → S) (guard : S → 理境) (storage : S → V)
+  (s0 : S) (d : V) (bound : V)
+  (hGain : ∀ (s : S), guard s →
+    (@ 量序 w) V M ((@ 量益 w) V M (storage s) d) (storage (f s)))
+  (hCap : ∀ (s : S), guard s →
+    (@ 量序 w) V M (storage s) bound)
+  (hCross : ∃ (n : 数),
+    ¬ ((@ 量序 w) V M ((@ 增量级 w) V M (storage s0) d n) bound)) :
+  ¬ ((@ 永活核 u 0) S 一元 ((@ 确过程 u) S f) guard s0)
+  证 :=
+    λ (hKept : (@ 永活核 u 0) S 一元 ((@ 确过程 u) S f) guard s0) =>
+      置 hProg : ∀ (n : 数),
+          ∃ (s : S), (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 s ∧
+            (@ 量序 w) V M ((@ 增量级 w) V M (storage s0) d n) (storage s) 为
+        (@ 数归 0)
+          (λ (n : 数) =>
+            ∃ (s : S), (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 s ∧
+              (@ 量序 w) V M ((@ 增量级 w) V M (storage s0) d n) (storage s))
+          ((@ 有立 (升 u)) S
+            (λ (s : S) => (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 s ∧
+              (@ 量序 w) V M (storage s0) (storage s))
+            s0
+            (合立
+              ((@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 s0)
+              ((@ 量序 w) V M (storage s0) (storage s0))
+              ((@ 有立 1) 数
+                (λ (k : 数) => (@ 步达 u 0) S 一元 ((@ 确过程 u) S f) k s0 s0)
+                0 (同反(s0)))
+              ((@ 量序反 w) V M (storage s0))))
+          (λ (n : 数)
+             (ih : ∃ (s : S), (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 s ∧
+               (@ 量序 w) V M ((@ 增量级 w) V M (storage s0) d n) (storage s)) =>
+            拆 ih 得 (s, hPath, hLower);
+            置 hStepReach : (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s (f s) 为
+              (@ 有立 1) 数
+                (λ (k : 数) => (@ 步达 u 0) S 一元 ((@ 确过程 u) S f) k s (f s))
+                1
+                ((@ 有立 (升 u)) S
+                  (λ (m : S) => (s = m) ∧ (∃ (_a : 一元), f s = f m))
+                  s
+                  (合立 (s = s) (∃ (_a : 一元), f s = f s)
+                    (同反(s))
+                    ((@ 有立 1) 一元 (λ (_a : 一元) => f s = f s) 一元立 (同反(f s)))));
+            (@ 有立 (升 u)) S
+              (λ (t : S) => (@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 t ∧
+                (@ 量序 w) V M
+                  ((@ 量益 w) V M ((@ 增量级 w) V M (storage s0) d n) d)
+                  (storage t))
+              (f s)
+              (合立
+                ((@ 轨达 u 0) S 一元 ((@ 确过程 u) S f) s0 (f s))
+                ((@ 量序 w) V M
+                  ((@ 量益 w) V M ((@ 增量级 w) V M (storage s0) d n) d)
+                  (storage (f s)))
+                ((@ 轨达拼 u 0) S 一元 ((@ 确过程 u) S f) s0 s (f s) hPath hStepReach)
+                ((@ 量序传 w) V M
+                  ((@ 量益 w) V M ((@ 增量级 w) V M (storage s0) d n) d)
+                  ((@ 量益 w) V M (storage s) d)
+                  (storage (f s))
+                  ((@ 量加保序 w) V M
+                    ((@ 增量级 w) V M (storage s0) d n) (storage s) d d
+                    hLower ((@ 量序反 w) V M d))
+                  (hGain s (hKept s hPath)))));
+      拆 hCross 得 (n, hExceeds);
+      拆 (hProg n) 得 (s, hPath, hLower);
+      hExceeds
+        ((@ 量序传 w) V M
+          ((@ 增量级 w) V M (storage s0) d n) (storage s) bound
+          hLower (hCap s (hKept s hPath)))。
+
+// 17. [边界反例字 #3] 定增逃逸见证：
+//     确定步进 f n := n + 1 在守卫域 n ≤ 3 内恒有增量 δ = 1，故 4 步后必越界，初态 0 非永活。
+律曰 定增逃逸见证|canon_d_uniform_increment_escape_witness :
+  ¬ ((@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => n ≤ 3) 0)
+  证 :=
+    (@ 定增不永活律 0 0) 数 数 数自证入量
+      数继
+      (λ (n : 数) => n ≤ 3)
+      (λ (n : 数) => n)
+      0 1 3
+      (λ (s : 数) (_hs : s ≤ 3) =>
+        等得逾 (s + 1) (数继 s)
+          (同传(加继右 s 0, 同映(数继, 加零右 s))))
+      (λ (_s : 数) (hs : _s ≤ 3) => hs)
+      ((@ 有立 1) 数
+        (λ (n : 数) => ¬ ((@ 增量级 0) 数 数自证入量 0 1 n ≤ 3))
+        4
+        (λ (hBad : 4 ≤ 3) =>
+          继不逾零 0
+            (去继保逾 1 0
+              (去继保逾 2 1
+                (去继保逾 3 2 hBad)))))。
+
+// 18. [↔ Dao.Core.Dissipation.StorageEscape.strictFractionGrowthViable]
+//     真分递增永活对照：分数 p(n)/d(n) = n/(n+1) 步步严格递增，却恒小于 1 而永活。
+律曰 真分递增永活|canon_d_strict_fraction_growth_viable :
+  ∃ (p : 数 → 数) (d : 数 → 数),
+    (∀ (n : 数), 0 < d n) ∧
+    ((∀ (n : 数), p n × d (数继 n) < p (数继 n) × d n) ∧
+     (@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => p n < d n) 0)
+  证 :=
+    (@ 有立 1) (数 → 数)
+      (λ (p : 数 → 数) =>
+        ∃ (d : 数 → 数),
+          (∀ (n : 数), 0 < d n) ∧
+          ((∀ (n : 数), p n × d (数继 n) < p (数继 n) × d n) ∧
+           (@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => p n < d n) 0))
+      (λ (n : 数) => n)
+      ((@ 有立 1) (数 → 数)
+        (λ (d : 数 → 数) =>
+          (∀ (n : 数), 0 < d n) ∧
+          ((∀ (n : 数), n × d (数继 n) < (数继 n) × d n) ∧
+           (@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => n < d n) 0))
+        数继
+        (合立
+          (∀ (n : 数), 0 < 数继 n)
+          ((∀ (n : 数), n × 数继 (数继 n) < (数继 n) × (数继 n)) ∧
+           (@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => n < 数继 n) 0)
+          (λ (n : 数) => 继保逾 0 n (零不逾 n))
+          (合立
+            (∀ (n : 数), n × 数继 (数继 n) < (数继 n) × (数继 n))
+            ((@ 永活核 0 0) 数 一元 ((@ 确过程 0) 数 数继) (λ (n : 数) => n < 数继 n) 0)
+            (λ (n : 数) =>
+              等得逾 (数继 (n × 数继 (数继 n))) ((数继 n) × (数继 n))
+                (同映(数继, 乘继右 n (数继 n))))
+            (λ (t : 数) (_hr : (@ 轨达 0 0) 数 一元 ((@ 确过程 0) 数 数继) 0 t) =>
+              逾反 (数继 t)))))。
+
+// ============================================================
+// 四、第四章 · 逐时包络与定尺拟距次水平（TimeEnvelope, OrderedScale & QuasiMetric）
+//   将时刻并入状态（timedProcess），逐时演化之上界便化作普通存续证书。
+//   当半径恒定且一步推进由单调增益与误差 ε 封闭于半径之内时，
+//   序尺度拟距（OrderedScale + QuasiDist）之次水平集即成自足的定尺存续证书。
+// ============================================================
+
+定义 时过程|canon_d_timed_process 设阶 u v
+  (S : Type u) (A : Type v) (P : 数 → (@ 过程 u v) S A) :
+  (@ 过程 u v) ((@ 积 0 u) 数 S) A :=
+  λ (x : (@ 积 0 u) 数 S) (a : A) (y : (@ 积 0 u) 数 S) =>
+    ((@ 积首 0 u) 数 S y = 数继 ((@ 积首 0 u) 数 S x)) ∧
+    P ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x) a ((@ 积次 0 u) 数 S y)。
+
+定义 拟距律|canon_d_IsQuasiDist 设阶 u v
+  (V : Type u) (M : (@ 量 u) V) (S : Type v) (d : S → S → V) : 理境 :=
+  (∀ (x : S), d x x = (@ 量零 u) V M) ∧
+  (∀ (x : S) (y : S) (z : S),
+    (@ 量序 u) V M (d x z) ((@ 量益 u) V M (d x y) (d y z)))。
+
+定义 收缩集律|canon_d_IsContractiveSublevel 设阶 u v w
+  (V : Type u) (M : (@ 量 u) V) (S : Type v) (A : Type w)
+  (P : (@ 过程 v w) S A)
+  (d : S → S → V) (ref : S → S) (viable : S → 理境)
+  (gain : V → V) (eps : V) (radius : V) : 理境 :=
+  (@ 拟距律 u v) V M S d ∧
+  ((∀ (r1 : V) (r2 : V),
+      (@ 量序 u) V M r1 r2 → (@ 量序 u) V M (gain r1) (gain r2)) ∧
+   ((@ 量序 u) V M ((@ 量益 u) V M (gain radius) eps) radius ∧
+    ((∀ (s : S) (a : A) (t : S), P s a t →
+        (@ 量序 u) V M (d t (ref t)) ((@ 量益 u) V M (gain (d s (ref s))) eps)) ∧
+     (∀ (s : S), (@ 量序 u) V M (d s (ref s)) radius → viable s))))。
+
+// 19. [↔ Dao.Core.Dissipation.TimeEnvelope.envelopeCert]
+//     逐时包络证：若每步演化被单调更新 g n 控制且预算覆盖更新，则逐时上界即存续证书。
+律曰 逐时包络证|canon_d_envelope_cert 设阶 u v w
+  (S : Type u) (A : Type v) (V : Type w)
+  (P : 数 → (@ 过程 u v) S A)
+  (le : V → V → 理境)
+  (hTrans : ∀ (x : V) (y : V) (z : V), le x y → le y z → le x z)
+  (e : 数 → S → V) (g : 数 → V → V) (b : 数 → V)
+  (hMono : ∀ (n : 数) (x : V) (y : V), le x y → le (g n x) (g n y))
+  (hStepBound : ∀ (n : 数) (s : S) (a : A) (s' : S),
+    P n s a s' → le (e (数继 n) s') (g n (e n s)))
+  (hBudget : ∀ (n : 数), le (g n (b n)) (b (数继 n))) :
+  (@ 存证 u v) ((@ 积 0 u) 数 S) A ((@ 时过程 u v) S A P)
+    (λ (x : (@ 积 0 u) 数 S) =>
+      le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+         (b ((@ 积首 0 u) 数 S x)))
+    (λ (x : (@ 积 0 u) 数 S) =>
+      le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+         (b ((@ 积首 0 u) 数 S x)))
+  证 :=
+    合立
+      (∀ (x : (@ 积 0 u) 数 S),
+        le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+           (b ((@ 积首 0 u) 数 S x)) →
+        le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+           (b ((@ 积首 0 u) 数 S x)))
+      (∀ (x : (@ 积 0 u) 数 S) (a : A) (y : (@ 积 0 u) 数 S),
+        (@ 时过程 u v) S A P x a y →
+        le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+           (b ((@ 积首 0 u) 数 S x)) →
+        le (e ((@ 积首 0 u) 数 S y) ((@ 积次 0 u) 数 S y))
+           (b ((@ 积首 0 u) 数 S y)))
+      (λ (_x : (@ 积 0 u) 数 S)
+         (h : le (e ((@ 积首 0 u) 数 S _x) ((@ 积次 0 u) 数 S _x))
+                 (b ((@ 积首 0 u) 数 S _x))) => h)
+      (λ (x : (@ 积 0 u) 数 S) (a : A) (y : (@ 积 0 u) 数 S)
+         (hStep : ((@ 积首 0 u) 数 S y = 数继 ((@ 积首 0 u) 数 S x)) ∧
+                  P ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x) a ((@ 积次 0 u) 数 S y))
+         (hInside : le (e ((@ 积首 0 u) 数 S x) ((@ 积次 0 u) 数 S x))
+                       (b ((@ 积首 0 u) 数 S x))) =>
+        拆 hStep 得 (hClk, hP);
+        置 n : 数 为 (@ 积首 0 u) 数 S x;
+        置 s : S 为 (@ 积次 0 u) 数 S x;
+        置 s' : S 为 (@ 积次 0 u) 数 S y;
+        同延(λ (t : 数) => le (e t s') (b t),
+          同对(hClk),
+          hTrans (e (数继 n) s') (g n (e n s)) (b (数继 n))
+            (hStepBound n s a s' hP)
+            (hTrans (g n (e n s)) (g n (b n)) (b (数继 n))
+              (hMono n (e n s) (b n) hInside)
+              (hBudget n))))。
+
+// 20. [↔ Dao.Core.Dissipation.TimeEnvelope.constantSublevelCert]
+//     定尺次水平证：半径固定且收缩闭于该半径时，序尺度拟距之次水平集直接构成逐时存续证书。
+律曰 定尺次水平证|canon_d_constant_sublevel_cert 设阶 u v w
+  (V : Type u) (M : (@ 量 u) V) (S : Type v) (A : Type w)
+  (P : (@ 过程 v w) S A)
+  (d : S → S → V) (ref : S → S) (viable : S → 理境)
+  (gain : V → V) (eps : V) (radius : V)
+  (hB : (@ 收缩集律 u v w) V M S A P d ref viable gain eps radius) :
+  (@ 存证 v w) ((@ 积 0 v) 数 S) A ((@ 时过程 v w) S A (λ (_n : 数) => P))
+    (λ (x : (@ 积 0 v) 数 S) =>
+      (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius)
+    (λ (x : (@ 积 0 v) 数 S) =>
+      (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius)
+  证 :=
+    拆 hB 得 (_hQuasi, hGainMono, hRadClosed, hStepContract, _hSound);
+    合立
+      (∀ (x : (@ 积 0 v) 数 S),
+        (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius →
+        (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius)
+      (∀ (x : (@ 积 0 v) 数 S) (a : A) (y : (@ 积 0 v) 数 S),
+        (@ 时过程 v w) S A (λ (_n : 数) => P) x a y →
+        (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius →
+        (@ 量序 u) V M (d ((@ 积次 0 v) 数 S y) (ref ((@ 积次 0 v) 数 S y))) radius)
+      (λ (_x : (@ 积 0 v) 数 S)
+         (h : (@ 量序 u) V M (d ((@ 积次 0 v) 数 S _x) (ref ((@ 积次 0 v) 数 S _x))) radius) => h)
+      (λ (x : (@ 积 0 v) 数 S) (a : A) (y : (@ 积 0 v) 数 S)
+         (hStep : ((@ 积首 0 v) 数 S y = 数继 ((@ 积首 0 v) 数 S x)) ∧
+                  P ((@ 积次 0 v) 数 S x) a ((@ 积次 0 v) 数 S y))
+         (hInside : (@ 量序 u) V M (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))) radius) =>
+        拆 hStep 得 (_hClk, hP);
+        (@ 量序传 u) V M
+          (d ((@ 积次 0 v) 数 S y) (ref ((@ 积次 0 v) 数 S y)))
+          ((@ 量益 u) V M (gain (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x)))) eps)
+          radius
+          (hStepContract ((@ 积次 0 v) 数 S x) a ((@ 积次 0 v) 数 S y) hP)
+          ((@ 量序传 u) V M
+            ((@ 量益 u) V M (gain (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x)))) eps)
+            ((@ 量益 u) V M (gain radius) eps)
+            radius
+            ((@ 量加保序 u) V M
+              (gain (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x))))
+              (gain radius) eps eps
+              (hGainMono
+                (d ((@ 积次 0 v) 数 S x) (ref ((@ 积次 0 v) 数 S x)))
+                radius hInside)
+              ((@ 量序反 u) V M eps))
+            hRadClosed))。
