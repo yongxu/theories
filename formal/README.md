@@ -92,6 +92,8 @@ For the new finite action API, clients may rely on the guarantees above. Search 
 
 [The index](INDEX.md) lists the modules, their axiom tiers, pinned evidence and declaration contracts. [The architecture checker](scripts/check_architecture.py) checks dependencies against [the policy](layers.toml). [The isolated build](core-isolated/lakefile.toml) checks that the designated modules build without Mathlib. [The axiom audit](Dao/Test/Axioms.lean) separately requires an empty axiom set for each declaration in the strict modules, including generated `.injEq` declarations.
 
+For the [information and communication results](../docs/design/INFORMATION-AND-TIME.zh.md#integration), start with [Coding](Dao/Analysis/Probability/Coding.lean) for joint laws and the chain rule. [Recovery](Dao/Analysis/Probability/Recovery.lean) measures what survives a fixed channel. [InformationGap](Dao/Analysis/Decision/InformationGap.lean) relates zero loss to downstream decisions and exact summaries. [FutureEvidence](Dao/Analysis/Decision/FutureEvidence.lean) lets the first decision change the next experiment. Its `sameDelivery` theorem explains why only observing the recipient may not identify where the loss occurred. These are finite models with explicit support conditions.
+
 To trace a program verdict back to Lean, start with [Mirror](../mirror/README.md) and the [WASM module](Dao/Alignment/Runtime/VerdictWasmModule.lean). To look up an older proof or retraction, use [history](../history/README.md) and `python3 -B -O history/query.py --red-cards`.
 
 ---

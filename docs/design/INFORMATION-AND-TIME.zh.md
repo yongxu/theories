@@ -12,7 +12,9 @@
 
 [一　KL 与多元](#kl) · [二　预告的价值](#timing) · [三　波、相位与反馈](#waves) · [四　熵增和时间方向](#arrow) · [五　过去走到哪里](#history) · [六　最近研究改变了什么](#recent) · [七　怎样接回理性五问](#next)
 
-**证据范围。** 本地核对至 `main` 的 `968accb109`，查阅现役定义、实验报告、切仓前标签和冻结探索。外部文献检索截至 2026-12-21，选取能区分不同解释的工作，未做穷尽性综述。下文标「纸笔」的推演可以复算，未在 Lean 新增证明，也不主张学术首创。旧稿、受控重放和现实测量分别标出。
+**初稿证据范围。** 本地核对至 `main` 的 `968accb109`，查阅现役定义、实验报告、切仓前标签和冻结探索。外部文献检索截至 2026-12-21，选取能区分不同解释的工作，未做穷尽性综述。下文标「纸笔」的推演可以复算，初稿未新增 Lean 证明，也不主张学术首创。旧稿、受控重放和现实测量分别标出。
+
+**同日续作。** [第八节](#integration)逐项标出后来接到现役数学和敞镜的部分。独立论文[《KL 散度在这个世界的本质》](../papers/the-nature-of-kl-divergence/paper-zh.md)从一盏灯追问对数证据的来历与限度。
 
 <a id="kl"></a>
 ## 一　KL 衡量的到底是哪一种差别？
@@ -143,7 +145,7 @@ $$
 
 用正弦波分析一张静止图也完全可行。**选用傅里叶坐标和声称有某种实体在传播，需要不同的根据。** 对周期样本，完整复数离散傅里叶变换可以反演。丢弃相位、截频、降采样和只看整段平均，各自另做了一次压缩。参阅 [MIT《Signals, Systems and Inference》](https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/a6bddaee5966f6e73450e6fe79ab0566_MIT6_011S10_notes.pdf)和[仓库旧稿的离散支撑不确定性](../../history/pieces/physics-and-quantum/papers/inevitable-laws-and-information-loss/paper-en.md#L89)。
 
-**把预告送过信道。** 用正负单位脉冲表示预告的两种取值。八个时槽中，只移动预告这一路的到达时刻，从第 1 槽移到第 5 槽。第 3 槽末必须选地点，第 7 槽收到现场结果。两路的检验安排和误码率都不变。单独看预告波形，移位只给第 $k$ 个傅里叶系数乘上 $e^{-2\pi i k(5-1)/8}$，各频功率完全相同。无丢包，迟到是固定的，沉默也不暗示哪一处会检验。准确预告在前一条路有用，在后一条路来不及。若把截止也平移到一样晚，差异就消失了。真正有用的是相对于承诺时刻的时间差。
+**把预告送过信道。** 用正负单位脉冲表示预告的两种取值。八个时槽按 0 到 7 编号，只移动预告这一路的到达时刻，从第 1 槽移到第 5 槽。第 3 槽末必须选地点，第 7 槽收到现场结果。两路的检验安排和误码率都不变。单独看预告波形，移位只给第 $k$ 个傅里叶系数乘上 $e^{-2\pi i k(5-1)/8}$，各频功率完全相同。无丢包，迟到是固定的，沉默也不暗示哪一处会检验。准确预告在前一条路有用，在后一条路来不及。若把截止放宽到第 5 槽末，结果仍在第 7 槽到，差异就消失了。真正有用的是相对于承诺时刻的时间差。
 
 ### 我们过去已经让同一个频谱遇到过两种命运
 
@@ -234,7 +236,7 @@ $$
 | [一封信要保住什么](../../history/explorations/direction-review-20261216/WHAT-MUST-SURVIVE-2026-12-12.zh.md#law) | 有限、固定先验，给定来源 $X$ 后消息 $Y$ 与结果 $Z$ 条件独立。在正概率路径上，$I(Z;X\mid Y)=0$、同一消息背后目标律相同、所有按目标计分的二选一都无损，彼此等价。目标概率不同，在两者中间开一个价即可验出损失 |
 | [以后再问另一题](../../history/explorations/direction-review-20261216/THE-SECOND-QUESTION-2026-12-12.zh.md#L298) | 两种问法互信息同为约 0.366 bit。只猜是不是 R，最优为 13/16 和 12/16。改问 D，两者对调。互信息的顺序不能替所有行动排序 |
 | [把原读数合成三个词](../../history/explorations/direction-review-20261216/learned-review/WORDS.zh.md#L50) | 只留旧词与后来纵向真值，任意多轮独立日志仍分不出不同的保留率 $k$。拆词收益却是 $k^2/10$，付 0.05 在 $k=0,1$ 时应作相反决定。要追回每条首读须另留依据。若只决定今后值不值得拆，另记后测横向结果也能辨认 $k$ |
-| [两次相遇](../../history/explorations/direction-review-20261216/contact-readout/README.zh.md#L22) | 不同初相使两个局部末态同为 $I/2$，第一次相遇的互信息和熵产生也同为 $\ln2$。再次相遇时保留原联合态能恢复相位，换成局部态相同的独立环境就不能。关联量相同，关联的内容和可再次接触性不同 |
+| [两次相遇](../../history/explorations/direction-review-20261216/contact-readout/README.zh.md#L22) | 分别制备两种相反初相，各自的两个局部末态同为 $I/2$，第一次相遇的互信息和熵产生也同为 $\ln2$。再次相遇时保留原联合态能恢复相位，换成局部态相同的独立环境就不能。关联量相同，关联的内容和可再次接触性不同 |
 | [用收发关系问空间维数](../../history/explorations/direction-review-20261216/propagation/README.zh.md#dimension) | 在指定平直内积模型里，能否用收发事件逐一选出一组事件的任意子集，可判维数。若只准在共同的四维部分安置装置，更高维世界也可能给出相同答案。要先问装置能接触哪些方向 |
 
 这里有两次很重要的收窄。[有限热浴的熵收支](../../history/pieces/physics-and-quantum/papers/inevitable-laws-and-information-loss/paper-en.md#L157)在初始乘积态、共同幺正演化且环境末态支撑包含于初态支撑时，把系统熵变加环境熵流分成末态互信息和环境相对熵。对初始 Gibbs 热浴，环境熵流可写成 $\beta Q_E$，热流入浴为正。去掉初始独立性，[旧证](#archive)用 Bell 态解为乘积态，使同一左式为 $-\ln2$，原关联本身能被消耗。另一次是[音乐与传播的回看](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)。DE-18 收回从谐振直接谈审美，DE-13 提醒传播支线曾经扩张到遮住原问。今天重读物理有具体目的，找出什么关系让同一频谱产生不同后果。能做到这一点的例子值得回来。没有理由因此把整批旧模型当成新物理证据。
@@ -340,3 +342,91 @@ $S$ 是为了推演后果必须区分的状态，可能包含谁还会来、原�
 | 熵、旁信息与率失真 | `G/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean` 374、601，`RateDistortionBridge.lean` 218–291（同目录） |
 | 从 KL 损失到恢复 | `G/probability-core/ProbabilityCore/ClassicalRecovery.lean` 490、594、650 |
 | 熵收支及初始关联反例 | `G/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean` 942、1092、1226 |
+
+<a id="integration"></a>
+## 八　从旧证明走到下一位接手者
+
+AI 协作者提出、[Ren 于 2026-12-21 明确认可](REASON-AND-SIGNALS.zh.md#future-evidence)的原句是
+
+> 一种存在不仅能够接收世界的信息，它还能够参与改变世界此后可以向它、向别人传递什么。
+
+这里「能够」可以拿同一件事来验。先固定两个关于世界的解释，固定眼下的处境和已收到的消息，只换一个当时做得到的动作。接手者后来收到的记录，还能让他分出这两种解释吗？
+
+### 一个词，值得为几次使用存下来？
+
+先前[把四个读数合成三个词](../../history/explorations/direction-review-20261216/learned-review/WORDS.zh.md#L52)。横向两种各有其名「甲」「乙」，纵向正负都叫「丙」。四个原读数各占四分之一。若只留词和后来的纵向真值，保留率 $k=0,1$ 给出完全相同的日志。若见丙时也存首读，后来的纵向真值与首读同号的概率，前一种是 $1/2$，后一种是 $7/10$。
+
+**这次多放进一位保管者。** 两种 $k$ 各占一半。保管者只看词就决定存不存，每次存付 $1/20$ 分。后人见到词、保存决定、留下的首读以及后测真值。这是新加的干预假设，保存不改变后测本身。首先让后人猜 $k$，猜对得一分。
+
+| 保存决定 | 猜对概率 | 平均存费 | 净值 |
+|---|---:|---:|---:|
+| 都不存 | $1/2$ | $0$ | $1/2$ |
+| 都存 | $11/20$ | $1/20$ | $1/2$ |
+| 只存丙 | $11/20$ | $1/40$ | $21/40$ |
+
+甲乙两边存不存都无助于分辨 $k$。存丙时，见同号就猜 1，异号猜 0，条件命中率 $(7/10+1/2)/2=3/5$。丙占一半，故总命中率为 $11/20$。只存丙与全存对这两个假说留下相同的 KL。取 $k=1$ 对 $0$ 的方向，两者都是 $\tfrac12 d(7/10,1/2)$ nat。多存的两行提高不了这项能力。
+
+**回到原来的用途，决定反过来了。** 后人只为往后 $n$ 次使用决定一次拆不拆「丙」，中间不改选。各次沿用同一 $k$，给定 $k$ 后使用新的独立样本。每次不拆得 $1/2$，拆词增加 $k^2/10$，另付每次 $1/20$ 的拆词费。于是当 $k=1,0$ 时，净增分别是正负 $1/20$。只存丙让每次决策多值 $(11/20-1/2)/20=1/400$，扣去一次存费，相对不存总共多得
+
+$$
+\frac{n}{400}-\frac{1}{40}=\frac{n-10}{400}.
+$$
+
+只用一次，存了净得 $191/400$，少于不存的 $1/2$。用十次打平，再多才合算。若途中可反复学习，或保存还会伤害别人，这个临界数就要重算。[敞镜](../../mirror/information.py)按可见记录逐步求最优值，[测试](../../mirror/tests/test_information.py)对 $n=1,10,11$ 复算。此处收益单位、费率与能否存储都是给定条件，不能据此替现实里的保管人决定应该留下谁的记录。
+
+### 证据在哪一步消失？
+
+[`FutureEvidence`](../../formal/Dao/Analysis/Decision/FutureEvidence.lean)规定了一个有限实验。处境 $T$ 与早期消息 $Y$ 在两种解释下有相同联合律。人只见 $Y$，选两项实验之一。给定处境和动作，下一读数 $Z$ 按相应解释的核生成，不再依赖预告。**完整记录**取为 $X=(T,Y,Z)$。接手者经两边共用的交接通道得到 $R$。每项实验在正概率处境里满足 $P_{a,t}\ll Q_{a,t}$。令 $g(a,t)=D(P_{a,t}\Vert Q_{a,t})$。`lossSplit` 给出
+
+$$
+\underbrace{\mathbb E\max_a g(a,T)-D(P_R\Vert Q_R)}_{\text{比知情选样且收到全档少多少}}
+=\mathbb E\!\left[\max_a g(a,T)-g(\pi(Y),T)\right]
++\mathbb E_{P_R}D(P_{X|R}\Vert Q_{X|R}).
+$$
+
+- 第一项在选择时产生。同一消息若合并了严格要求相反实验的两个可能处境，就没有一套只按消息选的办法能对两处都选对。
+- 第二项在交接时产生。`recipientExactIff` 证明，达到左边的理想基准恰好要求在每条正概率路径上选对，并且有一个共同的反向通道还原两种完整记录分布。这里的「选对」只按指定方向的平均对数证据计。若接手者只看摘要，最佳实验甚至可能调换，见[论文第三节](../papers/the-nature-of-kl-divergence/paper-zh.md#split)。
+
+**改动边界还能作出同一份末端记录。** 把一个按选项过滤读数的部件装在取样器里，或先留全档再用同一部件交接，`sameDelivery` 证明每一种给定选法下末端分布都相同。一个丢失的区别可以从第二笔挪到第一笔。若想知道曾否取得，得在两步之间另找痕迹。第二节的预告例还要分开看，那里选地点只改变承诺与收益，未改变报告生成律。
+
+### 哪些旧问题现在用同一套数学作答？
+
+[上表原件](#archive)与[十二月原问](#history)保留不动。下列结果从[现役入口](../../formal/Dao/Analysis.lean)可直接调用。旧稿中的计数、物理与时间限制各有自己的假设。接入时允许零概率，但实数 KL 的统计解释仍要检查支撑。
+
+| 历史线索 | 现役入口 | 可以拿去用的范围 |
+|---|---|---|
+| 五月把原像数当损耗，后来追问一封信要保住什么 | [InformationGap](../../formal/Dao/Analysis/Decision/InformationGap.lean) 的 `gapEqInformationLoss`、`gapZeroIffOutcomePairs`、`gapZeroIffExactSummary` | 固定先验且给定来源后消息与目标独立，损失为两个互信息的差。所有按结果给付的二选一无损恰好检出零缺口。逐条问后续，确定消息、满支撑时接回[后续同答](../KERNEL.zh.md#information) |
+| 香农熵、互信息、旁信息 | [Coding](../../formal/Dao/Analysis/Probability/Coding.lean) 的 `klDivJointChain`、`fanoInequality`、`slepianWolfConverseFano` | 以 nat 计，给定编码和解码的单次必要条件。没有用它声称渐近可达 |
+| 有损编码 | [RateDistortion](../../formal/Dao/Analysis/Probability/RateDistortion.lean) 的 `rateOptimalIff`、`gibbsGap` | 参考分布错配多付的恰是输出边缘的 KL。固定参照、失真表和正权重后求 Gibbs 最优核。未同时替人选失真表 |
+| 从 KL 恢复 | [Recovery](../../formal/Dao/Analysis/Probability/Recovery.lean) 的 `klLossEqPosterior`、`tvRecoveryLeSqrt`、`klLossZeroIffCommonRecovery` | 对 $P\ll Q$，损失不超过 $\epsilon$ 时按 $Q$ 反推的分布误差至多 $\sqrt{\epsilon/2}$。不要求所有格子都出现 |
+| 计数、后验与变分自由能 | [CountEvidence](../../formal/Dao/Analysis/Probability/CountEvidence.lean) 的 `freeEnergyGapEqKl`、`gapCountsGivenRecord`、`countBound` | 观察有正概率，候选不越出后验支撑，目标函数超出惊奇量的部分正是对后验的 KL。这里由实数 KL 推回自然数界。[原有独立计数证明](../../history/pieces/life-and-ecology/lean/free-energy/FreeEnergyReals.lean)仍在原处 |
+| 换题、方向与交接 | [敞镜复算](../../mirror/tests/test_information.py)及[论文例的穷举](../../mirror/tests/test_information_lamp.py) | 两种问法互信息相同，改问 R、D 后 $13/16$ 与 $12/16$ 对调。另核对预告与按时翻译、三灯一至四步、三词保管决策。任意长度的三灯结论见第四节纸笔论证 |
+
+<a id="integrated-physics"></a>
+### 同一项数学在物理里多用了哪些条件？
+
+**能把分布带回来，路上发生的事也能倒转吗？** [经典热浴](../../formal/Dao/Analysis/Dynamics/EntropyBalance.lean)取固定能量与热能尺度 $\theta>0$，平衡分布为 $\pi$。若每步通道 $K_t$ 保持同一 $\pi$，$p_{t+1}=K_t p_t$，以 $\pi$ 为先验反推的通道记为 $B_t$。[`FreeEnergyRecovery.budget`](../../formal/Dao/Analysis/Dynamics/FreeEnergyRecovery.lean)将十一月的交换与存量问题接到恢复界，得到
+
+$$
+2\theta\sum_{t<n}\operatorname{TV}(p_t,B_t p_{t+1})^2
+\le F(p_0)-F(\pi).
+$$
+
+于是每一步若确有至少 $\delta>0$ 的这项误差，步数至多为右边除以 $2\theta\delta^2$。下界要另给。让[三灯](#arrow)能级相等，从均匀分布出发，每一步分布自由能降幅与反推误差都为零。顺行概率为 $0.9$ 时，路径与倒放路径的 KL 却每步仍有 $0.8\ln 9$。这三种量可以同时如此。要谈装置实际耗散，还得交代驱动与热浴。旧稿的整数存量、每单位最低损失依然只在那套计量条件下适用。
+
+**算上原有的关联。** [经典置换](../../formal/Dao/Analysis/Dynamics/EntropyBalance.lean)与[有限维量子幺正](../../formal/Dao/Analysis/Geometry/QuantumEntropyBalance.lean)都证明了在浴末态支撑包含于初态支撑时，
+
+$$
+\Sigma+I_0=D(\rho'_{SE}\Vert\rho'_S\otimes\rho_E)
+=I_1+D(\rho'_E\Vert\rho_E).
+$$
+
+这里 $\Sigma$ 为系统熵变加按浴初态定义的熵流。浴从 Gibbs 态出发时，后项熵流可写成 $\beta$ 乘浴平均能量增加。把它称为热仍要说明功。初始独立恰好允许删掉左边的 $I_0$ 而保持这个等式。若只求 $\Sigma\ge0$，独立并非必要，恒等演化就允许有关联的输入。经典共用位复零消耗 $\ln 2$ 的关联，浴分布不变。Bell 对解为乘积态消耗 $2\ln 2$ 的关联，浴相对熵增至 $\ln 2$。两次都得到 $\Sigma=-\ln 2$。`entropyProductionDiagonal` 核对了对角情形。
+
+**能再次接触什么？** [QuantumRelativeEntropy](../../formal/Dao/Analysis/Geometry/QuantumRelativeEntropy.lean)证明支撑条件下同一 Kraus 信道的相对熵单调性。谱重叠给出一对经典分布，重现指定态对的量子相对熵。这对分布依赖两态，不能就此认定存在同一台测量仪读得它们。[ContactEcho](../../formal/Dao/Analysis/Geometry/ContactEcho.lean)对正负两种初相逐个制备。各自首遇后两局部态、互信息和收支相同。留原联合态再遇能读出正负，换成同边缘的独立浴则丢失。若先把两种制备等权混合，再算首遇的互信息与收支，两项都变成零。这与逐次保留关联后能复原所选初相相容。
+
+**相同功率留下什么？** [FourierReadout](../../formal/Dao/Analysis/Dynamics/FourierReadout.lean)接回切仓前 `G/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean` 的有限支撑界。非零信号的时、频支撑大小之积至少为 $N$。单脉冲取等，移位的归一化频谱均匀，`eightSlots` 仍把是否按期读到分开。[PhaseResponse](../../formal/Dao/Analysis/Dynamics/PhaseResponse.lean)把第三节三音推广到整数频率 $n,n+m,n+2m$、$0<m<n$，证明平方驱动下频率 $m$ 的振子整秒末读数及相位条件。读数为归一化机械能的两倍。原信号经全体正整数线性振子的末能量读数仍不足，未据此断言耳朵怎样耦合或产生美感。
+
+**收发能告诉我们有几个方向？** [SignalDimension](../../formal/Dao/Analysis/Geometry/SignalDimension.lean)接回[双向收发检验](../../history/explorations/direction-review-20261216/propagation/dimension/CUTS.zh.md)。平直、一个时间坐标、空间为有限维实内积空间，允许逐一另选测试事件。对固定事件的任意子集都能分别只向该子集送达和只从该子集收取，最大事件数恰为可用空间维数加一。装置都限在子空间，只读得子空间的答案。没有从有限次实测推出宇宙维数。
+
+这些证明和重放把早期猜想、冻结探索和今天的定义接在同一问题上。第七节关于自然交接的缺口还在。真正会让我们改口的观察，是能独立看见取样与交接之间那一步，或能看见本来有机会报告、后来却再也没有出现的来源。

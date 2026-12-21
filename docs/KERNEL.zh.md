@@ -49,6 +49,12 @@
 
 一串读数从第 0 项取到第 `T` 项，两头都算。`streamPrefixEqOfAgree` 与 `agreeOfStreamPrefix` 把逐项同读和前缀相等接起来。[有期限的监控器](../formal/Dao/Core/Dissipation/Deadlines.lean)在每个较早时刻都用同一个 `soundAlarmPassesMate`。若读数一直与合格的运行相同，监控器就得保持沉默。`noGreenLightFromAgreement` 给这份沉默的判词是「未定」。
 
+<a id="information"></a>
+
+**读数相同还能差多少？** [有限情形的证明](../formal/Dao/Analysis/Decision/InformationGap.lean)把同答接到概率上。固定先验，给定来源后分别独立产生消息和待问结果。同一消息下所有正概率来源给出相同的结果分布，当且仅当消息保住了关于结果的全部互信息，也当且仅当任意两项按结果计酬的选择都不损失最优收益。逐一拿有限后续的答案来问，消息确定、来源满支撑时，就回到 `ExactSummary`。删掉满支撑，概率为零的来源可能在精确同答里仍然要紧。
+
+**读到以后还能改变什么？** [接下来可用的证据](../formal/Dao/Analysis/Decision/FutureEvidence.lean)把选择放在下一次取样之前。固定两种解释、完整记录和交接方法，后来者少收到的平均对数证据可分成选实验时的损失和交接时的损失。只看末端分布分不出两者，见 [`sameDelivery` 的含义与保存反例](design/INFORMATION-AND-TIME.zh.md#integration)。
+
 <a id="param-indep-not-entails"></a>
 
 **独 ⊭。** 保持动力学 `d`，换一个评价参数 `v`。若律在此成立且换参后仍成立，而另一参数使目标失败，这条律就推不出目标。目标也依赖 `d` 时，反例要落在同一个 `d` 上。见 [`paramIndepIffClosed` 与 `ParamIndep.notEntailsDep`](../formal/Dao/Core/Kernel/Boundaries.lean)。
