@@ -38,7 +38,7 @@ function download(text, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
-let history = [], round = null, source, example, loadNumber = 0, savedState;
+let history = [], round = null, source, example, loading, savedState;
 const examples = document.querySelectorAll('[data-example]');
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
@@ -117,14 +117,11 @@ function showHints({record, rule, report}) {
   if (report.kind === 'pending') $('suggestions').append(el('p', '也可以先回到原件核实未知处。'));
 }
 
-function showConsent({current, consent, ready, list}) {
-  const n = consent.active.length, missing = consent.quorum - n;
+function showConsent({current, consent, list}) {
+  const n = consent.active.length;
   const enough = current.report.kind === 'holds';
-  const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '缺少同真行'};
   const recent = round.events.at(-1);
   const ignored = consent.ignored.has(round.events.length - 1);
-  $('status').textContent = list ? '已生成清单' : !enough ? unavailable[current.report.kind] :
-    ready ? '可以生成清单' : '还需 ' + missing + ' 席同意';
   $('reason').textContent = (ignored ? recent.actor + '的旧票未计入。' : '') + '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
     (!enough ? '须在现表内成立，且至少有一行条件与结果同真。' : '本表支持此稿，仍需独立复查。');
   $('seats').replaceChildren();
@@ -219,14 +216,18 @@ function dirty() {
     $('revision').value.trim() !== round.versions.at(-1).claim.sentence.trim();
 }
 function syncDraft() {
-  const pending = dirty();
+  const pending = dirty(), reading = loading?.id === 'replacement';
+  const {consent, current, ready, list} = savedState;
+  const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '没有同真行'};
+  $('status').textContent = list ? '已生成清单' : reading ? '正在读取新材料，仍可撤回'
+    : unavailable[current.report.kind] ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
   $('unsaved').hidden = !pending;
   $('revise').disabled = !pending;
   for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = pending;
   for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
-  $('execute').disabled = pending || !(savedState.ready || savedState.list);
+  $('execute').disabled = reading || pending || !(ready || list);
   $('execute').textContent = pending ? '先保存新稿或放弃修改'
-    : savedState.list ? '再次下载复核清单' : '生成并下载复核清单';
+    : list ? '再次下载复核清单' : '生成并下载复核清单';
 }
 $('revision').oninput = syncDraft;
 $('undo').onclick = () => {
@@ -235,6 +236,9 @@ $('undo').onclick = () => {
 };
 
 function update(command) {
+  if (loading?.id === 'replacement' && command.type === 'execute') {
+    throw new Error('正在读取新材料，暂不能生成清单。');
+  }
   if (dirty() && !['withdraw', 'reconsider', 'hint'].includes(command.type)) {
     throw new Error('请先保存新稿或放弃修改。');
   }
@@ -242,11 +246,19 @@ function update(command) {
   // Keep the complete artifact exportable before committing any new step.
   const text = handoff([...history, next]);
   round = next;
+  // A new draft supersedes the read. A withdrawal stays in this draft's history.
+  if (command.type === 'reconsider') loading = null;
   render(command.type === 'reconsider');
   return text;
 }
+function startLoad(id) {
+  loading = {id};
+  if (round) syncDraft();
+  return loading;
+}
 function load(input, id) {
   const next = receive(input);
+  loading = null;
   history = next.history;
   example = id;
   source = next.text;
@@ -257,13 +269,13 @@ function load(input, id) {
   window.scrollTo(0, 0);
 }
 async function choose(id) {
-  const ticket = ++loadNumber, previous = round;
+  const ticket = startLoad(id), previous = round;
   const url = id === 'pickup' ? 'reading-pickup.json' : 'revision-' + id + '.json';
   const response = await fetch(url);
   if (!response.ok) throw new Error('例子未能载入。请从本地服务打开此页。');
   const input = id === 'pickup' ? serializeClaim(recordOf(await response.json(), sampleClaim('pickup')))
     : await response.text();
-  if (ticket === loadNumber && previous === round) load(input, id);
+  if (ticket === loading && previous === round) load(input, id);
 }
 function canLeave() {
   return !(round || history.length || $('action').value)
@@ -308,11 +320,23 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
   const file = $(id).files[0];
   $(id).value = '';
   if (!file) return;
-  if (file.size > maxBytes) throw new Error('交接文件不能超过 1 MiB。');
-  const ticket = ++loadNumber, previous = round;
-  const text = await file.text();
-  if (ticket !== loadNumber || previous !== round) throw new Error('页面已变动，请重新打开文件。');
+  const ticket = startLoad(id), previous = round;
+  let text;
+  try {
+    if (file.size > maxBytes) throw new Error('交接文件不能超过 1 MiB。');
+    text = await file.text();
+    if (ticket !== loading) return;
+  } catch (error) {
+    if (ticket !== loading) return;
+    throw error;
+  } finally {
+    if (ticket === loading) {
+      loading = null;
+      if (round) syncDraft();
+    }
+  }
   if (id === 'file') {
+    if (previous !== round) throw new Error('页面已变动，请重新打开文件。');
     if (canLeave()) load(text);
   } else {
     if (dirty()) throw new Error('请先保存新稿或放弃修改。');

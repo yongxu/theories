@@ -1,0 +1,157 @@
+import assert from 'node:assert/strict';
+import {resolveObjectURL} from 'node:buffer';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import {serializeClaim} from '../web/claim_record.mjs';
+import {receive, review} from '../web/revision_session.mjs';
+
+const pickup = readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8');
+const sentence = '只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。';
+const bundle = JSON.parse(pickup);
+const down = bundle.current.rows.find(r => r.id === 'down');
+down.values.ready = down.answer = true;
+down.label = '柜机恢复';
+const replacement = serializeClaim({schema: 'wen-claim-v1', bundle, sentence, meaning: '现在能取件'});
+
+// Mount the page handlers, retaining just the controls, seat buttons and downloaded blobs.
+async function desk(t) {
+  const downloads = [];
+  const node = () => ({
+    children: [], dataset: {}, value: '',
+    append(...xs) { this.children.push(...xs); },
+    prepend(x) { this.children.unshift(x); },
+    replaceChildren(...xs) { this.children = xs; },
+    setAttribute(k, v) { this[k] = v; },
+    querySelectorAll() { return this.children.flatMap(row => row.children).filter(b => b.dataset.positive === 'true'); },
+    click() { if (this.download) downloads.push(resolveObjectURL(this.href)); },
+    reset() {}, scrollIntoView() {},
+  });
+  const controls = {};
+  const $ = id => controls[id] ??= node();
+  globalThis.document = {createElement: node, getElementById: $, querySelectorAll: () => []};
+  globalThis.location = {search: ''};
+  globalThis.window = {scrollTo() {}};
+  t.after(() => { delete globalThis.document; delete globalThis.location; delete globalThis.window; });
+  t.mock.method(globalThis, 'fetch', async () => new Response(pickup));
+  t.mock.method(globalThis, 'FormData', function () { this.get = () => '接受'; });
+  t.mock.method(globalThis, 'setTimeout', fn => fn()); // Revoke URLs after capture, without a 30 s timer.
+  await import('../web/revision.mjs?case=' + encodeURIComponent(t.name));
+  await new Promise(resolve => setImmediate(resolve));
+  $('action').value = '通知取件';
+  $('quorum').value = '2';
+  await $('start').onsubmit({preventDefault() {}});
+  $('revision').value = sentence;
+  $('revision').oninput();
+  await $('revise').onclick();
+  const vote = async label => {
+    const b = $('seats').children.flatMap(row => row.children).find(b => b['aria-label'] === label);
+    assert.ok(b && !b.disabled, label);
+    await b.onclick();
+  };
+  await vote('甲同意');
+  await vote('乙同意');
+  assert.equal($('execute').disabled, false);
+
+  function select(text = replacement) {
+    const gate = Promise.withResolvers();
+    const file = new File([text], 'material.json');
+    const read = file.text.bind(file);
+    file.text = () => gate.promise.then(read);
+    $('replacement').files = [file];
+    const done = $('replacement').onchange();
+    return {finish() { gate.resolve(); return done; }, fail() { gate.reject(new Error('读取失败')); return done; }};
+  }
+  async function saved() {
+    await $('save').onclick();
+    return receive(await downloads.at(-1).text()).history.at(-1);
+  }
+  return {$, vote, select, saved, downloads};
+}
+
+// At b208cd78fa the second order downloaded v2 (甲乙), then rejected the
+// replacement with “页面已变动，请重新打开文件。” The first reached v3 with no votes.
+for (const readFirst of [true, false]) {
+  test(readFirst ? '先读完新材料，再尝试生成' : '选好同一文件，尝试生成后才读完', async t => {
+    const {$, select, saved, downloads} = await desk(t);
+    const pending = select();
+    if (readFirst) await pending.finish();
+    if (!$('execute').disabled) await $('execute').onclick();
+    if (!readFirst) await pending.finish();
+    const error = $('error').hidden ? null : $('error').textContent;
+    const count = downloads.length;
+    const {consent, list} = review(await saved());
+    assert.deepEqual({count, error, version: consent.version, actors: list?.actors ?? null, active: consent.active},
+      {count: 0, error: null, version: 3, actors: null, active: []});
+  });
+}
+
+test('读取中直接调生成入口也不能执行，仍可撤回，换稿后须重新足票', async t => {
+  const {$, select, vote, downloads, saved} = await desk(t);
+  const pending = select();
+  assert.equal($('execute').disabled, true);
+  await $('execute').onclick();
+  assert.equal(downloads.length, 0);
+  assert.match($('error').textContent, /正在读取/);
+  await vote('乙撤回');
+  await pending.finish();
+  const round = await saved();
+  assert.deepEqual(round.events.slice(-2), [
+    {type: 'withdraw', actor: '乙', version: 2, seq: 2}, {type: 'reconsider', version: 3},
+  ]);
+  assert.deepEqual(review(round).consent.active, []);
+  await vote('甲同意');
+  assert.equal($('execute').disabled, true);
+  await vote('丙同意');
+  assert.equal($('execute').disabled, false);
+  await $('execute').onclick();
+  const {list} = JSON.parse(await downloads.at(-1).text());
+  assert.equal(list.version, 3);
+  assert.deepEqual(list.actors, ['甲', '丙']);
+  assert.deepEqual(list.checkRows, ['pickup', 'down']);
+});
+
+test('读失败按最新票数恢复，文件内容不合法也不锁住原稿', async t => {
+  const {$, select, vote, saved} = await desk(t);
+  const pending = select();
+  await vote('乙撤回');
+  await pending.fail();
+  assert.equal($('error').textContent, '读取失败');
+  assert.equal($('execute').disabled, true);
+  assert.deepEqual(review(await saved()).consent.active, ['甲']);
+  await vote('乙重新同意');
+  await select('{}').finish();
+  assert.equal($('error').hidden, false);
+  assert.equal($('execute').disabled, false);
+  assert.equal(review(await saved()).consent.version, 2);
+});
+
+test('只认最后选的文件，旧读取不能提前解锁、覆盖新稿或报迟到的错', async t => {
+  const {$, select, vote, saved} = await desk(t);
+  const first = select(), slow = select(), failed = select(), last = select();
+  await first.finish();
+  assert.equal($('execute').disabled, true);
+  await last.finish();
+  await vote('甲同意');
+  await vote('乙同意');
+  await slow.finish();
+  await failed.fail();
+  assert.equal($('error').hidden, true);
+  assert.equal($('execute').disabled, false);
+  const {consent} = review(await saved());
+  assert.equal(consent.version, 3);
+  assert.deepEqual(consent.active, ['甲', '乙']);
+});
+
+test('手动保存另一稿后，迟到的文件不覆盖新稿', async t => {
+  const {$, select, saved} = await desk(t);
+  const slow = select();
+  const manual = '只要「码有效」且「已到站」，就「现在能取件」。';
+  $('revision').value = manual;
+  $('revision').oninput();
+  await $('revise').onclick();
+  await slow.finish();
+  const {consent, current} = review(await saved());
+  assert.equal(consent.version, 3);
+  assert.equal(current.record.sentence, manual);
+  assert.equal(current.report.kind, 'refuted');
+});
