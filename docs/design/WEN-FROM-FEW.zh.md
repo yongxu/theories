@@ -263,12 +263,16 @@ python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.
 
 ### 第二段　让「取得到」与「交得出」沿同一条路分开
 
+**复算入口。** [原表全知，公告来晚](WEN-MATHEMATICAL-NATURE.zh.md#deadline) · [换撤销时机，读出每种消息该交的票号](../../wen/examples/induction/README.zh.md#handoff)。下面保留原问。
+
 从同一份原生构造导出可行判断、成功路径和有条件的余律。接上[六种票号排列](../../wen/examples/induction/ALLOCATION.zh.md)。先只让接手人回答能否分妥，再让他报告票号，最后允许公开撤销一项资格。可行时交分法，信息不足时交两边不能共用的情形，必要时保留整组冲突。另把「A 先来」的决定时机移到后一个请求之前。能穷尽寻找一条路径和能在当时选对第一次行动，答复应分开。
 
 若所有失败都只写「未」，便没有说出哪里值得添一问。若可行动作本来就没有，给再多消息也不能修复。复用[诊断](../../formal/Dao/Core/Kernel/ResponseDiagnosis.lean)的区别。这里若走通，就可以省掉独立写三套「分票、交接、纠错」规则的计划。
 
 <a id="reuse-audit"></a>
 ### 第三段　让旧字指出它自己最容易错在哪里
+
+**复算入口。** [旧答怎样生出反问，哪些错误仍会漏过](WEN-MATHEMATICAL-NATURE.zh.md#challenge)。下面保留原问。
 
 沿着[第八问](WEN-INDUCTION.zh.md#repair)重来。先不开放 `distinct=True`，也不告诉提问者哪一张表叫票。追踪旧推导里哪几列曾获准合用、换序或省去。对确实使用过的更换规则，从已经成功的实例产生按旧说也应成功的变体。第六次成功的 `AB / AC / BC`，若准许几列共用一个替代，就能全落到一张 ABC 上。**找出这次值得怀疑的合用，不必先会讲「一人一票」。**
 

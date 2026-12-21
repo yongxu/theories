@@ -64,3 +64,47 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only take-sharing
 [复算器](take_replay.py)只收至多三张票、一至三步请求。Python 枚举票号元组，等[原生定义](take.wenz)对整串、各组指定票号和可能余堆逐一核过才打印。用 `--native` 只看待核的原生稿。改一次取为借，即使当次仍能领到，余堆也会泄露这个区别。[原生证明的改写检验](test_take_native.py)与[复算及换名再用](test_take_replay.py)还会故意接错资格、缩短上界、把余堆换回原堆。
 
 一般结论见[原生「同票判」](take.wenz#L478)和[独立的 Lean 有限列表证明](../../proofs/TicketSharing.lean#L178)。前者须有覆盖存量的有限票号列，能逐项判断票号相异、存量及两人资格，并给出两人各自都取不到的共同次数上界。后者用列表位置区分同面票，可直接用列表长度覆盖所有可行次数。两者都允许先看完整请求再找分法。[原问与证明范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#take)。
+
+<a id="handoff"></a>
+## 能分妥，能提前把票交出去吗？
+
+在仓库根构建上面的 `wen_m0`。下面的[交接实验](handoff.py)和[纸笔原题](ALLOCATION.zh.md)都从 **1 号** 开始报票。`213` 指甲拿第 2 张、乙拿第 1 张、丙拿第 3 张。原生定义内部和上一节的 `take_replay.py` 仍从 0 数起。
+
+```sh
+python3 -B wen/examples/induction/handoff.py --first AB AC
+python3 -B wen/examples/induction/handoff.py --first AB AC A
+python3 -B wen/examples/induction/handoff.py --first AB A
+python3 -B wen/examples/induction/handoff.py --boards X Y Z
+python3 -B wen/examples/induction/handoff.py --boards X Y
+python3 -B wen/examples/induction/handoff.py --boards X Y --revoke A2
+python3 -B wen/examples/induction/handoff.py --commit X
+python3 -B wen/examples/induction/handoff.py --atlas --json
+```
+
+- `--first` 先给甲，接着才知道乙来还是丙来。依次试「各自能分，但消息来晚」「甲可先拿 3 号」「丙无票可取」。`--boards` 要一次交给三人。`--revoke A2` 公告甲失去 2 号资格，排除本来没有这一资格的处境，再按改过的表重算。
+- `--commit X` 三人请求和原表全知道。甲的票一交出就不再更换。之后公开撤销乙或丙原有的一项资格，按原表决定可撤的项目，允许点名已经交给甲的票。输出的 B1 行指撤去乙用第 1 张的资格。补问 B1 则问公告**之后**乙还有没有这项资格。提前用到答案的选法都标为有条件。
+- `--atlas --json` 枚举消息分组。`encode` 的每一组对应一种消息，`decode` 按公告给出与各组同序的分法，`null` 表示这项公告不可能和该消息同时出现。`before` 共用一套编码，`after.byEvent` 允许公告后重新编码。这里允许事先商量读法，发消息的人能看见原表，接手人也能听到公告。
+
+### 只交问题，或交出有条件的选法
+
+`--native` 打印原生问题，里面没有预填的判定。`--policy` 要先通过原生计算，才打印连同选法和「接手律」的稿子。`交第1票` 等函数只接收补问的布尔答案。核验时才用处境编号读票。遇到本来就没有行动的处境，不能导出成功选法。
+
+```sh
+python3 -B wen/examples/induction/handoff.py --boards X Y --revoke A2 --policy |
+  wen/target/debug/wen_m0 read-bools --wenz wen/examples/induction/take.wenz \
+    --wenz wen/examples/induction/take_handoff.wenz --wenz - \
+    --item 逐境可行 --item 可先决定 --item 交后可行
+```
+
+三项分别为真、假、真。换句话说，分别有办法，不能直接交同一份分法，先知道甲能否用 1 号再选便可。把选法里的「否」也接到 132，旧的接手律过不了核。
+
+[原生读数命令](../../crates/daoli-wen-m0/src/bin/wen_m0/read_bools.rs)接受已入核、公开透明、封闭的纯理 `然否` 定义。每个读数都要凭 `同反` 过核。任一项未定、错型或重复，整批不交答案。`source_sha256` 按顺序记各份显式输入，`root_hex` 仅指最后一个单元。读数时产生的临时证明不写回库。[调用方](handoff_native.py)展开所有候选号码，包括重复号码，按《文》给出的真假收集路径，另用 Python 元组做交叉核对。
+
+在原命令上加 `--lean` 可从每行的可选动作复查诊断。先在仓库根运行 `./formal/lakew build Dao.Core.Kernel.ResponseDiagnosis`。Lean 检查三类诊断及一个见证，原始资格到动作表的转换和消息分组的最小性由别处核对。运行 `node --no-maglev wen/tests/run_wen4_all.mjs --only take-sharing,ticket-handoff` 可重走[一般证明与改写](test_take_handoff_native.py)、[选法、冲突、时序与码表](test_handoff.py)及下节检验。
+
+<a id="challenge"></a>
+## 沿原推导找值得重问的地方
+
+运行 `python3 -B wen/examples/induction/inspect_reuse.py`。观察[旧学习器](learn.py)什么时候第一次推出某张表的答案。原来只留了推得哪些表，程序按原来从左往右的顺序重建一份逐列替换见证。旧答是可，就找这条见证实际合用了列的位置。旧答是不可，另试能合回去的复列。按列数再按位码排序，先排定问题，再让双方作答。候选数只计未问过的表，换序视为相同。
+
+[检查](test_inspect_reuse.py)包含两人始终同答却同时推翻旧推断、双向问题漏掉的分歧，以及在三列以内穷举仍分不开的对手。[从旧推断到新问的范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#challenge)。
