@@ -72,7 +72,7 @@
 <a id="same-reading"></a>
 **从保留走到使用 `[论证]`**　取向量的精确加法和固定读法 $C$。若 $R(x)=x+F(C(x))$ 且 $C(x)=C(y)$，两边加量相同，故 $R(x)-R(y)=x-y$。反过来，若每一对同读数状态都保留差向量，$R(x)-x$ 就在每个读数类上恒定，在实际读数上可把它记作 $F$。参见[差向量保持的充要条件](../../../formal/Dao/Learning/Neural/ResidualReadout.lean#L28)。仅凭这条等式无法辨认机器怎样实现了更新。
 
-在[滑尺例子](../the-nature-of-residual-connections/paper-zh.md#difference)里，让 $C$ 只问是否为正。1 和 3 同加 2 仍都为正，同减 2 则变成 −1 和 1。两种更新都保留差向量，只有后者让原读者看出了区别。再让非正数加 1、正数减 1，后两者同到 0。两次运行的末次动作分别为 +1 和 −1。只交终点，不交灯号和末次动作，下一班从 0 无法复原起点。若多交一位记录末次动作的方向，就能复原。这也解释了为什么[PT2 复核](../../../history/explorations/pt2-revisit-20261221/README.zh.md)要把隐层敏感度与警报是否使用线索分开。
+在[滑尺例子](../the-nature-of-residual-connections/paper-zh.md#difference)里，让 $C$ 只问是否为正。1 和 3 同加 2 仍都为正，同减 2 则变成 −1 和 1。两种更新都保留差向量，只有后者让原读者看出了区别。再让非正数加 1、正数减 1，后两者同到 0。两次运行的末次动作分别为 +1 和 −1。只交终点，不交灯号和末次动作，下一班从 0 无法复原起点。若多交一位记录末次动作的方向，就能复原。这也解释了为什么[PT2 复核](../../../empirical/synthetic/pt2-revisit/README.zh.md)要把隐层敏感度与警报是否使用线索分开。
 
 ### 4.2 注意力与上下文学习（ICL）
 
@@ -114,7 +114,7 @@
 
 ## 6. 实验中的支持、败绩与未决处 `[已测 / Empirical]`
 
-[PT2 原训练](../../../empirical/TESTS.md#trial-pt2)在合成环境里同时扰动储备和耗流，测末隐层对这种扰动的敏感度。十二层普通前馈组的 60 个网络中，[据汇总推算](../../../history/explorations/pt2-revisit-20261221/README.zh.md#bound)至少 15 个未达到 0.4，仍在各自冲击回合存活。无警报监督组全部达标，却有 57 个崩溃。W1、W3 通过，W2 未过。另一次[事后重放](../../../history/explorations/pt2-revisit-20261221/README.zh.md#control)用手写权重改动输出不读的隐坐标，探针读数跨过门槛，警报决定不变。这次重放没有重新训练。
+[PT2 原训练](../../../empirical/TESTS.md#trial-pt2)在合成环境里同时扰动储备和耗流，测末隐层对这种扰动的敏感度。十二层普通前馈组的 60 个网络中，[据汇总推算](../../../empirical/synthetic/pt2-revisit/README.zh.md#bound)至少 15 个未达到 0.4，仍在各自冲击回合存活。无警报监督组全部达标，却有 57 个崩溃。W1、W3 通过，W2 未过。另一次[事后重放](../../../empirical/synthetic/pt2-revisit/README.zh.md#control)用手写权重改动输出不读的隐坐标，探针读数跨过门槛，警报决定不变。这次重放没有重新训练。
 
 1. **真实权重 LLM GPU 试验矩阵（[`EX2-GPU..EX6-GPU`](../../../empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md)，`4203.74s` GPU 算力）：**
    - **`15 PASS / 3 DEFEATED`（共 18 项预注册假说）：**

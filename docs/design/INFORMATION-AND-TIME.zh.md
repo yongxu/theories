@@ -431,4 +431,4 @@ $$
 
 这些证明和重放把早期猜想、冻结探索和今天的定义接在同一问题上。第七节关于自然交接的缺口还在。真正会让我们改口的观察，是能独立看见取样与交接之间那一步，或能看见本来有机会报告、后来却再也没有出现的来源。
 
-[后续复核](REDISCOVERING-CONCEPTS.zh.md#findings)把同一问带到残差更新和记忆。若下一班能看到动作记录，原本丢失的 KL 有多少可以补回？若可以等问题来了再读，两次实际引文还需要这么做吗？[预设和落空的预测](../../history/explorations/return-to-source-20261221/README.zh.md)一并保留。
+[后续复核](REDISCOVERING-CONCEPTS.zh.md#findings)把同一问带到残差更新和记忆。若下一班能看到动作记录，原本丢失的 KL 有多少可以补回？若可以等问题来了再读，两次实际引文还需要这么做吗？[预设和落空的预测](../../empirical/linguistic/return-to-source/README.zh.md)一并保留。

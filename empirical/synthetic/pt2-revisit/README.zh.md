@@ -83,9 +83,9 @@ $$
 在保有只读标签 `archive/v1-final` 的仓库根运行 [replay.py](replay.py)，仅需 Git 与 Python 标准库。
 
 ```sh
-python3 -B -O history/explorations/pt2-revisit-20261221/replay.py
+python3 -B -O empirical/synthetic/pt2-revisit/replay.py
 git show archive/v1-final:experiments/passthrough-cancellation-lab/PROTOCOL.md
 git show archive/v1-final:experiments/passthrough-cancellation-lab/RESULTS.json
 ```
 
-[同期记录](../../pieces/alignment-and-governance/papers/beyond-prestated-frames/companion/DOSSIER-EMPIRICAL-FS3-PT2-AD1.md)列出冻结提交 `9e3ade99c8`，原结果提交为 `e5234f87b2`。脚本依自身位置定位仓库，核对标签指向的提交 `51a1415c6735e7d335ae750331a5ea5ef3d6c4eb`，再校验协议、冻结清单、结果 JSON 和清单中三份代码的 SHA-256。协议和结果文件的摘要由本次复核固定。只在临时目录载入 `learners.py`、`substrate.py`，按 `run_experiment.py` 第 115–127、227–262 行核对种子用法和判据。检验概率由已存胜负计数重算，未逐网络重建原训练和配对结果。
+[同期记录](../../../history/pieces/alignment-and-governance/papers/beyond-prestated-frames/companion/DOSSIER-EMPIRICAL-FS3-PT2-AD1.md)列出冻结提交 `9e3ade99c8`，原结果提交为 `e5234f87b2`。脚本依自身位置定位仓库，核对标签指向的提交 `51a1415c6735e7d335ae750331a5ea5ef3d6c4eb`，再校验协议、冻结清单、结果 JSON 和清单中三份代码的 SHA-256。协议和结果文件的摘要由本次复核固定。只在临时目录载入 `learners.py`、`substrate.py`，按 `run_experiment.py` 第 115–127、227–262 行核对种子用法和判据。检验概率由已存胜负计数重算，未逐网络重建原训练和配对结果。
