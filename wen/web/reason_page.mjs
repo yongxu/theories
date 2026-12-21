@@ -116,6 +116,10 @@ function render() {
     [el('span', el('strong',r.unrestricted),'种答法'),
      el('span', el('strong',r.fits.length),'种在限内'),
      el('span', el('strong',r.shortest.length),'种最短')]));
+  const link = $('trace-link');
+  link.hidden = !r.conflict || r.n > 3 || r.ignored.length > 0;
+  link.querySelector('a').href = stage === 2 ? './trace.html#studio' : './trace.html';
+  link.querySelector('small').textContent = stage === 2 ? '　先不补查总音量。' : '　请先下载新单句，再到新页打开它。';
   split(t,r);
   challenge(t,r);
   $('reveal').hidden = stage === null || stage === 4;

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>缺的那一问 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./trace.css">
+  <script type="module" src="./trace_page.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap bar">
+      <a class="brand" href="./write.html"><span>文</span>起笔</a>
+      <div class="tools">
+        <button id="form">同名表单</button><button id="studio">试播室</button>
+        <button id="open">打开单句</button><input type="file" accept=".json,application/json" id="file" hidden>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+    <div class="eyebrow">缺的那一问</div>
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+    <p id="error" role="alert"></p>
+    <section id="old"></section>
+    <p id="constraint"></p>
+    <section id="edit" hidden>
+      <h2>结果揭晓之前，发生过什么？</h2>
+      <p>按编号在每行后写事件，空格分隔，先发生的写在前面。同一事件用同一个词，重复照写。确知没有事件才写 ∅。竖线 | 或 ｜ 后的内容不参与推算和导出。</p>
+      <label for="events">每行最多 32 步，合计最多 8 种事件</label>
+      <textarea id="events" spellcheck="false" rows="6"></textarea>
+      <div class="tools"><button id="find" class="primary">从这些记录里找</button><button id="clear" class="link">只留编号</button></div>
+      <p id="invalid" role="alert"></p>
+    </section>
+    <section id="work" hidden>
+      <div id="proposal"></div>
+      <div id="options"></div>
+      <div id="action" class="tools"><button id="run" class="primary"></button><small id="hint"></small></div>
+      <div id="outcome" role="status"></div>
+      <div id="after"></div>
+      <details id="why"><summary id="count"></summary>
+        <p>试每件事是否发生过，再两两比较首次、末次的先后。比较时若有一件没发生，这一行就无从比较。要留下一项，它须在每行都能读出，且独自分开旧表中每一对同读异答。</p>
+        <div id="tests" class="scroll" tabindex="0" aria-label="各项问法和没有留下的原因"></div>
+        <p>试换任意一行的相邻两步，保持旧条件不变。每一种留下的问法都得能找到同读的旧例。只在预测不同的换法中挑一次，让答复后可能剩下的较大一边也尽量少。能否单独改变这两步，要另查。</p>
+      </details>
+      <details id="history"><summary>查看每一行的读数、经过和结果</summary>
+        <div id="facts" class="scroll" tabindex="0" aria-label="现表和事件记录"></div>
+        <button id="adapt" class="link">带入这些行，自己改一次经过</button>
+      </details>
+      <section id="handoff">
+        <h2>把这一问交给下一人</h2>
+        <div id="choice"></div>
+        <p id="meaning"></p>
+        <div id="sentence"></div>
+        <div class="tools">
+          <button id="save" class="primary">下载补列单句</button>
+          <button id="text">下载核对正文</button>
+          <button id="original">下载原单句</button>
+        </div>
+        <p>在<a href="./reason.html" target="_blank" rel="noopener">从记录认理</a>打开补列单句做新表。新条件不会自动变成当时可见的消息。文件只留补列前后两版，原件和正文请一并保存。正文末尾的事件可以和原件一起复算。</p>
+      </section>
+    </section>
+    <footer>可打开一至三列、完整的真假表单句。只用结果揭晓前的记录，时点由提供者核对。页面只在本机运行，离开前请下载需要的材料。</footer>
+  </main>
+</body>
+</html>
