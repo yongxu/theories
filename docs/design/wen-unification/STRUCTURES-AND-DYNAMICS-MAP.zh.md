@@ -28,7 +28,7 @@
 | `formal/Dao/Core/Structure/UnifiedDynamicsBus.lean` | `#[]` 零公理（Rank 0） | `dynamics-bus` | 复用既有 `Process` / `GroupStruct` / `OrderedScale` / `CarrierGroupSys`（不重复定义），建立统一动力学总线、不可逆幺半群见证、离散流守恒与非交换反例。 |
 | `formal/Dao/Core/Structure/OpenCarrierDynamics.lean` | `#[]` 零公理（Rank 0） | `open-carrier` | 形式化开放扩域动力学、漏边破旧活见证、`VocabRefinement` 充要条件（`追加`/`只填`）、`G1` 静默改名反例与扩域对称破缺见证。 |
 | `formal/Dao/Analysis/Dynamics/SymmetryFlowBridge.lean` | Mathlib 3-ax（Rank 1，`0 sorryAx`） | `rep-flow-bridge` | 不改 `Dao.Core`；构建 `LinearRep` / `Intertwiner` / `equivariantProjectionDecouplesDynamics` 与二维扰动见证、`SemiFlow` 采样桥、`rotationalNormConserved` 与 `dissipativeScalingBreaksNorm`。 |
-| `formal/Dao/Core/WenSemantics/CoreKernelMeta.lean` | `#[]` 零公理（Rank 0） | `wen-l0-metatheory` | 严格零公理的 de Bruijn 元理论（`shift` / `subst` / `weakening` / `subst_preserves_typing` / `subject_reduction` / `wall_taint_monotonic`）及朴素代换破型反例（`naiveSubstBreaksTyping`）。 |
+| `formal/Dao/Core/WenSemantics/CoreKernelMeta.lean` | `#[]` 零公理（Rank 0） | `wen-l0-metatheory` | 严格零公理的 de Bruijn 元理论（`shift` / `subst` / `weakening` / `substPreservesTyping` / `subject_reduction` / `wallTaintMonotonic`）及朴素代换破型反例（`naiveSubstBreaksTyping`）。 |
 
 ---
 

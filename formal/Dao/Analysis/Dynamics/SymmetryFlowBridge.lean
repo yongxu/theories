@@ -64,30 +64,30 @@ structure LinearRep (G : Type*) [Group G] (V : Type*) [AddCommGroup V] [Module �
 namespace LinearRep
 
 /-- Pointwise identity action law. -/
-@[simp] theorem act_one (ρ : LinearRep G V) (v : V) : ρ.act 1 v = v := by
+@[simp] theorem actOne (ρ : LinearRep G V) (v : V) : ρ.act 1 v = v := by
   simpa using congrArg (fun f : V →ₗ[ℝ] V => f v) ρ.map_one
 
 /-- Pointwise composition law. -/
-@[simp] theorem act_mul (ρ : LinearRep G V) (g h : G) (v : V) :
+@[simp] theorem actMul (ρ : LinearRep G V) (g h : G) (v : V) :
     ρ.act (g * h) v = ρ.act g (ρ.act h v) := by
   simpa [LinearMap.comp_apply] using congrArg (fun f : V →ₗ[ℝ] V => f v) (ρ.map_mul g h)
 
 /-- Left inverse action law `ρ(g⁻¹) (ρ(g) v) = v`. -/
-@[simp] theorem act_inv_self (ρ : LinearRep G V) (g : G) (v : V) :
+@[simp] theorem actInvSelf (ρ : LinearRep G V) (g : G) (v : V) :
     ρ.act g⁻¹ (ρ.act g v) = v := by
-  rw [← ρ.act_mul, inv_mul_cancel, ρ.act_one]
+  rw [← ρ.actMul, inv_mul_cancel, ρ.actOne]
 
 /-- Right inverse action law `ρ(g) (ρ(g⁻¹) v) = v`. -/
-@[simp] theorem act_self_inv (ρ : LinearRep G V) (g : G) (v : V) :
+@[simp] theorem actSelfInv (ρ : LinearRep G V) (g : G) (v : V) :
     ρ.act g (ρ.act g⁻¹ v) = v := by
-  rw [← ρ.act_mul, mul_inv_cancel, ρ.act_one]
+  rw [← ρ.actMul, mul_inv_cancel, ρ.actOne]
 
 /-- Every element of a group representation acts by a linear automorphism. -/
 def toLinearEquiv (ρ : LinearRep G V) (g : G) : V ≃ₗ[ℝ] V where
   toLinearMap := ρ.act g
   invFun := ρ.act g⁻¹
-  left_inv := ρ.act_inv_self g
-  right_inv := ρ.act_self_inv g
+  left_inv := ρ.actInvSelf g
+  right_inv := ρ.actSelfInv g
 
 /-- The fixed-point (`G`-invariant) submodule `{v ∈ V | ∀ g, ρ(g) v = v}`. -/
 def fixedSubspace (ρ : LinearRep G V) : Submodule ℝ V where
@@ -102,7 +102,7 @@ def fixedSubspace (ρ : LinearRep G V) : Submodule ℝ V where
     intro c v hv g
     rw [map_smul, hv g]
 
-theorem mem_fixedSubspace_iff (ρ : LinearRep G V) (v : V) :
+theorem memFixedSubspaceIff (ρ : LinearRep G V) (v : V) :
     v ∈ ρ.fixedSubspace ↔ ∀ g : G, ρ.act g v = v := Iff.rfl
 
 end LinearRep
@@ -240,7 +240,7 @@ theorem finiteAvgProjection_fixed [Fintype G] (ρ : LinearRep G V) (h : G) (v : 
   calc
     ∑ g : G, ρ.act h (ρ.act g v) = ∑ g : G, ρ.act (h * g) v := by
       refine Finset.sum_congr rfl fun g _ => ?_
-      rw [← ρ.act_mul]
+      rw [← ρ.actMul]
     _ = ∑ g : G, ρ.act g v := by
       exact Equiv.sum_comp (Equiv.mulLeft h) (fun g => ρ.act g v)
 
@@ -265,7 +265,7 @@ theorem finiteAvgProjection_comp_self [Fintype G] (ρ : LinearRep G V) :
   exact finiteAvgProjection_eq_self_of_fixed ρ (fun g => finiteAvgProjection_fixed ρ g v)
 
 /-- The image of the Reynolds averaging projection is exactly `ρ.fixedSubspace`. -/
-theorem range_finiteAvgProjection [Fintype G] (ρ : LinearRep G V) :
+theorem rangeFiniteAvgProjection [Fintype G] (ρ : LinearRep G V) :
     LinearMap.range (finiteAvgProjection ρ) = ρ.fixedSubspace := by
   ext v
   constructor
@@ -297,7 +297,7 @@ theorem finiteRepIntertwinerDecouples [Fintype G] (ρ : LinearRep G V) (T : V �
     (finiteAvgProjection ρ) T (finiteAvgProjection_comp_self ρ) (finiteAvgProjection_comm ρ T hT)
   refine ⟨h.1, ?_, h.2.2.1⟩
   intro n v hv
-  rw [← range_finiteAvgProjection ρ] at hv ⊢
+  rw [← rangeFiniteAvgProjection ρ] at hv ⊢
   exact h.2.1 n hv
 
 end LinearRepresentations
@@ -448,7 +448,7 @@ def GroupFlow.toSemiFlow {S : Type*} (Φ : GroupFlow S) : SemiFlow S where
   map_add _ _ x := Φ.map_add_all _ _ x
 
 /-- Inverse flow law for a `GroupFlow`. -/
-theorem GroupFlow.act_neg_self {S : Type*} (Φ : GroupFlow S) (t : ℝ) (x : S) :
+theorem GroupFlow.actNegSelf {S : Type*} (Φ : GroupFlow S) (t : ℝ) (x : S) :
     Φ.act (-t) (Φ.act t x) = x := by
   rw [← Φ.map_add_all, neg_add_cancel, Φ.map_zero]
 

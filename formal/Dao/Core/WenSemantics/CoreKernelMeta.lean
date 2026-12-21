@@ -17,14 +17,14 @@ matching `docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md`:
    `WEN = 4`, `YUN = 8`). Proves `wallJoin` is idempotent, commutative, associative, with `li`
    as unit, and never clears any non-`LI` bit.
 3. **Exact de Bruijn Operations (`shift`, `substAt`):**
-   Proves `shift_zero`, `shift_add`, `shift_shift` (commutation), `wallOf_shift`, and
+   Proves `shiftZero`, `shiftAdd`, `shiftShift` (commutation), `wallOf_shift`, and
    `wallOf_substAt_le`.
 4. **Operational Semantics & Typing (`Step`, `Steps`, `Lookup`, `HasType`):**
    Full single-step β/ζ reduction plus all congruence rules. Proves:
    - `weakening_insert` / `weakening`
-   - `subst_preserves_typing` / `subst_preserves_typing_top`
+   - `substPreservesTyping` / `substPreservesTypingTop`
    - **`subject_reduction`** (and `subject_reduction_multi`)
-   - **`wall_taint_monotonic`** (and `wall_taint_monotonic_multi`, `wall_li_preserved`)
+   - **`wallTaintMonotonic`** (and `wallTaintMonotonicMulti`, `wallLiPreserved`)
 5. **Negative Witness (`naiveSubstBreaksTyping`):**
    Explicit counterexample showing naive non-shifting substitution under a binder breaks typing,
    whereas capture-avoiding `substAt` preserves the type of the exact same β-redex.
@@ -66,13 +66,13 @@ def L0Ty.codOf : L0Ty → L0Ty → L0Ty
   | .arr _ c, _ => c
   | .base _, dflt => dflt
 
-theorem arr_dom_inj {A₁ A₂ B₁ B₂ : L0Ty} (h : L0Ty.arr A₁ B₁ = L0Ty.arr A₂ B₂) : A₁ = A₂ :=
+theorem arrDomInj {A₁ A₂ B₁ B₂ : L0Ty} (h : L0Ty.arr A₁ B₁ = L0Ty.arr A₂ B₂) : A₁ = A₂ :=
   congrArg (fun t => L0Ty.domOf t A₁) h
 
-theorem arr_cod_inj {A₁ A₂ B₁ B₂ : L0Ty} (h : L0Ty.arr A₁ B₁ = L0Ty.arr A₂ B₂) : B₁ = B₂ :=
+theorem arrCodInj {A₁ A₂ B₁ B₂ : L0Ty} (h : L0Ty.arr A₁ B₁ = L0Ty.arr A₂ B₂) : B₁ = B₂ :=
   congrArg (fun t => L0Ty.codOf t B₁) h
 
-theorem base0_ne_base1 : L0Ty.base 0 ≠ L0Ty.base 1 :=
+theorem base0NeBase1 : L0Ty.base 0 ≠ L0Ty.base 1 :=
   fun h =>
     have hb : true = false := congrArg L0Ty.isBase0 h
     Bool.noConfusion hb
@@ -379,18 +379,18 @@ def substAt (j : Nat) (s : L0Tm) : L0Tm → L0Tm
   | .letBind ty val body => .letBind ty (substAt j s val) (substAt (j + 1) (shift 1 0 s) body)
 
 /-- Shifting by `0` leaves every term unchanged. -/
-theorem shift_zero : ∀ (c : Nat) (t : L0Tm), shift 0 c t = t
+theorem shiftZero : ∀ (c : Nat) (t : L0Tm), shift 0 c t = t
   | c, .var k => by
     show (match natBle c k with | true => L0Tm.var (k + 0) | false => L0Tm.var k) = L0Tm.var k
     cases natBle c k <;> rfl
   | _, .const _ _ => rfl
-  | c, .lam dom body => congrArg (L0Tm.lam dom) (shift_zero (c + 1) body)
-  | c, .app fn arg => congr2 L0Tm.app (shift_zero c fn) (shift_zero c arg)
+  | c, .lam dom body => congrArg (L0Tm.lam dom) (shiftZero (c + 1) body)
+  | c, .app fn arg => congr2 L0Tm.app (shiftZero c fn) (shiftZero c arg)
   | c, .letBind ty val body =>
-    congr2 (L0Tm.letBind ty) (shift_zero c val) (shift_zero (c + 1) body)
+    congr2 (L0Tm.letBind ty) (shiftZero c val) (shiftZero (c + 1) body)
 
 /-- Consecutive shifts at the same cutoff compose additively. -/
-theorem shift_add : ∀ (d₁ d₂ c : Nat) (t : L0Tm),
+theorem shiftAdd : ∀ (d₁ d₂ c : Nat) (t : L0Tm),
     shift d₂ c (shift d₁ c t) = shift (d₁ + d₂) c t
   | d₁, d₂, c, .var k => by
     cases h : natBle c k
@@ -416,13 +416,13 @@ theorem shift_add : ∀ (d₁ d₂ c : Nat) (t : L0Tm),
       rw [hble']
       exact congrArg L0Tm.var (Nat.add_assoc k d₁ d₂)
   | _, _, _, .const _ _ => rfl
-  | d₁, d₂, c, .lam dom body => congrArg (L0Tm.lam dom) (shift_add d₁ d₂ (c + 1) body)
-  | d₁, d₂, c, .app fn arg => congr2 L0Tm.app (shift_add d₁ d₂ c fn) (shift_add d₁ d₂ c arg)
+  | d₁, d₂, c, .lam dom body => congrArg (L0Tm.lam dom) (shiftAdd d₁ d₂ (c + 1) body)
+  | d₁, d₂, c, .app fn arg => congr2 L0Tm.app (shiftAdd d₁ d₂ c fn) (shiftAdd d₁ d₂ c arg)
   | d₁, d₂, c, .letBind ty val body =>
-    congr2 (L0Tm.letBind ty) (shift_add d₁ d₂ c val) (shift_add d₁ d₂ (c + 1) body)
+    congr2 (L0Tm.letBind ty) (shiftAdd d₁ d₂ c val) (shiftAdd d₁ d₂ (c + 1) body)
 
 /-- Commutation of de Bruijn shifts when `c₁ ≤ c₂`. -/
-theorem shift_shift : ∀ (d₁ d₂ c₁ c₂ : Nat), c₁ ≤ c₂ → ∀ (t : L0Tm),
+theorem shiftShift : ∀ (d₁ d₂ c₁ c₂ : Nat), c₁ ≤ c₂ → ∀ (t : L0Tm),
     shift d₂ (c₂ + d₁) (shift d₁ c₁ t) = shift d₁ c₁ (shift d₂ c₂ t)
   | d₁, d₂, c₁, c₂, hle, .var k => by
     cases h1 : natBle c₁ k
@@ -478,18 +478,18 @@ theorem shift_shift : ∀ (d₁ d₂ c₁ c₂ : Nat), c₁ ≤ c₂ → ∀ (t 
   | _, _, _, _, _, .const _ _ => rfl
   | d₁, d₂, c₁, c₂, hle, .lam dom body => by
     have hsucc : c₂ + 1 + d₁ = (c₂ + d₁) + 1 := Nat.succ_add c₂ d₁
-    have ih := shift_shift d₁ d₂ (c₁ + 1) (c₂ + 1) (Nat.succ_le_succ hle) body
+    have ih := shiftShift d₁ d₂ (c₁ + 1) (c₂ + 1) (Nat.succ_le_succ hle) body
     rw [hsucc] at ih
     exact congrArg (L0Tm.lam dom) ih
   | d₁, d₂, c₁, c₂, hle, .app fn arg =>
-    congr2 L0Tm.app (shift_shift d₁ d₂ c₁ c₂ hle fn) (shift_shift d₁ d₂ c₁ c₂ hle arg)
+    congr2 L0Tm.app (shiftShift d₁ d₂ c₁ c₂ hle fn) (shiftShift d₁ d₂ c₁ c₂ hle arg)
   | d₁, d₂, c₁, c₂, hle, .letBind ty val body => by
     have hsucc : c₂ + 1 + d₁ = (c₂ + d₁) + 1 := Nat.succ_add c₂ d₁
-    have ih := shift_shift d₁ d₂ (c₁ + 1) (c₂ + 1) (Nat.succ_le_succ hle) body
+    have ih := shiftShift d₁ d₂ (c₁ + 1) (c₂ + 1) (Nat.succ_le_succ hle) body
     rw [hsucc] at ih
-    exact congr2 (L0Tm.letBind ty) (shift_shift d₁ d₂ c₁ c₂ hle val) ih
+    exact congr2 (L0Tm.letBind ty) (shiftShift d₁ d₂ c₁ c₂ hle val) ih
 
-theorem shift_const (d c id : Nat) (ty : L0Ty) :
+theorem shiftConst (d c id : Nat) (ty : L0Ty) :
     shift d c (.const id ty) = .const id ty := rfl
 
 theorem substAt_const (j : Nat) (s : L0Tm) (id : Nat) (ty : L0Ty) :
@@ -584,7 +584,7 @@ inductive Steps : L0Tm → L0Tm → Prop where
   | step {t₁ t₂ t₃ : L0Tm} : Step t₁ t₂ → Steps t₂ t₃ → Steps t₁ t₃
 
 /-- **Wall taint monotonicity:** no single β/ζ/congruence step can ever introduce a new taint bit. -/
-theorem wall_taint_monotonic (cw : Nat → WallMask) {t t' : L0Tm} (hs : Step t t') :
+theorem wallTaintMonotonic (cw : Nat → WallMask) {t t' : L0Tm} (hs : Step t t') :
     wallLe (wallOf cw t') (wallOf cw t) := by
   induction hs with
   | beta _ body arg =>
@@ -604,19 +604,19 @@ theorem wall_taint_monotonic (cw : Nat → WallMask) {t t' : L0Tm} (hs : Step t 
   | letBody _ ih =>
     exact wallJoin_mono (wallLe_refl _) ih
 
-theorem wall_taint_monotonic_multi (cw : Nat → WallMask) {t t' : L0Tm} (hs : Steps t t') :
+theorem wallTaintMonotonicMulti (cw : Nat → WallMask) {t t' : L0Tm} (hs : Steps t t') :
     wallLe (wallOf cw t') (wallOf cw t) := by
   induction hs with
   | refl _ => exact wallLe_refl _
-  | step hstep _ ih => exact wallLe_trans ih (wall_taint_monotonic cw hstep)
+  | step hstep _ ih => exact wallLe_trans ih (wallTaintMonotonic cw hstep)
 
 /-- Pure `LI` (`wall_bits == 0`) terms stay strictly `LI` across all reduction steps. -/
-theorem wall_li_preserved (cw : Nat → WallMask) {t t' : L0Tm}
+theorem wallLiPreserved (cw : Nat → WallMask) {t t' : L0Tm}
     (hs : Step t t') (hli : wallOf cw t = WallMask.li) :
     wallOf cw t' = WallMask.li := by
   have hle : wallLe (wallOf cw t') WallMask.li := by
     rw [← hli]
-    exact wall_taint_monotonic cw hs
+    exact wallTaintMonotonic cw hs
   exact wallLe_antisymm hle (wallLe_li _)
 
 /-! ## 5. Context Lookup, Typing, Weakening, Substitution & Subject Reduction -/
@@ -652,7 +652,7 @@ private theorem shiftIdx_succ (c k : Nat) :
     (match natBle c k with | true => k + 1 | false => k) + 1
   cases natBle c k <;> rfl
 
-private theorem shift_var_eq (c k : Nat) :
+private theorem shiftVarEq (c k : Nat) :
     shift 1 c (.var k) = .var (shiftIdx c k) := by
   unfold shift shiftIdx
   cases natBle c k <;> rfl
@@ -692,7 +692,7 @@ private theorem lookup_shift_insert
     (Γ₁ Γ₂ : List L0Ty) (A T : L0Ty) (k : Nat) (h : Lookup (Γ₁ ++ Γ₂) k T) :
     HasType (Γ₁ ++ A :: Γ₂) (shift 1 Γ₁.length (.var k)) T :=
   Eq.subst (motive := fun tm => HasType (Γ₁ ++ A :: Γ₂) tm T)
-    (shift_var_eq Γ₁.length k).symm
+    (shiftVarEq Γ₁.length k).symm
     (HasType.var (lookup_shift_idx Γ₁ Γ₂ A T k h))
 
 /-- **Weakening (general insertion):** inserting `A` after prefix `Γ₁` preserves typing
@@ -766,7 +766,7 @@ private theorem lookup_subst_clean :
 
 /-- **Substitution Lemma (general position):** substituting `s : A` for variable `Γ₁.length`
     in `t : T` typed under `Γ₁ ++ A :: Γ₂` yields a term of type `T` under `Γ₁ ++ Γ₂`. -/
-theorem subst_preserves_typing :
+theorem substPreservesTyping :
     ∀ (Γ₁ Γ₂ : List L0Ty) {A T : L0Ty} {s t : L0Tm},
       HasType (Γ₁ ++ A :: Γ₂) t T →
       HasType (Γ₁ ++ Γ₂) s A →
@@ -775,19 +775,19 @@ theorem subst_preserves_typing :
     lookup_subst_clean Γ₁ Γ₂ _ hk hs
   | _, _, _, _, _, _, .const, _ => HasType.const
   | Γ₁, Γ₂, _, _, _, _, .lam (A := dom) (body := body) hbody, hs =>
-    HasType.lam (subst_preserves_typing (dom :: Γ₁) Γ₂ hbody (weakening (Γ₁ ++ Γ₂) dom hs))
+    HasType.lam (substPreservesTyping (dom :: Γ₁) Γ₂ hbody (weakening (Γ₁ ++ Γ₂) dom hs))
   | Γ₁, Γ₂, _, _, _, _, .app hfn harg, hs =>
-    HasType.app (subst_preserves_typing Γ₁ Γ₂ hfn hs) (subst_preserves_typing Γ₁ Γ₂ harg hs)
+    HasType.app (substPreservesTyping Γ₁ Γ₂ hfn hs) (substPreservesTyping Γ₁ Γ₂ harg hs)
   | Γ₁, Γ₂, _, _, _, _, .letBind (A := ty) hval hbody, hs =>
     HasType.letBind
-      (subst_preserves_typing Γ₁ Γ₂ hval hs)
-      (subst_preserves_typing (ty :: Γ₁) Γ₂ hbody (weakening (Γ₁ ++ Γ₂) ty hs))
+      (substPreservesTyping Γ₁ Γ₂ hval hs)
+      (substPreservesTyping (ty :: Γ₁) Γ₂ hbody (weakening (Γ₁ ++ Γ₂) ty hs))
 
 /-- Top-level substitution lemma matching β and ζ reduction (`Γ₁ = []`). -/
-theorem subst_preserves_typing_top {Γ : List L0Ty} {A B : L0Ty} {s body : L0Tm}
+theorem substPreservesTypingTop {Γ : List L0Ty} {A B : L0Ty} {s body : L0Tm}
     (hbody : HasType (A :: Γ) body B) (hs : HasType Γ s A) :
     HasType Γ (substAt 0 s body) B :=
-  subst_preserves_typing [] Γ hbody hs
+  substPreservesTyping [] Γ hbody hs
 
 private theorem hasType_lam_inv {Γ : List L0Ty} {A C B : L0Ty} {body : L0Tm}
     (h : HasType Γ (.lam A body) (.arr C B)) :
@@ -805,11 +805,11 @@ theorem subject_reduction {Γ : List L0Ty} {t t' : L0Tm} {A : L0Ty}
     | app hfn harg =>
       have ⟨hEq, hbody⟩ := hasType_lam_inv hfn
       rw [hEq] at harg
-      exact subst_preserves_typing_top hbody harg
+      exact substPreservesTypingTop hbody harg
   | zeta _ val body =>
     cases ht with
     | letBind hval hbody =>
-      exact subst_preserves_typing_top hbody hval
+      exact substPreservesTypingTop hbody hval
   | appFun _ ih =>
     cases ht with
     | app hfn harg =>
