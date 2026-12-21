@@ -41,3 +41,15 @@ export function comparison(a,b){
   if(a.root!==b.root) return '公开内容相同，证明或内部内容有别。';
   return a.zh===b.zh ? '两篇生成的原生正文逐字相同，含证明。' : '核对后的陈述与证明相同，原生写法有别。';
 }
+
+// Keep the source of the language extensions. A receipt by itself does not
+// tell the next reader which words the author chose to bind to the rules.
+export function continueBook(page,chapter,check){
+  if(!page?.source) throw new Error('请先核对上篇或接入换手稿，再接续篇。');
+  if(!chapter.trimStart().startsWith('续篇曰')) throw new Error('新篇请以「续篇曰某。」起笔。');
+  const next=check(page.source.trimEnd()+'\n\n'+chapter);
+  if(!next.zh.startsWith(page.zh)||!next.face.startsWith(page.face+'\n')||!next.root.startsWith(page.root+'\n')){
+    throw new Error('重读后前篇的声明或证明有变，未接入。');
+  }
+  return next;
+}

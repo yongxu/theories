@@ -27,6 +27,8 @@
 
 **同一条理，怎样用文言、数学和英文写？** 在[一义数书](http://127.0.0.1:8787/art.html)对读两稿，倒转 ∘ 的约定，看哪两问会改判。此页需[构建本地读写核](../crates/daoli-wen-skin/ART.zh.md#本机复算)。
 
+**能不能自己造一句话、一种推法？** 在[自立句法](http://127.0.0.1:8787/art.html?example=rules)读「乙能消甲」，接写下一篇，再把前提拿掉。看原证在哪一步停住，能否找到反例。见[句式、推式及跨篇核验](../crates/daoli-wen-skin/ART.zh.md#rules)。
+
 **复之又复，所得之法还能再用吗？** 从[原文四句](http://127.0.0.1:8787/art.html?example=make)另起续稿。点「两读」交换复与参的定义，或到「留空」把 □ 挪到另一边。见[写法与两篇核验](../crates/daoli-wen-skin/ART.zh.md#make)。
 
 **易其次，得几何？** 在[增与倍](http://127.0.0.1:8787/art.html?example=order)把起数从三改成一。两稿原来每一步都一样，这次哪一步先分开？[「其」的所指和「凡数」的证明](../crates/daoli-wen-skin/ART.zh.md#order)与上页共用同一读写核。

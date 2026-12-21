@@ -12,7 +12,7 @@
 <body>
 <header><nav class="wrap bar">
   <a class="brand" href="./across.html"><span>文</span>同字异用</a>
-  <div class="tools"><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
+  <div class="tools"><a id="rules" href="./art.html?example=rules" target="_blank" rel="noopener">读消迹</a><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
 </nav></header>
 <main class="wrap">
   <noscript>需要 JavaScript 和 WebAssembly 在本机核对正文。</noscript>
@@ -30,7 +30,7 @@
       <section id="resume" hidden>
         <h2>下一笔</h2>
         <p id="suggestion"></p>
-        <button id="extend"></button>
+        <div class="tools"><button id="extend"></button><button id="challenge" hidden>去掉前提</button></div>
       </section>
       <section id="compare-orders" hidden>
         <div class="bar"><h2>换个起数试两稿</h2>
@@ -49,6 +49,9 @@
         <button id="add">把这四句添在篇末</button>
         <p>「甲、乙之继」也可写成「继(甲,乙)」。连用中缀时请加括号。后缀记号先读，起首的「先…而后…」最后合。英文中缀与字母名之间留空格。</p>
         <p>要立律，用「律曰某。」起句，接「凡…，若…，则…。」。前提适用于每个起点。接着写「证曰，甲，得…，得乙。」或用等号连接各步。每步至多换一处。若展开就相同，可写「证曰，展之。」</p>
+        <p>「句曰」为一句话约定含义。例如 句曰「〔乙〕能消〔甲〕」，即「先甲而后乙 = 乙」。〔甲〕、〔乙〕、〔丙〕标出一至三处空位，可调换次序。下文可以问「问曰，凡 f 为法，恒能消 f 乎？」。若有两种读法，请用圆括号标明实参。</p>
+        <p>「推曰」把一条已证的律，或几步相连的推导，教给后来人。例如 推曰「倍〔甲〕而以〔乙〕消之」，据两消(甲,乙)。再用时写 证曰，依「倍 f 而以 g 消之」。还要往下推，可接 ，再依「倍复(f)而以 g 消之」。每一步需要的前提必须与上一步的结论对上。</p>
+        <p>写「续篇曰新篇。」接写下一篇。也可先接入换手稿，再用「接一篇」选以「续篇曰」开头的 .txt。句法、推式和律随原文带来。核会从头重读，逐篇比对。</p>
         <p>「凡法，施之二次，谓之复。」立一造法。若参指连施三次，「参之又复」先得参(f)，再取复(参(f))。「以复施于造法参」则把参本身用两次，写作复[法](参, f)，即参(参(f))。两句都接「，谓之某。」命名。</p>
         <p>「继(□, g)」把当前法填在前面，g 留在后面。复[法](继(□, g), f) 从 f 出发。每轮都把上一轮所得填入 □。同一括号里的几个 □ 指同一个法。</p>
         <p>「今有增法，重之，得何法？」约定增为加一。紧接「名之曰进四。」再写「今有进四法，复之，得何法？」。数法可以交给造法，也可施于数，如「今有三，进四，得七。」。「施之」指刚所得或命名的数法。</p>

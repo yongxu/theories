@@ -111,6 +111,49 @@ cat web/art_make.txt web/art_continue.txt | target/debug/examples/wen_art > "$fi
 target/debug/wen_m0 explain --wenz "$first" --wenz examples/in-use/again.wenz --item 灯复其初 --split 0 --render zh --json
 ```
 
+<a id="rules"></a>
+## 作者怎样立一句话，传一种推法？
+
+[动笔](http://127.0.0.1:8787/art.html?example=rules) · [消迹](../../web/art_rules.txt) · [中英合书](../../web/art_infer.txt) · [再推](../../web/art_book.txt) · [辨消](../../web/art_dispute.txt) · [易位](../../web/art_commute.txt)
+
+先拨开关，再熄灯，与只熄灯同功。反过来，熄灯再拨开关，结果却可能与只拨开关不同。我们想给这里有方向的关系取个名字。
+
+> 句曰「〔乙〕能消〔甲〕」，即「先甲而后乙 = 乙」。
+
+〔甲〕、〔乙〕是可以填入法的位置。这里特意把乙写在甲之前。「乙能消甲」说的是每个 x 都有乙(甲(x)) = 乙(x)。甲做过什么、花了多少力气、旁人还看不看得出来，均未谈及。立句只约定怎样读。要断言这层关系，还须有根据。
+
+> 凡法，施之二次，谓之复。
+>
+> 律曰两消。凡甲、乙皆为法，若乙能消甲，则乙能消复(甲)。
+>
+> 证曰，依次行甲、甲、乙，得先甲而后乙，得乙。
+>
+> 推曰「倍〔甲〕而以〔乙〕消之」，据两消(甲,乙)。
+
+前提第一次用在甲(x)，第二次用在 x。若只知道眼下这一个 x，第一步就未必有根据。「推曰」把刚证得的律教给下一人。下一篇可把它连用两次，自己造出一步推四次的写法。
+
+> 续篇曰再推。
+>
+> 推曰「四行〔甲〕而以〔乙〕消之」，依「倍甲而以乙消之」，再依「倍复(甲)而以乙消之」。
+
+作者没有另填新规则的前提和结论。第一步要乙能消甲，得乙能消复(甲)。第二步正好需要这条新结论，得乙能消复(复(甲))。系统把首尾写成新律，核一遍中间的接续。此后可以用这一步，再推一次倍增，得到八消。
+
+> 律曰八消。凡 f、g 皆为法，若 g 能消 f，则 g 能消复(复(复(f)))。
+>
+> 证曰，依「四行 f 而以 g 消之」，再依「倍复(复(f))而以 g 消之」。
+
+**推不出来，还是原话就错了？** 删去「若 g 能消 f，则」，原证缺了第一步的根据。再把结论改作[无条件的一问](../../web/art_dispute.txt)。令 f 恰好总把灯点亮，g 什么也不做。从灭灯起，左路亮，右路灭。第一件事指出这份证明不能用，第二件事才驳倒无条件的断言。
+
+### 再造与换手的边界
+
+- [句式](src/classical/art/pattern.rs)有一到三个空位，从甲起依次取，可换序，每个位置在句式左边写一次，右边须用到。用字隔开各处。英文词与英文实参之间留空格。先按括号外的字面切分，再把每个空位读成法。遇到多种断法或多种可读的句式，请用括号、显式等号或不同的用字消歧。
+- 「即」后可用等式或已经立过的句式。「据」引已证的律，「依」用上文的推式。「再据」「再依」接前一步，至多连用八步。[推导](src/classical/art/derive.rs)逐项核对代入后的等式，不能悄悄倒转等号、补上前提或跳过中间步骤。只有开头可以用无条件律起步。若原等式链的每一步都只靠展开就成立，保留原证并标明前提未用，不让它充当接收前一步的推式。证明用过一个前提，也不说明结论必须依赖它。
+- [立句与立推](src/classical/art/grammar.rs)分别生成可展开的命题及其展开证、带证明的通用律。先前的律在新证明里仍是一次真实调用。即使后面没有读者使用新推式，它本身也须证成。作者能扩展表达和推理的写法，不能声明一条免证的推理原则。母语法、逐点等式、首尾衔接及核的证明规则仍由系统给出。
+- 一稿最多四篇，合计 48 句、16 KiB。句式和推式各至多十二种，每个模板至多 64 字。每式展开至多十六步。写「续篇曰某。」承前另立一个原生子篇。各篇的公开内容要有区别。数例里的临时指代到篇末为止。整稿只接一组「有二法焉」。
+- [换手](../../web/art_host.mjs)时下载带原文的 .wenz。重开后可再接一份以「续篇曰」开头的 .txt。重读整稿，检查旧篇的正文、陈述和证明是否原样保留。FaceId、RootId 每篇各一行，描述核中的内容。中英两种句法完全可能生成逐字相同的核稿。只传核稿，接手人无法从两个标识恢复你选的字和句法。
+
+[核验样例](tests/rules.rs)包括双读、未用前提、跨篇错接、用新句定义下一句、用复合推法再立新律。若把「〔甲〕与〔乙〕」约定为「先甲而后乙 = 乙」，又把「东」和「东同功」都用作法名，就能把「东与东同功」同时读成「东 = 东」和新句式的「东 与 东同功」，前一种可证，后一种有反例。只有让两种读法都走到能给出答案的地方，才知道此处非请作者分辨不可。
+
 ## 本机复算
 
 在 wen 目录运行。浏览器需已安装 wasm32-unknown-unknown 目标。
@@ -118,7 +161,8 @@ target/debug/wen_m0 explain --wenz "$first" --wenz examples/in-use/again.wenz --
 ```sh
 cargo run -p daoli-wen-skin --example wen_art < web/art_classic.txt
 cargo run -p daoli-wen-skin --example wen_art -- --en < web/art_mixed.txt
-cargo test -p daoli-wen-skin --test art --test order --test make
+cat web/art_rules.txt web/art_book.txt web/art_dispute.txt | cargo run -p daoli-wen-skin --example wen_art
+cargo test -p daoli-wen-skin --test art --test order --test make --test rules
 cargo build -p daoli-wen-skin --release --target wasm32-unknown-unknown --example wen_art
 node web/serve_local.mjs
 ```

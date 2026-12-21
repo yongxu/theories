@@ -58,3 +58,14 @@ details {margin-top:.85rem}
 #resume h2 {font:600 1.2rem var(--serif)}
 #resume p {margin:.4rem 0 .75rem;line-height:1.65;font-family:var(--serif)}
 #out .entry p {overflow-wrap:anywhere}
+
+.rules main {padding-top:clamp(1.1rem,2.4vw,2rem)}
+.rules .heading {margin-bottom:1.25rem}
+.rules .heading p {text-wrap:pretty}
+.rules #resume {border:0;padding:0;margin-top:.9rem}
+.rules #resume h2 {font-size:1.08rem;color:var(--rust)}
+.rules #resume p {margin:.3rem 0 .65rem}
+.rules #extend {background:var(--jade);color:white}
+@media(max-width:850px){
+  .rules textarea {field-sizing:content;max-height:29rem}
+}

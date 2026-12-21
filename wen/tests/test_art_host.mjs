@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {trial} from '../web/art_order.mjs';
-import {reader,manuscript,reopen,comparison} from '../web/art_host.mjs';
+import {reader,manuscript,reopen,comparison,continueBook} from '../web/art_host.mjs';
 import {fromLetters} from '../web/art_letters.mjs';
 import {compile} from '../web/letter_book.mjs';
 import {buildForm} from '../web/word_form.mjs';
@@ -94,4 +94,27 @@ if(wasm) test('所得可以继续造法。换层、换空位和换掉所交的�
   const slots=prose('slot');
   assert.match(check(slots).zh,/例2两止异/u);
   assert.match(check(slots.replace('乙, □','□, 乙')).zh,/律问2/u);
+});
+
+if(wasm) test('作者所定句法和推式可带到续篇，拿掉第一步的根据便停下',async()=>{
+  const check=await reader(readFileSync(wasm));
+  const page=check(prose('rules')), bilingual=check(prose('infer'));
+  assert.equal(page.zh,bilingual.zh);
+  assert.equal(page.root,bilingual.root);
+  const book=continueBook(reopen(manuscript(page),check),prose('book'),check);
+  assert.match(book.zh,/律推2 境 法0 法1 前提/u);
+  assert.match(book.readings.at(-1).detail,/第2步用「倍/u);
+  const all=continueBook(book,prose('dispute'),check);
+  assert.equal(all.face.split('\n').length,3);
+  assert.equal(all.root.split('\n').length,3);
+  assert.match(all.zh,/例3驳句/u);
+  assert.deepEqual(reopen(manuscript(all),check),all);
+  assert.throws(()=>continueBook(null,prose('book'),check),/上篇/u);
+  assert.throws(()=>continueBook(page,prose('book').replace('若 g 能消 f，则 ',''),check),/本句没有前提/u);
+  assert.throws(()=>continueBook(page,prose('book').replace('倍复(甲)','倍甲'),check),/上一步所得/u);
+  assert.throws(()=>continueBook({...page,root:bilingual.root+'0'},prose('book'),check),/前篇/u);
+  assert.throws(()=>continueBook(bilingual,prose('book'),check),/推式/u);
+  assert.throws(()=>reopen(manuscript(page).replace('两消(甲,乙)','两消(乙,甲)'),check),/重写/u);
+  assert.throws(()=>reopen(manuscript(book).replace('(律推1 境 法0 法1 前提)','前提'),check),/重写/u);
+  assert.match(check(prose('commute')).zh,/律易重/u);
 });
