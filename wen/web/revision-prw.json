@@ -1,0 +1,105 @@
+{
+  "schema": "wen-claim-v1",
+  "sentence": "只要「规格与回执吻合」，就「能定位到声明开头」。",
+  "meaning": "能定位到声明开头",
+  "bundle": {
+    "schema": "dao-reading-v1",
+    "before": {
+      "question": "PRW-04 引用的行号能定位到声明开头吗？",
+      "observer": "复查引文的人",
+      "scope": "固定版本的 formal/Dao/Core/Communication/CrossModelTransfer.lean，核对 groundingIffUniversalTransfer。回执指按规格复算的整份输出。反事实只替换规格和回执中的文件摘要。这里只问行号，不代表已完成人审或可以入账。表内成立也不保证对其他文件成立。",
+      "columns": [
+        {
+          "id": "match",
+          "label": "规格与回执吻合"
+        },
+        {
+          "id": "digest",
+          "label": "文件摘要仍吻合"
+        },
+        {
+          "id": "name",
+          "label": "所引行含定理名"
+        }
+      ],
+      "visible": [
+        "match"
+      ],
+      "rows": [
+        {
+          "id": "before",
+          "label": "移位前 · 471e7da7b2^ 第 243 行 · theorem groundingIffUniversalTransfer",
+          "values": {
+            "match": true,
+            "digest": true,
+            "name": true
+          },
+          "answer": true
+        }
+      ]
+    },
+    "current": {
+      "question": "PRW-04 引用的行号能定位到声明开头吗？",
+      "observer": "复查引文的人",
+      "scope": "固定版本的 formal/Dao/Core/Communication/CrossModelTransfer.lean，核对 groundingIffUniversalTransfer。回执指按规格复算的整份输出。反事实只替换规格和回执中的文件摘要。这里只问行号，不代表已完成人审或可以入账。表内成立也不保证对其他文件成立。",
+      "columns": [
+        {
+          "id": "match",
+          "label": "规格与回执吻合"
+        },
+        {
+          "id": "digest",
+          "label": "文件摘要仍吻合"
+        },
+        {
+          "id": "name",
+          "label": "所引行含定理名"
+        }
+      ],
+      "visible": [
+        "match"
+      ],
+      "rows": [
+        {
+          "id": "old",
+          "label": "移位后 · 2c0b3cb232^ 第 243 行 · have hStep",
+          "values": {
+            "match": true,
+            "digest": false,
+            "name": false
+          },
+          "answer": false
+        },
+        {
+          "id": "digest_only",
+          "label": "反事实，仅换摘要 · 2c0b3cb232^ 第 243 行 · have hStep",
+          "values": {
+            "match": true,
+            "digest": true,
+            "name": false
+          },
+          "answer": false
+        },
+        {
+          "id": "fixed",
+          "label": "修正后 · 2c0b3cb232 第 209 行 · theorem groundingIffUniversalTransfer",
+          "values": {
+            "match": true,
+            "digest": true,
+            "name": true
+          },
+          "answer": true
+        }
+      ]
+    }
+  },
+  "binding": {
+    "question": "PRW-04 引用的行号能定位到声明开头吗？",
+    "observer": "复查引文的人",
+    "scope": "固定版本的 formal/Dao/Core/Communication/CrossModelTransfer.lean，核对 groundingIffUniversalTransfer。回执指按规格复算的整份输出。反事实只替换规格和回执中的文件摘要。这里只问行号，不代表已完成人审或可以入账。表内成立也不保证对其他文件成立。",
+    "columns": [
+      "match"
+    ],
+    "action": null
+  }
+}
