@@ -1,0 +1,28 @@
+{
+  "schema": "dao-response-v1",
+  "before": {
+    "question": "明天的名单还没定，今天能先订哪个时段？",
+    "observer": "今天负责订场的人",
+    "scope": "每份名单各有空档。订场只能选一次，不能改。问的是事先能选哪个时段，让最终到场的人都能参加。",
+    "columns": [{"id":"early","label":"早上能排练"}],
+    "visible": [],
+    "actions": [{"id":"morning","label":"早上"},{"id":"noon","label":"中午"},{"id":"evening","label":"晚上"}],
+    "rows": [
+      {"id":"a","label":"名单甲","values":{"early":true},"ok":{"morning":true,"noon":true,"evening":false}},
+      {"id":"b","label":"名单乙","values":{"early":false},"ok":{"morning":false,"noon":true,"evening":true}}
+    ]
+  },
+  "current": {
+    "question": "明天的名单还没定，今天能先订哪个时段？",
+    "observer": "今天负责订场的人",
+    "scope": "每份名单各有空档。订场只能选一次，不能改。问的是事先能选哪个时段，让最终到场的人都能参加。",
+    "columns": [{"id":"early","label":"早上能排练"}],
+    "visible": [],
+    "actions": [{"id":"morning","label":"早上"},{"id":"noon","label":"中午"},{"id":"evening","label":"晚上"}],
+    "rows": [
+      {"id":"a","label":"名单甲","values":{"early":true},"ok":{"morning":true,"noon":true,"evening":false}},
+      {"id":"b","label":"名单乙","values":{"early":false},"ok":{"morning":false,"noon":true,"evening":true}},
+      {"id":"c","label":"名单丙","values":{"early":true},"ok":{"morning":true,"noon":false,"evening":true}}
+    ]
+  }
+}

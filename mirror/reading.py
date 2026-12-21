@@ -55,8 +55,16 @@ def _entries(items: Any, path: str, limit: int, fields: set[str]) -> set[str]:
     return ids
 
 
-def _snapshot(snapshot: Object, path: str) -> None:
-    _fields(snapshot, {"question", "observer", "scope", "columns", "visible", "rows"}, path)
+def _boolean_map(value: Object, keys: set[str], path: str) -> None:
+    _fields(value, keys, path)
+    for key, item in value.items():
+        if item is not None and not isinstance(item, bool):
+            raise ValueError(f"{path}.{key} requires true, false or null")
+
+
+def _table(snapshot: Object, path: str, row_field: str, *extra: str) -> None:
+    """Validate the observations shared by the reading and response handoffs."""
+    _fields(snapshot, {"question", "observer", "scope", "columns", "visible", "rows", *extra}, path)
     for key in ("question", "observer", "scope"):
         _text(snapshot[key], f"{path}.{key}")
     columns = _entries(snapshot["columns"], f"{path}.columns", 12, {"id", "label"})
@@ -67,15 +75,16 @@ def _snapshot(snapshot: Object, path: str) -> None:
         or len(set(visible)) != len(visible)
     ):
         raise ValueError(f"{path}.visible must be an array of distinct column IDs")
-    _entries(snapshot["rows"], f"{path}.rows", 128, {"id", "label", "values", "answer"})
+    _entries(snapshot["rows"], f"{path}.rows", 128, {"id", "label", "values", row_field})
     for index, row in enumerate(snapshot["rows"]):
-        prefix = f"{path}.rows[{index}]"
-        _fields(row["values"], columns, f"{prefix}.values")
+        _boolean_map(row["values"], columns, f"{path}.rows[{index}].values")
+
+
+def _snapshot(snapshot: Object, path: str) -> None:
+    _table(snapshot, path, "answer")
+    for index, row in enumerate(snapshot["rows"]):
         if row["answer"] is not None and not isinstance(row["answer"], bool):
-            raise ValueError(f"{prefix}.answer requires true, false or null")
-        for key, value in row["values"].items():
-            if value is not None and not isinstance(value, bool):
-                raise ValueError(f"{prefix}.values.{key} requires true, false or null")
+            raise ValueError(f"{path}.rows[{index}].answer requires true, false or null")
 
 
 def _validate(bundle: Object) -> None:
@@ -86,7 +95,7 @@ def _validate(bundle: Object) -> None:
         _snapshot(bundle[key], key)
 
 
-def load_bundle(path: str | Path) -> Object:
+def _load_json(path: str | Path, name: str) -> Object:
     """Read up to 1 MiB of UTF-8, rejecting duplicate JSON keys at every depth."""
     try:
         with Path(path).open("rb") as stream:
@@ -94,11 +103,16 @@ def load_bundle(path: str | Path) -> Object:
     except OSError as exc:
         raise ValueError(f"cannot read the handoff file: {exc}") from exc
     if len(raw) > _MAX_BYTES:
-        raise ValueError("reading input exceeds 1 MiB")
+        raise ValueError(f"{name} input exceeds 1 MiB")
     try:
-        bundle = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
     except RecursionError as exc:
-        raise ValueError("reading input is too deeply nested") from exc
+        raise ValueError(f"{name} input is too deeply nested") from exc
+
+
+def load_bundle(path: str | Path) -> Object:
+    """Read and validate a dao-reading-v1 handoff."""
+    bundle = _load_json(path, "reading")
     _validate(bundle)
     return bundle
 

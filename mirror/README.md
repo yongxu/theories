@@ -53,11 +53,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror wen check --preset snow-crab -
 
 # 10. Replay the earlier reader on the current rows. Add --json for machine-readable output.
 python3 -B -m mirror reading --input-json wen/web/reading-doors.json
+
+# 11. Find choices shared by all cases with the same visible readings.
+python3 -B -m mirror response --input-json wen/web/response-rehearsal.json
 ```
 
 ---
 
 [Edit the cases](../docs/design/REASON-IN-USE.zh.md#try) in the local workbench and replace the sample path with the exported file. The `reading` command rebuilds both readers from the inputs. A conflicting pair is decisive within that table. A working table lookup still leaves the external evidence at `UNMAPPED_YET`. Replay uses the original signals, even if they can no longer be obtained.
+
+The [rehearsal example](../wen/web/response-rehearsal.json) uses `dao-response-v1`. Both tables supply an ordered menu of `actions` with an ID and label. Each row replaces `answer` with `ok`, keyed by every action ID. Use `true` for feasible, `false` for ruled out and `null` for unknown. Only the input travels with the file.
+
+- `rule` gives a common action for each observed group. Replay uses the first guaranteed action in the old menu order and abstains on unseen readings.
+- `blocked` identifies a row with no action or a group with a counterexample for every action. A single row ruling out all actions suffices even when its reading is missing.
+- `pending` leaves the decision open. The check does not search all completions of missing readings. Within a group of complete readings, `lower` lists guaranteed options and `upper` lists those still possible given the filled cells.
+
+The operational thermometer uses its own input format. A missing or null entry in `ok_actions_by_state` leaves that state’s list unknown. An explicit empty list rules out all options for that state. A probe can change which states matter, so the check runs again on the reported successors.
 
 ## 日常 MCP 接入 · Daily MCP Integration
 

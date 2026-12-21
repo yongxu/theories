@@ -42,7 +42,7 @@ from .prw_phi import (
     run_prw_phi_intake,
     run_prw_phi_intake_from_dict,
 )
-from . import reading
+from . import reading, response
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .web_ui import serve_forever, validate_loopback_host
 
@@ -283,12 +283,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_therm.add_argument("--json", action="store_true", dest="as_json")
 
-    p_reading = sub.add_parser(
-        "reading",
-        help="Check two finite tables and replay the original reader on the new cases.",
-    )
-    p_reading.add_argument("--input-json", required=True, help="UTF-8 dao-reading-v1 handoff file.")
-    p_reading.add_argument("--json", action="store_true", dest="as_json")
+    for name, description in (
+        ("reading", "Check two finite tables and replay the original reader on the new cases."),
+        ("response", "Find common actions for each observation and replay the original choices."),
+    ):
+        handoff = sub.add_parser(name, help=description)
+        handoff.add_argument("--input-json", required=True, help=f"UTF-8 dao-{name}-v1 handoff file.")
+        handoff.add_argument("--json", action="store_true", dest="as_json")
 
     # prw-phi (PRW-Phi lightweight adjudication harness for delta-phi-min)
     p_prw = sub.add_parser(
@@ -968,13 +969,14 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_reading(args: argparse.Namespace) -> int:
-    bundle = reading.load_bundle(args.input_json)
-    result = reading.evaluate(bundle)
+def _cmd_handoff(args: argparse.Namespace) -> int:
+    module = reading if args.command == "reading" else response
+    bundle = module.load_bundle(args.input_json)
+    result = module.evaluate(bundle)
     if args.as_json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(reading.format_report(bundle, result))
+        print(module.format_report(bundle, result))
     return 0
 
 
@@ -1525,8 +1527,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_audit_claim(args)
         if args.command == "thermometer":
             return _cmd_thermometer(args)
-        if args.command == "reading":
-            return _cmd_reading(args)
+        if args.command in ("reading", "response"):
+            return _cmd_handoff(args)
         if args.command == "prw-phi":
             return _cmd_prw_phi(args)
         if args.command == "wen":
