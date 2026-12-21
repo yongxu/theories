@@ -166,12 +166,17 @@ const steps = [
   {
     name: "reading-handoff",
     cmd: nodeBin,
-    args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs"],
+    args: ["--no-maglev", "--test", "wen/tests/test_reading.mjs", "wen/tests/test_reading_edits.mjs", "wen/tests/test_response.mjs"],
   },
   {
     name: "reading-bridge-contract",
     cmd: py,
     args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/tests", "-p", "test_reading_bridge.py"],
+  },
+  {
+    name: "response-bridge-contract",
+    cmd: py,
+    args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/tests", "-p", "test_response_bridge.py"],
   },
   {
     name: "wen4-workbench-e2e",
