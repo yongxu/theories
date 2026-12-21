@@ -48,7 +48,7 @@ Import [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) f
 
 Use `reply.obstruction?` to carry the failing rows to another proposed signal. Keep the table, menu and acceptance test fixed. A replacement signal must separate at least one pair in **each** obstruction across the whole table. An extra message that keeps the original reading need only split the remaining conflicts. A blocked menu can omit a useful action.
 
-For choices with a deadline, pass `TimelyOK ok probe` as the acceptance test and `probe.probeOut` as the signal. This checks delay and cost. You still need permission to make the observation. See [the three-door example](Dao/Test/ResponseClient.lean) and [the timing criterion](Dao/Alignment/Theory/TimelyObservation.lean).
+For decisions with a deadline, pass `TimelyOK ok probe` as the acceptance test. On rows with one fixed old reading, use `probe.probeOut` as the signal. Across different old readings, use `fun s => (read s, probe.probeOut s)` if the decision maker retains both. Otherwise a constant extra message could erase an already useful distinction. The test checks delay and cost. You still need permission to make the observation. See [the three-door example](Dao/Test/ResponseClient.lean) and [the timing criterion](Dao/Alignment/Theory/TimelyObservation.lean).
 
 ### Using the SDK from another Lake project
 
