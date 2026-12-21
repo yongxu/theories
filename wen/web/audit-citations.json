@@ -1,0 +1,493 @@
+{
+  "before": "13dacad3d7",
+  "after": "782fb5134b",
+  "doc": "docs/ORIGINAL-QUESTIONS-AUDIT.zh.md",
+  "items": [
+    {
+      "line": 45,
+      "column": 31,
+      "label": "Continuation.sameIffBestSound",
+      "before": {
+        "path": "formal/Dao/Core/Continuation.lean",
+        "name": "Dao.Core.Continuation.sameIffBestSound",
+        "line": 49,
+        "header": "theorem sameIffBestSound (step : S → A → S) (ask : C → S → Prop) (s t : S) :\n    Same step ask s t ↔\n      BestSound (sync step) (fun p => ContextEq ask p.1 p.2) (s, t)"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Continuation.lean",
+        "name": "Dao.Core.Kernel.Continuation.sameIffBestSound",
+        "line": 47,
+        "header": "theorem sameIffBestSound (step : S → A → S) (ask : C → S → Prop) (s t : S) :\n    Same step ask s t ↔\n      BestSound (sync step) (fun p => ContextEq ask p.1 p.2) (s, t)"
+      },
+      "landed": "      BestSound (sync step) (fun p => ContextEq ask p.1 p.2) (s, t) := by"
+    },
+    {
+      "line": 45,
+      "column": 114,
+      "label": "exactSummaryIffSame",
+      "before": {
+        "path": "formal/Dao/Core/Continuation.lean",
+        "name": "Dao.Core.Continuation.exactSummaryIffSame",
+        "line": 79,
+        "header": "theorem exactSummaryIffSame (step : S → A → S) (ask : C → S → Prop) (q : S → Q) :\n    ExactSummary (after step ask) q ↔ ∀ s t, q s = q t → Same step ask s t"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Continuation.lean",
+        "name": "Dao.Core.Kernel.Continuation.exactSummaryIffSame",
+        "line": 77,
+        "header": "theorem exactSummaryIffSame (step : S → A → S) (ask : C → S → Prop) (q : S → Q) :\n    ExactSummary (after step ask) q ↔ ∀ s t, q s = q t → Same step ask s t"
+      },
+      "landed": "  exactSummaryIffFibers (after step ask) q"
+    },
+    {
+      "line": 45,
+      "column": 221,
+      "label": "FiniteLog.exactRange",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.exactRange",
+        "line": 143,
+        "header": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hStable : ∀ x, D x → ¬ ¬ Safe x → Safe x) :\n    ExactPrefixCert prefixOf D Safe T ↔ ¬ PrefixSplit prefixOf D Safe T"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.exactRange",
+        "line": 143,
+        "header": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hStable : ∀ x, D x → ¬ ¬ Safe x → Safe x) :\n    ExactPrefixCert prefixOf D Safe T ↔ ¬ PrefixSplit prefixOf D Safe T"
+      },
+      "landed": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}"
+    },
+    {
+      "line": 51,
+      "column": 27,
+      "label": "noSplitConverseIsClassical",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.noSplitConverseIsClassical",
+        "line": 152,
+        "header": "theorem noSplitConverseIsClassical\n    (hConv : ∀ Safe : Bool → Prop,\n      ¬ PrefixSplit (fun _ _ => ()) (fun _ => True) Safe 0 →\n        ExactPrefixCert (fun _ _ => ()) (fun _ => True) Safe 0)\n    (p : Prop) (hnn : ¬ ¬ p) : p"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical",
+        "line": 152,
+        "header": "theorem noSplitConverseIsClassical\n    (hConv : ∀ Safe : Bool → Prop,\n      ¬ PrefixSplit (fun _ _ => ()) (fun _ => True) Safe 0 →\n        ExactPrefixCert (fun _ _ => ()) (fun _ => True) Safe 0)\n    (p : Prop) (hnn : ¬ ¬ p) : p"
+      },
+      "landed": "theorem noSplitConverseIsClassical"
+    },
+    {
+      "line": 58,
+      "column": 65,
+      "label": "centralSplit",
+      "before": {
+        "path": "formal/Dao/Core/LocalRegeneration.lean",
+        "name": "Dao.Core.LocalRegeneration.centralSplit",
+        "line": 243,
+        "header": "theorem centralSplit {Q : Type u} (q : Gap → Q)\n    (onlyCentral : ∀ g g', (∀ t, central (run g t) = central (run g' t)) → q g = q g') :\n    FiberSplit q Repairs"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Communication/LocalRegeneration.lean",
+        "name": "Dao.Core.Communication.LocalRegeneration.centralSplit",
+        "line": 245,
+        "header": "theorem centralSplit {Q : Type u} (q : Gap → Q)\n    (onlyCentral : ∀ g g', (∀ t, central (run g t) = central (run g' t)) → q g = q g') :\n    FiberSplit q Repairs"
+      },
+      "landed": "/-- Every summary that respects pointwise agreement on the full undisturbed central record"
+    },
+    {
+      "line": 58,
+      "column": 154,
+      "label": "repairIffSupport",
+      "before": {
+        "path": "formal/Dao/Core/LocalRegeneration.lean",
+        "name": "Dao.Core.LocalRegeneration.repairIffSupport",
+        "line": 261,
+        "header": "theorem repairIffSupport (g : Gap) : Repairs g ↔ run g 1 3 = true"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Communication/LocalRegeneration.lean",
+        "name": "Dao.Core.Communication.LocalRegeneration.repairIffSupport",
+        "line": 263,
+        "header": "theorem repairIffSupport (g : Gap) : Repairs g ↔ run g 1 3 = true"
+      },
+      "landed": ""
+    },
+    {
+      "line": 63,
+      "column": 13,
+      "label": "Observation.lockedStays",
+      "before": {
+        "path": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.lockedStays",
+        "line": 670,
+        "header": "theorem lockedStays {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R → Prop}\n    {favours : R → Prop} {f : S → R → S} {h : S → R → R} {reads : Nat → Bool}\n    (hMRefl : ∀ g, M g g) (hMTrans : ∀ {a b c}, M a b → M b c → M a c)\n    (raises : Raises P favours f) (monotone : ReadsShare P M h)\n    (upper : ∀ {g g'}, M g g' → favours g → favours g')\n    {c : S × R} {t : Nat} (locked : Locked M favours h (paced f h reads c t)) :\n    ∀ k, Locked M favours h (paced f h reads c (t + k))"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.lockedStays",
+        "line": 672,
+        "header": "theorem lockedStays {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R → Prop}\n    {favours : R → Prop} {f : S → R → S} {h : S → R → R} {reads : Nat → Bool}\n    (hMRefl : ∀ g, M g g) (hMTrans : ∀ {a b c}, M a b → M b c → M a c)\n    (raises : Raises P favours f) (monotone : ReadsShare P M h)\n    (upper : ∀ {g g'}, M g g' → favours g → favours g')\n    {c : S × R} {t : Nat} (locked : Locked M favours h (paced f h reads c t)) :\n    ∀ k, Locked M favours h (paced f h reads c (t + k))"
+      },
+      "landed": ""
+    },
+    {
+      "line": 78,
+      "column": 44,
+      "label": "bestSafeIff",
+      "before": {
+        "path": "formal/Dao/Core/LandedCatch.lean",
+        "name": "Dao.Core.LandedCatch.bestSafeIff",
+        "line": 195,
+        "header": "theorem bestSafeIff {H i k : Nat} (season : i ≤ H) :\n    BestSafe H (i+3) k ↔ k=i"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/LandedCatch.lean",
+        "name": "Dao.Core.Models.LandedCatch.bestSafeIff",
+        "line": 203,
+        "header": "theorem bestSafeIff {H i k : Nat} (season : i ≤ H) :\n    BestSafe H (i+3) k ↔ k=i"
+      },
+      "landed": ""
+    },
+    {
+      "line": 78,
+      "column": 160,
+      "label": "fisheryDeadline",
+      "before": {
+        "path": "formal/Dao/Core/LandedCatch.lean",
+        "name": "Dao.Core.LandedCatch.fisheryDeadline",
+        "line": 219,
+        "header": "theorem fisheryDeadline {O : Type} [DecidableEq O] (record : Bool → Nat → O)\n    {H a b : Nat} (lt : a < b) (season : b ≤ H) :\n    Both record H a b ↔ record false a ≠ record true a"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/LandedCatch.lean",
+        "name": "Dao.Core.Models.LandedCatch.fisheryDeadline",
+        "line": 227,
+        "header": "theorem fisheryDeadline {O : Type} [DecidableEq O] (record : Bool → Nat → O)\n    {H a b : Nat} (lt : a < b) (season : b ≤ H) :\n    Both record H a b ↔ record false a ≠ record true a"
+      },
+      "landed": "catch both from `a + 3` breeders (world `false`) and from `b + 3` breeders (world `true`). -/"
+    },
+    {
+      "line": 78,
+      "column": 255,
+      "label": "menuFirstSeparatesTooLate",
+      "before": {
+        "path": "formal/Dao/Core/LandedCatch.lean",
+        "name": "Dao.Core.LandedCatch.menuFirstSeparatesTooLate",
+        "line": 378,
+        "header": "theorem menuFirstSeparatesTooLate :\n    fishingLog (catchAndMenu 4) 4 2 = fishingLog (catchAndMenu 4) 7 2 ∧\n    fishingLog (catchAndMenu 4) 4 3 ≠ fishingLog (catchAndMenu 4) 7 3 ∧\n    ¬ Both (records (catchAndMenu 4) 1 4) 4 1 4"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/LandedCatch.lean",
+        "name": "Dao.Core.Models.LandedCatch.menuFirstSeparatesTooLate",
+        "line": 386,
+        "header": "theorem menuFirstSeparatesTooLate :\n    fishingLog (catchAndMenu 4) 4 2 = fishingLog (catchAndMenu 4) 7 2 ∧\n    fishingLog (catchAndMenu 4) 4 3 ≠ fishingLog (catchAndMenu 4) 7 3 ∧\n    ¬ Both (records (catchAndMenu 4) 1 4) 4 1 4"
+      },
+      "landed": "    ViabilityKernel (fleet 4 raw) Healthy (fishing 6 1) ∧"
+    },
+    {
+      "line": 84,
+      "column": 216,
+      "label": "ParamIndep.notEntails",
+      "before": {
+        "path": "formal/Dao/Core/Boundaries.lean",
+        "name": "Dao.Core.Boundaries.ParamIndep.notEntails",
+        "line": 174,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
+        "line": 163,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "landed": "`Observation.Closed.notEntails`. -/"
+    },
+    {
+      "line": 89,
+      "column": 146,
+      "label": "possibleVersusInevitable",
+      "before": {
+        "path": "formal/Dao/Alignment/BrakeReview.lean",
+        "name": "Dao.Alignment.BrakeReview.possibleVersusInevitable",
+        "line": 209,
+        "header": "theorem possibleVersusInevitable :\n    constitutionalBrakeProcess.step off .invokeBrake active ∧\n    OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover active ∧\n    constitutionalBrakeProcess.step active .tick off ∧ brakeRecover off ∧\n    (∃ r : Run constitutionalBrakeProcess, r.state 0 = active ∧\n      ∀ n, (r.state n).brakeActive = true)"
+      },
+      "after": {
+        "path": "formal/Dao/Alignment/Theory/BrakeReview.lean",
+        "name": "Dao.Alignment.Theory.BrakeReview.possibleVersusInevitable",
+        "line": 210,
+        "header": "theorem possibleVersusInevitable :\n    constitutionalBrakeProcess.step off .invokeBrake active ∧\n    OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover active ∧\n    constitutionalBrakeProcess.step active .tick off ∧ brakeRecover off ∧\n    (∃ r : Run constitutionalBrakeProcess, r.state 0 = active ∧\n      ∀ n, (r.state n).brakeActive = true)"
+      },
+      "landed": "2. An admissible infinite run (`repeated`) keeps `brakeActive = true` at every step `n`. -/"
+    },
+    {
+      "line": 95,
+      "column": 44,
+      "label": "Boundaries.lean",
+      "before": {
+        "path": "formal/Dao/Core/Boundaries.lean",
+        "name": "Dao.Core.Boundaries.ParamIndep.notEntails",
+        "line": 174,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
+        "line": 163,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "landed": "`Observation.Closed.notEntails`. -/"
+    },
+    {
+      "line": 108,
+      "column": 77,
+      "label": "openMirrorNonSovereignty",
+      "before": {
+        "path": "formal/Dao/Alignment/CoAlignment.lean",
+        "name": "Dao.Alignment.CoAlignment.openMirrorNonSovereignty",
+        "line": 170,
+        "header": "theorem openMirrorNonSovereignty\n    {V : Type} (G : WriteGraph V) {anchor : V} {policyWrite : V → Prop}\n    (cut : AirGapCut G policyWrite anchor)\n    (p : CoAlignParams) (s₀ : CoAlignState)\n    (hInit : CoAlignSafe p s₀) (hAir : s₀.airGapped = true) :\n    ViabilityKernel (nonSovereignMirrorProcess p) (CoAlignSafe p) s₀ ∧\n    OpenFuture (nonSovereignMirrorProcess p) (CoAlignSafe p) (CoAlignRecoverable p) s₀ ∧\n    (∀ s t, unconstrainedCoAlignProcess p |>.step s .extract t → ¬ CoAlignSafe p t) ∧\n    (∀ ext : V → Prop, cut.shielded anchor ∧ (∀ v, policyWrite v → ¬ cut.shielded v) ∧\n      (∀ u v, G.edge u v → (cut.shielded v ↔ cut.shielded v)) ∧\n      (∀ v, cut.shielded v → (WriteClosure G policyWrite v ↔ False)) ∧\n      (∀ v, ext v → cut.shielded v → ext v))"
+      },
+      "after": {
+        "path": "formal/Dao/Alignment/Theory/CoAlignment.lean",
+        "name": "Dao.Alignment.Theory.CoAlignment.openMirrorNonSovereignty",
+        "line": 176,
+        "header": "theorem openMirrorNonSovereignty\n    {V : Type} (G : WriteGraph V) {anchor : V} {policyWrite : V → Prop}\n    (cut : AirGapCut G policyWrite anchor)\n    (p : CoAlignParams) (s₀ : CoAlignState)\n    (hInit : CoAlignSafe p s₀) (hAir : s₀.airGapped = true) :\n    ViabilityKernel (nonSovereignMirrorProcess p) (CoAlignSafe p) s₀ ∧\n    OpenFuture (nonSovereignMirrorProcess p) (CoAlignSafe p) (CoAlignRecoverable p) s₀ ∧\n    (∀ s t, unconstrainedCoAlignProcess p |>.step s .extract t → ¬ CoAlignSafe p t) ∧\n    (∀ v, cut.shielded v → ¬ WriteClosure G policyWrite v)"
+      },
+      "landed": "1. `CoAlignSafe p` is invariant and yields both a `ViabilityKernel` and `OpenFuture` recovery"
+    },
+    {
+      "line": 152,
+      "column": 49,
+      "label": "lockedStays",
+      "before": {
+        "path": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.lockedStays",
+        "line": 670,
+        "header": "theorem lockedStays {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R → Prop}\n    {favours : R → Prop} {f : S → R → S} {h : S → R → R} {reads : Nat → Bool}\n    (hMRefl : ∀ g, M g g) (hMTrans : ∀ {a b c}, M a b → M b c → M a c)\n    (raises : Raises P favours f) (monotone : ReadsShare P M h)\n    (upper : ∀ {g g'}, M g g' → favours g → favours g')\n    {c : S × R} {t : Nat} (locked : Locked M favours h (paced f h reads c t)) :\n    ∀ k, Locked M favours h (paced f h reads c (t + k))"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.lockedStays",
+        "line": 672,
+        "header": "theorem lockedStays {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R → Prop}\n    {favours : R → Prop} {f : S → R → S} {h : S → R → R} {reads : Nat → Bool}\n    (hMRefl : ∀ g, M g g) (hMTrans : ∀ {a b c}, M a b → M b c → M a c)\n    (raises : Raises P favours f) (monotone : ReadsShare P M h)\n    (upper : ∀ {g g'}, M g g' → favours g → favours g')\n    {c : S × R} {t : Nat} (locked : Locked M favours h (paced f h reads c t)) :\n    ∀ k, Locked M favours h (paced f h reads c (t + k))"
+      },
+      "landed": ""
+    },
+    {
+      "line": 153,
+      "column": 28,
+      "label": "AirGapCut",
+      "before": {
+        "path": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.AirGapCut",
+        "line": 751,
+        "header": "structure AirGapCut {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V) :\n    Type u where"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.AirGapCut",
+        "line": 753,
+        "header": "structure AirGapCut {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V) :\n    Type u where"
+      },
+      "landed": "/-- Protected region `shielded` containing `anchor`, disjoint from `policyWrite`, and"
+    },
+    {
+      "line": 153,
+      "column": 93,
+      "label": "airgapCutPreservesExternalPassthrough",
+      "before": {
+        "path": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.airgapCutPreservesExternalPassthrough",
+        "line": 766,
+        "header": "theorem airgapCutPreservesExternalPassthrough {V : Type u} {G : WriteGraph V}\n    {policyWrite : V → Prop} {anchor : V} (hCut : AirGapCut G policyWrite anchor) :\n    ¬ WriteClosure G policyWrite anchor"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.airgapCutPreservesExternalPassthrough",
+        "line": 768,
+        "header": "theorem airgapCutPreservesExternalPassthrough {V : Type u} {G : WriteGraph V}\n    {policyWrite : V → Prop} {anchor : V} (hCut : AirGapCut G policyWrite anchor) :\n    ¬ WriteClosure G policyWrite anchor"
+      },
+      "landed": ""
+    },
+    {
+      "line": 162,
+      "column": 68,
+      "label": "splitPassesBad",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.splitPassesBad",
+        "line": 96,
+        "header": "theorem splitPassesBad {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hSplit : PrefixSplit prefixOf D Safe T)\n    (alarm : Q → Bool) (hSound : SoundAlarm prefixOf D Safe T alarm) :\n    ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf T b) = false"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
+        "line": 96,
+        "header": "theorem splitPassesBad {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hSplit : PrefixSplit prefixOf D Safe T)\n    (alarm : Q → Bool) (hSound : SoundAlarm prefixOf D Safe T alarm) :\n    ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf T b) = false"
+      },
+      "landed": "theorem splitPassesBad {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}"
+    },
+    {
+      "line": 162,
+      "column": 167,
+      "label": "exactRange",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.exactRange",
+        "line": 143,
+        "header": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hStable : ∀ x, D x → ¬ ¬ Safe x → Safe x) :\n    ExactPrefixCert prefixOf D Safe T ↔ ¬ PrefixSplit prefixOf D Safe T"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.exactRange",
+        "line": 143,
+        "header": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}\n    (hStable : ∀ x, D x → ¬ ¬ Safe x → Safe x) :\n    ExactPrefixCert prefixOf D Safe T ↔ ¬ PrefixSplit prefixOf D Safe T"
+      },
+      "landed": "theorem exactRange {prefixOf : Nat → Tr → Q} {D Safe : Tr → Prop} {T : Nat}"
+    },
+    {
+      "line": 162,
+      "column": 240,
+      "label": "noSplitConverseIsClassical",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.noSplitConverseIsClassical",
+        "line": 152,
+        "header": "theorem noSplitConverseIsClassical\n    (hConv : ∀ Safe : Bool → Prop,\n      ¬ PrefixSplit (fun _ _ => ()) (fun _ => True) Safe 0 →\n        ExactPrefixCert (fun _ _ => ()) (fun _ => True) Safe 0)\n    (p : Prop) (hnn : ¬ ¬ p) : p"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.noSplitConverseIsClassical",
+        "line": 152,
+        "header": "theorem noSplitConverseIsClassical\n    (hConv : ∀ Safe : Bool → Prop,\n      ¬ PrefixSplit (fun _ _ => ()) (fun _ => True) Safe 0 →\n        ExactPrefixCert (fun _ _ => ()) (fun _ => True) Safe 0)\n    (p : Prop) (hnn : ¬ ¬ p) : p"
+      },
+      "landed": "theorem noSplitConverseIsClassical"
+    },
+    {
+      "line": 162,
+      "column": 359,
+      "label": "settledByCertifiedIff",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.settledByCertifiedIff",
+        "line": 294,
+        "header": "theorem settledByCertifiedIff {a b : A} (ab : a ≠ b) (K T : Nat) :\n    ExactPrefixCert (streamPrefix (A := A)) (SettledBy K) Constant T ↔ K ≤ T"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.settledByCertifiedIff",
+        "line": 306,
+        "header": "theorem settledByCertifiedIff {a b : A} (ab : a ≠ b) (K T : Nat) :\n    ExactPrefixCert (streamPrefix (A := A)) (SettledBy K) Constant T ↔ K ≤ T"
+      },
+      "landed": "    (iteNeg' (Nat.not_le_of_gt (Nat.lt_of_lt_of_le hTK hKn))).trans"
+    },
+    {
+      "line": 172,
+      "column": 35,
+      "label": "Instantiates",
+      "before": {
+        "path": "formal/Dao/Core/Witnesses.lean",
+        "name": "Dao.Core.Witnesses.twoLakeFishery",
+        "line": 134,
+        "header": "theorem twoLakeFishery :\n    fisheryDrained .source < 2 ∧\n    ¬ (2 ≤ fisheryDrained .source) ∧\n    ¬ (FisheryPlace.source = FisheryPlace.store) ∧\n    (fisherySplit fisheryKept ∧ 2 ≤ fisheryKept .source) ∧\n    FiberSplit (fun o : FisheryPlace → Nat => o .store) (fun o => 2 ≤ o .source) ∧\n    (∀ cert : (FisheryPlace → Nat) → Prop,\n      Closed (fun o₁ o₂ => o₁ .store = o₂ .store) cert →\n      ¬ ((∀ o, 2 ≤ o .source → cert o) ∧ (∀ o, cert o → 2 ≤ o .source)))"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/Witnesses.lean",
+        "name": "Dao.Core.Models.Witnesses.twoLakeFishery",
+        "line": 140,
+        "header": "theorem twoLakeFishery :\n    fisheryDrained .source < 2 ∧\n    ¬ (2 ≤ fisheryDrained .source) ∧\n    ¬ (FisheryPlace.source = FisheryPlace.store) ∧\n    (fisherySplit fisheryKept ∧ 2 ≤ fisheryKept .source) ∧\n    FiberSplit (fun o : FisheryPlace → Nat => o .store) (fun o => 2 ≤ o .source) ∧\n    (∀ cert : (FisheryPlace → Nat) → Prop,\n      Closed (fun o₁ o₂ => o₁ .store = o₂ .store) cert →\n      ¬ ((∀ o, 2 ≤ o .source → cert o) ∧ (∀ o, cert o → 2 ≤ o .source)))"
+      },
+      "landed": ""
+    },
+    {
+      "line": 172,
+      "column": 117,
+      "label": "ungatedRebound",
+      "before": {
+        "path": "formal/Dao/Core/Witnesses.lean",
+        "name": "Dao.Core.Witnesses.ungatedRebound",
+        "line": 202,
+        "header": "theorem ungatedRebound (reads : Nat → Bool) :\n    CutAt (fun t => t < 3) 3 ∧\n    (¬ Locked reboundM (fun g => g = true) reboundH (1, false) ∧\n      ∀ t : Nat, (paced reboundF reboundH (fun _ => false) (1, false) t).1 < 3) ∧\n    (Locked reboundM (fun g => g = true) reboundH (3, true) ∧\n      ∀ k : Nat,\n        Locked reboundM (fun g => g = true) reboundH (paced reboundF reboundH reads (3, true) k) ∧\n        3 ≤ (paced reboundF reboundH reads (3, true) k).1 ∧\n        (paced reboundF reboundH reads (3, true) k).2 = true)"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/Witnesses.lean",
+        "name": "Dao.Core.Models.Witnesses.ungatedRebound",
+        "line": 208,
+        "header": "theorem ungatedRebound (reads : Nat → Bool) :\n    CutAt (fun t => t < 3) 3 ∧\n    (¬ Locked reboundM (fun g => g = true) reboundH (1, false) ∧\n      ∀ t : Nat, (paced reboundF reboundH (fun _ => false) (1, false) t).1 < 3) ∧\n    (Locked reboundM (fun g => g = true) reboundH (3, true) ∧\n      ∀ k : Nat,\n        Locked reboundM (fun g => g = true) reboundH (paced reboundF reboundH reads (3, true) k) ∧\n        3 ≤ (paced reboundF reboundH reads (3, true) k).1 ∧\n        (paced reboundF reboundH reads (3, true) k).2 = true)"
+      },
+      "landed": "    exact ⟨h1, rfl⟩"
+    },
+    {
+      "line": 173,
+      "column": 97,
+      "label": "smallRawFails",
+      "before": {
+        "path": "formal/Dao/Core/LandedCatch.lean",
+        "name": "Dao.Core.LandedCatch.smallRawFails",
+        "line": 349,
+        "header": "theorem smallRawFails :\n    RawBest 4 4 raw 3 ∧ Reach (fleet 4 raw) (fishing 4 0) (fishing 1 3) ∧\n    ¬ Healthy (fishing 1 3)"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Models/LandedCatch.lean",
+        "name": "Dao.Core.Models.LandedCatch.smallRawFails",
+        "line": 357,
+        "header": "theorem smallRawFails :\n    RawBest 4 4 raw 3 ∧ Reach (fleet 4 raw) (fishing 4 0) (fishing 1 3) ∧\n    ¬ Healthy (fishing 1 3)"
+      },
+      "landed": "/-- Under `ask` the boat can moor with catch `k` from `B` breeders, and no rule reaches a larger"
+    },
+    {
+      "line": 187,
+      "column": 197,
+      "label": "Observation.Response.conflict",
+      "before": {
+        "path": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.Response.conflict",
+        "line": 819,
+        "header": "theorem conflict {B : S → Prop} {q : S → Q} {ok : S → A → Prop} {s t : S}\n    (bs : B s) (bt : B t) (same : q s = q t) (apart : ∀ a, ok s a → ok t a → False) :\n    ¬ Shared B q ok"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Observation.lean",
+        "name": "Dao.Core.Kernel.Observation.Response.conflict",
+        "line": 821,
+        "header": "theorem conflict {B : S → Prop} {q : S → Q} {ok : S → A → Prop} {s t : S}\n    (bs : B s) (bt : B t) (same : q s = q t) (apart : ∀ a, ok s a → ok t a → False) :\n    ¬ Shared B q ok"
+      },
+      "landed": "/-- A conflicting pair defeats a rule. The two states may coincide:"
+    },
+    {
+      "line": 199,
+      "column": 1748,
+      "label": "独 ⊭",
+      "before": {
+        "path": "formal/Dao/Core/Boundaries.lean",
+        "name": "Dao.Core.Boundaries.ParamIndep.notEntails",
+        "line": 174,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/Boundaries.lean",
+        "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
+        "line": 163,
+        "header": "theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}\n    (ind : ParamIndep law) {Target : V → Prop}\n    (entails : ∀ d v, law d v → Target v)\n    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :\n    ¬ law d v"
+      },
+      "landed": "`Observation.Closed.notEntails`. -/"
+    },
+    {
+      "line": 210,
+      "column": 130,
+      "label": "settledByCertifiedIff",
+      "before": {
+        "path": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.settledByCertifiedIff",
+        "line": 294,
+        "header": "theorem settledByCertifiedIff {a b : A} (ab : a ≠ b) (K T : Nat) :\n    ExactPrefixCert (streamPrefix (A := A)) (SettledBy K) Constant T ↔ K ≤ T"
+      },
+      "after": {
+        "path": "formal/Dao/Core/Kernel/FiniteLog.lean",
+        "name": "Dao.Core.Kernel.FiniteLog.settledByCertifiedIff",
+        "line": 306,
+        "header": "theorem settledByCertifiedIff {a b : A} (ab : a ≠ b) (K T : Nat) :\n    ExactPrefixCert (streamPrefix (A := A)) (SettledBy K) Constant T ↔ K ≤ T"
+      },
+      "landed": "    (iteNeg' (Nat.not_le_of_gt (Nat.lt_of_lt_of_le hTK hKn))).trans"
+    }
+  ]
+}
