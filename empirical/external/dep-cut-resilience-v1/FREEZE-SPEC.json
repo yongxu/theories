@@ -1,0 +1,18 @@
+{
+  "base_commit": "f2273b62de",
+  "experiment": "dep-cut-resilience-v1",
+  "file_sha256": {
+    "empirical/external/dep-cut-resilience-v1/PROTOCOL.md": "709ccace60e89a6e1386ef5d68efa46850f46179c6c886674c69c95592ecd3de",
+    "empirical/external/dep-cut-resilience-v1/analyze.py": "5a335ea7a1859a8b75a8c0ba94c36f5d9079472e9ef8f6d77f2e17ebc60be398",
+    "empirical/external/dep-cut-resilience-v1/cargo_semver.py": "281ebe7a3dcfdbfc07a30b7f3643d08395bf20457baab5aa7de08d602723ae4c",
+    "empirical/external/dep-cut-resilience-v1/fetch.py": "6254f779a475edb0354a93d1cccbd48522bf0215d8ff01c87ec03aff90064766",
+    "empirical/external/dep-cut-resilience-v1/freeze.py": "1146712adf41ddeeb0626d56daa2097176f4198294a279b4c1fb11080998e672",
+    "empirical/external/dep-cut-resilience-v1/pipeline.py": "4e9ac23a16c2e821ad062877e58b1f90ce16405e9840bb72816a67ead59bcfcf",
+    "empirical/external/dep-cut-resilience-v1/resolver.py": "fbc336359fc1d81fe59c8cc241d3780900a45a1359e5b277ed2a25c8a47f253d",
+    "mirror/hypergraph_cut.py": "62cc8388517d936ad53917adb9c2fbec1ac42f82db5d5b35cecf159c82f42b08"
+  },
+  "frozen_utc": "2026-12-21T15:30:10.737741+00:00",
+  "note": "Frozen before OSV outcome collection; dev sanity resolved reqwest/clap/tokio predictors only",
+  "registration_kind": "pre-analysis registration on retrospective public data (not prospective)",
+  "status": "FROZEN_BEFORE_OUTCOME_COLLECTION"
+}

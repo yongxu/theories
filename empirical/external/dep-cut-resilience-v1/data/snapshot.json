@@ -1,0 +1,5852 @@
+{
+ "advisory_groups": [
+  {
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "packages": [
+    "rustls"
+   ],
+   "published": 1732276800.0
+  },
+  {
+   "group_id": "CVE-2024-12224",
+   "ids": [
+    "GHSA-h97m-ww89-6jmq",
+    "RUSTSEC-2024-0421"
+   ],
+   "informational": false,
+   "packages": [
+    "idna"
+   ],
+   "published": 1733745600.0
+  },
+  {
+   "group_id": "CVE-2024-27308",
+   "ids": [
+    "GHSA-r8w9-5wcg-vfj7",
+    "RUSTSEC-2024-0019"
+   ],
+   "informational": false,
+   "packages": [
+    "mio"
+   ],
+   "published": 1709553600.0
+  },
+  {
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "packages": [
+    "rustls"
+   ],
+   "published": 1713528000.0
+  },
+  {
+   "group_id": "CVE-2024-45311",
+   "ids": [
+    "GHSA-vr26-jcq5-fjj8",
+    "RUSTSEC-2024-0373"
+   ],
+   "informational": false,
+   "packages": [
+    "quinn-proto"
+   ],
+   "published": 1725278400.0
+  },
+  {
+   "group_id": "CVE-2024-47609",
+   "ids": [
+    "GHSA-4jwc-w2hc-78qv",
+    "RUSTSEC-2024-0376"
+   ],
+   "informational": false,
+   "packages": [
+    "tonic"
+   ],
+   "published": 1727784000.0
+  },
+  {
+   "group_id": "CVE-2024-58262",
+   "ids": [
+    "GHSA-x4gp-pqpj-f43q",
+    "RUSTSEC-2024-0344"
+   ],
+   "informational": false,
+   "packages": [
+    "curve25519-dalek"
+   ],
+   "published": 1718712000.0
+  },
+  {
+   "group_id": "CVE-2024-58266",
+   "ids": [
+    "GHSA-r7qv-8r2h-pg27",
+    "RUSTSEC-2024-0006"
+   ],
+   "informational": false,
+   "packages": [
+    "shlex"
+   ],
+   "published": 1705838400.0
+  },
+  {
+   "group_id": "CVE-2024-9979",
+   "ids": [
+    "GHSA-6jgw-rgmm-7cv6",
+    "RUSTSEC-2024-0378"
+   ],
+   "informational": false,
+   "packages": [
+    "pyo3"
+   ],
+   "published": 1728734400.0
+  },
+  {
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "packages": [
+    "openssl"
+   ],
+   "published": 1738497600.0
+  },
+  {
+   "group_id": "CVE-2025-29787",
+   "ids": [
+    "GHSA-94vh-gphv-8pm8",
+    "RUSTSEC-2025-0168"
+   ],
+   "informational": false,
+   "packages": [
+    "zip"
+   ],
+   "published": 1742126400.0
+  },
+  {
+   "group_id": "CVE-2025-4432",
+   "ids": [
+    "GHSA-4p46-pwfr-66x6",
+    "RUSTSEC-2025-0009"
+   ],
+   "informational": false,
+   "packages": [
+    "ring"
+   ],
+   "published": 1741262400.0
+  },
+  {
+   "group_id": "CVE-2025-4574",
+   "ids": [
+    "GHSA-pg9f-39pc-qf8g",
+    "RUSTSEC-2025-0024"
+   ],
+   "informational": false,
+   "packages": [
+    "crossbeam-channel"
+   ],
+   "published": 1744113600.0
+  },
+  {
+   "group_id": "CVE-2025-55159",
+   "ids": [
+    "GHSA-qx2v-8332-m4fv",
+    "RUSTSEC-2025-0047"
+   ],
+   "informational": false,
+   "packages": [
+    "slab"
+   ],
+   "published": 1754952320.0
+  },
+  {
+   "group_id": "CVE-2025-58160",
+   "ids": [
+    "GHSA-xwfj-jgwm-7wp5",
+    "RUSTSEC-2025-0055"
+   ],
+   "informational": false,
+   "packages": [
+    "tracing-subscriber"
+   ],
+   "published": 1756468800.0
+  },
+  {
+   "group_id": "GHSA-2rxc-gjrp-vjhx",
+   "ids": [
+    "GHSA-2rxc-gjrp-vjhx",
+    "RUSTSEC-2024-0404"
+   ],
+   "informational": true,
+   "packages": [
+    "anstream"
+   ],
+   "published": 1725796800.0
+  },
+  {
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "packages": [
+    "openssl"
+   ],
+   "published": 1743768000.0
+  },
+  {
+   "group_id": "GHSA-74r5-g7vc-j2v2",
+   "ids": [
+    "GHSA-74r5-g7vc-j2v2",
+    "RUSTSEC-2024-0346"
+   ],
+   "informational": false,
+   "packages": [
+    "zerovec-derive"
+   ],
+   "published": 1719835200.0
+  },
+  {
+   "group_id": "GHSA-8r5v-vm4m-4g25",
+   "ids": [
+    "GHSA-8r5v-vm4m-4g25",
+    "RUSTSEC-2024-0003"
+   ],
+   "informational": false,
+   "packages": [
+    "h2"
+   ],
+   "published": 1705492800.0
+  },
+  {
+   "group_id": "GHSA-j3px-q95c-9683",
+   "ids": [
+    "GHSA-j3px-q95c-9683",
+    "RUSTSEC-2024-0401"
+   ],
+   "informational": false,
+   "packages": [
+    "libz-rs-sys",
+    "libz-rs-sys-cdylib",
+    "zlib-rs"
+   ],
+   "published": 1731585600.0
+  },
+  {
+   "group_id": "GHSA-pph8-gcv7-4qj5",
+   "ids": [
+    "GHSA-pph8-gcv7-4qj5",
+    "RUSTSEC-2025-0020"
+   ],
+   "informational": false,
+   "packages": [
+    "pyo3"
+   ],
+   "published": 1743508800.0
+  },
+  {
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "packages": [
+    "openssl"
+   ],
+   "published": 1721563200.0
+  },
+  {
+   "group_id": "GHSA-q6cp-qfwq-4gcv",
+   "ids": [
+    "GHSA-q6cp-qfwq-4gcv",
+    "RUSTSEC-2024-0332"
+   ],
+   "informational": false,
+   "packages": [
+    "h2"
+   ],
+   "published": 1712145600.0
+  },
+  {
+   "group_id": "GHSA-rr8g-9fpq-6wmg",
+   "ids": [
+    "GHSA-rr8g-9fpq-6wmg",
+    "RUSTSEC-2025-0023"
+   ],
+   "informational": true,
+   "packages": [
+    "tokio"
+   ],
+   "published": 1744027200.0
+  },
+  {
+   "group_id": "GHSA-vxcf-c7mx-pg53",
+   "ids": [
+    "GHSA-vxcf-c7mx-pg53",
+    "RUSTSEC-2024-0409"
+   ],
+   "informational": false,
+   "packages": [
+    "pyo3"
+   ],
+   "published": 1733313600.0
+  },
+  {
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "packages": [
+    "hashbrown"
+   ],
+   "published": 1728648000.0
+  },
+  {
+   "group_id": "GHSA-x3f4-45xf-rjm7",
+   "ids": [
+    "GHSA-x3f4-45xf-rjm7",
+    "RUSTSEC-2024-0400"
+   ],
+   "informational": false,
+   "packages": [
+    "ruzstd"
+   ],
+   "published": 1732795200.0
+  },
+  {
+   "group_id": "GHSA-xrv3-jmcp-374j",
+   "ids": [
+    "GHSA-xrv3-jmcp-374j",
+    "RUSTSEC-2024-0347"
+   ],
+   "informational": false,
+   "packages": [
+    "zerovec"
+   ],
+   "published": 1719835200.0
+  },
+  {
+   "group_id": "RUSTSEC-2024-0436",
+   "ids": [
+    "RUSTSEC-2024-0436"
+   ],
+   "informational": true,
+   "packages": [
+    "paste"
+   ],
+   "published": 1728302400.0
+  },
+  {
+   "group_id": "RUSTSEC-2025-0010",
+   "ids": [
+    "RUSTSEC-2025-0010"
+   ],
+   "informational": true,
+   "packages": [
+    "ring"
+   ],
+   "published": 1741176000.0
+  },
+  {
+   "group_id": "RUSTSEC-2025-0056",
+   "ids": [
+    "RUSTSEC-2025-0056"
+   ],
+   "informational": true,
+   "packages": [
+    "adler"
+   ],
+   "published": 1757073600.0
+  },
+  {
+   "group_id": "RUSTSEC-2025-0134",
+   "ids": [
+    "RUSTSEC-2025-0134"
+   ],
+   "informational": true,
+   "packages": [
+    "rustls-pemfile"
+   ],
+   "published": 1764331200.0
+  }
+ ],
+ "cache_manifest": {
+  "cache_files": 2324,
+  "cache_tree_sha256": "ca256d96aae2d08a4659698ae2c501499fcb8ac3212f425c221370ef2c77f9f9"
+ },
+ "config": {
+  "T": "2024-01-01T00:00:00Z",
+  "censor": "2026-12-01T00:00:00Z",
+  "checkpoint_days": 91,
+  "max_pages": 10,
+  "min_roots": 30,
+  "min_transitive": 10,
+  "root_created_before": "2023-01-01T00:00:00Z",
+  "target_roots": 60,
+  "window_days": 730
+ },
+ "events": [
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.17"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "lag_days": 0.27134,
+   "published": "2024-11-22T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.4"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "lag_days": 0.136706,
+   "published": "2024-04-19T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "paste",
+     "1",
+     "1.0.15"
+    ]
+   ],
+   "censored": false,
+   "group_id": "RUSTSEC-2024-0436",
+   "ids": [
+    "RUSTSEC-2024-0436"
+   ],
+   "informational": true,
+   "lag_days": 155.259783,
+   "published": "2024-10-07T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.4",
+     "0.4.1"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-8r5v-vm4m-4g25",
+   "ids": [
+    "GHSA-8r5v-vm4m-4g25",
+    "RUSTSEC-2024-0003"
+   ],
+   "informational": false,
+   "lag_days": 0.332033,
+   "published": "2024-01-17T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "h2"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.4",
+     "0.4.3"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q6cp-qfwq-4gcv",
+   "ids": [
+    "GHSA-q6cp-qfwq-4gcv",
+    "RUSTSEC-2024-0332"
+   ],
+   "informational": false,
+   "lag_days": 0.257459,
+   "published": "2024-04-03T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "h2"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "h2"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.17"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "lag_days": 0.27134,
+   "published": "2024-11-22T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.4"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "lag_days": 0.136706,
+   "published": "2024-04-19T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "paste",
+     "1",
+     "1.0.15"
+    ]
+   ],
+   "censored": false,
+   "group_id": "RUSTSEC-2024-0436",
+   "ids": [
+    "RUSTSEC-2024-0436"
+   ],
+   "informational": true,
+   "lag_days": 155.259783,
+   "published": "2024-10-07T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.69"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "lag_days": 0.253404,
+   "published": "2025-02-02T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.71"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "lag_days": 0.036678,
+   "published": "2025-04-04T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.3",
+     "0.3.23"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-8r5v-vm4m-4g25",
+   "ids": [
+    "GHSA-8r5v-vm4m-4g25",
+    "RUSTSEC-2024-0003"
+   ],
+   "informational": false,
+   "lag_days": 0.330616,
+   "published": "2024-01-17T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.65"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "lag_days": 0.186762,
+   "published": "2024-07-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.4",
+     "0.4.3"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q6cp-qfwq-4gcv",
+   "ids": [
+    "GHSA-q6cp-qfwq-4gcv",
+    "RUSTSEC-2024-0332"
+   ],
+   "informational": false,
+   "lag_days": 0.257459,
+   "published": "2024-04-03T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "reqwest"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.17"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "lag_days": 0.27134,
+   "published": "2024-11-22T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.4"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "lag_days": 0.136706,
+   "published": "2024-04-19T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "paste",
+     "1",
+     "1.0.15"
+    ]
+   ],
+   "censored": false,
+   "group_id": "RUSTSEC-2024-0436",
+   "ids": [
+    "RUSTSEC-2024-0436"
+   ],
+   "informational": true,
+   "lag_days": 155.259783,
+   "published": "2024-10-07T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-rustls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "tracing-subscriber",
+     "0.3",
+     "0.3.19"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-58160",
+   "ids": [
+    "GHSA-xwfj-jgwm-7wp5",
+    "RUSTSEC-2025-0055"
+   ],
+   "informational": false,
+   "lag_days": 0.298948,
+   "published": "2025-08-29T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tracing-subscriber"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.4",
+     "0.4.1"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-8r5v-vm4m-4g25",
+   "ids": [
+    "GHSA-8r5v-vm4m-4g25",
+    "RUSTSEC-2024-0003"
+   ],
+   "informational": false,
+   "lag_days": 0.332033,
+   "published": "2024-01-17T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "axum"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.3",
+     "0.3.23"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-8r5v-vm4m-4g25",
+   "ids": [
+    "GHSA-8r5v-vm4m-4g25",
+    "RUSTSEC-2024-0003"
+   ],
+   "informational": false,
+   "lag_days": 0.330616,
+   "published": "2024-01-17T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tonic"
+  },
+  {
+   "affected_nodes": [
+    [
+     "h2",
+     "0.3",
+     "0.3.25"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q6cp-qfwq-4gcv",
+   "ids": [
+    "GHSA-q6cp-qfwq-4gcv",
+    "RUSTSEC-2024-0332"
+   ],
+   "informational": false,
+   "lag_days": 0.252698,
+   "published": "2024-04-03T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tonic"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tonic"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.17"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "lag_days": 0.27134,
+   "published": "2024-11-22T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "quinn-proto"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.21",
+     "0.21.10"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "lag_days": 0.140709,
+   "published": "2024-04-19T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "quinn-proto"
+  },
+  {
+   "affected_nodes": [
+    [
+     "shlex",
+     "1",
+     "1.2.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-58266",
+   "ids": [
+    "GHSA-r7qv-8r2h-pg27",
+    "RUSTSEC-2024-0006"
+   ],
+   "informational": false,
+   "lag_days": 0.718924,
+   "published": "2024-01-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "bindgen"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.69"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "lag_days": 0.253404,
+   "published": "2025-02-02T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "openssl"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.71"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "lag_days": 0.036678,
+   "published": "2025-04-04T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "openssl"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.65"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "lag_days": 0.186762,
+   "published": "2024-07-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "openssl"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "wit-bindgen"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.69"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "lag_days": 0.253404,
+   "published": "2025-02-02T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.71"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "lag_days": 0.036678,
+   "published": "2025-04-04T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.65"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "lag_days": 0.186762,
+   "published": "2024-07-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.69"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "lag_days": 0.253404,
+   "published": "2025-02-02T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.71"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "lag_days": 0.036678,
+   "published": "2025-04-04T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.65"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "lag_days": 0.186762,
+   "published": "2024-07-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "hyper-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "zip",
+     "2",
+     "2.2.3"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-29787",
+   "ids": [
+    "GHSA-94vh-gphv-8pm8",
+    "RUSTSEC-2025-0168"
+   ],
+   "informational": false,
+   "lag_days": 0.230507,
+   "published": "2025-03-16T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "zip"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "zip"
+  },
+  {
+   "affected_nodes": [
+    [
+     "curve25519-dalek",
+     "4",
+     "4.1.2"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-58262",
+   "ids": [
+    "GHSA-x4gp-pqpj-f43q",
+    "RUSTSEC-2024-0344"
+   ],
+   "informational": false,
+   "lag_days": 0.305961,
+   "published": "2024-06-18T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "curve25519-dalek"
+  },
+  {
+   "affected_nodes": [
+    [
+     "hashbrown",
+     "0.15",
+     "0.15.0"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-wwq9-3cpr-mm53",
+   "ids": [
+    "GHSA-wwq9-3cpr-mm53",
+    "RUSTSEC-2024-0402"
+   ],
+   "informational": false,
+   "lag_days": 24.277083,
+   "published": "2024-10-11T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "num_enum"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.69"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-24898",
+   "ids": [
+    "GHSA-rpmj-rpgj-qmpm",
+    "RUSTSEC-2025-0004"
+   ],
+   "informational": false,
+   "lag_days": 0.253404,
+   "published": "2025-02-02T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.71"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-4fcv-w3qc-ppgg",
+   "ids": [
+    "GHSA-4fcv-w3qc-ppgg",
+    "RUSTSEC-2025-0022"
+   ],
+   "informational": false,
+   "lag_days": 0.036678,
+   "published": "2025-04-04T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "openssl",
+     "0.10",
+     "0.10.65"
+    ]
+   ],
+   "censored": false,
+   "group_id": "GHSA-q445-7m23-qrmw",
+   "ids": [
+    "GHSA-q445-7m23-qrmw",
+    "RUSTSEC-2024-0357"
+   ],
+   "informational": false,
+   "lag_days": 0.186762,
+   "published": "2024-07-21T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tokio-native-tls"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.23",
+     "0.23.17"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-11738",
+   "ids": [
+    "GHSA-qg5g-gv98-5ffh",
+    "RUSTSEC-2024-0399"
+   ],
+   "informational": false,
+   "lag_days": 0.27134,
+   "published": "2024-11-22T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "ureq"
+  },
+  {
+   "affected_nodes": [
+    [
+     "rustls",
+     "0.22",
+     "0.22.3"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2024-32650",
+   "ids": [
+    "GHSA-6g7w-8wpp-frhj",
+    "RUSTSEC-2024-0336"
+   ],
+   "informational": false,
+   "lag_days": 0.139631,
+   "published": "2024-04-19T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "ureq"
+  },
+  {
+   "affected_nodes": [
+    [
+     "paste",
+     "1",
+     "1.0.15"
+    ]
+   ],
+   "censored": true,
+   "group_id": "RUSTSEC-2024-0436",
+   "ids": [
+    "RUSTSEC-2024-0436"
+   ],
+   "informational": true,
+   "lag_days": 784.5,
+   "published": "2024-10-07T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "image"
+  },
+  {
+   "affected_nodes": [
+    [
+     "tracing-subscriber",
+     "0.3",
+     "0.3.19"
+    ]
+   ],
+   "censored": false,
+   "group_id": "CVE-2025-58160",
+   "ids": [
+    "GHSA-xwfj-jgwm-7wp5",
+    "RUSTSEC-2025-0055"
+   ],
+   "informational": false,
+   "lag_days": 0.298948,
+   "published": "2025-08-29T12:00:00+00:00",
+   "rigid_into_affected": false,
+   "root": "tracing-opentelemetry"
+  }
+ ],
+ "finished_utc": "2026-12-21T15:46:07.724569+00:00",
+ "osv_records_fetched": 354,
+ "rejected": [
+  {
+   "name": "hashbrown",
+   "rank": 1,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "syn",
+   "rank": 2,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "getrandom",
+   "rank": 3,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "bitflags",
+   "rank": 4,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rand_core",
+   "rank": 5,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rand",
+   "rank": 6,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "base64",
+   "rank": 7,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "libc",
+   "rank": 8,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "quote",
+   "rank": 9,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "proc-macro2",
+   "rank": 10,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "windows-sys",
+   "rank": 11,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "thiserror-impl",
+   "rank": 12,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "thiserror",
+   "rank": 13,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "indexmap",
+   "rank": 14,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "itertools",
+   "rank": 15,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "cfg-if",
+   "rank": 16,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "memchr",
+   "rank": 17,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "unicode-ident",
+   "rank": 18,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "serde",
+   "rank": 19,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "regex-syntax",
+   "rank": 20,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "itoa",
+   "rank": 21,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rand_chacha",
+   "rank": 22,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "serde_derive",
+   "rank": 23,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "serde_json",
+   "rank": 24,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "autocfg",
+   "rank": 25,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "heck",
+   "rank": 26,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "log",
+   "rank": 27,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "once_cell",
+   "rank": 28,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "cc",
+   "rank": 29,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "regex-automata",
+   "rank": 30,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "socket2",
+   "rank": 31,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "smallvec",
+   "rank": 32,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "digest",
+   "rank": 33,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "rustix",
+   "rank": 34,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "block-buffer",
+   "rank": 35,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "cpufeatures",
+   "rank": 36,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "aho-corasick",
+   "rank": 37,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "regex",
+   "rank": 38,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "linux-raw-sys",
+   "rank": 39,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "ryu",
+   "rank": 40,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "clap",
+   "rank": 41,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "parking_lot_core",
+   "rank": 42,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "sha2",
+   "rank": 43,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "bytes",
+   "rank": 44,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "pin-project-lite",
+   "rank": 45,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "mio",
+   "rank": 46,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "http",
+   "rank": 47,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "parking_lot",
+   "rank": 48,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "windows_x86_64_msvc",
+   "rank": 49,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crypto-common",
+   "rank": 50,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "strsim",
+   "rank": 51,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "num-traits",
+   "rank": 52,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "version_check",
+   "rank": 53,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "either",
+   "rank": 54,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "winnow",
+   "rank": 55,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "windows_x86_64_gnu",
+   "rank": 56,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows-targets",
+   "rank": 57,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "windows_aarch64_msvc",
+   "rank": 58,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows_i686_msvc",
+   "rank": 59,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows_i686_gnu",
+   "rank": 60,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "semver",
+   "rank": 61,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tokio",
+   "rank": 62,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "lock_api",
+   "rank": 63,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "anyhow",
+   "rank": 64,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "zerocopy",
+   "rank": 65,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "futures-core",
+   "rank": 66,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "lazy_static",
+   "rank": 67,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows_aarch64_gnullvm",
+   "rank": 68,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows_x86_64_gnullvm",
+   "rank": 69,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "toml",
+   "rank": 70,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "shlex",
+   "rank": 71,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "futures-task",
+   "rank": 73,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "slab",
+   "rank": 74,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "idna",
+   "rank": 75,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "typenum",
+   "rank": 76,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "miniz_oxide",
+   "rank": 77,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "scopeguard",
+   "rank": 78,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "fastrand",
+   "rank": 79,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "hyper",
+   "rank": 80,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "percent-encoding",
+   "rank": 82,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crossbeam-utils",
+   "rank": 83,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "equivalent",
+   "rank": 84,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "generic-array",
+   "rank": 85,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "http-body",
+   "rank": 86,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "toml_datetime",
+   "rank": 87,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "errno",
+   "rank": 88,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "futures-channel",
+   "rank": 89,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "futures-sink",
+   "rank": 90,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "url",
+   "rank": 91,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "tracing-core",
+   "rank": 92,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "time",
+   "rank": 93,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "tracing",
+   "rank": 94,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "ppv-lite86",
+   "rank": 95,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rustc-hash",
+   "rank": 96,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "clap_lex",
+   "rank": 97,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "toml_edit",
+   "rank": 98,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "futures-io",
+   "rank": 99,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "form_urlencoded",
+   "rank": 100,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "tempfile",
+   "rank": 101,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "uuid",
+   "rank": 102,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rustls-webpki",
+   "rank": 103,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "rustversion",
+   "rank": 104,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "untrusted",
+   "rank": 105,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tokio-macros",
+   "rank": 106,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "nix",
+   "rank": 107,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "chrono",
+   "rank": 108,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "futures-macro",
+   "rank": 109,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "pkg-config",
+   "rank": 110,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "serde_core",
+   "rank": 111,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "unicode-width",
+   "rank": 112,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "synstructure",
+   "rank": 113,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "fnv",
+   "rank": 114,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tokio-util",
+   "rank": 116,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "byteorder",
+   "rank": 118,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "webpki-roots",
+   "rank": 119,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "clap_builder",
+   "rank": 120,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "darling_core",
+   "rank": 121,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "darling",
+   "rank": 122,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "darling_macro",
+   "rank": 123,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "tracing-attributes",
+   "rank": 124,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "futures",
+   "rank": 126,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "anstyle",
+   "rank": 127,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tinyvec",
+   "rank": 128,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "zeroize",
+   "rank": 129,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "foldhash",
+   "rank": 130,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "rustc_version",
+   "rank": 131,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "ring",
+   "rank": 132,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "clap_derive",
+   "rank": 133,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "httparse",
+   "rank": 134,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "signal-hook-registry",
+   "rank": 135,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "nom",
+   "rank": 136,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "futures-executor",
+   "rank": 137,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "subtle",
+   "rank": 138,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crc32fast",
+   "rank": 139,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "ahash",
+   "rank": 140,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "stable_deref_trait",
+   "rank": 141,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "wasi",
+   "rank": 142,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "flate2",
+   "rank": 143,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "tower",
+   "rank": 144,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "num-integer",
+   "rank": 145,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "time-macros",
+   "rank": 146,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "redox_syscall",
+   "rank": 147,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "anstream",
+   "rank": 148,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "thread_local",
+   "rank": 149,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "tinystr",
+   "rank": 150,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "yoke",
+   "rank": 151,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "anstyle-parse",
+   "rank": 152,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "displaydoc",
+   "rank": 153,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "time-core",
+   "rank": 154,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "iana-time-zone",
+   "rank": 155,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "async-trait",
+   "rank": 156,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "yoke-derive",
+   "rank": 157,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "sync_wrapper",
+   "rank": 158,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "zerovec",
+   "rank": 159,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "litemap",
+   "rank": 160,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crossbeam-epoch",
+   "rank": 162,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "icu_properties_data",
+   "rank": 163,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "zerovec-derive",
+   "rank": 164,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "icu_collections",
+   "rank": 165,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "icu_properties",
+   "rank": 167,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "hex",
+   "rank": 168,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "spin",
+   "rank": 169,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "writeable",
+   "rank": 170,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "memoffset",
+   "rank": 171,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "tower-service",
+   "rank": 172,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "colorchoice",
+   "rank": 173,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "anstyle-query",
+   "rank": 174,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "icu_normalizer_data",
+   "rank": 175,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "phf_shared",
+   "rank": 176,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "icu_normalizer",
+   "rank": 177,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "want",
+   "rank": 178,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "zerofrom",
+   "rank": 179,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "zmij",
+   "rank": 180,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "zerofrom-derive",
+   "rank": 181,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "serde_spanned",
+   "rank": 182,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "try-lock",
+   "rank": 183,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "zerocopy-derive",
+   "rank": 184,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "hmac",
+   "rank": 185,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "find-msvc-tools",
+   "rank": 186,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "walkdir",
+   "rank": 187,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "deranged",
+   "rank": 188,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "strum_macros",
+   "rank": 189,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "num-bigint",
+   "rank": 190,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "mime",
+   "rank": 191,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "utf8parse",
+   "rank": 192,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crossbeam-deque",
+   "rank": 193,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "strum",
+   "rank": 194,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "idna_adapter",
+   "rank": 195,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "same-file",
+   "rank": 196,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "phf",
+   "rank": 197,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "openssl-probe",
+   "rank": 198,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "ipnet",
+   "rank": 199,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "bumpalo",
+   "rank": 201,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "httpdate",
+   "rank": 202,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "num-conv",
+   "rank": 203,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "utf8_iter",
+   "rank": 204,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tinyvec_macros",
+   "rank": 205,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rustls-pki-types",
+   "rank": 206,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "cfg_aliases",
+   "rank": 207,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "sha1",
+   "rank": 208,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "pin-utils",
+   "rank": 209,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "glob",
+   "rank": 210,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "powerfmt",
+   "rank": 211,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "siphasher",
+   "rank": 212,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "adler2",
+   "rank": 213,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "jobserver",
+   "rank": 214,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "serde_urlencoded",
+   "rank": 215,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "const-oid",
+   "rank": 216,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "arrayvec",
+   "rank": 217,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "prost",
+   "rank": 219,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "rustls-native-certs",
+   "rank": 220,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "crossbeam-channel",
+   "rank": 221,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "windows_i686_gnullvm",
+   "rank": 223,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "unicode-segmentation",
+   "rank": 224,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tower-layer",
+   "rank": 225,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "prost-derive",
+   "rank": 226,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "is_terminal_polyfill",
+   "rank": 227,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "unicode-xid",
+   "rank": 228,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "sharded-slab",
+   "rank": 229,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "unicode-normalization",
+   "rank": 230,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "pin-project-internal",
+   "rank": 232,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "pin-project",
+   "rank": 233,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "atomic-waker",
+   "rank": 234,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tracing-log",
+   "rank": 235,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "proc-macro-crate",
+   "rank": 236,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "wasm-bindgen-macro-support",
+   "rank": 238,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "wasm-bindgen-macro",
+   "rank": 239,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "wasm-bindgen-shared",
+   "rank": 240,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "rayon",
+   "rank": 241,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "nu-ansi-term",
+   "rank": 242,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "rayon-core",
+   "rank": 245,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "convert_case",
+   "rank": 246,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "icu_locale_core",
+   "rank": 247,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "zerotrie",
+   "rank": 248,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "encoding_rs",
+   "rank": 249,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "event-listener",
+   "rank": 250,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "potential_utf",
+   "rank": 251,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "libloading",
+   "rank": 252,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "num_cpus",
+   "rank": 253,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "minimal-lexical",
+   "rank": 254,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "allocator-api2",
+   "rank": 255,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "bit-vec",
+   "rank": 256,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "js-sys",
+   "rank": 257,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "gimli",
+   "rank": 258,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "portable-atomic",
+   "rank": 259,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "libm",
+   "rank": 260,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "prettyplease",
+   "rank": 261,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "rustc-demangle",
+   "rank": 262,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "static_assertions",
+   "rank": 263,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "petgraph",
+   "rank": 264,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "matchers",
+   "rank": 265,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "fixedbitset",
+   "rank": 266,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows-link",
+   "rank": 267,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "vcpkg",
+   "rank": 268,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "der",
+   "rank": 270,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "axum-core",
+   "rank": 271,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "derive_more",
+   "rank": 272,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "paste",
+   "rank": 273,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "hermit-abi",
+   "rank": 274,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "tokio-stream",
+   "rank": 276,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "ident_case",
+   "rank": 277,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "simd-adler32",
+   "rank": 278,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "phf_generator",
+   "rank": 279,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "matchit",
+   "rank": 280,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "half",
+   "rank": 281,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "quick-xml",
+   "rank": 282,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "unicode-bidi",
+   "rank": 283,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "signature",
+   "rank": 284,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "r-efi",
+   "rank": 285,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "core-foundation",
+   "rank": 286,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "winapi",
+   "rank": 287,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "windows-core",
+   "rank": 288,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "termcolor",
+   "rank": 289,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "bit-set",
+   "rank": 290,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "rustls-pemfile",
+   "rank": 292,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "data-encoding",
+   "rank": 293,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "spki",
+   "rank": 294,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "ordered-float",
+   "rank": 295,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "base64ct",
+   "rank": 297,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "pkcs8",
+   "rank": 299,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "bstr",
+   "rank": 300,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "core-foundation-sys",
+   "rank": 301,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "foreign-types",
+   "rank": 302,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "unicase",
+   "rank": 303,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "foreign-types-shared",
+   "rank": 304,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "zstd-safe",
+   "rank": 305,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "windows-result",
+   "rank": 306,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "winapi-util",
+   "rank": 307,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "cipher",
+   "rank": 308,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "bytemuck",
+   "rank": 309,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "openssl-sys",
+   "rank": 310,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "toml_parser",
+   "rank": 311,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "md-5",
+   "rank": 312,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "zstd",
+   "rank": 313,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "home",
+   "rank": 314,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "num-complex",
+   "rank": 315,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "web-sys",
+   "rank": 316,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "quick-error",
+   "rank": 317,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "winapi-x86_64-pc-windows-gnu",
+   "rank": 318,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "num-rational",
+   "rank": 319,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "winapi-i686-pc-windows-gnu",
+   "rank": 320,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "hashlink",
+   "rank": 321,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "num-iter",
+   "rank": 322,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "dyn-clone",
+   "rank": 323,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "humantime",
+   "rank": 324,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "filetime",
+   "rank": 326,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "crunchy",
+   "rank": 327,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "chacha20",
+   "rank": 328,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "target-lexicon",
+   "rank": 329,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "which",
+   "rank": 332,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "windows-strings",
+   "rank": 333,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "quinn-udp",
+   "rank": 334,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "lru",
+   "rank": 335,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "security-framework",
+   "rank": 336,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "serde_yaml",
+   "rank": 337,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "quinn",
+   "rank": 338,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "dashmap",
+   "rank": 339,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "parking",
+   "rank": 340,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "textwrap",
+   "rank": 341,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "zstd-sys",
+   "rank": 342,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "crossbeam-queue",
+   "rank": 345,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "memmap2",
+   "rank": 346,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "aes",
+   "rank": 347,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "serde_with_macros",
+   "rank": 348,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "dunce",
+   "rank": 349,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "inout",
+   "rank": 350,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "pem-rfc7468",
+   "rank": 351,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "cmake",
+   "rank": 352,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "dirs-sys",
+   "rank": 353,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "prost-build",
+   "rank": 354,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "arc-swap",
+   "rank": 355,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "wasm-bindgen-futures",
+   "rank": 356,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "windows",
+   "rank": 358,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "console",
+   "rank": 359,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "dirs",
+   "rank": 360,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "pem",
+   "rank": 361,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "windows-implement",
+   "rank": 362,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "concurrent-queue",
+   "rank": 363,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "windows-interface",
+   "rank": 364,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "anstyle-wincon",
+   "rank": 365,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "serde_path_to_error",
+   "rank": 366,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "constant_time_eq",
+   "rank": 367,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "phf_codegen",
+   "rank": 368,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "async-channel",
+   "rank": 369,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "ref-cast",
+   "rank": 370,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "ref-cast-impl",
+   "rank": 371,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "pest",
+   "rank": 373,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "opaque-debug",
+   "rank": 374,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "fs_extra",
+   "rank": 375,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "async-stream",
+   "rank": 376,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "async-stream-impl",
+   "rank": 377,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "android_system_properties",
+   "rank": 378,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "derive_more-impl",
+   "rank": 379,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "phf_macros",
+   "rank": 381,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "security-framework-sys",
+   "rank": 382,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "hkdf",
+   "rank": 383,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "is-terminal",
+   "rank": 385,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "schannel",
+   "rank": 386,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "lru-slab",
+   "rank": 388,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "zeroize_derive",
+   "rank": 390,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "bincode",
+   "rank": 391,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "openssl-macros",
+   "rank": 392,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "fallible-iterator",
+   "rank": 393,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "ucd-trie",
+   "rank": 394,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "web-time",
+   "rank": 395,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "iana-time-zone-haiku",
+   "rank": 396,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "indoc",
+   "rank": 397,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "clang-sys",
+   "rank": 398,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "futures-lite",
+   "rank": 399,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "multimap",
+   "rank": 400,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "crypto-bigint",
+   "rank": 401,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "async-lock",
+   "rank": 402,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "serde_repr",
+   "rank": 405,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "mime_guess",
+   "rank": 406,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "unsafe-libyaml",
+   "rank": 407,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "num",
+   "rank": 408,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "crc",
+   "rank": 409,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "brotli-decompressor",
+   "rank": 410,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "valuable",
+   "rank": 411,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "cexpr",
+   "rank": 412,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "combine",
+   "rank": 413,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "proc-macro-error",
+   "rank": 414,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "aws-lc-sys",
+   "rank": 415,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "proc-macro-error-attr",
+   "rank": 416,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "tracing-serde",
+   "rank": 417,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "libsqlite3-sys",
+   "rank": 418,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "rand_xorshift",
+   "rank": 419,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "simdutf8",
+   "rank": 420,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "aws-lc-rs",
+   "rank": 421,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "png",
+   "rank": 422,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "brotli",
+   "rank": 423,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "event-listener-strategy",
+   "rank": 424,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "toml_writer",
+   "rank": 425,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "atty",
+   "rank": 427,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "pest_meta",
+   "rank": 428,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "jiff",
+   "rank": 429,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "pest_generator",
+   "rank": 430,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "fancy-regex",
+   "rank": 433,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "camino",
+   "rank": 434,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "crc-catalog",
+   "rank": 435,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "instant",
+   "rank": 436,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "sct",
+   "rank": 437,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "base16ct",
+   "rank": 438,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "criterion-plot",
+   "rank": 439,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "urlencoding",
+   "rank": 440,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "bitvec",
+   "rank": 441,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "linked-hash-map",
+   "rank": 442,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "serde_derive_internals",
+   "rank": 443,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "schemars_derive",
+   "rank": 444,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "cast",
+   "rank": 445,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "xattr",
+   "rank": 446,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "ff",
+   "rank": 447,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "tap",
+   "rank": 448,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "radium",
+   "rank": 450,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "num_enum_derive",
+   "rank": 451,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "wasmparser",
+   "rank": 452,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "group",
+   "rank": 453,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "zlib-rs",
+   "rank": 455,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "utf-8",
+   "rank": 456,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "alloc-stdlib",
+   "rank": 457,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "arrayref",
+   "rank": 458,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "oorandom",
+   "rank": 459,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "wyz",
+   "rank": 460,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "funty",
+   "rank": 461,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "alloc-no-stdlib",
+   "rank": 463,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "pyo3-build-config",
+   "rank": 464,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "rand_pcg",
+   "rank": 465,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "sec1",
+   "rank": 466,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "aead",
+   "rank": 467,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "ciborium-io",
+   "rank": 468,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "ciborium-ll",
+   "rank": 469,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "ciborium",
+   "rank": 470,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "hybrid-array",
+   "rank": 471,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "twox-hash",
+   "rank": 473,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "ed25519",
+   "rank": 474,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "tinytemplate",
+   "rank": 477,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "signal-hook",
+   "rank": 478,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "pbkdf2",
+   "rank": 479,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 8
+  },
+  {
+   "name": "wasip2",
+   "rank": 480,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "globset",
+   "rank": 481,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "pyo3-macros-backend",
+   "rank": 482,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "pyo3-macros",
+   "rank": 483,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "tar",
+   "rank": 485,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "yansi",
+   "rank": 486,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "universal-hash",
+   "rank": 487,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "rfc6979",
+   "rank": 488,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "wasm-bindgen-backend",
+   "rank": 489,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "whoami",
+   "rank": 490,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "polling",
+   "rank": 491,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "ed25519-dalek",
+   "rank": 492,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "pyo3-ffi",
+   "rank": 493,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "csv",
+   "rank": 494,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "csv-core",
+   "rank": 495,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "opentelemetry_sdk",
+   "rank": 496,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "erased-serde",
+   "rank": 497,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "stringprep",
+   "rank": 498,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "cookie",
+   "rank": 499,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 7
+  },
+  {
+   "name": "tonic-build",
+   "rank": 500,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "ctr",
+   "rank": 501,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "tiny-keccak",
+   "rank": 502,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "num-derive",
+   "rank": 503,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "cargo-platform",
+   "rank": 504,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "wait-timeout",
+   "rank": 506,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "jni-sys",
+   "rank": 507,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 5
+  },
+  {
+   "name": "async-compression",
+   "rank": 508,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "num_threads",
+   "rank": 509,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "option-ext",
+   "rank": 511,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "unicode-properties",
+   "rank": 512,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "once_cell_polyfill",
+   "rank": 513,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "pkcs1",
+   "rank": 515,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "plotters-backend",
+   "rank": 516,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "plotters-svg",
+   "rank": 518,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "rustls-platform-verifier",
+   "rank": 519,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "anes",
+   "rank": 520,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "adler",
+   "rank": 523,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "libredox",
+   "rank": 524,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "block-padding",
+   "rank": 525,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "new_debug_unreachable",
+   "rank": 526,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "curve25519-dalek-derive",
+   "rank": 528,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "atoi",
+   "rank": 529,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "colored",
+   "rank": 531,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "similar",
+   "rank": 532,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "borsh",
+   "rank": 533,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "ctor",
+   "rank": 535,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "fdeflate",
+   "rank": 536,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "polyval",
+   "rank": 537,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 9
+  },
+  {
+   "name": "outref",
+   "rank": 538,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "winreg",
+   "rank": 540,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "libz-sys",
+   "rank": 543,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 4
+  },
+  {
+   "name": "iri-string",
+   "rank": 544,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "env_filter",
+   "rank": 545,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "indicatif",
+   "rank": 546,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "regex-lite",
+   "rank": 549,
+   "reason": "created_after_cutoff"
+  },
+  {
+   "name": "wasm-encoder",
+   "rank": 550,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "derive_builder_core",
+   "rank": 552,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "diff",
+   "rank": 553,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "hostname",
+   "rank": 554,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "futures-timer",
+   "rank": 555,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "sha1_smol",
+   "rank": 556,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "unarray",
+   "rank": 557,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 0
+  },
+  {
+   "name": "terminal_size",
+   "rank": 558,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 3
+  },
+  {
+   "name": "serde_bytes",
+   "rank": 559,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 1
+  },
+  {
+   "name": "blake3",
+   "rank": 560,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  },
+  {
+   "name": "derive_builder_macro",
+   "rank": 562,
+   "reason": "repository_already_sampled"
+  },
+  {
+   "name": "litrs",
+   "rank": 563,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 2
+  },
+  {
+   "name": "compact_str",
+   "rank": 565,
+   "reason": "fewer_than_min_transitive",
+   "transitive": 6
+  }
+ ],
+ "requests": 1659,
+ "sample": [
+  {
+   "controls": {
+    "activity_prior_365d": 5,
+    "age_days": 2127.054,
+    "crate_size": 159977
+   },
+   "created_at": "2018-03-05T22:42:24.332661Z",
+   "name": "futures-util",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 11,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 1,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": [
+     [
+      "futures-macro",
+      "0.3"
+     ]
+    ]
+   },
+   "rank": 72,
+   "repository": "https://github.com/rust-lang/futures-rs",
+   "resolver_problems": {},
+   "root_version_T": "0.3.30"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 22,
+    "age_days": 2682.709,
+    "crate_size": 326936
+   },
+   "created_at": "2016-08-27T06:58:30.801463Z",
+   "name": "rustls",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 12,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 2,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 81,
+   "repository": "https://github.com/rustls/rustls",
+   "resolver_problems": {},
+   "root_version_T": "0.22.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 8,
+    "age_days": 2488.082,
+    "crate_size": 166374
+   },
+   "created_at": "2017-03-09T22:02:00.510015Z",
+   "name": "h2",
+   "predictors": {
+    "B1_direct": 11,
+    "B2_transitive": 20,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 12,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 115,
+   "repository": "https://github.com/hyperium/h2",
+   "resolver_problems": {},
+   "root_version_T": "0.4.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 7,
+    "age_days": 2503.769,
+    "crate_size": 30541
+   },
+   "created_at": "2017-02-22T05:32:09.54644Z",
+   "name": "tokio-rustls",
+   "predictors": {
+    "B1_direct": 3,
+    "B2_transitive": 15,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 5,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 117,
+   "repository": "https://github.com/rustls/tokio-rustls",
+   "resolver_problems": {},
+   "root_version_T": "0.25.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 10,
+    "age_days": 2632.271,
+    "crate_size": 158448
+   },
+   "created_at": "2016-10-16T17:29:41.599749Z",
+   "name": "reqwest",
+   "predictors": {
+    "B1_direct": 23,
+    "B2_transitive": 66,
+    "B3_max_fanout": 23,
+    "H2_extra_constraints": 60,
+    "H_rigid_cut": 0,
+    "max_parents": 8,
+    "rebuild_depth": 10,
+    "rigid_nodes": []
+   },
+   "rank": 125,
+   "repository": "https://github.com/seanmonstar/reqwest",
+   "resolver_problems": {},
+   "root_version_T": "0.11.23"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 1172.353,
+    "crate_size": 48693
+   },
+   "created_at": "2020-10-15T15:31:04.542638Z",
+   "name": "icu_provider",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 18,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 24,
+    "H_rigid_cut": 0,
+    "max_parents": 7,
+    "rebuild_depth": 9,
+    "rigid_nodes": []
+   },
+   "rank": 161,
+   "repository": "https://github.com/unicode-org/icu4x",
+   "resolver_problems": {},
+   "root_version_T": "1.4.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 3,
+    "age_days": 2640.599,
+    "crate_size": 30195
+   },
+   "created_at": "2016-10-08T09:37:41.910219Z",
+   "name": "hyper-rustls",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 39,
+    "B3_max_fanout": 15,
+    "H2_extra_constraints": 25,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 166,
+   "repository": "https://github.com/rustls/hyper-rustls",
+   "resolver_problems": {},
+   "root_version_T": "0.24.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 1648.079,
+    "crate_size": 196312
+   },
+   "created_at": "2019-06-27T22:06:39.700601Z",
+   "name": "tracing-subscriber",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 11,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 3,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 4,
+    "rigid_nodes": []
+   },
+   "rank": 200,
+   "repository": "https://github.com/tokio-rs/tracing",
+   "resolver_problems": {},
+   "root_version_T": "0.3.18"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 9,
+    "age_days": 2690.135,
+    "crate_size": 286994
+   },
+   "created_at": "2016-08-19T20:44:53.178735Z",
+   "name": "object",
+   "predictors": {
+    "B1_direct": 3,
+    "B2_transitive": 15,
+    "B3_max_fanout": 3,
+    "H2_extra_constraints": 5,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 218,
+   "repository": "https://github.com/gimli-rs/object",
+   "resolver_problems": {},
+   "root_version_T": "0.32.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 5,
+    "age_days": 1606.248,
+    "crate_size": 57072
+   },
+   "created_at": "2019-08-08T18:03:22.855604Z",
+   "name": "schemars",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 13,
+    "B3_max_fanout": 4,
+    "H2_extra_constraints": 13,
+    "H_rigid_cut": 1,
+    "max_parents": 6,
+    "rebuild_depth": 8,
+    "rigid_nodes": [
+     [
+      "schemars_derive",
+      "0.8"
+     ]
+    ]
+   },
+   "rank": 222,
+   "repository": "https://github.com/GREsau/schemars",
+   "resolver_problems": {},
+   "root_version_T": "0.8.16"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 3,
+    "age_days": 715.986,
+    "crate_size": 54182
+   },
+   "created_at": "2022-01-15T00:20:07.067925Z",
+   "name": "hyper-util",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 16,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 231,
+   "repository": "https://github.com/hyperium/hyper-util",
+   "resolver_problems": {},
+   "root_version_T": "0.1.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 2126.816,
+    "crate_size": 181935
+   },
+   "created_at": "2018-03-06T04:24:26.947567Z",
+   "name": "wasm-bindgen",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 12,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 9,
+    "H_rigid_cut": 4,
+    "max_parents": 4,
+    "rebuild_depth": 8,
+    "rigid_nodes": [
+     [
+      "wasm-bindgen-backend",
+      "0.2"
+     ],
+     [
+      "wasm-bindgen-macro",
+      "0.2"
+     ],
+     [
+      "wasm-bindgen-macro-support",
+      "0.2"
+     ],
+     [
+      "wasm-bindgen-shared",
+      "0.2"
+     ]
+    ]
+   },
+   "rank": 237,
+   "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+   "resolver_problems": {},
+   "root_version_T": "0.2.89"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 432.14,
+    "crate_size": 10368
+   },
+   "created_at": "2022-10-25T20:37:59.77338Z",
+   "name": "http-body-util",
+   "predictors": {
+    "B1_direct": 5,
+    "B2_transitive": 10,
+    "B3_max_fanout": 5,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 4,
+    "rigid_nodes": []
+   },
+   "rank": 243,
+   "repository": "https://github.com/hyperium/http-body",
+   "resolver_problems": {},
+   "root_version_T": "0.1.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 2487.808,
+    "crate_size": 117153
+   },
+   "created_at": "2017-03-10T04:36:50.296787Z",
+   "name": "tower-http",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 14,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 8,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 244,
+   "repository": "https://github.com/tower-rs/tower-http",
+   "resolver_problems": {},
+   "root_version_T": "0.5.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 23,
+    "age_days": 892.422,
+    "crate_size": 149459
+   },
+   "created_at": "2021-07-22T13:52:05.710239Z",
+   "name": "axum",
+   "predictors": {
+    "B1_direct": 26,
+    "B2_transitive": 56,
+    "B3_max_fanout": 26,
+    "H2_extra_constraints": 84,
+    "H_rigid_cut": 1,
+    "max_parents": 10,
+    "rebuild_depth": 11,
+    "rigid_nodes": [
+     [
+      "pin-project-internal",
+      "1"
+     ]
+    ]
+   },
+   "rank": 269,
+   "repository": "https://github.com/tokio-rs/axum",
+   "resolver_problems": {},
+   "root_version_T": "0.7.3"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 3260.352,
+    "crate_size": 36524
+   },
+   "created_at": "2015-01-27T15:33:08.586936Z",
+   "name": "env_logger",
+   "predictors": {
+    "B1_direct": 5,
+    "B2_transitive": 12,
+    "B3_max_fanout": 5,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 275,
+   "repository": "https://github.com/rust-cli/env_logger",
+   "resolver_problems": {},
+   "root_version_T": "0.10.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 2584.102,
+    "crate_size": 40807
+   },
+   "created_at": "2016-12-03T21:33:01.794743Z",
+   "name": "addr2line",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 24,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 6,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 8,
+    "rigid_nodes": []
+   },
+   "rank": 291,
+   "repository": "https://github.com/gimli-rs/addr2line",
+   "resolver_problems": {},
+   "root_version_T": "0.21.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 8,
+    "age_days": 2303.195,
+    "crate_size": 42091
+   },
+   "created_at": "2017-09-10T19:19:37.407643Z",
+   "name": "prost-types",
+   "predictors": {
+    "B1_direct": 1,
+    "B2_transitive": 10,
+    "B3_max_fanout": 5,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 296,
+   "repository": "https://github.com/tokio-rs/prost",
+   "resolver_problems": {},
+   "root_version_T": "0.12.3"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 3126.65,
+    "crate_size": 77299
+   },
+   "created_at": "2015-06-10T08:23:39.379972Z",
+   "name": "backtrace",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 10,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 1,
+    "H_rigid_cut": 0,
+    "max_parents": 2,
+    "rebuild_depth": 3,
+    "rigid_nodes": []
+   },
+   "rank": 298,
+   "repository": "https://github.com/rust-lang/backtrace-rs",
+   "resolver_problems": {},
+   "root_version_T": "0.3.69"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 1992.712,
+    "crate_size": 95739
+   },
+   "created_at": "2018-07-18T06:55:22.955614Z",
+   "name": "tonic",
+   "predictors": {
+    "B1_direct": 19,
+    "B2_transitive": 67,
+    "B3_max_fanout": 20,
+    "H2_extra_constraints": 93,
+    "H_rigid_cut": 2,
+    "max_parents": 12,
+    "rebuild_depth": 11,
+    "rigid_nodes": [
+     [
+      "async-stream-impl",
+      "0.3"
+     ],
+     [
+      "pin-project-internal",
+      "1"
+     ]
+    ]
+   },
+   "rank": 325,
+   "repository": "https://github.com/grpc/grpc-rust",
+   "resolver_problems": {},
+   "root_version_T": "0.10.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 11,
+    "age_days": 1916.155,
+    "crate_size": 166677
+   },
+   "created_at": "2018-10-02T20:17:22.135216Z",
+   "name": "quinn-proto",
+   "predictors": {
+    "B1_direct": 9,
+    "B2_transitive": 35,
+    "B3_max_fanout": 9,
+    "H2_extra_constraints": 18,
+    "H_rigid_cut": 1,
+    "max_parents": 4,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 330,
+   "repository": "https://github.com/quinn-rs/quinn",
+   "resolver_problems": {},
+   "root_version_T": "0.10.6"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 9,
+    "age_days": 3327.573,
+    "crate_size": 219972
+   },
+   "created_at": "2014-11-21T10:14:40.304798Z",
+   "name": "bindgen",
+   "predictors": {
+    "B1_direct": 15,
+    "B2_transitive": 29,
+    "B3_max_fanout": 15,
+    "H2_extra_constraints": 8,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 331,
+   "repository": "https://github.com/rust-lang/rust-bindgen",
+   "resolver_problems": {},
+   "root_version_T": "0.69.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 10,
+    "age_days": 2327.09,
+    "crate_size": 126494
+   },
+   "created_at": "2017-08-17T21:50:27.31267Z",
+   "name": "serde_with",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 13,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 13,
+    "H_rigid_cut": 3,
+    "max_parents": 5,
+    "rebuild_depth": 9,
+    "rigid_nodes": [
+     [
+      "darling_core",
+      "0.20"
+     ],
+     [
+      "darling_macro",
+      "0.20"
+     ],
+     [
+      "serde_with_macros",
+      "3"
+     ]
+    ]
+   },
+   "rank": 343,
+   "repository": "https://github.com/jonasbb/serde_with/",
+   "resolver_problems": {},
+   "root_version_T": "3.4.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 17,
+    "age_days": 3327.712,
+    "crate_size": 266311
+   },
+   "created_at": "2014-11-21T06:54:00.684701Z",
+   "name": "openssl",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 15,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 6,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 344,
+   "repository": "https://github.com/rust-openssl/rust-openssl",
+   "resolver_problems": {},
+   "root_version_T": "0.10.62"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 2480.299,
+    "crate_size": 59858
+   },
+   "created_at": "2017-03-17T16:50:05.505222Z",
+   "name": "tungstenite",
+   "predictors": {
+    "B1_direct": 11,
+    "B2_transitive": 38,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 1,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 357,
+   "repository": "https://github.com/snapview/tungstenite-rs",
+   "resolver_problems": {},
+   "root_version_T": "0.21.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 2360.936,
+    "crate_size": 17729
+   },
+   "created_at": "2017-07-15T01:32:03.27574Z",
+   "name": "hyper-timeout",
+   "predictors": {
+    "B1_direct": 5,
+    "B2_transitive": 30,
+    "B3_max_fanout": 10,
+    "H2_extra_constraints": 28,
+    "H_rigid_cut": 1,
+    "max_parents": 7,
+    "rebuild_depth": 9,
+    "rigid_nodes": [
+     [
+      "pin-project-internal",
+      "1"
+     ]
+    ]
+   },
+   "rank": 372,
+   "repository": "https://github.com/hjr3/hyper-timeout",
+   "resolver_problems": {},
+   "root_version_T": "0.5.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 16,
+    "age_days": 775.173,
+    "crate_size": 3883
+   },
+   "created_at": "2021-11-16T19:50:30.74319Z",
+   "name": "wit-bindgen",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 31,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 33,
+    "H_rigid_cut": 0,
+    "max_parents": 6,
+    "rebuild_depth": 11,
+    "rigid_nodes": []
+   },
+   "rank": 380,
+   "repository": "https://github.com/bytecodealliance/wit-bindgen",
+   "resolver_problems": {},
+   "root_version_T": "0.16.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 2480.272,
+    "crate_size": 28159
+   },
+   "created_at": "2017-03-17T17:27:49.033103Z",
+   "name": "tokio-tungstenite",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 50,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 17,
+    "H_rigid_cut": 1,
+    "max_parents": 5,
+    "rebuild_depth": 8,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 384,
+   "repository": "https://github.com/snapview/tokio-tungstenite",
+   "resolver_problems": {},
+   "root_version_T": "0.21.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 0,
+    "age_days": 2608.12,
+    "crate_size": 29008
+   },
+   "created_at": "2016-11-09T21:07:37.761548Z",
+   "name": "native-tls",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 18,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 7,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 387,
+   "repository": "https://github.com/rust-native-tls/rust-native-tls",
+   "resolver_problems": {},
+   "root_version_T": "0.2.11"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 2552.055,
+    "crate_size": 15052
+   },
+   "created_at": "2017-01-04T22:41:13.366514Z",
+   "name": "hyper-tls",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 46,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 45,
+    "H_rigid_cut": 1,
+    "max_parents": 7,
+    "rebuild_depth": 9,
+    "rigid_nodes": [
+     [
+      "pin-project-internal",
+      "1"
+     ]
+    ]
+   },
+   "rank": 389,
+   "repository": "https://github.com/hyperium/hyper-tls",
+   "resolver_problems": {},
+   "root_version_T": "0.6.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 3327.626,
+    "crate_size": 65789
+   },
+   "created_at": "2014-11-21T08:59:07.181279Z",
+   "name": "zip",
+   "predictors": {
+    "B1_direct": 11,
+    "B2_transitive": 38,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 22,
+    "H_rigid_cut": 1,
+    "max_parents": 5,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "time-core",
+      "0.1"
+     ]
+    ]
+   },
+   "rank": 403,
+   "repository": "https://github.com/zip-rs/zip2",
+   "resolver_problems": {},
+   "root_version_T": "0.6.6"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 7,
+    "age_days": 2579.782,
+    "crate_size": 305441
+   },
+   "created_at": "2016-12-08T05:13:57.620503Z",
+   "name": "curve25519-dalek",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 12,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 404,
+   "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+   "resolver_problems": {},
+   "root_version_T": "4.1.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 13,
+    "age_days": 2329.325,
+    "crate_size": 35415
+   },
+   "created_at": "2017-08-15T16:12:13.19679Z",
+   "name": "pest_derive",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 21,
+    "B3_max_fanout": 5,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 1,
+    "max_parents": 4,
+    "rebuild_depth": 10,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 426,
+   "repository": "https://github.com/pest-parser/pest",
+   "resolver_problems": {},
+   "root_version_T": "2.7.5"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 2220.012,
+    "crate_size": 110088
+   },
+   "created_at": "2017-12-02T23:43:19.376458Z",
+   "name": "criterion",
+   "predictors": {
+    "B1_direct": 18,
+    "B2_transitive": 45,
+    "B3_max_fanout": 18,
+    "H2_extra_constraints": 21,
+    "H_rigid_cut": 1,
+    "max_parents": 4,
+    "rebuild_depth": 9,
+    "rigid_nodes": [
+     [
+      "clap_builder",
+      "4"
+     ]
+    ]
+   },
+   "rank": 431,
+   "repository": "https://github.com/criterion-rs/criterion.rs",
+   "resolver_problems": {},
+   "root_version_T": "0.5.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 3,
+    "age_days": 1514.138,
+    "crate_size": 70114
+   },
+   "created_at": "2019-11-08T20:41:11.251122Z",
+   "name": "opentelemetry",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 14,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 1,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 432,
+   "repository": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry",
+   "resolver_problems": {},
+   "root_version_T": "0.21.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 8,
+    "age_days": 1875.992,
+    "crate_size": 18578
+   },
+   "created_at": "2018-11-12T00:11:02.762349Z",
+   "name": "num_enum",
+   "predictors": {
+    "B1_direct": 1,
+    "B2_transitive": 12,
+    "B3_max_fanout": 4,
+    "H2_extra_constraints": 5,
+    "H_rigid_cut": 3,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": [
+     [
+      "num_enum_derive",
+      "0.7"
+     ],
+     [
+      "toml_datetime",
+      "0.6"
+     ],
+     [
+      "toml_edit",
+      "0.20"
+     ]
+    ]
+   },
+   "rank": 449,
+   "repository": "https://github.com/illicitonion/num_enum",
+   "resolver_problems": {},
+   "root_version_T": "0.7.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 1367.397,
+    "crate_size": 20676
+   },
+   "created_at": "2020-04-03T14:28:46.429426Z",
+   "name": "tokio-native-tls",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 21,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 7,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 8,
+    "rigid_nodes": []
+   },
+   "rank": 454,
+   "repository": "https://github.com/tokio-rs/tls",
+   "resolver_problems": {},
+   "root_version_T": "0.3.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 16,
+    "age_days": 1487.286,
+    "crate_size": 63198
+   },
+   "created_at": "2019-12-05T17:07:27.394753Z",
+   "name": "elliptic-curve",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 10,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 10,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 4,
+    "rigid_nodes": []
+   },
+   "rank": 462,
+   "repository": "https://github.com/RustCrypto/traits",
+   "resolver_problems": {},
+   "root_version_T": "0.13.8"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 17,
+    "age_days": 1888.013,
+    "crate_size": 31406
+   },
+   "created_at": "2018-10-30T23:40:45.698779Z",
+   "name": "ecdsa",
+   "predictors": {
+    "B1_direct": 3,
+    "B2_transitive": 16,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 17,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 472,
+   "repository": "https://github.com/RustCrypto/signatures",
+   "resolver_problems": {},
+   "root_version_T": "0.16.9"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 9,
+    "age_days": 2352.23,
+    "crate_size": 434263
+   },
+   "created_at": "2017-07-23T18:28:44.917432Z",
+   "name": "pyo3",
+   "predictors": {
+    "B1_direct": 9,
+    "B2_transitive": 22,
+    "B3_max_fanout": 9,
+    "H2_extra_constraints": 12,
+    "H_rigid_cut": 3,
+    "max_parents": 4,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "pyo3-ffi",
+      "0.20"
+     ],
+     [
+      "pyo3-macros",
+      "0.20"
+     ],
+     [
+      "pyo3-macros-backend",
+      "0.20"
+     ]
+    ]
+   },
+   "rank": 475,
+   "repository": "https://github.com/pyo3/pyo3",
+   "resolver_problems": {},
+   "root_version_T": "0.20.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 1614.987,
+    "crate_size": 67502
+   },
+   "created_at": "2019-07-31T00:18:26.586068Z",
+   "name": "flume",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 10,
+    "B3_max_fanout": 4,
+    "H2_extra_constraints": 0,
+    "H_rigid_cut": 0,
+    "max_parents": 1,
+    "rebuild_depth": 4,
+    "rigid_nodes": []
+   },
+   "rank": 476,
+   "repository": "https://github.com/zesterer/flume",
+   "resolver_problems": {},
+   "root_version_T": "0.11.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 2532.572,
+    "crate_size": 24535
+   },
+   "created_at": "2017-01-24T10:16:04.030507Z",
+   "name": "cargo_metadata",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 14,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 1,
+    "max_parents": 5,
+    "rebuild_depth": 8,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 484,
+   "repository": "https://github.com/oli-obk/cargo_metadata",
+   "resolver_problems": {},
+   "root_version_T": "0.18.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 8,
+    "age_days": 2018.649,
+    "crate_size": 114348
+   },
+   "created_at": "2018-06-22T08:25:15.267842Z",
+   "name": "ureq",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 26,
+    "B3_max_fanout": 8,
+    "H2_extra_constraints": 9,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 505,
+   "repository": "https://github.com/algesten/ureq",
+   "resolver_problems": {},
+   "root_version_T": "2.9.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 15,
+    "age_days": 1986.645,
+    "crate_size": 80048
+   },
+   "created_at": "2018-07-24T08:31:14.033066Z",
+   "name": "rsa",
+   "predictors": {
+    "B1_direct": 12,
+    "B2_transitive": 32,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 22,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 510,
+   "repository": "https://github.com/RustCrypto/RSA",
+   "resolver_problems": {},
+   "root_version_T": "0.9.6"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 1712.276,
+    "crate_size": 143975
+   },
+   "created_at": "2019-04-24T17:22:34.929046Z",
+   "name": "plotters",
+   "predictors": {
+    "B1_direct": 10,
+    "B2_transitive": 49,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 26,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 514,
+   "repository": "https://github.com/plotters-rs/plotters",
+   "resolver_problems": {},
+   "root_version_T": "0.3.5"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 3328.164,
+    "crate_size": 290618
+   },
+   "created_at": "2014-11-20T20:03:29.764042Z",
+   "name": "image",
+   "predictors": {
+    "B1_direct": 11,
+    "B2_transitive": 37,
+    "B3_max_fanout": 11,
+    "H2_extra_constraints": 22,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 9,
+    "rigid_nodes": []
+   },
+   "rank": 517,
+   "repository": "https://github.com/image-rs/image",
+   "resolver_problems": {},
+   "root_version_T": "0.24.7"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 2609.972,
+    "crate_size": 105028
+   },
+   "created_at": "2016-11-08T00:40:20.801845Z",
+   "name": "jni",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 15,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 1,
+    "max_parents": 3,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 521,
+   "repository": "https://github.com/jni-rs/jni-rs",
+   "resolver_problems": {},
+   "root_version_T": "0.21.1"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 1,
+    "age_days": 2104.239,
+    "crate_size": 15438
+   },
+   "created_at": "2018-03-28T18:15:46.838444Z",
+   "name": "redox_users",
+   "predictors": {
+    "B1_direct": 5,
+    "B2_transitive": 22,
+    "B3_max_fanout": 5,
+    "H2_extra_constraints": 10,
+    "H_rigid_cut": 2,
+    "max_parents": 4,
+    "rebuild_depth": 7,
+    "rigid_nodes": [
+     [
+      "libredox",
+      "0.0.1"
+     ],
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 522,
+   "repository": "https://gitlab.redox-os.org/redox-os/users",
+   "resolver_problems": {},
+   "root_version_T": "0.4.4"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 5,
+    "age_days": 2387.258,
+    "crate_size": 198527
+   },
+   "created_at": "2017-06-18T17:47:46.015744Z",
+   "name": "proptest",
+   "predictors": {
+    "B1_direct": 12,
+    "B2_transitive": 25,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 9,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 527,
+   "repository": "https://github.com/proptest-rs/proptest",
+   "resolver_problems": {},
+   "root_version_T": "1.4.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 6,
+    "age_days": 1688.542,
+    "crate_size": 47613
+   },
+   "created_at": "2019-05-18T10:59:20.102722Z",
+   "name": "async-io",
+   "predictors": {
+    "B1_direct": 10,
+    "B2_transitive": 19,
+    "B3_max_fanout": 10,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 0,
+    "max_parents": 5,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 530,
+   "repository": "https://github.com/smol-rs/async-io",
+   "resolver_problems": {},
+   "root_version_T": "2.2.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 1915.377,
+    "crate_size": 63434
+   },
+   "created_at": "2018-10-03T14:56:31.983054Z",
+   "name": "p256",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 31,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 35,
+    "H_rigid_cut": 0,
+    "max_parents": 7,
+    "rebuild_depth": 9,
+    "rigid_nodes": []
+   },
+   "rank": 534,
+   "repository": "https://github.com/RustCrypto/elliptic-curves",
+   "resolver_problems": {},
+   "root_version_T": "0.13.2"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 2981.021,
+    "crate_size": 48775
+   },
+   "created_at": "2015-11-02T23:29:26.499058Z",
+   "name": "jsonwebtoken",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 30,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 17,
+    "H_rigid_cut": 3,
+    "max_parents": 4,
+    "rebuild_depth": 8,
+    "rigid_nodes": [
+     [
+      "thiserror-impl",
+      "1"
+     ],
+     [
+      "time-core",
+      "0.1"
+     ],
+     [
+      "time-macros",
+      "0.2"
+     ]
+    ]
+   },
+   "rank": 539,
+   "repository": "https://github.com/Keats/jsonwebtoken",
+   "resolver_problems": {},
+   "root_version_T": "9.2.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 4,
+    "age_days": 1502.177,
+    "crate_size": 135369
+   },
+   "created_at": "2019-11-20T19:44:36.014947Z",
+   "name": "tracing-opentelemetry",
+   "predictors": {
+    "B1_direct": 8,
+    "B2_transitive": 47,
+    "B3_max_fanout": 12,
+    "H2_extra_constraints": 34,
+    "H_rigid_cut": 2,
+    "max_parents": 6,
+    "rebuild_depth": 9,
+    "rigid_nodes": [
+     [
+      "futures-macro",
+      "0.3"
+     ],
+     [
+      "thiserror-impl",
+      "1"
+     ]
+    ]
+   },
+   "rank": 541,
+   "repository": "https://github.com/tokio-rs/tracing-opentelemetry",
+   "resolver_problems": {},
+   "root_version_T": "0.22.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 3,
+    "age_days": 1863.538,
+    "crate_size": 123825
+   },
+   "created_at": "2018-11-24T11:05:02.696017Z",
+   "name": "num-bigint-dig",
+   "predictors": {
+    "B1_direct": 9,
+    "B2_transitive": 17,
+    "B3_max_fanout": 9,
+    "H2_extra_constraints": 7,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 542,
+   "repository": "https://github.com/dignifiedquire/num-bigint",
+   "resolver_problems": {},
+   "root_version_T": "0.8.4"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 5,
+    "age_days": 2403.287,
+    "crate_size": 23240
+   },
+   "created_at": "2017-06-02T17:07:01.532559Z",
+   "name": "predicates",
+   "predictors": {
+    "B1_direct": 7,
+    "B2_transitive": 14,
+    "B3_max_fanout": 7,
+    "H2_extra_constraints": 4,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 547,
+   "repository": "https://github.com/assert-rs/predicates-rs",
+   "resolver_problems": {},
+   "root_version_T": "3.0.4"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 28,
+    "age_days": 3081.14,
+    "crate_size": 169032
+   },
+   "created_at": "2015-07-25T20:38:16.491593Z",
+   "name": "sysinfo",
+   "predictors": {
+    "B1_direct": 4,
+    "B2_transitive": 10,
+    "B3_max_fanout": 4,
+    "H2_extra_constraints": 5,
+    "H_rigid_cut": 0,
+    "max_parents": 4,
+    "rebuild_depth": 7,
+    "rigid_nodes": []
+   },
+   "rank": 548,
+   "repository": "https://github.com/GuillaumeGomez/sysinfo",
+   "resolver_problems": {},
+   "root_version_T": "0.30.3"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 0,
+    "age_days": 2702.147,
+    "crate_size": 35456
+   },
+   "created_at": "2016-08-07T20:28:43.953501Z",
+   "name": "derive_builder",
+   "predictors": {
+    "B1_direct": 1,
+    "B2_transitive": 12,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 11,
+    "H_rigid_cut": 4,
+    "max_parents": 4,
+    "rebuild_depth": 10,
+    "rigid_nodes": [
+     [
+      "darling_core",
+      "0.14"
+     ],
+     [
+      "darling_macro",
+      "0.14"
+     ],
+     [
+      "derive_builder_core",
+      "0.12"
+     ],
+     [
+      "derive_builder_macro",
+      "0.12"
+     ]
+    ]
+   },
+   "rank": 551,
+   "repository": "https://github.com/colin-kiegel/rust-derive-builder",
+   "resolver_problems": {},
+   "root_version_T": "0.12.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 0,
+    "age_days": 2642.1,
+    "crate_size": 9244
+   },
+   "created_at": "2016-10-06T21:35:47.726226Z",
+   "name": "ghash",
+   "predictors": {
+    "B1_direct": 2,
+    "B2_transitive": 10,
+    "B3_max_fanout": 4,
+    "H2_extra_constraints": 2,
+    "H_rigid_cut": 0,
+    "max_parents": 2,
+    "rebuild_depth": 6,
+    "rigid_nodes": []
+   },
+   "rank": 561,
+   "repository": "https://github.com/RustCrypto/universal-hashes",
+   "resolver_problems": {},
+   "root_version_T": "0.5.0"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 2,
+    "age_days": 1598.059,
+    "crate_size": 148991
+   },
+   "created_at": "2019-08-16T22:34:48.520552Z",
+   "name": "aes-gcm",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 19,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 12,
+    "H_rigid_cut": 0,
+    "max_parents": 3,
+    "rebuild_depth": 8,
+    "rigid_nodes": []
+   },
+   "rank": 564,
+   "repository": "https://github.com/RustCrypto/AEADs",
+   "resolver_problems": {},
+   "root_version_T": "0.10.3"
+  },
+  {
+   "controls": {
+    "activity_prior_365d": 3,
+    "age_days": 2173.071,
+    "crate_size": 125311
+   },
+   "created_at": "2018-01-18T22:18:11.132912Z",
+   "name": "crossterm",
+   "predictors": {
+    "B1_direct": 6,
+    "B2_transitive": 14,
+    "B3_max_fanout": 6,
+    "H2_extra_constraints": 7,
+    "H_rigid_cut": 0,
+    "max_parents": 6,
+    "rebuild_depth": 5,
+    "rigid_nodes": []
+   },
+   "rank": 566,
+   "repository": "https://github.com/crossterm-rs/crossterm",
+   "resolver_problems": {},
+   "root_version_T": "0.27.0"
+  }
+ ],
+ "started_utc": "2026-12-21T15:30:17.717027+00:00",
+ "universe_problems": {}
+}
