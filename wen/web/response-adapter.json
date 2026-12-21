@@ -1,0 +1,47 @@
+{
+  "schema": "dao-response-v1",
+  "before": {
+    "question": "明天去教室演示，今天只能带一根转接线，选哪根才能投出画面？",
+    "observer": "今天收拾电脑包的人",
+    "scope": "电脑的输出口已知，只有 USB-C 或 Mini DisplayPort（简称 Mini DP）一种。教室投影仪也只有一种输入口，得问过才知道是 HDMI 还是 VGA。假定四根线都只能从电脑接到投影仪，两端都匹配就能用。选好后不能换。",
+    "columns": [
+      {"id":"usb_c","label":"电脑用 USB-C 输出"},
+      {"id":"hdmi","label":"投影仪用 HDMI 输入"}
+    ],
+    "visible": ["usb_c"],
+    "actions": [
+      {"id":"c_hdmi","label":"USB-C 转 HDMI"},
+      {"id":"c_vga","label":"USB-C 转 VGA"},
+      {"id":"dp_hdmi","label":"Mini DP 转 HDMI"},
+      {"id":"dp_vga","label":"Mini DP 转 VGA"}
+    ],
+    "rows": [
+      {"id":"a","label":"USB-C 接 HDMI","values":{"usb_c":true,"hdmi":true},"ok":{"c_hdmi":true,"c_vga":false,"dp_hdmi":false,"dp_vga":false}},
+      {"id":"b","label":"USB-C 接 VGA","values":{"usb_c":true,"hdmi":false},"ok":{"c_hdmi":false,"c_vga":true,"dp_hdmi":false,"dp_vga":false}},
+      {"id":"c","label":"Mini DP 接 HDMI","values":{"usb_c":false,"hdmi":true},"ok":{"c_hdmi":false,"c_vga":false,"dp_hdmi":true,"dp_vga":false}},
+      {"id":"d","label":"Mini DP 接 VGA","values":{"usb_c":false,"hdmi":false},"ok":{"c_hdmi":false,"c_vga":false,"dp_hdmi":false,"dp_vga":true}}
+    ]
+  },
+  "current": {
+    "question": "明天去教室演示，今天只能带一根转接线，选哪根才能投出画面？",
+    "observer": "今天收拾电脑包的人",
+    "scope": "电脑的输出口已知，只有 USB-C 或 Mini DisplayPort（简称 Mini DP）一种。教室投影仪也只有一种输入口，得问过才知道是 HDMI 还是 VGA。假定四根线都只能从电脑接到投影仪，两端都匹配就能用。选好后不能换。",
+    "columns": [
+      {"id":"usb_c","label":"电脑用 USB-C 输出"},
+      {"id":"hdmi","label":"投影仪用 HDMI 输入"}
+    ],
+    "visible": ["usb_c","hdmi"],
+    "actions": [
+      {"id":"c_hdmi","label":"USB-C 转 HDMI"},
+      {"id":"c_vga","label":"USB-C 转 VGA"},
+      {"id":"dp_hdmi","label":"Mini DP 转 HDMI"},
+      {"id":"dp_vga","label":"Mini DP 转 VGA"}
+    ],
+    "rows": [
+      {"id":"a","label":"USB-C 接 HDMI","values":{"usb_c":true,"hdmi":true},"ok":{"c_hdmi":true,"c_vga":false,"dp_hdmi":false,"dp_vga":false}},
+      {"id":"b","label":"USB-C 接 VGA","values":{"usb_c":true,"hdmi":false},"ok":{"c_hdmi":false,"c_vga":true,"dp_hdmi":false,"dp_vga":false}},
+      {"id":"c","label":"Mini DP 接 HDMI","values":{"usb_c":false,"hdmi":true},"ok":{"c_hdmi":false,"c_vga":false,"dp_hdmi":true,"dp_vga":false}},
+      {"id":"d","label":"Mini DP 接 VGA","values":{"usb_c":false,"hdmi":false},"ok":{"c_hdmi":false,"c_vga":false,"dp_hdmi":false,"dp_vga":true}}
+    ]
+  }
+}
