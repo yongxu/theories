@@ -326,6 +326,13 @@ const steps = [
     },
   },
   {
+    name: "ticket-handoff",
+    cmd: py,
+    args: ["-B", "-m", "unittest", "wen.examples.induction.test_handoff",
+      "wen.examples.induction.test_inspect_reuse", "wen.examples.induction.test_allocation_scope"],
+    extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
+  },
+  {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
     // uses is reported unused, or if a check registered outside these gates lost a file.
     name: "retirement-inventory",
