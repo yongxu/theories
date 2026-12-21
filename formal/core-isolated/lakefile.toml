@@ -22,4 +22,4 @@ globs = [
 
 [[lean_lib]]
 name = "DaoClients"
-roots = ["Dao.Test.ReadingClient", "Dao.Test.ResponseClient"]
+roots = ["Dao.Test.ReadingClient", "Dao.Test.ResponseClient", "Dao.Test.BookingClient"]

@@ -60,7 +60,11 @@ name = "daoCoreIsolated"
 path = "../theories/formal/core-isolated"
 ```
 
-The [reading client](Dao/Test/ReadingClient.lean) and [action client](Dao/Test/ResponseClient.lean) exercise the import paths, proof types and behavior we intend to preserve. With the matching Lean toolchain installed, run them without Mathlib from the repository root.
+The [reading client](Dao/Test/ReadingClient.lean) and [action client](Dao/Test/ResponseClient.lean) exercise the import paths, proof types and behavior we intend to preserve. The [booking client](Dao/Test/BookingClient.lean) shows how to use the same solver when some action entries are unknown. Its `inspect` function is an example, outside the stable API.
+
+If readings are fixed and each blank can be filled independently, solve first with every blank denied. Success gives a rule for every completion. If that fails, try granting all blanks. Failure even then rules out every completion. Otherwise the two tables disagree, and the example identifies one entry to check before solving again. When a **reading** is missing, both ways to fill it can fail even though the resolved rows are consistent. See `unknownReading`.
+
+With the matching Lean toolchain installed, run the clients without Mathlib from the repository root.
 
 ```bash
 (cd formal/core-isolated && lake --offline test)

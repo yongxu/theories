@@ -8,7 +8,7 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `149`
+- Total `.lean` files under `formal/Dao/`: `150`
 - Axiom tiers: `105` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `21` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `28`
@@ -169,6 +169,7 @@
 | [`Dao.Test`](Dao/Test.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Audit`](Dao/Test/Audit.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) | Test | — | Audit driver | — | tooling | — |
+| [`Dao.Test.BookingClient`](Dao/Test/BookingClient.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ReadingClient`](Dao/Test/ReadingClient.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ResponseClient`](Dao/Test/ResponseClient.lean) | Test | — | Audit driver | — | tooling | — |
 | [`Dao.Tools.PhiExport`](Dao/Tools/PhiExport.lean) | Tools | — | CLI tool | — | tooling | — |
