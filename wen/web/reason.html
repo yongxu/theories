@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>从记录认理 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./reason.css">
+  <script type="module" src="./reason_page.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap bar">
+      <a class="brand" href="./write.html"><span>文</span>起笔</a>
+      <div class="tools">
+        <button id="reset">回到示例</button>
+        <button id="import-source">打开原单句</button><input id="source-file" type="file" accept=".json,application/json" hidden>
+        <button id="import-target">打开新单句</button><input id="target-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+    <div class="eyebrow">从记录认理</div>
+    <h1>都能说通，下一次试什么？</h1>
+    <p id="intro"></p>
+    <p role="alert" id="error"></p>
+    <div id="stages" role="group" aria-label="选一段试播记录">
+      <button>前四次</button><button>前八次</button><button>第九次</button><button>补查音量</button><button>第十次</button>
+    </div>
+    <div class="bar">
+      <h2 id="meaning"></h2>
+      <label>每种解释最多提 <select id="budget" aria-label="条件出现次数上限">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option>
+      </select> 次条件</label>
+    </div>
+    <p id="context"></p>
+    <p id="omitted" class="wrong"></p>
+    <div id="totals" aria-live="polite"></div>
+    <section id="split">
+      <div id="lead"></div>
+      <div id="fork" class="pair">
+        <section class="source">
+          <h2 id="yes-count"></h2><p id="yes-reason"></p>
+          <button id="yes">试答是</button>
+        </section>
+        <section class="target">
+          <h2 id="no-count"></h2><p id="no-reason"></p>
+          <button id="no">试答否</button>
+        </section>
+      </div>
+      <div id="trial" role="status"></div>
+      <div id="reveal" class="tools"><button id="advance" class="primary"></button><small id="caveat"></small></div>
+    </section>
+    <details id="challenge">
+      <summary id="unison"></summary>
+      <p>这些组合还没有完整记录。任选其中一处，限内的解释都给出相同的答案。只要有一处答反，就得一起重想。选一处试试。</p>
+      <select id="check" aria-label="选一处一致的预言"></select>
+      <p id="prediction"></p>
+      <button id="opposite"></button>
+      <p id="retract" role="status"></p>
+    </details>
+    <details id="list"><summary id="list-label"></summary><ol id="forms"></ol></details>
+    <details><summary>怎样数解释、选下一问？</summary>
+      <p>一到四列，每项取是或否。暂把所有组合都列入考虑。只用读数和结果齐全的行，同一组合要求同答。缺了几种组合，就有几处答案可各自选是或否。实际做不做得到，要另查。</p>
+      <p>从恒真、恒假、条件或它的否定出发，用“且”“或”连接。每提一次条件记一次，重复照算。所有组合上都同答只算一种，列出其中一种最短写法。按全部限内解释来选一次试问，让两种答复中留下较多解释的那边也尽量少。平手按列顺序编码取小，第一列是最低位。</p>
+      <p>两边各举一种，挑出足以让它这样答的一组读数，能省的都省去。哪怕其余条件全变，这个解释也会给出同一个答案。这里只比较一次能排除多少种解释。最短的写法可能说错，也未必能让人在现场少问几次。要看先问什么、哪些消息拿得到，请到<a href="./method.html">一名两用</a>。</p>
+    </details>
+    <section id="common">
+      <div class="eyebrow">换一件事</div>
+      <h2>原表整套判断，在这里何时还管用？</h2>
+      <p id="comparison"></p>
+      <div id="part"></div>
+      <div id="naming" hidden>
+        <label>给原表的判断取个名字 <input id="name" maxlength="32" placeholder="同一段"></label>
+        <div id="rewrites"></div>
+      </div>
+    </section>
+    <section id="records">
+      <h2>把根据留给下一人</h2>
+      <p>两边各可打开一份从<a href="./write.html">起笔</a>导出的真假表单句。只用现表的全部条件解释结果，暂不判断原话的推断是否成立。哪些条件当时能看见，要另核。请保留两份原件，连同正文交给接手人重算。</p>
+      <details><summary id="target-caption"></summary><div id="target-table"></div></details>
+      <details><summary id="source-caption"></summary><div id="source-table"></div></details>
+      <div class="tools">
+        <button id="note" class="primary">下载核对正文</button>
+        <button id="save-source">下载原单句</button>
+        <button id="save-target">下载新单句</button>
+      </div>
+    </section>
+    <footer>示例由人构造。导出的单句含原话与两版材料，正文含条件和结果。文件只在本机处理，离开前请自行保存。</footer>
+  </main>
+</body>
+</html>

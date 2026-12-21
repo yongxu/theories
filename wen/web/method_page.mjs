@@ -1,3 +1,4 @@
+import {el, grid, save} from './page_elements.mjs';
 import {parseClaimRecord, serializeClaim} from './claim_record.mjs';
 import {schema, maxBytes} from './reading.mjs';
 import {itemLabel} from './reading_edits.mjs';
@@ -10,32 +11,12 @@ import {audioClaim, bothTracks, libraryMethod} from './method_example.mjs';
 import {canRestore, truth, term, caseName, testReadings, trialSummary, traceWords, splitWords, trialNote} from './method_trial.mjs';
 
 const $ = id => document.getElementById(id);
-function el(tag, ...contents) {
-  const node = document.createElement(tag);
-  node.append(...contents);
-  return node;
-}
 function button(label, onclick, cls = 'link') {
   const b = el('button', label);
   b.type = 'button';
   b.className = cls;
   b.onclick = onclick;
   return b;
-}
-function save(data, filename) {
-  const type = filename.endsWith('.json') ? 'application/json' : 'text/plain;charset=utf-8';
-  const a = el('a');
-  a.href = URL.createObjectURL(new Blob([data], {type}));
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-}
-function grid(headings, rows) {
-  const table = el('table', el('thead', el('tr', ...headings.map(h => el('th', h)))));
-  const body = el('tbody');
-  for (const cells of rows) body.append(el('tr', ...cells.map(c => c instanceof Element ? c : el('td', c))));
-  table.append(body);
-  return table;
 }
 
 let method, target, stage, sampleSource, generation = 0;

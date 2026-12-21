@@ -1,0 +1,34 @@
+main.wrap { max-width: 910px }
+#stages { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:1.45rem 0 1.7rem }
+#stages button { padding:.58rem .12rem; border:0; border-radius:0; border-bottom:2px solid var(--edge); background:none; color:var(--muted) }
+#stages button[aria-pressed=true], #fork button[aria-pressed=true] { background:var(--jade); color:white; border-color:var(--jade) }
+#stages button:hover { border-color: var(--jade) }
+label, #context, #comparison { font-size:.94rem }
+#budget { padding:.23rem .55rem }
+#totals { display:flex; margin:1.15rem 0 1.45rem; padding-block:.9rem; border-block:1px solid var(--edge); align-items:center; justify-content:space-around; gap:.45rem }
+#totals span { font-size:.91rem; color:var(--muted) }
+#totals strong { font:normal 2rem/1.2 Georgia,serif; color:var(--jade); margin-right:.56rem; vertical-align:-.12em }
+#totals span+span::before { content:'→'; color:#81988c; margin-right:clamp(1rem,5vw,4rem) }
+#lead { font: 1.26rem/1.7 var(--serif) }
+#lead small { display:block; font: .89rem/1.7 sans-serif; color:var(--jade) }
+.pair { margin:.9rem 0; align-items:stretch; gap:1rem }
+.pair section { display:flex; flex-direction:column; align-items:flex-start }
+.pair p { flex:1; margin-bottom:.84rem; color:var(--ink); font: 1.05rem/1.72 var(--serif) }
+#trial:not(:empty), #part:not(:empty) { border-left:3px solid var(--jade); background:var(--tint); padding:.84rem 1.12rem; margin:1rem 0 }
+#reveal { margin:1rem 0 }
+#common, #records { margin-top:1.5rem; padding-block:1.4rem .4rem; border-top:1px solid var(--edge) }
+#records .tools { margin-top:1rem }
+#name { font:inherit; background:#fffefa; padding:.42rem .65rem; border:1px solid var(--edge); border-radius:.34rem; max-width:100% }
+p:not(:empty), #part div+div { margin-top:.4rem }
+ol { padding-left:1.7rem }
+li { padding:.24rem 0 }
+li::marker { color:var(--jade) }
+@media(max-width:660px) {
+ #stages button { font-size:.84rem }
+ #totals { text-align:center; gap:.2rem }
+ #totals span { flex:1; font-size:.8rem }
+ #totals strong { display:block; margin:0 0 .25rem; font-size:1.68rem }
+ #totals span+span::before { display:none }
+ #name { margin-top:.35rem }
+ header nav { justify-content:center }
+}
