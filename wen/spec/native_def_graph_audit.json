@@ -1059,7 +1059,7 @@
       "formal/Dao/Core/Number/ModalFixpoint.lean": "f6bc0da06d718490dbdc0ac9e5e19c7428498308926832345788f665bddc1a59",
       "formal/Dao/Core/Number/NumberArithmetic.lean": "62db8180ebc0fe6124d4894e60a75b8d7a36fc9128210b018d5398e7d93fe6f0",
       "formal/Dao/Core/Number/NumberGenesis.lean": "7b1bb4d75ad6a4c9b8e81283d2fd96059a835f750e03b531e4a21b7a5894185d",
-      "formal/Dao/Core/Number/ScaleObstructions.lean": "2c2a8ac02c0f87ccf393b24fb8ce50ae19051284aa9d68862dad92e385d70635",
+      "formal/Dao/Core/Number/ScaleObstructions.lean": "031c439a2c120ecc94bea071dca9a746d07de502e92e50a7ea54ae183b25fae7",
       "formal/Dao/Core/Number/StockInitiality.lean": "f7d706564078edb95f0b3d0387b9df1d1ddf9ec2496aac2e242b421801ca2c96",
       "formal/Dao/Core/Number/ZeroBoundary.lean": "c146801e92cac53bfcd4d399c4e0cbc92ea7091d8daf0897c6578042385da84f",
       "formal/Dao/Core/Spine.lean": "181fc3ee6949726ed6a97ab1d31e7300937b6552db011e87088b842468f1c78d",

@@ -59,6 +59,8 @@ no `.injEq`, no `omega`, no `simp`).
      1-unit cross-difference admitting no exact unified price decomposition while still admitting a
      safe total preorder on integer-unit wallets (whereas doubling to half-units breaks every total
      safe order).
+  5. **Ordinal comparisons (§5):** A sum of two scores is bounded by another on every
+     compatible numbering exactly when the terms can be matched. No common unit is inferred.
 - **Assumed, not proved:** That any empirical resource ledger, pricing report, or preference
   system satisfies `CalibratedPreorder`, `ExactCalibration`, exact additivity, or honest listing
   of all request categories (`DE-30` boundary).
@@ -1146,5 +1148,146 @@ theorem integerWalletOrderVsExactPriceGap :
 - Exhaustion under a uniform minimum draw `δ` on general `OrderedScale`s is established in
   `Dao.Core.Structure.ZiOperator.ziArchimedeanUniformStepExhausts`; dropping the uniform lower bound permits
   eternal strictly-positive decay (`Dao.Core.Structure.ZiOperator.zenoDyadicDrawInfiniteRunWitness`). -/
+
+/-! ## 5. What can be compared without choosing a numerical scale? -/
+
+namespace Ordinal
+
+variable {X : Type u} (p : Preorder X) (strict : X → X → Prop)
+
+/-- The supplied preorder includes the weak comparisons and their consequences.
+`strict` marks those comparisons which must retain a strict gap. Neither
+comparability of every pair nor a fixed size of any gap is assumed. -/
+def Fits (f : X → Nat) : Prop :=
+  ∀ x y, p.le x y → f x ≤ f y ∧ (strict x y → f x < f y)
+
+variable {p strict} {r : X → Nat}
+
+private theorem shift (hr : Fits p strict r) (v : X → Nat)
+    (up : ∀ x y, p.le x y → v x ≤ v y) :
+    Fits p strict (fun x => r x + v x) :=
+  fun x y h => ⟨Nat.add_le_add (hr x y h).1 (up x y h),
+    fun s => Nat.add_lt_add_of_lt_of_le ((hr x y h).2 s) (up x y h)⟩
+
+variable [DecidableRel p.le]
+
+/-- Raise the entire upper set of the first term beyond the old right side. -/
+private theorem leftMatch (hr : Fits p strict r) {a b c d : X}
+    (all : ∀ f, Fits p strict f → f a + f b ≤ f c + f d) :
+    p.le a c ∨ p.le a d := by
+  by_cases ac : p.le a c
+  · exact .inl ac
+  by_cases ad : p.le a d
+  · exact .inr ad
+  let k := (r c + r d).succ
+  let v := fun x => if p.le a x then k else 0
+  have up : ∀ x y, p.le x y → v x ≤ v y := by
+    intro x y h
+    unfold v
+    by_cases ax : p.le a x
+    · rw [if_pos ax, if_pos (p.trans ax h)]
+      exact Nat.le_refl _
+    · rw [if_neg ax]
+      exact Nat.zero_le _
+  have bad := all _ (shift hr v up)
+  change r a + v a + (r b + v b) ≤ r c + v c + (r d + v d) at bad
+  have va : v a = k := if_pos (p.refl a)
+  have vc : v c = 0 := if_neg ac
+  have vd : v d = 0 := if_neg ad
+  rw [va, vc, vd] at bad
+  exact False.elim (Nat.not_succ_le_self (r c + r d)
+    (Nat.le_trans (Nat.le_add_left k (r a))
+      (Nat.le_trans (Nat.le_add_right _ _) bad)))
+
+/-- Two positions have equal scores under every admissible numbering
+exactly for mutual comparison. This identifies a tie in the supplied
+preorder, not identity of the two underlying events. -/
+theorem tieIff (hr : Fits p strict r) (a b : X) :
+    (∀ f, Fits p strict f → f a = f b) ↔ p.le a b ∧ p.le b a := by
+  have weak : ∀ x y, (∀ f, Fits p strict f → f x = f y) → p.le x y := by
+    intro x y same
+    have all : ∀ f, Fits p strict f → f x + f x ≤ f y + f y := by
+      intro f hf
+      rw [same f hf]
+      exact Nat.le_refl _
+    exact (leftMatch hr all).elim id id
+  exact ⟨fun same => ⟨weak a b same, weak b a (fun f hf => (same f hf).symm)⟩,
+    fun h f hf => Nat.le_antisymm (hf a b h.1).1 (hf b a h.2).1⟩
+
+/-- If neither term can use the last slot, raise both terms, but at most
+one on the right. Cancel one copy of the shift. -/
+private theorem rightMatch (hr : Fits p strict r) {a b c d : X}
+    (all : ∀ f, Fits p strict f → f a + f b ≤ f c + f d) :
+    p.le a d ∨ p.le b d := by
+  by_cases ad : p.le a d
+  · exact .inl ad
+  by_cases bd : p.le b d
+  · exact .inr bd
+  let k := (r c + r d).succ
+  let v := fun x => if p.le x d then 0 else k
+  have bound : ∀ x, v x ≤ k := by
+    intro x
+    unfold v
+    split
+    · exact Nat.zero_le _
+    · exact Nat.le_refl _
+  have up : ∀ x y, p.le x y → v x ≤ v y := by
+    intro x y h
+    by_cases yd : p.le y d
+    · have vx : v x = 0 := if_pos (p.trans h yd)
+      rw [vx]
+      exact Nat.zero_le _
+    · have vy : v y = k := if_neg yd
+      rw [vy]
+      exact bound x
+  have bad := all _ (shift hr v up)
+  change r a + v a + (r b + v b) ≤ r c + v c + (r d + v d) at bad
+  have va : v a = k := if_neg ad
+  have vb : v b = k := if_neg bd
+  have vd : v d = 0 := if_pos (p.refl d)
+  rw [va, vb, vd] at bad
+  have bad' : r a + k + (r b + k) ≤ r c + k + r d :=
+    Nat.le_trans bad (Nat.add_le_add (Nat.add_le_add_left (bound c) _) (Nat.le_refl _))
+  rw [← Nat.add_assoc, Nat.add_right_comm (r c)] at bad'
+  exact False.elim (Nat.not_succ_le_self (r c + r d)
+    (Nat.le_trans (Nat.le_add_left k (r a))
+      (Nat.le_trans (Nat.le_add_right _ _) (leOfAddLeAddRight k bad'))))
+
+/-- The witness `hr` rules out vacuous agreement when the comparisons conflict.
+Both sums use one numbering, universally quantified over all admissible ones. -/
+theorem pairIff (hr : Fits p strict r) (a b c d : X) :
+    (∀ f, Fits p strict f → f a + f b ≤ f c + f d) ↔
+    (p.le a c ∧ p.le b d) ∨ (p.le a d ∧ p.le b c) := by
+  constructor
+  · intro all
+    have swapL : ∀ f, Fits p strict f → f b + f a ≤ f c + f d :=
+      fun f hf => (Nat.add_comm (f a) (f b)) ▸ all f hf
+    have swapR : ∀ f, Fits p strict f → f a + f b ≤ f d + f c :=
+      fun f hf => (Nat.add_comm (f c) (f d)) ▸ all f hf
+    by_cases ac : p.le a c
+    · by_cases bd : p.le b d
+      · exact .inl ⟨ac, bd⟩
+      · exact .inr ⟨(rightMatch hr all).resolve_right bd,
+          (leftMatch hr swapL).resolve_right bd⟩
+    · exact .inr ⟨(leftMatch hr all).resolve_left ac,
+        (rightMatch hr swapR).resolve_left ac⟩
+  · intro m f hf
+    cases m with
+    | inl h => exact Nat.add_le_add (hf _ _ h.1).1 (hf _ _ h.2).1
+    | inr h =>
+      rw [Nat.add_comm (f c)]
+      exact Nat.add_le_add (hf _ _ h.1).1 (hf _ _ h.2).1
+
+/-- Compare drops from h₁ to l₁ and h₂ to l₂ without subtracting on Nat.
+If both are non-increases, the first weakly exceeds the second on all
+scales iff it encloses the second or the second is forced to be zero. -/
+theorem dropIff (hr : Fits p strict r) {h₁ l₁ h₂ l₂ : X} (down : p.le l₁ h₁) :
+    (∀ f, Fits p strict f → f h₂ + f l₁ ≤ f h₁ + f l₂) ↔
+    (p.le h₂ h₁ ∧ p.le l₁ l₂) ∨ p.le h₂ l₂ :=
+  (pairIff hr h₂ l₁ h₁ l₂).trans
+    ⟨fun h => h.elim Or.inl (fun s => .inr s.1),
+     fun h => h.elim Or.inl (fun s => .inr ⟨s, down⟩)⟩
+
+end Ordinal
 
 end Dao.Core.Number.ScaleObstructions
