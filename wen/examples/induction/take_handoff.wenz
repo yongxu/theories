@@ -1,0 +1,282 @@
+; 先读 take.wenz。把一次读数下尚可能的情形收作一组；票号在各情形中指同一位置。
+; 有限读法的 m 个情形、n 个票号都从零起。空组无读数可交接，各判断返回假。
+(子 HANDOFF-FINITE|"同一读数下的选择"|"Choices under one observation"
+
+(出 用 透 数各境|eachCase (理) ([m : 数] [F : (箭 数 然否)]) : 然否 :=
+  (然合 (然反 (数判同 m 数零)) (然反 (逐号 m (函 ([w : 数]) (然反 (F w)))))))
+
+(出 用 透 数交|commonToCases (理)
+  ([m : 数] [P : (箭 数 数 然否)] [x : 数]) : 然否 :=
+  (数各境 m (函 ([w : 数]) (P w x))))
+
+; 按号仍须经原取路，故越界、缺票、无资格或重用已扣的票都会失败。
+(出 用 透 数钉票|pinnedTake (理)
+  ([n : 数] [P : (箭 数 然否)] [x : 数]) : 数路 :=
+  (数取 n (函 ([y : 数]) (然合 (P y) (数判同 y x)))))
+
+(出 用 透 数逐可|eachCanFinish (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [s : (箭 数 数 然否)] [g : (箭 数 数路)]) : 然否 :=
+  (数各境 m (函 ([w : 数]) (数可 (数续 (数取 n (P w)) (g w)) (s w)))))
+
+(出 用 透 数守首|keepFirst (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [s : (箭 数 数 然否)] [g : (箭 数 数路)] [x : 数]) : 然否 :=
+  (数各境 m (函 ([w : 数]) (数可 (数续 (数钉票 n (P w) x) (g w)) (s w)))))
+
+(出 用 透 数同首|commonFirst (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [s : (箭 数 数 然否)] [g : (箭 数 数路)]) : 然否 :=
+  (逐号 n (数守首 n m P s g)))
+
+(出 用 透 数三领|finiteThreeDraws (理)
+  ([n : 数] [P : (箭 数 然否)] [Q : (箭 数 然否)] [R : (箭 数 然否)]) : 数路 :=
+  (数续 (数取 n P) (数续 (数取 n Q) (数取 n R))))
+
+(出 用 透 数逐三|eachCanDrawThree (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [Q : (箭 数 数 然否)]
+   [R : (箭 数 数 然否)] [s : (箭 数 数 然否)]) : 然否 :=
+  (数各境 m (函 ([w : 数]) (数可 (数三领 n (P w) (Q w) (R w)) (s w)))))
+
+(出 用 透 数共报|commonReport (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [Q : (箭 数 数 然否)]
+   [R : (箭 数 数 然否)] [s : (箭 数 数 然否)]) : 然否 :=
+  (数可 (数三领 n (数交 m P) (数交 m Q) (数交 m R)) (数交 m s)))
+
+(出 用 透 数核报|checkReport (理)
+  ([n : 数] [m : 数] [P : (箭 数 数 然否)] [Q : (箭 数 数 然否)]
+   [R : (箭 数 数 然否)] [s : (箭 数 数 然否)] [x : 数] [y : 数] [z : 数]) : 然否 :=
+  (数各境 m (函 ([w : 数])
+    (数可 (数续 (数钉票 n (P w) x) (数续 (数钉票 n (Q w) y) (数钉票 n (R w) z))) (s w)))))
+)
+
+; 同一读数下可能有任意多个处境 W。先领者的资格 P、手里的堆 s 都可随处境变。
+; k w 是看到后续请求后的要求，例如 可 A 理境 真 (g w)。后面的取法可以再看 w。
+(子 HANDOFF-FIRST|"先选首票，后知所求"|"Choosing before the next request"
+
+(出 用 透 钉|pinId (理) ([A : (型 零)] [P : (存 A)] [x : A] [y : A]) : 理境 :=
+  (合 (P y) ((@ 同 1) A y x)))
+
+(出 用 透 首余|firstRest (理)
+  ([A : (型 零)] [P : (存 A)] [s : (存 A)] [k : (箭 (存 A) 理境)] [x : A]) : 理境 :=
+  (合 (合 (s x) (P x)) (k (余 A s x))))
+
+; 不能径直把指定的 x 当作领到的 y。须先取出相等凭据，连余堆的要求一起搬过来。
+(出 律 藏 钉领得余|pinnedGivesRest (理)
+  ([A : (型 零)] [P : (存 A)] [s : (存 A)] [k : (箭 (存 A) 理境)] [x : A]
+   [h : (领 A (钉 A P x) s k)]) : (首余 A P s k x) :=
+  (领析 A (钉 A P x) s k (首余 A P s k x) h
+    (函 ([y : A] [sy : (s y)] [py : (钉 A P x y)] [next : (k (余 A s y))])
+      ((@ 同延 1) A (首余 A P s k) y x (合右 (P y) ((@ 同 1) A y x) py)
+        (合立 (合 (s y) (P y)) (k (余 A s y))
+          (合立 (s y) (P y) sy (合左 (P y) ((@ 同 1) A y x) py)) next)))))
+
+(出 律 藏 依余钉领|restGivesPinned (理)
+  ([A : (型 零)] [P : (存 A)] [s : (存 A)] [k : (箭 (存 A) 理境)] [x : A]
+   [h : (首余 A P s k x)]) : (领 A (钉 A P x) s k) :=
+  (析 h : (函 ([_ : (首余 A P s k x)]) (领 A (钉 A P x) s k))
+    [合立 (hp next) =>
+      (领立 A (钉 A P x) s k x (合左 (s x) (P x) hp)
+        (合立 (P x) ((@ 同 1) A x x) (合右 (s x) (P x) hp) ((@ 同反 1) A x)) next)]))
+
+(出 用 透 逐可|eachPossible (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [s : (箭 W (存 A))]
+   [k : (箭 W (存 A) 理境)]) : 理境 :=
+  (全 ([w : W]) (领 A (P w) (s w) (k w))))
+
+(出 用 透 守首|fixedFirst (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [s : (箭 W (存 A))]
+   [k : (箭 W (存 A) 理境)] [x : A]) : 理境 :=
+  (全 ([w : W]) (领 A (钉 A (P w) x) (s w) (k w))))
+
+(出 用 透 同首|oneFirstForAll (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [s : (箭 W (存 A))]
+   [k : (箭 W (存 A) 理境)]) : 理境 :=
+  ((@ 有 1) A (守首 A W P s k)))
+
+(出 律 藏 首票判|firstIffAllRests (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [s : (箭 W (存 A))]
+   [k : (箭 W (存 A) 理境)] [x : A]) :
+  (合 (箭 (守首 A W P s k x) (全 ([w : W]) (首余 A (P w) (s w) (k w) x)))
+      (箭 (全 ([w : W]) (首余 A (P w) (s w) (k w) x)) (守首 A W P s k x))) :=
+  (若 [F : 理境 := (守首 A W P s k x)]
+    (若 [G : 理境 := (全 ([w : W]) (首余 A (P w) (s w) (k w) x))]
+      (合立 (箭 F G) (箭 G F)
+        (函 ([h : F] [w : W]) (钉领得余 A (P w) (s w) (k w) x (h w)))
+        (函 ([h : G] [w : W]) (依余钉领 A (P w) (s w) (k w) x (h w)))))))
+
+(出 律 藏 同首故逐可|commonFirstGivesEach (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [s : (箭 W (存 A))]
+   [k : (箭 W (存 A) 理境)] [h : (同首 A W P s k)]) : (逐可 A W P s k) :=
+  (析 h : (函 ([_ : (同首 A W P s k)]) (逐可 A W P s k))
+    [有立 (x hx) =>
+      (函 ([w : W]) ((@ 有立 1) A (首余 A (P w) (s w) (k w))
+        x (钉领得余 A (P w) (s w) (k w) x (hx w))))]))
+
+; 若初堆和首人的资格相同，且有一项最难的后续要求，取它给出的首票即可。
+; 所有后续相同是特例，此时 harder 是恒等函数。未假定能先看到真实处境。
+(出 律 藏 从严取首|firstFromHardest (理)
+  ([A : (型 零)] [W : (型 零)] [P : (存 A)] [s : (存 A)]
+   [k : (箭 W (存 A) 理境)] [u : W]
+   [harder : (全 ([w : W] [t : (存 A)]) (箭 (k u t) (k w t)))]
+   [h : (逐可 A W (函 ([_ : W]) P) (函 ([_ : W]) s) k)]) :
+  (同首 A W (函 ([_ : W]) P) (函 ([_ : W]) s) k) :=
+  (若 [first : (存 A) := (守首 A W (函 ([_ : W]) P) (函 ([_ : W]) s) k)]
+    (领析 A P s (k u) ((@ 有 1) A first) (h u)
+      (函 ([x : A] [sx : (s x)] [px : (P x)] [next : (k u (余 A s x))])
+        ((@ 有立 1) A first x
+          (函 ([w : W]) (依余钉领 A P s (k w) x
+            (合立 (合 (s x) (P x)) (k w (余 A s x)) (合立 (s x) (P x) sx px)
+              (harder w (余 A s x) next)))))))))
+)
+
+; 报告指定三个号，后面两票也不能随处境变。先把同一批号逐步收到交堆上。
+(子 HANDOFF-REPORT|"一份三票报告"|"One allocation for all cases"
+
+(出 用 透 交堆|intersection (理)
+  ([A : (型 零)] [W : (型 零)] [s : (箭 W (存 A))] [x : A]) : 理境 :=
+  (全 ([w : W]) (s w x)))
+
+(出 用 透 逐余|eachRest (理)
+  ([A : (型 零)] [W : (型 零)] [s : (箭 W (存 A))] [x : A] [w : W]) : (存 A) :=
+  (余 A (s w) x))
+
+; 只需「各处都有的票，合起来也有」这一方向。u 见证有实际处境可读出异号。
+(出 用 透 汇堆|coversIntersection (理)
+  ([A : (型 零)] [W : (型 零)] [s : (箭 W (存 A))] [S : (存 A)]) : 理境 :=
+  (全 ([y : A]) (箭 (交堆 A W s y) (S y))))
+
+(出 律 藏 汇余|coverAfterDraw (理)
+  ([A : (型 零)] [W : (型 零)] [u : W] [s : (箭 W (存 A))] [S : (存 A)]
+   [inc : (汇堆 A W s S)] [x : A]) : (汇堆 A W (逐余 A W s x) (余 A S x)) :=
+  (函 ([y : A] [h : (交堆 A W (逐余 A W s x) y)])
+    (合立 (S y) (异号 A x y)
+      (inc y (函 ([w : W]) (合左 (s w y) (异号 A x y) (h w))))
+      (合右 (s u y) (异号 A x y) (h u)))))
+
+; 后续证明 next 只接收已扣过同一张票的两边。任意一串指定号都可反复用此步。
+(出 律 藏 汇领|collectDraw (理)
+  ([A : (型 零)] [W : (型 零)] [u : W] [P : (箭 W (存 A))]
+   [s : (箭 W (存 A))] [S : (存 A)] [k : (箭 W (存 A) 理境)] [K : (箭 (存 A) 理境)] [x : A]
+   [inc : (汇堆 A W s S)] [h : (守首 A W P s k x)]
+   [next : (箭 (汇堆 A W (逐余 A W s x) (余 A S x))
+                (全 ([w : W]) (k w (余 A (s w) x))) (K (余 A S x)))]) :
+  (领 A (交堆 A W P) S K) :=
+  (若 [r : (全 ([w : W]) (首余 A (P w) (s w) (k w) x)) :=
+       (函 ([w : W]) (钉领得余 A (P w) (s w) (k w) x (h w)))]
+    (若 [a : (全 ([w : W]) (合 (s w x) (P w x))) :=
+         (函 ([w : W]) (合左 (合 (s w x) (P w x)) (k w (余 A (s w) x)) (r w)))]
+      (领立 A (交堆 A W P) S K x
+        (inc x (函 ([w : W]) (合左 (s w x) (P w x) (a w))))
+        (函 ([w : W]) (合右 (s w x) (P w x) (a w)))
+        (next (汇余 A W u s S inc x)
+          (函 ([w : W]) (合右 (合 (s w x) (P w x)) (k w (余 A (s w) x)) (r w))))))))
+
+(出 用 透 核报|validReport (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))] [x : A] [y : A] [z : A]) : 理境 :=
+  (全 ([w : W])
+    (可 A 理境 真 (三领 A (钉 A (P w) x) (钉 A (Q w) y) (钉 A (R w) z)) (s w))))
+
+; 同三配一样，以能把 x、y、z 和逐处核对的证据交给任意 out 来写存在。
+(出 用 透 共报|oneReportForAll (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))]) : 理境 :=
+  (全 ([T : 理境]
+       [out : (全 ([x : A] [y : A] [z : A]) (箭 (核报 A W P Q R s x y z) T))]) T))
+
+(出 用 透 交领|drawIntersection (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))]) : 理境 :=
+  (可 A 理境 真 (三领 A (交堆 A W P) (交堆 A W Q) (交堆 A W R)) (交堆 A W s)))
+
+(出 律 藏 共报得交领|reportGivesIntersection (理)
+  ([A : (型 零)] [W : (型 零)] [u : W] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))] [h : (共报 A W P Q R s)]) :
+  (交领 A W P Q R s) :=
+  (h (交领 A W P Q R s)
+    (函 ([x : A] [y : A] [z : A] [pins : (核报 A W P Q R s x y z)])
+      (若 [done : (箭 (存 A) 理境) := (函 ([_ : (存 A)]) 真)]
+        (若 [k2 : (箭 W (存 A) 理境) :=
+             (函 ([w : W] [t : (存 A)]) (领 A (钉 A (R w) z) t done))]
+          (若 [K2 : (箭 (存 A) 理境) := (函 ([t : (存 A)]) (领 A (交堆 A W R) t done))]
+            (若 [s1 : (箭 W (存 A)) := (逐余 A W s x)]
+              (若 [S1 : (存 A) := (余 A (交堆 A W s) x)]
+                (汇领 A W u P s (交堆 A W s)
+                  (函 ([w : W] [t : (存 A)]) (领 A (钉 A (Q w) y) t (k2 w)))
+                  (函 ([t : (存 A)]) (领 A (交堆 A W Q) t K2)) x
+                  (函 ([a : A] [ha : (交堆 A W s a)]) ha) pins
+                  (函 ([i1 : (汇堆 A W s1 S1)] [p1 : (守首 A W Q s1 k2 y)])
+                    (汇领 A W u Q s1 S1 k2 K2 y i1 p1
+                      (函 ([i2 : (汇堆 A W (逐余 A W s1 y) (余 A S1 y))]
+                            [p2 : (全 ([w : W]) (k2 w (余 A (s1 w) y)))])
+                        (汇领 A W u R (逐余 A W s1 y) (余 A S1 y) (函 ([_ : W]) done) done z i2 p2
+                          (函 ([_ : (汇堆 A W (逐余 A W (逐余 A W s1 y) z) (余 A (余 A S1 y) z))]
+                                [_ : (全 ([_ : W]) 真)]) 真立))))))))))))))
+
+; 在交堆领出的三个见证无须再选。对应处境给出各自的在堆、资格凭据，
+; 票号相异的证明原封不动，余堆则由各自初堆扣出。
+(出 律 藏 交领得共报|intersectionGivesReport (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))] [h : (交领 A W P Q R s)]) :
+  (共报 A W P Q R s) :=
+  (函 ([T : 理境] [out : (全 ([x : A] [y : A] [z : A]) (箭 (核报 A W P Q R s x y z) T))])
+    (若 [done : (箭 (存 A) 理境) := (函 ([_ : (存 A)]) 真)]
+      (若 [S : (存 A) := (交堆 A W s)]
+        (循领得配 A (交堆 A W P) (交堆 A W Q) (交堆 A W R) S done h T
+          (函 ([x : A] [y : A] [z : A] [sx : (S x)] [sy : (S y)] [sz : (S z)]
+                [px : (交堆 A W P x)] [qy : (交堆 A W Q y)] [rz : (交堆 A W R z)]
+                [xy : (异号 A x y)] [xz : (异号 A x z)] [yz : (异号 A y z)] [_ : 真])
+            (out x y z
+              (函 ([w : W])
+                (依配可领 A (钉 A (P w) x) (钉 A (Q w) y) (钉 A (R w) z) (s w) done
+                  (函 ([B : 理境] [give : (全 ([a : A] [b : A] [c : A])
+                    (箭 (s w a) (s w b) (s w c)
+                         (钉 A (P w) x a) (钉 A (Q w) y b) (钉 A (R w) z c)
+                         (异号 A a b) (异号 A a c) (异号 A b c) 真 B))])
+                    (give x y z (sx w) (sy w) (sz w)
+                      (合立 (P w x) ((@ 同 1) A x x) (px w) ((@ 同反 1) A x))
+                      (合立 (Q w y) ((@ 同 1) A y y) (qy w) ((@ 同反 1) A y))
+                      (合立 (R w z) ((@ 同 1) A z z) (rz w) ((@ 同反 1) A z))
+                      xy xz yz 真立)))))))))))
+
+(出 律 藏 共报判|reportIffIntersection (理)
+  ([A : (型 零)] [W : (型 零)] [u : W] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))]) :
+  (合 (箭 (共报 A W P Q R s) (交领 A W P Q R s))
+      (箭 (交领 A W P Q R s) (共报 A W P Q R s))) :=
+  (若 [F : 理境 := (共报 A W P Q R s)]
+    (若 [G : 理境 := (交领 A W P Q R s)]
+      (合立 (箭 F G) (箭 G F)
+        (共报得交领 A W u P Q R s) (交领得共报 A W P Q R s)))))
+
+; 从整份报告只保留第一号。先领后才揭示处境，后两领仍然接得上。
+(出 用 透 后两领|twoLaterDraws (理)
+  ([A : (型 零)] [W : (型 零)] [Q : (箭 W (存 A))] [R : (箭 W (存 A))] [w : W]) :
+  (箭 (存 A) 理境) :=
+  (可 A 理境 真 (续 A 理境 (领 A (Q w)) (领 A (R w)))))
+
+(出 律 藏 共报故同首|reportGivesCommonFirst (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))] [h : (共报 A W P Q R s)]) :
+  (同首 A W P s (后两领 A W Q R)) :=
+  (若 [done : (箭 (存 A) 理境) := (函 ([_ : (存 A)]) 真)]
+    (若 [first : (存 A) := (守首 A W P s (后两领 A W Q R))]
+      (h ((@ 有 1) A first)
+        (函 ([x : A] [y : A] [z : A] [pins : (核报 A W P Q R s x y z)])
+          ((@ 有立 1) A first x
+            (函 ([w : W])
+              (依配可领 A (钉 A (P w) x) (Q w) (R w) (s w) done
+                (函 ([T : 理境] [out : (全 ([a : A] [b : A] [c : A])
+                  (箭 (s w a) (s w b) (s w c) (钉 A (P w) x a) (Q w b) (R w c)
+                       (异号 A a b) (异号 A a c) (异号 A b c) 真 T))])
+                  (循领得配 A (钉 A (P w) x) (钉 A (Q w) y) (钉 A (R w) z) (s w) done (pins w) T
+                    (函 ([a : A] [b : A] [c : A] [sa : (s w a)] [sb : (s w b)] [sc : (s w c)]
+                          [pa : (钉 A (P w) x a)] [qb : (钉 A (Q w) y b)] [rc : (钉 A (R w) z c)]
+                          [ab : (异号 A a b)] [ac : (异号 A a c)] [bc : (异号 A b c)] [last : 真])
+                      (out a b c sa sb sc pa (合左 (Q w b) ((@ 同 1) A b y) qb)
+                        (合左 (R w c) ((@ 同 1) A c z) rc) ab ac bc last))))))))))))
+
+(出 律 藏 共报故逐三|reportGivesEach (理)
+  ([A : (型 零)] [W : (型 零)] [P : (箭 W (存 A))] [Q : (箭 W (存 A))]
+   [R : (箭 W (存 A))] [s : (箭 W (存 A))] [h : (共报 A W P Q R s)] [w : W]) :
+  (可 A 理境 真 (三领 A (P w) (Q w) (R w)) (s w)) :=
+  (同首故逐可 A W P s (后两领 A W Q R) (共报故同首 A W P Q R s h) w))
+)
