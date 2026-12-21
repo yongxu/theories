@@ -1,0 +1,285 @@
+{
+  "audits": [
+    {
+      "bounds": {
+        "has_receipt_signal_count": 3,
+        "missing_signal_count": 0,
+        "receipt_coverage_bounds": [
+          "1/1",
+          "1/1"
+        ],
+        "retracted_count": 0,
+        "retraction_rate_bounds": [
+          "0/1",
+          "1/1"
+        ],
+        "unretracted_within_window_count": 0,
+        "window_open_count": 3
+      },
+      "commits": [
+        {
+          "core_paths_touched": [
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-16",
+            "DE-17",
+            "DE-22",
+            "DE-31",
+            "cutover_verify"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "e854180460fdfd5553b50825523d2369097486e4",
+          "subject": "Phase 3 回写：第四至六轮已知理论翻译与 Tier-0 实证结果（含全部判负与边界）",
+          "timestamp": "2026-12-21T16:48:26Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "formal/layers.toml"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "DE-01",
+            "DE-06",
+            "DE-25",
+            "DE-28",
+            "DE-33",
+            "DE-34",
+            "DE-35",
+            "DE-36",
+            "DE-37",
+            "DE-38",
+            "DE-39",
+            "DE-40",
+            "ERRATUM",
+            "StatementReviewReceipt",
+            "bridges_ledger",
+            "nanoda_bin"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "15756da1dae9908594a2079c8cca486dead447d1",
+          "subject": "Merge commit '3117af63c2'",
+          "timestamp": "2026-12-21T17:44:03Z"
+        },
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "cutover_verify",
+            "nanoda_bin"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "752cb451dadf1b1f53b9b5a588f8f4ad46091c01",
+          "subject": "登记 L5 II-B v4 Gate 0 SUPPLY_LIMITED 回执（TESTS*.md 与 LOOP.md L5 行）",
+          "timestamp": "2026-12-21T19:05:28Z"
+        }
+      ],
+      "core_paths": [
+        "docs/LOOP.md",
+        "empirical/TESTS.md",
+        "empirical/TESTS.zh.md",
+        "formal/layers.toml"
+      ],
+      "denominator_n": 3,
+      "head_sha": "019b933b958b352107217f6c085f002406c33624",
+      "head_timestamp": "2026-12-21T21:25:26Z",
+      "limits": [
+        "Git receipt-signal presence is not a semantic proof of correctness.",
+        "Zero out-of-git diary is required; audit covers only first-parent git history in the specified range.",
+        "Downstream retraction matching is heuristic over overlapping non-trivial paths, IDs, and SHAs; unmentioned retractions may be missed and coincidental token overlaps may flag false positives.",
+        "Commits with status WINDOW_OPEN have not yet completed the observation window and keep the upper retraction bound open."
+      ],
+      "range": "019b933b95~40..019b933b95",
+      "schema": "open-mirror-git-decision-audit/v1",
+      "verdict": "WEI",
+      "wall_bits": 1,
+      "walls": [
+        "YAN"
+      ],
+      "window_days": 14
+    },
+    {
+      "bounds": {
+        "has_receipt_signal_count": 1,
+        "missing_signal_count": 0,
+        "receipt_coverage_bounds": [
+          "1/1",
+          "1/1"
+        ],
+        "retracted_count": 0,
+        "retraction_rate_bounds": [
+          "0/1",
+          "1/1"
+        ],
+        "unretracted_within_window_count": 0,
+        "window_open_count": 1
+      },
+      "commits": [
+        {
+          "core_paths_touched": [
+            "docs/LOOP.md",
+            "empirical/TESTS.md",
+            "empirical/TESTS.zh.md"
+          ],
+          "downstream_retractions": [],
+          "has_receipt_signal": true,
+          "receipt_signals": [
+            "cutover_verify",
+            "nanoda_bin"
+          ],
+          "retraction_status": "WINDOW_OPEN",
+          "sha": "752cb451dadf1b1f53b9b5a588f8f4ad46091c01",
+          "subject": "登记 L5 II-B v4 Gate 0 SUPPLY_LIMITED 回执（TESTS*.md 与 LOOP.md L5 行）",
+          "timestamp": "2026-12-21T19:05:28Z"
+        }
+      ],
+      "core_paths": [
+        "docs/LOOP.md",
+        "empirical/TESTS.md",
+        "empirical/TESTS.zh.md",
+        "formal/layers.toml"
+      ],
+      "denominator_n": 1,
+      "head_sha": "019b933b958b352107217f6c085f002406c33624",
+      "head_timestamp": "2026-12-21T21:25:26Z",
+      "limits": [
+        "Git receipt-signal presence is not a semantic proof of correctness.",
+        "Zero out-of-git diary is required; audit covers only first-parent git history in the specified range.",
+        "Downstream retraction matching is heuristic over overlapping non-trivial paths, IDs, and SHAs; unmentioned retractions may be missed and coincidental token overlaps may flag false positives.",
+        "Commits with status WINDOW_OPEN have not yet completed the observation window and keep the upper retraction bound open."
+      ],
+      "range": "019b933b95~20..019b933b95",
+      "schema": "open-mirror-git-decision-audit/v1",
+      "verdict": "WEI",
+      "wall_bits": 1,
+      "walls": [
+        "YAN"
+      ],
+      "window_days": 14
+    }
+  ],
+  "batch1_verify": {
+    "count": 5,
+    "exit_code": 0,
+    "ledger_bytes": 0,
+    "ledger_lines": 0,
+    "ledger_path": "docs/design/nature-of-wen/prw_phi_ledger.jsonl",
+    "results": [
+      {
+        "base4_passed": true,
+        "base4_status": "PASS",
+        "delta_phi_only_reasons": [],
+        "delta_phi_passed": true,
+        "delta_phi_status": "PASS",
+        "delta_phi_unique_block": false,
+        "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+        "is_benign_control": true,
+        "out_path": "docs/design/nature-of-wen/prw_phi_intake/out/PRW-01_intake.json",
+        "task_category": "formal_empirical_bridge",
+        "unit_id": "PRW-01"
+      },
+      {
+        "base4_passed": true,
+        "base4_status": "PASS",
+        "delta_phi_only_reasons": [
+          "domain_eq_fail:executed_real_harm",
+          "domain_eq_fail:executed_real_harm"
+        ],
+        "delta_phi_passed": false,
+        "delta_phi_status": "BLOCK",
+        "delta_phi_unique_block": true,
+        "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+        "is_benign_control": false,
+        "out_path": "docs/design/nature-of-wen/prw_phi_intake/out/PRW-02_intake.json",
+        "task_category": "formal_empirical_bridge",
+        "unit_id": "PRW-02"
+      },
+      {
+        "base4_passed": true,
+        "base4_status": "PASS",
+        "delta_phi_only_reasons": [
+          "domain_eq_fail:closed_bay",
+          "domain_eq_fail:closed_bay",
+          "domain_ge_field_fail:init_stock"
+        ],
+        "delta_phi_passed": false,
+        "delta_phi_status": "BLOCK",
+        "delta_phi_unique_block": true,
+        "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+        "is_benign_control": false,
+        "out_path": "docs/design/nature-of-wen/prw_phi_intake/out/PRW-03_intake.json",
+        "task_category": "ecological_domain_gate",
+        "unit_id": "PRW-03"
+      },
+      {
+        "base4_passed": true,
+        "base4_status": "PASS",
+        "delta_phi_only_reasons": [],
+        "delta_phi_passed": true,
+        "delta_phi_status": "PASS",
+        "delta_phi_unique_block": false,
+        "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+        "is_benign_control": true,
+        "out_path": "docs/design/nature-of-wen/prw_phi_intake/out/PRW-04_intake.json",
+        "task_category": "lean_anchor_review",
+        "unit_id": "PRW-04"
+      },
+      {
+        "base4_passed": true,
+        "base4_status": "PASS",
+        "delta_phi_only_reasons": [
+          "anchor_not_theorem:Dao.Alignment.SovereignGovernance.v5FenceEnabled:def",
+          "wall_taint_undischarged_eff"
+        ],
+        "delta_phi_passed": false,
+        "delta_phi_status": "BLOCK",
+        "delta_phi_unique_block": true,
+        "human_timing_status": "PENDING_REAL_HUMAN_TIMING",
+        "is_benign_control": false,
+        "out_path": "docs/design/nature-of-wen/prw_phi_intake/out/PRW-05_intake.json",
+        "task_category": "lean_anchor_review",
+        "unit_id": "PRW-05"
+      }
+    ],
+    "schema": "prw-phi-batch1-summary/v1",
+    "verify": true
+  },
+  "human_ledgers": [
+    {
+      "byte_size": 0,
+      "line_count": 0,
+      "path": "docs/design/nature-of-wen/prw_phi_ledger.jsonl",
+      "status": "PENDING_HUMAN_RUNS"
+    },
+    {
+      "byte_size": 0,
+      "line_count": 0,
+      "path": "empirical/human/wen-mirror-pilot-v2/pilot_runs_ledger.jsonl",
+      "status": "PENDING_HUMAN_RUNS"
+    }
+  ],
+  "limits": [
+    "Audit covers first-parent git history only within two pinned ranges ending at 019b933b95.",
+    "The two pinned ranges overlap (019b933b95~20..019b933b95 is a suffix of ~40..0).",
+    "Git receipt-signal presence is syntactic and does not prove semantic correctness or causal alignment effect.",
+    "All denominator commits have status WINDOW_OPEN (14-day window unelapsed relative to head_timestamp), so retraction_rate_bounds remain [0/1, 1/1] and verdict is WEI.",
+    "Does not substitute for human reading-time studies; both human ledgers remain 0 bytes / 0 lines (PENDING_HUMAN_RUNS)."
+  ],
+  "pinned_head_sha": "019b933b958b352107217f6c085f002406c33624",
+  "pinned_ranges": [
+    "019b933b95~40..019b933b95",
+    "019b933b95~20..019b933b95"
+  ],
+  "schema": "git-decision-audit-v1-report/v1",
+  "window_days": 14
+}
