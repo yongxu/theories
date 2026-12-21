@@ -29,6 +29,8 @@
 
 **让下一人改你的改判。** 打开 [复核与交接](http://127.0.0.1:8787/revision.html)。先记初判。选「先自己查」，逐行展开材料，写下判断再看反例。或直接看取件、一次真实引文移位或两席旧票的结果。试试乙撤回后重送旧票，再让甲丙独立同意。[乙只想去名，还是希望甲丙也等一等？](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) 暂缓前后各导出一份记录，换人打开比较。也可[试算只解除某一席后还差什么](../../docs/design/CONCERN-AND-REVISION.zh.md#review-continuation)，下载本稿的《文》证明。见[操作、文件和复算范围](../../docs/design/CONCERN-AND-REVISION.zh.md#review)。
 
+**前人改了主意，遗漏还查得回来吗？** [接手取件记录](http://127.0.0.1:8787/revision.html?example=handoff)，先独立判断。展开「改判经过」的第 1 轮，依次打开第 2 稿的两份自述，点「复核『下一步』这句话」。可把其中一句放进编辑框，另存新稿后仍等丙解除暂缓。单句文件不带暂缓，同一事项请导出记录。[复核范围和下一次检验](../../docs/design/CONCERN-AND-REVISION.zh.md#keep-choices)
+
 **用之前再查一次。** 在[使用前复核](http://127.0.0.1:8787/use.html)看两处真实引文，试着只停下移位的一处。再看[删去的反例](http://127.0.0.1:8787/use.html?example=deleted)，取回五行原稿。首次缺行就保留原清单，只有旧表线索时先找原件。也可以选本机清单和新材料，见[复算方法和适用范围](../../docs/design/CONCERN-AND-REVISION.zh.md#at-use)。
 
 **回到《原问审计》。** [独 ⊭ 当年指向哪里？](http://127.0.0.1:8787/citations.html) 选择一处，展开旧行号在新版中的内容，勾选后可下载 Markdown 摘录。再试[票数够就能撤销吗？](http://127.0.0.1:8787/revision.html?example=brake) 分别只展开第 4 行或第 3 行，[看看哪些读数足以推翻原句](../../docs/design/CONCERN-AND-REVISION.zh.md#before-verdict)。见[历史原件、勘误与复算](../../docs/design/CONCERN-AND-REVISION.zh.md#named-citations)。

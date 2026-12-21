@@ -21,7 +21,8 @@
   <main class="wrap">
     <div class="intro">
       <div><h1>换个人，还能改对吗？</h1>
-        <p>先留下自己的判断。可以亲手查几行材料，再看程序的判断。</p></div>
+        <p>先留下自己的判断。可以亲手查几行材料，再看程序的判断。</p>
+        <button class="link" data-example="handoff">接手取件记录，复查前后两次打算 →</button></div>
       <nav aria-label="选择例子">
         <button data-example="pickup">自助取件</button>
         <button data-example="prw">引文移位</button>
@@ -103,7 +104,7 @@
           <button class="full own" type="submit" id="inspect">记下初判，先自己查</button>
           <button class="solid full" type="submit" id="commit">记下初判，直接看结果</button>
           <div id="capacity" hidden>
-            <p class="warning">加上本轮会超过 1 MiB。也可从末稿重新开始，未解除的暂缓仍保留。新记录不含前轮，原文件不变，记下初判后可另存前轮记录。</p>
+            <p class="warning">加上本轮会超过 1 MiB。也可从末稿重新开始，未解除的暂缓仍保留。新记录不含前轮，原文件不变，完成初判或自查后可回看并另存前轮记录。</p>
             <button class="full own" type="submit" id="fresh-inspect">只用末稿，先自己查</button>
             <button class="full" type="submit" id="fresh">只用末稿，直接看结果</button>
           </div>
@@ -149,7 +150,12 @@
         <section class="paper pad" id="past" hidden>
           <div class="line"><h3>改判经过</h3><span id="count"></span></div>
           <button class="full" id="prior" hidden>另存未并入本轮的前轮记录</button>
-          <div id="trail"></div>
+          <details id="separate" hidden>
+            <summary>回看另存的前轮记录</summary>
+            <p>前轮的稿件和自述只在这里供查阅。旧票不计入本轮。换人前请将原件一并交给需要它的人。</p>
+            <div id="separate-trail" class="trail"></div>
+          </details>
+          <div id="trail" class="trail"></div>
         </section>
       </aside>
     </div>

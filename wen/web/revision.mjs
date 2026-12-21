@@ -33,7 +33,7 @@ function guard(run) {
   };
 }
 let history = [], inheritedPauses = [], round = null, source, example, loading, savedState;
-let priorRecord, importedRecord, checking, issuance;
+let priorRecord, priorHistory, importedRecord, checking, issuance;
 const examples = document.querySelectorAll('[data-example]');
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
 const currentText = () => round ? serializeJson(round.versions.at(-1).claim) : source;
@@ -187,6 +187,30 @@ function showConsent({current, consent, list}) {
 
 const field = key => $('reflection-form').elements.namedItem(key);
 
+function comparison(separate) {
+  const saved = round;
+  const offer = savedState.list ? null : guard(sentence => {
+    if (round !== saved || loading) throw new Error('页面正在变化，请重新核对当前稿。');
+    if (dirty() || reflectionDirty()) throw new Error('请先保存正在写的内容，或放弃修改。');
+    $('revision').value = sentence;
+    syncDraft();
+    $('revision').focus();
+  });
+  return {separate, current: currentText(), offer};
+}
+
+// A separate matter may also have a backup, but only the same matter
+// has a preceding history. Never mount either reader's words at intake.
+function showSeparate() {
+  const panel = $('separate');
+  const target = $('separate-trail');
+  target.replaceChildren();
+  panel.hidden = !round || !priorHistory;
+  if (panel.hidden) panel.open = false;
+  else if (panel.open) showTrail(target, priorHistory, comparison(true));
+}
+$('separate').ontoggle = showSeparate;
+
 function render(resetEditor = false) {
   const state = savedState = round && review(round);
   const current = state ? state.current : inspectClaim(source);
@@ -203,6 +227,7 @@ function render(resetEditor = false) {
   $('editing').hidden = !round || !!state.list;
   $('approval').hidden = $('past').hidden = !round;
   $('prior').hidden = !round || !priorRecord;
+  showSeparate();
   $('version').textContent = '第 ' + (history.length + 1) + ' 轮　/　'
     + (round ? '第 ' + round.versions.length + ' 稿' : history.length ? '接手的末稿' : '待核原话');
   $('sentence').textContent = current.record.sentence;
@@ -246,7 +271,7 @@ function render(resetEditor = false) {
   showConsent(state);
   showProjection(state);
   $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
-  showTrail($('trail'), [...history, round]);
+  showTrail($('trail'), [...history, round], comparison(false));
   syncDraft();
 }
 
@@ -380,6 +405,7 @@ function load(input, id, passing = false) {
   $('inspect').disabled = $('commit').disabled = full;
   $('capacity').hidden = !full;
   priorRecord = null;
+  priorHistory = null;
   clearLoad();
   history = next.history;
   importedRecord = history.length ? input : null;
@@ -392,14 +418,32 @@ function load(input, id, passing = false) {
   render();
   window.scrollTo(0, 0);
 }
+// Reproduce the two saved plans in the pickup exercise through the ordinary
+// review and export path. The reader receives no cached result.
+function pickupHandoff(text) {
+  const kept = '只有「码有效」，才「现在能取件」。';
+  let previous = begin(text, '接受', '有码就去取件', 2);
+  previous = change(previous, {type: 'reconsider', text: reviseClaim(text, kept)});
+  for (const actor of ['甲', '乙']) previous = change(previous, {type: 'endorse', actor});
+  const note = (next, reason) => ({type: 'reflect', reflection: {
+    reason, kept, next, reopen: '出现无码取件的情形。',
+  }});
+  previous = change(previous, note('只要「码有效」且「柜机可用」，就「现在能取件」。', '柜机停用也可能有码。'));
+  previous = change(previous, {type: 'pause', actor: '丙'});
+  previous = change(previous, note('只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。',
+    '柜机停用或包裹未到都可能有码。'));
+  return handoff([previous], {reserveWithdrawals: true});
+}
+
 async function choose(id) {
   const ticket = startLoad(id), previous = round;
-  const url = id === 'pickup' ? 'reading-pickup.json' : 'revision-' + id + '.json';
+  const pickup = id === 'pickup' || id === 'handoff';
+  const url = pickup ? 'reading-pickup.json' : 'revision-' + id + '.json';
   const response = await fetch(url);
   if (!response.ok) throw new Error('例子未能载入。请从本地服务打开此页。');
-  const input = id === 'pickup' ? serializeClaim(recordOf(await response.json(), sampleClaim('pickup')))
+  const input = pickup ? serializeClaim(recordOf(await response.json(), sampleClaim('pickup')))
     : await response.text();
-  if (ticket === loading && previous === round) load(input, id);
+  if (ticket === loading && previous === round) load(id === 'handoff' ? pickupHandoff(input) : input, id);
 }
 function canLeave() {
   if (checking) return window.confirm('换材料会放弃本次自查和初判。仍要切换吗？');
@@ -460,6 +504,7 @@ function enterRound(next, fresh) {
   if (fresh) {
     // Preserve the original file, including a list from an older issuer.
     priorRecord = importedRecord;
+    priorHistory = history;
     history = [];
   }
   importedRecord = null;
@@ -592,4 +637,4 @@ $('proof').onclick = guard(() => {
   save(reviewWenz(consent, current.report.kind === 'holds'), 'review.wenz');
 });
 const initial = new URLSearchParams(location.search).get('example');
-guard(() => choose(['prw', 'vote', 'brake'].includes(initial) ? initial : 'pickup'))();
+guard(() => choose(['prw', 'vote', 'brake', 'handoff'].includes(initial) ? initial : 'pickup'))();

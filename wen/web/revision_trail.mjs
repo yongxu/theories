@@ -1,5 +1,6 @@
 import {el, save} from './page_elements.mjs';
-import {compareClaims} from './revision_claims.mjs';
+import {compareClaims, reviseClaim} from './revision_claims.mjs';
+import {explainClaim} from './claim_words.mjs';
 import {review} from './revision_session.mjs';
 import {inquiryNote, inquirySummary} from './inquiry_view.mjs';
 import {serializeJson} from './reading.mjs';
@@ -8,29 +9,95 @@ const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', va
 const topics = {reason: '判断的根据', kept: '要保住的事', next: '下一步', reopen: '什么会让判断改变'};
 export const keys = Object.keys(topics);
 
-function reflectionNote(note, version, edition) {
+function readingOf(title, table, rule, outcome, report) {
+  const words = explainClaim(table, rule, outcome, report);
+  const block = el('div', el('strong', title + ' · ' + kind[report.kind]));
+  if (report.kind !== 'holds') block.className = 'concern';
+  if (!report.counterexamples.length) block.append(el('p', words.verdict));
+  // If there is a counterexample, show it before any earlier unknown row.
+  const first = report.counterexamples[0] ?? report.unresolved[0];
+  if (first) block.append(el('p', words.details.find(d => d.id === first).text + ' [' + first + ']'));
+  const hidden = table.columns.filter(c => rule.columns.includes(c.id) && !table.visible.includes(c.id));
+  if (hidden.length) block.append(el('p', '当时看不见' + hidden.map(c => '「' + c.label + '」').join('、') + '。'));
+  return block;
+}
+
+// Only try the literal text the reader selected, under that draft's binding.
+// The original votes and the list are never evidence for this new sentence.
+function checkNext(sentence, original, {current, offer}) {
+  const result = el('div');
+  result.className = 'recheck';
+  let text;
+  try {
+    text = reviseClaim(original, sentence);
+  } catch (error) {
+    result.append(el('p', '保留原文，未作判定。请用原稿的条件和结果写一句可核对的话。' + error.message));
+    return result;
+  }
+  const {before, after, beforeOnCurrent, factsChanged, visibilityChanged} = compareClaims(text, current);
+  const {rule, record, report} = before;
+  result.append(readingOf('写下时', record.bundle.current, rule, record.meaning, report));
+  if (beforeOnCurrent) {
+    const table = after.record.bundle.current;
+    if (factsChanged || visibilityChanged) {
+      result.append(readingOf('当前已保存稿', table, rule, record.meaning, beforeOnCurrent));
+    } else {
+      result.append(el('p', '当前已保存稿 · ' + kind[beforeOnCurrent.kind] + '。两稿的材料和可见条件相同。'));
+    }
+    const ids = new Set(table.rows.map(r => r.id));
+    for (const [label, rows] of [['旧反例', report.counterexamples], ['旧待核项', report.unresolved]]) {
+      const absent = rows.filter(id => !ids.has(id));
+      if (!absent.length) continue;
+      const warning = el('p', '现表缺少' + label + '的行号 ' + absent.join('、') + '。请查明是改名、漏记，还是情形已有变化。');
+      warning.className = 'warning';
+      result.append(warning);
+    }
+    if (offer && sentence.trim() !== after.record.sentence.trim()) {
+      const draft = el('button', '放入编辑框，暂不保存');
+      draft.className = 'own';
+      draft.onclick = () => offer(sentence);
+      result.append(draft);
+    }
+  } else {
+    result.append(el('p', '语境、条件或结果有变，未把旧句套到当前稿。'));
+  }
+  const download = el('button', '另存这句话和当时的材料');
+  download.className = 'link';
+  download.onclick = () => save(text, 'review-next.json');
+  result.append(el('p', '试算不改稿、不表态。单句文件不含暂缓、表态和历稿。同一事项交接请用「导出记录」。'), download);
+  return result;
+}
+
+function reflectionNote(note, version, edition, original, comparison) {
   const details = el('details');
   details.className = 'reflection';
   details.append(el('summary', '稿 ' + version + ' · ' + edition));
   const list = el('dl');
   for (const key of keys) list.append(el('dt', topics[key]), el('dd', note[key]));
-  details.append(list);
+  const check = el('button', '复核「下一步」这句话');
+  check.className = 'link';
+  const output = el('div');
+  output.setAttribute('aria-live', 'polite');
+  check.onclick = () => output.replaceChildren(checkNext(note.next, original, comparison));
+  details.append(list, check, output);
   return details;
 }
 
-export function showTrail(target, rounds) {
+export function showTrail(target, rounds, comparison) {
   target.replaceChildren();
   const current = rounds.length - 1;
   rounds.forEach((r, i) => {
     const {claims, list, consent} = review(r);
     const details = el('details');
     details.open = i === current;
+    const notes = r.versions.reduce((count, v) =>
+      count + (v.reflection ? 1 + (v.earlierReflections?.length ?? 0) : 0), 0);
     details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
-      (list ? '已生成清单' : '未执行')));
+      (list ? '已生成清单' : '未执行') + (notes ? ' · ' + notes + ' 份自述' : '')));
     details.append(el('p', '初判为「' + r.first.decision + '」。原定行动为「' + r.first.action + '」。'));
     if (r.first.inquiry) {
       const note = inquiryNote(r.first, claims[0].record.bundle.current);
-      if (i !== current || claims.length > 1) {
+      if (comparison.separate || i !== current || claims.length > 1) {
         const view = el('details');
         view.append(el('summary', '只用这次自查的读数再算'));
         view.ontoggle = () => {
@@ -62,8 +129,8 @@ export function showTrail(target, rounds) {
       }
       if (reflection) {
         const earlier = r.versions[j].earlierReflections ?? [];
-        earlier.forEach((note, k) => details.append(reflectionNote(note, j + 1, '自述第 ' + (k + 1) + ' 次保存')));
-        details.append(reflectionNote(reflection, j + 1, earlier.length ? '最新自述' : '本轮读者的自述'));
+        earlier.forEach((note, k) => details.append(reflectionNote(note, j + 1, '自述第 ' + (k + 1) + ' 次保存', text, comparison)));
+        details.append(reflectionNote(reflection, j + 1, earlier.length ? '最新自述' : '本轮读者的自述', text, comparison));
       }
     });
     const inherited = r.events[0].paused;

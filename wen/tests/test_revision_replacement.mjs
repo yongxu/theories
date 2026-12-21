@@ -3,7 +3,7 @@ import {resolveObjectURL} from 'node:buffer';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {serializeClaim} from '../web/claim_record.mjs';
-import {reviseClaim} from '../web/revision_claims.mjs';
+import {inspectClaim, reviseClaim} from '../web/revision_claims.mjs';
 import {change, receive, review} from '../web/revision_session.mjs';
 
 const pickup = readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8');
@@ -40,7 +40,7 @@ async function page(t, example = 'pickup') {
   globalThis.location = {search: '?example=' + example};
   globalThis.window = {addEventListener() {}, scrollTo() {}, confirm: () => false};
   t.after(() => { delete globalThis.document; delete globalThis.location; delete globalThis.window; });
-  t.mock.method(globalThis, 'fetch', async () => new Response(example === 'pickup' ? pickup : twoSeats));
+  t.mock.method(globalThis, 'fetch', async url => new Response(url === 'reading-pickup.json' ? pickup : twoSeats));
   t.mock.method(globalThis, 'FormData', function () { this.get = () => '接受'; });
   t.mock.method(globalThis, 'setTimeout', fn => fn()); // Revoke URLs after capture, without a 30 s timer.
   await import('../web/revision.mjs?case=' + encodeURIComponent(t.name));
@@ -211,6 +211,10 @@ test('读取新材料时不把自述移到另一稿，仍可撤回', async t => 
   assert.equal(events.at(-2).type, 'withdraw');
 });
 
+const nodes = root => [root, ...root.children.flatMap(nodes)];
+const words = root => nodes(root).map(n => n.textContent).join(' ');
+const checks = root => nodes(root).filter(n => n.textContent === '复核「下一步」这句话');
+
 test('末稿本身能存、复制到下一轮却超限时，保留原轮并能另取单句', async t => {
   const {$, saved, downloads} = await desk(t);
   const large = JSON.parse(pickup);
@@ -227,6 +231,11 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   await open(input);
   $('action').value = '先问清楚';
   await $('start').onsubmit({preventDefault() {}});
+  for (const next of ['先别走', sentence]) {
+    for (const key of ['next', 'kept', 'reason', 'reopen']) $('note-' + key).value = next;
+    await $('reflection-form').onsubmit({preventDefault() {}});
+    assert.equal($('error').hidden, true, $('error').textContent);
+  }
   await request($, '丙暂缓');
   await $('next').onclick();
   assert.match($('error').textContent, /本轮已保留/);
@@ -239,11 +248,26 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   assert.equal($('save').disabled, true);
   assert.deepEqual($('trail').children, []);
   $('action').value = '另开一轮';
-  await $('start').onsubmit({preventDefault() {}, submitter: $('fresh')});
+  await $('start').onsubmit({preventDefault() {}, submitter: $('fresh-inspect')});
+  assert.equal($('separate').hidden, true);
+  assert.deepEqual($('separate-trail').children, []);
+  await $('skip').onclick();
   assert.equal($('prior').hidden, false);
+  assert.equal($('separate').hidden, false);
+  $('separate').open = true;
+  $('separate').ontoggle();
+  const prior = $('separate-trail');
+  assert.match(words(prior), /先别走/);
+  assert.equal(checks(prior).length, 2);
+  checks(prior)[0].onclick();
+  assert.match(words(prior), /保留原文，未作判定/);
+  checks(prior)[1].onclick();
+  assert.match(words(prior), /写下时 · 表内成立/);
   await $('prior').onclick();
   assert.equal(await downloads.at(-1).text(), archive);
   const fresh = await saved();
+  assert.equal(receive(await downloads.at(-1).text()).history.length, 1);
+  assert.doesNotMatch(await downloads.at(-1).text(), /先别走/);
   assert.equal(fresh.first.action, '另开一轮');
   assert.deepEqual(review(fresh).consent.paused, ['丙']);
   // Now that the latest draft fits twice, leaving could silently drop the
@@ -260,6 +284,87 @@ test('末稿本身能存、复制到下一轮却超限时，保留原轮并能�
   window.confirm = () => true;
   await $('next').onclick();
   assert.equal($('start').hidden, false);
+  assert.equal($('separate').hidden, true);
+  assert.deepEqual(prior.children, []);
+});
+
+test('取件交接先独查，按需复核前次自述。删掉反例行会改变判定，但要提醒缺行', async t => {
+  const {$, downloads} = await page(t, 'handoff');
+  await $('start').onsubmit({preventDefault() {}, submitter: $('inspect')});
+  assert.deepEqual($('trail').children, []);
+  $('basis').value = '码有效只是一项必要条件';
+  $('intention').value = '核对取件条件';
+  await $('inquiry').onsubmit({preventDefault() {}});
+  assert.equal($('error').hidden, true, $('error').textContent);
+  const trail = $('trail');
+  assert.equal(checks(trail).length, 2);
+  await $('save').onclick();
+  const original = await downloads.pop().text();
+  assert.deepEqual(review(receive(original).history.at(-1)).consent.active, []);
+  assert.deepEqual(review(receive(original).history.at(-1)).consent.paused, ['丙']);
+  checks(trail)[0].onclick();
+  assert.match(words(trail), /写下时 · 有反例.*先发码，件未到.*\[early\].*当前已保存稿 · 有反例/);
+  nodes(trail).find(n => n.textContent === '另存这句话和当时的材料').onclick();
+  assert.deepEqual(inspectClaim(await downloads.pop().text()).report.counterexamples, ['early']);
+  checks(trail)[1].onclick();
+  assert.match(words(trail), /写下时 · 表内成立.*当时看不见「已到站」、「柜机可用」/);
+  await $('save').onclick();
+  assert.equal(await downloads.pop().text(), original);
+
+  const drafts = nodes(trail).filter(n => n.textContent === '放入编辑框，暂不保存');
+  assert.equal(drafts.length, 2);
+  await drafts[1].onclick();
+  assert.equal($('revision').value, sentence);
+  assert.equal($('save').disabled, true);
+  await drafts[0].onclick();
+  assert.match($('error').textContent, /先保存/);
+  assert.equal($('revision').value, sentence);
+  await $('revise').onclick();
+  await $('save').onclick();
+  const saved = receive(await downloads.pop().text()).history.at(-1);
+  assert.equal(saved.versions.length, 2);
+  assert.equal(review(saved).current.record.sentence, sentence);
+  assert.deepEqual(review(saved).consent.paused, ['丙']);
+  assert.deepEqual(review(saved).consent.active, []);
+
+  const shorter = JSON.parse(pickup);
+  shorter.current.rows = shorter.current.rows.filter(r => r.id !== 'early');
+  const text = serializeClaim({schema: 'wen-claim-v1', bundle: shorter, sentence, meaning: '现在能取件'});
+  $('replacement').files = [new File([text], 'short.json')];
+  await $('replacement').onchange();
+  checks(trail)[0].onclick();
+  assert.match(words(trail), /写下时 · 有反例.*当前已保存稿 · 表内成立.*现表缺少旧反例的行号 early/);
+  $('replacement').files = [new File([twoSeats], 'other.json')];
+  await $('replacement').onchange();
+  await $('continue-matter').onclick();
+  checks(trail)[0].onclick();
+  assert.match(words(trail), /语境、条件或结果有变/);
+  assert.doesNotMatch(words(trail), /当前已保存稿 ·/);
+  assert.doesNotMatch(words(trail), /放入编辑框/);
+});
+
+test('待核行被删也须说明，不能将缩表当成补齐证据', async t => {
+  const {$, downloads} = await page(t, 'handoff');
+  await $('start').onsubmit({preventDefault() {}});
+  await $('save').onclick();
+  const old = JSON.parse(await downloads.pop().text());
+  for (const round of old.rounds) {
+    for (const {claim} of round.versions) {
+      claim.bundle.current.rows.find(r => r.id === 'early').answer = null;
+    }
+  }
+  window.confirm = () => true;
+  $('file').files = [new File([JSON.stringify(old)], 'unknown.json')];
+  await $('file').onchange();
+  $('action').value = '查证';
+  await $('start').onsubmit({preventDefault() {}});
+  const shorter = JSON.parse(pickup);
+  shorter.current.rows = shorter.current.rows.filter(r => r.id !== 'early');
+  const text = serializeClaim({schema: 'wen-claim-v1', bundle: shorter, sentence, meaning: '现在能取件'});
+  $('replacement').files = [new File([text], 'short.json')];
+  await $('replacement').onchange();
+  checks($('trail'))[0].onclick();
+  assert.match(words($('trail')), /写下时 · 待核.*当前已保存稿 · 表内成立.*现表缺少旧待核项的行号 early/);
 });
 
 test('先自查只展开所选行，记录捆在首稿，换人前清空判断与比较表', async t => {
@@ -476,6 +581,8 @@ test('另开独立事项带走原包，原件上的乙暂缓仍有效，新事�
   $('action').value = '另核表决';
   await $('start').onsubmit({preventDefault() {}});
   assert.equal($('prior').hidden, false);
+  assert.equal($('separate').hidden, true);
+  assert.deepEqual($('separate-trail').children, []);
   await $('prior').onclick();
   assert.equal(await downloads.pop().text(), originalText);
   assert.deepEqual(review(original).consent.paused, ['乙']);
@@ -520,7 +627,6 @@ test('足票后起草时不许诺立即可发，同稿早先写漏的条件仍�
     assert.equal($('error').hidden, true, $('error').textContent);
     assert.equal($('execute').disabled, false);
   }
-  const words = node => [node.textContent, ...node.children.flatMap(words)];
   assert.ok(words($('trail')).includes('先查柜机'));
   assert.ok(words($('trail')).includes('先查到站和柜机'));
   assert.equal((await saved()).versions.at(-1).earlierReflections.length, 1);

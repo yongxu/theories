@@ -92,7 +92,18 @@ textarea {resize: vertical}
 #room {margin-top: 12px; padding: 10px; border-radius: 8px}
 #next {margin-top: 9px}
 #past {margin-top: 18px}
-#trail {font-size: 14px}
+.trail {font-size: 14px}
+#separate {padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #f8faf7}
+#separate>summary {color: var(--leaf)}
+#separate>p {margin-top: 8px}
+.trail .recheck {margin: 7px 0; padding: 10px 12px; background: white; border-radius: 8px}
+.trail .recheck div + div {margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line)}
+.trail .recheck button, .reflection button {margin-top: 8px; text-align: left; font-size: 13px}
+.trail .recheck strong {color: var(--leaf)}
+.trail .recheck .concern strong {color: var(--rust)}
+.trail .recheck .warning {padding: 8px; border-radius: 6px}
+.intro .link {padding: 0; font-size: 14px}
+.intro .link[aria-pressed=true] {text-decoration: underline; text-underline-offset: 4px}
 details {border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px}
 summary {cursor: pointer; font-weight: 530}
 details p {font-size: 13px}
@@ -106,11 +117,11 @@ details p {font-size: 13px}
 #reflection-fields textarea {margin-top: 5px; font-weight: 400; flex: 1}
 #reflection .line {flex-wrap: wrap; gap: 4px}
 textarea:disabled {background: #ebefed; color: var(--muted)}
-#trail .reflection {border: 0; margin-top: 6px; padding: 6px 10px; background: var(--mist);
+.trail .reflection {border: 0; margin-top: 6px; padding: 6px 10px; background: var(--mist);
   border-radius: 8px; font-size: 13px}
-#trail .reflection dl {margin: 0}
-#trail .reflection dt {color: var(--leaf); font-weight: 600; margin-top: 6px}
-#trail .reflection dd {margin: 0; white-space: pre-wrap}
+.trail .reflection dl {margin: 0}
+.trail .reflection dt {color: var(--leaf); font-weight: 600; margin-top: 6px}
+.trail .reflection dd {margin: 0; white-space: pre-wrap}
 footer {margin: 26px 0; font-size: 13px}
 footer a {display: inline-block; margin-left: 8px}
 @media(max-width: 850px) {
@@ -141,12 +152,12 @@ button.own {color: var(--leaf); border-color: #8db8ab; background: #f1faf6; font
 #evidence td span {font-weight: normal; color: var(--muted); font-size: 13px}
 #evidence .opened td {background: #f4f8f6; text-align: left; font-size: 14px; font-weight: 450; color: var(--ink)}
 #limits strong {display: block; color: var(--leaf); margin-top: 11px}
-#limits .differs, #trail .own-reading {background: var(--mist)}
-#trail .own-reading .differs {background: white}
+#limits .differs, .trail .own-reading {background: var(--mist)}
+.trail .own-reading .differs {background: white}
 #limits tr>td:last-child {font-weight: normal}
 #limits td:first-child, #limits th:first-child {min-width: 98px}
 #limits td:last-child {white-space: nowrap}
 #limits details {font-size: 14px}
 #limits div>p:last-child {font-size: 13px; margin-top: 12px}
-#trail .own-reading {padding: 10px; margin: 8px 0; border-radius: 8px; white-space: pre-wrap}
-#trail .own-reading strong {color: var(--leaf); font-size: 13px}
+.trail .own-reading {padding: 10px; margin: 8px 0; border-radius: 8px; white-space: pre-wrap}
+.trail .own-reading strong {color: var(--leaf); font-size: 13px}
