@@ -3,7 +3,7 @@
 **副题：** 划清已证数学边界、实证挫败记录与三处不可化约的真开放缺口  
 **状态标识：** 本文是 Paper 5 桥梁综合专论（[`what-is-intelligence-and-why-neural-networks-work`](../what-is-intelligence-and-why-neural-networks-work/paper-zh.md)）的姊妹前沿篇；全篇严格分离 `[已证 / Proved (0-axiom)]`、`[已证 / Proved (Mathlib)]`、`[已测 / Empirical]`、`[论证 / Argument]`、`[条件 / 开放]` 与 `[立场 独 ⊭]`。
 
-> **核心主旨：** 一个理论有多真实，不取决于它能讲出多少圆融故事，而取决于它有多清楚自己**到底在哪里停住**。在前五篇工作打通了“复合动态—注意压缩—场象不动点—无常共化—神经网络架构起源”的主干之后，摆在智能科学面前的**三处硬骨头**并非微末细节，而是本质性的开放前沿：**（一）物理世界为何本身可压缩与可组合**；**（二）生物连续可塑性何以受限且第一人称感质不可从第三人称功能律导出**；**（三）真实非凸优化轨道、标度律指数、以及自然语言外化思维链（CoT）的忠实边界**。本文在 [`Dao.Core.AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean) 对三者各自给出精确零公理分水岭后，原样暴露全部实证败绩，把真正尚未解决的部分光明磊落地留在 `[条件 / 开放]` 区。
+> **核心主旨：** 一个理论有多真实，不取决于它能讲出多少圆融故事，而取决于它有多清楚自己**到底在哪里停住**。在前五篇工作打通了“复合动态—注意压缩—场象不动点—无常共化—神经网络架构起源”的主干之后，摆在智能科学面前的**三处硬骨头**并非微末细节，而是本质性的开放前沿：**（一）物理世界为何本身可压缩与可组合**；**（二）生物连续可塑性何以受限，第三人称记录在何种条件下足以辨认给定的内部性质**；**（三）真实非凸优化轨道、标度律指数、以及自然语言外化思维链（CoT）的忠实边界**。本文在 [`Dao.Core.AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean) 对三者各自给出精确零公理分水岭后，原样暴露全部实证败绩，把真正尚未解决的部分光明磊落地留在 `[条件 / 开放]` 区。
 
 ---
 
@@ -12,7 +12,7 @@
 本文逐一剖析当前智能理论中最容易被伪装成“已经解决”的三大真正缺口：
 
 1. **第一前沿（第 1 节）：物理世界的可压缩先验。** 由 [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L280)、[`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L336) 与 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L368) 可证，若无结构约束，任何样本外泛化皆与瞎猜无异；而只要具备局域可组合性与对称等变性（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L499)、[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L523)），样本复杂度立现指数塌缩。但 [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L546) 证明**有限样本本身永远无法替“宇宙始终可压缩”签发证书**——包括宇宙低熵初始条件（Past Hypothesis）与局域规范先验在内，均属 `[条件 / 开放]` 物理背景条件，并与实证 `WL-B123 B1`（全视野收缩遭否决）及 `EMP1-E2 3-XOR` 分叉呼应。
-2. **第二前沿（第 2 节）：生物连续可塑性与第一人称 `Qualia ⊭` 边界。** [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L730) 形式确立了“慢状态冻结终会耗尽宿主”与“持续耦合在体共化保住 `Gfp`”的精确分离；然而跨入真实生物学后，合成神经桥接实验虽能定位失败机制（`N1–N4` `4/6`、`N5–N7` `4/7`、`N8–N10` `3/6`），在真实人类生理数据集上却录得 [`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) **`0/5 PASS, 5/5 DEFEATED`** 与 [`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) **`2/2 VOID`**，且真人协同工作台 [`HVW1`](../../../empirical/human/human-validation-workbench/README.md) 尚有 `0` 次真实运行。更深一层，[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804) 与 [`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839) 严格证明：任何外部行为等价与满足 `ParamIndep` 的功能定律，**在逻辑上永不蕴涵第一人称感质或伦理地位**，必须经显式桥接公设或公开规范承诺（[`THEWAY.md`](../../../THEWAY.md)）才能落定。
+2. **第二前沿（第 2 节）：生物连续可塑性与第一人称 `Qualia ⊭` 边界。** [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L730) 形式确立了“慢状态冻结终会耗尽宿主”与“持续耦合在体共化保住 `Gfp`”的精确分离；然而跨入真实生物学后，合成神经桥接实验虽能定位失败机制（`N1–N4` `4/6`、`N5–N7` `4/7`、`N8–N10` `3/6`），在真实人类生理数据集上却录得 [`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) **`0/5 PASS, 5/5 DEFEATED`** 与 [`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) **`2/2 VOID`**，且真人协同工作台 [`HVW1`](../../../empirical/human/human-validation-workbench/README.md) 尚有 `0` 次真实运行。更深一层，[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804) 与 [`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839) 给出两项条件结论。容许同观而异答时，仅凭该记录无法判准。若律允许任换内部参数，就不能凭该律排除其中一个取值。怎样对待仍未判明的存在，还要说明[我们的立场](../../../THEWAY.md)。
 3. **第三前沿（第 3 节）：非凸全局优化、标度律与外化思维链（CoT）。** [`boundedDepthDagParityWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1006) 与 [`boundedHopCausalChainWall`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1123) 钉死固定深度电路的刚性壁垒，而 [`externalizedScratchpadLiftsFixedDepth`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1189) 与 [`faithfulScratchpadQuotientIff`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1244) 给出外化符号递推抬升有效深度至任意步的充要条件——同时 [`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1255) 立刻指出一旦中间符号成为有损摘要，递推忠实性随之崩塌。结合 `MEOS1`（`6/7` 与 **`A4 DEFEATED`**）及真实 LLM `EX3-H1`（0.5B–32B 跨尺度幂律不变性 **`DEFEATED`**，Spearman `ρ = 0.028571`），本文清晰列出真实深度非凸轨迹定理与标度律微观来源仍待填补的缺口。
 
 ---
@@ -46,8 +46,9 @@
 
 * **慢冻结退化 vs. 在体共化：**
   [`frozenSlowStateDriftWallVsEmbodiedCoBecoming`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L730)（及见证 [`embodiedVsFrozenWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L784)）在不引入任何连续微积分假定下就证出一条铁律：如果系统慢参数长期冻结不变，即便快上下文通道能在容量上界 `fastCap` 内次次选出步最优修正，随着世界状态逐拍前移，总会在有限步 `tDead` 越过容忍界把宿主储备耗尽至 `0`；唯有允许慢变量在安全代谢边界内实时耦合共化（`embodiedUpdateProc`），才守得住非平凡 `ViabilityKernel` 与 `Gfp`。
-* **功能规律永远推不出内部主观状态（`Qualia ⊭`）：**
-  [`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804) 证明，只要一对系统在外显观测 `extObs` 下行为一致却在内部状态谓词 `InternalPred` 上相反，一切依赖外显特征的抽取器 `extract` 与判定器都不可能将内部状态区分无误；[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839) 与反模型见证 [`behavioralTwinIndepWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L858) 进一步证明：**任何满足 `ParamIndep` 的功能或因果稳态律 `funcLaw`，在缺少显式认知/伦理桥接公设时，永远逻辑独立于第一人称感质或主观受苦判定！**
+* **外部记录何时能判明给定的内部性质（`Qualia ⊭`）**
+  [`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804) 已给定观察与待判性质。存在精确判定，当且仅当同一记录下所有容许情形对此性质同答。若能举出一对同观异答的情形，只用该记录的判定就会失手。
+  [`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839) 另有一个前提 `ParamIndep`，即保持功能一侧不动，任换内部参数仍满足同一规律。若规律有实例，且目标对某个参数不成立，单凭这项规律推不出目标。[`behavioralTwinIndepWitness`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L858) 用数和布尔值演示这种自由。旧标题把这个有条件的结果写成了对一切功能理论的否定。这个构造没有证明现实中确有功能完全相同而体验不同的两个存在，也没解释哪一种过程构成了体验。
 
 ### 2.2 合成顺手 vs. 真实生理数据的剧烈摩擦 `[已测 / Empirical]`
 
@@ -62,7 +63,7 @@
 ### 2.3 真正开放的前沿问题 `[条件 / 开放]`
 
 1. **生物学本地可塑性信用分配之谜：** 生物皮层没有全局反向传播误差总线，如何仅靠局部脉冲时间依赖可塑性（STDP）、多巴胺/去甲肾上腺素调质三因子规则、星形胶质稳态与睡眠重放，在真实高噪高维一生尺度中既不停适应又免于 `EMP1-E3` 所揭露的那种简单模型拟合失灵？
-2. **第三人称功能同构 $\not\Rightarrow$ 第一人称现象感质（`独 ⊭`）：** 若未来人工神经网络做到与人类在所有外显行为上完全不可分辨，纯功能数学也仍不能推出其“内部体验到了痛苦或意义”（[`functionalLawNotEntailsInternalPred`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839)）。对未来生命与心智保持敞开、计入不可逆伤害代价，必须作为公开、可责的规范承诺写在 [`THEWAY.md`](../../../THEWAY.md) `[立场 独 ⊭]`，而非借科学公式偷渡权威。
+2. **怎样辨认体验，怎样在未定时行动？** 要把[上述定理](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L839)用于人或人工系统，得先给出所问的性质，说明现实容许哪些情形，再看新增的状态与干预究竟约束了什么。把目标直接写进一条假设，可以得到推论，未必解释了目标从何而来。怎样对待可能承受后果的存在，由我们在[立场](../../../THEWAY.md)中另作交代。
 
 ---
 

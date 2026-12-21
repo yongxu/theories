@@ -138,7 +138,7 @@
 2. **律义之界 `独 ⊭`：** [`adaptiveArchitectureNotEntailsNormativeWay`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1282) 证明，任何架构几何定律、损失景观属性或功能同构都满足 `ParamIndep`，推不出“生命为何应当保有开放、人类或代理当如何取舍”。这份公开的规范立场仅能作为负责任的选择放在 [`THEWAY.md`](../../../THEWAY.md)，不可偷渡成自然定理。
 3. **三处真正尚未闭合的前沿缺口 `[条件 / 开放]`：** 我们之所以在今天写下桥梁，也同时清楚看见面前还横亘着三道真正开放的大问——它们既不该用模糊修辞遮盖，也不该当成已有完备解答：
    - **缺口一：** 物理世界究竟为何满足可压缩与局域可组合先验？（见 [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L546) 的不可自证性边界）
-   - **缺口二：** 生物脑究竟如何在局部代谢边界内稳定完成持续微环路学习且在真实人类数据上普遍可迁（克服 `EMP1-E3` 挫败），以及功能等价体与第一人称体验/痛苦之间不可跨越的逻辑缝隙（[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804)）；
+   - **缺口二：** 生物脑究竟如何在局部代谢边界内稳定完成持续微环路学习且在真实人类数据上普遍可迁（克服 `EMP1-E3` 挫败），以及在给定观察范围内，能否排除同一记录对应不同体验的情形（[`behavioralIndistinguishabilityRefutesInternalCert`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L804)）；
    - **缺口三：** 真实非凸深网里全局优化轨迹定理、真实语料下的标度律精确指数来源（回应 `EX3-H1` 败绩），以及自然语言有损 CoT 下的忠实性保障（[`lossyScratchpadRefutesRecurrence`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean#L1255)）。
 
 上述三道真正缺口，由紧随其后的第六篇专论 [`three-open-horizons-of-intelligence`](../three-open-horizons-of-intelligence/paper-zh.md)（[`README`](../three-open-horizons-of-intelligence/README.md)）单独展开深探与边界定界。
