@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **174/174**
+- Leaf Lean modules covered: **175/175**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1412/1412**
+- Lean anchors verified: **1414/1414**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -175,6 +175,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Extensions.IntersubjectiveField` | Core | `zero` | `D-CORE-049`, `D-CORE-050` | 5 |
 | `Dao.Core.Kernel.Arithmetic` | Core | `zero` | `D-CORE-051` | 2 |
 | `Dao.Core.Kernel.Boundaries` | Core | `zero` | `D-CORE-052`, `D-CORE-053`, `D-XMOD-001`, `D-XMOD-008`, `D-XMOD-009` | 70 |
+| `Dao.Core.Kernel.ChoiceExamples` | Core | `zero` | `D-CORE-014` | 13 |
 | `Dao.Core.Kernel.CommonReading` | Core | `zero` | `D-CORE-017` | 7 |
 | `Dao.Core.Kernel.Continuation` | Core | `zero` | `D-CORE-002`, `D-CORE-023` | 10 |
 | `Dao.Core.Kernel.FiniteLog` | Core | `zero` | `D-CORE-016`, `D-XMOD-001`, `D-XMOD-008` | 17 |

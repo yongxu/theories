@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 174,
+  "total_leaf_modules": 175,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -122,6 +122,7 @@
     "Dao.Core.Extensions.IntersubjectiveField",
     "Dao.Core.Kernel.Arithmetic",
     "Dao.Core.Kernel.Boundaries",
+    "Dao.Core.Kernel.ChoiceExamples",
     "Dao.Core.Kernel.CommonReading",
     "Dao.Core.Kernel.Continuation",
     "Dao.Core.Kernel.FiniteLog",
@@ -452,7 +453,8 @@
       "modules": [
         "Dao.Core.Kernel.Observation",
         "Dao.Core.Kernel.FiniteResponse",
-        "Dao.Core.Kernel.ResponseDiagnosis"
+        "Dao.Core.Kernel.ResponseDiagnosis",
+        "Dao.Core.Kernel.ChoiceExamples"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.Box",
@@ -484,7 +486,9 @@
         "Dao.Core.Kernel.FiniteResponse.Pointwise.recommends",
         "Dao.Core.Kernel.FiniteResponse.repairableIff",
         "Dao.Core.Kernel.FiniteResponse.Diagnosis",
-        "Dao.Core.Kernel.FiniteResponse.diagnose"
+        "Dao.Core.Kernel.FiniteResponse.diagnose",
+        "Dao.Core.Kernel.ChoiceExamples.transferIff",
+        "Dao.Core.Kernel.ChoiceExamples.intersectionIff"
       ],
       "pillar": "P1",
       "wall": "W1",
