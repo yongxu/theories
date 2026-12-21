@@ -1,6 +1,6 @@
 # 代价下的生成性对齐：有限预算、零错误信道支配、多层次选择与 Bonfire 架构桥
 
-2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [前序追问：良知与辨理](RECOGNIZING-REASONS.zh.md) · [无预警下的接续](UNFORESEEN.zh.md) · [生生不息与律义之界](../../THEWAY.md#shengsheng)
+2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [前序追问：良知与辨理](RECOGNIZING-REASONS.zh.md) · [无预警下的接续](UNFORESEEN.zh.md) · [谁更能独立判断](WHO-CAN-CORRECT-WHOM.zh.md) · [生生不息与律义之界](../../THEWAY.md#shengsheng)
 
 > **本篇定位**：本文把本轮面向「良知、理性、无我、生生不息」追问的两条独立检验线——零公理形式化模块 [`CostlyGenerativity.lean`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean) 与合成动力学证伪实验 [`reason-genesis-v1`](../../empirical/agents/reason-genesis-v1/RESULTS.md)——汇总到同一张诚实的边界图上，并给出通向 Bonfire SDK 与 Manifold 的具体架构映射。  
 > **先说结论（防通胀）**：数学证明严格收紧了无代价模型的边界，并标出了确切的成本上限与不可推导区；但动力学实验在**核心生成主张上整体判负**（未关闭 [`RECOGNIZING-REASONS.zh.md#L211`](RECOGNIZING-REASONS.zh.md#L211) 的原缺口），它真正确立的是几条尖锐的**失败边界**，而非「理性与无私关切自动从动力学中涌现」。
@@ -85,7 +85,7 @@
 | **长期存续与多元** | ① 若剪枝后遇变境灭绝（模型前提），则所有盲视冲击的平稳步最大化者必灭绝，且全部因果策略存在精确线性维持上限 `baseCost + upkeep ≤ yield`（[`universalSustainabilityIff`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean#L2317)）；仅看平稳前缀无法证伪即将到来的崩溃（[`calmPrefixBlindness`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean#L2391)）。② 多层次选择可在特定参数窗维持谱系多元，但遇强搭便车、高迁移或弱冲击比即崩塌。 | ① 动力学即使证明「保住少数分支有助于对抗变境」，也不蕴含「为了集体存续可以强迫某个具体存在充当备份或承受牺牲」（[`THEWAY.md`](../../THEWAY.md#shengsheng) 与 [`pluralismIsOughtBoundary`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean#L2459)）。② 面对**零回流**（连谱系/包容性回流都没有）的他者，保留其独立发声与改道机会不是选择动力学的自动产物，而是我们公开承担的方向。 |
 
 **明确留作未闭的两道真正前沿（拒绝自欺）**：
-1. **无神谕的辨理生成**：如何设计不含直接标签神谕 `x = w_true`、由主体自己从分立的因果痕迹与可检验结构中构造反驳依据的动力学实验，并真正击败不看老师的简单查验基线？
+1. **无神谕的辨理生成**：如何设计不含直接标签神谕 `x = w_true`、由主体自己从分立的因果痕迹与可检验结构中构造反驳依据的动力学实验，并真正击败不看老师的简单查验基线？与本文互补的工程侧实查见 [《合作以后，谁更能独立判断了？》](WHO-CAN-CORRECT-WHOM.zh.md)——它从真实交接评分、缺测上下界与逐句绑定双核回执出发，落实「让能推翻我的独立记录与异议赶在决定之前出现」，与本文 `ChannelDominance` Regime B 最小对比保留及无神谕辨理前沿直接呼应。
 2. **零回流关切与良知机制**：在实验 B 的群体/包容性回流之外，人类与多主体文化如何跨过血缘/谱系边界，发展并维系对无回报他者的真实约束与关切？
 
 ---
