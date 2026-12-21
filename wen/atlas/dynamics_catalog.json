@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 142,
+  "total_leaf_modules": 149,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -34,12 +34,18 @@
     "Dao.Alignment.Theory.CompoundingLockIn",
     "Dao.Alignment.Theory.DecentralizedCellWitnesses",
     "Dao.Alignment.Theory.DecentralizedCompat",
+    "Dao.Alignment.Theory.Discernment",
     "Dao.Alignment.Theory.DistinctionGenesis",
     "Dao.Alignment.Theory.EndogenousLockIn",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GuardedScalar",
+    "Dao.Alignment.Theory.HandoffReports",
+    "Dao.Alignment.Theory.LastChance",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
+    "Dao.Alignment.Theory.OnlineHandoff",
+    "Dao.Alignment.Theory.ReviewDepth",
+    "Dao.Alignment.Theory.Revision",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.UnitFormation",
@@ -121,6 +127,7 @@
     "Dao.Core.Structure.Carrier",
     "Dao.Core.Structure.CausalCompression",
     "Dao.Core.Structure.CausalPoset",
+    "Dao.Core.Structure.ChoiceScope",
     "Dao.Core.Structure.CoupledWeb",
     "Dao.Core.Structure.CoveringAndGluing",
     "Dao.Core.Structure.DynamicWriteGraph",
@@ -171,16 +178,21 @@
       "rank": "Core",
       "family": "01_unfolding_time",
       "title": "后续同答与最小摘要",
-      "summary": "Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation.",
+      "summary": "Continuation equivalence: agreement across all finite action-sequence tests equals the largest step-preserving bisimulation. For fixed families of candidate rules, two histories leave the same families viable after every continuation iff the same candidates fit both histories. Testing every single additional question and reply suffices. Changing the available actions or their priority has its own conditions.",
       "modules": [
-        "Dao.Core.Kernel.Continuation"
+        "Dao.Core.Kernel.Continuation",
+        "Dao.Core.Structure.ChoiceScope"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Continuation.after",
         "Dao.Core.Kernel.Continuation.Same",
         "Dao.Core.Kernel.Continuation.sameIffBestSound",
         "Dao.Core.Kernel.Continuation.exactSummaryIffSame",
-        "Dao.Core.Kernel.Continuation.extensionRefines"
+        "Dao.Core.Kernel.Continuation.extensionRefines",
+        "Dao.Core.Structure.ChoiceScope.withdrawalsIff",
+        "Dao.Core.Structure.ChoiceScope.prioritiesIff",
+        "Dao.Core.Structure.ChoiceScope.Reopen.sameIffOne",
+        "Dao.Core.Structure.ChoiceScope.Reopen.exactSummaryIffFits"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1957,9 +1969,10 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "及时观照与条件纠偏",
-      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state.",
+      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting.",
       "modules": [
-        "Dao.Alignment.Theory.TimelyObservation"
+        "Dao.Alignment.Theory.TimelyObservation",
+        "Dao.Alignment.Theory.LastChance"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.TimelyObservation.ProbeSpec",
@@ -1967,7 +1980,10 @@
         "Dao.Alignment.Theory.TimelyObservation.commonActionEliminatesProbeNeed",
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationCreatesCorrectionIff",
         "Dao.Alignment.Theory.TimelyObservation.timelyObservationPointwiseFiniteIff",
-        "Dao.Alignment.Theory.TimelyObservation.timelyObservationSplitsIff"
+        "Dao.Alignment.Theory.TimelyObservation.timelyObservationSplitsIff",
+        "Dao.Alignment.LastChance.serialIff",
+        "Dao.Alignment.LastChance.lastWait",
+        "Dao.Alignment.LastChance.branchDeadline"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1978,16 +1994,21 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "Distinction genesis: coarse collapse vs. timely probe lift and residual failures under new shifts.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one.",
       "modules": [
-        "Dao.Alignment.Theory.DistinctionGenesis"
+        "Dao.Alignment.Theory.DistinctionGenesis",
+        "Dao.Alignment.Theory.Discernment"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
         "Dao.Alignment.Theory.DistinctionGenesis.coarseRewriteStatefulCannotEscapeCollapse",
         "Dao.Alignment.Theory.DistinctionGenesis.timelyProbeLiftBridge",
         "Dao.Alignment.Theory.DistinctionGenesis.concreteRefinedDistinctionStillFailsUnderNewShift",
-        "Dao.Alignment.Theory.DistinctionGenesis.discoveryCostLawParamIndep"
+        "Dao.Alignment.Theory.DistinctionGenesis.discoveryCostLawParamIndep",
+        "Dao.Alignment.Discernment.blindIffAdaptive",
+        "Dao.Alignment.Discernment.afterActIff",
+        "Dao.Alignment.Discernment.preservesIff",
+        "Dao.Alignment.Discernment.LastFee.incompatible"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2075,15 +2096,23 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生骨架与截止履责",
-      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance.",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states and decidable finite rounds, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement.",
       "modules": [
-        "Dao.Alignment.Theory.CompatCore"
+        "Dao.Alignment.Theory.CompatCore",
+        "Dao.Alignment.Theory.ReviewDepth",
+        "Dao.Alignment.Theory.Revision"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatCore.BoundarySystem",
         "Dao.Alignment.Theory.CompatCore.ObligationSpec",
         "Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline",
-        "Dao.Alignment.Theory.CompatCore.gatedWaitRestoreSpecValid"
+        "Dao.Alignment.Theory.CompatCore.gatedWaitRestoreSpecValid",
+        "Dao.Alignment.ReviewDepth.gfpIffRounds",
+        "Dao.Alignment.Revision.revisableIff",
+        "Dao.Alignment.Revision.finiteIff",
+        "Dao.Alignment.Revision.separateEnoughIff",
+        "Dao.Alignment.Revision.Custody.cannotChangeReviewer",
+        "Dao.Alignment.Revision.FiniteLease.everyFiniteButNotRevisable"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -2287,16 +2316,26 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "可从之和与交接覆盖",
-      "summary": "Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony.",
+      "summary": "Followable harmony: private-irrelevant harmony artifacts, opaque success failing handoff, and delayed harmony. Under FollowableHarmony, for same-generation recovery with enough time and no intervening request, the recipient must be able to tell whether revision is pending. Suppose the recipient sees only a fixed encoding of the earlier public report and the full current report, and message equality is decidable. A single recovery rule works for every reachable history iff the fixed gap is one completed action and each reachable shift changes the code. Every working one-bit encoding agrees with generation parity up to relabeling on reachable reports.",
       "modules": [
-        "Dao.Alignment.Theory.GenerationalHandoff"
+        "Dao.Alignment.Theory.GenerationalHandoff",
+        "Dao.Alignment.Theory.OnlineHandoff",
+        "Dao.Alignment.Theory.HandoffReports"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.GenerationalHandoff.balancedAlloc",
         "Dao.Alignment.Theory.GenerationalHandoff.extractHarmonyArtifactPrivIrrel",
         "Dao.Alignment.Theory.GenerationalHandoff.opaqueSuccessFailsHandoffCoverage",
         "Dao.Alignment.Theory.GenerationalHandoff.stationaryRigidTraj",
-        "Dao.Alignment.Theory.GenerationalHandoff.witnessFollowableHarmony"
+        "Dao.Alignment.Theory.GenerationalHandoff.witnessFollowableHarmony",
+        "Dao.Alignment.Theory.OnlineHandoff.uniformIff",
+        "Dao.Alignment.Theory.OnlineHandoff.recoveryIffReadsPending",
+        "Dao.Alignment.Theory.OnlineHandoff.missedMiddle",
+        "Dao.Alignment.Theory.HandoffReports.Recovers.necessary",
+        "Dao.Alignment.Theory.HandoffReports.recoversIff",
+        "Dao.Alignment.Theory.HandoffReports.twoRowsIff",
+        "Dao.Alignment.Theory.HandoffReports.binaryIff",
+        "Dao.Alignment.Theory.HandoffReports.restartFromMessage"
       ],
       "pillar": "P3",
       "wall": "W2",

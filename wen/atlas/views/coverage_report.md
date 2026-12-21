@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **142/142**
+- Leaf Lean modules covered: **149/149**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1322/1322**
+- Lean anchors verified: **1347/1347**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -87,12 +87,18 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.CompoundingLockIn` | Alignment | `zero` | `D-ALN-004`, `D-XMOD-009` | 29 |
 | `Dao.Alignment.Theory.DecentralizedCellWitnesses` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.DecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
+| `Dao.Alignment.Theory.Discernment` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.DistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.EndogenousLockIn` | Alignment | `zero` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
+| `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
+| `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
+| `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
+| `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.UnitFormation` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
@@ -174,6 +180,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.Carrier` | Core | `zero` | `D-CORE-056` | 9 |
 | `Dao.Core.Structure.CausalCompression` | Core | `zero` | `D-CORE-023`, `D-XMOD-002` | 11 |
 | `Dao.Core.Structure.CausalPoset` | Core | `zero` | `D-CORE-009`, `D-CORE-078`, `D-CORE-079`, `D-XMOD-006` | 39 |
+| `Dao.Core.Structure.ChoiceScope` | Core | `zero` | `D-CORE-002` | 5 |
 | `Dao.Core.Structure.CoupledWeb` | Core | `zero` | `D-CORE-045` | 5 |
 | `Dao.Core.Structure.CoveringAndGluing` | Core | `zero` | `D-CORE-038`, `D-CORE-075`, `D-CORE-076`, `D-CORE-077` | 26 |
 | `Dao.Core.Structure.DynamicWriteGraph` | Core | `zero` | `D-CORE-021` | 18 |

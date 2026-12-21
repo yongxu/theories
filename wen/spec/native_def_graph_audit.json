@@ -777,8 +777,8 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 153,
-    "leaf_modules_count": 147,
+    "modules_count": 155,
+    "leaf_modules_count": 149,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
@@ -787,7 +787,7 @@
       "Dao.Core.Spine",
       "Dao.Learning"
     ],
-    "internal_edges_count": 925,
+    "internal_edges_count": 931,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -831,14 +831,14 @@
         "4": 11,
         "5": 14,
         "6": 15,
-        "7": 23,
+        "7": 24,
         "8": 22,
         "9": 11,
         "10": 16,
         "11": 11,
         "12": 6,
         "13": 4,
-        "14": 1,
+        "14": 2,
         "15": 1
       },
       "leaf_only_max_rank": 14,
@@ -851,13 +851,13 @@
         "4": 11,
         "5": 14,
         "6": 15,
-        "7": 23,
+        "7": 24,
         "8": 21,
         "9": 11,
         "10": 15,
         "11": 10,
         "12": 5,
-        "13": 3,
+        "13": 4,
         "14": 1
       },
       "deepest_modules": [
@@ -867,12 +867,17 @@
           "rank": 15
         },
         {
+          "module": "Dao.Alignment",
+          "category": "Alignment",
+          "rank": 14
+        },
+        {
           "module": "Dao.Analysis.Quotients.ProbAdaptiveSync",
           "category": "Analysis",
           "rank": 14
         },
         {
-          "module": "Dao.Alignment",
+          "module": "Dao.Alignment.Theory.HandoffReports",
           "category": "Alignment",
           "rank": 13
         },
@@ -905,17 +910,12 @@
           "module": "Dao.Alignment.Theory.OnlineHandoff",
           "category": "Alignment",
           "rank": 12
-        },
-        {
-          "module": "Dao.Analysis.Probability.RationalStochastic",
-          "category": "Analysis",
-          "rank": 12
         }
       ]
     },
     "by_category": {
       "Core": {
-        "modules_count": 73,
+        "modules_count": 74,
         "min_rank": 0,
         "max_rank": 11
       },
@@ -930,9 +930,9 @@
         "max_rank": 12
       },
       "Alignment": {
-        "modules_count": 48,
+        "modules_count": 49,
         "min_rank": 1,
-        "max_rank": 13
+        "max_rank": 14
       }
     },
     "files_sha256": {
@@ -973,6 +973,7 @@
       "formal/Dao/Alignment/Theory/EndogenousLockIn.lean": "8aacdfdd3870a7461a604bac2cd865878dd8129d52845c8b3eeae96b1b4d4a8f",
       "formal/Dao/Alignment/Theory/GenerationalHandoff.lean": "1f9e2560a75f69a4927f1105922f419276b1a9f89797d131d9e06521ab34553b",
       "formal/Dao/Alignment/Theory/GuardedScalar.lean": "77369e631b48bfebb7647d629b885c50d4c75b098eea9661c221fe31ca7113cc",
+      "formal/Dao/Alignment/Theory/HandoffReports.lean": "7aeb2457afd5c5e756efe83a05bf01ec94c39995ef6f16fd480b3d76671d94bb",
       "formal/Dao/Alignment/Theory/LastChance.lean": "11d2b0151e5aa2a6856c12e3f0003dbf2bd627740ae245ed1836ca1a3b4d1128",
       "formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean": "934dcb3c527487c5c44fa658f1c43006c12e63406676a397271f909cfc763cbe",
       "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df",
@@ -983,7 +984,7 @@
       "formal/Dao/Alignment/Theory/TimelyObservation.lean": "592330acb2815e4e669ba3b035e56805d3328cd8cdaeb258543a22343083cb0b",
       "formal/Dao/Alignment/Theory/UnitFormation.lean": "3e42deee2a475d0866c3998035c55d7e894b96f750136f25d10b64920e212b6e",
       "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "e9048e427d7f2d15f9ab4bc1f6f51db20dfbe7bb99885348cc4b8ee2453add4b",
-      "formal/Dao/Alignment.lean": "36d5e2b7b9b9afa5048bfebe6db65e6abedc09c6e08905b0d993c251700c8db1",
+      "formal/Dao/Alignment.lean": "4a183974a7c168ccb1af5e229fb2105c43e28f1eedbbb6898f36fe2d73cb5ad9",
       "formal/Dao/Analysis/Decision/ActionValue.lean": "fd9995e1865e030d136a4ad2ef81dad4bad42fb59c6797ea5d23c8c8dabc2329",
       "formal/Dao/Analysis/Decision/BeliefSynthesis.lean": "82fc241266bb5707807d5366d48448cfe318fc7279a41699fcb25cee87f357ee",
       "formal/Dao/Analysis/Decision/Blackwell.lean": "e005eee314b449cd0811cf9d83c5ac0bad632ccd878a2f7c24010c1e0b30856d",
@@ -1060,10 +1061,11 @@
       "formal/Dao/Core/Number/ScaleObstructions.lean": "2c2a8ac02c0f87ccf393b24fb8ce50ae19051284aa9d68862dad92e385d70635",
       "formal/Dao/Core/Number/StockInitiality.lean": "f7d706564078edb95f0b3d0387b9df1d1ddf9ec2496aac2e242b421801ca2c96",
       "formal/Dao/Core/Number/ZeroBoundary.lean": "c146801e92cac53bfcd4d399c4e0cbc92ea7091d8daf0897c6578042385da84f",
-      "formal/Dao/Core/Spine.lean": "da196a64d025bd03c8efdbca84102dc87aac9b767afd31c102975a7235a03210",
+      "formal/Dao/Core/Spine.lean": "2aedd03cb4cd092d923b252c889c87ce73549ad8724a0d0cd6f113fd830ee627",
       "formal/Dao/Core/Structure/Carrier.lean": "f1d72884278353b0707705f63c6da74a985e41c02468c246f0bf0734f849e60e",
       "formal/Dao/Core/Structure/CausalCompression.lean": "451be9de2914b621c1659467f097274fca463c2a343d371577b001ab417ba388",
       "formal/Dao/Core/Structure/CausalPoset.lean": "f7d2f1e980544a5f5f69354c2bd36d0213d5de5b801e080876468d2facd52697",
+      "formal/Dao/Core/Structure/ChoiceScope.lean": "10ec7b0cd2e908532e9e5733de5ef97f34f0c97fc14f871dd34bbda650aee530",
       "formal/Dao/Core/Structure/CoupledWeb.lean": "1fd3a7ce188b035f264ae32466c418c25581d2c2b40837db0d3899c042388b28",
       "formal/Dao/Core/Structure/CoveringAndGluing.lean": "19077c8d95e160169ef51fe3cb9e21c4511f75e89db870f59f46297117c3beee",
       "formal/Dao/Core/Structure/DynamicWriteGraph.lean": "1ab167bc1a23f3f916a3e66ffccb6381175e4550251a2a3f555b56a522907c4f",
