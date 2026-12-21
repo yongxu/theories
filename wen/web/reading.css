@@ -183,3 +183,20 @@ dialog .tools { justify-content: flex-end; margin-top: 1rem }
   .order-bar label { width: 100% }
   #order-signal { margin: .35rem 0 0; width: 100% }
 }
+.claim-bottom a { color: var(--jade); font-size: .87rem }
+.claim-builder, .claim-compare { margin-top: .7rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .5rem }
+.claim-compare { background: var(--surface) }
+.claim-builder fieldset, .term-list { border: 0; margin: .68rem 0; padding: 0; min-width: 0 }
+.claim-builder legend, .term-list legend { padding: 0; margin-bottom: .32rem; font-size: .9rem; color: var(--muted) }
+label.builder-pick { display: flex; align-items: baseline; gap: .48rem; margin: .28rem 0; font-size: .9rem; width: fit-content; max-width: 100% }
+.builder-pick input { flex-shrink: 0; accent-color: var(--jade) }
+.claim-builder .builder-preview { color: var(--jade); margin-bottom: .54rem }
+.claim-compare small { display: block; margin-top: .6rem }
+.claim-compare .tools { margin-top: .5rem }
+.claim-compare label, .claim-compare select { font-size: .88rem; max-width: 100% }
+.reply { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .32rem }
+#order-reply { padding: 0 .85rem .85rem; border-left: 2px solid var(--line) }
+#order-reply p { margin: .35rem 0 }
+#order-reply small { display: block; margin-top: .5rem }
+#order-reply button { font-size: .86rem; margin: .25rem .62rem .25rem 0 }
+.reply-list { max-height: 15rem; overflow: auto }

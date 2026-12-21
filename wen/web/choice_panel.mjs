@@ -1,5 +1,6 @@
 import {choiceKind, orderPair, orderViews} from './choice_order.mjs';
 import {describeOrder} from './choice_words.mjs';
+import {replyPanel} from './choice_reply_panel.mjs';
 import {timingNote} from './choice_time.mjs';
 import {emitOrderWenz} from './choice_wenz.mjs';
 import {itemLabel} from './reading_edits.mjs';
@@ -19,6 +20,7 @@ const clocks = ['left', 'wait', 'act'];
 // deadline into a new question, handoff, or signal.
 export function resetOrder() {
   $('signal').replaceChildren();
+  $('reply').replaceChildren();
   for (const field of clocks) $(field).value = '';
 }
 
@@ -44,6 +46,7 @@ export function renderOrder({bundle, enabled, el, button, download, useVisible})
     const other = table.visible.filter(id => id !== signal);
     const views = orderViews(table, signal);
     const words = describeOrder(table, signal, views);
+    replyPanel($('reply'), table, signal, views, {button, el, download});
     const current = table.visible.includes(signal) ? 'early' : 'late';
     $('rest').textContent = other.length ? '两次都知道 ' + other.map(name).join('、') + '。' : '除此之外，两次都没有其他消息。';
     function card(key) {
