@@ -51,7 +51,7 @@ class ReopenTest(unittest.TestCase):
 
         # Without a change on the other side, a retry can repeat the same losses.
         start = s
-        for case in ((0, 1), (1, 0)):
+        for case in ((0, 0), (1, 1), (0, 1), (1, 0)):
             retry = State(s.sender, reopen(s.payer))
             self.assertEqual(move(retry, *case), (0, True))
             s = step(retry, *case)

@@ -34,3 +34,5 @@
 在本目录运行 `python3 -B -O contrast.py` 看[复算](contrast.py)，运行 `python3 -B -m unittest discover -s . -p 'test_*.py'` 核对[旧记录与逐个选择](test_contrast.py)。160 格是同一构造的分叉，没有真人或模型实测。
 
 **后续对照**让[乙自己决定收信与无信时各怎样做](CHOICE.zh.md)。沿用旧排法会在何处付错，改用乙的两项选择后还有哪些解释，见[付款之前](CHOICE.zh.md#before)。保留上面的原约定和停点。
+
+再撤掉两人预先写好的对照表，见[一个候选怎样开始有分别](CONVENTION.zh.md)。另留[两位 AI 的实际答卷](PAIR.zh.md)，和规则回放分开。
