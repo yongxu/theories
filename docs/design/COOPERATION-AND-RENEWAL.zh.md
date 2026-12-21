@@ -8,7 +8,7 @@
 
 最容易遗忘的正面结果有两个。最后几位缴费者退出前，一笔小钱就能改变全体归宿。同一套修订规则能靠失败留下的地址改掉下次查什么，换了装置还能接着查。这两件事各有条件证明。还没在同一段真实经历里说明，人们怎样自己达成并维持这样的安排，出了错又容许别人改变它。
 
-[六份合约](#six) · [两种稳态怎样换过去](#transition) · [共同组织怎样长出纠错](#renewal) · [原问与改判](#roots) · [元吸引子](#meta) · [博弈与制度](#games) · [实验与败绩](#tests) · [还缺哪一步](#next)
+[六份合约](#six) · [两种稳态怎样换过去](#transition) · [共同组织怎样长出纠错](#renewal) · [原问与改判](#roots) · [元吸引子](#meta) · [博弈与制度](#games) · [实验与败绩](#tests) · [哪一步可以停](#next)
 
 <a id="six"></a>
 ## 一　同样六份合约，改得越快越好么？
@@ -241,9 +241,18 @@ A5、A6 的判定根本不读轮换来的是谁。分级加成确实入账，限
 
 最接近接上的地方是[旧共同形成](../../history/explorations/direction-review-20261216/formation-of-concern/FILTER.zh.md)、[轮初的垫款](#six)、[首季否决](SHARED-HORIZONS.zh.md#consent)、[装置退役后的重查](#renewal)。它们各自有积极构造。欠的是同一笔钱、同一份权力、同一批人的实际去留。把四个模型里有利的前提各借一次，可能已经把同一笔钱花了四遍。
 
-**最值得接回的有限问题**是十月没有算出来的那一单位由谁给。延用六份合约，同一批人的私账与公账分别记，先把没有行动、永久外补、暂时垫付再撤、允许暂停两轮改约四条路走完。给同样的起点、可见消息和期限，把劝说、垫款、等待、执行、申诉都算在发生的那轮。保留拒付、迟到、撤换检查者和挪走一单位的可能。逐人比较最难熬的一轮与事后所得，再查新来的人是否还查得出问题、改得动规则。若暂时垫款得靠一位从不退场的补贴者，就撤回自我维持的说法。若暂停同样有效，便收回钱是唯一瓶颈的说法。若两条路径连受损者的后续机会都一样，就在这里停下。
+**撤回把四路比较排在首位的建议。** 初稿（`606ea5e6cd` 第 224 行）提议比较不干预、永久外补、临时垫款和暂停，追到每个人的得失。只就公共能力而言，[前面](#floor)已给出零初款暂停两轮的办法。若只求全程不断，一位读初稿的 AI 协作者指出，零初款也只需暂停一轮。沿旧账重算，甚至不必在首轮暂停。
 
-这沿用[原计划的分辨办法](../../history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#L599)。现实上还缺一次能跟到换人、改变回流来源、再选择和受损者处境的连续记录。一次良好结局无法排除一直有人在背后托着。即便真的形成了能自我延续的组织，选择要不要让它继续，仍要听今天和明天会承受后果的人。
+| 各轮改签名额，开查后均可全改 | 从起点起依次是（补充份数，经费，共同能力） |
+|---|---|
+| 0、1、6 | (3,0,12) → (3,3,12) → (2,6,12) → (6,6,10) |
+| 1、1、0、6 | (3,0,12) → (2,3,12) → (1,5,10) → (1,6,6) → (6,6,2) |
+
+**真正改动了哪个前提？** `PopulationCorrection.lean` 第 33–48 行接受外面给的名额 `k`。两条路都用了一次 `k=0`。仍要求每轮至少一份，原来的初款下界仍成立。给零名额，连一次当事人有机会改签却自愿等待的记录也得不到。
+
+初稿说要接着算「同一批人」的私账。这会多借一个前提。旧 `PopulationRealization.lean` 第 28–44、76–86 行把身份定义成（代数，位置）。按其持续补件的构造，**每轮每个位置都换了承载者，投影出来的公账却与上面的递推逐轮相同**。若另把固定位置当作人的名字，也能抄出同一本账。一个位置明天有回报，今天承担代价的那位还收得到吗？两种读法连明天是不是同一位都答得不同。人的延续、受益权的接续，得另有来历。
+
+[十月原稿](../../history/pieces/foundations-and-logic/theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.zh.md#L37)已留下这个缺口。这里停在给定名额能办到什么。若要解释自愿等待，值得找的是一次当事人确实有权改签的经过，知道谁能拒绝、谁为等候付了代价、后来谁拿到了回报。只看实改份数，分不出有权而未改与根本无权改。[这次是怎样改了研究选择的](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)。
 
 <a id="sources"></a>
 ## 八　哪些原件从现行目录里不容易找？
@@ -254,6 +263,8 @@ A5、A6 的判定根本不读轮换来的是谁。分级加成确实入账，限
 git show archive/v1-final:theories/becoming/topics/COLLECTIVE-DIRECTION.md
 git show archive/v1-final:theories/becoming/results/atlas/crosswalk/meta-attractor.md
 git show archive/v1-final:experiments/market-generativity/meta-attractor/PopulationCorrection.lean
+git show archive/v1-final:experiments/market-generativity/meta-attractor/PopulationRealization.lean
+git show archive/v1-final:experiments/seedbed-escape-lab/sim_engine.py
 L=experiments/integrated-correction/general-framework/generative-basis/lean
 git show "archive/v1-final:$L/becoming/Becoming/RuleRebuilding.lean"
 git ls-tree -r --name-only "archive/v1-final:$L/reflexive-epistemic-game"
