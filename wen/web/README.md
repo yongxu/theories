@@ -17,7 +17,9 @@
 
 **试一句「只要」或「只有」。** 打开 `http://127.0.0.1:8787/reading.html?example=pickup&lang=zh&claim=1`，先看哪两行推翻了「只要码有效，现在就能取件」。换成「只有」再看同一行。也可以点「从原话新建」，把自己的问题和想核对的一句话写进去。见[三种写法、导出和复核](../examples/in-use/README.md#claim)。
 
-**看消息早到一分钟有什么用。** 打开 `http://127.0.0.1:8787/reading.html?example=rehearsal&order=1&lang=zh`。同一张表可以逐行各选、事先统一选，或按早晚两种次序选择。另试 `?example=adapter&order=1&lang=zh`，电脑与投影仪两端都得清楚。见[四种问法与复核](../examples/in-use/README.md#order)。
+**两句话都说得通，怎样分清？** 展开「两种说法，怎样才能分清？」。让乙句也选「只要」，多勾「已到站」。先放到原表试想，再看现表哪一行有了答案。新建时也可「分步写」，由你选定条件和方向。[取件对照](../examples/in-use/README.md#claim)一步步说明怎样试。
+
+**看消息早到一分钟有什么用。** 打开 `http://127.0.0.1:8787/reading.html?example=rehearsal&order=1&lang=zh`。同一张表可以逐行各选、事先统一选，或按早晚两种次序选择。另试 `?example=adapter&order=1&lang=zh`，电脑与投影仪两端都得清楚。再展开「回信的人能照实回答吗？」，试试只看电脑接口的人能不能答出投影接口。见[四种问法与复核](../examples/in-use/README.md#order)。
 
 还可在 [换一处，再看](reading.html) 里试这两句。
 
