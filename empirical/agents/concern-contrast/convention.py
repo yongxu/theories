@@ -47,16 +47,15 @@ def split_collision(sender, rule):
     return sender
 
 
-def reopen(payer, mark):
-    """Payer alone: on seeing 1, retry 0 only if both contexts had ruled it out."""
+def reopen(payer):
+    """Payer alone: retry 0 when both contexts have ruled it out."""
     closed = {(0, 0), (0, 1)}
-    return payer - closed if mark == 1 and closed <= payer else payer
+    return payer - closed if closed <= payer else payer
 
 
 def revised_step(state, rule, final):
     sender = split_collision(state.sender, rule)
-    payer = reopen(state.payer, sender[rule].mark)
-    return step(State(sender, payer), rule, final)
+    return step(State(sender, reopen(state.payer)), rule, final)
 
 
 CASES = tuple(product((0, 1), repeat=2))
