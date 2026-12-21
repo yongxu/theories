@@ -24,6 +24,7 @@ function button(label, run) {
 function guard(run) {
   return async event => {
     $('error').hidden = true;
+    $('error').textContent = '';
     try { await run(event); }
     catch (err) {
       $('error').textContent = err.message;
@@ -40,7 +41,7 @@ function download(text, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
-let history = [], round = null, source, example, loading, savedState;
+let history = [], inheritedPauses = [], round = null, source, example, loading, savedState;
 let priorRecord, checking;
 const examples = document.querySelectorAll('[data-example]');
 const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
@@ -49,7 +50,7 @@ const currentText = () => round ? serializeJson(round.versions.at(-1).claim) : s
 const archive = () => handoff(round ? [...history, round] : history);
 
 function fits(rounds) {
-  try { handoff(rounds); }
+  try { handoff(rounds, {reserveWithdrawals: true}); }
   catch (err) {
     if (err instanceof TypeError && err.message.includes('1 MiB')) return false;
     throw err;
@@ -126,7 +127,32 @@ function showHints({record, rule, report}) {
   if (report.kind === 'pending') $('suggestions').append(el('p', '也可以先回到原件核实未知处。'));
 }
 
+function showPauses({paused, active, quorum}, list) {
+  const panel = $('pause-panel');
+  panel.hidden = !!list;
+  panel.className = paused.length ? 'active' : '';
+  if (paused.length) panel.open = true;
+  $('pauses').replaceChildren();
+  $('pause-note').textContent = '';
+  if (list) return;
+  for (const actor of ['甲', '乙', '丙']) {
+    const held = paused.includes(actor);
+    const b = button(actor + (held ? '解除' : '暂缓'), () => update({type: held ? 'resume' : 'pause', actor}));
+    if (held) b.className = 'resume';
+    $('pauses').append(b);
+  }
+  $('pause-note').textContent = paused.length
+    ? '还在等' + paused.join('、') + '解除。解除不改票数。' +
+      (active.length >= quorum ? '现有同意已足票，仍需另点生成。' : '还需足票。')
+    : '目前无人暂缓。试读文件不会替任何一席提出暂缓。';
+}
+
 function showConsent({current, consent, list}) {
+  showPauses(consent, list);
+  $('seat-rule').textContent = list
+    ? '清单已生成，不能追改。再次下载仍保留原名单。换人可另起一轮。'
+    : '同意只针对本稿原句。生成前撤回，只把自己从本稿同意名单中移除，历史表态仍保留。其余席位足票时仍可生成，除非有人暂缓。';
+  $('single').textContent = consent.paused.length ? '仅下载此稿（不含暂缓）' : '下载此稿';
   const n = consent.active.length;
   const enough = current.report.kind === 'holds';
   const recent = round.events.at(-1);
@@ -201,7 +227,7 @@ function showTrail() {
       const text = serializeJson(claim);
       const line = el('p', '稿 ' + (j + 1) + ' · ' + kind[report.kind]
         + (hinted ? ' · 已请求提示' : '') + (reflection ? '' : ' · 未留自述') + '　' + record.sentence);
-      const b = button('另存', () => download(text, 'claim-' + (i + 1) + '-' + (j + 1)));
+      const b = button('另存单句', () => download(text, 'claim-' + (i + 1) + '-' + (j + 1)));
       b.className = 'link';
       line.append(b);
       details.append(line);
@@ -215,7 +241,12 @@ function showTrail() {
       }
       if (reflection) details.append(reflectionNote(reflection, j + 1));
     });
+    const inherited = r.events[0].paused;
+    if (inherited) details.append(el('p', '接手时仍在暂缓的席位为' + inherited.join('、') + '。'));
     const steps = r.events.slice(1).map((e, index) => {
+      if (e.type === 'pause' || e.type === 'resume') {
+        return '稿 ' + e.version + ' ' + e.actor + (e.type === 'pause' ? '暂缓生成' : '解除暂缓');
+      }
       if (e.type === 'execute') return '生成清单';
       if (e.type === 'reconsider') return '改至稿 ' + e.version;
       const late = consent.ignored.has(index + 1);
@@ -223,6 +254,7 @@ function showTrail() {
         + ' #' + e.seq + (late ? '（旧消息未计）' : '');
     });
     if (steps.length) details.append(el('p', steps.join(' → ')));
+    if (consent.paused.length) details.append(el('p', '交出时仍在等' + consent.paused.join('、') + '解除暂缓。'));
     details.append(el('p', '末稿计入的同意为' + (consent.active.join('、') || '零席') + '。'));
     $('trail').prepend(details);
   });
@@ -254,7 +286,16 @@ function render(resetEditor = false) {
   showTable(current);
   if (!state) {
     // On handover, remove the last reader's words even from collapsed panels.
-    for (const id of ['trail', 'count', 'status', 'reason', 'seats', 'result', 'suggestions', 'reflection-state']) {
+    $('result').className = '';
+    $('suggestions').hidden = true;
+    $('hint').disabled = false;
+    $('pause-panel').hidden = true;
+    $('pause-panel').open = false;
+    $('pause-panel').className = '';
+    $('single').textContent = '下载此稿';
+    $('execute').disabled = true;
+    $('execute').textContent = '生成并下载复核清单';
+    for (const id of ['trail', 'count', 'status', 'reason', 'seat-rule', 'seats', 'pauses', 'pause-note', 'result', 'suggestions', 'reflection-state']) {
       $(id).replaceChildren();
     }
     $('revision').value = '';
@@ -290,8 +331,10 @@ function syncDraft() {
   const pending = dirty(), reading = loading?.id === 'replacement';
   const {consent, current, ready, list} = savedState;
   const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '没有同真行'};
-  $('status').textContent = list ? '已生成清单' : reading ? '正在读取新材料，仍可撤回'
-    : unavailable[current.report.kind] ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
+  const waiting = consent.paused.length > 0;
+  const progress = waiting ? consent.paused.join('、') + '已暂缓生成' : unavailable[current.report.kind];
+  $('status').textContent = list ? '已生成清单' : reading ? (waiting ? '已暂缓，正在读取新材料' : '正在读取新材料，仍可撤回')
+    : progress ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
   $('open').disabled = reading;
   const writing = reflectionDirty();
   const unsaved = pending || writing;
@@ -311,7 +354,7 @@ function syncDraft() {
   for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
   $('execute').disabled = reading || unsaved || !(ready || list);
   $('execute').textContent = writing ? '先保存自述或放弃修改' : pending ? '先保存新稿或放弃修改'
-    : list ? '再次下载复核清单' : '生成并下载复核清单';
+    : list ? '再次下载复核清单' : waiting ? '等待解除暂缓' : '生成并下载复核清单';
 }
 $('reflection-form').oninput = syncDraft;
 $('reflection-undo').onclick = () => {
@@ -347,7 +390,7 @@ function update(command, replaced = false) {
   if (reflectionDirty() && ['reconsider', 'execute'].includes(command.type)) {
     throw new Error('请先保存本稿自述或放弃这次修改。');
   }
-  if (dirty() && !['withdraw', 'reconsider', 'hint'].includes(command.type)) {
+  if (dirty() && !['withdraw', 'pause', 'resume', 'reconsider', 'hint'].includes(command.type)) {
     throw new Error('请先保存新稿或放弃修改。');
   }
   const next = change(round, command);
@@ -356,7 +399,7 @@ function update(command, replaced = false) {
   try { text = handoff([...history, next], {reserveWithdrawals: true}); }
   catch (error) {
     if (!error.message.includes('1 MiB')) throw error;
-    throw new Error('这一步连同给已同意席位预留的撤回空间会超过 1 MiB。原记录已保留，请精简自述或另存末稿接续。');
+    throw new Error('这一步连同预留的撤回和解除空间会超过 1 MiB。操作未生效，请导出记录或精简自述。');
   }
   // The same question can now have different rules. Drop the old caption
   // only after a replacement has passed validation and fits in the archive.
@@ -378,9 +421,9 @@ function load(input, id, passing = false) {
   const next = receive(input);
   // A new round copies the entire last claim. Probe the smallest legal entry
   // before replacing the only page from which the previous reader can export.
-  const full = next.history.length > 0 && !fits([...next.history, begin(next.text, decisions[0], '-', 1)]);
+  const full = next.history.length > 0 && !fits([...next.history, begin(next.text, decisions[0], '-', 1, next.paused)]);
   if (passing && full) {
-    throw new Error('再加一轮会超过 1 MiB。本轮已保留。请用「导出记录」保存完整记录，再用「下载此稿」只把末稿单句交给下一人。');
+    throw new Error('再加一轮会超过 1 MiB。本轮已保留。请用「导出记录」交给下一人，重新打开后可从末稿接续，保留未解除的暂缓。');
   }
   if (passing && priorRecord && !window.confirm('另起一轮前的记录没有并入本轮。换人后本页将无法再取回那份副本。要继续吗？取消后可先另存前轮记录。')) return;
   clearInquiry();
@@ -389,6 +432,7 @@ function load(input, id, passing = false) {
   priorRecord = null;
   loading = null;
   history = next.history;
+  inheritedPauses = next.paused;
   setExample(id);
   source = next.text;
   round = null;
@@ -481,12 +525,12 @@ $('start').onsubmit = guard(event => {
   const own = event.submitter === $('inspect') || event.submitter === $('fresh-inspect');
   // Reserve enough space for opening every row even if no response is given.
   const next = own ? beginInquiry(source, first.decision, first.action, quorum,
-    {opened: inspectClaim(source).record.bundle.current.rows.map(r => r.id), response: null})
-    : begin(source, first.decision, first.action, quorum);
+    {opened: inspectClaim(source).record.bundle.current.rows.map(r => r.id), response: null}, inheritedPauses)
+    : begin(source, first.decision, first.action, quorum, inheritedPauses);
   if (!fits(fresh ? [next] : [...history, next])) {
     if (!history.length || fresh) throw new Error('本轮记录会超过 1 MiB。请缩短行动说明或先精简原材料。');
     $('capacity').hidden = false;
-    throw new Error('本次初判加入记录后超过 1 MiB。请缩短行动说明，或只用末稿另起一轮。');
+    throw new Error('本次初判加入记录后超过 1 MiB。请缩短行动说明，或从末稿另起一轮。');
   }
   if (own) startInquiry(first, quorum, fresh);
   else enterRound(next, fresh);
@@ -495,7 +539,7 @@ $('start').onsubmit = guard(event => {
 function finishInquiry(response) {
   if (!checking) return;
   const {first, quorum, fresh, opened} = checking;
-  const next = beginInquiry(source, first.decision, first.action, quorum, {opened, response});
+  const next = beginInquiry(source, first.decision, first.action, quorum, {opened, response}, inheritedPauses);
   if (!fits(fresh ? [next] : [...history, next])) {
     throw new Error('加入说明后记录超过 1 MiB。已保留展开的材料，请缩短说明，或只记录展开的行。');
   }

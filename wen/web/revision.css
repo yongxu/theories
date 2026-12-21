@@ -76,6 +76,13 @@ textarea {resize: vertical}
 #seats .line span {margin-right: auto}
 #seats button {padding: 4px 12px}
 #seats .yes {color: var(--leaf); font-weight: 630}
+#pause-panel summary {font-size: 14px; color: var(--leaf)}
+#pause-panel p {margin: 9px 0 0}
+#pause-panel.active {padding: 12px; border: 0; border-radius: 9px; background: var(--peach)}
+#pause-panel.active summary, #pause-panel.active #pause-note {color: var(--rust)}
+#pauses {display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px}
+#pauses button {flex: 1; padding: 7px 5px; white-space: nowrap; font-size: 13px}
+#pauses .resume {color: var(--rust); border-color: #d39d7b}
 #next {margin-top: 9px}
 #past {margin-top: 18px}
 #trail {font-size: 14px}
