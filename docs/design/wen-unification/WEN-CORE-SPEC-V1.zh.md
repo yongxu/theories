@@ -1,0 +1,182 @@
+# 《文》零阶核心规范（WEN-CORE-SPEC-V1）
+
+> **状态**：V1 冻结基线（反映当前仓库实际实现，不虚标未实现项）。  
+> **定位**：钉死 `daoli-wen-ti` / `daoli-wen-li` / `daoli-wen-skin::classical::general` 的最小零阶（Level-0）核心语义、表层约定边界与双语不可伪造契约，并明确 Level-0 → Level-1 元理论分层边界。  
+> **相关文档**：[`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`KERNEL-0.zh.md`](KERNEL-0.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`formal/Dao/Core/Structure/SelfReferenceBoundary.lean`](../../../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)
+
+---
+
+## 1. 核心设计铁律
+
+1. **零隐藏公理（Zero Hidden Axioms）**：理壁（`Wall::LI`，`wall_bits == 0`）下一切定理必须由真实依赖类型内核 `WenLiLaw` 验明证明体；禁止任何静默 `sorry`、占位符或传递依赖 `Body::Posited` 的「伪已证律」。
+2. **零静默丢槽（Zero Silent Slot Drop）**：`记法`、`句曰`、`推曰` 所声明的每个占位符/参数必须在展开式中实际使用，严禁静默忽略。
+3. **规则 A1（宁拒歧义，不猜原意）**：无序中缀算符、优先序成环、重叠句式模板、词界歧义及 `省境` 多重匹配一律显式拒收（`E-GEN-AMBIGUOUS` / `E-GEN-PREC-CYCLE`）。
+4. **双语同核（Dual-Edition Bit-Identity）**：`Skin::Zh` 与 `Skin::En` 仅共享同一棵规范内核图，任何已封存单元必须通过空库独立回读验证，且 `FaceId` 与 `RootId` 逐位相等。
+5. **非追溯性（Non-Retroactivity）**：后文新增的 `记法`、`句曰`、`定读`、`推曰` 绝不回溯改写前篇已封存单元的 `FaceId`/`RootId`。
+6. **严禁伪造完备**：本文第 8 节严格区分「已实现并有回归门禁」「仅部分支持」「尚未实现/开放问题」。
+
+---
+
+## 2. 内核项（`Xing`）、绑定器与宇宙阶（Universes）
+
+### 2.1 零阶内核项词表（[`wen/crates/daoli-wen-li/src/xing.rs`](../../../wen/crates/daoli-wen-li/src/xing.rs)）
+
+`daoli-wen-ti` 对项语言保持盲视，仅通过 `Node` trait（`visit_locals` / `visit_imports` / `visit_items` / `remap_locals` / `remap_imports` / `encode_canonical`）操作规范 DAG。`Xing` 枚举的全部构造子为：
+
+| 类别 | `Xing` 构造子 | 语义说明 |
+|---|---|---|
+| 宇宙 | `Sort(Level)` | 界/理境/型：`Sort 0 = 理境 (Prop)`，`Type l = Sort (succ l)` |
+| 局部绑定 | `Var(u16)` | de Bruijn 索引（`0` 为最内层绑定器），无字符串名 |
+| 跨单元/本单元引用 | `Ext { import, levels }` / `ItemRef { item, levels }` | 引用已入库 `Out` 项或同单元更早项（拓扑序检查 `item < current`） |
+| 依赖函数与抽象 | `Pi { dom, cod }` / `Lam { dom, body }` / `App { fun, arg }` | 完整依赖 Π 类型、λ 抽象与函数应用 |
+| 共享定义 | `Let { ty, val, body }` | ζ-归约节点，值共享不复制 |
+| 归纳族 | `Ind { tag, num_params, arity, ctor_tys }` / `SelfInd` | 仅作项体；`tag` 区分同形异名归纳类型；`SelfInd` 仅出现在 `ctor_tys` 中 |
+| 构造子与归约子 | `ExtCtor` / `ItemCtor` / `ExtRec` / `ItemRec` | 由所属归纳项 + `ctor_idx` + 宇宙实参唯一标识 |
+| 有界不动点 | `Fix { ty, body }` | 仅在 `Wall::YUN`（运壁）下许可；转换检查绝不展开 |
+
+### 2.2 宇宙阶（`Level`）
+
+宇宙阶代数支持：`Zero`（`0` / `零`）、`Param(u16)`（多态阶参数，表层支持中英文及多字符标识符）、`Succ(a)`（`升` / `succ`）、`Max(a, b)`（`大` / `max`）、`IMax(a, b)`（`极大` / `imax`）。
+
+表层通过 `Sem` 支持两类宇宙阶省略（零猜测，失败即报错）：
+- `省阶(e)`：推断 `type_of(e) : Sort u` 中的 `u`；
+- `省型阶(T)`：推断 `T : Sort u` 中的 `u`。
+
+### 2.3 绑定器与核心表层语法（[`parser.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/parser.rs)）
+
+- 全称/非依赖箭：`∀ (x : T), B` / `凡 (x : T), B` / `(x : T) → B` / `A → B`；
+- 存在：`∃ (x : T), P x` / `存在 (x : T), P x`（去糖为基础库 `(@ 有 省型阶(T)) T (λ (x : T) => P x)`）；
+- 抽象：`λ (x : T) => e` / `fun (x : T) => e` / `函 (x : T) => e` / `(x : T) ↦ e`；
+- 局部置名：`let x : T := v in b` / `置 x : T 为 v; b`；
+- 显式多态实例化：`(@ name l1 l2 ...)`；
+- 局部推断省略：`省型(e)`、`省境(T)`（上下文唯一匹配；零匹配报 `E-GEN-OMIT`，多重匹配按规则 A1 报 `E-GEN-AMBIGUOUS`）。
+
+### 2.4 知识壁格（Epistemic Wall Lattice，[`wall.rs`](../../../wen/crates/daoli-wen-ti/src/wall.rs)）
+
+四位正交只增不减污点格（`join` 为按位或，无减法、无补运算）：
+
+- `Wall::LI` (`0`)：理（纯粹论证，零公设）；
+- `Wall::YAN` (`1 << 0`)：验（依赖实证输入）；
+- `Wall::YUAN` (`1 << 1`)：愿（依赖价值取向/立场）；
+- `Wall::WEN` (`1 << 2`)：闻（传闻/仅声明）；
+- `Wall::YUN` (`1 << 3`)：运（一般递归/执行，`Fix` 仅限此壁）。
+
+---
+
+## 3. 归纳类型与归约子模型
+
+- 归纳声明：`立型 Name|EnName 归 RecName|EnRec [设阶 ...] [壁 ...] (params...) : arity | 构 Ctor|EnCtor (fields...) : ret`。
+- 消去/模式匹配：`析 scrutinee 归 motive { | Ctor (fields..., ihs...) => body ... }`，在 `elab_bridge.rs` 中直接降级为真实 `Tm::Rec(g, rec_ls)`（按 `info.large` 决定是否前置动机宇宙阶），绝不使用 `Fix` 或 `Sort(0)` 占位符。
+- `拆 ... 得` 可读解包糖：
+  - 语法：`拆 s 得 (a, b, ...); body`（或 `unpack s as (a, b, ...); body`）；
+  - 严格限定：**仅适用于单构造子、双字段、非递归、无索引的归纳类型**（如 `合`、`积`、`有`、自定义对偶积等），支持右嵌套多层解包；
+  - 安全性：若结论类型依赖于被解包的内部变量，显式拒收 `E-GEN-UNPACK` 并提示改用显式 `析 … 归` 给出依赖动机；
+  - 产物：直接降级为真实 `Term::Match` 与 `Tm::Rec` 并由 `WenLiLaw` 核验。
+
+### 3.1 `Sem` 驱动的等式/同余辅助算子（零领域硬编码）
+
+针对基础库 `C1-LOGIC`（[`00_c0_bootstrap.wenz`](../../../wen/wen-native/00_c0_bootstrap.wenz)）中的五个标准等式组合子，`elab_bridge.rs` 提供类型与宇宙阶自动推断，直接生成真实内核 `(@ ...)` 调用并交由 `WenLiLaw` 校验：
+
+| 表层简写 | 展开内核项 | 推断来源 |
+|---|---|---|
+| `同反(e)` | `(@ 同反 u) T e` | `T = infer(e)`, `u = sort_of(T)` |
+| `同对(h)` | `(@ 同对 u) T a b h` | `whnf(infer(h)) = (@ 同 u) T a b` |
+| `同传(h1, h2)` | `(@ 同传 u) T a b c h1 h2` | 由 `h1`、`h2` 的等式类型抽取 `u, T, a, b, c` |
+| `同映(f, h)` | `(@ 同映 u v) A B f a b h` | `h` 给出 `u, A, a, b`；`f : A → B`（拒绝依赖函数）给出 `B, v` |
+| `同延(P, h, pa)` | `(@ 同延 u) A P a b h pa` | `h` 给出 `u, A, a, b` |
+
+约束：
+- 仅在标识符未被局部绑定或同篇重定义遮蔽、且指向与 `同` 同一基础库单元的原始组合子时生效；
+- 显式 `(@ 同映 ...)` 解析为 `GenTerm::Inst`，绝不与简写混淆；
+- 保留完整中英双版打印与空库独立回读 `FaceId`/`RootId` 逐位一致；
+- 与步证 `证以步：起 e0 = e1 由 pf1 ... 止`（单步亦显式加注 `: e0 = e1` 防伪右式）无缝协同。
+
+---
+
+## 4. 表层自扩展：`记法`、`句曰`、`定读` 与规则 A1
+
+1. **`记法`（前缀 / 中缀 / 后缀）**：
+   - `记法 前缀 sym 〔x〕 := body。` / `中缀 〔x〕 sym 〔y〕 := body。` / `后缀 〔x〕 sym := body。`
+   - 强制校验：占位符数目匹配、无重名槽、无未声明槽、**无未使用槽**（`E-GEN-NOTE`）；拒绝同 fixity 重复及中缀/后缀冲突（`E-GEN-NOTE-CONFLICT`）。
+   - 实例化采用捕获规避替换（α-重命名）。
+2. **`句曰`（任意元 mixfix 句式模板）**：
+   - `句曰 「lit0 〔p0〕 lit1 〔p1〕 ...」 := body。`
+   - 强制校验：至少含一个字面词锚定、禁止相邻双洞、无重名/未声明/未使用槽、禁止相同骨架重复注册；
+   - 解析期交叉核对：同一句若匹配 ≥2 个句式模板，或同一模板存在多种切分，或同时可按非句式普通表达式合法解析（排除仅把未注册字面词误作未绑定标识的情形），一律按规则 A1 报 `E-GEN-AMBIGUOUS`。
+3. **`定读`（优先序与结合性 DAG）**：
+   - `定读 op1 先于 op2。`、`定读 op 左结合/右结合/不结合。`
+   - 所指算符必须已作为中缀记法注册（`E-GEN-PREC`）；
+   - 优先序图为有向无环图，新增边成环即拒收（`E-GEN-PREC-CYCLE`）；
+   - 解析无括号算符链时严格由 DAG + 结合性唯一决断；若存在任意未决比较或 `不结合` 冲突，一律按规则 A1 报 `E-GEN-AMBIGUOUS`；
+   - 配合 `问读` 可枚举所有 Catalan 加括号树并送入 `WenLiLaw` 按定义等价性（`Eq.refl`）划分等价类。
+4. **词界歧义检查**：
+   - 无空格多字汉字标识符若可被词表与记法符号切分为 ≥2 种且含记法切分，按规则 A1 报 `E-GEN-AMBIGUOUS`。
+
+---
+
+## 5. `推曰`（派生推理规则）与传递 `Posited` 拒收契约
+
+- 语法：`推曰 rule_name 依 theorem_name [(p1, p2, ...) := template]。`
+- 硬门禁：
+  1. **存在性与内核核验**：`theorem_name` 必须在本篇前文或已入库 `Store` 中存在，且通过 `WenLiLaw` 核验；
+  2. **传递 `Posited` 零容忍（已实现）**：不仅拒绝直接为 `Body::Posited` 的声明，还沿真实 `Xing` DAG（`visit_locals` / `visit_items` / `visit_imports`，覆盖 `sig` 与 `body`、本篇与跨篇已入库单元）**传递遍历完整依赖锥**，发现任一 `Body::Posited` 祖先即拒收（`E-GEN-RULE-UNPROVED`），并在错误信息中点名根公设；
+  3. **自定义展开式审计**：禁止重复参数、未声明槽、未使用参数（`E-GEN-RULE`）；展开式必须实际引用所声称的 `theorem_name`；展开式引用的每一项同样执行传递 `Posited` 检查（`E-GEN-RULE-UNPROVED`）；
+  4. **防伪前提推导（G6）**：逐个检查所依定理的每个 `Prop`（`level_is_always_zero`）型前提参数，若在证明体中未被实际引用（`has_var == false`），拒收 `E-GEN-RULE-UNUSED-HYP`。
+- **G7 等价判定同步执行传递 `Posited` 审计**：`compare_definitions_with_proof`（`PropositionallyEquivalent` 分支）同样遍历所给证明定理在 `Store` 中的完整传递依赖锥，任一直接或间接 `Body::Posited` 依赖（同篇或跨篇）一律拒收（`E-GEN-CMP`），绝不将含公设证明冒充为 `DING`。
+
+---
+
+## 6. 意图保持交付包（`GeneralBundle`）与双版 `FaceId`/`RootId` 契约
+
+- 每个封存单元（`VerifiedChapter`）均包含：
+  - 内核身份：`face: FaceId`、`root: RootId`（由 `daoli-wen-ti` 对两带规范 DAG 计算 SHA-256）、`wall_bits`、`stratum`；
+  - 双版规范文本：`canonical_zh_wenz`、`canonical_en_wenz`；
+  - 独立回读证明标志：`dual_edition_verified: bool`——每次封存均从**空库**分别以 `Skin::Zh` 与 `Skin::En` 全量重解析并经 `WenLiLaw` 核验入库，逐篇比对 `id`、`FaceId`、`RootId` 全部逐位相等；
+  - 完整表层上下文：`verbatim_chapter_source`、`notations_after`、`precedence_after`，以及 `GeneralBundle` 上的 `active_notations`、`active_precedence`、`active_derived_rules` 与确定性哈希 `surface_conventions_sha256`（域分隔符 `"WEN_SURFACE_CONV_V1"`）。
+- **G2 表层漂移检测（`compare_bundles`）**：当两份交付包所有章节 `FaceId`/`RootId` 完全相同而记法/定读/推法任一不同时，显式置位 `kernel_identical_but_surface_divergent == true`。
+- **G7 四态认知区分（`EquivalenceVerdict` → JSON）**：
+  - `DefinitionallyEquivalent` / `PropositionallyEquivalent`（零传递 `Posited`）→ `DING`（定）
+  - `WitnessedDivergence`（良型输入经 WHNF 归约为不同非 `Prop` 构造子）→ `BEI`（悖）
+  - `AgreedOnSamplesOnly` / `Unresolved`（有限样例一致或零样例或未归约）→ `WEI`（未），**严禁冒充 `DING` 或 `QUE`**。
+- **事务性回滚**：`GeneralSession::compile` 中任一句解析、降低、核验或双版回读失败，均完整回滚记法、定读、推法、词表与 `Store` 至调用前快照，杜绝失败草稿污染后续章节。
+
+---
+
+## 7. Level-0 → Level-1 分层元理论边界
+
+依据已通过零公理 `Init`-only 核验的 [`formal/Dao/Core/Structure/SelfReferenceBoundary.lean`](../../../formal/Dao/Core/Structure/SelfReferenceBoundary.lean)（`#[]` 公理）：
+
+1. **良基分层即唯一确定（正向）**：
+   - `rankedImpliesWellFounded` / `rankedImpliesAcyclic`：若依赖图存在严格递减的自然数分层函数 `rank : Term → Nat`（`uses t u → rank u < rank t`），则定义系统良基且无环；
+   - `wellFoundedUniqueValuation`：在良基依赖图上，一旦基元（`IsPrimitive`）取值固定，满足同一组局部方程 `DefSpec` 的语义赋值唯一确定；
+   - `wenNativeStratumGraph`（`wenNativeStratumRanked` / `wenNativeStratumWellFounded` / `wenNativeStratumAcyclic`）：将《文》的四层结构「`形/名`（基元）→ `体/面` → `理/律` → `验/证`」形式化为严格无环的分层依赖图。
+2. **封闭与自指不可能性（负向）**：
+   - `totalFinDefGraphHasCycle` / `acyclicFinDefGraphHasPrimitive`：任何有限非空无环定义系统**必然保留未定义基元**，否则必现定义环（`circularSystemNonUniqueValuation` 给出同方程双解见证）；
+   - `cantorSelfEncodingObstruction` 与 `noTotalSelfTruthPredicate`：任何对否定封闭的布尔代码空间 `eval : Code → Code → Bool` 均**不可能**在内部计算自身的全称对角真值谓词。
+3. **对 `WEN-CORE-SPEC-V1` 的工程约束**：
+   - **Level-0（本文范围）**：负责对象语言项、归纳类型、等式推理、`记法`/`句曰`/`定读` 表层糖、双版封存与基础核验（`daoli-wen-ti` + `daoli-wen-li` + `daoli-wen-skin`）。
+   - **Level-1（元理论层）**：对 Level-0 性质的全局断言（如「核验器自身可靠性」「特定层 `k` 的元定理证书」「跨表层约定下的语义等价或分离」）须在更高层（如 `stratum k+1` 或独立元理论如 Lean `Dao.Core.*`）中陈述与核验；Level-0 内部**不**引入全局反射真值谓词、无界自引用定义或全自动反射 `eval`。
+   - **表层约定与内核面分离**：如 `TransformDynamicsBridge` 视角下，相同 `FaceId`/`RootId` 配不同表层约定（`Conv`）可致后续章节分叉（G2），这说明**仅靠内核面摘要不能充当含表层约定的精确续写证书**——故 `GeneralBundle` 必须同时携带规范内核图与完整表层约定快照。
+
+---
+
+## 8. 诚实边界：已实现 vs. 开放欠账
+
+| 能力 | 当前状态 | 证据 / 备注 |
+|---|---|---|
+| 零公理 `WenLiLaw` 核验、`#![no_std]`、`#![forbid(unsafe_code)]` | ✅ 已实现 | `daoli-wen-ti`/`daoli-wen-li`/`daoli-wen-skin` |
+| 完整依赖类型、`Ind`/`Rec`、`SelfInd`、宇宙多态 | ✅ 已实现 | `general_compiler.rs` Trial Stone 1–2 |
+| `记法`（前/中/后缀）、`句曰`（mixfix）、`定读`（DAG + 环拒收 + A1） | ✅ 已实现 | G1–G6 回归测试 |
+| `问读`（Catalan 枚举 + 内核等价类划分） | ✅ 已实现 | G3 五读回归测试 |
+| `回填核对`（一般参数抽象 + 偷步拒收） | ✅ 已实现 | G5 回归测试 |
+| `推曰`（零无证公设 + G6 闲置前提拒收 + 展开式审计） | ✅ 已实现 | G6D–H + Trial Stone 5 |
+| **传递 `Posited` 审计**（`推曰` + 展开式 + `PropositionallyEquivalent`） | ✅ 已实现（本版新增） | 覆盖同篇与跨篇 `Store` DAG，见 Trial Stone 5 |
+| **`Sem` 等式/同余简写**（`同反`/`同对`/`同传`/`同映`/`同延`） | ✅ 已实现（本版新增） | 保留显式 `(@ ...)` 与双版一致，见 Trial Stone 5 |
+| `拆 ... 得` 可读解包糖 | ✅ 已实现（限单构双字非递无索引） | 依赖动机或其它形状须用显式 `析 … 归` |
+| 双版 `Skin::Zh`/`Skin::En` 空库回读 `FaceId`/`RootId` 校验 | ✅ 已实现 | 每个 `VerifiedChapter` 封存即验 |
+| `GeneralBundle` + `surface_conventions_sha256` + G2 检测 + G7 四态 JSON | ✅ 已实现 | `bundle.rs` / `json.rs` |
+| 完整 Lean-级隐式参数（`{α}`）与自动类型类解析 | ⏳ 未实现（开放） | 当前仅支持 `省型`/`省阶`/`省境`/`同*` 五算子与 `拆` |
+| 任意形状归纳类型的 `拆`（含索引、多于双字段、递归） | ⏳ 未实现（开放） | 目前显式拒收 `E-GEN-UNPACK` |
+| 宇宙多态函数的无阶样例试算（`compare_definitions`） | ⏳ 未实现（开放） | 当前显式拒收 `E-GEN-CMP`，要求提供全称证明 |
+| Level-0 自举元核验器（在《文》内部自证 `WenLiLaw` 可靠性） | 🚫 受分层边界限制 | 依 `SelfReferenceBoundary.noTotalSelfTruthPredicate`，须在 Level-1 进行 |
+| 通用 `tactic` / 自动化证明搜索（如 `simp`/`omega`） | ⏳ 未实现（开放） | 当前仅提供 `证以步`、`推曰` 与 `同*` 组合子 |

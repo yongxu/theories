@@ -663,15 +663,19 @@ impl GeneralSession {
                 ));
             }
             for r in &refs {
-                if self.is_posited_item(prior_decls, r) {
-                    return Err(GeneralError::new(
-                        "E-GEN-RULE-UNPROVED",
-                        pos,
+                if let Some(ax) = self.find_posited_dep(prior_decls, r) {
+                    let msg = if &ax == r {
                         format!(
                             "推法「{}」展开式夹带了无证公设（立）「{}」，不得充作推法根据",
                             name, r
-                        ),
-                    ));
+                        )
+                    } else {
+                        format!(
+                            "推法「{}」展开式引用「{}」，其传递依赖于无证公设（立）「{}」，不得充作推法根据",
+                            name, r, ax
+                        )
+                    };
+                    return Err(GeneralError::new("E-GEN-RULE-UNPROVED", pos, msg));
                 }
             }
         } else if !params.is_empty() {
@@ -689,22 +693,172 @@ impl GeneralSession {
         Ok(())
     }
 
-    fn is_posited_item(&self, prior_decls: &[DeclAst], name: &str) -> bool {
-        if let Some(d) = prior_decls.iter().find(|d| d.name.is(name)) {
-            return d.body == BodyKind::Posited;
+    /// Resolve `name` (in `prior_decls` or committed `store`) and walk its full
+    /// transitive dependency cone (both signatures and bodies, same-chapter and
+    /// cross-chapter), returning the name of the first `Body::Posited` item found.
+    fn find_posited_dep(&self, prior_decls: &[DeclAst], name: &str) -> Option<String> {
+        let mut visited_local: BTreeSet<usize> = BTreeSet::new();
+        let mut visited_store: BTreeSet<(FaceId, u16)> = BTreeSet::new();
+        self.find_posited_dep_rec(prior_decls, name, &mut visited_local, &mut visited_store)
+    }
+
+    fn find_posited_dep_rec(
+        &self,
+        prior_decls: &[DeclAst],
+        name: &str,
+        visited_local: &mut BTreeSet<usize>,
+        visited_store: &mut BTreeSet<(FaceId, u16)>,
+    ) -> Option<String> {
+        if let Some(idx) = find_prior_decl_idx(prior_decls, name) {
+            if !visited_local.insert(idx) {
+                return None;
+            }
+            let d = &prior_decls[idx];
+            if d.body == BodyKind::Posited || (d.rec_name.is_none() && d.value.is_none()) {
+                return Some(d.name.zh.clone());
+            }
+            let mut refs = BTreeSet::new();
+            collect_decl_free_refs(d, &mut refs);
+            for r in refs {
+                if let Some(found) =
+                    self.find_posited_dep_rec(prior_decls, &r, visited_local, visited_store)
+                {
+                    return Some(found);
+                }
+            }
+            return None;
         }
-        if let Some((face, item_idx)) = self.table.item_by_name(name) {
-            if let Some(zi) = self.store.get(face) {
-                if let Some(meta) = zi.items().get(item_idx.0 as usize) {
-                    return matches!(meta.body, Body::Posited);
+        let (face, item_idx) = match self.table.lookup(name)? {
+            NameRef::Item { face, item }
+            | NameRef::Ctor { face, item, .. }
+            | NameRef::Rec { face, item } => (face, item),
+        };
+        let zi = self.store.get(face)?;
+        self.find_posited_in_unit(
+            zi.items(),
+            zi.nodes(),
+            zi.imports(),
+            Some(face),
+            None,
+            item_idx,
+            visited_store,
+        )
+    }
+
+    /// Walk the full transitive dependency cone of a committed store item
+    /// `(root_face, root_item)`, returning the first `Body::Posited` item name found.
+    pub(crate) fn find_posited_in_store_cone(
+        &self,
+        root_face: FaceId,
+        root_item: ItemIdx,
+    ) -> Option<String> {
+        let zi = self.store.get(root_face)?;
+        let mut visited_store: BTreeSet<(FaceId, u16)> = BTreeSet::new();
+        self.find_posited_in_unit(
+            zi.items(),
+            zi.nodes(),
+            zi.imports(),
+            Some(root_face),
+            None,
+            root_item,
+            &mut visited_store,
+        )
+    }
+
+    /// Iterative O(V+E) transitive `Body::Posited` audit over a sealed unit's
+    /// `Xing` DAG (follows `visit_locals`, `visit_items`, and `visit_imports`
+    /// into committed `Store` units, inspecting BOTH `sig` and `body`).
+    #[allow(clippy::too_many_arguments)]
+    fn find_posited_in_unit(
+        &self,
+        items: &[daoli_wen_ti::ItemMeta],
+        nodes: &[Xing],
+        imports: &[daoli_wen_ti::Import],
+        self_face: Option<FaceId>,
+        local_decls: Option<&[DeclAst]>,
+        root_item: ItemIdx,
+        visited_store: &mut BTreeSet<(FaceId, u16)>,
+    ) -> Option<String> {
+        use daoli_wen_ti::Node;
+        let mut local_queue: Vec<ItemIdx> = vec![root_item];
+        let mut visited_local: BTreeSet<u16> = BTreeSet::new();
+        let mut visited_nodes: Vec<bool> = vec![false; nodes.len()];
+        let mut node_stack: Vec<u32> = Vec::new();
+        let mut ext_deps: Vec<(FaceId, ItemIdx)> = Vec::new();
+
+        let item_display = |idx: ItemIdx| -> String {
+            if let Some(f) = self_face {
+                if let Some(n) = self.table.item_names(f, idx) {
+                    return n.name.zh.clone();
+                }
+            }
+            if let Some(ds) = local_decls {
+                if let Some(d) = ds.get(idx.0 as usize) {
+                    return d.name.zh.clone();
+                }
+            }
+            format!("#{}", idx.0)
+        };
+
+        while let Some(it) = local_queue.pop() {
+            if !visited_local.insert(it.0) {
+                continue;
+            }
+            if let Some(f) = self_face {
+                if !visited_store.insert((f, it.0)) {
+                    continue;
+                }
+            }
+            let Some(meta) = items.get(it.0 as usize) else {
+                continue;
+            };
+            if matches!(meta.body, Body::Posited) {
+                return Some(item_display(it));
+            }
+            node_stack.push(meta.sig.0);
+            if let Body::Shown(l) | Body::Hidden(l) = meta.body {
+                node_stack.push(l.0);
+            }
+            while let Some(nid) = node_stack.pop() {
+                let ni = nid as usize;
+                if ni >= nodes.len() || visited_nodes[ni] {
+                    continue;
+                }
+                visited_nodes[ni] = true;
+                let node = &nodes[ni];
+                node.visit_locals(&mut |l| node_stack.push(l.0));
+                node.visit_items(&mut |dep_it| local_queue.push(dep_it));
+                node.visit_imports(&mut |imp_idx| {
+                    if let Some(imp) = imports.get(imp_idx.0 as usize) {
+                        ext_deps.push((imp.face, imp.item));
+                    }
+                });
+            }
+        }
+
+        for (dep_face, dep_item) in ext_deps {
+            if visited_store.contains(&(dep_face, dep_item.0)) {
+                continue;
+            }
+            if let Some(zi) = self.store.get(dep_face) {
+                if let Some(found) = self.find_posited_in_unit(
+                    zi.items(),
+                    zi.nodes(),
+                    zi.imports(),
+                    Some(dep_face),
+                    None,
+                    dep_item,
+                    visited_store,
+                ) {
+                    return Some(found);
                 }
             }
         }
-        false
+        None
     }
 
-    /// Audit that `theorem` is an existing, proved (non-posited) theorem whose
-    /// proof body genuinely uses EVERY declared proposition hypothesis (G6).
+    /// Audit that `theorem` is an existing, proved (transitively non-posited) theorem
+    /// whose proof body genuinely uses EVERY declared proposition hypothesis (G6).
     fn audit_rule_theorem(&self, prior_decls: &[DeclAst], theorem: &str, pos: usize) -> R<(usize, usize, DualName)> {
         // Case 1: declared earlier in the current chapter.
         if let Some(idx) = prior_decls.iter().position(|d| d.name.is(theorem)) {
@@ -736,6 +890,25 @@ impl GeneralSession {
                     )
                 })?;
             let zi = &elab.candidate;
+            let mut visited_store = BTreeSet::new();
+            if let Some(ax) = self.find_posited_in_unit(
+                zi.items(),
+                zi.nodes(),
+                zi.imports(),
+                None,
+                Some(&prior_decls[..=idx]),
+                ItemIdx(idx as u16),
+                &mut visited_store,
+            ) {
+                return Err(GeneralError::new(
+                    "E-GEN-RULE-UNPROVED",
+                    pos,
+                    format!(
+                        "推法所依「{}」传递依赖于无证公设（立）「{}」，不得充作推法根据",
+                        theorem, ax
+                    ),
+                ));
+            }
             let meta = &zi.items()[idx];
             let nodes = decode(zi.nodes(), zi.imports(), None)
                 .map_err(|e| GeneralError::new("E-GEN-RULE", pos, e))?;
@@ -788,6 +961,16 @@ impl GeneralSession {
                 ));
             }
         };
+        if let Some(ax) = self.find_posited_in_store_cone(face, item_idx) {
+            return Err(GeneralError::new(
+                "E-GEN-RULE-UNPROVED",
+                pos,
+                format!(
+                    "推法所依「{}」传递依赖于无证公设（立）「{}」，不得充作推法根据",
+                    theorem, ax
+                ),
+            ));
+        }
         let nodes = decode(zi.nodes(), zi.imports(), Some(face))
             .map_err(|e| GeneralError::new("E-GEN-RULE", pos, e))?;
         let sig = nodes.0[meta.sig.0 as usize]
@@ -1672,6 +1855,11 @@ impl<'v> Lowerer<'v> {
                 }
             }
             GenTerm::App { head, args } => {
+                if let GenTerm::Ident(name) = head.as_ref() {
+                    if let Some(res) = self.try_lower_eq_sugar(univs, self_ind, sc, name, args, pos)? {
+                        return Ok(res);
+                    }
+                }
                 let (ha, mut ht) = self.lower_term(univs, self_ind, sc, head, pos)?;
                 let mut ast_args = Vec::with_capacity(args.len());
                 for a in args {
@@ -1891,6 +2079,253 @@ impl<'v> Lowerer<'v> {
             GenTerm::Unpack { scrutinee, binders, body } => {
                 self.lower_unpack(univs, self_ind, sc, scrutinee, binders, body, pos)
             }
+        }
+    }
+
+    /// Match an unshadowed bootstrap equality combinator living in the same unit as `同`.
+    fn eq_sugar_target(&mut self, sc: &LowerScope, name: &str, expected_univs: usize) -> Option<LocalTarget> {
+        if sc.lookup(name).is_some() || self.local_names.contains_key(name) {
+            return None;
+        }
+        let eq_face = match self.resolve("同")? {
+            LocalTarget::Item(GRef::Ext(f, _)) => f,
+            _ => return None,
+        };
+        let tg = self.resolve(name)?;
+        let (face, item, is_ctor) = match tg {
+            LocalTarget::Item(GRef::Ext(f, i)) => (f, i, false),
+            LocalTarget::Ctor(GRef::Ext(f, i), _) => (f, i, true),
+            _ => return None,
+        };
+        if face != eq_face {
+            return None;
+        }
+        let univ_count = if is_ctor {
+            self.sem.ind(GRef::Ext(face, item)).ok()?.univ
+        } else {
+            self.sem.item(GRef::Ext(face, item)).ok()?.univ
+        };
+        if univ_count == expected_univs {
+            Some(tg)
+        } else {
+            None
+        }
+    }
+
+    /// Infer `(u, A, a, b)` from the type of an equality proof term `h : (@ 同 u) A a b`.
+    fn extract_eq_args(
+        &mut self,
+        sc: &mut LowerScope,
+        h_tm: &T,
+        combinator: &str,
+        pos: usize,
+    ) -> R<(Level, T, T, T)> {
+        let eq_g = match self.resolve("同") {
+            Some(LocalTarget::Item(g)) => g,
+            _ => {
+                return Err(GeneralError::new(
+                    "E-GEN-EQSUGAR",
+                    pos,
+                    format!("「{}」需要「同」(Eq) 在作用域内", combinator),
+                ));
+            }
+        };
+        let h_ty = self
+            .sem
+            .infer(&mut sc.ctx, h_tm, 0)
+            .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("{}推断等式类型失败: {m}", combinator)))?;
+        let w = self
+            .sem
+            .whnf(&sc.ctx, &h_ty)
+            .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("{}归约等式类型失败: {m}", combinator)))?;
+        let (head, sp) = spine(&w);
+        match (&*head, sp.as_slice()) {
+            (Tm::Const(g, ls), [a_ty, lhs, rhs]) if *g == eq_g && ls.len() == 1 => {
+                Ok((ls[0].clone(), a_ty.clone(), lhs.clone(), rhs.clone()))
+            }
+            _ => Err(GeneralError::new(
+                "E-GEN-EQSUGAR",
+                pos,
+                format!("「{}」期望等式证明项 `(@ 同 u) A a b`", combinator),
+            )),
+        }
+    }
+
+    /// `Sem`-backed sugar for standard equality combinators:
+    /// - `同反(e)`       -> `(@ 同反 u) T e`
+    /// - `同对(h)`       -> `(@ 同对 u) T a b h`
+    /// - `同传(h1, h2)`  -> `(@ 同传 u) T a b c h1 h2`
+    /// - `同映(f, h)`    -> `(@ 同映 u v) A B f a b h`
+    /// - `同延(P, h, pa)` -> `(@ 同延 u) A P a b h pa`
+    ///
+    /// Explicit `(@ 同映 ...)` uses `GenTerm::Inst`, never `GenTerm::Ident`, so it
+    /// is never intercepted here.
+    fn try_lower_eq_sugar(
+        &mut self,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        name: &str,
+        args: &[GenTerm],
+        pos: usize,
+    ) -> R<Option<(Term, T)>> {
+        match (name, args) {
+            ("同反", [e]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同反", 1) else {
+                    return Ok(None);
+                };
+                let (e_ast, e_tm) = self.lower_term(univs, self_ind, sc, e, pos)?;
+                let ty_tm = self
+                    .sem
+                    .infer(&mut sc.ctx, &e_tm, 0)
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同反推断类型失败: {m}")))?;
+                let u_lv = self
+                    .sem
+                    .sort_of(&mut sc.ctx, &ty_tm)
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同反推断宇宙阶失败: {m}")))?;
+                let ty_ast = self.tm_to_ast(&ty_tm, &sc.names, univs, pos)?;
+                let u_ast = level_to_ast(&u_lv, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let head_tm = self.build_target("同反", tg, Some(vec![u_lv]), pos)?;
+                Ok(Some((
+                    Term::App {
+                        head: Box::new(Term::Inst {
+                            name: String::from("同反"),
+                            levels: vec![u_ast],
+                        }),
+                        args: vec![ty_ast, e_ast],
+                    },
+                    apps(head_tm, &[ty_tm, e_tm]),
+                )))
+            }
+            ("同对", [h]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同对", 1) else {
+                    return Ok(None);
+                };
+                let (h_ast, h_tm) = self.lower_term(univs, self_ind, sc, h, pos)?;
+                let (u_lv, a_tm, lhs_tm, rhs_tm) = self.extract_eq_args(sc, &h_tm, "同对", pos)?;
+                let u_ast = level_to_ast(&u_lv, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
+                let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
+                let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
+                let head_tm = self.build_target("同对", tg, Some(vec![u_lv]), pos)?;
+                Ok(Some((
+                    Term::App {
+                        head: Box::new(Term::Inst {
+                            name: String::from("同对"),
+                            levels: vec![u_ast],
+                        }),
+                        args: vec![a_ast, lhs_ast, rhs_ast, h_ast],
+                    },
+                    apps(head_tm, &[a_tm, lhs_tm, rhs_tm, h_tm]),
+                )))
+            }
+            ("同传", [h1, h2]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同传", 1) else {
+                    return Ok(None);
+                };
+                let (h1_ast, h1_tm) = self.lower_term(univs, self_ind, sc, h1, pos)?;
+                let (h2_ast, h2_tm) = self.lower_term(univs, self_ind, sc, h2, pos)?;
+                let (u1, a_tm, lhs_tm, mid_tm) = self.extract_eq_args(sc, &h1_tm, "同传", pos)?;
+                let (_u2, _a2_tm, _mid2_tm, rhs_tm) = self.extract_eq_args(sc, &h2_tm, "同传", pos)?;
+                let u_ast = level_to_ast(&u1, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
+                let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
+                let mid_ast = self.tm_to_ast(&mid_tm, &sc.names, univs, pos)?;
+                let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
+                let head_tm = self.build_target("同传", tg, Some(vec![u1]), pos)?;
+                Ok(Some((
+                    Term::App {
+                        head: Box::new(Term::Inst {
+                            name: String::from("同传"),
+                            levels: vec![u_ast],
+                        }),
+                        args: vec![a_ast, lhs_ast, mid_ast, rhs_ast, h1_ast, h2_ast],
+                    },
+                    apps(head_tm, &[a_tm, lhs_tm, mid_tm, rhs_tm, h1_tm, h2_tm]),
+                )))
+            }
+            ("同映", [f, h]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同映", 2) else {
+                    return Ok(None);
+                };
+                let (f_ast, f_tm) = self.lower_term(univs, self_ind, sc, f, pos)?;
+                let (h_ast, h_tm) = self.lower_term(univs, self_ind, sc, h, pos)?;
+                let (u_lv, a_tm, lhs_tm, rhs_tm) = self.extract_eq_args(sc, &h_tm, "同映", pos)?;
+                let f_ty = self
+                    .sem
+                    .infer(&mut sc.ctx, &f_tm, 0)
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同映推断函数类型失败: {m}")))?;
+                let f_whnf = self
+                    .sem
+                    .whnf(&sc.ctx, &f_ty)
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同映归约函数类型失败: {m}")))?;
+                let Tm::Pi(_dom, cod) = &*f_whnf else {
+                    return Err(GeneralError::new("E-GEN-EQSUGAR", pos, "「同映」首参须为函数 `A → B`"));
+                };
+                if has_var(cod, 0, 0, self.sem.steps())
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?
+                {
+                    return Err(GeneralError::new(
+                        "E-GEN-EQSUGAR",
+                        pos,
+                        "「同映」仅适用于非依赖函数 `A → B`；依赖映射请改用显式 `(@ 同延 ...)`",
+                    ));
+                }
+                let b_tm = unshift(cod, 1, 0, 0, self.sem.steps())
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?;
+                let v_lv = self
+                    .sem
+                    .sort_of(&mut sc.ctx, &b_tm)
+                    .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同映推断值域宇宙阶失败: {m}")))?;
+                let u_ast = level_to_ast(&u_lv, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let v_ast = level_to_ast(&v_lv, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
+                let b_ast = self.tm_to_ast(&b_tm, &sc.names, univs, pos)?;
+                let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
+                let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
+                let head_tm = self.build_target("同映", tg, Some(vec![u_lv, v_lv]), pos)?;
+                Ok(Some((
+                    Term::App {
+                        head: Box::new(Term::Inst {
+                            name: String::from("同映"),
+                            levels: vec![u_ast, v_ast],
+                        }),
+                        args: vec![a_ast, b_ast, f_ast, lhs_ast, rhs_ast, h_ast],
+                    },
+                    apps(head_tm, &[a_tm, b_tm, f_tm, lhs_tm, rhs_tm, h_tm]),
+                )))
+            }
+            ("同延", [pred, h, pa]) => {
+                let Some(tg) = self.eq_sugar_target(sc, "同延", 1) else {
+                    return Ok(None);
+                };
+                let (pred_ast, pred_tm) = self.lower_term(univs, self_ind, sc, pred, pos)?;
+                let (h_ast, h_tm) = self.lower_term(univs, self_ind, sc, h, pos)?;
+                let (pa_ast, pa_tm) = self.lower_term(univs, self_ind, sc, pa, pos)?;
+                let (u_lv, a_tm, lhs_tm, rhs_tm) = self.extract_eq_args(sc, &h_tm, "同延", pos)?;
+                let u_ast = level_to_ast(&u_lv, univs)
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
+                let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
+                let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
+                let head_tm = self.build_target("同延", tg, Some(vec![u_lv]), pos)?;
+                Ok(Some((
+                    Term::App {
+                        head: Box::new(Term::Inst {
+                            name: String::from("同延"),
+                            levels: vec![u_ast],
+                        }),
+                        args: vec![a_ast, pred_ast, lhs_ast, rhs_ast, h_ast, pa_ast],
+                    },
+                    apps(head_tm, &[a_tm, pred_tm, lhs_tm, rhs_tm, h_tm, pa_tm]),
+                )))
+            }
+            _ => Ok(None),
         }
     }
 
@@ -2755,14 +3190,20 @@ pub(crate) fn probe_definition_equivalence(
     }
 
     // 1b. If caller supplied a propositional equivalence proof theorem, verify that it
-    // is a genuine proved (non-Posited) theorem proving `∀ params, lhs = rhs` in `WenLiLaw`.
+    // is a genuine proved (transitively non-Posited) theorem proving `∀ params, lhs = rhs` in `WenLiLaw`.
     if let Some(thm_name) = proof_thm {
-        if session.is_posited_item(&[], thm_name) {
-            return Err(GeneralError::new(
-                "E-GEN-CMP",
-                0,
-                format!("等价证明「{}」系无证公设（立），不得用于证明两项等价", thm_name),
-            ));
+        if let Some((face, item_idx)) = session.table().item_by_name(thm_name) {
+            if let Some(ax) = session.find_posited_in_store_cone(face, item_idx) {
+                let msg = if ax == thm_name {
+                    format!("等价证明「{}」系无证公设（立），不得用于证明两项等价", thm_name)
+                } else {
+                    format!(
+                        "等价证明「{}」传递依赖于无证公设（立）「{}」，不得用于证明两项等价",
+                        thm_name, ax
+                    )
+                };
+                return Err(GeneralError::new("E-GEN-CMP", 0, msg));
+            }
         }
         let thm_univs = l.resolve_item_univ_count(thm_name, 0).map_err(|_| {
             GeneralError::new("E-GEN-CMP", 0, format!("未找到等价证明定理「{}」", thm_name))
@@ -3321,6 +3762,92 @@ fn ctors_definitely_distinct(
             false
         }
         _ => false,
+    }
+}
+
+fn find_prior_decl_idx(prior_decls: &[DeclAst], name: &str) -> Option<usize> {
+    prior_decls.iter().position(|d| {
+        d.name.is(name)
+            || d.rec_name.as_ref().is_some_and(|r| r.is(name))
+            || d.ctors.iter().any(|c| c.name.is(name))
+    })
+}
+
+fn collect_decl_free_refs(d: &DeclAst, out: &mut BTreeSet<String>) {
+    let mut bound = BTreeSet::new();
+    for p in &d.params {
+        collect_term_free_ast_refs(&p.ty, &bound, out);
+        bound.insert(p.name.clone());
+    }
+    collect_term_free_ast_refs(&d.ty, &bound, out);
+    for c in &d.ctors {
+        let mut cbound = bound.clone();
+        for f in &c.fields {
+            collect_term_free_ast_refs(&f.ty, &cbound, out);
+            cbound.insert(f.name.clone());
+        }
+        collect_term_free_ast_refs(&c.ret, &cbound, out);
+    }
+    if let Some(v) = &d.value {
+        collect_term_free_ast_refs(v, &bound, out);
+    }
+}
+
+fn collect_term_free_ast_refs(t: &Term, bound: &BTreeSet<String>, out: &mut BTreeSet<String>) {
+    match t {
+        Term::Prop | Term::Type(_) | Term::Sort(_) => {}
+        Term::Ident(s) | Term::Inst { name: s, .. } => {
+            if !bound.contains(s) {
+                out.insert(s.clone());
+            }
+        }
+        Term::Arrow { doms, cod } => {
+            for dm in doms {
+                collect_term_free_ast_refs(dm, bound, out);
+            }
+            collect_term_free_ast_refs(cod, bound, out);
+        }
+        Term::Forall { binders, body } | Term::Fun { binders, body } => {
+            let mut b2 = bound.clone();
+            for b in binders {
+                collect_term_free_ast_refs(&b.ty, &b2, out);
+                b2.insert(b.name.clone());
+            }
+            collect_term_free_ast_refs(body, &b2, out);
+        }
+        Term::App { head, args } => {
+            collect_term_free_ast_refs(head, bound, out);
+            for a in args {
+                collect_term_free_ast_refs(a, bound, out);
+            }
+        }
+        Term::Let { name, ty, val, body } => {
+            collect_term_free_ast_refs(ty, bound, out);
+            collect_term_free_ast_refs(val, bound, out);
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            collect_term_free_ast_refs(body, &b2, out);
+        }
+        Term::Fix { name, ty, body } => {
+            collect_term_free_ast_refs(ty, bound, out);
+            let mut b2 = bound.clone();
+            b2.insert(name.clone());
+            collect_term_free_ast_refs(body, &b2, out);
+        }
+        Term::Match { scrutinee, motive, arms } => {
+            collect_term_free_ast_refs(scrutinee, bound, out);
+            collect_term_free_ast_refs(motive, bound, out);
+            for arm in arms {
+                if !bound.contains(&arm.ctor) {
+                    out.insert(arm.ctor.clone());
+                }
+                let mut b2 = bound.clone();
+                for bn in &arm.binders {
+                    b2.insert(bn.clone());
+                }
+                collect_term_free_ast_refs(&arm.body, &b2, out);
+            }
+        }
     }
 }
 

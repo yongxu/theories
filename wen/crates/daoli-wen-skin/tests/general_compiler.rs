@@ -9,9 +9,9 @@
 //! `FaceId`/`RootId` verification.
 
 use daoli_wen_skin::classical::general::{
-    analyze_concept_split, compare_bundles, compare_definitions, compare_independent_authors,
-    compile_chapters, compile_document, render_chapter_readable, EquivalenceVerdict,
-    GeneralSession,
+    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
+    compare_independent_authors, compile_chapters, compile_document, render_chapter_readable,
+    EquivalenceVerdict, GeneralSession,
 };
 
 // ============================================================================
@@ -1199,4 +1199,225 @@ fn regression_readable_destructuring_finite_log_and_surface_printer() {
     assert!(readable.contains("∧"));
     assert!(readable.contains("→"));
     assert!(!readable.contains("(出 律"), "readable print must NOT be raw S-expression .wenz");
+}
+
+// ============================================================================
+// Trial Stone 5: Transitive Posited Axiom Audit & Sem-Backed Eq Combinators
+// ============================================================================
+
+#[test]
+fn regression_transitive_posited_axiom_refused_by_rule_and_prop_equiv() {
+    // 1. Same-chapter transitive `Posited` via intermediate lemma refused by `推曰` (Case 1).
+    let same_ch_rule = r#"
+篇 POS-SC-RULE 「同篇传递公设拒推」 「SameChTransPositedRule」。
+定义 甲|lhs (n : 数) : 数 := 数加 n 0。
+定义 乙|rhs (n : 数) : 数 := n。
+立据 假公设|fake_ax 壁 (验) : ∀ (n : 数), (@ 同 1) 数 (甲 n) (乙 n)。
+律曰 中介律|mid_lem 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 假公设 n。
+律曰 顶层律|top_lem 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 中介律 n。
+推曰 偷推 依 顶层律。
+"#;
+    let err = compile_document(same_ch_rule).unwrap_err();
+    assert_eq!(err.code, "E-GEN-RULE-UNPROVED", "unexpected err: {err}");
+    assert!(err.msg.contains("假公设"), "error must name root posited axiom: {err}");
+
+    // 2. Same-chapter transitive `Posited` refused by `推曰` body smuggling an intermediate lemma.
+    let same_ch_body_smuggle = r#"
+篇 POS-SC-BODY 「同篇推体夹带传递公设」 「SameChBodySmugglePosited」。
+立据 私设|secret_ax 壁 (验) : 理境。
+律曰 包裹|wrap_ax 壁 (验) : 私设 证 := 私设。
+推曰 坏体推 依 加换 (a, b) := 合立 ((@ 同 1) 数 (数加 〔a〕 〔b〕) (数加 〔b〕 〔a〕)) 私设 (加换 〔a〕 〔b〕) 包裹。
+"#;
+    let err_body = compile_document(same_ch_body_smuggle).unwrap_err();
+    assert_eq!(err_body.code, "E-GEN-RULE-UNPROVED", "unexpected err: {err_body}");
+    assert!(err_body.msg.contains("私设"), "error must name root posited axiom: {err_body}");
+
+    // 3. Same-chapter direct & transitive `Posited` refused by `PropositionallyEquivalent`!
+    let same_ch_cmp = r#"
+篇 POS-SC-CMP 「同篇传递公设拒判等」 「SameChTransPositedCmp」。
+定义 甲|lhs (n : 数) : 数 := 数加 n 0。
+定义 乙|rhs (n : 数) : 数 := n。
+立据 假公设|fake_ax 壁 (验) : ∀ (n : 数), (@ 同 1) 数 (甲 n) (乙 n)。
+律曰 中介律|mid_lem 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 假公设 n。
+律曰 顶层律|top_lem 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 中介律 n。
+"#;
+    let mut sess_sc = GeneralSession::with_bootstrap().unwrap();
+    sess_sc.compile(same_ch_cmp).expect("chapter itself is valid under 验 wall");
+
+    let err_direct_cmp =
+        compare_definitions_with_proof(&sess_sc, "甲", "乙", Some("假公设"), &[]).unwrap_err();
+    assert_eq!(err_direct_cmp.code, "E-GEN-CMP");
+    assert!(err_direct_cmp.msg.contains("公设"), "unexpected err: {err_direct_cmp}");
+
+    let err_trans_cmp =
+        compare_definitions_with_proof(&sess_sc, "甲", "乙", Some("顶层律"), &[]).unwrap_err();
+    assert_eq!(err_trans_cmp.code, "E-GEN-CMP");
+    assert!(err_trans_cmp.msg.contains("假公设"), "error must name root posited axiom: {err_trans_cmp}");
+
+    // 4. Cross-chapter transitive `Posited`: Ch.1 `立据` -> Ch.2 `中介律` -> Ch.3 `顶层律`.
+    //    Refused by BOTH `推曰` (Case 2: committed store!) AND `PropositionallyEquivalent`!
+    let ch1 = r#"
+篇 POS-CC-1 「跨篇公设源」 「CrossChPosited1」。
+定义 甲|lhs (n : 数) : 数 := 数加 n 0。
+定义 乙|rhs (n : 数) : 数 := n。
+立据 跨公设|cross_ax 壁 (验) : ∀ (n : 数), (@ 同 1) 数 (甲 n) (乙 n)。
+"#;
+    let ch2 = r#"
+续篇 POS-CC-2 「跨篇中介律」 「CrossChPosited2」。
+律曰 跨中介|cross_mid 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 跨公设 n。
+"#;
+    let ch3 = r#"
+续篇 POS-CC-3 「跨篇顶层律」 「CrossChPosited3」。
+定义 跨标|cross_tag : 数 := 3。
+律曰 跨顶层|cross_top 壁 (验) (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 跨中介 n。
+"#;
+    let mut sess_cc = GeneralSession::with_bootstrap().unwrap();
+    sess_cc.compile(ch1).unwrap();
+    sess_cc.compile(ch2).unwrap();
+    sess_cc.compile(ch3).unwrap();
+
+    // Cross-chapter `PropositionallyEquivalent` must refuse `跨顶层` and cite `跨公设`!
+    let err_cc_cmp =
+        compare_definitions_with_proof(&sess_cc, "甲", "乙", Some("跨顶层"), &[]).unwrap_err();
+    assert_eq!(err_cc_cmp.code, "E-GEN-CMP");
+    assert!(err_cc_cmp.msg.contains("跨公设"), "unexpected err: {err_cc_cmp}");
+
+    // Cross-chapter `推曰` (Case 2: referencing committed store theorem `跨顶层`) must refuse!
+    let ch4_rule = r#"
+续篇 POS-CC-4 「跨篇拒推」 「CrossChPositedRule」。
+推曰 跨偷推 依 跨顶层。
+"#;
+    let err_cc_rule = sess_cc.compile(ch4_rule).unwrap_err();
+    assert_eq!(err_cc_rule.code, "E-GEN-RULE-UNPROVED");
+    assert!(err_cc_rule.msg.contains("跨公设"), "unexpected err: {err_cc_rule}");
+
+    // Honest control: a genuine axiom-free proof theorem `加零右` STILL passes both!
+    let ch4_honest = r#"
+续篇 POS-CC-OK 「真证可推可判」 「HonestProofAccepted」。
+律曰 真顶层|honest_top (n : 数) : (@ 同 1) 数 (甲 n) (乙 n) 证 := 加零右 n。
+推曰 真推 依 真顶层。
+"#;
+    sess_cc.compile(ch4_honest).expect("axiom-free proof theorem must pass 推曰");
+    let ok_cmp = compare_definitions_with_proof(&sess_cc, "甲", "乙", Some("真顶层"), &[]).unwrap();
+    assert_eq!(
+        ok_cmp.verdict,
+        EquivalenceVerdict::PropositionallyEquivalent {
+            proof_theorem: String::from("真顶层"),
+        }
+    );
+}
+
+#[test]
+fn regression_sem_equality_combinators_group_cancellation_and_poly_subst() {
+    // Rewrites Trial Stone 2b (non-abelian group right-cancellation + residual readout)
+    // AND universe-polymorphic `同延` / `同反` / `同对` / `同传` / `同映` cleanly using
+    // `Sem`-backed equality helpers (ZERO manual `(@ 同映 1 1) S S ...` boilerplate!),
+    // while keeping explicit `(@ 同映 1 1) ...` working side-by-side.
+    let doc = r#"
+篇 EQ-SUGAR-GRP 「省型等式算子与群右消」 「SemEqCombinatorsAndGroup」。
+
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+
+// 1. Abstract non-abelian group right-cancellation using `同映`, `同对`, `同传`, `同反`
+律曰 群右消差|group_add_sub_add_right
+  (S : Type 0) (add : S → S → S) (neg : S → S) (zero : S)
+  (hAssoc : ∀ (a : S) (b : S) (c : S), add (add a b) c = add a (add b c))
+  (hAddNeg : ∀ (a : S), add a (neg a) = zero)
+  (hZeroAdd : ∀ (a : S), add zero a = a)
+  (hNegAdd : ∀ (a : S) (b : S), neg (add a b) = add (neg b) (neg a))
+  (a : S) (b : S) (c : S) :
+  add (add a c) (neg (add b c)) = add a (neg b)
+  证以步：
+    起 add (add a c) (neg (add b c))
+    = add (add a c) (add (neg c) (neg b))
+      由 同映(add (add a c), hNegAdd b c)
+    = add a (add c (add (neg c) (neg b)))
+      由 hAssoc a c (add (neg c) (neg b))
+    = add a (add (add c (neg c)) (neg b))
+      由 同映(add a, 同对(hAssoc c (neg c) (neg b)))
+    = add a (add zero (neg b))
+      由 同映(add a, 同映(λ (z : S) => add z (neg b), hAddNeg c))
+    = add a (neg b)
+      由 同映(add a, hZeroAdd (neg b))
+  止。
+
+// 2. Direct proof using `同传` and `同反` and `同对` (plus explicit `(@ 同映 1 1)` coexistence!)
+律曰 群左恒自返|group_conj_chain
+  (S : Type 0) (add : S → S → S) (neg : S → S) (zero : S)
+  (hAssoc : ∀ (a : S) (b : S) (c : S), add (add a b) c = add a (add b c))
+  (hAddNeg : ∀ (a : S), add a (neg a) = zero)
+  (hZeroAdd : ∀ (a : S), add zero a = a)
+  (hNegAdd : ∀ (a : S) (b : S), neg (add a b) = add (neg b) (neg a))
+  (x : S) (y : S) (z : S) (hxy : x = y) (hyz : y = z) :
+  add (add z x) (neg (add x x)) = add z (neg x)
+  证 :=
+    同传(
+      (@ 同映 1 1) S S (λ (w : S) => add (add w x) (neg (add x x))) z z (同反(z)),
+      同传(
+        同映(λ (w : S) => add (add z w) (neg (add x x)), 同传(hxy, hyz)),
+        同传(
+          同对(同映(λ (w : S) => add (add z w) (neg (add x x)), 同传(hxy, hyz))),
+          群右消差 S add neg zero hAssoc hAddNeg hZeroAdd hNegAdd z x x
+        )
+      )
+    )。
+
+// 3. Universe-polymorphic `同延(P, h, pa)` across arbitrary `Q : Type v`!
+律曰 多态同延核|poly_subst_check 设阶 v
+  (Q : Type v) (P : Q → 理境) (a : Q) (b : Q) (h : a = b) (pa : P a) : P b
+  证 := 同延(P, h, pa)。
+
+// 4. Residual readout theorem rewritten cleanly with `同映` + derived rule `推`
+推曰 消右残差 依 群右消差。
+
+律曰 残差保差|residual_preserves_difference
+  (S : Type 0) (O : Type 0)
+  (add : S → S → S) (neg : S → S) (zero : S)
+  (hAssoc : ∀ (a : S) (b : S) (c : S), add (add a b) c = add a (add b c))
+  (hAddNeg : ∀ (a : S), add a (neg a) = zero)
+  (hZeroAdd : ∀ (a : S), add zero a = a)
+  (hNegAdd : ∀ (a : S) (b : S), neg (add a b) = add (neg b) (neg a))
+  (C : S → O) (R : S → S) (F : O → S)
+  (hRes : ∀ (x : S), R x = add x (F (C x)))
+  (x : S) (y : S) (hxy : C x = C y) :
+  add (R x) (neg (R y)) = add x (neg y)
+  证以步：
+    起 add (R x) (neg (R y))
+    = add (add x (F (C x))) (neg (R y))
+      由 同映(λ (z : S) => add z (neg (R y)), hRes x)
+    = add (add x (F (C x))) (neg (add y (F (C y))))
+      由 同映(λ (z : S) => add (add x (F (C x))) (neg z), hRes y)
+    = add (add x (F (C y))) (neg (add y (F (C y))))
+      由 同映(λ (o : O) => add (add x (F o)) (neg (add y (F (C y)))), hxy)
+    = add x (neg y)
+      由 推 消右残差(S, add, neg, zero, hAssoc, hAddNeg, hZeroAdd, hNegAdd, x, y, F (C y))
+  止。
+"#;
+    let bundle = compile_document(doc)
+        .expect("Sem-backed equality combinators must compile and pass WenLiLaw + dual-edition");
+    assert_eq!(bundle.chapters.len(), 1);
+    let ch = &bundle.chapters[0];
+    assert!(ch.dual_edition_verified, "dual ZH/EN reload must be bit-identical");
+    assert!(ch.canonical_en_wenz.contains("eq_congr_arg"));
+    assert!(ch.canonical_en_wenz.contains("eq_symm"));
+    assert!(ch.canonical_en_wenz.contains("eq_trans"));
+    assert!(ch.canonical_en_wenz.contains("eq_subst"));
+    assert!(ch.canonical_en_wenz.contains("Eq.refl"));
+
+    // Negative checks: non-equality proof passed to `同对`, dependent fn passed to `同映`.
+    let bad_symm = r#"
+篇 EQ-SUGAR-BAD1 「同对非等式必拒」 「EqSymmBadArg」。
+律曰 假对|bad_symm : 数 证 := 同对(0)。
+"#;
+    assert_eq!(compile_document(bad_symm).unwrap_err().code, "E-GEN-EQSUGAR");
+
+    let bad_dep_congr = r#"
+篇 EQ-SUGAR-BAD2 「同映拒依赖函数」 「EqCongrDepRejected」。
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+定读 = 不结合。
+律曰 假映|bad_congr (A : Type 0) (B : A → Type 0) (f : ∀ (x : A), B x) (a : A) (b : A) (h : a = b) : 理境
+  证 := 同映(f, h)。
+"#;
+    assert_eq!(compile_document(bad_dep_congr).unwrap_err().code, "E-GEN-EQSUGAR");
 }
