@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 175,
+  "total_leaf_modules": 177,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -64,9 +64,11 @@
     "Dao.Analysis.Decision.FutureEvidence",
     "Dao.Analysis.Decision.GameEquilibrium",
     "Dao.Analysis.Decision.InformationGap",
+    "Dao.Analysis.Decision.PrivateRisk",
     "Dao.Analysis.Decision.ProbeControl",
     "Dao.Analysis.Decision.ReadBudget",
     "Dao.Analysis.Decision.SequentialDetection",
+    "Dao.Analysis.Decision.TimelyReply",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
     "Dao.Analysis.Dynamics.EntropyBalance",
@@ -1570,7 +1572,9 @@
       "summary": "Observation-indexed action payoff scoring, optimal choice, and regret bounds. The action may choose the next experiment. Lost evidence splits into sampling regret and loss at handoff relative to a specified full record.",
       "modules": [
         "Dao.Analysis.Decision.ActionValue",
-        "Dao.Analysis.Decision.FutureEvidence"
+        "Dao.Analysis.Decision.FutureEvidence",
+        "Dao.Analysis.Decision.PrivateRisk",
+        "Dao.Analysis.Decision.TimelyReply"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ActionValue.scoreLeValue",
@@ -1579,7 +1583,12 @@
         "Dao.Analysis.Decision.FutureEvidence.fullContextIff",
         "Dao.Analysis.Decision.FutureEvidence.lossSplit",
         "Dao.Analysis.Decision.FutureEvidence.recipientExactIff",
-        "Dao.Analysis.Decision.FutureEvidence.sameDelivery"
+        "Dao.Analysis.Decision.FutureEvidence.sameDelivery",
+        "Dao.Analysis.Decision.PrivateRisk.costLeOfRegret",
+        "Dao.Analysis.Decision.PrivateRisk.feeBound",
+        "Dao.Analysis.Decision.TimelyReply.early",
+        "Dao.Analysis.Decision.TimelyReply.late",
+        "Dao.Analysis.Decision.TimelyReply.matters"
       ],
       "pillar": "P2",
       "wall": "none",
