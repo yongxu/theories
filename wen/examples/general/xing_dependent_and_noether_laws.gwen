@@ -1,0 +1,493 @@
+篇 DAO-XING-DEPENDENT-AND-NOETHER-LAWS 「阶式代数·交换子闭于李括与离散诺特定理」 「DaoXingDependentAndNoetherLaws」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，双语同核（dual_edition=true）。
+// 伴随 Wave 3 Lean 模块：
+//   - formal/Dao/Core/WenSemantics/XingDependentMeta.lean（Rank-0，阶式代数与依赖 PTS 主体归约）
+//   - formal/Dao/Analysis/Dynamics/LieAlgebraDynamics.lean（Rank-1，交换子李子代数与连续流）
+//   - formal/Dao/Analysis/Dynamics/NoetherConservation.lean（Rank-1，光滑诺特定理与破缺反例）
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 = 不结合。
+
+// 通用辅助：加法阿贝尔群结构公理（零公设参数化）
+定义 加群公理|AbGroupAxioms 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V) : 理境 :=
+  (∀ (a : V) (b : V) (c : V), add (add a b) c = add a (add b c)) ∧
+  ((∀ (a : V) (b : V), add a b = add b a) ∧
+   ((∀ (a : V), add zero a = a) ∧
+    (∀ (a : V), add (neg a) a = zero)))。
+
+// 辅助引理：左单位 + 交换 ⇒ 右单位
+律曰 加零右群|ab_add_zero_right 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero) (a : V) :
+  add a zero = a
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    同传(hComm a zero, hZeroL a)。
+
+// 辅助引理：左逆 + 交换 ⇒ 右逆
+律曰 加负右群|ab_add_neg_right 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero) (a : V) :
+  add a (neg a) = zero
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    同传(hComm a (neg a), hNegL a)。
+
+// 辅助引理：加群左消去律
+律曰 加左消群|ab_add_left_cancel 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero)
+  (c : V) (a : V) (b : V) (h : add c a = add c b) :
+  a = b
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    同传(
+      同对(hZeroL a),
+      同传(
+        同对(同映(λ (x : V) => add x a, hNegL c)),
+        同传(
+          hAssoc (neg c) c a,
+          同传(
+            同映(add (neg c), h),
+            同传(
+              同对(hAssoc (neg c) c b),
+              同传(
+                同映(λ (x : V) => add x b, hNegL c),
+                hZeroL b))))))。
+
+// 辅助引理：零元的负元仍是零元
+律曰 负零得零|ab_neg_zero 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero) :
+  neg zero = zero
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    同传(
+      同对(同传(hComm (neg zero) zero, hZeroL (neg zero))),
+      hNegL zero)。
+
+// ============================================================
+// 第一部分：XingLevel 宇宙阶代数（限阶律与阶代换保值律）
+// ============================================================
+
+// 自然数取大与限阶（与 daoli-wen-li::xing::Level 语义一致）
+定义 数大核|nat_max_aux (a : 数) : 数 → 数 :=
+  析 a 归 (λ (_ : 数) => 数 → 数) {
+    | 数零 () => λ (b : 数) => b
+    | 数继 (k ih) => λ (b : 数) =>
+      析 b 归 (λ (_ : 数) => 数) {
+        | 数零 () => 数继 k
+        | 数继 (j _ih2) => 数继 (ih j)
+      }
+  }。
+
+定义 数大|nat_max (a : 数) (b : 数) : 数 := 数大核 a b。
+
+定义 数限阶|nat_imax (a : 数) (b : 数) : 数 :=
+  析 b 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (j _ih) => 数大 a (数继 j)
+  }。
+
+// 显式归纳宇宙阶语法（对应 XingDependentMeta.XingLevel）
+立型 阶式|XingLevel 归 阶式归|XingLevel.rec : Type 0
+  | 构 阶零|XingLevel.zero : 阶式
+  | 构 阶参|XingLevel.param (idx : 数) : 阶式
+  | 构 阶升|XingLevel.succ (a : 阶式) : 阶式
+  | 构 阶大|XingLevel.max (a : 阶式) (b : 阶式) : 阶式
+  | 构 阶限|XingLevel.imax (a : 阶式) (b : 阶式) : 阶式。
+
+// 宇宙阶求值（给定参数赋值 v : 数 → 数）
+定义 阶值核|eval_level_aux (l : 阶式) : (数 → 数) → 数 :=
+  析 l 归 (λ (_ : 阶式) => (数 → 数) → 数) {
+    | 阶零 () => λ (_v : 数 → 数) => 0
+    | 阶参 (idx) => λ (v : 数 → 数) => v idx
+    | 阶升 (_a ih) => λ (v : 数 → 数) => 数继 (ih v)
+    | 阶大 (_a _b iha ihb) => λ (v : 数 → 数) => 数大 (iha v) (ihb v)
+    | 阶限 (_a _b iha ihb) => λ (v : 数 → 数) => 数限阶 (iha v) (ihb v)
+  }。
+
+定义 阶值|eval_level (v : 数 → 数) (l : 阶式) : 数 := 阶值核 l v。
+
+// 宇宙阶平行代换（对应 XingDependentMeta.instLevel）
+定义 阶代换核|inst_level_aux (l : 阶式) : (数 → 阶式) → 阶式 :=
+  析 l 归 (λ (_ : 阶式) => (数 → 阶式) → 阶式) {
+    | 阶零 () => λ (_s : 数 → 阶式) => 阶零
+    | 阶参 (idx) => λ (s : 数 → 阶式) => s idx
+    | 阶升 (_a ih) => λ (s : 数 → 阶式) => 阶升 (ih s)
+    | 阶大 (_a _b iha ihb) => λ (s : 数 → 阶式) => 阶大 (iha s) (ihb s)
+    | 阶限 (_a _b iha ihb) => λ (s : 数 → 阶式) => 阶限 (iha s) (ihb s)
+  }。
+
+定义 阶代换|inst_level (s : 数 → 阶式) (l : 阶式) : 阶式 := 阶代换核 l s。
+
+// 1a. 限阶零右律：∀ v a, evalLevel v (imax a zero) = 0（非谓词理境坍缩）
+律曰 限阶零右律|imax_zero_right (v : 数 → 数) (a : 阶式) :
+  阶值 v (阶限 a 阶零) = 0
+  证 := 同反(0)。
+
+// 1b. 限阶升右律：∀ v a b, evalLevel v (imax a (succ b)) = evalLevel v (max a (succ b))
+律曰 限阶升右律|imax_succ_right (v : 数 → 数) (a : 阶式) (b : 阶式) :
+  阶值 v (阶限 a (阶升 b)) = 阶值 v (阶大 a (阶升 b))
+  证 := 同反(数大 (阶值 v a) (数继 (阶值 v b)))。
+
+// 1c. 阶代换保值律：∀ v s l, evalLevel v (instLevel s l) = evalLevel (evalLevel v ∘ s) l（真结构归纳）
+律曰 阶代换保值律|inst_level_eval (v : 数 → 数) (s : 数 → 阶式) (l : 阶式) :
+  阶值 v (阶代换 s l) = 阶值 (λ (i : 数) => 阶值 v (s i)) l
+  证 :=
+    析 l 归 (λ (t : 阶式) =>
+      阶值 v (阶代换 s t) = 阶值 (λ (i : 数) => 阶值 v (s i)) t) {
+      | 阶零 () => 同反(0)
+      | 阶参 (idx) => 同反(阶值 v (s idx))
+      | 阶升 (_a ih) => 同映(数继, ih)
+      | 阶大 (a b iha ihb) =>
+        (@ 同双映 1 1 1) 数 数 数 数大
+          (阶值 v (阶代换 s a)) (阶值 (λ (i : 数) => 阶值 v (s i)) a)
+          (阶值 v (阶代换 s b)) (阶值 (λ (i : 数) => 阶值 v (s i)) b)
+          iha ihb
+      | 阶限 (a b iha ihb) =>
+        (@ 同双映 1 1 1) 数 数 数 数限阶
+          (阶值 v (阶代换 s a)) (阶值 (λ (i : 数) => 阶值 v (s i)) a)
+          (阶值 v (阶代换 s b)) (阶值 (λ (i : 数) => 阶值 v (s i)) b)
+          iha ihb
+    }。
+
+// 1d. 阶代换恒等律：∀ l, instLevel param l = l（真结构归纳）
+律曰 阶代换恒等律|inst_level_id (l : 阶式) :
+  阶代换 阶参 l = l
+  证 :=
+    析 l 归 (λ (t : 阶式) => 阶代换 阶参 t = t) {
+      | 阶零 () => 同反(阶零)
+      | 阶参 (idx) => 同反(阶参 idx)
+      | 阶升 (_a ih) => 同映(阶升, ih)
+      | 阶大 (a b iha ihb) =>
+        (@ 同双映 1 1 1) 阶式 阶式 阶式 阶大
+          (阶代换 阶参 a) a (阶代换 阶参 b) b iha ihb
+      | 阶限 (a b iha ihb) =>
+        (@ 同双映 1 1 1) 阶式 阶式 阶式 阶限
+          (阶代换 阶参 a) a (阶代换 阶参 b) b iha ihb
+    }。
+
+// ============================================================
+// 第二部分：抽象李代数交换子封闭律（仅用最小李代数公理）
+// ============================================================
+
+// 李代数公理：加法阿贝尔群 + 李括反对称 + 右分配律 + 循环雅可比恒等式
+定义 李代数公理|LieAlgebraAxioms 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L) : 理境 :=
+  ((@ 加群公理 u) L add neg zero) ∧
+  ((∀ (x : L) (y : L), br x y = neg (br y x)) ∧
+   ((∀ (x : L) (y : L) (z : L), br x (add y z) = add (br x y) (br x z)) ∧
+    (∀ (x : L) (y : L) (z : L),
+      add (br x (br y z)) (add (br y (br z x)) (br z (br x y))) = zero)))。
+
+// 某元素与集合 S 的所有生成元对易（br x s = zero）
+定义 属交换子|InCommutant 设阶 u
+  (L : Type u) (zero : L) (br : L → L → L) (S : L → 理境) (x : L) : 理境 :=
+  ∀ (s : L), S s → br x s = zero。
+
+// 引理：由右分配律推出右零律 br x zero = zero
+律曰 李括右零|lie_br_zero_right 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L)
+  (hLie : (@ 李代数公理 u) L add neg zero br)
+  (x : L) :
+  br x zero = zero
+  证 :=
+    拆 hLie 得 (hG, hSkew, hDistR, hJacobi);
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    (@ 加左消群 u) L add neg zero hG
+      (br x zero) (br x zero) zero
+      (同传(
+        同对(hDistR x zero zero),
+        同传(
+          同映(br x, hZeroL zero),
+          同对(同传(hComm (br x zero) zero, hZeroL (br x zero))))))。
+
+// 引理：由右零律与反对称推出左零律 br zero x = zero
+律曰 李括左零|lie_br_zero_left 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L)
+  (hLie : (@ 李代数公理 u) L add neg zero br)
+  (x : L) :
+  br zero x = zero
+  证 :=
+    拆 hLie 得 (hG, hSkew, hDistR, hJacobi);
+    同传(
+      hSkew zero x,
+      同传(
+        同映(neg, (@ 李括右零 u) L add neg zero br hLie x),
+        (@ 负零得零 u) L add neg zero hG))。
+
+// 引理：由右分配律与右零律推出右负律 br x (neg y) = neg (br x y)
+律曰 李括右负|lie_br_neg_right 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L)
+  (hLie : (@ 李代数公理 u) L add neg zero br)
+  (x : L) (y : L) :
+  br x (neg y) = neg (br x y)
+  证 :=
+    拆 hLie 得 (hG, hSkew, hDistR, hJacobi);
+    (@ 加左消群 u) L add neg zero hG (br x y) (br x (neg y)) (neg (br x y))
+      (同传(
+        同对(hDistR x y (neg y)),
+        同传(
+          同映(br x, (@ 加负右群 u) L add neg zero hG y),
+          同传(
+            (@ 李括右零 u) L add neg zero br hLie x,
+            同对((@ 加负右群 u) L add neg zero hG (br x y))))))。
+
+// 2a. 零元属于交换子
+律曰 交换子含零|commutant_zero 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L)
+  (hLie : (@ 李代数公理 u) L add neg zero br)
+  (S : L → 理境) :
+  (@ 属交换子 u) L zero br S zero
+  证 :=
+    λ (s : L) (_hs : S s) =>
+      (@ 李括左零 u) L add neg zero br hLie s。
+
+// 2b. 交换子闭于李括（循环雅可比 + 反对称 + 右分配律）
+律曰 交换子闭于李括|commutant_closed_under_bracket 设阶 u
+  (L : Type u) (add : L → L → L) (neg : L → L) (zero : L)
+  (br : L → L → L)
+  (hLie : (@ 李代数公理 u) L add neg zero br)
+  (S : L → 理境) (x : L) (y : L)
+  (hx : (@ 属交换子 u) L zero br S x)
+  (hy : (@ 属交换子 u) L zero br S y) :
+  (@ 属交换子 u) L zero br S (br x y)
+  证 :=
+    λ (s : L) (hs : S s) =>
+      拆 hLie 得 (hG, hSkew, hDistR, hJacobi);
+      拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+      置 t1 : br x (br y s) = zero 为
+        同传(同映(br x, hy s hs),
+             (@ 李括右零 u) L add neg zero br hLie x);
+      置 hsx : br s x = zero 为
+        同传(hSkew s x,
+             同传(同映(neg, hx s hs),
+                  (@ 负零得零 u) L add neg zero hG));
+      置 t2 : br y (br s x) = zero 为
+        同传(同映(br y, hsx),
+             (@ 李括右零 u) L add neg zero br hLie y);
+      置 hCollapse : add (br x (br y s)) (add (br y (br s x)) (br s (br x y))) = br s (br x y) 为
+        同传(
+          (@ 同双映 (升 u) (升 u) (升 u)) L L L add
+            (br x (br y s)) zero
+            (add (br y (br s x)) (br s (br x y))) (add zero (br s (br x y)))
+            t1
+            (同映(λ (w : L) => add w (br s (br x y)), t2)),
+          同传(
+            hZeroL (add zero (br s (br x y))),
+            hZeroL (br s (br x y))));
+      置 hsxy : br s (br x y) = zero 为
+        同传(同对(hCollapse), hJacobi x y s);
+      同传(
+        hSkew (br x y) s,
+        同传(
+          同映(neg, hsxy),
+          (@ 负零得零 u) L add neg zero hG))。
+
+// ============================================================
+// 第三部分：离散诺特定理（精确对称、准对称与破缺反例）
+// ============================================================
+
+// 离散一步对称变分守恒：
+//   d1 n 代表 D₁ L(q_n, q_{n+1}) · ξ(q_n)
+//   d2 n 代表 D₂ L(q_n, q_{n+1}) · ξ(q_{n+1})（即离散诺特荷 J_n = d2 n）
+//   离散欧拉-拉格朗日平衡：∀ n, d2 n + d1 (n+1) = 0
+//   一步作用量对称不变：∀ n, d1 n + d2 n = 0
+定义 离散欧拉|DiscreteEL 设阶 u
+  (V : Type u) (add : V → V → V) (zero : V)
+  (d1 : 数 → V) (d2 : 数 → V) : 理境 :=
+  ∀ (n : 数), add (d2 n) (d1 (数继 n)) = zero。
+
+定义 一步对称|StepSymmetry 设阶 u
+  (V : Type u) (add : V → V → V) (zero : V)
+  (d1 : 数 → V) (d2 : 数 → V) : 理境 :=
+  ∀ (n : 数), add (d1 n) (d2 n) = zero。
+
+// 3a. 离散诺特单步守恒：d2 (n+1) = d2 n
+律曰 诺特单步离散|noether_discrete_step 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero)
+  (d1 : 数 → V) (d2 : 数 → V)
+  (hEL : (@ 离散欧拉 u) V add zero d1 d2)
+  (hSym : (@ 一步对称 u) V add zero d1 d2)
+  (n : 数) :
+  d2 (数继 n) = d2 n
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    (@ 加左消群 u) V add neg zero hG
+      (d1 (数继 n)) (d2 (数继 n)) (d2 n)
+      (同传(
+        hSym (数继 n),
+        同对(同传(hComm (d1 (数继 n)) (d2 n), hEL n))))。
+
+// 3b. 离散诺特定理（全称归纳形）：∀ n, d2 n = d2 0
+律曰 诺特定理离散形|noether_discrete_theorem 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero)
+  (d1 : 数 → V) (d2 : 数 → V)
+  (hEL : (@ 离散欧拉 u) V add zero d1 d2)
+  (hSym : (@ 一步对称 u) V add zero d1 d2)
+  (n : 数) :
+  d2 n = d2 0
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => d2 k = d2 0)
+      (同反(d2 0))
+      (λ (k : 数) (ih : d2 k = d2 0) =>
+        同传(
+          (@ 诺特单步离散 u) V add neg zero hG d1 d2 hEL hSym k,
+          ih))
+      n。
+
+// 3c. 离散诺特准对称单步引理：若 d1 n + d2 n = F(n+1) - F(n)，则 J_F(n+1) = J_F(n)
+律曰 诺特准对称单步|noether_discrete_quasi_step 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero)
+  (d1 : 数 → V) (d2 : 数 → V) (F : 数 → V)
+  (hEL : (@ 离散欧拉 u) V add zero d1 d2)
+  (hQuasi : ∀ (n : 数), add (d1 n) (d2 n) = add (F (数继 n)) (neg (F n)))
+  (k : 数) :
+  add (d2 (数继 k)) (neg (F (数继 (数继 k)))) = add (d2 k) (neg (F (数继 k)))
+  证 :=
+    拆 hG 得 (hAssoc, hComm, hZeroL, hNegL);
+    置 hLhs : add (d1 (数继 k)) (add (d2 (数继 k)) (neg (F (数继 (数继 k))))) = neg (F (数继 k)) 为
+      同传(
+        同对(hAssoc (d1 (数继 k)) (d2 (数继 k)) (neg (F (数继 (数继 k))))),
+        同传(
+          同映(λ (w : V) => add w (neg (F (数继 (数继 k)))), hQuasi (数继 k)),
+          同传(
+            同映(λ (w : V) => add w (neg (F (数继 (数继 k)))),
+              hComm (F (数继 (数继 k))) (neg (F (数继 k)))),
+            同传(
+              hAssoc (neg (F (数继 k))) (F (数继 (数继 k))) (neg (F (数继 (数继 k)))),
+              同传(
+                同映(add (neg (F (数继 k))),
+                  (@ 加负右群 u) V add neg zero hG (F (数继 (数继 k)))),
+                (@ 加零右群 u) V add neg zero hG (neg (F (数继 k))))))));
+    置 hRhs : add (d1 (数继 k)) (add (d2 k) (neg (F (数继 k)))) = neg (F (数继 k)) 为
+      同传(
+        同对(hAssoc (d1 (数继 k)) (d2 k) (neg (F (数继 k)))),
+        同传(
+          同映(λ (w : V) => add w (neg (F (数继 k))),
+            同传(hComm (d1 (数继 k)) (d2 k), hEL k)),
+          hZeroL (neg (F (数继 k)))));
+    (@ 加左消群 u) V add neg zero hG
+      (d1 (数继 k))
+      (add (d2 (数继 k)) (neg (F (数继 (数继 k)))))
+      (add (d2 k) (neg (F (数继 k))))
+      (同传(hLhs, 同对(hRhs)))。
+
+// 3d. 离散诺特准对称定理（全称归纳形）：∀ n, d2 n - F(n+1) = d2 0 - F(1)
+律曰 诺特准对称离散形|noether_discrete_quasi_symmetry 设阶 u
+  (V : Type u) (add : V → V → V) (neg : V → V) (zero : V)
+  (hG : (@ 加群公理 u) V add neg zero)
+  (d1 : 数 → V) (d2 : 数 → V) (F : 数 → V)
+  (hEL : (@ 离散欧拉 u) V add zero d1 d2)
+  (hQuasi : ∀ (n : 数), add (d1 n) (d2 n) = add (F (数继 n)) (neg (F n)))
+  (n : 数) :
+  add (d2 n) (neg (F (数继 n))) = add (d2 0) (neg (F 1))
+  证 :=
+    (@ 数归 0)
+      (λ (k : 数) => add (d2 k) (neg (F (数继 k))) = add (d2 0) (neg (F 1)))
+      (同反(add (d2 0) (neg (F 1))))
+      (λ (k : 数) (ih : add (d2 k) (neg (F (数继 k))) = add (d2 0) (neg (F 1))) =>
+        同传(
+          (@ 诺特准对称单步 u) V add neg zero hG d1 d2 F hEL hQuasi k,
+          ih))
+      n。
+
+// 3e. 离散破缺反例见证：在异或群 (然否, 然异, id, 假然) 上满足离散欧拉平衡，
+//     但一步对称破缺（d1 n + d2 n = 真然 ≠ 假然），导致诺特荷 d2 1 ≠ d2 0
+定义 奇偶然|parity_bool (n : 数) : 然否 :=
+  析 n 归 (λ (_ : 数) => 然否) {
+    | 数零 () => 假然
+    | 数继 (_k ih) => 然反 ih
+  }。
+
+律曰 然异结合|bool_xor_assoc (a : 然否) (b : 然否) (c : 然否) :
+  然异 (然异 a b) c = 然异 a (然异 b c)
+  证 :=
+    析 a 归 (λ (x : 然否) => 然异 (然异 x b) c = 然异 x (然异 b c)) {
+      | 真然 () =>
+        析 b 归 (λ (y : 然否) => 然异 (然反 y) c = 然反 (然异 y c)) {
+          | 真然 () =>
+            析 c 归 (λ (z : 然否) => z = 然反 (然反 z)) {
+              | 真然 () => 同反(真然)
+              | 假然 () => 同反(假然)
+            }
+          | 假然 () => 同反(然反 c)
+        }
+      | 假然 () => 同反(然异 b c)
+    }。
+
+律曰 然异交换|bool_xor_comm (a : 然否) (b : 然否) : 然异 a b = 然异 b a
+  证 :=
+    析 a 归 (λ (x : 然否) => 然异 x b = 然异 b x) {
+      | 真然 () =>
+        析 b 归 (λ (y : 然否) => 然反 y = 然异 y 真然) {
+          | 真然 () => 同反(假然)
+          | 假然 () => 同反(真然)
+        }
+      | 假然 () =>
+        析 b 归 (λ (y : 然否) => y = 然异 y 假然) {
+          | 真然 () => 同反(真然)
+          | 假然 () => 同反(假然)
+        }
+    }。
+
+律曰 然异左幺|bool_xor_false_left (a : 然否) : 然异 假然 a = a
+  证 := 同反(a)。
+
+律曰 然异自反|bool_xor_self (a : 然否) : 然异 a a = 假然
+  证 :=
+    析 a 归 (λ (x : 然否) => 然异 x x = 假然) {
+      | 真然 () => 同反(假然)
+      | 假然 () => 同反(假然)
+    }。
+
+律曰 异或加群|xor_ab_group : (@ 加群公理 0) 然否 然异 (λ (x : 然否) => x) 假然
+  证 :=
+    合立
+      (∀ (a : 然否) (b : 然否) (c : 然否), 然异 (然异 a b) c = 然异 a (然异 b c))
+      ((∀ (a : 然否) (b : 然否), 然异 a b = 然异 b a) ∧
+       ((∀ (a : 然否), 然异 假然 a = a) ∧
+        (∀ (a : 然否), 然异 a a = 假然)))
+      然异结合
+      (合立
+        (∀ (a : 然否) (b : 然否), 然异 a b = 然异 b a)
+        ((∀ (a : 然否), 然异 假然 a = a) ∧
+         (∀ (a : 然否), 然异 a a = 假然))
+        然异交换
+        (合立
+          (∀ (a : 然否), 然异 假然 a = a)
+          (∀ (a : 然否), 然异 a a = 假然)
+          然异左幺
+          然异自反))。
+
+律曰 破缺不守恒见证|discrete_broken_symmetry_witness :
+  ((@ 离散欧拉 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n))) ∧
+  ((¬ ((@ 一步对称 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n)))) ∧
+   (¬ (奇偶然 (数继 1) = 奇偶然 (数继 0))))
+  证 :=
+    合立
+      ((@ 离散欧拉 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n)))
+      ((¬ ((@ 一步对称 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n)))) ∧
+       (¬ (奇偶然 (数继 1) = 奇偶然 (数继 0))))
+      (λ (n : 数) => 然异自反 (奇偶然 (数继 n)))
+      (合立
+        (¬ ((@ 一步对称 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n))))
+        (¬ (奇偶然 (数继 1) = 奇偶然 (数继 0)))
+        (λ (hSym : (@ 一步对称 0) 然否 然异 假然 奇偶然 (λ (n : 数) => 奇偶然 (数继 n))) =>
+          真异假 (hSym 0))
+        (λ (hEq : 假然 = 真然) => 真异假 (同对(hEq))))。

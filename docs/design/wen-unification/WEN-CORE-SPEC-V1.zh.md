@@ -166,6 +166,10 @@
 |---|---|---|
 | 零公理 `WenLiLaw` 核验、`#![no_std]`、`#![forbid(unsafe_code)]` | ✅ 已实现 | `daoli-wen-ti`/`daoli-wen-li`/`daoli-wen-skin` |
 | 完整依赖类型、`Ind`/`Rec`、`SelfInd`、宇宙多态 | ✅ 已实现 | `general_compiler.rs` Trial Stone 1–2 |
+| **分层 Level-1 依赖型 `Xing` PTS 元理论（`XingDependentMeta.lean`, `c230cb506b`, Rank-0 `#[]`）** | ✅ 已在 Wave 3 分支完成（待 `integrator-3` 汇合） | 覆盖 `XingLevel`（`imaxZeroRight`/`imaxSuccRight`/`instLevelEval`）、`Pi`/`imax`/`Lam`/`App`/`Let`/`Conv`/`Fix`（`WallMask.yun` 门控）、`parStepDiamond`/`convChurchRosser`/`convPiInj`、`xingSubjectReduction`/`instUnivPreservesTyping`/`wallTaintMonotonic`/`fixInLiWallRefused`/`impredicativePropPiWitness`（49/49 `#[]`）；不含 `Ind`/`Rec` 与 `check.rs` 局部 `let` 透明转换 |
+| **分层 Level-1 归纳与依赖消去元理论（`XingInductiveMeta.lean`, `eb829900ed`, Rank-0 `#[]`）** | ✅ 已在 Wave 3 分支完成（待 `integrator-3` 汇合） | 自包含（不依赖 `XingDependentMeta`），覆盖 `StrictPos`/`IndDecl`/`equalShapeDistinctTagSeparated`、`betaZetaIotaDiamond`/`iotaSubjectReduction`/`betaZetaIotaSubjectReduction`/`indInstUnivPreserves` 及 `nonPositiveInductiveRefutesConsistency`/`propLargeElimBreaksProofIrrelevance`（`TOTAL_DECLS=1540 WITH_AXIOMS=0`） |
+| **纯「理」壁伴随语料 [`xing_dependent_and_noether_laws.gwen`](../../../wen/examples/general/xing_dependent_and_noether_laws.gwen)** | ✅ 已核验（Wave 3 新增） | `wall_bits=0`、`stratum=0`、`pure_li=true`、`dual_edition_verified=true`（`face=6e4f5cb1c5643315`、`root=724401675af60fd4`），形式化 `XingLevel` 限阶律与阶代换保值律、交换子闭于李括及离散诺特定理与破缺反例 |
+| `Xing` 两套元理论的合一及 Rust `daoli-wen-li` 实现精化证明 | ⏳ 未实现（开放） | `XingDependentMeta` 与 `XingInductiveMeta` 目前分别独立证毕，尚未合一或与 `check.rs`（含 NbE `Ctx::define`）建立端到端精化 |
 | `记法`（前/中/后缀）、`句曰`（mixfix）、`定读`（DAG + 环拒收 + A1） | ✅ 已实现 | G1–G6 回归测试 |
 | `问读`（Catalan 枚举 + 内核等价类划分） | ✅ 已实现 | G3 五读回归测试 |
 | `回填核对`（一般参数抽象 + 偷步拒收） | ✅ 已实现 | G5 回归测试 |
