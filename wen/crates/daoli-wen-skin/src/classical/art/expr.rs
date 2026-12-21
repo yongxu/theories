@@ -9,11 +9,18 @@ pub(super) enum Expr {
     Slot(usize),
     Identity,
     Then(Boxed, Boxed),
-    Call(usize, Vec<Expr>),
+    Call(Callee, Vec<Expr>),
     // The inner call leaves □ (None) open for its preceding result.
     // All other arguments are fixed in the caller's scope.
     Lift(usize, usize, Vec<Option<Expr>>, Boxed),
 }
+#[derive(Clone, Copy)]
+pub(super) enum Callee {
+    Definition(usize),
+    Sign(usize),
+    Lesson(usize),
+}
+
 type Boxed = alloc::boxed::Box<Expr>;
 
 pub(super) struct Definition {
@@ -34,6 +41,9 @@ pub(super) struct Form {
 pub(super) struct Scope {
     pub defs: Vec<Definition>,
     pub forms: Vec<Form>,
+    pub signs: Vec<super::reading::Sign>,
+    pub priority: super::priority::Priority,
+    pub lessons: Vec<super::reading::Lesson>,
     pub grammar: super::grammar::Grammar,
     pub reuse: super::reuse::Reuse,
 }
@@ -101,10 +111,19 @@ impl Expr {
                     out = next;
                 }
             }
-            Self::Call(i, args) => {
+            Self::Call(callee, args) => {
                 let parts = args.iter().map(|x| x.steps(scope)).collect::<Read<Vec<_>>>()?;
-                for &k in &scope.defs[*i].word {
-                    out.extend_from_slice(&parts[k]);
+                let path = match *callee {
+                    Callee::Definition(i) => &scope.defs[i].word,
+                    Callee::Lesson(i) => &scope.lessons[i].steps,
+                    Callee::Sign(i) => &scope.signs[i].steps,
+                };
+                for &k in path {
+                    if k == usize::MAX {
+                        out.push(k)
+                    } else {
+                        out.extend_from_slice(&parts[k]);
+                    }
                 }
             }
         }
@@ -121,8 +140,12 @@ impl Expr {
             Self::Slot(i) => format!("({prefix}{i} {base})"),
             Self::Identity => base.into(),
             Self::Then(a, b) => b.native(scope, ty, prefix, &a.native(scope, ty, prefix, base)),
-            Self::Call(i, args) => {
-                let mut term = format!("(术{} {ty}", scope.defs[*i].name);
+            Self::Call(callee, args) => {
+                let mut term = match *callee {
+                    Callee::Lesson(i) => format!("(读法{} {ty}", i + 1),
+                    Callee::Sign(i) => format!("(字联{} {ty}", i + 1),
+                    Callee::Definition(i) => format!("(术{} {ty}", scope.defs[i].name),
+                };
                 for arg in args {
                     term.push(' ');
                     term.push_str(&arg.as_map(scope, ty, prefix));
@@ -217,11 +240,22 @@ pub(super) fn split<'a>(s: &'a str, delimiter: &str) -> Read<Vec<&'a str>> {
 
 impl Scope {
     pub fn read(&self, text: &str, slots: &[&str]) -> Read<Expr> {
-        let s = text.replace('（', "(").replace('）', ")").replace('，', ",");
-        self.term(s.trim(), slots, 0, &mut 192)
+        self.read_with_cuts(text, slots, &mut String::new())
     }
 
-    fn term(&self, s: &str, slots: &[&str], depth: usize, budget: &mut usize) -> Read<Expr> {
+    pub(super) fn read_with_cuts(&self, text: &str, slots: &[&str], cuts: &mut String) -> Read<Expr> {
+        let s = text.replace('（', "(").replace('）', ")").replace('，', ",");
+        self.term(s.trim(), slots, 0, &mut 192, cuts)
+    }
+
+    fn term(
+        &self,
+        s: &str,
+        slots: &[&str],
+        depth: usize,
+        budget: &mut usize,
+        cuts: &mut String,
+    ) -> Read<Expr> {
         spend(budget)?;
         if depth > 36 {
             return Err("嵌套太深，请把其中一段另取一名。".into());
@@ -229,7 +263,7 @@ impl Scope {
         if s.is_empty() {
             return Err("少了一法。若要原样返回，请写「恒」。".into());
         }
-        let next = |t: &str, b: &mut usize| self.term(t.trim(), slots, depth + 1, b);
+        let mut next = |t: &str, b: &mut usize| self.term(t.trim(), slots, depth + 1, b, cuts);
         if let Some(tail) = s.strip_prefix("依次行") {
             let parts = split(tail, "、")?;
             if !(2..=16).contains(&parts.len()) {
@@ -241,8 +275,7 @@ impl Scope {
             }
             return Ok(seq);
         }
-        // Only top-level separators count. Binary operators never get an
-        // implicit association or priority relative to one another.
+        // Built-in delimiters enclose the local infix grammar.
         let seq = split(s, "而后")?;
         if seq.len() > 1 {
             if seq.len() != 2 {
@@ -254,23 +287,51 @@ impl Scope {
                 next(seq[1], budget)?.into(),
             ));
         }
-        let mut op = None;
-        for form in self.forms.iter().filter(|f| !f.unary) {
-            let parts = split(s, &form.sign)?;
-            if parts.len() == 1 {
-                continue;
+        let c = super::infix::chain(s, &self.forms)?;
+        if !c.ops.is_empty() {
+            if c.ops.len() >= 16 {
+                return Err("中缀相连至多十六法，请分段定义。".into());
             }
-            if op.is_some() || parts.len() != 2 {
-                return Err(format!("「{s}」里有不止一个中缀记号。请用括号指明哪两个先合。"));
+            let signs = c.ops.iter().map(|f| f.sign.as_str()).collect::<Vec<_>>();
+            let root = self.priority.root(&signs)?;
+            // Report the cut made by this read, without reparsing its text.
+            let note = |out: &mut String| {
+                if signs.len() >= 2 {
+                    let cut = c.offsets[root];
+                    let (left, right) = (s[..cut].trim(), s[cut + signs[root].len()..].trim());
+                    let left = if root == 0 {
+                        String::from(left)
+                    } else {
+                        format!("({left})")
+                    };
+                    let right = if root + 1 == signs.len() {
+                        String::from(right)
+                    } else {
+                        format!("({right})")
+                    };
+                    out.push_str(&format!("\n依约读作　{left} {} {right}", signs[root]));
+                }
+            };
+            if let [a, b] = signs.as_slice() {
+                if let Some(i) = self.lessons.iter().position(|rule| rule.matches(a, b, root)) {
+                    let args = c
+                        .parts
+                        .into_iter()
+                        .map(|t| next(t, budget))
+                        .collect::<Read<_>>()?;
+                    note(cuts);
+                    return Ok(Expr::Call(Callee::Lesson(i), args));
+                }
             }
-            op = Some((form, parts));
-        }
-        if let Some((form, parts)) = op {
-            let mut args = vec![next(parts[0], budget)?, next(parts[1], budget)?];
-            if form.reversed {
-                args.reverse();
+            let combine = c.ops[root];
+            let cut = c.offsets[root];
+            let (left, right) = (&s[..cut], &s[cut + combine.sign.len()..]);
+            let (a, b) = (next(left, budget)?, next(right, budget)?);
+            note(cuts);
+            if let Some(i) = self.sign_index(&combine.sign) {
+                return Ok(Expr::Call(Callee::Sign(i), vec![a, b]));
             }
-            return form.body.fill(&args, budget);
+            return combine.combine(a, b, budget);
         }
         for form in self.forms.iter().filter(|f| f.prefix) {
             if let Some(tail) = s.strip_prefix(&form.sign) {
@@ -363,6 +424,6 @@ impl Scope {
                 args.len()
             ));
         }
-        Ok(Expr::Call(i, args))
+        Ok(Expr::Call(Callee::Definition(i), args))
     }
 }

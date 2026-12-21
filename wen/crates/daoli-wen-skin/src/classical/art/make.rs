@@ -85,8 +85,11 @@ impl Scope {
             )
         } else if let Some((a, b)) = body.split_once("之又") {
             let (a, b) = (a.trim(), b.trim());
-            let first = Expr::Call(self.unary_index(a)?, vec![Expr::Slot(0)]);
-            let term = Expr::Call(self.unary_index(b)?, vec![first]);
+            let first = Expr::Call(
+                super::expr::Callee::Definition(self.unary_index(a)?),
+                vec![Expr::Slot(0)],
+            );
+            let term = Expr::Call(super::expr::Callee::Definition(self.unary_index(b)?), vec![first]);
             (
                 term,
                 format!("把「{a}」所得交给「{b}」。{name}(甲) = {b}({a}(甲))。\n"),

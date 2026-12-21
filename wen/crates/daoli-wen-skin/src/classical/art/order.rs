@@ -175,7 +175,9 @@ impl Order {
                     format!("从第 {} 句的所得 {} 继续。", t.id, t.output),
                 )
             };
-            let expr = scope.read(term, &names)?;
+            let mut note = note;
+            let expr = scope.read_with_cuts(term, &names, &mut note)?;
+            let note = String::from(note.trim_start());
             let word = expr.word(scope)?;
             checks.push_str(&expansion(scope, &expr, &word, i));
             let native = expr.native(scope, "数", "数法", &format!("所从{i}"));

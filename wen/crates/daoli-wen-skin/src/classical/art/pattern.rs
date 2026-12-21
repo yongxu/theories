@@ -120,7 +120,7 @@ impl Pattern {
     }
 }
 
-fn literal_at(s: &str, i: usize, literal: &str) -> bool {
+pub(super) fn literal_at(s: &str, i: usize, literal: &str) -> bool {
     let Some(rest) = s.get(i..).and_then(|t| t.strip_prefix(literal)) else {
         return false;
     };
@@ -129,7 +129,7 @@ fn literal_at(s: &str, i: usize, literal: &str) -> bool {
         || literal.ends_with(word) && rest.starts_with(word))
 }
 
-fn outer_positions(s: &str) -> Read<Vec<usize>> {
+pub(super) fn outer_positions(s: &str) -> Read<Vec<usize>> {
     let mut outer = Vec::new();
     let mut depth = 0usize;
     for (i, c) in s.char_indices() {

@@ -19,9 +19,6 @@ pub(super) struct Grammar {
 }
 
 impl Grammar {
-    pub(super) fn has_sentences(&self) -> bool {
-        !self.sentences.is_empty()
-    }
     pub(super) fn has_rule(&self, n: &str) -> bool {
         self.rules.iter().any(|r| r.name == n)
     }
@@ -48,8 +45,8 @@ impl Pair {
     }
 }
 
-// Prefer neither declaration order nor a longest match. A second successful
-// reading changes what was promised, even if it proves the same conclusion.
+// Choose a template before parsing its arguments. Otherwise a missing
+// grouping rule or an exhausted budget can silently select another claim.
 fn resolve<'a, T>(
     scope: &Scope,
     forms: &'a [(Pattern, T)],
@@ -58,30 +55,25 @@ fn resolve<'a, T>(
     kind: &str,
 ) -> Read<(usize, &'a T, Vec<Expr>)> {
     let mut found = None;
-    let mut error = None;
     for (i, (p, body)) in forms.iter().enumerate() {
         let Some(parts) = p.captures(s)? else { continue };
-        match parts
-            .iter()
-            .map(|t| scope.read(t, slots))
-            .collect::<Read<Vec<_>>>()
-        {
-            Ok(args) => {
-                if let Some((previous, _, _)) = found {
-                    let other: &(Pattern, T) = &forms[previous];
-                    return Err(format!(
-                        "「{s}」既可依「{}」，也可依「{}」。请改写成只有一种读法的{kind}。",
-                        other.0.text, p.text
-                    ));
-                }
-                found = Some((i, body, args))
-            }
-            Err(e) => error = Some(format!("依「{}」读「{s}」时，{e}", p.text)),
+        if let Some((previous, _, _)) = found {
+            let other: &(Pattern, T) = &forms[previous];
+            return Err(format!(
+                "「{s}」既可依「{}」断开，也可依「{}」断开。请加括号或改写成只有一种断法的{kind}。",
+                other.0.text, p.text
+            ));
         }
+        found = Some((i, body, parts));
     }
-    found.ok_or_else(|| {
-        error.unwrap_or_else(|| format!("「{s}」没有合用的{kind}。请先定义，或核对写法。"))
-    })
+    let (i, body, parts) =
+        found.ok_or_else(|| format!("「{s}」没有合用的{kind}。请先定义，或核对写法。"))?;
+    let args = parts
+        .iter()
+        .map(|t| scope.read(t, slots))
+        .collect::<Read<_>>()
+        .map_err(|e| format!("依「{}」读「{s}」时，{e}", forms[i].0.text))?;
+    Ok((i, body, args))
 }
 
 fn pattern<T>(forms: &[(Pattern, T)], text: &str) -> Read<Pattern> {
@@ -96,15 +88,13 @@ fn pattern<T>(forms: &[(Pattern, T)], text: &str) -> Read<Pattern> {
 }
 
 impl Scope {
-    pub(super) fn check_builtin(&self, slots: &[&str], s: &str) -> Read<()> {
+    pub(super) fn check_builtin(&self, s: &str) -> Read<()> {
         for (pattern, _) in &self.grammar.sentences {
-            if let Some(xs) = pattern.captures(s)? {
-                if xs.iter().all(|t| self.read(t, slots).is_ok()) {
-                    return Err(format!(
-                        "「{s}」既能读为两法同功，也能读成「{}」。请明写等号，或把法名用括号括起。",
-                        pattern.text
-                    ));
-                }
+            if pattern.captures(s)?.is_some() {
+                return Err(format!(
+                    "「{s}」既能读为两法同功，也能依「{}」断开。请明写等号，或把法名用括号括起。",
+                    pattern.text
+                ));
             }
         }
         Ok(())

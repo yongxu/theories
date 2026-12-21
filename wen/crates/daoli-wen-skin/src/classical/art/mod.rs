@@ -1,14 +1,18 @@
 //! A bounded authoring fragment for endomorphisms. See ART.zh.md.
+mod brackets;
 mod derive;
 mod expr;
 mod gap;
 mod grammar;
 mod ground;
+mod infix;
 mod make;
 mod number;
 mod order;
 mod pattern;
+mod priority;
 mod proof;
+mod reading;
 mod reuse;
 mod seal;
 mod witness;
@@ -108,8 +112,11 @@ impl Scope {
     fn definition(&mut self, s: &str) -> Read<(String, String)> {
         let (slots, body) = bind(self, s)?;
         let (rhs, name) = body.rsplit_once("，谓之").ok_or("请在做法后写「，谓之某」。")?;
-        let term = self.read(rhs, &slots)?;
-        self.register(name.trim(), &slots, term)
+        let mut cuts = String::new();
+        let term = self.read_with_cuts(rhs, &slots, &mut cuts)?;
+        let (native, mut detail) = self.register(name.trim(), &slots, term)?;
+        detail.push_str(&cuts);
+        Ok((native, detail))
     }
 
     fn register(&mut self, name: &str, slots: &[&str], term: Expr) -> Read<(String, String)> {
@@ -252,14 +259,8 @@ impl Pair {
             return Self::new(scope, scope.read(l, slots)?, scope.read(r, slots)?, None);
         }
         if let Some((l, r)) = text.strip_suffix("同功").and_then(|t| t.split_once('与')) {
-            match (scope.read(l, slots), scope.read(r, slots)) {
-                (Ok(a), Ok(b)) => {
-                    scope.check_builtin(slots, text)?;
-                    return Self::new(scope, a, b, None);
-                }
-                (Err(e), _) | (_, Err(e)) if !scope.grammar.has_sentences() => return Err(e),
-                _ => {}
-            }
+            scope.check_builtin(text)?;
+            return Self::new(scope, scope.read(l, slots)?, scope.read(r, slots)?, None);
         }
         scope.read_sentence(slots, text)
     }
@@ -361,7 +362,14 @@ fn equality_chain(
             .map(|x| scope.read(x, slots)?.word(scope))
             .collect::<Read<Vec<_>>>()?;
         if chain.first() != Some(&goal.left) || chain.last() != Some(&goal.right) {
-            return Err("推导首尾与所立之律不同，请从原左式推到原右式。".into());
+            let ends = |a: &[usize], b: &[usize]| format!("{} ＝ {}", rows(a, slots), rows(b, slots));
+            let start = chain.first().ok_or("请写出第一步。")?;
+            let end = chain.last().ok_or("请写出最后一步。")?;
+            return Err(format!(
+                "推导首尾与所立之律不同，请从原左式推到原右式。\n所立　{}\n此证　{}",
+                ends(&goal.left, &goal.right),
+                ends(start, end)
+            ));
         }
         chain
     };
@@ -424,10 +432,16 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
         return Err("带前提请立律并写推导。随便取两法，不能保证它们满足前提。".into());
     }
     let goal = Pair::parse(scope, &slots, body)?;
-    let Some(table) = witness::separate(slots.len(), &goal.left, &goal.right) else {
+    if goal.left == goal.right {
         let (native, detail, _) = law(scope, &format!("问{i}"), statement, "展之")?;
         return Ok((native, "同功".into(), detail));
-    };
+    }
+    compare(scope, &slots, &goal, i)
+}
+
+fn compare(scope: &Scope, slots: &[&str], goal: &Pair, i: usize) -> Read<(String, String, String)> {
+    let table =
+        witness::separate(slots.len(), &goal.left, &goal.right).ok_or("两读展开相同，不能作反例。")?;
     let at = |e: &Expr| {
         e.native(
             scope,
@@ -476,6 +490,25 @@ fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
     Ok((native, format!("有反例　{x} ≠ {y}"), detail))
 }
 
+// A vocabulary can be handed over before anyone has decided how to
+// group its signs. Do not let a pending sign from an earlier chapter
+// count as content of an empty one.
+fn close_chapter(
+    scope: &mut Scope,
+    chinese: &mut String,
+    declarations: usize,
+    first_form: usize,
+) -> Read<()> {
+    if declarations == 0 {
+        if !scope.forms[first_form..].iter().any(|f| !f.unary) {
+            return Err("本篇尚无声明。请至少定义一个中缀记号、立一法一律或写下一问。".into());
+        }
+        chinese.push_str(&scope.publish_signs()?);
+    }
+    chinese.push_str(")\n");
+    Ok(())
+}
+
 /// Build each chapter from the preceding text. New patterns elaborate to
 /// propositions and proved laws. No extension adds a trusted instruction.
 pub fn check(source: &str) -> Read<Page> {
@@ -514,6 +547,7 @@ pub fn check(source: &str) -> Read<Page> {
     let mut readings = Vec::new();
     let mut titles = vec![title];
 
+    let mut first_form = 0;
     let mut declarations = 0;
     let mut questions = 0;
     while cursor < sentences.len() {
@@ -528,9 +562,8 @@ pub fn check(source: &str) -> Read<Page> {
                 }
                 scope.reuse.leave_chapter();
                 let n = n.trim();
-                if declarations == 0 {
-                    return Err("上篇尚无声明，不能续篇。".into());
-                }
+                close_chapter(&mut scope, &mut chinese, declarations, first_form)?;
+                first_form = scope.forms.len();
                 if titles.len() >= seal::MAX_UNITS {
                     return Err("一次至多连写四篇。".into());
                 }
@@ -539,7 +572,7 @@ pub fn check(source: &str) -> Read<Page> {
                 }
                 titles.push(n);
                 declarations = 0;
-                chinese.push_str(&format!(")\n(子 篇{n}\n"));
+                chinese.push_str(&format!("(子 篇{n}\n"));
                 return Ok((
                     String::new(),
                     format!("续篇　{n}"),
@@ -561,6 +594,13 @@ pub fn check(source: &str) -> Read<Page> {
                 order = Some(ctx);
                 return Ok(intro);
             }
+            if let Some(q) = s.strip_prefix("问读曰，").and_then(|s| s.strip_suffix('？')) {
+                questions += 1;
+                let mut native = scope.publish_signs()?;
+                let (laws, title, detail) = brackets::ask(&scope, q, questions)?;
+                native.push_str(&laws);
+                return Ok((native, title, detail));
+            }
             if let Some(q) = s.strip_prefix("问曰，").and_then(|s| s.strip_suffix('？')) {
                 questions += 1;
                 return ask(&scope, q, questions);
@@ -568,6 +608,9 @@ pub fn check(source: &str) -> Read<Page> {
             let s = s
                 .strip_suffix('。')
                 .ok_or("陈述以句号结尾。提问写「问曰，凡…乎？」。")?;
+            if s.starts_with("定读「") {
+                return scope.teach(s);
+            }
             if let Some(s) = s.strip_prefix("句曰「") {
                 return scope.declare_sentence(s);
             }
@@ -621,10 +664,7 @@ pub fn check(source: &str) -> Read<Page> {
     if let Some(ctx) = order {
         ctx.finish()?;
     }
-    if declarations == 0 {
-        return Err("记号只约定读法。请至少立一法、一律或写下一问。".into());
-    }
-    chinese.push_str(")\n");
+    close_chapter(&mut scope, &mut chinese, declarations, first_form)?;
     let (english, face, root) = seal::seal(&chinese)?;
     if face.lines().count() != titles.len() {
         return Err("核验所得篇数与所写不合。".into());
