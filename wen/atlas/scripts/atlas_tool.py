@@ -16,6 +16,17 @@ import re
 import sys
 from typing import Any
 
+FORMAL_SCRIPTS = Path(__file__).resolve().parents[3] / "formal" / "scripts"
+if str(FORMAL_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(FORMAL_SCRIPTS))
+
+from lean_source import (  # noqa: E402
+    DAO_MODULE_RE as MODULE_RE,
+    MODULE_RANKS,
+    reexports as _reexports,
+    scrub_lean_comments_and_strings,
+)
+
 # ---------------------------------------------------------------------------
 # Schema constants
 # ---------------------------------------------------------------------------
@@ -94,8 +105,7 @@ LAW_SLOTS = ("premises", "mechanism", "conclusion")
 WALL_LAW_EXEMPT_DYNAMICS = frozenset({"D-XMOD-008", "D-XMOD-009"})
 L4_LAYERS = ("L4_machine_refinement", "L4_meta_index")
 ARCH_LAYERS = ("L1_primitive", "L2_combinator", "L3_law", "L4_contract", "unrepresented")
-MODULE_RANKS = ("Core", "Analysis", "Learning", "Alignment")
-RANKS = ("Core", "Analysis", "Learning", "Alignment", "CrossRank")
+RANKS = (*MODULE_RANKS, "CrossRank")
 RANK_PREFIX = {
     "Core": "CORE",
     "Analysis": "ANAL",
@@ -111,7 +121,6 @@ SENSE_ID_RE = re.compile(r"^([^@#\s]+)@([^@#\s]+)@(H[0-4])(?:#([0-9]+))?$")
 DYNAMIC_ID_RE = re.compile(r"^D-(CORE|ANAL|LRN|ALN|XMOD)-([0-9]{3})$")
 LAW_ID_RE = re.compile(r"^LAW-[0-9]{3}$")
 L4_ID_RE = re.compile(r"^L4-[0-9]{3}$")
-MODULE_RE = re.compile(r"^Dao\.(Core|Analysis|Learning|Alignment)(?:\.[A-Za-z0-9_]+)+$")
 SPECIMEN_ID_RE = re.compile(r"^SPEC-[0-9]{2,}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 QUOTED_RE = re.compile(r"「[^」]*」")
@@ -142,67 +151,9 @@ def default_formal_root(atlas_root: Path) -> Path:
 # Lean parser (namespace-aware, comment- & string-safe)
 # ---------------------------------------------------------------------------
 
-def strip_lean_comments_and_strings(src: str) -> str:
-    """Strip nested Lean block comments, line comments, and string literals."""
-    out: list[str] = []
-    i = 0
-    n = len(src)
-    depth = 0
-    in_str = False
-    while i < n:
-        c = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if c == "/" and nxt == "-":
-                depth += 1
-                out.append("  ")
-                i += 2
-            elif c == "-" and nxt == "/":
-                depth -= 1
-                out.append("  ")
-                i += 2
-            elif c == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-        elif in_str:
-            if c == "\\" and i + 1 < n:
-                out.append(" \n" if src[i + 1] == "\n" else "  ")
-                i += 2
-            elif c == '"':
-                in_str = False
-                out.append(" ")
-                i += 1
-            elif c == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-        else:
-            if c == "/" and nxt == "-":
-                depth = 1
-                out.append("  ")
-                i += 2
-            elif c == "-" and nxt == "-":
-                while i < n and src[i] != "\n":
-                    out.append(" ")
-                    i += 1
-            elif c == '"':
-                in_str = True
-                out.append(" ")
-                i += 1
-            else:
-                out.append(c)
-                i += 1
-    return "".join(out)
-
-
 def parse_lean_declarations(src: str) -> tuple[set[str], set[str]]:
     """Return (public_fqns, private_or_local_fqns) from a Lean 4 source file."""
-    cleaned = strip_lean_comments_and_strings(src)
+    cleaned = scrub_lean_comments_and_strings(src)
     stack: list[tuple[str, list[str]]] = []
     public_decls: set[str] = set()
     private_decls: set[str] = set()
@@ -250,7 +201,7 @@ def parse_lean_declarations(src: str) -> tuple[set[str], set[str]]:
 
 
 def scan_formal_modules(formal_dao_dir: Path) -> tuple[dict[str, Path], dict[str, set[str]], dict[str, set[str]]]:
-    """Scan formal/Dao/{Core,Analysis,Learning,Alignment}/ leaf .lean files."""
+    """Index all source modules under the four rank directories."""
     mod_paths: dict[str, Path] = {}
     mod_pub: dict[str, set[str]] = {}
     mod_priv: dict[str, set[str]] = {}
@@ -566,7 +517,18 @@ def validate_atlas(
 
     # 1. Validate dynamics_catalog.json & live formal/Dao/
     mod_paths, mod_pub, mod_priv = scan_formal_modules(formal_dao_dir)
-    live_mods = sorted(mod_paths.keys())
+    # An unrecognized declaration may be invisible to DECL_RE. Only
+    # exempt a file after positively identifying its entire contents.
+    reexports = set()
+    for mod, path in mod_paths.items():
+        if mod_pub[mod] or mod_priv[mod]:
+            continue
+        cleaned = scrub_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+        if targets := _reexports(cleaned):
+            reexports.add(mod)
+            if missing := sorted(targets - mod_paths.keys()):
+                errors.append(f"{mod}: missing re-export targets: {missing}")
+    live_mods = sorted(mod_paths.keys() - reexports)
     all_pub_decls: set[str] = set()
     all_priv_decls: set[str] = set()
     for m in live_mods:
@@ -658,24 +620,29 @@ def validate_atlas(
                 d_mods = []
             if rank == "CrossRank" and len(d_mods) < 2:
                 errors.append(f"{ctx} ({did}): CrossRank dynamic must span >= 2 modules (got {len(d_mods)})")
+            anchors = d.get("lean_anchors", [])
+            if not isinstance(anchors, list) or not anchors:
+                errors.append(f"{ctx} ({did}): 'lean_anchors' must be non-empty list")
+                anchors = []
             d_pub: set[str] = set()
             d_priv: set[str] = set()
             for m in d_mods:
                 if not isinstance(m, str) or not MODULE_RE.match(m):
                     errors.append(f"{ctx} ({did}): invalid module name {m!r}")
+                elif m in reexports:
+                    errors.append(f"{ctx} ({did}): pure re-export cannot own an anchor: {m}")
                 elif m not in mod_paths:
                     errors.append(f"{ctx} ({did}): module not found on disk: {m}")
                 else:
-                    cat_covered_mods.add(m)
+                    # Namespace and module path can differ. Require evidence
+                    # from the file itself in at least one associated dynamic.
+                    if any(isinstance(a, str) and a in mod_pub[m] for a in anchors):
+                        cat_covered_mods.add(m)
                     d_pub |= mod_pub[m]
                     d_priv |= mod_priv[m]
                     if rank in MODULE_RANKS and not m.startswith(f"Dao.{rank}."):
                         errors.append(f"{ctx} ({did}): module {m} does not match rank {rank}")
 
-            anchors = d.get("lean_anchors", [])
-            if not isinstance(anchors, list) or not anchors:
-                errors.append(f"{ctx} ({did}): 'lean_anchors' must be non-empty list")
-                anchors = []
             for a in anchors:
                 anchors_checked += 1
                 if not isinstance(a, str) or not a:
@@ -689,7 +656,7 @@ def validate_atlas(
 
         uncovered = sorted(set(live_mods) - cat_covered_mods)
         if uncovered:
-            errors.append(f"dynamics_catalog.json: leaf modules uncovered by any Dynamic: {uncovered}")
+            errors.append(f"dynamics_catalog.json: leaf modules without a public anchor in any associated Dynamic: {uncovered}")
 
     # 2. Validate glyphs/*.json
     glyphs: dict[str, dict[str, Any]] = {}
@@ -1429,6 +1396,7 @@ def validate_atlas(
         "compound_fits": {k: compound_fit_counts.get(k, 0) for k in (*COMPOUND_FITS, "unspecified")},
         "live_leaf_modules": len(live_mods),
         "covered_leaf_modules": len(cat_covered_mods),
+        "reexport_modules": sorted(reexports),
         "anchors_checked": anchors_checked,
         "anchors_verified": anchors_verified,
         "intra_edges": len(valid_intra_edges),
@@ -1516,6 +1484,7 @@ def render_coverage_report(res: dict[str, Any]) -> str:
         "## Summary",
         "",
         f"- Leaf Lean modules covered: **{st['covered_leaf_modules']}/{st['live_leaf_modules']}**",
+        "- Import-only modules outside the leaf count: " + (", ".join(f"`{m}`" for m in st["reexport_modules"]) or "none"),
         f"- Dynamics catalog entries: **{st['dynamics']}** (mapped: **{st['mapped_dynamics']}**, `unmapped_yet`: **{st['unmapped_dynamics']}**)",
         f"- Lean anchors verified: **{st['anchors_verified']}/{st['anchors_checked']}**",
         f"- Glyphs: **{st['glyphs']}** | Senses: **{st['senses']}** | Compounds: **{st['compounds']}** | Specimens: **{st['specimens']}**",
@@ -2423,7 +2392,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 
   const st = DATA.stats;
   document.getElementById("header-summary").textContent =
-    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean modules · ${{st.dynamics}} dynamics (${{st.dynamics_by_rank.CrossRank || 0}} CrossRank) · ${{st.anchors_verified}} anchors verified`;
+    `${{st.covered_leaf_modules}}/${{st.live_leaf_modules}} Lean leaf modules · ${{st.reexport_modules.length}} import-only modules · ${{st.dynamics}} dynamics (${{st.dynamics_by_rank.CrossRank || 0}} CrossRank) · ${{st.anchors_verified}} anchors verified`;
 
   const pills = [
     ["字头", st.glyphs],
@@ -4277,7 +4246,7 @@ def main(argv: list[str] | None = None) -> int:
             status = "PASS" if res["ok"] else "FAIL"
             print(
                 f"atlas validate: {status} | "
-                f"modules={st['covered_leaf_modules']}/{st['live_leaf_modules']} "
+                f"modules={st['covered_leaf_modules']}/{st['live_leaf_modules']} reexports={len(st['reexport_modules'])} "
                 f"dynamics={st['dynamics']} anchors={st['anchors_verified']}/{st['anchors_checked']} "
                 f"glyphs={st['glyphs']} senses={st['senses']} "
                 f"pairs(G/Y/R)={st['pairs_green']}/{st['pairs_yellow']}/{st['pairs_red']}"
@@ -4291,7 +4260,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(res["stats"], ensure_ascii=False, indent=2))
         else:
             st = res["stats"]
-            print(f"Modules covered: {st['covered_leaf_modules']}/{st['live_leaf_modules']}")
+            print(f"Leaf modules covered: {st['covered_leaf_modules']}/{st['live_leaf_modules']}")
+            print("Import-only modules: " + (", ".join(st["reexport_modules"]) or "none"))
             print(f"Dynamics: {st['dynamics']} (by rank: {st['dynamics_by_rank']})")
             print(f"Mapped dynamics: {st['mapped_dynamics']} | unmapped_yet: {st['unmapped_dynamics']}")
             print(

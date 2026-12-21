@@ -171,8 +171,11 @@ class AtlasRepoTest(unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
         st = payload["stats"]
-        self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES))
-        self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES))
+        reexports = set(st["reexport_modules"])
+        self.assertLessEqual({"Dao.Core.Kernel", "Dao.Core.Spine"}, reexports)
+        self.assertLessEqual(reexports, self.LIVE_MODULES)
+        self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES - reexports))
+        self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES - reexports))
         self.assertEqual(st["dynamics"], 214)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
@@ -261,13 +264,20 @@ class AtlasRepoTest(unittest.TestCase):
         )
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
-        self.assertEqual(embedded["stats"]["covered_leaf_modules"], len(self.LIVE_MODULES))
-        self.assertEqual({m for d in embedded["dynamics"] for m in d["modules"]}, self.LIVE_MODULES)
+        leaves = {m for d in embedded["dynamics"] for m in d["modules"]}
+        self.assertEqual(embedded["stats"]["covered_leaf_modules"], len(leaves))
+        self.assertEqual(set(embedded["stats"]["reexport_modules"]), self.LIVE_MODULES - leaves)
         # Keep the constructive result and the limits on its scope visible together.
         dynamics = {d["id"]: d for d in embedded["dynamics"]}
         for did, module, anchors in (
-            ("D-CORE-014", "Dao.Core.Kernel.FiniteResponse", ("ask", "solve", "repairIff", "onDemandIff", "sharp", "sharedIff")),
+            ("D-CORE-011", "Dao.Core.Communication.Completion",
+             ("liveIffHandoffInterior", "upperLiveIffReturns", "Countermodel.neverReturns", "PoolCycle.upperLiveAtHigh")),
+            ("D-CORE-014", "Dao.Core.Kernel.FiniteResponse",
+             ("ask", "solve", "repairIff", "onDemandIff", "sharp", "sharedIff",
+              "Obstruction.Irreducible", "Obstruction.shrink", "Pointwise", "repairableIff", "diagnose")),
             ("D-CORE-031", "Dao.Core.Communication.RepairEvidence", ("alwaysWrite", "Selective", "askSecondIff")),
+            ("D-CORE-056", "Dao.Core.WenSemantics.SituationOperator",
+             ("QuoteSeam.wellStratified", "CarrierBijection", "refinesLabelSwapEquiv", "refinesImpliesNonEmpty")),
             ("D-CORE-062", "Dao.Core.Kernel.FiniteReading", ("solve", "extendIff", "extraIff")),
             ("D-ALN-001", "Dao.Alignment.Theory.TimelyObservation",
              ("timelyObservationPointwiseFiniteIff", "timelyObservationSplitsIff")),
@@ -336,6 +346,48 @@ class AtlasValidationGatesTest(unittest.TestCase):
             res = atlas_tool.validate_atlas(atlas, formal)
             self.assertTrue(res["ok"], msg=res["errors"])
             self.assertEqual(res["stats"]["pairs_green"], 1)
+
+    def test_only_pure_imports_are_exempt_from_leaf_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            entry = formal / "Core" / "Entry.lean"
+            imports = (
+                "module prelude public import /-! docs /- def fake := 0 -/ -/\n"
+                "Dao.Core.«Mini» meta import all«Dao».Core.Mini -- index\n"
+            )
+            entry.write_text(imports, encoding="utf-8")
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res["ok"], msg=res["errors"])
+            self.assertEqual(res["stats"]["reexport_modules"], ["Dao.Core.Entry"])
+            self.assertEqual(res["live_modules"], ["Dao.Core.Mini"])
+            for src in ("-- empty", imports + "private def x := 0", imports + "example : True := trivial"):
+                with self.subTest(src=src):
+                    entry.write_text(src, encoding="utf-8")
+                    res = atlas_tool.validate_atlas(atlas, formal)
+                    self.assertFalse(res["ok"])
+                    self.assertIn("Dao.Core.Entry", res["live_modules"])
+            entry.write_text("import Dao.Core.Missing", encoding="utf-8")
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(any("missing re-export targets" in e for e in res["errors"]))
+
+    def test_each_leaf_contributes_an_anchor_even_when_namespaces_are_shared(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            atlas, formal = _make_mini_fixture(Path(td))
+            (formal / "Core" / "Extra.lean").write_text(
+                "namespace Dao.Core.Mini\ndef extra := 1\nend Dao.Core.Mini\n", encoding="utf-8"
+            )
+            path = atlas / "dynamics_catalog.json"
+            cat = json.loads(path.read_text(encoding="utf-8"))
+            cat["total_leaf_modules"] = 2
+            cat["modules"].append("Dao.Core.Extra")
+            cat["dynamics"][0]["modules"].append("Dao.Core.Extra")
+            _write_json(path, cat)
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(any("without a public anchor" in e and "Dao.Core.Extra" in e for e in res["errors"]))
+            cat["dynamics"][0]["lean_anchors"].append("Dao.Core.Mini.extra")
+            _write_json(path, cat)
+            res = atlas_tool.validate_atlas(atlas, formal)
+            self.assertTrue(res["ok"], msg=res["errors"])
 
     def test_rejects_duplicate_glyph_char(self) -> None:
         with tempfile.TemporaryDirectory() as td:

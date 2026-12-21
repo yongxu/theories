@@ -18,9 +18,20 @@ from dataclasses import dataclass, field
 import hashlib
 import json
 from pathlib import Path
-import re
 import sys
 from typing import Any
+
+FORMAL_SCRIPTS = Path(__file__).resolve().parents[2] / "formal" / "scripts"
+if str(FORMAL_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(FORMAL_SCRIPTS))
+
+from lean_source import (  # noqa: E402
+    DAO_TARGET_PREFIXES,
+    MODULE_RANKS,
+    import_lines,
+    reexports,
+    scrub_lean_comments_and_strings,
+)
 
 SCHEMA_VERSION = "native-def-graph-audit-v1"
 
@@ -34,15 +45,6 @@ WENZ_FILES: tuple[str, ...] = (
 
 AUDIT_JSON_REL = "wen/spec/native_def_graph_audit.json"
 NATIVE_PORT_LEDGER_REL = "wen/spec/native_port_ledger.json"
-
-DAO_TARGET_PREFIXES: tuple[str, ...] = (
-    "Dao.Core",
-    "Dao.Analysis",
-    "Dao.Learning",
-    "Dao.Alignment",
-)
-
-IMPORT_LINE_RE = re.compile(r"^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(.+)$")
 
 ROLE_KIND_LABELS: dict[tuple[str, str], str] = {
     ("体", "透"): "归纳",
@@ -943,75 +945,6 @@ def audit_wenz_units(units: list[UnitAst]) -> dict[str, Any]:
     }
 
 
-def scrub_lean_comments_and_strings(text: str) -> str:
-    """Strip Lean line `-- ...`, nested `/- ... -/`, and `"..."` strings."""
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_line_comment = False
-    in_string = False
-
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if in_line_comment:
-            if ch == "\n":
-                in_line_comment = False
-                out.append("\n")
-            else:
-                out.append(" ")
-            i += 1
-            continue
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out.append("  ")
-                i += 2
-            elif ch == "-" and nxt == "/":
-                block_depth -= 1
-                out.append("  ")
-                i += 2
-            elif ch == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-            continue
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                out.append(" \n" if nxt == "\n" else "  ")
-                i += 2
-            elif ch == '"':
-                in_string = False
-                out.append(" ")
-                i += 1
-            elif ch == "\n":
-                out.append("\n")
-                i += 1
-            else:
-                out.append(" ")
-                i += 1
-            continue
-        if ch == "-" and nxt == "-":
-            in_line_comment = True
-            out.append("  ")
-            i += 2
-        elif ch == "/" and nxt == "-":
-            block_depth = 1
-            out.append("  ")
-            i += 2
-        elif ch == '"':
-            in_string = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
-
-
 def _dao_category(mod_name: str) -> str:
     parts = mod_name.split(".")
     if len(parts) >= 2:
@@ -1034,6 +967,7 @@ def audit_formal_dao_dag(root: Path) -> dict[str, Any]:
             if fname.endswith(".lean"):
                 lean_files.append(Path(dirpath) / fname)
 
+    barrel_mods = set(DAO_TARGET_PREFIXES)
     mods_dao_deps: dict[str, set[str]] = {}
     mods_ext_deps: dict[str, list[str]] = {}
     file_hashes: dict[str, str] = {}
@@ -1051,25 +985,11 @@ def audit_formal_dao_dag(root: Path) -> dict[str, Any]:
         file_hashes[rel_posix] = hashlib.sha256(raw_bytes).hexdigest()
 
         scrubbed = scrub_lean_comments_and_strings(raw_bytes.decode("utf-8", errors="replace"))
-        dao_imps: set[str] = set()
-        ext_imps: list[str] = []
-        for line in scrubbed.splitlines():
-            stripped = line.strip()
-            if not stripped:
-                continue
-            m = IMPORT_LINE_RE.match(stripped)
-            if not m:
-                continue
-            for tok in m.group(1).split():
-                if tok == "all":
-                    continue
-                if tok.startswith("Dao."):
-                    dao_imps.add(tok)
-                else:
-                    ext_imps.append(tok)
-
-        mods_dao_deps[mod_name] = dao_imps
-        mods_ext_deps[mod_name] = sorted(set(ext_imps))
+        imports = {name for names in import_lines(scrubbed).values() for name in names}
+        mods_dao_deps[mod_name] = {name for name in imports if name.startswith("Dao.")}
+        mods_ext_deps[mod_name] = sorted(imports - mods_dao_deps[mod_name])
+        if reexports(scrubbed):
+            barrel_mods.add(mod_name)
 
     all_mods = sorted(mods_dao_deps)
     unresolved_imports: list[dict[str, str]] = []
@@ -1084,7 +1004,6 @@ def audit_formal_dao_dag(root: Path) -> dict[str, Any]:
         inductive_nodes=set(),
     )
 
-    barrel_mods = set(DAO_TARGET_PREFIXES)
     leaf_mods = [m for m in all_mods if m not in barrel_mods]
     leaf_deps = {m: {d for d in mods_dao_deps[m] if d not in barrel_mods} for m in leaf_mods}
     leaf_res = analyze_fin_def_graph(
@@ -1110,7 +1029,7 @@ def audit_formal_dao_dag(root: Path) -> dict[str, Any]:
             other_roots.append(mod)
 
     category_stats: dict[str, dict[str, Any]] = {}
-    for cat in ("Core", "Analysis", "Learning", "Alignment"):
+    for cat in MODULE_RANKS:
         cat_mods = [m for m in all_mods if _dao_category(m) == cat]
         cat_ranks = [
             full_res.ranks[m] for m in cat_mods if full_res.ranks is not None

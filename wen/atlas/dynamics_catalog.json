@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 139,
+  "total_leaf_modules": 142,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -76,6 +76,7 @@
     "Dao.Core.Communication.OperatorGenesis",
     "Dao.Core.Communication.ProbeCycle",
     "Dao.Core.Communication.RepairEvidence",
+    "Dao.Core.Communication.Segments",
     "Dao.Core.Communication.SerialStream",
     "Dao.Core.Dissipation.Deadlines",
     "Dao.Core.Dissipation.MarginTransfer",
@@ -102,6 +103,7 @@
     "Dao.Core.Kernel.JointKernel",
     "Dao.Core.Kernel.Observation",
     "Dao.Core.Kernel.Openness",
+    "Dao.Core.Kernel.ResponseDiagnosis",
     "Dao.Core.Kernel.Unfolding",
     "Dao.Core.Kernel.Unit",
     "Dao.Core.Meta",
@@ -116,6 +118,7 @@
     "Dao.Core.Number.ScaleObstructions",
     "Dao.Core.Number.StockInitiality",
     "Dao.Core.Number.ZeroBoundary",
+    "Dao.Core.Structure.Carrier",
     "Dao.Core.Structure.CausalCompression",
     "Dao.Core.Structure.CausalPoset",
     "Dao.Core.Structure.CoupledWeb",
@@ -344,8 +347,9 @@
       "rank": "Core",
       "family": "01_unfolding_time",
       "title": "分段读法与完成交接",
-      "summary": "Stateful readers deciding continue vs. handoff after each step; live-kernel transfer across completed segments.",
+      "summary": "A reader marks each step as a continuation or a handoff. Given liveness at handoffs, the underlying process is live iff every reachable unfinished prefix also stays safe and can advance. Conversely, a live process supports live segments iff each reachable handoff admits a completed segment. PoolCycle applies this criterion to a two-step return.",
       "modules": [
+        "Dao.Core.Communication.Segments",
         "Dao.Core.Communication.Completion"
       ],
       "lean_anchors": [
@@ -353,7 +357,12 @@
         "Dao.Core.Communication.Completion.Reader",
         "Dao.Core.Communication.Completion.Fragment",
         "Dao.Core.Communication.Completion.pendingProcess",
-        "Dao.Core.Communication.Completion.lowerLiveOfUpper"
+        "Dao.Core.Communication.Completion.lowerLiveOfUpper",
+        "Dao.Core.Communication.Completion.liveIffHandoffInterior",
+        "Dao.Core.Communication.Completion.upperLiveIffReturns",
+        "Dao.Core.Communication.Completion.Countermodel.neverReturns",
+        "Dao.Core.Communication.Completion.PoolCycle.cycleFragment",
+        "Dao.Core.Communication.Completion.PoolCycle.upperLiveAtHigh"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -402,10 +411,11 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "观照模态、闭集不变量与共同动作",
-      "summary": "Box and Closed describe which claims persist across related states. On a nonempty finite table, an obstruction lists at most as many rows as there are menu entries. Each entry fails on at least one listed row. This bound can be tight. With decidable reading equality and acceptability, ask reports an unseen reading, a common menu action or an obstruction at that reading. The whole-table solver returns a failed reading and its obstruction or a reusable reader. A signal permits a correct menu rule that abstains on unseen signals iff it distinguishes two rows in every obstruction.",
+      "summary": "Box and Closed describe which claims persist across related states. With decidable reading equality and acceptability, ask reports an unseen reading, a common action or a conflict. Each conflict rules out every menu entry using at most one row per entry. This bound can be tight. A correct menu rule that abstains on unseen readings exists iff the reading separates two rows in every inclusion-minimal conflict. If solve reports a conflict, diagnose searches the whole table for a row with no acceptable action. No signal can help that row. Otherwise it returns one inclusion-minimal conflict hidden by the reading. A sender who knows the row could transmit an acceptable action index. The theorem supplies no sensor. For one reply, the sender sees its own record and chooses a message, while the receiver uses the message and a local reading. For a fixed response rule, sending is a finite choice. A yes/no question needs only pair witnesses.",
       "modules": [
         "Dao.Core.Kernel.Observation",
-        "Dao.Core.Kernel.FiniteResponse"
+        "Dao.Core.Kernel.FiniteResponse",
+        "Dao.Core.Kernel.ResponseDiagnosis"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Observation.Box",
@@ -422,7 +432,22 @@
         "Dao.Core.Kernel.FiniteResponse.onDemandIff",
         "Dao.Core.Kernel.FiniteResponse.sharp",
         "Dao.Core.Kernel.FiniteResponse.KeepsAChoice",
-        "Dao.Core.Kernel.FiniteResponse.sharedIff"
+        "Dao.Core.Kernel.FiniteResponse.sharedIff",
+        "Dao.Core.Kernel.FiniteResponse.Obstruction.Irreducible",
+        "Dao.Core.Kernel.FiniteResponse.Obstruction.shrink",
+        "Dao.Core.Kernel.FiniteResponse.splitsIffIrreducible",
+        "Dao.Core.Kernel.FiniteResponse.Obstruction.mustDistinguish",
+        "Dao.Core.Kernel.FiniteResponse.supplementIff",
+        "Dao.Core.Kernel.FiniteResponse.redundantIff",
+        "Dao.Core.Kernel.FiniteResponse.yesNoIff",
+        "Dao.Core.Kernel.FiniteResponse.oneReplyIff",
+        "Dao.Core.Kernel.FiniteResponse.Pointwise",
+        "Dao.Core.Kernel.FiniteResponse.noRepair",
+        "Dao.Core.Kernel.FiniteResponse.recommendation_spec",
+        "Dao.Core.Kernel.FiniteResponse.Pointwise.recommends",
+        "Dao.Core.Kernel.FiniteResponse.repairableIff",
+        "Dao.Core.Kernel.FiniteResponse.Diagnosis",
+        "Dao.Core.Kernel.FiniteResponse.diagnose"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1246,8 +1271,9 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "处境算子与引用分层",
-      "summary": "Situation-operator carrier sorts, causal roles, strata, action polarity, and quote-seam upward-blocking.",
+      "summary": "Carrier defines strata, carrier bijections and the strict bound on quotation depth. SituationOperator adds carrier sorts, causal roles and action polarity. Relabeling by a bijection preserves admissibility. Mutual refinement additionally requires an admissible witness.",
       "modules": [
+        "Dao.Core.Structure.Carrier",
         "Dao.Core.WenSemantics.SituationOperator"
       ],
       "lean_anchors": [
@@ -1255,7 +1281,11 @@
         "Dao.Core.WenSemantics.SituationOperator.CausalRole",
         "Dao.Core.WenSemantics.SituationOperator.Stratum",
         "Dao.Core.WenSemantics.SituationOperator.ActionPolarity",
-        "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
+        "Dao.Core.WenSemantics.SituationOperator.QuoteSeam.wellStratified",
+        "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward",
+        "Dao.Core.WenSemantics.SituationOperator.CarrierBijection",
+        "Dao.Core.WenSemantics.SituationOperator.refinesLabelSwapEquiv",
+        "Dao.Core.WenSemantics.SituationOperator.refinesImpliesNonEmpty"
       ],
       "pillar": "none",
       "wall": "W4",
@@ -2358,7 +2388,7 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "治理可执行步与计票交接",
-      "summary": "govStepExec implements govStep exactly. For a fixed session, incoming batch and human approval flag, the tally and each incoming seat's prior voting status determine release and reauthorization. In the two-seat example, B sends the next ballot and the human approves. At one prior vote, the tally alone cannot predict reauthorization, but knowing whether B already voted suffices. That bit alone fails if zero votes are also possible.",
+      "summary": "govStepExec implements govStep exactly. For a fixed session, incoming batch and human approval flag, the tally and each incoming seat's prior voting status determine release and reauthorization. In the two-seat example, B sends the next ballot and the human approves. At one prior vote, the tally alone cannot predict reauthorization, but knowing whether B already voted suffices. That bit alone fails if zero votes are also possible. Before any future mail is known, two seat bits predict success after every finite batch and either signature decision. With no other side information, an exact summary must distinguish four reachable rolls.",
       "modules": [
         "Dao.Alignment.Governance.GovExec",
         "Dao.Alignment.Governance.VoteHandoff"
@@ -2373,7 +2403,11 @@
         "Dao.Alignment.Governance.VoteHandoff.reauthorizeIff",
         "Dao.Alignment.Governance.VoteHandoff.TwoSeats.tallyFails",
         "Dao.Alignment.Governance.VoteHandoff.TwoSeats.bitAtOne",
-        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.bitAloneFails"
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.bitAloneFails",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.sameIffVotes",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff",
+        "Dao.Alignment.Governance.VoteHandoff.TwoSeats.fourMessages"
       ],
       "pillar": "P3",
       "wall": "none",

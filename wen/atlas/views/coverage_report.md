@@ -2,9 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **139/139**
+- Leaf Lean modules covered: **142/142**
+- Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1294/1294**
+- Lean anchors verified: **1322/1322**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -128,6 +129,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.OperatorGenesis` | Core | `zero` | `D-CORE-024` | 3 |
 | `Dao.Core.Communication.ProbeCycle` | Core | `zero` | `D-CORE-033` | 3 |
 | `Dao.Core.Communication.RepairEvidence` | Core | `zero` | `D-CORE-031` | 9 |
+| `Dao.Core.Communication.Segments` | Core | `zero` | `D-CORE-011` | 4 |
 | `Dao.Core.Communication.SerialStream` | Core | `zero` | `D-CORE-004` | 7 |
 | `Dao.Core.Dissipation.Deadlines` | Core | `zero` | `D-CORE-026` | 7 |
 | `Dao.Core.Dissipation.MarginTransfer` | Core | `zero` | `D-CORE-027` | 4 |
@@ -154,6 +156,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Kernel.JointKernel` | Core | `zero` | `D-CORE-018`, `D-CORE-082`, `D-CORE-083`, `D-XMOD-001`, `D-XMOD-003` | 20 |
 | `Dao.Core.Kernel.Observation` | Core | `zero` | `D-CORE-014`, `D-CORE-015`, `D-CORE-060`, `D-CORE-061`, `D-CORE-062`, `D-CORE-063`, `D-CORE-064`, `D-XMOD-001`, `D-XMOD-002`, `D-XMOD-006` | 59 |
 | `Dao.Core.Kernel.Openness` | Core | `zero` | `D-CORE-054`, `D-CORE-080`, `D-CORE-081` | 17 |
+| `Dao.Core.Kernel.ResponseDiagnosis` | Core | `zero` | `D-CORE-014` | 13 |
 | `Dao.Core.Kernel.Unfolding` | Core | `zero` | `D-CORE-001`, `D-CORE-069`, `D-CORE-070` | 23 |
 | `Dao.Core.Kernel.Unit` | Core | `zero` | `D-CORE-041`, `D-CORE-045` | 7 |
 | `Dao.Core.Meta` | Core | `zero` | `D-CORE-058` | 3 |
@@ -168,6 +171,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Number.ScaleObstructions` | Core | `zero` | `D-CORE-085`, `D-XMOD-011` | 22 |
 | `Dao.Core.Number.StockInitiality` | Core | `zero` | `D-CORE-087`, `D-XMOD-012` | 6 |
 | `Dao.Core.Number.ZeroBoundary` | Core | `zero` | `D-CORE-086`, `D-XMOD-012` | 7 |
+| `Dao.Core.Structure.Carrier` | Core | `zero` | `D-CORE-056` | 9 |
 | `Dao.Core.Structure.CausalCompression` | Core | `zero` | `D-CORE-023`, `D-XMOD-002` | 11 |
 | `Dao.Core.Structure.CausalPoset` | Core | `zero` | `D-CORE-009`, `D-CORE-078`, `D-CORE-079`, `D-XMOD-006` | 39 |
 | `Dao.Core.Structure.CoupledWeb` | Core | `zero` | `D-CORE-045` | 5 |

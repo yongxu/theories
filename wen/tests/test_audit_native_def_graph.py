@@ -158,7 +158,10 @@ class TestAuditNativeDefGraph(unittest.TestCase):
                 'def msg := "import Dao.Core.B"\n',
                 encoding="utf-8",
             )
-            (core / "B.lean").write_text("import Dao.Core.A\n", encoding="utf-8")
+            (core / "B.lean").write_text(
+                "module public import«Dao».Core.A meta import all /- split -/\nDao.Core.«A»\n",
+                encoding="utf-8",
+            )
             (analysis / "C.lean").write_text(
                 "import Mathlib.Data.Real.Basic\nimport Dao.Core.B\n",
                 encoding="utf-8",
@@ -166,8 +169,17 @@ class TestAuditNativeDefGraph(unittest.TestCase):
             clean = audit_mod.audit_formal_dao_dag(tmp_root)
             self.assertTrue(clean["cycles"]["is_acyclic"])
             self.assertEqual(clean["modules_count"], 3)
+            self.assertEqual(clean["barrel_modules"], ["Dao.Core.B"])
+            self.assertEqual(clean["internal_edges_count"], 2)
+            self.assertEqual(clean["unresolved_imports"], [])
+            self.assertEqual(clean["leaf_modules_count"], 2)
             self.assertEqual(clean["root_primitives"]["init_only_roots"], ["Dao.Core.A"])
             self.assertEqual(clean["ranked_def"]["max_rank"], 2)
+
+            # A declaration prevents an exemption, even if it is anonymous.
+            with (core / "B.lean").open("a", encoding="utf-8") as stream:
+                stream.write("example : True := trivial\n")
+            self.assertEqual(audit_mod.audit_formal_dao_dag(tmp_root)["barrel_modules"], [])
 
             # Introduce real cycle A -> B -> A
             (core / "A.lean").write_text("import Dao.Core.B\n", encoding="utf-8")
@@ -217,9 +229,17 @@ class TestAuditNativeDefGraph(unittest.TestCase):
         fd = report["formal_dao_dag"]
         self.assertTrue(fd["cycles"]["is_acyclic"])
         self.assertEqual(fd["unresolved_imports_count"], 0)
+        self.assertLessEqual(
+            {*audit_mod.DAO_TARGET_PREFIXES, "Dao.Core.Kernel", "Dao.Core.Spine"},
+            set(fd["barrel_modules"]),
+        )
         self.assertEqual(
             fd["root_primitives"]["init_only_roots"],
-            ["Dao.Core.Communication.LocalDependence", "Dao.Core.Kernel.Arithmetic"],
+            [
+                "Dao.Core.Communication.LocalDependence",
+                "Dao.Core.Kernel.Arithmetic",
+                "Dao.Core.Structure.Carrier",
+            ],
         )
 
     def test_tamper_rejection_wenz_json_and_lean(self) -> None:

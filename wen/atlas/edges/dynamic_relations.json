@@ -951,7 +951,7 @@
       "to": "D-CORE-043",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "Dao.Core.Communication.Completion imports Dao.Core.Models.LosableUnit."
+      "note": "Dao.Core.Communication.Completion imports Segments and Dao.Core.Models.LosableUnit. PoolCycle.upperLiveAtHigh uses a decreasing rank on unfinished steps to prove liveness across full cycles."
     },
     {
       "from": "D-CORE-012",
@@ -1826,7 +1826,7 @@
       "to": "D-CORE-056",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "D-CORE-057 co-resides and composes with D-CORE-056 in Dao.Core.WenSemantics.SituationOperator."
+      "note": "Dao.Core.WenSemantics.SituationOperator imports Dao.Core.Structure.Carrier. LueGuard.transport relabels states using CarrierBijection."
     },
     {
       "from": "D-CORE-058",
