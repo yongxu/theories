@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `223`
-- Axiom tiers: `145` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `224`
+- Axiom tiers: `146` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -165,6 +165,7 @@
 | [`Dao.Alignment`](Dao/Alignment.lean) | R3 Systemic | (barrel) | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | R3 Systemic | Bridges | Mathlib 3-ax | — | spine | — |
 | [`Dao.Alignment.Evidence.RealHarmSplitBridge`](Dao/Alignment/Evidence/RealHarmSplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Evidence.SeasonReward`](Dao/Alignment/Evidence/SeasonReward.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Evidence.TR2SplitBridge`](Dao/Alignment/Evidence/TR2SplitBridge.lean) | R3 Systemic | Evidence | 0-ax strict `#[]` | — | extension | `pilot-v2 frozen` |
 | [`Dao.Alignment.Governance.GovExec`](Dao/Alignment/Governance/GovExec.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Governance.GovFairness`](Dao/Alignment/Governance/GovFairness.lean) | R3 Systemic | Governance | 0-ax strict `#[]` | — | spine | — |

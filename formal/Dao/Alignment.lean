@@ -74,6 +74,7 @@ import Dao.Alignment.Runtime.VerdictWasmModule
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge
 import Dao.Alignment.Evidence.RealHarmSplitBridge
+import Dao.Alignment.Evidence.SeasonReward
 
 -- Alignment Quantitative Models (`Mathlib` 3-axiom)
 import Dao.Alignment.Quantitative.CoGovernance
