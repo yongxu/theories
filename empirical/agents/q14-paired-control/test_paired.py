@@ -32,6 +32,7 @@ class TestPairs(unittest.TestCase):
 
     def test_shortcut(self):
         plain = list(run(blank, other, follow))
+        self.assertEqual(plain, [replace(t, note="") for t in run(copy, other, follow)])
         for rows, expected in ((plain, [8, 0, 4]),
                                (list(run(blank, skip, follow)), [4, 4, 4]),
                                (list(run(blank, other, lambda *args: "0")), [4, 4, 4])):
