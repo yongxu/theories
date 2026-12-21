@@ -79,6 +79,38 @@ With `response --choices`, keep the same question, observer, scope, cases and ac
 
 The operational thermometer uses its own input format. A missing or null entry in `ok_actions_by_state` leaves that state’s list unknown. An explicit empty list rules out all options for that state. A probe can change which states matter, so the check runs again on the reported successors.
 
+<a id="choice-examples"></a>
+### Which choices can the next reader still make?
+
+Run this from the repository root. The replay uses 27 citation positions from two fixed Git revisions. Both actions require checking the new location. The receiver initially sees only whether a declaration moved.
+
+```sh
+packet=$(mktemp)
+python3 -B wen/bridges/replay_audit_citations.py --emit-choices > "$packet"
+python3 -B -m mirror response --input-json "$packet" --examples copy
+```
+
+Try the same reader with different information. The first two runs below return identical objections to the old examples. Trying a new combination separates them.
+
+```sh
+python3 -B - "$packet" <<'PY'
+import json, sys
+from mirror.choice_examples import exercise
+
+with open(sys.argv[1], encoding="utf-8") as source:
+    bundle = json.load(source)
+for visible in (["changed"], [], ["moved"], ["moved", "changed"]):
+    bundle["current"]["visible"] = visible
+    report = exercise(bundle, "copy")
+    print(visible, report["trials"], report["combined"]["trial"])
+    print("Shared policies", report["common"]["total"])
+PY
+```
+
+`--examples` uses a complete source table to plan the fewest complete demonstrations that test preservation against any recipient with independent groups, row permissions and identical choices for identical readings. Each objection rules out a row action or requires two rows to agree. The `common` result gives the shared choices through a new covering set. The receiver must report faithfully under fixed conditions. Shared budgets can break this inference.
+
+An optional action ID such as `copy` requests a recombination. If it fails, the first accepted example, when available, supplies a fallback. This separate revision can only keep or revert each proposed action. Add `--json` for individual objections and rules compiled using the current readings. See [the proof, limits and replay](../docs/design/CONCERN-AND-REVISION.zh.md#choice-examples).
+
 ## 日常 MCP 接入 · Daily MCP Integration
 
 `mirror/mcp_server.py` speaks pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).

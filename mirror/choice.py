@@ -96,6 +96,18 @@ def _restore(old: list[Object], current: Object) -> Object:
     return {"kind": "try", "sets": [[c for n, c in enumerate(extra) if mask & (1 << n)] for mask in minima]}
 
 
+def alignment_problem(bundle: Object) -> str | None:
+    """Do we even have matching case and action names for a comparison?"""
+    before, current = bundle["before"], bundle["current"]
+    for key, label in (("question", "原问"), ("observer", "观察者"), ("scope", "范围")):
+        if before[key] != current[key]:
+            return f"两表的{label}不同，无法比较。"
+    for key, label in (("rows", "情形"), ("actions", "动作")):
+        if {x["id"]: x["label"] for x in before[key]} != {x["id"]: x["label"] for x in current[key]}:
+            return f"两表的{label}编号或名称不一致，无法比较。"
+    return None
+
+
 def compare(bundle: Object) -> Object:
     """Compare all feasible policies on the same listed situations and actions."""
     audit = response.evaluate(bundle)
@@ -105,13 +117,8 @@ def compare(bundle: Object) -> Object:
         "lost": {"exists": None, "policy": {}, "rows": []},
         "gained": {"exists": None, "policy": {}, "rows": []},
     }
-    before, current = bundle["before"], bundle["current"]
-    for key, label in (("question", "原问"), ("observer", "观察者"), ("scope", "范围")):
-        if before[key] != current[key]:
-            return dict(result, reason=f"两表的{label}不同，无法比较。")
-    for key, label in (("rows", "情形"), ("actions", "动作")):
-        if {x["id"]: x["label"] for x in before[key]} != {x["id"]: x["label"] for x in current[key]}:
-            return dict(result, reason=f"两表的{label}编号或名称不一致，无法比较。")
+    if problem := alignment_problem(bundle):
+        return dict(result, reason=problem)
     for table, label in ((old, "原表"), (new, "现表")):
         if table["unresolved"]:
             return dict(result, reason=f"{label}中 {'、'.join(table['unresolved'])} 的可见读数未填全。")
@@ -120,7 +127,7 @@ def compare(bundle: Object) -> Object:
     result["gained"] = _difference(new["cells"], old["cells"])
     lost, gained = result["lost"]["exists"], result["gained"]["exists"]
     if lost:
-        result["restore"] = _restore(old["cells"], current)
+        result["restore"] = _restore(old["cells"], bundle["current"])
     if lost is None or gained is None:
         return dict(result, reason="有动作的可行性未填，补法不同会改变判断。")
     result["kind"] = {

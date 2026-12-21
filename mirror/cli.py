@@ -291,8 +291,12 @@ def build_parser() -> argparse.ArgumentParser:
         handoff.add_argument("--input-json", required=True, help=f"UTF-8 dao-{name}-v1 handoff file.")
         handoff.add_argument("--json", action="store_true", dest="as_json")
         if name == "response":
-            handoff.add_argument("--choices", action="store_true",
-                                 help="Compare all feasible ways to choose on the same cases and actions.")
+            mode = handoff.add_mutually_exclusive_group()
+            mode.add_argument("--choices", action="store_true",
+                              help="Compare all feasible ways to choose on the same cases and actions.")
+            mode.add_argument("--examples", nargs="?", const="", metavar="ACTION",
+                              help="Plan the fewest universal test policies, try them on current readings, "
+                                   "and optionally recombine them preferring ACTION.")
 
     # prw-phi (PRW-Phi lightweight adjudication harness for delta-phi-min)
     p_prw = sub.add_parser(
@@ -975,7 +979,11 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
 def _cmd_handoff(args: argparse.Namespace) -> int:
     module = reading if args.command == "reading" else response
     bundle = module.load_bundle(args.input_json)
-    if args.command == "response" and args.choices:
+    if args.command == "response" and args.examples is not None:
+        from . import choice_examples
+        result = choice_examples.exercise(bundle, args.examples)
+        report = choice_examples.format_report
+    elif args.command == "response" and args.choices:
         from . import choice
         result = choice.compare(bundle)
         report = choice.format_report
