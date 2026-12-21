@@ -1,3 +1,4 @@
+import {verifiedRepair} from './claim_repair.mjs';
 import {mountBuilder} from './claim_builder.mjs';
 import {comparisonPanel} from './claim_compare.mjs';
 import {parseClaim} from './claim_parse.mjs';
@@ -158,11 +159,8 @@ export function renderClaim(ui) {
   if (fixes.length) {
     const options = el('div', 'choices');
     for (const ids of fixes) {
-      let proposed;
-      try {
-        proposed = reviseClaim(draft, rule.mode, ids.map(id => label(table, id)));
-        resolveClaim(recordOf(bundle, proposed));
-      } catch { continue; } // Never bind an ambiguous name by column order.
+      const proposed = verifiedRepair(record, rule, ids);
+      if (!proposed) continue;
       const unseen = ids.some(id => !table.visible.includes(id));
       options.append(button('加上 ' + ids.map(id => label(table, id)).join('、') + (unseen ? '（有不可见项）' : ''),
         () => apply(bundle, proposed)));

@@ -8,7 +8,10 @@ export const engine = bundle => bundle.schema === response.schema ? response : r
 // the original label in the file and disambiguate it only for display.
 export function itemLabel(items, id) {
   const {label} = items.find(item => item.id === id);
-  return items.some(item => item.id !== id && item.label === label) ? label + ' [' + id + ']' : label;
+  // A literal label may itself end in a display suffix, e.g. 证有效 [c2].
+  // Mark that case too, so a disambiguated name cannot equal a bare one.
+  const mark = / \[[a-z][a-z0-9_]*\]$/u.test(label) || items.some(item => item.id !== id && item.label === label);
+  return mark ? label + ' [' + id + ']' : label;
 }
 
 export const actionName = (table, id) => itemLabel(table.actions, id);
