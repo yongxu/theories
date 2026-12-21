@@ -96,6 +96,10 @@ test('剩 195 字节可选择生成或任一席单独暂缓，少一字节不放
   for (const actor of ['甲', '乙', '丙']) {
     const waiting = pause(last, actor);
     reserve([previous, waiting]);
+    const resumed = change(waiting, {type: 'resume', actor});
+    assert.equal(review(resumed).ready, true);
+    assert.equal(maxBytes - bytes([previous, resumed]), 108);
+    refused([previous, resumed], 'no-room-to-issue', /1 MiB/);
     const released = change(withdraw(waiting), {type: 'resume', actor});
     assert.equal(bytes([previous, released]), maxBytes);
   }

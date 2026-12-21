@@ -108,7 +108,7 @@ function showHints({record, rule, report}) {
   if (report.kind === 'pending') $('suggestions').append(el('p', '也可以先回到原件核实未知处。'));
 }
 
-function showPauses({paused, active, quorum}, list) {
+function showPauses({paused}, list) {
   const panel = $('pause-panel');
   panel.hidden = !!list;
   panel.className = paused.length ? 'active' : '';
@@ -122,10 +122,15 @@ function showPauses({paused, active, quorum}, list) {
     if (held) b.className = 'resume';
     $('pauses').append(b);
   }
-  $('pause-note').textContent = paused.length
-    ? '还在等' + paused.join('、') + '解除。解除不改票数。' +
-      (active.length >= quorum ? '现有同意已足票，仍需另点生成。' : '还需足票。')
-    : '目前无人暂缓。试读文件不会替任何一席提出暂缓。';
+  let note = '目前无人暂缓。试读文件不会替任何一席提出暂缓。';
+  if (paused.length) note = '还在等' + paused.join('、') + '解除。解除不改票数。';
+  if (paused.length === 1) {
+    // Recording the release consumes space even when it restores readiness.
+    const after = change(round, {type: 'resume', actor: paused[0]});
+    const forecast = issueWindow([...history, after]);
+    note += forecast.status === 'ready' ? '解除后仍需另点生成。' : '按已保存的记录，解除后仍不能生成。' + forecast.reason;
+  }
+  $('pause-note').textContent = note;
 }
 
 function showProjection({current, consent}) {
