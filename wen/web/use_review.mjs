@@ -16,7 +16,7 @@ export function prepareUse(reviewText, evidenceText) {
     contextChanged, sentenceChanged, factsChanged, visibilityChanged};
 
   if (contextChanged) {
-    return {...inputs, disposition: 'rebind', replayText: null, replay: null,
+    return {...inputs, disposition: 'rebind', blockers: ['rebind'], replayText: null, replay: null,
       added: [], lost: [], omitted: [], hidden: []};
   }
 
@@ -33,5 +33,10 @@ export function prepareUse(reviewText, evidenceText) {
   const concerns = new Set([...counterexamples, ...unresolved]);
   const omitted = ids.filter(id => concerns.has(id) && !oldList.checkRows.includes(id));
   const hidden = replay.rule.columns.filter(id => !current.visible.includes(id));
-  return {...inputs, disposition: kind, replayText, replay, added, lost, omitted, hidden};
+  // A supported implication need not cover the previous cases or be usable
+  // with the information available to this particular observer.
+  const blockers = kind === 'holds' ? [] : [kind];
+  if (lost.length) blockers.push('lost');
+  if (hidden.length) blockers.push('hidden');
+  return {...inputs, disposition: kind, blockers, replayText, replay, added, lost, omitted, hidden};
 }
