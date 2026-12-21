@@ -23,7 +23,7 @@ use daoli_wen_skin::classical::general::GeneralSession;
 use daoli_wen_skin::UnitNames;
 use daoli_wen_ti::{FaceId, ItemIdx, Reach, Role, Wall, Zi};
 
-/// Pure-LI Wave 1-3 `.gwen` files in deterministic order.
+/// Pure-LI Wave 1-3 and Phase-5A canon `.gwen` files in deterministic order.
 const CORPUS_FILES: &[&str] = &[
     "group_dynamics_bridge.gwen",
     "transform_information_laws.gwen",
@@ -31,6 +31,11 @@ const CORPUS_FILES: &[&str] = &[
     "stratified_l0_binders_meta.gwen",
     "open_carrier_and_monoid.gwen",
     "xing_dependent_and_noether_laws.gwen",
+    "canon/01_kernel_canon.gwen",
+    "canon/02_dissipation_canon.gwen",
+    "canon/03_structure_canon.gwen",
+    "canon/04_communication_canon.gwen",
+    "canon/05_alignment_canon.gwen",
 ];
 
 fn wen_root() -> &'static Path {

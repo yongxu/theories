@@ -201,7 +201,7 @@
         "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
         "source_sha256": "093072453f4d8dfcb15bb042d9efe63ed042ff460d2792c65d29fb58a408f36c"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -433,7 +433,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxSuccRight",
         "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -648,7 +648,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.imaxZeroRight",
         "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -914,7 +914,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelEval",
         "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1109,7 +1109,7 @@
         "name": "Dao.Core.WenSemantics.XingDependentMeta.instLevelId",
         "source_sha256": "291a14e95c5542b2a14e0a5cad22fed539e9bc69ec6741539231404530a8295a"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1268,7 +1268,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1460,7 +1460,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
         "source_sha256": "7cdcaf7b5f95b0d61bfbf2261a45f6ee7b302dc6d22b07a3abc74e2b36aa8abb"
       },
-      "export_sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4",
+      "export_sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1512,10 +1512,10 @@
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
-    "cones": 183,
+    "cones": 318,
     "path": "wen/bridges/general/export/GeneralCorpus.lean",
     "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
-    "sha256": "fc82ac2aa3f17902979904603cf6d274d982d26eb22afe1d67ada3d5693d5dc4"
+    "sha256": "22e0a46ed9f6a72c559912f61a7dc75338765d0141b1c827bb271dc76ec6fdfb"
   },
   "note": "written by wen/bridges/general/verify_general_bridges.py",
   "schema": "wen-general-bridges-ledger/v1"

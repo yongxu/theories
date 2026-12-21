@@ -1427,45 +1427,82 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
     let cases = [
         (
             "group_dynamics_bridge.gwen",
+            1,
             include_str!("../../../examples/general/group_dynamics_bridge.gwen"),
         ),
         (
             "transform_information_laws.gwen",
+            1,
             include_str!("../../../examples/general/transform_information_laws.gwen"),
         ),
         (
             "stratified_meta_level1.gwen",
+            1,
             include_str!("../../../examples/general/stratified_meta_level1.gwen"),
         ),
         (
             "stratified_l0_binders_meta.gwen",
+            1,
             include_str!("../../../examples/general/stratified_l0_binders_meta.gwen"),
         ),
         (
             "open_carrier_and_monoid.gwen",
+            1,
             include_str!("../../../examples/general/open_carrier_and_monoid.gwen"),
         ),
         (
             "xing_dependent_and_noether_laws.gwen",
+            1,
             include_str!("../../../examples/general/xing_dependent_and_noether_laws.gwen"),
+        ),
+        (
+            "canon/01_kernel_canon.gwen",
+            9,
+            include_str!("../../../examples/general/canon/01_kernel_canon.gwen"),
+        ),
+        (
+            "canon/02_dissipation_canon.gwen",
+            1,
+            include_str!("../../../examples/general/canon/02_dissipation_canon.gwen"),
+        ),
+        (
+            "canon/03_structure_canon.gwen",
+            1,
+            include_str!("../../../examples/general/canon/03_structure_canon.gwen"),
+        ),
+        (
+            "canon/04_communication_canon.gwen",
+            1,
+            include_str!("../../../examples/general/canon/04_communication_canon.gwen"),
+        ),
+        (
+            "canon/05_alignment_canon.gwen",
+            1,
+            include_str!("../../../examples/general/canon/05_alignment_canon.gwen"),
         ),
     ];
 
-    for (name, src) in cases {
+    for (name, expected_chapters, src) in cases {
         let mut sess = GeneralSession::with_bootstrap().unwrap();
         let bundle = sess
             .compile(src)
             .unwrap_or_else(|e| panic!("{name} failed to compile: {e:?}"));
-        assert_eq!(bundle.chapters.len(), 1, "{name} should produce 1 chapter");
-        let ch = &bundle.chapters[0];
-        assert!(
-            ch.dual_edition_verified,
-            "{name} must pass dual-edition ZH/EN bit-identity"
-        );
         assert_eq!(
-            ch.wall_bits, 0,
-            "{name} must be pure Li wall (wall_bits == 0), got {}",
-            ch.wall_bits
+            bundle.chapters.len(),
+            expected_chapters,
+            "{name} should produce {expected_chapters} chapter(s)"
         );
+        for ch in &bundle.chapters {
+            assert!(
+                ch.dual_edition_verified,
+                "{name} chapter {} must pass dual-edition ZH/EN bit-identity",
+                ch.id
+            );
+            assert_eq!(
+                ch.wall_bits, 0,
+                "{name} chapter {} must be pure Li wall (wall_bits == 0), got {}",
+                ch.id, ch.wall_bits
+            );
+        }
     }
 }
