@@ -34,6 +34,40 @@ The first three checks use one lookup table. The third gets no answer because th
 
 [`solve`](Dao/Core/Kernel/FiniteReading.lean) also returns the proof fields elided by `_` above. Both witnesses belong to the supplied list. A reader is correct on every listed row and abstains on unseen records. The [Wen consumer](../wen/proofs/ReadingFromWen.lean) turns the conflict into a proof that even a proposition-valued reader would fail. Try changing one signal of `blocked` to make the last check fail.
 
+### When several actions could work
+
+Two print rooms each have two slots. Where should the one extra slot go? At loads `(3, 2)` and `(2, 3)`, even the sum **and** the peak agree, but the extra slot must go to opposite rooms. On the [five rows in this example](Dao/Test/ResponseClient.lean), knowing the northern count alone suffices. Try adding `(3, 3)`. Now even the whole record cannot make five slots enough.
+
+Import [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) for this problem. All three calls use the same first four arguments, `states menu ok see`. Supply decidable acceptability and equality of readings.
+
+| What you need | Entry point | What the caller receives |
+|---|---|---|
+| Decide at one reading | `ask states menu ok see z` | `pick` with membership and a guarantee for every matching row, `blocked` with a checkable obstruction, or `unseen` |
+| Test a proposed signal on all rows | `solve states menu ok see` | A blocked report or a reusable partial reader with a proof of `CorrectAt` for every input |
+| Already proved `SplitsAll` | `rule states menu ok see proof z` | The answer at `z` and its proof, without checking unrelated reports |
+
+Use `reply.obstruction?` to carry the failing rows to another proposed signal. Keep the table, menu and acceptance test fixed. A replacement signal must separate at least one pair in **each** obstruction across the whole table. An extra message that keeps the original reading need only split the remaining conflicts. A blocked menu can omit a useful action.
+
+For choices with a deadline, pass `TimelyOK ok probe` as the acceptance test and `probe.probeOut` as the signal. This checks delay and cost. You still need permission to make the observation. See [the three-door example](Dao/Test/ResponseClient.lean) and [the timing criterion](Dao/Alignment/Theory/TimelyObservation.lean).
+
+### Using the SDK from another Lake project
+
+Use [the same toolchain](lean-toolchain). In a project beside `theories`, add this dependency to `lakefile.toml` and import just the modules you use.
+
+```toml
+[[require]]
+name = "daoCoreIsolated"
+path = "../theories/formal/core-isolated"
+```
+
+The [reading client](Dao/Test/ReadingClient.lean) and [action client](Dao/Test/ResponseClient.lean) exercise the import paths, proof types and behavior we intend to preserve. With the matching Lean toolchain installed, run them without Mathlib from the repository root.
+
+```bash
+(cd formal/core-isolated && lake --offline test)
+```
+
+For the new finite action API, clients may rely on the guarantees above. Search order, tie-breaking and which valid obstruction is returned may change.
+
 ### Choose your path
 
 | Rank | What you want to do | Where to start |

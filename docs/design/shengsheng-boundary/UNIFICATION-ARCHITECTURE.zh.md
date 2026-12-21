@@ -199,7 +199,7 @@ Dao.Alignment.ShengshengBoundary          (严格 #[] 零公理，零 .injEq pro
    - **价值**：用一个零外部公理的完整闭环，证明物理冲击、观测时点、必保权利与兼容域四者互相牵动。
 
 7. **[P1] `erosionRefutesTimelyCorrection`（带完整假设的跨模块消费桥梁）**
-   - **内容**：消费 [`CompoundingLockIn.bearerRevisionDeadline`](../../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean#L537) 与 [`TimelyObservation.agencyShortfallRefutesCorrection`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L280)，在全部严格前提下（`0 < drain`、`0 < revCost`、`revCost ≤ initAgency`、非空占据细胞见证 `hs : Cell B q z s`、预算上界 `e.agency s ≤ erodingAgency initAgency drain t`、以及可行纠偏最小代价 `∀ a, OK s a → revCost ≤ e.probeCost + e.actionCost a`），证出只要 `revisionDeadline initAgency revCost drain < t`，则：
+   - **内容**：消费 [`CompoundingLockIn.bearerRevisionDeadline`](../../../formal/Dao/Alignment/Theory/CompoundingLockIn.lean#L537) 与 [`TimelyObservation.agencyShortfallRefutesCorrection`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)，在全部严格前提下（`0 < drain`、`0 < revCost`、`revCost ≤ initAgency`、非空占据细胞见证 `hs : Cell B q z s`、预算上界 `e.agency s ≤ erodingAgency initAgency drain t`、以及可行纠偏最小代价 `∀ a, OK s a → revCost ≤ e.probeCost + e.actionCost a`），证出只要 `revisionDeadline initAgency revCost drain < t`，则：
      $$\neg \exists \pi,\; \operatorname{TimelyContingentCorrection}\ B\ q\ OK\ z\ e\ \pi.$$
    - **价值**：补全缺口后使两个既有 `Dao.Alignment` 模块真正形成函数级前输出喂后前提的因果接力（不冒充全新理论）。
 

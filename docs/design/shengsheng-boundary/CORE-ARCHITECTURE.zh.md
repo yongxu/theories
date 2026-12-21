@@ -88,7 +88,7 @@ $$W_R := \nu Z.\ H^\#(X) \land \bigl(\exists a,\ K_Z(X, a)\bigr) \land \forall a
 - **完备占格观测与动作优先秩序**：每个已占信息单元 $\operatorname{Cell}(D, \text{obs}, z)$ 显式记录其**相容物理区档案 + 正见证 + 已排除区**（不再遗漏 `{Slip, Doomed}` 混合非自由格），将 `OPEN_LOCUS` 细分为 `witnessed_ambiguity | insufficient_evidence | checker_unavailable | normative_disagreement`；决策时先查拟议动作（或公共安全退路）是否在 $K(z)$ 与 $W_R$ 内，绝不一刀切「雾中禁一切不可逆动作」（两湖模型中小湖收船本身就是不可逆救生动作）；可逆试探须在剩余截止期与预算内具备**同一观测兼容的条件恢复策略**（[`TimelyObservation`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)），并将多次小试的累积消耗记入状态；越界后须有止损/撤离/救济语义而非一律瘫痪。
 - **防监控 `EpistemicFloor`**：撤回对 [`Openness.SealingConstraint`](../../../formal/Dao/Core/Kernel/Openness.lean#L281-L309) 的误用；仅保护「特定可质疑、与裁决相关且可在需要前通过等效渠道取得的关键区分」，并将**隐私、删除权与拒绝权**显式列为受平等保护的承受者条件 $F_b$。
 - **守界者非主权义务（G1–G6）**：G1（无守界反事实下的摩擦与隐私入账）、G2（独立窄授权理由）、G3（从实际因果影响导出的 `AirGapCut`）、G4（有效恢复承受者能动性的实质放权，排除 `D` 步锁 + `1` 步放的循环）、G5（承受者受自身真实观测历史约束的对抗复议策略 `BearerRevisable`）、G6（守界开销不耗尽复议预算及六条义务的联合可行性检验）。
-- **构造性 vs. 可执行双栏契约（P0-7）**：命题层严守 `#[]` 零公理点态 `↔`（避开 `funext` / `propext`；`¬ V → L_adv` 不作构造等价；无稳定性的无分裂逆命题不取；集收缩与严格比较均以显式构造见证表述）；执行层另要求有限列表、可判定比较、显式燃料/降度量与具体策略选择器（如 [`timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L237-L265)）。
+- **构造性 vs. 可执行双栏契约（P0-7）**：命题层严守 `#[]` 零公理点态 `↔`（避开 `funext` / `propext`；`¬ V → L_adv` 不作构造等价；无稳定性的无分裂逆命题不取；集收缩与严格比较均以显式构造见证表述）；执行层另要求有限列表、可判定比较、显式燃料/降度量与具体策略选择器（如 [`timelyObservationPointwiseFiniteIff`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean)）。
 
 ---
 

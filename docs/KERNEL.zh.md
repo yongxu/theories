@@ -104,6 +104,8 @@
 
 **能到达，谁能选到？** [`Can`](../formal/Dao/Core/Kernel/Guarantee.lean) 要先选一个可用动作，然后它的每个可能结果都得合格。`transfersIff` 刻画了在这里定义的正性语言中，哪些条件能让所有最大不动点保证传给另一系统。[双向匹配仍会失败的例子](../formal/Dao/Core/Communication/CrossModelResourceControl.lean)中，成功和陷阱成了同一动作的两个结果。沿每条路径另找见证，不能代替事先选定动作。若选择还受当时所知限制，要再证明同读数时如何选，见[接力](../formal/Dao/Core/Kernel/Handoff.lean)和[共同读出](../formal/Dao/Core/Kernel/CommonReading.lean)。
 
+**读数够不够选一个动作？** 三扇门，每次封一扇。任意两种情形都能找到一扇共同开着的门，三种放在一起却没有。从表里给每个候选动作各挑一条否决它的记录，合成一组反例。若表有限、行动条件可判定、信号可判等，凭信号选得出可行动作，当且仅当每组反例里至少有两行信号不同。替换读数时须看全表。保留原读数再加消息时，只剩原来同读的反例要拆开。见 [`repairIff` 和 `sharp`](../formal/Dao/Core/Kernel/FiniteResponse.lean) 与[哪一次才要追问](design/REASON-IN-USE.zh.md#finite-actions)。
+
 **什么时候还来得及？** [小湖](../formal/Dao/Core/Models/LandedCatch.lean)第二网后还剩一对亲鱼，收船却要再损失一尾。要留下那一对，最晚第一网后就得收船。换一个过程，需重新核对[干预和耗用的时序](../formal/Dao/Core/Dissipation/Deadlines.lean)。
 
 ---
