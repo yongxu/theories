@@ -252,7 +252,7 @@ class TestPilotV2(unittest.TestCase):
                 cite("GatedRuntime", "gatedRuntimeProcess"), cite("AuditGuard", "AuditSafe"),
             ],
             "ViabilityKernel": [cite("Fixpoint", "ViabilityKernel"), cite("JointKernel", "CanStep")],
-            "QuoteSeam.wellStratified": [cite("SituationOperator", "QuoteSeam.wellStratified")],
+            "QuoteSeam.wellStratified": [cite("Carrier", "QuoteSeam.wellStratified")],
             "WriteClosure": [
                 cite("Observation", "WriteClosure", "AirGapCut"),
                 cite("CoAlignment", "brakeSafe brakeRecover"),

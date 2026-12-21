@@ -231,7 +231,7 @@
       "def_cards_w": [],
       "def_cards_l": [
         "`StaticXiang proj P`：即 `Observation.Closed (fun x y => proj x = proj y) P`；`GlobalSection A`：`∃ global, ∀ k, A.admissible k global`（`ZiOperator.lean / HorizonAtlas.lean`）。",
-        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`SituationOperator.lean:129-130`, `ZiOperator.lean / CoupledWeb.lean`）。"
+        "`QuoteSeam.wellStratified`：即 `quoteDepth < maxQuoteDepth`；`ZiRetentive`：单步保底关系；`ZiMacroCoherent`：静态闭合与动态商映射并存；`ViableBasin`：守卫下最大不动点存续集（`Carrier.lean:55-56`, `ZiOperator.lean / CoupledWeb.lean`）。"
       ],
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 567 decls)."
     },

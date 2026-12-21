@@ -1,13 +1,13 @@
 {
   "schema": "open-mirror-nanoda-receipts-bundle/v1",
-  "generated_at_utc": "2026-12-20T14:58:46Z",
-  "base_commit": "6b7baf0d87",
+  "generated_at_utc": "2026-12-21T08:46:14Z",
+  "base_commit": "f966b46802",
   "runner_settings": {
     "num_threads": 2,
     "timeout_s": 180,
     "sequential": true,
-    "nanoda_bin": "/Users/ren/.local/bin/nanoda_bin",
-    "lean4export_bin": "/Users/ren/.local/bin/lean4export",
+    "nanoda_bin": "nanoda_bin",
+    "lean4export_bin": "lean4export",
     "formal_dir": "formal"
   },
   "summary": {
@@ -23,18 +23,18 @@
       "case_id": "R2-ADV-04",
       "module": "Dao.Core.Structure.CoupledWeb",
       "source_path": "formal/Dao/Core/Structure/CoupledWeb.lean",
-      "source_sha256": "7f518cffee81ac7b96417ebcf175596b23cf01349226b2201d01df8cca78d48e",
+      "source_sha256": "1fd3a7ce188b035f264ae32466c418c25581d2c2b40837db0d3899c042388b28",
       "target_declaration": "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
       "target_statement_info": {
         "declaration": "Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Core/Structure/CoupledWeb.lean",
+        "source_path": "formal/Dao/Core/Structure/CoupledWeb.lean",
         "start_line": 182,
         "end_line": 200,
         "header_text": "theorem ziComposeEmergesMacroZi\n    {Idx : Type u} {MicroS MicroOut : Type z}\n    {JointS : Type v} {MacroOut : Type y} {Act : Type w}\n    {Chan ChanVal : Type x}\n    {Patch : Type u} {Claim : Type v} {AtlasVal : Type w} {V : Type q}\n    (W : CoupledZiWeb Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V)\n    (sectionMap : MacroOut → JointS) (hSection : ∀ b, W.macroHorizon (sectionMap b) = b)\n    (hP1Dyn : ∀ s₁ s₂, W.macroHorizon s₁ = W.macroHorizon s₂ → ∀ a,\n      W.macroHorizon (W.jointNext s₁ a) = W.macroHorizon (W.jointNext s₂ a))\n    (hP1Guard : StaticXiang W.macroHorizon W.toMacroZi.guard)\n    (hP2Net : ∀ s a, W.allowed s a → W.scale.le (W.pooledDraw s a) (W.pooledSupply s a))\n    (hP3Glue : GlobalSection W.atlas)\n    (hP4Lift : W.microStratum < W.macroStratum)\n    {s₀ : JointS} (hInitFloor : W.scale.le W.pooledFloor (W.pooledStorage s₀)) :\n    (QuoteSeam.wellStratified ⟨W.microStratum, W.macroStratum, none⟩ ∧\n      W.microStratum ≠ W.macroStratum) ∧\n    ZiRetentive W.toMacroZi ∧\n    ZiMacroCoherent W.toMacroZi W.jointNext W.toMacroZi.guard ∧\n    W.toMacroZi.ViableBasin s₀",
         "formal_statement_sha256": "aecd75287f8ff05a014062e09b6443108baa8110c062f21fe73894934a03489c"
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 14441,
+      "elapsed_ms": 7547,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 567 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -48,7 +48,7 @@
         "lean_version": "4.30.0-rc2",
         "target": "Dao.Core.Structure.CoupledWeb",
         "source_path": "formal/Dao/Core/Structure/CoupledWeb.lean",
-        "source_sha256": "7f518cffee81ac7b96417ebcf175596b23cf01349226b2201d01df8cca78d48e",
+        "source_sha256": "1fd3a7ce188b035f264ae32466c418c25581d2c2b40837db0d3899c042388b28",
         "export_sha256": "231900d384d11aa0d209f67e0f504528af1d9f0971490e4c177605bc95f40731",
         "declarations": [
           "Dao.Core.Kernel.Unit.ofZi",
@@ -113,8 +113,8 @@
         "returncode": 0,
         "stdout_summary": "Checked 567 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:56:43Z",
-        "receipt_digest_sha256": "bc35e965d8eb0f3ef38b3c807e3c2a7efcc5e86c0a3162e25f3c09afd36b5701"
+        "timestamp_utc": "2026-12-21T08:44:55Z",
+        "receipt_digest_sha256": "d757a9ba2278d49b1be91df494a5e7c6bbdffa9ab7429d58d7eac64a3846ecf1"
       }
     },
     {
@@ -125,14 +125,14 @@
       "target_declaration": "Dao.Core.Kernel.Continuation.extensionIff",
       "target_statement_info": {
         "declaration": "Dao.Core.Kernel.Continuation.extensionIff",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Core/Kernel/Continuation.lean",
+        "source_path": "formal/Dao/Core/Kernel/Continuation.lean",
         "start_line": 101,
         "end_line": 105,
         "header_text": "theorem extensionIff (step : S → A → S) (ask : C → S → Prop)\n    (extra : S → B → S) (more : D → S → Prop) :\n    (∀ s t, Same (extendStep step extra) (extendAsk ask more) s t ↔ Same step ask s t) ↔\n      (∀ s t, Same step ask s t → ContextEq more s t) ∧\n      (∀ s t, Same step ask s t → ∀ b, Same step ask (extra s b) (extra t b))",
         "formal_statement_sha256": "35134a81a0049085c4c1c75fb4f8b7905c49cd6a87bf7cfe00906c8261634cd2"
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7586,
+      "elapsed_ms": 4609,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 96 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -170,7 +170,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 96 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:56:51Z",
+        "timestamp_utc": "2026-12-21T08:44:59Z",
         "receipt_digest_sha256": "a7a36bb2bdd3ebceaec539b2c59d00d3613233d62c67d91baf0d01cd8ecc3028"
       }
     },
@@ -182,7 +182,7 @@
       "target_declaration": null,
       "target_statement_info": null,
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7192,
+      "elapsed_ms": 4809,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 385 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -354,7 +354,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 385 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:56:58Z",
+        "timestamp_utc": "2026-12-21T08:45:04Z",
         "receipt_digest_sha256": "f45f59c7c3604a1d7678b978d5e65817e1826c937ce6f03030549c76167199a2"
       }
     },
@@ -366,7 +366,7 @@
       "target_declaration": null,
       "target_statement_info": null,
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7061,
+      "elapsed_ms": 4907,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 701 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -422,7 +422,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 701 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:57:05Z",
+        "timestamp_utc": "2026-12-21T08:45:09Z",
         "receipt_digest_sha256": "0e3b39159561181f0448a853ae655a7724d4016f2811d9a60706de451d3212ec"
       }
     },
@@ -434,7 +434,7 @@
       "target_declaration": null,
       "target_statement_info": null,
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7323,
+      "elapsed_ms": 4927,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 457 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -557,7 +557,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 457 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:57:13Z",
+        "timestamp_utc": "2026-12-21T08:45:14Z",
         "receipt_digest_sha256": "5ec31623f15543dcd1933c677909d14b880a9d940b5b4b146f96b219f9a56f47"
       }
     },
@@ -569,14 +569,14 @@
       "target_declaration": "Dao.Analysis.Decision.Blackwell.dominatesIff",
       "target_statement_info": {
         "declaration": "Dao.Analysis.Decision.Blackwell.dominatesIff",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Analysis/Decision/Blackwell.lean",
+        "source_path": "formal/Dao/Analysis/Decision/Blackwell.lean",
         "start_line": 204,
         "end_line": 207,
         "header_text": "theorem dominatesIff {Θ Y Z : Type}\n    [Fintype Θ] [Fintype Y] [Fintype Z]\n    (P : FinKernel Θ Y) (Q : FinKernel Θ Z) :\n    Dominates P Q ↔ ∃ K : FinKernel Y Z, compKernel P K = Q",
         "formal_statement_sha256": "f153475338578dbd354221d089c2ffde1065ea07fe96c3d5337ca67efc96a325"
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 37832,
+      "elapsed_ms": 30078,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 24381 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -633,7 +633,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 24381 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:57:50Z",
+        "timestamp_utc": "2026-12-21T08:45:44Z",
         "receipt_digest_sha256": "1e6c9fabf783cdabf3a4578165be7634fda57a95013eba8844b2e7aa7421e47c"
       }
     },
@@ -645,7 +645,7 @@
       "target_declaration": null,
       "target_statement_info": null,
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 31738,
+      "elapsed_ms": 14547,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 13493 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -697,7 +697,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 13493 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:58:22Z",
+        "timestamp_utc": "2026-12-21T08:45:58Z",
         "receipt_digest_sha256": "374270bf7d497c8157ccea2ad406a5773b1e53e321d4540af48027793e7041de"
       }
     },
@@ -709,14 +709,14 @@
       "target_declaration": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
       "target_statement_info": {
         "declaration": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Core/Kernel/Boundaries.lean",
+        "source_path": "formal/Dao/Core/Kernel/Boundaries.lean",
         "start_line": 68,
         "end_line": 73,
         "header_text": "theorem soundPrefixMonitorPassesBad {Tr : Type u} {Q : Type v}\n    (prefixOf : Nat → Tr → Q) (T : Nat) {TailProp : Tr → Prop}\n    {tGood tBad : Tr} (hAgree : prefixOf T tGood = prefixOf T tBad)\n    (hYes : TailProp tGood)\n    (refutes : Q → Bool) (hSound : ∀ t, TailProp t → refutes (prefixOf T t) = false) :\n    refutes (prefixOf T tBad) = false",
         "formal_statement_sha256": "297d87290772a7512e87a1fc693742fac4f26ea82a9d25e3bd892b68f20f6393"
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 8423,
+      "elapsed_ms": 4955,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 96 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -771,7 +771,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 96 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:58:31Z",
+        "timestamp_utc": "2026-12-21T08:46:03Z",
         "receipt_digest_sha256": "580c2be43ba3e2cb4b171b46e776c341a7f2fb60815fd7c05579448cf7941cf3"
       }
     },
@@ -783,7 +783,7 @@
       "target_declaration": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
       "target_statement_info": {
         "declaration": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Core/Kernel/Observation.lean",
+        "source_path": "formal/Dao/Core/Kernel/Observation.lean",
         "start_line": 260,
         "end_line": 265,
         "header_text": "theorem agreeRefutesClosedCert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop}\n    {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)\n    (cert : U → Prop) (hClosed : Closed Agree cert) :\n    ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧\n    ((∀ u, PropU u → cert u) → cert u₂) ∧\n    ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))",
@@ -792,7 +792,7 @@
       "additional_target_statement_infos": {
         "Dao.Core.Kernel.Observation.leastOfRoom": {
           "declaration": "Dao.Core.Kernel.Observation.leastOfRoom",
-          "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Core/Kernel/Observation.lean",
+          "source_path": "formal/Dao/Core/Kernel/Observation.lean",
           "start_line": 456,
           "end_line": 459,
           "header_text": "theorem leastOfRoom {C : Type u} {ds rest : List C} {eligible : (C → Nat) → Prop}\n    {better : (C → Nat) → (C → Nat) → Prop}\n    (rising : Rising ds better) (room : Room ds rest eligible) {o : C → Nat}\n    (optimum : Frontier eligible better o) : Least rest eligible o",
@@ -800,7 +800,7 @@
         }
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7344,
+      "elapsed_ms": 4986,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 474 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -997,7 +997,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 474 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:58:38Z",
+        "timestamp_utc": "2026-12-21T08:46:08Z",
         "receipt_digest_sha256": "0e8c01ee54e4263d24205e1434441fdc2b611f57107f8cdf0267d2e3c0dbf9c6"
       }
     },
@@ -1009,14 +1009,14 @@
       "target_declaration": "Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation",
       "target_statement_info": {
         "declaration": "Dao.Alignment.Theory.CoAlignment.constitutionalBrakePreservation",
-        "source_path": "/Users/ren/.gemini/antigravity/worktrees/0a4a3511-28c7-439d-b0c7-1fa6af830dba/swarm-integration-author-347388d7/formal/Dao/Alignment/Theory/CoAlignment.lean",
+        "source_path": "formal/Dao/Alignment/Theory/CoAlignment.lean",
         "start_line": 601,
         "end_line": 607,
         "header_text": "theorem constitutionalBrakePreservation\n    {V : Type} (G : WriteGraph V) {keyAnchor : V} {aiPolicyWrite : V → Prop}\n    (cut : AirGapCut G aiPolicyWrite keyAnchor)\n    (s₀ : ConstitutionalBrakeState) (hInit : brakeSafe s₀) :\n    ¬ WriteClosure G aiPolicyWrite keyAnchor ∧\n    ViabilityKernel constitutionalBrakeProcess brakeSafe s₀ ∧\n    OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀",
         "formal_statement_sha256": "7f72a3bfbc964954c1b22853ae249c9b719a5eec8bc6c294fa8827ed01fe9deb"
       },
       "status": "DUAL_KERNEL_VERIFIED",
-      "elapsed_ms": 7702,
+      "elapsed_ms": 5008,
       "verification_valid": true,
       "verification_error_code": "OK",
       "verification_note": "Verified 799 declarations via independent checker nanoda_bin (nanoda_bin 0.4.33).",
@@ -1347,7 +1347,7 @@
         "returncode": 0,
         "stdout_summary": "Checked 799 declarations with no errors",
         "stderr_summary": "",
-        "timestamp_utc": "2026-12-20T14:58:46Z",
+        "timestamp_utc": "2026-12-21T08:46:13Z",
         "receipt_digest_sha256": "945fcac48fb57cff0bf55b21e6e71d5928bb75360a9ae377fad2b5598067baee"
       }
     }

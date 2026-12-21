@@ -9,9 +9,13 @@
   - **Form B:** [`PILOT-SHEET-FORM-B.zh.md`](PILOT-SHEET-FORM-B.zh.md) (`seed`: `wen-mirror-pilot-v2-form-b-2026-12-20`) — swaps the **4 bridged items** from Arm W to Arm L (all 8 items displayed as raw Lean 4 signatures with symmetric definition cards) so a **separate future human cohort** can compare Arm W vs Arm L on the exact same 4 bridged theorems.
 - **Single-human crossover warning:** **A single human (`N = 1`, including Ren) MUST NOT take both Form A and Form B.** Completing Form A exposes all 8 claims and defects; taking Form B afterwards measures memory carryover, not arm readability. Assign **one** form per human.
 - **Wave 3 live status (`STRICT_LIVE`, Shot 1.5 preserved verbatim, 8/8 full-module `perm=[]` zero-axiom):** Generated via strict fail-closed `build_pilot_pack.py` preserving verbatim `daoli-wen-skin` Shot 1.5 output on all 4 Form A Arm W items (`闭蕴破证`, `合核极`, `验过坏`, `余地至低`) and all 8/8 **full-module** strict `perm=[]` `nanoda_bin` receipts (zero `*.injEq` disclosures!); **0 placeholders, 0 spoilers**, `pilot_runs_ledger.jsonl` strictly **`0` bytes**.
-  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `c4553b763cc3f672d92d97b147e3066d372b2ce4b95e0fd28cda5cf3e0dd2ca9`
-  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `d40a6b997f452ca10cbd27444280c48fd2bf19fe7f08cc486c1fdfccdb671ed1`
-  - `PILOT-KEY.json` file SHA-256: `5447f8a9f477b8e23052fde14300e698d5d6eb3c6021b7b7779fa875ff45cdf0` (canonical SHA-256: `4ed3d52e54e17621ce51b35578c35c6f1cc1e5730afb9004d66785d44507ee23`)
+  - `PILOT-SHEET.zh.md` (Form A) SHA-256: `64ba37a7549688d70ae1a5a6e3303a456aff4b8bf6e198e838807aad74232769`
+  - `PILOT-SHEET-FORM-B.zh.md` (Form B) SHA-256: `14ee535b571a10dbc4ccc0ef967049ca248cf865c5b44d9219364e89a7b5b60d`
+  - `PILOT-KEY.json` file SHA-256: `f046f2c3764238d4785da5022c68c99f698955512068730114a7b95e1a545ce9` (canonical SHA-256: `bf1c99eaf993839a2ea7f3341f0aac868789d8c723d123297c4f350e367387f6`)
+
+### Refresh before the first response (2026-12-21)
+
+The ledger was empty. Moving `QuoteSeam.wellStratified` to [Carrier](../../../formal/Dao/Core/Structure/Carrier.lean) changed one definition reference on each sheet. Rebuilding from the live Rust output and the [new receipts](../../mirror/nanoda-receipts-v1/README.md) preserved every other byte on both sheets. Only hashes changed in the key, including the receipt digest for the new import in `CoupledWeb`. The theorem text, eight items, arm assignments, shuffling seeds, answers, scoring and stop rule are unchanged. This refresh records no participant result.
 
 ### Source corrections before the first recorded run (2026-12-20)
 

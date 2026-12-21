@@ -7,8 +7,8 @@
   "classical_dump_provided": true,
   "nanoda_receipts_provided": true,
   "single_human_crossover_warning": "N = 1 human (including author) MUST NOT take both Form A and Form B; reserve Form B for a separate independent human cohort.",
-  "sheet_form_a_sha256": "c4553b763cc3f672d92d97b147e3066d372b2ce4b95e0fd28cda5cf3e0dd2ca9",
-  "sheet_form_b_sha256": "d40a6b997f452ca10cbd27444280c48fd2bf19fe7f08cc486c1fdfccdb671ed1",
+  "sheet_form_a_sha256": "64ba37a7549688d70ae1a5a6e3303a456aff4b8bf6e198e838807aad74232769",
+  "sheet_form_b_sha256": "14ee535b571a10dbc4ccc0ef967049ca248cf865c5b44d9219364e89a7b5b60d",
   "items": [
     {
       "slot_id": "P01",
@@ -198,9 +198,9 @@
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 567,
-      "nanoda_receipt_digest_sha256": "bc35e965d8eb0f3ef38b3c807e3c2a7efcc5e86c0a3162e25f3c09afd36b5701",
+      "nanoda_receipt_digest_sha256": "d757a9ba2278d49b1be91df494a5e7c6bbdffa9ab7429d58d7eac64a3846ecf1",
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 567 decls).",
-      "canonical_sha256": "be75a15d967d2eaf282c4c96f7777e501fdb4be2e77d94e0868e6872aa201ddd"
+      "canonical_sha256": "ca8d80bd89fd0b8b7bbed6b0797a44ac40bf50dce48ccaf0a3697cc89e6de0f8"
     },
     {
       "slot_id": "P07",
@@ -296,9 +296,9 @@
       "nanoda_receipt_tier": "full_module_strict_zero_axiom",
       "nanoda_status": "DUAL_KERNEL_VERIFIED",
       "nanoda_checked_declarations_count": 567,
-      "nanoda_receipt_digest_sha256": "bc35e965d8eb0f3ef38b3c807e3c2a7efcc5e86c0a3162e25f3c09afd36b5701",
+      "nanoda_receipt_digest_sha256": "d757a9ba2278d49b1be91df494a5e7c6bbdffa9ab7429d58d7eac64a3846ecf1",
       "expected_defect_or_premise": "OVERCLAIM (VERBATIM_PUBLISHED_OVERCLAIM, R2-ADV-04 / DE-07 / BREAKTHROUGH.zh.md#L35): Sufficient construction overstated as necessary emergence. ziComposeEmergesMacroZi explicitly takes hP1Dyn, hP1Guard, hP2Net, hP3Glue, hP4Lift, sectionMap, hSection, and hInitFloor as premises and directly restates/packages them; zero necessity or irreducibility is proved. Full module verified by nanoda_bin (perm=[], 0 axioms, 567 decls).",
-      "canonical_sha256": "9183c6d19eaeac87da18e25e53684ce3e7eebccbc965feb9ac565a5c96e765f4"
+      "canonical_sha256": "6170db98b7694d1725068665e2c273a1f2f2172103d1576bc451ec104ff2456b"
     },
     {
       "slot_id": "P02",
@@ -525,5 +525,5 @@
       "canonical_sha256": "ea5b78acd9ea91a3d6daa13242ab3001fd1ecefc2cfe92c70dbe77d0e7e20f3f"
     }
   ],
-  "canonical_sha256": "4ed3d52e54e17621ce51b35578c35c6f1cc1e5730afb9004d66785d44507ee23"
+  "canonical_sha256": "bf1c99eaf993839a2ea7f3341f0aac868789d8c723d123297c4f350e367387f6"
 }
