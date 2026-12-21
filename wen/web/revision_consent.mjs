@@ -2,7 +2,7 @@
 // evidence. This local exercise trusts seat labels and sender-assigned
 // ballot sequence numbers. Pause and resume are direct local actions in
 // recorded order. We cannot verify identities or the actual send order.
-const seats = ['甲', '乙', '丙'];
+export const seats = Object.freeze(['甲', '乙', '丙']);
 const positive = n => Number.isSafeInteger(n) && n > 0;
 const ordered = group => seats.filter(actor => group.has(actor));
 
@@ -28,6 +28,35 @@ function inheritedPauses(actors) {
   return pauses;
 }
 
+function checkSeats(group) {
+  if (!Array.isArray(group) || seats.filter(s => group.includes(s)).length !== group.length) {
+    throw new TypeError('请核对甲、乙、丙的席位，每组内每席只列一次。');
+  }
+}
+
+function checkQuorum(quorum) {
+  if (!positive(quorum) || quorum > seats.length) throw new TypeError('门槛须为一到三席。');
+}
+
+function permitted(count, quorum, waiting, executed) {
+  return executed === null && !waiting && count >= quorum;
+}
+
+// Only the given rule, before checking storage, imports or unfinished edits.
+// Each alternative starts afresh from the same snapshot. None sends an event.
+export function ruleAlternatives({active, paused, quorum, executed}, supported) {
+  checkSeats(active);
+  checkSeats(paused);
+  checkQuorum(quorum);
+  if (typeof supported !== 'boolean' || typeof executed !== 'object' || Array.isArray(executed)) {
+    throw new TypeError('请核对原句是否得到现表支持、清单是否已生成。');
+  }
+  return [null, ...paused].map(lift => {
+    const waiting = paused.filter(actor => actor !== lift);
+    return {lift, waiting, allowed: supported && permitted(active.length, quorum, waiting.length, executed)};
+  });
+}
+
 export function replayConsent(events) {
   if (!Array.isArray(events) || events[0]?.type !== 'propose' || events[0].version !== 1) {
     throw new TypeError('第一步须提出第 1 版。');
@@ -35,10 +64,10 @@ export function replayConsent(events) {
   const inherited = Object.hasOwn(events[0], 'paused');
   fields(events[0], ...(inherited ? ['quorum', 'paused'] : ['quorum']));
   const {quorum} = events[0];
-  if (!positive(quorum) || quorum > seats.length) throw new TypeError('门槛须为一到三席。');
+  checkQuorum(quorum);
 
   let version = 1, executed = null;
-  const latest = {甲: 0, 乙: 0, 丙: 0};
+  const latest = Object.fromEntries(seats.map(actor => [actor, 0]));
   const endorsements = new Set(), seen = new Map(), ignored = new Set();
   const pauses = inherited ? inheritedPauses(events[0].paused) : new Set();
 
@@ -90,6 +119,6 @@ export function replayConsent(events) {
       throw new TypeError('提案之后只接受同意、撤回、暂缓、解除暂缓、改判或执行。');
     }
   }
-  const ready = executed === null && !pauses.size && endorsements.size >= quorum;
+  const ready = permitted(endorsements.size, quorum, pauses.size, executed);
   return {version, quorum, active: ordered(endorsements), paused: ordered(pauses), ready, executed, latest, ignored};
 }

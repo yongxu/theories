@@ -14,7 +14,7 @@ from wen.bridges import verify_bridges as bridges  # noqa: E402
 COMPARE = r"""
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {replayConsent} from './wen/web/revision_consent.mjs';
+import {replayConsent, ruleAlternatives} from './wen/web/revision_consent.mjs';
 
 const rows = JSON.parse(readFileSync(process.argv[1], 'utf8'));
 const seats = ['甲', '乙', '丙'];
@@ -25,7 +25,7 @@ function snapshot(events) {
   return {quorum, active, paused, ready};
 }
 
-let row = 0;
+let row = 0, withdrawals = 0, voteOnlyErrors = 0;
 for (const quorum of [1, 2, 3]) for (const active of groups) for (const paused of groups) {
   // Replay the same witness as Lean, which stores the newest event first.
   const events = [
@@ -38,6 +38,9 @@ for (const quorum of [1, 2, 3]) for (const active of groups) for (const paused o
   const [initial, ...steps] = rows[row++];
   assert.deepEqual(initial, {quorum, active, paused, ready: !paused.length && active.length >= quorum});
   assert.deepEqual(snapshot(events), initial);
+  const cases = ruleAlternatives(replayConsent(events), true);
+  assert.deepEqual(cases.map(c => c.lift), [null, ...paused]);
+  assert.equal(cases[0].allowed, initial.ready);
   assert.equal(steps.length, 12);
   let col = 0;
   for (const actor of seats) for (const type of ['endorse', 'withdraw', 'pause', 'resume']) {
@@ -50,9 +53,21 @@ for (const quorum of [1, 2, 3]) for (const active of groups) for (const paused o
       assert.throws(next, err => err.constructor === Error && /暂缓/.test(err.message), label);
     } else {
       assert.deepEqual(next(), expected, label);
+      if (type === 'resume') {
+        const alternative = cases.find(c => c.lift === actor);
+        assert.deepEqual(alternative.waiting, expected.paused);
+        assert.equal(alternative.allowed, expected.ready);
+      }
+      if (type === 'withdraw' && active.includes(actor)) {
+        withdrawals++;
+        const pivotal = initial.ready !== expected.ready;
+        if ((active.length === quorum) !== pivotal) voteOnlyErrors++;
+        assert.equal(pivotal, !paused.length && active.length === quorum);
+      }
     }
   }
 }
+assert.deepEqual([withdrawals, voteOnlyErrors], [288, 84]);
 assert.equal(row, 192);
 assert.equal(rows.length, row);
 """
