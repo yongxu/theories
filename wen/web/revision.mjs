@@ -51,18 +51,30 @@ function showTable({record, rule, report}) {
   $('question').textContent = table.question;
   $('scope').textContent = table.observer + ' · ' + table.scope;
   $('row-count').textContent = table.rows.length + ' 种情形';
+  // Labels and answers may themselves disclose a counterexample. Before the
+  // reader commits, reveal only the observations designated by this table.
+  const columns = round ? table.columns : table.columns.filter(c => table.visible.includes(c.id));
+  $('table-title').textContent = round ? '核对全部材料' : '当时能看到什么？';
+  const visible = table.visible.map(id => itemLabel(table.columns, id)).join('、');
+  const missing = rule.columns.filter(id => !table.visible.includes(id));
+  $('visibility').textContent = round ? (missing.length
+    ? '当时看不见' + missing.map(id => '「' + itemLabel(table.columns, id) + '」').join('、')
+      + '。要按这句话行动，还得找到及时取得这些消息的办法。'
+    : '这句话用到的条件都列为当时可见。')
+    : (visible ? '当时只知道「' + visible + '」。' : '当时没有可见条件。') + '记下初判后，再看各行的实际结果。';
+  $('visibility').className = round && missing.length ? 'warning' : '';
   const headings = el('tr');
-  for (const title of ['情形', ...table.columns.map(c => itemLabel(table.columns, c.id)), outcome]) {
+  for (const title of ['情形', ...columns.map(c => itemLabel(table.columns, c.id)), round ? outcome : '实际结果']) {
     headings.append(el('th', title));
   }
   $('evidence').replaceChildren(headings);
-  for (const row of table.rows) {
+  for (const [i, row] of table.rows.entries()) {
     const tr = el('tr');
     const counter = round && report.counterexamples.includes(row.id);
     if (counter) tr.className = 'counter';
-    tr.append(el('td', (counter ? '反例 · ' : '') + itemLabel(table.rows, row.id)));
-    for (const c of table.columns) tr.append(el('td', valueOf(row.values[c.id])));
-    tr.append(el('td', valueOf(rule.action === null ? row.answer : row.ok[rule.action])));
+    tr.append(el('td', round ? (counter ? '反例 · ' : '') + itemLabel(table.rows, row.id) : '第 ' + (i + 1) + ' 行'));
+    for (const c of columns) tr.append(el('td', valueOf(row.values[c.id])));
+    tr.append(el('td', round ? valueOf(rule.action === null ? row.answer : row.ok[rule.action]) : '待揭示'));
     $('evidence').append(tr);
   }
   $('result').hidden = !round;
@@ -83,11 +95,22 @@ function showHints({record, rule, report}) {
   const text = options.length ? '试着补条件，核对它在表外是否也有根据。'
     : '换个方向会怎样？改写后说的是另一个判断。';
   $('suggestions').replaceChildren(el('p', text));
-  const choices = options.slice(0, 3).map(ids =>
-    suggest(record, rule.mode, ids.map(id => itemLabel(table.columns, id))).sentence);
+  const choices = [];
+  for (const ids of options) {
+    try {
+      const sentence = suggest(record, rule.mode, ids.map(id => itemLabel(table.columns, id))).sentence;
+      reviseClaim(currentText(), sentence);
+      choices.push(sentence);
+      if (choices.length === 3) break;
+    } catch { /* Ambiguous column labels cannot be used in a new sentence. */ }
+  }
+  if (options.length && !choices.length) {
+    $('suggestions').replaceChildren(el('p', '请先区分同名的条件，或检查条件名是否可写入句子。'));
+    return;
+  }
   if (!choices.length) choices.push(suggest(record, rule.mode === 'if' ? 'onlyIf' : 'if').sentence);
   for (const sentence of choices) {
-    const b = button(sentence, () => { $('revision').value = sentence; $('revision').focus(); });
+    const b = button(sentence, () => { $('revision').value = sentence; syncDraft(); $('revision').focus(); });
     b.className = 'link';
     $('suggestions').append(b);
   }
@@ -97,7 +120,8 @@ function showHints({record, rule, report}) {
 function showConsent({current, consent, ready, list}) {
   const n = consent.active.length, missing = consent.quorum - n;
   const enough = current.report.kind === 'holds';
-  $('status').textContent = list ? '已生成清单' : !enough ? '材料还不够' :
+  const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '缺少同真行'};
+  $('status').textContent = list ? '已生成清单' : !enough ? unavailable[current.report.kind] :
     ready ? '可以生成清单' : '还需 ' + missing + ' 席同意';
   $('reason').textContent = '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
     (!enough ? '须在现表内成立，且至少有一行条件与结果同真。' : '本表支持此稿，仍需独立复查。');
@@ -113,19 +137,18 @@ function showConsent({current, consent, ready, list}) {
       const label = yes ? '撤回' : consent.latest[actor] ? '重新同意' : '同意';
       const b = button(label, () => update({type: yes ? 'withdraw' : 'endorse', actor}));
       b.setAttribute('aria-label', actor + label);
+      b.dataset.positive = String(!yes);
       row.append(b);
     }
     $('seats').append(row);
   }
-  $('execute').disabled = !ready && !list;
-  $('execute').textContent = list ? '再次下载复核清单' : '生成并下载复核清单';
 }
 
 function showTrail() {
   $('trail').replaceChildren();
   $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
   [...history, round].forEach((r, i) => {
-    const {claims, list} = review(r);
+    const {claims, list, consent} = review(r);
     const details = el('details');
     details.open = i === history.length;
     details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
@@ -149,8 +172,9 @@ function showTrail() {
       }
     });
     const steps = r.events.slice(1).map(e => e.type === 'execute' ? '生成清单' : e.type === 'reconsider'
-      ? '改至稿 ' + e.version : e.actor + (e.type === 'withdraw' ? '撤回' : '同意') + ' #' + e.seq);
+      ? '改至稿 ' + e.version : '稿 ' + e.version + ' ' + e.actor + (e.type === 'withdraw' ? '撤回' : '同意') + ' #' + e.seq);
     if (steps.length) details.append(el('p', steps.join(' → ')));
+    details.append(el('p', '末稿计入的同意为' + (consent.active.join('、') || '零席') + '。'));
     $('trail').prepend(details);
   });
 }
@@ -160,6 +184,7 @@ function render(resetEditor = false) {
   const current = state ? state.current : inspectClaim(source);
   $('desk').hidden = false;
   $('save').disabled = !round && !history.length;
+  $('single').hidden = !round;
   $('start').hidden = !!round;
   $('editing').hidden = !round || !!state.list;
   $('approval').hidden = $('past').hidden = !round;
@@ -173,9 +198,34 @@ function render(resetEditor = false) {
   showHints(current);
   showConsent(state);
   showTrail();
+  syncDraft();
 }
 
+function dirty() {
+  return round && !$('editing').hidden &&
+    $('revision').value.trim() !== round.versions.at(-1).claim.sentence;
+}
+function syncDraft() {
+  const pending = dirty();
+  $('unsaved').hidden = !pending;
+  $('revise').disabled = !pending;
+  for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = pending;
+  for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
+  const state = review(round);
+  $('execute').disabled = pending || !(state.ready || state.list);
+  $('execute').textContent = pending ? '先保存新稿或放弃修改'
+    : state.list ? '再次下载复核清单' : '生成并下载复核清单';
+}
+$('revision').oninput = syncDraft;
+$('undo').onclick = () => {
+  $('revision').value = round.versions.at(-1).claim.sentence;
+  syncDraft();
+};
+
 function update(command) {
+  if (dirty() && !['withdraw', 'reconsider', 'hint'].includes(command.type)) {
+    throw new Error('请先保存新稿或放弃修改。');
+  }
   const next = change(round, command);
   // Keep the complete artifact exportable before committing any new step.
   const text = handoff([...history, next]);
@@ -195,13 +245,13 @@ function load(input, id) {
   window.scrollTo(0, 0);
 }
 async function choose(id) {
-  const ticket = ++loadNumber;
+  const ticket = ++loadNumber, previous = round;
   const url = id === 'pickup' ? 'reading-pickup.json' : 'revision-' + id + '.json';
   const response = await fetch(url);
   if (!response.ok) throw new Error('例子未能载入。请从本地服务打开此页。');
   const input = id === 'pickup' ? serializeClaim(recordOf(await response.json(), sampleClaim('pickup')))
     : await response.text();
-  if (ticket === loadNumber) load(input, id);
+  if (ticket === loadNumber && previous === round) load(input, id);
 }
 function canLeave() {
   return !(round || history.length || $('action').value)
@@ -253,6 +303,7 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
   if (id === 'file') {
     if (canLeave()) load(text);
   } else {
+    if (dirty()) throw new Error('请先保存新稿或放弃修改。');
     update({type: 'reconsider', text});
   }
 });

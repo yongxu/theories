@@ -56,6 +56,10 @@ tr.counter, .warning, #error {background: var(--peach); color: var(--rust)}
 #error {margin: 0 0 16px; overflow-wrap: anywhere; border: 1px solid #f3cdad}
 #result:not(.warning), #suggestions {background: var(--mist)}
 #note:empty {display: none}
+#visibility, #unsaved {font-size: 13px; margin: 12px 0 0}
+#visibility.warning, #unsaved {padding: 8px 10px; border-radius: 8px}
+#unsaved {color: var(--rust); background: var(--peach); margin-bottom: 10px}
+#suggestions button {max-width: 100%; overflow-wrap: anywhere; text-align: left}
 #note, .pad>p:last-child, #editing>p {font-size: 13px; margin-top: 14px}
 #choices {display: flex; gap: 6px; margin: 19px 0}
 #choices label {position: relative; cursor: pointer; flex: 1}

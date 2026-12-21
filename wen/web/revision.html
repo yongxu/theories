@@ -38,15 +38,16 @@
           <p id="question"></p><p id="scope"></p>
         </section>
         <section class="evidence">
-          <div class="line"><h3>核对材料</h3><span id="row-count"></span></div>
+          <div class="line"><h3 id="table-title">当时能看到什么？</h3><span id="row-count"></span></div>
           <div class="scroll" tabindex="0" aria-label="各情形的读数和结果"><table id="evidence"></table></div>
           <div id="result" hidden aria-live="polite"></div>
-          <p id="note"></p>
+          <p id="visibility"></p><p id="note"></p>
         </section>
         <section id="editing" hidden>
           <div class="line"><label for="revision">试着改一句</label><button class="link" id="hint">给我提示</button></div>
           <div id="suggestions" hidden></div>
           <textarea rows="2" id="revision" maxlength="10000" spellcheck="false"></textarea>
+          <div id="unsaved" hidden role="status">编辑中的一句还没保存。<button id="undo" class="link">放弃修改</button></div>
           <div class="line">
             <button id="replace">用新材料复核</button>
             <input id="replacement" type="file" accept=".json,application/json" hidden>
@@ -69,7 +70,7 @@
             <option value="3">三席一致</option>
           </select>
           <button class="solid full" type="submit">记下初判，查看复核结果</button>
-          <p>初判和提示记录会随文件交给下一人。仅在本机处理，刷新前请导出。</p>
+          <p>初判和提示随文件保留在本机。打开记录会另起一轮，旧表态仅供回看。</p>
         </form>
         <section class="paper pad" id="approval" hidden>
           <span class="label">交给下一人</span>
@@ -78,7 +79,7 @@
           <div id="seats"></div>
           <button class="solid full" id="execute">生成并下载复核清单</button>
           <button id="next" class="full">换一人独立复核</button>
-          <p>表态规则只用于本地演练。你可扮演三个席位，同意只对当前稿有效。生成后不能撤回已交出的文件。</p>
+          <p>你可以扮演三席。仅在本页本轮生成清单前能撤回。导出是独立副本，打开后重新表态。</p>
         </section>
         <section class="paper pad" id="past" hidden>
           <div class="line"><h3>改判经过</h3><span id="count"></span></div>
