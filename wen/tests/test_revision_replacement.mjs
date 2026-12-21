@@ -198,3 +198,37 @@ test('读取新材料时不把自述移到另一稿，仍可撤回', async t => 
   assert.ok(!Object.hasOwn(versions[2], 'reflection'));
   assert.equal(events.at(-2).type, 'withdraw');
 });
+
+test('末稿本身能存、复制到下一轮却超限时，保留原轮并能另取单句', async t => {
+  const {$, saved, downloads} = await desk(t);
+  const large = JSON.parse(pickup);
+  for (const table of [large.before, large.current]) {
+    const row = table.rows[1];
+    table.rows = Array.from({length: 128}, (_, i) => ({...row, id: 'r' + i, label: '🌿'.repeat(500)}));
+  }
+  const input = serializeClaim({schema: 'wen-claim-v1', bundle: large, sentence, meaning: '现在能取件'});
+  window.confirm = () => true;
+  async function open(text) {
+    $('file').files = [new File([text], 'large.json')];
+    await $('file').onchange();
+  }
+  await open(input);
+  $('action').value = '先问清楚';
+  await $('start').onsubmit({preventDefault() {}});
+  await $('next').onclick();
+  assert.match($('error').textContent, /本轮已保留/);
+  assert.equal($('single').hidden, false);
+  assert.equal((await saved()).first.action, '先问清楚');
+  const archive = await downloads.at(-1).text();
+  await open(archive);
+  assert.equal($('capacity').hidden, false);
+  assert.equal($('commit').disabled, true);
+  assert.equal($('save').disabled, true);
+  assert.deepEqual($('trail').children, []);
+  $('action').value = '另开一轮';
+  await $('start').onsubmit({preventDefault() {}, submitter: $('fresh')});
+  assert.equal($('prior').hidden, false);
+  await $('prior').onclick();
+  assert.equal(await downloads.at(-1).text(), archive);
+  assert.equal((await saved()).first.action, '另开一轮');
+});
