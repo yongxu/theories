@@ -1,3 +1,15 @@
+/- STATUS 2026-12-21: RETRACTED as evidence; kept as a checked finite example.
+What is proved: suppose two workers have the same rule and initial memory, and see their
+entries only relative to the current contact. Then reaching both jobs needs at least
+three misses (`atLeastThree`). `alternate` and `tableOnly` attain this (`threeSuffice`,
+`tableOnlySuffices`). With different roles a single miss suffices (`differentRoles`).
+Mathematical kernel: while both tables are blank the two workers get identical arguments,
+so their first edits coincide. From opposite bijections any single edit per worker leaves
+a constant table.
+Fragility: locked to 2-entry tables (the DE-11 pattern). This is not a general lower
+bound for symmetric learners.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.TrayLearning
 
 set_option genInjectivity false

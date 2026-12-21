@@ -1,3 +1,16 @@
+/- STATUS 2026-12-21: NARROWED to a minimal worked example.
+What is proved: for the flip-then-rest worker of TrayLearning, reports are queued with
+integer delays in [lag, lag + spread], and ties may be ordered either way. Replaying even
+one specified next pick from the public (time, score) queue is possible iff misses on
+different trays have disjoint arrival windows (`finalPickIff`). `distinctTicks` and
+`lastAlone` are concrete witnesses.
+Mathematical kernel: because of the rest period, two adjacent misses on opposite trays
+flip opposite cells (`swapped`). Exchanging them yields complementary tables.
+Fragility: the order dependence comes from the rest rule itself. Flipping on every miss,
+or settling in issue order, removes it. This is a scheduling fact about one update rule,
+not a general bound on credit assignment under delayed feedback.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.TrayLearning
 
 set_option genInjectivity false

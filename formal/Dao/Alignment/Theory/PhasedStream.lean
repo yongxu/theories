@@ -1,3 +1,12 @@
+/- STATUS 2026-12-21: RETRACTED as evidence; kept as a checked helper.
+What is proved: with per-job rewiring, all 16 joint states of the phased receiver are
+reachable at times 6 and 7 (`prepared`, `size`). The next miss on either tray reveals the
+preparation bit (`same`). Real two-worker runs realize every command list (`realizes`,
+`faithfulIff`).
+Role: only the reachability step behind PhasedCopy's zero-slack bijection on a 4 x 4
+board. It relies on adversarial rewiring at every job and makes no claim of its own.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
+-/
 import Dao.Alignment.Theory.SwitchCapacity
 import Dao.Alignment.Theory.FormedSwitch
 

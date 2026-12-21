@@ -1,3 +1,14 @@
+/- STATUS 2026-12-21: RETRACTED as evidence; kept as a checked finite example.
+What is proved: a central editor sees everything except the received tray and the wiring.
+If it may change only one cell per worker per miss, it cannot guarantee both wirings
+perfect after 010 (`noBlind010`, via `separated`, `noThird`). Two ways out are
+`knownWiring` and `doubleEditSuffices`.
+Mathematical kernel: the two bijections Bool to Bool differ in both entries.
+Fragility: locked to 2-entry tables and the 010 script, one of several per-boundary
+micro-controls (the DE-11 pattern). Other modules still import `Tables`, `tool`,
+`Perfect` and `OneEach` from here as definitions only.
+See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
+-/
 import Dao.Alignment.Theory.TrayLearning
 
 set_option genInjectivity false
