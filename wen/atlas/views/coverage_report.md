@@ -2,10 +2,10 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **182/182**
+- Leaf Lean modules covered: **190/190**
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **214** (mapped: **209**, `unmapped_yet`: **5**)
-- Lean anchors verified: **1437/1437**
+- Lean anchors verified: **1454/1454**
 - Glyphs: **514** | Senses: **2110** | Compounds: **165** | Specimens: **20**
 - L3 Laws: **36** (`law_formula` 31, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2154**, inter **1095**, sense→dynamic **1055**, dynamic_relations **349** (isolated dynamics: **0**)
@@ -88,16 +88,21 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.CompoundingLockIn` | Alignment | `zero` | `D-ALN-004`, `D-XMOD-009` | 29 |
 | `Dao.Alignment.Theory.DecentralizedCellWitnesses` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.DecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
+| `Dao.Alignment.Theory.Dialogue` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.DialogueTime` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.Discernment` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.DistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.EndogenousLockIn` | Alignment | `zero` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
 | `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
+| `Dao.Alignment.Theory.InquiryBoundary` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.LearnedReading` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 12 |
+| `Dao.Alignment.Theory.MutualReading` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.OneShotInquiry` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.OpenDuties` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Perspective` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -105,8 +110,10 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.ScopeOfService` | Alignment | `zero` | `D-ALN-011` | 3 |
+| `Dao.Alignment.Theory.SharedAttention` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.SignalResponse` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Theory.SilentAudit` | Alignment | `zero` | `D-ALN-001` | 4 |
+| `Dao.Alignment.Theory.StandpointReports` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 4 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -134,6 +141,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.FreeEnergyRecovery` | Analysis | `mathlib` | `D-ANAL-016` | 3 |
 | `Dao.Analysis.Dynamics.MetastabilityAndFlux` | Analysis | `mathlib` | `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034` | 13 |
 | `Dao.Analysis.Dynamics.PhaseResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Dynamics.ReciprocalResponse` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 5 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
 | `Dao.Analysis.Geometry.ContactEcho` | Analysis | `mathlib` | `D-ANAL-022` | 3 |

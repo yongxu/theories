@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 182,
+  "total_leaf_modules": 190,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -35,16 +35,21 @@
     "Dao.Alignment.Theory.CompoundingLockIn",
     "Dao.Alignment.Theory.DecentralizedCellWitnesses",
     "Dao.Alignment.Theory.DecentralizedCompat",
+    "Dao.Alignment.Theory.Dialogue",
+    "Dao.Alignment.Theory.DialogueTime",
     "Dao.Alignment.Theory.Discernment",
     "Dao.Alignment.Theory.DistinctionGenesis",
     "Dao.Alignment.Theory.EndogenousLockIn",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffReports",
+    "Dao.Alignment.Theory.InquiryBoundary",
     "Dao.Alignment.Theory.LastChance",
     "Dao.Alignment.Theory.LearnedReading",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
+    "Dao.Alignment.Theory.MutualReading",
+    "Dao.Alignment.Theory.OneShotInquiry",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenDuties",
     "Dao.Alignment.Theory.Perspective",
@@ -52,8 +57,10 @@
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
     "Dao.Alignment.Theory.ScopeOfService",
+    "Dao.Alignment.Theory.SharedAttention",
     "Dao.Alignment.Theory.SignalResponse",
     "Dao.Alignment.Theory.SilentAudit",
+    "Dao.Alignment.Theory.StandpointReports",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.TrayLearning",
@@ -81,6 +88,7 @@
     "Dao.Analysis.Dynamics.FreeEnergyRecovery",
     "Dao.Analysis.Dynamics.MetastabilityAndFlux",
     "Dao.Analysis.Dynamics.PhaseResponse",
+    "Dao.Analysis.Dynamics.ReciprocalResponse",
     "Dao.Analysis.Dynamics.WalkFeedback",
     "Dao.Analysis.Geometry.BaseNorm",
     "Dao.Analysis.Geometry.ContactEcho",
@@ -526,7 +534,7 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "有限日志前缀分裂",
-      "summary": "Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split.",
+      "summary": "Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split. A revisable guess can converge correctly on every admitted stream exactly when two families of permanently refutable hypotheses separate the answers.",
       "modules": [
         "Dao.Core.Kernel.FiniteLog"
       ],
@@ -535,7 +543,9 @@
         "Dao.Core.Kernel.FiniteLog.ExactPrefixCert",
         "Dao.Core.Kernel.FiniteLog.SoundAlarm",
         "Dao.Core.Kernel.FiniteLog.splitPassesBad",
-        "Dao.Core.Kernel.FiniteLog.exactRange"
+        "Dao.Core.Kernel.FiniteLog.exactRange",
+        "Dao.Core.Kernel.FiniteLog.eventuallyCorrectIffRefutable",
+        "Dao.Core.Kernel.FiniteLog.eventuallyQuietDefeatsGuess"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -1604,11 +1614,12 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "探针调度、收发与信号读出",
-      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible.",
+      "summary": "Fixed observation schedules over channels with history memory; optimality and transfer criteria. Probe access also depends on deadlines, joint phase response and which sending or receiving events are accessible. Reciprocal responses can settle or alternate depending on update order and initial values.",
       "modules": [
         "Dao.Analysis.Decision.ProbeControl",
         "Dao.Analysis.Dynamics.FourierReadout",
         "Dao.Analysis.Dynamics.PhaseResponse",
+        "Dao.Analysis.Dynamics.ReciprocalResponse",
         "Dao.Analysis.Geometry.SignalDimension"
       ],
       "lean_anchors": [
@@ -1621,7 +1632,9 @@
         "Dao.Analysis.Dynamics.PhaseResponse.tripleEnergy",
         "Dao.Analysis.Dynamics.PhaseResponse.noPowerDecoder",
         "Dao.Analysis.Geometry.SignalDimension.capacity",
-        "Dao.Analysis.Geometry.SignalDimension.hiddenDimensions"
+        "Dao.Analysis.Geometry.SignalDimension.hiddenDimensions",
+        "Dao.Analysis.Dynamics.ReciprocalResponse.phases",
+        "Dao.Analysis.Dynamics.ReciprocalResponse.unstableIff"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -2077,9 +2090,12 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "及时观照与条件纠偏",
-      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting.",
+      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting. Simultaneous demands must fit a common schedule before their deadlines. A finite dialogue can consume the first slot needed for a shared duty, and allowing refusal can change feasibility. On a finite cover of N information states with enumerable outcomes and decidable deadline tests, missing the N - 1 step guarantee is equivalent to a trap. Streams with identical sets of possible finite prefixes can differ in learnability.",
       "modules": [
+        "Dao.Alignment.Theory.DialogueTime",
+        "Dao.Alignment.Theory.InquiryBoundary",
         "Dao.Alignment.Theory.LastChance",
+        "Dao.Alignment.Theory.SharedAttention",
         "Dao.Alignment.Theory.SilentAudit",
         "Dao.Alignment.Theory.TimelyObservation"
       ],
@@ -2094,7 +2110,15 @@
         "Dao.Alignment.LastChance.lastWait",
         "Dao.Alignment.LastChance.branchDeadline",
         "Dao.Alignment.Theory.SilentAudit.exactRange",
-        "Dao.Alignment.Theory.SilentAudit.canDecideIff"
+        "Dao.Alignment.Theory.SilentAudit.canDecideIff",
+        "Dao.Alignment.Theory.SharedAttention.scheduleIff",
+        "Dao.Alignment.Theory.SharedAttention.waitIff",
+        "Dao.Alignment.Theory.DialogueTime.checkIff",
+        "Dao.Alignment.Theory.DialogueTime.FirstSlot.orderMatters",
+        "Dao.Alignment.InquiryBoundary.finiteBoundary",
+        "Dao.Alignment.InquiryBoundary.unboundedDelay",
+        "Dao.Alignment.InquiryBoundary.bothTails",
+        "Dao.Alignment.InquiryBoundary.settlesSuffices"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2105,11 +2129,14 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original.",
       "modules": [
+        "Dao.Alignment.Theory.Dialogue",
         "Dao.Alignment.Theory.Discernment",
         "Dao.Alignment.Theory.DistinctionGenesis",
         "Dao.Alignment.Theory.LearnedReading",
+        "Dao.Alignment.Theory.MutualReading",
+        "Dao.Alignment.Theory.OneShotInquiry",
         "Dao.Alignment.Theory.Perspective",
         "Dao.Alignment.Theory.TrayLearning",
         "Dao.Alignment.Theory.UnaskedResponse"
@@ -2134,7 +2161,11 @@
         "Dao.Alignment.Theory.LearnedReading.mustSeparate",
         "Dao.Alignment.Theory.LearnedReading.oneBitSuffices",
         "Dao.Alignment.Theory.Perspective.sameIffGap",
-        "Dao.Alignment.Theory.Perspective.predictIffPath"
+        "Dao.Alignment.Theory.Perspective.predictIffPath",
+        "Dao.Alignment.Theory.Dialogue.guaranteedIff",
+        "Dao.Alignment.Theory.MutualReading.allLevelsIffShared",
+        "Dao.Alignment.OneShotInquiry.decidesIff",
+        "Dao.Alignment.OneShotInquiry.twoOriginals"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2145,15 +2176,17 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "投影报告与重写遮蔽",
-      "summary": "Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria.",
+      "summary": "Fixed projection reports after unreported register writes: overwrites, opposite inputs, and exact tag criteria. Grouping participants into reports that keep each specified answer amounts to colouring their conflict graph.",
       "modules": [
-        "Dao.Alignment.Quantitative.ProjectedReport"
+        "Dao.Alignment.Quantitative.ProjectedReport",
+        "Dao.Alignment.Theory.StandpointReports"
       ],
       "lean_anchors": [
         "Dao.Alignment.Quantitative.ProjectedReport.History",
         "Dao.Alignment.Quantitative.ProjectedReport.overwrite",
         "Dao.Alignment.Quantitative.ProjectedReport.oppositeInputs",
-        "Dao.Alignment.Quantitative.ProjectedReport.taggedExactIff"
+        "Dao.Alignment.Quantitative.ProjectedReport.taggedExactIff",
+        "Dao.Alignment.Theory.StandpointReports.reportingIffColourable"
       ],
       "pillar": "P1",
       "wall": "W1",
