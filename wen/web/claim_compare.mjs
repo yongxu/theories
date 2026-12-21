@@ -39,7 +39,8 @@ const statuses = {holds: '表内成立', vacuous: '没有同真行', pending: '�
 
 // The second sentence and the hypothetical answers stay here. No imaginary
 // row, answer or change of scope is ever written into either table.
-export function comparisonPanel({bundle, draft, apply, el, button}, rule, modes) {
+export function comparisonPanel({bundle, draft, apply, el, button, focusRow}, rule, modes) {
+  const visit = focusRow ?? (id => document.getElementById('row-' + id).focus());
   const table = bundle.current, original = parseClaim(draft.sentence);
   const panel = el('details', 'claim-compare', el('summary', '', '两种说法，怎样才能分清？'));
   const direction = el('select');
@@ -79,7 +80,7 @@ export function comparisonPanel({bundle, draft, apply, el, button}, rule, modes)
         const value = rule.action === null ? row.answer : row.ok[rule.action];
         const title = itemLabel(sample.rows, d.id);
         answer.append(el('p', '', '看「' + title + '」，结果为“' + (value ? '是' : '否') + '”。' + effect([d.left, d.right])));
-        if (!before) answer.append(button('去看这一行', () => document.getElementById('row-' + d.id).focus(), 'link'));
+        if (!before) answer.append(button('去看这一行', () => visit(d.id), 'link'));
       } else {
         const seen = sample.columns.filter(c => Object.hasOwn(d.values, c.id))
           .map(c => '「' + c.label + '」为' + (d.values[c.id] ? '是' : '否')).join('，');
@@ -97,7 +98,7 @@ export function comparisonPanel({bundle, draft, apply, el, button}, rule, modes)
         }
         const options = el('div', 'tools', button('试想两种结果', suppose));
         if (match && !before) {
-          options.append(button('核对原行', () => document.getElementById('row-' + match.id).focus()));
+          options.append(button('核对原行', () => visit(match.id)));
         }
         if (match?.answer !== null) {
           options.append(

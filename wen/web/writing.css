@@ -1,0 +1,130 @@
+:root {
+  --paper: #f8f7f0;
+  --ink: #1d302b;
+  --muted: #576a62;
+  --edge: #cdcec2;
+  --tint: #e6efe6;
+  --jade: #116251;
+  --rust: #a24028;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, fieldset, pre { margin: 0 }
+::selection { background: #c5dfd2 }
+button, textarea, select { color: inherit; background: #fffefa; font: inherit; max-width: 100%; border: 1px solid var(--edge); border-radius: .38rem; padding: .48rem .95rem }
+button, select, summary, input[type=radio], input[type=checkbox], .builder-pick, .origin-pick { cursor: pointer }
+select, button { font-size: .91rem }
+button:disabled { opacity: .48; cursor: default }
+button:not(:disabled):hover, select:hover { border-color: var(--jade); color: var(--jade) }
+button.primary { background: var(--jade); border-color: var(--jade); color: white; font-weight: 550 }
+button.primary:hover:not(:disabled) { background: #094438; color: white }
+button.link { background: none; padding: .28rem 0; border: none; color: var(--jade) }
+button.link:hover { text-decoration: underline }
+textarea { display: block; width: 100%; margin-top: .45rem; resize: vertical; padding: .72rem }
+:focus-visible, .picks input:focus-visible + span { outline: 2px solid var(--jade); outline-offset: 3px }
+input { accent-color: var(--jade) }
+a, summary { color: var(--jade); text-underline-offset: .24em }
+small, aside, p, #prompt { color: var(--muted) }
+small, aside { font-size: .85rem }
+.wrap { width: min(92%, 1130px); margin-inline: auto }
+.bar, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem }
+.bar { justify-content: space-between }
+header, #examples, #examples button, .fact { border-bottom: 1px solid var(--edge) }
+header nav { min-height: 4.9rem; padding-block: .8rem }
+header button:not(.primary) { background: none }
+.brand { display: inline-flex; gap: .65rem; align-items: center; text-decoration: none; color: var(--ink); font: 600 1.28rem var(--serif); letter-spacing: .07em }
+.brand span { padding: .34rem .38rem; border-radius: .32rem; background: var(--rust); color: white; border: 2px solid var(--rust); box-shadow: inset 0 0 0 1px #ffeddb; font: 600 1.45rem/1 var(--serif); letter-spacing: 0 }
+main { min-height: calc(100svh - 10rem); padding-block: clamp(2.1rem, 6vh, 5.2rem) }
+aside { padding: 1rem 0 1.4rem; border-top: 1px solid var(--edge) }
+#begin { max-width: 46rem; margin: 0 auto }
+.eyebrow { font-size: .87rem; color: var(--rust); display: flex; align-items: center; gap: .68rem; letter-spacing: .16em; font-weight: 600 }
+.eyebrow::after { content: ""; display: block; height: 1px; width: 2.7rem; background: currentColor }
+h1, h2, #examples strong, #origin-raw, .origin-preview, #story { font-family: var(--serif) }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.45rem); margin: .55rem 0 .65rem; font-weight: 550; line-height: 1.37; text-wrap: balance }
+h2 { font-size: 1.44rem; font-weight: 600; line-height: 1.48 }
+.intro { font-size: 1.03rem }
+.origin-entry { margin: 1.7rem 0 .35rem; padding: .25rem .9rem .9rem; text-align: end; background: #fffefa; border-radius: .55rem; border: 1px solid #a7b4a8; box-shadow: 0 6px 20px #443d2510 }
+.origin-entry:focus-within { border-color: var(--jade); box-shadow: 0 0 0 2px #c5dfd2 }
+#origin-raw { font-size: 1.4rem; line-height: 1.7; border: 0; min-height: 5.9rem; padding: .25rem .35rem; outline: 0; margin-bottom: .45rem }
+#origin-raw::placeholder { color: #717b71 }
+#origin-read { padding-inline: 1.65rem }
+.origin-note { color: var(--jade); margin: .6rem 0 1.2rem }
+.origin-fields, .origin-context, .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem }
+.origin-review label, .builder-pick { font-size: .94rem }
+fieldset { border: 0; min-width: 0; padding: 0 }
+.origin-modes { margin-block: 1rem }
+legend { padding: 0; margin-bottom: .35rem }
+.origin-pick, .builder-pick { display: flex; align-items: baseline; gap: .6rem; padding: .22rem 0 }
+.origin-pick strong { display: inline-block; font-weight: 600; color: var(--jade); min-width: 6.6em }
+.origin-preview { padding: .95rem 1.2rem; border-left: 3px solid var(--jade); background: var(--tint); font-size: 1.3rem; margin: 1.4rem 0 .55rem }
+.origin-preview:empty { display: none }
+#origin-confirm { margin-top: 1rem; display: block }
+.origin-previous dd { white-space: pre-wrap; overflow-wrap: anywhere; margin-inline-start: 0 }
+.origin-previous dt { margin-top: .5rem; color: var(--muted) }
+#notice:not(:empty), .origin-error, #error:not(:empty) { margin: .8rem 0; padding: .6rem .9rem; background: #f8e9dd; color: #80331e; border-left: 2px solid var(--rust) }
+#examples { margin: 2.5rem 0 0; border: none }
+#examples h2 { font: inherit; font-size: .9rem; color: var(--muted); border-bottom: 1px solid var(--edge); padding: 0 0 .65rem }
+#examples button { text-align: left; width: 100%; display: grid; grid-template-columns: 3.6rem 1fr auto; align-items: baseline; background: none; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 1rem .08rem }
+#examples strong { font-size: 1.14rem; font-weight: 500 }
+#examples button span { color: var(--jade); font-size: .84rem }
+#examples button span:first-child { color: var(--muted) }
+#sentence { font-size: clamp(1.7rem, 3.3vw, 2.55rem); white-space: pre-wrap }
+#source { white-space: pre-wrap; margin: .75rem 0 2rem }
+.columns { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4% }
+.evidence, .inquiry { min-width: 0; padding: 1.4rem 1.6rem; border-top: 2px solid var(--jade); background: #fffefa }
+.inquiry { background: #eaf0e7 }
+.case { margin: 1rem 0 .35rem }
+#cases { min-width: 0; flex: 1 }
+.fact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .83rem 0 }
+#answer { font-weight: 600; color: var(--jade); margin-bottom: .6rem }
+.picks { display: inline-flex; margin-left: auto; flex-shrink: 0; gap: .25rem }
+.picks label { display: inline-flex; position: relative; cursor: pointer }
+.picks input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0 }
+.picks span { display: inline-block; border: 1px solid var(--edge); border-radius: .3rem; font-size: .87rem; padding: .22rem .72rem; color: var(--muted); font-weight: 400 }
+.picks input:checked + span { background: var(--jade); border-color: var(--jade); color: white }
+.picks input[value=false]:checked + span { background: var(--rust); border-color: var(--rust) }
+.picks input[value=null]:checked + span { background: #e9e7df; border-color: #e9e7df; color: var(--ink) }
+details { margin: 1.12rem 0 0; border-top: 1px solid var(--edge); padding-top: .8rem }
+summary { font-size: .95rem }
+details p, .repair, .inquiry .tools { margin-top: .68rem }
+.inquiry p { color: #293e36; line-height: 1.8 }
+.inquiry .lead { margin: .8rem 0; font-size: 1.07rem }
+.refuted, .wrong { color: var(--rust) }
+.holds, .correct { color: var(--jade) }
+.branch strong { display: inline-block; min-width: 5.6em }
+.inquiry small { display: block; margin: .38rem 0 }
+.repair { border-left: 2px solid #96b7a1; padding: .04rem 1rem; background: #f9faf5 }
+#compare .term-list { margin-top: .7rem }
+#compare label { font-size: .91rem }
+article { width: min(100%, 45rem); margin: 3.4rem auto 1.6rem }
+#story { font-size: 1.23rem; white-space: pre-wrap; line-height: 1.9; margin: 1.4rem 0 1.8rem }
+footer { border-top: 1px solid var(--edge); padding-top: 1.3rem; font-size: .9rem }
+footer p { margin-top: .4rem }
+pre { overflow-wrap: anywhere; white-space: pre-wrap; padding: .8rem 0 }
+dialog { border: none; border-radius: .6rem; padding: 1.5rem; width: min(92%, 30rem); background: var(--paper); color: var(--ink) }
+dialog::backdrop { background: #102d25a1 }
+dialog label { display: block; margin: .75rem 0 }
+dialog .tools { justify-content: flex-end; margin-top: 1.3rem }
+@media (max-width: 810px) {
+  .columns, .origin-fields, .origin-context { grid-template-columns: minmax(0,1fr); gap: 1rem }
+  .evidence, .inquiry { padding: 1rem }
+  .picks span { padding: .36rem .72rem }
+  #examples button { grid-template-columns: 3rem 1fr; row-gap: .38rem; padding: .85rem .1rem }
+  #examples span:last-child { grid-column: 2 }
+  header nav { min-height: 4.3rem }
+  header .tools { gap: .26rem }
+  header button { padding: .42rem .55rem; font-size: .83rem }
+  .brand { font-size: 1rem; gap: .35rem }
+  .brand span { font-size: 1.17rem }
+  article { margin-top: 2rem }
+  #story { font-size: 1.12rem }
+  #origin-raw { font-size: 1.16rem }
+  main { padding-block: 2rem }
+}
+.omission { margin: .7rem 0; padding-top: .6rem; border-top: 1px solid var(--edge) }
+.omission button { margin-right: .8rem; font-size: .85rem }

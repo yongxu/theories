@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>起笔 · 文</title>
+  <link rel="stylesheet" href="./writing.css">
+  <script type="module" src="./writing_page.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap bar">
+      <a class="brand" href="./"><span>文</span>见道</a>
+      <div class="tools">
+        <button id="new" hidden>另写一句</button>
+        <button id="open">打开单句</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="undo" hidden>撤销</button>
+        <button id="save" class="primary" hidden>导出单句</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>请允许这个本地页面运行 JavaScript。</noscript>
+    <p id="notice" role="status"></p>
+    <section id="begin">
+      <div class="eyebrow">起笔</div>
+      <h1>从一句话开始</h1>
+      <p class="intro">写下你想说的，哪怕还有些拿不准。再找一件事，看看这句话能说到哪一步。</p>
+      <div id="origin"></div>
+      <section id="examples">
+        <h2>也可以从别人的一句话接着写</h2>
+        <button data-example="studio"><span>录音</span><strong>只要录音灯亮着，就能录下演出。</strong><span>还有一处待核 ↗</span></button>
+        <button data-example="pickup"><span>取件</span><strong>我现在能从柜里取出包裹吗？</strong><span>有两种例外 ↗</span></button>
+      </section>
+    </section>
+    <section id="work" hidden>
+      <div class="eyebrow" id="mark"></div>
+      <h1 id="sentence"></h1>
+      <p id="source"></p>
+      <div class="columns">
+        <section class="evidence">
+          <div class="bar"><h2>写下一件事</h2><button id="add">＋ 再记一件</button></div>
+          <div class="case bar"><select id="cases" aria-label="选一件事"></select><button id="rename" class="link">改名</button></div>
+          <div id="facts"></div>
+          <div class="bar"><button id="term" class="link">＋ 补一个条件</button><button class="link" id="pin">留作原表</button></div>
+          <details id="visible">
+            <summary>当时看得见什么？</summary>
+            <p id="observer"></p><div id="signals"></div>
+            <small>这里的勾选只说明哪些消息当时可见。各项事实仍按上面的记录核对。</small>
+          </details>
+        </section>
+        <section class="inquiry">
+          <div id="inspect" aria-live="polite"></div>
+          <div id="compare"></div>
+        </section>
+      </div>
+      <article>
+        <div class="bar"><div class="eyebrow">读回这一页</div><button id="text">下载正文</button></div>
+        <div id="story"></div>
+        <footer>
+          <strong>把这句话交给下一人</strong>
+          <p>正文供阅读。要继续核对，请用「导出单句」保存当前判断和两版材料。另一个人可以在本页接着写，也可以在<a href="./revision.html" target="_blank" rel="noopener">复核与交接</a>里先记下自己的初判。试想过的答案不会写进文件。</p>
+          <details><summary>怎样复算这一句？</summary>
+            <p>在仓库根目录运行下面的命令，文件名换成自己的。两核需要已安装 Lean、已编译的 wen_m0 及填完整的相关条件和结果。</p>
+            <pre>node --no-maglev wen/bridges/replay_claim.mjs --input-json claim.json --lean --wen</pre>
+            <small>核验所用条件与结果的真假关系。如何解释原话、哪些情形可能，仍要由人核对。</small>
+          </details>
+        </footer>
+      </article>
+    </section>
+  </main>
+  <aside class="wrap bar"><small>在本机处理。请在离开前导出要保留的内容。</small><a href="./reading.html?lang=zh&amp;claim=1" target="_blank" rel="noopener">对照两版表或改写行动句 ↗</a></aside>
+  <dialog id="name">
+    <form method="dialog">
+      <h2 id="title"></h2><label id="prompt" for="entry"></label>
+      <textarea id="entry" required rows="2"></textarea>
+      <p id="error" role="alert"></p>
+      <div class="tools"><button type="button" id="cancel">取消</button><button class="primary" type="submit">写入</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
