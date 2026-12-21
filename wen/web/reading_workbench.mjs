@@ -3,6 +3,7 @@ import {renderOrder, resetOrder} from './choice_panel.mjs';
 import {renderClaim} from './claim_panel.mjs';
 import {carryDraft, sampleClaim} from './claim_draft.mjs';
 import {parseClaimRecord} from './claim_record.mjs';
+import {meaningWarning} from './claim_trace.mjs';
 import {
   alternatives, maxBytes, maxColumns, maxRows, parseJson, schema,
 } from './reading.mjs';
@@ -738,8 +739,11 @@ $('file').onchange = async event => {
     if (request !== version) return;
     const text = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes);
     const input = parseJson(text);
+    let caution = '';
     if (input?.schema === 'wen-claim-v1') {
       const {bundle: tables, sentence, meaning} = parseClaimRecord(text);
+      caution = draft ? meaningWarning({bundle, meaning: draft.meaning}, {bundle: tables, meaning})
+        : '没有可对照的单句，未比较释义和答案的变化。';
       commit(tables, null, {sentence, meaning}, true);
       $('claims').open = true;
     } else {
@@ -747,7 +751,7 @@ $('file').onchange = async event => {
       if (input.current.actions && input.current.visible.length === input.before.visible.length + 1
           && input.before.visible.every((id, i) => id === input.current.visible[i])) $('order').open = true;
     }
-    $('message').textContent = t('已打开并重算 · ', 'Recomputed · ') + file.name;
+    $('message').textContent = t('已打开并重算 · ', 'Recomputed · ') + file.name + (caution ? ' · ' + caution : '');
   } catch (error) {
     if (request === version) $('message').textContent = t('文件未载入，原表未动。', 'File not loaded. No changes. ') + error.message;
   }

@@ -7,14 +7,28 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {recordOf, sampleClaim} from '../web/claim_draft.mjs';
-import {serializeClaim} from '../web/claim_record.mjs';
+import {resolveClaim, serializeClaim} from '../web/claim_record.mjs';
+import {bindClaim} from '../web/claim_trace.mjs';
 import {claimWenz, emitClaim} from '../web/claim_wenz.mjs';
 
 const cli = fileURLToPath(new URL('../target/debug/wen_m0', import.meta.url));
 const sample = name => JSON.parse(readFileSync(new URL(`../web/${name}.json`, import.meta.url))).current;
 const pickup = {mode: 'if', columns: ['valid', 'here'], action: null};
 
-function check(text, item = '行1判定', reject = false) {
+test('反写释义时交接依据不同，表内证明仍相同', async () => {
+  const bundle = JSON.parse(readFileSync(new URL('../web/reading-doors.json', import.meta.url)));
+  const proof = async meaning => {
+    const record = {schema:'wen-claim-v1', bundle, meaning, sentence:'只要「西门开」，就「' + meaning + '」。'};
+    const {source} = await bindClaim(record, resolveClaim(record));
+    return check(source, '行1判定', false, true);
+  };
+  const a = await proof('能进店'), b = await proof('不能进店');
+  assert.equal(a.root_hex, b.root_hex);
+  assert.match(a.root_hex, /^[a-f0-9]{64}$/u);
+  assert.notEqual(a.source.sha256_hex, b.source.sha256_hex);
+});
+
+function check(text, item = '行1判定', reject = false, receipt = false) {
   const folder = mkdtempSync(join(tmpdir(), 'claim-wenz-'));
   try {
     const file = join(folder, 'check.wenz');
@@ -31,7 +45,7 @@ function check(text, item = '行1判定', reject = false) {
     const result = JSON.parse(run.stdout);
     assert.equal(result.wall_bits, 0);
     assert.equal(result.telescope_len, 0);
-    return result.wenz_zh;
+    return receipt ? result : result.wenz_zh;
   } finally {
     rmSync(folder, {recursive: true, force: true});
   }

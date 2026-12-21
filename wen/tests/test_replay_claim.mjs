@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {serializeClaim} from '../web/claim_record.mjs';
-import {claimWenz} from '../web/claim_wenz.mjs';
+import {bindClaim} from '../web/claim_trace.mjs';
 
 const cli = fileURLToPath(new URL('../bridges/replay_claim.mjs', import.meta.url));
 const example = name => JSON.parse(readFileSync(new URL('../web/' + name, import.meta.url), 'utf8'));
@@ -60,19 +60,42 @@ test('resolve the chosen action in an action table', t => {
   assert.deepEqual(report.result.counterexamples, ['b']);
 });
 
-test('write the shared generator output once and never overwrite files', t => {
+test('write the shared generator output once and never overwrite files', async t => {
   const record = doors();
   record.sentence = '只要「西门开」且「坡道可用」，就「能进店」。';
   const {dir, run, out} = setup(t, record);
   const report = readReport(run('--wenz-out', 'claim.wenz'));
   assert.equal(report.result.kind, 'holds');
-  assert.equal(readFileSync(out, 'utf8'), claimWenz(record.bundle.current, report.rule));
+  assert.equal(readFileSync(out, 'utf8'), (await bindClaim(record, report.rule)).source);
   writeFileSync(out, '保留我的改动');
   const refused = run('--wenz-out', 'claim.wenz');
   assert.notEqual(refused.status, 0);
   assert.match(refused.stderr, /已存在/);
   assert.equal(readFileSync(out, 'utf8'), '保留我的改动');
   assert.deepEqual(readdirSync(dir).sort(), ['claim.wenz', 'record.json']);
+});
+
+test('changing the gloss without revisiting answers cannot reuse a paired proof', t => {
+  const first = doors();
+  const next = {...first, sentence: '只要「西门开」，就「不能进店」。', meaning: '不能进店'};
+  const {dir, run, out} = setup(t, next);
+  const original = setup(t, first);
+  const initial = readReport(original.run('--wenz-out', original.out));
+  assert.match(initial.warning, /未比较.*--previous-json/);
+  assert.equal(initial.previousJson, null);
+  const report = readReport(run('--previous-json', join(original.dir, 'record.json'), '--wenz-out', out));
+  assert.equal(report.previousJson, join(original.dir, 'record.json'));
+  assert.deepEqual(initial.trace.projection, report.trace.projection);
+  assert.notEqual(initial.trace.recordSha256, report.trace.recordSha256);
+  assert.match(report.warning, /能进店.*不能进店.*5 行/);
+  assert.deepEqual(report.result.counterexamples, ['repair']);
+  assert.equal(readReport(run('--check-wenz', out)).matchedWenz, out);
+  const mismatch = run('--check-wenz', original.out, '--wenz-out', 'never.wenz');
+  assert.notEqual(mismatch.status, 0);
+  assert.match(mismatch.stderr, /不配套/);
+  assert.equal(existsSync(join(dir, 'never.wenz')), false);
+  writeFileSync(out, readFileSync(out, 'utf8').replace('行5结果', '行3结果'));
+  assert.match(run('--check-wenz', out).stderr, /不配套/);
 });
 
 test('partial rows are useful in JS but cannot reach the Boolean replay or export', t => {

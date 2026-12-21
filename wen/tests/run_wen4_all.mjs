@@ -176,7 +176,7 @@ const steps = [
     args: ["--no-maglev", "--test", "wen/tests/test_claim_parse.mjs", "wen/tests/test_claim_logic.mjs",
       "wen/tests/test_claim_record.mjs", "wen/tests/test_claim_words.mjs", "wen/tests/test_claim_draft.mjs",
       "wen/tests/test_claim_builder.mjs", "wen/tests/test_claim_difference.mjs", "wen/tests/test_claim_compare.mjs",
-      "wen/tests/test_replay_claim.mjs"],
+      "wen/tests/test_claim_trace.mjs", "wen/tests/test_replay_claim.mjs"],
   },
   {
     name: "writing-handoff",

@@ -256,7 +256,16 @@ node --no-maglev wen/bridges/replay_claim.mjs --input-json claim.json --lean --w
 wen/target/debug/wen_m0 explain --wenz checked.wenz --item 行4判定 --split 0 --render zh
 ```
 
-最后一行以取件表第 4 行为例。把行号换成你关心的那一行。判定最外层的 `非` 表示这一行推翻了原句。两个核都要求所选条件和结果全部填完。[Lean](../../proofs/ClaimReplay.lean)从布尔行重新找反例和同真行，[《文》](../../web/claim_wenz.mjs)为每一行构造命题或其否定的证明。两者共用选列步骤。原话是否译对、读数是否可信、情形是否列全，还要回到现场核对。
+最后一行以取件表第 4 行为例。判定最外层的 `非` 表示这一行推翻了原句。展开「原句的哪一处交给了哪一行？」可核对方向、选列、逐行取值与源码位置。命令行的 `trace` 还给出原文字段的起止位置（UTF-16，从零起，右端不含）和从 1 起算的源码行号。两个核都要求所选条件和结果全部填完。[另一套读法](../../web/claim_trace.mjs)从引号和连接词重新查列，核对交给 [Lean](../../proofs/ClaimReplay.lean) 的布尔值和交给[《文》](../../web/claim_wenz.mjs)的逐行命题。Lean 重算反例和同真行，《文》检查每行的证明。
+
+**接手已有证明时，请保留原稿。** 第一个命令按原稿重新生成并逐字节比对已有证明，再送核。第二个命令对照两稿的结果释义与同编号答案。
+
+```sh
+node --no-maglev wen/bridges/replay_claim.mjs --input-json claim.json --check-wenz checked.wenz --lean --wen
+node --no-maglev wen/bridges/replay_claim.mjs --input-json changed.json --previous-json claim.json --lean --wen
+```
+
+进店表中，只把「能进店」和“是”的释义同改成「不能进店」，五行答案照旧，两个核仍然可以同意原来的布尔关系。编辑框会要求复核，第二个命令会提醒五行仍同答。没有旧稿时，单凭当前数据看不出沿用。新证明首行的摘要涵盖整份交接记录，忽略对象键序，保留数组次序和句子原样。旧版无摘要的证明不能直接配对，需核对原稿后另存新证明。摘要只帮助识别两件文件是否配套。原话是否译对、读数是否可信、情形是否列全，还要回到现场核对。
 
 <a id="order"></a>
 ## 每份名单都有空档，能不能先订好？

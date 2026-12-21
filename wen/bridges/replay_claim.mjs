@@ -9,10 +9,10 @@ import {dirname, join, resolve} from 'node:path';
 import {isDeepStrictEqual, parseArgs} from 'node:util';
 import {assessClaim} from '../web/claim_logic.mjs';
 import {parseClaimRecord, projectClaim, resolveClaim} from '../web/claim_record.mjs';
-import {emitClaim} from '../web/claim_wenz.mjs';
+import {bindClaim, meaningWarning, readBack} from '../web/claim_trace.mjs';
 import {parseJson} from '../web/reading.mjs';
 
-const usage = '每项参数只写一次。用法为 --input-json 文件 [--wenz-out 新文件] [--lean] [--wen]。';
+const usage = '每项参数只写一次。用法为 --input-json 文件 [--previous-json 旧稿] [--check-wenz 旧证明] [--wenz-out 新文件] [--lean] [--wen]。';
 
 function inTemp(parent, run) {
   const dir = mkdtempSync(join(parent, '.wen-claim-'));
@@ -62,23 +62,39 @@ function checkWen(source) {
   });
 }
 
-function main() {
+const load = path => parseClaimRecord(new TextDecoder('utf-8', {fatal: true}).decode(readFileSync(path)));
+
+async function main() {
   const {values, tokens} = parseArgs({
-    options: {'input-json': {type: 'string'}, 'wenz-out': {type: 'string'}, lean: {type: 'boolean'}, wen: {type: 'boolean'}},
+    options: {'input-json': {type: 'string'}, 'wenz-out': {type: 'string'},
+      'check-wenz': {type: 'string'}, 'previous-json': {type: 'string'},
+      lean: {type: 'boolean'}, wen: {type: 'boolean'}},
     tokens: true,
   });
   const {'input-json': input, 'wenz-out': wenzOut = null, lean = false, wen = false} = values;
-  if (!input || wenzOut === '' || tokens.length !== Object.keys(values).length) {
+  const {'previous-json': previous, 'check-wenz': check} = values;
+  if (!input || Object.values(values).includes('') || tokens.length !== Object.keys(values).length) {
     throw new Error(usage);
   }
 
-  const text = new TextDecoder('utf-8', {fatal: true}).decode(readFileSync(input));
-  const record = parseClaimRecord(text);
+  const record = load(input);
   const table = record.bundle.current;
   const rule = resolveClaim(record);
   const result = assessClaim(table, rule);
-  if (lean) checkLean(projectClaim(table, rule), result);
-  const generated = wen || wenzOut ? emitClaim(table, rule) : null;
+  const warning = previous ? meaningWarning(load(previous), record)
+    : '未提供旧稿，未比较释义和答案的变化。可用 --previous-json 指定旧稿。';
+  const generated = wen || wenzOut || check ? await bindClaim(record, rule) : null;
+  const trace = generated?.trace ?? readBack(record, rule);
+  if (check && !readFileSync(check).equals(Buffer.from(generated.source))) {
+    throw new Error('证明与原稿不配套。请核对原句、释义、表格版本与证明正文。旧版无摘要的证明须和原稿另行复读。');
+  }
+  if (lean) {
+    // The second reader scans quoted phrases and looks up each label directly.
+    if (!isDeepStrictEqual(trace.projection, projectClaim(table, rule))) {
+      throw new Error('按原句复读的表值与所选列不一致。');
+    }
+    checkLean(trace.projection, result);
+  }
   if (generated && !isDeepStrictEqual(generated.counterexamples, result.counterexamples)) {
     throw new Error('生成的《文》与 JS 的反例不一致。');
   }
@@ -99,12 +115,13 @@ function main() {
       + '原意、选列和表外事实仍待人核对。',
     sentence: record.sentence, meaning: record.meaning,
     current: {question, observer, scope, columns, visible, actions},
-    rule, result, leanChecked: lean, wenUnit, wenzOut,
+    rule, result, trace, previousJson: previous ?? null, warning,
+    matchedWenz: check ?? null, leanChecked: lean, wenUnit, wenzOut,
   }, null, 2));
 }
 
 try {
-  main();
+  await main();
 } catch (error) {
   const detail = {
     EEXIST: '输出路径已存在，请改用新文件。',

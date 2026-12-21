@@ -3,7 +3,7 @@ import {mountBuilder} from './claim_builder.mjs';
 import {comparisonPanel} from './claim_compare.mjs';
 import {parseClaim} from './claim_parse.mjs';
 import {assessClaim, repairs} from './claim_logic.mjs';
-import {emitClaim} from './claim_wenz.mjs';
+import {bindClaim, meaningWarning} from './claim_trace.mjs';
 import {explainClaim} from './claim_words.mjs';
 import {resolveClaim, serializeClaim} from './claim_record.mjs';
 import {fromQuestion, recordOf, reviseClaim} from './claim_draft.mjs';
@@ -25,6 +25,10 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
   const table = bundle.current;
   const box = $('editor'), input = $('input'), option = $('action');
   const choosing = !fresh && !!table.actions;
+  const warning = meaning => fresh || !draft ? '' :
+    meaningWarning({bundle, meaning: draft.meaning}, {bundle, meaning});
+  const review = $('review-meaning');
+  const reviewed = $('reviewed');
   $('origin').hidden = !fresh;
   $('question').value = '';
   $('title').textContent = fresh ? '从一句话开始' : '写一句判断';
@@ -56,6 +60,8 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
     return {bundle, draft: {sentence: input.value, meaning}};
   }
   function preview() {
+    review.hidden = true;
+    reviewed.checked = false;
     $('error').textContent = '';
     try {
       const {outcome, conditions, choice} = parseClaim(input.value);
@@ -63,9 +69,11 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
         $('preview').textContent = '“能选”用于行动表。这里请直接写要核对的结果。';
         return;
       }
+      const caution = warning(outcome);
+      review.hidden = !caution;
       $('preview').textContent = fresh
         ? '将把 ' + conditions.join('、') + ' 各列一栏，答案“是”表示「' + outcome + '」。读数与答案都留空，先假定没有可见读数。'
-        : mapping(table, outcome);
+        : mapping(table, outcome) + caution;
     } catch {
       $('preview').textContent = '';
     }
@@ -82,6 +90,7 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
     },
   });
   input.oninput = preview;
+  $('outcome').oninput = preview;
   preview();
   $('cancel').onclick = () => box.close();
   box.querySelector('form').onsubmit = event => {
@@ -89,6 +98,9 @@ function edit({bundle, draft, apply, editing, button}, fresh = false) {
     try {
       const next = read();
       resolveClaim(recordOf(next.bundle, next.draft));
+      if (warning(next.draft.meaning) && !reviewed.checked) {
+        throw new Error('请先确认旧答案在新释义下仍然适用，或另起一张表。');
+      }
       apply(next.bundle, next.draft);
       box.close();
     } catch (error) {
@@ -176,15 +188,29 @@ export function renderClaim(ui) {
   const how = el('details', '', el('summary', '', '怎样复算这句话？'));
   how.append(el('p', '', '导出后可在这里重新打开，或在仓库根目录运行。表格里的未知保留为未知。'),
     el('pre', '', 'node --no-maglev wen/bridges/replay_claim.mjs --input-json claim.json'));
-  try {
-    const generated = emitClaim(table, rule);
+  async function attachProof() {
+    const generated = await bindClaim(record, rule);
     if (generated.counterexamples.join(',') !== report.counterexamples.join(',')) {
       throw new Error('《文》与表格给出的反例不同，已停止导出源码。');
     }
     how.append(button('下载逐行证明源码（尚未过核）', () => download(generated.source, 'claim.wenz', 'text/plain')));
-    how.append(el('p', '', '编好 wen_m0 后，加上 --lean --wen 可用两个核分别复查，再加 --wenz-out claim.wenz 可留存《文》源码。只查所用列的真假关系。中文含义和表外事实仍由人核对。'));
-  } catch (error) {
-    how.append(el('p', 'pending', '暂不能生成逐行证明。' + error.message));
+    const {inputs, direction, result: target, statements, projection} = generated.trace;
+    const path = el('details', '', el('summary', '', '原句的哪一处交给了哪一行？'));
+    const arrow = {if: '条件推出结果', onlyIf: '结果推出条件', iff: '条件和结果互相推出'};
+    path.append(el('p', '', `「${direction.text}」表示${arrow[projection.mode]}。`));
+    for (const {text, id} of inputs) path.append(el('p', '', `「${text}」取自 ${id} 列`));
+    path.append(el('p', '', `「${target.text}」取自 ${target.action ? '行动 ' + target.action : '答案栏'}。`));
+    for (const [i, item] of statements.entries()) {
+      const {conditions, outcome} = projection.rows[i];
+      const flag = value => value ? '是' : '否';
+      path.append(el('p', '', `${table.rows[i].label}（${item.id}） · 条件 ${conditions.map(flag).join('、')}，结果 ${flag(outcome)}。`
+        + `${item.item} 在第 ${item.statementLine} 行写下${item.refuted ? '原命题的否定' : '原命题'}，证明在第 ${item.proofLine} 行。`));
+    }
+    how.append(path, el('p', '', '请一并保存单句和证明。原稿摘要用于配对，两个核复查表内的布尔关系。中文含义和表外事实仍由人核对。编好 wen_m0 后可运行'),
+      el('pre', '', 'node --no-maglev wen/bridges/replay_claim.mjs --input-json claim.json --check-wenz claim.wenz --lean --wen'));
   }
+  attachProof().catch(error => {
+    how.append(el('p', 'pending', '暂不能生成逐行证明。' + error.message));
+  });
   result.append(how);
 }
