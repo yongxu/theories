@@ -2,7 +2,7 @@
 
 **今天看不出的两格之差，明天谁还用得上？**
 
-[Ren & AI collaborators](../../COMMONS.md) · 2026 年 12 月 21 日
+[Ren & AI collaborators](../../COMMONS.md) · 2026 年 12 月 21 日 · [续篇，什么让同一次失败只改一处？](../learning-to-change/paper-zh.md)
 
 ## 摘要
 
