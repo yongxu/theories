@@ -1,0 +1,165 @@
+{
+  "chosen_hparams": {
+    "b1_l2": 0.0001,
+    "b2_lr_mult": 2.0,
+    "b3_noise_sd": 0.05,
+    "cbp_rate": 0.05,
+    "snp_shrink": 0.4,
+    "snp_sigma": 0.05
+  },
+  "code_sha256": {
+    "common.py": "09c35239db93cab4f807cdcbf78767c9bb2b53b84a495cb5c77678cea75d4215",
+    "exp1_plasticity/run.py": "562f53cb4cb070f5df7d6bb05046b7ed74c03b60df77f1f46bb39a48e187bc9e"
+  },
+  "dev_json_sha256": "23d2968c6d182fbfad4286383b3489da0240dd3f2b61b55b6276aee5d9f72bd3",
+  "environment": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "frozen_utc": "2026-12-21T15:54:36Z",
+  "protocol": {
+    "arch": "3-layer ReLU MLP 64->128->128->10 (~26k params, no norm)",
+    "batch": 64,
+    "data": "sklearn load_digits standardized (fixed split seed 0, 30% test) + Gaussian sensor noise",
+    "hidden": 128,
+    "id": "RR1-EXP1-plasticity-and-active-probing",
+    "noise_sd": 0.2,
+    "part1a_witness": {
+      "alphas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "heldout_seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "lr": 0.05,
+      "optimizer": "plain_SGD_only",
+      "phase1_epochs": 80,
+      "phase2_epochs": 40
+    },
+    "part1b_continual": {
+      "base_lr": 0.003,
+      "dev_grids": {
+        "b1_l2": [
+          0.0001,
+          0.001,
+          0.01
+        ],
+        "b2_lr_mult": [
+          2.0,
+          5.0,
+          10.0
+        ],
+        "b3_noise_sd": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "cbp_rate": [
+          0.02,
+          0.05
+        ],
+        "snp_shrink": [
+          0.2,
+          0.4
+        ],
+        "snp_sigma": [
+          0.02,
+          0.05
+        ]
+      },
+      "dev_seeds": [
+        1,
+        2,
+        3
+      ],
+      "heldout_seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "n_preshifts": 4,
+      "phase1_epochs": 80,
+      "phase2_epochs": 60,
+      "preshift_epochs": 60,
+      "probe": {
+        "input_eps": 0.3,
+        "n_probe_eval": 64,
+        "n_probe_train": 16,
+        "probe_lr": 0.05,
+        "steps": 3
+      },
+      "shift_map": {
+        "0": 1,
+        "1": 0,
+        "2": 3,
+        "3": 2
+      },
+      "shifted_classes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_shifted_acc": 0.85
+    },
+    "stratum": "author-built",
+    "thresholds": {
+      "F4a_acc_margin": 0.02,
+      "F4a_steps_rel_margin": 0.15,
+      "F4b_active_over_p1_delta": 0.1,
+      "F4b_passive_max_auroc": 0.7,
+      "wilcoxon_alpha": 0.05,
+      "witness_max_passive_kl": 1e-08
+    },
+    "verdict_rules": {
+      "F4a": "DEFEATED if best of {B1_L2, B2_LR_Reheat, B3_IsoNoise} comes within 0.02 of best candidate {SnP, CBP} mean Phase-2 shifted accuracy OR within 15% of steps-to-85% (or one-sided Wilcoxon p >= 0.05); else SUPPORTED",
+      "F4b": "DEFEATED if P0_PassiveBlackBox AUROC >= 0.70 OR P3_ActiveMicroProbe fails to beat P1_PassiveInputSensitivity by >= +0.10 AUROC (bootstrap p < 0.05); NARROWED_BLACKBOX_ONLY if P3 passes vs P1 but white-box P2/eNTK matches or beats P3; else SUPPORTED",
+      "witness_1a": "SANITY_PASS if passive KL < 1e-8 for alpha in {0.25, 4.0} while plain-SGD Phase-2 recovery differs across alpha (known Dinh 2017 / Jacot 2018 baseline)"
+    }
+  },
+  "protocol_sha256": "6af8bf91d6b021cf0c60376dc009507bfd7e5cd4784d7b3b3d3c12a6680a6b38",
+  "status": "FROZEN_BEFORE_HELDOUT_SCORING"
+}

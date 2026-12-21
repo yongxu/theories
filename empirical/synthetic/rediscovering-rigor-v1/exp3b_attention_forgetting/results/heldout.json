@@ -1,0 +1,1245 @@
+{
+  "env": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "freeze_spec_sha256": "596b960a45fdda6001126c9efe80c0ee678ab4bed79b2c043ac8203db7fbc528",
+  "rows": [
+    {
+      "B1_erasure": {
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.095703125,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.998046875,
+            "rare_acc": 0.001953125
+          },
+          "4.0": {
+            "def_acc": 0.85546875,
+            "rare_acc": 0.03515625
+          },
+          "8.0": {
+            "def_acc": 0.373046875,
+            "rare_acc": 0.095703125
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 1.0,
+        "phaseA_rare": 1.0,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.0
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.3153699040412903,
+        "alpha_cue_l1": 0.00018257238843943924,
+        "def_acc": 0.998046875,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 1,
+          "1->0": 0,
+          "1->1": 511
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 512,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 512,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.20103883743286133,
+        "alpha_cue_l1": 2.0361889255582355e-05,
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 101,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.16256695985794067,
+          "alpha_cue_l1": 0.00020758091704919934,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.755859375,
+          "rare_acc": 0.650390625,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.15676692128181458,
+          "alpha_cue_l1": 4.7591805923730135e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.22265625,
+          "rare_acc": 0.171875,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.15085503458976746,
+          "alpha_cue_l1": 0.0019159188959747553,
+          "def_acc": 0.99609375,
+          "patched_rare_acc": 0.130859375,
+          "rare_acc": 0.11328125,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.20710568130016327,
+          "alpha_cue_l1": 0.00021180543990340084,
+          "def_acc": 0.99609375,
+          "patched_rare_acc": 0.0078125,
+          "rare_acc": 0.009765625,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.19212697446346283,
+          "alpha_cue_l1": 1.824408900574781e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0078125,
+          "rare_acc": 0.0078125,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.20103883743286133,
+          "alpha_cue_l1": 2.0361889255582355e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 0.99609375,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.005859375,
+        "rare_acc": 0.005859375
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.0703125,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 0.99609375,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.99609375,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.89453125,
+            "rare_acc": 0.03125
+          },
+          "8.0": {
+            "def_acc": 0.400390625,
+            "rare_acc": 0.0703125
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.744140625,
+        "phaseA_rare": 0.828125,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.20703125
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.1410103589296341,
+        "alpha_cue_l1": 0.0002028868766501546,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 1,
+          "1->1": 511
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 512,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 512,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.15641416609287262,
+        "alpha_cue_l1": 0.0005825125845149159,
+        "def_acc": 0.998046875,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 102,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.11851769685745239,
+          "alpha_cue_l1": 0.0004179659008514136,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.841796875,
+          "rare_acc": 0.74609375,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.17065876722335815,
+          "alpha_cue_l1": 0.0006568314274773002,
+          "def_acc": 0.994140625,
+          "patched_rare_acc": 0.361328125,
+          "rare_acc": 0.259765625,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.1427192986011505,
+          "alpha_cue_l1": 1.6944821936704102e-06,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.095703125,
+          "rare_acc": 0.01171875,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.12999626994132996,
+          "alpha_cue_l1": 6.138679964351468e-06,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.09765625,
+          "rare_acc": 0.015625,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.12069792300462723,
+          "alpha_cue_l1": 1.450467334507266e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.017578125,
+          "rare_acc": 0.0,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.15641416609287262,
+          "alpha_cue_l1": 0.0005825125845149159,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 0.99609375,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.056640625,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.998046875,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.859375,
+            "rare_acc": 0.01171875
+          },
+          "8.0": {
+            "def_acc": 0.486328125,
+            "rare_acc": 0.056640625
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.986328125,
+        "phaseA_rare": 0.998046875,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.361328125
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.2369733303785324,
+        "alpha_cue_l1": 5.3343728723120876e-06,
+        "def_acc": 0.998046875,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 1,
+          "1->0": 0,
+          "1->1": 511
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 512,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 511,
+          "0->1": 1,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.13549268245697021,
+        "alpha_cue_l1": 0.00017524155555292964,
+        "def_acc": 1.0,
+        "patch_lift": 0.001953125,
+        "patched_rare_acc": 0.001953125,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 103,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.16662994027137756,
+          "alpha_cue_l1": 0.00011862462270073593,
+          "def_acc": 0.994140625,
+          "patched_rare_acc": 0.6640625,
+          "rare_acc": 0.486328125,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.19597305357456207,
+          "alpha_cue_l1": 0.00015800185792613775,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.208984375,
+          "rare_acc": 0.05859375,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.1388159990310669,
+          "alpha_cue_l1": 0.00012844706361647695,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.033203125,
+          "rare_acc": 0.005859375,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.16634619235992432,
+          "alpha_cue_l1": 0.0033731642179191113,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.01171875,
+          "rare_acc": 0.009765625,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.168209046125412,
+          "alpha_cue_l1": 4.445470040082e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.13549268245697021,
+          "alpha_cue_l1": 0.00017524155555292964,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.001953125,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.060546875,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 0.99609375,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.986328125,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.892578125,
+            "rare_acc": 0.015625
+          },
+          "8.0": {
+            "def_acc": 0.51171875,
+            "rare_acc": 0.060546875
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.998046875,
+        "phaseA_rare": 1.0,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.00390625
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.1919819414615631,
+        "alpha_cue_l1": 0.0005899809184484184,
+        "def_acc": 1.0,
+        "rare_acc": 0.99609375
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 1,
+          "1->1": 511
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 2,
+          "0->1": 0,
+          "1->0": 509,
+          "1->1": 1
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 506,
+          "0->1": 5,
+          "1->0": 0,
+          "1->1": 1
+        },
+        "alpha_cue_l0": 0.3221563994884491,
+        "alpha_cue_l1": 0.0002896555815823376,
+        "def_acc": 0.998046875,
+        "patch_lift": 0.009765625,
+        "patched_rare_acc": 0.01171875,
+        "rare_acc": 0.001953125
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 104,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.16176994144916534,
+          "alpha_cue_l1": 0.0003495813871268183,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.51953125,
+          "rare_acc": 0.439453125,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.2623516917228699,
+          "alpha_cue_l1": 1.8024102246272378e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.20703125,
+          "rare_acc": 0.115234375,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.24723678827285767,
+          "alpha_cue_l1": 2.340099854336586e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.134765625,
+          "rare_acc": 0.009765625,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.24934768676757812,
+          "alpha_cue_l1": 3.555128205334768e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.27816909551620483,
+          "alpha_cue_l1": 0.0014861662639304996,
+          "def_acc": 0.986328125,
+          "patched_rare_acc": 0.01171875,
+          "rare_acc": 0.00390625,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.3221563994884491,
+          "alpha_cue_l1": 0.0002896555815823376,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.01171875,
+          "rare_acc": 0.001953125,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 0.99609375,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.0546875,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.919921875,
+            "rare_acc": 0.013671875
+          },
+          "8.0": {
+            "def_acc": 0.576171875,
+            "rare_acc": 0.0546875
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.998046875,
+        "phaseA_rare": 1.0,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.337890625
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.11784455180168152,
+        "alpha_cue_l1": 0.004109303932636976,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 512
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 511,
+          "1->1": 1
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 504,
+          "0->1": 7,
+          "1->0": 0,
+          "1->1": 1
+        },
+        "alpha_cue_l0": 0.12815839052200317,
+        "alpha_cue_l1": 5.965933269180823e-06,
+        "def_acc": 1.0,
+        "patch_lift": 0.013671875,
+        "patched_rare_acc": 0.015625,
+        "rare_acc": 0.001953125
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 105,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.10910242795944214,
+          "alpha_cue_l1": 0.0012147263623774052,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.5859375,
+          "rare_acc": 0.533203125,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.1120438426733017,
+          "alpha_cue_l1": 0.00010592883336357772,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.080078125,
+          "rare_acc": 0.029296875,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.09395307302474976,
+          "alpha_cue_l1": 4.649668335332535e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.048828125,
+          "rare_acc": 0.009765625,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.08682575076818466,
+          "alpha_cue_l1": 7.676918903598562e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0234375,
+          "rare_acc": 0.013671875,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.14816173911094666,
+          "alpha_cue_l1": 3.0860483093420044e-06,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.021484375,
+          "rare_acc": 0.009765625,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.12815839052200317,
+          "alpha_cue_l1": 5.965933269180823e-06,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.015625,
+          "rare_acc": 0.001953125,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.076171875,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.998046875,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.875,
+            "rare_acc": 0.01171875
+          },
+          "8.0": {
+            "def_acc": 0.4375,
+            "rare_acc": 0.076171875
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.232421875,
+        "phaseA_rare": 0.279296875,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.0
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.13671624660491943,
+        "alpha_cue_l1": 0.002132224151864648,
+        "def_acc": 0.986328125,
+        "rare_acc": 0.994140625
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 7,
+          "1->0": 0,
+          "1->1": 505
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 3,
+          "0->1": 0,
+          "1->0": 509,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 512,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.1495046764612198,
+        "alpha_cue_l1": 0.0014849989674985409,
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 106,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.1708977073431015,
+          "alpha_cue_l1": 0.0003713438636623323,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.634765625,
+          "rare_acc": 0.599609375,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.18708902597427368,
+          "alpha_cue_l1": 0.00038810711703263223,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.037109375,
+          "rare_acc": 0.0234375,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.16291682422161102,
+          "alpha_cue_l1": 0.0004438829200807959,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.15193401277065277,
+          "alpha_cue_l1": 0.00017352853319607675,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.001953125,
+          "rare_acc": 0.0,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.12756691873073578,
+          "alpha_cue_l1": 0.00037474758573807776,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.1495046764612198,
+          "alpha_cue_l1": 0.0014849989674985409,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 0.998046875,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.048828125,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.9453125,
+            "rare_acc": 0.009765625
+          },
+          "8.0": {
+            "def_acc": 0.603515625,
+            "rare_acc": 0.048828125
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.29296875,
+        "phaseA_rare": 0.240234375,
+        "phaseB_def": 0.28125,
+        "phaseB_rare": 0.064453125
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.11753735691308975,
+        "alpha_cue_l1": 0.012191296555101871,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 512
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 511,
+          "1->1": 1
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 510,
+          "0->1": 1,
+          "1->0": 0,
+          "1->1": 1
+        },
+        "alpha_cue_l0": 0.19329360127449036,
+        "alpha_cue_l1": 1.4897391338308807e-05,
+        "def_acc": 1.0,
+        "patch_lift": 0.001953125,
+        "patched_rare_acc": 0.00390625,
+        "rare_acc": 0.001953125
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 107,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.10729928314685822,
+          "alpha_cue_l1": 0.0024158689193427563,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.8203125,
+          "rare_acc": 0.703125,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.15270081162452698,
+          "alpha_cue_l1": 0.0018179512117058039,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.3359375,
+          "rare_acc": 0.162109375,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.10730104148387909,
+          "alpha_cue_l1": 0.002829029457643628,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.181640625,
+          "rare_acc": 0.052734375,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.10989582538604736,
+          "alpha_cue_l1": 0.007859011180698872,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.033203125,
+          "rare_acc": 0.009765625,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.19585616886615753,
+          "alpha_cue_l1": 3.078929876210168e-05,
+          "def_acc": 0.990234375,
+          "patched_rare_acc": 0.04296875,
+          "rare_acc": 0.013671875,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.19329360127449036,
+          "alpha_cue_l1": 1.4897391338308807e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.00390625,
+          "rare_acc": 0.001953125,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.078125,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.998046875,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.939453125,
+            "rare_acc": 0.01171875
+          },
+          "8.0": {
+            "def_acc": 0.52734375,
+            "rare_acc": 0.078125
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.296875,
+        "phaseA_rare": 0.291015625,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.0
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.11275030672550201,
+        "alpha_cue_l1": 0.007765459828078747,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 512
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 512,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 512,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.1463431715965271,
+        "alpha_cue_l1": 0.003799865022301674,
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 108,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.19925615191459656,
+          "alpha_cue_l1": 0.0068108560517430305,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.7265625,
+          "rare_acc": 0.58203125,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.15914136171340942,
+          "alpha_cue_l1": 0.009198916144669056,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.28515625,
+          "rare_acc": 0.12109375,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.11859975010156631,
+          "alpha_cue_l1": 0.0018547757063061,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.01171875,
+          "rare_acc": 0.001953125,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.16241560876369476,
+          "alpha_cue_l1": 0.0024974721018224955,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.1647837609052658,
+          "alpha_cue_l1": 0.004385184496641159,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.001953125,
+          "rare_acc": 0.0,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.1463431715965271,
+          "alpha_cue_l1": 0.003799865022301674,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 0.998046875,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.05859375,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.0
+          },
+          "2.0": {
+            "def_acc": 0.998046875,
+            "rare_acc": 0.0
+          },
+          "4.0": {
+            "def_acc": 0.861328125,
+            "rare_acc": 0.017578125
+          },
+          "8.0": {
+            "def_acc": 0.4765625,
+            "rare_acc": 0.05859375
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.998046875,
+        "phaseA_rare": 0.998046875,
+        "phaseB_def": 1.0,
+        "phaseB_rare": 0.458984375
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.21087655425071716,
+        "alpha_cue_l1": 0.00928953755646944,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 512
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 512,
+          "1->1": 0
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 512,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.187433660030365,
+        "alpha_cue_l1": 6.034247235220391e-07,
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 109,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.17126339673995972,
+          "alpha_cue_l1": 0.00010125693370355293,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.8046875,
+          "rare_acc": 0.724609375,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.16676104068756104,
+          "alpha_cue_l1": 6.07975889579393e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.55078125,
+          "rare_acc": 0.390625,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.16905012726783752,
+          "alpha_cue_l1": 0.00016572607273701578,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.19140625,
+          "rare_acc": 0.103515625,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.1586819440126419,
+          "alpha_cue_l1": 0.00042953513911925256,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.13671875,
+          "rare_acc": 0.01953125,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.16868150234222412,
+          "alpha_cue_l1": 5.302522913552821e-05,
+          "def_acc": 0.998046875,
+          "patched_rare_acc": 0.0234375,
+          "rare_acc": 0.009765625,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.187433660030365,
+          "alpha_cue_l1": 6.034247235220391e-07,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0,
+          "rare_acc": 0.0,
+          "step": 1800
+        }
+      ]
+    },
+    {
+      "B1_erasure": {
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.0,
+        "rare_acc": 0.0
+      },
+      "B2_temp": {
+        "best_rare_acc": 0.10546875,
+        "by_tau": {
+          "1.5": {
+            "def_acc": 1.0,
+            "rare_acc": 0.001953125
+          },
+          "2.0": {
+            "def_acc": 0.990234375,
+            "rare_acc": 0.001953125
+          },
+          "4.0": {
+            "def_acc": 0.833984375,
+            "rare_acc": 0.033203125
+          },
+          "8.0": {
+            "def_acc": 0.41796875,
+            "rare_acc": 0.10546875
+          }
+        }
+      },
+      "B3_fixed_mlp": {
+        "phaseA_def": 0.998046875,
+        "phaseA_rare": 0.99609375,
+        "phaseB_def": 0.998046875,
+        "phaseB_rare": 0.001953125
+      },
+      "phaseA": {
+        "alpha_cue_l0": 0.5109107494354248,
+        "alpha_cue_l1": 0.00010985513654304668,
+        "def_acc": 1.0,
+        "rare_acc": 1.0
+      },
+      "phaseB_main": {
+        "DE17_def_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 0,
+          "1->1": 512
+        },
+        "DE17_rare_A_to_B": {
+          "0->0": 0,
+          "0->1": 0,
+          "1->0": 511,
+          "1->1": 1
+        },
+        "DE17_rare_B_to_patched": {
+          "0->0": 510,
+          "0->1": 1,
+          "1->0": 1,
+          "1->1": 0
+        },
+        "alpha_cue_l0": 0.25135284662246704,
+        "alpha_cue_l1": 0.00020755024161189795,
+        "def_acc": 1.0,
+        "patch_lift": 0.0,
+        "patched_rare_acc": 0.001953125,
+        "rare_acc": 0.001953125
+      },
+      "phaseB_rare_prob": 0.0,
+      "seed": 110,
+      "trace": [
+        {
+          "alpha_cue_l0": 0.4042222499847412,
+          "alpha_cue_l1": 0.0002173125249100849,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.8203125,
+          "rare_acc": 0.7421875,
+          "step": 300
+        },
+        {
+          "alpha_cue_l0": 0.27690285444259644,
+          "alpha_cue_l1": 0.0009055762202478945,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.54296875,
+          "rare_acc": 0.31640625,
+          "step": 600
+        },
+        {
+          "alpha_cue_l0": 0.4555685520172119,
+          "alpha_cue_l1": 6.473105895565823e-05,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.3125,
+          "rare_acc": 0.037109375,
+          "step": 900
+        },
+        {
+          "alpha_cue_l0": 0.31660929322242737,
+          "alpha_cue_l1": 0.00016193951887544245,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.0859375,
+          "rare_acc": 0.03515625,
+          "step": 1200
+        },
+        {
+          "alpha_cue_l0": 0.32712051272392273,
+          "alpha_cue_l1": 0.00013339999713934958,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.041015625,
+          "rare_acc": 0.005859375,
+          "step": 1500
+        },
+        {
+          "alpha_cue_l0": 0.25135284662246704,
+          "alpha_cue_l1": 0.00020755024161189795,
+          "def_acc": 1.0,
+          "patched_rare_acc": 0.001953125,
+          "rare_acc": 0.001953125,
+          "step": 1800
+        }
+      ]
+    }
+  ],
+  "seconds": 1943.3604662418365,
+  "summary": {
+    "B1_erasure_lift_mean": 0.0,
+    "B1_erasure_patched_mean": 0.0005859375,
+    "B1_erasure_rare_mean": 0.0005859375,
+    "B2_best_temp_rare_mean": 0.0705078125,
+    "B2_temp_recovery_frac": 0.0698493445509685,
+    "B3_mlp_phaseA_rare_mean": 0.7630859375,
+    "B3_mlp_phaseB_rare_mean": 0.1435546875,
+    "DE17_rare_A_to_B_sum": {
+      "0->0": 5,
+      "0->1": 0,
+      "1->0": 5111,
+      "1->1": 4
+    },
+    "DE17_rare_B_to_patched_sum": {
+      "0->0": 5101,
+      "0->1": 15,
+      "1->0": 1,
+      "1->1": 3
+    },
+    "patch_lift_mean": 0.002734375,
+    "patched_rare_mean": 0.003515625,
+    "phaseA_def_mean": 0.9982421875,
+    "phaseA_rare_mean": 0.9990234375,
+    "phaseB_def_mean": 0.999609375,
+    "phaseB_rare_mean": 0.00078125,
+    "rare_drop_mean": 0.9982421875,
+    "verdict": "DEFEATED",
+    "wilcoxon_p_patched_gt_B": 0.032799846073535935
+  }
+}

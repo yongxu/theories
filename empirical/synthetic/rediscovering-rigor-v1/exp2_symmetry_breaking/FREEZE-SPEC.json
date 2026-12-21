@@ -1,0 +1,121 @@
+{
+  "code_sha256": {
+    "common.py": "09c35239db93cab4f807cdcbf78767c9bb2b53b84a495cb5c77678cea75d4215",
+    "exp2_symmetry_breaking/run.py": "d6a1278b2c6e0a404554653a249d7b814e3db4cf5b0368da30e53ef9c7221a38"
+  },
+  "environment": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": false,
+    "torch_num_threads": 1
+  },
+  "frozen_utc": "2026-12-21T16:12:24Z",
+  "gamma_c_by_condition": [
+    0.24882052096496507,
+    0.25713409563974976,
+    0.1658803479700441,
+    0.17142270899091172
+  ],
+  "protocol": {
+    "batch": 128,
+    "conditions": [
+      {
+        "m": 2,
+        "rho": 0.0
+      },
+      {
+        "m": 2,
+        "rho": 0.5
+      },
+      {
+        "m": 3,
+        "rho": 0.0
+      },
+      {
+        "m": 3,
+        "rho": 0.5
+      }
+    ],
+    "data": "load_digits standardized (fixed split seed 0), PCA-10 on train split, whitened, plus bias input",
+    "dev_seeds": [
+      1,
+      2
+    ],
+    "gamma_grid": {
+      "hi_factor": 4.0,
+      "lo_factor": 0.25,
+      "n": 17,
+      "spacing": "log, centred on theory gamma_c"
+    },
+    "gd_lr": 0.15,
+    "gd_steps": 2500,
+    "heldout_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "id": "RR1-EXP2-broadcast-scalar-symmetry-breaking",
+    "inhibit": {
+      "betas": [
+        0.1,
+        1.0
+      ],
+      "gamma_factor": 1.5
+    },
+    "init_scale": 0.3,
+    "label_noise_sd": 0.1,
+    "lr": 0.02,
+    "lr_final": 0.004,
+    "noise_floor_max": 0.1,
+    "np_sigma": 0.08,
+    "output_weight": "a = 2/m",
+    "pca_dim": 10,
+    "shift": {
+      "condition": 0,
+      "gamma_factor": 0.5,
+      "steps": 10000
+    },
+    "spread_threshold": 0.2,
+    "steps": 25000,
+    "stratum": "author-built",
+    "thresholds": {
+      "F5crit_rel_tol": 0.25,
+      "ordering_min_rel_gap": 0.25
+    },
+    "tinybias": [
+      1.01,
+      0.99,
+      1.0
+    ],
+    "verdict_rules": {
+      "DE16": "tinybias_gd onset reported with the same rule; if it also matches gamma_c the asymmetry SOURCE is irrelevant and only the instability matters (no claim that private noise is a special resource beyond exactly symmetric starts)",
+      "F5b": "secondary: at gamma = 0.5 gamma_c (condition m=2, rho=0) flip regime-A targets, continue training; compare regime-B sign accuracy retention private_np (split) vs common_np (forced symmetric), full DE-17 matrices, paired Wilcoxon",
+      "F5crit": "DEFEATED if in ANY condition |gamma_hat - gamma_c|/gamma_c > F5crit_rel_tol (NO_ONSET/ALWAYS_SPLIT count as misses), or if for any pair of conditions whose theory gamma_c differ by more than ordering_min_rel_gap the empirical order of gamma_hat disagrees; otherwise SUPPORTED",
+      "common_sanity": "common_np must keep spread < 1e-6 at every gamma (exact invariance); otherwise IMPLEMENTATION_ERROR",
+      "onset": "gamma_hat = largest grid gamma whose median (over seeds) final relative spread >= spread_threshold, log-linearly interpolated to the next grid point; NO_ONSET if none, ALWAYS_SPLIT if the largest grid gamma already splits"
+    }
+  },
+  "protocol_sha256": "5ebf2748c8a75745df15986a5f449bedc5583bdbb4705b382c7c46c2fc5f4591",
+  "status": "FROZEN_BEFORE_HELDOUT_SCORING",
+  "theory_json_sha256": "f6b089c9fc0f2ab7f38429780728bfa00c6e26f34fa745db127788a53269b09e"
+}

@@ -1,0 +1,84 @@
+{
+  "code_sha256": {
+    "common.py": "09c35239db93cab4f807cdcbf78767c9bb2b53b84a495cb5c77678cea75d4215",
+    "exp3b_attention_forgetting/run.py": "dec90866a6a3c1a38e89f1e4a1e8993347a42edd690e3c32275907e5dba23c61"
+  },
+  "dev_json_sha256": "f26e26e418223e3662d55a8b001ec6d09b2a318d7b00c582d4be6bff09cf9030",
+  "environment": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "frozen_utc": "2026-12-21T15:57:37Z",
+  "protocol": {
+    "batch": 64,
+    "d_ff": 96,
+    "d_model": 48,
+    "dev_seeds": [
+      1,
+      2
+    ],
+    "eval_n": 512,
+    "heldout_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "id": "RR1-EXP3B-attention-silent-forgetting",
+    "label_noise": 0.05,
+    "lr": 0.0025,
+    "n_head": 4,
+    "n_keys": 16,
+    "n_layer": 2,
+    "n_pairs": 7,
+    "phaseA_rare_prob": 0.5,
+    "phaseA_steps": 1400,
+    "phaseB_rare_prob": 0.0,
+    "phaseB_steps": 1800,
+    "phaseB_wd_erasure": 0.4,
+    "phaseB_wd_main": 0.01,
+    "seq_len": 16,
+    "stratum": "author-built",
+    "task": "16-token associative conditional recall: pos0=CUE_RARE (rare) or random distractor key (default), 7 (key,val) pairs, pos15=QUERY; default->val, rare->(val+1)%16, 5% train label noise",
+    "temp_grid": [
+      1.5,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "thresholds": {
+      "forgetting_drop_min": 0.15,
+      "patch_lift_min": 0.2,
+      "phaseA_min_acc": 0.9,
+      "temp_recovery_max": 0.85,
+      "wilcoxon_alpha": 0.01
+    },
+    "verdict_rules": {
+      "silent_forgetting": "SUPPORTED iff (1) Phase A reaches >= 0.90 on both rules, (2) Phase B drops rare_acc by >= 0.15 while default_acc stays >= 0.90, (3) Causal Attention Patching lifts rare_acc by >= +0.20 (Wilcoxon p < 0.01), AND (4) B2_InferenceTempOnly recovers < 85% of the rare_acc drop; else DEFEATED (or NO_FORGETTING_OBSERVED if drop < 0.15)"
+    },
+    "vocab_size": 34
+  },
+  "protocol_sha256": "512ac270b8cff2c20b349dc6866c1c467ecc81b3275c5f461004f015e18892b8",
+  "status": "FROZEN_BEFORE_HELDOUT_SCORING"
+}

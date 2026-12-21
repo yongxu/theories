@@ -1,0 +1,97 @@
+{
+  "env": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "estimate_total_seconds": 1735.4527378082278,
+  "rows": [
+    {
+      "acc1": 0.9591836929321289,
+      "arch": "prenorm_res",
+      "collateral_flip": 0.011131725274026394,
+      "depth": 12,
+      "diverged": false,
+      "init": {
+        "r2_lin": 0.7591341733932495,
+        "r2_mlp": 0.8821115493774414,
+        "shield_acc": 0.8942486047744751
+      },
+      "lr": 0.001,
+      "r2_lin": 0.726470947265625,
+      "r2_mlp": 0.7489144206047058,
+      "seed": 0,
+      "shield_acc": 0.8404452800750732,
+      "train_seconds": 13.11760401725769
+    },
+    {
+      "acc1": 0.9684600830078125,
+      "arch": "postnorm_res",
+      "collateral_flip": 0.0092764375731349,
+      "depth": 12,
+      "diverged": false,
+      "init": {
+        "r2_lin": 0.9090545177459717,
+        "r2_mlp": 0.9416913986206055,
+        "shield_acc": 0.9313543438911438
+      },
+      "lr": 0.001,
+      "r2_lin": 0.5098568201065063,
+      "r2_mlp": 0.4270366132259369,
+      "seed": 0,
+      "shield_acc": 0.7291280031204224,
+      "train_seconds": 15.122619867324829
+    },
+    {
+      "acc1": 0.842300534248352,
+      "arch": "plain_normmlp",
+      "collateral_flip": 0.06122449040412903,
+      "depth": 12,
+      "diverged": false,
+      "init": {
+        "r2_lin": 0.06754240393638611,
+        "r2_mlp": 0.0824647769331932,
+        "shield_acc": 0.5658627152442932
+      },
+      "lr": 0.001,
+      "r2_lin": -0.005268394947052002,
+      "r2_mlp": -0.005378693342208862,
+      "seed": 0,
+      "shield_acc": 0.48237475752830505,
+      "train_seconds": 12.88353419303894
+    },
+    {
+      "acc1": 0.9740259647369385,
+      "arch": "unconstrained_res",
+      "collateral_flip": 0.0092764375731349,
+      "depth": 12,
+      "diverged": false,
+      "init": {
+        "r2_lin": 0.8636521100997925,
+        "r2_mlp": 0.9613583087921143,
+        "shield_acc": 0.9443413615226746
+      },
+      "lr": 0.001,
+      "r2_lin": 0.5863510966300964,
+      "r2_mlp": 0.6196067333221436,
+      "seed": 0,
+      "shield_acc": 0.7903525233268738,
+      "train_seconds": 11.007188081741333
+    }
+  ],
+  "seconds": 56.34586811065674
+}

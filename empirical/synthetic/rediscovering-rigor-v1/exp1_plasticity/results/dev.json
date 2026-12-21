@@ -1,0 +1,105 @@
+{
+  "chosen_hparams": {
+    "b1_l2": 0.0001,
+    "b2_lr_mult": 2.0,
+    "b3_noise_sd": 0.05,
+    "cbp_rate": 0.05,
+    "snp_shrink": 0.4,
+    "snp_sigma": 0.05
+  },
+  "dev_log": {
+    "b1_l2": [
+      {
+        "b1_l2": 0.0001,
+        "mean_shifted_acc": 0.976851851851852
+      },
+      {
+        "b1_l2": 0.001,
+        "mean_shifted_acc": 0.9768518518518517
+      },
+      {
+        "b1_l2": 0.01,
+        "mean_shifted_acc": 0.9706790123456791
+      }
+    ],
+    "b2_lr_mult": [
+      {
+        "b2_lr_mult": 2.0,
+        "mean_shifted_acc": 0.9737654320987654
+      },
+      {
+        "b2_lr_mult": 5.0,
+        "mean_shifted_acc": 0.9660493827160493
+      },
+      {
+        "b2_lr_mult": 10.0,
+        "mean_shifted_acc": 0.9490740740740741
+      }
+    ],
+    "b3_noise_sd": [
+      {
+        "b3_noise_sd": 0.02,
+        "mean_shifted_acc": 0.9722222222222223
+      },
+      {
+        "b3_noise_sd": 0.05,
+        "mean_shifted_acc": 0.9783950617283951
+      },
+      {
+        "b3_noise_sd": 0.1,
+        "mean_shifted_acc": 0.9753086419753085
+      }
+    ],
+    "cbp_rate": [
+      {
+        "cbp_rate": 0.02,
+        "mean_shifted_acc": 0.9814814814814815
+      },
+      {
+        "cbp_rate": 0.05,
+        "mean_shifted_acc": 0.986111111111111
+      }
+    ],
+    "snp": [
+      {
+        "mean_shifted_acc": 0.9753086419753085,
+        "shrink": 0.2,
+        "sigma": 0.02
+      },
+      {
+        "mean_shifted_acc": 0.9737654320987654,
+        "shrink": 0.2,
+        "sigma": 0.05
+      },
+      {
+        "mean_shifted_acc": 0.9737654320987654,
+        "shrink": 0.4,
+        "sigma": 0.02
+      },
+      {
+        "mean_shifted_acc": 0.9783950617283951,
+        "shrink": 0.4,
+        "sigma": 0.05
+      }
+    ]
+  },
+  "env": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "code_sha256": {
+    "common.py": "09c35239db93cab4f807cdcbf78767c9bb2b53b84a495cb5c77678cea75d4215",
+    "exp3a_norm_residual/run.py": "a3f82636b5ceb550f81af1c314104527eac63b422bb020cdc562d575e2ea99c8"
+  },
+  "dev_json_sha256": "c062f85924300d4743c89306aff6007fa99e853e50540b9c9fe5a840072cb7ce",
+  "environment": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "frozen_utc": "2026-12-21T15:40:29Z",
+  "lr_selection": {
+    "plain_normmlp@12": 0.0003,
+    "plain_normmlp@4": 0.0003,
+    "plain_normmlp@8": 0.0003,
+    "postnorm_res@12": 0.001,
+    "postnorm_res@4": 0.0003,
+    "postnorm_res@8": 0.001,
+    "prenorm_res@12": 0.001,
+    "prenorm_res@4": 0.001,
+    "prenorm_res@8": 0.001,
+    "unconstrained_res@12": 0.001,
+    "unconstrained_res@4": 0.001,
+    "unconstrained_res@8": 0.001
+  },
+  "protocol": {
+    "archs": [
+      "prenorm_res",
+      "postnorm_res",
+      "plain_normmlp",
+      "unconstrained_res"
+    ],
+    "batch": 64,
+    "data": "sklearn load_digits, per-pixel standardized on fixed split (seed 0, 30% test)",
+    "depths": [
+      4,
+      8,
+      12
+    ],
+    "dev_seeds": [
+      1,
+      2
+    ],
+    "epochs": 120,
+    "heldout_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "id": "RR1-EXP3A-norm-residual-nuisance",
+    "lr_grid": [
+      0.001,
+      0.0003
+    ],
+    "nuisance_dim": 8,
+    "nuisance_scale": 1.0,
+    "optimizer": "Adam",
+    "primary_depth": 12,
+    "probe": {
+      "mlp_hidden": 64,
+      "mlp_lr": 0.003,
+      "mlp_steps": 400,
+      "n_train_draws": 3,
+      "ridge": 0.001
+    },
+    "rotation_seed": 12345,
+    "stratum": "author-built",
+    "thresholds": {
+      "F3A1_control_tie": 0.05,
+      "F3A2_acc_tie": 0.015,
+      "F3A2_control_tie": 0.03,
+      "acc1_min": 0.9,
+      "collateral_max": 0.05,
+      "plain_erasure_margin_r2": 0.2,
+      "readable_r2": 0.85,
+      "shield_err_max": 0.1,
+      "wilcoxon_alpha": 0.05
+    },
+    "verdict_rules": {
+      "F3A1": "TIE recorded if mean shield(post) >= mean shield(pre) - F3A1_control_tie at primary depth",
+      "F3A2": "NARROWED (Norm adds no win over unnormalised residual) if at primary depth mean acc1(unc) >= mean acc1(pre) - F3A2_acc_tie AND mean shield(unc) >= mean shield(pre) - F3A2_control_tie; otherwise SUPPORTED only if the paired one-sided Wilcoxon on the failing metric gives p < alpha, else INCONCLUSIVE",
+      "plain_erasure": "CONFIRMED if mean R2_mlp(plain) <= mean R2_mlp(pre) - plain_erasure_margin_r2 at primary depth",
+      "readable_not_controllable": "flag per arch/depth if mean R2_lin > readable_r2 but shield error > shield_err_max or collateral > collateral_max"
+    },
+    "width": 96
+  },
+  "protocol_sha256": "f7fde8683180c998bf48ab98d467edb409169620c10ff327acec0535df699af2",
+  "status": "FROZEN_BEFORE_HELDOUT_SCORING"
+}

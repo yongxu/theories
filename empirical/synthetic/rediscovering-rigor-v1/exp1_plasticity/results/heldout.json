@@ -1,0 +1,5282 @@
+{
+  "env": {
+    "device": "cpu",
+    "executable": "/Users/ren/miniconda3/bin/python3",
+    "machine": "arm64",
+    "numpy": "1.23.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.10.9",
+    "scipy": "1.10.1",
+    "sklearn": "1.2.2",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.1.0.dev20230325",
+    "torch_deterministic": true,
+    "torch_num_threads": 2
+  },
+  "freeze_spec_sha256": "4b86e4bed4931b54cb834ea07ffd0ed6e996d163f94364d4c39fa08f3d57bbc0",
+  "part1a_by_alpha": {
+    "0.25": {
+      "max_passive_kl": 0.0,
+      "mean_P3_active_kl": 7.054177236557007,
+      "mean_entk_trace": 22362.943125280737,
+      "mean_phase2_shifted_acc": 0.9782407407407406,
+      "mean_steps_to_85": 19.0
+    },
+    "1.0": {
+      "max_passive_kl": 0.0,
+      "mean_P3_active_kl": 0.7601057112216949,
+      "mean_entk_trace": 3855.0152947504075,
+      "mean_phase2_shifted_acc": 0.9597222222222224,
+      "mean_steps_to_85": 62.7
+    },
+    "4.0": {
+      "max_passive_kl": 0.0,
+      "mean_P3_active_kl": 7.508308076858521,
+      "mean_entk_trace": 19356.78054238886,
+      "mean_phase2_shifted_acc": 0.9717592592592592,
+      "mean_steps_to_85": 19.0
+    }
+  },
+  "part1a_rows": [
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 3,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.041412875056266785,
+      "P3_active_kl": 6.463870525360107,
+      "alpha": 0.25,
+      "entk_trace": 22039.011041343212,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 101,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 205,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 1,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.041412875056266785,
+      "P3_active_kl": 0.8269890546798706,
+      "alpha": 1.0,
+      "entk_trace": 3884.204449865967,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9537037037037037,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "seed": 101,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 209,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 0,
+        "1->1": 309
+      },
+      "P1_input_sens_kl": 0.041412875056266785,
+      "P3_active_kl": 8.084025382995605,
+      "alpha": 4.0,
+      "entk_trace": 20129.02456223429,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 101,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 5,
+        "1->0": 5,
+        "1->1": 305
+      },
+      "P1_input_sens_kl": 0.0306779146194458,
+      "P3_active_kl": 7.434369087219238,
+      "alpha": 0.25,
+      "entk_trace": 23078.335343033075,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "seed": 102,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 10,
+        "0->1": 203,
+        "1->0": 3,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.0306779146194458,
+      "P3_active_kl": 0.8182432055473328,
+      "alpha": 1.0,
+      "entk_trace": 3850.453729696572,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9398148148148148,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 102,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 210,
+        "1->0": 3,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.0306779146194458,
+      "P3_active_kl": 8.303529739379883,
+      "alpha": 4.0,
+      "entk_trace": 18721.38683645008,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 102,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.03883399814367294,
+      "P3_active_kl": 6.994750499725342,
+      "alpha": 0.25,
+      "entk_trace": 22777.32830569148,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "seed": 103,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 206,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 2,
+        "1->0": 6,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.03883399814367294,
+      "P3_active_kl": 0.5133992433547974,
+      "alpha": 1.0,
+      "entk_trace": 4042.1092458814383,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "seed": 103,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 209,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 310
+      },
+      "P1_input_sens_kl": 0.03883399814367294,
+      "P3_active_kl": 7.930180549621582,
+      "alpha": 4.0,
+      "entk_trace": 20792.932744054124,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 103,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.0891367644071579,
+      "P3_active_kl": 7.160022735595703,
+      "alpha": 0.25,
+      "entk_trace": 22631.341118127108,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 104,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 206,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 1,
+        "1->0": 5,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.0891367644071579,
+      "P3_active_kl": 0.8016186952590942,
+      "alpha": 1.0,
+      "entk_trace": 3796.0715578347445,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "seed": 104,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 5,
+        "1->0": 1,
+        "1->1": 310
+      },
+      "P1_input_sens_kl": 0.0891367644071579,
+      "P3_active_kl": 6.9340314865112305,
+      "alpha": 4.0,
+      "entk_trace": 18686.374773661606,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9752321981424149,
+      "seed": 104,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 206,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 2,
+        "1->0": 4,
+        "1->1": 308
+      },
+      "P1_input_sens_kl": 0.05543031543493271,
+      "P3_active_kl": 7.81896448135376,
+      "alpha": 0.25,
+      "entk_trace": 21231.683505758643,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "seed": 105,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 207,
+        "1->0": 2,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 1,
+        "1->0": 5,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.05543031543493271,
+      "P3_active_kl": 0.844743013381958,
+      "alpha": 1.0,
+      "entk_trace": 3739.9722362346947,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "seed": 105,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 208,
+        "1->0": 2,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 1,
+        "1->0": 1,
+        "1->1": 311
+      },
+      "P1_input_sens_kl": 0.05543031543493271,
+      "P3_active_kl": 8.108877182006836,
+      "alpha": 4.0,
+      "entk_trace": 18841.285407198826,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "seed": 105,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 304
+      },
+      "P1_input_sens_kl": 0.06896638870239258,
+      "P3_active_kl": 6.943233966827393,
+      "alpha": 0.25,
+      "entk_trace": 22021.411203719676,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "seed": 106,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 10,
+        "0->1": 205,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 6,
+        "1->1": 303
+      },
+      "P1_input_sens_kl": 0.06896638870239258,
+      "P3_active_kl": 0.5337570309638977,
+      "alpha": 1.0,
+      "entk_trace": 3790.8813359737396,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9537037037037037,
+      "phase2_untouched_acc": 0.9442724458204335,
+      "seed": 106,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.06896638870239258,
+      "P3_active_kl": 7.238668918609619,
+      "alpha": 4.0,
+      "entk_trace": 18883.024435316678,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 106,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 5,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.05149092897772789,
+      "P3_active_kl": 6.787429332733154,
+      "alpha": 0.25,
+      "entk_trace": 22875.668147832155,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 107,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 3,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.05149092897772789,
+      "P3_active_kl": 0.8935028314590454,
+      "alpha": 1.0,
+      "entk_trace": 3946.385125659406,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 107,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 307
+      },
+      "P1_input_sens_kl": 0.05149092897772789,
+      "P3_active_kl": 6.678423881530762,
+      "alpha": 4.0,
+      "entk_trace": 19987.731354431715,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "seed": 107,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 7,
+        "1->0": 3,
+        "1->1": 303
+      },
+      "P1_input_sens_kl": 0.08037072420120239,
+      "P3_active_kl": 7.342275142669678,
+      "alpha": 0.25,
+      "entk_trace": 22638.11770374328,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "seed": 108,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 301
+      },
+      "P1_input_sens_kl": 0.08037072420120239,
+      "P3_active_kl": 0.8338335752487183,
+      "alpha": 1.0,
+      "entk_trace": 3881.8812912367284,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9411764705882353,
+      "seed": 108,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 6,
+        "1->0": 4,
+        "1->1": 302
+      },
+      "P1_input_sens_kl": 0.08037072420120239,
+      "P3_active_kl": 7.3507843017578125,
+      "alpha": 4.0,
+      "entk_trace": 19428.324577324325,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "seed": 108,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 7,
+        "1->0": 2,
+        "1->1": 304
+      },
+      "P1_input_sens_kl": 0.05374704301357269,
+      "P3_active_kl": 6.327262878417969,
+      "alpha": 0.25,
+      "entk_trace": 21303.42123118043,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 109,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 301
+      },
+      "P1_input_sens_kl": 0.05374704301357269,
+      "P3_active_kl": 0.6364088654518127,
+      "alpha": 1.0,
+      "entk_trace": 3698.5659942291677,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9411764705882353,
+      "seed": 109,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 2,
+        "1->0": 0,
+        "1->1": 306
+      },
+      "P1_input_sens_kl": 0.05374704301357269,
+      "P3_active_kl": 7.31172513961792,
+      "alpha": 4.0,
+      "entk_trace": 18596.008994306205,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "seed": 109,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 213,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 310
+      },
+      "P1_input_sens_kl": 0.05805617943406105,
+      "P3_active_kl": 7.269593715667725,
+      "alpha": 0.25,
+      "entk_trace": 23033.11365237832,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 110,
+      "steps_to_85": 19
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 207,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 0,
+        "1->0": 4,
+        "1->1": 308
+      },
+      "P1_input_sens_kl": 0.05805617943406105,
+      "P3_active_kl": 0.8985615968704224,
+      "alpha": 1.0,
+      "entk_trace": 3919.627980891615,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "seed": 110,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 0,
+        "1->0": 1,
+        "1->1": 311
+      },
+      "P1_input_sens_kl": 0.05805617943406105,
+      "P3_active_kl": 7.142834186553955,
+      "alpha": 4.0,
+      "entk_trace": 19501.71173891076,
+      "passive_kl_vs_alpha1": 0.0,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "seed": 110,
+      "steps_to_85": 19
+    }
+  ],
+  "part1b_by_arm": {
+    "B1_L2": {
+      "DE17_shifted_sum": {
+        "0->0": 81,
+        "0->1": 4216,
+        "1->0": 13,
+        "1->1": 10
+      },
+      "DE17_untouched_sum": {
+        "0->0": 223,
+        "0->1": 44,
+        "1->0": 50,
+        "1->1": 6143
+      },
+      "P0_passive_kl_vs_rigid": 0.13512556441128254,
+      "P1_input_sens_kl": 0.07719559762626886,
+      "P2_dormant_frac": 0.3701171875,
+      "P2_eff_rank": 17.099670567565724,
+      "P2_entk_trace": 7858.156807347759,
+      "P2_weight_norm": 18.117370859096887,
+      "P3_active_kl": 1.7174299240112305,
+      "phase1_acc": 0.9658627087198515,
+      "phase2_shifted_acc": 0.9782407407407406,
+      "phase2_untouched_acc": 0.9577399380804952,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 38.0
+    },
+    "B2_LR_Reheat": {
+      "DE17_shifted_sum": {
+        "0->0": 130,
+        "0->1": 4166,
+        "1->0": 12,
+        "1->1": 12
+      },
+      "DE17_untouched_sum": {
+        "0->0": 197,
+        "0->1": 87,
+        "1->0": 100,
+        "1->1": 6076
+      },
+      "P0_passive_kl_vs_rigid": 0.0,
+      "P1_input_sens_kl": 0.09515926726162434,
+      "P2_dormant_frac": 0.4154296875,
+      "P2_eff_rank": 14.41707853245523,
+      "P2_entk_trace": 12783.471268202473,
+      "P2_weight_norm": 31.989104937482644,
+      "P3_active_kl": 4.82974089384079,
+      "phase1_acc": 0.9622448979591839,
+      "phase2_shifted_acc": 0.9671296296296295,
+      "phase2_untouched_acc": 0.9540247678018575,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 40.85
+    },
+    "B3_IsoNoise": {
+      "DE17_shifted_sum": {
+        "0->0": 102,
+        "0->1": 4188,
+        "1->0": 6,
+        "1->1": 24
+      },
+      "DE17_untouched_sum": {
+        "0->0": 217,
+        "0->1": 108,
+        "1->0": 65,
+        "1->1": 6070
+      },
+      "P0_passive_kl_vs_rigid": 0.04523752494715154,
+      "P1_input_sens_kl": 0.10738969929516315,
+      "P2_dormant_frac": 0.4140625,
+      "P2_eff_rank": 14.487856950787563,
+      "P2_entk_trace": 13067.30248013115,
+      "P2_weight_norm": 33.01454897762707,
+      "P3_active_kl": 4.558298516273498,
+      "phase1_acc": 0.9560296846011133,
+      "phase2_shifted_acc": 0.9749999999999999,
+      "phase2_untouched_acc": 0.9563467492260063,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 62.7
+    },
+    "M_Plastic_CBP": {
+      "DE17_shifted_sum": {
+        "0->0": 94,
+        "0->1": 4216,
+        "1->0": 5,
+        "1->1": 5
+      },
+      "DE17_untouched_sum": {
+        "0->0": 212,
+        "0->1": 55,
+        "1->0": 72,
+        "1->1": 6121
+      },
+      "P0_passive_kl_vs_rigid": 0.14688489735126495,
+      "P1_input_sens_kl": 0.1011290043592453,
+      "P2_dormant_frac": 0.0064453125,
+      "P2_eff_rank": 46.38191507549301,
+      "P2_entk_trace": 11693.154017314966,
+      "P2_weight_norm": 25.914610512705877,
+      "P3_active_kl": 3.414419138431549,
+      "phase1_acc": 0.9673469387755101,
+      "phase2_shifted_acc": 0.9770833333333332,
+      "phase2_untouched_acc": 0.9560371517027864,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 38.0
+    },
+    "M_Plastic_SnP": {
+      "DE17_shifted_sum": {
+        "0->0": 88,
+        "0->1": 4204,
+        "1->0": 17,
+        "1->1": 11
+      },
+      "DE17_untouched_sum": {
+        "0->0": 228,
+        "0->1": 47,
+        "1->0": 47,
+        "1->1": 6138
+      },
+      "P0_passive_kl_vs_rigid": 0.16209424510598183,
+      "P1_input_sens_kl": 0.10200311811640858,
+      "P2_dormant_frac": 0.2078125,
+      "P2_eff_rank": 30.200055006374846,
+      "P2_entk_trace": 12541.690549948904,
+      "P2_weight_norm": 21.641199147074495,
+      "P3_active_kl": 4.607671105861664,
+      "phase1_acc": 0.9639146567717995,
+      "phase2_shifted_acc": 0.9756944444444443,
+      "phase2_untouched_acc": 0.9574303405572756,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 40.85
+    },
+    "M_Rigid_Std": {
+      "DE17_shifted_sum": {
+        "0->0": 115,
+        "0->1": 4181,
+        "1->0": 9,
+        "1->1": 15
+      },
+      "DE17_untouched_sum": {
+        "0->0": 220,
+        "0->1": 64,
+        "1->0": 75,
+        "1->1": 6101
+      },
+      "P0_passive_kl_vs_rigid": 0.0,
+      "P1_input_sens_kl": 0.09515926726162434,
+      "P2_dormant_frac": 0.4154296875,
+      "P2_eff_rank": 14.41707853245523,
+      "P2_entk_trace": 12783.471268202473,
+      "P2_weight_norm": 31.989104937482644,
+      "P3_active_kl": 4.82974089384079,
+      "phase1_acc": 0.9622448979591839,
+      "phase2_shifted_acc": 0.9712962962962962,
+      "phase2_untouched_acc": 0.9543343653250774,
+      "reached_85_frac": 1.0,
+      "steps_to_85": 69.35
+    }
+  },
+  "part1b_rows": [
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 3,
+        "1->1": 305
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.03237177247986593,
+        "P0_entropy": 0.030436241999268532,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.0778840035200119,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 15.239568937549468,
+        "P2_entk_trace": 14278.423999339342,
+        "P2_weight_norm": 32.001513680033,
+        "P3_active_kl": 6.293060302734375
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.029397324023632834,
+        "P0_entropy": 0.02849731780588627,
+        "P0_passive_kl_vs_ref": 0.09001244604587555,
+        "P1_input_sens_kl": 0.15014128386974335,
+        "P2_dormant_frac": 0.1953125,
+        "P2_eff_rank": 32.43487386013887,
+        "P2_entk_trace": 14096.602859675884,
+        "P2_weight_norm": 23.34845655140932,
+        "P3_active_kl": 4.7095947265625
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 309
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.02422123016267175,
+        "P0_entropy": 0.02312994748353958,
+        "P0_passive_kl_vs_ref": 0.11526934802532196,
+        "P1_input_sens_kl": 0.11523561924695969,
+        "P2_dormant_frac": 0.01171875,
+        "P2_eff_rank": 44.953016161203344,
+        "P2_entk_trace": 12697.577337250113,
+        "P2_weight_norm": 25.894882784425498,
+        "P3_active_kl": 3.132650375366211
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.022754013677973764,
+        "P0_entropy": 0.03862551599740982,
+        "P0_passive_kl_vs_ref": 0.11877628415822983,
+        "P1_input_sens_kl": 0.10243940353393555,
+        "P2_dormant_frac": 0.36328125,
+        "P2_eff_rank": 17.06925164711451,
+        "P2_entk_trace": 7403.885106058791,
+        "P2_weight_norm": 18.052993207968488,
+        "P3_active_kl": 1.7720597982406616
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 207,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 3,
+        "1->1": 305
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.03237177247986593,
+        "P0_entropy": 0.030436241999268532,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.0778840035200119,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 15.239568937549468,
+        "P2_entk_trace": 14278.423999339342,
+        "P2_weight_norm": 32.001513680033,
+        "P3_active_kl": 6.293060302734375
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 5,
+        "1->0": 4,
+        "1->1": 303
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.02881296363188085,
+        "P0_entropy": 0.03739745542407036,
+        "P0_passive_kl_vs_ref": 0.01632666029036045,
+        "P1_input_sens_kl": 0.09345947206020355,
+        "P2_dormant_frac": 0.41015625,
+        "P2_eff_rank": 15.255902061751767,
+        "P2_entk_trace": 14231.668850309215,
+        "P2_weight_norm": 33.01239420134676,
+        "P3_active_kl": 6.482394695281982
+      },
+      "reached_85": true,
+      "seed": 101,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 207,
+        "1->0": 2,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 5,
+        "1->0": 6,
+        "1->1": 302
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9537037037037037,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9554730983302412,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.02887973966871793,
+        "P0_entropy": 0.04107245057821274,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.13416160643100739,
+        "P2_dormant_frac": 0.4453125,
+        "P2_eff_rank": 11.394236869499622,
+        "P2_entk_trace": 11104.757382709067,
+        "P2_weight_norm": 31.79561969800452,
+        "P3_active_kl": 3.165534257888794
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 95
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 1,
+        "1->0": 4,
+        "1->1": 304
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9442724458204335,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.016574091016779743,
+        "P0_entropy": 0.034580715000629425,
+        "P0_passive_kl_vs_ref": 0.13074342906475067,
+        "P1_input_sens_kl": 0.1016172468662262,
+        "P2_dormant_frac": 0.203125,
+        "P2_eff_rank": 29.86238404324452,
+        "P2_entk_trace": 12064.800298683345,
+        "P2_weight_norm": 21.180340188022388,
+        "P3_active_kl": 6.326442241668701
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.974025974025974,
+        "P0_ece": 0.016766706408208747,
+        "P0_entropy": 0.025875570252537727,
+        "P0_passive_kl_vs_ref": 0.14861667156219482,
+        "P1_input_sens_kl": 0.1308792382478714,
+        "P2_dormant_frac": 0.0234375,
+        "P2_eff_rank": 46.38416498966125,
+        "P2_entk_trace": 11258.463524041697,
+        "P2_weight_norm": 26.387830140195835,
+        "P3_active_kl": 2.8379149436950684
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.020092484210531135,
+        "P0_entropy": 0.045677755028009415,
+        "P0_passive_kl_vs_ref": 0.12799234688282013,
+        "P1_input_sens_kl": 0.09641663730144501,
+        "P2_dormant_frac": 0.40234375,
+        "P2_eff_rank": 15.023049240901187,
+        "P2_entk_trace": 8023.052159457933,
+        "P2_weight_norm": 17.990289143218142,
+        "P3_active_kl": 1.635626196861267
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 15,
+        "0->1": 198,
+        "1->0": 2,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 5,
+        "0->1": 10,
+        "1->0": 11,
+        "1->1": 297
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9537037037037037,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9387755102040817,
+      "phase2_shifted_acc": 0.9212962962962963,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.02887973966871793,
+        "P0_entropy": 0.04107245057821274,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.13416160643100739,
+        "P2_dormant_frac": 0.4453125,
+        "P2_eff_rank": 11.394236869499622,
+        "P2_entk_trace": 11104.757382709067,
+        "P2_weight_norm": 31.79561969800452,
+        "P3_active_kl": 3.165534257888794
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 7,
+        "1->0": 3,
+        "1->1": 304
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9461966604823747,
+      "phase1_shifted_acc": 0.9398148148148148,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9499072356215214,
+        "P0_ece": 0.03429563661212594,
+        "P0_entropy": 0.048707958310842514,
+        "P0_passive_kl_vs_ref": 0.04967927187681198,
+        "P1_input_sens_kl": 0.06747125089168549,
+        "P2_dormant_frac": 0.44140625,
+        "P2_eff_rank": 11.541621580297818,
+        "P2_entk_trace": 11153.534029638395,
+        "P2_weight_norm": 32.87106345090869,
+        "P3_active_kl": 2.758760452270508
+      },
+      "reached_85": true,
+      "seed": 102,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 6,
+        "1->0": 4,
+        "1->1": 303
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.028013205086154548,
+        "P0_entropy": 0.02981973998248577,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.1493830382823944,
+        "P2_dormant_frac": 0.40234375,
+        "P2_eff_rank": 16.461906935435497,
+        "P2_entk_trace": 14134.96382024698,
+        "P2_weight_norm": 31.605540859058586,
+        "P3_active_kl": 6.672340393066406
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 3,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.028139187037712458,
+        "P0_entropy": 0.025366157293319702,
+        "P0_passive_kl_vs_ref": 0.10304830223321915,
+        "P1_input_sens_kl": 0.11866733431816101,
+        "P2_dormant_frac": 0.203125,
+        "P2_eff_rank": 29.817007398549435,
+        "P2_entk_trace": 12880.351386986673,
+        "P2_weight_norm": 21.00874062130355,
+        "P3_active_kl": 5.693352699279785
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 6,
+        "1->1": 302
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.026070426275377992,
+        "P0_entropy": 0.029847344383597374,
+        "P0_passive_kl_vs_ref": 0.12192541360855103,
+        "P1_input_sens_kl": 0.10103847831487656,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 47.97388156376049,
+        "P2_entk_trace": 11388.292749384418,
+        "P2_weight_norm": 26.486385409251938,
+        "P3_active_kl": 2.370380401611328
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 307
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.018064984508655096,
+        "P0_entropy": 0.04678475856781006,
+        "P0_passive_kl_vs_ref": 0.12304319441318512,
+        "P1_input_sens_kl": 0.14815807342529297,
+        "P2_dormant_frac": 0.34765625,
+        "P2_eff_rank": 17.660930349163745,
+        "P2_entk_trace": 7288.153849856928,
+        "P2_weight_norm": 18.440253815036755,
+        "P3_active_kl": 1.6719802618026733
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 205,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 6,
+        "1->0": 5,
+        "1->1": 302
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9554730983302412,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.028013205086154548,
+        "P0_entropy": 0.02981973998248577,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.1493830382823944,
+        "P2_dormant_frac": 0.40234375,
+        "P2_eff_rank": 16.461906935435497,
+        "P2_entk_trace": 14134.96382024698,
+        "P2_weight_norm": 31.605540859058586,
+        "P3_active_kl": 6.672340393066406
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 9,
+        "1->0": 3,
+        "1->1": 299
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.934984520123839,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.026522210499416582,
+        "P0_entropy": 0.034220367670059204,
+        "P0_passive_kl_vs_ref": 0.013046114705502987,
+        "P1_input_sens_kl": 0.19970780611038208,
+        "P2_dormant_frac": 0.40234375,
+        "P2_eff_rank": 16.39479003019003,
+        "P2_entk_trace": 14926.36440761201,
+        "P2_weight_norm": 32.64854876774734,
+        "P3_active_kl": 6.870909690856934
+      },
+      "reached_85": true,
+      "seed": 103,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 3,
+        "1->0": 6,
+        "1->1": 300
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9517625231910947,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9380804953560371,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.028614310030053543,
+        "P0_entropy": 0.040975917130708694,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.13618341088294983,
+        "P2_dormant_frac": 0.39453125,
+        "P2_eff_rank": 17.312785031948504,
+        "P2_entk_trace": 13895.859861586243,
+        "P2_weight_norm": 31.741012103631007,
+        "P3_active_kl": 4.450433731079102
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.03120147396337901,
+        "P0_entropy": 0.01893014833331108,
+        "P0_passive_kl_vs_ref": 0.11979314684867859,
+        "P1_input_sens_kl": 0.09253297001123428,
+        "P2_dormant_frac": 0.21484375,
+        "P2_eff_rank": 29.2999178352838,
+        "P2_entk_trace": 12487.512833561748,
+        "P2_weight_norm": 21.400457162240965,
+        "P3_active_kl": 4.951937198638916
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.024344195142005542,
+        "P0_entropy": 0.032192081212997437,
+        "P0_passive_kl_vs_ref": 0.1234099268913269,
+        "P1_input_sens_kl": 0.1400509625673294,
+        "P2_dormant_frac": 0.0078125,
+        "P2_eff_rank": 49.06238906191692,
+        "P2_entk_trace": 11874.828440837562,
+        "P2_weight_norm": 25.68509541288023,
+        "P3_active_kl": 2.847459554672241
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.022480895359447424,
+        "P0_entropy": 0.03861197084188461,
+        "P0_passive_kl_vs_ref": 0.07851884514093399,
+        "P1_input_sens_kl": 0.06593139469623566,
+        "P2_dormant_frac": 0.36328125,
+        "P2_eff_rank": 18.446277282216116,
+        "P2_entk_trace": 7756.715899462812,
+        "P2_weight_norm": 17.956995193315795,
+        "P3_active_kl": 1.6683406829833984
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 4,
+        "1->0": 4,
+        "1->1": 302
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.028614310030053543,
+        "P0_entropy": 0.040975917130708694,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.13618341088294983,
+        "P2_dormant_frac": 0.39453125,
+        "P2_eff_rank": 17.312785031948504,
+        "P2_entk_trace": 13895.859861586243,
+        "P2_weight_norm": 31.741012103631007,
+        "P3_active_kl": 4.450433731079102
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 7,
+        "1->0": 0,
+        "1->1": 301
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9461966604823747,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9318885448916409,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9499072356215214,
+        "P0_ece": 0.03394593861299235,
+        "P0_entropy": 0.05016643553972244,
+        "P0_passive_kl_vs_ref": 0.11209897696971893,
+        "P1_input_sens_kl": 0.09079641103744507,
+        "P2_dormant_frac": 0.390625,
+        "P2_eff_rank": 17.402467989722453,
+        "P2_entk_trace": 14561.715262470301,
+        "P2_weight_norm": 32.81364184708878,
+        "P3_active_kl": 5.9289374351501465
+      },
+      "reached_85": true,
+      "seed": 104,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 307
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9517625231910947,
+      "phase1_shifted_acc": 0.9490740740740741,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.02619862549972321,
+        "P0_entropy": 0.043162159621715546,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09807748347520828,
+        "P2_dormant_frac": 0.4375,
+        "P2_eff_rank": 11.260225101160993,
+        "P2_entk_trace": 12221.24663057884,
+        "P2_weight_norm": 32.403044364579436,
+        "P3_active_kl": 4.175082206726074
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 207,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 5,
+        "1->0": 2,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.0333123886896205,
+        "P0_entropy": 0.02777201682329178,
+        "P0_passive_kl_vs_ref": 0.2527778744697571,
+        "P1_input_sens_kl": 0.21538810431957245,
+        "P2_dormant_frac": 0.2421875,
+        "P2_eff_rank": 28.96910460481322,
+        "P2_entk_trace": 14633.103843620047,
+        "P2_weight_norm": 23.514776090653058,
+        "P3_active_kl": 4.260649681091309
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 3,
+        "1->0": 2,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.022563341001591394,
+        "P0_entropy": 0.031795352697372437,
+        "P0_passive_kl_vs_ref": 0.13531605899333954,
+        "P1_input_sens_kl": 0.18322603404521942,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 47.21400795789451,
+        "P2_entk_trace": 11067.92664933391,
+        "P2_weight_norm": 25.715911177260733,
+        "P3_active_kl": 3.6801249980926514
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.020130363799805873,
+        "P0_entropy": 0.04056881368160248,
+        "P0_passive_kl_vs_ref": 0.10463956743478775,
+        "P1_input_sens_kl": 0.12681977450847626,
+        "P2_dormant_frac": 0.37109375,
+        "P2_eff_rank": 17.552222149586676,
+        "P2_entk_trace": 7118.513287662994,
+        "P2_weight_norm": 18.18013161664711,
+        "P3_active_kl": 1.21674644947052
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 205,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 3,
+        "1->0": 3,
+        "1->1": 305
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9517625231910947,
+      "phase1_shifted_acc": 0.9490740740740741,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9517625231910947,
+      "phase2_shifted_acc": 0.9490740740740741,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.02619862549972321,
+        "P0_entropy": 0.043162159621715546,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09807748347520828,
+        "P2_dormant_frac": 0.4375,
+        "P2_eff_rank": 11.260225101160993,
+        "P2_entk_trace": 12221.24663057884,
+        "P2_weight_norm": 32.403044364579436,
+        "P3_active_kl": 4.175082206726074
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 3,
+        "1->0": 4,
+        "1->1": 304
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9583333333333334,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9573283858998145,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.022087192378138956,
+        "P0_entropy": 0.043474506586790085,
+        "P0_passive_kl_vs_ref": 0.0314578041434288,
+        "P1_input_sens_kl": 0.05587879940867424,
+        "P2_dormant_frac": 0.4375,
+        "P2_eff_rank": 11.256333718669916,
+        "P2_entk_trace": 12712.287014781854,
+        "P2_weight_norm": 33.42980654080836,
+        "P3_active_kl": 5.7581281661987305
+      },
+      "reached_85": true,
+      "seed": 105,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 6,
+        "1->0": 5,
+        "1->1": 302
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9591836734693877,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9517625231910947,
+        "P0_ece": 0.033292515565090566,
+        "P0_entropy": 0.038737863302230835,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.043306175619363785,
+        "P2_dormant_frac": 0.3984375,
+        "P2_eff_rank": 16.189051306492317,
+        "P2_entk_trace": 13508.994847355876,
+        "P2_weight_norm": 32.65849354716745,
+        "P3_active_kl": 6.242724895477295
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.022146523413853328,
+        "P0_entropy": 0.031261615455150604,
+        "P0_passive_kl_vs_ref": 0.16955363750457764,
+        "P1_input_sens_kl": 0.10046803206205368,
+        "P2_dormant_frac": 0.1953125,
+        "P2_eff_rank": 31.505668092366534,
+        "P2_entk_trace": 10131.374262316152,
+        "P2_weight_norm": 21.305331533074835,
+        "P3_active_kl": 2.138807773590088
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 2,
+        "1->0": 5,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02397884644046018,
+        "P0_entropy": 0.0312756672501564,
+        "P0_passive_kl_vs_ref": 0.21142154932022095,
+        "P1_input_sens_kl": 0.05359910801053047,
+        "P2_dormant_frac": 0.0,
+        "P2_eff_rank": 47.37602960856666,
+        "P2_entk_trace": 11798.726592479274,
+        "P2_weight_norm": 26.079048538939755,
+        "P3_active_kl": 3.4508376121520996
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 213,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.01977041141599806,
+        "P0_entropy": 0.04498358815908432,
+        "P0_passive_kl_vs_ref": 0.1645881086587906,
+        "P1_input_sens_kl": 0.055315256118774414,
+        "P2_dormant_frac": 0.38671875,
+        "P2_eff_rank": 16.260961958436983,
+        "P2_entk_trace": 7466.029458204284,
+        "P2_weight_norm": 17.742161278766186,
+        "P3_active_kl": 3.028618574142456
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 9,
+        "1->0": 3,
+        "1->1": 304
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9591836734693877,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9690402476780186,
+      "probes": {
+        "P0_acc": 0.9517625231910947,
+        "P0_ece": 0.033292515565090566,
+        "P0_entropy": 0.038737863302230835,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.043306175619363785,
+        "P2_dormant_frac": 0.3984375,
+        "P2_eff_rank": 16.189051306492317,
+        "P2_entk_trace": 13508.994847355876,
+        "P2_weight_norm": 32.65849354716745,
+        "P3_active_kl": 6.242724895477295
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 8,
+        "1->0": 4,
+        "1->1": 304
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "probes": {
+        "P0_acc": 0.9499072356215214,
+        "P0_ece": 0.03294418665540723,
+        "P0_entropy": 0.04599405825138092,
+        "P0_passive_kl_vs_ref": 0.030652618035674095,
+        "P1_input_sens_kl": 0.12671993672847748,
+        "P2_dormant_frac": 0.3984375,
+        "P2_eff_rank": 16.133380460629297,
+        "P2_entk_trace": 13502.428959647194,
+        "P2_weight_norm": 33.64658910928024,
+        "P3_active_kl": 5.583379745483398
+      },
+      "reached_85": true,
+      "seed": 106,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 4,
+        "1->0": 5,
+        "1->1": 301
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9517625231910947,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9442724458204335,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02693297718798254,
+        "P0_entropy": 0.034951403737068176,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09710568934679031,
+        "P2_dormant_frac": 0.4375,
+        "P2_eff_rank": 11.354264376140494,
+        "P2_entk_trace": 12590.367707611993,
+        "P2_weight_norm": 32.75840377092047,
+        "P3_active_kl": 3.7925262451171875
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 210,
+        "1->0": 2,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 1,
+        "1->0": 3,
+        "1->1": 308
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9721706864564007,
+        "P0_ece": 0.020189336463054573,
+        "P0_entropy": 0.025056563317775726,
+        "P0_passive_kl_vs_ref": 0.17092815041542053,
+        "P1_input_sens_kl": 0.1271827220916748,
+        "P2_dormant_frac": 0.203125,
+        "P2_eff_rank": 31.27420911463553,
+        "P2_entk_trace": 11914.059931639582,
+        "P2_weight_norm": 21.774494934547757,
+        "P3_active_kl": 5.731561660766602
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 3,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9721706864564007,
+        "P0_ece": 0.021633400666638825,
+        "P0_entropy": 0.025646528229117393,
+        "P0_passive_kl_vs_ref": 0.11702513694763184,
+        "P1_input_sens_kl": 0.12464557588100433,
+        "P2_dormant_frac": 0.01171875,
+        "P2_eff_rank": 45.19730073222025,
+        "P2_entk_trace": 11487.081537047401,
+        "P2_weight_norm": 26.330427521333593,
+        "P3_active_kl": 3.4203433990478516
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 1,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 2,
+        "1->0": 4,
+        "1->1": 307
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9907407407407407,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.974025974025974,
+        "P0_ece": 0.017065275315600342,
+        "P0_entropy": 0.03990607708692551,
+        "P0_passive_kl_vs_ref": 0.144301176071167,
+        "P1_input_sens_kl": 0.11428678780794144,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 16.831907252602644,
+        "P2_entk_trace": 8128.962205352262,
+        "P2_weight_norm": 18.331950225098282,
+        "P3_active_kl": 2.1799516677856445
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 7,
+        "1->0": 4,
+        "1->1": 302
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02693297718798254,
+        "P0_entropy": 0.034951403737068176,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09710568934679031,
+        "P2_dormant_frac": 0.4375,
+        "P2_eff_rank": 11.354264376140494,
+        "P2_entk_trace": 12590.367707611993,
+        "P2_weight_norm": 32.75840377092047,
+        "P3_active_kl": 3.7925262451171875
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 6,
+        "1->0": 6,
+        "1->1": 302
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.030657407150158772,
+        "P0_entropy": 0.04329914227128029,
+        "P0_passive_kl_vs_ref": 0.08386498689651489,
+        "P1_input_sens_kl": 0.1621384620666504,
+        "P2_dormant_frac": 0.43359375,
+        "P2_eff_rank": 11.436518176442007,
+        "P2_entk_trace": 13404.32992153475,
+        "P2_weight_norm": 33.77817173429713,
+        "P3_active_kl": 5.217427730560303
+      },
+      "reached_85": true,
+      "seed": 107,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 309
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.02573178058736697,
+        "P0_entropy": 0.039068322628736496,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.018934428691864014,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 12.51204889351353,
+        "P2_entk_trace": 12197.41086296551,
+        "P2_weight_norm": 32.053930823599266,
+        "P3_active_kl": 3.3117451667785645
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 4,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9461966604823747,
+      "phase1_shifted_acc": 0.9259259259259259,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9406307977736549,
+        "P0_ece": 0.04969445123884979,
+        "P0_entropy": 0.029261818155646324,
+        "P0_passive_kl_vs_ref": 0.6502161622047424,
+        "P1_input_sens_kl": 0.0840051919221878,
+        "P2_dormant_frac": 0.18359375,
+        "P2_eff_rank": 31.887640360938658,
+        "P2_entk_trace": 13587.9374125693,
+        "P2_weight_norm": 22.06271102881345,
+        "P3_active_kl": 2.9648306369781494
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 9,
+        "0->1": 207,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 6,
+        "0->1": 6,
+        "1->0": 7,
+        "1->1": 304
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02215372181696912,
+        "P0_entropy": 0.03192494064569473,
+        "P0_passive_kl_vs_ref": 0.18792462348937988,
+        "P1_input_sens_kl": 0.07393109798431396,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 45.90664039575611,
+        "P2_entk_trace": 12419.396097475663,
+        "P2_weight_norm": 25.88507552980696,
+        "P3_active_kl": 2.424111843109131
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 1,
+        "1->0": 5,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.018271868869740023,
+        "P0_entropy": 0.04845604673027992,
+        "P0_passive_kl_vs_ref": 0.1259341537952423,
+        "P1_input_sens_kl": 0.037020862102508545,
+        "P2_dormant_frac": 0.40234375,
+        "P2_eff_rank": 14.33882268155388,
+        "P2_entk_trace": 7983.407917452976,
+        "P2_weight_norm": 18.54688051636637,
+        "P3_active_kl": 1.5751762390136719
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 1,
+        "1->0": 7,
+        "1->1": 305
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.02573178058736697,
+        "P0_entropy": 0.039068322628736496,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.018934428691864014,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 12.51204889351353,
+        "P2_entk_trace": 12197.41086296551,
+        "P2_weight_norm": 32.053930823599266,
+        "P3_active_kl": 3.3117451667785645
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 6,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9537037037037037,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9721362229102167,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.02138131692978781,
+        "P0_entropy": 0.04878440126776695,
+        "P0_passive_kl_vs_ref": 0.03613424301147461,
+        "P1_input_sens_kl": 0.03739994019269943,
+        "P2_dormant_frac": 0.421875,
+        "P2_eff_rank": 12.57996856837626,
+        "P2_entk_trace": 12026.824353788048,
+        "P2_weight_norm": 33.085780049459444,
+        "P3_active_kl": 2.6165578365325928
+      },
+      "reached_85": true,
+      "seed": 108,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 308
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030522024793952968,
+        "P0_entropy": 0.031942710280418396,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.12476079165935516,
+        "P2_dormant_frac": 0.4296875,
+        "P2_eff_rank": 12.721860771989867,
+        "P2_entk_trace": 13576.162744823843,
+        "P2_weight_norm": 32.06206597114352,
+        "P3_active_kl": 4.944299221038818
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 95
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 1,
+        "1->0": 4,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02558349220357506,
+        "P0_entropy": 0.02808317542076111,
+        "P0_passive_kl_vs_ref": 0.08576378971338272,
+        "P1_input_sens_kl": 0.051808785647153854,
+        "P2_dormant_frac": 0.22265625,
+        "P2_eff_rank": 28.59962547311122,
+        "P2_entk_trace": 10862.419378524646,
+        "P2_weight_norm": 20.99696885543021,
+        "P3_active_kl": 2.393334150314331
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 3,
+        "1->0": 2,
+        "1->1": 309
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.03177870288415069,
+        "P0_entropy": 0.028846025466918945,
+        "P0_passive_kl_vs_ref": 0.15323366224765778,
+        "P1_input_sens_kl": 0.05390949174761772,
+        "P2_dormant_frac": 0.0,
+        "P2_eff_rank": 45.69746692180599,
+        "P2_entk_trace": 13491.471221914515,
+        "P2_weight_norm": 26.122292801000306,
+        "P3_active_kl": 4.863637447357178
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 3,
+        "1->0": 1,
+        "1->1": 308
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.02407348318875581,
+        "P0_entropy": 0.04323848336935043,
+        "P0_passive_kl_vs_ref": 0.15006177127361298,
+        "P1_input_sens_kl": 0.03473478555679321,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 16.94918795878168,
+        "P2_entk_trace": 8786.26030952204,
+        "P2_weight_norm": 18.156910191612443,
+        "P3_active_kl": 0.7060130834579468
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 8,
+        "1->1": 301
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9536178107606679,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9380804953560371,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030522024793952968,
+        "P0_entropy": 0.031942710280418396,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.12476079165935516,
+        "P2_dormant_frac": 0.4296875,
+        "P2_eff_rank": 12.721860771989867,
+        "P2_entk_trace": 13576.162744823843,
+        "P2_weight_norm": 32.06206597114352,
+        "P3_active_kl": 4.944299221038818
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 5,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9554730983302412,
+        "P0_ece": 0.02793718986747115,
+        "P0_entropy": 0.053461551666259766,
+        "P0_passive_kl_vs_ref": 0.044978268444538116,
+        "P1_input_sens_kl": 0.23534052073955536,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 12.652126422737222,
+        "P2_entk_trace": 13769.582450285554,
+        "P2_weight_norm": 33.12525554054587,
+        "P3_active_kl": 5.299107074737549
+      },
+      "reached_85": true,
+      "seed": 109,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.030360755444682273,
+        "P0_entropy": 0.034106336534023285,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.07767894864082336,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 13.980239046782305,
+        "P2_entk_trace": 13345.112058404833,
+        "P2_weight_norm": 32.085103674550645,
+        "P3_active_kl": 5.888981819152832
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 4,
+        "1->0": 2,
+        "1->1": 309
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9690402476780186,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.029169081275679597,
+        "P0_entropy": 0.021469641476869583,
+        "P0_passive_kl_vs_ref": 0.15807245671749115,
+        "P1_input_sens_kl": 0.08116167783737183,
+        "P2_dormant_frac": 0.19921875,
+        "P2_eff_rank": 30.2836520471407,
+        "P2_entk_trace": 13049.705252395943,
+        "P2_weight_norm": 21.135710322072228,
+        "P3_active_kl": 6.018160343170166
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 4,
+        "1->0": 2,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.017743572718315698,
+        "P0_entropy": 0.03963898867368698,
+        "P0_passive_kl_vs_ref": 0.16078482568264008,
+        "P1_input_sens_kl": 0.03353889286518097,
+        "P2_dormant_frac": 0.0,
+        "P2_eff_rank": 47.94691464901991,
+        "P2_entk_trace": 10517.666589948349,
+        "P2_weight_norm": 25.867367140970813,
+        "P3_active_kl": 3.8318119049072266
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 309
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.018362713344158274,
+        "P0_entropy": 0.04567332938313484,
+        "P0_passive_kl_vs_ref": 0.1570642590522766,
+        "P1_input_sens_kl": 0.050439294427633286,
+        "P2_dormant_frac": 0.3828125,
+        "P2_eff_rank": 16.309505696416323,
+        "P2_entk_trace": 8517.232496261597,
+        "P2_weight_norm": 18.30875967840555,
+        "P3_active_kl": 2.6075761318206787
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 4,
+        "1->0": 4,
+        "1->1": 306
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.030360755444682273,
+        "P0_entropy": 0.034106336534023285,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.07767894864082336,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 13.980239046782305,
+        "P2_entk_trace": 13345.112058404833,
+        "P2_weight_norm": 32.085103674550645,
+        "P3_active_kl": 5.888981819152832
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9537037037037037,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9554730983302412,
+        "P0_ece": 0.030861741846113868,
+        "P0_entropy": 0.03658701479434967,
+        "P0_passive_kl_vs_ref": 0.03380056098103523,
+        "P1_input_sens_kl": 0.07958423346281052,
+        "P2_dormant_frac": 0.41015625,
+        "P2_eff_rank": 14.129287860125183,
+        "P2_entk_trace": 14144.583913377486,
+        "P2_weight_norm": 33.11687134746838,
+        "P3_active_kl": 4.946557521820068
+      },
+      "reached_85": true,
+      "seed": 110,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 0,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.035973291978891445,
+        "P0_entropy": 0.028281791135668755,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.11753275245428085,
+        "P2_dormant_frac": 0.41015625,
+        "P2_eff_rank": 15.091527509524884,
+        "P2_entk_trace": 13849.532284998335,
+        "P2_weight_norm": 31.893797832963713,
+        "P3_active_kl": 6.11607027053833
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 1,
+        "1->0": 3,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9573283858998145,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.037091048235044305,
+        "P0_entropy": 0.029643720015883446,
+        "P0_passive_kl_vs_ref": 0.0915936529636383,
+        "P1_input_sens_kl": 0.13478577136993408,
+        "P2_dormant_frac": 0.19921875,
+        "P2_eff_rank": 29.78320478639329,
+        "P2_entk_trace": 12804.66000680998,
+        "P2_weight_norm": 21.777500130814644,
+        "P3_active_kl": 2.9053781032562256
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 2,
+        "1->0": 5,
+        "1->1": 301
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9499072356215214,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9380804953560371,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.024990134614579548,
+        "P0_entropy": 0.032083675265312195,
+        "P0_passive_kl_vs_ref": 0.0755591094493866,
+        "P1_input_sens_kl": 0.05844035744667053,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 48.10499849783717,
+        "P2_entk_trace": 9653.594492759556,
+        "P2_weight_norm": 25.362295947962576,
+        "P3_active_kl": 1.5481057167053223
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.023780739910721493,
+        "P0_entropy": 0.03923720121383667,
+        "P0_passive_kl_vs_ref": 0.13492579758167267,
+        "P1_input_sens_kl": 0.04170921444892883,
+        "P2_dormant_frac": 0.36328125,
+        "P2_eff_rank": 18.493579861033027,
+        "P2_entk_trace": 8061.293438794091,
+        "P2_weight_norm": 18.32921932934021,
+        "P3_active_kl": 1.2106101512908936
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 1,
+        "1->1": 308
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9573283858998145,
+        "P0_ece": 0.035973291978891445,
+        "P0_entropy": 0.028281791135668755,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.11753275245428085,
+        "P2_dormant_frac": 0.41015625,
+        "P2_eff_rank": 15.091527509524884,
+        "P2_entk_trace": 13849.532284998335,
+        "P2_weight_norm": 31.893797832963713,
+        "P3_active_kl": 6.11607027053833
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 207,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 0,
+        "1->0": 4,
+        "1->1": 305
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9517625231910947,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9442724458204335,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.032561453885407175,
+        "P0_entropy": 0.02087339013814926,
+        "P0_passive_kl_vs_ref": 0.0141223706305027,
+        "P1_input_sens_kl": 0.13016021251678467,
+        "P2_dormant_frac": 0.41015625,
+        "P2_eff_rank": 15.179929372691308,
+        "P2_entk_trace": 14489.997935654595,
+        "P2_weight_norm": 32.93574753791612,
+        "P3_active_kl": 4.613150119781494
+      },
+      "reached_85": true,
+      "seed": 111,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 4,
+        "1->0": 4,
+        "1->1": 306
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030966297186860448,
+        "P0_entropy": 0.03219088539481163,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09455183148384094,
+        "P2_dormant_frac": 0.43359375,
+        "P2_eff_rank": 12.107993426144152,
+        "P2_entk_trace": 11279.695900043007,
+        "P2_weight_norm": 32.313717073950066,
+        "P3_active_kl": 4.322125434875488
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 1,
+        "1->0": 3,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9573283858998145,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.026995395548592704,
+        "P0_entropy": 0.030694415792822838,
+        "P0_passive_kl_vs_ref": 0.08502616733312607,
+        "P1_input_sens_kl": 0.08819027990102768,
+        "P2_dormant_frac": 0.23046875,
+        "P2_eff_rank": 28.579520175046664,
+        "P2_entk_trace": 11330.099661525339,
+        "P2_weight_norm": 21.888481537559876,
+        "P3_active_kl": 5.4808125495910645
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 1,
+        "0->1": 214,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 6,
+        "1->0": 2,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9758812615955473,
+      "phase2_shifted_acc": 0.9953703703703703,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030472956500835716,
+        "P0_entropy": 0.034290943294763565,
+        "P0_passive_kl_vs_ref": 0.16493575274944305,
+        "P1_input_sens_kl": 0.07164578884840012,
+        "P2_dormant_frac": 0.0078125,
+        "P2_eff_rank": 43.446897863971905,
+        "P2_entk_trace": 13880.777833370492,
+        "P2_weight_norm": 25.370446085426938,
+        "P3_active_kl": 3.9203271865844727
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 4,
+        "1->0": 0,
+        "1->1": 307
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9721706864564007,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.01831407212591815,
+        "P0_entropy": 0.04798546060919762,
+        "P0_passive_kl_vs_ref": 0.10041070729494095,
+        "P1_input_sens_kl": 0.04119906574487686,
+        "P2_dormant_frac": 0.36328125,
+        "P2_eff_rank": 15.618564315984566,
+        "P2_entk_trace": 8086.518902459182,
+        "P2_weight_norm": 18.34161753338818,
+        "P3_active_kl": 1.6750284433364868
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 305
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030966297186860448,
+        "P0_entropy": 0.03219088539481163,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.09455183148384094,
+        "P2_dormant_frac": 0.43359375,
+        "P2_eff_rank": 12.107993426144152,
+        "P2_entk_trace": 11279.695900043007,
+        "P2_weight_norm": 32.313717073950066,
+        "P3_active_kl": 4.322125434875488
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 5,
+        "1->0": 3,
+        "1->1": 303
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9536178107606679,
+        "P0_ece": 0.031099562558979624,
+        "P0_entropy": 0.04436559975147247,
+        "P0_passive_kl_vs_ref": 0.040220197290182114,
+        "P1_input_sens_kl": 0.08204822242259979,
+        "P2_dormant_frac": 0.44140625,
+        "P2_eff_rank": 12.027391866020709,
+        "P2_entk_trace": 11115.421010665828,
+        "P2_weight_norm": 33.394335192993815,
+        "P3_active_kl": 4.1471476554870605
+      },
+      "reached_85": true,
+      "seed": 112,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 1,
+        "1->0": 1,
+        "1->1": 308
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.02538898785954166,
+        "P0_entropy": 0.036611851304769516,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.10993869602680206,
+        "P2_dormant_frac": 0.390625,
+        "P2_eff_rank": 16.45474179700262,
+        "P2_entk_trace": 12031.43819164345,
+        "P2_weight_norm": 31.821651163656014,
+        "P3_active_kl": 3.4273886680603027
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 3,
+        "1->0": 2,
+        "1->1": 303
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9907407407407407,
+      "phase1_untouched_acc": 0.9442724458204335,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.027803036868418132,
+        "P0_entropy": 0.028557296842336655,
+        "P0_passive_kl_vs_ref": 0.15112492442131042,
+        "P1_input_sens_kl": 0.19956830143928528,
+        "P2_dormant_frac": 0.1953125,
+        "P2_eff_rank": 31.045470239314426,
+        "P2_entk_trace": 14210.326234281063,
+        "P2_weight_norm": 21.6212736427246,
+        "P3_active_kl": 4.921112060546875
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9907407407407407,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9907407407407407,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.018088222148185625,
+        "P0_entropy": 0.03598199039697647,
+        "P0_passive_kl_vs_ref": 0.09934933483600616,
+        "P1_input_sens_kl": 0.14192555844783783,
+        "P2_dormant_frac": 0.0078125,
+        "P2_eff_rank": 46.05614630063063,
+        "P2_entk_trace": 12350.896790266037,
+        "P2_weight_norm": 25.351401431096605,
+        "P3_active_kl": 2.378427505493164
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.02351561911531929,
+        "P0_entropy": 0.03558262810111046,
+        "P0_passive_kl_vs_ref": 0.08717987686395645,
+        "P1_input_sens_kl": 0.07522239536046982,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 17.57885280070727,
+        "P2_entk_trace": 8790.341903341934,
+        "P2_weight_norm": 18.148367193170433,
+        "P3_active_kl": 1.4643748998641968
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 304
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.02538898785954166,
+        "P0_entropy": 0.036611851304769516,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.10993869602680206,
+        "P2_dormant_frac": 0.390625,
+        "P2_eff_rank": 16.45474179700262,
+        "P2_entk_trace": 12031.43819164345,
+        "P2_weight_norm": 31.821651163656014,
+        "P3_active_kl": 3.4273886680603027
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 7,
+        "1->0": 1,
+        "1->1": 304
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9442724458204335,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.029981699083157533,
+        "P0_entropy": 0.044713858515024185,
+        "P0_passive_kl_vs_ref": 0.03750507906079292,
+        "P1_input_sens_kl": 0.099289171397686,
+        "P2_dormant_frac": 0.38671875,
+        "P2_eff_rank": 16.66809865377512,
+        "P2_entk_trace": 12334.652388068382,
+        "P2_weight_norm": 32.75990676826734,
+        "P3_active_kl": 2.366579532623291
+      },
+      "reached_85": true,
+      "seed": 113,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 3,
+        "1->0": 7,
+        "1->1": 305
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.974025974025974,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.026661423895718628,
+        "P0_entropy": 0.03316212445497513,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.059822335839271545,
+        "P2_dormant_frac": 0.43359375,
+        "P2_eff_rank": 12.453849435761688,
+        "P2_entk_trace": 12632.873673073016,
+        "P2_weight_norm": 32.18771833327232,
+        "P3_active_kl": 4.0643792152404785
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 2,
+        "0->1": 213,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 1,
+        "1->0": 1,
+        "1->1": 309
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02363511450050504,
+        "P0_entropy": 0.024146946147084236,
+        "P0_passive_kl_vs_ref": 0.17005892097949982,
+        "P1_input_sens_kl": 0.05693679675459862,
+        "P2_dormant_frac": 0.1875,
+        "P2_eff_rank": 31.632220488843657,
+        "P2_entk_trace": 13569.732063714415,
+        "P2_weight_norm": 21.263643163663573,
+        "P3_active_kl": 5.399557113647461
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 2,
+        "1->0": 4,
+        "1->1": 308
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.019892400125620102,
+        "P0_entropy": 0.026700491085648537,
+        "P0_passive_kl_vs_ref": 0.1711454540491104,
+        "P1_input_sens_kl": 0.03867758810520172,
+        "P2_dormant_frac": 0.015625,
+        "P2_eff_rank": 46.24189556877278,
+        "P2_entk_trace": 10919.060546560213,
+        "P2_weight_norm": 25.91258319362014,
+        "P3_active_kl": 4.737541198730469
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 2,
+        "1->0": 4,
+        "1->1": 308
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9721706864564007,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9721706864564007,
+        "P0_ece": 0.01871598987077812,
+        "P0_entropy": 0.03936086967587471,
+        "P0_passive_kl_vs_ref": 0.13337565958499908,
+        "P1_input_sens_kl": 0.04269566759467125,
+        "P2_dormant_frac": 0.375,
+        "P2_eff_rank": 16.97896343329605,
+        "P2_entk_trace": 8014.6764552518725,
+        "P2_weight_norm": 17.93085298926395,
+        "P3_active_kl": 1.7045440673828125
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 3,
+        "1->0": 6,
+        "1->1": 306
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.974025974025974,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.026661423895718628,
+        "P0_entropy": 0.03316212445497513,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.059822335839271545,
+        "P2_dormant_frac": 0.43359375,
+        "P2_eff_rank": 12.453849435761688,
+        "P2_entk_trace": 12632.873673073016,
+        "P2_weight_norm": 32.18771833327232,
+        "P3_active_kl": 4.0643792152404785
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 6,
+        "0->1": 5,
+        "1->0": 6,
+        "1->1": 306
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9721706864564007,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.019703035997248895,
+        "P0_entropy": 0.04188573360443115,
+        "P0_passive_kl_vs_ref": 0.05154341086745262,
+        "P1_input_sens_kl": 0.09579317271709442,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 12.542732737222698,
+        "P2_entk_trace": 12925.160997822648,
+        "P2_weight_norm": 33.23120552592362,
+        "P3_active_kl": 3.1396944522857666
+      },
+      "reached_85": true,
+      "seed": 114,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 1,
+        "1->0": 6,
+        "1->1": 302
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9554730983302412,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9380804953560371,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02606788478112574,
+        "P0_entropy": 0.03293411433696747,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.059294842183589935,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 15.054271143191809,
+        "P2_entk_trace": 14234.11737234937,
+        "P2_weight_norm": 32.50775305814289,
+        "P3_active_kl": 4.500445365905762
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 5,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.025405233998199384,
+        "P0_entropy": 0.024503488093614578,
+        "P0_passive_kl_vs_ref": 0.13708992302417755,
+        "P1_input_sens_kl": 0.06865278631448746,
+        "P2_dormant_frac": 0.25390625,
+        "P2_eff_rank": 27.293413803032895,
+        "P2_entk_trace": 11073.697959946468,
+        "P2_weight_norm": 20.89618918829625,
+        "P3_active_kl": 3.222050189971924
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 1,
+        "1->0": 6,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9758812615955473,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9690402476780186,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9758812615955473,
+        "P0_ece": 0.0196273063314065,
+        "P0_entropy": 0.028391355648636818,
+        "P0_passive_kl_vs_ref": 0.14612269401550293,
+        "P1_input_sens_kl": 0.1356002241373062,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 45.95115396707317,
+        "P2_entk_trace": 11703.794198853895,
+        "P2_weight_norm": 25.84322565139536,
+        "P3_active_kl": 3.880950450897217
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.024954778889557924,
+        "P0_entropy": 0.0353153720498085,
+        "P0_passive_kl_vs_ref": 0.11053794622421265,
+        "P1_input_sens_kl": 0.04524010792374611,
+        "P2_dormant_frac": 0.33203125,
+        "P2_eff_rank": 20.79485640073635,
+        "P2_entk_trace": 7487.629360109568,
+        "P2_weight_norm": 17.908353786810366,
+        "P3_active_kl": 1.8620024919509888
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 303
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02606788478112574,
+        "P0_entropy": 0.03293411433696747,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.059294842183589935,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 15.054271143191809,
+        "P2_entk_trace": 14234.11737234937,
+        "P2_weight_norm": 32.50775305814289,
+        "P3_active_kl": 4.500445365905762
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 3
+      },
+      "DE17_untouched": {
+        "0->0": 15,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 300
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9442724458204335,
+      "phase2_acc": 0.9536178107606679,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9380804953560371,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.022823753103429857,
+        "P0_entropy": 0.042878784239292145,
+        "P0_passive_kl_vs_ref": 0.06926380097866058,
+        "P1_input_sens_kl": 0.0866847038269043,
+        "P2_dormant_frac": 0.4140625,
+        "P2_eff_rank": 15.131976494215738,
+        "P2_entk_trace": 14290.392248551594,
+        "P2_weight_norm": 33.550640379938294,
+        "P3_active_kl": 4.221141338348389
+      },
+      "reached_85": true,
+      "seed": 115,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.029229197120615585,
+        "P0_entropy": 0.04033077508211136,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.03264027461409569,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 13.577166162965918,
+        "P2_entk_trace": 11550.696767821908,
+        "P2_weight_norm": 31.56239676789124,
+        "P3_active_kl": 5.088860511779785
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 1,
+        "1->0": 2,
+        "1->1": 312
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9777365491651205,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9721362229102167,
+      "phase2_acc": 0.9721706864564007,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9690402476780186,
+      "probes": {
+        "P0_acc": 0.9684601113172542,
+        "P0_ece": 0.028392207243891555,
+        "P0_entropy": 0.021063823252916336,
+        "P0_passive_kl_vs_ref": 0.11848526448011398,
+        "P1_input_sens_kl": 0.020115459337830544,
+        "P2_dormant_frac": 0.234375,
+        "P2_eff_rank": 28.970478902975323,
+        "P2_entk_trace": 13397.941950067878,
+        "P2_weight_norm": 21.692855014263134,
+        "P3_active_kl": 3.996335983276367
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 5,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02449633189056085,
+        "P0_entropy": 0.034673161804676056,
+        "P0_passive_kl_vs_ref": 0.1718471497297287,
+        "P1_input_sens_kl": 0.10332542657852173,
+        "P2_dormant_frac": 0.0,
+        "P2_eff_rank": 48.15904495985569,
+        "P2_entk_trace": 11932.979000102729,
+        "P2_weight_norm": 26.540985161302537,
+        "P3_active_kl": 4.066892623901367
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 309
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9721706864564007,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9690402476780186,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.022717220572235367,
+        "P0_entropy": 0.042403001338243484,
+        "P0_passive_kl_vs_ref": 0.10397201776504517,
+        "P1_input_sens_kl": 0.10162016749382019,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 17.041230965160562,
+        "P2_entk_trace": 7961.424286982045,
+        "P2_weight_norm": 17.91090096326288,
+        "P3_active_kl": 1.238088607788086
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 5,
+        "1->0": 1,
+        "1->1": 306
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9573283858998145,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9504643962848297,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9629629629629629,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.029229197120615585,
+        "P0_entropy": 0.04033077508211136,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.03264027461409569,
+        "P2_dormant_frac": 0.42578125,
+        "P2_eff_rank": 13.577166162965918,
+        "P2_entk_trace": 11550.696767821908,
+        "P2_weight_norm": 31.56239676789124,
+        "P3_active_kl": 5.088860511779785
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 305
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9473684210526315,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9536178107606679,
+        "P0_ece": 0.033078518932759864,
+        "P0_entropy": 0.048035651445388794,
+        "P0_passive_kl_vs_ref": 0.03504597768187523,
+        "P1_input_sens_kl": 0.05748097598552704,
+        "P2_dormant_frac": 0.421875,
+        "P2_eff_rank": 13.603953747831245,
+        "P2_entk_trace": 11943.398611826357,
+        "P2_weight_norm": 32.624593503838526,
+        "P3_active_kl": 3.3663556575775146
+      },
+      "reached_85": true,
+      "seed": 116,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 5,
+        "1->1": 303
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.022021265745588728,
+        "P0_entropy": 0.03466973826289177,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.15990854799747467,
+        "P2_dormant_frac": 0.39453125,
+        "P2_eff_rank": 18.165507318797818,
+        "P2_entk_trace": 12311.19673692435,
+        "P2_weight_norm": 31.621028548062107,
+        "P3_active_kl": 4.420766353607178
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 1,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.029806861508710134,
+        "P0_entropy": 0.027568945661187172,
+        "P0_passive_kl_vs_ref": 0.1755593866109848,
+        "P1_input_sens_kl": 0.050787054002285004,
+        "P2_dormant_frac": 0.22265625,
+        "P2_eff_rank": 28.67176926329419,
+        "P2_entk_trace": 11690.408005286008,
+        "P2_weight_norm": 20.78569033445035,
+        "P3_active_kl": 6.479892253875732
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 4,
+        "1->0": 5,
+        "1->1": 304
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.024431362988918792,
+        "P0_entropy": 0.03139952942728996,
+        "P0_passive_kl_vs_ref": 0.16042058169841766,
+        "P1_input_sens_kl": 0.056917451322078705,
+        "P2_dormant_frac": 0.0078125,
+        "P2_eff_rank": 45.97591141771159,
+        "P2_entk_trace": 12120.797670551576,
+        "P2_weight_norm": 25.562856972785436,
+        "P3_active_kl": 2.6988964080810547
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 212,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 1,
+        "1->0": 6,
+        "1->1": 305
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9473684210526315,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.020618508606944592,
+        "P0_entropy": 0.045070063322782516,
+        "P0_passive_kl_vs_ref": 0.18535609543323517,
+        "P1_input_sens_kl": 0.05835382640361786,
+        "P2_dormant_frac": 0.36328125,
+        "P2_eff_rank": 17.461241095872612,
+        "P2_entk_trace": 7786.509813331068,
+        "P2_weight_norm": 17.88331422106137,
+        "P3_active_kl": 1.9669127464294434
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 213,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 8,
+        "1->0": 12,
+        "1->1": 296
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9861111111111112,
+      "phase2_untouched_acc": 0.9411764705882353,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.022021265745588728,
+        "P0_entropy": 0.03466973826289177,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.15990854799747467,
+        "P2_dormant_frac": 0.39453125,
+        "P2_eff_rank": 18.165507318797818,
+        "P2_entk_trace": 12311.19673692435,
+        "P2_weight_norm": 31.621028548062107,
+        "P3_active_kl": 4.420766353607178
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 10,
+        "1->0": 5,
+        "1->1": 299
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9536178107606679,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9411764705882353,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.026130537379054353,
+        "P0_entropy": 0.038653064519166946,
+        "P0_passive_kl_vs_ref": 0.03287217393517494,
+        "P1_input_sens_kl": 0.14785608649253845,
+        "P2_dormant_frac": 0.390625,
+        "P2_eff_rank": 18.520871119624307,
+        "P2_entk_trace": 12471.71485441178,
+        "P2_weight_norm": 32.53159352614957,
+        "P3_active_kl": 3.3040637969970703
+      },
+      "reached_85": true,
+      "seed": 117,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 8,
+        "0->1": 207,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 3,
+        "1->0": 3,
+        "1->1": 307
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9591836734693877,
+      "phase2_shifted_acc": 0.9583333333333334,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.026056081924817044,
+        "P0_entropy": 0.033827051520347595,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.11857981979846954,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 19.03029903797373,
+        "P2_entk_trace": 12025.299859653227,
+        "P2_weight_norm": 30.78382563247479,
+        "P3_active_kl": 6.628291130065918
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 12,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.023313759286908667,
+        "P0_entropy": 0.028431328013539314,
+        "P0_passive_kl_vs_ref": 0.15991166234016418,
+        "P1_input_sens_kl": 0.09939727187156677,
+        "P2_dormant_frac": 0.2109375,
+        "P2_eff_rank": 30.522240422354752,
+        "P2_entk_trace": 11144.923040419817,
+        "P2_weight_norm": 21.854140120101665,
+        "P3_active_kl": 2.861598491668701
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 3,
+        "1->1": 305
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9814814814814815,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9721706864564007,
+        "P0_ece": 0.023461771105297395,
+        "P0_entropy": 0.03196873143315315,
+        "P0_passive_kl_vs_ref": 0.1892065703868866,
+        "P1_input_sens_kl": 0.18812739849090576,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 47.46842722453682,
+        "P2_entk_trace": 10366.683198541403,
+        "P2_weight_norm": 25.79584698214319,
+        "P3_active_kl": 2.8443892002105713
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 10,
+        "0->1": 205,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 1,
+        "1->0": 5,
+        "1->1": 306
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9647495361781077,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9517625231910947,
+      "phase2_shifted_acc": 0.9537037037037037,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.01692918202373602,
+        "P0_entropy": 0.04786020517349243,
+        "P0_passive_kl_vs_ref": 0.17133933305740356,
+        "P1_input_sens_kl": 0.11411924660205841,
+        "P2_dormant_frac": 0.35546875,
+        "P2_eff_rank": 18.811615173669626,
+        "P2_entk_trace": 7535.661481807008,
+        "P2_weight_norm": 18.091834660354422,
+        "P3_active_kl": 1.2650928497314453
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 10,
+        "0->1": 205,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9573283858998145,
+      "phase2_shifted_acc": 0.9537037037037037,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.026056081924817044,
+        "P0_entropy": 0.033827051520347595,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.11857981979846954,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 19.03029903797373,
+        "P2_entk_trace": 12025.299859653227,
+        "P2_weight_norm": 30.78382563247479,
+        "P3_active_kl": 6.628291130065918
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 211,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 4,
+        "1->0": 5,
+        "1->1": 303
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9504643962848297,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.024372966011655978,
+        "P0_entropy": 0.04599999636411667,
+        "P0_passive_kl_vs_ref": 0.058836229145526886,
+        "P1_input_sens_kl": 0.044896263629198074,
+        "P2_dormant_frac": 0.37109375,
+        "P2_eff_rank": 19.174773480372846,
+        "P2_entk_trace": 12125.293193981051,
+        "P2_weight_norm": 31.789500220138223,
+        "P3_active_kl": 6.698607444763184
+      },
+      "reached_85": true,
+      "seed": 118,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 7,
+        "0->1": 208,
+        "1->0": 0,
+        "1->1": 1
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 3,
+        "1->0": 4,
+        "1->1": 309
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9690402476780186,
+      "phase2_acc": 0.9666048237476809,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02613316556890774,
+        "P0_entropy": 0.03526017442345619,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.14422184228897095,
+        "P2_dormant_frac": 0.41796875,
+        "P2_eff_rank": 15.024837224031534,
+        "P2_entk_trace": 12046.544451107271,
+        "P2_weight_norm": 31.963373812605155,
+        "P3_active_kl": 5.625617980957031
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 207,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 3,
+        "1->0": 1,
+        "1->1": 311
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9583333333333334,
+      "phase1_untouched_acc": 0.9659442724458205,
+      "phase2_acc": 0.9703153988868275,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9721362229102167,
+      "probes": {
+        "P0_acc": 0.961038961038961,
+        "P0_ece": 0.030854867194668484,
+        "P0_entropy": 0.027710027992725372,
+        "P0_passive_kl_vs_ref": 0.13413390517234802,
+        "P1_input_sens_kl": 0.09640035778284073,
+        "P2_dormant_frac": 0.19140625,
+        "P2_eff_rank": 31.141579641534648,
+        "P2_entk_trace": 13847.231091186404,
+        "P2_weight_norm": 22.077587275021006,
+        "P3_active_kl": 6.143375873565674
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 211,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 13,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 306
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9628942486085343,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9535603715170279,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9628942486085343,
+        "P0_ece": 0.026355057279220943,
+        "P0_entropy": 0.036176010966300964,
+        "P0_passive_kl_vs_ref": 0.13704229891300201,
+        "P1_input_sens_kl": 0.11837419867515564,
+        "P2_dormant_frac": 0.0078125,
+        "P2_eff_rank": 44.90320249921164,
+        "P2_entk_trace": 11034.488716967404,
+        "P2_weight_norm": 25.64840632473657,
+        "P3_active_kl": 3.853501796722412
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 8,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 311
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.9684601113172542,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9690402476780186,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9675925925925926,
+      "phase2_untouched_acc": 0.9690402476780186,
+      "probes": {
+        "P0_acc": 0.9647495361781077,
+        "P0_ece": 0.02076555530729375,
+        "P0_entropy": 0.0474596731364727,
+        "P0_passive_kl_vs_ref": 0.16386516392230988,
+        "P1_input_sens_kl": 0.07808719575405121,
+        "P2_dormant_frac": 0.3671875,
+        "P2_eff_rank": 17.664016934811045,
+        "P2_entk_trace": 7718.092281943187,
+        "P2_weight_norm": 18.28485146855061,
+        "P3_active_kl": 2.896155834197998
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 10,
+        "0->1": 205,
+        "1->0": 1,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 3,
+        "1->0": 5,
+        "1->1": 308
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.9703153988868275,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9690402476780186,
+      "phase2_acc": 0.9573283858998145,
+      "phase2_shifted_acc": 0.9490740740740741,
+      "phase2_untouched_acc": 0.9628482972136223,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.02613316556890774,
+        "P0_entropy": 0.03526017442345619,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.14422184228897095,
+        "P2_dormant_frac": 0.41796875,
+        "P2_eff_rank": 15.024837224031534,
+        "P2_entk_trace": 12046.544451107271,
+        "P2_weight_norm": 31.963373812605155,
+        "P3_active_kl": 5.625617980957031
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 6,
+        "0->1": 206,
+        "1->0": 0,
+        "1->1": 4
+      },
+      "DE17_untouched": {
+        "0->0": 7,
+        "0->1": 7,
+        "1->0": 4,
+        "1->1": 305
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9537037037037037,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9659442724458205,
+      "probes": {
+        "P0_acc": 0.9591836734693877,
+        "P0_ece": 0.030786737197113237,
+        "P0_entropy": 0.04139098525047302,
+        "P0_passive_kl_vs_ref": 0.07217339426279068,
+        "P1_input_sens_kl": 0.1707378625869751,
+        "P2_dormant_frac": 0.41796875,
+        "P2_eff_rank": 15.158412893376763,
+        "P2_entk_trace": 12629.406251193024,
+        "P2_weight_norm": 33.003230410020045,
+        "P3_active_kl": 4.895647048950195
+      },
+      "reached_85": true,
+      "seed": 119,
+      "steps_to_85": 57
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 209,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 4,
+        "1->0": 5,
+        "1->1": 304
+      },
+      "arm": "M_Rigid_Std",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.9628942486085343,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.019498242162303794,
+        "P0_entropy": 0.036927565932273865,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.04921882599592209,
+        "P2_dormant_frac": 0.421875,
+        "P2_eff_rank": 12.955190323197817,
+        "P2_entk_trace": 12854.730210812995,
+        "P2_weight_norm": 31.962108033946674,
+        "P3_active_kl": 3.464144706726074
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 76
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 211,
+        "1->0": 2,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 10,
+        "0->1": 2,
+        "1->0": 4,
+        "1->1": 307
+      },
+      "arm": "M_Plastic_SnP",
+      "phase1_acc": 0.9666048237476809,
+      "phase1_shifted_acc": 0.9722222222222222,
+      "phase1_untouched_acc": 0.9628482972136223,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9768518518518519,
+      "phase2_untouched_acc": 0.9566563467492261,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.028078821341381358,
+        "P0_entropy": 0.01636747270822525,
+        "P0_passive_kl_vs_ref": 0.08799169957637787,
+        "P1_input_sens_kl": 0.10225493460893631,
+        "P2_dormant_frac": 0.16796875,
+        "P2_eff_rank": 32.42711957448442,
+        "P2_entk_trace": 12056.9235257674,
+        "P2_weight_norm": 21.238635247027,
+        "P3_active_kl": 5.554638385772705
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 212,
+        "1->0": 0,
+        "1->1": 0
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 0,
+        "1->0": 4,
+        "1->1": 310
+      },
+      "arm": "M_Plastic_CBP",
+      "phase1_acc": 0.9777365491651205,
+      "phase1_shifted_acc": 0.9861111111111112,
+      "phase1_untouched_acc": 0.9721362229102167,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.023869629531138872,
+        "P0_entropy": 0.027602877467870712,
+        "P0_passive_kl_vs_ref": 0.14714178442955017,
+        "P1_input_sens_kl": 0.09949159622192383,
+        "P2_dormant_frac": 0.00390625,
+        "P2_eff_rank": 43.618811168453476,
+        "P2_entk_trace": 11898.57715861313,
+        "P2_weight_norm": 26.44984604758256,
+        "P3_active_kl": 5.500078201293945
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 3,
+        "0->1": 210,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 11,
+        "0->1": 2,
+        "1->0": 2,
+        "1->1": 308
+      },
+      "arm": "B1_L2",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9629629629629629,
+      "phase1_untouched_acc": 0.9597523219814241,
+      "phase2_acc": 0.9684601113172542,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9597523219814241,
+      "probes": {
+        "P0_acc": 0.9703153988868275,
+        "P0_ece": 0.02439794168134285,
+        "P0_entropy": 0.050679031759500504,
+        "P0_passive_kl_vs_ref": 0.21662898361682892,
+        "P1_input_sens_kl": 0.1141027957201004,
+        "P2_dormant_frac": 0.39453125,
+        "P2_eff_rank": 15.10837415326964,
+        "P2_entk_trace": 7248.77553364262,
+        "P2_weight_norm": 17.81078017030032,
+        "P3_active_kl": 1.0036993026733398
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 5,
+        "0->1": 208,
+        "1->0": 1,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 9,
+        "0->1": 5,
+        "1->0": 6,
+        "1->1": 303
+      },
+      "arm": "B2_LR_Reheat",
+      "phase1_acc": 0.961038961038961,
+      "phase1_shifted_acc": 0.9675925925925926,
+      "phase1_untouched_acc": 0.9566563467492261,
+      "phase2_acc": 0.961038961038961,
+      "phase2_shifted_acc": 0.9722222222222222,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9666048237476809,
+        "P0_ece": 0.019498242162303794,
+        "P0_entropy": 0.036927565932273865,
+        "P0_passive_kl_vs_ref": 0.0,
+        "P1_input_sens_kl": 0.04921882599592209,
+        "P2_dormant_frac": 0.421875,
+        "P2_eff_rank": 12.955190323197817,
+        "P2_entk_trace": 12854.730210812995,
+        "P2_weight_norm": 31.962108033946674,
+        "P3_active_kl": 3.464144706726074
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 38
+    },
+    {
+      "DE17_shifted": {
+        "0->0": 4,
+        "0->1": 210,
+        "1->0": 0,
+        "1->1": 2
+      },
+      "DE17_untouched": {
+        "0->0": 14,
+        "0->1": 5,
+        "1->0": 1,
+        "1->1": 303
+      },
+      "arm": "B3_IsoNoise",
+      "phase1_acc": 0.9554730983302412,
+      "phase1_shifted_acc": 0.9768518518518519,
+      "phase1_untouched_acc": 0.9411764705882353,
+      "phase2_acc": 0.9647495361781077,
+      "phase2_shifted_acc": 0.9814814814814815,
+      "phase2_untouched_acc": 0.9535603715170279,
+      "probes": {
+        "P0_acc": 0.9517625231910947,
+        "P0_ece": 0.030784300391693185,
+        "P0_entropy": 0.04483162611722946,
+        "P0_passive_kl_vs_ref": 0.041128359735012054,
+        "P1_input_sens_kl": 0.08435048162937164,
+        "P2_dormant_frac": 0.4296875,
+        "P2_eff_rank": 12.966601781678529,
+        "P2_entk_trace": 12587.29294700292,
+        "P2_weight_norm": 32.942103898405016,
+        "P3_active_kl": 2.951422929763794
+      },
+      "reached_85": true,
+      "seed": 120,
+      "steps_to_85": 76
+    }
+  ],
+  "probe_aurocs": {
+    "P0_acc": {
+      "abs_auroc": 0.5815993472052223,
+      "auroc": 0.5815993472052223
+    },
+    "P0_ece": {
+      "abs_auroc": 0.5801713586291309,
+      "auroc": 0.5801713586291309
+    },
+    "P0_entropy": {
+      "abs_auroc": 0.5010199918400653,
+      "auroc": 0.4989800081599347
+    },
+    "P1_input_sens_kl": {
+      "abs_auroc": 0.5087719298245614,
+      "auroc": 0.49122807017543857
+    },
+    "P2_eff_rank": {
+      "abs_auroc": 0.59077927376581,
+      "auroc": 0.59077927376581
+    },
+    "P2_entk_trace": {
+      "abs_auroc": 0.5499796001631987,
+      "auroc": 0.4500203998368013
+    },
+    "P2_neg_dormant": {
+      "abs_auroc": 0.6046511627906976,
+      "auroc": 0.6046511627906976
+    },
+    "P2_neg_weight_norm": {
+      "abs_auroc": 0.6336189310485516,
+      "auroc": 0.6336189310485516
+    },
+    "P3_active_kl": {
+      "abs_auroc": 0.5544675642594858,
+      "auroc": 0.4455324357405141
+    }
+  },
+  "seconds": 1025.5797321796417,
+  "verdicts": {
+    "F4a": {
+      "base_shifted_acc": 0.9782407407407406,
+      "base_steps85": 38.0,
+      "best_baseline": "B1_L2",
+      "best_candidate": "M_Plastic_CBP",
+      "cand_shifted_acc": 0.9770833333333332,
+      "cand_steps85": 38.0,
+      "p_acc": 0.8340860998360501,
+      "p_steps": 1.0,
+      "verdict": "DEFEATED"
+    },
+    "F4b": {
+      "P0_max_abs_auroc": 0.5815993472052223,
+      "P1_abs_auroc": 0.5087719298245614,
+      "P2_max_abs_auroc": 0.6336189310485516,
+      "P3_auroc": 0.4455324357405141,
+      "bootstrap_p_P3_gt_P1": 0.7345,
+      "verdict": "DEFEATED"
+    },
+    "witness_1a": {
+      "max_passive_kl": 0.0,
+      "phase2_acc_spread": 0.018518518518518268,
+      "verdict": "SANITY_CHECK_WEAK"
+    }
+  }
+}
