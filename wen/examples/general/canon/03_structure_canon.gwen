@@ -1,0 +1,1770 @@
+篇 DAO-CANON-STRUCTURE 「结构正典·序环·因果·图册·施为·自指与对称」 「DaoCanonStructure」。
+
+// ============================================================================
+// 《结构正典》（Dao.Core.Structure 正典化 .gwen 范本）
+//
+// 纯「理」壁（wall_bits == 0），零「立据」公设，零 sorry，双语同核（ZH/EN）。
+// 全部声明之英文名统一以 `canon_s_` 为前缀，防汇入 GeneralCorpus.lean 时重名。
+//
+// 章节总目（共 20 条非平凡已证律，含 8 条旗舰直桥律与 4 个构造性反例字）：
+//   第一章：序与环（OrderAndCycles）—— 全序斥交叉、全序安当且仅当巢、交叉反例
+//   第二章：因果偏序与最小因果商（CausalPoset & CausalCompression）—— 隔斥因果链、
+//           最大互模拟因果等三律、因果商细化与最小因果商普适性
+//   第三章：视域图册与莫比乌斯环阻（HorizonAtlas & CoveringAndGluing）——
+//           两两洽充要律、扭全纯斥全截、三片莫比乌斯扭环反例
+//   第四章：手术干预与混杂分离（SurgicalIntervention）—— 被动闭充要律、
+//           全局动商充要律、雄鸡混杂反例、无外根当且仅当单射
+//   第五章：自指边界与有限无环基元（SelfReferenceBoundary）——
+//           全自真谓不可能（康托/劳维尔对角反例）、有限无环图必存基元
+//   第六章：群等变分解与对称复合（GroupFactorization & SymmetryComposition）——
+//           群核正规与归契属等变分解、相对偏置商对角移特征与局观盲性
+// ============================================================================
+
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ∨ 〔Q〕 := 分命 〔P〕 〔Q〕。
+记法 中缀 〔P〕 ↔ 〔Q〕 := 合 (〔P〕 → 〔Q〕) (〔Q〕 → 〔P〕)。
+定读 = 先于 ∧。
+定读 ∧ 先于 ∨。
+定读 ∨ 先于 ↔。
+定读 ∧ 右结合。
+定读 ∨ 右结合。
+定读 ↔ 不结合。
+定读 = 不结合。
+
+// 可读句式：关系自反、双项对合与不等式书写
+句曰 「〔a〕 异于 〔b〕」 := ¬ (〔a〕 = 〔b〕)。
+句曰 「〔P〕 且 〔Q〕」 := 〔P〕 ∧ 〔Q〕。
+句曰 「〔P〕 或 〔Q〕」 := 〔P〕 ∨ 〔Q〕。
+
+// 通用辅助：布尔真与假不相等的反向形式
+律曰 假异真|canon_s_false_ne_true : 假然 异于 真然
+  证 := λ (h : 假然 = 真然) => 真异假 (同对(h))。
+
+// 通用辅助：布尔取反无不动点（∀ b, b ≠ !b，直接复用于扭全纯与对角反例）
+律曰 布尔取反无定|canon_s_bool_ne_not (b : 然否) : b 异于 然反 b
+  证 := 然不自反 b。
+
+// 通用辅助：布尔相等判定（==）
+定义 然判同|canon_s_bool_beq (a : 然否) (b : 然否) : 然否 :=
+  析 a 归 (λ (_ : 然否) => 然否) {
+    | 真然 () => b
+    | 假然 () => 然反 b
+  }。
+
+// ============================================================================
+// 第一章：序与环（OrderAndCycles）
+// 为何「单值标量排序」必然在交叉处境下失效？
+// 只要两个处境 c、d 对两态 a、b 给出相反的存亡裁决，任何全序关系 le
+// 必择 le a b 或 le b a 之一；无论择何者，皆在相应处境中把「活态」送往「死态」。
+// ============================================================================
+
+定义 拟全序|canon_s_IsTotalPreorder 设阶 v
+  (S : Type v) (le : S → S → 理境) : 理境 :=
+  (∀ (s : S), le s s) ∧
+  ((∀ (a : S) (b : S) (c : S), le a b → le b c → le a c) ∧
+   (∀ (s : S) (t : S), le s t ∨ le t s))。
+
+定义 序安|canon_s_SafeOrder 设阶 u v
+  (C : Type u) (S : Type v) (live : C → S → 理境) (le : S → S → 理境) : 理境 :=
+  ∀ (x : S) (y : S), le x y → ∀ (ctx : C), live ctx x → live ctx y。
+
+定义 境支配|canon_s_ContextDominates 设阶 u v
+  (C : Type u) (S : Type v) (live : C → S → 理境) (s : S) (t : S) : 理境 :=
+  ∀ (ctx : C), live ctx s → live ctx t。
+
+定义 巢形|canon_s_NestedProfiles 设阶 u v
+  (C : Type u) (S : Type v) (live : C → S → 理境) : 理境 :=
+  ∀ (s : S) (t : S),
+    ((@ 境支配 u v) C S live s t) ∨ ((@ 境支配 u v) C S live t s)。
+
+// 【律 1 · 旗舰 #1】↔ Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations
+律曰 全序斥交叉|canon_s_total_refutes_crossed_relations 设阶 u v
+  (C : Type u) (S : Type v)
+  (live : C → S → 理境) (le : S → S → 理境)
+  (hTotal : ∀ (x : S) (y : S), le x y ∨ le y x)
+  (c : C) (d : C) (a : S) (b : S)
+  (hCA : live c a) (hCnB : ¬ (live c b))
+  (hDB : live d b) (hDnA : ¬ (live d a)) :
+  ¬ (∀ (x : S) (y : S), le x y → ∀ (ctx : C), live ctx x → live ctx y)
+  证 :=
+    λ (hSafe : ∀ (x : S) (y : S), le x y → ∀ (ctx : C), live ctx x → live ctx y) =>
+      析 (hTotal a b) 归 (λ (_ : le a b ∨ le b a) => 空) {
+        | 分命左 (hAB) => hCnB (hSafe a b hAB c hCA)
+        | 分命右 (hBA) => hDnA (hSafe b a hBA d hDB)
+      }。
+
+// 【律 2 · 旗舰 #2】↔ Dao.Core.Structure.OrderAndCycles.totalSafeIffNested
+// 存在安全全拟序，当且仅当各态的存亡处境集线性嵌套。
+律曰 全序安当且仅当巢|canon_s_total_safe_iff_nested 设阶 u v
+  (C : Type u) (S : Type v) (live : C → S → 理境) :
+  (∃ (le : S → S → 理境),
+    ((@ 拟全序 v) S le) ∧ ((@ 序安 u v) C S live le)) ↔
+  ((@ 巢形 u v) C S live)
+  证 :=
+    合立
+      ((∃ (le : S → S → 理境),
+        ((@ 拟全序 v) S le) ∧ ((@ 序安 u v) C S live le)) →
+       ((@ 巢形 u v) C S live))
+      (((@ 巢形 u v) C S live) →
+       (∃ (le : S → S → 理境),
+        ((@ 拟全序 v) S le) ∧ ((@ 序安 u v) C S live le)))
+      (λ (hEx : ∃ (le : S → S → 理境),
+          ((@ 拟全序 v) S le) ∧ ((@ 序安 u v) C S live le))
+         (s : S) (t : S) =>
+        拆 hEx 得 (le, hBody);
+        拆 hBody 得 (hPre, hSafe);
+        拆 hPre 得 (hRefl, hPre2);
+        拆 hPre2 得 (hTrans, hTotal);
+        析 (hTotal s t)
+          归 (λ (_ : le s t ∨ le t s) =>
+            ((@ 境支配 u v) C S live s t) ∨ ((@ 境支配 u v) C S live t s)) {
+          | 分命左 (hST) =>
+            分命左 ((@ 境支配 u v) C S live s t) ((@ 境支配 u v) C S live t s)
+              (λ (ctx : C) (hs : live ctx s) => hSafe s t hST ctx hs)
+          | 分命右 (hTS) =>
+            分命右 ((@ 境支配 u v) C S live s t) ((@ 境支配 u v) C S live t s)
+              (λ (ctx : C) (ht : live ctx t) => hSafe t s hTS ctx ht)
+        })
+      (λ (hNest : (@ 巢形 u v) C S live) =>
+        置 dom : S → S → 理境 为 (@ 境支配 u v) C S live;
+        (@ 有立 (升 (大 v 0))) (S → S → 理境)
+          (λ (le : S → S → 理境) => ((@ 拟全序 v) S le) ∧ ((@ 序安 u v) C S live le))
+          dom
+          (合立
+            ((@ 拟全序 v) S dom)
+            ((@ 序安 u v) C S live dom)
+            (合立
+              (∀ (s : S), dom s s)
+              ((∀ (a : S) (b : S) (c : S), dom a b → dom b c → dom a c) ∧
+               (∀ (s : S) (t : S), dom s t ∨ dom t s))
+              (λ (_s : S) (_ctx : C) (h : live _ctx _s) => h)
+              (合立
+                (∀ (a : S) (b : S) (c : S), dom a b → dom b c → dom a c)
+                (∀ (s : S) (t : S), dom s t ∨ dom t s)
+                (λ (_a : S) (_b : S) (_c : S) (h1 : dom _a _b) (h2 : dom _b _c)
+                   (ctx : C) (ha : live ctx _a) => h2 ctx (h1 ctx ha))
+                hNest))
+            (λ (_x : S) (_y : S) (hDom : dom _x _y) (ctx : C) (hx : live ctx _x) =>
+              hDom ctx hx)))。
+
+// 【律 3 · 反例字 #3】交叉关系具体反例：双境双态 `live c s := (c = s)`
+定义 交叉活|canon_s_cross_live (c : 然否) (s : 然否) : 理境 := c = s。
+
+律曰 交叉序反例见证|canon_s_crossed_relations_witness :
+  (交叉活 真然 真然) ∧
+  ((¬ (交叉活 真然 假然)) ∧
+   ((交叉活 假然 假然) ∧
+    ((¬ (交叉活 假然 真然)) ∧
+     (∀ (le : 然否 → 然否 → 理境),
+       (∀ (x : 然否) (y : 然否), le x y ∨ le y x) →
+       ¬ ((@ 序安 0 0) 然否 然否 交叉活 le)))))
+  证 :=
+    合立 (交叉活 真然 真然)
+      ((¬ (交叉活 真然 假然)) ∧
+       ((交叉活 假然 假然) ∧
+        ((¬ (交叉活 假然 真然)) ∧
+         (∀ (le : 然否 → 然否 → 理境),
+           (∀ (x : 然否) (y : 然否), le x y ∨ le y x) →
+           ¬ ((@ 序安 0 0) 然否 然否 交叉活 le)))))
+      (同反(真然))
+      (合立 (¬ (交叉活 真然 假然))
+        ((交叉活 假然 假然) ∧
+         ((¬ (交叉活 假然 真然)) ∧
+          (∀ (le : 然否 → 然否 → 理境),
+            (∀ (x : 然否) (y : 然否), le x y ∨ le y x) →
+            ¬ ((@ 序安 0 0) 然否 然否 交叉活 le))))
+        真异假
+        (合立 (交叉活 假然 假然)
+          ((¬ (交叉活 假然 真然)) ∧
+           (∀ (le : 然否 → 然否 → 理境),
+             (∀ (x : 然否) (y : 然否), le x y ∨ le y x) →
+             ¬ ((@ 序安 0 0) 然否 然否 交叉活 le)))
+          (同反(假然))
+          (合立 (¬ (交叉活 假然 真然))
+            (∀ (le : 然否 → 然否 → 理境),
+              (∀ (x : 然否) (y : 然否), le x y ∨ le y x) →
+              ¬ ((@ 序安 0 0) 然否 然否 交叉活 le))
+            假异真
+            (λ (le : 然否 → 然否 → 理境)
+               (hTotal : ∀ (x : 然否) (y : 然否), le x y ∨ le y x) =>
+              (@ 全序斥交叉 0 0) 然否 然否 交叉活 le hTotal
+                真然 假然 真然 假然
+                (同反(真然)) 真异假 (同反(假然)) 假异真))))。
+
+// ============================================================================
+// 第二章：因果偏序与最小因果商（CausalPoset & CausalCompression）
+// 先论事件因果网：若两事件互隔（既不同一，亦无先序），则任何有限多步因果链
+// 均不能连通二者；次论带手术干预之动力系上的最大因果互模拟 `因果等`：
+// 自反、对称、传递构成等价关系，任一因果闭商必细于之，而实现之的商即为
+// 普适最粗的最小因果商。
+// ============================================================================
+
+定义 严格偏序|canon_s_StrictPartialOrder 设阶 u
+  (Evt : Type u) (prec : Evt → Evt → 理境) : 理境 :=
+  (∀ (e : Evt), ¬ (prec e e)) ∧
+  (∀ (a : Evt) (b : Evt) (c : Evt), prec a b → prec b c → prec a c)。
+
+定义 互隔|canon_s_Spacelike 设阶 u
+  (Evt : Type u) (prec : Evt → Evt → 理境) (e1 : Evt) (e2 : Evt) : 理境 :=
+  (e1 异于 e2) ∧ ((¬ (prec e1 e2)) ∧ (¬ (prec e2 e1)))。
+
+// 长度为 (k + 1) 的有向因果链
+定义 因果步链|canon_s_CausalChainLen 设阶 u
+  (Evt : Type u) (prec : Evt → Evt → 理境) (k : 数) : Evt → Evt → 理境 :=
+  析 k 归 (λ (_ : 数) => Evt → Evt → 理境) {
+    | 数零 () => λ (x : Evt) (y : Evt) => prec x y
+    | 数继 (_m ih) => λ (x : Evt) (y : Evt) => ∃ (w : Evt), prec x w ∧ ih w y
+  }。
+
+// 【律 4】↔ Dao.Core.Structure.CausalPoset.spacelikeNoCausalChain（兼证先序非对称）
+律曰 隔斥因果链|canon_s_spacelike_no_causal_chain 设阶 u
+  (Evt : Type u) (prec : Evt → Evt → 理境)
+  (hNet : (@ 严格偏序 u) Evt prec)
+  (x : Evt) (y : Evt)
+  (hSp : (@ 互隔 u) Evt prec x y) :
+  (∀ (a : Evt) (b : Evt), prec a b → ¬ (prec b a)) ∧
+  (¬ (∃ (k : 数), (@ 因果步链 u) Evt prec k x y))
+  证 :=
+    拆 hNet 得 (hIrrefl, hTrans);
+    拆 hSp 得 (_hNe, hNoXY, _hNoYX);
+    置 hChainToPrec : ∀ (k : 数) (a : Evt) (b : Evt),
+        (@ 因果步链 u) Evt prec k a b → prec a b 为
+      (@ 数归 0)
+        (λ (m : 数) => ∀ (a : Evt) (b : Evt),
+          (@ 因果步链 u) Evt prec m a b → prec a b)
+        (λ (_a : Evt) (_b : Evt) (h : prec _a _b) => h)
+        (λ (m : 数)
+           (ih : ∀ (a : Evt) (b : Evt),
+             (@ 因果步链 u) Evt prec m a b → prec a b)
+           (a : Evt) (b : Evt)
+           (hStep : ∃ (w : Evt), prec a w ∧ (@ 因果步链 u) Evt prec m w b) =>
+          拆 hStep 得 (w, haw, hwb);
+          hTrans a w b haw (ih w b hwb));
+    合立
+      (∀ (a : Evt) (b : Evt), prec a b → ¬ (prec b a))
+      (¬ (∃ (k : 数), (@ 因果步链 u) Evt prec k x y))
+      (λ (a : Evt) (b : Evt) (hab : prec a b) (hba : prec b a) =>
+        hIrrefl a (hTrans a b a hab hba))
+      (λ (hEx : ∃ (k : 数), (@ 因果步链 u) Evt prec k x y) =>
+        拆 hEx 得 (k, hk);
+        hNoXY (hChainToPrec k x y hk))。
+
+// 因果压缩系统之抽象接口（省去外部类型打包，直呈观测、被动演化与手术干预族）
+定义 因果互模步|canon_s_causal_bisim_step 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境)
+  (R : S → S → 理境) (s : S) (t : S) : 理境 :=
+  (eval s = eval t) ∧
+  ((R (pass s) (pass t)) ∧
+   (∀ (i : Idx) (m : Mech), I i m → R (doAct i m s) (doAct i m t)))。
+
+// 最大因果与手术互模拟（Gfp 显式余归纳存在见证）
+定义 因果等|canon_s_CausalEquiv 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境)
+  (s : S) (t : S) : 理境 :=
+  ∃ (K : S → S → 理境),
+    (∀ (a : S) (b : S), K a b →
+      (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I K a b) ∧
+    K s t。
+
+定义 因果商谓|canon_s_IsCausalQuotient 设阶 u v w z q
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z) (Q : Type q)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境)
+  (quot : S → Q) : 理境 :=
+  (∀ (s : S) (t : S), quot s = quot t → eval s = eval t) ∧
+  ((∀ (s : S) (t : S), quot s = quot t → quot (pass s) = quot (pass t)) ∧
+   (∀ (i : Idx) (m : Mech), I i m →
+     ∀ (s : S) (t : S), quot s = quot t → quot (doAct i m s) = quot (doAct i m t)))。
+
+// 【律 5】↔ Dao.Core.Structure.CausalCompression.causalEquivRefl
+律曰 因果等自反|canon_s_causal_equiv_refl 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境) (s : S) :
+  (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s s
+  证 :=
+    置 K : S → S → 理境 为 λ (a : S) (b : S) => a = b;
+    (@ 有立 (升 (大 u 0))) (S → S → 理境)
+      (λ (R : S → S → 理境) =>
+        (∀ (a : S) (b : S), R a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧ R s s)
+      K
+      (合立
+        (∀ (a : S) (b : S), K a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I K a b)
+        (K s s)
+        (λ (a : S) (b : S) (hEq : a = b) =>
+          合立 (eval a = eval b)
+            ((pass a = pass b) ∧
+             (∀ (i : Idx) (m : Mech), I i m → doAct i m a = doAct i m b))
+            (同映(eval, hEq))
+            (合立 (pass a = pass b)
+              (∀ (i : Idx) (m : Mech), I i m → doAct i m a = doAct i m b)
+              (同映(pass, hEq))
+              (λ (i : Idx) (m : Mech) (_hi : I i m) => 同映(doAct i m, hEq))))
+        (同反(s)))。
+
+// 【律 6】↔ Dao.Core.Structure.CausalCompression.causalEquivSymm
+律曰 因果等对称|canon_s_causal_equiv_symm 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境) (s : S) (t : S)
+  (h : (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t) :
+  (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I t s
+  证 :=
+    拆 h 得 (K, hPost, hst);
+    置 Ksym : S → S → 理境 为 λ (a : S) (b : S) => K b a;
+    (@ 有立 (升 (大 u 0))) (S → S → 理境)
+      (λ (R : S → S → 理境) =>
+        (∀ (a : S) (b : S), R a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧ R t s)
+      Ksym
+      (合立
+        (∀ (a : S) (b : S), Ksym a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I Ksym a b)
+        (Ksym t s)
+        (λ (a : S) (b : S) (hab : K b a) =>
+          拆 (hPost b a hab) 得 (hEval, hPass, hDo);
+          合立 (eval a = eval b)
+            ((Ksym (pass a) (pass b)) ∧
+             (∀ (i : Idx) (m : Mech), I i m → Ksym (doAct i m a) (doAct i m b)))
+            (同对(hEval))
+            (合立 (Ksym (pass a) (pass b))
+              (∀ (i : Idx) (m : Mech), I i m → Ksym (doAct i m a) (doAct i m b))
+              hPass
+              (λ (i : Idx) (m : Mech) (hi : I i m) => hDo i m hi)))
+        hst)。
+
+// 【律 7】↔ Dao.Core.Structure.CausalCompression.causalEquivTrans
+律曰 因果等传递|canon_s_causal_equiv_trans 设阶 u v w z
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境) (s : S) (t : S) (r : S)
+  (h1 : (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t)
+  (h2 : (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I t r) :
+  (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s r
+  证 :=
+    拆 h1 得 (K1, hPost1, hst);
+    拆 h2 得 (K2, hPost2, htr);
+    置 Kcomp : S → S → 理境 为 λ (a : S) (c : S) => ∃ (b : S), K1 a b ∧ K2 b c;
+    (@ 有立 (升 (大 u 0))) (S → S → 理境)
+      (λ (R : S → S → 理境) =>
+        (∀ (a : S) (b : S), R a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧ R s r)
+      Kcomp
+      (合立
+        (∀ (a : S) (c : S), Kcomp a c →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I Kcomp a c)
+        (Kcomp s r)
+        (λ (a : S) (c : S) (hac : ∃ (b : S), K1 a b ∧ K2 b c) =>
+          拆 hac 得 (b, hab, hbc);
+          拆 (hPost1 a b hab) 得 (hEv1, hP1, hD1);
+          拆 (hPost2 b c hbc) 得 (hEv2, hP2, hD2);
+          合立 (eval a = eval c)
+            ((Kcomp (pass a) (pass c)) ∧
+             (∀ (i : Idx) (m : Mech), I i m → Kcomp (doAct i m a) (doAct i m c)))
+            (同传(hEv1, hEv2))
+            (合立 (Kcomp (pass a) (pass c))
+              (∀ (i : Idx) (m : Mech), I i m → Kcomp (doAct i m a) (doAct i m c))
+              ((@ 有立 (升 u)) S (λ (y : S) => K1 (pass a) y ∧ K2 y (pass c))
+                (pass b) (合立 (K1 (pass a) (pass b)) (K2 (pass b) (pass c)) hP1 hP2))
+              (λ (i : Idx) (m : Mech) (hi : I i m) =>
+                (@ 有立 (升 u)) S
+                  (λ (y : S) => K1 (doAct i m a) y ∧ K2 y (doAct i m c))
+                  (doAct i m b)
+                  (合立 (K1 (doAct i m a) (doAct i m b)) (K2 (doAct i m b) (doAct i m c))
+                    (hD1 i m hi) (hD2 i m hi)))))
+        ((@ 有立 (升 u)) S (λ (y : S) => K1 s y ∧ K2 y r)
+          t (合立 (K1 s t) (K2 t r) hst htr)))。
+
+// 【律 8】↔ Dao.Core.Structure.CausalCompression.causalQuotientRefinesCausalEquiv
+律曰 因果商细于因果等|canon_s_causal_quotient_refines_causal_equiv 设阶 u v w z q
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z) (Q : Type q)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境)
+  (quot : S → Q)
+  (hq : (@ 因果商谓 u v w z q) S Idx Mech Out Q eval pass doAct I quot)
+  (s : S) (t : S) (hEq : quot s = quot t) :
+  (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t
+  证 :=
+    拆 hq 得 (hEv, hPass, hDo);
+    置 Kq : S → S → 理境 为 λ (a : S) (b : S) => quot a = quot b;
+    (@ 有立 (升 (大 u 0))) (S → S → 理境)
+      (λ (R : S → S → 理境) =>
+        (∀ (a : S) (b : S), R a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧ R s t)
+      Kq
+      (合立
+        (∀ (a : S) (b : S), Kq a b →
+          (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I Kq a b)
+        (Kq s t)
+        (λ (a : S) (b : S) (hab : quot a = quot b) =>
+          合立 (eval a = eval b)
+            ((Kq (pass a) (pass b)) ∧
+             (∀ (i : Idx) (m : Mech), I i m → Kq (doAct i m a) (doAct i m b)))
+            (hEv a b hab)
+            (合立 (Kq (pass a) (pass b))
+              (∀ (i : Idx) (m : Mech), I i m → Kq (doAct i m a) (doAct i m b))
+              (hPass a b hab)
+              (λ (i : Idx) (m : Mech) (hi : I i m) => hDo i m hi a b hab)))
+        hEq)。
+
+// 【律 9】↔ Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal（普适最粗分解）
+律曰 最小因果商普适|canon_s_minimal_causal_quotient_universal 设阶 u v w z q1 q2
+  (S : Type u) (Idx : Type v) (Mech : Type w) (Out : Type z)
+  (QMin : Type q1) (Q : Type q2)
+  (eval : S → Out) (pass : S → S) (doAct : Idx → Mech → S → S)
+  (I : Idx → Mech → 理境)
+  (qMin : S → QMin)
+  (hRealizes : ∀ (s : S) (t : S),
+    (qMin s = qMin t) ↔ ((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t))
+  (q : S → Q) (sec : Q → S)
+  (hq : (@ 因果商谓 u v w z q2) S Idx Mech Out Q eval pass doAct I q)
+  (hBack : ∀ (k : Q), q (sec k) = k) :
+  (∀ (s : S) (t : S), q s = q t → qMin s = qMin t) ∧
+  ((@ 因果商谓 u v w z q1) S Idx Mech Out QMin eval pass doAct I qMin) ∧
+  (∃ (factor : Q → QMin),
+    (∀ (s : S), qMin s = factor (q s)) ∧
+    (∀ (g : Q → QMin), (∀ (s : S), qMin s = g (q s)) → ∀ (k : Q), g k = factor k))
+  证 :=
+    置 hCoarsest : ∀ (s : S) (t : S), q s = q t → qMin s = qMin t 为
+      λ (s : S) (t : S) (hEq : q s = q t) =>
+        合右
+          ((qMin s = qMin t) → (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t)
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t) → qMin s = qMin t)
+          (hRealizes s t)
+          ((@ 因果商细于因果等 u v w z q2) S Idx Mech Out Q eval pass doAct I q hq s t hEq);
+    置 hMinEv : ∀ (s : S) (t : S), qMin s = qMin t → eval s = eval t 为
+      λ (s : S) (t : S) (hEq : qMin s = qMin t) =>
+        拆 (合左
+          ((qMin s = qMin t) → (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t)
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t) → qMin s = qMin t)
+          (hRealizes s t) hEq) 得 (K, hPost, hst);
+        拆 (hPost s t hst) 得 (hEv, _hP, _hD);
+        hEv;
+    置 hMinPass : ∀ (s : S) (t : S), qMin s = qMin t → qMin (pass s) = qMin (pass t) 为
+      λ (s : S) (t : S) (hEq : qMin s = qMin t) =>
+        拆 (合左
+          ((qMin s = qMin t) → (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t)
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t) → qMin s = qMin t)
+          (hRealizes s t) hEq) 得 (K, hPost, hst);
+        拆 (hPost s t hst) 得 (_hEv, hP, _hD);
+        合右
+          ((qMin (pass s) = qMin (pass t)) →
+            (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I (pass s) (pass t))
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I (pass s) (pass t)) →
+            qMin (pass s) = qMin (pass t))
+          (hRealizes (pass s) (pass t))
+          ((@ 有立 (升 (大 u 0))) (S → S → 理境)
+            (λ (R : S → S → 理境) =>
+              (∀ (a : S) (b : S), R a b →
+                (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧
+              R (pass s) (pass t))
+            K (合立
+              (∀ (a : S) (b : S), K a b →
+                (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I K a b)
+              (K (pass s) (pass t))
+              hPost hP));
+    置 hMinDo : ∀ (i : Idx) (m : Mech), I i m →
+        ∀ (s : S) (t : S), qMin s = qMin t → qMin (doAct i m s) = qMin (doAct i m t) 为
+      λ (i : Idx) (m : Mech) (hi : I i m) (s : S) (t : S) (hEq : qMin s = qMin t) =>
+        拆 (合左
+          ((qMin s = qMin t) → (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t)
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I s t) → qMin s = qMin t)
+          (hRealizes s t) hEq) 得 (K, hPost, hst);
+        拆 (hPost s t hst) 得 (_hEv, _hP, hD);
+        合右
+          ((qMin (doAct i m s) = qMin (doAct i m t)) →
+            (@ 因果等 u v w z) S Idx Mech Out eval pass doAct I (doAct i m s) (doAct i m t))
+          (((@ 因果等 u v w z) S Idx Mech Out eval pass doAct I (doAct i m s) (doAct i m t)) →
+            qMin (doAct i m s) = qMin (doAct i m t))
+          (hRealizes (doAct i m s) (doAct i m t))
+          ((@ 有立 (升 (大 u 0))) (S → S → 理境)
+            (λ (R : S → S → 理境) =>
+              (∀ (a : S) (b : S), R a b →
+                (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I R a b) ∧
+              R (doAct i m s) (doAct i m t))
+            K (合立
+              (∀ (a : S) (b : S), K a b →
+                (@ 因果互模步 u v w z) S Idx Mech Out eval pass doAct I K a b)
+              (K (doAct i m s) (doAct i m t))
+              hPost (hD i m hi)));
+    置 fac : Q → QMin 为 λ (k : Q) => qMin (sec k);
+    合立
+      (∀ (s : S) (t : S), q s = q t → qMin s = qMin t)
+      (((@ 因果商谓 u v w z q1) S Idx Mech Out QMin eval pass doAct I qMin) ∧
+       (∃ (factor : Q → QMin),
+         (∀ (s : S), qMin s = factor (q s)) ∧
+         (∀ (g : Q → QMin), (∀ (s : S), qMin s = g (q s)) → ∀ (k : Q), g k = factor k)))
+      hCoarsest
+      (合立
+        ((@ 因果商谓 u v w z q1) S Idx Mech Out QMin eval pass doAct I qMin)
+        (∃ (factor : Q → QMin),
+          (∀ (s : S), qMin s = factor (q s)) ∧
+          (∀ (g : Q → QMin), (∀ (s : S), qMin s = g (q s)) → ∀ (k : Q), g k = factor k))
+        (合立
+          (∀ (s : S) (t : S), qMin s = qMin t → eval s = eval t)
+          ((∀ (s : S) (t : S), qMin s = qMin t → qMin (pass s) = qMin (pass t)) ∧
+           (∀ (i : Idx) (m : Mech), I i m →
+             ∀ (s : S) (t : S), qMin s = qMin t → qMin (doAct i m s) = qMin (doAct i m t)))
+          hMinEv
+          (合立
+            (∀ (s : S) (t : S), qMin s = qMin t → qMin (pass s) = qMin (pass t))
+            (∀ (i : Idx) (m : Mech), I i m →
+              ∀ (s : S) (t : S), qMin s = qMin t → qMin (doAct i m s) = qMin (doAct i m t))
+            hMinPass hMinDo))
+        ((@ 有立 (升 (大 q2 q1))) (Q → QMin)
+          (λ (factor : Q → QMin) =>
+            (∀ (s : S), qMin s = factor (q s)) ∧
+            (∀ (g : Q → QMin), (∀ (s : S), qMin s = g (q s)) → ∀ (k : Q), g k = factor k))
+          fac
+          (合立
+            (∀ (s : S), qMin s = fac (q s))
+            (∀ (g : Q → QMin), (∀ (s : S), qMin s = g (q s)) → ∀ (k : Q), g k = fac k)
+            (λ (s : S) => hCoarsest s (sec (q s)) (同对(hBack (q s))))
+            (λ (g : Q → QMin) (hg : ∀ (s : S), qMin s = g (q s)) (k : Q) =>
+              同传(同对(同映(g, hBack k)), 同对(hg (sec k)))))))。
+
+// ============================================================================
+// 第三章：视域图册与莫比乌斯环阻（HorizonAtlas & CoveringAndGluing）
+// 当各片区之准许性仅依存所覆命题（图册局域性）且每命题有主片时，全局截面
+// 存在当且仅当存在一族在一切交叠处两两相洽的局域截面。然若存一闭合传输环，
+// 其复合全纯变换无不动点（环戾），则任何全局截面皆必悖谬——莫比乌斯三片
+// 图册即为「局部平凡且两两相洽，却无全局截面」之锐利反例。
+// ============================================================================
+
+定义 图册局域|canon_s_AtlasLocal 设阶 u v w
+  (Patch : Type u) (Claim : Type v) (Val : Type w)
+  (covers : Patch → Claim → 理境)
+  (admissible : Patch → (Claim → Val) → 理境) : 理境 :=
+  ∀ (k : Patch) (s : Claim → Val) (s' : Claim → Val),
+    (∀ (c : Claim), covers k c → s c = s' c) → admissible k s → admissible k s'。
+
+定义 全局截面|canon_s_GlobalSection 设阶 u v w
+  (Patch : Type u) (Claim : Type v) (Val : Type w)
+  (admissible : Patch → (Claim → Val) → 理境) : 理境 :=
+  ∃ (g : Claim → Val), ∀ (k : Patch), admissible k g。
+
+定义 族两两洽|canon_s_FamilyPairwiseAgree 设阶 u v w
+  (Patch : Type u) (Claim : Type v) (Val : Type w)
+  (covers : Patch → Claim → 理境)
+  (admissible : Patch → (Claim → Val) → 理境) : 理境 :=
+  ∃ (sec : Patch → Claim → Val),
+    (∀ (k : Patch), admissible k (sec k)) ∧
+    (∀ (k1 : Patch) (k2 : Patch) (c : Claim),
+      covers k1 c → covers k2 c → sec k1 c = sec k2 c)。
+
+// 【律 10 · 旗舰 #3】↔ Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree
+律曰 图册全截当且仅当两两洽|canon_s_global_iff_pairwise_agree 设阶 u v w
+  (Patch : Type u) (Claim : Type v) (Val : Type w)
+  (covers : Patch → Claim → 理境)
+  (admissible : Patch → (Claim → Val) → 理境)
+  (hLoc : (@ 图册局域 u v w) Patch Claim Val covers admissible)
+  (home : Claim → Patch)
+  (hCov : ∀ (c : Claim), covers (home c) c) :
+  ((@ 全局截面 u v w) Patch Claim Val admissible) ↔
+  ((@ 族两两洽 u v w) Patch Claim Val covers admissible)
+  证 :=
+    合立
+      (((@ 全局截面 u v w) Patch Claim Val admissible) →
+       ((@ 族两两洽 u v w) Patch Claim Val covers admissible))
+      (((@ 族两两洽 u v w) Patch Claim Val covers admissible) →
+       ((@ 全局截面 u v w) Patch Claim Val admissible))
+      (λ (hGlob : (@ 全局截面 u v w) Patch Claim Val admissible) =>
+        拆 hGlob 得 (g, hg);
+        (@ 有立 (升 (大 u (大 v w)))) (Patch → Claim → Val)
+          (λ (sec : Patch → Claim → Val) =>
+            (∀ (k : Patch), admissible k (sec k)) ∧
+            (∀ (k1 : Patch) (k2 : Patch) (c : Claim),
+              covers k1 c → covers k2 c → sec k1 c = sec k2 c))
+          (λ (_k : Patch) => g)
+          (合立
+            (∀ (k : Patch), admissible k g)
+            (∀ (k1 : Patch) (k2 : Patch) (c : Claim),
+              covers k1 c → covers k2 c → g c = g c)
+            hg
+            (λ (_k1 : Patch) (_k2 : Patch) (c : Claim) (_h1 : covers _k1 c) (_h2 : covers _k2 c) =>
+              同反(g c))))
+      (λ (hPair : (@ 族两两洽 u v w) Patch Claim Val covers admissible) =>
+        拆 hPair 得 (sec, hValid, hAgree);
+        置 g : Claim → Val 为 λ (c : Claim) => sec (home c) c;
+        (@ 有立 (升 (大 v w))) (Claim → Val)
+          (λ (global : Claim → Val) => ∀ (k : Patch), admissible k global)
+          g
+          (λ (k : Patch) =>
+            hLoc k (sec k) g
+              (λ (c : Claim) (hc : covers k c) => hAgree k (home c) c hc (hCov c))
+              (hValid k)))。
+
+// 沿有限步传输链累计复合全纯变换
+定义 累全纯|canon_s_chain_holonomy 设阶 w
+  (Val : Type w) (stepFn : 数 → Val → Val) (n : 数) (x : Val) : Val :=
+  析 n 归 (λ (_ : 数) => Val) {
+    | 数零 () => x
+    | 数继 (j ih) => stepFn j ih
+  }。
+
+// 【律 11 · 旗舰 #4】↔ Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection
+律曰 扭全纯斥全截|canon_s_twist_holonomy_refutes_global_section 设阶 u v w
+  (Patch : Type u) (Claim : Type v) (Val : Type w)
+  (covers : Patch → Claim → 理境)
+  (admissible : Patch → (Claim → Val) → 理境)
+  (base : Claim) (len : 数)
+  (stepClaim : 数 → Claim) (stepFn : 数 → Val → Val)
+  (hStart : stepClaim 0 = base)
+  (hEnd : stepClaim len = base)
+  (hEdges : ∀ (i : 数), 严小 i len →
+    ∃ (k : Patch), covers k (stepClaim i) ∧
+      (covers k (stepClaim (数继 i)) ∧
+       (∀ (g : Claim → Val), admissible k g →
+         g (stepClaim (数继 i)) = stepFn i (g (stepClaim i)))))
+  (hNoFix : ∀ (x : Val), x 异于 (@ 累全纯 w) Val stepFn len x) :
+  ¬ ((@ 全局截面 u v w) Patch Claim Val admissible)
+  证 :=
+    λ (hGlob : (@ 全局截面 u v w) Patch Claim Val admissible) =>
+      拆 hGlob 得 (g, hg);
+      置 hForce : ∀ (n : 数), 不逾 n len →
+          g (stepClaim n) = (@ 累全纯 w) Val stepFn n (g (stepClaim 0)) 为
+        (@ 数归 0)
+          (λ (n : 数) => 不逾 n len →
+            g (stepClaim n) = (@ 累全纯 w) Val stepFn n (g (stepClaim 0)))
+          (λ (_h0 : 不逾 0 len) => 同反(g (stepClaim 0)))
+          (λ (j : 数)
+             (ih : 不逾 j len →
+               g (stepClaim j) = (@ 累全纯 w) Val stepFn j (g (stepClaim 0)))
+             (hSj : 严小 j len) =>
+            拆 (hEdges j hSj) 得 (k, _hc1, _hc2, hPres);
+            置 hjLe : 不逾 j len 为 逾传 j (数继 j) len (逾继 j) hSj;
+            同传(hPres g (hg k), 同映(stepFn j, ih hjLe)));
+      置 hAtLen : g base = (@ 累全纯 w) Val stepFn len (g base) 为
+        同传(
+          同映(g, 同对(hEnd)),
+          同传(
+            hForce len (逾反 len),
+            同映(λ (x : Val) => (@ 累全纯 w) Val stepFn len x, 同映(g, hStart))));
+      hNoFix (g base) hAtLen。
+
+// 莫比乌斯三片图册具体定义与反例见证
+立型 三片|canon_s_TriPatch 归 三片归|canon_s_TriPatch.rec : Type 0
+  | 构 甲片|canon_s_TriPatch.p0 : 三片
+  | 构 乙片|canon_s_TriPatch.p1 : 三片
+  | 构 丙片|canon_s_TriPatch.p2 : 三片。
+
+立型 三命|canon_s_TriClaim 归 三命归|canon_s_TriClaim.rec : Type 0
+  | 构 甲命|canon_s_TriClaim.v0 : 三命
+  | 构 乙命|canon_s_TriClaim.v1 : 三命
+  | 构 丙命|canon_s_TriClaim.v2 : 三命。
+
+定义 莫氏覆|canon_s_mobius_covers (p : 三片) (c : 三命) : 理境 :=
+  析 p 归 (λ (_ : 三片) => 理境) {
+    | 甲片 () => (c = 甲命) ∨ (c = 乙命)
+    | 乙片 () => (c = 乙命) ∨ (c = 丙命)
+    | 丙片 () => (c = 丙命) ∨ (c = 甲命)
+  }。
+
+定义 莫氏许|canon_s_mobius_admissible (p : 三片) (s : 三命 → 然否) : 理境 :=
+  析 p 归 (λ (_ : 三片) => 理境) {
+    | 甲片 () => s 甲命 = s 乙命
+    | 乙片 () => s 乙命 = s 丙命
+    | 丙片 () => s 甲命 = 然反 (s 丙命)
+  }。
+
+定义 莫氏环命|canon_s_mobius_step_claim (i : 数) : 三命 :=
+  析 i 归 (λ (_ : 数) => 三命) {
+    | 数零 () => 甲命
+    | 数继 (j _ih) =>
+      析 j 归 (λ (_ : 数) => 三命) {
+        | 数零 () => 乙命
+        | 数继 (k _ih2) =>
+          析 k 归 (λ (_ : 数) => 三命) {
+            | 数零 () => 丙命
+            | 数继 (_m _ih3) => 甲命
+          }
+      }
+  }。
+
+定义 莫氏环变|canon_s_mobius_step_fn (i : 数) (x : 然否) : 然否 :=
+  析 i 归 (λ (_ : 数) => 然否) {
+    | 数零 () => x
+    | 数继 (j _ih) =>
+      析 j 归 (λ (_ : 数) => 然否) {
+        | 数零 () => x
+        | 数继 (_k _ih2) => 然反 x
+      }
+  }。
+
+// 辅助判异：三命各异
+定义 命号|canon_s_claim_id (c : 三命) : 然否 :=
+  析 c 归 (λ (_ : 三命) => 然否) {
+    | 甲命 () => 真然
+    | 乙命 () => 假然
+    | 丙命 () => 假然
+  }。
+
+定义 命丙号|canon_s_claim_is_v2 (c : 三命) : 然否 :=
+  析 c 归 (λ (_ : 三命) => 然否) {
+    | 甲命 () => 假然
+    | 乙命 () => 假然
+    | 丙命 () => 真然
+  }。
+
+定义 局部平凡|canon_s_LocalTriviality : 理境 :=
+  (∀ (k : 三片), ∃ (s : 三命 → 然否), 莫氏许 k s) ∧
+  (∀ (k : 三片) (c : 三命) (b : 然否), 莫氏覆 k c →
+    ∃ (s : 三命 → 然否), 莫氏许 k s ∧ s c = b)。
+
+定义 两两交洽|canon_s_PairwiseOverlapConsistent : 理境 :=
+  ∀ (k1 : 三片) (k2 : 三片),
+    ∃ (s1 : 三命 → 然否) (s2 : 三命 → 然否),
+      莫氏许 k1 s1 ∧ (莫氏许 k2 s2 ∧
+        (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → s1 c = s2 c))。
+
+// 辅助：三命值赋值表
+定义 三命赋|canon_s_tri_assign (a : 然否) (b : 然否) (c : 然否) (x : 三命) : 然否 :=
+  析 x 归 (λ (_ : 三命) => 然否) {
+    | 甲命 () => a
+    | 乙命 () => b
+    | 丙命 () => c
+  }。
+
+// 辅助：反布尔双射
+律曰 然反双射|canon_s_bool_not_invol (b : 然否) : 然反 (然反 b) = b
+  证 :=
+    析 b 归 (λ (t : 然否) => 然反 (然反 t) = t) {
+      | 真然 () => 同反(真然)
+      | 假然 () => 同反(假然)
+    }。
+
+// 辅助引理：莫比乌斯任意两片交叠相洽之构造子（使证明一目了然）
+律曰 莫氏对洽证|canon_s_mobius_pair_witness
+  (k1 : 三片) (k2 : 三片)
+  (s1 : 三命 → 然否) (s2 : 三命 → 然否)
+  (h1 : 莫氏许 k1 s1) (h2 : 莫氏许 k2 s2)
+  (hAgree : ∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → s1 c = s2 c) :
+  ∃ (a : 三命 → 然否) (b : 三命 → 然否),
+    莫氏许 k1 a ∧ (莫氏许 k2 b ∧
+      (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → a c = b c))
+  证 :=
+    (@ 有立 1) (三命 → 然否)
+      (λ (a : 三命 → 然否) => ∃ (b : 三命 → 然否),
+        莫氏许 k1 a ∧ (莫氏许 k2 b ∧
+          (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → a c = b c)))
+      s1
+      ((@ 有立 1) (三命 → 然否)
+        (λ (b : 三命 → 然否) =>
+          莫氏许 k1 s1 ∧ (莫氏许 k2 b ∧
+            (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → s1 c = b c)))
+        s2
+        (合立
+          (莫氏许 k1 s1)
+          (莫氏许 k2 s2 ∧ (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → s1 c = s2 c))
+          h1
+          (合立
+            (莫氏许 k2 s2)
+            (∀ (c : 三命), 莫氏覆 k1 c → 莫氏覆 k2 c → s1 c = s2 c)
+            h2
+            hAgree)))。
+
+// 辅助引理：莫比乌斯环边传输步见证构造子
+律曰 莫氏环边证|canon_s_mobius_edge_witness
+  (n : 数) (k : 三片)
+  (hc1 : 莫氏覆 k (莫氏环命 n))
+  (hc2 : 莫氏覆 k (莫氏环命 (数继 n)))
+  (hPres : ∀ (g : 三命 → 然否), 莫氏许 k g →
+    g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n))) :
+  ∃ (p : 三片), 莫氏覆 p (莫氏环命 n) ∧
+    (莫氏覆 p (莫氏环命 (数继 n)) ∧
+     (∀ (g : 三命 → 然否), 莫氏许 p g →
+       g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n))))
+  证 :=
+    (@ 有立 1) 三片
+      (λ (p : 三片) => 莫氏覆 p (莫氏环命 n) ∧
+        (莫氏覆 p (莫氏环命 (数继 n)) ∧
+         (∀ (g : 三命 → 然否), 莫氏许 p g →
+           g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n)))))
+      k
+      (合立
+        (莫氏覆 k (莫氏环命 n))
+        (莫氏覆 k (莫氏环命 (数继 n)) ∧
+         (∀ (g : 三命 → 然否), 莫氏许 k g →
+           g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n))))
+        hc1
+        (合立
+          (莫氏覆 k (莫氏环命 (数继 n)))
+          (∀ (g : 三命 → 然否), 莫氏许 k g →
+            g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n)))
+          hc2
+          hPres))。
+
+// 【律 12 · 反例字 #1】↔ Dao.Core.Structure.HorizonAtlas.mobiusTricycleLocallyValidNoGlobal
+// 三片莫比乌斯图册：每一片均局部平凡，任意两片交叠均两两相洽，
+// 然而沿三步闭环累计全纯为 `然反`（无不动点），故无全局截面！
+律曰 莫比乌斯三片无全截|canon_s_mobius_tricycle_locally_valid_no_global :
+  局部平凡 ∧
+  (两两交洽 ∧
+   (¬ ((@ 全局截面 0 0 0) 三片 三命 然否 莫氏许)))
+  证 :=
+    置 fff : 三命 → 然否 为 三命赋 假然 假然 假然;
+    置 ftt : 三命 → 然否 为 三命赋 假然 真然 真然;
+    置 tff : 三命 → 然否 为 三命赋 真然 假然 假然;
+    置 hLocTriv : 局部平凡 为
+      合立
+        (∀ (k : 三片), ∃ (s : 三命 → 然否), 莫氏许 k s)
+        (∀ (k : 三片) (c : 三命) (b : 然否), 莫氏覆 k c →
+          ∃ (s : 三命 → 然否), 莫氏许 k s ∧ s c = b)
+        (λ (k : 三片) =>
+          析 k 归 (λ (p : 三片) => ∃ (s : 三命 → 然否), 莫氏许 p s) {
+            | 甲片 () =>
+              (@ 有立 1) (三命 → 然否) (λ (s : 三命 → 然否) => 莫氏许 甲片 s)
+                fff (同反(假然))
+            | 乙片 () =>
+              (@ 有立 1) (三命 → 然否) (λ (s : 三命 → 然否) => 莫氏许 乙片 s)
+                fff (同反(假然))
+            | 丙片 () =>
+              (@ 有立 1) (三命 → 然否) (λ (s : 三命 → 然否) => 莫氏许 丙片 s)
+                tff (同反(真然))
+          })
+        (λ (k : 三片) (c : 三命) (b : 然否) =>
+          析 k 归 (λ (p : 三片) => 莫氏覆 p c →
+            ∃ (s : 三命 → 然否), 莫氏许 p s ∧ s c = b) {
+            | 甲片 () => λ (_hc : 莫氏覆 甲片 c) =>
+              (@ 有立 1) (三命 → 然否)
+                (λ (s : 三命 → 然否) => 莫氏许 甲片 s ∧ s c = b)
+                (λ (_x : 三命) => b)
+                (合立 (b = b) (b = b) (同反(b)) (同反(b)))
+            | 乙片 () => λ (_hc : 莫氏覆 乙片 c) =>
+              (@ 有立 1) (三命 → 然否)
+                (λ (s : 三命 → 然否) => 莫氏许 乙片 s ∧ s c = b)
+                (λ (_x : 三命) => b)
+                (合立 (b = b) (b = b) (同反(b)) (同反(b)))
+            | 丙片 () => λ (hc : (c = 丙命) ∨ (c = 甲命)) =>
+              析 hc 归 (λ (_ : (c = 丙命) ∨ (c = 甲命)) =>
+                ∃ (s : 三命 → 然否), 莫氏许 丙片 s ∧ s c = b) {
+                | 分命左 (h2) =>
+                  (@ 有立 1) (三命 → 然否)
+                    (λ (s : 三命 → 然否) => 莫氏许 丙片 s ∧ s c = b)
+                    (三命赋 (然反 b) 假然 b)
+                    (合立 (然反 b = 然反 b) (三命赋 (然反 b) 假然 b c = b)
+                      (同反(然反 b))
+                      (同延(λ (z : 三命) => 三命赋 (然反 b) 假然 b z = b, 同对(h2), 同反(b))))
+                | 分命右 (h0) =>
+                  (@ 有立 1) (三命 → 然否)
+                    (λ (s : 三命 → 然否) => 莫氏许 丙片 s ∧ s c = b)
+                    (三命赋 b 假然 (然反 b))
+                    (合立 (b = 然反 (然反 b)) (三命赋 b 假然 (然反 b) c = b)
+                      (同对(然反双射 b))
+                      (同延(λ (z : 三命) => 三命赋 b 假然 (然反 b) z = b, 同对(h0), 同反(b))))
+              }
+          });
+    置 hPair : 两两交洽 为
+      λ (k1 : 三片) (k2 : 三片) =>
+        析 k1 归 (λ (p1 : 三片) =>
+          ∃ (s1 : 三命 → 然否) (s2 : 三命 → 然否),
+            莫氏许 p1 s1 ∧ (莫氏许 k2 s2 ∧
+              (∀ (c : 三命), 莫氏覆 p1 c → 莫氏覆 k2 c → s1 c = s2 c))) {
+          | 甲片 () =>
+            析 k2 归 (λ (p2 : 三片) =>
+              ∃ (s1 : 三命 → 然否) (s2 : 三命 → 然否),
+                莫氏许 甲片 s1 ∧ (莫氏许 p2 s2 ∧
+                  (∀ (c : 三命), 莫氏覆 甲片 c → 莫氏覆 p2 c → s1 c = s2 c))) {
+              | 甲片 () =>
+                莫氏对洽证 甲片 甲片 fff fff (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (_h1 : 莫氏覆 甲片 c) (_h2 : 莫氏覆 甲片 c) => 同反(fff c))
+              | 乙片 () =>
+                莫氏对洽证 甲片 乙片 fff fff (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (_h1 : 莫氏覆 甲片 c) (_h2 : 莫氏覆 乙片 c) => 同反(fff c))
+              | 丙片 () =>
+                莫氏对洽证 甲片 丙片 fff ftt (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (h1 : 莫氏覆 甲片 c) (h2 : 莫氏覆 丙片 c) =>
+                    析 c 归 (λ (z : 三命) => 莫氏覆 甲片 z → 莫氏覆 丙片 z → fff z = ftt z) {
+                      | 甲命 () => λ (_ha : 莫氏覆 甲片 甲命) (_hb : 莫氏覆 丙片 甲命) => 同反(假然)
+                      | 乙命 () => λ (_ha : 莫氏覆 甲片 乙命) (hz : (乙命 = 丙命) ∨ (乙命 = 甲命)) =>
+                        析 hz 归 (λ (_ : (乙命 = 丙命) ∨ (乙命 = 甲命)) => 假然 = 真然) {
+                          | 分命左 (e) => 空消命 (假然 = 真然) (假异真 (同映(命丙号, e)))
+                          | 分命右 (e) => 空消命 (假然 = 真然) (假异真 (同映(命号, e)))
+                        }
+                      | 丙命 () => λ (hz : (丙命 = 甲命) ∨ (丙命 = 乙命)) (_hb : 莫氏覆 丙片 丙命) =>
+                        析 hz 归 (λ (_ : (丙命 = 甲命) ∨ (丙命 = 乙命)) => 假然 = 真然) {
+                          | 分命左 (e) => 空消命 (假然 = 真然) (真异假 (同映(命丙号, e)))
+                          | 分命右 (e) => 空消命 (假然 = 真然) (真异假 (同映(命丙号, e)))
+                        }
+                    } h1 h2)
+            }
+          | 乙片 () =>
+            析 k2 归 (λ (p2 : 三片) =>
+              ∃ (s1 : 三命 → 然否) (s2 : 三命 → 然否),
+                莫氏许 乙片 s1 ∧ (莫氏许 p2 s2 ∧
+                  (∀ (c : 三命), 莫氏覆 乙片 c → 莫氏覆 p2 c → s1 c = s2 c))) {
+              | 甲片 () =>
+                莫氏对洽证 乙片 甲片 fff fff (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (_h1 : 莫氏覆 乙片 c) (_h2 : 莫氏覆 甲片 c) => 同反(fff c))
+              | 乙片 () =>
+                莫氏对洽证 乙片 乙片 fff fff (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (_h1 : 莫氏覆 乙片 c) (_h2 : 莫氏覆 乙片 c) => 同反(fff c))
+              | 丙片 () =>
+                莫氏对洽证 乙片 丙片 fff tff (同反(假然)) (同反(真然))
+                  (λ (c : 三命) (h1 : 莫氏覆 乙片 c) (h2 : 莫氏覆 丙片 c) =>
+                    析 c 归 (λ (z : 三命) => 莫氏覆 乙片 z → 莫氏覆 丙片 z → fff z = tff z) {
+                      | 甲命 () => λ (hz : (甲命 = 乙命) ∨ (甲命 = 丙命)) (_hb : 莫氏覆 丙片 甲命) =>
+                        析 hz 归 (λ (_ : (甲命 = 乙命) ∨ (甲命 = 丙命)) => 假然 = 真然) {
+                          | 分命左 (e) => 空消命 (假然 = 真然) (真异假 (同映(命号, e)))
+                          | 分命右 (e) => 空消命 (假然 = 真然) (真异假 (同映(命号, e)))
+                        }
+                      | 乙命 () => λ (_ha : 莫氏覆 乙片 乙命) (_hb : 莫氏覆 丙片 乙命) => 同反(假然)
+                      | 丙命 () => λ (_ha : 莫氏覆 乙片 丙命) (_hb : 莫氏覆 丙片 丙命) => 同反(假然)
+                    } h1 h2)
+            }
+          | 丙片 () =>
+            析 k2 归 (λ (p2 : 三片) =>
+              ∃ (s1 : 三命 → 然否) (s2 : 三命 → 然否),
+                莫氏许 丙片 s1 ∧ (莫氏许 p2 s2 ∧
+                  (∀ (c : 三命), 莫氏覆 丙片 c → 莫氏覆 p2 c → s1 c = s2 c))) {
+              | 甲片 () =>
+                莫氏对洽证 丙片 甲片 ftt fff (同反(假然)) (同反(假然))
+                  (λ (c : 三命) (h1 : 莫氏覆 丙片 c) (h2 : 莫氏覆 甲片 c) =>
+                    析 c 归 (λ (z : 三命) => 莫氏覆 丙片 z → 莫氏覆 甲片 z → ftt z = fff z) {
+                      | 甲命 () => λ (_ha : 莫氏覆 丙片 甲命) (_hb : 莫氏覆 甲片 甲命) => 同反(假然)
+                      | 乙命 () => λ (hz : (乙命 = 丙命) ∨ (乙命 = 甲命)) (_hb : 莫氏覆 甲片 乙命) =>
+                        析 hz 归 (λ (_ : (乙命 = 丙命) ∨ (乙命 = 甲命)) => 真然 = 假然) {
+                          | 分命左 (e) => 空消命 (真然 = 假然) (假异真 (同映(命丙号, e)))
+                          | 分命右 (e) => 空消命 (真然 = 假然) (假异真 (同映(命号, e)))
+                        }
+                      | 丙命 () => λ (_ha : 莫氏覆 丙片 丙命) (hz : (丙命 = 甲命) ∨ (丙命 = 乙命)) =>
+                        析 hz 归 (λ (_ : (丙命 = 甲命) ∨ (丙命 = 乙命)) => 真然 = 假然) {
+                          | 分命左 (e) => 空消命 (真然 = 假然) (真异假 (同映(命丙号, e)))
+                          | 分命右 (e) => 空消命 (真然 = 假然) (真异假 (同映(命丙号, e)))
+                        }
+                    } h1 h2)
+              | 乙片 () =>
+                莫氏对洽证 丙片 乙片 tff fff (同反(真然)) (同反(假然))
+                  (λ (c : 三命) (h1 : 莫氏覆 丙片 c) (h2 : 莫氏覆 乙片 c) =>
+                    析 c 归 (λ (z : 三命) => 莫氏覆 丙片 z → 莫氏覆 乙片 z → tff z = fff z) {
+                      | 甲命 () => λ (_ha : 莫氏覆 丙片 甲命) (hz : (甲命 = 乙命) ∨ (甲命 = 丙命)) =>
+                        析 hz 归 (λ (_ : (甲命 = 乙命) ∨ (甲命 = 丙命)) => 真然 = 假然) {
+                          | 分命左 (e) => 空消命 (真然 = 假然) (真异假 (同映(命号, e)))
+                          | 分命右 (e) => 空消命 (真然 = 假然) (真异假 (同映(命号, e)))
+                        }
+                      | 乙命 () => λ (_ha : 莫氏覆 丙片 乙命) (_hb : 莫氏覆 乙片 乙命) => 同反(假然)
+                      | 丙命 () => λ (_ha : 莫氏覆 丙片 丙命) (_hb : 莫氏覆 乙片 丙命) => 同反(假然)
+                    } h1 h2)
+              | 丙片 () =>
+                莫氏对洽证 丙片 丙片 tff tff (同反(真然)) (同反(真然))
+                  (λ (c : 三命) (_h1 : 莫氏覆 丙片 c) (_h2 : 莫氏覆 丙片 c) => 同反(tff c))
+            }
+        };
+    置 hNoGlobal : ¬ ((@ 全局截面 0 0 0) 三片 三命 然否 莫氏许) 为
+      (@ 扭全纯斥全截 0 0 0) 三片 三命 然否 莫氏覆 莫氏许
+        甲命 3 莫氏环命 莫氏环变
+        (同反(甲命)) (同反(甲命))
+        (λ (i : 数) =>
+          析 i 归 (λ (n : 数) => 严小 n 3 →
+            ∃ (k : 三片), 莫氏覆 k (莫氏环命 n) ∧
+              (莫氏覆 k (莫氏环命 (数继 n)) ∧
+               (∀ (g : 三命 → 然否), 莫氏许 k g →
+                 g (莫氏环命 (数继 n)) = 莫氏环变 n (g (莫氏环命 n))))) {
+            | 数零 () => λ (_h0 : 严小 0 3) =>
+              莫氏环边证 0 甲片
+                (分命左 (甲命 = 甲命) (甲命 = 乙命) (同反(甲命)))
+                (分命右 (乙命 = 甲命) (乙命 = 乙命) (同反(乙命)))
+                (λ (_g : 三命 → 然否) (hg : _g 甲命 = _g 乙命) => 同对(hg))
+            | 数继 (j _ih1) =>
+              析 j 归 (λ (m : 数) => 严小 (数继 m) 3 →
+                ∃ (k : 三片), 莫氏覆 k (莫氏环命 (数继 m)) ∧
+                  (莫氏覆 k (莫氏环命 (数继 (数继 m))) ∧
+                   (∀ (g : 三命 → 然否), 莫氏许 k g →
+                     g (莫氏环命 (数继 (数继 m))) = 莫氏环变 (数继 m) (g (莫氏环命 (数继 m)))))) {
+                | 数零 () => λ (_h1 : 严小 1 3) =>
+                  莫氏环边证 1 乙片
+                    (分命左 (乙命 = 乙命) (乙命 = 丙命) (同反(乙命)))
+                    (分命右 (丙命 = 乙命) (丙命 = 丙命) (同反(丙命)))
+                    (λ (_g : 三命 → 然否) (hg : _g 乙命 = _g 丙命) => 同对(hg))
+                | 数继 (k _ih2) =>
+                  析 k 归 (λ (r : 数) => 严小 (数继 (数继 r)) 3 →
+                    ∃ (p : 三片), 莫氏覆 p (莫氏环命 (数继 (数继 r))) ∧
+                      (莫氏覆 p (莫氏环命 (数继 (数继 (数继 r)))) ∧
+                       (∀ (g : 三命 → 然否), 莫氏许 p g →
+                         g (莫氏环命 (数继 (数继 (数继 r)))) =
+                           莫氏环变 (数继 (数继 r)) (g (莫氏环命 (数继 (数继 r))))))) {
+                    | 数零 () => λ (_h2 : 严小 2 3) =>
+                      莫氏环边证 2 丙片
+                        (分命左 (丙命 = 丙命) (丙命 = 甲命) (同反(丙命)))
+                        (分命右 (甲命 = 丙命) (甲命 = 甲命) (同反(甲命)))
+                        (λ (_g : 三命 → 然否) (hg : _g 甲命 = 然反 (_g 丙命)) => hg)
+                    | 数继 (r _ih3) => λ (hBad : 严小 (数继 (数继 (数继 r))) 3) =>
+                      空消命
+                        (∃ (p : 三片), 莫氏覆 p (莫氏环命 (数继 (数继 (数继 r)))) ∧
+                          (莫氏覆 p (莫氏环命 (数继 (数继 (数继 (数继 r))))) ∧
+                           (∀ (g : 三命 → 然否), 莫氏许 p g →
+                             g (莫氏环命 (数继 (数继 (数继 (数继 r))))) =
+                               莫氏环变 (数继 (数继 (数继 r))) (g (莫氏环命 (数继 (数继 (数继 r))))))))
+                        (继不逾零 r (去继保逾 (数继 r) 0 (去继保逾 (数继 (数继 r)) 1 (去继保逾 (数继 (数继 (数继 r))) 2 hBad))))
+                  }
+              }
+          })
+        然不自反;
+    合立 局部平凡 (两两交洽 ∧ (¬ ((@ 全局截面 0 0 0) 三片 三命 然否 莫氏许)))
+      hLocTriv (合立 两两交洽 (¬ ((@ 全局截面 0 0 0) 三片 三命 然否 莫氏许)) hPair hNoGlobal)。
+
+// ============================================================================
+// 第四章：手术干预与混杂分离（SurgicalIntervention）
+// 从被动观察之闭合商（第一层），到全局动作商（第二层），再到带写隔离之
+// 手术干预商（第三层）：雄鸡混杂模型（晨 → 鸡、晨 → 明）证明被动闭合
+// 绝不蕴涵手术干预下之纤维闭合。
+// ============================================================================
+
+定义 商关系|canon_s_quot_rel 设阶 u v
+  (S : Type u) (Q : Type v) (q : S → Q) (R : S → S → 理境) (k : Q) (y : Q) : 理境 :=
+  ∃ (s : S) (t : S), (q s = k) ∧ ((q t = y) ∧ R s t)。
+
+定义 被动闭|canon_s_PassiveClosed 设阶 u v
+  (S : Type u) (Q : Type v) (q : S → Q) (step : S → S) : 理境 :=
+  ∀ (k : Q) (y : Q) (z : Q),
+    (@ 商关系 u v) S Q q (λ (s : S) (t : S) => t = step s) k y →
+    (@ 商关系 u v) S Q q (λ (s : S) (t : S) => t = step s) k z →
+    y = z。
+
+// 【律 13 · 旗舰 #5】↔ Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional
+律曰 被动闭当且仅当纤函|canon_s_passive_closed_iff_fiber_functional 设阶 u v
+  (S : Type u) (Q : Type v) (q : S → Q) (step : S → S) :
+  ((@ 被动闭 u v) S Q q step) ↔
+  (∀ (s : S) (s' : S), q s = q s' → q (step s) = q (step s'))
+  证 :=
+    合立
+      (((@ 被动闭 u v) S Q q step) →
+       (∀ (s : S) (s' : S), q s = q s' → q (step s) = q (step s')))
+      ((∀ (s : S) (s' : S), q s = q s' → q (step s) = q (step s')) →
+       ((@ 被动闭 u v) S Q q step))
+      (λ (hPass : (@ 被动闭 u v) S Q q step) (s : S) (s' : S) (hq : q s = q s') =>
+        置 k : Q 为 q s;
+        置 mkQuot : ∀ (a : S) (ha : q a = k),
+            (@ 商关系 u v) S Q q (λ (u0 : S) (v0 : S) => v0 = step u0) k (q (step a)) 为
+          λ (a : S) (ha : q a = k) =>
+            (@ 有立 (升 u)) S
+              (λ (u0 : S) => ∃ (v0 : S), (q u0 = k) ∧ ((q v0 = q (step a)) ∧ (v0 = step u0))) a
+              ((@ 有立 (升 u)) S
+                (λ (v0 : S) => (q a = k) ∧ ((q v0 = q (step a)) ∧ (v0 = step a))) (step a)
+                (合立 (q a = k) ((q (step a) = q (step a)) ∧ (step a = step a))
+                  ha (合立 (q (step a) = q (step a)) (step a = step a)
+                    (同反(q (step a))) (同反(step a)))));
+        hPass k (q (step s)) (q (step s')) (mkQuot s (同反(k))) (mkQuot s' (同对(hq))))
+      (λ (hFib : ∀ (s : S) (s' : S), q s = q s' → q (step s) = q (step s'))
+         (k : Q) (y : Q) (z : Q)
+         (hy : (@ 商关系 u v) S Q q (λ (s : S) (t : S) => t = step s) k y)
+         (hz : (@ 商关系 u v) S Q q (λ (s : S) (t : S) => t = step s) k z) =>
+        拆 hy 得 (s, t, hs, ht, hStep);
+        拆 hz 得 (s', t', hs', ht', hStep');
+        同传(同对(ht),
+          同传(同映(q, hStep),
+            同传(hFib s s' (同传(hs, 同对(hs'))),
+              同传(同对(同映(q, hStep')), ht')))))。
+
+定义 全局动商|canon_s_GlobalActionQuotient 设阶 u v w
+  (S : Type u) (Q : Type v) (A : Type w) (next : S → A → S) (q : S → Q) : 理境 :=
+  ∃ (reduced : Q → A → Q), ∀ (s : S) (a : A), q (next s a) = reduced (q s) a。
+
+// 【律 14 · 旗舰 #6】↔ Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent
+律曰 全局动商当且仅当纤洽|canon_s_global_action_quotient_iff_fiber_consistent 设阶 u v w
+  (S : Type u) (Q : Type v) (A : Type w)
+  (next : S → A → S) (q : S → Q) (sectionMap : Q → S)
+  (hBack : ∀ (k : Q), q (sectionMap k) = k) :
+  ((@ 全局动商 u v w) S Q A next q) ↔
+  (∀ (s : S) (t : S), q s = q t → ∀ (a : A), q (next s a) = q (next t a))
+  证 :=
+    合立
+      (((@ 全局动商 u v w) S Q A next q) →
+       (∀ (s : S) (t : S), q s = q t → ∀ (a : A), q (next s a) = q (next t a)))
+      ((∀ (s : S) (t : S), q s = q t → ∀ (a : A), q (next s a) = q (next t a)) →
+       ((@ 全局动商 u v w) S Q A next q))
+      (λ (hGlob : (@ 全局动商 u v w) S Q A next q)
+         (s : S) (t : S) (hEq : q s = q t) (a : A) =>
+        拆 hGlob 得 (red, hComm);
+        同传(hComm s a,
+          同传(同映(λ (k : Q) => red k a, hEq), 同对(hComm t a))))
+      (λ (hCons : ∀ (s : S) (t : S), q s = q t → ∀ (a : A), q (next s a) = q (next t a)) =>
+        (@ 有立 (升 (大 v (大 w v)))) (Q → A → Q)
+          (λ (red : Q → A → Q) => ∀ (s : S) (a : A), q (next s a) = red (q s) a)
+          (λ (k : Q) (a : A) => q (next (sectionMap k) a))
+          (λ (s : S) (a : A) =>
+            hCons s (sectionMap (q s)) (同对(hBack (q s))) a))。
+
+// 雄鸡混杂模型（晨道 Z → 鸡道 X, 明道 Y）
+立型 鸡道|canon_s_RoosterChan 归 鸡道归|canon_s_RoosterChan.rec : Type 0
+  | 构 晨道|canon_s_RoosterChan.Z : 鸡道
+  | 构 鸡道口|canon_s_RoosterChan.X : 鸡道
+  | 构 明道|canon_s_RoosterChan.Y : 鸡道。
+
+定义 鸡态|canon_s_RoosterState : Type 0 := (@ 积 0 0) 然否 ((@ 积 0 0) 然否 然否)。
+
+定义 鸡读道|canon_s_rooster_channel (c : 鸡道) (s : 鸡态) : 然否 :=
+  析 c 归 (λ (_ : 鸡道) => 然否) {
+    | 晨道 () => (@ 积首 0 0) 然否 ((@ 积 0 0) 然否 然否) s
+    | 鸡道口 () => (@ 积首 0 0) 然否 然否 ((@ 积次 0 0) 然否 ((@ 积 0 0) 然否 然否) s)
+    | 明道 () => (@ 积次 0 0) 然否 然否 ((@ 积次 0 0) 然否 ((@ 积 0 0) 然否 然否) s)
+  }。
+
+// 被动演化：晨道不变，鸡与明皆随晨（z ↦ (z, z, z)）
+定义 鸡被动|canon_s_rooster_passive (s : 鸡态) : 鸡态 :=
+  置 z : 然否 为 鸡读道 晨道 s;
+  (@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) z ((@ 积立 0 0) 然否 然否 z z)。
+
+// 手术干预 do(X ← true)：晨与明仍随晨，唯鸡道被强制置真（z ↦ (z, true, z)）
+定义 鸡手术|canon_s_rooster_do_crow (s : 鸡态) : 鸡态 :=
+  置 z : 然否 为 鸡读道 晨道 s;
+  (@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) z ((@ 积立 0 0) 然否 然否 真然 z)。
+
+// 宏观观测窗口：鸡鸣与天明是否一致（x == y）
+定义 鸡窗|canon_s_rooster_window (s : 鸡态) : 然否 :=
+  然判同 (鸡读道 鸡道口 s) (鸡读道 明道 s)。
+
+// 【律 15 · 反例字 #2】↔ Dao.Core.Structure.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient
+// 雄鸡混杂模型：被动观察完全闭合，且 do(X ← true) 对非下游信道（Z、Y）严格写隔离；
+// 然而 do(X ← true) 劈裂宏观窗 `x == y` 之纤维，斥破手术纤维闭合与手术商！
+律曰 雄鸡混杂被动闭斥手术商|canon_s_passive_closed_not_entails_surgical_quotient :
+  ((@ 被动闭 0 0) 鸡态 然否 鸡窗 鸡被动) ∧
+  ((∀ (j : 鸡道) (s : 鸡态), ¬ ((@ 同 1) 鸡道 j 鸡道口) →
+      鸡读道 j (鸡手术 s) = 鸡读道 j (鸡被动 s)) ∧
+   ((∃ (s1 : 鸡态) (s2 : 鸡态),
+      (鸡窗 s1 = 鸡窗 s2) ∧
+      ((鸡窗 (鸡手术 s1) = 真然) ∧ (¬ (鸡窗 (鸡手术 s2) = 真然)))) ∧
+    (¬ (∀ (s1 : 鸡态) (s2 : 鸡态),
+      鸡窗 s1 = 鸡窗 s2 → 鸡窗 (鸡手术 s1) = 鸡窗 (鸡手术 s2)))))
+  证 :=
+    合立
+      ((@ 被动闭 0 0) 鸡态 然否 鸡窗 鸡被动)
+      ((∀ (j : 鸡道) (s : 鸡态), ¬ ((@ 同 1) 鸡道 j 鸡道口) →
+          鸡读道 j (鸡手术 s) = 鸡读道 j (鸡被动 s)) ∧
+       ((∃ (s1 : 鸡态) (s2 : 鸡态),
+          (鸡窗 s1 = 鸡窗 s2) ∧
+          ((鸡窗 (鸡手术 s1) = 真然) ∧ (¬ (鸡窗 (鸡手术 s2) = 真然)))) ∧
+        (¬ (∀ (s1 : 鸡态) (s2 : 鸡态),
+          鸡窗 s1 = 鸡窗 s2 → 鸡窗 (鸡手术 s1) = 鸡窗 (鸡手术 s2)))))
+      (合右
+        (((@ 被动闭 0 0) 鸡态 然否 鸡窗 鸡被动) →
+          (∀ (s : 鸡态) (s' : 鸡态), 鸡窗 s = 鸡窗 s' → 鸡窗 (鸡被动 s) = 鸡窗 (鸡被动 s')))
+        ((∀ (s : 鸡态) (s' : 鸡态), 鸡窗 s = 鸡窗 s' → 鸡窗 (鸡被动 s) = 鸡窗 (鸡被动 s')) →
+          ((@ 被动闭 0 0) 鸡态 然否 鸡窗 鸡被动))
+        ((@ 被动闭当且仅当纤函 0 0) 鸡态 然否 鸡窗 鸡被动)
+        (λ (s : 鸡态) (s' : 鸡态) (_hq : 鸡窗 s = 鸡窗 s') =>
+          析 (鸡读道 晨道 s) 归 (λ (z : 然否) =>
+            然判同 z z = 然判同 (鸡读道 晨道 s') (鸡读道 晨道 s')) {
+            | 真然 () =>
+              析 (鸡读道 晨道 s') 归 (λ (z' : 然否) => 真然 = 然判同 z' z') {
+                | 真然 () => 同反(真然)
+                | 假然 () => 同反(真然)
+              }
+            | 假然 () =>
+              析 (鸡读道 晨道 s') 归 (λ (z' : 然否) => 真然 = 然判同 z' z') {
+                | 真然 () => 同反(真然)
+                | 假然 () => 同反(真然)
+              }
+          }))
+      (合立
+        (∀ (j : 鸡道) (s : 鸡态), ¬ ((@ 同 1) 鸡道 j 鸡道口) →
+          鸡读道 j (鸡手术 s) = 鸡读道 j (鸡被动 s))
+        ((∃ (s1 : 鸡态) (s2 : 鸡态),
+          (鸡窗 s1 = 鸡窗 s2) ∧
+          ((鸡窗 (鸡手术 s1) = 真然) ∧ (¬ (鸡窗 (鸡手术 s2) = 真然)))) ∧
+         (¬ (∀ (s1 : 鸡态) (s2 : 鸡态),
+          鸡窗 s1 = 鸡窗 s2 → 鸡窗 (鸡手术 s1) = 鸡窗 (鸡手术 s2))))
+        (λ (j : 鸡道) (s : 鸡态) =>
+          析 j 归 (λ (c : 鸡道) => ¬ ((@ 同 1) 鸡道 c 鸡道口) →
+            鸡读道 c (鸡手术 s) = 鸡读道 c (鸡被动 s)) {
+            | 晨道 () => λ (_hne : ¬ ((@ 同 1) 鸡道 晨道 鸡道口)) => 同反(鸡读道 晨道 s)
+            | 鸡道口 () => λ (hne : ¬ ((@ 同 1) 鸡道 鸡道口 鸡道口)) =>
+              空消命 (真然 = 鸡读道 晨道 s) (hne ((@ 同反 1) 鸡道 鸡道口))
+            | 明道 () => λ (_hne : ¬ ((@ 同 1) 鸡道 明道 鸡道口)) => 同反(鸡读道 晨道 s)
+          })
+        (合立
+          (∃ (s1 : 鸡态) (s2 : 鸡态),
+            (鸡窗 s1 = 鸡窗 s2) ∧
+            ((鸡窗 (鸡手术 s1) = 真然) ∧ (¬ (鸡窗 (鸡手术 s2) = 真然))))
+          (¬ (∀ (s1 : 鸡态) (s2 : 鸡态),
+            鸡窗 s1 = 鸡窗 s2 → 鸡窗 (鸡手术 s1) = 鸡窗 (鸡手术 s2)))
+          ((@ 有立 1) 鸡态
+            (λ (s1 : 鸡态) => ∃ (s2 : 鸡态),
+              (鸡窗 s1 = 鸡窗 s2) ∧
+              ((鸡窗 (鸡手术 s1) = 真然) ∧ (¬ (鸡窗 (鸡手术 s2) = 真然))))
+            ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 真然 ((@ 积立 0 0) 然否 然否 真然 真然))
+            ((@ 有立 1) 鸡态
+              (λ (s2 : 鸡态) =>
+                (鸡窗 ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 真然 ((@ 积立 0 0) 然否 然否 真然 真然)) = 鸡窗 s2) ∧
+                ((鸡窗 (鸡手术 ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 真然 ((@ 积立 0 0) 然否 然否 真然 真然))) = 真然) ∧
+                 (¬ (鸡窗 (鸡手术 s2) = 真然))))
+              ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 假然 ((@ 积立 0 0) 然否 然否 假然 假然))
+              (合立 (真然 = 真然) ((真然 = 真然) ∧ (¬ (假然 = 真然)))
+                (同反(真然))
+                (合立 (真然 = 真然) (¬ (假然 = 真然))
+                  (同反(真然)) 假异真))))
+          (λ (hClos : ∀ (s1 : 鸡态) (s2 : 鸡态),
+            鸡窗 s1 = 鸡窗 s2 → 鸡窗 (鸡手术 s1) = 鸡窗 (鸡手术 s2)) =>
+            真异假
+              (hClos
+                ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 真然 ((@ 积立 0 0) 然否 然否 真然 真然))
+                ((@ 积立 0 0) 然否 ((@ 积 0 0) 然否 然否) 假然 ((@ 积立 0 0) 然否 然否 假然 假然))
+                (同反(真然))))))。
+
+// 外根定义与无外根当且仅当单射
+定义 外根|canon_s_extraneous_roots 设阶 u v w
+  (X : Type u) (V : Type v) (W : Type w)
+  (f : X → V) (g : X → V) (h : V → W) (x : X) : 理境 :=
+  (f x 异于 g x) ∧ (h (f x) = h (g x))。
+
+// 【律 16 · 旗舰 #7】↔ Dao.Core.Structure.SurgicalIntervention.noExtraneousRootsIffInjective
+律曰 无外根当且仅当单射|canon_s_no_extraneous_roots_iff_injective 设阶 w
+  (V : Type 0) (W : Type w)
+  (dec : ∀ (a : V) (b : V), (a = b) ∨ (a 异于 b))
+  (h : V → W) :
+  (∀ (X : Type 0) (f : X → V) (g : X → V) (x : X),
+    ¬ ((@ 外根 0 0 w) X V W f g h x)) ↔
+  (∀ (a : V) (b : V), h a = h b → a = b)
+  证 :=
+    合立
+      ((∀ (X : Type 0) (f : X → V) (g : X → V) (x : X),
+        ¬ ((@ 外根 0 0 w) X V W f g h x)) →
+       (∀ (a : V) (b : V), h a = h b → a = b))
+      ((∀ (a : V) (b : V), h a = h b → a = b) →
+       (∀ (X : Type 0) (f : X → V) (g : X → V) (x : X),
+        ¬ ((@ 外根 0 0 w) X V W f g h x)))
+      (λ (hNo : ∀ (X : Type 0) (f : X → V) (g : X → V) (x : X),
+          ¬ ((@ 外根 0 0 w) X V W f g h x))
+         (a : V) (b : V) (hEq : h a = h b) =>
+        析 (dec a b) 归 (λ (_ : (a = b) ∨ (a 异于 b)) => a = b) {
+          | 分命左 (hab) => hab
+          | 分命右 (hne) =>
+            空消命 (a = b)
+              (hNo 一元 (λ (_ : 一元) => a) (λ (_ : 一元) => b) 一元立
+                (合立 (a 异于 b) (h a = h b) hne hEq))
+        })
+      (λ (hInj : ∀ (a : V) (b : V), h a = h b → a = b)
+         (X : Type 0) (f : X → V) (g : X → V) (x : X)
+         (hExt : (@ 外根 0 0 w) X V W f g h x) =>
+        拆 hExt 得 (hne, hEq);
+        hne (hInj (f x) (g x) hEq))。
+
+// ============================================================================
+// 第五章：自指边界与有限无环基元（SelfReferenceBoundary）
+// 两道根本边界：
+//   (1) 任何对否定封闭的代码空间，不可能在内部计算自身的对角真谓词（劳维尔/康托）；
+//   (2) 任何非空有限概念依赖图（n+1 节点），若无任何未定义基元，则由抽屉原理必成环；
+//       反之，任何有限无环依赖图必留下至少一个未定义基元。
+// ============================================================================
+
+// 【律 17 · 旗舰 #8 + 反例字 #4】↔ Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate
+律曰 全自真谓不可能|canon_s_no_total_self_truth_predicate 设阶 u
+  (Code : Type u) (eval : Code → Code → 然否)
+  (hNeg : ∀ (c : Code), ∃ (nc : Code), ∀ (x : Code), eval nc x = 然反 (eval c x)) :
+  ¬ (∃ (t : Code), ∀ (x : Code), eval t x = eval x x)
+  证 :=
+    λ (hEx : ∃ (t : Code), ∀ (x : Code), eval t x = eval x x) =>
+      拆 hEx 得 (t, ht);
+      拆 (hNeg t) 得 (nt, hnt);
+      然不自反 (eval nt nt)
+        (同传(hnt nt, 同映(然反, ht nt)))。
+
+// 构造性有限抽屉原理：J : {0..M} → {0..M-1} 必有碰撞（零公设，无 List）
+律曰 有限抽屉|canon_s_nat_pigeonhole_bounded (M : 数) :
+  ∀ (J : 数 → 数),
+    (∀ (i : 数), 不逾 i M → 严小 (J i) M) →
+    ∃ (i : 数) (j : 数), (严小 i j) ∧ ((不逾 j M) ∧ (J i = J j))
+  证 :=
+    (@ 数归 0)
+      (λ (m : 数) => ∀ (J : 数 → 数),
+        (∀ (i : 数), 不逾 i m → 严小 (J i) m) →
+        ∃ (i : 数) (j : 数), (严小 i j) ∧ ((不逾 j m) ∧ (J i = J j)))
+      (λ (J : 数 → 数) (hB : ∀ (i : 数), 不逾 i 0 → 严小 (J i) 0) =>
+        空消命
+          (∃ (i : 数) (j : 数), (严小 i j) ∧ ((不逾 j 0) ∧ (J i = J j)))
+          (继不逾零 (J 0) (hB 0 (逾反 0))))
+      (λ (m : 数)
+         (ih : ∀ (J : 数 → 数),
+           (∀ (i : 数), 不逾 i m → 严小 (J i) m) →
+           ∃ (i : 数) (j : 数), (严小 i j) ∧ ((不逾 j m) ∧ (J i = J j)))
+         (J : 数 → 数)
+         (hB : ∀ (i : 数), 不逾 i (数继 m) → 严小 (J i) (数继 m)) =>
+        置 Goal : 理境 为
+          ∃ (i : 数) (j : 数), (严小 i j) ∧ ((不逾 j (数继 m)) ∧ (J i = J j));
+        析 (界判 (λ (i : 数) => J i = m) (λ (i : 数) => 数判分 (J i) m) m)
+          归 (λ (_ : (∃ (i : 数), (不逾 i m) ∧ (J i = m)) ∨ (∀ (i : 数), 不逾 i m → ¬ (J i = m))) => Goal) {
+          | 分命右 (hNone) =>
+            拆 (ih J (λ (i : 数) (hi : 不逾 i m) =>
+              小继异则小 (J i) m (hB i (逾传 i m (数继 m) hi (逾继 m))) (hNone i hi)))
+              得 (i, j, hlt, hle, hEq);
+            (@ 有立 1) 数 (λ (a : 数) => ∃ (b : 数), (严小 a b) ∧ ((不逾 b (数继 m)) ∧ (J a = J b))) i
+              ((@ 有立 1) 数 (λ (b : 数) => (严小 i b) ∧ ((不逾 b (数继 m)) ∧ (J i = J b))) j
+                (合立 (严小 i j) ((不逾 j (数继 m)) ∧ (J i = J j)) hlt
+                  (合立 (不逾 j (数继 m)) (J i = J j) (逾传 j m (数继 m) hle (逾继 m)) hEq)))
+          | 分命左 (hHit) =>
+            拆 hHit 得 (i0, hi0Le, hi0Eq);
+            置 HitOther : 数 → 理境 为 λ (j : 数) => (j 异于 i0) ∧ (J j = m);
+            置 decOther : ∀ (j : 数), (HitOther j) ∨ (¬ (HitOther j)) 为
+              λ (j : 数) =>
+                析 (数判分 j i0)
+                  归 (λ (_ : (j = i0) ∨ (j 异于 i0)) => (HitOther j) ∨ (¬ (HitOther j))) {
+                  | 分命左 (heq) =>
+                    分命右 (HitOther j) (¬ (HitOther j))
+                      (λ (hp : HitOther j) => (合左 (j 异于 i0) (J j = m) hp) heq)
+                  | 分命右 (hne) =>
+                    析 (数判分 (J j) m)
+                      归 (λ (_ : (J j = m) ∨ (¬ (J j = m))) => (HitOther j) ∨ (¬ (HitOther j))) {
+                      | 分命左 (hm) =>
+                        分命左 (HitOther j) (¬ (HitOther j)) (合立 (j 异于 i0) (J j = m) hne hm)
+                      | 分命右 (hnm) =>
+                        分命右 (HitOther j) (¬ (HitOther j))
+                          (λ (hp : HitOther j) => hnm (合右 (j 异于 i0) (J j = m) hp))
+                    }
+                };
+            析 (界判 HitOther decOther (数继 m))
+              归 (λ (_ : (∃ (j : 数), (不逾 j (数继 m)) ∧ HitOther j) ∨
+                        (∀ (j : 数), 不逾 j (数继 m) → ¬ (HitOther j))) => Goal) {
+              | 分命左 (hDup) =>
+                拆 hDup 得 (j0, hj0Le, hj0Ne, hj0Eq);
+                析 (数逾可比 i0 j0)
+                  归 (λ (_ : (不逾 i0 j0) ∨ (不逾 j0 i0)) => Goal) {
+                  | 分命左 (hLe) =>
+                    析 (数判分 i0 j0)
+                      归 (λ (_ : (i0 = j0) ∨ (i0 异于 j0)) => Goal) {
+                      | 分命左 (heq) => 空消命 Goal (hj0Ne (同对(heq)))
+                      | 分命右 (hne) =>
+                        (@ 有立 1) 数 (λ (a : 数) => ∃ (b : 数), (严小 a b) ∧ ((不逾 b (数继 m)) ∧ (J a = J b))) i0
+                          ((@ 有立 1) 数 (λ (b : 数) => (严小 i0 b) ∧ ((不逾 b (数继 m)) ∧ (J i0 = J b))) j0
+                            (合立 (严小 i0 j0) ((不逾 j0 (数继 m)) ∧ (J i0 = J j0))
+                              (小继异则小 i0 j0 (继保逾 i0 j0 hLe) hne)
+                              (合立 (不逾 j0 (数继 m)) (J i0 = J j0) hj0Le (同传(hi0Eq, 同对(hj0Eq))))))
+                    }
+                  | 分命右 (hGe) =>
+                    (@ 有立 1) 数 (λ (a : 数) => ∃ (b : 数), (严小 a b) ∧ ((不逾 b (数继 m)) ∧ (J a = J b))) j0
+                      ((@ 有立 1) 数 (λ (b : 数) => (严小 j0 b) ∧ ((不逾 b (数继 m)) ∧ (J j0 = J b))) i0
+                        (合立 (严小 j0 i0) ((不逾 i0 (数继 m)) ∧ (J j0 = J i0))
+                          (小继异则小 j0 i0 (继保逾 j0 i0 hGe) hj0Ne)
+                          (合立 (不逾 i0 (数继 m)) (J j0 = J i0) (逾传 i0 m (数继 m) hi0Le (逾继 m))
+                            (同传(hj0Eq, 同对(hi0Eq))))))
+                }
+              | 分命右 (hUniq) =>
+                置 J' : 数 → 数 为 λ (k : 数) =>
+                  析 (数判同 k i0) 归 (λ (_ : 然否) => 数) {
+                    | 真然 () => J (数继 m)
+                    | 假然 () => J k
+                  };
+                置 hEndNe : (数继 m) 异于 i0 为
+                  λ (hEndEq : (数继 m) = i0) =>
+                    继不自逾 m (同延(λ (z : 数) => 不逾 z m, 同对(hEndEq), hi0Le));
+                置 hEndLt : 严小 (J (数继 m)) m 为
+                  小继异则小 (J (数继 m)) m (hB (数继 m) (逾反 (数继 m)))
+                    (λ (hJm : J (数继 m) = m) =>
+                      hUniq (数继 m) (逾反 (数继 m))
+                        (合立 ((数继 m) 异于 i0) (J (数继 m) = m) hEndNe hJm));
+                置 hJ'Ne : ∀ (k : 数), 不逾 k m → 严小 (J' k) m 为
+                  λ (k : 数) (hk : 不逾 k m) =>
+                    析 (数判同 k i0) 归 (λ (b : 然否) =>
+                      数判同 k i0 = b →
+                      严小 (析 b 归 (λ (_ : 然否) => 数) { | 真然 () => J (数继 m) | 假然 () => J k }) m) {
+                      | 真然 () => λ (_hb : 数判同 k i0 = 真然) => hEndLt
+                      | 假然 () => λ (hb : 数判同 k i0 = 假然) =>
+                        置 hkNe : k 异于 i0 为
+                          λ (e : k = i0) => 真异假 (同传(同对(同则判真 k i0 e), hb));
+                        小继异则小 (J k) m (hB k (逾传 k m (数继 m) hk (逾继 m)))
+                          (λ (hJk : J k = m) =>
+                            hUniq k (逾传 k m (数继 m) hk (逾继 m))
+                              (合立 (k 异于 i0) (J k = m) hkNe hJk))
+                    } (同反(数判同 k i0));
+                拆 (ih J' hJ'Ne) 得 (a, b, hab, hbLe, hJab);
+                析 (数判同 a i0) 归 (λ (ba : 然否) =>
+                  数判同 a i0 = ba →
+                  (析 ba 归 (λ (_ : 然否) => 数) { | 真然 () => J (数继 m) | 假然 () => J a }) = J' b →
+                  Goal) {
+                  | 真然 () => λ (hba : 数判同 a i0 = 真然) (heq : J (数继 m) = J' b) =>
+                    置 haEq : a = i0 为 判真则同 a i0 hba;
+                    析 (数判同 b i0) 归 (λ (bb : 然否) =>
+                      数判同 b i0 = bb →
+                      J (数继 m) = (析 bb 归 (λ (_ : 然否) => 数) { | 真然 () => J (数继 m) | 假然 () => J b }) →
+                      Goal) {
+                      | 真然 () => λ (hbb : 数判同 b i0 = 真然) (_ : J (数继 m) = J (数继 m)) =>
+                        空消命 Goal (继不自逾 a
+                          (逾传 (数继 a) b a hab (等得逾 b a (同传(判真则同 b i0 hbb, 同对(haEq))))))
+                      | 假然 () => λ (_hbb : 数判同 b i0 = 假然) (hJb : J (数继 m) = J b) =>
+                        (@ 有立 1) 数 (λ (u : 数) => ∃ (v : 数), (严小 u v) ∧ ((不逾 v (数继 m)) ∧ (J u = J v))) b
+                          ((@ 有立 1) 数 (λ (v : 数) => (严小 b v) ∧ ((不逾 v (数继 m)) ∧ (J b = J v))) (数继 m)
+                            (合立 (严小 b (数继 m)) ((不逾 (数继 m) (数继 m)) ∧ (J b = J (数继 m)))
+                              (继保逾 b m hbLe)
+                              (合立 (不逾 (数继 m) (数继 m)) (J b = J (数继 m))
+                                (逾反 (数继 m)) (同对(hJb)))))
+                    } (同反(数判同 b i0)) heq
+                  | 假然 () => λ (_hba : 数判同 a i0 = 假然) (heq : J a = J' b) =>
+                    析 (数判同 b i0) 归 (λ (bb : 然否) =>
+                      数判同 b i0 = bb →
+                      J a = (析 bb 归 (λ (_ : 然否) => 数) { | 真然 () => J (数继 m) | 假然 () => J b }) →
+                      Goal) {
+                      | 真然 () => λ (_hbb : 数判同 b i0 = 真然) (hJa : J a = J (数继 m)) =>
+                        置 haLe : 不逾 a m 为 逾传 a b m (逾传 a (数继 a) b (逾继 a) hab) hbLe;
+                        (@ 有立 1) 数 (λ (u : 数) => ∃ (v : 数), (严小 u v) ∧ ((不逾 v (数继 m)) ∧ (J u = J v))) a
+                          ((@ 有立 1) 数 (λ (v : 数) => (严小 a v) ∧ ((不逾 v (数继 m)) ∧ (J a = J v))) (数继 m)
+                            (合立 (严小 a (数继 m)) ((不逾 (数继 m) (数继 m)) ∧ (J a = J (数继 m)))
+                              (继保逾 a m haLe)
+                              (合立 (不逾 (数继 m) (数继 m)) (J a = J (数继 m)) (逾反 (数继 m)) hJa)))
+                      | 假然 () => λ (_hbb : 数判同 b i0 = 假然) (hJba : J a = J b) =>
+                        (@ 有立 1) 数 (λ (u : 数) => ∃ (v : 数), (严小 u v) ∧ ((不逾 v (数继 m)) ∧ (J u = J v))) a
+                          ((@ 有立 1) 数 (λ (v : 数) => (严小 a v) ∧ ((不逾 v (数继 m)) ∧ (J a = J v))) b
+                            (合立 (严小 a b) ((不逾 b (数继 m)) ∧ (J a = J b)) hab
+                              (合立 (不逾 b (数继 m)) (J a = J b) (逾传 b m (数继 m) hbLe (逾继 m)) hJba)))
+                    } (同反(数判同 b i0)) heq
+                } (同反(数判同 a i0)) hJab
+            }
+        })
+      M。
+
+// 有限概念依赖图上的 (k+1) 步可达与成环
+定义 依赖步达|canon_s_fin_dep_reach (n : 数) (uses : 数 → 数 → 然否) (k : 数) : 数 → 数 → 理境 :=
+  析 k 归 (λ (_ : 数) => 数 → 数 → 理境) {
+    | 数零 () => λ (a : 数) (b : 数) => (严小 b n) ∧ (uses a b = 真然)
+    | 数继 (_j ih) => λ (a : 数) (b : 数) =>
+      ∃ (w : 数), (严小 w n) ∧ ((uses a w = 真然) ∧ ih w b)
+  }。
+
+定义 有限基元|canon_s_fin_is_primitive (n : 数) (uses : 数 → 数 → 然否) (p : 数) : 理境 :=
+  (严小 p n) ∧ (∀ (u : 数), 严小 u n → uses p u = 假然)。
+
+定义 有限无环|canon_s_fin_acyclic (n : 数) (uses : 数 → 数 → 然否) : 理境 :=
+  ¬ (∃ (t : 数) (k : 数), (严小 t n) ∧ ((@ 依赖步达) n uses k t t))。
+
+// 沿全依赖映射之游走
+定义 依走|canon_s_walk_from (next : 数 → 数) (k : 数) : 数 :=
+  析 k 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (_j ih) => next ih
+  }。
+
+// 【律 18】↔ Dao.Core.Structure.SelfReferenceBoundary.acyclicFinDefGraphHasPrimitive
+// 任何非空有限概念依赖图（n + 1 节点），若给定全依赖选择子 next（零基元），则必成环；
+// 逆否即：凡有限无环依赖图，在给出有限检验之时，必存至少一未定义基元。
+律曰 有限无环必存基元|canon_s_acyclic_fin_graph_has_primitive
+  (n : 数) (uses : 数 → 数 → 然否)
+  (hAcyc : 有限无环 (数继 n) uses) :
+  ¬ (∃ (next : 数 → 数),
+      (∀ (x : 数), 严小 x (数继 n) → (严小 (next x) (数继 n)) ∧ (uses x (next x) = 真然)))
+  证 :=
+    λ (hTot : ∃ (next : 数 → 数),
+        ∀ (x : 数), 严小 x (数继 n) → (严小 (next x) (数继 n)) ∧ (uses x (next x) = 真然)) =>
+      拆 hTot 得 (next, hNext);
+      置 hWalkBound : ∀ (m : 数), 严小 (依走 next m) (数继 n) 为
+        (@ 数归 0)
+          (λ (m : 数) => 严小 (依走 next m) (数继 n))
+          (继保逾 0 n (零不逾 n))
+          (λ (m : 数) (ih : 严小 (依走 next m) (数继 n)) =>
+            合左 (严小 (next (依走 next m)) (数继 n)) (uses (依走 next m) (next (依走 next m)) = 真然)
+              (hNext (依走 next m) ih));
+      置 hWalkReach : ∀ (d : 数) (i : 数),
+          依赖步达 (数继 n) uses d (依走 next i) (依走 next (数加 i (数继 d))) 为
+        (@ 数归 0)
+          (λ (d : 数) => ∀ (i : 数),
+            依赖步达 (数继 n) uses d (依走 next i) (依走 next (数加 i (数继 d))))
+          (λ (i : 数) =>
+            置 h1 : (数加 i 1) = (数继 i) 为
+              同传(加继右 i 0, 同映(数继, 加零右 i));
+            置 hStep : (严小 (next (依走 next i)) (数继 n)) ∧
+                (uses (依走 next i) (next (依走 next i)) = 真然) 为
+              hNext (依走 next i) (hWalkBound i);
+            同延(λ (z : 数) => (严小 (依走 next z) (数继 n)) ∧
+              (uses (依走 next i) (依走 next z) = 真然), 同对(h1), hStep))
+          (λ (d : 数)
+             (ih : ∀ (i : 数),
+               依赖步达 (数继 n) uses d (依走 next i) (依走 next (数加 i (数继 d))))
+             (i : 数) =>
+            置 hShift : 数加 (数继 i) (数继 d) = 数加 i (数继 (数继 d)) 为
+              同对(加继右 i (数继 d));
+            置 hPairStep : (严小 (next (依走 next i)) (数继 n)) ∧
+                (uses (依走 next i) (next (依走 next i)) = 真然) 为
+              hNext (依走 next i) (hWalkBound i);
+            (@ 有立 1) 数
+              (λ (w : 数) => (严小 w (数继 n)) ∧
+                ((uses (依走 next i) w = 真然) ∧
+                 依赖步达 (数继 n) uses d w (依走 next (数加 i (数继 (数继 d))))))
+              (依走 next (数继 i))
+              (合立
+                (严小 (依走 next (数继 i)) (数继 n))
+                ((uses (依走 next i) (依走 next (数继 i)) = 真然) ∧
+                 依赖步达 (数继 n) uses d (依走 next (数继 i)) (依走 next (数加 i (数继 (数继 d)))))
+                (hWalkBound (数继 i))
+                (合立
+                  (uses (依走 next i) (依走 next (数继 i)) = 真然)
+                  (依赖步达 (数继 n) uses d (依走 next (数继 i)) (依走 next (数加 i (数继 (数继 d)))))
+                  (合右 (严小 (依走 next (数继 i)) (数继 n)) (uses (依走 next i) (依走 next (数继 i)) = 真然) hPairStep)
+                  (同延(λ (z : 数) => 依赖步达 (数继 n) uses d (依走 next (数继 i)) (依走 next z),
+                    hShift, ih (数继 i))))));
+      拆 (有限抽屉 (数继 n) (依走 next) (λ (i : 数) (_hi : 不逾 i (数继 n)) => hWalkBound i))
+        得 (i, j, hlt, _hjLe, hEq);
+      拆 hlt 得 (d, hd);
+      置 hJeq : 数加 i (数继 d) = j 为
+        同传(加继右 i d, hd);
+      置 hLoop : 依赖步达 (数继 n) uses d (依走 next i) (依走 next i) 为
+        同延(λ (z : 数) => 依赖步达 (数继 n) uses d (依走 next i) z,
+          同对(hEq),
+          同延(λ (z : 数) => 依赖步达 (数继 n) uses d (依走 next i) (依走 next z),
+            hJeq, hWalkReach d i));
+      hAcyc
+        ((@ 有立 1) 数
+          (λ (t : 数) => ∃ (k : 数), (严小 t (数继 n)) ∧ 依赖步达 (数继 n) uses k t t)
+          (依走 next i)
+          ((@ 有立 1) 数
+            (λ (k : 数) => (严小 (依走 next i) (数继 n)) ∧ 依赖步达 (数继 n) uses k (依走 next i) (依走 next i))
+            d
+            (合立
+              (严小 (依走 next i) (数继 n))
+              (依赖步达 (数继 n) uses d (依走 next i) (依走 next i))
+              (hWalkBound i)
+              hLoop)))。
+
+// ============================================================================
+// 第六章：群等变分解与对称复合（GroupFactorization & SymmetryComposition）
+// 任意群等变态射 f : (G1, X1) → (G2, X2) 之群核必为正规子群，且状态核关系
+// 为 G1-同余；进一步，任何等变态射均经「归」商为核共像、「契」双射至象、
+// 「属」单射嵌入目标域（且核关系蕴涵普遍分解）。末节证二点对称复合律：
+// 相对偏置刻画对角移陪集 G² / Δ(G) ≅ G，故局观不变观测必盲于一切相对对称！
+// ============================================================================
+
+定义 群公理|canon_s_GroupAxioms 设阶 u
+  (G : Type u) (mul : G → G → G) (one : G) (inv : G → G) : 理境 :=
+  (∀ (a : G) (b : G) (c : G), mul (mul a b) c = mul a (mul b c)) ∧
+  ((∀ (a : G), mul one a = a) ∧
+   ((∀ (a : G), mul a one = a) ∧
+    ((∀ (a : G), mul (inv a) a = one) ∧
+     (∀ (a : G), mul a (inv a) = one))))。
+
+定义 群域系|canon_s_CarrierGroupAction 设阶 u v
+  (G : Type u) (X : Type v) (mul : G → G → G) (one : G) (inv : G → G) (act : G → X → X) : 理境 :=
+  ((@ 群公理 u) G mul one inv) ∧
+  ((∀ (x : X), act one x = x) ∧
+   (∀ (g : G) (h : G) (x : X), act (mul g h) x = act g (act h x)))。
+
+// 通用群消去辅助
+律曰 群左消|canon_s_group_mul_left_cancel 设阶 u
+  (G : Type u) (mul : G → G → G) (one : G) (inv : G → G)
+  (hG : (@ 群公理 u) G mul one inv)
+  (a : G) (b : G) (c : G) (h : mul a b = mul a c) :
+  b = c
+  证 :=
+    拆 hG 得 (hAssoc, hOneL, _hOneR, hInvL, _hInvR);
+    同传(
+      同对(hOneL b),
+      同传(
+        同对(同映(λ (k : G) => mul k b, hInvL a)),
+        同传(
+          hAssoc (inv a) a b,
+          同传(
+            同映(mul (inv a), h),
+            同传(
+              同对(hAssoc (inv a) a c),
+              同传(
+                同映(λ (k : G) => mul k c, hInvL a),
+                hOneL c))))))。
+
+律曰 群幂等归一|canon_s_group_idem_eq_one 设阶 u
+  (G : Type u) (mul : G → G → G) (one : G) (inv : G → G)
+  (hG : (@ 群公理 u) G mul one inv)
+  (a : G) (h : mul a a = a) :
+  a = one
+  证 :=
+    拆 hG 得 (_hAssoc, _hOneL, hOneR, _hInvL, _hInvR);
+    (@ 群左消 u) G mul one inv hG a a one (同传(h, 同对(hOneR a)))。
+
+律曰 群乘一则逆|canon_s_group_inv_eq_of_mul_one 设阶 u
+  (G : Type u) (mul : G → G → G) (one : G) (inv : G → G)
+  (hG : (@ 群公理 u) G mul one inv)
+  (a : G) (b : G) (h : mul a b = one) :
+  b = inv a
+  证 :=
+    拆 hG 得 (_hAssoc, _hOneL, _hOneR, _hInvL, hInvR);
+    (@ 群左消 u) G mul one inv hG a b (inv a) (同传(h, 同对(hInvR a)))。
+
+律曰 群逆积反序|canon_s_group_inv_mul_rev 设阶 u
+  (G : Type u) (mul : G → G → G) (one : G) (inv : G → G)
+  (hG : (@ 群公理 u) G mul one inv)
+  (a : G) (b : G) :
+  inv (mul a b) = mul (inv b) (inv a)
+  证 :=
+    拆 hG 得 (hAssoc, hOneL, _hOneR, _hInvL, hInvR);
+    同对((@ 群乘一则逆 u) G mul one inv hG (mul a b) (mul (inv b) (inv a))
+      (同传(
+        hAssoc a b (mul (inv b) (inv a)),
+        同传(
+          同映(mul a,
+            同传(
+              同对(hAssoc b (inv b) (inv a)),
+              同传(
+                同映(λ (k : G) => mul k (inv a), hInvR b),
+                hOneL (inv a)))),
+          hInvR a))))。
+
+// 【律 19】↔ Dao.Core.Structure.GroupFactorization.{onGroupKernelFactorization, equivMapImageFactorization}
+// 等变态射之群核正规性与「归 ∘ 契 ∘ 属」核关系同余分解律
+律曰 等变归契属分解|canon_s_equiv_map_factorization 设阶 u1 v1 u2 v2
+  (G1 : Type u1) (X1 : Type v1) (G2 : Type u2) (X2 : Type v2)
+  (mul1 : G1 → G1 → G1) (one1 : G1) (inv1 : G1 → G1) (act1 : G1 → X1 → X1)
+  (mul2 : G2 → G2 → G2) (one2 : G2) (inv2 : G2 → G2) (act2 : G2 → X2 → X2)
+  (hA : (@ 群域系 u1 v1) G1 X1 mul1 one1 inv1 act1)
+  (hB : (@ 群域系 u2 v2) G2 X2 mul2 one2 inv2 act2)
+  (onGroup : G1 → G2) (onState : X1 → X2)
+  (hMapMul : ∀ (a : G1) (b : G1), onGroup (mul1 a b) = mul2 (onGroup a) (onGroup b))
+  (hEquiv : ∀ (g : G1) (s : X1), onState (act1 g s) = act2 (onGroup g) (onState s)) :
+  (onGroup one1 = one2) ∧
+  ((∀ (a : G1) (b : G1),
+      onGroup a = one2 → onGroup b = one2 → onGroup (mul1 a b) = one2) ∧
+   ((∀ (a : G1), onGroup a = one2 → onGroup (inv1 a) = one2) ∧
+    ((∀ (a : G1) (b : G1),
+        onGroup a = one2 → onGroup (mul1 (mul1 b a) (inv1 b)) = one2) ∧
+     ((∀ (a : G1) (b : G1),
+         (onGroup a = onGroup b) ↔ (onGroup (mul1 (inv1 b) a) = one2)) ∧
+      (∀ (g : G1) (s : X1) (t : X1),
+         onState s = onState t → onState (act1 g s) = onState (act1 g t))))))
+  证 :=
+    拆 hA 得 (hG1, _hActA);
+    拆 hB 得 (hG2, _hActB);
+    拆 hG1 得 (_hAs1, hO1L, _hO1R, _hI1L, hI1R);
+    拆 hG2 得 (hAs2, hO2L, hO2R, hI2L, hI2R);
+    置 hOne : onGroup one1 = one2 为
+      (@ 群幂等归一 u2) G2 mul2 one2 inv2 hG2 (onGroup one1)
+        (同传(同对(hMapMul one1 one1), 同映(onGroup, hO1L one1)));
+    置 hInv : ∀ (a : G1), onGroup (inv1 a) = inv2 (onGroup a) 为
+      λ (a : G1) =>
+        (@ 群乘一则逆 u2) G2 mul2 one2 inv2 hG2 (onGroup a) (onGroup (inv1 a))
+          (同传(同对(hMapMul a (inv1 a)), 同传(同映(onGroup, hI1R a), hOne)));
+    置 hInvOne : inv2 one2 = one2 为
+      同对((@ 群乘一则逆 u2) G2 mul2 one2 inv2 hG2 one2 one2 (hO2L one2));
+    置 C1 : 理境 为 onGroup one1 = one2;
+    置 C2 : 理境 为 ∀ (a : G1) (b : G1),
+      onGroup a = one2 → onGroup b = one2 → onGroup (mul1 a b) = one2;
+    置 C3 : 理境 为 ∀ (a : G1), onGroup a = one2 → onGroup (inv1 a) = one2;
+    置 C4 : 理境 为 ∀ (a : G1) (b : G1),
+      onGroup a = one2 → onGroup (mul1 (mul1 b a) (inv1 b)) = one2;
+    置 C5 : 理境 为 ∀ (a : G1) (b : G1),
+      (onGroup a = onGroup b) ↔ (onGroup (mul1 (inv1 b) a) = one2);
+    置 C6 : 理境 为 ∀ (g : G1) (s : X1) (t : X1),
+      onState s = onState t → onState (act1 g s) = onState (act1 g t);
+    合立 C1 (C2 ∧ (C3 ∧ (C4 ∧ (C5 ∧ C6)))) hOne
+      (合立 C2 (C3 ∧ (C4 ∧ (C5 ∧ C6)))
+        (λ (a : G1) (b : G1) (ha : onGroup a = one2) (hb : onGroup b = one2) =>
+          同传(hMapMul a b,
+            同传((@ 同双映 (升 u2) (升 u2) (升 u2)) G2 G2 G2 mul2 (onGroup a) one2 (onGroup b) one2 ha hb,
+              hO2L one2)))
+        (合立 C3 (C4 ∧ (C5 ∧ C6))
+          (λ (a : G1) (ha : onGroup a = one2) =>
+            同传(hInv a, 同传(同映(inv2, ha), hInvOne)))
+          (合立 C4 (C5 ∧ C6)
+            (λ (a : G1) (b : G1) (ha : onGroup a = one2) =>
+              同传(hMapMul (mul1 b a) (inv1 b),
+                同传((@ 同双映 (升 u2) (升 u2) (升 u2)) G2 G2 G2 mul2
+                    (onGroup (mul1 b a)) (onGroup b)
+                    (onGroup (inv1 b)) (inv2 (onGroup b))
+                    (同传(hMapMul b a,
+                      同传(同映(mul2 (onGroup b), ha), hO2R (onGroup b))))
+                    (hInv b),
+                  hI2R (onGroup b))))
+            (合立 C5 C6
+              (λ (a : G1) (b : G1) =>
+                置 hKey : onGroup (mul1 (inv1 b) a) = mul2 (inv2 (onGroup b)) (onGroup a) 为
+                  同传(hMapMul (inv1 b) a,
+                    同映(λ (k : G2) => mul2 k (onGroup a), hInv b));
+                合立
+                  ((onGroup a = onGroup b) → (onGroup (mul1 (inv1 b) a) = one2))
+                  ((onGroup (mul1 (inv1 b) a) = one2) → (onGroup a = onGroup b))
+                  (λ (hEq : onGroup a = onGroup b) =>
+                    同传(hKey,
+                      同传(同映(mul2 (inv2 (onGroup b)), hEq), hI2L (onGroup b))))
+                  (λ (hKer : onGroup (mul1 (inv1 b) a) = one2) =>
+                    同传(同对(hO2L (onGroup a)),
+                      同传(同对(同映(λ (k : G2) => mul2 k (onGroup a), hI2R (onGroup b))),
+                        同传(hAs2 (onGroup b) (inv2 (onGroup b)) (onGroup a),
+                          同传(同映(mul2 (onGroup b), 同传(同对(hKey), hKer)),
+                            hO2R (onGroup b)))))))
+              (λ (g : G1) (s : X1) (t : X1) (hst : onState s = onState t) =>
+                同传(hEquiv g s,
+                  同传(同映(act2 (onGroup g), hst), 同对(hEquiv g t))))))))。
+
+// 二点对称复合：相对偏置刻画对角移陪集 G² / Δ(G) ≅ G，且局观盲于一切相对对称
+// 【律 20】↔ Dao.Core.Structure.SymmetryComposition.{relativeOffsetsEqIffDiagShift, pairLocalBlindToRelativeSymmetry}
+律曰 相对偏置同于对角移|canon_s_relative_offsets_eq_iff_diag_shift 设阶 u v w
+  (G : Type u) (X : Type v) (Obs : Type w)
+  (mul : G → G → G) (one : G) (inv : G → G) (act : G → X → X)
+  (hSys : (@ 群域系 u v) G X mul one inv act)
+  (obs : X → Obs)
+  (hLocInv : ∀ (g : G) (x : X), obs (act g x) = obs x)
+  (g1 : (@ 积 u u) G G) (g2 : (@ 积 u u) G G) (p : (@ 积 v v) X X) :
+  ((mul (inv ((@ 积首 u u) G G g1)) ((@ 积次 u u) G G g1) =
+    mul (inv ((@ 积首 u u) G G g2)) ((@ 积次 u u) G G g2)) ↔
+   (∃ (h : G),
+     ((@ 积首 u u) G G g2 = mul h ((@ 积首 u u) G G g1)) ∧
+     ((@ 积次 u u) G G g2 = mul h ((@ 积次 u u) G G g1)))) ∧
+  ((@ 积立 w w) Obs Obs
+      (obs (act ((@ 积首 u u) G G g1) ((@ 积首 v v) X X p)))
+      (obs (act ((@ 积次 u u) G G g1) ((@ 积次 v v) X X p))) =
+   (@ 积立 w w) Obs Obs
+      (obs (act ((@ 积首 u u) G G g2) ((@ 积首 v v) X X p)))
+      (obs (act ((@ 积次 u u) G G g2) ((@ 积次 v v) X X p))))
+  证 :=
+    拆 hSys 得 (hG, _hAct);
+    拆 hG 得 (hAssoc, hOneL, hOneR, hInvL, hInvR);
+    置 a1 : G 为 (@ 积首 u u) G G g1;
+    置 b1 : G 为 (@ 积次 u u) G G g1;
+    置 a2 : G 为 (@ 积首 u u) G G g2;
+    置 b2 : G 为 (@ 积次 u u) G G g2;
+    置 hCancelL : ∀ (x : G) (y : G), mul (inv x) (mul x y) = y 为
+      λ (x : G) (y : G) =>
+        同传(同对(hAssoc (inv x) x y),
+          同传(同映(λ (k : G) => mul k y, hInvL x), hOneL y));
+    置 hCancelR : ∀ (x : G) (y : G), mul x (mul (inv x) y) = y 为
+      λ (x : G) (y : G) =>
+        同传(同对(hAssoc x (inv x) y),
+          同传(同映(λ (k : G) => mul k y, hInvR x), hOneL y));
+    置 PCoset : 理境 为
+      (mul (inv a1) b1 = mul (inv a2) b2) ↔
+      (∃ (h : G), (a2 = mul h a1) ∧ (b2 = mul h b1));
+    置 PBlind : 理境 为
+      (@ 积立 w w) Obs Obs
+        (obs (act a1 ((@ 积首 v v) X X p)))
+        (obs (act b1 ((@ 积次 v v) X X p))) =
+      (@ 积立 w w) Obs Obs
+        (obs (act a2 ((@ 积首 v v) X X p)))
+        (obs (act b2 ((@ 积次 v v) X X p)));
+    置 hCoset : PCoset 为
+      合立
+        ((mul (inv a1) b1 = mul (inv a2) b2) →
+         (∃ (h : G), (a2 = mul h a1) ∧ (b2 = mul h b1)))
+        ((∃ (h : G), (a2 = mul h a1) ∧ (b2 = mul h b1)) →
+         (mul (inv a1) b1 = mul (inv a2) b2))
+        (λ (hRel : mul (inv a1) b1 = mul (inv a2) b2) =>
+          置 h : G 为 mul a2 (inv a1);
+          (@ 有立 (升 u)) G (λ (k : G) => (a2 = mul k a1) ∧ (b2 = mul k b1)) h
+            (合立 (a2 = mul h a1) (b2 = mul h b1)
+              (同传(同对(hOneR a2),
+                同传(同对(同映(mul a2, hInvL a1)),
+                  同对(hAssoc a2 (inv a1) a1))))
+              (同传(同对(hCancelR a2 b2),
+                同传(同映(mul a2, 同对(hRel)),
+                  同对(hAssoc a2 (inv a1) b1))))))
+        (λ (hEx : ∃ (h : G), (a2 = mul h a1) ∧ (b2 = mul h b1)) =>
+          拆 hEx 得 (h, ha, hb);
+          同对(
+            同传(
+              (@ 同双映 (升 u) (升 u) (升 u)) G G G mul (inv a2) (inv (mul h a1)) b2 (mul h b1)
+                (同映(inv, ha)) hb,
+              同传(
+                同映(λ (k : G) => mul k (mul h b1),
+                  (@ 群逆积反序 u) G mul one inv hG h a1),
+                同传(
+                  hAssoc (inv a1) (inv h) (mul h b1),
+                  同映(mul (inv a1), hCancelL h b1))))));
+    置 hBlind : PBlind 为
+      (@ 同双映 (升 w) (升 w) (升 (大 w w))) Obs Obs ((@ 积 w w) Obs Obs)
+        ((@ 积立 w w) Obs Obs)
+        (obs (act a1 ((@ 积首 v v) X X p)))
+        (obs (act a2 ((@ 积首 v v) X X p)))
+        (obs (act b1 ((@ 积次 v v) X X p)))
+        (obs (act b2 ((@ 积次 v v) X X p)))
+        (同传(hLocInv a1 ((@ 积首 v v) X X p), 同对(hLocInv a2 ((@ 积首 v v) X X p))))
+        (同传(hLocInv b1 ((@ 积次 v v) X X p), 同对(hLocInv b2 ((@ 积次 v v) X X p))));
+    合立 PCoset PBlind hCoset hBlind。
