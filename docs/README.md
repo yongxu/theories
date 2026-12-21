@@ -60,6 +60,7 @@
 | [**我在学习，那个「我」又怎样改变？**](design/SELF-IN-LEARNING.zh.md) | 中文 | 连今天的全部答复都相同，遇到同样的纠正，明天仍可能走向不同。追问我对自己的理解怎样参与下一次学习。 |
 | [**连我也在变，凭什么说我变得更好了？**](design/WHEN-I-CHANGE.zh.md) | 中文 | 从相反的习惯重学，找出还缺根据的判断。再问两代人都认可的改进会漏掉谁的损失。 |
 | [**在什么情形下，我凭什么说自己学得更好了？**](design/LEARNING-IN-CONTEXT.zh.md) | 中文 | 多种解释始终分不清，能否找到都行得通的行动？用两套渔季训练记录分开「进步多少」和「今天交给谁」。 |
+| [**雷落下以前，只剩一种，还能有后来吗？**](design/UNFORESEEN.zh.md) | 中文 | 同样的四种版本，面对不同的损失，哪一批能接续？[分叉的代价](design/UNFORESEEN.zh.md#price)与[撤件重建](design/UNFORESEEN.zh.md#routes) |
 | [**这一回查清了，下一回还靠什么求真？**](design/RENEWING-INQUIRY.zh.md) | 中文 | 从校准和共同失实，到[下一人最少得接到什么](design/RENEWING-INQUIRY.zh.md#renew)，再回到 Q10 的勘误 |
 | [**在什么意义上，越过认知边界就无法求真？**](design/INQUIRY-BOUNDARY.zh.md) | 中文 | 两句话都留下了，暂缓时最新的是哪一句？从一次性原件追到[有限记录完全相同，可学性却相反](design/INQUIRY-BOUNDARY.zh.md#model) |
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |

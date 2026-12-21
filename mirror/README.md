@@ -198,6 +198,31 @@ python3 -B -m mirror renewal --input-json "$record" --json
 - 复核策略从 `nodes[0]` 开始。按 `ask` 发问，沿 `probes[问法][收到的答复]` 找下一编号。按 `answer` 提交后，沿 `handoff[收到的消息]` 换题。轮数保证相同的问答步上 `level` 严格下降。若后继可保更多轮，会按更高保证重算，不能把有限节点的 `level` 当成整条路径的问数上限。保零轮时没有保证做法。
 - `possible` 供核对同一公开记录背后仍有哪些「状态、真假」组合，实际行动者看不到哪一项为真。此处假设表已包含所有影响未来的条件，所有列出的后果均按最坏情况处理。详见[数学判据、反例和原件](../docs/design/RENEWING-INQUIRY.zh.md)及[逐节点检验](tests/test_renewal.py)。
 
+<a id="lineage"></a>
+## 来不及预警，哪些起点能接续？
+
+在仓库根运行。试把下例的 `"d":["d","a"]` 改为 `"d":["d"]`，从能持续转为全选也会断。下例中 `birth` 每行都是一拍中实际产生的**全部**子代，留下自身也要写明。种群不计同型份数。
+
+```sh
+record=$(mktemp)
+cat > "$record" <<'JSON'
+{
+  "schema":"dao-lineage-v1", "question":"每轮可能失去任意一种，下一轮还有谁？",
+  "cost":{"a":1,"b":1,"c":1,"d":1},
+  "birth":{"a":["a","b"],"b":["b","c"],"c":["c","d"],"d":["d","a"]},
+  "shocks":{"甲":["a"],"乙":["b"],"丙":["c"],"丁":["d"]},
+  "initial":["a","b","c","d"], "prepare":0, "gap":1
+}
+JSON
+python3 -B -m mirror lineage --input-json "$record"
+python3 -B -m mirror lineage --input-json "$record" --json
+python3 -B -m mirror.local_return
+```
+
+- 最多 16 型、32 个冲击标签。`initial` 先经过 `prepare` 拍。每轮按 `shocks` 在所有地点同时去掉列明的各型，再走 `gap` 拍，下一轮任一标签均可出现。拍数取 0 至 100 的整数。`gap` 也可为与冲击同键的对象，给每个标签不同的拍数，同一损失可以列成不同标签。例如 `{"甲":2,"乙":3,"丙":2,"丁":3}`。允许消失的一型在本轮被别型重生。若要模拟永久损失，从起点、菜单和各行中一同撤去。
+- `failure` 给当前起点最短的致空经过。`[]` 指准备结束时已空。`kind=exact` 时 `null` 表示没有这种经过。`cost` 是另选起点的最低初始总成本，各型单价为正整数，不计维持代价。`founders` 给出一组最优起点，两项均为 `null` 表示全选也不够。
+- `requirements` 每行给出一条冲击串及能在该串后留有后代的起点。所选各型须与每行相交。逆推超过 4096 个集合，返回 `unknown`，未发现致空经过不构成保证。[原理与限度](../docs/design/UNFORESEEN.zh.md#founders) · [正向对照](tests/test_lineage.py)。`mirror.local_return` 另算[邻位须共同作用的例子](../docs/design/UNFORESEEN.zh.md#site)，不借用单个祖先判据。
+
 ## 一份证据值不值得留到下一次？
 
 [两次决定的有限计算](information.py)用整数和分数给出最优期望收益。先写下现场、早到的消息、晚到的消息的联合分布。只做一次决定用 `static_value`，须提前承诺且承诺不改变报告用 `online_value`。如果保存、取样等动作改变后来还能看到什么，就给 `controlled_value` 每个动作下的联合分布。它们须有相同的现场与早期消息分布。事后按实际动作分组，未必能得到这些干预分布。
