@@ -52,7 +52,7 @@
 | :--- | :---: | :--- |
 | [**愿何以生，又何以自更？**](design/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](design/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](design/CONCERN-AND-REVISION.zh.md#review)，到[真正要用时重新查证](design/CONCERN-AND-REVISION.zh.md#at-use) |
 | [**理性怎样在彼此之间生出来？**](design/REASON-AND-SIGNALS.zh.md) | 中文 | 从两次路过如何改变以后谁还肯走，到[市民回复](../empirical/human/kampala-reports/README.zh.md)、[取件重放](../empirical/agents/signal-reception/README.zh.md)与[反馈干预](../formal/Dao/Alignment/Theory/SignalResponse.lean)。为何有来有回仍会一起走偏？ |
-| [**我们办到了，后来的人还等得到吗？**](design/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](design/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。含 Lean 证明与未解的来历 |
+| [**我们办到了，后来的人还等得到吗？**](design/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](design/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。[看见第二个人，究竟改了什么？](design/FIVE-QUESTIONS.zh.md#scope)含 Lean 证明和两位 AI 的试读 |
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |
 | [**谁是「我们」，共同的未来有多长？**](design/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
 | [**当我们说「受到了损害」，这个「我们」是谁？**](design/SITUATED-SELF.zh.md) | 中文 | 两港都守约，同一个人却能一直等。无我、无常、相依怎样改变一次判断？ |
