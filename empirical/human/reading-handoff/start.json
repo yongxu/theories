@@ -1,0 +1,99 @@
+{
+  "schema": "dao-reading-v1",
+  "before": {
+    "question": "这支笔能完整放进这个空笔袋并拉好拉链吗？",
+    "observer": "收桌的人",
+    "scope": "一次只放一支笔，保持笔原样，不硬塞。试放1至3是虚构记录。",
+    "columns": [
+      {
+        "id": "cap",
+        "label": "有笔帽"
+      },
+      {
+        "id": "short",
+        "label": "笔长小于笔袋外长"
+      }
+    ],
+    "visible": [
+      "cap",
+      "short"
+    ],
+    "rows": [
+      {
+        "id": "r1",
+        "label": "试放1",
+        "values": {
+          "cap": true,
+          "short": true
+        },
+        "answer": true
+      },
+      {
+        "id": "r2",
+        "label": "试放2",
+        "values": {
+          "cap": false,
+          "short": true
+        },
+        "answer": true
+      },
+      {
+        "id": "r3",
+        "label": "试放3",
+        "values": {
+          "cap": true,
+          "short": false
+        },
+        "answer": false
+      }
+    ]
+  },
+  "current": {
+    "question": "这支笔能完整放进这个空笔袋并拉好拉链吗？",
+    "observer": "收桌的人",
+    "scope": "一次只放一支笔，保持笔原样，不硬塞。试放1至3是虚构记录。",
+    "columns": [
+      {
+        "id": "cap",
+        "label": "有笔帽"
+      },
+      {
+        "id": "short",
+        "label": "笔长小于笔袋外长"
+      }
+    ],
+    "visible": [
+      "cap",
+      "short"
+    ],
+    "rows": [
+      {
+        "id": "r1",
+        "label": "试放1",
+        "values": {
+          "cap": true,
+          "short": true
+        },
+        "answer": true
+      },
+      {
+        "id": "r2",
+        "label": "试放2",
+        "values": {
+          "cap": false,
+          "short": true
+        },
+        "answer": true
+      },
+      {
+        "id": "r3",
+        "label": "试放3",
+        "values": {
+          "cap": true,
+          "short": false
+        },
+        "answer": false
+      }
+    ]
+  }
+}
