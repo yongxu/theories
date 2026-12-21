@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Structure.OrderAndCycles
 
 set_option genInjectivity false
@@ -331,6 +332,36 @@ theorem skippedException [DecidableEq X] (hf : Rising p f) (menu : List X)
   have h := fromLog hb menu hx (fun _ => false)
   rw [eq] at h
   exact h.symm.trans (fromLog hf menu hx _)
+
+omit [DecidableRel p.le] in
+/-- A teaching set for the whole rule need not certify its premise.
+No extra source of information is allowed. The audit must certify the
+unchanged rule and exclude every non-rising alternative. -/
+theorem auditIff [DecidableEq X] (hf : Rising p f) (taught : ∀ x, Settled p f qs x)
+    (seen : List X) :
+    (∀ g, Fits f qs g → Fits f seen g → Rising p g) ↔
+      ∀ x, x ∈ qs ∨ x ∈ seen := by
+  constructor
+  · intro certify x
+    letI := Dao.Core.Kernel.FiniteResponse.decideMember x qs
+    letI := Dao.Core.Kernel.FiniteResponse.decideMember x seen
+    by_cases a : x ∈ qs
+    · exact .inl a
+    right
+    by_cases b : x ∈ seen
+    · exact b
+    let g := fun y => if y = x then !(f x) else f y
+    have fitsAway (ys : List X) (miss : x ∉ ys) : Fits f ys g := by
+      intro y hy
+      exact if_neg (fun eq : y = x => miss (eq ▸ hy))
+    have h := fitsAway qs a
+    have eq := taught x g (certify g h (fitsAway seen b)) h
+    unfold g at eq
+    rw [if_pos rfl] at eq
+    cases he : f x <;> rw [he] at eq <;> contradiction
+  · intro all g ha hb x y le yes
+    have eq (z : X) : g z = f z := (all z).elim (ha z) (hb z)
+    exact (eq y).trans (hf le ((eq x).symm.trans yes))
 
 /-- An answer changes precisely where the trials settle it against
 the initial disposition. -/
