@@ -13,7 +13,8 @@ such obstruction (`repairIff`). Only constructing a rule needs decidability.
 Use `solve` for the entire table, or `onDemandIff` to decide where a
 second signal is necessary. A report may include the original reading.
 It is assumed available before the decision. Time, permission, cost and the
-coverage of the model are separate obligations.
+coverage of the model are separate obligations. Import
+`Dao.Core.Kernel.ResponseDiagnosis` for a diagnosis of the whole table.
 -/
 
 set_option genInjectivity false
@@ -26,12 +27,14 @@ open Dao.Core.Kernel.Observation.Response (Common Shared)
 universe u v w
 variable {S : Type u} {A : Type v} {E : Type w}
 
-private def seek (p : S → Prop) [∀ s, Decidable (p s)] :
+/-- Compute a witness, or certify that no listed row passes the test.
+This search works even when the entries cannot be compared for equality. -/
+def findOrRefute (p : S → Prop) [∀ s, Decidable (p s)] :
     (xs : List S) → {s // s ∈ xs ∧ p s} ⊕ PLift (∀ s, s ∈ xs → ¬p s)
   | [] => .inr ⟨fun _ m => nomatch m⟩
   | s :: ss =>
     if h : p s then .inl ⟨s, .head _, h⟩ else
-      match seek p ss with
+      match findOrRefute p ss with
       | .inl hit => .inl ⟨hit.val, .tail _ hit.property.1, hit.property.2⟩
       | .inr ⟨no⟩ => .inr ⟨by
           intro t m
@@ -109,7 +112,7 @@ private def onOccupied (z : E) (present : Occupied states see z) :
   | [] => .blocked ⟨[], (fun _ m => nomatch m), Nat.le_refl _, (fun _ m => nomatch m),
       (let ⟨s, m, _⟩ := present; ⟨s, m⟩)⟩ present (fun _ m => nomatch m)
   | a :: acts =>
-    match seek (fun s => see s = z ∧ ¬ok s a) states with
+    match findOrRefute (fun s => see s = z ∧ ¬ok s a) states with
     | .inr ⟨no⟩ => .pick a present (.head _) (by
         intro s m e
         if h : ok s a then exact h else exact (no s m ⟨e, h⟩).elim)
@@ -143,7 +146,7 @@ private def onOccupied (z : E) (present : Occupied states see z) :
 /-- Query one report without supplying a fallback. No comparison on states or
 actions is needed. The order of valid choices and witnesses is unspecified. -/
 def ask (z : E) : Reply states menu ok see z :=
-  match seek (fun s => see s = z) states with
+  match findOrRefute (fun s => see s = z) states with
   | .inl hit => onOccupied states ok see z ⟨hit.val, hit.property⟩ menu
   | .inr ⟨no⟩ => .unseen (fun ⟨s, m, e⟩ => no s m e)
 
@@ -387,11 +390,11 @@ theorem sharp [DecidableEq A] (acts : List A) (distinct : acts.Nodup) :
   · intro sub shorter
     -- Search for a matching row directly to avoid importing propext through List membership.
     letI : ∀ a, Decidable (a ∈ sub) := fun a =>
-      match seek (fun s => s = a) sub with
+      match findOrRefute (fun s => s = a) sub with
       | .inl ⟨_, m, eq⟩ => .isTrue (eq ▸ m)
       | .inr ⟨no⟩ => .isFalse (fun m => no a m rfl)
     apply (diagonal acts sub).mpr
-    cases seek (fun a => a ∉ sub) acts with
+    cases findOrRefute (fun a => a ∉ sub) acts with
     | inl hit => exact ⟨hit.val, hit.property⟩
     | inr miss =>
       have cover : ∀ a, a ∈ acts → a ∈ sub := by

@@ -57,17 +57,11 @@ private theorem extremes {q : S → A → Bool} (h : Completes p q) (s : S) (a :
   | some b => rw [h s a b e]; exact ⟨id, id⟩
 
 -- Select an actual row. A proof of existence alone disappears at runtime.
-private def locate (test : S → Prop) [∀ s, Decidable (test s)] :
-    (xs : List S) → (∃ s ∈ xs, test s) → {s // s ∈ xs ∧ test s}
-  | [], h => (show False by obtain ⟨_, m, _⟩ := h; cases m).elim
-  | s :: rest, h =>
-    if ok : test s then ⟨s, .head _, ok⟩ else
-      let hit := locate test rest (by
-        obtain ⟨t, m, h⟩ := h
-        cases m with
-        | head => exact (ok h).elim
-        | tail _ mt => exact ⟨t, mt, h⟩)
-      ⟨hit.val, .tail _ hit.property.1, hit.property.2⟩
+private def locate (test : S → Prop) [∀ s, Decidable (test s)] (xs : List S)
+    (h : ∃ s ∈ xs, test s) : {s // s ∈ xs ∧ test s} :=
+  match findOrRefute test xs with
+  | .inl hit => hit
+  | .inr no => (show False by obtain ⟨s, m, yes⟩ := h; exact no.down s m yes).elim
 
 /-- Each policy answers on exactly the represented readings. A proposed
 action in the last branch is conditional and cannot yet be used. -/

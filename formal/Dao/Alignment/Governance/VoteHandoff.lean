@@ -1,5 +1,5 @@
 import Dao.Alignment.Governance.GovExec
-import Dao.Core.Kernel.Observation
+import Dao.Core.Kernel.Continuation
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -236,6 +236,126 @@ theorem bitAloneFails :
       (fun h => voted (replay session h) b.seat) (fun h x => x = afterB h) := by
   apply Response.conflict (s := [a]) (t := []) (Nat.le_refl _) (Nat.zero_le _) rfl
   exact fun _ ha hb => Bool.noConfusion (show true = false from ha.symm.trans hb)
+
+/-! ### Handing over the roll before the next sender is known -/
+
+open Dao.Core.Kernel.Continuation
+
+/-- Two bits, computed from the old roll alone. -/
+def votes (r : Roll session) := (voted r a.seat, voted r b.seat)
+
+/-- The question at the end of the incoming mail. -/
+def succeeds (sig : Bool) (r : Roll session) : Prop := (reauthorize r sig).isSome = true
+
+private theorem seatCases (i : Nat) (ok : containsNat i session.roster = true) :
+    i = 1 ∨ i = 2 := by
+  match i with
+  | 0 | _ + 3 => cases ok
+  | 1 => exact .inl rfl
+  | 2 => exact .inr rfl
+
+-- Classify rolls, not histories. Different orders and arbitrarily many
+-- repeated, ineligible or stale ballots may lead to the same roll.
+private theorem readVotes (r : Roll session) (sig : Bool) :
+    (reauthorize r sig).isSome = ((votes r).1 && (votes r).2 && sig) := by
+  rcases r with ⟨_ | ⟨i, _ | ⟨j, _ | ⟨k, ks⟩⟩⟩, unique, eligible⟩
+  · cases sig <;> rfl
+  · rcases seatCases i (eligible i (.head _)) with rfl | rfl <;> cases sig <;> rfl
+  · have ne : i ≠ j := by cases unique with | cons diff _ => exact diff _ (.head _)
+    rcases seatCases i (eligible i (.head _)) with rfl | rfl <;>
+      rcases seatCases j (eligible j (.tail _ (.head _))) with rfl | rfl
+    · exact (ne rfl).elim
+    · cases sig <;> rfl
+    · cases sig <;> rfl
+    · exact (ne rfl).elim
+  · cases unique with
+    | cons hi tail =>
+      cases tail with
+      | cons hj _ =>
+        have ij : i ≠ j := hi j (.head _)
+        have ik : i ≠ k := hi k (.tail _ (.head _))
+        have jk : j ≠ k := hj k (.head _)
+        rcases seatCases i (eligible i (.head _)) with rfl | rfl <;>
+          rcases seatCases j (eligible j (.tail _ (.head _))) with rfl | rfl <;>
+          rcases seatCases k (eligible k (.tail _ (.tail _ (.head _)))) with rfl | rfl <;>
+          first | exact (ij rfl).elim | exact (ik rfl).elim | exact (jk rfl).elim
+
+/-- An executable counter using just the handoff bits and subsequent mail.
+The fixed session supplies eligibility, quorum and all other runtime fields. -/
+def continueVotes (bits : Bool × Bool) (mail : List Ballot) (sig : Bool) : Bool :=
+  let v := mail.foldl update bits
+  v.1 && v.2 && sig
+where
+  update (v : Bool × Bool) (c : Ballot) :=
+    (if Admits session c ∧ c.seat = a.seat then true else v.1,
+     if Admits session c ∧ c.seat = b.seat then true else v.2)
+
+/-- Replaying on the bits predicts the success of both steps together.
+It does not authorize either step. -/
+theorem continueVotesCorrect (r : Roll session) (mail : List Ballot) (sig : Bool) :
+    continueVotes (votes r) mail sig = (reauthorize (mail.foldl receive r) sig).isSome := by
+  induction mail generalizing r with
+  | nil => exact (readVotes r sig).symm
+  | cons c mail ih =>
+    have update : votes (receive r c) = continueVotes.update (votes r) c := by
+      unfold votes
+      rw [votedReceive, votedReceive]
+      rfl
+    change continueVotes (continueVotes.update (votes r) c) mail sig = _
+    rw [← update]
+    exact ih (receive r c)
+
+/-- Two one-letter continuations distinguish every necessary bit.
+Conversely agreeing on these bits suffices for *every* finite continuation,
+including the empty one and either future signature decision. -/
+theorem sameIffVotes (r t : Roll session) :
+    Same receive succeeds r t ↔ votes r = votes t := by
+  constructor
+  · intro same
+    have test (c : Ballot) :
+        continueVotes (votes r) [c] true = continueVotes (votes t) [c] true := by
+      have result : ∀ x y : Bool, (x = true ↔ y = true) → x = y := by
+        intro x y h
+        cases x <;> cases y
+        · rfl
+        · exact h.mpr rfl
+        · exact (h.mp rfl).symm
+        · rfl
+      rw [continueVotesCorrect, continueVotesCorrect]
+      exact result _ _ (same ([c], true))
+    have read (p : Bool × Bool) :
+        (continueVotes p [b] true, continueVotes p [a] true) = p := by
+      rcases p with ⟨_ | _, _ | _⟩ <;> rfl
+    exact (read (votes r)).symm.trans ((Prod.ext (test b) (test a)).trans (read (votes t)))
+  · rintro eq ⟨mail, sig⟩
+    change (reauthorize (mail.foldl receive r) sig).isSome = true ↔
+      (reauthorize (mail.foldl receive t) sig).isSome = true
+    rw [← continueVotesCorrect, ← continueVotesCorrect, eq]
+
+/-- Characterize *all* summaries a counter can send before seeing the mail.
+An exact summary must keep the four reachable patterns distinct. -/
+theorem handoffIff {M : Type _} (send : Roll session → M) :
+    ExactSummary (after receive succeeds) send ↔
+      ∀ r t, send r = send t → votes r = votes t :=
+  (exactSummaryIffSame receive succeeds send).trans
+    ⟨fun h r t eq => (sameIffVotes r t).mp (h r t eq),
+     fun h r t eq => (sameIffVotes r t).mpr (h r t eq)⟩
+
+/-- All four distinguishable rolls can actually be reached by mail.
+Any exact message alphabet therefore contains an image of two independent bits. -/
+theorem fourMessages {M : Type _} {send : Roll session → M}
+    (exactRead : ExactSummary (after receive succeeds) send) :
+    ∃ history : Bool × Bool → List Ballot, (∀ x, votes (replay session (history x)) = x) ∧
+      ∀ x y, send (replay session (history x)) = send (replay session (history y)) → x = y := by
+  let history : Bool × Bool → List Ballot
+    | (false, false) => []
+    | (true, false) => [a]
+    | (false, true) => [b]
+    | (true, true) => [a, b]
+  have record (p) : votes (replay session (history p)) = p := by
+    rcases p with ⟨_ | _, _ | _⟩ <;> rfl
+  exact ⟨history, record,
+    fun x y e => (record x).symm.trans (((handoffIff send).mp exactRead _ _ e).trans (record y))⟩
 
 end TwoSeats
 end Dao.Alignment.Governance.VoteHandoff

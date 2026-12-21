@@ -1,4 +1,5 @@
-import Dao.Core.Kernel.FiniteResponse
+import Dao.Core.Kernel.ResponseDiagnosis
+import Dao.Alignment.Governance.VoteHandoff
 import Dao.Core.Communication.RepairEvidence
 import Dao.Alignment.Theory.TimelyObservation
 
@@ -13,6 +14,96 @@ namespace Dao.Test.ResponseClient
 
 open Dao.Core.Kernel.FiniteResponse
 open Dao.Core.Kernel.Observation.Response (Common)
+
+section Contracts
+
+universe u v w x y
+variable {S : Type u} {A : Type v} {E : Type w} {M : Type x}
+variable (xs : List S) (menu : List A) (ok : S → A → Prop) (read : S → E)
+variable [∀ s a, Decidable (ok s a)]
+
+-- The consumer states the scope independently of CorrectAt, Common and SplitsAll.
+-- A new default, a state-dependent answer or a weaker quantifier breaks this use.
+theorem responseContract [DecidableEq E] :
+    (∃ f : E → Option A, ∀ z, match f z with
+      | none => ¬ ∃ s ∈ xs, read s = z
+      | some a => (∃ s ∈ xs, read s = z) ∧ a ∈ menu ∧ ∀ s ∈ xs, read s = z → ok s a) ↔
+    ∀ b : Obstruction xs menu ok, ∃ s ∈ b.rows, ∃ t ∈ b.rows, read s ≠ read t := by
+  refine Iff.trans ?_ (repairIff xs menu ok read)
+  constructor <;> rintro ⟨f, h⟩ <;> refine ⟨f, fun z => ?_⟩
+  all_goals
+    have good := h z
+    cases e : f z <;> rw [e] at good <;> exact good
+
+-- No equality test on messages. State the obligation in the user's terms,
+-- without defining it by which branch the implementation happens to return.
+theorem requestContract [DecidableEq E] (msg : S → M) (request : E → Bool) :
+    (∀ b : Obstruction xs menu ok, ∃ s ∈ b.rows, ∃ t ∈ b.rows,
+      (read s, if request (read s) then some (msg s) else none) ≠
+      (read t, if request (read t) then some (msg t) else none)) ↔
+    (∀ b : Obstruction xs menu ok, ∃ s ∈ b.rows, ∃ t ∈ b.rows,
+      (read s, msg s) ≠ (read t, msg t)) ∧
+    ∀ z, (∃ s ∈ xs, read s = z) → (¬ ∃ a ∈ menu, ∀ s ∈ xs, read s = z → ok s a) →
+      request z = true := by
+  refine (onDemandIff xs menu ok read msg request).trans ?_
+  constructor
+  · rintro ⟨full, needed⟩
+    refine ⟨full, fun z seen blocked => needed z ?_⟩
+    cases ask xs menu ok read z with
+    | unseen absent => exact (absent seen).elim
+    | pick a _ m good => exact (blocked ⟨a, m, good⟩).elim
+    | blocked => rfl
+  · rintro ⟨full, needed⟩
+    refine ⟨full, fun z => ?_⟩
+    cases ask xs menu ok read z with
+    | unseen | pick => intro h; cases h
+    | blocked b seen same =>
+      intro _
+      apply needed z seen
+      rintro ⟨a, ma, good⟩
+      obtain ⟨s, m, no⟩ := b.rejects a ma
+      exact no (good s (b.listed s m) (same s m))
+
+theorem diagnosisContract [DecidableEq E] (msg : S → M) :
+    match diagnose xs menu ok read with
+    | .rule f _ => ∀ z, CorrectAt xs menu ok read z (f z)
+    | .noAction s .. => s ∈ xs ∧ (∀ a ∈ menu, ¬ ok s a) ∧ ¬ SplitsAll xs menu ok msg
+    | .needsSignal z b .. =>
+        (∀ s ∈ b.rows, read s = z) ∧ b.rows.Nodup ∧
+        (∀ s ∈ b.rows, ∃ a ∈ menu, ¬ ok s a ∧ ∀ t ∈ b.rows, t ≠ s → ok t a) ∧
+        (SplitsAll xs menu ok (fun s => (read s, msg s)) → b.Split msg) ∧
+        ∃ code : S → Nat, (∀ s ∈ xs, code s < menu.length) ∧
+          SplitsAll xs menu ok (fun s => (read s, code s)) := by
+  cases diagnose xs menu ok read with
+  | rule _ good => exact good
+  | noAction s m no => exact ⟨m, no, noRepair m no msg⟩
+  | needsSignal z b _ same minimal each =>
+    exact ⟨same, minimal.1, minimal.2, b.mustDistinguish same, (repairableIff _ _ _ _).mp each⟩
+
+-- Recover the total-encoder formulation in docs/design/ONE-REPLY.zh.md.
+-- An exhaustive alphabet and a filler remove both Option and membership.
+theorem oneReplyContract {Q : Type y} [DecidableEq E]
+    (receive : S → Q) (messages : List M) (full : ∀ m, m ∈ messages) (fallback : M) :
+    (∃ send : E → M, ∃ act : M → Q → A,
+      ∀ s ∈ xs, ok s (act (send (read s)) (receive s))) ↔
+    ∃ act : M → Q → A,
+      SplitsAll xs messages (fun s m => ok s (act m (receive s))) read := by
+  have fixed := oneReplyIff xs messages read receive (fun s _ => ok s)
+  constructor
+  · rintro ⟨send, act, good⟩
+    refine ⟨act, (fixed act).mp ?_⟩
+    refine ⟨fun z => if ∃ s ∈ xs, read s = z then some (send z) else none,
+      fun _ absent => if_neg absent, fun s ms => ?_⟩
+    exact ⟨_, full _, if_pos ⟨s, ms, rfl⟩, good s ms⟩
+  · rintro ⟨act, split⟩
+    obtain ⟨send, _, good⟩ := (fixed act).mpr split
+    refine ⟨fun z => (send z).getD fallback, act, fun s ms => ?_⟩
+    obtain ⟨m, _, sent, works⟩ := good s ms
+    change ok s (act ((send (read s)).getD fallback) (receive s))
+    rw [sent]
+    exact works
+
+end Contracts
 
 section PrintRooms
 
@@ -100,6 +191,24 @@ example (xs : List Jobs) :
 #guard match solve loads [] fits total with
   | .blocked _ b .. => b.rows.isEmpty
   | .rule .. => false
+
+-- The first failing load has two incompatible allocations. A later row
+-- needs six slots. Giving the scheduler more information cannot help it.
+#guard match diagnose loads [north, north, south] fits total with
+  | .needsSignal _ b .. => b.rows.length == 2
+  | _ => false
+#guard match diagnose (loads ++ [(3, 3)]) rooms fits total with
+  | .noAction s .. => s == (3, 3)
+  | _ => false
+#guard match diagnose loads [] fits total with
+  | .noAction .. => true
+  | _ => false
+#guard match diagnose [] [] fits total with
+  | .rule f _ => (f 5).isNone
+  | _ => false
+#guard match diagnose loads rooms fits (fun s => s.1) with
+  | .rule f _ => f 3 == some north && f 7 == none
+  | _ => false
 
 end PrintRooms
 
@@ -203,5 +312,125 @@ example : ∃ f : Bool × Option Bool → Bool,
   (askSecondIff Bool.not id).mpr ⟨fun e => Bool.noConfusion e, rfl⟩
 
 end Repair
+
+section Tickets
+
+-- The desk sees the requested ticket, the messenger only the one found.
+-- They have to answer just one yes/no question: are the numbers equal?
+-- Whenever a ticket is requested, an exact match must remain possible.
+universe u v
+variable {Ticket : Type u} {Message : Type v} [DecidableEq Ticket]
+
+abbrev matchesTicket (s : Ticket × Ticket) (answer : Bool) :=
+  decide (s.1 = s.2) = answer
+
+theorem ticketsIff (rows : List (Ticket × Ticket))
+    (possible : ∀ s ∈ rows, (s.1, s.1) ∈ rows) (send : Ticket → Message) :
+    SplitsAll rows [false, true] matchesTicket (fun s => (s.1, send s.2)) ↔
+      ∀ s ∈ rows, send s.1 = send s.2 → s.1 = s.2 := by
+  refine (yesNoIff rows (fun s => decide (s.1 = s.2)) _).trans ?_
+  constructor
+  · intro determines s ms eq
+    have same := determines _ (possible s ms) s ms (Prod.ext rfl eq)
+    exact of_decide_eq_true (same.symm.trans (decide_eq_true rfl))
+  · intro separates s ms t mt same
+    have left := congrArg Prod.fst same
+    have right := congrArg Prod.snd same
+    if h : s.1 = s.2 then
+      have e := separates t mt ((congrArg send (left.symm.trans h)).trans right)
+      exact (decide_eq_true h).trans (decide_eq_true e).symm
+    else
+      have ne : t.1 ≠ t.2 := fun e =>
+        h (separates s ms ((congrArg send (left.trans e)).trans right.symm))
+      exact (decide_eq_false h).trans (decide_eq_false ne).symm
+
+-- Three alternatives cannot all be named by a single yes/no message.
+def tickets : List (Nat × Nat) := [(0, 0), (1, 1), (0, 1), (0, 2), (1, 2)]
+theorem twoMessagesFail (send : Nat → Bool) :
+    ¬ SplitsAll tickets [false, true] matchesTicket (fun s => (s.1, send s.2)) := by
+  intro split
+  have possible : ∀ s ∈ tickets, (s.1, s.1) ∈ tickets := by
+    unfold tickets
+    repeat' refine List.forall_mem_cons.mpr ⟨?_, ?_⟩
+    all_goals first | exact .head _ | exact .tail _ (.head _) | intro _ m; cases m
+  have separate := (ticketsIff tickets possible send).mp split
+  have ab : send 0 ≠ send 1 := fun eq =>
+    Nat.noConfusion (separate (0, 1) (.tail _ (.tail _ (.head _))) eq)
+  have ac : send 0 ≠ send 2 := fun eq =>
+    Nat.noConfusion (separate (0, 2) (.tail _ (.tail _ (.tail _ (.head _)))) eq)
+  have bc : send 1 ≠ send 2 := fun eq =>
+    (by decide : (1 : Nat) ≠ 2) (separate (1, 2) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) eq)
+  generalize send 0 = a, send 1 = b, send 2 = c at *
+  cases a <;> cases b <;> cases c <;> first | exact ab rfl | exact ac rfl | exact bc rfl
+
+-- Now switch sides. The desk will compare its own number with the message.
+-- The warehouse sees only the number found and must choose among three messages.
+abbrev reportWorks (s : Nat × Nat) (m : Nat) := matchesTicket s (decide (s.1 = m))
+
+theorem threeMessagesSuffice :
+    ∃ send : Nat → Option Nat,
+      (∀ z, ¬ Occupied tickets Prod.snd z → send z = none) ∧
+      ∀ s ∈ tickets, ∃ m ∈ [0, 1, 2], send s.2 = some m ∧ reportWorks s m := by
+  apply (oneReplyIff tickets [0, 1, 2] Prod.snd Prod.fst
+    (fun s _ => matchesTicket s) (fun m x => decide (x = m))).mpr
+  have listed : ∀ s ∈ tickets, s.2 ∈ [0, 1, 2] := by
+    unfold tickets
+    repeat' refine List.forall_mem_cons.mpr ⟨?_, ?_⟩
+    all_goals first | exact .head _ | exact .tail _ (.head _)
+                    | exact .tail _ (.tail _ (.head _)) | intro _ m; cases m
+  intro b
+  apply b.mustSplit
+  rintro _ ⟨s, ms, rfl⟩
+  exact ⟨s.2, listed s ms, fun t _ e => congrArg (fun n => decide (t.1 = n)) e⟩
+
+#guard match solve tickets [0, 1, 2] reportWorks Prod.snd with
+  | .rule .. => true
+  | _ => false
+
+end Tickets
+
+section OldVote
+open Dao.Alignment.Governance.VoteHandoff TwoSeats
+
+-- One old vote, then A sends a vote. The human signature is fixed to true.
+-- B can send a vote or stay silent. Neither action withdraws an old vote.
+def histories : List (List Ballot) := [[a], [b]]
+def countBefore (h : List Ballot) := tally (replay session h)
+def bCounted (h : List Ballot) := voted (replay session h) b.seat
+def reauthorized (h : List Ballot) (send : Bool) :=
+  (reauthorize (replay session (h ++ if send then [a, b] else [a])) true).isSome
+
+-- Can the counter predict success if B stays silent?
+abbrev predict (h : List Ballot) (answer : Bool) := reauthorized h false = answer
+#guard match diagnose histories [false, true] predict countBefore with
+  | .needsSignal .. => true
+  | _ => false
+#guard match diagnose histories [false, true] predict bCounted with
+  | .rule f _ => f false == some false && f true == some true
+  | _ => false
+
+-- No encoding of the old count can settle this, even with an unlimited alphabet.
+theorem countAloneFails {M : Type _} (send : Nat → M) :
+    ¬ SplitsAll histories [false, true] predict
+      (fun h => (countBefore h, send (countBefore h))) := by
+  intro supplemented
+  have alone : SplitsAll histories [false, true] predict countBefore :=
+    (redundantIff (fun _ _ _ _ e => congrArg send e)).mp supplemented
+  have same := (yesNoIff histories (fun h => reauthorized h false) countBefore).mp alone
+  exact Bool.noConfusion (same [a] (.head _) [b] (.tail _ (.head _)) rfl)
+
+-- Can B prevent success now? Even revealing the complete history is insufficient.
+abbrev stopReauthorization (h : List Ballot) (send : Bool) := reauthorized h send = false
+theorem noWithdrawal {R : Type _} (read : List Ballot → R) :
+    ¬ SplitsAll histories [false, true] stopReauthorization read := by
+  apply noRepair (s := [b]) (.tail _ (.head _)) _ read
+  intro send _ h
+  cases send <;> exact Bool.noConfusion (show true = false from h)
+
+#guard match diagnose histories [false, true] stopReauthorization bCounted with
+  | .noAction h .. => bCounted h
+  | _ => false
+
+end OldVote
 
 end Dao.Test.ResponseClient
