@@ -2,7 +2,11 @@
 
 **What Is Intelligence and Why Neural Networks Work: A Unified Structural Bridge from Relational Becoming to Biological and Artificial Architectures**
 
-> **系列定位（Paper 5 — 桥梁综合专论）：** 本篇作为前四篇核心专论与三篇开放前沿研究之间的**总桥梁（Bridge Synthesis）**，将 `0`-公理纯粹核心（[`Dao.Core`](../../../formal/Dao/Core.lean) 含新模块 [`AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean)）、连续分析层（[`Dao.Analysis`](../../../formal/Dao/Analysis.lean)）与全部六个神经网络学习动力学模块（[`Dao.Learning`](../../../formal/Dao/Learning.lean)）以及实证正反台账（[`empirical/TESTS.md`](../../../empirical/TESTS.md)）贯通为统一理论框架，系统回答两个基础问题：**什么是智能**，以及**为什么生物与人工神经网络在结构上有效**。
+**系列定位（Paper 5）**　前四篇论文提出智能的关系解释。这里结合 [`Dao.Core`](../../../formal/Dao/Core.lean)、[`AdaptiveHorizons`](../../../formal/Dao/Core/Extensions/AdaptiveHorizons.lean)、[`Dao.Analysis`](../../../formal/Dao/Analysis.lean) 和 [`Dao.Learning`](../../../formal/Dao/Learning.lean)，追问有限的读法何时够用，怎样保留往后可能需要的差别。第 4 节给出条件、构造和反例，第 5 节比较生物与人工系统，第 6 节对照 [`empirical/TESTS.md`](../../../empirical/TESTS.md)。
+
+2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [修订缘由](../../design/REDISCOVERING-CONCEPTS.zh.md#first) · [PT2 复核](../../../history/explorations/pt2-revisit-20261221/README.zh.md)
+
+The revision separates a residual update’s effect on two states from a reader’s ability to tell them apart and an action’s dependence on that difference. It also distinguishes the induction head’s limiting cross-entropy from the measures used in training studies.
 
 ---
 

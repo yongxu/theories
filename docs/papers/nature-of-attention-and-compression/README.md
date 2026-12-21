@@ -2,17 +2,21 @@
 
 > **主稿：** [`paper-zh.md`](paper-zh.md) · **English Companion:** [`paper-en.md`](paper-en.md)  
 > **机检声明清单：** [`citations.json`](citations.json) · **独立核查脚本：** [`verify_citations.py`](verify_citations.py)  
-> **Rank-0 零公理核心：** [`formal/Dao/Core/AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean)（`Init`-only · `set_option genInjectivity false` · `148` 公开（`208` 含私有与辅助项）常量全量 `collectAxioms == []`，零例外 · `0` 警告）
+> **Rank-0 零公理核心**　[`formal/Dao/Core/Extensions/AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean)（`Init`-only · `set_option genInjectivity false`）
+
+2026-12-21 修订 · [Ren 与 AI 协作者](../../COMMONS.md) · [变化何以保留生成的可能](../../design/REDISCOVERING-CONCEPTS.zh.md#first)
 
 ---
 
 ## 核心问题
 
-本论文回答三个贯通认知、语言（汉字 / 双音节复合词 / 活《文》）与现代深度学习（Multi-Head Attention / Grokking）的底层结构问题：
+从一个两位记录出发，检验「压缩必生盲区」和「只能靠学会新的读法来纠正」这两项旧判断。
 
-1. **注意与焦点的本质是什么？** 部分焦点不是先于观察存在的静态物，而是**多维正交切面相交时坍缩出的切面相对不变界面**（Zoom-In 交集聚焦，联合零核处收束至精确等同）与**共轭两极并持时张出的维度轴线**（Zoom-Out 极性张维）的对偶统一。
-2. **压缩的本质是什么？** 在无损区间内，压缩是把一条经过验证的多维注意聚焦轨迹**折叠为单步可查的算子缓存符号**（`CompiledToken`）——以 `compiledLookupCost < onlineSliceEvalCost` 的代谢杠杆换取高密度跨语境复用；而有限在线注意预算（逼出至少 `N - B` 维未检出）与有限符号容量（任意 `C < M` 鸽笼碰撞）迫使有限主体必然压缩。
-3. **为何“最高密度的注意压缩”同时也是“自动化失明”的温床？** 当世界沿缓存成分切片 `d ∈ C.dims` 发生漂移，或出现落入全体旧切面盲区的新分叉时，仅靠缓存标签直读就会触发**自动化失明**，逼出三阶演进阶梯：**用字/缓存直读 → 解字/探蕴（解压复算既有切面）→ 开维（旧切面全体失效后借 `endogenousSigmaGenesis` 内生生新正交轴）**。
+1. **看得更清楚，靠的是什么？** 加入一项观察，恰好在它能分开某对旧读数相同的状态时，原划分才会变细。这里的「正交」指这种分辨作用。
+2. **查一次表省了什么？** 在约定的逐项计费方式下，一个保留两位的标签可以把两次读取变成一次，仍保留全部区别。覆盖不了全部索引，未必答错当前问题。
+3. **什么时候必须回到原件？** 若只能读旧标签，而两个同标签状态需要异答，就无法全对。若还能读到更新后的切面，须检验它是否足够。开维构造另以可靠探针为前提。见[原例](paper-zh.md#reread)。
+
+[A two-bit example](paper-en.md#reread) separates a cheaper lookup from information loss. Recovery depends on which fresh observations remain available. The extension construction assumes a correct probe.
 
 ---
 
