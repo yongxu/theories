@@ -10,6 +10,7 @@
 | 目录 / 文档 | 入口文档 | 职责与现役锚点 |
 | :--- | :--- | :--- |
 | **从独不推义再问一步** | [愿何以生，又何以自更？](CONCERN-AND-REVISION.zh.md) | 五个研究问题与[一张旧票](CONCERN-AND-REVISION.zh.md#ballot)。谁能改变以自己名义进行的事，下一人还能否纠正？ |
+| **从失败里找问题** | [接手时，哪一句值得问？](ONE-REPLY.zh.md) | Q15 四条赛程里的固定轮换、一次答复及其代价。用敞镜和 Lean 核对同一行动表 |
 | **让道理自己表达道理** | [从两块门牌到一次交接](REASON-IN-USE.zh.md) | [亲手补一行](REASON-IN-USE.zh.md#try)，检查旧牌、消息与行动的区别。含可重放的两版输入和投票交接证明 |
 | **`shengsheng-boundary/`** | [`README.zh.md`](shengsheng-boundary/README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) · [`UNIFICATION-ARCHITECTURE.zh.md`](shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](shengsheng-boundary/WEN-BRIDGE-MAP.zh.md) | **生生不息之界（v2.0 核心架构与统一核）**：对应零公理形式化 [`CompatCore.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean) · [`VortexAndRepair.lean`](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean) · [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) |
 | **`CLOCK-FAIRNESS-AND-SUNSET.zh.md`** | [`CLOCK-FAIRNESS-AND-SUNSET.zh.md`](CLOCK-FAIRNESS-AND-SUNSET.zh.md) | **外部时钟公平性与日落必然释放**：三计数器解耦与 `#[]` 零公理 `fairClockSunsetInevitable` / `boundedFairSunsetDeadline`（[`GovFairness.lean`](../../formal/Dao/Alignment/Governance/GovFairness.lean)） |

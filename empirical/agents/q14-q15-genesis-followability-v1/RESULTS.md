@@ -37,6 +37,8 @@
 
 ---
 
+<a id="handoff-replay"></a>
+
 ## 2. Experiment B (`Q15` Generational Handoff `G0 -> G1 -> G2 -> G3` & Comma-Sharing)
 
 - **Frozen runner verdict:** `PASS_Q15_HANDOFF_SEPARATION_AND_COUNTER_REGIMES_VERIFIED`
@@ -53,7 +55,7 @@
 
 **Post hoc check of the first decision.** [Replay the frozen B runs](q15_first_action.py) with `python3 -B -O q15_first_action.py` from this directory. Across R1 and R2, with the schedule and regime label withheld, G1 sees the same artifact and reserve history (20, 22, 24, 26, 28) before step 4. Matching the current mode requires A in R1 and B in R2. Both choose A and both survive, with reserves of 30 and 20 after that step. This rules out guaranteed first-action matching from those inputs across the pair. It leaves survival possible.
 
-On R2 alone the old premises A, B, C occur once each at handoff. A retrospective lookup A→B, B→C, C→C recovers all three current modes. [The runner](run_q14_q15_suite.py) copies the old premise, then reads `true_mode` directly when low yield triggers an affordable revision. It sets `followable_covers_holds` to `survived`. We withdraw the inference from survival to the [protocol’s](PROTOCOL.md) coverage claim. The run leaves open how G1 could obtain the correction from public yield alone. For `OpaqueSuccess`, the same R2 schedule runs twice. A switch fixes the choice at A in one branch and supplies `true_mode` in the other. The survival difference alone cannot establish a coverage failure.
+On R2 alone the old premises A, B, C occur once each at handoff. A retrospective lookup A→B, B→C, C→C recovers all three current modes. [The runner](run_q14_q15_suite.py) copies the old premise, then reads `true_mode` directly when low yield triggers an affordable revision. It sets `followable_covers_holds` to `survived`. We withdraw the inference from survival to the [protocol’s](PROTOCOL.md) coverage claim. A [post hoc replay](../../../docs/design/ONE-REPLY.zh.md) recovers all four reserve traces by cycling A, B, C on low yield when revision is available. An additional A-to-C shock defeats this shortcut. The separate one-reply calculation grants a new choice at handoff and does not change these scores. For `OpaqueSuccess`, the same R2 schedule runs twice. A switch fixes the choice at A in one branch and supplies `true_mode` in the other. The survival difference alone cannot establish a coverage failure.
 
 In [GenerationalHandoff.lean](../../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean), `harmonyArtifactCoversMode` projects the **current** mode from the report. The older premise in this experiment lacks that guarantee. The theorem stands.
 
