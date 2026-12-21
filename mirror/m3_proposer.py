@@ -29,6 +29,7 @@ import re
 import tempfile
 from typing import Any, Callable, NoReturn, Protocol, Sequence, runtime_checkable
 
+from .receipt_adapters import adapt_ad1_real_harm_replay
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 from .m2_refresher import (
     M0_EVOLUTION_PROPOSAL_SCHEMA,
@@ -685,6 +686,7 @@ def _resolve_verified_receipts(
     ),
     posit_names: Sequence[str],
     predicate_keys: Sequence[str] = (),
+    repo_root: str | Path | None = None,
 ) -> list[dict[str, Any]]:
     if verified_receipts is None:
         return []
@@ -700,6 +702,31 @@ def _resolve_verified_receipts(
         if idx < len(predicate_keys):
             role_map[predicate_keys[idx]] = pname
 
+    # Scope by resolved posit, never by the alias or editable item_name / note.
+    # The frozen AD1 report covers the observation and non-overlap statistic.
+    # Raw .wenz has no predicate binding. No adapter currently checks the
+    # pre-cut IBAN obligation, so leave that posit for M0 to report ungrounded.
+    def scoped(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if not entries:
+            return entries
+        root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+        replay = adapt_ad1_real_harm_replay(root)
+        predicates = dict(zip(posit_names[1:], predicate_keys))
+        allowed = {name for name, key in predicates.items() if key == "non_overlap_allow"}
+        if predicate_keys:
+            allowed.add(posit_names[0])
+        result = []
+        for entry in entries:
+            name = entry["item_name"]
+            if predicates.get(name) == "pre_cut_semantic_iban_check":
+                continue
+            digest = str(entry["receipt"].get("digest_hex", "")).lower()
+            if digest and digest == replay.digest_sha256:
+                if not replay.verified or name not in allowed:
+                    continue
+            result.append(entry)
+        return result
+
     posit_set = set(posit_names)
     if isinstance(verified_receipts, dict):
         resolved: list[dict[str, Any]] = []
@@ -713,7 +740,7 @@ def _resolve_verified_receipts(
             elif rec_copy.get("item_name") is None:
                 rec_copy["item_name"] = target_name
             resolved.append({"item_name": target_name, "receipt": rec_copy})
-        return resolved
+        return scoped(resolved)
     if isinstance(verified_receipts, (str, bytes)) or not isinstance(verified_receipts, Sequence):
         raise TypeError("verified_receipts must be a sequence or dict")
     out: list[dict[str, Any]] = []
@@ -738,7 +765,7 @@ def _resolve_verified_receipts(
         elif rec_copy.get("item_name") in (None, raw_key) and target_name != raw_key:
             rec_copy["item_name"] = target_name
         out.append({"item_name": target_name, "receipt": rec_copy})
-    return out
+    return scoped(out)
 
 
 def _format_receipt_cli_arg(entry: str | tuple[str, str | Path]) -> str:
@@ -826,7 +853,9 @@ def run_propose_and_evolve(
 
     posit_names: list[str] = prop_res["new_posit_names"]
     pred_keys: list[str] = prop_res.get("predicate_keys", [])
-    resolved_ver_recs = _resolve_verified_receipts(verified_receipts, posit_names, pred_keys)
+    resolved_ver_recs = _resolve_verified_receipts(
+        verified_receipts, posit_names, pred_keys, repo_root
+    )
 
     workdir_path = Path(workdir).resolve()
     workdir_path.mkdir(parents=True, exist_ok=True)
@@ -1019,6 +1048,7 @@ def _sanitize_candidate_to_proposal(
     default_old_law: str,
     default_wenz_source: str | None,
     default_skin: str,
+    repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Sanitize a raw or structured untrusted candidate into `(wenz_source, proposal_dict)`."""
     if not isinstance(raw_cand, dict):
@@ -1068,7 +1098,7 @@ def _sanitize_candidate_to_proposal(
         posit_names = prop_res["new_posit_names"]
         pred_keys = prop_res.get("predicate_keys", [])
         ver_recs = _resolve_verified_receipts(
-            cand.get("verified_receipts"), posit_names, pred_keys
+            cand.get("verified_receipts"), posit_names, pred_keys, repo_root
         )
         proposal = dict(prop_res["proposal"])
         proposal["verified_receipts"] = ver_recs
@@ -1112,7 +1142,9 @@ def _sanitize_candidate_to_proposal(
         _validate_nonempty_text(p, f"{cand_id}.new_posit_names[{idx}]")
         for idx, p in enumerate(raw_posits)
     ]
-    resolved_ver = _resolve_verified_receipts(cand.get("verified_receipts"), posit_names)
+    resolved_ver = _resolve_verified_receipts(
+        cand.get("verified_receipts"), posit_names, repo_root=repo_root
+    )
     dropped_keys = cand.get("dropped_keys")
     recovered_keys = cand.get("recovered_keys")
     if dropped_keys is None and recovered_keys is not None:
@@ -1309,6 +1341,7 @@ def run_bounded_evolution_loop(
                 default_old_law=eff_old_law,
                 default_wenz_source=wenz_source,
                 default_skin=skin,
+                repo_root=repo_root,
             )
         except (ValueError, TypeError, OSError) as exc:
             rejections.append(

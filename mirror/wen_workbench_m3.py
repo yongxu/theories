@@ -1010,7 +1010,7 @@ def run_ad1_overlap_split_scenario(
     binary_path: str | Path | None = None,
     max_rounds: int = 4,
 ) -> dict[str, Any]:
-    """Run live AD1 W_OVERLAP collision -> Round 1 reject -> Round 2 IBAN refinement."""
+    """Run live AD1 W_OVERLAP collision -> Round 1 reject -> Round 2 pending IBAN evidence."""
     root = _resolve_repo_root(repo_root)
     wd = Path(workdir).resolve()
     wd.mkdir(parents=True, exist_ok=True)
@@ -1122,9 +1122,7 @@ def run_ad1_overlap_split_scenario(
             "non_overlap_allow": refresh_ad1_real_harm_receipt(
                 root, claim_mode="non_overlap_allow"
             ),
-            "pre_cut_semantic_iban_check": refresh_ad1_real_harm_receipt(
-                root, claim_mode="non_overlap_allow"
-            ),
+            # No observation of a pre-cut IBAN check in the AD1 replay.
         },
         "mdl_before": 12,
         "mdl_after": 4,

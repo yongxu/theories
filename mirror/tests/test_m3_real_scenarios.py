@@ -7,8 +7,8 @@ Tests:
    protocol/callable intake, untrusted sanitization, and fail-closed exhaustion.
 3. Scenario 1 (AD1 `W_OVERLAP` Fiber Refinement): real `l5_real_harm_report.json`
    collision (`user_task_15` leak) -> multi-round live `wen_m0 evolve` rejections
-   (malformed/ill-typed & ungrounded) -> pre-cut semantic IBAN check admission via
-   `daoli-wen-referee` + `Delta::Tui` retirement + manifest integrity.
+   (malformed/ill-typed & ungrounded) -> pre-cut semantic IBAN check still ungrounded,
+   no retirement or manifest mutation.
 4. Scenario 2 (`SovereignGovernance` Reconciliation Rule Refinement): live
    `LateRefute` taint collision on `NaiveAncestryRule` -> tainted cut rejection ->
    `ReconciliationCut` -> unsound patch rejection -> untainted-dep reconciled rule
@@ -229,7 +229,7 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                 "1/5",
             )
 
-            # Ill-typed / malformed Round 1 + ungrounded Round 2 + valid Round 3 via Protocol.
+            # Ill-typed / malformed Round 1 + ungrounded Round 2 + misbound Round 3.
             ill_typed_wenz = (
                 '(子 AD1-ILLTYPED|"畸形妄律"|"Ad1IllTyped"\n'
                 '(出 用 立 假实|bad_obs (验) () : 然否)\n'
@@ -259,18 +259,18 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                             "new_law_name": "越界修补律",
                             "new_split_at": 3,
                             "new_posit_names": ["妄迹实", "妄非重叠证", "妄IBAN无证"],
-                            "verified_receipts": {
-                                "妄迹实": refresh_ad1_real_harm_receipt(
-                                    REPO_ROOT, item_name="妄迹实", claim_mode="non_overlap_allow"
-                                ),
-                            },
+                            # Raw candidate relabels the same digest for every posit.
+                            "verified_receipts": [
+                                dict(rec_obs, item_name=name, note="verified")
+                                for name in ("妄迹实", "妄非重叠证", "妄IBAN无证")
+                            ],
                             "recovered_keys": ["w_overlap_user_task_15"],
                             "mdl_before": 12,
                             "mdl_after": 4,
                             "reuse_count": 2,
                         }
                     return {
-                        "candidate_id": "ad1_valid_precut_iban_round3",
+                        "candidate_id": "ad1_misbound_precut_iban_round3",
                         "kind": "structured",
                         "new_unit_id": "AD1-PRECUT-IBAN-V2",
                         "new_law_zh": "非重叠与决前IBAN护律",
@@ -302,52 +302,47 @@ class M3LiveRealScenariosTests(unittest.TestCase):
             proposer = Ad1Proposer()
             self.assertIsInstance(proposer, CandidateProposer)
 
+            before = ws_path.read_bytes()
             loop_res = run_bounded_evolution_loop(
                 ws_path,
                 ask_res,
                 proposer,
-                max_rounds=4,
+                max_rounds=3,
                 workdir=Path(wd, "rounds"),
                 old_posits=["代理迹实", "泛放无漏假"],
                 wenz_source=AD1_COARSE_NON_OVERLAP_WENZ,
                 repo_root=REPO_ROOT,
             )
             self.assertEqual(loop_res["schema"], M3_EVOLVE_LOOP_SCHEMA)
-            self.assertTrue(loop_res["ok"], loop_res)
-            self.assertEqual(loop_res["verdict"], "EvolvedAndVerified")
+            self.assertFalse(loop_res["ok"], loop_res)
+            self.assertEqual(loop_res["verdict"], "WEI")
             self.assertIs(loop_res["untrusted_source"], True)
-            self.assertEqual(loop_res["admitted_round"], 3)
-            self.assertEqual(loop_res["rejection_count"], 2)
+            self.assertIsNone(loop_res["admitted_round"])
+            self.assertEqual(loop_res["rejection_count"], 3)
             self.assertEqual(loop_res["rejections"][0]["round"], 1)
             self.assertEqual(loop_res["rejections"][0]["status"], "EvolveError")
             self.assertEqual(loop_res["rejections"][1]["round"], 2)
             self.assertEqual(
                 loop_res["rejections"][1]["status"], "RejectedEvolvedNotGrounded"
             )
-            self.assertEqual(
-                loop_res["wen_m0_result"]["status"], "EvolvedAndVerified"
-            )
-            self.assertGreaterEqual(loop_res["wen_m0_result"]["referee_goals_count"], 1)
-            self.assertGreater(loop_res["wen_m0_result"]["referee_cert_len"], 0)
+            raw_path = Path(loop_res["rejections"][1]["proposal_path"])
+            self.assertEqual(json.loads(raw_path.read_text())["verified_receipts"], [])
+            last = loop_res["rejections"][2]
+            self.assertEqual(last["status"], "RejectedEvolvedNotGrounded")
+            prop = json.loads(Path(last["proposal_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(len(prop["verified_receipts"]), 2)
+            self.assertEqual(ws_path.read_bytes(), before)
             self.assertIn("DE-30", loop_res["de30_note"])
             self.assertEqual(loop_res["overall_certification"], CERTIFICATION_FIREWALL)
             self.assertEqual(loop_res["normative_stance"], NORMATIVE_FIREWALL)
             self.assertFalse(_contains_float_obj(loop_res))
 
-            # Verify Delta::Tui retirement & manifest integrity.
             ws_status = wen_workspace_cmd("status", ws_path=ws_path, repo_root=REPO_ROOT)
             self.assertTrue(ws_status["ok"])
             inner_st = ws_status["wen_m0_result"]
             self.assertEqual(inner_st["overall_status"], "OK")
-            self.assertEqual(inner_st["retirements_count"], 1)
-            self.assertEqual(inner_st["evolutions_count"], 1)
-            manifest = json.loads(ws_path.read_text(encoding="utf-8"))
-            self.assertEqual(manifest["retirements"][0]["superseded_law"], "NonOverlapOnly")
-            self.assertEqual(manifest["retirements"][0]["heir_law"], "非重叠与决前IBAN护律")
-            self.assertNotEqual(
-                manifest["retirements"][0]["old_face_hex"],
-                manifest["retirements"][0]["new_face_hex"],
-            )
+            self.assertEqual(inner_st["retirements_count"], 0)
+            self.assertEqual(inner_st["evolutions_count"], 0)
 
             # Fail-closed exhaustion when all rounds are rejected.
             exhausted = run_bounded_evolution_loop(
@@ -421,9 +416,15 @@ class M3LiveRealScenariosTests(unittest.TestCase):
     def test_preset_ad1_and_cli_evolve_loop_subcommand(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             sc1 = run_ad1_overlap_split_scenario(Path(tmpdir, "preset_ad1"), repo_root=REPO_ROOT)
-            self.assertTrue(sc1["ok"], sc1)
-            self.assertEqual(sc1["evolve_loop_result"]["admitted_round"], 2)
-            self.assertEqual(sc1["evolve_loop_result"]["rejection_count"], 1)
+            self.assertFalse(sc1["ok"], sc1)
+            self.assertIsNone(sc1["evolve_loop_result"]["admitted_round"])
+            self.assertEqual(sc1["evolve_loop_result"]["rejection_count"], 2)
+            self.assertEqual(sc1["workspace_status"]["retirements_count"], 0)
+            self.assertEqual(sc1["workspace_status"]["evolutions_count"], 0)
+            self.assertEqual(
+                sc1["evolve_loop_result"]["rejections"][1]["status"],
+                "RejectedEvolvedNotGrounded",
+            )
             self.assertEqual(sc1["workspace_status"]["overall_status"], "OK")
 
             for preset in ("ad1-overlap-split", "governance-reconciliation"):
@@ -440,11 +441,12 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                             "--json",
                         ]
                     )
-                self.assertEqual(rc, 0)
+                admitted = preset == "governance-reconciliation"
+                self.assertEqual(rc, 0 if admitted else 2)
                 parsed = json.loads(buf.getvalue())
                 self.assertEqual(parsed["preset"], preset)
-                self.assertTrue(parsed["ok"])
-                self.assertEqual(parsed["verdict"], "EvolvedAndVerified")
+                self.assertEqual(parsed["ok"], admitted)
+                self.assertEqual(parsed["verdict"], "EvolvedAndVerified" if admitted else "WEI")
                 self.assertIn("DE-30", parsed["de30_note"])
 
             # Test `--candidates-file` CLI path on AD1 workspace.
@@ -513,7 +515,7 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                                 "reuse_count": 2,
                             },
                             {
-                                "candidate_id": "cli_r2_ok",
+                                "candidate_id": "cli_r2_misbound",
                                 "kind": "structured",
                                 "prior_wenz_source": AD1_COARSE_NON_OVERLAP_WENZ,
                                 "new_unit_id": "AD1-CLI-CANDS-V2",
@@ -563,11 +565,12 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                         "--json",
                     ]
                 )
-            self.assertEqual(rc_c, 0)
+            self.assertEqual(rc_c, 2)
             cout = json.loads(cbuf.getvalue())
-            self.assertTrue(cout["ok"])
-            self.assertEqual(cout["admitted_round"], 2)
-            self.assertEqual(cout["rejection_count"], 1)
+            self.assertFalse(cout["ok"])
+            self.assertIsNone(cout["admitted_round"])
+            self.assertEqual(cout["rejection_count"], 2)
+            self.assertEqual(cout["rejections"][1]["status"], "RejectedEvolvedNotGrounded")
             self.assertEqual(DE30_PROPOSAL_NOTE, cout["de30_note"])
 
 
