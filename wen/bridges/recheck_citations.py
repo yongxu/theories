@@ -96,8 +96,9 @@ def claim(results):
 
 def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true", help="用工作树原件生成单句文件")
-    parser.add_argument("--excerpts", nargs="*", metavar="ID",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="用工作树原件生成单句文件")
+    mode.add_argument("--excerpts", nargs="*", metavar="ID",
                         help="只摘录工作树中仍有效的声明头，默认两处，或选 quote、transfer")
     opts = parser.parse_args(args)
     keys = opts.excerpts or list(CITATIONS)

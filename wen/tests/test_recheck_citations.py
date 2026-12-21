@@ -66,6 +66,16 @@ class CitationTests(unittest.TestCase):
             self.quote.write_text(text, encoding="utf-8")
             self.assertNotIn("def wellStratified", self.run_cli("--excerpts", "quote", status=1))
 
+    def test_false_premise_does_not_license_an_excerpt(self):
+        self.quote.write_text(self.text.replace("Nat := 0", "Bool := false"), encoding="utf-8")
+        changed, stable = json.loads(self.run_cli("--live"))["bundle"]["current"]["rows"]
+        self.assertIs(changed["values"]["header"], False)
+        self.assertIs(changed["answer"], False)
+        self.assertIs(stable["answer"], True)
+        text = self.run_cli("--excerpts", status=1)
+        self.assertNotIn("def wellStratified", text)
+        self.assertIn("def groundingIffUniversalTransfer", text)
+
     def test_header_not_body_or_file_identity(self):
         self.quote.write_text(self.text.replace(":= 0", ":= 1"), encoding="utf-8")
         row = json.loads(self.run_cli("--live"))["bundle"]["current"]["rows"][0]
