@@ -105,6 +105,7 @@ node --no-maglev wen/web/copy_wasm.mjs
 Click the top-right toggle to inspect all 9 specialist tabs:
 `证 · Prove` · `文 · Three surfaces` · `公 · Dual referee` · `索 · Symbolic SMT` · `监 · Observe & refute` · `行 · Live compiler` · `语 · Semantic CGG` · `镜 · 文言反推` · `典 · Rosetta & Kernel`.
 
+<a id="countdown-preview"></a>
 ### Zero-Story `04c` Seed Workbench ([`seed_workbench.html`](seed_workbench.html)) & Wen 4.0 Workbench ([`wen4_workbench.html`](wen4_workbench.html))
 
 打开[运轨预览](http://127.0.0.1:8787/wen4_workbench.html)，选「运·算器历步」，输入 10 和 2。现储从 10 到 8、6、4、2，最后一步返回 4。预览步数改为 4 时应暂停，改为 5 时才见返回值。换「运·更相减损运」，48、18、32 返回 6。把「返左器」改为「返零」，应明确拒绝预览。程序的限燃耗尽可能返回「缺」，预览步数用尽只表示还没看完。
