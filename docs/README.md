@@ -54,6 +54,7 @@
 | [**还来得及改，为什么已经查不清了？**](design/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](design/REVISION-WINDOW.zh.md#together) |
 | [**谁是「我们」，共同的未来有多长？**](design/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
 | [**接手时，哪一句值得问？**](design/ONE-REPLY.zh.md) | 中文 | 从四条赛程看哪些消息可以省，哪一句的代价会让下一代失守 |
+| [**今天的选择，给后来者留下什么？**](design/MATHEMATICAL-DIRECTION.zh.md) | 中文 | 七条线合看一个数学问题。何时能共用一种做法，何时需要更多消息，何时只有分工才行？ |
 | [**让道理自己表达道理**](design/REASON-IN-USE.zh.md) | 中文 | [补一行，换一个条件](design/REASON-IN-USE.zh.md#try)。同一份文件交给网页、Mirror 和 Lean 重放，追到下一次选择 |
 | [**汉字与文言的组合地图**](design/CHINESE-COMPOSITION.zh.md) | 中文 | 从《采薇》的两个「莫」读到两次问答，再[回看《文》的拓扑变换](design/WEN-COMPOSITION.zh.md)。含可重放的反例 |
 | [**《文》怎样从已有的理生出新字？**](design/WEN-GENERATION.zh.md) | 中文 | 同一对次数如何因接法而成加、乘、幂。拿掉所有自定名，重放[原生证明](../wen/examples/iteration.wenz)。再问什么样的名本身能作算子 |
