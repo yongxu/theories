@@ -1,5 +1,9 @@
 # 一义数书
 
+> **Stage-0 原型冻结声明（2026-12-21）：** 本文档对应的 `src/classical/art/`（单集合一元自映射原型）与 `web/art.html`（及 2026-12-21 新增的 11 个单题 HTML 演示页）已正式冻结为历史标本，完整保留以供反例复算与溯源，不再继续扩展，也不作为通用《文》编译器。
+> 抢救出的核心语言哲学、七项黄金反例（`G1–G7`）、曲解纠偏账（`M1–M5`）及面向通用依赖类型 `daoli-wen-skin` 编译器的正式收束方案，见 [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](../../../docs/design/wen-unification/WEN-SOUL-AND-GENERAL-COMPILER.zh.md)。
+> 冻结前基线已保护至 `refs/salvage/wen-pre-generalize-1221`；后续界面统一收束至单一工作台。
+
 [文言稿](../../web/art_classic.txt)和[合书稿](../../web/art_mixed.txt)都能直接写成一篇。两份都从已有的[逻辑基础](../../wen-native/00_c0_bootstrap.wenz)起步，各自交出定义、前提、推导和反例，不借一篇现成的证明。可从[同字异用](../../examples/in-use/README.md#across)带回只用空位的字。原来含固定动作的字，见[回填](#carry)。不要把某张表上碰巧成立的同用律也一起带进来。
 
 > 凡甲、乙皆为法，若先甲而后乙与先乙而后甲同功，则再行甲而乙与乙而再行甲同功。
