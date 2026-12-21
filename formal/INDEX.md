@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `176`
-- Axiom tiers: `127` strict `#[]`, `0` legacy `.injEq` exempt, `40` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `190`
+- Axiom tiers: `127` strict `#[]`, `0` legacy `.injEq` exempt, `54` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -103,7 +103,9 @@
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
+| [`Dao.Analysis.Decision.FutureEvidence`](Dao/Analysis/Decision/FutureEvidence.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.GameEquilibrium`](Dao/Analysis/Decision/GameEquilibrium.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | `pilot-v2 frozen` |
 | [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
@@ -111,17 +113,29 @@
 | [`Dao.Analysis.Decision.TimelyReply`](Dao/Analysis/Decision/TimelyReply.lean) | R1 Analysis | Decision | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.EntropyBalance`](Dao/Analysis/Dynamics/EntropyBalance.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.Envelopes`](Dao/Analysis/Dynamics/Envelopes.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.FeedbackWeight`](Dao/Analysis/Dynamics/FeedbackWeight.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.FourierReadout`](Dao/Analysis/Dynamics/FourierReadout.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.FreeEnergyRecovery`](Dao/Analysis/Dynamics/FreeEnergyRecovery.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | R1 Analysis | Dynamics | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.ContactEcho`](Dao/Analysis/Geometry/ContactEcho.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.QuantumEntropyBalance`](Dao/Analysis/Geometry/QuantumEntropyBalance.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.QuantumRelativeEntropy`](Dao/Analysis/Geometry/QuantumRelativeEntropy.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | R1 Analysis | Geometry | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.Coding`](Dao/Analysis/Probability/Coding.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
+| [`Dao.Analysis.Probability.Recovery`](Dao/Analysis/Probability/Recovery.lean) | R1 Analysis | Probability | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.AdaptiveQuotientRollout`](Dao/Analysis/Quotients/AdaptiveQuotientRollout.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.DeterministicQuotientBridge`](Dao/Analysis/Quotients/DeterministicQuotientBridge.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
 | [`Dao.Analysis.Quotients.ProbAdaptiveSync`](Dao/Analysis/Quotients/ProbAdaptiveSync.lean) | R1 Analysis | Quotients | Mathlib 3-ax | — | spine | — |
