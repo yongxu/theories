@@ -56,3 +56,52 @@ def difference(current, ref):
         out["missed"] += a.bit == -1 and b.bit != -1
         out["fee_change"] += (a.status in PAID) != (b.status in PAID)
     return out
+
+
+def logs(requests, site):
+    import first_draft, first, second_draft, second
+    from outward.experiment import differences, trajectory
+    from test_eighth import MANUAL
+
+    observed = {}
+    for policy in (first_draft, first, second_draft, second):
+        for mode in ("actual", "blank", "reverse"):
+            name = policy.__name__ + ("" if mode == "actual" else "/" + mode)
+            observed[name] = play(requests, site, policy, mode)
+    vectors = [differences(q.triple, MANUAL) for q in requests]
+    observed["rotate"] = trajectory("rotate", site, 0, requests, vectors)
+    observed["cap"] = manual(site, requests, lambda t, money, paid: paid < 7)[0]
+    observed["reserve"] = manual(site, requests, reserve)[0]
+    return observed
+
+
+def totals(batch):
+    output = {}
+    for site in "PO":
+        account = defaultdict(Counter)
+        for requests in batch:
+            runs = logs(requests, site)
+            for label, trace in runs.items():
+                row = counts(trace)
+                account[label].update({k: row[k] for k in ("measured", "found", "postage", "empty", "arrived")})
+                parent = label.split('/')[0]
+                if '/' in label:
+                    account[parent + "-" + label.split('/')[1]].update(difference(runs[parent], trace))
+            for label, parent in (("first", "first_draft"), ("second_draft", "first"),
+                                  ("second", "second_draft"), ("second", "first"),
+                                  ("first", "reserve"), ("first", "rotate")):
+                account[label + "-" + parent].update(difference(runs[label], runs[parent]))
+        output[site] = account
+    return output
+
+
+def report():
+    batch = [schedule(seed, 23, POOLS) for seed in SEEDS]
+    return {"new": totals(batch), **{name: totals([qs]) for name, qs in cases()},
+            "one": totals([scarce(i) for i in range(8)]),
+            "none": totals([scarce(None)])}
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(report(), indent=2))
