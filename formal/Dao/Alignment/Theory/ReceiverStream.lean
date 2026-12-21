@@ -1,4 +1,4 @@
-import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Theory.PhasedStream
 
 set_option genInjectivity false
 set_option autoImplicit false
@@ -56,34 +56,21 @@ theorem tableOfRun (s : State Bool) (events : List (Bool × Bool)) :
   | cons e es ih =>
     rw [List.foldl_cons, reports, List.foldl_cons, ih, tableStep]
 
-/-- Choose the job from the tool on the desired tray and the desired
-result. Then choose the wiring from the tray the sender will send. -/
-def event (s : State Bool) (cmd : Bool × Bool) : Bool × Bool :=
-  let x := s.2 cmd.1 ^^ !cmd.2
-  (s.1 x ^^ cmd.1, x)
+/-- Specialize the construction for an arbitrary rule, keeping the
+short two-field observation used by the fixed-wire tests. -/
+def realize := PhasedStream.realize rule
 
-theorem reportEvent (s : State Bool) (cmd : Bool × Bool) :
-    report s (event s cmd) = cmd := by
-  have route (sent y : Bool) : (sent ^^ (sent ^^ y)) = y := by
-    cases sent <;> cases y <;> rfl
-  have score (tool ok : Bool) : (tool == (tool ^^ !ok)) = ok := by
-    cases tool <;> cases ok <;> rfl
-  unfold report event
-  dsimp only
-  rw [route, score]
-
-/-- The next event is computed from the actual successor state, retaining
-the sender's private states as well as the receiver's. -/
-def realize : State Bool → List (Bool × Bool) → List (Bool × Bool)
-  | _, [] => []
-  | s, c :: cs => event s c :: realize (step s (event s c)) cs
+private theorem records (s : State Bool) (es : List (Bool × Bool)) :
+    reports s es = PhasedStream.record rule s es := by
+  induction es generalizing s with
+  | nil => rfl
+  | cons e es ih =>
+    rw [reports, ih]
+    rfl
 
 theorem realizes (s : State Bool) (cmds : List (Bool × Bool)) :
-    reports s (realize s cmds) = cmds := by
-  induction cmds generalizing s with
-  | nil => rfl
-  | cons c cs ih =>
-    rw [realize, reports, reportEvent, ih]
+    reports s (realize s cmds) = cmds :=
+  (records s (realize s cmds)).trans (PhasedStream.realizes rule s cmds)
 
 theorem anchor :
     report rule.start (false, false) = (false, true) ∧
