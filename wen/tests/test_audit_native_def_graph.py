@@ -219,7 +219,7 @@ class TestAuditNativeDefGraph(unittest.TestCase):
         self.assertEqual(fd["unresolved_imports_count"], 0)
         self.assertEqual(
             fd["root_primitives"]["init_only_roots"],
-            ["Dao.Core.Arithmetic", "Dao.Core.LocalDependence"],
+            ["Dao.Core.Communication.LocalDependence", "Dao.Core.Kernel.Arithmetic"],
         )
 
     def test_tamper_rejection_wenz_json_and_lean(self) -> None:
@@ -261,7 +261,7 @@ class TestAuditNativeDefGraph(unittest.TestCase):
             wenz_p.write_text(orig_wenz, encoding="utf-8")
 
             # 3. Tamper Lean file (formal/Dao SHA-256 mismatch)
-            lean_p = tmp_root / "formal" / "Dao" / "Core" / "Arithmetic.lean"
+            lean_p = tmp_root / "formal" / "Dao" / "Core" / "Kernel" / "Arithmetic.lean"
             orig_lean = lean_p.read_text(encoding="utf-8")
             lean_p.write_text(orig_lean + "\n-- tampered\n", encoding="utf-8")
             ok3, errs3 = audit_mod.check_audit_report(tmp_root)

@@ -133,7 +133,23 @@ end Dao.Core.Mini
 
 
 class AtlasRepoTest(unittest.TestCase):
-    EXPECTED_LEAF_MODULES = 138
+    LIVE_MODULES = {
+        ".".join(path.relative_to(FORMAL_DAO.parent).with_suffix("").parts)
+        for rank in atlas_tool.MODULE_RANKS
+        for path in (FORMAL_DAO / rank).rglob("*.lean")
+    }
+
+    def test_module_paths_agree_with_schema(self) -> None:
+        defs = json.loads((ATLAS_ROOT / "schema.json").read_text(encoding="utf-8"))["$defs"]
+        for owner in ("dynamic", "dynamicsCatalogFile"):
+            items = defs[owner]["properties"]["modules"]["items"]
+            self.assertEqual(items, {"$ref": "#/$defs/daoModule"})
+        module = re.compile(defs["daoModule"]["pattern"])
+        for name in self.LIVE_MODULES:
+            self.assertRegex(name, module)
+        for name in ("Dao.Core", "Dao.Core..Reading", "Dao.Test.Audit", "Dao.Alignment.Theory."):
+            self.assertNotRegex(name, module)
+            self.assertNotRegex(name, atlas_tool.MODULE_RE)
 
     def test_repo_validate_and_stats(self) -> None:
         proc = subprocess.run(
@@ -155,8 +171,8 @@ class AtlasRepoTest(unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
         st = payload["stats"]
-        self.assertEqual(st["covered_leaf_modules"], self.EXPECTED_LEAF_MODULES)
-        self.assertEqual(st["live_leaf_modules"], self.EXPECTED_LEAF_MODULES)
+        self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES))
+        self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES))
         self.assertEqual(st["dynamics"], 214)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
@@ -245,7 +261,8 @@ class AtlasRepoTest(unittest.TestCase):
         )
         self.assertIsNotNone(m)
         embedded = json.loads(m.group(1))
-        self.assertEqual(embedded["stats"]["covered_leaf_modules"], self.EXPECTED_LEAF_MODULES)
+        self.assertEqual(embedded["stats"]["covered_leaf_modules"], len(self.LIVE_MODULES))
+        self.assertEqual({m for d in embedded["dynamics"] for m in d["modules"]}, self.LIVE_MODULES)
         # Keep the constructive result and the limits on its scope visible together.
         dynamics = {d["id"]: d for d in embedded["dynamics"]}
         for did, module, anchors in (

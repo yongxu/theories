@@ -3084,7 +3084,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
   // ---- Tab 6: Interactive Resolver (mirrors resolve_wen.py) ----
   const R_NUMERALS = new Set(Array.from("一二三四五六七八九十百千万零"));
   const R_BREAKS = new Set(Array.from("，。；：？！（）()《》"));
-  const R_PUNCT = /^[，。；：、？！（）\(\)\[\]《》〈〉·—\-–\/\\|,\.;:\?!\s]+$/;
+  const R_PUNCT = /^[，。；：、？！（）\\(\\)\\[\\]《》〈〉·—\\-–\\/\\|,\\.;:\\?!\\s]+$/;
   const R_VERBAL = new Set(["step_op", "intervention_op", "obs_op"]);
   const R_NOUN = new Set(["carrier", "scale", "scope", "meta"]);
   const R_ERA_PREF = {{ H1: 0, H4: 1, H2: 2, H3: 3, H0: 4 }};

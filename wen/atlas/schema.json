@@ -300,6 +300,10 @@
         }
       }
     },
+    "daoModule": {
+      "type": "string",
+      "pattern": "^Dao\\.(Core|Analysis|Learning|Alignment)(?:\\.[A-Za-z0-9_]+)+$"
+    },
     "dynamic": {
       "type": "object",
       "required": [
@@ -328,7 +332,7 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^Dao\\.(Core|Analysis|Learning|Alignment)\\.[A-Za-z0-9_]+$" }
+          "items": { "$ref": "#/$defs/daoModule" }
         },
         "lean_anchors": {
           "type": "array",
@@ -401,7 +405,7 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^Dao\\.(Core|Analysis|Learning|Alignment)\\.[A-Za-z0-9_]+$" }
+          "items": { "$ref": "#/$defs/daoModule" }
         },
         "dynamics": {
           "type": "array",
