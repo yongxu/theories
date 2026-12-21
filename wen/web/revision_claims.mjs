@@ -25,6 +25,10 @@ function sameItems(a, b, equal = () => true) {
   });
 }
 
+function sameVisibility(a, b) {
+  return a.visible.length === b.visible.length && a.visible.every(id => b.visible.includes(id));
+}
+
 function sameFacts(a, b) {
   return sameItems(a.columns, b.columns)
     && sameItems(a.actions ?? [], b.actions ?? [])
@@ -66,13 +70,16 @@ export function compareClaims(beforeText, afterText) {
   const a = before.record, b = after.record;
   const first = a.bundle.current, last = b.bundle.current;
   const contextChanged = scopeOf(a, b).changed;
+  const prior = a.bundle.before, other = b.bundle.before;
   return {
     before, after,
     sentenceChanged: a.sentence !== b.sentence,
     contextChanged,
     factsChanged: !sameFacts(first, last),
-    visibilityChanged: first.visible.length !== last.visible.length
-      || first.visible.some(id => !last.visible.includes(id)),
+    priorChanged: a.bundle.schema !== b.bundle.schema || prior.question !== other.question
+      || prior.scope !== other.scope || prior.observer !== other.observer
+      || !sameVisibility(prior, other) || !sameFacts(prior, other),
+    visibilityChanged: !sameVisibility(first, last),
     beforeOnCurrent: contextChanged ? null : assessClaim(last, before.rule),
   };
 }

@@ -83,6 +83,13 @@ textarea {resize: vertical}
 #pauses {display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px}
 #pauses button {flex: 1; padding: 7px 5px; white-space: nowrap; font-size: 13px}
 #pauses .resume {color: var(--rust); border-color: #d39d7b}
+#matter {padding: 16px; margin-top: 16px; border-radius: 10px; background: var(--mist)}
+#matter .line {flex-wrap: wrap; justify-content: flex-start; margin-top: 12px}
+#matter-new {color: var(--ink); white-space: pre-wrap}
+#rules summary {color: var(--leaf); font-size: 14px}
+#rules button {margin-top: 6px; text-align: left; padding-left: 0}
+#rule-projection {white-space: pre-line; color: var(--ink)}
+#room {margin-top: 12px; padding: 10px; border-radius: 8px}
 #next {margin-top: 9px}
 #past {margin-top: 18px}
 #trail {font-size: 14px}

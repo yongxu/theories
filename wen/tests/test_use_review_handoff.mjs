@@ -180,6 +180,11 @@ test('只展示出清单那一稿的自述，不能用自述抵消反例或带�
   const next = {...note, next: '先看原文件'};
   const second = run(change(amend(draft, old), {type: 'reflect', reflection: next}));
   assert.deepEqual(second.reflection, next);
+  assert.deepEqual(second.earlierReflections, []);
+  const changed = run(change(draft, {type: 'reflect', reflection: next}));
+  assert.deepEqual(changed.earlierReflections, [note]);
+  assert.deepEqual(changed.reflection, next);
+  assert.deepEqual(changed.replay.report.counterexamples, ['quote']);
   assert.equal(second.replayText, first.replayText);
 });
 

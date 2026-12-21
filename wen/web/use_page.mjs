@@ -173,6 +173,10 @@ function show(id, r) {
   $('prior').hidden = !r.reflection;
   $('prior').open = false;
   $('note').replaceChildren();
+  if (r.earlierReflections.length) {
+    $('note').append(node('p', '以下是最新自述。同稿还保存了 ' + r.earlierReflections.length
+      + ' 份旧自述。请在「复核与交接」打开原清单，记下初判后查看「改判经过」。'));
+  }
   if (r.reflection) {
     for (const [key, label] of Object.entries({reason: '当时的理由', kept: '仍要保留', next: '打算做的事', reopen: '何时再查'})) {
       const line = node('p');

@@ -58,8 +58,8 @@ export function prepareUse(reviewText, evidenceText) {
     factsChanged, visibilityChanged} = compareClaims(oldText, evidenceText);
   // A stated plan belongs to exactly one draft. It has no bearing on
   // the evidence, the votes, or what the previous reader actually did.
-  const reflection = history.at(-1).versions.at(-1).reflection ?? null;
-  const inputs = {oldText, freshText: evidenceText, oldList, original, candidate, reflection,
+  const {reflection = null, earlierReflections = []} = history.at(-1).versions.at(-1);
+  const inputs = {oldText, freshText: evidenceText, oldList, original, candidate, reflection, earlierReflections,
     contextChanged, sentenceChanged, factsChanged, visibilityChanged};
 
   if (contextChanged) {

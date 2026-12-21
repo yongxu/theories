@@ -3,7 +3,8 @@ import {resolveObjectURL} from 'node:buffer';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {serializeClaim} from '../web/claim_record.mjs';
-import {receive, review} from '../web/revision_session.mjs';
+import {reviseClaim} from '../web/revision_claims.mjs';
+import {change, receive, review} from '../web/revision_session.mjs';
 
 const pickup = readFileSync(new URL('../web/reading-pickup.json', import.meta.url), 'utf8');
 const sentence = '只要「码有效」且「已到站」且「柜机可用」，就「现在能取件」。';
@@ -420,4 +421,102 @@ test('只差一条乙暂缓。收到旧副本的人仍能靠甲丙生成，收�
     if (wait) assert.equal(downloads.length, 0);
     else assert.deepEqual(JSON.parse(await downloads.pop().text()).list.actors, ['甲', '丙']);
   }
+});
+
+test('暂缓时跨题换料先保留原状。确认延续后改稿清票，仍等乙解除', async t => {
+  const {$, select, saved, vote} = await desk(t);
+  await request($, '乙暂缓');
+  const before = await saved();
+  const other = reviseClaim(twoSeats, '只要「乙现在送票」，就「两步成功」。');
+  assert.throws(() => change(before, {type: 'reconsider', text: other}), /同一件事/);
+  await select(other).finish();
+  assert.equal($('matter').hidden, false);
+  assert.match($('matter-diff').textContent, /原问/);
+  assert.match($('matter-new').textContent, /解除刹车/);
+  assert.equal($('execute').disabled, true);
+  await $('next').onclick();
+  assert.match($('error').textContent, /同一件事/);
+  await $('keep-matter').onclick();
+  assert.equal($('matter').hidden, true);
+  assert.deepEqual(await saved(), before);
+  await select(other).finish();
+  await vote('乙撤回');
+  await $('continue-matter').onclick();
+  assert.equal($('error').hidden, true, $('error').textContent);
+  assert.equal($('matter-new').textContent, '');
+  const latest = await saved();
+  assert.equal(latest.events.at(-2).type, 'withdraw');
+  const {consent} = review(latest);
+  assert.deepEqual([consent.version, consent.active, consent.paused], [3, [], ['乙']]);
+  await vote('甲同意');
+  await vote('丙同意');
+  assert.equal($('execute').disabled, true);
+  await request($, '乙解除');
+  assert.equal($('execute').disabled, false);
+});
+
+test('另开独立事项带走原包，原件上的乙暂缓仍有效，新事项从初判开始', async t => {
+  const {$, select, downloads, saved} = await desk(t);
+  await request($, '乙暂缓');
+  const original = await saved();
+  const originalText = await downloads.pop().text();
+  await select(twoSeats).finish();
+  await $('separate-matter').onclick();
+  assert.equal(await downloads.pop().text(), originalText);
+  assert.equal($('start').hidden, false);
+  assert.equal($('rules').open, false);
+  assert.equal($('rule-projection').textContent, '');
+  assert.equal($('matter-new').textContent, '');
+  assert.deepEqual($('trail').children, []);
+  $('action').value = '另核表决';
+  await $('start').onsubmit({preventDefault() {}});
+  assert.equal($('prior').hidden, false);
+  await $('prior').onclick();
+  assert.equal(await downloads.pop().text(), originalText);
+  assert.deepEqual(review(original).consent.paused, ['乙']);
+  const fresh = await saved();
+  const {consent} = review(fresh);
+  assert.deepEqual([consent.version, consent.active, consent.paused], [1, [], []]);
+  assert.equal(receive(await downloads.pop().text()).history.length, 1);
+});
+
+test('只解一席从同一份已存状态复算，不解除也不改变票数', async t => {
+  const {$, vote, downloads, saved} = await desk(t);
+  await request($, '丙暂缓');
+  const before = await saved();
+  assert.match($('rule-projection').textContent, /现在.*等丙解除。\n只由丙解除后.*规则许可/);
+  await $('proof').onclick();
+  const source = await downloads.pop().text();
+  assert.match(source, /当下判定 .*非/);
+  assert.match(source, /仅解丙判定 .*真立/);
+  assert.deepEqual(await saved(), before);
+  await vote('乙撤回');
+  assert.match($('rule-projection').textContent, /只由丙解除后.*还差 1 票/);
+  await request($, '甲暂缓');
+  assert.match($('rule-projection').textContent, /只由丙解除后.*等甲解除/);
+  await $('proof').onclick();
+  assert.match(await downloads.pop().text(), /仅解丙判定 .*非/);
+});
+
+test('足票后起草时不许诺立即可发，同稿早先写漏的条件仍可复查', async t => {
+  const {$, saved} = await desk(t);
+  $('revision').value = '先等一等';
+  $('revision').oninput();
+  assert.match($('status').textContent, /未保存/);
+  assert.equal($('execute').disabled, true);
+  await $('undo').onclick();
+  for (const key of ['reason', 'kept', 'reopen']) $('note-' + key).value = '待核';
+  for (const text of ['先查柜机', '先查到站和柜机']) {
+    $('note-next').value = text;
+    $('reflection-form').oninput();
+    assert.match($('status').textContent, /未保存/);
+    assert.equal($('execute').disabled, true);
+    await $('reflection-form').onsubmit({preventDefault() {}});
+    assert.equal($('error').hidden, true, $('error').textContent);
+    assert.equal($('execute').disabled, false);
+  }
+  const words = node => [node.textContent, ...node.children.flatMap(words)];
+  assert.ok(words($('trail')).includes('先查柜机'));
+  assert.ok(words($('trail')).includes('先查到站和柜机'));
+  assert.equal((await saved()).versions.at(-1).earlierReflections.length, 1);
 });

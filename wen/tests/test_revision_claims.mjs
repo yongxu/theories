@@ -158,3 +158,15 @@ test('禁止改写时偷换释义，不能借改写或比较绕过单份输入�
   assert.throws(() => reviewScope(bad, bad), /确认/);
   assert.throws(() => inspectClaim(JSON.stringify({...JSON.parse(first), report: {kind: 'holds'}})));
 });
+
+test('同一句同一现表，所附旧表删掉两行仍能辨认，调序不改变材料', () => {
+  const old = sample(), other = sample();
+  old.bundle.before = structuredClone(old.bundle.current);
+  old.bundle.current = structuredClone(other.bundle.before);
+  other.bundle.current = structuredClone(other.bundle.before);
+  const first = serializeClaim(old);
+  const changed = checkScope(first, serializeClaim(other), []);
+  assert.deepEqual([changed.sentenceChanged, changed.factsChanged, changed.priorChanged], [false, false, true]);
+  old.bundle.before.rows.reverse();
+  assert.equal(compareClaims(first, serializeClaim(old)).priorChanged, false);
+});

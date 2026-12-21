@@ -4,9 +4,12 @@ import {repairs} from './claim_logic.mjs';
 import {parseClaim} from './claim_parse.mjs';
 import {serializeClaim} from './claim_record.mjs';
 import {explainClaim} from './claim_words.mjs';
-import {compareClaims, inspectClaim, reviseClaim} from './revision_claims.mjs';
-import {inquiryNote, inquirySummary, showInquiry} from './inquiry_view.mjs';
-import {begin, beginInquiry, change, decisions, handoff, receive, review} from './revision_session.mjs';
+import {inspectClaim, reviewScope, reviseClaim} from './revision_claims.mjs';
+import {ruleAlternatives, seats} from './revision_consent.mjs';
+import {keys, showTrail} from './revision_trail.mjs';
+import {inquirySummary, showInquiry} from './inquiry_view.mjs';
+import {begin, beginInquiry, change, decisions, fits, handoff, issueReview, issueWindow, receive, review} from './revision_session.mjs';
+import {reviewWenz} from './review_wenz.mjs';
 import {maxBytes, serializeJson} from './reading.mjs';
 import {itemLabel} from './reading_edits.mjs';
 
@@ -33,30 +36,20 @@ function guard(run) {
     }
   };
 }
-function download(text, name) {
+function download(text, name, extension = '.json') {
   const a = el('a');
-  a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
-  a.download = name + '.json';
+  a.href = URL.createObjectURL(new Blob([text], {type: extension === '.json' ? 'application/json' : 'text/plain;charset=utf-8'}));
+  a.download = name + extension;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
 let history = [], inheritedPauses = [], round = null, source, example, loading, savedState;
-let priorRecord, checking;
+let priorRecord, importedRecord, checking, issuance;
 const examples = document.querySelectorAll('[data-example]');
-const kind = {holds: '表内成立', pending: '待核', refuted: '有反例', vacuous: '没有同真行'};
 const valueOf = v => v === null ? '未知' : v ? '是' : '否';
 const currentText = () => round ? serializeJson(round.versions.at(-1).claim) : source;
 const archive = () => handoff(round ? [...history, round] : history);
-
-function fits(rounds) {
-  try { handoff(rounds, {reserveWithdrawals: true}); }
-  catch (err) {
-    if (err instanceof TypeError && err.message.includes('1 MiB')) return false;
-    throw err;
-  }
-  return true;
-}
 
 function showTable({record, rule, report}) {
   const table = record.bundle.current;
@@ -135,7 +128,7 @@ function showPauses({paused, active, quorum}, list) {
   $('pauses').replaceChildren();
   $('pause-note').textContent = '';
   if (list) return;
-  for (const actor of ['甲', '乙', '丙']) {
+  for (const actor of seats) {
     const held = paused.includes(actor);
     const b = button(actor + (held ? '解除' : '暂缓'), () => update({type: held ? 'resume' : 'pause', actor}));
     if (held) b.className = 'resume';
@@ -147,12 +140,27 @@ function showPauses({paused, active, quorum}, list) {
     : '目前无人暂缓。试读文件不会替任何一席提出暂缓。';
 }
 
+function showProjection({current, consent}) {
+  const supported = current.report.kind === 'holds';
+  const short = consent.quorum - consent.active.length;
+  const lines = ruleAlternatives(consent, supported).map(({lift, waiting, allowed}) => {
+    const label = lift ? '只由' + lift + '解除后' : '现在';
+    const reasons = [];
+    if (!supported) reasons.push('现表未支持');
+    if (short > 0) reasons.push('还差 ' + short + ' 票');
+    if (waiting.length) reasons.push('等' + waiting.join('、') + '解除');
+    if (consent.executed) reasons.push('已生成，不能重复执行');
+    return label + '　' + (allowed ? '规则许可' : reasons.join('，')) + '。';
+  });
+  $('rule-projection').textContent = lines.join('\n');
+}
+
 function showConsent({current, consent, list}) {
   showPauses(consent, list);
   $('seat-rule').textContent = list
     ? '清单已生成，不能追改。再次下载仍保留原名单。换人可另起一轮。'
-    : '同意只针对本稿原句。生成前撤回，只把自己从本稿同意名单中移除，历史表态仍保留。其余席位足票时仍可生成，除非有人暂缓。';
-  $('single').textContent = consent.paused.length ? '仅下载此稿（不含暂缓）' : '下载此稿';
+    : '同意只针对本稿原句。撤票只移除自己的同意，历史表态仍保留。是否能生成还要看其余各席、原句与记录余量。';
+  $('single').textContent = consent.paused.length ? '仅下载此稿（不含暂缓或历稿）' : '仅下载此稿（不含历稿）';
   const n = consent.active.length;
   const enough = current.report.kind === 'holds';
   const recent = round.events.at(-1);
@@ -160,7 +168,7 @@ function showConsent({current, consent, list}) {
   $('reason').textContent = (ignored ? recent.actor + '的旧票未计入。' : '') + '门槛 ' + consent.quorum + ' 席，已有 ' + n + ' 席同意。' +
     (!enough ? '须在现表内成立，且至少有一行条件与结果同真。' : '本表支持此稿，仍需独立复查。');
   $('seats').replaceChildren();
-  for (const actor of ['甲', '乙', '丙']) {
+  for (const actor of seats) {
     const yes = consent.active.includes(actor);
     const row = el('div');
     row.className = 'line';
@@ -184,81 +192,7 @@ function showConsent({current, consent, list}) {
   }
 }
 
-const topics = {reason: '判断的根据', kept: '要保住的事', next: '下一步', reopen: '什么会让判断改变'};
-const keys = Object.keys(topics);
 const field = key => $('reflection-form').elements.namedItem(key);
-
-function reflectionNote(note, version) {
-  const details = el('details');
-  details.className = 'reflection';
-  details.append(el('summary', '稿 ' + version + ' · 本轮读者的自述'));
-  const list = el('dl');
-  for (const key of keys) list.append(el('dt', topics[key]), el('dd', note[key]));
-  details.append(list);
-  return details;
-}
-
-function showTrail() {
-  $('trail').replaceChildren();
-  $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
-  [...history, round].forEach((r, i) => {
-    const {claims, list, consent} = review(r);
-    const details = el('details');
-    details.open = i === history.length;
-    details.append(el('summary', '第 ' + (i + 1) + ' 轮 · ' + claims.length + ' 稿 · ' +
-      (list ? '已生成清单' : '未执行')));
-    details.append(el('p', '初判为「' + r.first.decision + '」。原定行动为「' + r.first.action + '」。'));
-    if (r.first.inquiry) {
-      const note = inquiryNote(r.first, claims[0].record.bundle.current);
-      if (i !== history.length || claims.length > 1) {
-        const view = el('details');
-        view.append(el('summary', '只用这次自查的读数再算'));
-        view.ontoggle = () => {
-          if (view.open && view.children.length === 1) view.append(inquirySummary(r.first, claims[0]));
-        };
-        note.append(view);
-      }
-      details.append(note);
-    }
-    const last = r.versions.at(-1).reflection;
-    details.append(el('p', last ? '末稿写下的下一步是「' + last.next + '」。' : '末稿未写下一步。'));
-    claims.forEach(({record, report}, j) => {
-      const {claim, hinted, reflection} = r.versions[j];
-      const text = serializeJson(claim);
-      const line = el('p', '稿 ' + (j + 1) + ' · ' + kind[report.kind]
-        + (hinted ? ' · 已请求提示' : '') + (reflection ? '' : ' · 未留自述') + '　' + record.sentence);
-      const b = button('另存单句', () => download(text, 'claim-' + (i + 1) + '-' + (j + 1)));
-      b.className = 'link';
-      line.append(b);
-      details.append(line);
-      if (j) {
-        const diff = compareClaims(serializeJson(r.versions[j - 1].claim), text);
-        const changes = [diff.sentenceChanged && '原话', diff.contextChanged && '语境',
-          diff.factsChanged && '表中材料', diff.visibilityChanged && '可见条件'].filter(Boolean);
-        const old = diff.beforeOnCurrent ? '前句在新表中' + kind[diff.beforeOnCurrent.kind] + '。'
-          : '语境或用词改变，不能沿用前一句的解释。';
-        details.append(el('p', (changes.length ? changes.join('、') + '有变化。' : '未见实质变化。') + old));
-      }
-      if (reflection) details.append(reflectionNote(reflection, j + 1));
-    });
-    const inherited = r.events[0].paused;
-    if (inherited) details.append(el('p', '接手时仍在暂缓的席位为' + inherited.join('、') + '。'));
-    const steps = r.events.slice(1).map((e, index) => {
-      if (e.type === 'pause' || e.type === 'resume') {
-        return '稿 ' + e.version + ' ' + e.actor + (e.type === 'pause' ? '暂缓生成' : '解除暂缓');
-      }
-      if (e.type === 'execute') return '生成清单';
-      if (e.type === 'reconsider') return '改至稿 ' + e.version;
-      const late = consent.ignored.has(index + 1);
-      return '稿 ' + e.version + ' ' + e.actor + (e.type === 'withdraw' ? '撤回' : '同意')
-        + ' #' + e.seq + (late ? '（旧消息未计）' : '');
-    });
-    if (steps.length) details.append(el('p', steps.join(' → ')));
-    if (consent.paused.length) details.append(el('p', '交出时仍在等' + consent.paused.join('、') + '解除暂缓。'));
-    details.append(el('p', '末稿计入的同意为' + (consent.active.join('、') || '零席') + '。'));
-    $('trail').prepend(details);
-  });
-}
 
 function render(resetEditor = false) {
   const state = savedState = round && review(round);
@@ -286,6 +220,9 @@ function render(resetEditor = false) {
   showTable(current);
   if (!state) {
     // On handover, remove the last reader's words even from collapsed panels.
+    $('room').hidden = true;
+    $('room').textContent = $('rule-projection').textContent = '';
+    $('rules').open = false;
     $('result').className = '';
     $('suggestions').hidden = true;
     $('hint').disabled = false;
@@ -308,9 +245,15 @@ function render(resetEditor = false) {
     $('reflection').open = false;
     restoreReflection();
   }
+  issuance = issueWindow([...history, round]);
+  const noSpace = issuance.status.startsWith('no-');
+  $('room').hidden = !noSpace;
+  $('room').textContent = noSpace ? issuance.reason + ' 请导出完整记录，留好原件后再续审。' : '';
   showHints(current);
   showConsent(state);
-  showTrail();
+  showProjection(state);
+  $('count').textContent = '共 ' + (history.length + 1) + ' 轮';
+  showTrail($('trail'), [...history, round], download);
   syncDraft();
 }
 
@@ -328,31 +271,35 @@ function reflectionDirty() {
   return keys.some(key => field(key).value !== (note?.[key] ?? ''));
 }
 function syncDraft() {
-  const pending = dirty(), reading = loading?.id === 'replacement';
+  const pending = dirty(), reading = loading?.id === 'replacement', deciding = loading?.id === 'matter';
   const {consent, current, ready, list} = savedState;
   const unavailable = {refuted: '原话有反例', pending: '仍有未决情形', vacuous: '没有同真行'};
   const waiting = consent.paused.length > 0;
   const progress = waiting ? consent.paused.join('、') + '已暂缓生成' : unavailable[current.report.kind];
   $('status').textContent = list ? '已生成清单' : reading ? (waiting ? '已暂缓，正在读取新材料' : '正在读取新材料，仍可撤回')
     : progress ?? (ready ? '可以生成清单' : '还需 ' + (consent.quorum - consent.active.length) + ' 席同意');
-  $('open').disabled = reading;
+  if (issuance.status.startsWith('no-') && !reading) $('status').textContent = '暂时不能生成';
+  if (deciding) $('status').textContent = '待确认新材料属于哪件事';
+  $('open').disabled = reading || deciding;
   const writing = reflectionDirty();
   const unsaved = pending || writing;
+  if (unsaved && !reading && !deciding && !waiting) $('status').textContent = '有未保存的修改，暂不能生成';
   // A reflection belongs to the saved sentence, never to its unsaved replacement.
   const note = round.versions.at(-1).reflection;
   const status = '· 稿 ' + round.versions.length + ' · ' +
     (writing ? '尚未保存' : pending ? '请先保存新稿或放弃修改' : note ? '已保存' : '可选');
   if ($('reflection-state').textContent !== status) $('reflection-state').textContent = status;
   $('reflection-state').className = unsaved ? 'draft' : '';
-  $('reflection-fields').disabled = reading || pending || !!list;
+  $('reflection-fields').disabled = reading || deciding || pending || !!list;
   $('reflection-save').disabled = $('reflection-undo').disabled = !writing;
-  $('revision').disabled = writing;
-  for (const b of $('suggestions').querySelectorAll('button')) b.disabled = writing;
+  $('revision').disabled = writing || deciding;
+  for (const b of $('suggestions').querySelectorAll('button')) b.disabled = writing || deciding;
   $('unsaved').hidden = !pending;
   $('revise').disabled = !pending;
-  for (const id of ['save', 'single', 'replace', 'next']) $(id).disabled = unsaved;
+  $('save').disabled = $('single').disabled = $('proof').disabled = unsaved;
+  $('replace').disabled = $('next').disabled = unsaved || deciding;
   for (const button of $('seats').querySelectorAll('[data-positive=true]')) button.disabled = pending;
-  $('execute').disabled = reading || unsaved || !(ready || list);
+  $('execute').disabled = reading || deciding || unsaved || !(issuance.status === 'ready' || list);
   $('execute').textContent = writing ? '先保存自述或放弃修改' : pending ? '先保存新稿或放弃修改'
     : list ? '再次下载复核清单' : waiting ? '等待解除暂缓' : '生成并下载复核清单';
 }
@@ -384,6 +331,10 @@ function setExample(id) {
 }
 
 function update(command, replaced = false) {
+  if (loading?.id === 'matter' && !['withdraw', 'pause', 'resume', 'endorse', 'redeliver', 'hint'].includes(command.type)
+      && !(command.type === 'reconsider' && command.sameMatter)) {
+    throw new Error('请先确认新材料是否仍属同一件事。');
+  }
   if (loading?.id === 'replacement' && command.type === 'execute') {
     throw new Error('正在读取新材料，暂不能生成清单。');
   }
@@ -393,30 +344,36 @@ function update(command, replaced = false) {
   if (dirty() && !['withdraw', 'pause', 'resume', 'reconsider', 'hint'].includes(command.type)) {
     throw new Error('请先保存新稿或放弃修改。');
   }
-  const next = change(round, command);
-  // Keep the complete artifact exportable before committing any new step.
-  let text;
-  try { text = handoff([...history, next], {reserveWithdrawals: true}); }
-  catch (error) {
-    if (!error.message.includes('1 MiB')) throw error;
-    throw new Error('这一步连同预留的撤回和解除空间会超过 1 MiB。操作未生效，请导出记录或精简自述。');
+  const issuing = command.type === 'execute';
+  const issued = issuing && issueReview([...history, round]);
+  const next = issuing ? issued.round : change(round, command);
+  if (!issuing && !fits([...history, next])) {
+    throw new Error('这一步连同预留的撤回和解除空间会超过 1 MiB。操作未生效，请导出记录，留好原件。');
   }
   // The same question can now have different rules. Drop the old caption
   // only after a replacement has passed validation and fits in the archive.
   if (replaced) setExample(undefined);
   round = next;
   // A new draft supersedes the read. A withdrawal stays in this draft's history.
-  if (command.type === 'reconsider') loading = null;
+  if (command.type === 'reconsider') clearLoad();
   if (command.type === 'reflect') restoreReflection();
   render(command.type === 'reconsider');
-  return text;
+  if (issued) return issued.text;
+}
+function clearLoad() {
+  loading = null;
+  $('matter').hidden = true;
+  $('matter-new').textContent = $('matter-diff').textContent = '';
 }
 function startLoad(id) {
+  if (loading?.id === 'matter') throw new Error('请先处理正在核对的新材料。');
   loading = {id};
   if (round) syncDraft();
   return loading;
 }
 function load(input, id, passing = false) {
+  if (passing && loading?.id === 'matter') throw new Error('请先确认新材料是否仍属同一件事。');
+  if (passing && dirty()) throw new Error('请先保存新稿或放弃修改。');
   if (reflectionDirty()) throw new Error('请先保存本稿自述或放弃这次修改。');
   const next = receive(input);
   // A new round copies the entire last claim. Probe the smallest legal entry
@@ -430,8 +387,9 @@ function load(input, id, passing = false) {
   $('inspect').disabled = $('commit').disabled = full;
   $('capacity').hidden = !full;
   priorRecord = null;
-  loading = null;
+  clearLoad();
   history = next.history;
+  importedRecord = history.length ? input : null;
   inheritedPauses = next.paused;
   setExample(id);
   source = next.text;
@@ -507,9 +465,11 @@ function startInquiry(first, quorum, fresh) {
 
 function enterRound(next, fresh) {
   if (fresh) {
-    priorRecord = archive();
+    // Preserve the original file, including a list from an older issuer.
+    priorRecord = importedRecord;
     history = [];
   }
+  importedRecord = null;
   loading = null;
   clearInquiry();
   round = next;
@@ -566,8 +526,7 @@ $('single').onclick = guard(() => download(currentText(), 'claim'));
 $('save').onclick = guard(() => download(archive(), 'review-history'));
 $('prior').onclick = guard(() => download(priorRecord, 'prior-history'));
 $('execute').onclick = guard(() => {
-  const text = review(round).list ? archive() : update({type: 'execute'});
-  download(text, 'review-list');
+  download(savedState.list ? archive() : update({type: 'execute'}), 'review-list');
 });
 $('next').onclick = guard(() => load(archive(), example, true));
 $('open').onclick = () => $('file').click();
@@ -599,8 +558,45 @@ for (const id of ['file', 'replacement']) $(id).onchange = guard(async () => {
     if (canLeave()) load(text);
   } else {
     if (dirty()) throw new Error('请先保存新稿或放弃修改。');
+    if (savedState.consent.paused.length) {
+      const {changed, differences} = reviewScope(currentText(), text);
+      if (changed) {
+        const {record} = inspectClaim(text);
+        const {question, observer, scope} = record.bundle.current;
+        loading = {id: 'matter', text};
+        $('matter-diff').textContent = differences.join('、') + '有变化。原稿仍保留，可继续撤票。';
+        $('matter-new').textContent = [question, observer + ' · ' + scope, record.sentence].join('\n');
+        $('matter').hidden = false;
+        syncDraft();
+        $('matter-title').focus();
+        return;
+      }
+    }
     update({type: 'reconsider', text}, true);
   }
+});
+$('continue-matter').onclick = guard(() => {
+  if (loading?.id !== 'matter') return;
+  update({type: 'reconsider', text: loading.text, sameMatter: true}, true);
+});
+$('keep-matter').onclick = guard(() => {
+  if (loading?.id !== 'matter') return;
+  clearLoad();
+  syncDraft();
+});
+$('separate-matter').onclick = guard(() => {
+  if (loading?.id !== 'matter') return;
+  if (priorRecord && !window.confirm('另开后，本页无法再取回先前未并入的记录。已另存那一份吗？')) return;
+  const backup = archive();
+  const {text} = loading;
+  download(backup, 'original-review');
+  load(text);
+  priorRecord = backup;
+});
+$('proof').onclick = guard(() => {
+  if (!round || dirty() || reflectionDirty()) throw new Error('请先确认本稿。');
+  const {consent, current} = savedState;
+  download(reviewWenz(consent, current.report.kind === 'holds'), 'review', '.wenz');
 });
 const initial = new URLSearchParams(location.search).get('example');
 guard(() => choose(['prw', 'vote', 'brake'].includes(initial) ? initial : 'pickup'))();
