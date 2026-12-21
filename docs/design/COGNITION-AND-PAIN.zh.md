@@ -4,6 +4,8 @@
 
 **续查。** [从相遇中的同时作用重新看心智](MIND-IN-RELATION.zh.md#web)。旧图七项各自成立，尚缺共同转移。新证分开了[相合、使对方同意和预测对方的反应](MIND-IN-RELATION.zh.md#tom)。[独立旧工作区](MIND-IN-RELATION.zh.md#sources)已补入上次选集缺少的构建配置和依赖。
 
+[共同用一份时间会怎样？](MIND-COMPLETENESS.zh.md#time) 已有一类共享资源排程的充要条件，并能检验发问前先服务、回答中包含沉默的流程。旧七个过程与这类排程的对应仍需分别说明。
+
 <a id="ren"></a>
 ## 先留下 Ren 的猜想
 
