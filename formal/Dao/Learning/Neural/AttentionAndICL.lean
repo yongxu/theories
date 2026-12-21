@@ -1003,5 +1003,258 @@ abbrev softmaxDobrushinRankCollapse := @fixedKernelPowerTvMixing
 /-- Compatibility alias for `positionBlindAttentionBigramWall` (former name `singleLayerBigramWall`). -/
 abbrev singleLayerBigramWall := @positionBlindAttentionBigramWall
 
+/-! ## 6. Single-Winner Discrete GD Wakeup-Time Lower Bound (T6.2)
+
+Extends `highBetaSoftmaxGradientSuffocation` to the joint `(q, {k_j})` gradient bounds under
+single-winner dominance (`Δ = s_{i₀} - max_{j ≠ i₀} s_j > 0`) and proves the discrete-time
+telescoping lower bound `exp (β * Δ 0) - T * (η * β^2 * C) ≤ exp (β * Δ T)` via `1 + x ≤ exp x`.
+Scope caveat: this bound requires one winning key `i₀` to dominate all others by margin `Δ`;
+when two or more active keys share `O(1)` attention mass, `∇_q ℓ` need not be exponentially
+suppressed. Known prior: softmax saturation; the contribution is the discrete wakeup-time
+translation for preserved-but-unselected memory slots. -/
+
+private theorem eucNormFinsetSumLe {α : Type*} {d : ℕ} (s : Finset α) (f : α → Fin d → ℝ) :
+    eucNorm (fun r => ∑ a ∈ s, f a r) ≤ ∑ a ∈ s, eucNorm (f a) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp [eucNorm, eucSqNorm, eucDot]
+  | @insert a s ha ih =>
+    have hEq : (fun r => ∑ b ∈ insert a s, f b r) = f a + (fun r => ∑ b ∈ s, f b r) := by
+      funext r
+      simp [Finset.sum_insert ha]
+    rw [hEq, Finset.sum_insert ha]
+    exact le_trans (eucNormAddLe _ _) (add_le_add le_rfl ih)
+
+private theorem eucNormSmul {d : ℕ} (c : ℝ) (x : Fin d → ℝ) :
+    eucNorm (fun r => c * x r) = |c| * eucNorm x := by
+  have hsq : eucSqNorm (fun r => c * x r) = c ^ 2 * eucSqNorm x := by
+    unfold eucSqNorm eucDot
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun r _ => by ring
+  unfold eucNorm
+  rw [hsq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
+
+private theorem eucNormSubLe {d : ℕ} (x y : Fin d → ℝ) :
+    eucNorm (fun r => x r - y r) ≤ eucNorm x + eucNorm y := by
+  have hEq : (fun r => x r - y r) = x + (fun r => (-1 : ℝ) * y r) := by
+    funext r; simp only [Pi.add_apply]; ring
+  rw [hEq]
+  calc eucNorm (x + fun r => (-1 : ℝ) * y r)
+      ≤ eucNorm x + eucNorm (fun r => (-1 : ℝ) * y r) := eucNormAddLe _ _
+    _ = eucNorm x + |(-1 : ℝ)| * eucNorm y := by rw [eucNormSmul]
+    _ = eucNorm x + eucNorm y := by norm_num
+
+/-- **Joint `(q, {k_j})` Gradient Suppression Under Single-Winner Dominance:**
+When one winning slot `i₀` leads every other slot by logit margin `Δ > 0` at inverse temperature
+`β ≥ 0`, with bounded values `‖v_j‖ ≤ V`, bounded keys `‖k_j‖ ≤ K`, and bounded downstream gradient
+`‖g‖ ≤ G`:
+1. Forward influence of perturbing any unselected value `v_j` (`j ≠ i₀`) is `≤ exp (-β * Δ) * ‖δv‖`.
+2. Output distance to the winning value is `‖o - v_{i₀}‖ ≤ 2 * V * (n - 1) * exp (-β * Δ)`.
+3. Every unselected key gradient scalar satisfies `|β * p_j * ⟪g, v_j - o⟫| ≤ 2 * β * G * V * exp (-β * Δ)`.
+4. The winning key gradient scalar satisfies `|β * p_{i₀} * ⟪g, v_{i₀} - o⟫| ≤ 2 * β * G * V * (n - 1) * exp (-β * Δ)`.
+5. The query gradient norm satisfies `‖∇_q ℓ‖ ≤ 4 * β * G * V * K * (n - 1) * exp (-β * Δ)`. -/
+theorem singleWinnerAttentionGradBound {n d : ℕ} (hn : 1 ≤ n) (i₀ : Fin n)
+    (scores : Fin n → ℝ) {Δ β G V K : ℝ} (hΔ : 0 < Δ) (hβ : 0 ≤ β)
+    (hG : 0 ≤ G) (hV : 0 ≤ V)
+    (hGap : ∀ j : Fin n, j ≠ i₀ → Δ ≤ scores i₀ - scores j)
+    (v : Fin n → Fin d → ℝ) (k : Fin n → Fin d → ℝ) (g : Fin d → ℝ)
+    (hv : ∀ j, eucNorm (v j) ≤ V) (hk : ∀ j, eucNorm (k j) ≤ K) (hg : eucNorm g ≤ G) :
+    let p : Fin n → ℝ := softmaxWeight (fun i => β * scores i)
+    let o : Fin d → ℝ := fun r => ∑ j : Fin n, p j * v j r
+    (∀ j : Fin n, j ≠ i₀ → ∀ δv : Fin d → ℝ,
+      eucNorm (fun r => p j * δv r) ≤ Real.exp (-β * Δ) * eucNorm δv) ∧
+    eucNorm (fun r => o r - v i₀ r) ≤ 2 * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) ∧
+    (∀ j : Fin n, j ≠ i₀ →
+      |β * p j * eucDot g (fun r => v j r - o r)| ≤ 2 * β * G * V * Real.exp (-β * Δ)) ∧
+    |β * p i₀ * eucDot g (fun r => v i₀ r - o r)| ≤
+      2 * β * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) ∧
+    eucNorm (fun r => β * ∑ j : Fin n, p j * eucDot g (fun s => v j s - o s) * k j r) ≤
+      4 * β * G * V * K * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+  intro p o
+  have hSuf := highBetaSoftmaxGradientSuffocation hn i₀ scores hΔ hGap
+  have hOff : ∀ j : Fin n, j ≠ i₀ → p j ≤ Real.exp (-β * Δ) := fun j hj => hSuf.1 β hβ j hj
+  have hComp : 1 - p i₀ ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ) := hSuf.2.1 β hβ
+  have hpPos : ∀ j, 0 ≤ p j := fun j => (softmaxWeightPos hn (fun i => β * scores i) j).le
+  have hpLe1 : ∀ j, p j ≤ 1 := fun j => softmaxWeightLeOne hn (fun i => β * scores i) j
+  have hpSum : ∑ j : Fin n, p j = 1 := softmaxWeightSumOne hn (fun i => β * scores i)
+  have hNormO : eucNorm o ≤ V := by
+    calc eucNorm o
+        ≤ ∑ j : Fin n, eucNorm (fun r => p j * v j r) := eucNormFinsetSumLe _ _
+      _ = ∑ j : Fin n, p j * eucNorm (v j) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [eucNormSmul, abs_of_nonneg (hpPos j)]
+      _ ≤ ∑ j : Fin n, p j * V :=
+          Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hv j) (hpPos j)
+      _ = (∑ j : Fin n, p j) * V := (Finset.sum_mul _ _ _).symm
+      _ = V := by rw [hpSum, one_mul]
+  have hFwd : ∀ j : Fin n, j ≠ i₀ → ∀ δv : Fin d → ℝ,
+      eucNorm (fun r => p j * δv r) ≤ Real.exp (-β * Δ) * eucNorm δv := by
+    intro j hj δv
+    rw [eucNormSmul, abs_of_nonneg (hpPos j)]
+    exact mul_le_mul_of_nonneg_right (hOff j hj) (eucNormNonneg δv)
+  have hOutDist : eucNorm (fun r => o r - v i₀ r) ≤ 2 * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+    have hDiffEq : (fun r => o r - v i₀ r) =
+        fun r => ∑ j ∈ Finset.univ.erase i₀, p j * (v j r - v i₀ r) := by
+      funext r
+      have h1 : o r - v i₀ r = ∑ j : Fin n, p j * (v j r - v i₀ r) := by
+        simp only [o, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hpSum, one_mul]
+      rw [h1, ← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
+      simp
+    rw [hDiffEq]
+    have hEraseSum : ∑ j ∈ Finset.univ.erase i₀, p j = 1 - p i₀ := by
+      have h := Finset.add_sum_erase Finset.univ p (Finset.mem_univ i₀)
+      linarith
+    calc eucNorm (fun r => ∑ j ∈ Finset.univ.erase i₀, p j * (v j r - v i₀ r))
+        ≤ ∑ j ∈ Finset.univ.erase i₀, eucNorm (fun r => p j * (v j r - v i₀ r)) :=
+          eucNormFinsetSumLe _ _
+      _ = ∑ j ∈ Finset.univ.erase i₀, p j * eucNorm (fun r => v j r - v i₀ r) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [eucNormSmul, abs_of_nonneg (hpPos j)]
+      _ ≤ ∑ j ∈ Finset.univ.erase i₀, p j * (2 * V) := by
+          refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left ?_ (hpPos j)
+          calc eucNorm (fun r => v j r - v i₀ r)
+              ≤ eucNorm (v j) + eucNorm (v i₀) := eucNormSubLe _ _
+            _ ≤ V + V := add_le_add (hv j) (hv i₀)
+            _ = 2 * V := by ring
+      _ = (∑ j ∈ Finset.univ.erase i₀, p j) * (2 * V) := (Finset.sum_mul _ _ _).symm
+      _ = (1 - p i₀) * (2 * V) := by rw [hEraseSum]
+      _ ≤ (((n : ℝ) - 1) * Real.exp (-β * Δ)) * (2 * V) :=
+          mul_le_mul_of_nonneg_right hComp (by linarith)
+      _ = 2 * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by ring
+  have hKeyOff : ∀ j : Fin n, j ≠ i₀ →
+      |β * p j * eucDot g (fun r => v j r - o r)| ≤ 2 * β * G * V * Real.exp (-β * Δ) := by
+    intro j hj
+    rw [abs_mul, abs_mul, abs_of_nonneg hβ, abs_of_nonneg (hpPos j)]
+    have hDot : |eucDot g (fun r => v j r - o r)| ≤ 2 * G * V := by
+      calc |eucDot g (fun r => v j r - o r)|
+          ≤ eucNorm g * eucNorm (fun r => v j r - o r) := absEucDotLeMulEucNorm _ _
+        _ ≤ G * (eucNorm (v j) + eucNorm o) :=
+            mul_le_mul hg (eucNormSubLe _ _) (eucNormNonneg _) hG
+        _ ≤ G * (V + V) := mul_le_mul_of_nonneg_left (add_le_add (hv j) hNormO) hG
+        _ = 2 * G * V := by ring
+    calc β * p j * |eucDot g (fun r => v j r - o r)|
+        ≤ β * Real.exp (-β * Δ) * (2 * G * V) := by
+          refine mul_le_mul (mul_le_mul_of_nonneg_left (hOff j hj) hβ) hDot (abs_nonneg _) ?_
+          positivity
+      _ = 2 * β * G * V * Real.exp (-β * Δ) := by ring
+  have hKeyWin : |β * p i₀ * eucDot g (fun r => v i₀ r - o r)| ≤
+      2 * β * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+    rw [abs_mul, abs_mul, abs_of_nonneg hβ, abs_of_nonneg (hpPos i₀)]
+    have hSym : eucNorm (fun r => v i₀ r - o r) = eucNorm (fun r => o r - v i₀ r) := by
+      have hNeg : (fun r => v i₀ r - o r) = fun r => (-1 : ℝ) * (o r - v i₀ r) := by
+        funext r; ring
+      rw [hNeg, eucNormSmul]; norm_num
+    have hDot : |eucDot g (fun r => v i₀ r - o r)| ≤
+        2 * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+      calc |eucDot g (fun r => v i₀ r - o r)|
+          ≤ eucNorm g * eucNorm (fun r => v i₀ r - o r) := absEucDotLeMulEucNorm _ _
+        _ = eucNorm g * eucNorm (fun r => o r - v i₀ r) := by rw [hSym]
+        _ ≤ G * (2 * V * ((n : ℝ) - 1) * Real.exp (-β * Δ)) :=
+            mul_le_mul hg hOutDist (eucNormNonneg _) hG
+        _ = 2 * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by ring
+    have hN1 : (0 : ℝ) ≤ (n : ℝ) - 1 := by
+      have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+      linarith
+    calc β * p i₀ * |eucDot g (fun r => v i₀ r - o r)|
+        ≤ β * 1 * (2 * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ)) := by
+          refine mul_le_mul (mul_le_mul_of_nonneg_left (hpLe1 i₀) hβ) hDot (abs_nonneg _) ?_
+          positivity
+      _ = 2 * β * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by ring
+  have hQuery : eucNorm (fun r => β * ∑ j : Fin n, p j * eucDot g (fun s => v j s - o s) * k j r) ≤
+      4 * β * G * V * K * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+    have hRewrite : (fun r => β * ∑ j : Fin n, p j * eucDot g (fun s => v j s - o s) * k j r) =
+        fun r => ∑ j : Fin n, (β * p j * eucDot g (fun s => v j s - o s)) * k j r := by
+      funext r
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => by ring
+    rw [hRewrite]
+    have hTerm : ∀ j, eucNorm (fun r => (β * p j * eucDot g (fun s => v j s - o s)) * k j r) =
+        |β * p j * eucDot g (fun s => v j s - o s)| * eucNorm (k j) :=
+      fun j => eucNormSmul _ _
+    have hCard : ((Finset.univ.erase i₀).card : ℝ) = (n : ℝ) - 1 := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_fin,
+        Nat.cast_sub hn, Nat.cast_one]
+    calc eucNorm (fun r => ∑ j : Fin n, (β * p j * eucDot g (fun s => v j s - o s)) * k j r)
+        ≤ ∑ j : Fin n, eucNorm (fun r => (β * p j * eucDot g (fun s => v j s - o s)) * k j r) :=
+          eucNormFinsetSumLe _ _
+      _ = ∑ j : Fin n, |β * p j * eucDot g (fun s => v j s - o s)| * eucNorm (k j) :=
+          Finset.sum_congr rfl fun j _ => hTerm j
+      _ = |β * p i₀ * eucDot g (fun s => v i₀ s - o s)| * eucNorm (k i₀) +
+          ∑ j ∈ Finset.univ.erase i₀,
+            |β * p j * eucDot g (fun s => v j s - o s)| * eucNorm (k j) :=
+          (Finset.add_sum_erase _ _ (Finset.mem_univ i₀)).symm
+      _ ≤ (2 * β * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ)) * K +
+          ∑ _j ∈ Finset.univ.erase i₀, (2 * β * G * V * Real.exp (-β * Δ)) * K := by
+          refine add_le_add ?_ (Finset.sum_le_sum fun j hj => ?_)
+          · exact mul_le_mul hKeyWin (hk i₀) (eucNormNonneg _) (by
+              have : (0 : ℝ) ≤ (n : ℝ) - 1 := by
+                have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+                linarith
+              positivity)
+          · exact mul_le_mul (hKeyOff j (Finset.mem_erase.mp hj).1) (hk j) (eucNormNonneg _)
+              (by positivity)
+      _ = (2 * β * G * V * ((n : ℝ) - 1) * Real.exp (-β * Δ)) * K +
+          ((Finset.univ.erase i₀).card : ℝ) * ((2 * β * G * V * Real.exp (-β * Δ)) * K) := by
+          simp
+      _ = 4 * β * G * V * K * ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+          rw [hCard]; ring
+  exact ⟨hFwd, hOutDist, hKeyOff, hKeyWin, hQuery⟩
+
+/-- **Single-Step Exponential Gap Retention (`singleWinnerWakeupStepBound`):**
+From `Δ_{t+1} ≥ Δ_t - c * exp (-β * Δ_t)` with `β ≥ 0`, `1 + x ≤ exp x` gives
+`exp (β * Δ_{t+1}) ≥ exp (β * Δ_t) - β * c` without any ODE approximation. -/
+theorem singleWinnerWakeupStepBound {β c Δ₀ Δ₁ : ℝ} (hβ : 0 ≤ β)
+    (hstep : Δ₀ - c * Real.exp (-β * Δ₀) ≤ Δ₁) :
+    Real.exp (β * Δ₀) - β * c ≤ Real.exp (β * Δ₁) := by
+  have h1 : 1 - β * c * Real.exp (-β * Δ₀) ≤ Real.exp (-β * c * Real.exp (-β * Δ₀)) := by
+    have := Real.add_one_le_exp (-β * c * Real.exp (-β * Δ₀))
+    linarith
+  have hpos : 0 < Real.exp (β * Δ₀) := Real.exp_pos _
+  have hcancel : Real.exp (β * Δ₀) * Real.exp (-β * Δ₀) = 1 := by
+    rw [← Real.exp_add]; simp
+  calc Real.exp (β * Δ₀) - β * c
+      = Real.exp (β * Δ₀) * (1 - β * c * Real.exp (-β * Δ₀)) := by
+        have : Real.exp (β * Δ₀) * (β * c * Real.exp (-β * Δ₀)) =
+            β * c * (Real.exp (β * Δ₀) * Real.exp (-β * Δ₀)) := by ring
+        rw [mul_sub, mul_one, this, hcancel, mul_one]
+    _ ≤ Real.exp (β * Δ₀) * Real.exp (-β * c * Real.exp (-β * Δ₀)) :=
+        mul_le_mul_of_nonneg_left h1 hpos.le
+    _ = Real.exp (β * (Δ₀ - c * Real.exp (-β * Δ₀))) := by
+        rw [← Real.exp_add]; congr 1; ring
+    _ ≤ Real.exp (β * Δ₁) :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hstep hβ)
+
+/-- **Discrete GD Wakeup-Time Lower Bound (`singleWinnerDiscreteGDWakeupWall`, T6.2):**
+If a single-winner attention gap sequence satisfies `Δ (t + 1) ≥ Δ t - η * β * C * exp (-β * Δ t)`
+for every `t < T` (with `β ≥ 0`), then:
+1. `exp (β * Δ 0) - T * (η * β^2 * C) ≤ exp (β * Δ T)`.
+2. Consequently, whenever `Δ T ≤ 0` (the gap closes) and `η * β^2 * C > 0`, the number of steps
+   satisfies `T ≥ (exp (β * Δ 0) - 1) / (η * β^2 * C)`. -/
+theorem singleWinnerDiscreteGDWakeupWall {β η C : ℝ} (hβ : 0 ≤ β) (Δ : ℕ → ℝ) (T : ℕ)
+    (hsteps : ∀ t, t < T → Δ t - η * β * C * Real.exp (-β * Δ t) ≤ Δ (t + 1)) :
+    Real.exp (β * Δ 0) - (T : ℝ) * (η * β ^ 2 * C) ≤ Real.exp (β * Δ T) ∧
+    (0 < η * β ^ 2 * C → Δ T ≤ 0 →
+      (Real.exp (β * Δ 0) - 1) / (η * β ^ 2 * C) ≤ (T : ℝ)) := by
+  have hMain : ∀ k : ℕ, k ≤ T →
+      Real.exp (β * Δ 0) - (k : ℝ) * (η * β ^ 2 * C) ≤ Real.exp (β * Δ k) := by
+    intro k
+    induction k with
+    | zero => intro _; simp
+    | succ k ih =>
+      intro hk
+      have hPrev := ih (Nat.le_of_succ_le hk)
+      have hStep := singleWinnerWakeupStepBound (c := η * β * C) hβ (hsteps k hk)
+      have hRate : β * (η * β * C) = η * β ^ 2 * C := by ring
+      rw [hRate] at hStep
+      push_cast
+      linarith
+  have hT := hMain T le_rfl
+  refine ⟨hT, fun hpos hclose => ?_⟩
+  have hExpLe : Real.exp (β * Δ T) ≤ 1 := by
+    rw [← Real.exp_zero]
+    exact Real.exp_le_exp.mpr (mul_nonpos_of_nonneg_of_nonpos hβ hclose)
+  rw [div_le_iff₀ hpos]
+  linarith
 
 end Dao.Learning.Neural.AttentionAndICL

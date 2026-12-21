@@ -7,6 +7,7 @@ import Dao.Learning.Neural.CompressionAndGrokking
 import Dao.Learning.Neural.CompressionBridge
 import Dao.Learning.Neural.EoSConeProjection
 import Dao.Learning.Neural.EoSHypocoerciveTube
+import Dao.Learning.Neural.SymmetrySplitting
 
 /-!
 # Learning Dynamics & Representational Obstructions Barrel (`Dao.Learning`, Rank 2)
