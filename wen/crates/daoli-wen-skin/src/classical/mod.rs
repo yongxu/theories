@@ -23,9 +23,11 @@
 //!   [`daoli_wen_ti::FaceId`] and [`daoli_wen_ti::RootId`] must come out bit
 //!   for bit.
 //!
-//! No brackets, no ASCII, no `->`, `=>`, `:`, `@`; the only marks are
+//! For signatures: no brackets, no ASCII, no `->`, `=>`, `:`, `@`; the only marks are
 //! `。，、；`. Grouping comes from particles, fixed order and naming steps.
 
+/// Authored definitions, pointwise equations and proofs for self-maps.
+pub mod art;
 pub mod complete;
 mod lexer;
 mod notation;

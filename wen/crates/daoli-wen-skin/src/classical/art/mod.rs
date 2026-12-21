@@ -1,0 +1,467 @@
+//! A bounded authoring fragment for endomorphisms. See ART.zh.md.
+mod expr;
+mod proof;
+mod seal;
+mod witness;
+
+use alloc::{format, string::String, vec, vec::Vec};
+use expr::{Definition, Expr, Form, Scope};
+
+/// Both editions have been admitted separately over the existing bootstrap.
+pub struct Page {
+    pub chinese: String,
+    pub english: String,
+    pub face: String,
+    pub root: String,
+    pub readings: Vec<Reading>,
+}
+
+/// A sentence together with its operative reading or a concrete witness.
+pub struct Reading {
+    pub sentence: usize,
+    pub title: String,
+    pub detail: String,
+}
+
+type Read<T> = Result<T, String>;
+
+fn parameters(slots: &[&str]) -> String {
+    let mut out = String::from("[境 : (型 零)]");
+    for k in 0..slots.len() {
+        out.push_str(&format!(" [法{k} : (箭 境 境)]"));
+    }
+    out
+}
+
+fn point(names: &[&str]) -> &'static str {
+    if names.contains(&"x") {
+        "x₀"
+    } else {
+        "x"
+    }
+}
+
+fn explain(word: &[usize], names: &[&str]) -> String {
+    let mut x = String::from(point(names));
+    for &i in word {
+        x = format!("{}({x})", names[i]);
+    }
+    x
+}
+
+fn rows(word: &[usize], names: &[&str]) -> String {
+    if word.is_empty() {
+        return "不动".into();
+    }
+    word.iter().map(|&i| names[i]).collect::<Vec<_>>().join(" → ")
+}
+
+fn bind<'a>(scope: &Scope, s: &'a str) -> Read<(Vec<&'a str>, &'a str)> {
+    let (head, body) = s
+        .trim()
+        .strip_prefix('凡')
+        .and_then(|t| t.split_once('，'))
+        .ok_or("请写明所论的法，如「凡甲、乙皆为法，…」。")?;
+    let list = head
+        .trim()
+        .strip_suffix("皆为法")
+        .or_else(|| head.trim().strip_suffix("为法"))
+        .ok_or("请在法名后写「为法」或「皆为法」。")?;
+    let names: Vec<_> = list.split('、').map(str::trim).collect();
+    if !(1..=3).contains(&names.len()) {
+        return Err("每句所论一至三法，名字用「、」隔开。".into());
+    }
+    for (i, &n) in names.iter().enumerate() {
+        if !expr::name(n) || names[..i].contains(&n) || scope.occupied(n) {
+            return Err(format!(
+                "「{n}」与句法或已有的名字相冲。请改用未占用的单字、英文名或希腊字母。"
+            ));
+        }
+    }
+    Ok((names, body.trim()))
+}
+
+impl Scope {
+    fn occupied(&self, name: &str) -> bool {
+        self.defs.iter().any(|d| d.name == name)
+            || self
+                .forms
+                .iter()
+                .any(|f| f.sign == name || (!f.sign.is_ascii() && name.contains(&f.sign)))
+    }
+
+    fn definition(&mut self, s: &str) -> Read<(String, String)> {
+        if self.defs.len() >= 12 {
+            return Err("每篇至多十二个定义。".into());
+        }
+        let (slots, body) = bind(self, s)?;
+        let (rhs, name) = body.rsplit_once("，谓之").ok_or("请在做法后写「，谓之某」。")?;
+        let name = name.trim();
+        if !expr::name(name)
+            || self.occupied(name)
+            || slots.contains(&name)
+            || ["甲", "乙", "丙"].contains(&name)
+        {
+            return Err(format!(
+                "「{name}」不宜作新法名。请另取一个未占用的名字，避开甲、乙、丙、恒。"
+            ));
+        }
+        let term = self.read(rhs, &slots)?;
+        let word = term.word(self)?;
+        used(&word, &slots)?;
+        let args = parameters(&slots);
+        let body = term.native(self, "境", "法", "原");
+        let calls = (0..slots.len()).map(|k| format!(" 法{k}")).collect::<String>();
+        let flat = proof::apply(&word, "原");
+        let native = format!("(出 用 透 术{name} (理) ({args} [原 : 境]) : 境 := {body})\n\
+            (出 律 藏 展{name} (理) ({args} [原 : 境]) : ((@ 同 1) 境 (术{name} 境{calls} 原) {flat}) := ((@ 同反 1) 境 {flat}))");
+        self.defs.push(Definition {
+            name: name.into(),
+            arity: slots.len(),
+            word: word.clone(),
+        });
+        Ok((
+            native,
+            format!(
+                "{}({}) 施于 {}，得 {}。\n依次施行　{}",
+                name,
+                slots.join(", "),
+                point(&slots),
+                explain(&word, &slots),
+                rows(&word, &slots)
+            ),
+        ))
+    }
+
+    // Only forms with marked holes are admitted. A local sign consumes one
+    // complete symbol or one ASCII word. It cannot change an earlier sentence.
+    fn notation(&mut self, s: &str) -> Read<String> {
+        if self.forms.len() >= 12 {
+            return Err("一篇至多约定十二种写法。".into());
+        }
+        let (form, rhs) = s
+            .strip_prefix('「')
+            .and_then(|t| t.strip_suffix('也'))
+            .and_then(|t| t.split_once("」者，"))
+            .ok_or("约定记号可写「甲²」者，叠(甲)也。")?;
+        let form = form.trim();
+        let prefix = !form.starts_with(['甲', '乙']);
+        let (unary, reversed, sign) = if let Some(t) = form.strip_prefix('甲') {
+            match t.strip_suffix('乙') {
+                Some(x) => (false, false, x.trim()),
+                None => (true, false, t.trim()),
+            }
+        } else if let Some(t) = form.strip_prefix('乙').and_then(|t| t.strip_suffix('甲')) {
+            (false, true, t.trim())
+        } else if let Some(t) = form.strip_suffix('甲') {
+            (true, false, t.trim())
+        } else {
+            return Err("请用甲标出空位。两处空位分别用甲、乙标出。".into());
+        };
+        let symbols = "∘▷◁⨟⋆⋄⊙⊗⊕⋅·★◇⊚∗⊳≫≪→←↦↝⨾⟶⁰¹²³⁴⁵⁶⁷⁸⁹′″";
+        let word =
+            !unary && (1..=16).contains(&sign.len()) && sign.bytes().all(|c| c.is_ascii_alphabetic());
+        let han = sign.chars().all(|c| matches!(c, '一'..='鿿'))
+            && (1..=4).contains(&sign.chars().count())
+            && !sign.contains(['甲', '乙', '丙', '与', '若', '恒', '先', '后', '乎', '之'])
+            && !overlaps(sign, "依次行")
+            && (!unary || prefix);
+        let symbol = !prefix && sign.chars().count() == 1 && symbols.contains(sign);
+        if !(word || han || symbol) {
+            return Err("请写一个短词或一个记号，如「再行甲」「甲 then 乙」「甲²」。".into());
+        }
+        if self.occupied(sign)
+            || (han
+                && (self.defs.iter().any(|d| d.name.contains(sign))
+                    || self
+                        .forms
+                        .iter()
+                        .any(|f| f.sign.contains(sign) || overlaps(&f.sign, sign))))
+        {
+            return Err(format!("「{sign}」与本篇已有记法或名字相冲，请另选一字。"));
+        }
+        let slots = if unary { &["甲"][..] } else { &["甲", "乙"][..] };
+        let body = self.read(rhs, slots)?;
+        let path = body.word(self)?;
+        used(&path, slots)?;
+        self.forms.push(Form {
+            sign: sign.into(),
+            reversed,
+            body,
+            unary,
+            prefix,
+        });
+        let meaning = self.read(form, slots)?.word(self)?;
+        if meaning != path {
+            return Err("此记法不能按原义读回。".into());
+        }
+        Ok(format!(
+            "「{form}」在下文施于 x，得 {}。\n依次施行　{}",
+            explain(&meaning, slots),
+            rows(&meaning, slots)
+        ))
+    }
+}
+
+fn overlaps(a: &str, b: &str) -> bool {
+    a.char_indices().any(|(i, _)| b.starts_with(&a[i..]))
+        || b.char_indices().any(|(i, _)| a.starts_with(&b[i..]))
+}
+
+fn used(path: &[usize], names: &[&str]) -> Read<()> {
+    for (i, n) in names.iter().enumerate() {
+        if !path.contains(&i) {
+            return Err(format!("展开后没有用到「{n}」。请补入做法或删去这个空位。"));
+        }
+    }
+    Ok(())
+}
+
+struct Pair {
+    a: Expr,
+    b: Expr,
+    left: Vec<usize>,
+    right: Vec<usize>,
+}
+
+impl Pair {
+    fn parse(scope: &Scope, slots: &[&str], text: &str) -> Read<Self> {
+        let text = text.trim();
+        let (l, r) = text
+            .split_once(['=', '＝'])
+            .or_else(|| text.strip_suffix("同功")?.split_once('与'))
+            .ok_or("请用「甲与乙同功」或「甲 = 乙」比较两法。")?;
+        let a = scope.read(l, slots)?;
+        let b = scope.read(r, slots)?;
+        Ok(Self {
+            left: a.word(scope)?,
+            right: b.word(scope)?,
+            a,
+            b,
+        })
+    }
+
+    fn native(&self, scope: &Scope, point: &str) -> String {
+        format!(
+            "((@ 同 1) 境 {} {})",
+            self.a.native(scope, "境", "法", point),
+            self.b.native(scope, "境", "法", point)
+        )
+    }
+
+    fn formula(&self, names: &[&str]) -> String {
+        format!("{} = {}", explain(&self.left, names), explain(&self.right, names))
+    }
+}
+
+fn law(scope: &Scope, name: &str, statement: &str, evidence: &str) -> Read<(String, String)> {
+    let (slots, body) = bind(scope, statement)?;
+    let (given, goal) = match body.strip_prefix('若') {
+        Some(rest) => {
+            let (p, q) = rest
+                .split_once("，则")
+                .ok_or("请写「若…，则…」。这里的前提须在每个起点成立。")?;
+            (Some(Pair::parse(scope, &slots, p)?), q)
+        }
+        None => (None, body),
+    };
+    let goal = Pair::parse(scope, &slots, goal)?;
+    let chain = if evidence.trim() == "展之" {
+        if goal.left != goal.right {
+            return Err(if given.is_some() {
+                "只展开定义还不够。请保留前提，补写每一次用前提替换所得的中项。"
+            } else {
+                "两边展开后不同。若要找反例，改作「问曰」。"
+            }
+            .into());
+        }
+        vec![goal.left.clone(), goal.right.clone()]
+    } else {
+        let chain = expr::split(evidence, "，得")?
+            .into_iter()
+            .flat_map(|part| part.split(['=', '＝']))
+            .map(|x| scope.read(x, &slots)?.word(scope))
+            .collect::<Read<Vec<_>>>()?;
+        if chain.first() != Some(&goal.left) || chain.last() != Some(&goal.right) {
+            return Err("推导首尾与所立之律不同，请从原左式推到原右式。".into());
+        }
+        chain
+    };
+    let mut params = parameters(&slots);
+    let mut out = String::new();
+    if let Some(h) = &given {
+        params.push_str(&format!(" [前提 : (全 ([点 : 境]) {})]", h.native(scope, "点")));
+        out.push_str(&format!(
+            "须先有　任取 {}，{}。\n",
+            point(&slots),
+            h.formula(&slots)
+        ));
+    }
+    let (proof, reasons) = proof::prove(
+        &chain,
+        given.as_ref().map(|h| (h.left.as_slice(), h.right.as_slice())),
+        &slots,
+    )?;
+    out.push_str(&format!("任取 {}，{}。\n", point(&slots), goal.formula(&slots)));
+    out.push_str(
+        &chain
+            .iter()
+            .map(|w| rows(w, &slots))
+            .collect::<Vec<_>>()
+            .join("\n＝ "),
+    );
+    if given.is_some() {
+        out.push_str(&format!("\n{reasons}"));
+    }
+    Ok((
+        format!(
+            "(出 律 藏 律{name} (理) ({params} [原 : 境]) : {} :=\n  {proof})",
+            goal.native(scope, "原")
+        ),
+        out,
+    ))
+}
+
+fn ask(scope: &Scope, s: &str, i: usize) -> Read<(String, String, String)> {
+    let statement = s.trim().strip_suffix('乎').ok_or("问句末尾写「乎？」。")?;
+    let (slots, body) = bind(scope, statement)?;
+    if body.starts_with('若') {
+        return Err("带前提请立律并写推导。随便取两法，不能保证它们满足前提。".into());
+    }
+    let goal = Pair::parse(scope, &slots, body)?;
+    let Some(table) = witness::separate(slots.len(), &goal.left, &goal.right) else {
+        let (native, detail) = law(scope, &format!("问{i}"), statement, "展之")?;
+        return Ok((native, "同功".into(), detail));
+    };
+    let at = |e: &Expr| {
+        e.native(
+            scope,
+            &format!("例{i}境"),
+            &format!("例{i}术"),
+            &format!("例{i}态0"),
+        )
+    };
+    let native = witness::exhibit_terms(&table, &goal.left, &goal.right, i, &at(&goal.a), &at(&goal.b));
+    let path = |word: &[usize]| {
+        let mut state = 0;
+        let mut trace = String::from("0");
+        for &k in word {
+            state = table[state][k];
+            trace.push_str(&format!(" ─{}→ {state}", slots[k]));
+        }
+        (state, trace)
+    };
+    let (x, left) = path(&goal.left);
+    let (y, right) = path(&goal.right);
+    let mut detail = format!("取下列各法，从 0 出发。\n左　{left}\n右　{right}\n");
+    for (k, n) in slots.iter().enumerate() {
+        let pairs = table
+            .iter()
+            .enumerate()
+            .map(|(s, r)| format!("{s}↦{}", r[k]))
+            .collect::<Vec<_>>();
+        detail.push_str(&format!("\n{n}　{}", pairs.join("，")));
+    }
+    Ok((native, format!("有反例　{x} ≠ {y}"), detail))
+}
+
+/// Read a whole page without an existing proof to graft onto. The small
+/// grammar is closed: every sentence must contribute or be refused.
+pub fn check(source: &str) -> Read<Page> {
+    if source.len() > 16384
+        || source
+            .chars()
+            .any(|c| c.is_control() && !matches!(c, '\n' | '\r' | '\t'))
+    {
+        return Err("请把本篇写在 16 KiB 以内，勿夹控制字符。".into());
+    }
+    let sentences = source
+        .trim()
+        .split_inclusive(['。', '？'])
+        .map(str::trim)
+        .collect::<Vec<_>>();
+    let Some(title) = sentences
+        .first()
+        .and_then(|s| s.strip_prefix("篇曰"))
+        .and_then(|s| s.strip_suffix('。'))
+        .map(str::trim)
+        .filter(|s| expr::name(s))
+    else {
+        return Err("第1句　请从篇名写起，如「篇曰相承。」".into());
+    };
+    if sentences.len() > 48 {
+        return Err("一篇至多四十八句，请另起一篇。".into());
+    }
+    let mut scope = Scope::default();
+    let mut chinese = format!("(子 篇{title}\n");
+    let mut readings = Vec::new();
+    let mut laws = Vec::new();
+    let mut cursor = 1;
+    let mut declarations = 0;
+    let mut questions = 0;
+    while cursor < sentences.len() {
+        let s = sentences[cursor];
+        let sentence = cursor + 1;
+        cursor += 1;
+        let read = (|| -> Read<(String, String, String)> {
+            if let Some(q) = s.strip_prefix("问曰，").and_then(|s| s.strip_suffix('？')) {
+                questions += 1;
+                return ask(&scope, q, questions);
+            }
+            let s = s
+                .strip_suffix('。')
+                .ok_or("陈述以句号结尾。提问写「问曰，凡…乎？」。")?;
+            if s.starts_with('「') {
+                return Ok((String::new(), "本篇记法".into(), scope.notation(s)?));
+            }
+            if let Some(n) = s.strip_prefix("律曰") {
+                let n = n.trim();
+                if !expr::name(n) || laws.contains(&n) || n.starts_with('问') {
+                    return Err("请给这条律另取一个名字。「问」字开头的名字留给问句。".into());
+                }
+                laws.push(n);
+                let statement = sentences
+                    .get(cursor)
+                    .and_then(|s| s.strip_suffix('。'))
+                    .ok_or("律名后请写「凡…」。")?;
+                let proof = sentences
+                    .get(cursor + 1)
+                    .and_then(|s| s.strip_suffix('。'))
+                    .and_then(|s| s.strip_prefix("证曰，"))
+                    .ok_or("立律还需推导。请写「证曰，展之。」或写出每一步等式。")?;
+                cursor += 2;
+                let (native, detail) = law(&scope, n, statement, proof)?;
+                return Ok((native, format!("律成　{n}"), detail));
+            }
+            if s.starts_with('凡') {
+                let (native, detail) = scope.definition(s)?;
+                return Ok((native, "立法".into(), detail));
+            }
+            Err("未识此句。请用「凡」「律曰」「问曰」起句，或用「」约定记法。".into())
+        })()
+        .map_err(|msg| format!("第{sentence}句　{msg}"))?;
+        let (native, title, detail) = read;
+        if !native.is_empty() {
+            declarations += 1;
+            chinese.push_str(&native);
+            chinese.push('\n');
+        }
+        readings.push(Reading {
+            sentence,
+            title,
+            detail,
+        });
+    }
+    if declarations == 0 {
+        return Err("记号只约定读法。请至少立一法、一律或写下一问。".into());
+    }
+    chinese.push_str(")\n");
+    let (english, face, root) = seal::seal(&chinese)?;
+    Ok(Page {
+        chinese,
+        english,
+        face,
+        root,
+        readings,
+    })
+}
