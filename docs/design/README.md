@@ -13,6 +13,7 @@
 | **信息、系统与通信** | [消息没有透露答案，为什么能改变结局？](INFORMATION-AND-TIME.zh.md) | [逐拍等价与按时交付](INFORMATION-AND-TIME.zh.md#timing) · [三灯的方向与熵](INFORMATION-AND-TIME.zh.md#arrow) · [从早期草稿到现役证明](INFORMATION-AND-TIME.zh.md#history) · [回到交接](INFORMATION-AND-TIME.zh.md#next) |
 | **信号与理性** | [理性怎样在彼此之间生出来？](REASON-AND-SIGNALS.zh.md) | [Ren 的改判](REASON-AND-SIGNALS.zh.md#ren) · [相遇怎样留下再查的条件](REASON-AND-SIGNALS.zh.md#walk) · [顾客看不到的事由谁补](REASON-AND-SIGNALS.zh.md#receive) · [修好与失声](REASON-AND-SIGNALS.zh.md#silent) |
 | **理性五问的证明** | [我们办到了，后来的人还等得到吗？](FIVE-QUESTIONS.zh.md) | [任意起点的最短期限](FIVE-QUESTIONS.zh.md#retry) · [五问的 Lean 证明、前提与反例](FIVE-QUESTIONS.zh.md#five) · [谁想到还会有第二个人](FIVE-QUESTIONS.zh.md#left) · [改了航表，改过所求吗](FIVE-QUESTIONS.zh.md#scope) |
+| **关切与不确定性** | [不必知道永远，今天能辨到哪一步？](UNCERTAINTY-AND-CONCERN.zh.md) | [允许失误的航表](UNCERTAINTY-AND-CONCERN.zh.md#scope) · [预先付费](UNCERTAINTY-AND-CONCERN.zh.md#private) · [关切从何而来](UNCERTAINTY-AND-CONCERN.zh.md#origin) |
 | **改判的机会** | [还来得及改，为什么已经查不清了？](REVISION-WINDOW.zh.md) | 从[行动抹去辨认机会](REVISION-WINDOW.zh.md#loss)，到[最后还能等多久](REVISION-WINDOW.zh.md#deadline)和[纠错怎样交给下一人](REVISION-WINDOW.zh.md#again)。含 Lean 证明、失效反例与程序重放 |
 | **尺度与时间** | [谁是「我们」，共同的未来有多长？](SHARED-HORIZONS.zh.md) | 从关系中的我到共同改向。分开预见、兑现与后来者的纠错能力。 |
 | **处境中的共同体** | [当我们说「受到了损害」，这个「我们」是谁？](SITUATED-SELF.zh.md) | 追到[改道的那一夜](SITUATED-SELF.zh.md#ports)，从[各自需要知道什么](SITUATED-SELF.zh.md#messages)问到[何时共同决定，何时可以交还权力](SITUATED-SELF.zh.md#govern) |
