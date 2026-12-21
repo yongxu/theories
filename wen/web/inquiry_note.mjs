@@ -6,7 +6,7 @@ function answer(value) {
 }
 
 // Keep a multiline label from looking like another instruction on paper.
-function quote(text) {
+export function quote(text) {
   if (!/[「」\p{Cc}\u2028\u2029]/u.test(text)) return `「${text}」`;
   return JSON.stringify(text).replace(/[\u0085\u2028\u2029]/gu, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
 }
@@ -40,10 +40,16 @@ export function inquiryNote(record, plan) {
     `按每次答复选下一问　${plan.depth} 问`,
   ];
 
-  // Give questions, never rows, unique destinations across the whole sheet.
+  return [...lines, ...questionSteps(plan, name, '表内结果')].join('\n');
+}
+
+// Give questions, never rows, unique destinations across the whole sheet.
+// A transferred method yields a prediction, not the target table's answer.
+export function questionSteps({visible, groups}, name, result) {
+  const lines = [];
   let number = 0;
   function destination(node) {
-    if (Object.hasOwn(node, 'answer')) return `表内结果为“${answer(node.answer)}”`;
+    if (Object.hasOwn(node, 'answer')) return `${result}为“${answer(node.answer)}”`;
     const mark = `〔${++number}〕`;
     const slot = lines.push('') - 1;
     const yes = destination(node.yes), no = destination(node.no);
@@ -51,14 +57,16 @@ export function inquiryNote(record, plan) {
     return mark;
   }
 
-  if (plan.depth) lines.push('', '按答复追问时，沿箭头找下一题。看到表内结果就停。');
-  if (plan.visible.length) lines.push('先找已见消息全部相符的那一组。');
-  for (const [index, group] of plan.groups.entries()) {
-    const seen = plan.visible.map((id, i) => `${name(id)}为“${answer(group.seen[i])}”`);
+  if (groups.some(({root}) => !Object.hasOwn(root, 'answer'))) {
+    lines.push('', `按答复追问时，沿箭头找下一题。看到${result}就停。`);
+  }
+  if (visible.length) lines.push('先找已见消息全部相符的那一组。');
+  for (const [index, group] of groups.entries()) {
+    const seen = visible.map((id, i) => `${name(id)}为“${answer(group.seen[i])}”`);
     const start = seen.length ? `第 ${index + 1} 组　${seen.join('，')}` : '从这里开始';
     lines.push('');
     const slot = lines.push('') - 1;
     lines[slot] = `${start} → ${destination(group.root)}`;
   }
-  return lines.join('\n');
+  return lines;
 }
