@@ -314,6 +314,17 @@ const steps = [
       "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs", "wen/tests/test_choice_wenz.mjs", "wen/tests/test_review_wenz.mjs"],
   },
   {
+    name: "take-sharing",
+    cmd: py,
+    args: ["-B", "-m", "unittest", "discover", "-s", "wen/examples/induction", "-p", "test_take*.py"],
+    extraEnv: { WEN_M0: path.join(wenDir, "target/debug/wen_m0") },
+    beforeRun: () => {
+      if (!existsSync(path.join(wenDir, "target/debug/wen_m0"))) {
+        throw new Error("Build this worktree's wen_m0 before running take-sharing.");
+      }
+    },
+  },
+  {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
     // uses is reported unused, or if a check registered outside these gates lost a file.
     name: "retirement-inventory",

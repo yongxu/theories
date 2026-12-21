@@ -1,0 +1,491 @@
+; 同一份取法，两种读法。A 是票号，V 是判断的取值。
+; 先用一般的合取、否定和存在写接法，后面分别代入命题和有限布尔运算。
+(子 TAKE|"从取到同"|"From taking to sharing"
+
+(出 用 透 票堆|Stock (理) ([A : (型 零)] [V : (型 零)]) : (型 零) :=
+  (箭 A V))
+
+; 路 p 收下初堆 s 和对余堆的要求 k，问有没有一条路使 k 成立。
+(出 用 透 取路|Path (理) ([A : (型 零)] [V : (型 零)]) : (型 零) :=
+  (箭 (票堆 A V) (箭 (票堆 A V) V) V))
+
+; D x y 指取了 x 之后，原来有的 y 还在。消耗时是 x ≠ y，借还时恒真。
+(出 用 透 扣|remaining (理)
+  ([A : (型 零)] [V : (型 零)] [C : (箭 V V V)] [D : (箭 A A V)]
+   [s : (票堆 A V)] [x : A] [y : A]) : V :=
+  (C (s y) (D x y)))
+
+(出 用 透 取|take (理)
+  ([A : (型 零)] [V : (型 零)] [E : (箭 (箭 A V) V)] [C : (箭 V V V)]
+   [D : (箭 A A V)] [P : (箭 A V)] [s : (票堆 A V)] [k : (箭 (票堆 A V) V)]) : V :=
+  (E (函 ([x : A]) (C (C (s x) (P x)) (k (扣 A V C D s x))))))
+
+(出 用 透 续|follow (理)
+  ([A : (型 零)] [V : (型 零)] [f : (取路 A V)] [g : (取路 A V)]
+   [s : (票堆 A V)] [k : (箭 (票堆 A V) V)]) : V :=
+  (f s (函 ([t : (票堆 A V)]) (g t k))))
+
+(出 用 透 可|possible (理)
+  ([A : (型 零)] [V : (型 零)] [yes : V] [f : (取路 A V)] [s : (票堆 A V)]) : V :=
+  (f s (函 ([_ : (票堆 A V)]) yes)))
+
+(出 用 透 连取|repeatTake (理)
+  ([A : (型 零)] [V : (型 零)] [f : (取路 A V)] [n : 数]) : (取路 A V) :=
+  ((@ 数归 1) (函 ([_ : 数]) (取路 A V))
+    (函 ([s : (票堆 A V)] [k : (箭 (票堆 A V) V)]) (k s))
+    (函 ([_ : 数] [r : (取路 A V)]) (续 A V f r))
+    n))
+
+; 两份请求在同一初堆各自都可行，接在一起却不可行。
+(出 用 透 争|conflict (理)
+  ([A : (型 零)] [V : (型 零)] [C : (箭 V V V)] [N : (箭 V V)] [yes : V]
+   [f : (取路 A V)] [i : 数] [g : (取路 A V)] [j : 数] [s : (票堆 A V)]) : V :=
+  (若 [p : (取路 A V) := (连取 A V f i)]
+    (若 [q : (取路 A V) := (连取 A V g j)]
+      (C (C (可 A V yes p s) (可 A V yes q s)) (N (可 A V yes (续 A V p q) s))))))
+
+; 隐去正次数。M 量化的是前驱，零对应一次。此处定义的是冲突见证。
+; 把它读作「存在一张两人都有资格的票」还需有限、逐张扣票等条件。
+(出 用 透 同票|sharing (理)
+  ([A : (型 零)] [V : (型 零)] [C : (箭 V V V)] [N : (箭 V V)] [yes : V]
+   [M : (箭 (箭 数 V) V)] [f : (取路 A V)] [g : (取路 A V)] [s : (票堆 A V)]) : V :=
+  (M (函 ([i : 数])
+    (M (函 ([j : 数]) (争 A V C N yes f (数继 i) g (数继 j) s))))))
+
+; 有限读法。票号域为 0 到 n−1。资格、存量、量化上界各自给出。
+(出 用 透 逐号|anyBelow (理) ([n : 数] [P : (箭 数 然否)]) : 然否 :=
+  ((@ 数归 1) (函 ([_ : 数]) 然否) 假然
+    (函 ([i : 数] [acc : 然否]) (然或 (P i) acc)) n))
+
+(出 用 透 数路|FinitePath (理) () : (型 零) := (取路 数 然否))
+(出 用 透 数全堆|fullStock (理) ([_ : 数]) : 然否 := 真然)
+(出 用 透 数取|finiteTake (理) ([n : 数] [P : (箭 数 然否)]) : 数路 :=
+  (取 数 然否 (逐号 n) 然合 (函 ([x : 数] [y : 数]) (然反 (数判同 x y))) P))
+(出 用 透 数借|finiteBorrow (理) ([n : 数] [P : (箭 数 然否)]) : 数路 :=
+  (取 数 然否 (逐号 n) 然合 (函 ([_ : 数] [_ : 数]) 真然) P))
+(出 用 透 数续|finiteFollow (理) ([f : 数路] [g : 数路]) : 数路 := (续 数 然否 f g))
+(出 用 透 数可|finitePossible (理) ([f : 数路] [s : (票堆 数 然否)]) : 然否 :=
+  (可 数 然否 真然 f s))
+(出 用 透 数连取|finiteRepeat (理) ([f : 数路] [i : 数]) : 数路 := (连取 数 然否 f i))
+(出 用 透 数争|finiteConflict (理)
+  ([f : 数路] [i : 数] [g : 数路] [j : 数] [s : (票堆 数 然否)]) : 然否 :=
+  (争 数 然否 然合 然反 真然 f i g j s))
+(出 用 透 数同票|finiteSharing (理)
+  ([bound : 数] [f : 数路] [g : 数路] [s : (票堆 数 然否)]) : 然否 :=
+  (同票 数 然否 然合 然反 真然 (逐号 bound) f g s))
+)
+
+; 命题读法。票号任意，不预设有限或可判等。
+(子 TAKE-PATH|"逐步与同时分配"|"Paths and allocations"
+
+(出 用 透 存|Available (理) ([A : (型 零)]) : (型 零) := (票堆 A 理境))
+
+(出 用 透 异号|different (理) ([A : (型 零)] [x : A] [y : A]) : 理境 :=
+  (非 ((@ 同 1) A x y)))
+
+(出 用 透 余|rest (理) ([A : (型 零)]) : (箭 (存 A) A (存 A)) :=
+  (扣 A 理境 合 (异号 A)))
+
+(出 用 透 领|draw (理) ([A : (型 零)] [P : (箭 A 理境)]) : (取路 A 理境) :=
+  (取 A 理境 ((@ 有 1) A) 合 (异号 A) P))
+
+; 一步的引入和消去。所有后面的推演只用这两条取法读票。
+(出 律 藏 领立|drawIntro (理)
+  ([A : (型 零)] [P : (箭 A 理境)] [s : (存 A)] [k : (箭 (存 A) 理境)]
+   [x : A] [sx : (s x)] [px : (P x)] [next : (k (余 A s x))]) : (领 A P s k) :=
+  ((@ 有立 1) A (函 ([u : A]) (合 (合 (s u) (P u)) (k (余 A s u))))
+    x (合立 (合 (s x) (P x)) (k (余 A s x)) (合立 (s x) (P x) sx px) next)))
+
+(出 律 藏 领析|drawElim (理)
+  ([A : (型 零)] [P : (箭 A 理境)] [s : (存 A)] [k : (箭 (存 A) 理境)] [T : 理境]
+   [h : (领 A P s k)]
+   [out : (全 ([x : A]) (箭 (s x) (P x) (k (余 A s x)) T))]) : T :=
+  (析 h : (函 ([_ : (领 A P s k)]) T)
+    [有立 (x both) =>
+      (析 both : (函 ([_ : (合 (合 (s x) (P x)) (k (余 A s x)))]) T)
+        [合立 (hp next) => (out x (合左 (s x) (P x) hp) (合右 (s x) (P x) hp) next)])]))
+
+(出 用 透 三领|threeDraws (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [R : (存 A)]) : (取路 A 理境) :=
+  (续 A 理境 (领 A P) (续 A 理境 (领 A Q) (领 A R))))
+
+; 同时分配的独立规格。三号都在初堆，各合其格，两两不同。
+; 用带后件的存在式，见证可交给任意后续证明 out 使用。
+(出 用 透 三配|allocation (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [R : (存 A)]
+   [s : (存 A)] [k : (箭 (存 A) 理境)]) : 理境 :=
+  (全 ([T : 理境] [out : (全 ([x : A] [y : A] [z : A])
+    (箭 (s x) (s y) (s z) (P x) (Q y) (R z)
+         (异号 A x y) (异号 A x z) (异号 A y z)
+         (k (余 A (余 A (余 A s x) y) z)) T))]) T))
+
+(出 律 藏 循领得配|drawsGiveAllocation (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [R : (存 A)]
+   [s : (存 A)] [k : (箭 (存 A) 理境)] [h : (三领 A P Q R s k)]) : (三配 A P Q R s k) :=
+  (函 ([T : 理境] [out : (全 ([x : A] [y : A] [z : A])
+    (箭 (s x) (s y) (s z) (P x) (Q y) (R z)
+         (异号 A x y) (异号 A x z) (异号 A y z)
+         (k (余 A (余 A (余 A s x) y) z)) T))])
+    (若 [afterQ : (箭 (存 A) 理境) := (函 ([t : (存 A)]) (领 A R t k))]
+      (若 [afterP : (箭 (存 A) 理境) := (函 ([t : (存 A)]) (领 A Q t afterQ))]
+        (领析 A P s afterP T h
+          (函 ([x : A] [sx : (s x)] [px : (P x)] [hx : (afterP (余 A s x))])
+            (领析 A Q (余 A s x) afterQ T hx
+              (函 ([y : A] [hy : (余 A s x y)] [qy : (Q y)] [hxy : (afterQ (余 A (余 A s x) y))])
+                (领析 A R (余 A (余 A s x) y) k T hxy
+                  (函 ([z : A] [hz : (余 A (余 A s x) y z)] [rz : (R z)]
+                        [last : (k (余 A (余 A (余 A s x) y) z))])
+                    (若 [hxz : (余 A s x z) := (合左 (余 A s x z) (异号 A y z) hz)]
+                      (out x y z sx (合左 (s y) (异号 A x y) hy) (合左 (s z) (异号 A x z) hxz)
+                        px qy rz (合右 (s y) (异号 A x y) hy) (合右 (s z) (异号 A x z) hxz)
+                        (合右 (余 A s x z) (异号 A y z) hz) last))))))))))))
+
+(出 律 藏 依配可领|allocationGivesDraws (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [R : (存 A)]
+   [s : (存 A)] [k : (箭 (存 A) 理境)] [h : (三配 A P Q R s k)]) : (三领 A P Q R s k) :=
+  (h (三领 A P Q R s k)
+    (函 ([x : A] [y : A] [z : A] [sx : (s x)] [sy : (s y)] [sz : (s z)]
+          [px : (P x)] [qy : (Q y)] [rz : (R z)]
+          [xy : (异号 A x y)] [xz : (异号 A x z)] [yz : (异号 A y z)]
+          [last : (k (余 A (余 A (余 A s x) y) z))])
+      (若 [afterQ : (箭 (存 A) 理境) := (函 ([t : (存 A)]) (领 A R t k))]
+        (领立 A P s (函 ([t : (存 A)]) (领 A Q t afterQ)) x sx px
+          (领立 A Q (余 A s x) afterQ y (合立 (s y) (异号 A x y) sy xy) qy
+            (领立 A R (余 A (余 A s x) y) k z
+              (合立 (余 A s x z) (异号 A y z) (合立 (s z) (异号 A x z) sz xz) yz)
+              rz last)))))))
+)
+
+; 有重合与能见争。无重合时可分开安排两段，证明只需一条沿库存包含搬运行程的律。
+(子 TAKE-SHARE|"同票的根据"|"Why conflict detects sharing"
+
+(出 用 透 够|enough (理)
+  ([A : (型 零)] [P : (存 A)] [n : 数] [s : (存 A)]) : 理境 :=
+  (可 A 理境 真 (连取 A 理境 (领 A P) n) s))
+
+(出 用 透 联领|joint (理)
+  ([A : (型 零)] [P : (存 A)] [i : 数] [Q : (存 A)] [j : 数] [s : (存 A)]) : 理境 :=
+  (连取 A 理境 (领 A P) i s (够 A Q j)))
+
+(出 用 透 用量争|conflictAt (理)
+  ([A : (型 零)] [P : (存 A)] [i : 数] [Q : (存 A)] [j : 数] [s : (存 A)]) : 理境 :=
+  (争 A 理境 合 非 真 (领 A P) i (领 A Q) j s))
+
+(出 用 透 同票义|sharedByConflict (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)]) : 理境 :=
+  (同票 A 理境 合 非 真 ((@ 有 1) 数) (领 A P) (领 A Q) s))
+
+(出 用 透 重合|overlap (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)]) : 理境 :=
+  ((@ 有 1) A (函 ([x : A]) (合 (s x) (合 (P x) (Q x))))))
+
+(出 用 透 容领|preserves (理)
+  ([A : (型 零)] [P : (存 A)] [s : (存 A)] [t : (存 A)]) : 理境 :=
+  (全 ([x : A]) (箭 (s x) (P x) (t x))))
+
+(出 律 藏 容领保够|enoughMono (理)
+  ([A : (型 零)] [P : (存 A)] [n : 数]) :
+  (全 ([s : (存 A)] [t : (存 A)]) (箭 (容领 A P s t) (够 A P n s) (够 A P n t))) :=
+  ((@ 数归 零)
+    (函 ([i : 数]) (全 ([s : (存 A)] [t : (存 A)]) (箭 (容领 A P s t) (够 A P i s) (够 A P i t))))
+    (函 ([s : (存 A)] [t : (存 A)] [_ : (容领 A P s t)] [_ : (够 A P 数零 s)]) 真立)
+    (函 ([i : 数]
+          [ih : (全 ([s : (存 A)] [t : (存 A)]) (箭 (容领 A P s t) (够 A P i s) (够 A P i t)))]
+          [s : (存 A)] [t : (存 A)] [inc : (容领 A P s t)] [h : (够 A P (数继 i) s)])
+      (领析 A P s (够 A P i) (够 A P (数继 i) t) h
+        (函 ([x : A] [sx : (s x)] [px : (P x)] [hx : (够 A P i (余 A s x))])
+          (领立 A P t (够 A P i) x (inc x sx px) px
+            (ih (余 A s x) (余 A t x)
+              (函 ([y : A] [hy : (余 A s x y)] [py : (P y)])
+                (合立 (t y) (异号 A x y)
+                  (inc y (合左 (s y) (异号 A x y) hy) py) (合右 (s y) (异号 A x y) hy)))
+              hx)))))
+    n))
+
+; 沿着一条 P 行程检查每张票 x。遇到也合 Q 的票可以立即交回答案 T。
+; 只要 x 不合 Q，扣掉它也无妨，原来给 Q 的分法仍可用，可接着往下走。
+; 这一条同时支持「两类分开，故能接」和「接不起来，故能找出共票」。
+(出 用 透 查交|inspect (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)] [T : 理境]) : 理境 :=
+  (全 ([x : A]) (箭 (s x) (P x) (箭 (非 (Q x)) T) T)))
+
+(出 律 藏 逐票查交|scanDraws (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [j : 数] [T : 理境] [i : 数]) :
+  (全 ([s : (存 A)]) (箭 (查交 A P Q s T) (够 A P i s) (够 A Q j s) (箭 (联领 A P i Q j s) T) T)) :=
+  ((@ 数归 零)
+    (函 ([n : 数]) (全 ([s : (存 A)])
+      (箭 (查交 A P Q s T) (够 A P n s) (够 A Q j s) (箭 (联领 A P n Q j s) T) T)))
+    (函 ([s : (存 A)] [_ : (查交 A P Q s T)] [_ : 真] [hq : (够 A Q j s)]
+          [done : (箭 (够 A Q j s) T)]) (done hq))
+    (函 ([n : 数] [ih : (全 ([s : (存 A)])
+            (箭 (查交 A P Q s T) (够 A P n s) (够 A Q j s) (箭 (联领 A P n Q j s) T) T))]
+          [s : (存 A)] [step : (查交 A P Q s T)] [hp : (够 A P (数继 n) s)] [hq : (够 A Q j s)]
+          [done : (箭 (联领 A P (数继 n) Q j s) T)])
+      (领析 A P s (够 A P n) T hp
+        (函 ([x : A] [sx : (s x)] [px : (P x)] [next : (够 A P n (余 A s x))])
+          (step x sx px
+            (函 ([notQ : (非 (Q x))])
+              (ih (余 A s x)
+                (函 ([y : A] [hy : (余 A s x y)]) (step y (合左 (s y) (异号 A x y) hy)))
+                next
+                (容领保够 A Q j s (余 A s x)
+                  (函 ([y : A] [sy : (s y)] [qy : (Q y)])
+                    (合立 (s y) (异号 A x y) sy
+                      (函 ([eq : ((@ 同 1) A x y)]) (notQ ((@ 同延 1) A Q y x ((@ 同对 1) A x y eq) qy)))))
+                  hq)
+                (函 ([tail : (联领 A P n Q j (余 A s x))])
+                  (done (领立 A P s (联领 A P n Q j) x sx px tail)))))))))
+    i))
+
+(出 律 藏 分守可接|joinDisjoint (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [j : 数] [i : 数] [s : (存 A)]
+   [sep : (全 ([x : A]) (箭 (s x) (P x) (Q x) 空))]
+   [hp : (够 A P i s)] [hq : (够 A Q j s)]) : (联领 A P i Q j s) :=
+  (若 [T : 理境 := (联领 A P i Q j s)]
+    (逐票查交 A P Q j T i s
+      (函 ([x : A] [sx : (s x)] [px : (P x)] [next : (箭 (非 (Q x)) T)])
+        (next (sep x sx px)))
+      hp hq (函 ([yes : T]) yes))))
+
+; 不需任何可判定性就有双重否定。要把它变成票号的存在证据，需额外条件。
+(出 律 藏 争破无合|conflictRefutesSeparation (理)
+  ([A : (型 零)] [P : (存 A)] [i : 数] [Q : (存 A)] [j : 数] [s : (存 A)]
+   [h : (用量争 A P i Q j s)]) : (非 (非 (重合 A P Q s))) :=
+  (函 ([dis : (非 (重合 A P Q s))])
+    (析 h : (函 ([_ : (用量争 A P i Q j s)]) 空)
+      [合立 (both no) =>
+        (no (分守可接 A P Q j i s
+          (函 ([x : A] [sx : (s x)] [px : (P x)] [qx : (Q x)])
+            (dis ((@ 有立 1) A (函 ([y : A]) (合 (s y) (合 (P y) (Q y)))) x
+              (合立 (s x) (合 (P x) (Q x)) sx (合立 (P x) (Q x) px qx)))))
+          (合左 (够 A P i s) (够 A Q j s) both)
+          (合右 (够 A P i s) (够 A Q j s) both)))])))
+
+; 要交出一张票，只需逐票能查 Q 的资格；不预先问两人有没有重合。
+(出 律 藏 争见重合|conflictGivesOverlap (理)
+  ([A : (型 零)] [P : (存 A)] [i : 数] [Q : (存 A)] [j : 数] [s : (存 A)]
+   [dec : (全 ([x : A]) (可判 (Q x)))] [h : (用量争 A P i Q j s)]) : (重合 A P Q s) :=
+  (若 [T : 理境 := (重合 A P Q s)]
+    (析 h : (函 ([_ : (用量争 A P i Q j s)]) T)
+      [合立 (both no) =>
+        (逐票查交 A P Q j T i s
+          (函 ([x : A] [sx : (s x)] [px : (P x)] [next : (箭 (非 (Q x)) T)])
+            (析 (dec x) : (函 ([_ : (可判 (Q x))]) T)
+              [可判是 (qx) =>
+                ((@ 有立 1) A (函 ([y : A]) (合 (s y) (合 (P y) (Q y)))) x
+                  (合立 (s x) (合 (P x) (Q x)) sx (合立 (P x) (Q x) px qx)))]
+              [可判非 (notQ) => (next notQ)]))
+          (合左 (够 A P i s) (够 A Q j s) both) (合右 (够 A P i s) (够 A Q j s) both)
+          (函 ([yes : (联领 A P i Q j s)]) (空消命 T (no yes))))])))
+
+(出 律 藏 同票见合|sharingGivesOverlap (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)]
+   [dec : (全 ([x : A]) (可判 (Q x)))] [h : (同票义 A P Q s)]) : (重合 A P Q s) :=
+  (析 h : (函 ([_ : (同票义 A P Q s)]) (重合 A P Q s))
+    [有立 (i hi) =>
+      (析 hi : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (用量争 A P (数继 i) Q (数继 j) s)))])
+                 (重合 A P Q s))
+        [有立 (j hij) => (争见重合 A P (数继 i) Q (数继 j) s dec hij)])]))
+; 一张 x 在初堆可同时满足 P、Q。若两人都取到各自最多，第一段结束时
+; x 留下便能给 P 再取一张，没留下便能在 Q 的原行程前再取 x。
+; 对 P 的请求数归纳，保留 Q 能用的票仍来自初堆 t；无需二选一地判 s(x)。
+(出 用 透 不能再|noMore (理)
+  ([A : (型 零)] [P : (存 A)] [i : 数] [s : (存 A)]) : 理境 :=
+  (非 (够 A P (数继 i) s)))
+
+(出 律 藏 重合阻满领|overlapBlocksMaxima (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [t : (存 A)]
+   [x : A] [tx : (t x)] [px : (P x)] [qx : (Q x)]
+   [j : 数] [maxQ : (不能再 A Q j t)] [i : 数]) :
+  (全 ([s : (存 A)]) (箭 (容领 A Q s t) (不能再 A P i s) (联领 A P i Q j s) 空)) :=
+  ((@ 数归 零)
+    (函 ([n : 数]) (全 ([s : (存 A)])
+      (箭 (容领 A Q s t) (不能再 A P n s) (联领 A P n Q j s) 空)))
+    (函 ([s : (存 A)] [inc : (容领 A Q s t)] [maxP : (不能再 A P 数零 s)] [hq : (够 A Q j s)])
+      (maxQ
+        (领立 A Q t (够 A Q j) x tx qx
+          (容领保够 A Q j s (余 A t x)
+            (函 ([y : A] [sy : (s y)] [qy : (Q y)])
+              (合立 (t y) (异号 A x y) (inc y sy qy)
+                (函 ([eq : ((@ 同 1) A x y)])
+                  (maxP (领立 A P s (够 A P 数零) y sy ((@ 同延 1) A P x y eq px) 真立)))))
+            hq))))
+    (函 ([n : 数] [ih : (全 ([s : (存 A)])
+            (箭 (容领 A Q s t) (不能再 A P n s) (联领 A P n Q j s) 空))]
+          [s : (存 A)] [inc : (容领 A Q s t)] [maxP : (不能再 A P (数继 n) s)]
+          [h : (联领 A P (数继 n) Q j s)])
+      (领析 A P s (联领 A P n Q j) 空 h
+        (函 ([y : A] [sy : (s y)] [py : (P y)] [next : (联领 A P n Q j (余 A s y))])
+          (ih (余 A s y)
+            (函 ([z : A] [hz : (余 A s y z)]) (inc z (合左 (s z) (异号 A y z) hz)))
+            (函 ([more : (够 A P (数继 n) (余 A s y))])
+              (maxP (领立 A P s (够 A P (数继 n)) y sy py more)))
+            next))))
+    i))
+
+; 只借正次数能取、有限上界和可判定性，推得一个再加一次就不行的次数。
+; 界 n 表示 n+2 次已经不行；输出 i 代表 i+1 次。
+(出 用 透 临界|edge (理)
+  ([F : (箭 数 理境)] [i : 数]) : 理境 :=
+  (合 (F (数继 i)) (非 (F (数继 (数继 i))))))
+
+(出 律 藏 有界得临界|boundedEdge (理)
+  ([F : (箭 数 理境)] [dec : (全 ([m : 数]) (可判 (F m)))]
+   [one : (F (数继 数零))] [n : 数]) :
+  (箭 (非 (F (数继 (数继 n)))) ((@ 有 1) 数 (临界 F))) :=
+  ((@ 数归 零)
+    (函 ([i : 数]) (箭 (非 (F (数继 (数继 i)))) ((@ 有 1) 数 (临界 F))))
+    (函 ([no : (非 (F (数继 (数继 数零))))])
+      ((@ 有立 1) 数 (临界 F) 数零
+        (合立 (F (数继 数零)) (非 (F (数继 (数继 数零)))) one no)))
+    (函 ([i : 数] [ih : (箭 (非 (F (数继 (数继 i)))) ((@ 有 1) 数 (临界 F)))]
+          [no : (非 (F (数继 (数继 (数继 i)))))])
+      (析 (dec (数继 (数继 i))) :
+        (函 ([_ : (可判 (F (数继 (数继 i))))]) ((@ 有 1) 数 (临界 F)))
+        [可判非 (lack) => (ih lack)]
+        [可判是 (yes) =>
+          ((@ 有立 1) 数 (临界 F) (数继 i)
+            (合立 (F (数继 (数继 i))) (非 (F (数继 (数继 (数继 i))))) yes no))]))
+    n))
+
+(出 用 透 可领数|amount (理)
+  ([A : (型 零)] [s : (存 A)] [P : (存 A)] [m : 数]) : 理境 := (够 A P m s))
+
+(出 用 透 各可判|testable (理) ([F : (箭 数 理境)]) : (型 零) :=
+  (全 ([m : 数]) (可判 (F m))))
+
+(出 律 藏 临界见争|edgesGiveConflict (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)]
+   [x : A] [sx : (s x)] [px : (P x)] [qx : (Q x)]
+   [i : 数] [hi : (临界 (可领数 A s P) i)] [j : 数] [hj : (临界 (可领数 A s Q) j)]) :
+  (用量争 A P (数继 i) Q (数继 j) s) :=
+  (若 [I : 数 := (数继 i)]
+    (若 [J : 数 := (数继 j)]
+      (若 [T : 理境 := (用量争 A P I Q J s)]
+        (析 hi : (函 ([_ : (临界 (可领数 A s P) i)]) T)
+          [合立 (pi maxP) =>
+            (析 hj : (函 ([_ : (临界 (可领数 A s Q) j)]) T)
+              [合立 (qj maxQ) =>
+                (合立 (合 (够 A P I s) (够 A Q J s)) (非 (联领 A P I Q J s))
+                  (合立 (够 A P I s) (够 A Q J s) pi qj)
+                  (重合阻满领 A P Q s x sx px qx J maxQ I s
+                    (函 ([y : A] [sy : (s y)] [_ : (Q y)]) sy) maxP))])])))))
+
+; n+1 为两种请求各自可用的上界，不需知道实际张数，也没有把最大值作为前提。
+(出 律 藏 重合见争|overlapGivesSharing (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)] [n : 数]
+   [dp : (各可判 (可领数 A s P))] [dq : (各可判 (可领数 A s Q))]
+   [bp : (不能再 A P (数继 n) s)] [bq : (不能再 A Q (数继 n) s)]
+   [h : (重合 A P Q s)]) : (同票义 A P Q s) :=
+  (若 [T : 理境 := (同票义 A P Q s)]
+    (析 h : (函 ([_ : (重合 A P Q s)]) T)
+      [有立 (x hx) =>
+        (析 hx : (函 ([_ : (合 (s x) (合 (P x) (Q x)))]) T)
+          [合立 (sx both) =>
+            (析 both : (函 ([_ : (合 (P x) (Q x))]) T)
+              [合立 (px qx) =>
+                (析 (有界得临界 (可领数 A s P) dp (领立 A P s (够 A P 数零) x sx px 真立) n bp) :
+                  (函 ([_ : ((@ 有 1) 数 (临界 (可领数 A s P)))]) T)
+                  [有立 (i hi) =>
+                    (析 (有界得临界 (可领数 A s Q) dq (领立 A Q s (够 A Q 数零) x sx qx 真立) n bq) :
+                      (函 ([_ : ((@ 有 1) 数 (临界 (可领数 A s Q)))]) T)
+                      [有立 (j hj) =>
+                        (若 [conf : (箭 数 数 理境) :=
+                              (函 ([a : 数] [b : 数]) (用量争 A P (数继 a) Q (数继 b) s))]
+                          ((@ 有立 1) 数 (函 ([a : 数]) ((@ 有 1) 数 (conf a))) i
+                            ((@ 有立 1) 数 (conf i) j
+                              (临界见争 A P Q s x sx px qx i hi j hj))))])])])])])))
+
+(出 用 透 逐项判|decidableEach (理)
+  ([A : (型 零)] [P : (存 A)]) : (型 零) := (全 ([x : A]) (可判 (P x))))
+
+; 票号列 f 的前 m 项。只需覆盖，无须排序或去重。重复登记不会复制票号。
+(出 用 透 列中|listed (理)
+  ([A : (型 零)] [f : (箭 数 A)] [m : 数] [x : A]) : 理境 :=
+  ((@ 数归 1) (函 ([_ : 数]) 理境) 空
+    (函 ([i : 数] [prev : 理境]) (分命 ((@ 同 1) A x (f i)) prev)) m))
+
+(出 用 透 列皆否|missed (理)
+  ([A : (型 零)] [f : (箭 数 A)] [m : 数] [P : (存 A)]) : 理境 :=
+  (全 ([x : A]) (箭 (列中 A f m x) (P x) 空)))
+
+; 找到一项即给出存在证据；全未命中仅交回「列中无」，交给调用者决定。
+(出 用 透 查前列|scanPrefix (理)
+  ([A : (型 零)] [f : (箭 数 A)] [P : (存 A)] [d : (逐项判 A P)] [m : 数]) :
+  (箭 (箭 (列皆否 A f m P) (可判 ((@ 有 1) A P))) (可判 ((@ 有 1) A P))) :=
+  (若 [T : (型 零) := (可判 ((@ 有 1) A P))]
+    ((@ 数归 1)
+      (函 ([i : 数]) (箭 (箭 (列皆否 A f i P) T) T))
+      (函 ([miss : (箭 (列皆否 A f 数零 P) T)])
+        (miss (函 ([x : A] [hx : 空] [_ : (P x)]) hx)))
+      (函 ([i : 数] [ih : (箭 (箭 (列皆否 A f i P) T) T)] [miss : (箭 (列皆否 A f (数继 i) P) T)])
+        (析 (d (f i)) : (函 ([_ : (可判 (P (f i)))]) T)
+          [可判是 (yes) => (可判是 ((@ 有 1) A P) ((@ 有立 1) A P (f i) yes))]
+          [可判非 (no) =>
+            (ih (函 ([none : (列皆否 A f i P)])
+              (miss (函 ([x : A] [hx : (列中 A f (数继 i) x)] [px : (P x)])
+                (析 hx : (函 ([_ : (列中 A f (数继 i) x)]) 空)
+                  [分命左 (eq) => (no ((@ 同延 1) A P x (f i) eq px))]
+                  [分命右 (old) => (none x old px)])))))]))
+      m)))
+
+(出 用 透 列尽|coversStock (理)
+  ([A : (型 零)] [f : (箭 数 A)] [m : 数] [s : (存 A)]) : 理境 :=
+  (全 ([x : A]) (箭 (s x) (列中 A f m x))))
+
+(出 用 透 穷列遍查|searchCovered (理)
+  ([A : (型 零)] [f : (箭 数 A)] [m : 数] [P : (存 A)]
+   [cover : (列尽 A f m P)] [d : (逐项判 A P)]) : (可判 ((@ 有 1) A P)) :=
+  (查前列 A f P d m
+    (函 ([miss : (列皆否 A f m P)])
+      (可判非 ((@ 有 1) A P)
+        (函 ([h : ((@ 有 1) A P)])
+          (析 h : (函 ([_ : ((@ 有 1) A P)]) 空)
+            [有立 (x px) => (miss x (cover x px) px)]))))))
+
+(出 用 透 判合|checkBoth (理)
+  ([U : 理境] [V : 理境] [u : (可判 U)] [v : (可判 V)]) : (可判 (合 U V)) :=
+  (析 u : (函 ([_ : (可判 U)]) (可判 (合 U V)))
+    [可判非 (no) => (可判非 (合 U V) (函 ([h : (合 U V)]) (no (合左 U V h))))]
+    [可判是 (yes) =>
+      (析 v : (函 ([_ : (可判 V)]) (可判 (合 U V)))
+        [可判非 (no) => (可判非 (合 U V) (函 ([h : (合 U V)]) (no (合右 U V h))))]
+        [可判是 (ok) => (可判是 (合 U V) (合立 U V yes ok))])]))
+
+; 列尽初堆便也列尽余堆。只需查每张票的资格、存量和异号，就能递归查可行性。
+(出 用 透 逐领判|decideDraws (理)
+  ([A : (型 零)] [f : (箭 数 A)] [m : 数] [diff : (全 ([x : A]) (逐项判 A (异号 A x)))]
+   [P : (存 A)] [dp : (逐项判 A P)] [n : 数]) :
+  (全 ([s : (存 A)]) (箭 (列尽 A f m s) (逐项判 A s) (可判 (够 A P n s)))) :=
+  ((@ 数归 1)
+    (函 ([i : 数]) (全 ([s : (存 A)]) (箭 (列尽 A f m s) (逐项判 A s) (可判 (够 A P i s)))))
+    (函 ([s : (存 A)] [_ : (列尽 A f m s)] [_ : (逐项判 A s)]) (可判是 真 真立))
+    (函 ([i : 数] [ih : (全 ([s : (存 A)]) (箭 (列尽 A f m s) (逐项判 A s) (可判 (够 A P i s))))]
+          [s : (存 A)] [cover : (列尽 A f m s)] [ds : (逐项判 A s)])
+      (若 [F : (存 A) := (函 ([x : A]) (合 (合 (s x) (P x)) (够 A P i (余 A s x))))]
+        (穷列遍查 A f m F
+          (函 ([x : A] [h : (F x)])
+            (cover x (合左 (s x) (P x) (合左 (合 (s x) (P x)) (够 A P i (余 A s x)) h))))
+          (函 ([x : A])
+            (判合 (合 (s x) (P x)) (够 A P i (余 A s x))
+              (判合 (s x) (P x) (ds x) (dp x))
+              (ih (余 A s x)
+                (函 ([y : A] [hy : (余 A s x y)]) (cover y (合左 (s y) (异号 A x y) hy)))
+                (函 ([y : A]) (判合 (s y) (异号 A x y) (ds y) (diff x y)))))))))
+    n))
+
+; m 项枚举决定到哪里去找，n+2 不可行决定到哪一步停止。两种根据分别给出。
+(出 律 藏 同票判|sharingIffOverlap (理)
+  ([A : (型 零)] [P : (存 A)] [Q : (存 A)] [s : (存 A)] [n : 数]
+   [f : (箭 数 A)] [m : 数] [cover : (列尽 A f m s)]
+   [diff : (全 ([x : A]) (逐项判 A (异号 A x)))]
+   [ds : (逐项判 A s)] [dp : (逐项判 A P)] [dq : (逐项判 A Q)]
+   [bp : (不能再 A P (数继 n) s)] [bq : (不能再 A Q (数继 n) s)]) :
+  (合 (箭 (同票义 A P Q s) (重合 A P Q s)) (箭 (重合 A P Q s) (同票义 A P Q s))) :=
+  (合立 (箭 (同票义 A P Q s) (重合 A P Q s)) (箭 (重合 A P Q s) (同票义 A P Q s))
+    (同票见合 A P Q s dq)
+    (重合见争 A P Q s n
+      (函 ([i : 数]) (逐领判 A f m diff P dp i s cover ds))
+      (函 ([i : 数]) (逐领判 A f m diff Q dq i s cover ds))
+      bp bq)))
+)

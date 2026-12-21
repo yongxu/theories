@@ -42,4 +42,25 @@ python3 -B wen/examples/induction/ticket_words.py
 python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.py'
 ```
 
-交互用的是对 120 种堆搜索得到的提问方法。它相信答复遵守题设。纸面给出的另一种六问推法 `three`、逐层恢复 `recover` 和同票判断 `share` 不需要预知总张数。没有为这个例子生成原生证明。
+交互用的是对 120 种堆搜索得到的提问方法。它相信答复遵守题设。纸面给出的另一种六问推法 `three`、逐层恢复 `recover` 和同票判断 `share` 不需要预知总张数。下面的原生证明覆盖逐次分票和同票判据，六问搜索及其最优性仍另算。
+
+<a id="take"></a>
+## 拿一张票试「取、争、同、再用」
+
+在仓库根运行。`AB` 表示一张甲乙都能用的票，`--word AB` 表示先甲后乙各要一张。票号从 0 起，步号从 1 起。
+
+```sh
+cargo build --locked --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
+python3 -B wen/examples/induction/take_replay.py AB --word AB
+python3 -B wen/examples/induction/take_replay.py AB --word AB --keep 1
+python3 -B wen/examples/induction/take_replay.py AB AB --word AB
+python3 -B wen/examples/induction/take_replay.py AB AC BC --word ABC
+wen/target/debug/wen_m0 explain --wenz wen/examples/induction/take.wenz --item 同票判 --split 0 --render zh
+node --no-maglev wen/tests/run_wen4_all.mjs --only take-sharing
+```
+
+第一堆办不到。第二次让甲用后归还，就能先后用第 0 号。第三次有两张不同的票，按原规矩也能分。最后一例有两条路，依次交出 0、2、1 或 1、0、2。加 `--missing 1` 表示起初就缺第 1 号。另问「同票」「各取一张相争」时总从这次的初堆出发，逐张扣票，不沿用 `--keep`。
+
+[复算器](take_replay.py)只收至多三张票、一至三步请求。Python 枚举票号元组，等[原生定义](take.wenz)对整串、各组指定票号和可能余堆逐一核过才打印。用 `--native` 只看待核的原生稿。改一次取为借，即使当次仍能领到，余堆也会泄露这个区别。[原生证明的改写检验](test_take_native.py)与[复算及换名再用](test_take_replay.py)还会故意接错资格、缩短上界、把余堆换回原堆。
+
+一般结论见[原生「同票判」](take.wenz#L478)和[独立的 Lean 有限列表证明](../../proofs/TicketSharing.lean#L178)。前者须有覆盖存量的有限票号列，能逐项判断票号相异、存量及两人资格，并给出两人各自都取不到的共同次数上界。后者用列表位置区分同面票，可直接用列表长度覆盖所有可行次数。两者都允许先看完整请求再找分法。[原问与证明范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#take)。
