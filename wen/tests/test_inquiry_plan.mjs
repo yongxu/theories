@@ -4,6 +4,7 @@ import {parseClaimRecord, serializeClaim, resolveClaim} from '../web/claim_recor
 import {assessClaim} from '../web/claim_logic.mjs';
 import {editRecord} from '../web/writing_changes.mjs';
 import {libraryClaim, planInquiry, tryFirst} from '../web/inquiry_plan.mjs';
+import {inquiryLimits} from '../web/inquiry_limits.mjs';
 import {compareMistakes, replayInquiry} from '../web/inquiry_replay.mjs';
 
 const costs = p => [p.fixed.columns.length, p.perGroup, p.depth];
@@ -97,4 +98,17 @@ test('换判断方向，反例随之变化。旧方法答错哪几件不变', ()
   assert.deepEqual(both.counterexamples, ['r6', 'r7']);
   assert.ok([...both.notes.values()].every(text => text.includes('也推翻')));
   assert.deepEqual(wrong(trace), ['r6', 'r7']);
+});
+
+test('接手人只展开旧问法答错的其中一件。第六行已足以推翻只要，第七行还定不了', () => {
+  const claim = parseClaimRecord(serializeClaim(libraryClaim()));
+  const {before, current} = claim.bundle;
+  const [sixth, seventh] = wrong(replayInquiry(before, current, planInquiry(before)));
+  const limits = (sentence, id) => inquiryLimits(current, resolveClaim({...claim, sentence}), [id]).possible;
+  const either = ['holds', 'refuted', 'vacuous'];
+  assert.deepEqual(limits(claim.sentence, sixth), ['refuted']);
+  assert.deepEqual(limits(claim.sentence, seventh), either);
+  const reverse = '只有「东馆开门」，才「能取到书」。';
+  assert.deepEqual(limits(reverse, sixth), either);
+  assert.deepEqual(limits(reverse, seventh), ['refuted']);
 });
