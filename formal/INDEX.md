@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `239`
-- Axiom tiers: `161` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `241`
+- Axiom tiers: `163` strict `#[]`, `0` legacy `.injEq` exempt, `69` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `43`
 
@@ -214,6 +214,7 @@
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.HiddenWiring`](Dao/Alignment/Theory/HiddenWiring.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.HypergraphRegen`](Dao/Alignment/Theory/HypergraphRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.InquiryBoundary`](Dao/Alignment/Theory/InquiryBoundary.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.InquiryRenewal`](Dao/Alignment/Theory/InquiryRenewal.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.JointInquiry`](Dao/Alignment/Theory/JointInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
@@ -224,6 +225,7 @@
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.LocalOverwrite`](Dao/Alignment/Theory/LocalOverwrite.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Alignment.Theory.MutualReading`](Dao/Alignment/Theory/MutualReading.lean) | R3 Systemic | Theory | 0-ax strict `#[]` | — | spine | — |
