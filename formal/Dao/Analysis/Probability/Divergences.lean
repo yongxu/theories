@@ -511,8 +511,8 @@ theorem tvDistIsScaleDpiReal {α β : Type*} [Fintype α] [Fintype β] (K : FinK
 /-! ## 2. Kullback–Leibler Divergence & Binary Relative Entropy -/
 
 /-- Generalized finite-set Kullback–Leibler sum `∑ i ∈ s, p i * (Real.log (p i) - Real.log (q i))`.
-Because Mathlib defines `Real.log 0 = 0`, this sum is always real-valued and assigns `0` to terms
-with `p i > 0, q i = 0` rather than `+∞`; true relative-entropy inequalities require explicit support
+Because Mathlib defines `Real.log 0 = 0`, a term with `p i > 0, q i = 0` evaluates to
+`p i * Real.log (p i)`, zero for a point mass. Relative-entropy inequalities require explicit support
 inclusion (`∀ i ∈ s, q i = 0 → p i = 0`). -/
 noncomputable def klDivFinset {ι : Type*} (s : Finset ι) (p q : ι → ℝ) : ℝ :=
   ∑ i ∈ s, p i * (Real.log (p i) - Real.log (q i))
