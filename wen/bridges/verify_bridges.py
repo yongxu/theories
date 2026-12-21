@@ -38,6 +38,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from formal.scripts.lean_source import dao_imports  # noqa: E402
 EXPORT = HERE / "export" / "NativeCorpus.lean"
 LEDGER = REPO / "wen" / "spec" / "bridges_ledger.json"
 SPINE_EXTRACT = REPO / "docs" / "design" / "formal-spine-review" / "extract" / "stable-laws.json"
@@ -94,7 +97,14 @@ def check_lake_packages(formal):
              + " (lake would fetch them inside formal/; not running it)")
 
 
-DAO_IMPORT = re.compile(r"^import\s+(Dao(?:\.\w+)+)\s*$", re.M)
+def check_outputs(formal, toolchain, roots):
+    """Check the transitive build with Lake, without compiling or fetching anything."""
+    targets = sorted(set(roots))
+    if not targets:
+        raise ValueError("no Dao import targets found")
+    cmd = ["lake", "+" + toolchain, "--offline", "--no-build", "--no-cache", "--rehash", "build", *targets]
+    if subprocess.run(cmd, cwd=formal, stdout=sys.stderr).returncode:
+        raise ValueError("missing or stale Dao outputs. In formal/ run ./lakew build " + " ".join(targets))
 
 
 def dao_closure(formal, roots):
@@ -108,7 +118,7 @@ def dao_closure(formal, roots):
         src = formal / Path(*m.split(".")).with_suffix(".lean")
         if not src.exists():
             fail("Dao module " + m + " not found under " + str(formal))
-        todo.extend(DAO_IMPORT.findall(src.read_text(encoding="utf-8")))
+        todo.extend(dao_imports(src.read_text(encoding="utf-8")))
     return sorted(seen)
 
 
@@ -418,7 +428,7 @@ def check_stable_list(records, require_fresh=False):
 def check_repair_example(formal, toolchain, root, reports):
     """Use the compiled bridge downstream, outside the bridge ledger."""
     src = REPO / "wen" / "proofs" / "RepairFromWen.lean"
-    roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+    roots = dao_imports(src.read_text(encoding="utf-8"))
     check_dao_fresh(formal, dao_closure(formal, roots))
     shutil.copyfile(src, root / "WenBridges" / src.name)
     out = lean(formal, toolchain, root, "WenBridges.RepairFromWen", reports)
@@ -434,7 +444,7 @@ def check_reading_example(formal, toolchain, root, reports, *, run_args=None):
     src = REPO / "wen" / "proofs" / "ReadingFromWen.lean"
     # The standalone replay has already checked the whole import closure with Lake --rehash.
     if run_args is None:
-        roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+        roots = dao_imports(src.read_text(encoding="utf-8"))
         check_dao_fresh(formal, dao_closure(formal, roots))
     shutil.copyfile(src, root / "WenBridges" / src.name)
     module = "WenBridges.ReadingFromWen"
@@ -449,7 +459,7 @@ def check_reading_example(formal, toolchain, root, reports, *, run_args=None):
 def check_shengsheng_example(formal, toolchain, root, reports):
     """Use the compiled bridges downstream on ShengshengBoundary, outside the bridge ledger."""
     src = REPO / "wen" / "proofs" / "ShengshengFromWen.lean"
-    roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+    roots = dao_imports(src.read_text(encoding="utf-8"))
     check_dao_fresh(formal, dao_closure(formal, roots))
     shutil.copyfile(src, root / "WenBridges" / src.name)
     out = lean(formal, toolchain, root, "WenBridges.ShengshengFromWen", reports)
@@ -492,7 +502,7 @@ def main():
     bridges = sorted(p.stem for p in HERE.glob("*.lean") if p.stem != COMMON)
     roots = set()
     for name in [COMMON] + bridges:
-        roots.update(DAO_IMPORT.findall((HERE / (name + ".lean")).read_text(encoding="utf-8")))
+        roots.update(dao_imports((HERE / (name + ".lean")).read_text(encoding="utf-8")))
 
     tmp = Path(tempfile.mkdtemp(prefix="wen-bridges-"))
     try:
@@ -520,6 +530,15 @@ def main():
 
         # 2. Dao freshness (modules imported by the bridges; the records' files are added below)
         dao_sources = check_dao_fresh(formal, dao_closure(formal, roots))
+        downstream = ("RepairFromWen", "ReadingFromWen", "ShengshengFromWen")
+        checked_roots = set(roots)
+        for example in downstream:
+            src = REPO / "wen" / "proofs" / (example + ".lean")
+            checked_roots.update(dao_imports(src.read_text(encoding="utf-8")))
+        try:
+            check_outputs(formal, toolchain, checked_roots)
+        except ValueError as exc:
+            fail(str(exc))
         print("Dao sources: " + str(len(dao_sources)) + " module(s) match this tree and are compiled")
 
         # 3. compile

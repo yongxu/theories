@@ -34,7 +34,7 @@ def check_dao(formal: Path, toolchain: str, *, build: bool = False) -> None:
     roots = set()
     for src in (bridges.HERE / "Common.lean", bridges.HERE / f"{BRIDGE}.lean",
                 bridges.REPO / "wen/proofs/ReadingFromWen.lean"):
-        roots.update(bridges.DAO_IMPORT.findall(src.read_text(encoding="utf-8")))
+        roots.update(bridges.dao_imports(src.read_text(encoding="utf-8")))
     if not roots:
         raise ValueError("no Dao import targets found")
     local = formal.resolve() == (bridges.REPO / "formal").resolve()
@@ -46,10 +46,7 @@ def check_dao(formal: Path, toolchain: str, *, build: bool = False) -> None:
     bridges.check_lake_packages(formal)
     if not local:
         bridges.check_dao_fresh(formal, bridges.dao_closure(formal, roots))
-    cmd = ["lake", "+" + toolchain, "--no-build", "--no-cache", "--rehash", "build", *sorted(roots)]
-    if subprocess.run(cmd, cwd=formal, stdout=sys.stderr).returncode:
-        raise ValueError("missing or stale Dao outputs. Retry with --build or run in formal/ ./lakew build "
-                         + " ".join(sorted(roots)))
+    bridges.check_outputs(formal, toolchain, roots)
 
 
 def check_bridge(formal: Path, toolchain: str, root: Path, reports: Path) -> Object:

@@ -4,6 +4,7 @@ from copy import deepcopy
 from itertools import combinations
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +17,26 @@ def reply(seen, lower, pick=None, obstruction=()):
 
 
 class ResponseBridgeTests(unittest.TestCase):
+    def test_bridge_reads_the_same_import_closure_and_checks_lake_outputs(self):
+        with TemporaryDirectory() as tmp:
+            formal = Path(tmp)
+            (formal / "Dao").mkdir()
+            (formal / "Dao/Head.lean").write_text(
+                "public import /- /- import Dao.Ghost -/ -/\n Dao.«Base» import Dao.Middle -- real\n"
+                'def txt := "import Dao.Fake"\n', encoding="utf-8",
+            )
+            (formal / "Dao/Middle.lean").write_text("import Dao.Base\n", encoding="utf-8")
+            (formal / "Dao/Base.lean").write_text("def value := 0\n", encoding="utf-8")
+            self.assertEqual(replay.bridges.dao_closure(formal, ["Dao.Head"]),
+                             ["Dao.Base", "Dao.Head", "Dao.Middle"])
+            with patch.object(replay.subprocess, "run") as run:
+                run.return_value.returncode = 3
+                with self.assertRaisesRegex(ValueError, "stale Dao outputs"):
+                    replay.bridges.check_outputs(formal, "pinned", ["Dao.Head"])
+                self.assertEqual(run.call_args.args[0], [
+                    "lake", "+pinned", "--offline", "--no-build", "--no-cache", "--rehash", "build", "Dao.Head",
+                ])
+
     def setUp(self):
         self.bundle = replay.load_bundle(replay.bridges.REPO / "wen/web/response-rehearsal.json")
         self.table = self.bundle["current"]

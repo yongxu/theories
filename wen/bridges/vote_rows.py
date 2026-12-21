@@ -3,7 +3,6 @@
 from contextlib import redirect_stdout
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
@@ -14,15 +13,16 @@ def main() -> None:
     src = bridges.REPO / "wen/proofs/VoteReplay.lean"
     formal = bridges.find_formal(None)
     target = "Dao.Alignment.Governance.VoteHandoff"
-    if bridges.DAO_IMPORT.findall(src.read_text(encoding="utf-8")) != [target]:
+    if bridges.dao_imports(src.read_text(encoding="utf-8")) != [target]:
         bridges.fail("unexpected VoteReplay imports")
     bridges.check_lake_packages(formal)
     if formal.resolve() != (bridges.REPO / "formal").resolve():
         bridges.check_dao_fresh(formal, bridges.dao_closure(formal, [target]))
     toolchain = (formal / "lean-toolchain").read_text(encoding="utf-8").strip()
-    cmd = ["lake", "+" + toolchain, "--no-build", "--no-cache", "--rehash", "build", target]
-    if subprocess.run(cmd, cwd=formal, stdout=sys.stderr).returncode:
-        bridges.fail(f"in formal/ run ./lakew build {target}")
+    try:
+        bridges.check_outputs(formal, toolchain, [target])
+    except ValueError as exc:
+        bridges.fail(str(exc))
     with TemporaryDirectory(prefix="wen-votes-") as tmp:
         root = Path(tmp)
         shutil.copyfile(src, root / src.name)

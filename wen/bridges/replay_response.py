@@ -43,7 +43,7 @@ def project(snapshot: Object, side: str) -> Object:
 
 def run_lean(jobs: list[Object], formal: Path, *, build: bool) -> list[Object]:
     """Reuse checked outputs by default. Only build this worktree's import on request."""
-    targets = bridges.DAO_IMPORT.findall(SOURCE.read_text(encoding="utf-8"))
+    targets = bridges.dao_imports(SOURCE.read_text(encoding="utf-8"))
     if targets != ["Dao.Core.Kernel.FiniteResponse"]:
         raise ValueError("unexpected Dao imports in ResponseReplay")
     if build:
@@ -55,9 +55,7 @@ def run_lean(jobs: list[Object], formal: Path, *, build: bool) -> list[Object]:
     if formal.resolve() != LOCAL.resolve():
         bridges.check_dao_fresh(formal, bridges.dao_closure(formal, targets))
     toolchain = (formal / "lean-toolchain").read_text(encoding="utf-8").strip()
-    command = ["lake", "+" + toolchain, "--no-build", "--no-cache", "--rehash", "build", *targets]
-    if subprocess.run(command, cwd=formal, stdout=sys.stderr).returncode:
-        raise ValueError("missing or stale Dao outputs. Retry with --build")
+    bridges.check_outputs(formal, toolchain, targets)
     with tempfile.TemporaryDirectory(prefix="wen-response-") as tmp:
         root = Path(tmp)
         shutil.copyfile(SOURCE, root / SOURCE.name)
