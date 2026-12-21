@@ -1043,6 +1043,8 @@ impl GeneralSession {
             root,
             face_hex: hex_32(&face.0),
             root_hex: hex_32(&root.0),
+            wall_bits: zi.wall().bits(),
+            stratum: zi.stratum(),
             canonical_zh_wenz,
             canonical_en_wenz,
             dual_edition_verified: false,

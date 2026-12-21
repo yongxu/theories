@@ -17,7 +17,7 @@
 //!   breaking before minting an unforgeable [`CutPermit`].
 //! * [`reality`]: live bridge into `Store<Xing, WenLiLaw>` + `daoli-wen-dong` proof cones,
 //!   auditing BOTH `sup.posits` AND `sup.cone` for `Wall::YAN` empirical receipts and ungrounded
-//!   `YUAN`/`YUN`/`GUI`/`WEN` walls, reopening `定` into `ReopenedQue` on any discrepancy.
+//!   `YUAN`/`YUN`/`WEN` walls, reopening `定` into `ReopenedQue` on any discrepancy.
 //!
 //! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floating-point arithmetic.
 #![no_std]

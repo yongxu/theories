@@ -98,7 +98,7 @@ impl Fuel {
 /// Errors raised while building or closing a workspace.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TiError {
-    /// A raw wall byte had bits outside the five known walls (`0xE0`).
+    /// A raw wall byte had bits outside the four known walls (`0xF0`).
     WallUpperBits(u8),
     /// More nodes, imports or items than the index types can hold.
     CapacityExceeded,

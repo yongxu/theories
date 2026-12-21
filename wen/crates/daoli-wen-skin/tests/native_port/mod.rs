@@ -1135,7 +1135,6 @@ fn wall_str(d: &DeclAst) -> String {
             WallTag::Yuan => "愿",
             WallTag::Wen => "闻",
             WallTag::Yun => "运",
-            WallTag::Gui => "归",
         })
         .collect::<Vec<_>>()
         .join(" ")

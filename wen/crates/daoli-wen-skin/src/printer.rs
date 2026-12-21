@@ -387,7 +387,6 @@ impl<'a> Pr<'a> {
                 (Wall::YUAN, Kw::WallYuan),
                 (Wall::WEN, Kw::WallWen),
                 (Wall::YUN, Kw::WallYun),
-                (Wall::GUI, Kw::WallGui),
             ] {
                 if w.contains(bit) {
                     if !first {

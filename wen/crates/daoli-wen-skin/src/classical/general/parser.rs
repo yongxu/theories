@@ -750,7 +750,6 @@ impl<'a> Parser<'a> {
                         "愿" | "yuan" => Some(WallTag::Yuan),
                         "闻" | "wen" => Some(WallTag::Wen),
                         "运" | "yun" => Some(WallTag::Yun),
-                        "归" | "gui" => Some(WallTag::Gui),
                         _ => None,
                     },
                     _ => None,

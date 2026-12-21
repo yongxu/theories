@@ -304,25 +304,25 @@ fn admit_delta<N: Node, L: Law<N>>(
     }
 }
 
-fn admit_ning<N: Node, L: Law<N>>(
-    law: &L,
+/// Structural admission gates shared by `Store::commit` (on `宁`) and
+/// `Store::recheck_twin`: every check except `DuplicateFace` and `law.admit`.
+/// Returns the imported face IDs referenced by `cand`.
+pub fn check_ning_gates<N: Node, R>(
+    expected_law: LawId,
     view: &StoreView<'_, N>,
     cand: &CandidateZi<N>,
     fuel: &mut Fuel,
-) -> Result<BTreeSet<FaceId>, CommitError<L::Reject>> {
+) -> Result<BTreeSet<FaceId>, CommitError<R>> {
     let nodes = cand.nodes();
     let items = cand.items();
     let imports = cand.imports();
     fuel.charge((nodes.len() + items.len() + imports.len()) as u64)?;
 
-    if cand.law_id() != L::LAW_ID {
+    if cand.law_id() != expected_law {
         return Err(CommitError::LawMismatch {
-            expected: L::LAW_ID,
+            expected: expected_law,
             found: cand.law_id(),
         });
-    }
-    if view.contains(cand.face_hash()) {
-        return Err(CommitError::DuplicateFace(cand.face_hash()));
     }
     if !items.iter().any(|m| m.reach == Reach::Out) {
         return Err(CommitError::NoOutItem);
@@ -431,6 +431,19 @@ fn admit_ning<N: Node, L: Law<N>>(
         }
     }
 
+    Ok(deps)
+}
+
+fn admit_ning<N: Node, L: Law<N>>(
+    law: &L,
+    view: &StoreView<'_, N>,
+    cand: &CandidateZi<N>,
+    fuel: &mut Fuel,
+) -> Result<BTreeSet<FaceId>, CommitError<L::Reject>> {
+    if view.contains(cand.face_hash()) {
+        return Err(CommitError::DuplicateFace(cand.face_hash()));
+    }
+    let deps = check_ning_gates(L::LAW_ID, view, cand, fuel)?;
     law.admit(view, cand, fuel).map_err(CommitError::Law)?;
     Ok(deps)
 }
@@ -563,6 +576,21 @@ impl<N: Node, L: Law<N>> Store<N, L> {
         };
         self.log.push(delta);
         Ok(receipt)
+    }
+
+    /// Recheck a candidate whose face is already held by the store: runs every
+    /// structural gate of `宁` (via [`check_ning_gates`], skipping only
+    /// `DuplicateFace`) on the candidate's own imports and nodes, then checks
+    /// the candidate under `self.law`, without mutating the store.
+    pub fn recheck_twin(
+        &self,
+        cand: &CandidateZi<N>,
+        fuel: &mut Fuel,
+    ) -> Result<(), CommitError<L::Reject>> {
+        check_ning_gates(L::LAW_ID, &self.view(), cand, fuel)?;
+        self.law
+            .admit(&self.view(), cand, fuel)
+            .map_err(CommitError::Law)
     }
 
     /// Open a scoped rehearsal. Its commits land in an overlay; dropping (or

@@ -818,10 +818,13 @@ pub(crate) fn cmd_ask(args: &[String]) -> i32 {
             Some(n) => json_str(n),
             None => "null".to_string(),
         };
+        let (wire_verdict, wire_verdict_zh) = verdict.wire_verdict_pair();
         println!(
-            "{{\"schema\":\"m0-ask-result/v1\",\"law\":{},\"split\":{split},\"verdict\":{},\"pure_li\":{pure_li},\"domain_id\":{domain_json},\"used_posits\":[{}],\"used_cone\":[{}],\"failed_items\":[{}],\"missing_indices\":[{}],\"obligation_count\":{obligation_count},\"other_verdict\":{other_json},\"candidate_count\":{},\"candidates\":[{}]}}",
+            "{{\"schema\":\"m0-ask-result/v1\",\"law\":{},\"split\":{split},\"verdict\":{},\"wire_verdict\":{},\"wire_verdict_zh\":{},\"pure_li\":{pure_li},\"domain_id\":{domain_json},\"used_posits\":[{}],\"used_cone\":[{}],\"failed_items\":[{}],\"missing_indices\":[{}],\"obligation_count\":{obligation_count},\"other_verdict\":{other_json},\"candidate_count\":{},\"candidates\":[{}]}}",
             json_str(&law),
             json_str(verdict_tag(&verdict)),
+            json_str(wire_verdict),
+            json_str(wire_verdict_zh),
             used_posits.join(","),
             used_cone.join(","),
             failed_items.join(","),

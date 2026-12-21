@@ -6,7 +6,7 @@
 //! - Audits ALL items in BOTH `sup.posits` AND `sup.cone` (`P0-1` closed):
 //!   - Every `Wall::YAN` item (whether posit or helper/law in `sup.cone`) must have a `Verified`
 //!     receipt (else `ReopenedQue`).
-//!   - Any item carrying `Wall::YUAN`, `Wall::YUN`, `Wall::GUI`, or `Wall::WEN` is reported as
+//!   - Any item carrying `Wall::YUAN`, `Wall::YUN`, or `Wall::WEN` is reported as
 //!     `UngroundedNonYanWall` (reopened) rather than silently accepted as `GroundedDing` (`P0-1`).
 //! - Never discards alternative answers when `answers.len() > 1` (`P1-1` closed).
 
@@ -193,7 +193,7 @@ impl DomainSpec {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum GroundedVerdict {
     /// Unique `定` answer AND every item in `sup.posits ∪ sup.cone` is either pure `理` or `验`
-    /// with a `Verified` empirical receipt (zero `YUAN`/`YUN`/`GUI`/`WEN` assumptions).
+    /// with a `Verified` empirical receipt (zero `YUAN`/`YUN`/`WEN` assumptions).
     GroundedDing {
         checked: Checked,
         used_posits: Vec<ItemAt>,
@@ -201,7 +201,7 @@ pub enum GroundedVerdict {
         pure_li: bool,
     },
     /// Formally proved inside kernel, but at least one `sup.posits ∪ sup.cone` item failed
-    /// empirical verification or carries an ungrounded non-`验` wall (`愿`/`运`/`归`/`闻`).
+    /// empirical verification or carries an ungrounded non-`验` wall (`愿`/`运`/`闻`).
     ReopenedQue {
         inner_checked: Checked,
         failed_items: Vec<(ItemAt, ReceiptFailure)>,
@@ -220,6 +220,44 @@ pub enum GroundedVerdict {
     },
     /// Search returned no recognitions.
     NoAnswer,
+}
+
+impl GroundedVerdict {
+    /// Canonical 4-state wire verdict (`DING` / `QUE` / `BEI` / `WEI`) paired with its Chinese label.
+    ///
+    /// Preserves the Rust enum variant name `ReopenedQue` for caller compatibility while fixing the
+    /// `缺` vs `悖`/`未` conflation at the wire boundary:
+    /// - any `RefutedReceipt` => `("BEI", "悖")`
+    /// - `MissingReceipt` / `StaleReceipt` / `UngroundedNonYanWall` / `DomainViolation` => `("WEI", "未")`
+    pub fn wire_verdict_pair(&self) -> (&'static str, &'static str) {
+        match self {
+            GroundedVerdict::GroundedDing { .. } => ("DING", "定"),
+            GroundedVerdict::ReopenedQue { failed_items, .. } => {
+                if failed_items
+                    .iter()
+                    .any(|(_, f)| matches!(f, ReceiptFailure::RefutedReceipt { .. }))
+                {
+                    ("BEI", "悖")
+                } else {
+                    ("WEI", "未")
+                }
+            }
+            GroundedVerdict::Wei { .. }
+            | GroundedVerdict::AmbiguousAnswers { .. }
+            | GroundedVerdict::NoAnswer => ("WEI", "未"),
+            GroundedVerdict::OtherVerdict { name } => match name.as_str() {
+                "定" | "DING" => ("DING", "定"),
+                "缺" | "QUE" => ("QUE", "缺"),
+                "悖" | "逾" | "BEI" | "YU" => ("BEI", "悖"),
+                _ => ("WEI", "未"),
+            },
+        }
+    }
+
+    /// Canonical 4-state wire verdict code (`"DING"`, `"QUE"`, `"BEI"`, or `"WEI"`).
+    pub fn wire_verdict(&self) -> &'static str {
+        self.wire_verdict_pair().0
+    }
 }
 
 /// Structured summary of one candidate answer returned by `daoli_wen_dong::situation::ask`.

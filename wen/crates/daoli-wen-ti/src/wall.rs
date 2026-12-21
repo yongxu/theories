@@ -1,4 +1,4 @@
-//! The epistemic wall lattice: five orthogonal taint bits, join-only.
+//! The epistemic wall lattice: four orthogonal taint bits, join-only.
 
 use crate::types::TiError;
 
@@ -20,12 +20,10 @@ impl Wall {
     pub const WEN: Wall = Wall(1 << 2);
     /// 运: general recursion / execution.
     pub const YUN: Wall = Wall(1 << 3);
-    /// 归: rests on induction from cases.
-    pub const GUI: Wall = Wall(1 << 4);
 
-    const MASK: u8 = 0x1F;
+    const MASK: u8 = 0x0F;
 
-    /// Parse a raw byte; any of the upper three bits fails closed.
+    /// Parse a raw byte; any of the upper four bits (`0xF0`) fails closed.
     pub const fn from_raw(raw: u8) -> Result<Self, TiError> {
         if raw & !Self::MASK != 0 {
             Err(TiError::WallUpperBits(raw))

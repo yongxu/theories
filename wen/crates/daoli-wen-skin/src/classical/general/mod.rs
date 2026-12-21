@@ -25,6 +25,7 @@
 
 pub mod bundle;
 pub mod elab_bridge;
+pub mod json;
 pub mod lexer;
 pub mod notation;
 pub mod parser;

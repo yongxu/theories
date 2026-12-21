@@ -68,7 +68,7 @@ pub use speak::{Candidate, Spoken};
 pub use telescope::{telescope, Entry, EntryKind, Split, Telescope};
 pub use usage::{Citation, EntryUse, Frame, Path, Site, Usage};
 pub use verdict::{
-    attest_bei, attest_ding, attest_que, attest_yu, is_falsum, seal_checked, twin_gates, Checked, Claim, Floor,
+    attest_bei, attest_ding, attest_que, attest_yu, is_falsum, seal_checked, Checked, Claim, Floor,
     Obligation, Refusal, Residue, ShapeError, Source, Verdict, Witness,
 };
 

@@ -1069,3 +1069,68 @@ fn source_hygiene_no_std_no_unsafe_no_floats() {
         );
     }
 }
+
+#[test]
+fn wire_verdict_maps_reopened_que_honestly() {
+    use daoli_wen_dong::{Checked, ItemAt};
+    use daoli_wen_ti::{FaceId, ItemIdx, RootId, Wall};
+
+    let dummy_checked = Checked {
+        face: FaceId([0u8; 32]),
+        root: RootId([0u8; 32]),
+        item: ItemIdx(0),
+        wall: Wall::YAN,
+        stratum: 0,
+        held: false,
+    };
+    let item = ItemAt::new(FaceId([0u8; 32]), ItemIdx(0));
+
+    let ding = GroundedVerdict::GroundedDing {
+        checked: dummy_checked,
+        used_posits: vec![],
+        used_cone: vec![],
+        pure_li: false,
+    };
+    assert_eq!(ding.wire_verdict_pair(), ("DING", "定"));
+
+    let refuted = GroundedVerdict::ReopenedQue {
+        inner_checked: dummy_checked,
+        failed_items: vec![(
+            item,
+            ReceiptFailure::RefutedReceipt {
+                residual_num: 11,
+                residual_den: 10,
+                threshold_num: 1,
+                threshold_den: 1,
+                note: String::from("exceeds"),
+            },
+        )],
+    };
+    assert_eq!(refuted.wire_verdict_pair(), ("BEI", "悖"));
+
+    for failure in [
+        ReceiptFailure::MissingReceipt,
+        ReceiptFailure::StaleReceipt {
+            expected_digest: [1u8; 32],
+            actual_digest: [2u8; 32],
+        },
+        ReceiptFailure::UngroundedNonYanWall {
+            wall_bits: Wall::YUAN.bits(),
+        },
+        ReceiptFailure::DomainViolation {
+            reason: String::from("oob"),
+        },
+    ] {
+        let reopened = GroundedVerdict::ReopenedQue {
+            inner_checked: dummy_checked,
+            failed_items: vec![(item, failure)],
+        };
+        assert_eq!(reopened.wire_verdict_pair(), ("WEI", "未"));
+    }
+
+    let wei = GroundedVerdict::Wei {
+        missing_indices: vec![1],
+        obligation_count: 1,
+    };
+    assert_eq!(wei.wire_verdict_pair(), ("WEI", "未"));
+}
