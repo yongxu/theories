@@ -1,5 +1,9 @@
 //! A bounded authoring fragment for endomorphisms. See ART.zh.md.
 mod expr;
+mod gap;
+mod ground;
+mod number;
+mod order;
 mod proof;
 mod seal;
 mod witness;
@@ -380,23 +384,27 @@ pub fn check(source: &str) -> Read<Page> {
         .split_inclusive(['。', '？'])
         .map(str::trim)
         .collect::<Vec<_>>();
-    let Some(title) = sentences
-        .first()
-        .and_then(|s| s.strip_prefix("篇曰"))
-        .and_then(|s| s.strip_suffix('。'))
-        .map(str::trim)
-        .filter(|s| expr::name(s))
-    else {
-        return Err("第1句　请从篇名写起，如「篇曰相承。」".into());
+    let (title, mut cursor) = match sentences.first() {
+        Some(s) if s.starts_with("有二法焉") => ("论次", 0),
+        Some(s) => (
+            s.strip_prefix("篇曰")
+                .and_then(|s| s.strip_suffix('。'))
+                .map(str::trim)
+                .filter(|n| expr::name(n))
+                .ok_or("第1句　请从「篇曰相承。」或「有二法焉，…」写起。")?,
+            1,
+        ),
+        None => return Err("第1句　请先写篇名或列出二法。".into()),
     };
     if sentences.len() > 48 {
         return Err("一篇至多四十八句，请另起一篇。".into());
     }
+    let mut order: Option<order::Order> = None;
     let mut scope = Scope::default();
     let mut chinese = format!("(子 篇{title}\n");
     let mut readings = Vec::new();
     let mut laws = Vec::new();
-    let mut cursor = 1;
+
     let mut declarations = 0;
     let mut questions = 0;
     while cursor < sentences.len() {
@@ -404,6 +412,14 @@ pub fn check(source: &str) -> Read<Page> {
         let sentence = cursor + 1;
         cursor += 1;
         let read = (|| -> Read<(String, String, String)> {
+            if let Some(ctx) = order.as_mut() {
+                return ctx.read(&scope, s, sentence);
+            }
+            if s.starts_with("有二法焉") {
+                let (ctx, intro) = order::Order::begin(s, &scope)?;
+                order = Some(ctx);
+                return Ok(intro);
+            }
             if let Some(q) = s.strip_prefix("问曰，").and_then(|s| s.strip_suffix('？')) {
                 questions += 1;
                 return ask(&scope, q, questions);
@@ -451,6 +467,9 @@ pub fn check(source: &str) -> Read<Page> {
             title,
             detail,
         });
+    }
+    if let Some(ctx) = order {
+        ctx.finish()?;
     }
     if declarations == 0 {
         return Err("记号只约定读法。请至少立一法、一律或写下一问。".into());
