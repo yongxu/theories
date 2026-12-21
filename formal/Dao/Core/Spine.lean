@@ -9,6 +9,7 @@ import Dao.Core.Dissipation.TimeEnvelope
 import Dao.Core.Structure.Carrier
 import Dao.Core.Structure.CausalCompression
 import Dao.Core.Structure.CausalPoset
+import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph

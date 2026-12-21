@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `161`
-- Axiom tiers: `116` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `162`
+- Axiom tiers: `117` strict `#[]`, `0` legacy `.injEq` exempt, `36` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -81,6 +81,7 @@
 | [`Dao.Core.Structure.Carrier`](Dao/Core/Structure/Carrier.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.CausalCompression`](Dao/Core/Structure/CausalCompression.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
+| [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | R0 Core | Structure | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | R0 Core | Structure | 0-ax strict `#[]` | — | spine | — |
