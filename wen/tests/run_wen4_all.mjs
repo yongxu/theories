@@ -197,7 +197,7 @@ const steps = [
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "wen/tests/test_revision_claims.mjs",
       "wen/tests/test_revision_consent.mjs", "wen/tests/test_revision_contrasts.mjs", "wen/tests/test_revision_pause.mjs",
-      "wen/tests/test_revision_session.mjs", "wen/tests/test_revision_replacement.mjs",
+      "wen/tests/test_revision_issue.mjs", "wen/tests/test_revision_session.mjs", "wen/tests/test_revision_replacement.mjs",
       "wen/tests/test_inquiry_session.mjs", "wen/tests/test_inquiry_limits.mjs"],
   },
   {
@@ -210,7 +210,7 @@ const steps = [
   {
     name: "use-review-sources",
     cmd: py,
-    args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage",
+    args: ["-B", "-m", "unittest", "wen.tests.test_recheck_citations", "wen.tests.test_review_coverage", "wen.tests.test_review_continuation",
       "wen.tests.test_named_links", "wen.tests.test_audit_citations"],
   },
   {
@@ -298,7 +298,7 @@ const steps = [
     name: "claim-kernels",
     cmd: nodeBin,
     args: ["--no-maglev", "--test", "--test-concurrency=1",
-      "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs", "wen/tests/test_choice_wenz.mjs"],
+      "wen/tests/test_claim_lean.mjs", "wen/tests/test_claim_wenz.mjs", "wen/tests/test_choice_wenz.mjs", "wen/tests/test_review_wenz.mjs"],
   },
   {
     // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
