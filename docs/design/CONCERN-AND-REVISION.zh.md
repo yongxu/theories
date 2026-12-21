@@ -157,3 +157,35 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only revision-vote
 ```
 
 下一步等[一次自然交接](../../empirical/human/revision-handoff/README.md)。把[一次消息值不值得问](ONE-REPLY.zh.md)也交还接手人判断。用查法的人有多大负担，受益的是谁，怎样知道即使没有我们提供的提示他也能及时改对？公开三例留作演示，真人效果仍未定。
+
+<a id="at-use"></a>
+## 到了真要引用的那一刻，哪一句还可以用？
+
+在[使用前复核](http://127.0.0.1:8787/use.html)里，先看两处旧引文。版本 `44091d2067` 中，`QuoteSeam.wellStratified` 从 `SituationOperator.lean` 第 129 行开始。到 `b208cd78fa`，声明头未变，声明却搬到了 [Carrier.lean 第 55 行](../../formal/Dao/Core/Structure/Carrier.lean#L55)。[另一条声明](../../formal/Dao/Core/Communication/CrossModelTransfer.lean#L209)仍在原处。**这推翻了「只要声明头未变，旧位置就仍然可用」。它也给出了一个有分寸的改法，停用第一处旧行号，继续摘录第二处。**
+
+页面用两次固定快照，示例清单的表态由程序演示。要查今天的原件，从仓库根执行下列命令。需要本地 Git 保有上述提交。先从「引文搬家」下载原清单，把 `review-list.json` 换成保存路径。
+
+```sh
+work=$(mktemp -d)
+python3 -B wen/bridges/recheck_citations.py --live > "$work/today.json"
+node --no-maglev wen/bridges/use_review.mjs --review review-list.json --evidence "$work/today.json" --out "$work/recheck.json"
+python3 -B wen/bridges/recheck_citations.py --excerpts
+```
+
+分别看最后两步。[复核原话](../../wen/bridges/use_review.mjs)逐行判断条件句。[实际摘录](../../wen/bridges/recheck_citations.py)对所请求的每处单查全名、原文件、起始行和声明头。若一处声明头也改了，条件为假，那一行就没有反驳这句「只要」。另一行同真时整句仍成立，第一处仍不能摘录。可在 `--excerpts` 后写 `quote` 或 `transfer` 只查一处。迁入文件仅提供复查线索。此处只查两处引文和已知迁入位置，未核对证明体或语义。两条命令各自返回 0 表示所查项目通过，1 表示有待查项或暂缓摘录，2 表示输入或运行出错。部分暂缓时会照常输出其余合格的声明头。
+
+### 同一份清单可能漏掉什么？
+
+| 自己动手试 | 如果只看最后的结论 | 再看一处，下一步会怎样改变 |
+|---|---|---|
+| [取件通知](http://127.0.0.1:8787/use.html?example=pickup)，勾选只显示旧清单所列行 | 旧清单中的同真行还在，新写的「只有」也成立 | 取消筛选，件未到、柜机停用都能推翻原来的「只要」。别凭有效码出门 |
+| [删去反例](http://127.0.0.1:8787/use.html?example=deleted)，取回第二轮第一稿 | 两张三行表完全相同，原话表内成立 | 原稿五行。查清另外两行为什么不再列入。它们在当时构成反例，今天是否还适用要另查 |
+| [转接线](http://127.0.0.1:8787/use.html?example=adapter)，把接口消息推迟到选线以后 | 条件句仍成立 | 选线时已无法保证选对。还要问[回信人有没有根据、消息能否及时送达](../../wen/examples/in-use/README.md#order) |
+
+[复核程序](../../wen/web/use_review.mjs)读取交接包末轮清单和另取的单句文件，只取二者各自的现表，按原话重算。它另查交接包中可比较的历稿，按行号找出两张现表都缺的情形，标出最后出现的稿次。真假表要确认答案的意思没变。行动表记了各选项的结果，所以前稿即使只谈早场，也能[查出名单丙无法参加午场](../../wen/tests/test_use_review_handoff.mjs)。只用同一问题、范围、观察者且末稿用词仍能绑定到相同编号的读数。假定编号持续指同一件事。删掉历史、另起一份清单、改用别的编号，都会限制追查。
+
+[用自己的文件](http://127.0.0.1:8787/use.html?example=mine)时，材料顺序由你指定。程序不能鉴别身份、先后和来源。末稿自述只说明当时怎么想。原话有反例也可下载待核稿，交回[复核与交接](http://127.0.0.1:8787/revision.html)另起一轮，重新表态。待核稿只有原话与两版材料，请另存原交接包。语境需要重新确认或两版都遗失了可比的历史行时，暂不导出。命令行也不覆盖已有文件。
+
+[Lean 证明](../../wen/proofs/ReviewCoverage.lean)回答何时能少查几行。固定规则、所选列和结果的含义，读数全为布尔值，旧表每一行均满足原话。要使新表仍逐行满足，只需且必须查过所有新增或改变的投影。投影含行号、所选读数和结果。若还要称「表内成立」，新表至少要保住一行条件与结果同真。仅两行就能让全部同真行保持不变，同时出现反例。一行办不到。缺值、当事人看不见的条件和表外事实另查。页面实际重算全表。
+
+这轮到这里可以停。下一次值得追的是[没有页面提示的一次自然交接](../../empirical/human/revision-handoff/README.md)。先独立记下原拟动作，再看接手者在第一次可能误用前，实际停了哪一步、保住了哪一步、付了多少核查代价。[发出撤回](../../empirical/human/revision-handoff/effect/README.md)不保证收件人已收到，写下打算也不保证已经照办。现有演示和源码复算都不能回答真人是否学会了独立纠正。
