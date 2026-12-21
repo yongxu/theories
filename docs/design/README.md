@@ -26,6 +26,7 @@
 | **文字怎样组合** | [汉字与文言](CHINESE-COMPOSITION.zh.md) · [《文》的拓扑变换](WEN-COMPOSITION.zh.md) | 辨构形、用字、词界与作用域。重放[《先进》的两次问答](reading-xianjin.json)，检查合并后能否逐处追问 |
 | **新字怎样从理中生出** | [由作用取回结构](WEN-GENERATION.zh.md) · [原生《文》](../../wen/examples/iteration.wenz) | 由守步还原唯一迭代，区分三种接法。再从两处「莫」推得十个可相互作用的名，辨明旧接法的界限 |
 | **从答复里找出共用的位置** | [什么该一起变](WEN-INDUCTION.zh.md) · [本地试问](../../wen/examples/induction/README.zh.md) | 由匿名答复生成可复用的原生字。分票反例揭出旧判法遗漏的复核，并重放当时全部答复 |
+| **从少数字生出整门《文》** | [生成目标、推导与路线](WEN-FROM-FEW.zh.md) · [亲手试六问](WEN-FROM-FEW.zh.md#try) | 从「取」推得「同」，再拿「同」误判「争」。辨别全部匿名票堆为何仍不够交接，怎样从「生」检验「生生」 |
 | **`nature-of-wen/`** | [`README.zh.md`](nature-of-wen/README.zh.md) · [`34-scheme-b-plus-convergence.zh.md`](nature-of-wen/34-scheme-b-plus-convergence.zh.md) · [`30-wen4-vs-v5-disposition.zh.md`](nature-of-wen/30-wen4-vs-v5-disposition.zh.md) · [`prw_phi_intake/README.zh.md`](nature-of-wen/prw_phi_intake/README.zh.md) | **「文」的本质、原生 V5 收敛与 `PRW-Φ` 伴随裁决套件**：[`PhiExport.lean`](../../formal/Dao/Tools/PhiExport.lean)、[`mirror/lean_obligations.py`](../../mirror/lean_obligations.py) 与 `(C)` 处置矩阵 |
 | **`wen-compression-tree/`** | [`BLUEPRINT.zh.md`](wen-compression-tree/BLUEPRINT.zh.md) | **极小种子 → 生长压缩树蓝图**：表示无关 Core Compression DAG 与 [`compression_tree_v1.json`](../../wen/spec/compression_tree_v1.json) |
 | **`shared-vs-common-decision/`** | [`README.md`](shared-vs-common-decision/README.md) | **共享与共同判定规格**：多主体共同决策与可分辨边界规格 |

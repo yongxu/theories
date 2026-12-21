@@ -31,3 +31,15 @@ WEN_M0=wen/target/debug/wen_m0 python3 -B -m unittest discover -s wen/examples/i
 ```
 
 `--ask 3 --audit` 可以让自己藏在心里的判法再回答复核题。重学只对至多三个位置、一至三个选项开放。有冲突而新前提仍不能解释时不出字。自动读表固定可见条件，提交给敞镜的都是假设的选项，不能据此更改原表。加 `--native` 时只在标准输出交出源码，问答走标准错误。另见 [learn.py](learn.py) 和 [native.py](native.py)。
+
+## 把票堆藏起来，改问动作
+
+[从「取」推得「同」与六问的上下界](../../../docs/design/WEN-FROM-FEW.zh.md#try)。上面是给定不同的表学一条规则。这里给定一次一张的规则，只能问同一堆票能否满足不同的请求串。每问复原，串内不补。暗选至多三张，每张写 A、B、C 的非空子集。不能直接问三人各取一张能否办到，程序能否推回来？
+
+```sh
+python3 -B wen/examples/induction/ticket_words.py --ask
+python3 -B wen/examples/induction/ticket_words.py
+python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.py'
+```
+
+交互用的是对 120 种堆搜索得到的提问方法。它相信答复遵守题设。纸面给出的另一种六问推法 `three`、逐层恢复 `recover` 和同票判断 `share` 不需要预知总张数。没有为这个例子生成原生证明。
