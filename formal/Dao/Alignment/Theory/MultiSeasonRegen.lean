@@ -49,6 +49,10 @@ closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-
    drives escapement below `broodMin` and collapses (`stock`: `10 → 2 → 0 → 0`, realized landed catch:
    `8 → 2 → 0 → 0`), contrasting with a lower-harvest policy (`harvest = 4`) that survives all seasons `∀ n`.
 
+4. **Choosing the first catch, not a fixed quota** (§4): with positive recruitment and room for
+   it, any horizon of at least two seasons has the same optimal first demands. This is a
+   single decision maker maximizing total realized catch with no terminal stock value.
+
 ## Scope boundary (honest standing)
 * **Proved here:** deterministic discrete-season stock conservation, exact finite-log splitting of
   Season-1 catch/end-stock records, exact threshold sustainability vs. finite collapse under
@@ -696,5 +700,147 @@ theorem greedyPolicyActualCatchConservation :
     exact Nat.noConfusion (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj
       (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj (Nat.succ.inj
         (Nat.succ.inj (Nat.succ.inj hEq))))))))))
+
+/-! ## 4. Which part of a finite plan actually gets carried out?
+
+Use the same stock transition, varying demand every season. Count only fish actually landed.
+The index n counts seasons *after* today. No discount, no minimum final stock, no sharing rule.
+-/
+
+namespace Planning
+
+def next (p : FisheryParams) (s d : Nat) := stepStock {p with harvest := d} s
+
+def landed (p : FisheryParams) : Nat → Nat → (Nat → Nat) → Nat
+  | 0, s, q => actualCatch s (q 0)
+  | n+1, s, q => actualCatch s (q 0) + landed p n (next p s (q 0)) (fun i => q (i+1))
+
+/-- Some completion starting with d beats or ties every demand schedule. -/
+def BestFirst (p : FisheryParams) (n s d : Nat) : Prop :=
+  ∃ q, q 0 = d ∧ ∀ r, landed p n s r ≤ landed p n s q
+
+private theorem balance (s d : Nat) : actualCatch s d + (s - d) = s :=
+  (Nat.add_comm _ _).trans ((congrArg (· + actualCatch s d)
+    (stockAfterEqSubDemand s d).symm).trans (stockAfterAddActualCatch s d))
+
+private theorem growthBound (p : FisheryParams) (s d : Nat) :
+    next p s d ≤ s - d + p.regenGain := by
+  change (if p.broodMin ≤ s - d then natMin p.regenCap (s - d + p.regenGain)
+    else s - d) ≤ _
+  split
+  · exact natMinLeRight _ _
+  · exact Nat.le_add_right _ _
+
+private theorem fullGrowth (p : FisheryParams) (s d : Nat)
+    (hb : p.broodMin ≤ s - d) (hc : s - d + p.regenGain ≤ p.regenCap) :
+    next p s d = s - d + p.regenGain :=
+  (if_pos hb).trans (natMinEqRight hc)
+
+private theorem rearrange (p : FisheryParams) (n s d : Nat) :
+    actualCatch s d + (s - d + p.regenGain + n * p.regenGain) =
+      s + (n+1) * p.regenGain := by
+  rw [← Nat.add_assoc, ← Nat.add_assoc, balance, Nat.add_right_comm s, Nat.add_assoc,
+    Nat.succ_mul]
+
+theorem landedBound (p : FisheryParams) (n s : Nat) (q : Nat → Nat) :
+    landed p n s q ≤ s + n * p.regenGain := by
+  induction n generalizing s q with
+  | zero =>
+    rw [Nat.zero_mul]
+    exact actualCatchLeStock _ _
+  | succ n ih =>
+    rw [landed, ← rearrange p n s (q 0)]
+    exact Nat.add_le_add_left (Nat.le_trans (ih _ _)
+      (Nat.add_le_add_right (growthBound p s _) _)) _
+
+private theorem prepend (p : FisheryParams) (n s d : Nat)
+    (hb : p.broodMin ≤ s - d) (hc : s - d + p.regenGain ≤ p.regenCap)
+    (tailPlan : ∃ q, landed p n (next p s d) q = next p s d + n * p.regenGain) :
+    ∃ q, q 0 = d ∧ landed p (n+1) s q = s + (n+1) * p.regenGain := by
+  obtain ⟨q, hq⟩ := tailPlan
+  refine ⟨(fun | 0 => d | i+1 => q i), rfl, ?_⟩
+  change actualCatch s d + landed p n (next p s d) q = _
+  rw [hq, fullGrowth p s d hb hc, rearrange]
+
+/-- Leave exactly the brood minimum until the last season, then land everything. -/
+theorem landedAttained (p : FisheryParams) (room : p.broodMin + p.regenGain ≤ p.regenCap)
+    (n s : Nat) (hs : p.broodMin ≤ s) :
+    ∃ q, landed p n s q = s + n * p.regenGain := by
+  induction n generalizing s with
+  | zero =>
+    refine ⟨fun _ => s, ?_⟩
+    rw [Nat.zero_mul]
+    exact natMinEqLeft (Nat.le_refl s)
+  | succ n ih =>
+    have he : s - (s - p.broodMin) = p.broodMin :=
+      addRightCancel _ ((subAddCancel (Nat.sub_le s p.broodMin)).trans (addSubOfLe hs).symm)
+    have hb := Nat.le_of_eq he.symm
+    have hc : s - (s - p.broodMin) + p.regenGain ≤ p.regenCap := by rw [he]; exact room
+    have hn : p.broodMin ≤ next p s (s - p.broodMin) := by
+      rw [fullGrowth p s _ hb hc]
+      exact Nat.le_trans hb (Nat.le_add_right _ _)
+    obtain ⟨q, _, hq⟩ := prepend p n s _ hb hc (ih _ hn)
+    exact ⟨q, hq⟩
+
+theorem bestLastIff (p : FisheryParams) (s d : Nat) :
+    BestFirst p 0 s d ↔ s ≤ d := by
+  constructor
+  · rintro ⟨q, rfl, h⟩
+    have he : actualCatch s s = s := natMinEqLeft (Nat.le_refl s)
+    exact Nat.le_trans (Nat.le_of_eq he.symm)
+      (Nat.le_trans (h (fun _ => s)) (actualCatchLeDemand s _))
+  · intro hd
+    refine ⟨fun _ => d, rfl, fun r => ?_⟩
+    exact Nat.le_trans (actualCatchLeStock s (r 0)) (Nat.le_of_eq (natMinEqLeft hd).symm)
+
+/-- With at least one more season, every and only first catch allowing a full increment
+can be completed optimally. The rest of the horizon drops out. -/
+theorem bestFirstIff (p : FisheryParams) (gain : 0 < p.regenGain)
+    (room : p.broodMin + p.regenGain ≤ p.regenCap) (n s d : Nat) (hs : p.broodMin ≤ s) :
+    BestFirst p (n+1) s d ↔ p.broodMin ≤ s - d ∧ s - d + p.regenGain ≤ p.regenCap := by
+  constructor
+  · rintro ⟨q, rfl, h⟩
+    obtain ⟨r, hr⟩ := landedAttained p room (n+1) s hs
+    have hu := Nat.le_trans (Nat.le_of_eq hr.symm) (h r)
+    rw [landed, ← rearrange p n s (q 0)] at hu
+    have he := leOfAddLeAddRight (n * p.regenGain)
+      (Nat.le_trans (leOfAddLeAddLeft hu) (landedBound p n _ _))
+    change s - q 0 + p.regenGain ≤
+      (if p.broodMin ≤ s - q 0 then natMin p.regenCap (s - q 0 + p.regenGain)
+       else s - q 0) at he
+    split at he
+    · next hyes => exact ⟨hyes, Nat.le_trans he (natMinLeLeft _ _)⟩
+    · exact False.elim (Nat.not_le_of_lt (Nat.lt_add_of_pos_right gain) he)
+  · rintro ⟨hb, hc⟩
+    have hn : p.broodMin ≤ next p s d := by
+      rw [fullGrowth p s d hb hc]
+      exact Nat.le_trans hb (Nat.le_add_right _ _)
+    obtain ⟨q, hd, hq⟩ := prepend p n s d hb hc (landedAttained p room n _ hn)
+    exact ⟨q, hd, fun r => Nat.le_trans (landedBound p _ _ r) (Nat.le_of_eq hq.symm)⟩
+
+/-- Replan at every date with any horizon of at least two seasons. No commitment to
+yesterday's continuation or agreement on tie-breaking is required. -/
+theorem rollingKeepsBrood (p : FisheryParams) (gain : 0 < p.regenGain)
+    (room : p.broodMin + p.regenGain ≤ p.regenCap) (stock demand : Nat → Nat)
+    (start : p.broodMin ≤ stock 0)
+    (move : ∀ t, stock (t+1) = next p (stock t) (demand t))
+    (plan : ∀ t, ∃ n, BestFirst p (n+1) (stock t) (demand t)) :
+    ∀ t, p.broodMin ≤ stock t - demand t ∧
+      stock (t+1) = stock t - demand t + p.regenGain := by
+  intro t
+  have advance : ∀ k, p.broodMin ≤ stock k →
+      p.broodMin ≤ stock k - demand k ∧ stock (k+1) = stock k - demand k + p.regenGain := by
+    intro k hk
+    obtain ⟨n, opt⟩ := plan k
+    obtain ⟨hb, hc⟩ := (bestFirstIff p gain room n _ _ hk).mp opt
+    exact ⟨hb, (move k).trans (fullGrowth p _ _ hb hc)⟩
+  apply advance
+  induction t with
+  | zero => exact start
+  | succ t ih =>
+    obtain ⟨hb, he⟩ := advance t ih
+    exact Nat.le_trans hb (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq he.symm))
+
+end Planning
 
 end Dao.Alignment.Theory.MultiSeasonRegen
