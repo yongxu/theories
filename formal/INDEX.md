@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `173`
-- Axiom tiers: `126` strict `#[]`, `0` legacy `.injEq` exempt, `38` Mathlib 3-ax, `1` quarantined strict `#[]`
+- Total `.lean` files under `formal/Dao/`: `174`
+- Axiom tiers: `127` strict `#[]`, `0` legacy `.injEq` exempt, `38` Mathlib 3-ax, `1` quarantined strict `#[]`
 - External pins: `10` `pilot-v2 frozen`, `19` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `37`
 
@@ -52,6 +52,7 @@
 | [`Dao.Core.Extensions.IntersubjectiveField`](Dao/Core/Extensions/IntersubjectiveField.lean) | R0 Core | Extensions | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Kernel.Arithmetic`](Dao/Core/Kernel/Arithmetic.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | `bridge-pinned` |
 | [`Dao.Core.Kernel.Boundaries`](Dao/Core/Kernel/Boundaries.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
+| [`Dao.Core.Kernel.ChoiceExamples`](Dao/Core/Kernel/ChoiceExamples.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | R0 Core | Kernel | 0-ax strict `#[]` | — | spine | — |
 | [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 1× `spine_api` | spine | `pilot-v2 frozen`, `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | R0 Core | Kernel | 0-ax strict `#[]` | 2× `spine_api` | spine | `bridge-pinned` |

@@ -3,6 +3,7 @@ import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.FiniteReading
 import Dao.Core.Kernel.FiniteResponse
+import Dao.Core.Kernel.ChoiceExamples
 import Dao.Core.Kernel.ResponseDiagnosis
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.JointKernel
