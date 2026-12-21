@@ -1,6 +1,6 @@
 # 结构与动力学全景图（`STRUCTURES-AND-DYNAMICS-MAP`）
 
-> **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2（已合入 `main`）与 Wave 3 伴随模块，以及全部 7 篇 General 《文》 `.gwen` 语料的总索引。  
+> **定位**：`formal/Dao/` 与 `wen/` 中已形式化结构、动力学族、Wave 2（已合入 `main`）、Wave 3（已合入 `main`）与 Wave 4 伴随模块及验证工具，以及全部 7 篇 General 《文》 `.gwen` 语料与 7 座零公理跨核桥的总索引。  
 > **诚实契约**：严格区分「`#[]` 零公理（`Init`-only）」「Mathlib 标准三公理」「永久数学边界」与「开放欠账」；**不**虚标未合入模块，**不**把局部模型夸大为完备，**不**借用历史档案或未核验实现充数。  
 > **相关入口**：[`formal/layers.toml`](../../../formal/layers.toml) · [`docs/LOOP.md`](../../LOOP.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md)
 
@@ -41,6 +41,19 @@
 
 ---
 
+## 2.6 Wave 4 伴随 Lean 模块、跨核桥与验证工具（6 项汇合接入）
+
+| 模块 / 工具路径 | 公理层级 / 验证范围 | 作者线 / 提交 | 已核验核心定理与能力（精确名称） |
+|---|---|---|---|
+| [`XingUnifiedMeta.lean`](../../../formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean) | `#[]` 零公理（Rank 0，`Init`-only，`WITH_AXIOMS=0`，2177 常量） | `xing-unified-meta` / `f8dab18b55` | 将 `XingDependentMeta` 与 `XingInductiveMeta` 合一为单个 Rank-0 演算（含局部 `let`-透明 `CtxEntry := bind \| defn`、`UParStep` 含 `β + ζ + ι + δ_local + δ_const`）：无作用域限制的推广 Takahashi `uParStepDiamond`、`uConvChurchRosser`、`uConvSortInj`/`uConvPiInj`/`uConvIndInj`/`uConvCtorInj`、`uWeakening`/`uWeakeningPrefix`、`uSubstPreservesTyping`/`uSubstPreservesTypingDefn`、`uInstUnivPreservesTyping`、`uWallTaintMonotonic`/`uWallTaintMonotonicExec`、`uLocalLetTransparencyWitness`（含 `.bind` 负向分离）、`uXingSubjectReduction`、`uFixInLiWallRefused`/`uFixInYunWallAccepted`/`propLargeElimGateRefused`、可计算 `uEvalStep`/`uWhnfFuel`/`uConvFuel`/`uInferFuel` 与 `uWhnfFuelSound`。 |
+| [`xing_differential.rs`](../../../wen/crates/daoli-wen-referee/tests/xing_differential.rs) · [`xing_parity_probe.rs`](../../../wen/crates/daoli-wen-referee/examples/xing_parity_probe.rs) | 52 用例差分对齐（`mismatches=0`） | `xing-diff-harness` / `1928520189` | `pure_li_referee_agreed=26`、`wall_gated_checked=8`、`negative_rejected_as_expected=18`；覆盖 `Sort 0`/`max`/`imax`、局部透明 `let`、`Bool`/`Pair`/`Sum`/`Empty`/`Unit`/`Nat`/`List`/`Eq`/`Vec`、亚单例 `Prop` 大消去、`β+ζ+δ+ι`/`Π-η`、`Wall::YUN` 与 `FixOutsideYun`、4 位污点传播及 `LiError` 精确拒收码。（注：B1/B2 接受任一 fail-closed 拒收码 `NotPureLi(YUN)` 或 `FixForbidden`。） |
+| [`SymplecticPoisson.lean`](../../../formal/Dao/Analysis/Dynamics/SymplecticPoisson.lean) | Mathlib 3-ax（Rank 1，`0 sorryAx`） | `symplectic-poisson` / `2548345382` | 有限维辛形式与泊松代数：`omega2nSkew`、`omega2nNondegenerate`、`preservesOmegaIffMemSymplecticGroup`、`C²` 泊松括雅可比恒等式 `poissonBracketJacobi`（经 `ContDiffAt.isSymmSndFDerivAt`）、`poissonBracketEvolution`、`hamiltonianEnergyConserved`、`poissonCommutingConserved`、`symplecticLinearFlowPreservesOmega`（复用 `LieAlgebraDynamics.matExpFlowPreservesMetricMatrix`），以及阻尼振子破辛反例 `nonHamiltonianDampingBreaksSymplectic`（`exp (-γ * t)` 衰减）。 |
+| [`FieldNoether.lean`](../../../formal/Dao/Analysis/Dynamics/FieldNoether.lean) | Mathlib 3-ax（Rank 1，`0 sorryAx`） | `field-noether` / `f8e0b952ad` | 经典场论第一与第二诺特定理：`fieldNoetherFirstTheorem`、`fieldNoetherQuasiSymmetryTheorem`（`∑ μ, ∂_μ J^μ = 0`），经多项式检验函数严格在壳外推出的第二诺特定理 `fieldNoetherSecondQuasiTheorem`/`fieldNoetherSecondTheorem` 与 `doubleDivAntisymZero`，`U(1)` 守恒流 `u1GlobalCurrentConserved`、`C³` 麦克斯韦规范恒等式 `maxwellGaugeNoetherSecondIdentity` 及普罗卡质量项破规范反例 `procaMassTermBreaksGaugeSymmetry`。 |
+| [`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs) · [`wen_counterexample.rs`](../../../wen/crates/daoli-wen-skin/examples/wen_counterexample.rs) · [`counterexample_synth.rs`](../../../wen/crates/daoli-wen-skin/tests/counterexample_synth.rs) | `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点 | `counterexample-synth` / `e28c846329` | 有界有限载体穷举迭代加深反例综合器（5 族：`NonSymmetricMonoidOrbit`、`LeakyCarrierExpansion`、`PrefixSplitMonitorFailure`、`NonCommutingGeneratorsBreakConservation`、`BrokenDiscreteNoether`），最小尺寸 `n = 2, 2, 2, 3, 2`（在 `minimal_n - 1` 逐一穷举排除）；所生成 5 份 `.gwen` 见证均为纯 `理`（`wall_bits == 0`、`dual_edition_verified == true`、零 `立据`），所生成 5 份 Lean 4 片段均通过 `#[]` 零公理校验。 |
+| [`wen/bridges/general/`](../../../wen/bridges/general/) · [`export_general_bridges.rs`](../../../wen/crates/daoli-wen-referee/examples/export_general_bridges.rs) | `#[]` 零公理（7 座桥，183 导出锥） | `general-wen-bridges` / `399f568467` | [`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean)（`import Init`，10 单元、183 律、183 锥，零 `axiom`/`sorry`）、[`Common.lean`](../../../wen/bridges/general/Common.lean)（`GeneralGuard.run` 精确型校验与传递可达隔离）、[`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)、[`verify_general_bridges.py`](../../../wen/bridges/general/verify_general_bridges.py)；7 座桥：[`TransformInfoBridge.lean`](../../../wen/bridges/general/TransformInfoBridge.lean)（`equiv_preserves_safety`）、[`XingLevelBridge.lean`](../../../wen/bridges/general/XingLevelBridge.lean)（`imax_succ_right`、`imax_zero_right`、`inst_level_eval`、`inst_level_id`）、[`OpenCarrierMonoidBridge.lean`](../../../wen/bridges/general/OpenCarrierMonoidBridge.lean)（`monoid_orbit_refl`、`monoid_orbit_trans`）。 |
+
+---
+
 ## 3. General 《文》纯「理」壁语料（共 7 篇）
 
 全部 7 篇均以纯 `理` 壁（`wall_bits == 0`）、零 `立据`（`Posited`）公设、双语同核（`dual_edition=true`）为契约：
@@ -68,7 +81,7 @@
 | 层级 | 允许公理 | 覆盖范围 |
 |---|---|---|
 | **严零公理（`#[]`, `Init`-only）** | 空集 `[]`（零 `propext` / `Classical.choice` / `Quot.sound` / `sorryAx`） | `Dao.Core`（仅 `Dao.Core.Meta` 例外）、`Dao.Learning.Discrete`、`Dao.Alignment.{Theory,Governance,Runtime,Evidence}`、隔离区 `Dao.Alignment.OssCommitSplitBridge`、`QuantitativeLift` 中 9 条锁定的 Lift-1 声明；以及 `wen/examples/general/*.gwen` 纯 `理` 壁语料。 |
-| **Mathlib 标准三公理** | `[propext, Classical.choice, Quot.sound]`（`0 sorryAx`） | `Dao.Analysis.*`（含 `SymmetryFlowBridge`、`LieAlgebraDynamics` 与 `NoetherConservation`）、`Dao.Learning.Neural.*`、`Dao.Alignment.{Quantitative,Bridges}` 中依赖 Mathlib 的模块。 |
+| **Mathlib 标准三公理** | `[propext, Classical.choice, Quot.sound]`（`0 sorryAx`） | `Dao.Analysis.*`（含 `SymmetryFlowBridge`、`LieAlgebraDynamics`、`NoetherConservation`、`SymplecticPoisson` 与 `FieldNoether`）、`Dao.Learning.Neural.*`、`Dao.Alignment.{Quantitative,Bridges}` 中依赖 Mathlib 的模块。 |
 
 ### 4.2 永久数学边界（不可靠加工程消除）
 
@@ -80,11 +93,11 @@
 
 ### 4.3 仍未闭合的开放欠账
 
-- **依赖型 `Xing` 元理论（Wave 3 分模块闭环，整合与局部 `let`-透明转换仍敞开）**：`XingDependentMeta.lean`（`c230cb506b`, `#[]`）已证明 `Pi`/`imax`/`Lam`/`App`/`Let`/`Conv`/`Fix`（`WallMask.yun` 门控）与宇宙实例化的汇合和 Subject Reduction；`XingInductiveMeta.lean`（`eb829900ed`, `#[]`）已独立证明 `StrictPos`、`IndDecl` 名义分离、依赖 `Rec` 与 `β/ζ/ι` 汇合及 Subject Reduction、非正性坍缩和 Prop 大消去反例；`xing_dependent_and_noether_laws.gwen` 在纯 `理` 壁内补充了 `XingLevel` 阶式代数。**仍敞开**：两套 Lean 演算尚未合一为单个同时涵盖 `Pi`/`Fix` + `Ind`/`Rec` + `check.rs` 局部 `let` 透明转换（NbE `Ctx::define`）的统一机证，也尚未在 Rust `daoli-wen-li` 上建立端到端实现等价证明。
-- **有限维连续李代数与光滑诺特定理（Wave 3 覆盖有限维/赋范空间与流形曲线；无穷维仍敞开）**：`LieAlgebraDynamics.lean`（`865f289332`, Mathlib 3-ax）已覆盖交换子李子代数、矩阵指数单参数流、度量守恒与非阿贝尔 `so(3)`；`NoetherConservation.lean`（`50febf19aa`, Mathlib 3-ax）已覆盖一般赋范空间拉格朗日诺特定理/准对称、光滑流形曲线守恒、动量/角动量/能量实例与线性势破缺反例；`xing_dependent_and_noether_laws.gwen` 覆盖抽象李括交换子封闭与离散诺特定理。**仍敞开**：无穷维场论对称性、第二诺特定理（规范对称性）、一般辛/泊松几何与无穷维哈密顿 PDE 仍未形式化。
-- **自动反例综合**：`SymmetryBreakingFiberSplit`、`幺轨非对称见证`、`漏边破旧活`、`改名破续篇`、`破缺不守恒见证`、`brokenSymmetryNonConserved`、`so3LieAlgebraAndNonCommutingFlows`、`nonPositiveInductiveRefutesConsistency` 等反例均由人工构造；通用自动反例搜索/综合尚未实现。
-- **Lean ↔ 《文》自动陈述等价校验**：当前两边对应依赖人工对照、[`wen/bridges/README.md`](../../../wen/bridges/README.md) 与 `bridges_ledger.json`，尚无自动跨内核陈述等价判定器。
+- **依赖型 `Xing` 元理论（Wave 4 已合一 `XingUnifiedMeta.lean` 并接入 52 用例差分对齐；`rustc`/LLVM TCB 仍敞开）**：[`XingUnifiedMeta.lean`](../../../formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean)（`f8dab18b55`, `#[]`）已将 `Pi`/`Fix` + `Ind`/`Rec` + 局部 `let`-透明转换（`CtxEntry := bind | defn`、`δ_local`）合一为单个零公理演算并附可计算求值器与 `uWhnfFuelSound`；[`xing_differential.rs`](../../../wen/crates/daoli-wen-referee/tests/xing_differential.rs)（`1928520189`）覆盖 52 例差分对齐（`mismatches=0`）。**仍敞开**：形式化精化尚未下沉到 Rust `daoli-wen-li` 源码与 `rustc`/LLVM 可信计算基（TCB）；任意程序等价与反例判定受一般不可判定性限制。
+- **有限维连续辛几何与经典场论诺特定理（Wave 4 已补齐有限维 `SymplecticPoisson` 与经典场第一/第二诺特；无穷维非线性 PDE 仍敞开）**：[`SymplecticPoisson.lean`](../../../formal/Dao/Analysis/Dynamics/SymplecticPoisson.lean)（`2548345382`, Mathlib 3-ax）覆盖有限维辛形式、`C²` 泊松括雅可比恒等式、哈密顿流与阻尼破辛反例；[`FieldNoether.lean`](../../../formal/Dao/Analysis/Dynamics/FieldNoether.lean)（`f8e0b952ad`, Mathlib 3-ax）覆盖经典场论第一/第二诺特定理、`U(1)`、`C³` 麦克斯韦规范恒等式与普罗卡破规范反例。**仍敞开**：无穷维非线性 PDE、Sobolev 弱解与广义量子场论/重整化群仍未形式化。
+- **自动反例综合（Wave 4 已覆盖 5 族有界有限载体穷举综合；一般无穷域/任意谓词仍不可判定）**：[`counterexample.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/counterexample.rs)（`e28c846329`）已实现 5 族最小有限载体穷举迭代加深综合器（最小 `n = 2, 2, 2, 3, 2`），所生成 `.gwen` 与 Lean 4 片段均为纯 `理` / `#[]` 零公理；**仍敞开**：任意高阶/无穷域命题的通用自动等价与反例寻找在一般意义下不可判定，仅能在有界载体或特定可判定片段内扩展。
+- **Lean ↔ 《文》跨核桥接（Wave 4 已建立 `wen/bridges/general/` 7 座零公理桥、183 导出锥；任意陈述自动等价仍敞开）**：[`GeneralCorpus.lean`](../../../wen/bridges/general/export/GeneralCorpus.lean) 与 [`verify_general_bridges.py`](../../../wen/bridges/general/verify_general_bridges.py)（`399f568467`）通过 `GeneralGuard.run` 对 7 座具名跨核桥做零公理精确型与传递可达核验；**仍敞开**：跨任意未桥接陈述的全自动语义等价判定在一般意义下仍不可判定。
 - **外部对齐实证欠账**（见 [`docs/LOOP.md`](../../LOOP.md)）：
-  - **`L5`（`partial`）**：`TR2` I 与 `AD1` II-A 已闭环；外部 OSS II-B 仍敞开（`v2` 已隔离至 `DaoQuarantined`，`v3` 得 `NO_W1_SPLIT_OBSERVED`，`v4` Gate 0 触发 `SUPPLY_LIMITED` `5 < 16` 条 green-CI 配对）。
+  - **`L5`（`partial`）**：`TR2` I 与 `AD1` II-A 已闭环；外部 OSS II-B 仍敞开（`v2` 已隔离至 `DaoQuarantined`，`v3` 得 `NO_W1_SPLIT_OBSERVED`，`v4` Gate 0 触发 `SUPPLY_LIMITED` `5 < 16` 条 green-CI 配对，最新 `v5` 状态见 `docs/LOOP.md`）。
   - **`L10`（`open`）**：`MIR-RRI-1` 与 `MIR-RRI-2`（`BenFPR 0.3600`）已证伪 `Arm3_LiveMirror`；`MIR-RRI-3` 与 `MIR-HW-P1` 仍为 `0` 人类运行（`PENDING_HUMAN_RUNS`）。
-  - **`L11`（`open`）**：受控/NOAA 实验为 `Mixed`、`Q6` 为 `DEFEATED`；外部真实多 LLM / 人类机构 `Q10` / `Q13`–`Q15` 运行仍为 `PENDING_LIVE_RUNS`（`live_runs_ledger.jsonl = 0 B`）。
+  - **`L11`（`open`）**：受控/NOAA 实验为 `Mixed`、`Q6` 为 `DEFEATED`；外部真实多 LLM / 人类机构 `Q10` / `Q13`–`Q15` 运行仍为 `PENDING_LIVE_RUNS`。

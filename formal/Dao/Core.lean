@@ -20,6 +20,7 @@ import Dao.Core.WenSemantics.RehearsalAndMing
 import Dao.Core.WenSemantics.SituationOperator
 import Dao.Core.WenSemantics.XingDependentMeta
 import Dao.Core.WenSemantics.XingInductiveMeta
+import Dao.Core.WenSemantics.XingUnifiedMeta
 import Dao.Core.Extensions.AdaptiveHorizons
 import Dao.Core.Extensions.AttentionAndCompression
 import Dao.Core.Extensions.CompoundDynamics

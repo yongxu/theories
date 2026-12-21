@@ -41,6 +41,8 @@ import Dao.Analysis.Dynamics.EligibilitySNR
 import Dao.Analysis.Dynamics.SymmetryFlowBridge
 import Dao.Analysis.Dynamics.LieAlgebraDynamics
 import Dao.Analysis.Dynamics.NoetherConservation
+import Dao.Analysis.Dynamics.SymplecticPoisson
+import Dao.Analysis.Dynamics.FieldNoether
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge
 import Dao.Analysis.Quotients.AdaptiveQuotientRollout
