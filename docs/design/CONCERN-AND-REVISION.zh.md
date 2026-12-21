@@ -48,6 +48,8 @@
 
 沿一次选择，同时追踪处境、所知、所愿与所能。今天的决定会改变明天的评价者。若反对的人退出、表达太贵、资格被改写，余下的全体同意也可能与真心改判看起来一样。**调节本身怎样才能继续受调节？**
 
+[查清、来得及、再交给下一人](REVISION-WINDOW.zh.md)。清单还在暂缓，同稿上一句却已无从查回。两人各自一直改得动，换人时哪一步还需要新的根据？
+
 ## 已经能分开的事
 
 - **改选与改愿。** [同一条反应规则](../../history/explorations/direction-review-20261216/formation-of-concern/Evidence.lean#L61)能解释原标签固定偏好解释不了的试验。甚至[花钱让自己以后少计他人的损失](../../history/explorations/direction-review-20261216/formation-of-concern/FILTER.zh.md#L35)，也有固定规则在原先 80 组条件下重现路径和对方收益。按学习方式分组时有[条件等价](../../history/explorations/direction-review-20261216/formation-of-concern/TwoMoments.lean#L25)，同域加样本分不开。合并菜单的另两种规则已有[退出补款试验](../../history/explorations/direction-review-20261216/formation-of-concern/EXIT.zh.md#L24)让预测分开。折价和干预机会仍由作者给定。

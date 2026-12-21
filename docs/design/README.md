@@ -10,6 +10,7 @@
 | 目录 / 文档 | 入口文档 | 职责与现役锚点 |
 | :--- | :--- | :--- |
 | **从独不推义再问一步** | [愿何以生，又何以自更？](CONCERN-AND-REVISION.zh.md) | 五个研究问题与[一张旧票](CONCERN-AND-REVISION.zh.md#ballot)。[动手撤回，重送旧票，再交给下一人](CONCERN-AND-REVISION.zh.md#review)。[使用前重查原件，找回历稿删去的反例](CONCERN-AND-REVISION.zh.md#at-use)。[Q10 勘误与 Q11 旧命题复算](CONCERN-AND-REVISION.zh.md#named-citations)。 |
+| **改判的机会** | [还来得及改，为什么已经查不清了？](REVISION-WINDOW.zh.md) | 从[行动抹去辨认机会](REVISION-WINDOW.zh.md#loss)，到[最后还能等多久](REVISION-WINDOW.zh.md#deadline)和[纠错怎样交给下一人](REVISION-WINDOW.zh.md#again)。含 Lean 证明、失效反例与程序重放 |
 | **从失败里找问题** | [接手时，哪一句值得问？](ONE-REPLY.zh.md) | Q15 四条赛程里的固定轮换、一次答复及其代价。用敞镜和 Lean 核对同一行动表 |
 | **让道理自己表达道理** | [从两块门牌到一次交接](REASON-IN-USE.zh.md) | [亲手补一行](REASON-IN-USE.zh.md#try)，检查旧牌、消息与行动的区别。含可重放的两版输入和投票交接证明 |
 | **`shengsheng-boundary/`** | [`README.zh.md`](shengsheng-boundary/README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) · [`UNIFICATION-ARCHITECTURE.zh.md`](shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md) · [`WEN-BRIDGE-MAP.zh.md`](shengsheng-boundary/WEN-BRIDGE-MAP.zh.md) | **生生不息之界（v2.0 核心架构与统一核）**：对应零公理形式化 [`CompatCore.lean`](../../formal/Dao/Alignment/Theory/CompatCore.lean) · [`VortexAndRepair.lean`](../../formal/Dao/Alignment/Theory/VortexAndRepair.lean) · [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) |
