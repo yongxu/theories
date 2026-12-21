@@ -1,4 +1,8 @@
-import {reader,manuscript,reopen,comparison,continueBook} from './art_host.mjs';
+import {reader,manuscript,reopen,comparison,continueBook,liftBook,linkedHeader} from './art_host.mjs';
+import {compile,worked} from './letter_book.mjs';
+import {printDef} from './letter_text.mjs';
+import {nativeBook,readNative} from './letter_file.mjs';
+import {buildForm} from './word_form.mjs';
 import {fromLetters} from './art_letters.mjs';
 
 import {trial} from './art_order.mjs';
@@ -7,11 +11,12 @@ const example=new URLSearchParams(location.search).get('example');
 const orderMode=example==='order', makeMode=example==='make';
 const rulesMode=example==='rules';
 const readingMode=example==='reading';
-const samples=readingMode?{read:'连先',read_alt:'夹先',five:'五读',same:'同归',bracket:'造复',lexicon:'字义'}:
+const carryMode=example==='carry';
+const samples=carryMode?{carry:'再算',order:'增倍',altered:'分段'}:readingMode?{read:'连先',read_alt:'夹先',five:'五读',same:'同归',bracket:'造复',lexicon:'字义'}:
   rulesMode?{rules:'消迹',infer:'合书',commute:'易位'}:makeMode?{make:'原文',iterate:'合书',levels:'两读',slot:'留空'}:
   orderMode?{order:'增倍',altered:'分段',notation:'合书'}:{classic:'文言',mixed:'合书',new:'造字'};
 const files=Object.keys(samples);
-let continuation,dispute,lexicon,chapters;
+let continuation,dispute,lexicon,chapters,workedOrigin;
 const $=id=>document.getElementById(id);
 const editor=$('source');
 const drafts=[];
@@ -53,9 +58,21 @@ function el(tag,text,cls){
 function show(verified){
   clear('已核对全篇 · 中文与英文原生稿同证');
   page=verified;
+  const proof=page.link??page;
+  if(page.link){
+    const card=el('div',null,'entry');
+    const {book}=readNative(page.origin);
+    card.append(el('b',page.origin===workedOrigin?'原稿怎样写 · 四格，可删末项':'原稿怎样写'),el('p',book.defs.map(d=>printDef(d)).join('\n')),
+      el('b','依列名次序回填，笔稿和词态都相符'),el('p',page.bindings.join('\n')));
+    const note=el('details');
+    note.append(el('summary','查看回填证明和未带来的内容'),el('pre',proof.zh.slice(proof.zh.lastIndexOf('(子 回填\n'))));
+    if(page.skipped.length) note.append(el('p',page.skipped.join('\n')));
+    card.append(note);
+    $('out').append(card);
+  }
   const parallel=drafts[orderMode?2:1];
   const other=active===drafts[0]?parallel:drafts[0];
-  if(other && (active===drafts[0]||active===parallel)){
+  if(!carryMode && other && (active===drafts[0]||active===parallel)){
     const result=el('p',null,'compare');
     try {
       const otherPage=check(other.text);
@@ -80,7 +97,7 @@ function show(verified){
     btn.onclick=()=>select(sentence,title.startsWith('律成')?3:1);
     bar.append(el('b',title),btn);
     entry.append(bar,el('p',detail));
-    const keep=readingMode&&(title==='定读'||title==='各读同功'||title.startsWith('有反例')||detail.includes('依约读作'));
+    const keep=(carryMode&&title.startsWith('施行'))||readingMode&&(title==='定读'||title==='各读同功'||title.startsWith('有反例')||detail.includes('依约读作'));
     const earlier=index<last||(readingMode&&index===last);
     const group=keep?$('out'):earlier?previous:['立法','本篇记法'].includes(title)?vocabulary:$('out');
     group.append(entry);
@@ -91,13 +108,14 @@ function show(verified){
   }
   if(previous.childElementCount>1) $('out').append(previous);
   $('compare-orders').hidden=!orderMode||!drafts.slice(0,3).includes(active);
-  if(makeMode) suggest();
-  if(rulesMode) suggestRules();
-  if(readingMode) suggestReading();
+  if(carryMode) suggestCarry();
+  if(!page.link&&makeMode) suggest();
+  if(!page.link&&rulesMode) suggestRules();
+  if(!page.link&&readingMode) suggestReading();
   $('handoff').hidden=false;
-  $('ids').textContent=page.face.split('\n').map((id,i)=>
-    '第 '+(i+1)+' 篇　陈述与公开定义 · FaceId\n'+id+'\n含证明 · RootId\n'+page.root.split('\n')[i]).join('\n\n');
-  $('native').textContent=page.zh;
+  $('ids').textContent=proof.face.split('\n').map((id,i)=>
+    '第 '+(i+1)+' 篇　陈述与公开定义 · FaceId\n'+id+'\n含证明 · RootId\n'+proof.root.split('\n')[i]).join('\n\n');
+  $('native').textContent=proof.zh;
 }
 // A continuation and a change of assumptions both open fresh, editable
 // drafts. Only the kernel supplies the answer, including after an edit.
@@ -119,7 +137,7 @@ function suggest(){
   $('extend').onclick=()=>choose(add('续稿 '+(drafts.length-files.length+1),source));
 }
 function follow(text,label,verified){
-  choose(add(label+' '+(drafts.length-files.length+1),text),verified);
+  choose(add(label+' '+(drafts.length-files.length+1),text,'',verified?.origin??active.origin),verified);
   if(page) {
     editor.scrollTop=editor.scrollHeight;
     $('source').scrollIntoView({block:'nearest'});
@@ -135,6 +153,22 @@ function alternative(label,action){
   $('challenge').hidden=false;
   $('challenge').textContent=label;
   $('challenge').onclick=action;
+}
+function suggestCarry(){
+  const append=chapter=>{
+    try{
+      const next=continueBook(page,chapter,check);
+      follow(next.source,'续稿',next);
+    }catch(e){message('notice',e.message,true);}
+  };
+  if(workedOrigin&&page.origin===workedOrigin&&!page.source.includes('续篇曰')){
+    offer('「收」原来以清空收尾。若把末一步交给别人选，做法不同的两路，最后还一定相同吗？','换成任意一法再问',()=>append(
+      '续篇曰换用。\n问曰，凡 f、g、h 皆为法，收(f,h) 与收(g,h)同功乎？'));
+    alternative('借「收」接写八消',()=>append(continuation));
+  }else if(active===drafts[1]||active===drafts[2]){
+    offer('两份旧稿从三起都得八和七。从一起，把完全相同的两句接到各自篇末。','接同一问',()=>append(
+      '续篇曰再算。\n今有一，先增而后倍，得几何？\n易其次，得几何？'));
+  }
 }
 function suggestReading(){
   const src=page.source.trimEnd();
@@ -197,7 +231,7 @@ function suggestRules(){
 function verify(){
   clear('正在核对…');
   if(!check) return message('status','本地核尚未载入，未作判断。',true);
-  try {show(check(editor.value));}
+  try {show(active.origin?liftBook(active.origin,check,editor.value):check(editor.value));}
   catch(e){
     message('status','这篇尚未核过',true);
     message('notice',e.message,true);
@@ -212,6 +246,9 @@ function verify(){
 function choose(d,accepted){
   active=d;
   editor.value=d.text;
+  $('capture').hidden=!carryMode&&!active.origin;
+  $('old').hidden=!active.origin;
+  if(carryMode) editor.rows=Math.min(13,Math.max(5,d.text.trim().split('\n').length));
   if(rulesMode||readingMode) editor.rows=Math.min(14,Math.max(8,d.text.trim().split('\n').length));
   if(makeMode) editor.rows=Math.max(6,Math.min(14,d.text.trim().split('\n').length+1));
   for(const item of drafts) item.btn.setAttribute('aria-pressed',String(d===item));
@@ -220,9 +257,9 @@ function choose(d,accepted){
   else if(d.text.trim()!=='篇曰新篇。') verify();
   else {clear('请续写正文，或从写法小引添入例句。');editor.focus();}
 }
-function add(label,text,notes=''){
+function add(label,text,notes='',origin){
   const btn=el('button',label);
-  const d={label,text,notes,btn};
+  const d={label,text,notes,btn,origin};
   drafts.push(d);
   btn.onclick=()=>choose(d);
   $('tabs').append(btn);
@@ -265,8 +302,21 @@ function wire(){
   };
   $('save').onclick=()=>save(active.label+'.txt',editor.value);
   $('send').onclick=()=>save(active.label+'·换手.wenz',manuscript(page));
-  $('english').onclick=()=>save(active.label+'·en.wenz',page.en);
-  for(const key of ['zh','en']) $(key).onclick=()=>{$('native').textContent=page[key];};
+  $('english').onclick=()=>save(active.label+'·en.wenz',(page.link??page).en);
+  for(const key of ['zh','en']) $(key).onclick=()=>{$('native').textContent=(page.link??page)[key];};
+  $('lift').onclick=()=>$('original').click();
+  $('old').onclick=()=>save('原词表与用字.wenz',active.origin);
+  $('original').onchange=async()=>{
+    const file=$('original').files[0];
+    $('original').value='';
+    if(!file) return;
+    try{
+      if(file.size>1024*1024) throw new Error('请选不超过 1 MiB 的本地稿。');
+      const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      const checked=liftBook(raw,check);
+      choose(add('回填 '+(drafts.length-files.length+1),checked.source,'',checked.origin),checked);
+    }catch(e){message('notice','未接入，仍保留当前稿。'+e.message,true);}
+  };
   $('open').onclick=()=>$('file').click();
   $('file').onchange=async()=>{
     const file=$('file').files[0];
@@ -280,9 +330,9 @@ function wire(){
         return follow(next.source,'续稿',next);
       }
       if(file.name.endsWith('.txt')) return choose(add('来稿 '+(drafts.length-files.length+1),text));
-      if(text.startsWith('; 原文　')){
+      if(text.startsWith('; 原文　')||text.startsWith(linkedHeader)){
         const checked=reopen(text,check);
-        return choose(add('来稿 '+(drafts.length-files.length+1),checked.source),checked);
+        return choose(add('来稿 '+(drafts.length-files.length+1),checked.source,'',checked.origin),checked);
       }
       const imported=fromLetters(text);
       if(!imported.text.includes('\n')) throw new Error(imported.skipped.join('\n'));
@@ -314,7 +364,17 @@ function compareTrials(){
 }
 
 async function start(){
-  if(readingMode){
+  if(carryMode){
+    document.title='原字与新用 · 文';
+    document.body.classList.add('rules');
+    $('carry').href='./art.html';
+    $('carry').textContent='读相承';
+    document.querySelector('h1').textContent='原字与新用';
+    document.querySelector('.heading p').textContent='「收」原是做完一件事就清空。把清空也留作一个空位，拿到别处去用。填回原来的动作，还原得了每一笔吗？';
+    const get=async n=>(await asset('./art_'+n+'.txt')).text();
+    const rules=await get('rules');
+    continuation=rules.trimEnd().replace('篇曰消迹','续篇曰消迹').replace('先甲而后乙 = 乙','收(甲,乙) = 乙')+'\n\n'+await get('book');
+  }else if(readingMode){
     document.title='句读之辨 · 文';
     document.body.classList.add('rules');
     $('readings').href='./art.html';
@@ -366,6 +426,12 @@ async function start(){
     $('out').append(el('pre','在 wen 目录下构建本页所用的核\ncargo build -p daoli-wen-skin --release --target wasm32-unknown-unknown --example wen_art'));
     return;
   }
-  verify();
+  if(carryMode){
+    workedOrigin=nativeBook(compile(buildForm(4,2),worked));
+    const linked=liftBook(workedOrigin,check);
+    const d=add('收',linked.source,'',workedOrigin);
+    $('tabs').prepend(d.btn);
+    choose(d,linked);
+  }else verify();
 }
 start().catch(e=>message('status',e.message,true));

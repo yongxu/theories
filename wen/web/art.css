@@ -69,3 +69,8 @@ details {margin-top:.85rem}
 @media(max-width:850px){
   .rules textarea {field-sizing:content;max-height:29rem}
 }
+#capture {margin:.9rem 0}
+#capture p {margin-bottom:.55rem;line-height:1.6;font-family:var(--serif)}
+#capture button {margin:0 .45rem .3rem 0}
+#out details pre {font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .entry p + b {display:block;margin-top:1rem}

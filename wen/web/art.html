@@ -12,7 +12,7 @@
 <body>
 <header><nav class="wrap bar">
   <a class="brand" href="./across.html"><span>文</span>同字异用</a>
-  <div class="tools"><a id="readings" href="./art.html?example=reading" target="_blank" rel="noopener">句读之辨</a><a id="rules" href="./art.html?example=rules" target="_blank" rel="noopener">读消迹</a><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
+  <div class="tools"><a id="carry" href="./art.html?example=carry" target="_blank" rel="noopener">原字与新用</a><a id="readings" href="./art.html?example=reading" target="_blank" rel="noopener">句读之辨</a><a id="rules" href="./art.html?example=rules" target="_blank" rel="noopener">读消迹</a><a id="next" href="./art.html?example=make" target="_blank" rel="noopener">读复与重</a><a id="other" href="./art.html?example=order" target="_blank" rel="noopener">读增与倍</a><a href="#how">写法小引</a><button id="open">接一篇</button><input id="file" type="file" accept=".txt,.wenz" hidden></div>
 </nav></header>
 <main class="wrap">
   <noscript>需要 JavaScript 和 WebAssembly 在本机核对正文。</noscript>
@@ -32,6 +32,12 @@
         <p id="suggestion"></p>
         <div class="tools"><button id="extend"></button><button id="challenge" hidden>去掉前提</button></div>
       </section>
+      <div id="capture" hidden>
+        <p>从「用字写字」的原生正文接一个字。每种固定动作另留一位，重复出现时共用。填回后逐笔、逐态核对。旧问留在原稿。</p>
+        <button id="lift">带入固定动作</button>
+        <input type="file" id="original" accept=".wenz" hidden>
+        <button id="old" class="link" hidden>取回旧词表与原稿</button>
+      </div>
       <section id="compare-orders" hidden>
         <div class="bar"><h2>换个起数试两稿</h2>
           <div class="tools"><label for="n">从</label><select id="n" aria-label="试算起数"></select><button id="try">试算</button></div>
@@ -60,7 +66,7 @@
         <p>「有二法焉」引入自然数上的两法。可写「益其一」「自加」或「不足二则益其二，余则自加」。加数可取零到八，分界可取一到八。</p>
         <p>「今有三，先增而后倍，得几何？」先问一路。「易其次，得几何？」换序重算。「以其所得，增，得几何？」承接一路的结果。若已有两路，请写「取前者所得」或「取后者所得」。</p>
         <p>这里的「同有所增」指两法分别作用于原数都使它增大。写「凡数，其序皆不可易乎？」可追问所有自然数。之后另写「今有…」再起。试算各步限零至三十二，归纳证明不限于这些数。</p>
-        <p>「凡甲为法」一类问题只核自映射及其逐点等式。每句至多三种任意法，每式展开至多十六步。问句不带前提。可以接回本页的换手稿，也能从「用字写字」或「同字异用」带入只用空位的定义。</p>
+        <p>「凡甲为法」一类问题只核自映射及其逐点等式。每句至多三种任意法，每式展开至多十六步。问句不带前提。可以接回本页的换手稿，也能从「用字写字」或「同字异用」带入只用空位的定义。若要把固定动作另留作空位，请到「原字与新用」点「带入固定动作」。</p>
       </details>
     </div>
     <div class="right" aria-live="polite" aria-atomic="false">
@@ -73,7 +79,7 @@
       <h2>交给下一人</h2>
       <div class="tools"><button id="send">下载换手稿 .wenz</button><button id="english">英文括号稿</button></div>
     </div>
-    <p>换手稿可在本页重开。原文随稿保存，重开时按原文再造整篇，连证明一起比对。原生稿相同，原字仍可能不同。续写时请认准原文。单独导出的英文稿供读核使用。</p>
+    <p>换手稿可在本页重开。原文随稿保存，重开时按原文再造整篇，连证明一起比对。原生稿相同，原字仍可能不同。续写时请认准原文。联稿把旧词表、可改的新篇和回填证明一起保存。「存原文」只存编辑框里的文字。单独导出的英文稿供读核使用。</p>
     <details><summary>查看中英文原生稿和两次入库结果</summary>
       <pre id="ids"></pre>
       <div class="tools"><button id="zh">中文</button><button id="en">英文</button></div>
