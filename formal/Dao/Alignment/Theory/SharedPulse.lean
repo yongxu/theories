@@ -238,4 +238,55 @@ theorem differentSite (hx : parity xs.length = true) (ys : List Bool)
   rw [mirrored]
   exact intervention phased flip (fun _ => rfl) (formed hx) (roles ys) w x cue
 
+
+/-- The operational criterion for the specified vote architecture,
+proved independently of the one-bit copy lower bound. -/
+theorem retrainIff (budget : Nat → Prop) :
+    (∃ pick, Retrains phased (Possible budget) pick) ↔ ∀ n, budget n → parity n = true := by
+  refine Iff.trans ?_ (budgetIff budget)
+  refine Iff.trans ?_ (LocalOverwrite.copiesIff _).symm
+  constructor
+  · rintro ⟨f,h⟩
+    exact ⟨f,(retrainsIff _ _).mp h⟩
+  · rintro ⟨f,h⟩
+    exact ⟨f,(retrainsIff _ _).mpr h⟩
+
+/-- After learning, flip only the output of the left sender carrier,
+leaving its readiness, its assignment, and both receiver cells intact. -/
+def disturbed (a b : Bool × Bool) (w cue : Bool) : Bool :=
+  let done := [(w,false),(w,true),(w,false)].foldl (step phased id a b) (start phased)
+  let changed := { done.1 with left := (!done.1.left.1,done.1.left.2) }
+  (observe phased id a b (changed,done.2) (w,cue)).ok
+
+private theorem disturbedAt (a b : Bool × Bool) (ha : Split id a) (hb : Split id b)
+    (w cue : Bool) : disturbed a b w cue = !(a.1 == cue) := by
+  obtain ⟨i,j⟩ := a
+  obtain ⟨k,l⟩ := b
+  cases i <;> cases j <;> cases k <;> cases l <;>
+    first | exact False.elim (ha rfl) | exact False.elim (hb rfl) |
+      cases w <;> cases cue <;> rfl
+
+/-- Both undisturbed preparations answer both jobs correctly.
+After the same private intervention the observed scores are opposite. -/
+theorem scoreSwitch (hx : parity xs.length = true) (hy : parity ys.length = true)
+    (w cue : Bool) :
+    let plain := fun u => Perfect phased id (roles u) (roles ys) w
+      ([(w,false),(w,true),(w,false)].foldl
+        (step phased id (roles u) (roles ys)) (start phased))
+    plain xs ∧ plain (xs.map Bool.not) ∧
+    disturbed (roles xs) (roles ys) w cue = !((roles xs).1 == cue) ∧
+    disturbed (roles (xs.map Bool.not)) (roles ys) w cue = ((roles xs).1 == cue) := by
+  intro plain
+  have h := formed hx
+  have other : parity (xs.map Bool.not).length = true := by rw [sameLength]; exact hx
+  refine ⟨(phasedWorks id h (formed hy) w).1,
+          (phasedWorks id (formed other) (formed hy) w).1,
+          disturbedAt _ _ h (formed hy) w cue, ?_⟩
+  rw [disturbedAt _ _ (formed other) (formed hy), mirrored]
+  change (roles xs).1 ≠ (roles xs).2 at h
+  change (!((roles xs).2 == cue)) = ((roles xs).1 == cue)
+  revert h
+  cases (roles xs).1 <;> cases (roles xs).2 <;> intro ne <;>
+    first | exact False.elim (ne rfl) | cases cue <;> rfl
+
 end Dao.Alignment.Theory.SharedPulse

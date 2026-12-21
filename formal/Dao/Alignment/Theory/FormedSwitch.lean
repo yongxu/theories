@@ -231,4 +231,97 @@ theorem intervention (r : Rule S) (toggle : S → S)
   rw [← opposite _ _ x ha]
   exact changesIff r toggle flip hb (sender swapped) x rfl cue
 
+
+/-! ## Can both carriers prefer the same cue?
+
+This converse concerns the voting architecture above. It uses no
+decoder, no one-bit copy, and no variability of the wire after reversal.
+The same pair of histories must be available to both workers.
+-/
+
+private theorem quiet (r : Rule S) (eq : pick a.1 = pick a.2)
+    (u : Board S) (hu : u.ref = some false) (x : Bool) (miss : pick a.1 ≠ x) :
+    read r pick a u x = false := by
+  unfold read vote responds
+  rw [hu,← eq]
+  revert miss
+  cases pick a.1 <;> cases x <;> intro h <;> first | rfl | exact False.elim (h rfl)
+
+private theorem remember (r : Rule S) (es : List Event)
+    (ha : p.1.ref = some false) (hb : p.2.ref = some false) :
+    let q := es.foldl (step r pick a b) p
+    q.1.ref = some false ∧ q.2.ref = some false := by
+  induction es generalizing p with
+  | nil => exact ⟨ha,hb⟩
+  | cons e es ih =>
+    rw [List.foldl_cons]
+    apply ih
+    · change some (p.1.ref.getD e.2) = _
+      rw [ha]; rfl
+    · change some (p.2.ref.getD _) = _
+      rw [hb]; rfl
+
+/-- After opening with job 0 on a straight wire, two equally assigned
+carriers at each worker leave no route to full service on a crossed wire.
+The private state type and local update are arbitrary. -/
+theorem blocked (r : Rule S) (eq : pick a.1 = pick a.2) (es : List Event) :
+    ¬ Perfect r pick a a true
+      (((false,false) :: es).foldl (step r pick a a) (start r)) := by
+  let init := step r pick a a (start r) (false,false)
+  let last := es.foldl (step r pick a a) init
+  have refs : last.1.ref = some false ∧ last.2.ref = some false := by
+    apply remember
+    · rfl
+    · change some (read r pick a (start r).1 false ^^ false) = _
+      unfold read vote
+      dsimp only [start, Option.getD]
+      rw [r.blank]
+      cases responds pick a.1 false false <;> cases responds pick a.2 false false <;> rfl
+  change ¬ Perfect r pick a a true last
+  intro good
+  have service (x : Bool) :
+      read r pick a last.2 (read r pick a last.1 x ^^ true) = x := good x
+  have one := service true
+  cases e : pick a.1 with
+  | false =>
+    have ne : pick a.1 ≠ true := by rw [e]; intro h; cases h
+    rw [quiet r eq _ refs.1 true ne] at one
+    exact Bool.noConfusion ((quiet r eq _ refs.2 true ne).symm.trans one)
+  | true =>
+    have ne : pick a.1 ≠ false := by rw [e]; intro h; cases h
+    have zero := service false
+    rw [quiet r eq _ refs.1 false ne] at zero
+    have both (y : Bool) : read r pick a last.2 y = false := by
+      cases y
+      · exact quiet r eq _ refs.2 false ne
+      · exact zero
+    rw [both] at one
+    cases one
+
+/-- All histories are drawn before the first vote. Ask for both jobs to
+work after 010, and some continuation to restore service after reversal. -/
+def Retrains (r : Rule S) (pair : H → H → Prop) (pick : H → Bool) : Prop :=
+  ∀ (a b : H × H), pair a.1 a.2 → pair b.1 b.2 → ∀ w : Bool,
+    let first := [(w,false),(w,true),(w,false)]
+    let run := fun es : List Event => es.foldl (step r pick a b) (start r)
+    Perfect r pick a b w (run first) ∧
+      ∃ jobs : List Bool, Perfect r pick a b (!w)
+        (run (first ++ jobs.map (fun x => (!w,x))))
+
+theorem necessary (r : Rule S) {pair : H → H → Prop} (good : Retrains r pair pick) :
+    ∀ i j, pair i j → pick i ≠ pick j := by
+  intro i j e eq
+  obtain ⟨jobs,ok⟩ := (good (i,j) (i,j) e e false).2
+  exact blocked r (a := (i,j)) (pick := pick) eq
+    ((false,true) :: (false,false) :: jobs.map (fun x => (true,x))) ok
+
+theorem retrainsIff (pair : H → H → Prop) (pick : H → Bool) :
+    Retrains phased pair pick ↔ ∀ i j, pair i j → pick i ≠ pick j := by
+  constructor
+  · exact necessary phased
+  · intro split a b ha hb w
+    obtain ⟨first,more⟩ := phasedWorks pick (a := a) (b := b)
+      (split _ _ ha) (split _ _ hb) w
+    exact ⟨first,[true,true,false,true],more⟩
+
 end Dao.Alignment.Theory.FormedSwitch
